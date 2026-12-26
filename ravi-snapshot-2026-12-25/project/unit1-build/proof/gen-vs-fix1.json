@@ -1,0 +1,1047 @@
+{
+ "job": "U1-GEN-EVALDUMP",
+ "changed_frames": {
+  "n": 835,
+  "runs": [
+   [
+    511,
+    1112
+   ],
+   [
+    1124,
+    1356
+   ]
+  ],
+  "camera_only_frames": 521
+ },
+ "verdict": "PASS",
+ "frames": [
+  1,
+  1356
+ ],
+ "gen": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/Atelier-Ravi-GEN.blend",
+ "ref": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/Atelier-Ravi-FIX1.blend",
+ "stats": {
+  "keys_gen": 818,
+  "keys_ref": 828,
+  "compared": 792,
+  "object_frames": 975999
+ },
+ "camera": {
+  "tol_px": 0.05,
+  "worst_px": 0.0062255859375,
+  "worst_frame": 1352,
+  "frames_over_0.001px": 39
+ },
+ "required": [
+  {
+   "fix": "U1-ARC-SIGN",
+   "ok": true,
+   "check": "GEN sign lettering rendered and held at its f1122 pose on f1123-1356"
+  },
+  {
+   "fix": "U1-CARD-DASH",
+   "ok": true,
+   "check": "12 old dash objects not rendered in GEN (0 are); both ink strokes render (2/2)"
+  }
+ ],
+ "mapped": {
+  "U1-CARD-DASH": {
+   "count": 80,
+   "rows": [
+    {
+     "key": "B005 | Alternative 1 \u2022 dashed stroke#2",
+     "frames": [
+      664,
+      664
+     ],
+     "detail": "late key = stroke mesh component, first seen at its first drawn frame f664"
+    },
+    {
+     "key": "B005 | Alternative 2 \u2022 dashed stroke#2",
+     "frames": [
+      668,
+      668
+     ],
+     "detail": "late key = stroke mesh component, first seen at its first drawn frame f668"
+    },
+    {
+     "key": "B005 | Alternative 1 \u2022 dashed stroke",
+     "frames": [
+      511,
+      1112
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "B005 | Alternative 1.1",
+     "frames": [
+      511,
+      1112
+     ],
+     "detail": "presence gen=False fix1=True"
+    },
+    {
+     "key": "B005 | Alternative 1.1#2",
+     "frames": [
+      511,
+      1112
+     ],
+     "detail": "presence gen=False fix1=True"
+    },
+    {
+     "key": "B005 | Alternative 1.2",
+     "frames": [
+      511,
+      1112
+     ],
+     "detail": "presence gen=False fix1=True"
+    },
+    {
+     "key": "B005 | Alternative 1.2#2",
+     "frames": [
+      511,
+      1112
+     ],
+     "detail": "presence gen=False fix1=True"
+    },
+    {
+     "key": "B005 | Alternative 1.3",
+     "frames": [
+      511,
+      1112
+     ],
+     "detail": "presence gen=False fix1=True"
+    },
+    {
+     "key": "B005 | Alternative 1.3#2",
+     "frames": [
+      511,
+      1112
+     ],
+     "detail": "presence gen=False fix1=True"
+    },
+    {
+     "key": "B005 | Alternative 1.4",
+     "frames": [
+      511,
+      1112
+     ],
+     "detail": "presence gen=False fix1=True"
+    },
+    {
+     "key": "B005 | Alternative 1.4#2",
+     "frames": [
+      511,
+      1112
+     ],
+     "detail": "presence gen=False fix1=True"
+    },
+    {
+     "key": "B005 | Alternative 1.5",
+     "frames": [
+      511,
+      1112
+     ],
+     "detail": "presence gen=False fix1=True"
+    },
+    {
+     "key": "B005 | Alternative 1.5#2",
+     "frames": [
+      511,
+      1112
+     ],
+     "detail": "presence gen=False fix1=True"
+    },
+    {
+     "key": "B005 | Alternative 1.6",
+     "frames": [
+      511,
+      1112
+     ],
+     "detail": "presence gen=False fix1=True"
+    },
+    {
+     "key": "B005 | Alternative 1.6#2",
+     "frames": [
+      511,
+      1112
+     ],
+     "detail": "presence gen=False fix1=True"
+    },
+    {
+     "key": "B005 | Alternative 2 \u2022 dashed stroke",
+     "frames": [
+      511,
+      1112
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "B005 | Alternative 2.1",
+     "frames": [
+      511,
+      1112
+     ],
+     "detail": "presence gen=False fix1=True"
+    },
+    {
+     "key": "B005 | Alternative 2.1#2",
+     "frames": [
+      511,
+      1112
+     ],
+     "detail": "presence gen=False fix1=True"
+    },
+    {
+     "key": "B005 | Alternative 2.2",
+     "frames": [
+      511,
+      1112
+     ],
+     "detail": "presence gen=False fix1=True"
+    },
+    {
+     "key": "B005 | Alternative 2.2#2",
+     "frames": [
+      511,
+      1112
+     ],
+     "detail": "presence gen=False fix1=True"
+    },
+    {
+     "key": "B005 | Alternative 2.3",
+     "frames": [
+      511,
+      1112
+     ],
+     "detail": "presence gen=False fix1=True"
+    },
+    {
+     "key": "B005 | Alternative 2.3#2",
+     "frames": [
+      511,
+      1112
+     ],
+     "detail": "presence gen=False fix1=True"
+    },
+    {
+     "key": "B005 | Alternative 2.4",
+     "frames": [
+      511,
+      1112
+     ],
+     "detail": "presence gen=False fix1=True"
+    },
+    {
+     "key": "B005 | Alternative 2.4#2",
+     "frames": [
+      511,
+      1112
+     ],
+     "detail": "presence gen=False fix1=True"
+    },
+    {
+     "key": "B005 | Alternative 2.5",
+     "frames": [
+      511,
+      1112
+     ],
+     "detail": "presence gen=False fix1=True"
+    },
+    {
+     "key": "B005 | Alternative 2.5#2",
+     "frames": [
+      511,
+      1112
+     ],
+     "detail": "presence gen=False fix1=True"
+    },
+    {
+     "key": "B005 | Alternative 2.6",
+     "frames": [
+      511,
+      1112
+     ],
+     "detail": "presence gen=False fix1=True"
+    },
+    {
+     "key": "B005 | Alternative 2.6#2",
+     "frames": [
+      511,
+      1112
+     ],
+     "detail": "presence gen=False fix1=True"
+    },
+    {
+     "key": "B005 | Alternative 1 \u2022 dashed stroke",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in gen"
+    },
+    {
+     "key": "B005 | Alternative 1 \u2022 dashed stroke",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in gen"
+    },
+    {
+     "key": "B005 | Alternative 1.1#2",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 1.1#2",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 1.1",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 1.1",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 1.2#2",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 1.2#2",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 1.2",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 1.2",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 1.3#2",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 1.3#2",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 1.3",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 1.3",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 1.4#2",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 1.4#2",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 1.4",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 1.4",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 1.5#2",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 1.5#2",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 1.5",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 1.5",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 1.6#2",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 1.6#2",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 1.6",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 1.6",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 2 \u2022 dashed stroke",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in gen"
+    },
+    {
+     "key": "B005 | Alternative 2 \u2022 dashed stroke",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in gen"
+    },
+    {
+     "key": "B005 | Alternative 2.1#2",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 2.1#2",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 2.1",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 2.1",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 2.2#2",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 2.2#2",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 2.2",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 2.2",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 2.3#2",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 2.3#2",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 2.3",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 2.3",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 2.4#2",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 2.4#2",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 2.4",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 2.4",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 2.5#2",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 2.5#2",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 2.5",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 2.5",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 2.6#2",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 2.6#2",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 2.6",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    },
+    {
+     "key": "B005 | Alternative 2.6",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel missing only in fix1"
+    }
+   ]
+  },
+  "U1-ARC-SIGN": {
+   "count": 18,
+   "rows": [
+    {
+     "key": "B007 | LANGUAGE MODELS",
+     "frames": [
+      1136,
+      1356
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "B007 | LANGUAGE MODELS",
+     "frames": [
+      1124,
+      1135
+     ],
+     "detail": "matrix max 0.962 u"
+    },
+    {
+     "key": "B007 | LANGUAGE MODELS#2",
+     "frames": [
+      1136,
+      1356
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "B007 | LANGUAGE MODELS#2",
+     "frames": [
+      1124,
+      1135
+     ],
+     "detail": "matrix max 0.962 u"
+    },
+    {
+     "key": "Models | base",
+     "frames": [
+      1136,
+      1356
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Models | base",
+     "frames": [
+      1124,
+      1135
+     ],
+     "detail": "matrix max 1.88 u"
+    },
+    {
+     "key": "Models | base.001",
+     "frames": [
+      1136,
+      1356
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Models | base.001",
+     "frames": [
+      1124,
+      1135
+     ],
+     "detail": "matrix max 1.88 u"
+    },
+    {
+     "key": "Models | body",
+     "frames": [
+      1136,
+      1356
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Models | body",
+     "frames": [
+      1124,
+      1135
+     ],
+     "detail": "matrix max 0.983 u"
+    },
+    {
+     "key": "Models | brass pin",
+     "frames": [
+      1136,
+      1356
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Models | brass pin",
+     "frames": [
+      1124,
+      1135
+     ],
+     "detail": "matrix max 2.17 u"
+    },
+    {
+     "key": "Models | brass pin.001",
+     "frames": [
+      1136,
+      1356
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Models | brass pin.001",
+     "frames": [
+      1124,
+      1135
+     ],
+     "detail": "matrix max 2.17 u"
+    },
+    {
+     "key": "Models | fine keyline",
+     "frames": [
+      1136,
+      1356
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Models | fine keyline",
+     "frames": [
+      1124,
+      1135
+     ],
+     "detail": "matrix max 0.983 u"
+    },
+    {
+     "key": "Models | inset",
+     "frames": [
+      1136,
+      1356
+     ],
+     "detail": "presence gen=True fix1=False"
+    },
+    {
+     "key": "Models | inset",
+     "frames": [
+      1124,
+      1135
+     ],
+     "detail": "matrix max 0.983 u"
+    }
+   ]
+  },
+  "U1-PENCIL-PATH": {
+   "count": 15,
+   "rows": [
+    {
+     "key": "Barrel",
+     "frames": [
+      532,
+      543
+     ],
+     "detail": "rigid with the pencil; tip/eraser max 0.0976 px (tol [0.15])"
+    },
+    {
+     "key": "Barrel",
+     "frames": [
+      554,
+      587
+     ],
+     "detail": "rigid with the pencil; tip/eraser max 0.0143 px (tol [0.15])"
+    },
+    {
+     "key": "Barrel",
+     "frames": [
+      597,
+      622
+     ],
+     "detail": "rigid with the pencil; tip/eraser max 0.0433 px (tol [0.15])"
+    },
+    {
+     "key": "Birch",
+     "frames": [
+      532,
+      543
+     ],
+     "detail": "rigid with the pencil; tip/eraser max 0.0976 px (tol [0.15])"
+    },
+    {
+     "key": "Birch",
+     "frames": [
+      554,
+      587
+     ],
+     "detail": "rigid with the pencil; tip/eraser max 0.0143 px (tol [0.15])"
+    },
+    {
+     "key": "Birch",
+     "frames": [
+      597,
+      622
+     ],
+     "detail": "rigid with the pencil; tip/eraser max 0.0433 px (tol [0.15])"
+    },
+    {
+     "key": "Brass ferrule",
+     "frames": [
+      532,
+      543
+     ],
+     "detail": "rigid with the pencil; tip/eraser max 0.0976 px (tol [0.15])"
+    },
+    {
+     "key": "Brass ferrule",
+     "frames": [
+      554,
+      587
+     ],
+     "detail": "rigid with the pencil; tip/eraser max 0.0143 px (tol [0.15])"
+    },
+    {
+     "key": "Brass ferrule",
+     "frames": [
+      597,
+      622
+     ],
+     "detail": "rigid with the pencil; tip/eraser max 0.0433 px (tol [0.15])"
+    },
+    {
+     "key": "Eraser",
+     "frames": [
+      532,
+      543
+     ],
+     "detail": "rigid with the pencil; tip/eraser max 0.0976 px (tol [0.15])"
+    },
+    {
+     "key": "Eraser",
+     "frames": [
+      554,
+      587
+     ],
+     "detail": "rigid with the pencil; tip/eraser max 0.0143 px (tol [0.15])"
+    },
+    {
+     "key": "Eraser",
+     "frames": [
+      597,
+      622
+     ],
+     "detail": "rigid with the pencil; tip/eraser max 0.0433 px (tol [0.15])"
+    },
+    {
+     "key": "Lead",
+     "frames": [
+      532,
+      543
+     ],
+     "detail": "rigid with the pencil; tip/eraser max 0.0976 px (tol [0.15])"
+    },
+    {
+     "key": "Lead",
+     "frames": [
+      554,
+      587
+     ],
+     "detail": "rigid with the pencil; tip/eraser max 0.0143 px (tol [0.15])"
+    },
+    {
+     "key": "Lead",
+     "frames": [
+      597,
+      622
+     ],
+     "detail": "rigid with the pencil; tip/eraser max 0.0433 px (tol [0.15])"
+    }
+   ]
+  },
+  "NON-RENDERING": {
+   "count": 7,
+   "rows": [
+    {
+     "key": "Camera rig | aim rail",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "never rendered; only in gen"
+    },
+    {
+     "key": "Camera rig | camera rail",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "never rendered; only in gen"
+    },
+    {
+     "key": "Camera | Wide \u2192 Tray",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "camera that is not scene.camera in gen"
+    },
+    {
+     "key": "Camera rig | aim rail|bevel_end",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel of a never-rendered key"
+    },
+    {
+     "key": "Camera rig | aim rail|bevel_start",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel of a never-rendered key"
+    },
+    {
+     "key": "Camera rig | camera rail|bevel_end",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel of a never-rendered key"
+    },
+    {
+     "key": "Camera rig | camera rail|bevel_start",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "channel of a never-rendered key"
+    }
+   ]
+  },
+  "U1-CAM-RIG": {
+   "count": 1,
+   "rows": [
+    {
+     "key": "camera",
+     "frames": [
+      1,
+      1356
+     ],
+     "detail": "worst 0.0062 px f1352"
+    }
+   ]
+  }
+ },
+ "unmapped": [],
+ "n_unmapped": 0,
+ "fails": [],
+ "n_fails": 0
+}

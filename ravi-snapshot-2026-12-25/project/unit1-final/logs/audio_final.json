@@ -1,0 +1,70 @@
+{
+ "mode": "final",
+ "frames": 1356,
+ "seconds": 45.2,
+ "music": {
+  "source": "u1audio/score.wav",
+  "source_seconds": 43.0,
+  "offset_samples": 0,
+  "music_gain": 1.0,
+  "music_ends_at_s": 43.0,
+  "edits": []
+ },
+ "takes": [
+  {
+   "beat": "B001",
+   "cut13_frame": 27,
+   "final_frame": 27,
+   "end_frame": 173
+  },
+  {
+   "beat": "B002",
+   "cut13_frame": 216,
+   "final_frame": 216,
+   "end_frame": 328
+  },
+  {
+   "beat": "B003",
+   "cut13_frame": 345,
+   "final_frame": 345,
+   "end_frame": 489
+  },
+  {
+   "beat": "B004",
+   "cut13_frame": 501,
+   "final_frame": 514,
+   "end_frame": 545
+  },
+  {
+   "beat": "B005",
+   "cut13_frame": 564,
+   "final_frame": 590,
+   "end_frame": 684
+  },
+  {
+   "beat": "B006",
+   "cut13_frame": 673,
+   "final_frame": 699,
+   "end_frame": 796
+  },
+  {
+   "beat": "B007",
+   "cut13_frame": 783,
+   "final_frame": 836,
+   "end_frame": 1086
+  },
+  {
+   "beat": "B008",
+   "cut13_frame": 1071,
+   "final_frame": 1124,
+   "end_frame": 1257
+  },
+  {
+   "beat": "B009",
+   "cut13_frame": 1221,
+   "final_frame": 1287,
+   "end_frame": 1339
+  }
+ ],
+ "peak": 0.7894
+}

@@ -1,0 +1,22 @@
+{
+ "job": "U1-GEN-EVALDUMP gate proof",
+ "mode": "target",
+ "frame_dump": "unit1-build/proof/evaldump/fd-gen.json",
+ "world_dump": "unit1-build/proof/evaldump/wd-gen.json",
+ "result": "PASS",
+ "rows": [
+  {
+   "case": "GEN gate",
+   "rc": 0,
+   "result": "PASS",
+   "failed": [],
+   "ok": true,
+   "lines": [
+    "PASS G0 sampling: 1356 frames f1-1356, 0 unsampled",
+    "WAIVED G10 no subject window in the spec; arrows on with no grid at f372-450 (Unit 1 is the workshop opening: no origin grid and no arrow fan exist in the scene (0 grid objects, scouted Dec 24); the first grid is Unit 3's plane. G10 grid life has no subject.)",
+    "WAIVED G11 nothing to check (covers 0, points 0) (Unit 1 has no cards/labels over arrow tips or pins (no Rim | k cards, no map pins; scouted Dec 24); G11 clearance has no subject.)",
+    "GATE RESULT PASS "
+   ]
+  }
+ ]
+}

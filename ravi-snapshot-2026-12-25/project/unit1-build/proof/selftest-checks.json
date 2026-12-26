@@ -1,0 +1,661 @@
+{
+ "verdict": "PASS",
+ "passed": 30,
+ "total": 30,
+ "failed": [],
+ "seconds": 18.24,
+ "spec": "/home/hatch/workspace/projects/section-zero-blender/unit1-build/spec",
+ "features": {
+  "reference": "unit1-fix2/proof/dump-fix1.json",
+  "camera_rig": true,
+  "pencil": true,
+  "dash": true,
+  "hide_layer": "u1-hide-render",
+  "fades": false,
+  "frame_start": 1,
+  "frame_end": 1356
+ },
+ "results": [
+  {
+   "kind": "reference must PASS",
+   "check": "composition (proof frames vs declared reference dump)",
+   "ok": true,
+   "evidence": {
+    "compared": 4388,
+    "worst": 1.2880964923023264e-06,
+    "bad": 0,
+    "first_bad": [],
+    "missing": []
+   }
+  },
+  {
+   "kind": "reference must PASS",
+   "check": "camera rig vs declared reference dump",
+   "ok": true,
+   "evidence": {
+    "worst_px": 0.0008269793862041297,
+    "frame": 1356,
+    "tol": 0.05
+   }
+  },
+  {
+   "kind": "reference must PASS",
+   "check": "pencil reference vs declared reference dump",
+   "ok": true,
+   "evidence": {
+    "frames": [
+     700,
+     1016,
+     1100
+    ],
+    "worst": 7.040299525584715e-07,
+    "tol": 2e-05
+   }
+  },
+  {
+   "kind": "reference must PASS",
+   "check": "dash islands vs approved stroke / reference ends",
+   "ok": true,
+   "evidence": {
+    "compared": 10,
+    "bad": []
+   }
+  },
+  {
+   "kind": "reference must PASS",
+   "check": "hide_render listing incl. rig helpers; runs vs reference",
+   "ok": true,
+   "evidence": {
+    "keyed": 42,
+    "helpers": [
+     "Camera rig | aim rail",
+     "Camera rig | camera rail"
+    ],
+    "layer": "u1-hide-render",
+    "bad": [],
+    "n_bad": 0
+   }
+  },
+  {
+   "kind": "reference must PASS",
+   "check": "spec layers: authored fades accepted, own hide layer discovered/planned",
+   "ok": true,
+   "evidence": {
+    "layer": "u1-hide-render",
+    "fades_groups": 0
+   }
+  },
+  {
+   "kind": "reference must PASS",
+   "check": "fades applied: report + ensured materials pass; presence merge mirrors add_presence",
+   "ok": true,
+   "evidence": {
+    "groups": 1,
+    "material": "Inlay"
+   }
+  },
+  {
+   "kind": "reference must PASS",
+   "check": "owner resolution: every anim owner in an animated group = one editable object, every builder-resolved name = one ID in its library census",
+   "ok": true,
+   "evidence": {
+    "owners": 47,
+    "resolution": {
+     "sets_collection": 1,
+     "rigid_movers": 14,
+     "dictionary": 41,
+     "assets_groups": 47,
+     "desk_words": 9,
+     "dash": 14,
+     "anim_owners": 35,
+     "look_owners": 10,
+     "hide_carriers": 42,
+     "pencil_names": 3,
+     "camera_names": 5,
+     "composition_names": 748,
+     "layout_parents": 715,
+     "sound_srcs": 10
+    },
+    "placement": {
+     "placement": 735
+    },
+    "fonts": {
+     "fonts": 9
+    },
+    "channels": 176,
+    "census_objects": 42,
+    "census_materials": 18,
+    "problems": [],
+    "animated_root": null
+   }
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD 00:58 rig parts expected from hybrid layout+anim",
+   "ok": true,
+   "evidence": {
+    "compared": 4388,
+    "worst": 2.669879,
+    "bad": 30,
+    "first_bad": [
+     [
+      1,
+      "Barrel",
+      2.669794
+     ],
+     [
+      1,
+      "Birch",
+      2.669879
+     ],
+     [
+      1,
+      "Brass ferrule",
+      2.669728
+     ],
+     [
+      1,
+      "Eraser",
+      2.669718
+     ],
+     [
+      1,
+      "Lead",
+      2.669879
+     ],
+     [
+      300,
+      "Barrel",
+      2.669794
+     ]
+    ],
+    "missing": []
+   }
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD proof frame inside the pencil drawing span",
+   "ok": true,
+   "evidence": {
+    "proof_frames_inside_rig_span": [
+     577
+    ],
+    "span": [
+     531,
+     623
+    ]
+   }
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD pencil reference from hybrid layout",
+   "ok": true,
+   "evidence": {
+    "frames": [
+     700,
+     1016,
+     1100
+    ],
+    "worst": 2.080761026226044,
+    "tol": 2e-05
+   }
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD 01:01 dash shared count at every stroke end frame",
+   "ok": true,
+   "evidence": {
+    "compared": 10,
+    "bad": [
+     [
+      " Alternative 2 \u2022 dashed stroke",
+      674,
+      6.0,
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD dash mirror without the 1e-6 cutoff",
+   "ok": true,
+   "evidence": {
+    "expectation_raised": "('mirror disagrees with FIX1', 'B005 | Alternative 1 \u2022 dashed stroke', 663, 1, 0.0)"
+   }
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD 01:05 hide listing omitting ['Camera rig | aim rail', 'Camera rig | camera rail']",
+   "ok": true,
+   "evidence": {
+    "keyed": 42,
+    "helpers": [
+     "Camera rig | aim rail",
+     "Camera rig | camera rail"
+    ],
+    "layer": "u1-hide-render",
+    "bad": [
+     [
+      "listing",
+      1,
+      [
+       "Camera rig | aim rail",
+       "Camera rig | camera rail"
+      ],
+      []
+     ],
+     [
+      "listing",
+      300,
+      [
+       "Camera rig | aim rail",
+       "Camera rig | camera rail"
+      ],
+      []
+     ],
+     [
+      "listing",
+      340,
+      [
+       "Camera rig | aim rail",
+       "Camera rig | camera rail"
+      ],
+      []
+     ],
+     [
+      "listing",
+      679,
+      [
+       "Camera rig | aim rail",
+       "Camera rig | camera rail"
+      ],
+      []
+     ],
+     [
+      "listing",
+      700,
+      [
+       "Camera rig | aim rail",
+       "Camera rig | camera rail"
+      ],
+      []
+     ],
+     [
+      "listing",
+      1016,
+      [
+       "Camera rig | aim rail",
+       "Camera rig | camera rail"
+      ],
+      []
+     ],
+     [
+      "listing",
+      1017,
+      [
+       "Camera rig | aim rail",
+       "Camera rig | camera rail"
+      ],
+      []
+     ],
+     [
+      "listing",
+      1100,
+      [
+       "Camera rig | aim rail",
+       "Camera rig | camera rail"
+      ],
+      []
+     ]
+    ],
+    "n_bad": 9
+   }
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD camera expectation shifted 0.02 u",
+   "ok": true,
+   "evidence": {
+    "worst_px": 1.5083102003267186,
+    "frame": 1356,
+    "tol": 0.05
+   }
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD fades-placeholder.json layer added to this spec",
+   "ok": true,
+   "evidence": "('refusing to build: placeholder spec layer in /home/hatch/workspace/projects/section-zero-blender/work/spec-layer-501im2xv', ['spec/fades-placeholder.json exis"
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD INDEX lists fades-placeholder in this spec",
+   "ok": true,
+   "evidence": "('refusing to build: placeholder spec layer in /home/hatch/workspace/projects/section-zero-blender/work/spec-layer-7_cbnqxz', ['INDEX.json order lists fades-pla"
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD fades.json status PLACEHOLDER in this spec",
+   "ok": true,
+   "evidence": "('refusing to build: placeholder spec layer in /home/hatch/workspace/projects/section-zero-blender/work/spec-layer-6aj_e8hm', ['spec/fades.json status is PLACEH"
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD intended-differences PLACEHOLDER entry in this spec",
+   "ok": true,
+   "evidence": "('refusing to build: placeholder spec layer in /home/hatch/workspace/projects/section-zero-blender/work/spec-layer-l5uid30t', ['intended-differences still carri"
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD second hide-render layer added to this spec",
+   "ok": true,
+   "evidence": "('more than one hide-render layer in /home/hatch/workspace/projects/section-zero-blender/work/spec-layer-24wzhttc', ['u1-hide-render', 'zz-hide-render'])"
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD fades layer present but not applied",
+   "ok": true,
+   "evidence": [
+    "fades layer present (1 group(s)) but not applied"
+   ]
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD fades applied, materials not ensured",
+   "ok": true,
+   "evidence": [
+    "fade member materials not ensured (ensure_fade_material not run)"
+   ]
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD fade material linked-unprepared",
+   "ok": true,
+   "evidence": [
+    "fade material 'Inlay': linked-unprepared"
+   ]
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD applied fade group id differs",
+   "ok": true,
+   "evidence": [
+    "applied fade groups ['F-1-OTHER'] != spec groups ['F-1']"
+   ]
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD duplicate override hierarchy (owners resolve twice)",
+   "ok": true,
+   "evidence": {
+    "owners": 47,
+    "resolution": {
+     "sets_collection": 1,
+     "rigid_movers": 14,
+     "dictionary": 41,
+     "assets_groups": 68,
+     "desk_words": 9,
+     "dash": 14,
+     "anim_owners": 35,
+     "look_owners": 10,
+     "hide_carriers": 42,
+     "pencil_names": 3,
+     "camera_names": 5,
+     "composition_names": 748,
+     "layout_parents": 715,
+     "sound_srcs": 10
+    },
+    "placement": {
+     "placement": 735
+    },
+    "fonts": {
+     "fonts": 9
+    },
+    "channels": 176,
+    "census_objects": 42,
+    "census_materials": 18,
+    "problems": [
+     "owner 'B007 | Lamp' resolves to 2 editable objects ['unit_local:B007_lamp_google', 'zz-duplicate-hierarchy']",
+     "owner 'Ray' resolves to 2 editable objects ['unit_local:B007_lamp_google', 'zz-duplicate-hierarchy']",
+     "owner 'Ray.001' resolves to 2 editable objects ['unit_local:B007_lamp_google', 'zz-duplicate-hierarchy']",
+     "owner 'Ray.002' resolves to 2 editable objects ['unit_local:B007_lamp_google', 'zz-duplicate-hierarchy']",
+     "owner 'Ray.003' resolves to 2 editable objects ['unit_local:B007_lamp_google', 'zz-duplicate-hierarchy']",
+     "owner 'Ray.004' resolves to 2 editable objects ['unit_local:B007_lamp_google', 'zz-duplicate-hierarchy']",
+     "owner 'Ray.005' resolves to 2 editable objects ['unit_local:B007_lamp_google', 'zz-duplicate-hierarchy']",
+     "anim_owners 'B007 | Lamp' resolves to 2 editable objects"
+    ],
+    "animated_root": null
+   }
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD assets.library census missing a static/look material owner",
+   "ok": true,
+   "evidence": {
+    "owners": 47,
+    "resolution": {
+     "sets_collection": 1,
+     "rigid_movers": 14,
+     "dictionary": 41,
+     "assets_groups": 47,
+     "desk_words": 9,
+     "dash": 14,
+     "anim_owners": 35,
+     "look_owners": 10,
+     "hide_carriers": 42,
+     "pencil_names": 3,
+     "camera_names": 5,
+     "composition_names": 748,
+     "layout_parents": 715,
+     "sound_srcs": 10
+    },
+    "placement": {
+     "placement": 735
+    },
+    "fonts": {
+     "fonts": 9
+    },
+    "channels": 176,
+    "census_objects": 42,
+    "census_materials": 17,
+    "problems": [
+     "material owner 'B001 | LLM | phosphor' resolves to 0 materials in assets.library census (users ['B001 | LLM'])",
+     "look_owners 'B001 | LLM | phosphor' resolves to 0 in library censuses materials"
+    ],
+    "animated_root": null
+   }
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD census missing a hide carrier + a static-set object",
+   "ok": true,
+   "evidence": {
+    "owners": 47,
+    "resolution": {
+     "sets_collection": 1,
+     "rigid_movers": 14,
+     "dictionary": 41,
+     "assets_groups": 47,
+     "desk_words": 9,
+     "dash": 14,
+     "anim_owners": 35,
+     "look_owners": 10,
+     "hide_carriers": 42,
+     "pencil_names": 3,
+     "camera_names": 5,
+     "composition_names": 748,
+     "layout_parents": 715,
+     "sound_srcs": 10
+    },
+    "placement": {
+     "placement": 735
+    },
+    "fonts": {
+     "fonts": 9
+    },
+    "channels": 176,
+    "census_objects": 42,
+    "census_materials": 18,
+    "problems": [
+     "assets_groups 'B004 | A single idea' resolves to 0 in assets census objects",
+     "composition_names 'Atelier \u2022 room' resolves to 0 in its library census (group static_set)",
+     "composition_names 'B004 | A single idea' resolves to 0 in its library census (group u1_props:08  \u2022  B004\u201306   /   Where to begin)"
+    ],
+    "animated_root": null
+   }
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD census parentless cross-library member + missing font file",
+   "ok": true,
+   "evidence": {
+    "owners": 47,
+    "resolution": {
+     "sets_collection": 1,
+     "rigid_movers": 14,
+     "dictionary": 41,
+     "assets_groups": 47,
+     "desk_words": 9,
+     "dash": 14,
+     "anim_owners": 35,
+     "look_owners": 10,
+     "hide_carriers": 42,
+     "pencil_names": 3,
+     "camera_names": 5,
+     "composition_names": 748,
+     "layout_parents": 715,
+     "sound_srcs": 10
+    },
+    "placement": {
+     "placement": 735
+    },
+    "fonts": {
+     "fonts": 9
+    },
+    "channels": 176,
+    "census_objects": 42,
+    "census_materials": 18,
+    "problems": [
+     "placement 'B001 | LLM' census parent None != layout parent 'CRT | glass' (assets library)",
+     "fonts: assets library font 'DM Mono Regular' filepath '//no-such-dir/NoSuchFont.ttf' does not resolve to an existing file ('/home/hatch/workspace/projects/section-zero-blender/unit1-build/assets/no-such-dir/NoSuchFont.ttf')"
+    ],
+    "animated_root": null
+   }
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD builder_resolution declared-but-missing names (per-guard enumeration)",
+   "ok": true,
+   "evidence": {
+    "mutations": [
+     "sets.library.collection removed",
+     "dictionary_rig.control_object removed",
+     "camera.object removed",
+     "dash.parent removed",
+     "dash.material removed",
+     "rigid mover collection unparseable in how",
+     "look param non-dict",
+     "look owner None",
+     "look owner empty string"
+    ],
+    "caught": {
+     "sets.library.collection removed": "sets_collection: sets.library.collection missing or not a non-empty string: None",
+     "dictionary_rig.control_object removed": "dictionary: dictionary_rig.control_object missing or not a non-empty string: None",
+     "camera.object removed": "camera_names: camera.object missing or not a non-empty string: None",
+     "dash.parent removed": "dash: dash.parent missing or not a non-empty string: None",
+     "dash.material removed": "dash: dash.material missing or not a non-empty string: None",
+     "rigid mover collection unparseable in how": "rigid_movers: rigid_movers 'bench_sign' collection (collection or quoted in how) missing or not a non-empty string: None",
+     "look param non-dict": "look_owners: look param 18 is not an object: 'garbage'",
+     "look owner None": "look_owners: look param 0 owner missing or not a non-empty string: None",
+     "look owner empty string": "look_owners: look param 0 owner missing or not a non-empty string: ''"
+    },
+    "misses": {}
+   }
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD placement FONT ratio unbounded + font evidence aggregate (per-guard enumeration)",
+   "ok": true,
+   "evidence": {
+    "font_object": "B001 | LLM",
+    "role": "assets",
+    "libraries": [
+     "assets",
+     "desk_words",
+     "dictionary",
+     "sets"
+    ],
+    "caught": [
+     "FONT census size declared x layout +1e-5 (within COMP_TOL, control)",
+     "FONT census size declared x layout +3e-5 (just over COMP_TOL)",
+     "FONT census size declared x layout +5e-4",
+     "FONT census size layout +1e-5 undeclared (within COMP_TOL, control)",
+     "FONT census size layout +5e-4 undeclared",
+     "FONT census+layout both negative, ratio 0.8",
+     "FONT factor perturbed +5e-4 relative, census exact 0.8",
+     "FONT non-uniform ratios in bounds declared 0.8",
+     "FONT ratio -1 declared",
+     "FONT ratio -1 undeclared",
+     "FONT ratio 0 declared",
+     "FONT ratio 0 undeclared",
+     "FONT ratio 0.49 declared",
+     "FONT ratio 0.49 undeclared",
+     "FONT ratio 0.5 within bounds declared (control)",
+     "FONT ratio 0.8 undeclared (GEN 10:12 shape)",
+     "FONT ratio 0.8 within bounds declared (control)",
+     "FONT ratio 100 declared",
+     "FONT ratio 100 undeclared",
+     "FONT ratio 2.0 within bounds declared (control)",
+     "FONT ratio 2.01 declared",
+     "FONT ratio 2.01 undeclared",
+     "assets census None",
+     "assets census None declared fontless still fails",
+     "assets census removed, path declared",
+     "assets fonts []",
+     "assets fonts [] declared fontless (control)",
+     "assets fonts key removed",
+     "assets path removed, census declared",
+     "desk_words census None",
+     "desk_words census None declared fontless still fails",
+     "desk_words census removed, path declared",
+     "desk_words fonts []",
+     "desk_words fonts [] declared fontless (control)",
+     "desk_words fonts key removed",
+     "desk_words path removed, census declared",
+     "dictionary census None",
+     "dictionary census None declared fontless still fails",
+     "dictionary census removed, path declared",
+     "dictionary fonts []",
+     "dictionary fonts [] declared fontless (control)",
+     "dictionary fonts key removed",
+     "dictionary path removed, census declared",
+     "extract census absent prunes all, declares none",
+     "extract declares only gate-accepted FONT shapes",
+     "extract factor x100 refused by name",
+     "extract non-uniform ratio refused by name",
+     "extract zero layout scale refused by name",
+     "fontless declaration is a bare string",
+     "fontless declaration is not iterable",
+     "label_rescale 0.8 declared, census ratio 1",
+     "label_rescale malformed '0.8'",
+     "label_rescale malformed None",
+     "label_rescale malformed True",
+     "label_rescale malformed inf",
+     "label_rescale malformed nan",
+     "label_rescale on non-FONT Atelier \u2022 room",
+     "label_rescale on non-assets/sets B001 | Numbers",
+     "label_rescale on scale-keyed B004 | Pencil \u2022 tip drives the stroke",
+     "sets census None",
+     "sets census None declared fontless still fails",
+     "sets census removed, path declared",
+     "sets fonts []",
+     "sets fonts [] declared fontless (control)",
+     "sets fonts key removed",
+     "sets path removed, census declared"
+    ],
+    "misses": {}
+   }
+  }
+ ]
+}

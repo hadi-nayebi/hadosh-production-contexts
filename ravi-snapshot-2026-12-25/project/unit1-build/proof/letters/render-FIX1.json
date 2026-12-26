@@ -1,0 +1,69 @@
+{
+ "label": "FIX1",
+ "blend": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/Atelier-Ravi-FIX1.blend",
+ "frames": [
+  {
+   "frame": 164,
+   "path": "unit1-build/proof/letters/FIX1-f0164.png",
+   "seconds": 6.82,
+   "written": true
+  },
+  {
+   "frame": 276,
+   "path": "unit1-build/proof/letters/FIX1-f0276.png",
+   "seconds": 5.71,
+   "written": true
+  },
+  {
+   "frame": 387,
+   "path": "unit1-build/proof/letters/FIX1-f0387.png",
+   "seconds": 5.86,
+   "written": true
+  }
+ ],
+ "fonts": [
+  {
+   "name": "Bfont Regular",
+   "filepath": "<builtin>",
+   "packed": false,
+   "on_disk": false,
+   "lib": null,
+   "builtin": true
+  },
+  {
+   "name": "DM Mono Regular",
+   "filepath": "//../unit1-ravi-v5/fonts/DMMono_400Regular.ttf",
+   "packed": true,
+   "on_disk": false,
+   "lib": null,
+   "builtin": false
+  },
+  {
+   "name": "Fraunces Bold.001",
+   "filepath": "/home/hatch/workspace/projects/section-zero-blender/kit/fonts/Fraunces_700Bold-merged.ttf",
+   "packed": true,
+   "on_disk": true,
+   "lib": null,
+   "builtin": false
+  },
+  {
+   "name": "Lora Bold",
+   "filepath": "//../unit1-ravi-v5/fonts/Lora_700Bold.ttf",
+   "packed": true,
+   "on_disk": false,
+   "lib": null,
+   "builtin": false
+  },
+  {
+   "name": "Oswald Bold",
+   "filepath": "//../unit1-ravi-v5/fonts/Oswald_700Bold.ttf",
+   "packed": true,
+   "on_disk": false,
+   "lib": null,
+   "builtin": false
+  }
+ ],
+ "missing_font_files": [],
+ "samples": 3,
+ "threads": 2
+}

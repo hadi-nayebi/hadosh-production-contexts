@@ -1,0 +1,150 @@
+{
+ "job": "U1-RENDER-PREP C",
+ "final": false,
+ "started": "2026-12-25 07:11:22 UTC",
+ "join_identity": {
+  "method": "framemd5 per decoded frame",
+  "unit1_frames": 170,
+  "unit2_frames": 200,
+  "mismatches": 0
+ },
+ "tail_fade": {
+  "method": "raised-cosine fade on music stem film-bed only; voice film-voice added back untouched",
+  "fade_start_sample": 492784,
+  "fade_start_s": 10.2663,
+  "fade_len_s": 2.067,
+  "samples_total": 592000,
+  "music_last_sample": 0.0,
+  "voice_residual_max": 2.9787770472466946e-08,
+  "rms_music_tail_before": 0.003064,
+  "rms_music_tail_after": 0.002384,
+  "rms_voice_tail": 0.109332,
+  "broken_cases": {
+   "voice faded (old whole-mix shortcut)": "caught: voice stem not sample-identical",
+   "fade starts 0.5 s early": "caught: music changed before the fade start",
+   "music final sample not zero": "caught: music does not reach zero at the final sample",
+   "voice ducked in faded tail": "caught: voice altered in the faded tail"
+  }
+ },
+ "tail_fade_full_length_check": {
+  "method": "raised-cosine fade on music stem film-bed only; voice film-voice added back untouched",
+  "fade_start_sample": 6467184,
+  "fade_start_s": 134.733,
+  "fade_len_s": 2.067,
+  "samples_total": 6566400,
+  "music_last_sample": 0.0,
+  "voice_residual_max": 2.9802322387695312e-08,
+  "rms_music_tail_before": 0.006823,
+  "rms_music_tail_after": 0.004378,
+  "rms_voice_tail": 0.092042,
+  "broken_cases": {
+   "voice faded (old whole-mix shortcut)": "caught: voice stem not sample-identical",
+   "fade starts 0.5 s early": "caught: music changed before the fade start",
+   "music final sample not zero": "caught: music does not reach zero at the final sample",
+   "voice ducked in faded tail": "caught: voice altered in the faded tail"
+  }
+ },
+ "join_step": {
+  "u1_last_to_u2_first": {
+   "mean_abs": 59.36,
+   "signed_rgb": [
+    40.978,
+    28.465,
+    24.636
+   ],
+   "luma_signed": 30.849,
+   "px_over_16": 740864
+  },
+  "u1_inside": {
+   "mean_abs": 0.0,
+   "signed_rgb": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "luma_signed": -0.0,
+   "px_over_16": 0
+  },
+  "u2_inside": {
+   "mean_abs": 11.958,
+   "signed_rgb": [
+    1.252,
+    1.074,
+    1.373
+   ],
+   "luma_signed": 1.134,
+   "px_over_16": 208234
+  },
+  "frames": {
+   "u1_last": 170,
+   "u2_first": 1,
+   "joined_index": 170
+  }
+ },
+ "loudness": {
+  "method": "ffmpeg ebur128 (EBU R128, BS.1770-4), atrim sample-accurate spans",
+  "target_lufs": -14.5,
+  "target_tol": 0.5,
+  "true_peak_max": -1.0,
+  "unit1_file": {
+   "lufs": -14.1,
+   "lra": 1.5,
+   "true_peak": -2.1,
+   "short_term_max": -13.5
+  },
+  "joined_u1": {
+   "lufs": -14.1,
+   "lra": 1.5,
+   "true_peak": -2.1,
+   "short_term_max": -13.5
+  },
+  "joined_u2": {
+   "lufs": -14.4,
+   "lra": 1.0,
+   "true_peak": -2.0,
+   "short_term_max": -14.1
+  },
+  "joined_window": {
+   "lufs": -14.4,
+   "lra": 1.7,
+   "true_peak": -2.0,
+   "short_term_max": -13.5
+  },
+  "short_term_at_join": {
+   "u1_last_3s": -15.7,
+   "u2_first_3s": -15.3
+  },
+  "ref_u1": {
+   "lufs": -14.5,
+   "lra": 4.6,
+   "true_peak": -2.0,
+   "short_term_max": -12.7
+  },
+  "ref_u2": {
+   "lufs": -14.6,
+   "lra": 3.2,
+   "true_peak": -1.9,
+   "short_term_max": -13.1
+  },
+  "join_step": {
+   "delivered_lu": -0.3,
+   "shipped_cut16_lu": -0.1,
+   "limit_lu": 1.0,
+   "verdict": "PASS",
+   "shipped_verdict": "PASS"
+  },
+  "flags": []
+ },
+ "unit1": "unit1-build/render/scratch/partial/Unit-01-GEN-partial.mp4",
+ "unit1_frames": 170,
+ "unit1_video_s": 5.666667,
+ "unit1_audio_s": 5.666667,
+ "joined": "unit1-build/render/scratch/partial/Units-01-02-GEN-partial.mp4",
+ "joined_frames": 370,
+ "unit2_frames": 200,
+ "joined_video_s": 12.333333,
+ "joined_audio_s": 12.333333,
+ "film_mix_vs_kit_max": 0.0,
+ "unit2_source": "/home/hatch/workspace/projects/section-zero-blender/cut16-build/out/Unit-02-FINAL-video.mp4",
+ "finished": "2026-12-25 07:13:22 UTC"
+}
