@@ -1,8 +1,8 @@
 """A two-dimensional spread around the house direction. Only a two-axis landing. Floor area runs right, age runs up."""
 from fleet import *
 
-def install(far,H,dist,mean):
- right=V((0,0,1)).cross(H).normalized();up=H.cross(right).normalized()
+def install(far,H,dist,mean,orientation):
+ right=orientation@V((1,0,0));up=orientation@V((0,1,0))
  assert abs(H.dot(right))<.0001
  sc.frame_set(2346)
  plane=empty('Hub | house map',FAR+H*dist)
@@ -11,7 +11,7 @@ def install(far,H,dist,mean):
  import statistics
  size=statistics.median(V(pair).length for pair in spec['home_spread'])
  G.occurrence(sc,plane,size,spec['house_grid'])
- plane.rotation_mode='QUATERNION';plane.rotation_quaternion=H.to_track_quat('Z','Y')
+ plane.rotation_mode='QUATERNION';plane.rotation_quaternion=orientation
  ends=[]
  for i,(x,y) in enumerate(spec['home_spread']):
   key='House %02d'%i;home='Home %02d'%i
@@ -32,7 +32,7 @@ def install(far,H,dist,mean):
   mount.location=(delta.normalized()*.0072-up*(.0026 if i==3 else .0038))
   if i==0:mount.location=-right*.010-up*.008
   if i==2:mount.location=up*.005+right*.003
-  mount.rotation_mode='QUATERNION';q=H.to_track_quat('Z','Y')
+  mount.rotation_mode='QUATERNION';q=orientation
   mount.rotation_quaternion=q
   a=2210+4*(i%6);size=(.000120 if i==3 else .000147)*(1+.085*((i%4)-1))
   vec(mount,'scale',[(f,(size*t,)*3)for f,t in [(a,.01),(a+29,1.075),(a+39,.98),(a+46,1)]])

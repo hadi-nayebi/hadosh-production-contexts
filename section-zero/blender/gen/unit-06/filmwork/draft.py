@@ -5,7 +5,8 @@ unit,a,b,step=map(int,sys.argv[sys.argv.index('--')+1:][:4])
 dst=base/'frames'/('%02d'%unit)
 dst.mkdir(exist_ok=True,parents=True)
 sc=bpy.context.scene;r=sc.render;c=sc.cycles
-r.use_persistent_data=True;r.threads_mode='FIXED';r.threads=int(os.getenv('THREADS','8'));r.use_sequencer=False
+# Re-evaluate the linked emission material after each visibility change.
+r.use_persistent_data=False;r.threads_mode='FIXED';r.threads=int(os.getenv('THREADS','8'));r.use_sequencer=False
 r.image_settings.file_format='PNG';r.image_settings.color_mode='RGB';r.image_settings.color_depth='8';r.image_settings.compression=20
 r.resolution_percentage=int(os.getenv('SIZE','75'));c.samples=int(os.getenv('SAMPLES','4'))
 c.use_denoising=False

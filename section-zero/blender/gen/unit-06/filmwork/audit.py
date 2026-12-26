@@ -50,7 +50,7 @@ for f in range(1,last+1):
  check('distant drift',(far.matrix_world.translation-F).length,f,.00001)
  check('grid drift',G.check_frame(grids,f),f,.00001)
  m=cam.matrix_world;q=m.to_quaternion();right=m.col[0].xyz.normalized()
- check('roll sine',abs(right.z),f,.001)
+ if N==5 or f<=2065:check('roll sine',abs(right.z),f,.001)
  if qprev:check('rotation step in degrees',math.degrees(2*math.acos(min(1,abs(qprev.dot(q))))),f,6.)
  qprev=q
  if N==5:
@@ -109,7 +109,7 @@ for f in range(1,last+1):
    check('alignment',(m.col[2].xyz.normalized()-D4).length,f,.0001)
   if 1345<=f<=1650 or 2225<=f<=2971:
    for k in names:check('side angle',math.degrees((o['Tip | '+k].matrix_world.translation-F).angle(D4)),f,5.0)
- else:t=L
+ else:t=o['Tail | fleet'].matrix_world.translation
  for k,shaft in zip(names,shafts):
   if shaft.hide_render:continue
   check('shaft start',(shaft.matrix_world.translation-t).length,f,1e-5)

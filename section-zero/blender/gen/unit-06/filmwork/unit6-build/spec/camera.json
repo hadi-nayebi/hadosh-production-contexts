@@ -1,25 +1,23 @@
 {
-  "map_distance": 0.245,
+  "map_distance": 0.274,
   "map_center": [
     640,
-    410
+    407
   ],
-  "comparison_axis": [
-    -0.609098336553741,
-    -0.5795573312787843,
-    0.5413986665743453
-  ],
-  "comparison_origin": [
-    245,
-    552
-  ],
-  "comparison_lens_distance": 8.25,
   "close_origin": [
-    442,
-    273
+    826,
+    308
   ],
-  "close_distance": 0.209,
-  "close_width": 414,
-  "comparison_width": 761,
+  "close_distance": 0.354,
+  "close_azimuth": -87,
+  "close_elevation": 26.5,
+  "comparison_azimuth": -126.75,
+  "comparison_elevation": 18,
+  "comparison_origin": [
+    390,
+    580
+  ],
+  "comparison_lens_distance": 3.95,
+  "comparison_width": 600,
   "landing_distance": 0.181
 }

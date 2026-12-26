@@ -1,0 +1,236 @@
+{
+  "columns": [
+    "price_usd",
+    "useful_load_kg",
+    "trip_hours"
+  ],
+  "description": "Each row is one illustrative boat on a chosen outing. Prices estimate acquisition or modern reconstruction. Useful load approximates people, gear and cargo together, excluding the boat. Duration represents time aboard during this outing. Treat the numbers as teaching examples. They are unsuitable for valuation, vessel loading or navigation.",
+  "boats": {
+    "canoe": [
+      3950,
+      500,
+      4
+    ],
+    "kayak": [
+      1100,
+      115,
+      2
+    ],
+    "longship": [
+      680000,
+      7300,
+      72
+    ],
+    "coracle": [
+      535,
+      185,
+      2.5
+    ],
+    "runabout": [
+      27000,
+      675,
+      6
+    ],
+    "speedboat": [
+      83000,
+      710,
+      2
+    ],
+    "galleon": [
+      9000000,
+      450000,
+      360
+    ],
+    "yacht": [
+      1150000,
+      2900,
+      72
+    ],
+    "hovercraft": [
+      2100000,
+      1900,
+      12
+    ],
+    "houseboat": [
+      850000,
+      1800,
+      168
+    ],
+    "cutter": [
+      6500000,
+      1950,
+      4
+    ],
+    "carrack": [
+      5400000,
+      67000,
+      240
+    ],
+    "trireme": [
+      2600000,
+      28000,
+      20
+    ]
+  },
+  "examples": {
+    "canoe": "A recreational tandem canoe on a day paddle.",
+    "kayak": "One person on a recreational paddle.",
+    "longship": "A coastal voyage carrying people and provisions.",
+    "coracle": "Recreational paddling on a short outing.",
+    "runabout": "A small powerboat for a day of recreation.",
+    "speedboat": "A performance motorboat used for watersports.",
+    "galleon": "A large cargo-carrying galleon on a two-week-plus leg. Modern replica price and load are estimates.",
+    "yacht": "A cruising yacht for a three-day weekend.",
+    "hovercraft": "An amphibious patrol craft on a shift.",
+    "houseboat": "A large overnight houseboat with sleeping room for twelve, provisions and luggage, on a weeklong stay.",
+    "cutter": "A small patrol cutter carrying crew and equipment on a four-hour sortie.",
+    "carrack": "Merchant ship loaded for a ten-day leg.",
+    "trireme": "A coastal troop movement with a large rowing crew."
+  },
+  "scale_references": [
+    [
+      "kayak",
+      "Listed purchase price and usable capacity",
+      "https://oldtownwatercraft.johnsonoutdoors.com/us/shop/kayaks/recreation/vapor-10"
+    ],
+    [
+      "canoe",
+      "Listed purchase price and usable capacity",
+      "https://oldtownwatercraft.johnsonoutdoors.com/us/shop/canoes/recreation/discovery-158?id=11081"
+    ],
+    [
+      "longship",
+      "A 60-oar reconstruction project financed by a donation of about EUR 1.34 million",
+      "https://www.vikingeskibsmuseet.dk/en/professions/boatyard/experimental-archaeological-research/ship-reconstruction/skuldelev-2/"
+    ],
+    [
+      "trireme",
+      "Crew complement",
+      "https://averof.hellenicnavy.gr/en/trireme-olympias/history-of-ancient-trireme/"
+    ],
+    [
+      "cutter",
+      "Coastal patrol crew and vessel class",
+      "https://media.defense.gov/2017/Feb/02/2001693707/-1/-1/0/CG_CUTTERS-BOATS-AIRCRAFT_2015-2016_EDITION.PDF#page=16"
+    ],
+    [
+      "cutter",
+      "1999 budget of $66.1 million for fifteen patrol boats, used only to estimate order of magnitude",
+      "https://www.govinfo.gov/content/pkg/GAOREPORTS-T-RCED-99-83/pdf/GAOREPORTS-T-RCED-99-83.pdf#page=14"
+    ],
+    [
+      "houseboat",
+      "Sleeping capacity and rental duration for a representative 59-foot boat",
+      "https://www.lakepowell.com/stay/houseboats/wanderer-houseboat"
+    ],
+    [
+      "hovercraft",
+      "Payload of 2,000 kg",
+      "https://www.griffonhoverwork.com/products/hovercraft/2000td-hovercraft/"
+    ],
+    [
+      "carrack",
+      "Large historical cargo example. The selected example is a smaller merchant vessel",
+      "https://www.bhsportugal.org/uploads/fotos_artigos/files/Sea_Battles_around_the_Azores.pdf#page=5"
+    ],
+    [
+      "galleon",
+      "Historical vessel scale only. Tonnage is distinct from cargo mass",
+      "https://www.govinfo.gov/content/pkg/GOVPUB-I-30d85a56883a498cf6f0d1356109c7a2/pdf/GOVPUB-I-30d85a56883a498cf6f0d1356109c7a2.pdf#page=37"
+    ]
+  ],
+  "scale_knots": [
+    [
+      [
+        500,
+        -52
+      ],
+      [
+        2500,
+        -35
+      ],
+      [
+        75000,
+        -12
+      ],
+      [
+        400000,
+        17
+      ],
+      [
+        2500000,
+        29
+      ],
+      [
+        10000000,
+        38
+      ]
+    ],
+    [
+      [
+        100,
+        -28
+      ],
+      [
+        600,
+        -21
+      ],
+      [
+        2000,
+        -15
+      ],
+      [
+        4000,
+        -4
+      ],
+      [
+        15000,
+        32
+      ],
+      [
+        300000,
+        55
+      ],
+      [
+        500000,
+        62
+      ]
+    ],
+    [
+      [
+        1,
+        -34
+      ],
+      [
+        3,
+        -23
+      ],
+      [
+        6,
+        -16
+      ],
+      [
+        12,
+        -9
+      ],
+      [
+        48,
+        12
+      ],
+      [
+        180,
+        43
+      ],
+      [
+        400,
+        50
+      ]
+    ]
+  ],
+  "display_units": [
+    0.001035,
+    0.00092,
+    0.00068
+  ],
+  "scaling": "Use a piecewise logarithmic ruler in each column so small craft stay visible beside large ships. Subtract the fleet mean on each ruler. Each property moves only its own coordinate. The colors identify the example use and never enter the calculation."
+}

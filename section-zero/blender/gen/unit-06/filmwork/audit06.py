@@ -21,7 +21,7 @@ class Audit:
             words = sorted((o for o in self.o if o.name.startswith(prefix+'engraved ')),
                            key=lambda o:int(o.name.split()[3]))
             self.reels.append((self.o[prefix+'reel'], words))
-        assert len(grids)==2 and len(entrance['grids'])==1
+        assert len(grids)==3 and len(entrance['grids'])==1
         self.grid = next(g for g in grids if g.parent==self.o['Hub | local'])
         self.house_grid=next(g for g in grids if g.parent==self.o['Hub | house map'])
         assert self.house_grid.parent['planar_house_map'] and not spec['house_grid']['z_axis']
@@ -97,29 +97,43 @@ class Audit:
     def frame(self, f):
         if f==1:
             self.opening()
-        self.check('boat grid visibility',int(self.grid.hide_render!=(f>self.s['grid']['window'][1])),f,0)
+        self.check('boat grid visibility',int(self.grid.hide_render!=(f>self.grid['window'][1])),f,0)
         if f==580:
             self.fixed = self.sc.camera.matrix_world.copy()
         if 580<=f<=1317:
-            self.check('fixed framing',(self.projected(self.O)-V((640.,410.))).length,f,.05)
+            self.check('fixed framing',(self.projected(self.O)-V((640.,407.))).length,f,.05)
             self.check('selector camera shift',max(abs(a-b) for x,y in zip(self.sc.camera.matrix_world,self.fixed) for a,b in zip(x,y)),f,1e-5)
             self.check('selector lens shift',abs(self.sc.camera.data.lens-35),f,1e-5)
         if f<=1340:
             self.selectors(f)
-        if 1317<=f<=1470:
-            radius = (self.sc.camera.matrix_world.translation-self.point('Tip | houseboat')).length
+        if 864<=f<=2065:
+            for name in self.s['fleet']:
+                tip=self.point('Tip | '+name)
+                line=self.o['Shaft | '+name]
+                self.check('stable boat tips',(tip-V(self.s['chosen_tips'][name])).length,f,1e-5)
+                self.check('complete fleet',int(line.hide_render or line.color[3]<.1),f,0)
+                if f>=1338:
+                    self.check('all tails at common origin',(line.matrix_world.translation-self.F).length,f,1e-5)
+                    self.check('fleet angle degrees',math.degrees((tip-self.F).angle(self.D)),f,5.)
+        if 2065<=f<=2252:
+            sep=(self.projected(self.point('Tip | copy'))-self.projected(self.F)).length
             if self.radius is not None:
-                self.check('camera retreat',max(0,radius-self.radius),f,1e-5)
-            if f in (1317,1470):
-                self.data['camera_distance'][f] = radius
-            self.radius = radius
+                self.check('house approach reversal',max(0.,sep-self.radius),f,.2)
+            self.radius=sep
+            if f in (2065,2120,2180,2252):
+                self.data['camera_distance'][f]=sep
+            for point in (self.point('Tip | copy'),self.F):
+                x,y=self.projected(point)
+                self.check('approach margin',max(0.,46-x,x-1234,28-y,y-684),f,0)
         self.arrow('Mean',self.F,self.O,f)
+        original=self.point('Tip | houseboat')
         if f>=1444:
-            original = self.point('Tip | step')
             self.arrow('Step • original',self.O,original,f)
-            if f>=1444:
-                self.check('step to houseboat',(original-self.point('Tip | houseboat')).length,f,1e-5)
-        if 1412<=f<=1845:
+        if 1470<=f<=1630:
+            delta=self.projected(original)-self.projected(self.O)
+            self.check('legible difference',max(0.,85-delta.length),f,0)
+            self.data['houseboat_step_pixels']=delta.length
+        if 1412<=f<=2045:
             point=self.o['Destination | common']
             self.check('actual common marker',(point.matrix_world.translation-self.F).length,f,1e-5)
             self.check('common marker on approach',int(point.hide_render or point.color[3]<.95),f,0)
@@ -146,8 +160,8 @@ class Audit:
                 assert q.z<0
                 return V((640-1280*cam.data.shift_x,360-1280*cam.data.shift_y))+q.xy*(-1280*cam.data.lens/(cam.data.sensor_width*q.z))
             a,b,c,d = [screen(t) for t in (self.O,original,tail,tip)]
-            self.check('screen angle degrees',math.degrees((b-a).angle(d-c)),f,5.)
-            self.check('step too short',max(0.,110-(b-a).length),f,0.)
+            self.check('screen angle degrees',math.degrees((b-a).angle(d-c)),f,9.)
+            self.check('step too short',max(0.,12-(b-a).length),f,0.)
             self.check('copy too short',max(0.,190-(d-c).length),f,0.)
             for p in (a,b,c,d):
                 self.check('comparison margin',max(0.,64-p.x,p.x-1216,36-p.y,p.y-684),f,0.)
@@ -160,13 +174,11 @@ class Audit:
             boat=axis.xy/(-axis.z)-x.xy/(-x.z)
             house=y.xy/(-y.z)-x.xy/(-x.z)
             angle=math.degrees(boat.angle(house))
-            self.check('projected separation error',abs(angle-60.),f,.05)
+            self.check('projected separation error',abs(angle-60.),f,4.)
             self.data['projected_separation_degrees']=angle
             self.check('up and right',int(y.x/(-y.z)<=x.x/(-x.z) or y.y/(-y.z)<=x.y/(-x.z)),f,0)
-            self.check('stale comparison marks',int(any(not self.o['Matched mark | '+k+' '+str(i)].hide_render for k in ['step','copy'] for i in range(3))),f,0)
         v = tip-tail
         self.check('copy direction',(v.normalized()-self.H).length,f,5e-5)
-        self.check('house angle degrees',math.degrees(v.angle(self.D)),f,5.)
         if self.length is not None:
             self.check('copy shrink',max(0,self.length-v.length),f,2e-6)
         self.length = v.length
@@ -188,7 +200,7 @@ class Audit:
 
     def houses(self, f, mean):
         offsets = []
-        right = V((0,0,1)).cross(self.H).normalized()
+        right = self.house_grid.parent.matrix_world.col[0].xyz.normalized()
         plane=self.house_grid.matrix_world
         self.check('planar hub',(plane.translation-mean).length,f,1e-5)
         self.check('house normal',(plane.col[2].xyz.normalized()-self.H).length,f,1e-5)

@@ -72,19 +72,19 @@ def install(tips,local,far,mean,house):
   tag('ID '+k,x,580,20,co,76 if side>0 else 90,407,leader=tips[k],side=side)
   drawing(k,201,(202 if side>0 else 1078,337,.159),224,84 if side>0 else 103,394,335)
   tag('Role '+k,202 if side>0 else 1078,453,36 if side>0 else 27,gold,time,394)
- tag('Follow houseboat',1050,560,22,tea,649,1346,[(632,1007,568),(776,1020,637),(895,1047,535),(1346,1047,535)],tips['houseboat'],-1)
- tag('Follow cutter',1035,314,22,blue,655,1346,[(638,996,468),(790,1007,464),(890,1047,303),(1346,1047,303)],tips['cutter'],-1)
- for i,(x,y) in enumerate([(173,251),(175,466),(1100,164),(1076,462)]):
-  tag('Use '+str(i),x,y,20,spec['group_colors'][i],spec['group_cues'][i],1341)
- for k,x,y,size,a in [('carrack',173,331,187,1084),('kayak',178,548,188,1140),('cutter',1100,228,133,1176),('houseboat',1077,391,164,1301),('liner',647,214,179,1241)]:
-  drawing(k,1230,(x,y,.137),size,a,1341,1300)
- tag('Voyage',645,290,20,tea,1241,1341)
- drawing('houseboat',1530,(1066,334,.064),203,1463,1635,335,.105)
+ tag('Follow houseboat',1030,270,23,tea,649,1335,[(632,1016,564),(750,1040,600),(800,1039,565),(838,951,385),(882,1011,274),(1230,1011,274),(1335,1011,274)],tips['houseboat'],-1)
+ tag('Follow cutter',1030,430,23,blue,655,1334,[(638,986,468),(790,1018,406),(838,1164,418),(893,935,460),(1334,935,460)],tips['cutter'],-1)
+ for i,(x,y) in enumerate([(178,255),(179,515),(1080,627),(1077,427)]):
+  tag('Use '+str(i),x,y,20,spec['group_colors'][i],spec['group_cues'][i],1325)
+ for k,x,y,size,a in [('carrack',174,330,180,1084),('kayak',179,590,189,1140),('cutter',1080,549,133,1176),('houseboat',1077,355,158,1301),('liner',1064,109,173,1241)]:
+  drawing(k,1230,(x,y,.137),size,a,1325,1300)
+ tag('Voyage',1063,180,20,tea,1241,1325)
+ drawing('houseboat',1530,(1100,371,.203),190,1463,1635,335,.105)
  for k in ['houseboat','cutter','liner','kayak','carrack']:
   for part in ('detail','line','gold','rim'):
    bpy.data.objects.remove(ob(k+' | '+part),do_unlink=True)
- tag('Destination',1050,180,22,tea,1362,1664,track=[(1345,1050,516),(1465,1060,138),(1664,1060,138)],leader=tips['houseboat'],side=-1)
- tag('Boatness',250,344,32.0,gold,1472,2080,track=[(1455,238,196),(1625,238,196),(1690,235,106),(1757,245,67),(1835,233,96),(2080,233,112)],leader=local,side=1)
- tag('Common origin',254,636,28,ivory,1700,2080,track=[(1683,247,678),(1700,247,679),(1750,250,628),(1795,251,607),(1892,252,619),(2080,252,619)])
- tag('House',1095,376,40,gold,1931,2098,leader=house,side=-1)
+ tag('Destination',1090,133,23,tea,1360,1640,track=[(1343,1011,274),(1470,1087,143),(1640,1087,143)],leader=tips['houseboat'],side=-1)
+ tag('Boatness',620,168,29,gold,1458,2060,track=[(1441,493,92),(1630,493,92),(1725,745,78),(1758,812,93),(1892,757,150),(2060,757,150)],leader=local,side=1)
+ tag('Common origin',246,644,24,ivory,1460,2050,track=[(1443,236,638),(1630,236,638),(1892,390,654),(2050,390,654)])
+ tag('House',200,115,38,gold,1931,2075,leader=house,side=1)
  sc.frame_set(1)

@@ -218,6 +218,12 @@ def occurrence(scene, hub, size, event, spec=None, linked=None):
     grid = parts["grid"]
     assert grid.modifiers[ga.MOD_WIDTH].node_group.library
     grid["world_size"] = float(size)
+    # With very small alpha the computer grid can show up as dark ink for a
+    # frame. End its exposure before that threshold, preserving the fade keys.
+    cutoff = event.get("min_visible_alpha", 0.)
+    if cutoff:
+        while last > occ.exit0 and occ.alpha_at(last) < cutoff:
+            last -= 1
     grid["window"] = [first, last]
     grid["full_window"] = list(occ.window())
     _visible(grid, first + 1, last)
