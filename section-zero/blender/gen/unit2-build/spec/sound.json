@@ -1,0 +1,67 @@
+{
+ "layer": 7,
+ "strips": [],
+ "mix": {
+  "kit": "kit/audio.build_unit_audio",
+  "score": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/02/u2-score.wav",
+  "frames": 2748,
+  "takes": [
+   [
+    "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/02/B009.wav",
+    1
+   ],
+   [
+    "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/02/B010.wav",
+    171
+   ],
+   [
+    "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/02/B011.wav",
+    316
+   ],
+   [
+    "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/02/B012.wav",
+    415
+   ],
+   [
+    "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/02/B013.wav",
+    589
+   ],
+   [
+    "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/02/B014.wav",
+    795
+   ],
+   [
+    "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/02/B015.wav",
+    1036
+   ],
+   [
+    "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/02/B016.wav",
+    1475
+   ],
+   [
+    "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/02/B017.wav",
+    1721
+   ],
+   [
+    "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/02/B018.wav",
+    1949
+   ],
+   [
+    "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/02/B019.wav",
+    2188
+   ],
+   [
+    "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/02/B020.wav",
+    2488
+   ],
+   [
+    "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/02/B021.wav",
+    2745
+   ]
+  ],
+  "score_offset": 0,
+  "gain": 1.0,
+  "end_fade": 480,
+  "proof": "unit2-build/proof/u2-audio-kit.json (U2-AUDIO)"
+ }
+}

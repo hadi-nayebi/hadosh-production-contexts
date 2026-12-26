@@ -1,0 +1,68 @@
+{
+  "film": "Section Zero / Direction",
+  "format": {
+    "blender": "4.3.2",
+    "fps": 30,
+    "width": 1280,
+    "height": 720
+  },
+  "source": {
+    "base": "46f30a0b92278d728b2300ef4796ae28d7e6b0d3",
+    "source_revision": "c971943803965aa0c1e06a8adc6d5a2d20963c63"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "frames": 1356,
+      "first_frame": 1,
+      "last_frame": 1356,
+      "scene": "unit1-final/Atelier-Ravi-GEN.blend",
+      "scene_sha256": "6c43a3695f10228806bf026390103ec3d27dfba0b3694d712365d9f2cadacc6a",
+      "approval_file": "Unit-01-GEN.mp4",
+      "approval_sha256": "8d5556fb2c44d8dec24de5ceee7120b47ab83d1c5aa217af35f060f623f8083c",
+      "approval_kind": "final",
+      "approved_at": "2026-12-25T05:16:00-05:00",
+      "spec_tree": "68427a80371d7c353086ed5aa28d1e69bcd52bde"
+    },
+    {
+      "unit": 2,
+      "frames": 2748,
+      "first_frame": 1357,
+      "last_frame": 4104,
+      "scene": "unit2-build/Picture-02-GEN.blend",
+      "scene_sha256": "c39583173a972663011bd5573016fc8642aaf313a043388b184d31ee09fd6f46",
+      "approval_file": "Unit-02-GEN-preview.mp4",
+      "approval_sha256": "2f53ecb3b02c87a31a9228206634ff6a5b7dc7987162888c4cb49f6b59c8149e",
+      "approval_kind": "preview",
+      "approved_at": "2026-12-25T16:31:09-05:00",
+      "spec_tree": "68239409044ff123af5704830a645b6045574f01",
+      "audio": {
+        "type": "external",
+        "rate_hz": 48000,
+        "stereo_sample_frames": 4396800,
+        "local_start_frames": {
+          "B009.wav": 1,
+          "B010.wav": 171,
+          "B011.wav": 316,
+          "B012.wav": 415,
+          "B013.wav": 602,
+          "B014.wav": 824,
+          "B015.wav": 1081,
+          "B016.wav": 1450,
+          "B017.wav": 1696,
+          "B018.wav": 1915,
+          "B019.wav": 2169,
+          "B020.wav": 2464,
+          "B021.wav": 2711
+        }
+      }
+    }
+  ],
+  "libraries_sha256": {
+    "kit/workshop_set.blend": "ec7ac065122f5ac061c0f21ec025bc0844d17c6fe00fee9736838269e56f8b6f",
+    "kit/assets/dictionary.blend": "fb2937dfceecebddf115858c3e4b61a29ebc5b6bf91c9bf5d1ec8b4ea7b7687c",
+    "kit/assets/desk_words.blend": "01b3c22e30fe3d9a99600050f4d6123a363d352fb339982528737b0e26c2b83a",
+    "unit1-build/assets/u1_props.blend": "4ce23bf9417f06159ff9623aae0399d438e01b7b152c0cb8df5a16b3a7c448b8",
+    "unit2-build/assets/u2_props.blend": "234bb5e748006b0a513fb68edd5ab4d04b6006e7375704543825c0b280df5309"
+  }
+}
