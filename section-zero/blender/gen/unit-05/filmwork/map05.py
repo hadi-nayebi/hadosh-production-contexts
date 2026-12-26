@@ -1,4 +1,4 @@
-"""Reversible local bends and identification marks for the two views of print 02."""
+"""Reversible local bends and identification marks for the return after the word study."""
 from fleet import *
 
 def make_bend(k,tip,rgba,mat,local):
@@ -43,5 +43,5 @@ def callouts(tips,cam):
   leader.scale.x=leader.scale.y=.000095
   offset=0 if k in ('speedboat','houseboat','cutter') else spec['fleet'].index(k)
   for o,a in ((tag,1),(leader,.77)):
-   alpha(o,[(690+offset,0),(716+offset,a),(780,a),(810,0),(3135+offset,0),(3160+offset,a),(3214,a),(3235,0)])
-   visible(o,[(691+offset,809),(3136+offset,3234)])
+   alpha(o,[(3135+offset,0),(3160+offset,a),(3214,a),(3235,0)])
+   visible(o,[(3136+offset,3234)])

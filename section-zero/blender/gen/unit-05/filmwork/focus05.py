@@ -1,37 +1,5 @@
-"""Bridge the names on the two exposures with two moving porcelain tags."""
+"""The glow carried over from the terminal."""
 from fleet import *
-
-def bridge(tips):
- sc.frame_set(501)
- for k,samples in spec['guide_tags'].items():
-  # Recover the unit's original lettering, glaze, rim and their small depth offsets.
-  face=ob('Tag | '+k+' • lettering')
-  frame=face.matrix_world.normalized().inverted()
-  root=empty('Callout | '+k,g='04 • Lettering')
-  vec(root,'location',[(f,O+V(xyz)) for f,xyz in samples])
-  root.scale=(.91,)*3
-  con=root.constraints.new('COPY_ROTATION');con.target=sc.camera
-  for part in ('lettering','porcelain','rim','leader'):
-   child=ob('Tag | '+k+' • '+part)
-   q=frame@child.matrix_world
-   rgba=tuple(child.color[:3])+(1.,)
-   solid(child,rgba)
-   if part=='leader':
-    # The shaft and its endpoints share world coordinates, independent of the card's scale.
-    child.data=ob('Shaft | '+k).data;child.color=(.92,.45,.09,1.)
-    child.parent=tips[k]
-    rim=ob('Tag | '+k+' • rim')
-    bounds=[(rim.matrix_basis@V(v)).x for v in rim.bound_box]
-    edge=empty('Leader seat | '+k,g='04 • Lettering');edge.parent=root
-    edge.location.x=(min(bounds) if k=='speedboat' else max(bounds))*.986
-    assert .006 < abs(edge.location.x)<.03,(k,bounds)
-    follow(child,edge);length(child,tips[k],edge)
-    child.scale.x=child.scale.y=.000145
-   else:
-    child.parent=root;child.matrix_basis=q
-   alpha(child,[(201,0),(217,1),(529,1),(544,0)])
-   visible(child,[(202,543)])
- sc.frame_set(1)
 
 def afterglow():
  # Let the incoming warm phosphor dissipate during the first push.
