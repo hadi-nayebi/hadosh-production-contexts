@@ -20,7 +20,12 @@ def bridge(tips):
     # The shaft and its endpoints share world coordinates, independent of the card's scale.
     child.data=ob('Shaft | '+k).data;child.color=(.92,.45,.09,1.)
     child.parent=tips[k]
-    follow(child,root);length(child,tips[k],root)
+    rim=ob('Tag | '+k+' • rim')
+    bounds=[(rim.matrix_basis@V(v)).x for v in rim.bound_box]
+    edge=empty('Leader seat | '+k,g='04 • Lettering');edge.parent=root
+    edge.location.x=(min(bounds) if k=='speedboat' else max(bounds))*.986
+    assert .006 < abs(edge.location.x)<.03,(k,bounds)
+    follow(child,edge);length(child,tips[k],edge)
     child.scale.x=child.scale.y=.000145
    else:
     child.parent=root;child.matrix_basis=q

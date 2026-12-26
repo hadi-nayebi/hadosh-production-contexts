@@ -58,6 +58,13 @@ for f in range(1,last+1):
     arc=o['Bend | '+k];b=arc.data.splines[0].bezier_points;hd=o['Head | '+k]
     check('curve start',(arc.matrix_world@b[0].co-o['Common run'].matrix_world@V((0,0,1))).length,f,.00002)
     check('curve neck',(arc.matrix_world@b[-1].co-hd.matrix_world@V((0,0,-1))).length,f,.00031)
+  if 202<=f<=543:
+   for k in ('houseboat','speedboat'):
+    line=o['Tag | '+k+' • leader'];edge=o['Leader seat | '+k]
+    check('leader seat',(line.matrix_world@V((0,0,1))-edge.matrix_world.translation).length,f,.000025)
+    check('leader origin',(line.matrix_world.translation-o['Tip | '+k].matrix_world.translation).length,f,.000025)
+    tip=edge.parent.matrix_world.inverted()@line.matrix_world.translation
+    check('leader outside card',max(0,abs(edge.location.x)-tip.x*(1 if k=='houseboat' else -1)),f,.0001)
   if f==880:check('handoff alignment',(m.col[2].xyz.normalized()-D4).length,f,.0001)
   if f==last:
    check('alignment',(m.col[2].xyz.normalized()-D4).length,f,.0001)
