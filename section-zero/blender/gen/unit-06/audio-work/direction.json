@@ -1,0 +1,41 @@
+{
+ "film": "Direction",
+ "fps": 30,
+ "audio_hz": 48000,
+ "dimensions": [
+  1280,
+  720
+ ],
+ "units": [
+  {
+   "number": 1,
+   "title": "The workshop",
+   "frames": 1356
+  },
+  {
+   "number": 2,
+   "title": "One number",
+   "frames": 2748
+  },
+  {
+   "number": 3,
+   "title": "Plane and direction",
+   "frames": 4084
+  },
+  {
+   "number": 4,
+   "title": "A third dimension",
+   "frames": 1962
+  },
+  {
+   "number": 5,
+   "title": "What boats share",
+   "frames": 3236
+  },
+  {
+   "number": 6,
+   "title": "A different three",
+   "frames": 2346
+  }
+ ]
+}
