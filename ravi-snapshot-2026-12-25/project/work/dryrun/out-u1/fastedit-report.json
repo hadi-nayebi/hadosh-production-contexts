@@ -1,0 +1,49 @@
+{
+  "unit": 1,
+  "local_frames": [
+    600,
+    609
+  ],
+  "render_window_local": [
+    600,
+    609
+  ],
+  "timings": {
+    "edit_s": 0.0,
+    "render_s": 58.7,
+    "render_frames": 10,
+    "splice_s": 8.23,
+    "verify_s": 8.83,
+    "total_s": 76.0
+  },
+  "targets": {
+    "film": {
+      "output": "/home/hatch/workspace/projects/section-zero-blender/work/dryrun/out-u1/film13-edited.mp4",
+      "window_frames": [
+        501,
+        750
+      ],
+      "verify": {
+        "frames_orig": 15540,
+        "frames_new": 15540,
+        "count_ok": true,
+        "method": "packets + decoded joins",
+        "outside_packets_changed": 0,
+        "join_region": [
+          251,
+          1000
+        ],
+        "join_region_decoded_changed_outside_window": 0,
+        "outside_changed": 0,
+        "outside_first_bad": [],
+        "inside_changed": 250,
+        "inside_range": [
+          501,
+          750
+        ],
+        "audio_identical": true,
+        "ok": true
+      }
+    }
+  }
+}

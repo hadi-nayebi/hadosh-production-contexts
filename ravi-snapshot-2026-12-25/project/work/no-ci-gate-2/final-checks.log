@@ -1,0 +1,18 @@
+cpulock: critical waited 13.6s
+== selftest_draft
+ALL PASS: 471/471
+== test_build_no_ci_gate (build_unit import ci inside try)
+BUILD OK
+PASS ORIGINAL build_unit with fresh CI: reaches BUILD OK (harness itself sound)
+NO-CI-GATE BUILD PROOF PASS 12/12
+== test_chunk_stills
+ALL PASS
+== unit2 dry run
+rc=0
+  census dictionary kit/assets/dictionary.blend objects=40 materials=15 collections=1
+  census sets       kit/workshop_set.blend objects=639 materials=70 collections=11
+== preflight
+  python3 kit/preflight_build.py --ci               # selftest (CI gate, kit/ci.py)
+Run it before every GEN admission, after the last spec/kit edit:
+  python3 kit/preflight_build.py unit2-build/spec
+

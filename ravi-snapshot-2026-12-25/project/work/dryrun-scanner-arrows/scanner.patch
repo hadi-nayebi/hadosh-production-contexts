@@ -1,0 +1,447 @@
+--- dryrun_build.patched-orig.py	2026-12-26 02:11:20.311425886 +0000
++++ kit/dryrun_build.py	2026-12-26 02:17:16.971120109 +0000
+@@ -552,6 +552,7 @@
+         self.shape_keys = None
+         self.dof = types.SimpleNamespace(use_dof=False)
+         self.splines = FakeSplines()
++        self.materials = FakeSlots()
+ 
+ 
+ class FakePointList:
+@@ -811,6 +812,18 @@
+     def __iter__(self):
+         return iter(list(self._items))
+ 
++    def load(self, filepath, check_existing=False):
++        if 'load' not in (_bpy_api()['blend_data'].get(self.kind) or {}).get('functions', ()):
++            raise AttributeError('bpy.data.%s has no load() in Blender %s' % (self.kind, _bpy_api()['blender']))
++        name = os.path.basename(filepath)
++        if check_existing:
++            for i in self._items:
++                if getattr(i, 'filepath', None) == filepath:
++                    return i
++        item = self.factory(name)
++        item.filepath = filepath
++        return self.add(item)
++
+     def remove(self, item, do_unlink=False):
+         if item in self._items:
+             self._items.remove(item)
+@@ -992,6 +1005,26 @@
+         pass
+ 
+ 
++_BPY_API = []
++
++
++def _bpy_api():
++    """Slice of Blender's real RNA (kit/bpy_api_4_3.json, written by kit/gen_bpy_api.py inside Blender
++    4.3.2 --factory-startup): registries + their RNA functions, owners of ID-collection attributes,
++    obdata types with material slots. The scanner classifies against it; missing/malformed fails closed."""
++    if not _BPY_API:
++        api = json.load(open(os.path.join(KIT, 'bpy_api_4_3.json')))
++        for k in ('blender', 'blend_data', 'coll_owners', 'obdata_types'):
++            if not api.get(k):
++                raise RuntimeError('bpy_api_4_3.json: missing %s' % k)
++        _BPY_API.append(api)
++    return _BPY_API[0]
++
++
++class FakeSlots(list):
++    """obdata.materials (IDMaterials): a slot list -- append/pop/clear, no name lookup."""
++
++
+ def make_bpy():
+     bpy = types.ModuleType('bpy')
+     data = types.SimpleNamespace()
+@@ -1005,6 +1038,11 @@
+     data.curves = FakeRegistry('curves', lambda name, *a: FakeDataBlock(name), bpy)
+     data.node_groups = FakeRegistry('node_groups', lambda name, t=None: _node_group(name), bpy)
+     data.libraries = types.SimpleNamespace(load=lambda path, link=True: _LibrariesLoad(bpy, path))
++    # every other real Blender registry (bpy_api): created/loaded-local only, never census-seeded;
++    # a misspelt registry does not exist here either
++    for attr in _bpy_api()['blend_data']:
++        if not hasattr(data, attr):
++            setattr(data, attr, FakeRegistry(attr, lambda name, *a: FakeDataBlock(name), bpy))
+     scene = FakeScene()
+     bpy.context = types.SimpleNamespace(scene=scene,
+                                         view_layer=scene.view_layers[0])
+@@ -1743,6 +1781,33 @@
+         ('library_dst', 'materials'): {'index', 'count'},
+         ('library_dst', 'collections'): {'index', 'count'}}
+ 
++    api = _bpy_api()
++    # obdata (Mesh/Curve/... per RNA): material SLOT list, not a name registry
++    _slot_fns = set()
++    for st in api['obdata_types']:
++        _slot_fns |= set((api['coll_owners']['materials'].get(st) or {}).get('functions', ()))
++    for _a, _r in api['blend_data'].items():
++        if _r['type'] in api['obdata_types']:
++            id_element.setdefault(_a, 'obdata')
++    id_valid['obdata'] = {'materials'}
++    id_cls[('obdata', 'materials')] = ('obdata material slots (%s IDMaterials: slot list, no name '
++                                       'lookup)' % '/'.join(api['obdata_types']))
++    id_method_valid[('obdata', 'materials')] = _prop_coll | _slot_fns
++    id_valid['layer_collection'] = {'children'}
++    id_cls[('layer_collection', 'children')] = ('view-layer collection tree (LayerCollection.children '
++                                                'mirrors scene collections, no name lookup)')
++    id_method_valid[('layer_collection', 'children')] = _prop_coll
++    # RNA owner -> receiver kind, for an attribute only ONE kind owns (all_objects: Collection only);
++    # libraries.load src/dst are not RNA and are tracked by provenance, so only attrs bpy_lib lacks
++    _owner_kind = {'Collection': 'collection', 'Scene': 'scene', 'Object': 'object',
++                   'LayerCollection': 'layer_collection'}
++    _owner_kind.update({t: 'obdata' for t in api['obdata_types']})
++    unique_owner = {}
++    for _a, _owners in api['coll_owners'].items():
++        _k = {_owner_kind.get(o) for o in _owners}
++        if len(_k) == 1 and None not in _k and _a not in ('objects', 'materials', 'collections'):
++            unique_owner[_a] = _k.pop()
++
+     def idcoll_cls(kind, attr):
+         if attr in id_valid.get(kind, ()):
+             return id_cls[(kind, attr)]
+@@ -1750,9 +1815,143 @@
+     if sources is None:
+         sources = {m + '.py': open(os.path.join(KIT, m + '.py')).read()
+                    for m in _builder_modules()}
++    # every function each scanned module defines, with its positional/keyword parameter names:
++    # handing bpy to one whose matching parameter is literally `bpy` keeps every lookup inside the
++    # callee scanned (its `bpy` is the default alias); any other callee is an escape
++    func_params = {}
++    for fname in sources:
++        mod = fname[:-3] if fname.endswith('.py') else fname
++        for fn in ast.walk(ast.parse(sources[fname])):
++            if isinstance(fn, (ast.FunctionDef, ast.AsyncFunctionDef)):
++                a = fn.args
++                func_params.setdefault(mod, {}).setdefault(fn.name, []).append(
++                    ([x.arg for x in list(a.posonlyargs) + list(a.args)],
++                     {x.arg for x in list(a.posonlyargs) + list(a.args) + list(a.kwonlyargs)}))
+     sites = []
+     for fname in sorted(sources):
+         tree = ast.parse(sources[fname])
++        this_mod = fname[:-3] if fname.endswith('.py') else fname
++        mod_alias, from_func = {}, {}
++        for node in ast.walk(tree):
++            if isinstance(node, ast.Import):
++                for a in node.names:
++                    if a.name in func_params:
++                        mod_alias[a.asname or a.name] = a.name
++            elif isinstance(node, ast.ImportFrom) and node.module in func_params and node.level == 0:
++                for a in node.names:
++                    from_func[a.asname or a.name] = (node.module, a.name)
++
++        def bpy_handoff(node, call):
++            """'<mod>.<fn>' when `node` (bpy) is passed to a scanned kit function whose matching
++            parameter is named bpy in EVERY definition of that name; None otherwise."""
++            f = call.func
++            if isinstance(f, ast.Name):
++                mod, fn = from_func.get(f.id, (this_mod, f.id))
++            elif isinstance(f, ast.Attribute) and isinstance(f.value, ast.Name) \
++                    and f.value.id in mod_alias:
++                mod, fn = mod_alias[f.value.id], f.attr
++            else:
++                return None
++            defs = func_params.get(mod, {}).get(fn)
++            if not defs:
++                return None
++            for pos, allp in defs:
++                if node in call.args:
++                    i = call.args.index(node)
++                    if any(isinstance(x, ast.Starred) for x in call.args[:i + 1]) \
++                            or i >= len(pos) or pos[i] != 'bpy':
++                        return None
++                else:
++                    kw = [k.arg for k in call.keywords if k.value is node]
++                    if kw != ['bpy'] or 'bpy' not in allp:
++                        return None
++            return '%s.%s' % (mod, fn)
++
++        def literal_args(node):
++            """getattr(obj, name): `name` is a parameter of the enclosing function, that function is
++            used ONLY as a direct call in this module, and every call passes a str literal there that
++            bpy_api says is an Object property and not a collection. Returns the literals or None."""
++            arg = node.args[1]
++            if not isinstance(arg, ast.Name):
++                return None
++            fn = parents.get(id(node))
++            while fn is not None and not isinstance(fn, (ast.FunctionDef, ast.AsyncFunctionDef)):
++                fn = parents.get(id(fn))
++            if fn is None:
++                return None
++            pos = [a.arg for a in list(fn.args.posonlyargs) + list(fn.args.args)]
++            if arg.id not in pos:
++                return None
++            for sub in ast.walk(fn):    # parameter never reassigned inside
++                if isinstance(sub, ast.Name) and sub.id == arg.id \
++                        and isinstance(sub.ctx, (ast.Store, ast.Del)):
++                    return None
++            i, lits, calls = pos.index(arg.id), set(), 0
++            oprops = api.get('object_props') or {}
++            for fname2, src2 in sources.items():
++                for n2 in ast.walk(ast.parse(src2) if fname2 != fname else tree):
++                    ref = isinstance(n2, ast.Name) and n2.id == fn.name \
++                        or isinstance(n2, ast.Attribute) and n2.attr == fn.name
++                    if not ref or isinstance(getattr(n2, 'ctx', None), ast.Store):
++                        continue
++                    if fname2 != fname:
++                        return None     # referenced from another module: callers unproven
++                    call = parents.get(id(n2))
++                    if not (isinstance(call, ast.Call) and call.func is n2):
++                        return None     # passed/stored: callers unproven
++                    calls += 1
++                    if any(isinstance(x, (ast.Starred,)) for x in call.args) \
++                            or any(k.arg is None for k in call.keywords):
++                        return None
++                    val = call.args[i] if i < len(call.args) else next(
++                        (k.value for k in call.keywords if k.arg == arg.id), None)
++                    if not (isinstance(val, ast.Constant) and isinstance(val.value, str)):
++                        return None
++                    if oprops.get(val.value) in (None, 'COLLECTION', 'POINTER'):
++                        return None
++                    lits.add(val.value)
++            return lits if calls else None
++
++        def container_registry_iter(node):
++            """want = ((bpy.data.X, ...), ...); for reg, ... in want: ... -- the registry reaches code
++            only through for-unpack variables that are themselves only iterated or `in`-tested:
++            classified as registry iteration. Any other use of the container or variable -> None."""
++            inner = parents.get(id(node))
++            if not isinstance(inner, (ast.Tuple, ast.List)):
++                return False
++            pos = inner.elts.index(node)
++            outer = parents.get(id(inner))
++            if not isinstance(outer, (ast.Tuple, ast.List)):
++                return False
++            asg = parents.get(id(outer))
++            if not (isinstance(asg, ast.Assign) and asg.value is outer and len(asg.targets) == 1
++                    and isinstance(asg.targets[0], ast.Name)):
++                return False
++            w = asg.targets[0].id
++            loops = []
++            for n2 in ast.walk(tree):
++                if isinstance(n2, ast.Name) and n2.id == w and isinstance(n2.ctx, ast.Load):
++                    lp = parents.get(id(n2))
++                    if not (isinstance(lp, (ast.For, ast.comprehension)) and lp.iter is n2
++                            and isinstance(lp.target, ast.Tuple) and len(lp.target.elts) > pos
++                            and isinstance(lp.target.elts[pos], ast.Name)):
++                        return False
++                    loops.append(lp)
++            if not loops:
++                return False
++            for lp in loops:
++                v = lp.target.elts[pos].id
++                scope = lp if isinstance(lp, ast.For) else parents.get(id(lp))
++                for n3 in ast.walk(scope):
++                    if isinstance(n3, ast.Name) and n3.id == v and isinstance(n3.ctx, ast.Load):
++                        up = parents.get(id(n3))
++                        if isinstance(up, (ast.For, ast.comprehension)) and up.iter is n3:
++                            continue
++                        if isinstance(up, ast.Compare) and n3 in up.comparators \
++                                and all(isinstance(o, (ast.In, ast.NotIn)) for o in up.ops):
++                            continue
++                        return False
++            return True
+         parents = {}
+         for node in ast.walk(tree):
+             for child in ast.iter_child_nodes(node):
+@@ -1779,7 +1978,9 @@
+                        'col': 'collection', 'parent_coll': 'collection',
+                        'ov_coll': 'collection', 'set_coll': 'collection',
+                        'src': 'library_src', 'dst': 'library_dst',
+-                       'ctl': 'object'}
++                       'ctl': 'object', 'root': 'object', 'obj': 'object',
++                       'out_coll': 'collection', 'lc': 'layer_collection'}
++        func_kinds = {}
+ 
+         def set_kind(name, kind):
+             if not kind:
+@@ -1853,6 +2054,10 @@
+                     return 'view_layer'
+                 return param_kinds.get(node.id)
+             if isinstance(node, ast.Attribute):
++                if node.attr == 'data' and resolve(node.value) is None:
++                    return 'obdata'        # Object.data (not bpy.data)
++                if node.attr == 'layer_collection':
++                    return 'layer_collection'
+                 if node.attr in ('collection', 'instance_collection'):
+                     return 'collection'
+                 if node.attr == 'scene':
+@@ -1869,6 +2074,8 @@
+                 return None
+             if isinstance(node, ast.Call):
+                 f = node.func
++                if isinstance(f, ast.Name) and f.id in func_kinds:
++                    return func_kinds[f.id]
+                 if isinstance(f, ast.Attribute) and f.attr in helper_returns:
+                     return helper_returns[f.attr]
+                 if isinstance(f, ast.Name) and f.id in helper_returns:
+@@ -1916,6 +2123,8 @@
+             if attr == 'children_recursive':
+                 return 'collection' if kind == 'collection' else 'object'
+             if attr == 'children':
++                if kind == 'layer_collection':
++                    return 'layer_collection'
+                 return 'collection' if kind == 'collection' else 'object'
+             return id_element.get(attr)
+ 
+@@ -1942,7 +2151,7 @@
+                 return None
+             if resolve(base_node) in (('data',),):
+                 return None
+-            return ('idcoll', expr_kind(base_node) or 'unknown', attr)
++            return ('idcoll', expr_kind(base_node) or unique_owner.get(attr, 'unknown'), attr)
+ 
+         def resolve(node):
+             """Token for a bpy/data/context/registry/helper/idcoll
+@@ -2061,6 +2270,17 @@
+                                 if set_kind(elt.id, expr_kind(val)):
+                                     changed = True
+                 elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
++                    rk = set()
++                    for sub in ast.walk(node):
++                        if isinstance(sub, ast.Return):
++                            if sub.value is None or isinstance(sub.value, ast.Constant) \
++                                    and sub.value.value is None:
++                                continue
++                            rk.add(expr_kind(sub.value))
++                    if len(rk) == 1 and None not in rk \
++                            and func_kinds.get(node.name) != next(iter(rk)):
++                        func_kinds[node.name] = next(iter(rk))
++                        changed = True
+                     for sub in ast.walk(node):
+                         if isinstance(sub, ast.Return) and sub.value:
+                             tok = resolve(sub.value)
+@@ -2095,8 +2315,29 @@
+             consumed.add(id(node))
+ 
+         def registry_cls(tok, how):
+-            return registry.get((tok[1], how),
+-                                'UNCLASSIFIED bpy.data.%s %s' % (tok[1], how))
++            hit = registry.get((tok[1], how))
++            if hit:
++                return hit
++            if how in ('get', 'getitem', 'iter', 'contains'):
++                for lk in ('get', 'getitem', 'iter', 'contains'):
++                    if (tok[1], lk) in registry and 'census' in registry[(tok[1], lk)]:
++                        return registry[(tok[1], lk)]
++            rd = api['blend_data'].get(tok[1])
++            if rd is None:
++                return 'UNCLASSIFIED bpy.data.%s %s (not a Blender %s registry)' % (
++                    tok[1], how, api['blender'])
++            if how in ('get', 'getitem', 'iter', 'contains'):
++                return ('uncensused lookup bpy.data.%s (builder-made/loaded %s only; '
++                        'library-linked %s not in census)' % (tok[1], rd['type'], rd['type']))
++            if how not in rd['functions']:
++                return 'UNCLASSIFIED bpy.data.%s %s (not an RNA function of %s)' % (
++                    tok[1], how, rd['type'])
++            cls = {'new': 'created local (bpy.data.%s.new)',
++                   'new_from_object': 'created local (bpy.data.%s.new_from_object)',
++                   'remove': 'created local removal (bpy.data.%s.remove)',
++                   'load': 'file load (bpy.data.%s.load: kit/spec path, not census)'}.get(how)
++            return cls % tok[1] if cls else \
++                'UNCLASSIFIED bpy.data.%s %s (RNA function with no seeding class)' % (tok[1], how)
+ 
+         for node in ast.walk(tree):
+             # every ID-collection attribute occurrence on a non-registry
+@@ -2113,7 +2354,11 @@
+                         and not (isinstance(node.args[1], ast.Constant)
+                                  and isinstance(node.args[1].value, str)):
+                     kind = expr_kind(node.args[0])
+-                    if kind in id_valid:
++                    lits = literal_args(node) if kind == 'object' else None
++                    if lits:
++                        site(node, 'object property read (getattr literal from every caller: '
++                                   '%s; RNA non-collection)' % ','.join(sorted(lits)))
++                    elif kind in id_valid:
+                         site(node, 'UNCLASSIFIED computed getattr on %s '
+                                    'receiver' % kind)
+                 if _computed_getattr_callable(f) or (
+@@ -2233,6 +2478,17 @@
+             if tok[0] == 'registry_method':
+                 site(node, registry_cls(('registry', tok[1]), tok[2]))
+                 continue
++            call = parents.get(id(parent)) if isinstance(parent, ast.keyword) else parent
++            if tok == ('bpy',) and isinstance(call, ast.Call) and (
++                    node in call.args or any(k.value is node for k in call.keywords)):
++                callee = bpy_handoff(node, call)
++                if callee:
++                    site(node, 'bpy handed to scanned kit function (param bpy): %s' % callee,
++                         what='bpy')
++                    continue
++            if tok[0] == 'registry' and container_registry_iter(node):
++                site(node, registry_cls(tok, 'iter'))
++                continue
+             if tok[0] == 'idcoll':
+                 # bare ID-collection expression no classified parent
+                 # consumed (passed to an unknown function, stored, ...)
+@@ -2472,7 +2728,57 @@
+          "import bpy\nx = getattr(bpy.data, kind)\n", True),
+         ('bare registry to unknown function',
+          "import bpy\nfoo(bpy.data.objects)\n", True),
+-        ('unknown registry', "import bpy\nx = bpy.data.meshes.get('a')\n", True),
++        ('misspelt registry', "import bpy\nx = bpy.data.meshs.get('a')\n", True),
++        ('misspelt registry new', "import bpy\nx = bpy.data.meshs.new('a')\n", True),
++        ('not-a-Blender registry', "import bpy\nx = bpy.data.widgets.new('a')\n", True),
++        ('RNA-absent registry method (fonts has load, not new)',
++         "import bpy\nx = bpy.data.fonts.new('a')\n", True),
++        ('RNA function with no seeding class', "import bpy\nbpy.data.meshes.tag(True)\n", True),
++        ('real registry new (KIT-DRYRUN-SCANNER-ARROWS)',
++         "import bpy\nme = bpy.data.meshes.new('a')\n", False),
++        ('font file load', "import bpy\nf = bpy.data.fonts.load(p, check_existing=True)\n", False),
++        ('uncensused registry lookup', "import bpy\nx = bpy.data.meshes.get('a')\n", False),
++        ('census registry get (collections)', "import bpy\nx = bpy.data.collections.get('a')\n",
++         False),
++        ('obdata slots from meshes.new',
++         "import bpy\nme = bpy.data.meshes.new('a')\nme.materials.append(m)\n", False),
++        ('obdata slots via Object.data', "import bpy\nob.data.materials.append(m)\n", False),
++        ('obdata slots via function return',
++         "import bpy\ndef mk():\n    return bpy.data.meshes.new('a')\nme = mk()\n"
++         "me.materials.append(m)\n", False),
++        ('obdata slots invalid method', "import bpy\nob.data.materials.link(m)\n", True),
++        ('obdata via bpy.data is the registry, not slots',
++         "import bpy\nbpy.data.materials.append(m)\n", True),
++        ('unknown receiver materials', "import bpy\nthing.materials.append(m)\n", True),
++        ('bpy to local function param bpy',
++         "import bpy\ndef f(bpy, n):\n    return bpy.data.objects.get(n)\nf(bpy, 'a')\n", False),
++        ('bpy to local function keyword bpy',
++         "import bpy\ndef f(n, bpy=None):\n    return bpy.data.objects.get(n)\nf('a', bpy=bpy)\n",
++         False),
++        ('bpy to local function param renamed (escape)',
++         "import bpy\ndef f(b, n):\n    return b.data.objects.get(n)\nf(bpy, 'a')\n", True),
++        ('bpy to unknown function', "import bpy\nfoo(bpy)\n", True),
++        ('bpy to starred call', "import bpy\ndef f(bpy):\n    pass\nf(*xs, bpy)\n", True),
++        ('bpy stored in container', "import bpy\nxs = [bpy]\n", True),
++        ('registry container iterated via unpack',
++         "import bpy\nwant = ((bpy.data.node_groups, 'n'),)\nfor reg, n in want:\n"
++         "    x = [i for i in reg]\n", False),
++        ('registry container unpack then get (escape)',
++         "import bpy\nwant = ((bpy.data.node_groups, 'n'),)\nfor reg, n in want:\n"
++         "    x = reg.get(n)\n", True),
++        ('registry container passed on (escape)',
++         "import bpy\nwant = ((bpy.data.node_groups, 'n'),)\nfoo(want)\n", True),
++        ('getattr literal non-collection from every caller',
++         "def w(obj, path):\n    v = list(getattr(obj, path))\nw(o, 'location')\nw(o, 'scale')\n",
++         False),
++        ('getattr literal collection prop (escape)',
++         "def w(obj, path):\n    v = list(getattr(obj, path))\nw(o, 'location')\n"
++         "w(o, 'users_collection')\n", True),
++        ('getattr non-literal caller (escape)',
++         "def w(obj, path):\n    v = list(getattr(obj, path))\nw(o, p)\n", True),
++        ('getattr function passed as callback (escape)',
++         "def w(obj, path):\n    v = list(getattr(obj, path))\nw(o, 'location')\ncb = w\n", True),
++        ('layer collection children', "for c in vl.layer_collection.children: pass\n", False),
+         ('unknown registry method',
+          "import bpy\nx = bpy.data.objects.frobnicate('a')\n", True),
+         ('unknown bpy attribute', "import bpy\nx = bpy.types.Object\n", True),
+@@ -2497,7 +2803,10 @@
+         'src': ('library_src', {'objects', 'materials', 'collections'}),
+         'dst': ('library_dst', {'objects', 'materials', 'collections'}),
+         'ctl': ('object', {'children_recursive', 'children'}),
+-        'thing': ('unknown', set()),
++        # RNA (bpy_api): an attribute ONE struct owns fixes the receiver kind -- all_objects only on
++        # Collection, view_layers only on Scene; every other attribute on an unknown receiver stays
++        # UNCLASSIFIED
++        'thing': ('unknown', {'all_objects', 'view_layers'}),
+     }
+     uses = {
+         'iter': 'x = list({r}.{a})\n',

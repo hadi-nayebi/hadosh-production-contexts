@@ -1,0 +1,77 @@
+{
+  "unit": 6,
+  "local_frames": [
+    1499,
+    1521
+  ],
+  "render_window_local": [
+    1499,
+    1521
+  ],
+  "timings": {
+    "edit_s": 1.9,
+    "render_s": 3.22,
+    "render_frames": 23,
+    "splice_s": 10.0,
+    "verify_s": 13.41,
+    "total_s": 29.02
+  },
+  "targets": {
+    "unit": {
+      "output": "/home/hatch/workspace/projects/section-zero-blender/work/dryrun/out/unit6-cut13-edited.mp4",
+      "window_frames": [
+        1421,
+        1670
+      ],
+      "verify": {
+        "frames_orig": 2340,
+        "frames_new": 2340,
+        "count_ok": true,
+        "method": "packets + decoded joins",
+        "outside_packets_changed": 0,
+        "join_region": [
+          1171,
+          1755
+        ],
+        "join_region_decoded_changed_outside_window": 0,
+        "outside_changed": 0,
+        "outside_first_bad": [],
+        "inside_changed": 250,
+        "inside_range": [
+          1421,
+          1670
+        ],
+        "audio_identical": true,
+        "ok": true
+      }
+    },
+    "film": {
+      "output": "/home/hatch/workspace/projects/section-zero-blender/work/dryrun/out/film13-edited.mp4",
+      "window_frames": [
+        14621,
+        14870
+      ],
+      "verify": {
+        "frames_orig": 15540,
+        "frames_new": 15540,
+        "count_ok": true,
+        "method": "packets + decoded joins",
+        "outside_packets_changed": 0,
+        "join_region": [
+          14371,
+          14955
+        ],
+        "join_region_decoded_changed_outside_window": 0,
+        "outside_changed": 0,
+        "outside_first_bad": [],
+        "inside_changed": 250,
+        "inside_range": [
+          14621,
+          14870
+        ],
+        "audio_identical": true,
+        "ok": true
+      }
+    }
+  }
+}
