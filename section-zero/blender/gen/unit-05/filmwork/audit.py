@@ -119,9 +119,16 @@ for f in range(1,last+1):
    first_grid=o['Origin grid | first map']
    if f>=first_grid['full_window'][1] and not first_grid.hide_render:
     check('near-black grid on exit',int(first_grid['grid_alpha']<.045),f,0)
+   if f==531:
+    entry_vec=m.col[2].xyz.copy()
+    raised_pts={k:o['Tip | '+k].matrix_world.translation.copy() for k in names}
+   if 531<=f<=769:
+    check('camera while local axes visible',(m.col[2].xyz-entry_vec).length,f,1e-5)
+    for k in names:check('rigid fleet while grid visible',(o['Tip | '+k].matrix_world.translation-raised_pts[k]).length,f,1e-5)
+   if 769<=f<=941:check('rotating grid in alignment',int(not first_grid.hide_render),f,0)
    u,b,c,v=A['second_flash']
    check('second print outside exposure',int((f<=u or f>=v) and not shutter.hide_render),f,0)
-   if b<=f<=c:check('missing print',int(shutter.hide_render or shutter.color[3]<.93),f,0)
+   if b<=f<=c:check('missing print',int(shutter.hide_render or abs(shutter.color[3]-A['second_opacity'])>.01),f,0)
    if f==205 or u<=f<=v:
     layer='flat_tips' if f==205 else 'raised_pins'
     pins=A[layer]

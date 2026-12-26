@@ -1,0 +1,29 @@
+{
+  "unit": 5,
+  "previous_line": "Their fourth coordinate is identical. Here we magnify the differences in the other three.",
+  "line": "In higher dimensions, they share a direction perpendicular to all three. Here, we magnify their differences.",
+  "approximate_speech_seconds": [
+    60.37,
+    65.64
+  ],
+  "changed_audio_seconds": [
+    59.904,
+    65.94133333333333
+  ],
+  "mix": "Align the previous voice at its original sample offsets. Reduce the old center voice, preserve the existing stereo bed and add the new reading. The two breath commas and sentence gap are shortened. The new take plays at 1.075 times its original pace with pitch preserved.",
+  "rebuild": "python3 audio-work/voice/revise.py",
+  "checks": {
+    "word_match": "Verified on the source take and final mix using local speech recognition and listening.",
+    "sample_rate_hz": 48000,
+    "channels": 2,
+    "presented_samples_per_channel": 5177600,
+    "aac_packets_unchanged": 4775,
+    "aac_packets_total": 5058,
+    "previous_program_LUFS": -14.7,
+    "program_LUFS": -14.7,
+    "program_true_peak_dBTP": -1.9,
+    "previous_cue_LUFS": -15.2,
+    "cue_LUFS": -15.0,
+    "cue_true_peak_dBTP": -2.2
+  }
+}

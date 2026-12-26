@@ -1,25 +1,36 @@
-# Direction · What boats share · Unit 5 R3
+# Direction · What boats share · Unit 5 R4
 
-Open `filmwork/unit5-build/Picture-05-GEN.blend` in Blender 4.3.2. The editable picture spans all 3,236 frames. The review uses recording A and runs for 1 minute 47.87 seconds. The R3 edit ends at 45 seconds. The picture from frame 1351 through frame 3236 and the complete audio track are protected against changes in this revision.
+Open `filmwork/unit5-build/Picture-05-GEN.blend` in Blender 4.3.2 after extracting the whole archive. Keep the folders together so Blender can find the shared meshes, typefaces and grid. The editable scene spans 3,236 frames at 30 fps. The review runs 1 minute 47.87 seconds and uses recording A.
 
-## Opening
+## The opening and the reveal
 
-The amber dot becomes the first workshop photograph. Twelve colored arrows trace the ink, then the paper recedes and fades beneath them. The 34.46° view of the flat map lowers to 18° as speed gets a vertical axis. The cutter separates from the houseboat during that lift. At about 18 seconds the second photograph briefly appears behind the thirteen arrows at a fixed scale. The names printed in the two photographs stay with the paper. The computer diagram carries no additional names, flags, leaders or vertical projections.
+The amber dot grows into the first workshop photograph. Twelve arrows rise from their printed positions and the photograph fades away. The view lowers from 34.46° to 18° as speed gains a vertical axis. The cutter separates from the houseboat. At about 18 seconds the second photograph fades in behind the thirteen arrows at a fixed scale. Its opacity peaks at 70% for just under half a second, then eases back to zero. The printed boat names disappear with the photograph. No additional flags or leaders follow the arrows.
 
-During the change of view the camera comes onto the mean direction. Its three equal absolute components give an elevation of 35.26°. The tails then travel down this sightline while the tips remain readable. The local grid leaves before that transfer. From frame 1085 the camera slowly reveals a 118-pixel gap between the two centers. From frame 1196 a faster withdrawal opens the gap to approximately 712 pixels by frame 1351. The distant grid is viewed from 18.54° above its plane.
+The first grid fades out by frame 765, before the camera turns toward the mean direction. The two origins line up in this view at 35.26°. The tails move along the line of sight while the tips remain in place on screen. From frame 1085 the camera slowly opens a 118-pixel gap between the centers. At frame 1196 the camera begins a faster withdrawal. The gap reaches about 712 pixels by frame 1351. The distant grid is viewed from 18.54° above its plane.
 
-The later bends, the boat drawings, the word study and the return to the labeled map continue from R2. The final frame supplies the Unit 6 entrance.
+From frame 1351 through 3236, every decoded picture matches R2. This preserves the bends, the boat drawings, the word study and the return to the labeled map that leads into Unit 6.
 
-## Editing the shot
+## Narration
 
-- `filmwork/unit5-build/spec/map.json` holds the print landmarks in the original 800 × 450 coordinate system, the frame windows, the grid cues and the later callouts. Change the landmarks when replacing a photograph.
-- `filmwork/unit5-build/spec/camera.json` contains the opening radii and reveal distance. The orbit rows give frame, azimuth, elevation, radius and target distance toward the distant origin.
-- `filmwork/opening05.py` reconstructs the two projected layouts in 3D. It also controls the two exposures, the lift and the physical camera move. `focus05.py` carries the terminal glow. `build05.py` assembles the fleet and word study. `map05.py` controls the bends and the return lettering. `hubgrid.py` builds the horizontal grids and dashed axes.
-- `filmwork/audit.py` checks the reopened scene on every frame. It tests the registration of both sets of tips, fixed photo corners, the absence of added callouts, the two camera speeds, the shaft attachments and the grid timing. The results are in `filmwork/unit5-build/transforms.json`.
+Recording A has a replacement at about 1:00–1:06.
 
-## Rebuild this review
+> In higher dimensions, they share a direction perpendicular to all three. Here, we magnify their differences.
 
-Use a fresh extraction, keeping all relative paths intact. Use Blender 4.3.2, FFmpeg with libx264, Python 3.10 or later, NumPy and flock. The two files in `R2` are the prior approved picture and review used to preserve the later footage. Their hashes are checked before encoding.
+The existing stereo bed continues underneath. The timing of all 5,058 AAC packets is unchanged. The 283 changed packets are confined to this cue. The previous A mix and both readings are included under `audio-work/voice`. The alternate B and C mixes retain their earlier narration.
+
+The revised A mix is ready to use. To rebuild it offline in a working copy, install NumPy, SciPy and FFmpeg and run `python3 audio-work/voice/revise.py`. The script writes `audio-work/Unit-05A.m4a`. See `audio-work/voice/cue.json` for timing, levels and checksums.
+
+## Editing and continuity
+
+- `filmwork/unit5-build/spec/map.json` contains photograph landmarks in 800 × 450 coordinates, exposure windows, grid cues and callouts. Update the landmarks if a photograph changes. `filmwork/unit5-build/spec/camera.json` holds the camera path.
+- `filmwork/opening05.py` controls the exposures, lift and reveal. `filmwork/build05.py` assembles the fleet and word study. `filmwork/map05.py` controls the bends and return lettering. `filmwork/hubgrid.py` draws the grid and dashed axes.
+- `filmwork/concept_space.py` links the common origin and arrow meshes from `filmwork/sources/Concepts.blend`. Unit 5 introduces boatness. Unit 6 adds the house direction to this same space. `filmwork/concept-space.json` records the origin, common radius of 1.023 scene units, wide view and thirteen planned directions.
+- The linked library is ready to use. `filmwork/library_build.py` extracts its six mesh profiles from the fleet source. Only run this script when deliberately replacing the shared library. Verify the new meshes and update the library digest in `filmwork/concept-space.json` wherever the library is used.
+- `filmwork/audit.py` inspects the reopened scene. It checks the alignment of the arrow tips with both photographs, the fixed corners of the second image, the absence of added callouts, camera speeds, shaft attachments and grid timing. The saved results are in `filmwork/unit5-build/transforms.json`.
+
+## Rebuild the review
+
+Run these commands from a fresh extraction on Linux with Blender 4.3.2, Python 3.10 or later, NumPy, FFmpeg with libx264, FFprobe and flock. The two reference movies under `R2` supply the protected footage. The finishing script verifies their hashes.
 
 ```bash
 sha256sum -c SHA256SUMS
@@ -30,11 +41,13 @@ bash filmwork/render_chunks.sh 5 1 1350
 python3 filmwork/preserve.py filmwork handover05 --previous R2 --prefix-only
 ```
 
-The 1280 × 720 review uses 960 × 540 Cycles renders with four samples and five-frame holds on a 30 fps timeline. It has 270 new poses and 378 preserved poses, with one frame for the final hold. A full-rate render is a separate production step. The finishing script checks every protected decoded frame, the original audio packets and seeks across the join. It also looks for black grid lines in the opening. The render scripts refresh the linked shader at each pose to avoid intermittent dark frames. See `checks/preservation.json`. The two stills under `checks` come from the decoded review.
+The result is `handover05/Unit-05-review.mp4`. This 1280 × 720 preview uses 960 × 540 Cycles renders with four samples and six poses per second. Each pose occupies five frames except for the one-frame final hold. The opening contributes 270 poses and the protected section contributes 378. A full-rate render is a separate production step.
 
-## Future edits beyond 45 seconds
+The `checks` folder contains the decoded first and last pictures, cadence measurements, audio and video checks, and the preservation report. The report covers all 1,886 protected pictures, audio packet changes, random access across the join and a check for dark grid artifacts.
 
-To render the entire scene from scratch for a later revision, use a clean extraction and run the following after the build and audit. This route includes changes in the second half. For recording B or C, change the variant, filename and verification mix together.
+## Future picture edits beyond 45 seconds
+
+To include changes to the later footage, start with a clean extraction and run the build and audit above. Then use these commands for a fresh render of the entire unit.
 
 ```bash
 bash filmwork/render_chunks.sh 5

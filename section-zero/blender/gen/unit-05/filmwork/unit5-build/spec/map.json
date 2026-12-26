@@ -39,13 +39,13 @@
         "hub": "local",
         "window": [
           183,
-          948
+          765
         ],
         "scale": 1.42,
         "z_axis": false,
         "reason": "Two axes first. Speed grows only on its own cue.",
         "open": 61,
-        "exit": 77,
+        "exit": 65,
         "min_visible_alpha": 0.046
       },
       {
@@ -106,7 +106,7 @@
     "early": {
       "window": [
         202,
-        907
+        765
       ],
       "pattern": [
         20,
@@ -451,10 +451,10 @@
       235
     ],
     "second_flash": [
-      536,
-      546,
-      567,
-      578
+      531,
+      554,
+      568,
+      591
     ],
     "reference_elevation": [
       34.457,
@@ -480,6 +480,7 @@
       1085,
       1196,
       1351
-    ]
+    ],
+    "second_opacity": 0.7
   }
 }

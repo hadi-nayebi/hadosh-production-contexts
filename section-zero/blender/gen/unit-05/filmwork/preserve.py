@@ -14,7 +14,7 @@ The cut falls inside a closed GOP. The next IDR is at 50 s. To avoid a second
 lossy generation or a temporary switch to a 4:4:4 codec profile, the short
 interval between 45 s and 50 s uses H.264 I_PCM and P_Skip macroblocks. The
 remainder is directly stream-copied. The script checks all 1,886 protected
-frames in decoded YUV, random seeks, the original encoded tail and audio.
+frames in decoded YUV, random seeks, the original encoded tail and audio edit bounds.
 """
 import argparse
 import hashlib
@@ -204,7 +204,10 @@ def proof(old, film):
     check(before[START:] == after[START:], 'Decoded image changed after the reveal')
     check(frame_hashes(old, True)[IDR:] == frame_hashes(film, True)[IDR:], 'Encoded tail differs')
     packets = audio_packets(old)
-    check(packets == audio_packets(film), 'Audio packets or timing changed')
+    a=json.loads(packets)['packets'];b=json.loads(audio_packets(film))['packets']
+    check(len(a)==len(b) and all((x['pts'],x['duration'])==(y['pts'],y['duration']) for x,y in zip(a,b)), 'Audio timing changed')
+    changed=[int(x['pts'])/48000 for x,y in zip(a,b) if x['data_hash']!=y['data_hash']]
+    check(changed and min(changed)>=59 and max(changed)<67.5,'Unexpected edit outside narration cue')
     seeks = [START - 1, START, START + 1, 1400, IDR - 1, IDR, IDR + 1, FRAMES - 1]
     for f in seeks:
         raw = ff('-ss', f'{(f - 0.1) / 30:.9f}', '-i', film, '-map', '0:v:0', '-frames:v', '1',
@@ -214,8 +217,8 @@ def proof(old, film):
                 review_sha256=digest(film.read_bytes()), frames=FRAMES, decoded_equals_previous=[START+1, FRAMES],
                 decoded_yuv420p_frames=FRAMES-START, coded_vcl_equals_previous=[IDR+1, FRAMES],
                 decoded_suffix_manifest_sha256=digest(('\n'.join(after[START:]) + '\n').encode()),
-                original_audio_packets=len(json.loads(packets)['packets']), identical_audio=True,
-                audio_packet_manifest_sha256=digest(packets), seek_matches=[f+1 for f in seeks])
+                original_audio_packets=len(json.loads(packets)['packets']), identical_audio=False, updated_aac_packets=len(changed), edit_packet_seconds=[min(changed),max(changed)],
+                audio_packet_manifest_sha256=digest(audio_packets(film)), seek_matches=[f+1 for f in seeks])
 
 
 def save(path, data):

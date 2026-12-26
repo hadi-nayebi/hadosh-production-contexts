@@ -6,7 +6,9 @@ load_assets(lambda n:n=='Tag | houseboat • lettering' or not n.startswith(('Ta
 night()
 cam=ob('Camera • continuous');sc.camera=cam
 ff=ob('FILM_FRAME')
-local=FF.hub('local',O);far=FF.hub('distant',FAR)
+import concept_space as stage
+local,far=stage.install()
+assert list(stage.record['wide'])==B.spec(str(S),'camera')['orbit'][0][1:]
 sc.frame_set(2300)
 oldWide=cam.matrix_world.copy()
 # Back-project the measured pin centers of print 02 into a real, noncoplanar fleet.

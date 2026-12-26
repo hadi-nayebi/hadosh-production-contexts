@@ -35,7 +35,7 @@ def first_pose(f):
  q=ease(f,247,346);twist=ease(f,*A['align'])
  n=orbit(-45*twist,mix(E0,E1,q)+(35.26438968-E1)*twist,1.)
  if f>=A['align'][1]:n=d4.copy()
- r=mix(R0,R1,q)+(R2-R1)*ease(f,585,956)+(R3-R2)*ease(f,957,START)
+ r=mix(R0,R1,q)+(R2-R1)*ease(f,769,956)+(R3-R2)*ease(f,957,START)
  return n,r,0.
 W=orbit(*C['orbit'][0][1:3],1.)
 last_rad,last_h=C['orbit'][0][3:]
@@ -89,15 +89,15 @@ def positions(k,tip):
   v*=.128+.872*ease(f,start,start+64)
   seq.append((f,O+v))
  v=raised(k)
- seq.extend([(531,O+v),(585,O+v)])
- # Preserve the silhouette of the second picture through the change of basis.
+ seq.extend([(531,O+v),(769,O+v)])
+ # Only after the grid is fully gone, preserve the silhouette of the second picture through the change of basis.
  # Positions are true XYZ points before and after the handover. The grid stays level.
- for f in range(588,942,3):
+ for f in range(772,941,3):
   t=ease(f,*A['align'])
   n,r,_=shot(f);x,y=axes(n)
   p=A['raised_pins'];u,v=p[k];cx,cy=p['tray']
   depth=mix(raised(k).dot(orbit(0,E1,1)),(tip-O).dot(d4),t)
-  mag=mix(A['plate_scale'],spec['photograph_layout']['magnification'],ease(f,585,941))
+  mag=mix(A['plate_scale'],spec['photograph_layout']['magnification'],ease(f,769,941))
   pt=O+n*depth+((u-cx)*x+(cy-v)*y)*((r-depth)*mag/K)
   seq.append((f,pt))
  seq.extend([(941,tip),(end,tip)])
@@ -116,7 +116,7 @@ def print_mount(cam,num,group):
   scale.extend((f,1.-.105*ease(f,205,237)) for f in range(205,238))
   vec(root,'scale',[(f,(q,q,1)) for f,q in scale],'LINEAR')
  else:
-  height=0.;a,b,c,d=A['second_flash'];fade=[(a,0),(b,.95),(c,.95),(d,0)];win=[(a+1,d-1)]
+  height=0.;a,b,c,d=A['second_flash'];fade=[(a,0),(b,A['second_opacity']),(c,A['second_opacity']),(d,0)];win=[(a+1,d-1)]
  for o,mat in group:
   o.animation_data_clear();o.constraints.clear();o.parent=root;o.matrix_parent_inverse.identity()
   o.delta_location=(0,0,0);o.delta_scale=(1,1,1);o.rotation_mode='QUATERNION'
@@ -130,9 +130,9 @@ def light_axes():
    tag=word+' '+suf;axis=ob('Map axis | '+tag);pt=ob('Map axis end | '+tag)
    first,last=A['speed_growth'] if i==2 else (209,255)
    level=.78 if i==2 else .51
-   alpha(axis,[(first,0),(last,level),(527,level),(545,.08),(569,.08),(588,level),(a,level),((a+b)//2,1),(b,level),(777,level),(896,0)])
-   visible(axis,[(first+1,895)])
-   keys(axis,'hide_viewport',0,[(0,1),(first+1,0),(896,1)],'CONSTANT')
+   alpha(axis,[(first,0),(last,level),(526,level),(553,.05),(569,.05),(592,level),(a,level),((a+b)//2,1),(b,level),(710,level),(763,0)])
+   visible(axis,[(first+1,762)])
+   keys(axis,'hide_viewport',0,[(0,1),(first+1,0),(763,1)],'CONSTANT')
    if i==2:
     keys(pt,'location',2,[(first,sign*.00001),(last,sign*.049)])
    colors=[(.40,.88,.86),(.40,.88,.86),(1,.62,.15)][i]
