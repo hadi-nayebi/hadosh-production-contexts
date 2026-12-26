@@ -1,0 +1,9 @@
+C1 scoped copy as written: history rods only               PASS  plan ['B023 EARLIER', 'B023 RECENT']
+no SCOPE.json (full build) + empty map list refuses        PASS  arrows.map_arrows.items: must be a non-empty list of arrow entries
+SCOPE kept_map_arrows non-empty refuses                    PASS  arrows.map_arrows.items empty but SCOPE.json kept_map_arrows=['galleon'] (scope and spec disagree)
+SCOPE names no skipped map arrow refuses                   PASS  arrows.map_arrows.items empty in chunk [1, 842] but SCOPE.json names no skipped map arrow
+SCOPE range malformed refuses                              PASS  SCOPE.json range malformed '1-842' (chunk scope written by kit/chunk_scope.py)
+boats_map still lists boats refuses                        PASS  chunk [1, 842]: zero map arrows but boats_map.boats still lists 1 boats (scope must drop both)
+skipped rows as plain strings accepted                     PASS  plan ['B023 EARLIER', 'B023 RECENT']
+map_arrows.items not a list refuses                        PASS  arrows.map_arrows.items: must be a non-empty list of arrow entries
+ZERO-MAP PROBES ALL PASS

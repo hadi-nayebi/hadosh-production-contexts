@@ -1,0 +1,105 @@
+--- work/wire-arrow-layer/blend_census.before.py	2026-12-26 02:45:09.483498810 +0000
++++ kit/blend_census.py	2026-12-26 02:55:00.103285856 +0000
+@@ -45,7 +45,7 @@
+ import subprocess
+ 
+ _CODES = {b'OB\x00\x00': 'objects', b'MA\x00\x00': 'materials',
+-          b'GR\x00\x00': 'collections'}
++          b'GR\x00\x00': 'collections', b'NT\x00\x00': 'node_groups'}   # NT: KIT-WIRE-ARROW-LAYER (grid asset node groups)
+ _ZSTD_MAGIC = bytes([0x28, 0xB5, 0x2F, 0xFD])
+ 
+ 
+@@ -162,7 +162,7 @@
+     ps = 8 if raw[7:8] == b'-' else 4
+     endian = '<' if raw[8:9] == b'v' else '>'
+     hs = 16 + ps
+-    out = dict(objects=[], materials=[], collections=[],
++    out = dict(objects=[], materials=[], collections=[], node_groups=[],
+                object_parents=[], fonts=[], libraries=[])
+     blocks = []          # (code, len, ptr, data_off, sdna, cnt)
+     off = 12
+@@ -300,6 +300,84 @@
+                                 at + basis['parentinv']['off'] + 64]))
+         out['object_parents'].append(entry)
+ 
++    # Node-group interface sockets (KIT-WIRE-ARROW-LAYER): {group: [{name, identifier, in_out, socket_type}]}, read
++    # from bNodeTree.tree_interface.root_panel.items_array (panels recursed), so a dry run of a builder that sets
++    # modifier inputs by socket identifier (grid_asset.place) checks the names the linked file really has.
++    out['node_group_sockets'] = {}
++    if 'bNodeTree' in sidx and 'bNodeTreeInterfacePanel' in sidx:
++        by_ptr = sorted((ptr, data, ln) for code, ln, ptr, data, sdna, cnt in blocks if ln)
++
++        def deref(p):
++            # old pointers may aim inside a block (arrays/strings), not only at its start
++            if not p:
++                return None
++            import bisect
++            i = bisect.bisect_right(by_ptr, (p, 1 << 62, 0)) - 1
++            if i >= 0:
++                bptr, data, ln = by_ptr[i]
++                if bptr <= p < bptr + ln:
++                    return data + (p - bptr), ln - (p - bptr)
++            raise ValueError('blend census: node interface pointer unresolvable in %s' % path)
++
++        def cstr_ptr(p):
++            hit = deref(p)
++            return None if hit is None else cstr(hit[0], hit[0] + hit[1])
++
++        ti = field('bNodeTree', 'tree_interface')['off'] + field('bNodeTreeInterface', 'root_panel')['off']
++        P = {f: field('bNodeTreeInterfacePanel', f)['off'] for f in ('items_array', 'items_num')}
++        S = {f: field('bNodeTreeInterfaceSocket', f)['off'] for f in ('name', 'socket_type', 'flag', 'identifier')}
++        it_type = field('bNodeTreeInterfaceItem', 'item_type')['off']
++
++        def panel_items(at, depth=0):
++            if depth > 32:
++                raise ValueError('blend census: node interface panels nest too deep in %s' % path)
++            n, = struct.unpack(endian + 'i', raw[at + P['items_num']:at + P['items_num'] + 4])
++            if n <= 0:
++                return []   # empty panel: items_array may hold a stale pointer, never dereference it
++            arr = deref(rd_ptr(at + P['items_array']))
++            socks = []
++            for k in range(n if arr else 0):
++                item = deref(rd_ptr(arr[0] + k * ps))[0]
++                kind = raw[item + it_type]
++                if kind == 0:                                   # panel (root panel item_type is 0; sockets are 1)
++                    socks += panel_items(item, depth + 1)
++                    continue
++                if kind != 1:
++                    raise ValueError('blend census: unknown node interface item_type %d in %s' % (kind, path))
++                flag, = struct.unpack(endian + 'i', raw[item + S['flag']:item + S['flag'] + 4])
++                socks.append(dict(name=cstr_ptr(rd_ptr(item + S['name'])),
++                                  identifier=cstr_ptr(rd_ptr(item + S['identifier'])),
++                                  socket_type=cstr_ptr(rd_ptr(item + S['socket_type'])),
++                                  in_out='INPUT' if flag & 1 else ('OUTPUT' if flag & 2 else None)))
++            return socks
++        for at in of_struct('bNodeTree'):
++            name = cstr(at + id_name['off'], at + id_name['off'] + 66)[2:]
++            out['node_group_sockets'][name] = panel_items(at + ti)
++
++    # Collection membership (KIT-WIRE-ARROW-LAYER): {collection: [member object names]} from Collection.gobject,
++    # so a linked collection's all_objects in a dry run holds what the file holds (grid_asset.place reads
++    # linked['GridAsset'].all_objects[0].active_material).
++    out['collection_members'] = {}
++    if 'Collection' in sidx and 'CollectionObject' in sidx:
++        go = field('Collection', 'gobject')['off'] + field('ListBase', 'first')['off']
++        co_next = field('CollectionObject', 'next')['off']
++        co_ob = field('CollectionObject', 'ob')['off']
++        block_at = {ptr: data for code, ln, ptr, data, sdna, cnt in blocks}
++        for at in of_struct('Collection'):
++            name = cstr(at + id_name['off'], at + id_name['off'] + 66)[2:]
++            members, p, guard = [], rd_ptr(at + go), 0
++            while p:
++                guard += 1
++                if guard > 100000 or p not in block_at:
++                    raise ValueError('blend census: collection %r member list unresolvable in %s' % (name, path))
++                node = block_at[p]
++                ob = id_by_ptr.get(rd_ptr(node + co_ob))
++                if ob is None:
++                    raise ValueError('blend census: collection %r member object unresolvable in %s' % (name, path))
++                members.append(ob['name'])
++                p = rd_ptr(node + co_next)
++            out['collection_members'][name] = members
++
+     fp = field('VFont', 'name')
+     pk = field('VFont', 'packedfile')
+     for at in of_struct('VFont'):

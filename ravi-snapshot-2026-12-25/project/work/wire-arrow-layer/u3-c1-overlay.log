@@ -1,0 +1,19 @@
+DRYRUN chunk 1-842: 18 rows skipped (not drawn in range), scoped spec /home/hatch/workspace/projects/section-zero-blender/work/wire-arrow-layer/overlay/spec-chunk-0001-0842
+DRYRUN /home/hatch/workspace/projects/section-zero-blender/work/wire-arrow-layer/overlay/spec-chunk-0001-0842: FAIL
+  L0_render      GAP: ValueError: too many values to unpack (expected 2)  [dryrun_build.py:1549 run_layer <- dryrun_build.py:1567 <lambda> <- build_unit.py:102 L0_render]
+  L1_sets        ERROR (cascade): AttributeError: 'TracingList' object has no attribute 'items'  [dryrun_build.py:1549 run_layer <- dryrun_build.py:1568 <lambda> <- build_unit.py:115 L1_sets]
+  L2_assets      ok
+  L3_desk_words  ok
+  L2c_arrows     GAP (cascade): LayerError: arrows.map_arrows.items: must be a non-empty list of arrow entries  [arrow_layer.py:425 plan_layer <- arrow_layer.py:444 _plan_layer <- arrow_layer.py:208 plan_arrows]
+  L4_anim        ASSERT (cascade): no single editable object 'B023 | Read history.001' (0): []  [dryrun_build.py:1573 <lambda> <- build_unit.py:309 L4_anim <- build_unit.py:80 local_obj]
+  L4b_hide       ERROR (cascade): AttributeError: 'TracingList' object has no attribute 'values'  [build_unit.py:367 L4b_hide <- build_unit.py:349 hide_plan <- spec_eval.py:337 hide_plan]
+  L5_look        ASSERT (cascade): Map | speedboat | line | sheen head  [dryrun_build.py:1549 run_layer <- dryrun_build.py:1576 <lambda> <- build_unit.py:541 L5_look]
+  L5b_fades      ASSERT (cascade): no single editable object 'Canoe | Cut board' (0): []  [build_unit.py:566 L5b_fades <- build_unit.py:357 hide_carrier <- build_unit.py:80 local_obj]
+  L6_camera      ASSERT (cascade): ('key x gap <= 0.01: Blender insert/update merges keys this close; scale the domain', 'write_fcurve new_keys', 1, 0.0, 0.0005182832239426359)  [sparse_keys.py:390 write_fcurve <- sparse_keys.py:378 validate_keys <- sparse_keys.py:343 validate_key_xs]
+  L6b_rigs       ok
+  L6c_grid       ok
+  L7_sound       ok
+  spec paths dereferenced: 146
+  census assets     unit3-build/assets/u3_props.blend objects=778 materials=282 collections=11
+  census dictionary kit/assets/dictionary.blend objects=40 materials=15 collections=1
+  census sets       kit/workshop_set.blend objects=639 materials=70 collections=11

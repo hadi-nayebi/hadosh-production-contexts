@@ -1,0 +1,73 @@
+--- work/wire-arrow-layer/arrow_layer.before.py	2026-12-26 02:42:03.048779549 +0000
++++ kit/arrow_layer.py	2026-12-26 02:42:34.163286004 +0000
+@@ -188,8 +188,34 @@
+                          'dropped)' % (where, unk, sorted(allowed - DOC_KEYS)))
+ 
+ 
+-def plan_arrows(arrows, boats_map, grid_origin):
+-    """-> list of arrow plans {id, kind, names, tail, dir, length, shaft_d, head_len, head_base_d, axis_z, overlap}."""
++def chunk_zero_map_ok(scope, items, boats_map):
++    """KIT-WIRE-ARROW-LAYER (C1, Dec 25): a chunk-scoped spec copy (kit/chunk_scope.py writes SCOPE.json beside it)
++    may carry ZERO map arrows when none is drawn in its range (Unit 3 C1 = f1-842, boat arrows start ~f1376); the
++    history rods, hub, grid and in-range leaders are still planned. Allowed only when SCOPE.json is a real scope
++    (range [a, b]) that kept no map arrow and skipped at least one by name, and boats_map.boats is empty too. A full
++    build (no SCOPE.json) or a scope that says it kept arrows still refuses an empty list."""
++    if scope is None or items != []:
++        return False
++    rng = scope.get('range')
++    if not (isinstance(rng, list) and len(rng) == 2 and all(isinstance(x, int) for x in rng)):
++        raise LayerError('SCOPE.json range malformed %r (chunk scope written by kit/chunk_scope.py)' % (rng,))
++    kept = scope.get('kept_map_arrows')
++    if kept != []:
++        raise LayerError('arrows.map_arrows.items empty but SCOPE.json kept_map_arrows=%r (scope and spec disagree)'
++                         % (kept,))
++    rows = [r.get('row') if isinstance(r, dict) else r for r in (scope.get('skipped') or [])]   # str or {row, ...}
++    skipped = [r for r in rows if isinstance(r, str) and r.startswith('arrows.map_arrows.items[')]
++    if not skipped:
++        raise LayerError('arrows.map_arrows.items empty in chunk %r but SCOPE.json names no skipped map arrow' % (rng,))
++    if boats_map is not None and (boats_map.get('boats') or []) != []:
++        raise LayerError('chunk %r: zero map arrows but boats_map.boats still lists %d boats (scope must drop both)'
++                         % (rng, len(boats_map['boats'])))
++    return True
++
++
++def plan_arrows(arrows, boats_map, grid_origin, scope=None):
++    """-> list of arrow plans {id, kind, names, tail, dir, length, shaft_d, head_len, head_base_d, axis_z, overlap}.
++    scope: the chunk's SCOPE.json (None for a full build); see chunk_zero_map_ok."""
+     _refuse_todo(arrows.get('map_arrows'), 'arrows.map_arrows')
+     _refuse_todo(arrows.get('history_axis'), 'arrows.history_axis')
+     _refuse_todo(arrows.get('history_axis_placement'), 'arrows.history_axis_placement')
+@@ -204,17 +230,19 @@
+     _keys_problems(dfl, {'seat', 'sizing'}, 'arrows.map_arrows.defaults')
+     _keys_problems(dfl.get('seat') or {}, {'surface', 'surface_z', 'hub_z'}, 'arrows.map_arrows.defaults.seat')
+     items = ma.get('items')
+-    if not isinstance(items, list) or not items:
++    zero_map = chunk_zero_map_ok(scope, items, boats_map)
++    if not isinstance(items, list) or (not items and not zero_map):
+         raise LayerError('arrows.map_arrows.items: must be a non-empty list of arrow entries')
+     hz = ((ma.get('defaults') or {}).get('seat') or {}).get('hub_z')
+     if hz is not None and abs(_S._num(hz, 'map_arrows.defaults.seat.hub_z') - hub[2]) > _S.TOL_SEAT:
+         raise LayerError('map_arrows.defaults.seat.hub_z %.6g != grid origin z %.6g (grid not at the hub: one hub, '
+                          'grid master instance at exactly the same point)' % (hz, hub[2]))
+-    if boats_map is None:
++    if boats_map is None and not zero_map:
+         raise LayerError('boats_map.json missing (map arrow directions come from the story angles)')
+-    _refuse_todo(boats_map.get('boats'), 'boats_map.boats')
++    if not zero_map:
++        _refuse_todo(boats_map.get('boats'), 'boats_map.boats')
+     boats = {}
+-    for b in boats_map['boats']:
++    for b in ([] if zero_map else boats_map['boats']):
+         if not isinstance(b, dict) or not isinstance(b.get('boat'), str):
+             raise LayerError('boats_map.boats: entry without boat name: %r' % (b,))
+         if b['boat'] in boats:
+@@ -441,7 +469,8 @@
+     if grid is None:
+         raise LayerError('arrows.json declares map arrows but sets.json has no grid (the hub is the grid origin)')
+     hub_fill_problems(d, grid['origin'])
+-    return dict(hub=grid['origin'], grid=grid, arrows=plan_arrows(arrows, _load(d, 'boats_map'), grid['origin']),
++    return dict(hub=grid['origin'], grid=grid, arrows=plan_arrows(arrows, _load(d, 'boats_map'), grid['origin'],
++                                                                   scope=_load(d, 'SCOPE')),
+                 leaders=plan_leaders(_load(d, 'leaders')))
+ 
+ 

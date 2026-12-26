@@ -1,0 +1,64 @@
+--- work/wire-arrow-layer/preflight_build.before.py	2026-12-26 02:57:19.787044009 +0000
++++ kit/preflight_build.py	2026-12-26 03:06:39.425320312 +0000
+@@ -105,6 +105,10 @@
+     'L3_desk_words': ['desk-words declaration malformed or library missing',
+                       'word root not in layout', 'glint key set merges',
+                       'desk-word root rot_mode missing/outside vocabulary (place_like)'],
++    'L2c_arrows': ['arrows/leaders/boats_map spec malformed, TODO unfilled, or hub fill missing/mismatched '
++                   '(arrow_layer.plan_layer refuses by name; zero map arrows only inside a chunk scope)',
++                   'arrow material absent from assets library or ambiguous in shot (explicit link, then resolve)',
++                   'arrow-built object name already in shot / leader target missing'],
+     'L4_anim': ['owner/owner_kind/path/index malformed',
+                 'key set merges in float32/0.01 storage (09:34 class)',
+                 'duplicate written channel silently clears the first curve '
+@@ -122,6 +126,9 @@
+     'L6b_rigs': ['unknown rig job (builder fails closed)', 'rig spec/name missing',
+                  'pencil modifier/function_type/mapping_end enum value outside '
+                  'vocabulary, or rig field shape malformed'],
++    'L6c_grid': ['grid occurrence fails kit proof (grid_asset.check_occurrences)',
++                 'kit/assets/grid.blend stale: linked collection/node group/material missing (link_asset asserts)',
++                 'hub not translation-only / camera missing for screen-width modifier'],
+     'L7_sound': ['strip shape malformed or channel/start not ints (new_sound typed args)',
+                 'declared-but-missing sound file'],
+     'verify': ['composition/camera/hide/fades expectation wrong or unproven',
+@@ -139,6 +146,7 @@
+     'hide_plan', 'hide_carrier', 'verify_hide', 'verify_fades', 'exposed_param',
+     'look_groups',
+     '_look_attr', 'ensure_look_input', 'verify_pencil', 'verify_dash',
++    'arrow_material_names', 'L2c_link_arrow_materials',
+ }
+ # main() dispatch allowlists: bare builtin calls and attribute calls that are
+ # not layer dispatch. Anything else called from main() is a layer (classified
+@@ -149,6 +157,8 @@
+     'bpy.ops.wm.save_as_mainfile', 'ci.check_fresh', 'hashlib.sha256',
+     'json.dumps', 'os.listdir', 'os.path.basename', 'os.path.join',
+     'os.path.relpath', 'selftest_checks.run', 'sys.argv.index',
++    'AL.verify_layer', 'argv.index', 'chunk_scope.parse_range', 'chunk_scope.scope_spec',
++    'chunk_scope.default_dump',
+     # method calls on values (root is not a module name)
+     'endswith', 'startswith', 'join', 'read', 'hexdigest',
+ }
+@@ -349,7 +359,7 @@
+ # assigned attribute is unclassified until it is named here or in
+ # ENUM_ATTRS with its vocabulary and validator.
+ NON_ENUM_ATTRS = {
+-    'EPS', 'action', 'amplitude', 'attribute_name', 'back', 'camera',
++    'EPS', 'action', 'amplitude', 'attribute_name', 'back', 'camera', 'materials',
+     'clip_end', 'clip_start', 'co', 'collections', 'color',
+     'data_path', 'default_value', 'exposure', 'filepath', 'film_transparent',
+     'filter_width', 'fps', 'frame_end', 'frame_start', 'gamma',
+@@ -378,9 +388,12 @@
+     'h1': (SK.HANDLE_TYPES, 'sparse_keys.validate_keys'),
+     'h2': (SK.HANDLE_TYPES, 'sparse_keys.validate_keys'),
+     'job': (('U1-PENCIL-PATH',), '_probe_L6b, unknown job fails closed'),
+-    'kind': (('exit', 'enter', 'rail'), 'fades.check_spec / rig declaration'),
++    'kind': (('exit', 'enter', 'rail', 'map', 'history'),
++             'fades.check_spec / rig declaration; arrow kind set by arrow_layer.plan_arrows'),
+     'curve': (('smoothstep', 'bezier_flat'), 'fades.check_spec'),
+-    'constraint': (CAMERA_CONSTRAINTS, '_probe_L6'),
++    'timing': (('episode',), 'arrow_layer overlap episodes refuse by name'),
++        'constraint': (CAMERA_CONSTRAINTS + ('STRETCH_TO',),
++                   '_probe_L6; leader Stretch To checked in arrow_layer.plan_leaders'),
+     'modifier': (FCURVE_MODIFIERS, '_probe_L6b'),
+     'decision': (('omit',), 'check_expect.desk_words_plan fails closed'),
+     'members': (('children_recursive',), 'fades.check_spec (or a name list)'),

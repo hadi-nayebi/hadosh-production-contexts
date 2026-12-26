@@ -1,0 +1,10 @@
+fake-user material not in shot before link                       PASS 
+BUILD L2c arrow materials: declared 1 already in shot 0 linked 1
+missing fake-user material linked by name                        PASS ['Map | speedboat | line | sheen head']
+exactly one in shot after link (resolve_material shape)          PASS 
+BUILD L2c arrow materials: declared 1 already in shot 1 linked 0
+second call links nothing, no duplicate                          PASS 
+absent material refuses by name                                  PASS ('arrow materials not in the assets library', '/home/hatch/workspace/projects/section-zero-blender/unit3-build/assets/u3
+BUILD L2c arrows: unit declares no arrows layer (no-op)
+Unit 2 spec: L2c_arrows no-op                                    PASS 
+MATERIAL-LINK PROBES ALL PASS

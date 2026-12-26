@@ -1,0 +1,18 @@
+DRYRUN /home/hatch/workspace/projects/section-zero-blender/unit2-build/spec: PASS
+  L0_render      ok
+  L1_sets        ok
+  L2_assets      ok
+  L3_desk_words  ok
+  L2c_arrows     ok
+  L4_anim        ok
+  L4b_hide       ok
+  L5_look        ok
+  L5b_fades      ok
+  L6_camera      ok
+  L6b_rigs       ok
+  L6c_grid       ok
+  L7_sound       ok
+  spec paths dereferenced: 694
+  census assets     unit2-build/assets/u2_props.blend objects=551 materials=225 collections=8
+  census dictionary kit/assets/dictionary.blend objects=40 materials=15 collections=1
+  census sets       kit/workshop_set.blend objects=639 materials=70 collections=11
