@@ -1,11 +1,10 @@
 """Builds studio/03-animatic/animatic.blend (Video Sequencer) from the moving-board frames
 and the v8 voice, and renders animatic.mp4.
 
-Picture: one image strip per board, alternating channels 1 and 2; each film frame (30 fps)
-shows the moving-board frame of its 10 fps grid (held 3 frames). At every board change a
-0.4 s gamma cross (channel 4) dissolves the outgoing board, drawn on past its end, into the
-incoming board, drawn from before its start; both carry the same camera, so only the drawing
-changes. Fade to black 2:24.4-2:25.4 (channel 6). Voice (channel 8) at film 1.600 s = frame 48.
+Picture (v2): one image strip per board, alternating channels 1 and 2; each film frame (30 fps)
+shows the moving-board frame of its 10 fps grid (held 3 frames). Every frame is a still of the
+one world (timeline.world_at) at its own time along the one camera, so a board change is a
+straight cut between two frames 0.1 s apart of the same picture; no dissolves are needed. Fade to black 2:24.4-2:25.4 (channel 6). Voice (channel 8) at film 1.600 s = frame 48.
 Channel 7 holds muted text strips (line number and time) for reviewers working in Blender;
 they are not in the render, so the picture stays clean.
 
@@ -28,7 +27,6 @@ FR = os.path.join(ROOT, '03-animatic', 'frames')
 OUTD = os.path.join(ROOT, '03-animatic')
 VOICE = os.path.join(ROOT, '01-script', 'voice', 'Quadrillion-v8-take01.flac')
 FILM = 4362
-X = 6                      # dissolve half-length in frames (0.2 s)
 VOICE_AT = 48
 
 
@@ -59,9 +57,8 @@ def main():
         first.setdefault(own[g], g)
     order = sorted(first, key=lambda i: first[i])
 
-    def fpath(g, i, overlap):
-        bid = S[i][2]['id']
-        p = os.path.join(FR, f'x_{bid}_{g:05d}.jpg' if overlap else f'f_{g:05d}.jpg')
+    def fpath(g, i):
+        p = os.path.join(FR, f'f_{g:05d}.jpg')
         if os.path.exists(p):
             return p
         # fallback: nearest existing frame of this board (a failed draw)
@@ -84,12 +81,12 @@ def main():
     for k, i in enumerate(order):
         G0 = first[i]
         G1 = first[order[k+1]] if k+1 < len(order) else FILM
-        f0 = G0-X if k > 0 else 0
-        f1 = G1+X if k+1 < len(order) else FILM
+        f0 = G0 if k > 0 else 0
+        f1 = G1 if k+1 < len(order) else FILM
         files = []
         for f in range(f0, f1):
             g = (f//step)*step
-            files.append(fpath(g, i, overlap=not (G0 <= f < G1)))
+            files.append(fpath(g, i))
         bid = S[i][2]['id']
         st = se.strips.new_image(bid, files[0], 1+(k % 2), f0, fit_method='ORIGINAL')
         d0 = os.path.dirname(files[0])
@@ -99,10 +96,6 @@ def main():
             st.elements.append(os.path.basename(p))
         assert st.frame_final_duration == f1-f0, (bid, st.frame_final_duration, f1-f0)
         strips.append((st, G0, G1))
-    for k in range(1, len(strips)):
-        G = strips[k][1]
-        ef = se.strips.new_effect(f'x{k:02d}', 'GAMMA_CROSS', 4, G-X, length=2*X,
-                                  input1=strips[k-1][0], input2=strips[k][0])
     # fade to black 2:24.4-2:25.4
     blk = se.strips.new_effect('black', 'COLOR', 6, 4332, length=FILM-4332)
     blk.color = (0, 0, 0)

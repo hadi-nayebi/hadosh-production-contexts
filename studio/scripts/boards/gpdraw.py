@@ -222,6 +222,7 @@ class Canvas:
         self.items = []
         self.fid = 1
         self.notes = []          # measured values for boards-notes
+        self.measures = []       # must-read text, measured as em (px on the 1080p frame)
 
     # ---- low level
     def _clip_poly(self, C):
@@ -436,11 +437,29 @@ class Canvas:
                         self.poly(P, fill=col, alpha=alpha, layer=layer, depth=depth, fid=fid)
                 x += adv*em
         if measure:
-            c = self.cam.to_cam(origin)
-            if c[2] > 0:
-                self.notes.append(f'{measure}: line height {line_h*self.cam.fpx/c[2]:.0f} px, '
-                                  f'width {wmax*self.cam.fpx/c[2]:.0f} px at {c[2]:.1f} m')
+            # measured from the text's left end on its first baseline, whatever the alignment
+            x0 = {'center': -wmax/2, 'left': 0.0, 'right': -wmax}[align]
+            self.measure_em(measure, origin+u*x0+v*y0, u, v, em, wmax)
         return wmax, total_h
+
+    def measure_em(self, name, origin, u, v, em, wmax):
+        """revision 5 (§2.3 rule 2): must-read text is measured as its font size (em) on the
+        1080p frame: the on-screen length of one em along the text's up direction (on a plane
+        seen at an angle, its foreshortened height)"""
+        c = self.cam.to_cam(origin)
+        if c[2] <= 0:
+            return
+        a = np.array(self.cam.px(origin)[:2]); b = np.array(self.cam.px(origin+v*em)[:2])
+        e = np.array(self.cam.px(origin+u*wmax)[:2])
+        em_px = float(np.linalg.norm(b-a)); w_px = float(np.linalg.norm(e-a))
+        xs = [a[0], b[0], e[0]]; ys_ = [a[1], b[1], e[1]]
+        if max(xs) < 0 or min(xs) > 1920 or max(ys_) < 0 or min(ys_) > 1080:
+            return                                   # not in the frame: nothing to read
+        corners = [origin-v*em*0.3, origin+v*em*1.0, origin+u*wmax-v*em*0.3, origin+u*wmax+v*em*1.0]
+        pc = np.array([self.cam.px(q)[:2] for q in corners])
+        box = [round(float(pc[:, 0].min()), 1), round(float(pc[:, 1].min()), 1), round(float(pc[:, 0].max()), 1), round(float(pc[:, 1].max()), 1)]
+        self.measures.append(dict(name=name, em=round(em_px, 1), width=round(w_px), dist=round(float(c[2]), 2), box=box))
+        self.notes.append(f'{name}: em {em_px:.1f} px, width {w_px:.0f} px at {c[2]:.1f} m')
 
     def stext(self, s, font, x, y, px, col, align='left', layer=9, alpha=1.0):
         """screen-space text, px = line height in pixels, (x, y) = baseline start (frame px)"""

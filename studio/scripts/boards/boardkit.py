@@ -73,7 +73,7 @@ def overlay(cv, b, cam):
     # footer
     if b.get('foot'):
         cv.stext(b['foot'], F['ui'], 0, FH+70, 28, INK_M, layer=10)
-    cv.stext('QUADRILLION  storyboard  (shot plan rev 4)  margin notes are for the production team, not the film',
+    cv.stext('QUADRILLION  storyboard  (shot plan rev 5)  margin notes are for the production team, not the film',
              F["ui"], FW, FH+128, 22, GREY, align="right", layer=10)
     # camera moves
     for m in b.get('moves', []):

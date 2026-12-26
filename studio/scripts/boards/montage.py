@@ -1,14 +1,16 @@
-"""review helper: montage of boards (frame area only), 3 per row, with the id written in"""
-import sys
+"""montage.py OUT ID1 ID2 ... : film frames of the named boards, 2 x N grid at 960 x 540, labelled"""
+import sys, os
 from PIL import Image, ImageDraw
-out, files = sys.argv[1], sys.argv[2:]
-W, H, C = 640, 360, 3
-rows = (len(files)+C-1)//C
-M = Image.new('RGB', (W*C+8*(C-1), (H+8)*rows), 'white')
-d = ImageDraw.Draw(M)
-for i, f in enumerate(files):
-    im = Image.open(f).convert('RGB').crop((192, 180, 192+1920, 180+1080)).resize((W, H))
-    x, y = (i % C)*(W+8), (i//C)*(H+8)
-    M.paste(im, (x, y))
-    d.rectangle([x, y, x+60, y+18], fill='white'); d.text((x+3, y+3), f.split('/')[-1][:-4], fill='black')
-M.save(out)
+D = '/home/claude/q4/wt/studio/02-boards'
+out, ids = sys.argv[1], sys.argv[2:]
+cols = 2
+rows = (len(ids)+1)//2
+S = Image.new('RGB', (1920, 540*rows), 'black')
+dr = ImageDraw.Draw(S)
+for k, i in enumerate(ids):
+    p = os.path.join(D, 'key' if i.startswith('K') else 'boards', i+'.jpg')
+    im = Image.open(p).crop((192, 180, 2112, 1260)).resize((960, 540))
+    S.paste(im, ((k % 2)*960, (k//2)*540))
+    dr.rectangle([(k % 2)*960, (k//2)*540, (k % 2)*960+70, (k//2)*540+22], fill='black')
+    dr.text(((k % 2)*960+4, (k//2)*540+4), i, fill='white')
+S.save(out, quality=85)

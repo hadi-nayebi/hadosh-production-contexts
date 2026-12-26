@@ -49,7 +49,7 @@ import campath   # noqa: E402
 
 pw, ph = landscape(A4)
 c = canvas.Canvas(os.path.join(OUT, 'boards.pdf'), pagesize=(pw, ph))
-c.setTitle('Quadrillion storyboards (shot plan rev 4)')
+c.setTitle('Quadrillion storyboards (shot plan rev 5)')
 M = 22
 cw, chh = (pw-3*M)/2, (ph-3*M-16)/2
 iw = cw
@@ -59,7 +59,7 @@ sections = [('Key frames (shot plan §6, K1-K13)', [r for r in log if r['id'].st
 for title, items in sections:
     for p0 in range(0, len(items), 4):
         c.setFont('WSB', 10)
-        c.drawString(M, ph-M+4, f'QUADRILLION storyboards  |  {title}  |  shot plan rev 4, times on the recorded v8 take')
+        c.drawString(M, ph-M+4, f'QUADRILLION storyboards  |  {title}  |  shot plan rev 5, times on the recorded v8 take')
         for k, r in enumerate(items[p0:p0+4]):
             col, row = k % 2, k // 2
             x = M+col*(cw+M)
@@ -72,7 +72,12 @@ for title, items in sections:
             ln = str(r['line'])
             seg = campath.segment(r['t'])
             c.setFont('WSB', 9)
-            c.drawString(x, ytop-ih-12, f"{r['id']}   Line {ln}   {mmss(r['t'])}   {seg}   {r['title']}")
+            cap = f"{r['id']}   Line {ln}   {mmss(r['t'])}   {seg}   {r['title']}"
+            if c.stringWidth(cap, 'WSB', 9) > iw:          # keep the caption inside its column
+                while c.stringWidth(cap+'...', 'WSB', 9) > iw:
+                    cap = cap[:-1]
+                cap = cap.rstrip()+'...'
+            c.drawString(x, ytop-ih-12, cap)
             c.setFont('WS', 8.5)
             for i, t in enumerate(wrap(c, '"'+lines.get(ln, '')+'"', 'WS', 8.5, iw)[:3]):
                 c.drawString(x, ytop-ih-24-i*10.5, t)
