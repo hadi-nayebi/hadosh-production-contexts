@@ -1,0 +1,78 @@
+{
+ "blinks": [],
+ "eff_blinks": [],
+ "overshoot": [
+  {
+   "kind": "object",
+   "owner": "B035 | Tether",
+   "path": "scale",
+   "index": 0,
+   "start": 3748,
+   "end": 3783,
+   "v_start": 0.0678,
+   "v_end": 0.1728,
+   "extreme": 0.0498,
+   "at": 3759,
+   "beyond_pct": 17.2,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Head | speedboat",
+   "path": "location",
+   "index": 0,
+   "start": 3857,
+   "end": 3893,
+   "v_start": 0.6899,
+   "v_end": 0.7184,
+   "extreme": 0.6847,
+   "at": 3870,
+   "beyond_pct": 18.4,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Length | speedboat",
+   "path": "scale",
+   "index": 0,
+   "start": 3857,
+   "end": 3893,
+   "v_start": 0.6949,
+   "v_end": 0.7234,
+   "extreme": 0.6897,
+   "at": 3870,
+   "beyond_pct": 18.4,
+   "past_end": false
+  }
+ ],
+ "scanned": 1587,
+ "scene": "/home/hatch/workspace/projects/section-zero-blender/work/cut15/opening/Picture-03.blend",
+ "range": [
+  1,
+  4145
+ ],
+ "exit_drift": [
+  {
+   "object": "B016 | Walnut cover",
+   "axis": 1,
+   "shrink": [
+    103,
+    113
+   ],
+   "rest": -0.1764,
+   "extreme": 0.0,
+   "drift": 0.1764
+  },
+  {
+   "object": "B019 | Order register",
+   "axis": 1,
+   "shrink": [
+    104,
+    104
+   ],
+   "rest": -0.1664,
+   "extreme": -0.0536,
+   "drift": 0.1128
+  }
+ ]
+}

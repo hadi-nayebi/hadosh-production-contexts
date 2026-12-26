@@ -1,0 +1,29 @@
+PASS pin + copper line keep original material
+PASS original material untouched
+PASS 25 materials, each own action, colour keys identical to original
+shaft verts 400 faces 386 z range -0.5 0.5
+PASS every face in the slice matching its length position
+3960 peak slot - max 0.36  head 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36
+3965 peak slot - max 0.36  head 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36
+3966 peak slot - max 0.36  head 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36
+3968 peak slot - max 0.36  head 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36
+3970 peak slot 1 max 0.767  head 0.36 0.77 0.44 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36
+3972 peak slot 3 max 1.377  head 0.36 0.93 1.26 1.38 1.05 0.72 0.40 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36
+3974 peak slot 7 max 1.354  head 0.36 0.36 0.36 0.36 0.38 0.70 1.03 1.35 1.28 0.95 0.63 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36
+3976 peak slot 12 max 1.317  head 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.66 0.99 1.32 1.32 0.99 0.66 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36
+3978 peak slot 18 max 1.354  head 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.63 0.95 1.28 1.35 1.03 0.70 0.38 0.36 0.36 0.36
+3980 peak slot 22 max 1.377  head 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.40 0.72 1.05 1.38 1.26 0.93
+3982 peak slot 25 max 1.347  head 1.347 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.44 0.77
+3984 peak slot 25 max 0.49  head 0.49 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36
+3986 peak slot - max 0.36  head 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36
+3987 peak slot - max 0.36  head 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36
+3992 peak slot - max 0.36  head 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36 0.36
+PASS all 25 strengths exactly 0.36 outside 3967-3985 (identical to v1)
+PASS band centred mid-shaft (slices 12/13) on 3976
+PASS peak travels origin->tip, arrowhead peaks last [0, 0, 2, 4, 6, 9, 11, 14, 17, 19, 21, 23, 24, 24, 24]
+PASS every strength channel: one rise, one fall, within 0.36..1.48 (no blink/overshoot)
+PASS slice 24 (z max) is at the arrowhead, slice 1 at the origin
+FASTMAT 3966 Map | speedboat | line | glint shaft 13 emission rgb (0.181, 0.023, 0.005) vs base (0.181, 0.023, 0.005) Glow node present: False
+FASTMAT 3976 Map | speedboat | line | glint shaft 13 emission rgb (0.662, 0.083, 0.018) vs base (0.181, 0.023, 0.005) Glow node present: False
+FASTMAT 3982 Map | speedboat | line | glint head emission rgb (0.677, 0.085, 0.018) vs base (0.181, 0.023, 0.005) Glow node present: False
+ALL PASS

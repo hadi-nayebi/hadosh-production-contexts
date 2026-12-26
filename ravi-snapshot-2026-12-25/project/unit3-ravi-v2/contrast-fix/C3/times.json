@@ -1,0 +1,6 @@
+{"start_epoch": 1798023867, "start": "2026-12-23 06:04:27 EST",
+ "edit_s": 59, "edit_note": "53 s write apply.py + first apply; 6 s retune for try 2",
+ "verify_s": 38, "verify_note": "32 s: dump-diff check (one checker bug fixed, failed run did not save), idempotency rerun = 0 changes; 6 s re-check in try 2",
+ "tries": [{"k": 1, "frame": 3976, "queue_wait_s": 38.7, "render_s": 38.6, "ratio": 3.40},
+           {"k": 2, "frame": 3976, "queue_wait_s": 0.0, "render_s": 40.3, "ratio": 3.59}],
+ "total_s": 280, "estimate_s": 600}

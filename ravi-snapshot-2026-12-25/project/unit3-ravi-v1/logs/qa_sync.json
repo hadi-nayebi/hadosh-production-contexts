@@ -1,0 +1,50 @@
+{
+ "sync": [
+  "sync",
+  "pass",
+  "8/8 within +-1 frame; off: []"
+ ],
+ "pairs": [
+  [
+   "B022 | Label galleon touchdown",
+   219,
+   219
+  ],
+  [
+   "B022 | Label yacht touchdown",
+   684,
+   684
+  ],
+  [
+   "B022 | Label runabout touchdown",
+   890,
+   890
+  ],
+  [
+   "Caption | canoe touchdown",
+   1697,
+   1697
+  ],
+  [
+   "Caption | kayak touchdown",
+   1717,
+   1717
+  ],
+  [
+   "size drops land",
+   2434,
+   2434
+  ],
+  [
+   "history drops land",
+   2455,
+   2455
+  ],
+  [
+   "EARLIER pulse peak",
+   2455,
+   2455
+  ]
+ ],
+ "av_offset_samples": 0
+}

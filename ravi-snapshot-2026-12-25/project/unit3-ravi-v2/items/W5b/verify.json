@@ -1,0 +1,81 @@
+{
+ "music_proof": {
+  "ok": true,
+  "max_err": 1.1891126632706042e-07,
+  "max_err_lsb24": 0.9975000000013097,
+  "samples": 6532800,
+  "envelope_points": 4,
+  "min_gain": 0.0,
+  "samples_below_unity": 27679
+ },
+ "bed_differs_from_v1_only_in_duck": {
+  "ok": true,
+  "first": 4652914,
+  "last": 4680592
+ },
+ "takes_placement_identical": {
+  "ok": true,
+  "n": 17
+ },
+ "voice_signal_identical": {
+  "ok": true,
+  "max_err_lsb24": 0.0
+ },
+ "old_position_silent": {
+  "ok": true,
+  "v2_nonvoice_hf_db": -150.2903891705737,
+  "v1_bed_hf_db_same_window": -40.590330373436,
+  "v2_nonvoice_peak_lsb": 0.0,
+  "window_frames": [
+   2911.070625,
+   2924.370625
+  ]
+ },
+ "onset_baselines_db": [
+  -94.79138430031787,
+  -91.27993825016989
+ ],
+ "detector_on_score": {
+  "onset": 4758321,
+  "vs_measured": -192
+ },
+ "new_onset": {
+  "ok": true,
+  "detected": 4748625,
+  "target": 4748913,
+  "err_frames": -0.18,
+  "v2_frame": 2968.890625,
+  "flash_peak_v2": 2970,
+  "detector_bias_corrected_err_frames": -0.06
+ },
+ "loudness": {
+  "ok": true,
+  "v1": {
+   "lufs": -14.5,
+   "true_peak": -1.7,
+   "ok": true
+  },
+  "v2": {
+   "lufs": -14.5,
+   "true_peak": -1.7,
+   "ok": true
+  }
+ },
+ "clicks": {
+  "ok": true,
+  "v1": [
+   97.1161,
+   97.1162
+  ],
+  "v2": [
+   98.9828,
+   98.9829
+  ],
+  "expected_shift_s": 1.8666666666666667
+ },
+ "length_identical": {
+  "ok": true,
+  "samples": 6534400
+ },
+ "all_ok": true
+}

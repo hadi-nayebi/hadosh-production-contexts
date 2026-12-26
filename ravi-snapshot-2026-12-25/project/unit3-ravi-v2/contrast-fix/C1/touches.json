@@ -1,0 +1,22 @@
+{
+ "materials": [
+  "Map | galleon | line | glow W3 (rebuilt from 'Map | galleon | line')"
+ ],
+ "actions": [
+  "Shader NodetreeAction | galleon glow W3"
+ ],
+ "fcurves": [
+  "nodes[\"Bounce\"].inputs[0].default_value[0..2]"
+ ],
+ "objects_slots": [
+  "Shaft | galleon",
+  "Arrowhead.002"
+ ],
+ "envelope_keys": [
+  1514,
+  1518,
+  1520,
+  1526
+ ],
+ "dump_diff": "7045 entries compared v2 vs C1: only the 3 Bounce-colour curves above differ; their keyframe frames are identical"
+}

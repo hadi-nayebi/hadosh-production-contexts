@@ -1,0 +1,19 @@
+{
+ "sample_audible_onset_offset": 4277,
+ "mix_best_match_sample": 4745643,
+ "mix_best_match_ncc": 0.062,
+ "mix_sample_start_frame": 2967.026875,
+ "mix_audible_onset_frame": 2969.7,
+ "flash_start_out": 2964,
+ "flash_peak_out": 2970,
+ "keep_word_out": 2970,
+ "audible_onset_minus_flash_start": 5.7,
+ "cut13_reference_audible_onset_minus_flash_start": 5.7,
+ "second_best_in_mix_outside_pm1s": 0.046,
+ "bed_max_ncc": 0.031,
+ "recording_max_ncc_anywhere": 0.031,
+ "v1_best_match_frame": 2911.0,
+ "v1_ncc": 0.054,
+ "v2_ncc_at_v1_spot": 0.016,
+ "pass": true
+}

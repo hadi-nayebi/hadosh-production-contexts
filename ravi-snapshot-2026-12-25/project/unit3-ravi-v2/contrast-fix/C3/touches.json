@@ -1,0 +1,5 @@
+{"blend": "work/project/opening/Picture-03-C3.blend (copy of Picture-03-Ravi-v2.blend)",
+ "materials": ["Map | speedboat | line | sheen shaft 01 .. 24", "Map | speedboat | line | sheen head"],
+ "keys": "Bounce colour R,G,B (inputs[0] idx 0-2) and Bounce strength (inputs[1]) keyframes at scene frames 3965..3987 only; frames, count, LINEAR interpolation unchanged",
+ "custom_props_added": ["c3_w (per-frame weight recovered from W2b strength)", "c3_glint"],
+ "untouched": "every other material, node value, action and object (dump-compared: 0 changes outside these keys); source 'Map | speedboat | line' untouched"}

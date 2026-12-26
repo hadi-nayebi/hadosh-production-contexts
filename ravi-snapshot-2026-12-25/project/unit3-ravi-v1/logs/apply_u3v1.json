@@ -1,0 +1,2745 @@
+{
+ "steps": [
+  {
+   "id": "C1-Label galleon",
+   "title": "\"LABEL GALLEON\" tag flies out of the dictionary, grows from a dot, lands F219 on \"galleon.\"",
+   "apply_s": 17.183,
+   "verify_s": 0.086,
+   "curves_changed": 6,
+   "stray": [],
+   "checks": [
+    {
+     "what": "flight 16 frames, launch F203 from the dictionary, touchdown F219 (old: grew in place 246-261)",
+     "ok": true,
+     "detail": "screen [[180, 242], [217, 219], [257, 199], [299, 183], [342, 170], [388, 162], [435, 159], [483, 160], [532, 166], [582, 177], [633, 192], [684, 212], [734, 237], [785, 267], [834, 300], [883, 338], [930, 380]]"
+    },
+    {
+     "what": "straight line + gravity only (no sideways wobble)",
+     "ok": true,
+     "detail": "3.0e-08"
+    },
+    {
+     "what": "height = one gravity parabola (2nd diff constant)",
+     "ok": true,
+     "detail": "g 0.0220"
+    },
+    {
+     "what": "apex >= 80 px above launch on screen (shared rule)",
+     "ok": true,
+     "detail": "83.3 px; MET"
+    },
+    {
+     "what": "apex above landing on screen",
+     "ok": true,
+     "detail": "221 px"
+    },
+    {
+     "what": "whole label inside the frame (no clipping)",
+     "ok": true,
+     "detail": "highest 97 px"
+    },
+    {
+     "what": "lands exactly on its own spot on F219",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "invisible before launch, 3 %% dot at launch",
+     "ok": true,
+     "detail": "0.0000 / 0.0300"
+    },
+    {
+     "what": "grows every frame to the apex, ease-out",
+     "ok": true,
+     "detail": "[0.2964, 0.2425, 0.1886, 0.1347, 0.0808, 0.0269]"
+    },
+    {
+     "what": "100 % at the apex and never above (no overshoot)",
+     "ok": true,
+     "detail": "max 1.000000"
+    },
+    {
+     "what": "three bounces: contacts [219, 228, 234, 238] (Unit 1: C, +9, +15, +19)",
+     "ok": true,
+     "detail": "err 6.3e-09, hops px [22.9, 10.2, 4.5]"
+    },
+    {
+     "what": "first hop 22.9 px on screen (Unit 1 22.9 px)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "after the bounces it follows its original path exactly (rides its boat)",
+     "ok": true,
+     "detail": "baked to F473"
+    },
+    {
+     "what": "every curve value after F473 untouched (400 frames)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "every curve value before launch untouched (120 frames)",
+     "ok": true,
+     "detail": "max diff 0.0e+00"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C1-Label yacht",
+   "title": "\"LABEL YACHT\" tag flies out of the dictionary, grows from a dot, lands F693 on \"yacht?\"",
+   "apply_s": 5.163,
+   "verify_s": 0.082,
+   "curves_changed": 6,
+   "stray": [],
+   "checks": [
+    {
+     "what": "flight 16 frames, launch F677 from the dictionary, touchdown F693 (old: grew in place 679-694)",
+     "ok": true,
+     "detail": "screen [[180, 242], [208, 218], [237, 197], [269, 180], [303, 167], [338, 159], [376, 156], [415, 159], [456, 166], [497, 179], [540, 198], [584, 222], [627, 252], [671, 287], [715, 327], [758, 372], [800, 421]]"
+    },
+    {
+     "what": "straight line + gravity only (no sideways wobble)",
+     "ok": true,
+     "detail": "1.5e-08"
+    },
+    {
+     "what": "height = one gravity parabola (2nd diff constant)",
+     "ok": true,
+     "detail": "g 0.0240"
+    },
+    {
+     "what": "apex >= 80 px above launch on screen (shared rule)",
+     "ok": true,
+     "detail": "85.8 px; MET"
+    },
+    {
+     "what": "apex above landing on screen",
+     "ok": true,
+     "detail": "264 px"
+    },
+    {
+     "what": "whole label inside the frame (no clipping)",
+     "ok": true,
+     "detail": "highest 151 px"
+    },
+    {
+     "what": "lands exactly on its own spot on F693",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "invisible before launch, 3 %% dot at launch",
+     "ok": true,
+     "detail": "0.0000 / 0.0300"
+    },
+    {
+     "what": "grows every frame to the apex, ease-out",
+     "ok": true,
+     "detail": "[0.2964, 0.2425, 0.1886, 0.1347, 0.0808, 0.0269]"
+    },
+    {
+     "what": "100 % at the apex and never above (no overshoot)",
+     "ok": true,
+     "detail": "max 1.000000"
+    },
+    {
+     "what": "three bounces: contacts [693, 702, 708, 712] (Unit 1: C, +9, +15, +19)",
+     "ok": true,
+     "detail": "err 1.1e-08, hops px [22.9, 10.2, 4.5]"
+    },
+    {
+     "what": "first hop 22.9 px on screen (Unit 1 22.9 px)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "after the bounces it follows its original path exactly (rides its boat)",
+     "ok": true,
+     "detail": "baked to F723"
+    },
+    {
+     "what": "every curve value after F723 untouched (400 frames)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "every curve value before launch untouched (120 frames)",
+     "ok": true,
+     "detail": "max diff 0.0e+00"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C1-Label runabout",
+   "title": "\"LABEL RUNABOUT\" tag flies out of the dictionary, grows from a dot, lands F911 on \"runabout?\"",
+   "apply_s": 6.232,
+   "verify_s": 0.108,
+   "curves_changed": 6,
+   "stray": [],
+   "checks": [
+    {
+     "what": "flight 16 frames, launch F895 from the dictionary, touchdown F911 (old: grew in place 904-919)",
+     "ok": true,
+     "detail": "screen [[180, 242], [190, 219], [201, 199], [214, 182], [227, 170], [242, 162], [258, 158], [275, 159], [293, 165], [312, 175], [331, 191], [352, 211], [373, 235], [394, 264], [416, 298], [437, 335], [459, 376]]"
+    },
+    {
+     "what": "straight line + gravity only (no sideways wobble)",
+     "ok": true,
+     "detail": "3.0e-08"
+    },
+    {
+     "what": "height = one gravity parabola (2nd diff constant)",
+     "ok": true,
+     "detail": "g 0.0220"
+    },
+    {
+     "what": "apex >= 80 px above launch on screen (shared rule)",
+     "ok": true,
+     "detail": "84.1 px; MET"
+    },
+    {
+     "what": "apex above landing on screen",
+     "ok": true,
+     "detail": "218 px"
+    },
+    {
+     "what": "whole label inside the frame (no clipping)",
+     "ok": true,
+     "detail": "highest 153 px"
+    },
+    {
+     "what": "lands exactly on its own spot on F911",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "invisible before launch, 3 %% dot at launch",
+     "ok": true,
+     "detail": "0.0000 / 0.0300"
+    },
+    {
+     "what": "grows every frame to the apex, ease-out",
+     "ok": true,
+     "detail": "[0.2964, 0.2425, 0.1886, 0.1347, 0.0808, 0.0269]"
+    },
+    {
+     "what": "100 % at the apex and never above (no overshoot)",
+     "ok": true,
+     "detail": "max 1.000000"
+    },
+    {
+     "what": "three bounces: contacts [911, 920, 926, 930] (Unit 1: C, +9, +15, +19)",
+     "ok": true,
+     "detail": "err 1.1e-08, hops px [22.9, 10.2, 4.5]"
+    },
+    {
+     "what": "first hop 22.9 px on screen (Unit 1 22.9 px)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "after the bounces it follows its original path exactly (rides its boat)",
+     "ok": true,
+     "detail": "baked to F965"
+    },
+    {
+     "what": "every curve value after F965 untouched (400 frames)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "every curve value before launch untouched (120 frames)",
+     "ok": true,
+     "detail": "max diff 0.0e+00"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C1-canoe",
+   "title": "\"CANOE\" tag flies out of the dictionary, grows from a dot, lands F1717 on \"canoe\"",
+   "apply_s": 5.039,
+   "verify_s": 0.114,
+   "curves_changed": 6,
+   "stray": [],
+   "checks": [
+    {
+     "what": "flight 16 frames, launch F1701 from the dictionary, touchdown F1717 (old: grew in place 1705-1720)",
+     "ok": true,
+     "detail": "screen [[136, 172], [141, 154], [148, 138], [156, 123], [166, 111], [177, 100], [190, 92], [204, 87], [219, 84], [234, 83], [251, 85], [269, 88], [287, 95], [305, 103], [324, 113], [342, 125], [361, 138]]"
+    },
+    {
+     "what": "straight line + gravity only (no sideways wobble)",
+     "ok": true,
+     "detail": "1.2e-07"
+    },
+    {
+     "what": "height = one gravity parabola (2nd diff constant)",
+     "ok": true,
+     "detail": "g 0.0160"
+    },
+    {
+     "what": "apex >= 80 px above launch on screen (shared rule)",
+     "ok": true,
+     "detail": "89.2 px; MET"
+    },
+    {
+     "what": "apex above landing on screen",
+     "ok": true,
+     "detail": "55 px"
+    },
+    {
+     "what": "whole label inside the frame (no clipping)",
+     "ok": true,
+     "detail": "highest 60 px"
+    },
+    {
+     "what": "lands exactly on its own spot on F1717",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "invisible before launch, 3 %% dot at launch",
+     "ok": true,
+     "detail": "0.0000 / 0.0300"
+    },
+    {
+     "what": "grows every frame to the apex, ease-out",
+     "ok": true,
+     "detail": "[0.2036, 0.1796, 0.1557, 0.1317, 0.1078, 0.0838, 0.0599, 0.0359, 0.012]"
+    },
+    {
+     "what": "100 % at the apex and never above (no overshoot)",
+     "ok": true,
+     "detail": "max 1.000000"
+    },
+    {
+     "what": "three bounces: contacts [1717, 1726, 1732, 1736] (Unit 1: C, +9, +15, +19)",
+     "ok": true,
+     "detail": "err 1.3e-08, hops px [22.9, 10.2, 4.5]"
+    },
+    {
+     "what": "first hop 22.9 px on screen (Unit 1 22.9 px)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "after the bounces it follows its original path exactly (rides its boat)",
+     "ok": true,
+     "detail": "baked to F1737"
+    },
+    {
+     "what": "every curve value after F1737 untouched (400 frames)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "every curve value before launch untouched (120 frames)",
+     "ok": true,
+     "detail": "max diff 0.0e+00; new location keys hold the rest pose before launch"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C1-kayak",
+   "title": "\"KAYAK\" tag flies out of the dictionary, grows from a dot, lands F1737 on \"kayak.\"",
+   "apply_s": 4.802,
+   "verify_s": 0.107,
+   "curves_changed": 6,
+   "stray": [],
+   "checks": [
+    {
+     "what": "flight 16 frames, launch F1721 from the dictionary, touchdown F1737 (old: grew in place 1729-1744)",
+     "ok": true,
+     "detail": "screen [[136, 172], [152, 156], [170, 141], [190, 129], [211, 117], [233, 108], [256, 101], [280, 96], [305, 93], [330, 92], [356, 93], [382, 96], [408, 101], [434, 108], [459, 116], [484, 126], [508, 138]]"
+    },
+    {
+     "what": "straight line + gravity only (no sideways wobble)",
+     "ok": true,
+     "detail": "8.4e-08"
+    },
+    {
+     "what": "height = one gravity parabola (2nd diff constant)",
+     "ok": true,
+     "detail": "g 0.0140"
+    },
+    {
+     "what": "apex >= 80 px above launch on screen (shared rule)",
+     "ok": true,
+     "detail": "80.1 px; MET"
+    },
+    {
+     "what": "apex above landing on screen",
+     "ok": true,
+     "detail": "46 px"
+    },
+    {
+     "what": "whole label inside the frame (no clipping)",
+     "ok": true,
+     "detail": "highest 69 px"
+    },
+    {
+     "what": "lands exactly on its own spot on F1737",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "invisible before launch, 3 %% dot at launch",
+     "ok": true,
+     "detail": "0.0000 / 0.0300"
+    },
+    {
+     "what": "grows every frame to the apex, ease-out",
+     "ok": true,
+     "detail": "[0.2036, 0.1796, 0.1557, 0.1317, 0.1078, 0.0838, 0.0599, 0.0359, 0.012]"
+    },
+    {
+     "what": "100 % at the apex and never above (no overshoot)",
+     "ok": true,
+     "detail": "max 1.000000"
+    },
+    {
+     "what": "three bounces: contacts [1737, 1746, 1752, 1756] (Unit 1: C, +9, +15, +19)",
+     "ok": true,
+     "detail": "err 2.2e-08, hops px [22.9, 10.2, 4.5]"
+    },
+    {
+     "what": "first hop 22.9 px on screen (Unit 1 22.9 px)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "after the bounces it follows its original path exactly (rides its boat)",
+     "ok": true,
+     "detail": "baked to F1757"
+    },
+    {
+     "what": "every curve value after F1757 untouched (400 frames)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "every curve value before launch untouched (120 frames)",
+     "ok": true,
+     "detail": "max diff 0.0e+00; new location keys hold the rest pose before launch"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C1-coracle",
+   "title": "\"CORACLE\" tag flies out of the dictionary, grows from a dot, lands F2539 (unchanged landing, arrow tip)",
+   "apply_s": 4.8,
+   "verify_s": 0.088,
+   "curves_changed": 6,
+   "stray": [],
+   "checks": [
+    {
+     "what": "flight 16 frames, launch F2523 from the dictionary, touchdown F2539 (old: grew in place 2525-2539)",
+     "ok": true,
+     "detail": "screen [[136, 172], [126, 149], [119, 129], [114, 112], [112, 100], [113, 92], [118, 89], [125, 91], [136, 99], [151, 113], [168, 132], [187, 155], [209, 182], [232, 213], [256, 246], [280, 281], [305, 317]]"
+    },
+    {
+     "what": "straight line + gravity only (no sideways wobble)",
+     "ok": true,
+     "detail": "3.0e-08"
+    },
+    {
+     "what": "height = one gravity parabola (2nd diff constant)",
+     "ok": true,
+     "detail": "g 0.0320"
+    },
+    {
+     "what": "apex >= 80 px above launch on screen (shared rule)",
+     "ok": true,
+     "detail": "83.2 px; MET"
+    },
+    {
+     "what": "apex above landing on screen",
+     "ok": true,
+     "detail": "228 px"
+    },
+    {
+     "what": "whole label inside the frame (no clipping)",
+     "ok": true,
+     "detail": "highest 64 px"
+    },
+    {
+     "what": "lands exactly on its own spot on F2539",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "invisible before launch, 3 %% dot at launch",
+     "ok": true,
+     "detail": "0.0000 / 0.0300"
+    },
+    {
+     "what": "grows every frame to the apex, ease-out",
+     "ok": true,
+     "detail": "[0.2964, 0.2425, 0.1886, 0.1347, 0.0808, 0.0269]"
+    },
+    {
+     "what": "100 % at the apex and never above (no overshoot)",
+     "ok": true,
+     "detail": "max 1.000000"
+    },
+    {
+     "what": "three bounces: contacts [2539, 2548, 2554, 2558] (Unit 1: C, +9, +15, +19)",
+     "ok": true,
+     "detail": "err 2.0e-08, hops px [22.9, 10.1, 4.5]"
+    },
+    {
+     "what": "first hop 22.9 px on screen (Unit 1 22.9 px)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "after the bounces it follows its original path exactly (rides its boat)",
+     "ok": true,
+     "detail": "baked to F2559"
+    },
+    {
+     "what": "every curve value after F2559 untouched (400 frames)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "every curve value before launch untouched (120 frames)",
+     "ok": true,
+     "detail": "max diff 0.0e+00; new location keys hold the rest pose before launch"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C1-longship",
+   "title": "\"LONGSHIP\" tag flies out of the dictionary, grows from a dot, lands F2549 (unchanged landing, arrow tip)",
+   "apply_s": 4.338,
+   "verify_s": 0.088,
+   "curves_changed": 6,
+   "stray": [],
+   "checks": [
+    {
+     "what": "flight 16 frames, launch F2533 from the dictionary, touchdown F2549 (old: grew in place 2535-2549)",
+     "ok": true,
+     "detail": "screen [[136, 172], [150, 155], [165, 139], [183, 126], [202, 114], [222, 104], [244, 97], [266, 92], [290, 90], [315, 90], [340, 92], [365, 97], [390, 104], [416, 113], [441, 123], [465, 136], [489, 150]]"
+    },
+    {
+     "what": "straight line + gravity only (no sideways wobble)",
+     "ok": true,
+     "detail": "6.0e-08"
+    },
+    {
+     "what": "height = one gravity parabola (2nd diff constant)",
+     "ok": true,
+     "detail": "g 0.0160"
+    },
+    {
+     "what": "apex >= 80 px above launch on screen (shared rule)",
+     "ok": true,
+     "detail": "82.2 px; MET"
+    },
+    {
+     "what": "apex above landing on screen",
+     "ok": true,
+     "detail": "60 px"
+    },
+    {
+     "what": "whole label inside the frame (no clipping)",
+     "ok": true,
+     "detail": "highest 68 px"
+    },
+    {
+     "what": "lands exactly on its own spot on F2549",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "invisible before launch, 3 %% dot at launch",
+     "ok": true,
+     "detail": "0.0000 / 0.0300"
+    },
+    {
+     "what": "grows every frame to the apex, ease-out",
+     "ok": true,
+     "detail": "[0.2036, 0.1796, 0.1557, 0.1317, 0.1078, 0.0838, 0.0599, 0.0359, 0.012]"
+    },
+    {
+     "what": "100 % at the apex and never above (no overshoot)",
+     "ok": true,
+     "detail": "max 1.000000"
+    },
+    {
+     "what": "three bounces: contacts [2549, 2558, 2564, 2568] (Unit 1: C, +9, +15, +19)",
+     "ok": true,
+     "detail": "err 2.2e-08, hops px [22.9, 10.1, 4.5]"
+    },
+    {
+     "what": "first hop 22.9 px on screen (Unit 1 22.9 px)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "after the bounces it follows its original path exactly (rides its boat)",
+     "ok": true,
+     "detail": "baked to F2569"
+    },
+    {
+     "what": "every curve value after F2569 untouched (400 frames)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "every curve value before launch untouched (120 frames)",
+     "ok": true,
+     "detail": "max diff 0.0e+00; new location keys hold the rest pose before launch"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C1-trireme",
+   "title": "\"TRIREME\" tag flies out of the dictionary, grows from a dot, lands F2559 (unchanged landing, arrow tip)",
+   "apply_s": 4.168,
+   "verify_s": 0.105,
+   "curves_changed": 6,
+   "stray": [],
+   "checks": [
+    {
+     "what": "flight 16 frames, launch F2543 from the dictionary, touchdown F2559 (old: grew in place 2545-2559)",
+     "ok": true,
+     "detail": "screen [[136, 172], [169, 155], [205, 139], [243, 125], [283, 114], [324, 104], [366, 97], [410, 92], [453, 89], [497, 89], [541, 92], [584, 96], [626, 103], [667, 112], [706, 123], [744, 135], [780, 149]]"
+    },
+    {
+     "what": "straight line + gravity only (no sideways wobble)",
+     "ok": true,
+     "detail": "3.0e-08"
+    },
+    {
+     "what": "height = one gravity parabola (2nd diff constant)",
+     "ok": true,
+     "detail": "g 0.0160"
+    },
+    {
+     "what": "apex >= 80 px above launch on screen (shared rule)",
+     "ok": true,
+     "detail": "82.7 px; MET"
+    },
+    {
+     "what": "apex above landing on screen",
+     "ok": true,
+     "detail": "60 px"
+    },
+    {
+     "what": "whole label inside the frame (no clipping)",
+     "ok": true,
+     "detail": "highest 67 px"
+    },
+    {
+     "what": "lands exactly on its own spot on F2559",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "invisible before launch, 3 %% dot at launch",
+     "ok": true,
+     "detail": "0.0000 / 0.0300"
+    },
+    {
+     "what": "grows every frame to the apex, ease-out",
+     "ok": true,
+     "detail": "[0.2036, 0.1796, 0.1557, 0.1317, 0.1078, 0.0838, 0.0599, 0.0359, 0.012]"
+    },
+    {
+     "what": "100 % at the apex and never above (no overshoot)",
+     "ok": true,
+     "detail": "max 1.000000"
+    },
+    {
+     "what": "three bounces: contacts [2559, 2568, 2574, 2578] (Unit 1: C, +9, +15, +19)",
+     "ok": true,
+     "detail": "err 2.2e-08, hops px [22.9, 10.1, 4.5]"
+    },
+    {
+     "what": "first hop 22.9 px on screen (Unit 1 22.9 px)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "after the bounces it follows its original path exactly (rides its boat)",
+     "ok": true,
+     "detail": "baked to F2579"
+    },
+    {
+     "what": "every curve value after F2579 untouched (400 frames)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "every curve value before launch untouched (120 frames)",
+     "ok": true,
+     "detail": "max diff 0.0e+00; new location keys hold the rest pose before launch"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C1-carrack",
+   "title": "\"CARRACK\" tag flies out of the dictionary, grows from a dot, lands F2569 (unchanged landing, arrow tip)",
+   "apply_s": 4.394,
+   "verify_s": 0.097,
+   "curves_changed": 6,
+   "stray": [],
+   "checks": [
+    {
+     "what": "flight 16 frames, launch F2553 from the dictionary, touchdown F2569 (old: grew in place 2555-2569)",
+     "ok": true,
+     "detail": "screen [[136, 172], [179, 155], [226, 139], [274, 125], [324, 113], [376, 103], [429, 95], [482, 90], [536, 88], [589, 87], [642, 89], [694, 94], [745, 100], [793, 109], [840, 119], [884, 132], [926, 145]]"
+    },
+    {
+     "what": "straight line + gravity only (no sideways wobble)",
+     "ok": true,
+     "detail": "1.2e-07"
+    },
+    {
+     "what": "height = one gravity parabola (2nd diff constant)",
+     "ok": true,
+     "detail": "g 0.0160"
+    },
+    {
+     "what": "apex >= 80 px above launch on screen (shared rule)",
+     "ok": true,
+     "detail": "84.8 px; MET"
+    },
+    {
+     "what": "apex above landing on screen",
+     "ok": true,
+     "detail": "58 px"
+    },
+    {
+     "what": "whole label inside the frame (no clipping)",
+     "ok": true,
+     "detail": "highest 65 px"
+    },
+    {
+     "what": "lands exactly on its own spot on F2569",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "invisible before launch, 3 %% dot at launch",
+     "ok": true,
+     "detail": "0.0000 / 0.0300"
+    },
+    {
+     "what": "grows every frame to the apex, ease-out",
+     "ok": true,
+     "detail": "[0.2036, 0.1796, 0.1557, 0.1317, 0.1078, 0.0838, 0.0599, 0.0359, 0.012]"
+    },
+    {
+     "what": "100 % at the apex and never above (no overshoot)",
+     "ok": true,
+     "detail": "max 1.000000"
+    },
+    {
+     "what": "three bounces: contacts [2569, 2578, 2584, 2588] (Unit 1: C, +9, +15, +19)",
+     "ok": true,
+     "detail": "err 9.7e-09, hops px [22.9, 10.2, 4.5]"
+    },
+    {
+     "what": "first hop 22.9 px on screen (Unit 1 22.9 px)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "after the bounces it follows its original path exactly (rides its boat)",
+     "ok": true,
+     "detail": "baked to F2589"
+    },
+    {
+     "what": "every curve value after F2589 untouched (400 frames)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "every curve value before launch untouched (120 frames)",
+     "ok": true,
+     "detail": "max diff 0.0e+00; new location keys hold the rest pose before launch"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C1-hovercraft",
+   "title": "\"HOVERCRAFT\" tag flies out of the dictionary, grows from a dot, lands F2579 (unchanged landing, arrow tip)",
+   "apply_s": 4.381,
+   "verify_s": 0.09,
+   "curves_changed": 6,
+   "stray": [],
+   "checks": [
+    {
+     "what": "flight 16 frames, launch F2563 from the dictionary, touchdown F2579 (old: grew in place 2565-2579)",
+     "ok": true,
+     "detail": "screen [[136, 172], [156, 144], [183, 120], [218, 101], [262, 89], [315, 85], [376, 91], [443, 107], [516, 134], [592, 172], [667, 218], [740, 272], [809, 331], [871, 392], [925, 454], [971, 515], [1009, 573]]"
+    },
+    {
+     "what": "straight line + gravity only (no sideways wobble)",
+     "ok": true,
+     "detail": "1.2e-07"
+    },
+    {
+     "what": "height = one gravity parabola (2nd diff constant)",
+     "ok": true,
+     "detail": "g 0.0500"
+    },
+    {
+     "what": "apex >= 80 px above launch on screen (shared rule)",
+     "ok": true,
+     "detail": "86.7 px; MET"
+    },
+    {
+     "what": "apex above landing on screen",
+     "ok": true,
+     "detail": "488 px"
+    },
+    {
+     "what": "whole label inside the frame (no clipping)",
+     "ok": true,
+     "detail": "highest 57 px"
+    },
+    {
+     "what": "lands exactly on its own spot on F2579",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "invisible before launch, 3 %% dot at launch",
+     "ok": true,
+     "detail": "0.0000 / 0.0300"
+    },
+    {
+     "what": "grows every frame to the apex, ease-out",
+     "ok": true,
+     "detail": "[0.3492, 0.2716, 0.194, 0.1164, 0.0388]"
+    },
+    {
+     "what": "100 % at the apex and never above (no overshoot)",
+     "ok": true,
+     "detail": "max 1.000000"
+    },
+    {
+     "what": "three bounces: contacts [2579, 2588, 2594, 2598] (Unit 1: C, +9, +15, +19)",
+     "ok": true,
+     "detail": "err 1.5e-08, hops px [22.9, 10.0, 4.4]"
+    },
+    {
+     "what": "first hop 22.9 px on screen (Unit 1 22.9 px)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "after the bounces it follows its original path exactly (rides its boat)",
+     "ok": true,
+     "detail": "baked to F2599"
+    },
+    {
+     "what": "every curve value after F2599 untouched (400 frames)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "every curve value before launch untouched (120 frames)",
+     "ok": true,
+     "detail": "max diff 0.0e+00; new location keys hold the rest pose before launch"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C1-houseboat",
+   "title": "\"HOUSEBOAT\" tag flies out of the dictionary, grows from a dot, lands F2589 (unchanged landing, arrow tip)",
+   "apply_s": 4.204,
+   "verify_s": 0.092,
+   "curves_changed": 6,
+   "stray": [],
+   "checks": [
+    {
+     "what": "flight 16 frames, launch F2573 from the dictionary, touchdown F2589 (old: grew in place 2575-2589)",
+     "ok": true,
+     "detail": "screen [[136, 172], [131, 144], [131, 120], [135, 101], [145, 88], [160, 83], [182, 86], [210, 100], [244, 124], [283, 157], [325, 199], [370, 248], [415, 302], [459, 359], [501, 417], [541, 475], [577, 531]]"
+    },
+    {
+     "what": "straight line + gravity only (no sideways wobble)",
+     "ok": true,
+     "detail": "1.2e-07"
+    },
+    {
+     "what": "height = one gravity parabola (2nd diff constant)",
+     "ok": true,
+     "detail": "g 0.0480"
+    },
+    {
+     "what": "apex >= 80 px above launch on screen (shared rule)",
+     "ok": true,
+     "detail": "89.5 px; MET"
+    },
+    {
+     "what": "apex above landing on screen",
+     "ok": true,
+     "detail": "448 px"
+    },
+    {
+     "what": "whole label inside the frame (no clipping)",
+     "ok": true,
+     "detail": "highest 54 px"
+    },
+    {
+     "what": "lands exactly on its own spot on F2589",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "invisible before launch, 3 %% dot at launch",
+     "ok": true,
+     "detail": "0.0000 / 0.0300"
+    },
+    {
+     "what": "grows every frame to the apex, ease-out",
+     "ok": true,
+     "detail": "[0.3492, 0.2716, 0.194, 0.1164, 0.0388]"
+    },
+    {
+     "what": "100 % at the apex and never above (no overshoot)",
+     "ok": true,
+     "detail": "max 1.000000"
+    },
+    {
+     "what": "three bounces: contacts [2589, 2598, 2604, 2608] (Unit 1: C, +9, +15, +19)",
+     "ok": true,
+     "detail": "err 1.8e-08, hops px [22.9, 10.0, 4.4]"
+    },
+    {
+     "what": "first hop 22.9 px on screen (Unit 1 22.9 px)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "after the bounces it follows its original path exactly (rides its boat)",
+     "ok": true,
+     "detail": "baked to F2609"
+    },
+    {
+     "what": "every curve value after F2609 untouched (400 frames)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "every curve value before launch untouched (120 frames)",
+     "ok": true,
+     "detail": "max diff 0.0e+00; new location keys hold the rest pose before launch"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C1-speedboat",
+   "title": "\"SPEEDBOAT\" tag flies out of the dictionary, grows from a dot, lands F2599 (unchanged landing, arrow tip)",
+   "apply_s": 4.209,
+   "verify_s": 0.093,
+   "curves_changed": 6,
+   "stray": [],
+   "checks": [
+    {
+     "what": "flight 16 frames, launch F2583 from the dictionary, touchdown F2599 (old: grew in place 2585-2599)",
+     "ok": true,
+     "detail": "screen [[136, 172], [145, 145], [161, 122], [182, 104], [211, 92], [247, 89], [289, 94], [339, 109], [393, 134], [451, 169], [510, 212], [570, 263], [627, 318], [681, 376], [730, 436], [773, 494], [811, 550]]"
+    },
+    {
+     "what": "straight line + gravity only (no sideways wobble)",
+     "ok": true,
+     "detail": "1.2e-07"
+    },
+    {
+     "what": "height = one gravity parabola (2nd diff constant)",
+     "ok": true,
+     "detail": "g 0.0480"
+    },
+    {
+     "what": "apex >= 80 px above launch on screen (shared rule)",
+     "ok": true,
+     "detail": "83.4 px; MET"
+    },
+    {
+     "what": "apex above landing on screen",
+     "ok": true,
+     "detail": "462 px"
+    },
+    {
+     "what": "whole label inside the frame (no clipping)",
+     "ok": true,
+     "detail": "highest 61 px"
+    },
+    {
+     "what": "lands exactly on its own spot on F2599",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "invisible before launch, 3 %% dot at launch",
+     "ok": true,
+     "detail": "0.0000 / 0.0300"
+    },
+    {
+     "what": "grows every frame to the apex, ease-out",
+     "ok": true,
+     "detail": "[0.3492, 0.2716, 0.194, 0.1164, 0.0388]"
+    },
+    {
+     "what": "100 % at the apex and never above (no overshoot)",
+     "ok": true,
+     "detail": "max 1.000000"
+    },
+    {
+     "what": "three bounces: contacts [2599, 2608, 2614, 2618] (Unit 1: C, +9, +15, +19)",
+     "ok": true,
+     "detail": "err 1.5e-08, hops px [22.9, 10.0, 4.4]"
+    },
+    {
+     "what": "first hop 22.9 px on screen (Unit 1 22.9 px)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "after the bounces it follows its original path exactly (rides its boat)",
+     "ok": true,
+     "detail": "baked to F2619"
+    },
+    {
+     "what": "every curve value after F2619 untouched (400 frames)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "every curve value before launch untouched (120 frames)",
+     "ok": true,
+     "detail": "max diff 0.0e+00; new location keys hold the rest pose before launch"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C2-X1",
+   "title": "Exit by kit 14-frame shrink (was 72-92, 20 f): B017 | Era ticket, B020 | Other words, B020 | Keep size, B020 | Era bookmark",
+   "apply_s": 0.067,
+   "verify_s": 0.099,
+   "curves_changed": 12,
+   "stray": [],
+   "checks": [
+    {
+     "what": "B017 | Era ticket: shrink 75-89 (was 72-92), slow-fast-slow, full -> 0",
+     "ok": true,
+     "detail": "old keys [72, 92], full [1.0, 1.0, 1.0]"
+    },
+    {
+     "what": "B020 | Other words: shrink 75-89 (was 72-92), slow-fast-slow, full -> 0",
+     "ok": true,
+     "detail": "old keys [72, 92], full [1.0, 1.0, 1.0]"
+    },
+    {
+     "what": "B020 | Keep size: shrink 75-89 (was 72-92), slow-fast-slow, full -> 0",
+     "ok": true,
+     "detail": "old keys [72, 92], full [1.0, 1.0, 1.0]"
+    },
+    {
+     "what": "B020 | Era bookmark: shrink 75-89 (was 72-92), slow-fast-slow, full -> 0",
+     "ok": true,
+     "detail": "old keys [72, 92], full [1.0, 1.0, 1.0]"
+    },
+    {
+     "what": "scale untouched outside the old exit window (before F72, after F92)",
+     "ok": true,
+     "detail": "{}"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C2-X2a",
+   "title": "Exit by kit 14-frame shrink (was 73-90, 17 f): Ordinal | canoe plaque",
+   "apply_s": 0.013,
+   "verify_s": 0.092,
+   "curves_changed": 3,
+   "stray": [],
+   "checks": [
+    {
+     "what": "Ordinal | canoe plaque: shrink 74-88 (was 73-90), slow-fast-slow, full -> 0",
+     "ok": true,
+     "detail": "old keys [73, 90], full [1.0, 1.0, 1.0]"
+    },
+    {
+     "what": "scale untouched outside the old exit window (before F73, after F90)",
+     "ok": true,
+     "detail": "{}"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C2-X2b",
+   "title": "Exit by kit 14-frame shrink (was 76-93, 17 f): Ordinal | yacht plaque",
+   "apply_s": 0.013,
+   "verify_s": 0.091,
+   "curves_changed": 3,
+   "stray": [],
+   "checks": [
+    {
+     "what": "Ordinal | yacht plaque: shrink 78-92 (was 76-93), slow-fast-slow, full -> 0",
+     "ok": true,
+     "detail": "old keys [76, 93], full [1.0, 1.0, 1.0]"
+    },
+    {
+     "what": "scale untouched outside the old exit window (before F76, after F93)",
+     "ok": true,
+     "detail": "{}"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C2-X2c",
+   "title": "Exit by kit 14-frame shrink (was 79-96, 17 f): Ordinal | galleon plaque",
+   "apply_s": 0.013,
+   "verify_s": 0.091,
+   "curves_changed": 3,
+   "stray": [],
+   "checks": [
+    {
+     "what": "Ordinal | galleon plaque: shrink 80-94 (was 79-96), slow-fast-slow, full -> 0",
+     "ok": true,
+     "detail": "old keys [79, 96], full [1.0, 1.0, 1.0]"
+    },
+    {
+     "what": "scale untouched outside the old exit window (before F79, after F96)",
+     "ok": true,
+     "detail": "{}"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C2-X3",
+   "title": "Exit by kit 14-frame shrink (was 177-193, 16 f): B021 | Galleon pair",
+   "apply_s": 0.013,
+   "verify_s": 0.09,
+   "curves_changed": 3,
+   "stray": [],
+   "checks": [
+    {
+     "what": "B021 | Galleon pair: shrink 178-192 (was 177-193), slow-fast-slow, full -> 0",
+     "ok": true,
+     "detail": "old keys [177, 193], full [1.0, 1.0, 1.0]"
+    },
+    {
+     "what": "scale untouched outside the old exit window (before F177, after F193)",
+     "ok": true,
+     "detail": "{}"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C2-X4a",
+   "title": "Exit by kit 14-frame shrink (was 200-220, 20 f): B021 | Shelf canoe.001",
+   "apply_s": 0.014,
+   "verify_s": 0.09,
+   "curves_changed": 3,
+   "stray": [],
+   "checks": [
+    {
+     "what": "B021 | Shelf canoe.001: shrink 203-217 (was 200-220), slow-fast-slow, full -> 0",
+     "ok": true,
+     "detail": "old keys [200, 220], full [1.0, 1.0, 1.0]"
+    },
+    {
+     "what": "scale untouched outside the old exit window (before F200, after F220)",
+     "ok": true,
+     "detail": "{}"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C2-X4b",
+   "title": "Exit by kit 14-frame shrink (was 206-226, 20 f): B021 | Shelf yacht.001",
+   "apply_s": 0.013,
+   "verify_s": 0.093,
+   "curves_changed": 3,
+   "stray": [],
+   "checks": [
+    {
+     "what": "B021 | Shelf yacht.001: shrink 209-223 (was 206-226), slow-fast-slow, full -> 0",
+     "ok": true,
+     "detail": "old keys [206, 226], full [1.0, 1.0, 1.0]"
+    },
+    {
+     "what": "scale untouched outside the old exit window (before F206, after F226)",
+     "ok": true,
+     "detail": "{}"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C2-X5",
+   "title": "Exit by kit 14-frame shrink (was 584-608, 24 f): B017 | Era ticket.001",
+   "apply_s": 0.013,
+   "verify_s": 0.092,
+   "curves_changed": 3,
+   "stray": [],
+   "checks": [
+    {
+     "what": "B017 | Era ticket.001: shrink 589-603 (was 584-608), slow-fast-slow, full -> 0",
+     "ok": true,
+     "detail": "old keys [584, 608], full [0.55, 0.605, 0.605]"
+    },
+    {
+     "what": "scale untouched outside the old exit window (before F584, after F608)",
+     "ok": true,
+     "detail": "{}"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C2-X6a",
+   "title": "Exit by kit 14-frame shrink (was 2462-2485, 23 f): B022 | Boat galleon.002, B022 | Boat yacht.002",
+   "apply_s": 0.025,
+   "verify_s": 0.091,
+   "curves_changed": 6,
+   "stray": [],
+   "checks": [
+    {
+     "what": "B022 | Boat galleon.002: shrink 2466-2480 (was 2462-2485), slow-fast-slow, full -> 0",
+     "ok": true,
+     "detail": "old keys [2462, 2485], full [1.0, 1.0, 1.0]"
+    },
+    {
+     "what": "B022 | Boat yacht.002: shrink 2466-2480 (was 2462-2485), slow-fast-slow, full -> 0",
+     "ok": true,
+     "detail": "old keys [2462, 2485], full [1.0, 1.0, 1.0]"
+    },
+    {
+     "what": "scale untouched outside the old exit window (before F2462, after F2485)",
+     "ok": true,
+     "detail": "{}"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C2-X6b",
+   "title": "Exit by kit 14-frame shrink (was 2462-2485, 23 f): B022 | Boat runabout",
+   "apply_s": 0.013,
+   "verify_s": 0.09,
+   "curves_changed": 3,
+   "stray": [],
+   "checks": [
+    {
+     "what": "B022 | Boat runabout: shrink 2466-2480 (was 2462-2485), slow-fast-slow, full -> 0",
+     "ok": true,
+     "detail": "old keys [2462, 2485], full [1.0, 1.0, 1.0]"
+    },
+    {
+     "what": "scale untouched outside the old exit window (before F2462, after F2485)",
+     "ok": true,
+     "detail": "{}"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C2-X6c",
+   "title": "Exit by kit 14-frame shrink (was 2480-2503, 23 f): B028 | Boat canoe, B028 | Boat kayak",
+   "apply_s": 0.026,
+   "verify_s": 0.091,
+   "curves_changed": 6,
+   "stray": [],
+   "checks": [
+    {
+     "what": "B028 | Boat canoe: shrink 2484-2498 (was 2480-2503), slow-fast-slow, full -> 0",
+     "ok": true,
+     "detail": "old keys [2480, 2503], full [1.0, 1.0, 1.0]"
+    },
+    {
+     "what": "B028 | Boat kayak: shrink 2484-2498 (was 2480-2503), slow-fast-slow, full -> 0",
+     "ok": true,
+     "detail": "old keys [2480, 2503], full [1.0, 1.0, 1.0]"
+    },
+    {
+     "what": "scale untouched outside the old exit window (before F2480, after F2503)",
+     "ok": true,
+     "detail": "{}"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C2-X7",
+   "title": "Exit by kit 14-frame shrink (was 3671-3690, 19 f): B034 | houseboat, B034 | speedboat",
+   "apply_s": 0.025,
+   "verify_s": 0.092,
+   "curves_changed": 6,
+   "stray": [],
+   "checks": [
+    {
+     "what": "B034 | houseboat: shrink 3674-3688 (was 3671-3690), slow-fast-slow, full -> 0",
+     "ok": true,
+     "detail": "old keys [3671, 3690], full [1.0, 1.0, 1.0]"
+    },
+    {
+     "what": "B034 | speedboat: shrink 3674-3688 (was 3671-3690), slow-fast-slow, full -> 0",
+     "ok": true,
+     "detail": "old keys [3671, 3690], full [1.0, 1.0, 1.0]"
+    },
+    {
+     "what": "scale untouched outside the old exit window (before F3671, after F3690)",
+     "ok": true,
+     "detail": "{}"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C3",
+   "title": "Accent rings land at 100 % without overshoot (pulse to 1.21 afterwards kept)",
+   "apply_s": 0.001,
+   "verify_s": 0.092,
+   "curves_changed": 0,
+   "stray": [],
+   "checks": [
+    {
+     "what": "Accent | yacht.002 lands at 100 % without passing it (F1230-1246)",
+     "ok": true,
+     "detail": "max before 1.000, after 1.0000"
+    },
+    {
+     "what": "Accent | yacht.002 keys (frames, values) unchanged; pulse kept",
+     "ok": true,
+     "detail": "[(1230, 0.0), (1242, 1.0), (1246, 1.0), (1260, 1.21), (1275, 1.0), (1290, 1.0), (1300, 0.0)]"
+    },
+    {
+     "what": "Accent | galleon.001 lands at 100 % without passing it (F1235-1251)",
+     "ok": true,
+     "detail": "max before 1.000, after 1.0000"
+    },
+    {
+     "what": "Accent | galleon.001 keys (frames, values) unchanged; pulse kept",
+     "ok": true,
+     "detail": "[(1235, 0.0), (1247, 1.0), (1251, 1.0), (1265, 1.21), (1280, 1.0), (1290, 1.0), (1300, 0.0)]"
+    },
+    {
+     "what": "Accent | runabout lands at 100 % without passing it (F1263-1290)",
+     "ok": true,
+     "detail": "max before 1.000, after 1.0000"
+    },
+    {
+     "what": "Accent | runabout keys (frames, values) unchanged; pulse kept",
+     "ok": true,
+     "detail": "[(1263, 0.0), (1275, 1.0), (1290, 1.0), (1300, 0.0)]"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "C4",
+   "title": "Size drops land on \"size\" (F2454), history drops and EARLIER pulse peak on \"history.\" (F2475)",
+   "apply_s": 0.002,
+   "verify_s": 0.091,
+   "curves_changed": 15,
+   "stray": [],
+   "checks": [
+    {
+     "what": "Projection | canoe.002: keys 2419-2435 moved +19 -> 2438-2454 (on \"size\")",
+     "ok": true,
+     "detail": "same shape (err 0.0e+00)"
+    },
+    {
+     "what": "Projection | kayak.002: keys 2419-2435 moved +19 -> 2438-2454 (on \"size\")",
+     "ok": true,
+     "detail": "same shape (err 0.0e+00)"
+    },
+    {
+     "what": "Projection | canoe.003: keys 2453-2469 moved +6 -> 2459-2475 (on \"history.\")",
+     "ok": true,
+     "detail": "same shape (err 0.0e+00)"
+    },
+    {
+     "what": "Projection | kayak.003: keys 2453-2469 moved +6 -> 2459-2475 (on \"history.\")",
+     "ok": true,
+     "detail": "same shape (err 0.0e+00)"
+    },
+    {
+     "what": "Tag | EARLIER: keys 2425-2449 moved +38 -> 2463-2487 (on \"history.\")",
+     "ok": true,
+     "detail": "same shape (err 0.0e+00)"
+    }
+   ],
+   "ok": true
+  }
+ ],
+ "frame_end": 4145,
+ "flights": {
+  "B022 | Label galleon": {
+   "L": 203,
+   "C": 219,
+   "old": "grow in place 246-261",
+   "rise_px": 83.3,
+   "met": true,
+   "g": 0.022,
+   "top_px": 96.6,
+   "launch_px": [
+    180,
+    242
+   ],
+   "land_px": [
+    930,
+    380
+   ],
+   "pix": [
+    [
+     180,
+     242
+    ],
+    [
+     217,
+     219
+    ],
+    [
+     257,
+     199
+    ],
+    [
+     299,
+     183
+    ],
+    [
+     342,
+     170
+    ],
+    [
+     388,
+     162
+    ],
+    [
+     435,
+     159
+    ],
+    [
+     483,
+     160
+    ],
+    [
+     532,
+     166
+    ],
+    [
+     582,
+     177
+    ],
+    [
+     633,
+     192
+    ],
+    [
+     684,
+     212
+    ],
+    [
+     734,
+     237
+    ],
+    [
+     785,
+     267
+    ],
+    [
+     834,
+     300
+    ],
+    [
+     883,
+     338
+    ],
+    [
+     930,
+     380
+    ]
+   ],
+   "apex_frame": 209
+  },
+  "B022 | Label yacht": {
+   "L": 677,
+   "C": 693,
+   "old": "grow in place 679-694",
+   "rise_px": 85.8,
+   "met": true,
+   "g": 0.024,
+   "top_px": 150.8,
+   "launch_px": [
+    180,
+    242
+   ],
+   "land_px": [
+    800,
+    421
+   ],
+   "pix": [
+    [
+     180,
+     242
+    ],
+    [
+     208,
+     218
+    ],
+    [
+     237,
+     197
+    ],
+    [
+     269,
+     180
+    ],
+    [
+     303,
+     167
+    ],
+    [
+     338,
+     159
+    ],
+    [
+     376,
+     156
+    ],
+    [
+     415,
+     159
+    ],
+    [
+     456,
+     166
+    ],
+    [
+     497,
+     179
+    ],
+    [
+     540,
+     198
+    ],
+    [
+     584,
+     222
+    ],
+    [
+     627,
+     252
+    ],
+    [
+     671,
+     287
+    ],
+    [
+     715,
+     327
+    ],
+    [
+     758,
+     372
+    ],
+    [
+     800,
+     421
+    ]
+   ],
+   "apex_frame": 683
+  },
+  "B022 | Label runabout": {
+   "L": 895,
+   "C": 911,
+   "old": "grow in place 904-919",
+   "rise_px": 84.1,
+   "met": true,
+   "g": 0.022,
+   "top_px": 152.7,
+   "launch_px": [
+    180,
+    242
+   ],
+   "land_px": [
+    459,
+    376
+   ],
+   "pix": [
+    [
+     180,
+     242
+    ],
+    [
+     190,
+     219
+    ],
+    [
+     201,
+     199
+    ],
+    [
+     214,
+     182
+    ],
+    [
+     227,
+     170
+    ],
+    [
+     242,
+     162
+    ],
+    [
+     258,
+     158
+    ],
+    [
+     275,
+     159
+    ],
+    [
+     293,
+     165
+    ],
+    [
+     312,
+     175
+    ],
+    [
+     331,
+     191
+    ],
+    [
+     352,
+     211
+    ],
+    [
+     373,
+     235
+    ],
+    [
+     394,
+     264
+    ],
+    [
+     416,
+     298
+    ],
+    [
+     437,
+     335
+    ],
+    [
+     459,
+     376
+    ]
+   ],
+   "apex_frame": 901
+  },
+  "Caption | canoe": {
+   "L": 1701,
+   "C": 1717,
+   "old": "grow in place 1705-1720",
+   "rise_px": 89.2,
+   "met": true,
+   "g": 0.016,
+   "top_px": 59.9,
+   "launch_px": [
+    136,
+    172
+   ],
+   "land_px": [
+    361,
+    138
+   ],
+   "pix": [
+    [
+     136,
+     172
+    ],
+    [
+     141,
+     154
+    ],
+    [
+     148,
+     138
+    ],
+    [
+     156,
+     123
+    ],
+    [
+     166,
+     111
+    ],
+    [
+     177,
+     100
+    ],
+    [
+     190,
+     92
+    ],
+    [
+     204,
+     87
+    ],
+    [
+     219,
+     84
+    ],
+    [
+     234,
+     83
+    ],
+    [
+     251,
+     85
+    ],
+    [
+     269,
+     88
+    ],
+    [
+     287,
+     95
+    ],
+    [
+     305,
+     103
+    ],
+    [
+     324,
+     113
+    ],
+    [
+     342,
+     125
+    ],
+    [
+     361,
+     138
+    ]
+   ],
+   "apex_frame": 1710
+  },
+  "Caption | kayak": {
+   "L": 1721,
+   "C": 1737,
+   "old": "grow in place 1729-1744",
+   "rise_px": 80.1,
+   "met": true,
+   "g": 0.014,
+   "top_px": 69.3,
+   "launch_px": [
+    136,
+    172
+   ],
+   "land_px": [
+    508,
+    138
+   ],
+   "pix": [
+    [
+     136,
+     172
+    ],
+    [
+     152,
+     156
+    ],
+    [
+     170,
+     141
+    ],
+    [
+     190,
+     129
+    ],
+    [
+     211,
+     117
+    ],
+    [
+     233,
+     108
+    ],
+    [
+     256,
+     101
+    ],
+    [
+     280,
+     96
+    ],
+    [
+     305,
+     93
+    ],
+    [
+     330,
+     92
+    ],
+    [
+     356,
+     93
+    ],
+    [
+     382,
+     96
+    ],
+    [
+     408,
+     101
+    ],
+    [
+     434,
+     108
+    ],
+    [
+     459,
+     116
+    ],
+    [
+     484,
+     126
+    ],
+    [
+     508,
+     138
+    ]
+   ],
+   "apex_frame": 1730
+  },
+  "Word | coracle": {
+   "L": 2523,
+   "C": 2539,
+   "old": "grow in place 2525-2539",
+   "rise_px": 83.2,
+   "met": true,
+   "g": 0.032,
+   "top_px": 63.5,
+   "launch_px": [
+    136,
+    172
+   ],
+   "land_px": [
+    305,
+    317
+   ],
+   "pix": [
+    [
+     136,
+     172
+    ],
+    [
+     126,
+     149
+    ],
+    [
+     119,
+     129
+    ],
+    [
+     114,
+     112
+    ],
+    [
+     112,
+     100
+    ],
+    [
+     113,
+     92
+    ],
+    [
+     118,
+     89
+    ],
+    [
+     125,
+     91
+    ],
+    [
+     136,
+     99
+    ],
+    [
+     151,
+     113
+    ],
+    [
+     168,
+     132
+    ],
+    [
+     187,
+     155
+    ],
+    [
+     209,
+     182
+    ],
+    [
+     232,
+     213
+    ],
+    [
+     256,
+     246
+    ],
+    [
+     280,
+     281
+    ],
+    [
+     305,
+     317
+    ]
+   ],
+   "apex_frame": 2529
+  },
+  "Word | longship": {
+   "L": 2533,
+   "C": 2549,
+   "old": "grow in place 2535-2549",
+   "rise_px": 82.2,
+   "met": true,
+   "g": 0.016,
+   "top_px": 67.6,
+   "launch_px": [
+    136,
+    172
+   ],
+   "land_px": [
+    489,
+    150
+   ],
+   "pix": [
+    [
+     136,
+     172
+    ],
+    [
+     150,
+     155
+    ],
+    [
+     165,
+     139
+    ],
+    [
+     183,
+     126
+    ],
+    [
+     202,
+     114
+    ],
+    [
+     222,
+     104
+    ],
+    [
+     244,
+     97
+    ],
+    [
+     266,
+     92
+    ],
+    [
+     290,
+     90
+    ],
+    [
+     315,
+     90
+    ],
+    [
+     340,
+     92
+    ],
+    [
+     365,
+     97
+    ],
+    [
+     390,
+     104
+    ],
+    [
+     416,
+     113
+    ],
+    [
+     441,
+     123
+    ],
+    [
+     465,
+     136
+    ],
+    [
+     489,
+     150
+    ]
+   ],
+   "apex_frame": 2542
+  },
+  "Word | trireme": {
+   "L": 2543,
+   "C": 2559,
+   "old": "grow in place 2545-2559",
+   "rise_px": 82.7,
+   "met": true,
+   "g": 0.016,
+   "top_px": 67.0,
+   "launch_px": [
+    136,
+    172
+   ],
+   "land_px": [
+    780,
+    149
+   ],
+   "pix": [
+    [
+     136,
+     172
+    ],
+    [
+     169,
+     155
+    ],
+    [
+     205,
+     139
+    ],
+    [
+     243,
+     125
+    ],
+    [
+     283,
+     114
+    ],
+    [
+     324,
+     104
+    ],
+    [
+     366,
+     97
+    ],
+    [
+     410,
+     92
+    ],
+    [
+     453,
+     89
+    ],
+    [
+     497,
+     89
+    ],
+    [
+     541,
+     92
+    ],
+    [
+     584,
+     96
+    ],
+    [
+     626,
+     103
+    ],
+    [
+     667,
+     112
+    ],
+    [
+     706,
+     123
+    ],
+    [
+     744,
+     135
+    ],
+    [
+     780,
+     149
+    ]
+   ],
+   "apex_frame": 2552
+  },
+  "Word | carrack": {
+   "L": 2553,
+   "C": 2569,
+   "old": "grow in place 2555-2569",
+   "rise_px": 84.8,
+   "met": true,
+   "g": 0.016,
+   "top_px": 64.9,
+   "launch_px": [
+    136,
+    172
+   ],
+   "land_px": [
+    926,
+    145
+   ],
+   "pix": [
+    [
+     136,
+     172
+    ],
+    [
+     179,
+     155
+    ],
+    [
+     226,
+     139
+    ],
+    [
+     274,
+     125
+    ],
+    [
+     324,
+     113
+    ],
+    [
+     376,
+     103
+    ],
+    [
+     429,
+     95
+    ],
+    [
+     482,
+     90
+    ],
+    [
+     536,
+     88
+    ],
+    [
+     589,
+     87
+    ],
+    [
+     642,
+     89
+    ],
+    [
+     694,
+     94
+    ],
+    [
+     745,
+     100
+    ],
+    [
+     793,
+     109
+    ],
+    [
+     840,
+     119
+    ],
+    [
+     884,
+     132
+    ],
+    [
+     926,
+     145
+    ]
+   ],
+   "apex_frame": 2562
+  },
+  "Word | hovercraft": {
+   "L": 2563,
+   "C": 2579,
+   "old": "grow in place 2565-2579",
+   "rise_px": 86.7,
+   "met": true,
+   "g": 0.05,
+   "top_px": 56.8,
+   "launch_px": [
+    136,
+    172
+   ],
+   "land_px": [
+    1009,
+    573
+   ],
+   "pix": [
+    [
+     136,
+     172
+    ],
+    [
+     156,
+     144
+    ],
+    [
+     183,
+     120
+    ],
+    [
+     218,
+     101
+    ],
+    [
+     262,
+     89
+    ],
+    [
+     315,
+     85
+    ],
+    [
+     376,
+     91
+    ],
+    [
+     443,
+     107
+    ],
+    [
+     516,
+     134
+    ],
+    [
+     592,
+     172
+    ],
+    [
+     667,
+     218
+    ],
+    [
+     740,
+     272
+    ],
+    [
+     809,
+     331
+    ],
+    [
+     871,
+     392
+    ],
+    [
+     925,
+     454
+    ],
+    [
+     971,
+     515
+    ],
+    [
+     1009,
+     573
+    ]
+   ],
+   "apex_frame": 2568
+  },
+  "Word | houseboat": {
+   "L": 2573,
+   "C": 2589,
+   "old": "grow in place 2575-2589",
+   "rise_px": 89.5,
+   "met": true,
+   "g": 0.048,
+   "top_px": 54.5,
+   "launch_px": [
+    136,
+    172
+   ],
+   "land_px": [
+    577,
+    531
+   ],
+   "pix": [
+    [
+     136,
+     172
+    ],
+    [
+     131,
+     144
+    ],
+    [
+     131,
+     120
+    ],
+    [
+     135,
+     101
+    ],
+    [
+     145,
+     88
+    ],
+    [
+     160,
+     83
+    ],
+    [
+     182,
+     86
+    ],
+    [
+     210,
+     100
+    ],
+    [
+     244,
+     124
+    ],
+    [
+     283,
+     157
+    ],
+    [
+     325,
+     199
+    ],
+    [
+     370,
+     248
+    ],
+    [
+     415,
+     302
+    ],
+    [
+     459,
+     359
+    ],
+    [
+     501,
+     417
+    ],
+    [
+     541,
+     475
+    ],
+    [
+     577,
+     531
+    ]
+   ],
+   "apex_frame": 2578
+  },
+  "Word | speedboat": {
+   "L": 2583,
+   "C": 2599,
+   "old": "grow in place 2585-2599",
+   "rise_px": 83.4,
+   "met": true,
+   "g": 0.048,
+   "top_px": 60.5,
+   "launch_px": [
+    136,
+    172
+   ],
+   "land_px": [
+    811,
+    550
+   ],
+   "pix": [
+    [
+     136,
+     172
+    ],
+    [
+     145,
+     145
+    ],
+    [
+     161,
+     122
+    ],
+    [
+     182,
+     104
+    ],
+    [
+     211,
+     92
+    ],
+    [
+     247,
+     89
+    ],
+    [
+     289,
+     94
+    ],
+    [
+     339,
+     109
+    ],
+    [
+     393,
+     134
+    ],
+    [
+     451,
+     169
+    ],
+    [
+     510,
+     212
+    ],
+    [
+     570,
+     263
+    ],
+    [
+     627,
+     318
+    ],
+    [
+     681,
+     376
+    ],
+    [
+     730,
+     436
+    ],
+    [
+     773,
+     494
+    ],
+    [
+     811,
+     550
+    ]
+   ],
+   "apex_frame": 2588
+  }
+ },
+ "bounces": {
+  "B022 | Label galleon": {
+   "C": 219,
+   "g": 0.01181808523833743,
+   "contacts": [
+    219,
+    228,
+    234,
+    238
+   ],
+   "hop_px": [
+    22.9,
+    10.2,
+    4.5
+   ]
+  },
+  "B022 | Label yacht": {
+   "C": 693,
+   "g": 0.011411110684275713,
+   "contacts": [
+    693,
+    702,
+    708,
+    712
+   ],
+   "hop_px": [
+    22.9,
+    10.2,
+    4.5
+   ]
+  },
+  "B022 | Label runabout": {
+   "C": 911,
+   "g": 0.011853179708123121,
+   "contacts": [
+    911,
+    920,
+    926,
+    930
+   ],
+   "hop_px": [
+    22.9,
+    10.2,
+    4.5
+   ]
+  },
+  "Caption | canoe": {
+   "C": 1717,
+   "g": 0.017744804173707877,
+   "contacts": [
+    1717,
+    1726,
+    1732,
+    1736
+   ],
+   "hop_px": [
+    22.9,
+    10.2,
+    4.5
+   ]
+  },
+  "Caption | kayak": {
+   "C": 1737,
+   "g": 0.017728982120752426,
+   "contacts": [
+    1737,
+    1746,
+    1752,
+    1756
+   ],
+   "hop_px": [
+    22.9,
+    10.2,
+    4.5
+   ]
+  },
+  "Word | coracle": {
+   "C": 2539,
+   "g": 0.020780906826257627,
+   "contacts": [
+    2539,
+    2548,
+    2554,
+    2558
+   ],
+   "hop_px": [
+    22.9,
+    10.1,
+    4.5
+   ]
+  },
+  "Word | longship": {
+   "C": 2549,
+   "g": 0.017871644347906022,
+   "contacts": [
+    2549,
+    2558,
+    2564,
+    2568
+   ],
+   "hop_px": [
+    22.9,
+    10.1,
+    4.5
+   ]
+  },
+  "Word | trireme": {
+   "C": 2559,
+   "g": 0.01786000952124587,
+   "contacts": [
+    2559,
+    2568,
+    2574,
+    2578
+   ],
+   "hop_px": [
+    22.9,
+    10.1,
+    4.5
+   ]
+  },
+  "Word | carrack": {
+   "C": 2569,
+   "g": 0.017813906818628225,
+   "contacts": [
+    2569,
+    2578,
+    2584,
+    2588
+   ],
+   "hop_px": [
+    22.9,
+    10.2,
+    4.5
+   ]
+  },
+  "Word | hovercraft": {
+   "C": 2579,
+   "g": 0.03029949814081201,
+   "contacts": [
+    2579,
+    2588,
+    2594,
+    2598
+   ],
+   "hop_px": [
+    22.9,
+    10.0,
+    4.4
+   ]
+  },
+  "Word | houseboat": {
+   "C": 2589,
+   "g": 0.02795043140649805,
+   "contacts": [
+    2589,
+    2598,
+    2604,
+    2608
+   ],
+   "hop_px": [
+    22.9,
+    10.0,
+    4.4
+   ]
+  },
+  "Word | speedboat": {
+   "C": 2599,
+   "g": 0.028972791135311038,
+   "contacts": [
+    2599,
+    2608,
+    2614,
+    2618
+   ],
+   "hop_px": [
+    22.9,
+    10.0,
+    4.4
+   ]
+  }
+ },
+ "exits": [
+  {
+   "assets": [
+    "B017 | Era ticket",
+    "B020 | Other words",
+    "B020 | Keep size",
+    "B020 | Era bookmark"
+   ],
+   "cut15_exit": "shrink 72-92 (20 f)",
+   "v1_exit": "shrink 75-89 (14 f)",
+   "reason": "Unit 2 props leaving 2.4 s after the join: same kit shrink as Unit 2 FINAL exits."
+  },
+  {
+   "assets": [
+    "Ordinal | canoe plaque"
+   ],
+   "cut15_exit": "shrink 73-90 (17 f)",
+   "v1_exit": "shrink 74-88 (14 f)",
+   "reason": "Word plaques: kit shrink, 3-frame stagger kept."
+  },
+  {
+   "assets": [
+    "Ordinal | yacht plaque"
+   ],
+   "cut15_exit": "shrink 76-93 (17 f)",
+   "v1_exit": "shrink 78-92 (14 f)",
+   "reason": ""
+  },
+  {
+   "assets": [
+    "Ordinal | galleon plaque"
+   ],
+   "cut15_exit": "shrink 79-96 (17 f)",
+   "v1_exit": "shrink 80-94 (14 f)",
+   "reason": ""
+  },
+  {
+   "assets": [
+    "B021 | Galleon pair"
+   ],
+   "cut15_exit": "shrink 177-193 (16 f)",
+   "v1_exit": "shrink 178-192 (14 f)",
+   "reason": "Readout [8, -5] (with its comma, enamel, slot children) shrinks as one prop."
+  },
+  {
+   "assets": [
+    "B021 | Shelf canoe.001"
+   ],
+   "cut15_exit": "shrink 200-220 (20 f)",
+   "v1_exit": "shrink 203-217 (14 f)",
+   "reason": "Canoe and yacht leave on \"Think about the galleon\": kit shrink."
+  },
+  {
+   "assets": [
+    "B021 | Shelf yacht.001"
+   ],
+   "cut15_exit": "shrink 206-226 (20 f)",
+   "v1_exit": "shrink 209-223 (14 f)",
+   "reason": ""
+  },
+  {
+   "assets": [
+    "B017 | Era ticket.001"
+   ],
+   "cut15_exit": "shrink 584-608 (24 f)",
+   "v1_exit": "shrink 589-603 (14 f)",
+   "reason": "Era ticket (with its concertina) shrinks as one prop."
+  },
+  {
+   "assets": [
+    "B022 | Boat galleon.002",
+    "B022 | Boat yacht.002"
+   ],
+   "cut15_exit": "shrink 2462-2485 (23 f)",
+   "v1_exit": "shrink 2466-2480 (14 f)",
+   "reason": "3D boats leave so their labels can become word tags."
+  },
+  {
+   "assets": [
+    "B022 | Boat runabout"
+   ],
+   "cut15_exit": "shrink 2462-2485 (23 f)",
+   "v1_exit": "shrink 2466-2480 (14 f)",
+   "reason": ""
+  },
+  {
+   "assets": [
+    "B028 | Boat canoe",
+    "B028 | Boat kayak"
+   ],
+   "cut15_exit": "shrink 2480-2503 (23 f)",
+   "v1_exit": "shrink 2484-2498 (14 f)",
+   "reason": ""
+  },
+  {
+   "assets": [
+    "B034 | houseboat",
+    "B034 | speedboat"
+   ],
+   "cut15_exit": "shrink 3671-3690 (19 f)",
+   "v1_exit": "shrink 3674-3688 (14 f)",
+   "reason": "Houseboat and speedboat models leave on \"map?\"."
+  }
+ ],
+ "book": [
+  -2.1500000953674316,
+  0.20000000298023224,
+  0.4000000059604645
+ ]
+}

@@ -1,0 +1,250 @@
+[
+ [
+  "HEADING_1",
+  "Ravi v1 changes (built Dec 23, 2026, for Hadi's review, not published)"
+ ],
+ [
+  "NORMAL_TEXT",
+  "Unit 3 · Ravi v1 = Cut 15/16 Unit 3 with the six measured changes below. Narration is word for word; pauses move whole voice takes only; the music is one untouched run. Times: \"local\" = time inside Unit 3 v1; \"film\" = time in the film once Units 1–2 come first (Unit 3 starts at 2:16.8). Frames in brackets are the original Unit 3 frames."
+ ],
+ [
+  "NORMAL_TEXT",
+  "Unit 3 is now 4,084 frames (2:16.1), 61 frames (2.03 s) shorter. Units 4–6 move 61 frames earlier."
+ ],
+ [
+  "NORMAL_TEXT",
+  "Whole unit re-rendered: the published Unit 3 picture was made before the permanent LANGUAGE MODELS sign, so its base was missing at the top of the frame. v1 is rendered with the current workshop set, matching Unit 2 FINAL."
+ ],
+ [
+  "HEADING_2",
+  "C1 · Word tags fly from the dictionary"
+ ],
+ [
+  "NORMAL_TEXT",
+  "Twelve tags now leave the dictionary (left edge), fly a 16-frame arc 80–90 px high, grow from a 3 % dot to full size at the top of the arc, land on their word and bounce three times (23, 10, 4.5 px), like Unit 2 FINAL's word cards. Before, they grew in place."
+ ],
+ [
+  "NORMAL_TEXT",
+  "GALLEON lands on \"galleon\" in \"Think about the galleon.\" (local 0:07.3, film 2:24.1). Before, it appeared 0.9 s later on \"On our line\". YACHT on \"yacht?\" (0:22.8, film 2:39.6). RUNABOUT on \"runabout?\" (0:29.6, film 2:46.4). CANOE on \"canoe\" (0:56.5, film 3:13.3). KAYAK on \"kayak.\" (0:57.2, film 3:14.0)."
+ ],
+ [
+  "NORMAL_TEXT",
+  "The seven vessel words (coracle, longship, trireme, carrack, hovercraft, houseboat, speedboat) fly one after another during \"Let's add a few more vessel words.\" and land at their arrow tips, every 1/3 s, from local 1:23.9 to 1:25.9 (film 3:40.7–3:42.7)."
+ ],
+ [
+  "HEADING_2",
+  "C2 · Exits use the kit 14-frame shrink"
+ ],
+ [
+  "NORMAL_TEXT",
+  "Nine exit groups that took 16–24 frames now shrink in 14 frames, the same curve as Unit 2 FINAL: Unit 2 props (era ticket, word cards, bookmark) and the ordinal plaques at local 0:02.4 (film 2:19.2), the [8, −5] readout and shelf boats at 0:05.9–0:07.5, the folded era ticket at 0:19.1, the 3D boats at 1:21.4–1:22.7, the houseboat and speedboat at 2:00.9. Accent rings, projections, labels and the photograph keep their own lengths (each consistent inside Unit 3). Every exit in Unit 2 FINAL and Unit 3 is a shrink, so no mixed exits near the join."
+ ],
+ [
+  "HEADING_2",
+  "C3 · Accent rings land at 100 %"
+ ],
+ [
+  "NORMAL_TEXT",
+  "On \"compare both size and history\" (local 0:40.7–0:41.2, film 2:57.5) the rings used to pop to 110 % before settling. They now land at exactly 100 %. The later pulse is kept."
+ ],
+ [
+  "HEADING_2",
+  "C4 · Projections on \"in size and in history\""
+ ],
+ [
+  "NORMAL_TEXT",
+  "Canoe and kayak size drops now land on \"size\" (local 1:21.1, film 3:37.9), history drops and the EARLIER pulse peak on \"history.\" (1:21.8, film 3:38.6). Before, they came 19–26 frames early."
+ ],
+ [
+  "HEADING_2",
+  "C5 · Pauses (voice takes moved whole; still frames removed or held)"
+ ],
+ [
+  "NORMAL_TEXT",
+  "\"…move it to show its history?\" 1.91 → 1.61 s (local 0:14.0). \"…Where would it go?\" 2.01 → 1.61 s (0:28.2). \"…toward the smaller boats.\" → \"On the line…\" 0.44 → 0.81 s (0:35.9). \"…better than a single value.\" 1.84 → 1.51 s (0:54.6). \"…point in similar directions?\" 1.87 → 1.60 s (1:47.1). \"…move faster?\" 2.12 → 1.59 s (1:55.0). \"…Can you find it?\" 2.17 → 1.60 s (2:14.2). Net −61 frames. Every cut point was proven pixel-still in the picture."
+ ],
+ [
+  "HEADING_2",
+  "C6 · Sound"
+ ],
+ [
+  "NORMAL_TEXT",
+  "Unit 3 sound built with the kit: the Unit 3 score is one unbroken run, sample-exact, volume only, entering where Unit 2's ends (as in Cut 16). Unit 3 v1: −14.5 LUFS, true peak −1.7 dBTP. Stitch Unit 2 FINAL → Unit 3 v1 → Unit 4: music never drops at either join (lowest bed −47 dB, 0 s below −55 dB under voice)."
+ ],
+ [
+  "HEADING_2",
+  "QA (kit checklist)"
+ ],
+ [
+  "NORMAL_TEXT",
+  "spelling: PASS. 91/91 text objects identical to Cut 15 (no text edited; tags only re-animated)"
+ ],
+ [
+  "NORMAL_TEXT",
+  "sync: PASS. 8/8 within +-1 frame; off: []; voice in the mp4 vs the built mix: offset 0 samples"
+ ],
+ [
+  "NORMAL_TEXT",
+  "frames: PASS. black [], flicker [] (allowed: v1 F2954-2959 = original F2974-2979, the photo flash and shutter blades of B033, pre-existing and intended, a taste item); biggest frame-to-frame brightness jump 30.5; frame-diff blink scan: 16 candidates, all inside the new tag flights (the moving tag itself, neighbours identical): [223, 228, 231, 236, 688, 693, 696, 701, 899, 902, 907, 1726, 1729, 1734, 2591, 2596]"
+ ],
+ [
+  "NORMAL_TEXT",
+  "loudness: PASS. Unit 3 v1 alone -14.5 LUFS / -1.7 dBTP; stitch U2 FINAL→U3 v1→U4 -14.6 LUFS / -1.7 dBTP"
+ ],
+ [
+  "NORMAL_TEXT",
+  "clicks: PASS. Voice takes moved whole; every edit point sits in silence between takes. One transient at 97.1 s is inside the Unit 3 score file itself (pre-existing, also in Cut 16)."
+ ],
+ [
+  "NORMAL_TEXT",
+  "music: PASS. Unit 3 score one unbroken run, sample-exact (max error 0.0), volume only; enters 62 frames before the Unit 2→3 join as in Cut 16; continuity across the U2→3 join max error 8.7e-05; Unit 4 score enters where Unit 3's ends (1 frame before the join)"
+ ],
+ [
+  "NORMAL_TEXT",
+  "music_join: PASS. join 91.60 s: min bed -47.1 dB; 0.0 s below -55 dB under voice (stitch: 0 = U2 FINAL start)"
+ ],
+ [
+  "NORMAL_TEXT",
+  "music_join: PASS. join 227.73 s: min bed -47.6 dB; 0.0 s below -55 dB under voice (stitch: 0 = U2 FINAL start)"
+ ],
+ [
+  "NORMAL_TEXT",
+  "handoff: PASS. U2 FINAL last→U3 v1 first 0.01 (U2 own last step 0.00); U3 v1 last→U4 first 0.17 (U3 own last step 0.00). Sign present (current set re-render)."
+ ],
+ [
+  "NORMAL_TEXT",
+  "exits: PASS. no mixed exits nearby; all Unit 2 FINAL and Unit 3 exits are shrinks; Unit 2 props leaving at U3 F72 now use the same 14-frame kit shrink as Unit 2 FINAL"
+ ],
+ [
+  "NORMAL_TEXT",
+  "environment: PASS. render preset rows 10/10 match (engine=CYCLES, samples=3, resolution=(1280, 720), percent=100, fps=30, filter=1.149999976158142, view=Standard, motion blur off=False, denoise off=False, dof off=False); whole unit re-rendered with the current workshop set, so the LANGUAGE MODELS sign base and backdrop match Unit 2 FINAL (Cut 16 Unit 3 picture predated the sign)"
+ ],
+ [
+  "NORMAL_TEXT",
+  "curve scans: PASS. Scanner proven on Unit 2 v1 first (finds the known canoe blink F1101-1105 and brass-reader drift F2411-2421). Unit 3 v1: 0 blinks, 3 overshoots, 2 exit drifts - the same 3 + 2 pre-existing, intentional items as Cut 15 (tether/speedboat anticipation, walnut cover / order register hand-off); 0 new from v1 edits."
+ ],
+ [
+  "HEADING_2",
+  "Your calls (taste items, not applied)"
+ ],
+ [
+  "NORMAL_TEXT",
+  "1 · Motion during the end-of-unit still"
+ ],
+ [
+  "NORMAL_TEXT",
+  "When: Local 2:08.3–2:16.1 (film 4:25.1–4:32.9). Words: \"So speed needs its own direction, perpendicular to both. Can you find it?\" then \"You guessed it again.\""
+ ],
+ [
+  "NORMAL_TEXT",
+  "Now: the picture holds still for about 7.8 s (8.4 s before the pause trim); nothing moves."
+ ],
+ [
+  "NORMAL_TEXT",
+  "Option A, keep it still: the question gets the viewer's full attention. Option B, a faint shimmer runs along the speedboat's arrow on \"perpendicular\" (local 2:11.0, film 4:27.8), about half a second, then still again."
+ ],
+ [
+  "NORMAL_TEXT",
+  "Recommend B: the storyboard asked for it, and it marks the key word without answering the question."
+ ],
+ [
+  "NORMAL_TEXT",
+  "2 · A small accent on \"direction\""
+ ],
+ [
+  "NORMAL_TEXT",
+  "When: Local 0:47.9–0:54.6 (film 3:04.7–3:11.4). Words: \"Unlike a single number, two numbers start to point in a direction. And a direction fits words and their meanings better than a single value.\""
+ ],
+ [
+  "NORMAL_TEXT",
+  "Now: the longest still with speech in Unit 3, about 6.7 s; nothing moves."
+ ],
+ [
+  "NORMAL_TEXT",
+  "Option A, keep it still. Option B, on \"direction\" (local 0:50.2, film 3:07.0) the galleon's arrow glows once (about 12 frames), then settles."
+ ],
+ [
+  "NORMAL_TEXT",
+  "Recommend B: one small accent on the word the whole unit is about."
+ ],
+ [
+  "NORMAL_TEXT",
+  "3 · Arrowhead colours on \"Yet both are boats\""
+ ],
+ [
+  "NORMAL_TEXT",
+  "When: Local 1:36.2–1:37.2 (film 3:53.0–3:54.0). Words: \"Their arrows point almost opposite ways. Yet both are boats.\""
+ ],
+ [
+  "NORMAL_TEXT",
+  "Now: canoe and hovercraft arrows hold still in their own colours; the picture does not change on \"Yet both are boats\"."
+ ],
+ [
+  "NORMAL_TEXT",
+  "Option A, keep it. Option B, on \"both\" (local 1:36.4) both arrowheads take one matching colour for the rest of the line."
+ ],
+ [
+  "NORMAL_TEXT",
+  "Recommend B: it shows \"both are boats\" with the picture, not only with words."
+ ],
+ [
+  "NORMAL_TEXT",
+  "4 · Photo-flash timing"
+ ],
+ [
+  "NORMAL_TEXT",
+  "When: Local 1:38.3 (film 3:55.1). Words: \"Let's keep that picture for later.\""
+ ],
+ [
+  "NORMAL_TEXT",
+  "Now: the viewfinder flash and shutter (two cream frames plus the shutter sound) fire 14 frames before \"Let's\" and 32 frames before \"picture\"."
+ ],
+ [
+  "NORMAL_TEXT",
+  "Option A, keep it before the line, so the snap comes first and the sentence explains it. Option B, move flash and shutter sound together onto \"keep\" (local 1:39.0, film 3:55.8)."
+ ],
+ [
+  "NORMAL_TEXT",
+  "Recommend B: the snap then happens on the word that asks for it."
+ ],
+ [
+  "NORMAL_TEXT",
+  "5 · [6, 2] digits from the CRT"
+ ],
+ [
+  "NORMAL_TEXT",
+  "When: Local 2:01.8 (film 4:18.6), in the pause before \"Slide the speedboat across the tray.\""
+ ],
+ [
+  "NORMAL_TEXT",
+  "Now: the readout [6, 2] grows in place under the speedboat."
+ ],
+ [
+  "NORMAL_TEXT",
+  "Option A, keep it in place. Option B, the digits pop out of the CRT (right edge) and fly a 16-frame arc to the readout, like Unit 1's numbers."
+ ],
+ [
+  "NORMAL_TEXT",
+  "Recommend B only if you want numbers always to come from the CRT; it needs a clear path past the tray rim. Otherwise keep it."
+ ],
+ [
+  "NORMAL_TEXT",
+  "6 · Label size"
+ ],
+ [
+  "NORMAL_TEXT",
+  "When: Whole unit; measured at local 1:39.3."
+ ],
+ [
+  "NORMAL_TEXT",
+  "Now: word tags have capitals about 16 px tall at 720p; \"smaller\" on the axis about 8–10 px; readout digits about 14 px. The kit's phone rule asks for 24 px."
+ ],
+ [
+  "NORMAL_TEXT",
+  "Option A, keep the current size (same as Units 1–2). Option B, raise tags to about 24 px capitals across Units 2–6 together, so nothing changes size between units."
+ ],
+ [
+  "NORMAL_TEXT",
+  "Recommend A for now, and decide B once for the whole film, because changing one unit alone would break the match with Unit 2 FINAL."
+ ]
+]

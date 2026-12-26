@@ -1,0 +1,23 @@
+{
+ "start": 1798023882,
+ "edit_s": 52,
+ "verify_s": 22,
+ "renders": [
+  {
+   "try": 1,
+   "frame": 2923,
+   "hex": "#B9721B",
+   "render_s": 43.1,
+   "queue_wait_s": 8.2
+  },
+  {
+   "try": 2,
+   "frame": 2923,
+   "hex": "#B16D19",
+   "render_s": 39.3,
+   "queue_wait_s": 0.0
+  }
+ ],
+ "total_s": 245,
+ "note": "edit = reading W4b + writing apply.py + 2 applies; verify = before/after dumps + W4b check.py x2; measure ~10 s each"
+}

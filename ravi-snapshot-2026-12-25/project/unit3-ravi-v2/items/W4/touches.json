@@ -1,0 +1,8 @@
+{"worker":"W4","objects":["Arrowhead.005","Arrowhead.011"],
+ "materials_created":["Map | canoe | head glow W4","Map | hovercraft | head glow W4"],
+ "materials_read_only_source":["Map | canoe | line","Map | hovercraft | line"],
+ "actions_created":["Shader NodetreeAction | canoe head glow W4","Shader NodetreeAction | hovercraft head glow W4"],
+ "existing_data_modified":"only the material slot of the two arrowhead meshes (each mesh has 1 user)",
+ "keyed_change_frames":[2908,2926],"baked_frames":[2906,2943],
+ "render_frames":{"start":2903,"end":2931,"numbering":"original Unit 3 (Cut 13)","note":"visible change 2908-2926; 2903-2931 gives splice margin"},
+ "depends_on":"nothing; independent of W3 (galleon) — run order irrelevant"}

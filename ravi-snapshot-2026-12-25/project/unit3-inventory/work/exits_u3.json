@@ -1,0 +1,2122 @@
+[
+ {
+  "obj": "B033 | Photograph",
+  "kind": "entry",
+  "start": 2983,
+  "end": 2994,
+  "frames": 11,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B033 | Photograph",
+  "kind": "exit",
+  "start": 3055,
+  "end": 3066,
+  "frames": 11,
+  "peak": 1.0
+ },
+ {
+  "obj": "B016 | Walnut cover",
+  "kind": "exit",
+  "start": 88,
+  "end": 113,
+  "frames": 25,
+  "peak": 1.0
+ },
+ {
+  "obj": "B019 | Order register",
+  "kind": "exit",
+  "start": 103,
+  "end": 104,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "Ordinal | canoe plaque",
+  "kind": "exit",
+  "start": 73,
+  "end": 89,
+  "frames": 16,
+  "peak": 1.0
+ },
+ {
+  "obj": "Rank | print canoe",
+  "kind": "exit",
+  "start": 146,
+  "end": 147,
+  "frames": 1,
+  "peak": 1.0447
+ },
+ {
+  "obj": "Ordinal | yacht plaque",
+  "kind": "exit",
+  "start": 76,
+  "end": 92,
+  "frames": 16,
+  "peak": 1.0
+ },
+ {
+  "obj": "Rank | print yacht",
+  "kind": "exit",
+  "start": 146,
+  "end": 147,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "Ordinal | galleon plaque",
+  "kind": "exit",
+  "start": 79,
+  "end": 95,
+  "frames": 16,
+  "peak": 1.0
+ },
+ {
+  "obj": "Rank | print galleon",
+  "kind": "exit",
+  "start": 146,
+  "end": 147,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "B017 | Era ticket",
+  "kind": "exit",
+  "start": 72,
+  "end": 91,
+  "frames": 19,
+  "peak": 1.0
+ },
+ {
+  "obj": "B021 | first coordinate",
+  "kind": "exit",
+  "start": 16,
+  "end": 17,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "B020 | Other words",
+  "kind": "exit",
+  "start": 72,
+  "end": 91,
+  "frames": 19,
+  "peak": 1.0
+ },
+ {
+  "obj": "B020 | Keep size",
+  "kind": "exit",
+  "start": 72,
+  "end": 91,
+  "frames": 19,
+  "peak": 1.0
+ },
+ {
+  "obj": "B020 | Era bookmark",
+  "kind": "exit",
+  "start": 72,
+  "end": 91,
+  "frames": 19,
+  "peak": 1.0
+ },
+ {
+  "obj": "B021 | Galleon pair",
+  "kind": "entry",
+  "start": 16,
+  "end": 17,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B021 | Galleon pair",
+  "kind": "exit",
+  "start": 177,
+  "end": 192,
+  "frames": 15,
+  "peak": 1.0
+ },
+ {
+  "obj": "B021 | Enamel",
+  "kind": "entry",
+  "start": 16,
+  "end": 37,
+  "frames": 21,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B021 | Enamel",
+  "kind": "exit",
+  "start": 177,
+  "end": 192,
+  "frames": 15,
+  "peak": 1.7
+ },
+ {
+  "obj": "B021 | Comma",
+  "kind": "entry",
+  "start": 26,
+  "end": 31,
+  "frames": 5,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B021 | Comma",
+  "kind": "exit",
+  "start": 177,
+  "end": 192,
+  "frames": 15,
+  "peak": 1.0
+ },
+ {
+  "obj": "B021 | New slot",
+  "kind": "entry",
+  "start": 32,
+  "end": 43,
+  "frames": 11,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B021 | New slot",
+  "kind": "exit",
+  "start": 177,
+  "end": 192,
+  "frames": 15,
+  "peak": 1.0
+ },
+ {
+  "obj": "B021 | Shelf canoe",
+  "kind": "entry",
+  "start": 125,
+  "end": 126,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B021 | Shelf canoe",
+  "kind": "exit",
+  "start": 194,
+  "end": 195,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "Model | canoe",
+  "kind": "entry",
+  "start": 125,
+  "end": 126,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Model | canoe",
+  "kind": "exit",
+  "start": 194,
+  "end": 195,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "B021 | Shelf yacht",
+  "kind": "entry",
+  "start": 125,
+  "end": 126,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B021 | Shelf yacht",
+  "kind": "exit",
+  "start": 194,
+  "end": 195,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "Model | yacht",
+  "kind": "entry",
+  "start": 125,
+  "end": 126,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Model | yacht",
+  "kind": "exit",
+  "start": 194,
+  "end": 195,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "B021 | Shelf galleon",
+  "kind": "entry",
+  "start": 125,
+  "end": 126,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B021 | Shelf galleon",
+  "kind": "exit",
+  "start": 194,
+  "end": 195,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "Model | galleon",
+  "kind": "entry",
+  "start": 125,
+  "end": 126,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Model | galleon",
+  "kind": "exit",
+  "start": 194,
+  "end": 195,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "B022 | Stud",
+  "kind": "entry",
+  "start": 130,
+  "end": 146,
+  "frames": 16,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B022 | Stud",
+  "kind": "exit",
+  "start": 194,
+  "end": 195,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "Porcelain pin.023",
+  "kind": "entry",
+  "start": 130,
+  "end": 146,
+  "frames": 16,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Porcelain pin.023",
+  "kind": "exit",
+  "start": 194,
+  "end": 195,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "Porcelain pin.024",
+  "kind": "entry",
+  "start": 130,
+  "end": 146,
+  "frames": 16,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Porcelain pin.024",
+  "kind": "exit",
+  "start": 194,
+  "end": 195,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "Porcelain pin.025",
+  "kind": "entry",
+  "start": 130,
+  "end": 146,
+  "frames": 16,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Porcelain pin.025",
+  "kind": "exit",
+  "start": 194,
+  "end": 195,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "B022 | Stud.001",
+  "kind": "entry",
+  "start": 130,
+  "end": 146,
+  "frames": 16,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B022 | Stud.001",
+  "kind": "exit",
+  "start": 194,
+  "end": 195,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "Porcelain pin.026",
+  "kind": "entry",
+  "start": 130,
+  "end": 146,
+  "frames": 16,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Porcelain pin.026",
+  "kind": "exit",
+  "start": 194,
+  "end": 195,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "Porcelain pin.027",
+  "kind": "entry",
+  "start": 130,
+  "end": 146,
+  "frames": 16,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Porcelain pin.027",
+  "kind": "exit",
+  "start": 194,
+  "end": 195,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "Porcelain pin.028",
+  "kind": "entry",
+  "start": 130,
+  "end": 146,
+  "frames": 16,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Porcelain pin.028",
+  "kind": "exit",
+  "start": 194,
+  "end": 195,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "B022 | Stud.002",
+  "kind": "entry",
+  "start": 130,
+  "end": 146,
+  "frames": 16,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B022 | Stud.002",
+  "kind": "exit",
+  "start": 194,
+  "end": 195,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "Porcelain pin.029",
+  "kind": "entry",
+  "start": 130,
+  "end": 146,
+  "frames": 16,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Porcelain pin.029",
+  "kind": "exit",
+  "start": 194,
+  "end": 195,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "Porcelain pin.030",
+  "kind": "entry",
+  "start": 130,
+  "end": 146,
+  "frames": 16,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Porcelain pin.030",
+  "kind": "exit",
+  "start": 194,
+  "end": 195,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "Porcelain pin.031",
+  "kind": "entry",
+  "start": 130,
+  "end": 146,
+  "frames": 16,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Porcelain pin.031",
+  "kind": "exit",
+  "start": 194,
+  "end": 195,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "Grid \u2022 divisions",
+  "kind": "entry",
+  "start": 97,
+  "end": 98,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Size axis",
+  "kind": "entry",
+  "start": 98,
+  "end": 113,
+  "frames": 15,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "History axis",
+  "kind": "entry",
+  "start": 107,
+  "end": 108,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Tag | SIZE",
+  "kind": "entry",
+  "start": 114,
+  "end": 126,
+  "frames": 12,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Ink | smaller",
+  "kind": "entry",
+  "start": 114,
+  "end": 126,
+  "frames": 12,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Tag | EARLIER",
+  "kind": "entry",
+  "start": 461,
+  "end": 481,
+  "frames": 20,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Tag | RECENT",
+  "kind": "entry",
+  "start": 576,
+  "end": 599,
+  "frames": 23,
+  "overshoot": 1.021
+ },
+ {
+  "obj": "Origin",
+  "kind": "entry",
+  "start": 131,
+  "end": 145,
+  "frames": 14,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "03.03   /   Place the boats \u2022 origin",
+  "kind": "entry",
+  "start": 194,
+  "end": 195,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B021 | Shelf canoe.001",
+  "kind": "entry",
+  "start": 194,
+  "end": 195,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B021 | Shelf canoe.001",
+  "kind": "exit",
+  "start": 200,
+  "end": 219,
+  "frames": 19,
+  "peak": 1.0
+ },
+ {
+  "obj": "B021 | Shelf yacht.001",
+  "kind": "entry",
+  "start": 194,
+  "end": 195,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B021 | Shelf yacht.001",
+  "kind": "exit",
+  "start": 206,
+  "end": 225,
+  "frames": 19,
+  "peak": 1.0
+ },
+ {
+  "obj": "B021 | Shelf galleon.001",
+  "kind": "entry",
+  "start": 194,
+  "end": 195,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B021 | Shelf galleon.001",
+  "kind": "exit",
+  "start": 195,
+  "end": 196,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "B022 | Pin galleon.002",
+  "kind": "entry",
+  "start": 195,
+  "end": 196,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B022 | Pin galleon.002",
+  "kind": "exit",
+  "start": 2497,
+  "end": 2509,
+  "frames": 12,
+  "peak": 1.0
+ },
+ {
+  "obj": "B022 | Boat galleon.002",
+  "kind": "entry",
+  "start": 195,
+  "end": 196,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B022 | Boat galleon.002",
+  "kind": "exit",
+  "start": 2462,
+  "end": 2484,
+  "frames": 22,
+  "peak": 1.0
+ },
+ {
+  "obj": "B022 | Label galleon",
+  "kind": "entry",
+  "start": 247,
+  "end": 261,
+  "frames": 14,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B022 | Label galleon",
+  "kind": "exit",
+  "start": 2477,
+  "end": 2489,
+  "frames": 12,
+  "peak": 1.0
+ },
+ {
+  "obj": "B022 | Pin yacht.002",
+  "kind": "entry",
+  "start": 672,
+  "end": 694,
+  "frames": 22,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B022 | Pin yacht.002",
+  "kind": "exit",
+  "start": 2497,
+  "end": 2509,
+  "frames": 12,
+  "peak": 1.0
+ },
+ {
+  "obj": "B022 | Boat yacht.002",
+  "kind": "entry",
+  "start": 672,
+  "end": 694,
+  "frames": 22,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B022 | Boat yacht.002",
+  "kind": "exit",
+  "start": 2462,
+  "end": 2484,
+  "frames": 22,
+  "peak": 1.0
+ },
+ {
+  "obj": "B022 | Label yacht",
+  "kind": "entry",
+  "start": 680,
+  "end": 694,
+  "frames": 14,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B022 | Label yacht",
+  "kind": "exit",
+  "start": 2477,
+  "end": 2489,
+  "frames": 12,
+  "peak": 1.0
+ },
+ {
+  "obj": "B022 | Pin runabout",
+  "kind": "entry",
+  "start": 897,
+  "end": 919,
+  "frames": 22,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B022 | Pin runabout",
+  "kind": "exit",
+  "start": 2497,
+  "end": 2509,
+  "frames": 12,
+  "peak": 1.0
+ },
+ {
+  "obj": "B022 | Boat runabout",
+  "kind": "entry",
+  "start": 897,
+  "end": 919,
+  "frames": 22,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B022 | Boat runabout",
+  "kind": "exit",
+  "start": 2462,
+  "end": 2483,
+  "frames": 21,
+  "peak": 1.125
+ },
+ {
+  "obj": "B022 | Label runabout",
+  "kind": "entry",
+  "start": 905,
+  "end": 919,
+  "frames": 14,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B022 | Label runabout",
+  "kind": "exit",
+  "start": 2477,
+  "end": 2489,
+  "frames": 12,
+  "peak": 1.0
+ },
+ {
+  "obj": "B017 | Era ticket.001",
+  "kind": "entry",
+  "start": 351,
+  "end": 363,
+  "frames": 12,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B017 | Era ticket.001",
+  "kind": "exit",
+  "start": 584,
+  "end": 606,
+  "frames": 22,
+  "peak": 0.672
+ },
+ {
+  "obj": "Era | concertina.001",
+  "kind": "entry",
+  "start": 359,
+  "end": 382,
+  "frames": 23,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Era | concertina.001",
+  "kind": "exit",
+  "start": 584,
+  "end": 606,
+  "frames": 22,
+  "peak": 0.672
+ },
+ {
+  "obj": "B022 | Larger boats",
+  "kind": "entry",
+  "start": 248,
+  "end": 284,
+  "frames": 36,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B022 | Larger boats",
+  "kind": "exit",
+  "start": 327,
+  "end": 342,
+  "frames": 15,
+  "peak": 1.0
+ },
+ {
+  "obj": "B022 | Selected position",
+  "kind": "entry",
+  "start": 270,
+  "end": 287,
+  "frames": 17,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B022 | Selected position",
+  "kind": "exit",
+  "start": 334,
+  "end": 349,
+  "frames": 15,
+  "peak": 1.0
+ },
+ {
+  "obj": "B022 | Same width",
+  "kind": "entry",
+  "start": 355,
+  "end": 356,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B022 | Same width",
+  "kind": "exit",
+  "start": 669,
+  "end": 683,
+  "frames": 14,
+  "peak": 1.0
+ },
+ {
+  "obj": "B022 | Same width.001",
+  "kind": "entry",
+  "start": 355,
+  "end": 356,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B022 | Same width.001",
+  "kind": "exit",
+  "start": 669,
+  "end": 683,
+  "frames": 14,
+  "peak": 1.0
+ },
+ {
+  "obj": "B023 | Earlier",
+  "kind": "entry",
+  "start": 458,
+  "end": 459,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B023 | Earlier",
+  "kind": "exit",
+  "start": 581,
+  "end": 582,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "B023 | Read history",
+  "kind": "entry",
+  "start": 459,
+  "end": 462,
+  "frames": 3,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B023 | Read history",
+  "kind": "exit",
+  "start": 554,
+  "end": 565,
+  "frames": 11,
+  "peak": 1.0
+ },
+ {
+  "obj": "B023 | Recent",
+  "kind": "entry",
+  "start": 580,
+  "end": 581,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B023 | Recent",
+  "kind": "exit",
+  "start": 667,
+  "end": 668,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "B023 | Read history.001",
+  "kind": "entry",
+  "start": 581,
+  "end": 584,
+  "frames": 3,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B023 | Read history.001",
+  "kind": "exit",
+  "start": 640,
+  "end": 651,
+  "frames": 11,
+  "peak": 1.0
+ },
+ {
+  "obj": "B024 | Shared size",
+  "kind": "entry",
+  "start": 758,
+  "end": 759,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B024 | Shared size",
+  "kind": "exit",
+  "start": 1239,
+  "end": 1253,
+  "frames": 14,
+  "peak": 1.0
+ },
+ {
+  "obj": "Accent | galleon",
+  "kind": "entry",
+  "start": 760,
+  "end": 771,
+  "frames": 11,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Accent | galleon",
+  "kind": "exit",
+  "start": 791,
+  "end": 801,
+  "frames": 10,
+  "peak": 1.0
+ },
+ {
+  "obj": "Accent | yacht",
+  "kind": "entry",
+  "start": 791,
+  "end": 802,
+  "frames": 11,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Accent | yacht",
+  "kind": "exit",
+  "start": 814,
+  "end": 824,
+  "frames": 10,
+  "peak": 1.0
+ },
+ {
+  "obj": "B025 | Same era",
+  "kind": "entry",
+  "start": 987,
+  "end": 1022,
+  "frames": 35,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B025 | Same era",
+  "kind": "exit",
+  "start": 1268,
+  "end": 1281,
+  "frames": 13,
+  "peak": 1.0
+ },
+ {
+  "obj": "Accent | yacht.001",
+  "kind": "entry",
+  "start": 1000,
+  "end": 1011,
+  "frames": 11,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Accent | yacht.001",
+  "kind": "exit",
+  "start": 1024,
+  "end": 1034,
+  "frames": 10,
+  "peak": 1.0
+ },
+ {
+  "obj": "B026 | Size alone",
+  "kind": "entry",
+  "start": 1109,
+  "end": 1140,
+  "frames": 31,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B026 | Size alone",
+  "kind": "exit",
+  "start": 1180,
+  "end": 1197,
+  "frames": 17,
+  "peak": 1.0
+ },
+ {
+  "obj": "B026 | Shorter projection",
+  "kind": "entry",
+  "start": 1115,
+  "end": 1116,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B026 | Shorter projection",
+  "kind": "exit",
+  "start": 1184,
+  "end": 1199,
+  "frames": 15,
+  "peak": 1.0
+ },
+ {
+  "obj": "B026 | Equal Size",
+  "kind": "entry",
+  "start": 1227,
+  "end": 1228,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B026 | Equal Size",
+  "kind": "exit",
+  "start": 1295,
+  "end": 1311,
+  "frames": 16,
+  "peak": 1.0
+ },
+ {
+  "obj": "Accent | galleon.001",
+  "kind": "entry",
+  "start": 1236,
+  "end": 1247,
+  "frames": 11,
+  "overshoot": 1.105
+ },
+ {
+  "obj": "Accent | galleon.001",
+  "kind": "exit",
+  "start": 1290,
+  "end": 1300,
+  "frames": 10,
+  "peak": 1.21
+ },
+ {
+  "obj": "B026 | Equal History",
+  "kind": "entry",
+  "start": 1257,
+  "end": 1277,
+  "frames": 20,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B026 | Equal History",
+  "kind": "exit",
+  "start": 1295,
+  "end": 1311,
+  "frames": 16,
+  "peak": 1.0
+ },
+ {
+  "obj": "Accent | runabout",
+  "kind": "entry",
+  "start": 1264,
+  "end": 1275,
+  "frames": 11,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Accent | runabout",
+  "kind": "exit",
+  "start": 1290,
+  "end": 1300,
+  "frames": 10,
+  "peak": 1.0
+ },
+ {
+  "obj": "Accent | yacht.002",
+  "kind": "entry",
+  "start": 1231,
+  "end": 1242,
+  "frames": 11,
+  "overshoot": 1.105
+ },
+ {
+  "obj": "Accent | yacht.002",
+  "kind": "exit",
+  "start": 1290,
+  "end": 1300,
+  "frames": 10,
+  "peak": 1.21
+ },
+ {
+  "obj": "B027 | Compass cap",
+  "kind": "entry",
+  "start": 1355,
+  "end": 1366,
+  "frames": 11,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Vector | galleon",
+  "kind": "entry",
+  "start": 1385,
+  "end": 1387,
+  "frames": 2,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Length | galleon",
+  "kind": "entry",
+  "start": 1387,
+  "end": 1412,
+  "frames": 25,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Head | galleon",
+  "kind": "entry",
+  "start": 1385,
+  "end": 1391,
+  "frames": 6,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Vector | yacht",
+  "kind": "entry",
+  "start": 1403,
+  "end": 1405,
+  "frames": 2,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Length | yacht",
+  "kind": "entry",
+  "start": 1405,
+  "end": 1430,
+  "frames": 25,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Head | yacht",
+  "kind": "entry",
+  "start": 1403,
+  "end": 1409,
+  "frames": 6,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Vector | runabout",
+  "kind": "entry",
+  "start": 1421,
+  "end": 1423,
+  "frames": 2,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Length | runabout",
+  "kind": "entry",
+  "start": 1423,
+  "end": 1448,
+  "frames": 25,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Head | runabout",
+  "kind": "entry",
+  "start": 1421,
+  "end": 1427,
+  "frames": 6,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B022 | Pin canoe.002",
+  "kind": "entry",
+  "start": 1700,
+  "end": 1710,
+  "frames": 10,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B022 | Pin canoe.002",
+  "kind": "exit",
+  "start": 2497,
+  "end": 2509,
+  "frames": 12,
+  "peak": 1.0
+ },
+ {
+  "obj": "Caption | canoe",
+  "kind": "entry",
+  "start": 1706,
+  "end": 1720,
+  "frames": 14,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Caption | canoe",
+  "kind": "exit",
+  "start": 2495,
+  "end": 2507,
+  "frames": 12,
+  "peak": 1.0
+ },
+ {
+  "obj": "B028 | Boat canoe",
+  "kind": "entry",
+  "start": 1703,
+  "end": 1718,
+  "frames": 15,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B028 | Boat canoe",
+  "kind": "exit",
+  "start": 2480,
+  "end": 2502,
+  "frames": 22,
+  "peak": 1.0
+ },
+ {
+  "obj": "Vector | canoe",
+  "kind": "entry",
+  "start": 1909,
+  "end": 1911,
+  "frames": 2,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Length | canoe",
+  "kind": "entry",
+  "start": 1911,
+  "end": 1936,
+  "frames": 25,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Head | canoe",
+  "kind": "entry",
+  "start": 1909,
+  "end": 1915,
+  "frames": 6,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Accent | canoe",
+  "kind": "entry",
+  "start": 1938,
+  "end": 1949,
+  "frames": 11,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Accent | canoe",
+  "kind": "exit",
+  "start": 1979,
+  "end": 1989,
+  "frames": 10,
+  "peak": 1.0
+ },
+ {
+  "obj": "Projection | canoe",
+  "kind": "entry",
+  "start": 1750,
+  "end": 1751,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Projection | canoe",
+  "kind": "exit",
+  "start": 1808,
+  "end": 1819,
+  "frames": 11,
+  "peak": 1.0
+ },
+ {
+  "obj": "Projection | canoe.001",
+  "kind": "entry",
+  "start": 1782,
+  "end": 1796,
+  "frames": 14,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Projection | canoe.001",
+  "kind": "exit",
+  "start": 1813,
+  "end": 1824,
+  "frames": 11,
+  "peak": 1.0
+ },
+ {
+  "obj": "Projection | canoe.002",
+  "kind": "entry",
+  "start": 2419,
+  "end": 2420,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Projection | canoe.002",
+  "kind": "exit",
+  "start": 2488,
+  "end": 2499,
+  "frames": 11,
+  "peak": 1.0
+ },
+ {
+  "obj": "Projection | canoe.003",
+  "kind": "entry",
+  "start": 2455,
+  "end": 2469,
+  "frames": 14,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Projection | canoe.003",
+  "kind": "exit",
+  "start": 2491,
+  "end": 2502,
+  "frames": 11,
+  "peak": 1.0
+ },
+ {
+  "obj": "B022 | Pin kayak",
+  "kind": "entry",
+  "start": 1724,
+  "end": 1734,
+  "frames": 10,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B022 | Pin kayak",
+  "kind": "exit",
+  "start": 2497,
+  "end": 2509,
+  "frames": 12,
+  "peak": 1.0
+ },
+ {
+  "obj": "Caption | kayak",
+  "kind": "entry",
+  "start": 1730,
+  "end": 1744,
+  "frames": 14,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Caption | kayak",
+  "kind": "exit",
+  "start": 2495,
+  "end": 2507,
+  "frames": 12,
+  "peak": 1.0
+ },
+ {
+  "obj": "B028 | Boat kayak",
+  "kind": "entry",
+  "start": 1727,
+  "end": 1742,
+  "frames": 15,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B028 | Boat kayak",
+  "kind": "exit",
+  "start": 2480,
+  "end": 2502,
+  "frames": 22,
+  "peak": 1.0
+ },
+ {
+  "obj": "Vector | kayak",
+  "kind": "entry",
+  "start": 1918,
+  "end": 1920,
+  "frames": 2,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Length | kayak",
+  "kind": "entry",
+  "start": 1920,
+  "end": 1945,
+  "frames": 25,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Head | kayak",
+  "kind": "entry",
+  "start": 1918,
+  "end": 1924,
+  "frames": 6,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Accent | kayak",
+  "kind": "entry",
+  "start": 1938,
+  "end": 1949,
+  "frames": 11,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Accent | kayak",
+  "kind": "exit",
+  "start": 1979,
+  "end": 1989,
+  "frames": 10,
+  "peak": 1.0
+ },
+ {
+  "obj": "Projection | kayak",
+  "kind": "entry",
+  "start": 1750,
+  "end": 1751,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Projection | kayak",
+  "kind": "exit",
+  "start": 1808,
+  "end": 1819,
+  "frames": 11,
+  "peak": 1.0
+ },
+ {
+  "obj": "Projection | kayak.001",
+  "kind": "entry",
+  "start": 1782,
+  "end": 1796,
+  "frames": 14,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Projection | kayak.001",
+  "kind": "exit",
+  "start": 1813,
+  "end": 1824,
+  "frames": 11,
+  "peak": 1.0
+ },
+ {
+  "obj": "Projection | kayak.002",
+  "kind": "entry",
+  "start": 2419,
+  "end": 2420,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Projection | kayak.002",
+  "kind": "exit",
+  "start": 2488,
+  "end": 2499,
+  "frames": 11,
+  "peak": 1.0
+ },
+ {
+  "obj": "Projection | kayak.003",
+  "kind": "entry",
+  "start": 2455,
+  "end": 2469,
+  "frames": 14,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Projection | kayak.003",
+  "kind": "exit",
+  "start": 2491,
+  "end": 2502,
+  "frames": 11,
+  "peak": 1.0
+ },
+ {
+  "obj": "Accent | yacht.003",
+  "kind": "entry",
+  "start": 1999,
+  "end": 2010,
+  "frames": 11,
+  "overshoot": 1.105
+ },
+ {
+  "obj": "Accent | yacht.003",
+  "kind": "exit",
+  "start": 2159,
+  "end": 2169,
+  "frames": 10,
+  "peak": 1.21
+ },
+ {
+  "obj": "Projection | yacht",
+  "kind": "entry",
+  "start": 2019,
+  "end": 2020,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Projection | yacht",
+  "kind": "exit",
+  "start": 2094,
+  "end": 2105,
+  "frames": 11,
+  "peak": 1.0
+ },
+ {
+  "obj": "Projection | yacht.001",
+  "kind": "entry",
+  "start": 2059,
+  "end": 2073,
+  "frames": 14,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Projection | yacht.001",
+  "kind": "exit",
+  "start": 2108,
+  "end": 2119,
+  "frames": 11,
+  "peak": 1.0
+ },
+ {
+  "obj": "Projection | runabout",
+  "kind": "entry",
+  "start": 2257,
+  "end": 2258,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Projection | runabout",
+  "kind": "exit",
+  "start": 2296,
+  "end": 2307,
+  "frames": 11,
+  "peak": 1.0
+ },
+ {
+  "obj": "Projection | yacht.002",
+  "kind": "entry",
+  "start": 2225,
+  "end": 2226,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Projection | yacht.002",
+  "kind": "exit",
+  "start": 2296,
+  "end": 2307,
+  "frames": 11,
+  "peak": 1.0
+ },
+ {
+  "obj": "Map pin | galleon",
+  "kind": "entry",
+  "start": 2498,
+  "end": 2510,
+  "frames": 12,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Word | galleon",
+  "kind": "entry",
+  "start": 2491,
+  "end": 2504,
+  "frames": 13,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Map pin | yacht",
+  "kind": "entry",
+  "start": 2498,
+  "end": 2510,
+  "frames": 12,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Word | yacht",
+  "kind": "entry",
+  "start": 2491,
+  "end": 2504,
+  "frames": 13,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Map pin | runabout",
+  "kind": "entry",
+  "start": 2498,
+  "end": 2510,
+  "frames": 12,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Word | runabout",
+  "kind": "entry",
+  "start": 2491,
+  "end": 2504,
+  "frames": 13,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Map pin | canoe",
+  "kind": "entry",
+  "start": 2498,
+  "end": 2510,
+  "frames": 12,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Word | canoe",
+  "kind": "entry",
+  "start": 2509,
+  "end": 2522,
+  "frames": 13,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Map pin | kayak",
+  "kind": "entry",
+  "start": 2498,
+  "end": 2510,
+  "frames": 12,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Word | kayak",
+  "kind": "entry",
+  "start": 2509,
+  "end": 2522,
+  "frames": 13,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Vector | coracle",
+  "kind": "entry",
+  "start": 2519,
+  "end": 2521,
+  "frames": 2,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Length | coracle",
+  "kind": "entry",
+  "start": 2520,
+  "end": 2535,
+  "frames": 15,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Head | coracle",
+  "kind": "entry",
+  "start": 2519,
+  "end": 2525,
+  "frames": 6,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Map pin | coracle",
+  "kind": "entry",
+  "start": 2526,
+  "end": 2536,
+  "frames": 10,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Word | coracle",
+  "kind": "entry",
+  "start": 2526,
+  "end": 2539,
+  "frames": 13,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Vector | longship",
+  "kind": "entry",
+  "start": 2529,
+  "end": 2531,
+  "frames": 2,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Length | longship",
+  "kind": "entry",
+  "start": 2530,
+  "end": 2545,
+  "frames": 15,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Head | longship",
+  "kind": "entry",
+  "start": 2529,
+  "end": 2535,
+  "frames": 6,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Map pin | longship",
+  "kind": "entry",
+  "start": 2536,
+  "end": 2546,
+  "frames": 10,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Word | longship",
+  "kind": "entry",
+  "start": 2536,
+  "end": 2549,
+  "frames": 13,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Vector | trireme",
+  "kind": "entry",
+  "start": 2539,
+  "end": 2541,
+  "frames": 2,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Length | trireme",
+  "kind": "entry",
+  "start": 2540,
+  "end": 2555,
+  "frames": 15,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Head | trireme",
+  "kind": "entry",
+  "start": 2539,
+  "end": 2545,
+  "frames": 6,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Map pin | trireme",
+  "kind": "entry",
+  "start": 2546,
+  "end": 2556,
+  "frames": 10,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Word | trireme",
+  "kind": "entry",
+  "start": 2546,
+  "end": 2559,
+  "frames": 13,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Vector | carrack",
+  "kind": "entry",
+  "start": 2549,
+  "end": 2551,
+  "frames": 2,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Length | carrack",
+  "kind": "entry",
+  "start": 2550,
+  "end": 2565,
+  "frames": 15,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Head | carrack",
+  "kind": "entry",
+  "start": 2549,
+  "end": 2555,
+  "frames": 6,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Map pin | carrack",
+  "kind": "entry",
+  "start": 2556,
+  "end": 2566,
+  "frames": 10,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Word | carrack",
+  "kind": "entry",
+  "start": 2556,
+  "end": 2569,
+  "frames": 13,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Leader | carrack",
+  "kind": "entry",
+  "start": 2560,
+  "end": 2569,
+  "frames": 9,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Vector | hovercraft",
+  "kind": "entry",
+  "start": 2559,
+  "end": 2561,
+  "frames": 2,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Length | hovercraft",
+  "kind": "entry",
+  "start": 2560,
+  "end": 2575,
+  "frames": 15,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Head | hovercraft",
+  "kind": "entry",
+  "start": 2559,
+  "end": 2565,
+  "frames": 6,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Map pin | hovercraft",
+  "kind": "entry",
+  "start": 2566,
+  "end": 2576,
+  "frames": 10,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Word | hovercraft",
+  "kind": "entry",
+  "start": 2566,
+  "end": 2579,
+  "frames": 13,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Vector | houseboat",
+  "kind": "entry",
+  "start": 2569,
+  "end": 2571,
+  "frames": 2,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Length | houseboat",
+  "kind": "entry",
+  "start": 2570,
+  "end": 2585,
+  "frames": 15,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Head | houseboat",
+  "kind": "entry",
+  "start": 2569,
+  "end": 2575,
+  "frames": 6,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Map pin | houseboat",
+  "kind": "entry",
+  "start": 2576,
+  "end": 2586,
+  "frames": 10,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Word | houseboat",
+  "kind": "entry",
+  "start": 2576,
+  "end": 2589,
+  "frames": 13,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Leader | houseboat",
+  "kind": "entry",
+  "start": 2580,
+  "end": 2589,
+  "frames": 9,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Vector | speedboat",
+  "kind": "entry",
+  "start": 2579,
+  "end": 2581,
+  "frames": 2,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Length | speedboat",
+  "kind": "entry",
+  "start": 2580,
+  "end": 2595,
+  "frames": 15,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Head | speedboat",
+  "kind": "entry",
+  "start": 2579,
+  "end": 2585,
+  "frames": 6,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Map pin | speedboat",
+  "kind": "entry",
+  "start": 2586,
+  "end": 2596,
+  "frames": 10,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Word | speedboat",
+  "kind": "entry",
+  "start": 2586,
+  "end": 2599,
+  "frames": 13,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B033",
+  "kind": "entry",
+  "start": 2957,
+  "end": 2971,
+  "frames": 14,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B033",
+  "kind": "exit",
+  "start": 2976,
+  "end": 2977,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "Flash",
+  "kind": "entry",
+  "start": 2970,
+  "end": 2971,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Flash",
+  "kind": "exit",
+  "start": 2982,
+  "end": 2983,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "B034 | houseboat",
+  "kind": "entry",
+  "start": 3274,
+  "end": 3289,
+  "frames": 15,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B034 | houseboat",
+  "kind": "exit",
+  "start": 3671,
+  "end": 3689,
+  "frames": 18,
+  "peak": 1.0
+ },
+ {
+  "obj": "Projection | houseboat",
+  "kind": "entry",
+  "start": 3506,
+  "end": 3507,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Projection | houseboat",
+  "kind": "exit",
+  "start": 3565,
+  "end": 3576,
+  "frames": 11,
+  "peak": 1.0
+ },
+ {
+  "obj": "B034 | speedboat",
+  "kind": "entry",
+  "start": 3302,
+  "end": 3317,
+  "frames": 15,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B034 | speedboat",
+  "kind": "exit",
+  "start": 3671,
+  "end": 3689,
+  "frames": 18,
+  "peak": 1.13
+ },
+ {
+  "obj": "Projection | speedboat",
+  "kind": "entry",
+  "start": 3506,
+  "end": 3507,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Projection | speedboat",
+  "kind": "exit",
+  "start": 3565,
+  "end": 3576,
+  "frames": 11,
+  "peak": 1.0
+ },
+ {
+  "obj": "B035 | Tether",
+  "kind": "entry",
+  "start": 2590,
+  "end": 2598,
+  "frames": 8,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B035 | Speedboat coordinates",
+  "kind": "entry",
+  "start": 3700,
+  "end": 3714,
+  "frames": 14,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Coordinates | 6",
+  "kind": "entry",
+  "start": 3700,
+  "end": 3714,
+  "frames": 14,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Coordinates | 6",
+  "kind": "exit",
+  "start": 3769,
+  "end": 3770,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "Coordinates | 6",
+  "kind": "entry",
+  "start": 3876,
+  "end": 3877,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Coordinates | 7",
+  "kind": "entry",
+  "start": 3769,
+  "end": 3770,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Coordinates | 7",
+  "kind": "exit",
+  "start": 3876,
+  "end": 3877,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "Coordinates | 2",
+  "kind": "entry",
+  "start": 3700,
+  "end": 3714,
+  "frames": 14,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Coordinates | 2",
+  "kind": "exit",
+  "start": 3809,
+  "end": 3810,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "Coordinates | 2",
+  "kind": "entry",
+  "start": 3876,
+  "end": 3877,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Coordinates | 4",
+  "kind": "entry",
+  "start": 3809,
+  "end": 3810,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Coordinates | 4",
+  "kind": "exit",
+  "start": 3876,
+  "end": 3877,
+  "frames": 1,
+  "peak": 1.0
+ }
+]

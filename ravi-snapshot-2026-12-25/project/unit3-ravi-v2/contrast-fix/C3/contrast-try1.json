@@ -1,0 +1,41 @@
+{
+ "scene_frame": 3976,
+ "output_frame": 3932,
+ "mask_px": 692,
+ "new_changed_px_vs_v1": 13071,
+ "cream_bg": [
+  246,
+  228,
+  194
+ ],
+ "rest_v1": {
+  "rgb": [
+   190,
+   74,
+   35
+  ],
+  "ratio": 3.91
+ },
+ "old_v2": {
+  "rgb": [
+   252,
+   230,
+   165
+  ],
+  "ratio": 1.01
+ },
+ "new": {
+  "rgb": [
+   214,
+   73,
+   33
+  ],
+  "ratio": 3.4
+ },
+ "deltaE76_new_vs_rest": 11.4,
+ "peak_px_new": [
+  243,
+  80,
+  40
+ ]
+}

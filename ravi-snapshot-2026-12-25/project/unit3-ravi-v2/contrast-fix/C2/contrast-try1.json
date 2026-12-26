@@ -1,0 +1,89 @@
+{
+ "scene_frame": 2923,
+ "output_frame": 2903,
+ "mask_px": 277,
+ "cream": [
+  245,
+  228,
+  193
+ ],
+ "rest_v1": {
+  "colour": [
+   2,
+   97,
+   78
+  ],
+  "ratio": 5.94,
+  "left": {
+   "colour": [
+    4,
+    96,
+    78
+   ],
+   "ratio": 5.99,
+   "px": 127
+  },
+  "right": {
+   "colour": [
+    2,
+    97,
+    78
+   ],
+   "ratio": 5.93,
+   "px": 150
+  }
+ },
+ "old_v2": {
+  "colour": [
+   209,
+   150,
+   57
+  ],
+  "ratio": 2.03,
+  "left": {
+   "colour": [
+    201,
+    154,
+    58
+   ],
+   "ratio": 2.08,
+   "px": 127
+  },
+  "right": {
+   "colour": [
+    211,
+    150,
+    56
+   ],
+   "ratio": 2.02,
+   "px": 150
+  }
+ },
+ "new_C2": {
+  "colour": [
+   175,
+   111,
+   30
+  ],
+  "ratio": 3.26,
+  "left": {
+   "colour": [
+    164,
+    115,
+    33
+   ],
+   "ratio": 3.2,
+   "px": 127
+  },
+  "right": {
+   "colour": [
+    176,
+    111,
+    29
+   ],
+   "ratio": 3.26,
+   "px": 150
+  }
+ },
+ "outside_mask_px_diff_gt8": 53661
+}

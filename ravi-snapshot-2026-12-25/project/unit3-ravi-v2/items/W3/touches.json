@@ -1,0 +1,11 @@
+{"worker":"W3","change":"galleon arrow warm-amber glow on 'direction.'",
+ "objects":["Shaft | galleon","Arrowhead.002"],
+ "objects_material_slot_changed":{"Shaft | galleon":"Map | galleon | line -> Map | galleon | line | glow W3","Arrowhead.002":"Map | galleon | line -> Map | galleon | line | glow W3"},
+ "materials_created":["Map | galleon | line | glow W3"],
+ "materials_read_only":["Map | galleon | line"],
+ "actions_created":["Shader NodetreeAction | galleon glow W3"],
+ "actions_modified":[],
+ "untouched_note":"Porcelain pin.068 keeps Map | galleon | line; original Shader NodetreeAction unchanged",
+ "effect_frames":[1513,1531],
+ "render_frames":[1508,1536],
+ "frame_numbering":"original Unit 3 (Cut 13) local frames"}

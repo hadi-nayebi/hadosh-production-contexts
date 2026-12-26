@@ -1,0 +1,20 @@
+{
+ "objects": [
+  "Arrowhead.005",
+  "Arrowhead.011"
+ ],
+ "materials": [
+  "Map | canoe | head honey W4b",
+  "Map | hovercraft | head honey W4b"
+ ],
+ "actions": [
+  "Shader NodetreeAction | canoe head honey W4b",
+  "Shader NodetreeAction | hovercraft head honey W4b"
+ ],
+ "key_frames_changed_values": [
+  2914,
+  2943
+ ],
+ "key_frames_unchanged": "all frames identical (45/43 keys, same positions)",
+ "everything_else": "identical (codecheck_diff.json: only these 2 actions differ among 322 actions, 375 materials, all slots)"
+}

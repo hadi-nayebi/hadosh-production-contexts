@@ -1,0 +1,8 @@
+{"objects": ["Arrowhead.005", "Arrowhead.011"],
+ "materials_new": ["Map | canoe | head honey W4b", "Map | hovercraft | head honey W4b"],
+ "materials_source_unchanged": ["Map | canoe | line", "Map | hovercraft | line"],
+ "actions_new": ["Shader NodetreeAction | canoe head honey W4b", "Shader NodetreeAction | hovercraft head honey W4b"],
+ "removes_if_present": ["Map | canoe | head glow W4", "Map | hovercraft | head glow W4", "Shader NodetreeAction | canoe head glow W4", "Shader NodetreeAction | hovercraft head glow W4"],
+ "changed_frames": [2914, 2943],
+ "render_range": [2909, 2948],
+ "note": "original Unit 3 numbering; frames 2913 and 2944 equal v1. Replaces W4: run W4b instead of W4 (if W4 already ran, W4b undoes it)."}

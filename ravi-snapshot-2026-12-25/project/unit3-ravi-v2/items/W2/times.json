@@ -1,0 +1,8 @@
+{
+ "worker": "W2",
+ "start_utc": "2026-12-23T09:36:31Z",
+ "edit_s": 353,
+ "verify_s": 53,
+ "total_s": 419,
+ "notes": "edit_s includes the first node-band attempt (invisible in fast renderer), diagnosis, and rewrite as sliced materials; one diagnostic 33-frame render + v1 reference were made before the 04:39 no-render correction (queue 2.0 s, render 17.6 s and 13.3 s) - outputs in obsolete/. Pure apply.py run time on a fresh copy ~5 s."
+}
