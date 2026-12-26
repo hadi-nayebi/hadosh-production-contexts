@@ -21,8 +21,10 @@ class Audit:
             words = sorted((o for o in self.o if o.name.startswith(prefix+'engraved ')),
                            key=lambda o:int(o.name.split()[3]))
             self.reels.append((self.o[prefix+'reel'], words))
-        assert len(grids)==len(entrance['grids'])==1
-        self.grid = grids[0]
+        assert len(grids)==2 and len(entrance['grids'])==1
+        self.grid = next(g for g in grids if g.parent==self.o['Hub | local'])
+        self.house_grid=next(g for g in grids if g.parent==self.o['Hub | house map'])
+        assert self.house_grid.parent['planar_house_map'] and not spec['house_grid']['z_axis']
         assert self.grid.parent == self.o['Hub | local']
         assert len(entrance['tips']) == len(spec['fleet']) == 13
 
@@ -41,9 +43,23 @@ class Audit:
         for key, xyz in e['tips'].items():
             self.check('entrance tips',(self.point('Tip | '+key)-V(xyz)).length,1,1e-5)
 
+    def projected(self, p):
+        camera=self.sc.camera
+        q=camera.matrix_world.inverted()@p
+        assert q.z<0
+        k=-1280*camera.data.lens/(q.z*camera.data.sensor_width)
+        return V((640-1280*camera.data.shift_x+k*q.x,360+1280*camera.data.shift_y-k*q.y))
+
     def selectors(self, f):
         moving = 0
         for i, ((a,b),(reel,words)) in enumerate(zip(self.s['drums']['roll'], self.reels)):
+            if 505<=f<=940:
+                point=self.point('Axis end | '+self.s['drums']['map_axis'][i])
+                shaft=self.projected(point)
+                plate=self.projected(reel.parent.matrix_world.translation)
+                self.check('axis to selector horizontal gap',abs(shaft.x-plate.x),f,3.)
+                self.check('axis to selector vertical spacing',abs(shaft.y-plate.y-62),f,9.)
+                self.check('missing selector axis',int(self.o['Landed axis | '+self.s['drums']['map_axis'][i]].hide_render),f,0)
             rot = reel.rotation_euler.x
             change = rot-self.previous[i]
             self.previous[i] = rot
@@ -82,6 +98,12 @@ class Audit:
         if f==1:
             self.opening()
         self.check('boat grid visibility',int(self.grid.hide_render!=(f>self.s['grid']['window'][1])),f,0)
+        if f==580:
+            self.fixed = self.sc.camera.matrix_world.copy()
+        if 580<=f<=1317:
+            self.check('fixed framing',(self.projected(self.O)-V((640.,410.))).length,f,.05)
+            self.check('selector camera shift',max(abs(a-b) for x,y in zip(self.sc.camera.matrix_world,self.fixed) for a,b in zip(x,y)),f,1e-5)
+            self.check('selector lens shift',abs(self.sc.camera.data.lens-35),f,1e-5)
         if f<=1340:
             self.selectors(f)
         if 1317<=f<=1470:
@@ -95,12 +117,26 @@ class Audit:
         if f>=1444:
             original = self.point('Tip | step')
             self.arrow('Step • original',self.O,original,f)
-            if f>=1472:
+            if f>=1444:
                 self.check('step to houseboat',(original-self.point('Tip | houseboat')).length,f,1e-5)
+        if 1412<=f<=1845:
+            point=self.o['Destination | common']
+            self.check('actual common marker',(point.matrix_world.translation-self.F).length,f,1e-5)
+            self.check('common marker on approach',int(point.hide_render or point.color[3]<.95),f,0)
         if f<min(self.knots):
             return
         tail, tip = self.point('Tail | copy'), self.point('Tip | copy')
         self.arrow('House mean',tail,tip,f)
+        self.check('copy tail leaves boatness',(tail-self.O).cross(self.D).length,f,1e-5)
+        if 1631<=f<=1892:
+            x,y=self.projected(self.F)
+            self.check('destination visible',max(0.,55-x,x-1225,35-y,y-662),f,0)
+            if 1664<=f<=1844:
+                self.check('destination marker',int(self.o['Destination | common'].hide_render),f,0)
+            if 1700<=f<=1892:
+                self.check('common origin text',int(self.o['Common origin'].hide_render),f,0)
+        if f in (1716,1754,1826,1892):
+            self.data.setdefault('return_progress',{})[f]=(tail-self.O).length/self.s['distance']
         if 1766<=f<=1834:
             # Identical world angles can look unrelated in perspective. Check what lands on screen.
             cam = self.sc.camera
@@ -108,7 +144,7 @@ class Audit:
             def screen(p):
                 q=view@p
                 assert q.z<0
-                return V((640,360))+q.xy*(-1280*cam.data.lens/(cam.data.sensor_width*q.z))
+                return V((640-1280*cam.data.shift_x,360-1280*cam.data.shift_y))+q.xy*(-1280*cam.data.lens/(cam.data.sensor_width*q.z))
             a,b,c,d = [screen(t) for t in (self.O,original,tail,tip)]
             self.check('screen angle degrees',math.degrees((b-a).angle(d-c)),f,5.)
             self.check('step too short',max(0.,110-(b-a).length),f,0.)
@@ -120,6 +156,12 @@ class Audit:
         if 1892<=f<=2065:
             vcam=self.sc.camera.matrix_world.inverted()
             x,y=vcam@tail,vcam@tip
+            axis=vcam@self.O
+            boat=axis.xy/(-axis.z)-x.xy/(-x.z)
+            house=y.xy/(-y.z)-x.xy/(-x.z)
+            angle=math.degrees(boat.angle(house))
+            self.check('projected separation error',abs(angle-60.),f,.05)
+            self.data['projected_separation_degrees']=angle
             self.check('up and right',int(y.x/(-y.z)<=x.x/(-x.z) or y.y/(-y.z)<=x.y/(-x.z)),f,0)
             self.check('stale comparison marks',int(any(not self.o['Matched mark | '+k+' '+str(i)].hide_render for k in ['step','copy'] for i in range(3))),f,0)
         v = tip-tail
@@ -146,15 +188,26 @@ class Audit:
 
     def houses(self, f, mean):
         offsets = []
-        right = V((1,-1,0)).normalized()
+        right = V((0,0,1)).cross(self.H).normalized()
+        plane=self.house_grid.matrix_world
+        self.check('planar hub',(plane.translation-mean).length,f,1e-5)
+        self.check('house normal',(plane.col[2].xyz.normalized()-self.H).length,f,1e-5)
+        if f>=2252:
+            cam=self.sc.camera.matrix_world
+            self.check('house head-on',(cam.col[2].xyz-self.H).length,f,1e-5)
+            self.check('house floor area right',(cam.col[0].xyz-right).length,f,1e-5)
         up = self.H.cross(right).normalized()
         for i,(x,y) in enumerate(self.s['home_spread']):
             end = self.point('Tip | Home %02d'%i)
             self.arrow('House %02d'%i,self.F,end,f)
+            self.check('house depth',abs((end-mean).dot(self.H)),f,1e-5)
             if f>=2236:
                 offsets.append(end-mean)
                 self.check('home placement',(end-mean-right*x-up*y).length,f,1e-5)
         if f==self.s['frames']:
+            self.check('house centers overlap',(self.projected(mean)-self.projected(self.F)).length,f,.05)
+            self.check('close pair',(offsets[0]-offsets[2]).length,f,.005)
+            self.check('house plane visible',int(self.house_grid.hide_render),f,0)
             n = len(offsets)
             self.check('house vector mean',(sum(offsets,V())/n).length,f,1e-5)
             x = [v.dot(right) for v in offsets]

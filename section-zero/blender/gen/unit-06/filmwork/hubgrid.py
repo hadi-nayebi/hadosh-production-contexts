@@ -239,7 +239,8 @@ def check_frame(grids, frame, tol=1e-5):
     for grid in grids:
         hub = grid.parent
         size = grid["world_size"]
-        wanted = Matrix.Translation(hub.matrix_world.translation) @ Matrix.Scale(size, 4)
+        basis = hub.matrix_world if hub.get("planar_house_map") else Matrix.Translation(hub.matrix_world.translation)
+        wanted = basis @ Matrix.Scale(size, 4)
         err = max(abs(grid.matrix_world[i][j] - wanted[i][j]) for i in range(4) for j in range(4))
         assert err < tol, (frame, grid.name, "hub or axis drift", err)
         a, b = grid["window"]
@@ -272,7 +273,7 @@ def install(scene, local, distant, tips, spec=None):
         grids.append(occurrence(scene, hub, unit * event["scale"], event, config, linked))
     if config.get("early"):
         _early(scene, local, length, {**DEFAULTS["early"], **config["early"]})
-    _straight(scene, distant, tips, {**DEFAULTS["straight"], **config["straight"]})
+    if config.get("straight") is not None: _straight(scene, distant, tips, {**DEFAULTS["straight"], **config["straight"]})
     landed = {**DEFAULTS["landed"], **config["landed"]}
     axes(scene, local, length, *landed["keys"], scene.frame_end, spec=landed)
     if config["composite"]:

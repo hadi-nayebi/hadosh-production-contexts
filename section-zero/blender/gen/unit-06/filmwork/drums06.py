@@ -114,7 +114,7 @@ def install(place):
     sc.frame_set(335)
     roots = []
     for i in range(3):
-        x, y = data["x"][i], data["y"]
+        x, y = data["x"][i], data["y"][i]
         start, roll = data["enter"][i], data["roll"][i]
         assert start + 21 <= roll[0] < roll[1] <= data["dim"][0]
         if i:

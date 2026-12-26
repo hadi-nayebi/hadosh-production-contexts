@@ -56,11 +56,46 @@ for f in range(1,last+1):
  if N==5:
   t=o['Tail | fleet'].matrix_world.translation
   check('travel off common direction',(t-L).cross(D4).length,f,.00001)
-  if f<=879 or 880<=f<=3220 or f==last:check('settled tail',(t-(L if f<=879 or f==last else F)).length,f,.00001)
+  a0,a1,b0,b1=S['handoff']
+  if f<=a0 or a1<=f<=b0 or f>=b1:check('settled tail',(t-(L if f<=a0 or f>=b1 else F)).length,f,.00001)
+  if a0<=f<=a1 or b0<=f<=b1:
+   check('mean sightline on local transfer',(m.col[2].xyz.normalized()-D4).length,f,.00001)
+  def angle(h):
+   p=m.translation-h
+   return math.degrees(math.atan2(p.z,p.xy.length))
+  def screen(p):
+   v=m.inverted()@p
+   return V((640-1280*cam.data.lens*v.x/(cam.data.sensor_width*v.z),360+1280*cam.data.lens*v.y/(cam.data.sensor_width*v.z)))
+  def vis(name):return not o[name].hide_render
+  if 1726<=f<=2034:
+   for k in names:
+    check('bend grid and curve timing',int(vis('Origin grid | bend')!=vis('Bend | '+k)),f,0)
+    check('one shaft per tip',int(vis('Shaft | '+k)==vis('Bend | '+k)),f,0)
+    if vis('Bend | '+k):
+     arc=o['Bend | '+k];points=arc.data.splines[0].bezier_points
+     check('bent shaft at true origin',(arc.matrix_world@points[0].co-F).length,f,.00002)
+  if 1351<=f<=1605 or 2150<=f<=2972:
+   check('low angle error',abs(angle(F)-18.),f,1.0)
+   check('distant grid during comparison',int(not any(g.parent==far and not g.hide_render for g in grids)),f,0)
+  if 187<=f<=265 or 1727<=f<=2033:
+   check('local angle error',abs(angle(L)-33.),f,.6)
+  if 370<=f<=535:check('lift angle error',abs(angle(L)-18.),f,.35)
+  if 880<=f<3135 and vis('Origin grid | bend')==False:
+   check('no phantom local grid',int(any(g.parent==local and not g.hide_render for g in grids)),f,0)
+  if 2972<=f<=b0:
+   x,y=screen(F)
+   check('far center kept inside return',max(0.,35-x,x-1245.,35-y,y-685.),f,0.)
+  if f in [221,411,751,1351,1821,2151,2972,3135,last]:
+   report.setdefault('sightlines',{})[f]={'local_elevation':angle(L),'far_elevation':angle(F),'displayed':[g.name for g in grids if not g.hide_render],'origin_separation_px':(screen(F)-screen(L)).length}
+  if f==last:
+   p=S['photograph_layout']
+   for k,(u,v) in p['points'].items():
+    desired=(V((u,v))-V(p['center_px']))*p['magnification']+V((640,360))
+    check('print registration px',(screen(o['Tip | '+k].matrix_world.translation)-desired).length,f,.01)
   if S['bend'][1]<=f<=S['straighten'][0]:
    for k in names:
     arc=o['Bend | '+k];b=arc.data.splines[0].bezier_points;hd=o['Head | '+k]
-    check('curve start',(arc.matrix_world@b[0].co-o['Common run'].matrix_world@V((0,0,1))).length,f,.00002)
+    check('curve start',(arc.matrix_world@b[1].co-o['Common run'].matrix_world@V((0,0,1))).length,f,.00002)
     check('curve neck',(arc.matrix_world@b[-1].co-hd.matrix_world@V((0,0,-1))).length,f,.00031)
   if 202<=f<=543:
    for k in ('houseboat','speedboat'):
