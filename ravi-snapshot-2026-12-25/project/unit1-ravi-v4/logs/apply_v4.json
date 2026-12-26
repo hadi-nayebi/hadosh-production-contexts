@@ -1,0 +1,1059 @@
+{
+ "steps": [
+  {
+   "id": "A1",
+   "title": "WORDS comes out of the open dictionary",
+   "apply_s": 0.193,
+   "verify_s": 0.573,
+   "touched": {
+    "('B001 | WordsAction', 'location', 0)": [
+     1,
+     94,
+     94
+    ],
+    "('B001 | WordsAction', 'location', 1)": [
+     1,
+     94,
+     94
+    ],
+    "('B001 | WordsAction', 'location', 2)": [
+     1,
+     94,
+     94
+    ],
+    "('B001 | WordsAction', 'scale', 0)": [
+     72,
+     89,
+     18
+    ],
+    "('B001 | WordsAction', 'scale', 1)": [
+     72,
+     89,
+     18
+    ],
+    "('B001 | WordsAction', 'scale', 2)": [
+     72,
+     89,
+     18
+    ]
+   },
+   "stray": {},
+   "checks": [
+    {
+     "what": "launch point is the new origin",
+     "ok": true,
+     "detail": "launch (-2.33, 0.98, 0.4)"
+    },
+    {
+     "what": "landing spot unchanged",
+     "ok": true,
+     "detail": "contact (-2.65, -1.28, 0.002)"
+    },
+    {
+     "what": "starts invisible (scale ~0) at origin",
+     "ok": true,
+     "detail": "scale 0.00010"
+    },
+    {
+     "what": "bounces untouched after first contact",
+     "ok": true,
+     "detail": "keys after frame 95 not edited; final rest (-2.65, -1.28, 0.002)"
+    },
+    {
+     "what": "ease reused from original flight",
+     "ok": true,
+     "detail": "ease 1.54, arc 0.41"
+    },
+    {
+     "what": "pops out over 5 frames (71-76) then flies",
+     "ok": true,
+     "detail": "pop end (-2.33, 0.88, 0.72)"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "A2",
+   "title": "NUMBERS pops out of the CRT screen",
+   "apply_s": 0.184,
+   "verify_s": 0.307,
+   "touched": {
+    "('B001 | NumbersAction', 'location', 0)": [
+     1,
+     113,
+     113
+    ],
+    "('B001 | NumbersAction', 'location', 1)": [
+     1,
+     113,
+     113
+    ],
+    "('B001 | NumbersAction', 'location', 2)": [
+     1,
+     113,
+     113
+    ],
+    "('B001 | NumbersAction', 'scale', 0)": [
+     93,
+     110,
+     18
+    ],
+    "('B001 | NumbersAction', 'scale', 1)": [
+     93,
+     110,
+     18
+    ],
+    "('B001 | NumbersAction', 'scale', 2)": [
+     93,
+     110,
+     18
+    ]
+   },
+   "stray": {},
+   "checks": [
+    {
+     "what": "launch point is the new origin",
+     "ok": true,
+     "detail": "launch (3.5, 0.84, 1.21)"
+    },
+    {
+     "what": "landing spot unchanged",
+     "ok": true,
+     "detail": "contact (0.925, 0.49, 0.002)"
+    },
+    {
+     "what": "starts invisible (scale ~0) at origin",
+     "ok": true,
+     "detail": "scale 0.00010"
+    },
+    {
+     "what": "bounces untouched after first contact",
+     "ok": true,
+     "detail": "keys after frame 114 not edited; final rest (0.925, 0.49, 0.002)"
+    },
+    {
+     "what": "ease reused from original flight",
+     "ok": true,
+     "detail": "ease 2.40, arc 0.54"
+    },
+    {
+     "what": "pops out over 5 frames (92-97) then flies",
+     "ok": true,
+     "detail": "pop end (3.44, 0.54, 1.25)"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "A3",
+   "title": "ENGLISH comes out of the open dictionary",
+   "apply_s": 0.204,
+   "verify_s": 0.311,
+   "touched": {
+    "('B002 | EnglishAction', 'location', 0)": [
+     1,
+     263,
+     263
+    ],
+    "('B002 | EnglishAction', 'location', 1)": [
+     1,
+     263,
+     263
+    ],
+    "('B002 | EnglishAction', 'location', 2)": [
+     1,
+     263,
+     263
+    ],
+    "('B002 | EnglishAction', 'scale', 0)": [
+     238,
+     262,
+     25
+    ],
+    "('B002 | EnglishAction', 'scale', 1)": [
+     238,
+     262,
+     25
+    ],
+    "('B002 | EnglishAction', 'scale', 2)": [
+     238,
+     262,
+     25
+    ]
+   },
+   "stray": {},
+   "checks": [
+    {
+     "what": "launch point is the new origin",
+     "ok": true,
+     "detail": "launch (-1.7, 1.02, 0.4)"
+    },
+    {
+     "what": "landing spot unchanged",
+     "ok": true,
+     "detail": "contact (1.18, -1.25, 0.002)"
+    },
+    {
+     "what": "starts invisible (scale ~0) at origin",
+     "ok": true,
+     "detail": "scale 0.00010"
+    },
+    {
+     "what": "bounces untouched after first contact",
+     "ok": true,
+     "detail": "keys after frame 264 not edited; final rest (1.18, -1.25, 0.002)"
+    },
+    {
+     "what": "ease reused from original flight",
+     "ok": true,
+     "detail": "ease 1.84, arc 0.42"
+    },
+    {
+     "what": "pops out over 5 frames (237-242) then flies",
+     "ok": true,
+     "detail": "pop end (-1.7, 0.92, 0.72)"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "A4",
+   "title": "\"1, 2, 3\u2026\" pops out of the CRT screen",
+   "apply_s": 0.109,
+   "verify_s": 0.378,
+   "touched": {
+    "('B003 | First numbersAction', 'location', 0)": [
+     1,
+     374,
+     374
+    ],
+    "('B003 | First numbersAction', 'location', 1)": [
+     1,
+     374,
+     374
+    ],
+    "('B003 | First numbersAction', 'location', 2)": [
+     1,
+     374,
+     374
+    ],
+    "('B003 | First numbersAction', 'scale', 0)": [
+     354,
+     371,
+     18
+    ],
+    "('B003 | First numbersAction', 'scale', 1)": [
+     354,
+     371,
+     18
+    ],
+    "('B003 | First numbersAction', 'scale', 2)": [
+     354,
+     371,
+     18
+    ]
+   },
+   "stray": {},
+   "checks": [
+    {
+     "what": "launch point is the new origin",
+     "ok": true,
+     "detail": "launch (3.5, 0.84, 1.21)"
+    },
+    {
+     "what": "landing spot unchanged",
+     "ok": true,
+     "detail": "contact (0.925, 0.49, 0.004)"
+    },
+    {
+     "what": "starts invisible (scale ~0) at origin",
+     "ok": true,
+     "detail": "scale 0.00010"
+    },
+    {
+     "what": "bounces untouched after first contact",
+     "ok": true,
+     "detail": "keys after frame 375 not edited; final rest (0.925, 0.49, 0.004)"
+    },
+    {
+     "what": "ease reused from original flight",
+     "ok": true,
+     "detail": "ease 2.40, arc 0.54"
+    },
+    {
+     "what": "pops out over 5 frames (353-358) then flies",
+     "ok": true,
+     "detail": "pop end (3.44, 0.54, 1.25)"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "B1 (U1-14)",
+   "title": "NUMBERS leaves before the pages turn (frames 195\u2013210)",
+   "apply_s": 0.0,
+   "verify_s": 0.384,
+   "touched": {
+    "('B001 | NumbersAction', 'scale', 0)": [
+     196,
+     238,
+     43
+    ],
+    "('B001 | NumbersAction', 'scale', 1)": [
+     196,
+     238,
+     43
+    ],
+    "('B001 | NumbersAction', 'scale', 2)": [
+     196,
+     238,
+     43
+    ]
+   },
+   "stray": {},
+   "checks": [
+    {
+     "what": "found the two exit keys",
+     "ok": true,
+     "detail": "old keys [221.0, 239.0]"
+    },
+    {
+     "what": "full size until 195",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "gone by 210, before page 1 turns (211)",
+     "ok": true,
+     "detail": "scale@210=0.0001"
+    },
+    {
+     "what": "moved 6 keys",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "B2 (U1-27/28)",
+   "title": "Curly arrow stays on screen 1.5 s longer",
+   "apply_s": 0.0,
+   "verify_s": 0.316,
+   "touched": {
+    "('Direction | headAction', 'scale', 0)": [
+     402,
+     450,
+     49
+    ],
+    "('Direction | headAction', 'scale', 1)": [
+     402,
+     450,
+     49
+    ],
+    "('Direction | headAction', 'scale', 2)": [
+     402,
+     450,
+     49
+    ],
+    "('From words to numbersAction', 'bevel_factor_start', 0)": [
+     395,
+     448,
+     54
+    ]
+   },
+   "stray": {},
+   "checks": [
+    {
+     "what": "arrow fully drawn and head on through frame 439 (was 393)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "arrow and head gone by 452",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "erase now starts after the screen pulse (420\u2013439)",
+     "ok": true,
+     "detail": "erase keys [394.0, 403.0] -> [440.0, 449.0]"
+    },
+    {
+     "what": "moved 8 keys",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "B3 (U1-46)",
+   "title": "Next-step dot lands on the word \"next\"",
+   "apply_s": 0.0,
+   "verify_s": 0.308,
+   "touched": {
+    "('B006 | next stepAction', 'scale', 0)": [
+     746,
+     763,
+     18
+    ],
+    "('B006 | next stepAction', 'scale', 1)": [
+     746,
+     763,
+     18
+    ],
+    "('B006 | next stepAction', 'scale', 2)": [
+     746,
+     763,
+     18
+    ]
+   },
+   "stray": {},
+   "checks": [
+    {
+     "what": "dot invisible until \"next\" (frame 757)",
+     "ok": true,
+     "detail": "scale@757=0.0001"
+    },
+    {
+     "what": "dot full by 764",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "keys [745.0, 752.0] -> +12",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "B4 (U1-53)",
+   "title": "Remove the window daylight pulse",
+   "apply_s": 0.001,
+   "verify_s": 0.303,
+   "touched": {
+    "('Shader NodetreeAction', 'nodes[\"Emission\"].inputs[1].default_value', 0)": [
+     924,
+     961,
+     38
+    ],
+    "('Shader NodetreeAction.001', 'nodes[\"Emission\"].inputs[1].default_value', 0)": [
+     924,
+     961,
+     38
+    ],
+    "('Shader NodetreeAction.002', 'nodes[\"Emission\"].inputs[1].default_value', 0)": [
+     924,
+     961,
+     38
+    ],
+    "('Shader NodetreeAction.003', 'nodes[\"Emission\"].inputs[1].default_value', 0)": [
+     924,
+     961,
+     38
+    ],
+    "('Shader NodetreeAction.004', 'nodes[\"Emission\"].inputs[1].default_value', 0)": [
+     924,
+     961,
+     38
+    ]
+   },
+   "stray": {},
+   "checks": [
+    {
+     "what": "window materials flattened",
+     "ok": true,
+     "detail": "15 keys on ['Daybreak \u00b7 edge', 'Daybreak \u00b7 foliage', 'Daybreak \u00b7 haze', 'Daybreak \u00b7 leaves', 'Daybreak \u00b7 sky']"
+    },
+    {
+     "what": "daylight constant 1.0 through 900\u2013990",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "B5 (U1-39)",
+   "title": "Remove the faint orange ring glow",
+   "apply_s": 0.0,
+   "verify_s": 0.398,
+   "touched": {
+    "('Shader NodetreeAction.017', 'nodes[\"Bounce\"].inputs[1].default_value', 0)": [
+     638,
+     715,
+     78
+    ]
+   },
+   "stray": {},
+   "checks": [
+    {
+     "what": "ring glow keys flattened",
+     "ok": true,
+     "detail": "4 keys"
+    },
+    {
+     "what": "glow constant 0.38 (its resting value)",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "B6 (U1-42/47)",
+   "title": "Remove the invisible WORDS dim and return (keep the pulse on \"words\")",
+   "apply_s": 0.002,
+   "verify_s": 0.313,
+   "touched": {
+    "('Shader NodetreeAction.015', 'nodes[\"Body\"].inputs[0].default_value', 0)": [
+     711,
+     845,
+     135
+    ],
+    "('Shader NodetreeAction.015', 'nodes[\"Body\"].inputs[0].default_value', 1)": [
+     711,
+     845,
+     135
+    ],
+    "('Shader NodetreeAction.015', 'nodes[\"Body\"].inputs[0].default_value', 2)": [
+     711,
+     845,
+     135
+    ],
+    "('Shader NodetreeAction.015', 'nodes[\"Bounce\"].inputs[0].default_value', 0)": [
+     711,
+     845,
+     135
+    ],
+    "('Shader NodetreeAction.015', 'nodes[\"Bounce\"].inputs[0].default_value', 1)": [
+     711,
+     845,
+     135
+    ],
+    "('Shader NodetreeAction.015', 'nodes[\"Bounce\"].inputs[0].default_value', 2)": [
+     711,
+     845,
+     135
+    ]
+   },
+   "stray": {},
+   "checks": [
+    {
+     "what": "WORDS colour keys flattened to its normal seafoam",
+     "ok": true,
+     "detail": "32 keys"
+    },
+    {
+     "what": "colour constant 690\u2013870",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "WORDS pulse on \"words\" (U1-48) kept",
+     "ok": true,
+     "detail": "scale pulse 845\u2013858 untouched"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "P",
+   "title": "Pauses: add music beats of silence at four boundaries",
+   "apply_s": 0.104,
+   "verify_s": 0.315,
+   "touched": {
+    "('B001 | WordsAction', 'scale', 0)": [
+     846,
+     1164,
+     130
+    ],
+    "('B001 | WordsAction', 'scale', 1)": [
+     846,
+     1164,
+     130
+    ],
+    "('B001 | WordsAction', 'scale', 2)": [
+     846,
+     1164,
+     130
+    ],
+    "('B003 | First numbersAction', 'scale', 0)": [
+     1059,
+     1164,
+     106
+    ],
+    "('B003 | First numbersAction', 'scale', 1)": [
+     1059,
+     1164,
+     106
+    ],
+    "('B003 | First numbersAction', 'scale', 2)": [
+     1059,
+     1164,
+     106
+    ],
+    "('B004 | A single ideaAction', 'bevel_factor_end', 0)": [
+     519,
+     662,
+     144
+    ],
+    "('B004 | Pencil \u2022 tip drives the strokeAction', 'location', 0)": [
+     519,
+     685,
+     167
+    ],
+    "('B004 | Pencil \u2022 tip drives the strokeAction', 'location', 1)": [
+     519,
+     685,
+     167
+    ],
+    "('B004 | Pencil \u2022 tip drives the strokeAction', 'location', 2)": [
+     511,
+     685,
+     108
+    ],
+    "('B004 | Pencil \u2022 tip drives the strokeAction', 'rotation_euler', 1)": [
+     511,
+     685,
+     175
+    ],
+    "('B004 | Pencil \u2022 tip drives the strokeAction', 'rotation_euler', 2)": [
+     519,
+     662,
+     144
+    ],
+    "('B004 | Pencil \u2022 tip drives the strokeAction', 'scale', 0)": [
+     509,
+     525,
+     17
+    ],
+    "('B004 | Pencil \u2022 tip drives the strokeAction', 'scale', 1)": [
+     509,
+     525,
+     17
+    ],
+    "('B004 | Pencil \u2022 tip drives the strokeAction', 'scale', 2)": [
+     509,
+     525,
+     17
+    ],
+    "('B004 | Prompt cardAction', 'location', 2)": [
+     498,
+     523,
+     26
+    ],
+    "('B004 | Prompt cardAction', 'rotation_euler', 1)": [
+     498,
+     523,
+     26
+    ],
+    "('B004 | Prompt cardAction', 'rotation_euler', 2)": [
+     498,
+     523,
+     26
+    ],
+    "('B004 | Prompt cardAction', 'scale', 0)": [
+     498,
+     1152,
+     126
+    ],
+    "('B004 | Prompt cardAction', 'scale', 1)": [
+     498,
+     1152,
+     126
+    ],
+    "('B004 | Prompt cardAction', 'scale', 2)": [
+     498,
+     1152,
+     126
+    ],
+    "('B005 | Alternative 1.1Action', 'bevel_factor_end', 0)": [
+     638,
+     704,
+     67
+    ],
+    "('B005 | Alternative 1.2Action', 'bevel_factor_end', 0)": [
+     640,
+     706,
+     67
+    ],
+    "('B005 | Alternative 1.3Action', 'bevel_factor_end', 0)": [
+     642,
+     708,
+     67
+    ],
+    "('B005 | Alternative 1.4Action', 'bevel_factor_end', 0)": [
+     644,
+     710,
+     67
+    ],
+    "('B005 | Alternative 1.5Action', 'bevel_factor_end', 0)": [
+     646,
+     712,
+     67
+    ],
+    "('B005 | Alternative 1.6Action', 'bevel_factor_end', 0)": [
+     648,
+     713,
+     66
+    ],
+    "('B005 | Alternative 2.1Action', 'bevel_factor_end', 0)": [
+     642,
+     708,
+     67
+    ],
+    "('B005 | Alternative 2.2Action', 'bevel_factor_end', 0)": [
+     644,
+     710,
+     67
+    ],
+    "('B005 | Alternative 2.3Action', 'bevel_factor_end', 0)": [
+     646,
+     712,
+     67
+    ],
+    "('B005 | Alternative 2.4Action', 'bevel_factor_end', 0)": [
+     648,
+     713,
+     66
+    ],
+    "('B005 | Alternative 2.5Action', 'bevel_factor_end', 0)": [
+     649,
+     715,
+     67
+    ],
+    "('B005 | Alternative 2.6Action', 'bevel_factor_end', 0)": [
+     651,
+     717,
+     67
+    ],
+    "('B005 | JunctionAction', 'scale', 0)": [
+     612,
+     721,
+     92
+    ],
+    "('B005 | JunctionAction', 'scale', 1)": [
+     612,
+     721,
+     92
+    ],
+    "('B005 | JunctionAction', 'scale', 2)": [
+     612,
+     721,
+     92
+    ],
+    "('B006 | next stepAction', 'scale', 0)": [
+     758,
+     829,
+     72
+    ],
+    "('B006 | next stepAction', 'scale', 1)": [
+     758,
+     829,
+     72
+    ],
+    "('B006 | next stepAction', 'scale', 2)": [
+     758,
+     829,
+     72
+    ],
+    "('B006 | Two possibilitiesAction', 'scale', 0)": [
+     718,
+     1090,
+     169
+    ],
+    "('B006 | Two possibilitiesAction', 'scale', 1)": [
+     718,
+     1090,
+     169
+    ],
+    "('B006 | Two possibilitiesAction', 'scale', 2)": [
+     718,
+     1090,
+     169
+    ],
+    "('B007 | LampAction', 'scale', 0)": [
+     893,
+     1143,
+     214
+    ],
+    "('B007 | LampAction', 'scale', 1)": [
+     893,
+     1143,
+     214
+    ],
+    "('B007 | LampAction', 'scale', 2)": [
+     893,
+     1143,
+     214
+    ],
+    "('B007 | On the back benchAction', 'location', 2)": [
+     933,
+     1055,
+     56
+    ],
+    "('B007 | On the back benchAction', 'scale', 0)": [
+     933,
+     1175,
+     211
+    ],
+    "('B007 | On the back benchAction', 'scale', 1)": [
+     933,
+     1175,
+     211
+    ],
+    "('B007 | On the back benchAction', 'scale', 2)": [
+     933,
+     1175,
+     211
+    ],
+    "('B008 | closing hingeAction', 'rotation_euler', 1)": [
+     1085,
+     1207,
+     123
+    ],
+    "('B008 | Tray \u2022 dropAction', 'location', 2)": [
+     1134,
+     1283,
+     150
+    ],
+    "('B008 | Tray \u2022 dropAction', 'rotation_euler', 1)": [
+     1134,
+     1283,
+     150
+    ],
+    "('Binding | spineAction', 'scale', 2)": [
+     1084,
+     1207,
+     124
+    ],
+    "('Camera | Wide \u2192 TrayAction', 'location', 0)": [
+     1235,
+     1290,
+     56
+    ],
+    "('Camera | Wide \u2192 TrayAction', 'location', 1)": [
+     1235,
+     1290,
+     56
+    ],
+    "('Camera | Wide \u2192 TrayAction', 'location', 2)": [
+     1235,
+     1290,
+     56
+    ],
+    "('Camera | Wide \u2192 TrayAction', 'rotation_euler', 0)": [
+     1235,
+     1290,
+     56
+    ],
+    "('Echo | fork.001Action', 'bevel_factor_end', 0)": [
+     731,
+     807,
+     77
+    ],
+    "('Echo | forkAction', 'bevel_factor_end', 0)": [
+     731,
+     807,
+     77
+    ],
+    "('Echo | junctionAction', 'scale', 0)": [
+     729,
+     798,
+     70
+    ],
+    "('Echo | junctionAction', 'scale', 1)": [
+     729,
+     798,
+     70
+    ],
+    "('Echo | junctionAction', 'scale', 2)": [
+     729,
+     798,
+     70
+    ],
+    "('Echo | openingAction', 'bevel_factor_end', 0)": [
+     719,
+     795,
+     77
+    ],
+    "('Key.001Action', 'key_blocks[\"Pressed together\"].value', 0)": [
+     1098,
+     1207,
+     110
+    ],
+    "('Key.002Action', 'key_blocks[\"Pressed together\"].value', 0)": [
+     1098,
+     1207,
+     110
+    ],
+    "('Key.003Action', 'key_blocks[\"Pressed together\"].value', 0)": [
+     1098,
+     1207,
+     110
+    ],
+    "('KeyAction', 'key_blocks[\"Pressed together\"].value', 0)": [
+     1098,
+     1207,
+     110
+    ],
+    "('Ray.001Action', 'bevel_factor_start', 0)": [
+     987,
+     1090,
+     104
+    ],
+    "('Ray.002Action', 'bevel_factor_start', 0)": [
+     987,
+     1090,
+     104
+    ],
+    "('Ray.003Action', 'bevel_factor_start', 0)": [
+     987,
+     1090,
+     104
+    ],
+    "('Ray.004Action', 'bevel_factor_start', 0)": [
+     987,
+     1090,
+     104
+    ],
+    "('Ray.005Action', 'bevel_factor_start', 0)": [
+     987,
+     1090,
+     104
+    ],
+    "('RayAction', 'bevel_factor_start', 0)": [
+     987,
+     1090,
+     104
+    ],
+    "('Shader NodetreeAction.005', 'nodes[\"Glow\"].inputs[1].default_value', 0)": [
+     1071,
+     1175,
+     105
+    ],
+    "('Shader NodetreeAction.006', 'nodes[\"Map Range.001\"].inputs[3].default_value', 0)": [
+     896,
+     1090,
+     195
+    ],
+    "('Shader NodetreeAction.007', 'nodes[\"Map Range.001\"].inputs[3].default_value', 0)": [
+     896,
+     1090,
+     195
+    ],
+    "('Shader NodetreeAction.008', 'nodes[\"Map Range.001\"].inputs[3].default_value', 0)": [
+     896,
+     1090,
+     195
+    ],
+    "('Shader NodetreeAction.009', 'nodes[\"Map Range.001\"].inputs[3].default_value', 0)": [
+     896,
+     1090,
+     195
+    ],
+    "('Shader NodetreeAction.010', 'nodes[\"Map Range.001\"].inputs[3].default_value', 0)": [
+     896,
+     1090,
+     195
+    ],
+    "('Shader NodetreeAction.011', 'nodes[\"Math.001\"].inputs[1].default_value', 0)": [
+     711,
+     784,
+     74
+    ],
+    "('Shader NodetreeAction.012', 'nodes[\"Math\"].inputs[1].default_value', 0)": [
+     1000,
+     1104,
+     105
+    ],
+    "('Shader NodetreeAction.012', 'nodes[\"Math.001\"].inputs[1].default_value', 0)": [
+     1071,
+     1173,
+     103
+    ],
+    "('Shader NodetreeAction.013', 'nodes[\"Glow\"].inputs[1].default_value', 0)": [
+     894,
+     1091,
+     198
+    ],
+    "('Shader NodetreeAction.014', 'nodes[\"Glow\"].inputs[1].default_value', 0)": [
+     986,
+     1091,
+     106
+    ],
+    "('Shader NodetreeAction.016', 'nodes[\"Math\"].inputs[1].default_value', 0)": [
+     867,
+     978,
+     112
+    ]
+   },
+   "stray": {},
+   "checks": [
+    {
+     "what": "frames 489\u2013496 are still (hold point 492)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "frames 766\u2013785 are still (hold point 776)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "frames 1192\u20131233 are still (hold point 1212)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "no keyframes at the hold points",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "only the pencil and its line move during 518\u2013597",
+     "ok": true,
+     "detail": "['B004 | A single ideaAction', 'B004 | Pencil \u2022 tip drives the strokeAction']"
+    },
+    {
+     "what": "new length 1396 frames (46.533 s)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "pencil line still ends on \"stop\"",
+     "ok": true,
+     "detail": "old 597 -> 663"
+    }
+   ],
+   "ok": true
+  }
+ ],
+ "cum_frames": {
+  "g3": 13,
+  "g4": 66,
+  "g6": 93,
+  "g8": 106
+ },
+ "beat": 0.44125,
+ "holds": {
+  "C3": 492,
+  "C6": 776,
+  "C8": 1212,
+  "stretch": [
+   518,
+   597
+  ]
+ },
+ "d": {
+  "d3": 13,
+  "d4": 53,
+  "d6": 27,
+  "d8": 13
+ },
+ "frame_end": 1396
+}

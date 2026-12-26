@@ -1,0 +1,115 @@
+{
+ "pan_limit_px": 7.62,
+ "object_limit_px": 54.2,
+ "ref_cam_max_per_frame": 6.5,
+ "camera_used": "Camera | Wide \u2192 Tray#2",
+ "cam_max_per_preview_image": 12.9,
+ "obj_max_per_preview_image": 108.3,
+ "camera_stretches": [
+  {
+   "f0": 1322,
+   "f1": 1356,
+   "peak": 12.9,
+   "t0": 44.03,
+   "t1": 45.17
+  }
+ ],
+ "object_stretches": [
+  {
+   "f0": 79,
+   "f1": 81,
+   "peak": 54.4,
+   "who": "B001 | Words | profile",
+   "t0": 2.6,
+   "t1": 2.67
+  },
+  {
+   "f0": 90,
+   "f1": 95,
+   "peak": 86.0,
+   "who": "B001 | Words | enamel",
+   "t0": 2.97,
+   "t1": 3.13
+  },
+  {
+   "f0": 98,
+   "f1": 100,
+   "peak": 58.0,
+   "who": "B001 | Numbers | sides",
+   "t0": 3.23,
+   "t1": 3.3
+  },
+  {
+   "f0": 109,
+   "f1": 114,
+   "peak": 74.8,
+   "who": "B001 | Numbers | enamel",
+   "t0": 3.6,
+   "t1": 3.77
+  },
+  {
+   "f0": 248,
+   "f1": 250,
+   "peak": 58.8,
+   "who": "B002 | English | profile",
+   "t0": 8.23,
+   "t1": 8.3
+  },
+  {
+   "f0": 258,
+   "f1": 264,
+   "peak": 92.9,
+   "who": "B002 | English | enamel",
+   "t0": 8.57,
+   "t1": 8.77
+  },
+  {
+   "f0": 359,
+   "f1": 362,
+   "peak": 62.7,
+   "who": "B003 | First numbers | profile",
+   "t0": 11.93,
+   "t1": 12.03
+  },
+  {
+   "f0": 370,
+   "f1": 375,
+   "peak": 77.1,
+   "who": "B003 | First numbers | enamel",
+   "t0": 12.3,
+   "t1": 12.47
+  },
+  {
+   "f0": 512,
+   "f1": 516,
+   "peak": 61.4,
+   "who": "Paper | margin",
+   "t0": 17.03,
+   "t1": 17.17
+  },
+  {
+   "f0": 522,
+   "f1": 526,
+   "peak": 108.3,
+   "who": "Eraser",
+   "t0": 17.37,
+   "t1": 17.5
+  },
+  {
+   "f0": 1101,
+   "f1": 1111,
+   "peak": 85.3,
+   "who": "Eraser",
+   "t0": 36.67,
+   "t1": 37.0
+  },
+  {
+   "f0": 1220,
+   "f1": 1228,
+   "peak": 76.3,
+   "who": "Instance | B008 | Tray \u2022 drop",
+   "t0": 40.63,
+   "t1": 40.9
+  }
+ ]
+}

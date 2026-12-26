@@ -1,0 +1,247 @@
+{
+ "source": "keys-FIX1.json",
+ "tolerance": 1e-06,
+ "count": 30,
+ "channels": [
+  {
+   "owner": "B004 | Pencil \u2022 tip drives the stroke",
+   "action": "B004 | Pencil \u2022 tip drives the strokeAction",
+   "path": "rotation_euler",
+   "index": 0,
+   "value": 0.0,
+   "n_keys": 85
+  },
+  {
+   "owner": "B004 | Prompt card",
+   "action": "B004 | Prompt cardAction",
+   "path": "location",
+   "index": 0,
+   "value": 1.42,
+   "n_keys": 4
+  },
+  {
+   "owner": "B004 | Prompt card",
+   "action": "B004 | Prompt cardAction",
+   "path": "location",
+   "index": 1,
+   "value": -2.03,
+   "n_keys": 4
+  },
+  {
+   "owner": "B004 | Prompt card",
+   "action": "B004 | Prompt cardAction",
+   "path": "rotation_euler",
+   "index": 0,
+   "value": 0.0,
+   "n_keys": 4
+  },
+  {
+   "owner": "B007 | On the back bench",
+   "action": "B007 | On the back benchAction",
+   "path": "location",
+   "index": 0,
+   "value": 0.0,
+   "n_keys": 32
+  },
+  {
+   "owner": "B007 | On the back bench",
+   "action": "B007 | On the back benchAction",
+   "path": "location",
+   "index": 1,
+   "value": 4.22,
+   "n_keys": 32
+  },
+  {
+   "owner": "B008 | closing hinge",
+   "action": "B008 | closing hingeAction",
+   "path": "rotation_euler",
+   "index": 0,
+   "value": 0.0,
+   "n_keys": 5
+  },
+  {
+   "owner": "B008 | closing hinge",
+   "action": "B008 | closing hingeAction",
+   "path": "rotation_euler",
+   "index": 2,
+   "value": 0.0,
+   "n_keys": 5
+  },
+  {
+   "owner": "B008 | Tray \u2022 drop",
+   "action": "B008 | Tray \u2022 dropAction",
+   "path": "location",
+   "index": 0,
+   "value": 0.1,
+   "n_keys": 59
+  },
+  {
+   "owner": "B008 | Tray \u2022 drop",
+   "action": "B008 | Tray \u2022 dropAction",
+   "path": "location",
+   "index": 1,
+   "value": -0.58,
+   "n_keys": 59
+  },
+  {
+   "owner": "B008 | Tray \u2022 drop",
+   "action": "B008 | Tray \u2022 dropAction",
+   "path": "rotation_euler",
+   "index": 0,
+   "value": 0.0,
+   "n_keys": 59
+  },
+  {
+   "owner": "B008 | Tray \u2022 drop",
+   "action": "B008 | Tray \u2022 dropAction",
+   "path": "rotation_euler",
+   "index": 2,
+   "value": 0.0,
+   "n_keys": 59
+  },
+  {
+   "owner": "Binding | spine",
+   "action": "Binding | spineAction",
+   "path": "scale",
+   "index": 0,
+   "value": 1.0,
+   "n_keys": 4
+  },
+  {
+   "owner": "Binding | spine",
+   "action": "Binding | spineAction",
+   "path": "scale",
+   "index": 1,
+   "value": 1.0,
+   "n_keys": 4
+  },
+  {
+   "owner": "Camera | Wide \u2192 Tray",
+   "action": "Camera | Wide \u2192 TrayAction",
+   "path": "rotation_euler",
+   "index": 1,
+   "value": -0.0,
+   "n_keys": 58
+  },
+  {
+   "owner": "Camera | Wide \u2192 Tray",
+   "action": "Camera | Wide \u2192 TrayAction",
+   "path": "rotation_euler",
+   "index": 2,
+   "value": 0.0,
+   "n_keys": 58
+  },
+  {
+   "owner": "material:Daybreak \u00b7 edge",
+   "action": "Shader NodetreeAction",
+   "path": "nodes[\"Emission\"].inputs[1].default_value",
+   "index": 0,
+   "value": 1.0,
+   "n_keys": 3
+  },
+  {
+   "owner": "material:Daybreak \u00b7 foliage",
+   "action": "Shader NodetreeAction.001",
+   "path": "nodes[\"Emission\"].inputs[1].default_value",
+   "index": 0,
+   "value": 1.0,
+   "n_keys": 3
+  },
+  {
+   "owner": "material:Daybreak \u00b7 haze",
+   "action": "Shader NodetreeAction.002",
+   "path": "nodes[\"Emission\"].inputs[1].default_value",
+   "index": 0,
+   "value": 1.0,
+   "n_keys": 3
+  },
+  {
+   "owner": "material:Daybreak \u00b7 leaves",
+   "action": "Shader NodetreeAction.003",
+   "path": "nodes[\"Emission\"].inputs[1].default_value",
+   "index": 0,
+   "value": 1.0,
+   "n_keys": 3
+  },
+  {
+   "owner": "material:Daybreak \u00b7 sky",
+   "action": "Shader NodetreeAction.004",
+   "path": "nodes[\"Emission\"].inputs[1].default_value",
+   "index": 0,
+   "value": 1.0,
+   "n_keys": 3
+  },
+  {
+   "owner": "material:Glaze | seafoam",
+   "action": "Shader NodetreeAction.015",
+   "path": "nodes[\"Body\"].inputs[0].default_value",
+   "index": 0,
+   "value": 0.258183,
+   "n_keys": 4
+  },
+  {
+   "owner": "material:Glaze | seafoam",
+   "action": "Shader NodetreeAction.015",
+   "path": "nodes[\"Body\"].inputs[0].default_value",
+   "index": 1,
+   "value": 0.775822,
+   "n_keys": 4
+  },
+  {
+   "owner": "material:Glaze | seafoam",
+   "action": "Shader NodetreeAction.015",
+   "path": "nodes[\"Body\"].inputs[0].default_value",
+   "index": 2,
+   "value": 0.539479,
+   "n_keys": 4
+  },
+  {
+   "owner": "material:Glaze | seafoam",
+   "action": "Shader NodetreeAction.015",
+   "path": "nodes[\"Body\"].inputs[0].default_value",
+   "index": 3,
+   "value": 1.0,
+   "n_keys": 4
+  },
+  {
+   "owner": "material:Glaze | seafoam",
+   "action": "Shader NodetreeAction.015",
+   "path": "nodes[\"Bounce\"].inputs[0].default_value",
+   "index": 0,
+   "value": 0.258183,
+   "n_keys": 4
+  },
+  {
+   "owner": "material:Glaze | seafoam",
+   "action": "Shader NodetreeAction.015",
+   "path": "nodes[\"Bounce\"].inputs[0].default_value",
+   "index": 1,
+   "value": 0.775822,
+   "n_keys": 4
+  },
+  {
+   "owner": "material:Glaze | seafoam",
+   "action": "Shader NodetreeAction.015",
+   "path": "nodes[\"Bounce\"].inputs[0].default_value",
+   "index": 2,
+   "value": 0.539479,
+   "n_keys": 4
+  },
+  {
+   "owner": "material:Glaze | seafoam",
+   "action": "Shader NodetreeAction.015",
+   "path": "nodes[\"Bounce\"].inputs[0].default_value",
+   "index": 3,
+   "value": 1.0,
+   "n_keys": 4
+  },
+  {
+   "owner": "material:Junction | amber",
+   "action": "Shader NodetreeAction.017",
+   "path": "nodes[\"Bounce\"].inputs[1].default_value",
+   "index": 0,
+   "value": 0.38,
+   "n_keys": 4
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+CI GATE OK: kit CI PASS, fresh
+BUILD SELFTEST checks PASS 24/24
+BUILD L0 render ok 1 2748
+BUILD L1 sets ok: static Workshop set movers [] rigged True
+BUILD L2 assets ok 7 groups; procedural 0 ; animated root U2 | props
+BUILD L3 desk words omitted by spec decision
+BUILD L4 static values proven in their libraries (not editable in the shot): 16
+BUILD L4 anim ok 299 channels
+BUILD L4b hide ok: keyed 542 carriers; driven in asset 0 ; dropped (replaced) 0
+BUILD L5 look ok 48 params (keys on view-layer props read by Attribute nodes)
+BUILD L5b fades ok [{'id': 'F-1453-walnut_cover', 'path': 'driver', 'members': 29, 'driven': 29, 'carriers': 29}] materials {'Inlay | #7F381C': 'present', 'Inlay | #EAA749': 'present', 'Inlay | #FFE497': 'present', 'Inlay | #965223': 'present', 'Inlay | #BC712F': 'present', 'Inlay | #EBA95C': 'present', 'Inlay | #C67D39': 'present', 'Inlay | #D9934F': 'present', 'Inlay | #0D3133': 'present', 'Inlay | #00585A': 'present', 'Inlay | #753D26': 'present', 'Inlay | #B96D38': 'present', 'Inlay | #924A21': 'present', 'Inlay | #F8CB77': 'present'}
+BUILD L6 camera rig ok
+BUILD L6b rigs ok []
+BUILD L7 sound ok 0 strips
+BUILD VERIFY camera rig max pos err 2.36e-06 max rot err 7.33e-07 rad
+BUILD VERIFY composition bad 0 missing 0 [] []
+BUILD VERIFY pencil: no pencil rig declared in spec, skipped
+BUILD VERIFY dash: no ink-dash entry declared in spec, skipped
+BUILD VERIFY hide_render bad 0 [] listing {1: 536, 688: 391, 1375: 383, 2061: 412, 2748: 385}
+Info: Saved "Picture-02-GEN.blend"
+BUILD SAVED /home/hatch/workspace/projects/section-zero-blender/unit2-build/Picture-02-GEN.blend
+BUILD OK
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+
+Blender quit

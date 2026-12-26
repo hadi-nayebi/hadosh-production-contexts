@@ -1,0 +1,655 @@
+{
+ "verdict": "PASS",
+ "passed": 24,
+ "total": 24,
+ "failed": [],
+ "seconds": 19.19,
+ "spec": "/home/hatch/workspace/projects/section-zero-blender/unit2-build/spec",
+ "features": {
+  "reference": null,
+  "camera_rig": true,
+  "pencil": false,
+  "dash": false,
+  "hide_layer": "u2-hide-render",
+  "fades": true,
+  "frame_start": 1,
+  "frame_end": 2748
+ },
+ "results": [
+  {
+   "kind": "reference must PASS",
+   "check": "composition (proof frames vs spec completeness)",
+   "ok": true,
+   "evidence": {
+    "compared": 6080,
+    "worst": 0.0,
+    "frames": [
+     1,
+     688,
+     1375,
+     2061,
+     2748
+    ],
+    "bad": [],
+    "reference": null
+   }
+  },
+  {
+   "kind": "reference must PASS",
+   "check": "camera rig vs spec channels/segment",
+   "ok": true,
+   "evidence": {
+    "frames": [
+     1,
+     688,
+     1375,
+     2061,
+     2748
+    ],
+    "bad": [],
+    "reference": null
+   }
+  },
+  {
+   "kind": "reference must PASS",
+   "check": "hide_render listing incl. rig helpers; runs vs spec partition/complement",
+   "ok": true,
+   "evidence": {
+    "keyed": 542,
+    "helpers": [
+     "Camera rig | aim rail",
+     "Camera rig | camera rail"
+    ],
+    "layer": "u2-hide-render",
+    "bad": [],
+    "n_bad": 0
+   }
+  },
+  {
+   "kind": "reference must PASS",
+   "check": "spec layers: authored fades accepted, own hide layer discovered/planned",
+   "ok": true,
+   "evidence": {
+    "layer": "u2-hide-render",
+    "fades_groups": 1
+   }
+  },
+  {
+   "kind": "reference must PASS",
+   "check": "fades applied: report + ensured materials pass; presence merge mirrors add_presence",
+   "ok": true,
+   "evidence": {
+    "groups": 1,
+    "material": "Inlay | #7F381C"
+   }
+  },
+  {
+   "kind": "reference must PASS",
+   "check": "owner resolution: every anim owner in an animated group = one editable object, every builder-resolved name = one ID in its library census",
+   "ok": true,
+   "evidence": {
+    "owners": 382,
+    "resolution": {
+     "sets_collection": 1,
+     "dictionary": 41,
+     "assets_groups": 559,
+     "anim_owners": 377,
+     "look_owners": 8,
+     "hide_carriers": 542,
+     "fade_names": 30,
+     "camera_names": 5,
+     "composition_names": 1217,
+     "layout_parents": 1188
+    },
+    "placement": {
+     "placement": 1216,
+     "label_rescale": 12
+    },
+    "fonts": {
+     "fonts": 13
+    },
+    "channels": 697,
+    "census_objects": 551,
+    "census_materials": 225,
+    "problems": [],
+    "animated_root": "U2 | props"
+   }
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD composition target shifted 0.02 u (first spec object)",
+   "ok": true,
+   "evidence": {
+    "compared": 6080,
+    "worst": 0.020000000000000004,
+    "frames": [
+     1,
+     688,
+     1375,
+     2061,
+     2748
+    ],
+    "bad": [
+     [
+      1,
+      "02.01   /   The assignments \u2022 origin",
+      0.02
+     ],
+     [
+      688,
+      "02.01   /   The assignments \u2022 origin",
+      0.02
+     ],
+     [
+      1375,
+      "02.01   /   The assignments \u2022 origin",
+      0.02
+     ],
+     [
+      2061,
+      "02.01   /   The assignments \u2022 origin",
+      0.02
+     ],
+     [
+      2748,
+      "02.01   /   The assignments \u2022 origin",
+      0.02
+     ]
+    ],
+    "reference": null
+   }
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD 01:05 hide listing omitting ['Camera rig | aim rail', 'Camera rig | camera rail']",
+   "ok": true,
+   "evidence": {
+    "keyed": 542,
+    "helpers": [
+     "Camera rig | aim rail",
+     "Camera rig | camera rail"
+    ],
+    "layer": "u2-hide-render",
+    "bad": [
+     [
+      "listing",
+      1,
+      [
+       "Camera rig | aim rail",
+       "Camera rig | camera rail"
+      ],
+      []
+     ],
+     [
+      "listing",
+      688,
+      [
+       "Camera rig | aim rail",
+       "Camera rig | camera rail"
+      ],
+      []
+     ],
+     [
+      "listing",
+      1375,
+      [
+       "Camera rig | aim rail",
+       "Camera rig | camera rail"
+      ],
+      []
+     ],
+     [
+      "listing",
+      2061,
+      [
+       "Camera rig | aim rail",
+       "Camera rig | camera rail"
+      ],
+      []
+     ],
+     [
+      "listing",
+      2748,
+      [
+       "Camera rig | aim rail",
+       "Camera rig | camera rail"
+      ],
+      []
+     ]
+    ],
+    "n_bad": 5
+   }
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD camera expectation shifted 0.02 u",
+   "ok": true,
+   "evidence": {
+    "frames": [
+     1,
+     688,
+     1375,
+     2061,
+     2748
+    ],
+    "bad": [
+     [
+      688,
+      "position off the dolly segment",
+      [
+       0.12000000000000001,
+       -0.58,
+       5.6
+      ]
+     ],
+     [
+      1375,
+      "position off the dolly segment",
+      [
+       0.12000000000000001,
+       -0.58,
+       5.6
+      ]
+     ],
+     [
+      2061,
+      "position off the dolly segment",
+      [
+       0.12000000000000001,
+       -0.58,
+       5.6
+      ]
+     ],
+     [
+      2748,
+      "position off the dolly segment",
+      [
+       0.12000000000000001,
+       -0.58,
+       5.6
+      ]
+     ]
+    ],
+    "reference": null
+   }
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD fades-placeholder.json layer added to this spec",
+   "ok": true,
+   "evidence": "('refusing to build: placeholder spec layer in /home/hatch/workspace/projects/section-zero-blender/work/spec-layer-ra9bym6e', ['spec/fades-placeholder.json exis"
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD INDEX lists fades-placeholder in this spec",
+   "ok": true,
+   "evidence": "('refusing to build: placeholder spec layer in /home/hatch/workspace/projects/section-zero-blender/work/spec-layer-x0d9hgb9', ['INDEX.json order lists fades-pla"
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD fades.json status PLACEHOLDER in this spec",
+   "ok": true,
+   "evidence": "('refusing to build: placeholder spec layer in /home/hatch/workspace/projects/section-zero-blender/work/spec-layer-cjd6qqe7', ['spec/fades.json status is PLACEH"
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD intended-differences PLACEHOLDER entry in this spec",
+   "ok": true,
+   "evidence": "('refusing to build: placeholder spec layer in /home/hatch/workspace/projects/section-zero-blender/work/spec-layer-5v56fjxu', ['intended-differences still carri"
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD second hide-render layer added to this spec",
+   "ok": true,
+   "evidence": "('more than one hide-render layer in /home/hatch/workspace/projects/section-zero-blender/work/spec-layer-_mfmo8n5', ['u2-hide-render', 'zz-hide-render'])"
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD fades layer present but not applied",
+   "ok": true,
+   "evidence": [
+    "fades layer present (1 group(s)) but not applied"
+   ]
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD fades applied, materials not ensured",
+   "ok": true,
+   "evidence": [
+    "fade member materials not ensured (ensure_fade_material not run)"
+   ]
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD fade material linked-unprepared",
+   "ok": true,
+   "evidence": [
+    "fade material 'Inlay | #7F381C': linked-unprepared"
+   ]
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD applied fade group id differs",
+   "ok": true,
+   "evidence": [
+    "applied fade groups ['F-1453-walnut_cover-OTHER'] != spec groups ['F-1453-walnut_cover']"
+   ]
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD duplicate override hierarchy (owners resolve twice)",
+   "ok": true,
+   "evidence": {
+    "owners": 382,
+    "resolution": {
+     "sets_collection": 1,
+     "dictionary": 41,
+     "assets_groups": 856,
+     "anim_owners": 377,
+     "look_owners": 8,
+     "hide_carriers": 542,
+     "fade_names": 30,
+     "camera_names": 5,
+     "composition_names": 1217,
+     "layout_parents": 1188
+    },
+    "placement": {
+     "placement": 1216,
+     "label_rescale": 12
+    },
+    "fonts": {
+     "fonts": 13
+    },
+    "channels": 697,
+    "census_objects": 551,
+    "census_materials": 225,
+    "problems": [
+     "owner 'Assignment | canoe' resolves to 3 editable objects ['u2_props:02.01   /   The assignments', 'u2_props:Printed surfaces', 'zz-duplicate-hierarchy']",
+     "owner 'Assignment | galleon' resolves to 3 editable objects ['u2_props:02.01   /   The assignments', 'u2_props:Printed surfaces', 'zz-duplicate-hierarchy']",
+     "owner 'Assignment | yacht' resolves to 3 editable objects ['u2_props:02.01   /   The assignments', 'u2_props:Printed surfaces', 'zz-duplicate-hierarchy']",
+     "owner 'B010 | Carry the four' resolves to 3 editable objects ['u2_props:02.01   /   The assignments', 'u2_props:Printed surfaces', 'zz-duplicate-hierarchy']",
+     "owner 'B010 | Match the lookup' resolves to 3 editable objects ['u2_props:02.01   /   The assignments', 'u2_props:Printed surfaces', 'zz-duplicate-hierarchy']",
+     "owner 'B010 | Matched number' resolves to 2 editable objects ['u2_props:Printed surfaces', 'zz-duplicate-hierarchy']",
+     "owner 'B011 | Fit the eye' resolves to 3 editable objects ['u2_props:02.01   /   The assignments', 'u2_props:Printed surfaces', 'zz-duplicate-hierarchy']",
+     "owner 'B013 | Card canoe' resolves to 3 editable objects ['u2_props:02.02   /   Twice belongs to the numbers', 'u2_props:Printed surfaces', 'zz-duplicate-hierarchy']"
+    ],
+    "animated_root": null
+   }
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD assets.library census missing a static/look material owner",
+   "ok": true,
+   "evidence": {
+    "owners": 382,
+    "resolution": {
+     "sets_collection": 1,
+     "dictionary": 41,
+     "assets_groups": 559,
+     "anim_owners": 377,
+     "look_owners": 8,
+     "hide_carriers": 542,
+     "fade_names": 30,
+     "camera_names": 5,
+     "composition_names": 1217,
+     "layout_parents": 1188
+    },
+    "placement": {
+     "placement": 1216,
+     "label_rescale": 12
+    },
+    "fonts": {
+     "fonts": 13
+    },
+    "channels": 697,
+    "census_objects": 551,
+    "census_materials": 224,
+    "problems": [
+     "material owner 'ID | yacht glaze' resolves to 0 materials in assets.library census (users ['Face | yacht'])",
+     "anim_owners 'ID | yacht glaze' resolves to 0 in library censuses materials",
+     "look_owners 'ID | yacht glaze' resolves to 0 in library censuses materials"
+    ],
+    "animated_root": "U2 | props"
+   }
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD census missing a hide carrier + a static-set object",
+   "ok": true,
+   "evidence": {
+    "owners": 382,
+    "resolution": {
+     "sets_collection": 1,
+     "dictionary": 41,
+     "assets_groups": 559,
+     "anim_owners": 377,
+     "look_owners": 8,
+     "hide_carriers": 542,
+     "fade_names": 30,
+     "camera_names": 5,
+     "composition_names": 1217,
+     "layout_parents": 1188
+    },
+    "placement": {
+     "placement": 1216,
+     "label_rescale": 12
+    },
+    "fonts": {
+     "fonts": 13
+    },
+    "channels": 697,
+    "census_objects": 551,
+    "census_materials": 225,
+    "problems": [
+     "assets_groups 'Assignment | canoe' resolves to 0 in assets census objects",
+     "composition_names 'Assignment | canoe' resolves to 0 in its library census (group u2_props:02.01   /   The assignments)",
+     "composition_names 'Atelier \u2022 room' resolves to 0 in its library census (group static_set)"
+    ],
+    "animated_root": "U2 | props"
+   }
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD census parentless cross-library member + missing font file",
+   "ok": true,
+   "evidence": {
+    "owners": 382,
+    "resolution": {
+     "sets_collection": 1,
+     "dictionary": 41,
+     "assets_groups": 559,
+     "anim_owners": 377,
+     "look_owners": 8,
+     "hide_carriers": 542,
+     "fade_names": 30,
+     "camera_names": 5,
+     "composition_names": 1217,
+     "layout_parents": 1188
+    },
+    "placement": {
+     "placement": 1216,
+     "label_rescale": 12
+    },
+    "fonts": {
+     "fonts": 13
+    },
+    "channels": 697,
+    "census_objects": 551,
+    "census_materials": 225,
+    "problems": [
+     "placement 'B001 | LLM' census parent None != layout parent 'CRT | glass' (assets library)",
+     "fonts: assets library font 'DM Mono Regular' filepath '//no-such-dir/NoSuchFont.ttf' does not resolve to an existing file ('/home/hatch/workspace/projects/section-zero-blender/unit2-build/assets/no-such-dir/NoSuchFont.ttf')"
+    ],
+    "animated_root": "U2 | props"
+   }
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD builder_resolution declared-but-missing names (per-guard enumeration)",
+   "ok": true,
+   "evidence": {
+    "mutations": [
+     "sets.library.collection removed",
+     "dictionary_rig.control_object removed",
+     "camera.object removed",
+     "look param non-dict",
+     "look owner None",
+     "look owner empty string"
+    ],
+    "caught": {
+     "sets.library.collection removed": "sets_collection: sets.library.collection missing or not a non-empty string: None",
+     "dictionary_rig.control_object removed": "dictionary: dictionary_rig.control_object missing or not a non-empty string: None",
+     "camera.object removed": "camera_names: camera.object missing or not a non-empty string: None",
+     "look param non-dict": "look_owners: look param 48 is not an object: 'garbage'",
+     "look owner None": "look_owners: look param 0 owner missing or not a non-empty string: None",
+     "look owner empty string": "look_owners: look param 0 owner missing or not a non-empty string: ''"
+    },
+    "misses": {}
+   }
+  },
+  {
+   "kind": "known-bad must FAIL",
+   "check": "KNOWN-BAD placement FONT ratio unbounded + font evidence aggregate (per-guard enumeration)",
+   "ok": true,
+   "evidence": {
+    "font_object": "B001 | LLM",
+    "role": "assets",
+    "libraries": [
+     "assets",
+     "desk_words",
+     "dictionary",
+     "sets"
+    ],
+    "caught": [
+     "FONT census size declared x layout +1e-5 (within COMP_TOL, control)",
+     "FONT census size declared x layout +3e-5 (just over COMP_TOL)",
+     "FONT census size declared x layout +5e-4",
+     "FONT census size layout +1e-5 undeclared (within COMP_TOL, control)",
+     "FONT census size layout +5e-4 undeclared",
+     "FONT census+layout both negative, ratio 0.8",
+     "FONT factor perturbed +5e-4 relative, census exact 0.8",
+     "FONT non-uniform ratios in bounds declared 0.8",
+     "FONT ratio -1 declared",
+     "FONT ratio -1 undeclared",
+     "FONT ratio 0 declared",
+     "FONT ratio 0 undeclared",
+     "FONT ratio 0.49 declared",
+     "FONT ratio 0.49 undeclared",
+     "FONT ratio 0.5 within bounds declared (control)",
+     "FONT ratio 0.8 undeclared (GEN 10:12 shape)",
+     "FONT ratio 0.8 within bounds declared (control)",
+     "FONT ratio 100 declared",
+     "FONT ratio 100 undeclared",
+     "FONT ratio 2.0 within bounds declared (control)",
+     "FONT ratio 2.01 declared",
+     "FONT ratio 2.01 undeclared",
+     "assets census None",
+     "assets census None declared fontless still fails",
+     "assets census removed, path declared",
+     "assets fonts []",
+     "assets fonts [] declared fontless (control)",
+     "assets fonts key removed",
+     "assets path removed, census declared",
+     "declared label Ink | SIZE census size +5e-4",
+     "declared label Ink | SIZE declaration removed",
+     "declared label Ink | SIZE factor perturbed",
+     "declared label Ink | SIZE factor perturbed +0.0005 relative",
+     "declared label Ink | SIZE factor perturbed -0.0005 relative",
+     "declared label Ink | canoe census size +5e-4",
+     "declared label Ink | canoe declaration removed",
+     "declared label Ink | canoe factor perturbed",
+     "declared label Ink | canoe factor perturbed +0.0005 relative",
+     "declared label Ink | canoe factor perturbed -0.0005 relative",
+     "declared label Ink | canoe.001 census size +5e-4",
+     "declared label Ink | canoe.001 declaration removed",
+     "declared label Ink | canoe.001 factor perturbed",
+     "declared label Ink | canoe.001 factor perturbed +0.0005 relative",
+     "declared label Ink | canoe.001 factor perturbed -0.0005 relative",
+     "declared label Ink | canoe.002 census size +5e-4",
+     "declared label Ink | canoe.002 declaration removed",
+     "declared label Ink | canoe.002 factor perturbed",
+     "declared label Ink | canoe.002 factor perturbed +0.0005 relative",
+     "declared label Ink | canoe.002 factor perturbed -0.0005 relative",
+     "declared label Ink | galleon census size +5e-4",
+     "declared label Ink | galleon declaration removed",
+     "declared label Ink | galleon factor perturbed",
+     "declared label Ink | galleon factor perturbed +0.0005 relative",
+     "declared label Ink | galleon factor perturbed -0.0005 relative",
+     "declared label Ink | galleon.001 census size +5e-4",
+     "declared label Ink | galleon.001 declaration removed",
+     "declared label Ink | galleon.001 factor perturbed",
+     "declared label Ink | galleon.001 factor perturbed +0.0005 relative",
+     "declared label Ink | galleon.001 factor perturbed -0.0005 relative",
+     "declared label Ink | galleon.002 census size +5e-4",
+     "declared label Ink | galleon.002 declaration removed",
+     "declared label Ink | galleon.002 factor perturbed",
+     "declared label Ink | galleon.002 factor perturbed +0.0005 relative",
+     "declared label Ink | galleon.002 factor perturbed -0.0005 relative",
+     "declared label Ink | larger census size +5e-4",
+     "declared label Ink | larger declaration removed",
+     "declared label Ink | larger factor perturbed",
+     "declared label Ink | larger factor perturbed +0.0005 relative",
+     "declared label Ink | larger factor perturbed -0.0005 relative",
+     "declared label Ink | smaller census size +5e-4",
+     "declared label Ink | smaller declaration removed",
+     "declared label Ink | smaller factor perturbed",
+     "declared label Ink | smaller factor perturbed +0.0005 relative",
+     "declared label Ink | smaller factor perturbed -0.0005 relative",
+     "declared label Ink | yacht census size +5e-4",
+     "declared label Ink | yacht declaration removed",
+     "declared label Ink | yacht factor perturbed",
+     "declared label Ink | yacht factor perturbed +0.0005 relative",
+     "declared label Ink | yacht factor perturbed -0.0005 relative",
+     "declared label Ink | yacht.001 census size +5e-4",
+     "declared label Ink | yacht.001 declaration removed",
+     "declared label Ink | yacht.001 factor perturbed",
+     "declared label Ink | yacht.001 factor perturbed +0.0005 relative",
+     "declared label Ink | yacht.001 factor perturbed -0.0005 relative",
+     "declared label Ink | yacht.002 census size +5e-4",
+     "declared label Ink | yacht.002 declaration removed",
+     "declared label Ink | yacht.002 factor perturbed",
+     "declared label Ink | yacht.002 factor perturbed +0.0005 relative",
+     "declared label Ink | yacht.002 factor perturbed -0.0005 relative",
+     "desk_words census None",
+     "desk_words census None declared fontless still fails",
+     "desk_words census removed, path declared",
+     "desk_words fonts []",
+     "desk_words fonts [] declared fontless (control)",
+     "desk_words fonts key removed",
+     "desk_words path removed, census declared",
+     "dictionary census None",
+     "dictionary census None declared fontless still fails",
+     "dictionary census removed, path declared",
+     "dictionary fonts []",
+     "dictionary fonts [] declared fontless (control)",
+     "dictionary fonts key removed",
+     "dictionary path removed, census declared",
+     "extract census absent prunes all, declares none",
+     "extract declares only gate-accepted FONT shapes",
+     "extract factor x100 refused by name",
+     "extract non-uniform ratio refused by name",
+     "extract zero layout scale refused by name",
+     "fontless declaration is a bare string",
+     "fontless declaration is not iterable",
+     "label_rescale 0.8 declared, census ratio 1",
+     "label_rescale malformed '0.8'",
+     "label_rescale malformed None",
+     "label_rescale malformed True",
+     "label_rescale malformed inf",
+     "label_rescale malformed nan",
+     "label_rescale on non-FONT 02.01   /   The assignments \u2022 origin",
+     "label_rescale on non-assets/sets B002 | turning leaf 1",
+     "label_rescale on scale-keyed Assignment | canoe",
+     "sets census None",
+     "sets census None declared fontless still fails",
+     "sets census removed, path declared",
+     "sets fonts []",
+     "sets fonts [] declared fontless (control)",
+     "sets fonts key removed",
+     "sets path removed, census declared"
+    ],
+    "misses": {}
+   }
+  }
+ ]
+}

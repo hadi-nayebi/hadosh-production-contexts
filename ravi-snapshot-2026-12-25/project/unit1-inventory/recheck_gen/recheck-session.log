@@ -1,0 +1,19 @@
+5ebcd971b30cf9d598d55719a308eca48e6cb525714950ca6f4debe27dfdf81d  unit1-final/Atelier-Ravi-FINAL.blend
+e05a19d5a8e38df839c4c9251bd9b22fd865178642b93e2d11fdf72c44125a39  unit1-final/Atelier-Ravi-FIX1.blend
+6c43a3695f10228806bf026390103ec3d27dfba0b3694d712365d9f2cadacc6a  unit1-final/Atelier-Ravi-GEN.blend
+== 01:31:08 dump GEN (read-only)
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit1-final/Atelier-Ravi-GEN.blend"
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/kit/assets/desk_words.blend', '//../kit/assets/desk_words.blend', parent '<direct>'
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/kit/assets/dictionary.blend', '//../kit/assets/dictionary.blend', parent '<direct>'
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/unit1-build/assets/u1_props.blend', '//../unit1-build/assets/u1_props.blend', parent '<direct>'
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/kit/workshop_set.blend', '//../kit/workshop_set.blend', parent '<direct>'
+INV DUMP OK {'objects': 831, 'meshes': 636, 'curves': 83, 'materials': 98, 'images': 0, 'actions': 51, 'node_groups': 1, 'collections': 26, 'lights': 1, 'cameras': 2, 'fonts': 9, 'libraries': 4, 'texts': 0}
+GEN DUMP OK objects 831 overrides 81 instancers 65 stamp True
+
+Blender quit
+REFERENCE FILES UNCHANGED
+== 01:31:10 re-list (plain Python)
+RECHECK GEN rows 126 status {'mapped': 126} no-counterpart none selftest 21/21 gen-row-fails 0 global-fails none new-rows 13 (unplanned 0)
+objects by construction: {'linked set (static, no override)': 624, 'props-library group, linked (no override)': 1, 'linked collection instanced by a local keyed empty': 30, 'linked rigged asset, one override hierarchy; motion = drivers from the control': 39, 'props-library group, override hierarchy (local actions)': 41, 'replaced by a procedural ink-dash stroke (kit/ink_dash GN, 2 Reveal keys)': 12, 'local camera built by kit/rigs.camera_dolly_rig (one eased dolly value, rails, Track To)': 1}
+RECHECK GEN PASS

@@ -1,0 +1,8 @@
+PASS G0 provenance/integrity -- gen+fix1 provenance: frames [1, 2748], gen 1315 keys/368 channels sha c39583173a97, fix1 1705 keys sha c4b010e9f017
+PASS presence/hide_render -- 3613620 object-frames checked, 0 bad; coverage 1217 hide-spec + 81 instances == base + 17 declared = 1315/1315 keys
+PASS composition (proof frames) -- 1216 objects x proof frames [1, 688, 1375, 2061, 2748], worst err 4.66e-07 at (1, 'Keypad | +')
+PASS camera -- every frame pos err 2.36e-06 (<0.0001) rot err 7.33e-07 rad (<0.001), intrinsics = spec
+PASS look -- 48 params x 2748 frames, worst err 2.51e-08 at ('look|ID | yacht glaze|Body|0|0', 269)
+PASS fades -- 1 group(s), control+members every frame, worst sz_fade err 2.03e-07 (tol 0.0001)
+PASS compare (rerun on hashed dump, every frame vs FIX1) -- rerun on hashed dump (rehashed equal): PASS, 2195391 object-frames, 42 required ok, camera worst 0.0079 px (tol 0.05), proof unit2-build/proof/gen-vs-fix1.json
+GATE RESULT PASS all 2748 frames -> unit2-build/proof/gate-u2-gen.json (12.1 s)

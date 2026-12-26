@@ -1,0 +1,90 @@
+{
+ "music": [
+  {
+   "after_frame": 492,
+   "frames": 13,
+   "seconds": 0.433,
+   "music_beat": 37,
+   "at_s": 16.32
+  },
+  {
+   "after_frame": 531,
+   "frames": 53,
+   "seconds": 1.767,
+   "music_beat": 41,
+   "at_s": 18.489
+  },
+  {
+   "after_frame": 776,
+   "frames": 27,
+   "seconds": 0.9,
+   "music_beat": 59,
+   "at_s": 28.168
+  },
+  {
+   "after_frame": 1212,
+   "frames": 13,
+   "seconds": 0.433,
+   "music_beat": 92,
+   "at_s": 43.599
+  }
+ ],
+ "takes": [
+  {
+   "beat": "B001",
+   "old_start_frame": 27,
+   "new_start_frame": 27,
+   "samples": 235200
+  },
+  {
+   "beat": "B002",
+   "old_start_frame": 216,
+   "new_start_frame": 216,
+   "samples": 180800
+  },
+  {
+   "beat": "B003",
+   "old_start_frame": 345,
+   "new_start_frame": 345,
+   "samples": 232000
+  },
+  {
+   "beat": "B004",
+   "old_start_frame": 501,
+   "new_start_frame": 514,
+   "samples": 51200
+  },
+  {
+   "beat": "B005",
+   "old_start_frame": 564,
+   "new_start_frame": 630,
+   "samples": 152000
+  },
+  {
+   "beat": "B006",
+   "old_start_frame": 673,
+   "new_start_frame": 739,
+   "samples": 156800
+  },
+  {
+   "beat": "B007",
+   "old_start_frame": 783,
+   "new_start_frame": 876,
+   "samples": 401600
+  },
+  {
+   "beat": "B008",
+   "old_start_frame": 1071,
+   "new_start_frame": 1164,
+   "samples": 214400
+  },
+  {
+   "beat": "B009",
+   "old_start_frame": 1221,
+   "new_start_frame": 1327,
+   "samples": 84800
+  }
+ ],
+ "peak": 0.7894,
+ "seconds": 46.53333333333333
+}

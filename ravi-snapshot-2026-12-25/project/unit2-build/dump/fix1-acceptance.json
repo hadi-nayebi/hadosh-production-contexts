@@ -1,0 +1,96 @@
+{
+ "label": "fix1",
+ "verdict": "PASS",
+ "fails": [],
+ "covered_layer": "ViewLayer",
+ "uncovered_layer": "Under the prints",
+ "out_of_dump_fac_change_intervals": [
+  [
+   50,
+   59
+  ],
+  [
+   84,
+   93
+  ],
+  [
+   117,
+   126
+  ],
+  [
+   419,
+   455
+  ],
+  [
+   716,
+   727
+  ],
+  [
+   751,
+   762
+  ],
+  [
+   817,
+   828
+  ],
+  [
+   1082,
+   1108
+  ],
+  [
+   1273,
+   1305
+  ],
+  [
+   1409,
+   1444
+  ],
+  [
+   1453,
+   1468
+  ],
+  [
+   1516,
+   1527
+  ],
+  [
+   1538,
+   1549
+  ],
+  [
+   1560,
+   1571
+  ],
+  [
+   1679,
+   1696
+  ],
+  [
+   1727,
+   1752
+  ],
+  [
+   2250,
+   2262
+  ],
+  [
+   2440,
+   2457
+  ]
+ ],
+ "out_of_dump_frames": 326,
+ "unproven": [
+  "compositor node counts: inventory dump stores node types de-duplicated; a third Render Layers or second Mix node is invisible (verify: dump node list with counts in the next admitted session)",
+  "Mix Image-1 <- ViewLayer Render Layers wiring: Fac 0 outputs Image 1; dissolve.py L56-57 code fact, not dumped (verify: dump links, RLayers.layer, Mix blend_type/use_alpha)",
+  "Fac == 0 between change intervals: dissolve.py L60-68 code fact; intervals record change only (verify: Fac value per frame in the next admitted session or U2-INV-FADES-18 measured read)",
+  "per-view-layer collection exclude flags: dissolve.py L19-24 code fact, not dumped (verify: dump each layer's layer_collection exclude flags)",
+  "Python side effects outside frame/render handlers: text blocks registered as modules (dump records text names and lengths only, not use_module), add-ons, driver-namespace functions (verify: U2-VERIFY-COMP-LINKS reads Fac, layer use and use_nodes per frame AFTER scene.frame_set, which includes any such effect)",
+  "Fac between whole frames: sub-frame values matter only with motion blur (recorded False); not dumped",
+  "link into the Mix Fac socket: a linked input ignores its default value and F-curve; dissolve.py L56-58 build exactly 3 links (code fact), not dumped (verify: link set exactly 3, Mix.inputs[0].is_linked False)",
+  "node mute on Composite, Mix and both Render Layers nodes: muted Mix passes Image 1; not dumped (verify: no node muted)",
+  "render.use_compositing: off skips the compositor; dissolve.py L47 sets True (code fact), not dumped (verify: True on every frame after frame_set)",
+  "render.use_single_layer and Render Layers .scene: single-layer renders only the active layer, a Render Layers node can read another scene; not dumped (verify: use_single_layer False every frame, each RLayers.scene == scene)"
+ ],
+ "verify_job": "U2-VERIFY-COMP-LINKS",
+ "boundary": "evaluated dump covers the ViewLayer depsgraph only; on these Fac change intervals the composited picture also includes Under the prints (297 Clear copies); compared against the measured fade curve in U2-COMPARE, not by this dump"
+}

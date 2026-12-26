@@ -1,0 +1,9482 @@
+{
+ "job": "INV-U1",
+ "scene_current": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/Atelier-Ravi-FIX1.blend",
+ "scene_locked": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/Atelier-Ravi-FINAL.blend",
+ "frames": [
+  1,
+  1356
+ ],
+ "scene": {
+  "name": "Direction  \u2022  01  |  The workshop",
+  "engine": "CYCLES",
+  "res": [
+   1280,
+   720,
+   100
+  ],
+  "fps": 30,
+  "view_transform": "Standard",
+  "look": "None",
+  "exposure": 0.0,
+  "gamma": 1.0,
+  "camera": "Camera | Wide \u2192 Tray",
+  "compositor": false,
+  "motion_blur": false,
+  "film_transparent": false,
+  "custom_props": {
+   "cycles": "<bpy id prop: owner=\"SCDirection  \u2022  01  |  The workshop\", name=\"cycles\", address=0x72e8d559e9e0>",
+   "lead_frames": "26",
+   "fixes_dec24": "FA-J23 merged Fraunces desk words + FA-J27 ENGLISH/NUMBERS offset->bevel"
+  },
+  "world": "Atelier",
+  "anim": null,
+  "markers": [
+   [
+    "B001",
+    27,
+    null
+   ],
+   [
+    "B002",
+    216,
+    null
+   ],
+   [
+    "B003",
+    345,
+    null
+   ],
+   [
+    "B004",
+    514,
+    null
+   ],
+   [
+    "B005",
+    585,
+    null
+   ],
+   [
+    "B006",
+    699,
+    null
+   ],
+   [
+    "B007",
+    836,
+    null
+   ],
+   [
+    "B008",
+    1124,
+    null
+   ],
+   [
+    "B009 s1",
+    1287,
+    null
+   ]
+  ],
+  "handlers": {
+   "frame_change_pre": [],
+   "frame_change_post": [],
+   "render_pre": [],
+   "render_post": [],
+   "load_post": [
+    "_on_blendfile_load_post"
+   ]
+  },
+  "cycles": {
+   "samples": 3,
+   "adaptive": false,
+   "denoise": false,
+   "max_bounces": 0,
+   "transparent": 5,
+   "device": "CPU",
+   "persistent": true,
+   "filter": 1.5,
+   "light_tree": false
+  }
+ },
+ "world": {
+  "name": "Atelier",
+  "lib": "local",
+  "use_nodes": false,
+  "color": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "nodes": null,
+  "anim": null
+ },
+ "sequencer": [
+  {
+   "name": "Music (one continuous score, volume only)",
+   "type": "SOUND",
+   "channel": 1,
+   "start": 1,
+   "end": 1291,
+   "src": "/home/hatch/workspace/projects/section-zero-blender/work/u1src/u1audio/score.wav",
+   "packed": true,
+   "volume": 1.0,
+   "anim_volume": null
+  },
+  {
+   "name": "B001",
+   "type": "SOUND",
+   "channel": 2,
+   "start": 27,
+   "end": 174,
+   "src": "/home/hatch/workspace/projects/section-zero-blender/work/u1src/u1audio/takes/B001.wav",
+   "packed": true,
+   "volume": 1.0,
+   "anim_volume": null
+  },
+  {
+   "name": "B002",
+   "type": "SOUND",
+   "channel": 2,
+   "start": 216,
+   "end": 329,
+   "src": "/home/hatch/workspace/projects/section-zero-blender/work/u1src/u1audio/takes/B002.wav",
+   "packed": true,
+   "volume": 1.0,
+   "anim_volume": null
+  },
+  {
+   "name": "B003",
+   "type": "SOUND",
+   "channel": 2,
+   "start": 345,
+   "end": 490,
+   "src": "/home/hatch/workspace/projects/section-zero-blender/work/u1src/u1audio/takes/B003.wav",
+   "packed": true,
+   "volume": 1.0,
+   "anim_volume": null
+  },
+  {
+   "name": "B004",
+   "type": "SOUND",
+   "channel": 2,
+   "start": 514,
+   "end": 546,
+   "src": "/home/hatch/workspace/projects/section-zero-blender/work/u1src/u1audio/takes/B004.wav",
+   "packed": true,
+   "volume": 1.0,
+   "anim_volume": null
+  },
+  {
+   "name": "B005",
+   "type": "SOUND",
+   "channel": 2,
+   "start": 590,
+   "end": 685,
+   "src": "/home/hatch/workspace/projects/section-zero-blender/work/u1src/u1audio/takes/B005.wav",
+   "packed": true,
+   "volume": 1.0,
+   "anim_volume": null
+  },
+  {
+   "name": "B006",
+   "type": "SOUND",
+   "channel": 2,
+   "start": 699,
+   "end": 797,
+   "src": "/home/hatch/workspace/projects/section-zero-blender/work/u1src/u1audio/takes/B006.wav",
+   "packed": true,
+   "volume": 1.0,
+   "anim_volume": null
+  },
+  {
+   "name": "B007",
+   "type": "SOUND",
+   "channel": 2,
+   "start": 836,
+   "end": 1087,
+   "src": "/home/hatch/workspace/projects/section-zero-blender/work/u1src/u1audio/takes/B007.wav",
+   "packed": true,
+   "volume": 1.0,
+   "anim_volume": null
+  },
+  {
+   "name": "B008",
+   "type": "SOUND",
+   "channel": 2,
+   "start": 1124,
+   "end": 1258,
+   "src": "/home/hatch/workspace/projects/section-zero-blender/work/u1src/u1audio/takes/B008.wav",
+   "packed": true,
+   "volume": 1.0,
+   "anim_volume": null
+  },
+  {
+   "name": "B009",
+   "type": "SOUND",
+   "channel": 2,
+   "start": 1287,
+   "end": 1340,
+   "src": "/home/hatch/workspace/projects/section-zero-blender/work/u1src/u1audio/takes/B009.wav",
+   "packed": true,
+   "volume": 1.0,
+   "anim_volume": null
+  }
+ ],
+ "libraries": [],
+ "images": [],
+ "fonts": [
+  {
+   "name": "Bfont Regular",
+   "path": "<builtin>",
+   "packed": false,
+   "users": 191
+  },
+  {
+   "name": "DM Mono Regular",
+   "path": "//../unit1-ravi-v5/fonts/DMMono_400Regular.ttf",
+   "packed": true,
+   "users": 2
+  },
+  {
+   "name": "Fraunces Bold.001",
+   "path": "/home/hatch/workspace/projects/section-zero-blender/kit/fonts/Fraunces_700Bold-merged.ttf",
+   "packed": true,
+   "users": 4
+  },
+  {
+   "name": "Lora Bold",
+   "path": "//../unit1-ravi-v5/fonts/Lora_700Bold.ttf",
+   "packed": true,
+   "users": 3
+  },
+  {
+   "name": "Oswald Bold",
+   "path": "//../unit1-ravi-v5/fonts/Oswald_700Bold.ttf",
+   "packed": true,
+   "users": 4
+  }
+ ],
+ "node_groups": [],
+ "texts": [
+  [
+   "dm-mono-OFL.txt",
+   4391
+  ],
+  [
+   "fraunces-OFL.txt",
+   4391
+  ],
+  [
+   "lora-OFL.txt",
+   4423
+  ],
+  [
+   "oswald-OFL.txt",
+   4390
+  ],
+  [
+   "START HERE \u2022 Unit 1",
+   5527
+  ]
+ ],
+ "counts": {
+  "objects": 748,
+  "meshes": 629,
+  "curves": 80,
+  "materials": 97,
+  "images": 0,
+  "actions": 68,
+  "node_groups": 0,
+  "collections": 10,
+  "lights": 1,
+  "cameras": 1,
+  "fonts": 5,
+  "libraries": 0,
+  "texts": 5
+ },
+ "items": [
+  {
+   "ID": "I01",
+   "item": "Dictionary | lift or move this root",
+   "category": "Book",
+   "objects": 39,
+   "types": {
+    "MESH": 33,
+    "EMPTY": 4,
+    "FONT": 2
+   },
+   "data": {
+    "mesh": 33,
+    "empty": 4,
+    "text": 2
+   },
+   "render_hidden": 0,
+   "materials": 15,
+   "material_names": [
+    "Binding | foil",
+    "Binding | oxblood",
+    "Binding | ribbon",
+    "Binding | wine shadows",
+    "Dictionary | endpaper",
+    "Dictionary | gutter",
+    "Dictionary | ivory paper",
+    "Dictionary | page edge 0",
+    "Dictionary | page edge 1",
+    "Dictionary | page edge 2",
+    "Dictionary | page edge 3",
+    "Dictionary | printed entry"
+   ],
+   "shader_nodes": [
+    "ShaderNodeAddShader",
+    "ShaderNodeBsdfDiffuse",
+    "ShaderNodeEmission",
+    "ShaderNodeOutputMaterial"
+   ],
+   "images": [],
+   "fonts": [
+    "Bfont Regular"
+   ],
+   "library": {
+    "local": 39
+   },
+   "instances": [],
+   "constraints": [],
+   "modifiers": [
+    "BEVEL",
+    "WEIGHTED_NORMAL"
+   ],
+   "shape_key_objects": 7,
+   "animated_objects": 9,
+   "source_scripts": [
+    "kit/labels.py",
+    "unit1-ravi-v4/scripts/inspect_book_crt.py",
+    "work/cut13/opening/workshop/book.py",
+    "work/cut13/opening/workshop/verify.py"
+   ]
+  },
+  {
+   "ID": "I02",
+   "item": "Camera | Wide \u2192 Tray",
+   "category": "Camera",
+   "objects": 1,
+   "types": {
+    "CAMERA": 1
+   },
+   "data": {
+    "camera": 1
+   },
+   "render_hidden": 0,
+   "materials": 0,
+   "material_names": [],
+   "shader_nodes": [],
+   "images": [],
+   "fonts": [],
+   "library": {
+    "local": 1
+   },
+   "instances": [],
+   "constraints": [],
+   "modifiers": [],
+   "shape_key_objects": 0,
+   "animated_objects": 1,
+   "source_scripts": [
+    "kit/arrows.py",
+    "kit/build_workshop_set.py",
+    "kit/check_set.py",
+    "kit/film_frame.py"
+   ]
+  },
+  {
+   "ID": "I03",
+   "item": "B003 | Curl",
+   "category": "Card / pencil / arrow",
+   "objects": 3,
+   "types": {
+    "EMPTY": 1,
+    "MESH": 1,
+    "CURVE": 1
+   },
+   "data": {
+    "empty": 1,
+    "mesh": 1,
+    "curve (bevel)": 1
+   },
+   "render_hidden": 0,
+   "materials": 1,
+   "material_names": [
+    "Arrow | malachite"
+   ],
+   "shader_nodes": [
+    "ShaderNodeAddShader",
+    "ShaderNodeBsdfDiffuse",
+    "ShaderNodeEmission",
+    "ShaderNodeOutputMaterial"
+   ],
+   "images": [],
+   "fonts": [],
+   "library": {
+    "local": 3
+   },
+   "instances": [],
+   "constraints": [],
+   "modifiers": [
+    "BEVEL",
+    "WEIGHTED_NORMAL"
+   ],
+   "shape_key_objects": 0,
+   "animated_objects": 2,
+   "source_scripts": [
+    "unit1-ravi-v4/scripts/apply_v4.py",
+    "unit1-ravi-v4/scripts/make_changes_log.py",
+    "unit1-ravi-v5/scripts/apply_v5.py",
+    "work/cut13/opening/workshop/book.py"
+   ]
+  },
+  {
+   "ID": "I04",
+   "item": "B004 | Prompt card",
+   "category": "Card / pencil / arrow",
+   "objects": 24,
+   "types": {
+    "CURVE": 14,
+    "EMPTY": 3,
+    "MESH": 7
+   },
+   "data": {
+    "curve (bevel)": 14,
+    "empty": 3,
+    "mesh": 7
+   },
+   "render_hidden": 0,
+   "materials": 8,
+   "material_names": [
+    "Eraser | rose",
+    "Glaze | egg yolk",
+    "Glaze | petrol",
+    "Ink | graphite",
+    "Junction | amber",
+    "Raw pencil",
+    "Red rule",
+    "Stock | linen"
+   ],
+   "shader_nodes": [
+    "ShaderNodeAddShader",
+    "ShaderNodeBsdfDiffuse",
+    "ShaderNodeEmission",
+    "ShaderNodeOutputMaterial"
+   ],
+   "images": [],
+   "fonts": [],
+   "library": {
+    "local": 24
+   },
+   "instances": [],
+   "constraints": [],
+   "modifiers": [
+    "BEVEL",
+    "WEIGHTED_NORMAL"
+   ],
+   "shape_key_objects": 0,
+   "animated_objects": 16,
+   "source_scripts": [
+    "work/cut13/opening/workshop/choreography.py",
+    "work/cut13/opening/workshop/cues.py",
+    "work/cut13/opening/workshop/verify.py"
+   ]
+  },
+  {
+   "ID": "I05",
+   "item": "B008 | Tray \u2022 drop",
+   "category": "Card / pencil / arrow",
+   "objects": 2,
+   "types": {
+    "EMPTY": 1,
+    "MESH": 1
+   },
+   "data": {
+    "empty": 1,
+    "mesh": 1
+   },
+   "render_hidden": 0,
+   "materials": 4,
+   "material_names": [
+    "Jade",
+    "Porcelain",
+    "Satin gold",
+    "Slip"
+   ],
+   "shader_nodes": [
+    "ShaderNodeAddShader",
+    "ShaderNodeBsdfDiffuse",
+    "ShaderNodeEmission",
+    "ShaderNodeOutputMaterial"
+   ],
+   "images": [],
+   "fonts": [],
+   "library": {
+    "local": 2
+   },
+   "instances": [],
+   "constraints": [],
+   "modifiers": [],
+   "shape_key_objects": 0,
+   "animated_objects": 1,
+   "source_scripts": [
+    "work/cut13/opening/workshop/setpiece.py"
+   ]
+  },
+  {
+   "ID": "I06",
+   "item": "B001 | Numbers",
+   "category": "Desk word / lettering",
+   "objects": 5,
+   "types": {
+    "EMPTY": 2,
+    "FONT": 3
+   },
+   "data": {
+    "empty": 2,
+    "text": 3
+   },
+   "render_hidden": 0,
+   "materials": 3,
+   "material_names": [
+    "B001 | Numbers | brass lip",
+    "B001 | Numbers | enamel",
+    "B001 | Numbers | sides"
+   ],
+   "shader_nodes": [
+    "ShaderNodeAddShader",
+    "ShaderNodeBsdfDiffuse",
+    "ShaderNodeEmission",
+    "ShaderNodeOutputMaterial"
+   ],
+   "images": [],
+   "fonts": [
+    "Oswald Bold"
+   ],
+   "library": {
+    "local": 5
+   },
+   "instances": [],
+   "constraints": [],
+   "modifiers": [],
+   "shape_key_objects": 0,
+   "animated_objects": 1,
+   "source_scripts": [
+    "fixes-u12/fix_u12.py",
+    "fixes-u12/probe.py",
+    "fixes-u12/visible.py",
+    "kit/arrows.py"
+   ]
+  },
+  {
+   "ID": "I07",
+   "item": "B001 | Words",
+   "category": "Desk word / lettering",
+   "objects": 4,
+   "types": {
+    "EMPTY": 2,
+    "FONT": 2
+   },
+   "data": {
+    "empty": 2,
+    "text": 2
+   },
+   "render_hidden": 0,
+   "materials": 2,
+   "material_names": [
+    "Glaze | petrol",
+    "Glaze | seafoam"
+   ],
+   "shader_nodes": [
+    "ShaderNodeAddShader",
+    "ShaderNodeBsdfDiffuse",
+    "ShaderNodeEmission",
+    "ShaderNodeOutputMaterial"
+   ],
+   "images": [],
+   "fonts": [
+    "Fraunces Bold.001"
+   ],
+   "library": {
+    "local": 4
+   },
+   "instances": [],
+   "constraints": [],
+   "modifiers": [],
+   "shape_key_objects": 0,
+   "animated_objects": 2,
+   "source_scripts": [
+    "fixes-u12/fix_u12.py",
+    "fixes-u12/probe.py",
+    "fixes-u12/visible.py",
+    "kit/test_unit1_regression.py"
+   ]
+  },
+  {
+   "ID": "I08",
+   "item": "B002 | English",
+   "category": "Desk word / lettering",
+   "objects": 5,
+   "types": {
+    "EMPTY": 2,
+    "FONT": 3
+   },
+   "data": {
+    "empty": 2,
+    "text": 3
+   },
+   "render_hidden": 0,
+   "materials": 3,
+   "material_names": [
+    "B002 | English | brass lip",
+    "B002 | English | enamel",
+    "B002 | English | sides"
+   ],
+   "shader_nodes": [
+    "ShaderNodeAddShader",
+    "ShaderNodeBsdfDiffuse",
+    "ShaderNodeEmission",
+    "ShaderNodeOutputMaterial"
+   ],
+   "images": [],
+   "fonts": [
+    "Lora Bold"
+   ],
+   "library": {
+    "local": 5
+   },
+   "instances": [],
+   "constraints": [],
+   "modifiers": [],
+   "shape_key_objects": 0,
+   "animated_objects": 1,
+   "source_scripts": [
+    "fixes-u12/fix_u12.py",
+    "fixes-u12/probe.py",
+    "fixes-u12/visible.py",
+    "kit/build_workshop_set.py"
+   ]
+  },
+  {
+   "ID": "I09",
+   "item": "B003 | First numbers",
+   "category": "Desk word / lettering",
+   "objects": 4,
+   "types": {
+    "EMPTY": 2,
+    "FONT": 2
+   },
+   "data": {
+    "empty": 2,
+    "text": 2
+   },
+   "render_hidden": 0,
+   "materials": 2,
+   "material_names": [
+    "B007 | Numeral glint",
+    "Numerals | dark walnut"
+   ],
+   "shader_nodes": [
+    "ShaderNodeAddShader",
+    "ShaderNodeBsdfDiffuse",
+    "ShaderNodeEmission",
+    "ShaderNodeMapRange",
+    "ShaderNodeMath",
+    "ShaderNodeOutputMaterial",
+    "ShaderNodeSeparateXYZ",
+    "ShaderNodeTexCoord"
+   ],
+   "images": [],
+   "fonts": [
+    "Fraunces Bold.001"
+   ],
+   "library": {
+    "local": 4
+   },
+   "instances": [],
+   "constraints": [],
+   "modifiers": [],
+   "shape_key_objects": 0,
+   "animated_objects": 2,
+   "source_scripts": [
+    "fixes-u12/fix_u12.py",
+    "fixes-u12/probe.py",
+    "fixes-u12/visible.py",
+    "kit/test_unit1_regression.py"
+   ]
+  },
+  {
+   "ID": "I10",
+   "item": "Workshop | CRT terminal and keyboard",
+   "category": "Light / lamp",
+   "objects": 200,
+   "types": {
+    "FONT": 38,
+    "MESH": 144,
+    "EMPTY": 7,
+    "CURVE": 11
+   },
+   "data": {
+    "text": 38,
+    "mesh": 144,
+    "empty": 7,
+    "curve (bevel)": 11
+   },
+   "render_hidden": 0,
+   "materials": 23,
+   "material_names": [
+    "B001 | LLM | phosphor",
+    "B007 | Google | phosphor",
+    "Bulb | antique brass",
+    "Bulb | opaline amber",
+    "Bulb | thread",
+    "CRT | Adjustment dial",
+    "CRT | Almond keys",
+    "CRT | Aperture",
+    "CRT | Bezel chamfer",
+    "CRT | Braided lead",
+    "CRT | Case seams",
+    "CRT | Deep teal"
+   ],
+   "shader_nodes": [
+    "ShaderNodeAddShader",
+    "ShaderNodeBsdfDiffuse",
+    "ShaderNodeBsdfTransparent",
+    "ShaderNodeEmission",
+    "ShaderNodeLayerWeight",
+    "ShaderNodeMapRange",
+    "ShaderNodeMath",
+    "ShaderNodeMixShader",
+    "ShaderNodeOutputMaterial",
+    "ShaderNodeSeparateXYZ",
+    "ShaderNodeTexCoord",
+    "ShaderNodeValToRGB",
+    "ShaderNodeVectorMath"
+   ],
+   "images": [],
+   "fonts": [
+    "Bfont Regular",
+    "DM Mono Regular"
+   ],
+   "library": {
+    "local": 200
+   },
+   "instances": [],
+   "constraints": [],
+   "modifiers": [
+    "BEVEL",
+    "WEIGHTED_NORMAL"
+   ],
+   "shape_key_objects": 0,
+   "animated_objects": 60,
+   "source_scripts": [
+    "kit/build_workshop_set.py",
+    "kit/check_set.py",
+    "work/cut13/opening/workshop/choreography.py",
+    "work/cut13/opening/workshop/crt.py"
+   ]
+  },
+  {
+   "ID": "I11",
+   "item": "Brush pot",
+   "category": "Other",
+   "objects": 42,
+   "types": {
+    "EMPTY": 10,
+    "MESH": 32
+   },
+   "data": {
+    "empty": 10,
+    "mesh": 32
+   },
+   "render_hidden": 0,
+   "materials": 7,
+   "material_names": [
+    "Brass",
+    "Bronze",
+    "Edge | fruit wood",
+    "Inlay | honey",
+    "Pot | blue glaze",
+    "Pot | stoneware",
+    "Unlit"
+   ],
+   "shader_nodes": [
+    "ShaderNodeAddShader",
+    "ShaderNodeBsdfDiffuse",
+    "ShaderNodeEmission",
+    "ShaderNodeOutputMaterial"
+   ],
+   "images": [],
+   "fonts": [],
+   "library": {
+    "local": 42
+   },
+   "instances": [],
+   "constraints": [],
+   "modifiers": [
+    "BEVEL",
+    "WEIGHTED_NORMAL"
+   ],
+   "shape_key_objects": 0,
+   "animated_objects": 0,
+   "source_scripts": [
+    "work/cut13/opening/workshop/setpiece.py"
+   ]
+  },
+  {
+   "ID": "I12",
+   "item": "Cherry | apron",
+   "category": "Other",
+   "objects": 1,
+   "types": {
+    "MESH": 1
+   },
+   "data": {
+    "mesh": 1
+   },
+   "render_hidden": 0,
+   "materials": 1,
+   "material_names": [
+    "Edge | fruit wood"
+   ],
+   "shader_nodes": [
+    "ShaderNodeAddShader",
+    "ShaderNodeBsdfDiffuse",
+    "ShaderNodeEmission",
+    "ShaderNodeOutputMaterial"
+   ],
+   "images": [],
+   "fonts": [],
+   "library": {
+    "local": 1
+   },
+   "instances": [],
+   "constraints": [],
+   "modifiers": [
+    "BEVEL",
+    "WEIGHTED_NORMAL"
+   ],
+   "shape_key_objects": 0,
+   "animated_objects": 0,
+   "source_scripts": [
+    "kit/build_workshop_set.py",
+    "kit/check_set.py",
+    "work/cut13/opening/workshop/decor.py",
+    "work/cut13/opening/workshop/setpiece.py"
+   ]
+  },
+  {
+   "ID": "I13",
+   "item": "Cherry | brass inlay",
+   "category": "Other",
+   "objects": 1,
+   "types": {
+    "MESH": 1
+   },
+   "data": {
+    "mesh": 1
+   },
+   "render_hidden": 0,
+   "materials": 1,
+   "material_names": [
+    "Inlay | honey"
+   ],
+   "shader_nodes": [
+    "ShaderNodeAddShader",
+    "ShaderNodeBsdfDiffuse",
+    "ShaderNodeEmission",
+    "ShaderNodeOutputMaterial"
+   ],
+   "images": [],
+   "fonts": [],
+   "library": {
+    "local": 1
+   },
+   "instances": [],
+   "constraints": [],
+   "modifiers": [
+    "BEVEL",
+    "WEIGHTED_NORMAL"
+   ],
+   "shape_key_objects": 0,
+   "animated_objects": 0,
+   "source_scripts": [
+    "kit/build_workshop_set.py",
+    "kit/check_set.py",
+    "work/cut13/opening/workshop/setpiece.py"
+   ]
+  },
+  {
+   "ID": "I14",
+   "item": "Fitted planks",
+   "category": "Other",
+   "objects": 1,
+   "types": {
+    "MESH": 1
+   },
+   "data": {
+    "mesh": 1
+   },
+   "render_hidden": 0,
+   "materials": 1,
+   "material_names": [
+    "Bench seams"
+   ],
+   "shader_nodes": [
+    "ShaderNodeAddShader",
+    "ShaderNodeBsdfDiffuse",
+    "ShaderNodeEmission",
+    "ShaderNodeOutputMaterial"
+   ],
+   "images": [],
+   "fonts": [],
+   "library": {
+    "local": 1
+   },
+   "instances": [],
+   "constraints": [],
+   "modifiers": [],
+   "shape_key_objects": 0,
+   "animated_objects": 0,
+   "source_scripts": [
+    "work/cut13/opening/workshop/setpiece.py"
+   ]
+  },
+  {
+   "ID": "I15",
+   "item": "Fitted planks.001",
+   "category": "Other",
+   "objects": 1,
+   "types": {
+    "MESH": 1
+   },
+   "data": {
+    "mesh": 1
+   },
+   "render_hidden": 0,
+   "materials": 1,
+   "material_names": [
+    "Bench seams"
+   ],
+   "shader_nodes": [
+    "ShaderNodeAddShader",
+    "ShaderNodeBsdfDiffuse",
+    "ShaderNodeEmission",
+    "ShaderNodeOutputMaterial"
+   ],
+   "images": [],
+   "fonts": [],
+   "library": {
+    "local": 1
+   },
+   "instances": [],
+   "constraints": [],
+   "modifiers": [],
+   "shape_key_objects": 0,
+   "animated_objects": 0,
+   "source_scripts": []
+  },
+  {
+   "ID": "I16",
+   "item": "Fitted planks.002",
+   "category": "Other",
+   "objects": 1,
+   "types": {
+    "MESH": 1
+   },
+   "data": {
+    "mesh": 1
+   },
+   "render_hidden": 0,
+   "materials": 1,
+   "material_names": [
+    "Bench seams"
+   ],
+   "shader_nodes": [
+    "ShaderNodeAddShader",
+    "ShaderNodeBsdfDiffuse",
+    "ShaderNodeEmission",
+    "ShaderNodeOutputMaterial"
+   ],
+   "images": [],
+   "fonts": [],
+   "library": {
+    "local": 1
+   },
+   "instances": [],
+   "constraints": [],
+   "modifiers": [],
+   "shape_key_objects": 0,
+   "animated_objects": 0,
+   "source_scripts": []
+  },
+  {
+   "ID": "I17",
+   "item": "Fitted planks.003",
+   "category": "Other",
+   "objects": 1,
+   "types": {
+    "MESH": 1
+   },
+   "data": {
+    "mesh": 1
+   },
+   "render_hidden": 0,
+   "materials": 1,
+   "material_names": [
+    "Bench seams"
+   ],
+   "shader_nodes": [
+    "ShaderNodeAddShader",
+    "ShaderNodeBsdfDiffuse",
+    "ShaderNodeEmission",
+    "ShaderNodeOutputMaterial"
+   ],
+   "images": [],
+   "fonts": [],
+   "library": {
+    "local": 1
+   },
+   "instances": [],
+   "constraints": [],
+   "modifiers": [],
+   "shape_key_objects": 0,
+   "animated_objects": 0,
+   "source_scripts": []
+  },
+  {
+   "ID": "I18",
+   "item": "Fitted planks.004",
+   "category": "Other",
+   "objects": 1,
+   "types": {
+    "MESH": 1
+   },
+   "data": {
+    "mesh": 1
+   },
+   "render_hidden": 0,
+   "materials": 1,
+   "material_names": [
+    "Bench seams"
+   ],
+   "shader_nodes": [
+    "ShaderNodeAddShader",
+    "ShaderNodeBsdfDiffuse",
+    "ShaderNodeEmission",
+    "ShaderNodeOutputMaterial"
+   ],
+   "images": [],
+   "fonts": [],
+   "library": {
+    "local": 1
+   },
+   "instances": [],
+   "constraints": [],
+   "modifiers": [],
+   "shape_key_objects": 0,
+   "animated_objects": 0,
+   "source_scripts": []
+  },
+  {
+   "ID": "I19",
+   "item": "Ink dish",
+   "category": "Other",
+   "objects": 1,
+   "types": {
+    "MESH": 1
+   },
+   "data": {
+    "mesh": 1
+   },
+   "render_hidden": 0,
+   "materials": 1,
+   "material_names": [
+    "Pot | stoneware"
+   ],
+   "shader_nodes": [
+    "ShaderNodeAddShader",
+    "ShaderNodeBsdfDiffuse",
+    "ShaderNodeEmission",
+    "ShaderNodeOutputMaterial"
+   ],
+   "images": [],
+   "fonts": [],
+   "library": {
+    "local": 1
+   },
+   "instances": [],
+   "constraints": [],
+   "modifiers": [
+    "BEVEL",
+    "WEIGHTED_NORMAL"
+   ],
+   "shape_key_objects": 0,
+   "animated_objects": 0,
+   "source_scripts": [
+    "work/cut13/opening/workshop/setpiece.py"
+   ]
+  },
+  {
+   "ID": "I20",
+   "item": "Ink dish | inside",
+   "category": "Other",
+   "objects": 1,
+   "types": {
+    "MESH": 1
+   },
+   "data": {
+    "mesh": 1
+   },
+   "render_hidden": 0,
+   "materials": 1,
+   "material_names": [
+    "Pot | blue glaze"
+   ],
+   "shader_nodes": [
+    "ShaderNodeAddShader",
+    "ShaderNodeBsdfDiffuse",
+    "ShaderNodeEmission",
+    "ShaderNodeOutputMaterial"
+   ],
+   "images": [],
+   "fonts": [],
+   "library": {
+    "local": 1
+   },
+   "instances": [],
+   "constraints": [],
+   "modifiers": [],
+   "shape_key_objects": 0,
+   "animated_objects": 0,
+   "source_scripts": [
+    "kit/arrows.py",
+    "kit/audio.py",
+    "kit/grid_asset.py",
+    "kit/light_to_cycles.py"
+   ]
+  },
+  {
+   "ID": "I21",
+   "item": "Mortise | endcap",
+   "category": "Other",
+   "objects": 1,
+   "types": {
+    "MESH": 1
+   },
+   "data": {
+    "mesh": 1
+   },
+   "render_hidden": 0,
+   "materials": 1,
+   "material_names": [
+    "Edge | fruit wood"
+   ],
+   "shader_nodes": [
+    "ShaderNodeAddShader",
+    "ShaderNodeBsdfDiffuse",
+    "ShaderNodeEmission",
+    "ShaderNodeOutputMaterial"
+   ],
+   "images": [],
+   "fonts": [],
+   "library": {
+    "local": 1
+   },
+   "instances": [],
+   "constraints": [],
+   "modifiers": [],
+   "shape_key_objects": 0,
+   "animated_objects": 0,
+   "source_scripts": [
+    "work/cut13/opening/workshop/decor.py",
+    "work/cut13/opening/workshop/setpiece.py"
+   ]
+  },
+  {
+   "ID": "I22",
+   "item": "Mortise | endcap.001",
+   "category": "Other",
+   "objects": 1,
+   "types": {
+    "MESH": 1
+   },
+   "data": {
+    "mesh": 1
+   },
+   "render_hidden": 0,
+   "materials": 1,
+   "material_names": [
+    "Edge | fruit wood"
+   ],
+   "shader_nodes": [
+    "ShaderNodeAddShader",
+    "ShaderNodeBsdfDiffuse",
+    "ShaderNodeEmission",
+    "ShaderNodeOutputMaterial"
+   ],
+   "images": [],
+   "fonts": [],
+   "library": {
+    "local": 1
+   },
+   "instances": [],
+   "constraints": [],
+   "modifiers": [],
+   "shape_key_objects": 0,
+   "animated_objects": 0,
+   "source_scripts": [
+    "work/cut13/opening/workshop/decor.py",
+    "work/cut13/opening/workshop/setpiece.py"
+   ]
+  },
+  {
+   "ID": "I23",
+   "item": "Mortise | endcap.002",
+   "category": "Other",
+   "objects": 1,
+   "types": {
+    "MESH": 1
+   },
+   "data": {
+    "mesh": 1
+   },
+   "render_hidden": 0,
+   "materials": 1,
+   "material_names": [
+    "Edge | fruit wood"
+   ],
+   "shader_nodes": [
+    "ShaderNodeAddShader",
+    "ShaderNodeBsdfDiffuse",
+    "ShaderNodeEmission",
+    "ShaderNodeOutputMaterial"
+   ],
+   "images": [],
+   "fonts": [],
+   "library": {
+    "local": 1
+   },
+   "instances": [],
+   "constraints": [],
+   "modifiers": [],
+   "shape_key_objects": 0,
+   "animated_objects": 0,
+   "source_scripts": [
+    "work/cut13/opening/workshop/decor.py",
+    "work/cut13/opening/workshop/setpiece.py"
+   ]
+  },
+  {
+   "ID": "I24",
+   "item": "Mortise | endcap.003",
+   "category": "Other",
+   "objects": 1,
+   "types": {
+    "MESH": 1
+   },
+   "data": {
+    "mesh": 1
+   },
+   "render_hidden": 0,
+   "materials": 1,
+   "material_names": [
+    "Edge | fruit wood"
+   ],
+   "shader_nodes": [
+    "ShaderNodeAddShader",
+    "ShaderNodeBsdfDiffuse",
+    "ShaderNodeEmission",
+    "ShaderNodeOutputMaterial"
+   ],
+   "images": [],
+   "fonts": [],
+   "library": {
+    "local": 1
+   },
+   "instances": [],
+   "constraints": [],
+   "modifiers": [],
+   "shape_key_objects": 0,
+   "animated_objects": 0,
+   "source_scripts": [
+    "work/cut13/opening/workshop/decor.py",
+    "work/cut13/opening/workshop/setpiece.py"
+   ]
+  },
+  {
+   "ID": "I25",
+   "item": "Mortise | plug",
+   "category": "Other",
+   "objects": 1,
+   "types": {
+    "MESH": 1
+   },
+   "data": {
+    "mesh": 1
+   },
+   "render_hidden": 0,
+   "materials": 1,
+   "material_names": [
+    "Bench | planed cherry"
+   ],
+   "shader_nodes": [
+    "ShaderNodeAddShader",
+    "ShaderNodeBsdfDiffuse",
+    "ShaderNodeEmission",
+    "ShaderNodeOutputMaterial",
+    "ShaderNodeTexCoord",
+    "ShaderNodeTexNoise",
+    "ShaderNodeValToRGB",
+    "ShaderNodeVectorMath"
+   ],
+   "images": [],
+   "fonts": [],
+   "library": {
+    "local": 1
+   },
+   "instances": [],
+   "constraints": [],
+   "modifiers": [],
+   "shape_key_objects": 0,
+   "animated_objects": 0,
+   "source_scripts": [
+    "work/cut13/opening/workshop/decor.py",
+    "work/cut13/opening/workshop/setpiece.py"
+   ]
+  },
+  {
+   "ID": "I26",
+   "item": "Mortise | plug.001",
+   "category": "Other",
+   "objects": 1,
+   "types": {
+    "MESH": 1
+   },
+   "data": {
+    "mesh": 1
+   },
+   "render_hidden": 0,
+   "materials": 1,
+   "material_names": [
+    "Bench | planed cherry"
+   ],
+   "shader_nodes": [
+    "ShaderNodeAddShader",
+    "ShaderNodeBsdfDiffuse",
+    "ShaderNodeEmission",
+    "ShaderNodeOutputMaterial",
+    "ShaderNodeTexCoord",
+    "ShaderNodeTexNoise",
+    "ShaderNodeValToRGB",
+    "ShaderNodeVectorMath"
+   ],
+   "images": [],
+   "fonts": [],
+   "library": {
+    "local": 1
+   },
+   "instances": [],
+   "constraints": [],
+   "modifiers": [],
+   "shape_key_objects": 0,
+   "animated_objects": 0,
+   "source_scripts": [
+    "work/cut13/opening/workshop/decor.py",
+    "work/cut13/opening/workshop/setpiece.py"
+   ]
+  },
+  {
+   "ID": "I27",
+   "item": "Mortise | plug.002",
+   "category": "Other",
+   "objects": 1,
+   "types": {
+    "MESH": 1
+   },
+   "data": {
+    "mesh": 1
+   },
+   "render_hidden": 0,
+   "materials": 1,
+   "material_names": [
+    "Bench | planed cherry"
+   ],
+   "shader_nodes": [
+    "ShaderNodeAddShader",
+    "ShaderNodeBsdfDiffuse",
+    "ShaderNodeEmission",
+    "ShaderNodeOutputMaterial",
+    "ShaderNodeTexCoord",
+    "ShaderNodeTexNoise",
+    "ShaderNodeValToRGB",
+    "ShaderNodeVectorMath"
+   ],
+   "images": [],
+   "fonts": [],
+   "library": {
+    "local": 1
+   },
+   "instances": [],
+   "constraints": [],
+   "modifiers": [],
+   "shape_key_objects": 0,
+   "animated_objects": 0,
+   "source_scripts": [
+    "work/cut13/opening/workshop/decor.py",
+    "work/cut13/opening/workshop/setpiece.py"
+   ]
+  },
+  {
+   "ID": "I28",
+   "item": "Mortise | plug.003",
+   "category": "Other",
+   "objects": 1,
+   "types": {
+    "MESH": 1
+   },
+   "data": {
+    "mesh": 1
+   },
+   "render_hidden": 0,
+   "materials": 1,
+   "material_names": [
+    "Bench | planed cherry"
+   ],
+   "shader_nodes": [
+    "ShaderNodeAddShader",
+    "ShaderNodeBsdfDiffuse",
+    "ShaderNodeEmission",
+    "ShaderNodeOutputMaterial",
+    "ShaderNodeTexCoord",
+    "ShaderNodeTexNoise",
+    "ShaderNodeValToRGB",
+    "ShaderNodeVectorMath"
+   ],
+   "images": [],
+   "fonts": [],
+   "library": {
+    "local": 1
+   },
+   "instances": [],
+   "constraints": [],
+   "modifiers": [],
+   "shape_key_objects": 0,
+   "animated_objects": 0,
+   "source_scripts": [
+    "work/cut13/opening/workshop/decor.py",
+    "work/cut13/opening/workshop/setpiece.py"
+   ]
+  },
+  {
+   "ID": "I29",
+   "item": "Atelier \u2022 room",
+   "category": "Workshop set",
+   "objects": 390,
+   "types": {
+    "EMPTY": 1,
+    "MESH": 386,
+    "CURVE": 3
+   },
+   "data": {
+    "empty": 1,
+    "mesh": 386,
+    "curve (bevel)": 3
+   },
+   "render_hidden": 0,
+   "materials": 24,
+   "material_names": [
+    "Atelier \u2022 Burnt ochre",
+    "Atelier \u2022 Deep celadon",
+    "Atelier \u2022 Deep walnut",
+    "Atelier \u2022 Green shadow",
+    "Atelier \u2022 Jade glaze",
+    "Atelier \u2022 Lake glaze",
+    "Atelier \u2022 Linen and oak",
+    "Atelier \u2022 Meadow",
+    "Atelier \u2022 Mint glaze",
+    "Atelier \u2022 Mortises",
+    "Atelier \u2022 Oat glaze",
+    "Atelier \u2022 Old brass"
+   ],
+   "shader_nodes": [
+    "ShaderNodeAddShader",
+    "ShaderNodeBsdfDiffuse",
+    "ShaderNodeEmission",
+    "ShaderNodeOutputMaterial",
+    "ShaderNodeSeparateXYZ",
+    "ShaderNodeTexCoord",
+    "ShaderNodeValToRGB"
+   ],
+   "images": [],
+   "fonts": [],
+   "library": {
+    "local": 390
+   },
+   "instances": [],
+   "constraints": [],
+   "modifiers": [
+    "BEVEL",
+    "WEIGHTED_NORMAL"
+   ],
+   "shape_key_objects": 0,
+   "animated_objects": 89,
+   "source_scripts": [
+    "work/cut13/opening/workshop/decor.py"
+   ]
+  },
+  {
+   "ID": "I30",
+   "item": "B007 | On the back bench",
+   "category": "Workshop set",
+   "objects": 10,
+   "types": {
+    "FONT": 1,
+    "EMPTY": 2,
+    "MESH": 7
+   },
+   "data": {
+    "text": 1,
+    "empty": 2,
+    "mesh": 7
+   },
+   "render_hidden": 0,
+   "materials": 4,
+   "material_names": [
+    "Sign | brushed lettering",
+    "Sign | deep green enamel",
+    "Sign | satin brass",
+    "Sign | shaded binding"
+   ],
+   "shader_nodes": [
+    "ShaderNodeAddShader",
+    "ShaderNodeBsdfDiffuse",
+    "ShaderNodeEmission",
+    "ShaderNodeOutputMaterial"
+   ],
+   "images": [],
+   "fonts": [
+    "Oswald Bold"
+   ],
+   "library": {
+    "local": 10
+   },
+   "instances": [],
+   "constraints": [],
+   "modifiers": [
+    "BEVEL",
+    "WEIGHTED_NORMAL"
+   ],
+   "shape_key_objects": 0,
+   "animated_objects": 1,
+   "source_scripts": [
+    "kit/build_workshop_set.py",
+    "kit/check_set.py",
+    "unit1-ravi-v5/scripts/diagnose_paths.py",
+    "unit1-ravi-v5/scripts/qa_scene.py"
+   ]
+  },
+  {
+   "ID": "I31",
+   "item": "Cherry | hardwood bench surface",
+   "category": "Workshop set",
+   "objects": 1,
+   "types": {
+    "MESH": 1
+   },
+   "data": {
+    "mesh": 1
+   },
+   "render_hidden": 0,
+   "materials": 1,
+   "material_names": [
+    "Bench | planed cherry"
+   ],
+   "shader_nodes": [
+    "ShaderNodeAddShader",
+    "ShaderNodeBsdfDiffuse",
+    "ShaderNodeEmission",
+    "ShaderNodeOutputMaterial",
+    "ShaderNodeTexCoord",
+    "ShaderNodeTexNoise",
+    "ShaderNodeValToRGB",
+    "ShaderNodeVectorMath"
+   ],
+   "images": [],
+   "fonts": [],
+   "library": {
+    "local": 1
+   },
+   "instances": [],
+   "constraints": [],
+   "modifiers": [
+    "BEVEL",
+    "WEIGHTED_NORMAL"
+   ],
+   "shape_key_objects": 0,
+   "animated_objects": 0,
+   "source_scripts": [
+    "kit/build_workshop_set.py",
+    "kit/check_set.py",
+    "work/cut13/opening/workshop/setpiece.py"
+   ]
+  },
+  {
+   "ID": "I32",
+   "item": "Window wash",
+   "category": "Workshop set",
+   "objects": 1,
+   "types": {
+    "LIGHT": 1
+   },
+   "data": {
+    "light": 1
+   },
+   "render_hidden": 0,
+   "materials": 0,
+   "material_names": [],
+   "shader_nodes": [],
+   "images": [],
+   "fonts": [],
+   "library": {
+    "local": 1
+   },
+   "instances": [],
+   "constraints": [],
+   "modifiers": [],
+   "shape_key_objects": 0,
+   "animated_objects": 0,
+   "source_scripts": [
+    "kit/build_workshop_set.py",
+    "kit/check_set.py",
+    "kit/selftest_labels.py",
+    "work/cut13/opening/workshop/studio.py"
+   ]
+  }
+ ],
+ "animations": [
+  {
+   "item_id": "I10",
+   "item": "Workshop | CRT terminal and keyboard",
+   "owner_kind": "shader nodes",
+   "owner": "CRT | Bezel chamfer",
+   "property": "Map Range input 3",
+   "channels": 1,
+   "keys": 7,
+   "key_span": [
+    27,
+    439
+   ],
+   "change_frames": [
+    [
+     57,
+     77
+    ],
+    [
+     420,
+     439
+    ]
+   ],
+   "method": [
+    "sparse keys",
+    "shared by 2 objects"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "Shader NodetreeAction.006",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": null,
+   "ID": "A001",
+   "frames": "57\u2013439 (2 bursts)",
+   "time": "0:01.87\u20130:14.60",
+   "words": "a language model"
+  },
+  {
+   "item_id": "I10",
+   "item": "Workshop | CRT terminal and keyboard",
+   "owner_kind": "shader nodes",
+   "owner": "CRT | Case seams",
+   "property": "Map Range input 3",
+   "channels": 1,
+   "keys": 7,
+   "key_span": [
+    27,
+    439
+   ],
+   "change_frames": [
+    [
+     57,
+     77
+    ],
+    [
+     420,
+     439
+    ]
+   ],
+   "method": [
+    "sparse keys",
+    "shared by 14 objects"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "Shader NodetreeAction.007",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": null,
+   "ID": "A002",
+   "frames": "57\u2013439 (2 bursts)",
+   "time": "0:01.87\u20130:14.60",
+   "words": "a language model"
+  },
+  {
+   "item_id": "I10",
+   "item": "Workshop | CRT terminal and keyboard",
+   "owner_kind": "shader nodes",
+   "owner": "CRT | Deep teal",
+   "property": "Map Range input 3",
+   "channels": 1,
+   "keys": 7,
+   "key_span": [
+    27,
+    439
+   ],
+   "change_frames": [
+    [
+     57,
+     77
+    ],
+    [
+     420,
+     439
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "Shader NodetreeAction.008",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": null,
+   "ID": "A003",
+   "frames": "57\u2013439 (2 bursts)",
+   "time": "0:01.87\u20130:14.60",
+   "words": "a language model"
+  },
+  {
+   "item_id": "I10",
+   "item": "Workshop | CRT terminal and keyboard",
+   "owner_kind": "shader nodes",
+   "owner": "CRT | Ivory ABS",
+   "property": "Map Range input 3",
+   "channels": 1,
+   "keys": 7,
+   "key_span": [
+    27,
+    439
+   ],
+   "change_frames": [
+    [
+     57,
+     77
+    ],
+    [
+     420,
+     439
+    ]
+   ],
+   "method": [
+    "sparse keys",
+    "shared by 4 objects"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "Shader NodetreeAction.009",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": null,
+   "ID": "A004",
+   "frames": "57\u2013439 (2 bursts)",
+   "time": "0:01.87\u20130:14.60",
+   "words": "a language model"
+  },
+  {
+   "item_id": "I10",
+   "item": "Workshop | CRT terminal and keyboard",
+   "owner_kind": "shader nodes",
+   "owner": "CRT | Phosphor",
+   "property": "Glow input 1",
+   "channels": 1,
+   "keys": 9,
+   "key_span": [
+    27,
+    1136
+   ],
+   "change_frames": [
+    [
+     57,
+     75
+    ],
+    [
+     420,
+     439
+    ],
+    [
+     1123,
+     1136
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "Shader NodetreeAction.005",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": null,
+   "ID": "A005",
+   "frames": "57\u20131136 (3 bursts)",
+   "time": "0:01.87\u20130:37.83",
+   "words": "a language model"
+  },
+  {
+   "item_id": "I10",
+   "item": "Workshop | CRT terminal and keyboard",
+   "owner_kind": "shader nodes",
+   "owner": "CRT | Putty",
+   "property": "Map Range input 3",
+   "channels": 1,
+   "keys": 7,
+   "key_span": [
+    27,
+    439
+   ],
+   "change_frames": [
+    [
+     57,
+     77
+    ],
+    [
+     420,
+     439
+    ]
+   ],
+   "method": [
+    "sparse keys",
+    "shared by 20 objects"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "Shader NodetreeAction.010",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": null,
+   "ID": "A006",
+   "frames": "57\u2013439 (2 bursts)",
+   "time": "0:01.87\u20130:14.60",
+   "words": "a language model"
+  },
+  {
+   "item_id": "I10",
+   "item": "Workshop | CRT terminal and keyboard",
+   "owner_kind": "shader nodes",
+   "owner": "B001 | LLM | phosphor",
+   "property": "Math input 1",
+   "channels": 1,
+   "keys": 2,
+   "key_span": [
+    61,
+    76
+   ],
+   "change_frames": [
+    [
+     61,
+     76
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "Shader NodetreeAction.011",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": null,
+   "ID": "A007",
+   "frames": "61\u201376",
+   "time": "0:02.00\u20130:02.50",
+   "words": "a language model"
+  },
+  {
+   "item_id": "I07",
+   "item": "B001 | Words",
+   "owner_kind": "object",
+   "owner": "B001 | Words",
+   "property": "scale",
+   "channels": 3,
+   "keys": 48,
+   "key_span": [
+    78,
+    1125
+   ],
+   "change_frames": [
+    [
+     78,
+     87
+    ],
+    [
+     898,
+     911
+    ],
+    [
+     1111,
+     1125
+    ]
+   ],
+   "method": [
+    "per-frame baked keys (10 consecutive)"
+   ],
+   "interpolation": [
+    "BEZIER",
+    "LINEAR"
+   ],
+   "action": "B001 | WordsAction",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": null,
+   "ID": "A008",
+   "frames": "78\u20131125 (3 bursts)",
+   "time": "0:02.57\u20130:37.47",
+   "words": "turns"
+  },
+  {
+   "item_id": "I07",
+   "item": "B001 | Words",
+   "owner_kind": "object",
+   "owner": "B001 | Words",
+   "property": "location",
+   "channels": 3,
+   "keys": 108,
+   "key_span": [
+    79,
+    114
+   ],
+   "change_frames": [
+    [
+     79,
+     114
+    ]
+   ],
+   "method": [
+    "per-frame baked keys (36 consecutive)"
+   ],
+   "interpolation": [
+    "LINEAR"
+   ],
+   "action": "B001 | WordsAction",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": null,
+   "ID": "A009",
+   "frames": "79\u2013114",
+   "time": "0:02.60\u20130:03.77",
+   "words": "turns words into numbers"
+  },
+  {
+   "item_id": "I06",
+   "item": "B001 | Numbers",
+   "owner_kind": "object",
+   "owner": "B001 | Numbers",
+   "property": "scale",
+   "channels": 3,
+   "keys": 36,
+   "key_span": [
+    97,
+    210
+   ],
+   "change_frames": [
+    [
+     97,
+     105
+    ],
+    [
+     195,
+     210
+    ]
+   ],
+   "method": [
+    "per-frame baked keys (9 consecutive)"
+   ],
+   "interpolation": [
+    "BEZIER",
+    "LINEAR"
+   ],
+   "action": "B001 | NumbersAction",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": null,
+   "ID": "A010",
+   "frames": "97\u2013210 (2 bursts)",
+   "time": "0:03.20\u20130:06.97",
+   "words": "words into"
+  },
+  {
+   "item_id": "I06",
+   "item": "B001 | Numbers",
+   "owner_kind": "object",
+   "owner": "B001 | Numbers",
+   "property": "location",
+   "channels": 3,
+   "keys": 108,
+   "key_span": [
+    98,
+    133
+   ],
+   "change_frames": [
+    [
+     98,
+     133
+    ]
+   ],
+   "method": [
+    "per-frame baked keys (36 consecutive)"
+   ],
+   "interpolation": [
+    "LINEAR"
+   ],
+   "action": "B001 | NumbersAction",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": null,
+   "ID": "A011",
+   "frames": "98\u2013133",
+   "time": "0:03.23\u20130:04.40",
+   "words": "words into numbers without"
+  },
+  {
+   "item_id": "I01",
+   "item": "Dictionary | lift or move this root",
+   "owner_kind": "object",
+   "owner": "B002 | turning leaf 1",
+   "property": "scale",
+   "channels": 3,
+   "keys": 12,
+   "key_span": [
+    211,
+    232
+   ],
+   "change_frames": [
+    [
+     211,
+     212
+    ],
+    [
+     231,
+     232
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "B002 | turning leaf 1Action",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "Dictionary | lift or move this root",
+   "ID": "A012",
+   "frames": "211\u2013232 (2 bursts)",
+   "time": "0:07.00\u20130:07.70",
+   "words": "(between words)"
+  },
+  {
+   "item_id": "I01",
+   "item": "Dictionary | lift or move this root",
+   "owner_kind": "shape keys",
+   "owner": "B002 | turning leaf 1",
+   "property": "shape key value",
+   "channels": 9,
+   "keys": 26,
+   "key_span": [
+    212,
+    231
+   ],
+   "change_frames": [
+    [
+     212,
+     231
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "LINEAR"
+   ],
+   "action": "Key.004Action",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "Dictionary | lift or move this root",
+   "ID": "A013",
+   "frames": "212\u2013231",
+   "time": "0:07.03\u20130:07.67",
+   "words": "Suppose I"
+  },
+  {
+   "item_id": "I01",
+   "item": "Dictionary | lift or move this root",
+   "owner_kind": "object",
+   "owner": "B002 | turning leaf 2",
+   "property": "scale",
+   "channels": 3,
+   "keys": 12,
+   "key_span": [
+    219,
+    241
+   ],
+   "change_frames": [
+    [
+     219,
+     221
+    ],
+    [
+     239,
+     241
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "B002 | turning leaf 2Action",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "Dictionary | lift or move this root",
+   "ID": "A014",
+   "frames": "219\u2013241 (2 bursts)",
+   "time": "0:07.27\u20130:08.00",
+   "words": "Suppose"
+  },
+  {
+   "item_id": "I01",
+   "item": "Dictionary | lift or move this root",
+   "owner_kind": "shape keys",
+   "owner": "B002 | turning leaf 2",
+   "property": "shape key value",
+   "channels": 9,
+   "keys": 26,
+   "key_span": [
+    221,
+    239
+   ],
+   "change_frames": [
+    [
+     221,
+     239
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "LINEAR"
+   ],
+   "action": "Key.005Action",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "Dictionary | lift or move this root",
+   "ID": "A015",
+   "frames": "221\u2013239",
+   "time": "0:07.33\u20130:07.93",
+   "words": "I gave you"
+  },
+  {
+   "item_id": "I01",
+   "item": "Dictionary | lift or move this root",
+   "owner_kind": "object",
+   "owner": "B002 | turning leaf 3",
+   "property": "scale",
+   "channels": 3,
+   "keys": 12,
+   "key_span": [
+    228,
+    249
+   ],
+   "change_frames": [
+    [
+     228,
+     229
+    ],
+    [
+     248,
+     249
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "B002 | turning leaf 3Action",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "Dictionary | lift or move this root",
+   "ID": "A016",
+   "frames": "228\u2013249 (2 bursts)",
+   "time": "0:07.57\u20130:08.27",
+   "words": "I"
+  },
+  {
+   "item_id": "I01",
+   "item": "Dictionary | lift or move this root",
+   "owner_kind": "shape keys",
+   "owner": "B002 | turning leaf 3",
+   "property": "shape key value",
+   "channels": 9,
+   "keys": 26,
+   "key_span": [
+    229,
+    248
+   ],
+   "change_frames": [
+    [
+     229,
+     248
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "LINEAR"
+   ],
+   "action": "Key.006Action",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "Dictionary | lift or move this root",
+   "ID": "A017",
+   "frames": "229\u2013248",
+   "time": "0:07.60\u20130:08.23",
+   "words": "I gave you every"
+  },
+  {
+   "item_id": "I08",
+   "item": "B002 | English",
+   "owner_kind": "object",
+   "owner": "B002 | English",
+   "property": "scale",
+   "channels": 3,
+   "keys": 39,
+   "key_span": [
+    247,
+    358
+   ],
+   "change_frames": [
+    [
+     247,
+     256
+    ],
+    [
+     345,
+     358
+    ]
+   ],
+   "method": [
+    "per-frame baked keys (10 consecutive)"
+   ],
+   "interpolation": [
+    "BEZIER",
+    "LINEAR"
+   ],
+   "action": "B002 | EnglishAction",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": null,
+   "ID": "A018",
+   "frames": "247\u2013358 (2 bursts)",
+   "time": "0:08.20\u20130:11.90",
+   "words": "word"
+  },
+  {
+   "item_id": "I08",
+   "item": "B002 | English",
+   "owner_kind": "object",
+   "owner": "B002 | English",
+   "property": "location",
+   "channels": 3,
+   "keys": 108,
+   "key_span": [
+    248,
+    283
+   ],
+   "change_frames": [
+    [
+     248,
+     283
+    ]
+   ],
+   "method": [
+    "per-frame baked keys (36 consecutive)"
+   ],
+   "interpolation": [
+    "LINEAR"
+   ],
+   "action": "B002 | EnglishAction",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": null,
+   "ID": "A019",
+   "frames": "248\u2013283",
+   "time": "0:08.23\u20130:09.40",
+   "words": "word in English, and"
+  },
+  {
+   "item_id": "I03",
+   "item": "B003 | Curl",
+   "owner_kind": "curve data",
+   "owner": "From words to numbers",
+   "property": "bevel_factor_end",
+   "channels": 1,
+   "keys": 2,
+   "key_span": [
+    355,
+    375
+   ],
+   "change_frames": [
+    [
+     355,
+     375
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "From words to numbersAction",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "B003 | Curl",
+   "ID": "A020",
+   "frames": "355\u2013375",
+   "time": "0:11.80\u20130:12.47",
+   "words": "each word into numbers"
+  },
+  {
+   "item_id": "I09",
+   "item": "B003 | First numbers",
+   "owner_kind": "object",
+   "owner": "B003 | First numbers",
+   "property": "scale",
+   "channels": 3,
+   "keys": 36,
+   "key_span": [
+    358,
+    1125
+   ],
+   "change_frames": [
+    [
+     358,
+     366
+    ],
+    [
+     1111,
+     1125
+    ]
+   ],
+   "method": [
+    "per-frame baked keys (9 consecutive)"
+   ],
+   "interpolation": [
+    "BEZIER",
+    "LINEAR"
+   ],
+   "action": "B003 | First numbersAction",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": null,
+   "ID": "A021",
+   "frames": "358\u20131125 (2 bursts)",
+   "time": "0:11.90\u20130:37.47",
+   "words": "word"
+  },
+  {
+   "item_id": "I09",
+   "item": "B003 | First numbers",
+   "owner_kind": "object",
+   "owner": "B003 | First numbers",
+   "property": "location",
+   "channels": 3,
+   "keys": 108,
+   "key_span": [
+    359,
+    394
+   ],
+   "change_frames": [
+    [
+     359,
+     394
+    ]
+   ],
+   "method": [
+    "per-frame baked keys (36 consecutive)"
+   ],
+   "interpolation": [
+    "LINEAR"
+   ],
+   "action": "B003 | First numbersAction",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": null,
+   "ID": "A022",
+   "frames": "359\u2013394",
+   "time": "0:11.93\u20130:13.10",
+   "words": "word into numbers in"
+  },
+  {
+   "item_id": "I03",
+   "item": "B003 | Curl",
+   "owner_kind": "object",
+   "owner": "Direction | head",
+   "property": "scale",
+   "channels": 3,
+   "keys": 12,
+   "key_span": [
+    371,
+    451
+   ],
+   "change_frames": [
+    [
+     371,
+     375
+    ],
+    [
+     447,
+     451
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "Direction | headAction",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "B003 | Curl",
+   "ID": "A023",
+   "frames": "371\u2013451 (2 bursts)",
+   "time": "0:12.33\u20130:15.00",
+   "words": "into numbers"
+  },
+  {
+   "item_id": "I03",
+   "item": "B003 | Curl",
+   "owner_kind": "curve data",
+   "owner": "From words to numbers",
+   "property": "bevel_factor_start",
+   "channels": 1,
+   "keys": 2,
+   "key_span": [
+    440,
+    449
+   ],
+   "change_frames": [
+    [
+     440,
+     449
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "From words to numbersAction",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "B003 | Curl",
+   "ID": "A024",
+   "frames": "440\u2013449",
+   "time": "0:14.63\u20130:14.93",
+   "words": "could understand"
+  },
+  {
+   "item_id": "I04",
+   "item": "B004 | Prompt card",
+   "owner_kind": "object",
+   "owner": "B004 | Prompt card",
+   "property": "location",
+   "channels": 3,
+   "keys": 12,
+   "key_span": [
+    510,
+    524
+   ],
+   "change_frames": [
+    [
+     510,
+     524
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "B004 | Prompt cardAction",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": null,
+   "ID": "A025",
+   "frames": "510\u2013524",
+   "time": "0:16.97\u20130:17.43",
+   "words": "Where would"
+  },
+  {
+   "item_id": "I04",
+   "item": "B004 | Prompt card",
+   "owner_kind": "object",
+   "owner": "B004 | Prompt card",
+   "property": "rotation_euler",
+   "channels": 3,
+   "keys": 12,
+   "key_span": [
+    510,
+    524
+   ],
+   "change_frames": [
+    [
+     510,
+     524
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "B004 | Prompt cardAction",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": null,
+   "ID": "A026",
+   "frames": "510\u2013524",
+   "time": "0:16.97\u20130:17.43",
+   "words": "Where would"
+  },
+  {
+   "item_id": "I04",
+   "item": "B004 | Prompt card",
+   "owner_kind": "object",
+   "owner": "B004 | Prompt card",
+   "property": "scale",
+   "channels": 3,
+   "keys": 12,
+   "key_span": [
+    510,
+    1113
+   ],
+   "change_frames": [
+    [
+     510,
+     518
+    ],
+    [
+     1099,
+     1113
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "B004 | Prompt cardAction",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": null,
+   "ID": "A027",
+   "frames": "510\u20131113 (2 bursts)",
+   "time": "0:16.97\u20130:37.07",
+   "words": "Where"
+  },
+  {
+   "item_id": "I04",
+   "item": "B004 | Prompt card",
+   "owner_kind": "object",
+   "owner": "B004 | Pencil \u2022 tip drives the stroke",
+   "property": "scale",
+   "channels": 3,
+   "keys": 6,
+   "key_span": [
+    521,
+    526
+   ],
+   "change_frames": [
+    [
+     521,
+     526
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "B004 | Pencil \u2022 tip drives the strokeAction",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "B004 | Prompt card",
+   "ID": "A028",
+   "frames": "521\u2013526",
+   "time": "0:17.33\u20130:17.50",
+   "words": "would"
+  },
+  {
+   "item_id": "I04",
+   "item": "B004 | Prompt card",
+   "owner_kind": "object",
+   "owner": "B004 | Pencil \u2022 tip drives the stroke",
+   "property": "location",
+   "channels": 3,
+   "keys": 255,
+   "key_span": [
+    523,
+    646
+   ],
+   "change_frames": [
+    [
+     523,
+     646
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "B004 | Pencil \u2022 tip drives the strokeAction",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "B004 | Prompt card",
+   "ID": "A029",
+   "frames": "523\u2013646",
+   "time": "0:17.40\u20130:21.50",
+   "words": "would you begin? At a few points, we will stop just where that"
+  },
+  {
+   "item_id": "I04",
+   "item": "B004 | Prompt card",
+   "owner_kind": "object",
+   "owner": "B004 | Pencil \u2022 tip drives the stroke",
+   "property": "rotation_euler",
+   "channels": 3,
+   "keys": 255,
+   "key_span": [
+    523,
+    646
+   ],
+   "change_frames": [
+    [
+     523,
+     646
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "B004 | Pencil \u2022 tip drives the strokeAction",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "B004 | Prompt card",
+   "ID": "A030",
+   "frames": "523\u2013646",
+   "time": "0:17.40\u20130:21.50",
+   "words": "would you begin? At a few points, we will stop just where that"
+  },
+  {
+   "item_id": "I04",
+   "item": "B004 | Prompt card",
+   "owner_kind": "curve data",
+   "owner": "B004 | A single idea",
+   "property": "bevel_factor_end",
+   "channels": 1,
+   "keys": 2,
+   "key_span": [
+    531,
+    623
+   ],
+   "change_frames": [
+    [
+     531,
+     623
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "LINEAR"
+   ],
+   "action": "B004 | A single ideaAction",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "B004 | Prompt card",
+   "ID": "A031",
+   "frames": "531\u2013623",
+   "time": "0:17.67\u20130:20.73",
+   "words": "you begin? At a few points, we will stop"
+  },
+  {
+   "item_id": "I04",
+   "item": "B004 | Prompt card",
+   "owner_kind": "object",
+   "owner": "B005 | Junction",
+   "property": "scale",
+   "channels": 3,
+   "keys": 15,
+   "key_span": [
+    637,
+    682
+   ],
+   "change_frames": [
+    [
+     637,
+     646
+    ],
+    [
+     663,
+     682
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "B005 | JunctionAction",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "B004 | Prompt card",
+   "ID": "A032",
+   "frames": "637\u2013682 (2 bursts)",
+   "time": "0:21.20\u20130:22.70",
+   "words": "where that"
+  },
+  {
+   "item_id": "I04",
+   "item": "B004 | Prompt card",
+   "owner_kind": "curve data",
+   "owner": "B005 | Alternative 1.1",
+   "property": "bevel_factor_end",
+   "channels": 1,
+   "keys": 2,
+   "key_span": [
+    663,
+    665
+   ],
+   "change_frames": [
+    [
+     663,
+     665
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "B005 | Alternative 1.1Action",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "B004 | Prompt card",
+   "ID": "A033",
+   "frames": "663\u2013665",
+   "time": "0:22.07\u20130:22.13",
+   "words": "(between words)"
+  },
+  {
+   "item_id": "I04",
+   "item": "B004 | Prompt card",
+   "owner_kind": "curve data",
+   "owner": "B005 | Alternative 1.2",
+   "property": "bevel_factor_end",
+   "channels": 1,
+   "keys": 2,
+   "key_span": [
+    665,
+    667
+   ],
+   "change_frames": [
+    [
+     665,
+     667
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "B005 | Alternative 1.2Action",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "B004 | Prompt card",
+   "ID": "A034",
+   "frames": "665\u2013667",
+   "time": "0:22.13\u20130:22.20",
+   "words": "into"
+  },
+  {
+   "item_id": "I04",
+   "item": "B004 | Prompt card",
+   "owner_kind": "curve data",
+   "owner": "B005 | Alternative 1.3",
+   "property": "bevel_factor_end",
+   "channels": 1,
+   "keys": 2,
+   "key_span": [
+    667,
+    669
+   ],
+   "change_frames": [
+    [
+     667,
+     669
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "B005 | Alternative 1.3Action",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "B004 | Prompt card",
+   "ID": "A035",
+   "frames": "667\u2013669",
+   "time": "0:22.20\u20130:22.27",
+   "words": "into"
+  },
+  {
+   "item_id": "I04",
+   "item": "B004 | Prompt card",
+   "owner_kind": "curve data",
+   "owner": "B005 | Alternative 2.1",
+   "property": "bevel_factor_end",
+   "channels": 1,
+   "keys": 2,
+   "key_span": [
+    667,
+    669
+   ],
+   "change_frames": [
+    [
+     667,
+     669
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "B005 | Alternative 2.1Action",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "B004 | Prompt card",
+   "ID": "A036",
+   "frames": "667\u2013669",
+   "time": "0:22.20\u20130:22.27",
+   "words": "into"
+  },
+  {
+   "item_id": "I04",
+   "item": "B004 | Prompt card",
+   "owner_kind": "curve data",
+   "owner": "B005 | Alternative 1.4",
+   "property": "bevel_factor_end",
+   "channels": 1,
+   "keys": 2,
+   "key_span": [
+    669,
+    671
+   ],
+   "change_frames": [
+    [
+     669,
+     671
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "B005 | Alternative 1.4Action",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "B004 | Prompt card",
+   "ID": "A037",
+   "frames": "669\u2013671",
+   "time": "0:22.27\u20130:22.33",
+   "words": "into"
+  },
+  {
+   "item_id": "I04",
+   "item": "B004 | Prompt card",
+   "owner_kind": "curve data",
+   "owner": "B005 | Alternative 2.2",
+   "property": "bevel_factor_end",
+   "channels": 1,
+   "keys": 2,
+   "key_span": [
+    669,
+    671
+   ],
+   "change_frames": [
+    [
+     669,
+     671
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "B005 | Alternative 2.2Action",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "B004 | Prompt card",
+   "ID": "A038",
+   "frames": "669\u2013671",
+   "time": "0:22.27\u20130:22.33",
+   "words": "into"
+  },
+  {
+   "item_id": "I04",
+   "item": "B004 | Prompt card",
+   "owner_kind": "curve data",
+   "owner": "B005 | Alternative 1.5",
+   "property": "bevel_factor_end",
+   "channels": 1,
+   "keys": 2,
+   "key_span": [
+    671,
+    673
+   ],
+   "change_frames": [
+    [
+     671,
+     673
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "B005 | Alternative 1.5Action",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "B004 | Prompt card",
+   "ID": "A039",
+   "frames": "671\u2013673",
+   "time": "0:22.33\u20130:22.40",
+   "words": "trouble."
+  },
+  {
+   "item_id": "I04",
+   "item": "B004 | Prompt card",
+   "owner_kind": "curve data",
+   "owner": "B005 | Alternative 2.3",
+   "property": "bevel_factor_end",
+   "channels": 1,
+   "keys": 2,
+   "key_span": [
+    671,
+    673
+   ],
+   "change_frames": [
+    [
+     671,
+     673
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "B005 | Alternative 2.3Action",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "B004 | Prompt card",
+   "ID": "A040",
+   "frames": "671\u2013673",
+   "time": "0:22.33\u20130:22.40",
+   "words": "trouble."
+  },
+  {
+   "item_id": "I04",
+   "item": "B004 | Prompt card",
+   "owner_kind": "curve data",
+   "owner": "B005 | Alternative 1.6",
+   "property": "bevel_factor_end",
+   "channels": 1,
+   "keys": 2,
+   "key_span": [
+    673,
+    674
+   ],
+   "change_frames": [
+    [
+     673,
+     674
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "B005 | Alternative 1.6Action",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "B004 | Prompt card",
+   "ID": "A041",
+   "frames": "673\u2013674",
+   "time": "0:22.40\u20130:22.43",
+   "words": "trouble."
+  },
+  {
+   "item_id": "I04",
+   "item": "B004 | Prompt card",
+   "owner_kind": "curve data",
+   "owner": "B005 | Alternative 2.4",
+   "property": "bevel_factor_end",
+   "channels": 1,
+   "keys": 2,
+   "key_span": [
+    673,
+    674
+   ],
+   "change_frames": [
+    [
+     673,
+     674
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "B005 | Alternative 2.4Action",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "B004 | Prompt card",
+   "ID": "A042",
+   "frames": "673\u2013674",
+   "time": "0:22.40\u20130:22.43",
+   "words": "trouble."
+  },
+  {
+   "item_id": "I04",
+   "item": "B004 | Prompt card",
+   "owner_kind": "curve data",
+   "owner": "B005 | Alternative 2.5",
+   "property": "bevel_factor_end",
+   "channels": 1,
+   "keys": 2,
+   "key_span": [
+    674,
+    676
+   ],
+   "change_frames": [
+    [
+     674,
+     676
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "B005 | Alternative 2.5Action",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "B004 | Prompt card",
+   "ID": "A043",
+   "frames": "674\u2013676",
+   "time": "0:22.43\u20130:22.50",
+   "words": "trouble."
+  },
+  {
+   "item_id": "I04",
+   "item": "B004 | Prompt card",
+   "owner_kind": "curve data",
+   "owner": "B005 | Alternative 2.6",
+   "property": "bevel_factor_end",
+   "channels": 1,
+   "keys": 2,
+   "key_span": [
+    676,
+    678
+   ],
+   "change_frames": [
+    [
+     676,
+     678
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "B005 | Alternative 2.6Action",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "B004 | Prompt card",
+   "ID": "A044",
+   "frames": "676\u2013678",
+   "time": "0:22.50\u20130:22.57",
+   "words": "trouble."
+  },
+  {
+   "item_id": "I10",
+   "item": "Workshop | CRT terminal and keyboard",
+   "owner_kind": "shader nodes",
+   "owner": "B001 | LLM | phosphor",
+   "property": "Math.001 input 1",
+   "channels": 1,
+   "keys": 2,
+   "key_span": [
+    736,
+    745
+   ],
+   "change_frames": [
+    [
+     736,
+     745
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "Shader NodetreeAction.011",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": null,
+   "ID": "A045",
+   "frames": "736\u2013745",
+   "time": "0:24.50\u20130:24.80",
+   "words": "(between words)"
+  },
+  {
+   "item_id": "I10",
+   "item": "Workshop | CRT terminal and keyboard",
+   "owner_kind": "object",
+   "owner": "B006 | Two possibilities",
+   "property": "scale",
+   "channels": 3,
+   "keys": 12,
+   "key_span": [
+    743,
+    1051
+   ],
+   "change_frames": [
+    [
+     743,
+     744
+    ],
+    [
+     1040,
+     1051
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "B006 | Two possibilitiesAction",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "CRT | glass",
+   "ID": "A046",
+   "frames": "743\u20131051 (2 bursts)",
+   "time": "0:24.73\u20130:35.00",
+   "words": "(between words)"
+  },
+  {
+   "item_id": "I10",
+   "item": "Workshop | CRT terminal and keyboard",
+   "owner_kind": "curve data",
+   "owner": "Echo | opening",
+   "property": "bevel_factor_end",
+   "channels": 1,
+   "keys": 2,
+   "key_span": [
+    744,
+    756
+   ],
+   "change_frames": [
+    [
+     744,
+     756
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "Echo | openingAction",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "B006 | Two possibilities",
+   "ID": "A047",
+   "frames": "744\u2013756",
+   "time": "0:24.77\u20130:25.17",
+   "words": "(between words)"
+  },
+  {
+   "item_id": "I10",
+   "item": "Workshop | CRT terminal and keyboard",
+   "owner_kind": "object",
+   "owner": "Echo | junction",
+   "property": "scale",
+   "channels": 3,
+   "keys": 6,
+   "key_span": [
+    754,
+    759
+   ],
+   "change_frames": [
+    [
+     754,
+     759
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "Echo | junctionAction",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "B006 | Two possibilities",
+   "ID": "A048",
+   "frames": "754\u2013759",
+   "time": "0:25.10\u20130:25.27",
+   "words": "(between words)"
+  },
+  {
+   "item_id": "I10",
+   "item": "Workshop | CRT terminal and keyboard",
+   "owner_kind": "curve data",
+   "owner": "Echo | fork",
+   "property": "bevel_factor_end",
+   "channels": 1,
+   "keys": 2,
+   "key_span": [
+    756,
+    768
+   ],
+   "change_frames": [
+    [
+     756,
+     768
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "Echo | forkAction",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "B006 | Two possibilities",
+   "ID": "A049",
+   "frames": "756\u2013768",
+   "time": "0:25.17\u20130:25.57",
+   "words": "try to"
+  },
+  {
+   "item_id": "I10",
+   "item": "Workshop | CRT terminal and keyboard",
+   "owner_kind": "curve data",
+   "owner": "Echo | fork.001",
+   "property": "bevel_factor_end",
+   "channels": 1,
+   "keys": 2,
+   "key_span": [
+    756,
+    768
+   ],
+   "change_frames": [
+    [
+     756,
+     768
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "Echo | fork.001Action",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "B006 | Two possibilities",
+   "ID": "A050",
+   "frames": "756\u2013768",
+   "time": "0:25.17\u20130:25.57",
+   "words": "try to"
+  },
+  {
+   "item_id": "I10",
+   "item": "Workshop | CRT terminal and keyboard",
+   "owner_kind": "object",
+   "owner": "B006 | next step",
+   "property": "scale",
+   "channels": 3,
+   "keys": 6,
+   "key_span": [
+    783,
+    790
+   ],
+   "change_frames": [
+    [
+     783,
+     790
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "B006 | next stepAction",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "B006 | Two possibilities",
+   "ID": "A051",
+   "frames": "783\u2013790",
+   "time": "0:26.07\u20130:26.30",
+   "words": "next move."
+  },
+  {
+   "item_id": "I09",
+   "item": "B003 | First numbers",
+   "owner_kind": "shader nodes",
+   "owner": "B007 | Numeral glint",
+   "property": "Math input 1",
+   "channels": 1,
+   "keys": 2,
+   "key_span": [
+    919,
+    939
+   ],
+   "change_frames": [
+    [
+     919,
+     939
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "Shader NodetreeAction.016",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": null,
+   "ID": "A052",
+   "frames": "919\u2013939",
+   "time": "0:30.60\u20130:31.27",
+   "words": "and numbers,"
+  },
+  {
+   "item_id": "I10",
+   "item": "Workshop | CRT terminal and keyboard",
+   "owner_kind": "object",
+   "owner": "B007 | Lamp",
+   "property": "scale",
+   "channels": 3,
+   "keys": 12,
+   "key_span": [
+    945,
+    1104
+   ],
+   "change_frames": [
+    [
+     945,
+     958
+    ],
+    [
+     1087,
+     1104
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "B007 | LampAction",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "Workshop | CRT terminal and keyboard",
+   "ID": "A053",
+   "frames": "945\u20131104 (2 bursts)",
+   "time": "0:31.47\u20130:36.77",
+   "words": "you can discover"
+  },
+  {
+   "item_id": "I10",
+   "item": "Workshop | CRT terminal and keyboard",
+   "owner_kind": "shader nodes",
+   "owner": "Bulb | opaline amber",
+   "property": "Glow input 1",
+   "channels": 1,
+   "keys": 4,
+   "key_span": [
+    946,
+    1052
+   ],
+   "change_frames": [
+    [
+     946,
+     958
+    ],
+    [
+     1038,
+     1052
+    ]
+   ],
+   "method": [
+    "sparse keys",
+    "shared by 8 objects"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "Shader NodetreeAction.013",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": null,
+   "ID": "A054",
+   "frames": "946\u20131052 (2 bursts)",
+   "time": "0:31.50\u20130:35.03",
+   "words": "can discover"
+  },
+  {
+   "item_id": "I10",
+   "item": "Workshop | CRT terminal and keyboard",
+   "owner_kind": "shader nodes",
+   "owner": "CRT | Bezel chamfer",
+   "property": "Map Range.001 input 3",
+   "channels": 1,
+   "keys": 4,
+   "key_span": [
+    948,
+    1051
+   ],
+   "change_frames": [
+    [
+     948,
+     962
+    ],
+    [
+     1038,
+     1051
+    ]
+   ],
+   "method": [
+    "sparse keys",
+    "shared by 2 objects"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "Shader NodetreeAction.006",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": null,
+   "ID": "A055",
+   "frames": "948\u20131051 (2 bursts)",
+   "time": "0:31.57\u20130:35.00",
+   "words": "can discover some"
+  },
+  {
+   "item_id": "I10",
+   "item": "Workshop | CRT terminal and keyboard",
+   "owner_kind": "shader nodes",
+   "owner": "CRT | Case seams",
+   "property": "Map Range.001 input 3",
+   "channels": 1,
+   "keys": 4,
+   "key_span": [
+    948,
+    1051
+   ],
+   "change_frames": [
+    [
+     948,
+     962
+    ],
+    [
+     1038,
+     1051
+    ]
+   ],
+   "method": [
+    "sparse keys",
+    "shared by 14 objects"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "Shader NodetreeAction.007",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": null,
+   "ID": "A056",
+   "frames": "948\u20131051 (2 bursts)",
+   "time": "0:31.57\u20130:35.00",
+   "words": "can discover some"
+  },
+  {
+   "item_id": "I10",
+   "item": "Workshop | CRT terminal and keyboard",
+   "owner_kind": "shader nodes",
+   "owner": "CRT | Deep teal",
+   "property": "Map Range.001 input 3",
+   "channels": 1,
+   "keys": 4,
+   "key_span": [
+    948,
+    1051
+   ],
+   "change_frames": [
+    [
+     948,
+     962
+    ],
+    [
+     1038,
+     1051
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "Shader NodetreeAction.008",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": null,
+   "ID": "A057",
+   "frames": "948\u20131051 (2 bursts)",
+   "time": "0:31.57\u20130:35.00",
+   "words": "can discover some"
+  },
+  {
+   "item_id": "I10",
+   "item": "Workshop | CRT terminal and keyboard",
+   "owner_kind": "shader nodes",
+   "owner": "CRT | Ivory ABS",
+   "property": "Map Range.001 input 3",
+   "channels": 1,
+   "keys": 4,
+   "key_span": [
+    948,
+    1051
+   ],
+   "change_frames": [
+    [
+     948,
+     962
+    ],
+    [
+     1038,
+     1051
+    ]
+   ],
+   "method": [
+    "sparse keys",
+    "shared by 4 objects"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "Shader NodetreeAction.009",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": null,
+   "ID": "A058",
+   "frames": "948\u20131051 (2 bursts)",
+   "time": "0:31.57\u20130:35.00",
+   "words": "can discover some"
+  },
+  {
+   "item_id": "I10",
+   "item": "Workshop | CRT terminal and keyboard",
+   "owner_kind": "shader nodes",
+   "owner": "CRT | Putty",
+   "property": "Map Range.001 input 3",
+   "channels": 1,
+   "keys": 4,
+   "key_span": [
+    948,
+    1051
+   ],
+   "change_frames": [
+    [
+     948,
+     962
+    ],
+    [
+     1038,
+     1051
+    ]
+   ],
+   "method": [
+    "sparse keys",
+    "shared by 20 objects"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "Shader NodetreeAction.010",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": null,
+   "ID": "A059",
+   "frames": "948\u20131051 (2 bursts)",
+   "time": "0:31.57\u20130:35.00",
+   "words": "can discover some"
+  },
+  {
+   "item_id": "I30",
+   "item": "B007 | On the back bench",
+   "owner_kind": "object",
+   "owner": "B007 | On the back bench",
+   "property": "location",
+   "channels": 3,
+   "keys": 96,
+   "key_span": [
+    985,
+    1016
+   ],
+   "change_frames": [
+    [
+     985,
+     1016
+    ]
+   ],
+   "method": [
+    "per-frame baked keys (32 consecutive)"
+   ],
+   "interpolation": [
+    "LINEAR"
+   ],
+   "action": "B007 | On the back benchAction",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": null,
+   "ID": "A060",
+   "frames": "985\u20131016",
+   "time": "0:32.80\u20130:33.83",
+   "words": "behind the language"
+  },
+  {
+   "item_id": "I30",
+   "item": "B007 | On the back bench",
+   "owner_kind": "object",
+   "owner": "B007 | On the back bench",
+   "property": "scale",
+   "channels": 3,
+   "keys": 15,
+   "key_span": [
+    985,
+    1136
+   ],
+   "change_frames": [
+    [
+     985,
+     999
+    ],
+    [
+     1123,
+     1136
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "B007 | On the back benchAction",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": null,
+   "ID": "A061",
+   "frames": "985\u20131136 (2 bursts)",
+   "time": "0:32.80\u20130:37.83",
+   "words": "behind"
+  },
+  {
+   "item_id": "I10",
+   "item": "Workshop | CRT terminal and keyboard",
+   "owner_kind": "shader nodes",
+   "owner": "Ember",
+   "property": "Glow input 1",
+   "channels": 1,
+   "keys": 2,
+   "key_span": [
+    1038,
+    1052
+   ],
+   "change_frames": [
+    [
+     1038,
+     1052
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "Shader NodetreeAction.014",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": null,
+   "ID": "A062",
+   "frames": "1038\u20131052",
+   "time": "0:34.57\u20130:35.03",
+   "words": "researchers"
+  },
+  {
+   "item_id": "I10",
+   "item": "Workshop | CRT terminal and keyboard",
+   "owner_kind": "curve data",
+   "owner": "Ray",
+   "property": "bevel_factor_start",
+   "channels": 1,
+   "keys": 2,
+   "key_span": [
+    1039,
+    1051
+   ],
+   "change_frames": [
+    [
+     1039,
+     1051
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "RayAction",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "B007 | Lamp",
+   "ID": "A063",
+   "frames": "1039\u20131051",
+   "time": "0:34.60\u20130:35.00",
+   "words": "researchers"
+  },
+  {
+   "item_id": "I10",
+   "item": "Workshop | CRT terminal and keyboard",
+   "owner_kind": "curve data",
+   "owner": "Ray.001",
+   "property": "bevel_factor_start",
+   "channels": 1,
+   "keys": 2,
+   "key_span": [
+    1039,
+    1051
+   ],
+   "change_frames": [
+    [
+     1039,
+     1051
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "Ray.001Action",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "B007 | Lamp",
+   "ID": "A064",
+   "frames": "1039\u20131051",
+   "time": "0:34.60\u20130:35.00",
+   "words": "researchers"
+  },
+  {
+   "item_id": "I10",
+   "item": "Workshop | CRT terminal and keyboard",
+   "owner_kind": "curve data",
+   "owner": "Ray.002",
+   "property": "bevel_factor_start",
+   "channels": 1,
+   "keys": 2,
+   "key_span": [
+    1039,
+    1051
+   ],
+   "change_frames": [
+    [
+     1039,
+     1051
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "Ray.002Action",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "B007 | Lamp",
+   "ID": "A065",
+   "frames": "1039\u20131051",
+   "time": "0:34.60\u20130:35.00",
+   "words": "researchers"
+  },
+  {
+   "item_id": "I10",
+   "item": "Workshop | CRT terminal and keyboard",
+   "owner_kind": "curve data",
+   "owner": "Ray.003",
+   "property": "bevel_factor_start",
+   "channels": 1,
+   "keys": 2,
+   "key_span": [
+    1039,
+    1051
+   ],
+   "change_frames": [
+    [
+     1039,
+     1051
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "Ray.003Action",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "B007 | Lamp",
+   "ID": "A066",
+   "frames": "1039\u20131051",
+   "time": "0:34.60\u20130:35.00",
+   "words": "researchers"
+  },
+  {
+   "item_id": "I10",
+   "item": "Workshop | CRT terminal and keyboard",
+   "owner_kind": "curve data",
+   "owner": "Ray.004",
+   "property": "bevel_factor_start",
+   "channels": 1,
+   "keys": 2,
+   "key_span": [
+    1039,
+    1051
+   ],
+   "change_frames": [
+    [
+     1039,
+     1051
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "Ray.004Action",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "B007 | Lamp",
+   "ID": "A067",
+   "frames": "1039\u20131051",
+   "time": "0:34.60\u20130:35.00",
+   "words": "researchers"
+  },
+  {
+   "item_id": "I10",
+   "item": "Workshop | CRT terminal and keyboard",
+   "owner_kind": "curve data",
+   "owner": "Ray.005",
+   "property": "bevel_factor_start",
+   "channels": 1,
+   "keys": 2,
+   "key_span": [
+    1039,
+    1051
+   ],
+   "change_frames": [
+    [
+     1039,
+     1051
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "Ray.005Action",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "B007 | Lamp",
+   "ID": "A068",
+   "frames": "1039\u20131051",
+   "time": "0:34.60\u20130:35.00",
+   "words": "researchers"
+  },
+  {
+   "item_id": "I10",
+   "item": "Workshop | CRT terminal and keyboard",
+   "owner_kind": "shader nodes",
+   "owner": "B007 | Google | phosphor",
+   "property": "Math input 1",
+   "channels": 1,
+   "keys": 2,
+   "key_span": [
+    1052,
+    1065
+   ],
+   "change_frames": [
+    [
+     1052,
+     1065
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "Shader NodetreeAction.012",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": null,
+   "ID": "A069",
+   "frames": "1052\u20131065",
+   "time": "0:35.03\u20130:35.47",
+   "words": "at Google"
+  },
+  {
+   "item_id": "I10",
+   "item": "Workshop | CRT terminal and keyboard",
+   "owner_kind": "shader nodes",
+   "owner": "B007 | Google | phosphor",
+   "property": "Math.001 input 1",
+   "channels": 1,
+   "keys": 2,
+   "key_span": [
+    1123,
+    1134
+   ],
+   "change_frames": [
+    [
+     1123,
+     1134
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "Shader NodetreeAction.012",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": null,
+   "ID": "A070",
+   "frames": "1123\u20131134",
+   "time": "0:37.40\u20130:37.77",
+   "words": "And"
+  },
+  {
+   "item_id": "I01",
+   "item": "Dictionary | lift or move this root",
+   "owner_kind": "object",
+   "owner": "Binding | spine",
+   "property": "scale",
+   "channels": 3,
+   "keys": 12,
+   "key_span": [
+    1136,
+    1168
+   ],
+   "change_frames": [
+    [
+     1136,
+     1168
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "Binding | spineAction",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "Dictionary | lift or move this root",
+   "ID": "A071",
+   "frames": "1136\u20131168",
+   "time": "0:37.83\u20130:38.90",
+   "words": "the picture you develop here"
+  },
+  {
+   "item_id": "I01",
+   "item": "Dictionary | lift or move this root",
+   "owner_kind": "object",
+   "owner": "B008 | closing hinge",
+   "property": "rotation_euler",
+   "channels": 3,
+   "keys": 15,
+   "key_span": [
+    1137,
+    1168
+   ],
+   "change_frames": [
+    [
+     1137,
+     1168
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "B008 | closing hingeAction",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "Dictionary | lift or move this root",
+   "ID": "A072",
+   "frames": "1137\u20131168",
+   "time": "0:37.87\u20130:38.90",
+   "words": "the picture you develop here"
+  },
+  {
+   "item_id": "I01",
+   "item": "Dictionary | lift or move this root",
+   "owner_kind": "shape keys",
+   "owner": "Dictionary | Left signatures",
+   "property": "shape key value",
+   "channels": 1,
+   "keys": 2,
+   "key_span": [
+    1150,
+    1168
+   ],
+   "change_frames": [
+    [
+     1150,
+     1168
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "Key.001Action",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "Dictionary | lift or move this root",
+   "ID": "A073",
+   "frames": "1150\u20131168",
+   "time": "0:38.30\u20130:38.90",
+   "words": "you develop here"
+  },
+  {
+   "item_id": "I01",
+   "item": "Dictionary | lift or move this root",
+   "owner_kind": "shape keys",
+   "owner": "Dictionary | Left typeset leaf",
+   "property": "shape key value",
+   "channels": 1,
+   "keys": 2,
+   "key_span": [
+    1150,
+    1168
+   ],
+   "change_frames": [
+    [
+     1150,
+     1168
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "KeyAction",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "Dictionary | lift or move this root",
+   "ID": "A074",
+   "frames": "1150\u20131168",
+   "time": "0:38.30\u20130:38.90",
+   "words": "you develop here"
+  },
+  {
+   "item_id": "I01",
+   "item": "Dictionary | lift or move this root",
+   "owner_kind": "shape keys",
+   "owner": "Dictionary | Right signatures",
+   "property": "shape key value",
+   "channels": 1,
+   "keys": 2,
+   "key_span": [
+    1150,
+    1168
+   ],
+   "change_frames": [
+    [
+     1150,
+     1168
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "Key.003Action",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "Dictionary | recto",
+   "ID": "A075",
+   "frames": "1150\u20131168",
+   "time": "0:38.30\u20130:38.90",
+   "words": "you develop here"
+  },
+  {
+   "item_id": "I01",
+   "item": "Dictionary | lift or move this root",
+   "owner_kind": "shape keys",
+   "owner": "Dictionary | Right typeset leaf",
+   "property": "shape key value",
+   "channels": 1,
+   "keys": 2,
+   "key_span": [
+    1150,
+    1168
+   ],
+   "change_frames": [
+    [
+     1150,
+     1168
+    ]
+   ],
+   "method": [
+    "sparse keys"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "Key.002Action",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": "Dictionary | recto",
+   "ID": "A076",
+   "frames": "1150\u20131168",
+   "time": "0:38.30\u20130:38.90",
+   "words": "you develop here"
+  },
+  {
+   "item_id": "I05",
+   "item": "B008 | Tray \u2022 drop",
+   "owner_kind": "object",
+   "owner": "B008 | Tray \u2022 drop",
+   "property": "location",
+   "channels": 3,
+   "keys": 177,
+   "key_span": [
+    1186,
+    1244
+   ],
+   "change_frames": [
+    [
+     1186,
+     1244
+    ]
+   ],
+   "method": [
+    "per-frame baked keys (59 consecutive)"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "B008 | Tray \u2022 dropAction",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": null,
+   "ID": "A077",
+   "frames": "1186\u20131244",
+   "time": "0:39.50\u20130:41.43",
+   "words": "be one of our tools throughout the rest of the series."
+  },
+  {
+   "item_id": "I05",
+   "item": "B008 | Tray \u2022 drop",
+   "owner_kind": "object",
+   "owner": "B008 | Tray \u2022 drop",
+   "property": "rotation_euler",
+   "channels": 3,
+   "keys": 177,
+   "key_span": [
+    1186,
+    1244
+   ],
+   "change_frames": [
+    [
+     1186,
+     1244
+    ]
+   ],
+   "method": [
+    "per-frame baked keys (59 consecutive)"
+   ],
+   "interpolation": [
+    "BEZIER"
+   ],
+   "action": "B008 | Tray \u2022 dropAction",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": null,
+   "ID": "A078",
+   "frames": "1186\u20131244",
+   "time": "0:39.50\u20130:41.43",
+   "words": "be one of our tools throughout the rest of the series."
+  },
+  {
+   "item_id": "I02",
+   "item": "Camera | Wide \u2192 Tray",
+   "owner_kind": "object",
+   "owner": "Camera | Wide \u2192 Tray",
+   "property": "location",
+   "channels": 3,
+   "keys": 174,
+   "key_span": [
+    1300,
+    1357
+   ],
+   "change_frames": [
+    [
+     1300,
+     1356
+    ]
+   ],
+   "method": [
+    "per-frame baked keys (58 consecutive)"
+   ],
+   "interpolation": [
+    "LINEAR"
+   ],
+   "action": "Camera | Wide \u2192 TrayAction",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": null,
+   "ID": "A079",
+   "frames": "1300\u20131356",
+   "time": "0:43.30\u20130:45.17",
+   "words": "try the simplest thing."
+  },
+  {
+   "item_id": "I02",
+   "item": "Camera | Wide \u2192 Tray",
+   "owner_kind": "object",
+   "owner": "Camera | Wide \u2192 Tray",
+   "property": "rotation_euler",
+   "channels": 3,
+   "keys": 174,
+   "key_span": [
+    1300,
+    1357
+   ],
+   "change_frames": [
+    [
+     1300,
+     1356
+    ]
+   ],
+   "method": [
+    "per-frame baked keys (58 consecutive)"
+   ],
+   "interpolation": [
+    "LINEAR"
+   ],
+   "action": "Camera | Wide \u2192 TrayAction",
+   "drivers": 0,
+   "nla": false,
+   "constraints": [],
+   "parent": null,
+   "ID": "A080",
+   "frames": "1300\u20131356",
+   "time": "0:43.30\u20130:45.17",
+   "words": "try the simplest thing."
+  }
+ ],
+ "fix1_vs_final": [
+  [
+   "B001 | Numbers | brass lip",
+   "offset: 0.024000048637390137 \u2192 0.0"
+  ],
+  [
+   "B001 | Numbers | brass lip",
+   "bevel_depth: 0.0020000000949949026 \u2192 0.026000000536441803"
+  ],
+  [
+   "B001 | Numbers | brass lip",
+   "extrude: 0.00800000037997961 \u2192 0.0"
+  ],
+  [
+   "B001 | Numbers | sides",
+   "offset: 0.026000022888183594 \u2192 0.0"
+  ],
+  [
+   "B001 | Numbers | sides",
+   "bevel_depth: 0.004999999888241291 \u2192 0.03099999949336052"
+  ],
+  [
+   "B001 | Numbers | sides",
+   "extrude: 0.06499999761581421 \u2192 0.039000000804662704"
+  ],
+  [
+   "B001 | Words | enamel",
+   "font: 'Fraunces Bold' \u2192 'Fraunces Bold.001'"
+  ],
+  [
+   "B001 | Words | sides",
+   "font: 'Fraunces Bold' \u2192 'Fraunces Bold.001'"
+  ],
+  [
+   "B002 | English | brass lip",
+   "offset: 0.018000006675720215 \u2192 0.0"
+  ],
+  [
+   "B002 | English | brass lip",
+   "bevel_depth: 0.0020000000949949026 \u2192 0.019999999552965164"
+  ],
+  [
+   "B002 | English | brass lip",
+   "extrude: 0.00800000037997961 \u2192 0.0"
+  ],
+  [
+   "B002 | English | sides",
+   "offset: 0.019500017166137695 \u2192 0.0"
+  ],
+  [
+   "B002 | English | sides",
+   "bevel_depth: 0.004999999888241291 \u2192 0.02449999935925007"
+  ],
+  [
+   "B002 | English | sides",
+   "extrude: 0.06499999761581421 \u2192 0.045499999076128006"
+  ],
+  [
+   "B003 | First numbers | enamel",
+   "font: 'Fraunces Bold' \u2192 'Fraunces Bold.001'"
+  ],
+  [
+   "B003 | First numbers | sides",
+   "font: 'Fraunces Bold' \u2192 'Fraunces Bold.001'"
+  ],
+  [
+   "scene",
+   "fonts list changed"
+  ],
+  [
+   "scene",
+   "scene settings differ: custom_props"
+  ]
+ ],
+ "old_inventory_crosscheck": [
+  [
+   "U1-01",
+   true,
+   "Screen powers up: green glow brightens, then settles a littl"
+  ],
+  [
+   "U1-02",
+   null,
+   "Green light spills onto the terminal case (power-up)"
+  ],
+  [
+   "U1-03",
+   true,
+   "\"LLM\" types onto the screen, left to right"
+  ],
+  [
+   "U1-04",
+   false,
+   "WORDS grows and flies in from the dictionary"
+  ],
+  [
+   "U1-05",
+   false,
+   "WORDS bounce 1 (biggest)"
+  ],
+  [
+   "U1-06",
+   false,
+   "NUMBERS grows and flies in from the screen"
+  ],
+  [
+   "U1-07",
+   false,
+   "WORDS bounce 2"
+  ],
+  [
+   "U1-08",
+   false,
+   "WORDS bounce 3 (smallest), lands"
+  ],
+  [
+   "U1-09",
+   false,
+   "NUMBERS bounce 1"
+  ],
+  [
+   "U1-10",
+   false,
+   "NUMBERS bounce 2"
+  ],
+  [
+   "U1-11",
+   false,
+   "NUMBERS bounce 3, lands"
+  ],
+  [
+   "U1-12",
+   true,
+   "Dictionary page 1 turns"
+  ],
+  [
+   "U1-13",
+   true,
+   "Dictionary page 2 turns"
+  ],
+  [
+   "U1-14",
+   false,
+   "NUMBERS shrinks away"
+  ],
+  [
+   "U1-15",
+   true,
+   "Dictionary page 3 turns"
+  ],
+  [
+   "U1-16",
+   false,
+   "ENGLISH grows and flies off the dictionary"
+  ],
+  [
+   "U1-17",
+   false,
+   "ENGLISH bounce 1"
+  ],
+  [
+   "U1-18",
+   false,
+   "ENGLISH bounce 2"
+  ],
+  [
+   "U1-19",
+   false,
+   "ENGLISH bounce 3, lands"
+  ],
+  [
+   "U1-20",
+   false,
+   "ENGLISH shrinks away"
+  ],
+  [
+   "U1-21",
+   true,
+   "Green curly arrow draws from WORDS"
+  ],
+  [
+   "U1-22",
+   false,
+   "\"1, 2, 3\u2026\" grows and flies in from the screen"
+  ],
+  [
+   "U1-23",
+   null,
+   "Arrowhead pops on"
+  ],
+  [
+   "U1-24",
+   false,
+   "\"1, 2, 3\u2026\" bounce 1"
+  ],
+  [
+   "U1-25",
+   false,
+   "\"1, 2, 3\u2026\" bounce 2"
+  ],
+  [
+   "U1-26",
+   false,
+   "\"1, 2, 3\u2026\" bounce 3, lands"
+  ],
+  [
+   "U1-27",
+   true,
+   "Arrow erases from its tail"
+  ],
+  [
+   "U1-28",
+   null,
+   "Arrowhead shrinks away"
+  ],
+  [
+   "U1-29",
+   false,
+   "Screen glow pulses brighter, then settles"
+  ],
+  [
+   "U1-30",
+   null,
+   "Green spill on the case pulses with the screen"
+  ],
+  [
+   "U1-31",
+   false,
+   "Paper card grows and drops onto the desk"
+  ],
+  [
+   "U1-32",
+   false,
+   "Pencil appears above the card"
+  ],
+  [
+   "U1-33",
+   false,
+   "Pencil lowers onto the paper"
+  ],
+  [
+   "U1-34",
+   false,
+   "Pencil draws one wavy line"
+  ],
+  [
+   "U1-35",
+   false,
+   "Pencil lifts and moves aside"
+  ],
+  [
+   "U1-36",
+   false,
+   "Orange ring pops in at the end of the line"
+  ],
+  [
+   "U1-37",
+   false,
+   "Top dashed line draws (6 dashes)"
+  ],
+  [
+   "U1-38",
+   false,
+   "Orange ring pulses (grows 9%, then back)"
+  ],
+  [
+   "U1-39",
+   null,
+   "Orange ring glows brighter, then fades back"
+  ],
+  [
+   "U1-40",
+   false,
+   "Bottom dashed line draws (6 dashes)"
+  ],
+  [
+   "U1-41",
+   false,
+   "\"LLM\" fades off the screen"
+  ],
+  [
+   "U1-42",
+   null,
+   "WORDS dims to a darker green"
+  ],
+  [
+   "U1-43",
+   true,
+   "Screen copies the pencil line: a curve draws across"
+  ],
+  [
+   "U1-44",
+   false,
+   "Orange ring pops in where the line splits"
+  ],
+  [
+   "U1-45",
+   false,
+   "Two branches draw out from the split (up and down)"
+  ],
+  [
+   "U1-46",
+   false,
+   "Yellow \"next step\" dot pops in at the end of the top branch"
+  ],
+  [
+   "U1-47",
+   null,
+   "WORDS brightens back to seafoam"
+  ],
+  [
+   "U1-48",
+   false,
+   "WORDS pulses (grows 10%, then back)"
+  ],
+  [
+   "U1-49",
+   false,
+   "A gold shine sweeps across \"1, 2, 3\u2026\""
+  ],
+  [
+   "U1-50",
+   false,
+   "Light bulb grows into view above the terminal"
+  ],
+  [
+   "U1-51",
+   null,
+   "Bulb warms up and glows brighter"
+  ],
+  [
+   "U1-52",
+   null,
+   "Warm amber light spills onto the terminal case"
+  ],
+  [
+   "U1-53",
+   null,
+   "Window daylight brightens, then settles back"
+  ],
+  [
+   "U1-54",
+   false,
+   "LANGUAGE MODELS sign grows and drops onto the back bench"
+  ],
+  [
+   "U1-55",
+   null,
+   "Sign bounce 1"
+  ],
+  [
+   "U1-56",
+   null,
+   "Sign bounce 2, lands"
+  ],
+  [
+   "U1-57",
+   null,
+   "Amber spill on the case fades out"
+  ],
+  [
+   "U1-58",
+   null,
+   "Bulb cools; its hot glint dims"
+  ],
+  [
+   "U1-59",
+   null,
+   "Six light rays retract into the bulb"
+  ],
+  [
+   "U1-60",
+   false,
+   "Fork diagram shrinks away"
+  ],
+  [
+   "U1-61",
+   false,
+   "\"Google\" wipes onto the screen, top to bottom"
+  ],
+  [
+   "U1-62",
+   false,
+   "Bulb shrinks away"
+  ],
+  [
+   "U1-63",
+   false,
+   "Card (with line and pencil) shrinks away"
+  ],
+  [
+   "U1-64",
+   false,
+   "WORDS shrinks away"
+  ],
+  [
+   "U1-65",
+   false,
+   "\"1, 2, 3\u2026\" shrinks away"
+  ],
+  [
+   "U1-66",
+   false,
+   "\"Google\" fades off the screen"
+  ],
+  [
+   "U1-67",
+   false,
+   "Screen dims back to standby"
+  ],
+  [
+   "U1-68",
+   false,
+   "Sign shrinks away"
+  ],
+  [
+   "U1-69",
+   null,
+   "Spine unfolds to full height as it closes"
+  ],
+  [
+   "U1-70",
+   false,
+   "Dictionary cover swings up and closes"
+  ],
+  [
+   "U1-71",
+   false,
+   "Pages press flat inside the closing book"
+  ],
+  [
+   "U1-72",
+   false,
+   "Empty tray drops in from above and lands (shadow first)"
+  ],
+  [
+   "U1-73",
+   null,
+   "Camera pushes in and tilts down toward the tray (continues i"
+  ]
+ ],
+ "method_count": {
+  "sparse keys": 67,
+  "per-frame baked keys": 13
+ },
+ "orphan_actions": [],
+ "sub_items": [
+  {
+   "group": "I10",
+   "sub_item": "B007 | Amber spill",
+   "objects": 1,
+   "data": {
+    "empty": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I10",
+   "sub_item": "B007 | Lamp",
+   "objects": 18,
+   "data": {
+    "empty": 1,
+    "mesh": 11,
+    "curve": 6
+   },
+   "animated": 1
+  },
+  {
+   "group": "I10",
+   "sub_item": "CRT | glass",
+   "objects": 9,
+   "data": {
+    "mesh": 2,
+    "font": 2,
+    "empty": 1,
+    "curve": 4
+   },
+   "animated": 3
+  },
+  {
+   "group": "I10",
+   "sub_item": "CRT | non-slip foot",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I10",
+   "sub_item": "CRT | non-slip foot.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I10",
+   "sub_item": "CRT | non-slip foot.002",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I10",
+   "sub_item": "CRT | non-slip foot.003",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I10",
+   "sub_item": "CRT | pitched enclosure",
+   "objects": 39,
+   "data": {
+    "empty": 1,
+    "mesh": 38
+   },
+   "animated": 0
+  },
+  {
+   "group": "I10",
+   "sub_item": "CRT | plinth",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I10",
+   "sub_item": "CRT | plinth trim",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I10",
+   "sub_item": "CRT | swivel mount",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I10",
+   "sub_item": "CRT | turntable",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I10",
+   "sub_item": "Keyboard | assembly",
+   "objects": 122,
+   "data": {
+    "empty": 1,
+    "mesh": 85,
+    "font": 36
+   },
+   "animated": 0
+  },
+  {
+   "group": "I10",
+   "sub_item": "Keyboard | cord",
+   "objects": 1,
+   "data": {
+    "curve": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I10",
+   "sub_item": "Language | glow on bezel",
+   "objects": 1,
+   "data": {
+    "empty": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Back bench | edge",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Back bench | maple",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Back bench | shadow",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Bench drawer",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Bench drawer.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Bench drawer.002",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Bench leg",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Bench leg.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Bench leg.002",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Bench leg.003",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Bench stretcher",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Bookcase nosing",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Bookcase nosing.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Bookcase nosing.002",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Bookcase side",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Bookcase side.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Bookcase side.002",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Brush \u2022 bristles",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Brush \u2022 bristles.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Brush \u2022 bristles.002",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Brush \u2022 bristles.003",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Brush \u2022 bristles.004",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Brush \u2022 bristles.005",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Brush \u2022 bristles.006",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Brush \u2022 bristles.007",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Brush \u2022 bristles.008",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Brush \u2022 ferrule",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Brush \u2022 ferrule.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Brush \u2022 ferrule.002",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Brush \u2022 ferrule.003",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Brush \u2022 ferrule.004",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Brush \u2022 ferrule.005",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Brush \u2022 ferrule.006",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Brush \u2022 ferrule.007",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Brush \u2022 ferrule.008",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Brush \u2022 handle",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Brush \u2022 handle.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Brush \u2022 handle.002",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Brush \u2022 handle.003",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Brush \u2022 handle.004",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Brush \u2022 handle.005",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Brush \u2022 handle.006",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Brush \u2022 handle.007",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Brush \u2022 handle.008",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Cupboard interior",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Drawer face",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Drawer face.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Drawer face.002",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Drawer knob",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Drawer knob.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Drawer knob.002",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Drawer knob.003",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Drawer knob.004",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Drawer knob.005",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Drawer knob.006",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Drawer knob.007",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Drawer knob.008",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Drawer knob.009",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Drawer knob.010",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Drawer knob.011",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Drawer knob.012",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Drawer knob.013",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Drawer knob.014",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Field guide",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Field guide.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Field guide.002",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Field guide.003",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Field guide.004",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Foot ring",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Foot ring.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Foot ring.002",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden light",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.002",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.003",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.004",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.005",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.006",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.007",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.008",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.009",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.010",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.011",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.012",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.013",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.014",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.015",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.016",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.017",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.018",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.019",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.020",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.021",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.022",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.023",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.024",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.025",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.026",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.027",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.028",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.029",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.030",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.031",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.032",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.033",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.034",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.035",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.036",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.037",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.038",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.039",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.040",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.041",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.042",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.043",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.044",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.045",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.046",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.047",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.048",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.049",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.050",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.051",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.052",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.053",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.054",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.055",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.056",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.057",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.058",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.059",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.060",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.061",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.062",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.063",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.064",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.065",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.066",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.067",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.068",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.069",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.070",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.071",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.072",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.073",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.074",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.075",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.076",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.077",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.078",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.079",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Garden \u00b7 sunlit canopy.080",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Glazed lip",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Glazed lip.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Glazed lip.002",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Hanging ivy",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Hanging ivy.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Hanging ivy.002",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Hanging ivy.003",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Hanging ivy.004",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Hanging ivy.005",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Hanging ivy.006",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Hanging ivy.007",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Hanging ivy.008",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Hanging ivy.009",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Hanging ivy.010",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Hanging ivy.011",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Hanging ivy.012",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Hanging ivy.013",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Hanging ivy.014",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Hanging ivy.015",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Hanging ivy.016",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Hanging ivy.017",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Hanging ivy.018",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Hanging ivy.019",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Hanging ivy.020",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Hanging ivy.021",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Hanging ivy.022",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Hanging ivy.023",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Ivy runners",
+   "objects": 1,
+   "data": {
+    "curve": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Ivy runners.001",
+   "objects": 1,
+   "data": {
+    "curve": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Ivy runners.002",
+   "objects": 1,
+   "data": {
+    "curve": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.002",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.003",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.004",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.005",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.006",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.007",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.008",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.009",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.010",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.011",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.012",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.013",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.014",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.015",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.016",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.017",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.018",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.019",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.020",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.021",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.022",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.023",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.024",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.025",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.026",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.027",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.028",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.029",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.030",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.031",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.032",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.033",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.034",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.035",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.036",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Leaf.037",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Materials cabinet",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Oiled floorboard",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Oiled floorboard.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Oiled floorboard.002",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Oiled floorboard.003",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Oiled floorboard.004",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Oiled floorboard.005",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Oiled floorboard.006",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Oiled floorboard.007",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Oiled floorboard.008",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Oiled floorboard.009",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Oiled floorboard.010",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Oiled floorboard.011",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Oiled floorboard.012",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Oiled floorboard.013",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Oiled floorboard.014",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Oiled floorboard.015",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Oiled floorboard.016",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Oiled floorboard.017",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Oiled floorboard.018",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Oiled floorboard.019",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Painted wall",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Panel bead",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Panel bead.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Panel rail",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Panel rail.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Porcelain lid",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Porcelain lid.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Porcelain lid.002",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Porcelain lid.003",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Porcelain lid.004",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Porcelain lid.005",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Porcelain lid.006",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Porcelain lid.007",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Porcelain lid.008",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Porcelain lid.009",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Raised band",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Raised band.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Raised band.002",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Raised band.003",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Raised band.004",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Raised band.005",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Raised band.006",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Raised band.007",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Raised band.008",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Raised band.009",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Raised band.010",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Raised band.011",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Raised band.012",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Raised band.013",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Raised band.014",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Recess",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Recessed grip",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Recessed grip.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Recessed grip.002",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Sash",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Sash glint",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Sash glint.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Sash glint.002",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Sash glint.003",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Sash glint.004",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Sash glint.005",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Sash glint.006",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Sash.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Sash.002",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Sash.003",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Sash.004",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Sash.005",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Sash.006",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Seat detail",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Seat detail.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Seat insert",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Seat insert.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Shelf lip",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Shelf lip.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Shelf lip.002",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Shelf lip.003",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Side wall",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Side wall.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Sill bead",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Sketchbook",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Sketchbook.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Sketchbook.002",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Sketchbook.003",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Skirting",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Slipware band",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Slipware band.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Slipware band.002",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Slipware band.003",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Slipware band.004",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Slipware band.005",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Stool rim",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Stool rim.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Stool rim.002",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Stool seat",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Stool seat.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Stool seat.002",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Storage drawer",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Storage drawer.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Storage drawer.002",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Storage drawer.003",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Storage drawer.004",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Storage drawer.005",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Storage drawer.006",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Storage drawer.007",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Storage drawer.008",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Storage drawer.009",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Storage drawer.010",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Storage drawer.011",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Storage drawer.012",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Storage drawer.013",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Storage drawer.014",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Turned legs",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Turned legs.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Turned legs.002",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Turned legs.003",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Turned legs.004",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Turned legs.005",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Turned legs.006",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Turned legs.007",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Turned legs.008",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Turned legs.009",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Turned legs.010",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Turned legs.011",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Vertical stile",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Vertical stile.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Vertical stile.002",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Vertical stile.003",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Wall batten",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Wall batten.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Wall batten.002",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Wall batten.003",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Wall trim",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Wall trim.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Wall trim.002",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Wall trim.003",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Walnut shelf",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Walnut shelf.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Walnut shelf.002",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Walnut shelf.003",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Wheel-thrown pottery",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Wheel-thrown pottery.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Wheel-thrown pottery.002",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Wheel-thrown pottery.003",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Wheel-thrown pottery.004",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Wheel-thrown pottery.005",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Wheel-thrown pottery.006",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Wheel-thrown pottery.007",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Wheel-thrown pottery.008",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Wheel-thrown pottery.009",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Wheel-thrown pottery.010",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Wheel-thrown pottery.011",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Wheel-thrown pottery.012",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Wheel-thrown pottery.013",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Wheel-thrown pottery.014",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Wheel-thrown pottery.015",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Wheel-thrown pottery.016",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Wheel-thrown pottery.017",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Wheel-thrown pottery.018",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Wheel-thrown pottery.019",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Wheel-thrown pottery.020",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Wheel-thrown pottery.021",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Window apron",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Window bevel",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Window bevel.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Window casing",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Window casing.001",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  },
+  {
+   "group": "I29",
+   "sub_item": "Window stool",
+   "objects": 1,
+   "data": {
+    "mesh": 1
+   },
+   "animated": 0
+  }
+ ],
+ "residue_keys": [
+  [
+   "object B004 | Pencil \u2022 tip drives the stroke",
+   "rotation_euler[0]",
+   85,
+   [
+    523,
+    646
+   ]
+  ],
+  [
+   "object B004 | Prompt card",
+   "location[0]",
+   4,
+   [
+    510,
+    524
+   ]
+  ],
+  [
+   "object B004 | Prompt card",
+   "location[1]",
+   4,
+   [
+    510,
+    524
+   ]
+  ],
+  [
+   "object B004 | Prompt card",
+   "rotation_euler[0]",
+   4,
+   [
+    510,
+    524
+   ]
+  ],
+  [
+   "object B007 | On the back bench",
+   "location[0]",
+   32,
+   [
+    985,
+    1016
+   ]
+  ],
+  [
+   "object B007 | On the back bench",
+   "location[1]",
+   32,
+   [
+    985,
+    1016
+   ]
+  ],
+  [
+   "object B008 | closing hinge",
+   "rotation_euler[0]",
+   5,
+   [
+    1137,
+    1168
+   ]
+  ],
+  [
+   "object B008 | closing hinge",
+   "rotation_euler[2]",
+   5,
+   [
+    1137,
+    1168
+   ]
+  ],
+  [
+   "object B008 | Tray \u2022 drop",
+   "location[0]",
+   59,
+   [
+    1186,
+    1244
+   ]
+  ],
+  [
+   "object B008 | Tray \u2022 drop",
+   "location[1]",
+   59,
+   [
+    1186,
+    1244
+   ]
+  ],
+  [
+   "object B008 | Tray \u2022 drop",
+   "rotation_euler[0]",
+   59,
+   [
+    1186,
+    1244
+   ]
+  ],
+  [
+   "object B008 | Tray \u2022 drop",
+   "rotation_euler[2]",
+   59,
+   [
+    1186,
+    1244
+   ]
+  ],
+  [
+   "object Binding | spine",
+   "scale[0]",
+   4,
+   [
+    1136,
+    1168
+   ]
+  ],
+  [
+   "object Binding | spine",
+   "scale[1]",
+   4,
+   [
+    1136,
+    1168
+   ]
+  ],
+  [
+   "object Camera | Wide \u2192 Tray",
+   "rotation_euler[1]",
+   58,
+   [
+    1300,
+    1357
+   ]
+  ],
+  [
+   "object Camera | Wide \u2192 Tray",
+   "rotation_euler[2]",
+   58,
+   [
+    1300,
+    1357
+   ]
+  ],
+  [
+   "material Daybreak \u00b7 edge",
+   "nodes[\"Emission\"].inputs[1].default_value[0]",
+   3,
+   [
+    976,
+    1015
+   ]
+  ],
+  [
+   "material Daybreak \u00b7 foliage",
+   "nodes[\"Emission\"].inputs[1].default_value[0]",
+   3,
+   [
+    976,
+    1015
+   ]
+  ],
+  [
+   "material Daybreak \u00b7 haze",
+   "nodes[\"Emission\"].inputs[1].default_value[0]",
+   3,
+   [
+    976,
+    1015
+   ]
+  ],
+  [
+   "material Daybreak \u00b7 leaves",
+   "nodes[\"Emission\"].inputs[1].default_value[0]",
+   3,
+   [
+    976,
+    1015
+   ]
+  ],
+  [
+   "material Daybreak \u00b7 sky",
+   "nodes[\"Emission\"].inputs[1].default_value[0]",
+   3,
+   [
+    976,
+    1015
+   ]
+  ],
+  [
+   "material Glaze | seafoam",
+   "nodes[\"Body\"].inputs[0].default_value[0]",
+   4,
+   [
+    736,
+    899
+   ]
+  ],
+  [
+   "material Glaze | seafoam",
+   "nodes[\"Body\"].inputs[0].default_value[1]",
+   4,
+   [
+    736,
+    899
+   ]
+  ],
+  [
+   "material Glaze | seafoam",
+   "nodes[\"Body\"].inputs[0].default_value[2]",
+   4,
+   [
+    736,
+    899
+   ]
+  ],
+  [
+   "material Glaze | seafoam",
+   "nodes[\"Body\"].inputs[0].default_value[3]",
+   4,
+   [
+    736,
+    899
+   ]
+  ],
+  [
+   "material Glaze | seafoam",
+   "nodes[\"Bounce\"].inputs[0].default_value[0]",
+   4,
+   [
+    736,
+    899
+   ]
+  ],
+  [
+   "material Glaze | seafoam",
+   "nodes[\"Bounce\"].inputs[0].default_value[1]",
+   4,
+   [
+    736,
+    899
+   ]
+  ],
+  [
+   "material Glaze | seafoam",
+   "nodes[\"Bounce\"].inputs[0].default_value[2]",
+   4,
+   [
+    736,
+    899
+   ]
+  ],
+  [
+   "material Glaze | seafoam",
+   "nodes[\"Bounce\"].inputs[0].default_value[3]",
+   4,
+   [
+    736,
+    899
+   ]
+  ],
+  [
+   "material Junction | amber",
+   "nodes[\"Bounce\"].inputs[1].default_value[0]",
+   4,
+   [
+    663,
+    742
+   ]
+  ]
+ ],
+ "film_check": {
+  "runs": [
+   [
+    59,
+    63
+   ],
+   [
+    68,
+    68
+   ],
+   [
+    71,
+    76
+   ],
+   [
+    80,
+    133
+   ],
+   [
+    196,
+    207
+   ],
+   [
+    213,
+    283
+   ],
+   [
+    346,
+    394
+   ],
+   [
+    424,
+    424
+   ],
+   [
+    435,
+    439
+   ],
+   [
+    442,
+    449
+   ],
+   [
+    512,
+    646
+   ],
+   [
+    668,
+    668
+   ],
+   [
+    674,
+    674
+   ],
+   [
+    740,
+    745
+   ],
+   [
+    899,
+    911
+   ],
+   [
+    923,
+    934
+   ],
+   [
+    949,
+    958
+   ],
+   [
+    988,
+    1016
+   ],
+   [
+    1041,
+    1051
+   ],
+   [
+    1057,
+    1061
+   ],
+   [
+    1089,
+    1134
+   ],
+   [
+    1138,
+    1168
+   ],
+   [
+    1195,
+    1244
+   ],
+   [
+    1301,
+    1356
+   ]
+  ],
+  "uncovered": [],
+  "invisible_rows": [
+   [
+    "A033",
+    "663\u2013665"
+   ],
+   [
+    "A034",
+    "665\u2013667"
+   ],
+   [
+    "A037",
+    "669\u2013671"
+   ],
+   [
+    "A038",
+    "669\u2013671"
+   ],
+   [
+    "A039",
+    "671\u2013673"
+   ],
+   [
+    "A040",
+    "671\u2013673"
+   ],
+   [
+    "A044",
+    "676\u2013678"
+   ],
+   [
+    "A048",
+    "754\u2013759"
+   ],
+   [
+    "A049",
+    "756\u2013768"
+   ],
+   [
+    "A050",
+    "756\u2013768"
+   ],
+   [
+    "A051",
+    "783\u2013790"
+   ]
+  ],
+  "changed_frames": 612
+ },
+ "dec22_mapping": [
+  [
+   "U1-01",
+   "Screen powers up: green glow brightens, then settles a little",
+   "A001, A002, A003, A004",
+   "frame overlap"
+  ],
+  [
+   "U1-02",
+   "Green light spills onto the terminal case (power-up)",
+   "A001, A002, A003, A004",
+   "frame overlap"
+  ],
+  [
+   "U1-03",
+   "\"LLM\" types onto the screen, left to right",
+   "A001, A002, A003, A004",
+   "frame overlap"
+  ],
+  [
+   "U1-04",
+   "WORDS grows and flies in from the dictionary",
+   "A001, A002, A003, A004",
+   "frame overlap"
+  ],
+  [
+   "U1-05",
+   "WORDS bounce 1 (biggest)",
+   "A009, A010, A011",
+   "frame overlap"
+  ],
+  [
+   "U1-06",
+   "NUMBERS grows and flies in from the screen",
+   "A009, A010, A011",
+   "frame overlap"
+  ],
+  [
+   "U1-07",
+   "WORDS bounce 2",
+   "A009, A010, A011",
+   "frame overlap"
+  ],
+  [
+   "U1-08",
+   "WORDS bounce 3 (smallest), lands",
+   "A009, A011",
+   "frame overlap"
+  ],
+  [
+   "U1-09",
+   "NUMBERS bounce 1",
+   "A009, A011",
+   "frame overlap"
+  ],
+  [
+   "U1-10",
+   "NUMBERS bounce 2",
+   "A011",
+   "frame overlap"
+  ],
+  [
+   "U1-11",
+   "NUMBERS bounce 3, lands",
+   "A011",
+   "frame overlap"
+  ],
+  [
+   "U1-12",
+   "Dictionary page 1 turns",
+   "A010, A012, A013, A014",
+   "frame overlap"
+  ],
+  [
+   "U1-13",
+   "Dictionary page 2 turns",
+   "A012, A013, A014, A015",
+   "frame overlap"
+  ],
+  [
+   "U1-14",
+   "NUMBERS shrinks away",
+   "A012, A013, A014, A015",
+   "frame overlap"
+  ],
+  [
+   "U1-15",
+   "Dictionary page 3 turns",
+   "A012, A013, A014, A015",
+   "frame overlap"
+  ],
+  [
+   "U1-16",
+   "ENGLISH grows and flies off the dictionary",
+   "A014, A016, A017, A018",
+   "frame overlap"
+  ],
+  [
+   "U1-17",
+   "ENGLISH bounce 1",
+   "A019",
+   "frame overlap"
+  ],
+  [
+   "U1-18",
+   "ENGLISH bounce 2",
+   "A019",
+   "frame overlap"
+  ],
+  [
+   "U1-19",
+   "ENGLISH bounce 3, lands",
+   "A019",
+   "frame overlap"
+  ],
+  [
+   "U1-20",
+   "ENGLISH shrinks away",
+   "A018, A020, A021, A022",
+   "frame overlap"
+  ],
+  [
+   "U1-21",
+   "Green curly arrow draws from WORDS",
+   "A018, A020, A021, A022",
+   "frame overlap"
+  ],
+  [
+   "U1-22",
+   "\"1, 2, 3\u2026\" grows and flies in from the screen",
+   "A018, A020, A021, A022",
+   "frame overlap"
+  ],
+  [
+   "U1-23",
+   "Arrowhead pops on",
+   "A020, A022, A023",
+   "frame overlap"
+  ],
+  [
+   "U1-24",
+   "\"1, 2, 3\u2026\" bounce 1",
+   "A020, A022, A023",
+   "frame overlap"
+  ],
+  [
+   "U1-25",
+   "\"1, 2, 3\u2026\" bounce 2",
+   "A022",
+   "frame overlap"
+  ],
+  [
+   "U1-26",
+   "\"1, 2, 3\u2026\" bounce 3, lands",
+   "A022",
+   "frame overlap"
+  ],
+  [
+   "U1-27",
+   "Arrow erases from its tail",
+   "A022",
+   "frame overlap"
+  ],
+  [
+   "U1-28",
+   "Arrowhead shrinks away",
+   "A023 (second burst)",
+   "manual (frames moved by the Dec 22 retime)"
+  ],
+  [
+   "U1-29",
+   "Screen glow pulses brighter, then settles",
+   "A001, A002, A003, A004",
+   "frame overlap"
+  ],
+  [
+   "U1-30",
+   "Green spill on the case pulses with the screen",
+   "A001, A002, A003, A004",
+   "frame overlap"
+  ],
+  [
+   "U1-31",
+   "Paper card grows and drops onto the desk",
+   "A025, A026, A027",
+   "frame overlap"
+  ],
+  [
+   "U1-32",
+   "Pencil appears above the card",
+   "A025, A026, A027",
+   "frame overlap"
+  ],
+  [
+   "U1-33",
+   "Pencil lowers onto the paper",
+   "A025, A026, A027",
+   "frame overlap"
+  ],
+  [
+   "U1-34",
+   "Pencil draws one wavy line",
+   "A025, A026, A027, A028",
+   "frame overlap"
+  ],
+  [
+   "U1-35",
+   "Pencil lifts and moves aside",
+   "A029, A030, A031",
+   "frame overlap"
+  ],
+  [
+   "U1-36",
+   "Orange ring pops in at the end of the line",
+   "A029, A030, A031",
+   "frame overlap"
+  ],
+  [
+   "U1-37",
+   "Top dashed line draws (6 dashes)",
+   "A029, A030, A032",
+   "frame overlap"
+  ],
+  [
+   "U1-38",
+   "Orange ring pulses (grows 9%, then back)",
+   "A029, A030, A032",
+   "frame overlap"
+  ],
+  [
+   "U1-39",
+   "Orange ring glows brighter, then fades back",
+   "A029, A030, A032, A033",
+   "frame overlap"
+  ],
+  [
+   "U1-40",
+   "Bottom dashed line draws (6 dashes)",
+   "A029, A030, A032",
+   "frame overlap"
+  ],
+  [
+   "U1-41",
+   "\"LLM\" fades off the screen",
+   "A045",
+   "manual (frames moved by the Dec 22 retime)"
+  ],
+  [
+   "U1-42",
+   "WORDS dims to a darker green",
+   "no longer happens: keys flattened (section 9)",
+   "manual (frames moved by the Dec 22 retime)"
+  ],
+  [
+   "U1-43",
+   "Screen copies the pencil line: a curve draws across",
+   "A046, A047",
+   "manual (frames moved by the Dec 22 retime)"
+  ],
+  [
+   "U1-44",
+   "Orange ring pops in where the line splits",
+   "A048",
+   "manual (frames moved by the Dec 22 retime)"
+  ],
+  [
+   "U1-45",
+   "Two branches draw out from the split (up and down)",
+   "A045, A046",
+   "frame overlap"
+  ],
+  [
+   "U1-46",
+   "Yellow \"next step\" dot pops in at the end of the top branch",
+   "A045, A046, A047",
+   "frame overlap"
+  ],
+  [
+   "U1-47",
+   "WORDS brightens back to seafoam",
+   "no longer happens: keys flattened (section 9)",
+   "manual (frames moved by the Dec 22 retime)"
+  ],
+  [
+   "U1-48",
+   "WORDS pulses (grows 10%, then back)",
+   "A008 (third burst)",
+   "manual (frames moved by the Dec 22 retime)"
+  ],
+  [
+   "U1-49",
+   "A gold shine sweeps across \"1, 2, 3\u2026\"",
+   "A052",
+   "manual (frames moved by the Dec 22 retime)"
+  ],
+  [
+   "U1-50",
+   "Light bulb grows into view above the terminal",
+   "A008",
+   "frame overlap"
+  ],
+  [
+   "U1-51",
+   "Bulb warms up and glows brighter",
+   "A008",
+   "frame overlap"
+  ],
+  [
+   "U1-52",
+   "Warm amber light spills onto the terminal case",
+   "A008",
+   "frame overlap"
+  ],
+  [
+   "U1-53",
+   "Window daylight brightens, then settles back",
+   "A052, A053, A054, A055",
+   "frame overlap"
+  ],
+  [
+   "U1-54",
+   "LANGUAGE MODELS sign grows and drops onto the back bench",
+   "A052, A053, A054, A055",
+   "frame overlap"
+  ],
+  [
+   "U1-55",
+   "Sign bounce 1",
+   "A053, A054, A055, A056",
+   "frame overlap"
+  ],
+  [
+   "U1-56",
+   "Sign bounce 2, lands",
+   "A053, A054, A055, A056",
+   "frame overlap"
+  ],
+  [
+   "U1-57",
+   "Amber spill on the case fades out",
+   "A060, A061",
+   "frame overlap"
+  ],
+  [
+   "U1-58",
+   "Bulb cools; its hot glint dims",
+   "A060, A061",
+   "frame overlap"
+  ],
+  [
+   "U1-59",
+   "Six light rays retract into the bulb",
+   "A060, A061",
+   "frame overlap"
+  ],
+  [
+   "U1-60",
+   "Fork diagram shrinks away",
+   "A060, A061",
+   "frame overlap"
+  ],
+  [
+   "U1-61",
+   "\"Google\" wipes onto the screen, top to bottom",
+   "A060, A061",
+   "frame overlap"
+  ],
+  [
+   "U1-62",
+   "Bulb shrinks away",
+   "A046, A054, A055, A056",
+   "frame overlap"
+  ],
+  [
+   "U1-63",
+   "Card (with line and pencil) shrinks away",
+   "A046, A054, A055, A056",
+   "frame overlap"
+  ],
+  [
+   "U1-64",
+   "WORDS shrinks away",
+   "A069",
+   "frame overlap"
+  ],
+  [
+   "U1-65",
+   "\"1, 2, 3\u2026\" shrinks away",
+   "A069",
+   "frame overlap"
+  ],
+  [
+   "U1-66",
+   "\"Google\" fades off the screen",
+   "A070",
+   "manual (frames moved by the Dec 22 retime)"
+  ],
+  [
+   "U1-67",
+   "Screen dims back to standby",
+   "A005 (third burst)",
+   "manual (frames moved by the Dec 22 retime)"
+  ],
+  [
+   "U1-68",
+   "Sign shrinks away",
+   "A061 (second burst)",
+   "manual (frames moved by the Dec 22 retime)"
+  ],
+  [
+   "U1-69",
+   "Spine unfolds to full height as it closes",
+   "A008, A021, A027, A053",
+   "frame overlap"
+  ],
+  [
+   "U1-70",
+   "Dictionary cover swings up and closes",
+   "A008, A021, A027, A053",
+   "frame overlap"
+  ],
+  [
+   "U1-71",
+   "Pages press flat inside the closing book",
+   "A008, A021, A027, A053",
+   "frame overlap"
+  ],
+  [
+   "U1-72",
+   "Empty tray drops in from above and lands (shadow first)",
+   "A005, A061, A070, A071",
+   "frame overlap"
+  ],
+  [
+   "U1-73",
+   "Camera pushes in and tilts down toward the tray (continues into Unit 2)",
+   "A077, A078",
+   "frame overlap"
+  ]
+ ],
+ "observations": [
+  "LANGUAGE MODELS sign: object `B007 | LANGUAGE MODELS` (text) under empty `B007 | On the back bench`. It drops in at f985\u20131016 (location, 32 keys per channel on consecutive frames) and scales to zero at f1123\u20131136; frames 1140 and 1290 of the delivered film show the back bench empty. Standing rule (Dec 22): the sign appears in Unit 1 and never disappears.",
+  "Grouping: one empty `Workshop | CRT terminal and keyboard` parents 200 objects including the screen words (LLM, Google), the Echo fork lines, the lamp, rays and the \"Two possibilities\" card; the room empty parents 390 objects. The set is built inside this file, not linked from the shared kit workshop set (PIPE-UNIFY RD-SET-U1).",
+  "Library use: 0 linked libraries, 0 node groups, 0 images. All 97 materials are local; several animated materials are shared by 2\u201320 objects (CRT casing fade A001\u2013A006, A055\u2013A059).",
+  "Per-frame baked keys (8+ consecutive frame keys) on 13 rows: desk-word location/scale arcs A008\u2013A011, A018/A019, A021/A022, sign drop A060, tray drop A077/A078, camera move A079/A080 (58 keys per channel).",
+  "Pencil A029/A030: 255 keys over f523\u2013646 (marked sparse only because no 8 consecutive integer-frame keys; keys sit on sub-frames).",
+  "No constraints, drivers or NLA anywhere; one load_post handler `_on_blendfile_load_post` registered from an embedded text; 5 embedded texts (4 font licences + START HERE).",
+  "World: plain black colour, nodes off; background is room geometry lit by emission/diffuse materials, one light object, one camera.",
+  "Render: Cycles CPU, 3 samples, no denoise, 0 bounces, 5 transparent, persistent data on, filter 1.5 (kit preset says 1.15: compare).",
+  "Audio: 10 packed sound strips in the file (1 music, 9 voice).",
+  "30 keyed-but-constant channels remain (section 9)."
+ ],
+ "completeness_score": 92,
+ "counts_by_category": {
+  "Book": 1,
+  "Camera": 1,
+  "Card / pencil / arrow": 3,
+  "Desk word / lettering": 4,
+  "Light / lamp": 1,
+  "Other": 18,
+  "Workshop set": 4
+ },
+ "anim_by_owner": {
+  "shader nodes": 18,
+  "object": 31,
+  "shape keys": 7,
+  "curve data": 24
+ }
+}

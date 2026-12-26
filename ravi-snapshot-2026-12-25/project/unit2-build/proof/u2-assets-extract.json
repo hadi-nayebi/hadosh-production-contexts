@@ -1,0 +1,332 @@
+{
+ "job": "U2-ASSETS",
+ "source": "/home/hatch/workspace/projects/section-zero-blender/unit2-ravi-v1/work/project/opening/Picture-02-FIX1.blend",
+ "source_sha256": "c4b010e9f017fc9079c18d8abdc0609f1ec9ce26eaf5ba61e5057a8ea78500ce",
+ "output": "/home/hatch/workspace/projects/section-zero-blender/unit2-build/assets/u2_props.blend",
+ "output_sha256": "234bb5e748006b0a513fb68edd5ab4d04b6006e7375704543825c0b280df5309",
+ "objects": 551,
+ "collections": {
+  "u2_props:02.01   /   The assignments": "U2 | 02.01   /   The assignments",
+  "u2_props:02.02   /   Twice belongs to the numbers": "U2 | 02.02   /   Twice belongs to the numbers",
+  "u2_props:02.03   /   Size and era": "U2 | 02.03   /   Size and era",
+  "u2_props:05  \u2022  Terminal & keyboard": "U2 | 05  \u2022  Terminal & keyboard",
+  "u2_props:06  \u2022  B007   /   The idea": "U2 | 06  \u2022  B007   /   The idea",
+  "u2_props:07  \u2022  B001\u201303   /   The task": "U2 | 07  \u2022  B001\u201303   /   The task",
+  "u2_props:Printed surfaces": "U2 | Printed surfaces"
+ },
+ "animated_root": {
+  "collection": "U2 | props",
+  "groups": [
+   "u2_props:02.01   /   The assignments",
+   "u2_props:02.02   /   Twice belongs to the numbers",
+   "u2_props:02.03   /   Size and era",
+   "u2_props:Printed surfaces"
+  ],
+  "objects": 546
+ },
+ "labels": [
+  {
+   "object": "Ink | SIZE",
+   "body": "SIZE",
+   "frame": 1597,
+   "material": "Inlay | #00595B",
+   "cap_px_before": 24.88,
+   "cap_px_after": 16.02,
+   "target_px": 16.0,
+   "scale_factor": 0.6432
+  },
+  {
+   "object": "Ink | canoe",
+   "body": "canoe",
+   "frame": 50,
+   "material": "ID | canoe lettering",
+   "cap_px_before": 25.08,
+   "cap_px_after": 20.04,
+   "target_px": 20.0,
+   "scale_factor": 0.7973
+  },
+  {
+   "object": "Ink | canoe.001",
+   "body": "canoe",
+   "frame": 813,
+   "material": "Trade | canoe lettering",
+   "cap_px_before": 26.16,
+   "cap_px_after": 20.04,
+   "target_px": 20.0,
+   "scale_factor": 0.7644
+  },
+  {
+   "object": "Ink | canoe.002",
+   "body": "canoe",
+   "frame": 1527,
+   "material": "Ordinal | canoe lettering",
+   "cap_px_before": 25.85,
+   "cap_px_after": 20.04,
+   "target_px": 20.0,
+   "scale_factor": 0.7737
+  },
+  {
+   "object": "Ink | galleon",
+   "body": "galleon",
+   "frame": 120,
+   "material": "ID | galleon lettering",
+   "cap_px_before": 25.64,
+   "cap_px_after": 20.01,
+   "target_px": 20.0,
+   "scale_factor": 0.7801
+  },
+  {
+   "object": "Ink | galleon.001",
+   "body": "galleon",
+   "frame": 729,
+   "material": "Trade | galleon lettering",
+   "cap_px_before": 25.14,
+   "cap_px_after": 20.02,
+   "target_px": 20.0,
+   "scale_factor": 0.7955
+  },
+  {
+   "object": "Ink | galleon.002",
+   "body": "galleon",
+   "frame": 1569,
+   "material": "Ordinal | galleon lettering",
+   "cap_px_before": 25.1,
+   "cap_px_after": 20.01,
+   "target_px": 20.0,
+   "scale_factor": 0.7969
+  },
+  {
+   "object": "Ink | larger",
+   "body": "LARGER",
+   "frame": 1597,
+   "material": "Size | larger",
+   "cap_px_before": 25.01,
+   "cap_px_after": 16.02,
+   "target_px": 16.0,
+   "scale_factor": 0.6398
+  },
+  {
+   "object": "Ink | smaller",
+   "body": "SMALLER",
+   "frame": 1597,
+   "material": "Size | smaller",
+   "cap_px_before": 25.01,
+   "cap_px_after": 16.02,
+   "target_px": 16.0,
+   "scale_factor": 0.6398
+  },
+  {
+   "object": "Ink | yacht",
+   "body": "yacht",
+   "frame": 85,
+   "material": "ID | yacht lettering",
+   "cap_px_before": 25.94,
+   "cap_px_after": 20.02,
+   "target_px": 20.0,
+   "scale_factor": 0.7709
+  },
+  {
+   "object": "Ink | yacht.001",
+   "body": "yacht",
+   "frame": 757,
+   "material": "Trade | yacht lettering",
+   "cap_px_before": 26.2,
+   "cap_px_after": 20.02,
+   "target_px": 20.0,
+   "scale_factor": 0.7634
+  },
+  {
+   "object": "Ink | yacht.002",
+   "body": "yacht",
+   "frame": 1548,
+   "material": "Ordinal | yacht lettering",
+   "cap_px_before": 25.86,
+   "cap_px_after": 20.02,
+   "target_px": 20.0,
+   "scale_factor": 0.7734
+  }
+ ],
+ "fade_materials": {
+  "Inlay | #7F381C": "added",
+  "Inlay | #EAA749": "added",
+  "Inlay | #FFE497": "added",
+  "Inlay | #965223": "added",
+  "Inlay | #BC712F": "added",
+  "Inlay | #EBA95C": "added",
+  "Inlay | #C67D39": "added",
+  "Inlay | #D9934F": "added",
+  "Inlay | #0D3133": "added",
+  "Inlay | #00585A": "added",
+  "Inlay | #753D26": "added",
+  "Inlay | #B96D38": "added",
+  "Inlay | #924A21": "added",
+  "Inlay | #F8CB77": "added"
+ },
+ "fade_properties": {
+  "B016 | Walnut cover": "added",
+  "Porcelain pin.043": "added",
+  "Porcelain pin.044": "added",
+  "Porcelain pin.045": "added",
+  "Porcelain pin.046": "added",
+  "Porcelain pin.047": "added",
+  "Porcelain pin.048": "added",
+  "Screw | slot": "added",
+  "Screw | slot.001": "added",
+  "Veneer | flame": "added",
+  "Veneer | flame.001": "added",
+  "Veneer | flame.002": "added",
+  "Veneer | flame.003": "added",
+  "Veneer | flame.004": "added",
+  "Veneer | flame.005": "added",
+  "Veneer | flame.006": "added",
+  "Veneer | flame.007": "added",
+  "Veneer | flame.008": "added",
+  "Veneer | flame.009": "added",
+  "Veneer | flame.010": "added",
+  "Veneer | flame.011": "added",
+  "Walnut | honey face": "added",
+  "Walnut | inset rail": "added",
+  "Walnut | inset rail.001": "added",
+  "Walnut | inset rail.002": "added",
+  "Walnut | inset rail.003": "added",
+  "Walnut | return": "added",
+  "Walnut | roll": "added",
+  "Walnut | stringing": "added",
+  "Walnut | stringing.001": "added"
+ },
+ "look_materials": {
+  "ID | yacht glaze|Body|0": [
+   "look|ID | yacht glaze|Body|0|0",
+   "look|ID | yacht glaze|Body|0|1",
+   "look|ID | yacht glaze|Body|0|2"
+  ],
+  "ID | yacht glaze|Bounce|0": [
+   "look|ID | yacht glaze|Bounce|0|0",
+   "look|ID | yacht glaze|Bounce|0|1",
+   "look|ID | yacht glaze|Bounce|0|2"
+  ],
+  "ID | yacht lettering|Body|0": [
+   "look|ID | yacht lettering|Body|0|0",
+   "look|ID | yacht lettering|Body|0|1",
+   "look|ID | yacht lettering|Body|0|2"
+  ],
+  "ID | yacht lettering|Bounce|0": [
+   "look|ID | yacht lettering|Bounce|0|0",
+   "look|ID | yacht lettering|Bounce|0|1",
+   "look|ID | yacht lettering|Bounce|0|2"
+  ],
+  "Ordinal | yacht glaze|Body|0": [
+   "look|Ordinal | yacht glaze|Body|0|0",
+   "look|Ordinal | yacht glaze|Body|0|1",
+   "look|Ordinal | yacht glaze|Body|0|2"
+  ],
+  "Ordinal | yacht glaze|Bounce|0": [
+   "look|Ordinal | yacht glaze|Bounce|0|0",
+   "look|Ordinal | yacht glaze|Bounce|0|1",
+   "look|Ordinal | yacht glaze|Bounce|0|2"
+  ],
+  "Ordinal | yacht lettering|Body|0": [
+   "look|Ordinal | yacht lettering|Body|0|0",
+   "look|Ordinal | yacht lettering|Body|0|1",
+   "look|Ordinal | yacht lettering|Body|0|2"
+  ],
+  "Ordinal | yacht lettering|Bounce|0": [
+   "look|Ordinal | yacht lettering|Bounce|0|0",
+   "look|Ordinal | yacht lettering|Bounce|0|1",
+   "look|Ordinal | yacht lettering|Bounce|0|2"
+  ],
+  "Size | larger|Body|0": [
+   "look|Size | larger|Body|0|0",
+   "look|Size | larger|Body|0|1",
+   "look|Size | larger|Body|0|2"
+  ],
+  "Size | larger|Bounce|0": [
+   "look|Size | larger|Bounce|0|0",
+   "look|Size | larger|Bounce|0|1",
+   "look|Size | larger|Bounce|0|2"
+  ],
+  "Size | smaller|Body|0": [
+   "look|Size | smaller|Body|0|0",
+   "look|Size | smaller|Body|0|1",
+   "look|Size | smaller|Body|0|2"
+  ],
+  "Size | smaller|Bounce|0": [
+   "look|Size | smaller|Bounce|0|0",
+   "look|Size | smaller|Bounce|0|1",
+   "look|Size | smaller|Bounce|0|2"
+  ],
+  "Trade | canoe glaze|Body|0": [
+   "look|Trade | canoe glaze|Body|0|0",
+   "look|Trade | canoe glaze|Body|0|1",
+   "look|Trade | canoe glaze|Body|0|2"
+  ],
+  "Trade | canoe glaze|Bounce|0": [
+   "look|Trade | canoe glaze|Bounce|0|0",
+   "look|Trade | canoe glaze|Bounce|0|1",
+   "look|Trade | canoe glaze|Bounce|0|2"
+  ],
+  "Trade | canoe lettering|Body|0": [
+   "look|Trade | canoe lettering|Body|0|0",
+   "look|Trade | canoe lettering|Body|0|1",
+   "look|Trade | canoe lettering|Body|0|2"
+  ],
+  "Trade | canoe lettering|Bounce|0": [
+   "look|Trade | canoe lettering|Bounce|0|0",
+   "look|Trade | canoe lettering|Bounce|0|1",
+   "look|Trade | canoe lettering|Bounce|0|2"
+  ]
+ },
+ "channel_material_owners": {
+  "ID | yacht glaze": 1,
+  "ID | yacht lettering": 1,
+  "Ordinal | yacht glaze": 1,
+  "Ordinal | yacht lettering": 1,
+  "Size | larger": 1,
+  "Size | smaller": 1,
+  "Trade | canoe glaze": 1,
+  "Trade | canoe lettering": 1
+ },
+ "channel_object_owners": 381,
+ "reparented": [
+  [
+   "B001 | LLM",
+   "CRT | glass",
+   0.0,
+   0.0
+  ],
+  [
+   "B007 | Amber spill",
+   "Workshop | CRT terminal and keyboard",
+   0.0,
+   0.0
+  ],
+  [
+   "B007 | Google",
+   "CRT | glass",
+   0.0,
+   0.0
+  ]
+ ],
+ "fonts": [
+  [
+   "DM Mono Regular",
+   "DMMono_400Regular.ttf"
+  ],
+  [
+   "Fraunces Bold.001",
+   "Fraunces_700Bold-merged.ttf"
+  ],
+  [
+   "Lora Bold",
+   "Lora_700Bold.ttf"
+  ],
+  [
+   "Oswald Bold",
+   "Oswald_700Bold.ttf"
+  ],
+  [
+   "Oswald Bold.001",
+   "Oswald_700Bold.ttf"
+  ]
+ ]
+}

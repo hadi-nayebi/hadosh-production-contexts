@@ -1,0 +1,1550 @@
+{
+ "summary": {
+  "LINK": 629,
+  "OVERRIDE": 17,
+  "LOCAL": 20,
+  "MISMATCH": 36,
+  "UNIT_CAMERA": 1
+ },
+ "classes": {
+  "Atelier \u2022 room": "LINK",
+  "B001 | LLM": "LINK",
+  "B002 | turning leaf 1": "OVERRIDE",
+  "B002 | turning leaf 2": "OVERRIDE",
+  "B002 | turning leaf 3": "OVERRIDE",
+  "B006 | Two possibilities": "OVERRIDE",
+  "B006 | next step": "OVERRIDE",
+  "B007 | Amber spill": "LOCAL",
+  "B007 | Google": "LOCAL",
+  "B007 | LANGUAGE MODELS": "MISMATCH",
+  "B007 | Lamp": "LOCAL",
+  "B007 | On the back bench": "OVERRIDE",
+  "B008 | Tray \u2022 drop": "OVERRIDE",
+  "B008 | Tray \u2022 fluted stoneware": "MISMATCH",
+  "B008 | closing hinge": "OVERRIDE",
+  "Back bench | edge": "LINK",
+  "Back bench | maple": "LINK",
+  "Back bench | shadow": "LINK",
+  "Bench drawer": "LINK",
+  "Bench drawer.001": "LINK",
+  "Bench drawer.002": "LINK",
+  "Bench leg": "LINK",
+  "Bench leg.001": "LINK",
+  "Bench leg.002": "LINK",
+  "Bench leg.003": "LINK",
+  "Bench stretcher": "LINK",
+  "Binding | silk bookmark": "LINK",
+  "Binding | spine": "OVERRIDE",
+  "Bookcase nosing": "LINK",
+  "Bookcase nosing.001": "LINK",
+  "Bookcase nosing.002": "LINK",
+  "Bookcase side": "LINK",
+  "Bookcase side.001": "LINK",
+  "Bookcase side.002": "LINK",
+  "Brush 0": "LINK",
+  "Brush 1": "LINK",
+  "Brush 2": "LINK",
+  "Brush 3": "LINK",
+  "Brush 4": "LINK",
+  "Brush 5": "LINK",
+  "Brush 6": "LINK",
+  "Brush 7": "LINK",
+  "Brush 8": "LINK",
+  "Brush pot": "LINK",
+  "Brush \u2022 bristles": "LINK",
+  "Brush \u2022 bristles.001": "LINK",
+  "Brush \u2022 bristles.002": "LINK",
+  "Brush \u2022 bristles.003": "LINK",
+  "Brush \u2022 bristles.004": "LINK",
+  "Brush \u2022 bristles.005": "LINK",
+  "Brush \u2022 bristles.006": "LINK",
+  "Brush \u2022 bristles.007": "LINK",
+  "Brush \u2022 bristles.008": "LINK",
+  "Brush \u2022 ferrule": "LINK",
+  "Brush \u2022 ferrule.001": "LINK",
+  "Brush \u2022 ferrule.002": "LINK",
+  "Brush \u2022 ferrule.003": "LINK",
+  "Brush \u2022 ferrule.004": "LINK",
+  "Brush \u2022 ferrule.005": "LINK",
+  "Brush \u2022 ferrule.006": "LINK",
+  "Brush \u2022 ferrule.007": "LINK",
+  "Brush \u2022 ferrule.008": "LINK",
+  "Brush \u2022 handle": "LINK",
+  "Brush \u2022 handle.001": "LINK",
+  "Brush \u2022 handle.002": "LINK",
+  "Brush \u2022 handle.003": "LINK",
+  "Brush \u2022 handle.004": "LINK",
+  "Brush \u2022 handle.005": "LINK",
+  "Brush \u2022 handle.006": "LINK",
+  "Brush \u2022 handle.007": "LINK",
+  "Brush \u2022 handle.008": "LINK",
+  "CRT | air intake": "LINK",
+  "CRT | air intake.001": "LINK",
+  "CRT | air intake.002": "LINK",
+  "CRT | air intake.003": "LINK",
+  "CRT | air intake.004": "LINK",
+  "CRT | air intake.005": "LINK",
+  "CRT | air intake.006": "LINK",
+  "CRT | air intake.007": "LINK",
+  "CRT | air intake.008": "LINK",
+  "CRT | air intake.009": "LINK",
+  "CRT | bevel lip": "LINK",
+  "CRT | cream housing": "LINK",
+  "CRT | dial 1 trim 0": "LINK",
+  "CRT | dial 1 trim 1": "LINK",
+  "CRT | dial 1 trim 2": "LINK",
+  "CRT | dial 1 trim 3": "LINK",
+  "CRT | dial 2 trim 0": "LINK",
+  "CRT | dial 2 trim 1": "LINK",
+  "CRT | dial 2 trim 2": "LINK",
+  "CRT | dial 2 trim 3": "LINK",
+  "CRT | dial index": "LINK",
+  "CRT | dial index.001": "LINK",
+  "CRT | face gasket": "LINK",
+  "CRT | glass": "LINK",
+  "CRT | grille 01": "LINK",
+  "CRT | grille 02": "LINK",
+  "CRT | grille 03": "LINK",
+  "CRT | grille 04": "LINK",
+  "CRT | grille 05": "LINK",
+  "CRT | grille 06": "LINK",
+  "CRT | non-slip foot": "LINK",
+  "CRT | non-slip foot.001": "LINK",
+  "CRT | non-slip foot.002": "LINK",
+  "CRT | non-slip foot.003": "LINK",
+  "CRT | pilot bezel": "LINK",
+  "CRT | pilot light": "LINK",
+  "CRT | pitched enclosure": "LINK",
+  "CRT | plinth": "LINK",
+  "CRT | plinth trim": "LINK",
+  "CRT | power recess": "LINK",
+  "CRT | power switch": "LINK",
+  "CRT | screen surround": "LINK",
+  "CRT | shadow recess": "LINK",
+  "CRT | shell gasket": "LINK",
+  "CRT | strip": "LINK",
+  "CRT | swivel mount": "LINK",
+  "CRT | tapered rear hood": "LINK",
+  "CRT | turntable": "LINK",
+  "Camera | Wide \u2192 Tray": "UNIT_CAMERA",
+  "Cherry | apron": "LINK",
+  "Cherry | brass inlay": "LINK",
+  "Cherry | hardwood bench surface": "LINK",
+  "Cover | Dictionary": "MISMATCH",
+  "Cover | English": "MISMATCH",
+  "Cover | fleuron": "MISMATCH",
+  "Cover | fleuron.001": "MISMATCH",
+  "Cover | fleuron.002": "MISMATCH",
+  "Cover | fleuron.003": "MISMATCH",
+  "Cover | gilt edge": "MISMATCH",
+  "Cover | gilt edge.001": "MISMATCH",
+  "Cover | gilt edge.002": "MISMATCH",
+  "Cover | gilt edge.003": "MISMATCH",
+  "Cover | gilt upright": "MISMATCH",
+  "Cover | gilt upright.001": "MISMATCH",
+  "Cover | gilt upright.002": "MISMATCH",
+  "Cover | gilt upright.003": "MISMATCH",
+  "Cover | ornament": "MISMATCH",
+  "Cover | ornament.001": "MISMATCH",
+  "Cupboard interior": "LINK",
+  "Dictionary | Left board": "LINK",
+  "Dictionary | Left endpaper": "LINK",
+  "Dictionary | Left signatures": "OVERRIDE",
+  "Dictionary | Left typeset leaf": "OVERRIDE",
+  "Dictionary | Right board": "MISMATCH",
+  "Dictionary | Right endpaper": "MISMATCH",
+  "Dictionary | Right signatures": "OVERRIDE",
+  "Dictionary | Right typeset leaf": "OVERRIDE",
+  "Dictionary | lift or move this root": "LINK",
+  "Dictionary | recto": "MISMATCH",
+  "Drawer face": "LINK",
+  "Drawer face.001": "LINK",
+  "Drawer face.002": "LINK",
+  "Drawer knob": "LINK",
+  "Drawer knob.001": "LINK",
+  "Drawer knob.002": "LINK",
+  "Drawer knob.003": "LINK",
+  "Drawer knob.004": "LINK",
+  "Drawer knob.005": "LINK",
+  "Drawer knob.006": "LINK",
+  "Drawer knob.007": "LINK",
+  "Drawer knob.008": "LINK",
+  "Drawer knob.009": "LINK",
+  "Drawer knob.010": "LINK",
+  "Drawer knob.011": "LINK",
+  "Drawer knob.012": "LINK",
+  "Drawer knob.013": "LINK",
+  "Drawer knob.014": "LINK",
+  "Echo | fork": "OVERRIDE",
+  "Echo | fork.001": "OVERRIDE",
+  "Echo | junction": "OVERRIDE",
+  "Echo | opening": "OVERRIDE",
+  "Ferrule": "LINK",
+  "Ferrule.001": "LINK",
+  "Ferrule.002": "LINK",
+  "Ferrule.003": "LINK",
+  "Ferrule.004": "LINK",
+  "Ferrule.005": "LINK",
+  "Ferrule.006": "LINK",
+  "Ferrule.007": "LINK",
+  "Ferrule.008": "LINK",
+  "Field guide": "LINK",
+  "Field guide.001": "LINK",
+  "Field guide.002": "LINK",
+  "Field guide.003": "LINK",
+  "Field guide.004": "LINK",
+  "Fitted planks": "LINK",
+  "Fitted planks.001": "LINK",
+  "Fitted planks.002": "LINK",
+  "Fitted planks.003": "LINK",
+  "Fitted planks.004": "LINK",
+  "Foot ring": "LINK",
+  "Foot ring.001": "LINK",
+  "Foot ring.002": "LINK",
+  "Garden light": "LINK",
+  "Garden \u00b7 sunlit canopy": "LINK",
+  "Garden \u00b7 sunlit canopy.001": "LINK",
+  "Garden \u00b7 sunlit canopy.002": "LINK",
+  "Garden \u00b7 sunlit canopy.003": "LINK",
+  "Garden \u00b7 sunlit canopy.004": "LINK",
+  "Garden \u00b7 sunlit canopy.005": "LINK",
+  "Garden \u00b7 sunlit canopy.006": "LINK",
+  "Garden \u00b7 sunlit canopy.007": "LINK",
+  "Garden \u00b7 sunlit canopy.008": "LINK",
+  "Garden \u00b7 sunlit canopy.009": "LINK",
+  "Garden \u00b7 sunlit canopy.010": "LINK",
+  "Garden \u00b7 sunlit canopy.011": "LINK",
+  "Garden \u00b7 sunlit canopy.012": "LINK",
+  "Garden \u00b7 sunlit canopy.013": "LINK",
+  "Garden \u00b7 sunlit canopy.014": "LINK",
+  "Garden \u00b7 sunlit canopy.015": "LINK",
+  "Garden \u00b7 sunlit canopy.016": "LINK",
+  "Garden \u00b7 sunlit canopy.017": "LINK",
+  "Garden \u00b7 sunlit canopy.018": "LINK",
+  "Garden \u00b7 sunlit canopy.019": "LINK",
+  "Garden \u00b7 sunlit canopy.020": "LINK",
+  "Garden \u00b7 sunlit canopy.021": "LINK",
+  "Garden \u00b7 sunlit canopy.022": "LINK",
+  "Garden \u00b7 sunlit canopy.023": "LINK",
+  "Garden \u00b7 sunlit canopy.024": "LINK",
+  "Garden \u00b7 sunlit canopy.025": "LINK",
+  "Garden \u00b7 sunlit canopy.026": "LINK",
+  "Garden \u00b7 sunlit canopy.027": "LINK",
+  "Garden \u00b7 sunlit canopy.028": "LINK",
+  "Garden \u00b7 sunlit canopy.029": "LINK",
+  "Garden \u00b7 sunlit canopy.030": "LINK",
+  "Garden \u00b7 sunlit canopy.031": "LINK",
+  "Garden \u00b7 sunlit canopy.032": "LINK",
+  "Garden \u00b7 sunlit canopy.033": "LINK",
+  "Garden \u00b7 sunlit canopy.034": "LINK",
+  "Garden \u00b7 sunlit canopy.035": "LINK",
+  "Garden \u00b7 sunlit canopy.036": "LINK",
+  "Garden \u00b7 sunlit canopy.037": "LINK",
+  "Garden \u00b7 sunlit canopy.038": "LINK",
+  "Garden \u00b7 sunlit canopy.039": "LINK",
+  "Garden \u00b7 sunlit canopy.040": "LINK",
+  "Garden \u00b7 sunlit canopy.041": "LINK",
+  "Garden \u00b7 sunlit canopy.042": "LINK",
+  "Garden \u00b7 sunlit canopy.043": "LINK",
+  "Garden \u00b7 sunlit canopy.044": "LINK",
+  "Garden \u00b7 sunlit canopy.045": "LINK",
+  "Garden \u00b7 sunlit canopy.046": "LINK",
+  "Garden \u00b7 sunlit canopy.047": "LINK",
+  "Garden \u00b7 sunlit canopy.048": "LINK",
+  "Garden \u00b7 sunlit canopy.049": "LINK",
+  "Garden \u00b7 sunlit canopy.050": "LINK",
+  "Garden \u00b7 sunlit canopy.051": "LINK",
+  "Garden \u00b7 sunlit canopy.052": "LINK",
+  "Garden \u00b7 sunlit canopy.053": "LINK",
+  "Garden \u00b7 sunlit canopy.054": "LINK",
+  "Garden \u00b7 sunlit canopy.055": "LINK",
+  "Garden \u00b7 sunlit canopy.056": "LINK",
+  "Garden \u00b7 sunlit canopy.057": "LINK",
+  "Garden \u00b7 sunlit canopy.058": "LINK",
+  "Garden \u00b7 sunlit canopy.059": "LINK",
+  "Garden \u00b7 sunlit canopy.060": "LINK",
+  "Garden \u00b7 sunlit canopy.061": "LINK",
+  "Garden \u00b7 sunlit canopy.062": "LINK",
+  "Garden \u00b7 sunlit canopy.063": "LINK",
+  "Garden \u00b7 sunlit canopy.064": "LINK",
+  "Garden \u00b7 sunlit canopy.065": "LINK",
+  "Garden \u00b7 sunlit canopy.066": "LINK",
+  "Garden \u00b7 sunlit canopy.067": "LINK",
+  "Garden \u00b7 sunlit canopy.068": "LINK",
+  "Garden \u00b7 sunlit canopy.069": "LINK",
+  "Garden \u00b7 sunlit canopy.070": "LINK",
+  "Garden \u00b7 sunlit canopy.071": "LINK",
+  "Garden \u00b7 sunlit canopy.072": "LINK",
+  "Garden \u00b7 sunlit canopy.073": "LINK",
+  "Garden \u00b7 sunlit canopy.074": "LINK",
+  "Garden \u00b7 sunlit canopy.075": "LINK",
+  "Garden \u00b7 sunlit canopy.076": "LINK",
+  "Garden \u00b7 sunlit canopy.077": "LINK",
+  "Garden \u00b7 sunlit canopy.078": "LINK",
+  "Garden \u00b7 sunlit canopy.079": "LINK",
+  "Garden \u00b7 sunlit canopy.080": "LINK",
+  "Glazed belly": "LINK",
+  "Glazed foot": "LINK",
+  "Glazed lip": "LINK",
+  "Glazed lip.001": "LINK",
+  "Glazed lip.002": "LINK",
+  "Glint": "LOCAL",
+  "Handle": "LINK",
+  "Handle.001": "LINK",
+  "Handle.002": "LINK",
+  "Handle.003": "LINK",
+  "Handle.004": "LINK",
+  "Handle.005": "LINK",
+  "Handle.006": "LINK",
+  "Handle.007": "LINK",
+  "Handle.008": "LINK",
+  "Hanging ivy": "LINK",
+  "Hanging ivy.001": "LINK",
+  "Hanging ivy.002": "LINK",
+  "Hanging ivy.003": "LINK",
+  "Hanging ivy.004": "LINK",
+  "Hanging ivy.005": "LINK",
+  "Hanging ivy.006": "LINK",
+  "Hanging ivy.007": "LINK",
+  "Hanging ivy.008": "LINK",
+  "Hanging ivy.009": "LINK",
+  "Hanging ivy.010": "LINK",
+  "Hanging ivy.011": "LINK",
+  "Hanging ivy.012": "LINK",
+  "Hanging ivy.013": "LINK",
+  "Hanging ivy.014": "LINK",
+  "Hanging ivy.015": "LINK",
+  "Hanging ivy.016": "LINK",
+  "Hanging ivy.017": "LINK",
+  "Hanging ivy.018": "LINK",
+  "Hanging ivy.019": "LINK",
+  "Hanging ivy.020": "LINK",
+  "Hanging ivy.021": "LINK",
+  "Hanging ivy.022": "LINK",
+  "Hanging ivy.023": "LINK",
+  "Ink dish": "LINK",
+  "Ink dish | inside": "LINK",
+  "Interior": "LINK",
+  "Ivy runners": "LINK",
+  "Ivy runners.001": "LINK",
+  "Ivy runners.002": "LINK",
+  "Key | '": "LINK",
+  "Key | ,": "LINK",
+  "Key | -": "LINK",
+  "Key | .": "LINK",
+  "Key | /": "LINK",
+  "Key | 0": "LINK",
+  "Key | 1": "LINK",
+  "Key | 2": "LINK",
+  "Key | 3": "LINK",
+  "Key | 4": "LINK",
+  "Key | 5": "LINK",
+  "Key | 6": "LINK",
+  "Key | 7": "LINK",
+  "Key | 8": "LINK",
+  "Key | 9": "LINK",
+  "Key | ;": "LINK",
+  "Key | =": "LINK",
+  "Key | A": "LINK",
+  "Key | Alt": "LINK",
+  "Key | Alt.001": "LINK",
+  "Key | B": "LINK",
+  "Key | Back": "LINK",
+  "Key | C": "LINK",
+  "Key | Ctrl": "LINK",
+  "Key | Ctrl.001": "LINK",
+  "Key | D": "LINK",
+  "Key | Del": "LINK",
+  "Key | E": "LINK",
+  "Key | ESC": "LINK",
+  "Key | Enter": "LINK",
+  "Key | F": "LINK",
+  "Key | Fn": "LINK",
+  "Key | G": "LINK",
+  "Key | H": "LINK",
+  "Key | I": "LINK",
+  "Key | J": "LINK",
+  "Key | K": "LINK",
+  "Key | L": "LINK",
+  "Key | Lock": "LINK",
+  "Key | M": "LINK",
+  "Key | N": "LINK",
+  "Key | O": "LINK",
+  "Key | P": "LINK",
+  "Key | Q": "LINK",
+  "Key | R": "LINK",
+  "Key | S": "LINK",
+  "Key | Shift": "LINK",
+  "Key | Shift.001": "LINK",
+  "Key | Space": "LINK",
+  "Key | T": "LINK",
+  "Key | Tab": "LINK",
+  "Key | U": "LINK",
+  "Key | V": "LINK",
+  "Key | W": "LINK",
+  "Key | X": "LINK",
+  "Key | Y": "LINK",
+  "Key | Z": "LINK",
+  "Key | [": "LINK",
+  "Key | ]": "LINK",
+  "Keyboard | assembly": "LINK",
+  "Keyboard | cord": "LINK",
+  "Keyboard | num lock": "LINK",
+  "Keyboard | outer casing": "LINK",
+  "Keyboard | status": "LINK",
+  "Keyboard | switch well": "LINK",
+  "Keypad | +": "LINK",
+  "Keypad | .": "LINK",
+  "Keypad | 0": "LINK",
+  "Keypad | 1": "LINK",
+  "Keypad | 2": "LINK",
+  "Keypad | 3": "LINK",
+  "Keypad | 4": "LINK",
+  "Keypad | 5": "LINK",
+  "Keypad | 6": "LINK",
+  "Keypad | 7": "LINK",
+  "Keypad | 8": "LINK",
+  "Keypad | 9": "LINK",
+  "Lamp | fitting": "LOCAL",
+  "Lamp | fitting.001": "LOCAL",
+  "Lamp | fitting.002": "LOCAL",
+  "Lamp | fitting.003": "LOCAL",
+  "Lamp | fitting.004": "LOCAL",
+  "Lamp | opal glass": "LOCAL",
+  "Lamp | spiral": "LOCAL",
+  "Lamp | spiral.001": "LOCAL",
+  "Lamp | spiral.002": "LOCAL",
+  "Lamp | spiral.003": "LOCAL",
+  "Language | glow on bezel": "LINK",
+  "Leaf": "LINK",
+  "Leaf.001": "LINK",
+  "Leaf.002": "LINK",
+  "Leaf.003": "LINK",
+  "Leaf.004": "LINK",
+  "Leaf.005": "LINK",
+  "Leaf.006": "LINK",
+  "Leaf.007": "LINK",
+  "Leaf.008": "LINK",
+  "Leaf.009": "LINK",
+  "Leaf.010": "LINK",
+  "Leaf.011": "LINK",
+  "Leaf.012": "LINK",
+  "Leaf.013": "LINK",
+  "Leaf.014": "LINK",
+  "Leaf.015": "LINK",
+  "Leaf.016": "LINK",
+  "Leaf.017": "LINK",
+  "Leaf.018": "LINK",
+  "Leaf.019": "LINK",
+  "Leaf.020": "LINK",
+  "Leaf.021": "LINK",
+  "Leaf.022": "LINK",
+  "Leaf.023": "LINK",
+  "Leaf.024": "LINK",
+  "Leaf.025": "LINK",
+  "Leaf.026": "LINK",
+  "Leaf.027": "LINK",
+  "Leaf.028": "LINK",
+  "Leaf.029": "LINK",
+  "Leaf.030": "LINK",
+  "Leaf.031": "LINK",
+  "Leaf.032": "LINK",
+  "Leaf.033": "LINK",
+  "Leaf.034": "LINK",
+  "Leaf.035": "LINK",
+  "Leaf.036": "LINK",
+  "Leaf.037": "LINK",
+  "Macro key | F01": "LINK",
+  "Macro key | F02": "LINK",
+  "Macro key | F03": "LINK",
+  "Macro key | F04": "LINK",
+  "Macro key | F05": "LINK",
+  "Macro key | F06": "LINK",
+  "Macro key | F07": "LINK",
+  "Macro key | F08": "LINK",
+  "Macro key | F09": "LINK",
+  "Macro key | F10": "LINK",
+  "Materials cabinet": "LINK",
+  "Models | base": "MISMATCH",
+  "Models | base.001": "MISMATCH",
+  "Models | body": "MISMATCH",
+  "Models | brass pin": "MISMATCH",
+  "Models | brass pin.001": "MISMATCH",
+  "Models | fine keyline": "MISMATCH",
+  "Models | inset": "MISMATCH",
+  "Models | panel": "MISMATCH",
+  "Mortise | endcap": "LINK",
+  "Mortise | endcap.001": "LINK",
+  "Mortise | endcap.002": "LINK",
+  "Mortise | endcap.003": "LINK",
+  "Mortise | plug": "LINK",
+  "Mortise | plug.001": "LINK",
+  "Mortise | plug.002": "LINK",
+  "Mortise | plug.003": "LINK",
+  "Oiled floorboard": "LINK",
+  "Oiled floorboard.001": "LINK",
+  "Oiled floorboard.002": "LINK",
+  "Oiled floorboard.003": "LINK",
+  "Oiled floorboard.004": "LINK",
+  "Oiled floorboard.005": "LINK",
+  "Oiled floorboard.006": "LINK",
+  "Oiled floorboard.007": "LINK",
+  "Oiled floorboard.008": "LINK",
+  "Oiled floorboard.009": "LINK",
+  "Oiled floorboard.010": "LINK",
+  "Oiled floorboard.011": "LINK",
+  "Oiled floorboard.012": "LINK",
+  "Oiled floorboard.013": "LINK",
+  "Oiled floorboard.014": "LINK",
+  "Oiled floorboard.015": "LINK",
+  "Oiled floorboard.016": "LINK",
+  "Oiled floorboard.017": "LINK",
+  "Oiled floorboard.018": "LINK",
+  "Oiled floorboard.019": "LINK",
+  "Painted wall": "LINK",
+  "Panel bead": "LINK",
+  "Panel bead.001": "LINK",
+  "Panel rail": "LINK",
+  "Panel rail.001": "LINK",
+  "Porcelain lid": "LINK",
+  "Porcelain lid.001": "LINK",
+  "Porcelain lid.002": "LINK",
+  "Porcelain lid.003": "LINK",
+  "Porcelain lid.004": "LINK",
+  "Porcelain lid.005": "LINK",
+  "Porcelain lid.006": "LINK",
+  "Porcelain lid.007": "LINK",
+  "Porcelain lid.008": "LINK",
+  "Porcelain lid.009": "LINK",
+  "Print | 0": "LINK",
+  "Print | 1": "LINK",
+  "Print | 2": "LINK",
+  "Print | 3": "LINK",
+  "Print | 4": "LINK",
+  "Print | 5": "LINK",
+  "Print | 6": "LINK",
+  "Print | 7": "LINK",
+  "Print | 8": "LINK",
+  "Print | 9": "LINK",
+  "Print | A": "LINK",
+  "Print | B": "LINK",
+  "Print | C": "LINK",
+  "Print | D": "LINK",
+  "Print | E": "LINK",
+  "Print | F": "LINK",
+  "Print | G": "LINK",
+  "Print | H": "LINK",
+  "Print | I": "LINK",
+  "Print | J": "LINK",
+  "Print | K": "LINK",
+  "Print | L": "LINK",
+  "Print | M": "LINK",
+  "Print | N": "LINK",
+  "Print | O": "LINK",
+  "Print | P": "LINK",
+  "Print | Q": "LINK",
+  "Print | R": "LINK",
+  "Print | S": "LINK",
+  "Print | T": "LINK",
+  "Print | U": "LINK",
+  "Print | V": "LINK",
+  "Print | W": "LINK",
+  "Print | X": "LINK",
+  "Print | Y": "LINK",
+  "Print | Z": "LINK",
+  "Raised band": "LINK",
+  "Raised band.001": "LINK",
+  "Raised band.002": "LINK",
+  "Raised band.003": "LINK",
+  "Raised band.004": "LINK",
+  "Raised band.005": "LINK",
+  "Raised band.006": "LINK",
+  "Raised band.007": "LINK",
+  "Raised band.008": "LINK",
+  "Raised band.009": "LINK",
+  "Raised band.010": "LINK",
+  "Raised band.011": "LINK",
+  "Raised band.012": "LINK",
+  "Raised band.013": "LINK",
+  "Raised band.014": "LINK",
+  "Ray": "LOCAL",
+  "Ray.001": "LOCAL",
+  "Ray.002": "LOCAL",
+  "Ray.003": "LOCAL",
+  "Ray.004": "LOCAL",
+  "Ray.005": "LOCAL",
+  "Recess": "LINK",
+  "Recessed grip": "LINK",
+  "Recessed grip.001": "LINK",
+  "Recessed grip.002": "LINK",
+  "Rim": "LINK",
+  "Rim | slip": "LINK",
+  "Sable": "LINK",
+  "Sable.001": "LINK",
+  "Sable.002": "LINK",
+  "Sable.003": "LINK",
+  "Sable.004": "LINK",
+  "Sable.005": "LINK",
+  "Sable.006": "LINK",
+  "Sable.007": "LINK",
+  "Sable.008": "LINK",
+  "Sash": "LINK",
+  "Sash glint": "LINK",
+  "Sash glint.001": "LINK",
+  "Sash glint.002": "LINK",
+  "Sash glint.003": "LINK",
+  "Sash glint.004": "LINK",
+  "Sash glint.005": "LINK",
+  "Sash glint.006": "LINK",
+  "Sash.001": "LINK",
+  "Sash.002": "LINK",
+  "Sash.003": "LINK",
+  "Sash.004": "LINK",
+  "Sash.005": "LINK",
+  "Sash.006": "LINK",
+  "Seat detail": "LINK",
+  "Seat detail.001": "LINK",
+  "Seat insert": "LINK",
+  "Seat insert.001": "LINK",
+  "Shelf lip": "LINK",
+  "Shelf lip.001": "LINK",
+  "Shelf lip.002": "LINK",
+  "Shelf lip.003": "LINK",
+  "Side wall": "LINK",
+  "Side wall.001": "LINK",
+  "Sill bead": "LINK",
+  "Sketchbook": "LINK",
+  "Sketchbook.001": "LINK",
+  "Sketchbook.002": "LINK",
+  "Sketchbook.003": "LINK",
+  "Skirting": "LINK",
+  "Slipware band": "LINK",
+  "Slipware band.001": "LINK",
+  "Slipware band.002": "LINK",
+  "Slipware band.003": "LINK",
+  "Slipware band.004": "LINK",
+  "Slipware band.005": "LINK",
+  "Spine | raised band": "MISMATCH",
+  "Spine | raised band.001": "MISMATCH",
+  "Spine | raised band.002": "MISMATCH",
+  "Spine | raised band.003": "MISMATCH",
+  "Spine | raised band.004": "MISMATCH",
+  "Spine | raised band.005": "MISMATCH",
+  "Spine | rounded leather": "MISMATCH",
+  "Stool rim": "LINK",
+  "Stool rim.001": "LINK",
+  "Stool rim.002": "LINK",
+  "Stool seat": "LINK",
+  "Stool seat.001": "LINK",
+  "Stool seat.002": "LINK",
+  "Storage drawer": "LINK",
+  "Storage drawer.001": "LINK",
+  "Storage drawer.002": "LINK",
+  "Storage drawer.003": "LINK",
+  "Storage drawer.004": "LINK",
+  "Storage drawer.005": "LINK",
+  "Storage drawer.006": "LINK",
+  "Storage drawer.007": "LINK",
+  "Storage drawer.008": "LINK",
+  "Storage drawer.009": "LINK",
+  "Storage drawer.010": "LINK",
+  "Storage drawer.011": "LINK",
+  "Storage drawer.012": "LINK",
+  "Storage drawer.013": "LINK",
+  "Storage drawer.014": "LINK",
+  "Turned legs": "LINK",
+  "Turned legs.001": "LINK",
+  "Turned legs.002": "LINK",
+  "Turned legs.003": "LINK",
+  "Turned legs.004": "LINK",
+  "Turned legs.005": "LINK",
+  "Turned legs.006": "LINK",
+  "Turned legs.007": "LINK",
+  "Turned legs.008": "LINK",
+  "Turned legs.009": "LINK",
+  "Turned legs.010": "LINK",
+  "Turned legs.011": "LINK",
+  "Vertical stile": "LINK",
+  "Vertical stile.001": "LINK",
+  "Vertical stile.002": "LINK",
+  "Vertical stile.003": "LINK",
+  "Wall batten": "LINK",
+  "Wall batten.001": "LINK",
+  "Wall batten.002": "LINK",
+  "Wall batten.003": "LINK",
+  "Wall trim": "LINK",
+  "Wall trim.001": "LINK",
+  "Wall trim.002": "LINK",
+  "Wall trim.003": "LINK",
+  "Walnut shelf": "LINK",
+  "Walnut shelf.001": "LINK",
+  "Walnut shelf.002": "LINK",
+  "Walnut shelf.003": "LINK",
+  "Wheel-thrown pottery": "LINK",
+  "Wheel-thrown pottery.001": "LINK",
+  "Wheel-thrown pottery.002": "LINK",
+  "Wheel-thrown pottery.003": "LINK",
+  "Wheel-thrown pottery.004": "LINK",
+  "Wheel-thrown pottery.005": "LINK",
+  "Wheel-thrown pottery.006": "LINK",
+  "Wheel-thrown pottery.007": "LINK",
+  "Wheel-thrown pottery.008": "LINK",
+  "Wheel-thrown pottery.009": "LINK",
+  "Wheel-thrown pottery.010": "LINK",
+  "Wheel-thrown pottery.011": "LINK",
+  "Wheel-thrown pottery.012": "LINK",
+  "Wheel-thrown pottery.013": "LINK",
+  "Wheel-thrown pottery.014": "LINK",
+  "Wheel-thrown pottery.015": "LINK",
+  "Wheel-thrown pottery.016": "LINK",
+  "Wheel-thrown pottery.017": "LINK",
+  "Wheel-thrown pottery.018": "LINK",
+  "Wheel-thrown pottery.019": "LINK",
+  "Wheel-thrown pottery.020": "LINK",
+  "Wheel-thrown pottery.021": "LINK",
+  "Window apron": "LINK",
+  "Window bevel": "LINK",
+  "Window bevel.001": "LINK",
+  "Window casing": "LINK",
+  "Window casing.001": "LINK",
+  "Window stool": "LINK",
+  "Window wash": "LINK",
+  "Workshop | CRT terminal and keyboard": "LINK"
+ },
+ "notes": {
+  "B007 | LANGUAGE MODELS": [
+   "matrix 9.04e-01"
+  ],
+  "B008 | Tray \u2022 fluted stoneware": [
+   "matrix 2.00e+01"
+  ],
+  "Cover | Dictionary": [
+   "matrix 2.00e+00"
+  ],
+  "Cover | English": [
+   "matrix 2.00e+00"
+  ],
+  "Cover | fleuron": [
+   "matrix 2.00e+00"
+  ],
+  "Cover | fleuron.001": [
+   "matrix 2.66e+00"
+  ],
+  "Cover | fleuron.002": [
+   "matrix 2.00e+00"
+  ],
+  "Cover | fleuron.003": [
+   "matrix 2.66e+00"
+  ],
+  "Cover | gilt edge": [
+   "matrix 2.00e+00"
+  ],
+  "Cover | gilt edge.001": [
+   "matrix 2.00e+00"
+  ],
+  "Cover | gilt edge.002": [
+   "matrix 2.00e+00"
+  ],
+  "Cover | gilt edge.003": [
+   "matrix 2.00e+00"
+  ],
+  "Cover | gilt upright": [
+   "matrix 2.00e+00"
+  ],
+  "Cover | gilt upright.001": [
+   "matrix 3.03e+00"
+  ],
+  "Cover | gilt upright.002": [
+   "matrix 2.00e+00"
+  ],
+  "Cover | gilt upright.003": [
+   "matrix 2.92e+00"
+  ],
+  "Cover | ornament": [
+   "matrix 2.00e+00"
+  ],
+  "Cover | ornament.001": [
+   "matrix 2.00e+00"
+  ],
+  "Dictionary | Right board": [
+   "matrix 2.00e+00"
+  ],
+  "Dictionary | Right endpaper": [
+   "matrix 2.00e+00"
+  ],
+  "Dictionary | recto": [
+   "matrix 2.00e+00"
+  ],
+  "Models | base": [
+   "matrix 1.91e+00"
+  ],
+  "Models | base.001": [
+   "matrix 1.91e+00"
+  ],
+  "Models | body": [
+   "matrix 1.00e+00"
+  ],
+  "Models | brass pin": [
+   "matrix 2.21e+00"
+  ],
+  "Models | brass pin.001": [
+   "matrix 2.21e+00"
+  ],
+  "Models | fine keyline": [
+   "matrix 1.00e+00"
+  ],
+  "Models | inset": [
+   "matrix 1.00e+00"
+  ],
+  "Models | panel": [
+   "matrix 1.00e+00"
+  ],
+  "Spine | raised band": [
+   "matrix 7.46e-01"
+  ],
+  "Spine | raised band.001": [
+   "matrix 7.46e-01"
+  ],
+  "Spine | raised band.002": [
+   "matrix 7.46e-01"
+  ],
+  "Spine | raised band.003": [
+   "matrix 7.46e-01"
+  ],
+  "Spine | raised band.004": [
+   "matrix 7.46e-01"
+  ],
+  "Spine | raised band.005": [
+   "matrix 7.46e-01"
+  ],
+  "Spine | rounded leather": [
+   "matrix 7.46e-01"
+  ]
+ },
+ "set_only": [],
+ "materials": {
+  "Atelier \u2022 Burnt ochre": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Atelier \u2022 Deep celadon": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Atelier \u2022 Deep walnut": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Atelier \u2022 Green shadow": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Atelier \u2022 Jade glaze": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Atelier \u2022 Lake glaze": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Atelier \u2022 Linen and oak": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Atelier \u2022 Meadow": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Atelier \u2022 Mint glaze": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Atelier \u2022 Mortises": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Atelier \u2022 Oat glaze": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Atelier \u2022 Old brass": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Atelier \u2022 Painted moulding": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Atelier \u2022 Peacock blue": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Atelier \u2022 Sienna": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Atelier \u2022 Sunward": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Atelier \u2022 Underleaf": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Atelier \u2022 Walnut": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Atelier \u2022 Waxed cherry": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "B001 | LLM | phosphor": {
+   "animated": true,
+   "in_set": true,
+   "diffs": {
+    "Math/1:Value": {
+     "1": [
+      -0.01,
+      1.01
+     ]
+    },
+    "Math.001/1:Value": {
+     "1": [
+      1.0,
+      0.0
+     ],
+     "300": [
+      1.0,
+      0.0
+     ],
+     "700": [
+      1.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "Bench seams": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Bench | planed cherry": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Binding | foil": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Binding | oxblood": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Binding | ribbon": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Binding | wine shadows": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Brass": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Bronze": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "CRT | Adjustment dial": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "CRT | Almond keys": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "CRT | Aperture": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "CRT | Bezel chamfer": {
+   "animated": true,
+   "in_set": true,
+   "diffs": {
+    "Map Range.001/3:To Min": {
+     "1016": [
+      0.72,
+      0.0
+     ]
+    }
+   }
+  },
+  "CRT | Braided lead": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "CRT | Case seams": {
+   "animated": true,
+   "in_set": true,
+   "diffs": {
+    "Map Range.001/3:To Min": {
+     "1016": [
+      0.72,
+      0.0
+     ]
+    }
+   }
+  },
+  "CRT | Deep teal": {
+   "animated": true,
+   "in_set": true,
+   "diffs": {
+    "Map Range.001/3:To Min": {
+     "1016": [
+      0.72,
+      0.0
+     ]
+    }
+   }
+  },
+  "CRT | Enter": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "CRT | Function keys": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "CRT | Ivory ABS": {
+   "animated": true,
+   "in_set": true,
+   "diffs": {
+    "Map Range.001/3:To Min": {
+     "1016": [
+      0.72,
+      0.0
+     ]
+    }
+   }
+  },
+  "CRT | Phosphor": {
+   "animated": true,
+   "in_set": true,
+   "diffs": {
+    "Glow/1:Strength": {
+     "300": [
+      1.22,
+      0.58
+     ],
+     "700": [
+      1.22,
+      0.58
+     ],
+     "1016": [
+      1.22,
+      0.58
+     ],
+     "1100": [
+      1.22,
+      0.58
+     ]
+    }
+   }
+  },
+  "CRT | Putty": {
+   "animated": true,
+   "in_set": true,
+   "diffs": {
+    "Map Range.001/3:To Min": {
+     "1016": [
+      0.72,
+      0.0
+     ]
+    }
+   }
+  },
+  "CRT | Status amber": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "CRT | Warm graphite": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Daybreak \u00b7 edge": {
+   "animated": true,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Daybreak \u00b7 foliage": {
+   "animated": true,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Daybreak \u00b7 haze": {
+   "animated": true,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Daybreak \u00b7 leaves": {
+   "animated": true,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Daybreak \u00b7 sky": {
+   "animated": true,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Dictionary | endpaper": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Dictionary | gutter": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Dictionary | ivory paper": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Dictionary | page edge 0": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Dictionary | page edge 1": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Dictionary | page edge 2": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Dictionary | page edge 3": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Dictionary | printed entry": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Dictionary | printed line": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Dictionary | rubric": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Dictionary | warm paper": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Echo | ember": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {
+    "Glow/0:Color": {
+     "1": [
+      [
+       1.0,
+       0.309469,
+       0.051269,
+       1.0
+      ],
+      [
+       1.0,
+       0.40724,
+       0.099899,
+       1.0
+      ]
+     ],
+     "300": [
+      [
+       1.0,
+       0.309469,
+       0.051269,
+       1.0
+      ],
+      [
+       1.0,
+       0.40724,
+       0.099899,
+       1.0
+      ]
+     ],
+     "700": [
+      [
+       1.0,
+       0.309469,
+       0.051269,
+       1.0
+      ],
+      [
+       1.0,
+       0.40724,
+       0.099899,
+       1.0
+      ]
+     ],
+     "1016": [
+      [
+       1.0,
+       0.309469,
+       0.051269,
+       1.0
+      ],
+      [
+       1.0,
+       0.40724,
+       0.099899,
+       1.0
+      ]
+     ],
+     "1100": [
+      [
+       1.0,
+       0.309469,
+       0.051269,
+       1.0
+      ],
+      [
+       1.0,
+       0.40724,
+       0.099899,
+       1.0
+      ]
+     ],
+     "1356": [
+      [
+       1.0,
+       0.309469,
+       0.051269,
+       1.0
+      ],
+      [
+       1.0,
+       0.40724,
+       0.099899,
+       1.0
+      ]
+     ]
+    }
+   }
+  },
+  "Edge | fruit wood": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Fork | glass": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Inlay | honey": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Jade": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Next | honey": {
+   "animated": false,
+   "in_set": false,
+   "diffs": {}
+  },
+  "Porcelain": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Pot | blue glaze": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Pot | stoneware": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Satin gold": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Sign | brushed lettering": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {
+    "Body/0:Color": {
+     "1": [
+      [
+       0.938686,
+       0.665387,
+       0.274677,
+       1.0
+      ],
+      [
+       0.904661,
+       0.55834,
+       0.165132,
+       1.0
+      ]
+     ],
+     "300": [
+      [
+       0.938686,
+       0.665387,
+       0.274677,
+       1.0
+      ],
+      [
+       0.904661,
+       0.55834,
+       0.165132,
+       1.0
+      ]
+     ],
+     "700": [
+      [
+       0.938686,
+       0.665387,
+       0.274677,
+       1.0
+      ],
+      [
+       0.904661,
+       0.55834,
+       0.165132,
+       1.0
+      ]
+     ],
+     "1016": [
+      [
+       0.938686,
+       0.665387,
+       0.274677,
+       1.0
+      ],
+      [
+       0.904661,
+       0.55834,
+       0.165132,
+       1.0
+      ]
+     ],
+     "1100": [
+      [
+       0.938686,
+       0.665387,
+       0.274677,
+       1.0
+      ],
+      [
+       0.904661,
+       0.55834,
+       0.165132,
+       1.0
+      ]
+     ],
+     "1356": [
+      [
+       0.938686,
+       0.665387,
+       0.274677,
+       1.0
+      ],
+      [
+       0.904661,
+       0.55834,
+       0.165132,
+       1.0
+      ]
+     ]
+    },
+    "Bounce/0:Color": {
+     "1": [
+      [
+       0.938686,
+       0.665387,
+       0.274677,
+       1.0
+      ],
+      [
+       0.904661,
+       0.55834,
+       0.165132,
+       1.0
+      ]
+     ],
+     "300": [
+      [
+       0.938686,
+       0.665387,
+       0.274677,
+       1.0
+      ],
+      [
+       0.904661,
+       0.55834,
+       0.165132,
+       1.0
+      ]
+     ],
+     "700": [
+      [
+       0.938686,
+       0.665387,
+       0.274677,
+       1.0
+      ],
+      [
+       0.904661,
+       0.55834,
+       0.165132,
+       1.0
+      ]
+     ],
+     "1016": [
+      [
+       0.938686,
+       0.665387,
+       0.274677,
+       1.0
+      ],
+      [
+       0.904661,
+       0.55834,
+       0.165132,
+       1.0
+      ]
+     ],
+     "1100": [
+      [
+       0.938686,
+       0.665387,
+       0.274677,
+       1.0
+      ],
+      [
+       0.904661,
+       0.55834,
+       0.165132,
+       1.0
+      ]
+     ],
+     "1356": [
+      [
+       0.938686,
+       0.665387,
+       0.274677,
+       1.0
+      ],
+      [
+       0.904661,
+       0.55834,
+       0.165132,
+       1.0
+      ]
+     ]
+    }
+   }
+  },
+  "Sign | deep green enamel": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Sign | satin brass": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Sign | shaded binding": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Slip": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  },
+  "Unlit": {
+   "animated": false,
+   "in_set": true,
+   "diffs": {}
+  }
+ },
+ "static_mat_mismatch": [
+  "Echo | ember",
+  "Sign | brushed lettering"
+ ],
+ "animated_set_materials": [
+  "B001 | LLM | phosphor",
+  "CRT | Bezel chamfer",
+  "CRT | Case seams",
+  "CRT | Deep teal",
+  "CRT | Ivory ABS",
+  "CRT | Phosphor",
+  "CRT | Putty",
+  "Daybreak \u00b7 edge",
+  "Daybreak \u00b7 foliage",
+  "Daybreak \u00b7 haze",
+  "Daybreak \u00b7 leaves",
+  "Daybreak \u00b7 sky"
+ ]
+}

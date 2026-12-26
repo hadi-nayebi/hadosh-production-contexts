@@ -1,0 +1,12 @@
+id,change,edit_s,render_frames,render_s,verify_s,result,evidence
+A1,WORDS comes out of the open dictionary,0.19,20,111,3.2,PASS,stills/pairs/A1-0074.png; stills/pairs/A1-0079.png
+A2,NUMBERS pops out of the CRT screen,0.18,22,122,2.8,PASS,stills/pairs/A2-0097.png; stills/pairs/A2-0100.png
+A3,ENGLISH comes out of the open dictionary,0.2,27,150,2.83,PASS,stills/pairs/A3-0239.png; stills/pairs/A3-0246.png
+A4,"""1, 2, 3..."" pops out of the CRT screen",0.11,21,117,2.84,PASS,stills/pairs/A4-0356.png; stills/pairs/A4-0361.png
+B1,NUMBERS leaves before the page turn (195-210),0.0,39,217,2.89,PASS,stills/pairs/B1-0205.png; stills/pairs/B1-0215.png
+B2,Curly arrow held 1.5 s longer,0.0,18,100,1.55,PASS,stills/pairs/B2-0430.png
+B3,"Next-step dot lands on ""next""",0.0,6,33,2.88,PASS,stills/pairs/B3-0811.png; stills/pairs/B3-0826.png
+B4,Window daylight pulse removed,0.0,24,133,1.59,PASS,stills/pairs/B4-1038.png
+B5,Faint orange ring glow removed,0.0,19,106,1.63,PASS,stills/pairs/B5-0742.png
+B6,Invisible WORDS dim/return removed,0.0,32,178,1.54,PASS,stills/pairs/B6-0783.png
+P,Pauses set to researched values (+3.53 s),0.1,186,1035,1.62,PASS,stills/pairs/P-1038.png

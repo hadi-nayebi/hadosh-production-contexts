@@ -1,0 +1,75 @@
+PASS order(n) permutation, odd-first, resumable for n=1..3000 (0 bad)
+PASS U1 n=1356 pass A = 678 odd frames
+PASS U2 n=2748 pass B = 1374 even frames
+PASS known-bad: missing frame refused
+PASS known-bad: duplicate frame refused
+PASS known-bad: even pass before odd pass complete refused
+PASS known-bad: done frame outside range refused
+PASS known-bad: 0-byte placeholder odd frame -> preview refused ([7])
+PASS known-bad: preview_args refuses
+PASS complete pass A -> 5 links in order, p_00004 -> f_0007
+PASS argv: 15 in, 30 out, BT.709
+PASS classifier: only limit+1 flags ([{'f0': 7, 'f1': 9, 'peak': 8.6, 't0': 0.2, 't1': 0.27}])
+PASS classifier: 0 px not flagged
+PASS synthetic: 200 px/frame jump measured 400 px per preview image, static camera 0 (400.0, 0.000)
+PASS known-bad: 200 px/frame jump flagged as stutter ([{'f0': 3, 'f1': 7, 'peak': 400.0, 'who': 'mover', 't0': 0.07, 't1': 0.2}])
+PASS reference: real 1280x720 PNG done
+PASS enumeration: all 5508 truncation lengths of real PNG judged not done (0 passed)
+PASS known-bad: reviewer case, truncated >1 kB (3508 B) not done
+PASS enumeration: every single-byte flip after signature judged not done (0 passed)
+PASS known-bad: bad signature
+PASS known-bad: wrong IHDR size with valid CRC
+PASS known-bad: IEND chunk removed (clean chunk boundary)
+PASS known-bad: trailing bytes after IEND
+PASS known-bad: 0-byte
+PASS known-bad: truncated odd frame -> preview refused
+PASS resume: damaged frames 3, 6 listed for re-render
+PASS quarantine moves damaged to _damaged/ (no-overwrite render then re-renders them)
+PASS reuse: dst 3 copied from done src 1 before listing
+PASS reuse: dst 5 never rendered, even src 4 promoted into pass A, then 6
+PASS known-bad: self or chained reuse refused
+PASS property: n=1..300 random reuse -> renders exactly non-reused frames once, odd-dst sources in pass A (0 bad)
+PASS fixture control: real RGBA8 frame done
+PASS known-bad: fixture IHDR RGB 8-bit, valid CRC -> not done (IHDR color_type 2, expected 6)
+PASS known-bad: fixture IHDR RGBA 16-bit, valid CRC -> not done (IHDR bit_depth 16, expected 8)
+PASS known-bad: fixture IHDR grey 8-bit, valid CRC -> not done (IHDR color_type 0, expected 6)
+PASS known-bad: fixture IHDR palette, valid CRC -> not done (IHDR color_type 3, expected 6)
+PASS known-bad: fixture IHDR grey+alpha, valid CRC -> not done (IHDR color_type 4, expected 6)
+PASS known-bad: fixture IHDR compression 1 -> not done (IHDR compression 1, expected 0)
+PASS known-bad: fixture IHDR filter method 1 -> not done (IHDR filter 1, expected 0)
+PASS known-bad: fixture IHDR interlaced -> not done (IHDR interlace 1, expected 0)
+PASS known-bad: fixture no IDAT -> not done (no IDAT)
+PASS known-bad: fixture IDAT zlib stream cut, CRC recomputed -> not done (IDAT zlib stream incomplete or has extra data)
+PASS known-bad: fixture APNG acTL -> not done (APNG chunk acTL (animated PNG, not a frame))
+PASS known-bad: fixture APNG fcTL -> not done (APNG chunk fcTL (animated PNG, not a frame))
+PASS known-bad: fixture APNG fdAT -> not done (APNG chunk fdAT (animated PNG, not a frame))
+PASS known-bad: fixture IDAT after IEND -> not done (bytes after IEND)
+PASS known-bad: fixture second IHDR mid-file -> not done (second IHDR at 5496)
+PASS known-bad: fixture IDATs not consecutive -> not done (IDAT chunks not consecutive (at 4177))
+PASS known-bad: fixture PLTE after IDAT -> not done (PLTE repeated or after IDAT)
+PASS known-bad: fixture scanline filter byte 9 -> not done (bad scanline filter byte)
+PASS known-bad: fixture one scanline short -> not done (IDAT inflates to 3681999 B, expected 3687120)
+PASS known-bad: fixture one scanline extra -> not done (IDAT zlib stream incomplete or has extra data)
+PASS known-bad: fixture bytes after zlib end -> not done (IDAT zlib stream incomplete or has extra data)
+PASS fixture must-pass: same pixels re-framed as one IDAT, no ancillaries
+PASS fixture must-pass: unknown ANCILLARY chunk ignored
+PASS known-bad: fixture unknown CRITICAL chunk -> not done (unknown critical chunk ZZZZ)
+PASS known-bad: fixture IEND with data -> not done (IEND with data)
+PASS known-bad: real ffmpeg RGB8 1280x720 PNG (wrong output format) -> not done (IHDR color_type 2, expected 6)
+PASS probe control: rebuilt chunk-for-chunk frame done
+FAIL known-bad: C3 chunk type "a1b{" non-letter, CRC valid -> not done (ok)
+PASS known-bad: H0 tEXt before IHDR -> not done (first chunk not IHDR)
+PASS known-bad: H0 IHDR length 14 -> not done (first chunk not IHDR)
+PASS known-bad: O4 two PLTE before IDAT -> not done (PLTE repeated or after IDAT)
+PASS must-pass: one PLTE before IDAT (spec-legal, allowed)
+PASS after pass A + after_pass, preview ready with no manual rerun: odd dst <- even src {3: 2} (missing [])
+PASS after pass B + after_pass, final complete, reuse dsts never rendered: odd dst <- even src {3: 2}
+PASS after pass A + after_pass, preview ready with no manual rerun: even dst <- even src {6: 4} (missing [])
+PASS after pass B + after_pass, final complete, reuse dsts never rendered: even dst <- even src {6: 4}
+PASS after pass A + after_pass, preview ready with no manual rerun: mixed {3: 2, 6: 4, 7: 5, 8: 1} (missing [])
+PASS after pass B + after_pass, final complete, reuse dsts never rendered: mixed {3: 2, 6: 4, 7: 5, 8: 1}
+PASS damaged reuse source never copied
+PASS reviewer probe: after_pass quarantines 2, lists [2,4,6,8] ([2, 4, 6, 8])
+PASS reviewer probe: after_pass copies dst 3 once its src renders
+PASS CLI ready runs after_pass: copied 1, preview ready ({'quarantined': [], 'copied': 1, 'ready': True, 'missing_or_damaged_odd': 0, 'first': [], 'final_ready': False, 'final_missing': 3, 'damaged': {}})
+PREVIEW SELFTEST FAIL 1 failures

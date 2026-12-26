@@ -1,0 +1,53 @@
+{
+ "job": "U1-ENC-TAGS",
+ "source": "unit1-final/work/seam/final_last.png",
+ "new_tags": {
+  "pix_fmt": "yuv420p",
+  "color_range": "tv",
+  "color_space": "bt709",
+  "color_transfer": "bt709",
+  "color_primaries": "bt709"
+ },
+ "old_tags": {
+  "pix_fmt": "yuv420p"
+ },
+ "colour_error_vs_png": {
+  "new decoded as tagged bt709": {
+   "mean_abs": 1.804,
+   "mean_rgb_shift": [
+    -0.917,
+    -1.481,
+    -1.004
+   ],
+   "p99": 9.0
+  },
+  "old decoded as bt709 (player guess for HD)": {
+   "mean_abs": 3.463,
+   "mean_rgb_shift": [
+    3.014,
+    0.554,
+    -3.258
+   ],
+   "p99": 11.0
+  },
+  "old decoded as bt601 (its real matrix)": {
+   "mean_abs": 1.71,
+   "mean_rgb_shift": [
+    -1.11,
+    -1.206,
+    -1.074
+   ],
+   "p99": 9.0
+  },
+  "new decoded honouring tags (ffmpeg default)": {
+   "mean_abs": 1.804,
+   "mean_rgb_shift": [
+    -0.917,
+    -1.481,
+    -1.004
+   ]
+  }
+ },
+ "new_tags_ok": true,
+ "verdict": "PASS: tagged BT.709 (all 4 tags); colour error vs PNG equals the codec floor of a correctly decoded old file; untagged old file decoded the way HD players guess shows a +3 R / -3.3 B cast"
+}

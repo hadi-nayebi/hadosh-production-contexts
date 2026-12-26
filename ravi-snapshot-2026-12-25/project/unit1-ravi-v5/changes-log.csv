@@ -1,0 +1,7 @@
+id,change,edit,render_frames,render_time,verify,result
+V5-1,"Pause after ""Where would you begin?"" 2.91 s -> 1.57 s (1 music beat instead of 4)",0.11 s (+ audio rebuild 5 s),89,8:18,0.7 s + audio checks,PASS
+V5-2a,"WORDS: true parabolic arc out of the book (16 frames, was 24)",0.10 s,16,1:29,0.2 s,PASS
+V5-2b,"NUMBERS: true parabolic arc out of the CRT (16 frames, was 22)",0.01 s,16,1:29,0.4 s,PASS
+V5-2c,"ENGLISH: true parabolic arc out of the book (16 frames, was 27)",0.02 s,22,2:03,0.5 s,PASS
+V5-2d,"""1, 2, 3…"": true parabolic arc out of the CRT (16 frames, was 22)",0.01 s,16,1:29,0.4 s,PASS
+V5-3,All 4 labels grow from a 3% dot to full size at the apex (ease-out),<0.01 s,32,2:59,1.5 s (4 x 0.37 s),PASS

@@ -1,0 +1,5495 @@
+{
+ "fcurves": [
+  {
+   "kind": "object",
+   "owner": "B001 | Numbers",
+   "action": "B001 | NumbersAction",
+   "path": "location",
+   "index": 0,
+   "keys": [
+    97.0,
+    133.0
+   ],
+   "nkeys": 37,
+   "intervals": [
+    [
+     97,
+     114
+    ]
+   ],
+   "v_first": 2.700000047683716,
+   "v_last": 0.925000011920929,
+   "vmin": 0.925000011920929,
+   "vmax": 2.700000047683716,
+   "objects": [
+    "B001 | Numbers"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B001 | Numbers",
+   "action": "B001 | NumbersAction",
+   "path": "location",
+   "index": 1,
+   "keys": [
+    97.0,
+    133.0
+   ],
+   "nkeys": 37,
+   "intervals": [
+    [
+     97,
+     114
+    ]
+   ],
+   "v_first": 0.7900000214576721,
+   "v_last": 0.49000000953674316,
+   "vmin": 0.49000000953674316,
+   "vmax": 0.7900000214576721,
+   "objects": [
+    "B001 | Numbers"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B001 | Numbers",
+   "action": "B001 | NumbersAction",
+   "path": "location",
+   "index": 2,
+   "keys": [
+    97.0,
+    133.0
+   ],
+   "nkeys": 37,
+   "intervals": [
+    [
+     97,
+     118
+    ],
+    [
+     119,
+     133
+    ]
+   ],
+   "v_first": 1.1200000047683716,
+   "v_last": 0.0020000000949949026,
+   "vmin": 0.0020000000949949026,
+   "vmax": 1.245591640472412,
+   "objects": [
+    "B001 | Numbers"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B001 | Numbers",
+   "action": "B001 | NumbersAction",
+   "path": "scale",
+   "index": 0,
+   "keys": [
+    97.0,
+    239.0
+   ],
+   "nkeys": 5,
+   "intervals": [
+    [
+     97,
+     111
+    ],
+    [
+     221,
+     239
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B001 | Numbers"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B001 | Numbers",
+   "action": "B001 | NumbersAction",
+   "path": "scale",
+   "index": 1,
+   "keys": [
+    97.0,
+    239.0
+   ],
+   "nkeys": 5,
+   "intervals": [
+    [
+     97,
+     111
+    ],
+    [
+     221,
+     239
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B001 | Numbers"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B001 | Numbers",
+   "action": "B001 | NumbersAction",
+   "path": "scale",
+   "index": 2,
+   "keys": [
+    97.0,
+    239.0
+   ],
+   "nkeys": 5,
+   "intervals": [
+    [
+     97,
+     111
+    ],
+    [
+     221,
+     239
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B001 | Numbers"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B001 | Words",
+   "action": "B001 | WordsAction",
+   "path": "location",
+   "index": 0,
+   "keys": [
+    76.0,
+    114.0
+   ],
+   "nkeys": 39,
+   "intervals": [],
+   "v_first": -2.6500000953674316,
+   "v_last": -2.6500000953674316,
+   "vmin": -2.6500000953674316,
+   "vmax": -2.6500000953674316,
+   "objects": [
+    "B001 | Words"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B001 | Words",
+   "action": "B001 | WordsAction",
+   "path": "location",
+   "index": 1,
+   "keys": [
+    76.0,
+    114.0
+   ],
+   "nkeys": 39,
+   "intervals": [
+    [
+     76,
+     95
+    ]
+   ],
+   "v_first": -2.1600000858306885,
+   "v_last": -1.2799999713897705,
+   "vmin": -2.1600000858306885,
+   "vmax": -1.2799999713897705,
+   "objects": [
+    "B001 | Words"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B001 | Words",
+   "action": "B001 | WordsAction",
+   "path": "location",
+   "index": 2,
+   "keys": [
+    76.0,
+    114.0
+   ],
+   "nkeys": 39,
+   "intervals": [
+    [
+     76,
+     99
+    ],
+    [
+     100,
+     114
+    ]
+   ],
+   "v_first": 0.01600000075995922,
+   "v_last": 0.0020000000949949026,
+   "vmin": 0.0020000000949949026,
+   "vmax": 0.41823267936706543,
+   "objects": [
+    "B001 | Words"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B001 | Words",
+   "action": "B001 | WordsAction",
+   "path": "scale",
+   "index": 0,
+   "keys": [
+    76.0,
+    1072.0
+   ],
+   "nkeys": 8,
+   "intervals": [
+    [
+     76,
+     90
+    ],
+    [
+     845,
+     858
+    ],
+    [
+     1058,
+     1072
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.100000023841858,
+   "objects": [
+    "B001 | Words"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B001 | Words",
+   "action": "B001 | WordsAction",
+   "path": "scale",
+   "index": 1,
+   "keys": [
+    76.0,
+    1072.0
+   ],
+   "nkeys": 8,
+   "intervals": [
+    [
+     76,
+     90
+    ],
+    [
+     845,
+     858
+    ],
+    [
+     1058,
+     1072
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.100000023841858,
+   "objects": [
+    "B001 | Words"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B001 | Words",
+   "action": "B001 | WordsAction",
+   "path": "scale",
+   "index": 2,
+   "keys": [
+    76.0,
+    1072.0
+   ],
+   "nkeys": 8,
+   "intervals": [
+    [
+     76,
+     90
+    ],
+    [
+     845,
+     858
+    ],
+    [
+     1058,
+     1072
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.100000023841858,
+   "objects": [
+    "B001 | Words"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B002 | English",
+   "action": "B002 | EnglishAction",
+   "path": "location",
+   "index": 0,
+   "keys": [
+    242.0,
+    283.0
+   ],
+   "nkeys": 42,
+   "intervals": [
+    [
+     242,
+     264
+    ]
+   ],
+   "v_first": -0.6899999976158142,
+   "v_last": 1.1799999475479126,
+   "vmin": -0.6899999976158142,
+   "vmax": 1.1799999475479126,
+   "objects": [
+    "B002 | English"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B002 | English",
+   "action": "B002 | EnglishAction",
+   "path": "location",
+   "index": 1,
+   "keys": [
+    242.0,
+    283.0
+   ],
+   "nkeys": 42,
+   "intervals": [
+    [
+     242,
+     264
+    ]
+   ],
+   "v_first": 0.6299999952316284,
+   "v_last": -1.25,
+   "vmin": -1.25,
+   "vmax": 0.6299999952316284,
+   "objects": [
+    "B002 | English"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B002 | English",
+   "action": "B002 | EnglishAction",
+   "path": "location",
+   "index": 2,
+   "keys": [
+    242.0,
+    283.0
+   ],
+   "nkeys": 42,
+   "intervals": [
+    [
+     242,
+     268
+    ],
+    [
+     269,
+     283
+    ]
+   ],
+   "v_first": 0.4099999964237213,
+   "v_last": 0.0020000000949949026,
+   "vmin": 0.0020000000949949026,
+   "vmax": 0.6503967046737671,
+   "objects": [
+    "B002 | English"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B002 | English",
+   "action": "B002 | EnglishAction",
+   "path": "scale",
+   "index": 0,
+   "keys": [
+    242.0,
+    358.0
+   ],
+   "nkeys": 5,
+   "intervals": [
+    [
+     242,
+     263
+    ],
+    [
+     345,
+     358
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | English"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B002 | English",
+   "action": "B002 | EnglishAction",
+   "path": "scale",
+   "index": 1,
+   "keys": [
+    242.0,
+    358.0
+   ],
+   "nkeys": 5,
+   "intervals": [
+    [
+     242,
+     263
+    ],
+    [
+     345,
+     358
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | English"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B002 | English",
+   "action": "B002 | EnglishAction",
+   "path": "scale",
+   "index": 2,
+   "keys": [
+    242.0,
+    358.0
+   ],
+   "nkeys": 5,
+   "intervals": [
+    [
+     242,
+     263
+    ],
+    [
+     345,
+     358
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | English"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B002 | turning leaf 1",
+   "action": "B002 | turning leaf 1Action",
+   "path": "scale",
+   "index": 0,
+   "keys": [
+    211.0,
+    232.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     211,
+     212
+    ],
+    [
+     231,
+     232
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 1"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "B002 | turning leaf 1",
+   "action": "B002 | turning leaf 1Action",
+   "path": "scale",
+   "index": 1,
+   "keys": [
+    211.0,
+    232.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     211,
+     212
+    ],
+    [
+     231,
+     232
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 1"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "B002 | turning leaf 1",
+   "action": "B002 | turning leaf 1Action",
+   "path": "scale",
+   "index": 2,
+   "keys": [
+    211.0,
+    232.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     211,
+     212
+    ],
+    [
+     231,
+     232
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 1"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "B002 | turning leaf 2",
+   "action": "B002 | turning leaf 2Action",
+   "path": "scale",
+   "index": 0,
+   "keys": [
+    219.0,
+    241.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     219,
+     221
+    ],
+    [
+     239,
+     241
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 2"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "B002 | turning leaf 2",
+   "action": "B002 | turning leaf 2Action",
+   "path": "scale",
+   "index": 1,
+   "keys": [
+    219.0,
+    241.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     219,
+     221
+    ],
+    [
+     239,
+     241
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 2"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "B002 | turning leaf 2",
+   "action": "B002 | turning leaf 2Action",
+   "path": "scale",
+   "index": 2,
+   "keys": [
+    219.0,
+    241.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     219,
+     221
+    ],
+    [
+     239,
+     241
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 2"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "B002 | turning leaf 3",
+   "action": "B002 | turning leaf 3Action",
+   "path": "scale",
+   "index": 0,
+   "keys": [
+    228.0,
+    249.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     228,
+     229
+    ],
+    [
+     248,
+     249
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 3"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "B002 | turning leaf 3",
+   "action": "B002 | turning leaf 3Action",
+   "path": "scale",
+   "index": 1,
+   "keys": [
+    228.0,
+    249.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     228,
+     229
+    ],
+    [
+     248,
+     249
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 3"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "B002 | turning leaf 3",
+   "action": "B002 | turning leaf 3Action",
+   "path": "scale",
+   "index": 2,
+   "keys": [
+    228.0,
+    249.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     228,
+     229
+    ],
+    [
+     248,
+     249
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 3"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "B003 | First numbers",
+   "action": "B003 | First numbersAction",
+   "path": "location",
+   "index": 0,
+   "keys": [
+    358.0,
+    394.0
+   ],
+   "nkeys": 37,
+   "intervals": [
+    [
+     358,
+     375
+    ]
+   ],
+   "v_first": 2.700000047683716,
+   "v_last": 0.925000011920929,
+   "vmin": 0.925000011920929,
+   "vmax": 2.700000047683716,
+   "objects": [
+    "B003 | First numbers"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B003 | First numbers",
+   "action": "B003 | First numbersAction",
+   "path": "location",
+   "index": 1,
+   "keys": [
+    358.0,
+    394.0
+   ],
+   "nkeys": 37,
+   "intervals": [
+    [
+     358,
+     375
+    ]
+   ],
+   "v_first": 0.7900000214576721,
+   "v_last": 0.49000000953674316,
+   "vmin": 0.49000000953674316,
+   "vmax": 0.7900000214576721,
+   "objects": [
+    "B003 | First numbers"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B003 | First numbers",
+   "action": "B003 | First numbersAction",
+   "path": "location",
+   "index": 2,
+   "keys": [
+    358.0,
+    394.0
+   ],
+   "nkeys": 37,
+   "intervals": [
+    [
+     358,
+     379
+    ],
+    [
+     380,
+     394
+    ]
+   ],
+   "v_first": 1.1200000047683716,
+   "v_last": 0.004000000189989805,
+   "vmin": 0.004000000189989805,
+   "vmax": 1.2460622787475586,
+   "objects": [
+    "B003 | First numbers"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B003 | First numbers",
+   "action": "B003 | First numbersAction",
+   "path": "scale",
+   "index": 0,
+   "keys": [
+    358.0,
+    1072.0
+   ],
+   "nkeys": 5,
+   "intervals": [
+    [
+     358,
+     372
+    ],
+    [
+     1058,
+     1072
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B003 | First numbers"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B003 | First numbers",
+   "action": "B003 | First numbersAction",
+   "path": "scale",
+   "index": 1,
+   "keys": [
+    358.0,
+    1072.0
+   ],
+   "nkeys": 5,
+   "intervals": [
+    [
+     358,
+     372
+    ],
+    [
+     1058,
+     1072
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B003 | First numbers"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B003 | First numbers",
+   "action": "B003 | First numbersAction",
+   "path": "scale",
+   "index": 2,
+   "keys": [
+    358.0,
+    1072.0
+   ],
+   "nkeys": 5,
+   "intervals": [
+    [
+     358,
+     372
+    ],
+    [
+     1058,
+     1072
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B003 | First numbers"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B004 | Pencil \u2022 tip drives the stroke",
+   "action": "B004 | Pencil \u2022 tip drives the strokeAction",
+   "path": "location",
+   "index": 0,
+   "keys": [
+    510.0,
+    620.0
+   ],
+   "nkeys": 85,
+   "intervals": [
+    [
+     518,
+     620
+    ]
+   ],
+   "v_first": -1.25,
+   "v_last": 1.5959999561309814,
+   "vmin": -1.25,
+   "vmax": 1.5959999561309814,
+   "objects": [
+    "B004 | Pencil \u2022 tip drives the stroke"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B004 | Prompt card"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "B004 | Pencil \u2022 tip drives the stroke",
+   "action": "B004 | Pencil \u2022 tip drives the strokeAction",
+   "path": "location",
+   "index": 1,
+   "keys": [
+    510.0,
+    620.0
+   ],
+   "nkeys": 85,
+   "intervals": [
+    [
+     518,
+     620
+    ]
+   ],
+   "v_first": -0.16410763561725616,
+   "v_last": -0.5899999737739563,
+   "vmin": -0.5899999737739563,
+   "vmax": 0.20927748084068298,
+   "objects": [
+    "B004 | Pencil \u2022 tip drives the stroke"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B004 | Prompt card"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "B004 | Pencil \u2022 tip drives the stroke",
+   "action": "B004 | Pencil \u2022 tip drives the strokeAction",
+   "path": "location",
+   "index": 2,
+   "keys": [
+    510.0,
+    620.0
+   ],
+   "nkeys": 85,
+   "intervals": [
+    [
+     510,
+     518
+    ],
+    [
+     597,
+     620
+    ]
+   ],
+   "v_first": 1.1069999933242798,
+   "v_last": 0.09000000357627869,
+   "vmin": 0.052000001072883606,
+   "vmax": 1.1069999933242798,
+   "objects": [
+    "B004 | Pencil \u2022 tip drives the stroke"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B004 | Prompt card"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "B004 | Pencil \u2022 tip drives the stroke",
+   "action": "B004 | Pencil \u2022 tip drives the strokeAction",
+   "path": "rotation_euler",
+   "index": 0,
+   "keys": [
+    510.0,
+    620.0
+   ],
+   "nkeys": 85,
+   "intervals": [],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 0.0,
+   "objects": [
+    "B004 | Pencil \u2022 tip drives the stroke"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B004 | Prompt card"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "B004 | Pencil \u2022 tip drives the stroke",
+   "action": "B004 | Pencil \u2022 tip drives the strokeAction",
+   "path": "rotation_euler",
+   "index": 1,
+   "keys": [
+    510.0,
+    620.0
+   ],
+   "nkeys": 85,
+   "intervals": [
+    [
+     510,
+     516
+    ],
+    [
+     518,
+     557
+    ],
+    [
+     558,
+     620
+    ]
+   ],
+   "v_first": -0.48869219422340393,
+   "v_last": 0.010821041651070118,
+   "vmin": -0.5235677361488342,
+   "vmax": 0.010821041651070118,
+   "objects": [
+    "B004 | Pencil \u2022 tip drives the stroke"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B004 | Prompt card"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "B004 | Pencil \u2022 tip drives the stroke",
+   "action": "B004 | Pencil \u2022 tip drives the strokeAction",
+   "path": "rotation_euler",
+   "index": 2,
+   "keys": [
+    510.0,
+    620.0
+   ],
+   "nkeys": 85,
+   "intervals": [
+    [
+     518,
+     597
+    ]
+   ],
+   "v_first": 0.3490658402442932,
+   "v_last": -0.0872664600610733,
+   "vmin": -0.0872664600610733,
+   "vmax": 0.3490658402442932,
+   "objects": [
+    "B004 | Pencil \u2022 tip drives the stroke"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B004 | Prompt card"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "B004 | Pencil \u2022 tip drives the stroke",
+   "action": "B004 | Pencil \u2022 tip drives the strokeAction",
+   "path": "scale",
+   "index": 0,
+   "keys": [
+    508.0,
+    513.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     508,
+     513
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 1.0,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B004 | Pencil \u2022 tip drives the stroke"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B004 | Prompt card"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "B004 | Pencil \u2022 tip drives the stroke",
+   "action": "B004 | Pencil \u2022 tip drives the strokeAction",
+   "path": "scale",
+   "index": 1,
+   "keys": [
+    508.0,
+    513.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     508,
+     513
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 1.0,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B004 | Pencil \u2022 tip drives the stroke"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B004 | Prompt card"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "B004 | Pencil \u2022 tip drives the stroke",
+   "action": "B004 | Pencil \u2022 tip drives the strokeAction",
+   "path": "scale",
+   "index": 2,
+   "keys": [
+    508.0,
+    513.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     508,
+     513
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 1.0,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B004 | Pencil \u2022 tip drives the stroke"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B004 | Prompt card"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "B004 | Prompt card",
+   "action": "B004 | Prompt cardAction",
+   "path": "location",
+   "index": 0,
+   "keys": [
+    497.0,
+    511.0
+   ],
+   "nkeys": 4,
+   "intervals": [],
+   "v_first": 1.4199999570846558,
+   "v_last": 1.4199999570846558,
+   "vmin": 1.4199999570846558,
+   "vmax": 1.4199999570846558,
+   "objects": [
+    "B004 | Prompt card"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B004 | Prompt card",
+   "action": "B004 | Prompt cardAction",
+   "path": "location",
+   "index": 1,
+   "keys": [
+    497.0,
+    511.0
+   ],
+   "nkeys": 4,
+   "intervals": [],
+   "v_first": -2.0299999713897705,
+   "v_last": -2.0299999713897705,
+   "vmin": -2.0299999713897705,
+   "vmax": -2.0299999713897705,
+   "objects": [
+    "B004 | Prompt card"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B004 | Prompt card",
+   "action": "B004 | Prompt cardAction",
+   "path": "location",
+   "index": 2,
+   "keys": [
+    497.0,
+    511.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     497,
+     511
+    ]
+   ],
+   "v_first": 1.2000000476837158,
+   "v_last": 0.003000000026077032,
+   "vmin": 0.003000000026077032,
+   "vmax": 1.2000000476837158,
+   "objects": [
+    "B004 | Prompt card"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B004 | Prompt card",
+   "action": "B004 | Prompt cardAction",
+   "path": "rotation_euler",
+   "index": 0,
+   "keys": [
+    497.0,
+    511.0
+   ],
+   "nkeys": 4,
+   "intervals": [],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 0.0,
+   "objects": [
+    "B004 | Prompt card"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B004 | Prompt card",
+   "action": "B004 | Prompt cardAction",
+   "path": "rotation_euler",
+   "index": 1,
+   "keys": [
+    497.0,
+    511.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     497,
+     511
+    ]
+   ],
+   "v_first": 0.03200000151991844,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 0.03200000151991844,
+   "objects": [
+    "B004 | Prompt card"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B004 | Prompt card",
+   "action": "B004 | Prompt cardAction",
+   "path": "rotation_euler",
+   "index": 2,
+   "keys": [
+    497.0,
+    511.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     497,
+     511
+    ]
+   ],
+   "v_first": 0.04100000113248825,
+   "v_last": -0.03200000151991844,
+   "vmin": -0.03200000151991844,
+   "vmax": 0.04100000113248825,
+   "objects": [
+    "B004 | Prompt card"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B004 | Prompt card",
+   "action": "B004 | Prompt cardAction",
+   "path": "scale",
+   "index": 0,
+   "keys": [
+    497.0,
+    1060.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     497,
+     505
+    ],
+    [
+     1046,
+     1060
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B004 | Prompt card"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B004 | Prompt card",
+   "action": "B004 | Prompt cardAction",
+   "path": "scale",
+   "index": 1,
+   "keys": [
+    497.0,
+    1060.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     497,
+     505
+    ],
+    [
+     1046,
+     1060
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B004 | Prompt card"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B004 | Prompt card",
+   "action": "B004 | Prompt cardAction",
+   "path": "scale",
+   "index": 2,
+   "keys": [
+    497.0,
+    1060.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     497,
+     505
+    ],
+    [
+     1046,
+     1060
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B004 | Prompt card"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B005 | Junction",
+   "action": "B005 | JunctionAction",
+   "path": "scale",
+   "index": 0,
+   "keys": [
+    611.0,
+    656.0
+   ],
+   "nkeys": 5,
+   "intervals": [
+    [
+     611,
+     620
+    ],
+    [
+     637,
+     656
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 1.0,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.090000033378601,
+   "objects": [
+    "B005 | Junction"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B004 | Prompt card"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "B005 | Junction",
+   "action": "B005 | JunctionAction",
+   "path": "scale",
+   "index": 1,
+   "keys": [
+    611.0,
+    656.0
+   ],
+   "nkeys": 5,
+   "intervals": [
+    [
+     611,
+     620
+    ],
+    [
+     637,
+     656
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 1.0,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.090000033378601,
+   "objects": [
+    "B005 | Junction"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B004 | Prompt card"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "B005 | Junction",
+   "action": "B005 | JunctionAction",
+   "path": "scale",
+   "index": 2,
+   "keys": [
+    611.0,
+    656.0
+   ],
+   "nkeys": 5,
+   "intervals": [
+    [
+     611,
+     620
+    ],
+    [
+     637,
+     656
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 1.0,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.090000033378601,
+   "objects": [
+    "B005 | Junction"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B004 | Prompt card"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "B006 | next step",
+   "action": "B006 | next stepAction",
+   "path": "scale",
+   "index": 0,
+   "keys": [
+    745.0,
+    752.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     745,
+     752
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 1.0,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B006 | next step"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B006 | Two possibilities",
+    "CRT | glass",
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "B006 | next step",
+   "action": "B006 | next stepAction",
+   "path": "scale",
+   "index": 1,
+   "keys": [
+    745.0,
+    752.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     745,
+     752
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 1.0,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B006 | next step"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B006 | Two possibilities",
+    "CRT | glass",
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "B006 | next step",
+   "action": "B006 | next stepAction",
+   "path": "scale",
+   "index": 2,
+   "keys": [
+    745.0,
+    752.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     745,
+     752
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 1.0,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B006 | next step"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B006 | Two possibilities",
+    "CRT | glass",
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "B006 | Two possibilities",
+   "action": "B006 | Two possibilitiesAction",
+   "path": "scale",
+   "index": 0,
+   "keys": [
+    717.0,
+    998.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     717,
+     718
+    ],
+    [
+     987,
+     998
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B006 | Two possibilities"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "CRT | glass",
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "B006 | Two possibilities",
+   "action": "B006 | Two possibilitiesAction",
+   "path": "scale",
+   "index": 1,
+   "keys": [
+    717.0,
+    998.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     717,
+     718
+    ],
+    [
+     987,
+     998
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B006 | Two possibilities"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "CRT | glass",
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "B006 | Two possibilities",
+   "action": "B006 | Two possibilitiesAction",
+   "path": "scale",
+   "index": 2,
+   "keys": [
+    717.0,
+    998.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     717,
+     718
+    ],
+    [
+     987,
+     998
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B006 | Two possibilities"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "CRT | glass",
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "B007 | Lamp",
+   "action": "B007 | LampAction",
+   "path": "scale",
+   "index": 0,
+   "keys": [
+    892.0,
+    1051.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     892,
+     905
+    ],
+    [
+     1034,
+     1051
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B007 | Lamp"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "B007 | Lamp",
+   "action": "B007 | LampAction",
+   "path": "scale",
+   "index": 1,
+   "keys": [
+    892.0,
+    1051.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     892,
+     905
+    ],
+    [
+     1034,
+     1051
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B007 | Lamp"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "B007 | Lamp",
+   "action": "B007 | LampAction",
+   "path": "scale",
+   "index": 2,
+   "keys": [
+    892.0,
+    1051.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     892,
+     905
+    ],
+    [
+     1034,
+     1051
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B007 | Lamp"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "B007 | On the back bench",
+   "action": "B007 | On the back benchAction",
+   "path": "location",
+   "index": 0,
+   "keys": [
+    932.0,
+    963.0
+   ],
+   "nkeys": 32,
+   "intervals": [],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 0.0,
+   "objects": [
+    "B007 | On the back bench"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B007 | On the back bench",
+   "action": "B007 | On the back benchAction",
+   "path": "location",
+   "index": 1,
+   "keys": [
+    932.0,
+    963.0
+   ],
+   "nkeys": 32,
+   "intervals": [],
+   "v_first": 4.21999979019165,
+   "v_last": 4.21999979019165,
+   "vmin": 4.21999979019165,
+   "vmax": 4.21999979019165,
+   "objects": [
+    "B007 | On the back bench"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B007 | On the back bench",
+   "action": "B007 | On the back benchAction",
+   "path": "location",
+   "index": 2,
+   "keys": [
+    932.0,
+    963.0
+   ],
+   "nkeys": 32,
+   "intervals": [
+    [
+     932,
+     942
+    ],
+    [
+     943,
+     963
+    ]
+   ],
+   "v_first": 0.5519999861717224,
+   "v_last": 0.5519999861717224,
+   "vmin": 0.5519999861717224,
+   "vmax": 0.8612970113754272,
+   "objects": [
+    "B007 | On the back bench"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B007 | On the back bench",
+   "action": "B007 | On the back benchAction",
+   "path": "scale",
+   "index": 0,
+   "keys": [
+    932.0,
+    1083.0
+   ],
+   "nkeys": 5,
+   "intervals": [
+    [
+     932,
+     946
+    ],
+    [
+     1070,
+     1083
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B007 | On the back bench"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B007 | On the back bench",
+   "action": "B007 | On the back benchAction",
+   "path": "scale",
+   "index": 1,
+   "keys": [
+    932.0,
+    1083.0
+   ],
+   "nkeys": 5,
+   "intervals": [
+    [
+     932,
+     946
+    ],
+    [
+     1070,
+     1083
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B007 | On the back bench"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B007 | On the back bench",
+   "action": "B007 | On the back benchAction",
+   "path": "scale",
+   "index": 2,
+   "keys": [
+    932.0,
+    1083.0
+   ],
+   "nkeys": 5,
+   "intervals": [
+    [
+     932,
+     946
+    ],
+    [
+     1070,
+     1083
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "B007 | On the back bench"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B008 | closing hinge",
+   "action": "B008 | closing hingeAction",
+   "path": "rotation_euler",
+   "index": 0,
+   "keys": [
+    1084.0,
+    1115.0
+   ],
+   "nkeys": 5,
+   "intervals": [],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 0.0,
+   "objects": [
+    "B008 | closing hinge"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "B008 | closing hinge",
+   "action": "B008 | closing hingeAction",
+   "path": "rotation_euler",
+   "index": 1,
+   "keys": [
+    1084.0,
+    1115.0
+   ],
+   "nkeys": 5,
+   "intervals": [
+    [
+     1084,
+     1115
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": -3.1415927410125732,
+   "vmin": -3.1415927410125732,
+   "vmax": 0.0,
+   "objects": [
+    "B008 | closing hinge"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "B008 | closing hinge",
+   "action": "B008 | closing hingeAction",
+   "path": "rotation_euler",
+   "index": 2,
+   "keys": [
+    1084.0,
+    1115.0
+   ],
+   "nkeys": 5,
+   "intervals": [],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 0.0,
+   "objects": [
+    "B008 | closing hinge"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "B008 | Tray \u2022 drop",
+   "action": "B008 | Tray \u2022 dropAction",
+   "path": "location",
+   "index": 0,
+   "keys": [
+    1133.0,
+    1191.0
+   ],
+   "nkeys": 59,
+   "intervals": [],
+   "v_first": 0.10000000149011612,
+   "v_last": 0.10000000149011612,
+   "vmin": 0.10000000149011612,
+   "vmax": 0.10000000149011612,
+   "objects": [
+    "B008 | Tray \u2022 drop"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B008 | Tray \u2022 drop",
+   "action": "B008 | Tray \u2022 dropAction",
+   "path": "location",
+   "index": 1,
+   "keys": [
+    1133.0,
+    1191.0
+   ],
+   "nkeys": 59,
+   "intervals": [],
+   "v_first": -0.5799999833106995,
+   "v_last": -0.5799999833106995,
+   "vmin": -0.5799999833106995,
+   "vmax": -0.5799999833106995,
+   "objects": [
+    "B008 | Tray \u2022 drop"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B008 | Tray \u2022 drop",
+   "action": "B008 | Tray \u2022 dropAction",
+   "path": "location",
+   "index": 2,
+   "keys": [
+    1133.0,
+    1191.0
+   ],
+   "nkeys": 59,
+   "intervals": [
+    [
+     1133,
+     1191
+    ]
+   ],
+   "v_first": 20.000999450683594,
+   "v_last": 0.0010000000474974513,
+   "vmin": 0.0010000000474974513,
+   "vmax": 20.000999450683594,
+   "objects": [
+    "B008 | Tray \u2022 drop"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B008 | Tray \u2022 drop",
+   "action": "B008 | Tray \u2022 dropAction",
+   "path": "rotation_euler",
+   "index": 0,
+   "keys": [
+    1133.0,
+    1191.0
+   ],
+   "nkeys": 59,
+   "intervals": [],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 0.0,
+   "objects": [
+    "B008 | Tray \u2022 drop"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B008 | Tray \u2022 drop",
+   "action": "B008 | Tray \u2022 dropAction",
+   "path": "rotation_euler",
+   "index": 1,
+   "keys": [
+    1133.0,
+    1191.0
+   ],
+   "nkeys": 59,
+   "intervals": [
+    [
+     1133,
+     1191
+    ]
+   ],
+   "v_first": -0.03500000014901161,
+   "v_last": -0.0,
+   "vmin": -0.03500000014901161,
+   "vmax": -0.0,
+   "objects": [
+    "B008 | Tray \u2022 drop"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "B008 | Tray \u2022 drop",
+   "action": "B008 | Tray \u2022 dropAction",
+   "path": "rotation_euler",
+   "index": 2,
+   "keys": [
+    1133.0,
+    1191.0
+   ],
+   "nkeys": 59,
+   "intervals": [],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 0.0,
+   "objects": [
+    "B008 | Tray \u2022 drop"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "Binding | spine",
+   "action": "Binding | spineAction",
+   "path": "scale",
+   "index": 0,
+   "keys": [
+    1083.0,
+    1115.0
+   ],
+   "nkeys": 4,
+   "intervals": [],
+   "v_first": 1.0,
+   "v_last": 1.0,
+   "vmin": 1.0,
+   "vmax": 1.0,
+   "objects": [
+    "Binding | spine"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "Binding | spine",
+   "action": "Binding | spineAction",
+   "path": "scale",
+   "index": 1,
+   "keys": [
+    1083.0,
+    1115.0
+   ],
+   "nkeys": 4,
+   "intervals": [],
+   "v_first": 1.0,
+   "v_last": 1.0,
+   "vmin": 1.0,
+   "vmax": 1.0,
+   "objects": [
+    "Binding | spine"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "Binding | spine",
+   "action": "Binding | spineAction",
+   "path": "scale",
+   "index": 2,
+   "keys": [
+    1083.0,
+    1115.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     1083,
+     1115
+    ]
+   ],
+   "v_first": 0.2540000081062317,
+   "v_last": 1.0,
+   "vmin": 0.2540000081062317,
+   "vmax": 1.0,
+   "objects": [
+    "Binding | spine"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "Camera | Wide \u2192 Tray",
+   "action": "Camera | Wide \u2192 TrayAction",
+   "path": "location",
+   "index": 0,
+   "keys": [
+    1234.0,
+    1291.0
+   ],
+   "nkeys": 58,
+   "intervals": [
+    [
+     1234,
+     1290
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 0.04839586094021797,
+   "vmin": 0.0,
+   "vmax": 0.04839586094021797,
+   "objects": [
+    "Camera | Wide \u2192 Tray"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "Camera | Wide \u2192 Tray",
+   "action": "Camera | Wide \u2192 TrayAction",
+   "path": "location",
+   "index": 1,
+   "keys": [
+    1234.0,
+    1291.0
+   ],
+   "nkeys": 58,
+   "intervals": [
+    [
+     1234,
+     1290
+    ]
+   ],
+   "v_first": -11.0,
+   "v_last": -6.034584999084473,
+   "vmin": -11.0,
+   "vmax": -6.034584999084473,
+   "objects": [
+    "Camera | Wide \u2192 Tray"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "Camera | Wide \u2192 Tray",
+   "action": "Camera | Wide \u2192 TrayAction",
+   "path": "location",
+   "index": 2,
+   "keys": [
+    1234.0,
+    1291.0
+   ],
+   "nkeys": 58,
+   "intervals": [
+    [
+     1234,
+     1290
+    ]
+   ],
+   "v_first": 8.300000190734863,
+   "v_last": 6.727134704589844,
+   "vmin": 6.727134704589844,
+   "vmax": 8.300000190734863,
+   "objects": [
+    "Camera | Wide \u2192 Tray"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "Camera | Wide \u2192 Tray",
+   "action": "Camera | Wide \u2192 TrayAction",
+   "path": "rotation_euler",
+   "index": 0,
+   "keys": [
+    1234.0,
+    1291.0
+   ],
+   "nkeys": 58,
+   "intervals": [
+    [
+     1234,
+     1290
+    ]
+   ],
+   "v_first": 0.997623085975647,
+   "v_last": 0.7553675770759583,
+   "vmin": 0.7553675770759583,
+   "vmax": 0.997623085975647,
+   "objects": [
+    "Camera | Wide \u2192 Tray"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "Camera | Wide \u2192 Tray",
+   "action": "Camera | Wide \u2192 TrayAction",
+   "path": "rotation_euler",
+   "index": 1,
+   "keys": [
+    1234.0,
+    1291.0
+   ],
+   "nkeys": 58,
+   "intervals": [],
+   "v_first": -0.0,
+   "v_last": -0.0,
+   "vmin": -0.0,
+   "vmax": -0.0,
+   "objects": [
+    "Camera | Wide \u2192 Tray"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "Camera | Wide \u2192 Tray",
+   "action": "Camera | Wide \u2192 TrayAction",
+   "path": "rotation_euler",
+   "index": 2,
+   "keys": [
+    1234.0,
+    1291.0
+   ],
+   "nkeys": 58,
+   "intervals": [],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 0.0,
+   "objects": [
+    "Camera | Wide \u2192 Tray"
+   ],
+   "n_objects": 1,
+   "parents": []
+  },
+  {
+   "kind": "object",
+   "owner": "Direction | head",
+   "action": "Direction | headAction",
+   "path": "scale",
+   "index": 0,
+   "keys": [
+    371.0,
+    405.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     371,
+     375
+    ],
+    [
+     401,
+     405
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 0.8500000238418579,
+   "objects": [
+    "Direction | head"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B003 | Curl"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "Direction | head",
+   "action": "Direction | headAction",
+   "path": "scale",
+   "index": 1,
+   "keys": [
+    371.0,
+    405.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     371,
+     375
+    ],
+    [
+     401,
+     405
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 0.8500000238418579,
+   "objects": [
+    "Direction | head"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B003 | Curl"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "Direction | head",
+   "action": "Direction | headAction",
+   "path": "scale",
+   "index": 2,
+   "keys": [
+    371.0,
+    405.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     371,
+     375
+    ],
+    [
+     401,
+     405
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 9.999999747378752e-05,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 0.8500000238418579,
+   "objects": [
+    "Direction | head"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B003 | Curl"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "Echo | junction",
+   "action": "Echo | junctionAction",
+   "path": "scale",
+   "index": 0,
+   "keys": [
+    728.0,
+    733.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     728,
+     733
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 1.0,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "Echo | junction"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B006 | Two possibilities",
+    "CRT | glass",
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "Echo | junction",
+   "action": "Echo | junctionAction",
+   "path": "scale",
+   "index": 1,
+   "keys": [
+    728.0,
+    733.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     728,
+     733
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 1.0,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "Echo | junction"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B006 | Two possibilities",
+    "CRT | glass",
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "object",
+   "owner": "Echo | junction",
+   "action": "Echo | junctionAction",
+   "path": "scale",
+   "index": 2,
+   "keys": [
+    728.0,
+    733.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     728,
+     733
+    ]
+   ],
+   "v_first": 9.999999747378752e-05,
+   "v_last": 1.0,
+   "vmin": 9.999999747378752e-05,
+   "vmax": 1.0,
+   "objects": [
+    "Echo | junction"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B006 | Two possibilities",
+    "CRT | glass",
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "material_nodes",
+   "owner": "B001 | LLM | phosphor",
+   "action": "Shader NodetreeAction.011",
+   "path": "nodes[\"Math\"].inputs[1].default_value",
+   "index": 0,
+   "keys": [
+    61.0,
+    76.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     61,
+     76
+    ]
+   ],
+   "v_first": -0.009999999776482582,
+   "v_last": 1.0099999904632568,
+   "vmin": -0.009999999776482582,
+   "vmax": 1.0099999904632568,
+   "objects": [
+    "B001 | LLM"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "CRT | glass",
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "material_nodes",
+   "owner": "B001 | LLM | phosphor",
+   "action": "Shader NodetreeAction.011",
+   "path": "nodes[\"Math.001\"].inputs[1].default_value",
+   "index": 0,
+   "keys": [
+    710.0,
+    719.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     710,
+     719
+    ]
+   ],
+   "v_first": 1.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B001 | LLM"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "CRT | glass",
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "material_nodes",
+   "owner": "B007 | Google | phosphor",
+   "action": "Shader NodetreeAction.012",
+   "path": "nodes[\"Math\"].inputs[1].default_value",
+   "index": 0,
+   "keys": [
+    999.0,
+    1012.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     999,
+     1012
+    ]
+   ],
+   "v_first": 1.0099999904632568,
+   "v_last": -0.009999999776482582,
+   "vmin": -0.009999999776482582,
+   "vmax": 1.0099999904632568,
+   "objects": [
+    "B007 | Google"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "CRT | glass",
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "material_nodes",
+   "owner": "B007 | Google | phosphor",
+   "action": "Shader NodetreeAction.012",
+   "path": "nodes[\"Math.001\"].inputs[1].default_value",
+   "index": 0,
+   "keys": [
+    1070.0,
+    1081.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     1070,
+     1081
+    ]
+   ],
+   "v_first": 1.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B007 | Google"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "CRT | glass",
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "material_nodes",
+   "owner": "B007 | Numeral glint",
+   "action": "Shader NodetreeAction.016",
+   "path": "nodes[\"Math\"].inputs[1].default_value",
+   "index": 0,
+   "keys": [
+    866.0,
+    886.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     866,
+     886
+    ]
+   ],
+   "v_first": -0.2199999988079071,
+   "v_last": 1.2200000286102295,
+   "vmin": -0.2199999988079071,
+   "vmax": 1.2200000286102295,
+   "objects": [
+    "B003 | First numbers | enamel"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B003 | First numbers | profile",
+    "B003 | First numbers"
+   ]
+  },
+  {
+   "kind": "material_nodes",
+   "owner": "Bulb | opaline amber",
+   "action": "Shader NodetreeAction.013",
+   "path": "nodes[\"Glow\"].inputs[1].default_value",
+   "index": 0,
+   "keys": [
+    893.0,
+    999.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     893,
+     905
+    ],
+    [
+     985,
+     999
+    ]
+   ],
+   "v_first": 0.6399999856948853,
+   "v_last": 0.49000000953674316,
+   "vmin": 0.49000000953674316,
+   "vmax": 1.4299999475479126,
+   "objects": [
+    "Lamp | fitting.004",
+    "Lamp | opal glass",
+    "Ray",
+    "Ray.001",
+    "Ray.002",
+    "Ray.003",
+    "Ray.004",
+    "Ray.005"
+   ],
+   "n_objects": 8,
+   "parents": [
+    "B007 | Lamp",
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "material_nodes",
+   "owner": "CRT | Bezel chamfer",
+   "action": "Shader NodetreeAction.006",
+   "path": "nodes[\"Map Range\"].inputs[3].default_value",
+   "index": 0,
+   "keys": [
+    27.0,
+    439.0
+   ],
+   "nkeys": 7,
+   "intervals": [
+    [
+     57,
+     77
+    ],
+    [
+     420,
+     439
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 0.23000000417232513,
+   "objects": [
+    "CRT | shadow recess",
+    "CRT | strip"
+   ],
+   "n_objects": 2,
+   "parents": [
+    "CRT | pitched enclosure",
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "material_nodes",
+   "owner": "CRT | Bezel chamfer",
+   "action": "Shader NodetreeAction.006",
+   "path": "nodes[\"Map Range.001\"].inputs[3].default_value",
+   "index": 0,
+   "keys": [
+    895.0,
+    998.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     895,
+     909
+    ],
+    [
+     985,
+     998
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 0.7200000286102295,
+   "objects": [
+    "CRT | shadow recess",
+    "CRT | strip"
+   ],
+   "n_objects": 2,
+   "parents": [
+    "CRT | pitched enclosure",
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "material_nodes",
+   "owner": "CRT | Case seams",
+   "action": "Shader NodetreeAction.007",
+   "path": "nodes[\"Map Range\"].inputs[3].default_value",
+   "index": 0,
+   "keys": [
+    27.0,
+    439.0
+   ],
+   "nkeys": 7,
+   "intervals": [
+    [
+     57,
+     77
+    ],
+    [
+     420,
+     439
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 0.23000000417232513,
+   "objects": [
+    "CRT | air intake",
+    "CRT | air intake.001",
+    "CRT | air intake.002",
+    "CRT | air intake.003",
+    "CRT | air intake.004",
+    "CRT | air intake.005",
+    "CRT | air intake.006",
+    "CRT | air intake.007"
+   ],
+   "n_objects": 14,
+   "parents": [
+    "CRT | pitched enclosure",
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "material_nodes",
+   "owner": "CRT | Case seams",
+   "action": "Shader NodetreeAction.007",
+   "path": "nodes[\"Map Range.001\"].inputs[3].default_value",
+   "index": 0,
+   "keys": [
+    895.0,
+    998.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     895,
+     909
+    ],
+    [
+     985,
+     998
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 0.7200000286102295,
+   "objects": [
+    "CRT | air intake",
+    "CRT | air intake.001",
+    "CRT | air intake.002",
+    "CRT | air intake.003",
+    "CRT | air intake.004",
+    "CRT | air intake.005",
+    "CRT | air intake.006",
+    "CRT | air intake.007"
+   ],
+   "n_objects": 14,
+   "parents": [
+    "CRT | pitched enclosure",
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "material_nodes",
+   "owner": "CRT | Deep teal",
+   "action": "Shader NodetreeAction.008",
+   "path": "nodes[\"Map Range\"].inputs[3].default_value",
+   "index": 0,
+   "keys": [
+    27.0,
+    439.0
+   ],
+   "nkeys": 7,
+   "intervals": [
+    [
+     57,
+     77
+    ],
+    [
+     420,
+     439
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 0.23000000417232513,
+   "objects": [
+    "CRT | screen surround"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "CRT | pitched enclosure",
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "material_nodes",
+   "owner": "CRT | Deep teal",
+   "action": "Shader NodetreeAction.008",
+   "path": "nodes[\"Map Range.001\"].inputs[3].default_value",
+   "index": 0,
+   "keys": [
+    895.0,
+    998.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     895,
+     909
+    ],
+    [
+     985,
+     998
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 0.7200000286102295,
+   "objects": [
+    "CRT | screen surround"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "CRT | pitched enclosure",
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "material_nodes",
+   "owner": "CRT | Ivory ABS",
+   "action": "Shader NodetreeAction.009",
+   "path": "nodes[\"Map Range\"].inputs[3].default_value",
+   "index": 0,
+   "keys": [
+    27.0,
+    439.0
+   ],
+   "nkeys": 7,
+   "intervals": [
+    [
+     57,
+     77
+    ],
+    [
+     420,
+     439
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 0.23000000417232513,
+   "objects": [
+    "CRT | cream housing",
+    "CRT | dial 1 trim 3",
+    "CRT | dial 2 trim 3",
+    "Keyboard | outer casing"
+   ],
+   "n_objects": 4,
+   "parents": [
+    "CRT | pitched enclosure",
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "material_nodes",
+   "owner": "CRT | Ivory ABS",
+   "action": "Shader NodetreeAction.009",
+   "path": "nodes[\"Map Range.001\"].inputs[3].default_value",
+   "index": 0,
+   "keys": [
+    895.0,
+    998.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     895,
+     909
+    ],
+    [
+     985,
+     998
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 0.7200000286102295,
+   "objects": [
+    "CRT | cream housing",
+    "CRT | dial 1 trim 3",
+    "CRT | dial 2 trim 3",
+    "Keyboard | outer casing"
+   ],
+   "n_objects": 4,
+   "parents": [
+    "CRT | pitched enclosure",
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "material_nodes",
+   "owner": "CRT | Phosphor",
+   "action": "Shader NodetreeAction.005",
+   "path": "nodes[\"Glow\"].inputs[1].default_value",
+   "index": 0,
+   "keys": [
+    27.0,
+    1083.0
+   ],
+   "nkeys": 9,
+   "intervals": [
+    [
+     57,
+     75
+    ],
+    [
+     420,
+     439
+    ],
+    [
+     1070,
+     1083
+    ]
+   ],
+   "v_first": 0.5799999833106995,
+   "v_last": 0.5799999833106995,
+   "vmin": 0.5799999833106995,
+   "vmax": 2.799999952316284,
+   "objects": [
+    "CRT | glass"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "material_nodes",
+   "owner": "CRT | Putty",
+   "action": "Shader NodetreeAction.010",
+   "path": "nodes[\"Map Range\"].inputs[3].default_value",
+   "index": 0,
+   "keys": [
+    27.0,
+    439.0
+   ],
+   "nkeys": 7,
+   "intervals": [
+    [
+     57,
+     77
+    ],
+    [
+     420,
+     439
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 0.23000000417232513,
+   "objects": [
+    "CRT | bevel lip",
+    "CRT | plinth",
+    "CRT | tapered rear hood",
+    "CRT | turntable",
+    "Keypad | 0",
+    "Keypad | 1",
+    "Keypad | 2",
+    "Keypad | 3"
+   ],
+   "n_objects": 20,
+   "parents": [
+    "CRT | pitched enclosure",
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "material_nodes",
+   "owner": "CRT | Putty",
+   "action": "Shader NodetreeAction.010",
+   "path": "nodes[\"Map Range.001\"].inputs[3].default_value",
+   "index": 0,
+   "keys": [
+    895.0,
+    998.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     895,
+     909
+    ],
+    [
+     985,
+     998
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 0.7200000286102295,
+   "objects": [
+    "CRT | bevel lip",
+    "CRT | plinth",
+    "CRT | tapered rear hood",
+    "CRT | turntable",
+    "Keypad | 0",
+    "Keypad | 1",
+    "Keypad | 2",
+    "Keypad | 3"
+   ],
+   "n_objects": 20,
+   "parents": [
+    "CRT | pitched enclosure",
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "material_nodes",
+   "owner": "Daybreak \u00b7 edge",
+   "action": "Shader NodetreeAction",
+   "path": "nodes[\"Emission\"].inputs[1].default_value",
+   "index": 0,
+   "keys": [
+    923.0,
+    962.0
+   ],
+   "nkeys": 3,
+   "intervals": [
+    [
+     923,
+     962
+    ]
+   ],
+   "v_first": 1.0,
+   "v_last": 1.0,
+   "vmin": 1.0,
+   "vmax": 1.4199999570846558,
+   "objects": [
+    "Sash glint",
+    "Sash glint.001",
+    "Sash glint.002",
+    "Sash glint.003",
+    "Sash glint.004",
+    "Sash glint.005",
+    "Sash glint.006"
+   ],
+   "n_objects": 7,
+   "parents": [
+    "Atelier \u2022 room"
+   ]
+  },
+  {
+   "kind": "material_nodes",
+   "owner": "Daybreak \u00b7 foliage",
+   "action": "Shader NodetreeAction.001",
+   "path": "nodes[\"Emission\"].inputs[1].default_value",
+   "index": 0,
+   "keys": [
+    923.0,
+    962.0
+   ],
+   "nkeys": 3,
+   "intervals": [
+    [
+     923,
+     962
+    ]
+   ],
+   "v_first": 1.0,
+   "v_last": 1.0,
+   "vmin": 1.0,
+   "vmax": 1.4199999570846558,
+   "objects": [
+    "Garden \u00b7 sunlit canopy.009",
+    "Garden \u00b7 sunlit canopy.015",
+    "Garden \u00b7 sunlit canopy.016",
+    "Garden \u00b7 sunlit canopy.017",
+    "Garden \u00b7 sunlit canopy.019",
+    "Garden \u00b7 sunlit canopy.021",
+    "Garden \u00b7 sunlit canopy.025",
+    "Garden \u00b7 sunlit canopy.026"
+   ],
+   "n_objects": 24,
+   "parents": [
+    "Atelier \u2022 room"
+   ]
+  },
+  {
+   "kind": "material_nodes",
+   "owner": "Daybreak \u00b7 haze",
+   "action": "Shader NodetreeAction.002",
+   "path": "nodes[\"Emission\"].inputs[1].default_value",
+   "index": 0,
+   "keys": [
+    923.0,
+    962.0
+   ],
+   "nkeys": 3,
+   "intervals": [
+    [
+     923,
+     962
+    ]
+   ],
+   "v_first": 1.0,
+   "v_last": 1.0,
+   "vmin": 1.0,
+   "vmax": 1.4199999570846558,
+   "objects": [
+    "Garden \u00b7 sunlit canopy",
+    "Garden \u00b7 sunlit canopy.001",
+    "Garden \u00b7 sunlit canopy.002",
+    "Garden \u00b7 sunlit canopy.003",
+    "Garden \u00b7 sunlit canopy.005",
+    "Garden \u00b7 sunlit canopy.006",
+    "Garden \u00b7 sunlit canopy.007",
+    "Garden \u00b7 sunlit canopy.010"
+   ],
+   "n_objects": 45,
+   "parents": [
+    "Atelier \u2022 room"
+   ]
+  },
+  {
+   "kind": "material_nodes",
+   "owner": "Daybreak \u00b7 leaves",
+   "action": "Shader NodetreeAction.003",
+   "path": "nodes[\"Emission\"].inputs[1].default_value",
+   "index": 0,
+   "keys": [
+    923.0,
+    962.0
+   ],
+   "nkeys": 3,
+   "intervals": [
+    [
+     923,
+     962
+    ]
+   ],
+   "v_first": 1.0,
+   "v_last": 1.0,
+   "vmin": 1.0,
+   "vmax": 1.4199999570846558,
+   "objects": [
+    "Garden \u00b7 sunlit canopy.004",
+    "Garden \u00b7 sunlit canopy.008",
+    "Garden \u00b7 sunlit canopy.020",
+    "Garden \u00b7 sunlit canopy.024",
+    "Garden \u00b7 sunlit canopy.027",
+    "Garden \u00b7 sunlit canopy.043",
+    "Garden \u00b7 sunlit canopy.047",
+    "Garden \u00b7 sunlit canopy.051"
+   ],
+   "n_objects": 12,
+   "parents": [
+    "Atelier \u2022 room"
+   ]
+  },
+  {
+   "kind": "material_nodes",
+   "owner": "Daybreak \u00b7 sky",
+   "action": "Shader NodetreeAction.004",
+   "path": "nodes[\"Emission\"].inputs[1].default_value",
+   "index": 0,
+   "keys": [
+    923.0,
+    962.0
+   ],
+   "nkeys": 3,
+   "intervals": [
+    [
+     923,
+     962
+    ]
+   ],
+   "v_first": 1.0,
+   "v_last": 1.0,
+   "vmin": 1.0,
+   "vmax": 1.4199999570846558,
+   "objects": [
+    "Garden light"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Atelier \u2022 room"
+   ]
+  },
+  {
+   "kind": "material_nodes",
+   "owner": "Ember",
+   "action": "Shader NodetreeAction.014",
+   "path": "nodes[\"Glow\"].inputs[1].default_value",
+   "index": 0,
+   "keys": [
+    985.0,
+    999.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     985,
+     999
+    ]
+   ],
+   "v_first": 2.0999999046325684,
+   "v_last": 0.7300000190734863,
+   "vmin": 0.7300000190734863,
+   "vmax": 2.0999999046325684,
+   "objects": [
+    "Glint"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B007 | Lamp",
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "material_nodes",
+   "owner": "Glaze | seafoam",
+   "action": "Shader NodetreeAction.015",
+   "path": "nodes[\"Body\"].inputs[0].default_value",
+   "index": 0,
+   "keys": [
+    710.0,
+    846.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     710,
+     724
+    ],
+    [
+     829,
+     846
+    ]
+   ],
+   "v_first": 0.2581828534603119,
+   "v_last": 0.2581828534603119,
+   "vmin": 0.10702310502529144,
+   "vmax": 0.2581828534603119,
+   "objects": [
+    "B001 | Words | enamel"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B001 | Words | profile",
+    "B001 | Words"
+   ]
+  },
+  {
+   "kind": "material_nodes",
+   "owner": "Glaze | seafoam",
+   "action": "Shader NodetreeAction.015",
+   "path": "nodes[\"Body\"].inputs[0].default_value",
+   "index": 1,
+   "keys": [
+    710.0,
+    846.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     710,
+     724
+    ],
+    [
+     829,
+     846
+    ]
+   ],
+   "v_first": 0.7758222222328186,
+   "v_last": 0.7758222222328186,
+   "vmin": 0.3967552185058594,
+   "vmax": 0.7758222222328186,
+   "objects": [
+    "B001 | Words | enamel"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B001 | Words | profile",
+    "B001 | Words"
+   ]
+  },
+  {
+   "kind": "material_nodes",
+   "owner": "Glaze | seafoam",
+   "action": "Shader NodetreeAction.015",
+   "path": "nodes[\"Body\"].inputs[0].default_value",
+   "index": 2,
+   "keys": [
+    710.0,
+    846.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     710,
+     724
+    ],
+    [
+     829,
+     846
+    ]
+   ],
+   "v_first": 0.5394794940948486,
+   "v_last": 0.5394794940948486,
+   "vmin": 0.28744083642959595,
+   "vmax": 0.5394794940948486,
+   "objects": [
+    "B001 | Words | enamel"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B001 | Words | profile",
+    "B001 | Words"
+   ]
+  },
+  {
+   "kind": "material_nodes",
+   "owner": "Glaze | seafoam",
+   "action": "Shader NodetreeAction.015",
+   "path": "nodes[\"Body\"].inputs[0].default_value",
+   "index": 3,
+   "keys": [
+    710.0,
+    846.0
+   ],
+   "nkeys": 4,
+   "intervals": [],
+   "v_first": 1.0,
+   "v_last": 1.0,
+   "vmin": 1.0,
+   "vmax": 1.0,
+   "objects": [
+    "B001 | Words | enamel"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B001 | Words | profile",
+    "B001 | Words"
+   ]
+  },
+  {
+   "kind": "material_nodes",
+   "owner": "Glaze | seafoam",
+   "action": "Shader NodetreeAction.015",
+   "path": "nodes[\"Bounce\"].inputs[0].default_value",
+   "index": 0,
+   "keys": [
+    710.0,
+    846.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     710,
+     724
+    ],
+    [
+     829,
+     846
+    ]
+   ],
+   "v_first": 0.2581828534603119,
+   "v_last": 0.2581828534603119,
+   "vmin": 0.10702310502529144,
+   "vmax": 0.2581828534603119,
+   "objects": [
+    "B001 | Words | enamel"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B001 | Words | profile",
+    "B001 | Words"
+   ]
+  },
+  {
+   "kind": "material_nodes",
+   "owner": "Glaze | seafoam",
+   "action": "Shader NodetreeAction.015",
+   "path": "nodes[\"Bounce\"].inputs[0].default_value",
+   "index": 1,
+   "keys": [
+    710.0,
+    846.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     710,
+     724
+    ],
+    [
+     829,
+     846
+    ]
+   ],
+   "v_first": 0.7758222222328186,
+   "v_last": 0.7758222222328186,
+   "vmin": 0.3967552185058594,
+   "vmax": 0.7758222222328186,
+   "objects": [
+    "B001 | Words | enamel"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B001 | Words | profile",
+    "B001 | Words"
+   ]
+  },
+  {
+   "kind": "material_nodes",
+   "owner": "Glaze | seafoam",
+   "action": "Shader NodetreeAction.015",
+   "path": "nodes[\"Bounce\"].inputs[0].default_value",
+   "index": 2,
+   "keys": [
+    710.0,
+    846.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     710,
+     724
+    ],
+    [
+     829,
+     846
+    ]
+   ],
+   "v_first": 0.5394794940948486,
+   "v_last": 0.5394794940948486,
+   "vmin": 0.28744083642959595,
+   "vmax": 0.5394794940948486,
+   "objects": [
+    "B001 | Words | enamel"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B001 | Words | profile",
+    "B001 | Words"
+   ]
+  },
+  {
+   "kind": "material_nodes",
+   "owner": "Glaze | seafoam",
+   "action": "Shader NodetreeAction.015",
+   "path": "nodes[\"Bounce\"].inputs[0].default_value",
+   "index": 3,
+   "keys": [
+    710.0,
+    846.0
+   ],
+   "nkeys": 4,
+   "intervals": [],
+   "v_first": 1.0,
+   "v_last": 1.0,
+   "vmin": 1.0,
+   "vmax": 1.0,
+   "objects": [
+    "B001 | Words | enamel"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B001 | Words | profile",
+    "B001 | Words"
+   ]
+  },
+  {
+   "kind": "material_nodes",
+   "owner": "Junction | amber",
+   "action": "Shader NodetreeAction.017",
+   "path": "nodes[\"Bounce\"].inputs[1].default_value",
+   "index": 0,
+   "keys": [
+    637.0,
+    716.0
+   ],
+   "nkeys": 4,
+   "intervals": [
+    [
+     637,
+     716
+    ]
+   ],
+   "v_first": 0.3799999952316284,
+   "v_last": 0.3799999952316284,
+   "vmin": 0.3799999952316284,
+   "vmax": 1.1100000143051147,
+   "objects": [
+    "B005 | Junction"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B004 | Prompt card"
+   ]
+  },
+  {
+   "kind": "curve_data",
+   "owner": "B004 | A single idea",
+   "action": "B004 | A single ideaAction",
+   "path": "bevel_factor_end",
+   "index": 0,
+   "keys": [
+    518.0,
+    597.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     518,
+     597
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 1.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B004 | A single idea"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B004 | Prompt card"
+   ]
+  },
+  {
+   "kind": "curve_data",
+   "owner": "B005 | Alternative 1.1",
+   "action": "B005 | Alternative 1.1Action",
+   "path": "bevel_factor_end",
+   "index": 0,
+   "keys": [
+    637.0,
+    639.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     637,
+     639
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 1.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B005 | Alternative 1.1"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B004 | Prompt card"
+   ]
+  },
+  {
+   "kind": "curve_data",
+   "owner": "B005 | Alternative 1.2",
+   "action": "B005 | Alternative 1.2Action",
+   "path": "bevel_factor_end",
+   "index": 0,
+   "keys": [
+    639.0,
+    641.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     639,
+     641
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 1.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B005 | Alternative 1.2"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B004 | Prompt card"
+   ]
+  },
+  {
+   "kind": "curve_data",
+   "owner": "B005 | Alternative 1.3",
+   "action": "B005 | Alternative 1.3Action",
+   "path": "bevel_factor_end",
+   "index": 0,
+   "keys": [
+    641.0,
+    643.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     641,
+     643
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 1.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B005 | Alternative 1.3"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B004 | Prompt card"
+   ]
+  },
+  {
+   "kind": "curve_data",
+   "owner": "B005 | Alternative 1.4",
+   "action": "B005 | Alternative 1.4Action",
+   "path": "bevel_factor_end",
+   "index": 0,
+   "keys": [
+    643.0,
+    645.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     643,
+     645
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 1.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B005 | Alternative 1.4"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B004 | Prompt card"
+   ]
+  },
+  {
+   "kind": "curve_data",
+   "owner": "B005 | Alternative 1.5",
+   "action": "B005 | Alternative 1.5Action",
+   "path": "bevel_factor_end",
+   "index": 0,
+   "keys": [
+    645.0,
+    647.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     645,
+     647
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 1.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B005 | Alternative 1.5"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B004 | Prompt card"
+   ]
+  },
+  {
+   "kind": "curve_data",
+   "owner": "B005 | Alternative 1.6",
+   "action": "B005 | Alternative 1.6Action",
+   "path": "bevel_factor_end",
+   "index": 0,
+   "keys": [
+    647.0,
+    648.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     647,
+     648
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 1.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B005 | Alternative 1.6"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B004 | Prompt card"
+   ]
+  },
+  {
+   "kind": "curve_data",
+   "owner": "B005 | Alternative 2.1",
+   "action": "B005 | Alternative 2.1Action",
+   "path": "bevel_factor_end",
+   "index": 0,
+   "keys": [
+    641.0,
+    643.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     641,
+     643
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 1.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B005 | Alternative 2.1"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B004 | Prompt card"
+   ]
+  },
+  {
+   "kind": "curve_data",
+   "owner": "B005 | Alternative 2.2",
+   "action": "B005 | Alternative 2.2Action",
+   "path": "bevel_factor_end",
+   "index": 0,
+   "keys": [
+    643.0,
+    645.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     643,
+     645
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 1.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B005 | Alternative 2.2"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B004 | Prompt card"
+   ]
+  },
+  {
+   "kind": "curve_data",
+   "owner": "B005 | Alternative 2.3",
+   "action": "B005 | Alternative 2.3Action",
+   "path": "bevel_factor_end",
+   "index": 0,
+   "keys": [
+    645.0,
+    647.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     645,
+     647
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 1.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B005 | Alternative 2.3"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B004 | Prompt card"
+   ]
+  },
+  {
+   "kind": "curve_data",
+   "owner": "B005 | Alternative 2.4",
+   "action": "B005 | Alternative 2.4Action",
+   "path": "bevel_factor_end",
+   "index": 0,
+   "keys": [
+    647.0,
+    648.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     647,
+     648
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 1.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B005 | Alternative 2.4"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B004 | Prompt card"
+   ]
+  },
+  {
+   "kind": "curve_data",
+   "owner": "B005 | Alternative 2.5",
+   "action": "B005 | Alternative 2.5Action",
+   "path": "bevel_factor_end",
+   "index": 0,
+   "keys": [
+    648.0,
+    650.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     648,
+     650
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 1.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B005 | Alternative 2.5"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B004 | Prompt card"
+   ]
+  },
+  {
+   "kind": "curve_data",
+   "owner": "B005 | Alternative 2.6",
+   "action": "B005 | Alternative 2.6Action",
+   "path": "bevel_factor_end",
+   "index": 0,
+   "keys": [
+    650.0,
+    652.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     650,
+     652
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 1.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B005 | Alternative 2.6"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B004 | Prompt card"
+   ]
+  },
+  {
+   "kind": "curve_data",
+   "owner": "Echo | fork",
+   "action": "Echo | forkAction",
+   "path": "bevel_factor_end",
+   "index": 0,
+   "keys": [
+    730.0,
+    742.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     730,
+     742
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 1.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "Echo | fork"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B006 | Two possibilities",
+    "CRT | glass",
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "curve_data",
+   "owner": "Echo | fork.001",
+   "action": "Echo | fork.001Action",
+   "path": "bevel_factor_end",
+   "index": 0,
+   "keys": [
+    730.0,
+    742.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     730,
+     742
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 1.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "Echo | fork.001"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B006 | Two possibilities",
+    "CRT | glass",
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "curve_data",
+   "owner": "Echo | opening",
+   "action": "Echo | openingAction",
+   "path": "bevel_factor_end",
+   "index": 0,
+   "keys": [
+    718.0,
+    730.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     718,
+     730
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 1.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "Echo | opening"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B006 | Two possibilities",
+    "CRT | glass",
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "curve_data",
+   "owner": "From words to numbers",
+   "action": "From words to numbersAction",
+   "path": "bevel_factor_end",
+   "index": 0,
+   "keys": [
+    355.0,
+    375.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     355,
+     375
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 1.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "From words to numbers"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B003 | Curl"
+   ]
+  },
+  {
+   "kind": "curve_data",
+   "owner": "From words to numbers",
+   "action": "From words to numbersAction",
+   "path": "bevel_factor_start",
+   "index": 0,
+   "keys": [
+    394.0,
+    403.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     394,
+     403
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 1.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "From words to numbers"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B003 | Curl"
+   ]
+  },
+  {
+   "kind": "curve_data",
+   "owner": "Ray",
+   "action": "RayAction",
+   "path": "bevel_factor_start",
+   "index": 0,
+   "keys": [
+    986.0,
+    998.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     986,
+     998
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 1.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "Ray"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B007 | Lamp",
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "curve_data",
+   "owner": "Ray.001",
+   "action": "Ray.001Action",
+   "path": "bevel_factor_start",
+   "index": 0,
+   "keys": [
+    986.0,
+    998.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     986,
+     998
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 1.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "Ray.001"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B007 | Lamp",
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "curve_data",
+   "owner": "Ray.002",
+   "action": "Ray.002Action",
+   "path": "bevel_factor_start",
+   "index": 0,
+   "keys": [
+    986.0,
+    998.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     986,
+     998
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 1.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "Ray.002"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B007 | Lamp",
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "curve_data",
+   "owner": "Ray.003",
+   "action": "Ray.003Action",
+   "path": "bevel_factor_start",
+   "index": 0,
+   "keys": [
+    986.0,
+    998.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     986,
+     998
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 1.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "Ray.003"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B007 | Lamp",
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "curve_data",
+   "owner": "Ray.004",
+   "action": "Ray.004Action",
+   "path": "bevel_factor_start",
+   "index": 0,
+   "keys": [
+    986.0,
+    998.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     986,
+     998
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 1.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "Ray.004"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B007 | Lamp",
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "curve_data",
+   "owner": "Ray.005",
+   "action": "Ray.005Action",
+   "path": "bevel_factor_start",
+   "index": 0,
+   "keys": [
+    986.0,
+    998.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     986,
+     998
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 1.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "Ray.005"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "B007 | Lamp",
+    "Workshop | CRT terminal and keyboard"
+   ]
+  },
+  {
+   "kind": "shape_keys",
+   "owner": "Dictionary | Left typeset leaf",
+   "action": "KeyAction",
+   "path": "key_blocks[\"Pressed together\"].value",
+   "index": 0,
+   "keys": [
+    1097.0,
+    1115.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     1097,
+     1115
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 1.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "Dictionary | Left typeset leaf"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "shape_keys",
+   "owner": "Dictionary | Left signatures",
+   "action": "Key.001Action",
+   "path": "key_blocks[\"Pressed together\"].value",
+   "index": 0,
+   "keys": [
+    1097.0,
+    1115.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     1097,
+     1115
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 1.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "Dictionary | Left signatures"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "shape_keys",
+   "owner": "Dictionary | Right typeset leaf",
+   "action": "Key.002Action",
+   "path": "key_blocks[\"Pressed together\"].value",
+   "index": 0,
+   "keys": [
+    1097.0,
+    1115.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     1097,
+     1115
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 1.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "Dictionary | Right typeset leaf"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | recto",
+    "B008 | closing hinge",
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "shape_keys",
+   "owner": "Dictionary | Right signatures",
+   "action": "Key.003Action",
+   "path": "key_blocks[\"Pressed together\"].value",
+   "index": 0,
+   "keys": [
+    1097.0,
+    1115.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     1097,
+     1115
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 1.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "Dictionary | Right signatures"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | recto",
+    "B008 | closing hinge",
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "shape_keys",
+   "owner": "B002 | turning leaf 1",
+   "action": "Key.004Action",
+   "path": "key_blocks[\"Curl 01\"].value",
+   "index": 0,
+   "keys": [
+    212.0,
+    216.0
+   ],
+   "nkeys": 3,
+   "intervals": [
+    [
+     212,
+     216
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 1"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "shape_keys",
+   "owner": "B002 | turning leaf 1",
+   "action": "Key.004Action",
+   "path": "key_blocks[\"Curl 02\"].value",
+   "index": 0,
+   "keys": [
+    214.0,
+    218.0
+   ],
+   "nkeys": 3,
+   "intervals": [
+    [
+     214,
+     218
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 1"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "shape_keys",
+   "owner": "B002 | turning leaf 1",
+   "action": "Key.004Action",
+   "path": "key_blocks[\"Curl 03\"].value",
+   "index": 0,
+   "keys": [
+    216.0,
+    220.0
+   ],
+   "nkeys": 3,
+   "intervals": [
+    [
+     216,
+     220
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 1"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "shape_keys",
+   "owner": "B002 | turning leaf 1",
+   "action": "Key.004Action",
+   "path": "key_blocks[\"Curl 04\"].value",
+   "index": 0,
+   "keys": [
+    218.0,
+    222.0
+   ],
+   "nkeys": 3,
+   "intervals": [
+    [
+     218,
+     222
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 1"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "shape_keys",
+   "owner": "B002 | turning leaf 1",
+   "action": "Key.004Action",
+   "path": "key_blocks[\"Curl 05\"].value",
+   "index": 0,
+   "keys": [
+    220.0,
+    224.0
+   ],
+   "nkeys": 3,
+   "intervals": [
+    [
+     220,
+     224
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 1"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "shape_keys",
+   "owner": "B002 | turning leaf 1",
+   "action": "Key.004Action",
+   "path": "key_blocks[\"Curl 06\"].value",
+   "index": 0,
+   "keys": [
+    222.0,
+    227.0
+   ],
+   "nkeys": 3,
+   "intervals": [
+    [
+     222,
+     227
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 1"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "shape_keys",
+   "owner": "B002 | turning leaf 1",
+   "action": "Key.004Action",
+   "path": "key_blocks[\"Curl 07\"].value",
+   "index": 0,
+   "keys": [
+    224.0,
+    229.0
+   ],
+   "nkeys": 3,
+   "intervals": [
+    [
+     224,
+     229
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 1"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "shape_keys",
+   "owner": "B002 | turning leaf 1",
+   "action": "Key.004Action",
+   "path": "key_blocks[\"Curl 08\"].value",
+   "index": 0,
+   "keys": [
+    227.0,
+    231.0
+   ],
+   "nkeys": 3,
+   "intervals": [
+    [
+     227,
+     231
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 1"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "shape_keys",
+   "owner": "B002 | turning leaf 1",
+   "action": "Key.004Action",
+   "path": "key_blocks[\"Curl 09\"].value",
+   "index": 0,
+   "keys": [
+    229.0,
+    231.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     229,
+     231
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 1.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 1"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "shape_keys",
+   "owner": "B002 | turning leaf 2",
+   "action": "Key.005Action",
+   "path": "key_blocks[\"Curl 01\"].value",
+   "index": 0,
+   "keys": [
+    221.0,
+    225.0
+   ],
+   "nkeys": 3,
+   "intervals": [
+    [
+     221,
+     225
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 2"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "shape_keys",
+   "owner": "B002 | turning leaf 2",
+   "action": "Key.005Action",
+   "path": "key_blocks[\"Curl 02\"].value",
+   "index": 0,
+   "keys": [
+    223.0,
+    227.0
+   ],
+   "nkeys": 3,
+   "intervals": [
+    [
+     223,
+     227
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 2"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "shape_keys",
+   "owner": "B002 | turning leaf 2",
+   "action": "Key.005Action",
+   "path": "key_blocks[\"Curl 03\"].value",
+   "index": 0,
+   "keys": [
+    225.0,
+    229.0
+   ],
+   "nkeys": 3,
+   "intervals": [
+    [
+     225,
+     229
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 2"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "shape_keys",
+   "owner": "B002 | turning leaf 2",
+   "action": "Key.005Action",
+   "path": "key_blocks[\"Curl 04\"].value",
+   "index": 0,
+   "keys": [
+    227.0,
+    231.0
+   ],
+   "nkeys": 3,
+   "intervals": [
+    [
+     227,
+     231
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 2"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "shape_keys",
+   "owner": "B002 | turning leaf 2",
+   "action": "Key.005Action",
+   "path": "key_blocks[\"Curl 05\"].value",
+   "index": 0,
+   "keys": [
+    229.0,
+    233.0
+   ],
+   "nkeys": 3,
+   "intervals": [
+    [
+     229,
+     233
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 2"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "shape_keys",
+   "owner": "B002 | turning leaf 2",
+   "action": "Key.005Action",
+   "path": "key_blocks[\"Curl 06\"].value",
+   "index": 0,
+   "keys": [
+    231.0,
+    235.0
+   ],
+   "nkeys": 3,
+   "intervals": [
+    [
+     231,
+     235
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 2"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "shape_keys",
+   "owner": "B002 | turning leaf 2",
+   "action": "Key.005Action",
+   "path": "key_blocks[\"Curl 07\"].value",
+   "index": 0,
+   "keys": [
+    233.0,
+    237.0
+   ],
+   "nkeys": 3,
+   "intervals": [
+    [
+     233,
+     237
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 2"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "shape_keys",
+   "owner": "B002 | turning leaf 2",
+   "action": "Key.005Action",
+   "path": "key_blocks[\"Curl 08\"].value",
+   "index": 0,
+   "keys": [
+    235.0,
+    239.0
+   ],
+   "nkeys": 3,
+   "intervals": [
+    [
+     235,
+     239
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 2"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "shape_keys",
+   "owner": "B002 | turning leaf 2",
+   "action": "Key.005Action",
+   "path": "key_blocks[\"Curl 09\"].value",
+   "index": 0,
+   "keys": [
+    237.0,
+    239.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     237,
+     239
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 1.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 2"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "shape_keys",
+   "owner": "B002 | turning leaf 3",
+   "action": "Key.006Action",
+   "path": "key_blocks[\"Curl 01\"].value",
+   "index": 0,
+   "keys": [
+    229.0,
+    233.0
+   ],
+   "nkeys": 3,
+   "intervals": [
+    [
+     229,
+     233
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 3"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "shape_keys",
+   "owner": "B002 | turning leaf 3",
+   "action": "Key.006Action",
+   "path": "key_blocks[\"Curl 02\"].value",
+   "index": 0,
+   "keys": [
+    231.0,
+    235.0
+   ],
+   "nkeys": 3,
+   "intervals": [
+    [
+     231,
+     235
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 3"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "shape_keys",
+   "owner": "B002 | turning leaf 3",
+   "action": "Key.006Action",
+   "path": "key_blocks[\"Curl 03\"].value",
+   "index": 0,
+   "keys": [
+    233.0,
+    238.0
+   ],
+   "nkeys": 3,
+   "intervals": [
+    [
+     233,
+     238
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 3"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "shape_keys",
+   "owner": "B002 | turning leaf 3",
+   "action": "Key.006Action",
+   "path": "key_blocks[\"Curl 04\"].value",
+   "index": 0,
+   "keys": [
+    235.0,
+    240.0
+   ],
+   "nkeys": 3,
+   "intervals": [
+    [
+     235,
+     240
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 3"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "shape_keys",
+   "owner": "B002 | turning leaf 3",
+   "action": "Key.006Action",
+   "path": "key_blocks[\"Curl 05\"].value",
+   "index": 0,
+   "keys": [
+    238.0,
+    242.0
+   ],
+   "nkeys": 3,
+   "intervals": [
+    [
+     238,
+     242
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 3"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "shape_keys",
+   "owner": "B002 | turning leaf 3",
+   "action": "Key.006Action",
+   "path": "key_blocks[\"Curl 06\"].value",
+   "index": 0,
+   "keys": [
+    240.0,
+    244.0
+   ],
+   "nkeys": 3,
+   "intervals": [
+    [
+     240,
+     244
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 3"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "shape_keys",
+   "owner": "B002 | turning leaf 3",
+   "action": "Key.006Action",
+   "path": "key_blocks[\"Curl 07\"].value",
+   "index": 0,
+   "keys": [
+    242.0,
+    246.0
+   ],
+   "nkeys": 3,
+   "intervals": [
+    [
+     242,
+     246
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 3"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "shape_keys",
+   "owner": "B002 | turning leaf 3",
+   "action": "Key.006Action",
+   "path": "key_blocks[\"Curl 08\"].value",
+   "index": 0,
+   "keys": [
+    244.0,
+    248.0
+   ],
+   "nkeys": 3,
+   "intervals": [
+    [
+     244,
+     248
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 0.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 3"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  },
+  {
+   "kind": "shape_keys",
+   "owner": "B002 | turning leaf 3",
+   "action": "Key.006Action",
+   "path": "key_blocks[\"Curl 09\"].value",
+   "index": 0,
+   "keys": [
+    246.0,
+    248.0
+   ],
+   "nkeys": 2,
+   "intervals": [
+    [
+     246,
+     248
+    ]
+   ],
+   "v_first": 0.0,
+   "v_last": 1.0,
+   "vmin": 0.0,
+   "vmax": 1.0,
+   "objects": [
+    "B002 | turning leaf 3"
+   ],
+   "n_objects": 1,
+   "parents": [
+    "Dictionary | lift or move this root"
+   ]
+  }
+ ],
+ "drivers": [],
+ "nla": [],
+ "extras": {
+  "frame_range": [
+   1,
+   1290
+  ],
+  "camera": "Camera | Wide \u2192 Tray",
+  "use_nodes_compositor": false,
+  "sequencer_strips": [],
+  "handlers": {
+   "frame_change_pre": 0,
+   "frame_change_post": 0,
+   "render_pre": 0
+  },
+  "particles": [],
+  "markers": [
+   [
+    "B001",
+    27
+   ],
+   [
+    "B002",
+    216
+   ],
+   [
+    "B003",
+    345
+   ],
+   [
+    "B004",
+    501
+   ],
+   [
+    "B005",
+    564
+   ],
+   [
+    "B006",
+    673
+   ],
+   [
+    "B007",
+    783
+   ],
+   [
+    "B008",
+    1071
+   ],
+   [
+    "B009 s1",
+    1221
+   ]
+  ],
+  "modifiers_animated": [],
+  "camera_dof": false,
+  "motion_blur": false,
+  "scenes": [
+   "Direction  \u2022  01  |  The workshop"
+  ],
+  "geo_nodes": [],
+  "all_modifier_types": [
+   "BEVEL",
+   "WEIGHTED_NORMAL"
+  ]
+ }
+}
