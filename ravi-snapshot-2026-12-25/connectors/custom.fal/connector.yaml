@@ -1,0 +1,5 @@
+id: "custom.fal"
+title: "Fal"
+description: "Read fal account pricing, balance and request history for voice generation (read-only helper)."
+include_in_prompt: true
+require_auth: true

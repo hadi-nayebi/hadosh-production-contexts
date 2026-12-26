@@ -1,0 +1,11 @@
+id: custom.google_drive_blender_film_link
+title: Google Drive
+description: Adds the Blender film atomic changes skill to the Google Drive connector's related skills.
+include_in_prompt: false
+require_auth: false
+amends:
+  connector: google_drive
+  reviewed_revision: 21b2253bf4f2b13c9a219afcc350081a25d928e840eceef36b41ba5cd069b36d
+skill_improvement:
+  managed: true
+  status: active

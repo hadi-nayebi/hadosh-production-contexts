@@ -1,0 +1,11 @@
+id: custom.github_blender_film_link
+title: GitHub
+description: Adds the Blender film atomic changes skill to the GitHub connector's related skills.
+include_in_prompt: false
+require_auth: false
+amends:
+  connector: github
+  reviewed_revision: f4ccf5234b836177ada9b8050e58d02222990aeb16f247e76723b066c5e13176
+skill_improvement:
+  managed: true
+  status: active
