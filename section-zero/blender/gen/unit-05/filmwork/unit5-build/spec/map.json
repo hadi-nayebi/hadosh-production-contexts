@@ -29,8 +29,8 @@
     "trireme"
   ],
   "photos": {
-    "B033": "B033-exposure-v2.png",
-    "B040": "B040-exposure-v5.png"
+    "B033": "B033-R2.png",
+    "B040": "B040-R2.png"
   },
   "grids": {
     "events": [
@@ -39,55 +39,62 @@
         "hub": "local",
         "window": [
           186,
-          879
+          849
         ],
-        "scale": 1.0,
+        "scale": 1.15,
         "z_axis": false,
-        "reason": "Size and history, then the speed axis"
+        "reason": "Two axes first. Speed grows only on its own cue."
       },
       {
         "name": "shared direction",
         "hub": "distant",
         "window": [
-          880,
-          1743
+          1304,
+          1655
         ],
-        "scale": 0.3,
+        "scale": 0.33,
         "z_axis": true,
-        "reason": "Follow the arrows back to their origin"
+        "open": 37,
+        "exit": 30,
+        "reason": "See the distant end at the lower viewing angle."
       },
       {
         "name": "bend",
         "hub": "local",
         "window": [
-          1744,
-          2224
+          1726,
+          2033
         ],
-        "scale": 0.425,
+        "scale": 0.71,
         "z_axis": true,
-        "reason": "The bend at the local origin"
+        "open": 70,
+        "exit": 60,
+        "reason": "The local plane and the rounded corners appear and leave together."
       },
       {
         "name": "common part",
         "hub": "distant",
         "window": [
-          2225,
-          2971
+          2101,
+          2997
         ],
-        "scale": 0.3,
+        "scale": 0.33,
         "z_axis": true,
-        "reason": "The long part shared by all boats"
+        "open": 49,
+        "exit": 34,
+        "reason": "Back on the straight arrows. Hold the grid on their shared tail."
       },
       {
         "name": "landed map",
         "hub": "local",
         "window": [
-          2972,
+          3135,
           3236
         ],
         "scale": 1.0,
         "z_axis": false,
-        "reason": "Return to the local map"
+        "open": 34,
+        "reason": "Reenter the local map only on exact alignment."
       }
     ],
     "open": 54,
@@ -96,7 +103,7 @@
     "early": {
       "window": [
         186,
-        879
+        849
       ],
       "pattern": [
         20,
@@ -105,30 +112,16 @@
       ],
       "pixels": 1.8,
       "spans": [
-        1.65,
-        1.0,
-        1.15
+        1.87,
+        1.3,
+        1.44
       ]
     },
-    "straight": {
-      "keys": [
-        1680,
-        1742,
-        1790,
-        1850
-      ],
-      "pattern": [
-        50,
-        41,
-        0
-      ],
-      "radius": 0.00024,
-      "alpha": 0.55
-    },
+    "straight": null,
     "landed": {
       "keys": [
-        3075,
-        3136
+        3135,
+        3169
       ],
       "pattern": [
         20,
@@ -142,12 +135,12 @@
     "composite": true
   },
   "straighten": [
-    1992,
-    2087
+    1974,
+    2034
   ],
   "bend": [
-    1742,
-    1788
+    1726,
+    1796
   ],
   "shimmer": [
     1410,
@@ -159,7 +152,7 @@
   ],
   "return_move": [
     2972,
-    3236
+    3135
   ],
   "guide_tags": {
     "speedboat": [
@@ -216,51 +209,207 @@
       [
         201,
         [
-          -0.024,
-          -0.041,
-          0.002
+          -0.052,
+          -0.043,
+          0.001
         ]
       ],
       [
         282,
         [
-          -0.029,
-          -0.041,
-          0.002
+          -0.052,
+          -0.043,
+          0.001
         ]
       ],
       [
         362,
         [
-          -0.045,
-          -0.027,
-          -0.012
+          -0.05,
+          -0.038,
+          -0.013
         ]
       ],
       [
         427,
         [
-          -0.045,
-          -0.026,
+          -0.05,
+          -0.038,
           -0.013
         ]
       ],
       [
         501,
         [
-          -0.044,
-          -0.02,
-          -0.033
+          -0.05,
+          -0.022,
+          -0.034
         ]
       ],
       [
         544,
         [
-          -0.043,
-          -0.018,
-          -0.038
+          -0.05,
+          -0.022,
+          -0.034
         ]
       ]
     ]
+  },
+  "photograph_layout": {
+    "center_px": [
+      400,
+      225
+    ],
+    "picture_width_px": 800,
+    "magnification": 1.67,
+    "depth": {
+      "canoe": 0.003,
+      "kayak": 0.007,
+      "longship": -0.004,
+      "coracle": 0.012,
+      "runabout": -0.012,
+      "speedboat": 0.012,
+      "galleon": -0.022,
+      "yacht": -0.008,
+      "hovercraft": 0.009,
+      "houseboat": -0.005,
+      "cutter": -0.003,
+      "carrack": -0.012,
+      "trireme": 0.023
+    },
+    "points": {
+      "canoe": [
+        299.46,
+        178.61
+      ],
+      "kayak": [
+        309.06,
+        141.09
+      ],
+      "longship": [
+        354.78,
+        78.71
+      ],
+      "coracle": [
+        276.01,
+        243.38
+      ],
+      "runabout": [
+        250.68,
+        298.59
+      ],
+      "speedboat": [
+        456.92,
+        114.5
+      ],
+      "galleon": [
+        549.05,
+        167.9
+      ],
+      "yacht": [
+        578.62,
+        227.66
+      ],
+      "hovercraft": [
+        569.67,
+        273.22
+      ],
+      "houseboat": [
+        438.69,
+        336.37
+      ],
+      "cutter": [
+        452.78,
+        329.72
+      ],
+      "carrack": [
+        495.55,
+        115.07
+      ],
+      "trireme": [
+        437.61,
+        236.01
+      ]
+    }
+  },
+  "handoff": [
+    850,
+    880,
+    3135,
+    3169
+  ],
+  "callouts": {
+    "canoe": [
+      166,
+      289
+    ],
+    "kayak": [
+      180,
+      211
+    ],
+    "longship": [
+      405,
+      78
+    ],
+    "coracle": [
+      156,
+      421
+    ],
+    "runabout": [
+      217,
+      525
+    ],
+    "speedboat": [
+      810,
+      91
+    ],
+    "galleon": [
+      1100,
+      247
+    ],
+    "yacht": [
+      1110,
+      359
+    ],
+    "hovercraft": [
+      1110,
+      463
+    ],
+    "houseboat": [
+      659,
+      626
+    ],
+    "cutter": [
+      917,
+      574
+    ],
+    "carrack": [
+      943,
+      162
+    ],
+    "trireme": [
+      864,
+      505
+    ]
+  },
+  "view": {
+    "wide": [
+      -120,
+      8,
+      1.63,
+      0.35
+    ],
+    "alignment": [
+      -45,
+      35.26439,
+      0.18,
+      0
+    ],
+    "axis_degrees": [
+      33,
+      18
+    ],
+    "photo_width": 800
   }
 }

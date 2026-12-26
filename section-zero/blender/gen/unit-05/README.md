@@ -1,20 +1,28 @@
-# Direction · What boats share
+# Direction · What boats share · R2
 
-This is the portable Unit 5 review project for Blender 4.3.2. The timeline runs from frame 1 through 3236 at 30 fps. The picture scene is silent. Play the accompanying review movie for the original stereo mix. The A wording and the two prints are provisional.
+The standalone review uses the supplied A recording. The 3,236 frames run at 30 fps. Open `filmwork/unit5-build/Picture-05-GEN.blend` in Blender 4.3.2 to edit the picture. Use the accompanying review MP4 to hear the mix. This revision preserves all the narration and the frame count.
 
-## Open and edit
+## How the shots connect
 
-Open `filmwork/unit5-build/Picture-05-GEN.blend` with the folder intact. The timeline markers identify the teaching beats. The geometry stays in one coordinate system with Z up. The diagram projects the fourth direction equally across the three displayed axes. In the model the fourth coordinate is independent of those three. The diagonal in this illustration is a projection.
+The first shot matches the camera inside the terminal. Both photographs have a perforated edge. The first print covers the change from the terminal angle to the teaching map. The camera views the local grid at 33° and settles at 18° for the lift. The vertical line appears as speed is introduced. The two anchors are speedboat and houseboat.
 
-To change a shot, edit `filmwork/unit5-build/spec/map.json` for the diagram, labels, prints and timing, or `camera.json` for the orbit. Elevation and azimuth are in degrees. Distances are in scene units. The camera points at a target that travels along the common direction. The two guide tags follow their moving tips during the lift. Their positions are offsets from the local hub in guide_tags. The common tail switches hubs at frame 880 when the camera looks directly along that line. The return aligns the view with the mean, then transfers the tails to the local hub. The word study uses the lettering, boat drawings and timing from the supplied fleet library.
+The second print defines where each boat should appear when we look along the mean. The thirteen points have independent depths. The builder projects the photograph’s landmarks back into 3D. Looking along the mean reproduces their bearings, while a move to the side reveals their differences. The long arrows meet at the distant origin. In this view the camera looks at the distant hub from about 18.5° above its horizontal plane.
 
-The two files under `filmwork/prints` are the B033 and B040 exposures. Change the file names in the map specification when replacing them. Review the entry, the tray dissolve and the speed photo through frame 710 after a replacement. If an upstream camera changes, compare the two scene transforms again. The shared grid, material and dash node groups link to `filmwork/kit/assets/grid.blend`. The reduced fleet library contains the original art and omits the obsolete baked grids and dashes. The optional extract05.py helper can regenerate that library from the checksum-matched v8 source. A new extraction may serialize differently. Record its SHA-256 in the map specification after checking it.
+The bend is one continuous curve per boat. Each starts on the distant hub and turns toward its own tip near the local origin. The local grid appears with the bends and leaves as they straighten. The camera holds while the wire drawings and word study play. On the return, the distant origin stays in frame and moves behind the local center. Once they coincide, the common direction reads as a point and the local map takes over. The last frame supplies the Unit 6 entrance.
 
-## Rebuild a review copy
+## Local edits
 
-Use a fresh extraction with Blender, FFmpeg, Python 3.10 or later and flock available. The package files can be checked with `sha256sum -c SHA256SUMS`. From the extracted root run the following commands.
+- In `filmwork/unit5-build/spec/camera.json`, each row specifies the frame, azimuth, elevation, camera radius and distance of the target from the local center toward the distant one. A camera aimed between the centers has a different elevation at each hub. Use the audit’s sightline results to inspect those angles.
+- In `filmwork/unit5-build/spec/map.json`, edit the print filenames, landmark coordinates, leader positions, grid windows and bend times. The coordinate reference for the second print is 800 × 450. Preserve the relation between the projected pins and the exposure when changing the print.
+- `filmwork/build05.py` assembles the scene. `map05.py` shapes the curves and labels. `focus05.py` carries the opening glow and two tracking tags. `hubgrid.py` creates the grids and dashed guides using the linked kit. The reduced source library provides the original lettering, fleet and artwork.
+- To change the approach, inspect the frames on both sides of the handoff. The camera must keep both origins on one line during the tail transfer. A change to the landing also calls for a fresh entrance check on Unit 6.
+
+## Rebuild and verify
+
+Use a new extraction with Blender 4.3.2, FFmpeg, Python 3.10 or later and flock. Keep the relative folders intact. Run these commands from the package root.
 
 ```bash
+sha256sum -c SHA256SUMS
 bash filmwork/blenderjob -P build05.py
 bash filmwork/blenderjob unit5-build/Picture-05-GEN.blend -P audit.py
 bash filmwork/render_chunks.sh 5
@@ -23,8 +31,6 @@ python3 audio-work/mux.py solo --unit 5 --variant A -o Unit-05-review.mp4 filmwo
 python3 filmwork/verify.py --frames 3236 --film Unit-05-review.mp4 --picture filmwork/export/Picture-05.mp4 --mix audio-work/Unit-05A.m4a
 ```
 
-The renderer resumes interrupted chunks on the original five-frame cadence. It renders 648 Cycles images at 960 × 540, four samples each. Each image holds on the original 30 fps clock before the final 1280 × 720 review encode. Render every frame afresh after picture approval. For alternate wording use B or C in the mux command with a fresh output name and the corresponding mix in verification. No new render is needed for this choice.
+A review uses 960 × 540 Cycles poses, four samples each and five-frame holds on a 30 fps timeline. The 1280 × 720 review has 648 poses. The final pose has a one-frame hold. A full-rate render is a separate production step. To compare the supplied B and C recordings, change the variant, output filename and verification mix. The picture stays the same.
 
-## Evidence
-
-The checks folder contains the decoded boundary frames, the review file checksums, timing and packet checks. The unit build directory contains the evaluated camera, hub and tip transforms. Run the audit again after any scene change. This review covers the individual unit. Check the incoming camera and both exposures against the preceding units before accepting the cumulative join.
+The audit reads a reopened scene and measures the hubs, grid windows, print bearings, shafts, curve tangency and sightlines. Its full results are in `filmwork/unit5-build/transforms.json`. The checks folder contains the two boundary frames and media reports.
