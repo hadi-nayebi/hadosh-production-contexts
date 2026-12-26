@@ -1,0 +1,13 @@
+SLOT_ACQUIRED 2026-12-24 21:19:29 queue_s=15.4
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/project/u5-apply/s1-A01.blend"
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/origin-grid/stability/atomic/a02_u5_joint_world.py", line 100, in <module>
+    assert off < 1e-9, (f, 'J off the FAR-O line', off)
+           ^^^^^^^^^^
+AssertionError: (1743, 'J off the FAR-O line', 1.4788980216740972e-07)
+
+Error: script failed, file: 'origin-grid/stability/atomic/a02_u5_joint_world.py', exiting.
+
+Blender quit
+WORK_S 37.2 rc=1

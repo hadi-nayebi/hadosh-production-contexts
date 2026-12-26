@@ -1,0 +1,25 @@
+Head | canoe [(189, 464, 0.453), (1659, 1940, 0.477)]
+Head | carrack [(1266, 1290, 0.676), (2935, 2953, 0.674)]
+Head | coracle [(329, 498, 0.631)]
+Head | cutter [(490, 1323, 0.448), (1660, 1937, 0.635), (2895, 3095, 0.449)]
+Head | galleon [(341, 451, 0.836), (1308, 1309, 0.899), (2913, 2914, 0.917)]
+Head | houseboat [(199, 1323, 0.401), (1660, 1937, 0.635), (2895, 3095, 0.449)]
+Head | hovercraft [(310, 466, 0.431)]
+Head | kayak [(189, 464, 0.453), (1659, 1940, 0.477)]
+Head | runabout [(338, 498, 0.76)]
+Head | speedboat [(199, 335, 0.401), (439, 445, 0.701), (1266, 1323, 0.676), (2895, 2953, 0.674)]
+Head | trireme [(343, 490, 0.698)]
+Head | yacht [(310, 466, 0.431), (1323, 1323, 0.995), (2895, 2895, 0.995)]
+max per-frame step (current v3 -> v4):
+  Head | canoe 0.556 -> 0.041
+  Head | carrack 0.63 -> 0.024
+  Head | coracle 0.225 -> 0.028
+  Head | cutter 0.633 -> 0.041
+  Head | galleon 0.25 -> 0.012
+  Head | houseboat 0.633 -> 0.045
+  Head | hovercraft 0.176 -> 0.043
+  Head | kayak 0.629 -> 0.041
+  Head | runabout 0.0 -> 0.018
+  Head | speedboat 0.615 -> 0.045
+  Head | trireme 0.299 -> 0.023
+  Head | yacht 0.429 -> 0.043

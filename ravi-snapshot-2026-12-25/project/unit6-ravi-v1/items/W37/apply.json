@@ -1,0 +1,38 @@
+[
+ {
+  "label": "House",
+  "leader": "Long label",
+  "P": 1921,
+  "dot_frame": 1913,
+  "first_visible_old": 1912,
+  "rest": 1940,
+  "apex_i": 8,
+  "dot": 0.03,
+  "bounce": true,
+  "hops": [
+   9,
+   6,
+   4
+  ],
+  "contacts": [
+   1921,
+   1930,
+   1936,
+   1940
+  ],
+  "hop_px": 22.9,
+  "px_per_world_unit_at_P": 48327.797211344165,
+  "guard_frame": 1941,
+  "grow": [
+   0.03,
+   0.2573,
+   0.4544,
+   0.6211,
+   0.7575,
+   0.8636,
+   0.9394,
+   0.9848,
+   1.0
+  ]
+ }
+]

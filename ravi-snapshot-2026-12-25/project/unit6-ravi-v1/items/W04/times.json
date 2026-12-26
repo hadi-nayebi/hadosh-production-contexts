@@ -1,0 +1,2 @@
+{"start": "2026-12-23T12:15:39+00:00", "edit_s": 150, "verify_s": 70, "render_s": 15, "total_s": 276,
+ "notes": "total_s measured (wall clock from first scene read); edit_s/verify_s are an approximate split, not separately timed; render_s measured ~5 s per 16-frame batch x2 + sheets. edit = module + apply; verify = curve checks (2 runs, 1 metric fix: attach gap measured in screen px); render = 16 PNG proof frames x2 (new + Cut 16 baseline). Within 10 min estimate."}

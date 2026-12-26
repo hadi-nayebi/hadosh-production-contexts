@@ -1,0 +1,19 @@
+BAKE_TIMEOUT_S 3278 (frames 1150 x 1.90 s/frame x 1.5)
+B040 SWAPPED (J44) B040-exposure.png ca8f69bee5514121 [1280, 720]
+U5 WINDOWS (A00r) {"path": "/home/hatch/workspace/projects/section-zero-blender/origin-grid/stability/u5-windows-v7fixed.json", "B_ARRIVE": 1785, "C1": {"appear": 1354, "exit0": 1613, "leave": 1651, "exit_thin": 16, "exit_retract": 22}, "C2": {"appear": 1980, "leave": 2225, "words": ["We'll", "pointed"]}, "DASH_IN": [1644, 1701], "DASH_OUT": [1820, 1871]}
+B ORIGIN = O (J64) [3.7927021980285645, 2.22424054145813, 1.0269718170166016]
+GRID STABILITY OK (J57) {"frames_checked": 1511, "worst_orth_dev_deg": 4.5890333524312155e-06, "worst_common_vs_local_deg": 0.013988227454926254, "worst_local_centre_to_O": 0.0, "common_origin": [3.9355292320251465, 2.8961894512176514, 1.785004734992981], "local_origin": [3.7927021980285645, 2.22424054145813, 1.0269718170166016]}
+A12 EDGE-ON OK {"U5 A1": {"appear": 186, "exit0": 287, "leave": 334, "edge_min_deg": 15.08, "at": 334}, "U5 A2": {"appear": 748, "exit0": 838, "leave": 880, "edge_min_deg": 15.17, "at": 748}}
+G5 CAMERA OK {"path": "/home/hatch/workspace/projects/section-zero-blender/origin-grid/stability/camera-lookback-v7fixed.json", "keys_removed": 1071, "keyed": [2973, 3235], "worst_pos": 6.419616707723741e-07, "worst_deg": 0.0}
+LANDED ROD DEBUG Landed axis 0 -10 0.02883746988867348 [0.003263235092163086, -0.0006935596466064453, 0.0] [0.9781476855278015, -0.20791172981262207, 2.2351745343485163e-08] [0.7071068286895752, 0.1470157951116562, 0.6916548609733582, -0.0] [0.00012131446419516578, 0.00012131446419516578, 0.003336147638037801] None [Vector((5.2440732360992115e-06, 2.467152626195457e-05, 0.0032632453367114067, 3.7347052097320557)), Vector((2.467152626195457e-05, 0.00011607036867644638, -0.0006936242571100593, 2.2365682125091553)), Vector((-0.00011866346903843805, 2.5222701879101805e-05, -6.053132439731712e-10, 1.0269718170166016)), Vector((0.0, 0.0, 0.0, 1.0))] [('color', 3)] rod ['Grammar landed axes']
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/project/Direction-05-Ravi-v7-edits.blend"
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/origin-grid/grammar/g3_build_u5v7.py", line 361, in <module>
+    assert _angle_deg(_p1 - _p0, _adir) <= 0.01, ('landed rod direction', _j, _i)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('landed rod direction', 0, -10)
+
+Error: script failed, file: 'origin-grid/grammar/g3_build_u5v7.py', exiting.
+
+Blender quit

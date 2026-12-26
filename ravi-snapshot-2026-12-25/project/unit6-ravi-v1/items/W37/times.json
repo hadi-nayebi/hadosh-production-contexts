@@ -1,0 +1,2 @@
+{"start": "2026-12-23T12:22:49Z", "edit_s": 90, "verify_s": 120, "render_s": 25, "total_s": 270,
+ "notes": "wall clock, overlapping W07. verify found a real bug on run 2: with first_visible=1915 (old fade start) the dot key F1913 came before every Cut 16 key (curves start at F1915), so constant extrapolation showed the 3% dot from F1 to F1912. Fixed in apply.py with first_visible=1912; check now covers F1-1912. Estimate 8 min; done in ~4.5."}

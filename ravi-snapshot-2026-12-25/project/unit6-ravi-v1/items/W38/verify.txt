@@ -1,0 +1,15 @@
+W38 / U6-38 verify (peak 1.0, P=2023 "live", clock t0 2023)
+all_curves_signature(skip=6 objs) before==after: True
+House: changed ['color[0]', 'color[1]', 'color[2]'] frames 2018-2036; alpha/scale/location untouched=True; first full-glow frame 2023 (word 2023, +0); G before 0.6104956 -> at P 1.1314956, at 2037 0.6104956
+Long label: changed ['color[0]', 'color[1]', 'color[2]'] frames 2018-2036; alpha/scale/location untouched=True; first full-glow frame 2023 (word 2023, +0); G before 0.6104956 -> at P 1.1314956, at 2037 0.6104956
+House mean • head: changed ['color[0]', 'color[1]', 'color[2]'] frames 2018-2036; alpha/scale/location untouched=True; first full-glow frame 2023 (word 2023, +0); G before 0.6104956 -> at P 1.1314956, at 2037 0.6104956
+House mean • shaft: changed ['color[0]', 'color[1]', 'color[2]'] frames 2018-2036; alpha/scale/location untouched=True; first full-glow frame 2023 (word 2023, +0); G before 0.6104956 -> at P 1.1314956, at 2037 0.6104956
+House mean point: changed ['color[0]', 'color[1]', 'color[2]'] frames 2018-2036; alpha/scale/location untouched=True; first full-glow frame 2023 (word 2023, +0); G before 0.6104956 -> at P 1.1314956, at 2037 0.6104956
+House mean point • core: changed ['color[0]', 'color[1]', 'color[2]'] frames 2018-2036; alpha/scale/location untouched=True; first full-glow frame 2023 (word 2023, +0); G before 0.9473065 -> at P 1.4683065, at 2037 0.9473065
+Envelope (u6lib.add_glow): 0@2017, full@2023, hold to 2029, 0@2037; only colour RGB added; alpha never changes -> no blink.
+Overshoot: n/a (no motion/scale change). Colour only gets brighter, never dimmer than rest.
+Existing keys F2015-2040 on these objects: none (all channels constant F2010-2045); keys added only F2017-2037.
+Contrast "house" label text vs dark space (rendered PNGs, rel. luminance): rest 11.76:1 (L 0.684, RGB 255/209/120) -> peak F2023 16.04:1 (L 0.951, RGB 255/255/153). Ramp F2020 14.95:1, F2033 14.95:1.
+Pixel diff vs Cut16-orig: F1950/F2016/F2037/F2045 = 0 (nothing outside the envelope changes).
+PNGs: png/before_f2016.png, png/before_f2023.png, png/rest_f2017_before.png, png/f2017.png (P-6), png/f2023.png (P), png/f2029.png (P+6), png/f2037.png (P+14), png/f2020.png, png/f2033.png, png/f2045.png; 640 px eye check: compare_f2023_before_after_640.png (obvious: house label + house arrow turn pale bright yellow, boatness stays amber).
+Merge with House-entrance worker: my keys are F2017-2037 only (after F1945) and add on top of the colour curve evaluated there, so running either apply.py first gives the same result as long as the entrance edit leaves F2017-2037 colour at rest.

@@ -1,0 +1,6 @@
+U6-33 pause trim -11 f (analysis only) - see pause.json
+Voice: removed local samples 2580800..2598399 (53.7667-54.1333 s): rms -76.0 dBFS, peak -63.5 dBFS mono (-63.7/-62.9 L/R); whole-gap floor rms -75.3. Tail of 'from?' at floor by ~52.80 s; next rise (breath) 54.197 s = 64 ms after cut end. PASS.
+Picture vs voice: cut boundaries identical (frame 1613 end = sample 2580800), lengths identical (11 f = 17600). Lag error 0. PASS.
+Curves (Cut16-orig blend, 5400 fcurves): only 22 channels move in F1557-F1627 (hearth location, alpha 0 = invisible; houseboat x4 rotation, visible). Glow F1539-1559 and copy travel F1629+ untouched. PASS.
+Stillness: FLAG - houseboat turns continuously (0.058 px/frame). Join F1613->F1625 = 0.57 px max (0.26 mean) projected step; MP4 luma 2299 px>4 vs 413 for a normal frame step, all in the boat region (x1018-1241,y261-379).
+Outputs: curves_scan.out.txt, drift_scan.out.txt, boat_jump.out.txt

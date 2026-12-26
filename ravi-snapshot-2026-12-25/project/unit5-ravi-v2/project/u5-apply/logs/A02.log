@@ -1,0 +1,10 @@
+SLOT_ACQUIRED 2026-12-24 21:24:17 queue_s=67.1
+CALIBRATE {'bend_visible': [1743, 2084], 'bend_in_t': 54.86666666666667, 'bend_out_t': 65.4, 'runs': [(1743, 2084)]}
+A02 REPORT {"u_first": 0.0016658076075843759, "u_last": 0.00021790532419518893, "calibrate": {"bend_visible": [1743, 2084], "bend_in_t": 54.86666666666667, "bend_out_t": 65.4, "runs": [[1743, 2084]]}, "frames_rekeyed": 168, "span": [1743, 2084], "skipped_old_hidden": 0, "skipped_frames": [], "spans_v7": {"in": [1743, 1784], "out": [1959, 2084]}, "old_vs_new_u_max": 0.5471127286166663, "old_vs_new_u_mean": 0.2423396796555009, "FAR_O_length": 1.0229999201917082, "worst_common_end_err": 4.915124923727108e-07, "worst_head_deg": 0.0, "J_camrel_spread": 1.0212616920471191, "clock_note": "joint clock = default map (arcs/heads); Common run + hearth share it since A00c; residual prefix gap f1593-1742 = 0.00 old frames"}
+Info: Saved "s2-A02.blend"
+A02 SAVED unit5-ravi-v2/project/u5-apply/s2-A02.blend
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/project/u5-apply/s1-A01.blend"
+
+Blender quit
+WORK_S 39.0 rc=0

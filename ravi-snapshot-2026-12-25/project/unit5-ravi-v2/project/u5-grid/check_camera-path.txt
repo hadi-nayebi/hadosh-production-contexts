@@ -1,0 +1,19 @@
+
+NEW look-back, distant grid visible (C3)  f2972-3123
+  AX0 vanish 89.8->84.0 total 5.73 range 5.73 maxstep 0.330 | visible lines n=215 range 4.92 (82.5..87.4)
+  AX1 vanish 177.9->173.3 total 4.57 range 4.57 maxstep 0.242 | visible lines n=348 range 4.30 (175.9..180.2)
+  edge-on min 17.8 at f3123, start 71.5 end 17.8
+  origin px start [ 95. 412.] end [-3894.    92.] view-depth 1.19->0.27 (distance 1.30->1.04 u, off-axis 23.7->74.7 deg)
+  LIMITS: PASS
+  distant lines last in frame f3019; alpha 0 at f3123, turn brings FAR back only after that
+
+NEW look-back, local grid (LM, for reference)  f3075-3236
+  AX0 vanish 89.8->-0.0 total 89.77 range 89.77 maxstep 1.201 | visible lines n=1458 range 179.70 (3.9..183.6)
+  AX1 vanish 177.9->88.5 total 89.41 range 89.41 maxstep 1.309 | visible lines n=1431 range 179.10 (90.6..269.8)
+  edge-on min 9.5 at f3236, start 72.3 end 9.5
+  origin px start [743. 383.] end [615. 388.] view-depth 0.18->0.19 (distance 0.18->0.19 u, off-axis 4.8->1.7 deg)
+
+  landing f3236 vs existing: pos diff 0.00e+00 u, orient diff 0.00e+00 deg
+  hub O px x 483..1164, y 348..510 (frame 1280x720)
+
+OVERALL: PASS

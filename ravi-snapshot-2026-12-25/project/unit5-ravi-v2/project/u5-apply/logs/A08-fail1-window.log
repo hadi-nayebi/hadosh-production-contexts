@@ -1,0 +1,15 @@
+SLOT_ACQUIRED 2026-12-24 21:28:00 queue_s=16.6
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/project/u5-apply/s4-A04A06A07.blend"
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/origin-grid/stability/atomic/a08_u5_fleet_world.py", line 180, in <module>
+    main()
+  File "/home/hatch/workspace/projects/section-zero-blender/origin-grid/stability/atomic/a08_u5_fleet_world.py", line 137, in main
+    assert abs(int(fr[i0]) - _exp[0]) <= 3 and abs(int(fr[i1]) - _exp[1]) <= 3, \
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: fleet window [2133, 2548] != derived [2122, 2539] (stale base on the sagged map?)
+
+Error: script failed, file: 'origin-grid/stability/atomic/a08_u5_fleet_world.py', exiting.
+
+Blender quit
+WORK_S 4.8 rc=1

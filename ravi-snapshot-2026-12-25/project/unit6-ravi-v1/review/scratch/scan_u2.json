@@ -1,0 +1,43 @@
+{
+ "blinks": [
+  {
+   "kind": "object",
+   "owner": "B013 | Card canoe",
+   "path": "scale",
+   "index": 0,
+   "off_from": 1101,
+   "off_to": 1102,
+   "back_on": 1105,
+   "off_frames": 2
+  },
+  {
+   "kind": "object",
+   "owner": "B013 | Card canoe",
+   "path": "scale",
+   "index": 1,
+   "off_from": 1101,
+   "off_to": 1102,
+   "back_on": 1105,
+   "off_frames": 2
+  },
+  {
+   "kind": "object",
+   "owner": "B013 | Card canoe",
+   "path": "scale",
+   "index": 2,
+   "off_from": 1101,
+   "off_to": 1102,
+   "back_on": 1105,
+   "off_frames": 2
+  }
+ ],
+ "eff_blinks": [],
+ "overshoot": [],
+ "scanned": 1886,
+ "scene": "/home/hatch/workspace/projects/section-zero-blender/unit2-ravi-v1/Picture-02-Ravi-v1.blend",
+ "range": [
+  1080,
+  1120
+ ],
+ "exit_drift": []
+}

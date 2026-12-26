@@ -1,0 +1,8 @@
+{
+ "start": 1798028396,
+ "edit_s": 67,
+ "verify_s": 29,
+ "render_s": 25,
+ "total_s": 121, "wall_s_from_task_start": 132,
+ "notes": "edit_s includes inspection + first before-render of F461; render_s = 7 proof PNGs (~2 s each + load). Estimate 10 min."
+}

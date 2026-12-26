@@ -1,0 +1,34 @@
+Axis pill size MESH dims [2.977, 1.732, 0.0]
+Axis pill speed MESH dims [3.497, 1.732, 0.0]
+Axis word size FONT dims [1.027, 0.497, 0.0]
+Axis word speed FONT dims [1.547, 0.497, 0.0]
+Axis word history FONT dims [2.181, 0.497, 0.0]
+Axis size + 0 MESH dims [2.0, 2.0, 1.0]
+Axis size + 1 MESH dims [2.0, 2.0, 1.0]
+Axis size + 5 MESH dims [2.0, 2.0, 1.0]
+Axis size + 13 MESH dims [2.0, 2.0, 1.0]
+Axis size + 17 MESH dims [2.0, 2.0, 1.0]
+Axis size - 5 MISSING
+Axis speed + 0 MESH dims [2.0, 2.0, 1.0]
+Axis speed + 1 MESH dims [2.0, 2.0, 1.0]
+Axis speed + 6 MESH dims [2.0, 2.0, 1.0]
+Axis speed + 12 MESH dims [2.0, 2.0, 1.0]
+Axis speed + 13 MISSING
+Axis history + 0 MESH dims [2.0, 2.0, 1.0]
+Axis history + 1 MESH dims [2.0, 2.0, 1.0]
+Pin | speedboat MESH dims [2.0, 2.0, 2.0]
+Pin | houseboat MESH dims [2.0, 2.0, 2.0]
+cam lens 35.0 sensor 36.0 shift 0.0 0.0
+render 1280 720 100
+path3150 {"pos": [3.724203, 2.071075, 1.102932], "quat_wxyz": [0.562699, 0.566378, 0.177804, -0.575301]}
+scene3150 loc [3.7242031, 2.071075, 1.102932] quat [0.5626991, 0.5663781, 0.177804, -0.5753011]
+OBJ 'Axis pill speed' MESH
+OBJ 'Axis pill size' MESH
+OBJ 'Axis pill history' MESH
+OBJ 'Axis word speed' FONT
+OBJ 'Axis word size' FONT
+OBJ 'Axis word history' FONT
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/project/Direction-05-Ravi-v7-final.blend"
+
+Blender quit
