@@ -1,0 +1,778 @@
+"""kit/selftest_checks.py: prove the unit builder's CHECKS before Blender runs them (CHECK-SELFTEST-REF, Dec 25 2026).
+
+    python3 kit/selftest_checks.py [SPEC_DIR] [--relist]   (default unit1-build/spec; exit 1 on FAIL)
+    build_unit.main() calls run(spec_dir) first and refuses to start unless it passes.
+
+Every expectation build_unit.verify_* asserts comes from kit/check_expect (the same functions run in Blender).
+Here each one is run, in plain Python, against
+  POSITIVE control  the approved reference where the spec declares one, else the spec's own declared
+                    layers (see below) -> must PASS;
+  NEGATIVE controls known-bad versions of the expectation, derived from the spec under test, including
+                    the three wrong expectations that stopped the GEN build on Dec 25 00:58-01:06
+                    (pencil hybrid, dash shared count, hide listing without rails) -> each must FAIL.
+Why: three of four GEN build stops that night were the check being wrong, each found one Blender session at a time
+on the critical path. A check is code; it needs a positive and a negative control before it gates anything.
+
+GENERALISED (U2-SELFTEST-GEN, Dec 25 2026): the case list is enumerated from the spec under test, never
+from Unit 1 constants. Finite feature list, each read from the spec itself:
+  - render range (render.json frame_start/frame_end) -> proof/hide frames are its quantiles;
+  - a per-frame reference dump declared in INDEX.json inputs (a dump*.json whose content actually has
+    per_frame objects with mw; Unit 1 declares one, Unit 2's evaluated dump is binary columns, so no
+    per-frame reference) -> composition/camera/hide are compared against it at its own frames;
+    without one, composition/camera/hide are proven spec-internally (completeness, finiteness, channel
+    oracle, run complement/partition) and the vs-reference proof stays with that unit's round-trip /
+    compare jobs, which already run every frame;
+  - camera rig (camera.json rig) vs keyed camera (anim channels on the camera object);
+  - pencil rig (an anim.json rigs entry whose asserts.ref declares the pencil reference);
+  - ink-dash strokes (assets.json procedural entry pointing at a dash spec; its proof is the entry's
+    'proof' path when declared, else the Unit 1 proof file when it exists and matches the stroke count
+    -- a dash spec with no proof FAILS closed, it does not pass vacuously);
+  - hide layer (the unit's own *-hide-render.json, spec_eval.hide_layer_name) and its schema
+    (hidden_runs vs visible runs + always_visible/always_hidden);
+  - fades layer (fades.json groups) vs none;
+  - owner resolution (assets animated groups / declared animated_root vs layout parents):
+    every anim owner in an animated group resolves to exactly one editable object under the
+    override model (U2-BUILDER-DUP-OWNER).
+A feature the spec does not declare gets no case: Unit 1 (rig + pencil + dash + reference) runs the
+original 23 cases; Unit 2 (keyed camera, visible-runs hide, fades, no pencil/dash/reference) runs its
+own applicable set. A feature DECLARED but missing/wrong-shape (pencil asserts.ref, dash spec, dash
+proof) FAILS CLOSED with its case slots present as FAILs -- declaration present + target absent is
+never fewer cases passing (REV-U2-SELFTEST-GEN). Declaration is read through the same oracle the
+builder uses (check_expect.pencil_rig / dash_entry), so self-test and builder cannot disagree. Placeholder / two-hide-layer known-bads mutate a copy of the actual spec's own
+INDEX/fades/intended-differences/hide files, so a broken layer fails on that spec, not on a fixture.
+Plus, with --relist, the re-list (unit1-inventory/recheck_gen/recheck.py) own selftest when present.
+"""
+import copy, json, math, os, sys, time
+import numpy as np
+
+KIT = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(KIT)
+sys.path.insert(0, KIT)
+import spec_eval as E      # noqa: E402
+import check_expect as X   # noqa: E402
+import ink_dash            # noqa: E402
+import sparse_keys as SK   # noqa: E402
+
+P = lambda *a: os.path.join(ROOT, *a)
+CAM_PX = 0.05              # camera rig vs reference keyed camera (roundtrip D tolerance)
+PEN_TOL = 2e-5             # pencil tip/eraser world points vs reference dump (outside the drawing span)
+
+
+def _quantile_frames(start, end):
+    return sorted({start + round(q * (end - start)) for q in (0.0, 0.25, 0.5, 0.75, 1.0)})
+
+
+def _declared_json(path, what):
+    """(data, problem) for a file a declared feature points at. Missing path/file, invalid
+    JSON or a non-object document is a problem (fail closed), never a silent no-case."""
+    if not isinstance(path, str) or not path:
+        return None, (what + ' declared but path missing/wrong shape', repr(path))
+    if not os.path.exists(P(path)):
+        return None, (what + ' declared but file missing', path)
+    try:
+        data = json.load(open(P(path)))
+    except Exception as e:
+        return None, (what + ' declared but unreadable/invalid JSON', path, str(e)[:120])
+    if not isinstance(data, dict):
+        return None, (what + ' declared but wrong shape (not a JSON object)', path)
+    return data, None
+
+
+def _pencil_shape(pr, path):
+    """Finite shape the pencil cases dereference; anything else is declared-but-wrong-shape."""
+    for k in ('pencil', 'tilt_child', 'eraser_local_z', 'frames', 'asserts'):
+        if k not in pr:
+            return ('pencil reference wrong shape, missing ' + k, path)
+    if not (isinstance(pr['pencil'], str) and pr['pencil']
+            and isinstance(pr['tilt_child'], str) and pr['tilt_child']):
+        return ('pencil reference wrong shape, pencil/tilt_child not names', path)
+    if not isinstance(pr['eraser_local_z'], (int, float)) or isinstance(pr['eraser_local_z'], bool):
+        return ('pencil reference wrong shape, eraser_local_z not a number', path)
+    if not isinstance(pr['frames'], dict) or not pr['frames']:
+        return ('pencil reference wrong shape, frames not a non-empty object', path)
+    A = pr['asserts']
+    if not isinstance(A, dict):
+        return ('pencil reference wrong shape, asserts not an object', path)
+    for k in ('drawing_frames', 'frames'):
+        v = A.get(k)
+        if not (isinstance(v, (list, tuple)) and len(v) == 2
+                and all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in v)):
+            return ('pencil reference wrong shape, asserts.' + k + ' not [start, end]', path)
+    return None
+
+
+def _load(d):
+    d = os.path.abspath(d)
+    L = lambda n: json.load(open(os.path.join(d, n + '.json')))
+    S = dict(dir=d, layout=L('layout'), anim=L('anim'), camera=L('camera'), assets=L('assets'),
+             sets=L('sets'), render=L('render'))
+    S['index'] = L('INDEX') if os.path.exists(os.path.join(d, 'INDEX.json')) else {}
+    S['hide_name'] = E.hide_layer_name(d)
+    S['hide'] = L(S['hide_name']) if S['hide_name'] else None
+    S['fades'] = L('fades') if os.path.exists(os.path.join(d, 'fades.json')) else None
+    # ink-dash: declared by a procedural ink_dash entry (check_expect.dash_entry, the builder's
+    # own declaration oracle). Declared but spec missing/wrong-shape -> dash_problem, and run()
+    # keeps the dash case slots as FAILs; not declared -> no dash case at all.
+    S['dash'] = S['dash_proof'] = None
+    S['dash_declared'] = False; S['dash_problem'] = None
+    try:
+        ent = X.dash_entry(S['assets'])
+    except Exception as e:
+        ent = None; S['dash_declared'] = True
+        S['dash_problem'] = ('ink-dash declaration wrong shape', str(e)[:160])
+    if ent is not None:
+        S['dash_declared'] = True
+        ds, prob = _declared_json(ent.get('spec'), 'ink-dash spec')
+        if prob:
+            S['dash_problem'] = prob
+        elif not (isinstance(ds.get('strokes'), list) and ds['strokes']
+                  and all(isinstance(st, dict) and st.get('name') for st in ds['strokes'])):
+            S['dash_problem'] = ('ink-dash spec wrong shape, no strokes', ent.get('spec'))
+        elif 'replaces' in ds and not isinstance(ds['replaces'], list):
+            S['dash_problem'] = ('ink-dash spec wrong shape, replaces not a list', ent.get('spec'))
+        else:
+            S['dash'] = ds
+            # proof declared-but-missing/wrong-shape: dash_proof stays None and chk_dash
+            # fails closed; never crash here and never drop the dash cases.
+            proof = ent.get('proof') or 'unit1-fix2/proof/u1-dash-stroke-proof.json'
+            try:
+                if isinstance(proof, str) and os.path.exists(P(proof)):
+                    pf = json.load(open(P(proof))).get('paths')
+                    if isinstance(pf, dict) and len(pf) == len(ds['strokes']):
+                        S['dash_proof'] = pf
+            except Exception:
+                S['dash_proof'] = None
+    # pencil rig: declared by an anim rigs entry (check_expect.pencil_rig). Declared but
+    # asserts.ref missing/wrong-shape -> pencil_problem, case slots kept as FAILs in run().
+    S['pencil_ref'] = None
+    S['pencil_declared'] = False; S['pencil_problem'] = None
+    try:
+        rig = X.pencil_rig(S['anim'])
+    except Exception as e:
+        rig = None; S['pencil_declared'] = True
+        S['pencil_problem'] = ('pencil declaration wrong shape', str(e)[:160])
+    if rig is not None:
+        S['pencil_declared'] = True
+        ref = rig['asserts'].get('ref') if isinstance(rig.get('asserts'), dict) else None
+        pr, prob = _declared_json(ref, 'pencil reference')
+        S['pencil_problem'] = prob or _pencil_shape(pr, ref)
+        if S['pencil_problem'] is None:
+            S['pencil_ref'] = pr
+    # per-frame reference dump: declared in INDEX inputs, proven by its actual shape
+    S['ref'] = S['ref_path'] = None
+    for path in S['index'].get('inputs', {}):
+        if 'dump' in os.path.basename(path).lower() and path.endswith('.json') \
+                and os.path.exists(P(path)) and os.path.getsize(P(path)) < 20_000_000:
+            try:
+                cand = json.load(open(P(path)))
+            except Exception:
+                continue
+            pf = cand.get('per_frame') if isinstance(cand, dict) else None
+            if pf and all('objects' in v for v in pf.values()):
+                S['ref'], S['ref_path'] = cand, path
+                break
+    start, end = S['render']['frame_start'], S['render']['frame_end']
+    S['proof_frames'] = sorted(map(int, S['ref']['per_frame'])) if S['ref'] else _quantile_frames(start, end)
+    S['hide_frames'] = sorted(set(S['proof_frames']) | set(_quantile_frames(start, end)))
+    S['features'] = dict(reference=S['ref_path'], camera_rig=bool(S['camera'].get('rig')),
+                         pencil=S['pencil_declared'], dash=S['dash_declared'],
+                         hide_layer=S['hide_name'], fades=bool(S['fades']),
+                         frame_start=start, frame_end=end)
+    return S
+
+
+# ------------------------------------------------------------------ checks: (S, expectation provider) -> (ok, evidence)
+def chk_composition(S, targets=X.composition_targets, frames=None):
+    lay, anim = S['layout'], S['anim']
+    frames = frames or S['proof_frames']
+    names = X.composition_names(lay)
+    if S['pencil_ref']:
+        span = X.rig_drawing_span(S['pencil_ref'])
+        inside = [f for f in frames if span[0] <= f <= span[1]]
+        if inside:
+            return False, dict(proof_frames_inside_rig_span=inside, span=span)
+    if not names:
+        return False, 'no composition objects in spec'
+    if S['ref'] is None:
+        # spec-internal: every named object resolves through its parent chain to a finite world
+        # matrix at every proof frame (vs-reference is the unit round-trip/compare job's proof)
+        bad, n, worst = [], 0, 0.0
+        rig = E.rig_subtree(lay)
+        for f in frames:
+            W = targets(lay, anim, f, names)
+            if set(W) != set(names):
+                bad.append((f, 'names differ', sorted(set(names) ^ set(W))[:4])); continue
+            oracle = E.world_matrices(lay, anim, f, names)
+            for nm in names:
+                M = np.asarray(W[nm], float); n += 1
+                if M.shape != (4, 4) or not np.isfinite(M).all() \
+                        or float(np.abs(M[3] - [0, 0, 0, 1]).max()) > 1e-9:
+                    bad.append((f, nm, 'not a finite world matrix')); continue
+                if nm not in rig:   # rig subtree: reference composition, finite-only here
+                    e = float(np.abs(M - oracle[nm]).max()); worst = max(worst, e)
+                    if e > X.COMP_TOL:
+                        bad.append((f, nm, round(e, 6)))
+        return not bad, dict(compared=n, worst=worst, frames=frames, bad=bad[:6], reference=None)
+    ref = S['ref']
+    bad, worst, missing, n = [], 0.0, [], 0
+    for f in frames:
+        fr = ref['per_frame'].get(str(f))
+        if fr is None:
+            return False, dict(no_reference_frame=f)
+        W = targets(lay, anim, f, names)
+        for nm in names:
+            if X.composition_intended(lay, nm, f):
+                continue
+            o = fr['objects'].get(nm)
+            if o is None:
+                missing.append(nm); continue
+            e = float(np.abs(W[nm] - np.array(o['mw'])).max()); n += 1
+            worst = max(worst, e)
+            if e > X.COMP_TOL:
+                bad.append((f, nm, round(e, 6)))
+    return (not bad and not missing), dict(compared=n, worst=worst, bad=len(bad), first_bad=bad[:6], missing=missing[:6])
+
+
+def _camera_name(S):
+    return [n for n, o in S['layout']['objects'].items() if o['type'] == 'CAMERA'][0]
+
+
+def _keyed_camera_oracle(S, f):
+    """Camera loc/rot at f read straight from the spec's own channels (sparse_keys evaluator,
+    layout rest + static + animated), independent of spec_eval's parent/mpi composition path."""
+    cn = _camera_name(S); o = S['layout']['objects'][cn]
+    v = dict(location=list(o['loc']), rotation_euler=list(o['rot_euler']))
+    for s in S['anim'].get('static', []):
+        if s['owner'] == cn and s['path'] in v:
+            v[s['path']][s['index']] = s['value']
+    for c in S['anim']['channels']:
+        if c['owner'] == cn and c['path'] in v:
+            v[c['path']][c['index']] = SK.eval_fcurve(c['keys'], f, c.get('extend', 'CONSTANT'))
+    return v
+
+
+def chk_camera(S, provider=None, frames=None):
+    """provider(S, f) -> expected camera world matrix; default is the spec's own declaration
+    (dolly rig matrix, or layout+anim composition for a keyed camera)."""
+    cam, lay = S['camera'], S['layout']
+    frames = frames or S['proof_frames']
+    cn = _camera_name(S)
+    if provider is None:
+        provider = (lambda S_, f: E.camera_rig_matrix(cam, f)) if cam.get('rig') \
+            else (lambda S_, f: E.world_matrices(lay, S['anim'], f, [cn])[cn])
+    if cam.get('rig') and S['ref'] is not None:
+        ref = S['ref']; worst = (0.0, None)
+        for f in frames:
+            fr = ref['per_frame'][str(f)]['objects']
+            A = np.array(fr[cn]['mw']); B = provider(S, f)
+            for nm, o in fr.items():
+                if nm == cn: continue
+                p = np.array(o['mw'])[:3, 3]
+                a = E.project(A, p)
+                if a is None or not (-100 < a[0] < 1380 and -100 < a[1] < 820): continue
+                b = E.project(B, p)
+                e = 1e9 if b is None else float(np.abs(a - b).max())
+                if e > worst[0]: worst = (e, f)
+        return worst[0] <= CAM_PX, dict(worst_px=worst[0], frame=worst[1], tol=CAM_PX)
+    if cam.get('rig'):
+        r = cam['rig']; bad = []
+        for f in frames:
+            M = np.asarray(provider(S, f), float)
+            if not np.isfinite(M).all():
+                bad.append((f, 'not finite')); continue
+            lo = np.minimum(r['start'], r['end']) - 1e-6; hi = np.maximum(r['start'], r['end']) + 1e-6
+            if not (np.all(M[:3, 3] >= lo) and np.all(M[:3, 3] <= hi)):
+                bad.append((f, 'position off the dolly segment', M[:3, 3].tolist()))
+        return not bad, dict(frames=frames, bad=bad[:4], reference=None)
+    bad, worst = [], 0.0
+    for f in frames:
+        M = np.asarray(provider(S, f), float); v = _keyed_camera_oracle(S, f)
+        want = E.trs(v['location'], v['rotation_euler'], [1, 1, 1])
+        e = float(np.abs(M - want).max()); worst = max(worst, e)
+        if e > X.COMP_TOL:
+            bad.append((f, round(e, 6)))
+    return not bad, dict(frames=frames, worst=worst, bad=bad[:4], oracle='spec camera channels')
+
+
+def chk_pencil(S, pref=None):
+    """pencil reference (declared in the spec's anim rigs) vs the reference dump at proof frames
+    inside the pencil assert range and outside the drawing span; without a per-frame reference,
+    vs the spec composition the rig reproduces."""
+    pr = pref or S['pencil_ref']
+    lo, hi = pr['asserts']['frames']; span = X.rig_drawing_span(pr)
+    fr_ = [f for f in S['proof_frames'] if lo <= f <= hi and not (span[0] <= f <= span[1])]
+    if not fr_:
+        return False, 'no proof frame to compare the pencil reference with'
+    worst = 0.0
+    for f in fr_:
+        r = pr['frames'][str(f)] if str(f) in pr['frames'] else pr['frames'][f]
+        if S['ref'] is not None:
+            o = S['ref']['per_frame'][str(f)]['objects']
+            tip = np.array(o[pr['pencil']]['mw'])[:3, 3]
+            er = (np.array(o[pr['tilt_child']]['mw']) @ np.array([0, 0, pr['eraser_local_z'], 1.0]))[:3]
+        else:
+            W = X.composition_targets(S['layout'], S['anim'], f, [pr['pencil'], pr['tilt_child']])
+            tip, er = X.pencil_points(W[pr['pencil']], W[pr['tilt_child']], pr['eraser_local_z'])
+        worst = max(worst, float(np.abs(tip - np.array(r['tip'])).max()),
+                    float(np.abs(er - np.array(r['eraser'])).max()))
+    return worst <= PEN_TOL, dict(frames=fr_, worst=worst, tol=PEN_TOL)
+
+
+def chk_dash(S, expectations=X.dash_expectations):
+    if S['dash_proof'] is None:
+        return False, 'spec declares ink-dash strokes but no dash proof (declare procedural proof)'
+    try:
+        tab = expectations(S['dash'], S['dash_proof'])
+    except AssertionError as e:
+        return False, dict(expectation_raised=str(e)[:200])
+    bad, n = [], 0
+    for i, st in enumerate(S['dash']['strokes'], 1):
+        pe = S['dash_proof'][str(i)]; f0, f1 = pe['drawon_frames']
+        for f in ink_dash.check_frames(st):          # every frame verify_dash measures must have an expectation
+            exp = tab.get(st['name'], {}).get(f)
+            if f0 <= f <= f1:
+                want = X.dash_reference_islands(pe, f)
+            else:
+                want = int(pe['dashes_drawn_fix1'][0] if f < f0 else pe['dashes_drawn_fix1'][-1])
+            n += 1
+            if exp != want:
+                bad.append((st['name'][-30:], f, exp, want))
+    return not bad, dict(compared=n, bad=bad[:8])
+
+
+def _hide_plan(S):
+    dm = S['sets'].get('groups', {}).get('rigged_assets', {}).get('dictionary', {}).get('members', [])
+    return E.hide_plan(S['hide'], S['assets'], S['sets'],
+                       S['dash'] or dict(replaces=[], strokes=[]), dm,
+                       frame_end=S['render']['frame_end'])
+
+
+def _rig_helpers(S):
+    return X.rig_helpers(S['camera']) if S['camera'].get('rig') else set()
+
+
+def _built_hidden_model(S, plan, f):
+    """What the built scene's render-hidden listing is made of, from the build's own declarations: every keyed
+    carrier inside its runs + every object a kit rig declares with base hide_render True (never keyed)."""
+    decl = X.camera_rig_objects(S['camera']['rig']) if S['camera'].get('rig') else {}
+    return {n for n, r in list(plan['keyed'].items()) + list(plan['driven'].items()) if E.in_runs(r, f)} | \
+           {n for n, o in decl.items() if o['hide_render']}
+
+
+def _complement(visible, start, end):
+    """Independent visible->hidden complement (the oracle hide_plan is checked against)."""
+    out, nxt = [], start
+    for a, b in visible:
+        if a > nxt:
+            out.append([nxt, a - 1])
+        nxt = max(nxt, b + 1)
+    if nxt <= end:
+        out.append([nxt, end])
+    return out
+
+
+def chk_hide(S, listing=None):
+    listing = listing or (lambda plan, f: X.hide_listing(plan, _rig_helpers(S), f))
+    plan = _hide_plan(S)
+    start, end = S['render']['frame_start'], S['render']['frame_end']
+    bad = []
+    # (a) the expected listing accounts for every object the build makes render-hidden
+    for f in S['hide_frames']:
+        want, model = listing(plan, f), _built_hidden_model(S, plan, f)
+        if want != model:
+            bad.append(('listing', f, sorted(model - want)[:4], sorted(want - model)[:4]))
+    # (b) helpers are static: no hide keys planned on them
+    for n in _rig_helpers(S):
+        if n in plan['keyed'] or n in plan['driven']:
+            bad.append(('rig helper keyed', n))
+    objs = S['hide']['objects']
+    if objs and all('runs' in v for v in objs.values()):
+        # visible-runs schema: partition of the layout, complement oracle per object, always_* honoured
+        av, ah = S['hide'].get('always_visible', []), S['hide'].get('always_hidden', [])
+        part = set(objs) | set(av) | set(ah)
+        if part != set(S['layout']['objects']):
+            bad.append(('hide partition != layout', len(set(S['layout']['objects']) - part),
+                        len(part - set(S['layout']['objects']))))
+        inst = {v['members'][0]: 'Instance | ' + v['members'][0]
+                for v in S['sets'].get('groups', {}).get('rigid_movers', {}).values()}
+        for n, v in objs.items():
+            want = _complement(v['runs'], start, end)
+            if plan['keyed'].get(inst.get(n, n)) != want:
+                bad.append(('keyed runs != visible complement', n))
+        for n in ah:
+            if plan['keyed'].get(inst.get(n, n)) != [[start, end]]:
+                bad.append(('always_hidden not keyed hidden', n))
+        for n in av:
+            if inst.get(n, n) in plan['keyed']:
+                bad.append(('always_visible keyed', n))
+    else:
+        # hidden-runs schema: every hide object is dropped (replaced) or keyed on its carrier
+        # with exactly its runs; dash strokes carry the replaced objects' runs
+        replaced = set((S['dash'] or {}).get('replaces', []))
+        if set(plan['dropped']) != replaced & set(objs):
+            bad.append(('dropped != replaced hide objects', sorted(set(plan['dropped']) ^ (replaced & set(objs)))[:4]))
+        inst = {v['root']: v['instancer']
+                for v in S['assets'].get('desk_words', {}).get('words', {}).values()}
+        inst.update({v['members'][0]: 'Instance | ' + v['members'][0]
+                     for v in S['sets'].get('groups', {}).get('rigid_movers', {}).values()})
+        dm = set(S['sets'].get('groups', {}).get('rigged_assets', {}).get('dictionary', {}).get('members', []))
+        for n, v in objs.items():
+            if n in replaced:
+                continue
+            carrier = n if n in dm else inst.get(v.get('root'), n)
+            if plan['keyed'].get(carrier) != [list(x) for x in v['hidden_runs']]:
+                bad.append(('hide object carrier runs differ', n, carrier))
+        # (c) the runs agree with the reference where one is declared: it rendered nothing for
+        # objects inside their runs (hide_render or ~0 world scale), and showed the ones outside
+        if S['ref'] is not None:
+            rb = []
+            for nm, v in objs.items():
+                for f in S['proof_frames']:
+                    fr = S['ref']['per_frame'].get(str(f), {}).get('objects', {})
+                    if nm not in fr or X.composition_intended(S['layout'], nm, f):
+                        continue
+                    m = np.array(fr[nm]['mw'])[:3, :3]
+                    gone = bool(fr[nm].get('hide')) or float(np.linalg.norm(m, axis=0).min()) < 1e-3
+                    if gone != E.in_runs(v['hidden_runs'], f):
+                        rb.append((nm, f, 'reference gone' if gone else 'reference shown'))
+            bad += [('runs vs reference',) + r for r in rb]
+    return not bad, dict(keyed=len(plan['keyed']), helpers=sorted(_rig_helpers(S)),
+                         layer=S['hide_name'], bad=bad[:8], n_bad=len(bad))
+
+
+def chk_relist(S):
+    rd = P('unit1-inventory', 'recheck_gen')
+    if not os.path.exists(os.path.join(rd, 'recheck.py')):
+        return True, 'no re-list for this unit'
+    sys.path.insert(0, rd)
+    import recheck as RC
+    Sp = RC.spec_all(); Ex = RC.expected(Sp)
+    INV = RC.J('unit1-inventory/INV-METHOD-U1.json'); REV = RC.J('unit1-inventory/REV-INV-U1.json')
+    st = RC.selftest(Sp, Ex, INV, REV)
+    bad = [d for d, ok, ev in st if not ok]
+    return not bad, dict(selftest='%d/%d' % (len(st) - len(bad), len(st)), failed=bad)
+
+
+# ------------------------------------------------------------------ known-bad expectations (negative controls)
+def _hybrid_targets(lay, anim, f, names):
+    """Dec 25 00:58 wrong expectation: rig subtree composed from layout+anim (re-parented root + replaced channels)."""
+    return E.world_matrices(lay, anim, f, names)
+
+
+def _perturbed_targets(S):
+    """Wrong expectation for a spec with no rig subtree: the first composition object's matrix
+    shifted 0.02 u (derived from the spec's own first name, never a Unit 1 name)."""
+    first = X.composition_names(S['layout'])[0]
+    def targets(lay, anim, f, names):
+        W = X.composition_targets(lay, anim, f, names)
+        if first in W:
+            W[first] = np.array(W[first], float); W[first][0, 3] += 0.02
+        return W
+    return targets
+
+
+def _shared_count_dash(S):
+    """Dec 25 01:01 wrong expectation, generalised: one shared island count (the strokes' final
+    reference count) at every stroke's own end frame, instead of each stroke's own count there."""
+    ends = {S['dash_proof'][str(i)]['drawon_frames'][1] for i in range(1, len(S['dash']['strokes']) + 1)}
+    shared = max(S['dash_proof'][str(i)]['dashes_drawn_fix1'][-1]
+                 for i in range(1, len(S['dash']['strokes']) + 1))
+    def expectations(ds, proof):
+        return {st['name']: {f: (shared if f in ends else ink_dash.expected_islands(st, proof[str(i)]['L'], f))
+                             for f in ink_dash.check_frames(st)} for i, st in enumerate(ds['strokes'], 1)}
+    return expectations
+
+
+def _omitted_listing(S):
+    """Dec 25 01:05 wrong expectation, generalised: the render-hidden listing omits what the build
+    hides statically (camera rails) -- or, with no rig, the first keyed carrier hidden at a hide
+    frame, derived from this spec's own plan."""
+    plan = _hide_plan(S)
+    omit = _rig_helpers(S)
+    if not omit:
+        omit = {next(n for n, r in sorted(plan['keyed'].items())
+                     if any(E.in_runs(r, f) for f in S['hide_frames']))}
+    return (lambda plan_, f: X.hide_listing(plan_, _rig_helpers(S), f) - omit), sorted(omit)
+
+
+def _no_eps_dash(ds, proof):
+    """Mirror without the node group's 1e-6 zero-length cutoff (U1-GEN-DASH second bug)."""
+    old = ink_dash.EPS; ink_dash.EPS = 0.0
+    try:
+        return X.dash_expectations(ds, proof)
+    finally:
+        ink_dash.EPS = old
+
+
+def _hybrid_pencil_ref(S):
+    pr = copy.deepcopy(S['pencil_ref'])
+    for f in list(pr['frames']):
+        W = E.world_matrices(S['layout'], S['anim'], int(f), [pr['pencil'], pr['tilt_child']])
+        pr['frames'][f]['tip'] = [float(x) for x in W[pr['pencil']][:3, 3]]
+    return pr
+
+
+def _shifted_camera(S):
+    """Wrong camera expectation derived from the spec: rig end moved 0.02 u, or keyed camera
+    matrix shifted 0.02 u."""
+    if S['camera'].get('rig'):
+        c = copy.deepcopy(S['camera'])
+        c['rig']['end'] = [c['rig']['end'][0] + 0.02, c['rig']['end'][1], c['rig']['end'][2]]
+        return lambda S_, f: E.camera_rig_matrix(c, f)
+    cn = _camera_name(S)
+    def provider(S_, f):
+        M = np.array(E.world_matrices(S['layout'], S['anim'], f, [cn])[cn], float)
+        M[0, 3] += 0.02
+        return M
+    return provider
+
+
+def _spec_dir(files):
+    """Synthetic spec dir under work/ (never /tmp) for the spec-layer tests; caller cleans up."""
+    import shutil, tempfile
+    os.makedirs(P('work'), exist_ok=True)
+    d = tempfile.mkdtemp(prefix='spec-layer-', dir=P('work'))
+    for n, v in files.items():
+        json.dump(v, open(os.path.join(d, n + '.json'), 'w'))
+    return d, shutil.rmtree
+
+
+def _actual_spec_copy(S, mutate):
+    """Copy of the actual spec's layer files refuse_placeholder/hide_layer_name read, mutated.
+    Returns (accepted, evidence): accepted True means the builder would NOT refuse (known-bad)."""
+    files = {}
+    for n in ('INDEX', 'fades', 'intended-differences', S['hide_name']):
+        if n and os.path.exists(os.path.join(S['dir'], n + '.json')):
+            files[n] = json.load(open(os.path.join(S['dir'], n + '.json')))
+    mutate(files)
+    d, rm = _spec_dir(files)
+    try:
+        try:
+            E.refuse_placeholder(d); E.hide_layer_name(d)
+            return True, 'accepted'
+        except AssertionError as e:
+            return False, str(e)[:160]
+    finally:
+        rm(d, ignore_errors=True)
+
+
+def chk_spec_layers_authored(S):
+    """REV-U2-SPEC item 2 positive, on the actual spec: its own hide layer is discovered (never
+    hardcoded), no placeholder layer is present, an authored fades layer carries groups; plus the
+    visible-runs schema planned on a synthetic layer (complement hidden runs, always_hidden keyed,
+    always_visible unkeyed), whichever schema this unit uses."""
+    assert E.hide_layer_name(S['dir']) == S['hide_name']
+    assert E.refuse_placeholder(S['dir'])
+    if S['fades'] is not None:
+        assert S['fades'].get('groups'), 'fades layer with no groups'
+    d, rm = _spec_dir({'INDEX': dict(order=['render', 'u2-hide-render', 'fades']),
+                       'fades': dict(status='authored', groups=[dict(id='F-1')]),
+                       'u2-hide-render': dict(objects={'A': dict(runs=[[10, 20]], group='g')},
+                                              always_visible=['B'], always_hidden=['C'])})
+    try:
+        assert E.hide_layer_name(d) == 'u2-hide-render' and E.refuse_placeholder(d)
+        plan = E.hide_plan(json.load(open(os.path.join(d, 'u2-hide-render.json'))),
+                           dict(procedural=[]), dict(groups={}), dict(replaces=[], strokes=[]),
+                           frame_end=30)
+        assert plan['keyed'] == {'A': [[1, 9], [21, 30]], 'C': [[1, 30]]}, plan['keyed']
+        return True, dict(layer=S['hide_name'], fades_groups=len((S['fades'] or {}).get('groups', [])))
+    finally:
+        rm(d, ignore_errors=True)
+
+
+def _fade_fixture(S):
+    """The spec's own fades layer when present, else a one-group fixture; report/materials that
+    correctly apply it, with the material name derived from a member when the spec has one."""
+    fs = S['fades'] or dict(groups=[dict(id='F-1', kind='enter', first=100, last=201)])
+    mat = 'Inlay'
+    for g in fs.get('groups', []):
+        for m in g.get('members') or []:
+            mats = S['layout']['objects'].get(m, {}).get('materials') or []
+            if mats:
+                mat = mats[0]; break
+    report = [dict(id=g['id']) for g in fs.get('groups', [])]
+    return fs, report, mat
+
+
+def chk_fades_applied(S):
+    """U2-DISSOLVE flag positive: the spec's fades layer (or fixture) + matching apply report +
+    ensured materials pass; no fades layer passes with no report; fade presence merge mirrors
+    add_presence at the group's own first frame (enter: shown from first; exit: hidden after last)."""
+    fs, report, mat = _fade_fixture(S)
+    assert not E.fades_applied_problems(fs, report, {mat: 'added'})
+    assert not E.fades_applied_problems(None, None)
+    start, end = S['render']['frame_start'], S['render']['frame_end']
+    g = fs['groups'][0]; first, last = g.get('first', 100), g.get('last', 201)
+    if g.get('kind') == 'exit':
+        assert E.merge_hidden_runs([], [(first, 0), (last + 1, 1)], end) == [[last + 1, end]]
+    else:
+        assert E.merge_hidden_runs([[start, first]], [(first - 1, 1), (first, 0)], end) == \
+            ([[start, first - 1]] if first > start else [])
+    return True, dict(groups=len(fs['groups']), material=mat)
+
+
+def chk_owner_resolution(S, assets=None):
+    """U2-BUILDER-DUP-OWNER positive: every anim owner in an animated group
+    resolves to exactly one editable object under the override model
+    (check_expect.owner_resolution_problems: members + layout ancestors per
+    hierarchy; one hierarchy for a declared animated_root, else per group).
+    GEN 08:02 Dec 25 2026 died in L4_anim on 2 editable 'Assignment | canoe'
+    because Printed surfaces overrides pulled their 02.xx parent chain."""
+    owners = [c['owner'] for c in S['anim']['channels'] + S['anim']['static']
+              if c.get('owner_kind') != 'MATERIAL']
+    probs = X.owner_resolution_problems(assets or S['assets'], S['layout'], owners)
+    return not probs, dict(owners=len(set(owners)), problems=probs[:8],
+                           animated_root=(assets or S['assets']).get(
+                               'animated_root', {}).get('collection')
+                           if isinstance((assets or S['assets']).get('animated_root'), dict)
+                           else None)
+
+
+def _dup_hierarchy_assets(S):
+    """Known-bad: no animated_root, and the animated group holding the most
+    anim owners duplicated as a second group -- its owners resolve to two
+    editable objects each (the 08:02 duplicate-override shape)."""
+    bad = copy.deepcopy(S['assets'])
+    bad.pop('animated_root', None)
+    owners = {c['owner'] for c in S['anim']['channels'] + S['anim']['static']
+              if c.get('owner_kind') != 'MATERIAL'}
+    cand = [(len(set(v['members']) & owners), g)
+            for g, v in bad['groups'].items() if v.get('animated')]
+    assert cand and max(cand)[0] > 0, 'no animated group holds an anim owner'
+    g = max(cand)[1]
+    bad['groups']['zz-duplicate-hierarchy'] = copy.deepcopy(bad['groups'][g])
+    return bad
+
+
+def run(spec_dir=None, verbose=False, relist=False):
+    """relist=False is the build gate (build_unit's own verify_* expectations). relist=True also runs the
+    re-list selftest (~100 s; a re-list check is not a build check, so it does not gate the build).
+    Cases are enumerated from the spec's declared features (module docstring)."""
+    t0 = time.time()
+    S = _load(spec_dir or P('unit1-build', 'spec'))
+    res = []
+
+    def pos(name, fn):
+        try:
+            ok, ev = fn()
+        except Exception as e:            # an expectation that crashes on the reference is a failing check
+            ok, ev = False, 'raised %r' % e
+        res.append(dict(kind='reference must PASS', check=name, ok=bool(ok), evidence=ev))
+
+    def neg(name, fn):
+        try:
+            caught, ev = fn()
+            caught = not caught
+        except Exception as e:
+            caught, ev = True, 'raised %r' % e
+        res.append(dict(kind='known-bad must FAIL', check=name, ok=bool(caught), evidence=ev))
+
+    pos('composition (proof frames vs %s)' % ('declared reference dump' if S['ref'] else 'spec completeness'),
+        lambda: chk_composition(S))
+    pos('camera %s vs %s' % ('rig' if S['camera'].get('rig') else 'keyed',
+                              'declared reference dump' if S['camera'].get('rig') and S['ref'] else 'spec channels/segment'),
+        lambda: chk_camera(S))
+    def declared_broken(kind, name, problem):
+        # declared-but-missing/wrong-shape: the feature's case slot stays, as a FAIL naming
+        # the problem -- never a silently smaller passing run (REV-U2-SELFTEST-GEN).
+        res.append(dict(kind=kind, check=name, ok=False,
+                        evidence=dict(declared_but_broken=problem)))
+    if S['pencil_ref']:
+        pos('pencil reference vs %s' % ('declared reference dump' if S['ref'] else 'spec composition'),
+            lambda: chk_pencil(S))
+    elif S['pencil_declared']:
+        declared_broken('reference must PASS',
+                        'pencil reference vs declared asserts.ref', S['pencil_problem'])
+    if S['dash']:
+        pos('dash islands vs approved stroke / reference ends', lambda: chk_dash(S))
+    elif S['dash_declared']:
+        declared_broken('reference must PASS',
+                        'dash islands vs approved stroke / reference ends', S['dash_problem'])
+    if S['hide']:
+        pos('hide_render listing incl. rig helpers; runs vs %s' % ('reference' if S['ref'] else 'spec partition/complement'),
+            lambda: chk_hide(S))
+    pos('spec layers: authored fades accepted, own hide layer discovered/planned',
+        lambda: chk_spec_layers_authored(S))
+    pos('fades applied: report + ensured materials pass; presence merge mirrors add_presence',
+        lambda: chk_fades_applied(S))
+    pos('owner resolution: every anim owner in an animated group = one editable object',
+        lambda: chk_owner_resolution(S))
+    if relist:
+        pos('re-list selftest (synthetic good + mutations)', lambda: chk_relist(S))
+    if E.rig_subtree(S['layout']):
+        neg('KNOWN-BAD 00:58 rig parts expected from hybrid layout+anim',
+            lambda: chk_composition(S, _hybrid_targets))
+    else:
+        neg('KNOWN-BAD composition target shifted 0.02 u (first spec object)',
+            lambda: chk_composition(S, _perturbed_targets(S)))
+    if S['pencil_ref']:
+        span = X.rig_drawing_span(S['pencil_ref'])
+        neg('KNOWN-BAD proof frame inside the pencil drawing span',
+            lambda: chk_composition(S, frames=(S['proof_frames'][0], (span[0] + span[1]) // 2,
+                                                S['proof_frames'][-1])))
+        neg('KNOWN-BAD pencil reference from hybrid layout', lambda: chk_pencil(S, _hybrid_pencil_ref(S)))
+    elif S['pencil_declared']:
+        declared_broken('known-bad must FAIL',
+                        'KNOWN-BAD proof frame inside the pencil drawing span', S['pencil_problem'])
+        declared_broken('known-bad must FAIL',
+                        'KNOWN-BAD pencil reference from hybrid layout', S['pencil_problem'])
+    if S['dash']:
+        neg('KNOWN-BAD 01:01 dash shared count at every stroke end frame',
+            lambda: chk_dash(S, _shared_count_dash(S)))
+        neg('KNOWN-BAD dash mirror without the 1e-6 cutoff', lambda: chk_dash(S, _no_eps_dash))
+    elif S['dash_declared']:
+        declared_broken('known-bad must FAIL',
+                        'KNOWN-BAD 01:01 dash shared count at every stroke end frame', S['dash_problem'])
+        declared_broken('known-bad must FAIL',
+                        'KNOWN-BAD dash mirror without the 1e-6 cutoff', S['dash_problem'])
+    if S['hide']:
+        listing, omit = _omitted_listing(S)
+        neg('KNOWN-BAD 01:05 hide listing omitting %s' % (omit[:2],),
+            lambda: chk_hide(S, listing))
+    neg('KNOWN-BAD camera expectation shifted 0.02 u', lambda: chk_camera(S, _shifted_camera(S)))
+    neg('KNOWN-BAD fades-placeholder.json layer added to this spec', lambda: _actual_spec_copy(
+        S, lambda files: files.__setitem__('fades-placeholder', dict(status='PLACEHOLDER'))))
+    neg('KNOWN-BAD INDEX lists fades-placeholder in this spec', lambda: _actual_spec_copy(
+        S, lambda files: files.__setitem__('INDEX', dict(
+            files.get('INDEX', {}), order=list(files.get('INDEX', {}).get('order', [])) + ['fades-placeholder']))))
+    neg('KNOWN-BAD fades.json status PLACEHOLDER in this spec', lambda: _actual_spec_copy(
+        S, lambda files: files.__setitem__('fades', dict(files.get('fades', {}),
+                                                         status='PLACEHOLDER - events not authored'))))
+    neg('KNOWN-BAD intended-differences PLACEHOLDER entry in this spec', lambda: _actual_spec_copy(
+        S, lambda files: files.__setitem__('intended-differences', dict(differences=list(
+            files.get('intended-differences', {}).get('differences', [])) + [dict(id='FADES-PLACEHOLDER')]))))
+    neg('KNOWN-BAD second hide-render layer added to this spec', lambda: _actual_spec_copy(
+        S, lambda files: files.__setitem__('zz-hide-render', {})))
+    fs, report, mat = _fade_fixture(S)
+    neg('KNOWN-BAD fades layer present but not applied', lambda: (
+        not E.fades_applied_problems(fs, None, {}), E.fades_applied_problems(fs, None, {})))
+    neg('KNOWN-BAD fades applied, materials not ensured', lambda: (
+        not E.fades_applied_problems(fs, report, None), E.fades_applied_problems(fs, report, None)))
+    neg('KNOWN-BAD fade material linked-unprepared', lambda: (
+        not E.fades_applied_problems(fs, report, {mat: 'linked-unprepared'}),
+        E.fades_applied_problems(fs, report, {mat: 'linked-unprepared'})))
+    wrong = [dict(r, id=r['id'] + '-OTHER') for r in report]
+    neg('KNOWN-BAD applied fade group id differs', lambda: (
+        not E.fades_applied_problems(fs, wrong, {mat: 'present'}),
+        E.fades_applied_problems(fs, wrong, {mat: 'present'})))
+    neg('KNOWN-BAD duplicate override hierarchy (owners resolve twice)',
+        lambda: chk_owner_resolution(S, _dup_hierarchy_assets(S)))
+    failed = [r['check'] for r in res if not r['ok']]
+    out = dict(verdict='PASS' if not failed else 'FAIL', passed=len(res) - len(failed), total=len(res),
+               failed=failed, seconds=round(time.time() - t0, 2), spec=S['dir'],
+               features=S['features'], results=res)
+    if verbose:
+        for r in res:
+            print('%-4s %-19s %s :: %s' % ('ok' if r['ok'] else 'FAIL', r['kind'], r['check'], json.dumps(r['evidence'], default=str)[:260]))
+    return out
+
+
+if __name__ == '__main__':
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    spec = args[0] if args else P('unit1-build', 'spec')
+    o = run(spec, verbose=True, relist='--relist' in sys.argv)
+    proof_dir = os.path.join(os.path.dirname(os.path.abspath(spec)), 'proof')
+    if os.path.isdir(proof_dir):
+        json.dump(o, open(os.path.join(proof_dir, 'selftest-checks.json'), 'w'), indent=1, default=str)
+    print('SELFTEST CHECKS', o['verdict'], '%d/%d' % (o['passed'], o['total']), '%.1fs' % o['seconds'], o['failed'] or '')
+    sys.exit(0 if o['verdict'] == 'PASS' else 1)

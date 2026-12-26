@@ -1,0 +1,157 @@
+{
+ "what": "U2-COMPARE intended-difference frames: compositor Mix Fac change intervals of Picture-02-FIX1.blend (Fac>0 lies inside each; dissolve.py keys Fac only at span frames +-1 with 0 at both borders).",
+ "decided_by": "Ravi, Dec 25 2026 05:2x EST (U2-DUMP-ACCEPT-2 item 4): compare route chosen over a per-layer dump in the next Blender session",
+ "source": "unit2-build/dump/dump-FIX1.json scene.compositor_nodes.anim.fcurves[nodes[\"Mix\"].inputs[0].default_value].intervals; reference sha256 c4b010e9f017fc9079c18d8abdc0609f1ec9ce26eaf5ba61e5057a8ea78500ce",
+ "n_intervals": 18,
+ "n_frames": 326,
+ "fac_keys": 326,
+ "fac_vmax": 0.9977280497550964,
+ "rule": "On these frames the reference picture = mix(ViewLayer, Under the prints, Fac). GEN has one layer (I26 deletes Clear copies, 2nd layer, compositor blend). Each interval is an intended difference whose target is the MEASURED fade curve (C2 method, kit/fades.key_fade per event) once U2-INV-FADES-18 says which objects change pixels there; an interval with no visible change compares as an ordinary frame. Per-frame Fac values are not in either dump: U2-INV-FADES-18 derives them (dissolve.py smoothstep rule or a measured read) before U2-COMPARE runs.",
+ "intervals": [
+  {
+   "first": 50,
+   "last": 59,
+   "frames": 10,
+   "status": "ordinary_frame_vs_live_dump",
+   "fades18": "stale_leftover_changes_cycles_pixels",
+   "kind": "enter"
+  },
+  {
+   "first": 84,
+   "last": 93,
+   "frames": 10,
+   "status": "ordinary_frame_vs_live_dump",
+   "fades18": "stale_leftover_changes_cycles_pixels",
+   "kind": "enter"
+  },
+  {
+   "first": 117,
+   "last": 126,
+   "frames": 10,
+   "status": "ordinary_frame_vs_live_dump",
+   "fades18": "stale_leftover_changes_cycles_pixels",
+   "kind": "enter"
+  },
+  {
+   "first": 419,
+   "last": 455,
+   "frames": 37,
+   "status": "ordinary_frame_vs_live_dump",
+   "fades18": "stale_leftover_changes_cycles_pixels",
+   "kind": "exit"
+  },
+  {
+   "first": 716,
+   "last": 727,
+   "frames": 12,
+   "status": "ordinary_frame_vs_live_dump",
+   "fades18": "stale_leftover_changes_cycles_pixels",
+   "kind": "enter"
+  },
+  {
+   "first": 751,
+   "last": 762,
+   "frames": 12,
+   "status": "ordinary_frame_vs_live_dump",
+   "fades18": "stale_leftover_changes_cycles_pixels",
+   "kind": "enter"
+  },
+  {
+   "first": 817,
+   "last": 828,
+   "frames": 12,
+   "status": "ordinary_frame_vs_live_dump",
+   "fades18": "stale_leftover_changes_cycles_pixels",
+   "kind": "enter"
+  },
+  {
+   "first": 1082,
+   "last": 1108,
+   "frames": 27,
+   "status": "ordinary_frame_vs_live_dump",
+   "fades18": "stale_leftover_changes_cycles_pixels",
+   "kind": "exit"
+  },
+  {
+   "first": 1273,
+   "last": 1305,
+   "frames": 33,
+   "status": "ordinary_frame_vs_live_dump",
+   "fades18": "stale_leftover_changes_cycles_pixels",
+   "kind": "exit"
+  },
+  {
+   "first": 1409,
+   "last": 1444,
+   "frames": 36,
+   "status": "ordinary_frame_vs_live_dump",
+   "fades18": "stale_leftover_changes_cycles_pixels",
+   "kind": "exit"
+  },
+  {
+   "first": 1453,
+   "last": 1468,
+   "frames": 16,
+   "status": "intended_difference_fade",
+   "fades18": "real_fade",
+   "kind": "enter"
+  },
+  {
+   "first": 1516,
+   "last": 1527,
+   "frames": 12,
+   "status": "ordinary_frame_vs_live_dump",
+   "fades18": "stale_leftover_changes_cycles_pixels",
+   "kind": "enter"
+  },
+  {
+   "first": 1538,
+   "last": 1549,
+   "frames": 12,
+   "status": "ordinary_frame_vs_live_dump",
+   "fades18": "stale_leftover_changes_cycles_pixels",
+   "kind": "enter"
+  },
+  {
+   "first": 1560,
+   "last": 1571,
+   "frames": 12,
+   "status": "ordinary_frame_vs_live_dump",
+   "fades18": "stale_leftover_changes_cycles_pixels",
+   "kind": "enter"
+  },
+  {
+   "first": 1679,
+   "last": 1696,
+   "frames": 18,
+   "status": "ordinary_frame_vs_live_dump",
+   "fades18": "no_visible_change",
+   "kind": "exit"
+  },
+  {
+   "first": 1727,
+   "last": 1752,
+   "frames": 26,
+   "status": "ordinary_frame_vs_live_dump",
+   "fades18": "stale_leftover_changes_cycles_pixels",
+   "kind": "enter"
+  },
+  {
+   "first": 2250,
+   "last": 2262,
+   "frames": 13,
+   "status": "ordinary_frame_vs_live_dump",
+   "fades18": "stale_leftover_changes_cycles_pixels",
+   "kind": "exit"
+  },
+  {
+   "first": 2440,
+   "last": 2457,
+   "frames": 18,
+   "status": "ordinary_frame_vs_live_dump",
+   "fades18": "stale_leftover_changes_cycles_pixels",
+   "kind": "exit"
+  }
+ ],
+ "fades18": "U2-INV-FADES-18 (Dec 25 2026): only f1453-1468 (walnut roll enter, kit/fades, C2 target = measured original colour[3] alpha) is an intended difference; the other 17 compare as ordinary frames against the live-layer dump (16 stale leftovers v1 replaced with grow/shrink; f1679-1696 no visible change). Detail: spec/fades18.json."
+}

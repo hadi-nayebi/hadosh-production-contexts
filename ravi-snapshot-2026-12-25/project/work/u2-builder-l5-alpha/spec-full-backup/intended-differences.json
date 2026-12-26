@@ -1,0 +1,313 @@
+{
+ "what": "Every intended difference between GEN spec and FIX1, as data. Round-trip (unit2-build/roundtrip.py) allows a difference only where listed here.",
+ "differences": [
+  {
+   "id": "U2-DELETE-CLEAR",
+   "status": "applied",
+   "objects": 297,
+   "channels_deleted": 891,
+   "what": "Clear plate copies, Dissolve collection, Under-the-prints view layer and compositor deleted; one view layer (INVENTORY I26)"
+  },
+  {
+   "id": "U2-DELETE-LEFTOVER",
+   "status": "applied",
+   "objects": 71,
+   "channels_deleted": 0,
+   "what": "Unit 1 leftovers (always hidden in collections 06/07/08, INVENTORY I04, SET-LINK pending) not carried into GEN"
+  },
+  {
+   "id": "U2-DEAD-COLOUR",
+   "status": "applied",
+   "channels": 268,
+   "what": "flat object colour alpha channels become static values; no colour keys in GEN"
+  },
+  {
+   "id": "U2-DEAD-CHANNEL",
+   "status": "applied",
+   "channels": 33,
+   "what": "flat transform channels become static values"
+  },
+  {
+   "id": "U2-SPARSE-BAKED",
+   "status": "applied",
+   "channels": 91,
+   "keys_before": 3479,
+   "keys_after": 879,
+   "what": "per-frame baked location/rotation/scale runs (flights, bounces, camera push) decimated to sparse Bezier keys, max error <=1e-5 every frame in span"
+  },
+  {
+   "id": "PACING-P1",
+   "status": "applied",
+   "objects": [
+    "B009 | Traced baseline",
+    "Line | Datum",
+    "Line | Datum.001",
+    "Registration | 2",
+    "Registration | 4",
+    "Registration | 8"
+   ],
+   "shift_frames": -24,
+   "what": "number-row build retimed -24 f, same durations (pacing/PACING.md P1: f39-67 -> f15-43); presence run starts shift with the build, run ends stay at FIX1 frames (visible to f1511, hidden from f1512)"
+  },
+  {
+   "id": "U2-HIDE-PRESENCE",
+   "status": "applied",
+   "objects_with_diff": 475,
+   "frames": 737622,
+   "what": "hide_render keyed wherever evaluated world scale <=1e-3 (scale-hide gap closed); FIX1 left those frames renderable at scale ~1e-5"
+  },
+  {
+   "id": "U2-DISSOLVE",
+   "status": "applied",
+   "jobs": [
+    "U2-INV-FADES-18",
+    "U2-DISSOLVE"
+   ],
+   "events": 1,
+   "members": 29,
+   "frames": [
+    1453,
+    1468
+   ],
+   "intervals_classified": 18,
+   "no_gen_fade_intervals": 17,
+   "what": "exactly one real fade of FIX1's 18 compositor Mix Fac intervals: walnut cover roll (29 parts) enters f1453-1468 as one kit/fades.py event, opacity = measured original colour[3] alpha every frame (roundtrip F); the other 17 intervals get no GEN fade (16 stale leftovers v1 replaced with grow/shrink, 1 no visible change; spec/fades18.json). Presence: shown from f1453 at alpha 0, FIX1 from f1454 -- alpha 0 in both"
+  },
+  {
+   "id": "U2-FLIGHT-APEX",
+   "status": "applied",
+   "jobs": [
+    "U2-FLIGHT-APEX",
+    "U2-FLIGHT-APEX-2",
+    "U2-FLIGHT-APEX-3"
+   ],
+   "flights": [
+    {
+     "row": "U2-12",
+     "owner": "ID | print galleon",
+     "launch": 110,
+     "land": 126,
+     "origin": "closed dictionary, lower in the page block (z 0.22, kit/origins word_tall precedent), out of the front page edge toward the tray",
+     "head_px": 137,
+     "head_source": "bound_box head px measured in Blender at the landing pose, unit2-ravi-v1/logs/apply_u2v1.txt FLY lines",
+     "origin_dy": -0.09,
+     "origin_dz": -0.23,
+     "origin_loc": [
+      -3.76,
+      0.542715,
+      0.136015
+     ],
+     "origin_world": [
+      -2.36,
+      -0.0373,
+      0.22
+     ],
+     "companions": [
+      {
+       "owner": "ID | galleon plaque",
+       "origin_loc": [
+        -3.76,
+        0.537285,
+        0.135985
+       ],
+       "rest_offset": [
+        0.0,
+        -0.181,
+        -0.001
+       ]
+      }
+     ],
+     "g": 0.014,
+     "apex_i": 7,
+     "rise_before_px": 54.7
+    },
+    {
+     "row": "U2-38",
+     "owner": "B013 | Card galleon",
+     "launch": 721,
+     "land": 737,
+     "origin": "closed dictionary, lower in the page block (z 0.22, kit/origins word_tall precedent), out of the front page edge toward the tray",
+     "head_px": 192,
+     "head_source": "bound_box head px measured in Blender at the landing pose, unit2-ravi-v1/logs/apply_u2v1.txt FLY lines",
+     "origin_dy": -0.31,
+     "origin_dz": 0.0,
+     "origin_loc": [
+      -2.4,
+      0.31,
+      0.136
+     ],
+     "origin_world": [
+      -2.3,
+      -0.27,
+      0.22
+     ],
+     "companions": [],
+     "g": 0.015,
+     "apex_i": 7,
+     "rise_before_px": 9.8
+    },
+    {
+     "row": "U2-40",
+     "owner": "B013 | Card yacht",
+     "launch": 751,
+     "land": 767,
+     "origin": "closed dictionary, lower in the page block (z 0.22, kit/origins word_tall precedent), out of the front page edge toward the tray",
+     "head_px": 140,
+     "head_source": "bound_box head px measured in Blender at the landing pose, unit2-ravi-v1/logs/apply_u2v1.txt FLY lines",
+     "origin_dy": -0.105,
+     "origin_dz": -0.23,
+     "origin_loc": [
+      -2.46,
+      0.525,
+      0.136
+     ],
+     "origin_world": [
+      -2.36,
+      -0.055,
+      0.22
+     ],
+     "companions": [],
+     "g": 0.018,
+     "apex_i": 6,
+     "rise_before_px": 49.0
+    },
+    {
+     "row": "U2-41",
+     "owner": "B013 | Card canoe",
+     "launch": 806,
+     "land": 822,
+     "origin": "closed dictionary, lower in the page block (z 0.22, kit/origins word_tall precedent), out of the front page edge toward the tray",
+     "head_px": 132,
+     "head_source": "bound_box head px measured in Blender at the landing pose, unit2-ravi-v1/logs/apply_u2v1.txt FLY lines",
+     "origin_dy": -0.065,
+     "origin_dz": -0.23,
+     "origin_loc": [
+      -2.46,
+      0.565,
+      0.136
+     ],
+     "origin_world": [
+      -2.36,
+      -0.015,
+      0.22
+     ],
+     "companions": [],
+     "g": 0.018,
+     "apex_i": 6,
+     "rise_before_px": 56.0
+    },
+    {
+     "row": "U2-60",
+     "owner": "Rank | canoe",
+     "launch": 1517,
+     "land": 1533,
+     "origin": "closed dictionary, lower in the page block (z 0.22, kit/origins word_tall precedent), out of the front page edge toward the tray",
+     "head_px": 121,
+     "head_source": "bound_box head px measured in Blender at the landing pose, unit2-ravi-v1/logs/apply_u2v1.txt FLY lines",
+     "origin_dy": -0.02,
+     "origin_dz": -0.23,
+     "origin_loc": [
+      -2.46,
+      0.61,
+      0.136
+     ],
+     "origin_world": [
+      -2.36,
+      0.03,
+      0.22
+     ],
+     "companions": [],
+     "g": 0.0185,
+     "apex_i": 6,
+     "rise_before_px": 66.8
+    },
+    {
+     "row": "U2-62",
+     "owner": "Rank | yacht",
+     "launch": 1539,
+     "land": 1555,
+     "origin": "closed dictionary, lower in the page block (z 0.22, kit/origins word_tall precedent), out of the front page edge toward the tray",
+     "head_px": 142,
+     "head_source": "bound_box head px measured in Blender at the landing pose, unit2-ravi-v1/logs/apply_u2v1.txt FLY lines",
+     "origin_dy": -0.11,
+     "origin_dz": -0.23,
+     "origin_loc": [
+      -2.46,
+      0.52,
+      0.136
+     ],
+     "origin_world": [
+      -2.36,
+      -0.06,
+      0.22
+     ],
+     "companions": [],
+     "g": 0.0175,
+     "apex_i": 6,
+     "rise_before_px": 45.5
+    },
+    {
+     "row": "U2-64",
+     "owner": "Rank | galleon",
+     "launch": 1561,
+     "land": 1577,
+     "origin": "closed dictionary, lower in the page block (z 0.22, kit/origins word_tall precedent), out of the front page edge toward the tray",
+     "head_px": 197,
+     "head_source": "bound_box head px measured in Blender at the landing pose, unit2-ravi-v1/logs/apply_u2v1.txt FLY lines",
+     "origin_dy": -0.35,
+     "origin_dz": 0.0,
+     "origin_loc": [
+      -2.4,
+      0.27,
+      0.136
+     ],
+     "origin_world": [
+      -2.3,
+      -0.31,
+      0.22
+     ],
+     "companions": [],
+     "g": 0.0145,
+     "apex_i": 7,
+     "rise_before_px": 5.1
+    }
+   ],
+   "what": "7 of 11 flights missed the 80 px apex (INVENTORY-DRAFT; v1 fits() held full-size corners in frame while growing from a dot, capping the gravity search; 2 corner drops grew full in 3-4 f). U2-FLIGHT-APEX re-solved gravity from the dictionary origin (rise >=80 px of the origin); REV-U2-FLIGHT-APEX: the full-size card at apex clipped the frame top on 6 of 7 (element top -6..-64 px, head_px above the origin). U2-FLIGHT-APEX-2 lowers each origin per asset to the low page-block height (z 0.22) and out of the front page edge (origin_dy) by the smallest amount keeping element top >=8 px inside the frame every flight frame (extent head_px x grow, depth-corrected from landing), same landing spot/frame, bounces untouched: smallest gravity (kit.motion.solve_arc, up (0,1,0.3)) rising >=80 px above the new launch through the spec camera, sparse arc_keys_1d location + grow_keys 0.03->1.0 at the apex (unit2-build/flight_apex.py; roundtrip I re-solves and measures rise and element top; old origin-only arc is the known-bad). Difference window per flight: location launch..land plus pre-launch held origin shifted by (origin_dy, origin_dz) (reference shifted by the same amount in roundtrip A/B), scale launch-1..apex; outside it channels match FIX1 as before. U2-FLIGHT-APEX-3 (REV-U2-FLIGHT-APEX-2): the U2-12 plaque is a sibling companion and flies rigid with the print -- companion location = owner arc point + rest_offset x grow(t) every flight frame (v1 fly() law; rest_offset [0,-0.181,-0.001] local, same parent frame), authored as sparse launch/apex/land Bezier keys exact for that piecewise-quadratic law; the independent-arc version slid the plaque 23-25 px against the print at the apex. Landing key co/interpolation/right handle and bounce keys byte-identical; roundtrip check I asserts companion rigidity (offset = rest x grow, tol 1 px) every flight frame with the independent arc as known-bad. U2-103 flag: rise>=80 + element top>=6 + clearing the Rank yacht box are mutually impossible to the fixed landing (measured grid search, roundtrip check I); the galleon passes above the yacht card in Z and overlaps its top edge on screen for ~2-3 frames, flagged for the preview daily"
+  },
+  {
+   "id": "U2-LABEL-SIZES",
+   "status": "pending",
+   "jobs": [
+    "U2-ASSETS"
+   ],
+   "what": "galleon boat name 20 px lowercase (was ~23-24), SIZE/smaller/larger axis words CAPITALS 16 px axis colour (was lowercase oversized, SIZE 25 px caps); geometry in u2_props extraction, style B (INVENTORY I07/I14/U2-104)"
+  },
+  {
+   "id": "U2-SET-LINK",
+   "status": "applied-in-sets.json",
+   "jobs": [
+    "U2-ASSETS"
+   ],
+   "what": "workshop set linked whole (Workshop set), dictionary linked asset; no local set/dictionary copies in GEN (SET-LINK.md)"
+  },
+  {
+   "id": "PACING-P8",
+   "status": "checked-no-change",
+   "what": "Focus ring parent is Era | compass, visible from f1751 (era ticket lands f1767, galleon named f1713): ring belongs to the galleon/era group, so no added focus pulse (pacing/PACING.md P8 condition satisfied from the dump)"
+  },
+  {
+   "id": "U2-CAM-RIG",
+   "status": "applied",
+   "jobs": [
+    "U2-CAM-RIG"
+   ],
+   "what": "camera dolly rig replacing decimated keyed camera: Bezier camera/aim rails, one dolly property + aim remap driver, Damped Track; worst 0.0076 px vs FIX1 keyed camera every frame 1-2748 (tol 0.05 px); camera channels kept in anim.json as the reference, replaced_by=U2-CAM-RIG",
+   "frames": [
+    1,
+    59
+   ],
+   "worst_px": 0.007627042597732725,
+   "worst_frame": 58
+  }
+ ]
+}

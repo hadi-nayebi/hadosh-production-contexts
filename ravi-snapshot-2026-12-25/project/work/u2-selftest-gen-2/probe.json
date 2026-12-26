@@ -1,0 +1,188 @@
+[
+ {
+  "case": "live U1",
+  "verdict": "PASS",
+  "passed": 23,
+  "total": 23,
+  "failed": [],
+  "features": {
+   "reference": "unit1-fix2/proof/dump-fix1.json",
+   "camera_rig": true,
+   "pencil": true,
+   "dash": true,
+   "hide_layer": "u1-hide-render",
+   "fades": false,
+   "frame_start": 1,
+   "frame_end": 1356
+  },
+  "ok": true
+ },
+ {
+  "case": "live U2 (undeclared, no case)",
+  "verdict": "PASS",
+  "passed": 17,
+  "total": 17,
+  "failed": [],
+  "features": {
+   "reference": null,
+   "camera_rig": false,
+   "pencil": false,
+   "dash": false,
+   "hide_layer": "u2-hide-render",
+   "fades": true,
+   "frame_start": 1,
+   "frame_end": 2748
+  },
+  "ok": true
+ },
+ {
+  "case": "pencil ref -> missing file",
+  "verdict": "FAIL",
+  "passed": 20,
+  "total": 23,
+  "failed": [
+   "pencil reference vs declared asserts.ref",
+   "KNOWN-BAD proof frame inside the pencil drawing span",
+   "KNOWN-BAD pencil reference from hybrid layout"
+  ],
+  "features": {
+   "reference": "unit1-fix2/proof/dump-fix1.json",
+   "camera_rig": true,
+   "pencil": true,
+   "dash": true,
+   "hide_layer": "u1-hide-render",
+   "fades": false,
+   "frame_start": 1,
+   "frame_end": 1356
+  },
+  "ok": true
+ },
+ {
+  "case": "pencil ref -> wrong-shape file",
+  "verdict": "FAIL",
+  "passed": 20,
+  "total": 23,
+  "failed": [
+   "pencil reference vs declared asserts.ref",
+   "KNOWN-BAD proof frame inside the pencil drawing span",
+   "KNOWN-BAD pencil reference from hybrid layout"
+  ],
+  "features": {
+   "reference": "unit1-fix2/proof/dump-fix1.json",
+   "camera_rig": true,
+   "pencil": true,
+   "dash": true,
+   "hide_layer": "u1-hide-render",
+   "fades": false,
+   "frame_start": 1,
+   "frame_end": 1356
+  },
+  "ok": true
+ },
+ {
+  "case": "pencil ref -> non-string",
+  "verdict": "FAIL",
+  "passed": 20,
+  "total": 23,
+  "failed": [
+   "pencil reference vs declared asserts.ref",
+   "KNOWN-BAD proof frame inside the pencil drawing span",
+   "KNOWN-BAD pencil reference from hybrid layout"
+  ],
+  "features": {
+   "reference": "unit1-fix2/proof/dump-fix1.json",
+   "camera_rig": true,
+   "pencil": true,
+   "dash": true,
+   "hide_layer": "u1-hide-render",
+   "fades": false,
+   "frame_start": 1,
+   "frame_end": 1356
+  },
+  "ok": true
+ },
+ {
+  "case": "dash spec -> missing file",
+  "verdict": "FAIL",
+  "passed": 20,
+  "total": 23,
+  "failed": [
+   "dash islands vs approved stroke / reference ends",
+   "KNOWN-BAD 01:01 dash shared count at every stroke end frame",
+   "KNOWN-BAD dash mirror without the 1e-6 cutoff"
+  ],
+  "features": {
+   "reference": "unit1-fix2/proof/dump-fix1.json",
+   "camera_rig": true,
+   "pencil": true,
+   "dash": true,
+   "hide_layer": "u1-hide-render",
+   "fades": false,
+   "frame_start": 1,
+   "frame_end": 1356
+  },
+  "ok": true
+ },
+ {
+  "case": "dash spec -> wrong-shape file",
+  "verdict": "FAIL",
+  "passed": 20,
+  "total": 23,
+  "failed": [
+   "dash islands vs approved stroke / reference ends",
+   "KNOWN-BAD 01:01 dash shared count at every stroke end frame",
+   "KNOWN-BAD dash mirror without the 1e-6 cutoff"
+  ],
+  "features": {
+   "reference": "unit1-fix2/proof/dump-fix1.json",
+   "camera_rig": true,
+   "pencil": true,
+   "dash": true,
+   "hide_layer": "u1-hide-render",
+   "fades": false,
+   "frame_start": 1,
+   "frame_end": 1356
+  },
+  "ok": true
+ },
+ {
+  "case": "dash proof -> missing file",
+  "verdict": "FAIL",
+  "passed": 22,
+  "total": 23,
+  "failed": [
+   "dash islands vs approved stroke / reference ends"
+  ],
+  "features": {
+   "reference": "unit1-fix2/proof/dump-fix1.json",
+   "camera_rig": true,
+   "pencil": true,
+   "dash": true,
+   "hide_layer": "u1-hide-render",
+   "fades": false,
+   "frame_start": 1,
+   "frame_end": 1356
+  },
+  "ok": true
+ },
+ {
+  "case": "dash proof -> wrong-shape file",
+  "verdict": "FAIL",
+  "passed": 22,
+  "total": 23,
+  "failed": [
+   "dash islands vs approved stroke / reference ends"
+  ],
+  "features": {
+   "reference": "unit1-fix2/proof/dump-fix1.json",
+   "camera_rig": true,
+   "pencil": true,
+   "dash": true,
+   "hide_layer": "u1-hide-render",
+   "fades": false,
+   "frame_start": 1,
+   "frame_end": 1356
+  },
+  "ok": true
+ }
+]

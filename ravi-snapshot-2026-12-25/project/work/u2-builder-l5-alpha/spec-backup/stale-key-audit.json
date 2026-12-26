@@ -1,0 +1,1818 @@
+{
+ "out_of_range": [],
+ "duplicate_frames": [],
+ "blink_after_shrink": [],
+ "dead_flat": [
+  [
+   "B009 | Traced baseline",
+   "scale",
+   1,
+   1.0
+  ],
+  [
+   "B009 | Traced baseline",
+   "scale",
+   2,
+   1.0
+  ],
+  [
+   "B010 | Matched number",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "B013 | First span",
+   "location",
+   1,
+   0.0
+  ],
+  [
+   "B013 | First span",
+   "location",
+   2,
+   0.0
+  ],
+  [
+   "B015 | anything plaque",
+   "location",
+   0,
+   1.2999999523162842
+  ],
+  [
+   "B015 | Composing tip",
+   "location",
+   0,
+   1.2999999523162842
+  ],
+  [
+   "B015 | Specular.001",
+   "location",
+   1,
+   0.0
+  ],
+  [
+   "B015 | Specular.001",
+   "location",
+   2,
+   0.00800000037997961
+  ],
+  [
+   "B015 | Specular",
+   "location",
+   1,
+   0.0
+  ],
+  [
+   "B015 | Specular",
+   "location",
+   2,
+   0.00800000037997961
+  ],
+  [
+   "B016 | arrowhead.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "B016 | arrowhead.002",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "B016 | arrowhead",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "B016 | Growing head",
+   "location",
+   1,
+   0.0
+  ],
+  [
+   "B016 | Growing head",
+   "location",
+   2,
+   0.00800000037997961
+  ],
+  [
+   "B016 | Rising length",
+   "scale",
+   2,
+   1.0
+  ],
+  [
+   "B016 | shaft.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "B016 | shaft",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "B016 | Stop 3",
+   "location",
+   1,
+   -0.2199999988079071
+  ],
+  [
+   "B016 | Stop 3",
+   "location",
+   2,
+   0.0
+  ],
+  [
+   "B016 | Walnut cover",
+   "location",
+   0,
+   0.0
+  ],
+  [
+   "B016 | Walnut cover",
+   "location",
+   2,
+   0.0
+  ],
+  [
+   "B017 | Follow the groove",
+   "location",
+   1,
+   -0.2199999988079071
+  ],
+  [
+   "B017 | Follow the groove",
+   "location",
+   2,
+   0.08900000154972076
+  ],
+  [
+   "B019 | Brass reader",
+   "location",
+   1,
+   0.0
+  ],
+  [
+   "B019 | Brass reader",
+   "location",
+   2,
+   0.12399999797344208
+  ],
+  [
+   "B019 | Four",
+   "location",
+   1,
+   0.13699999451637268
+  ],
+  [
+   "B019 | Four",
+   "location",
+   2,
+   0.032999999821186066
+  ],
+  [
+   "B020 | Keep size",
+   "location",
+   0,
+   1.2999999523162842
+  ],
+  [
+   "Brass case",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Brass edge.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Brass edge.002",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Brass edge.003",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Brass edge.004",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Brass edge.005",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Brass edge",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Brass face.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Brass face.002",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Brass face",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Brass tie",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Camera | Wide \u2192 Tray",
+   "rotation_euler",
+   1,
+   -0.0
+  ],
+  [
+   "Camera | Wide \u2192 Tray",
+   "rotation_euler",
+   2,
+   0.0
+  ],
+  [
+   "Canoe | Cut board.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Canoe | Cut board.002",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Canoe | Cut board",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Canoe | Painted cedar and thwarts.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Canoe | Painted cedar and thwarts.002",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Canoe | Painted cedar and thwarts",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Cast body.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Cast body",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Claw.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Claw",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Clay | anything",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Clay | canoe.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Clay | canoe.002",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Clay | canoe",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Clay | galleon.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Clay | galleon.002",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Clay | galleon",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Clay | yacht.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Clay | yacht.002",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Clay | yacht",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Clip | brass.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Clip | brass",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Enamel",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Era | deckled edge.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Era | deckled edge.002",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Era | deckled edge.003",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Era | deckled edge",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Face | anything",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Face | canoe.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Face | canoe.002",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Face | canoe",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Face | galleon.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Face | galleon.002",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Face | galleon",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Face | yacht.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Face | yacht.002",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Face | yacht",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Fluted grip",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Focus ring",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Folio | key",
+   "rotation_euler",
+   0,
+   0.0
+  ],
+  [
+   "Folio | key",
+   "rotation_euler",
+   2,
+   0.0
+  ],
+  [
+   "Folio | oak",
+   "rotation_euler",
+   0,
+   0.0
+  ],
+  [
+   "Folio | oak",
+   "rotation_euler",
+   2,
+   0.0
+  ],
+  [
+   "Galleon | Cut board.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Galleon | Cut board.002",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Galleon | Cut board",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Galleon | Ocean enamel and brass gunports.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Galleon | Ocean enamel and brass gunports.002",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Galleon | Ocean enamel and brass gunports",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Galleon | Rigging and square sails.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Galleon | Rigging and square sails.002",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Galleon | Rigging and square sails",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Glaze | highlight.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Glaze | highlight",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Grip | face",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Grip | reeding.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Grip | reeding.002",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Grip | reeding",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Ink | anything",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Ink | c. 1600",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Ink | canoe.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Ink | canoe.002",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Ink | canoe",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Ink | connection",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Ink | galleon.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Ink | galleon.002",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Ink | galleon",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Ink | larger",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Ink | SIZE",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Ink | smaller",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Ink | twice",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Ink | yacht.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Ink | yacht.002",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Ink | yacht",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Iron shaft",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Ivory glaze | anything",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Ivory glaze | canoe.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Ivory glaze | canoe.002",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Ivory glaze | canoe",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Ivory glaze | galleon.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Ivory glaze | galleon.002",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Ivory glaze | galleon",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Ivory glaze | yacht.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Ivory glaze | yacht.002",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Ivory glaze | yacht",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.002",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.003",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.004",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.005",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.006",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.007",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.008",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.009",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.010",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.011",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.012",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.013",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.014",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.015",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.016",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.017",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.018",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.019",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.020",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.021",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.022",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.023",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.024",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.025",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.026",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.027",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.028",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.029",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.030",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.031",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.032",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.033",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.034",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.035",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.036",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.037",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.038",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.039",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.040",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.041",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.042",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.043",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.044",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.045",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.046",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.047",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.048",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.049",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.050",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.051",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.052",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.053",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.054",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.055",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.056",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.057",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.058",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.059",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.060",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.061",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.062",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.063",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.064",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.065",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.066",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.067",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.068",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.069",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.070",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark.071",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Mark",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Order | leader.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Order | leader",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Polished rim",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Polished streak.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Polished streak.002",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Polished streak.003",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Polished streak.004",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Polished streak.005",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Polished streak",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Polished tie",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.006",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.007",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.008",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.009",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.010",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.011",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.012",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.013",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.014",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.015",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.016",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.017",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.018",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.019",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.020",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.021",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.022",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.023",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.024",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.025",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.026",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.027",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.028",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.029",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.030",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.031",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.032",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.033",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.034",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.035",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.036",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.037",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.038",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.039",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.040",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.041",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.042",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.055",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.056",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.061",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.062",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.063",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.064",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.065",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.066",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.067",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.068",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.069",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.070",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.071",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.072",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.075",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Porcelain pin.076",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Quarter.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Quarter.002",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Quarter.003",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Quarter.004",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Quarter.005",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Quarter.006",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Quarter.007",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Quarter.008",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Quarter",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Rose | point.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Rose | point.002",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Rose | point.003",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Rose | point.004",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Rose | point.005",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Rose | point.006",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Rose | point.007",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Rose | point",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Setting tool | brass",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Setting tool | rim",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Tag | 4.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Tag | 4",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Thread | shadow.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Thread | shadow.002",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Thread | shadow.003",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Thread | shadow",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Thread | twist.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Thread | twist.002",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Thread | twist.003",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Thread | twist",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Trade | galleon plaque",
+   "scale",
+   2,
+   1.0
+  ],
+  [
+   "Trade | galleon plaque",
+   "location",
+   0,
+   0.0
+  ],
+  [
+   "Trade | galleon plaque",
+   "location",
+   2,
+   0.004999999888241291
+  ],
+  [
+   "Yacht | Cut board.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Yacht | Cut board.002",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Yacht | Cut board",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Yacht | Porcelain decks and glazing.001",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Yacht | Porcelain decks and glazing.002",
+   "color",
+   3,
+   1.0
+  ],
+  [
+   "Yacht | Porcelain decks and glazing",
+   "color",
+   3,
+   1.0
+  ]
+ ],
+ "hide_channels": 297,
+ "clear_channels_deleted": 891,
+ "leftover_channels_deleted": 0,
+ "compositor_channels": 1,
+ "reentrance_after_exit": []
+}
