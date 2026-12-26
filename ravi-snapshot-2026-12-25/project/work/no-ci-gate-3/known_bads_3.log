@@ -1,8 +1,9 @@
+cpulock: critical waited 4.4s
 == honest path
 PROBE honest-draft-frames: ADMIT rc=0 :: FILM CHECK u2 c01 draft-frames: PASS (rc 0)
 PROBE honest-compare: ADMIT rc=0 :: FILM CHECK u2 c01 every-frame-compare: PASS (rc 0)
-PROBE honest-deliver: ADMIT rc=0 :: FILM GATE OK (deliver): 1 chunk(s) carry PASS film checks (draft-frames, every-frame-compare); copied to /home/hatch/workspace/projects/section-zero-blender/work/no-ci-gate-3/tree-8Q0b/dest/a.mp4 (sha256 73cb3858a687)
-PROBE honest-deliver-from-root: ADMIT rc=0 :: FILM GATE OK (deliver): 1 chunk(s) carry PASS film checks (draft-frames, every-frame-compare); copied to /home/hatch/workspace/projects/section-zero-blender/work/no-ci-gate-3/tree-8Q0b/dest/a2.mp4 (sha256 73cb3858a687)
+PROBE honest-deliver: ADMIT rc=0 :: FILM GATE OK (deliver): 1 chunk(s) carry PASS film checks (draft-frames, every-frame-compare); copied to /home/hatch/workspace/projects/section-zero-blender/work/no-ci-gate-3/tree-UQ6B/dest/a.mp4 (sha256 73cb3858a687)
+PROBE honest-deliver-from-root: ADMIT rc=0 :: FILM GATE OK (deliver): 1 chunk(s) carry PASS film checks (draft-frames, every-frame-compare); copied to /home/hatch/workspace/projects/section-zero-blender/work/no-ci-gate-3/tree-UQ6B/dest/a2.mp4 (sha256 73cb3858a687)
 == draft-frames: no caller command, recorded argv rebuilt at delivery
 PROBE df-help: REFUSE rc=4 :: FILM CHECK RECORD REFUSED (u2 c01 draft-frames): required check draft-frames takes no command: film_gate builds it (draft-frames from the chunk manifest, every-frame-compare from draft/u2/compare.json); got 'python3 draft/draft_core.py check u2'
 PROBE df-root-elsewhere: REFUSE rc=4 :: FILM CHECK RECORD REFUSED (u2 c01 draft-frames): required check draft-frames takes no command: film_gate builds it (draft-frames from the chunk manifest, every-frame-compare from draft/u2/compare.json); got 'python3 draft/draft_core.py check u2'
@@ -14,19 +15,19 @@ PROBE cmp-command-given: REFUSE rc=4 :: FILM CHECK RECORD REFUSED (u2 c01 every-
 PROBE cmp-pin-selftest: REFUSE rc=4 :: FILM CHECK RECORD REFUSED (u2 c01 every-frame-compare): compare pin args option '--selftest' not allowed (only --gen, --ref, --out): no --selftest/--help
 PROBE cmp-pin-help: REFUSE rc=4 :: FILM CHECK RECORD REFUSED (u2 c01 every-frame-compare): compare pin args option '--help' not allowed (only --gen, --ref, --out): no --selftest/--help
 PROBE cmp-pin-ref-vs-ref: REFUSE rc=4 :: FILM CHECK RECORD REFUSED (u2 c01 every-frame-compare): compare pin gen_label == ref_label 'fix1': that judges the reference against itself
-PROBE cmp-chunk-drawn-from-reference: REFUSE rc=4 :: FILM CHECK RECORD REFUSED (u2 c01 every-frame-compare): GEN dump is of blend c39583173a97, but chunk u2 c01 was drawn from c4b010e9f017 (proof from another blend)
+PROBE cmp-chunk-drawn-from-reference: REFUSE rc=4 :: FILM CHECK RECORD REFUSED (u2 c01 every-frame-compare): chunk u2 c01 was drawn from the pinned reference blend itself: the compare would judge the reference against itself
 PROBE cmp-pin-compare_extras2: REFUSE rc=4 :: FILM CHECK RECORD REFUSED (u2 c01 every-frame-compare): compare pin script 'unit3-build/compare_extras2.py' is not a regular unit2-build/compare_gen_*.py file (the GEN compare)
 PROBE cmp-other-unit-script: REFUSE rc=4 :: FILM CHECK RECORD REFUSED (u3 c01 every-frame-compare): compare pin script 'unit2-build/compare_gen_fix1.py' is not a regular unit3-build/compare_gen_*.py file (the GEN compare)
 PROBE cmp-proof-from-another-blend: REFUSE rc=4 :: FILM CHECK RECORD REFUSED (u2 c01 every-frame-compare): GEN dump is of blend c39583173a97, but chunk u2 c01 was drawn from eeeeeeeeeeee (proof from another blend)
 PROBE cmp-range-not-covered: REFUSE rc=4 :: FILM CHECK RECORD REFUSED (u2 c01 every-frame-compare): GEN dump frames [1, 2748] do not cover chunk frames 2700-2800
 PROBE cmp-script-edited-after-pin: REFUSE rc=4 :: FILM CHECK RECORD REFUSED (u2 c01 every-frame-compare): compare script unit2-build/compare_gen_fix1.py edited after it was pinned (sha256 9c0bd904ed80.. != pin 53d64e5fb904..)
 PROBE cmp-script-edited-after-record-deliver: REFUSE rc=4 :: DELIVERY REFUSED BY FILM GATE: u2 c01: required film check every-frame-compare is not film_gate own run on this chunk (compare script unit2-build/compare_gen_fix1.py edited after it was pinned)
-PROBE cmp-deliver-after-reset-admits: ADMIT rc=0 :: FILM GATE OK (deliver): 1 chunk(s) carry PASS film checks (draft-frames, every-frame-compare); copied to /home/hatch/workspace/projects/section-zero-blender/work/no-ci-gate-3/tree-8Q0b/dest/e2.mp4 (sha256 73cb3858a687)
+PROBE cmp-deliver-after-reset-admits: ADMIT rc=0 :: FILM GATE OK (deliver): 1 chunk(s) carry PASS film checks (draft-frames, every-frame-compare); copied to /home/hatch/workspace/projects/section-zero-blender/work/no-ci-gate-3/tree-UQ6B/dest/e2.mp4 (sha256 73cb3858a687)
 PROBE cmp-ref-not-pinned: REFUSE rc=4 :: FILM CHECK RECORD REFUSED (u2 c01 every-frame-compare): reference dump is of blend c4b010e9f017, not the pinned reference ffffffffffff
 PROBE cmp-handedit-blend-deliver: REFUSE rc=4 :: DELIVERY REFUSED BY FILM GATE: u2 c01: required film check every-frame-compare is not film_gate own run on this chunk (compare judged blend eeeeeeeeeeee.., chunk drawn from c39583173a97..)
-PROBE cmp-proof-swapped-deliver: REFUSE rc=4 :: DELIVERY REFUSED BY FILM GATE: u2 c01: required film check every-frame-compare is not film_gate own run on this chunk (compare proof /home/hatch/workspace/projects/section-zero-blender/work/no-ci-gate-3/tree-8Q0b/draft/u2/c01/compare-proof.json missing or chan
+PROBE cmp-proof-swapped-deliver: REFUSE rc=4 :: DELIVERY REFUSED BY FILM GATE: u2 c01: required film check every-frame-compare is not film_gate own run on this chunk (compare proof /home/hatch/workspace/projects/section-zero-blender/work/no-ci-gate-3/tree-UQ6B/draft/u2/c01/compare-proof.json missing or chan
 PROBE cmp-pin-changed-since-record-deliver: REFUSE rc=4 :: DELIVERY REFUSED BY FILM GATE: u2 c01: required film check every-frame-compare is not film_gate own run on this chunk (recorded under another compare pin (pin changed since): rerun)
-PROBE cmp-rc0-no-proof: FAIL rc=1 :: FILM CHECK u2 c01 every-frame-compare: FAIL (rc 1) - compare wrote no readable proof at /home/hatch/workspace/projects/section-zero-blender/work/no-ci-gate-3/tree-8Q0b/draft/u2/c01/compare-proof.json (FileNotFoundError)
+PROBE cmp-rc0-no-proof: FAIL rc=1 :: FILM CHECK u2 c01 every-frame-compare: FAIL (rc 1) - compare wrote no readable proof at /home/hatch/workspace/projects/section-zero-blender/work/no-ci-gate-3/tree-UQ6B/draft/u2/c01/compare-proof.json (FileNotFoundError)
 PROBE extra-check-free-command: ADMIT rc=0 :: FILM CHECK u2 c01 unit-gate: PASS (rc 0)
 == dest folder (only a.mp4, a2.mp4, e2.mp4 may exist)
 a.mp4

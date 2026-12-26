@@ -132,7 +132,11 @@ def object_basis(layout_obj, chans, static, f):
     check_expect.placement_problems gates the declaration against the
     library census ratio, so expectation and built placement agree by
     construction, never by a relaxed tolerance."""
-    v = dict(location=list(layout_obj['loc']), rotation_euler=list(layout_obj['rot_euler']), scale=list(layout_obj['scale']))
+    dl = layout_obj.get('delta') or {}
+    v = dict(location=list(layout_obj['loc']), rotation_euler=list(layout_obj['rot_euler']), scale=list(layout_obj['scale']),
+             delta_location=list(dl.get('loc', (0.0, 0.0, 0.0))),
+             delta_rotation_euler=list(dl.get('rot', (0.0, 0.0, 0.0))),
+             delta_scale=list(dl.get('scale', (1.0, 1.0, 1.0))))
     for s in static:
         if s['path'] in v:
             v[s['path']][s['index']] = s['value']
@@ -143,7 +147,31 @@ def object_basis(layout_obj, chans, static, f):
     if factor is not None and not any(
             c['path'] == 'scale' for c in list(chans) + list(static)):
         v['scale'] = [s * factor for s in v['scale']]
-    return trs(v['location'], v['rotation_euler'], v['scale'])
+    return basis_with_delta(v, layout_obj.get('rot_mode', 'XYZ'))
+
+
+def basis_with_delta(v, rot_mode='XYZ'):
+    """matrix_basis the way Blender composes it, delta transforms included (KIT-SPEC-EVAL-DELTA, Dec 25 2026:
+    spec_eval ignored layout 'delta' on 16 Unit 3 objects, so 86 objects (each own or a parent's delta) read
+    up to 0.0325 'off' in the C1 composition verify while the built scene matched the v6 dump exactly).
+    Blender: Object.matrix_basis = "location, rotation and scale (including deltas), before constraints and
+    parenting" (https://docs.blender.org/api/latest/bpy.types.Object.html); blenkernel object.cc
+    BKE_object_to_mat4: translation = loc + dloc; BKE_object_rot_to_mat3: mat = dmat * rmat (delta rotation
+    pre-multiplied, both Euler in the object's rotation order); BKE_object_scale_to_mat3: scale * dscale; then
+    mat3 = rot * scale. A delta rotation on a non-XYZ rotation mode refuses by name rather than being composed
+    in the wrong order (this module evaluates XYZ Euler only)."""
+    drot = v['delta_rotation_euler']
+    if rot_mode != 'XYZ' and any(abs(x) > 0.0 for x in drot):
+        raise ValueError('delta rotation %r on rot_mode %r: spec_eval composes XYZ Euler only' % (drot, rot_mode))
+    # identity deltas skip the arithmetic so no-delta objects (all of Units 1-2) give bit-identical matrices
+    # (x + 0.0 turns -0.0 into 0.0); the maths is the same either way
+    loc = [a + b for a, b in zip(v['location'], v['delta_location'])] if any(v['delta_location']) else v['location']
+    sca = [a * b for a, b in zip(v['scale'], v['delta_scale'])]
+    R = euler_xyz(v['rotation_euler'])
+    if any(drot):
+        R = euler_xyz(drot) @ R
+    M = np.eye(4); M[:3, :3] = R @ np.diag(sca); M[:3, 3] = loc
+    return M
 
 
 def world_matrices(layout, anim, f, names=None):

@@ -63,11 +63,13 @@ def run(src):
 base, n = run(SRC)
 print('baseline: %d checks, %d fail in temp layout: %s' % (n, len(base), sorted(base)))
 killed = 0
-for name, old, new in MUTANTS:
+ONLY = set(sys.argv[1:])
+for name, old, new in [m for m in MUTANTS if not ONLY or m[0] in ONLY]:
     assert SRC.count(old) == 1, ('mutant anchor not unique/found', name, SRC.count(old))
     fails, _ = run(SRC.replace(old, new))
     extra = sorted(fails - base)
     killed += bool(extra)
     print('MUTANT %-45s %s  %s' % (name, 'KILLED' if extra else 'SURVIVED', (extra[0][:110] if extra else '')))
-print('MUTANTS KILLED %d/%d' % (killed, len(MUTANTS)))
-sys.exit(0 if killed == len(MUTANTS) else 1)
+RUN = [m for m in MUTANTS if not ONLY or m[0] in ONLY]
+print("MUTANTS KILLED %d/%d" % (killed, len(RUN)))
+sys.exit(0 if killed == len(RUN) else 1)

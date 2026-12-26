@@ -1143,7 +1143,10 @@ STUB_COMPARE = ('import sys, os, json\nh = os.path.dirname(os.path.abspath(__fil
                 'if os.path.exists(os.path.join(h, "TOUCH-DUMP")):\n'
                 '    open(os.path.join(h, "dump", "gen.mw.f32"), "ab").write(b"x")\n'
                 'if not os.path.exists(os.path.join(h, "NO-PROOF")):\n'
-                '    json.dump({"job": "U9-COMPARE", "verdict": "PASS" if rc == 0 else "FAIL", "frames": [1, 100],\n'
+                '    v = "PASS" if rc == 0 else "FAIL"; fr = [1, 100]\n'
+                '    if os.path.exists(os.path.join(h, "PROOF-VERDICT")): v = open(os.path.join(h, "PROOF-VERDICT")).read()\n'
+                '    if os.path.exists(os.path.join(h, "PROOF-FRAMES")): fr = json.load(open(os.path.join(h, "PROOF-FRAMES")))\n'
+                '    json.dump({"job": "U9-COMPARE", "verdict": v, "frames": fr,\n'
                 '               "n_fails": 0 if rc == 0 else 1}, open(out, "w"))\n'
                 'sys.exit(rc)\n')
 GEN_SHA, REF_SHA = 'b' * 64, 'c' * 64
@@ -1530,7 +1533,7 @@ def test_required_built(tmp):
     compare('pin args --help', "'--help' not allowed", change={'args': ['{dump_dir}', '--help', '--out', '{out}']})
     compare('pin args unknown placeholder', 'placeholder', change={'args': ['{root}', '--out', '{out}']})
     compare('pin args without --out {out}', '--out {out}', change={'args': ['{dump_dir}']})
-    compare('reference against itself (gen label = ref label)', 'against itself', change={'gen_label': 'ref'})
+    compare('reference against itself (gen label = ref label)', 'gen_label == ref_label', change={'gen_label': 'ref'})
     compare('chunk drawn from the reference blend', 'against itself', manifest={'blend_sha256': REF_SHA})
     import hashlib
     shutil.copy(os.path.join(proj, 'unit9-build', 'compare_gen_probe.py'), os.path.join(proj, 'unit9-build', 'compare_extras2.py'))
@@ -1540,7 +1543,12 @@ def test_required_built(tmp):
     shutil.copy(os.path.join(proj, 'unit9-build', 'compare_gen_probe.py'), os.path.join(proj, 'unit8-build', 'compare_gen_probe.py'))
     compare('another unit\'s compare script', 'not a regular unit9-build', change={'script': 'unit8-build/compare_gen_probe.py'})
     compare('proof from another blend (GEN dump of another blend)', 'proof from another blend', manifest={'blend_sha256': 'e' * 64})
-    compare('chunk frames not covered by the dumps', 'do not cover chunk frames', manifest={'start': 90, 'end': 120})
+    compare('chunk frames not covered by the dumps', 'dump frames [1, 100] do not cover chunk frames 90-120', manifest={'start': 90, 'end': 120})
+    pv = os.path.join(proj, 'unit9-build', 'PROOF-VERDICT'); pf = os.path.join(proj, 'unit9-build', 'PROOF-FRAMES')
+    compare('compare exits 0 but its own proof says FAIL', "proof verdict 'FAIL'", setup=lambda: open(pv, 'w').write('FAIL'),
+            teardown=lambda: os.remove(pv))
+    compare('proof frame range does not cover the chunk (dumps do)', 'proof frames [60, 100] do not cover', setup=lambda: open(pf, 'w').write('[60, 100]'),
+            teardown=lambda: os.remove(pf))
     compare('reference not the pinned one', 'not the pinned reference', change={'ref_source_sha256': 'f' * 64})
     sp = os.path.join(proj, 'unit9-build', 'compare_gen_probe.py')
     compare('script edited after pinning', 'edited after it was pinned', setup=lambda: open(sp, 'a').write('# edit\n'),
