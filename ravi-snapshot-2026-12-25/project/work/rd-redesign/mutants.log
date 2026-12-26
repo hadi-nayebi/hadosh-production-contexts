@@ -1,0 +1,7 @@
+KILLED M1 round-2 global assertion restored rc=1 ["FAIL spawned shell/python/flock (no Blender among them): none counted ([(6603, '/tmp/ci-detect-test-fcx3yvz8/foreign/blender')])"]
+KILLED M2 pid filter ignored in ci.py rc=1 ['FAIL pid filter judges only the listed pid (31 ignored)', 'FAIL empty pid filter -> empty, not whole /proc']
+KILLED M3 inherited SZ_CI_SERIAL not cleared (env =1) rc=1 ['FAIL blender.lock free + no Blender -> not serial', 'FAIL blender.lock released -> not serial']
+KILLED M4 lock case reads default blender.lock rc=1 ['FAIL blender.lock free + no Blender -> not serial']
+KILLED M5 (deleted) suffix not stripped rc=1 ["FAIL real unlink while running: counted before [(6905, '/tmp/ci-detect-test-sxixhk1n/as-found-t_real_processes/blender')] and after []", 'FAIL process kind deleted blender binary                     -> False']
+KILLED M6 plant not visible check removed -> plant disabled rc=1 ['FAIL plant: foreign blender visible to the production (unfiltered) path', 'FAIL KNOWN-BAD: round-2 global assertion blender_processes()==[] is False under the plant']
+mutants killed 6/6

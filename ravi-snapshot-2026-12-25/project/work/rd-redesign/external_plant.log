@@ -1,0 +1,6 @@
+plant: /home/hatch/workspace/projects/section-zero-blender/work/rd-redesign/ext-0waW/blender 900  exe=/home/hatch/workspace/projects/section-zero-blender/work/rd-redesign/ext-0waW/blender; lock HELD
+ext1 rc=0 ci render-detect + serial lock: 81 passed, 0 failed
+ext2 rc=0 ci render-detect + serial lock: 81 passed, 0 failed
+knownbad(round-2 suite under plant) rc=1 ci render-detect + serial lock: 33 passed, 1 failed
+FAIL no Blender binary: blender_processes() empty ([(7548, '/home/hatch/workspace/projects/section-zero-blender/work/rd-redesign/ext-0waW/blender')])
+cleaned
