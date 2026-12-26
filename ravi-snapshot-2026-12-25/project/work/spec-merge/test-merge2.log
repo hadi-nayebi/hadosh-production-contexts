@@ -1,0 +1,13 @@
+grid origin z 0.086 (old plane)              REFUSED ok
+grid pulses as dicts                         REFUSED ok
+marker third value not null                  REFUSED ok
+arrow material renamed                       REFUSED ok
+unclassified non-library anim owner          REFUSED ok
+unclassified non-library hide owner          REFUSED ok
+layout object outside libraries              REFUSED ok
+library object parent != census parent       REFUSED ok
+key handle outside Blender vocabulary        REFUSED ok
+dropped parent -> census parent/basis        REPAIRED ok
+dump spelling ALIGN -> ALIGNED               REPAIRED ok
+merge twice = byte-identical                 ok
+ALL PASS

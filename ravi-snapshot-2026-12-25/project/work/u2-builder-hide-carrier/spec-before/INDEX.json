@@ -1,0 +1,59 @@
+{
+ "order": [
+  "render",
+  "sets",
+  "assets",
+  "dictionary_rig",
+  "layout",
+  "anim",
+  "look",
+  "camera",
+  "sound",
+  "u2-hide-render",
+  "fades",
+  "intended-differences"
+ ],
+ "inputs": {
+  "unit2-build/dump/dump-FIX1.json": "fc99c3bb88622894",
+  "unit2-build/dump/fix1.json": "0ec6f737b5608e24",
+  "unit2-build/dump/keys-FIX1.json": "3c5410e1a2ade378",
+  "unit2-build/spec/sets.json": "0e57b6470f3d430f",
+  "unit2-build/spec/compare-intended-fac.json": "cc5c1ded223c8d79",
+  "unit2-build/spec/fades18.json": "abb20ab5a9d11472",
+  "unit2-build/proof/u2-audio-kit.json": "f00e0d87fa5d051a"
+ },
+ "counts": {
+  "objects": 1591,
+  "kept": 1223,
+  "groups": {
+   "deleted:clear-plate": 297,
+   "deleted:unit1-leftover": 71,
+   "rigged_assets:dictionary": 39,
+   "static_set": 634,
+   "u2_props:02.01   /   The assignments": 54,
+   "u2_props:02.02   /   Twice belongs to the numbers": 31,
+   "u2_props:02.03   /   Size and era": 164,
+   "u2_props:06  \u2022  B007   /   The idea": 1,
+   "u2_props:07  \u2022  B001\u201303   /   The task": 2,
+   "u2_props:Printed surfaces": 297,
+   "unit_camera": 1
+  },
+  "anim_channels": 332,
+  "static": 317,
+  "look": 48,
+  "decimated_channels": 91,
+  "hide_objects": 539,
+  "always_visible": 675,
+  "always_hidden": 9,
+  "delta_objects": 0,
+  "fixes": [
+   "PACING-P1",
+   "U2-DEAD-ALPHA",
+   "U2-DEAD-CHANNEL",
+   "U2-DEAD-COLOUR",
+   "U2-DISSOLVE",
+   "U2-FLIGHT-APEX",
+   "U2-SPARSE-BAKED"
+  ]
+ }
+}

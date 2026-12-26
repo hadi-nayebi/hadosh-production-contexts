@@ -1,0 +1,314 @@
+PREFLIGHT /home/hatch/workspace/projects/section-zero-blender/work/spec-merge/base/spec: FAIL
+  L0_render      2 problem(s)
+      - render.markers is not [[name, int frame], ...]
+      - dryrun gap: ValueError: too many values to unpack (expected 2)
+  L1_sets        2 problem(s)
+      - sets.groups.rigid_movers missing or not an object
+      - dryrun error: AttributeError: 'TracingList' object has no attribute 'items'
+  L2_assets      ok
+  L3_desk_words  ok
+  L2c_arrows     2 problem(s)
+      - preflight probe raised: KeyError('L2c_arrows')
+      - dryrun gap: LayerError: boats_map.boats not filled (boats_map.boats still TODO; U3-SPEC-FILL owns it)
+  L4_anim        1 problem(s)
+      - dryrun assert: no single editable object 'B023 | Read history.001' (0): []
+  L4b_hide       1 problem(s)
+      - dryrun error: AttributeError: 'TracingList' object has no attribute 'values'
+  L5_look        7 problem(s)
+      - look.params[184] look|Map | canoe | head honey W4b|Bounce|0|0 keys: ('key field not a Blender enum value', 'look.params[184] look|Map | canoe | head honey W4b|Bounce|0|0 keys', 11, 'h1', 'ALIGN')
+      - look.params[185] look|Map | canoe | head honey W4b|Bounce|0|1 keys: ('key field not a Blender enum value', 'look.params[185] look|Map | canoe | head honey W4b|Bounce|0|1 keys', 11, 'h1', 'ALIGN')
+      - look.params[186] look|Map | canoe | head honey W4b|Bounce|0|2 keys: ('key field not a Blender enum value', 'look.params[186] look|Map | canoe | head honey W4b|Bounce|0|2 keys', 11, 'h1', 'ALIGN')
+      - look.params[196] look|Map | hovercraft | head honey W4b|Bounce|0|0 keys: ('key field not a Blender enum value', 'look.params[196] look|Map | hovercraft | head honey W4b|Bounce|0|0 keys', 9, 'h1', 'ALIGN')
+      - look.params[197] look|Map | hovercraft | head honey W4b|Bounce|0|1 keys: ('key field not a Blender enum value', 'look.params[197] look|Map | hovercraft | head honey W4b|Bounce|0|1 keys', 9, 'h1', 'ALIGN')
+      - look.params[198] look|Map | hovercraft | head honey W4b|Bounce|0|2 keys: ('key field not a Blender enum value', 'look.params[198] look|Map | hovercraft | head honey W4b|Bounce|0|2 keys', 9, 'h1', 'ALIGN')
+      - dryrun assert: ('key field not a Blender enum value', 'write_keys view_layers["ViewLayer"]["look|Map | canoe | head honey W4b|Bounce|0|0"]', 11, 'h1', 'ALIGN')
+  L5b_fades      1 problem(s)
+      - dryrun assert: no single editable object 'Canoe | Cut board' (0): []
+  L6_camera      12 problem(s)
+      - camera.rig.track "TODO_DUMP:U3-CAM-RIG fit from unit3-build/dump/keys-v6.json camera channels (Unit 2 rig key 'track')" is not in the track_axis vocabulary TRACK_X|TRACK_Y|TRACK_Z|TRACK_NEGATIVE_X|TRACK_NEGATIVE_Y|TRACK_NEGATIVE_Z
+      - camera.rig.constraint "TODO_DUMP:U3-CAM-RIG fit from unit3-build/dump/keys-v6.json camera channels (Unit 2 rig key 'constraint')" is not in the rig constraint vocabulary TRACK_TO|DAMPED_TRACK
+      - camera.rig.start is not [x, y, z] numbers: "TODO_DUMP:U3-CAM-RIG fit from unit3-build/dump/keys-v6.json camera channels (Unit 2 rig key 'start')"
+      - camera.rig.end is not [x, y, z] numbers: "TODO_DUMP:U3-CAM-RIG fit from unit3-build/dump/keys-v6.json camera channels (Unit 2 rig key 'end')"
+      - camera.rig.look is not [x, y, z] numbers: "TODO_DUMP:U3-CAM-RIG fit from unit3-build/dump/keys-v6.json camera channels (Unit 2 rig key 'look')"
+      - camera.rig.target is not [x, y, z] numbers: "TODO_DUMP:U3-CAM-RIG fit from unit3-build/dump/keys-v6.json camera channels (Unit 2 rig key 'target')"
+      - camera.rig.rail_resolution is not a positive int: "TODO_DUMP:U3-CAM-RIG fit from unit3-build/dump/keys-v6.json camera channels (Unit 2 rig key 'rail_resolution')"
+      - camera.rig.camera_rail is not [{co, hl, hr} 3-vectors]
+      - camera.rig.aim_rail is not [{co, hl, hr} 3-vectors]
+      - camera.rig.dolly_keys malformed for percent scaling: TypeError("string indices must be integers, not 'str'")
+      - camera.rig.aim_remap_keys malformed for percent scaling: TypeError("string indices must be integers, not 'str'")
+      - dryrun gap: ValueError: invalid literal for int() with base 10: "TODO_DUMP:U3-CAM-RIG fit from unit3-build/dump/keys-v6.json camera channels (Unit 2 rig key 'rail_resolution')"
+  L6b_rigs       ok
+  L6c_grid       1 problem(s)
+      - preflight probe raised: KeyError('L6c_grid')
+  L7_sound       ok
+  verify         1 problem(s)
+      - selftest_checks raised: AttributeError("'list' object has no attribute 'values'")
+  GLOBAL - top-level function L2c_arrows in build_unit.py is unclassified: a layer needs a FAILURE_MODES row + dryrun run_layer(), a helper needs naming in NON_LAYER_FUNCTIONS
+  GLOBAL - top-level function L2c_link_arrow_materials in build_unit.py is unclassified: a layer needs a FAILURE_MODES row + dryrun run_layer(), a helper needs naming in NON_LAYER_FUNCTIONS
+  GLOBAL - top-level function L6c_grid in build_unit.py is unclassified: a layer needs a FAILURE_MODES row + dryrun run_layer(), a helper needs naming in NON_LAYER_FUNCTIONS
+  GLOBAL - top-level function arrow_material_names in build_unit.py is unclassified: a layer needs a FAILURE_MODES row + dryrun run_layer(), a helper needs naming in NON_LAYER_FUNCTIONS
+  GLOBAL - build_unit.main() attribute call AL.verify_layer() is unclassified dispatch (name it in MAIN_ATTRIBUTE_CALLS if it is not a layer)
+  GLOBAL - build_unit.main() attribute call chunk_scope.parse_range() is unclassified dispatch (name it in MAIN_ATTRIBUTE_CALLS if it is not a layer)
+  GLOBAL - build_unit.main() attribute call chunk_scope.scope_spec() is unclassified dispatch (name it in MAIN_ATTRIBUTE_CALLS if it is not a layer)
+  GLOBAL - build_unit.main() attribute call chunk_scope.default_dump() is unclassified dispatch (name it in MAIN_ATTRIBUTE_CALLS if it is not a layer)
+  GLOBAL - build_unit.main() attribute call argv.index() is unclassified dispatch (name it in MAIN_ATTRIBUTE_CALLS if it is not a layer)
+  GLOBAL - layer arrow_material_names called from L2c_link_arrow_materials, not directly in build_unit.main() order
+  GLOBAL - layer L2c_link_arrow_materials called from L2c_arrows, not directly in build_unit.main() order
+  GLOBAL - layer L2c_arrows has no FAILURE_MODES row in preflight_build
+  GLOBAL - layer L6c_grid has no FAILURE_MODES row in preflight_build
+  GLOBAL - arrow_layer.py:171 dispatch on 'kind' against ('map',) outside vocabulary ('exit', 'enter', 'rail')
+  GLOBAL - arrow_layer.py:306 dispatch on 'kind' against ('map',) outside vocabulary ('exit', 'enter', 'rail')
+  GLOBAL - arrow_layer.py:310 dispatch on unclassified spec field 'timing': declare its vocabulary/validator in DISPATCH_FIELDS
+  GLOBAL - arrow_layer.py:372 dispatch on 'constraint' against ('STRETCH_TO',) outside vocabulary ('TRACK_TO', 'DAMPED_TRACK')
+  GLOBAL - arrow_layer.py:652 .new() on unclassified receiver 'bpy.data.meshes': declare it in NEW_TYPE_RECEIVERS or NEW_NAME_RECEIVERS
+  GLOBAL - arrow_layer.py:662 attribute material_index assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - arrow_layer.py:663 attribute use_smooth assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - arrow_layer.py:674 enum assignment rotation_mode from ('literal',) is an unclassified site: declare it in ENUM_SITES with its validator (layout rot_mode, _probe_L1)
+  GLOBAL - arrow_layer.py:798 dispatch on 'kind' against ('map',) outside vocabulary ('exit', 'enter', 'rail')
+  GLOBAL - arrow_layer.py:973 dispatch on 'kind' against ('map',) outside vocabulary ('exit', 'enter', 'rail')
+  GLOBAL - arrow_layer.py:979 dispatch on 'kind' against ('history',) outside vocabulary ('exit', 'enter', 'rail')
+  GLOBAL - arrow_layer.py:1000 dispatch on 'type' against ('NODES',) outside vocabulary ('CAMERA', 'EMPTY', 'FOLLOW_PATH', 'POLY', 'COMPOSITE', 'MIX_RGB', 'ALPHAOVER', 'MIX', 'OUTPUT_MATERIAL', 'R_LAYERS')
+  GLOBAL - arrow_seat.py:130 dispatch on unclassified spec field 'mode': declare its vocabulary/validator in DISPATCH_FIELDS
+  GLOBAL - arrow_seat.py:134 dispatch on unclassified spec field 'source': declare its vocabulary/validator in DISPATCH_FIELDS
+  GLOBAL - arrow_seat.py:138 dispatch on unclassified spec field 'timing': declare its vocabulary/validator in DISPATCH_FIELDS
+  GLOBAL - arrow_seat.py:142 dispatch on unclassified spec field 'mode': declare its vocabulary/validator in DISPATCH_FIELDS
+  GLOBAL - arrow_seat.py:181 dispatch on unclassified spec field 'head': declare its vocabulary/validator in DISPATCH_FIELDS
+  GLOBAL - arrow_seat.py:184 dispatch on unclassified spec field 'sizing': declare its vocabulary/validator in DISPATCH_FIELDS
+  GLOBAL - arrows.py:190 .new() on unclassified receiver 'bpy.data.meshes': declare it in NEW_TYPE_RECEIVERS or NEW_NAME_RECEIVERS
+  GLOBAL - arrows.py:195 attribute use_smooth assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - arrows.py:217 .new() on unclassified receiver 'bpy.data.meshes': declare it in NEW_TYPE_RECEIVERS or NEW_NAME_RECEIVERS
+  GLOBAL - arrows.py:221 attribute use_smooth assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - arrows.py:253 .new() on unclassified receiver 'bpy.data.meshes': declare it in NEW_TYPE_RECEIVERS or NEW_NAME_RECEIVERS
+  GLOBAL - arrows.py:257 attribute use_smooth assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - arrows.py:311 enum assignment rotation_mode from ('literal',) is an unclassified site: declare it in ENUM_SITES with its validator (layout rot_mode, _probe_L1)
+  GLOBAL - arrows.py:312 attribute rotation_quaternion assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - arrows.py:367 enum assignment rotation_mode from ('literal',) is an unclassified site: declare it in ENUM_SITES with its validator (layout rot_mode, _probe_L1)
+  GLOBAL - arrows.py:368 attribute rotation_quaternion assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - arrows.py:384 attribute x assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - arrows.py:386 attribute x assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - arrows.py:395 enum assignment interpolation from ('name', 'interpolation') is an unclassified site: declare it in ENUM_SITES with its validator (sparse_keys.validate_keys)
+  GLOBAL - arrows.py:419 attribute z assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - arrows.py:422 attribute data assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - arrows.py:447 attribute data assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - arrows.py:458 dispatch on 'type' against ('BEZIER',) outside vocabulary ('CAMERA', 'EMPTY', 'FOLLOW_PATH', 'POLY', 'COMPOSITE', 'MIX_RGB', 'ALPHAOVER', 'MIX', 'OUTPUT_MATERIAL', 'R_LAYERS')
+  GLOBAL - arrows.py:478 attribute data assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - arrows.py:534 computed getattr is unclassified: name the site in COMPUTED_ATTR_SITES with its reason
+  GLOBAL - arrows.py:536 computed setattr is unclassified: name the site in COMPUTED_ATTR_SITES with its reason
+  GLOBAL - arrows.py:553 attribute scene assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - arrows.py:556 attribute at assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - arrows.py:557 attribute F assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - arrows.py:708 dispatch on 'type' against ('MESH',) outside vocabulary ('CAMERA', 'EMPTY', 'FOLLOW_PATH', 'POLY', 'COMPOSITE', 'MIX_RGB', 'ALPHAOVER', 'MIX', 'OUTPUT_MATERIAL', 'R_LAYERS')
+  GLOBAL - arrows.py:886 .new() on unclassified receiver 'bpy.data.meshes': declare it in NEW_TYPE_RECEIVERS or NEW_NAME_RECEIVERS
+  GLOBAL - arrows.py:904 enum assignment type from ('literal',) is an unclassified site: declare it in ENUM_SITES with its validator (code literal / sparse_keys.validate_keys)
+  GLOBAL - arrows.py:909 attribute expression assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - arrows.py:979 enum assignment interpolation from ('literal',) is an unclassified site: declare it in ENUM_SITES with its validator (sparse_keys.validate_keys)
+  GLOBAL - arrows.py:1367 attribute data assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - build_unit.py:266 attribute materials assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - chunk_scope.py:77 dispatch on unclassified spec field 'eval_mode': declare its vocabulary/validator in DISPATCH_FIELDS
+  GLOBAL - chunk_scope.py:101 dispatch on unclassified spec field 'eval_mode': declare its vocabulary/validator in DISPATCH_FIELDS
+  GLOBAL - chunk_scope.py:284 dispatch on unclassified spec field 'timing': declare its vocabulary/validator in DISPATCH_FIELDS
+  GLOBAL - ci.py:140 dispatch on unclassified spec field 'SZ_CI_SERIAL': declare its vocabulary/validator in DISPATCH_FIELDS
+  GLOBAL - ci.py:141 dispatch on unclassified spec field 'SZ_CI_SERIAL': declare its vocabulary/validator in DISPATCH_FIELDS
+  GLOBAL - ci.py:772 getattr of unclassified attribute 'value'
+  GLOBAL - cpulock.py:176 dispatch on unclassified spec field 'priority': declare its vocabulary/validator in DISPATCH_FIELDS
+  GLOBAL - film_frame.py:50 attribute empty_display_type assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - film_frame.py:50 attribute empty_display_size assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - film_frame.py:53 enum assignment rotation_mode from ('literal',) is an unclassified site: declare it in ENUM_SITES with its validator (layout rot_mode, _probe_L1)
+  GLOBAL - film_frame.py:91 getattr of unclassified attribute 'vertices'
+  GLOBAL - grid_asset.py:239 attribute hub assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - grid_asset.py:239 attribute hub_point assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - grid_asset.py:240 attribute size assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - grid_asset.py:240 attribute appear assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - grid_asset.py:240 attribute leave assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - grid_asset.py:241 attribute open_len assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - grid_asset.py:241 attribute exit_len assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - grid_asset.py:241 attribute level assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - grid_asset.py:241 attribute reason assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - grid_asset.py:242 attribute env assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - grid_asset.py:242 attribute z_axis assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - grid_asset.py:243 attribute pulses assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - grid_asset.py:354 enum assignment attribute_type from ('name', 'typ') is an unclassified site: declare it in ENUM_SITES with its validator (code literal only)
+  GLOBAL - grid_asset.py:359 enum assignment operation from ('name', 'op') is an unclassified site: declare it in ENUM_SITES with its validator (code literal / ink_dash.m call sites only)
+  GLOBAL - grid_asset.py:368 attribute clamp assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - grid_asset.py:369 attribute interpolation_type assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - grid_asset.py:384 hasattr of unclassified attribute 'surface_render_method'
+  GLOBAL - grid_asset.py:384 attribute surface_render_method assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - grid_asset.py:390 .new() on unclassified receiver 'bpy.data.materials': declare it in NEW_TYPE_RECEIVERS or NEW_NAME_RECEIVERS
+  GLOBAL - grid_asset.py:401 enum assignment data_type from ('literal',) is an unclassified site: declare it in ENUM_SITES with its validator (code literal only)
+  GLOBAL - grid_asset.py:406 enum assignment data_type from ('literal',) is an unclassified site: declare it in ENUM_SITES with its validator (code literal only)
+  GLOBAL - grid_asset.py:406 enum assignment data_type = 'RGBA' outside vocabulary ('FLOAT', 'INT', 'FLOAT_VECTOR', 'FLOAT_COLOR', 'BYTE_COLOR', 'BOOLEAN', 'FLOAT2', 'INT8', 'INT32_2D', 'QUATERNION', 'FLOAT4X4')
+  GLOBAL - grid_asset.py:415 .new() on unclassified receiver 'bpy.data.materials': declare it in NEW_TYPE_RECEIVERS or NEW_NAME_RECEIVERS
+  GLOBAL - grid_asset.py:428 .new() on unclassified receiver 'bpy.data.materials': declare it in NEW_TYPE_RECEIVERS or NEW_NAME_RECEIVERS
+  GLOBAL - grid_asset.py:439 enum assignment data_type from ('literal',) is an unclassified site: declare it in ENUM_SITES with its validator (code literal only)
+  GLOBAL - grid_asset.py:439 enum assignment data_type = 'RGBA' outside vocabulary ('FLOAT', 'INT', 'FLOAT_VECTOR', 'FLOAT_COLOR', 'BYTE_COLOR', 'BOOLEAN', 'FLOAT2', 'INT8', 'INT32_2D', 'QUATERNION', 'FLOAT4X4')
+  GLOBAL - grid_asset.py:442 enum assignment data_type from ('literal',) is an unclassified site: declare it in ENUM_SITES with its validator (code literal only)
+  GLOBAL - grid_asset.py:442 enum assignment data_type = 'RGBA' outside vocabulary ('FLOAT', 'INT', 'FLOAT_VECTOR', 'FLOAT_COLOR', 'BYTE_COLOR', 'BOOLEAN', 'FLOAT2', 'INT8', 'INT32_2D', 'QUATERNION', 'FLOAT4X4')
+  GLOBAL - grid_asset.py:452 .new() on unclassified receiver 'bpy.data.materials': declare it in NEW_TYPE_RECEIVERS or NEW_NAME_RECEIVERS
+  GLOBAL - grid_asset.py:463 keyword socket_type=('name', 'typ') outside vocabulary ('NodeSocketGeometry', 'NodeSocketFloat', 'NodeSocketInt', 'NodeSocketMaterial', 'NodeSocketBool', 'NodeSocketVector', 'NodeSocketColor', 'NodeSocketString', 'NodeSocketRotation', 'NodeSocketMatrix', 'NodeSocketObject', 'NodeSocketImage', 'NodeSocketCollection', 'NodeSocketTexture', 'NodeSocketBundle', 'NodeSocketClosure') (literal only)
+  GLOBAL - grid_asset.py:465 hasattr of unclassified attribute 'min_value'
+  GLOBAL - grid_asset.py:465 attribute min_value assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - grid_asset.py:485 enum assignment operation from ('name', 'op') is an unclassified site: declare it in ENUM_SITES with its validator (code literal / ink_dash.m call sites only)
+  GLOBAL - grid_asset.py:493 enum assignment data_type from ('literal',) is an unclassified site: declare it in ENUM_SITES with its validator (code literal only)
+  GLOBAL - grid_asset.py:496 attribute transform_space assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - grid_asset.py:501 attribute transform_space assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - grid_asset.py:509 attribute transform_space assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - grid_asset.py:516 enum assignment data_type from ('literal',) is an unclassified site: declare it in ENUM_SITES with its validator (code literal only)
+  GLOBAL - grid_asset.py:516 enum assignment domain from ('literal',) is an unclassified site: declare it in ENUM_SITES with its validator (code literal only)
+  GLOBAL - grid_asset.py:528 attribute use_fake_user assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - grid_asset.py:536 .new() on unclassified receiver 'bpy.data.meshes': declare it in NEW_TYPE_RECEIVERS or NEW_NAME_RECEIVERS
+  GLOBAL - grid_asset.py:539 .new() on unclassified receiver 'me.attributes': declare it in NEW_TYPE_RECEIVERS or NEW_NAME_RECEIVERS
+  GLOBAL - grid_asset.py:542 .new() on unclassified receiver 'me.attributes': declare it in NEW_TYPE_RECEIVERS or NEW_NAME_RECEIVERS
+  GLOBAL - grid_asset.py:555 attribute use_fake_user assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - grid_asset.py:557 attribute use_fake_user assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - grid_asset.py:563 attribute visible_shadow assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - grid_asset.py:581 computed setattr is unclassified: name the site in COMPUTED_ATTR_SITES with its reason
+  GLOBAL - grid_asset.py:603 enum assignment interpolation from ('name', 'interp') is an unclassified site: declare it in ENUM_SITES with its validator (sparse_keys.validate_keys)
+  GLOBAL - grid_asset.py:605 enum assignment handle_left_type from ('literal',) is an unclassified site: declare it in ENUM_SITES with its validator (sparse_keys.validate_keys)
+  GLOBAL - grid_asset.py:605 enum assignment handle_right_type from ('literal',) is an unclassified site: declare it in ENUM_SITES with its validator (sparse_keys.validate_keys)
+  GLOBAL - grid_asset.py:609 enum assignment extrapolation from ('literal',) is an unclassified site: declare it in ENUM_SITES with its validator (anim/look extend, _probe_L4/_probe_L5)
+  GLOBAL - grid_asset.py:618 enum assignment type from ('literal',) is an unclassified site: declare it in ENUM_SITES with its validator (code literal / sparse_keys.validate_keys)
+  GLOBAL - grid_asset.py:621 enum assignment type from ('name', 'typ') is an unclassified site: declare it in ENUM_SITES with its validator (code literal / sparse_keys.validate_keys)
+  GLOBAL - grid_asset.py:623 enum assignment id_type from ('name', 'spec') is an unclassified site: declare it in ENUM_SITES with its validator (code literal only)
+  GLOBAL - grid_asset.py:626 attribute expression assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - grid_asset.py:652 enum assignment rotation_mode from ('literal',) is an unclassified site: declare it in ENUM_SITES with its validator (layout rot_mode, _probe_L1)
+  GLOBAL - grid_asset.py:674 .new() on unclassified receiver 'bpy.data.meshes': declare it in NEW_TYPE_RECEIVERS or NEW_NAME_RECEIVERS
+  GLOBAL - grid_asset.py:677 attribute visible_shadow assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - grid_asset.py:695 dispatch on unclassified attribute 'env': declare its vocabulary/validator in ATTRIBUTE_DISPATCH
+  GLOBAL - grid_asset.py:697 enum assignment instance_type from ('literal',) is an unclassified site: declare it in ENUM_SITES with its validator (code literal only)
+  GLOBAL - grid_asset.py:719 attribute visible_shadow assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - grid_asset.py:731 enum assignment instance_type from ('literal',) is an unclassified site: declare it in ENUM_SITES with its validator (code literal only)
+  GLOBAL - grid_asset.py:752 .new() on unclassified receiver 'sc.view_layers': declare it in NEW_TYPE_RECEIVERS or NEW_NAME_RECEIVERS
+  GLOBAL - grid_asset.py:753 attribute use_pass_environment assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - grid_asset.py:760 attribute exclude assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - grid_asset.py:761 attribute holdout assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - grid_asset.py:763 attribute exclude assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - grid_asset.py:768 attribute layer assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - grid_asset.py:769 attribute layer assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - grid_asset.py:792 dispatch on 'type' against ('MESH',) outside vocabulary ('CAMERA', 'EMPTY', 'FOLLOW_PATH', 'POLY', 'COMPOSITE', 'MIX_RGB', 'ALPHAOVER', 'MIX', 'OUTPUT_MATERIAL', 'R_LAYERS')
+  GLOBAL - labels.py:82 .new() on unclassified receiver 'bpy.data.materials': declare it in NEW_TYPE_RECEIVERS or NEW_NAME_RECEIVERS
+  GLOBAL - labels.py:84 attribute emission_sampling assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - labels.py:86 attribute diffuse_color assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - labels.py:123 attribute empty_display_type assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - labels.py:124 attribute empty_display_size assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - labels.py:133 .new() on unclassified receiver 'bpy.data.meshes': declare it in NEW_TYPE_RECEIVERS or NEW_NAME_RECEIVERS
+  GLOBAL - labels.py:162 attribute body assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - labels.py:163 attribute size assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - labels.py:164 attribute align_x assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - labels.py:165 attribute align_y assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - labels.py:166 attribute font assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - labels.py:167 attribute extrude assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - labels.py:168 attribute bevel_depth assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - labels.py:170 attribute space_character assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - labels.py:181 attribute x assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - labels.py:360 attribute y assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - labels.py:360 attribute y assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - labels.py:360 attribute y assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - labels.py:365 attribute diffuse_color assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - labels.py:405 attribute use_smooth assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - labels.py:424 getattr of unclassified attribute 'material_slots'
+  GLOBAL - labels.py:425 getattr of unclassified attribute 'material'
+  GLOBAL - labels.py:462 enum assignment interpolation from ('literal',) is an unclassified site: declare it in ENUM_SITES with its validator (sparse_keys.validate_keys)
+  GLOBAL - labels.py:463 enum assignment handle_left_type from ('literal',) is an unclassified site: declare it in ENUM_SITES with its validator (sparse_keys.validate_keys)
+  GLOBAL - labels.py:463 enum assignment handle_right_type from ('literal',) is an unclassified site: declare it in ENUM_SITES with its validator (sparse_keys.validate_keys)
+  GLOBAL - labels.py:501 enum assignment interpolation from ('literal',) is an unclassified site: declare it in ENUM_SITES with its validator (sparse_keys.validate_keys)
+  GLOBAL - leader_rig.py:126 dispatch on unclassified spec field 'mode': declare its vocabulary/validator in DISPATCH_FIELDS
+  GLOBAL - leader_rig.py:153 attribute empty_display_type assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - leader_rig.py:154 attribute empty_display_size assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - leader_rig.py:162 .new() on unclassified receiver 'bpy.data.meshes': declare it in NEW_TYPE_RECEIVERS or NEW_NAME_RECEIVERS
+  GLOBAL - leader_rig.py:168 constraints.new type 'COPY_LOCATION' outside vocabulary ('FOLLOW_PATH', 'TRACK_TO', 'DAMPED_TRACK')
+  GLOBAL - leader_rig.py:170 attribute use_x assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - leader_rig.py:170 attribute use_y assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - leader_rig.py:170 attribute use_z assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - leader_rig.py:171 attribute use_offset assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - leader_rig.py:172 attribute target_space assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - leader_rig.py:173 attribute owner_space assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - leader_rig.py:174 constraints.new type 'STRETCH_TO' outside vocabulary ('FOLLOW_PATH', 'TRACK_TO', 'DAMPED_TRACK')
+  GLOBAL - leader_rig.py:177 attribute keep_axis assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - leader_rig.py:178 attribute rest_length assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - leader_rig.py:179 attribute visible_shadow assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - leader_rig.py:319 dispatch on unclassified spec field 'volume': declare its vocabulary/validator in DISPATCH_FIELDS
+  GLOBAL - leader_rig.py:345 dispatch on unclassified spec field 'mesh_axis': declare its vocabulary/validator in DISPATCH_FIELDS
+  GLOBAL - leader_rig.py:414 dispatch on unclassified spec field 'kit_annotation': declare its vocabulary/validator in DISPATCH_FIELDS
+  GLOBAL - origin_grid.py:151 attribute origin assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:151 attribute axes assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:151 attribute L assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:152 attribute appear assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:152 attribute leave assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:153 attribute env assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:153 attribute z_axis assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:153 attribute quiet assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:154 attribute allow_long assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:155 attribute cap assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:156 attribute role assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:157 attribute sentence_end assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:158 attribute short_hold assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:159 attribute words assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:160 attribute open_to_full assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:161 attribute min_hold assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:162 attribute settle_after assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:163 attribute _exit_explicit assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:164 attribute exit_thin assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:165 attribute exit_retract assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:166 attribute retract_len assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:170 attribute exit_thin assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:171 attribute exit_retract assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:172 attribute retract_len assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:179 attribute pulses assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:202 attribute pulse_word assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:203 attribute peak assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:204 attribute ring0 assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:205 attribute ring1 assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:206 attribute full_at assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:207 attribute exit0 assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:222 dispatch on unclassified attribute 'env': declare its vocabulary/validator in ATTRIBUTE_DISPATCH
+  GLOBAL - origin_grid.py:247 attribute hold assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:261 attribute notes assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:414 dispatch on unclassified attribute 'env': declare its vocabulary/validator in ATTRIBUTE_DISPATCH
+  GLOBAL - origin_grid.py:419 dispatch on unclassified attribute 'env': declare its vocabulary/validator in ATTRIBUTE_DISPATCH
+  GLOBAL - origin_grid.py:487 dispatch on 'type' against ('MESH',) outside vocabulary ('CAMERA', 'EMPTY', 'FOLLOW_PATH', 'POLY', 'COMPOSITE', 'MIX_RGB', 'ALPHAOVER', 'MIX', 'OUTPUT_MATERIAL', 'R_LAYERS')
+  GLOBAL - origin_grid.py:516 dispatch on 'type' against ('MESH', 'FONT', 'CURVE') outside vocabulary ('CAMERA', 'EMPTY', 'FOLLOW_PATH', 'POLY', 'COMPOSITE', 'MIX_RGB', 'ALPHAOVER', 'MIX', 'OUTPUT_MATERIAL', 'R_LAYERS')
+  GLOBAL - origin_grid.py:531 dispatch on 'type' against ('MESH',) outside vocabulary ('CAMERA', 'EMPTY', 'FOLLOW_PATH', 'POLY', 'COMPOSITE', 'MIX_RGB', 'ALPHAOVER', 'MIX', 'OUTPUT_MATERIAL', 'R_LAYERS')
+  GLOBAL - origin_grid.py:582 .new() on unclassified receiver 'bpy.data.materials': declare it in NEW_TYPE_RECEIVERS or NEW_NAME_RECEIVERS
+  GLOBAL - origin_grid.py:594 .new() on unclassified receiver 'bpy.data.meshes': declare it in NEW_TYPE_RECEIVERS or NEW_NAME_RECEIVERS
+  GLOBAL - origin_grid.py:598 enum assignment rotation_mode from ('literal',) is an unclassified site: declare it in ENUM_SITES with its validator (layout rot_mode, _probe_L1)
+  GLOBAL - origin_grid.py:599 attribute visible_shadow assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:651 enum assignment rotation_mode from ('literal',) is an unclassified site: declare it in ENUM_SITES with its validator (layout rot_mode, _probe_L1)
+  GLOBAL - origin_grid.py:651 attribute empty_display_size assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:657 attribute rotation_quaternion assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:676 getattr of unclassified attribute 'cap'
+  GLOBAL - origin_grid.py:676 getattr of unclassified attribute 'role'
+  GLOBAL - origin_grid.py:680 getattr of unclassified attribute 'cap'
+  GLOBAL - origin_grid.py:740 dispatch on unclassified spec field 'style': declare its vocabulary/validator in DISPATCH_FIELDS
+  GLOBAL - origin_grid.py:742 dispatch on unclassified spec field 'style': declare its vocabulary/validator in DISPATCH_FIELDS
+  GLOBAL - origin_grid.py:752 dispatch on unclassified spec field 'style': declare its vocabulary/validator in DISPATCH_FIELDS
+  GLOBAL - origin_grid.py:851 dispatch on unclassified spec field 'style': declare its vocabulary/validator in DISPATCH_FIELDS
+  GLOBAL - origin_grid.py:853 dispatch on unclassified spec field 'style': declare its vocabulary/validator in DISPATCH_FIELDS
+  GLOBAL - origin_grid.py:863 dispatch on unclassified spec field 'style': declare its vocabulary/validator in DISPATCH_FIELDS
+  GLOBAL - origin_grid.py:903 getattr of unclassified attribute 'cap'
+  GLOBAL - origin_grid.py:903 getattr of unclassified attribute 'role'
+  GLOBAL - origin_grid.py:907 getattr of unclassified attribute 'cap'
+  GLOBAL - origin_grid.py:935 attribute frame_s assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:959 attribute t assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:959 attribute n assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:959 attribute hit assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:959 attribute frame_s assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:987 attribute labels assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:987 attribute heads assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:987 attribute shafts assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:997 attribute n_scene assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:997 attribute build_s assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - origin_grid.py:1146 attribute rotation_quaternion assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS
+  GLOBAL - world_sizing.py:58 dispatch on 'kind' against ('entrance', 'exit', 'overlap') outside vocabulary ('exit', 'enter', 'rail')
+  GLOBAL - world_sizing.py:64 dispatch on 'kind' against ('entrance',) outside vocabulary ('exit', 'enter', 'rail')
+  GLOBAL - world_sizing.py:68 dispatch on 'kind' against ('overlap',) outside vocabulary ('exit', 'enter', 'rail')
+  GLOBAL - world_sizing.py:182 dispatch on 'kind' against ('entrance',) outside vocabulary ('exit', 'enter', 'rail')
+  GLOBAL - world_sizing.py:187 dispatch on 'kind' against ('entrance',) outside vocabulary ('exit', 'enter', 'rail')
+  GLOBAL - world_sizing.py:189 dispatch on 'kind' against ('overlap',) outside vocabulary ('exit', 'enter', 'rail')
+  GLOBAL - world_sizing.py:193 dispatch on 'kind' against ('entrance',) outside vocabulary ('exit', 'enter', 'rail')
+  GLOBAL - world_sizing.py:209 dispatch on 'kind' against ('overlap',) outside vocabulary ('exit', 'enter', 'rail')
+  GLOBAL - world_sizing.py:244 dispatch on 'kind' against ('overlap',) outside vocabulary ('exit', 'enter', 'rail')
+  GLOBAL - world_sizing.py:280 dispatch on unclassified spec field 'mode': declare its vocabulary/validator in DISPATCH_FIELDS
+  GLOBAL - world_sizing.py:358 dispatch on unclassified spec field 'sizing': declare its vocabulary/validator in DISPATCH_FIELDS
+  GLOBAL - world_sizing.py:418 dispatch on 'kind' against ('entrance',) outside vocabulary ('exit', 'enter', 'rail')
+  GLOBAL - world_sizing.py:422 dispatch on 'kind' against ('entrance',) outside vocabulary ('exit', 'enter', 'rail')
+  layers enumerated: 14; problems: 298; dryrun: False; selftest: None

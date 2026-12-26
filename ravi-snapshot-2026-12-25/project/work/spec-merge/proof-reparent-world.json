@@ -1,0 +1,42 @@
+{
+ "History axis": {
+  "frames": [
+   108,
+   4084,
+   3977
+  ],
+  "max_translation_err": 4.656612873077393e-10,
+  "worst_frame": 108,
+  "max_basis_err": 0.0
+ },
+ "Origin": {
+  "frames": [
+   131,
+   4084,
+   3954
+  ],
+  "max_translation_err": 3.725290298461914e-09,
+  "worst_frame": 131,
+  "max_basis_err": 0.0
+ },
+ "Size axis": {
+  "frames": [
+   99,
+   4084,
+   3986
+  ],
+  "max_translation_err": 2.9802322387695312e-08,
+  "worst_frame": 104,
+  "max_basis_err": 0.0
+ },
+ "Shimmer bead | speedboat | rim": {
+  "frames": [
+   3926,
+   3938,
+   13
+  ],
+  "max_translation_err": 0.6061881361892204,
+  "worst_frame": 3938,
+  "max_basis_err": 0.9999900000002526
+ }
+}
