@@ -1,0 +1,434 @@
+{
+"scene": "03 \u2022 Plane and direction",
+"range": [
+1,
+4084
+],
+"unit": 3,
+"cam": "Camera | Wide \u2192 Tray",
+"items": [
+[
+"Arrowhead :: MESH",
+1,
+[
+"Arrowhead",
+"Arrowhead",
+"B023 | Read history"
+]
+],
+[
+"Arrowhead.# :: MESH",
+13,
+[
+"Arrowhead.001",
+"Arrowhead.001",
+"B023 | Read history.001"
+]
+],
+[
+"B# | Growing head :: EMPTY",
+1,
+[
+"B016 | Growing head",
+null,
+"B016 | Right means larger"
+]
+],
+[
+"B# | Pencil \u2022 tip drives the stroke :: EMPTY",
+1,
+[
+"B004 | Pencil \u2022 tip drives the stroke",
+null,
+"B004 | Prompt card"
+]
+],
+[
+"B# | arrowhead :: MESH",
+1,
+[
+"B016 | arrowhead",
+"B016 | arrowhead",
+"B016 | Growing head"
+]
+],
+[
+"B# | arrowhead.# :: MESH",
+2,
+[
+"B016 | arrowhead.001",
+"B016 | arrowhead.001",
+"B016 | Growing head"
+]
+],
+[
+"B# | next step :: MESH",
+1,
+[
+"B006 | next step",
+"B006 | next step",
+"B006 | Two possibilities"
+]
+],
+[
+"B# | shaft :: MESH",
+1,
+[
+"B016 | shaft",
+"B016 | shaft",
+"B016 | Rising length"
+]
+],
+[
+"B# | shaft.# :: MESH",
+1,
+[
+"B016 | shaft.001",
+"B016 | shaft.001",
+"B016 | Rising length"
+]
+],
+[
+"Direction | head :: MESH",
+1,
+[
+"Direction | head",
+"Direction | head",
+"B003 | Curl"
+]
+],
+[
+"Head | canoe :: EMPTY",
+1,
+[
+"Head | canoe",
+null,
+"Vector | canoe"
+]
+],
+[
+"Head | carrack :: EMPTY",
+1,
+[
+"Head | carrack",
+null,
+"Vector | carrack"
+]
+],
+[
+"Head | coracle :: EMPTY",
+1,
+[
+"Head | coracle",
+null,
+"Vector | coracle"
+]
+],
+[
+"Head | galleon :: EMPTY",
+1,
+[
+"Head | galleon",
+null,
+"Vector | galleon"
+]
+],
+[
+"Head | houseboat :: EMPTY",
+1,
+[
+"Head | houseboat",
+null,
+"Vector | houseboat"
+]
+],
+[
+"Head | hovercraft :: EMPTY",
+1,
+[
+"Head | hovercraft",
+null,
+"Vector | hovercraft"
+]
+],
+[
+"Head | kayak :: EMPTY",
+1,
+[
+"Head | kayak",
+null,
+"Vector | kayak"
+]
+],
+[
+"Head | longship :: EMPTY",
+1,
+[
+"Head | longship",
+null,
+"Vector | longship"
+]
+],
+[
+"Head | runabout :: EMPTY",
+1,
+[
+"Head | runabout",
+null,
+"Vector | runabout"
+]
+],
+[
+"Head | speedboat :: EMPTY",
+1,
+[
+"Head | speedboat",
+null,
+"Vector | speedboat"
+]
+],
+[
+"Head | trireme :: EMPTY",
+1,
+[
+"Head | trireme",
+null,
+"Vector | trireme"
+]
+],
+[
+"Head | yacht :: EMPTY",
+1,
+[
+"Head | yacht",
+null,
+"Vector | yacht"
+]
+],
+[
+"Leaf | tip :: MESH",
+1,
+[
+"Leaf | tip",
+"Leaf | tip",
+"Letterpress | die"
+]
+],
+[
+"Shaft | canoe :: MESH",
+1,
+[
+"Shaft | canoe",
+"Shaft | canoe",
+"Length | canoe"
+]
+],
+[
+"Shaft | carrack :: MESH",
+1,
+[
+"Shaft | carrack",
+"Shaft | carrack",
+"Length | carrack"
+]
+],
+[
+"Shaft | coracle :: MESH",
+1,
+[
+"Shaft | coracle",
+"Shaft | coracle",
+"Length | coracle"
+]
+],
+[
+"Shaft | galleon :: MESH",
+1,
+[
+"Shaft | galleon",
+"Shaft | galleon",
+"Length | galleon"
+]
+],
+[
+"Shaft | houseboat :: MESH",
+1,
+[
+"Shaft | houseboat",
+"Shaft | houseboat",
+"Length | houseboat"
+]
+],
+[
+"Shaft | hovercraft :: MESH",
+1,
+[
+"Shaft | hovercraft",
+"Shaft | hovercraft",
+"Length | hovercraft"
+]
+],
+[
+"Shaft | kayak :: MESH",
+1,
+[
+"Shaft | kayak",
+"Shaft | kayak",
+"Length | kayak"
+]
+],
+[
+"Shaft | longship :: MESH",
+1,
+[
+"Shaft | longship",
+"Shaft | longship",
+"Length | longship"
+]
+],
+[
+"Shaft | runabout :: MESH",
+1,
+[
+"Shaft | runabout",
+"Shaft | runabout",
+"Length | runabout"
+]
+],
+[
+"Shaft | speedboat :: MESH",
+1,
+[
+"Shaft | speedboat",
+"Shaft | speedboat",
+"Length | speedboat"
+]
+],
+[
+"Shaft | trireme :: MESH",
+1,
+[
+"Shaft | trireme",
+"Shaft | trireme",
+"Length | trireme"
+]
+],
+[
+"Shaft | yacht :: MESH",
+1,
+[
+"Shaft | yacht",
+"Shaft | yacht",
+"Length | yacht"
+]
+],
+[
+"Vector | canoe :: EMPTY",
+1,
+[
+"Vector | canoe",
+null,
+"03.04   /   Direction and comparison \u2022 origin"
+]
+],
+[
+"Vector | carrack :: EMPTY",
+1,
+[
+"Vector | carrack",
+null,
+"03.04   /   Direction and comparison \u2022 origin"
+]
+],
+[
+"Vector | coracle :: EMPTY",
+1,
+[
+"Vector | coracle",
+null,
+"03.04   /   Direction and comparison \u2022 origin"
+]
+],
+[
+"Vector | galleon :: EMPTY",
+1,
+[
+"Vector | galleon",
+null,
+"03.04   /   Direction and comparison \u2022 origin"
+]
+],
+[
+"Vector | houseboat :: EMPTY",
+1,
+[
+"Vector | houseboat",
+null,
+"03.04   /   Direction and comparison \u2022 origin"
+]
+],
+[
+"Vector | hovercraft :: EMPTY",
+1,
+[
+"Vector | hovercraft",
+null,
+"03.04   /   Direction and comparison \u2022 origin"
+]
+],
+[
+"Vector | kayak :: EMPTY",
+1,
+[
+"Vector | kayak",
+null,
+"03.04   /   Direction and comparison \u2022 origin"
+]
+],
+[
+"Vector | longship :: EMPTY",
+1,
+[
+"Vector | longship",
+null,
+"03.04   /   Direction and comparison \u2022 origin"
+]
+],
+[
+"Vector | runabout :: EMPTY",
+1,
+[
+"Vector | runabout",
+null,
+"03.04   /   Direction and comparison \u2022 origin"
+]
+],
+[
+"Vector | speedboat :: EMPTY",
+1,
+[
+"Vector | speedboat",
+null,
+"03.04   /   Direction and comparison \u2022 origin"
+]
+],
+[
+"Vector | trireme :: EMPTY",
+1,
+[
+"Vector | trireme",
+null,
+"03.04   /   Direction and comparison \u2022 origin"
+]
+],
+[
+"Vector | yacht :: EMPTY",
+1,
+[
+"Vector | yacht",
+null,
+"03.04   /   Direction and comparison \u2022 origin"
+]
+]
+]
+}

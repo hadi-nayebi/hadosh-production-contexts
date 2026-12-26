@@ -1,0 +1,56 @@
+{
+ "unit": 5,
+ "frames": 3085,
+ "samples": 4936000,
+ "shipped_bed_reproduced_max_err": 1.1897643627614175e-07,
+ "shipped_bed_reproduced_lsb24": 0.9980466851575329,
+ "envelope_db_diff": {
+  "mean": 0.976,
+  "median": 0.003,
+  "p95": 5.997,
+  "max": 6.14,
+  "frac_within_0p1db": 0.79
+ },
+ "floor_frac": {
+  "authored": 0.89,
+  "shipped": 0.887
+ },
+ "gap_frac": {
+  "authored": 0.08,
+  "shipped": 0.051
+ },
+ "bed_diff": {
+  "max": 0.03755,
+  "rms_dbfs": -52.53,
+  "shipped_rms_dbfs": -41.26
+ },
+ "shipped_bump_time_during_voice_frac": 0.741,
+ "voice_gaps_over_1s_start_end_shipped_max_db": [
+  [
+   7.95,
+   11.66,
+   -24.84
+  ],
+  [
+   26.16,
+   27.79,
+   -24.84
+  ],
+  [
+   36.17,
+   39.23,
+   -18.83
+  ],
+  [
+   53.1,
+   54.89,
+   -24.84
+  ],
+  [
+   65.49,
+   66.62,
+   -24.84
+  ]
+ ],
+ "explanation": "Shipped Unit 5 envelope is the fitted Cut 16 curve: sparse manual bumps, not voice-driven -- most bump time sits under speech and several >1 s voice gaps stay at the duck floor (see long_gaps). author_envelope follows TAIL-PLAN: duck under voice, rise at the measured +10 dB/s only in gaps >= 1 s, fall ~150 dB/s pre-rolled to the voice return. Levels, ramp rates and floor fraction match Units 3-5; bump placement deliberately differs."
+}

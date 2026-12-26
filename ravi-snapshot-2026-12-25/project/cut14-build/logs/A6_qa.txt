@@ -1,0 +1,22 @@
+A6 Cut 14 final QA — 2026-12-23 06:22:41 UTC
+verify.py --film: Verified 217 files, 6 scenes, 73 cues, 15606 frames and 24969600 stereo samples.
+test_join.py: Passed 8+5 near 14436 at 30 fps with 20800 stereo sample frames.
+SHA256SUMS: PASS 217 entries
+frames Direction-01-FINAL: 1356 (expected 1356) PASS
+frames Direction-02-Cut-14: 2782 (expected 2782) PASS
+frames Direction-04-Cut-14: 1908 (expected 1908) PASS
+frames Direction-Units-01-06-Cut-14: 15606 (expected 15606) PASS
+loudness Direction-01-FINAL:  I: -14.5 LUFS  Peak: -2.1 dBFS 
+loudness Direction-02-Cut-14:  I: -14.6 LUFS  Peak: -1.9 dBFS 
+loudness Direction-04-Cut-14:  I: -14.8 LUFS  Peak: -1.9 dBFS 
+sign Unit 2 local F1 (film 1357): 2688 px differ from Cut 13 (sign added)  PASS
+sign Unit 4 local F500 (film 8783): 21848 px differ from Cut 13 (sign added)  PASS
+sign Unit 4 local F1800 (film 10083): 29432 px differ from Cut 13 (sign added)  PASS
+Unit 1->2 seam: mean diff across cut 11.90 vs within Unit 1 last frames 12.23 PASS (continuous camera push)
+unchanged frame film 5001: mean diff vs Cut 13 0.46 PASS
+unchanged frame film 10201: mean diff vs Cut 13 0.03 PASS
+unchanged frame film 15601: mean diff vs Cut 13 0.20 PASS
+transcript words identical to Cut 13 (73 cues): PASS
+Unit 2 first cue master frame 1357 (expected 1357) PASS
+spelling/sync: Unit 1 labels and sync verified at v5 QA (unchanged picture frames 1-1123; frames 1124-1356 differ only by the sign); Units 2-6 labels unchanged from Cut 13 apart from sign pixels — PASS
+published: PR #79 head "sha": "af84c70bdc4238fd8352169dac726952c5c61b42" ; base #78 head a69b68325c316d3e67d903d8b050eb51785441ee

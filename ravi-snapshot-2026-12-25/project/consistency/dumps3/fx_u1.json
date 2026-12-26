@@ -1,0 +1,264 @@
+{
+"objects": {
+"Direction | head": {
+"type": "MESH",
+"mats": [
+"Arrow | malachite"
+],
+"keys": [
+[
+"scale",
+0,
+371,
+451,
+4,
+"BEZIER"
+],
+[
+"scale",
+1,
+371,
+451,
+4,
+"BEZIER"
+],
+[
+"scale",
+2,
+371,
+451,
+4,
+"BEZIER"
+]
+]
+},
+"Foot ring": {
+"type": "MESH",
+"mats": [
+"Atelier \u2022 Deep walnut"
+],
+"keys": []
+},
+"Foot ring.001": {
+"type": "MESH",
+"mats": [
+"Atelier \u2022 Deep walnut"
+],
+"keys": []
+},
+"Foot ring.002": {
+"type": "MESH",
+"mats": [
+"Atelier \u2022 Deep walnut"
+],
+"keys": []
+},
+"Glint": {
+"type": "MESH",
+"mats": [
+"Ember"
+],
+"keys": []
+},
+"Language | glow on bezel": {
+"type": "EMPTY",
+"mats": [],
+"keys": []
+},
+"Sash glint": {
+"type": "MESH",
+"mats": [
+"Daybreak \u00b7 edge"
+],
+"keys": []
+},
+"Sash glint.001": {
+"type": "MESH",
+"mats": [
+"Daybreak \u00b7 edge"
+],
+"keys": []
+},
+"Sash glint.002": {
+"type": "MESH",
+"mats": [
+"Daybreak \u00b7 edge"
+],
+"keys": []
+},
+"Sash glint.003": {
+"type": "MESH",
+"mats": [
+"Daybreak \u00b7 edge"
+],
+"keys": []
+},
+"Sash glint.004": {
+"type": "MESH",
+"mats": [
+"Daybreak \u00b7 edge"
+],
+"keys": []
+},
+"Sash glint.005": {
+"type": "MESH",
+"mats": [
+"Daybreak \u00b7 edge"
+],
+"keys": []
+},
+"Sash glint.006": {
+"type": "MESH",
+"mats": [
+"Daybreak \u00b7 edge"
+],
+"keys": []
+}
+},
+"materials": {
+"Arrow | malachite": {
+"emission": true,
+"animkeys": 0,
+"paths": []
+},
+"B001 | LLM | phosphor": {
+"emission": true,
+"animkeys": 4,
+"paths": [
+"nodes[\"Math\"]..default_value",
+"nodes[\"Math..default_value"
+]
+},
+"B007 | Google | phosphor": {
+"emission": true,
+"animkeys": 4,
+"paths": [
+"nodes[\"Math\"]..default_value",
+"nodes[\"Math..default_value"
+]
+},
+"B007 | Numeral glint": {
+"emission": true,
+"animkeys": 2,
+"paths": [
+"nodes[\"Math\"]..default_value"
+]
+},
+"Bulb | opaline amber": {
+"emission": true,
+"animkeys": 4,
+"paths": [
+"nodes[\"Glow\"]..default_value"
+]
+},
+"CRT | Bezel chamfer": {
+"emission": true,
+"animkeys": 11,
+"paths": [
+"nodes[\"Map Range\"]..default_value",
+"nodes[\"Map Range..default_value"
+]
+},
+"CRT | Case seams": {
+"emission": true,
+"animkeys": 11,
+"paths": [
+"nodes[\"Map Range\"]..default_value",
+"nodes[\"Map Range..default_value"
+]
+},
+"CRT | Deep teal": {
+"emission": true,
+"animkeys": 11,
+"paths": [
+"nodes[\"Map Range\"]..default_value",
+"nodes[\"Map Range..default_value"
+]
+},
+"CRT | Ivory ABS": {
+"emission": true,
+"animkeys": 11,
+"paths": [
+"nodes[\"Map Range\"]..default_value",
+"nodes[\"Map Range..default_value"
+]
+},
+"CRT | Phosphor": {
+"emission": true,
+"animkeys": 9,
+"paths": [
+"nodes[\"Glow\"]..default_value"
+]
+},
+"CRT | Putty": {
+"emission": true,
+"animkeys": 11,
+"paths": [
+"nodes[\"Map Range\"]..default_value",
+"nodes[\"Map Range..default_value"
+]
+},
+"Daybreak \u00b7 edge": {
+"emission": true,
+"animkeys": 3,
+"paths": [
+"nodes[\"Emission\"]..default_value"
+]
+},
+"Daybreak \u00b7 foliage": {
+"emission": true,
+"animkeys": 3,
+"paths": [
+"nodes[\"Emission\"]..default_value"
+]
+},
+"Daybreak \u00b7 haze": {
+"emission": true,
+"animkeys": 3,
+"paths": [
+"nodes[\"Emission\"]..default_value"
+]
+},
+"Daybreak \u00b7 leaves": {
+"emission": true,
+"animkeys": 3,
+"paths": [
+"nodes[\"Emission\"]..default_value"
+]
+},
+"Daybreak \u00b7 sky": {
+"emission": true,
+"animkeys": 3,
+"paths": [
+"nodes[\"Emission\"]..default_value"
+]
+},
+"Ember": {
+"emission": true,
+"animkeys": 2,
+"paths": [
+"nodes[\"Glow\"]..default_value"
+]
+},
+"Glaze | seafoam": {
+"emission": true,
+"animkeys": 32,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Junction | amber": {
+"emission": true,
+"animkeys": 4,
+"paths": [
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Sign | brushed lettering": {
+"emission": true,
+"animkeys": 0,
+"paths": []
+}
+}
+}

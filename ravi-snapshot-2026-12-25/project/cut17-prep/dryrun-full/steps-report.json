@@ -1,0 +1,71 @@
+{
+ "mode": "dry-run",
+ "package": {
+  "source": "/home/hatch/workspace/projects/section-zero-blender/work/cut16",
+  "files": 220
+ },
+ "production": {
+  "changed": [
+   {
+    "unit": 3,
+    "scene": "opening/Picture-03-Ravi-v2.blend",
+    "stem": "Direction-03-Ravi-v2",
+    "src": "/home/hatch/workspace/projects/section-zero-blender/unit3-ravi-v2/work/project/opening/Picture-03-Ravi-v2.blend",
+    "sha256": "e577823884bd1c2bb022e291ae89f53da46c6f179c2e5d435be10a1f8b51d0fe"
+   }
+  ],
+  "dropped_scenes": [
+   "opening/Picture-03.blend"
+  ],
+  "deps": [
+   {
+    "unit": 3,
+    "objects": 1619,
+    "dependencies": 0,
+    "outside_or_missing": []
+   }
+  ],
+  "placeholders": [
+   4,
+   5
+  ]
+ },
+ "guides": {
+  "check_rows": "pass",
+  "words_vs_cut16": "identical",
+  "srt_text_vs_cut16": "identical"
+ },
+ "transcript": {
+  "cues": 70,
+  "unit_ranges": 6,
+  "duration": "08:37.033",
+  "words": "identical to Cut 16"
+ },
+ "audio": {
+  "flacs": 13,
+  "pcm_sha256": "fdf31cddbbfb55204927b782330b4dc59124e204b07f32743c00dfe951818e59",
+  "film_sha256": "1cd9ea41661810414643bc419b4b6aa21cd2c51bf4684a0501f4daee8a254b9b",
+  "prefix_sha256": "e75daf047ee69309ed21a546b36cf216233e464fedd52890e60c7196fb994353",
+  "prefix_matches_cut16": true,
+  "effects": [
+   {
+    "unit": 3,
+    "first_sample_local": 4745643,
+    "frame_local": 2967.026875,
+    "src": "unit3-ravi-v2/work/audio/shutter-x0346.wav"
+   }
+  ],
+  "effect_proofs": [
+   {
+    "unit": 3,
+    "film_s": 235.668,
+    "effect_rms": 0.0066933175548911095,
+    "bed_hf_rms_at_effect": 0.0003032461681868881,
+    "bed_hf_rms_1s_before": 0.0003611508582253009,
+    "bed_clean": true
+   }
+  ],
+  "stems": "/home/hatch/workspace/projects/section-zero-blender/cut17-prep/dryrun-full/stems",
+  "note": "Voice stem is an isolated recording: Drive Audio folder (private) only, never the public package"
+ }
+}

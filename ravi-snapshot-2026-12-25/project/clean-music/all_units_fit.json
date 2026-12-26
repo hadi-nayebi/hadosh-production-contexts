@@ -1,0 +1,38 @@
+{
+ "1": {
+  "offset_samples": 0,
+  "offset_s": 0.0,
+  "length_s": 43.0,
+  "recording_end_s": 43.0,
+  "null_dB": -106.3,
+  "worst_1s_null_dB": -91.7,
+  "level_dB": -44.0
+ },
+ "2": {
+  "offset_samples": 2064000,
+  "offset_s": 43.0,
+  "length_s": 92.73333333333333,
+  "recording_end_s": 135.73333333333332,
+  "null_dB": -95.9,
+  "worst_1s_null_dB": -91.5,
+  "level_dB": -42.0
+ },
+ "5": {
+  "offset_samples": 2554560,
+  "offset_s": 53.22,
+  "length_s": 102.5,
+  "recording_end_s": 155.72,
+  "null_dB": -90.0,
+  "worst_1s_null_dB": -70.0,
+  "level_dB": -41.2
+ },
+ "6": {
+  "offset_samples": 3274560,
+  "offset_s": 68.22,
+  "length_s": 78.0,
+  "recording_end_s": 146.22,
+  "null_dB": -65.8,
+  "worst_1s_null_dB": -54.6,
+  "level_dB": -43.0
+ }
+}

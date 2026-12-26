@@ -1,0 +1,934 @@
+{
+"objects": {
+"B016 | arrowhead": {
+"type": "MESH",
+"mats": [
+"Inlay | #7F381C"
+],
+"keys": [
+[
+"color",
+3,
+1679,
+1696,
+2,
+"BEZIER"
+],
+[
+"hide_render",
+0,
+1695,
+1696,
+2,
+"CONSTANT"
+]
+]
+},
+"B016 | arrowhead.001": {
+"type": "MESH",
+"mats": [
+"Inlay | #EAA749"
+],
+"keys": [
+[
+"color",
+3,
+1679,
+1696,
+2,
+"BEZIER"
+],
+[
+"hide_render",
+0,
+1695,
+1696,
+2,
+"CONSTANT"
+]
+]
+},
+"B016 | arrowhead.002": {
+"type": "MESH",
+"mats": [
+"Inlay | #FFE497"
+],
+"keys": [
+[
+"color",
+3,
+1679,
+1696,
+2,
+"BEZIER"
+],
+[
+"hide_render",
+0,
+1695,
+1696,
+2,
+"CONSTANT"
+]
+]
+},
+"B016 | Growing head": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"location",
+0,
+1621,
+1661,
+2,
+"BEZIER"
+],
+[
+"location",
+1,
+1621,
+1661,
+2,
+"BEZIER"
+],
+[
+"location",
+2,
+1621,
+1661,
+2,
+"BEZIER"
+],
+[
+"scale",
+0,
+1621,
+1661,
+2,
+"BEZIER"
+],
+[
+"scale",
+1,
+1621,
+1661,
+2,
+"BEZIER"
+],
+[
+"scale",
+2,
+1621,
+1661,
+2,
+"BEZIER"
+]
+]
+},
+"B017 | Glint": {
+"type": "MESH",
+"mats": [
+"Inlay | #59A886"
+],
+"keys": []
+},
+"B017 | Glint.001": {
+"type": "MESH",
+"mats": [
+"Inlay | #8FDFBB"
+],
+"keys": []
+},
+"B017 | Glint.002": {
+"type": "MESH",
+"mats": [
+"Inlay | #FFF4AE"
+],
+"keys": []
+},
+"Clear plate | B016 | arrowhead": {
+"type": "MESH",
+"mats": [
+"Inlay | #7F381C"
+],
+"keys": [
+[
+"color",
+3,
+1679,
+1696,
+2,
+"BEZIER"
+],
+[
+"hide_render",
+0,
+1679,
+1680,
+2,
+"CONSTANT"
+],
+[
+"hide_viewport",
+0,
+1679,
+1680,
+2,
+"CONSTANT"
+]
+]
+},
+"Clear plate | B016 | arrowhead.001": {
+"type": "MESH",
+"mats": [
+"Inlay | #EAA749"
+],
+"keys": [
+[
+"color",
+3,
+1679,
+1696,
+2,
+"BEZIER"
+],
+[
+"hide_render",
+0,
+1679,
+1680,
+2,
+"CONSTANT"
+],
+[
+"hide_viewport",
+0,
+1679,
+1680,
+2,
+"CONSTANT"
+]
+]
+},
+"Clear plate | B016 | arrowhead.002": {
+"type": "MESH",
+"mats": [
+"Inlay | #FFE497"
+],
+"keys": [
+[
+"color",
+3,
+1679,
+1696,
+2,
+"BEZIER"
+],
+[
+"hide_render",
+0,
+1679,
+1680,
+2,
+"CONSTANT"
+],
+[
+"hide_viewport",
+0,
+1679,
+1680,
+2,
+"CONSTANT"
+]
+]
+},
+"Clear plate | Focus ring": {
+"type": "CURVE",
+"mats": [
+"Inlay | #96622E"
+],
+"keys": [
+[
+"color",
+3,
+1727,
+1752,
+2,
+"BEZIER"
+],
+[
+"hide_render",
+0,
+1751,
+1752,
+2,
+"CONSTANT"
+],
+[
+"hide_viewport",
+0,
+1751,
+1752,
+2,
+"CONSTANT"
+]
+]
+},
+"Clear plate | Walnut | stringing": {
+"type": "MESH",
+"mats": [
+"Inlay | #924A21"
+],
+"keys": [
+[
+"color",
+3,
+1453,
+1468,
+2,
+"BEZIER"
+],
+[
+"hide_render",
+0,
+1467,
+1468,
+2,
+"CONSTANT"
+],
+[
+"hide_viewport",
+0,
+1467,
+1468,
+2,
+"CONSTANT"
+]
+]
+},
+"Clear plate | Walnut | stringing.001": {
+"type": "MESH",
+"mats": [
+"Inlay | #F8CB77"
+],
+"keys": [
+[
+"color",
+3,
+1453,
+1468,
+2,
+"BEZIER"
+],
+[
+"hide_render",
+0,
+1467,
+1468,
+2,
+"CONSTANT"
+],
+[
+"hide_viewport",
+0,
+1467,
+1468,
+2,
+"CONSTANT"
+]
+]
+},
+"Direction | head": {
+"type": "MESH",
+"mats": [
+"Arrow | malachite"
+],
+"keys": []
+},
+"Focus ring": {
+"type": "CURVE",
+"mats": [
+"Inlay | #96622E"
+],
+"keys": [
+[
+"color",
+3,
+1727,
+1752,
+2,
+"BEZIER"
+],
+[
+"hide_render",
+0,
+1750,
+1751,
+2,
+"CONSTANT"
+]
+]
+},
+"Focus ring.001": {
+"type": "CURVE",
+"mats": [
+"Inlay | #132B39"
+],
+"keys": []
+},
+"Focus ring.002": {
+"type": "CURVE",
+"mats": [
+"Inlay | #E5AB54"
+],
+"keys": []
+},
+"Foot ring": {
+"type": "MESH",
+"mats": [
+"Atelier \u2022 Deep walnut"
+],
+"keys": []
+},
+"Foot ring.001": {
+"type": "MESH",
+"mats": [
+"Atelier \u2022 Deep walnut"
+],
+"keys": []
+},
+"Foot ring.002": {
+"type": "MESH",
+"mats": [
+"Atelier \u2022 Deep walnut"
+],
+"keys": []
+},
+"Glint": {
+"type": "MESH",
+"mats": [
+"Ember"
+],
+"keys": []
+},
+"Language | glow on bezel": {
+"type": "EMPTY",
+"mats": [],
+"keys": []
+},
+"Number | warm focus 2": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"scale",
+0,
+465,
+485,
+4,
+"BEZIER"
+],
+[
+"scale",
+1,
+465,
+485,
+4,
+"BEZIER"
+],
+[
+"scale",
+2,
+465,
+485,
+4,
+"BEZIER"
+]
+]
+},
+"Number | warm focus 4": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"scale",
+0,
+482,
+502,
+4,
+"BEZIER"
+],
+[
+"scale",
+1,
+482,
+502,
+4,
+"BEZIER"
+],
+[
+"scale",
+2,
+482,
+502,
+4,
+"BEZIER"
+]
+]
+},
+"Number | warm focus 4.001": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"scale",
+0,
+603,
+623,
+4,
+"BEZIER"
+],
+[
+"scale",
+1,
+603,
+623,
+4,
+"BEZIER"
+],
+[
+"scale",
+2,
+603,
+623,
+4,
+"BEZIER"
+]
+]
+},
+"Number | warm focus 4.002": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"scale",
+0,
+669,
+689,
+4,
+"BEZIER"
+],
+[
+"scale",
+1,
+669,
+689,
+4,
+"BEZIER"
+],
+[
+"scale",
+2,
+669,
+689,
+4,
+"BEZIER"
+]
+]
+},
+"Number | warm focus 8": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"scale",
+0,
+499,
+519,
+4,
+"BEZIER"
+],
+[
+"scale",
+1,
+499,
+519,
+4,
+"BEZIER"
+],
+[
+"scale",
+2,
+499,
+519,
+4,
+"BEZIER"
+]
+]
+},
+"Number | warm focus 8.001": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"scale",
+0,
+619,
+639,
+4,
+"BEZIER"
+],
+[
+"scale",
+1,
+619,
+639,
+4,
+"BEZIER"
+],
+[
+"scale",
+2,
+619,
+639,
+4,
+"BEZIER"
+]
+]
+},
+"Number | warm focus 8.002": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"scale",
+0,
+651,
+671,
+4,
+"BEZIER"
+],
+[
+"scale",
+1,
+651,
+671,
+4,
+"BEZIER"
+],
+[
+"scale",
+2,
+651,
+671,
+4,
+"BEZIER"
+]
+]
+},
+"Recognition | glint": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"scale",
+0,
+268,
+301,
+5,
+"BEZIER"
+],
+[
+"scale",
+1,
+268,
+301,
+5,
+"BEZIER"
+],
+[
+"scale",
+2,
+268,
+301,
+5,
+"BEZIER"
+]
+]
+},
+"Recognition | glint.001": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"scale",
+0,
+912,
+945,
+5,
+"BEZIER"
+],
+[
+"scale",
+1,
+912,
+945,
+5,
+"BEZIER"
+],
+[
+"scale",
+2,
+912,
+945,
+5,
+"BEZIER"
+]
+]
+},
+"Recognition | glint.002": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"scale",
+0,
+2184,
+2217,
+5,
+"BEZIER"
+],
+[
+"scale",
+1,
+2184,
+2217,
+5,
+"BEZIER"
+],
+[
+"scale",
+2,
+2184,
+2217,
+5,
+"BEZIER"
+]
+]
+},
+"Sash glint": {
+"type": "MESH",
+"mats": [
+"Daybreak \u00b7 edge"
+],
+"keys": []
+},
+"Sash glint.001": {
+"type": "MESH",
+"mats": [
+"Daybreak \u00b7 edge"
+],
+"keys": []
+},
+"Sash glint.002": {
+"type": "MESH",
+"mats": [
+"Daybreak \u00b7 edge"
+],
+"keys": []
+},
+"Sash glint.003": {
+"type": "MESH",
+"mats": [
+"Daybreak \u00b7 edge"
+],
+"keys": []
+},
+"Sash glint.004": {
+"type": "MESH",
+"mats": [
+"Daybreak \u00b7 edge"
+],
+"keys": []
+},
+"Sash glint.005": {
+"type": "MESH",
+"mats": [
+"Daybreak \u00b7 edge"
+],
+"keys": []
+},
+"Sash glint.006": {
+"type": "MESH",
+"mats": [
+"Daybreak \u00b7 edge"
+],
+"keys": []
+},
+"Walnut | stringing": {
+"type": "MESH",
+"mats": [
+"Inlay | #924A21"
+],
+"keys": [
+[
+"color",
+3,
+1453,
+1468,
+2,
+"BEZIER"
+],
+[
+"hide_render",
+0,
+1453,
+1454,
+2,
+"CONSTANT"
+]
+]
+},
+"Walnut | stringing.001": {
+"type": "MESH",
+"mats": [
+"Inlay | #F8CB77"
+],
+"keys": [
+[
+"color",
+3,
+1453,
+1468,
+2,
+"BEZIER"
+],
+[
+"hide_render",
+0,
+1453,
+1454,
+2,
+"CONSTANT"
+]
+]
+}
+},
+"materials": {
+"Arrow | malachite": {
+"emission": true,
+"animkeys": 0,
+"paths": []
+},
+"B007 | Numeral glint": {
+"emission": true,
+"animkeys": 0,
+"paths": []
+},
+"B015 | anything lettering": {
+"emission": true,
+"animkeys": 0,
+"paths": []
+},
+"ID | canoe lettering": {
+"emission": true,
+"animkeys": 0,
+"paths": []
+},
+"ID | galleon lettering": {
+"emission": true,
+"animkeys": 0,
+"paths": []
+},
+"ID | yacht glaze": {
+"emission": true,
+"animkeys": 32,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"ID | yacht lettering": {
+"emission": true,
+"animkeys": 32,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Ordinal | canoe lettering": {
+"emission": true,
+"animkeys": 0,
+"paths": []
+},
+"Ordinal | galleon lettering": {
+"emission": true,
+"animkeys": 0,
+"paths": []
+},
+"Ordinal | yacht glaze": {
+"emission": true,
+"animkeys": 32,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Ordinal | yacht lettering": {
+"emission": true,
+"animkeys": 32,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Sign | brushed lettering": {
+"emission": true,
+"animkeys": 0,
+"paths": []
+},
+"Size | larger": {
+"emission": true,
+"animkeys": 32,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Size | smaller": {
+"emission": true,
+"animkeys": 32,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Trade | canoe glaze": {
+"emission": true,
+"animkeys": 32,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Trade | canoe lettering": {
+"emission": true,
+"animkeys": 32,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Trade | galleon lettering": {
+"emission": true,
+"animkeys": 0,
+"paths": []
+},
+"Trade | yacht lettering": {
+"emission": true,
+"animkeys": 0,
+"paths": []
+}
+}
+}

@@ -1,0 +1,16 @@
+{
+ "unit": 4,
+ "frames": 1928,
+ "flash_start_orig": 705,
+ "flash_start_out": 688,
+ "shutter_sample": 1104043,
+ "shutter_frame": 691.026875,
+ "audible_onset_frame": 693.7,
+ "relation": "Cut 13: sample start = flash start + 4,843 samples (audible onset +5.7 f), same as Unit 3",
+ "gain": 0.346,
+ "files": {
+  "bed": "clean-music/units/u4-clean-bed.wav",
+  "effects": "clean-music/units/u4-effects.wav (shutter only, float32, full unit length)",
+  "shutter": "clean-music/units/shutter-x0346.wav"
+ }
+}

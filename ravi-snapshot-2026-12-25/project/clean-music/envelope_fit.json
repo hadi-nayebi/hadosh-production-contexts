@@ -1,0 +1,33 @@
+{
+ "4": {
+  "unit": 4,
+  "samples": 3052800,
+  "segments": [
+   {
+    "t0": 0,
+    "t1": null,
+    "src_offset_s": 118.5914375,
+    "level_dB": -40.5,
+    "null_resid_outside_shutter_dB": -97.6,
+    "null_rel_dB": -57.2,
+    "max_abs_err": 0.002607515781723393,
+    "shutter_onset_s": 23.33423,
+    "sfx_gain": [
+     0.34504,
+     0.34441
+    ],
+    "sfx_gain_dB": [
+     -9.2,
+     -9.3
+    ],
+    "shutter_window_level_dB": -39.5,
+    "resid_after_removing_sfx_dB": -46.5,
+    "music_in_window_dB": -35.7
+   }
+  ],
+  "uncovered_s": 0.0,
+  "hf_max_dB_published_at_shutter": -34.0,
+  "hf_max_dB_clean_at_shutter": -67.4,
+  "hf_clean_neighbourhood_dB": -72.0
+ }
+}

@@ -1,0 +1,141 @@
+{
+ "recording": "src/workshop-score.f32.wav (262.032 s, 48 kHz)",
+ "xf_s": 1.0,
+ "units": {
+  "3": {
+   "frames": 4084,
+   "orig_frames": 4145,
+   "pauses": [
+    [
+     420,
+     -9
+    ],
+    [
+     855,
+     -12
+    ],
+    [
+     1098,
+     11
+    ],
+    [
+     1648,
+     -10
+    ],
+    [
+     3235,
+     -8
+    ],
+    [
+     3480,
+     -16
+    ],
+    [
+     4070,
+     -17
+    ]
+   ],
+   "p_sample": 2040335,
+   "xf_from_sample": 6614400,
+   "film_start_s": 136.8
+  },
+  "4": {
+   "frames": 1962,
+   "orig_frames": 1908,
+   "pauses": [
+    [
+     318,
+     10
+    ],
+    [
+     655,
+     -27
+    ],
+    [
+     760,
+     8
+    ],
+    [
+     769,
+     6
+    ],
+    [
+     1160,
+     9
+    ],
+    [
+     1272,
+     -9
+    ],
+    [
+     1272,
+     -8
+    ],
+    [
+     1514,
+     17
+    ],
+    [
+     1685,
+     28
+    ],
+    [
+     1785,
+     20
+    ]
+   ],
+   "p_sample": 8574735,
+   "film_start_s": 272.93333333333334,
+   "source": "unit4-ravi-v2 rollout (Hadi all-yes Dec 23 16:30): items 22 (+28 @1685) and 23 (+6 @769)"
+  },
+  "5": {
+   "frames": 3095,
+   "orig_frames": 3075,
+   "pauses": [
+    [
+     821,
+     6
+    ],
+    [
+     1439,
+     4
+    ],
+    [
+     2832,
+     10
+    ]
+   ],
+   "p_sample": 2849864,
+   "film_start_s": 338.33333333333337,
+   "xf_from_sample": 11713935,
+   "source": "unit5-ravi-v2 rollout: item 27 (+10 @2832)"
+  },
+  "6": {
+   "frames": 2346,
+   "orig_frames": 2340,
+   "pauses": [
+    [
+     365,
+     17
+    ],
+    [
+     1613,
+     -11
+    ]
+   ],
+   "p_sample": 7801864,
+   "film_start_s": 441.50000000000006,
+   "plan_only": false,
+   "builder": "unit6-ravi-v2/music/build_u6_v2.py (v1 WM builder with in-point following Unit 5 v2 end)",
+   "voice_edits": {
+    "insert_zeros_at_orig_sample": 620800,
+    "insert_len": 27200,
+    "remove_orig_sample": 2580800,
+    "remove_len": 17600
+   },
+   "option": "B (Hadi accepted, package item 34; no chimes item 35)"
+  }
+ },
+ "plan": "P2: restarts at 2->3 and 4->5; 3->4 and 5->6 seamless",
+ "rollout_note": "Dec 23 2026 rollout rebuild: Units 4,5,6 rebuilt; Unit 3 untouched; previous plan in logs/plan.before-rollout.json"
+}

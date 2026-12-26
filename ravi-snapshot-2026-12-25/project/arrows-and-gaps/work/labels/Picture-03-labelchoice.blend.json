@@ -1,0 +1,189 @@
+{
+ "log": [
+  {
+   "boat": "canoe",
+   "card_w": 0.593
+  },
+  {
+   "boat": "carrack",
+   "card_w": 0.741
+  },
+  {
+   "boat": "coracle",
+   "card_w": 0.663
+  },
+  {
+   "boat": "galleon",
+   "card_w": 0.697
+  },
+  {
+   "boat": "houseboat",
+   "card_w": 0.785
+  },
+  {
+   "boat": "hovercraft",
+   "card_w": 0.775
+  },
+  {
+   "boat": "kayak",
+   "card_w": 0.611
+  },
+  {
+   "boat": "longship",
+   "card_w": 0.801
+  },
+  {
+   "boat": "runabout",
+   "card_w": 0.726
+  },
+  {
+   "boat": "speedboat",
+   "card_w": 0.766
+  },
+  {
+   "boat": "trireme",
+   "card_w": 0.75
+  },
+  {
+   "boat": "yacht",
+   "card_w": 0.542
+  },
+  {
+   "axis": "SIZE",
+   "delta_scale": 0.981
+  },
+  {
+   "axis": "EARLIER",
+   "delta_scale": 1.186
+  },
+  {
+   "axis": "RECENT",
+   "delta_scale": 0.835
+  },
+  {
+   "axis": "SMALLER",
+   "delta_scale": 1.187,
+   "shear": -0.20000000298023224
+  },
+  {
+   "nudge": "Word | trireme",
+   "px": [
+    -12,
+    0
+   ]
+  },
+  {
+   "nudge": "Word | carrack",
+   "px": [
+    12,
+    0
+   ]
+  },
+  {
+   "nudge": "Word | kayak",
+   "px": [
+    0,
+    4
+   ]
+  }
+ ],
+ "boxes": {
+  "EARLIER | enamel": [
+   573,
+   134,
+   707,
+   172
+  ],
+  "RECENT | enamel": [
+   585,
+   582,
+   695,
+   618
+  ],
+  "Rim | canoe": [
+   284,
+   236,
+   421,
+   281
+  ],
+  "Rim | carrack": [
+   899,
+   116,
+   1059,
+   159
+  ],
+  "Rim | coracle": [
+   227,
+   295,
+   382,
+   338
+  ],
+  "Rim | galleon": [
+   887,
+   175,
+   1041,
+   218
+  ],
+  "Rim | houseboat": [
+   479,
+   509,
+   675,
+   552
+  ],
+  "Rim | hovercraft": [
+   899,
+   603,
+   1100,
+   647
+  ],
+  "Rim | kayak": [
+   302,
+   180,
+   440,
+   226
+  ],
+  "Rim | longship": [
+   363,
+   128,
+   536,
+   171
+  ],
+  "Rim | runabout": [
+   234,
+   518,
+   417,
+   562
+  ],
+  "Rim | slip": [
+   -502,
+   -203,
+   -315,
+   -102
+  ],
+  "Rim | speedboat": [
+   774,
+   538,
+   968,
+   581
+  ],
+  "Rim | trireme": [
+   729,
+   115,
+   891,
+   158
+  ],
+  "Rim | yacht": [
+   932,
+   411,
+   1065,
+   454
+  ],
+  "SIZE | enamel": [
+   980,
+   340,
+   1067,
+   375
+  ]
+ },
+ "tight": []
+}
