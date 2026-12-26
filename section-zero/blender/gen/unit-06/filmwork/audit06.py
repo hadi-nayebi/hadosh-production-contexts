@@ -1,0 +1,164 @@
+"""Independent measurements of the reopened Unit 6 scene, using its local entrance record."""
+import math
+from mathutils import Vector as V
+
+
+class Audit:
+    def __init__(self, scene, spec, entrance, grids, check, report):
+        self.sc, self.o, self.s, self.e = scene, scene.objects, spec, entrance
+        self.check, self.report = check, report
+        self.data = report['unit6'] = dict(camera_distance={}, copy={}, reel_motion=[0, 0, 0])
+        self.O = V(spec['origin'])
+        self.D = V(spec['direction']).normalized()
+        self.H = V(spec['house_direction']).normalized()
+        self.F = self.O - self.D * spec['distance']
+        self.knots = {f:(x,y,r) for f,x,y,r in spec['copy']}
+        self.reels = []
+        self.previous = [0., 0., 0.]
+        self.radius = self.length = None
+        for i in range(3):
+            prefix = 'Drum %d ' % (i+1)
+            words = sorted((o for o in self.o if o.name.startswith(prefix+'engraved ')),
+                           key=lambda o:int(o.name.split()[3]))
+            self.reels.append((self.o[prefix+'reel'], words))
+        assert len(grids)==len(entrance['grids'])==1
+        self.grid = grids[0]
+        assert self.grid.parent == self.o['Hub | local']
+        assert len(entrance['tips']) == len(spec['fleet']) == 13
+
+    def point(self, key):
+        return self.o[key].matrix_world.translation
+
+    def opening(self):
+        cam, e = self.sc.camera, self.e
+        for key, obj, matrix in [('camera',cam,e['camera']), ('local',self.o['Hub | local'],e['local']),
+                                 ('common',self.o['Hub | common'],e['distant']),
+                                 ('grid',self.grid,next(iter(e['grids'].values())))]:
+            self.check('entrance '+key, max(abs(obj.matrix_world[i][j]-matrix[i][j])
+                       for i in range(4) for j in range(4)), 1, 2.5e-5)
+        for key in ('lens','sensor_width'):
+            self.check('entrance '+key,abs(getattr(cam.data,key)-e[key]),1,1e-5)
+        for key, xyz in e['tips'].items():
+            self.check('entrance tips',(self.point('Tip | '+key)-V(xyz)).length,1,1e-5)
+
+    def selectors(self, f):
+        moving = 0
+        for i, ((a,b),(reel,words)) in enumerate(zip(self.s['drums']['roll'], self.reels)):
+            rot = reel.rotation_euler.x
+            change = rot-self.previous[i]
+            self.previous[i] = rot
+            if abs(change)>1e-6:
+                moving += 1
+                self.data['reel_motion'][i] += 1
+                self.check('reel off cue or reversed',int(not (a<f<=b and change>0)),f,0)
+            if f<=a or f>=b:
+                expected = 0. if f<=a else (len(words)-1)*math.tau/14
+                self.check('reel rest',abs(rot-expected),f,1e-5)
+                if 165<=f<=990:
+                    label = words[0 if f<=a else -1]
+                    target = (('SIZE','AGE','SPEED') if f<=a else ('PRICE','CAPACITY','TIME ABOARD'))[i]
+                    actual = ' '.join(label.data.body.upper().split())
+                    self.check('selector label',int(actual!=target or label.hide_render or label.color[3]<.95),f,0)
+        self.check('overlapping reels',max(0,moving-1),f,0)
+        if f<=865 or f==1317:
+            for key in self.s['fleet']:
+                tip = self.point('Tip | '+key)
+                for i,(a,b) in enumerate(self.s['drums']['roll']):
+                    if f<=a+9 or f>=b+5:
+                        target = (self.e['tips'] if f<=a+9 else self.s['chosen_tips'])[key][i]
+                        self.check('inactive boat coordinate',abs(tip[i]-target),f,1e-5)
+
+    def arrow(self, name, tail, tip, f):
+        sh, hd = self.o[name+' • shaft'], self.o[name+' • head']
+        self.check(name+' visibility',int(sh.hide_render!=hd.hide_render),f,0)
+        if sh.hide_render:
+            return
+        a,b = sh.matrix_world,hd.matrix_world
+        self.check(name+' endpoints',max((a.translation-tail).length, (b.translation-tip).length,
+                   (a@V((0,0,1))-b@V((0,0,-1))).length),f,2.5e-5)
+        self.report['tested_shafts'] += 1
+
+    def frame(self, f):
+        if f==1:
+            self.opening()
+        self.check('boat grid visibility',int(self.grid.hide_render!=(f>self.s['grid']['window'][1])),f,0)
+        if f<=1340:
+            self.selectors(f)
+        if 1317<=f<=1470:
+            radius = (self.sc.camera.matrix_world.translation-self.point('Tip | houseboat')).length
+            if self.radius is not None:
+                self.check('camera retreat',max(0,radius-self.radius),f,1e-5)
+            if f in (1317,1470):
+                self.data['camera_distance'][f] = radius
+            self.radius = radius
+        self.arrow('Mean',self.F,self.O,f)
+        if f>=1444:
+            original = self.point('Tip | step')
+            self.arrow('Step • original',self.O,original,f)
+            if f>=1472:
+                self.check('step to houseboat',(original-self.point('Tip | houseboat')).length,f,1e-5)
+        if f<min(self.knots):
+            return
+        tail, tip = self.point('Tail | copy'), self.point('Tip | copy')
+        self.arrow('House mean',tail,tip,f)
+        if 1766<=f<=1834:
+            # Identical world angles can look unrelated in perspective. Check what lands on screen.
+            cam = self.sc.camera
+            view = cam.matrix_world.inverted()
+            def screen(p):
+                q=view@p
+                assert q.z<0
+                return V((640,360))+q.xy*(-1280*cam.data.lens/(cam.data.sensor_width*q.z))
+            a,b,c,d = [screen(t) for t in (self.O,original,tail,tip)]
+            self.check('screen angle degrees',math.degrees((b-a).angle(d-c)),f,5.)
+            self.check('step too short',max(0.,110-(b-a).length),f,0.)
+            self.check('copy too short',max(0.,190-(d-c).length),f,0.)
+            for p in (a,b,c,d):
+                self.check('comparison margin',max(0.,64-p.x,p.x-1216,36-p.y,p.y-684),f,0.)
+            if f in (1766,1816,1830,1834):
+                self.data.setdefault('comparison_px',{})[f] = [(b-a).length,(d-c).length]
+        if 1892<=f<=2065:
+            vcam=self.sc.camera.matrix_world.inverted()
+            x,y=vcam@tail,vcam@tip
+            self.check('up and right',int(y.x/(-y.z)<=x.x/(-x.z) or y.y/(-y.z)<=x.y/(-x.z)),f,0)
+            self.check('stale comparison marks',int(any(not self.o['Matched mark | '+k+' '+str(i)].hide_render for k in ['step','copy'] for i in range(3))),f,0)
+        v = tip-tail
+        self.check('copy direction',(v.normalized()-self.H).length,f,5e-5)
+        self.check('house angle degrees',math.degrees(v.angle(self.D)),f,5.)
+        if self.length is not None:
+            self.check('copy shrink',max(0,self.length-v.length),f,2e-6)
+        self.length = v.length
+        if f in self.knots:
+            x,y,r = self.knots[f]
+            expected = self.O-self.D*x+V((1,1,2)).normalized()*y
+            self.check('copy path',(tail-expected).length,f,1e-5)
+            self.check('copy growth',(v-self.H*r).length,f,1e-5)
+            self.data['copy'][f] = dict(travel=(tail-self.O).length,length=v.length)
+            if f==min(self.knots):
+                self.check('copy of original',(tip-original).length,f,1e-5)
+            elif f<max(self.knots):
+                self.check('growth during travel',int(v.length<=self.s['step'] or
+                           (tail-self.O).length<1e-5 or (tail-self.F).length<1e-5),f,0)
+        if f>=max(self.knots):
+            self.check('landed copy',max((tail-self.F).length,abs(v.length-self.s['distance'])),f,1e-5)
+        if f>=2108:
+            self.houses(f,tip)
+
+    def houses(self, f, mean):
+        offsets = []
+        right = V((1,-1,0)).normalized()
+        up = self.H.cross(right).normalized()
+        for i,(x,y) in enumerate(self.s['home_spread']):
+            end = self.point('Tip | Home %02d'%i)
+            self.arrow('House %02d'%i,self.F,end,f)
+            if f>=2236:
+                offsets.append(end-mean)
+                self.check('home placement',(end-mean-right*x-up*y).length,f,1e-5)
+        if f==self.s['frames']:
+            n = len(offsets)
+            self.check('house vector mean',(sum(offsets,V())/n).length,f,1e-5)
+            x = [v.dot(right) for v in offsets]
+            y = [v.dot(up) for v in offsets]
+            det = (sum(a*a for a in x)*sum(b*b for b in y)-sum(a*b for a,b in zip(x,y))**2)/(n*n)
+            self.data['home_covariance_determinant'] = det
+            self.check('two dimensional spread',int(n!=12 or det<1e-10),f,0)
