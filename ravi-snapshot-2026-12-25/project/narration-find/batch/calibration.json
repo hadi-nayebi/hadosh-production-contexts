@@ -1,0 +1,653 @@
+{
+ "reference": "approved-unit-one-voice.mp3",
+ "reference_median_f0": 135.5,
+ "n_beats": 66,
+ "beats": [
+  {
+   "unit": "01",
+   "beat": "B001",
+   "text": "Have you ever wondered how a language model turns words into numbers without losing their meaning?",
+   "syllables": 25,
+   "speech_s": 4.57,
+   "pace": 5.47,
+   "median_f0": 135.5,
+   "end_rise_st": 0.4
+  },
+  {
+   "unit": "01",
+   "beat": "B002",
+   "text": "Suppose I gave you every word in English, and asked you to do one thing.",
+   "syllables": 19,
+   "speech_s": 3.4,
+   "pace": 5.59,
+   "median_f0": 141.9
+  },
+  {
+   "unit": "01",
+   "beat": "B003",
+   "text": "Turn each word into numbers in such a way that a computer could understand what they mean.",
+   "syllables": 23,
+   "speech_s": 4.45,
+   "pace": 5.17,
+   "median_f0": 137.4
+  },
+  {
+   "unit": "01",
+   "beat": "B004",
+   "text": "Where would you begin?",
+   "syllables": 5,
+   "speech_s": 0.97,
+   "pace": 5.15,
+   "median_f0": 141.9,
+   "end_rise_st": -0.4
+  },
+  {
+   "unit": "01",
+   "beat": "B005",
+   "text": "At a few points, we will stop just where that idea runs into trouble.",
+   "syllables": 17,
+   "speech_s": 3.07,
+   "pace": 5.54,
+   "median_f0": 127.9
+  },
+  {
+   "unit": "01",
+   "beat": "B006",
+   "text": "Before the answer appears, try to find the next move.",
+   "syllables": 13,
+   "speech_s": 2.78,
+   "pace": 4.68,
+   "median_f0": 132.4
+  },
+  {
+   "unit": "01",
+   "beat": "B007",
+   "text": "Starting with what you already know about words and numbers, you can discover some of the reasoning behind the language model that researchers at Google built.",
+   "syllables": 41,
+   "speech_s": 7.8,
+   "pace": 5.26,
+   "median_f0": 152.1
+  },
+  {
+   "unit": "01",
+   "beat": "B008",
+   "text": "And the picture you develop here will be one of our tools throughout the rest of the series.",
+   "syllables": 23,
+   "speech_s": 4.09,
+   "pace": 5.62,
+   "median_f0": 138.6
+  },
+  {
+   "unit": "02",
+   "beat": "B010",
+   "text": "Give the computer a four and this list, and it can look up the word yacht.",
+   "syllables": 18,
+   "speech_s": 3.49,
+   "pace": 5.16,
+   "median_f0": 138.6
+  },
+  {
+   "unit": "02",
+   "beat": "B011",
+   "text": "So one number can serve as a name tag.",
+   "syllables": 10,
+   "speech_s": 2.05,
+   "pace": 4.88,
+   "median_f0": 129.7
+  },
+  {
+   "unit": "02",
+   "beat": "B012",
+   "text": "But suppose you only had the numbers. What could they tell you about the meanings of the words?",
+   "syllables": 23,
+   "speech_s": 4.06,
+   "pace": 5.67,
+   "median_f0": 143.5,
+   "end_rise_st": 0.2
+  },
+  {
+   "unit": "02",
+   "beat": "B013",
+   "text": "Look at four and eight. Eight is twice four. Was there anything in the word galleon that meant twice a yacht?",
+   "syllables": 24,
+   "speech_s": 4.5,
+   "pace": 5.33,
+   "median_f0": 139.4,
+   "end_rise_st": -3.7
+  },
+  {
+   "unit": "02",
+   "beat": "B014",
+   "text": "Watch what happens if we trade two labels. Now a canoe is twice a yacht. Did we just discover something about canoes?",
+   "syllables": 30,
+   "speech_s": 4.76,
+   "pace": 6.3,
+   "median_f0": 139.8,
+   "end_rise_st": -2.3
+  },
+  {
+   "unit": "02",
+   "beat": "B015",
+   "text": "We could give anything twice yacht's number by putting its name over eight. That \"twice\" belongs to the numbers, not to the words. The arithmetic relationship was there before we put a single word on the line.",
+   "syllables": 52,
+   "speech_s": 9.31,
+   "pace": 5.59,
+   "median_f0": 139.4
+  },
+  {
+   "unit": "02",
+   "beat": "B016",
+   "text": "Maybe we could choose the numbers more carefully. Suppose we put these three vessels in order by size. Now farther right means larger.",
+   "syllables": 32,
+   "speech_s": 6.32,
+   "pace": 5.06,
+   "median_f0": 134.7
+  },
+  {
+   "unit": "02",
+   "beat": "B017",
+   "text": "But a galleon also brings to mind an earlier era. Where on this size line could you move it to show that?",
+   "syllables": 26,
+   "speech_s": 4.99,
+   "pace": 5.21,
+   "median_f0": 142.7,
+   "end_rise_st": 6.2
+  },
+  {
+   "unit": "02",
+   "beat": "B018",
+   "text": "Move it left and the size number gets smaller. Move it right and it gets larger. Both moves change what we're saying about size.",
+   "syllables": 29,
+   "speech_s": 6.23,
+   "pace": 4.65,
+   "median_f0": 138.6
+  },
+  {
+   "unit": "02",
+   "beat": "B019",
+   "text": "So one number can identify a word. And if we assign the numbers by one property, their order can express one aspect of meaning.",
+   "syllables": 36,
+   "speech_s": 6.85,
+   "pace": 5.26,
+   "median_f0": 136.3
+  },
+  {
+   "unit": "02",
+   "beat": "B020",
+   "text": "We want to build a map of meaning for all words. What could we add to represent the galleon's size and era independently?",
+   "syllables": 32,
+   "speech_s": 6.09,
+   "pace": 5.25,
+   "median_f0": 130.1,
+   "end_rise_st": 0.55
+  },
+  {
+   "unit": "03",
+   "beat": "B022",
+   "text": "Think about the galleon. On our line, we had a place for it among the larger boats. Where could we move it to show its history?",
+   "syllables": 32,
+   "speech_s": 5.71,
+   "pace": 5.6,
+   "median_f0": 131.6,
+   "end_rise_st": 4.0
+  },
+  {
+   "unit": "03",
+   "beat": "B023",
+   "text": "Let's use the space above the line for boats whose designs go back a long way, and the space below for more recent designs.",
+   "syllables": 29,
+   "speech_s": 6.25,
+   "pace": 4.64,
+   "median_f0": 135.5
+  },
+  {
+   "unit": "03",
+   "beat": "B024",
+   "text": "What about a yacht? Picture one with a modern design, about as big as the galleon. Where would it go?",
+   "syllables": 26,
+   "speech_s": 4.87,
+   "pace": 5.34,
+   "median_f0": 132.4,
+   "end_rise_st": 2.0
+  },
+  {
+   "unit": "03",
+   "beat": "B025",
+   "text": "And where would you put a runabout? It's a small motorboat, so it belongs on the modern side with the yacht, over toward the smaller boats.",
+   "syllables": 35,
+   "speech_s": 5.66,
+   "pace": 6.18,
+   "median_f0": 143.5
+  },
+  {
+   "unit": "03",
+   "beat": "B026",
+   "text": "On the line, we could arrange these boats by size. On the plane, we can see how they compare both size and history.",
+   "syllables": 27,
+   "speech_s": 5.87,
+   "pace": 4.6,
+   "median_f0": 131.6
+  },
+  {
+   "unit": "03",
+   "beat": "B027",
+   "text": "Now draw an arrow from the center to each word. Unlike a single number, two numbers start to point in a direction. And a direction fits words and their meanings better than a single value.",
+   "syllables": 48,
+   "speech_s": 8.88,
+   "pace": 5.41,
+   "median_f0": 140.3
+  },
+  {
+   "unit": "03",
+   "beat": "B028",
+   "text": "Think about a canoe and a kayak. Both are small boats with long histories. Which way would their arrows point?",
+   "syllables": 24,
+   "speech_s": 5.08,
+   "pace": 4.72,
+   "median_f0": 137.0,
+   "end_rise_st": 1.2
+  },
+  {
+   "unit": "03",
+   "beat": "B029",
+   "text": "They point almost the same way. Now look at the yacht. It's larger, and its design is more recent. Its arrow points a different way.",
+   "syllables": 32,
+   "speech_s": 6.64,
+   "pace": 4.82,
+   "median_f0": 137.0
+  },
+  {
+   "unit": "03",
+   "beat": "B030",
+   "text": "With one number, we could only say bigger or smaller. With a direction, we can see that the canoe and kayak are alike in more than one way: in size and in history.",
+   "syllables": 42,
+   "speech_s": 8.25,
+   "pace": 5.09,
+   "median_f0": 142.7
+  },
+  {
+   "unit": "03",
+   "beat": "B031",
+   "text": "Let's add a few more vessel words.",
+   "syllables": 8,
+   "speech_s": 1.79,
+   "pace": 4.47,
+   "median_f0": 137.8
+  },
+  {
+   "unit": "03",
+   "beat": "B032",
+   "text": "The canoe and kayak pointed almost the same way. Their direction gave us a clue to their meaning. Now look at the canoe and the hovercraft. Their arrows point almost opposite ways. Yet both are boats.",
+   "syllables": 47,
+   "speech_s": 10.73,
+   "pace": 4.38,
+   "median_f0": 137.8
+  },
+  {
+   "unit": "03",
+   "beat": "B033",
+   "text": "Let's keep that picture for later. Now, back to the tray. Can you spot another pair whose arrows point in similar directions?",
+   "syllables": 31,
+   "speech_s": 6.17,
+   "pace": 5.02,
+   "median_f0": 141.1,
+   "end_rise_st": 1.0
+  },
+  {
+   "unit": "03",
+   "beat": "B034",
+   "text": "Look at houseboat and speedboat. Their arrows point almost the same way. Which one would you expect to move faster?",
+   "syllables": 27,
+   "speech_s": 5.3,
+   "pace": 5.09,
+   "median_f0": 136.3,
+   "end_rise_st": -0.2
+  },
+  {
+   "unit": "03",
+   "beat": "B035.1",
+   "text": "So speed needs its own direction, perpendicular to both. Can you find it?",
+   "syllables": 19,
+   "speech_s": 3.28,
+   "pace": 5.79,
+   "median_f0": 133.9,
+   "end_rise_st": 0.01
+  },
+  {
+   "unit": "03",
+   "beat": "B035",
+   "text": "They're similar in size and history, but the speedboat is faster. Where could that show on this map? Slide the speedboat across the tray. Its size or history changes.",
+   "syllables": 40,
+   "speech_s": 7.23,
+   "pace": 5.53,
+   "median_f0": 139.4
+  },
+  {
+   "unit": "04",
+   "beat": "B037",
+   "text": "Let this grid mark a reference speed. The speedboat points above it. The slower houseboat points below.",
+   "syllables": 25,
+   "speech_s": 4.88,
+   "pace": 5.12,
+   "median_f0": 133.9
+  },
+  {
+   "unit": "04",
+   "beat": "B038",
+   "text": "Watch the speedboat rise. Its mark on the tray stays put. Speed changes without touching size or history.",
+   "syllables": 24,
+   "speech_s": 5.12,
+   "pace": 4.69,
+   "median_f0": 143.5
+  },
+  {
+   "unit": "04",
+   "beat": "B039",
+   "text": "What would our map look like if we gave every vessel a number for speed?",
+   "syllables": 19,
+   "speech_s": 3.6,
+   "pace": 5.28,
+   "median_f0": 136.3,
+   "end_rise_st": 0.4
+  },
+  {
+   "unit": "04",
+   "beat": "B040",
+   "text": "Let's keep a picture of this pattern, too.",
+   "syllables": 10,
+   "speech_s": 1.66,
+   "pace": 6.02,
+   "median_f0": 140.3
+  },
+  {
+   "unit": "04",
+   "beat": "B041",
+   "text": "Which two arrows still point almost the same way?",
+   "syllables": 11,
+   "speech_s": 2.59,
+   "pace": 4.25,
+   "median_f0": 120.7,
+   "end_rise_st": -2.0
+  },
+  {
+   "unit": "04",
+   "beat": "B042",
+   "text": "Look at the houseboat and the cutter.",
+   "syllables": 10,
+   "speech_s": 1.72,
+   "pace": 5.81,
+   "median_f0": 146.9
+  },
+  {
+   "unit": "04",
+   "beat": "B043",
+   "text": "This cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed.",
+   "syllables": 26,
+   "speech_s": 5.62,
+   "pace": 4.63,
+   "median_f0": 134.7
+  },
+  {
+   "unit": "04",
+   "beat": "B044",
+   "text": "But the houseboat was designed to be a home. Where does that purpose show up?",
+   "syllables": 19,
+   "speech_s": 3.08,
+   "pace": 6.17,
+   "median_f0": 134.7,
+   "end_rise_st": 5.05
+  },
+  {
+   "unit": "04",
+   "beat": "B045",
+   "text": "Move it this way, and its size changes. This way changes its history. Lift it, and its speed changes.",
+   "syllables": 24,
+   "speech_s": 4.78,
+   "pace": 5.02,
+   "median_f0": 154.7
+  },
+  {
+   "unit": "04",
+   "beat": "B046",
+   "text": "To give purpose a direction of its own, we'd need a fourth number.",
+   "syllables": 17,
+   "speech_s": 2.83,
+   "pace": 6.01,
+   "median_f0": 141.9
+  },
+  {
+   "unit": "04",
+   "beat": "B047",
+   "text": "Where could its arrow go? There's no direction left in this room that's perpendicular to all three.",
+   "syllables": 25,
+   "speech_s": 4.09,
+   "pace": 6.11,
+   "median_f0": 141.9
+  },
+  {
+   "unit": "04",
+   "beat": "B048",
+   "text": "Let's step inside the computer and look at our map another way.",
+   "syllables": 17,
+   "speech_s": 2.75,
+   "pace": 6.18,
+   "median_f0": 127.1
+  },
+  {
+   "unit": "05",
+   "beat": "B049",
+   "text": "Remember this photograph? We gave each boat word two numbers, one for size and one for history. Together they gave each word a direction.",
+   "syllables": 35,
+   "speech_s": 6.39,
+   "pace": 5.48,
+   "median_f0": 133.9
+  },
+  {
+   "unit": "05",
+   "beat": "B050",
+   "text": "Then we gave speed its own axis. That third number lifted some arrows above the plane and sent others below it.",
+   "syllables": 28,
+   "speech_s": 5.43,
+   "pace": 5.16,
+   "median_f0": 137.4
+  },
+  {
+   "unit": "05",
+   "beat": "B051",
+   "text": "Here, each boat sits at the tip of its arrow. Size, history, and speed show how one differs from the next. But what makes them all boats?",
+   "syllables": 32,
+   "speech_s": 6.52,
+   "pace": 4.91,
+   "median_f0": 141.9,
+   "end_rise_st": -0.45
+  },
+  {
+   "unit": "05",
+   "beat": "B052.1",
+   "text": "Look closer. Keep the tips where they are, and follow the arrows back. They don't start here. Their origin is much, much farther away.",
+   "syllables": 31,
+   "speech_s": 5.88,
+   "pace": 5.27,
+   "median_f0": 133.9
+  },
+  {
+   "unit": "05",
+   "beat": "B052",
+   "text": "What they share needs one more direction, perpendicular to all three. In the workshop there was no room for it. In here, there is.",
+   "syllables": 31,
+   "speech_s": 5.87,
+   "pace": 5.28,
+   "median_f0": 135.5
+  },
+  {
+   "unit": "05",
+   "beat": "B053.1",
+   "text": "There are two ways to draw these arrows. As straight lines from the distant origin. Or bend them at the local origin. Their fourth coordinate is identical. Here we magnify the differences in the other three. We'll stay with the straight lines, and bring the local view back when we need it.",
+   "syllables": 73,
+   "speech_s": 11.96,
+   "pace": 6.1,
+   "median_f0": 135.1
+  },
+  {
+   "unit": "05",
+   "beat": "B053",
+   "text": "From the side, most of each arrow runs together.",
+   "syllables": 12,
+   "speech_s": 2.15,
+   "pace": 5.58,
+   "median_f0": 138.6
+  },
+  {
+   "unit": "05",
+   "beat": "B054",
+   "text": "On the tray, those tips looked far apart, as if each boat pointed its own way. From here, they point almost the same way.",
+   "syllables": 27,
+   "speech_s": 5.52,
+   "pace": 4.89,
+   "median_f0": 133.1
+  },
+  {
+   "unit": "05",
+   "beat": "B055",
+   "text": "This middle arrow is their average. Here in concept space, it stands for what makes a boat a boat. Let's make up a word for it. Boatness. We usually add \"ness\" to adjectives. Kind becomes kindness. Dark becomes darkness. But boat is a noun. We just made up a word, and somehow you understood it. We'll come back to that.",
+   "syllables": 82,
+   "speech_s": 15.54,
+   "pace": 5.28,
+   "median_f0": 136.3
+  },
+  {
+   "unit": "05",
+   "beat": "B056",
+   "text": "Now look back down that arrow, toward the local origin. As the shafts line up, the pattern from our second photograph comes back into view.",
+   "syllables": 36,
+   "speech_s": 6.63,
+   "pace": 5.43,
+   "median_f0": 135.5
+  },
+  {
+   "unit": "06",
+   "beat": "B057",
+   "text": "Our workshop map had a limit. The houseboat and the cutter came close on size, age, and speed.",
+   "syllables": 23,
+   "speech_s": 4.51,
+   "pace": 5.1,
+   "median_f0": 132.4
+  },
+  {
+   "unit": "06",
+   "beat": "B058",
+   "text": "One was designed to be a home. The other was built to patrol. Where could we put that difference on our three axes?",
+   "syllables": 29,
+   "speech_s": 5.78,
+   "pace": 5.02,
+   "median_f0": 139.8,
+   "end_rise_st": -2.6
+  },
+  {
+   "unit": "06",
+   "beat": "B059.1",
+   "text": "So let's choose a different three.",
+   "syllables": 8,
+   "speech_s": 1.31,
+   "pace": 6.11,
+   "median_f0": 137.8
+  },
+  {
+   "unit": "06",
+   "beat": "B059",
+   "text": "We could describe these boats with many more properties. We chose three because we can picture three dimensions at once.",
+   "syllables": 28,
+   "speech_s": 4.85,
+   "pace": 5.77,
+   "median_f0": 141.1
+  },
+  {
+   "unit": "06",
+   "beat": "B060",
+   "text": "Try price, how much a boat can carry, and the time people spend on board. Together, they turn boats with similar uses toward similar directions.",
+   "syllables": 37,
+   "speech_s": 6.44,
+   "pace": 5.75,
+   "median_f0": 138.6
+  },
+  {
+   "unit": "06",
+   "beat": "B061",
+   "text": "Some boats carry goods. Others are built for sport or patrol. A cruise ship and a houseboat both make room for people to stay aboard.",
+   "syllables": 32,
+   "speech_s": 6.28,
+   "pace": 5.1,
+   "median_f0": 140.7
+  },
+  {
+   "unit": "06",
+   "beat": "B062",
+   "text": "Look at the houseboat. That little step from the tip of boatness sets it apart. Where does that direction come from?",
+   "syllables": 28,
+   "speech_s": 4.35,
+   "pace": 6.44,
+   "median_f0": 147.7,
+   "end_rise_st": -3.9
+  },
+  {
+   "unit": "06",
+   "beat": "B063",
+   "text": "Let's take a copy of that little step back to the common origin. As the copy grows, it still points the same way.",
+   "syllables": 29,
+   "speech_s": 5.57,
+   "pace": 5.21,
+   "median_f0": 129.4
+  },
+  {
+   "unit": "06",
+   "beat": "B064",
+   "text": "That step points toward the idea of a house. It is part of what makes the houseboat a boat you can live on.",
+   "syllables": 28,
+   "speech_s": 4.41,
+   "pace": 6.35,
+   "median_f0": 141.1
+  },
+  {
+   "unit": "06",
+   "beat": "B065",
+   "text": "As we draw closer, the house arrow resolves into a cluster. The direction we followed was its average.",
+   "syllables": 29,
+   "speech_s": 4.55,
+   "pace": 6.37,
+   "median_f0": 143.5
+  }
+ ],
+ "unit_pace": {
+  "01": 5.33,
+  "02": 5.32,
+  "03": 5.09,
+  "04": 5.31,
+  "05": 5.38,
+  "06": 5.64
+ },
+ "bands": {
+  "beat_pace": [
+   4.6,
+   6.28
+  ],
+  "beat_pace_minmax": [
+   4.25,
+   6.44
+  ],
+  "take_pace": [
+   5.09,
+   5.64
+  ],
+  "beat_f0_st_vs_ref": [
+   -0.78,
+   1.3
+  ],
+  "adjacent_beat_pitch_drift_st_p95": 2.4,
+  "question_end_rise_st": [
+   -3.9,
+   0.2,
+   6.2
+  ],
+  "n_questions": 19
+ }
+}

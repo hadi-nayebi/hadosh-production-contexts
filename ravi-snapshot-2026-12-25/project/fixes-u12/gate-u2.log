@@ -1,0 +1,70 @@
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit2-ravi-v1/work/project/opening/Picture-02-FIX1.blend"
+INFO frame_dump u2: grids [], arrows 2, covers 12, points 80, frames 2748 (step 1)
+INFO eval mode fcurve
+INFO frame_dump f1 (1/2748)
+INFO frame_dump f101 (101/2748)
+INFO frame_dump f201 (201/2748)
+INFO frame_dump f301 (301/2748)
+INFO frame_dump f401 (401/2748)
+INFO frame_dump f501 (501/2748)
+INFO frame_dump f601 (601/2748)
+INFO frame_dump f701 (701/2748)
+INFO frame_dump f801 (801/2748)
+INFO frame_dump f901 (901/2748)
+INFO frame_dump f1001 (1001/2748)
+INFO frame_dump f1101 (1101/2748)
+INFO frame_dump f1201 (1201/2748)
+INFO frame_dump f1301 (1301/2748)
+INFO frame_dump f1401 (1401/2748)
+INFO frame_dump f1501 (1501/2748)
+INFO frame_dump f1601 (1601/2748)
+INFO frame_dump f1701 (1701/2748)
+INFO frame_dump f1801 (1801/2748)
+INFO frame_dump f1901 (1901/2748)
+INFO frame_dump f2001 (2001/2748)
+INFO frame_dump f2101 (2101/2748)
+INFO frame_dump f2201 (2201/2748)
+INFO frame_dump f2301 (2301/2748)
+INFO frame_dump f2401 (2401/2748)
+INFO frame_dump f2501 (2501/2748)
+INFO frame_dump f2601 (2601/2748)
+INFO frame_dump f2701 (2701/2748)
+PASS G0 sampling: 2748 frames f1-2748, 0 unsampled
+WAIVED G10 no subject window in the spec; arrows on with no grid at f1614-1710 (Unit 2 is the number line: no origin grid exists in the scene (0 grid objects, scouted Dec 24) and the gold arrow runs along the size line, not from an origin hub; the first grid is Unit 3's plane. G10 grid life has no subject.)
+FAIL G11 cover B013 | Card galleon has no rect on any sampled frame: its clearance is unchecked
+FAIL G11 cover B013 | Card yacht has no rect on any sampled frame: its clearance is unchecked
+FAIL G11 cover ID | canoe plaque has no rect on any sampled frame: its clearance is unchecked
+FAIL G11 cover ID | galleon plaque has no rect on any sampled frame: its clearance is unchecked
+FAIL G11 cover Trade | galleon plaque has no rect on any sampled frame: its clearance is unchecked
+FAIL G11 cover Trade | yacht plaque has no rect on any sampled frame: its clearance is unchecked
+FAIL G11 point Porcelain pin.043 has no rect on any sampled frame: its clearance is unchecked
+FAIL G11 point Porcelain pin.044 has no rect on any sampled frame: its clearance is unchecked
+FAIL G11 point Porcelain pin.045 has no rect on any sampled frame: its clearance is unchecked
+FAIL G11 point Porcelain pin.046 has no rect on any sampled frame: its clearance is unchecked
+FAIL G11 point Porcelain pin.047 has no rect on any sampled frame: its clearance is unchecked
+FAIL G11 point Porcelain pin.048 has no rect on any sampled frame: its clearance is unchecked
+FAIL G11 point Porcelain pin.061 has no rect on any sampled frame: its clearance is unchecked
+FAIL G11 point Porcelain pin.062 has no rect on any sampled frame: its clearance is unchecked
+FAIL G11 point Porcelain pin.063 has no rect on any sampled frame: its clearance is unchecked
+FAIL G11 cards/models/labels vs tips/pins/balls, 12 covers x 80 points: 24 failing pairs: Ordinal | yacht plaque vs Porcelain pin.070 -26.9 px at f2252 (overlap settled f1559-1560, f1564, f1567, f1570, f1572, f1574-2258; overlap moving f1555-1558, f1561-1563, f1565-1566, f1568-1569, f1571, f1573; clearance settled f2259-2261); Ordinal | yacht plaque vs Porcelain pin.071 -25.5 px at f2252 (overlap settled f1559-1560, f1564, f1567, f1570, f1572, f1574-2258; overlap moving f1555-1558, f1561-1563, f1565-1566, f1568-1569, f1571, f1573; clearance settled f2259-2261); Ordinal | galleon plaque vs Porcelain pin.064 -23.4 px at f1945 (overlap settled f1956-2006; overlap moving f1576, f1938-1955, f2007-2020); Ordinal | galleon plaque vs Porcelain pin.065 -23.4 px at f1945 (overlap settled f1956-2006; overlap moving f1576, f1938-1955, f2007-2020); Ordinal | galleon plaque vs Porcelain pin.066 -23.4 px at f1945 (overlap settled f1956-2006; overlap moving f1576, f1938-1955, f2007-2020); Ordinal | galleon plaque vs Porcelain pin.067 -23.4 px at f1945 (overlap settled f1956-2006; overlap moving f1576, f1938-1955, f2007-2020); Ordinal | galleon plaque vs Porcelain pin.068 -23.4 px at f1945 (overlap settled f1956-2006; overlap moving f1576, f1938-1955, f2007-2020); Ordinal | galleon plaque vs Porcelain pin.069 -23.4 px at f1945 (overlap settled f1956-2006; overlap moving f1576, f1938-1955, f2007-2020) ...
+OVERALL G0+G8-G11 FAIL failed: G11
+
+===== G1-G7/W (always run with the gate)
+INFO read f1 (1/2748)
+INFO read f201 (201/2748)
+INFO read f401 (401/2748)
+INFO read f601 (601/2748)
+INFO read f801 (801/2748)
+INFO read f1001 (1001/2748)
+INFO read f1201 (1201/2748)
+INFO read f1401 (1401/2748)
+INFO read f1601 (1601/2748)
+INFO read f1801 (1801/2748)
+INFO read f2001 (2001/2748)
+INFO read f2201 (2201/2748)
+INFO read f2401 (2401/2748)
+INFO read f2601 (2601/2748)
+INFO W objects checked 837, violations 0, flags 0
+OVERALL PASS 
+GATE RESULT FAIL failed: G11

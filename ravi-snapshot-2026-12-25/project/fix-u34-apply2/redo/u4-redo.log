@@ -1,0 +1,12 @@
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v5-final.blend"
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v7.blend"
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/fix-u34-apply2/redo/u4_redo.py", line 163, in <module>
+    assert not hid or max(hid)[0]<1e-3, R['J16_len_when_hidden']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [nan, 1000]
+
+Error: script failed, file: 'fix-u34-apply2/redo/u4_redo.py', exiting.
+
+Blender quit

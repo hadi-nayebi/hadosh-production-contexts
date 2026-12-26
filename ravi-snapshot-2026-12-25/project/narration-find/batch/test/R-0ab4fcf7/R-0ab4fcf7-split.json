@@ -1,0 +1,45 @@
+{
+ "request": "R-0ab4fcf7",
+ "take": "0ab4fcf7_aaVegS6_5FS00JlaSXED4.wav",
+ "sr": 24000,
+ "asr_words": 26,
+ "locked_words": 26,
+ "matched": 25,
+ "dropped_silent": [],
+ "cuts": [
+  {
+   "after": "s0",
+   "status": "OK",
+   "t": 1.68,
+   "gap": 0.58,
+   "floor_db": -65.5
+  }
+ ],
+ "beats": [
+  {
+   "beat": "s0",
+   "file": "/home/hatch/workspace/projects/section-zero-blender/narration-find/batch/test/R-0ab4fcf7/s0.wav",
+   "start": 0.0,
+   "end": 1.68,
+   "dur": 1.68,
+   "asr": "and where would you put a runabout",
+   "status": "PASS",
+   "diff": []
+  },
+  {
+   "beat": "s1",
+   "pass1": [
+    "- the",
+    "+ a"
+   ],
+   "file": "/home/hatch/workspace/projects/section-zero-blender/narration-find/batch/test/R-0ab4fcf7/s1.wav",
+   "start": 1.68,
+   "end": 7.16,
+   "dur": 5.48,
+   "asr": "its a small motorboat so it belongs on the modern side with the yacht over toward the smaller boats",
+   "status": "PASS",
+   "diff": []
+  }
+ ],
+ "ok": true
+}

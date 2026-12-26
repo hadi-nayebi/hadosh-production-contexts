@@ -1,0 +1,2796 @@
+[
+ {
+  "unit": 7,
+  "beat": "B066",
+  "locked": "At the tip of the house arrow, we have a local map again. Just like the boats, homes spread out by floor area and age.",
+  "cls": "partial",
+  "whole": [
+   0.81,
+   "GH-dec10:B066.wav",
+   "At the tip of the house arrow, we have a local map again. We can compare homes by floor area and age."
+  ],
+  "sent": [
+   [
+    1.0,
+    "GH-dec10:B066.wav",
+    "At the tip of the house arrow, we have a local map again.",
+    "At the tip of the house arrow, we have a local map again."
+   ],
+   [
+    0.57,
+    "GH-dec10:B066.wav",
+    "Just like the boats, homes spread out by floor area and age.",
+    "We can compare homes by floor area and age."
+   ]
+  ]
+ },
+ {
+  "unit": 7,
+  "beat": "B067",
+  "locked": "A timber cabin and a stone cottage land close together. Same size, same age. What would tell them apart?",
+  "cls": "missing",
+  "whole": [
+   0.29,
+   "GH-dec10:B076.wav",
+   "We can read the house map the same way. A timber cabin and a stone manner both share the direction for house."
+  ],
+  "sent": [
+   [
+    0.52,
+    "GH-dec10:B076.wav",
+    "A timber cabin and a stone cottage land close together.",
+    "A timber cabin and a stone manner both share the direction for house."
+   ],
+   [
+    0.5,
+    "GH-dec10:B093.wav",
+    "Same size, same age.",
+    "Same vessel, same water."
+   ],
+   [
+    0.57,
+    "GH-dec10:B067.wav",
+    "What would tell them apart?",
+    "What third property would help us tell homes apart?"
+   ]
+  ]
+ },
+ {
+  "unit": 7,
+  "beat": "B068",
+  "locked": "Give each home a third number: what it's built from. Wood, brick, or stone changes its price and how long it lasts.",
+  "cls": "missing",
+  "whole": [
+   0.27,
+   "GH-dec10:B068.wav",
+   "Wood, brick, and stone can be sorted by price or by how long they last."
+  ],
+  "sent": [
+   [
+    0.24,
+    "GH-dec10:B080.wav",
+    "Give each home a third number: what it's built from.",
+    "These are a few examples from English."
+   ],
+   [
+    0.37,
+    "GH-dec10:B068.wav",
+    "Wood, brick, or stone changes its price and how long it lasts.",
+    "Wood, brick, and stone can be sorted by price or by how long they last."
+   ]
+  ]
+ },
+ {
+  "unit": 7,
+  "beat": "B068.1",
+  "locked": "Now the cabin and the cottage pull apart. And homes built from the same material start to point together.",
+  "cls": "missing",
+  "whole": [
+   0.22,
+   "GH-dec10:B073.wav",
+   "The houseboat pointed us toward homes. The cutter has a different purpose. Where does the cutter step point?"
+  ],
+  "sent": [
+   [
+    0.35,
+    "GH-dec10:B098.wav",
+    "Now the cabin and the cottage pull apart.",
+    "The next two follow the coast and the river."
+   ],
+   [
+    0.27,
+    "GH-dec10:B074.wav",
+    "And homes built from the same material start to point together.",
+    "At the same starting point, the cutter step points toward patrol."
+   ]
+  ]
+ },
+ {
+  "unit": 7,
+  "beat": "B071",
+  "locked": "Pulling back from the house local space, the arrows draw together into the shared direction for house.",
+  "cls": "missing",
+  "whole": [
+   0.39,
+   "GH-dec10:B071.wav",
+   "Pull back from the homes. Their arrows draw together again and the direction they share comes back into view."
+  ],
+  "sent": [
+   [
+    0.27,
+    "GH-dec10:B071.wav",
+    "Pulling back from the house local space, the arrows draw together into the shared direction for house.",
+    "Pull back from the homes."
+   ]
+  ]
+ },
+ {
+  "unit": 7,
+  "beat": "B072",
+  "locked": "From here, boats and houses trace back to one origin.",
+  "cls": "missing",
+  "whole": [
+   0.31,
+   "GH-dec10:B072.wav",
+   "From this distance, the individual homes almost overlap. We can trace their shared direction back to the same origin as the boats."
+  ],
+  "sent": [
+   [
+    0.33,
+    "GH-dec10:B072.wav",
+    "From here, boats and houses trace back to one origin.",
+    "We can trace their shared direction back to the same origin as the boats."
+   ]
+  ]
+ },
+ {
+  "unit": 7,
+  "beat": "B073",
+  "locked": "The boat map left steps too. The houseboat's step pointed toward house. The cutter's points toward patrol, and the others toward sport and transport.",
+  "cls": "missing",
+  "whole": [
+   0.35,
+   "GH-dec10:B074.wav",
+   "At the same starting point, the cutter step points toward patrol. Its job explains the difference."
+  ],
+  "sent": [
+   [
+    0.36,
+    "GH-dec10:B092.wav",
+    "The boat map left steps too.",
+    "The definition describes a boat."
+   ],
+   [
+    0.5,
+    "GH-dec10:B073.wav",
+    "The houseboat's step pointed toward house.",
+    "The houseboat pointed us toward homes."
+   ],
+   [
+    0.42,
+    "GH-dec10:B082.wav",
+    "The cutter's points toward patrol, and the others toward sport and transport.",
+    "Patrol, Sport, and Transport cluster together too."
+   ]
+  ]
+ },
+ {
+  "unit": 7,
+  "beat": "B075.1",
+  "locked": "So inside one category, smaller directions sort things into kinds.",
+  "cls": "missing",
+  "whole": [
+   0.63,
+   "Drive-arcv4:B075a_voice.wav",
+   "Inside one family, smaller directions sort out the kinds."
+  ],
+  "sent": [
+   [
+    0.63,
+    "Drive-arcv4:B075a_voice.wav",
+    "So inside one category, smaller directions sort things into kinds.",
+    "Inside one family, smaller directions sort out the kinds."
+   ]
+  ]
+ },
+ {
+  "unit": 7,
+  "beat": "B076",
+  "locked": "But the differences we saw up close don't vanish. Each material leaves a small step of its own: a direction for wood, for brick, for stone.",
+  "cls": "missing",
+  "whole": [
+   0.32,
+   "GH-dec10:B077.wav",
+   "The materials set them apart. Follow those small differences and we find directions for wood, brick, and stone."
+  ],
+  "sent": [
+   [
+    0.22,
+    "GH-dec10:B097.wav",
+    "But the differences we saw up close don't vanish.",
+    "The keeper saw it and knew where to land."
+   ],
+   [
+    0.35,
+    "GH-dec10:B088.wav",
+    "Each material leaves a small step of its own: a direction for wood, for brick, for stone.",
+    "Each word brings its own direction."
+   ]
+  ]
+ },
+ {
+  "unit": 7,
+  "beat": "B078",
+  "locked": "Size, age, and speed join them, each with a direction of its own.",
+  "cls": "missing",
+  "whole": [
+   0.25,
+   "GH-dec10:B078.wav",
+   "Size and age can have directions too, so can location or speed the third number we gave each boat."
+  ],
+  "sent": [
+   [
+    0.32,
+    "GH-dec10:B088.wav",
+    "Size, age, and speed join them, each with a direction of its own.",
+    "Each word brings its own direction."
+   ]
+  ]
+ },
+ {
+  "unit": 7,
+  "beat": "B079",
+  "locked": "Together, these directions make our concept space. And there's room for many more.",
+  "cls": "missing",
+  "whole": [
+   0.39,
+   "GH-dec10:B079.wav",
+   "This is our concept space. We chose three directions for this view of the houses. The concept space has room for many more"
+  ],
+  "sent": [
+   [
+    0.5,
+    "GH-dec10:B079.wav",
+    "Together, these directions make our concept space.",
+    "This is our concept space."
+   ],
+   [
+    0.57,
+    "GH-dec10:B079.wav",
+    "And there's room for many more.",
+    "The concept space has room for many more"
+   ]
+  ]
+ },
+ {
+  "unit": 7,
+  "beat": "B081",
+  "locked": "Now the directions regroup. Wood and stone come from nature. Boats, houses, and bricks are things people make. Size, age, and speed are how we describe them.",
+  "cls": "partial",
+  "whole": [
+   0.55,
+   "GH-dec10:B081.wav",
+   "Wood and stone come from nature. We make houses and bricks. Size and speed give us ways to describe things."
+  ],
+  "sent": [
+   [
+    0.4,
+    "GH-dec10:B095.wav",
+    "Now the directions regroup.",
+    "Now, the boat has done something."
+   ],
+   [
+    1.0,
+    "GH-dec10:B081.wav",
+    "Wood and stone come from nature.",
+    "Wood and stone come from nature."
+   ],
+   [
+    0.46,
+    "GH-dec10:B081.wav",
+    "Boats, houses, and bricks are things people make.",
+    "We make houses and bricks."
+   ],
+   [
+    0.44,
+    "GH-dec10:B081.wav",
+    "Size, age, and speed are how we describe them.",
+    "Size and speed give us ways to describe things."
+   ]
+  ]
+ },
+ {
+  "unit": 7,
+  "beat": "B082",
+  "locked": "Patrol, sport, and transport gather too. They're things people do.",
+  "cls": "missing",
+  "whole": [
+   0.64,
+   "GH-dec10:B082.wav",
+   "Patrol, Sport, and Transport cluster together too. Each describes something people do."
+  ],
+  "sent": [
+   [
+    0.77,
+    "GH-dec10:B082.wav",
+    "Patrol, sport, and transport gather too.",
+    "Patrol, Sport, and Transport cluster together too."
+   ],
+   [
+    0.44,
+    "GH-dec10:B082.wav",
+    "They're things people do.",
+    "Each describes something people do."
+   ]
+  ]
+ },
+ {
+  "unit": 8,
+  "beat": "B079.1",
+  "locked": "Now add every concept we know, each with a direction of its own.",
+  "cls": "missing",
+  "whole": [
+   0.53,
+   "Drive-arcv4:B079a_voice.wav",
+   "Now add every concept we know. Keep only where each arrow points, the tips cover a ball."
+  ],
+  "sent": [
+   [
+    0.63,
+    "Drive-arcv4:B079a_voice.wav",
+    "Now add every concept we know, each with a direction of its own.",
+    "Now add every concept we know."
+   ]
+  ]
+ },
+ {
+  "unit": 8,
+  "beat": "B079.2",
+  "locked": "Together, they shape a ball. Not an ordinary ball: a hypersphere.",
+  "cls": "missing",
+  "whole": [
+   0.21,
+   "GH-dec10:B089.wav",
+   "Together, they point back toward the same idea."
+  ],
+  "sent": [
+   [
+    0.31,
+    "GH-dec10:B089.wav",
+    "Together, they shape a ball.",
+    "Together, they point back toward the same idea."
+   ],
+   [
+    0.22,
+    "Drive-arcv4:B094d_voice.wav",
+    "Not an ordinary ball: a hypersphere.",
+    "It's a sketch."
+   ]
+  ]
+ },
+ {
+  "unit": 8,
+  "beat": "B079.3",
+  "locked": "Remember giving every word one number? Language models like GPT, the model behind ChatGPT, give every word, or piece of a word, about twelve thousand. Each number is its own direction, and almost all of them are perpendicular.",
+  "cls": "missing",
+  "whole": [
+   0.18,
+   "Drive-arcv4:B094e_voice.wav",
+   "Remember, Boatness? A rare word. But Boat is a token, Ness is a token, and their directions simply add"
+  ],
+  "sent": [
+   [
+    0.33,
+    "Drive-arcv4:B094j_voice.wav",
+    "Remember giving every word one number?",
+    "Every nest points one far way."
+   ],
+   [
+    0.22,
+    "GH-dec10:B083.wav",
+    "Language models like GPT, the model behind ChatGPT, give every word, or piece of a word, about twelve thousand.",
+    "We've been following the idea of a boat."
+   ],
+   [
+    0.42,
+    "GH-dec10:B088.wav",
+    "Each number is its own direction, and almost all of them are perpendicular.",
+    "Each word brings its own direction."
+   ]
+  ]
+ },
+ {
+  "unit": 8,
+  "beat": "B079.4",
+  "locked": "From out here, each arrow shows up as a single point, where it reaches the surface.",
+  "cls": "missing",
+  "whole": [
+   0.18,
+   "Drive-arcv4:B079a_voice.wav",
+   "Now add every concept we know. Keep only where each arrow points, the tips cover a ball."
+  ],
+  "sent": [
+   [
+    0.22,
+    "Drive-arcv4:B079a_voice.wav",
+    "From out here, each arrow shows up as a single point, where it reaches the surface.",
+    "Keep only where each arrow points, the tips cover a ball."
+   ]
+  ]
+ },
+ {
+  "unit": 8,
+  "beat": "B079.5",
+  "locked": "But every arrow is a whole path through those twelve thousand dimensions. Where it begins, and the local maps it passes through on the way, stay hidden.",
+  "cls": "missing",
+  "whole": [
+   0.19,
+   "Drive-arcv4:B086a_voice.wav",
+   "That step is a translation. Take the same step from house and you land on Casa. //"
+  ],
+  "sent": [
+   [
+    0.24,
+    "Drive-arcv4:B086a_voice.wav",
+    "But every arrow is a whole path through those twelve thousand dimensions.",
+    "That step is a translation."
+   ],
+   [
+    0.25,
+    "GH-dec10:B076.wav",
+    "Where it begins, and the local maps it passes through on the way, stay hidden.",
+    "We can read the house map the same way."
+   ]
+  ]
+ },
+ {
+  "unit": 8,
+  "beat": "B079.6",
+  "locked": "Seeing inside takes a new way of looking, and we'll build it later. For now, let's stay on the surface.",
+  "cls": "missing",
+  "whole": [
+   0.19,
+   "GH-dec10:B096.wav",
+   "Add a few words and we learn it crossed before dawn to bring the keeper home. That one crossing now has a purpose."
+  ],
+  "sent": [
+   [
+    0.23,
+    "GH-dec10:B062.wav",
+    "Seeing inside takes a new way of looking, and we'll build it later.",
+    "That little step from the tip of boat and it sets it apart."
+   ],
+   [
+    0.31,
+    "GH-dec10:B095.wav",
+    "For now, let's stay on the surface.",
+    "Now, the boat has done something."
+   ]
+  ]
+ },
+ {
+  "unit": 8,
+  "beat": "B080",
+  "locked": "Some neighborhoods up here, we can already read.",
+  "cls": "missing",
+  "whole": [
+   0.2,
+   "GH-dec10:B076.wav",
+   "We can read the house map the same way. A timber cabin and a stone manner both share the direction for house."
+  ],
+  "sent": [
+   [
+    0.35,
+    "GH-dec10:B076.wav",
+    "Some neighborhoods up here, we can already read.",
+    "We can read the house map the same way."
+   ]
+  ]
+ },
+ {
+  "unit": 8,
+  "beat": "B080.1",
+  "locked": "In one, a small step takes man to woman. Far across the sphere, brother to sister. Somewhere else, king to queen.",
+  "cls": "missing",
+  "whole": [
+   0.45,
+   "Drive-arcv4:B082a_voice.wav",
+   "Some directions run right across the ball. The step from man to woman also takes brother to sister, and even king to queen."
+  ],
+  "sent": [
+   [
+    0.32,
+    "Drive-arcv4:B082a_voice.wav",
+    "In one, a small step takes man to woman.",
+    "The step from man to woman also takes brother to sister, and even king to queen."
+   ],
+   [
+    0.35,
+    "Drive-arcv4:B082a_voice.wav",
+    "Far across the sphere, brother to sister.",
+    "The step from man to woman also takes brother to sister, and even king to queen."
+   ],
+   [
+    0.29,
+    "GH-dec10:B100.wav",
+    "Somewhere else, king to queen.",
+    "A houseboat gives us something else to ask about."
+   ]
+  ]
+ },
+ {
+  "unit": 8,
+  "beat": "B082.1",
+  "locked": "Different places, the same step. Each one points toward the idea of gender.",
+  "cls": "missing",
+  "whole": [
+   0.41,
+   "GH-dec10:B074.wav",
+   "At the same starting point, the cutter step points toward patrol. Its job explains the difference."
+  ],
+  "sent": [
+   [
+    0.4,
+    "Drive-arcv4:B105_voice.wav",
+    "Different places, the same step.",
+    "Hear the same word twice."
+   ],
+   [
+    0.43,
+    "Drive-arcv4:B094g_voice.wav",
+    "Each one points toward the idea of gender.",
+    "Each phrase points the same way."
+   ]
+  ]
+ },
+ {
+  "unit": 8,
+  "beat": "B082.2",
+  "locked": "Other steps repeat too. Boat to boats, house to houses: one direction, toward plurality.",
+  "cls": "missing",
+  "whole": [
+   0.4,
+   "Drive-arcv4:B082b_voice.wav",
+   "Others do too. One boat to many boats, sail to sail."
+  ],
+  "sent": [
+   [
+    0.29,
+    "Drive-arcv4:B082b_voice.wav",
+    "Other steps repeat too.",
+    "Others do too."
+   ],
+   [
+    0.44,
+    "Drive-arcv4:B082b_voice.wav",
+    "Boat to boats, house to houses: one direction, toward plurality.",
+    "One boat to many boats, sail to sail."
+   ]
+  ]
+ },
+ {
+  "unit": 8,
+  "beat": "B082.5",
+  "locked": "Look back at a few of these concepts. Up close, each seems to point its own way.",
+  "cls": "missing",
+  "whole": [
+   0.27,
+   "GH-dec10:B088.wav",
+   "A vessel made to travel on water. Each word brings its own direction."
+  ],
+  "sent": [
+   [
+    0.33,
+    "GH-dec10:B062.wav",
+    "Look back at a few of these concepts.",
+    "Look at the houseboat."
+   ],
+   [
+    0.4,
+    "GH-dec10:B088.wav",
+    "Up close, each seems to point its own way.",
+    "Each word brings its own direction."
+   ]
+  ]
+ },
+ {
+  "unit": 8,
+  "beat": "B082.6",
+  "locked": "But just like our boats, from far enough away, they've been leaning the same way all along.",
+  "cls": "missing",
+  "whole": [
+   0.21,
+   "Drive-arcv4:B094j_voice.wav",
+   "Small and quick join too. Every nest points one far way. The quality of being. That's where Boatness pointed all along."
+  ],
+  "sent": [
+   [
+    0.26,
+    "Drive-arcv4:B094g_voice.wav",
+    "But just like our boats, from far enough away, they've been leaning the same way all along.",
+    "Each phrase points the same way."
+   ]
+  ]
+ },
+ {
+  "unit": 8,
+  "beat": "B082.8",
+  "locked": "What they share is English. And English is only one language.",
+  "cls": "missing",
+  "whole": [
+   0.21,
+   "Drive-arcv4:B094i_voice.wav",
+   "An invention is something new. One word carries it. New. And new plus ness is a real word."
+  ],
+  "sent": [
+   [
+    0.4,
+    "GH-dec10:B092.wav",
+    "What they share is English.",
+    "Boatness is what boats share."
+   ],
+   [
+    0.29,
+    "Drive-arcv4:B094i_voice.wav",
+    "And English is only one language.",
+    "And new plus ness is a real word."
+   ]
+  ]
+ },
+ {
+  "unit": 9,
+  "beat": "B083",
+  "locked": "Let's carry one idea out of English: the one we started with, boat.",
+  "cls": "missing",
+  "whole": [
+   0.27,
+   "Drive-arcv4:B075a_voice.wav",
+   "Inside one family, smaller directions sort out the kinds."
+  ],
+  "sent": [
+   [
+    0.29,
+    "GH-dec10:B083.wav",
+    "Let's carry one idea out of English: the one we started with, boat.",
+    "We've been following the idea of a boat."
+   ]
+  ]
+ },
+ {
+  "unit": 9,
+  "beat": "B083.1",
+  "locked": "The idea stays the same. Only the language it travels through changes.",
+  "cls": "missing",
+  "whole": [
+   0.29,
+   "Drive-arcv4:B105_voice.wav",
+   "Hear the same word twice. If the words around it change, could its direction change too?"
+  ],
+  "sent": [
+   [
+    0.43,
+    "GH-dec10:B076.wav",
+    "The idea stays the same.",
+    "We can read the house map the same way."
+   ],
+   [
+    0.4,
+    "GH-dec10:B085.wav",
+    "Only the language it travels through changes.",
+    "The name changes."
+   ]
+  ]
+ },
+ {
+  "unit": 9,
+  "beat": "B084",
+  "locked": "Barco. Same idea, same direction, in Spanish.",
+  "cls": "missing",
+  "whole": [
+   0.27,
+   "GH-dec10:B089.wav",
+   "Together, they point back toward the same idea."
+  ],
+  "sent": [
+   [
+    0.4,
+    "GH-dec10:B084.wav",
+    "Barco.",
+    "In Spanish, it's barco."
+   ],
+   [
+    0.4,
+    "GH-dec10:B084.wav",
+    "Same idea, same direction, in Spanish.",
+    "In Spanish, it's barco."
+   ]
+  ]
+ },
+ {
+  "unit": 9,
+  "beat": "B085",
+  "locked": "That trip is a translation.",
+  "cls": "close",
+  "whole": [
+   0.38,
+   "Drive-arcv4:B086a_voice.wav",
+   "That step is a translation. Take the same step from house and you land on Casa. //"
+  ],
+  "sent": [
+   [
+    0.8,
+    "Drive-arcv4:B086a_voice.wav",
+    "That trip is a translation.",
+    "That step is a translation."
+   ]
+  ]
+ },
+ {
+  "unit": 9,
+  "beat": "B086",
+  "locked": "Every language has a direction of its own, and the same idea waits in each of them: bateau, Boot, fune, ghayegh.",
+  "cls": "missing",
+  "whole": [
+   0.21,
+   "GH-dec10:B089.wav",
+   "Together, they point back toward the same idea."
+  ],
+  "sent": [
+   [
+    0.21,
+    "GH-dec10:B089.wav",
+    "Every language has a direction of its own, and the same idea waits in each of them: bateau, Boot, fune, ghayegh.",
+    "Together, they point back toward the same idea."
+   ]
+  ]
+ },
+ {
+  "unit": 9,
+  "beat": "B086.1",
+  "locked": "This is language space.",
+  "cls": "missing",
+  "whole": [
+   0.22,
+   "GH-dec10:B079.wav",
+   "This is our concept space. We chose three directions for this view of the houses. The concept space has room for many more"
+  ],
+  "sent": [
+   [
+    0.67,
+    "GH-dec10:B079.wav",
+    "This is language space.",
+    "This is our concept space."
+   ]
+  ]
+ },
+ {
+  "unit": 9,
+  "beat": "B086.2",
+  "locked": "No one drew these directions. A model learns them from translations: books, laws, websites, subtitles. Millions of sentences, said in multiple languages.",
+  "cls": "missing",
+  "whole": [
+   0.29,
+   "GH-dec10:B080.wav",
+   "These are a few examples from English. A language model learns directions like these from patterns in its training text."
+  ],
+  "sent": [
+   [
+    0.29,
+    "Drive-arcv4:B075a_voice.wav",
+    "No one drew these directions.",
+    "Inside one family, smaller directions sort out the kinds."
+   ],
+   [
+    0.35,
+    "GH-dec10:B080.wav",
+    "A model learns them from translations: books, laws, websites, subtitles.",
+    "A language model learns directions like these from patterns in its training text."
+   ],
+   [
+    0.4,
+    "Drive-arcv4:B086b_voice.wav",
+    "Millions of sentences, said in multiple languages.",
+    "Its training text holds millions of translated sentences."
+   ]
+  ]
+ },
+ {
+  "unit": 9,
+  "beat": "B086.3",
+  "locked": "Each pair is a small equation the directions have to satisfy. Like in algebra, one equation can't pin the unknowns down. Millions can. Training is that solving, and because languages lean so alike, each pair tightens many directions at once.",
+  "cls": "missing",
+  "whole": [
+   0.29,
+   "Drive-arcv4:B086c_voice.wav",
+   "Directions are so alike across languages that each translated pair helps line up many at once."
+  ],
+  "sent": [
+   [
+    0.26,
+    "Drive-arcv4:B094c_voice.wav",
+    "Each pair is a small equation the directions have to satisfy.",
+    "The deeper you go into a family, the more directions there are."
+   ],
+   [
+    0.21,
+    "Drive-arcv4:B075a_voice.wav",
+    "Like in algebra, one equation can't pin the unknowns down.",
+    "Inside one family, smaller directions sort out the kinds."
+   ],
+   [
+    0.25,
+    "GH-dec10:B103.wav",
+    "Millions can.",
+    "We can swap one for another."
+   ],
+   [
+    0.42,
+    "Drive-arcv4:B086c_voice.wav",
+    "Training is that solving, and because languages lean so alike, each pair tightens many directions at once.",
+    "Directions are so alike across languages that each translated pair helps line up many at once."
+   ]
+  ]
+ },
+ {
+  "unit": 9,
+  "beat": "B086.4",
+  "locked": "Most people first met language models as chatbots. We can also see them as text calculators: keep the meaning, change the language.",
+  "cls": "missing",
+  "whole": [
+   0.32,
+   "Drive-arcv4:B086d_voice.wav",
+   "Keep the meaning. Change the language. That's a text calculator, and translation is its first job."
+  ],
+  "sent": [
+   [
+    0.18,
+    "Drive-arcv4:B086d_voice.wav",
+    "Most people first met language models as chatbots.",
+    "Change the language."
+   ],
+   [
+    0.35,
+    "Drive-arcv4:B086d_voice.wav",
+    "We can also see them as text calculators: keep the meaning, change the language.",
+    "Keep the meaning."
+   ]
+  ]
+ },
+ {
+  "unit": 9,
+  "beat": "B086.5",
+  "locked": "In fact, the 2017 Google paper behind today's language models was first tested on translation.",
+  "cls": "missing",
+  "whole": [
+   0.19,
+   "Drive-arcv4:B086d_voice.wav",
+   "Keep the meaning. Change the language. That's a text calculator, and translation is its first job."
+  ],
+  "sent": [
+   [
+    0.22,
+    "Drive-arcv4:B086d_voice.wav",
+    "In fact, the 2017 Google paper behind today's language models was first tested on translation.",
+    "Change the language."
+   ]
+  ]
+ },
+ {
+  "unit": 9,
+  "beat": "B086.6",
+  "locked": "But translation is just one thing a text calculator can do. Every relationship we add pins the directions down a little more. Back in English, let's see what else it can calculate.",
+  "cls": "missing",
+  "whole": [
+   0.16,
+   "Drive-arcv4:B094e_voice.wav",
+   "Remember, Boatness? A rare word. But Boat is a token, Ness is a token, and their directions simply add"
+  ],
+  "sent": [
+   [
+    0.29,
+    "Drive-arcv4:B086d_voice.wav",
+    "But translation is just one thing a text calculator can do.",
+    "That's a text calculator, and translation is its first job."
+   ],
+   [
+    0.25,
+    "GH-dec10:B092.wav",
+    "Every relationship we add pins the directions down a little more.",
+    "The definition describes a boat."
+   ],
+   [
+    0.29,
+    "GH-dec10:B084.wav",
+    "Back in English, let's see what else it can calculate.",
+    "In English, it's boat."
+   ]
+  ]
+ },
+ {
+  "unit": 10,
+  "beat": "B087.1",
+  "locked": "When we started building this concept space, the first idea we named was boatness.",
+  "cls": "missing",
+  "whole": [
+   0.22,
+   "GH-dec10:B079.wav",
+   "This is our concept space. We chose three directions for this view of the houses. The concept space has room for many more"
+  ],
+  "sent": [
+   [
+    0.32,
+    "GH-dec10:B079.wav",
+    "When we started building this concept space, the first idea we named was boatness.",
+    "This is our concept space."
+   ]
+  ]
+ },
+ {
+  "unit": 10,
+  "beat": "B087.2",
+  "locked": "We made that word up. We could have simply used boat for what all boats share.",
+  "cls": "missing",
+  "whole": [
+   0.22,
+   "GH-dec10:B092.wav",
+   "The definition describes a boat. Boatness is what boats share. Their meanings are related so the two arrows land close."
+  ],
+  "sent": [
+   [
+    0.25,
+    "Drive-arcv4:B094e_voice.wav",
+    "We made that word up.",
+    "A rare word."
+   ],
+   [
+    0.38,
+    "GH-dec10:B092.wav",
+    "We could have simply used boat for what all boats share.",
+    "Boatness is what boats share."
+   ]
+  ]
+ },
+ {
+  "unit": 10,
+  "beat": "B087.3",
+  "locked": "But a text calculator can join any two pieces. Boat, plus ness.",
+  "cls": "missing",
+  "whole": [
+   0.24,
+   "GH-dec10:B094.wav",
+   "We can think of this as a text calculator, change what goes in, and the direction that comes out can change."
+  ],
+  "sent": [
+   [
+    0.32,
+    "Drive-arcv4:B086d_voice.wav",
+    "But a text calculator can join any two pieces.",
+    "That's a text calculator, and translation is its first job."
+   ],
+   [
+    0.36,
+    "Drive-arcv4:B094i_voice.wav",
+    "Boat, plus ness.",
+    "And new plus ness is a real word."
+   ]
+  ]
+ },
+ {
+  "unit": 10,
+  "beat": "B087.4",
+  "locked": "Pieces like these are called tokens. The same tokens our last video counted in the quadrillions.",
+  "cls": "missing",
+  "whole": [
+   0.19,
+   "Drive-arcv4:B094_voice.wav",
+   "That's the calculator again. Change what goes in and the direction that comes out changes."
+  ],
+  "sent": [
+   [
+    0.38,
+    "GH-dec10:B090.wav",
+    "Pieces like these are called tokens.",
+    "A language model works with pieces of text called tokens."
+   ],
+   [
+    0.33,
+    "Drive-arcv4:B097a_voice.wav",
+    "The same tokens our last video counted in the quadrillions.",
+    "Tell the same story with different sentences and it lands in the same place."
+   ]
+  ]
+ },
+ {
+  "unit": 10,
+  "beat": "B088",
+  "locked": "As we step back from the center, the path we just traveled comes into view.",
+  "cls": "missing",
+  "whole": [
+   0.41,
+   "GH-dec10:B071.wav",
+   "Pull back from the homes. Their arrows draw together again and the direction they share comes back into view."
+  ],
+  "sent": [
+   [
+    0.3,
+    "GH-dec10:B071.wav",
+    "As we step back from the center, the path we just traveled comes into view.",
+    "Pull back from the homes."
+   ]
+  ]
+ },
+ {
+  "unit": 10,
+  "beat": "B088.1",
+  "locked": "Every step of that ride was boat's direction.",
+  "cls": "missing",
+  "whole": [
+   0.26,
+   "GH-dec10:B062.wav",
+   "Look at the houseboat. That little step from the tip of boat and it sets it apart. Where does that direction come from?"
+  ],
+  "sent": [
+   [
+    0.29,
+    "GH-dec10:B062.wav",
+    "Every step of that ride was boat's direction.",
+    "Where does that direction come from?"
+   ]
+  ]
+ },
+ {
+  "unit": 10,
+  "beat": "B088.2",
+  "locked": "We can only picture three dimensions at a time. To show more, we move the origin.",
+  "cls": "missing",
+  "whole": [
+   0.26,
+   "GH-dec10:B072.wav",
+   "From this distance, the individual homes almost overlap. We can trace their shared direction back to the same origin as the boats."
+  ],
+  "sent": [
+   [
+    0.27,
+    "GH-dec10:B103.wav",
+    "We can only picture three dimensions at a time.",
+    "We can swap one for another."
+   ],
+   [
+    0.29,
+    "GH-dec10:B072.wav",
+    "To show more, we move the origin.",
+    "We can trace their shared direction back to the same origin as the boats."
+   ]
+  ]
+ },
+ {
+  "unit": 10,
+  "beat": "B088.3",
+  "locked": "Besides the one origin every direction shares, we place phantom origins along the way, like the ones we used for boats and houses.",
+  "cls": "missing",
+  "whole": [
+   0.2,
+   "GH-dec10:B077.wav",
+   "The materials set them apart. Follow those small differences and we find directions for wood, brick, and stone."
+  ],
+  "sent": [
+   [
+    0.22,
+    "GH-dec10:B072.wav",
+    "Besides the one origin every direction shares, we place phantom origins along the way, like the ones we used for boats and houses.",
+    "We can trace their shared direction back to the same origin as the boats."
+   ]
+  ]
+ },
+ {
+  "unit": 10,
+  "beat": "B088.4",
+  "locked": "Each one spreads its family apart, so differences too small to see become easy to see.",
+  "cls": "missing",
+  "whole": [
+   0.22,
+   "Drive-arcv4:B082b_voice.wav",
+   "Others do too. One boat to many boats, sail to sail."
+  ],
+  "sent": [
+   [
+    0.25,
+    "Drive-arcv4:B082b_voice.wav",
+    "Each one spreads its family apart, so differences too small to see become easy to see.",
+    "One boat to many boats, sail to sail."
+   ]
+  ]
+ },
+ {
+  "unit": 10,
+  "beat": "B088.5",
+  "locked": "Count the directions on screen, and this one picture holds about fifty dimensions.",
+  "cls": "missing",
+  "whole": [
+   0.2,
+   "GH-dec10:B106.wav",
+   "Take the word bank. On its own you might picture a place where you keep your money."
+  ],
+  "sent": [
+   [
+    0.21,
+    "GH-dec10:B099.wav",
+    "Count the directions on screen, and this one picture holds about fifty dimensions.",
+    "That's what the book is about."
+   ]
+  ]
+ },
+ {
+  "unit": 10,
+  "beat": "B088.6",
+  "locked": "Boat's direction passes through every one of them. In twelve thousand dimensions, it's still one straight direction.",
+  "cls": "missing",
+  "whole": [
+   0.16,
+   "Drive-arcv4:B094j_voice.wav",
+   "Small and quick join too. Every nest points one far way. The quality of being. That's where Boatness pointed all along."
+  ],
+  "sent": [
+   [
+    0.29,
+    "Drive-arcv4:B094j_voice.wav",
+    "Boat's direction passes through every one of them.",
+    "Every nest points one far way."
+   ],
+   [
+    0.32,
+    "GH-dec10:B091.wav",
+    "In twelve thousand dimensions, it's still one straight direction.",
+    "In our sketch, the pieces give us one direction together."
+   ]
+  ]
+ },
+ {
+  "unit": 10,
+  "beat": "B088.7",
+  "locked": "And inside a language model, this concept space is a token space.",
+  "cls": "missing",
+  "whole": [
+   0.33,
+   "Drive-arcv4:B086e_voice.wav",
+   "Back in concept space, a model reads pieces of text called tokens, so let's call this token space."
+  ],
+  "sent": [
+   [
+    0.35,
+    "GH-dec10:B079.wav",
+    "And inside a language model, this concept space is a token space.",
+    "This is our concept space."
+   ]
+  ]
+ },
+ {
+  "unit": 10,
+  "beat": "B090",
+  "locked": "So what does ness mean on its own? To find out, we follow boat home.",
+  "cls": "missing",
+  "whole": [
+   0.21,
+   "GH-dec10:B088.wav",
+   "A vessel made to travel on water. Each word brings its own direction."
+  ],
+  "sent": [
+   [
+    0.29,
+    "GH-dec10:B088.wav",
+    "So what does ness mean on its own?",
+    "Each word brings its own direction."
+   ],
+   [
+    0.33,
+    "GH-dec10:B099.wav",
+    "To find out, we follow boat home.",
+    "Across all three journeys, somebody has to find the way home."
+   ]
+  ]
+ },
+ {
+  "unit": 10,
+  "beat": "B090.1",
+  "locked": "Every word belongs to bigger and bigger families, all the way back to the center.",
+  "cls": "missing",
+  "whole": [
+   0.22,
+   "GH-dec10:B072.wav",
+   "From this distance, the individual homes almost overlap. We can trace their shared direction back to the same origin as the boats."
+  ],
+  "sent": [
+   [
+    0.23,
+    "GH-dec10:B099.wav",
+    "Every word belongs to bigger and bigger families, all the way back to the center.",
+    "Across all three journeys, somebody has to find the way home."
+   ]
+  ]
+ },
+ {
+  "unit": 10,
+  "beat": "B091",
+  "locked": "A boat is an invention.",
+  "cls": "missing",
+  "whole": [
+   0.25,
+   "Drive-arcv4:B094e_voice.wav",
+   "Remember, Boatness? A rare word. But Boat is a token, Ness is a token, and their directions simply add"
+  ],
+  "sent": [
+   [
+    0.4,
+    "GH-dec10:B092.wav",
+    "A boat is an invention.",
+    "The definition describes a boat."
+   ]
+  ]
+ },
+ {
+  "unit": 10,
+  "beat": "B091.1",
+  "locked": "So is a house. And house takes the same ending: houseness, what makes a house a house.",
+  "cls": "missing",
+  "whole": [
+   0.32,
+   "Drive-arcv4:B094g_voice.wav",
+   "In plain words, what makes a boat, a boat, or a house, a house? Each phrase points the same way."
+  ],
+  "sent": [
+   [
+    0.44,
+    "Drive-arcv4:B086a_voice.wav",
+    "So is a house.",
+    "That step is a translation."
+   ],
+   [
+    0.44,
+    "Drive-arcv4:B094g_voice.wav",
+    "And house takes the same ending: houseness, what makes a house a house.",
+    "In plain words, what makes a boat, a boat, or a house, a house?"
+   ]
+  ]
+ },
+ {
+  "unit": 10,
+  "beat": "B091.2",
+  "locked": "Boatness, houseness: different words, the same kind of idea.",
+  "cls": "missing",
+  "whole": [
+   0.35,
+   "GH-dec10:B089.wav",
+   "Together, they point back toward the same idea."
+  ],
+  "sent": [
+   [
+    0.35,
+    "GH-dec10:B089.wav",
+    "Boatness, houseness: different words, the same kind of idea.",
+    "Together, they point back toward the same idea."
+   ]
+  ]
+ },
+ {
+  "unit": 10,
+  "beat": "B091.3",
+  "locked": "And every invention starts as an idea.",
+  "cls": "missing",
+  "whole": [
+   0.14,
+   "Drive-arcv4:B094j_voice.wav",
+   "Small and quick join too. Every nest points one far way. The quality of being. That's where Boatness pointed all along."
+  ],
+  "sent": [
+   [
+    0.17,
+    "GH-dec10:B081.wav",
+    "And every invention starts as an idea.",
+    "We make houses and bricks."
+   ]
+  ]
+ },
+ {
+  "unit": 10,
+  "beat": "B091.4",
+  "locked": "Ideas can be new, useful, clever. Newness, usefulness, cleverness.",
+  "cls": "missing",
+  "whole": [
+   0.17,
+   "GH-dec10:B068.wav",
+   "Wood, brick, and stone can be sorted by price or by how long they last."
+  ],
+  "sent": [
+   [
+    0.29,
+    "Drive-arcv4:B094i_voice.wav",
+    "Ideas can be new, useful, clever.",
+    "New."
+   ],
+   [
+    0.0,
+    "GH-dec10:B062.wav",
+    "Newness, usefulness, cleverness.",
+    "Look at the houseboat."
+   ]
+  ]
+ },
+ {
+  "unit": 10,
+  "beat": "B094",
+  "locked": "Take away the words, and what's left is ness itself: the quality of being.",
+  "cls": "missing",
+  "whole": [
+   0.33,
+   "Drive-arcv4:B094f_voice.wav",
+   "Take boat away and the NESS step is left. Move that step to house-house-ness."
+  ],
+  "sent": [
+   [
+    0.44,
+    "Drive-arcv4:B094j_voice.wav",
+    "Take away the words, and what's left is ness itself: the quality of being.",
+    "The quality of being."
+   ]
+  ]
+ },
+ {
+  "unit": 10,
+  "beat": "B094.1",
+  "locked": "And if small pieces like ness can add up, so can whole words.",
+  "cls": "missing",
+  "whole": [
+   0.25,
+   "GH-dec10:B078.wav",
+   "Size and age can have directions too, so can location or speed the third number we gave each boat."
+  ],
+  "sent": [
+   [
+    0.25,
+    "GH-dec10:B078.wav",
+    "And if small pieces like ness can add up, so can whole words.",
+    "Size and age can have directions too, so can location or speed the third number we gave each boat."
+   ]
+  ]
+ },
+ {
+  "unit": 10,
+  "beat": "B094.3",
+  "locked": "All of these ness steps point the same way. That's the direction boat borrowed to make boatness.",
+  "cls": "missing",
+  "whole": [
+   0.29,
+   "GH-dec10:B099.wav",
+   "Across all three journeys, somebody has to find the way home. That's what the book is about. We got there by adding to one crossing."
+  ],
+  "sent": [
+   [
+    0.4,
+    "Drive-arcv4:B094g_voice.wav",
+    "All of these ness steps point the same way.",
+    "Each phrase points the same way."
+   ],
+   [
+    0.4,
+    "GH-dec10:B087.wav",
+    "That's the direction boat borrowed to make boatness.",
+    "The word boat points us toward boatness."
+   ]
+  ]
+ },
+ {
+  "unit": 11,
+  "beat": "B095.1",
+  "locked": "Boat and ness added up to boatness: two pieces, one new direction. Whole words add up the same way. Take a phrase. A vessel made to travel on water.",
+  "cls": "partial",
+  "whole": [
+   0.33,
+   "GH-dec10:B088.wav",
+   "A vessel made to travel on water. Each word brings its own direction."
+  ],
+  "sent": [
+   [
+    0.29,
+    "Drive-arcv4:B094f_voice.wav",
+    "Boat and ness added up to boatness: two pieces, one new direction.",
+    "Take boat away and the NESS step is left."
+   ],
+   [
+    0.46,
+    "Drive-arcv4:B094g_voice.wav",
+    "Whole words add up the same way.",
+    "Each phrase points the same way."
+   ],
+   [
+    0.4,
+    "GH-dec10:B087.wav",
+    "Take a phrase.",
+    "Can a phrase take us there too?"
+   ],
+   [
+    1.0,
+    "GH-dec10:B088.wav",
+    "A vessel made to travel on water.",
+    "A vessel made to travel on water."
+   ]
+  ]
+ },
+ {
+  "unit": 11,
+  "beat": "B095.2",
+  "locked": "Each word has its own direction. Added together, they point toward boat.",
+  "cls": "close",
+  "whole": [
+   0.4,
+   "GH-dec10:B088.wav",
+   "A vessel made to travel on water. Each word brings its own direction."
+  ],
+  "sent": [
+   [
+    0.83,
+    "GH-dec10:B088.wav",
+    "Each word has its own direction.",
+    "Each word brings its own direction."
+   ],
+   [
+    0.57,
+    "GH-dec10:B089.wav",
+    "Added together, they point toward boat.",
+    "Together, they point back toward the same idea."
+   ]
+  ]
+ },
+ {
+  "unit": 11,
+  "beat": "B095.3",
+  "locked": "That's how a dictionary works. Every word is explained with other words.",
+  "cls": "missing",
+  "whole": [
+   0.44,
+   "Drive-arcv4:B092a_voice.wav",
+   "Dictionaries go in circles. Every word is explained with other words, and each explanation should point where its word points. // // // // // // // // // // // // // // // // // // // // // // //"
+  ],
+  "sent": [
+   [
+    0.31,
+    "Drive-arcv4:B086b_voice.wav",
+    "That's how a dictionary works.",
+    "How does a model learn steps like this?"
+   ],
+   [
+    0.61,
+    "Drive-arcv4:B092a_voice.wav",
+    "Every word is explained with other words.",
+    "Every word is explained with other words, and each explanation should point where its word points."
+   ]
+  ]
+ },
+ {
+  "unit": 11,
+  "beat": "B095.4",
+  "locked": "And every definition is one more equation: these directions, added up, should land on that word.",
+  "cls": "missing",
+  "whole": [
+   0.19,
+   "Drive-arcv4:B086a_voice.wav",
+   "That step is a translation. Take the same step from house and you land on Casa. //"
+  ],
+  "sent": [
+   [
+    0.25,
+    "Drive-arcv4:B094i_voice.wav",
+    "And every definition is one more equation: these directions, added up, should land on that word.",
+    "And new plus ness is a real word."
+   ]
+  ]
+ },
+ {
+  "unit": 11,
+  "beat": "B095.5",
+  "locked": "Millions of them, from every dictionary and every page ever written. Training solves them all at once.",
+  "cls": "missing",
+  "whole": [
+   0.18,
+   "Drive-arcv4:B094b_voice.wav",
+   "Some directions hold whole families of finer directions inside them, and their tips lead on to others."
+  ],
+  "sent": [
+   [
+    0.21,
+    "Drive-arcv4:B094b_voice.wav",
+    "Millions of them, from every dictionary and every page ever written.",
+    "Some directions hold whole families of finer directions inside them, and their tips lead on to others."
+   ],
+   [
+    0.2,
+    "GH-dec10:B062.wav",
+    "Training solves them all at once.",
+    "Look at the houseboat."
+   ]
+  ]
+ },
+ {
+  "unit": 11,
+  "beat": "B096",
+  "locked": "Now change one word. A vessel made to store water.",
+  "cls": "partial",
+  "whole": [
+   0.43,
+   "GH-dec10:B088.wav",
+   "A vessel made to travel on water. Each word brings its own direction."
+  ],
+  "sent": [
+   [
+    0.5,
+    "Drive-arcv4:B094i_voice.wav",
+    "Now change one word.",
+    "One word carries it."
+   ],
+   [
+    1.0,
+    "GH-dec10:B093.wav",
+    "A vessel made to store water.",
+    "A vessel made to store water."
+   ]
+  ]
+ },
+ {
+  "unit": 11,
+  "beat": "B096.1",
+  "locked": "Same vessel, same water. Now we're describing a container.",
+  "cls": "partial",
+  "whole": [
+   0.5,
+   "GH-dec10:B093.wav",
+   "Now give the vessel a different job. A vessel made to store water. Same vessel, same water. This time we're describing a container."
+  ],
+  "sent": [
+   [
+    1.0,
+    "GH-dec10:B093.wav",
+    "Same vessel, same water.",
+    "Same vessel, same water."
+   ],
+   [
+    0.73,
+    "GH-dec10:B093.wav",
+    "Now we're describing a container.",
+    "This time we're describing a container."
+   ]
+  ]
+ },
+ {
+  "unit": 11,
+  "beat": "B097",
+  "locked": "Sentences add up the same way. The boat crossed the lake before dawn, to bring the keeper home.",
+  "cls": "missing",
+  "whole": [
+   0.44,
+   "GH-dec10:B096.wav",
+   "Add a few words and we learn it crossed before dawn to bring the keeper home. That one crossing now has a purpose."
+  ],
+  "sent": [
+   [
+    0.5,
+    "Drive-arcv4:B094g_voice.wav",
+    "Sentences add up the same way.",
+    "Each phrase points the same way."
+   ],
+   [
+    0.59,
+    "GH-dec10:B095.wav",
+    "The boat crossed the lake before dawn, to bring the keeper home.",
+    "The boat crossed the lake."
+   ]
+  ]
+ },
+ {
+  "unit": 11,
+  "beat": "B097.1",
+  "locked": "A lantern waited on the far shore.",
+  "cls": "close",
+  "whole": [
+   0.34,
+   "GH-dec10:B097.wav",
+   "A lantern was waiting on the far shore. The keeper saw it and knew where to land. The three sentences together tell us how the keeper got home."
+  ],
+  "sent": [
+   [
+    0.8,
+    "GH-dec10:B097.wav",
+    "A lantern waited on the far shore.",
+    "A lantern was waiting on the far shore."
+   ]
+  ]
+ },
+ {
+  "unit": 11,
+  "beat": "B097.2",
+  "locked": "Sentence by sentence, the direction carries more of the story.",
+  "cls": "missing",
+  "whole": [
+   0.19,
+   "GH-dec10:B066.wav",
+   "At the tip of the house arrow, we have a local map again. We can compare homes by floor area and age."
+  ],
+  "sent": [
+   [
+    0.29,
+    "Drive-arcv4:B094j_voice.wav",
+    "Sentence by sentence, the direction carries more of the story.",
+    "The quality of being."
+   ]
+  ]
+ },
+ {
+  "unit": 11,
+  "beat": "B097.3",
+  "locked": "Paragraphs, chapters, a whole book: each one a direction, built from its pieces.",
+  "cls": "missing",
+  "whole": [
+   0.27,
+   "Drive-arcv4:B082c_voice.wav",
+   "Each step is one direction, shared by many words."
+  ],
+  "sent": [
+   [
+    0.27,
+    "Drive-arcv4:B082c_voice.wav",
+    "Paragraphs, chapters, a whole book: each one a direction, built from its pieces.",
+    "Each step is one direction, shared by many words."
+   ]
+  ]
+ },
+ {
+  "unit": 11,
+  "beat": "B098",
+  "locked": "A prompt is a direction too. When you give one to an AI assistant, it lands in the model's context window, everything the model is reading right now.",
+  "cls": "missing",
+  "whole": [
+   0.19,
+   "Drive-arcv4:B097a_voice.wav",
+   "Tell the same story with different sentences and it lands in the same place. Even what you type to a model, your prompt becomes a direction."
+  ],
+  "sent": [
+   [
+    0.44,
+    "Drive-arcv4:B097a_voice.wav",
+    "A prompt is a direction too.",
+    "Even what you type to a model, your prompt becomes a direction."
+   ],
+   [
+    0.22,
+    "Drive-arcv4:B097a_voice.wav",
+    "When you give one to an AI assistant, it lands in the model's context window, everything the model is reading right now.",
+    "Tell the same story with different sentences and it lands in the same place."
+   ]
+  ]
+ },
+ {
+  "unit": 11,
+  "beat": "B098.1",
+  "locked": "Add one more piece, and the whole window points somewhere new. That's how a prompt changes what the model does.",
+  "cls": "missing",
+  "whole": [
+   0.24,
+   "Drive-arcv4:B099_voice.wav",
+   "Across three journeys, somebody finds the way home. That's what the book is about."
+  ],
+  "sent": [
+   [
+    0.22,
+    "GH-dec10:B087.wav",
+    "Add one more piece, and the whole window points somewhere new.",
+    "The word boat points us toward boatness."
+   ],
+   [
+    0.4,
+    "GH-dec10:B099.wav",
+    "That's how a prompt changes what the model does.",
+    "That's what the book is about."
+   ]
+  ]
+ },
+ {
+  "unit": 11,
+  "beat": "B098.2",
+  "locked": "Later in this series, we'll see how far that steering can go.",
+  "cls": "missing",
+  "whole": [
+   0.18,
+   "GH-dec10:B094.wav",
+   "We can think of this as a text calculator, change what goes in, and the direction that comes out can change."
+  ],
+  "sent": [
+   [
+    0.18,
+    "GH-dec10:B094.wav",
+    "Later in this series, we'll see how far that steering can go.",
+    "We can think of this as a text calculator, change what goes in, and the direction that comes out can change."
+   ]
+  ]
+ },
+ {
+  "unit": 11,
+  "beat": "B098.3",
+  "locked": "But adding has a catch. The same word doesn't always point the same way.",
+  "cls": "missing",
+  "whole": [
+   0.34,
+   "Drive-arcv4:B092b_voice.wav",
+   "Different words, same meaning, and about 12,000 directions, they point nearly the same way. //"
+  ],
+  "sent": [
+   [
+    0.36,
+    "GH-dec10:B073.wav",
+    "But adding has a catch.",
+    "The cutter has a different purpose."
+   ],
+   [
+    0.44,
+    "GH-dec10:B076.wav",
+    "The same word doesn't always point the same way.",
+    "We can read the house map the same way."
+   ]
+  ]
+ },
+ {
+  "unit": 12,
+  "beat": "B099",
+  "locked": "Language is tricky. Some words are spelled the same, but mean different things. Take bank.",
+  "cls": "missing",
+  "whole": [
+   0.2,
+   "Drive-arcv4:B092b_voice.wav",
+   "Different words, same meaning, and about 12,000 directions, they point nearly the same way. //"
+  ],
+  "sent": [
+   [
+    0.33,
+    "Drive-arcv4:B086d_voice.wav",
+    "Language is tricky.",
+    "Change the language."
+   ],
+   [
+    0.27,
+    "Drive-arcv4:B105_voice.wav",
+    "Some words are spelled the same, but mean different things.",
+    "Hear the same word twice."
+   ],
+   [
+    0.67,
+    "GH-dec10:B106.wav",
+    "Take bank.",
+    "Take the word bank."
+   ]
+  ]
+ },
+ {
+  "unit": 12,
+  "beat": "B099.1",
+  "locked": "The river rose over its bank. She paid the cash into the bank.",
+  "cls": "missing",
+  "whole": [
+   0.21,
+   "GH-dec10:B074.wav",
+   "At the same starting point, the cutter step points toward patrol. Its job explains the difference."
+  ],
+  "sent": [
+   [
+    0.4,
+    "GH-dec10:B106.wav",
+    "The river rose over its bank.",
+    "Take the word bank."
+   ],
+   [
+    0.36,
+    "GH-dec10:B106.wav",
+    "She paid the cash into the bank.",
+    "Take the word bank."
+   ]
+  ]
+ },
+ {
+  "unit": 12,
+  "beat": "B099.2",
+  "locked": "On its own, bank brings the same direction to both. Add it the way we have so far, and the two sentences can't tell their banks apart.",
+  "cls": "missing",
+  "whole": [
+   0.2,
+   "GH-dec10:B066.wav",
+   "At the tip of the house arrow, we have a local map again. We can compare homes by floor area and age."
+  ],
+  "sent": [
+   [
+    0.38,
+    "GH-dec10:B088.wav",
+    "On its own, bank brings the same direction to both.",
+    "Each word brings its own direction."
+   ],
+   [
+    0.23,
+    "GH-dec10:B098.wav",
+    "Add it the way we have so far, and the two sentences can't tell their banks apart.",
+    "The next two follow the coast and the river."
+   ]
+  ]
+ },
+ {
+  "unit": 12,
+  "beat": "B099.3",
+  "locked": "We never mix these up, because we read every word in its context.",
+  "cls": "missing",
+  "whole": [
+   0.18,
+   "GH-dec10:B080.wav",
+   "These are a few examples from English. A language model learns directions like these from patterns in its training text."
+  ],
+  "sent": [
+   [
+    0.23,
+    "GH-dec10:B080.wav",
+    "We never mix these up, because we read every word in its context.",
+    "A language model learns directions like these from patterns in its training text."
+   ]
+  ]
+ },
+ {
+  "unit": 12,
+  "beat": "B100",
+  "locked": "So the words before bank have to change what it means. And the only thing they have is their direction.",
+  "cls": "missing",
+  "whole": [
+   0.34,
+   "Drive-arcv4:B094_voice.wav",
+   "That's the calculator again. Change what goes in and the direction that comes out changes."
+  ],
+  "sent": [
+   [
+    0.32,
+    "GH-dec10:B091.wav",
+    "So the words before bank have to change what it means.",
+    "The ending points us to what boats share."
+   ],
+   [
+    0.33,
+    "Drive-arcv4:B094f_voice.wav",
+    "And the only thing they have is their direction.",
+    "Take boat away and the NESS step is left."
+   ]
+  ]
+ },
+ {
+  "unit": 12,
+  "beat": "B100.1",
+  "locked": "Bank borrows some of theirs. River pulls it toward water. Cash pulls it toward money.",
+  "cls": "missing",
+  "whole": [
+   0.19,
+   "GH-dec10:B075.wav",
+   "The other boats give us steps of their own, some point toward sport, others toward transport."
+  ],
+  "sent": [
+   [
+    0.22,
+    "GH-dec10:B106.wav",
+    "Bank borrows some of theirs.",
+    "Take the word bank."
+   ],
+   [
+    0.22,
+    "GH-dec10:B093.wav",
+    "River pulls it toward water.",
+    "Same vessel, same water."
+   ],
+   [
+    0.22,
+    "Drive-arcv4:B082d_voice.wav",
+    "Cash pulls it toward money.",
+    "Let's thin it out."
+   ]
+  ]
+ },
+ {
+  "unit": 12,
+  "beat": "B100.2",
+  "locked": "It's still adding, but not one simple sum anymore. Every word takes a little from every word before it, and its direction keeps turning.",
+  "cls": "missing",
+  "whole": [
+   0.2,
+   "Drive-arcv4:B105_voice.wav",
+   "Hear the same word twice. If the words around it change, could its direction change too?"
+  ],
+  "sent": [
+   [
+    0.24,
+    "GH-dec10:B099.wav",
+    "It's still adding, but not one simple sum anymore.",
+    "We got there by adding to one crossing."
+   ],
+   [
+    0.29,
+    "GH-dec10:B088.wav",
+    "Every word takes a little from every word before it, and its direction keeps turning.",
+    "Each word brings its own direction."
+   ]
+  ]
+ },
+ {
+  "unit": 12,
+  "beat": "B100.3",
+  "locked": "Not every word lends the same amount. River lends a lot. \"The\" lends almost nothing.",
+  "cls": "missing",
+  "whole": [
+   0.22,
+   "Drive-arcv4:B094c_voice.wav",
+   "The deeper you go into a family, the more directions there are."
+  ],
+  "sent": [
+   [
+    0.33,
+    "Drive-arcv4:B105_voice.wav",
+    "Not every word lends the same amount.",
+    "Hear the same word twice."
+   ],
+   [
+    0.29,
+    "Drive-arcv4:B094d_voice.wav",
+    "River lends a lot.",
+    "It's a sketch."
+   ],
+   [
+    0.33,
+    "GH-dec10:B072.wav",
+    "\"The\" lends almost nothing.",
+    "From this distance, the individual homes almost overlap."
+   ]
+  ]
+ },
+ {
+  "unit": 12,
+  "beat": "B100.4",
+  "locked": "And they don't look back just once. Again and again, each word looks back, and its meaning gets deeper.",
+  "cls": "missing",
+  "whole": [
+   0.21,
+   "GH-dec10:B071.wav",
+   "Pull back from the homes. Their arrows draw together again and the direction they share comes back into view."
+  ],
+  "sent": [
+   [
+    0.29,
+    "GH-dec10:B071.wav",
+    "And they don't look back just once.",
+    "Their arrows draw together again and the direction they share comes back into view."
+   ],
+   [
+    0.33,
+    "GH-dec10:B088.wav",
+    "Again and again, each word looks back, and its meaning gets deeper.",
+    "Each word brings its own direction."
+   ]
+  ]
+ },
+ {
+  "unit": 12,
+  "beat": "B101",
+  "locked": "This looking back is called attention. Google's 2017 paper put it right in the title: Attention Is All You Need.",
+  "cls": "missing",
+  "whole": [
+   0.17,
+   "Drive-arcv4:B055_voice.wav",
+   "This middle arrow is their average. Here in concept space it stands for what these boats share. We'll call it botanous, a word you rarely hear."
+  ],
+  "sent": [
+   [
+    0.36,
+    "GH-dec10:B079.wav",
+    "This looking back is called attention.",
+    "This is our concept space."
+   ],
+   [
+    0.21,
+    "Drive-arcv4:B097a_voice.wav",
+    "Google's 2017 paper put it right in the title: Attention Is All You Need.",
+    "Tell the same story with different sentences and it lands in the same place."
+   ]
+  ]
+ },
+ {
+  "unit": 12,
+  "beat": "B101.1",
+  "locked": "Remember the context window, everything the model is reading right now? That's how far a word can look back. Every word in your prompt borrows from every word before it.",
+  "cls": "missing",
+  "whole": [
+   0.18,
+   "Drive-arcv4:B097a_voice.wav",
+   "Tell the same story with different sentences and it lands in the same place. Even what you type to a model, your prompt becomes a direction."
+  ],
+  "sent": [
+   [
+    0.25,
+    "GH-dec10:B095.wav",
+    "Remember the context window, everything the model is reading right now?",
+    "The boat crossed the lake."
+   ],
+   [
+    0.36,
+    "Drive-arcv4:B094e_voice.wav",
+    "That's how far a word can look back.",
+    "A rare word."
+   ],
+   [
+    0.27,
+    "Drive-arcv4:B094i_voice.wav",
+    "Every word in your prompt borrows from every word before it.",
+    "One word carries it."
+   ]
+  ]
+ },
+ {
+  "unit": 12,
+  "beat": "B101.2",
+  "locked": "But how much should each word lend, and to which? That's a whole new set of knobs to set.",
+  "cls": "missing",
+  "whole": [
+   0.17,
+   "Drive-arcv4:B086b_voice.wav",
+   "How does a model learn steps like this? Its training text holds millions of translated sentences."
+  ],
+  "sent": [
+   [
+    0.25,
+    "GH-dec10:B088.wav",
+    "But how much should each word lend, and to which?",
+    "Each word brings its own direction."
+   ],
+   [
+    0.32,
+    "GH-dec10:B104.wav",
+    "That's a whole new set of knobs to set.",
+    "That's the number of coordinates available to represent each position."
+   ]
+  ]
+ },
+ {
+  "unit": 12,
+  "beat": "B102",
+  "locked": "Translations helped set the first ones. But there are only so many translations, and there are a lot of knobs. We need far more equations.",
+  "cls": "missing",
+  "whole": [
+   0.16,
+   "Drive-arcv4:B094c_voice.wav",
+   "The deeper you go into a family, the more directions there are."
+  ],
+  "sent": [
+   [
+    0.22,
+    "GH-dec10:B085.wav",
+    "Translations helped set the first ones.",
+    "The name changes."
+   ],
+   [
+    0.2,
+    "Drive-arcv4:B086c_voice.wav",
+    "But there are only so many translations, and there are a lot of knobs.",
+    "Directions are so alike across languages that each translated pair helps line up many at once."
+   ],
+   [
+    0.2,
+    "GH-dec10:B081.wav",
+    "We need far more equations.",
+    "We make houses and bricks."
+   ]
+  ]
+ },
+ {
+  "unit": 12,
+  "beat": "B102.1",
+  "locked": "Luckily, there's one kind we have plenty of, and it's simple. Hide the next word, and guess it.",
+  "cls": "missing",
+  "whole": [
+   0.21,
+   "GH-dec10:B094.wav",
+   "We can think of this as a text calculator, change what goes in, and the direction that comes out can change."
+  ],
+  "sent": [
+   [
+    0.25,
+    "GH-dec10:B081.wav",
+    "Luckily, there's one kind we have plenty of, and it's simple.",
+    "We make houses and bricks."
+   ],
+   [
+    0.38,
+    "GH-dec10:B098.wav",
+    "Hide the next word, and guess it.",
+    "The next two follow the coast and the river."
+   ]
+  ]
+ },
+ {
+  "unit": 12,
+  "beat": "B102.2",
+  "locked": "Every page ever written already holds the answers. Each word is the answer for the words before it.",
+  "cls": "missing",
+  "whole": [
+   0.29,
+   "Drive-arcv4:B105_voice.wav",
+   "Hear the same word twice. If the words around it change, could its direction change too?"
+  ],
+  "sent": [
+   [
+    0.18,
+    "GH-dec10:B085.wav",
+    "Every page ever written already holds the answers.",
+    "The name changes."
+   ],
+   [
+    0.32,
+    "Drive-arcv4:B082c_voice.wav",
+    "Each word is the answer for the words before it.",
+    "Each step is one direction, shared by many words."
+   ]
+  ]
+ },
+ {
+  "unit": 12,
+  "beat": "B102.3",
+  "locked": "And to guess the next word well, a model has to know how every word before it shapes the meaning.",
+  "cls": "missing",
+  "whole": [
+   0.24,
+   "GH-dec10:B095.wav",
+   "The boat crossed the lake. Now, the boat has done something. A direction for that sentence has to carry the crossing too."
+  ],
+  "sent": [
+   [
+    0.26,
+    "GH-dec10:B095.wav",
+    "And to guess the next word well, a model has to know how every word before it shapes the meaning.",
+    "A direction for that sentence has to carry the crossing too."
+   ]
+  ]
+ },
+ {
+  "unit": 13,
+  "beat": "B103",
+  "locked": "Take the river again. The river rose over its bank, and flooded the\u2026",
+  "cls": "missing",
+  "whole": [
+   0.28,
+   "GH-dec10:B074.wav",
+   "At the same starting point, the cutter step points toward patrol. Its job explains the difference."
+  ],
+  "sent": [
+   [
+    0.5,
+    "GH-dec10:B106.wav",
+    "Take the river again.",
+    "Take the word bank."
+   ],
+   [
+    0.31,
+    "GH-dec10:B106.wav",
+    "The river rose over its bank, and flooded the\u2026",
+    "Take the word bank."
+   ]
+  ]
+ },
+ {
+  "unit": 13,
+  "beat": "B103.1",
+  "locked": "What word came to your mind?",
+  "cls": "missing",
+  "whole": [
+   0.19,
+   "Drive-arcv4:B097a_voice.wav",
+   "Tell the same story with different sentences and it lands in the same place. Even what you type to a model, your prompt becomes a direction."
+  ],
+  "sent": [
+   [
+    0.33,
+    "Drive-arcv4:B097a_voice.wav",
+    "What word came to your mind?",
+    "Even what you type to a model, your prompt becomes a direction."
+   ]
+  ]
+ },
+ {
+  "unit": 13,
+  "beat": "B103.2",
+  "locked": "The model faces the same blank. After all that borrowing, the last word's direction points ahead, toward what should come next.",
+  "cls": "missing",
+  "whole": [
+   0.27,
+   "GH-dec10:B074.wav",
+   "At the same starting point, the cutter step points toward patrol. Its job explains the difference."
+  ],
+  "sent": [
+   [
+    0.4,
+    "GH-dec10:B076.wav",
+    "The model faces the same blank.",
+    "We can read the house map the same way."
+   ],
+   [
+    0.29,
+    "GH-dec10:B062.wav",
+    "After all that borrowing, the last word's direction points ahead, toward what should come next.",
+    "Where does that direction come from?"
+   ]
+  ]
+ },
+ {
+  "unit": 13,
+  "beat": "B103.3",
+  "locked": "To see where it lands, let's go back to the surface.",
+  "cls": "missing",
+  "whole": [
+   0.24,
+   "GH-dec10:B084.wav",
+   "In English, it's boat. In Spanish, it's barco. See where the Spanish example lands."
+  ],
+  "sent": [
+   [
+    0.35,
+    "GH-dec10:B084.wav",
+    "To see where it lands, let's go back to the surface.",
+    "See where the Spanish example lands."
+   ]
+  ]
+ },
+ {
+  "unit": 13,
+  "beat": "B103.4",
+  "locked": "Like every arrow, the guess shows up as a single point, where it reaches the surface.",
+  "cls": "missing",
+  "whole": [
+   0.24,
+   "Drive-arcv4:B079a_voice.wav",
+   "Now add every concept we know. Keep only where each arrow points, the tips cover a ball."
+  ],
+  "sent": [
+   [
+    0.22,
+    "GH-dec10:B074.wav",
+    "Like every arrow, the guess shows up as a single point, where it reaches the surface.",
+    "At the same starting point, the cutter step points toward patrol."
+   ]
+  ]
+ },
+ {
+  "unit": 13,
+  "beat": "B103.5",
+  "locked": "Look closer.",
+  "cls": "missing",
+  "whole": [
+   0.08,
+   "GH-dec10:B062.wav",
+   "Look at the houseboat. That little step from the tip of boat and it sets it apart. Where does that direction come from?"
+  ],
+  "sent": [
+   [
+    0.33,
+    "GH-dec10:B062.wav",
+    "Look closer.",
+    "Look at the houseboat."
+   ]
+  ]
+ },
+ {
+  "unit": 13,
+  "beat": "B103.6",
+  "locked": "The area around the point keeps shrinking, but it never narrows to just one word. Fields, town, village: a few always sit nearby.",
+  "cls": "missing",
+  "whole": [
+   0.18,
+   "GH-dec10:B091.wav",
+   "Boat names the vessel. The ending points us to what boats share. In our sketch, the pieces give us one direction together."
+  ],
+  "sent": [
+   [
+    0.25,
+    "GH-dec10:B097.wav",
+    "The area around the point keeps shrinking, but it never narrows to just one word.",
+    "The keeper saw it and knew where to land."
+   ],
+   [
+    0.27,
+    "GH-dec10:B080.wav",
+    "Fields, town, village: a few always sit nearby.",
+    "These are a few examples from English."
+   ]
+  ]
+ },
+ {
+  "unit": 13,
+  "beat": "B103.7",
+  "locked": "The closer a word is, the more likely it is to be picked. Usually it's the nearest. Sometimes, the one just beside it. This time, town.",
+  "cls": "missing",
+  "whole": [
+   0.22,
+   "GH-dec10:B097.wav",
+   "A lantern was waiting on the far shore. The keeper saw it and knew where to land. The three sentences together tell us how the keeper got home."
+  ],
+  "sent": [
+   [
+    0.32,
+    "Drive-arcv4:B094c_voice.wav",
+    "The closer a word is, the more likely it is to be picked.",
+    "The deeper you go into a family, the more directions there are."
+   ],
+   [
+    0.29,
+    "GH-dec10:B085.wav",
+    "Usually it's the nearest.",
+    "The name changes."
+   ],
+   [
+    0.4,
+    "Drive-arcv4:B094i_voice.wav",
+    "Sometimes, the one just beside it.",
+    "One word carries it."
+   ],
+   [
+    0.44,
+    "GH-dec10:B093.wav",
+    "This time, town.",
+    "This time we're describing a container."
+   ]
+  ]
+ },
+ {
+  "unit": 13,
+  "beat": "B103.8",
+  "locked": "Why town, and not village? Bank still carries everything the model has read about it. If bank shows up more often in pages about towns than about villages, that leaning comes along.",
+  "cls": "missing",
+  "whole": [
+   0.19,
+   "GH-dec10:B103.wav",
+   "Each window shows three selected directions. We can swap one for another. The model has many more coordinates than we can show."
+  ],
+  "sent": [
+   [
+    0.2,
+    "GH-dec10:B081.wav",
+    "Why town, and not village?",
+    "We make houses and bricks."
+   ],
+   [
+    0.3,
+    "GH-dec10:B103.wav",
+    "Bank still carries everything the model has read about it.",
+    "The model has many more coordinates than we can show."
+   ],
+   [
+    0.21,
+    "Drive-arcv4:B094_voice.wav",
+    "If bank shows up more often in pages about towns than about villages, that leaning comes along.",
+    "Change what goes in and the direction that comes out changes."
+   ]
+  ]
+ },
+ {
+  "unit": 13,
+  "beat": "B103.9",
+  "locked": "It's a bias, baked in from the text it learned from.",
+  "cls": "missing",
+  "whole": [
+   0.24,
+   "GH-dec10:B084.wav",
+   "In English, it's boat. In Spanish, it's barco. See where the Spanish example lands."
+  ],
+  "sent": [
+   [
+    0.29,
+    "Drive-arcv4:B094d_voice.wav",
+    "It's a bias, baked in from the text it learned from.",
+    "It's a sketch."
+   ]
+  ]
+ },
+ {
+  "unit": 13,
+  "beat": "B104",
+  "locked": "Pick one, and the sentence grows by a word. Then every word looks back again, borrows again, and the next guess points somewhere new.",
+  "cls": "missing",
+  "whole": [
+   0.19,
+   "Drive-arcv4:B094i_voice.wav",
+   "An invention is something new. One word carries it. New. And new plus ness is a real word."
+  ],
+  "sent": [
+   [
+    0.35,
+    "Drive-arcv4:B094i_voice.wav",
+    "Pick one, and the sentence grows by a word.",
+    "And new plus ness is a real word."
+   ],
+   [
+    0.26,
+    "Drive-arcv4:B092a_voice.wav",
+    "Then every word looks back again, borrows again, and the next guess points somewhere new.",
+    "Every word is explained with other words, and each explanation should point where its word points."
+   ]
+  ]
+ },
+ {
+  "unit": 13,
+  "beat": "B104.1",
+  "locked": "Word by word, that's how a model writes. Every answer you've read from a chatbot was built this way.",
+  "cls": "missing",
+  "whole": [
+   0.23,
+   "Drive-arcv4:B086b_voice.wav",
+   "How does a model learn steps like this? Its training text holds millions of translated sentences."
+  ],
+  "sent": [
+   [
+    0.38,
+    "Drive-arcv4:B086b_voice.wav",
+    "Word by word, that's how a model writes.",
+    "How does a model learn steps like this?"
+   ],
+   [
+    0.24,
+    "Drive-arcv4:B094j_voice.wav",
+    "Every answer you've read from a chatbot was built this way.",
+    "Every nest points one far way."
+   ]
+  ]
+ },
+ {
+  "unit": 13,
+  "beat": "B104.2",
+  "locked": "During training, the real next word is known. When a guess lands off, every knob gets nudged toward the right answer, and so do the directions.",
+  "cls": "missing",
+  "whole": [
+   0.22,
+   "Drive-arcv4:B094e_voice.wav",
+   "Remember, Boatness? A rare word. But Boat is a token, Ness is a token, and their directions simply add"
+  ],
+  "sent": [
+   [
+    0.33,
+    "GH-dec10:B106.wav",
+    "During training, the real next word is known.",
+    "Take the word bank."
+   ],
+   [
+    0.22,
+    "GH-dec10:B098.wav",
+    "When a guess lands off, every knob gets nudged toward the right answer, and so do the directions.",
+    "The next two follow the coast and the river."
+   ]
+  ]
+ },
+ {
+  "unit": 13,
+  "beat": "B104.3",
+  "locked": "Do that across more text than anyone could read in many lifetimes, and the guesses land closer and closer.",
+  "cls": "missing",
+  "whole": [
+   0.2,
+   "GH-dec10:B094.wav",
+   "We can think of this as a text calculator, change what goes in, and the direction that comes out can change."
+  ],
+  "sent": [
+   [
+    0.2,
+    "GH-dec10:B094.wav",
+    "Do that across more text than anyone could read in many lifetimes, and the guesses land closer and closer.",
+    "We can think of this as a text calculator, change what goes in, and the direction that comes out can change."
+   ]
+  ]
+ },
+ {
+  "unit": 13,
+  "beat": "B104.4",
+  "locked": "Guessing the next word sounds like a small job. But to do it well, a model has to learn how we use every word, and what we write about.",
+  "cls": "missing",
+  "whole": [
+   0.19,
+   "GH-dec10:B093.wav",
+   "Now give the vessel a different job. A vessel made to store water. Same vessel, same water. This time we're describing a container."
+  ],
+  "sent": [
+   [
+    0.38,
+    "GH-dec10:B093.wav",
+    "Guessing the next word sounds like a small job.",
+    "Now give the vessel a different job."
+   ],
+   [
+    0.21,
+    "Drive-arcv4:B086b_voice.wav",
+    "But to do it well, a model has to learn how we use every word, and what we write about.",
+    "How does a model learn steps like this?"
+   ]
+  ]
+ },
+ {
+  "unit": 13,
+  "beat": "B104.5",
+  "locked": "Five thousand years of writing. Twelve thousand dimensions leave room for all of it.",
+  "cls": "missing",
+  "whole": [
+   0.16,
+   "GH-dec10:B079.wav",
+   "This is our concept space. We chose three directions for this view of the houses. The concept space has room for many more"
+  ],
+  "sent": [
+   [
+    0.22,
+    "Drive-arcv4:B094j_voice.wav",
+    "Five thousand years of writing.",
+    "The quality of being."
+   ],
+   [
+    0.24,
+    "GH-dec10:B079.wav",
+    "Twelve thousand dimensions leave room for all of it.",
+    "The concept space has room for many more"
+   ]
+  ]
+ },
+ {
+  "unit": 13,
+  "beat": "B104.6",
+  "locked": "So guessing, again and again, set every knob. Everything the model knows, it learned from what people wrote.",
+  "cls": "missing",
+  "whole": [
+   0.18,
+   "Drive-arcv4:B094_voice.wav",
+   "That's the calculator again. Change what goes in and the direction that comes out changes."
+  ],
+  "sent": [
+   [
+    0.18,
+    "GH-dec10:B071.wav",
+    "So guessing, again and again, set every knob.",
+    "Their arrows draw together again and the direction they share comes back into view."
+   ],
+   [
+    0.22,
+    "GH-dec10:B091.wav",
+    "Everything the model knows, it learned from what people wrote.",
+    "The ending points us to what boats share."
+   ]
+  ]
+ },
+ {
+  "unit": 14,
+  "beat": "B106",
+  "locked": "We started with one question. How does a language model turn words into numbers without losing their meaning?",
+  "cls": "missing",
+  "whole": [
+   0.24,
+   "Drive-arcv4:B086b_voice.wav",
+   "How does a model learn steps like this? Its training text holds millions of translated sentences."
+  ],
+  "sent": [
+   [
+    0.36,
+    "GH-dec10:B103.wav",
+    "We started with one question.",
+    "We can swap one for another."
+   ],
+   [
+    0.38,
+    "Drive-arcv4:B086b_voice.wav",
+    "How does a language model turn words into numbers without losing their meaning?",
+    "How does a model learn steps like this?"
+   ]
+  ]
+ },
+ {
+  "unit": 14,
+  "beat": "B106.1",
+  "locked": "One number could name a word, but it couldn't hold what the word means.",
+  "cls": "missing",
+  "whole": [
+   0.19,
+   "Drive-arcv4:B094i_voice.wav",
+   "An invention is something new. One word carries it. New. And new plus ness is a real word."
+  ],
+  "sent": [
+   [
+    0.33,
+    "Drive-arcv4:B094i_voice.wav",
+    "One number could name a word, but it couldn't hold what the word means.",
+    "One word carries it."
+   ]
+  ]
+ },
+ {
+  "unit": 14,
+  "beat": "B106.2",
+  "locked": "A direction could. Two words can point alike in more than one way.",
+  "cls": "missing",
+  "whole": [
+   0.21,
+   "Drive-arcv4:B092b_voice.wav",
+   "Different words, same meaning, and about 12,000 directions, they point nearly the same way. //"
+  ],
+  "sent": [
+   [
+    0.33,
+    "Drive-arcv4:B094d_voice.wav",
+    "A direction could.",
+    "It's a sketch."
+   ],
+   [
+    0.25,
+    "GH-dec10:B103.wav",
+    "Two words can point alike in more than one way.",
+    "We can swap one for another."
+   ]
+  ]
+ },
+ {
+  "unit": 14,
+  "beat": "B106.3",
+  "locked": "And every number we added gave directions more ways to differ, until they could tell apart almost anything we say.",
+  "cls": "missing",
+  "whole": [
+   0.21,
+   "GH-dec10:B078.wav",
+   "Size and age can have directions too, so can location or speed the third number we gave each boat."
+  ],
+  "sent": [
+   [
+    0.21,
+    "GH-dec10:B081.wav",
+    "And every number we added gave directions more ways to differ, until they could tell apart almost anything we say.",
+    "Size and speed give us ways to describe things."
+   ]
+  ]
+ },
+ {
+  "unit": 14,
+  "beat": "B106.4",
+  "locked": "So a language model doesn't give a word one number. It gives it a direction, and lets the words before it adjust that direction.",
+  "cls": "missing",
+  "whole": [
+   0.25,
+   "Drive-arcv4:B105_voice.wav",
+   "Hear the same word twice. If the words around it change, could its direction change too?"
+  ],
+  "sent": [
+   [
+    0.4,
+    "Drive-arcv4:B094d_voice.wav",
+    "So a language model doesn't give a word one number.",
+    "A real model uses one."
+   ],
+   [
+    0.32,
+    "GH-dec10:B105.wav",
+    "It gives it a direction, and lets the words before it adjust that direction.",
+    "If the words around it change, could its direction change too?"
+   ]
+  ]
+ },
+ {
+  "unit": 14,
+  "beat": "B106.5",
+  "locked": "That's how meaning survives the trip into numbers.",
+  "cls": "missing",
+  "whole": [
+   0.2,
+   "Drive-arcv4:B094c_voice.wav",
+   "The deeper you go into a family, the more directions there are."
+  ],
+  "sent": [
+   [
+    0.33,
+    "Drive-arcv4:B094_voice.wav",
+    "That's how meaning survives the trip into numbers.",
+    "That's the calculator again."
+   ]
+  ]
+ },
+ {
+  "unit": 14,
+  "beat": "B107",
+  "locked": "That design was the birth of transformers, the language models behind today's chatbots.",
+  "cls": "missing",
+  "whole": [
+   0.21,
+   "Drive-arcv4:B086d_voice.wav",
+   "Keep the meaning. Change the language. That's a text calculator, and translation is its first job."
+  ],
+  "sent": [
+   [
+    0.25,
+    "Drive-arcv4:B086d_voice.wav",
+    "That design was the birth of transformers, the language models behind today's chatbots.",
+    "Change the language."
+   ]
+  ]
+ },
+ {
+  "unit": 14,
+  "beat": "B107.1",
+  "locked": "In the next episodes, we'll follow that one paper all the way to ChatGPT, and see how language models grew so far, so fast, in less than ten years.",
+  "cls": "missing",
+  "whole": [
+   0.18,
+   "GH-dec10:B098.wav",
+   "The keeper sets out, crosses the lake, and finds the landing by its lantern. That's our first chapter. The next two follow the coast and the river."
+  ],
+  "sent": [
+   [
+    0.26,
+    "GH-dec10:B098.wav",
+    "In the next episodes, we'll follow that one paper all the way to ChatGPT, and see how language models grew so far, so fast, in less than ten years.",
+    "The next two follow the coast and the river."
+   ]
+  ]
+ },
+ {
+  "unit": 14,
+  "beat": "B107.2",
+  "locked": "What changed along the way, and what stayed the same.",
+  "cls": "missing",
+  "whole": [
+   0.33,
+   "Drive-arcv4:B099_voice.wav",
+   "Across three journeys, somebody finds the way home. That's what the book is about."
+  ],
+  "sent": [
+   [
+    0.32,
+    "GH-dec10:B076.wav",
+    "What changed along the way, and what stayed the same.",
+    "We can read the house map the same way."
+   ]
+  ]
+ },
+ {
+  "unit": 14,
+  "beat": "B107.3",
+  "locked": "That journey starts in Chapter One. Subscribe and follow along, so you don't miss it.",
+  "cls": "missing",
+  "whole": [
+   0.19,
+   "Drive-arcv4:B086a_voice.wav",
+   "That step is a translation. Take the same step from house and you land on Casa. //"
+  ],
+  "sent": [
+   [
+    0.31,
+    "GH-dec10:B096.wav",
+    "That journey starts in Chapter One.",
+    "That one crossing now has a purpose."
+   ],
+   [
+    0.2,
+    "Drive-arcv4:B086a_voice.wav",
+    "Subscribe and follow along, so you don't miss it.",
+    "Take the same step from house and you land on Casa."
+   ]
+  ]
+ },
+ {
+  "unit": 14,
+  "beat": "B107.4",
+  "locked": "And the picture you developed here comes with us.",
+  "cls": "missing",
+  "whole": [
+   0.25,
+   "Drive-arcv4:B094_voice.wav",
+   "That's the calculator again. Change what goes in and the direction that comes out changes."
+  ],
+  "sent": [
+   [
+    0.3,
+    "Drive-arcv4:B094_voice.wav",
+    "And the picture you developed here comes with us.",
+    "Change what goes in and the direction that comes out changes."
+   ]
+  ]
+ }
+]

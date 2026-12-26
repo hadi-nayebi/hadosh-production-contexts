@@ -1,0 +1,31 @@
+{"file": "B015-02_voice.wav", "dur": 3.04, "head": 0.0, "tail": 0.48, "words": 10, "wps": 3.91, "wps_net": 4.5, "pauses": [0.34], "f0_med": 135.6, "f0_range_st": 7.8, "text": "that twice belongs to the numbers, not to the words."}
+{"file": "B027_voice.wav", "dur": 4.8, "head": 0.0, "tail": 0.48, "words": 15, "wps": 3.47, "wps_net": 4.05, "pauses": [0.62], "f0_med": 129.0, "f0_range_st": 9.0, "text": "Now draw an arrow from the center to each word. Two numbers make one direction."}
+{"file": "B030_voice.wav", "dur": 5.64, "head": 0.0, "tail": 0.36, "words": 17, "wps": 3.22, "wps_net": 3.74, "pauses": [0.74], "f0_med": 133.9, "f0_range_st": 8.7, "text": "One number only gives an amount. Directions show when words are alike in more than one way."}
+{"file": "B007_voice_language-models.wav", "dur": 9.76, "head": 0.0, "tail": 0.56, "words": 29, "wps": 3.15, "wps_net": 3.3, "pauses": [0.42], "f0_med": 139.1, "f0_range_st": 8.0, "text": "Starting with what you already know about words and numbers, you can discover some of the reasoning behind language models built on the transformer that researchers at Google introduced."}
+{"file": "B032-01_voice.wav", "dur": 2.96, "head": 0.0, "tail": 0.5, "words": 9, "wps": 3.66, "wps_net": 3.66, "pauses": [], "f0_med": 142.9, "f0_range_st": 9.0, "text": "The canoe and kayak pointed almost the same way."}
+{"file": "B032-02_voice.wav", "dur": 2.76, "head": 0.0, "tail": 0.42, "words": 9, "wps": 3.85, "wps_net": 3.85, "pauses": [], "f0_med": 137.9, "f0_range_st": 6.1, "text": "Their direction gave us a clue to their meaning."}
+{"file": "B032-03_voice.wav", "dur": 3.0, "head": 0.0, "tail": 0.6, "words": 8, "wps": 3.33, "wps_net": 3.33, "pauses": [], "f0_med": 140.4, "f0_range_st": 7.5, "text": "Now look at the canoe and the hovercraft."}
+{"file": "B032-04_voice.wav", "dur": 3.16, "head": 0.0, "tail": 0.72, "words": 6, "wps": 2.46, "wps_net": 2.46, "pauses": [], "f0_med": 141.6, "f0_range_st": 6.8, "text": "Their arrows point almost opposite ways."}
+{"file": "B032-05_voice.wav", "dur": 2.0, "head": 0.0, "tail": 0.58, "words": 4, "wps": 2.82, "wps_net": 3.39, "pauses": [0.24], "f0_med": 144.8, "f0_range_st": 8.1, "text": "Yeah, both are boats"}
+{"file": "B033-01_voice.wav", "dur": 2.68, "head": 0.0, "tail": 1.28, "words": 5, "wps": 3.57, "wps_net": 3.57, "pauses": [], "f0_med": 127.0, "f0_range_st": 7.7, "text": "Keep that picture for later"}
+{"file": "cutter.wav", "dur": 6.76, "head": 0.0, "tail": 0.38, "words": 19, "wps": 2.98, "wps_net": 4.13, "pauses": [0.48, 0.26, 0.5, 0.54], "f0_med": 134.5, "f0_range_st": 7.1, "text": "This cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed."}
+{"file": "pair.wav", "dur": 2.44, "head": 0.0, "tail": 0.48, "words": 8, "wps": 4.08, "wps_net": 4.08, "pauses": [], "f0_med": 147.5, "f0_range_st": 11.3, "text": "Look at the house boat and the cutter."}
+{"file": "home.wav", "dur": 3.4, "head": 0.0, "tail": 0.18, "words": 14, "wps": 4.35, "wps_net": 5.15, "pauses": [0.5], "f0_med": 135.6, "f0_range_st": 8.7, "text": "but the houseboat was designed to be a home. Where does that show up?"}
+{"file": "moves.wav", "dur": 6.31, "head": 0.0, "tail": 0.47, "words": 19, "wps": 3.25, "wps_net": 4.17, "pauses": [0.72, 0.56], "f0_med": 145.5, "f0_range_st": 11.3, "text": "Move it this way and its size changes. This way changes its history. Lift it and its speed changes."}
+
+| take | dur s | words | w/s (span) | w/s (excl. pauses) | pauses ≥0.15 s | F0 median Hz | F0 range p5–p95 (semitones) |
+|---|---|---|---|---|---|---|---|
+| B015-02_voice.wav | 3.04 | 10 | 3.91 | 4.5 | 0.34 | 135.6 | 7.8 |
+| B027_voice.wav | 4.8 | 15 | 3.47 | 4.05 | 0.62 | 129.0 | 9.0 |
+| B030_voice.wav | 5.64 | 17 | 3.22 | 3.74 | 0.74 | 133.9 | 8.7 |
+| B007_voice_language-models.wav | 9.76 | 29 | 3.15 | 3.3 | 0.42 | 139.1 | 8.0 |
+| B032-01_voice.wav | 2.96 | 9 | 3.66 | 3.66 | — | 142.9 | 9.0 |
+| B032-02_voice.wav | 2.76 | 9 | 3.85 | 3.85 | — | 137.9 | 6.1 |
+| B032-03_voice.wav | 3.0 | 8 | 3.33 | 3.33 | — | 140.4 | 7.5 |
+| B032-04_voice.wav | 3.16 | 6 | 2.46 | 2.46 | — | 141.6 | 6.8 |
+| B032-05_voice.wav | 2.0 | 4 | 2.82 | 3.39 | 0.24 | 144.8 | 8.1 |
+| B033-01_voice.wav | 2.68 | 5 | 3.57 | 3.57 | — | 127.0 | 7.7 |
+| cutter.wav | 6.76 | 19 | 2.98 | 4.13 | 0.48, 0.26, 0.5, 0.54 | 134.5 | 7.1 |
+| pair.wav | 2.44 | 8 | 4.08 | 4.08 | — | 147.5 | 11.3 |
+| home.wav | 3.4 | 14 | 4.35 | 5.15 | 0.5 | 135.6 | 8.7 |
+| moves.wav | 6.31 | 19 | 3.25 | 4.17 | 0.72, 0.56 | 145.5 | 11.3 |

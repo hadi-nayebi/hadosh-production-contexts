@@ -1,0 +1,502 @@
+{
+ "B066": [
+  7,
+  "At the tip of the house arrow, we have a local map again. Just like the boats, homes spread out by floor area and age."
+ ],
+ "B067": [
+  7,
+  "A timber cabin and a stone cottage land close together. Same size, same age. What would tell them apart?"
+ ],
+ "B068": [
+  7,
+  "Give each home a third number: what it's built from. Wood, brick, or stone changes its price and how long it lasts."
+ ],
+ "B068.1": [
+  7,
+  "Now the cabin and the cottage pull apart. And homes built from the same material start to point together."
+ ],
+ "B071": [
+  7,
+  "Pulling back from the house local space, the arrows draw together into the shared direction for house."
+ ],
+ "B076": [
+  7,
+  "But the differences we saw up close don't vanish. Each material leaves a small step of its own: a direction for wood, for brick, for stone."
+ ],
+ "B073": [
+  7,
+  "The boat map left steps too. The houseboat's step pointed toward house. The cutter's points toward patrol, and the others toward sport and transport."
+ ],
+ "B075.1": [
+  7,
+  "So inside one category, smaller directions sort things into kinds."
+ ],
+ "B072": [
+  7,
+  "From here, boats and houses trace back to one origin."
+ ],
+ "B078": [
+  7,
+  "Size, age, and speed join them, each with a direction of its own."
+ ],
+ "B081": [
+  7,
+  "Now the directions regroup. Wood and stone come from nature. Boats, houses, and bricks are things people make. Size, age, and speed are how we describe them."
+ ],
+ "B082": [
+  7,
+  "Patrol, sport, and transport gather too. They're things people do."
+ ],
+ "B079": [
+  7,
+  "Together, these directions make our concept space. And there's room for many more."
+ ],
+ "B079.1": [
+  8,
+  "Now add every concept we know, each with a direction of its own."
+ ],
+ "B079.2": [
+  8,
+  "Together, they shape a ball. Not an ordinary ball: a hypersphere."
+ ],
+ "B079.3": [
+  8,
+  "Remember giving every word one number? Language models like GPT, the model behind ChatGPT, give every word, or piece of a word, about twelve thousand. Each number is its own direction, and almost all of them are perpendicular."
+ ],
+ "B079.4": [
+  8,
+  "From out here, each arrow shows up as a single point, where it reaches the surface."
+ ],
+ "B079.5": [
+  8,
+  "But every arrow is a whole path through those twelve thousand dimensions. Where it begins, and the local maps it passes through on the way, stay hidden."
+ ],
+ "B079.6": [
+  8,
+  "Seeing inside takes a new way of looking, and we'll build it later. For now, let's stay on the surface."
+ ],
+ "B080": [
+  8,
+  "Some neighborhoods up here, we can already read."
+ ],
+ "B080.1": [
+  8,
+  "In one, a small step takes man to woman. Far across the sphere, brother to sister. Somewhere else, king to queen."
+ ],
+ "B082.1": [
+  8,
+  "Different places, the same step. Each one points toward the idea of gender."
+ ],
+ "B082.2": [
+  8,
+  "Other steps repeat too. Boat to boats, house to houses: one direction, toward plurality."
+ ],
+ "B082.4": [
+  8,
+  "(silent)"
+ ],
+ "B082.5": [
+  8,
+  "Look back at a few of these concepts. Up close, each seems to point its own way."
+ ],
+ "B082.6": [
+  8,
+  "But just like our boats, from far enough away, they've been leaning the same way all along."
+ ],
+ "B082.7": [
+  8,
+  "(silent, ~3 s)"
+ ],
+ "B082.8": [
+  8,
+  "What they share is English. And English is only one language."
+ ],
+ "B083": [
+  9,
+  "Let's carry one idea out of English: the one we started with, boat."
+ ],
+ "B083.1": [
+  9,
+  "The idea stays the same. Only the language it travels through changes."
+ ],
+ "B084": [
+  9,
+  "Barco. Same idea, same direction, in Spanish."
+ ],
+ "B085": [
+  9,
+  "That trip is a translation."
+ ],
+ "B085.1": [
+  9,
+  "(silent, ~3 s)"
+ ],
+ "B086": [
+  9,
+  "Every language has a direction of its own, and the same idea waits in each of them: bateau, Boot, fune, ghayegh."
+ ],
+ "B086.1": [
+  9,
+  "This is language space."
+ ],
+ "B086.2": [
+  9,
+  "No one drew these directions. A model learns them from translations: books, laws, websites, subtitles. Millions of sentences, said in multiple languages."
+ ],
+ "B086.3": [
+  9,
+  "Each pair is a small equation the directions have to satisfy. Like in algebra, one equation can't pin the unknowns down. Millions can. Training is that solving, and because languages lean so alike, each pair tightens many directions at once."
+ ],
+ "B086.4": [
+  9,
+  "Most people first met language models as chatbots. We can also see them as text calculators: keep the meaning, change the language."
+ ],
+ "B086.5": [
+  9,
+  "In fact, the 2017 Google paper behind today's language models was first tested on translation."
+ ],
+ "B086.6": [
+  9,
+  "But translation is just one thing a text calculator can do. Every relationship we add pins the directions down a little more. Back in English, let's see what else it can calculate."
+ ],
+ "B087": [
+  10,
+  "(silent, ~4 s)"
+ ],
+ "B087.1": [
+  10,
+  "When we started building this concept space, the first idea we named was boatness."
+ ],
+ "B087.2": [
+  10,
+  "We made that word up. We could have simply used boat for what all boats share."
+ ],
+ "B087.3": [
+  10,
+  "But a text calculator can join any two pieces. Boat, plus ness."
+ ],
+ "B087.4": [
+  10,
+  "Pieces like these are called tokens. The same tokens our last video counted in the quadrillions."
+ ],
+ "B090": [
+  10,
+  "So what does ness mean on its own? To find out, we follow boat home."
+ ],
+ "B090.1": [
+  10,
+  "Every word belongs to bigger and bigger families, all the way back to the center."
+ ],
+ "B091": [
+  10,
+  "A boat is an invention."
+ ],
+ "B091.1": [
+  10,
+  "So is a house. And house takes the same ending: houseness, what makes a house a house."
+ ],
+ "B091.2": [
+  10,
+  "Boatness, houseness: different words, the same kind of idea."
+ ],
+ "B091.3": [
+  10,
+  "And every invention starts as an idea."
+ ],
+ "B091.4": [
+  10,
+  "Ideas can be new, useful, clever. Newness, usefulness, cleverness."
+ ],
+ "B091.5": [
+  10,
+  "(silent, ~2 s)"
+ ],
+ "B094": [
+  10,
+  "Take away the words, and what's left is ness itself: the quality of being."
+ ],
+ "B094.3": [
+  10,
+  "All of these ness steps point the same way. That's the direction boat borrowed to make boatness."
+ ],
+ "B094.2": [
+  10,
+  "(silent, ~2 s)"
+ ],
+ "B088": [
+  10,
+  "As we step back from the center, the path we just traveled comes into view."
+ ],
+ "B088.1": [
+  10,
+  "Every step of that ride was boat's direction."
+ ],
+ "B088.2": [
+  10,
+  "We can only picture three dimensions at a time. To show more, we move the origin."
+ ],
+ "B088.3": [
+  10,
+  "Besides the one origin every direction shares, we place phantom origins along the way, like the ones we used for boats and houses."
+ ],
+ "B088.4": [
+  10,
+  "Each one spreads its family apart, so differences too small to see become easy to see."
+ ],
+ "B088.5": [
+  10,
+  "Count the directions on screen, and this one picture holds about fifty dimensions."
+ ],
+ "B088.6": [
+  10,
+  "Boat's direction passes through every one of them. In twelve thousand dimensions, it's still one straight direction."
+ ],
+ "B088.7": [
+  10,
+  "And inside a language model, this concept space is a token space."
+ ],
+ "B094.1": [
+  10,
+  "And if small pieces like ness can add up, so can whole words."
+ ],
+ "B095": [
+  11,
+  "(silent, ~4 s)"
+ ],
+ "B095.1": [
+  11,
+  "Boat and ness added up to boatness: two pieces, one new direction. Whole words add up the same way. Take a phrase. A vessel made to travel on water."
+ ],
+ "B095.2": [
+  11,
+  "Each word has its own direction. Added together, they point toward boat."
+ ],
+ "B095.3": [
+  11,
+  "That's how a dictionary works. Every word is explained with other words."
+ ],
+ "B095.4": [
+  11,
+  "And every definition is one more equation: these directions, added up, should land on that word."
+ ],
+ "B095.5": [
+  11,
+  "Millions of them, from every dictionary and every page ever written. Training solves them all at once."
+ ],
+ "B096": [
+  11,
+  "Now change one word. A vessel made to store water."
+ ],
+ "B096.1": [
+  11,
+  "Same vessel, same water. Now we're describing a container."
+ ],
+ "B097": [
+  11,
+  "Sentences add up the same way. The boat crossed the lake before dawn, to bring the keeper home."
+ ],
+ "B097.1": [
+  11,
+  "A lantern waited on the far shore."
+ ],
+ "B097.2": [
+  11,
+  "Sentence by sentence, the direction carries more of the story."
+ ],
+ "B097.3": [
+  11,
+  "Paragraphs, chapters, a whole book: each one a direction, built from its pieces."
+ ],
+ "B098": [
+  11,
+  "A prompt is a direction too. When you give one to an AI assistant, it lands in the model's context window, everything the model is reading right now."
+ ],
+ "B098.1": [
+  11,
+  "Add one more piece, and the whole window points somewhere new. That's how a prompt changes what the model does."
+ ],
+ "B098.2": [
+  11,
+  "Later in this series, we'll see how far that steering can go."
+ ],
+ "B098.3": [
+  11,
+  "But adding has a catch. The same word doesn't always point the same way."
+ ],
+ "B099": [
+  12,
+  "Language is tricky. Some words are spelled the same, but mean different things. Take bank."
+ ],
+ "B099.1": [
+  12,
+  "The river rose over its bank. She paid the cash into the bank."
+ ],
+ "B099.2": [
+  12,
+  "On its own, bank brings the same direction to both. Add it the way we have so far, and the two sentences can't tell their banks apart."
+ ],
+ "B099.3": [
+  12,
+  "We never mix these up, because we read every word in its context."
+ ],
+ "B100": [
+  12,
+  "So the words before bank have to change what it means. And the only thing they have is their direction."
+ ],
+ "B100.1": [
+  12,
+  "Bank borrows some of theirs. River pulls it toward water. Cash pulls it toward money."
+ ],
+ "B100.2": [
+  12,
+  "It's still adding, but not one simple sum anymore. Every word takes a little from every word before it, and its direction keeps turning."
+ ],
+ "B100.3": [
+  12,
+  "Not every word lends the same amount. River lends a lot. \"The\" lends almost nothing."
+ ],
+ "B100.4": [
+  12,
+  "And they don't look back just once. Again and again, each word looks back, and its meaning gets deeper."
+ ],
+ "B101": [
+  12,
+  "This looking back is called attention. Google's 2017 paper put it right in the title: Attention Is All You Need."
+ ],
+ "B101.1": [
+  12,
+  "Remember the context window, everything the model is reading right now? That's how far a word can look back. Every word in your prompt borrows from every word before it."
+ ],
+ "B101.2": [
+  12,
+  "But how much should each word lend, and to which? That's a whole new set of knobs to set."
+ ],
+ "B102": [
+  12,
+  "Translations helped set the first ones. But there are only so many translations, and there are a lot of knobs. We need far more equations."
+ ],
+ "B102.1": [
+  12,
+  "Luckily, there's one kind we have plenty of, and it's simple. Hide the next word, and guess it."
+ ],
+ "B102.2": [
+  12,
+  "Every page ever written already holds the answers. Each word is the answer for the words before it."
+ ],
+ "B102.3": [
+  12,
+  "And to guess the next word well, a model has to know how every word before it shapes the meaning."
+ ],
+ "B103": [
+  13,
+  "Take the river again. The river rose over its bank, and flooded the\u2026"
+ ],
+ "B103.1": [
+  13,
+  "What word came to your mind?"
+ ],
+ "B103.2": [
+  13,
+  "The model faces the same blank. After all that borrowing, the last word's direction points ahead, toward what should come next."
+ ],
+ "B103.3": [
+  13,
+  "To see where it lands, let's go back to the surface."
+ ],
+ "B103.4": [
+  13,
+  "Like every arrow, the guess shows up as a single point, where it reaches the surface."
+ ],
+ "B103.5": [
+  13,
+  "Look closer."
+ ],
+ "B103.6": [
+  13,
+  "The area around the point keeps shrinking, but it never narrows to just one word. Fields, town, village: a few always sit nearby."
+ ],
+ "B103.7": [
+  13,
+  "The closer a word is, the more likely it is to be picked. Usually it's the nearest. Sometimes, the one just beside it. This time, town."
+ ],
+ "B103.8": [
+  13,
+  "Why town, and not village? Bank still carries everything the model has read about it. If bank shows up more often in pages about towns than about villages, that leaning comes along."
+ ],
+ "B103.9": [
+  13,
+  "It's a bias, baked in from the text it learned from."
+ ],
+ "B104": [
+  13,
+  "Pick one, and the sentence grows by a word. Then every word looks back again, borrows again, and the next guess points somewhere new."
+ ],
+ "B104.1": [
+  13,
+  "Word by word, that's how a model writes. Every answer you've read from a chatbot was built this way."
+ ],
+ "B104.2": [
+  13,
+  "During training, the real next word is known. When a guess lands off, every knob gets nudged toward the right answer, and so do the directions."
+ ],
+ "B104.3": [
+  13,
+  "Do that across more text than anyone could read in many lifetimes, and the guesses land closer and closer."
+ ],
+ "B104.4": [
+  13,
+  "Guessing the next word sounds like a small job. But to do it well, a model has to learn how we use every word, and what we write about."
+ ],
+ "B104.5": [
+  13,
+  "Five thousand years of writing. Twelve thousand dimensions leave room for all of it."
+ ],
+ "B104.6": [
+  13,
+  "So guessing, again and again, set every knob. Everything the model knows, it learned from what people wrote."
+ ],
+ "B106": [
+  14,
+  "We started with one question. How does a language model turn words into numbers without losing their meaning?"
+ ],
+ "B106.1": [
+  14,
+  "One number could name a word, but it couldn't hold what the word means."
+ ],
+ "B106.2": [
+  14,
+  "A direction could. Two words can point alike in more than one way."
+ ],
+ "B106.3": [
+  14,
+  "And every number we added gave directions more ways to differ, until they could tell apart almost anything we say."
+ ],
+ "B106.4": [
+  14,
+  "So a language model doesn't give a word one number. It gives it a direction, and lets the words before it adjust that direction."
+ ],
+ "B106.5": [
+  14,
+  "That's how meaning survives the trip into numbers."
+ ],
+ "B107": [
+  14,
+  "That design was the birth of transformers, the language models behind today's chatbots."
+ ],
+ "B107.1": [
+  14,
+  "In the next episodes, we'll follow that one paper all the way to ChatGPT, and see how language models grew so far, so fast, in less than ten years."
+ ],
+ "B107.2": [
+  14,
+  "What changed along the way, and what stayed the same."
+ ],
+ "B107.3": [
+  14,
+  "That journey starts in Chapter One. Subscribe and follow along, so you don't miss it."
+ ],
+ "B107.4": [
+  14,
+  "And the picture you developed here comes with us."
+ ]
+}

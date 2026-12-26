@@ -1,0 +1,96 @@
+{
+ "request": "S-u04-g1",
+ "take": "S-u04-g1.wav",
+ "sr": 48000,
+ "asr_words": 78,
+ "locked_words": 76,
+ "matched": 76,
+ "dropped_silent": [],
+ "cuts": [
+  {
+   "after": "B044",
+   "status": "OK",
+   "t": 3.48,
+   "gap": 0.24,
+   "floor_db": -66.5
+  },
+  {
+   "after": "B045",
+   "status": "OK",
+   "t": 9.22,
+   "gap": 0.52,
+   "floor_db": -240.0
+  },
+  {
+   "after": "B046",
+   "status": "OK",
+   "t": 12.51,
+   "gap": 0.4,
+   "floor_db": -240.0
+  },
+  {
+   "after": "B047",
+   "status": "OK",
+   "t": 17.44,
+   "gap": 0.42,
+   "floor_db": -95.0999984741211
+  }
+ ],
+ "beats": [
+  {
+   "beat": "B044",
+   "file": "/home/hatch/workspace/projects/section-zero-blender/narration-find/batch/test/S-u04-g1/B044.wav",
+   "start": 0.0,
+   "end": 3.48,
+   "dur": 3.48,
+   "asr": "but the houseboat was designed to be a home where does that purpose show up",
+   "status": "PASS",
+   "diff": []
+  },
+  {
+   "beat": "B045",
+   "file": "/home/hatch/workspace/projects/section-zero-blender/narration-find/batch/test/S-u04-g1/B045.wav",
+   "start": 3.48,
+   "end": 9.22,
+   "dur": 5.74,
+   "asr": "move it this way and its size changes this way changes its history lift it and its speed changes",
+   "status": "PASS",
+   "diff": []
+  },
+  {
+   "beat": "B046",
+   "file": "/home/hatch/workspace/projects/section-zero-blender/narration-find/batch/test/S-u04-g1/B046.wav",
+   "start": 9.22,
+   "end": 12.51,
+   "dur": 3.29,
+   "asr": "to give purpose a direction of its own wed need a fourth number",
+   "status": "PASS",
+   "diff": []
+  },
+  {
+   "beat": "B047",
+   "file": "/home/hatch/workspace/projects/section-zero-blender/narration-find/batch/test/S-u04-g1/B047.wav",
+   "start": 12.51,
+   "end": 17.44,
+   "dur": 4.93,
+   "asr": "where could its arrow go theres no direction left in this room thats perpendicular to all three",
+   "status": "PASS",
+   "diff": []
+  },
+  {
+   "beat": "B048",
+   "pass1": [
+    "+ stay",
+    "+ safe"
+   ],
+   "file": "/home/hatch/workspace/projects/section-zero-blender/narration-find/batch/test/S-u04-g1/B048.wav",
+   "start": 17.44,
+   "end": 20.633,
+   "dur": 3.193,
+   "asr": "lets step inside the computer and look at our map another way",
+   "status": "PASS",
+   "diff": []
+  }
+ ],
+ "ok": true
+}

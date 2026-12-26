@@ -1,0 +1,57 @@
+{
+ "request": "R-0ab4fced",
+ "take": "0ab4fced_POx21iUacMEQV-rNy0lBc.wav",
+ "sr": 24000,
+ "asr_words": 20,
+ "locked_words": 20,
+ "matched": 20,
+ "cuts": [
+  {
+   "after": "s0",
+   "status": "OK",
+   "t": 0.97,
+   "gap": 0.34,
+   "floor_db": -68.80000305175781
+  },
+  {
+   "after": "s1",
+   "status": "OK",
+   "t": 4.22,
+   "gap": 0.26,
+   "floor_db": -66.69999694824219
+  }
+ ],
+ "beats": [
+  {
+   "beat": "s0",
+   "file": "/home/hatch/workspace/projects/section-zero-blender/narration-find/batch/test/R-0ab4fced/s0.wav",
+   "start": 0.0,
+   "end": 0.97,
+   "dur": 0.97,
+   "asr": "what about a yacht",
+   "status": "PASS",
+   "diff": []
+  },
+  {
+   "beat": "s1",
+   "file": "/home/hatch/workspace/projects/section-zero-blender/narration-find/batch/test/R-0ab4fced/s1.wav",
+   "start": 0.97,
+   "end": 4.22,
+   "dur": 3.25,
+   "asr": "picture one with a modern design about as big as the galleon",
+   "status": "PASS",
+   "diff": []
+  },
+  {
+   "beat": "s2",
+   "file": "/home/hatch/workspace/projects/section-zero-blender/narration-find/batch/test/R-0ab4fced/s2.wav",
+   "start": 4.22,
+   "end": 5.24,
+   "dur": 1.02,
+   "asr": "where would it go",
+   "status": "PASS",
+   "diff": []
+  }
+ ],
+ "ok": true
+}
