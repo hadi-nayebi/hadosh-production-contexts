@@ -1,0 +1,35 @@
+cpulock: critical waited 21.5s
+CI REPORT (does not block): 27 report-tier check(s) not PASS: chunk-stills, claim-dims, constraint, dailies-trigger, dash-problem-stale, dashboard-atomic-png, debt-duplicate, drift, focus, headline-watchable, known-bad-shapes, lanes, method-panel, ready-count, redo-chain, render-policy, rework-gate, roles, roles-fix, rules-0155, skill-render-policy, staging-imports, strip-counter, throughput, throughput-first-round, verdict-per-job, verdict-rereview - file a job
+BUILD CI (information only, does not block) False film check not PASS: build-checks FAIL, builder-verify FAIL, builder-dryrun FAIL, builder-preflight FAIL, encode-splice FAIL, eval-state-plain FAIL, grid-asset-pure FAIL, overlap-stable FAIL
+BUILD SELFTEST checks (information only, does not block) FAIL 1/3 ['camera rig vs reference', 'owner resolution']
+BUILD OK
+PASS 1 selftest FAIL: build proceeds through factory reset and all 13 layers
+PASS 1 side file <out>.selftest.json records verdict FAIL, both failing checks, blocks_build False
+PASS 1 scene['build'].selftest records the same FAIL
+PASS 1 log says information only
+CI REPORT (does not block): 27 report-tier check(s) not PASS: chunk-stills, claim-dims, constraint, dailies-trigger, dash-problem-stale, dashboard-atomic-png, debt-duplicate, drift, focus, headline-watchable, known-bad-shapes, lanes, method-panel, ready-count, redo-chain, render-policy, rework-gate, roles, roles-fix, rules-0155, skill-render-policy, staging-imports, strip-counter, throughput, throughput-first-round, verdict-per-job, verdict-rereview - file a job
+BUILD CI (information only, does not block) False film check not PASS: build-checks FAIL, builder-verify FAIL, builder-dryrun FAIL, builder-preflight FAIL, encode-splice FAIL, eval-state-plain FAIL, grid-asset-pure FAIL, overlap-stable FAIL
+BUILD SELFTEST checks (information only, does not block) CRASH None/None KeyError: 'Grid • size and history'
+BUILD OK
+PASS 2 selftest raises: build proceeds
+PASS 2 side file records verdict CRASH with the error
+CI REPORT (does not block): 27 report-tier check(s) not PASS: chunk-stills, claim-dims, constraint, dailies-trigger, dash-problem-stale, dashboard-atomic-png, debt-duplicate, drift, focus, headline-watchable, known-bad-shapes, lanes, method-panel, ready-count, redo-chain, render-policy, rework-gate, roles, roles-fix, rules-0155, skill-render-policy, staging-imports, strip-counter, throughput, throughput-first-round, verdict-per-job, verdict-rereview - file a job
+BUILD CI (information only, does not block) False film check not PASS: build-checks FAIL, builder-verify FAIL, builder-dryrun FAIL, builder-preflight FAIL, encode-splice FAIL, eval-state-plain FAIL, grid-asset-pure FAIL, overlap-stable FAIL
+BUILD SELFTEST checks (information only, does not block) PASS 2/2 
+BUILD OK
+PASS 3 selftest PASS: build proceeds, verdict PASS recorded
+BUILD CHUNK SCOPE 1 842 skipped 18 rows; scoped spec /tmp/selftest-info-pob1oo_l/spec-chunk
+CI REPORT (does not block): 27 report-tier check(s) not PASS: chunk-stills, claim-dims, constraint, dailies-trigger, dash-problem-stale, dashboard-atomic-png, debt-duplicate, drift, focus, headline-watchable, known-bad-shapes, lanes, method-panel, ready-count, redo-chain, render-policy, rework-gate, roles, roles-fix, rules-0155, skill-render-policy, staging-imports, strip-counter, throughput, throughput-first-round, verdict-per-job, verdict-rereview - file a job
+BUILD CI (information only, does not block) False film check not PASS: build-checks FAIL, builder-verify FAIL, builder-dryrun FAIL, builder-preflight FAIL, encode-splice FAIL, eval-state-plain FAIL, grid-asset-pure FAIL, overlap-stable FAIL
+BUILD SELFTEST checks (information only, does not block) FAIL 16/24 ['camera rig vs spec channels/segment', 'hide_render listing incl. rig helpers; runs vs spec partition/complement', 'spec layers: authored fades accepted, own hide layer discovered/planned', 'owner resolution: every anim owner in an animated group = one editable object, every builder-resolved name = one ID in its library census', 'KNOWN-BAD fades-placeholder.json layer added to this spec', 'KNOWN-BAD INDEX lists fades-placeholder in this spec', 'KNOWN-BAD fades.json status PLACEHOLDER in this spec', 'KNOWN-BAD intended-differences PLACEHOLDER entry in this spec']
+BUILD OK
+PASS 4 REAL Unit 3 C1 (--range 1-842, real chunk_scope/refuse_placeholder/ci/selftest_checks): build proceeds
+PASS 4 REAL C1: side file carries the real selftest verdict and every failing check
+     real C1 selftest verdict: FAIL 16/24 ["camera rig vs spec channels/segment", "hide_render listing incl. rig helpers; runs vs spec partition/complement", "spec layers: authored fades accepted, own hide layer discovered/planned", "owner resolution: every anim owner in an animated group = one editable object, every builder-resolved name = one ID in its library census", "KNOWN-BAD fades-placeholder.json layer added to this spec", "KNOWN-BAD INDEX lists fades-placeholder in this spec", "KNOWN-BAD fades.json status PLACEHOLDER in this spec", "KNOWN-BAD intended-differences PLACEHOLDER entry in this spec"]
+PASS 5 build_unit never imports preflight_build or dryrun_build (a red preflight cannot stop the launch)
+BUILD CI (information only, does not block) False no ci-last.json - run: python3 kit/ci.py --tier film
+BUILD SELFTEST checks (information only, does not block) FAIL 1/3 ['camera rig vs reference', 'owner resolution']
+PASS 6 KNOWN-BAD reproduced: build_unit with the old verdict assert refuses before the factory reset
+PASS 7 no assert on the selftest verdict left in build_unit.py
+PASS 7 no skip flag: argv never consulted for a selftest/check switch
+SELFTEST-INFO PROOF PASS 13/13

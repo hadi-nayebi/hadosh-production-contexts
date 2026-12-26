@@ -1,0 +1,41 @@
+cpulock: normal waited 14.6s
+== tests Sat Dec 26 03:09:12 UTC 2026
+rc=0 103 PASS lines; ALL PASS
+== census every frame (reuse reviewer tables) Sat Dec 26 03:09:13 UTC 2026
+u2gen: reusing work/screen-floors-2/table-u2gen.json (28 elements)
+== u2gen: PASS (28 elements, 31 excluded)
+u3v6: reusing work/screen-floors-2/table-u3v6.json (96 elements)
+== u3v6: PASS (96 elements, 50 excluded)
+
+real	0m48.265s
+user	0m32.690s
+sys	0m3.345s
+== mutants Sat Dec 26 03:10:01 UTC 2026
+baseline unmutated copy PASSES
+killed old-50pct-cutoff
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+AssertionError: if g - f <= MAX_TRANSIT_FRAMES:
+NOT APPLIED bound-31
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+AssertionError: if g - f <= MAX_TRANSIT_FRAMES:
+NOT APPLIED no-bound
+killed parked-exempt
+killed every-small-exempt
+killed eps-huge
+killed range-ignored
+SURVIVED range-ramp-local
+killed empty-chunk-fails
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+AssertionError: LINE_PATTERNS = [r"^Shaft \\| ", r"^Rod \\| ",
+NOT APPLIED no-rod-pattern
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+AssertionError: r"^Arrowhead(\\.\\d+)?$", r"^Arrowhead \\| ",
+NOT APPLIED no-head-pattern
+killed long-grow-all-exempt
+killed long-grow-none-exempt
+SURVIVED long-shrink-none-exempt
+== done Sat Dec 26 03:10:20 UTC 2026

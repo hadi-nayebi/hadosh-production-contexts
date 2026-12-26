@@ -1,0 +1,107 @@
+PASS K0 14x11 px head passes
+PASS K0 measured length 14.000 base 11.000
+PASS K1 13x11 px head fails by name
+PASS K1b 14x10.9 px head fails
+PASS K2 1.5 px rod passes
+PASS K2 1.4 px rod fails by name
+PASS K2b rod running off-picture judged on in-picture samples (passes at 1.6 px)
+PASS K3 correct head receding below floor fails
+PASS K3 failure starts at the predicted frame
+PASS K3b same head near the camera passes
+PASS K3c end-on head (reads as a ball) fails on length
+PASS projection == kit/spec_eval.project (111 points, max diff 1.46e-10 px)
+PASS draft 512x288: floors x0.4 (5.60x4.40), same verdicts
+PASS draft 640x360: floors x0.5 (7.00x5.50), same verdicts
+PASS draft 512x288: 1.5 px-final rod (0.6 px) passes floor 0.6
+PASS draft 512x288: 1.4 px-final rod fails
+PASS non-16:9 res refused by name
+PASS entrance dot 3%->100% over 12 frames: the whole ramp (11 moving frames) exempt, landing judged
+PASS 30-frame ramp still exempt (bound inclusive)
+PASS 31-frame ramp is judged and fails
+PASS false-alarm probe: 2.1 px line with an 8-frame uniform grow PASSES
+PASS false-alarm probe: 2.1 px line with an 8-frame shrink exit PASSES
+PASS ramp with bounce overshoot then rest: whole ramp exempt, rest judged, passes
+PASS 1.4 px line at rest after an 8-frame grow fails (settled frames judged)
+PASS grow parked at 45% for 3 frames: parked frames judged and fail
+PASS 60-frame story shrink to 40%: judged, fails
+PASS 47-frame two-stage grow: first second exempt, rest judged, passes
+PASS 50-frame grow still under the floor after 30 frames: judged, fails
+PASS 50-frame shrink exit: last 30 exempt, earlier under-floor frames judged, fails
+PASS 50-frame slow-then-fast shrink exit: last 30 exempt, earlier frames judged at >= 73%, passes
+PASS head parked at 45% scale (label-inframe hole) fails
+PASS head shrunk to 49% and kept there fails
+PASS exit shrink to 0 over 10 frames passes (0 scale = not drawn)
+PASS faded-out (alpha 0) small frames not judged
+PASS absent (pres 0) small frames not judged
+PASS half-faded (alpha 0.3) small head is still drawn and fails
+PASS old absence-by-scale (1e-5) not drawn
+PASS hidden carry-over collapsed on EVERY frame is not drawn (v6 B004/B005/B016)
+PASS draw-on rod (length scale animating) is judged from frame 1, 1.4 px fails
+PASS element only behind the camera: nothing measured -> fails
+PASS receding line: thin far end fails (minimum over samples)
+PASS line thin only off-picture (0.3 px at depth 100, outside frame) passes
+PASS 10-frame squash entrance (section axis 30%->95%) exempt by smallest-axis fraction
+PASS section axis held at 30% for 10 frames is parked, judged, fails
+PASS chunk starting mid-ramp: in-range ramp frames exempt, passes
+PASS parked failure outside the chunk range is not judged in this chunk
+PASS long grow crossing the chunk start: its first second counted from the real start, in-range frames past it judged, fails
+PASS parked failure inside the chunk range fails
+PASS chunk with no element drawn in range: nothing to judge, passes (stated in stats)
+PASS frame_range starting at 0 refused by name
+PASS frame_range past the dump refused by name
+PASS kit-built names classified: 'Arrowhead | galleon' head, 'Rod | B023 EARLIER' line, 'Shaft | canoe' line, 'GridAsset | lines' excluded
+PASS sampled census (every 3rd frame) still fails the receding head, stats say frame_step 3
+PASS frame_step 0 refused by name
+PASS base table passes
+PASS refuse: empty elements
+PASS refuse: missing elements
+PASS refuse: unknown top key
+PASS refuse: element_count mismatch
+PASS refuse: element_count bool
+PASS refuse: res_ref draft
+PASS refuse: line_samples 0
+PASS refuse: kind typo
+PASS refuse: unknown row key
+PASS refuse: missing tip
+PASS refuse: NaN tip
+PASS refuse: bool coordinate
+PASS refuse: zero-length head
+PASS refuse: one base point
+PASS refuse: duplicate row
+PASS refuse: object not in dump
+PASS refuse: object empty
+PASS refuse: line both section and radius
+PASS refuse: line radius 0
+PASS refuse: line one point
+PASS refuse: line zero length
+PASS refuse: line duplicate point
+PASS refuse: section_axes bad
+PASS refuse: section zero
+PASS refuse: row not a dict
+PASS refuse: table edited after generation (coordinate nudged)
+PASS refuse: section_axes entry dropped (re-hashed)
+PASS refuse: path copied into section (re-hashed)
+PASS refuse: sources sha not hex
+PASS refuse: sources empty
+PASS refuse: table not a dict
+PASS refuse: mirrored object matrix
+PASS refuse: mirrored camera
+PASS refuse: scaled camera
+PASS refuse: lens channel missing
+PASS refuse: lens 0 on one frame
+PASS refuse: pres value 2
+PASS refuse: NaN object matrix
+PASS refuse: camera shift
+PASS builder: cone apex +Z, base at -0.0756, 33 base pts
+PASS builder: B016 dart tip +X, barbs at -0.11 (span 0.216)
+PASS builder: Direction | head tip +Y (prism), base y=-0.1
+PASS builder: square (no apex) refused
+PASS builder: bar along X, 4-corner section, axes [1,2]
+PASS builder: tube along Z, 16-pt ring r=0.009
+PASS builder: classify
+PASS scope: unclassified candidate refused by name
+PASS cone ring side-on: base px ~ 2r*f/d (within 1%)
+PASS known-bad catalogue: every mutant killed (digest on)
+PASS catalogue with digest bypassed: no crashes, survivors only geometry/label (49 equivalent)
+
+ALL PASS

@@ -1,0 +1,20 @@
+== tests Sat Dec 26 03:10:38 UTC 2026
+rc=0 105 PASS lines; ALL PASS
+== census skipped (unchanged code path since last run)
+== mutants Sat Dec 26 03:10:39 UTC 2026
+baseline unmutated copy PASSES
+killed old-50pct-cutoff
+killed bound-31
+killed no-bound
+killed parked-exempt
+killed every-small-exempt
+killed eps-huge
+killed range-ignored
+killed range-ramp-local
+killed empty-chunk-fails
+killed no-rod-pattern
+killed no-head-pattern
+killed long-grow-all-exempt
+killed long-grow-none-exempt
+killed long-shrink-none-exempt
+== done Sat Dec 26 03:10:55 UTC 2026

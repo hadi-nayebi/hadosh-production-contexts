@@ -1,0 +1,57 @@
+PASS A1 live edit mid-run: result unchanged (PASS on snapshot)
+PASS A2 record hashes the tested snapshot content, not the edited live file
+PASS A3 edited live file listed as changed during run (gate refuses until rerun)
+PASS A4 every check ran inside the snapshot (proj and ops roots)
+PASS A5 keep_snapshot honoured
+PASS C6 checks resolving paths from their own __file__ read and write inside the snapshot
+PASS A6 control: without snapshot the same edit flips the result (probe bites)
+PASS A7 absolute argv and --opt=/abs remapped into snapshot
+PASS A8 path under skipped work/ left live (scratch)
+PASS C1 small code copied, not linked
+PASS C2 large and binary files linked
+PASS C3 __pycache__ pruned
+PASS C4 skipped work/ linked to the live dir, not copied (no snapshot recursion)
+PASS C5 relative symlink resolves inside snapshot
+PASS C7 snapshot_hashes keeps the freshness key set exactly
+PASS C8 project and ops/ keys hashed from snapshot copies
+PASS C9 keys outside snapshot keep live hash
+PASS C10 key absent from snapshot is MISSING, not live
+PASS C11 live-path bypass list computed on real CHECKS (20 files)
+INFO bypass: draft/selftest_draft.py, kit/ci.py, kit/ci_snapshot.py, kit/selftest_asset_place.py, kit/selftest_origin_grid.py, kit/test_arrow_logic.py, kit/test_ci_snapshot.py, kit/test_staging_imports.py, ops/constraint_panel.py, ops/critpath.py, ops/drift_check.py, ops/renderstat.py, ops/roles/render_wrangler.py, ops/roles/test_roles.py, ops/roles/test_roles_fix.py, ops/scratch/rev-draft-preset-3/probe.py, unit1-build/check_desk_words.py, unit1-build/check_dictionary.py, unit1-build/check_set_expose_render.py, unit1-build/render/assemble_u1.py
+PASS B1 2.0 s lock wait does not count against 1.0 s timeout (queue 2.0s, run 0.3s)
+PASS B2 control: old flock-wrapped run times out on the same wait (the ci-1817 failure shape)
+PASS B3 wait bound exceeded -> FAIL rc 125 named
+PASS B4 check never executed when lock not acquired
+PASS B5 lock released after the check
+PASS B6 real timeout still enforced after lock acquired
+PASS D1 snapshot deleted on PASS
+PASS D2 snapshot kept on FAIL for diagnosis
+PASS D3 prune: >1 day removed, newest 5 kept (['s1', 's2', 's3', 's4', 's5'])
+PASS D4 prune keeps snapshots younger than MIN_AGE_S and any whose pid is alive (0 removed)
+PASS D4b with min_age 0: live-pid snapshot kept, 3 beyond newest 5 removed (3)
+PASS S2.1 ~/ reader frozen by HOME overlay: live kit+ops edits mid-run, still PASS from snapshot (['helpmod GOOD tool tool ops GOOD /tmp/ci-snap-test-rlnl7rhc/home/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-002345-912847-18063/_home/workspace/projects/section-zero-blender/kit/helpmod.py'])
+PASS S2.1b overlay: project dir -> snapshot copy, siblings and dotfiles -> live
+PASS S2.1c control: without the overlay the same mid-run edit flips the check FAIL
+CI SERIAL: blender render running (or forced) - one check at a time under render-slot/cpu.lock
+PASS S2.2 run-level lock budget: 3 checks, total queue 1.0s (bound 1 s), all LOCK WAIT, budget left 0
+CI SERIAL: blender render running (or forced) - one check at a time under render-slot/cpu.lock
+PASS S2.2b mutant per-check-only bound waits 3.0s for the same 3 checks (caught by S2.2)
+CI SERIAL: blender render running (or forced) - one check at a time under render-slot/cpu.lock
+PASS S2.2c free lock: all 3 run, budget intact
+PASS S2.3 >2 MB text in a consumer dir copied (frozen)
+PASS S2.3b >2 MB text outside consumer dirs and binary linked (stated boundary)
+PASS S2.3c control: without consumer dirs the same file is linked (what S2.3 guards against)
+PASS S2.3d real CHECKS: consumer dirs include kit/ and ops
+PASS S2.4e removing a linked input inside the snapshot drops only the snapshot link; live file intact
+PASS S2.4 write to linked input refused (linked), live file unchanged
+PASS S2.4 write to linked input refused (osopen), live file unchanged
+PASS S2.4b writes to own snapshot copy and to work/ scratch allowed (['wrote copy'])
+PASS S2.4d removing a scratch symlink that points at a linked input is allowed, target untouched (check_dump selftest pattern)
+PASS S2.4c control: guard off -> the linked write lands in the live tree
+PASS S2.5 absolute live literal found at its line, docstring ignored ({'lit.py': [3]})
+PASS S2.5b docstring-only mention not refused
+PASS S2.5c unparseable closure file refused (line 0)
+PASS S2.5d real film tier: no closure file names the live tree by absolute path
+PASS M1 mutant remap-disabled caught by case A
+PASS M2 mutant cleanup-disabled caught by case D1 check
+ALL PASS

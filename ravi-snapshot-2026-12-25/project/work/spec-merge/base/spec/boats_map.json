@@ -1,0 +1,8 @@
+{
+ "_status": "filled U3-SPEC-FILL Dec 25 2026 from accepted v6 dump (check_dump PASS, 4084 frames); owned TODO rows name their job",
+ "layer": "boats_map",
+ "pattern": "P5a",
+ "rule": "XY = angle x length on the tray plane from story values; no camera input (AST/import check); radial() deleted",
+ "boats": "TODO_DUMP:story values per boat {boat, angle_deg, length}: start from c1 true-map XY positions, re-derived from story (equal where the story says equal)",
+ "known_bad": "v6 maproom.radial() camera-compensated XY"
+}
