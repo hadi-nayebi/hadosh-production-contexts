@@ -1,0 +1,511 @@
+{
+ "job": "B8",
+ "seconds": 1.28,
+ "status": "PASS",
+ "mean_point": [
+  3.7959060668945312,
+  2.220395803451538,
+  1.0300931930541992
+ ],
+ "mean_point_from": "Step \u2022 original \u2022 shaft",
+ "vessels": {
+  "carrack": {
+   "objects": [
+    "carrack | detail",
+    "carrack | gold",
+    "carrack | line",
+    "carrack | rim"
+   ],
+   "spans": [
+    {
+     "frames": [
+      1054,
+      1353
+     ],
+     "ref": 1203,
+     "D_mean_ref": 0.14211644530471404,
+     "camera_moves": true,
+     "lag_held": {
+      "carrack | detail": [
+       {
+        "frames": [
+         1321,
+         1353
+        ],
+        "n": 33,
+        "max_depth_dev": 0.03168846283133053,
+        "held_from": 1320
+       }
+      ],
+      "carrack | gold": [
+       {
+        "frames": [
+         1321,
+         1353
+        ],
+        "n": 33,
+        "max_depth_dev": 0.03168846283133053,
+        "held_from": 1320
+       }
+      ],
+      "carrack | line": [
+       {
+        "frames": [
+         1321,
+         1353
+        ],
+        "n": 33,
+        "max_depth_dev": 0.03168846283133053,
+        "held_from": 1320
+       }
+      ],
+      "carrack | rim": [
+       {
+        "frames": [
+         1321,
+         1353
+        ],
+        "n": 33,
+        "max_depth_dev": 0.03168846283133053,
+        "held_from": 1320
+       }
+      ]
+     },
+     "k": 3.2745752184080126,
+     "lens_depth": 0.04339996360621279,
+     "roles": {
+      "carrack | detail": {
+       "frames": 300,
+       "world_drift": 0.0,
+       "min_depth": 0.13796914157676224
+      },
+      "carrack | gold": {
+       "frames": 300,
+       "world_drift": 0.0,
+       "min_depth": 0.13796914157676224
+      },
+      "carrack | line": {
+       "frames": 300,
+       "world_drift": 0.0,
+       "min_depth": 0.13796914157676224
+      },
+      "carrack | rim": {
+       "frames": 300,
+       "world_drift": 0.0,
+       "min_depth": 0.13796914157676224
+      }
+     }
+    }
+   ]
+  },
+  "cutter": {
+   "objects": [
+    "cutter | detail",
+    "cutter | gold",
+    "cutter | line",
+    "cutter | rim"
+   ],
+   "spans": [
+    {
+     "frames": [
+      78,
+      438
+     ],
+     "ref": 278,
+     "D_mean_ref": 0.19468000133164978,
+     "camera_moves": false,
+     "k": 4.485727526101559,
+     "lens_depth": 0.04339987219438664,
+     "roles": {
+      "cutter | detail": {
+       "frames": 361,
+       "world_drift": 0.0,
+       "min_depth": 0.19468000133164948
+      },
+      "cutter | gold": {
+       "frames": 361,
+       "world_drift": 0.0,
+       "min_depth": 0.19468000133164948
+      },
+      "cutter | line": {
+       "frames": 361,
+       "world_drift": 0.0,
+       "min_depth": 0.19468000133164948
+      },
+      "cutter | rim": {
+       "frames": 361,
+       "world_drift": 0.0,
+       "min_depth": 0.19468000133164948
+      }
+     }
+    },
+    {
+     "frames": [
+      1153,
+      1353
+     ],
+     "ref": 1253,
+     "D_mean_ref": 0.14211644530471404,
+     "camera_moves": true,
+     "lag_held": {
+      "cutter | detail": [
+       {
+        "frames": [
+         1321,
+         1353
+        ],
+        "n": 33,
+        "max_depth_dev": 0.028548344765748634,
+        "held_from": 1320
+       }
+      ],
+      "cutter | gold": [
+       {
+        "frames": [
+         1321,
+         1353
+        ],
+        "n": 33,
+        "max_depth_dev": 0.028548344765748634,
+        "held_from": 1320
+       }
+      ],
+      "cutter | line": [
+       {
+        "frames": [
+         1321,
+         1353
+        ],
+        "n": 33,
+        "max_depth_dev": 0.028548344765748634,
+        "held_from": 1320
+       }
+      ],
+      "cutter | rim": [
+       {
+        "frames": [
+         1321,
+         1353
+        ],
+        "n": 33,
+        "max_depth_dev": 0.028548344765748634,
+        "held_from": 1320
+       }
+      ]
+     },
+     "k": 3.2745713596467376,
+     "lens_depth": 0.043400014748814525,
+     "roles": {
+      "cutter | detail": {
+       "frames": 201,
+       "world_drift": 0.0,
+       "min_depth": 0.142116445304714
+      },
+      "cutter | gold": {
+       "frames": 201,
+       "world_drift": 0.0,
+       "min_depth": 0.142116445304714
+      },
+      "cutter | line": {
+       "frames": 201,
+       "world_drift": 0.0,
+       "min_depth": 0.142116445304714
+      },
+      "cutter | rim": {
+       "frames": 201,
+       "world_drift": 0.0,
+       "min_depth": 0.142116445304714
+      }
+     }
+    }
+   ]
+  },
+  "houseboat": {
+   "objects": [
+    "houseboat | detail",
+    "houseboat | gold",
+    "houseboat | line",
+    "houseboat | rim"
+   ],
+   "spans": [
+    {
+     "frames": [
+      60,
+      438
+     ],
+     "ref": 230,
+     "D_mean_ref": 0.19468000133164978,
+     "camera_moves": false,
+     "k": 4.485723839101161,
+     "lens_depth": 0.043399907866521564,
+     "roles": {
+      "houseboat | detail": {
+       "frames": 379,
+       "world_drift": 0.0,
+       "min_depth": 0.19468000133164975
+      },
+      "houseboat | gold": {
+       "frames": 379,
+       "world_drift": 0.0,
+       "min_depth": 0.19468000133164975
+      },
+      "houseboat | line": {
+       "frames": 379,
+       "world_drift": 0.0,
+       "min_depth": 0.19468000133164975
+      },
+      "houseboat | rim": {
+       "frames": 379,
+       "world_drift": 0.0,
+       "min_depth": 0.19468000133164975
+      }
+     }
+    },
+    {
+     "frames": [
+      1232,
+      1344
+     ],
+     "ref": 1288,
+     "D_mean_ref": 0.14211644530471404,
+     "camera_moves": true,
+     "k": 3.2745732894824084,
+     "lens_depth": 0.04339998917146774,
+     "roles": {
+      "houseboat | detail": {
+       "frames": 113,
+       "world_drift": 0.0011106404465102138,
+       "min_depth": 0.1421164453047139
+      },
+      "houseboat | gold": {
+       "frames": 113,
+       "world_drift": 0.0011106404465102138,
+       "min_depth": 0.1421164453047139
+      },
+      "houseboat | line": {
+       "frames": 113,
+       "world_drift": 0.0011106404465102138,
+       "min_depth": 0.1421164453047139
+      },
+      "houseboat | rim": {
+       "frames": 113,
+       "world_drift": 0.0011106404465102138,
+       "min_depth": 0.1421164453047139
+      }
+     }
+    },
+    {
+     "frames": [
+      1438,
+      2103
+     ],
+     "ref": 1770,
+     "D_mean_ref": 0.7787542692385592,
+     "camera_moves": true,
+     "k": 17.943607774449852,
+     "lens_depth": 0.04340009428580121,
+     "roles": {
+      "houseboat | detail": {
+       "frames": 666,
+       "world_drift": 2.1295933196441297e-05,
+       "min_depth": 0.1160966979821895
+      },
+      "houseboat | gold": {
+       "frames": 666,
+       "world_drift": 2.1295933196441297e-05,
+       "min_depth": 0.1160966979821895
+      },
+      "houseboat | line": {
+       "frames": 666,
+       "world_drift": 2.1295933196441297e-05,
+       "min_depth": 0.1160966979821895
+      },
+      "houseboat | rim": {
+       "frames": 666,
+       "world_drift": 2.1295933196441297e-05,
+       "min_depth": 0.1160966979821895
+      }
+     }
+    }
+   ]
+  },
+  "kayak": {
+   "objects": [
+    "kayak | detail",
+    "kayak | gold",
+    "kayak | line",
+    "kayak | rim"
+   ],
+   "spans": [
+    {
+     "frames": [
+      1120,
+      1353
+     ],
+     "ref": 1236,
+     "D_mean_ref": 0.14211644530471404,
+     "camera_moves": true,
+     "lag_held": {
+      "kayak | detail": [
+       {
+        "frames": [
+         1321,
+         1353
+        ],
+        "n": 33,
+        "max_depth_dev": 0.017646451114502804,
+        "held_from": 1320
+       }
+      ],
+      "kayak | gold": [
+       {
+        "frames": [
+         1321,
+         1353
+        ],
+        "n": 33,
+        "max_depth_dev": 0.017646451114502804,
+        "held_from": 1320
+       }
+      ],
+      "kayak | line": [
+       {
+        "frames": [
+         1321,
+         1353
+        ],
+        "n": 33,
+        "max_depth_dev": 0.017646451114502804,
+        "held_from": 1320
+       }
+      ],
+      "kayak | rim": [
+       {
+        "frames": [
+         1321,
+         1353
+        ],
+        "n": 33,
+        "max_depth_dev": 0.017646451114502804,
+        "held_from": 1320
+       }
+      ]
+     },
+     "k": 3.2745727241407,
+     "lens_depth": 0.04339999666429997,
+     "roles": {
+      "kayak | detail": {
+       "frames": 234,
+       "world_drift": 0.0,
+       "min_depth": 0.13997470104212617
+      },
+      "kayak | gold": {
+       "frames": 234,
+       "world_drift": 0.0,
+       "min_depth": 0.13997470104212617
+      },
+      "kayak | line": {
+       "frames": 234,
+       "world_drift": 0.0,
+       "min_depth": 0.13997470104212617
+      },
+      "kayak | rim": {
+       "frames": 234,
+       "world_drift": 0.0,
+       "min_depth": 0.13997470104212617
+      }
+     }
+    }
+   ]
+  },
+  "liner": {
+   "objects": [
+    "liner | detail",
+    "liner | gold",
+    "liner | line",
+    "liner | rim"
+   ],
+   "spans": [
+    {
+     "frames": [
+      1206,
+      1355
+     ],
+     "ref": 1280,
+     "D_mean_ref": 0.14211644530471404,
+     "camera_moves": true,
+     "lag_held": {
+      "liner | detail": [
+       {
+        "frames": [
+         1321,
+         1355
+        ],
+        "n": 35,
+        "max_depth_dev": 0.019894630132717084,
+        "held_from": 1320
+       }
+      ],
+      "liner | gold": [
+       {
+        "frames": [
+         1321,
+         1355
+        ],
+        "n": 35,
+        "max_depth_dev": 0.019894630132717084,
+        "held_from": 1320
+       }
+      ],
+      "liner | line": [
+       {
+        "frames": [
+         1321,
+         1355
+        ],
+        "n": 35,
+        "max_depth_dev": 0.019894630132717084,
+        "held_from": 1320
+       }
+      ],
+      "liner | rim": [
+       {
+        "frames": [
+         1321,
+         1355
+        ],
+        "n": 35,
+        "max_depth_dev": 0.019894630132717084,
+        "held_from": 1320
+       }
+      ]
+     },
+     "k": 3.274578056240162,
+     "lens_depth": 0.04339992599470685,
+     "roles": {
+      "liner | detail": {
+       "frames": 150,
+       "world_drift": 0.0,
+       "min_depth": 0.13940872943328753
+      },
+      "liner | gold": {
+       "frames": 150,
+       "world_drift": 0.0,
+       "min_depth": 0.13940872943328753
+      },
+      "liner | line": {
+       "frames": 150,
+       "world_drift": 0.0,
+       "min_depth": 0.13940872943328753
+      },
+      "liner | rim": {
+       "frames": 150,
+       "world_drift": 0.0,
+       "min_depth": 0.13940872943328753
+      }
+     }
+    }
+   ]
+  }
+ }
+}

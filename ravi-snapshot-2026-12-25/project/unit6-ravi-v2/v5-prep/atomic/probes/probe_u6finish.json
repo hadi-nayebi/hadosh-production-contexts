@@ -1,0 +1,863 @@
+{
+ "frames": [
+  1,
+  2346,
+  2346
+ ],
+ "F": 1244.4444444444443,
+ "arrows": {
+  "Arrow base | House 00": {
+   "head": "Arrow base | House 00 \u2022 head",
+   "shafts": [],
+   "parent": "House 00 \u2022 head",
+   "rot": "XYZ",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [],
+   "shaft_parent": []
+  },
+  "Arrow base | House 01": {
+   "head": "Arrow base | House 01 \u2022 head",
+   "shafts": [],
+   "parent": "House 01 \u2022 head",
+   "rot": "XYZ",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [],
+   "shaft_parent": []
+  },
+  "Arrow base | House 02": {
+   "head": "Arrow base | House 02 \u2022 head",
+   "shafts": [],
+   "parent": "House 02 \u2022 head",
+   "rot": "XYZ",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [],
+   "shaft_parent": []
+  },
+  "Arrow base | House 03": {
+   "head": "Arrow base | House 03 \u2022 head",
+   "shafts": [],
+   "parent": "House 03 \u2022 head",
+   "rot": "XYZ",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [],
+   "shaft_parent": []
+  },
+  "Arrow base | House 04": {
+   "head": "Arrow base | House 04 \u2022 head",
+   "shafts": [],
+   "parent": "House 04 \u2022 head",
+   "rot": "XYZ",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [],
+   "shaft_parent": []
+  },
+  "Arrow base | House 05": {
+   "head": "Arrow base | House 05 \u2022 head",
+   "shafts": [],
+   "parent": "House 05 \u2022 head",
+   "rot": "XYZ",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [],
+   "shaft_parent": []
+  },
+  "Arrow base | House 06": {
+   "head": "Arrow base | House 06 \u2022 head",
+   "shafts": [],
+   "parent": "House 06 \u2022 head",
+   "rot": "XYZ",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [],
+   "shaft_parent": []
+  },
+  "Arrow base | House 07": {
+   "head": "Arrow base | House 07 \u2022 head",
+   "shafts": [],
+   "parent": "House 07 \u2022 head",
+   "rot": "XYZ",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [],
+   "shaft_parent": []
+  },
+  "Arrow base | House 08": {
+   "head": "Arrow base | House 08 \u2022 head",
+   "shafts": [],
+   "parent": "House 08 \u2022 head",
+   "rot": "XYZ",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [],
+   "shaft_parent": []
+  },
+  "Arrow base | House 09": {
+   "head": "Arrow base | House 09 \u2022 head",
+   "shafts": [],
+   "parent": "House 09 \u2022 head",
+   "rot": "XYZ",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [],
+   "shaft_parent": []
+  },
+  "Arrow base | House 10": {
+   "head": "Arrow base | House 10 \u2022 head",
+   "shafts": [],
+   "parent": "House 10 \u2022 head",
+   "rot": "XYZ",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [],
+   "shaft_parent": []
+  },
+  "Arrow base | House 11": {
+   "head": "Arrow base | House 11 \u2022 head",
+   "shafts": [],
+   "parent": "House 11 \u2022 head",
+   "rot": "XYZ",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [],
+   "shaft_parent": []
+  },
+  "Arrow base | House mean": {
+   "head": "Arrow base | House mean \u2022 head",
+   "shafts": [],
+   "parent": "House mean \u2022 head",
+   "rot": "XYZ",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [],
+   "shaft_parent": []
+  },
+  "Arrow base | Mean": {
+   "head": "Arrow base | Mean \u2022 head",
+   "shafts": [],
+   "parent": "Mean \u2022 head",
+   "rot": "XYZ",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [],
+   "shaft_parent": []
+  },
+  "Arrow base | Step \u2022 original": {
+   "head": "Arrow base | Step \u2022 original \u2022 head",
+   "shafts": [],
+   "parent": "Step \u2022 original \u2022 head",
+   "rot": "XYZ",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [],
+   "shaft_parent": []
+  },
+  "canoe": {
+   "head": "Head | canoe",
+   "shafts": [
+    "Shaft | canoe"
+   ],
+   "parent": null,
+   "rot": "QUATERNION",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [
+    "QUATERNION"
+   ],
+   "shaft_parent": [
+    null
+   ]
+  },
+  "carrack": {
+   "head": "Head | carrack",
+   "shafts": [
+    "Shaft | carrack"
+   ],
+   "parent": null,
+   "rot": "QUATERNION",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [
+    "QUATERNION"
+   ],
+   "shaft_parent": [
+    null
+   ]
+  },
+  "coracle": {
+   "head": "Head | coracle",
+   "shafts": [
+    "Shaft | coracle"
+   ],
+   "parent": null,
+   "rot": "QUATERNION",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [
+    "QUATERNION"
+   ],
+   "shaft_parent": [
+    null
+   ]
+  },
+  "cutter": {
+   "head": "Head | cutter",
+   "shafts": [
+    "Shaft | cutter"
+   ],
+   "parent": null,
+   "rot": "QUATERNION",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [
+    "QUATERNION"
+   ],
+   "shaft_parent": [
+    null
+   ]
+  },
+  "galleon": {
+   "head": "Head | galleon",
+   "shafts": [
+    "Shaft | galleon"
+   ],
+   "parent": null,
+   "rot": "QUATERNION",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [
+    "QUATERNION"
+   ],
+   "shaft_parent": [
+    null
+   ]
+  },
+  "houseboat": {
+   "head": "Head | houseboat",
+   "shafts": [
+    "Shaft | houseboat"
+   ],
+   "parent": null,
+   "rot": "QUATERNION",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [
+    "QUATERNION"
+   ],
+   "shaft_parent": [
+    null
+   ]
+  },
+  "hovercraft": {
+   "head": "Head | hovercraft",
+   "shafts": [
+    "Shaft | hovercraft"
+   ],
+   "parent": null,
+   "rot": "QUATERNION",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [
+    "QUATERNION"
+   ],
+   "shaft_parent": [
+    null
+   ]
+  },
+  "kayak": {
+   "head": "Head | kayak",
+   "shafts": [
+    "Shaft | kayak"
+   ],
+   "parent": null,
+   "rot": "QUATERNION",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [
+    "QUATERNION"
+   ],
+   "shaft_parent": [
+    null
+   ]
+  },
+  "longship": {
+   "head": "Head | longship",
+   "shafts": [
+    "Shaft | longship"
+   ],
+   "parent": null,
+   "rot": "QUATERNION",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [
+    "QUATERNION"
+   ],
+   "shaft_parent": [
+    null
+   ]
+  },
+  "runabout": {
+   "head": "Head | runabout",
+   "shafts": [
+    "Shaft | runabout"
+   ],
+   "parent": null,
+   "rot": "QUATERNION",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [
+    "QUATERNION"
+   ],
+   "shaft_parent": [
+    null
+   ]
+  },
+  "speedboat": {
+   "head": "Head | speedboat",
+   "shafts": [
+    "Shaft | speedboat"
+   ],
+   "parent": null,
+   "rot": "QUATERNION",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [
+    "QUATERNION"
+   ],
+   "shaft_parent": [
+    null
+   ]
+  },
+  "trireme": {
+   "head": "Head | trireme",
+   "shafts": [
+    "Shaft | trireme"
+   ],
+   "parent": null,
+   "rot": "QUATERNION",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [
+    "QUATERNION"
+   ],
+   "shaft_parent": [
+    null
+   ]
+  },
+  "yacht": {
+   "head": "Head | yacht",
+   "shafts": [
+    "Shaft | yacht"
+   ],
+   "parent": null,
+   "rot": "QUATERNION",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [
+    "QUATERNION"
+   ],
+   "shaft_parent": [
+    null
+   ]
+  },
+  "House 00": {
+   "head": "House 00 \u2022 head",
+   "shafts": [
+    "House 00 \u2022 shaft"
+   ],
+   "parent": null,
+   "rot": "QUATERNION",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [
+    "QUATERNION"
+   ],
+   "shaft_parent": [
+    null
+   ]
+  },
+  "House 01": {
+   "head": "House 01 \u2022 head",
+   "shafts": [
+    "House 01 \u2022 shaft"
+   ],
+   "parent": null,
+   "rot": "QUATERNION",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [
+    "QUATERNION"
+   ],
+   "shaft_parent": [
+    null
+   ]
+  },
+  "House 02": {
+   "head": "House 02 \u2022 head",
+   "shafts": [
+    "House 02 \u2022 shaft"
+   ],
+   "parent": null,
+   "rot": "QUATERNION",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [
+    "QUATERNION"
+   ],
+   "shaft_parent": [
+    null
+   ]
+  },
+  "House 03": {
+   "head": "House 03 \u2022 head",
+   "shafts": [
+    "House 03 \u2022 shaft"
+   ],
+   "parent": null,
+   "rot": "QUATERNION",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [
+    "QUATERNION"
+   ],
+   "shaft_parent": [
+    null
+   ]
+  },
+  "House 04": {
+   "head": "House 04 \u2022 head",
+   "shafts": [
+    "House 04 \u2022 shaft"
+   ],
+   "parent": null,
+   "rot": "QUATERNION",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [
+    "QUATERNION"
+   ],
+   "shaft_parent": [
+    null
+   ]
+  },
+  "House 05": {
+   "head": "House 05 \u2022 head",
+   "shafts": [
+    "House 05 \u2022 shaft"
+   ],
+   "parent": null,
+   "rot": "QUATERNION",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [
+    "QUATERNION"
+   ],
+   "shaft_parent": [
+    null
+   ]
+  },
+  "House 06": {
+   "head": "House 06 \u2022 head",
+   "shafts": [
+    "House 06 \u2022 shaft"
+   ],
+   "parent": null,
+   "rot": "QUATERNION",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [
+    "QUATERNION"
+   ],
+   "shaft_parent": [
+    null
+   ]
+  },
+  "House 07": {
+   "head": "House 07 \u2022 head",
+   "shafts": [
+    "House 07 \u2022 shaft"
+   ],
+   "parent": null,
+   "rot": "QUATERNION",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [
+    "QUATERNION"
+   ],
+   "shaft_parent": [
+    null
+   ]
+  },
+  "House 08": {
+   "head": "House 08 \u2022 head",
+   "shafts": [
+    "House 08 \u2022 shaft"
+   ],
+   "parent": null,
+   "rot": "QUATERNION",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [
+    "QUATERNION"
+   ],
+   "shaft_parent": [
+    null
+   ]
+  },
+  "House 09": {
+   "head": "House 09 \u2022 head",
+   "shafts": [
+    "House 09 \u2022 shaft"
+   ],
+   "parent": null,
+   "rot": "QUATERNION",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [
+    "QUATERNION"
+   ],
+   "shaft_parent": [
+    null
+   ]
+  },
+  "House 10": {
+   "head": "House 10 \u2022 head",
+   "shafts": [
+    "House 10 \u2022 shaft"
+   ],
+   "parent": null,
+   "rot": "QUATERNION",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [
+    "QUATERNION"
+   ],
+   "shaft_parent": [
+    null
+   ]
+  },
+  "House 11": {
+   "head": "House 11 \u2022 head",
+   "shafts": [
+    "House 11 \u2022 shaft"
+   ],
+   "parent": null,
+   "rot": "QUATERNION",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [
+    "QUATERNION"
+   ],
+   "shaft_parent": [
+    null
+   ]
+  },
+  "House mean": {
+   "head": "House mean \u2022 head",
+   "shafts": [
+    "House mean \u2022 shaft"
+   ],
+   "parent": null,
+   "rot": "QUATERNION",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [
+    "QUATERNION"
+   ],
+   "shaft_parent": [
+    null
+   ]
+  },
+  "Mean": {
+   "head": "Mean \u2022 head",
+   "shafts": [
+    "Mean \u2022 shaft"
+   ],
+   "parent": null,
+   "rot": "QUATERNION",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [
+    "QUATERNION"
+   ],
+   "shaft_parent": [
+    null
+   ]
+  },
+  "Step \u2022 original": {
+   "head": "Step \u2022 original \u2022 head",
+   "shafts": [
+    "Step \u2022 original \u2022 shaft"
+   ],
+   "parent": null,
+   "rot": "QUATERNION",
+   "cons": 0,
+   "anim": true,
+   "shaft_rot": [
+    "QUATERNION"
+   ],
+   "shaft_parent": [
+    null
+   ]
+  }
+ },
+ "n_arrows": 43,
+ "drum_parts": 105,
+ "drum_parent": [
+  "-"
+ ],
+ "drum_rot": [
+  "QUATERNION"
+ ],
+ "drum_cons": 0,
+ "boatness_end": true,
+ "drum_still": {
+  "Drum 1 housing": {
+   "vis": [
+    93,
+    1359
+   ],
+   "camrel_ptp": 0.01261372402764318,
+   "depth_med": 0.03595995637426448,
+   "n_off": 36,
+   "off_frames": [
+    1324,
+    1325,
+    1326,
+    1327,
+    1328,
+    1329,
+    1330,
+    1331,
+    1332,
+    1333,
+    1334,
+    1335
+   ],
+   "off_all_moving": true,
+   "scale_ptp": 0.0
+  },
+  "Drum 1 rim": {
+   "vis": [
+    93,
+    1359
+   ],
+   "camrel_ptp": 0.012572152107066033,
+   "depth_med": 0.036580013167989714,
+   "n_off": 36,
+   "off_frames": [
+    1324,
+    1325,
+    1326,
+    1327,
+    1328,
+    1329,
+    1330,
+    1331,
+    1332,
+    1333,
+    1334,
+    1335
+   ],
+   "off_all_moving": true,
+   "scale_ptp": 0.0
+  },
+  "Drum 1 well": {
+   "vis": [
+    93,
+    1359
+   ],
+   "camrel_ptp": 0.012676051850405545,
+   "depth_med": 0.03502994645196255,
+   "n_off": 36,
+   "off_frames": [
+    1324,
+    1325,
+    1326,
+    1327,
+    1328,
+    1329,
+    1330,
+    1331,
+    1332,
+    1333,
+    1334,
+    1335
+   ],
+   "off_all_moving": true,
+   "scale_ptp": 0.0
+  },
+  "Drum 2 housing": {
+   "vis": [
+    111,
+    1359
+   ],
+   "camrel_ptp": 0.011635038831047266,
+   "depth_med": 0.03596003586167235,
+   "n_off": 36,
+   "off_frames": [
+    1324,
+    1325,
+    1326,
+    1327,
+    1328,
+    1329,
+    1330,
+    1331,
+    1332,
+    1333,
+    1334,
+    1335
+   ],
+   "off_all_moving": true,
+   "scale_ptp": 0.0
+  },
+  "Drum 2 rim": {
+   "vis": [
+    111,
+    1359
+   ],
+   "camrel_ptp": 0.011576669489069772,
+   "depth_med": 0.03657986109738839,
+   "n_off": 36,
+   "off_frames": [
+    1324,
+    1325,
+    1326,
+    1327,
+    1328,
+    1329,
+    1330,
+    1331,
+    1332,
+    1333,
+    1334,
+    1335
+   ],
+   "off_all_moving": true,
+   "scale_ptp": 0.0
+  },
+  "Drum 2 well": {
+   "vis": [
+    111,
+    1359
+   ],
+   "camrel_ptp": 0.011722635698435159,
+   "depth_med": 0.035029878680813906,
+   "n_off": 36,
+   "off_frames": [
+    1324,
+    1325,
+    1326,
+    1327,
+    1328,
+    1329,
+    1330,
+    1331,
+    1332,
+    1333,
+    1334,
+    1335
+   ],
+   "off_all_moving": true,
+   "scale_ptp": 0.0
+  },
+  "Drum 3 housing": {
+   "vis": [
+    132,
+    1359
+   ],
+   "camrel_ptp": 0.010656381673469516,
+   "depth_med": 0.035959913822260846,
+   "n_off": 36,
+   "off_frames": [
+    1324,
+    1325,
+    1326,
+    1327,
+    1328,
+    1329,
+    1330,
+    1331,
+    1332,
+    1333,
+    1334,
+    1335
+   ],
+   "off_all_moving": true,
+   "scale_ptp": 0.0
+  },
+  "Drum 3 rim": {
+   "vis": [
+    132,
+    1359
+   ],
+   "camrel_ptp": 0.010581074711438392,
+   "depth_med": 0.036579910553606404,
+   "n_off": 36,
+   "off_frames": [
+    1324,
+    1325,
+    1326,
+    1327,
+    1328,
+    1329,
+    1330,
+    1331,
+    1332,
+    1333,
+    1334,
+    1335
+   ],
+   "off_all_moving": true,
+   "scale_ptp": 0.0
+  },
+  "Drum 3 well": {
+   "vis": [
+    132,
+    1359
+   ],
+   "camrel_ptp": 0.010769431254288895,
+   "depth_med": 0.03503000098982082,
+   "n_off": 36,
+   "off_frames": [
+    1324,
+    1325,
+    1326,
+    1327,
+    1328,
+    1329,
+    1330,
+    1331,
+    1332,
+    1333,
+    1334,
+    1335
+   ],
+   "off_all_moving": true,
+   "scale_ptp": 0.0
+  }
+ },
+ "camera_move_runs": [
+  [
+   762,
+   790
+  ],
+  [
+   1323,
+   1477
+  ],
+  [
+   1653,
+   1835
+  ],
+  [
+   2079,
+   2276
+  ]
+ ]
+}

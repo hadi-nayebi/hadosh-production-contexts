@@ -1,0 +1,23 @@
+19a20
+> import arrow_layer as AL  # noqa: E402  (KIT-BUILD-ARROWS-GRID: arrows/grid/leaders from spec; no-op without arrows.json)
+242a244,255
+> def L2c_arrows(sc, d):
+>     """KIT-BUILD-ARROWS-GRID (G1): map arrows + history rods as rigs from spec arrows.json through the gate's own plan
+>     functions (arrow_pair/arrow_seat), the one Hub, leaders via kit leader_rig. Runs before L4_anim so anim.json
+>     draw-on keys bind to the rig by name. Unit without arrows.json (Unit 1/2): no-op, returns None."""
+>     return AL.layer_arrows(bpy, sc, d, log)
+> 
+> 
+> def L6c_grid(sc, ap, cam):
+>     """KIT-BUILD-ARROWS-GRID: one linked kit master grid instance on the Hub (needs the camera: screen-width modifier)."""
+>     return AL.layer_grid(bpy, sc, ap, cam, log)
+> 
+> 
+820,821c833,834
+<     L0_render(sc, d); so = L1_sets(sc, d); L2_assets(sc, d); L3_desk_words(sc, d, so); L4_anim(sc, d, so); hp = L4b_hide(sc, d); L5_look(sc, d); fd = L5b_fades(sc, d, hp)
+<     cam = L6_camera(sc, d); L6b_rigs(sc, d); L7_sound(sc, d)
+---
+>     L0_render(sc, d); so = L1_sets(sc, d); L2_assets(sc, d); L3_desk_words(sc, d, so); ap = L2c_arrows(sc, d); L4_anim(sc, d, so); hp = L4b_hide(sc, d); L5_look(sc, d); fd = L5b_fades(sc, d, hp)
+>     cam = L6_camera(sc, d); L6b_rigs(sc, d); L6c_grid(sc, ap, cam); L7_sound(sc, d)
+822a836
+>     v['arrows_layer'] = AL.verify_layer(bpy, sc, ap, log)

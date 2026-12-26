@@ -1,0 +1,108 @@
+{
+ "job": "B7",
+ "seconds": 0.32,
+ "status": "PASS",
+ "points": {
+  "Boatness end": [
+   {
+    "frames": [
+     1361,
+     2139
+    ],
+    "ref": 1750,
+    "D_ref": 0.5005963119938557,
+    "depth_range": [
+     0.12896007187886613,
+     1.351599787193073
+    ],
+    "px_ratio_range": [
+     0.3703731805355387,
+     3.881793059669448
+    ],
+    "old_core_vs_camera_deg": 18.099541987606266,
+    "camera_moves": true
+   }
+  ],
+  "Joint": [
+   {
+    "frames": [
+     1473,
+     2115
+    ],
+    "ref": 1794,
+    "D_ref": 1.1371973548493464,
+    "depth_range": [
+     0.12896007187886613,
+     1.351599787193073
+    ],
+    "px_ratio_range": [
+     0.8413713627545136,
+     8.818212786958824
+    ],
+    "old_core_vs_camera_deg": 0.014289290374003812,
+    "camera_moves": true
+   }
+  ],
+  "Travel pin": [
+   {
+    "frames": [
+     1635,
+     1824
+    ],
+    "ref": 1729,
+    "D_ref": 0.30407831772640914,
+    "depth_range": [
+     0.12896009857924007,
+     1.3466072150451849
+    ],
+    "px_ratio_range": [
+     0.2258106999049503,
+     2.3579255992857897
+    ],
+    "old_core_vs_camera_deg": 0.027359786697878183,
+    "camera_moves": true
+   }
+  ],
+  "House mean point": [
+   {
+    "frames": [
+     1743,
+     2345
+    ],
+    "ref": 2044,
+    "D_ref": 1.3515998697821345,
+    "depth_range": [
+     0.14260006973489603,
+     1.3515998697821345
+    ],
+    "px_ratio_range": [
+     1.0,
+     9.478255321297231
+    ],
+    "old_core_vs_camera_deg": 0.0260183963492868,
+    "camera_moves": true
+   }
+  ],
+  "Average glint": [
+   {
+    "frames": [
+     2254,
+     2345
+    ],
+    "ref": 2299,
+    "D_ref": 0.14260006973489603,
+    "depth_range": [
+     0.14260006973489603,
+     0.15269011261037682
+    ],
+    "px_ratio_range": [
+     0.9339181646867482,
+     1.0
+    ],
+    "old_core_vs_camera_deg": 1.9758119604094675,
+    "camera_moves": true
+   }
+  ]
+ },
+ "excluded": "Home pin 00-11 (J65 fix_home_pins)"
+}

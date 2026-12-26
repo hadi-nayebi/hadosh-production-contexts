@@ -1,0 +1,26 @@
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5f-baked.blend"
+INFO read f1 (1/2346)
+INFO read f201 (201/2346)
+INFO read f401 (401/2346)
+INFO read f601 (601/2346)
+INFO read f801 (801/2346)
+INFO read f1001 (1001/2346)
+INFO read f1201 (1201/2346)
+INFO read f1401 (1401/2346)
+INFO read f1601 (1601/2346)
+INFO read f1801 (1801/2346)
+INFO read f2001 (2001/2346)
+INFO read f2201 (2201/2346)
+PASS G1 Origin grid f1-672 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 6.21e-09
+PASS G2 Origin grid f1-672 axes 90 deg: worst 0.000 deg off
+PASS G3 Origin grid f1-672 centre to O: 4.13e-07 u, 0.00 px max
+INFO Origin grid f1-672 edge-on min 9.5 deg at f632 (no limit for local grids)
+PASS G6 Origin grid f1-672 grid-caused step max 0.000 px, 0.0000 deg at f660
+PASS G1 Origin grid f2220-2346 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 3.59e-09
+PASS G2 Origin grid f2220-2346 axes 90 deg: worst 0.000 deg off
+INFO G3 Origin grid f2220-2346: free (origin [4.292696, 2.550831, 1.844202])
+INFO Origin grid f2220-2346 edge-on min 71.0 deg at f2220 (no limit for local grids)
+PASS G6 Origin grid f2220-2346 grid-caused step max 0.000 px, 0.0000 deg at f2249
+INFO W objects checked 500, violations 0, flags 0
+OVERALL PASS 

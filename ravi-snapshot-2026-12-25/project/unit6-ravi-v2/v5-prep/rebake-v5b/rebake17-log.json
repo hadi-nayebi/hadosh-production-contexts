@@ -1,0 +1,378 @@
+{
+ "input": "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5b-edits.blend",
+ "out": "Direction-06-Ravi-v5b-baked.blend",
+ "frames": [
+  1,
+  2346
+ ],
+ "timeout_s": 990.24,
+ "home_pins": {
+  "pins": 12,
+  "house_axis": [
+   0.7138409614562988,
+   -0.690241277217865,
+   0.11831316351890564
+  ],
+  "axis_vs_endcam_deg": 0.0,
+  "plane_normal_old_vs_new_deg": 0.0,
+  "per_pin": [
+   {
+    "pin": 0,
+    "D_end": 0.14259994076564908,
+    "ratio_first": 0.42402382260561833
+   },
+   {
+    "pin": 1,
+    "D_end": 0.1426000689243665,
+    "ratio_first": 0.43557152396294196
+   },
+   {
+    "pin": 2,
+    "D_end": 0.14260013535385951,
+    "ratio_first": 0.42517287274069937
+   },
+   {
+    "pin": 3,
+    "D_end": 0.14260000688955188,
+    "ratio_first": 0.45234756801113873
+   },
+   {
+    "pin": 4,
+    "D_end": 0.1425998487338802,
+    "ratio_first": 0.42910186378995135
+   },
+   {
+    "pin": 5,
+    "D_end": 0.14260002505034208,
+    "ratio_first": 0.45743283794514156
+   },
+   {
+    "pin": 6,
+    "D_end": 0.1425999836064875,
+    "ratio_first": 0.4402446893443525
+   },
+   {
+    "pin": 7,
+    "D_end": 0.14260007464326918,
+    "ratio_first": 0.42386887462650064
+   },
+   {
+    "pin": 8,
+    "D_end": 0.14259993936866522,
+    "ratio_first": 0.4513053641027905
+   },
+   {
+    "pin": 9,
+    "D_end": 0.1425998208578676,
+    "ratio_first": 0.44221876307388996
+   },
+   {
+    "pin": 10,
+    "D_end": 0.14260008884593844,
+    "ratio_first": 0.445730258140936
+   },
+   {
+    "pin": 11,
+    "D_end": 0.1425999104831135,
+    "ratio_first": 0.4324712898738445
+   }
+  ],
+  "src": "J65 edit 1; radius = authored px growth at fixed end depth; core along house axis"
+ },
+ "frame14": {
+  "origin": [
+   3.7927024364471436,
+   2.224240779876709,
+   1.0269720554351807
+  ],
+  "ax": [
+   0.9781476855278015,
+   -0.20791172981262207,
+   2.9635010889705882e-08
+  ],
+  "ay": [
+   0.1168161928653717,
+   0.5495770573616028,
+   0.827235758304596
+  ],
+  "az": [
+   -0.17199213802814484,
+   -0.8091586232185364,
+   0.5618550777435303
+  ],
+  "L": 0.04043815456941037,
+  "u5_origin": [
+   3.7927021980285645,
+   2.22424054145813,
+   1.0269718170166016
+  ],
+  "u5_axes": [
+   [
+    0.978147566318512,
+    -0.20791170001029968,
+    2.2351741790771484e-08
+   ],
+   [
+    0.1168162077665329,
+    0.5495770573616028,
+    0.827235758304596
+   ],
+   [
+    -0.1719920039176941,
+    -0.8091586232185364,
+    0.5618550181388855
+   ]
+  ],
+  "origin_diff_vs_u5": 0.0,
+  "axis_deg_vs_u5": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "pairwise_deg": [
+   90.00000250447816,
+   90.00000933466734,
+   89.999995674289
+  ],
+  "join_R": [
+   [
+    1.0,
+    -6.730746093808193e-08,
+    6.083643455667698e-08
+   ],
+   [
+    2.617814054417522e-08,
+    1.0000001192092896,
+    -7.979270577607167e-08
+   ],
+   [
+    -1.6926014367868447e-08,
+    -4.460005342821205e-08,
+    1.0
+   ]
+  ],
+  "join_T": [
+   -1.3965498624202155e-07,
+   -4.4150124267616775e-07,
+   -5.98860907530252e-08
+  ],
+  "floor": 0.10796,
+  "src": "u5geom O/g.AX/median_len via join map T (identity to 8.4e-8)"
+ },
+ "frame17": {
+  "origin": [
+   4.292695999145508,
+   2.5508313179016113,
+   1.8442022800445557
+  ],
+  "ax": [
+   -0.1645394116640091,
+   -0.32952579855918884,
+   -0.9296985864639282
+  ],
+  "ay": [
+   0.6807025074958801,
+   0.644190788269043,
+   -0.3488011062145233
+  ],
+  "az": [
+   0.7138422727584839,
+   -0.6902397274971008,
+   0.11831428110599518
+  ],
+  "L": 0.034087738194854264,
+  "fit_rel_err": 1.7812397878833713e-05,
+  "xy_angle_deg": 90.00016642901825,
+  "x_over_y_len": 1.0000018971320077,
+  "pairwise_deg": [
+   89.999995674289,
+   90.00000250447816,
+   90.00000250447816
+  ],
+  "normal_vs_house_axis_deg": 0.0,
+  "floor": 0.10796,
+  "src": "house pin world fit; L median pin distance (world)"
+ },
+ "axes_world": {
+  "rods": 60,
+  "span_L": 1.5,
+  "duty": 0.55,
+  "radius_world": 0.00012131446370823111,
+  "origin": [
+   3.7927024364471436,
+   2.224240779876709,
+   1.0269720554351807
+  ],
+  "worst_centre_err": 3.371747880871523e-07,
+  "worst_axis_deg": 0.0,
+  "worst_len_err": 5.6046373741666655e-08,
+  "frames_checked": [
+   1,
+   300,
+   555,
+   640,
+   672
+  ],
+  "mapping": "Axis j i -> axes[j] (j=0,1,2)",
+  "src": "J65 edit 2; pattern = g3_build_u5v7 landed axes"
+ },
+ "counts_before": {
+  "objects": 11267,
+  "grid_objects": 10766,
+  "fcurves": 49108,
+  "grid_fcurves": 43760,
+  "drivers": 0,
+  "handlers": 0
+ },
+ "cap": {
+  "floor": 0.10796,
+  "rule": "one fixed world constant, both events (J57c)"
+ },
+ "specs": [
+  {
+   "name": "U6 14 map",
+   "appear": -60,
+   "full_at": -24,
+   "exit0": 630,
+   "leave": 672,
+   "L": 0.04043815456941037
+  },
+  {
+   "name": "U6 17 house",
+   "appear": 2220,
+   "full_at": 2256,
+   "exit0": 2349,
+   "leave": 2391,
+   "L": 0.034087738194854264
+  }
+ ],
+ "bake_report": [
+  {
+   "name": "U6 14 map",
+   "appear": -60,
+   "peak": 559,
+   "leave": 672,
+   "edge_on_min": 9.536351501229683,
+   "masked": 197104,
+   "floor_min": 0.10796,
+   "cap": "event",
+   "role": "local",
+   "fast": true,
+   "event_floor": 0.10796,
+   "event_floor_frames": [
+    -24,
+    630
+   ],
+   "frames_floor_below_event": 0,
+   "bake_frames": [
+    1,
+    672
+   ],
+   "frames_computed": 228,
+   "frames_held": 444
+  },
+  {
+   "name": "U6 17 house",
+   "appear": 2220,
+   "peak": null,
+   "leave": 2391,
+   "edge_on_min": 71.00191543838271,
+   "masked": 44938,
+   "floor_min": 0.10796,
+   "cap": "event",
+   "role": "local",
+   "fast": true,
+   "event_floor": 0.10796,
+   "event_floor_frames": [
+    2256,
+    2349
+   ],
+   "frames_floor_below_event": 0,
+   "bake_frames": [
+    2220,
+    2346
+   ],
+   "frames_computed": 61,
+   "frames_held": 66,
+   "key_write_s": 40.94,
+   "rect_timing": {
+    "seconds": {
+     "floor": 0.0,
+     "label": 6.47,
+     "head": 0.34
+    },
+    "calls": {
+     "floor": 809,
+     "label": 799,
+     "head": 799
+    },
+    "cache_hits": {
+     "floor": 241
+    },
+    "frame_work_s": 101.69,
+    "computed": 289
+   }
+  }
+ ],
+ "existing_curves_key_times_changed": 0,
+ "counts_after": {
+  "objects": 11267,
+  "grid_objects": 10766,
+  "fcurves": 92866,
+  "grid_fcurves": 87518,
+  "drivers": 0,
+  "handlers": 0
+ },
+ "saved": "Direction-06-Ravi-v5b-baked.blend",
+ "size_bytes": 28168424,
+ "probes": {
+  "1": {
+   "grid_max": 107.37099999999998,
+   "grid_p99": 74.28699600000022,
+   "lit_px_over2": 19679,
+   "edge_band_max": 9.570799999999998
+  },
+  "555": {
+   "grid_max": 108.08619999999999,
+   "grid_p99": 71.79113599999992,
+   "lit_px_over2": 19832,
+   "edge_band_max": 9.570799999999998
+  },
+  "640": {
+   "grid_max": 98.22139999999999,
+   "grid_p99": 60.198725999999986,
+   "lit_px_over2": 15033,
+   "edge_band_max": 5.643000000000001
+  },
+  "2290": {
+   "grid_max": 88.94059999999999,
+   "grid_p99": 63.785799999999995,
+   "lit_px_over2": 32746,
+   "edge_band_max": 40.9302
+  },
+  "2346": {
+   "grid_max": 88.94059999999999,
+   "grid_p99": 63.785799999999995,
+   "lit_px_over2": 32745,
+   "edge_band_max": 40.9302
+  }
+ },
+ "secs": 431.1,
+ "edge_flag": {
+  "1": 9.570799999999998,
+  "555": 9.570799999999998,
+  "640": 5.643000000000001,
+  "2290": 40.9302,
+  "2346": 40.9302
+ },
+ "edge_note": "edge_band_max > 3 is a framing decision for Hadi/Ravi, never fixed by shrinking a grid (FIX-SPEC 5)",
+ "checks": {
+  "frame14_vs_u5": true,
+  "axes_90_pm_0.1": true,
+  "existing_curves_untouched": true,
+  "axes_world_rods": true,
+  "grid_present": true
+ },
+ "pass": true,
+ "verdict": "REBAKE17 PASS"
+}

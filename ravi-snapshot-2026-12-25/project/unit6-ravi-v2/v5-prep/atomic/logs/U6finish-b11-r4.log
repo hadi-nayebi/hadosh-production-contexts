@@ -1,0 +1,5 @@
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5-s3-b13.blend"
+B11 OUTFRAME Drum 3 [[1354, -0.23, 0.1379], [1355, -2.4, 0.0961], [1356, -4.66, 0.0608], [1357, -7.0, 0.0327], [1358, -9.41, 0.0127], [1359, -11.89, 0.0018]]
+B11 INFRAME {"ref_frame": 791, "pre_ref_frame": 761, "min_margin_px": {"Drum 1": 26.5, "Drum 2": 15.92, "Drum 3": -11.89}, "worst_frame": {"Drum 1": 790, "Drum 2": 1359, "Drum 3": 1359}, "pre_dolly_size_ratio": 0.73, "depth_M": 0.14211644530471407, "k": 3.885089740230895}
+B11 STOP: drums leave the frame at depth M; nothing saved (no other depth chosen)

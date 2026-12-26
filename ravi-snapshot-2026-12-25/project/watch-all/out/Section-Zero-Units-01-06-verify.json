@@ -1,0 +1,92 @@
+{
+ "output": "/home/hatch/workspace/projects/section-zero-blender/watch-all/out/Section-Zero-Units-01-06.mp4",
+ "checks": {
+  "frames_format": {
+   "decoded_frames": 15732,
+   "expected": 15732,
+   "size": "1280x720",
+   "fps": "30/1",
+   "decode_errors": "none",
+   "pass": true
+  },
+  "joins": [
+   {
+    "join_frame": 4104,
+    "time": "2:16.800",
+    "frames_bit_identical_20": true,
+    "audio_output": {
+     "min_rms_db_50ms": -43.5,
+     "max_step": 0.1038
+    },
+    "audio_sources": {
+     "min_rms_db_50ms": -43.5,
+     "max_step": 0.1038
+    },
+    "no_gap": true,
+    "no_click": true
+   },
+   {
+    "join_frame": 8188,
+    "time": "4:32.933",
+    "frames_bit_identical_20": true,
+    "audio_output": {
+     "min_rms_db_50ms": -45.7,
+     "max_step": 0.1155
+    },
+    "audio_sources": {
+     "min_rms_db_50ms": -45.7,
+     "max_step": 0.1156
+    },
+    "no_gap": true,
+    "no_click": true
+   },
+   {
+    "join_frame": 10150,
+    "time": "5:38.333",
+    "frames_bit_identical_20": true,
+    "audio_output": {
+     "min_rms_db_50ms": -46.1,
+     "max_step": 0.0014
+    },
+    "audio_sources": {
+     "min_rms_db_50ms": -46.1,
+     "max_step": 0.0019
+    },
+    "no_gap": true,
+    "no_click": true
+   },
+   {
+    "join_frame": 13386,
+    "time": "7:26.200",
+    "frames_bit_identical_20": true,
+    "audio_output": {
+     "min_rms_db_50ms": -45.6,
+     "max_step": 0.0744
+    },
+    "audio_sources": {
+     "min_rms_db_50ms": -45.6,
+     "max_step": 0.0742
+    },
+    "no_gap": true,
+    "no_click": true
+   }
+  ],
+  "ends_bit_identical": true,
+  "loudness": {
+   "I_LUFS": -14.6,
+   "true_peak_dBTP": -1.8,
+   "pass": true
+  },
+  "chapters": [
+   "0:00.000 Unit 1",
+   "0:45.200 Unit 2",
+   "2:16.800 Unit 3",
+   "4:32.933 Unit 4",
+   "5:38.333 Unit 5",
+   "7:26.200 Unit 6"
+  ]
+ },
+ "pass": true,
+ "video_route": "stream copy",
+ "build_seconds": 61
+}

@@ -1,0 +1,49 @@
+PASS standard head = doubled Unit 3/4 map head (0.153, 0.12240000000000001)
+PASS head capped at 35% of a short arrow 
+PASS B016 (9.4x) needs no upgrade; map head (4.3x) does 
+PASS perspective factor clamps 
+PASS arrow_2d tip exactly on end 0.0
+PASS arrow_2d is flat 
+PASS arrow_3d cone apex on end <Vector (1.0000, 2.0000, 0.5000)>
+PASS arrow_3d cone is real 3D (24 sides) 
+PASS arrow_3d cone smooth-shaded sides 
+PASS draw_on grows from a dot to full, head rides the tip 
+PASS curved arrow tip on last point <Vector (-0.0000, 1.0000, -0.0000)>
+PASS curved arrow cone tangent (points -x at the end of a quarter circle) 
+PASS K1 tip unchanged 
+PASS K1 head doubled 0.15400004386901855
+PASS K1 parent keys + material kept 
+PASS K1 idempotent 
+PASS flat head x2 about its tip 
+PASS flat->cone: real cone, tip kept, length x2 
+PASS baked: apex (data point) unchanged [0.0, 0.0]
+PASS baked: toward-camera head grows more than x2 (world-constant), away less (2.5254993961975396, 1.333333292447123)
+PASS baked: toward shaft thicker, away thinner (1.800000041397288, 0.6666666819989959)
+PASS baked: shaded (flat False) and key per frame kept 
+PASS baked: idempotent 
+PASS baked away head: visible length >= base width and >= 14 px (or half-arrow cap) (18.49, 18.49)
+PASS baked: darker base cap child on each head 
+PASS cap: shows only pointing away; same hue, 30% darker ([0.699999988079071, 0.699999988079071, 0.699999988079071, 1.0], [0.699999988079071, 0.699999988079071, 0.699999988079071, 0.0])
+PASS glow eased on a head pointing at the camera (0.68 -> 0.30), colour untouched 0.30000001192092896
+PASS capped_bloom never raises; across view unchanged 
+PASS arrow_3d view fit: tip unchanged <Vector (0.5000, 3.0000, 0.2500)>
+PASS arrow_3d view fit: end-on cone lengthened, width unchanged (1.1136232614517212, 0.17)
+PASS arrow_3d view fit: rule met and recorded 30.58 px vis / 30.58 px base, grew x6.55, met True
+PASS arrow_3d view fit: dead end-on arrow honestly flagged (met False -> per-scene call) 0.80 px vis / 31.74 px base, grew x8.14, met False
+PASS arrow_3d: across-screen arrow unchanged, no cap 
+PASS arrow_3d: away arrow gets the darker base cap (driver x0.70) 
+PASS overlap: bigger head kept, smaller shrunk until heads touch ([1.0, 0.3774439739063382], 0.0)
+PASS overlap: apart heads untouched; floor respected 
+PASS baked separation: smaller head shrinks, tip kept, bigger untouched {'Head | ov small': 2}
+PASS baked separation: equal heads shrink together, one constant factor, tip kept ({'Head | ov eqA': 2, 'Head | ov eqB': 2}, {'eqA': [0.35752649831327205, 0.35752649831327205], 'eqB': [0.35752649831327205, 0.35752649831327205]})
+PASS tray: triangle gap negative when overlapping, positive when apart 
+PASS tray: equal heads give way alike until one phone px apart ([0.6095304971008941, 0.6095304971008941], 3.3)
+PASS tray: shrunk heads stay above the 11 px floor 
+PASS tray: unequal heads - bigger untouched, smaller gives way [1.0, 0.8540404038503767]
+PASS tray: parallel heads whose triangles do not overlap are left alone (no circle false alarm) 
+PASS tray: heads that cannot clear at the floor are reported, not faked ([0.36666666666666664, 0.36666666666666664], [(0, 1)])
+PASS tray: separate_tray_heads shrinks overlapping cones about the tip, material kept {'factors': {'Arrowhead.t0': 0.404, 'Arrowhead.t1': 0.404}, 'unresolved': []}
+ALL PASS
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+
+Blender quit

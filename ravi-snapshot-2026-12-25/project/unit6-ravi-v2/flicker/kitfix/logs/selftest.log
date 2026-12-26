@@ -1,0 +1,23 @@
+PASS arc lands on target at frame T 
+PASS arc sideways speed constant 
+PASS arc gravity constant = -g g 0.0040
+PASS apex mid-flight above the chord apex frame 8, lift 0.1280
+PASS shared rise rule meets 80 px rise 203.0 px, g 0.0050
+PASS grow: 3% dot at launch 0.030
+PASS grow: 100% at apex, never above 
+PASS grow: ease-out (growth slows) [0.227, 0.197, 0.167, 0.136, 0.106, 0.076, 0.045, 0.015]
+PASS bounce contacts C,+9,+15,+19 [100, 109, 115, 119]
+PASS bounce peaks 10g:4.5g:2g [0.1, 0.045, 0.02]
+PASS object at apex frame is full size 
+PASS shrink exit: 14 frames, half at midpoint, zero at end mid 0.500 end 0.000
+PASS neighbourhood flags word shrink vs dissolve 1.4 s apart [{'type': 'word', 'a': 'WORDS', 'a_kind': 'shrink', 'a_frame': 1058, 'a_unit': 1, 'b': 'canoe card', 'b_kind': 'dissolve', 'b_frame': 1100, 'b_unit': 2, 'gap_s': 1.4}]
+PASS exit without reason refused 
+PASS contrast ink on paper 13.0:1
+PASS font per kind exists 
+PASS render preset applied and checks clean []
+PASS pause table: question ~1.6 s 
+PASS remap moves voice+picture together 
+PASS encode preset CRF 15 / AAC 256k 
+PASS qa checklist has exits + environment 
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+SELFTEST ALL OK

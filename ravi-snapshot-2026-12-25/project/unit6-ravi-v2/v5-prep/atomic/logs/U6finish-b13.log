@@ -1,0 +1,13 @@
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5-s2-b6b9b10.blend"
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/v5-prep/atomic/b13_u6_arrow_world.py", line 9, in <module>
+    arrow_world_baked.main()
+  File "/home/hatch/workspace/projects/section-zero-blender/origin-grid/stability/atomic/arrow_world_baked.py", line 137, in main
+    assert np.abs(gapv[col]).max() <= 1e-7, f'{n}: shaft end off the head base'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Shaft | canoe: shaft end off the head base
+
+Error: script failed, file: 'unit6-ravi-v2/v5-prep/atomic/b13_u6_arrow_world.py', exiting.
+
+Blender quit

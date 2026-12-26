@@ -1,0 +1,249 @@
+{
+ "input": "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/work/project/unit-06/Direction-06-Ravi-v4b.blend",
+ "frames": [
+  1,
+  2346
+ ],
+ "counts_before": {
+  "objects": 11267,
+  "grid_objects": 10766,
+  "fcurves": 48996,
+  "grid_fcurves": 43468,
+  "drivers": 0,
+  "handlers": 0
+ },
+ "removed_old_grid_objects": 10766,
+ "frame14": {
+  "origin": [
+   3.774543523788452,
+   2.116997718811035,
+   0.9145900011062622
+  ],
+  "ax": [
+   0.9900283813476562,
+   -0.11714418977499008,
+   -0.07823728770017624
+  ],
+  "ay": [
+   0.7239143252372742,
+   -0.5751526355743408,
+   0.3809822201728821
+  ],
+  "az": [
+   -0.13650965690612793,
+   -0.6607366800308228,
+   -0.7381004095077515
+  ],
+  "L": 0.0060215747095815715,
+  "median_pin_px": 196.20635369309272,
+  "origin_screen": [
+   640.0006632902372,
+   360.0007753432716
+  ],
+  "cam_f1": [
+   [
+    0.9786785244941711,
+    -0.1534680873155594,
+    -0.13651326298713684,
+    3.769329786300659
+   ],
+   [
+    -0.20537826418876648,
+    -0.7219709753990173,
+    -0.660740852355957,
+    2.0917627811431885
+   ],
+   [
+    0.0028440479654818773,
+    0.674689769744873,
+    -0.7380964756011963,
+    0.8864006400108337
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "lens": 35.0,
+  "sensor": 36.0
+ },
+ "frame17": {
+  "origin": [
+   4.292695999145508,
+   2.5508310794830322,
+   1.8442021608352661
+  ],
+  "ax": [
+   -0.1645394116640091,
+   -0.32952579855918884,
+   -0.9296985864639282
+  ],
+  "ay": [
+   0.6807025074958801,
+   0.644190788269043,
+   -0.3488011062145233
+  ],
+  "az": [
+   0.7138422727584839,
+   -0.6902397274971008,
+   0.11831428110599518
+  ],
+  "L": 0.03408757911493349,
+  "fit_rel_err": 1.0459043922599723e-05,
+  "xy_angle_deg": 90.00016642901825,
+  "x_over_y_len": 1.0000018971320077
+ },
+ "f200_shaft_lum_alpha": [
+  [
+   "Shaft | hovercraft",
+   0.108
+  ],
+  [
+   "Shaft | galleon",
+   0.1116
+  ],
+  [
+   "Shaft | runabout",
+   0.1125
+  ],
+  [
+   "Shaft | trireme",
+   0.1185
+  ],
+  [
+   "Shaft | speedboat",
+   0.1287
+  ],
+  [
+   "Shaft | longship",
+   0.1306
+  ]
+ ],
+ "cap14": {
+  "u6_held_floor_min": 0.10796,
+  "u6_held_floor_max": 0.49073,
+  "u5_end_floor": 0.49073,
+  "used": 0.10796,
+  "rule": "one cap for the continuous U5 landed-map -> U6 #14 event"
+ },
+ "specs": [
+  {
+   "name": "U6 14 map",
+   "appear": -60,
+   "full_at": -24,
+   "exit0": 630,
+   "leave": 672,
+   "pulses": [
+    {
+     "word": 555,
+     "peak": 559,
+     "ring": [
+      551,
+      605
+     ]
+    }
+   ],
+   "L": 0.0060215747095815715,
+   "notes": [
+    "U6 14 map: full at ~f-24, held 654 f (21.8 s), word f555"
+   ]
+  },
+  {
+   "name": "U6 17 house",
+   "appear": 2220,
+   "full_at": 2256,
+   "exit0": 2349,
+   "leave": 2391,
+   "pulses": [],
+   "L": 0.03408757911493349,
+   "notes": [
+    "U6 17 house: full at ~f2256, held 93 f (3.1 s), no pulse"
+   ]
+  }
+ ],
+ "axes_rekeyed": 60,
+ "axes_v560_range": [
+  0.9,
+  0.9
+ ],
+ "bake_report": [
+  {
+   "name": "U6 14 map",
+   "appear": -60,
+   "peak": 559,
+   "leave": 672,
+   "edge_on_min": 90.0,
+   "masked": 882766,
+   "floor_min": 0.10796,
+   "cap": "frame",
+   "role": "local"
+  },
+  {
+   "name": "U6 17 house",
+   "appear": 2220,
+   "peak": null,
+   "leave": 2391,
+   "edge_on_min": 71.00193609188871,
+   "masked": 56179,
+   "floor_min": 0.31558306418250764,
+   "cap": "event",
+   "role": "local",
+   "event_floor": 0.3563465769338521,
+   "event_floor_frames": [
+    2256,
+    2349
+   ],
+   "frames_floor_below_event": 36
+  }
+ ],
+ "existing_curves_key_times_changed": 60,
+ "counts_after": {
+  "objects": 11267,
+  "grid_objects": 10766,
+  "fcurves": 92756,
+  "grid_fcurves": 87228,
+  "drivers": 0,
+  "handlers": 0
+ },
+ "frames_after": [
+  1,
+  2346
+ ],
+ "saved": "unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5.blend",
+ "size_bytes": 20603709,
+ "probes": {
+  "1": {
+   "grid_max": 49.577200000000005,
+   "grid_p99": 29.929000000000002,
+   "lit_px_over2": 20660,
+   "edge_band_max": 0.0
+  },
+  "555": {
+   "grid_max": 49.577200000000005,
+   "grid_p99": 29.7164,
+   "lit_px_over2": 19736,
+   "edge_band_max": 0.0
+  },
+  "640": {
+   "grid_max": 42.9972,
+   "grid_p99": 25.29355199999999,
+   "lit_px_over2": 15056,
+   "edge_band_max": 0.0
+  },
+  "2290": {
+   "grid_max": 148.53099999999998,
+   "grid_p99": 125.5166,
+   "lit_px_over2": 32704,
+   "edge_band_max": 79.94059999999999
+  },
+  "2346": {
+   "grid_max": 148.53099999999998,
+   "grid_p99": 125.5166,
+   "lit_px_over2": 32703,
+   "edge_band_max": 79.94059999999999
+  }
+ },
+ "secs": 2079.3
+}

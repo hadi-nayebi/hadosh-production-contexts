@@ -1,0 +1,43 @@
+scene: /home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5e-baked.blend
+slot acquired 23:01:09
+1 0.45
+126 44.64
+251 90.74
+376 139.51
+501 185.53
+626 230.74
+751 261.62
+876 286.35
+1001 311.45
+1126 338.11
+1251 364.67
+1376 391.17
+1501 414.55
+1626 437.33
+1751 460.05
+1876 483.04
+2001 505.47
+2126 527.3
+2251 554.37
+video /home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/v5-prep/u6-v5-picture.mp4 seconds 588.2378051710002
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5e-baked.blend"
+
+Blender quit
+picture: 1280,720,30/1,2346
+stream|codec_name=h264|width=1280|height=720|nb_frames=2346
+stream|codec_name=aac|sample_rate=48000|nb_frames=3667
+    Threshold: -26.5 LUFS
+
+  Loudness range:
+    LRA:         4.3 LU
+    Threshold: -36.5 LUFS
+    LRA low:   -18.8 LUFS
+    LRA high:  -14.5 LUFS
+
+  True peak:
+    Peak:       -1.9 dBFS
+[out#0/null @ 0x58e7d3a37a40] video:971KiB audio:14662KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame= 2346 fps=462 q=-0.0 Lsize=N/A time=00:01:18.20 bitrate=N/A speed=15.4x elapsed=0:00:05.08    
+dc5a1f39d89f684163c41a30303a392dd9d1bbc4578b4326f80c7ffd12e4f01e  /home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/deliver/Unit-06-Ravi-v5.mp4
+DONE /home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/deliver/Unit-06-Ravi-v5.mp4

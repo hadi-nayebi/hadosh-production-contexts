@@ -1,0 +1,128 @@
+{
+ "_source": "dump-v6.json material slots (v6 names; U3-ASSETS decides library names, e.g. .001 suffixes)",
+ "map_arrows": {
+  "galleon": {
+   "shaft": "Map | galleon | line | glow W3",
+   "head": "Map | galleon | line | glow W3",
+   "v6_head_object": "Arrowhead.002"
+  },
+  "yacht": {
+   "shaft": "Map | yacht | line",
+   "head": "Map | yacht | line",
+   "v6_head_object": "Arrowhead.003"
+  },
+  "runabout": {
+   "shaft": "Map | runabout | line",
+   "head": "Map | runabout | line",
+   "v6_head_object": "Arrowhead.004"
+  },
+  "canoe": {
+   "shaft": "Map | canoe | line",
+   "head": "Map | canoe | head honey W4b",
+   "v6_head_object": "Arrowhead.005"
+  },
+  "kayak": {
+   "shaft": "Map | kayak | line",
+   "head": "Map | kayak | line",
+   "v6_head_object": "Arrowhead.006"
+  },
+  "coracle": {
+   "shaft": "Map | coracle | line",
+   "head": "Map | coracle | line",
+   "v6_head_object": "Arrowhead.007"
+  },
+  "longship": {
+   "shaft": "Map | longship | line",
+   "head": "Map | longship | line",
+   "v6_head_object": "Arrowhead.008"
+  },
+  "trireme": {
+   "shaft": "Map | trireme | line",
+   "head": "Map | trireme | line",
+   "v6_head_object": "Arrowhead.009"
+  },
+  "carrack": {
+   "shaft": "Map | carrack | line",
+   "head": "Map | carrack | line",
+   "v6_head_object": "Arrowhead.010"
+  },
+  "hovercraft": {
+   "shaft": "Map | hovercraft | line",
+   "head": "Map | hovercraft | head honey W4b",
+   "v6_head_object": "Arrowhead.011"
+  },
+  "houseboat": {
+   "shaft": "Map | houseboat | line",
+   "head": "Map | houseboat | line",
+   "v6_head_object": "Arrowhead.012"
+  },
+  "speedboat": {
+   "shaft": [
+    "Map | speedboat | line | sheen shaft 01",
+    "Map | speedboat | line | sheen shaft 02",
+    "Map | speedboat | line | sheen shaft 03",
+    "Map | speedboat | line | sheen shaft 04",
+    "Map | speedboat | line | sheen shaft 05",
+    "Map | speedboat | line | sheen shaft 06",
+    "Map | speedboat | line | sheen shaft 07",
+    "Map | speedboat | line | sheen shaft 08",
+    "Map | speedboat | line | sheen shaft 09",
+    "Map | speedboat | line | sheen shaft 10",
+    "Map | speedboat | line | sheen shaft 11",
+    "Map | speedboat | line | sheen shaft 12",
+    "Map | speedboat | line | sheen shaft 13",
+    "Map | speedboat | line | sheen shaft 14",
+    "Map | speedboat | line | sheen shaft 15",
+    "Map | speedboat | line | sheen shaft 16",
+    "Map | speedboat | line | sheen shaft 17",
+    "Map | speedboat | line | sheen shaft 18",
+    "Map | speedboat | line | sheen shaft 19",
+    "Map | speedboat | line | sheen shaft 20",
+    "Map | speedboat | line | sheen shaft 21",
+    "Map | speedboat | line | sheen shaft 22",
+    "Map | speedboat | line | sheen shaft 23",
+    "Map | speedboat | line | sheen shaft 24"
+   ],
+   "head": "Map | speedboat | line | sheen head",
+   "v6_head_object": "Arrowhead.013"
+  }
+ },
+ "history_axis": {
+  "B023 EARLIER": {
+   "shaft": "Inlay | #132B39",
+   "head": "Inlay | #132B39",
+   "v6": "History cue/Arrowhead under B023 | Read history (rod object materials, both Inlay | #132B39)"
+  },
+  "B023 RECENT": {
+   "shaft": "Inlay | #132B39",
+   "head": "Inlay | #132B39",
+   "v6": "History cue/Arrowhead under B023 | Read history (rod object materials, both Inlay | #132B39)"
+  }
+ },
+ "leaders": {
+  "B035 | Copper line": {
+   "list": "items",
+   "material": [
+    "Map | speedboat | line"
+   ]
+  },
+  "Leader thread | houseboat": {
+   "list": "items",
+   "material": [
+    "Map | houseboat | line"
+   ]
+  },
+  "Leader thread | carrack": {
+   "list": "items",
+   "material": [
+    "Map | carrack | line"
+   ]
+  },
+  "Leader | galleon": {
+   "list": "more_items",
+   "material": [
+    "Inlay | #9C3D23.001"
+   ]
+  }
+ }
+}

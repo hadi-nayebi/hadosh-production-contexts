@@ -1,0 +1,13 @@
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5-s3-b13.blend"
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/v5-prep/atomic/b11_drum_world.py", line 238, in <module>
+    main()
+  File "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/v5-prep/atomic/b11_drum_world.py", line 177, in main
+    assert abs((s[ref].max() / zb) / (tr[n]['scale'][ref].max() / za) - 1) < 1e-6 or s[ref].max() < 1e-7, n
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Drum 1 lamp-1
+
+Error: script failed, file: 'unit6-ravi-v2/v5-prep/atomic/b11_drum_world.py', exiting.
+
+Blender quit

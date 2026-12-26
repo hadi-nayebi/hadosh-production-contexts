@@ -1,0 +1,92 @@
+{
+ "src": "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v1/work/project/unit-06/Direction-06-Ravi-v1.blend",
+ "dst": "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v1/work/project/unit-06/Direction-06-Ravi-v1-RETIMED.blend",
+ "scene": "06  \u2022  A step toward house",
+ "pauses": [
+  [
+   365,
+   17
+  ],
+  [
+   1613,
+   -11
+  ]
+ ],
+ "old_frames": 2340,
+ "new_frames": 2346,
+ "actions_made_local": 0,
+ "curves": 5426,
+ "fractional_keys": 0,
+ "segments_baked": 54,
+ "keys_moved": 670644,
+ "keys_removed_in_dropped_frames": 253,
+ "markers": [
+  [
+   "B057",
+   1,
+   1
+  ],
+  [
+   "B058",
+   178,
+   178
+  ],
+  [
+   "B059",
+   403,
+   420
+  ],
+  [
+   "B059.1",
+   601,
+   618
+  ],
+  [
+   "B060",
+   721,
+   738
+  ],
+  [
+   "B061",
+   1036,
+   1053
+  ],
+  [
+   "B062",
+   1321,
+   1338
+  ],
+  [
+   "B063",
+   1621,
+   1631
+  ],
+  [
+   "B064",
+   1861,
+   1867
+  ],
+  [
+   "B065",
+   2071,
+   2077
+  ]
+ ],
+ "retime_property": {
+  "orig_frames": 2340,
+  "pauses": [
+   [
+    365,
+    17
+   ],
+   [
+    1613,
+    -11
+   ]
+  ]
+ },
+ "max_rel_error": 0.0,
+ "curve_mismatches": 0,
+ "mismatch_examples": [],
+ "seconds": 58.8
+}
