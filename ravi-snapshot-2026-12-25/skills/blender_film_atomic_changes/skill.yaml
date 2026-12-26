@@ -1,0 +1,8 @@
+name: blender_film_atomic_changes
+title: Blender Film Atomic Changes
+description: Review a Blender explainer film cut and make one timed, verified change to a unit without touching approved frames, narration, or another builder's branch.
+category: Creation
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
