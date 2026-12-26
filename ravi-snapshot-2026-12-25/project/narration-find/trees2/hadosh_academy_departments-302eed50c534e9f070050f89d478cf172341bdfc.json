@@ -1,0 +1,345 @@
+{
+ "sha": "302eed50c534e9f070050f89d478cf172341bdfc",
+ "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/trees/302eed50c534e9f070050f89d478cf172341bdfc",
+ "tree": [
+  {
+   "path": ".github",
+   "mode": "040000",
+   "type": "tree",
+   "sha": "461cdf94b4f526e53c3dbeacfc03187732e9637b",
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/trees/461cdf94b4f526e53c3dbeacfc03187732e9637b"
+  },
+  {
+   "path": ".github/ISSUE_TEMPLATE",
+   "mode": "040000",
+   "type": "tree",
+   "sha": "8b9498e7341512e70d9a4804d3424a3da8964c13",
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/trees/8b9498e7341512e70d9a4804d3424a3da8964c13"
+  },
+  {
+   "path": ".github/ISSUE_TEMPLATE/hadi-interaction.md",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "418ef794668c16e0e03c3459297dfe95582e2a34",
+   "size": 1343,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/blobs/418ef794668c16e0e03c3459297dfe95582e2a34"
+  },
+  {
+   "path": ".github/PULL_REQUEST_TEMPLATE.md",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "798191e408a48b68a2c18ff1eabda38d26f9685b",
+   "size": 1282,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/blobs/798191e408a48b68a2c18ff1eabda38d26f9685b"
+  },
+  {
+   "path": ".github/workflows",
+   "mode": "040000",
+   "type": "tree",
+   "sha": "49af5464bd4d2da587b387fb3ae19975aa55e4e3",
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/trees/49af5464bd4d2da587b387fb3ae19975aa55e4e3"
+  },
+  {
+   "path": ".github/workflows/validate-surface-architecture.yml",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "a45c0726242b0fca87f4659ba9081fd6047d8fb7",
+   "size": 908,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/blobs/a45c0726242b0fca87f4659ba9081fd6047d8fb7"
+  },
+  {
+   "path": "AGENTS.md",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "dd4439732a4bc16b2bbf489b2f7d378ec1d55249",
+   "size": 26191,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/blobs/dd4439732a4bc16b2bbf489b2f7d378ec1d55249"
+  },
+  {
+   "path": "README.md",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "3555b4c1dd040344bb6ffdc6b33efae47d6b8ffd",
+   "size": 4514,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/blobs/3555b4c1dd040344bb6ffdc6b33efae47d6b8ffd"
+  },
+  {
+   "path": "actors",
+   "mode": "040000",
+   "type": "tree",
+   "sha": "f02a8bb85d35f61d9627282d785919f0f0619887",
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/trees/f02a8bb85d35f61d9627282d785919f0f0619887"
+  },
+  {
+   "path": "actors/tristan-harris.md",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "9996512c2857e813ae6a47fde0c91b405ff7324b",
+   "size": 5391,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/blobs/9996512c2857e813ae6a47fde0c91b405ff7324b"
+  },
+  {
+   "path": "assets",
+   "mode": "040000",
+   "type": "tree",
+   "sha": "7bc538a5a0414777ee137224f7e30396ca89e880",
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/trees/7bc538a5a0414777ee137224f7e30396ca89e880"
+  },
+  {
+   "path": "assets/distribution",
+   "mode": "040000",
+   "type": "tree",
+   "sha": "ba0fa43b8bde9f3f626e8d2d37837e588dfb0bef",
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/trees/ba0fa43b8bde9f3f626e8d2d37837e588dfb0bef"
+  },
+  {
+   "path": "assets/distribution/one-recurring-responsibility-chalkboard.png",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "4f8daeb7dfe313d4c2b3e23442211cbfc1e286e7",
+   "size": 786445,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/blobs/4f8daeb7dfe313d4c2b3e23442211cbfc1e286e7"
+  },
+  {
+   "path": "departments",
+   "mode": "040000",
+   "type": "tree",
+   "sha": "faaa22a5424d1aea8734bd389ef23fd335b7cb7f",
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/trees/faaa22a5424d1aea8734bd389ef23fd335b7cb7f"
+  },
+  {
+   "path": "departments/strategic-relationships.md",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "b3bdd1d3e905054509db32b017aebbdb35fbfc8e",
+   "size": 6457,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/blobs/b3bdd1d3e905054509db32b017aebbdb35fbfc8e"
+  },
+  {
+   "path": "docs",
+   "mode": "040000",
+   "type": "tree",
+   "sha": "e381cd4618d3dd522d289e0102327212aa33eac8",
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/trees/e381cd4618d3dd522d289e0102327212aa33eac8"
+  },
+  {
+   "path": "docs/chatgpt-project-instruction.md",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "5402dea36cff91462f6614009a391be85a92db0c",
+   "size": 8638,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/blobs/5402dea36cff91462f6614009a391be85a92db0c"
+  },
+  {
+   "path": "docs/chatgpt-project-instructions.md",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "795b5d500e9da7b68666b05ea078c7fc4fbd5744",
+   "size": 5404,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/blobs/795b5d500e9da7b68666b05ea078c7fc4fbd5744"
+  },
+  {
+   "path": "docs/continuous-work-system.md",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "78a21f5b751a8d6280e1c1c1e6d69f34f93ce511",
+   "size": 10166,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/blobs/78a21f5b751a8d6280e1c1c1e6d69f34f93ce511"
+  },
+  {
+   "path": "docs/conversation-and-notifications.md",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "7ae877bd25ff990a63d31bd3a30a1825ff35989f",
+   "size": 7810,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/blobs/7ae877bd25ff990a63d31bd3a30a1825ff35989f"
+  },
+  {
+   "path": "docs/hadosh-academy-persona.md",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "b26ecd76fab7ba371137574bdf1379f726e718ea",
+   "size": 16176,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/blobs/b26ecd76fab7ba371137574bdf1379f726e718ea"
+  },
+  {
+   "path": "docs/interaction-issue-protocol.md",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "0e99c50d85ae467af51ad3446020446a35230afd",
+   "size": 5028,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/blobs/0e99c50d85ae467af51ad3446020446a35230afd"
+  },
+  {
+   "path": "docs/job-forms-and-cadence.md",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "99ce381c029c074eca6d3e56d74c55de2547bc50",
+   "size": 12422,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/blobs/99ce381c029c074eca6d3e56d74c55de2547bc50"
+  },
+  {
+   "path": "docs/job-pr-protocol.md",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "8f2e32adfad203400142103ac9504b6bbbb1bf6e",
+   "size": 9807,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/blobs/8f2e32adfad203400142103ac9504b6bbbb1bf6e"
+  },
+  {
+   "path": "docs/operating-model.md",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "872d3027b192010a5520c6c2dd947f3f5f44a383",
+   "size": 9510,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/blobs/872d3027b192010a5520c6c2dd947f3f5f44a383"
+  },
+  {
+   "path": "docs/surface-architecture.md",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "cd0794f101fe79659a3134ceb0b43a842456ef2e",
+   "size": 8467,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/blobs/cd0794f101fe79659a3134ceb0b43a842456ef2e"
+  },
+  {
+   "path": "history",
+   "mode": "040000",
+   "type": "tree",
+   "sha": "19672e656daf73aa5d8d04085041108e510de241",
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/trees/19672e656daf73aa5d8d04085041108e510de241"
+  },
+  {
+   "path": "history/maturation.md",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "ec704a7ed8e0714a30b03cf14325df9838330ad0",
+   "size": 7467,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/blobs/ec704a7ed8e0714a30b03cf14325df9838330ad0"
+  },
+  {
+   "path": "jobs",
+   "mode": "040000",
+   "type": "tree",
+   "sha": "1345bf179d19e827a33970880c90c017290b92d9",
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/trees/1345bf179d19e827a33970880c90c017290b92d9"
+  },
+  {
+   "path": "jobs/2026-09-18-pr-as-job-surface-architecture.md",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "ef0924980aaec6044513d48417f5f6eeb5c6761f",
+   "size": 10722,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/blobs/ef0924980aaec6044513d48417f5f6eeb5c6761f"
+  },
+  {
+   "path": "ledgers",
+   "mode": "040000",
+   "type": "tree",
+   "sha": "565c2c1f9381e3698ec89c5ad2c966191e781720",
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/trees/565c2c1f9381e3698ec89c5ad2c966191e781720"
+  },
+  {
+   "path": "ledgers/publication.md",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "a97455146bdea230f5f7d1712c74988df2c9c969",
+   "size": 3422,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/blobs/a97455146bdea230f5f7d1712c74988df2c9c969"
+  },
+  {
+   "path": "ledgers/relationships.md",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "fed5620d60ac32bea8ab6e18364cae0fca653e52",
+   "size": 1880,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/blobs/fed5620d60ac32bea8ab6e18364cae0fca653e52"
+  },
+  {
+   "path": "operations",
+   "mode": "040000",
+   "type": "tree",
+   "sha": "59bfc378f581ec29be320c8c1e20fa46db337d86",
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/trees/59bfc378f581ec29be320c8c1e20fa46db337d86"
+  },
+  {
+   "path": "operations/harness-evolution.md",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "e435cdd568b7d7d10baf6137a5f86426f54d18e7",
+   "size": 10622,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/blobs/e435cdd568b7d7d10baf6137a5f86426f54d18e7"
+  },
+  {
+   "path": "operations/job-registry.md",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "2733eecc271e3ec05a7713b5ae1a1166f2e3005d",
+   "size": 7012,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/blobs/2733eecc271e3ec05a7713b5ae1a1166f2e3005d"
+  },
+  {
+   "path": "operations/surface-migration.md",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "b3a993c110a9fd87c896623f417928925dd13c76",
+   "size": 10988,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/blobs/b3a993c110a9fd87c896623f417928925dd13c76"
+  },
+  {
+   "path": "operations/throughput-ledger.md",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "dbbe6ff0045c13e377aaca5fafe189bdeb10447f",
+   "size": 2473,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/blobs/dbbe6ff0045c13e377aaca5fafe189bdeb10447f"
+  },
+  {
+   "path": "operations/week-2026-09-14.md",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "7fc16d76c7db2ee41ffb9f7a7427f9da63dbfd77",
+   "size": 2777,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/blobs/7fc16d76c7db2ee41ffb9f7a7427f9da63dbfd77"
+  },
+  {
+   "path": "operations/work-debt.md",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "e3609ad1f19ec9a4acad995760dfd517cb991e8c",
+   "size": 15719,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/blobs/e3609ad1f19ec9a4acad995760dfd517cb991e8c"
+  },
+  {
+   "path": "portfolio",
+   "mode": "040000",
+   "type": "tree",
+   "sha": "49e44212328ee5bc7128a32af5e67b34466a4243",
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/trees/49e44212328ee5bc7128a32af5e67b34466a4243"
+  },
+  {
+   "path": "portfolio/repositories.md",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "5ffcf1defa2468f27c6cdc9e36418be282c6fea4",
+   "size": 5291,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/blobs/5ffcf1defa2468f27c6cdc9e36418be282c6fea4"
+  },
+  {
+   "path": "scripts",
+   "mode": "040000",
+   "type": "tree",
+   "sha": "a44c55e03f644f1555628203862b64df458b2813",
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/trees/a44c55e03f644f1555628203862b64df458b2813"
+  },
+  {
+   "path": "scripts/validate-surface-architecture.mjs",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "41f54c89f15ce7999548dc50424d98bd2ddbe46e",
+   "size": 4936,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh_academy_departments/git/blobs/41f54c89f15ce7999548dc50424d98bd2ddbe46e"
+  }
+ ],
+ "truncated": false
+}
