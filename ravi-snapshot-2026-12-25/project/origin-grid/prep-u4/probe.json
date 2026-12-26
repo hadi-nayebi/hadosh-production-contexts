@@ -1,0 +1,2017 @@
+{
+ "engine": "CYCLES",
+ "res": [
+  1280,
+  720,
+  100
+ ],
+ "frames": [
+  1,
+  1962
+ ],
+ "samples": 3,
+ "n": 49,
+ "objs": [
+  {
+   "name": "B037 | Brass stud",
+   "type": "MESH",
+   "data": "B037 | Brass stud",
+   "loc": [
+    0.0,
+    -0.041,
+    0.006
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Fulcrum",
+   "mats": [
+    "Inlay | #EDA854"
+   ],
+   "mods": [],
+   "verts": 360
+  },
+  {
+   "name": "B037 | Fulcrum",
+   "type": "EMPTY",
+   "data": null,
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [],
+   "mods": [],
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | History",
+   "type": "EMPTY",
+   "data": null,
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [],
+   "mods": [],
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Lift houseboat",
+   "type": "EMPTY",
+   "data": null,
+   "loc": [
+    0.748,
+    -0.7752,
+    0.68
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B036 | Speed study",
+   "mats": [],
+   "mods": [],
+   "fc": [
+    "location",
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Lift speedboat",
+   "type": "EMPTY",
+   "data": null,
+   "loc": [
+    0.748,
+    -0.7292,
+    2.324
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B036 | Speed study",
+   "mats": [],
+   "mods": [],
+   "fc": [
+    "location",
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to history",
+   "type": "MESH",
+   "data": "B037 | Parallel to history",
+   "loc": [
+    -0.279,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid.007"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to history.001",
+   "type": "MESH",
+   "data": "B037 | Parallel to history.001",
+   "loc": [
+    0.279,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid.007"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to history.002",
+   "type": "MESH",
+   "data": "B037 | Parallel to history.002",
+   "loc": [
+    -0.558,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid.008"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to history.003",
+   "type": "MESH",
+   "data": "B037 | Parallel to history.003",
+   "loc": [
+    0.558,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid.008"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to history.004",
+   "type": "MESH",
+   "data": "B037 | Parallel to history.004",
+   "loc": [
+    -0.837,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid.009"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to history.005",
+   "type": "MESH",
+   "data": "B037 | Parallel to history.005",
+   "loc": [
+    0.837,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid.009"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to history.006",
+   "type": "MESH",
+   "data": "B037 | Parallel to history.006",
+   "loc": [
+    -1.116,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid.010"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to history.007",
+   "type": "MESH",
+   "data": "B037 | Parallel to history.007",
+   "loc": [
+    1.116,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid.010"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to history.008",
+   "type": "MESH",
+   "data": "B037 | Parallel to history.008",
+   "loc": [
+    -1.395,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid.011"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to history.009",
+   "type": "MESH",
+   "data": "B037 | Parallel to history.009",
+   "loc": [
+    1.395,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid.011"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to history.010",
+   "type": "MESH",
+   "data": "B037 | Parallel to history.010",
+   "loc": [
+    -1.674,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid.012"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to history.011",
+   "type": "MESH",
+   "data": "B037 | Parallel to history.011",
+   "loc": [
+    1.674,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid.012"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to history.012",
+   "type": "MESH",
+   "data": "B037 | Parallel to history.012",
+   "loc": [
+    -1.953,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid.013"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to history.013",
+   "type": "MESH",
+   "data": "B037 | Parallel to history.013",
+   "loc": [
+    1.953,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid.013"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to history.014",
+   "type": "MESH",
+   "data": "B037 | Parallel to history.014",
+   "loc": [
+    -2.232,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid.014"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to history.015",
+   "type": "MESH",
+   "data": "B037 | Parallel to history.015",
+   "loc": [
+    2.232,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid.014"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to history.016",
+   "type": "MESH",
+   "data": "B037 | Parallel to history.016",
+   "loc": [
+    -2.511,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid.015"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to history.017",
+   "type": "MESH",
+   "data": "B037 | Parallel to history.017",
+   "loc": [
+    2.511,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid.015"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to history.018",
+   "type": "MESH",
+   "data": "B037 | Parallel to history.018",
+   "loc": [
+    -2.79,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid.016"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to history.019",
+   "type": "MESH",
+   "data": "B037 | Parallel to history.019",
+   "loc": [
+    2.79,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid.016"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to history.020",
+   "type": "MESH",
+   "data": "B037 | Parallel to history.020",
+   "loc": [
+    -3.069,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid.017"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to history.021",
+   "type": "MESH",
+   "data": "B037 | Parallel to history.021",
+   "loc": [
+    3.069,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid.017"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to size",
+   "type": "MESH",
+   "data": "B037 | Parallel to size",
+   "loc": [
+    0.0,
+    -0.293,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to size.001",
+   "type": "MESH",
+   "data": "B037 | Parallel to size.001",
+   "loc": [
+    0.0,
+    0.293,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to size.002",
+   "type": "MESH",
+   "data": "B037 | Parallel to size.002",
+   "loc": [
+    0.0,
+    -0.586,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid.001"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to size.003",
+   "type": "MESH",
+   "data": "B037 | Parallel to size.003",
+   "loc": [
+    0.0,
+    0.586,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid.001"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to size.004",
+   "type": "MESH",
+   "data": "B037 | Parallel to size.004",
+   "loc": [
+    0.0,
+    -0.879,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid.002"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to size.005",
+   "type": "MESH",
+   "data": "B037 | Parallel to size.005",
+   "loc": [
+    0.0,
+    0.879,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid.002"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to size.006",
+   "type": "MESH",
+   "data": "B037 | Parallel to size.006",
+   "loc": [
+    0.0,
+    -1.172,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid.003"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to size.007",
+   "type": "MESH",
+   "data": "B037 | Parallel to size.007",
+   "loc": [
+    0.0,
+    1.172,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid.003"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to size.008",
+   "type": "MESH",
+   "data": "B037 | Parallel to size.008",
+   "loc": [
+    0.0,
+    -1.465,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid.004"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to size.009",
+   "type": "MESH",
+   "data": "B037 | Parallel to size.009",
+   "loc": [
+    0.0,
+    1.465,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid.004"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to size.010",
+   "type": "MESH",
+   "data": "B037 | Parallel to size.010",
+   "loc": [
+    0.0,
+    -1.758,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid.005"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to size.011",
+   "type": "MESH",
+   "data": "B037 | Parallel to size.011",
+   "loc": [
+    0.0,
+    1.758,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid.005"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to size.012",
+   "type": "MESH",
+   "data": "B037 | Parallel to size.012",
+   "loc": [
+    0.0,
+    -2.051,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid.006"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Parallel to size.013",
+   "type": "MESH",
+   "data": "B037 | Parallel to size.013",
+   "loc": [
+    0.0,
+    2.051,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Grid.006"
+   ],
+   "mods": [],
+   "verts": 130,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Pivot",
+   "type": "MESH",
+   "data": "B037 | Pivot",
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Fulcrum",
+   "mats": [
+    "Inlay | #132B39"
+   ],
+   "mods": [],
+   "verts": 360
+  },
+  {
+   "name": "B037 | Radial light",
+   "type": "MESH",
+   "data": "B037 | Radial light",
+   "loc": [
+    0.0,
+    0.0,
+    0.009
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Passing light 153"
+   ],
+   "mods": [],
+   "verts": 290,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Radial light edge",
+   "type": "EMPTY",
+   "data": null,
+   "loc": [
+    0.0,
+    0.0,
+    0.009
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [],
+   "mods": [],
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Radial light edge.001",
+   "type": "EMPTY",
+   "data": null,
+   "loc": [
+    0.0,
+    0.0,
+    0.009
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [],
+   "mods": [],
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Radial light.001",
+   "type": "MESH",
+   "data": "B037 | Radial light.001",
+   "loc": [
+    0.0,
+    0.0,
+    0.009
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [
+    "Speed grid | Passing light 452"
+   ],
+   "mods": [],
+   "verts": 290,
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Size",
+   "type": "EMPTY",
+   "data": null,
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | Suspended XY",
+   "mats": [],
+   "mods": [],
+   "fc": [
+    "scale"
+   ]
+  },
+  {
+   "name": "B037 | Suspended XY",
+   "type": "EMPTY",
+   "data": null,
+   "loc": [
+    0.0,
+    0.0,
+    1.3
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "B037 | The speed reference",
+   "mats": [],
+   "mods": [],
+   "fc": [
+    "location"
+   ]
+  },
+  {
+   "name": "B037 | The speed reference",
+   "type": "EMPTY",
+   "data": null,
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": "04.01    /   Size, history and speed \u2022 origin",
+   "mats": [],
+   "mods": []
+  }
+ ],
+ "mats": {
+  "Inlay | #EDA854": {
+   "nodes": [
+    [
+     "OUTPUT_MATERIAL",
+     "Material Output",
+     ""
+    ],
+    [
+     "BSDF_DIFFUSE",
+     "Body",
+     ""
+    ],
+    [
+     "EMISSION",
+     "Bounce",
+     ""
+    ],
+    [
+     "ADD_SHADER",
+     "Add Shader",
+     ""
+    ]
+   ],
+   "links": [
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ]
+   ],
+   "blend": "HASHED",
+   "anim": []
+  },
+  "Speed grid | Grid.007": {
+   "nodes": [
+    [
+     "OUTPUT_MATERIAL",
+     "Material Output",
+     ""
+    ],
+    [
+     "EMISSION",
+     "Glow",
+     ""
+    ]
+   ],
+   "links": [
+    [
+     "Glow",
+     "Emission",
+     "Material Output",
+     "Surface"
+    ]
+   ],
+   "blend": "HASHED",
+   "anim": [
+    "nodes[\"Glow\"].inputs[0].default_value"
+   ]
+  },
+  "Speed grid | Grid.008": {
+   "nodes": [
+    [
+     "OUTPUT_MATERIAL",
+     "Material Output",
+     ""
+    ],
+    [
+     "EMISSION",
+     "Glow",
+     ""
+    ]
+   ],
+   "links": [
+    [
+     "Glow",
+     "Emission",
+     "Material Output",
+     "Surface"
+    ]
+   ],
+   "blend": "HASHED",
+   "anim": [
+    "nodes[\"Glow\"].inputs[0].default_value"
+   ]
+  },
+  "Speed grid | Grid.009": {
+   "nodes": [
+    [
+     "OUTPUT_MATERIAL",
+     "Material Output",
+     ""
+    ],
+    [
+     "EMISSION",
+     "Glow",
+     ""
+    ]
+   ],
+   "links": [
+    [
+     "Glow",
+     "Emission",
+     "Material Output",
+     "Surface"
+    ]
+   ],
+   "blend": "HASHED",
+   "anim": [
+    "nodes[\"Glow\"].inputs[0].default_value"
+   ]
+  },
+  "Speed grid | Grid.010": {
+   "nodes": [
+    [
+     "OUTPUT_MATERIAL",
+     "Material Output",
+     ""
+    ],
+    [
+     "EMISSION",
+     "Glow",
+     ""
+    ]
+   ],
+   "links": [
+    [
+     "Glow",
+     "Emission",
+     "Material Output",
+     "Surface"
+    ]
+   ],
+   "blend": "HASHED",
+   "anim": [
+    "nodes[\"Glow\"].inputs[0].default_value"
+   ]
+  },
+  "Speed grid | Grid.011": {
+   "nodes": [
+    [
+     "OUTPUT_MATERIAL",
+     "Material Output",
+     ""
+    ],
+    [
+     "EMISSION",
+     "Glow",
+     ""
+    ]
+   ],
+   "links": [
+    [
+     "Glow",
+     "Emission",
+     "Material Output",
+     "Surface"
+    ]
+   ],
+   "blend": "HASHED",
+   "anim": [
+    "nodes[\"Glow\"].inputs[0].default_value"
+   ]
+  },
+  "Speed grid | Grid.012": {
+   "nodes": [
+    [
+     "OUTPUT_MATERIAL",
+     "Material Output",
+     ""
+    ],
+    [
+     "EMISSION",
+     "Glow",
+     ""
+    ]
+   ],
+   "links": [
+    [
+     "Glow",
+     "Emission",
+     "Material Output",
+     "Surface"
+    ]
+   ],
+   "blend": "HASHED",
+   "anim": [
+    "nodes[\"Glow\"].inputs[0].default_value"
+   ]
+  },
+  "Speed grid | Grid.013": {
+   "nodes": [
+    [
+     "OUTPUT_MATERIAL",
+     "Material Output",
+     ""
+    ],
+    [
+     "EMISSION",
+     "Glow",
+     ""
+    ]
+   ],
+   "links": [
+    [
+     "Glow",
+     "Emission",
+     "Material Output",
+     "Surface"
+    ]
+   ],
+   "blend": "HASHED",
+   "anim": [
+    "nodes[\"Glow\"].inputs[0].default_value"
+   ]
+  },
+  "Speed grid | Grid.014": {
+   "nodes": [
+    [
+     "OUTPUT_MATERIAL",
+     "Material Output",
+     ""
+    ],
+    [
+     "EMISSION",
+     "Glow",
+     ""
+    ]
+   ],
+   "links": [
+    [
+     "Glow",
+     "Emission",
+     "Material Output",
+     "Surface"
+    ]
+   ],
+   "blend": "HASHED",
+   "anim": [
+    "nodes[\"Glow\"].inputs[0].default_value"
+   ]
+  },
+  "Speed grid | Grid.015": {
+   "nodes": [
+    [
+     "OUTPUT_MATERIAL",
+     "Material Output",
+     ""
+    ],
+    [
+     "EMISSION",
+     "Glow",
+     ""
+    ]
+   ],
+   "links": [
+    [
+     "Glow",
+     "Emission",
+     "Material Output",
+     "Surface"
+    ]
+   ],
+   "blend": "HASHED",
+   "anim": [
+    "nodes[\"Glow\"].inputs[0].default_value"
+   ]
+  },
+  "Speed grid | Grid.016": {
+   "nodes": [
+    [
+     "OUTPUT_MATERIAL",
+     "Material Output",
+     ""
+    ],
+    [
+     "EMISSION",
+     "Glow",
+     ""
+    ]
+   ],
+   "links": [
+    [
+     "Glow",
+     "Emission",
+     "Material Output",
+     "Surface"
+    ]
+   ],
+   "blend": "HASHED",
+   "anim": [
+    "nodes[\"Glow\"].inputs[0].default_value"
+   ]
+  },
+  "Speed grid | Grid.017": {
+   "nodes": [
+    [
+     "OUTPUT_MATERIAL",
+     "Material Output",
+     ""
+    ],
+    [
+     "EMISSION",
+     "Glow",
+     ""
+    ]
+   ],
+   "links": [
+    [
+     "Glow",
+     "Emission",
+     "Material Output",
+     "Surface"
+    ]
+   ],
+   "blend": "HASHED",
+   "anim": [
+    "nodes[\"Glow\"].inputs[0].default_value"
+   ]
+  },
+  "Speed grid | Grid": {
+   "nodes": [
+    [
+     "OUTPUT_MATERIAL",
+     "Material Output",
+     ""
+    ],
+    [
+     "EMISSION",
+     "Glow",
+     ""
+    ]
+   ],
+   "links": [
+    [
+     "Glow",
+     "Emission",
+     "Material Output",
+     "Surface"
+    ]
+   ],
+   "blend": "HASHED",
+   "anim": [
+    "nodes[\"Glow\"].inputs[0].default_value"
+   ]
+  },
+  "Speed grid | Grid.001": {
+   "nodes": [
+    [
+     "OUTPUT_MATERIAL",
+     "Material Output",
+     ""
+    ],
+    [
+     "EMISSION",
+     "Glow",
+     ""
+    ]
+   ],
+   "links": [
+    [
+     "Glow",
+     "Emission",
+     "Material Output",
+     "Surface"
+    ]
+   ],
+   "blend": "HASHED",
+   "anim": [
+    "nodes[\"Glow\"].inputs[0].default_value"
+   ]
+  },
+  "Speed grid | Grid.002": {
+   "nodes": [
+    [
+     "OUTPUT_MATERIAL",
+     "Material Output",
+     ""
+    ],
+    [
+     "EMISSION",
+     "Glow",
+     ""
+    ]
+   ],
+   "links": [
+    [
+     "Glow",
+     "Emission",
+     "Material Output",
+     "Surface"
+    ]
+   ],
+   "blend": "HASHED",
+   "anim": [
+    "nodes[\"Glow\"].inputs[0].default_value"
+   ]
+  },
+  "Speed grid | Grid.003": {
+   "nodes": [
+    [
+     "OUTPUT_MATERIAL",
+     "Material Output",
+     ""
+    ],
+    [
+     "EMISSION",
+     "Glow",
+     ""
+    ]
+   ],
+   "links": [
+    [
+     "Glow",
+     "Emission",
+     "Material Output",
+     "Surface"
+    ]
+   ],
+   "blend": "HASHED",
+   "anim": [
+    "nodes[\"Glow\"].inputs[0].default_value"
+   ]
+  },
+  "Speed grid | Grid.004": {
+   "nodes": [
+    [
+     "OUTPUT_MATERIAL",
+     "Material Output",
+     ""
+    ],
+    [
+     "EMISSION",
+     "Glow",
+     ""
+    ]
+   ],
+   "links": [
+    [
+     "Glow",
+     "Emission",
+     "Material Output",
+     "Surface"
+    ]
+   ],
+   "blend": "HASHED",
+   "anim": [
+    "nodes[\"Glow\"].inputs[0].default_value"
+   ]
+  },
+  "Speed grid | Grid.005": {
+   "nodes": [
+    [
+     "OUTPUT_MATERIAL",
+     "Material Output",
+     ""
+    ],
+    [
+     "EMISSION",
+     "Glow",
+     ""
+    ]
+   ],
+   "links": [
+    [
+     "Glow",
+     "Emission",
+     "Material Output",
+     "Surface"
+    ]
+   ],
+   "blend": "HASHED",
+   "anim": [
+    "nodes[\"Glow\"].inputs[0].default_value"
+   ]
+  },
+  "Speed grid | Grid.006": {
+   "nodes": [
+    [
+     "OUTPUT_MATERIAL",
+     "Material Output",
+     ""
+    ],
+    [
+     "EMISSION",
+     "Glow",
+     ""
+    ]
+   ],
+   "links": [
+    [
+     "Glow",
+     "Emission",
+     "Material Output",
+     "Surface"
+    ]
+   ],
+   "blend": "HASHED",
+   "anim": [
+    "nodes[\"Glow\"].inputs[0].default_value"
+   ]
+  },
+  "Inlay | #132B39": {
+   "nodes": [
+    [
+     "OUTPUT_MATERIAL",
+     "Material Output",
+     ""
+    ],
+    [
+     "BSDF_DIFFUSE",
+     "Body",
+     ""
+    ],
+    [
+     "EMISSION",
+     "Bounce",
+     ""
+    ],
+    [
+     "ADD_SHADER",
+     "Add Shader",
+     ""
+    ]
+   ],
+   "links": [
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ]
+   ],
+   "blend": "HASHED",
+   "anim": []
+  },
+  "Speed grid | Passing light 153": {
+   "nodes": [
+    [
+     "OUTPUT_MATERIAL",
+     "Material Output",
+     ""
+    ],
+    [
+     "EMISSION",
+     "Glow",
+     ""
+    ]
+   ],
+   "links": [
+    [
+     "Glow",
+     "Emission",
+     "Material Output",
+     "Surface"
+    ]
+   ],
+   "blend": "HASHED",
+   "anim": [
+    "nodes[\"Glow\"].inputs[0].default_value"
+   ]
+  },
+  "Speed grid | Passing light 452": {
+   "nodes": [
+    [
+     "OUTPUT_MATERIAL",
+     "Material Output",
+     ""
+    ],
+    [
+     "EMISSION",
+     "Glow",
+     ""
+    ]
+   ],
+   "links": [
+    [
+     "Glow",
+     "Emission",
+     "Material Output",
+     "Surface"
+    ]
+   ],
+   "blend": "HASHED",
+   "anim": [
+    "nodes[\"Glow\"].inputs[0].default_value"
+   ]
+  }
+ }
+}

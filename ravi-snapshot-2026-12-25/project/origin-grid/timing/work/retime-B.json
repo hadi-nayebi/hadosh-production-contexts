@@ -1,0 +1,110 @@
+{
+ "file": "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/project/Direction-05-Ravi-v5b.blend",
+ "t0": "06:40:25",
+ "search": [
+  {
+   "k": 0.5,
+   "worst_line_outside": 11.005,
+   "ring_pieces_outside": 0,
+   "worst_ring_outside": 0.0,
+   "min_margin_bright_px": -36.0
+  },
+  {
+   "k": 0.475,
+   "worst_line_outside": 5.052,
+   "ring_pieces_outside": 0,
+   "worst_ring_outside": 0.0,
+   "min_margin_bright_px": -16.0
+  },
+  {
+   "k": 0.45,
+   "worst_line_outside": 1.16,
+   "ring_pieces_outside": 0,
+   "worst_ring_outside": 0.0,
+   "min_margin_bright_px": 3.9
+  },
+  {
+   "k": 0.425,
+   "worst_line_outside": 0.0,
+   "ring_pieces_outside": 0,
+   "worst_ring_outside": 0.0,
+   "min_margin_bright_px": 23.6
+  },
+  {
+   "k": 0.4,
+   "worst_line_outside": 0.0,
+   "ring_pieces_outside": 0,
+   "worst_ring_outside": 0.0,
+   "min_margin_bright_px": 43.2
+  },
+  {
+   "k": 0.375,
+   "worst_line_outside": 0.0,
+   "ring_pieces_outside": 0,
+   "worst_ring_outside": 0.0,
+   "min_margin_bright_px": 62.6
+  },
+  {
+   "k": 0.35,
+   "worst_line_outside": 0.0,
+   "ring_pieces_outside": 0,
+   "worst_ring_outside": 0.0,
+   "min_margin_bright_px": 73.8
+  },
+  {
+   "k": 0.325,
+   "worst_line_outside": 0.0,
+   "ring_pieces_outside": 0,
+   "worst_ring_outside": 0.0,
+   "min_margin_bright_px": 75.3
+  },
+  {
+   "k": 0.3,
+   "worst_line_outside": 0.0,
+   "ring_pieces_outside": 0,
+   "worst_ring_outside": 0.0,
+   "min_margin_bright_px": 76.8
+  }
+ ],
+ "k": 0.425,
+ "bake_report": [
+  {
+   "name": "U5 B",
+   "appear": 1634,
+   "peak": 1678,
+   "leave": 1804,
+   "edge_on_min": 71.4721332199102,
+   "masked": 111640,
+   "floor_min": 0.2221057097107172
+  }
+ ],
+ "splice": {
+  "objects": 10766,
+  "channels_written": 43815,
+  "channels_created": 0,
+  "channels_cleared": 0
+ },
+ "outside_window": {
+  "channels": 43815,
+  "max_abs_diff": 4.76837158203125e-07,
+  "missing": 0,
+  "new_channels": 0,
+  "new_channel_ptp": 0.0,
+  "frames_checked": 978
+ },
+ "inside_window_max_abs_diff": 0.0009803085971911954,
+ "existing_curves": 9619,
+ "existing_curves_key_times_changed": [],
+ "counts": {
+  "objects": 11507,
+  "grid_objects": 10766,
+  "fcurves": 53434,
+  "grid_fcurves": 43815,
+  "drivers": 0,
+  "handlers": 0
+ },
+ "ok": true,
+ "saved": "/home/hatch/workspace/projects/section-zero-blender/origin-grid/timing/work/U5-timing-B.blend",
+ "size_bytes": 44459087,
+ "seconds": 511.3
+}

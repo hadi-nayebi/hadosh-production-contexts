@@ -1,0 +1,243 @@
+{
+ "T": {
+  "common_in": 2841,
+  "common_out0": 2920,
+  "common_out1": 2960,
+  "dash_in0": 2872,
+  "dash_in1": 2912,
+  "curve_in0": 2905,
+  "curve_in1": 2958,
+  "dash_out0": 2958,
+  "dash_out1": 3000,
+  "dash_lag": 12,
+  "local_in": 2952,
+  "local_leave": 3210,
+  "handback0": 3050,
+  "handback1": 3082,
+  "bend_src": 1840,
+  "kc": 0.3,
+  "kl": 2.925,
+  "tilt": 35.0
+ },
+ "grid_removed": 0,
+ "fork_2845": {
+  "to_FAR": 3.371747880871523e-07,
+  "to_O": 1.0229995851704077
+ },
+ "fork_2900": {
+  "to_FAR": 0.0,
+  "to_O": 1.0229999201917082
+ },
+ "fork_2990": {
+  "to_FAR": 0.0005451968924698779,
+  "to_O": 1.0224546989753394
+ },
+ "map": {
+  "src": "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/v5-prep/u6-frame-in-u5.json",
+  "floor": 0.108,
+  "L": 0.0060215747095815715
+ },
+ "map_screen_end": {
+  "origin": [
+   639.9952121411584,
+   359.9958994401325,
+   0.03819162992294878
+  ],
+  "x": [
+   834.7794887205184,
+   383.5676019837815,
+   0.038191574276424944
+  ],
+  "y": [
+   802.39066983815,
+   249.8863963216316,
+   0.038191654020920396
+  ],
+  "lens": 35.0,
+  "sensor": 36.0
+ },
+ "bake_report": [
+  {
+   "name": "U5 LM landed (U6 #14 frame)",
+   "appear": 2952,
+   "peak": null,
+   "leave": 3210,
+   "edge_on_min": 48.32439575150324,
+   "masked": 151945,
+   "floor_min": 0.108,
+   "cap": "frame",
+   "role": "local",
+   "fast": true,
+   "bake_frames": [
+    2952,
+    3105
+   ],
+   "frames_computed": 61,
+   "frames_held": 93,
+   "key_write_s": 26.74
+  },
+  {
+   "name": "U5 C3 common",
+   "appear": 2841,
+   "peak": null,
+   "leave": 2960,
+   "edge_on_min": 0.12465275823523762,
+   "masked": 0,
+   "floor_min": 0.2208303182810545,
+   "cap": "event",
+   "role": "common",
+   "fast": true,
+   "event_floor": 0.24505270146727562,
+   "event_floor_frames": [
+    2877,
+    2921
+   ],
+   "frames_floor_below_event": 36,
+   "bake_frames": [
+    2841,
+    2960
+   ],
+   "frames_computed": 120,
+   "frames_held": 0,
+   "key_write_s": 38.15
+  }
+ ],
+ "specs": [
+  {
+   "name": "U5 LM landed (U6 #14 frame)",
+   "role": "local",
+   "appear": 2952,
+   "full": 2988,
+   "exit0": 3168,
+   "leave": 3210,
+   "L": 0.0060215747095815715,
+   "notes": [
+    "U5 LM landed (U6 #14 frame): full at ~f2988, held 180 f (6.0 s), no pulse"
+   ]
+  },
+  {
+   "name": "U5 C3 common",
+   "role": "common",
+   "appear": 2841,
+   "full": 2877,
+   "exit0": 2921,
+   "leave": 2960,
+   "L": 0.30689997605751246,
+   "notes": [
+    "U5 C3 common: full at ~f2877, held 44 f (1.5 s), no pulse",
+    "U5 C3 common: advisory only: held 44 f is below the overridable default min_hold 60 f; declared timing kept"
+   ]
+  }
+ ],
+ "shaft_mat": {
+  "name": "Glass \u2022 object emission",
+  "nodes": [
+   "ShaderNodeOutputMaterial",
+   "ShaderNodeObjectInfo",
+   "ShaderNodeEmission",
+   "ShaderNodeBsdfTransparent",
+   "ShaderNodeMixShader"
+  ],
+  "method": "DITHERED"
+ },
+ "arc_mat": {
+  "name": "Glass \u2022 object emission",
+  "nodes": [
+   "ShaderNodeOutputMaterial",
+   "ShaderNodeObjectInfo",
+   "ShaderNodeEmission",
+   "ShaderNodeBsdfTransparent",
+   "ShaderNodeMixShader"
+  ]
+ },
+ "arcs": {
+  "count": 429,
+  "visible_at_src": 429
+ },
+ "dashes": {
+  "count": 182,
+  "per_line": 14,
+  "duty": 0.55
+ },
+ "shafts": [
+  {
+   "name": "Shaft | canoe",
+   "len": 0.9992512874733961,
+   "rev": false,
+   "alpha": 1.0
+  },
+  {
+   "name": "Shaft | carrack",
+   "len": 0.9972316903707157,
+   "rev": false,
+   "alpha": 1.0
+  },
+  {
+   "name": "Shaft | coracle",
+   "len": 1.0099472301322392,
+   "rev": false,
+   "alpha": 1.0
+  },
+  {
+   "name": "Shaft | cutter",
+   "len": 1.0361261484433368,
+   "rev": false,
+   "alpha": 1.0
+  },
+  {
+   "name": "Shaft | galleon",
+   "len": 0.9989386445172989,
+   "rev": false,
+   "alpha": 1.0
+  },
+  {
+   "name": "Shaft | houseboat",
+   "len": 1.0374610056931515,
+   "rev": false,
+   "alpha": 1.0
+  },
+  {
+   "name": "Shaft | hovercraft",
+   "len": 1.0396732775078277,
+   "rev": false,
+   "alpha": 1.0
+  },
+  {
+   "name": "Shaft | kayak",
+   "len": 0.9963339357080276,
+   "rev": false,
+   "alpha": 1.0
+  },
+  {
+   "name": "Shaft | longship",
+   "len": 0.9978093743715873,
+   "rev": false,
+   "alpha": 1.0
+  },
+  {
+   "name": "Shaft | runabout",
+   "len": 1.0335046331865132,
+   "rev": false,
+   "alpha": 1.0
+  },
+  {
+   "name": "Shaft | speedboat",
+   "len": 1.0436020912300263,
+   "rev": false,
+   "alpha": 1.0
+  },
+  {
+   "name": "Shaft | trireme",
+   "len": 0.9887112569708596,
+   "rev": false,
+   "alpha": 1.0
+  },
+  {
+   "name": "Shaft | yacht",
+   "len": 1.0359387153047306,
+   "rev": false,
+   "alpha": 1.0
+  }
+ ],
+ "secs": 547.3
+}

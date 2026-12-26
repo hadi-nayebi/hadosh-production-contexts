@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""cpulock - run a command holding render-slot/cpu.lock, with priority (SYS-CPULOCK-PRIORITY).
+
+  render-slot/cpulock [--critical | --job JOB_ID] [-w SECONDS] [-E CODE] [--lock PATH] -- CMD ARGS...
+
+  --critical     critical-path caller: goes ahead of every waiting non-critical caller
+  --job JOB_ID   critical iff the register marks JOB_ID priority "critical-path" (unknown id refused)
+  (neither)      non-critical: never starts while a critical caller is waiting
+  -w SECONDS     give up after SECONDS of waiting (exit CODE, default 1, like flock -w)
+  --lock PATH    lock file (default: cpu.lock beside this script)
+
+Replaces `flock render-slot/cpu.lock CMD`. Put nice inside: cpulock --job X -- nice -n 15 python3 ...
+The lock fd is passed to the child, so the slot stays held while the child lives even if this
+wrapper is killed (same as flock(1)). Exit status is the child's (128+N when killed by signal N).
+"""
+import os, signal, subprocess, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'kit'))
+import cpulock  # noqa: E402
+
+
+def main(argv):
+    critical, wait, code, lock, job = False, None, 1, os.path.join(HERE, 'cpu.lock'), None
+    i = 0
+    def value(opt):
+        nonlocal i
+        i += 1
+        if i >= len(argv) or argv[i] == '--':
+            sys.stderr.write('cpulock: %s needs a value\n' % opt); raise SystemExit(2)
+        return argv[i]
+    while i < len(argv) and argv[i] != '--':
+        a = argv[i]
+        if a == '--critical':
+            critical = True
+        elif a == '--job':
+            job = value(a)
+        elif a in ('-w', '--wait'):
+            v = value(a)
+            try:
+                wait = float(v)
+            except ValueError:
+                sys.stderr.write('cpulock: %s needs a number, got %r\n' % (a, v)); return 2
+        elif a == '-E':
+            v = value(a)
+            try:
+                code = int(v)
+            except ValueError:
+                sys.stderr.write('cpulock: -E needs an integer code, got %r\n' % v); return 2
+        elif a == '--lock':
+            lock = value(a)
+        else:
+            sys.stderr.write('cpulock: unknown option %r\n' % a); return 2
+        i += 1
+    cmd = argv[i + 1:]
+    if not cmd:
+        sys.stderr.write(__doc__); return 2
+    if job is not None:
+        try:
+            critical = critical or cpulock.job_is_critical(job)
+        except (KeyError, OSError, ValueError) as e:
+            sys.stderr.write('%s\n' % e); return 2
+    fd, waited = cpulock.acquire(lock, wait, critical=critical)
+    if fd is None:
+        sys.stderr.write('cpulock: wait %.0fs exceeded on %s\n' % (waited, lock)); return code
+    if waited >= 1:
+        sys.stderr.write('cpulock: %s waited %.1fs\n' % ('critical' if critical else 'normal', waited))
+    os.set_inheritable(fd, True)
+    p = subprocess.Popen(cmd, pass_fds=(fd,))
+    for s in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
+        signal.signal(s, lambda n, f: p.send_signal(n))
+    rc = p.wait()
+    os.close(fd)      # like flock(1): a detached grandchild still holding the fd keeps the slot
+    return rc if rc >= 0 else 128 - rc
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

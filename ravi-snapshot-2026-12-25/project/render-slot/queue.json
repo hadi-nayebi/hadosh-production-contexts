@@ -1,0 +1,408 @@
+{
+ "about": "Serial render-slot queue (job SLOT). Ravi appends steps; runner render-slot/queue_runner.py takes the first pending step whose depends_on are all done and whose 'after' steps have finished (any status). Fields: id, unit, cmd (run from project root inside the slot flock; $STEP_LOG = its log), depends_on, after, est_min, timeout_min, self_lock, status, slot_acquired, started, finished, rc, work_min, log, note.",
+ "steps": [
+  {
+   "id": "K1p",
+   "unit": "kit",
+   "cmd": "bash origin-grid/fast-bake/run_k1.sh; rc=$?; cat origin-grid/fast-bake/k1-result.json 2>/dev/null; exit $rc",
+   "depends_on": [],
+   "after": [],
+   "est_min": 6,
+   "status": "done",
+   "slot_acquired": "2026-12-24 15:54:08 EST",
+   "started": "2026-12-24 15:54:08 EST",
+   "finished": "2026-12-24 16:02:33 EST",
+   "rc": 0,
+   "log": "/home/hatch/workspace/projects/section-zero-blender/render-slot/logs/K1p.log",
+   "note": "",
+   "self_lock": true,
+   "queued": "2026-12-24 15:54:03 EST",
+   "work_min": 8.4
+  },
+  {
+   "id": "A00",
+   "unit": "u5",
+   "cmd": "SLOT_HELD=1 bash origin-grid/stability/atomic/run_a00.sh",
+   "depends_on": [],
+   "after": [
+    "K1p"
+   ],
+   "est_min": 6,
+   "timeout_min": 12,
+   "status": "done",
+   "slot_acquired": "2026-12-24 16:04:54 EST",
+   "started": "2026-12-24 16:04:54 EST",
+   "finished": "2026-12-24 16:06:39 EST",
+   "rc": 0,
+   "log": "/home/hatch/workspace/projects/section-zero-blender/render-slot/logs/A00.log",
+   "note": "",
+   "queued": "2026-12-24 16:04:49 EST",
+   "work_min": 1.8
+  },
+  {
+   "id": "A00-cam",
+   "unit": "u5",
+   "cmd": "bash origin-grid/stability/run_a00_cam.sh",
+   "depends_on": [
+    "A00"
+   ],
+   "after": [],
+   "est_min": 1,
+   "timeout_min": 5,
+   "self_lock": true,
+   "status": "failed",
+   "slot_acquired": "2026-12-24 16:06:44 EST",
+   "started": "2026-12-24 16:06:44 EST",
+   "finished": "2026-12-24 16:06:49 EST",
+   "rc": 1,
+   "log": "/home/hatch/workspace/projects/section-zero-blender/render-slot/logs/A00-cam.log",
+   "note": "failing: FAIL camera still over A08 f2122-2539 (max step 5.76e-02) || RESULT FAIL || A00-cam: windows FAIL, stopping",
+   "queued": "2026-12-24 16:06:39 EST",
+   "work_min": 0.1
+  },
+  {
+   "id": "A00-cam-r2",
+   "unit": "u5",
+   "cmd": "bash origin-grid/stability/run_a00_cam.sh",
+   "depends_on": [
+    "A00"
+   ],
+   "after": [],
+   "est_min": 1,
+   "timeout_min": 5,
+   "self_lock": true,
+   "status": "done",
+   "slot_acquired": "2026-12-24 16:07:54 EST",
+   "started": "2026-12-24 16:07:54 EST",
+   "finished": "2026-12-24 16:08:19 EST",
+   "rc": 0,
+   "log": "/home/hatch/workspace/projects/section-zero-blender/render-slot/logs/A00-cam-r2.log",
+   "note": "",
+   "queued": "2026-12-24 16:07:49 EST",
+   "work_min": 0.4
+  },
+  {
+   "id": "U6-b7b8b12",
+   "unit": "u6",
+   "cmd": "sha256sum unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5.blend | grep -q ^9e1fbd47 || { echo \"INPUT SHA MISMATCH\"; exit 3; }; B_SAVE=unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5-s1-b7b8b12.blend /home/hatch/workspace/tools/blender-4.3.2/blender -b unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5.blend -t 2 --python-exit-code 1 --python unit6-ravi-v2/v5-prep/atomic/run_b7_b8_b12.py",
+   "depends_on": [],
+   "after": [
+    "K1p"
+   ],
+   "est_min": 3,
+   "status": "failed",
+   "slot_acquired": "2026-12-24 16:03:03 EST",
+   "started": "2026-12-24 16:03:03 EST",
+   "finished": "2026-12-24 16:03:18 EST",
+   "rc": 1,
+   "log": "/home/hatch/workspace/projects/section-zero-blender/render-slot/logs/U6-b7b8b12.log",
+   "note": "failing: t = time.time(); r = mod.apply(sc); assert r['status'] == 'PASS', job; T[job] = round(time.time() - t, 1) || assert np.abs(d0 - lens_z).max() <= 1e-3, (role, 'not lens-pinned at 1.4', float(np.abs(d0 - lens_z).max())) || AssertionError: ('carrack | detail', 'not lens-pinned at 1.4', 1.3579753145274036) || Error: script failed, file: 'unit6-ravi-v2/v5-prep/atomic/run_b7_b8_b12.py', exiting.",
+   "queued": "2026-12-24 16:02:58 EST",
+   "work_min": 0.3
+  },
+  {
+   "id": "U6-b6b9b10",
+   "unit": "u6",
+   "cmd": "B_SAVE=unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5-s2-b6b9b10.blend /home/hatch/workspace/tools/blender-4.3.2/blender -b unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5-s1-b7b8b12.blend -t 2 --python-exit-code 1 --python unit6-ravi-v2/v5-prep/atomic/run_b6_b9_b10.py; rc=$?; echo \"DEFERRED-CHECK:\"; grep -i -o \"deferred[^,}]*\" \"$STEP_LOG\" | sort | uniq -c; exit $rc",
+   "depends_on": [
+    "U6-b7b8b12"
+   ],
+   "after": [],
+   "est_min": 3,
+   "status": "skipped",
+   "slot_acquired": null,
+   "started": null,
+   "finished": "2026-12-24 16:03:18 EST",
+   "rc": null,
+   "log": null,
+   "note": "skipped: dependency ['U6-b7b8b12'] not done"
+  },
+  {
+   "id": "U6-b13",
+   "unit": "u6",
+   "cmd": "A_SAVE=unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5-s3-b13.blend /home/hatch/workspace/tools/blender-4.3.2/blender -b unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5-s2-b6b9b10.blend -t 2 --python-exit-code 1 --python unit6-ravi-v2/v5-prep/atomic/b13_u6_arrow_world.py",
+   "depends_on": [
+    "U6-b6b9b10"
+   ],
+   "after": [],
+   "est_min": 2,
+   "status": "skipped",
+   "slot_acquired": null,
+   "started": null,
+   "finished": "2026-12-24 16:03:18 EST",
+   "rc": null,
+   "log": null,
+   "note": "skipped: dependency ['U6-b6b9b10'] not done"
+  },
+  {
+   "id": "U6-b11",
+   "unit": "u6",
+   "cmd": "B_SAVE=unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5b-edits.blend /home/hatch/workspace/tools/blender-4.3.2/blender -b unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5-s3-b13.blend -t 2 --python-exit-code 1 --python unit6-ravi-v2/v5-prep/atomic/b11_drum_world.py; rc=$?; if [ $rc -ne 0 ]; then echo \"B11 failed rc=$rc; chain continues WITHOUT B11: v5b-edits = copy of s3-b13\"; rm -f unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5b-edits.blend; cp unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5-s3-b13.blend unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5b-edits.blend; fi; exit $rc",
+   "depends_on": [
+    "U6-b13"
+   ],
+   "after": [],
+   "est_min": 2,
+   "status": "skipped",
+   "slot_acquired": null,
+   "started": null,
+   "finished": "2026-12-24 16:03:18 EST",
+   "rc": null,
+   "log": null,
+   "note": "skipped: dependency ['U6-b13'] not done"
+  },
+  {
+   "id": "U6-bake",
+   "unit": "u6",
+   "cmd": "test -f unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5b-edits.blend || exit 3; /home/hatch/workspace/tools/blender-4.3.2/blender -b unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5b-edits.blend -t 2 --python-exit-code 1 -P unit6-ravi-v2/v5-prep/rebake_u6_17.py -- unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5b-baked.blend unit6-ravi-v2/v5-prep; rc=$?; [ $rc -eq 0 ] || exit $rc; grep -q \"REBAKE17 PASS\" \"$STEP_LOG\" || { echo \"no REBAKE17 PASS line\"; exit 4; }",
+   "depends_on": [
+    "U6-b13"
+   ],
+   "after": [
+    "U6-b11"
+   ],
+   "est_min": 30,
+   "status": "skipped",
+   "slot_acquired": null,
+   "started": null,
+   "finished": "2026-12-24 16:03:18 EST",
+   "rc": null,
+   "log": null,
+   "note": "skipped: dependency ['U6-b13'] not done",
+   "timeout_min": 45,
+   "note_k1": "rebake_u6_17.py does not expose rect_cache; baked as is (Ravi: otherwise bake as is)"
+  },
+  {
+   "id": "U6-audit",
+   "unit": "u6",
+   "cmd": "/home/hatch/workspace/tools/blender-4.3.2/blender -b unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5b-baked.blend -t 2 --python-exit-code 1 --python origin-grid/stability/motion_audit.py -- --frames 1-2346 --preset u6 --out unit6-ravi-v2/v5-prep/audit-u6-v5b.json --dump unit6-ravi-v2/v5-prep/audit-u6-v5b-dump.json",
+   "depends_on": [
+    "U6-bake"
+   ],
+   "after": [],
+   "est_min": 3,
+   "status": "skipped",
+   "slot_acquired": null,
+   "started": null,
+   "finished": "2026-12-24 16:03:18 EST",
+   "rc": null,
+   "log": null,
+   "note": "skipped: dependency ['U6-bake'] not done",
+   "timeout_min": 20
+  },
+  {
+   "id": "U4-c1b",
+   "unit": "u4",
+   "cmd": "/home/hatch/workspace/tools/blender-4.3.2/blender -b unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v4c.blend -t 2 --python-exit-code 1 --python origin-grid/stability/atomic/c1b_u4_true_map_xy.py -- --out unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v5-C1b.blend",
+   "depends_on": [],
+   "after": [
+    "U6-audit"
+   ],
+   "est_min": 1.5,
+   "status": "failed",
+   "slot_acquired": "2026-12-24 16:03:23 EST",
+   "started": "2026-12-24 16:03:23 EST",
+   "finished": "2026-12-24 16:03:23 EST",
+   "rc": 1,
+   "log": "/home/hatch/workspace/projects/section-zero-blender/render-slot/logs/U4-c1b.log",
+   "note": "failing: Traceback (most recent call last): || KeyError: 'None'",
+   "queued": "2026-12-24 16:03:18 EST",
+   "work_min": 0.0
+  },
+  {
+   "id": "U4-c2",
+   "unit": "u4",
+   "cmd": "/home/hatch/workspace/tools/blender-4.3.2/blender -b unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v5-C1b.blend -t 2 --python-exit-code 1 --python origin-grid/stability/atomic/c2_u4_cutter_world.py -- --out unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v5-C2.blend",
+   "depends_on": [
+    "U4-c1b"
+   ],
+   "after": [],
+   "est_min": 1,
+   "status": "skipped",
+   "slot_acquired": null,
+   "started": null,
+   "finished": "2026-12-24 16:03:23 EST",
+   "rc": null,
+   "log": null,
+   "note": "skipped: dependency ['U4-c1b'] not done"
+  },
+  {
+   "id": "U4-c3",
+   "unit": "u4",
+   "cmd": "/home/hatch/workspace/tools/blender-4.3.2/blender -b unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v5-C2.blend -t 2 --python-exit-code 1 --python origin-grid/stability/atomic/c3_u4_word_lanes_world.py -- --out unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v5-C3.blend",
+   "depends_on": [
+    "U4-c2"
+   ],
+   "after": [],
+   "est_min": 1,
+   "status": "skipped",
+   "slot_acquired": null,
+   "started": null,
+   "finished": "2026-12-24 16:03:23 EST",
+   "rc": null,
+   "log": null,
+   "note": "skipped: dependency ['U4-c2'] not done"
+  },
+  {
+   "id": "U4-c4",
+   "unit": "u4",
+   "cmd": "A_SAVE=unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v5-C4.blend /home/hatch/workspace/tools/blender-4.3.2/blender -b unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v5-C3.blend -t 2 --python-exit-code 1 --python origin-grid/stability/atomic/c4_u34_tray_arrow_world.py -- --unit u4",
+   "depends_on": [
+    "U4-c3"
+   ],
+   "after": [],
+   "est_min": 1,
+   "status": "skipped",
+   "slot_acquired": null,
+   "started": null,
+   "finished": "2026-12-24 16:03:23 EST",
+   "rc": null,
+   "log": null,
+   "note": "skipped: dependency ['U4-c3'] not done"
+  },
+  {
+   "id": "U4-c4p",
+   "unit": "u4",
+   "cmd": "A_SAVE=unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v5-C4P.blend /home/hatch/workspace/tools/blender-4.3.2/blender -b unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v5-C4.blend -t 2 --python-exit-code 1 --python origin-grid/stability/atomic/c4p_u34_print_world.py",
+   "depends_on": [
+    "U4-c4"
+   ],
+   "after": [],
+   "est_min": 1,
+   "status": "skipped",
+   "slot_acquired": null,
+   "started": null,
+   "finished": "2026-12-24 16:03:23 EST",
+   "rc": null,
+   "log": null,
+   "note": "skipped: dependency ['U4-c4'] not done"
+  },
+  {
+   "id": "U4-expose",
+   "unit": "u4",
+   "cmd": "UNIT=4 CACHE=unit5-ravi-v2/photos/scratch/cache DEST=unit4-ravi-v2/render-v5/B040-exposure-v5.png OUTBLEND=unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v5.blend TAG=v5 /home/hatch/workspace/tools/blender-4.3.2/blender -b unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v5-C4P.blend -t 2 --python-exit-code 1 --python render-slot/scripts/expose_u34.py",
+   "depends_on": [
+    "U4-c4p"
+   ],
+   "after": [],
+   "est_min": 1.5,
+   "status": "skipped",
+   "slot_acquired": null,
+   "started": null,
+   "finished": "2026-12-24 16:03:23 EST",
+   "rc": null,
+   "log": null,
+   "note": "skipped: dependency ['U4-c4p'] not done"
+  },
+  {
+   "id": "U3-c1",
+   "unit": "u3",
+   "cmd": "/home/hatch/workspace/tools/blender-4.3.2/blender -b unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v5.blend -t 2 --python-exit-code 1 --python origin-grid/stability/atomic/c1_u3_true_map_xy.py -- --out unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v6-C1.blend",
+   "depends_on": [],
+   "after": [
+    "U4-expose"
+   ],
+   "est_min": 1.5,
+   "status": "failed",
+   "slot_acquired": "2026-12-24 16:03:28 EST",
+   "started": "2026-12-24 16:03:28 EST",
+   "finished": "2026-12-24 16:03:28 EST",
+   "rc": 1,
+   "log": "/home/hatch/workspace/projects/section-zero-blender/render-slot/logs/U3-c1.log",
+   "note": "failing: Traceback (most recent call last): || assert abs(O['Vector | ' + k].rotation_euler.z - atan2(NEW[k][1], NEW[k][0])) < 1e-5, ('angle', k) || AssertionError: ('angle', 'speedboat') || Error: script failed, file: 'origin-grid/stability/atomic/c1_u3_true_map_xy.py', exiting.",
+   "queued": "2026-12-24 16:03:23 EST",
+   "work_min": 0.0
+  },
+  {
+   "id": "U3-expose",
+   "unit": "u3",
+   "cmd": "UNIT=3 CACHE=unit5-ravi-v2/photos/scratch/cache DEST=unit3-ravi-v3/render-v6/B033-exposure-v6.png OUTBLEND=unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v6-E.blend TAG=v6 /home/hatch/workspace/tools/blender-4.3.2/blender -b unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v6-C1.blend -t 2 --python-exit-code 1 --python render-slot/scripts/expose_u34.py",
+   "depends_on": [
+    "U3-c1"
+   ],
+   "after": [],
+   "est_min": 1.5,
+   "status": "skipped",
+   "slot_acquired": null,
+   "started": null,
+   "finished": "2026-12-24 16:03:28 EST",
+   "rc": null,
+   "log": null,
+   "note": "skipped: dependency ['U3-c1'] not done"
+  },
+  {
+   "id": "U3-c4p",
+   "unit": "u3",
+   "cmd": "A_SAVE=unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v6-C4P.blend /home/hatch/workspace/tools/blender-4.3.2/blender -b unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v6-E.blend -t 2 --python-exit-code 1 --python origin-grid/stability/atomic/c4p_u34_print_world.py",
+   "depends_on": [
+    "U3-expose"
+   ],
+   "after": [],
+   "est_min": 1,
+   "status": "skipped",
+   "slot_acquired": null,
+   "started": null,
+   "finished": "2026-12-24 16:03:28 EST",
+   "rc": null,
+   "log": null,
+   "note": "skipped: dependency ['U3-expose'] not done"
+  },
+  {
+   "id": "U3-c4",
+   "unit": "u3",
+   "cmd": "A_SAVE=unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v6.blend /home/hatch/workspace/tools/blender-4.3.2/blender -b unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v6-C4P.blend -t 2 --python-exit-code 1 --python origin-grid/stability/atomic/c4_u34_tray_arrow_world.py -- --unit u3",
+   "depends_on": [
+    "U3-c4p"
+   ],
+   "after": [],
+   "est_min": 1,
+   "status": "skipped",
+   "slot_acquired": null,
+   "started": null,
+   "finished": "2026-12-24 16:03:28 EST",
+   "rc": null,
+   "log": null,
+   "note": "skipped: dependency ['U3-c4p'] not done"
+  },
+  {
+   "id": "U4-audit",
+   "unit": "u4",
+   "cmd": "/home/hatch/workspace/tools/blender-4.3.2/blender -b unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v5.blend -t 2 --python-exit-code 1 --python origin-grid/stability/motion_audit.py -- --frames 1-1962 --out unit4-ravi-v2/render-v5/audit-u4-v5.json --dump unit4-ravi-v2/render-v5/audit-u4-v5-dump.json",
+   "depends_on": [
+    "U4-expose"
+   ],
+   "after": [
+    "U3-c4"
+   ],
+   "est_min": 3,
+   "status": "skipped",
+   "slot_acquired": null,
+   "started": null,
+   "finished": "2026-12-24 16:03:28 EST",
+   "rc": null,
+   "log": null,
+   "note": "skipped: dependency ['U4-expose'] not done",
+   "timeout_min": 20
+  },
+  {
+   "id": "U3-audit",
+   "unit": "u3",
+   "cmd": "/home/hatch/workspace/tools/blender-4.3.2/blender -b unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v6.blend -t 2 --python-exit-code 1 --python origin-grid/stability/motion_audit.py -- --frames 1-4084 --out unit3-ravi-v3/render-v6/audit-u3-v6.json --dump unit3-ravi-v3/render-v6/audit-u3-v6-dump.json",
+   "depends_on": [
+    "U3-c4"
+   ],
+   "after": [
+    "U4-audit"
+   ],
+   "est_min": 3,
+   "status": "skipped",
+   "slot_acquired": null,
+   "started": null,
+   "finished": "2026-12-24 16:03:28 EST",
+   "rc": null,
+   "log": null,
+   "note": "skipped: dependency ['U3-c4'] not done",
+   "timeout_min": 20
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "checks": [
+  {
+   "code": "G8",
+   "ok": false,
+   "msg": "Origin grid (visible f1-669, f2233-2346): grid Z vs world Z worst 83.21 deg at f2245; X/Y out of world XY worst 68.39 deg at f2237",
+   "grid": "Origin grid",
+   "worst_deg": 83.205,
+   "worst_f": 2245
+  },
+  {
+   "code": "G9",
+   "ok": false,
+   "msg": "Origin grid vs shaft tails on 168 shared frames: worst 1.0230 u (canoe at f1), 37.7 px; off-hub frames f1-669",
+   "grid": "Origin grid",
+   "worst_u": 1.023,
+   "worst_px": 37.7,
+   "bad": "f1-669"
+  },
+  {
+   "code": "G10",
+   "ok": false,
+   "msg": "window f1-1348 (fleet is the subject until \"Look at the houseboat\" f1349 (#28)): no grid on 170 of 338 sampled frames: f673-1348",
+   "window": [
+    1,
+    1348
+   ],
+   "gone": "f673-1348"
+  },
+  {
+   "code": "G10",
+   "ok": false,
+   "msg": "window f2220-2346 (house grid #17 on to the end): no grid on 4 of 34 sampled frames: f2220-2229",
+   "window": [
+    2220,
+    2346
+   ],
+   "gone": "f2220-2229"
+  },
+  {
+   "code": "G11",
+   "ok": false,
+   "msg": "cards/models vs tips/pins/balls, 3 covers x 26 points: 6 pairs under 8 px: Drum 2 rim vs Head | speedboat -32.3 px at f113 (f113-781); Drum 2 rim vs Pin | speedboat -25.0 px at f113 (f113-777); Drum 2 rim vs Head | longship -21.5 px at f113 (f113-769); Drum 2 rim vs Pin | longship -19.6 px at f113 (f113-769); Drum 1 rim vs Head | longship -18.0 px at f773 (f769-781); Drum 1 rim vs Pin | longship -17.8 px at f773 (f769-781)"
+  }
+ ],
+ "flags": [
+  "FLAG G10 window f1-1348: grid alpha below 50% of its peak 0.424 on f1-637 (min 0.115)",
+  "FLAG G10 window f2220-2346: grid alpha below 50% of its peak 0.327 on f2233, f2265-2346 (min 0.072)"
+ ],
+ "rows": [
+  {
+   "code": "G11",
+   "cover": "Drum 2 rim",
+   "point": "Head | speedboat",
+   "worst_px": -32.3,
+   "worst_f": 113,
+   "frames": "f113-781"
+  },
+  {
+   "code": "G11",
+   "cover": "Drum 2 rim",
+   "point": "Pin | speedboat",
+   "worst_px": -25.0,
+   "worst_f": 113,
+   "frames": "f113-777"
+  },
+  {
+   "code": "G11",
+   "cover": "Drum 2 rim",
+   "point": "Head | longship",
+   "worst_px": -21.5,
+   "worst_f": 113,
+   "frames": "f113-769"
+  },
+  {
+   "code": "G11",
+   "cover": "Drum 2 rim",
+   "point": "Pin | longship",
+   "worst_px": -19.6,
+   "worst_f": 113,
+   "frames": "f113-769"
+  },
+  {
+   "code": "G11",
+   "cover": "Drum 1 rim",
+   "point": "Head | longship",
+   "worst_px": -18.0,
+   "worst_f": 773,
+   "frames": "f769-781"
+  },
+  {
+   "code": "G11",
+   "cover": "Drum 1 rim",
+   "point": "Pin | longship",
+   "worst_px": -17.8,
+   "worst_f": 773,
+   "frames": "f769-781"
+  }
+ ],
+ "result": "FAIL",
+ "failed": [
+  "G10",
+  "G11",
+  "G8",
+  "G9"
+ ],
+ "options": {
+  "unit": "u6",
+  "source": "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5g-baked.blend",
+  "step": 4,
+  "eval": "fcurve"
+ }
+}

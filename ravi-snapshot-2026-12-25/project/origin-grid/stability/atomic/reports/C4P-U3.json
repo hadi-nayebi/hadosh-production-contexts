@@ -1,0 +1,46 @@
+{
+ "job": "C4P-U3",
+ "scene": "/home/hatch/workspace/projects/section-zero-blender/unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v6-E.blend",
+ "out": "/home/hatch/workspace/projects/section-zero-blender/unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v6-C4P.blend",
+ "cue": "B033",
+ "f_ref": 3012,
+ "window": [
+  1,
+  4084
+ ],
+ "camera_moves_in_window": true,
+ "changed_frames": [
+  [
+   1,
+   1374
+  ]
+ ],
+ "changed_count": 1374,
+ "depth_scale": 1.2997586868608766,
+ "depth_reason": "pushed to 1.2998 (nearest surface 1.3129, margin 1%)",
+ "rays_hit": 49,
+ "surfaces": [
+  "B008 | Tray \u2022 fluted stoneware",
+  "Cherry | hardwood bench surface",
+  "Cover | gilt upright",
+  "Dictionary | Left signatures",
+  "Dictionary | Right board",
+  "Dictionary | Right signatures",
+  "Spine | raised band.002",
+  "Spine | rounded leather"
+ ],
+ "old_depth": 3.9999999165418103,
+ "new_depth": 5.199034595994869,
+ "new_world_location": [
+  -1.9053420079394214,
+  0.2588696807438894,
+  0.8227260471748421
+ ],
+ "worst_loc_drift": 0.0,
+ "worst_rot_drift": 2.5837763095726274e-08,
+ "fref_pixel_err": 4.782360031185817e-05,
+ "image": "B033 | Full exposure v6",
+ "image_sha256": "b72fba9fb1b429e71f920f7508cebaa2239c1f2503874c1b14f7cf98ed3146ba",
+ "seconds": 295.9,
+ "verdict": "PASS"
+}

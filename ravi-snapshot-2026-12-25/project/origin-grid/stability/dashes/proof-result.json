@@ -1,0 +1,75 @@
+{
+ "dash_px": 50.0,
+ "gap_px": 41.0,
+ "reports": [
+  {
+   "label": "U5 straight-line dashes",
+   "dump": "/home/hatch/workspace/projects/section-zero-blender/origin-grid/stability/checks-baseline/fd-u5.json",
+   "frames": [
+    1645,
+    1869
+   ],
+   "n_frames": 57,
+   "lines": 13,
+   "new": {
+    "worst_dev": 0.047,
+    "worst_gap": 42.937,
+    "fails": []
+   },
+   "cur": {
+    "worst_gap": 284.3,
+    "worst_dash": 336.5,
+    "min_dash": 49.4
+   },
+   "max_sample_px": 0.04,
+   "limit_gap": 82.0,
+   "PASS": true
+  },
+  {
+   "label": "U5 landed dashed axes",
+   "dump": "/home/hatch/workspace/projects/section-zero-blender/origin-grid/stability/checks-baseline/fd-u5.json",
+   "frames": [
+    3077,
+    3236
+   ],
+   "n_frames": 41,
+   "lines": 6,
+   "new": {
+    "worst_dev": 0.006,
+    "worst_gap": 16.094,
+    "fails": []
+   },
+   "cur": {
+    "worst_gap": 20.7,
+    "worst_dash": 25.7,
+    "min_dash": 2.1
+   },
+   "max_sample_px": 0.01,
+   "limit_gap": 32.0,
+   "PASS": true
+  },
+  {
+   "label": "U6 dashed axis rods",
+   "dump": "/home/hatch/workspace/projects/section-zero-blender/origin-grid/stability/checks-baseline/fd-u6.json",
+   "frames": [
+    329,
+    1348
+   ],
+   "n_frames": 256,
+   "lines": 6,
+   "new": {
+    "worst_dev": 0.008,
+    "worst_gap": 16.12,
+    "fails": []
+   },
+   "cur": {
+    "worst_gap": 24.9,
+    "worst_dash": 30.2,
+    "min_dash": 2.1
+   },
+   "max_sample_px": 0.01,
+   "limit_gap": 32.0,
+   "PASS": true
+  }
+ ]
+}

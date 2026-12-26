@@ -1,0 +1,21 @@
+QUEUED 2026-12-24 16:02:58 EST cmd: sha256sum unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5.blend | grep -q ^9e1fbd47 || { echo "INPUT SHA MISMATCH"; exit 3; }; B_SAVE=unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5-s1-b7b8b12.blend /home/hatch/workspace/tools/blender-4.3.2/blender -b unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5.blend -t 2 --python-exit-code 1 --python unit6-ravi-v2/v5-prep/atomic/run_b7_b8_b12.py
+SLOT ACQUIRED 2026-12-24 16:02:58 EST
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5.blend"
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/v5-prep/atomic/run_b7_b8_b12.py", line 17, in <module>
+    t = time.time(); r = mod.apply(sc); assert r['status'] == 'PASS', job; T[job] = round(time.time() - t, 1)
+                         ^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/v5-prep/atomic/b8_u6_fleet_world.py", line 29, in apply
+    new, rep = K.b8_vessel(parts, vu, au, C, Q, M)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/v5-prep/atomic/b_u6_core.py", line 107, in b8_vessel
+    assert np.abs(d0 - lens_z).max() <= 1e-3, (role, 'not lens-pinned at 1.4', float(np.abs(d0 - lens_z).max()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('carrack | detail', 'not lens-pinned at 1.4', 1.3579753145274036)
+
+Error: script failed, file: 'unit6-ravi-v2/v5-prep/atomic/run_b7_b8_b12.py', exiting.
+B12 REPORT {"job": "B12", "seconds": 4.51, "status": "PASS"}
+
+Blender quit
+STEP END rc=1 2026-12-24 16:03:16 EST

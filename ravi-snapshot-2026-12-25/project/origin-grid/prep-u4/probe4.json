@@ -1,0 +1,92 @@
+{
+"B037 | History": [
+[
+0,
+"Principal measure.001",
+"MESH",
+[
+0.0,
+0.0,
+0.0
+],
+[
+-1.571,
+-3.142,
+-0.0
+],
+[
+[
+-0.009,
+0.009
+],
+[
+-0.009,
+0.009
+],
+[
+-1.933,
+1.933
+]
+],
+"Principal measure.001",
+32,
+[
+"Speed grid | History axis"
+],
+1
+]
+],
+"B037 | Size": [
+[
+0,
+"Principal measure",
+"MESH",
+[
+0.0,
+0.0,
+0.0
+],
+[
+1.571,
+-0.0,
+1.571
+],
+[
+[
+-0.009,
+0.009
+],
+[
+-0.009,
+0.009
+],
+[
+-2.52,
+2.52
+]
+],
+"Principal measure",
+32,
+[
+"Speed grid | Principal axes"
+],
+1
+]
+],
+"History axis": {
+"parent": "Grid \u2022 size and history",
+"type": "EMPTY"
+},
+"Major axis": {
+"parent": "Size axis",
+"type": "MESH"
+},
+"Major axis.001": {
+"parent": "History axis",
+"type": "MESH"
+},
+"Size axis": {
+"parent": "Grid \u2022 size and history",
+"type": "EMPTY"
+}
+}

@@ -1,0 +1,242 @@
+{
+ "job": "A06",
+ "seconds": 1.51,
+ "objects": {
+  "Axis word size": {
+   "anchor": "axis size + end",
+   "spans": [
+    {
+     "frames": [
+      716,
+      864
+     ],
+     "ref": 790,
+     "offset_world": [
+      0.009399,
+      -0.000208,
+      0.003804
+     ],
+     "depth_ratio": 7.3017,
+     "px_at_ref_old": [
+      1090.61,
+      419.1
+     ],
+     "px_at_ref_new": [
+      1090.61,
+      419.1
+     ],
+     "px_offset_from_anchor_at_ref": [
+      67.0,
+      -5.0
+     ],
+     "size_ratio_min": 0.713,
+     "size_ratio_max": 1.001,
+     "px_move_vs_old_max": 26.4,
+     "camera_move_world": 0.1117,
+     "camera_turn_deg": 26.23
+    }
+   ],
+   "face_dev_deg_max": 0.0
+  },
+  "Axis word history": {
+   "anchor": "axis history near end",
+   "spans": [
+    {
+     "frames": [
+      727,
+      864
+     ],
+     "ref": 795,
+     "offset_world": [
+      -0.00638,
+      0.002504,
+      -0.006943
+     ],
+     "depth_ratio": 6.3943,
+     "px_at_ref_old": [
+      424.31,
+      551.66
+     ],
+     "px_at_ref_new": [
+      424.31,
+      551.66
+     ],
+     "px_offset_from_anchor_at_ref": [
+      -62.0,
+      40.0
+     ],
+     "size_ratio_min": 0.833,
+     "size_ratio_max": 1.009,
+     "px_move_vs_old_max": 16.1,
+     "camera_move_world": 0.1001,
+     "camera_turn_deg": 23.62
+    }
+   ],
+   "face_dev_deg_max": 0.0
+  },
+  "Axis word speed": {
+   "anchor": "axis speed + end",
+   "spans": [
+    {
+     "frames": [
+      380,
+      540
+     ],
+     "ref": 460,
+     "offset_world": [
+      -0.001192,
+      -0.005622,
+      0.005208
+     ],
+     "depth_ratio": 9.6025,
+     "px_at_ref_old": [
+      640.01,
+      100.87
+     ],
+     "px_at_ref_new": [
+      640.01,
+      100.87
+     ],
+     "px_offset_from_anchor_at_ref": [
+      0.0,
+      -39.4
+     ],
+     "size_ratio_min": 0.94,
+     "size_ratio_max": 1.0,
+     "px_move_vs_old_max": 0.0,
+     "camera_move_world": 0.0,
+     "camera_turn_deg": 0.0
+    },
+    {
+     "frames": [
+      722,
+      864
+     ],
+     "ref": 793,
+     "offset_world": [
+      -0.002183,
+      -0.002975,
+      0.004679
+     ],
+     "depth_ratio": 7.4913,
+     "px_at_ref_old": [
+      635.79,
+      62.46
+     ],
+     "px_at_ref_new": [
+      635.79,
+      62.46
+     ],
+     "px_offset_from_anchor_at_ref": [
+      -4.2,
+      -38.4
+     ],
+     "size_ratio_min": 0.758,
+     "size_ratio_max": 1.0,
+     "px_move_vs_old_max": 50.7,
+     "camera_move_world": 0.1066,
+     "camera_turn_deg": 25.08
+    }
+   ],
+   "face_dev_deg_max": 0.0
+  },
+  "Tag | speedboat \u2022 porcelain": {
+   "anchor": "Pin | speedboat",
+   "spans": [
+    {
+     "frames": [
+      409,
+      539
+     ],
+     "ref": 474,
+     "offset_world": [
+      0.027311,
+      -0.018101,
+      0.010899
+     ],
+     "depth_ratio": 7.8433,
+     "px_at_ref_old": [
+      873.59,
+      108.38
+     ],
+     "px_at_ref_new": [
+      873.59,
+      108.38
+     ],
+     "px_offset_from_anchor_at_ref": [
+      169.0,
+      -90.0
+     ],
+     "size_ratio_min": 0.981,
+     "size_ratio_max": 32.69,
+     "px_move_vs_old_max": 111.7,
+     "camera_move_world": 0.0,
+     "camera_turn_deg": 0.0
+    }
+   ],
+   "face_dev_deg_max": 0.0
+  },
+  "Tag | speedboat \u2022 lettering": {
+   "on_card": "Tag | speedboat \u2022 porcelain",
+   "spans": [
+    {
+     "frames": [
+      409,
+      539
+     ],
+     "eps_world": 3.7e-05,
+     "depth_ratio": 8.4164
+    }
+   ]
+  },
+  "Tag | houseboat \u2022 porcelain": {
+   "anchor": "Pin | houseboat",
+   "spans": [
+    {
+     "frames": [
+      458,
+      539
+     ],
+     "ref": 498,
+     "offset_world": [
+      -0.034136,
+      0.018958,
+      -0.010374
+     ],
+     "depth_ratio": 7.9986,
+     "px_at_ref_old": [
+      482.69,
+      520.52
+     ],
+     "px_at_ref_new": [
+      482.69,
+      520.52
+     ],
+     "px_offset_from_anchor_at_ref": [
+      -203.0,
+      84.0
+     ],
+     "size_ratio_min": 0.995,
+     "size_ratio_max": 33.544,
+     "px_move_vs_old_max": 23.5,
+     "camera_move_world": 0.0,
+     "camera_turn_deg": 0.0
+    }
+   ],
+   "face_dev_deg_max": 0.0
+  },
+  "Tag | houseboat \u2022 lettering": {
+   "on_card": "Tag | houseboat \u2022 porcelain",
+   "spans": [
+    {
+     "frames": [
+      458,
+      539
+     ],
+     "eps_world": 3.8e-05,
+     "depth_ratio": 8.5831
+    }
+   ]
+  }
+ }
+}

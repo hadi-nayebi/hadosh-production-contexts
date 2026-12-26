@@ -1,0 +1,25 @@
+{
+ "job": "C5",
+ "scene": "/home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v5.blend",
+ "out": "/home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v5-C5.blend",
+ "hold_end": 13,
+ "ease": [
+  13,
+  40
+ ],
+ "join_spot": [
+  0.9330494403839111,
+  -0.9261611104011536,
+  0.05900000035762787
+ ],
+ "snap_old_max_step": 0.06092150715292183,
+ "ease_max_step": 0.022305943039806396,
+ "slide_later_max_step": 0.028399900732518732,
+ "changed_frames": [
+  14,
+  39
+ ],
+ "curve_err": 5.53348409315646e-08,
+ "seconds": 1.3,
+ "verdict": "PASS"
+}

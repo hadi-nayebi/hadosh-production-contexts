@@ -1,0 +1,93 @@
+{
+ "film_frame": {
+  "x": [
+   1,
+   0,
+   0
+  ],
+  "y": [
+   0,
+   1,
+   0
+  ],
+  "z": [
+   0,
+   0,
+   1
+  ],
+  "note": "one Z up, one XY plane, all units"
+ },
+ "unit5": {
+  "scene": "unit5-ravi-v2/project/Direction-05-Ravi-v8.blend",
+  "frames": [
+   1,
+   3236
+  ],
+  "hub_local": [
+   3.7927,
+   2.2242,
+   1.027
+  ],
+  "hub_distant": [
+   4.383329325380987,
+   2.8148293253809875,
+   0.4363706746190127
+  ],
+  "d4": [
+   -0.5773502691896258,
+   -0.5773502691896258,
+   0.5773502691896258
+  ],
+  "dist": 1.023,
+  "grid_windows": {
+   "Origin grid": [
+    [
+     186,
+     879
+    ],
+    [
+     1744,
+     2224
+    ],
+    [
+     2972,
+     3236
+    ]
+   ],
+   "Common grid": [
+    [
+     880,
+     1743
+    ],
+    [
+     2225,
+     2971
+    ]
+   ]
+  },
+  "start": {
+   "frame": 1,
+   "hub_local": [
+    3.7927,
+    2.2242,
+    1.027
+   ],
+   "axes": "world identity",
+   "note": "U5 opens in FILM_FRAME at hub_local; U4 must end with its fan hub at the same world point and world axes for a seamless join (FA-J18)"
+  },
+  "end": {
+   "frame": 3236,
+   "hub_local": [
+    3.7927,
+    2.2242,
+    1.027
+   ],
+   "hub_distant": [
+    4.383329325380987,
+    2.8148293253809875,
+    0.4363706746190127
+   ],
+   "note": "U6 opens from this pose: local hub O, distant hub FAR, d4 equal-angle"
+  }
+ }
+}

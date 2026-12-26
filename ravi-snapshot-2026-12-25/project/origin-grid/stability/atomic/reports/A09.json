@@ -1,0 +1,117 @@
+{
+ "job": "A09",
+ "scene": "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/project/u5-apply/s6-A05.blend",
+ "out": "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/project/Direction-05-Ravi-v7-edits.blend",
+ "groups": {
+  "1": {
+   "plate": "Memory 01 \u2022 the tray",
+   "f_ref": 126,
+   "plate_depth": 1.3330000377759366,
+   "members": 9,
+   "lines": {
+    "Print accent 00": {
+     "old_depth": 0.0340998752502534,
+     "new_depth": 1.3263350375870568,
+     "scale": 38.89559794143823
+    },
+    "Print accent 10": {
+     "old_depth": 0.034099938576448,
+     "new_depth": 1.3263350375870568,
+     "scale": 38.89552570933733
+    },
+    "Print accent 11": {
+     "old_depth": 0.03410004152499436,
+     "new_depth": 1.3263350375870568,
+     "scale": 38.89540828315095
+    }
+   },
+   "visible": [
+    [
+     10,
+     302
+    ]
+   ],
+   "changed_frames": [
+    [
+     10,
+     40
+    ],
+    [
+     287,
+     302
+    ]
+   ],
+   "changed_count": 47,
+   "camera_moves_while_visible": true
+  },
+  "2": {
+   "plate": "Memory 02 \u2022 speed",
+   "f_ref": 618,
+   "plate_depth": 0.4959998432884954,
+   "members": 11,
+   "lines": {
+    "Print example cutter": {
+     "old_depth": 0.034099953762706095,
+     "new_depth": 0.4935198440720529,
+     "scale": 14.47274232412004
+    },
+    "Print example galleon": {
+     "old_depth": 0.03409977859982219,
+     "new_depth": 0.4935198440720529,
+     "scale": 14.472816667338313
+    },
+    "Print example runabout": {
+     "old_depth": 0.03409985551778885,
+     "new_depth": 0.4935198440720529,
+     "scale": 14.472784021463044
+    },
+    "Print example speedboat": {
+     "old_depth": 0.034099967565816236,
+     "new_depth": 0.4935198440720529,
+     "scale": 14.472736465790234
+    },
+    "Print example yacht": {
+     "old_depth": 0.034099970303310044,
+     "new_depth": 0.4935198440720529,
+     "scale": 14.47273530394094
+    }
+   },
+   "visible": [
+    [
+     539,
+     705
+    ]
+   ],
+   "changed_frames": [],
+   "changed_count": 0,
+   "camera_moves_while_visible": false
+  }
+ },
+ "changed_frames": [
+  [
+   10,
+   40
+  ],
+  [
+   287,
+   302
+  ]
+ ],
+ "changed_count": 47,
+ "images": [
+  "B033-exposure.png",
+  "B040-exposure.png"
+ ],
+ "inside_R0_reuse": [
+  [
+   10,
+   40
+  ],
+  [
+   287,
+   302
+  ]
+ ],
+ "seconds": 2.3,
+ "verdict": "PASS"
+}

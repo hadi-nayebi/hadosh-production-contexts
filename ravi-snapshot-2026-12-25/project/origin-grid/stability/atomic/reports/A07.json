@@ -1,0 +1,53 @@
+{
+ "job": "A07",
+ "seconds": 0.31,
+ "leaders": {
+  "Tag | speedboat \u2022 leader": {
+   "spans": [
+    {
+     "frames": [
+      409,
+      539
+     ],
+     "ref": 474,
+     "radius_world": 0.0001488,
+     "depth_ratio": 6.5812,
+     "px_width_at_ref": 1.65,
+     "length_world": [
+      0.02657,
+      0.02657
+     ],
+     "ell": [
+      0.2305,
+      0.2305
+     ]
+    }
+   ],
+   "frames": 131
+  },
+  "Tag | houseboat \u2022 leader": {
+   "spans": [
+    {
+     "frames": [
+      458,
+      539
+     ],
+     "ref": 498,
+     "radius_world": 0.0001517,
+     "depth_ratio": 6.7115,
+     "px_width_at_ref": 1.65,
+     "length_world": [
+      0.03042,
+      0.03042
+     ],
+     "ell": [
+      0.247,
+      0.247
+     ]
+    }
+   ],
+   "frames": 82
+  }
+ },
+ "excluded": "memory.py:103/112 print accent/example ink underlines belong to the photo prints (A09, held on Hadi)"
+}

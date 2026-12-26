@@ -1,0 +1,15 @@
+FRAME 1700 22 distinct 17.7
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit2-ravi-v1/work/project/opening/Picture-02-FIX1.blend"
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/render-s1-u2/film_png.py", line 50, in <module>
+    print('Done',u,lo,hi,number,dst,dst.stat().st_size,round(time.monotonic()-start,2))
+                                    ^^^^^^^^^^
+  File "/home/hatch/workspace/tools/blender-4.3.2/4.3/python/lib/python3.11/pathlib.py", line 1013, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/hatch/workspace/projects/section-zero-blender/render-s1-u2/cache/u2/picture.mp4'
+
+Error: script failed, file: 'film_png.py', exiting.
+
+Blender quit

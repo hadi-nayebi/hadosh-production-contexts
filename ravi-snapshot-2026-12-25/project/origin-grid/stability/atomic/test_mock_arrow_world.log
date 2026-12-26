@@ -1,0 +1,14 @@
+PASS tip fixed every visible frame
+PASS head size constant while not capped by own length (camera moved 60 deg)
+PASS old sizes did vary with the camera
+PASS shaft radius constant
+PASS shaft length untouched
+PASS draw-on: head <= half arrow (world length only)
+PASS hidden frame untouched
+PASS deterministic
+constants R 0.01713 Lh 0.08564 Rs 0.00347 D 3.601 ratio 5.00 from across
+flags {'under_14px': [[2, 3]], 'under_11px_base': [[2, 34]], 'shaft_under_1p6': [], 'over_30px_base': [], 'head_px_range': [6.3138326624206185, 12.156909199650173]}
+PASS overlap factor constant <1 and clears pad
+PASS seg_dist sanity
+k overlap 0.912
+ALL PASS

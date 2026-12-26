@@ -1,0 +1,16 @@
+QUEUED 2026-12-24 16:02:33 EST cmd: SLOT_HELD=1 bash origin-grid/stability/atomic/run_a00.sh
+SLOT ACQUIRED 2026-12-24 16:02:33 EST
+Error: script failed, file: 'origin-grid/stability/atomic/a00_timed.py', exiting.
+
+Blender quit
+BLENDER_EXIT 1 2026-12-24T21:02:58.335694081+0000 1798146178.340367783
+A00_EXIT 1 2026-12-24T21:02:58+0000
+STEP END rc=1 2026-12-24 16:02:58 EST
+QUEUED 2026-12-24 16:04:49 EST cmd: SLOT_HELD=1 bash origin-grid/stability/atomic/run_a00.sh
+SLOT ACQUIRED 2026-12-24 16:04:49 EST
+Blender quit
+BLENDER_EXIT 0 2026-12-24T21:06:36.730916811+0000 1798146396.733802717
+A00_EXIT 0 2026-12-24T21:06:36+0000
+cf22e265474115dde44ad878814dcb72531ee36b8b8c0c1be20756557a43c06c  unit5-ravi-v2/project/Direction-05-Ravi-v7-base-3236.blend
+c6ab910942476aa21ea30a739d4929134d686aab8ca7d14e606be9b905b78644  origin-grid/stability/u5-camera-v7fixed.json
+STEP END rc=0 2026-12-24 16:06:37 EST

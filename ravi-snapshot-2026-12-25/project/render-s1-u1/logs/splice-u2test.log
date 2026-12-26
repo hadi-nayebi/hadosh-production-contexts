@@ -1,0 +1,7 @@
++ ffmpeg -v error -y -i /home/hatch/workspace/projects/section-zero-blender/units-01-02-final/Units-01-02-FINAL-v2.mp4 -map 0:v -c copy -f segment -segment_frames 2856,3106 -reset_timestamps 1 /home/hat
++ python3 /home/hatch/workspace/projects/section-zero-blender/render-s1-u1/composite.py 1682 1711 /home/hatch/workspace/projects/section-zero-blender/render-s1-u2/frames/fix /home/hatch/workspace/projec
+composited 29 nobox 0
++ nice -n 10 ffmpeg -v error -y -f rawvideo -pix_fmt yuv420p -s 1280x720 -r 30 -i /home/hatch/workspace/projects/section-zero-blender/render-s1-u1/test/Units-01-02-U2only.mp4.work/patch_2856.yuv -c:v li
++ ffmpeg -v error -y -f concat -safe 0 -i /home/hatch/workspace/projects/section-zero-blender/render-s1-u1/test/Units-01-02-U2only.mp4.work/parts.txt -map 0:v -c copy -bsf:v h264_mp4toannexb,dump_extra=
++ ffmpeg -v error -y -fflags +genpts -r 30 -i /home/hatch/workspace/projects/section-zero-blender/render-s1-u1/test/Units-01-02-U2only.mp4.work/video.mkv -i /home/hatch/workspace/projects/section-zero-b
+DONE /home/hatch/workspace/projects/section-zero-blender/render-s1-u1/test/Units-01-02-U2only.mp4

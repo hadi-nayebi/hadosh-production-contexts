@@ -1,0 +1,17 @@
+[origin_grid fast] Origin grid f3001  50/154 frames (50 computed, 0 held)  163 s  3.27 s/computed frame
+[origin_grid fast] Origin grid f3051  100/154 frames (61 computed, 39 held)  205 s  3.36 s/computed frame
+[origin_grid fast] Origin grid f3101  150/154 frames (61 computed, 89 held)  211 s  3.47 s/computed frame
+[origin_grid fast] Origin grid f3105  154/154 frames (61 computed, 93 held)  212 s  3.47 s/computed frame
+[origin_grid fast] Origin grid done: 154 frames, 61 computed, 238 s (3.91 s/computed frame)
+[origin_grid fast] Common grid f2890  50/120 frames (50 computed, 0 held)  77 s  1.54 s/computed frame
+[origin_grid fast] Common grid f2940  100/120 frames (100 computed, 0 held)  108 s  1.08 s/computed frame
+[origin_grid fast] Common grid f2960  120/120 frames (120 computed, 0 held)  121 s  1.01 s/computed frame
+[origin_grid fast] Common grid done: 120 frames, 120 computed, 159 s (1.33 s/computed frame)
+Info: Saved "Direction-05-J01b-lookback-proof.blend"
+J01 BUILD OK {"arcs": {"count": 429, "visible_at_src": 429}, "dashes": {"count": 182, "per_line": 14, "duty": 0.55}, "secs": 547.3, "map": {"src": "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/v5-prep/u6-frame-in-u5.json", "floor": 0.108, "L": 0.0060215747095815715}, "map_screen_end": {"origin": [639.9952121411584, 359.9958994401325, 0.03819162992294878], "x": [834.7794887205184, 383.5676019837815, 0.038191574276424944], "y": [802.39066983815, 249.8863963216316, 0.038191654020920396], "lens": 35.0, "sensor": 36.0}}
+REPORT {'name': 'U5 LM landed (U6 #14 frame)', 'appear': 2952, 'peak': None, 'leave': 3210, 'edge_on_min': 48.32439575150324, 'masked': 151945, 'floor_min': 0.108, 'cap': 'frame', 'role': 'local', 'fast': True, 'bake_frames': (2952, 3105), 'frames_computed': 61, 'frames_held': 93, 'key_write_s': 26.74}
+REPORT {'name': 'U5 C3 common', 'appear': 2841, 'peak': None, 'leave': 2960, 'edge_on_min': 0.12465275823523762, 'masked': 0, 'floor_min': 0.2208303182810545, 'cap': 'event', 'role': 'common', 'fast': True, 'event_floor': 0.24505270146727562, 'event_floor_frames': (2877, 2921), 'frames_floor_below_event': 36, 'bake_frames': (2841, 2960), 'frames_computed': 120, 'frames_held': 0, 'key_write_s': 38.15}
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/project/Direction-05-J01-base.blend"
+
+Blender quit

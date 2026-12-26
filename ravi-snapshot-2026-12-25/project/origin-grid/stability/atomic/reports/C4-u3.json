@@ -1,0 +1,77 @@
+{
+ "job": "C4-u3",
+ "unit": "u3",
+ "src": "/home/hatch/workspace/projects/section-zero-blender/unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v6-C4P.blend",
+ "out": "unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v6.blend",
+ "heads": 14,
+ "changed": [
+  "Arrowhead.003",
+  "Arrowhead.005",
+  "Arrowhead.006",
+  "Arrowhead.011",
+  "Arrowhead.012",
+  "Arrowhead.013"
+ ],
+ "k_old": {
+  "Arrowhead.005": 0.9042,
+  "Arrowhead.006": 0.9042,
+  "Arrowhead.012": 0.6124,
+  "Arrowhead.013": 0.6124
+ },
+ "k_new": {
+  "Arrowhead.003": 0.991,
+  "Arrowhead.005": 0.8263,
+  "Arrowhead.006": 0.8263,
+  "Arrowhead.011": 0.991,
+  "Arrowhead.012": 0.627,
+  "Arrowhead.013": 0.627
+ },
+ "unresolved_at_floor": [],
+ "changed_frames": [
+  [
+   1393,
+   4084
+  ]
+ ],
+ "flags_under_14px": {
+  "Arrowhead": {
+   "under_14px": [
+    [
+     451,
+     451
+    ],
+    [
+     553,
+     553
+    ]
+   ]
+  },
+  "Arrowhead.005": {
+   "under_14px": [
+    [
+     1891,
+     1891
+    ]
+   ]
+  },
+  "Arrowhead.009": {
+   "under_14px": [
+    [
+     2521,
+     2521
+    ]
+   ]
+  },
+  "Arrowhead.012": {
+   "under_14px": [
+    [
+     2551,
+     2551
+    ]
+   ]
+  }
+ },
+ "note": "px flags = unshrunk screen size x k_new (sampled every 6 frames)",
+ "seconds": 24.1,
+ "PASS": true
+}

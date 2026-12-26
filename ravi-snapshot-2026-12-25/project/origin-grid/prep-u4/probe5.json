@@ -1,0 +1,884 @@
+{
+"tray": [
+[
+0,
+"Grid \u2022 divisions",
+"EMPTY",
+0.0,
+4,
+0
+],
+[
+1,
+"History division",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"History division.001",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"History division.002",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"History division.003",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"History division.004",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"History division.005",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"History division.006",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"History division.007",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"History division.008",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"History division.009",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"Size division",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"Size division.001",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"Size division.002",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"Size division.003",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"Size division.004",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"Size division.005",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"Size division.006",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"Size division.007",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"Size division.008",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"Size division.009",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"Size division.010",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"Size division.011",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"Size division.012",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"Size division.013",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"Size division.014",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"Size division.015",
+"MESH",
+0.0,
+4,
+8
+],
+[
+0,
+"History axis",
+"EMPTY",
+0.0,
+4,
+0
+],
+[
+1,
+"Major axis.001",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"Tag | EARLIER",
+"EMPTY",
+0.0,
+4,
+0
+],
+[
+2,
+"EARLIER | enamel",
+"MESH",
+0.0,
+4,
+56
+],
+[
+2,
+"Ink | EARLIER",
+"FONT",
+0.0,
+4,
+0
+],
+[
+1,
+"Tag | RECENT",
+"EMPTY",
+0.0,
+4,
+0
+],
+[
+2,
+"Ink | RECENT",
+"FONT",
+0.0,
+4,
+0
+],
+[
+2,
+"RECENT | enamel",
+"MESH",
+0.0,
+4,
+56
+],
+[
+1,
+"Time notch",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"Time notch.001",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"Time notch.002",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"Time notch.003",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"Time notch.004",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"Time notch.005",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"Time notch.006",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"Time notch.007",
+"MESH",
+0.0,
+4,
+8
+],
+[
+0,
+"Origin",
+"EMPTY",
+0.0,
+4,
+0
+],
+[
+1,
+"Porcelain pin.032",
+"MESH",
+0.0,
+4,
+64
+],
+[
+1,
+"Porcelain pin.033",
+"MESH",
+0.0,
+4,
+32
+],
+[
+0,
+"Size axis",
+"EMPTY",
+0.0,
+4,
+0
+],
+[
+1,
+"Ink | smaller",
+"FONT",
+0.0,
+4,
+0
+],
+[
+1,
+"Major axis",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"Scale notch",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"Scale notch.001",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"Scale notch.002",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"Scale notch.003",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"Scale notch.004",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"Scale notch.005",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"Scale notch.006",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"Scale notch.007",
+"MESH",
+0.0,
+4,
+8
+],
+[
+1,
+"Tag | SIZE",
+"EMPTY",
+0.0,
+4,
+0
+],
+[
+2,
+"Ink | SIZE",
+"FONT",
+0.0,
+4,
+0
+],
+[
+2,
+"SIZE | enamel",
+"MESH",
+0.0,
+4,
+56
+]
+],
+"size_ends": {
+"B037 | Parallel to size": [
+[
+-55,
+402
+],
+[
+1335,
+402
+],
+1.732
+],
+"B037 | Parallel to size.001": [
+[
+6,
+383
+],
+[
+1274,
+383
+],
+1.732
+],
+"B037 | Parallel to size.002": [
+[
+-91,
+413
+],
+[
+1371,
+413
+],
+1.732
+],
+"B037 | Parallel to size.003": [
+[
+32,
+374
+],
+[
+1248,
+374
+],
+1.732
+],
+"B037 | Parallel to size.004": [
+[
+-129,
+426
+],
+[
+1409,
+426
+],
+1.732
+],
+"B037 | Parallel to size.005": [
+[
+58,
+367
+],
+[
+1222,
+367
+],
+1.732
+],
+"B037 | Parallel to size.006": [
+[
+-173,
+438
+],
+[
+1453,
+438
+],
+1.732
+],
+"B037 | Parallel to size.007": [
+[
+79,
+360
+],
+[
+1201,
+360
+],
+1.732
+],
+"B037 | Parallel to size.008": [
+[
+-221,
+454
+],
+[
+1501,
+454
+],
+1.732
+],
+"B037 | Parallel to size.009": [
+[
+101,
+354
+],
+[
+1179,
+354
+],
+1.732
+],
+"B037 | Parallel to size.010": [
+[
+-276,
+471
+],
+[
+1556,
+471
+],
+1.732
+],
+"B037 | Parallel to size.011": [
+[
+120,
+347
+],
+[
+1160,
+347
+],
+1.732
+],
+"B037 | Parallel to size.012": [
+[
+-339,
+490
+],
+[
+1619,
+490
+],
+1.732
+],
+"B037 | Parallel to size.013": [
+[
+138,
+342
+],
+[
+1142,
+342
+],
+1.732
+]
+},
+"hist_ends": {
+"B037 | Parallel to history": [
+[
+553,
+513
+],
+[
+600,
+336
+],
+1.732
+],
+"B037 | Parallel to history.001": [
+[
+727,
+513
+],
+[
+680,
+336
+],
+1.732
+],
+"B037 | Parallel to history.002": [
+[
+466,
+513
+],
+[
+559,
+336
+],
+1.732
+],
+"B037 | Parallel to history.003": [
+[
+814,
+513
+],
+[
+721,
+336
+],
+1.732
+],
+"B037 | Parallel to history.004": [
+[
+378,
+513
+],
+[
+520,
+336
+],
+1.732
+],
+"B037 | Parallel to history.005": [
+[
+902,
+513
+],
+[
+760,
+336
+],
+1.732
+],
+"B037 | Parallel to history.006": [
+[
+291,
+513
+],
+[
+479,
+336
+],
+1.732
+],
+"B037 | Parallel to history.007": [
+[
+989,
+513
+],
+[
+801,
+336
+],
+1.732
+],
+"B037 | Parallel to history.008": [
+[
+204,
+513
+],
+[
+439,
+336
+],
+1.732
+],
+"B037 | Parallel to history.009": [
+[
+1076,
+513
+],
+[
+841,
+336
+],
+1.732
+],
+"B037 | Parallel to history.010": [
+[
+116,
+513
+],
+[
+398,
+336
+],
+1.732
+],
+"B037 | Parallel to history.011": [
+[
+1164,
+513
+],
+[
+882,
+336
+],
+1.732
+],
+"B037 | Parallel to history.012": [
+[
+28,
+513
+],
+[
+358,
+336
+],
+1.732
+],
+"B037 | Parallel to history.013": [
+[
+1252,
+513
+],
+[
+922,
+336
+],
+1.732
+],
+"B037 | Parallel to history.014": [
+[
+-59,
+513
+],
+[
+319,
+336
+],
+1.732
+],
+"B037 | Parallel to history.015": [
+[
+1339,
+513
+],
+[
+961,
+336
+],
+1.732
+],
+"B037 | Parallel to history.016": [
+[
+-146,
+513
+],
+[
+278,
+336
+],
+1.732
+],
+"B037 | Parallel to history.017": [
+[
+1426,
+513
+],
+[
+1002,
+336
+],
+1.732
+],
+"B037 | Parallel to history.018": [
+[
+-233,
+513
+],
+[
+238,
+336
+],
+1.732
+],
+"B037 | Parallel to history.019": [
+[
+1513,
+513
+],
+[
+1042,
+336
+],
+1.732
+],
+"B037 | Parallel to history.020": [
+[
+-320,
+513
+],
+[
+197,
+336
+],
+1.732
+],
+"B037 | Parallel to history.021": [
+[
+1600,
+513
+],
+[
+1083,
+336
+],
+1.732
+]
+}
+}
