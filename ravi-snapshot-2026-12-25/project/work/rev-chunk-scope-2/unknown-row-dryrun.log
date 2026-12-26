@@ -1,0 +1,10 @@
+== p7
+cpulock: critical waited 25.5s
+DRYRUN /home/hatch/workspace/projects/section-zero-blender/work/rev-chunk-scope-2/p7/out: FAIL
+  L4_anim        ASSERT: no single editable object 'Arrowhead.006' (0): []  [dryrun_build.py:1650 <lambda> <- build_unit.py:309 L4_anim <- build_unit.py:80 local_obj]
+  spec paths dereferenced: 939
+== p8
+cpulock: critical waited 43.6s
+DRYRUN /home/hatch/workspace/projects/section-zero-blender/work/rev-chunk-scope-2/p8/out: FAIL
+  L4_anim        ASSERT: no single editable object 'Nonexistent | probe' (0): []  [dryrun_build.py:1650 <lambda> <- build_unit.py:309 L4_anim <- build_unit.py:80 local_obj]
+  spec paths dereferenced: 939

@@ -1,0 +1,49 @@
+cpulock: critical waited 8.3s
+comp actions ['Compositing NodetreeAction']
+Compositing NodetreeAction nodes["Crossfade"].inputs[0].default_value [{'hl': [119.33333587646484, 0.0], 'co': [126.0, 0.0], 'hr': [132.6666717529297, 0.0], 'ipo': 'BEZIER', 'h1': 'FREE', 'h2': 'FREE'}, {'hl': [139.3333282470703, 1.0], 'co': [146.0, 1.0], 'hr': [152.6666717529297, 1.0], 'ipo': 'BEZIER', 'h1': 'FREE', 'h2': 'FREE'}]
+spec handles {0.333334} groups 6
+handle 0.333334 max opacity err vs dumped curve 1.309e-07
+handle 0.02 max opacity err vs dumped curve 9.071e-02
+handle ratios 0.33333358764648435 0.33333358764648435 hl/hr y [132.6666717529297, 0.0] [139.3333282470703, 1.0]
+B035 | Copper line life 2570 4084 from Head | speedboat to Word | speedboat norms 0.119/0.531 recon median 5.63e-10 p95 2.71e-02 max 2.52e+00 at f2570 frames>1e-3 165 >0.01 151 anchor invisible frames 0 0 anchor ws range 1-1 / 1-1 material Map | speedboat | line dump mat ['Map | speedboat | line']
+  mid-life max recon 1.32e-04
+Leader thread | houseboat life 2561 4084 from Head | houseboat to Word | houseboat norms 0.097/0.408 recon median 5.61e-10 p95 5.61e-10 max 2.14e+00 at f2561 frames>1e-3 24 >0.01 24 anchor invisible frames 0 0 anchor ws range 1-1 / 1-1 material Map | houseboat | line dump mat ['Map | houseboat | line']
+  mid-life max recon 5.61e-10
+Leader thread | carrack life 2541 4084 from Head | carrack to Word | carrack norms 0.097/0.545 recon median 6.72e-10 p95 6.72e-10 max 1.67e+00 at f2541 frames>1e-3 24 >0.01 24 anchor invisible frames 0 0 anchor ws range 1-1 / 0.988-1 material Map | carrack | line dump mat ['Map | carrack | line']
+  mid-life max recon 6.72e-10
+Leader | galleon life 203 2469 from B022 | Pin galleon.002 to Tag | GALLEON norms 0.070/0.206 recon median 4.36e-08 p95 4.36e-08 max 3.59e+00 at f203 frames>1e-3 44 >0.01 41 anchor invisible frames 0 0 anchor ws range 1-1 / 0.01685-1 material Inlay | #9C3D23.001 dump mat ['Inlay | #9C3D23.001']
+  mid-life max recon 4.75e-08
+arrow mat galleon True shaft n= 1 {'shaft': 'Map | galleon | line | glow W3', 'head': 'Map | galleon | line | glow W3'}
+arrow mat yacht True shaft n= 1 {'shaft': 'Map | yacht | line', 'head': 'Map | yacht | line'}
+arrow mat runabout True shaft n= 1 {'shaft': 'Map | runabout | line', 'head': 'Map | runabout | line'}
+arrow mat canoe True shaft n= 1 {'shaft': 'Map | canoe | line', 'head': 'Map | canoe | head honey W4b'}
+arrow mat kayak True shaft n= 1 {'shaft': 'Map | kayak | line', 'head': 'Map | kayak | line'}
+arrow mat coracle True shaft n= 1 {'shaft': 'Map | coracle | line', 'head': 'Map | coracle | line'}
+arrow mat longship True shaft n= 1 {'shaft': 'Map | longship | line', 'head': 'Map | longship | line'}
+arrow mat trireme True shaft n= 1 {'shaft': 'Map | trireme | line', 'head': 'Map | trireme | line'}
+arrow mat carrack True shaft n= 1 {'shaft': 'Map | carrack | line', 'head': 'Map | carrack | line'}
+arrow mat hovercraft True shaft n= 1 {'shaft': 'Map | hovercraft | line', 'head': 'Map | hovercraft | head honey W4b'}
+arrow mat houseboat True shaft n= 1 {'shaft': 'Map | houseboat | line', 'head': 'Map | houseboat | line'}
+arrow mat speedboat True shaft n= 24 {'shaft': ['Map | speedboat | line | sheen shaft 01', 'Map | speedboat | line | sheen shaft 02', 'Map | speedboat | line | sheen shaft 03', 'Map | speedboat | line | sheen shaft 04', 'Map | speedboat | line | sheen shaft 05', 'Map | speedboat | line | sheen shaft 06', 'Map | speedboat | line | sheen shaft 07', 'Map | speedboat | line | sheen shaft 08', 'Map | speedboat | line | sheen shaft 09', 'Map | speedboat | line | sheen shaft 10', 'Map | speedboat | line | sheen shaft 11', 'Map | speedboat | line | sheen shaft 12', 'Map | speedboat | line | sheen shaft 13', 'Map | speedboat | line | sheen shaft 14', 'Map | speedboat | line | sheen shaft 15', 'Map | speedboat | line | sheen shaft 16', 'Map | speedboat | line | sheen shaft 17', 'Map | speedboat | line | sheen shaft 18', 'Map | speedboat | line | sheen shaft 19', 'Map | speedboat | line | sheen shaft 20', 'Map | speedboat | line | sheen shaft 21', 'Map | speedboat | line | sheen shaft 22', 'Map | speedboat | line | sheen shaft 23', 'Map | speedboat | line | sheen shaft 24'], 'head': 'Map | speedboat | line | sheen head'}
+hist mat {'shaft': 'Inlay | #132B39', 'head': 'Inlay | #132B39'} ['Inlay | #132B39'] ['Inlay | #132B39']
+hist mat {'shaft': 'Inlay | #132B39', 'head': 'Inlay | #132B39'} ['Inlay | #132B39'] ['Inlay | #132B39']
+grid {'name': 'Grid • size and history', 'origin': [0.1, -0.58, 0.1442], 'size': 0.943098539, 'appear': 98, 'leave': 4108, 'pulses': [1368], 'reason': 'U3 hub grid (G1): origin = reviewed hub point spec-hub-fill.json; size = median arrow length (grid_asset.Occurrence); pulses = word frames so the ring peaks on the v6 Origin pin scale peak (keys-v6); leave = unit end + kit exit length so alpha stays full to the last frame, as in v6'}
+Origin scale keys [[130.0, 9.999999747378752e-06], [145.0, 1.0], [1358.0, 1.0], [1372.0, 1.840000033378601], [1386.0, 1.0]]
+divisions runs [[98, 4084]] ... last [98, 4084]
+Origin [[131, 4084]] ws@1372 1.8400 max 1.8400 at 1372
+photo runs [[2977, 3046]] spec hold 3011
+full scale 2988 3035 mid 3011 ws hold 1.2997586727142334 max 1.2997586727142334
+INDEX unit3-build/dump/dump-v6.json len 64 match now True
+INDEX unit3-build/dump/keys-v6.json len 64 match now True
+INDEX unit3-build/dump/extras-v6.json len 64 match now True
+INDEX unit3-build/dump/geom-v6.json len 64 match now True
+INDEX unit3-build/dump/sdna-v6.json len 64 match now True
+INDEX unit3-build/dump/v6.json len 64 match now True
+INDEX unit3-build/dump/v6.mw.f32 len 64 match now True
+INDEX unit3-build/dump/v6.col.f32 len 64 match now True
+INDEX unit3-build/dump/v6.pres.u8 len 64 match now True
+INDEX unit3-build/dump/v6.ch.f32 len 64 match now True
+INDEX unit3-build/spec/sets.json len 64 match now True
+INDEX unit1-final/work/snd/03/strips.json len 64 match now True
+INDEX unit3-ravi-v2/work/audio/u3-v2.json len 64 match now True
+reference match True

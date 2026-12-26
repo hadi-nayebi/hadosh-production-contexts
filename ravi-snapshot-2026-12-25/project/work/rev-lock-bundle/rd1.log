@@ -1,0 +1,37 @@
+PASS KNOWN-BAD: old substring detector fires on worker shells (no Blender)
+PASS no Blender binary: blender_processes() empty ([])
+PASS exe basename 'blender' -> detected ([(1846, '/tmp/ci-detect-test-4qm4jsb9/blender')])
+PASS exe basename 'notblender' -> ignored ([])
+PASS exe basename 'blender-4.3.2' -> ignored ([])
+PASS real unlink while running: counted before [(1849, '/tmp/ci-detect-test-4qm4jsb9/blender')] and after [(1849, '/tmp/ci-detect-test-4qm4jsb9/blender')]
+PASS process kind shell naming project + cpu.lock            -> False
+PASS process kind flock on cpu.lock                          -> False
+PASS process kind python under project                       -> False
+PASS process kind blender -b --python dump                   -> True
+PASS process kind blender -a render                          -> True
+PASS process kind blender via argv0 only (exe unreadable)    -> True
+PASS process kind argv0 path to blender (exe unreadable)     -> True
+PASS process kind argv0 merely containing blender            -> False
+PASS process kind exe named blender.py                       -> False
+PASS process kind deleted blender binary                     -> True
+PASS process kind deleted notblender binary                  -> False
+PASS process kind exe with (deleted) not as suffix           -> False
+PASS missing /proc: empty, no raise
+PASS blender.lock free + no Blender -> not serial
+PASS blender.lock held -> serial
+PASS blender.lock released -> not serial
+PASS SZ_CI_SERIAL=1 -> True
+PASS SZ_CI_SERIAL=0 -> False
+PASS SZ_CI_SERIAL='yes' refused by name (SZ_CI_SERIAL='yes': only 1 (force serial), 0 (force parallel) or unset)
+PASS SZ_CI_SERIAL='' refused by name (SZ_CI_SERIAL='': only 1 (force serial), 0 (force parallel) or unset)
+PASS SZ_CI_SERIAL='2' refused by name (SZ_CI_SERIAL='2': only 1 (force serial), 0 (force parallel) or unset)
+PASS SZ_CI_SERIAL='true' refused by name (SZ_CI_SERIAL='true': only 1 (force serial), 0 (force parallel) or unset)
+CI SERIAL: blender render running (or forced) - cpu.lock held once for the run (waited 0.2s behind nobody)
+PASS serial under probe traffic: all 4 checks ran (PASS)
+PASS one wait only: queue 0.20s wall 0.77s (per-check queueing would re-queue 4 times)
+PASS holders waited behind are named: []
+CI SERIAL: blender render running (or forced) - cpu.lock held once for the run (waited 1.0s behind 1879 python3.12)
+PASS lock held past budget: every check FAIL rc125 named, none run
+PASS fails fast after one budget: queue 1.00s wall 1.01s
+PASS the holder pid is named (['1879 python3.12'])
+ci render-detect + serial lock: 34 passed, 0 failed

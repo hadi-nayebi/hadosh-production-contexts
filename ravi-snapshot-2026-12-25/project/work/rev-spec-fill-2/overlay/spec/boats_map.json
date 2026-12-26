@@ -1,0 +1,69 @@
+{
+ "_status": "filled U3-SPEC-FILL Dec 25 2026 from accepted v6 dump (check_dump PASS, 4084 frames); owned TODO rows name their job",
+ "layer": "boats_map",
+ "pattern": "P5a",
+ "rule": "XY = angle x length on the tray plane from story values; no camera input (AST/import check); radial() deleted",
+ "boats": [
+  {
+   "boat": "galleon",
+   "angle_deg": 25.96251956826284,
+   "length": 1.354921492
+  },
+  {
+   "boat": "yacht",
+   "angle_deg": -24.59320538801769,
+   "length": 1.338693971
+  },
+  {
+   "boat": "runabout",
+   "angle_deg": -152.02052561151984,
+   "length": 1.177236937
+  },
+  {
+   "boat": "canoe",
+   "angle_deg": 149.0,
+   "length": 0.918999983
+  },
+  {
+   "boat": "kayak",
+   "angle_deg": 141.0,
+   "length": 0.918999993
+  },
+  {
+   "boat": "coracle",
+   "angle_deg": 169.65641072282855,
+   "length": 0.967197086
+  },
+  {
+   "boat": "longship",
+   "angle_deg": 116.53562345521104,
+   "length": 0.779724988
+  },
+  {
+   "boat": "trireme",
+   "angle_deg": 67.49647150023257,
+   "length": 0.818232653
+  },
+  {
+   "boat": "carrack",
+   "angle_deg": 42.02532836267465,
+   "length": 1.026320026
+  },
+  {
+   "boat": "hovercraft",
+   "angle_deg": -31.0,
+   "length": 1.338999995
+  },
+  {
+   "boat": "houseboat",
+   "angle_deg": -69.0,
+   "length": 0.709000001
+  },
+  {
+   "boat": "speedboat",
+   "angle_deg": -61.0,
+   "length": 0.709000003
+  }
+ ],
+ "known_bad": "v6 maproom.radial() camera-compensated XY"
+}

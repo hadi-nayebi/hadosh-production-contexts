@@ -1,0 +1,376 @@
+{
+ "label": "u2gen",
+ "ok": false,
+ "problems": [
+  "'Order | leader': line below 1.50 px: min width 1.13 px f2449; 4 frames in 2 spans, first [[1585, 1586], [2448, 2449]]",
+  "'Order | leader.001': line below 1.50 px: min width 1.13 px f2449; 4 frames in 2 spans, first [[1585, 1586], [2448, 2449]]"
+ ],
+ "excluded": {
+  "Ivy runners": "set dressing plant",
+  "Ivy runners.001": "set dressing plant",
+  "Ivy runners.002": "set dressing plant",
+  "Keyboard | cord": "set dressing cable",
+  "Carriage | stem": "typewriter prop parts",
+  "Carriage | stem inset": "typewriter prop parts",
+  "Focus ring.001": "camera prop part",
+  "Focus ring.002": "camera prop part",
+  "Keeper | yoke": "camera prop part",
+  "Keeper | yoke.001": "camera prop part",
+  "Key | stem": "typewriter prop parts",
+  "Key | stem.001": "typewriter prop parts",
+  "Reader | needle": "gauge prop needle",
+  "Reader | needle.001": "gauge prop needle",
+  "Focus ring": "camera prop part",
+  "Iron shaft": "composing-stick prop part (B015)",
+  "Walnut | stringing": "furniture inlay (set dressing), not a graphic line",
+  "Walnut | stringing.001": "furniture inlay (set dressing), not a graphic line",
+  "Camera rig | camera rail": "camera rig rail (not rendered)",
+  "Camera rig | aim rail": "camera rig rail (not rendered)",
+  "Ivy runners#2": "set dressing plant",
+  "Ivy runners.001#2": "set dressing plant",
+  "Ivy runners.002#2": "set dressing plant",
+  "Keyboard | cord#2": "set dressing cable",
+  "Models | fine keyline": "model outline inside the set, not a graphic line",
+  "B008 | Tray \u2022 fluted stoneware": "the tray itself",
+  "Focus ring.001#2": "camera prop part",
+  "Focus ring.002#2": "camera prop part",
+  "Keeper | yoke#2": "camera prop part",
+  "Keeper | yoke.001#2": "camera prop part",
+  "Focus ring#2": "camera prop part"
+ },
+ "frame_step": 1,
+ "stats": {
+  "Line | Datum": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 1495,
+   "frames_exempt_transit": 2,
+   "frames_judged": 1493,
+   "min_width_px": 2.139,
+   "min_width_frame": 19,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Line | Datum.001": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 1474,
+   "frames_exempt_transit": 2,
+   "frames_judged": 1472,
+   "min_width_px": 2.615,
+   "min_width_frame": 40,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Line | Inlaid ink": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 1511,
+   "frames_exempt_transit": 0,
+   "frames_judged": 1511,
+   "min_width_px": 3.102,
+   "min_width_frame": 1,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B016 | arrowhead": {
+   "kind": "head",
+   "frame_step": 1,
+   "frames_drawn": 97,
+   "frames_exempt_transit": 25,
+   "frames_judged": 72,
+   "min_length_px": 33.252,
+   "min_length_frame": 1704,
+   "min_base_px": 27.414,
+   "min_base_frame": 1704,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B016 | arrowhead.001": {
+   "kind": "head",
+   "frame_step": 1,
+   "frames_drawn": 97,
+   "frames_exempt_transit": 25,
+   "frames_judged": 72,
+   "min_length_px": 26.61,
+   "min_length_frame": 1704,
+   "min_base_px": 21.938,
+   "min_base_frame": 1704,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B016 | arrowhead.002": {
+   "kind": "head",
+   "frame_step": 1,
+   "frames_drawn": 97,
+   "frames_exempt_transit": 25,
+   "frames_judged": 72,
+   "min_length_px": 17.634,
+   "min_length_frame": 1704,
+   "min_base_px": 14.538,
+   "min_base_frame": 1704,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B016 | shaft": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 97,
+   "frames_exempt_transit": 24,
+   "frames_judged": 73,
+   "min_width_px": 3.573,
+   "min_width_frame": 1704,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B016 | shaft.001": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 97,
+   "frames_exempt_transit": 24,
+   "frames_judged": 73,
+   "min_width_px": 1.99,
+   "min_width_frame": 1704,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Order | leader": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 879,
+   "frames_exempt_transit": 14,
+   "frames_judged": 865,
+   "min_width_px": 1.13,
+   "min_width_frame": 2449,
+   "frames_below": 4,
+   "spans_below": [
+    [
+     1585,
+     1586
+    ],
+    [
+     2448,
+     2449
+    ]
+   ]
+  },
+  "Order | leader.001": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 879,
+   "frames_exempt_transit": 14,
+   "frames_judged": 865,
+   "min_width_px": 1.13,
+   "min_width_frame": 2449,
+   "frames_below": 4,
+   "spans_below": [
+    [
+     1585,
+     1586
+    ],
+    [
+     2448,
+     2449
+    ]
+   ]
+  },
+  "Thread | shadow": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 81,
+   "frames_exempt_transit": 11,
+   "frames_judged": 70,
+   "min_width_px": 2.751,
+   "min_width_frame": 437,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Thread | shadow.001": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 81,
+   "frames_exempt_transit": 11,
+   "frames_judged": 70,
+   "min_width_px": 2.751,
+   "min_width_frame": 437,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Thread | shadow.002": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 67,
+   "frames_exempt_transit": 11,
+   "frames_judged": 56,
+   "min_width_px": 2.728,
+   "min_width_frame": 2255,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Thread | shadow.003": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 67,
+   "frames_exempt_transit": 11,
+   "frames_judged": 56,
+   "min_width_px": 2.728,
+   "min_width_frame": 2255,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Thread | twist": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 81,
+   "frames_exempt_transit": 11,
+   "frames_judged": 70,
+   "min_width_px": 1.606,
+   "min_width_frame": 437,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Thread | twist.001": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 81,
+   "frames_exempt_transit": 11,
+   "frames_judged": 70,
+   "min_width_px": 1.606,
+   "min_width_frame": 437,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Thread | twist.002": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 67,
+   "frames_exempt_transit": 11,
+   "frames_judged": 56,
+   "min_width_px": 1.593,
+   "min_width_frame": 2255,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Thread | twist.003": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 67,
+   "frames_exempt_transit": 11,
+   "frames_judged": 56,
+   "min_width_px": 1.593,
+   "min_width_frame": 2255,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "From words to numbers": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 2748,
+   "frames_exempt_transit": 0,
+   "frames_judged": 2748,
+   "min_width_px": 16.877,
+   "min_width_frame": 1,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Thread | shadow#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 81,
+   "frames_exempt_transit": 11,
+   "frames_judged": 70,
+   "min_width_px": 2.751,
+   "min_width_frame": 437,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Thread | shadow.001#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 81,
+   "frames_exempt_transit": 11,
+   "frames_judged": 70,
+   "min_width_px": 2.751,
+   "min_width_frame": 437,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Thread | shadow.002#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 67,
+   "frames_exempt_transit": 11,
+   "frames_judged": 56,
+   "min_width_px": 2.728,
+   "min_width_frame": 2255,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Thread | shadow.003#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 67,
+   "frames_exempt_transit": 11,
+   "frames_judged": 56,
+   "min_width_px": 2.728,
+   "min_width_frame": 2255,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Thread | twist#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 81,
+   "frames_exempt_transit": 11,
+   "frames_judged": 70,
+   "min_width_px": 1.606,
+   "min_width_frame": 437,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Thread | twist.001#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 81,
+   "frames_exempt_transit": 11,
+   "frames_judged": 70,
+   "min_width_px": 1.606,
+   "min_width_frame": 437,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Thread | twist.002#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 67,
+   "frames_exempt_transit": 11,
+   "frames_judged": 56,
+   "min_width_px": 1.593,
+   "min_width_frame": 2255,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Thread | twist.003#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 67,
+   "frames_exempt_transit": 11,
+   "frames_judged": 56,
+   "min_width_px": 1.593,
+   "min_width_frame": 2255,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "From words to numbers#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 2748,
+   "frames_exempt_transit": 0,
+   "frames_judged": 2748,
+   "min_width_px": 16.877,
+   "min_width_frame": 1,
+   "frames_below": 0,
+   "spans_below": []
+  }
+ }
+}

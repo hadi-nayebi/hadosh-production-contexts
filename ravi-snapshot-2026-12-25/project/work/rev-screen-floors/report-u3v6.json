@@ -1,0 +1,1141 @@
+{
+ "label": "u3v6",
+ "ok": false,
+ "problems": [
+  "'Leader | galleon': line below 1.50 px: min width 1.193 px f205; 3 frames in 2 spans, first [[205, 205], [2462, 2463]]",
+  "'Arrowhead.006': head below 14.0 x 11.0 px: min length 13.876 px f1901, min base 11.677 px f1901; 1 frames in 1 spans, first [[1901, 1901]]",
+  "'Leader thread | carrack': line below 1.50 px: min width 1.238 px f2545; 1 frames in 1 spans, first [[2545, 2545]]",
+  "'Arrowhead.012': head below 14.0 x 11.0 px: min length 10.148 px f2552, min base 8.904 px f2552; 1 frames in 1 spans, first [[2552, 2552]]",
+  "'Leader thread | houseboat': line below 1.50 px: min width 1.424 px f2565; 1 frames in 1 spans, first [[2565, 2565]]",
+  "'Arrowhead.013': head below 14.0 x 11.0 px: min length 10.268 px f2562, min base 8.897 px f2562; 1 frames in 1 spans, first [[2562, 2562]]",
+  "'B035 | Copper line': line below 1.50 px: min width 1.399 px f2574; 1 frames in 1 spans, first [[2574, 2574]]"
+ ],
+ "excluded": {
+  "Ivy runners": "set dressing plant",
+  "Ivy runners.001": "set dressing plant",
+  "Ivy runners.002": "set dressing plant",
+  "Keyboard | cord": "set dressing cable",
+  "Models | fine keyline": "model outline inside the set, not a graphic line",
+  "B008 | Tray \u2022 fluted stoneware": "the tray itself",
+  "Walnut | stringing": "furniture inlay (set dressing), not a graphic line",
+  "Walnut | stringing.001": "furniture inlay (set dressing), not a graphic line",
+  "Carriage | stem": "typewriter prop parts",
+  "Carriage | stem inset": "typewriter prop parts",
+  "Reader | needle": "gauge prop needle",
+  "Reader | needle.001": "gauge prop needle",
+  "Focus ring": "camera prop part",
+  "Focus ring.001": "camera prop part",
+  "Key | stem": "typewriter prop parts",
+  "Focus ring.002": "camera prop part",
+  "Key | stem.001": "typewriter prop parts",
+  "Keeper | yoke": "camera prop part",
+  "Keeper | yoke.001": "camera prop part",
+  "Focus ring.003": "camera prop part",
+  "Focus ring.004": "camera prop part",
+  "Focus ring.005": "camera prop part",
+  "Focus ring.006": "camera prop part",
+  "Focus ring.007": "camera prop part",
+  "Focus ring.008": "camera prop part",
+  "Focus ring.009": "camera prop part",
+  "Focus ring.010": "camera prop part",
+  "Focus ring.011": "camera prop part",
+  "Focus ring.012": "camera prop part",
+  "Focus ring.013": "camera prop part",
+  "Ivy runners#2": "set dressing plant",
+  "Ivy runners.001#2": "set dressing plant",
+  "Ivy runners.002#2": "set dressing plant",
+  "Keyboard | cord#2": "set dressing cable",
+  "Focus ring#2": "camera prop part",
+  "Focus ring.001#2": "camera prop part",
+  "Focus ring.002#2": "camera prop part",
+  "Keeper | yoke#2": "camera prop part",
+  "Keeper | yoke.001#2": "camera prop part",
+  "Focus ring.003#2": "camera prop part",
+  "Focus ring.004#2": "camera prop part",
+  "Focus ring.005#2": "camera prop part",
+  "Focus ring.006#2": "camera prop part",
+  "Focus ring.007#2": "camera prop part",
+  "Focus ring.008#2": "camera prop part",
+  "Focus ring.009#2": "camera prop part",
+  "Focus ring.010#2": "camera prop part",
+  "Focus ring.011#2": "camera prop part",
+  "Focus ring.012#2": "camera prop part",
+  "Focus ring.013#2": "camera prop part"
+ },
+ "frame_step": 1,
+ "stats": {
+  "Echo | opening": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Echo | fork": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Echo | fork.001": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Echo | junction": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Ray": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Ray.001": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Ray.002": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Ray.003": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Ray.004": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Ray.005": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "From words to numbers": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 4084,
+   "frames_exempt_transit": 0,
+   "frames_judged": 4084,
+   "min_width_px": 25.414,
+   "min_width_frame": 169,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Direction | head": {
+   "kind": "head",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_length_px": null,
+   "min_base_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B004 | A single idea": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B005 | Alternative 1.1": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B005 | Alternative 1.2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B005 | Alternative 1.3": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B005 | Alternative 1.4": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B005 | Alternative 1.5": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B005 | Alternative 1.6": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B005 | Alternative 2.1": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B005 | Alternative 2.2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B005 | Alternative 2.3": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B005 | Alternative 2.4": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B005 | Alternative 2.5": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B005 | Alternative 2.6": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B005 | Junction": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B016 | shaft": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B016 | shaft.001": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B016 | arrowhead": {
+   "kind": "head",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_length_px": null,
+   "min_base_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B016 | arrowhead.001": {
+   "kind": "head",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_length_px": null,
+   "min_base_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B016 | arrowhead.002": {
+   "kind": "head",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_length_px": null,
+   "min_base_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Major axis": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 3986,
+   "frames_exempt_transit": 6,
+   "frames_judged": 3980,
+   "min_width_px": 1.983,
+   "min_width_frame": 105,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Major axis.001": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 3977,
+   "frames_exempt_transit": 0,
+   "frames_judged": 3977,
+   "min_width_px": 2.699,
+   "min_width_frame": 170,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Leader | galleon": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 2267,
+   "frames_exempt_transit": 8,
+   "frames_judged": 2259,
+   "min_width_px": 1.193,
+   "min_width_frame": 205,
+   "frames_below": 3,
+   "spans_below": [
+    [
+     205,
+     205
+    ],
+    [
+     2462,
+     2463
+    ]
+   ]
+  },
+  "Arrowhead": {
+   "kind": "head",
+   "frame_step": 1,
+   "frames_drawn": 102,
+   "frames_exempt_transit": 15,
+   "frames_judged": 87,
+   "min_length_px": 14.535,
+   "min_length_frame": 464,
+   "min_base_px": 28.665,
+   "min_base_frame": 550,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Arrowhead.001": {
+   "kind": "head",
+   "frame_step": 1,
+   "frames_drawn": 66,
+   "frames_exempt_transit": 15,
+   "frames_judged": 51,
+   "min_length_px": 19.567,
+   "min_length_frame": 586,
+   "min_base_px": 32.624,
+   "min_base_frame": 636,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Shaft | galleon": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 2709,
+   "frames_exempt_transit": 0,
+   "frames_judged": 2709,
+   "min_width_px": 2.052,
+   "min_width_frame": 1376,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Arrowhead.002": {
+   "kind": "head",
+   "frame_step": 1,
+   "frames_drawn": 2709,
+   "frames_exempt_transit": 2,
+   "frames_judged": 2707,
+   "min_length_px": 17.167,
+   "min_length_frame": 1378,
+   "min_base_px": 14.131,
+   "min_base_frame": 1378,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Shaft | yacht": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 2691,
+   "frames_exempt_transit": 0,
+   "frames_judged": 2691,
+   "min_width_px": 2.052,
+   "min_width_frame": 1394,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Arrowhead.003": {
+   "kind": "head",
+   "frame_step": 1,
+   "frames_drawn": 2691,
+   "frames_exempt_transit": 2,
+   "frames_judged": 2689,
+   "min_length_px": 17.163,
+   "min_length_frame": 1396,
+   "min_base_px": 14.013,
+   "min_base_frame": 1396,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Shaft | runabout": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 2673,
+   "frames_exempt_transit": 0,
+   "frames_judged": 2673,
+   "min_width_px": 2.052,
+   "min_width_frame": 1412,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Arrowhead.004": {
+   "kind": "head",
+   "frame_step": 1,
+   "frames_drawn": 2673,
+   "frames_exempt_transit": 2,
+   "frames_judged": 2671,
+   "min_length_px": 17.236,
+   "min_length_frame": 1414,
+   "min_base_px": 14.142,
+   "min_base_frame": 1414,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Shaft | canoe": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 2195,
+   "frames_exempt_transit": 0,
+   "frames_judged": 2195,
+   "min_width_px": 2.052,
+   "min_width_frame": 1890,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Arrowhead.005": {
+   "kind": "head",
+   "frame_step": 1,
+   "frames_drawn": 2195,
+   "frames_exempt_transit": 2,
+   "frames_judged": 2193,
+   "min_length_px": 14.08,
+   "min_length_frame": 1892,
+   "min_base_px": 11.681,
+   "min_base_frame": 1892,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Shaft | kayak": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 2186,
+   "frames_exempt_transit": 0,
+   "frames_judged": 2186,
+   "min_width_px": 2.052,
+   "min_width_frame": 1899,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Arrowhead.006": {
+   "kind": "head",
+   "frame_step": 1,
+   "frames_drawn": 2186,
+   "frames_exempt_transit": 2,
+   "frames_judged": 2184,
+   "min_length_px": 13.876,
+   "min_length_frame": 1901,
+   "min_base_px": 11.677,
+   "min_base_frame": 1901,
+   "frames_below": 1,
+   "spans_below": [
+    [
+     1901,
+     1901
+    ]
+   ]
+  },
+  "Shaft | coracle": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 1585,
+   "frames_exempt_transit": 0,
+   "frames_judged": 1585,
+   "min_width_px": 2.049,
+   "min_width_frame": 2500,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Arrowhead.007": {
+   "kind": "head",
+   "frame_step": 1,
+   "frames_drawn": 1585,
+   "frames_exempt_transit": 2,
+   "frames_judged": 1583,
+   "min_length_px": 17.46,
+   "min_length_frame": 2502,
+   "min_base_px": 14.105,
+   "min_base_frame": 2502,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Shaft | longship": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 1575,
+   "frames_exempt_transit": 0,
+   "frames_judged": 1575,
+   "min_width_px": 2.021,
+   "min_width_frame": 2510,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Arrowhead.008": {
+   "kind": "head",
+   "frame_step": 1,
+   "frames_drawn": 1575,
+   "frames_exempt_transit": 2,
+   "frames_judged": 1573,
+   "min_length_px": 15.944,
+   "min_length_frame": 2512,
+   "min_base_px": 14.101,
+   "min_base_frame": 2512,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Shaft | trireme": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 1565,
+   "frames_exempt_transit": 0,
+   "frames_judged": 1565,
+   "min_width_px": 2.016,
+   "min_width_frame": 2520,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Arrowhead.009": {
+   "kind": "head",
+   "frame_step": 1,
+   "frames_drawn": 1565,
+   "frames_exempt_transit": 2,
+   "frames_judged": 1563,
+   "min_length_px": 15.831,
+   "min_length_frame": 2522,
+   "min_base_px": 14.099,
+   "min_base_frame": 2522,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Shaft | carrack": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 1555,
+   "frames_exempt_transit": 0,
+   "frames_judged": 1555,
+   "min_width_px": 2.05,
+   "min_width_frame": 2530,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Arrowhead.010": {
+   "kind": "head",
+   "frame_step": 1,
+   "frames_drawn": 1555,
+   "frames_exempt_transit": 2,
+   "frames_judged": 1553,
+   "min_length_px": 16.593,
+   "min_length_frame": 2532,
+   "min_base_px": 14.085,
+   "min_base_frame": 2532,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Leader thread | carrack": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 1544,
+   "frames_exempt_transit": 4,
+   "frames_judged": 1540,
+   "min_width_px": 1.238,
+   "min_width_frame": 2545,
+   "frames_below": 1,
+   "spans_below": [
+    [
+     2545,
+     2545
+    ]
+   ]
+  },
+  "Shaft | hovercraft": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 1545,
+   "frames_exempt_transit": 0,
+   "frames_judged": 1545,
+   "min_width_px": 2.053,
+   "min_width_frame": 2540,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Arrowhead.011": {
+   "kind": "head",
+   "frame_step": 1,
+   "frames_drawn": 1545,
+   "frames_exempt_transit": 2,
+   "frames_judged": 1543,
+   "min_length_px": 17.124,
+   "min_length_frame": 2542,
+   "min_base_px": 14.066,
+   "min_base_frame": 2542,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Shaft | houseboat": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 1535,
+   "frames_exempt_transit": 0,
+   "frames_judged": 1535,
+   "min_width_px": 2.021,
+   "min_width_frame": 2550,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Arrowhead.012": {
+   "kind": "head",
+   "frame_step": 1,
+   "frames_drawn": 1535,
+   "frames_exempt_transit": 2,
+   "frames_judged": 1533,
+   "min_length_px": 10.148,
+   "min_length_frame": 2552,
+   "min_base_px": 8.904,
+   "min_base_frame": 2552,
+   "frames_below": 1,
+   "spans_below": [
+    [
+     2552,
+     2552
+    ]
+   ]
+  },
+  "Leader thread | houseboat": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 1524,
+   "frames_exempt_transit": 4,
+   "frames_judged": 1520,
+   "min_width_px": 1.424,
+   "min_width_frame": 2565,
+   "frames_below": 1,
+   "spans_below": [
+    [
+     2565,
+     2565
+    ]
+   ]
+  },
+  "Shaft | speedboat": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 1525,
+   "frames_exempt_transit": 0,
+   "frames_judged": 1525,
+   "min_width_px": 2.028,
+   "min_width_frame": 2560,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Arrowhead.013": {
+   "kind": "head",
+   "frame_step": 1,
+   "frames_drawn": 1525,
+   "frames_exempt_transit": 2,
+   "frames_judged": 1523,
+   "min_length_px": 10.268,
+   "min_length_frame": 2562,
+   "min_base_px": 8.897,
+   "min_base_frame": 2562,
+   "frames_below": 1,
+   "spans_below": [
+    [
+     2562,
+     2562
+    ]
+   ]
+  },
+  "Viewfinder corner": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 20,
+   "frames_exempt_transit": 7,
+   "frames_judged": 13,
+   "min_width_px": 4.19,
+   "min_width_frame": 2958,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Viewfinder corner.001": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 20,
+   "frames_exempt_transit": 7,
+   "frames_judged": 13,
+   "min_width_px": 4.19,
+   "min_width_frame": 2958,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Viewfinder corner.002": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 20,
+   "frames_exempt_transit": 7,
+   "frames_judged": 13,
+   "min_width_px": 4.19,
+   "min_width_frame": 2958,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Viewfinder corner.003": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 20,
+   "frames_exempt_transit": 7,
+   "frames_judged": 13,
+   "min_width_px": 4.19,
+   "min_width_frame": 2958,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B035 | Copper line": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 1515,
+   "frames_exempt_transit": 4,
+   "frames_judged": 1511,
+   "min_width_px": 1.399,
+   "min_width_frame": 2574,
+   "frames_below": 1,
+   "spans_below": [
+    [
+     2574,
+     2574
+    ]
+   ]
+  },
+  "Echo | opening#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Echo | fork#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Echo | fork.001#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Echo | junction#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Ray#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Ray.001#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Ray.002#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Ray.003#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Ray.004#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Ray.005#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "From words to numbers#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 4084,
+   "frames_exempt_transit": 0,
+   "frames_judged": 4084,
+   "min_width_px": 25.414,
+   "min_width_frame": 169,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B004 | A single idea#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B005 | Alternative 1.1#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B005 | Alternative 1.2#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B005 | Alternative 1.3#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B005 | Alternative 1.4#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B005 | Alternative 1.5#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B005 | Alternative 1.6#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B005 | Alternative 2.1#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B005 | Alternative 2.2#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B005 | Alternative 2.3#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B005 | Alternative 2.4#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B005 | Alternative 2.5#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B005 | Alternative 2.6#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "B005 | Junction#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 0,
+   "frames_exempt_transit": 0,
+   "frames_judged": 0,
+   "min_width_px": null,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Viewfinder corner#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 20,
+   "frames_exempt_transit": 7,
+   "frames_judged": 13,
+   "min_width_px": 4.19,
+   "min_width_frame": 2958,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Viewfinder corner.001#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 20,
+   "frames_exempt_transit": 7,
+   "frames_judged": 13,
+   "min_width_px": 4.19,
+   "min_width_frame": 2958,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Viewfinder corner.002#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 20,
+   "frames_exempt_transit": 7,
+   "frames_judged": 13,
+   "min_width_px": 4.19,
+   "min_width_frame": 2958,
+   "frames_below": 0,
+   "spans_below": []
+  },
+  "Viewfinder corner.003#2": {
+   "kind": "line",
+   "frame_step": 1,
+   "frames_drawn": 20,
+   "frames_exempt_transit": 7,
+   "frames_judged": 13,
+   "min_width_px": 4.19,
+   "min_width_frame": 2958,
+   "frames_below": 0,
+   "spans_below": []
+  }
+ }
+}

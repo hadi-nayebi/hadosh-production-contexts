@@ -1,0 +1,84 @@
+cpulock: normal waited 47.8s
+== u3v6 Leader | galleon
+  f203 pres=1 a=1.000 frac=0.030 drawn=True ex=True judged=False val=nan scale=[0.03 0.03 0.03]
+  f204 pres=1 a=1.000 frac=0.326 drawn=True ex=True judged=False val=nan scale=[0.3264 0.3264 0.3264]
+  f205 pres=1 a=1.000 frac=0.569 drawn=True ex=False judged=True val=1.193 scale=[0.5689 0.5689 0.5689]
+  f206 pres=1 a=1.000 frac=0.757 drawn=True ex=False judged=True val=1.620 scale=[0.7575 0.7575 0.7575]
+  f207 pres=1 a=1.000 frac=0.892 drawn=True ex=False judged=True val=1.943 scale=[0.8922 0.8922 0.8922]
+  f2460 pres=1 a=1.000 frac=0.865 drawn=True ex=False judged=True val=1.878 scale=[0.8648 0.8648 0.8648]
+  f2461 pres=1 a=1.000 frac=0.774 drawn=True ex=False judged=True val=1.680 scale=[0.7742 0.7742 0.7742]
+  f2462 pres=1 a=1.000 frac=0.670 drawn=True ex=False judged=True val=1.453 scale=[0.67 0.67 0.67]
+  f2463 pres=1 a=1.000 frac=0.558 drawn=True ex=False judged=True val=1.208 scale=[0.5576 0.5576 0.5576]
+  f2464 pres=1 a=1.000 frac=0.442 drawn=True ex=True judged=False val=nan scale=[0.4424 0.4424 0.4424]
+  f2465 pres=1 a=1.000 frac=0.330 drawn=True ex=True judged=False val=nan scale=[0.33 0.33 0.33]
+  ramp run around: f2458-f2469 (12 frames), drawn span frames 2267
+== u3v6 Arrowhead.006
+  f1897 pres=1 a=1.000 frac=0.000 drawn=False ex=False judged=False val=nan base=nan scale=[0. 0. 0.]
+  f1899 pres=1 a=1.000 frac=0.037 drawn=True ex=True judged=False val=nan base=nan scale=[0.037 0.037 0.037]
+  f1900 pres=1 a=1.000 frac=0.259 drawn=True ex=True judged=False val=nan base=nan scale=[0.2593 0.2593 0.2593]
+  f1901 pres=1 a=1.000 frac=0.500 drawn=True ex=False judged=True val=13.876 base=11.68 scale=[0.5 0.5 0.5]
+  f1902 pres=1 a=1.000 frac=0.741 drawn=True ex=False judged=True val=20.503 base=17.29 scale=[0.7407 0.7407 0.7407]
+  f1903 pres=1 a=1.000 frac=0.926 drawn=True ex=False judged=True val=25.550 base=21.59 scale=[0.9259 0.9259 0.9259]
+  f1905 pres=1 a=1.000 frac=1.000 drawn=True ex=False judged=True val=27.397 base=23.24 scale=[1. 1. 1.]
+  ramp run around: f1899-f1903 (5 frames), drawn span frames 2186
+== u3v6 Leader thread | carrack
+  f2541 pres=1 a=1.000 frac=0.034 drawn=True ex=True judged=False val=nan scale=[0.0343 0.0343 0.0343]
+  f2543 pres=1 a=1.000 frac=0.259 drawn=True ex=True judged=False val=nan scale=[0.2593 0.2593 0.2593]
+  f2544 pres=1 a=1.000 frac=0.417 drawn=True ex=True judged=False val=nan scale=[0.417 0.417 0.417]
+  f2545 pres=1 a=1.000 frac=0.583 drawn=True ex=False judged=True val=1.238 scale=[0.583 0.583 0.583]
+  f2546 pres=1 a=1.000 frac=0.741 drawn=True ex=False judged=True val=1.568 scale=[0.7407 0.7407 0.7407]
+  f2547 pres=1 a=1.000 frac=0.874 drawn=True ex=False judged=True val=1.845 scale=[0.8738 0.8738 0.8738]
+  f2550 pres=1 a=1.000 frac=1.000 drawn=True ex=False judged=True val=2.106 scale=[1. 1. 1.]
+  ramp run around: f2541-f2548 (8 frames), drawn span frames 1544
+== u3v6 Arrowhead.012
+  f2548 pres=1 a=1.000 frac=0.000 drawn=False ex=False judged=False val=nan base=nan scale=[0. 0. 0.]
+  f2550 pres=1 a=1.000 frac=0.037 drawn=True ex=True judged=False val=nan base=nan scale=[0.037 0.037 0.037]
+  f2551 pres=1 a=1.000 frac=0.259 drawn=True ex=True judged=False val=nan base=nan scale=[0.2593 0.2593 0.2593]
+  f2552 pres=1 a=1.000 frac=0.500 drawn=True ex=False judged=True val=10.148 base=8.90 scale=[0.5 0.5 0.5]
+  f2553 pres=1 a=1.000 frac=0.741 drawn=True ex=False judged=True val=15.153 base=13.23 scale=[0.7407 0.7407 0.7407]
+  f2554 pres=1 a=1.000 frac=0.926 drawn=True ex=False judged=True val=19.111 base=16.60 scale=[0.9259 0.9259 0.9259]
+  f2556 pres=1 a=1.000 frac=1.000 drawn=True ex=False judged=True val=21.039 base=18.10 scale=[1. 1. 1.]
+  ramp run around: f2550-f2554 (5 frames), drawn span frames 1535
+== u3v6 Leader thread | houseboat
+  f2561 pres=1 a=1.000 frac=0.034 drawn=True ex=True judged=False val=nan scale=[0.0343 0.0343 0.0423]
+  f2563 pres=1 a=1.000 frac=0.259 drawn=True ex=True judged=False val=nan scale=[0.2593 0.2593 0.3199]
+  f2564 pres=1 a=1.000 frac=0.417 drawn=True ex=True judged=False val=nan scale=[0.417  0.417  0.5145]
+  f2565 pres=1 a=1.000 frac=0.583 drawn=True ex=False judged=True val=1.424 scale=[0.583  0.583  0.7193]
+  f2566 pres=1 a=1.000 frac=0.741 drawn=True ex=False judged=True val=1.809 scale=[0.7407 0.7407 0.9139]
+  f2567 pres=1 a=1.000 frac=0.874 drawn=True ex=False judged=True val=2.134 scale=[0.8738 0.8738 1.0781]
+  ramp run around: f2561-f2568 (8 frames), drawn span frames 1524
+== u3v6 Arrowhead.013
+  f2558 pres=1 a=1.000 frac=0.000 drawn=False ex=False judged=False val=nan base=nan scale=[0. 0. 0.]
+  f2560 pres=1 a=1.000 frac=0.037 drawn=True ex=True judged=False val=nan base=nan scale=[0.037 0.037 0.037]
+  f2561 pres=1 a=1.000 frac=0.259 drawn=True ex=True judged=False val=nan base=nan scale=[0.2593 0.2593 0.2593]
+  f2562 pres=1 a=1.000 frac=0.500 drawn=True ex=False judged=True val=10.268 base=8.90 scale=[0.5 0.5 0.5]
+  f2563 pres=1 a=1.000 frac=0.741 drawn=True ex=False judged=True val=15.324 base=13.22 scale=[0.7407 0.7407 0.7407]
+  f2564 pres=1 a=1.000 frac=0.926 drawn=True ex=False judged=True val=19.316 base=16.58 scale=[0.9259 0.9259 0.9259]
+  ramp run around: f2560-f2564 (5 frames), drawn span frames 1525
+== u3v6 B035 | Copper line
+  f2570 pres=1 a=1.000 frac=0.034 drawn=True ex=True judged=False val=nan scale=[0.0343 0.0343 0.0029]
+  f2572 pres=1 a=1.000 frac=0.259 drawn=True ex=True judged=False val=nan scale=[0.2593 0.2593 0.0216]
+  f2573 pres=1 a=1.000 frac=0.417 drawn=True ex=True judged=False val=nan scale=[0.417  0.417  0.0348]
+  f2574 pres=1 a=1.000 frac=0.583 drawn=True ex=False judged=True val=1.399 scale=[0.583  0.583  0.0486]
+  f2575 pres=1 a=1.000 frac=0.741 drawn=True ex=False judged=True val=1.776 scale=[0.7407 0.7407 0.0618]
+  f2576 pres=1 a=1.000 frac=0.874 drawn=True ex=False judged=True val=2.093 scale=[0.8738 0.8738 0.0729]
+  f2580 pres=1 a=1.000 frac=1.000 drawn=True ex=False judged=True val=2.394 scale=[1.     1.     0.0834]
+  ramp run around: f2570-f2577 (8 frames), drawn span frames 1515
+== u2gen Order | leader
+  f1580 pres=1 a=1.000 frac=0.171 drawn=True ex=True judged=False val=nan scale=[0.1713 0.1713 0.1713]
+  f1583 pres=1 a=1.000 frac=0.383 drawn=True ex=True judged=False val=nan scale=[0.3826 0.3826 0.3826]
+  f1584 pres=1 a=1.000 frac=0.461 drawn=True ex=True judged=False val=nan scale=[0.4606 0.4606 0.4606]
+  f1585 pres=1 a=1.000 frac=0.539 drawn=True ex=False judged=True val=1.220 scale=[0.5394 0.5394 0.5394]
+  f1586 pres=1 a=1.000 frac=0.617 drawn=True ex=False judged=True val=1.396 scale=[0.6174 0.6174 0.6174]
+  f1587 pres=1 a=1.000 frac=0.693 drawn=True ex=False judged=True val=1.567 scale=[0.6928 0.6928 0.6928]
+  f1588 pres=1 a=1.000 frac=0.764 drawn=True ex=False judged=True val=1.728 scale=[0.7638 0.7638 0.7638]
+  f1590 pres=1 a=1.000 frac=0.886 drawn=True ex=False judged=True val=2.004 scale=[0.8857 0.8857 0.8857]
+  f2444 pres=1 a=1.000 frac=0.945 drawn=True ex=False judged=True val=2.137 scale=[0.9446 0.9446 0.9446]
+  f2446 pres=1 a=1.000 frac=0.802 drawn=True ex=False judged=True val=1.814 scale=[0.8018 0.8018 0.8018]
+  f2447 pres=1 a=1.000 frac=0.708 drawn=True ex=False judged=True val=1.602 scale=[0.7085 0.7085 0.7085]
+  f2448 pres=1 a=1.000 frac=0.606 drawn=True ex=False judged=True val=1.371 scale=[0.6064 0.6064 0.6064]
+  f2449 pres=1 a=1.000 frac=0.500 drawn=True ex=False judged=True val=1.130 scale=[0.5 0.5 0.5]
+  f2450 pres=1 a=1.000 frac=0.394 drawn=True ex=True judged=False val=nan scale=[0.3936 0.3936 0.3936]
+  f2451 pres=1 a=1.000 frac=0.292 drawn=True ex=True judged=False val=nan scale=[0.2915 0.2915 0.2915]
+  f2453 pres=1 a=1.000 frac=0.118 drawn=True ex=True judged=False val=nan scale=[0.1181 0.1181 0.1181]
+  ramp run around: f2443-f2455 (13 frames), drawn span frames 879

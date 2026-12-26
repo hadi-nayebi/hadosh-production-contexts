@@ -1,0 +1,43 @@
+--- T1 draft/still with no CI file
+FILM GATE OK (draft u9 c01): Blender does not wait on code tests; code tests: no readable ci-last.json (FileNotFoundError) - information only
+rc=0
+FILM GATE OK (still u9 c01): Blender does not wait on code tests; code tests: no readable ci-last.json (FileNotFoundError) - information only
+rc=0
+--- T2 corrupt ci-last
+FILM GATE OK (draft u9 c01): Blender does not wait on code tests; code tests: no readable ci-last.json (JSONDecodeError) - information only
+rc=0
+--- T3 c01 passing checks via 'true'
+FILM CHECK u9 c01 every-frame-compare: PASS (rc 0)
+rc=0
+FILM CHECK u9 c02 every-frame-compare: FAIL (rc 1)
+c02 compare rc=1
+--- T4 deliver c01 (should admit)
+FILM GATE OK (deliver): 1 chunk(s) carry PASS film checks (draft-frames, every-frame-compare); copied to dest/a.mp4
+rc=0
+--- T5 deliver c02 failing (should refuse)
+DELIVERY REFUSED BY FILM GATE: u9 c02: film check every-frame-compare FAIL (rc 1)
+rc=4
+--- T6 swap MP4 content under c01 report (c02 bytes)
+FILM GATE OK (deliver): 1 chunk(s) carry PASS film checks (draft-frames, every-frame-compare); copied to dest/c.mp4
+rc=0
+FAILINGPICTURE
+--- T7 joined: c01 + c02 with c02 report deleted
+FILM GATE OK (deliver): 1 chunk(s) carry PASS film checks (draft-frames, every-frame-compare); copied to dest/j.mp4; not judged (no draft report, earlier locked parts): /tmp/fg2/out/c02.mp4
+rc=0
+--- T8 joined with relative parts, deliver from another cwd
+DELIVERY REFUSED BY FILM GATE: joined report /tmp/fg/out/r.mp4.report.json has no part with a draft report - nothing to judge
+rc=4
+--- T9 chunk report without blend_sha256
+FILM GATE OK (deliver): 1 chunk(s) carry PASS film checks (draft-frames, every-frame-compare); copied to dest/n.mp4
+rc=0
+--- T10 unit path traversal
+FILM GATE OK (deliver): 1 chunk(s) carry PASS film checks (draft-frames, every-frame-compare); copied to dest/p.mp4
+rc=0
+--- T11 corrupt film-checks
+DELIVERY REFUSED BY FILM GATE: u9 c01: /tmp/fg2/draft/u9/c01/film-checks.json unreadable (JSONDecodeError)
+rc=4
+--- T12 redraw (manifest change) after PASS
+DELIVERY REFUSED BY FILM GATE: u9 c01: assembled from blend aaaaaaaaaaaa but its frames were drawn from bbbbbbbbbbbb; u9 c01: film check draft-frames PASS belongs to an older draft of this chunk - rerun it; u9 c01: film check every-frame-compare PASS belongs to an older draft of this chunk - rerun it
+rc=4
+--- T13 env override attempt
+DELIVERY REFUSED BY FILM GATE: draft report unreadable: /tmp/fg2/out/c02.mp4.report.json (FileNotFoundError)

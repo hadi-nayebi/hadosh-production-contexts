@@ -1,0 +1,74 @@
+{
+ "_status": "filled U3-SPEC-FILL Dec 25 2026 from accepted v6 dump (check_dump PASS, 4084 frames); owned TODO rows name their job",
+ "order": [
+  "render",
+  "sets",
+  "assets",
+  "dictionary_rig",
+  "layout",
+  "anim",
+  "look",
+  "camera",
+  "sound",
+  "u3-hide-render",
+  "fades",
+  "arrows",
+  "leaders",
+  "boats_map",
+  "intended-differences"
+ ],
+ "new_layers_vs_u2": {
+  "arrows": "P1/P2/P5c seat + world sizing",
+  "leaders": "P3/P4 Stretch To leaders, shadow off",
+  "boats_map": "P5a story XY, no camera input",
+  "builder_support": "kit/arrow_seat.py, kit/leader_rig.py, kit/world_sizing.py merged into kit/ (kit-staging retired); build_unit layer wiring is GEN work"
+ },
+ "reference": {
+  "blend": "unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v6.blend",
+  "sha256": "a61a5be80de42cdcf7fe87afacce37402bce094fe0b8551ccb2f9c2fd44a3c7a",
+  "movie": "unit3-ravi-v3/deliver/Unit-03-Ravi-v6.mp4"
+ },
+ "inputs": {
+  "unit3-build/dump/dump-v6.json": "07dfc496b348c4a52d5ff91fc6da799321adf50ddee311cafb882ea81e328570",
+  "unit3-build/dump/keys-v6.json": "56436cb3d8d22fbfcdfea9e4b7924c8b54d8be0bd200fbb02eb109b828ba5df5",
+  "unit3-build/dump/extras-v6.json": "4988d0bff0b5a9f73d6dc394b26bc67522c3a43346bb0190b2e08b98ec50e8d4",
+  "unit3-build/dump/geom-v6.json": "5c6e51f1fcfc56643bdd6212f6559266371f2d3072998ed04fecec330b2710bf",
+  "unit3-build/dump/sdna-v6.json": "f63dcd2ec060bc5fdb7a9e692747d325b5a5c5310d604defbb248ef28cf42e98",
+  "unit3-build/dump/v6.json": "f537422b912469ccd967112f0aa0b4af77ded5730bcac6ae959f127a0d14fcd4",
+  "unit3-build/dump/v6.mw.f32": "4d9ad7e386f235dc7a14395a947860cc33e21e6e1eed0ec18c3de3cbb81195c0",
+  "unit3-build/dump/v6.col.f32": "08a5b11d991462fbf21694f8458b1d58769572928de9f9a5677660fa5d99cddc",
+  "unit3-build/dump/v6.pres.u8": "3fff0c5fcd303f0373ff67ffd2b9c7b0005976556d056c5b83492263a2d77462",
+  "unit3-build/dump/v6.ch.f32": "4709eafaed3b2a1c95333f481829b5a3090f2598df2373dbdf1d22fd868ae870",
+  "unit3-build/spec/sets.json": "7d2d10a1049fcf7cf5c8f39d3e8fdf0f883b86db45e288f90692c9a0a2e8c18e",
+  "unit1-final/work/snd/03/strips.json": "c2e8e26df6befd4e6a820011acde3b78224e9522f77a826ba8bdb622e2f11731",
+  "unit3-ravi-v2/work/audio/u3-v2.json": "4eb99dc5dd120cf65d5bc03d87ab143696e554db8178b074be3c1c317d72c854"
+ },
+ "counts": {
+  "objects": 1626,
+  "kept": 1549,
+  "groups": {
+   "deleted:leftover": 77,
+   "rigged_assets:dictionary": 39,
+   "static_set": 626,
+   "u3_props:03.01   /   Inherited size register": 246,
+   "u3_props:03.02   /   Size and history": 62,
+   "u3_props:03.03   /   Place the boats": 193,
+   "u3_props:03.04   /   Direction and comparison": 351,
+   "u3_props:05  •  Terminal & keyboard": 2,
+   "u3_props:06  •  B007   /   The idea": 1,
+   "u3_props:07  •  B001–03   /   The task": 2,
+   "u3_props:B021 | hull": 15,
+   "u3_props:B021 | paper": 7,
+   "u3_props:Scene Collection": 4,
+   "unit_camera": 1
+  },
+  "anim_channels": 610,
+  "static": 411,
+  "look": 847,
+  "decimated_channels": 96,
+  "hide_objects": 802,
+  "always_visible": 675,
+  "always_hidden": 72,
+  "delta_objects": 16
+ }
+}
