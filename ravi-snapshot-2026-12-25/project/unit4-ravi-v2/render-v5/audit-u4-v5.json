@@ -1,0 +1,507 @@
+{
+ "frames": [
+  1,
+  1962
+ ],
+ "checks": [
+  {
+   "code": "W4",
+   "ok": false,
+   "msg": "02 | enamel is parented to the camera"
+  },
+  {
+   "code": "W4",
+   "ok": false,
+   "msg": "B040 is parented to the camera"
+  },
+  {
+   "code": "W4",
+   "ok": false,
+   "msg": "Flash is parented to the camera"
+  },
+  {
+   "code": "W4",
+   "ok": false,
+   "msg": "Ink | 02 is parented to the camera"
+  },
+  {
+   "code": "W4",
+   "ok": false,
+   "msg": "Shutter blade is parented to the camera"
+  },
+  {
+   "code": "W4",
+   "ok": false,
+   "msg": "Shutter blade.001 is parented to the camera"
+  },
+  {
+   "code": "W4",
+   "ok": false,
+   "msg": "Tag | 02 is parented to the camera"
+  },
+  {
+   "code": "W4",
+   "ok": false,
+   "msg": "Viewfinder corner is parented to the camera"
+  },
+  {
+   "code": "W4",
+   "ok": false,
+   "msg": "Viewfinder corner.001 is parented to the camera"
+  },
+  {
+   "code": "W4",
+   "ok": false,
+   "msg": "Viewfinder corner.002 is parented to the camera"
+  },
+  {
+   "code": "W4",
+   "ok": false,
+   "msg": "Viewfinder corner.003 is parented to the camera"
+  },
+  {
+   "code": "W1",
+   "ok": false,
+   "msg": "02 | enamel rides with the camera on 72 of 72 moving steps (f4-1962): placed in front of the camera, not in the world"
+  },
+  {
+   "code": "W2",
+   "ok": false,
+   "msg": "B036 | Speedboat coordinates turns with the camera on 27 of 45 turning steps (not text)"
+  },
+  {
+   "code": "W1",
+   "ok": false,
+   "msg": "B040 rides with the camera on 72 of 72 moving steps (f4-1962): placed in front of the camera, not in the world"
+  },
+  {
+   "code": "W2",
+   "ok": false,
+   "msg": "B040 turns with the camera on 45 of 45 turning steps (not text)"
+  },
+  {
+   "code": "W2",
+   "ok": false,
+   "msg": "Coordinates | ink.001 turns with the camera on 27 of 45 turning steps (not text)"
+  },
+  {
+   "code": "W1",
+   "ok": false,
+   "msg": "Flash rides with the camera on 72 of 72 moving steps (f4-1962): placed in front of the camera, not in the world"
+  },
+  {
+   "code": "W2",
+   "ok": false,
+   "msg": "Flash turns with the camera on 45 of 45 turning steps (not text)"
+  },
+  {
+   "code": "W2",
+   "ok": false,
+   "msg": "Glaze | houseboat turns with the camera on 26 of 45 turning steps (not text)"
+  },
+  {
+   "code": "W2",
+   "ok": false,
+   "msg": "Glaze | speedboat turns with the camera on 26 of 45 turning steps (not text)"
+  },
+  {
+   "code": "W1",
+   "ok": false,
+   "msg": "Ink | 02 rides with the camera on 72 of 72 moving steps (f4-1962): placed in front of the camera, not in the world"
+  },
+  {
+   "code": "W2",
+   "ok": false,
+   "msg": "Rim | houseboat turns with the camera on 26 of 45 turning steps (not text)"
+  },
+  {
+   "code": "W2",
+   "ok": false,
+   "msg": "Rim | speedboat turns with the camera on 26 of 45 turning steps (not text)"
+  },
+  {
+   "code": "W1",
+   "ok": false,
+   "msg": "Shutter blade rides with the camera on 72 of 72 moving steps (f4-1962): placed in front of the camera, not in the world"
+  },
+  {
+   "code": "W2",
+   "ok": false,
+   "msg": "Shutter blade turns with the camera on 45 of 45 turning steps (not text)"
+  },
+  {
+   "code": "W1",
+   "ok": false,
+   "msg": "Shutter blade.001 rides with the camera on 72 of 72 moving steps (f4-1962): placed in front of the camera, not in the world"
+  },
+  {
+   "code": "W2",
+   "ok": false,
+   "msg": "Shutter blade.001 turns with the camera on 45 of 45 turning steps (not text)"
+  },
+  {
+   "code": "W1",
+   "ok": false,
+   "msg": "Tag | 02 rides with the camera on 72 of 72 moving steps (f4-1962): placed in front of the camera, not in the world"
+  },
+  {
+   "code": "W2",
+   "ok": false,
+   "msg": "Third slot | , turns with the camera on 27 of 44 turning steps (not text)"
+  },
+  {
+   "code": "W2",
+   "ok": false,
+   "msg": "Third slot | 0 turns with the camera on 27 of 27 turning steps (not text)"
+  },
+  {
+   "code": "W2",
+   "ok": false,
+   "msg": "Third slot | 3 turns with the camera on 27 of 27 turning steps (not text)"
+  },
+  {
+   "code": "W2",
+   "ok": false,
+   "msg": "Third slot | 4 turns with the camera on 27 of 44 turning steps (not text)"
+  },
+  {
+   "code": "W1",
+   "ok": false,
+   "msg": "Viewfinder corner rides with the camera on 72 of 72 moving steps (f4-1962): placed in front of the camera, not in the world"
+  },
+  {
+   "code": "W2",
+   "ok": false,
+   "msg": "Viewfinder corner turns with the camera on 45 of 45 turning steps (not text)"
+  },
+  {
+   "code": "W1",
+   "ok": false,
+   "msg": "Viewfinder corner.001 rides with the camera on 72 of 72 moving steps (f4-1962): placed in front of the camera, not in the world"
+  },
+  {
+   "code": "W2",
+   "ok": false,
+   "msg": "Viewfinder corner.001 turns with the camera on 45 of 45 turning steps (not text)"
+  },
+  {
+   "code": "W1",
+   "ok": false,
+   "msg": "Viewfinder corner.002 rides with the camera on 72 of 72 moving steps (f4-1962): placed in front of the camera, not in the world"
+  },
+  {
+   "code": "W2",
+   "ok": false,
+   "msg": "Viewfinder corner.002 turns with the camera on 45 of 45 turning steps (not text)"
+  },
+  {
+   "code": "W1",
+   "ok": false,
+   "msg": "Viewfinder corner.003 rides with the camera on 72 of 72 moving steps (f4-1962): placed in front of the camera, not in the world"
+  },
+  {
+   "code": "W2",
+   "ok": false,
+   "msg": "Viewfinder corner.003 turns with the camera on 45 of 45 turning steps (not text)"
+  },
+  {
+   "code": "W2",
+   "ok": false,
+   "msg": "Word | houseboat turns with the camera on 26 of 45 turning steps (not text)"
+  },
+  {
+   "code": "W2",
+   "ok": false,
+   "msg": "Word | speedboat turns with the camera on 26 of 45 turning steps (not text)"
+  }
+ ],
+ "events": [],
+ "world": [
+  {
+   "name": "02 | enamel",
+   "text": true,
+   "moving_pairs": 72,
+   "pinned_pairs": 72,
+   "billboard_pairs": 45,
+   "verdict": "VIOLATION pinned"
+  },
+  {
+   "name": "B036 | Speedboat coordinates",
+   "text": false,
+   "moving_pairs": 72,
+   "pinned_pairs": 0,
+   "billboard_pairs": 27,
+   "verdict": "VIOLATION billboard"
+  },
+  {
+   "name": "B040",
+   "text": false,
+   "moving_pairs": 72,
+   "pinned_pairs": 72,
+   "billboard_pairs": 45,
+   "verdict": "VIOLATION pinned + billboard"
+  },
+  {
+   "name": "Coordinates | ink.001",
+   "text": false,
+   "moving_pairs": 72,
+   "pinned_pairs": 0,
+   "billboard_pairs": 27,
+   "verdict": "VIOLATION billboard"
+  },
+  {
+   "name": "Flash",
+   "text": false,
+   "moving_pairs": 72,
+   "pinned_pairs": 72,
+   "billboard_pairs": 45,
+   "verdict": "VIOLATION pinned + billboard"
+  },
+  {
+   "name": "Glaze | houseboat",
+   "text": false,
+   "moving_pairs": 72,
+   "pinned_pairs": 0,
+   "billboard_pairs": 26,
+   "verdict": "VIOLATION billboard"
+  },
+  {
+   "name": "Glaze | speedboat",
+   "text": false,
+   "moving_pairs": 72,
+   "pinned_pairs": 2,
+   "billboard_pairs": 26,
+   "verdict": "VIOLATION billboard"
+  },
+  {
+   "name": "Ink | ,",
+   "text": true,
+   "moving_pairs": 72,
+   "pinned_pairs": 0,
+   "billboard_pairs": 27,
+   "verdict": "OK-text (faces camera)"
+  },
+  {
+   "name": "Ink | ,.002",
+   "text": true,
+   "moving_pairs": 69,
+   "pinned_pairs": 0,
+   "billboard_pairs": 27,
+   "verdict": "OK-text (faces camera)"
+  },
+  {
+   "name": "Ink | 0",
+   "text": true,
+   "moving_pairs": 29,
+   "pinned_pairs": 0,
+   "billboard_pairs": 27,
+   "verdict": "OK-text (faces camera)"
+  },
+  {
+   "name": "Ink | 02",
+   "text": true,
+   "moving_pairs": 72,
+   "pinned_pairs": 72,
+   "billboard_pairs": 45,
+   "verdict": "VIOLATION pinned"
+  },
+  {
+   "name": "Ink | 2.001",
+   "text": true,
+   "moving_pairs": 72,
+   "pinned_pairs": 0,
+   "billboard_pairs": 27,
+   "verdict": "OK-text (faces camera)"
+  },
+  {
+   "name": "Ink | 3",
+   "text": true,
+   "moving_pairs": 29,
+   "pinned_pairs": 0,
+   "billboard_pairs": 27,
+   "verdict": "OK-text (faces camera)"
+  },
+  {
+   "name": "Ink | 4",
+   "text": true,
+   "moving_pairs": 69,
+   "pinned_pairs": 0,
+   "billboard_pairs": 27,
+   "verdict": "OK-text (faces camera)"
+  },
+  {
+   "name": "Ink | 6.001",
+   "text": true,
+   "moving_pairs": 72,
+   "pinned_pairs": 0,
+   "billboard_pairs": 27,
+   "verdict": "OK-text (faces camera)"
+  },
+  {
+   "name": "Ink | HOUSEBOAT",
+   "text": true,
+   "moving_pairs": 72,
+   "pinned_pairs": 0,
+   "billboard_pairs": 26,
+   "verdict": "OK-text (faces camera)"
+  },
+  {
+   "name": "Ink | SPEEDBOAT",
+   "text": true,
+   "moving_pairs": 72,
+   "pinned_pairs": 2,
+   "billboard_pairs": 26,
+   "verdict": "OK-text (faces camera)"
+  },
+  {
+   "name": "Ink | [",
+   "text": true,
+   "moving_pairs": 72,
+   "pinned_pairs": 0,
+   "billboard_pairs": 27,
+   "verdict": "OK-text (faces camera)"
+  },
+  {
+   "name": "Ink | ]",
+   "text": true,
+   "moving_pairs": 72,
+   "pinned_pairs": 0,
+   "billboard_pairs": 27,
+   "verdict": "OK-text (faces camera)"
+  },
+  {
+   "name": "Rim | houseboat",
+   "text": false,
+   "moving_pairs": 72,
+   "pinned_pairs": 0,
+   "billboard_pairs": 26,
+   "verdict": "VIOLATION billboard"
+  },
+  {
+   "name": "Rim | speedboat",
+   "text": false,
+   "moving_pairs": 72,
+   "pinned_pairs": 2,
+   "billboard_pairs": 26,
+   "verdict": "VIOLATION billboard"
+  },
+  {
+   "name": "Shutter blade",
+   "text": false,
+   "moving_pairs": 72,
+   "pinned_pairs": 72,
+   "billboard_pairs": 45,
+   "verdict": "VIOLATION pinned + billboard"
+  },
+  {
+   "name": "Shutter blade.001",
+   "text": false,
+   "moving_pairs": 72,
+   "pinned_pairs": 72,
+   "billboard_pairs": 45,
+   "verdict": "VIOLATION pinned + billboard"
+  },
+  {
+   "name": "Tag | 02",
+   "text": true,
+   "moving_pairs": 72,
+   "pinned_pairs": 72,
+   "billboard_pairs": 45,
+   "verdict": "VIOLATION pinned"
+  },
+  {
+   "name": "Third slot | ,",
+   "text": false,
+   "moving_pairs": 69,
+   "pinned_pairs": 0,
+   "billboard_pairs": 27,
+   "verdict": "VIOLATION billboard"
+  },
+  {
+   "name": "Third slot | 0",
+   "text": false,
+   "moving_pairs": 29,
+   "pinned_pairs": 0,
+   "billboard_pairs": 27,
+   "verdict": "VIOLATION billboard"
+  },
+  {
+   "name": "Third slot | 3",
+   "text": false,
+   "moving_pairs": 29,
+   "pinned_pairs": 0,
+   "billboard_pairs": 27,
+   "verdict": "VIOLATION billboard"
+  },
+  {
+   "name": "Third slot | 4",
+   "text": false,
+   "moving_pairs": 69,
+   "pinned_pairs": 0,
+   "billboard_pairs": 27,
+   "verdict": "VIOLATION billboard"
+  },
+  {
+   "name": "Viewfinder corner",
+   "text": false,
+   "moving_pairs": 72,
+   "pinned_pairs": 72,
+   "billboard_pairs": 45,
+   "verdict": "VIOLATION pinned + billboard"
+  },
+  {
+   "name": "Viewfinder corner.001",
+   "text": false,
+   "moving_pairs": 72,
+   "pinned_pairs": 72,
+   "billboard_pairs": 45,
+   "verdict": "VIOLATION pinned + billboard"
+  },
+  {
+   "name": "Viewfinder corner.002",
+   "text": false,
+   "moving_pairs": 72,
+   "pinned_pairs": 72,
+   "billboard_pairs": 45,
+   "verdict": "VIOLATION pinned + billboard"
+  },
+  {
+   "name": "Viewfinder corner.003",
+   "text": false,
+   "moving_pairs": 72,
+   "pinned_pairs": 72,
+   "billboard_pairs": 45,
+   "verdict": "VIOLATION pinned + billboard"
+  },
+  {
+   "name": "Word | houseboat",
+   "text": false,
+   "moving_pairs": 72,
+   "pinned_pairs": 0,
+   "billboard_pairs": 26,
+   "verdict": "VIOLATION billboard"
+  },
+  {
+   "name": "Word | speedboat",
+   "text": false,
+   "moving_pairs": 72,
+   "pinned_pairs": 2,
+   "billboard_pairs": 26,
+   "verdict": "VIOLATION billboard"
+  }
+ ],
+ "flags": [],
+ "result": "FAIL",
+ "failed": [
+  "W1",
+  "W2",
+  "W4"
+ ],
+ "options": {
+  "preset": null,
+  "refs": {},
+  "free": [],
+  "eval": "fcurve",
+  "source": "/home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v5-C5.blend"
+ }
+}
