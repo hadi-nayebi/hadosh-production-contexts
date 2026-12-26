@@ -1,0 +1,1091 @@
+{
+ "job": "U3-ASSETS",
+ "source": "/home/hatch/workspace/projects/section-zero-blender/unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v6.blend",
+ "source_sha256": "a61a5be80de42cdcf7fe87afacce37402bce094fe0b8551ccb2f9c2fd44a3c7a",
+ "output": "/home/hatch/workspace/projects/section-zero-blender/unit3-build/assets/u3_props.blend",
+ "output_sha256": "2119f67892461bed5610843cf9534e71c989f48337b675113389f452e8aa8231",
+ "members": 883,
+ "kept": 778,
+ "excluded": [
+  "Arrowhead",
+  "Arrowhead.001",
+  "Arrowhead.002",
+  "Arrowhead.003",
+  "Arrowhead.004",
+  "Arrowhead.005",
+  "Arrowhead.006",
+  "Arrowhead.007",
+  "Arrowhead.008",
+  "Arrowhead.009",
+  "Arrowhead.010",
+  "Arrowhead.011",
+  "Arrowhead.012",
+  "Arrowhead.013",
+  "B023 | Read history",
+  "B023 | Read history.001",
+  "B035 | Copper line",
+  "B035 | Tether",
+  "Grid \u2022 divisions",
+  "Grid \u2022 size and history",
+  "Head | canoe",
+  "Head | carrack",
+  "Head | coracle",
+  "Head | galleon",
+  "Head | houseboat",
+  "Head | hovercraft",
+  "Head | kayak",
+  "Head | longship",
+  "Head | runabout",
+  "Head | speedboat",
+  "Head | trireme",
+  "Head | yacht",
+  "History cue",
+  "History cue.001",
+  "History division",
+  "History division.001",
+  "History division.002",
+  "History division.003",
+  "History division.004",
+  "History division.005",
+  "History division.006",
+  "History division.007",
+  "History division.008",
+  "History division.009",
+  "Leader thread | carrack",
+  "Leader thread | houseboat",
+  "Leader | carrack",
+  "Leader | galleon",
+  "Leader | houseboat",
+  "Length | canoe",
+  "Length | carrack",
+  "Length | coracle",
+  "Length | galleon",
+  "Length | houseboat",
+  "Length | hovercraft",
+  "Length | kayak",
+  "Length | longship",
+  "Length | runabout",
+  "Length | speedboat",
+  "Length | trireme",
+  "Length | yacht",
+  "Major axis",
+  "Major axis.001",
+  "Porcelain pin.032",
+  "Porcelain pin.033",
+  "Shaft | canoe",
+  "Shaft | carrack",
+  "Shaft | coracle",
+  "Shaft | galleon",
+  "Shaft | houseboat",
+  "Shaft | hovercraft",
+  "Shaft | kayak",
+  "Shaft | longship",
+  "Shaft | runabout",
+  "Shaft | speedboat",
+  "Shaft | trireme",
+  "Shaft | yacht",
+  "Size division",
+  "Size division.001",
+  "Size division.002",
+  "Size division.003",
+  "Size division.004",
+  "Size division.005",
+  "Size division.006",
+  "Size division.007",
+  "Size division.008",
+  "Size division.009",
+  "Size division.010",
+  "Size division.011",
+  "Size division.012",
+  "Size division.013",
+  "Size division.014",
+  "Size division.015",
+  "Vector | canoe",
+  "Vector | carrack",
+  "Vector | coracle",
+  "Vector | galleon",
+  "Vector | houseboat",
+  "Vector | hovercraft",
+  "Vector | kayak",
+  "Vector | longship",
+  "Vector | runabout",
+  "Vector | speedboat",
+  "Vector | trireme",
+  "Vector | yacht"
+ ],
+ "collections": {
+  "u3_props:03.01   /   Inherited size register": {
+   "collection": "U3 | 03.01   /   Inherited size register",
+   "kept": 246,
+   "members": 246
+  },
+  "u3_props:03.02   /   Size and history": {
+   "collection": "U3 | 03.02   /   Size and history",
+   "kept": 30,
+   "members": 62
+  },
+  "u3_props:03.03   /   Place the boats": {
+   "collection": "U3 | 03.03   /   Place the boats",
+   "kept": 186,
+   "members": 193
+  },
+  "u3_props:03.04   /   Direction and comparison": {
+   "collection": "U3 | 03.04   /   Direction and comparison",
+   "kept": 285,
+   "members": 351
+  },
+  "u3_props:05  \u2022  Terminal & keyboard": {
+   "collection": "U3 | 05  \u2022  Terminal & keyboard",
+   "kept": 2,
+   "members": 2
+  },
+  "u3_props:06  \u2022  B007   /   The idea": {
+   "collection": "U3 | 06  \u2022  B007   /   The idea",
+   "kept": 1,
+   "members": 1
+  },
+  "u3_props:07  \u2022  B001\u201303   /   The task": {
+   "collection": "U3 | 07  \u2022  B001\u201303   /   The task",
+   "kept": 2,
+   "members": 2
+  },
+  "u3_props:B021 | hull": {
+   "collection": "U3 | B021 | hull",
+   "kept": 15,
+   "members": 15
+  },
+  "u3_props:B021 | paper": {
+   "collection": "U3 | B021 | paper",
+   "kept": 7,
+   "members": 7
+  },
+  "u3_props:Scene Collection": {
+   "collection": "U3 | Scene Collection",
+   "kept": 4,
+   "members": 4
+  }
+ },
+ "animated_root": {
+  "collection": "U3 | props",
+  "groups": [
+   "u3_props:03.01   /   Inherited size register",
+   "u3_props:03.02   /   Size and history",
+   "u3_props:03.03   /   Place the boats",
+   "u3_props:03.04   /   Direction and comparison",
+   "u3_props:B021 | hull",
+   "u3_props:Scene Collection"
+  ],
+  "objects": 766
+ },
+ "stripped_animdata": 185,
+ "reparented_off_excluded": [
+  [
+   "History axis",
+   "Grid \u2022 size and history",
+   "03.02   /   Size and history \u2022 origin",
+   0.0
+  ],
+  [
+   "Origin",
+   "Grid \u2022 size and history",
+   "03.02   /   Size and history \u2022 origin",
+   0.0
+  ],
+  [
+   "Shimmer bead | speedboat | rim",
+   "Vector | speedboat",
+   "03.04   /   Direction and comparison \u2022 origin",
+   0.0
+  ],
+  [
+   "Size axis",
+   "Grid \u2022 size and history",
+   "03.02   /   Size and history \u2022 origin",
+   0.0
+  ]
+ ],
+ "reparented_to_linked_set": [
+  [
+   "B001 | LLM",
+   "CRT | glass",
+   0.0,
+   0.0
+  ],
+  [
+   "B007 | Amber spill",
+   "Workshop | CRT terminal and keyboard",
+   0.0,
+   0.0
+  ],
+  [
+   "B007 | Google",
+   "CRT | glass",
+   0.0,
+   0.0
+  ]
+ ],
+ "camera_parent_cleared": [
+  "B033",
+  "Flash"
+ ],
+ "fonts": [
+  [
+   "DM Mono Regular",
+   "DMMono_400Regular.ttf"
+  ],
+  [
+   "Fraunces Bold",
+   "Fraunces_700Bold.ttf"
+  ],
+  [
+   "Lora Bold",
+   "Lora_700Bold.ttf"
+  ],
+  [
+   "Oswald Bold",
+   "Oswald_700Bold.ttf"
+  ]
+ ],
+ "images": [
+  {
+   "name": "B033 | Full exposure v6",
+   "filepath": "//photos/B033-exposure-v6.png",
+   "packed": true,
+   "users": 1
+  }
+ ],
+ "labels": [
+  {
+   "object": "B001 | LLM",
+   "body": "LLM",
+   "font": "DM Mono Regular",
+   "size": 1.0,
+   "scale": [
+    0.7507163882255554,
+    0.7507163882255554,
+    0.7507163882255554
+   ],
+   "parent": "CRT | glass"
+  },
+  {
+   "object": "B007 | Google",
+   "body": "Google",
+   "font": "DM Mono Regular",
+   "size": 1.0,
+   "scale": [
+    0.48231953382492065,
+    0.48231953382492065,
+    0.48231953382492065
+   ],
+   "parent": "CRT | glass"
+  },
+  {
+   "object": "Ink | ,",
+   "body": ",",
+   "font": "DM Mono Regular",
+   "size": 1.0,
+   "scale": [
+    0.23818181455135345,
+    0.23818181455135345,
+    0.23818181455135345
+   ],
+   "parent": "B021 | Comma"
+  },
+  {
+   "object": "Ink | ,.001",
+   "body": ",",
+   "font": "DM Mono Regular",
+   "size": 1.0,
+   "scale": [
+    0.14363636076450348,
+    0.14363636076450348,
+    0.14363636076450348
+   ],
+   "parent": "B035 | Speedboat coordinates"
+  },
+  {
+   "object": "Ink | 01",
+   "body": "01",
+   "font": "DM Mono Regular",
+   "size": 1.0,
+   "scale": [
+    0.17454545199871063,
+    0.17454545199871063,
+    0.17454545199871063
+   ],
+   "parent": "Tag | 01"
+  },
+  {
+   "object": "Ink | 2",
+   "body": "2",
+   "font": "DM Mono Regular",
+   "size": 1.0,
+   "scale": [
+    0.15454545617103577,
+    0.15454545617103577,
+    0.15454545617103577
+   ],
+   "parent": "Coordinates | 2"
+  },
+  {
+   "object": "Ink | 4",
+   "body": "4",
+   "font": "DM Mono Regular",
+   "size": 1.0,
+   "scale": [
+    0.15454545617103577,
+    0.15454545617103577,
+    0.15454545617103577
+   ],
+   "parent": "Coordinates | 4"
+  },
+  {
+   "object": "Ink | 6",
+   "body": "6",
+   "font": "DM Mono Regular",
+   "size": 1.0,
+   "scale": [
+    0.15454545617103577,
+    0.15454545617103577,
+    0.15454545617103577
+   ],
+   "parent": "Coordinates | 6"
+  },
+  {
+   "object": "Ink | 7",
+   "body": "7",
+   "font": "DM Mono Regular",
+   "size": 1.0,
+   "scale": [
+    0.15454545617103577,
+    0.15454545617103577,
+    0.15454545617103577
+   ],
+   "parent": "Coordinates | 7"
+  },
+  {
+   "object": "Ink | 8",
+   "body": "8",
+   "font": "DM Mono Regular",
+   "size": 1.0,
+   "scale": [
+    0.2545454502105713,
+    0.2545454502105713,
+    0.2545454502105713
+   ],
+   "parent": "B021 | Galleon pair"
+  },
+  {
+   "object": "Ink | CANOE",
+   "body": "canoe",
+   "font": "Lora Bold",
+   "size": 1.0,
+   "scale": [
+    0.18958096206188202,
+    0.18958096206188202,
+    0.18958096206188202
+   ],
+   "parent": "Tag | CANOE"
+  },
+  {
+   "object": "Ink | CANOE.001",
+   "body": "canoe",
+   "font": "Lora Bold",
+   "size": 1.0,
+   "scale": [
+    0.18002650141716003,
+    0.18002650141716003,
+    0.18002650141716003
+   ],
+   "parent": "Word | canoe"
+  },
+  {
+   "object": "Ink | CARRACK",
+   "body": "carrack",
+   "font": "Lora Bold",
+   "size": 1.0,
+   "scale": [
+    0.18950244784355164,
+    0.18950244784355164,
+    0.18950244784355164
+   ],
+   "parent": "Word | carrack"
+  },
+  {
+   "object": "Ink | CORACLE",
+   "body": "coracle",
+   "font": "Lora Bold",
+   "size": 1.0,
+   "scale": [
+    0.17578047513961792,
+    0.17578047513961792,
+    0.17578047513961792
+   ],
+   "parent": "Word | coracle"
+  },
+  {
+   "object": "Ink | EARLIER",
+   "body": "EARLIER",
+   "font": "Oswald Bold",
+   "size": 1.0,
+   "scale": [
+    0.16271185874938965,
+    0.16271185874938965,
+    0.16271185874938965
+   ],
+   "parent": "Tag | EARLIER"
+  },
+  {
+   "object": "Ink | GALLEON",
+   "body": "galleon",
+   "font": "Lora Bold",
+   "size": 1.0,
+   "scale": [
+    0.18043391406536102,
+    0.18043391406536102,
+    0.18043391406536102
+   ],
+   "parent": "Tag | GALLEON"
+  },
+  {
+   "object": "Ink | GALLEON.001",
+   "body": "galleon",
+   "font": "Lora Bold",
+   "size": 1.0,
+   "scale": [
+    0.18476614356040955,
+    0.18476614356040955,
+    0.18476614356040955
+   ],
+   "parent": "Word | galleon"
+  },
+  {
+   "object": "Ink | HOUSEBOAT",
+   "body": "houseboat",
+   "font": "Lora Bold",
+   "size": 1.0,
+   "scale": [
+    0.16181519627571106,
+    0.16181519627571106,
+    0.16181519627571106
+   ],
+   "parent": "Word | houseboat"
+  },
+  {
+   "object": "Ink | HOVERCRAFT",
+   "body": "hovercraft",
+   "font": "Lora Bold",
+   "size": 1.0,
+   "scale": [
+    0.15634916722774506,
+    0.15634916722774506,
+    0.15634916722774506
+   ],
+   "parent": "Word | hovercraft"
+  },
+  {
+   "object": "Ink | KAYAK",
+   "body": "kayak",
+   "font": "Lora Bold",
+   "size": 1.0,
+   "scale": [
+    0.1894913911819458,
+    0.1894913911819458,
+    0.1894913911819458
+   ],
+   "parent": "Tag | KAYAK"
+  },
+  {
+   "object": "Ink | KAYAK.001",
+   "body": "kayak",
+   "font": "Lora Bold",
+   "size": 1.0,
+   "scale": [
+    0.18455465137958527,
+    0.18455465137958527,
+    0.18455465137958527
+   ],
+   "parent": "Word | kayak"
+  },
+  {
+   "object": "Ink | LONGSHIP",
+   "body": "longship",
+   "font": "Lora Bold",
+   "size": 1.0,
+   "scale": [
+    0.18849031627178192,
+    0.18849031627178192,
+    0.18849031627178192
+   ],
+   "parent": "Word | longship"
+  },
+  {
+   "object": "Ink | RECENT",
+   "body": "RECENT",
+   "font": "Oswald Bold",
+   "size": 1.0,
+   "scale": [
+    0.16271185874938965,
+    0.16271185874938965,
+    0.16271185874938965
+   ],
+   "parent": "Tag | RECENT"
+  },
+  {
+   "object": "Ink | RUNABOUT",
+   "body": "runabout",
+   "font": "Lora Bold",
+   "size": 1.0,
+   "scale": [
+    0.16111476719379425,
+    0.16111476719379425,
+    0.16111476719379425
+   ],
+   "parent": "Tag | RUNABOUT"
+  },
+  {
+   "object": "Ink | RUNABOUT.001",
+   "body": "runabout",
+   "font": "Lora Bold",
+   "size": 1.0,
+   "scale": [
+    0.16126489639282227,
+    0.16126489639282227,
+    0.16126489639282227
+   ],
+   "parent": "Word | runabout"
+  },
+  {
+   "object": "Ink | SIZE",
+   "body": "SIZE",
+   "font": "Oswald Bold",
+   "size": 1.0,
+   "scale": [
+    0.16440677642822266,
+    0.16440677642822266,
+    0.16440677642822266
+   ],
+   "parent": "Tag | SIZE"
+  },
+  {
+   "object": "Ink | SPEEDBOAT",
+   "body": "speedboat",
+   "font": "Lora Bold",
+   "size": 1.0,
+   "scale": [
+    0.1601058393716812,
+    0.1601058393716812,
+    0.1601058393716812
+   ],
+   "parent": "Word | speedboat"
+  },
+  {
+   "object": "Ink | TRIREME",
+   "body": "trireme",
+   "font": "Lora Bold",
+   "size": 1.0,
+   "scale": [
+    0.18954744935035706,
+    0.18954744935035706,
+    0.18954744935035706
+   ],
+   "parent": "Word | trireme"
+  },
+  {
+   "object": "Ink | YACHT",
+   "body": "yacht",
+   "font": "Lora Bold",
+   "size": 1.0,
+   "scale": [
+    0.16111476719379425,
+    0.16111476719379425,
+    0.16111476719379425
+   ],
+   "parent": "Tag | YACHT"
+  },
+  {
+   "object": "Ink | YACHT.001",
+   "body": "yacht",
+   "font": "Lora Bold",
+   "size": 1.0,
+   "scale": [
+    0.16792303323745728,
+    0.16792303323745728,
+    0.16792303323745728
+   ],
+   "parent": "Word | yacht"
+  },
+  {
+   "object": "Ink | [",
+   "body": "[",
+   "font": "DM Mono Regular",
+   "size": 1.0,
+   "scale": [
+    0.2545454502105713,
+    0.2545454502105713,
+    0.2545454502105713
+   ],
+   "parent": "B021 | Galleon pair"
+  },
+  {
+   "object": "Ink | [.001",
+   "body": "[",
+   "font": "DM Mono Regular",
+   "size": 1.0,
+   "scale": [
+    0.14363636076450348,
+    0.14363636076450348,
+    0.14363636076450348
+   ],
+   "parent": "B035 | Speedboat coordinates"
+  },
+  {
+   "object": "Ink | [8]",
+   "body": "[8]",
+   "font": "DM Mono Regular",
+   "size": 1.0,
+   "scale": [
+    0.2545454502105713,
+    0.2545454502105713,
+    0.2545454502105713
+   ],
+   "parent": "B021 | first coordinate"
+  },
+  {
+   "object": "Ink | ]",
+   "body": "]",
+   "font": "DM Mono Regular",
+   "size": 1.0,
+   "scale": [
+    0.2545454502105713,
+    0.2545454502105713,
+    0.2545454502105713
+   ],
+   "parent": "B021 | Galleon pair"
+  },
+  {
+   "object": "Ink | ].001",
+   "body": "]",
+   "font": "DM Mono Regular",
+   "size": 1.0,
+   "scale": [
+    0.14363636076450348,
+    0.14363636076450348,
+    0.14363636076450348
+   ],
+   "parent": "B035 | Speedboat coordinates"
+  },
+  {
+   "object": "Ink | c. 1600",
+   "body": "c. 1600",
+   "font": "Lora Bold",
+   "size": 1.0,
+   "scale": [
+    0.24150943756103516,
+    0.24150943756103516,
+    0.24150943756103516
+   ],
+   "parent": "Era | concertina"
+  },
+  {
+   "object": "Ink | c. 1600.001",
+   "body": "c. 1600",
+   "font": "Lora Bold",
+   "size": 1.0,
+   "scale": [
+    0.24150943756103516,
+    0.24150943756103516,
+    0.24150943756103516
+   ],
+   "parent": "Era | concertina.001"
+  },
+  {
+   "object": "Ink | canoe",
+   "body": "canoe",
+   "font": "Lora Bold",
+   "size": 1.0,
+   "scale": [
+    0.22452829778194427,
+    0.22452829778194427,
+    0.22452829778194427
+   ],
+   "parent": "Ordinal | canoe plaque"
+  },
+  {
+   "object": "Ink | galleon",
+   "body": "galleon",
+   "font": "Lora Bold",
+   "size": 1.0,
+   "scale": [
+    0.22452829778194427,
+    0.22452829778194427,
+    0.22452829778194427
+   ],
+   "parent": "Ordinal | galleon plaque"
+  },
+  {
+   "object": "Ink | smaller",
+   "body": "SMALLER",
+   "font": "Oswald Bold",
+   "size": 1.0,
+   "scale": [
+    9.999999747378752e-06,
+    9.999999747378752e-06,
+    9.999999747378752e-06
+   ],
+   "parent": "Size axis"
+  },
+  {
+   "object": "Ink | yacht",
+   "body": "yacht",
+   "font": "Lora Bold",
+   "size": 1.0,
+   "scale": [
+    0.22452829778194427,
+    0.22452829778194427,
+    0.22452829778194427
+   ],
+   "parent": "Ordinal | yacht plaque"
+  },
+  {
+   "object": "Ink | \u22125",
+   "body": "\u22125",
+   "font": "DM Mono Regular",
+   "size": 1.0,
+   "scale": [
+    0.2454545497894287,
+    0.2454545497894287,
+    0.2454545497894287
+   ],
+   "parent": "B021 | New slot"
+  }
+ ],
+ "fade_materials": {
+  "Inlay | #FFF7DA": "added",
+  "Inlay | #AE8560": "added",
+  "Inlay | #BCA582": "added",
+  "Inlay | #512A21": "added",
+  "Inlay | #894128": "added",
+  "Inlay | #411F1E": "added",
+  "Inlay | #B96432": "added",
+  "Inlay | #522521": "added",
+  "Inlay | #C87543": "added",
+  "Inlay | #FFCA79": "added",
+  "Inlay | #F3994D": "added",
+  "Inlay | #A74B28": "added",
+  "Inlay | #DA7339": "added",
+  "Inlay | #783521": "added",
+  "Inlay | #703121": "added",
+  "Inlay | #F69E4A": "added",
+  "Inlay | #FFE5A5": "added",
+  "Inlay | #F5A253": "added",
+  "Inlay | #FFE498": "added",
+  "Inlay | #705130": "added",
+  "Fleet \u2022 #CC5133": "added",
+  "Fleet \u2022 #F7CD6A": "added",
+  "Fleet \u2022 #532810": "added",
+  "Fleet \u2022 #FFF0C4": "added",
+  "Fleet \u2022 #4A2830": "added",
+  "Fleet \u2022 #CC8142": "added",
+  "Inlay | #966435": "added",
+  "Inlay | #00615D": "added",
+  "Inlay | #FFF0CA": "added",
+  "Inlay | #69351F": "added",
+  "Inlay | #995327": "added",
+  "Inlay | #1A2C3C": "added",
+  "Inlay | #265664": "added",
+  "Inlay | #F1B655": "added",
+  "Inlay | #C67835": "added",
+  "Inlay | #081E2D": "added",
+  "Inlay | #D88942": "added",
+  "Inlay | #A3582A": "added",
+  "Inlay | #422426": "added",
+  "Inlay | #B46831": "added",
+  "Inlay | #BE3822": "added",
+  "Inlay | #E25828": "added",
+  "Inlay | #DB9A58": "added",
+  "Inlay | #DE9852": "added",
+  "Inlay | #FFE8B2": "added",
+  "Inlay | #BD8042": "added",
+  "Inlay | #FFF8DD": "added",
+  "Fleet \u2022 #502421": "added",
+  "Fleet \u2022 #8C4228": "added",
+  "Fleet \u2022 #FFC259": "added",
+  "Fleet \u2022 #102C42": "added",
+  "Fleet \u2022 #ECA651": "added",
+  "Fleet \u2022 #CB7633": "added",
+  "Fleet \u2022 #FFDE9D": "added",
+  "Fleet \u2022 #FFFAE5": "added",
+  "Fleet \u2022 #ECA251": "added",
+  "Fleet \u2022 #C5371E": "added",
+  "Inlay | #9C3D23": "added",
+  "Inlay | #00746F": "added",
+  "Inlay | #78CDBC": "added",
+  "Inlay | #CDAE86": "added",
+  "Inlay | #FFF8E5": "added",
+  "Inlay | #B0CBC7": "added",
+  "Inlay | #2F7082": "added",
+  "Inlay | #619DB2": "added",
+  "Inlay | #E4C48F": "added",
+  "Inlay | #3B758B": "added",
+  "Inlay | #649EAE": "added",
+  "Inlay | #FFFEF0": "added",
+  "Inlay | #E7BD7C": "added",
+  "Inlay | #8B6A46": "added",
+  "Inlay | #FFEDAD": "added",
+  "Fleet \u2022 #152D44": "added",
+  "Fleet \u2022 #D99742": "added",
+  "Fleet \u2022 #B07440": "added",
+  "Fleet \u2022 #FFF9E6": "added",
+  "Fleet \u2022 #20556A": "added",
+  "Fleet \u2022 #E6A74D": "added",
+  "Inlay | #254C7E": "added"
+ },
+ "fade_properties": {
+  "Sticker | canoe": "added",
+  "Canoe | Cut board": "added",
+  "Canoe | Painted cedar and thwarts": "added",
+  "Model | canoe": "added",
+  "B022 | Stud": "added",
+  "Fleet | Canoe": "added",
+  "Porcelain pin.023": "added",
+  "Porcelain pin.024": "added",
+  "Porcelain pin.025": "added",
+  "Sticker | galleon": "added",
+  "Galleon | Cut board": "added",
+  "Galleon | Ocean enamel and brass gunports": "added",
+  "Galleon | Rigging and square sails": "added",
+  "Model | galleon": "added",
+  "B022 | Stud.002": "added",
+  "Fleet | Galleon": "added",
+  "Porcelain pin.029": "added",
+  "Porcelain pin.030": "added",
+  "Porcelain pin.031": "added",
+  "Sticker | yacht": "added",
+  "Yacht | Cut board": "added",
+  "Yacht | Porcelain decks and glazing": "added",
+  "Model | yacht": "added",
+  "B022 | Stud.001": "added",
+  "Fleet | Yacht": "added",
+  "Porcelain pin.026": "added",
+  "Porcelain pin.027": "added",
+  "Porcelain pin.028": "added"
+ },
+ "look_inputs": 218,
+ "look_materials_no_kept_user": [
+  "Map | canoe | head honey W4b",
+  "Map | galleon | line | glow W3",
+  "Map | hovercraft | head honey W4b",
+  "Map | speedboat | line | sheen head",
+  "Map | speedboat | line | sheen shaft 01",
+  "Map | speedboat | line | sheen shaft 02",
+  "Map | speedboat | line | sheen shaft 03",
+  "Map | speedboat | line | sheen shaft 04",
+  "Map | speedboat | line | sheen shaft 05",
+  "Map | speedboat | line | sheen shaft 06",
+  "Map | speedboat | line | sheen shaft 07",
+  "Map | speedboat | line | sheen shaft 08",
+  "Map | speedboat | line | sheen shaft 09",
+  "Map | speedboat | line | sheen shaft 10",
+  "Map | speedboat | line | sheen shaft 11",
+  "Map | speedboat | line | sheen shaft 12",
+  "Map | speedboat | line | sheen shaft 13",
+  "Map | speedboat | line | sheen shaft 14",
+  "Map | speedboat | line | sheen shaft 15",
+  "Map | speedboat | line | sheen shaft 16",
+  "Map | speedboat | line | sheen shaft 17",
+  "Map | speedboat | line | sheen shaft 18",
+  "Map | speedboat | line | sheen shaft 19",
+  "Map | speedboat | line | sheen shaft 20",
+  "Map | speedboat | line | sheen shaft 21",
+  "Map | speedboat | line | sheen shaft 22",
+  "Map | speedboat | line | sheen shaft 23",
+  "Map | speedboat | line | sheen shaft 24"
+ ],
+ "channel_material_owners": {
+  "Fleet \u2022 #102C42.001": 1,
+  "Fleet \u2022 #107377.001": 1,
+  "Fleet \u2022 #107377.002": 1,
+  "Fleet \u2022 #127D77.001": 1,
+  "Fleet \u2022 #152D44.001": 1,
+  "Fleet \u2022 #152D44.002": 1,
+  "Fleet \u2022 #152D44.003": 1,
+  "Fleet \u2022 #20556A.001": 1,
+  "Fleet \u2022 #20556A.002": 1,
+  "Fleet \u2022 #4A2830.001": 1,
+  "Fleet \u2022 #502421.001": 1,
+  "Fleet \u2022 #532810.001": 1,
+  "Fleet \u2022 #8C4228.001": 1,
+  "Fleet \u2022 #B07440.001": 1,
+  "Fleet \u2022 #C5371E.001": 1,
+  "Fleet \u2022 #CB7633.001": 1,
+  "Fleet \u2022 #CC5133.001": 1,
+  "Fleet \u2022 #CC5133.002": 1,
+  "Fleet \u2022 #CC5133.003": 1,
+  "Fleet \u2022 #CC8142.001": 1,
+  "Fleet \u2022 #CC8142.002": 1,
+  "Fleet \u2022 #CC8142.003": 1,
+  "Fleet \u2022 #CC8142.004": 1,
+  "Fleet \u2022 #D38548.001": 1,
+  "Fleet \u2022 #D99742.001": 1,
+  "Fleet \u2022 #E6A74D.001": 1,
+  "Fleet \u2022 #E6A74D.002": 1,
+  "Fleet \u2022 #ECA251.001": 1,
+  "Fleet \u2022 #ECA651.001": 1,
+  "Fleet \u2022 #F7CD6A.001": 1,
+  "Fleet \u2022 #F7CD6A.002": 1,
+  "Fleet \u2022 #FFC259.001": 1,
+  "Fleet \u2022 #FFDE9D.001": 1,
+  "Fleet \u2022 #FFF0C4.001": 1,
+  "Fleet \u2022 #FFF0C4.002": 1,
+  "Fleet \u2022 #FFF0C4.003": 1,
+  "Fleet \u2022 #FFF0C4.004": 1,
+  "Fleet \u2022 #FFF9E6.001": 1,
+  "Fleet \u2022 #FFF9E6.002": 1,
+  "Fleet \u2022 #FFF9E6.003": 1,
+  "Fleet \u2022 #FFFAE5.001": 1,
+  "Inlay | #00615D.001": 1,
+  "Inlay | #087975.001": 1,
+  "Inlay | #254C7E.001": 1,
+  "Inlay | #3958A0.001": 1,
+  "Inlay | #705130.001": 1,
+  "Inlay | #705130.002": 1,
+  "Inlay | #705130.003": 1,
+  "Inlay | #764021.001": 1,
+  "Inlay | #764021.002": 1,
+  "Inlay | #966435.001": 1,
+  "Inlay | #966435.002": 1,
+  "Inlay | #966435.003": 1,
+  "Inlay | #9C3D23.001": 1,
+  "Inlay | #E69F37.001": 1,
+  "Inlay | #E69F37.002": 1,
+  "Inlay | #FFF0CA.001": 1,
+  "Inlay | #FFF0CA.002": 1,
+  "Inlay | #FFF0CA.003": 1,
+  "Inlay | #FFF0CA.004": 1,
+  "Inlay | #FFF0CA.005": 1,
+  "Map | canoe | edge": 2,
+  "Map | canoe | ink": 2,
+  "Map | canoe | line": 2,
+  "Map | canoe | tablet": 2,
+  "Map | carrack | edge": 1,
+  "Map | carrack | ink": 1,
+  "Map | carrack | line": 4,
+  "Map | carrack | tablet": 1,
+  "Map | coracle | edge": 1,
+  "Map | coracle | ink": 1,
+  "Map | coracle | line": 3,
+  "Map | coracle | tablet": 1,
+  "Map | galleon | edge": 2,
+  "Map | galleon | ink": 2,
+  "Map | galleon | line": 1,
+  "Map | galleon | tablet": 2,
+  "Map | houseboat | edge": 1,
+  "Map | houseboat | ink": 1,
+  "Map | houseboat | line": 4,
+  "Map | houseboat | tablet": 1,
+  "Map | hovercraft | edge": 1,
+  "Map | hovercraft | ink": 1,
+  "Map | hovercraft | line": 2,
+  "Map | hovercraft | tablet": 1,
+  "Map | kayak | edge": 2,
+  "Map | kayak | ink": 2,
+  "Map | kayak | line": 3,
+  "Map | kayak | tablet": 2,
+  "Map | longship | edge": 1,
+  "Map | longship | ink": 1,
+  "Map | longship | line": 3,
+  "Map | longship | tablet": 1,
+  "Map | runabout | edge": 2,
+  "Map | runabout | ink": 2,
+  "Map | runabout | line": 3,
+  "Map | runabout | tablet": 2,
+  "Map | speedboat | edge": 1,
+  "Map | speedboat | ink": 1,
+  "Map | speedboat | line": 2,
+  "Map | speedboat | tablet": 1,
+  "Map | trireme | edge": 1,
+  "Map | trireme | ink": 1,
+  "Map | trireme | line": 3,
+  "Map | trireme | tablet": 1,
+  "Map | yacht | edge": 2,
+  "Map | yacht | ink": 2,
+  "Map | yacht | line": 3,
+  "Map | yacht | tablet": 2
+ },
+ "channel_material_owners_no_kept_user": [
+  "Map | canoe | head honey W4b",
+  "Map | galleon | line | glow W3",
+  "Map | hovercraft | head honey W4b",
+  "Map | speedboat | line | sheen head",
+  "Map | speedboat | line | sheen shaft 01",
+  "Map | speedboat | line | sheen shaft 02",
+  "Map | speedboat | line | sheen shaft 03",
+  "Map | speedboat | line | sheen shaft 04",
+  "Map | speedboat | line | sheen shaft 05",
+  "Map | speedboat | line | sheen shaft 06",
+  "Map | speedboat | line | sheen shaft 07",
+  "Map | speedboat | line | sheen shaft 08",
+  "Map | speedboat | line | sheen shaft 09",
+  "Map | speedboat | line | sheen shaft 10",
+  "Map | speedboat | line | sheen shaft 11",
+  "Map | speedboat | line | sheen shaft 12",
+  "Map | speedboat | line | sheen shaft 13",
+  "Map | speedboat | line | sheen shaft 14",
+  "Map | speedboat | line | sheen shaft 15",
+  "Map | speedboat | line | sheen shaft 16",
+  "Map | speedboat | line | sheen shaft 17",
+  "Map | speedboat | line | sheen shaft 18",
+  "Map | speedboat | line | sheen shaft 19",
+  "Map | speedboat | line | sheen shaft 20",
+  "Map | speedboat | line | sheen shaft 21",
+  "Map | speedboat | line | sheen shaft 22",
+  "Map | speedboat | line | sheen shaft 23",
+  "Map | speedboat | line | sheen shaft 24"
+ ],
+ "channel_object_owners_excluded": [
+  "B023 | Read history",
+  "B023 | Read history.001",
+  "B035 | Tether",
+  "Grid \u2022 divisions",
+  "Head | canoe",
+  "Head | carrack",
+  "Head | coracle",
+  "Head | galleon",
+  "Head | houseboat",
+  "Head | hovercraft",
+  "Head | kayak",
+  "Head | longship",
+  "Head | runabout",
+  "Head | speedboat",
+  "Head | trireme",
+  "Head | yacht",
+  "Leader | carrack",
+  "Leader | houseboat",
+  "Length | canoe",
+  "Length | carrack",
+  "Length | coracle",
+  "Length | galleon",
+  "Length | houseboat",
+  "Length | hovercraft",
+  "Length | kayak",
+  "Length | longship",
+  "Length | runabout",
+  "Length | speedboat",
+  "Length | trireme",
+  "Length | yacht",
+  "Vector | canoe",
+  "Vector | carrack",
+  "Vector | coracle",
+  "Vector | galleon",
+  "Vector | houseboat",
+  "Vector | hovercraft",
+  "Vector | kayak",
+  "Vector | longship",
+  "Vector | runabout",
+  "Vector | speedboat",
+  "Vector | trireme",
+  "Vector | yacht"
+ ],
+ "channel_object_owners_kept": 142
+}

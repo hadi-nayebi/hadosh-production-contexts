@@ -1,0 +1,62 @@
+{
+ "job": "KIT-RETIRE-NONIMPORTABLE",
+ "created": "2026-12-25T23:34:19+00:00",
+ "why": "Staging copies are archives; a .py.retired suffix cannot be loaded by import/sys.path/importlib spec spellings (no .py suffix match), so the kit-staging import scanner is report-only.",
+ "files": [
+  {
+   "original": "unit3-build/kit-staging/probe_rev.py",
+   "retired": "unit3-build/kit-staging/probe_rev.py.retired",
+   "sha256": "c0e54c9c5061abd0e4d5f844706def09c7d37b1e70b9b419d2e97bf2915f1e00"
+  },
+  {
+   "original": "unit3-build/kit-staging/probe_rev3.py",
+   "retired": "unit3-build/kit-staging/probe_rev3.py.retired",
+   "sha256": "3ff41aec224626200e227db95420f4f9f578c3739bf0d363449a1ccb49a9114f"
+  },
+  {
+   "original": "unit3-build/kit-staging/probe_rev4.py",
+   "retired": "unit3-build/kit-staging/probe_rev4.py.retired",
+   "sha256": "eced6668c672af313d4d9ea47ccad85c78ffc3c9a4f586b2bf02cffe3c17bd3c"
+  },
+  {
+   "original": "unit3-build/kit-staging/probe_rev5.py",
+   "retired": "unit3-build/kit-staging/probe_rev5.py.retired",
+   "sha256": "3c9f4f54ce1fb0aba20f3acff7b87b73c40cd4754518674202905ecf4af2b114"
+  },
+  {
+   "original": "unit3-build/kit-staging/probe_rev6.py",
+   "retired": "unit3-build/kit-staging/probe_rev6.py.retired",
+   "sha256": "f349faaced1092c707d554bd643cf26e74bae8d8df132087ae44b5da6778d171"
+  },
+  {
+   "original": "unit3-build/kit-staging/retired/arrow_pair.py",
+   "retired": "unit3-build/kit-staging/retired/arrow_pair.py.retired",
+   "sha256": "9e257660f6e444aabea5661ae59d13698b22f23a4f7a3d41341460f13b441b23"
+  },
+  {
+   "original": "unit3-build/kit-staging/retired/arrow_seat.py",
+   "retired": "unit3-build/kit-staging/retired/arrow_seat.py.retired",
+   "sha256": "7d6f5e8536724f574ee72913336c5b1284179f537be21bffbd564a68cd9a2a41"
+  },
+  {
+   "original": "unit3-build/kit-staging/retired/catalogue_allow.py",
+   "retired": "unit3-build/kit-staging/retired/catalogue_allow.py.retired",
+   "sha256": "f754e36e2e9263806d925fc356231693bf8d47edcd6fe4681ddd8ea5ebfddb85"
+  },
+  {
+   "original": "unit3-build/kit-staging/retired/leader_rig.py",
+   "retired": "unit3-build/kit-staging/retired/leader_rig.py.retired",
+   "sha256": "38755420dd0fe03602e3fd281060c50044b2d9ef8b52507fbc1c8392881ea77b"
+  },
+  {
+   "original": "unit3-build/kit-staging/retired/test_staging.py",
+   "retired": "unit3-build/kit-staging/retired/test_staging.py.retired",
+   "sha256": "11f821b2b15474404b9eb449b0d904ae1edff06fa6192d9c1dbd619a8a976cee"
+  },
+  {
+   "original": "unit3-build/kit-staging/retired/world_sizing.py",
+   "retired": "unit3-build/kit-staging/retired/world_sizing.py.retired",
+   "sha256": "d8c3ac00deacfb97e71d9b83956e063d1ba22bcb3f7f737a650b602892ebbb37"
+  }
+ ]
+}

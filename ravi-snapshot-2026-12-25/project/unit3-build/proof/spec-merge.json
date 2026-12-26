@@ -1,0 +1,3319 @@
+{
+ "job": "U3-SPEC-MERGE-2",
+ "camera": {
+  "copied": [
+   "controller",
+   "prop",
+   "start",
+   "end",
+   "look",
+   "target",
+   "track",
+   "constraint",
+   "rail_resolution",
+   "camera_rail",
+   "aim_rail",
+   "dolly_keys",
+   "aim_remap_keys"
+  ],
+  "dropped_descriptive": [
+   "method",
+   "moves",
+   "keys"
+  ],
+  "remap_keys_dropped_fill_index": [
+   1,
+   43,
+   45,
+   80
+  ],
+  "remap_keys": [
+   82,
+   78
+  ]
+ },
+ "boats_map": 12,
+ "sets": {
+  "rigid_movers": "dict",
+  "grid_origin_eq_hub": true
+ },
+ "markers": 17,
+ "assets": {
+  "paper_animated": 7,
+  "label_rescale": null,
+  "group_members_removed_not_in_library": [
+   "Arrowhead",
+   "Arrowhead.001",
+   "Arrowhead.002",
+   "Arrowhead.003",
+   "Arrowhead.004",
+   "Arrowhead.005",
+   "Arrowhead.006",
+   "Arrowhead.007",
+   "Arrowhead.008",
+   "Arrowhead.009",
+   "Arrowhead.010",
+   "Arrowhead.011",
+   "Arrowhead.012",
+   "Arrowhead.013",
+   "B023 | Read history",
+   "B023 | Read history.001",
+   "B035 | Copper line",
+   "B035 | Tether",
+   "Grid • divisions",
+   "Grid • size and history",
+   "Head | canoe",
+   "Head | carrack",
+   "Head | coracle",
+   "Head | galleon",
+   "Head | houseboat",
+   "Head | hovercraft",
+   "Head | kayak",
+   "Head | longship",
+   "Head | runabout",
+   "Head | speedboat",
+   "Head | trireme",
+   "Head | yacht",
+   "History cue",
+   "History cue.001",
+   "History division",
+   "History division.001",
+   "History division.002",
+   "History division.003",
+   "History division.004",
+   "History division.005",
+   "History division.006",
+   "History division.007",
+   "History division.008",
+   "History division.009",
+   "Leader thread | carrack",
+   "Leader thread | houseboat",
+   "Leader | carrack",
+   "Leader | galleon",
+   "Leader | houseboat",
+   "Length | canoe",
+   "Length | carrack",
+   "Length | coracle",
+   "Length | galleon",
+   "Length | houseboat",
+   "Length | hovercraft",
+   "Length | kayak",
+   "Length | longship",
+   "Length | runabout",
+   "Length | speedboat",
+   "Length | trireme",
+   "Length | yacht",
+   "Major axis",
+   "Major axis.001",
+   "Porcelain pin.032",
+   "Porcelain pin.033",
+   "Shaft | canoe",
+   "Shaft | carrack",
+   "Shaft | coracle",
+   "Shaft | galleon",
+   "Shaft | houseboat",
+   "Shaft | hovercraft",
+   "Shaft | kayak",
+   "Shaft | longship",
+   "Shaft | runabout",
+   "Shaft | speedboat",
+   "Shaft | trireme",
+   "Shaft | yacht",
+   "Size division",
+   "Size division.001",
+   "Size division.002",
+   "Size division.003",
+   "Size division.004",
+   "Size division.005",
+   "Size division.006",
+   "Size division.007",
+   "Size division.008",
+   "Size division.009",
+   "Size division.010",
+   "Size division.011",
+   "Size division.012",
+   "Size division.013",
+   "Size division.014",
+   "Size division.015",
+   "Vector | canoe",
+   "Vector | carrack",
+   "Vector | coracle",
+   "Vector | galleon",
+   "Vector | houseboat",
+   "Vector | hovercraft",
+   "Vector | kayak",
+   "Vector | longship",
+   "Vector | runabout",
+   "Vector | speedboat",
+   "Vector | trireme",
+   "Vector | yacht"
+  ]
+ },
+ "materials": "all arrow/leader material names resolve in u3_props.blend and equal material-fill-v6",
+ "look_material_owners_unresolved": [],
+ "rows": [
+  {
+   "list": "anim.channels",
+   "owner": "Camera | Wide → Tray",
+   "path": "location",
+   "index": 1,
+   "action": "drop",
+   "reason": "v6 baked camera keys; the reviewed dolly rig (camera.json rig, L6) moves the camera and clears its animation (rigs.camera_dolly_rig)"
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Camera | Wide → Tray",
+   "path": "location",
+   "index": 2,
+   "action": "drop",
+   "reason": "v6 baked camera keys; the reviewed dolly rig (camera.json rig, L6) moves the camera and clears its animation (rigs.camera_dolly_rig)"
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Camera | Wide → Tray",
+   "path": "rotation_euler",
+   "index": 0,
+   "action": "drop",
+   "reason": "v6 baked camera keys; the reviewed dolly rig (camera.json rig, L6) moves the camera and clears its animation (rigs.camera_dolly_rig)"
+  },
+  {
+   "list": "anim.static",
+   "owner": "Camera | Wide → Tray",
+   "path": "location",
+   "index": 0,
+   "action": "drop",
+   "reason": "v6 baked camera keys; the reviewed dolly rig (camera.json rig, L6) moves the camera and clears its animation (rigs.camera_dolly_rig)"
+  },
+  {
+   "list": "anim.static",
+   "owner": "Camera | Wide → Tray",
+   "path": "rotation_euler",
+   "index": 1,
+   "action": "drop",
+   "reason": "v6 baked camera keys; the reviewed dolly rig (camera.json rig, L6) moves the camera and clears its animation (rigs.camera_dolly_rig)"
+  },
+  {
+   "list": "anim.static",
+   "owner": "Camera | Wide → Tray",
+   "path": "rotation_euler",
+   "index": 2,
+   "action": "drop",
+   "reason": "v6 baked camera keys; the reviewed dolly rig (camera.json rig, L6) moves the camera and clears its animation (rigs.camera_dolly_rig)"
+  },
+  {
+   "list": "anim.channels",
+   "owner": "B023 | Read history.001",
+   "path": "scale",
+   "index": 0,
+   "action": "map",
+   "to": "History vector | B023 RECENT",
+   "reason": null,
+   "index_to": 1
+  },
+  {
+   "list": "anim.channels",
+   "owner": "B023 | Read history.001",
+   "path": "scale",
+   "index": 1,
+   "action": "map",
+   "to": "History vector | B023 RECENT",
+   "reason": null,
+   "index_to": 0
+  },
+  {
+   "list": "anim.channels",
+   "owner": "B023 | Read history.001",
+   "path": "scale",
+   "index": 2,
+   "action": "map",
+   "to": "History vector | B023 RECENT",
+   "reason": null,
+   "index_to": 2
+  },
+  {
+   "list": "anim.channels",
+   "owner": "B023 | Read history",
+   "path": "scale",
+   "index": 0,
+   "action": "map",
+   "to": "History vector | B023 EARLIER",
+   "reason": null,
+   "index_to": 1
+  },
+  {
+   "list": "anim.channels",
+   "owner": "B023 | Read history",
+   "path": "scale",
+   "index": 1,
+   "action": "map",
+   "to": "History vector | B023 EARLIER",
+   "reason": null,
+   "index_to": 0
+  },
+  {
+   "list": "anim.channels",
+   "owner": "B023 | Read history",
+   "path": "scale",
+   "index": 2,
+   "action": "map",
+   "to": "History vector | B023 EARLIER",
+   "reason": null,
+   "index_to": 2
+  },
+  {
+   "list": "anim.channels",
+   "owner": "B035 | Tether",
+   "path": "scale",
+   "index": 0,
+   "action": "drop",
+   "to": null,
+   "reason": "v6 parent empty of a leader line; the kit leader rig (Copy Location + Stretch To) replaces it and the line carries its own enter fade (leaders.json)"
+  },
+  {
+   "list": "anim.channels",
+   "owner": "B035 | Tether",
+   "path": "scale",
+   "index": 1,
+   "action": "drop",
+   "to": null,
+   "reason": "v6 parent empty of a leader line; the kit leader rig (Copy Location + Stretch To) replaces it and the line carries its own enter fade (leaders.json)"
+  },
+  {
+   "list": "anim.channels",
+   "owner": "B035 | Tether",
+   "path": "scale",
+   "index": 2,
+   "action": "drop",
+   "to": null,
+   "reason": "v6 parent empty of a leader line; the kit leader rig (Copy Location + Stretch To) replaces it and the line carries its own enter fade (leaders.json)"
+  },
+  {
+   "list": "anim.channels",
+   "owner": "B035 | Tether",
+   "path": "rotation_euler",
+   "index": 2,
+   "action": "drop",
+   "to": null,
+   "reason": "v6 parent empty of a leader line; the kit leader rig (Copy Location + Stretch To) replaces it and the line carries its own enter fade (leaders.json)"
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Grid • divisions",
+   "path": "scale",
+   "index": 0,
+   "action": "drop",
+   "to": null,
+   "reason": "v6 grid object; the kit master grid occurrence (sets.grid.instance, appear 98) replaces it"
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Grid • divisions",
+   "path": "scale",
+   "index": 1,
+   "action": "drop",
+   "to": null,
+   "reason": "v6 grid object; the kit master grid occurrence (sets.grid.instance, appear 98) replaces it"
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Grid • divisions",
+   "path": "scale",
+   "index": 2,
+   "action": "drop",
+   "to": null,
+   "reason": "v6 grid object; the kit master grid occurrence (sets.grid.instance, appear 98) replaces it"
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | canoe",
+   "path": "location",
+   "index": 0,
+   "action": "keep",
+   "to": "Head | canoe",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | canoe",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Head | canoe",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | canoe",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Head | canoe",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | canoe",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Head | canoe",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | carrack",
+   "path": "location",
+   "index": 0,
+   "action": "keep",
+   "to": "Head | carrack",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | carrack",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Head | carrack",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | carrack",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Head | carrack",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | carrack",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Head | carrack",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | coracle",
+   "path": "location",
+   "index": 0,
+   "action": "keep",
+   "to": "Head | coracle",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | coracle",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Head | coracle",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | coracle",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Head | coracle",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | coracle",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Head | coracle",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | galleon",
+   "path": "location",
+   "index": 0,
+   "action": "keep",
+   "to": "Head | galleon",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | galleon",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Head | galleon",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | galleon",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Head | galleon",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | galleon",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Head | galleon",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | houseboat",
+   "path": "location",
+   "index": 0,
+   "action": "keep",
+   "to": "Head | houseboat",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | houseboat",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Head | houseboat",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | houseboat",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Head | houseboat",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | houseboat",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Head | houseboat",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | hovercraft",
+   "path": "location",
+   "index": 0,
+   "action": "keep",
+   "to": "Head | hovercraft",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | hovercraft",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Head | hovercraft",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | hovercraft",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Head | hovercraft",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | hovercraft",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Head | hovercraft",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | kayak",
+   "path": "location",
+   "index": 0,
+   "action": "keep",
+   "to": "Head | kayak",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | kayak",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Head | kayak",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | kayak",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Head | kayak",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | kayak",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Head | kayak",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | longship",
+   "path": "location",
+   "index": 0,
+   "action": "keep",
+   "to": "Head | longship",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | longship",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Head | longship",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | longship",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Head | longship",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | longship",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Head | longship",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | runabout",
+   "path": "location",
+   "index": 0,
+   "action": "keep",
+   "to": "Head | runabout",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | runabout",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Head | runabout",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | runabout",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Head | runabout",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | runabout",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Head | runabout",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | speedboat",
+   "path": "location",
+   "index": 0,
+   "action": "keep",
+   "to": "Head | speedboat",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | speedboat",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Head | speedboat",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | speedboat",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Head | speedboat",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | speedboat",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Head | speedboat",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | trireme",
+   "path": "location",
+   "index": 0,
+   "action": "keep",
+   "to": "Head | trireme",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | trireme",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Head | trireme",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | trireme",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Head | trireme",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | trireme",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Head | trireme",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | yacht",
+   "path": "location",
+   "index": 0,
+   "action": "keep",
+   "to": "Head | yacht",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | yacht",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Head | yacht",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | yacht",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Head | yacht",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Head | yacht",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Head | yacht",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Leader | carrack",
+   "path": "scale",
+   "index": 0,
+   "action": "drop",
+   "to": null,
+   "reason": "v6 parent empty of a leader line; the kit leader rig (Copy Location + Stretch To) replaces it and the line carries its own enter fade (leaders.json)"
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Leader | carrack",
+   "path": "scale",
+   "index": 1,
+   "action": "drop",
+   "to": null,
+   "reason": "v6 parent empty of a leader line; the kit leader rig (Copy Location + Stretch To) replaces it and the line carries its own enter fade (leaders.json)"
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Leader | carrack",
+   "path": "scale",
+   "index": 2,
+   "action": "drop",
+   "to": null,
+   "reason": "v6 parent empty of a leader line; the kit leader rig (Copy Location + Stretch To) replaces it and the line carries its own enter fade (leaders.json)"
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Leader | houseboat",
+   "path": "scale",
+   "index": 0,
+   "action": "drop",
+   "to": null,
+   "reason": "v6 parent empty of a leader line; the kit leader rig (Copy Location + Stretch To) replaces it and the line carries its own enter fade (leaders.json)"
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Leader | houseboat",
+   "path": "scale",
+   "index": 1,
+   "action": "drop",
+   "to": null,
+   "reason": "v6 parent empty of a leader line; the kit leader rig (Copy Location + Stretch To) replaces it and the line carries its own enter fade (leaders.json)"
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Leader | houseboat",
+   "path": "scale",
+   "index": 2,
+   "action": "drop",
+   "to": null,
+   "reason": "v6 parent empty of a leader line; the kit leader rig (Copy Location + Stretch To) replaces it and the line carries its own enter fade (leaders.json)"
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Length | canoe",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Length | canoe",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Length | carrack",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Length | carrack",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Length | coracle",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Length | coracle",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Length | galleon",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Length | galleon",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Length | houseboat",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Length | houseboat",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Length | hovercraft",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Length | hovercraft",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Length | kayak",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Length | kayak",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Length | longship",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Length | longship",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Length | runabout",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Length | runabout",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Length | speedboat",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Length | speedboat",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Length | trireme",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Length | trireme",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Length | yacht",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Length | yacht",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | canoe",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Vector | canoe",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | canoe",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Vector | canoe",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | canoe",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Vector | canoe",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | carrack",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Vector | carrack",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | carrack",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Vector | carrack",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | carrack",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Vector | carrack",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | coracle",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Vector | coracle",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | coracle",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Vector | coracle",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | coracle",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Vector | coracle",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | galleon",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Vector | galleon",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | galleon",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Vector | galleon",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | galleon",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Vector | galleon",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | houseboat",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Vector | houseboat",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | houseboat",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Vector | houseboat",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | houseboat",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Vector | houseboat",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | hovercraft",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Vector | hovercraft",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | hovercraft",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Vector | hovercraft",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | hovercraft",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Vector | hovercraft",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | kayak",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Vector | kayak",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | kayak",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Vector | kayak",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | kayak",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Vector | kayak",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | longship",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Vector | longship",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | longship",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Vector | longship",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | longship",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Vector | longship",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | runabout",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Vector | runabout",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | runabout",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Vector | runabout",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | runabout",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Vector | runabout",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | speedboat",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Vector | speedboat",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | speedboat",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Vector | speedboat",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | speedboat",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Vector | speedboat",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | speedboat",
+   "path": "rotation_euler",
+   "index": 2,
+   "action": "keep",
+   "to": "Vector | speedboat",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | trireme",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Vector | trireme",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | trireme",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Vector | trireme",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | trireme",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Vector | trireme",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | yacht",
+   "path": "scale",
+   "index": 0,
+   "action": "keep",
+   "to": "Vector | yacht",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | yacht",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Vector | yacht",
+   "reason": null
+  },
+  {
+   "list": "anim.channels",
+   "owner": "Vector | yacht",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Vector | yacht",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "B035 | Tether",
+   "path": "rotation_euler",
+   "index": 0,
+   "action": "drop",
+   "to": null,
+   "reason": "v6 parent empty of a leader line; the kit leader rig (Copy Location + Stretch To) replaces it and the line carries its own enter fade (leaders.json)"
+  },
+  {
+   "list": "anim.static",
+   "owner": "B035 | Tether",
+   "path": "rotation_euler",
+   "index": 1,
+   "action": "drop",
+   "to": null,
+   "reason": "v6 parent empty of a leader line; the kit leader rig (Copy Location + Stretch To) replaces it and the line carries its own enter fade (leaders.json)"
+  },
+  {
+   "list": "anim.static",
+   "owner": "Head | canoe",
+   "path": "location",
+   "index": 1,
+   "action": "keep",
+   "to": "Head | canoe",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Head | canoe",
+   "path": "location",
+   "index": 2,
+   "action": "keep",
+   "to": "Head | canoe",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Head | carrack",
+   "path": "location",
+   "index": 1,
+   "action": "keep",
+   "to": "Head | carrack",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Head | carrack",
+   "path": "location",
+   "index": 2,
+   "action": "keep",
+   "to": "Head | carrack",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Head | coracle",
+   "path": "location",
+   "index": 1,
+   "action": "keep",
+   "to": "Head | coracle",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Head | coracle",
+   "path": "location",
+   "index": 2,
+   "action": "keep",
+   "to": "Head | coracle",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Head | galleon",
+   "path": "location",
+   "index": 1,
+   "action": "keep",
+   "to": "Head | galleon",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Head | galleon",
+   "path": "location",
+   "index": 2,
+   "action": "keep",
+   "to": "Head | galleon",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Head | houseboat",
+   "path": "location",
+   "index": 1,
+   "action": "keep",
+   "to": "Head | houseboat",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Head | houseboat",
+   "path": "location",
+   "index": 2,
+   "action": "keep",
+   "to": "Head | houseboat",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Head | hovercraft",
+   "path": "location",
+   "index": 1,
+   "action": "keep",
+   "to": "Head | hovercraft",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Head | hovercraft",
+   "path": "location",
+   "index": 2,
+   "action": "keep",
+   "to": "Head | hovercraft",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Head | kayak",
+   "path": "location",
+   "index": 1,
+   "action": "keep",
+   "to": "Head | kayak",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Head | kayak",
+   "path": "location",
+   "index": 2,
+   "action": "keep",
+   "to": "Head | kayak",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Head | longship",
+   "path": "location",
+   "index": 1,
+   "action": "keep",
+   "to": "Head | longship",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Head | longship",
+   "path": "location",
+   "index": 2,
+   "action": "keep",
+   "to": "Head | longship",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Head | runabout",
+   "path": "location",
+   "index": 1,
+   "action": "keep",
+   "to": "Head | runabout",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Head | runabout",
+   "path": "location",
+   "index": 2,
+   "action": "keep",
+   "to": "Head | runabout",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Head | speedboat",
+   "path": "location",
+   "index": 1,
+   "action": "keep",
+   "to": "Head | speedboat",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Head | speedboat",
+   "path": "location",
+   "index": 2,
+   "action": "keep",
+   "to": "Head | speedboat",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Head | trireme",
+   "path": "location",
+   "index": 1,
+   "action": "keep",
+   "to": "Head | trireme",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Head | trireme",
+   "path": "location",
+   "index": 2,
+   "action": "keep",
+   "to": "Head | trireme",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Head | yacht",
+   "path": "location",
+   "index": 1,
+   "action": "keep",
+   "to": "Head | yacht",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Head | yacht",
+   "path": "location",
+   "index": 2,
+   "action": "keep",
+   "to": "Head | yacht",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Length | canoe",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Length | canoe",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Length | canoe",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Length | canoe",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Length | carrack",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Length | carrack",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Length | carrack",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Length | carrack",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Length | coracle",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Length | coracle",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Length | coracle",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Length | coracle",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Length | galleon",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Length | galleon",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Length | galleon",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Length | galleon",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Length | houseboat",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Length | houseboat",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Length | houseboat",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Length | houseboat",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Length | hovercraft",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Length | hovercraft",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Length | hovercraft",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Length | hovercraft",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Length | kayak",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Length | kayak",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Length | kayak",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Length | kayak",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Length | longship",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Length | longship",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Length | longship",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Length | longship",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Length | runabout",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Length | runabout",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Length | runabout",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Length | runabout",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Length | speedboat",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Length | speedboat",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Length | speedboat",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Length | speedboat",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Length | trireme",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Length | trireme",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Length | trireme",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Length | trireme",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Length | yacht",
+   "path": "scale",
+   "index": 1,
+   "action": "keep",
+   "to": "Length | yacht",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Length | yacht",
+   "path": "scale",
+   "index": 2,
+   "action": "keep",
+   "to": "Length | yacht",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Vector | speedboat",
+   "path": "rotation_euler",
+   "index": 0,
+   "action": "keep",
+   "to": "Vector | speedboat",
+   "reason": null
+  },
+  {
+   "list": "anim.static",
+   "owner": "Vector | speedboat",
+   "path": "rotation_euler",
+   "index": 1,
+   "action": "keep",
+   "to": "Vector | speedboat",
+   "reason": null
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Arrowhead",
+   "action": "map",
+   "to": "Arrowhead | B023 EARLIER",
+   "reason": null,
+   "runs": [
+    [
+     451,
+     555
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Arrowhead.001",
+   "action": "map",
+   "to": "Arrowhead | B023 RECENT",
+   "reason": null,
+   "runs": [
+    [
+     573,
+     641
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Arrowhead.002",
+   "action": "map",
+   "to": "Arrowhead | galleon",
+   "reason": null,
+   "runs": [
+    [
+     1376,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Arrowhead.003",
+   "action": "map",
+   "to": "Arrowhead | yacht",
+   "reason": null,
+   "runs": [
+    [
+     1394,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Arrowhead.004",
+   "action": "map",
+   "to": "Arrowhead | runabout",
+   "reason": null,
+   "runs": [
+    [
+     1412,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Arrowhead.005",
+   "action": "map",
+   "to": "Arrowhead | canoe",
+   "reason": null,
+   "runs": [
+    [
+     1890,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Arrowhead.006",
+   "action": "map",
+   "to": "Arrowhead | kayak",
+   "reason": null,
+   "runs": [
+    [
+     1899,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Arrowhead.007",
+   "action": "map",
+   "to": "Arrowhead | coracle",
+   "reason": null,
+   "runs": [
+    [
+     2500,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Arrowhead.008",
+   "action": "map",
+   "to": "Arrowhead | longship",
+   "reason": null,
+   "runs": [
+    [
+     2510,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Arrowhead.009",
+   "action": "map",
+   "to": "Arrowhead | trireme",
+   "reason": null,
+   "runs": [
+    [
+     2520,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Arrowhead.010",
+   "action": "map",
+   "to": "Arrowhead | carrack",
+   "reason": null,
+   "runs": [
+    [
+     2530,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Arrowhead.011",
+   "action": "map",
+   "to": "Arrowhead | hovercraft",
+   "reason": null,
+   "runs": [
+    [
+     2540,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Arrowhead.012",
+   "action": "map",
+   "to": "Arrowhead | houseboat",
+   "reason": null,
+   "runs": [
+    [
+     2550,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Arrowhead.013",
+   "action": "map",
+   "to": "Arrowhead | speedboat",
+   "reason": null,
+   "runs": [
+    [
+     2560,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "B023 | Read history",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 EMPTY root (renders nothing); its meshes carry the runs on the built Rod/Arrowhead",
+   "runs": [
+    [
+     451,
+     555
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "B023 | Read history.001",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 EMPTY root (renders nothing); its meshes carry the runs on the built Rod/Arrowhead",
+   "runs": [
+    [
+     573,
+     641
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "B035 | Copper line",
+   "action": "keep",
+   "to": "B035 | Copper line",
+   "reason": null,
+   "runs": [
+    [
+     2570,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "B035 | Tether",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 parent empty of a leader line; the kit leader rig (Copy Location + Stretch To) replaces it and the line carries its own enter fade (leaders.json)",
+   "runs": [
+    [
+     2570,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Grid • divisions",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 grid object; the kit master grid occurrence (sets.grid.instance, appear 98) replaces it",
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Head | canoe",
+   "action": "keep",
+   "to": "Head | canoe",
+   "reason": null,
+   "runs": [
+    [
+     1890,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Head | carrack",
+   "action": "keep",
+   "to": "Head | carrack",
+   "reason": null,
+   "runs": [
+    [
+     2530,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Head | coracle",
+   "action": "keep",
+   "to": "Head | coracle",
+   "reason": null,
+   "runs": [
+    [
+     2500,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Head | galleon",
+   "action": "keep",
+   "to": "Head | galleon",
+   "reason": null,
+   "runs": [
+    [
+     1376,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Head | houseboat",
+   "action": "keep",
+   "to": "Head | houseboat",
+   "reason": null,
+   "runs": [
+    [
+     2550,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Head | hovercraft",
+   "action": "keep",
+   "to": "Head | hovercraft",
+   "reason": null,
+   "runs": [
+    [
+     2540,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Head | kayak",
+   "action": "keep",
+   "to": "Head | kayak",
+   "reason": null,
+   "runs": [
+    [
+     1899,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Head | longship",
+   "action": "keep",
+   "to": "Head | longship",
+   "reason": null,
+   "runs": [
+    [
+     2510,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Head | runabout",
+   "action": "keep",
+   "to": "Head | runabout",
+   "reason": null,
+   "runs": [
+    [
+     1412,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Head | speedboat",
+   "action": "keep",
+   "to": "Head | speedboat",
+   "reason": null,
+   "runs": [
+    [
+     2560,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Head | trireme",
+   "action": "keep",
+   "to": "Head | trireme",
+   "reason": null,
+   "runs": [
+    [
+     2520,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Head | yacht",
+   "action": "keep",
+   "to": "Head | yacht",
+   "reason": null,
+   "runs": [
+    [
+     1394,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "History cue",
+   "action": "map",
+   "to": "Rod | B023 EARLIER",
+   "reason": null,
+   "runs": [
+    [
+     451,
+     555
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "History cue.001",
+   "action": "map",
+   "to": "Rod | B023 RECENT",
+   "reason": null,
+   "runs": [
+    [
+     573,
+     641
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "History division",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 grid object; the kit master grid occurrence (sets.grid.instance, appear 98) replaces it",
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "History division.001",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 grid object; the kit master grid occurrence (sets.grid.instance, appear 98) replaces it",
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "History division.002",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 grid object; the kit master grid occurrence (sets.grid.instance, appear 98) replaces it",
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "History division.003",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 grid object; the kit master grid occurrence (sets.grid.instance, appear 98) replaces it",
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "History division.004",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 grid object; the kit master grid occurrence (sets.grid.instance, appear 98) replaces it",
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "History division.005",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 grid object; the kit master grid occurrence (sets.grid.instance, appear 98) replaces it",
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "History division.006",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 grid object; the kit master grid occurrence (sets.grid.instance, appear 98) replaces it",
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "History division.007",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 grid object; the kit master grid occurrence (sets.grid.instance, appear 98) replaces it",
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "History division.008",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 grid object; the kit master grid occurrence (sets.grid.instance, appear 98) replaces it",
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "History division.009",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 grid object; the kit master grid occurrence (sets.grid.instance, appear 98) replaces it",
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Leader thread | carrack",
+   "action": "keep",
+   "to": "Leader thread | carrack",
+   "reason": null,
+   "runs": [
+    [
+     2541,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Leader thread | houseboat",
+   "action": "keep",
+   "to": "Leader thread | houseboat",
+   "reason": null,
+   "runs": [
+    [
+     2561,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Leader | carrack",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 parent empty of a leader line; the kit leader rig (Copy Location + Stretch To) replaces it and the line carries its own enter fade (leaders.json)",
+   "runs": [
+    [
+     2541,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Leader | galleon",
+   "action": "keep",
+   "to": "Leader | galleon",
+   "reason": null,
+   "runs": [
+    [
+     203,
+     2469
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Leader | houseboat",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 parent empty of a leader line; the kit leader rig (Copy Location + Stretch To) replaces it and the line carries its own enter fade (leaders.json)",
+   "runs": [
+    [
+     2561,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Length | canoe",
+   "action": "keep",
+   "to": "Length | canoe",
+   "reason": null,
+   "runs": [
+    [
+     1890,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Length | carrack",
+   "action": "keep",
+   "to": "Length | carrack",
+   "reason": null,
+   "runs": [
+    [
+     2530,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Length | coracle",
+   "action": "keep",
+   "to": "Length | coracle",
+   "reason": null,
+   "runs": [
+    [
+     2500,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Length | galleon",
+   "action": "keep",
+   "to": "Length | galleon",
+   "reason": null,
+   "runs": [
+    [
+     1376,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Length | houseboat",
+   "action": "keep",
+   "to": "Length | houseboat",
+   "reason": null,
+   "runs": [
+    [
+     2550,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Length | hovercraft",
+   "action": "keep",
+   "to": "Length | hovercraft",
+   "reason": null,
+   "runs": [
+    [
+     2540,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Length | kayak",
+   "action": "keep",
+   "to": "Length | kayak",
+   "reason": null,
+   "runs": [
+    [
+     1899,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Length | longship",
+   "action": "keep",
+   "to": "Length | longship",
+   "reason": null,
+   "runs": [
+    [
+     2510,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Length | runabout",
+   "action": "keep",
+   "to": "Length | runabout",
+   "reason": null,
+   "runs": [
+    [
+     1412,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Length | speedboat",
+   "action": "keep",
+   "to": "Length | speedboat",
+   "reason": null,
+   "runs": [
+    [
+     2560,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Length | trireme",
+   "action": "keep",
+   "to": "Length | trireme",
+   "reason": null,
+   "runs": [
+    [
+     2520,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Length | yacht",
+   "action": "keep",
+   "to": "Length | yacht",
+   "reason": null,
+   "runs": [
+    [
+     1394,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Major axis",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 grid object; the kit master grid occurrence (sets.grid.instance, appear 98) replaces it",
+   "runs": [
+    [
+     99,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Major axis.001",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 grid object; the kit master grid occurrence (sets.grid.instance, appear 98) replaces it",
+   "runs": [
+    [
+     108,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Porcelain pin.032",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 grid object; the kit master grid occurrence (sets.grid.instance, appear 98) replaces it",
+   "runs": [
+    [
+     131,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Porcelain pin.033",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 grid object; the kit master grid occurrence (sets.grid.instance, appear 98) replaces it",
+   "runs": [
+    [
+     131,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Shaft | canoe",
+   "action": "keep",
+   "to": "Shaft | canoe",
+   "reason": null,
+   "runs": [
+    [
+     1890,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Shaft | carrack",
+   "action": "keep",
+   "to": "Shaft | carrack",
+   "reason": null,
+   "runs": [
+    [
+     2530,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Shaft | coracle",
+   "action": "keep",
+   "to": "Shaft | coracle",
+   "reason": null,
+   "runs": [
+    [
+     2500,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Shaft | galleon",
+   "action": "keep",
+   "to": "Shaft | galleon",
+   "reason": null,
+   "runs": [
+    [
+     1376,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Shaft | houseboat",
+   "action": "keep",
+   "to": "Shaft | houseboat",
+   "reason": null,
+   "runs": [
+    [
+     2550,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Shaft | hovercraft",
+   "action": "keep",
+   "to": "Shaft | hovercraft",
+   "reason": null,
+   "runs": [
+    [
+     2540,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Shaft | kayak",
+   "action": "keep",
+   "to": "Shaft | kayak",
+   "reason": null,
+   "runs": [
+    [
+     1899,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Shaft | longship",
+   "action": "keep",
+   "to": "Shaft | longship",
+   "reason": null,
+   "runs": [
+    [
+     2510,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Shaft | runabout",
+   "action": "keep",
+   "to": "Shaft | runabout",
+   "reason": null,
+   "runs": [
+    [
+     1412,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Shaft | speedboat",
+   "action": "keep",
+   "to": "Shaft | speedboat",
+   "reason": null,
+   "runs": [
+    [
+     2560,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Shaft | trireme",
+   "action": "keep",
+   "to": "Shaft | trireme",
+   "reason": null,
+   "runs": [
+    [
+     2520,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Shaft | yacht",
+   "action": "keep",
+   "to": "Shaft | yacht",
+   "reason": null,
+   "runs": [
+    [
+     1394,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Size division",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 grid object; the kit master grid occurrence (sets.grid.instance, appear 98) replaces it",
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Size division.001",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 grid object; the kit master grid occurrence (sets.grid.instance, appear 98) replaces it",
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Size division.002",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 grid object; the kit master grid occurrence (sets.grid.instance, appear 98) replaces it",
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Size division.003",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 grid object; the kit master grid occurrence (sets.grid.instance, appear 98) replaces it",
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Size division.004",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 grid object; the kit master grid occurrence (sets.grid.instance, appear 98) replaces it",
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Size division.005",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 grid object; the kit master grid occurrence (sets.grid.instance, appear 98) replaces it",
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Size division.006",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 grid object; the kit master grid occurrence (sets.grid.instance, appear 98) replaces it",
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Size division.007",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 grid object; the kit master grid occurrence (sets.grid.instance, appear 98) replaces it",
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Size division.008",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 grid object; the kit master grid occurrence (sets.grid.instance, appear 98) replaces it",
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Size division.009",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 grid object; the kit master grid occurrence (sets.grid.instance, appear 98) replaces it",
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Size division.010",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 grid object; the kit master grid occurrence (sets.grid.instance, appear 98) replaces it",
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Size division.011",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 grid object; the kit master grid occurrence (sets.grid.instance, appear 98) replaces it",
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Size division.012",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 grid object; the kit master grid occurrence (sets.grid.instance, appear 98) replaces it",
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Size division.013",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 grid object; the kit master grid occurrence (sets.grid.instance, appear 98) replaces it",
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Size division.014",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 grid object; the kit master grid occurrence (sets.grid.instance, appear 98) replaces it",
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Size division.015",
+   "action": "drop",
+   "to": null,
+   "reason": "v6 grid object; the kit master grid occurrence (sets.grid.instance, appear 98) replaces it",
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Vector | canoe",
+   "action": "keep",
+   "to": "Vector | canoe",
+   "reason": null,
+   "runs": [
+    [
+     1890,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Vector | carrack",
+   "action": "keep",
+   "to": "Vector | carrack",
+   "reason": null,
+   "runs": [
+    [
+     2530,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Vector | coracle",
+   "action": "keep",
+   "to": "Vector | coracle",
+   "reason": null,
+   "runs": [
+    [
+     2500,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Vector | galleon",
+   "action": "keep",
+   "to": "Vector | galleon",
+   "reason": null,
+   "runs": [
+    [
+     1376,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Vector | houseboat",
+   "action": "keep",
+   "to": "Vector | houseboat",
+   "reason": null,
+   "runs": [
+    [
+     2550,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Vector | hovercraft",
+   "action": "keep",
+   "to": "Vector | hovercraft",
+   "reason": null,
+   "runs": [
+    [
+     2540,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Vector | kayak",
+   "action": "keep",
+   "to": "Vector | kayak",
+   "reason": null,
+   "runs": [
+    [
+     1899,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Vector | longship",
+   "action": "keep",
+   "to": "Vector | longship",
+   "reason": null,
+   "runs": [
+    [
+     2510,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Vector | runabout",
+   "action": "keep",
+   "to": "Vector | runabout",
+   "reason": null,
+   "runs": [
+    [
+     1412,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Vector | speedboat",
+   "action": "keep",
+   "to": "Vector | speedboat",
+   "reason": null,
+   "runs": [
+    [
+     2560,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Vector | trireme",
+   "action": "keep",
+   "to": "Vector | trireme",
+   "reason": null,
+   "runs": [
+    [
+     2520,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.objects",
+   "owner": "Vector | yacht",
+   "action": "keep",
+   "to": "Vector | yacht",
+   "reason": null,
+   "runs": [
+    [
+     1394,
+     4084
+    ]
+   ]
+  },
+  {
+   "list": "hide.always_visible",
+   "owner": "Grid • size and history",
+   "action": "drop",
+   "reason": "v6 grid object; the kit master grid occurrence (sets.grid.instance, appear 98) replaces it"
+  }
+ ],
+ "layout_dropped_excluded": [
+  "Arrowhead",
+  "Arrowhead.001",
+  "Arrowhead.002",
+  "Arrowhead.003",
+  "Arrowhead.004",
+  "Arrowhead.005",
+  "Arrowhead.006",
+  "Arrowhead.007",
+  "Arrowhead.008",
+  "Arrowhead.009",
+  "Arrowhead.010",
+  "Arrowhead.011",
+  "Arrowhead.012",
+  "Arrowhead.013",
+  "B023 | Read history",
+  "B023 | Read history.001",
+  "B035 | Copper line",
+  "B035 | Tether",
+  "Grid • divisions",
+  "Grid • size and history",
+  "Head | canoe",
+  "Head | carrack",
+  "Head | coracle",
+  "Head | galleon",
+  "Head | houseboat",
+  "Head | hovercraft",
+  "Head | kayak",
+  "Head | longship",
+  "Head | runabout",
+  "Head | speedboat",
+  "Head | trireme",
+  "Head | yacht",
+  "History cue",
+  "History cue.001",
+  "History division",
+  "History division.001",
+  "History division.002",
+  "History division.003",
+  "History division.004",
+  "History division.005",
+  "History division.006",
+  "History division.007",
+  "History division.008",
+  "History division.009",
+  "Leader thread | carrack",
+  "Leader thread | houseboat",
+  "Leader | carrack",
+  "Leader | galleon",
+  "Leader | houseboat",
+  "Length | canoe",
+  "Length | carrack",
+  "Length | coracle",
+  "Length | galleon",
+  "Length | houseboat",
+  "Length | hovercraft",
+  "Length | kayak",
+  "Length | longship",
+  "Length | runabout",
+  "Length | speedboat",
+  "Length | trireme",
+  "Length | yacht",
+  "Major axis",
+  "Major axis.001",
+  "Porcelain pin.032",
+  "Porcelain pin.033",
+  "Shaft | canoe",
+  "Shaft | carrack",
+  "Shaft | coracle",
+  "Shaft | galleon",
+  "Shaft | houseboat",
+  "Shaft | hovercraft",
+  "Shaft | kayak",
+  "Shaft | longship",
+  "Shaft | runabout",
+  "Shaft | speedboat",
+  "Shaft | trireme",
+  "Shaft | yacht",
+  "Size division",
+  "Size division.001",
+  "Size division.002",
+  "Size division.003",
+  "Size division.004",
+  "Size division.005",
+  "Size division.006",
+  "Size division.007",
+  "Size division.008",
+  "Size division.009",
+  "Size division.010",
+  "Size division.011",
+  "Size division.012",
+  "Size division.013",
+  "Size division.014",
+  "Size division.015",
+  "Vector | canoe",
+  "Vector | carrack",
+  "Vector | coracle",
+  "Vector | galleon",
+  "Vector | houseboat",
+  "Vector | hovercraft",
+  "Vector | kayak",
+  "Vector | longship",
+  "Vector | runabout",
+  "Vector | speedboat",
+  "Vector | trireme",
+  "Vector | yacht"
+ ],
+ "layout_reparented_from_census": [
+  {
+   "object": "History axis",
+   "old_parent": "Grid • size and history",
+   "parent": "03.02   /   Size and history • origin"
+  },
+  {
+   "object": "Origin",
+   "old_parent": "Grid • size and history",
+   "parent": "03.02   /   Size and history • origin"
+  },
+  {
+   "object": "Shimmer bead | speedboat | rim",
+   "old_parent": "Vector | speedboat",
+   "parent": "03.04   /   Direction and comparison • origin"
+  },
+  {
+   "object": "Size axis",
+   "old_parent": "Grid • size and history",
+   "parent": "03.02   /   Size and history • origin"
+  }
+ ],
+ "handle_enums_normalised": [
+  {
+   "src": "look",
+   "owner": "Map | canoe | head honey W4b",
+   "path": "nodes[\"Bounce\"].inputs[0].default_value",
+   "key": 11,
+   "handle": "h1",
+   "from": "ALIGN",
+   "to": "ALIGNED"
+  },
+  {
+   "src": "look",
+   "owner": "Map | canoe | head honey W4b",
+   "path": "nodes[\"Bounce\"].inputs[0].default_value",
+   "key": 11,
+   "handle": "h2",
+   "from": "ALIGN",
+   "to": "ALIGNED"
+  },
+  {
+   "src": "look",
+   "owner": "Map | canoe | head honey W4b",
+   "path": "nodes[\"Bounce\"].inputs[0].default_value",
+   "key": 11,
+   "handle": "h1",
+   "from": "ALIGN",
+   "to": "ALIGNED"
+  },
+  {
+   "src": "look",
+   "owner": "Map | canoe | head honey W4b",
+   "path": "nodes[\"Bounce\"].inputs[0].default_value",
+   "key": 11,
+   "handle": "h2",
+   "from": "ALIGN",
+   "to": "ALIGNED"
+  },
+  {
+   "src": "look",
+   "owner": "Map | canoe | head honey W4b",
+   "path": "nodes[\"Bounce\"].inputs[0].default_value",
+   "key": 11,
+   "handle": "h1",
+   "from": "ALIGN",
+   "to": "ALIGNED"
+  },
+  {
+   "src": "look",
+   "owner": "Map | canoe | head honey W4b",
+   "path": "nodes[\"Bounce\"].inputs[0].default_value",
+   "key": 11,
+   "handle": "h2",
+   "from": "ALIGN",
+   "to": "ALIGNED"
+  },
+  {
+   "src": "look",
+   "owner": "Map | hovercraft | head honey W4b",
+   "path": "nodes[\"Bounce\"].inputs[0].default_value",
+   "key": 9,
+   "handle": "h1",
+   "from": "ALIGN",
+   "to": "ALIGNED"
+  },
+  {
+   "src": "look",
+   "owner": "Map | hovercraft | head honey W4b",
+   "path": "nodes[\"Bounce\"].inputs[0].default_value",
+   "key": 9,
+   "handle": "h2",
+   "from": "ALIGN",
+   "to": "ALIGNED"
+  },
+  {
+   "src": "look",
+   "owner": "Map | hovercraft | head honey W4b",
+   "path": "nodes[\"Bounce\"].inputs[0].default_value",
+   "key": 9,
+   "handle": "h1",
+   "from": "ALIGN",
+   "to": "ALIGNED"
+  },
+  {
+   "src": "look",
+   "owner": "Map | hovercraft | head honey W4b",
+   "path": "nodes[\"Bounce\"].inputs[0].default_value",
+   "key": 9,
+   "handle": "h2",
+   "from": "ALIGN",
+   "to": "ALIGNED"
+  },
+  {
+   "src": "look",
+   "owner": "Map | hovercraft | head honey W4b",
+   "path": "nodes[\"Bounce\"].inputs[0].default_value",
+   "key": 9,
+   "handle": "h1",
+   "from": "ALIGN",
+   "to": "ALIGNED"
+  },
+  {
+   "src": "look",
+   "owner": "Map | hovercraft | head honey W4b",
+   "path": "nodes[\"Bounce\"].inputs[0].default_value",
+   "key": 9,
+   "handle": "h2",
+   "from": "ALIGN",
+   "to": "ALIGNED"
+  }
+ ]
+}

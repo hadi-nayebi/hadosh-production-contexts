@@ -1,0 +1,13 @@
+PASS control episode: standard head at rest, kit episode to x0.612 of standard passes both  -> []
+PASS control static: head built once at x0.612, no span passes both  -> []
+PASS A[static]: x0.612 rest + x0.612 episode (x0.375 of standard) refused by the pair  -> ['Head | houseboat: overlap.timing static (head built once at standard x factor) but 1 overlap span(s) declared -- the factor would apply twice; declare timing episode with a standard head or drop the span']
+PASS A[episode]: x0.612 rest + x0.612 episode (x0.375 of standard) refused by the pair  -> ['houseboat: head length 0.07283 vs expected 0.119 (x0.612) -- head not built once from standard x declared overlap (static) / standard (episode)']
+PASS A': episode world record settled at x0.612 refused (settled tied to standard head)  -> ['Head | houseboat: settled head 0.05826/0.05826/0.07283 vs standard head 0.0952/0.0952/0.119 (kit head_dims from shaft_d) -- size not tied to the standard head']
+PASS timing None refused by name in both  -> ["houseboat: houseboat: overlap.timing must be one of ('static', 'episode') (static = head built once at standard x factor; episode = standard head shrinking only inside a declared overlap span), got None"]
+PASS timing 'Static' refused by name in both  -> ["houseboat: houseboat: overlap.timing must be one of ('static', 'episode') (static = head built once at standard x factor; episode = standard head shrinking only inside a declared overlap span), got 'Static'"]
+PASS timing 'episodic' refused by name in both  -> ["houseboat: houseboat: overlap.timing must be one of ('static', 'episode') (static = head built once at standard x factor; episode = standard head shrinking only inside a declared overlap span), got 'episodic'"]
+PASS timing 1 refused by name in both  -> ["houseboat: houseboat: overlap.timing must be one of ('static', 'episode') (static = head built once at standard x factor; episode = standard head shrinking only inside a declared overlap span), got 1"]
+PASS timing '' refused by name in both  -> ["houseboat: houseboat: overlap.timing must be one of ('static', 'episode') (static = head built once at standard x factor; episode = standard head shrinking only inside a declared overlap span), got ''"]
+OUT-OF-SCOPE B (80-frame entrance): passes (flag stays open, rescope_decision)
+OUT-OF-SCOPE C (60-frame exit) / D (thinner axis): unchanged by round 5, flags stay open
+10/10

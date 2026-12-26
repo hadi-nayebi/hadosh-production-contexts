@@ -1,0 +1,66 @@
+{
+ "unit": "u3",
+ "frames": 4084,
+ "source": "derived from draft/CHUNKS.json U3 (CHUNK-MAP-2, v6 frames; re-snap on GEN dump)",
+ "chunks": [
+  {
+   "id": "c01",
+   "start": 1,
+   "end": 842,
+   "beats": [
+    "B021",
+    "B022",
+    "B023",
+    "B024"
+   ]
+  },
+  {
+   "id": "c02",
+   "start": 843,
+   "end": 1300,
+   "beats": [
+    "B025",
+    "B026"
+   ]
+  },
+  {
+   "id": "c03",
+   "start": 1301,
+   "end": 2188,
+   "beats": [
+    "B027",
+    "B028",
+    "B029"
+   ]
+  },
+  {
+   "id": "c04",
+   "start": 2189,
+   "end": 2948,
+   "beats": [
+    "B030",
+    "B031",
+    "B032"
+   ]
+  },
+  {
+   "id": "c05",
+   "start": 2949,
+   "end": 3470,
+   "beats": [
+    "B033",
+    "B034"
+   ]
+  },
+  {
+   "id": "c06",
+   "start": 3471,
+   "end": 4084,
+   "beats": [
+    "B035",
+    "B035.1",
+    "B036"
+   ]
+  }
+ ]
+}

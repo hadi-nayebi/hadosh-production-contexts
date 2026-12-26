@@ -1,0 +1,64 @@
+{
+ "rows": [
+  [
+   "spelling",
+   "pass",
+   "13 lesson labels are all transcript words (canoe, yacht, galleon, anything, twice, smaller, SIZE, larger, c. 1600, 2, 4, 8, English). Not spoken, spelled correctly: \"LLM\" and \"DICTIONARY\" (book cover and bench prop text)."
+  ],
+  [
+   "sync",
+   "pass",
+   "7/7 within +-1 frame; off: []. Size cards and canoe trade card have no spoken cue (order kept). Counter hop to the yacht (F357) is not a word cue. Voice vs picture: 259 word cues, 0 off by more than 1 frame."
+  ],
+  [
+   "contrast",
+   "pass",
+   "Lesson words measured on the v1 video: lowest 5.2:1 (\"smaller / SIZE / larger\" teal on cream ~7.5:1; word cards ~13:1; numbers ~12.5:1; \"twice\" ~13.5:1; \"c. 1600\" ~13.7:1). No text under 3:1 (or 4.5:1). Evidence: qa-text-sheet.jpg."
+  ],
+  [
+   "text_size",
+   "flag",
+   "Numbers 2/4/8 30–31 px; \"twice\" 25 px; \"smaller / SIZE / larger\" 25–36 px; \"c. 1600\" digits 27 px (the inventory guess of 16 px was too low); counter \"4\" 28 px; \"[8]\" 26 px. Lower-case word cards: ascender height about 26 px, x-height about 18 px (\"canoe\" has no tall letters, so it measures 18 px). Same font size as Cut 13; flagged against the kit's 24 px rule as Hadi's call."
+  ],
+  [
+   "safe_area",
+   "flag",
+   "Unchanged from Cut 13 except the flights: launch points sit inside the 5% title-safe margin because the dictionary is there (objects, not text)."
+  ],
+  [
+   "frames",
+   "pass",
+   "black 0, flicker [], biggest frame-to-frame brightness jump 1.6; 1858 unchanged frames match Cut 13 (mean diff 1.27, encode only); inserted pause holds are static."
+  ],
+  [
+   "loudness",
+   "pass",
+   "Integrated -14.6 LUFS, true peak -1.7 dBTP (target -14.5 ±0.5, ≤ -1)."
+  ],
+  [
+   "clicks",
+   "pass",
+   "Voice takes moved whole, silence only between takes; seams U1→U2 step 0.0, U2→U3 step 0.0002 (typical sample step 0.0007)."
+  ],
+  [
+   "music",
+   "pass",
+   "Bed = Unit 2 score from sample 0, one unbroken run, sample-exact (91/91 one-second blocks), volume only, 10 ms fade at the new end; ends 1.13 s earlier in the score."
+  ],
+  [
+   "handoff",
+   "pass",
+   "U1 FINAL last → v1 first: difference 10.2 vs Unit 1's own last-frame motion 9.7 (camera push continues). v1 last → Cut 13 U3 first: 1.36 (Cut 13 had 0.53). Sign bottom edge in v1 frames 1–9 (top rows), as in Cut 14."
+  ],
+  [
+   "exits",
+   "pass",
+   "no mixed exits nearby (5 s); 0 within 30 s across the Unit 1 → 2 join (Cut 13: 4). Not checked: Cut 13 Unit 3's own exits after the join."
+  ],
+  [
+   "environment",
+   "flag",
+   "Render preset identical to Unit 1 FINAL (Cycles, 3 samples, 1280×720, 30 fps, filter 1.15, Standard, no blur/DOF/denoise, 35 mm). Look match: Frame 783 (trade cards settled), fast tray path vs full Cycles. Whole frame: mean difference 1.29 of 255 levels, p99 30, 1.33% of pixels differ by more than 24. Kit look_match: FAIL (mean passes; p99 and big-pixel share fail). 98.5% of the big differences sit on 1-px object edges (Cycles at 3 samples is grainy and uses a 1.15 px filter; the fast path uses clean 4x box supersampling). Off the edges: mean 0.34, p99 8. Shadows: where both images show shadow, darkness matches (75 vs 77 levels) and position matches; but Cycles' penumbra is wider and softer: about 2,100 px are softly shadowed only in Cycles vs 32 only in the fast path. Cause found: the fast path's penumbra width is 1 + height x 2.8 supersample px, and card heights are about 0.01, so it is always 1 px wide. Fix prepared (scripts/raster_tunable.cpp: penumbra multiplier, cap, two rings, opacity; defaults give Cut 13 exactly), but the sweep that picks the values has not run (memory under 1.5 GB). Opacity alone (0.55-0.75) made it worse."
+  ]
+ ]
+}

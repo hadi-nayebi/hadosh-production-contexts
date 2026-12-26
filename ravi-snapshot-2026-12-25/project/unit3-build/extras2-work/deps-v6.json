@@ -1,0 +1,69 @@
+{
+ "libraries": [],
+ "files": [
+  {
+   "kind": "blend",
+   "path": "/home/hatch/workspace/projects/section-zero-blender/unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v6.blend",
+   "sha256": "a61a5be80de42cdcf7fe87afacce37402bce094fe0b8551ccb2f9c2fd44a3c7a",
+   "bytes": 20829112
+  },
+  {
+   "kind": "image",
+   "name": "B033 | Full exposure v6",
+   "path": "//photos/B033-exposure-v6.png",
+   "packed": true
+  },
+  {
+   "kind": "font",
+   "name": "Bfont Regular",
+   "path": "<builtin>",
+   "packed": false
+  },
+  {
+   "kind": "font",
+   "name": "DM Mono Regular",
+   "path": "//../unit-01/fonts/DMMono_400Regular.ttf",
+   "packed": true
+  },
+  {
+   "kind": "font",
+   "name": "Fraunces Bold",
+   "path": "//../unit-01/fonts/Fraunces_700Bold.ttf",
+   "packed": true
+  },
+  {
+   "kind": "font",
+   "name": "Lora Bold",
+   "path": "//../unit-01/fonts/Lora_700Bold.ttf",
+   "packed": true
+  },
+  {
+   "kind": "font",
+   "name": "Oswald Bold",
+   "path": "//../unit-01/fonts/Oswald_700Bold.ttf",
+   "packed": true
+  }
+ ],
+ "scripts": [
+  {
+   "path": "/home/hatch/workspace/projects/section-zero-blender/unit3-build/sdna_u3.py",
+   "sha256": "1dfa8ad4fea25d93f62b1b982873256b8cf9d5e78d55c4f997600da3cae45c70"
+  },
+  {
+   "path": "/home/hatch/workspace/projects/section-zero-blender/unit2-build/blendread.py",
+   "sha256": "6477143ab770e0e0d7574f083a7bb467974564c6f2001320d4769811aaf642a0"
+  },
+  {
+   "path": "/home/hatch/workspace/projects/section-zero-blender/unit3-build/dump_u3_geometry.py",
+   "sha256": "492ea9622884a783242c802f13d5f6b61d050e38831329067a0b72618ce0760c"
+  },
+  {
+   "path": "/home/hatch/workspace/projects/section-zero-blender/unit3-build/compare_extras2.py",
+   "sha256": "e1c0e7bf7afce18fa45e0e1003958d536a8f50635a161ad2e5589f7b19f9fa04"
+  },
+  {
+   "path": "/home/hatch/workspace/projects/section-zero-blender/unit1-inventory/inv_method/dump_build.py",
+   "sha256": "caf97c00a54df68519943f839fc64e9af01e8cb70198765a0b115a897d4cbcef"
+  }
+ ]
+}

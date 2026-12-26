@@ -1,0 +1,160 @@
+# Unit 3 · Method audit (AUDIT-U3-METHOD, Dec 25, 2026)
+
+Every Unit 3 element judged the way Unit 1 was. Read-only: no Blender, no scene, spec or kit edits.
+
+## The short version
+
+- **66 rows:** 9 right way · 47 shortcut · 10 unprofessional · 0 unsure.
+- **7 unit-wide items:** 2 right way · 4 shortcut · 1 unprofessional.
+- **The story and timing are mostly right.** The motion lands on its words almost everywhere. What is wrong is how things are built, the same faults Unit 2 had.
+- **The 9 right-way rows are holds** under narration. Every row that moves needs rebuilding from the spec.
+- **10 rows are unprofessional:** they break the world-space rule. Arrows are sized from the camera, boat positions are bent so arrows look equal from one camera, and the photo print is pinned to the lens.
+- **Every shortcut and unprofessional row maps to a spec entry** or to one of 6 new intended differences (listed below). None is left unmapped.
+- **6 questions for Hadi**, all taste, none blocks the build. They are at the end.
+- **Frames:** inventory frames are PRE-RETIME (to 4145). The v6 column applies the v2d retime pause map. Both get refreshed from the v6 dump (U3-DUMP, running now).
+
+## The faults, by how often they appear
+
+| Fault (how v6 is built) | Rows | Right way | Spec |
+|---|---:|---|---|
+| Hidden by scaling to ~0, still renderable | 42 | Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile). | u3-hide-render.json + anim.json |
+| Moves keyed every frame, linear | 14 | Pose-to-pose sparse Bezier keys (kit/sparse_keys) or a rig; flights via kit/labels.fly_in / kit/motion arcs. | anim.json (sparse_keys) |
+| Lines grown by stretching scale | 12 | One curve per line revealed by bevel factor end / Trim Curve (kit/ink_dash.py, dashes constant on screen). | NEW stroke-reveal |
+| Dims keyed on duplicate materials | 9 | One shared library material reading a property through the Attribute node; keys only on the property (Unit 2 look contract). | look.json |
+| Positions bent for one camera view | 8 | XY from story angle and length on the tray; no camera input. | boats_map.json + map-true-xy |
+| Arrows sized from the camera each frame | 4 | Fixed world size from arrows.head_dims, seated on the tray, drawn by one length control (kit/arrows; kit-staging arrow_seat/world_sizing). | arrows.json (P1/P2/P5c) + arrow-world-size |
+| Text rotation baked from the camera | 3 | Rotation-only constraint to the camera (Locked/Damped Track), so text follows any camera re-time; position stays world. | NEW text-face-constraint |
+| Lines tied to fixed world points; threads cast shadows | 3 | Leader rig: end empties parented to boat and word, kit cylinder + Stretch To, no keys, visible_shadow off. | leaders.json + tether-live-anchor + thread-shadows-off |
+| Camera keyed directly | 2 | kit/rigs.camera_dolly_rig: Bezier dolly rails + Damped Track, one eased dolly value (Unit 2 U2-CAM-RIG right way). | camera.json |
+| Dissolve in the compositor | 1 | kit/fades.py single view layer: material Mix(Transparent) on sz_fade at the library reference. | fades.json |
+| Grid built in the shot, not the master asset | 1 | kit/grid_asset master grid linked and instanced at the tray origin; only location/size/alpha timing per grid. | NEW grid-master-instance |
+| Photo pinned to the lens | 1 | World plane with the photo texture at a fixed world spot and size; camera reframes. | print-world (leaders/print entry) |
+
+## Unit-wide items
+
+| Item | Built now | Verdict | GEN | Spec |
+|---|---|---|---|---|
+| Renderer | Fast home-made compositor over cached Cycles backdrop plates (157 poses) — a second production method | **unprofessional** | One method film-wide: full Cycles with kit/render_preset; drafts at the draft step, final after lock | render.json |
+| Workshop set + LANGUAGE MODELS sign | Local duplicate of the workshop (Atelier room 390, CRT 173, brush pot 42 objects); sign from cached plates | **shortcut** | Link kit/workshop_set.blend (sign permanent, never overridden) | sets.json |
+| Unit 1–2 leftovers in the file | Prompt card, lamp, back bench, closing hinge, dictionary root kept in the scene and hidden | **shortcut** | Not in the GEN; only what the spec writes | layout.json (kept-object list) + assets.json |
+| Unit 3 props (boats, pins, cards, tickets, readouts) | Built by opening/*.py into the shot, local | **shortcut** | Extracted once into unit3-build/assets/u3_props.blend, linked and instanced (Unit 2 U2-ASSETS pattern) | assets.json |
+| Labels | Style B already (boat 20 px lowercase, axis 16 px caps, readouts ≥24 px, SPEED violet) | **right way** | Keep values; declare label rescale exactly | assets.json label_rescale |
+| Music and shutter | Clean continuous bed + one separate shutter sound | **right way** | Keep: clean bed u3-clean-bed.wav, shutter-x0346.wav separate | sound.json |
+| Dead data | Flat curves, Clear plates, 2nd view layer | **shortcut** | GEN has only channels the spec writes | anim.json static/refused |
+
+## New intended differences (to add to spec/intended-differences.json at spec fill)
+
+- **emphasis-on-word:** Pulses and drops move onto the word they show (within about half a second). Rows U3-45 (SIZE pulse 1.3 s early), U3-48 (size drop and EARLIER pulse early).
+- **exit-shrink-14f:** Exits that run 16–22 frames become the kit 14-frame shrink, the same as the same asset family across the Unit 2 join. Rows U3-02, 03, 12, 20, 49, 63.
+- **grid-master-instance:** The tray grid becomes the one master grid asset instanced at the tray origin; per-grid timing and size from v6.
+- **label-entrance-grammar:** Boat tags grow from a 3% dot with the standard bounces, at their own boat (origin unchanged). Rows U3-14, 22, 27, 38.
+- **stroke-reveal:** Projections, guides, traces and tethers become curves revealed by bevel end, not scale stretches. Same look, right construction.
+- **text-face-constraint:** Text faces the camera through a rotation-only constraint instead of baked rotation keys, so it stays right on the new camera rig.
+
+Existing intended differences used: axis-head-size-lift, boat-head-lift, tether-live-anchor, thread-shadows-off, map-true-xy, print-world, arrow-world-size.
+
+## Every row
+
+Frames: pre-retime → v6 (derived). "Fixed in v6" means a v3–v5 change already put it right; the rebuild keeps that result.
+
+| Row | What | Frames pre → v6 | Story fit | Built now | Verdict | GEN action |
+|---|---|---|---|---|---|---|
+| U3-01 | Readout box [8] grows sideways and a "−5" appears in the new slot: [8] becomes [8, −5] | 16–43 → 16–43 | yes | scale-hide, per-frame keys | **shortcut** | rebuild from spec: u3-hide-render.json + anim.json; anim.json (sparse_keys) |
+| U3-02 | Era ticket "c. 1600", the green leaf + key cards and the era bookmark shrink away | 72–92 → 72–92 | yes exit is 19 f vs the kit 14-frame shrink used by the same asset family across the join. | scale-hide | **shortcut** | rebuild from spec: u3-hide-render.json + anim.json; NEW exit-shrink-14f |
+| U3-03 | Word plaques "canoe", "yacht", "galleon" shrink one after another | 73–96 → 73–96 | yes exit is 16 f vs the kit 14-frame shrink used by the same asset family across the join. | scale-hide | **shortcut** | rebuild from spec: u3-hide-render.json + anim.json; NEW exit-shrink-14f |
+| U3-04 | Camera tilts from top-down to the low 30° view of the tray | 84–169 → 84–169 | yes | keyed camera | **shortcut** | rebuild from spec: camera.json |
+| U3-05 | "SIZE" tag and "smaller" ink appear at the ends of the horizontal axis | 84–169 → 84–169 | yes Fixed in v6: "smaller" now SMALLER upright Oswald caps at the 16 px axis standard (v3 C2). | baked face-camera, scale-hide | **shortcut** | rebuild from spec: NEW text-face-constraint; u3-hide-render.json + anim.json |
+| U3-06 | Walnut cover and the brass order register (the Unit 2 rule with sliders) slide to the centre and collapse into | 85–113 → 85–113 | yes | scale-hide, per-frame keys | **shortcut** | rebuild from spec: u3-hide-render.json + anim.json; anim.json (sparse_keys) |
+| U3-07 | Paper prints of canoe, yacht, galleon stand up and dissolve into the 3D models (shared keel) | 86–169 → 86–169 | yes | compositor dissolve, scale-hide, per-frame keys | **shortcut** | rebuild from spec: fades.json; u3-hide-render.json + anim.json; anim.json (sparse_keys) |
+| U3-08 | Readout [8, −5] rides the camera move, then shrinks away | 90–193 → 90–193 | yes | baked face-camera, scale-hide, per-frame keys | **shortcut** | rebuild from spec: NEW text-face-constraint; u3-hide-render.json + anim.json; anim.json (sparse_keys) |
+| U3-09 | Grid divisions, the size axis and the history axis appear | 97–170 → 97–170 | yes | scale-hide, per-frame keys, local grid | **shortcut** | rebuild from spec: u3-hide-render.json + anim.json; anim.json (sparse_keys); NEW grid-master-instance |
+| U3-10 | Porcelain studs/pins grow under each boat | 129–146 → 129–146 | yes | scale-hide | **shortcut** | rebuild from spec: u3-hide-render.json + anim.json |
+| U3-11 | Origin dot appears at the crossing of the axes | 130–145 → 130–145 | yes | scale-hide | **shortcut** | rebuild from spec: u3-hide-render.json + anim.json |
+| U3-12 | Canoe and yacht shrink away; galleon stays (shelf boats swap to placement copies at 194-196, invisible) | 194–226 → 194–226 | yes exit is 19 f vs the kit 14-frame shrink used by the same asset family across the join. | scale-hide | **shortcut** | rebuild from spec: u3-hide-render.json + anim.json; NEW exit-shrink-14f |
+| U3-13 | A brown trace draws along the line among the larger boats ("Larger boats") | 244–343 → 244–343 | yes | scale-hide, scale-grown line | **shortcut** | rebuild from spec: u3-hide-render.json + anim.json; NEW stroke-reveal |
+| U3-14 | "GALLEON" name tag appears beside the galleon | 246–261 → 246–261 | yes tag grows from nothing with no bounce; film-wide label entrance is a 3%% dot grow with the standard bounces, origin stays at its boat. | scale-hide, per-frame keys | **shortcut** | rebuild from spec: u3-hide-render.json + anim.json; anim.json (sparse_keys); NEW label-entrance-grammar |
+| U3-15 | Ring circles the galleon's position ("Selected position") | 269–350 → 269–350 | yes | scale-hide | **shortcut** | rebuild from spec: u3-hide-render.json + anim.json |
+| U3-16 | SIZE tag pulses | 289–317 → 289–317 | yes | scale-hide | **shortcut** | rebuild from spec: u3-hide-render.json + anim.json |
+| U3-17 | The "c. 1600" era ticket pops back out of the galleon and unfolds (concertina) | 350–388 → 350–388 | yes | scale-hide, per-frame keys | **shortcut** | rebuild from spec: u3-hide-render.json + anim.json; anim.json (sparse_keys) |
+| U3-18 | Dashed vertical guide drops through the galleon ("Same width") | 355–684 → 355–675 | yes | scale-hide, scale-grown line | **shortcut** | rebuild from spec: u3-hide-render.json + anim.json; NEW stroke-reveal |
+| U3-19 | Upper half tints amber with arrow "Read history"; "EARLIER" tag grows at the top | 455–582 → 446–573 | yes | scale-hide | **shortcut** | rebuild from spec: u3-hide-render.json + anim.json |
+| U3-20 | Galleon (with pin, label, ticket) lifts up its guide to the top | 455–608 → 446–599 | yes exit is ticket fold 22 f vs the kit 14-frame shrink used by the same asset family across the join. | per-frame keys | **shortcut** | rebuild from spec: anim.json (sparse_keys); NEW exit-shrink-14f |
+| U3-21 | Lower half tints teal with arrow; "RECENT" tag grows at the bottom | 574–668 → 565–659 | yes | scale-hide | **shortcut** | rebuild from spec: u3-hide-render.json + anim.json |
+| U3-22 | Yacht (with pin and "YACHT" label) arrives at the lower right | 670–694 → 661–685 | yes tag grows from nothing with no bounce; film-wide label entrance is a 3%% dot grow with the standard bounces, origin stays at its boat. | scale-hide, per-frame keys | **shortcut** | rebuild from spec: u3-hide-render.json + anim.json; anim.json (sparse_keys); NEW label-entrance-grammar |
+| U3-23 | Yacht slides to its spot, then up the same-size column next to the galleon | 724–799 → 715–790 | yes | per-frame keys | **shortcut** | rebuild from spec: anim.json (sparse_keys) |
+| U3-24 | "Shared size" column line connects galleon and yacht | 758–1254 → 749–1244 | yes | scale-hide, scale-grown line | **shortcut** | rebuild from spec: u3-hide-render.json + anim.json; NEW stroke-reveal |
+| U3-25 | Accent rings pulse on galleon, then yacht | 759–824 → 750–815 | yes | scale-hide | **shortcut** | rebuild from spec: u3-hide-render.json + anim.json |
+| U3-26 | Hold during "Where would it go?" and its 2.01 s pause | 825–894 → 816–873 | yes Fixed in v6: pause trimmed −12 f in the v2d retime. | hold | **right way** | keep (hold) |
+| U3-27 | Runabout (pin + label) grows in near the centre-left | 895–919 → 874–898 | yes tag grows from nothing with no bounce; film-wide label entrance is a 3%% dot grow with the standard bounces, origin stays at its boat. | scale-hide, per-frame keys | **shortcut** | rebuild from spec: u3-hide-render.json + anim.json; anim.json (sparse_keys); NEW label-entrance-grammar |
+| U3-28 | Runabout glides to the yacht's row, then left toward the smaller boats | 945–1087 → 924–1066 | yes | per-frame keys | **shortcut** | rebuild from spec: anim.json (sparse_keys) |
+| U3-29 | "Same era" dashed row joins runabout and yacht | 984–1282 → 963–1272 | yes | scale-hide, scale-grown line | **shortcut** | rebuild from spec: u3-hide-render.json + anim.json; NEW stroke-reveal |
+| U3-30 | Accent ring pulses on the yacht | 999–1034 → 978–1013 | yes | scale-hide | **shortcut** | rebuild from spec: u3-hide-render.json + anim.json |
+| U3-31 | Size axis highlights warm brown ("Size alone"); shorter projection appears | 1106–1200 → 1096–1190 | yes | scale-hide | **shortcut** | rebuild from spec: u3-hide-render.json + anim.json |
+| U3-32 | Equal Size / Equal History guides turn solid; accents pulse on yacht, galleon, runabout; EARLIER/RECENT pulse | 1227–1312 → 1217–1302 | yes | scale-grown line, scale-hide | **shortcut** | rebuild from spec: NEW stroke-reveal; u3-hide-render.json + anim.json |
+| U3-33 | Camera rises to the higher view of the plane; all labels counter-rotate to stay readable | 1314–1385 → 1304–1375 | yes | keyed camera, baked face-camera | **shortcut** | rebuild from spec: camera.json; NEW text-face-constraint |
+| U3-34 | Compass cap / origin dot swells, ready for arrows | 1354–1396 → 1344–1386 | yes | scale-hide | **shortcut** | rebuild from spec: u3-hide-render.json + anim.json |
+| U3-35 | Three arrows draw from the centre to galleon, yacht, runabout (staggered 18 f) | 1385–1448 → 1375–1438 | yes | camera-sized arrow | **unprofessional** | rebuild from spec: arrows.json (P1/P2/P5c) + arrow-world-size |
+| U3-36 | Picture holds still for 7.4 s while "Unlike a single number, two numbers start to point in a direction. And a  | 1449–1660 → 1439–1640 | flag: long still, Hadi's call Fixed in v6: B027 pause trimmed −10 f in the retime. | hold | **right way** | keep (hold) | Hadi's call (taste) |
+| U3-37 | Galleon, yacht, runabout and their arrows/labels dim | 1661–1681 → 1641–1661 | yes | material keys | **shortcut** | rebuild from spec: look.json |
+| U3-38 | Canoe (pin + caption) appears upper left; then kayak | 1700–1744 → 1680–1724 | yes tag grows from nothing with no bounce; film-wide label entrance is a 3%% dot grow with the standard bounces, origin stays at its boat. | scale-hide, camera-bent XY | **unprofessional** | rebuild from spec: u3-hide-render.json + anim.json; boats_map.json + map-true-xy; NEW label-entrance-grammar |
+| U3-39 | Dotted tethers drop from canoe and kayak (small, long history) | 1750–1825 → 1730–1805 | yes | scale-hide, scale-grown line, camera-bent XY | **unprofessional** | rebuild from spec: u3-hide-render.json + anim.json; NEW stroke-reveal; boats_map.json + map-true-xy |
+| U3-40 | Hold during "Which way would their arrows point?" and its 1.64 s pause | 1826–1908 → 1806–1888 | yes | hold | **right way** | keep (hold) |
+| U3-41 | Canoe and kayak arrows draw from the centre; accents pulse on both | 1909–1989 → 1889–1969 | yes | scale-hide, camera-sized arrow, camera-bent XY | **unprofessional** | rebuild from spec: u3-hide-render.json + anim.json; arrows.json (P1/P2/P5c) + arrow-world-size; boats_map.json + map-true-xy |
+| U3-42 | Canoe/kayak dim, yacht brightens | 1988–2010 → 1968–1990 | yes | material keys | **shortcut** | rebuild from spec: look.json |
+| U3-43 | Yacht's size projection then history projection draw and clear; accent pulses | 2014–2169 → 1994–2149 | yes | scale-hide, scale-grown line | **shortcut** | rebuild from spec: u3-hide-render.json + anim.json; NEW stroke-reveal |
+| U3-44 | Runabout brightens with the yacht | 2183–2204 → 2163–2184 | yes | material keys | **shortcut** | rebuild from spec: look.json |
+| U3-45 | SIZE tag pulses; yacht and runabout drop to the size axis | 2224–2308 → 2204–2288 | timing off the named word: SIZE pulse ~40 f (1.3 s) before "bigger" SIZE pulse ~40 f (1.3 s) before "bigger"; named thing should land within ~0.5 s. | scale-hide, scale-grown line | **shortcut** | rebuild from spec: u3-hide-render.json + anim.json; NEW stroke-reveal; NEW emphasis-on-word |
+| U3-46 | Canoe and kayak brighten again, others dim | 2310–2332 → 2290–2312 | yes | material keys | **shortcut** | rebuild from spec: look.json |
+| U3-47 | Hold during "...the canoe and kayak are alike in more than one way:" | 2333–2418 → 2313–2398 | yes | hold | **right way** | keep (hold) |
+| U3-48 | Canoe/kayak drop to the size axis, EARLIER pulses, then their history projections | 2419–2503 → 2399–2483 | timing off the named word: size drop lands 13–19 f before "in size"; EARLIER pulse ends 26 f before "history" size drop lands 13–19 f before "in size"; EARLIER pulse ends 26 f before "history"; named thing should land within ~0.5 s. | scale-hide, scale-grown line | **shortcut** | rebuild from spec: u3-hide-render.json + anim.json; NEW stroke-reveal; NEW emphasis-on-word |
+| U3-49 | All five 3D boats shrink away; their labels turn into paper word tags; pins swap to map pins; all arrows retur | 2462–2518 → 2442–2498 | yes exit is 22 f vs the kit 14-frame shrink used by the same asset family across the join. | material keys, scale-hide | **shortcut** | rebuild from spec: look.json; u3-hide-render.json + anim.json; NEW exit-shrink-14f |
+| U3-50 | Seven new vessel words arrive at arrow tips, each with arrow + map pin (coracle, longship, trireme, carrack, h | 2519–2599 → 2499–2579 | yes | camera-sized arrow, fixed-point line, camera-bent XY | **unprofessional** | rebuild from spec: arrows.json (P1/P2/P5c) + arrow-world-size; leaders.json + tether-live-anchor + thread-shadows-off; boats_map.json + map-true-xy | Hadi's call (taste) |
+| U3-51 | Tether thread appears under the speedboat | 2589–2598 → 2569–2578 | yes | scale-hide, scale-grown line, fixed-point line | **shortcut** | rebuild from spec: u3-hide-render.json + anim.json; NEW stroke-reveal; leaders.json + tether-live-anchor + thread-shadows-off |
+| U3-52 | Canoe and kayak highlight; others dim | 2590–2607 → 2570–2587 | yes | material keys | **shortcut** | rebuild from spec: look.json |
+| U3-53 | Hold during "...pointed almost the same way. Their direction gave us a clue to their meaning." | 2608–2751 → 2588–2731 | yes | hold | **right way** | keep (hold) |
+| U3-54 | Canoe + hovercraft highlight (green), kayak dims | 2752–2780 → 2732–2760 | yes | material keys, camera-bent XY | **unprofessional** | rebuild from spec: look.json; boats_map.json + map-true-xy |
+| U3-55 | Hold during "Their arrows point almost opposite ways. Yet both are boats." | 2781–2922 → 2761–2902 | yes Fixed in v6: pulse on "both" added (v5, peak 2893–2895 pre-retime). | hold | **right way** | keep (hold) |
+| U3-56 | All arrows return to the neutral state | 2923–2944 → 2903–2924 | yes | material keys | **shortcut** | rebuild from spec: look.json |
+| U3-57 | Viewfinder corners + "01" counter appear, flash, shutter blades close and open (two white frames) | 2956–2983 → 2936–2963 | yes | scale-hide, per-frame keys | **shortcut** | rebuild from spec: u3-hide-render.json + anim.json; anim.json (sparse_keys) | Hadi's call (taste) |
+| U3-58 | Photo thumbnail pins at top-left, then shrinks away | 2982–3067 → 2962–3047 | yes | lens-pinned, scale-hide | **unprofessional** | rebuild from spec: print-world (leaders/print entry); u3-hide-render.json + anim.json | Hadi's call (taste) |
+| U3-59 | Hold during "Now, back to the tray. Can you spot another pair whose arrows point in similar directions?" + 1.8 | 3068–3256 → 3048–3228 | yes Fixed in v6: pause trimmed −8 f in the retime. | hold | **right way** | keep (hold) |
+| U3-60 | Other arrows dim; houseboat model then speedboat model appear on their tags; speedboat tag turns orange | 3257–3317 → 3229–3289 | yes | material keys, scale-hide, camera-bent XY | **unprofessional** | rebuild from spec: look.json; u3-hide-render.json + anim.json; boats_map.json + map-true-xy | Hadi's call (taste) |
+| U3-61 | Hold during "Their arrows point almost the same way. Which one would you expect to move faster?" + 2.12 s paus | 3318–3505 → 3290–3461 | yes Fixed in v6: pause trimmed −16 f in the retime. | hold | **right way** | keep (hold) |
+| U3-62 | Houseboat and speedboat drop to both axes, then clear; speedboat chip pulses | 3506–3610 → 3462–3566 | yes | scale-hide, scale-grown line, camera-bent XY | **unprofessional** | rebuild from spec: u3-hide-render.json + anim.json; NEW stroke-reveal; boats_map.json + map-true-xy |
+| U3-63 | Houseboat and speedboat models shrink away | 3671–3690 → 3627–3646 | yes exit is 18 f vs the kit 14-frame shrink used by the same asset family across the join. | scale-hide | **shortcut** | rebuild from spec: u3-hide-render.json + anim.json; NEW exit-shrink-14f |
+| U3-64 | Readout [6, 2] grows under the speedboat | 3699–3714 → 3655–3670 | yes | scale-hide | **shortcut** | rebuild from spec: u3-hide-render.json + anim.json |
+| U3-65 | Speedboat arrow and tag slide across the tray: readout [6,2]→[7,2]→[7,4]; then slides back to [6,2] | 3748–3893 → 3704–3849 | yes | per-frame keys, scale-grown line, camera-sized arrow, fixed-point line, camera-bent XY | **unprofessional** | rebuild from spec: anim.json (sparse_keys); NEW stroke-reveal; arrows.json (P1/P2/P5c) + arrow-world-size; leaders.json + tether-live-anchor + thread-shadows-off; boats_map.json + map-true-xy |
+| U3-66 | Hold for "So speed needs its own direction, perpendicular to both. Can you find it?" + 2.17 s pause + "You gue | 3894–4145 → 3850–4084 | flag: long still, Hadi's call Fixed in v6: pause trimmed −17 f in the retime. | hold | **right way** | keep (hold) | Hadi's call (taste) |
+
+## Questions for Hadi (taste only, none blocks the build)
+
+1. **U3-36.** Unit 3, about 0:48 to 0:55 of the unit (v6 frames ~1439–1640): narration "Unlike a single number, two numbers start to point in a direction. And a direction fits words and their meanings..." The picture holds still for about 7 seconds with three arrows on the tray. Options: (A) keep the still; (B) one small pulse on the three arrows on the word "direction", no timing change; (C) a short prose line, A/B tested as two video versions. Recommendation: B, because the word names what the arrows show and it costs no retime.
+2. **U3-50.** Unit 3, about 1:24 (v6 frames ~2499–2579): "Let's add a few more vessel words." Seven new words (coracle, longship, trireme, carrack, hovercraft, houseboat, speedboat) grow in place at their arrow tips. Options: (A) keep growing at the tips, with the standard dot-grow and bounce; (B) fly them from the dictionary on ballistic arcs like Unit 2, if the book is in frame. Recommendation: A unless the book is in frame, because the arrow tip is where each word belongs and a flight across the tray would cross the other arrows.
+3. **U3-57.** Unit 3, about 1:38 (v6 frames ~2930–2965): viewfinder, flash and shutter sound happen about half a second before "Let's keep that picture for later." Options: (A) keep; (B) move the flash and shutter onto "keep" (about 20 frames later). Recommendation: B, so the photo is taken when the narration says it is kept.
+4. **U3-58.** Unit 3, about 1:39 (v6 frames ~2962–3047): the photo thumbnail is pinned to the camera lens at top-left. In the rebuild it must sit somewhere real in the room. Options: (A) lying on the tray rim; (B) pinned on a board beside the tray. Recommendation: A, it is in frame already and needs no camera change.
+5. **U3-60.** Unit 3, about 1:51 (v6 frames ~3200–3600): houseboat and speedboat arrowheads overlap at full size, so v6 shrinks both heads to 0.612. Options: (A) keep the uniform 0.612 shrink; (B) thinner heads only (narrower, same length). Recommendation: A, it keeps the head shape identical to every other arrow in the unit.
+6. **U3-66.** Unit 3, last 8 seconds (v6 frames ~3820–4084): narration "So speed needs its own direction, perpendicular to both. Can you find it? ... You guessed it again." The tray holds still. Options: (A) keep the still into Unit 4, which shows the SPEED axis; (B) a faint vertical hint at the origin on "perpendicular" that Unit 4 then turns into the SPEED axis. Recommendation: A, because Unit 4 opens on the answer and a hint would give it away before "Can you find it?".
+
+## Method sources
+
+- Hadi music rule Dec 22–23; clean-music PLAN
+- Unit 2 inventory row "dead data"
+- https://docs.blender.org/manual/en/latest/animation/constraints/tracking/damped_track.html; https://docs.blender.org/manual/en/latest/animation/constraints/relationship/follow_path.html
+- https://docs.blender.org/manual/en/latest/animation/constraints/tracking/locked_track.html
+- https://docs.blender.org/manual/en/latest/animation/constraints/tracking/stretch_to.html; https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (Ray Visibility)
+- https://docs.blender.org/manual/en/latest/animation/constraints/tracking/stretch_to.html; world-space rule (Hadi Dec 24 15:18)
+- https://docs.blender.org/manual/en/latest/animation/keyframes/introduction.html (keys at poses, curves interpolate); Unit 1 arcs reviewed right way
+- https://docs.blender.org/manual/en/latest/files/linked_libraries/index.html
+- https://docs.blender.org/manual/en/latest/files/linked_libraries/index.html; Hadi Dec 24 23:06 one grid asset
+- https://docs.blender.org/manual/en/latest/files/linked_libraries/index.html; Unit 2 assets right way
+- https://docs.blender.org/manual/en/latest/modeling/curves/properties/geometry.html (Bevel Start/End); Unit 1 U1-DASH-METHOD right way
+- https://docs.blender.org/manual/en/latest/render/cycles/index.html; Hadi Dec 24 23:33 one production method
+- https://docs.blender.org/manual/en/latest/render/shader_nodes/input/attribute.html; Blender Studio Rigging Shaders
+- https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/mix.html + transparent.html; Unit 2 fade fix reviewed right way
+- https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way
+- pacing standard (researched pause bounds)
+- section_zero_standards Labels; v3/v4 pixel proofs
+- world-space rule (Hadi Dec 24 15:18); FIX-PATTERNS P5a
+- world-space rule (Hadi Dec 24 15:18); FIX-PATTERNS P5b
+
+Evidence for "how built now": `unit3-inventory/work/scene.json` (v6-era scene: 1,619 objects all hide_render False; animated channels 491 scale, 64 location, 20 rotation, 0 hide_render; B033 print parented to the camera), `fix-lane-u34/probe3-v6.json` (v6: word flight 38 keys over 37 frames, tether 148 keys, heads at world scale 1e-5, carrack/houseboat threads cast shadows), `origin-grid/stability/WORLD-AUDIT.md` Unit 3 rows 1–8, `unit3-ravi-v3/CHANGES.md` (v3–v5 fixes), `FIX-PATTERNS.md` P1–P5.

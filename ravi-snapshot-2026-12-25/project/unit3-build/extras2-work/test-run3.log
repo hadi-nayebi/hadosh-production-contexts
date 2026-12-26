@@ -1,0 +1,7 @@
+FAIL catalogue: known-bad catalogue:
+missing_vs_empty: mutants PASS wrongly: sdna.surfaces set {}
+proof_not_content_bound: mutants PASS wrongly: sdna.surfaces.Tray.verts.0.0 data mutated, proof untouched; sdna.surfaces.Tray.verts.0.1 data mutated, proof untouched; sdna.surfaces.Tray.verts.1.1 data mutated, proof untouched; sdna.surfaces.Tray.verts.2.0 data mutated, proof untouched
+set_equality_both_ways: mutants PASS wrongly: sdna.surfaces.Tray container/entry deleted
+matrix_improper: mutants PASS wrongly: sdna.surfaces.Tray.verts reflection axis 0; sdna.surfaces.Tray.verts reflection axis 1; sdna.surfaces.Tray.verts shear 01; sdna.surfaces.Tray.verts shear 20
+227 checks, 1 FAIL
+FAILURES

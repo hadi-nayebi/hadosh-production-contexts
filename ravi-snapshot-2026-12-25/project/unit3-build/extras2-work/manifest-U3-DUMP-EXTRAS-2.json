@@ -1,0 +1,750 @@
+{
+ "files_under_test": [
+  "workspace/projects/section-zero-blender/unit3-build/sdna_u3.py",
+  "workspace/projects/section-zero-blender/unit3-build/dump_u3_geometry.py",
+  "workspace/projects/section-zero-blender/unit3-build/compare_extras2.py",
+  "workspace/projects/section-zero-blender/unit3-build/run_u3_dump.sh"
+ ],
+ "tests": [
+  "workspace/projects/section-zero-blender/unit3-build/test_dump_extras2.py"
+ ],
+ "characteristics": [
+  {
+   "id": "field:objects",
+   "cases": {
+    "valid": [
+     "fc-objects-valid"
+    ],
+    "missing": [
+     "fc-objects-missing"
+    ],
+    "malformed": [
+     "fc-objects-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:meshes",
+   "cases": {
+    "valid": [
+     "fc-meshes-valid"
+    ],
+    "missing": [
+     "fc-meshes-missing"
+    ],
+    "malformed": [
+     "fc-meshes-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:sequencer",
+   "cases": {
+    "valid": [
+     "fc-sequencer-valid"
+    ],
+    "missing": [
+     "fc-sequencer-missing"
+    ],
+    "malformed": [
+     "fc-sequencer-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:scene",
+   "cases": {
+    "valid": [
+     "fc-scene-valid"
+    ],
+    "missing": [
+     "fc-scene-missing"
+    ],
+    "malformed": [
+     "fc-scene-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:source",
+   "cases": {
+    "valid": [
+     "fc-source-valid"
+    ],
+    "missing": [
+     "fc-source-missing"
+    ],
+    "malformed": [
+     "fc-source-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:surfaces",
+   "cases": {
+    "valid": [
+     "fc-surfaces-valid"
+    ],
+    "missing": [
+     "fc-surfaces-missing"
+    ],
+    "malformed": [
+     "fc-surfaces-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:verts",
+   "cases": {
+    "valid": [
+     "fc-verts-valid"
+    ],
+    "missing": [
+     "fc-verts-missing"
+    ],
+    "malformed": [
+     "fc-verts-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:tris",
+   "cases": {
+    "valid": [
+     "fc-tris-valid"
+    ],
+    "missing": [
+     "fc-tris-missing"
+    ],
+    "malformed": [
+     "fc-tris-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:rotmode",
+   "cases": {
+    "valid": [
+     "fc-rotmode-valid"
+    ],
+    "missing": [
+     "fc-rotmode-missing"
+    ],
+    "malformed": [
+     "fc-rotmode-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:rot_axis",
+   "cases": {
+    "valid": [
+     "fc-rot_axis-valid"
+    ],
+    "missing": [
+     "fc-rot_axis-missing"
+    ],
+    "malformed": [
+     "fc-rot_axis-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:rot_angle",
+   "cases": {
+    "valid": [
+     "fc-rot_angle-valid"
+    ],
+    "missing": [
+     "fc-rot_angle-missing"
+    ],
+    "malformed": [
+     "fc-rot_angle-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:loc",
+   "cases": {
+    "valid": [
+     "fc-loc-valid"
+    ],
+    "missing": [
+     "fc-loc-missing"
+    ],
+    "malformed": [
+     "fc-loc-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:scale",
+   "cases": {
+    "valid": [
+     "fc-scale-valid"
+    ],
+    "missing": [
+     "fc-scale-missing"
+    ],
+    "malformed": [
+     "fc-scale-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:modifiers",
+   "cases": {
+    "valid": [
+     "fc-modifiers-valid"
+    ],
+    "missing": [
+     "fc-modifiers-missing"
+    ],
+    "malformed": [
+     "fc-modifiers-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:data_code",
+   "cases": {
+    "valid": [
+     "fc-data_code-valid"
+    ],
+    "missing": [
+     "fc-data_code-missing"
+    ],
+    "malformed": [
+     "fc-data_code-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:data",
+   "cases": {
+    "valid": [
+     "fc-data-valid"
+    ],
+    "missing": [
+     "fc-data-missing"
+    ],
+    "malformed": [
+     "fc-data-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:bbox_min",
+   "cases": {
+    "valid": [
+     "fc-bbox_min-valid"
+    ],
+    "missing": [
+     "fc-bbox_min-missing"
+    ],
+    "malformed": [
+     "fc-bbox_min-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:bbox_max",
+   "cases": {
+    "valid": [
+     "fc-bbox_max-valid"
+    ],
+    "missing": [
+     "fc-bbox_max-missing"
+    ],
+    "malformed": [
+     "fc-bbox_max-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:dims",
+   "cases": {
+    "valid": [
+     "fc-dims-valid"
+    ],
+    "missing": [
+     "fc-dims-missing"
+    ],
+    "malformed": [
+     "fc-dims-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:strips",
+   "cases": {
+    "valid": [
+     "fc-strips-valid"
+    ],
+    "missing": [
+     "fc-strips-missing"
+    ],
+    "malformed": [
+     "fc-strips-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:name",
+   "cases": {
+    "valid": [
+     "fc-name-valid"
+    ],
+    "missing": [
+     "fc-name-missing"
+    ],
+    "malformed": [
+     "fc-name-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:channel",
+   "cases": {
+    "valid": [
+     "fc-channel-valid"
+    ],
+    "missing": [
+     "fc-channel-missing"
+    ],
+    "malformed": [
+     "fc-channel-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:final_start",
+   "cases": {
+    "valid": [
+     "fc-final_start-valid"
+    ],
+    "missing": [
+     "fc-final_start-missing"
+    ],
+    "malformed": [
+     "fc-final_start-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:final_end",
+   "cases": {
+    "valid": [
+     "fc-final_end-valid"
+    ],
+    "missing": [
+     "fc-final_end-missing"
+    ],
+    "malformed": [
+     "fc-final_end-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:volume",
+   "cases": {
+    "valid": [
+     "fc-volume-valid"
+    ],
+    "missing": [
+     "fc-volume-missing"
+    ],
+    "malformed": [
+     "fc-volume-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:volume_keys",
+   "cases": {
+    "valid": [
+     "fc-volume_keys-valid"
+    ],
+    "missing": [
+     "fc-volume_keys-missing"
+    ],
+    "malformed": [
+     "fc-volume_keys-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:volume_animated",
+   "cases": {
+    "valid": [
+     "fc-volume_animated-valid"
+    ],
+    "missing": [
+     "fc-volume_animated-missing"
+    ],
+    "malformed": [
+     "fc-volume_animated-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:engine",
+   "cases": {
+    "valid": [
+     "fc-engine-valid"
+    ],
+    "missing": [
+     "fc-engine-missing"
+    ],
+    "malformed": [
+     "fc-engine-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:use_nodes",
+   "cases": {
+    "valid": [
+     "fc-use_nodes-valid"
+    ],
+    "missing": [
+     "fc-use_nodes-missing"
+    ],
+    "malformed": [
+     "fc-use_nodes-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:frame_end",
+   "cases": {
+    "valid": [
+     "fc-frame_end-valid"
+    ],
+    "missing": [
+     "fc-frame_end-missing"
+    ],
+    "malformed": [
+     "fc-frame_end-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:cycles_written",
+   "cases": {
+    "valid": [
+     "fc-cycles_written-valid"
+    ],
+    "missing": [
+     "fc-cycles_written-missing"
+    ],
+    "malformed": [
+     "fc-cycles_written-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:compositor_written",
+   "cases": {
+    "valid": [
+     "fc-compositor_written-valid"
+    ],
+    "missing": [
+     "fc-compositor_written-missing"
+    ],
+    "malformed": [
+     "fc-compositor_written-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:sequencer_present",
+   "cases": {
+    "valid": [
+     "fc-sequencer_present-valid"
+    ],
+    "missing": [
+     "fc-sequencer_present-missing"
+    ],
+    "malformed": [
+     "fc-sequencer_present-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:sound_datablocks",
+   "cases": {
+    "valid": [
+     "fc-sound_datablocks-valid"
+    ],
+    "missing": [
+     "fc-sound_datablocks-missing"
+    ],
+    "malformed": [
+     "fc-sound_datablocks-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:animated_geometry",
+   "cases": {
+    "valid": [
+     "fc-animated_geometry-valid"
+    ],
+    "missing": [
+     "fc-animated_geometry-missing"
+    ],
+    "malformed": [
+     "fc-animated_geometry-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:rot_mode",
+   "cases": {
+    "valid": [
+     "fc-rot_mode-valid"
+    ],
+    "missing": [
+     "fc-rot_mode-missing"
+    ],
+    "malformed": [
+     "fc-rot_mode-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:mesh",
+   "cases": {
+    "valid": [
+     "fc-mesh-valid"
+    ],
+    "missing": [
+     "fc-mesh-missing"
+    ],
+    "malformed": [
+     "fc-mesh-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:polys",
+   "cases": {
+    "valid": [
+     "fc-polys-valid"
+    ],
+    "missing": [
+     "fc-polys-missing"
+    ],
+    "malformed": [
+     "fc-polys-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:libraries",
+   "cases": {
+    "valid": [
+     "fc-libraries-valid"
+    ],
+    "missing": [
+     "fc-libraries-missing"
+    ],
+    "malformed": [
+     "fc-libraries-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:files",
+   "cases": {
+    "valid": [
+     "fc-files-valid"
+    ],
+    "missing": [
+     "fc-files-missing"
+    ],
+    "malformed": [
+     "fc-files-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:scripts",
+   "cases": {
+    "valid": [
+     "fc-scripts-valid"
+    ],
+    "missing": [
+     "fc-scripts-missing"
+    ],
+    "malformed": [
+     "fc-scripts-malformed"
+    ]
+   }
+  },
+  {
+   "id": "pair:workspace/projects/section-zero-blender/unit3-build/compare_extras2.py::compare:ge+sd",
+   "cases": {
+    "agree": [
+     "pair-gesd-agree"
+    ],
+    "disagree": [
+     "pair-gesd-disagree"
+    ],
+    "missing_a": [
+     "pair-gesd-missing_a"
+    ],
+    "missing_b": [
+     "pair-gesd-missing_b"
+    ]
+   }
+  },
+  {
+   "id": "lifecycle:fresh",
+   "cases": {
+    "run": [
+     "lifecycle:fresh"
+    ]
+   }
+  },
+  {
+   "id": "lifecycle:unchanged",
+   "cases": {
+    "run": [
+     "lifecycle:unchanged"
+    ]
+   }
+  },
+  {
+   "id": "lifecycle:changed:param:sd",
+   "cases": {
+    "run": [
+     "lifecycle:changed:param:sd"
+    ]
+   }
+  },
+  {
+   "id": "lifecycle:changed:param:surf",
+   "cases": {
+    "run": [
+     "lifecycle:changed:param:surf"
+    ]
+   }
+  },
+  {
+   "id": "lifecycle:changed:param:sc",
+   "cases": {
+    "run": [
+     "lifecycle:changed:param:sc"
+    ]
+   }
+  },
+  {
+   "id": "lifecycle:changed:param:ge",
+   "cases": {
+    "run": [
+     "lifecycle:changed:param:ge"
+    ]
+   }
+  },
+  {
+   "id": "field:kind",
+   "cases": {
+    "valid": [
+     "fc-kind-valid"
+    ],
+    "missing": [
+     "fc-kind-missing"
+    ],
+    "malformed": [
+     "fc-kind-malformed"
+    ]
+   }
+  },
+  {
+   "id": "field:sha256",
+   "cases": {
+    "valid": [
+     "fc-sha256-valid"
+    ],
+    "missing": [
+     "fc-sha256-missing"
+    ],
+    "malformed": [
+     "fc-sha256-malformed"
+    ]
+   }
+  },
+  {
+   "id": "lifecycle:changed:param:d",
+   "cases": {
+    "run": [
+     "lifecycle:changed:param:d"
+    ]
+   }
+  }
+ ],
+ "census": [
+  {
+   "kind": "media",
+   "output": "workspace/projects/section-zero-blender/unit3-build/extras2-work/deps-v6.json",
+   "command": "python3 unit3-build/sdna_u3.py --census <v6.blend> unit3-build/extras2-work/deps-v6.json <5 scripts>"
+  }
+ ],
+ "dependency_census": "workspace/projects/section-zero-blender/unit3-build/extras2-work/deps-v6.json",
+ "not_applicable": [
+  {
+   "id": "live:files=kit/labels.py, kit/selftest_labels.py (Blender test updated to sz_fade), kit/selftest_leader_fade.py, kit/ci.py; backups kit/backup_src/*.pre-leaderfade-20261225.py",
+   "reason": "G3 matched my JSON key \"files\" (written/read inside the dump JSON by sdna_u3/compare_extras2) to the register field of the same name; this code never reads jobs.json, so register values never reach it (known G3 name-collision limit)"
+  },
+  {
+   "id": "live:files=unit1-inventory/recheck_gen/recheck.py, U1-RECHECK-SCALEHIDE.md",
+   "reason": "G3 matched my JSON key \"files\" (written/read inside the dump JSON by sdna_u3/compare_extras2) to the register field of the same name; this code never reads jobs.json, so register values never reach it (known G3 name-collision limit)"
+  },
+  {
+   "id": "live:files=unit2-build/export_fades_input.py; additive: unit1-inventory/inv_method/dump_build.py (scene.view_layers, SZ fade node names), unit1-build/gen_proof_dump.py (auto mode sz_fade object channels); backups unit2-build/backup_src/*.pre-fadesexport-20261225.py",
+   "reason": "G3 matched my JSON key \"files\" (written/read inside the dump JSON by sdna_u3/compare_extras2) to the register field of the same name; this code never reads jobs.json, so register values never reach it (known G3 name-collision limit)"
+  },
+  {
+   "id": "live:kind=system",
+   "reason": "G3 matched my JSON key \"kind\" (written/read inside the dump JSON by sdna_u3/compare_extras2) to the register field of the same name; this code never reads jobs.json, so register values never reach it (known G3 name-collision limit)"
+  },
+  {
+   "id": "live:kind=video",
+   "reason": "G3 matched my JSON key \"kind\" (written/read inside the dump JSON by sdna_u3/compare_extras2) to the register field of the same name; this code never reads jobs.json, so register values never reach it (known G3 name-collision limit)"
+  },
+  {
+   "id": "live:source=REV-INV-U2-2",
+   "reason": "G3 matched my JSON key \"source\" (written/read inside the dump JSON by sdna_u3/compare_extras2) to the register field of the same name; this code never reads jobs.json, so register values never reach it (known G3 name-collision limit)"
+  },
+  {
+   "id": "live:source=REV-U2-SPEC",
+   "reason": "G3 matched my JSON key \"source\" (written/read inside the dump JSON by sdna_u3/compare_extras2) to the register field of the same name; this code never reads jobs.json, so register values never reach it (known G3 name-collision limit)"
+  },
+  {
+   "id": "live:source=REV-U2-SPEC-2",
+   "reason": "G3 matched my JSON key \"source\" (written/read inside the dump JSON by sdna_u3/compare_extras2) to the register field of the same name; this code never reads jobs.json, so register values never reach it (known G3 name-collision limit)"
+  },
+  {
+   "id": "live:source=hidden_files/ops/PRO-SCORECARD-20261225.md",
+   "reason": "G3 matched my JSON key \"source\" (written/read inside the dump JSON by sdna_u3/compare_extras2) to the register field of the same name; this code never reads jobs.json, so register values never reach it (known G3 name-collision limit)"
+  },
+  {
+   "id": "live:source=hidden_files/ops/PRO-SCORECARD-20261225.md proposal 2",
+   "reason": "G3 matched my JSON key \"source\" (written/read inside the dump JSON by sdna_u3/compare_extras2) to the register field of the same name; this code never reads jobs.json, so register values never reach it (known G3 name-collision limit)"
+  },
+  {
+   "id": "live:source=unit2-build/PREP.md + RENDER-ROUTE.md (U2-REGISTER)",
+   "reason": "G3 matched my JSON key \"source\" (written/read inside the dump JSON by sdna_u3/compare_extras2) to the register field of the same name; this code never reads jobs.json, so register values never reach it (known G3 name-collision limit)"
+  },
+  {
+   "id": "field:off",
+   "reason": "\"off\" is the byte-offset key of unit2-build/blendread.Blend.field() (struct layout from the file SDNA), not a record field; wrong offsets are caught by t_real (1626/1218 census, known dims, tray floor) and unknown struct fields raise a named ExtractError (Reader.f)"
+  },
+  {
+   "id": "field:code",
+   "reason": "\"code\" is the 4-byte block code of blendread block headers (OB/ME/SC/SO), not a record field; wrong code filtering is caught by the t_real census counts (1626 OB, 1218 meshes, 0 sounds) and the data_code/mesh field cases"
+  }
+ ]
+}

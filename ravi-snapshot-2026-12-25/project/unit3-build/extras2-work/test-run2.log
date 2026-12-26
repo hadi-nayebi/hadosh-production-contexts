@@ -1,0 +1,10 @@
+FAIL catalogue: known-bad catalogue:
+missing_vs_empty: mutants PASS wrongly: sdna.surfaces set {}
+proof_not_content_bound: mutants PASS wrongly: sdna.surfaces.Tray.verts.0.0 data mutated, proof untouched; sdna.surfaces.Tray.verts.0.1 data mutated, proof untouched; sdna.surfaces.Tray.verts.0.2 data mutated, proof untouched; sdna.surfaces.Tray.verts.1.0 data mutated, proof untouched; sdna.surfaces.Tray.verts.1.1 data mutated, proof untouched; sdna.surfaces.Tray.verts.1.2 data mutated, proof untouched; sdna.surfaces.Tray.verts.2.0 data mutated, proof untouched; sdna.surfaces.Tray.verts.2.1 data mutated, proof untouched; sdna.surfaces.Tray.verts.2.2 data mutated, proof untouched
+enum_and_spelling: mutants PASS wrongly: sdna.surfaces.Tray key renamed (typo)
+set_equality_both_ways: mutants PASS wrongly: sdna.surfaces.Tray container/entry deleted
+matrix_improper: mutants PASS wrongly: sdna.surfaces.Tray.verts reflection axis 0; sdna.surfaces.Tray.verts squash axis 0; sdna.surfaces.Tray.verts reflection axis 1; sdna.surfaces.Tray.verts squash axis 1; sdna.surfaces.Tray.verts reflection axis 2; sdna.surfaces.Tray.verts squash axis 2; sdna.surfaces.Tray.verts shear 01; sdna.surfaces.Tray.verts shear 02; sdna.surfaces.Tray.verts shear 10; sdna.surfaces.Tray.verts shear 12; sdna.surfaces.Tray.verts shear 20; sdna.surfaces.Tray.verts shear 21
+tolerance_perturbation: mutants PASS wrongly: sdna.surfaces.Tray.verts.0.2 value x(1+0.0005); sdna.surfaces.Tray.verts.0.2 value x(1+0.004); sdna.surfaces.Tray.verts.1.0 value x(1+0.0005); sdna.surfaces.Tray.verts.1.0 value x(1+0.004); sdna.surfaces.Tray.verts.1.2 value x(1+0.0005); sdna.surfaces.Tray.verts.1.2 value x(1+0.004); sdna.surfaces.Tray.verts.2.1 value x(1+0.0005); sdna.surfaces.Tray.verts.2.1 value x(1+0.004); sdna.surfaces.Tray.verts.2.2 value x(1+0.0005); sdna.surfaces.Tray.verts.2.2 value x(1+0.004)
+wrong_container: mutants PASS wrongly: sdna.surfaces.Tray entry 0 duplicated 'tris' -> 'verts'
+227 checks, 1 FAIL
+FAILURES

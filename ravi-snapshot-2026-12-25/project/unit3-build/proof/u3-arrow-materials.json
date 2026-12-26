@@ -1,0 +1,596 @@
+{
+ "job": "U3-ASSETS-ARROW-MATERIALS",
+ "source": "/home/hatch/workspace/projects/section-zero-blender/unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v6.blend",
+ "source_sha256": "a61a5be80de42cdcf7fe87afacce37402bce094fe0b8551ccb2f9c2fd44a3c7a",
+ "library": "/home/hatch/workspace/projects/section-zero-blender/unit3-build/assets/u3_props.blend",
+ "library_sha256_after": "22a5d50d61e920bb15d918f03f2ca8647043e231e3ad4af12096e3df2b3059b7",
+ "materials_before": 309,
+ "materials_after": 337,
+ "fill_names": [
+  "Inlay | #132B39",
+  "Inlay | #9C3D23.001",
+  "Map | canoe | head honey W4b",
+  "Map | canoe | line",
+  "Map | carrack | line",
+  "Map | coracle | line",
+  "Map | galleon | line | glow W3",
+  "Map | houseboat | line",
+  "Map | hovercraft | head honey W4b",
+  "Map | hovercraft | line",
+  "Map | kayak | line",
+  "Map | longship | line",
+  "Map | runabout | line",
+  "Map | speedboat | line",
+  "Map | speedboat | line | sheen head",
+  "Map | speedboat | line | sheen shaft 01",
+  "Map | speedboat | line | sheen shaft 02",
+  "Map | speedboat | line | sheen shaft 03",
+  "Map | speedboat | line | sheen shaft 04",
+  "Map | speedboat | line | sheen shaft 05",
+  "Map | speedboat | line | sheen shaft 06",
+  "Map | speedboat | line | sheen shaft 07",
+  "Map | speedboat | line | sheen shaft 08",
+  "Map | speedboat | line | sheen shaft 09",
+  "Map | speedboat | line | sheen shaft 10",
+  "Map | speedboat | line | sheen shaft 11",
+  "Map | speedboat | line | sheen shaft 12",
+  "Map | speedboat | line | sheen shaft 13",
+  "Map | speedboat | line | sheen shaft 14",
+  "Map | speedboat | line | sheen shaft 15",
+  "Map | speedboat | line | sheen shaft 16",
+  "Map | speedboat | line | sheen shaft 17",
+  "Map | speedboat | line | sheen shaft 18",
+  "Map | speedboat | line | sheen shaft 19",
+  "Map | speedboat | line | sheen shaft 20",
+  "Map | speedboat | line | sheen shaft 21",
+  "Map | speedboat | line | sheen shaft 22",
+  "Map | speedboat | line | sheen shaft 23",
+  "Map | speedboat | line | sheen shaft 24",
+  "Map | trireme | line",
+  "Map | yacht | line"
+ ],
+ "added": [
+  "Map | canoe | head honey W4b",
+  "Map | galleon | line | glow W3",
+  "Map | hovercraft | head honey W4b",
+  "Map | speedboat | line | sheen head",
+  "Map | speedboat | line | sheen shaft 01",
+  "Map | speedboat | line | sheen shaft 02",
+  "Map | speedboat | line | sheen shaft 03",
+  "Map | speedboat | line | sheen shaft 04",
+  "Map | speedboat | line | sheen shaft 05",
+  "Map | speedboat | line | sheen shaft 06",
+  "Map | speedboat | line | sheen shaft 07",
+  "Map | speedboat | line | sheen shaft 08",
+  "Map | speedboat | line | sheen shaft 09",
+  "Map | speedboat | line | sheen shaft 10",
+  "Map | speedboat | line | sheen shaft 11",
+  "Map | speedboat | line | sheen shaft 12",
+  "Map | speedboat | line | sheen shaft 13",
+  "Map | speedboat | line | sheen shaft 14",
+  "Map | speedboat | line | sheen shaft 15",
+  "Map | speedboat | line | sheen shaft 16",
+  "Map | speedboat | line | sheen shaft 17",
+  "Map | speedboat | line | sheen shaft 18",
+  "Map | speedboat | line | sheen shaft 19",
+  "Map | speedboat | line | sheen shaft 20",
+  "Map | speedboat | line | sheen shaft 21",
+  "Map | speedboat | line | sheen shaft 22",
+  "Map | speedboat | line | sheen shaft 23",
+  "Map | speedboat | line | sheen shaft 24"
+ ],
+ "fake_user": [
+  "Map | canoe | head honey W4b",
+  "Map | galleon | line | glow W3",
+  "Map | hovercraft | head honey W4b",
+  "Map | speedboat | line | sheen head",
+  "Map | speedboat | line | sheen shaft 01",
+  "Map | speedboat | line | sheen shaft 02",
+  "Map | speedboat | line | sheen shaft 03",
+  "Map | speedboat | line | sheen shaft 04",
+  "Map | speedboat | line | sheen shaft 05",
+  "Map | speedboat | line | sheen shaft 06",
+  "Map | speedboat | line | sheen shaft 07",
+  "Map | speedboat | line | sheen shaft 08",
+  "Map | speedboat | line | sheen shaft 09",
+  "Map | speedboat | line | sheen shaft 10",
+  "Map | speedboat | line | sheen shaft 11",
+  "Map | speedboat | line | sheen shaft 12",
+  "Map | speedboat | line | sheen shaft 13",
+  "Map | speedboat | line | sheen shaft 14",
+  "Map | speedboat | line | sheen shaft 15",
+  "Map | speedboat | line | sheen shaft 16",
+  "Map | speedboat | line | sheen shaft 17",
+  "Map | speedboat | line | sheen shaft 18",
+  "Map | speedboat | line | sheen shaft 19",
+  "Map | speedboat | line | sheen shaft 20",
+  "Map | speedboat | line | sheen shaft 21",
+  "Map | speedboat | line | sheen shaft 22",
+  "Map | speedboat | line | sheen shaft 23",
+  "Map | speedboat | line | sheen shaft 24"
+ ],
+ "look_inputs_prepared": 81,
+ "look_prepared": {
+  "Map | canoe | head honey W4b|Body|0": [
+   "look|Map | canoe | head honey W4b|Body|0|0",
+   "look|Map | canoe | head honey W4b|Body|0|1",
+   "look|Map | canoe | head honey W4b|Body|0|2"
+  ],
+  "Map | canoe | head honey W4b|Bounce|0": [
+   "look|Map | canoe | head honey W4b|Bounce|0|0",
+   "look|Map | canoe | head honey W4b|Bounce|0|1",
+   "look|Map | canoe | head honey W4b|Bounce|0|2"
+  ],
+  "Map | galleon | line | glow W3|Body|0": [
+   "look|Map | galleon | line | glow W3|Body|0|0",
+   "look|Map | galleon | line | glow W3|Body|0|1",
+   "look|Map | galleon | line | glow W3|Body|0|2"
+  ],
+  "Map | galleon | line | glow W3|Bounce|0": [
+   "look|Map | galleon | line | glow W3|Bounce|0|0",
+   "look|Map | galleon | line | glow W3|Bounce|0|1",
+   "look|Map | galleon | line | glow W3|Bounce|0|2"
+  ],
+  "Map | hovercraft | head honey W4b|Body|0": [
+   "look|Map | hovercraft | head honey W4b|Body|0|0",
+   "look|Map | hovercraft | head honey W4b|Body|0|1",
+   "look|Map | hovercraft | head honey W4b|Body|0|2"
+  ],
+  "Map | hovercraft | head honey W4b|Bounce|0": [
+   "look|Map | hovercraft | head honey W4b|Bounce|0|0",
+   "look|Map | hovercraft | head honey W4b|Bounce|0|1",
+   "look|Map | hovercraft | head honey W4b|Bounce|0|2"
+  ],
+  "Map | speedboat | line | sheen head|Body|0": [
+   "look|Map | speedboat | line | sheen head|Body|0|0",
+   "look|Map | speedboat | line | sheen head|Body|0|1",
+   "look|Map | speedboat | line | sheen head|Body|0|2"
+  ],
+  "Map | speedboat | line | sheen head|Bounce|0": [
+   "look|Map | speedboat | line | sheen head|Bounce|0|0",
+   "look|Map | speedboat | line | sheen head|Bounce|0|1",
+   "look|Map | speedboat | line | sheen head|Bounce|0|2"
+  ],
+  "Map | speedboat | line | sheen head|Bounce|1": [
+   "look|Map | speedboat | line | sheen head|Bounce|1|0"
+  ],
+  "Map | speedboat | line | sheen shaft 01|Body|0": [
+   "look|Map | speedboat | line | sheen shaft 01|Body|0|0",
+   "look|Map | speedboat | line | sheen shaft 01|Body|0|1",
+   "look|Map | speedboat | line | sheen shaft 01|Body|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 01|Bounce|0": [
+   "look|Map | speedboat | line | sheen shaft 01|Bounce|0|0",
+   "look|Map | speedboat | line | sheen shaft 01|Bounce|0|1",
+   "look|Map | speedboat | line | sheen shaft 01|Bounce|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 01|Bounce|1": [
+   "look|Map | speedboat | line | sheen shaft 01|Bounce|1|0"
+  ],
+  "Map | speedboat | line | sheen shaft 02|Body|0": [
+   "look|Map | speedboat | line | sheen shaft 02|Body|0|0",
+   "look|Map | speedboat | line | sheen shaft 02|Body|0|1",
+   "look|Map | speedboat | line | sheen shaft 02|Body|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 02|Bounce|0": [
+   "look|Map | speedboat | line | sheen shaft 02|Bounce|0|0",
+   "look|Map | speedboat | line | sheen shaft 02|Bounce|0|1",
+   "look|Map | speedboat | line | sheen shaft 02|Bounce|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 02|Bounce|1": [
+   "look|Map | speedboat | line | sheen shaft 02|Bounce|1|0"
+  ],
+  "Map | speedboat | line | sheen shaft 03|Body|0": [
+   "look|Map | speedboat | line | sheen shaft 03|Body|0|0",
+   "look|Map | speedboat | line | sheen shaft 03|Body|0|1",
+   "look|Map | speedboat | line | sheen shaft 03|Body|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 03|Bounce|0": [
+   "look|Map | speedboat | line | sheen shaft 03|Bounce|0|0",
+   "look|Map | speedboat | line | sheen shaft 03|Bounce|0|1",
+   "look|Map | speedboat | line | sheen shaft 03|Bounce|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 03|Bounce|1": [
+   "look|Map | speedboat | line | sheen shaft 03|Bounce|1|0"
+  ],
+  "Map | speedboat | line | sheen shaft 04|Body|0": [
+   "look|Map | speedboat | line | sheen shaft 04|Body|0|0",
+   "look|Map | speedboat | line | sheen shaft 04|Body|0|1",
+   "look|Map | speedboat | line | sheen shaft 04|Body|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 04|Bounce|0": [
+   "look|Map | speedboat | line | sheen shaft 04|Bounce|0|0",
+   "look|Map | speedboat | line | sheen shaft 04|Bounce|0|1",
+   "look|Map | speedboat | line | sheen shaft 04|Bounce|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 04|Bounce|1": [
+   "look|Map | speedboat | line | sheen shaft 04|Bounce|1|0"
+  ],
+  "Map | speedboat | line | sheen shaft 05|Body|0": [
+   "look|Map | speedboat | line | sheen shaft 05|Body|0|0",
+   "look|Map | speedboat | line | sheen shaft 05|Body|0|1",
+   "look|Map | speedboat | line | sheen shaft 05|Body|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 05|Bounce|0": [
+   "look|Map | speedboat | line | sheen shaft 05|Bounce|0|0",
+   "look|Map | speedboat | line | sheen shaft 05|Bounce|0|1",
+   "look|Map | speedboat | line | sheen shaft 05|Bounce|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 05|Bounce|1": [
+   "look|Map | speedboat | line | sheen shaft 05|Bounce|1|0"
+  ],
+  "Map | speedboat | line | sheen shaft 06|Body|0": [
+   "look|Map | speedboat | line | sheen shaft 06|Body|0|0",
+   "look|Map | speedboat | line | sheen shaft 06|Body|0|1",
+   "look|Map | speedboat | line | sheen shaft 06|Body|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 06|Bounce|0": [
+   "look|Map | speedboat | line | sheen shaft 06|Bounce|0|0",
+   "look|Map | speedboat | line | sheen shaft 06|Bounce|0|1",
+   "look|Map | speedboat | line | sheen shaft 06|Bounce|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 06|Bounce|1": [
+   "look|Map | speedboat | line | sheen shaft 06|Bounce|1|0"
+  ],
+  "Map | speedboat | line | sheen shaft 07|Body|0": [
+   "look|Map | speedboat | line | sheen shaft 07|Body|0|0",
+   "look|Map | speedboat | line | sheen shaft 07|Body|0|1",
+   "look|Map | speedboat | line | sheen shaft 07|Body|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 07|Bounce|0": [
+   "look|Map | speedboat | line | sheen shaft 07|Bounce|0|0",
+   "look|Map | speedboat | line | sheen shaft 07|Bounce|0|1",
+   "look|Map | speedboat | line | sheen shaft 07|Bounce|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 07|Bounce|1": [
+   "look|Map | speedboat | line | sheen shaft 07|Bounce|1|0"
+  ],
+  "Map | speedboat | line | sheen shaft 08|Body|0": [
+   "look|Map | speedboat | line | sheen shaft 08|Body|0|0",
+   "look|Map | speedboat | line | sheen shaft 08|Body|0|1",
+   "look|Map | speedboat | line | sheen shaft 08|Body|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 08|Bounce|0": [
+   "look|Map | speedboat | line | sheen shaft 08|Bounce|0|0",
+   "look|Map | speedboat | line | sheen shaft 08|Bounce|0|1",
+   "look|Map | speedboat | line | sheen shaft 08|Bounce|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 08|Bounce|1": [
+   "look|Map | speedboat | line | sheen shaft 08|Bounce|1|0"
+  ],
+  "Map | speedboat | line | sheen shaft 09|Body|0": [
+   "look|Map | speedboat | line | sheen shaft 09|Body|0|0",
+   "look|Map | speedboat | line | sheen shaft 09|Body|0|1",
+   "look|Map | speedboat | line | sheen shaft 09|Body|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 09|Bounce|0": [
+   "look|Map | speedboat | line | sheen shaft 09|Bounce|0|0",
+   "look|Map | speedboat | line | sheen shaft 09|Bounce|0|1",
+   "look|Map | speedboat | line | sheen shaft 09|Bounce|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 09|Bounce|1": [
+   "look|Map | speedboat | line | sheen shaft 09|Bounce|1|0"
+  ],
+  "Map | speedboat | line | sheen shaft 10|Body|0": [
+   "look|Map | speedboat | line | sheen shaft 10|Body|0|0",
+   "look|Map | speedboat | line | sheen shaft 10|Body|0|1",
+   "look|Map | speedboat | line | sheen shaft 10|Body|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 10|Bounce|0": [
+   "look|Map | speedboat | line | sheen shaft 10|Bounce|0|0",
+   "look|Map | speedboat | line | sheen shaft 10|Bounce|0|1",
+   "look|Map | speedboat | line | sheen shaft 10|Bounce|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 10|Bounce|1": [
+   "look|Map | speedboat | line | sheen shaft 10|Bounce|1|0"
+  ],
+  "Map | speedboat | line | sheen shaft 11|Body|0": [
+   "look|Map | speedboat | line | sheen shaft 11|Body|0|0",
+   "look|Map | speedboat | line | sheen shaft 11|Body|0|1",
+   "look|Map | speedboat | line | sheen shaft 11|Body|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 11|Bounce|0": [
+   "look|Map | speedboat | line | sheen shaft 11|Bounce|0|0",
+   "look|Map | speedboat | line | sheen shaft 11|Bounce|0|1",
+   "look|Map | speedboat | line | sheen shaft 11|Bounce|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 11|Bounce|1": [
+   "look|Map | speedboat | line | sheen shaft 11|Bounce|1|0"
+  ],
+  "Map | speedboat | line | sheen shaft 12|Body|0": [
+   "look|Map | speedboat | line | sheen shaft 12|Body|0|0",
+   "look|Map | speedboat | line | sheen shaft 12|Body|0|1",
+   "look|Map | speedboat | line | sheen shaft 12|Body|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 12|Bounce|0": [
+   "look|Map | speedboat | line | sheen shaft 12|Bounce|0|0",
+   "look|Map | speedboat | line | sheen shaft 12|Bounce|0|1",
+   "look|Map | speedboat | line | sheen shaft 12|Bounce|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 12|Bounce|1": [
+   "look|Map | speedboat | line | sheen shaft 12|Bounce|1|0"
+  ],
+  "Map | speedboat | line | sheen shaft 13|Body|0": [
+   "look|Map | speedboat | line | sheen shaft 13|Body|0|0",
+   "look|Map | speedboat | line | sheen shaft 13|Body|0|1",
+   "look|Map | speedboat | line | sheen shaft 13|Body|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 13|Bounce|0": [
+   "look|Map | speedboat | line | sheen shaft 13|Bounce|0|0",
+   "look|Map | speedboat | line | sheen shaft 13|Bounce|0|1",
+   "look|Map | speedboat | line | sheen shaft 13|Bounce|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 13|Bounce|1": [
+   "look|Map | speedboat | line | sheen shaft 13|Bounce|1|0"
+  ],
+  "Map | speedboat | line | sheen shaft 14|Body|0": [
+   "look|Map | speedboat | line | sheen shaft 14|Body|0|0",
+   "look|Map | speedboat | line | sheen shaft 14|Body|0|1",
+   "look|Map | speedboat | line | sheen shaft 14|Body|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 14|Bounce|0": [
+   "look|Map | speedboat | line | sheen shaft 14|Bounce|0|0",
+   "look|Map | speedboat | line | sheen shaft 14|Bounce|0|1",
+   "look|Map | speedboat | line | sheen shaft 14|Bounce|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 14|Bounce|1": [
+   "look|Map | speedboat | line | sheen shaft 14|Bounce|1|0"
+  ],
+  "Map | speedboat | line | sheen shaft 15|Body|0": [
+   "look|Map | speedboat | line | sheen shaft 15|Body|0|0",
+   "look|Map | speedboat | line | sheen shaft 15|Body|0|1",
+   "look|Map | speedboat | line | sheen shaft 15|Body|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 15|Bounce|0": [
+   "look|Map | speedboat | line | sheen shaft 15|Bounce|0|0",
+   "look|Map | speedboat | line | sheen shaft 15|Bounce|0|1",
+   "look|Map | speedboat | line | sheen shaft 15|Bounce|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 15|Bounce|1": [
+   "look|Map | speedboat | line | sheen shaft 15|Bounce|1|0"
+  ],
+  "Map | speedboat | line | sheen shaft 16|Body|0": [
+   "look|Map | speedboat | line | sheen shaft 16|Body|0|0",
+   "look|Map | speedboat | line | sheen shaft 16|Body|0|1",
+   "look|Map | speedboat | line | sheen shaft 16|Body|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 16|Bounce|0": [
+   "look|Map | speedboat | line | sheen shaft 16|Bounce|0|0",
+   "look|Map | speedboat | line | sheen shaft 16|Bounce|0|1",
+   "look|Map | speedboat | line | sheen shaft 16|Bounce|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 16|Bounce|1": [
+   "look|Map | speedboat | line | sheen shaft 16|Bounce|1|0"
+  ],
+  "Map | speedboat | line | sheen shaft 17|Body|0": [
+   "look|Map | speedboat | line | sheen shaft 17|Body|0|0",
+   "look|Map | speedboat | line | sheen shaft 17|Body|0|1",
+   "look|Map | speedboat | line | sheen shaft 17|Body|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 17|Bounce|0": [
+   "look|Map | speedboat | line | sheen shaft 17|Bounce|0|0",
+   "look|Map | speedboat | line | sheen shaft 17|Bounce|0|1",
+   "look|Map | speedboat | line | sheen shaft 17|Bounce|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 17|Bounce|1": [
+   "look|Map | speedboat | line | sheen shaft 17|Bounce|1|0"
+  ],
+  "Map | speedboat | line | sheen shaft 18|Body|0": [
+   "look|Map | speedboat | line | sheen shaft 18|Body|0|0",
+   "look|Map | speedboat | line | sheen shaft 18|Body|0|1",
+   "look|Map | speedboat | line | sheen shaft 18|Body|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 18|Bounce|0": [
+   "look|Map | speedboat | line | sheen shaft 18|Bounce|0|0",
+   "look|Map | speedboat | line | sheen shaft 18|Bounce|0|1",
+   "look|Map | speedboat | line | sheen shaft 18|Bounce|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 18|Bounce|1": [
+   "look|Map | speedboat | line | sheen shaft 18|Bounce|1|0"
+  ],
+  "Map | speedboat | line | sheen shaft 19|Body|0": [
+   "look|Map | speedboat | line | sheen shaft 19|Body|0|0",
+   "look|Map | speedboat | line | sheen shaft 19|Body|0|1",
+   "look|Map | speedboat | line | sheen shaft 19|Body|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 19|Bounce|0": [
+   "look|Map | speedboat | line | sheen shaft 19|Bounce|0|0",
+   "look|Map | speedboat | line | sheen shaft 19|Bounce|0|1",
+   "look|Map | speedboat | line | sheen shaft 19|Bounce|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 19|Bounce|1": [
+   "look|Map | speedboat | line | sheen shaft 19|Bounce|1|0"
+  ],
+  "Map | speedboat | line | sheen shaft 20|Body|0": [
+   "look|Map | speedboat | line | sheen shaft 20|Body|0|0",
+   "look|Map | speedboat | line | sheen shaft 20|Body|0|1",
+   "look|Map | speedboat | line | sheen shaft 20|Body|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 20|Bounce|0": [
+   "look|Map | speedboat | line | sheen shaft 20|Bounce|0|0",
+   "look|Map | speedboat | line | sheen shaft 20|Bounce|0|1",
+   "look|Map | speedboat | line | sheen shaft 20|Bounce|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 20|Bounce|1": [
+   "look|Map | speedboat | line | sheen shaft 20|Bounce|1|0"
+  ],
+  "Map | speedboat | line | sheen shaft 21|Body|0": [
+   "look|Map | speedboat | line | sheen shaft 21|Body|0|0",
+   "look|Map | speedboat | line | sheen shaft 21|Body|0|1",
+   "look|Map | speedboat | line | sheen shaft 21|Body|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 21|Bounce|0": [
+   "look|Map | speedboat | line | sheen shaft 21|Bounce|0|0",
+   "look|Map | speedboat | line | sheen shaft 21|Bounce|0|1",
+   "look|Map | speedboat | line | sheen shaft 21|Bounce|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 21|Bounce|1": [
+   "look|Map | speedboat | line | sheen shaft 21|Bounce|1|0"
+  ],
+  "Map | speedboat | line | sheen shaft 22|Body|0": [
+   "look|Map | speedboat | line | sheen shaft 22|Body|0|0",
+   "look|Map | speedboat | line | sheen shaft 22|Body|0|1",
+   "look|Map | speedboat | line | sheen shaft 22|Body|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 22|Bounce|0": [
+   "look|Map | speedboat | line | sheen shaft 22|Bounce|0|0",
+   "look|Map | speedboat | line | sheen shaft 22|Bounce|0|1",
+   "look|Map | speedboat | line | sheen shaft 22|Bounce|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 22|Bounce|1": [
+   "look|Map | speedboat | line | sheen shaft 22|Bounce|1|0"
+  ],
+  "Map | speedboat | line | sheen shaft 23|Body|0": [
+   "look|Map | speedboat | line | sheen shaft 23|Body|0|0",
+   "look|Map | speedboat | line | sheen shaft 23|Body|0|1",
+   "look|Map | speedboat | line | sheen shaft 23|Body|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 23|Bounce|0": [
+   "look|Map | speedboat | line | sheen shaft 23|Bounce|0|0",
+   "look|Map | speedboat | line | sheen shaft 23|Bounce|0|1",
+   "look|Map | speedboat | line | sheen shaft 23|Bounce|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 23|Bounce|1": [
+   "look|Map | speedboat | line | sheen shaft 23|Bounce|1|0"
+  ],
+  "Map | speedboat | line | sheen shaft 24|Body|0": [
+   "look|Map | speedboat | line | sheen shaft 24|Body|0|0",
+   "look|Map | speedboat | line | sheen shaft 24|Body|0|1",
+   "look|Map | speedboat | line | sheen shaft 24|Body|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 24|Bounce|0": [
+   "look|Map | speedboat | line | sheen shaft 24|Bounce|0|0",
+   "look|Map | speedboat | line | sheen shaft 24|Bounce|0|1",
+   "look|Map | speedboat | line | sheen shaft 24|Bounce|0|2"
+  ],
+  "Map | speedboat | line | sheen shaft 24|Bounce|1": [
+   "look|Map | speedboat | line | sheen shaft 24|Bounce|1|0"
+  ]
+ },
+ "leader_fade": {
+  "Map | speedboat | line": "added",
+  "Map | houseboat | line": "added",
+  "Map | carrack | line": "added",
+  "Inlay | #9C3D23.001": "added"
+ },
+ "paper_group": {
+  "collection": "U3 | B021 | paper",
+  "moved_under": "U3 | props",
+  "members": [
+   "Canoe | Cut board",
+   "Canoe | Painted cedar and thwarts",
+   "Galleon | Cut board",
+   "Galleon | Ocean enamel and brass gunports",
+   "Galleon | Rigging and square sails",
+   "Yacht | Cut board",
+   "Yacht | Porcelain decks and glazing"
+  ],
+  "fade_materials": {
+   "Inlay | #FFF7DA": "present",
+   "Inlay | #AE8560": "present",
+   "Inlay | #BCA582": "present",
+   "Inlay | #512A21": "present",
+   "Inlay | #894128": "present",
+   "Inlay | #411F1E": "present",
+   "Inlay | #B96432": "present",
+   "Inlay | #522521": "present",
+   "Inlay | #C87543": "present",
+   "Inlay | #FFCA79": "present",
+   "Inlay | #F3994D": "present",
+   "Inlay | #A74B28": "present",
+   "Inlay | #DA7339": "present",
+   "Inlay | #783521": "present",
+   "Inlay | #703121": "present",
+   "Inlay | #F69E4A": "present",
+   "Inlay | #FFE5A5": "present",
+   "Inlay | #F5A253": "present",
+   "Inlay | #FFE498": "present",
+   "Inlay | #69351F": "present",
+   "Inlay | #995327": "present",
+   "Inlay | #1A2C3C": "present",
+   "Inlay | #265664": "present",
+   "Inlay | #F1B655": "present",
+   "Inlay | #C67835": "present",
+   "Inlay | #081E2D": "present",
+   "Inlay | #D88942": "present",
+   "Inlay | #A3582A": "present",
+   "Inlay | #422426": "present",
+   "Inlay | #B46831": "present",
+   "Inlay | #BE3822": "present",
+   "Inlay | #E25828": "present",
+   "Inlay | #DB9A58": "present",
+   "Inlay | #DE9852": "present",
+   "Inlay | #FFE8B2": "present",
+   "Inlay | #BD8042": "present",
+   "Inlay | #FFF8DD": "present",
+   "Inlay | #00746F": "present",
+   "Inlay | #78CDBC": "present",
+   "Inlay | #CDAE86": "present",
+   "Inlay | #FFF8E5": "present",
+   "Inlay | #B0CBC7": "present",
+   "Inlay | #2F7082": "present",
+   "Inlay | #619DB2": "present",
+   "Inlay | #E4C48F": "present",
+   "Inlay | #3B758B": "present",
+   "Inlay | #649EAE": "present",
+   "Inlay | #FFFEF0": "present",
+   "Inlay | #E7BD7C": "present",
+   "Inlay | #8B6A46": "present",
+   "Inlay | #FFEDAD": "present"
+  },
+  "spec_declaration_needed": "spec/assets.json: groups[\"u3_props:B021 | paper\"].animated = its 7 members and animated_root.groups += \"u3_props:B021 | paper\" (merge must carry both or GEN plain-links the collection a second time)"
+ },
+ "carried_local_ids": {
+  "node_groups": [],
+  "images": [
+   "B033 | Full exposure v6"
+  ]
+ },
+ "signature_compare": {
+  "method": "sign mode on v6 (read-only) vs library after add; look-owned Color inputs normalised to spec frame-1 rest after asserting library carries it; fade wrap reports original surface",
+  "problems": [],
+  "leader_fade_prepared": {
+   "Map | speedboat | line": true,
+   "Map | houseboat | line": true,
+   "Map | carrack | line": true,
+   "Inlay | #9C3D23.001": true
+  },
+  "fake_user_count": 28,
+  "known_bads": {
+   "wrong roughness": [
+    "Map | canoe | head honey W4b: nodes differs"
+   ],
+   "renamed material": [
+    "Map | galleon | line | glow W3: missing in library",
+    "Map | galleon | line | glow W3 renamed: not in v6"
+   ],
+   "end-state rest": [
+    "Map | speedboat | line | sheen head Body Color[0] rest 0.439657182 != spec f1 0.2345505803823471"
+   ]
+  }
+ },
+ "smoke_paper_override": {
+  "method": "work/u3-arrow-materials/smoke_paper_override.py: L2-style link with declared spec change in memory",
+  "paper_editable_exactly_once": true,
+  "paper_override": true,
+  "sz_fade": 0.0
+ },
+ "gen_material_link_gap": "28 fake-user materials do NOT reach the shot via collection links (smoke: 13/41 fill materials in shot). KIT-WIRE-ARROW-LAYER/U3-GEN-BUILD must link the 28 materials explicitly from u3_props.blend (libraries.load link=True) before arrow_layer resolve_material, or GEN still refuses them by name.",
+ "c1_overridable_check": {
+  "plain_groups": [
+   "05 Terminal",
+   "06 B007 idea",
+   "07 B001-03 task",
+   "B021 paper"
+  ],
+  "anim_or_fade_or_hide_owners_in_plain_groups": "only B021 paper (7 fade members f126-146 + hide runs 1-146); 05/06/07 none in anim/fades/hide",
+  "c1_anim_owners_by_group": {
+   "03.01": 82,
+   "03.02": 39,
+   "03.03": 85,
+   "B021 hull": 36,
+   "not-in-assets (arrow-layer-built, C1-INPUTS gap 6)": 3
+  }
+ },
+ "library_sha256_final": "22a5d50d61e920bb15d918f03f2ca8647043e231e3ad4af12096e3df2b3059b7"
+}

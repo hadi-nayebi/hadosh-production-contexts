@@ -1,0 +1,38 @@
+start 19:36:44
+CI SERIAL: blender render running (or forced) - one check at a time under render-slot/cpu.lock
+CI SNAPSHOT /home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750: 7868 copied (593 MB), 20420 linked, 23.1s; 20 closure file(s) name live dirs by absolute path (not frozen): draft/selftest_draft.py, kit/ci.py, kit/ci_snapshot.py, kit/selftest_asset_place.py, kit/selftest_origin_grid.py, kit/test_arrow_logic.py, kit/test_ci_snapshot.py, kit/test_staging_imports.py, ops/constraint_panel.py, ops/critpath.py, ops/drift_check.py, ops/renderstat.py, ops/roles/render_wrangler.py, ops/roles/test_roles.py, ops/roles/test_roles_fix.py, ops/scratch/rev-draft-preset-3/probe.py, unit1-build/check_desk_words.py, unit1-build/check_dictionary.py, unit1-build/check_set_expose_render.py, unit1-build/render/assemble_u1.py
+FAIL kit  arrow-logic             0.0s  queue 1410s  LOCK WAIT exceeded 1410s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)
+FAIL kit  audio                   0.0s  LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)
+FAIL kit  build-checks            0.0s  LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)
+FAIL kit  builder-dryrun          0.0s  LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)
+FAIL kit  builder-preflight      92.7s  queue 0s    x = np.cross([0, 0, 1.0], z); x /= np.linalg.norm(x); y = np.cross(z, x)
+FAIL kit  builder-verify          0.0s  LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)
+FAIL kit  ci-snapshot             0.0s  LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)
+FAIL kit  ci-tiers                0.0s  LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)
+PASS kit  compare-gen            95.3s  queue 390s  
+FAIL kit  draft-selftest          0.0s  LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)
+FAIL kit  encode-splice           0.0s  LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)
+FAIL kit  eval-state-plain        0.0s  LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)
+FAIL kit  fades                   0.0s  LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)
+FAIL kit  gate-motion-audit       0.0s  LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)
+FAIL kit  grid-asset-pure         0.0s  LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)
+FAIL kit  leader-fade             0.0s  LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)
+FAIL kit  loudness                0.0s  LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)
+FAIL kit  overlap-stable          0.0s  LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)
+FAIL kit  presence                0.0s  LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)
+FAIL kit  set-expose-compare      0.0s  LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)
+FAIL kit  sparse-keys             0.0s  LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)
+FAIL kit  u2-cam-rig              0.0s  LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)
+FAIL kit  u2-check-dump           0.0s  LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)
+FAIL kit  u2-check-fades          0.0s  LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)
+FAIL kit  u2-export-fades         0.0s  LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)
+FAIL kit  u2-look-auto            0.0s  LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)
+FAIL kit  u2-preview              0.0s  LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)
+FAIL kit  u2-set-link             0.0s  LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)
+SUITE kit FAIL
+INFO: live code changed during the run (kit/arrow_layer.py, kit/build_unit.py, kit/ci.py, kit/dryrun_build.py, kit/test_arrow_layer.py, ops/drift_check.py, ops/focus.py, ops/jobsdb.py, ops/test_drift.py, ops/test_redo_chain.py, ops/test_rules_0155.py) - this run tested the snapshot taken at start; the gate refuses until a rerun
+CI FAIL 1/28 wall 1997.7s
+CI REPORT (does not block): 27 report-tier check(s) not PASS: chunk-stills, claim-dims, constraint, dailies-trigger, dash-problem-stale, dashboard-atomic-png, debt-duplicate, drift, focus, headline-watchable, known-bad-shapes, lanes, method-panel, ready-count, redo-chain, render-policy, rework-gate, roles, roles-fix, rules-0155, skill-render-policy, staging-imports, strip-counter, throughput, throughput-first-round, verdict-per-job, verdict-rereview - file a job
+GATE REFUSED (film tier): film check not PASS: build-checks FAIL, builder-verify FAIL, builder-dryrun FAIL, builder-preflight FAIL, encode-splice FAIL, eval-state-plain FAIL, grid-asset-pure FAIL, overlap-stable FAIL
+RC=1
+end 20:11:01

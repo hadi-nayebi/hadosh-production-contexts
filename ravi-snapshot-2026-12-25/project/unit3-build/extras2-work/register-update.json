@@ -1,0 +1,15 @@
+{
+ "id": "U3-DUMP-EXTRAS-2",
+ "status": "running",
+ "started_at": "2026-12-25T17:42:00-05:00",
+ "worker": "subagent",
+ "claim_proof": {
+  "scope": "class",
+  "boundary": "dump extras geometry/fade/rotation only; out of scope: spec fill, decisions overlap_episodes/boats_map",
+  "reference": "SPEC-FILL-MAP.md gaps 1-3; U2 extract_spec.py precedent",
+  "known_bad": "extractor reads wrong object/axis; fade absent reads as zero; rotation mode mismatch silent",
+  "live_shape": "v6 blend 1626 objects, 1218 meshes, 4084f, sequencer empty, 0 sounds",
+  "enumeration": "mechanical enumeration test: each gap field x source object/channel, known-bad test per extractor; dimensions manifest via claim_dims.py required before launch (cutover 17:45 EST)",
+  "dimensions": "workspace/projects/section-zero-blender/unit3-build/extras2-work/manifest-U3-DUMP-EXTRAS-2.json"
+ }
+}

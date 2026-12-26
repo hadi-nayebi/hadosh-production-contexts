@@ -1,0 +1,16 @@
+a61a5be80de42cdcf7fe87afacce37402bce094fe0b8551ccb2f9c2fd44a3c7a  unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v6.blend
+dbae361097c9af5c50d64c4651318475cdaf4590bb29e547186f85318747d9ea  unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v9.blend
+== 18:32:21 0 plain: check_dump self-test
+PASS known-bad fails: acceptance JSON missing the Fac-link item 9
+CHECK_DUMP SELFTEST PASS 59/59
+== 18:32:21 0b plain: SDNA extras (rotation, geometry, tray surface, sequencer, scene flags) v6
+263 checks, 0 FAIL
+ALL PASS
+SDNA OK objects=1626 meshes=1218 strips=0 surfaces=['B008 | Tray • fluted stoneware']
+EXTRAS2 SDNA OK {"objects": 1626, "meshes": 1218, "strips": 0}
+CENSUS OK libraries=0 files=7 scripts=5
+== 18:32:53 1 Blender: build-method dump v6
+== 18:33:03 2 Blender: build-method dump v9 (read-only, diff only)
+== 18:33:12 3 Blender: extras (arrow scale keys, tether evidence) v6
+== 18:35:30 3b Blender: geometry/rotation/sequencer dump v6 (evaluated mesh bbox)
+== 18:35:32 4 Blender: evaluated render-state dump v6, every frame

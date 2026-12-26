@@ -1,0 +1,95 @@
+{
+ "mode": "cut13",
+ "frames": 2782,
+ "seconds": 92.73333333333333,
+ "music": {
+  "source": "u2-score.wav",
+  "source_seconds": 92.73333333333333,
+  "offset_samples": 0,
+  "gain": 1.0,
+  "used_samples": 4451200,
+  "unused_tail_s": 0.0,
+  "covers_whole_unit": true
+ },
+ "takes": [
+  {
+   "beat": "B009",
+   "cut13_frame": 1,
+   "v1_frame": 1,
+   "samples": 243200
+  },
+  {
+   "beat": "B010",
+   "cut13_frame": 171,
+   "v1_frame": 171,
+   "samples": 200000
+  },
+  {
+   "beat": "B011",
+   "cut13_frame": 316,
+   "v1_frame": 316,
+   "samples": 110400
+  },
+  {
+   "beat": "B012",
+   "cut13_frame": 415,
+   "v1_frame": 415,
+   "samples": 238400
+  },
+  {
+   "beat": "B013",
+   "cut13_frame": 589,
+   "v1_frame": 589,
+   "samples": 300800
+  },
+  {
+   "beat": "B014",
+   "cut13_frame": 795,
+   "v1_frame": 795,
+   "samples": 344000
+  },
+  {
+   "beat": "B015",
+   "cut13_frame": 1036,
+   "v1_frame": 1036,
+   "samples": 528000
+  },
+  {
+   "beat": "B016",
+   "cut13_frame": 1475,
+   "v1_frame": 1475,
+   "samples": 356800
+  },
+  {
+   "beat": "B017",
+   "cut13_frame": 1721,
+   "v1_frame": 1721,
+   "samples": 294400
+  },
+  {
+   "beat": "B018",
+   "cut13_frame": 1949,
+   "v1_frame": 1949,
+   "samples": 355200
+  },
+  {
+   "beat": "B019",
+   "cut13_frame": 2188,
+   "v1_frame": 2188,
+   "samples": 412800
+  },
+  {
+   "beat": "B020",
+   "cut13_frame": 2488,
+   "v1_frame": 2488,
+   "samples": 340800
+  },
+  {
+   "beat": "B021",
+   "cut13_frame": 2745,
+   "v1_frame": 2745,
+   "samples": 60800
+  }
+ ],
+ "peak": 0.8004405498504639
+}

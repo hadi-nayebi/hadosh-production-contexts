@@ -1,0 +1,53 @@
+BOOK on screen at frame 100: (45.566402443332095, 207.7669942625329) frame 45: (73.33589199034883, 227.03877187136922)
+FLY ['ID | print canoe', 'ID | canoe plaque'] head px 77 launch (88.74170250967246, 236.79644812019748) land (391.84028681346433, 305.6121298802674)
+STEP A-ID-canoe ok 1.226 2.955
+FLY ['ID | print yacht', 'ID | yacht plaque'] head px 85 launch (45.566402443332095, 207.7669942625329) land (572.2505487216058, 305.01003218969333)
+STEP A-ID-yacht ok 1.073 2.898
+FLY ['ID | print galleon', 'ID | galleon plaque'] head px 137 launch (45.566402443332095, 207.7669942625329) land (933.5809331053645, 305.01003218969333)
+STEP A-ID-galleon ok 1.042 2.846
+FLY ['B013 | Card galleon'] head px 192 launch (84.85754179991666, 216.58818864733277) land (933.288212264966, 360.0)
+STEP A-TR-galleon ok 0.837 2.873
+FLY ['B013 | Card yacht'] head px 140 launch (45.566402443332095, 207.7669942625329) land (572.3180996899367, 360.0)
+STEP A-TR-yacht ok 0.712 2.998
+FLY ['B013 | Card canoe'] head px 132 launch (45.566402443332095, 207.7669942625329) land (391.83303667882967, 360.0)
+STEP A-TR-canoe ok 0.813 2.962
+FLY ['Rank | canoe'] head px 121 launch (45.566402443332095, 207.7669942625329) land (346.711787735034, 360.0)
+STEP A-RK-canoe ok 0.713 2.996
+FLY ['Rank | yacht'] head px 142 launch (45.566402443332095, 207.7669942625329) land (640.0, 360.0)
+STEP A-RK-yacht ok 0.761 3.059
+FLY ['Rank | galleon'] head px 197 launch (84.85754179991666, 216.58818864733277) land (933.288212264966, 360.0)
+STEP A-RK-galleon ok 0.785 2.941
+FLY ['B017 | Era ticket'] head px 33 launch (45.566402443332095, 207.7669942625329) land (942.5619235083955, 124.47275674169468)
+STEP A-ERA ok 1.022 2.963
+FLY ['B010 | Carry the four'] head px 35 launch (572.1335478845343, 420.85358157644276) land (572.0965190387267, 540.8495892283412)
+STEP B-4-in ok 0.734 2.962
+FLY ['B010 | Carry the four'] head px 35 launch (572.0965190387267, 540.8495892283412) land (726.9272702085832, 328.90591131993887)
+STEP B-4-hop ok 0.753 2.909
+STEP L-print-canoe ok 1.291 3.079
+STEP L-print-yacht ok 1.273 2.943
+STEP L-print-galleon ok 1.234 2.902
+STEP L-Card-galleon ok 0.838 2.876
+STEP L-Card-yacht ok 0.708 2.881
+STEP L-Card-canoe ok 0.893 2.98
+STEP L-canoe ok 0.761 2.975
+STEP L-yacht ok 0.706 2.794
+STEP L-galleon ok 0.692 3.017
+STEP L-Era-ticket ok 0.823 3.095
+STEP X1 ok 1.96 3.026
+STEP X2 ok 0.488 2.813
+STEP X3 ok 0.958 2.78
+STEP X4 ok 2.924 3.051
+STEP X5 ok 0.393 2.893
+STEP X6 ok 0.607 2.982
+STEP X7 ok 0.377 2.875
+STEP P ok 0.38 10.435
+Info: Saved "v1c.blend"
+SAVED /tmp/u2/v1c.blend 2748 ALL OK
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit2-ravi-v1/work/project/opening/Picture-02.blend"
+
+Blender quit
+
+real	3m19.520s
+user	3m14.545s
+sys	0m12.791s
