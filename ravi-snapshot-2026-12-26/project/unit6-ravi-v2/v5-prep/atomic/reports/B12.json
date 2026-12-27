@@ -1,0 +1,72 @@
+{
+ "job": "B12",
+ "seconds": 3.1,
+ "status": "PASS",
+ "window": [
+  1653,
+  1835
+ ],
+ "factor": 13.69865071877189,
+ "model_err": 1.0669712782185314e-05,
+ "dir_err": 0.0008317591514085545,
+ "X": [
+  3.784910948734126,
+  2.1671780512090013,
+  0.9706450234291518
+ ],
+ "k_range": [
+  0.9910859783333493,
+  1.0000001624557313
+ ],
+ "tail_shift_max": 0.06903617070178301,
+ "rays": {
+  "House mean \u2022 head": 183,
+  "House mean \u2022 shaft": 183,
+  "House 00 \u2022 head": 90,
+  "House 00 \u2022 shaft": 90,
+  "House 01 \u2022 head": 90,
+  "House 01 \u2022 shaft": 90,
+  "House 02 \u2022 head": 90,
+  "House 02 \u2022 shaft": 90,
+  "House 03 \u2022 head": 90,
+  "House 03 \u2022 shaft": 90,
+  "House 04 \u2022 head": 90,
+  "House 04 \u2022 shaft": 90,
+  "House 05 \u2022 head": 90,
+  "House 05 \u2022 shaft": 90,
+  "House 06 \u2022 head": 90,
+  "House 06 \u2022 shaft": 90,
+  "House 07 \u2022 head": 90,
+  "House 07 \u2022 shaft": 90,
+  "House 08 \u2022 head": 90,
+  "House 08 \u2022 shaft": 90,
+  "House 09 \u2022 head": 90,
+  "House 09 \u2022 shaft": 90,
+  "House 10 \u2022 head": 90,
+  "House 10 \u2022 shaft": 90,
+  "House 11 \u2022 head": 90,
+  "House 11 \u2022 shaft": 90
+ },
+ "points": {
+  "Travel pin": 173,
+  "House mean point": 92,
+  "Home pin 00": 91,
+  "Home pin 01": 91,
+  "Home pin 02": 91,
+  "Home pin 03": 91,
+  "Home pin 04": 91,
+  "Home pin 05": 91,
+  "Home pin 06": 91,
+  "Home pin 07": 91,
+  "Home pin 08": 91,
+  "Home pin 09": 91,
+  "Home pin 10": 91,
+  "Home pin 11": 91
+ },
+ "travellers": {
+  "Traveller 0": 133,
+  "Traveller 1": 133,
+  "Traveller 2": 133
+ },
+ "tail_err_after": 1.62689617635795e-07
+}

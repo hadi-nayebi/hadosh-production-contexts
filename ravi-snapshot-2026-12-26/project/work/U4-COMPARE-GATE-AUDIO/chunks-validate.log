@@ -1,0 +1,2 @@
+validate 1950 OK
+validate 1962 (must fail) ['frames 1950 != unit length 1962', 'chunks end at 1950, unit has 1962 frames (not covered to the end)']

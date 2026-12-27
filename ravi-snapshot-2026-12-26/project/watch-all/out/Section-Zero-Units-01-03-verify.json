@@ -1,0 +1,44 @@
+{
+ "output": "/home/hatch/workspace/projects/section-zero-blender/watch-all/out/Section-Zero-Units-01-03.mp4",
+ "checks": {
+  "frames_format": {
+   "decoded_frames": 8188,
+   "expected": 8188,
+   "size": "1280x720",
+   "fps": "30/1",
+   "decode_errors": "none",
+   "pass": true
+  },
+  "joins": [
+   {
+    "join_frame": 4104,
+    "time": "2:16.800",
+    "frames_bit_identical_20": true,
+    "audio_output": {
+     "min_rms_db_50ms": -43.5,
+     "max_step": 0.1038
+    },
+    "audio_sources": {
+     "min_rms_db_50ms": -43.5,
+     "max_step": 0.1038
+    },
+    "no_gap": true,
+    "no_click": true
+   }
+  ],
+  "ends_bit_identical": true,
+  "loudness": {
+   "I_LUFS": -14.5,
+   "true_peak_dBTP": -1.8,
+   "pass": true
+  },
+  "chapters": [
+   "0:00.000 Unit 1",
+   "0:45.200 Unit 2",
+   "2:16.800 Unit 3"
+  ]
+ },
+ "pass": true,
+ "video_route": "stream copy",
+ "build_seconds": 284
+}

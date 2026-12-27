@@ -1,0 +1,128 @@
+{
+ "frames": [
+  1,
+  2346
+ ],
+ "checks": [
+  {
+   "code": "G1",
+   "ok": true,
+   "msg": "Origin grid f1-672 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 6.21e-09"
+  },
+  {
+   "code": "G2",
+   "ok": true,
+   "msg": "Origin grid f1-672 axes 90 deg: worst 0.000 deg off"
+  },
+  {
+   "code": "G3",
+   "ok": true,
+   "msg": "Origin grid f1-672 centre to O: 4.13e-07 u, 0.00 px max"
+  },
+  {
+   "code": "G6",
+   "ok": true,
+   "msg": "Origin grid f1-672 grid-caused step max 0.000 px, 0.0000 deg at f660"
+  },
+  {
+   "code": "G1",
+   "ok": true,
+   "msg": "Origin grid f2220-2346 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 3.59e-09"
+  },
+  {
+   "code": "G2",
+   "ok": true,
+   "msg": "Origin grid f2220-2346 axes 90 deg: worst 0.000 deg off"
+  },
+  {
+   "code": "G6",
+   "ok": true,
+   "msg": "Origin grid f2220-2346 grid-caused step max 0.000 px, 0.0000 deg at f2249"
+  }
+ ],
+ "events": [
+  {
+   "name": "Origin grid f1-672",
+   "prefix": "Origin grid",
+   "role": "local",
+   "frames": [
+    1,
+    672
+   ],
+   "origin": [
+    3.7927024364471436,
+    2.224240779876709,
+    1.0269720554351807
+   ],
+   "L": 0.04043845153880964,
+   "edge_on_min": 9.54,
+   "edge_on_min_f": 632,
+   "ref": "O"
+  },
+  {
+   "name": "Origin grid f2220-2346",
+   "prefix": "Origin grid",
+   "role": "local",
+   "frames": [
+    2220,
+    2346
+   ],
+   "origin": [
+    4.292695999145508,
+    2.5508313179016113,
+    1.8442022800445557
+   ],
+   "L": 0.034088046095689994,
+   "edge_on_min": 71.0,
+   "edge_on_min_f": 2220,
+   "ref": "free"
+  }
+ ],
+ "world": [
+  {
+   "name": "Boatness",
+   "text": true,
+   "moving_pairs": 77,
+   "pinned_pairs": 0,
+   "billboard_pairs": 13,
+   "verdict": "OK-text (faces camera)"
+  },
+  {
+   "name": "Destination",
+   "text": true,
+   "moving_pairs": 103,
+   "pinned_pairs": 7,
+   "billboard_pairs": 47,
+   "verdict": "OK-text (faces camera)"
+  },
+  {
+   "name": "House",
+   "text": true,
+   "moving_pairs": 12,
+   "pinned_pairs": 0,
+   "billboard_pairs": 10,
+   "verdict": "OK-text (faces camera)"
+  }
+ ],
+ "flags": [],
+ "result": "PASS",
+ "failed": [],
+ "options": {
+  "preset": "u6",
+  "refs": {
+   "O": [
+    3.792702198,
+    2.224240541,
+    1.026971817
+   ]
+  },
+  "free": [
+   [
+    2220,
+    2346
+   ]
+  ],
+  "eval": "fcurve",
+  "source": "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5c-baked.blend"
+ }
+}

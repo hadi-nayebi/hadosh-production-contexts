@@ -1,0 +1,8 @@
+{
+ "_doc": "Single parameter for the Unit 6 music in-point (seamless continuation of Unit 5's one continuous run). Mixing is a later job; this scene carries no audio.",
+ "u6_music_inpoint_shift_s": 4.7,
+ "u6_music_inpoint_shift_samples_48k": 225600,
+ "basis": "PACING-v2 final: Unit 5 v7 = 3236 frames (3095+141); J49 measured",
+ "status": "FINAL (J52, Dec 24): P6 = U5 p_sample 2849864 + 3236*1600 = 8027464; build_u6_v5_mix.py",
+ "u6_picture_unchanged_length_frames": 2346
+}

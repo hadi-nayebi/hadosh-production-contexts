@@ -1,0 +1,155 @@
+{
+ "jobs": [
+  {
+   "id": "U4-ASSETS",
+   "status": "code-done",
+   "finished_at": "2026-12-26T14:04:03-05:00",
+   "evidence": "work/U4-ASSETS/README.md",
+   "outputs": [
+    "unit4-build/assets/u4_props.blend",
+    "unit4-build/assets/groups.json",
+    "unit4-build/assets/u4-props-census.json",
+    "unit4-build/proof/u4-assets-extract.json"
+   ],
+   "code_done": {
+    "derived": [
+     {
+      "claim": "census 1376 = 1376 classified, unjudged 0",
+      "source": "unit4-build/assets/u4-props-census.json rows vs dump-v3.json objects",
+      "basis": "every object of the accepted v3 dump",
+      "cwd": "PROJ",
+      "command": "python3 work/U4-ASSETS/census_count.py",
+      "log": "work/U4-ASSETS/census.log"
+     },
+     {
+      "claim": "in u4_props 459 excluded kit_built 141 linked set 636 dictionary rigged_assets 39 camera 1 deleted leftover 100",
+      "source": "u4-props-census.json group field",
+      "basis": "v3 dump objects",
+      "cwd": "PROJ",
+      "command": "python3 work/U4-ASSETS/census_count.py",
+      "log": "work/U4-ASSETS/census.log"
+     },
+     {
+      "claim": "U4-ASSETS CHECK PASS kept 459 excluded 141 library local objects 459 arrow materials preflight 15",
+      "source": "kit/blend_census of u4_props.blend vs groups.json + census",
+      "basis": "library local objects",
+      "cwd": "PROJ",
+      "command": "python3 unit4-build/check_u4_assets.py",
+      "log": "work/U4-ASSETS/check.log"
+     },
+     {
+      "claim": "U4-ASSETS SMOKE OK props_in_shot 459 overrides 456 plain_linked 3",
+      "source": "Blender link smoke (kit L2 style) on u4_props.blend + workshop set",
+      "basis": "kept props in the shot",
+      "cwd": "PROJ",
+      "command": "bash work/U4-ASSETS/run_smoke.sh",
+      "log": "work/U4-ASSETS/smoke.log"
+     },
+     {
+      "claim": "U4-ASSETS EXTRACT OK kept 459 excluded 141 fade_mats 127 look_inputs 131 arrow_mats 15",
+      "source": "extract session proof unit4-build/proof/u4-assets-extract.json",
+      "basis": "one admitted Blender session on v3",
+      "cwd": "PROJ",
+      "command": "bash work/U4-ASSETS/run_extract.sh",
+      "log": "work/U4-ASSETS/extract.log"
+     }
+    ],
+    "hostile": [
+     {
+      "shape": "v3 arrowhead / boat shaft / grid division / fine leader carried into the library census",
+      "result": "refused by name: kit-built v3 object in library (check.log known-bad caught)"
+     },
+     {
+      "shape": "LANGUAGE MODELS sign copied locally",
+      "result": "refused by name: linked-set object copied locally (check.log)"
+     },
+     {
+      "shape": "kept prop dropped / duplicated / in wrong collection / set parent lost",
+      "result": "refused by name (check.log known-bad caught lines)"
+     },
+     {
+      "shape": "arrow material renamed or duplicated, extra library, dangling font path, empty materials",
+      "result": "refused by name (check.log known-bad caught lines)"
+     },
+     {
+      "shape": "extraction on a non-v3 source or output path equal to v3",
+      "result": "refused by name: asserts 'source is not the accepted v3 blend' / 'output must differ from v3' in extract_u4_props.py"
+     }
+    ]
+   },
+   "prose_count_evidence": {
+    "files": [
+     {
+      "path": "work/U4-ASSETS/README.md",
+      "cwd": "PROJ",
+      "logs": [
+       "work/U4-ASSETS/census.log",
+       "work/U4-ASSETS/check.log",
+       "work/U4-ASSETS/extract.log",
+       "work/U4-ASSETS/smoke.log"
+      ],
+      "exempt": [
+       {
+        "token": "26",
+        "reason": "date (Dec 26)"
+       },
+       {
+        "token": "2026",
+        "reason": "date (year)"
+       },
+       {
+        "token": "4",
+        "reason": "unit number (Unit 4 title)"
+       }
+      ]
+     }
+    ]
+   },
+   "census_evidence": {
+    "censuses": [
+     {
+      "source": "every object in the accepted v3 dump unit4-build/dump/dump-v3.json",
+      "source_count": 1376,
+      "judged_count": 1376,
+      "named_unjudged_count": 0,
+      "unjudged_reasons": [],
+      "command": "python3 work/U4-ASSETS/census_count.py",
+      "cwd": "PROJ",
+      "log": "work/U4-ASSETS/census.log"
+     }
+    ]
+   }
+  },
+  {
+   "id": "REV-U4-ASSETS",
+   "type": "review",
+   "kind": "video",
+   "unit": "U4",
+   "status": "scheduled",
+   "est_min": 6,
+   "registered_at": "2026-12-26T14:04:03-05:00",
+   "depends_on": [
+    "U4-ASSETS"
+   ],
+   "reviews": [
+    "U4-ASSETS"
+   ],
+   "requests": [
+    "H201"
+   ],
+   "skills": [
+    "~/workspace/custom-skills/worker_review/SKILL.md",
+    "~/workspace/custom-skills/worker_build/SKILL.md",
+    "~/workspace/custom-skills/section_zero_unit_upgrade/SKILL.md"
+   ],
+   "claim_proof": {
+    "scope": "single",
+    "boundary": "props library + groups/census contract only; out of scope: spec values, GEN build, render, the workshop set itself",
+    "reference": "unit3-build/extract_u3_props.py + check_u3_assets.py (U3 right way); evidence work/U4-ASSETS/README.md",
+    "known_bad": "reviewer plants: carried v3 arrowhead/grid/leader in census, local sign copy, dropped kept prop, renamed arrow material -> check_u4_assets.py must FAIL by name; v3 SHA must equal e6ecc3aa...4901 after",
+    "live_shape": "u4_props.blend 459 local objects = groups.json members; census 1376 classified; smoke 459 props in shot; v3 SHA unchanged"
+   },
+   "task": "Review U4-ASSETS (port of U3 extraction to Unit 4 v3) in ~/workspace/projects/section-zero-blender: unit4-build/classify_u4_props.py, extract_u4_props.py, check_u4_assets.py, smoke_u4_assets.py, assets/groups.json, assets/u4-props-census.json, proof/u4-assets-extract.json, work/U4-ASSETS/*.log. Judge: exclusion set vs kit/arrow_layer refusal names + leader_rig (13 boat arrow rigs, v3 grid parts, all leaders incl. B039 Fine leaders); story props kept (incl. B036 speed axis arrowheads, History/Size axis + tags re-parented world-preserved); Clear plate copies dropped because composite never shows 'Under the prints' (Mix Fac const 0) \u2014 verify; fade prep on all kept materials is picture-neutral; look_prep prop rule equals U3 look.json; set not copied, sign from linked set; camera-parented B040/Photograph/Flash cleared. Flag the Z-axis-twice note for U4-SPEC-FILL. Verdict right way or shortcut, must-fix/archive split."
+  }
+ ]
+}

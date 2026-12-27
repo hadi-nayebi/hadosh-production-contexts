@@ -1,0 +1,23 @@
+{
+ "frames": 2346,
+ "samples": 3753600,
+ "u5_frames": 3236,
+ "music_in_sample": 8027464,
+ "music_in_s": 167.23883333333333,
+ "shift_s": 4.7,
+ "recording_end_margin_s": 16.593166666666665,
+ "bed_peak": 0.0960324943073974,
+ "mix_peak": 0.8077568334031981,
+ "env_first_dB": -24.84,
+ "env_last": 0.0,
+ "bed_max_err_lsb24": 0.9980468392896,
+ "loudness_before": {
+  "LUFS": -14.7,
+  "true_peak_dBTP": -1.9
+ },
+ "gain_dB": 0.0,
+ "loudness_after": {
+  "LUFS": -14.7,
+  "true_peak_dBTP": -1.9
+ }
+}

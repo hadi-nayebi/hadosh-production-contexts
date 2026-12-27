@@ -1,0 +1,195 @@
+def selftest():
+    """Approved shapes pass; known-bads fail. Unit 4 has no GEN dump yet, so (U4 port):
+    * real data = the accepted v3 reference dump sliced to C1 (f1-680) with a GEN-shaped grid
+      instance injected at the reviewed hub (spec-hub-fill.json, U4-RIG-FILLS) -- G8/G10/ZAX/FONT
+      judged on real v3 objects, header provenance fields set as a GEN dump carries them;
+    * every Unit 3 synthetic G9/G11 probe, re-run with the Unit 4 fixture config;
+    * ZAX probes on real v3 (Spindle | inlay drawn from its own intro) and planted early Z;
+    * G0 on the untouched full v3 header (45 not_evaluated, 10 unreadable, presence 255 f1865+).
+    The live spec is judged separately by config() once its TODOs are filled (refusal probed)."""
+    hubfill = json.load(open(os.path.join(HERE, "spec-hub-fill.json")))["hub"]["point"]
+    cfg = dict(grid_name="Grid \u2022 size and history", hub=[float(v) for v in hubfill],
+               size=0.943098539, appear=40, leave=1962 + GA.DEFAULT_EXIT,
+               window=(40 + GA.ALPHA_IN, 1962), alpha_min=0.9, scale_min=0.9 * 0.943098539,
+               desk_words={"decision": "omit"},
+               boats=["galleon", "yacht", "speedboat", "houseboat", "cutter"],
+               z_axis=True, z_from=ref_z_intro(), hist_ids=["B023 EARLIER", "B023 RECENT"])
+    out = []
+
+    def expect(name, rows, code, ok):
+        got = [r for r in rows if r[0] == code]
+        good = bool(got) and got[0][1] == ok
+        out.append((good, "%s: %s %s (want %s) -- %s"
+                    % (name, code, "PASS" if got and got[0][1] else "FAIL",
+                       "PASS" if ok else "FAIL", got[0][2] if got else "no row")))
+
+    out.append((cfg["z_from"] == 58, "Z intro derived from reference %r first drawn frame: f%d"
+                % (Z_REF, cfg["z_from"])))
+    # live spec while TODO: config refuses by name, never judges with a placeholder
+    try:
+        config()
+        out.append((True, "live spec config() loads (filled): %s" % SPEC_DIR))
+    except GateError as e:
+        out.append(("TODO" in str(e) or "not" in str(e), "live spec refused by name: %s" % e))
+
+    # ---- real data: v3 C1 slice + injected GEN grid
+    vmeta, vmw, vpres, vcol, vch = load_dump(*REF_DUMP)
+    full_rows = check(vmeta, vmw, vpres, vcol, vch, cfg)[0]
+    expect("full v3 header (not_evaluated/unreadable/presence 255)", full_rows, "G0", False)
+    lo, hi = 1, 680
+    keys = list(vmeta["keys"]) + [GRID_GEN]
+    nf, no = hi - lo + 1, len(keys)
+    mw = np.zeros((nf, no, 3, 4)); mw[:, :-1] = vmw[lo - 1:hi]
+    pres = np.zeros((nf, no), dtype=np.uint8); pres[:, :-1] = vpres[lo - 1:hi]
+    col = np.ones((nf, no, 4)); col[:, :-1] = vcol[lo - 1:hi]
+    ch = np.asarray(vch[lo - 1:hi], dtype=np.float64)
+    gi = no - 1
+    mw[:, gi, :, :3] = np.eye(3) * cfg["size"]; mw[:, gi, :, 3] = cfg["hub"]
+    pres[cfg["appear"] - 1:, gi] = 1
+    col[:, gi, 3] = 0.0
+    col[cfg["appear"] - 1:, gi, 3] = np.clip(np.arange(nf - cfg["appear"] + 1) / GA.ALPHA_IN, 0, 1)
+    # v3 carries the Unit 1/3 desk-word keys (B001 | Words..., B003 | First numbers..., never drawn
+    # in v3); a GEN build under an 'omit' decision builds none, so the PASS control strips them
+    # and the untouched v3 key list is the FONT known-bad below.
+    raw_keys = list(keys)
+    keys = ["desk-stripped %d" % i if any(n == k or n.startswith(k + " |") or n.startswith(k + "#")
+                                          for k in DESK_KEYS) else n for i, n in enumerate(keys)]
+    types = {k: (vmeta["types"].get(r, "MESH")) for k, r in zip(keys, raw_keys)}
+    meta = dict(vmeta, keys=keys, types=types, frames=[lo, hi], not_evaluated=[], late_keys=[],
+                unreadable={}, shapes={"pres.u8": [nf, no]})
+    rows, _, _ = check(meta, mw, pres, col, ch, cfg, rng=(lo, hi))
+    for code in ("G0", "G8", "G10", "ZAX", "FONT"):
+        expect("v3 C1 + GEN grid", rows, code, True)
+    got9 = [r for r in rows if r[0] == "G9"]
+    out.append((bool(got9), "v3 C1 G9 (v3 shafts are centred +Z construction, the Unit 3 "
+                "known-bad shape; GEN tails judged on the GEN dump): %s"
+                % (("PASS " if got9[0][1] else "FAIL ") + got9[0][2][:300] if got9 else "no row")))
+    expect("v3 C1 cards without geometry", rows, "G11", False)
+
+    def mutated(fn, c=None):
+        m2, p2, c2 = mw.copy(), pres.copy(), col.copy()
+        fn(m2, p2, c2)
+        return check(meta, m2, p2, c2, ch, c or cfg, rng=(lo, hi))[0]
+
+    def tilt(m2, p2, c2):
+        th = math.radians(5)
+        R = np.array([[1, 0, 0], [0, math.cos(th), -math.sin(th)], [0, math.sin(th), math.cos(th)]])
+        m2[:, gi, :, :3] = np.einsum("ij,fjk->fik", R, m2[:, gi, :, :3])
+    expect("tilted grid", mutated(tilt), "G8", False)
+    expect("grid off hub 0.038", mutated(lambda m2, p2, c2: m2.__setitem__(
+        (slice(None), gi, 2, 3), m2[:, gi, 2, 3] + 0.038)), "G9", False)
+    def dip(m2, p2, c2):
+        c2[400:430, gi, 3] = 0.1
+    expect("grid dims mid-subject", mutated(dip), "G10", False)
+    def gone(m2, p2, c2):
+        p2[300, gi] = 0
+    expect("grid missing one subject frame", mutated(gone), "G10", False)
+    zi = keys.index(Z_REF)
+    def early_z(m2, p2, c2):
+        m2[40:57, zi] = m2[57, zi]; p2[40:57, zi] = 1; c2[40:57, zi] = c2[57, zi]
+    expect("Z drawn from f41 (before intro f58)", mutated(early_z), "ZAX", False)
+    def no_z(m2, p2, c2):
+        for n in keys:
+            if Z_PAT.search(n):
+                p2[:, keys.index(n)] = 0
+    expect("Z never drawn in C1", mutated(no_z), "ZAX", False)
+    expect("z_axis false with Z drawn", mutated(lambda *a: None, dict(cfg, z_axis=False)), "ZAX", False)
+    expect("z_axis false, Z hidden", mutated(no_z, dict(cfg, z_axis=False)), "ZAX", True)
+    def bad_pres(m2, p2, c2):
+        p2[100, 5] = 255
+    expect("presence 255 (unreadable) in GEN", mutated(bad_pres), "G0", False)
+    def nan_mw(m2, p2, c2):
+        m2[100, 5, 0, 3] = np.nan
+    expect("NaN world matrix", mutated(nan_mw), "G0", False)
+    meta2 = dict(meta, keys=raw_keys, types={k: vmeta["types"].get(k, "MESH") for k in raw_keys})
+    expect("v3 desk-word keys present despite omit", check(meta2, mw, pres, col, ch, cfg, rng=(lo, hi))[0],
+           "FONT", False)
+    cfg2 = dict(cfg); cfg2["desk_words"] = {"decision": None, "words": {"WORDS": {}}}
+    expect("unmerged Fraunces", check(meta, mw, pres, col, ch, cfg2, rng=(lo, hi),
+           font_census={"Fraunces_700Bold": "//../fonts/Fraunces_700Bold.ttf"})[0], "FONT", False)
+    expect("merged Fraunces", check(meta, mw, pres, col, ch, cfg2, rng=(lo, hi),
+           font_census={"Fraunces_700Bold": "//../fonts/" + MERGED_FONT})[0], "FONT", True)
+
+    # ---- Unit 3 synthetic probes, Unit 4 config (hub/size from the fixture above)
+    def smeta_for(keys, nf):
+        return dict(eval_mode="depsgraph", not_evaluated=[], late_keys=[], unreadable=[], keys=keys,
+                    frames=[1, nf], shapes={"pres.u8": [nf, len(keys)]}, camera_key_exact="Camera",
+                    channels=["camera|lens", "camera|sensor_width"], libraries=[])
+    zc = dict(cfg, z_axis=False)   # synthetic dumps carry no Z object
+
+    def g9_synth(grid_on, shaft_on, grid_dz=0.0, shaft_dz=0.0, nf=10):
+        keys = [GRID_GEN, "Camera", "Shaft | " + cfg["boats"][0]]
+        smw = np.zeros((nf, len(keys), 3, 4))
+        for j in range(len(keys)):
+            smw[:, j, 0, 0] = smw[:, j, 1, 1] = smw[:, j, 2, 2] = 1.0
+        smw[:, 0, :, :3] *= cfg["size"]
+        smw[:, 0, :, 3] = np.array(cfg["hub"]) + [0, 0, grid_dz]
+        smw[:, 2, :, 3] = np.array(cfg["hub"]) + [0, 0, shaft_dz]
+        sch = np.zeros((nf, 2)); sch[:, 0] = 35.0; sch[:, 1] = 36.0
+        spres = np.ones((nf, len(keys)), dtype=np.uint8)
+        spres[:, 0] = 1 if grid_on else 0
+        spres[:, 2] = 1 if shaft_on else 0
+        return check(smeta_for(keys, nf), smw, spres, np.ones((nf, len(keys), 4)), sch, zc, rng=(1, nf))[0]
+    expect("arrowless grid on hub", g9_synth(True, False), "G9", True)
+    expect("arrowless grid off hub", g9_synth(True, False, grid_dz=0.038), "G9", False)
+    expect("shaft tail off hub", g9_synth(True, True, shaft_dz=0.038), "G9", False)
+    expect("shaft tail on hub", g9_synth(True, True), "G9", True)
+    expect("shaft tail at hub_u boundary 1e-4 (on)", g9_synth(True, True, shaft_dz=0.9e-4), "G9", True)
+    expect("shaft tail 1.2e-4 off (over hub_u)", g9_synth(True, True, shaft_dz=1.2e-4), "G9", False)
+    expect("no grid no arrow chunk", g9_synth(False, False), "G9", True)
+    expect("arrow without grid", g9_synth(False, True), "G9", False)
+    expect("full-unit no hub subject", g9_synth(False, False, nf=UNIT_FRAMES), "G9", False)
+
+    def g9_disjoint(kind, off):
+        nf = 12
+        keys = [GRID_GEN, "Camera", "Shaft | " + cfg["boats"][0], "Rod | B023 EARLIER"]
+        smw = np.zeros((nf, len(keys), 3, 4))
+        for j in range(len(keys)):
+            smw[:, j, 0, 0] = smw[:, j, 1, 1] = smw[:, j, 2, 2] = 1.0
+        smw[:, 0, :, :3] *= cfg["size"]
+        smw[:, 0, :, 3] = cfg["hub"]
+        smw[:, 2, :, 3] = np.array(cfg["hub"]) + [off, 0, 0]
+        smw[:, 3, :, 3] = np.array(cfg["hub"]) + [0.2, 0, off]
+        sch = np.zeros((nf, 2)); sch[:, 0] = 35.0; sch[:, 1] = 36.0
+        spres = np.zeros((nf, len(keys)), dtype=np.uint8)
+        spres[:, 1] = 1
+        spres[:6, 0] = 1
+        spres[6:, 2 if kind == "shaft" else 3] = 1
+        return check(smeta_for(keys, nf), smw, spres, np.ones((nf, len(keys), 4)), sch, zc, rng=(1, nf))[0]
+    expect("disjoint shaft tail 0.05 off hub", g9_disjoint("shaft", 0.05), "G9", False)
+    expect("disjoint shaft tail on hub", g9_disjoint("shaft", 0.0), "G9", True)
+    expect("disjoint rod plane 0.05 off hub", g9_disjoint("rod", 0.05), "G9", False)
+    expect("disjoint rod plane on hub", g9_disjoint("rod", 0.0), "G9", True)
+
+    def g11_synth(head_x, shift):
+        nf = 10
+        keys = [GRID_GEN, "Camera", "Rim | " + cfg["boats"][0], "Head | " + cfg["boats"][1]]
+        smw = np.zeros((nf, len(keys), 3, 4))
+        for j in range(len(keys)):
+            smw[:, j, 0, 0] = smw[:, j, 1, 1] = smw[:, j, 2, 2] = 1.0
+        smw[:, 0, :, :3] *= cfg["size"]
+        smw[:, 0, :, 3] = cfg["hub"]
+        smw[:, 2, :, 3] = [0.0, 0.0, -10.0]
+        smw[5, 2, 0, 3] += shift
+        smw[:, 3, :, 3] = [head_x, 0.0, -10.0]
+        sch = np.zeros((nf, 2)); sch[:, 0] = 35.0; sch[:, 1] = 36.0
+        bb = {"Rim | " + cfg["boats"][0]: ((-0.1, -0.1, 0.0), (0.1, 0.1, 0.0))}
+        return check(smeta_for(keys, nf), smw, np.ones((nf, len(keys)), dtype=np.uint8),
+                     np.ones((nf, len(keys), 4)), sch, zc, rng=(1, nf), bboxes=bb)
+    pxu = 35.0 / 36.0 * 1280 / 10.0
+    rows, _, _g = g11_synth(0.1 + 7.0 / pxu, 6.2 / pxu)
+    expect("settled 7px + moving closer", rows, "G11", False)
+    rows, sflags, _g = g11_synth(0.1 + 12.0 / pxu, 6.2 / pxu)
+    expect("moving-only clearance", rows, "G11", True)
+    out.append((any(f.startswith("G11 ") for f in sflags),
+                "moving-only clearance flagged: %s" % (sflags or "no flag")))
+    rows, _, _g = g11_synth(0.1 + 12.0 / pxu, 20.0 / pxu)
+    expect("moving overlap", rows, "G11", False)
+    rows, _, _g = g11_synth(0.1 + 12.0 / pxu, 0.0)
+    expect("settled 12px clear", rows, "G11", True)
+
+    for good, msg in out:
+        print("%s %s" % ("ok  " if good else "BAD ", msg))
+    bad = [m for g, m in out if not g]
+    print("SELFTEST %s (%d/%d)" % ("PASS" if not bad else "FAIL", len(out) - len(bad), len(out)))
+    return 0 if not bad else 1

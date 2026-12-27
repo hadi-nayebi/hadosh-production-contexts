@@ -1,0 +1,41 @@
+QUEUE_AT 22:09:47
+SLOT_AT 22:09:54
+state_change_frames #14=99 #17=61 frames_est=256 s_per_frame=1.17
+629
+HOME PINS {"pins": 12, "house_axis": [0.7138409614562988, -0.690241277217865, 0.11831316351890564], "axis_vs_endcam_deg": 0.0, "plane_normal_old_vs_new_deg": 0.0, "src": "J65 edit 1; radius = authored px growth at fixed end depth; core along house axis"}
+FRAME14 origin [3.7927024364471436, 2.224240779876709, 1.0269720554351807] L 0.04043815456941037 diff_vs_u5 0.0 axis_deg_vs_u5 [0.0, 0.0, 0.0]
+FRAME17 origin [4.292695999145508, 2.5508313179016113, 1.8442022800445557] L 0.034087738194854264 floor 0.10796
+AXES WORLD {"rods": 60, "span_L": 1.5, "duty": 0.55, "radius_world": 0.00012131446370823111, "origin": [3.7927024364471436, 2.224240779876709, 1.0269720554351807], "worst_centre_err": 3.371747880871523e-07, "worst_axis_deg": 0.0, "worst_len_err": 5.6046373741666655e-08, "frames_checked": [1, 300, 555, 640, 672], "mapping": "Axis j i -> axes[j] (j=0,1,2)", "src": "J65 edit 2; pattern = g3_build_u5v7 landed axes"}
+BAKE START 8.6 timeout_s 629.28
+[origin_grid rects] cache on: 106 label, 58 head, 57 shaft candidates of 11267 scene objects (index 0.01 s)
+[origin_grid fast] Origin grid f50  50/799 frames (32 computed, 18 held)  74 s  2.31 s/computed frame
+[origin_grid fast] Origin grid f100  100/799 frames (67 computed, 33 held)  93 s  1.39 s/computed frame
+[origin_grid fast] Origin grid f150  150/799 frames (69 computed, 81 held)  103 s  1.49 s/computed frame
+[origin_grid fast] Origin grid f200  200/799 frames (69 computed, 131 held)  112 s  1.63 s/computed frame
+[origin_grid fast] Origin grid f250  250/799 frames (69 computed, 181 held)  121 s  1.75 s/computed frame
+[origin_grid fast] Origin grid f300  300/799 frames (69 computed, 231 held)  130 s  1.88 s/computed frame
+[origin_grid fast] Origin grid f350  350/799 frames (69 computed, 281 held)  138 s  2.00 s/computed frame
+[origin_grid fast] Origin grid f400  400/799 frames (74 computed, 326 held)  148 s  2.00 s/computed frame
+[origin_grid fast] Origin grid f450  450/799 frames (124 computed, 326 held)  174 s  1.40 s/computed frame
+[origin_grid fast] Origin grid f500  500/799 frames (130 computed, 370 held)  184 s  1.42 s/computed frame
+[origin_grid fast] Origin grid f550  550/799 frames (130 computed, 420 held)  193 s  1.49 s/computed frame
+[origin_grid fast] Origin grid f600  600/799 frames (180 computed, 420 held)  219 s  1.22 s/computed frame
+[origin_grid fast] Origin grid f650  650/799 frames (206 computed, 444 held)  238 s  1.15 s/computed frame
+[origin_grid fast] Origin grid f2247  700/799 frames (256 computed, 444 held)  266 s  1.04 s/computed frame
+[origin_grid fast] Origin grid f2297  750/799 frames (289 computed, 461 held)  283 s  0.98 s/computed frame
+[origin_grid fast] Origin grid f2346  799/799 frames (289 computed, 510 held)  291 s  1.01 s/computed frame
+[origin_grid fast] Origin grid done: 799 frames, 289 computed, 331 s (1.15 s/computed frame)
+[origin_grid rects] Origin grid cache=on: floor 0.0 s / 809 calls (+241 cache hits), head 0.3 s / 799 calls, label 6.4 s / 799 calls; projection+mask work in computed frames 89.7 s (0.310 s/computed frame)
+Info: Saved "Direction-06-Ravi-v5c-baked.blend"
+SAVED /home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5c-baked.blend 36526108 376.7
+PROBE 1 {'grid_max': 107.37099999999998, 'grid_p99': 74.28699600000022, 'lit_px_over2': 19679, 'edge_band_max': 9.570799999999998}
+PROBE 555 {'grid_max': 108.08619999999999, 'grid_p99': 71.79113599999992, 'lit_px_over2': 19832, 'edge_band_max': 9.570799999999998}
+PROBE 640 {'grid_max': 98.22139999999999, 'grid_p99': 60.198725999999986, 'lit_px_over2': 15033, 'edge_band_max': 5.643000000000001}
+PROBE 2290 {'grid_max': 88.94059999999999, 'grid_p99': 63.785799999999995, 'lit_px_over2': 32746, 'edge_band_max': 40.9302}
+PROBE 2346 {'grid_max': 88.94059999999999, 'grid_p99': 63.785799999999995, 'lit_px_over2': 32745, 'edge_band_max': 40.9302}
+REBAKE17 PASS {"frame14_vs_u5": true, "axes_90_pm_0.1": true, "existing_curves_untouched": true, "axes_world_rods": true, "grid_present": true} probes {"1": {"grid_max": 107.37099999999998, "grid_p99": 74.28699600000022, "lit_px_over2": 19679, "edge_band_max": 9.570799999999998}, "555": {"grid_max": 108.08619999999999, "grid_p99": 71.79113599999992, "lit_px_over2": 19832, "edge_band_max": 9.570799999999998}, "640": {"grid_max": 98.22139999999999, "grid_p99": 60.198725999999986, "lit_px_over2": 15033, "edge_band_max": 5.643000000000001}, "2290": {"grid_max": 88.94059999999999, "grid_p99": 63.785799999999995, "lit_px_over2": 32746, "edge_band_max": 40.9302}, "2346": {"grid_max": 88.94059999999999, "grid_p99": 63.785799999999995, "lit_px_over2": 32745, "edge_band_max": 40.9302}} edge_flag {"1": 9.570799999999998, "555": 9.570799999999998, "640": 5.643000000000001, "2290": 40.9302, "2346": 40.9302} secs 449.2
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5c-edits.blend"
+
+Blender quit
+RC 0 END_AT 22:17:47

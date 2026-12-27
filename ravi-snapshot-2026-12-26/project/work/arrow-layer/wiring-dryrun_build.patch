@@ -1,0 +1,4 @@
+1533a1534
+>     run_layer('L2c_arrows', lambda: bu.L2c_arrows(sc, d))
+1540a1542
+>     run_layer('L6c_grid', lambda: bu.L6c_grid(sc, state.get('L2c_arrows'), state.get('L6_camera')))

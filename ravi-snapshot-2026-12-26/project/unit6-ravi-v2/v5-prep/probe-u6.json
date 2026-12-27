@@ -1,0 +1,5289 @@
+{
+ "prefixes": [
+  [
+   "Origin grid",
+   10766
+  ],
+  [
+   "Arrow base",
+   28
+  ],
+  [
+   "Shaft",
+   13
+  ],
+  [
+   "Head",
+   13
+  ],
+  [
+   "Pin",
+   13
+  ],
+  [
+   "Nucleus",
+   13
+  ],
+  [
+   "Mean",
+   4
+  ],
+  [
+   "houseboat",
+   4
+  ],
+  [
+   "cutter",
+   4
+  ],
+  [
+   "carrack",
+   4
+  ],
+  [
+   "kayak",
+   4
+  ],
+  [
+   "liner",
+   4
+  ],
+  [
+   "Home 00",
+   4
+  ],
+  [
+   "Home 01",
+   4
+  ],
+  [
+   "Home 02",
+   4
+  ],
+  [
+   "Home 03",
+   4
+  ],
+  [
+   "Home 04",
+   4
+  ],
+  [
+   "Home 05",
+   4
+  ],
+  [
+   "Home 06",
+   4
+  ],
+  [
+   "Home 07",
+   4
+  ],
+  [
+   "Home 08",
+   4
+  ],
+  [
+   "Home 09",
+   4
+  ],
+  [
+   "Home 10",
+   4
+  ],
+  [
+   "Home 11",
+   4
+  ],
+  [
+   "Distant",
+   2
+  ],
+  [
+   "Boatness end",
+   2
+  ],
+  [
+   "ID houseboat",
+   2
+  ],
+  [
+   "ID cutter",
+   2
+  ],
+  [
+   "Joint",
+   2
+  ],
+  [
+   "Step",
+   2
+  ],
+  [
+   "House mean",
+   2
+  ],
+  [
+   "Travel pin",
+   2
+  ],
+  [
+   "House mean point",
+   2
+  ],
+  [
+   "Home pin 00",
+   2
+  ],
+  [
+   "Home pin 01",
+   2
+  ],
+  [
+   "Home pin 02",
+   2
+  ],
+  [
+   "Home pin 03",
+   2
+  ],
+  [
+   "Home pin 04",
+   2
+  ],
+  [
+   "Home pin 05",
+   2
+  ],
+  [
+   "Home pin 06",
+   2
+  ],
+  [
+   "Home pin 07",
+   2
+  ],
+  [
+   "Home pin 08",
+   2
+  ],
+  [
+   "Home pin 09",
+   2
+  ],
+  [
+   "Home pin 10",
+   2
+  ],
+  [
+   "Home pin 11",
+   2
+  ],
+  [
+   "House 00",
+   2
+  ],
+  [
+   "House 01",
+   2
+  ],
+  [
+   "House 02",
+   2
+  ],
+  [
+   "House 03",
+   2
+  ],
+  [
+   "House 04",
+   2
+  ],
+  [
+   "House 05",
+   2
+  ],
+  [
+   "House 06",
+   2
+  ],
+  [
+   "House 07",
+   2
+  ],
+  [
+   "House 08",
+   2
+  ],
+  [
+   "House 09",
+   2
+  ],
+  [
+   "House 10",
+   2
+  ],
+  [
+   "House 11",
+   2
+  ],
+  [
+   "Average glint",
+   2
+  ],
+  [
+   "Camera",
+   1
+  ],
+  [
+   "Role houseboat",
+   1
+  ],
+  [
+   "Role cutter",
+   1
+  ],
+  [
+   "Axis 0 -10",
+   1
+  ],
+  [
+   "Axis 0 -9",
+   1
+  ],
+  [
+   "Axis 0 -8",
+   1
+  ],
+  [
+   "Axis 0 -7",
+   1
+  ],
+  [
+   "Axis 0 -6",
+   1
+  ],
+  [
+   "Axis 0 -5",
+   1
+  ],
+  [
+   "Axis 0 -4",
+   1
+  ],
+  [
+   "Axis 0 -3",
+   1
+  ],
+  [
+   "Axis 0 -2",
+   1
+  ],
+  [
+   "Axis 0 -1",
+   1
+  ],
+  [
+   "Axis 0 0",
+   1
+  ],
+  [
+   "Axis 0 1",
+   1
+  ],
+  [
+   "Axis 0 2",
+   1
+  ],
+  [
+   "Axis 0 3",
+   1
+  ],
+  [
+   "Axis 0 4",
+   1
+  ],
+  [
+   "Axis 0 5",
+   1
+  ],
+  [
+   "Axis 0 6",
+   1
+  ],
+  [
+   "Axis 0 7",
+   1
+  ],
+  [
+   "Axis 0 8",
+   1
+  ]
+ ],
+ "vis1": {
+  "n": 102,
+  "names": [
+   [
+    "Destination",
+    1
+   ],
+   [
+    "Distant",
+    2
+   ],
+   [
+    "Drum 1 engraved 00 size",
+    1
+   ],
+   [
+    "Drum 1 engraved 01 mass",
+    1
+   ],
+   [
+    "Drum 1 engraved 02 width",
+    1
+   ],
+   [
+    "Drum 1 engraved 03 length",
+    1
+   ],
+   [
+    "Drum 1 engraved 04 crew",
+    1
+   ],
+   [
+    "Drum 1 engraved 05 draft",
+    1
+   ],
+   [
+    "Drum 1 engraved 06 range",
+    1
+   ],
+   [
+    "Drum 1 engraved 07 price",
+    1
+   ],
+   [
+    "Drum 2 engraved 00 age",
+    1
+   ],
+   [
+    "Drum 2 engraved 01 range",
+    1
+   ],
+   [
+    "Drum 2 engraved 02 fuel",
+    1
+   ],
+   [
+    "Drum 2 engraved 03 depth",
+    1
+   ],
+   [
+    "Drum 2 engraved 04 crew",
+    1
+   ],
+   [
+    "Drum 2 engraved 05 width",
+    1
+   ],
+   [
+    "Drum 2 engraved 06 draft",
+    1
+   ],
+   [
+    "Drum 2 engraved 07 weight",
+    1
+   ],
+   [
+    "Drum 2 engraved 08 length",
+    1
+   ],
+   [
+    "Drum 2 engraved 09 volume",
+    1
+   ],
+   [
+    "Drum 2 engraved 10 capacity",
+    1
+   ],
+   [
+    "Drum 3 engraved 00 speed",
+    1
+   ],
+   [
+    "Drum 3 engraved 01 crew",
+    1
+   ],
+   [
+    "Drum 3 engraved 02 length",
+    1
+   ],
+   [
+    "Drum 3 engraved 03 mass",
+    1
+   ],
+   [
+    "Drum 3 engraved 04 range",
+    1
+   ],
+   [
+    "Drum 3 engraved 05 power",
+    1
+   ],
+   [
+    "Drum 3 engraved 06 draft",
+    1
+   ],
+   [
+    "Drum 3 engraved 07 fuel",
+    1
+   ],
+   [
+    "Drum 3 engraved 08 depth",
+    1
+   ],
+   [
+    "Drum 3 engraved 09 width",
+    1
+   ],
+   [
+    "Drum 3 engraved 10 crew",
+    1
+   ],
+   [
+    "Drum 3 engraved 11 range",
+    1
+   ],
+   [
+    "Drum 3 engraved 12 power",
+    1
+   ],
+   [
+    "Drum 3 engraved 13 time aboard",
+    1
+   ],
+   [
+    "Follow cutter",
+    1
+   ],
+   [
+    "Follow houseboat",
+    1
+   ],
+   [
+    "Head",
+    13
+   ],
+   [
+    "ID houseboat",
+    1
+   ],
+   [
+    "Mean \u2022 head",
+    1
+   ],
+   [
+    "Mean \u2022 shaft",
+    1
+   ],
+   [
+    "Mean \u2022 shaft edge",
+    1
+   ],
+   [
+    "Mean \u2022 tip edge",
+    1
+   ],
+   [
+    "Nucleus",
+    13
+   ],
+   [
+    "Pin",
+    13
+   ],
+   [
+    "Role cutter",
+    1
+   ],
+   [
+    "Role houseboat",
+    1
+   ],
+   [
+    "Shaft",
+    13
+   ],
+   [
+    "Use 0",
+    1
+   ],
+   [
+    "Use 1",
+    1
+   ],
+   [
+    "Use 2",
+    1
+   ],
+   [
+    "Use 3",
+    1
+   ],
+   [
+    "Voyage",
+    1
+   ]
+  ],
+  "sample": [
+   [
+    "Shaft | canoe",
+    [
+     616,
+     355
+    ],
+    1.0
+   ],
+   [
+    "Head | canoe",
+    [
+     475,
+     329
+    ],
+    1.0
+   ],
+   [
+    "Pin | canoe",
+    [
+     453,
+     325
+    ],
+    1.0
+   ],
+   [
+    "Nucleus | canoe",
+    [
+     452,
+     325
+    ],
+    1.0
+   ],
+   [
+    "Shaft | kayak",
+    [
+     617,
+     348
+    ],
+    1.0
+   ],
+   [
+    "Head | kayak",
+    [
+     489,
+     278
+    ],
+    1.0
+   ],
+   [
+    "Pin | kayak",
+    [
+     469,
+     268
+    ],
+    1.0
+   ],
+   [
+    "Nucleus | kayak",
+    [
+     469,
+     267
+    ],
+    1.0
+   ],
+   [
+    "Shaft | longship",
+    [
+     628,
+     335
+    ],
+    1.0
+   ],
+   [
+    "Head | longship",
+    [
+     557,
+     194
+    ],
+    1.0
+   ],
+   [
+    "Pin | longship",
+    [
+     547,
+     174
+    ],
+    1.0
+   ],
+   [
+    "Nucleus | longship",
+    [
+     547,
+     173
+    ],
+    1.0
+   ],
+   [
+    "Shaft | coracle",
+    [
+     611,
+     368
+    ],
+    1.0
+   ],
+   [
+    "Head | coracle",
+    [
+     439,
+     418
+    ],
+    1.0
+   ],
+   [
+    "Pin | coracle",
+    [
+     416,
+     424
+    ],
+    1.0
+   ],
+   [
+    "Nucleus | coracle",
+    [
+     416,
+     425
+    ],
+    1.0
+   ],
+   [
+    "Shaft | runabout",
+    [
+     608,
+     375
+    ],
+    1.0
+   ],
+   [
+    "Head | runabout",
+    [
+     394,
+     480
+    ],
+    1.0
+   ],
+   [
+    "Pin | runabout",
+    [
+     369,
+     492
+    ],
+    1.0
+   ],
+   [
+    "Nucleus | runabout",
+    [
+     368,
+     493
+    ],
+    1.0
+   ],
+   [
+    "Shaft | speedboat",
+    [
+     646,
+     342
+    ],
+    1.0
+   ],
+   [
+    "Head | speedboat",
+    [
+     686,
+     211
+    ],
+    1.0
+   ],
+   [
+    "Pin | speedboat",
+    [
+     694,
+     184
+    ],
+    1.0
+   ],
+   [
+    "Nucleus | speedboat",
+    [
+     694,
+     184
+    ],
+    1.0
+   ],
+   [
+    "Shaft | galleon",
+    [
+     668,
+     354
+    ],
+    1.0
+   ],
+   [
+    "Head | galleon",
+    [
+     832,
+     317
+    ],
+    1.0
+   ],
+   [
+    "Pin | galleon",
+    [
+     854,
+     312
+    ],
+    1.0
+   ],
+   [
+    "Nucleus | galleon",
+    [
+     854,
+     312
+    ],
+    1.0
+   ],
+   [
+    "Shaft | yacht",
+    [
+     669,
+     361
+    ],
+    1.0
+   ],
+   [
+    "Head | yacht",
+    [
+     870,
+     371
+    ],
+    1.0
+   ],
+   [
+    "Pin | yacht",
+    [
+     898,
+     372
+    ],
+    1.0
+   ],
+   [
+    "Nucleus | yacht",
+    [
+     899,
+     372
+    ],
+    1.0
+   ],
+   [
+    "Shaft | hovercraft",
+    [
+     665,
+     369
+    ],
+    1.0
+   ],
+   [
+    "Head | hovercraft",
+    [
+     842,
+     435
+    ],
+    1.0
+   ],
+   [
+    "Pin | hovercraft",
+    [
+     868,
+     445
+    ],
+    1.0
+   ],
+   [
+    "Nucleus | hovercraft",
+    [
+     869,
+     445
+    ],
+    1.0
+   ],
+   [
+    "Shaft | houseboat",
+    [
+     643,
+     381
+    ],
+    1.0
+   ],
+   [
+    "Head | houseboat",
+    [
+     668,
+     539
+    ],
+    1.0
+   ],
+   [
+    "Pin | houseboat",
+    [
+     671,
+     554
+    ],
+    1.0
+   ],
+   [
+    "Nucleus | houseboat",
+    [
+     671,
+     555
+    ],
+    1.0
+   ],
+   [
+    "Shaft | cutter",
+    [
+     646,
+     380
+    ],
+    1.0
+   ],
+   [
+    "Head | cutter",
+    [
+     691,
+     530
+    ],
+    1.0
+   ],
+   [
+    "Pin | cutter",
+    [
+     695,
+     544
+    ],
+    1.0
+   ],
+   [
+    "Nucleus | cutter",
+    [
+     695,
+     545
+    ],
+    1.0
+   ],
+   [
+    "Shaft | carrack",
+    [
+     657,
+     343
+    ],
+    1.0
+   ],
+   [
+    "Head | carrack",
+    [
+     752,
+     246
+    ],
+    1.0
+   ],
+   [
+    "Pin | carrack",
+    [
+     767,
+     230
+    ],
+    1.0
+   ],
+   [
+    "Nucleus | carrack",
+    [
+     768,
+     230
+    ],
+    1.0
+   ],
+   [
+    "Shaft | trireme",
+    [
+     644,
+     368
+    ],
+    1.0
+   ],
+   [
+    "Head | trireme",
+    [
+     668,
+     410
+    ],
+    1.0
+   ],
+   [
+    "Pin | trireme",
+    [
+     679,
+     429
+    ],
+    1.0
+   ],
+   [
+    "Nucleus | trireme",
+    [
+     679,
+     429
+    ],
+    1.0
+   ],
+   [
+    "Distant | hearth",
+    [
+     640,
+     360
+    ],
+    1.0
+   ],
+   [
+    "Distant | hearth | heart",
+    [
+     640,
+     360
+    ],
+    1.0
+   ],
+   [
+    "Mean \u2022 shaft edge",
+    [
+     640,
+     360
+    ],
+    1.0
+   ],
+   [
+    "Mean \u2022 tip edge",
+    [
+     640,
+     360
+    ],
+    1.0
+   ],
+   [
+    "Mean \u2022 shaft",
+    [
+     640,
+     360
+    ],
+    1.0
+   ],
+   [
+    "Mean \u2022 head",
+    [
+     640,
+     360
+    ],
+    1.0
+   ],
+   [
+    "ID houseboat",
+    [
+     350,
+     569
+    ],
+    1
+   ],
+   [
+    "Role houseboat",
+    [
+     235,
+     477
+    ],
+    1
+   ],
+   [
+    "Role cutter",
+    [
+     1041,
+     477
+    ],
+    1
+   ],
+   [
+    "Drum 1 engraved 00 size",
+    [
+     331,
+     86
+    ],
+    1
+   ],
+   [
+    "Drum 2 engraved 00 age",
+    [
+     640,
+     86
+    ],
+    1
+   ],
+   [
+    "Drum 3 engraved 00 speed",
+    [
+     949,
+     86
+    ],
+    1
+   ],
+   [
+    "Drum 1 engraved 01 mass",
+    [
+     331,
+     125
+    ],
+    1
+   ],
+   [
+    "Drum 2 engraved 01 range",
+    [
+     640,
+     125
+    ],
+    1
+   ],
+   [
+    "Drum 3 engraved 01 crew",
+    [
+     949,
+     125
+    ],
+    1
+   ],
+   [
+    "Drum 1 engraved 02 width",
+    [
+     331,
+     126
+    ],
+    1
+   ],
+   [
+    "Drum 2 engraved 02 fuel",
+    [
+     640,
+     127
+    ],
+    1
+   ],
+   [
+    "Drum 1 engraved 03 length",
+    [
+     331,
+     126
+    ],
+    1
+   ],
+   [
+    "Drum 3 engraved 02 length",
+    [
+     949,
+     128
+    ],
+    1
+   ],
+   [
+    "Drum 1 engraved 04 crew",
+    [
+     331,
+     125
+    ],
+    1
+   ],
+   [
+    "Drum 2 engraved 03 depth",
+    [
+     640,
+     126
+    ],
+    1
+   ],
+   [
+    "Drum 1 engraved 05 draft",
+    [
+     331,
+     126
+    ],
+    1
+   ],
+   [
+    "Drum 3 engraved 03 mass",
+    [
+     949,
+     128
+    ],
+    1
+   ],
+   [
+    "Drum 1 engraved 06 range",
+    [
+     331,
+     128
+    ],
+    1
+   ],
+   [
+    "Drum 2 engraved 04 crew",
+    [
+     640,
+     126
+    ],
+    1
+   ],
+   [
+    "Drum 2 engraved 05 width",
+    [
+     640,
+     125
+    ],
+    1
+   ],
+   [
+    "Drum 1 engraved 07 price",
+    [
+     331,
+     127
+    ],
+    1
+   ],
+   [
+    "Drum 3 engraved 04 range",
+    [
+     949,
+     127
+    ],
+    1
+   ],
+   [
+    "Drum 2 engraved 06 draft",
+    [
+     640,
+     125
+    ],
+    1
+   ],
+   [
+    "Drum 3 engraved 05 power",
+    [
+     949,
+     127
+    ],
+    1
+   ],
+   [
+    "Drum 2 engraved 07 weight",
+    [
+     640,
+     126
+    ],
+    1
+   ],
+   [
+    "Drum 3 engraved 06 draft",
+    [
+     949,
+     127
+    ],
+    1
+   ],
+   [
+    "Drum 2 engraved 08 length",
+    [
+     640,
+     128
+    ],
+    1
+   ],
+   [
+    "Drum 3 engraved 07 fuel",
+    [
+     917,
+     153
+    ],
+    1
+   ],
+   [
+    "Drum 2 engraved 09 volume",
+    [
+     640,
+     211
+    ],
+    1
+   ],
+   [
+    "Drum 3 engraved 08 depth",
+    [
+     807,
+     234
+    ],
+    1
+   ],
+   [
+    "Drum 3 engraved 09 width",
+    [
+     760,
+     270
+    ],
+    1
+   ],
+   [
+    "Drum 2 engraved 10 capacity",
+    [
+     640,
+     274
+    ],
+    1
+   ],
+   [
+    "Drum 3 engraved 10 crew",
+    [
+     749,
+     278
+    ],
+    1
+   ],
+   [
+    "Drum 3 engraved 11 range",
+    [
+     749,
+     278
+    ],
+    1
+   ],
+   [
+    "Drum 3 engraved 12 power",
+    [
+     749,
+     278
+    ],
+    1
+   ],
+   [
+    "Drum 3 engraved 13 time aboard",
+    [
+     749,
+     278
+    ],
+    1
+   ],
+   [
+    "Follow houseboat",
+    [
+     451,
+     653
+    ],
+    1
+   ],
+   [
+    "Follow cutter",
+    [
+     1165,
+     558
+    ],
+    1
+   ],
+   [
+    "Use 0",
+    [
+     492,
+     317
+    ],
+    1
+   ],
+   [
+    "Use 1",
+    [
+     494,
+     404
+    ],
+    1
+   ],
+   [
+    "Use 2",
+    [
+     790,
+     418
+    ],
+    1
+   ],
+   [
+    "Voyage",
+    [
+     633,
+     330
+    ],
+    1
+   ],
+   [
+    "Use 3",
+    [
+     791,
+     332
+    ],
+    1
+   ],
+   [
+    "Destination",
+    [
+     775,
+     288
+    ],
+    1
+   ]
+  ]
+ },
+ "vis30": {
+  "n": 102,
+  "names": [
+   [
+    "Destination",
+    1
+   ],
+   [
+    "Distant",
+    2
+   ],
+   [
+    "Drum 1 engraved 00 size",
+    1
+   ],
+   [
+    "Drum 1 engraved 01 mass",
+    1
+   ],
+   [
+    "Drum 1 engraved 02 width",
+    1
+   ],
+   [
+    "Drum 1 engraved 03 length",
+    1
+   ],
+   [
+    "Drum 1 engraved 04 crew",
+    1
+   ],
+   [
+    "Drum 1 engraved 05 draft",
+    1
+   ],
+   [
+    "Drum 1 engraved 06 range",
+    1
+   ],
+   [
+    "Drum 1 engraved 07 price",
+    1
+   ],
+   [
+    "Drum 2 engraved 00 age",
+    1
+   ],
+   [
+    "Drum 2 engraved 01 range",
+    1
+   ],
+   [
+    "Drum 2 engraved 02 fuel",
+    1
+   ],
+   [
+    "Drum 2 engraved 03 depth",
+    1
+   ],
+   [
+    "Drum 2 engraved 04 crew",
+    1
+   ],
+   [
+    "Drum 2 engraved 05 width",
+    1
+   ],
+   [
+    "Drum 2 engraved 06 draft",
+    1
+   ],
+   [
+    "Drum 2 engraved 07 weight",
+    1
+   ],
+   [
+    "Drum 2 engraved 08 length",
+    1
+   ],
+   [
+    "Drum 2 engraved 09 volume",
+    1
+   ],
+   [
+    "Drum 2 engraved 10 capacity",
+    1
+   ],
+   [
+    "Drum 3 engraved 00 speed",
+    1
+   ],
+   [
+    "Drum 3 engraved 01 crew",
+    1
+   ],
+   [
+    "Drum 3 engraved 02 length",
+    1
+   ],
+   [
+    "Drum 3 engraved 03 mass",
+    1
+   ],
+   [
+    "Drum 3 engraved 04 range",
+    1
+   ],
+   [
+    "Drum 3 engraved 05 power",
+    1
+   ],
+   [
+    "Drum 3 engraved 06 draft",
+    1
+   ],
+   [
+    "Drum 3 engraved 07 fuel",
+    1
+   ],
+   [
+    "Drum 3 engraved 08 depth",
+    1
+   ],
+   [
+    "Drum 3 engraved 09 width",
+    1
+   ],
+   [
+    "Drum 3 engraved 10 crew",
+    1
+   ],
+   [
+    "Drum 3 engraved 11 range",
+    1
+   ],
+   [
+    "Drum 3 engraved 12 power",
+    1
+   ],
+   [
+    "Drum 3 engraved 13 time aboard",
+    1
+   ],
+   [
+    "Follow cutter",
+    1
+   ],
+   [
+    "Follow houseboat",
+    1
+   ],
+   [
+    "Head",
+    13
+   ],
+   [
+    "ID houseboat",
+    1
+   ],
+   [
+    "Mean \u2022 head",
+    1
+   ],
+   [
+    "Mean \u2022 shaft",
+    1
+   ],
+   [
+    "Mean \u2022 shaft edge",
+    1
+   ],
+   [
+    "Mean \u2022 tip edge",
+    1
+   ],
+   [
+    "Nucleus",
+    13
+   ],
+   [
+    "Pin",
+    13
+   ],
+   [
+    "Role cutter",
+    1
+   ],
+   [
+    "Role houseboat",
+    1
+   ],
+   [
+    "Shaft",
+    13
+   ],
+   [
+    "Use 0",
+    1
+   ],
+   [
+    "Use 1",
+    1
+   ],
+   [
+    "Use 2",
+    1
+   ],
+   [
+    "Use 3",
+    1
+   ],
+   [
+    "Voyage",
+    1
+   ]
+  ],
+  "sample": []
+ },
+ "vis555": {
+  "n": 2990,
+  "names": [
+   [
+    "Axis 0 -1",
+    1
+   ],
+   [
+    "Axis 0 -10",
+    1
+   ],
+   [
+    "Axis 0 -2",
+    1
+   ],
+   [
+    "Axis 0 -3",
+    1
+   ],
+   [
+    "Axis 0 -4",
+    1
+   ],
+   [
+    "Axis 0 -5",
+    1
+   ],
+   [
+    "Axis 0 -6",
+    1
+   ],
+   [
+    "Axis 0 -7",
+    1
+   ],
+   [
+    "Axis 0 -8",
+    1
+   ],
+   [
+    "Axis 0 -9",
+    1
+   ],
+   [
+    "Axis 0 0",
+    1
+   ],
+   [
+    "Axis 0 1",
+    1
+   ],
+   [
+    "Axis 0 2",
+    1
+   ],
+   [
+    "Axis 0 3",
+    1
+   ],
+   [
+    "Axis 0 4",
+    1
+   ],
+   [
+    "Axis 0 5",
+    1
+   ],
+   [
+    "Axis 0 6",
+    1
+   ],
+   [
+    "Axis 0 7",
+    1
+   ],
+   [
+    "Axis 0 8",
+    1
+   ],
+   [
+    "Axis 0 9",
+    1
+   ],
+   [
+    "Axis 1 -1",
+    1
+   ],
+   [
+    "Axis 1 -10",
+    1
+   ],
+   [
+    "Axis 1 -2",
+    1
+   ],
+   [
+    "Axis 1 -3",
+    1
+   ],
+   [
+    "Axis 1 -4",
+    1
+   ],
+   [
+    "Axis 1 -5",
+    1
+   ],
+   [
+    "Axis 1 -6",
+    1
+   ],
+   [
+    "Axis 1 -7",
+    1
+   ],
+   [
+    "Axis 1 -8",
+    1
+   ],
+   [
+    "Axis 1 -9",
+    1
+   ],
+   [
+    "Axis 1 0",
+    1
+   ],
+   [
+    "Axis 1 1",
+    1
+   ],
+   [
+    "Axis 1 2",
+    1
+   ],
+   [
+    "Axis 1 3",
+    1
+   ],
+   [
+    "Axis 1 4",
+    1
+   ],
+   [
+    "Axis 1 5",
+    1
+   ],
+   [
+    "Axis 1 6",
+    1
+   ],
+   [
+    "Axis 1 7",
+    1
+   ],
+   [
+    "Axis 1 8",
+    1
+   ],
+   [
+    "Axis 1 9",
+    1
+   ],
+   [
+    "Axis 2 -1",
+    1
+   ],
+   [
+    "Axis 2 -10",
+    1
+   ],
+   [
+    "Axis 2 -2",
+    1
+   ],
+   [
+    "Axis 2 -3",
+    1
+   ],
+   [
+    "Axis 2 -4",
+    1
+   ],
+   [
+    "Axis 2 -5",
+    1
+   ],
+   [
+    "Axis 2 -6",
+    1
+   ],
+   [
+    "Axis 2 -7",
+    1
+   ],
+   [
+    "Axis 2 -8",
+    1
+   ],
+   [
+    "Axis 2 -9",
+    1
+   ],
+   [
+    "Axis 2 0",
+    1
+   ],
+   [
+    "Axis 2 1",
+    1
+   ],
+   [
+    "Axis 2 2",
+    1
+   ],
+   [
+    "Axis 2 3",
+    1
+   ],
+   [
+    "Axis 2 4",
+    1
+   ],
+   [
+    "Axis 2 5",
+    1
+   ],
+   [
+    "Axis 2 6",
+    1
+   ],
+   [
+    "Axis 2 7",
+    1
+   ],
+   [
+    "Axis 2 8",
+    1
+   ],
+   [
+    "Axis 2 9",
+    1
+   ],
+   [
+    "Destination",
+    1
+   ],
+   [
+    "Distant",
+    2
+   ],
+   [
+    "Drum 1 (-1, 0)",
+    1
+   ],
+   [
+    "Drum 1 (-1, 1)",
+    1
+   ],
+   [
+    "Drum 1 (1, 0)",
+    1
+   ],
+   [
+    "Drum 1 (1, 1)",
+    1
+   ],
+   [
+    "Drum 1 engraved 00 size",
+    1
+   ],
+   [
+    "Drum 1 engraved 01 mass",
+    1
+   ],
+   [
+    "Drum 1 engraved 02 width",
+    1
+   ],
+   [
+    "Drum 1 engraved 03 length",
+    1
+   ],
+   [
+    "Drum 1 engraved 04 crew",
+    1
+   ],
+   [
+    "Drum 1 engraved 05 draft",
+    1
+   ],
+   [
+    "Drum 1 engraved 06 range",
+    1
+   ],
+   [
+    "Drum 1 engraved 07 price",
+    1
+   ],
+   [
+    "Drum 1 glaze -1",
+    1
+   ],
+   [
+    "Drum 1 glaze -2",
+    1
+   ],
+   [
+    "Drum 1 glaze -3",
+    1
+   ],
+   [
+    "Drum 1 glaze -4",
+    1
+   ],
+   [
+    "Drum 1 glaze -5",
+    1
+   ],
+   [
+    "Drum 1 glaze -6",
+    1
+   ],
+   [
+    "Drum 1 glaze -7",
+    1
+   ],
+   [
+    "Drum 1 glaze 0",
+    1
+   ],
+   [
+    "Drum 1 glaze 1",
+    1
+   ],
+   [
+    "Drum 1 glaze 2",
+    1
+   ],
+   [
+    "Drum 1 glaze 3",
+    1
+   ],
+   [
+    "Drum 1 glaze 4",
+    1
+   ],
+   [
+    "Drum 1 glaze 5",
+    1
+   ],
+   [
+    "Drum 1 glaze 6",
+    1
+   ],
+   [
+    "Drum 1 glaze 7",
+    1
+   ],
+   [
+    "Drum 1 housing",
+    1
+   ],
+   [
+    "Drum 1 lamp-1",
+    1
+   ],
+   [
+    "Drum 1 lamp1",
+    1
+   ],
+   [
+    "Drum 1 rim",
+    1
+   ],
+   [
+    "Drum 1 well",
+    1
+   ],
+   [
+    "Drum 2 (-1, 0)",
+    1
+   ],
+   [
+    "Drum 2 (-1, 1)",
+    1
+   ],
+   [
+    "Drum 2 (1, 0)",
+    1
+   ],
+   [
+    "Drum 2 (1, 1)",
+    1
+   ],
+   [
+    "Drum 2 engraved 00 age",
+    1
+   ],
+   [
+    "Drum 2 engraved 01 range",
+    1
+   ],
+   [
+    "Drum 2 engraved 02 fuel",
+    1
+   ],
+   [
+    "Drum 2 engraved 03 depth",
+    1
+   ],
+   [
+    "Drum 2 engraved 04 crew",
+    1
+   ],
+   [
+    "Drum 2 engraved 05 width",
+    1
+   ],
+   [
+    "Drum 2 engraved 06 draft",
+    1
+   ],
+   [
+    "Drum 2 engraved 07 weight",
+    1
+   ],
+   [
+    "Drum 2 engraved 08 length",
+    1
+   ],
+   [
+    "Drum 2 engraved 09 volume",
+    1
+   ],
+   [
+    "Drum 2 engraved 10 capacity",
+    1
+   ],
+   [
+    "Drum 2 glaze -1",
+    1
+   ],
+   [
+    "Drum 2 glaze -2",
+    1
+   ],
+   [
+    "Drum 2 glaze -3",
+    1
+   ],
+   [
+    "Drum 2 glaze -4",
+    1
+   ],
+   [
+    "Drum 2 glaze -5",
+    1
+   ],
+   [
+    "Drum 2 glaze -6",
+    1
+   ],
+   [
+    "Drum 2 glaze -7",
+    1
+   ],
+   [
+    "Drum 2 glaze 0",
+    1
+   ],
+   [
+    "Drum 2 glaze 1",
+    1
+   ],
+   [
+    "Drum 2 glaze 2",
+    1
+   ],
+   [
+    "Drum 2 glaze 3",
+    1
+   ],
+   [
+    "Drum 2 glaze 4",
+    1
+   ],
+   [
+    "Drum 2 glaze 5",
+    1
+   ],
+   [
+    "Drum 2 glaze 6",
+    1
+   ],
+   [
+    "Drum 2 glaze 7",
+    1
+   ],
+   [
+    "Drum 2 housing",
+    1
+   ],
+   [
+    "Drum 2 lamp-1",
+    1
+   ],
+   [
+    "Drum 2 lamp1",
+    1
+   ],
+   [
+    "Drum 2 rim",
+    1
+   ],
+   [
+    "Drum 2 well",
+    1
+   ],
+   [
+    "Drum 3 (-1, 0)",
+    1
+   ],
+   [
+    "Drum 3 (-1, 1)",
+    1
+   ],
+   [
+    "Drum 3 (1, 0)",
+    1
+   ],
+   [
+    "Drum 3 (1, 1)",
+    1
+   ],
+   [
+    "Drum 3 engraved 00 speed",
+    1
+   ],
+   [
+    "Drum 3 engraved 01 crew",
+    1
+   ],
+   [
+    "Drum 3 engraved 02 length",
+    1
+   ],
+   [
+    "Drum 3 engraved 03 mass",
+    1
+   ],
+   [
+    "Drum 3 engraved 04 range",
+    1
+   ],
+   [
+    "Drum 3 engraved 05 power",
+    1
+   ],
+   [
+    "Drum 3 engraved 06 draft",
+    1
+   ],
+   [
+    "Drum 3 engraved 07 fuel",
+    1
+   ],
+   [
+    "Drum 3 engraved 08 depth",
+    1
+   ],
+   [
+    "Drum 3 engraved 09 width",
+    1
+   ],
+   [
+    "Drum 3 engraved 10 crew",
+    1
+   ],
+   [
+    "Drum 3 engraved 11 range",
+    1
+   ],
+   [
+    "Drum 3 engraved 12 power",
+    1
+   ],
+   [
+    "Drum 3 engraved 13 time aboard",
+    1
+   ],
+   [
+    "Drum 3 glaze -1",
+    1
+   ],
+   [
+    "Drum 3 glaze -2",
+    1
+   ],
+   [
+    "Drum 3 glaze -3",
+    1
+   ],
+   [
+    "Drum 3 glaze -4",
+    1
+   ],
+   [
+    "Drum 3 glaze -5",
+    1
+   ],
+   [
+    "Drum 3 glaze -6",
+    1
+   ],
+   [
+    "Drum 3 glaze -7",
+    1
+   ],
+   [
+    "Drum 3 glaze 0",
+    1
+   ],
+   [
+    "Drum 3 glaze 1",
+    1
+   ],
+   [
+    "Drum 3 glaze 2",
+    1
+   ],
+   [
+    "Drum 3 glaze 3",
+    1
+   ],
+   [
+    "Drum 3 glaze 4",
+    1
+   ],
+   [
+    "Drum 3 glaze 5",
+    1
+   ],
+   [
+    "Drum 3 glaze 6",
+    1
+   ],
+   [
+    "Drum 3 glaze 7",
+    1
+   ],
+   [
+    "Drum 3 housing",
+    1
+   ],
+   [
+    "Drum 3 lamp-1",
+    1
+   ],
+   [
+    "Drum 3 lamp1",
+    1
+   ],
+   [
+    "Drum 3 rim",
+    1
+   ],
+   [
+    "Drum 3 well",
+    1
+   ],
+   [
+    "Follow cutter",
+    1
+   ],
+   [
+    "Follow houseboat",
+    1
+   ],
+   [
+    "Head",
+    13
+   ],
+   [
+    "ID houseboat",
+    1
+   ],
+   [
+    "Mean \u2022 head",
+    1
+   ],
+   [
+    "Mean \u2022 shaft",
+    1
+   ],
+   [
+    "Mean \u2022 shaft edge",
+    1
+   ],
+   [
+    "Mean \u2022 tip edge",
+    1
+   ],
+   [
+    "Nucleus",
+    13
+   ],
+   [
+    "Origin grid",
+    2756
+   ],
+   [
+    "Pin",
+    13
+   ],
+   [
+    "Role cutter",
+    1
+   ],
+   [
+    "Role houseboat",
+    1
+   ],
+   [
+    "Shaft",
+    13
+   ],
+   [
+    "Use 0",
+    1
+   ],
+   [
+    "Use 1",
+    1
+   ],
+   [
+    "Use 2",
+    1
+   ],
+   [
+    "Use 3",
+    1
+   ],
+   [
+    "Voyage",
+    1
+   ]
+  ],
+  "sample": []
+ },
+ "vis640": {
+  "n": 176,
+  "names": [
+   [
+    "Destination",
+    1
+   ],
+   [
+    "Distant",
+    2
+   ],
+   [
+    "Drum 1 (-1, 0)",
+    1
+   ],
+   [
+    "Drum 1 (-1, 1)",
+    1
+   ],
+   [
+    "Drum 1 (1, 0)",
+    1
+   ],
+   [
+    "Drum 1 (1, 1)",
+    1
+   ],
+   [
+    "Drum 1 engraved 00 size",
+    1
+   ],
+   [
+    "Drum 1 engraved 01 mass",
+    1
+   ],
+   [
+    "Drum 1 engraved 02 width",
+    1
+   ],
+   [
+    "Drum 1 engraved 03 length",
+    1
+   ],
+   [
+    "Drum 1 engraved 04 crew",
+    1
+   ],
+   [
+    "Drum 1 engraved 05 draft",
+    1
+   ],
+   [
+    "Drum 1 engraved 06 range",
+    1
+   ],
+   [
+    "Drum 1 engraved 07 price",
+    1
+   ],
+   [
+    "Drum 1 glaze -1",
+    1
+   ],
+   [
+    "Drum 1 glaze -2",
+    1
+   ],
+   [
+    "Drum 1 glaze -3",
+    1
+   ],
+   [
+    "Drum 1 glaze -4",
+    1
+   ],
+   [
+    "Drum 1 glaze -5",
+    1
+   ],
+   [
+    "Drum 1 glaze -6",
+    1
+   ],
+   [
+    "Drum 1 glaze -7",
+    1
+   ],
+   [
+    "Drum 1 glaze 0",
+    1
+   ],
+   [
+    "Drum 1 glaze 1",
+    1
+   ],
+   [
+    "Drum 1 glaze 2",
+    1
+   ],
+   [
+    "Drum 1 glaze 3",
+    1
+   ],
+   [
+    "Drum 1 glaze 4",
+    1
+   ],
+   [
+    "Drum 1 glaze 5",
+    1
+   ],
+   [
+    "Drum 1 glaze 6",
+    1
+   ],
+   [
+    "Drum 1 glaze 7",
+    1
+   ],
+   [
+    "Drum 1 housing",
+    1
+   ],
+   [
+    "Drum 1 lamp-1",
+    1
+   ],
+   [
+    "Drum 1 lamp1",
+    1
+   ],
+   [
+    "Drum 1 rim",
+    1
+   ],
+   [
+    "Drum 1 well",
+    1
+   ],
+   [
+    "Drum 2 (-1, 0)",
+    1
+   ],
+   [
+    "Drum 2 (-1, 1)",
+    1
+   ],
+   [
+    "Drum 2 (1, 0)",
+    1
+   ],
+   [
+    "Drum 2 (1, 1)",
+    1
+   ],
+   [
+    "Drum 2 engraved 00 age",
+    1
+   ],
+   [
+    "Drum 2 engraved 01 range",
+    1
+   ],
+   [
+    "Drum 2 engraved 02 fuel",
+    1
+   ],
+   [
+    "Drum 2 engraved 03 depth",
+    1
+   ],
+   [
+    "Drum 2 engraved 04 crew",
+    1
+   ],
+   [
+    "Drum 2 engraved 05 width",
+    1
+   ],
+   [
+    "Drum 2 engraved 06 draft",
+    1
+   ],
+   [
+    "Drum 2 engraved 07 weight",
+    1
+   ],
+   [
+    "Drum 2 engraved 08 length",
+    1
+   ],
+   [
+    "Drum 2 engraved 09 volume",
+    1
+   ],
+   [
+    "Drum 2 engraved 10 capacity",
+    1
+   ],
+   [
+    "Drum 2 glaze -1",
+    1
+   ],
+   [
+    "Drum 2 glaze -2",
+    1
+   ],
+   [
+    "Drum 2 glaze -3",
+    1
+   ],
+   [
+    "Drum 2 glaze -4",
+    1
+   ],
+   [
+    "Drum 2 glaze -5",
+    1
+   ],
+   [
+    "Drum 2 glaze -6",
+    1
+   ],
+   [
+    "Drum 2 glaze -7",
+    1
+   ],
+   [
+    "Drum 2 glaze 0",
+    1
+   ],
+   [
+    "Drum 2 glaze 1",
+    1
+   ],
+   [
+    "Drum 2 glaze 2",
+    1
+   ],
+   [
+    "Drum 2 glaze 3",
+    1
+   ],
+   [
+    "Drum 2 glaze 4",
+    1
+   ],
+   [
+    "Drum 2 glaze 5",
+    1
+   ],
+   [
+    "Drum 2 glaze 6",
+    1
+   ],
+   [
+    "Drum 2 glaze 7",
+    1
+   ],
+   [
+    "Drum 2 housing",
+    1
+   ],
+   [
+    "Drum 2 lamp-1",
+    1
+   ],
+   [
+    "Drum 2 lamp1",
+    1
+   ],
+   [
+    "Drum 2 rim",
+    1
+   ],
+   [
+    "Drum 2 well",
+    1
+   ],
+   [
+    "Drum 3 (-1, 0)",
+    1
+   ],
+   [
+    "Drum 3 (-1, 1)",
+    1
+   ],
+   [
+    "Drum 3 (1, 0)",
+    1
+   ],
+   [
+    "Drum 3 (1, 1)",
+    1
+   ],
+   [
+    "Drum 3 engraved 00 speed",
+    1
+   ],
+   [
+    "Drum 3 engraved 01 crew",
+    1
+   ],
+   [
+    "Drum 3 engraved 02 length",
+    1
+   ],
+   [
+    "Drum 3 engraved 03 mass",
+    1
+   ],
+   [
+    "Drum 3 engraved 04 range",
+    1
+   ],
+   [
+    "Drum 3 engraved 05 power",
+    1
+   ],
+   [
+    "Drum 3 engraved 06 draft",
+    1
+   ],
+   [
+    "Drum 3 engraved 07 fuel",
+    1
+   ],
+   [
+    "Drum 3 engraved 08 depth",
+    1
+   ],
+   [
+    "Drum 3 engraved 09 width",
+    1
+   ],
+   [
+    "Drum 3 engraved 10 crew",
+    1
+   ],
+   [
+    "Drum 3 engraved 11 range",
+    1
+   ],
+   [
+    "Drum 3 engraved 12 power",
+    1
+   ],
+   [
+    "Drum 3 engraved 13 time aboard",
+    1
+   ],
+   [
+    "Drum 3 glaze -1",
+    1
+   ],
+   [
+    "Drum 3 glaze -2",
+    1
+   ],
+   [
+    "Drum 3 glaze -3",
+    1
+   ],
+   [
+    "Drum 3 glaze -4",
+    1
+   ],
+   [
+    "Drum 3 glaze -5",
+    1
+   ],
+   [
+    "Drum 3 glaze -6",
+    1
+   ],
+   [
+    "Drum 3 glaze -7",
+    1
+   ],
+   [
+    "Drum 3 glaze 0",
+    1
+   ],
+   [
+    "Drum 3 glaze 1",
+    1
+   ],
+   [
+    "Drum 3 glaze 2",
+    1
+   ],
+   [
+    "Drum 3 glaze 3",
+    1
+   ],
+   [
+    "Drum 3 glaze 4",
+    1
+   ],
+   [
+    "Drum 3 glaze 5",
+    1
+   ],
+   [
+    "Drum 3 glaze 6",
+    1
+   ],
+   [
+    "Drum 3 glaze 7",
+    1
+   ],
+   [
+    "Drum 3 housing",
+    1
+   ],
+   [
+    "Drum 3 lamp-1",
+    1
+   ],
+   [
+    "Drum 3 lamp1",
+    1
+   ],
+   [
+    "Drum 3 rim",
+    1
+   ],
+   [
+    "Drum 3 well",
+    1
+   ],
+   [
+    "Follow cutter",
+    1
+   ],
+   [
+    "Follow houseboat",
+    1
+   ],
+   [
+    "Head",
+    13
+   ],
+   [
+    "ID houseboat",
+    1
+   ],
+   [
+    "Mean \u2022 head",
+    1
+   ],
+   [
+    "Mean \u2022 shaft",
+    1
+   ],
+   [
+    "Mean \u2022 shaft edge",
+    1
+   ],
+   [
+    "Mean \u2022 tip edge",
+    1
+   ],
+   [
+    "Nucleus",
+    13
+   ],
+   [
+    "Pin",
+    13
+   ],
+   [
+    "Role cutter",
+    1
+   ],
+   [
+    "Role houseboat",
+    1
+   ],
+   [
+    "Shaft",
+    13
+   ],
+   [
+    "Trace cutter",
+    1
+   ],
+   [
+    "Trace houseboat",
+    1
+   ],
+   [
+    "Use 0",
+    1
+   ],
+   [
+    "Use 1",
+    1
+   ],
+   [
+    "Use 2",
+    1
+   ],
+   [
+    "Use 3",
+    1
+   ],
+   [
+    "Voyage",
+    1
+   ]
+  ],
+  "sample": []
+ },
+ "vis2220": {
+  "n": 52,
+  "names": [
+   [
+    "Home pin 00",
+    1
+   ],
+   [
+    "Home pin 00 \u2022 core",
+    1
+   ],
+   [
+    "Home pin 01",
+    1
+   ],
+   [
+    "Home pin 01 \u2022 core",
+    1
+   ],
+   [
+    "Home pin 02",
+    1
+   ],
+   [
+    "Home pin 02 \u2022 core",
+    1
+   ],
+   [
+    "Home pin 03",
+    1
+   ],
+   [
+    "Home pin 03 \u2022 core",
+    1
+   ],
+   [
+    "Home pin 04",
+    1
+   ],
+   [
+    "Home pin 04 \u2022 core",
+    1
+   ],
+   [
+    "Home pin 05",
+    1
+   ],
+   [
+    "Home pin 05 \u2022 core",
+    1
+   ],
+   [
+    "Home pin 06",
+    1
+   ],
+   [
+    "Home pin 06 \u2022 core",
+    1
+   ],
+   [
+    "Home pin 07",
+    1
+   ],
+   [
+    "Home pin 07 \u2022 core",
+    1
+   ],
+   [
+    "Home pin 08",
+    1
+   ],
+   [
+    "Home pin 08 \u2022 core",
+    1
+   ],
+   [
+    "Home pin 09",
+    1
+   ],
+   [
+    "Home pin 09 \u2022 core",
+    1
+   ],
+   [
+    "Home pin 10",
+    1
+   ],
+   [
+    "Home pin 10 \u2022 core",
+    1
+   ],
+   [
+    "Home pin 11",
+    1
+   ],
+   [
+    "Home pin 11 \u2022 core",
+    1
+   ],
+   [
+    "House 00 \u2022 head",
+    1
+   ],
+   [
+    "House 00 \u2022 shaft",
+    1
+   ],
+   [
+    "House 01 \u2022 head",
+    1
+   ],
+   [
+    "House 01 \u2022 shaft",
+    1
+   ],
+   [
+    "House 02 \u2022 head",
+    1
+   ],
+   [
+    "House 02 \u2022 shaft",
+    1
+   ],
+   [
+    "House 03 \u2022 head",
+    1
+   ],
+   [
+    "House 03 \u2022 shaft",
+    1
+   ],
+   [
+    "House 04 \u2022 head",
+    1
+   ],
+   [
+    "House 04 \u2022 shaft",
+    1
+   ],
+   [
+    "House 05 \u2022 head",
+    1
+   ],
+   [
+    "House 05 \u2022 shaft",
+    1
+   ],
+   [
+    "House 06 \u2022 head",
+    1
+   ],
+   [
+    "House 06 \u2022 shaft",
+    1
+   ],
+   [
+    "House 07 \u2022 head",
+    1
+   ],
+   [
+    "House 07 \u2022 shaft",
+    1
+   ],
+   [
+    "House 08 \u2022 head",
+    1
+   ],
+   [
+    "House 08 \u2022 shaft",
+    1
+   ],
+   [
+    "House 09 \u2022 head",
+    1
+   ],
+   [
+    "House 09 \u2022 shaft",
+    1
+   ],
+   [
+    "House 10 \u2022 head",
+    1
+   ],
+   [
+    "House 10 \u2022 shaft",
+    1
+   ],
+   [
+    "House 11 \u2022 head",
+    1
+   ],
+   [
+    "House 11 \u2022 shaft",
+    1
+   ],
+   [
+    "House mean point",
+    1
+   ],
+   [
+    "House mean point \u2022 core",
+    1
+   ],
+   [
+    "House mean \u2022 head",
+    1
+   ],
+   [
+    "House mean \u2022 shaft",
+    1
+   ]
+  ],
+  "sample": []
+ },
+ "vis2290": {
+  "n": 64,
+  "names": [
+   [
+    "Average glint",
+    1
+   ],
+   [
+    "Average glint \u2022 core",
+    1
+   ],
+   [
+    "Home pin 00",
+    1
+   ],
+   [
+    "Home pin 00 \u2022 core",
+    1
+   ],
+   [
+    "Home pin 01",
+    1
+   ],
+   [
+    "Home pin 01 \u2022 core",
+    1
+   ],
+   [
+    "Home pin 02",
+    1
+   ],
+   [
+    "Home pin 02 \u2022 core",
+    1
+   ],
+   [
+    "Home pin 03",
+    1
+   ],
+   [
+    "Home pin 03 \u2022 core",
+    1
+   ],
+   [
+    "Home pin 04",
+    1
+   ],
+   [
+    "Home pin 04 \u2022 core",
+    1
+   ],
+   [
+    "Home pin 05",
+    1
+   ],
+   [
+    "Home pin 05 \u2022 core",
+    1
+   ],
+   [
+    "Home pin 06",
+    1
+   ],
+   [
+    "Home pin 06 \u2022 core",
+    1
+   ],
+   [
+    "Home pin 07",
+    1
+   ],
+   [
+    "Home pin 07 \u2022 core",
+    1
+   ],
+   [
+    "Home pin 08",
+    1
+   ],
+   [
+    "Home pin 08 \u2022 core",
+    1
+   ],
+   [
+    "Home pin 09",
+    1
+   ],
+   [
+    "Home pin 09 \u2022 core",
+    1
+   ],
+   [
+    "Home pin 10",
+    1
+   ],
+   [
+    "Home pin 10 \u2022 core",
+    1
+   ],
+   [
+    "Home pin 11",
+    1
+   ],
+   [
+    "Home pin 11 \u2022 core",
+    1
+   ],
+   [
+    "Home tie 00",
+    1
+   ],
+   [
+    "Home tie 01",
+    1
+   ],
+   [
+    "Home tie 02",
+    1
+   ],
+   [
+    "Home tie 03",
+    1
+   ],
+   [
+    "Home tie 04",
+    1
+   ],
+   [
+    "Home tie 05",
+    1
+   ],
+   [
+    "Home tie 06",
+    1
+   ],
+   [
+    "Home tie 07",
+    1
+   ],
+   [
+    "Home tie 08",
+    1
+   ],
+   [
+    "Home tie 09",
+    1
+   ],
+   [
+    "Home tie 10",
+    1
+   ],
+   [
+    "Home tie 11",
+    1
+   ],
+   [
+    "House 00 \u2022 head",
+    1
+   ],
+   [
+    "House 00 \u2022 shaft",
+    1
+   ],
+   [
+    "House 01 \u2022 head",
+    1
+   ],
+   [
+    "House 01 \u2022 shaft",
+    1
+   ],
+   [
+    "House 02 \u2022 head",
+    1
+   ],
+   [
+    "House 02 \u2022 shaft",
+    1
+   ],
+   [
+    "House 03 \u2022 head",
+    1
+   ],
+   [
+    "House 03 \u2022 shaft",
+    1
+   ],
+   [
+    "House 04 \u2022 head",
+    1
+   ],
+   [
+    "House 04 \u2022 shaft",
+    1
+   ],
+   [
+    "House 05 \u2022 head",
+    1
+   ],
+   [
+    "House 05 \u2022 shaft",
+    1
+   ],
+   [
+    "House 06 \u2022 head",
+    1
+   ],
+   [
+    "House 06 \u2022 shaft",
+    1
+   ],
+   [
+    "House 07 \u2022 head",
+    1
+   ],
+   [
+    "House 07 \u2022 shaft",
+    1
+   ],
+   [
+    "House 08 \u2022 head",
+    1
+   ],
+   [
+    "House 08 \u2022 shaft",
+    1
+   ],
+   [
+    "House 09 \u2022 head",
+    1
+   ],
+   [
+    "House 09 \u2022 shaft",
+    1
+   ],
+   [
+    "House 10 \u2022 head",
+    1
+   ],
+   [
+    "House 10 \u2022 shaft",
+    1
+   ],
+   [
+    "House 11 \u2022 head",
+    1
+   ],
+   [
+    "House 11 \u2022 shaft",
+    1
+   ],
+   [
+    "House mean point",
+    1
+   ],
+   [
+    "House mean point \u2022 core",
+    1
+   ]
+  ],
+  "sample": []
+ },
+ "vis2346": {
+  "n": 64,
+  "names": [
+   [
+    "Average glint",
+    1
+   ],
+   [
+    "Average glint \u2022 core",
+    1
+   ],
+   [
+    "Home pin 00",
+    1
+   ],
+   [
+    "Home pin 00 \u2022 core",
+    1
+   ],
+   [
+    "Home pin 01",
+    1
+   ],
+   [
+    "Home pin 01 \u2022 core",
+    1
+   ],
+   [
+    "Home pin 02",
+    1
+   ],
+   [
+    "Home pin 02 \u2022 core",
+    1
+   ],
+   [
+    "Home pin 03",
+    1
+   ],
+   [
+    "Home pin 03 \u2022 core",
+    1
+   ],
+   [
+    "Home pin 04",
+    1
+   ],
+   [
+    "Home pin 04 \u2022 core",
+    1
+   ],
+   [
+    "Home pin 05",
+    1
+   ],
+   [
+    "Home pin 05 \u2022 core",
+    1
+   ],
+   [
+    "Home pin 06",
+    1
+   ],
+   [
+    "Home pin 06 \u2022 core",
+    1
+   ],
+   [
+    "Home pin 07",
+    1
+   ],
+   [
+    "Home pin 07 \u2022 core",
+    1
+   ],
+   [
+    "Home pin 08",
+    1
+   ],
+   [
+    "Home pin 08 \u2022 core",
+    1
+   ],
+   [
+    "Home pin 09",
+    1
+   ],
+   [
+    "Home pin 09 \u2022 core",
+    1
+   ],
+   [
+    "Home pin 10",
+    1
+   ],
+   [
+    "Home pin 10 \u2022 core",
+    1
+   ],
+   [
+    "Home pin 11",
+    1
+   ],
+   [
+    "Home pin 11 \u2022 core",
+    1
+   ],
+   [
+    "Home tie 00",
+    1
+   ],
+   [
+    "Home tie 01",
+    1
+   ],
+   [
+    "Home tie 02",
+    1
+   ],
+   [
+    "Home tie 03",
+    1
+   ],
+   [
+    "Home tie 04",
+    1
+   ],
+   [
+    "Home tie 05",
+    1
+   ],
+   [
+    "Home tie 06",
+    1
+   ],
+   [
+    "Home tie 07",
+    1
+   ],
+   [
+    "Home tie 08",
+    1
+   ],
+   [
+    "Home tie 09",
+    1
+   ],
+   [
+    "Home tie 10",
+    1
+   ],
+   [
+    "Home tie 11",
+    1
+   ],
+   [
+    "House 00 \u2022 head",
+    1
+   ],
+   [
+    "House 00 \u2022 shaft",
+    1
+   ],
+   [
+    "House 01 \u2022 head",
+    1
+   ],
+   [
+    "House 01 \u2022 shaft",
+    1
+   ],
+   [
+    "House 02 \u2022 head",
+    1
+   ],
+   [
+    "House 02 \u2022 shaft",
+    1
+   ],
+   [
+    "House 03 \u2022 head",
+    1
+   ],
+   [
+    "House 03 \u2022 shaft",
+    1
+   ],
+   [
+    "House 04 \u2022 head",
+    1
+   ],
+   [
+    "House 04 \u2022 shaft",
+    1
+   ],
+   [
+    "House 05 \u2022 head",
+    1
+   ],
+   [
+    "House 05 \u2022 shaft",
+    1
+   ],
+   [
+    "House 06 \u2022 head",
+    1
+   ],
+   [
+    "House 06 \u2022 shaft",
+    1
+   ],
+   [
+    "House 07 \u2022 head",
+    1
+   ],
+   [
+    "House 07 \u2022 shaft",
+    1
+   ],
+   [
+    "House 08 \u2022 head",
+    1
+   ],
+   [
+    "House 08 \u2022 shaft",
+    1
+   ],
+   [
+    "House 09 \u2022 head",
+    1
+   ],
+   [
+    "House 09 \u2022 shaft",
+    1
+   ],
+   [
+    "House 10 \u2022 head",
+    1
+   ],
+   [
+    "House 10 \u2022 shaft",
+    1
+   ],
+   [
+    "House 11 \u2022 head",
+    1
+   ],
+   [
+    "House 11 \u2022 shaft",
+    1
+   ],
+   [
+    "House mean point",
+    1
+   ],
+   [
+    "House mean point \u2022 core",
+    1
+   ]
+  ],
+  "sample": [
+   [
+    "House mean point",
+    [
+     640,
+     360
+    ],
+    1.0
+   ],
+   [
+    "House mean point \u2022 core",
+    [
+     640,
+     360
+    ],
+    1.0
+   ],
+   [
+    "Home pin 00",
+    [
+     328,
+     206
+    ],
+    1.0
+   ],
+   [
+    "Home pin 00 \u2022 core",
+    [
+     327,
+     206
+    ],
+    1.0
+   ],
+   [
+    "Home pin 01",
+    [
+     533,
+     526
+    ],
+    1.0
+   ],
+   [
+    "Home pin 01 \u2022 core",
+    [
+     533,
+     527
+    ],
+    1.0
+   ],
+   [
+    "Home pin 02",
+    [
+     364,
+     185
+    ],
+    1.0
+   ],
+   [
+    "Home pin 02 \u2022 core",
+    [
+     363,
+     185
+    ],
+    1.0
+   ],
+   [
+    "Home pin 03",
+    [
+     968,
+     409
+    ],
+    1.0
+   ],
+   [
+    "Home pin 03 \u2022 core",
+    [
+     969,
+     410
+    ],
+    1.0
+   ],
+   [
+    "Home pin 04",
+    [
+     444,
+     262
+    ],
+    1.0
+   ],
+   [
+    "Home pin 04 \u2022 core",
+    [
+     443,
+     262
+    ],
+    1.0
+   ],
+   [
+    "Home pin 05",
+    [
+     1055,
+     512
+    ],
+    1.0
+   ],
+   [
+    "Home pin 05 \u2022 core",
+    [
+     1056,
+     513
+    ],
+    1.0
+   ],
+   [
+    "Home pin 06",
+    [
+     758,
+     136
+    ],
+    1.0
+   ],
+   [
+    "Home pin 06 \u2022 core",
+    [
+     758,
+     136
+    ],
+    1.0
+   ],
+   [
+    "Home pin 07",
+    [
+     245,
+     486
+    ],
+    1.0
+   ],
+   [
+    "Home pin 07 \u2022 core",
+    [
+     243,
+     487
+    ],
+    1.0
+   ],
+   [
+    "Home pin 08",
+    [
+     905,
+     547
+    ],
+    1.0
+   ],
+   [
+    "Home pin 08 \u2022 core",
+    [
+     906,
+     548
+    ],
+    1.0
+   ],
+   [
+    "Home pin 09",
+    [
+     714,
+     462
+    ],
+    1.0
+   ],
+   [
+    "Home pin 09 \u2022 core",
+    [
+     714,
+     463
+    ],
+    1.0
+   ],
+   [
+    "Home pin 10",
+    [
+     868,
+     214
+    ],
+    1.0
+   ],
+   [
+    "Home pin 10 \u2022 core",
+    [
+     869,
+     214
+    ],
+    1.0
+   ],
+   [
+    "Home pin 11",
+    [
+     499,
+     371
+    ],
+    1.0
+   ],
+   [
+    "Home pin 11 \u2022 core",
+    [
+     498,
+     371
+    ],
+    1.0
+   ],
+   [
+    "House 00 \u2022 shaft",
+    [
+     587,
+     334
+    ],
+    0.74
+   ],
+   [
+    "House 00 \u2022 head",
+    [
+     347,
+     216
+    ],
+    0.74
+   ],
+   [
+    "House 01 \u2022 shaft",
+    [
+     623,
+     387
+    ],
+    0.74
+   ],
+   [
+    "House 01 \u2022 head",
+    [
+     544,
+     509
+    ],
+    0.74
+   ],
+   [
+    "House 02 \u2022 shaft",
+    [
+     593,
+     330
+    ],
+    0.74
+   ],
+   [
+    "House 02 \u2022 head",
+    [
+     381,
+     196
+    ],
+    0.74
+   ],
+   [
+    "House 03 \u2022 shaft",
+    [
+     696,
+     368
+    ],
+    0.74
+   ],
+   [
+    "House 03 \u2022 head",
+    [
+     947,
+     406
+    ],
+    0.74
+   ],
+   [
+    "House 04 \u2022 shaft",
+    [
+     608,
+     344
+    ],
+    0.74
+   ],
+   [
+    "House 04 \u2022 head",
+    [
+     462,
+     272
+    ],
+    0.74
+   ],
+   [
+    "House 05 \u2022 shaft",
+    [
+     712,
+     386
+    ],
+    0.74
+   ],
+   [
+    "House 05 \u2022 head",
+    [
+     1035,
+     505
+    ],
+    0.74
+   ],
+   [
+    "House 06 \u2022 shaft",
+    [
+     660,
+     323
+    ],
+    0.74
+   ],
+   [
+    "House 06 \u2022 head",
+    [
+     748,
+     155
+    ],
+    0.74
+   ],
+   [
+    "House 07 \u2022 shaft",
+    [
+     572,
+     382
+    ],
+    0.74
+   ],
+   [
+    "House 07 \u2022 head",
+    [
+     265,
+     480
+    ],
+    0.74
+   ],
+   [
+    "House 08 \u2022 shaft",
+    [
+     685,
+     392
+    ],
+    0.74
+   ],
+   [
+    "House 08 \u2022 head",
+    [
+     888,
+     535
+    ],
+    0.74
+   ],
+   [
+    "House 09 \u2022 shaft",
+    [
+     651,
+     376
+    ],
+    0.74
+   ],
+   [
+    "House 09 \u2022 head",
+    [
+     702,
+     446
+    ],
+    0.74
+   ],
+   [
+    "House 10 \u2022 shaft",
+    [
+     678,
+     336
+    ],
+    0.74
+   ],
+   [
+    "House 10 \u2022 head",
+    [
+     850,
+     226
+    ],
+    0.74
+   ],
+   [
+    "House 11 \u2022 shaft",
+    [
+     618,
+     362
+    ],
+    0.74
+   ],
+   [
+    "House 11 \u2022 head",
+    [
+     520,
+     370
+    ],
+    0.74
+   ],
+   [
+    "Home tie 00",
+    [
+     311,
+     202
+    ],
+    0.63
+   ],
+   [
+    "Home tie 01",
+    [
+     533,
+     539
+    ],
+    0.63
+   ],
+   [
+    "Home tie 02",
+    [
+     364,
+     163
+    ],
+    0.63
+   ],
+   [
+    "Home tie 03",
+    [
+     988,
+     390
+    ],
+    0.63
+   ],
+   [
+    "Home tie 04",
+    [
+     424,
+     276
+    ],
+    0.63
+   ],
+   [
+    "Home tie 05",
+    [
+     1074,
+     491
+    ],
+    0.63
+   ],
+   [
+    "Home tie 06",
+    [
+     758,
+     116
+    ],
+    0.63
+   ],
+   [
+    "Home tie 07",
+    [
+     229,
+     481
+    ],
+    0.63
+   ],
+   [
+    "Home tie 08",
+    [
+     909,
+     572
+    ],
+    0.63
+   ],
+   [
+    "Home tie 09",
+    [
+     712,
+     477
+    ],
+    0.63
+   ],
+   [
+    "Home tie 10",
+    [
+     887,
+     189
+    ],
+    0.63
+   ],
+   [
+    "Home tie 11",
+    [
+     483,
+     372
+    ],
+    0.63
+   ],
+   [
+    "Average glint",
+    [
+     640,
+     360
+    ],
+    1.0
+   ],
+   [
+    "Average glint \u2022 core",
+    [
+     640,
+     360
+    ],
+    1.0
+   ]
+  ]
+ },
+ "floor": [
+  [
+   1,
+   0.49073
+  ],
+  [
+   4,
+   0.49073
+  ],
+  [
+   7,
+   0.49073
+  ],
+  [
+   10,
+   0.49073
+  ],
+  [
+   13,
+   0.49073
+  ],
+  [
+   16,
+   0.49073
+  ],
+  [
+   19,
+   0.49073
+  ],
+  [
+   22,
+   0.49073
+  ],
+  [
+   25,
+   0.49073
+  ],
+  [
+   28,
+   0.49073
+  ],
+  [
+   31,
+   0.49073
+  ],
+  [
+   34,
+   0.49073
+  ],
+  [
+   37,
+   0.49073
+  ],
+  [
+   40,
+   0.49073
+  ],
+  [
+   43,
+   0.49073
+  ],
+  [
+   46,
+   0.47841
+  ],
+  [
+   49,
+   0.44524
+  ],
+  [
+   52,
+   0.39694
+  ],
+  [
+   55,
+   0.33922
+  ],
+  [
+   58,
+   0.27778
+  ],
+  [
+   61,
+   0.21834
+  ],
+  [
+   64,
+   0.16662
+  ],
+  [
+   67,
+   0.12831
+  ],
+  [
+   70,
+   0.10913
+  ],
+  [
+   73,
+   0.10796
+  ],
+  [
+   76,
+   0.10796
+  ],
+  [
+   79,
+   0.10796
+  ],
+  [
+   82,
+   0.10796
+  ],
+  [
+   85,
+   0.10796
+  ],
+  [
+   88,
+   0.10796
+  ],
+  [
+   91,
+   0.10796
+  ],
+  [
+   94,
+   0.10796
+  ],
+  [
+   97,
+   0.10796
+  ],
+  [
+   100,
+   0.10796
+  ],
+  [
+   103,
+   0.10796
+  ],
+  [
+   106,
+   0.10796
+  ],
+  [
+   109,
+   0.10796
+  ],
+  [
+   112,
+   0.10796
+  ],
+  [
+   115,
+   0.10796
+  ],
+  [
+   118,
+   0.10796
+  ],
+  [
+   121,
+   0.10796
+  ],
+  [
+   124,
+   0.10796
+  ],
+  [
+   127,
+   0.10796
+  ],
+  [
+   130,
+   0.10796
+  ],
+  [
+   133,
+   0.10796
+  ],
+  [
+   136,
+   0.10796
+  ],
+  [
+   139,
+   0.10796
+  ],
+  [
+   142,
+   0.10796
+  ],
+  [
+   145,
+   0.10796
+  ],
+  [
+   148,
+   0.10796
+  ],
+  [
+   151,
+   0.10796
+  ],
+  [
+   154,
+   0.10796
+  ],
+  [
+   157,
+   0.10796
+  ],
+  [
+   160,
+   0.10796
+  ],
+  [
+   163,
+   0.10796
+  ],
+  [
+   166,
+   0.10796
+  ],
+  [
+   169,
+   0.10796
+  ],
+  [
+   172,
+   0.10796
+  ],
+  [
+   175,
+   0.10796
+  ],
+  [
+   178,
+   0.10796
+  ],
+  [
+   181,
+   0.10796
+  ],
+  [
+   184,
+   0.10796
+  ],
+  [
+   187,
+   0.10796
+  ],
+  [
+   190,
+   0.10796
+  ],
+  [
+   193,
+   0.10796
+  ],
+  [
+   196,
+   0.10796
+  ],
+  [
+   199,
+   0.10796
+  ],
+  [
+   202,
+   0.10796
+  ],
+  [
+   205,
+   0.10796
+  ],
+  [
+   208,
+   0.10796
+  ],
+  [
+   211,
+   0.10796
+  ],
+  [
+   214,
+   0.10796
+  ],
+  [
+   217,
+   0.10796
+  ],
+  [
+   220,
+   0.10796
+  ],
+  [
+   223,
+   0.10796
+  ],
+  [
+   226,
+   0.10796
+  ],
+  [
+   229,
+   0.10796
+  ],
+  [
+   232,
+   0.10796
+  ],
+  [
+   235,
+   0.10796
+  ],
+  [
+   238,
+   0.10796
+  ],
+  [
+   241,
+   0.10796
+  ],
+  [
+   244,
+   0.10796
+  ],
+  [
+   247,
+   0.10796
+  ],
+  [
+   250,
+   0.10796
+  ],
+  [
+   253,
+   0.10796
+  ],
+  [
+   256,
+   0.10796
+  ],
+  [
+   259,
+   0.10796
+  ],
+  [
+   262,
+   0.10796
+  ],
+  [
+   265,
+   0.10796
+  ],
+  [
+   268,
+   0.10796
+  ],
+  [
+   271,
+   0.10796
+  ],
+  [
+   274,
+   0.10796
+  ],
+  [
+   277,
+   0.10796
+  ],
+  [
+   280,
+   0.10796
+  ],
+  [
+   283,
+   0.10796
+  ],
+  [
+   286,
+   0.10796
+  ],
+  [
+   289,
+   0.10796
+  ],
+  [
+   292,
+   0.10796
+  ],
+  [
+   295,
+   0.10796
+  ],
+  [
+   298,
+   0.10796
+  ],
+  [
+   301,
+   0.10796
+  ],
+  [
+   304,
+   0.10796
+  ],
+  [
+   307,
+   0.10796
+  ],
+  [
+   310,
+   0.10796
+  ],
+  [
+   313,
+   0.10796
+  ],
+  [
+   316,
+   0.10796
+  ],
+  [
+   319,
+   0.10796
+  ],
+  [
+   322,
+   0.10796
+  ],
+  [
+   325,
+   0.10796
+  ],
+  [
+   328,
+   0.10796
+  ],
+  [
+   331,
+   0.10796
+  ],
+  [
+   334,
+   0.10796
+  ],
+  [
+   337,
+   0.10796
+  ],
+  [
+   340,
+   0.10796
+  ],
+  [
+   343,
+   0.10796
+  ],
+  [
+   346,
+   0.10796
+  ],
+  [
+   349,
+   0.10796
+  ],
+  [
+   352,
+   0.10796
+  ],
+  [
+   355,
+   0.10796
+  ],
+  [
+   358,
+   0.10796
+  ],
+  [
+   361,
+   0.10796
+  ],
+  [
+   364,
+   0.10796
+  ],
+  [
+   367,
+   0.10796
+  ],
+  [
+   370,
+   0.10796
+  ],
+  [
+   373,
+   0.10796
+  ],
+  [
+   376,
+   0.10796
+  ],
+  [
+   379,
+   0.10796
+  ],
+  [
+   382,
+   0.10796
+  ],
+  [
+   385,
+   0.10796
+  ],
+  [
+   388,
+   0.10796
+  ],
+  [
+   391,
+   0.10796
+  ],
+  [
+   394,
+   0.10796
+  ],
+  [
+   397,
+   0.10898
+  ],
+  [
+   400,
+   0.11608
+  ],
+  [
+   403,
+   0.12924
+  ],
+  [
+   406,
+   0.14763
+  ],
+  [
+   409,
+   0.17043
+  ],
+  [
+   412,
+   0.1968
+  ],
+  [
+   415,
+   0.22592
+  ],
+  [
+   418,
+   0.25695
+  ],
+  [
+   421,
+   0.28908
+  ],
+  [
+   424,
+   0.32147
+  ],
+  [
+   427,
+   0.35329
+  ],
+  [
+   430,
+   0.38372
+  ],
+  [
+   433,
+   0.41193
+  ],
+  [
+   436,
+   0.43709
+  ],
+  [
+   439,
+   0.45836
+  ],
+  [
+   442,
+   0.47493
+  ],
+  [
+   445,
+   0.48596
+  ],
+  [
+   448,
+   0.49063
+  ],
+  [
+   451,
+   0.49073
+  ],
+  [
+   454,
+   0.49073
+  ],
+  [
+   457,
+   0.49073
+  ],
+  [
+   460,
+   0.49073
+  ],
+  [
+   463,
+   0.49073
+  ],
+  [
+   466,
+   0.49073
+  ],
+  [
+   469,
+   0.49073
+  ],
+  [
+   472,
+   0.49073
+  ],
+  [
+   475,
+   0.49073
+  ],
+  [
+   478,
+   0.49073
+  ],
+  [
+   481,
+   0.49073
+  ],
+  [
+   484,
+   0.49073
+  ],
+  [
+   487,
+   0.49073
+  ],
+  [
+   490,
+   0.49073
+  ],
+  [
+   493,
+   0.49073
+  ],
+  [
+   496,
+   0.49073
+  ],
+  [
+   499,
+   0.49073
+  ],
+  [
+   502,
+   0.49073
+  ],
+  [
+   505,
+   0.49073
+  ],
+  [
+   508,
+   0.49073
+  ],
+  [
+   511,
+   0.49073
+  ],
+  [
+   514,
+   0.49073
+  ],
+  [
+   517,
+   0.49073
+  ],
+  [
+   520,
+   0.49073
+  ],
+  [
+   523,
+   0.49073
+  ],
+  [
+   526,
+   0.49073
+  ],
+  [
+   529,
+   0.49073
+  ],
+  [
+   532,
+   0.49073
+  ],
+  [
+   535,
+   0.49073
+  ],
+  [
+   538,
+   0.49073
+  ],
+  [
+   541,
+   0.49073
+  ],
+  [
+   544,
+   0.49073
+  ],
+  [
+   547,
+   0.49073
+  ],
+  [
+   550,
+   0.49073
+  ],
+  [
+   553,
+   0.49073
+  ],
+  [
+   556,
+   0.49073
+  ],
+  [
+   559,
+   0.49073
+  ],
+  [
+   562,
+   0.49073
+  ],
+  [
+   565,
+   0.49073
+  ],
+  [
+   568,
+   0.49073
+  ],
+  [
+   571,
+   0.49073
+  ],
+  [
+   574,
+   0.49073
+  ],
+  [
+   577,
+   0.49073
+  ],
+  [
+   580,
+   0.49073
+  ],
+  [
+   583,
+   0.49073
+  ],
+  [
+   586,
+   0.49073
+  ],
+  [
+   589,
+   0.49073
+  ],
+  [
+   592,
+   0.49073
+  ],
+  [
+   595,
+   0.49073
+  ],
+  [
+   598,
+   0.49073
+  ],
+  [
+   601,
+   0.49073
+  ],
+  [
+   604,
+   0.49073
+  ],
+  [
+   607,
+   0.49073
+  ],
+  [
+   610,
+   0.49073
+  ],
+  [
+   613,
+   0.49073
+  ],
+  [
+   616,
+   0.49073
+  ],
+  [
+   619,
+   0.49073
+  ],
+  [
+   622,
+   0.49073
+  ],
+  [
+   625,
+   0.49073
+  ],
+  [
+   628,
+   0.49073
+  ],
+  [
+   631,
+   0.49073
+  ],
+  [
+   634,
+   0.49073
+  ],
+  [
+   637,
+   0.49073
+  ],
+  [
+   640,
+   0.49073
+  ],
+  [
+   643,
+   0.49073
+  ],
+  [
+   646,
+   0.49073
+  ],
+  [
+   649,
+   0.49073
+  ],
+  [
+   652,
+   0.49073
+  ],
+  [
+   2200,
+   0.25
+  ],
+  [
+   2203,
+   0.25
+  ],
+  [
+   2206,
+   0.25
+  ],
+  [
+   2209,
+   0.25
+  ],
+  [
+   2212,
+   0.25
+  ],
+  [
+   2215,
+   0.25
+  ],
+  [
+   2218,
+   0.25
+  ],
+  [
+   2221,
+   0.25
+  ],
+  [
+   2224,
+   0.25
+  ],
+  [
+   2227,
+   0.25
+  ],
+  [
+   2230,
+   0.25
+  ],
+  [
+   2233,
+   0.25
+  ],
+  [
+   2236,
+   0.25
+  ],
+  [
+   2239,
+   0.25
+  ],
+  [
+   2242,
+   0.25
+  ],
+  [
+   2245,
+   0.25
+  ],
+  [
+   2248,
+   0.25
+  ],
+  [
+   2251,
+   0.25
+  ],
+  [
+   2254,
+   0.25
+  ],
+  [
+   2257,
+   0.25
+  ],
+  [
+   2260,
+   0.25
+  ],
+  [
+   2263,
+   0.25
+  ],
+  [
+   2266,
+   0.25
+  ],
+  [
+   2269,
+   0.25
+  ],
+  [
+   2272,
+   0.25
+  ],
+  [
+   2275,
+   0.25
+  ],
+  [
+   2278,
+   0.25
+  ],
+  [
+   2281,
+   0.25
+  ],
+  [
+   2284,
+   0.25
+  ],
+  [
+   2287,
+   0.25
+  ],
+  [
+   2290,
+   0.25
+  ],
+  [
+   2293,
+   0.25
+  ],
+  [
+   2296,
+   0.25
+  ],
+  [
+   2299,
+   0.25
+  ],
+  [
+   2302,
+   0.25
+  ],
+  [
+   2305,
+   0.25
+  ],
+  [
+   2308,
+   0.25
+  ],
+  [
+   2311,
+   0.25
+  ],
+  [
+   2314,
+   0.25
+  ],
+  [
+   2317,
+   0.25
+  ],
+  [
+   2320,
+   0.25
+  ],
+  [
+   2323,
+   0.25
+  ],
+  [
+   2326,
+   0.25
+  ],
+  [
+   2329,
+   0.25
+  ],
+  [
+   2332,
+   0.25
+  ],
+  [
+   2335,
+   0.25
+  ],
+  [
+   2338,
+   0.25
+  ],
+  [
+   2341,
+   0.25
+  ],
+  [
+   2344,
+   0.25
+  ]
+ ],
+ "axis_f1": {
+  "origin": [
+   3.773984670639038,
+   2.1142940521240234,
+   0.9115697145462036
+  ],
+  "ax": [
+   0.9900305867195129,
+   -0.11712654680013657,
+   -0.07823517918586731
+  ],
+  "ay": [
+   0.7238954901695251,
+   -0.5751670598983765,
+   0.3809964060783386
+  ],
+  "az": [
+   -0.15348130464553833,
+   -0.7219664454460144,
+   0.6746910214424133
+  ],
+  "screen": [
+   639.9921493763421,
+   359.9994392032346,
+   0.034099977114237845
+  ],
+  "alpha": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "cam": [
+   3.769329786300659,
+   2.0917627811431885,
+   0.8864006400108337
+  ]
+ },
+ "axis_f547": {
+  "origin": [
+   3.773984909057617,
+   2.1142940521240234,
+   0.9115697145462036
+  ],
+  "ax": [
+   0.9900283813476562,
+   -0.11714418977499008,
+   -0.07823728770017624
+  ],
+  "ay": [
+   0.7239143252372742,
+   -0.5751526355743408,
+   0.3809822201728821
+  ],
+  "az": [
+   -0.15343458950519562,
+   -0.7219687700271606,
+   0.6746991276741028
+  ],
+  "screen": [
+   640.0006632902372,
+   360.0007753432716,
+   0.034100009710527956
+  ],
+  "alpha": [
+   0.63,
+   0.635,
+   0.397
+  ],
+  "cam": [
+   3.769329786300659,
+   2.0917627811431885,
+   0.8864006400108337
+  ]
+ },
+ "cam_f1_mat": [
+  [
+   0.9786785244941711,
+   -0.1534680873155594,
+   -0.13651326298713684,
+   3.769329786300659
+  ],
+  [
+   -0.20537826418876648,
+   -0.7219709753990173,
+   -0.660740852355957,
+   2.0917627811431885
+  ],
+  [
+   0.0028440479654818773,
+   0.674689769744873,
+   -0.7380964756011963,
+   0.8864006400108337
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "lens": 35.0,
+ "cam_f2346_mat": [
+  [
+   -0.16453947126865387,
+   0.68070387840271,
+   0.7138412594795227,
+   4.394489765167236
+  ],
+  [
+   -0.32952332496643066,
+   0.6441905498504639,
+   -0.690241277217865,
+   2.4524025917053223
+  ],
+  [
+   -0.9296996593475342,
+   -0.34879910945892334,
+   0.11831294745206833,
+   1.8610734939575195
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ]
+}

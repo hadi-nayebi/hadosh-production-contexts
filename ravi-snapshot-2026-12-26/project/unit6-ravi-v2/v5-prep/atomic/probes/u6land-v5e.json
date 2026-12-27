@@ -1,0 +1,9857 @@
+{
+"scene": "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5e-baked.blend",
+"F": 1244.4444444444443,
+"names": [
+"House mean \u2022 head",
+"House mean \u2022 shaft",
+"House mean point",
+"Mean \u2022 head",
+"Step \u2022 original \u2022 head",
+"Arrow base | House mean \u2022 head",
+"House mean point \u2022 core"
+],
+"frames": {
+"1630": {
+"cam": [
+3.7285196781158447,
+2.1493189334869385,
+1.1153101921081543
+],
+"House mean \u2022 head": {
+"depth": 0.12896,
+"px": [
+790.1,
+187.2
+],
+"tip_px": [
+793.9,
+173.7
+],
+"tip_depth": 0.12896,
+"r_world": 0.0005699578584795802,
+"len_world": 0.0014509084474733532,
+"base_px": 11.0,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.12896,
+"px": [
+705.0,
+489.0
+],
+"tip_px": [
+705.0,
+489.0
+],
+"tip_depth": 0.12896,
+"r_world": 1.0000000164445039e-09,
+"len_world": 1.0000000398705167e-09,
+"base_px": 0.0,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.12896,
+"px": [
+-497.5,
+-798.3
+],
+"tip_px": [
+-497.5,
+-798.3
+],
+"tip_depth": 0.12896,
+"r_world": 9.999999566677795e-10,
+"len_world": 1.0000001230732473e-09,
+"base_px": 0.0,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.12896,
+"px": [
+688.8,
+489.0
+],
+"tip_px": [
+705.0,
+489.0
+],
+"tip_depth": 0.12896,
+"r_world": 0.0006335791419083746,
+"len_world": 0.0016789850306922717,
+"base_px": 12.23,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.12896,
+"px": [
+793.9,
+173.6
+],
+"tip_px": [
+799.4,
+154.1
+],
+"tip_depth": 0.12896,
+"r_world": 0.0007772000505198695,
+"len_world": 0.0021009503293379144,
+"base_px": 15.0,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.12896,
+"px": [
+790.1,
+187.2
+],
+"tip_px": [
+793.9,
+173.7
+],
+"tip_depth": 0.12896,
+"r_world": 0.0005699578584795802,
+"len_world": 0.0014509084474733532,
+"base_px": 11.0,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.12713,
+"px": [
+-513.9,
+-815.0
+],
+"tip_px": [
+-513.9,
+-815.0
+],
+"tip_depth": 0.12713,
+"r_world": 9.999999566677795e-10,
+"len_world": 1.0000001230732473e-09,
+"base_px": 0.0,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+}
+},
+"1650": {
+"cam": [
+3.7285196781158447,
+2.1493189334869385,
+1.1153101921081543
+],
+"House mean \u2022 head": {
+"depth": 0.12896,
+"px": [
+795.3,
+168.8
+],
+"tip_px": [
+800.6,
+149.8
+],
+"tip_depth": 0.12896,
+"r_world": 0.0007716311647863572,
+"len_world": 0.002044823674016854,
+"base_px": 14.89,
+"alpha": 0.9849257469177246,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.12896,
+"px": [
+705.0,
+489.0
+],
+"tip_px": [
+795.4,
+168.4
+],
+"tip_depth": 0.12896,
+"r_world": 0.0002423317556277482,
+"len_world": 0.03452120589182911,
+"base_px": 4.68,
+"alpha": 0.9849257469177246,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.12896,
+"px": [
+-497.5,
+-798.3
+],
+"tip_px": [
+-497.5,
+-798.3
+],
+"tip_depth": 0.12896,
+"r_world": 9.999999566677795e-10,
+"len_world": 1.0000001230732473e-09,
+"base_px": 0.0,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.12896,
+"px": [
+688.8,
+489.0
+],
+"tip_px": [
+705.0,
+489.0
+],
+"tip_depth": 0.12896,
+"r_world": 0.0006335791419083746,
+"len_world": 0.0016789850306922717,
+"base_px": 12.23,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.12896,
+"px": [
+793.9,
+173.6
+],
+"tip_px": [
+799.4,
+154.1
+],
+"tip_depth": 0.12896,
+"r_world": 0.0007772000505198695,
+"len_world": 0.0021009503293379144,
+"base_px": 15.0,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.12896,
+"px": [
+795.3,
+168.8
+],
+"tip_px": [
+800.6,
+149.8
+],
+"tip_depth": 0.12896,
+"r_world": 0.0007716311647863572,
+"len_world": 0.002044823674016854,
+"base_px": 14.89,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.12713,
+"px": [
+-513.9,
+-815.0
+],
+"tip_px": [
+-513.9,
+-815.0
+],
+"tip_depth": 0.12713,
+"r_world": 9.999999566677795e-10,
+"len_world": 1.0000001230732473e-09,
+"base_px": 0.0,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+}
+},
+"1670": {
+"cam": [
+3.727227210998535,
+2.1480345726013184,
+1.1172927618026733
+],
+"House mean \u2022 head": {
+"depth": 0.1316,
+"px": [
+780.8,
+168.9
+],
+"tip_px": [
+786.3,
+149.5
+],
+"tip_depth": 0.1316,
+"r_world": 0.0008051997044160588,
+"len_world": 0.002133780388840272,
+"base_px": 15.23,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.1316,
+"px": [
+690.5,
+489.5
+],
+"tip_px": [
+781.0,
+168.5
+],
+"tip_depth": 0.1316,
+"r_world": 0.00024785668364487733,
+"len_world": 0.035266767159185544,
+"base_px": 4.69,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.1316,
+"px": [
+-470.6,
+-772.0
+],
+"tip_px": [
+-470.6,
+-772.0
+],
+"tip_depth": 0.1316,
+"r_world": 9.999999566677795e-10,
+"len_world": 1.0000001230732473e-09,
+"base_px": 0.0,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.1316,
+"px": [
+692.0,
+489.5
+],
+"tip_px": [
+707.8,
+489.5
+],
+"tip_depth": 0.1316,
+"r_world": 0.000633579139247748,
+"len_world": 0.0016789850105903771,
+"base_px": 11.98,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.1316,
+"px": [
+794.9,
+180.5
+],
+"tip_px": [
+800.3,
+161.4
+],
+"tip_depth": 0.1316,
+"r_world": 0.0007771999865234845,
+"len_world": 0.0021009502735348093,
+"base_px": 14.7,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.1316,
+"px": [
+780.8,
+168.9
+],
+"tip_px": [
+786.3,
+149.5
+],
+"tip_depth": 0.1316,
+"r_world": 0.0008051997044160588,
+"len_world": 0.002133780388840272,
+"base_px": 15.23,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.12977,
+"px": [
+-486.2,
+-787.9
+],
+"tip_px": [
+-486.2,
+-787.9
+],
+"tip_depth": 0.12977,
+"r_world": 9.999999566677795e-10,
+"len_world": 1.0000001230732473e-09,
+"base_px": 0.0,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+}
+},
+"1690": {
+"cam": [
+3.718101739883423,
+2.139012098312378,
+1.1314942836761475
+],
+"House mean \u2022 head": {
+"depth": 0.15031,
+"px": [
+694.2,
+167.5
+],
+"tip_px": [
+699.8,
+147.8
+],
+"tip_depth": 0.15031,
+"r_world": 0.0009337061991752304,
+"len_world": 0.002474322685299102,
+"base_px": 15.46,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.15031,
+"px": [
+602.5,
+493.0
+],
+"tip_px": [
+694.3,
+167.2
+],
+"tip_depth": 0.15031,
+"r_world": 0.0002874135275764136,
+"len_world": 0.040895187777676915,
+"base_px": 4.76,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.15031,
+"px": [
+-305.2,
+-611.5
+],
+"tip_px": [
+-305.2,
+-611.5
+],
+"tip_depth": 0.15031,
+"r_world": 9.999999566677795e-10,
+"len_world": 1.0000001230732473e-09,
+"base_px": 0.0,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.1503,
+"px": [
+712.6,
+493.0
+],
+"tip_px": [
+726.5,
+493.0
+],
+"tip_depth": 0.1503,
+"r_world": 0.0006335791418697007,
+"len_world": 0.0016789850306922717,
+"base_px": 10.49,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.15031,
+"px": [
+802.6,
+223.1
+],
+"tip_px": [
+807.3,
+206.3
+],
+"tip_depth": 0.15031,
+"r_world": 0.000777199981952314,
+"len_world": 0.002100950126417524,
+"base_px": 12.87,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.15031,
+"px": [
+694.2,
+167.5
+],
+"tip_px": [
+699.8,
+147.8
+],
+"tip_depth": 0.15031,
+"r_world": 0.0009337061991752304,
+"len_world": 0.002474322685299102,
+"base_px": 15.46,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.14848,
+"px": [
+-316.9,
+-623.4
+],
+"tip_px": [
+-316.9,
+-623.4
+],
+"tip_depth": 0.14848,
+"r_world": 9.999999566677795e-10,
+"len_world": 1.0000001230732473e-09,
+"base_px": 0.0,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+}
+},
+"1700": {
+"cam": [
+3.7084217071533203,
+2.129523277282715,
+1.146919846534729
+],
+"House mean \u2022 head": {
+"depth": 0.17032,
+"px": [
+623.4,
+166.2
+],
+"tip_px": [
+629.0,
+146.2
+],
+"tip_depth": 0.17032,
+"r_world": 0.0010732218752170907,
+"len_world": 0.0028440393274015933,
+"base_px": 15.68,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.17032,
+"px": [
+530.3,
+496.3
+],
+"tip_px": [
+623.5,
+165.8
+],
+"tip_depth": 0.17032,
+"r_world": 0.0003303593055692788,
+"len_world": 0.047005813191033925,
+"base_px": 4.83,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.17032,
+"px": [
+-166.4,
+-478.4
+],
+"tip_px": [
+-166.4,
+-478.4
+],
+"tip_depth": 0.17032,
+"r_world": 9.999999566677795e-10,
+"len_world": 1.0000001230732473e-09,
+"base_px": 0.0,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.17032,
+"px": [
+731.8,
+496.3
+],
+"tip_px": [
+744.1,
+496.3
+],
+"tip_depth": 0.17032,
+"r_world": 0.0006335791418806526,
+"len_world": 0.0016789850306922717,
+"base_px": 9.26,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.17032,
+"px": [
+811.1,
+258.6
+],
+"tip_px": [
+815.2,
+243.8
+],
+"tip_depth": 0.17032,
+"r_world": 0.0007772000048081665,
+"len_world": 0.0021009502397147444,
+"base_px": 11.36,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.17032,
+"px": [
+623.4,
+166.2
+],
+"tip_px": [
+629.0,
+146.2
+],
+"tip_depth": 0.17032,
+"r_world": 0.0010732218752170907,
+"len_world": 0.0028440393274015933,
+"base_px": 15.68,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.16849,
+"px": [
+-175.2,
+-487.5
+],
+"tip_px": [
+-175.2,
+-487.5
+],
+"tip_depth": 0.16849,
+"r_world": 9.999999566677795e-10,
+"len_world": 1.0000001230732473e-09,
+"base_px": 0.0,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+}
+},
+"1710": {
+"cam": [
+3.6939685344696045,
+2.115495443344116,
+1.1705694198608398
+],
+"House mean \u2022 head": {
+"depth": 0.20049,
+"px": [
+544.4,
+164.3
+],
+"tip_px": [
+550.1,
+143.9
+],
+"tip_depth": 0.20049,
+"r_world": 0.001287043639807744,
+"len_world": 0.003410667431921899,
+"base_px": 15.98,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.20049,
+"px": [
+449.6,
+500.6
+],
+"tip_px": [
+544.5,
+163.9
+],
+"tip_depth": 0.20049,
+"r_world": 0.0003961779615186717,
+"len_world": 0.05637094438784407,
+"base_px": 4.92,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.20049,
+"px": [
+-6.5,
+-327.4
+],
+"tip_px": [
+-6.5,
+-327.4
+],
+"tip_depth": 0.20049,
+"r_world": 9.999999566677795e-10,
+"len_world": 1.0000001230732473e-09,
+"base_px": 0.0,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.20049,
+"px": [
+756.6,
+500.6
+],
+"tip_px": [
+767.0,
+500.6
+],
+"tip_depth": 0.20049,
+"r_world": 0.0006335791392063361,
+"len_world": 0.0016789850127063662,
+"base_px": 7.87,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.20049,
+"px": [
+823.7,
+299.3
+],
+"tip_px": [
+827.3,
+286.8
+],
+"tip_depth": 0.20049,
+"r_world": 0.0007771999865234845,
+"len_world": 0.002100950205894679,
+"base_px": 9.65,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.20049,
+"px": [
+544.4,
+164.3
+],
+"tip_px": [
+550.1,
+143.9
+],
+"tip_depth": 0.20049,
+"r_world": 0.001287043639807744,
+"len_world": 0.003410667431921899,
+"base_px": 15.98,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.19866,
+"px": [
+-12.5,
+-333.7
+],
+"tip_px": [
+-12.5,
+-333.7
+],
+"tip_depth": 0.19866,
+"r_world": 9.999999566677795e-10,
+"len_world": 1.0000001230732473e-09,
+"base_px": 0.0,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+}
+},
+"1730": {
+"cam": [
+3.6453475952148438,
+2.069316864013672,
+1.2545876502990723
+],
+"House mean \u2022 head": {
+"depth": 0.30408,
+"px": [
+397.5,
+158.9
+],
+"tip_px": [
+403.5,
+137.6
+],
+"tip_depth": 0.30408,
+"r_world": 0.002046904551190506,
+"len_world": 0.005424299898503826,
+"base_px": 16.75,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.30408,
+"px": [
+298.1,
+511.6
+],
+"tip_px": [
+397.6,
+158.5
+],
+"tip_depth": 0.30408,
+"r_world": 0.0006300784332372469,
+"len_world": 0.08965191805151,
+"base_px": 5.16,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.30408,
+"px": [
+315.5,
+-34.3
+],
+"tip_px": [
+315.5,
+-34.3
+],
+"tip_depth": 0.30408,
+"r_world": 9.999999566677795e-10,
+"len_world": 1.0000001230732473e-09,
+"base_px": 0.0,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.30408,
+"px": [
+818.6,
+511.6
+],
+"tip_px": [
+825.5,
+511.6
+],
+"tip_depth": 0.30408,
+"r_world": 0.0006335791418827061,
+"len_world": 0.0016789850306922717,
+"base_px": 5.19,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.30408,
+"px": [
+862.5,
+380.4
+],
+"tip_px": [
+864.8,
+372.1
+],
+"tip_depth": 0.30408,
+"r_world": 0.000777199991094655,
+"len_world": 0.002100950128108527,
+"base_px": 6.36,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.30408,
+"px": [
+397.5,
+158.9
+],
+"tip_px": [
+403.5,
+137.6
+],
+"tip_depth": 0.30408,
+"r_world": 0.002046904551190506,
+"len_world": 0.005424299898503826,
+"base_px": 16.75,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.30225,
+"px": [
+313.5,
+-36.7
+],
+"tip_px": [
+313.5,
+-36.7
+],
+"tip_depth": 0.30225,
+"r_world": 9.999999566677795e-10,
+"len_world": 1.0000001230732473e-09,
+"base_px": 0.0,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+}
+},
+"1750": {
+"cam": [
+3.5612690448760986,
+1.9922024011611938,
+1.4119793176651
+],
+"House mean \u2022 head": {
+"depth": 0.48887,
+"px": [
+297.4,
+151.8
+],
+"tip_px": [
+303.8,
+129.3
+],
+"tip_depth": 0.48887,
+"r_world": 0.0034737822611054744,
+"len_world": 0.00920552770015464,
+"base_px": 17.69,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.48887,
+"px": [
+192.5,
+524.2
+],
+"tip_px": [
+297.6,
+151.4
+],
+"tip_depth": 0.48887,
+"r_world": 0.0010693000045789306,
+"len_world": 0.15214741148559874,
+"base_px": 5.44,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.48887,
+"px": [
+303.8,
+129.3
+],
+"tip_px": [
+303.6,
+128.1
+],
+"tip_depth": 0.48826,
+"r_world": 0.0006989948193318779,
+"len_world": 0.0006989949006535326,
+"base_px": 3.56,
+"alpha": 0.014403747394680977,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.48887,
+"px": [
+887.9,
+524.2
+],
+"tip_px": [
+892.2,
+524.2
+],
+"tip_depth": 0.48887,
+"r_world": 0.000633579141936781,
+"len_world": 0.001678985026460294,
+"base_px": 3.23,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.48887,
+"px": [
+914.7,
+444.2
+],
+"tip_px": [
+916.2,
+439.0
+],
+"tip_depth": 0.48887,
+"r_world": 0.0007772000048081665,
+"len_world": 0.002100950205894679,
+"base_px": 3.96,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.48887,
+"px": [
+297.4,
+151.8
+],
+"tip_px": [
+303.8,
+129.3
+],
+"tip_depth": 0.48887,
+"r_world": 0.0034737822611054744,
+"len_world": 0.00920552770015464,
+"base_px": 17.69,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.48825,
+"px": [
+303.4,
+129.0
+],
+"tip_px": [
+303.3,
+128.5
+],
+"tip_depth": 0.48799,
+"r_world": 0.00030755771380969584,
+"len_world": 0.00030755778095204026,
+"base_px": 1.57,
+"alpha": 0.014403747394680977,
+"hide": false,
+"visible": true
+}
+},
+"1770": {
+"cam": [
+3.440401792526245,
+1.885622262954712,
+1.657109260559082
+],
+"House mean \u2022 head": {
+"depth": 0.76334,
+"px": [
+244.7,
+144.2
+],
+"tip_px": [
+251.3,
+120.5
+],
+"tip_depth": 0.76334,
+"r_world": 0.0057066651695593,
+"len_world": 0.01512267080848408,
+"base_px": 18.61,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.76334,
+"px": [
+134.2,
+535.9
+],
+"tip_px": [
+244.8,
+143.7
+],
+"tip_depth": 0.76334,
+"r_world": 0.0017566262910288161,
+"len_world": 0.2499449487000127,
+"base_px": 5.73,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.76334,
+"px": [
+251.3,
+120.5
+],
+"tip_px": [
+251.2,
+119.7
+],
+"tip_depth": 0.76273,
+"r_world": 0.0006989948841350725,
+"len_world": 0.0006989949730806238,
+"base_px": 2.28,
+"alpha": 0.206760972738266,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.76334,
+"px": [
+952.0,
+535.9
+],
+"tip_px": [
+954.8,
+535.9
+],
+"tip_depth": 0.76334,
+"r_world": 0.0006335791419388346,
+"len_world": 0.0016789850222283162,
+"base_px": 2.07,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.76334,
+"px": [
+968.8,
+486.2
+],
+"tip_px": [
+969.7,
+482.9
+],
+"tip_depth": 0.76334,
+"r_world": 0.0007771999590964609,
+"len_world": 0.00210095009428846,
+"base_px": 2.53,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.76334,
+"px": [
+244.7,
+144.2
+],
+"tip_px": [
+251.3,
+120.5
+],
+"tip_depth": 0.76334,
+"r_world": 0.0057066651695593,
+"len_world": 0.01512267080848408,
+"base_px": 18.61,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.76272,
+"px": [
+251.0,
+120.3
+],
+"tip_px": [
+251.0,
+120.0
+],
+"tip_depth": 0.76246,
+"r_world": 0.0003075577744543948,
+"len_world": 0.00030755781668908867,
+"base_px": 1.0,
+"alpha": 0.206760972738266,
+"hide": false,
+"visible": true
+}
+},
+"1790": {
+"cam": [
+3.309232711791992,
+1.7740986347198486,
+1.9414091110229492
+],
+"House mean \u2022 head": {
+"depth": 1.06975,
+"px": [
+222.5,
+134.0
+],
+"tip_px": [
+228.4,
+113.1
+],
+"tip_depth": 1.06975,
+"r_world": 0.007031032989436713,
+"len_world": 0.01863224601183583,
+"base_px": 16.36,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 1.06975,
+"px": [
+106.7,
+544.8
+],
+"tip_px": [
+222.6,
+133.5
+],
+"tip_depth": 1.06975,
+"r_world": 0.0025582831365067536,
+"len_world": 0.3673341100462577,
+"base_px": 5.95,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 1.06975,
+"px": [
+228.4,
+113.1
+],
+"tip_px": [
+228.3,
+112.6
+],
+"tip_depth": 1.06915,
+"r_world": 0.0006989948841350725,
+"len_world": 0.0006989949730806238,
+"base_px": 1.63,
+"alpha": 0.5787391066551208,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 1.06975,
+"px": [
+1000.2,
+544.8
+],
+"tip_px": [
+1002.2,
+544.8
+],
+"tip_depth": 1.06975,
+"r_world": 0.0006335791447469695,
+"len_world": 0.0016789852719149884,
+"base_px": 1.47,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 1.06975,
+"px": [
+1011.9,
+510.4
+],
+"tip_px": [
+1012.5,
+508.0
+],
+"tip_depth": 1.06975,
+"r_world": 0.0007772000550910396,
+"len_world": 0.002100950364848981,
+"base_px": 1.81,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 1.06975,
+"px": [
+222.5,
+134.0
+],
+"tip_px": [
+228.4,
+113.1
+],
+"tip_depth": 1.06975,
+"r_world": 0.007031032989436713,
+"len_world": 0.01863224601183583,
+"base_px": 16.36,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 1.06914,
+"px": [
+228.2,
+112.9
+],
+"tip_px": [
+228.1,
+112.7
+],
+"tip_depth": 1.06887,
+"r_world": 0.0003075577744543948,
+"len_world": 0.00030755781668908867,
+"base_px": 0.72,
+"alpha": 0.5787391066551208,
+"hide": false,
+"visible": true
+}
+},
+"1795": {
+"cam": [
+3.2807703018188477,
+1.750362753868103,
+2.005146026611328
+],
+"House mean \u2022 head": {
+"depth": 1.1372,
+"px": [
+219.8,
+131.3
+],
+"tip_px": [
+225.4,
+111.7
+],
+"tip_depth": 1.1372,
+"r_world": 0.007031033086452474,
+"len_world": 0.018632247146736645,
+"base_px": 15.39,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 1.1372,
+"px": [
+102.8,
+546.4
+],
+"tip_px": [
+219.9,
+130.9
+],
+"tip_depth": 1.1372,
+"r_world": 0.002738591768252641,
+"len_world": 0.394510872947292,
+"base_px": 5.99,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 1.1372,
+"px": [
+225.4,
+111.7
+],
+"tip_px": [
+225.3,
+111.2
+],
+"tip_depth": 1.13659,
+"r_world": 0.0006989949476676105,
+"len_world": 0.0006989950569435618,
+"base_px": 1.53,
+"alpha": 0.6737743020057678,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 1.1372,
+"px": [
+1008.9,
+546.4
+],
+"tip_px": [
+1010.7,
+546.4
+],
+"tip_depth": 1.1372,
+"r_world": 0.0006335791419388346,
+"len_world": 0.0016789850222283162,
+"base_px": 1.39,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 1.1372,
+"px": [
+1019.9,
+514.0
+],
+"tip_px": [
+1020.5,
+511.8
+],
+"tip_depth": 1.1372,
+"r_world": 0.0007772000550910396,
+"len_world": 0.002100950364848981,
+"base_px": 1.7,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 1.1372,
+"px": [
+219.8,
+131.3
+],
+"tip_px": [
+225.4,
+111.7
+],
+"tip_depth": 1.1372,
+"r_world": 0.007031033086452474,
+"len_world": 0.018632247146736645,
+"base_px": 15.39,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 1.13658,
+"px": [
+225.1,
+111.6
+],
+"tip_px": [
+225.1,
+111.3
+],
+"tip_depth": 1.13632,
+"r_world": 0.0003075577744543948,
+"len_world": 0.00030755781668908867,
+"base_px": 0.67,
+"alpha": 0.6737743020057678,
+"hide": false,
+"visible": true
+}
+},
+"1810": {
+"cam": [
+3.2179768085479736,
+1.6985101699829102,
+2.1480278968811035
+],
+"House mean \u2022 head": {
+"depth": 1.28706,
+"px": [
+215.2,
+126.1
+],
+"tip_px": [
+220.1,
+108.8
+],
+"tip_depth": 1.28706,
+"r_world": 0.007031032892420949,
+"len_world": 0.01863224713453341,
+"base_px": 13.6,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 1.28706,
+"px": [
+95.8,
+549.7
+],
+"tip_px": [
+215.3,
+125.8
+],
+"tip_depth": 1.28706,
+"r_world": 0.002772420674073261,
+"len_world": 0.45554240455856154,
+"base_px": 5.36,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 1.28706,
+"px": [
+220.1,
+108.8
+],
+"tip_px": [
+220.0,
+108.3
+],
+"tip_depth": 1.28645,
+"r_world": 0.0006989950760033194,
+"len_world": 0.0006989951713020976,
+"base_px": 1.35,
+"alpha": 0.899793803691864,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 1.28706,
+"px": [
+1026.5,
+549.7
+],
+"tip_px": [
+1028.1,
+549.7
+],
+"tip_depth": 1.28706,
+"r_world": 0.0006335791447469695,
+"len_world": 0.0016789852719149884,
+"base_px": 1.23,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 1.28706,
+"px": [
+1036.2,
+521.1
+],
+"tip_px": [
+1036.7,
+519.1
+],
+"tip_depth": 1.28706,
+"r_world": 0.0007772000550910396,
+"len_world": 0.002100950364848981,
+"base_px": 1.5,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 1.28706,
+"px": [
+215.2,
+126.1
+],
+"tip_px": [
+220.1,
+108.8
+],
+"tip_depth": 1.28706,
+"r_world": 0.007031032892420949,
+"len_world": 0.01863224713453341,
+"base_px": 13.6,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 1.28644,
+"px": [
+219.9,
+108.7
+],
+"tip_px": [
+219.8,
+108.5
+],
+"tip_depth": 1.28617,
+"r_world": 0.0003075578336551608,
+"len_world": 0.0003075578939388559,
+"base_px": 0.6,
+"alpha": 0.899793803691864,
+"hide": false,
+"visible": true
+}
+},
+"1830": {
+"cam": [
+3.191394567489624,
+1.6767603158950806,
+2.2093987464904785
+],
+"House mean \u2022 head": {
+"depth": 1.35091,
+"px": [
+213.6,
+124.1
+],
+"tip_px": [
+218.3,
+107.6
+],
+"tip_depth": 1.35091,
+"r_world": 0.007031033183468234,
+"len_world": 0.018632245975226124,
+"base_px": 12.95,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 1.35091,
+"px": [
+93.3,
+551.0
+],
+"tip_px": [
+213.7,
+123.8
+],
+"tip_depth": 1.35091,
+"r_world": 0.0027724205920605705,
+"len_world": 0.4818002841084098,
+"base_px": 5.11,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 1.35091,
+"px": [
+218.3,
+107.6
+],
+"tip_px": [
+218.2,
+107.2
+],
+"tip_depth": 1.3503,
+"r_world": 0.0006989950760033194,
+"len_world": 0.0006989951713020976,
+"base_px": 1.29,
+"alpha": 0.9995631575584412,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 1.35091,
+"px": [
+1033.4,
+551.0
+],
+"tip_px": [
+1034.9,
+551.0
+],
+"tip_depth": 1.35091,
+"r_world": 0.000633579141936781,
+"len_world": 0.001678985026460294,
+"base_px": 1.17,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 1.35091,
+"px": [
+1042.6,
+523.7
+],
+"tip_px": [
+1043.1,
+521.8
+],
+"tip_depth": 1.35091,
+"r_world": 0.0007772000550910396,
+"len_world": 0.002100950364848981,
+"base_px": 1.43,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 1.35091,
+"px": [
+213.6,
+124.1
+],
+"tip_px": [
+218.3,
+107.6
+],
+"tip_depth": 1.35091,
+"r_world": 0.007031033183468234,
+"len_world": 0.018632245975226124,
+"base_px": 12.95,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 1.35029,
+"px": [
+218.1,
+107.5
+],
+"tip_px": [
+218.1,
+107.3
+],
+"tip_depth": 1.35003,
+"r_world": 0.0003075577990010553,
+"len_world": 0.00030755785278711314,
+"base_px": 0.57,
+"alpha": 0.9995631575584412,
+"hide": false,
+"visible": true
+}
+},
+"1834": {
+"cam": [
+3.1911110877990723,
+1.6765291690826416,
+2.2100558280944824
+],
+"House mean \u2022 head": {
+"depth": 1.35159,
+"px": [
+213.6,
+124.1
+],
+"tip_px": [
+218.3,
+107.6
+],
+"tip_depth": 1.35159,
+"r_world": 0.007031032860082362,
+"len_world": 0.01863224613386818,
+"base_px": 12.95,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 1.35159,
+"px": [
+93.3,
+551.0
+],
+"tip_px": [
+213.7,
+123.8
+],
+"tip_depth": 1.35159,
+"r_world": 0.002772420950866074,
+"len_world": 0.48208163619622785,
+"base_px": 5.11,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 1.35159,
+"px": [
+218.3,
+107.6
+],
+"tip_px": [
+218.2,
+107.2
+],
+"tip_depth": 1.35099,
+"r_world": 0.0006989951166641332,
+"len_world": 0.000698995255165012,
+"base_px": 1.29,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 1.35159,
+"px": [
+1033.5,
+551.0
+],
+"tip_px": [
+1035.0,
+551.0
+],
+"tip_depth": 1.35159,
+"r_world": 0.0006335791419388346,
+"len_world": 0.0016789850222283162,
+"base_px": 1.17,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 1.35159,
+"px": [
+1042.7,
+523.7
+],
+"tip_px": [
+1043.2,
+521.9
+],
+"tip_depth": 1.35159,
+"r_world": 0.0007772000550910396,
+"len_world": 0.002100950364848981,
+"base_px": 1.43,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 1.35159,
+"px": [
+213.6,
+124.1
+],
+"tip_px": [
+218.3,
+107.6
+],
+"tip_depth": 1.35159,
+"r_world": 0.007031032860082362,
+"len_world": 0.01863224613386818,
+"base_px": 12.95,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 1.35098,
+"px": [
+218.1,
+107.5
+],
+"tip_px": [
+218.0,
+107.3
+],
+"tip_depth": 1.35071,
+"r_world": 0.0003075578582018166,
+"len_world": 0.0003075579231782487,
+"base_px": 0.57,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"1850": {
+"cam": [
+3.1911075115203857,
+1.6765260696411133,
+2.21006441116333
+],
+"House mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+213.6,
+124.1
+],
+"tip_px": [
+218.3,
+107.6
+],
+"tip_depth": 1.3516,
+"r_world": 0.007031033183468234,
+"len_world": 0.01863224790333715,
+"base_px": 12.95,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 1.3516,
+"px": [
+93.3,
+551.0
+],
+"tip_px": [
+213.7,
+123.8
+],
+"tip_depth": 1.3516,
+"r_world": 0.0027724206433185025,
+"len_world": 0.4820852734245124,
+"base_px": 5.11,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 1.3516,
+"px": [
+218.3,
+107.6
+],
+"tip_px": [
+218.2,
+107.2
+],
+"tip_depth": 1.351,
+"r_world": 0.0006989948193318779,
+"len_world": 0.0006989949006535326,
+"base_px": 1.29,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+1033.5,
+551.0
+],
+"tip_px": [
+1035.0,
+551.0
+],
+"tip_depth": 1.3516,
+"r_world": 0.0006335791419388346,
+"len_world": 0.0016789850222283162,
+"base_px": 1.17,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 1.3516,
+"px": [
+1042.7,
+523.7
+],
+"tip_px": [
+1043.2,
+521.9
+],
+"tip_depth": 1.3516,
+"r_world": 0.0007772000550910396,
+"len_world": 0.002100950364848981,
+"base_px": 1.43,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+213.6,
+124.1
+],
+"tip_px": [
+218.3,
+107.6
+],
+"tip_depth": 1.3516,
+"r_world": 0.007031033183468234,
+"len_world": 0.01863224790333715,
+"base_px": 12.95,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 1.35098,
+"px": [
+218.1,
+107.5
+],
+"tip_px": [
+218.0,
+107.3
+],
+"tip_depth": 1.35072,
+"r_world": 0.00030755774990773234,
+"len_world": 0.0003075577874496858,
+"base_px": 0.57,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"1870": {
+"cam": [
+3.1911075115203857,
+1.6765260696411133,
+2.21006441116333
+],
+"House mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+213.6,
+124.1
+],
+"tip_px": [
+218.3,
+107.6
+],
+"tip_depth": 1.3516,
+"r_world": 0.007031033183468234,
+"len_world": 0.01863224790333715,
+"base_px": 12.95,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 1.3516,
+"px": [
+93.3,
+551.0
+],
+"tip_px": [
+213.7,
+123.8
+],
+"tip_depth": 1.3516,
+"r_world": 0.0027724206433185025,
+"len_world": 0.4820852734245124,
+"base_px": 5.11,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 1.3516,
+"px": [
+218.3,
+107.6
+],
+"tip_px": [
+218.2,
+107.2
+],
+"tip_depth": 1.351,
+"r_world": 0.0006989948193318779,
+"len_world": 0.0006989949006535326,
+"base_px": 1.29,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+1033.5,
+551.0
+],
+"tip_px": [
+1035.0,
+551.0
+],
+"tip_depth": 1.3516,
+"r_world": 0.0006335791419388346,
+"len_world": 0.0016789850222283162,
+"base_px": 1.17,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 1.3516,
+"px": [
+1042.7,
+523.7
+],
+"tip_px": [
+1043.2,
+521.9
+],
+"tip_depth": 1.3516,
+"r_world": 0.0007772000550910396,
+"len_world": 0.002100950364848981,
+"base_px": 1.43,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+213.6,
+124.1
+],
+"tip_px": [
+218.3,
+107.6
+],
+"tip_depth": 1.3516,
+"r_world": 0.007031033183468234,
+"len_world": 0.01863224790333715,
+"base_px": 12.95,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 1.35098,
+"px": [
+218.1,
+107.5
+],
+"tip_px": [
+218.0,
+107.3
+],
+"tip_depth": 1.35072,
+"r_world": 0.00030755774990773234,
+"len_world": 0.0003075577874496858,
+"base_px": 0.57,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"1890": {
+"cam": [
+3.1911075115203857,
+1.6765260696411133,
+2.21006441116333
+],
+"House mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+213.6,
+124.1
+],
+"tip_px": [
+218.3,
+107.6
+],
+"tip_depth": 1.3516,
+"r_world": 0.007031033183468234,
+"len_world": 0.01863224790333715,
+"base_px": 12.95,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 1.3516,
+"px": [
+93.3,
+551.0
+],
+"tip_px": [
+213.7,
+123.8
+],
+"tip_depth": 1.3516,
+"r_world": 0.0027724206433185025,
+"len_world": 0.4820852734245124,
+"base_px": 5.11,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 1.3516,
+"px": [
+218.3,
+107.6
+],
+"tip_px": [
+218.2,
+107.2
+],
+"tip_depth": 1.351,
+"r_world": 0.0006989948193318779,
+"len_world": 0.0006989949006535326,
+"base_px": 1.29,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+1033.5,
+551.0
+],
+"tip_px": [
+1035.0,
+551.0
+],
+"tip_depth": 1.3516,
+"r_world": 0.0006335791419388346,
+"len_world": 0.0016789850222283162,
+"base_px": 1.17,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 1.3516,
+"px": [
+1042.7,
+523.7
+],
+"tip_px": [
+1043.2,
+521.9
+],
+"tip_depth": 1.3516,
+"r_world": 0.0007772000550910396,
+"len_world": 0.002100950364848981,
+"base_px": 1.43,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+213.6,
+124.1
+],
+"tip_px": [
+218.3,
+107.6
+],
+"tip_depth": 1.3516,
+"r_world": 0.007031033183468234,
+"len_world": 0.01863224790333715,
+"base_px": 12.95,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 1.35098,
+"px": [
+218.1,
+107.5
+],
+"tip_px": [
+218.0,
+107.3
+],
+"tip_depth": 1.35072,
+"r_world": 0.00030755774990773234,
+"len_world": 0.0003075577874496858,
+"base_px": 0.57,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"1900": {
+"cam": [
+3.1911075115203857,
+1.6765260696411133,
+2.21006441116333
+],
+"House mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+213.6,
+124.1
+],
+"tip_px": [
+218.3,
+107.6
+],
+"tip_depth": 1.3516,
+"r_world": 0.007031033183468234,
+"len_world": 0.01863224790333715,
+"base_px": 12.95,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 1.3516,
+"px": [
+93.3,
+551.0
+],
+"tip_px": [
+213.7,
+123.8
+],
+"tip_depth": 1.3516,
+"r_world": 0.0027724206433185025,
+"len_world": 0.4820852734245124,
+"base_px": 5.11,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 1.3516,
+"px": [
+218.3,
+107.6
+],
+"tip_px": [
+218.2,
+107.2
+],
+"tip_depth": 1.351,
+"r_world": 0.0006989948193318779,
+"len_world": 0.0006989949006535326,
+"base_px": 1.29,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+1033.5,
+551.0
+],
+"tip_px": [
+1035.0,
+551.0
+],
+"tip_depth": 1.3516,
+"r_world": 0.0006335791419388346,
+"len_world": 0.0016789850222283162,
+"base_px": 1.17,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 1.3516,
+"px": [
+1042.7,
+523.7
+],
+"tip_px": [
+1043.2,
+521.9
+],
+"tip_depth": 1.3516,
+"r_world": 0.0007772000550910396,
+"len_world": 0.002100950364848981,
+"base_px": 1.43,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+213.6,
+124.1
+],
+"tip_px": [
+218.3,
+107.6
+],
+"tip_depth": 1.3516,
+"r_world": 0.007031033183468234,
+"len_world": 0.01863224790333715,
+"base_px": 12.95,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 1.35098,
+"px": [
+218.1,
+107.5
+],
+"tip_px": [
+218.0,
+107.3
+],
+"tip_depth": 1.35072,
+"r_world": 0.00030755774990773234,
+"len_world": 0.0003075577874496858,
+"base_px": 0.57,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"1910": {
+"cam": [
+3.1911075115203857,
+1.6765260696411133,
+2.21006441116333
+],
+"House mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+213.6,
+124.1
+],
+"tip_px": [
+218.3,
+107.6
+],
+"tip_depth": 1.3516,
+"r_world": 0.007031033183468234,
+"len_world": 0.01863224790333715,
+"base_px": 12.95,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 1.3516,
+"px": [
+93.3,
+551.0
+],
+"tip_px": [
+213.7,
+123.8
+],
+"tip_depth": 1.3516,
+"r_world": 0.0027724206433185025,
+"len_world": 0.4820852734245124,
+"base_px": 5.11,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 1.3516,
+"px": [
+218.3,
+107.6
+],
+"tip_px": [
+218.2,
+107.2
+],
+"tip_depth": 1.351,
+"r_world": 0.0006989948193318779,
+"len_world": 0.0006989949006535326,
+"base_px": 1.29,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+1033.5,
+551.0
+],
+"tip_px": [
+1035.0,
+551.0
+],
+"tip_depth": 1.3516,
+"r_world": 0.0006335791419388346,
+"len_world": 0.0016789850222283162,
+"base_px": 1.17,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 1.3516,
+"px": [
+1042.7,
+523.7
+],
+"tip_px": [
+1043.2,
+521.9
+],
+"tip_depth": 1.3516,
+"r_world": 0.0007772000550910396,
+"len_world": 0.002100950364848981,
+"base_px": 1.43,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+213.6,
+124.1
+],
+"tip_px": [
+218.3,
+107.6
+],
+"tip_depth": 1.3516,
+"r_world": 0.007031033183468234,
+"len_world": 0.01863224790333715,
+"base_px": 12.95,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 1.35098,
+"px": [
+218.1,
+107.5
+],
+"tip_px": [
+218.0,
+107.3
+],
+"tip_depth": 1.35072,
+"r_world": 0.00030755774990773234,
+"len_world": 0.0003075577874496858,
+"base_px": 0.57,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"1930": {
+"cam": [
+3.1911075115203857,
+1.6765260696411133,
+2.21006441116333
+],
+"House mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+213.6,
+124.1
+],
+"tip_px": [
+218.3,
+107.6
+],
+"tip_depth": 1.3516,
+"r_world": 0.007031033183468234,
+"len_world": 0.01863224790333715,
+"base_px": 12.95,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 1.3516,
+"px": [
+93.3,
+551.0
+],
+"tip_px": [
+213.7,
+123.8
+],
+"tip_depth": 1.3516,
+"r_world": 0.0027724206433185025,
+"len_world": 0.4820852734245124,
+"base_px": 5.11,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 1.3516,
+"px": [
+218.3,
+107.6
+],
+"tip_px": [
+218.2,
+107.2
+],
+"tip_depth": 1.351,
+"r_world": 0.0006989948193318779,
+"len_world": 0.0006989949006535326,
+"base_px": 1.29,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+1033.5,
+551.0
+],
+"tip_px": [
+1035.0,
+551.0
+],
+"tip_depth": 1.3516,
+"r_world": 0.0006335791419388346,
+"len_world": 0.0016789850222283162,
+"base_px": 1.17,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 1.3516,
+"px": [
+1042.7,
+523.7
+],
+"tip_px": [
+1043.2,
+521.9
+],
+"tip_depth": 1.3516,
+"r_world": 0.0007772000550910396,
+"len_world": 0.002100950364848981,
+"base_px": 1.43,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+213.6,
+124.1
+],
+"tip_px": [
+218.3,
+107.6
+],
+"tip_depth": 1.3516,
+"r_world": 0.007031033183468234,
+"len_world": 0.01863224790333715,
+"base_px": 12.95,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 1.35098,
+"px": [
+218.1,
+107.5
+],
+"tip_px": [
+218.0,
+107.3
+],
+"tip_depth": 1.35072,
+"r_world": 0.00030755774990773234,
+"len_world": 0.0003075577874496858,
+"base_px": 0.57,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"1950": {
+"cam": [
+3.1911075115203857,
+1.6765260696411133,
+2.21006441116333
+],
+"House mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+213.6,
+124.1
+],
+"tip_px": [
+218.3,
+107.6
+],
+"tip_depth": 1.3516,
+"r_world": 0.007031033183468234,
+"len_world": 0.01863224790333715,
+"base_px": 12.95,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 1.3516,
+"px": [
+93.3,
+551.0
+],
+"tip_px": [
+213.7,
+123.8
+],
+"tip_depth": 1.3516,
+"r_world": 0.0027724206433185025,
+"len_world": 0.4820852734245124,
+"base_px": 5.11,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 1.3516,
+"px": [
+218.3,
+107.6
+],
+"tip_px": [
+218.2,
+107.2
+],
+"tip_depth": 1.351,
+"r_world": 0.0006989948193318779,
+"len_world": 0.0006989949006535326,
+"base_px": 1.29,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+1033.5,
+551.0
+],
+"tip_px": [
+1035.0,
+551.0
+],
+"tip_depth": 1.3516,
+"r_world": 0.0006335791419388346,
+"len_world": 0.0016789850222283162,
+"base_px": 1.17,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 1.3516,
+"px": [
+1042.7,
+523.7
+],
+"tip_px": [
+1043.2,
+521.9
+],
+"tip_depth": 1.3516,
+"r_world": 0.0007772000550910396,
+"len_world": 0.002100950364848981,
+"base_px": 1.43,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+213.6,
+124.1
+],
+"tip_px": [
+218.3,
+107.6
+],
+"tip_depth": 1.3516,
+"r_world": 0.007031033183468234,
+"len_world": 0.01863224790333715,
+"base_px": 12.95,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 1.35098,
+"px": [
+218.1,
+107.5
+],
+"tip_px": [
+218.0,
+107.3
+],
+"tip_depth": 1.35072,
+"r_world": 0.00030755774990773234,
+"len_world": 0.0003075577874496858,
+"base_px": 0.57,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"1970": {
+"cam": [
+3.1911075115203857,
+1.6765260696411133,
+2.21006441116333
+],
+"House mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+213.6,
+124.1
+],
+"tip_px": [
+218.3,
+107.6
+],
+"tip_depth": 1.3516,
+"r_world": 0.007031033183468234,
+"len_world": 0.01863224790333715,
+"base_px": 12.95,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 1.3516,
+"px": [
+93.3,
+551.0
+],
+"tip_px": [
+213.7,
+123.8
+],
+"tip_depth": 1.3516,
+"r_world": 0.0027724206433185025,
+"len_world": 0.4820852734245124,
+"base_px": 5.11,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 1.3516,
+"px": [
+218.3,
+107.6
+],
+"tip_px": [
+218.2,
+107.2
+],
+"tip_depth": 1.351,
+"r_world": 0.0006989948193318779,
+"len_world": 0.0006989949006535326,
+"base_px": 1.29,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+1033.5,
+551.0
+],
+"tip_px": [
+1035.0,
+551.0
+],
+"tip_depth": 1.3516,
+"r_world": 0.0006335791419388346,
+"len_world": 0.0016789850222283162,
+"base_px": 1.17,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 1.3516,
+"px": [
+1042.7,
+523.7
+],
+"tip_px": [
+1043.2,
+521.9
+],
+"tip_depth": 1.3516,
+"r_world": 0.0007772000550910396,
+"len_world": 0.002100950364848981,
+"base_px": 1.43,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+213.6,
+124.1
+],
+"tip_px": [
+218.3,
+107.6
+],
+"tip_depth": 1.3516,
+"r_world": 0.007031033183468234,
+"len_world": 0.01863224790333715,
+"base_px": 12.95,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 1.35098,
+"px": [
+218.1,
+107.5
+],
+"tip_px": [
+218.0,
+107.3
+],
+"tip_depth": 1.35072,
+"r_world": 0.00030755774990773234,
+"len_world": 0.0003075577874496858,
+"base_px": 0.57,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"1990": {
+"cam": [
+3.1911075115203857,
+1.6765260696411133,
+2.21006441116333
+],
+"House mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+213.6,
+124.1
+],
+"tip_px": [
+218.3,
+107.6
+],
+"tip_depth": 1.3516,
+"r_world": 0.007031033183468234,
+"len_world": 0.01863224790333715,
+"base_px": 12.95,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 1.3516,
+"px": [
+93.3,
+551.0
+],
+"tip_px": [
+213.7,
+123.8
+],
+"tip_depth": 1.3516,
+"r_world": 0.0027724206433185025,
+"len_world": 0.4820852734245124,
+"base_px": 5.11,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 1.3516,
+"px": [
+218.3,
+107.6
+],
+"tip_px": [
+218.2,
+107.2
+],
+"tip_depth": 1.351,
+"r_world": 0.0006989948193318779,
+"len_world": 0.0006989949006535326,
+"base_px": 1.29,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+1033.5,
+551.0
+],
+"tip_px": [
+1035.0,
+551.0
+],
+"tip_depth": 1.3516,
+"r_world": 0.0006335791419388346,
+"len_world": 0.0016789850222283162,
+"base_px": 1.17,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 1.3516,
+"px": [
+1042.7,
+523.7
+],
+"tip_px": [
+1043.2,
+521.9
+],
+"tip_depth": 1.3516,
+"r_world": 0.0007772000550910396,
+"len_world": 0.002100950364848981,
+"base_px": 1.43,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+213.6,
+124.1
+],
+"tip_px": [
+218.3,
+107.6
+],
+"tip_depth": 1.3516,
+"r_world": 0.007031033183468234,
+"len_world": 0.01863224790333715,
+"base_px": 12.95,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 1.35098,
+"px": [
+218.1,
+107.5
+],
+"tip_px": [
+218.0,
+107.3
+],
+"tip_depth": 1.35072,
+"r_world": 0.00030755774990773234,
+"len_world": 0.0003075577874496858,
+"base_px": 0.57,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2010": {
+"cam": [
+3.1911075115203857,
+1.6765260696411133,
+2.21006441116333
+],
+"House mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+213.6,
+124.1
+],
+"tip_px": [
+218.3,
+107.6
+],
+"tip_depth": 1.3516,
+"r_world": 0.007031033183468234,
+"len_world": 0.01863224790333715,
+"base_px": 12.95,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 1.3516,
+"px": [
+93.3,
+551.0
+],
+"tip_px": [
+213.7,
+123.8
+],
+"tip_depth": 1.3516,
+"r_world": 0.0027724206433185025,
+"len_world": 0.4820852734245124,
+"base_px": 5.11,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 1.3516,
+"px": [
+218.3,
+107.6
+],
+"tip_px": [
+218.2,
+107.2
+],
+"tip_depth": 1.351,
+"r_world": 0.0006989948193318779,
+"len_world": 0.0006989949006535326,
+"base_px": 1.29,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+1033.5,
+551.0
+],
+"tip_px": [
+1035.0,
+551.0
+],
+"tip_depth": 1.3516,
+"r_world": 0.0006335791419388346,
+"len_world": 0.0016789850222283162,
+"base_px": 1.17,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 1.3516,
+"px": [
+1042.7,
+523.7
+],
+"tip_px": [
+1043.2,
+521.9
+],
+"tip_depth": 1.3516,
+"r_world": 0.0007772000550910396,
+"len_world": 0.002100950364848981,
+"base_px": 1.43,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+213.6,
+124.1
+],
+"tip_px": [
+218.3,
+107.6
+],
+"tip_depth": 1.3516,
+"r_world": 0.007031033183468234,
+"len_world": 0.01863224790333715,
+"base_px": 12.95,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 1.35098,
+"px": [
+218.1,
+107.5
+],
+"tip_px": [
+218.0,
+107.3
+],
+"tip_depth": 1.35072,
+"r_world": 0.00030755774990773234,
+"len_world": 0.0003075577874496858,
+"base_px": 0.57,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2030": {
+"cam": [
+3.1911075115203857,
+1.6765260696411133,
+2.21006441116333
+],
+"House mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+213.6,
+124.1
+],
+"tip_px": [
+218.3,
+107.6
+],
+"tip_depth": 1.3516,
+"r_world": 0.007031033183468234,
+"len_world": 0.01863224790333715,
+"base_px": 12.95,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 1.3516,
+"px": [
+93.3,
+551.0
+],
+"tip_px": [
+213.7,
+123.8
+],
+"tip_depth": 1.3516,
+"r_world": 0.0027724206433185025,
+"len_world": 0.4820852734245124,
+"base_px": 5.11,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 1.3516,
+"px": [
+218.3,
+107.6
+],
+"tip_px": [
+218.2,
+107.2
+],
+"tip_depth": 1.351,
+"r_world": 0.0006989948193318779,
+"len_world": 0.0006989949006535326,
+"base_px": 1.29,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+1033.5,
+551.0
+],
+"tip_px": [
+1035.0,
+551.0
+],
+"tip_depth": 1.3516,
+"r_world": 0.0006335791419388346,
+"len_world": 0.0016789850222283162,
+"base_px": 1.17,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 1.3516,
+"px": [
+1042.7,
+523.7
+],
+"tip_px": [
+1043.2,
+521.9
+],
+"tip_depth": 1.3516,
+"r_world": 0.0007772000550910396,
+"len_world": 0.002100950364848981,
+"base_px": 1.43,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+213.6,
+124.1
+],
+"tip_px": [
+218.3,
+107.6
+],
+"tip_depth": 1.3516,
+"r_world": 0.007031033183468234,
+"len_world": 0.01863224790333715,
+"base_px": 12.95,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 1.35098,
+"px": [
+218.1,
+107.5
+],
+"tip_px": [
+218.0,
+107.3
+],
+"tip_depth": 1.35072,
+"r_world": 0.00030755774990773234,
+"len_world": 0.0003075577874496858,
+"base_px": 0.57,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2050": {
+"cam": [
+3.1911075115203857,
+1.6765260696411133,
+2.21006441116333
+],
+"House mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+213.6,
+124.1
+],
+"tip_px": [
+218.3,
+107.6
+],
+"tip_depth": 1.3516,
+"r_world": 0.007031033183468234,
+"len_world": 0.01863224790333715,
+"base_px": 12.95,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 1.3516,
+"px": [
+93.3,
+551.0
+],
+"tip_px": [
+213.7,
+123.8
+],
+"tip_depth": 1.3516,
+"r_world": 0.0027724206433185025,
+"len_world": 0.4820852734245124,
+"base_px": 5.11,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 1.3516,
+"px": [
+218.3,
+107.6
+],
+"tip_px": [
+218.2,
+107.2
+],
+"tip_depth": 1.351,
+"r_world": 0.0006989948193318779,
+"len_world": 0.0006989949006535326,
+"base_px": 1.29,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+1033.5,
+551.0
+],
+"tip_px": [
+1035.0,
+551.0
+],
+"tip_depth": 1.3516,
+"r_world": 0.0006335791419388346,
+"len_world": 0.0016789850222283162,
+"base_px": 1.17,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 1.3516,
+"px": [
+1042.7,
+523.7
+],
+"tip_px": [
+1043.2,
+521.9
+],
+"tip_depth": 1.3516,
+"r_world": 0.0007772000550910396,
+"len_world": 0.002100950364848981,
+"base_px": 1.43,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+213.6,
+124.1
+],
+"tip_px": [
+218.3,
+107.6
+],
+"tip_depth": 1.3516,
+"r_world": 0.007031033183468234,
+"len_world": 0.01863224790333715,
+"base_px": 12.95,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 1.35098,
+"px": [
+218.1,
+107.5
+],
+"tip_px": [
+218.0,
+107.3
+],
+"tip_depth": 1.35072,
+"r_world": 0.00030755774990773234,
+"len_world": 0.0003075577874496858,
+"base_px": 0.57,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2070": {
+"cam": [
+3.1911075115203857,
+1.6765260696411133,
+2.21006441116333
+],
+"House mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+213.6,
+124.1
+],
+"tip_px": [
+218.3,
+107.6
+],
+"tip_depth": 1.3516,
+"r_world": 0.007031033183468234,
+"len_world": 0.01863224790333715,
+"base_px": 12.95,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 1.3516,
+"px": [
+93.3,
+551.0
+],
+"tip_px": [
+213.7,
+123.8
+],
+"tip_depth": 1.3516,
+"r_world": 0.0027724206433185025,
+"len_world": 0.4820852734245124,
+"base_px": 5.11,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 1.3516,
+"px": [
+218.3,
+107.6
+],
+"tip_px": [
+218.2,
+107.2
+],
+"tip_depth": 1.351,
+"r_world": 0.0006989948193318779,
+"len_world": 0.0006989949006535326,
+"base_px": 1.29,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+1033.5,
+551.0
+],
+"tip_px": [
+1035.0,
+551.0
+],
+"tip_depth": 1.3516,
+"r_world": 0.0006335791419388346,
+"len_world": 0.0016789850222283162,
+"base_px": 1.17,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 1.3516,
+"px": [
+1042.7,
+523.7
+],
+"tip_px": [
+1043.2,
+521.9
+],
+"tip_depth": 1.3516,
+"r_world": 0.0007772000550910396,
+"len_world": 0.002100950364848981,
+"base_px": 1.43,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 1.3516,
+"px": [
+213.6,
+124.1
+],
+"tip_px": [
+218.3,
+107.6
+],
+"tip_depth": 1.3516,
+"r_world": 0.007031033183468234,
+"len_world": 0.01863224790333715,
+"base_px": 12.95,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 1.35098,
+"px": [
+218.1,
+107.5
+],
+"tip_px": [
+218.0,
+107.3
+],
+"tip_depth": 1.35072,
+"r_world": 0.00030755774990773234,
+"len_world": 0.0003075577874496858,
+"base_px": 0.57,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2090": {
+"cam": [
+3.233121156692505,
+1.6822960376739502,
+2.209714889526367
+],
+"House mean \u2022 head": {
+"depth": 1.32097,
+"px": [
+218.0,
+127.1
+],
+"tip_px": [
+222.6,
+110.2
+],
+"tip_depth": 1.32067,
+"r_world": 0.007031032472019294,
+"len_world": 0.01863224475490259,
+"base_px": 13.25,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 1.32876,
+"px": [
+98.1,
+562.7
+],
+"tip_px": [
+218.1,
+126.8
+],
+"tip_depth": 1.32097,
+"r_world": 0.0027724208483502206,
+"len_world": 0.4820852024285517,
+"base_px": 5.19,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 1.32067,
+"px": [
+222.6,
+110.2
+],
+"tip_px": [
+222.5,
+109.8
+],
+"tip_depth": 1.32006,
+"r_world": 0.0006989948193318779,
+"len_world": 0.0006989949006535326,
+"base_px": 1.32,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 1.32428,
+"px": [
+1055.8,
+563.4
+],
+"tip_px": [
+1057.3,
+563.4
+],
+"tip_depth": 1.32428,
+"r_world": 0.0006335791447469695,
+"len_world": 0.0016789852719149884,
+"base_px": 1.19,
+"alpha": 0.9690403342247009,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 1.32378,
+"px": [
+1065.3,
+535.6
+],
+"tip_px": [
+1065.9,
+533.7
+],
+"tip_depth": 1.32374,
+"r_world": 0.0007772000550910396,
+"len_world": 0.002100950364848981,
+"base_px": 1.46,
+"alpha": 0.8256838917732239,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 1.32097,
+"px": [
+218.0,
+127.1
+],
+"tip_px": [
+222.6,
+110.2
+],
+"tip_depth": 1.32067,
+"r_world": 0.007031032472019294,
+"len_world": 0.01863224475490259,
+"base_px": 13.25,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 1.32006,
+"px": [
+222.4,
+110.1
+],
+"tip_px": [
+222.4,
+109.9
+],
+"tip_depth": 1.31979,
+"r_world": 0.00030755774990773234,
+"len_world": 0.0003075577874496858,
+"base_px": 0.58,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2100": {
+"cam": [
+3.3253650665283203,
+1.6969181299209595,
+2.207451581954956
+],
+"House mean \u2022 head": {
+"depth": 1.25339,
+"px": [
+227.9,
+134.1
+],
+"tip_px": [
+232.6,
+116.2
+],
+"tip_depth": 1.2524,
+"r_world": 0.007031032957098125,
+"len_world": 0.01863224713453341,
+"base_px": 13.96,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 1.27902,
+"px": [
+109.2,
+589.1
+],
+"tip_px": [
+228.0,
+133.8
+],
+"tip_depth": 1.25337,
+"r_world": 0.0027724208483502206,
+"len_world": 0.4820851017301813,
+"base_px": 5.39,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 1.2524,
+"px": [
+232.6,
+116.2
+],
+"tip_px": [
+232.5,
+115.7
+],
+"tip_depth": 1.25178,
+"r_world": 0.0006989950760033194,
+"len_world": 0.0006989951713020976,
+"base_px": 1.39,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 1.26428,
+"px": [
+1108.0,
+592.2
+],
+"tip_px": [
+1109.6,
+592.2
+],
+"tip_depth": 1.26426,
+"r_world": 0.0006335791419388346,
+"len_world": 0.0016789850222283162,
+"base_px": 1.25,
+"alpha": 0.8110388517379761,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 1.26262,
+"px": [
+1118.4,
+563.3
+],
+"tip_px": [
+1119.1,
+561.4
+],
+"tip_depth": 1.26251,
+"r_world": 0.0007772000550910396,
+"len_world": 0.002100950364848981,
+"base_px": 1.53,
+"alpha": 0.44018515944480896,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 1.25339,
+"px": [
+227.9,
+134.1
+],
+"tip_px": [
+232.6,
+116.2
+],
+"tip_depth": 1.2524,
+"r_world": 0.007031032957098125,
+"len_world": 0.01863224713453341,
+"base_px": 13.96,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 1.25178,
+"px": [
+232.4,
+116.1
+],
+"tip_px": [
+232.3,
+115.9
+],
+"tip_depth": 1.25151,
+"r_world": 0.0003075577990010553,
+"len_world": 0.00030755785278711314,
+"base_px": 0.61,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2106": {
+"cam": [
+3.399265766143799,
+1.7106993198394775,
+2.204091787338257
+],
+"House mean \u2022 head": {
+"depth": 1.19884,
+"px": [
+236.3,
+140.1
+],
+"tip_px": [
+241.0,
+121.2
+],
+"tip_depth": 1.19726,
+"r_world": 0.007031033151129648,
+"len_world": 0.01863224690267196,
+"base_px": 14.6,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 1.23958,
+"px": [
+118.9,
+611.1
+],
+"tip_px": [
+236.4,
+139.7
+],
+"tip_depth": 1.19881,
+"r_world": 0.002772420950866074,
+"len_world": 0.48208512346364435,
+"base_px": 5.57,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 1.19726,
+"px": [
+241.0,
+121.2
+],
+"tip_px": [
+240.9,
+120.8
+],
+"tip_depth": 1.19663,
+"r_world": 0.0006989951166641332,
+"len_world": 0.000698995255165012,
+"base_px": 1.45,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 1.21615,
+"px": [
+1153.4,
+616.9
+],
+"tip_px": [
+1155.1,
+616.9
+],
+"tip_depth": 1.21611,
+"r_world": 0.000633579141936781,
+"len_world": 0.001678985026460294,
+"base_px": 1.3,
+"alpha": 0.6741493344306946,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 1.21351,
+"px": [
+1164.8,
+587.2
+],
+"tip_px": [
+1165.4,
+585.2
+],
+"tip_depth": 1.21333,
+"r_world": 0.0007772000550910396,
+"len_world": 0.002100950364848981,
+"base_px": 1.59,
+"alpha": 0.21035784482955933,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 1.19884,
+"px": [
+236.3,
+140.1
+],
+"tip_px": [
+241.0,
+121.2
+],
+"tip_depth": 1.19726,
+"r_world": 0.007031033151129648,
+"len_world": 0.01863224690267196,
+"base_px": 14.6,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 1.19665,
+"px": [
+240.8,
+121.1
+],
+"tip_px": [
+240.7,
+121.0
+],
+"tip_depth": 1.19637,
+"r_world": 0.0003075578582018166,
+"len_world": 0.0003075579231782487,
+"base_px": 0.64,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2112": {
+"cam": [
+3.4828076362609863,
+1.7286903858184814,
+2.1985421180725098
+],
+"House mean \u2022 head": {
+"depth": 1.13662,
+"px": [
+246.4,
+147.2
+],
+"tip_px": [
+251.1,
+127.3
+],
+"tip_depth": 1.13435,
+"r_world": 0.007031033927255687,
+"len_world": 0.018632247952150086,
+"base_px": 15.4,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 1.19543,
+"px": [
+130.8,
+636.7
+],
+"tip_px": [
+246.5,
+146.8
+],
+"tip_depth": 1.13658,
+"r_world": 0.002772420940614489,
+"len_world": 0.4820851309496147,
+"base_px": 5.77,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 1.13435,
+"px": [
+251.1,
+127.3
+],
+"tip_px": [
+251.0,
+126.8
+],
+"tip_depth": 1.13371,
+"r_world": 0.0006989948193318779,
+"len_world": 0.0006989949006535326,
+"base_px": 1.53,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 1.16161,
+"px": [
+1209.2,
+646.9
+],
+"tip_px": [
+1211.1,
+646.9
+],
+"tip_depth": 1.16156,
+"r_world": 0.0006335791419388346,
+"len_world": 0.0016789850222283162,
+"base_px": 1.36,
+"alpha": 0.5220143795013428,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 1.1578,
+"px": [
+1221.8,
+616.3
+],
+"tip_px": [
+1222.6,
+614.2
+],
+"tip_depth": 1.15754,
+"r_world": 0.0007772000550910396,
+"len_world": 0.002100950364848981,
+"base_px": 1.67,
+"alpha": 0.04696430265903473,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 1.13662,
+"px": [
+246.4,
+147.2
+],
+"tip_px": [
+251.1,
+127.3
+],
+"tip_depth": 1.13435,
+"r_world": 0.007031033927255687,
+"len_world": 0.018632247952150086,
+"base_px": 15.4,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 1.13374,
+"px": [
+250.9,
+127.2
+],
+"tip_px": [
+250.9,
+127.0
+],
+"tip_depth": 1.13346,
+"r_world": 0.00030755774990773234,
+"len_world": 0.0003075577874496858,
+"base_px": 0.68,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2118": {
+"cam": [
+3.572479248046875,
+1.751129150390625,
+2.1903817653656006
+],
+"House mean \u2022 head": {
+"depth": 1.06904,
+"px": [
+258.1,
+155.5
+],
+"tip_px": [
+262.8,
+134.2
+],
+"tip_depth": 1.06597,
+"r_world": 0.007031033215806821,
+"len_world": 0.018632247512833666,
+"base_px": 16.37,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 1.14855,
+"px": [
+144.9,
+665.1
+],
+"tip_px": [
+258.2,
+155.1
+],
+"tip_depth": 1.06898,
+"r_world": 0.002772420950866074,
+"len_world": 0.4820853193062502,
+"base_px": 6.01,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 1.06597,
+"px": [
+262.8,
+134.2
+],
+"tip_px": [
+262.7,
+133.8
+],
+"tip_depth": 1.06531,
+"r_world": 0.0006989950760033194,
+"len_world": 0.0006989951713020976,
+"base_px": 1.63,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 1.10283,
+"px": [
+1275.4,
+681.9
+],
+"tip_px": [
+1277.3,
+681.9
+],
+"tip_depth": 1.10275,
+"r_world": 0.000633579141936781,
+"len_world": 0.001678985026460294,
+"base_px": 1.43,
+"alpha": 0.3679876923561096,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 1.10185,
+"px": [
+1279.5,
+676.3
+],
+"tip_px": [
+1284.6,
+663.2
+],
+"tip_depth": 1.09974,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 11.08,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 1.06904,
+"px": [
+258.1,
+155.5
+],
+"tip_px": [
+262.8,
+134.2
+],
+"tip_depth": 1.06597,
+"r_world": 0.007031033215806821,
+"len_world": 0.018632247512833666,
+"base_px": 16.37,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 1.06536,
+"px": [
+262.6,
+134.2
+],
+"tip_px": [
+262.5,
+134.0
+],
+"tip_depth": 1.06507,
+"r_world": 0.0003075577990010553,
+"len_world": 0.00030755785278711314,
+"base_px": 0.72,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2124": {
+"cam": [
+3.664954662322998,
+1.7780671119689941,
+2.179382801055908
+],
+"House mean \u2022 head": {
+"depth": 0.99825,
+"px": [
+271.1,
+164.8
+],
+"tip_px": [
+275.9,
+142.1
+],
+"tip_depth": 0.99428,
+"r_world": 0.007031032957098125,
+"len_world": 0.018632246670810506,
+"base_px": 17.53,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 1.10076,
+"px": [
+161.1,
+695.1
+],
+"tip_px": [
+271.2,
+164.3
+],
+"tip_depth": 0.99817,
+"r_world": 0.002772420950866074,
+"len_world": 0.4820852487932619,
+"base_px": 6.27,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.99428,
+"px": [
+275.9,
+142.1
+],
+"tip_px": [
+275.7,
+141.7
+],
+"tip_depth": 0.99362,
+"r_world": 0.0006989948193318779,
+"len_world": 0.0006989949006535326,
+"base_px": 1.75,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 1.04181,
+"px": [
+1351.7,
+721.4
+],
+"tip_px": [
+1353.8,
+721.4
+],
+"tip_depth": 1.04171,
+"r_world": 0.0006335791447469695,
+"len_world": 0.0016789852719149884,
+"base_px": 1.51,
+"alpha": 0.22542287409305573,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 1.04055,
+"px": [
+1356.3,
+715.7
+],
+"tip_px": [
+1362.2,
+702.2
+],
+"tip_depth": 1.03782,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 11.73,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.99825,
+"px": [
+271.1,
+164.8
+],
+"tip_px": [
+275.9,
+142.1
+],
+"tip_depth": 0.99428,
+"r_world": 0.007031032957098125,
+"len_world": 0.018632246670810506,
+"base_px": 17.53,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.99368,
+"px": [
+275.6,
+142.1
+],
+"tip_px": [
+275.5,
+141.9
+],
+"tip_depth": 0.99339,
+"r_world": 0.00030755771380969584,
+"len_world": 0.00030755778095204026,
+"base_px": 0.77,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2130": {
+"cam": [
+3.7572309970855713,
+1.8093390464782715,
+2.165532350540161
+],
+"House mean \u2022 head": {
+"depth": 0.92617,
+"px": [
+285.5,
+175.0
+],
+"tip_px": [
+290.2,
+150.6
+],
+"tip_depth": 0.92124,
+"r_world": 0.007031033474515508,
+"len_world": 0.018632247354191625,
+"base_px": 18.89,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 1.0536,
+"px": [
+179.5,
+725.5
+],
+"tip_px": [
+285.6,
+174.5
+],
+"tip_depth": 0.92607,
+"r_world": 0.0027724207048280196,
+"len_world": 0.48208543787429964,
+"base_px": 6.55,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.92124,
+"px": [
+290.2,
+150.6
+],
+"tip_px": [
+290.0,
+150.2
+],
+"tip_depth": 0.92057,
+"r_world": 0.0006989948841350725,
+"len_world": 0.0006989949730806238,
+"base_px": 1.89,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.98032,
+"px": [
+1437.9,
+764.8
+],
+"tip_px": [
+1440.1,
+764.9
+],
+"tip_depth": 0.9802,
+"r_world": 0.0006335791447469695,
+"len_world": 0.0016789852719149884,
+"base_px": 1.61,
+"alpha": 0.10767354816198349,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.97876,
+"px": [
+1443.1,
+759.1
+],
+"tip_px": [
+1450.2,
+745.3
+],
+"tip_depth": 0.97537,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 12.47,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.92617,
+"px": [
+285.5,
+175.0
+],
+"tip_px": [
+290.2,
+150.6
+],
+"tip_depth": 0.92124,
+"r_world": 0.007031033474515508,
+"len_world": 0.018632247354191625,
+"base_px": 18.89,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.92065,
+"px": [
+289.9,
+150.7
+],
+"tip_px": [
+289.8,
+150.5
+],
+"tip_depth": 0.92035,
+"r_world": 0.00030755774990773234,
+"len_world": 0.0003075577874496858,
+"base_px": 0.83,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2136": {
+"cam": [
+3.8467295169830322,
+1.844560146331787,
+2.1490256786346436
+],
+"House mean \u2022 head": {
+"depth": 0.85448,
+"px": [
+300.9,
+186.0
+],
+"tip_px": [
+305.6,
+159.8
+],
+"tip_depth": 0.84853,
+"r_world": 0.007031032698389419,
+"len_world": 0.01863224652437169,
+"base_px": 20.48,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 1.00837,
+"px": [
+199.8,
+754.8
+],
+"tip_px": [
+301.0,
+185.5
+],
+"tip_depth": 0.85436,
+"r_world": 0.0027724206433185025,
+"len_world": 0.48208510124721543,
+"base_px": 6.84,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.84853,
+"px": [
+305.6,
+159.8
+],
+"tip_px": [
+305.4,
+159.5
+],
+"tip_depth": 0.84784,
+"r_world": 0.0006989948841350725,
+"len_world": 0.0006989949730806238,
+"base_px": 2.05,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.91987,
+"px": [
+1533.6,
+811.6
+],
+"tip_px": [
+1536.0,
+811.7
+],
+"tip_depth": 0.91972,
+"r_world": 0.000633579141936781,
+"len_world": 0.001678985026460294,
+"base_px": 1.71,
+"alpha": 0.028093336150050163,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.91798,
+"px": [
+1539.6,
+805.8
+],
+"tip_px": [
+1548.1,
+791.9
+],
+"tip_depth": 0.91389,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 13.3,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.85448,
+"px": [
+300.9,
+186.0
+],
+"tip_px": [
+305.6,
+159.8
+],
+"tip_depth": 0.84853,
+"r_world": 0.007031032698389419,
+"len_world": 0.01863224652437169,
+"base_px": 20.48,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.84795,
+"px": [
+305.3,
+160.0
+],
+"tip_px": [
+305.2,
+159.8
+],
+"tip_depth": 0.84764,
+"r_world": 0.00030755774990773234,
+"len_world": 0.0003075577874496858,
+"base_px": 0.9,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2142": {
+"cam": [
+3.931359052658081,
+1.8831522464752197,
+2.130235195159912
+],
+"House mean \u2022 head": {
+"depth": 0.78454,
+"px": [
+317.4,
+197.7
+],
+"tip_px": [
+322.0,
+169.7
+],
+"tip_depth": 0.77752,
+"r_world": 0.007031033668547017,
+"len_world": 0.018632248745360257,
+"base_px": 22.31,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.96598,
+"px": [
+222.0,
+781.5
+],
+"tip_px": [
+317.5,
+197.2
+],
+"tip_depth": 0.7844,
+"r_world": 0.0027724206433185025,
+"len_world": 0.48208510124721543,
+"base_px": 7.14,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.77752,
+"px": [
+322.0,
+169.7
+],
+"tip_px": [
+321.7,
+169.3
+],
+"tip_depth": 0.77683,
+"r_world": 0.0006989951166641332,
+"len_world": 0.000698995255165012,
+"base_px": 2.24,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.86396,
+"px": [
+1603.0,
+858.9
+],
+"tip_px": [
+1617.2,
+859.7
+],
+"tip_depth": 0.86302,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 11.11,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.85941,
+"px": [
+1645.2,
+855.2
+],
+"tip_px": [
+1655.5,
+841.4
+],
+"tip_depth": 0.85459,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 14.21,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.78454,
+"px": [
+317.4,
+197.7
+],
+"tip_px": [
+322.0,
+169.7
+],
+"tip_depth": 0.77752,
+"r_world": 0.007031033668547017,
+"len_world": 0.018632248745360257,
+"base_px": 22.31,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.77696,
+"px": [
+321.6,
+169.9
+],
+"tip_px": [
+321.5,
+169.7
+],
+"tip_depth": 0.77665,
+"r_world": 0.0003075578336551608,
+"len_world": 0.0003075578939388559,
+"base_px": 0.99,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2148": {
+"cam": [
+4.009540557861328,
+1.924384355545044,
+2.109663486480713
+],
+"House mean \u2022 head": {
+"depth": 0.71744,
+"px": [
+334.7,
+210.0
+],
+"tip_px": [
+339.2,
+180.0
+],
+"tip_depth": 0.70933,
+"r_world": 0.007031032730728008,
+"len_world": 0.018632245511503193,
+"base_px": 24.39,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.9271,
+"px": [
+245.8,
+804.2
+],
+"tip_px": [
+334.8,
+209.4
+],
+"tip_depth": 0.71728,
+"r_world": 0.0027724206433185025,
+"len_world": 0.4820851715187424,
+"base_px": 7.44,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.70933,
+"px": [
+339.2,
+180.0
+],
+"tip_px": [
+338.9,
+179.7
+],
+"tip_depth": 0.70863,
+"r_world": 0.0006989948841350725,
+"len_world": 0.0006989949730806238,
+"base_px": 2.45,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.80921,
+"px": [
+1712.6,
+908.9
+],
+"tip_px": [
+1728.0,
+910.0
+],
+"tip_depth": 0.80812,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 11.86,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.80395,
+"px": [
+1759.0,
+906.2
+],
+"tip_px": [
+1771.7,
+892.7
+],
+"tip_depth": 0.79838,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 15.19,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.71744,
+"px": [
+334.7,
+210.0
+],
+"tip_px": [
+339.2,
+180.0
+],
+"tip_depth": 0.70933,
+"r_world": 0.007031032730728008,
+"len_world": 0.018632245511503193,
+"base_px": 24.39,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.70878,
+"px": [
+338.8,
+180.3
+],
+"tip_px": [
+338.7,
+180.2
+],
+"tip_depth": 0.70847,
+"r_world": 0.0003075577744543948,
+"len_world": 0.00030755781668908867,
+"base_px": 1.08,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2154": {
+"cam": [
+4.080199241638184,
+1.9674276113510132,
+2.087888717651367
+],
+"House mean \u2022 head": {
+"depth": 0.65397,
+"px": [
+352.7,
+222.7
+],
+"tip_px": [
+357.1,
+190.7
+],
+"tip_depth": 0.64476,
+"r_world": 0.007031033183468234,
+"len_world": 0.018632247732491877,
+"base_px": 26.76,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.89205,
+"px": [
+270.9,
+821.6
+],
+"tip_px": [
+352.8,
+222.1
+],
+"tip_depth": 0.65378,
+"r_world": 0.0027724206125637435,
+"len_world": 0.482085297572796,
+"base_px": 7.74,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.64476,
+"px": [
+357.1,
+190.7
+],
+"tip_px": [
+356.8,
+190.5
+],
+"tip_depth": 0.64406,
+"r_world": 0.0006989948841350725,
+"len_world": 0.0006989949730806238,
+"base_px": 2.7,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.75817,
+"px": [
+1828.8,
+959.1
+],
+"tip_px": [
+1845.6,
+960.6
+],
+"tip_depth": 0.75695,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 12.66,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.75221,
+"px": [
+1880.2,
+957.6
+],
+"tip_px": [
+1895.8,
+944.8
+],
+"tip_depth": 0.74588,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 16.23,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.65397,
+"px": [
+352.7,
+222.7
+],
+"tip_px": [
+357.1,
+190.7
+],
+"tip_depth": 0.64476,
+"r_world": 0.007031033183468234,
+"len_world": 0.018632247732491877,
+"base_px": 26.76,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.64422,
+"px": [
+356.7,
+191.1
+],
+"tip_px": [
+356.6,
+191.0
+],
+"tip_depth": 0.64392,
+"r_world": 0.0003075577744543948,
+"len_world": 0.00030755781668908867,
+"base_px": 1.19,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2160": {
+"cam": [
+4.142731189727783,
+2.0114121437072754,
+2.0655131340026855
+],
+"House mean \u2022 head": {
+"depth": 0.59467,
+"px": [
+371.3,
+235.7
+],
+"tip_px": [
+375.5,
+201.7
+],
+"tip_depth": 0.58437,
+"r_world": 0.007031033086452474,
+"len_world": 0.018632246560981395,
+"base_px": 29.43,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.86093,
+"px": [
+297.0,
+832.7
+],
+"tip_px": [
+371.4,
+235.1
+],
+"tip_depth": 0.59446,
+"r_world": 0.002772420950866074,
+"len_world": 0.48208537436432974,
+"base_px": 8.01,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.58437,
+"px": [
+375.5,
+201.7
+],
+"tip_px": [
+375.2,
+201.6
+],
+"tip_depth": 0.58367,
+"r_world": 0.0006989948193318779,
+"len_world": 0.0006989949006535326,
+"base_px": 2.98,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.71121,
+"px": [
+1950.3,
+1008.2
+],
+"tip_px": [
+1968.7,
+1010.1
+],
+"tip_depth": 0.70984,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 13.49,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.70454,
+"px": [
+2007.4,
+1008.5
+],
+"tip_px": [
+2026.4,
+996.7
+],
+"tip_depth": 0.69747,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 17.33,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.59467,
+"px": [
+371.3,
+235.7
+],
+"tip_px": [
+375.5,
+201.7
+],
+"tip_depth": 0.58437,
+"r_world": 0.007031033086452474,
+"len_world": 0.018632246560981395,
+"base_px": 29.43,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.58386,
+"px": [
+375.1,
+202.3
+],
+"tip_px": [
+374.9,
+202.2
+],
+"tip_depth": 0.58355,
+"r_world": 0.00030755771380969584,
+"len_world": 0.00030755778095204026,
+"base_px": 1.31,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2162": {
+"cam": [
+4.1617255210876465,
+2.0261335372924805,
+2.058022975921631
+],
+"House mean \u2022 head": {
+"depth": 0.57589,
+"px": [
+377.6,
+240.1
+],
+"tip_px": [
+381.8,
+205.4
+],
+"tip_depth": 0.56524,
+"r_world": 0.007031032633712241,
+"len_world": 0.01863224620708759,
+"base_px": 30.39,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.85142,
+"px": [
+305.8,
+834.8
+],
+"tip_px": [
+377.7,
+239.4
+],
+"tip_depth": 0.57568,
+"r_world": 0.0027724207048280196,
+"len_world": 0.4820851099406008,
+"base_px": 8.1,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.56524,
+"px": [
+381.8,
+205.4
+],
+"tip_px": [
+381.4,
+205.4
+],
+"tip_depth": 0.56454,
+"r_world": 0.0006989948841350725,
+"len_world": 0.0006989949730806238,
+"base_px": 3.08,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.69649,
+"px": [
+1991.8,
+1024.1
+],
+"tip_px": [
+2010.8,
+1026.2
+],
+"tip_depth": 0.69507,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 13.78,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.68959,
+"px": [
+2050.9,
+1025.0
+],
+"tip_px": [
+2071.2,
+1013.7
+],
+"tip_depth": 0.68227,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 17.7,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.57589,
+"px": [
+377.6,
+240.1
+],
+"tip_px": [
+381.8,
+205.4
+],
+"tip_depth": 0.56524,
+"r_world": 0.007031032633712241,
+"len_world": 0.01863224620708759,
+"base_px": 30.39,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.56473,
+"px": [
+381.3,
+206.0
+],
+"tip_px": [
+381.2,
+206.0
+],
+"tip_depth": 0.56443,
+"r_world": 0.00030755774990773234,
+"len_world": 0.0003075577874496858,
+"base_px": 1.36,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2166": {
+"cam": [
+4.196944713592529,
+2.055481433868408,
+2.043117046356201
+],
+"House mean \u2022 head": {
+"depth": 0.53987,
+"px": [
+390.3,
+248.8
+],
+"tip_px": [
+394.4,
+213.0
+],
+"tip_depth": 0.52851,
+"r_world": 0.007031033377499752,
+"len_world": 0.018632247000297832,
+"base_px": 32.41,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.83363,
+"px": [
+323.7,
+836.6
+],
+"tip_px": [
+390.4,
+248.1
+],
+"tip_depth": 0.53965,
+"r_world": 0.0027724208483502206,
+"len_world": 0.48208518793957883,
+"base_px": 8.28,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.52851,
+"px": [
+394.4,
+213.0
+],
+"tip_px": [
+394.0,
+213.0
+],
+"tip_depth": 0.52782,
+"r_world": 0.0006989947761297449,
+"len_world": 0.0006989948879470247,
+"base_px": 3.29,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.66845,
+"px": [
+2075.9,
+1055.0
+],
+"tip_px": [
+2096.0,
+1057.5
+],
+"tip_depth": 0.66693,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 14.36,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.66109,
+"px": [
+2139.2,
+1057.4
+],
+"tip_px": [
+2162.4,
+1047.1
+],
+"tip_depth": 0.65328,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 18.47,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.53987,
+"px": [
+390.3,
+248.8
+],
+"tip_px": [
+394.4,
+213.0
+],
+"tip_depth": 0.52851,
+"r_world": 0.007031033377499752,
+"len_world": 0.018632247000297832,
+"base_px": 32.41,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.52802,
+"px": [
+393.9,
+213.7
+],
+"tip_px": [
+393.7,
+213.7
+],
+"tip_depth": 0.52772,
+"r_world": 0.0003075576892630285,
+"len_world": 0.0003075577452149877,
+"base_px": 1.45,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2172": {
+"cam": [
+4.2429938316345215,
+2.0988388061523438,
+2.0212206840515137
+],
+"House mean \u2022 head": {
+"depth": 0.48972,
+"px": [
+409.6,
+261.9
+],
+"tip_px": [
+413.5,
+224.4
+],
+"tip_depth": 0.47733,
+"r_world": 0.007031033086452474,
+"len_world": 0.0186322474884272,
+"base_px": 35.73,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.80986,
+"px": [
+350.6,
+833.0
+],
+"tip_px": [
+409.7,
+261.2
+],
+"tip_depth": 0.48947,
+"r_world": 0.0027724208483502206,
+"len_world": 0.4820853516649468,
+"base_px": 8.52,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.47733,
+"px": [
+413.5,
+224.4
+],
+"tip_px": [
+413.0,
+224.6
+],
+"tip_depth": 0.47665,
+"r_world": 0.0006989948841350725,
+"len_world": 0.0006989949730806238,
+"base_px": 3.64,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.62984,
+"px": [
+2203.9,
+1098.4
+],
+"tip_px": [
+2225.8,
+1101.6
+],
+"tip_depth": 0.62819,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 15.24,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.62182,
+"px": [
+2274.1,
+1103.3
+],
+"tip_px": [
+2302.1,
+1094.9
+],
+"tip_depth": 0.61331,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 19.63,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.48972,
+"px": [
+409.6,
+261.9
+],
+"tip_px": [
+413.5,
+224.4
+],
+"tip_depth": 0.47733,
+"r_world": 0.007031033086452474,
+"len_world": 0.0186322474884272,
+"base_px": 35.73,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.47687,
+"px": [
+412.9,
+225.3
+],
+"tip_px": [
+412.8,
+225.4
+],
+"tip_depth": 0.47657,
+"r_world": 0.00030755774990773234,
+"len_world": 0.0003075577874496858,
+"base_px": 1.61,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2178": {
+"cam": [
+4.281299591064453,
+2.140782117843628,
+2.00026273727417
+],
+"House mean \u2022 head": {
+"depth": 0.44419,
+"px": [
+429.0,
+274.7
+],
+"tip_px": [
+432.7,
+235.9
+],
+"tip_depth": 0.43084,
+"r_world": 0.007031032536696473,
+"len_world": 0.018632246512168455,
+"base_px": 39.4,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.78926,
+"px": [
+377.5,
+822.1
+],
+"tip_px": [
+429.1,
+273.9
+],
+"tip_depth": 0.44392,
+"r_world": 0.002772420776589121,
+"len_world": 0.4820853832991929,
+"base_px": 8.74,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.43084,
+"px": [
+432.7,
+235.9
+],
+"tip_px": [
+432.2,
+236.2
+],
+"tip_depth": 0.43017,
+"r_world": 0.0006989947151384937,
+"len_world": 0.0006989948256851323,
+"base_px": 4.04,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.59522,
+"px": [
+2332.9,
+1137.5
+],
+"tip_px": [
+2356.8,
+1141.3
+],
+"tip_depth": 0.59344,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 16.12,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.58658,
+"px": [
+2410.6,
+1145.2
+],
+"tip_px": [
+2443.9,
+1139.2
+],
+"tip_depth": 0.57741,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 20.81,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.44419,
+"px": [
+429.0,
+274.7
+],
+"tip_px": [
+432.7,
+235.9
+],
+"tip_depth": 0.43084,
+"r_world": 0.007031032536696473,
+"len_world": 0.018632246512168455,
+"base_px": 39.4,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.43041,
+"px": [
+432.1,
+237.0
+],
+"tip_px": [
+431.9,
+237.2
+],
+"tip_depth": 0.43012,
+"r_world": 0.00030755765244302395,
+"len_world": 0.0003075577156145976,
+"base_px": 1.78,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2184": {
+"cam": [
+4.312480449676514,
+2.180727481842041,
+1.9805840253829956
+],
+"House mean \u2022 head": {
+"depth": 0.40318,
+"px": [
+448.4,
+287.1
+],
+"tip_px": [
+451.9,
+247.4
+],
+"tip_depth": 0.38894,
+"r_world": 0.007031032795405185,
+"len_world": 0.018632245291844957,
+"base_px": 43.4,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.77136,
+"px": [
+403.9,
+804.2
+],
+"tip_px": [
+448.5,
+286.3
+],
+"tip_depth": 0.40289,
+"r_world": 0.0027724206433185025,
+"len_world": 0.48208510124721543,
+"base_px": 8.95,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.38894,
+"px": [
+451.9,
+247.4
+],
+"tip_px": [
+451.3,
+247.9
+],
+"tip_depth": 0.38828,
+"r_world": 0.0006989950760033194,
+"len_world": 0.0006989951713020976,
+"base_px": 4.47,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.56433,
+"px": [
+2461.5,
+1171.4
+],
+"tip_px": [
+2487.4,
+1176.0
+],
+"tip_depth": 0.56243,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 17.01,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.55511,
+"px": [
+2547.0,
+1182.3
+],
+"tip_px": [
+2586.4,
+1178.9
+],
+"tip_depth": 0.54532,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 21.99,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.40318,
+"px": [
+448.4,
+287.1
+],
+"tip_px": [
+451.9,
+247.4
+],
+"tip_depth": 0.38894,
+"r_world": 0.007031032795405185,
+"len_world": 0.018632245291844957,
+"base_px": 43.4,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.38854,
+"px": [
+451.3,
+248.7
+],
+"tip_px": [
+451.0,
+249.0
+],
+"tip_depth": 0.38825,
+"r_world": 0.0003075577990010553,
+"len_world": 0.00030755785278711314,
+"base_px": 1.97,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2190": {
+"cam": [
+4.337276935577393,
+2.2182207107543945,
+1.962428331375122
+],
+"House mean \u2022 head": {
+"depth": 0.36648,
+"px": [
+467.7,
+298.8
+],
+"tip_px": [
+470.9,
+258.8
+],
+"tip_depth": 0.35142,
+"r_world": 0.007031033668547017,
+"len_world": 0.018632248672140857,
+"base_px": 47.75,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.75573,
+"px": [
+429.7,
+780.1
+],
+"tip_px": [
+467.8,
+298.0
+],
+"tip_depth": 0.36618,
+"r_world": 0.0027724206433185025,
+"len_world": 0.48208501479631943,
+"base_px": 9.13,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.35142,
+"px": [
+470.9,
+258.8
+],
+"tip_px": [
+470.3,
+259.6
+],
+"tip_depth": 0.35078,
+"r_world": 0.0006989946503352834,
+"len_world": 0.0006989947430928175,
+"base_px": 4.95,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.53685,
+"px": [
+2588.4,
+1199.7
+],
+"tip_px": [
+2616.3,
+1205.1
+],
+"tip_depth": 0.53484,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 17.88,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.5271,
+"px": [
+2682.2,
+1214.1
+],
+"tip_px": [
+2728.0,
+1213.7
+],
+"tip_depth": 0.51675,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 23.16,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.36648,
+"px": [
+467.7,
+298.8
+],
+"tip_px": [
+470.9,
+258.8
+],
+"tip_depth": 0.35142,
+"r_world": 0.007031033668547017,
+"len_world": 0.018632248672140857,
+"base_px": 47.75,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.35106,
+"px": [
+470.2,
+260.4
+],
+"tip_px": [
+470.0,
+260.7
+],
+"tip_depth": 0.35078,
+"r_world": 0.00030755765244302395,
+"len_world": 0.0003075577156145976,
+"base_px": 2.18,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2196": {
+"cam": [
+4.356494903564453,
+2.2529373168945312,
+1.9459445476531982
+],
+"House mean \u2022 head": {
+"depth": 0.33383,
+"px": [
+486.7,
+309.8
+],
+"tip_px": [
+489.6,
+270.0
+],
+"tip_depth": 0.31805,
+"r_world": 0.007031033442176923,
+"len_world": 0.01863224917247341,
+"base_px": 52.42,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.7419,
+"px": [
+454.5,
+750.7
+],
+"tip_px": [
+486.7,
+309.0
+],
+"tip_depth": 0.33352,
+"r_world": 0.002772420489544704,
+"len_world": 0.482084929552823,
+"base_px": 9.3,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.31805,
+"px": [
+489.6,
+270.0
+],
+"tip_px": [
+489.0,
+271.0
+],
+"tip_depth": 0.31743,
+"r_world": 0.0006989948193318779,
+"len_world": 0.0006989949006535326,
+"base_px": 5.47,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.51244,
+"px": [
+2712.5,
+1222.3
+],
+"tip_px": [
+2742.6,
+1228.6
+],
+"tip_depth": 0.51034,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 18.73,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.50222,
+"px": [
+2814.9,
+1240.3
+],
+"tip_px": [
+2867.6,
+1243.1
+],
+"tip_depth": 0.49137,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 24.31,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.33383,
+"px": [
+486.7,
+309.8
+],
+"tip_px": [
+489.6,
+270.0
+],
+"tip_depth": 0.31805,
+"r_world": 0.007031033442176923,
+"len_world": 0.01863224917247341,
+"base_px": 52.42,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.31772,
+"px": [
+488.9,
+271.8
+],
+"tip_px": [
+488.6,
+272.3
+],
+"tip_depth": 0.31745,
+"r_world": 0.00030755771380969584,
+"len_world": 0.00030755778095204026,
+"base_px": 2.41,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2200": {
+"cam": [
+4.366613388061523,
+2.274434804916382,
+1.935920000076294
+],
+"House mean \u2022 head": {
+"depth": 0.31419,
+"px": [
+499.1,
+316.5
+],
+"tip_px": [
+501.8,
+277.3
+],
+"tip_depth": 0.29797,
+"r_world": 0.007031032472019294,
+"len_world": 0.018632246719623442,
+"base_px": 55.7,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.73348,
+"px": [
+470.5,
+728.6
+],
+"tip_px": [
+499.1,
+315.8
+],
+"tip_depth": 0.31386,
+"r_world": 0.0027724206433185025,
+"len_world": 0.48208491313197777,
+"base_px": 9.41,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.29797,
+"px": [
+501.8,
+277.3
+],
+"tip_px": [
+501.2,
+278.6
+],
+"tip_depth": 0.29736,
+"r_world": 0.0006989951166641332,
+"len_world": 0.000698995255165012,
+"base_px": 5.84,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.49771,
+"px": [
+2793.3,
+1234.2
+],
+"tip_px": [
+2824.9,
+1241.1
+],
+"tip_depth": 0.49555,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 19.28,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.48721,
+"px": [
+2901.5,
+1254.7
+],
+"tip_px": [
+2958.9,
+1259.8
+],
+"tip_depth": 0.47606,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 25.06,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.31419,
+"px": [
+499.1,
+316.5
+],
+"tip_px": [
+501.8,
+277.3
+],
+"tip_depth": 0.29797,
+"r_world": 0.007031032472019294,
+"len_world": 0.018632246719623442,
+"base_px": 55.7,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.29766,
+"px": [
+501.1,
+279.4
+],
+"tip_px": [
+500.8,
+279.9
+],
+"tip_depth": 0.2974,
+"r_world": 0.0003075578582018166,
+"len_world": 0.0003075579231782487,
+"base_px": 2.57,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2202": {
+"cam": [
+4.370954513549805,
+2.284675359725952,
+1.9311989545822144
+],
+"House mean \u2022 head": {
+"depth": 0.30496,
+"px": [
+505.2,
+319.7
+],
+"tip_px": [
+507.8,
+280.9
+],
+"tip_depth": 0.28854,
+"r_world": 0.007031033280483994,
+"len_world": 0.018632246536574925,
+"base_px": 57.38,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.72948,
+"px": [
+478.3,
+717.0
+],
+"tip_px": [
+505.3,
+319.0
+],
+"tip_depth": 0.30463,
+"r_world": 0.002772420889356562,
+"len_world": 0.48208497446866155,
+"base_px": 9.46,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.28854,
+"px": [
+507.8,
+280.9
+],
+"tip_px": [
+507.2,
+282.3
+],
+"tip_depth": 0.28795,
+"r_world": 0.0006989950112001426,
+"len_world": 0.0006989951192054336,
+"base_px": 6.03,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.49077,
+"px": [
+2833.1,
+1239.3
+],
+"tip_px": [
+2865.3,
+1246.4
+],
+"tip_depth": 0.48858,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 19.56,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.48014,
+"px": [
+2944.1,
+1261.0
+],
+"tip_px": [
+3003.9,
+1267.2
+],
+"tip_depth": 0.46885,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 25.43,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.30496,
+"px": [
+505.2,
+319.7
+],
+"tip_px": [
+507.8,
+280.9
+],
+"tip_depth": 0.28854,
+"r_world": 0.007031033280483994,
+"len_world": 0.018632246536574925,
+"base_px": 57.38,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.28825,
+"px": [
+507.1,
+283.1
+],
+"tip_px": [
+506.8,
+283.7
+],
+"tip_depth": 0.28799,
+"r_world": 0.0003075577990010553,
+"len_world": 0.00030755785278711314,
+"base_px": 2.66,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2208": {
+"cam": [
+4.38145112991333,
+2.313340187072754,
+1.9181889295578003
+],
+"House mean \u2022 head": {
+"depth": 0.27957,
+"px": [
+523.1,
+328.7
+],
+"tip_px": [
+525.5,
+291.5
+],
+"tip_depth": 0.2626,
+"r_world": 0.007031032536696473,
+"len_world": 0.01863224497456083,
+"base_px": 62.59,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.71813,
+"px": [
+500.8,
+680.2
+],
+"tip_px": [
+523.2,
+328.0
+],
+"tip_depth": 0.27923,
+"r_world": 0.002772420950866074,
+"len_world": 0.48208557068979907,
+"base_px": 9.61,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.2626,
+"px": [
+525.5,
+291.5
+],
+"tip_px": [
+524.8,
+293.2
+],
+"tip_depth": 0.26203,
+"r_world": 0.0006989947761297449,
+"len_world": 0.0006989948879470247,
+"base_px": 6.62,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.47152,
+"px": [
+2949.4,
+1251.0
+],
+"tip_px": [
+2983.8,
+1259.0
+],
+"tip_depth": 0.46926,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 20.35,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.46054,
+"px": [
+3069.1,
+1276.5
+],
+"tip_px": [
+3136.1,
+1286.2
+],
+"tip_depth": 0.44888,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 26.51,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.27957,
+"px": [
+523.1,
+328.7
+],
+"tip_px": [
+525.5,
+291.5
+],
+"tip_depth": 0.2626,
+"r_world": 0.007031032536696473,
+"len_world": 0.01863224497456083,
+"base_px": 62.59,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.26235,
+"px": [
+524.7,
+294.0
+],
+"tip_px": [
+524.3,
+294.7
+],
+"tip_depth": 0.2621,
+"r_world": 0.0003075576892630285,
+"len_world": 0.0003075577452149877,
+"base_px": 2.92,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2214": {
+"cam": [
+4.388726711273193,
+2.338927984237671,
+1.9068586826324463
+],
+"House mean \u2022 head": {
+"depth": 0.25735,
+"px": [
+540.3,
+336.4
+],
+"tip_px": [
+542.4,
+301.6
+],
+"tip_depth": 0.23994,
+"r_world": 0.007031033215806821,
+"len_world": 0.018632246621997566,
+"base_px": 68.0,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.7076,
+"px": [
+522.1,
+641.3
+],
+"tip_px": [
+540.4,
+335.7
+],
+"tip_depth": 0.257,
+"r_world": 0.0027724206433185025,
+"len_world": 0.48208511863398595,
+"base_px": 9.75,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.23994,
+"px": [
+542.4,
+301.6
+],
+"tip_px": [
+541.6,
+303.7
+],
+"tip_depth": 0.23939,
+"r_world": 0.0006989945232701478,
+"len_world": 0.0006989946274635604,
+"base_px": 7.25,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.45442,
+"px": [
+3060.9,
+1258.1
+],
+"tip_px": [
+3097.3,
+1267.0
+],
+"tip_depth": 0.4521,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 21.12,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.44315,
+"px": [
+3189.1,
+1287.3
+],
+"tip_px": [
+3263.4,
+1300.3
+],
+"tip_depth": 0.43118,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 27.55,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.25735,
+"px": [
+540.3,
+336.4
+],
+"tip_px": [
+542.4,
+301.6
+],
+"tip_depth": 0.23994,
+"r_world": 0.007031033215806821,
+"len_world": 0.018632246621997566,
+"base_px": 68.0,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.23972,
+"px": [
+541.5,
+304.4
+],
+"tip_px": [
+541.2,
+305.3
+],
+"tip_depth": 0.23948,
+"r_world": 0.000307557593242223,
+"len_world": 0.0003075576502771411,
+"base_px": 3.19,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2220": {
+"cam": [
+4.393454551696777,
+2.3615055084228516,
+1.8971138000488281
+],
+"House mean \u2022 head": {
+"depth": 0.23804,
+"px": [
+556.7,
+342.9
+],
+"tip_px": [
+558.5,
+311.2
+],
+"tip_depth": 0.22026,
+"r_world": 0.007031032795405185,
+"len_world": 0.018632245950819654,
+"base_px": 73.52,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.69771,
+"px": [
+541.9,
+601.4
+],
+"tip_px": [
+556.7,
+342.3
+],
+"tip_depth": 0.23768,
+"r_world": 0.002772420950866074,
+"len_world": 0.4820851703113279,
+"base_px": 9.89,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.22026,
+"px": [
+558.5,
+311.2
+],
+"tip_px": [
+557.6,
+313.7
+],
+"tip_depth": 0.21974,
+"r_world": 0.0006989949476676105,
+"len_world": 0.0006989950569435618,
+"base_px": 7.9,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.43923,
+"px": [
+3167.0,
+1261.3
+],
+"tip_px": [
+3205.4,
+1271.0
+],
+"tip_depth": 0.43686,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 21.85,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.42772,
+"px": [
+3303.4,
+1293.9
+],
+"tip_px": [
+3384.9,
+1310.4
+],
+"tip_depth": 0.4155,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 28.54,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.23804,
+"px": [
+556.7,
+342.9
+],
+"tip_px": [
+558.5,
+311.2
+],
+"tip_depth": 0.22026,
+"r_world": 0.007031032795405185,
+"len_world": 0.018632245950819654,
+"base_px": 73.52,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.22007,
+"px": [
+557.5,
+314.4
+],
+"tip_px": [
+557.1,
+315.4
+],
+"tip_depth": 0.21985,
+"r_world": 0.0003075577990010553,
+"len_world": 0.00030755785278711314,
+"base_px": 3.48,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2226": {
+"cam": [
+4.396229267120361,
+2.381190299987793,
+1.8888360261917114
+],
+"House mean \u2022 head": {
+"depth": 0.22136,
+"px": [
+572.0,
+348.2
+],
+"tip_px": [
+573.5,
+320.2
+],
+"tip_depth": 0.2033,
+"r_world": 0.007031032989436713,
+"len_world": 0.018632246731826677,
+"base_px": 79.05,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.68837,
+"px": [
+560.2,
+561.7
+],
+"tip_px": [
+572.0,
+347.7
+],
+"tip_depth": 0.221,
+"r_world": 0.0027724206433185025,
+"len_world": 0.4820849367973134,
+"base_px": 10.02,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.2033,
+"px": [
+573.5,
+320.2
+],
+"tip_px": [
+572.5,
+323.1
+],
+"tip_depth": 0.20281,
+"r_world": 0.0006989944787973449,
+"len_world": 0.0006989946160276988,
+"base_px": 8.56,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.42577,
+"px": [
+3267.1,
+1261.3
+],
+"tip_px": [
+3307.5,
+1271.7
+],
+"tip_depth": 0.42336,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 22.54,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.41407,
+"px": [
+3411.5,
+1297.3
+],
+"tip_px": [
+3499.8,
+1316.9
+],
+"tip_depth": 0.40166,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 29.48,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.22136,
+"px": [
+572.0,
+348.2
+],
+"tip_px": [
+573.5,
+320.2
+],
+"tip_depth": 0.2033,
+"r_world": 0.007031032989436713,
+"len_world": 0.018632246731826677,
+"base_px": 79.05,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.20314,
+"px": [
+572.5,
+323.7
+],
+"tip_px": [
+572.0,
+325.0
+],
+"tip_depth": 0.20293,
+"r_world": 0.0003075575325974883,
+"len_world": 0.00030755759035437863,
+"base_px": 3.77,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2232": {
+"cam": [
+4.397562026977539,
+2.398131847381592,
+1.881894826889038
+],
+"House mean \u2022 head": {
+"depth": 0.20708,
+"px": [
+586.1,
+352.3
+],
+"tip_px": [
+587.4,
+328.5
+],
+"tip_depth": 0.18881,
+"r_world": 0.007031033054113887,
+"len_world": 0.018632246731826677,
+"base_px": 84.5,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.67957,
+"px": [
+577.0,
+523.0
+],
+"tip_px": [
+586.1,
+351.8
+],
+"tip_depth": 0.20672,
+"r_world": 0.0027724206125637435,
+"len_world": 0.4820850621269795,
+"base_px": 10.15,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.18881,
+"px": [
+587.4,
+328.5
+],
+"tip_px": [
+586.3,
+331.8
+],
+"tip_depth": 0.18834,
+"r_world": 0.0006989944787973449,
+"len_world": 0.0006989946160276988,
+"base_px": 9.21,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.41388,
+"px": [
+3360.6,
+1258.9
+],
+"tip_px": [
+3402.8,
+1270.0
+],
+"tip_depth": 0.41145,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 23.19,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.40205,
+"px": [
+3512.5,
+1298.0
+],
+"tip_px": [
+3607.2,
+1320.6
+],
+"tip_depth": 0.38949,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 30.37,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.20708,
+"px": [
+586.1,
+352.3
+],
+"tip_px": [
+587.4,
+328.5
+],
+"tip_depth": 0.18881,
+"r_world": 0.007031033054113887,
+"len_world": 0.018632246731826677,
+"base_px": 84.5,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.18869,
+"px": [
+586.3,
+332.3
+],
+"tip_px": [
+585.8,
+333.8
+],
+"tip_depth": 0.18848,
+"r_world": 0.0003075575325974883,
+"len_world": 0.00030755759035437863,
+"base_px": 4.06,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2238": {
+"cam": [
+4.397885799407959,
+2.4124953746795654,
+1.8761582374572754
+],
+"House mean \u2022 head": {
+"depth": 0.195,
+"px": [
+598.9,
+355.3
+],
+"tip_px": [
+599.9,
+336.0
+],
+"tip_depth": 0.17658,
+"r_world": 0.007031033474515508,
+"len_world": 0.018632247671475706,
+"base_px": 89.74,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.67136,
+"px": [
+592.0,
+486.4
+],
+"tip_px": [
+598.9,
+355.0
+],
+"tip_depth": 0.19463,
+"r_world": 0.0027724207458343633,
+"len_world": 0.4820851249125418,
+"base_px": 10.28,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.17658,
+"px": [
+599.9,
+336.0
+],
+"tip_px": [
+598.8,
+339.7
+],
+"tip_depth": 0.17614,
+"r_world": 0.0006989948193318779,
+"len_world": 0.0006989949006535326,
+"base_px": 9.85,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.4035,
+"px": [
+3446.6,
+1254.9
+],
+"tip_px": [
+3490.4,
+1266.7
+],
+"tip_depth": 0.40104,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 23.79,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.39157,
+"px": [
+3605.3,
+1296.9
+],
+"tip_px": [
+3706.1,
+1322.1
+],
+"tip_depth": 0.37891,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 31.18,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.195,
+"px": [
+598.9,
+355.3
+],
+"tip_px": [
+599.9,
+336.0
+],
+"tip_depth": 0.17658,
+"r_world": 0.007031033474515508,
+"len_world": 0.018632247671475706,
+"base_px": 89.74,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.17648,
+"px": [
+598.7,
+340.1
+],
+"tip_px": [
+598.3,
+341.7
+],
+"tip_depth": 0.17629,
+"r_world": 0.0003075576892630285,
+"len_world": 0.0003075577452149877,
+"base_px": 4.34,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2244": {
+"cam": [
+4.397559642791748,
+2.4244463443756104,
+1.8714996576309204
+],
+"House mean \u2022 head": {
+"depth": 0.18494,
+"px": [
+610.3,
+357.4
+],
+"tip_px": [
+611.0,
+342.7
+],
+"tip_depth": 0.16642,
+"r_world": 0.007031032827743773,
+"len_world": 0.01863224721995605,
+"base_px": 94.62,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.66385,
+"px": [
+605.3,
+452.8
+],
+"tip_px": [
+610.3,
+357.1
+],
+"tip_depth": 0.18457,
+"r_world": 0.002772420817595464,
+"len_world": 0.4820852178834556,
+"base_px": 10.39,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.16642,
+"px": [
+611.0,
+342.7
+],
+"tip_px": [
+609.9,
+346.7
+],
+"tip_depth": 0.166,
+"r_world": 0.0006989948193318779,
+"len_world": 0.0006989949006535326,
+"base_px": 10.45,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.39456,
+"px": [
+3524.0,
+1250.0
+],
+"tip_px": [
+3569.3,
+1262.4
+],
+"tip_depth": 0.39209,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 24.32,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.38256,
+"px": [
+3688.9,
+1294.5
+],
+"tip_px": [
+3795.1,
+1322.2
+],
+"tip_depth": 0.36983,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 31.91,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.18494,
+"px": [
+610.3,
+357.4
+],
+"tip_px": [
+611.0,
+342.7
+],
+"tip_depth": 0.16642,
+"r_world": 0.007031032827743773,
+"len_world": 0.01863224721995605,
+"base_px": 94.62,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.16635,
+"px": [
+609.8,
+347.1
+],
+"tip_px": [
+609.3,
+348.8
+],
+"tip_depth": 0.16617,
+"r_world": 0.0003075576892630285,
+"len_world": 0.0003075577452149877,
+"base_px": 4.6,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2250": {
+"cam": [
+4.396875858306885,
+2.4341378211975098,
+1.867806077003479
+],
+"House mean \u2022 head": {
+"depth": 0.17676,
+"px": [
+620.0,
+358.7
+],
+"tip_px": [
+620.6,
+348.4
+],
+"tip_depth": 0.15818,
+"r_world": 0.007031032730728008,
+"len_world": 0.01863224593861642,
+"base_px": 99.0,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.65721,
+"px": [
+616.7,
+423.2
+],
+"tip_px": [
+620.0,
+358.5
+],
+"tip_depth": 0.17639,
+"r_world": 0.002772420950866074,
+"len_world": 0.4820853980296427,
+"base_px": 10.5,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.15818,
+"px": [
+620.6,
+348.4
+],
+"tip_px": [
+619.3,
+352.7
+],
+"tip_depth": 0.15778,
+"r_world": 0.0006989943542734816,
+"len_world": 0.0006989944603728968,
+"base_px": 11.0,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.38705,
+"px": [
+3591.5,
+1244.9
+],
+"tip_px": [
+3638.1,
+1257.7
+],
+"tip_depth": 0.38457,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 24.8,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.37502,
+"px": [
+3761.8,
+1291.6
+],
+"tip_px": [
+3872.7,
+1321.3
+],
+"tip_depth": 0.36225,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 32.56,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.17676,
+"px": [
+620.0,
+358.7
+],
+"tip_px": [
+620.6,
+348.4
+],
+"tip_depth": 0.15818,
+"r_world": 0.007031032730728008,
+"len_world": 0.01863224593861642,
+"base_px": 99.0,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.15813,
+"px": [
+619.2,
+353.0
+],
+"tip_px": [
+618.7,
+354.9
+],
+"tip_depth": 0.15796,
+"r_world": 0.0003075575080508066,
+"len_world": 0.0003075575553392651,
+"base_px": 4.84,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2256": {
+"cam": [
+4.396068096160889,
+2.441699266433716,
+1.8649805784225464
+],
+"House mean \u2022 head": {
+"depth": 0.17035,
+"px": [
+628.0,
+359.5
+],
+"tip_px": [
+628.4,
+353.0
+],
+"tip_depth": 0.15174,
+"r_world": 0.007031032536696473,
+"len_world": 0.01863224492574789,
+"base_px": 102.72,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.65161,
+"px": [
+626.0,
+398.3
+],
+"tip_px": [
+628.0,
+359.4
+],
+"tip_depth": 0.16998,
+"r_world": 0.002772420663821675,
+"len_world": 0.4820850061029324,
+"base_px": 10.59,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.15174,
+"px": [
+628.3,
+353.0
+],
+"tip_px": [
+627.0,
+357.7
+],
+"tip_depth": 0.15136,
+"r_world": 0.0006989942907408898,
+"len_world": 0.0006989943968403146,
+"base_px": 11.47,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.381,
+"px": [
+3647.7,
+1240.1
+],
+"tip_px": [
+3695.4,
+1253.4
+],
+"tip_depth": 0.37851,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 25.19,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.36894,
+"px": [
+3822.5,
+1288.6
+],
+"tip_px": [
+3937.3,
+1320.0
+],
+"tip_depth": 0.35615,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 33.09,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.17035,
+"px": [
+628.0,
+359.5
+],
+"tip_px": [
+628.4,
+353.0
+],
+"tip_depth": 0.15174,
+"r_world": 0.007031032536696473,
+"len_world": 0.01863224492574789,
+"base_px": 102.72,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.15171,
+"px": [
+627.0,
+357.9
+],
+"tip_px": [
+626.4,
+359.9
+],
+"tip_depth": 0.15155,
+"r_world": 0.0003075575080508066,
+"len_world": 0.0003075575553392651,
+"base_px": 5.05,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2262": {
+"cam": [
+4.395318508148193,
+2.447226047515869,
+1.8629491329193115
+],
+"House mean \u2022 head": {
+"depth": 0.16565,
+"px": [
+634.1,
+359.8
+],
+"tip_px": [
+634.3,
+356.6
+],
+"tip_depth": 0.14702,
+"r_world": 0.007031033118791061,
+"len_world": 0.018632247927743616,
+"base_px": 105.64,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.64726,
+"px": [
+633.1,
+379.0
+],
+"tip_px": [
+634.1,
+359.8
+],
+"tip_depth": 0.16528,
+"r_world": 0.002772420950866074,
+"len_world": 0.4820850377372012,
+"base_px": 10.66,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.14702,
+"px": [
+634.3,
+356.6
+],
+"tip_px": [
+632.9,
+361.5
+],
+"tip_depth": 0.14666,
+"r_world": 0.0006989940543995974,
+"len_world": 0.0006989941871827524,
+"base_px": 11.83,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.37645,
+"px": [
+3691.1,
+1236.1
+],
+"tip_px": [
+3739.6,
+1249.7
+],
+"tip_depth": 0.37396,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 25.49,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.36439,
+"px": [
+3869.3,
+1286.0
+],
+"tip_px": [
+3987.1,
+1318.7
+],
+"tip_depth": 0.35158,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 33.51,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.16565,
+"px": [
+634.1,
+359.8
+],
+"tip_px": [
+634.3,
+356.6
+],
+"tip_depth": 0.14702,
+"r_world": 0.007031033118791061,
+"len_world": 0.018632247927743616,
+"base_px": 105.64,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.14701,
+"px": [
+632.9,
+361.6
+],
+"tip_px": [
+632.3,
+363.7
+],
+"tip_depth": 0.14685,
+"r_world": 0.00030755738820521463,
+"len_world": 0.00030755745318174606,
+"base_px": 5.21,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2268": {
+"cam": [
+4.394764423370361,
+2.450770139694214,
+1.8616620302200317
+],
+"House mean \u2022 head": {
+"depth": 0.16263,
+"px": [
+638.1,
+360.0
+],
+"tip_px": [
+638.2,
+358.9
+],
+"tip_depth": 0.144,
+"r_world": 0.007031033183468234,
+"len_world": 0.018632247952150086,
+"base_px": 107.6,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.64433,
+"px": [
+637.8,
+366.1
+],
+"tip_px": [
+638.1,
+359.9
+],
+"tip_depth": 0.16226,
+"r_world": 0.002772420940614489,
+"len_world": 0.4820849896820898,
+"base_px": 10.71,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.144,
+"px": [
+638.2,
+358.9
+],
+"tip_px": [
+636.8,
+363.9
+],
+"tip_depth": 0.14364,
+"r_world": 0.0006989951166641332,
+"len_world": 0.000698995255165012,
+"base_px": 12.08,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.37346,
+"px": [
+3720.0,
+1233.3
+],
+"tip_px": [
+3769.1,
+1247.1
+],
+"tip_depth": 0.37098,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 25.7,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.3614,
+"px": [
+3900.5,
+1284.1
+],
+"tip_px": [
+4020.4,
+1317.7
+],
+"tip_depth": 0.3486,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 33.78,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.16263,
+"px": [
+638.1,
+360.0
+],
+"tip_px": [
+638.2,
+358.9
+],
+"tip_depth": 0.144,
+"r_world": 0.007031033183468234,
+"len_world": 0.018632247952150086,
+"base_px": 107.6,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.14399,
+"px": [
+636.7,
+364.0
+],
+"tip_px": [
+636.1,
+366.2
+],
+"tip_depth": 0.14384,
+"r_world": 0.0003075578336551608,
+"len_world": 0.0003075578939388559,
+"base_px": 5.32,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2273": {
+"cam": [
+4.394522666931152,
+2.452208995819092,
+1.8611431121826172
+],
+"House mean \u2022 head": {
+"depth": 0.1614,
+"px": [
+639.8,
+360.0
+],
+"tip_px": [
+639.8,
+359.9
+],
+"tip_depth": 0.14277,
+"r_world": 0.007031033539192678,
+"len_world": 0.01863224853790529,
+"base_px": 108.42,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.64311,
+"px": [
+639.7,
+360.7
+],
+"tip_px": [
+639.8,
+360.0
+],
+"tip_depth": 0.16102,
+"r_world": 0.002772420674073261,
+"len_world": 0.48208518793957883,
+"base_px": 10.73,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.14277,
+"px": [
+639.8,
+359.9
+],
+"tip_px": [
+638.4,
+365.0
+],
+"tip_depth": 0.14241,
+"r_world": 0.0006989950112001426,
+"len_world": 0.0006989951192054336,
+"base_px": 12.19,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.37224,
+"px": [
+3732.0,
+1232.1
+],
+"tip_px": [
+3781.3,
+1246.0
+],
+"tip_depth": 0.36975,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 25.78,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.36018,
+"px": [
+3913.5,
+1283.3
+],
+"tip_px": [
+4034.1,
+1317.3
+],
+"tip_depth": 0.34737,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 33.9,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.1614,
+"px": [
+639.8,
+360.0
+],
+"tip_px": [
+639.8,
+359.9
+],
+"tip_depth": 0.14277,
+"r_world": 0.007031033539192678,
+"len_world": 0.01863224853790529,
+"base_px": 108.42,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.14277,
+"px": [
+638.3,
+365.0
+],
+"tip_px": [
+637.7,
+367.3
+],
+"tip_depth": 0.14261,
+"r_world": 0.0003075577990010553,
+"len_world": 0.00030755785278711314,
+"base_px": 5.36,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2274": {
+"cam": [
+4.394502639770508,
+2.452329158782959,
+1.8610999584197998
+],
+"House mean \u2022 head": {
+"depth": 0.31169,
+"px": [
+640.0,
+360.1
+],
+"tip_px": [
+639.9,
+360.0
+],
+"tip_depth": 0.14272,
+"r_world": 0.0006307909008168906,
+"len_world": 0.16896587769319668,
+"base_px": 5.04,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.64301,
+"px": [
+639.9,
+360.3
+],
+"tip_px": [
+639.9,
+360.3
+],
+"tip_depth": 0.64301,
+"r_world": 1.0000000229068522e-09,
+"len_world": 9.999999558599855e-10,
+"base_px": 0.0,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.14266,
+"px": [
+639.9,
+360.0
+],
+"tip_px": [
+638.5,
+365.1
+],
+"tip_depth": 0.14231,
+"r_world": 0.0006989942907408898,
+"len_world": 0.0006989943968403146,
+"base_px": 12.19,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.37214,
+"px": [
+3733.0,
+1232.0
+],
+"tip_px": [
+3782.3,
+1246.0
+],
+"tip_depth": 0.36965,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 25.79,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.36007,
+"px": [
+3914.6,
+1283.2
+],
+"tip_px": [
+4035.3,
+1317.2
+],
+"tip_depth": 0.34727,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 33.91,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.31169,
+"px": [
+640.0,
+360.1
+],
+"tip_px": [
+639.9,
+360.0
+],
+"tip_depth": 0.14272,
+"r_world": 0.0006307909008168906,
+"len_world": 0.16896587769319668,
+"base_px": 5.04,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.14266,
+"px": [
+638.5,
+365.1
+],
+"tip_px": [
+637.9,
+367.4
+],
+"tip_depth": 0.14251,
+"r_world": 0.0003075575080508066,
+"len_world": 0.0003075575553392651,
+"base_px": 5.37,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2280": {
+"cam": [
+4.394489765167236,
+2.4524025917053223,
+1.8610734939575195
+],
+"House mean \u2022 head": {
+"depth": 0.31163,
+"px": [
+640.1,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.14266,
+"r_world": 0.0006307909008168906,
+"len_world": 0.16896587769319668,
+"base_px": 5.04,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.64294,
+"px": [
+640.0,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.64294,
+"r_world": 1.0000000229068522e-09,
+"len_world": 9.999999558599855e-10,
+"base_px": 0.0,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.1426,
+"px": [
+640.0,
+360.0
+],
+"tip_px": [
+638.6,
+365.1
+],
+"tip_depth": 0.14225,
+"r_world": 0.0006989946503352834,
+"len_world": 0.0006989947430928175,
+"base_px": 12.2,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.37207,
+"px": [
+3733.6,
+1232.0
+],
+"tip_px": [
+3783.0,
+1245.9
+],
+"tip_depth": 0.36959,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 25.79,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.36001,
+"px": [
+3915.2,
+1283.2
+],
+"tip_px": [
+4036.0,
+1317.2
+],
+"tip_depth": 0.34721,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 33.91,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.31163,
+"px": [
+640.1,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.14266,
+"r_world": 0.0006307909008168906,
+"len_world": 0.16896587769319668,
+"base_px": 5.04,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.1426,
+"px": [
+638.5,
+365.2
+],
+"tip_px": [
+637.9,
+367.4
+],
+"tip_depth": 0.14245,
+"r_world": 0.00030755765244302395,
+"len_world": 0.0003075577156145976,
+"base_px": 5.37,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2286": {
+"cam": [
+4.394489765167236,
+2.4524025917053223,
+1.8610734939575195
+],
+"House mean \u2022 head": {
+"depth": 0.31163,
+"px": [
+640.1,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.14266,
+"r_world": 0.0006307909008168906,
+"len_world": 0.16896587769319668,
+"base_px": 5.04,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.64294,
+"px": [
+640.0,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.64294,
+"r_world": 1.0000000229068522e-09,
+"len_world": 9.999999558599855e-10,
+"base_px": 0.0,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.1426,
+"px": [
+640.0,
+360.0
+],
+"tip_px": [
+638.6,
+365.1
+],
+"tip_depth": 0.14225,
+"r_world": 0.0006989946503352834,
+"len_world": 0.0006989947430928175,
+"base_px": 12.2,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.37207,
+"px": [
+3733.6,
+1232.0
+],
+"tip_px": [
+3783.0,
+1245.9
+],
+"tip_depth": 0.36959,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 25.79,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.36001,
+"px": [
+3915.2,
+1283.2
+],
+"tip_px": [
+4036.0,
+1317.2
+],
+"tip_depth": 0.34721,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 33.91,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.31163,
+"px": [
+640.1,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.14266,
+"r_world": 0.0006307909008168906,
+"len_world": 0.16896587769319668,
+"base_px": 5.04,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.1426,
+"px": [
+638.5,
+365.2
+],
+"tip_px": [
+637.9,
+367.4
+],
+"tip_depth": 0.14245,
+"r_world": 0.00030755765244302395,
+"len_world": 0.0003075577156145976,
+"base_px": 5.37,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2292": {
+"cam": [
+4.394489765167236,
+2.4524025917053223,
+1.8610734939575195
+],
+"House mean \u2022 head": {
+"depth": 0.31163,
+"px": [
+640.1,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.14266,
+"r_world": 0.0006307909008168906,
+"len_world": 0.16896587769319668,
+"base_px": 5.04,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.64294,
+"px": [
+640.0,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.64294,
+"r_world": 1.0000000229068522e-09,
+"len_world": 9.999999558599855e-10,
+"base_px": 0.0,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.1426,
+"px": [
+640.0,
+360.0
+],
+"tip_px": [
+638.5,
+365.5
+],
+"tip_depth": 0.14222,
+"r_world": 0.0007556120383670681,
+"len_world": 0.0007556121488586443,
+"base_px": 13.19,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.37207,
+"px": [
+3733.6,
+1232.0
+],
+"tip_px": [
+3783.0,
+1245.9
+],
+"tip_depth": 0.36959,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 25.79,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.36001,
+"px": [
+3915.2,
+1283.2
+],
+"tip_px": [
+4036.0,
+1317.2
+],
+"tip_depth": 0.34721,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 33.91,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.31163,
+"px": [
+640.1,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.14266,
+"r_world": 0.0006307909008168906,
+"len_world": 0.16896587769319668,
+"base_px": 5.04,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.1426,
+"px": [
+638.4,
+365.6
+],
+"tip_px": [
+637.8,
+368.0
+],
+"tip_depth": 0.14243,
+"r_world": 0.00033246927885877185,
+"len_world": 0.0003324693282807803,
+"base_px": 5.8,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2298": {
+"cam": [
+4.394489765167236,
+2.4524025917053223,
+1.8610734939575195
+],
+"House mean \u2022 head": {
+"depth": 0.31163,
+"px": [
+640.1,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.14266,
+"r_world": 0.0006307909008168906,
+"len_world": 0.16896587769319668,
+"base_px": 5.04,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.64294,
+"px": [
+640.0,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.64294,
+"r_world": 1.0000000229068522e-09,
+"len_world": 9.999999558599855e-10,
+"base_px": 0.0,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.1426,
+"px": [
+640.0,
+360.0
+],
+"tip_px": [
+638.2,
+366.6
+],
+"tip_depth": 0.14215,
+"r_world": 0.0008975749483245564,
+"len_world": 0.000897575047277671,
+"base_px": 15.67,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.37207,
+"px": [
+3733.6,
+1232.0
+],
+"tip_px": [
+3783.0,
+1245.9
+],
+"tip_depth": 0.36959,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 25.79,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.36001,
+"px": [
+3915.2,
+1283.2
+],
+"tip_px": [
+4036.0,
+1317.2
+],
+"tip_depth": 0.34721,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 33.91,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.31163,
+"px": [
+640.1,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.14266,
+"r_world": 0.0006307909008168906,
+"len_world": 0.16896587769319668,
+"base_px": 5.04,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.1426,
+"px": [
+638.1,
+366.6
+],
+"tip_px": [
+637.3,
+369.5
+],
+"tip_depth": 0.1424,
+"r_world": 0.00039493297566965956,
+"len_world": 0.00039493302964408524,
+"base_px": 6.89,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2300": {
+"cam": [
+4.394489765167236,
+2.4524025917053223,
+1.8610734939575195
+],
+"House mean \u2022 head": {
+"depth": 0.31163,
+"px": [
+640.1,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.14266,
+"r_world": 0.0006307909008168906,
+"len_world": 0.16896587769319668,
+"base_px": 5.04,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.64294,
+"px": [
+640.0,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.64294,
+"r_world": 1.0000000229068522e-09,
+"len_world": 9.999999558599855e-10,
+"base_px": 0.0,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.1426,
+"px": [
+640.0,
+360.0
+],
+"tip_px": [
+638.1,
+366.9
+],
+"tip_depth": 0.14212,
+"r_world": 0.0009464693163779707,
+"len_world": 0.0009464694261721994,
+"base_px": 16.52,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.37207,
+"px": [
+3733.6,
+1232.0
+],
+"tip_px": [
+3783.0,
+1245.9
+],
+"tip_depth": 0.36959,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 25.79,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.36001,
+"px": [
+3915.2,
+1283.2
+],
+"tip_px": [
+4036.0,
+1317.2
+],
+"tip_depth": 0.34721,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 33.91,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.31163,
+"px": [
+640.1,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.14266,
+"r_world": 0.0006307909008168906,
+"len_world": 0.16896587769319668,
+"base_px": 5.04,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.1426,
+"px": [
+638.0,
+367.0
+],
+"tip_px": [
+637.2,
+370.0
+],
+"tip_depth": 0.14239,
+"r_world": 0.0004164465618018132,
+"len_world": 0.0004164466103219828,
+"base_px": 7.27,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2304": {
+"cam": [
+4.394489765167236,
+2.4524025917053223,
+1.8610734939575195
+],
+"House mean \u2022 head": {
+"depth": 0.31163,
+"px": [
+640.1,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.14266,
+"r_world": 0.0006307909008168906,
+"len_world": 0.16896587769319668,
+"base_px": 5.04,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.64294,
+"px": [
+640.0,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.64294,
+"r_world": 1.0000000229068522e-09,
+"len_world": 9.999999558599855e-10,
+"base_px": 0.0,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.1426,
+"px": [
+640.0,
+360.0
+],
+"tip_px": [
+638.0,
+367.5
+],
+"tip_depth": 0.14209,
+"r_world": 0.0010238777672468675,
+"len_world": 0.0010238778869570695,
+"base_px": 17.87,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.37207,
+"px": [
+3733.6,
+1232.0
+],
+"tip_px": [
+3783.0,
+1245.9
+],
+"tip_depth": 0.36959,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 25.79,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.36001,
+"px": [
+3915.2,
+1283.2
+],
+"tip_px": [
+4036.0,
+1317.2
+],
+"tip_depth": 0.34721,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 33.91,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.31163,
+"px": [
+640.1,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.14266,
+"r_world": 0.0006307909008168906,
+"len_world": 0.16896587769319668,
+"base_px": 5.04,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.1426,
+"px": [
+637.9,
+367.6
+],
+"tip_px": [
+637.0,
+370.9
+],
+"tip_depth": 0.14237,
+"r_world": 0.0004505062156596944,
+"len_world": 0.00045050626938339356,
+"base_px": 7.86,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2310": {
+"cam": [
+4.394489765167236,
+2.4524025917053223,
+1.8610734939575195
+],
+"House mean \u2022 head": {
+"depth": 0.31163,
+"px": [
+640.1,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.14266,
+"r_world": 0.0006307909008168906,
+"len_world": 0.16896587769319668,
+"base_px": 5.04,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.64294,
+"px": [
+640.0,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.64294,
+"r_world": 1.0000000229068522e-09,
+"len_world": 9.999999558599855e-10,
+"base_px": 0.0,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.1426,
+"px": [
+640.0,
+360.0
+],
+"tip_px": [
+637.9,
+367.6
+],
+"tip_depth": 0.14208,
+"r_world": 0.0010348478418322619,
+"len_world": 0.0010348479156434423,
+"base_px": 18.06,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.37207,
+"px": [
+3733.6,
+1232.0
+],
+"tip_px": [
+3783.0,
+1245.9
+],
+"tip_depth": 0.36959,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 25.79,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.36001,
+"px": [
+3915.2,
+1283.2
+],
+"tip_px": [
+4036.0,
+1317.2
+],
+"tip_depth": 0.34721,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 33.91,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.31163,
+"px": [
+640.1,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.14266,
+"r_world": 0.0006307909008168906,
+"len_world": 0.16896587769319668,
+"base_px": 5.04,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.1426,
+"px": [
+637.8,
+367.7
+],
+"tip_px": [
+636.9,
+371.0
+],
+"tip_depth": 0.14237,
+"r_world": 0.00045533302095662433,
+"len_world": 0.0004553331048329669,
+"base_px": 7.95,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2316": {
+"cam": [
+4.394489765167236,
+2.4524025917053223,
+1.8610734939575195
+],
+"House mean \u2022 head": {
+"depth": 0.31163,
+"px": [
+640.1,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.14266,
+"r_world": 0.0006307909008168906,
+"len_world": 0.16896587769319668,
+"base_px": 5.04,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.64294,
+"px": [
+640.0,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.64294,
+"r_world": 1.0000000229068522e-09,
+"len_world": 9.999999558599855e-10,
+"base_px": 0.0,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.1426,
+"px": [
+640.0,
+360.0
+],
+"tip_px": [
+638.2,
+366.7
+],
+"tip_depth": 0.14214,
+"r_world": 0.0009193478646615784,
+"len_world": 0.000919347949678034,
+"base_px": 16.05,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.37207,
+"px": [
+3733.6,
+1232.0
+],
+"tip_px": [
+3783.0,
+1245.9
+],
+"tip_depth": 0.36959,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 25.79,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.36001,
+"px": [
+3915.2,
+1283.2
+],
+"tip_px": [
+4036.0,
+1317.2
+],
+"tip_depth": 0.34721,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 33.91,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.31163,
+"px": [
+640.1,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.14266,
+"r_world": 0.0006307909008168906,
+"len_world": 0.16896587769319668,
+"base_px": 5.04,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.1426,
+"px": [
+638.1,
+366.8
+],
+"tip_px": [
+637.3,
+369.8
+],
+"tip_depth": 0.1424,
+"r_world": 0.0004045130510360484,
+"len_world": 0.00040451310867246264,
+"base_px": 7.06,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2322": {
+"cam": [
+4.394489765167236,
+2.4524025917053223,
+1.8610734939575195
+],
+"House mean \u2022 head": {
+"depth": 0.31163,
+"px": [
+640.1,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.14266,
+"r_world": 0.0006307909008168906,
+"len_world": 0.16896587769319668,
+"base_px": 5.04,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.64294,
+"px": [
+640.0,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.64294,
+"r_world": 1.0000000229068522e-09,
+"len_world": 9.999999558599855e-10,
+"base_px": 0.0,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.1426,
+"px": [
+640.0,
+360.0
+],
+"tip_px": [
+638.5,
+365.7
+],
+"tip_depth": 0.14221,
+"r_world": 0.0007733028443114729,
+"len_world": 0.0007733029534238914,
+"base_px": 13.5,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.37207,
+"px": [
+3733.6,
+1232.0
+],
+"tip_px": [
+3783.0,
+1245.9
+],
+"tip_depth": 0.36959,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 25.79,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.36001,
+"px": [
+3915.2,
+1283.2
+],
+"tip_px": [
+4036.0,
+1317.2
+],
+"tip_depth": 0.34721,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 33.91,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.31163,
+"px": [
+640.1,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.14266,
+"r_world": 0.0006307909008168906,
+"len_world": 0.16896587769319668,
+"base_px": 5.04,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.1426,
+"px": [
+638.4,
+365.7
+],
+"tip_px": [
+637.7,
+368.2
+],
+"tip_depth": 0.14243,
+"r_world": 0.00034025325892191364,
+"len_world": 0.00034025330982363875,
+"base_px": 5.94,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2328": {
+"cam": [
+4.394489765167236,
+2.4524025917053223,
+1.8610734939575195
+],
+"House mean \u2022 head": {
+"depth": 0.31163,
+"px": [
+640.1,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.14266,
+"r_world": 0.0006307909008168906,
+"len_world": 0.16896587769319668,
+"base_px": 5.04,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.64294,
+"px": [
+640.0,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.64294,
+"r_world": 1.0000000229068522e-09,
+"len_world": 9.999999558599855e-10,
+"base_px": 0.0,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.1426,
+"px": [
+640.0,
+360.0
+],
+"tip_px": [
+638.6,
+365.1
+],
+"tip_depth": 0.14225,
+"r_world": 0.0006990463016705142,
+"len_world": 0.0006990464026798163,
+"base_px": 12.2,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.37207,
+"px": [
+3733.6,
+1232.0
+],
+"tip_px": [
+3783.0,
+1245.9
+],
+"tip_depth": 0.36959,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 25.79,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.36001,
+"px": [
+3915.2,
+1283.2
+],
+"tip_px": [
+4036.0,
+1317.2
+],
+"tip_depth": 0.34721,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 33.91,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.31163,
+"px": [
+640.1,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.14266,
+"r_world": 0.0006307909008168906,
+"len_world": 0.16896587769319668,
+"base_px": 5.04,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.1426,
+"px": [
+638.5,
+365.2
+],
+"tip_px": [
+637.9,
+367.4
+],
+"tip_depth": 0.14245,
+"r_world": 0.0003075803861521116,
+"len_world": 0.0003075804323541916,
+"base_px": 5.37,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2334": {
+"cam": [
+4.394489765167236,
+2.4524025917053223,
+1.8610734939575195
+],
+"House mean \u2022 head": {
+"depth": 0.31163,
+"px": [
+640.1,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.14266,
+"r_world": 0.0006307909008168906,
+"len_world": 0.16896587769319668,
+"base_px": 5.04,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.64294,
+"px": [
+640.0,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.64294,
+"r_world": 1.0000000229068522e-09,
+"len_world": 9.999999558599855e-10,
+"base_px": 0.0,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.1426,
+"px": [
+640.0,
+360.0
+],
+"tip_px": [
+638.6,
+365.1
+],
+"tip_depth": 0.14225,
+"r_world": 0.0006989946503352834,
+"len_world": 0.0006989947430928175,
+"base_px": 12.2,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.37207,
+"px": [
+3733.6,
+1232.0
+],
+"tip_px": [
+3783.0,
+1245.9
+],
+"tip_depth": 0.36959,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 25.79,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.36001,
+"px": [
+3915.2,
+1283.2
+],
+"tip_px": [
+4036.0,
+1317.2
+],
+"tip_depth": 0.34721,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 33.91,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.31163,
+"px": [
+640.1,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.14266,
+"r_world": 0.0006307909008168906,
+"len_world": 0.16896587769319668,
+"base_px": 5.04,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.1426,
+"px": [
+638.5,
+365.2
+],
+"tip_px": [
+637.9,
+367.4
+],
+"tip_depth": 0.14245,
+"r_world": 0.00030755765244302395,
+"len_world": 0.0003075577156145976,
+"base_px": 5.37,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2340": {
+"cam": [
+4.394489765167236,
+2.4524025917053223,
+1.8610734939575195
+],
+"House mean \u2022 head": {
+"depth": 0.31163,
+"px": [
+640.1,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.14266,
+"r_world": 0.0006307909008168906,
+"len_world": 0.16896587769319668,
+"base_px": 5.04,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.64294,
+"px": [
+640.0,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.64294,
+"r_world": 1.0000000229068522e-09,
+"len_world": 9.999999558599855e-10,
+"base_px": 0.0,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.1426,
+"px": [
+640.0,
+360.0
+],
+"tip_px": [
+638.6,
+365.1
+],
+"tip_depth": 0.14225,
+"r_world": 0.0006989946503352834,
+"len_world": 0.0006989947430928175,
+"base_px": 12.2,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.37207,
+"px": [
+3733.6,
+1232.0
+],
+"tip_px": [
+3783.0,
+1245.9
+],
+"tip_depth": 0.36959,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 25.79,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.36001,
+"px": [
+3915.2,
+1283.2
+],
+"tip_px": [
+4036.0,
+1317.2
+],
+"tip_depth": 0.34721,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 33.91,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.31163,
+"px": [
+640.1,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.14266,
+"r_world": 0.0006307909008168906,
+"len_world": 0.16896587769319668,
+"base_px": 5.04,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.1426,
+"px": [
+638.5,
+365.2
+],
+"tip_px": [
+637.9,
+367.4
+],
+"tip_depth": 0.14245,
+"r_world": 0.00030755765244302395,
+"len_world": 0.0003075577156145976,
+"base_px": 5.37,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+},
+"2346": {
+"cam": [
+4.394489765167236,
+2.4524025917053223,
+1.8610734939575195
+],
+"House mean \u2022 head": {
+"depth": 0.31163,
+"px": [
+640.1,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.14266,
+"r_world": 0.0006307909008168906,
+"len_world": 0.16896587769319668,
+"base_px": 5.04,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean \u2022 shaft": {
+"depth": 0.64294,
+"px": [
+640.0,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.64294,
+"r_world": 1.0000000229068522e-09,
+"len_world": 9.999999558599855e-10,
+"base_px": 0.0,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point": {
+"depth": 0.1426,
+"px": [
+640.0,
+360.0
+],
+"tip_px": [
+638.6,
+365.1
+],
+"tip_depth": 0.14225,
+"r_world": 0.0006989946503352834,
+"len_world": 0.0006989947430928175,
+"base_px": 12.2,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+},
+"Mean \u2022 head": {
+"depth": 0.37207,
+"px": [
+3733.6,
+1232.0
+],
+"tip_px": [
+3783.0,
+1245.9
+],
+"tip_depth": 0.36959,
+"r_world": 0.0038561235179052824,
+"len_world": 0.00915596097609652,
+"base_px": 25.79,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Step \u2022 original \u2022 head": {
+"depth": 0.36001,
+"px": [
+3915.2,
+1283.2
+],
+"tip_px": [
+4036.0,
+1317.2
+],
+"tip_depth": 0.34721,
+"r_world": 0.00490530088513815,
+"len_world": 0.0128042018386214,
+"base_px": 33.91,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"Arrow base | House mean \u2022 head": {
+"depth": 0.31163,
+"px": [
+640.1,
+360.0
+],
+"tip_px": [
+640.0,
+360.0
+],
+"tip_depth": 0.14266,
+"r_world": 0.0006307909008168906,
+"len_world": 0.16896587769319668,
+"base_px": 5.04,
+"alpha": 0.0,
+"hide": false,
+"visible": true
+},
+"House mean point \u2022 core": {
+"depth": 0.1426,
+"px": [
+638.5,
+365.2
+],
+"tip_px": [
+637.9,
+367.4
+],
+"tip_depth": 0.14245,
+"r_world": 0.00030755765244302395,
+"len_world": 0.0003075577156145976,
+"base_px": 5.37,
+"alpha": 1.0,
+"hide": false,
+"visible": true
+}
+}
+}
+}

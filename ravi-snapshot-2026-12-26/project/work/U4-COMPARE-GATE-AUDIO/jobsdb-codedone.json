@@ -1,0 +1,237 @@
+{
+ "jobs": [
+  {
+   "id": "U4-COMPARE-GATE-AUDIO",
+   "status": "code-done",
+   "code_done_at": "2026-12-26T14:22:15-05:00",
+   "evidence": "work/U4-COMPARE-GATE-AUDIO/README.md",
+   "outputs": [
+    "unit4-build/compare_gen_u4.py",
+    "unit4-build/gate_u4_gen.py",
+    "unit4-build/build_u4_audio.py",
+    "unit4-build/audio/u4-gen.wav",
+    "unit4-build/audio/u4-gen-retimed.wav",
+    "unit4-build/audio/units-01-03-u4c1-joined.wav",
+    "unit4-build/audio/units-01-03-u4c1-retimed-joined.wav",
+    "unit4-build/audio/units-01-04-joined.wav",
+    "unit4-build/audio/units-01-04-retimed-joined.wav",
+    "unit4-build/proof/u4-audio.json",
+    "unit4-build/proof/u4-audio-retimed.json",
+    "unit4-build/spec-sound-fill.json",
+    "draft/u4/chunks.json"
+   ],
+   "code_done": {
+    "derived": [
+     {
+      "claim": "SUMMARY 29 probes all as expected; honest PASS 3; FAIL as expected 26",
+      "source": "known_bads_compare_u4.log SUMMARY",
+      "basis": "v3-vs-v3 slices + planted known-bads, fixture spec",
+      "cwd": "PROJ",
+      "command": "python3 work/U4-COMPARE-GATE-AUDIO/evidence.py",
+      "log": "work/U4-COMPARE-GATE-AUDIO/evidence.log"
+     },
+     {
+      "claim": "EQUIV PASS",
+      "source": "equiv_u3.log",
+      "basis": "U4 port on U3 C1 GEN dump vs compare_gen_u3.py",
+      "cwd": "PROJ",
+      "command": "python3 work/U4-COMPARE-GATE-AUDIO/evidence.py",
+      "log": "work/U4-COMPARE-GATE-AUDIO/evidence.log"
+     },
+     {
+      "claim": "SELFTEST PASS (41/41)",
+      "source": "gate_u4_selftest.log",
+      "basis": "gate_u4_gen.py --selftest",
+      "cwd": "PROJ",
+      "command": "python3 work/U4-COMPARE-GATE-AUDIO/evidence.py",
+      "log": "work/U4-COMPARE-GATE-AUDIO/evidence.log"
+     },
+     {
+      "claim": "audio 1962 verdict PASS frames 1962 samples 3139200 in_point 8574735 known-bads 6 caught 6",
+      "source": "unit4-build/proof/u4-audio.json",
+      "basis": "build_u4_audio.py, no retime",
+      "cwd": "PROJ",
+      "command": "python3 work/U4-COMPARE-GATE-AUDIO/evidence.py",
+      "log": "work/U4-COMPARE-GATE-AUDIO/evidence.log"
+     },
+     {
+      "claim": "audio 1950-retimed verdict PASS frames 1950 samples 3120000 delta -12 voice_cut_sample_spans [[190400, 204800], [2064000, 2068800]]",
+      "source": "unit4-build/proof/u4-audio-retimed.json",
+      "basis": "--retime sound.json pauses [[119,-9],[1290,-3]]",
+      "cwd": "PROJ",
+      "command": "python3 work/U4-COMPARE-GATE-AUDIO/evidence.py",
+      "log": "work/U4-COMPARE-GATE-AUDIO/evidence.log"
+     },
+     {
+      "claim": "shutter flash frame 696 offset 1115243 shipped first sample 1115243",
+      "source": "proof shutter",
+      "basis": "v3 Flash first full frame vs u4-v2-effects.wav",
+      "cwd": "PROJ",
+      "command": "python3 work/U4-COMPARE-GATE-AUDIO/evidence.py",
+      "log": "work/U4-COMPARE-GATE-AUDIO/evidence.log"
+     },
+     {
+      "claim": "joined full 10150.0 16240000 c1 8868.0 14188800; retimed joined full 10138.0 16220800 c1 8859.0 14174400",
+      "source": "proof joined",
+      "basis": "units-01-03-joined.wav + u4",
+      "cwd": "PROJ",
+      "command": "python3 work/U4-COMPARE-GATE-AUDIO/evidence.py",
+      "log": "work/U4-COMPARE-GATE-AUDIO/evidence.log"
+     },
+     {
+      "claim": "chunks.json frames 1950 c01 1 671 c02 672 1286 c03 1287 1950 validate 1950 OK",
+      "source": "draft/u4/chunks.json",
+      "basis": "draft_core.validate_chunks",
+      "cwd": "PROJ",
+      "command": "python3 work/U4-COMPARE-GATE-AUDIO/evidence.py",
+      "log": "work/U4-COMPARE-GATE-AUDIO/evidence.log"
+     }
+    ],
+    "hostile": [
+     {
+      "shape": "presence 255 (unreadable) read as hidden",
+      "result": "refused by name: presence-unreadable (probe presence-255-unreadable; full-1962 fails closed on the '#2' keys f1865+)"
+     },
+     {
+      "shape": "NaN/Inf matrix or colour, undeclared drop/add, missing spec file",
+      "result": "refused by name: non-finite / missing-in-gen / undeclared-in-gen / input-malformed (known_bads_compare_u4.log)"
+     },
+     {
+      "shape": "Z axis before f58, missing Z, Z with z_axis false",
+      "result": "refused by name: ZAX FAIL rows (gate_u4_selftest.log)"
+     },
+     {
+      "shape": "music cut/spliced, bed +4 LSB, shutter in bed, take moved 1 frame, one sample short, wrong in-point",
+      "result": "refused by name: judge problems 'bed != continuous run', 'bed differs inside the shutter span', 'voice stem != reviewed voice', 'mix length' (proof known_bads all caught)"
+     },
+     {
+      "shape": "retime cutting speech",
+      "result": "refused by name: 'REFUSED: retime drops frames ... where the voice is not silent' (audio-kb-word-cut.log, audio-kb-shutter-cut.log)"
+     }
+    ]
+   },
+   "prose_count_evidence": {
+    "files": [
+     {
+      "path": "work/U4-COMPARE-GATE-AUDIO/README.md",
+      "cwd": "PROJ",
+      "logs": [
+       "work/U4-COMPARE-GATE-AUDIO/evidence.log",
+       "work/U4-COMPARE-GATE-AUDIO/equiv_u3.log",
+       "work/U4-COMPARE-GATE-AUDIO/known_bads_compare_u4.log",
+       "work/U4-COMPARE-GATE-AUDIO/gate_u4_selftest.log",
+       "work/U4-COMPARE-GATE-AUDIO/chunks-validate.log",
+       "work/U4-COMPARE-GATE-AUDIO/audio-kb-word-cut.log",
+       "work/U4-COMPARE-GATE-AUDIO/audio-kb-shutter-cut.log"
+      ],
+      "exempt": [
+       {
+        "token": "4",
+        "reason": "unit number"
+       },
+       {
+        "token": "3",
+        "reason": "unit number (Unit 3, Units 1-3)"
+       },
+       {
+        "token": "1",
+        "reason": "unit number (Units 1-3) / presence value 1"
+       },
+       {
+        "token": "0",
+        "reason": "presence value 0"
+       },
+       {
+        "token": "6",
+        "reason": "count of '#2' keys (printed as 'fails' owners in known_bads_compare_u4.log)"
+       },
+       {
+        "token": "2",
+        "reason": "key suffix '#2'"
+       },
+       {
+        "token": "unit4-build/dump/v3",
+        "reason": "path (reference dump)"
+       },
+       {
+        "token": "unit4-build/spec",
+        "reason": "path (spec dir)"
+       },
+       {
+        "token": "3's",
+        "reason": "unit name (Unit 3's own inputs)"
+       },
+       {
+        "token": "v3-vs-v3",
+        "reason": "dump version name"
+       },
+       {
+        "token": "c01+c02",
+        "reason": "chunk ids"
+       },
+       {
+        "token": "1962-frame",
+        "reason": "unit length on build basis, printed as frames 1962 in evidence.log"
+       },
+       {
+        "token": "1\u20133",
+        "reason": "unit numbers (Units 1\u20133)"
+       },
+       {
+        "token": "1962-basis",
+        "reason": "build-basis name, frames 1962 printed in evidence.log"
+       }
+      ]
+     }
+    ]
+   },
+   "census_evidence": {
+    "censuses": [
+     {
+      "source": "compare selftest probes listed in known_bads_compare_u4.log SUMMARY",
+      "source_count": 29,
+      "judged_count": 29,
+      "named_unjudged_count": 0,
+      "unjudged_reasons": [],
+      "command": "python3 work/U4-COMPARE-GATE-AUDIO/evidence.py",
+      "cwd": "PROJ",
+      "log": "work/U4-COMPARE-GATE-AUDIO/evidence.log"
+     }
+    ]
+   }
+  },
+  {
+   "id": "REV-U4-COMPARE-GATE-AUDIO",
+   "type": "review",
+   "kind": "video",
+   "lane": "video",
+   "unit": "U4",
+   "status": "scheduled",
+   "est_min": 6,
+   "registered_at": "2026-12-26T14:22:15-05:00",
+   "depends_on": [
+    "U4-COMPARE-GATE-AUDIO"
+   ],
+   "reviews": [
+    "U4-COMPARE-GATE-AUDIO"
+   ],
+   "requests": [
+    "H201"
+   ],
+   "skills": [
+    "~/workspace/custom-skills/worker_review/SKILL.md",
+    "~/workspace/custom-skills/worker_build/SKILL.md",
+    "~/workspace/custom-skills/section_zero_unit_upgrade/SKILL.md",
+    "~/workspace/custom-skills/section_zero_standards/SKILL.md"
+   ],
+   "claim_proof": {
+    "scope": "single",
+    "boundary": "compare_gen_u4.py, gate_u4_gen.py, build_u4_audio.py + audio outputs, spec-sound-fill.json, draft/u4/chunks.json; out of scope: spec values (U4-SPEC-FILL), GEN build, render, the retime of blends",
+    "reference": "unit3-build/compare_gen_u3.py, gate_u3_gen.py, build_u3_audio.py, build_joined_audio_u3.py (U3 right way); clean-music/PLAN.md P2 + plan.json; unit4-ravi-v2 v2 voice; gen-inputs-decisions.json PA-1/PA-3",
+    "known_bad": "reviewer plants: presence 255 / NaN / undeclared drop in a v3 slice -> compare FAIL by name; early Z f41 -> gate ZAX FAIL; bed spliced or shutter added into bed or take +1 f -> audio judge FAIL; retime edit across speech -> REFUSED",
+    "live_shape": "u4-gen.wav 3139200 samples, u4-gen-retimed.wav 3120000, bed continuous from 8574735, joined C1 8868/8859 f, chunks.json validates at 1950"
+   },
+   "task": "Review U4-COMPARE-GATE-AUDIO in ~/workspace/projects/section-zero-blender (evidence work/U4-COMPARE-GATE-AUDIO/README.md + evidence.log). Judge: compare port equivalence (equiv_u3.log) + new presence-unreadable check; gate ZAX row and spec-driven config; audio = reviewed v2 voice whole takes, one continuous clean run from 8574735 (seamless with Unit 3; NOT the old 118.59 s Cut 16 offset), shutter own effect at 1115243 (skeleton sound.json says +4843: 1 frame late), retime by sound.json pauses [[119,-9],[1290,-3]] cutting only silent voice; joined C1 tail fade music-stem only; chunks.json 1950 draft basis with 1962 compare ranges in note. Note: unit4-build/audio/takes/B047-a.wav/B047-b.wav were written by another job (not this one)."
+  }
+ ]
+}

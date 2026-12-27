@@ -1,0 +1,85 @@
+{
+ "verdict": "PASS",
+ "problems": [],
+ "frames": 1950,
+ "frame_delta_vs_1962": -12,
+ "samples": 3120000,
+ "in_point": {
+  "p_sample": 8574735,
+  "p_s": 178.6403,
+  "unit3_run_end": 8574735,
+  "seamless": true
+ },
+ "clean_bed_vs_formula_lsb24": null,
+ "shutter": {
+  "flash_full_frame_v3": 696,
+  "offset_1962": 1115243,
+  "shipped_effects_first_sample": 1115243,
+  "shipped_effects_match": true
+ },
+ "join_3_4": {
+  "click": {
+   "step": 0.00041115283966064453,
+   "local_p999": 0.000732283981051296,
+   "ok": true
+  },
+  "env_step_db": 0.0,
+  "recording_contiguous": true
+ },
+ "known_bads": {
+  "one sample short": "caught",
+  "bed +4 LSB edit": "caught",
+  "music cut (bed spliced 1 frame)": "caught",
+  "shutter mixed into bed": "caught",
+  "take B039.wav moved 1 frame": "caught",
+  "wrong in-point (1 s earlier run)": "caught"
+ },
+ "loudness": {
+  "lufs": -14.8,
+  "true_peak": -1.7,
+  "ok": true
+ },
+ "out_sha256": "9bf3511113be58cdc52db3b4cf3cb961c7efa90ddc1b295ed183594311280cd7"
+}
+joined {
+ "joined_1_3_segments_identical": {
+  "units_1_2_vs_film_mix": true,
+  "unit3_vs_u3_gen": true
+ },
+ "full_1_4": {
+  "path": "/home/hatch/workspace/projects/section-zero-blender/unit4-build/audio/units-01-04-retimed-joined.wav",
+  "sha256": "515726917a9d82ceb388fa2e19e2d6bec1135e2ee574afe33fdc37f717b60ba6",
+  "samples": 16220800,
+  "frames": 10138.0,
+  "subtype": "FLOAT"
+ },
+ "c1_joined": {
+  "path": "/home/hatch/workspace/projects/section-zero-blender/unit4-build/audio/units-01-03-u4c1-retimed-joined.wav",
+  "sha256": "88d4997e197df502174c0b23be2cfbd51b680c1558b92befc02e06e895bcdf20",
+  "samples": 14174400,
+  "frames": 8859.0,
+  "subtype": "FLOAT"
+ },
+ "c1_tail_fade": {
+  "method": "assemble_u1.stem_tail_fade on the tail window (music stem only, voice untouched)",
+  "fade_start_sample": 14075184,
+  "fade_len_samples": 99216,
+  "voice_residual_max": 2.9802322387695312e-08,
+  "music_last_sample_abs": 0.0,
+  "tail_len": 99216
+ },
+ "unit4_segment_identical": true,
+ "c1_equals_full_before_fade": true,
+ "join_3_4_click": {
+  "step": 0.00041115283966064453,
+  "local_p999": 0.0007293812232092023,
+  "ok": true
+ },
+ "inputs": {
+  "/home/hatch/workspace/projects/section-zero-blender/unit3-build/audio/units-01-03-joined.wav": "50c774a62e8dc872ffad041f884a9c11396d188d0c63aeb3c71d17b08697afe2",
+  "/home/hatch/workspace/projects/section-zero-blender/unit3-build/audio/u3-gen.wav": "0afb0d8dc6b02cbfb77c00f7d345384c54d47c7298df3bf2c34a4ec98e3c58a1",
+  "/home/hatch/workspace/projects/section-zero-blender/unit3-build/audio/u3-gen-music-bed.wav": "0a4313cdd7ff2b2c5df186ebe24c2fa6088fb648585f940a9a562cdbce8e091f",
+  "/home/hatch/workspace/projects/section-zero-blender/cut16-build/work/film-mix.wav": "c9edac17396cfcdbaf4d8dc173ab5e3401bf62216dea3dc7c2044b775fe42526"
+ }
+}
+rc-1950 0

@@ -1,0 +1,123 @@
+{
+ "A_pill": {
+  "candidates": 605,
+  "hue_bins": [
+   3,
+   15,
+   27,
+   33,
+   42,
+   78,
+   81,
+   219,
+   228,
+   234,
+   249,
+   258,
+   261,
+   279,
+   285,
+   291,
+   300,
+   348,
+   357
+  ],
+  "min_dE_overall": 24.5,
+  "colours": {
+   "FLOOR AREA": {
+    "colour": "#704A1C",
+    "min_dE_reserved": 24.5,
+    "closest": "focus_honey",
+    "paper_on_pill": 6.92,
+    "pill_vs_space": 2.27,
+    "pill_vs_space_bright": 2.06
+   },
+   "AGE": {
+    "colour": "#310DFF",
+    "min_dE_reserved": 30.3,
+    "closest": "size_teal",
+    "paper_on_pill": 7.05,
+    "pill_vs_space": 2.23,
+    "pill_vs_space_bright": 2.02
+   },
+   "MATERIAL": {
+    "colour": "#B80BD6",
+    "min_dE_reserved": 24.7,
+    "closest": "speed_violet",
+    "paper_on_pill": 4.58,
+    "pill_vs_space": 3.43,
+    "pill_vs_space_bright": 3.11
+   }
+  },
+  "pairwise": {
+   "FLOOR AREA vs AGE": 55.0,
+   "FLOOR AREA vs MATERIAL": 34.5,
+   "AGE vs MATERIAL": 26.3
+  },
+  "material_vs_inks": {
+   "wood_amber": 36.4,
+   "brick_rose": 27.3,
+   "stone_bluegrey": 49.1
+  }
+ },
+ "B_luminous": {
+  "candidates": 627,
+  "hue_bins": [
+   78,
+   87,
+   99,
+   105,
+   111,
+   120,
+   132,
+   141,
+   177,
+   180,
+   198,
+   207,
+   213,
+   300
+  ],
+  "min_dE_overall": 23.5,
+  "colours": {
+   "FLOOR AREA": {
+    "colour": "#BEFF26",
+    "min_dE_reserved": 25.0,
+    "closest": "size_teal_tint",
+    "text_vs_space_bright": 13.44,
+    "text_vs_space_median": 14.82
+   },
+   "AGE": {
+    "colour": "#A6FFFF",
+    "min_dE_reserved": 23.5,
+    "closest": "time_navy_tint",
+    "text_vs_space_bright": 14.09,
+    "text_vs_space_median": 15.54
+   },
+   "MATERIAL": {
+    "colour": "#FF73FF",
+    "min_dE_reserved": 23.7,
+    "closest": "speed_violet_tint",
+    "text_vs_space_bright": 7.02,
+    "text_vs_space_median": 7.74
+   }
+  },
+  "pairwise": {
+   "FLOOR AREA vs AGE": 23.9,
+   "FLOOR AREA vs MATERIAL": 74.3,
+   "AGE vs MATERIAL": 35.9
+  },
+  "material_vs_inks": {
+   "wood_amber": 24.9,
+   "brick_rose": 25.7,
+   "stone_bluegrey": 31.9
+  }
+ },
+ "reference_tints": {
+  "size_teal_tint": "#8AB3B4",
+  "time_navy_tint": "#A5AEB4",
+  "speed_violet_tint": "#B8A3CB",
+  "focus_honey_tint": "#CFA470",
+  "context_grey_tint": "#B1ACA3"
+ }
+}

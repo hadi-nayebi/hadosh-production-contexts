@@ -1,0 +1,8 @@
+u3 rc 0
+u4port rc 0
+u3 verdict PASS n_fails 0
+u4 verdict PASS n_fails 0
+judged equal per key {'matrix': True, 'presence': True, 'colour': True, 'head_geometry': True, 'camera_px': True, 'sign': True, 'finite': True, 'removed': True, 'judged_difference': True, 'channels': True, 'look': True, 'camera_lens': True}
+u4-only judged keys {'presence_readable': 2404752}
+fails equal True declared_unjudged equal True
+EQUIV PASS

@@ -1,0 +1,265 @@
+{
+ "job": "B9",
+ "seconds": 3.44,
+ "render_window": [
+  54,
+  2122
+ ],
+ "labels": {
+  "ID houseboat": {
+   "spans": [
+    {
+     "frames": [
+      54,
+      452
+     ],
+     "ref": 253,
+     "anchor": "('obj', 'Pin | houseboat')",
+     "depth_ratio": 6.7409,
+     "camera_moving_frames": 0,
+     "px_move_vs_old_max": 0.0
+    }
+   ],
+   "rotation": "rotation_quaternion",
+   "face_dev_deg_max": 0.0
+  },
+  "ID cutter": {
+   "spans": [
+    {
+     "frames": [
+      73,
+      452
+     ],
+     "ref": 262,
+     "anchor": "('obj', 'Pin | cutter')",
+     "depth_ratio": 6.7922,
+     "camera_moving_frames": 0,
+     "px_move_vs_old_max": 0.0
+    }
+   ],
+   "rotation": "rotation_quaternion",
+   "face_dev_deg_max": 0.0
+  },
+  "Follow houseboat": {
+   "spans": [
+    {
+     "frames": [
+      636,
+      1371
+     ],
+     "ref": 1003,
+     "anchor": "('obj', 'Pin | houseboat')",
+     "depth_ratio": 5.1383,
+     "camera_moving_frames": 78,
+     "px_move_vs_old_max": 1261.2
+    }
+   ],
+   "rotation": "rotation_quaternion",
+   "face_dev_deg_max": 13.271
+  },
+  "Follow cutter": {
+   "spans": [
+    {
+     "frames": [
+      636,
+      1361
+     ],
+     "ref": 998,
+     "anchor": "('obj', 'Pin | cutter')",
+     "depth_ratio": 5.4711,
+     "camera_moving_frames": 68,
+     "px_move_vs_old_max": 870.9
+    }
+   ],
+   "rotation": "rotation_quaternion",
+   "face_dev_deg_max": 8.775
+  },
+  "Use 0": {
+   "spans": [
+    {
+     "frames": [
+      1079,
+      1354
+     ],
+     "ref": 1216,
+     "anchor": "('mean', ['Pin | galleon', 'Pin | carrack', 'Pin | coracle', 'Pin | longship'])",
+     "depth_ratio": 5.8173,
+     "camera_moving_frames": 32,
+     "px_move_vs_old_max": 609.8
+    }
+   ],
+   "rotation": "rotation_quaternion",
+   "face_dev_deg_max": 5.521
+  },
+  "Use 1": {
+   "spans": [
+    {
+     "frames": [
+      1141,
+      1354
+     ],
+     "ref": 1247,
+     "anchor": "('mean', ['Pin | canoe', 'Pin | kayak', 'Pin | speedboat'])",
+     "depth_ratio": 5.6132,
+     "camera_moving_frames": 32,
+     "px_move_vs_old_max": 596.2
+    }
+   ],
+   "rotation": "rotation_quaternion",
+   "face_dev_deg_max": 5.521
+  },
+  "Use 2": {
+   "spans": [
+    {
+     "frames": [
+      1162,
+      1354
+     ],
+     "ref": 1258,
+     "anchor": "('mean', ['Pin | cutter', 'Pin | trireme', 'Pin | hovercraft'])",
+     "depth_ratio": 5.4282,
+     "camera_moving_frames": 32,
+     "px_move_vs_old_max": 568.3
+    }
+   ],
+   "rotation": "rotation_quaternion",
+   "face_dev_deg_max": 5.521
+  },
+  "Use 3": {
+   "spans": [
+    {
+     "frames": [
+      1297,
+      1354
+     ],
+     "ref": 1325,
+     "anchor": "('mean', ['Pin | houseboat', 'Pin | yacht', 'Pin | runabout'])",
+     "depth_ratio": 5.1368,
+     "camera_moving_frames": 32,
+     "px_move_vs_old_max": 567.1
+    }
+   ],
+   "rotation": "rotation_quaternion",
+   "face_dev_deg_max": 5.521
+  },
+  "Boatness": {
+   "spans": [
+    {
+     "frames": [
+      1442,
+      2122
+     ],
+     "ref": 1782,
+     "anchor": "('static', 'Boatness end')",
+     "depth_ratio": 36.9447,
+     "camera_moving_frames": 263,
+     "px_move_vs_old_max": 938.0
+    }
+   ],
+   "rotation": "rotation_quaternion",
+   "face_dev_deg_max": 4.48
+  },
+  "Destination": {
+   "spans": [
+    {
+     "frames": [
+      1363,
+      2097
+     ],
+     "ref": 1730,
+     "anchor": "('obj', 'Pin | houseboat')",
+     "depth_ratio": 11.818,
+     "camera_moving_frames": 317,
+     "px_move_vs_old_max": 803.7
+    }
+   ],
+   "rotation": "rotation_quaternion",
+   "face_dev_deg_max": 0.0
+  },
+  "Common origin": {
+   "spans": [
+    {
+     "frames": [
+      1820,
+      1894
+     ],
+     "ref": 1857,
+     "anchor": "('static', 'Distant | hearth')",
+     "depth_ratio": 0.9759,
+     "camera_moving_frames": 16,
+     "px_move_vs_old_max": 1552.2
+    }
+   ],
+   "rotation": "rotation_quaternion",
+   "face_dev_deg_max": 0.0
+  },
+  "House": {
+   "spans": [
+    {
+     "frames": [
+      1919,
+      2114
+     ],
+     "ref": 2016,
+     "anchor": "('static', 'House mean point')",
+     "depth_ratio": 52.5302,
+     "camera_moving_frames": 36,
+     "px_move_vs_old_max": 35.0
+    }
+   ],
+   "rotation": "rotation_quaternion",
+   "face_dev_deg_max": 0.0
+  },
+  "Role houseboat": {
+   "spans": [
+    {
+     "frames": [
+      225,
+      413
+     ],
+     "ref": 319,
+     "anchor": "('obj', 'houseboat | rim')",
+     "depth_ratio": 7.5663,
+     "camera_moving_frames": 0,
+     "px_move_vs_old_max": 0.0
+    }
+   ],
+   "rotation": "rotation_quaternion",
+   "face_dev_deg_max": 0.0
+  },
+  "Role cutter": {
+   "spans": [
+    {
+     "frames": [
+      270,
+      413
+     ],
+     "ref": 341,
+     "anchor": "('obj', 'cutter | rim')",
+     "depth_ratio": 7.5663,
+     "camera_moving_frames": 0,
+     "px_move_vs_old_max": 0.0
+    }
+   ],
+   "rotation": "rotation_quaternion",
+   "face_dev_deg_max": 0.0
+  },
+  "Voyage": {
+   "spans": [
+    {
+     "frames": [
+      1207,
+      1356
+     ],
+     "ref": 1281,
+     "anchor": "('obj', 'liner | rim')",
+     "depth_ratio": 5.5234,
+     "camera_moving_frames": 34,
+     "px_move_vs_old_max": 685.6
+    }
+   ],
+   "rotation": "rotation_quaternion",
+   "face_dev_deg_max": 6.421
+  }
+ }
+}

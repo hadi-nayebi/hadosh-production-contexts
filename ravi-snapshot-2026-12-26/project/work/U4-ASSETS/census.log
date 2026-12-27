@@ -1,0 +1,23 @@
+dump objects 1376
+census rows 1376
+classified 1376 unjudged 0
+bucket deleted 100
+bucket excluded 141
+bucket rigged_assets 39
+bucket static_set 636
+bucket u4_props 459
+bucket unit_camera 1
+in u4_props 459 excluded kit_built 141 linked set 636 dictionary rigged_assets 39 camera 1 deleted leftover 100
+sum check 1376
+clear plate copies not carried 33
+fine leader roots excluded 13
+boat arrow rigs excluded 13 Vector | canoe Vector | carrack Vector | coracle Vector | cutter Vector | galleon Vector | houseboat Vector | hovercraft Vector | kayak Vector | longship Vector | runabout Vector | speedboat Vector | trireme Vector | yacht
+library kept (extract proof) 459 fade materials 127 fade properties 459 look inputs 131 look params 391 look materials 79 arrow leader materials 15 arrow only fake user 2
+camera parent cleared B040 | B040 | Photograph | Flash
+set reparented 6
+speed axis world_loc [0.1, -0.58, 0.102]
+speed axis scale x keys [(57, 0.0), (58, 1.0), (87, 1.0), (489, 1.0), (538, 0.33), (1313, 0.33), (1325, 0.001), (1326, 0.0)]
+v3 grid root scale x keys [(53, 1.0), (88, 1.0), (94, 0.0)]
+v3 sign copy visible frames 0 group static_set
+source sha256 e6ecc3aafe98557c0d0aa69472a14cc98b487729cd687cd3354fb0f38dc24901
+U4-ASSETS CENSUS PASS 1376 = 1376

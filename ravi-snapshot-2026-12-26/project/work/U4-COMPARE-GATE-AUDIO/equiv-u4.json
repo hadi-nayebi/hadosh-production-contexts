@@ -1,0 +1,40 @@
+{
+ "job": "U4-COMPARE",
+ "verdict": "PASS",
+ "n_fails": 0,
+ "frames": [
+  1,
+  842
+ ],
+ "gen_sha256": "223247883094b84466d0b9aa7f58e9466c2c4cedb4026b6fc30b1a72de104b53",
+ "ref_source_sha256": "a61a5be80de42cdcf7fe87afacce37402bce094fe0b8551ccb2f9c2fd44a3c7a",
+ "judged": {
+  "matrix": 634381,
+  "presence": 828528,
+  "colour": 634555,
+  "head_geometry": 174,
+  "camera_px": 10592,
+  "presence_readable": 2404752,
+  "sign": 7578,
+  "finite": 1300791,
+  "removed": 2,
+  "judged_difference": 0,
+  "channels": 296384,
+  "look": 550668,
+  "camera_lens": 3368
+ },
+ "declared_unjudged": {
+  "entries": [
+   "emphasis-on-word",
+   "exit-shrink-14f",
+   "text-face-constraint"
+  ],
+  "channel_owner_missing": 0,
+  "look_absent_gen": 193,
+  "look_unmapped_gen": 28,
+  "look_unmapped_ref": 274,
+  "sz_fade_gen": 28
+ },
+ "camera_worst_px": 0.027775313607786005,
+ "fails": []
+}

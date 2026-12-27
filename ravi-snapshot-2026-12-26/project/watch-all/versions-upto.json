@@ -1,0 +1,69 @@
+{
+  "_note": "Owned by upto.py (joined film Unit 1..N). Edit one 'file' line to swap a newer unit version. versions.json (the Units 1-6 assemble.sh input) is separate and not touched by upto.py. last_unit = highest unit number in that file.",
+  "units": [
+    {
+      "label": "Units 1-2 (locked FINAL v2)",
+      "last_unit": 2,
+      "chapters": [
+        {
+          "title": "Unit 1",
+          "offset_frames": 0
+        },
+        {
+          "title": "Unit 2",
+          "offset_frames": 1356
+        }
+      ],
+      "file": "units-01-02-final/Units-01-02-FINAL-v2.mp4",
+      "frames": 4104
+    },
+    {
+      "label": "Unit 3 v6",
+      "last_unit": 3,
+      "chapters": [
+        {
+          "title": "Unit 3",
+          "offset_frames": 0
+        }
+      ],
+      "file": "unit3-ravi-v3/deliver/Unit-03-Ravi-v6.mp4",
+      "frames": 4084
+    },
+    {
+      "label": "Unit 4 v5",
+      "last_unit": 4,
+      "chapters": [
+        {
+          "title": "Unit 4",
+          "offset_frames": 0
+        }
+      ],
+      "file": "unit4-ravi-v2/deliver/Unit-04-Ravi-v5.mp4",
+      "frames": 1962
+    },
+    {
+      "label": "Unit 5 v7-Ab (line A, pending Hadi pick)",
+      "last_unit": 5,
+      "chapters": [
+        {
+          "title": "Unit 5",
+          "offset_frames": 0
+        }
+      ],
+      "file": "unit5-ravi-v2/deliver/Unit-05-Ravi-v7-Ab.mp4",
+      "frames": 3236
+    },
+    {
+      "label": "Unit 6 v5b",
+      "last_unit": 6,
+      "chapters": [
+        {
+          "title": "Unit 6",
+          "offset_frames": 0
+        }
+      ],
+      "file": "unit6-ravi-v2/deliver/Unit-06-Ravi-v5b.mp4",
+      "frames": 2346
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+ "items": [
+  {
+   "name": "spec_eval composition expectation",
+   "where": "kit/spec_eval.py + kit/check_expect.composition_targets",
+   "root_class": "A",
+   "classification": "RETIRE",
+   "register_jobs": [
+    "REV-U3-C1-INPUTS",
+    "KIT-SPEC-EVAL-DELTA",
+    "REV-KIT-SPEC-EVAL-DELTA"
+   ],
+   "effect": "false failure 353/408"
+  },
+  {
+   "name": "camera_expected layer (new 23:02)",
+   "where": "kit/check_expect.composition_targets",
+   "root_class": "A",
+   "classification": "RETIRE",
+   "register_jobs": [],
+   "effect": "model on model, created tonight"
+  },
+  {
+   "name": "chk_camera straight dolly",
+   "where": "kit/selftest_checks.py",
+   "root_class": "A",
+   "classification": "RETIRE",
+   "register_jobs": [
+    "KIT-SELFTEST-CHECKS-OFF-BLENDER",
+    "KIT-CHECK-CAMERA-CURVED-RAIL"
+   ],
+   "effect": "false failure f1022"
+  },
+  {
+   "name": "placement parentinv no transpose",
+   "where": "kit/check_expect.placement_problems",
+   "root_class": "A",
+   "classification": "REPLACE",
+   "register_jobs": [
+    "U3-SPEC-MERGE-2",
+    "KIT-CHECK-EXPECT-MPI-TRANSPOSE"
+   ],
+   "effect": "false failure 4 objects"
+  },
+  {
+   "name": "selftest name census / preflight vocab",
+   "where": "kit/selftest_checks.py, kit/preflight_build.py",
+   "root_class": "C",
+   "classification": "REPLACE",
+   "register_jobs": [
+    "KIT-CONSUMERS-ARROW-LAYER",
+    "KIT-PREFLIGHT-ARROW-GRAPH",
+    "KIT-PREFLIGHT-CHUNK-ALLOW"
+   ],
+   "effect": "false failures 68+63; 248-262 preflight rows"
+  },
+  {
+   "name": "dryrun fake bpy",
+   "where": "kit/dryrun_build.py, kit/check_fake_bpy.py, fixtures",
+   "root_class": "B",
+   "classification": "RETIRE",
+   "register_jobs": [
+    "KIT-DRYRUN-SCANNER-ARROWS",
+    "REV-KIT-DRYRUN-SCANNER-ARROWS",
+    "KIT-WIRE-ARROW-LAYER"
+   ],
+   "effect": "blind spot: identity matrices"
+  },
+  {
+   "name": "preflight",
+   "where": "kit/preflight_build.py",
+   "root_class": "B",
+   "classification": "RETIRE",
+   "register_jobs": [
+    "KIT-PREFLIGHT-ARROW-GRAPH",
+    "REV-KIT-SELFTEST-CHECKS-OFF-BLENDER"
+   ],
+   "effect": "gate stack"
+  },
+  {
+   "name": "eval_fcurve port",
+   "where": "kit/sparse_keys.py",
+   "root_class": "F",
+   "classification": "KEEP",
+   "register_jobs": [
+    "KIT-EVAL-FCURVE-EXACT"
+   ],
+   "effect": "authoring; prove vs dump"
+  },
+  {
+   "name": "fade_value / eval_problems",
+   "where": "kit/fades.py",
+   "root_class": "F",
+   "classification": "KEEP",
+   "register_jobs": [],
+   "effect": "values from Blender"
+  },
+  {
+   "name": "generated libraries no rebuild dependency",
+   "where": "kit/assets/*.blend, unit3-build/assets/u3_props.blend",
+   "root_class": "D",
+   "classification": "REPLACE",
+   "register_jobs": [
+    "KIT-WIRE-ARROW-LAYER"
+   ],
+   "effect": "missed fault: stale grid.blend ~17 h"
+  },
+  {
+   "name": "camera rig fit",
+   "where": "unit3-build/fit_cam_rig_u3.py",
+   "root_class": "F",
+   "classification": "KEEP",
+   "register_jobs": [],
+   "effect": "authoring, proven by compare"
+  },
+  {
+   "name": "film checks projection",
+   "where": "unit3-build/check_screen_floors.py, check_text_overlap.py, check_label_inframe.py",
+   "root_class": "G",
+   "classification": "KEEP",
+   "register_jobs": [],
+   "effect": "reads dump; prove projection once"
+  }
+ ],
+ "unwritten_requirements": [
+  {
+   "req": "B033/Flash re-parent to built camera",
+   "found": "2026-12-25T20:34",
+   "in_consumer": "2026-12-25T22:32:59",
+   "consumer": "U3-GEN-BUILD",
+   "gap_h": 2.0,
+   "note": "blocks C1 save from 22:59, still open 23:12"
+  },
+  {
+   "req": "Hadi 21:19 no CI/gate before Blender",
+   "found": "2026-12-25T21:19",
+   "in_consumer": "2026-12-25T23:00",
+   "consumer": "U3-GEN-BUILD",
+   "gap_h": 1.7
+  },
+  {
+   "req": "rebuild grid.blend after grid_asset.py",
+   "found": "2026-12-25T05:03",
+   "in_consumer": null,
+   "consumer": "none",
+   "gap_h": 17,
+   "note": "found 22:07"
+  },
+  {
+   "req": "spec_fill_reconcile follows 21:53 merge",
+   "found": "2026-12-25T21:53",
+   "in_consumer": null,
+   "consumer": "skill/owner job",
+   "gap_h": 1.3
+  },
+  {
+   "req": "K6 arrow-logic expectation follows spec fill",
+   "found": "2026-12-25T21:31",
+   "in_consumer": null,
+   "consumer": "arrow-logic test",
+   "gap_h": null
+  },
+  {
+   "req": "<out>.preflight.log wiring",
+   "found": "2026-12-25T22:31",
+   "in_consumer": "2026-12-25T22:45",
+   "consumer": "skill",
+   "gap_h": 0.2
+  }
+ ],
+ "counter_example": "fake-user arrow materials written same minute 21:18",
+ "counts": {
+  "RETIRE": 5,
+  "REPLACE": 3,
+  "KEEP": 4,
+  "unwritten": 6
+ },
+ "scan": "scan.json (119 files, 74 matching)"
+}

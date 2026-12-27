@@ -1,0 +1,90 @@
+1c1,23
+< """U3-GEN-BUILD: every-frame compare of the Unit 3 GEN scene against the Blender-produced v6 dump.
+---
+> """U4-COMPARE-GATE-AUDIO: every-frame compare of the Unit 4 GEN scene against the Blender-produced v3 dump.
+> 
+> Ported from unit3-build/compare_gen_u3.py (Unit 3 as built, U3-COMPARE-HARDEN-2) -- same model,
+> same hardening; only the unit-specific inputs change:
+>   * reference = unit4-build/dump/v3 (Picture-04-Ravi-v3.blend, 1,962 frames), spec dir =
+>     unit4-build/spec (override with --spec DIR; the pin passes the same args as Unit 3's).
+>   * every spec file the compare reads (intended-differences, leaders, arrows, boats_map, sets,
+>     look) and the reference sdna-<ref>.json are loaded inside the input guard: a missing or
+>     malformed one refuses by name (input-malformed), never a traceback.
+>   * boat arrowhead names (v3 'Arrowhead.0NN' -> GEN 'Arrowhead | <boat>') are DERIVED from the
+>     reference dump's own parentage (sdna-<ref>.json: parent == 'Head | <boat>') for every boat in
+>     arrows.json map_arrows, instead of Unit 3's typed table (v3 adds the cutter, Arrowhead.015,
+>     and Arrowhead/.001/.014 are axis heads, not boat heads). Every map_arrows boat must get exactly
+>     one mapping (FAIL by name); a drawn v3 Arrowhead.NNN with no mapping FAILs by name.
+>   * the reference header's `unreadable` channels (10, all from f1865, C3 only) are NOT exempted:
+>     a GEN range touching them FAILs closed by name (non-finite / channel), so C3 needs an owner
+>     decision; C1/C2 never touch them.
+> 
+> Usage: python3 unit4-build/compare_gen_u4.py DUMPDIR --gen gen --ref unit4-build/dump/v3 --out PROOF.json
+> Exit 0 = PASS, 1 = FAIL.
+> 
+> --- Unit 3 model notes (unchanged; read 'v6' as the reference dump, here v3) ---
+> U3-GEN-BUILD: every-frame compare of the Unit 3 GEN scene against the Blender-produced v6 dump.
+74c96
+< SPEC = os.path.join(ROOT, 'unit3-build', 'spec')
+---
+> SPEC = os.path.join(ROOT, 'unit4-build', 'spec')   # --spec overrides (main sets the global)
+214a237
+>     ap.add_argument('--spec', default=None, help='spec dir (default unit4-build/spec)')
+215a239,241
+>     global SPEC
+>     if a.spec:
+>         SPEC = os.path.abspath(a.spec)
+220a247,257
+>         _ls = json.load(open(os.path.join(SPEC, 'leaders.json')))
+>         arrows = json.load(open(os.path.join(SPEC, 'arrows.json')))
+>         _bm = json.load(open(os.path.join(SPEC, 'boats_map.json')))['boats']
+>         hub = json.load(open(os.path.join(SPEC, 'sets.json')))['grid']['instance']['origin']
+>         _rd, _rb = os.path.split(ref_prefix)
+>         ref_sdna = json.load(open(os.path.join(_rd, 'sdna-%s.json' % _rb)))['objects']
+>         if not isinstance(ref_sdna, dict):
+>             raise ValueError('sdna objects is not an object')
+>         hist = {x['id']: x for x in arrows['history_axis']}
+>         map_items = {x['id']: x for x in arrows['map_arrows']['items']}
+>         boats_map = {b['boat']: b for b in _bm}
+222c259
+<         proof = {'job': 'U3-COMPARE', 'verdict': 'FAIL', 'n_fails': 1, 'frames': [0, 0],
+---
+>         proof = {'job': 'U4-COMPARE', 'verdict': 'FAIL', 'n_fails': 1, 'frames': [0, 0],
+228c265
+<         print('U3-COMPARE FAIL input-malformed', exc)
+---
+>         print('U4-COMPARE FAIL input-malformed', exc)
+262d298
+<     _ls = json.load(open(os.path.join(SPEC, 'leaders.json')))
+368,369d403
+<     arrows = json.load(open(os.path.join(SPEC, 'arrows.json')))
+<     hist = {x['id']: x for x in arrows['history_axis']}
+378,388c412,419
+<     BOAT_BUILT_NAMES = {
+<         'Arrowhead.002': 'Arrowhead | galleon', 'Arrowhead.003': 'Arrowhead | yacht',
+<         'Arrowhead.004': 'Arrowhead | runabout', 'Arrowhead.005': 'Arrowhead | canoe',
+<         'Arrowhead.006': 'Arrowhead | kayak', 'Arrowhead.007': 'Arrowhead | coracle',
+<         'Arrowhead.008': 'Arrowhead | longship', 'Arrowhead.009': 'Arrowhead | trireme',
+<         'Arrowhead.010': 'Arrowhead | carrack', 'Arrowhead.011': 'Arrowhead | hovercraft',
+<         'Arrowhead.012': 'Arrowhead | houseboat', 'Arrowhead.013': 'Arrowhead | speedboat',
+<     }
+<     map_items = {x['id']: x for x in arrows['map_arrows']['items']}
+<     boats_map = {b['boat']: b for b in json.load(open(os.path.join(SPEC, 'boats_map.json')))['boats']}
+<     hub = json.load(open(os.path.join(SPEC, 'sets.json')))['grid']['instance']['origin']
+---
+>     # U4: derived from the reference dump's parentage, never typed (rule 1); only boats the
+>     # spec builds as map arrows are mapped.
+>     BOAT_BUILT_NAMES = {}
+>     for _k, _o in sorted(ref_sdna.items()):
+>         _par = _o.get('parent') if isinstance(_o, dict) else None
+>         if (re.fullmatch(r'Arrowhead(\.\d+)?', _k) and isinstance(_par, str)
+>                 and _par.startswith('Head | ') and _par[len('Head | '):] in map_items):
+>             BOAT_BUILT_NAMES[_k] = 'Arrowhead | ' + _par[len('Head | '):]
+844c875
+<     proof = {'job': 'U3-COMPARE', 'verdict': verdict, 'n_fails': int(len(fails)),
+---
+>     proof = {'job': 'U4-COMPARE', 'verdict': verdict, 'n_fails': int(len(fails)),
+852c883
+<     print('U3-COMPARE', verdict, 'fails', len(fails), 'frames', gf0, gf1, 'judged', judged,
+---
+>     print('U4-COMPARE', verdict, 'fails', len(fails), 'frames', gf0, gf1, 'judged', judged,

@@ -1,0 +1,13 @@
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5-s3-b13.blend"
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/v5-prep/atomic/b11_drum_world.py", line 235, in <module>
+    main()
+  File "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/v5-prep/atomic/b11_drum_world.py", line 157, in main
+    assert dp <= floor_p and dq <= 1e-5 and ds <= k * 1e-6 + 1e-9, f'{n}: not world-still on pinned frames ({dp:.3g}, {dq:.3g}, {ds:.3g}; floor {floor_p:.3g})'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Drum 1 housing: not world-still on pinned frames (3.81e-05, 5.76e-05, 0; floor 1.49e-05)
+
+Error: script failed, file: 'unit6-ravi-v2/v5-prep/atomic/b11_drum_world.py', exiting.
+
+Blender quit

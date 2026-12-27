@@ -1,0 +1,926 @@
+{
+ "files": [
+  {
+   "file": "kit/arrow_layer.py",
+   "lines": 1035,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "kit/arrow_pair.py",
+   "lines": 223,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "kit/arrow_seat.py",
+   "lines": 261,
+   "bpy": false,
+   "hits": {
+    "transform_compose": 1
+   }
+  },
+  {
+   "file": "kit/arrows.py",
+   "lines": 1428,
+   "bpy": false,
+   "hits": {
+    "transform_compose": 1,
+    "fcurve_eval": 1,
+    "camera_model": 1
+   }
+  },
+  {
+   "file": "kit/asset_place.py",
+   "lines": 260,
+   "bpy": false,
+   "hits": {
+    "transform_compose": 4,
+    "fcurve_eval": 8,
+    "visibility_model": 2,
+    "asset_gen": 1
+   }
+  },
+  {
+   "file": "kit/audio.py",
+   "lines": 332,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "kit/blend_census.py",
+   "lines": 388,
+   "bpy": false,
+   "hits": {
+    "transform_compose": 6
+   }
+  },
+  {
+   "file": "kit/build_unit.py",
+   "lines": 946,
+   "bpy": true,
+   "hits": {
+    "transform_compose": 5,
+    "fcurve_eval": 8,
+    "camera_model": 2,
+    "visibility_model": 4,
+    "asset_gen": 1
+   }
+  },
+  {
+   "file": "kit/build_workshop_set.py",
+   "lines": 116,
+   "bpy": true,
+   "hits": {
+    "asset_gen": 2
+   }
+  },
+  {
+   "file": "kit/catalogue_allow.py",
+   "lines": 26,
+   "bpy": false,
+   "hits": {
+    "transform_compose": 2
+   }
+  },
+  {
+   "file": "kit/check_expect.py",
+   "lines": 1525,
+   "bpy": false,
+   "hits": {
+    "transform_compose": 14,
+    "camera_model": 8,
+    "visibility_model": 3
+   }
+  },
+  {
+   "file": "kit/check_fake_bpy.py",
+   "lines": 730,
+   "bpy": false,
+   "hits": {
+    "fake_bpy": 4
+   }
+  },
+  {
+   "file": "kit/check_set.py",
+   "lines": 155,
+   "bpy": true,
+   "hits": {
+    "asset_gen": 2
+   }
+  },
+  {
+   "file": "kit/chunk_scope.py",
+   "lines": 461,
+   "bpy": false,
+   "hits": {
+    "visibility_model": 3
+   }
+  },
+  {
+   "file": "kit/ci.py",
+   "lines": 1175,
+   "bpy": false,
+   "hits": {
+    "fake_bpy": 1
+   }
+  },
+  {
+   "file": "kit/ci_snapshot.py",
+   "lines": 321,
+   "bpy": false,
+   "hits": {
+    "asset_gen": 1
+   }
+  },
+  {
+   "file": "kit/cpulock.py",
+   "lines": 177,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "kit/dryrun_build.py",
+   "lines": 3274,
+   "bpy": false,
+   "hits": {
+    "transform_compose": 1,
+    "fcurve_eval": 26,
+    "fake_bpy": 77,
+    "asset_gen": 18
+   }
+  },
+  {
+   "file": "kit/dump_node_sockets.py",
+   "lines": 96,
+   "bpy": true,
+   "hits": {
+    "fake_bpy": 3
+   }
+  },
+  {
+   "file": "kit/encode.py",
+   "lines": 178,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "kit/eval_state.py",
+   "lines": 330,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "kit/exits.py",
+   "lines": 89,
+   "bpy": false,
+   "hits": {
+    "fcurve_eval": 3
+   }
+  },
+  {
+   "file": "kit/fades.py",
+   "lines": 648,
+   "bpy": false,
+   "hits": {
+    "fcurve_eval": 5
+   }
+  },
+  {
+   "file": "kit/film_frame.py",
+   "lines": 349,
+   "bpy": false,
+   "hits": {
+    "transform_compose": 1
+   }
+  },
+  {
+   "file": "kit/gen_bpy_api.py",
+   "lines": 54,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "kit/grid_asset.py",
+   "lines": 799,
+   "bpy": false,
+   "hits": {
+    "transform_compose": 1,
+    "fcurve_eval": 7,
+    "camera_model": 1,
+    "visibility_model": 2,
+    "asset_gen": 2
+   }
+  },
+  {
+   "file": "kit/ink_dash.py",
+   "lines": 167,
+   "bpy": false,
+   "hits": {
+    "transform_compose": 1,
+    "fcurve_eval": 8
+   }
+  },
+  {
+   "file": "kit/labels.py",
+   "lines": 506,
+   "bpy": false,
+   "hits": {
+    "fcurve_eval": 4,
+    "camera_model": 1
+   }
+  },
+  {
+   "file": "kit/leader_rig.py",
+   "lines": 454,
+   "bpy": false,
+   "hits": {
+    "transform_compose": 3
+   }
+  },
+  {
+   "file": "kit/light_to_cycles.py",
+   "lines": 288,
+   "bpy": true,
+   "hits": {}
+  },
+  {
+   "file": "kit/motion.py",
+   "lines": 90,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "kit/origin_grid.py",
+   "lines": 1233,
+   "bpy": false,
+   "hits": {
+    "transform_compose": 1,
+    "camera_model": 1
+   }
+  },
+  {
+   "file": "kit/origins.py",
+   "lines": 30,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "kit/preflight_build.py",
+   "lines": 2737,
+   "bpy": false,
+   "hits": {
+    "transform_compose": 1,
+    "fcurve_eval": 16,
+    "camera_model": 5,
+    "asset_gen": 3
+   }
+  },
+  {
+   "file": "kit/qa.py",
+   "lines": 87,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "kit/render_preset.py",
+   "lines": 84,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "kit/retime_scene.py",
+   "lines": 169,
+   "bpy": true,
+   "hits": {
+    "fcurve_eval": 8,
+    "asset_gen": 1
+   }
+  },
+  {
+   "file": "kit/rig_control.py",
+   "lines": 139,
+   "bpy": false,
+   "hits": {
+    "fcurve_eval": 4
+   }
+  },
+  {
+   "file": "kit/rigs.py",
+   "lines": 302,
+   "bpy": false,
+   "hits": {
+    "transform_compose": 1,
+    "fcurve_eval": 4,
+    "camera_model": 14
+   }
+  },
+  {
+   "file": "kit/selftest.py",
+   "lines": 67,
+   "bpy": true,
+   "hits": {}
+  },
+  {
+   "file": "kit/selftest_arrows.py",
+   "lines": 309,
+   "bpy": true,
+   "hits": {}
+  },
+  {
+   "file": "kit/selftest_asset_place.py",
+   "lines": 65,
+   "bpy": true,
+   "hits": {
+    "asset_gen": 3
+   }
+  },
+  {
+   "file": "kit/selftest_builder_verify.py",
+   "lines": 368,
+   "bpy": false,
+   "hits": {
+    "camera_model": 5,
+    "fake_bpy": 7,
+    "asset_gen": 1
+   }
+  },
+  {
+   "file": "kit/selftest_checks.py",
+   "lines": 1341,
+   "bpy": false,
+   "hits": {
+    "transform_compose": 1,
+    "camera_model": 3,
+    "visibility_model": 2
+   }
+  },
+  {
+   "file": "kit/selftest_encode_splice.py",
+   "lines": 124,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "kit/selftest_eval_state.py",
+   "lines": 178,
+   "bpy": true,
+   "hits": {}
+  },
+  {
+   "file": "kit/selftest_eval_state_plain.py",
+   "lines": 126,
+   "bpy": false,
+   "hits": {
+    "fake_bpy": 1
+   }
+  },
+  {
+   "file": "kit/selftest_fades.py",
+   "lines": 715,
+   "bpy": false,
+   "hits": {
+    "fcurve_eval": 18,
+    "fake_bpy": 19
+   }
+  },
+  {
+   "file": "kit/selftest_grid_asset.py",
+   "lines": 243,
+   "bpy": false,
+   "hits": {
+    "fcurve_eval": 1,
+    "asset_gen": 1
+   }
+  },
+  {
+   "file": "kit/selftest_labels.py",
+   "lines": 253,
+   "bpy": true,
+   "hits": {
+    "camera_model": 2
+   }
+  },
+  {
+   "file": "kit/selftest_leader_fade.py",
+   "lines": 230,
+   "bpy": false,
+   "hits": {
+    "fcurve_eval": 13,
+    "fake_bpy": 4
+   }
+  },
+  {
+   "file": "kit/selftest_loudness.py",
+   "lines": 43,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "kit/selftest_origin_grid.py",
+   "lines": 319,
+   "bpy": true,
+   "hits": {
+    "camera_model": 1,
+    "fake_bpy": 1
+   }
+  },
+  {
+   "file": "kit/selftest_overlap_stable.py",
+   "lines": 123,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "kit/selftest_presence.py",
+   "lines": 218,
+   "bpy": false,
+   "hits": {
+    "fcurve_eval": 4,
+    "visibility_model": 2,
+    "fake_bpy": 3
+   }
+  },
+  {
+   "file": "kit/selftest_sparse_keys.py",
+   "lines": 300,
+   "bpy": false,
+   "hits": {
+    "fcurve_eval": 14,
+    "fake_bpy": 1
+   }
+  },
+  {
+   "file": "kit/sparse_keys.py",
+   "lines": 558,
+   "bpy": false,
+   "hits": {
+    "fcurve_eval": 13
+   }
+  },
+  {
+   "file": "kit/spec_eval.py",
+   "lines": 412,
+   "bpy": false,
+   "hits": {
+    "transform_compose": 13,
+    "camera_model": 9,
+    "visibility_model": 2
+   }
+  },
+  {
+   "file": "kit/style.py",
+   "lines": 112,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "kit/test_arrow_layer.py",
+   "lines": 598,
+   "bpy": false,
+   "hits": {
+    "fake_bpy": 1,
+    "asset_gen": 2
+   }
+  },
+  {
+   "file": "kit/test_arrow_logic.py",
+   "lines": 1172,
+   "bpy": false,
+   "hits": {
+    "transform_compose": 3,
+    "fake_bpy": 5
+   }
+  },
+  {
+   "file": "kit/test_chunk_scope.py",
+   "lines": 283,
+   "bpy": false,
+   "hits": {
+    "asset_gen": 1
+   }
+  },
+  {
+   "file": "kit/test_ci_render_detect.py",
+   "lines": 298,
+   "bpy": false,
+   "hits": {
+    "visibility_model": 1
+   }
+  },
+  {
+   "file": "kit/test_ci_snapshot.py",
+   "lines": 415,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "kit/test_ci_tiers.py",
+   "lines": 161,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "kit/test_cpulock.py",
+   "lines": 345,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "kit/test_selftest_info.py",
+   "lines": 205,
+   "bpy": false,
+   "hits": {
+    "fake_bpy": 6,
+    "asset_gen": 2
+   }
+  },
+  {
+   "file": "kit/test_spec_eval_delta.py",
+   "lines": 82,
+   "bpy": false,
+   "hits": {
+    "transform_compose": 7
+   }
+  },
+  {
+   "file": "kit/test_staging_imports.py",
+   "lines": 679,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "kit/test_unit1_regression.py",
+   "lines": 34,
+   "bpy": true,
+   "hits": {}
+  },
+  {
+   "file": "kit/timing.py",
+   "lines": 52,
+   "bpy": false,
+   "hits": {
+    "fcurve_eval": 2
+   }
+  },
+  {
+   "file": "kit/world_sizing.py",
+   "lines": 431,
+   "bpy": false,
+   "hits": {
+    "transform_compose": 3
+   }
+  },
+  {
+   "file": "unit3-build/add_arrow_materials.py",
+   "lines": 330,
+   "bpy": false,
+   "hits": {
+    "asset_gen": 3
+   }
+  },
+  {
+   "file": "unit3-build/boats_map_fill.py",
+   "lines": 330,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "unit3-build/build_joined_audio_u3.py",
+   "lines": 175,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "unit3-build/build_u3_audio.py",
+   "lines": 110,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "unit3-build/census_screen_floors.py",
+   "lines": 159,
+   "bpy": false,
+   "hits": {
+    "asset_gen": 3
+   }
+  },
+  {
+   "file": "unit3-build/check_cam_rig_u3.py",
+   "lines": 74,
+   "bpy": false,
+   "hits": {
+    "camera_model": 9
+   }
+  },
+  {
+   "file": "unit3-build/check_exit_phrase.py",
+   "lines": 137,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "unit3-build/check_label_inframe.py",
+   "lines": 645,
+   "bpy": false,
+   "hits": {
+    "fake_bpy": 1
+   }
+  },
+  {
+   "file": "unit3-build/check_screen_floors.py",
+   "lines": 862,
+   "bpy": false,
+   "hits": {
+    "camera_model": 1
+   }
+  },
+  {
+   "file": "unit3-build/check_text_overlap.py",
+   "lines": 461,
+   "bpy": false,
+   "hits": {
+    "camera_model": 1,
+    "visibility_model": 1
+   }
+  },
+  {
+   "file": "unit3-build/check_u3_assets.py",
+   "lines": 201,
+   "bpy": false,
+   "hits": {
+    "transform_compose": 1,
+    "fake_bpy": 1,
+    "asset_gen": 3
+   }
+  },
+  {
+   "file": "unit3-build/compare_extras2.py",
+   "lines": 396,
+   "bpy": false,
+   "hits": {
+    "transform_compose": 5,
+    "fake_bpy": 1
+   }
+  },
+  {
+   "file": "unit3-build/diff_v6_v9.py",
+   "lines": 126,
+   "bpy": false,
+   "hits": {
+    "transform_compose": 1
+   }
+  },
+  {
+   "file": "unit3-build/dump_u3_extras.py",
+   "lines": 96,
+   "bpy": true,
+   "hits": {
+    "transform_compose": 8
+   }
+  },
+  {
+   "file": "unit3-build/dump_u3_geometry.py",
+   "lines": 143,
+   "bpy": false,
+   "hits": {
+    "transform_compose": 4
+   }
+  },
+  {
+   "file": "unit3-build/extract_spec_u3.py",
+   "lines": 654,
+   "bpy": false,
+   "hits": {
+    "transform_compose": 2,
+    "camera_model": 1,
+    "asset_gen": 3
+   }
+  },
+  {
+   "file": "unit3-build/extract_u3_props.py",
+   "lines": 362,
+   "bpy": false,
+   "hits": {
+    "transform_compose": 5,
+    "asset_gen": 2
+   }
+  },
+  {
+   "file": "unit3-build/fit_cam_rig_u3.py",
+   "lines": 317,
+   "bpy": false,
+   "hits": {
+    "fcurve_eval": 1,
+    "camera_model": 20
+   }
+  },
+  {
+   "file": "unit3-build/hub_height.py",
+   "lines": 364,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "unit3-build/make_spec_fill_map.py",
+   "lines": 281,
+   "bpy": false,
+   "hits": {
+    "transform_compose": 2,
+    "camera_model": 1
+   }
+  },
+  {
+   "file": "unit3-build/merge_spec_u3.py",
+   "lines": 402,
+   "bpy": false,
+   "hits": {
+    "transform_compose": 14,
+    "camera_model": 6,
+    "visibility_model": 1,
+    "asset_gen": 1
+   }
+  },
+  {
+   "file": "unit3-build/read_keys_u3.py",
+   "lines": 229,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "unit3-build/screen_floors_geom.py",
+   "lines": 126,
+   "bpy": false,
+   "hits": {
+    "fcurve_eval": 1
+   }
+  },
+  {
+   "file": "unit3-build/sdna_u3.py",
+   "lines": 430,
+   "bpy": false,
+   "hits": {
+    "transform_compose": 3,
+    "asset_gen": 1
+   }
+  },
+  {
+   "file": "unit3-build/smoke_u3_assets.py",
+   "lines": 50,
+   "bpy": true,
+   "hits": {}
+  },
+  {
+   "file": "unit3-build/test_dump_extras2.py",
+   "lines": 496,
+   "bpy": false,
+   "hits": {
+    "transform_compose": 6,
+    "fake_bpy": 6,
+    "asset_gen": 5
+   }
+  },
+  {
+   "file": "unit3-build/test_exit_phrase.py",
+   "lines": 160,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "unit3-build/test_hub_height.py",
+   "lines": 224,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "unit3-build/test_label_inframe.py",
+   "lines": 605,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "unit3-build/test_merge_spec_u3.py",
+   "lines": 103,
+   "bpy": false,
+   "hits": {
+    "transform_compose": 3
+   }
+  },
+  {
+   "file": "unit3-build/test_read_keys_u3.py",
+   "lines": 149,
+   "bpy": false,
+   "hits": {
+    "asset_gen": 17
+   }
+  },
+  {
+   "file": "unit3-build/test_screen_floors.py",
+   "lines": 561,
+   "bpy": false,
+   "hits": {
+    "asset_gen": 1
+   }
+  },
+  {
+   "file": "unit3-build/test_text_overlap.py",
+   "lines": 446,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "unit3-build/timeline_classify.py",
+   "lines": 232,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "unit3-build/proof/spec_fill_mutants.py",
+   "lines": 51,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "unit3-build/proof/spec_fill_reconcile.py",
+   "lines": 61,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "draft/assemble_draft.py",
+   "lines": 253,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "draft/chunk_stills.py",
+   "lines": 287,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "draft/draft_core.py",
+   "lines": 660,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "draft/draft_preset.py",
+   "lines": 71,
+   "bpy": true,
+   "hits": {}
+  },
+  {
+   "file": "draft/film_gate.py",
+   "lines": 843,
+   "bpy": false,
+   "hits": {
+    "camera_model": 1
+   }
+  },
+  {
+   "file": "draft/pin_compare.py",
+   "lines": 124,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "draft/probe_rev_h2b.py",
+   "lines": 12,
+   "bpy": false,
+   "hits": {}
+  },
+  {
+   "file": "draft/probe_rev_p1b.py",
+   "lines": 29,
+   "bpy": false,
+   "hits": {
+    "asset_gen": 3
+   }
+  },
+  {
+   "file": "draft/selftest_draft.py",
+   "lines": 1814,
+   "bpy": false,
+   "hits": {
+    "fake_bpy": 2,
+    "asset_gen": 46
+   }
+  },
+  {
+   "file": "draft/test_chunk_stills.py",
+   "lines": 222,
+   "bpy": false,
+   "hits": {
+    "asset_gen": 1
+   }
+  },
+  {
+   "file": "draft/trace_open.py",
+   "lines": 95,
+   "bpy": false,
+   "hits": {}
+  }
+ ],
+ "known_missing": []
+}
