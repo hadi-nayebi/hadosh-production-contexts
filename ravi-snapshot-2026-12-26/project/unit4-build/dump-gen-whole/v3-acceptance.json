@@ -1,0 +1,27 @@
+{
+ "label": "v3",
+ "verdict": "PASS",
+ "fails": [],
+ "shape": "constant-fac-0",
+ "covered_layer": "ViewLayer",
+ "uncovered_layer": null,
+ "out_of_dump_fac_change_intervals": [],
+ "out_of_dump_frames": 0,
+ "unreadable": {
+  "B001 | LLM#2|body_hash": "KeyError@f1865: 'B001 | LLM#2'",
+  "B007 | Google#2|body_hash": "KeyError@f1865: 'B007 | Google#2'",
+  "Echo | opening#2|bevel_start": "KeyError@f1865: 'Echo | opening#2'",
+  "Echo | opening#2|bevel_end": "KeyError@f1865: 'Echo | opening#2'",
+  "Echo | fork#2|bevel_start": "KeyError@f1865: 'Echo | fork#2'",
+  "Echo | fork#2|bevel_end": "KeyError@f1865: 'Echo | fork#2'",
+  "Echo | fork.001#2|bevel_start": "KeyError@f1865: 'Echo | fork.001#2'",
+  "Echo | fork.001#2|bevel_end": "KeyError@f1865: 'Echo | fork.001#2'",
+  "Echo | junction#2|bevel_start": "KeyError@f1865: 'Echo | junction#2'",
+  "Echo | junction#2|bevel_end": "KeyError@f1865: 'Echo | junction#2'"
+ },
+ "unproven": [
+  "Python side effects outside frame/render handlers: text blocks registered as modules (dump records text names and lengths only, not use_module), add-ons, driver-namespace functions"
+ ],
+ "verify_job": null,
+ "boundary": "Mix Fac constant 0 (unlinked, unkeyed) with Image 1 = ViewLayer and ViewLayer excluding the Dissolve collection: the Clear copies never reach the picture on any frame; the evaluated dump covers the whole picture"
+}
