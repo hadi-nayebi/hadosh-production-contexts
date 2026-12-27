@@ -1,0 +1,14 @@
+cpulock: normal waited 10.0s
+U3-COMPARE PASS fails 0 frames 1 842 judged {'matrix': 634381, 'presence': 820950, 'colour': 634555, 'head_geometry': 174, 'camera_px': 10592, 'finite': 1300791, 'removed': 2} camera worst px 0.027775313607786005
+FILM CHECK u3 c01 every-frame-compare: PASS (rc 0)
+efc_rc=0
+cpulock: normal waited 25.7s
+G0 PASS provenance: depsgraph, nothing unevaluated, 842 frames x 1582 keys
+G8 PASS Origin grid | Grid • size and history upright on 744 drawn frames: worst signed axis error 0.0000 deg (limit 0.1), min det 1.000, worst XY scale ratio 1.0000
+G9 PASS hub [0.1, -0.58, 0.1442]; judged grid origin 744 f, Rod | B023 EARLIER plane 105 f, Arrowhead | B023 EARLIER plane 105 f, Rod | B023 RECENT plane 69 f, Arrowhead | B023 RECENT plane 69 f; all within 0.0001 u
+G10 PASS grid present while subject f104-842 (window f104-4084 from spec appear 98 + alpha rise 6, leave 4108 - exit 24): alpha>=0.9 scale>=0.8488; every frame
+G11 PASS no Rim card drawn in f1-842: no card subject in this chunk range
+FONT PASS desk words omitted by spec; dump carries no desk-word objects, no desk_words library
+OVERALL PASS
+FILM CHECK u3 c01 unit-gate: PASS (rc 0)
+gate_rc=0

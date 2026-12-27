@@ -1,0 +1,16 @@
+PASS frames 281 step3 1-841 281 f_0001.png..f_0841.png
+PASS manifest fresh (incl. u3_props a81f68da) []
+PASS pin fresh (script+5 inputs) []
+PASS pin pinned_by this job U3-REBIND-C01-BEAD
+PASS film check draft-frames PASS bound to manifest+blend PASS
+PASS film check every-frame-compare PASS bound to manifest+blend PASS
+PASS film check unit-gate PASS bound to manifest+blend PASS
+PASS dump header binds rebuilt blend, frames 1-842, nothing unevaluated 223247883094 [1, 842]
+PASS bead undrawn in c01: Shimmer bead | speedboat | rim drawn frames 0
+PASS bead undrawn in c01: Shimmer bead | speedboat | core drawn frames 0
+PASS delivered C5 frozen Unit-03-C5-draft.mp4 b31cc73c7bb6
+PASS delivered C5 frozen Units-01-02-03C1C2C3C4C5-joined-draft.mp4 e3131006f2a9
+PASS delivered C5 frozen Unit-03-C5-still-f2968.png bd0e7da995e0
+PASS hostile mutated pin input refused by name ['unit3-build/spec/arrows.json']
+PASS hostile pre-fix library hash in manifest refused by name ['/home/hatch/workspace/projects/section-zero-blender/unit3-build/assets/u3_props.blend']
+ALL OK
