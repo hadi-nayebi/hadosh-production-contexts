@@ -1,0 +1,1763 @@
+{
+ "_status": "merged U6-SPEC-MERGE Dec 26 2026: live entries preserved, staged full-scope (GEN 1-2323) entries unioned, axis-dash fill entries present, facing rotation entries declared; owned TODO rows name their job",
+ "must_fix": {
+  "MF1": "applied in spec: one hub O fleet shaft origins, grid local world Z-up",
+  "MF2": "applied: grid window 1-1916, house grid removed",
+  "MF3": "applied in extract when in scope: house hidden until GEN 1892, entrance alpha compressed/shifted (mf3_alpha, 74 library objects + house arrows drawn_runs clamped); Home drawings alpha10 on cluster GEN 2150",
+  "MF4": "applied: 9 leaders excluded, declared removed",
+  "MF5": "applied: Follow/Voyage/Destination/Boatness labels grow-from-dot when in scope; FONT world-placed",
+  "MF6": "applied: light sweep rebuilt as two kit glow_runs with fades (step original GEN 1843-1871, house mean GEN 1873-1894; U6-LIGHT-SWEEP, Hadi call build recommended, flag); mean edge fade owner U6-ARROW-EXTRAS; Outside hull gone with MF4 leaders",
+  "MF7": "applied: map B via kit.timing.remap_fn, cuts 93f inserts 70f",
+  "MF8": "applied: drums world-placed sparse refit; >=8px card clearance owner U6-PROPS-LIB",
+  "MF9": "rig preserved verbatim from U6-CAM-RIG fill GEN 1-1319 (-25deg orbit) when --camera-rig-fill given; C3/C4 extension owner U6-CAM-RIG-C34",
+  "MF10": "applied: drum-engraved FONT rotation restored sparse-refit from dump; label FONT facing declared spec/u6-facing.json (9 labels, kit L6e_facing Damped Track TRACK_Z), rotation intended entries declared",
+  "MF11": "declared pending: fleet 13 + house 12 + house-mean + mean + step tip tracks in spec-pending, shaft_d/material/hub_spans owner U6-ARROWS (kit tip_arrows landed)",
+  "MF12": "declared: line >=1.5px owner U6-ARROWS/U6-PROPS-LIB-2",
+  "MF13": "applied U6-AXIS-DASH: 3 GN screen-dash lines in spec-pending/u6-axis-dash-fill.json, axis_dashes merged into spec/arrows.json by U6-ARROWS; 60 removed + 3 gen_only entries declared here; Blender GN proof owed at GEN build",
+  "MF14": "applied: absence CONSTANT hide_render",
+  "MF15": "applied: sound.json from U6-AUDIO clean bed",
+  "MF16": "applied: sets.library null, no LANGUAGE MODELS sign, one encode route"
+ },
+ "entries": [
+  {
+   "object": "ID houseboat \u2022 leader",
+   "channel": "presence",
+   "span_gen": [
+    63,
+    469
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=4 word labels"
+  },
+  {
+   "object": "ID cutter \u2022 leader",
+   "channel": "presence",
+   "span_gen": [
+    82,
+    469
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=4 word labels"
+  },
+  {
+   "object": "Trace houseboat",
+   "channel": "presence",
+   "span_gen": [
+    664,
+    1368
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=7 word labels"
+  },
+  {
+   "object": "Trace cutter",
+   "channel": "presence",
+   "span_gen": [
+    664,
+    1357
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=7 word labels"
+  },
+  {
+   "object": "Voyage pointer",
+   "channel": "presence",
+   "span_gen": [
+    1204,
+    1353
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=7 word labels"
+  },
+  {
+   "object": "To mean",
+   "channel": "presence",
+   "span_gen": [
+    1387,
+    2083
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=3 word labels"
+  },
+  {
+   "object": "Houseboat tip",
+   "channel": "presence",
+   "span_gen": [
+    1360,
+    2058
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=3 word labels"
+  },
+  {
+   "object": "Outside hull",
+   "channel": "presence",
+   "span_gen": [
+    1703,
+    2059
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=3 word labels"
+  },
+  {
+   "object": "Long label",
+   "channel": "presence",
+   "span_gen": [
+    1885,
+    2075
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=3 word labels"
+  },
+  {
+   "object": "Grid \u2022 local 1",
+   "channel": "presence/orientation",
+   "span_gen": [
+    1,
+    1916
+   ],
+   "kind": "intended",
+   "reason": "MF1/MF2 grid at fleet hub O world Z-up, window follows fan, house grid removed"
+  },
+  {
+   "object": "Follow cutter",
+   "channel": "scale+color.alpha",
+   "span_gen": [
+    665,
+    681
+   ],
+   "kind": "intended",
+   "reason": "MF5 fade entrance replaced by grow-from-dot"
+  },
+  {
+   "object": "Follow houseboat",
+   "channel": "scale+color.alpha",
+   "span_gen": [
+    665,
+    681
+   ],
+   "kind": "intended",
+   "reason": "MF5 fade entrance replaced by grow-from-dot"
+  },
+  {
+   "object": "Voyage",
+   "channel": "scale+color.alpha",
+   "span_gen": [
+    1205,
+    1221
+   ],
+   "kind": "intended",
+   "reason": "MF5 fade entrance replaced by grow-from-dot"
+  },
+  {
+   "object": "house fan/pins/mean (later chunks)",
+   "channel": "presence+color.alpha",
+   "span_gen": [
+    1,
+    1891
+   ],
+   "kind": "must_not_draw_gen",
+   "reason": "MF3 nothing house before house. GEN 1892; alpha ramp compressed to preserve later sync in C2+ fill"
+  },
+  {
+   "object": "picture",
+   "channel": "timing",
+   "span_gen": [
+    723,
+    724
+   ],
+   "kind": "intended",
+   "reason": "MF7 cut 696-726 voice earlier, picture keeps speed under narration"
+  },
+  {
+   "object": "picture",
+   "channel": "timing",
+   "span_gen": [
+    1391,
+    1392
+   ],
+   "kind": "intended",
+   "reason": "MF7 cut 1395-1447 voice earlier, picture keeps speed under narration"
+  },
+  {
+   "object": "picture",
+   "channel": "timing",
+   "span_gen": [
+    2026,
+    2027
+   ],
+   "kind": "intended",
+   "reason": "MF7 cut 2062-2064 voice earlier, picture keeps speed under narration"
+  },
+  {
+   "object": "picture",
+   "channel": "timing",
+   "span_gen": [
+    2206,
+    2207
+   ],
+   "kind": "intended",
+   "reason": "MF7 cut 2224-2229 voice earlier, picture keeps speed under narration"
+  },
+  {
+   "object": "Camera \u2022 continuous",
+   "channel": "matrix",
+   "span_gen": [
+    1,
+    1319
+   ],
+   "kind": "intended",
+   "reason": "MF9 camera -25deg pitch orbit about mean tip: angle off mean axis 0.0001 -> 25.0 deg, tip centre and camera-tip distance preserved, hub above top edge; compare must judge GEN camera against rig.mf9 intended path, not reference_path"
+  },
+  {
+   "object": "Axis 0 -10",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 -9",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 -8",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 -7",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 -6",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 -5",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 -4",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 -3",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 -2",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 -1",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 0",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 1",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 2",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 3",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 4",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 5",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 6",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 7",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 8",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 9",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis dash | axis-0",
+   "channel": "presence",
+   "span_gen": [
+    340,
+    699
+   ],
+   "kind": "gen_only",
+   "reason": "MF13 GN screen-dash line replacing 20 baked Axis 0 pieces; dash count changes as camera nears (MF9 rig), alpha/colour/endpoints from dump"
+  },
+  {
+   "object": "Axis 1 -10",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 -9",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 -8",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 -7",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 -6",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 -5",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 -4",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 -3",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 -2",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 -1",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 0",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 1",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 2",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 3",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 4",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 5",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 6",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 7",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 8",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 9",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis dash | axis-1",
+   "channel": "presence",
+   "span_gen": [
+    349,
+    699
+   ],
+   "kind": "gen_only",
+   "reason": "MF13 GN screen-dash line replacing 20 baked Axis 1 pieces; dash count changes as camera nears (MF9 rig), alpha/colour/endpoints from dump"
+  },
+  {
+   "object": "Axis 2 -10",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 -9",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 -8",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 -7",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 -6",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 -5",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 -4",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 -3",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 -2",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 -1",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 0",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 1",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 2",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 3",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 4",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 5",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 6",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 7",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 8",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 9",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis dash | axis-2",
+   "channel": "presence",
+   "span_gen": [
+    359,
+    699
+   ],
+   "kind": "gen_only",
+   "reason": "MF13 GN screen-dash line replacing 20 baked Axis 2 pieces; dash count changes as camera nears (MF9 rig), alpha/colour/endpoints from dump"
+  },
+  {
+   "object": "Boatness",
+   "channel": "scale+color.alpha",
+   "span_gen": [
+    1392,
+    1408
+   ],
+   "kind": "intended",
+   "reason": "MF5 fade entrance replaced by grow-from-dot"
+  },
+  {
+   "object": "Destination",
+   "channel": "scale+color.alpha",
+   "span_gen": [
+    1360,
+    1376
+   ],
+   "kind": "intended",
+   "reason": "MF5 fade entrance replaced by grow-from-dot"
+  },
+  {
+   "object": "house fan/pins/mean",
+   "channel": "presence+color.alpha",
+   "span_gen": [
+    1,
+    1891
+   ],
+   "kind": "must_not_draw_gen",
+   "reason": "MF3 nothing house before house. GEN 1892; entrance alpha compressed/shifted in extract (mf3_alpha), end/plateau sync preserved; 74 library objects transformed"
+  },
+  {
+   "object": "Common origin",
+   "channel": "rotation",
+   "kind": "intended",
+   "span_gen": [
+    1785,
+    2323
+   ],
+   "reason": "MF10 Damped Track TRACK_Z facing: reference label is exactly screen-parallel (R_label=R_camera), constraint rotation deviates from reference; judge translation/scale/presence/colour vs reference, rotation vs camera direction (verify_facing), never rotation vs reference"
+  },
+  {
+   "object": "Destination",
+   "channel": "rotation",
+   "kind": "intended",
+   "span_gen": [
+    1360,
+    2323
+   ],
+   "reason": "MF10 Damped Track TRACK_Z facing: reference label is exactly screen-parallel (R_label=R_camera), constraint rotation deviates from reference; judge translation/scale/presence/colour vs reference, rotation vs camera direction (verify_facing), never rotation vs reference"
+  },
+  {
+   "object": "Drum 1 engraved 02 width",
+   "channel": "rotation",
+   "kind": "intended",
+   "span_gen": [
+    697,
+    2323
+   ],
+   "reason": "MF10 Damped Track TRACK_Z facing: reference label is exactly screen-parallel (R_label=R_camera), constraint rotation deviates from reference; judge translation/scale/presence/colour vs reference, rotation vs camera direction (verify_facing), never rotation vs reference"
+  },
+  {
+   "object": "Drum 1 engraved 03 length",
+   "channel": "rotation",
+   "kind": "intended",
+   "span_gen": [
+    707,
+    2323
+   ],
+   "reason": "MF10 Damped Track TRACK_Z facing: reference label is exactly screen-parallel (R_label=R_camera), constraint rotation deviates from reference; judge translation/scale/presence/colour vs reference, rotation vs camera direction (verify_facing), never rotation vs reference"
+  },
+  {
+   "object": "House",
+   "channel": "rotation",
+   "kind": "intended",
+   "span_gen": [
+    1884,
+    2323
+   ],
+   "reason": "MF10 Damped Track TRACK_Z facing: reference label is exactly screen-parallel (R_label=R_camera), constraint rotation deviates from reference; judge translation/scale/presence/colour vs reference, rotation vs camera direction (verify_facing), never rotation vs reference"
+  },
+  {
+   "object": "ID cutter",
+   "channel": "rotation",
+   "kind": "intended",
+   "span_gen": [
+    82,
+    2323
+   ],
+   "reason": "MF10 Damped Track TRACK_Z facing: reference label is exactly screen-parallel (R_label=R_camera), constraint rotation deviates from reference; judge translation/scale/presence/colour vs reference, rotation vs camera direction (verify_facing), never rotation vs reference"
+  },
+  {
+   "object": "ID houseboat",
+   "channel": "rotation",
+   "kind": "intended",
+   "span_gen": [
+    63,
+    2323
+   ],
+   "reason": "MF10 Damped Track TRACK_Z facing: reference label is exactly screen-parallel (R_label=R_camera), constraint rotation deviates from reference; judge translation/scale/presence/colour vs reference, rotation vs camera direction (verify_facing), never rotation vs reference"
+  },
+  {
+   "object": "Role cutter",
+   "channel": "rotation",
+   "kind": "intended",
+   "span_gen": [
+    279,
+    2323
+   ],
+   "reason": "MF10 Damped Track TRACK_Z facing: reference label is exactly screen-parallel (R_label=R_camera), constraint rotation deviates from reference; judge translation/scale/presence/colour vs reference, rotation vs camera direction (verify_facing), never rotation vs reference"
+  },
+  {
+   "object": "Role houseboat",
+   "channel": "rotation",
+   "kind": "intended",
+   "span_gen": [
+    234,
+    2323
+   ],
+   "reason": "MF10 Damped Track TRACK_Z facing: reference label is exactly screen-parallel (R_label=R_camera), constraint rotation deviates from reference; judge translation/scale/presence/colour vs reference, rotation vs camera direction (verify_facing), never rotation vs reference"
+  },
+  {
+   "object": "Arc 0 0",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-0' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1065-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 0 1",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-0' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1065-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 0 2",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-0' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1065-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 0 3",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-0' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1065-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 0 4",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-0' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1065-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 0 5",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-0' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1065-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 0 6",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-0' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1065-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 0 7",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-0' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1065-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 0 8",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-0' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1065-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 0 9",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-0' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1065-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 0 10",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-0' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1065-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 0 11",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-0' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1065-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc | arc-0",
+   "channel": "presence",
+   "span_gen": [
+    1065,
+    1350
+   ],
+   "kind": "gen_only",
+   "reason": "U6-ARCS kit curve tube replacing 12 baked Arc 0 segments; static world points, radius and alpha fade from dump"
+  },
+  {
+   "object": "Arc 1 0",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-1' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1128-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 1 1",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-1' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1128-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 1 2",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-1' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1128-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 1 3",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-1' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1128-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 1 4",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-1' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1128-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 1 5",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-1' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1128-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 1 6",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-1' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1128-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 1 7",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-1' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1128-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 1 8",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-1' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1128-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 1 9",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-1' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1128-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 1 10",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-1' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1128-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 1 11",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-1' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1128-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc | arc-1",
+   "channel": "presence",
+   "span_gen": [
+    1128,
+    1350
+   ],
+   "kind": "gen_only",
+   "reason": "U6-ARCS kit curve tube replacing 12 baked Arc 1 segments; static world points, radius and alpha fade from dump"
+  },
+  {
+   "object": "Arc 2 0",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-2' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1145-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 2 1",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-2' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1145-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 2 2",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-2' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1145-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 2 3",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-2' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1145-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 2 4",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-2' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1145-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 2 5",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-2' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1145-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 2 6",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-2' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1145-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 2 7",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-2' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1145-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 2 8",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-2' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1145-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 2 9",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-2' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1145-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 2 10",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-2' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1145-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 2 11",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-2' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1145-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc | arc-2",
+   "channel": "presence",
+   "span_gen": [
+    1145,
+    1350
+   ],
+   "kind": "gen_only",
+   "reason": "U6-ARCS kit curve tube replacing 12 baked Arc 2 segments; static world points, radius and alpha fade from dump"
+  },
+  {
+   "object": "Arc 3 0",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-3' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1207-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 3 1",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-3' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1207-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 3 2",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-3' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1207-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 3 3",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-3' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1207-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 3 4",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-3' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1207-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 3 5",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-3' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1207-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 3 6",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-3' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1207-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 3 7",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-3' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1207-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 3 8",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-3' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1207-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 3 9",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-3' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1207-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 3 10",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-3' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1207-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 3 11",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-3' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1207-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc | arc-3",
+   "channel": "presence",
+   "span_gen": [
+    1207,
+    1350
+   ],
+   "kind": "gen_only",
+   "reason": "U6-ARCS kit curve tube replacing 12 baked Arc 3 segments; static world points, radius and alpha fade from dump"
+  },
+  {
+   "object": "Light on short step 0",
+   "channel": "presence+color.alpha",
+   "span_gen": [
+    1843,
+    1871
+   ],
+   "kind": "intended",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | step original); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on short step 1",
+   "channel": "presence+color.alpha",
+   "span_gen": [
+    1843,
+    1871
+   ],
+   "kind": "intended",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | step original); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on short step 2",
+   "channel": "presence+color.alpha",
+   "span_gen": [
+    1843,
+    1871
+   ],
+   "kind": "intended",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | step original); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on short step 3",
+   "channel": "presence+color.alpha",
+   "span_gen": [
+    1843,
+    1871
+   ],
+   "kind": "intended",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | step original); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on short step 4",
+   "channel": "presence+color.alpha",
+   "span_gen": [
+    1843,
+    1871
+   ],
+   "kind": "intended",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | step original); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on short step 5",
+   "channel": "presence+color.alpha",
+   "span_gen": [
+    1843,
+    1871
+   ],
+   "kind": "intended",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | step original); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on short step 6",
+   "channel": "presence+color.alpha",
+   "span_gen": [
+    1843,
+    1871
+   ],
+   "kind": "intended",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | step original); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on short step 7",
+   "channel": "presence+color.alpha",
+   "span_gen": [
+    1843,
+    1871
+   ],
+   "kind": "intended",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | step original); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on short step 8",
+   "channel": "presence+color.alpha",
+   "span_gen": [
+    1843,
+    1871
+   ],
+   "kind": "intended",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | step original); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on short step 9",
+   "channel": "presence+color.alpha",
+   "span_gen": [
+    1843,
+    1871
+   ],
+   "kind": "intended",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | step original); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on short step 10",
+   "channel": "presence+color.alpha",
+   "span_gen": [
+    1843,
+    1871
+   ],
+   "kind": "intended",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | step original); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on short step 11",
+   "channel": "presence+color.alpha",
+   "span_gen": [
+    1843,
+    1871
+   ],
+   "kind": "intended",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | step original); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on short step 12",
+   "channel": "presence+color.alpha",
+   "span_gen": [
+    1843,
+    1871
+   ],
+   "kind": "intended",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | step original); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on short step 13",
+   "channel": "presence+color.alpha",
+   "span_gen": [
+    1843,
+    1871
+   ],
+   "kind": "intended",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | step original); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on long direction 0",
+   "channel": "presence+color.alpha",
+   "span_gen": [
+    1873,
+    1894
+   ],
+   "kind": "intended",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | house mean); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on long direction 1",
+   "channel": "presence+color.alpha",
+   "span_gen": [
+    1873,
+    1894
+   ],
+   "kind": "intended",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | house mean); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on long direction 2",
+   "channel": "presence+color.alpha",
+   "span_gen": [
+    1873,
+    1894
+   ],
+   "kind": "intended",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | house mean); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on long direction 3",
+   "channel": "presence+color.alpha",
+   "span_gen": [
+    1873,
+    1894
+   ],
+   "kind": "intended",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | house mean); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on long direction 4",
+   "channel": "presence+color.alpha",
+   "span_gen": [
+    1873,
+    1894
+   ],
+   "kind": "intended",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | house mean); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on long direction 5",
+   "channel": "presence+color.alpha",
+   "span_gen": [
+    1873,
+    1894
+   ],
+   "kind": "intended",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | house mean); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on long direction 6",
+   "channel": "presence+color.alpha",
+   "span_gen": [
+    1873,
+    1894
+   ],
+   "kind": "intended",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | house mean); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on long direction 7",
+   "channel": "presence+color.alpha",
+   "span_gen": [
+    1873,
+    1894
+   ],
+   "kind": "intended",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | house mean); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on long direction 8",
+   "channel": "presence+color.alpha",
+   "span_gen": [
+    1873,
+    1894
+   ],
+   "kind": "intended",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | house mean); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on long direction 9",
+   "channel": "presence+color.alpha",
+   "span_gen": [
+    1873,
+    1894
+   ],
+   "kind": "intended",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | house mean); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on long direction 10",
+   "channel": "presence+color.alpha",
+   "span_gen": [
+    1873,
+    1894
+   ],
+   "kind": "intended",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | house mean); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on long direction 11",
+   "channel": "presence+color.alpha",
+   "span_gen": [
+    1873,
+    1894
+   ],
+   "kind": "intended",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | house mean); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on long direction 12",
+   "channel": "presence+color.alpha",
+   "span_gen": [
+    1873,
+    1894
+   ],
+   "kind": "intended",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | house mean); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on long direction 13",
+   "channel": "presence+color.alpha",
+   "span_gen": [
+    1873,
+    1894
+   ],
+   "kind": "intended",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | house mean); timing/path/peak alpha from v5g segments"
+  }
+ ]
+}
