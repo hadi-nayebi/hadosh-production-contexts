@@ -1,0 +1,9 @@
+SELF-PROOF ok: recomputed Memory 01 • the tray / acetate layout+hide identical to live spec; 6 channels, 8 static
+RESTORE Memory 01 • the tray hide runs [[11, 330]] channels 6 static 8 mats ['Print / B033-exposure.png']
+RESTORE Memory 02 • speed hide runs [[578, 754]] channels 1 static 13 mats ['Print / B040-exposure.png']
+RESTORE Memory 02 • speed / acetate hide runs [[578, 754]] channels 1 static 13 mats ['Glass • object emission']
+RESTORE Memory 02 • speed / copper hide runs [[578, 754]] channels 1 static 13 mats ['Glass • object emission']
+RESTORE Memory 02 • speed / cuts hide runs [[578, 754]] channels 1 static 13 mats ['Glass • object emission']
+RESTORE Memory 02 • speed / edge hide runs [[578, 754]] channels 1 static 13 mats ['Glass • object emission']
+RESTORE Memory 02 • speed / rebate hide runs [[578, 754]] channels 1 static 13 mats ['Glass • object emission']
+dry run only; pass --write to patch spec

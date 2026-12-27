@@ -1,0 +1,9 @@
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit4-build/Picture-04-GEN-c01.blend"
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/kit/assets/dictionary.blend', '//../kit/assets/dictionary.blend', parent '<direct>'
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/kit/assets/grid.blend', '//../kit/assets/grid.blend', parent '<direct>'
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/unit3-build/assets/u3_props.blend', '//../unit3-build/assets/u3_props.blend', parent '<direct>'
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/unit4-build/assets/u4_props.blend', '//assets/u4_props.blend', parent '<direct>'
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/kit/workshop_set.blend', '//../kit/workshop_set.blend', parent '<direct>'
+REFUSE: sign occluded at capture (0.47 < 0.60): {'object': 'B007 | LANGUAGE MODELS', 'visible_members': ['B007 | LANGUAGE MODELS'], 'bbox_corners_in_frame': '8/8', 'screen_box_ndc': [0.3062327206134796, 0.5120392441749573, 0.675930917263031, 0.5914306640625], 'rays_reaching_sign': '21/45', 'unoccluded_fraction': 0.4666666666666667}
+RC=1

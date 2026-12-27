@@ -1,0 +1,5 @@
+prints valid 2 of 2
+B040 capture 697 sign 289/303 corners 8/8
+refused missing material -> photo spec is missing keys ['material']
+refused absolute exposure_dir -> photo spec exposure_dir must be a non-empty project-relative path, got '/tmp/x'
+refused unknown key -> photo spec has unknown keys ['bogus'] (builder would ignore them)

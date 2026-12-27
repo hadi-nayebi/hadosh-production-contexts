@@ -1,0 +1,166 @@
+chain start 02:12:20 waiting for blender.lock
++ B=/home/hatch/workspace/tools/blender-4.3.2/blender
++ SZ_ADMITTED=U5-PROPS-LIB
++ timeout 1200 /home/hatch/workspace/tools/blender-4.3.2/blender -b unit5-build/ref/u5-v7-build-ref.blend --factory-startup -t 2 --python-exit-code 1 -P unit5-build/extract_u5_props.py
+Info: Saved "u5_props.blend"
+U5-PROPS-LIB EXTRACT OK kept 152 groups 27 labels 10 fade_mats 3 fade_unprepared 0 fonts_copied 0 excl_only_mats 0
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit5-build/ref/u5-v7-build-ref.blend"
+
+Blender quit
++ echo 'props rc=0'
+props rc=0
++ timeout 1200 /home/hatch/workspace/tools/blender-4.3.2/blender -b --factory-startup -t 2 -P work/u4-asis/build_asis.py -- unit5-build/spec work/u5-photo-fix/build/asis.blend
++ echo 'build rc=0'
+build rc=0
++ timeout 1200 /home/hatch/workspace/tools/blender-4.3.2/blender -b work/u5-photo-fix/build/asis.blend --factory-startup -t 2 --python-exit-code 1 -P work/u5-photo-fix/stills.py
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/work/u5-photo-fix/build/asis.blend"
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/kit/assets/grid.blend', '//../../../kit/assets/grid.blend', parent '<direct>'
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/unit5-build/assets/u5_props.blend', '//../../../unit5-build/assets/u5_props.blend', parent '<direct>'
+Fra:140 Mem:183.57M (Peak 183.57M) | Time:00:00.10 | Mem:0.00M, Peak:0.00M | 05 • Two origins, ViewLayer | Synchronizing object | Memory 01 • the tray
+Fra:140 Mem:183.58M (Peak 183.58M) | Time:00:00.10 | Mem:0.00M, Peak:0.00M | 05 • Two origins, ViewLayer | Synchronizing object | Memory 01 • the tray / acetate
+Fra:140 Mem:183.59M (Peak 183.59M) | Time:00:00.10 | Mem:0.00M, Peak:0.00M | 05 • Two origins, ViewLayer | Synchronizing object | Memory 01 • the tray / copper
+Fra:140 Mem:183.59M (Peak 183.59M) | Time:00:00.10 | Mem:0.00M, Peak:0.00M | 05 • Two origins, ViewLayer | Synchronizing object | Memory 01 • the tray / cuts
+Fra:140 Mem:183.63M (Peak 183.63M) | Time:00:00.10 | Mem:0.00M, Peak:0.00M | 05 • Two origins, ViewLayer | Synchronizing object | Memory 01 • the tray / edge
+Fra:140 Mem:183.64M (Peak 183.64M) | Time:00:00.10 | Mem:0.00M, Peak:0.00M | 05 • Two origins, ViewLayer | Synchronizing object | Memory 01 • the tray / rebate
+Fra:140 Mem:183.64M (Peak 183.64M) | Time:00:00.10 | Mem:0.00M, Peak:0.00M | 05 • Two origins, ViewLayer | Synchronizing object | Origin grid | Grid • local 1
+Fra:140 Mem:184.55M (Peak 184.55M) | Time:00:00.10 | Mem:0.00M, Peak:0.00M | 05 • Two origins, ViewLayer | Synchronizing object | Origin grid | Grid • distant 2 | z- ruler
+Fra:140 Mem:199.14M (Peak 199.44M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | 05 • Two origins, ViewLayer | Synchronizing object | Origin grid | Grid • local 2
+Fra:140 Mem:208.20M (Peak 208.81M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | 05 • Two origins, ViewLayer | Synchronizing object | Origin grid | Grid • local 2 | z+ ruler
+Fra:140 Mem:203.17M (Peak 209.85M) | Time:00:00.17 | Mem:0.00M, Peak:0.00M | 05 • Two origins, ViewLayer | Synchronizing object | Origin grid | Grid • distant 2 | z+ ruler
+Fra:140 Mem:216.40M (Peak 222.40M) | Time:00:00.20 | Mem:0.00M, Peak:0.00M | 05 • Two origins, ViewLayer | Synchronizing object | Origin grid | Grid • distant 2
+Fra:140 Mem:215.85M (Peak 222.40M) | Time:00:00.21 | Mem:0.00M, Peak:0.00M | 05 • Two origins, ViewLayer | Synchronizing object | Origin grid | Grid • local 2 | z- ruler
+Fra:140 Mem:219.96M (Peak 222.40M) | Time:00:00.21 | Mem:0.00M, Peak:0.00M | 05 • Two origins, ViewLayer | Synchronizing object | Origin grid | Grid • distant 1 | z- ruler
+Fra:140 Mem:231.16M (Peak 237.53M) | Time:00:00.27 | Mem:0.00M, Peak:0.00M | 05 • Two origins, ViewLayer | Synchronizing object | Origin grid | Grid • local 3
+Fra:140 Mem:238.51M (Peak 239.13M) | Time:00:00.28 | Mem:0.00M, Peak:0.00M | 05 • Two origins, ViewLayer | Synchronizing object | Origin grid | Grid • local 3 | z+ ruler
+Fra:140 Mem:235.03M (Peak 242.03M) | Time:00:00.29 | Mem:0.00M, Peak:0.00M | 05 • Two origins, ViewLayer | Synchronizing object | Origin grid | Grid • distant 1 | z+ ruler
+Fra:140 Mem:247.11M (Peak 254.10M) | Time:00:00.32 | Mem:0.00M, Peak:0.00M | 05 • Two origins, ViewLayer | Synchronizing object | Origin grid | Grid • distant 1
+Fra:140 Mem:247.24M (Peak 254.24M) | Time:00:00.32 | Mem:0.00M, Peak:0.00M | 05 • Two origins, ViewLayer | Synchronizing object | Origin grid | Grid • local 3 | z- ruler
+Fra:140 Mem:253.53M (Peak 260.52M) | Time:00:00.38 | Mem:0.00M, Peak:0.00M | 05 • Two origins, ViewLayer | Initializing
+Fra:140 Mem:253.52M (Peak 260.52M) | Time:00:00.38 | Mem:0.00M, Peak:0.00M | 05 • Two origins, ViewLayer | Updating Images | Loading B040-exposure.png
+Fra:140 Mem:253.52M (Peak 260.52M) | Time:00:00.38 | Mem:0.00M, Peak:0.00M | 05 • Two origins, ViewLayer | Updating Images | Loading B033-exposure-draft.png
+Fra:140 Mem:257.61M (Peak 260.52M) | Time:00:00.39 | Mem:0.56M, Peak:0.56M | 05 • Two origins, ViewLayer | Updating Images | Loading B033-exposure.png
+Fra:140 Mem:261.13M (Peak 268.17M) | Time:00:00.41 | Mem:4.08M, Peak:4.08M | 05 • Two origins, ViewLayer | Updating Images | Loading B040-exposure-draft.png
+Fra:140 Mem:261.69M (Peak 269.87M) | Time:00:00.43 | Mem:8.16M, Peak:8.16M | 05 • Two origins, ViewLayer | Waiting for render to start
+Fra:140 Mem:261.69M (Peak 269.87M) | Time:00:00.43 | Mem:8.16M, Peak:8.16M | 05 • Two origins, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:140 Mem:261.69M (Peak 269.87M) | Time:00:00.43 | Mem:8.16M, Peak:8.16M | 05 • Two origins, ViewLayer | Updating Scene
+Fra:140 Mem:261.69M (Peak 269.87M) | Time:00:00.43 | Mem:8.16M, Peak:8.16M | 05 • Two origins, ViewLayer | Updating Shaders
+Fra:140 Mem:261.78M (Peak 269.87M) | Time:00:00.43 | Mem:8.16M, Peak:8.16M | 05 • Two origins, ViewLayer | Updating Procedurals
+Fra:140 Mem:261.78M (Peak 269.87M) | Time:00:00.43 | Mem:8.16M, Peak:8.16M | 05 • Two origins, ViewLayer | Updating Background
+Fra:140 Mem:261.78M (Peak 269.87M) | Time:00:00.43 | Mem:8.16M, Peak:8.16M | 05 • Two origins, ViewLayer | Updating Camera
+Fra:140 Mem:261.78M (Peak 269.87M) | Time:00:00.43 | Mem:8.16M, Peak:8.16M | 05 • Two origins, ViewLayer | Updating Meshes Flags
+Fra:140 Mem:261.78M (Peak 269.87M) | Time:00:00.43 | Mem:8.16M, Peak:8.16M | 05 • Two origins, ViewLayer | Updating Objects
+Fra:140 Mem:261.78M (Peak 269.87M) | Time:00:00.43 | Mem:8.16M, Peak:8.16M | 05 • Two origins, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:140 Mem:261.78M (Peak 269.87M) | Time:00:00.43 | Mem:8.16M, Peak:8.16M | 05 • Two origins, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:140 Mem:261.78M (Peak 269.87M) | Time:00:00.44 | Mem:8.16M, Peak:8.16M | 05 • Two origins, ViewLayer | Updating Particle Systems
+Fra:140 Mem:261.78M (Peak 269.87M) | Time:00:00.44 | Mem:8.16M, Peak:8.16M | 05 • Two origins, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:140 Mem:261.78M (Peak 269.87M) | Time:00:00.44 | Mem:8.16M, Peak:8.16M | 05 • Two origins, ViewLayer | Updating Meshes
+Fra:140 Mem:277.88M (Peak 277.88M) | Time:00:00.51 | Mem:8.16M, Peak:8.16M | 05 • Two origins, ViewLayer | Updating Mesh | Computing attributes
+Fra:140 Mem:286.32M (Peak 286.32M) | Time:00:00.52 | Mem:8.17M, Peak:8.17M | 05 • Two origins, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:140 Mem:286.31M (Peak 286.32M) | Time:00:00.53 | Mem:16.59M, Peak:16.59M | 05 • Two origins, ViewLayer | Updating Scene BVH | Building
+Fra:140 Mem:286.31M (Peak 286.32M) | Time:00:00.53 | Mem:16.59M, Peak:16.59M | 05 • Two origins, ViewLayer | Updating Scene BVH | Building BVH
+Fra:140 Mem:286.31M (Peak 286.32M) | Time:00:00.58 | Mem:48.79M, Peak:48.79M | 05 • Two origins, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:140 Mem:286.31M (Peak 286.32M) | Time:00:00.83 | Mem:76.79M, Peak:76.79M | 05 • Two origins, ViewLayer | Updating Scene BVH | Building BVH 48%
+Fra:140 Mem:286.31M (Peak 286.32M) | Time:00:00.83 | Mem:76.79M, Peak:76.79M | 05 • Two origins, ViewLayer | Updating Scene BVH | Building BVH 49%
+Fra:140 Mem:286.31M (Peak 286.32M) | Time:00:01.01 | Mem:72.59M, Peak:104.79M | 05 • Two origins, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:140 Mem:286.31M (Peak 286.32M) | Time:00:01.01 | Mem:72.59M, Peak:104.79M | 05 • Two origins, ViewLayer | Updating Mesh | Computing normals
+Fra:140 Mem:322.59M (Peak 322.59M) | Time:00:01.02 | Mem:72.59M, Peak:104.79M | 05 • Two origins, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:140 Mem:322.59M (Peak 322.59M) | Time:00:01.02 | Mem:108.87M, Peak:108.87M | 05 • Two origins, ViewLayer | Updating Objects Flags
+Fra:140 Mem:322.59M (Peak 322.59M) | Time:00:01.02 | Mem:108.87M, Peak:108.87M | 05 • Two origins, ViewLayer | Updating Primitive Offsets
+Fra:140 Mem:322.59M (Peak 322.59M) | Time:00:01.02 | Mem:108.87M, Peak:108.87M | 05 • Two origins, ViewLayer | Updating Images
+Fra:140 Mem:322.59M (Peak 322.59M) | Time:00:01.02 | Mem:108.87M, Peak:108.87M | 05 • Two origins, ViewLayer | Updating Camera Volume
+Fra:140 Mem:322.59M (Peak 322.59M) | Time:00:01.02 | Mem:108.87M, Peak:108.87M | 05 • Two origins, ViewLayer | Updating Lookup Tables
+Fra:140 Mem:322.59M (Peak 322.59M) | Time:00:01.02 | Mem:108.96M, Peak:108.96M | 05 • Two origins, ViewLayer | Updating Lights
+Fra:140 Mem:322.59M (Peak 322.59M) | Time:00:01.02 | Mem:108.96M, Peak:108.96M | 05 • Two origins, ViewLayer | Updating Lights | Computing tree
+Fra:140 Mem:419.67M (Peak 548.46M) | Time:00:03.86 | Mem:206.04M, Peak:206.04M | 05 • Two origins, ViewLayer | Updating Integrator
+Fra:140 Mem:419.67M (Peak 548.46M) | Time:00:03.86 | Mem:206.04M, Peak:206.04M | 05 • Two origins, ViewLayer | Updating Film
+Fra:140 Mem:419.68M (Peak 548.46M) | Time:00:03.86 | Mem:205.96M, Peak:206.04M | 05 • Two origins, ViewLayer | Updating Lookup Tables
+Fra:140 Mem:419.68M (Peak 548.46M) | Time:00:03.86 | Mem:206.04M, Peak:206.04M | 05 • Two origins, ViewLayer | Updating Baking
+Fra:140 Mem:419.68M (Peak 548.46M) | Time:00:03.86 | Mem:206.04M, Peak:206.04M | 05 • Two origins, ViewLayer | Updating Device | Writing constant memory
+Fra:140 Mem:419.68M (Peak 548.46M) | Time:00:03.86 | Mem:206.04M, Peak:206.04M | 05 • Two origins, ViewLayer | Sample 0/4
+Fra:140 Mem:427.59M (Peak 548.46M) | Time:00:04.22 | Remaining:00:01.08 | Mem:213.96M, Peak:213.96M | 05 • Two origins, ViewLayer | Sample 1/4
+Fra:140 Mem:435.51M (Peak 548.46M) | Time:00:05.51 | Mem:213.96M, Peak:213.96M | 05 • Two origins, ViewLayer | Sample 4/4
+Fra:140 Mem:435.51M (Peak 548.46M) | Time:00:05.51 | Mem:213.96M, Peak:213.96M | 05 • Two origins, ViewLayer | Finished
+Saved: '/home/hatch/workspace/projects/section-zero-blender/work/u5-photo-fix/build/stills/u5-f0140.png'
+Time: 00:05.62 (Saving: 00:00.10)
+
+Fra:660 Mem:399.88M (Peak 427.93M) | Time:00:00.01 | Mem:213.96M, Peak:213.96M | 05 • Two origins, ViewLayer | Synchronizing object | Distant | hearth
+Fra:660 Mem:399.92M (Peak 427.93M) | Time:00:00.01 | Mem:213.96M, Peak:213.96M | 05 • Two origins, ViewLayer | Synchronizing object | Memory 02 • speed
+Fra:660 Mem:399.92M (Peak 427.93M) | Time:00:00.01 | Mem:213.96M, Peak:213.96M | 05 • Two origins, ViewLayer | Synchronizing object | Memory 02 • speed / acetate
+Fra:660 Mem:399.92M (Peak 427.93M) | Time:00:00.01 | Mem:213.96M, Peak:213.96M | 05 • Two origins, ViewLayer | Synchronizing object | Memory 02 • speed / copper
+Fra:660 Mem:399.92M (Peak 427.93M) | Time:00:00.01 | Mem:213.96M, Peak:213.96M | 05 • Two origins, ViewLayer | Synchronizing object | Memory 02 • speed / cuts
+Fra:660 Mem:399.91M (Peak 427.93M) | Time:00:00.01 | Mem:213.96M, Peak:213.96M | 05 • Two origins, ViewLayer | Synchronizing object | Memory 02 • speed / edge
+Fra:660 Mem:399.99M (Peak 427.93M) | Time:00:00.01 | Mem:213.96M, Peak:213.96M | 05 • Two origins, ViewLayer | Synchronizing object | Memory 02 • speed / rebate
+Fra:660 Mem:399.99M (Peak 427.93M) | Time:00:00.01 | Mem:213.96M, Peak:213.96M | 05 • Two origins, ViewLayer | Synchronizing object | Print example runabout
+Fra:660 Mem:400.00M (Peak 427.93M) | Time:00:00.01 | Mem:213.96M, Peak:213.96M | 05 • Two origins, ViewLayer | Synchronizing object | Origin grid | Grid • local 1
+Fra:660 Mem:409.68M (Peak 427.93M) | Time:00:00.02 | Mem:213.96M, Peak:213.96M | 05 • Two origins, ViewLayer | Synchronizing object | Origin grid | Grid • local 2
+Fra:660 Mem:412.55M (Peak 427.93M) | Time:00:00.03 | Mem:213.96M, Peak:213.96M | 05 • Two origins, ViewLayer | Synchronizing object | Origin grid | Grid • local 2 | z+ ruler
+Fra:660 Mem:408.68M (Peak 427.93M) | Time:00:00.04 | Mem:213.96M, Peak:213.96M | 05 • Two origins, ViewLayer | Synchronizing object | Origin grid | Grid • distant 2 | z+ ruler
+Fra:660 Mem:413.49M (Peak 427.93M) | Time:00:00.08 | Mem:213.96M, Peak:213.96M | 05 • Two origins, ViewLayer | Synchronizing object | Origin grid | Grid • local 2 | z- ruler
+Fra:660 Mem:406.80M (Peak 427.93M) | Time:00:00.09 | Mem:213.96M, Peak:213.96M | 05 • Two origins, ViewLayer | Synchronizing object | Origin grid | Grid • distant 2
+Fra:660 Mem:414.76M (Peak 427.93M) | Time:00:00.10 | Mem:213.96M, Peak:213.96M | 05 • Two origins, ViewLayer | Synchronizing object | Origin grid | Grid • distant 1 | z- ruler
+Fra:660 Mem:414.91M (Peak 427.93M) | Time:00:00.11 | Mem:213.96M, Peak:213.96M | 05 • Two origins, ViewLayer | Synchronizing object | Origin grid | Grid • local 3
+Fra:660 Mem:417.80M (Peak 427.93M) | Time:00:00.12 | Mem:213.96M, Peak:213.96M | 05 • Two origins, ViewLayer | Synchronizing object | Origin grid | Grid • local 3 | z+ ruler
+Fra:660 Mem:418.00M (Peak 428.20M) | Time:00:00.13 | Mem:213.96M, Peak:213.96M | 05 • Two origins, ViewLayer | Synchronizing object | Origin grid | Grid • distant 1 | z+ ruler
+Fra:660 Mem:417.84M (Peak 428.67M) | Time:00:00.15 | Mem:213.96M, Peak:213.96M | 05 • Two origins, ViewLayer | Synchronizing object | Origin grid | Grid • local 3 | z- ruler
+Fra:660 Mem:419.19M (Peak 430.01M) | Time:00:00.19 | Mem:213.96M, Peak:213.96M | 05 • Two origins, ViewLayer | Synchronizing object | Origin grid | Grid • distant 1
+Fra:660 Mem:412.06M (Peak 430.01M) | Time:00:00.20 | Mem:213.96M, Peak:213.96M | 05 • Two origins, ViewLayer | Initializing
+Fra:660 Mem:412.05M (Peak 430.01M) | Time:00:00.20 | Mem:213.96M, Peak:213.96M | 05 • Two origins, ViewLayer | Waiting for render to start
+Fra:660 Mem:412.05M (Peak 430.01M) | Time:00:00.20 | Mem:213.96M, Peak:213.96M | 05 • Two origins, ViewLayer | Updating Scene
+Fra:660 Mem:412.05M (Peak 430.01M) | Time:00:00.20 | Mem:213.96M, Peak:213.96M | 05 • Two origins, ViewLayer | Updating Shaders
+Fra:660 Mem:412.05M (Peak 430.01M) | Time:00:00.20 | Mem:213.96M, Peak:213.96M | 05 • Two origins, ViewLayer | Updating Background
+Fra:660 Mem:412.05M (Peak 430.01M) | Time:00:00.20 | Mem:213.96M, Peak:213.96M | 05 • Two origins, ViewLayer | Updating Camera
+Fra:660 Mem:412.05M (Peak 430.01M) | Time:00:00.20 | Mem:213.96M, Peak:213.96M | 05 • Two origins, ViewLayer | Updating Meshes Flags
+Fra:660 Mem:412.05M (Peak 430.01M) | Time:00:00.21 | Mem:157.96M, Peak:213.96M | 05 • Two origins, ViewLayer | Updating Objects
+Fra:660 Mem:412.05M (Peak 430.01M) | Time:00:00.21 | Mem:157.96M, Peak:213.96M | 05 • Two origins, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:660 Mem:412.05M (Peak 430.01M) | Time:00:00.21 | Mem:157.96M, Peak:213.96M | 05 • Two origins, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:660 Mem:412.05M (Peak 430.01M) | Time:00:00.21 | Mem:157.96M, Peak:213.96M | 05 • Two origins, ViewLayer | Updating Particle Systems
+Fra:660 Mem:412.05M (Peak 430.01M) | Time:00:00.21 | Mem:157.96M, Peak:213.96M | 05 • Two origins, ViewLayer | Updating Meshes
+Fra:660 Mem:383.45M (Peak 430.01M) | Time:00:00.23 | Mem:113.25M, Peak:213.96M | 05 • Two origins, ViewLayer | Updating Mesh | Computing attributes
+Fra:660 Mem:391.89M (Peak 430.01M) | Time:00:00.24 | Mem:113.26M, Peak:213.96M | 05 • Two origins, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:660 Mem:391.88M (Peak 430.01M) | Time:00:00.24 | Mem:121.68M, Peak:213.96M | 05 • Two origins, ViewLayer | Updating Geometry BVH rod 1/1 | Building BVH
+Fra:660 Mem:391.88M (Peak 430.01M) | Time:00:00.24 | Mem:121.68M, Peak:213.96M | 05 • Two origins, ViewLayer | Updating Geometry BVH rod 1/1 | Building BVH 0%
+Fra:660 Mem:391.88M (Peak 430.01M) | Time:00:00.24 | Mem:121.69M, Peak:213.96M | 05 • Two origins, ViewLayer | Updating Scene BVH | Building
+Fra:660 Mem:391.88M (Peak 430.01M) | Time:00:00.24 | Mem:121.69M, Peak:213.96M | 05 • Two origins, ViewLayer | Updating Scene BVH | Building BVH
+Fra:660 Mem:391.88M (Peak 430.01M) | Time:00:00.49 | Mem:177.90M, Peak:213.96M | 05 • Two origins, ViewLayer | Updating Scene BVH | Building BVH 43%
+Fra:660 Mem:391.88M (Peak 430.01M) | Time:00:00.64 | Mem:177.69M, Peak:213.96M | 05 • Two origins, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:660 Mem:391.88M (Peak 430.01M) | Time:00:00.64 | Mem:177.69M, Peak:213.96M | 05 • Two origins, ViewLayer | Updating Mesh | Computing normals
+Fra:660 Mem:428.18M (Peak 430.01M) | Time:00:00.65 | Mem:177.69M, Peak:213.96M | 05 • Two origins, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:660 Mem:428.18M (Peak 430.01M) | Time:00:00.65 | Mem:213.99M, Peak:213.99M | 05 • Two origins, ViewLayer | Updating Objects Flags
+Fra:660 Mem:428.18M (Peak 430.01M) | Time:00:00.65 | Mem:213.99M, Peak:213.99M | 05 • Two origins, ViewLayer | Updating Primitive Offsets
+Fra:660 Mem:428.18M (Peak 430.01M) | Time:00:00.65 | Mem:213.99M, Peak:213.99M | 05 • Two origins, ViewLayer | Updating Images
+Fra:660 Mem:428.18M (Peak 430.01M) | Time:00:00.65 | Mem:213.99M, Peak:213.99M | 05 • Two origins, ViewLayer | Updating Camera Volume
+Fra:660 Mem:428.18M (Peak 430.01M) | Time:00:00.65 | Mem:213.99M, Peak:213.99M | 05 • Two origins, ViewLayer | Updating Lookup Tables
+Fra:660 Mem:428.18M (Peak 430.01M) | Time:00:00.65 | Mem:213.99M, Peak:213.99M | 05 • Two origins, ViewLayer | Updating Lights
+Fra:660 Mem:331.10M (Peak 430.01M) | Time:00:00.65 | Mem:116.91M, Peak:213.99M | 05 • Two origins, ViewLayer | Updating Lights | Computing tree
+Fra:660 Mem:429.01M (Peak 557.87M) | Time:00:03.29 | Mem:214.82M, Peak:214.82M | 05 • Two origins, ViewLayer | Updating Integrator
+Fra:660 Mem:429.01M (Peak 557.87M) | Time:00:03.29 | Mem:214.82M, Peak:214.82M | 05 • Two origins, ViewLayer | Updating Film
+Fra:660 Mem:429.01M (Peak 557.87M) | Time:00:03.29 | Mem:214.82M, Peak:214.82M | 05 • Two origins, ViewLayer | Updating Lookup Tables
+Fra:660 Mem:429.01M (Peak 557.87M) | Time:00:03.29 | Mem:214.82M, Peak:214.82M | 05 • Two origins, ViewLayer | Updating Baking
+Fra:660 Mem:429.01M (Peak 557.87M) | Time:00:03.29 | Mem:214.82M, Peak:214.82M | 05 • Two origins, ViewLayer | Updating Device | Writing constant memory
+Fra:660 Mem:429.01M (Peak 557.87M) | Time:00:03.29 | Mem:214.82M, Peak:214.82M | 05 • Two origins, ViewLayer | Sample 0/4
+Fra:660 Mem:429.01M (Peak 557.87M) | Time:00:03.68 | Remaining:00:01.14 | Mem:214.82M, Peak:214.82M | 05 • Two origins, ViewLayer | Sample 1/4
+Fra:660 Mem:436.92M (Peak 557.87M) | Time:00:04.89 | Mem:214.82M, Peak:214.82M | 05 • Two origins, ViewLayer | Sample 4/4
+Fra:660 Mem:436.92M (Peak 557.87M) | Time:00:04.89 | Mem:214.82M, Peak:214.82M | 05 • Two origins, ViewLayer | Finished
+Saved: '/home/hatch/workspace/projects/section-zero-blender/work/u5-photo-fix/build/stills/u5-f0660.png'
+Time: 00:04.99 (Saving: 00:00.09)
+
+STILL-CHECK Memory 01 • the tray [('Memory 01 • the tray', True, ['Print / B033-exposure.png']), ('Memory 01 • the tray', False, ['Print / B033-exposure.png'])]
+STILL-CHECK material Print / B033-exposure.png images ['B033-exposure-draft.png']
+STILL-CHECK material Print / B033-exposure.png images ['B033-exposure.png']
+STILL-CHECK Memory 02 • speed [('Memory 02 • speed', True, ['Print / B040-exposure.png']), ('Memory 02 • speed', False, ['Print / B040-exposure.png'])]
+STILL-CHECK material Print / B040-exposure.png images ['B040-exposure-draft.png']
+STILL-CHECK material Print / B040-exposure.png images ['B040-exposure.png']
+STILL-DONE 140 /home/hatch/workspace/projects/section-zero-blender/work/u5-photo-fix/build/stills/u5-f0140.png
+STILL-DONE 660 /home/hatch/workspace/projects/section-zero-blender/work/u5-photo-fix/build/stills/u5-f0660.png
+
+Blender quit
++ echo 'stills rc=0'
+stills rc=0
+chain done 02:15:53
+BUILD SAVED /home/hatch/workspace/projects/section-zero-blender/work/u5-photo-fix/build/asis.blend
+ASIS PHOTO applied Memory 01 (B033 print) bound
+ASIS PHOTO applied Memory 02 (B040 print) stale
+ASIS SKIPPED ('verify', 'AssertionError("hide_render differs from spec: [(\'listing\', 1, [\'Arc | canoe\', \'Arc | carrack\', \'Arc | coracle\', \'Arc | cutter\', \'Arc | galleon\'], []), (\'listing\', 846, [\'Arc | can
+ASIS SKIPPED ('photo Memory 02 (B040 print)', 'applied, but source unit4-build/Picture-04-GEN-c01.blend rebuilt since exposure: re-expose')

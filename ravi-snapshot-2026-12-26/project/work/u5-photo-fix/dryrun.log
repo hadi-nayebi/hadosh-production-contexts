@@ -1,0 +1,19 @@
+DRYRUN chunk 1-576: 1 rows skipped (not drawn in range), scoped spec /home/hatch/workspace/projects/section-zero-blender/unit5-build/spec-chunk-0001-0576
+DRYRUN /home/hatch/workspace/projects/section-zero-blender/unit5-build/spec-chunk-0001-0576: FAIL
+  L0_render      ok
+  L1_sets        ok
+  L2_assets      ok
+  L3_desk_words  ok
+  L2c_arrows     ok
+  L4_anim        ASSERT: no single editable object 'Memory 01 • the tray' (0): []  [dryrun_build.py:1794 <lambda> <- build_unit.py:367 L4_anim <- build_unit.py:80 local_obj]
+  L4b_hide       ASSERT (cascade): no single editable object 'Memory 01 • the tray' (0): []  [build_unit.py:462 L4b_hide <- build_unit.py:437 hide_carrier <- build_unit.py:80 local_obj]
+  L5_look        ok
+  L5b_fades      ok
+  L6_camera      ok
+  L6b_rigs       ok
+  L6d_camera_children ok
+  L6e_facing     ok
+  L6c_grid       ok
+  L7_sound       ok
+  spec paths dereferenced: 634
+  census assets     unit5-build/assets/u5_props.blend objects=145 materials=3 collections=28

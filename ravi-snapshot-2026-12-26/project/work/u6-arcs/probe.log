@@ -1,0 +1,19 @@
+curve_arcs planned 4
+arc-0 drawn GEN 1065 1350 sphere radius spread 1.38e-07 tube radius 0.000162376 color_keys 42
+arc-0 alpha refit max err 1.83e-04
+arc-1 drawn GEN 1128 1350 sphere radius spread 1.38e-07 tube radius 0.000156677 color_keys 41
+arc-1 alpha refit max err 1.11e-04
+arc-2 drawn GEN 1145 1350 sphere radius spread 1.54e-07 tube radius 0.000151515 color_keys 42
+arc-2 alpha refit max err 1.22e-04
+arc-3 drawn GEN 1207 1350 sphere radius spread 1.46e-07 tube radius 0.00014338 color_keys 42
+arc-3 alpha refit max err 1.83e-04
+baked segments covered 48
+earliest drawn GEN 1065 latest drawn GEN 1350
+intended removed arc pieces 48 gen_only curve arcs 4
+layout excluded arc == intended removed set 48
+fake bpy available False
+known-bad refused: duplicate id - curve_arcs.items[4]: id missing or duplicate 'arc-0'
+known-bad refused: radius TODO string - arrows.curve_arcs not filled (arrows.curve_arcs.items[0].radius still TODO; no owner declared in marker or TOD
+known-bad refused: points missing - curve_arcs.items[0] arc-0: points must be a list of at least 2 world points
+known-bad refused: unknown key - curve_arcs.items[0]: unknown key(s) ['colour'] (the layer builds or cross-checks ['color_keys', 'drawn_runs', 
+PROBE PASS

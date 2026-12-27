@@ -1,0 +1,28 @@
+{
+ "already_applied": false,
+ "applied_material": "Print / B033-exposure.png",
+ "blend": "work/u5-photo-fix/build/asis.blend",
+ "blend_sha256_after": "b67cba3d75f8f63af09a69591eef1d4ef286f13d25af31a42ec86b536f7f3566",
+ "blend_sha256_before": "00144fb617bfa4fbd60d3df971a6b315ecab374a19da964f90a164d8e937ae61",
+ "capture_frame": 2966,
+ "exposure_manifest": "work/u3-photo-reexpose/manifest.json",
+ "exposure_manifest_sha256": "02e4d9e1e331ac2ab7da96f3cdf159cc5d72d471023cd2da1053212f8b91db56",
+ "image": "work/u3-photo-reexpose/B033-exposure-draft.png",
+ "image_sha256": "4a69d3c4b8d346ebd628d3f20ed5ec6b0e3e1af45f931299e87fc7e5b080f99c",
+ "job": "U3-PHOTO-APPLY",
+ "kind": "draft",
+ "material": "Print / B033-exposure.png",
+ "old_image": {
+  "filepath": "//../../unit5-ravi-v2/photos/B033-exposure-v2.png",
+  "name": "B033-exposure.png",
+  "packed": true
+ },
+ "source_blend": "unit3-build/Picture-03-GEN-c05.blend",
+ "source_blend_sha256": "1caac6a224888d0321f35d452fc701adc6f62ba8aed8799e80660c7964bd4962",
+ "spec": "work/u5-photo-fix/build/asis.blend.print0.json",
+ "spec_sha256": "e337200d63120e40d0a9acf5d3d1ef3d9c1f0c6a15eef8aa59f385dba06f3a76",
+ "stale_binding": false,
+ "surfaces": [
+  "Memory 01 \u2022 the tray"
+ ]
+}
