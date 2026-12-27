@@ -1,21 +1,174 @@
 {
- "revision": "08-R2",
+ "revision": "08-R3",
  "seed": 228031,
- "map_basis": [[0.2388827357,-0.6630818085,0.7094064799],[0.6259165461,0.6636836290,0.4095760221],[-0.7424038765,0.3461886131,0.5735764364]],
+ "map_basis": [
+  [
+   0.2388827357,
+   -0.6630818085,
+   0.7094064799
+  ],
+  [
+   0.6259165461,
+   0.663683629,
+   0.4095760221
+  ],
+  [
+   -0.7424038765,
+   0.3461886131,
+   0.5735764364
+  ]
+ ],
  "patch_angle": 0.87,
  "directions": 576,
  "points": 11520,
  "reach": 32.0,
- "palette": ["#ffcc80","#b8e4ff","#78e3c9","#e98caa","#fff1cc","#b5aaef"],
- "gender": {"color":"#ff81bf", "step":[0.065,0.0,0.003]},
- "plurality": {"color":"#65f4cc","step":[0.056,0.0,0.024]},
- "sites": [
- {"word":"man","other":"woman","u":-0.150,"v":-0.05,"start":46.20,"neighbor_starts":[46.22,46.75],"lift":49.45,"hit":52.08,"land":52.65,"end":53.16,"family":"gender"},
- {"word":"brother","other":"sister","u":0.000,"v":0.00,"start":53.09,"neighbor_starts":[52.96,53.31],"lift":53.60,"hit":54.17,"land":54.66,"end":55.22,"family":"gender"},
- {"word":"king","other":"queen","u":0.150,"v":-0.04,"start":54.89,"neighbor_starts":[54.76,55.39],"lift":55.23,"hit":55.72,"land":56.46,"end":57.26,"family":"gender"},
- {"word":"boat","other":"boats","u":0.365,"v":0.00,"start":62.34,"neighbor_starts":[62.21,62.56],"lift":62.93,"hit":63.52,"land":64.00,"end":64.57,"family":"plurality"},
- {"word":"house","other":"houses","u":0.495,"v":0.00,"start":64.00,"neighbor_starts":[63.87,64.22],"lift":64.23,"hit":64.76,"land":65.23,"end":65.85,"family":"plurality"}
+ "palette": [
+  "#ffe6a0",
+  "#bde5ff",
+  "#62edda",
+  "#ef98ce",
+  "#f7ebcb",
+  "#bda9fa"
  ],
- "surface": {"start":40.5,"open":44.6,"close":68.25,"end":70.35},
- "mode_cues": {"inherited":0,"crowd":1.15,"shell":8.60,"recall":10.4,"axes":17,"points":27.2,"path":32,"atlas":42,"kinship":49,"comparison":57.5,"number":62.1,"ascent":67.95,"recovery":71.25,"perspective":76.08,"mean":81.14,"languages":86.10}
+ "gender": {
+  "color": [
+   1,
+   0.285,
+   0.61,
+   1
+  ],
+  "step": [
+   0.064,
+   0,
+   0.003
+  ]
+ },
+ "plurality": {
+  "color": [
+   0.15,
+   1,
+   0.84,
+   1
+  ],
+  "step": [
+   0.056,
+   0,
+   0.023
+  ]
+ },
+ "sites": [
+  {
+   "word": "man",
+   "other": "woman",
+   "u": -0.15,
+   "v": -0.05,
+   "start": 47.570331,
+   "neighbor_starts": [
+    47.643819,
+    48.105746
+   ],
+   "lift": 49.386543,
+   "hit": 51.594819,
+   "land": 52.273826,
+   "end": 52.770383,
+   "family": "gender"
+  },
+  {
+   "word": "brother",
+   "other": "sister",
+   "u": 0.0,
+   "v": 0.0,
+   "start": 52.584174,
+   "neighbor_starts": [
+    52.578531,
+    52.76474
+   ],
+   "lift": 53.14767,
+   "hit": 54.015087,
+   "land": 54.427794,
+   "end": 54.889519,
+   "family": "gender"
+  },
+  {
+   "word": "king",
+   "other": "queen",
+   "u": 0.15,
+   "v": -0.04,
+   "start": 54.427794,
+   "neighbor_starts": [
+    54.478471,
+    54.653025
+   ],
+   "lift": 55.064074,
+   "hit": 55.615892,
+   "land": 56.045737,
+   "end": 56.702857,
+   "family": "gender"
+  },
+  {
+   "word": "boat",
+   "other": "boats",
+   "u": 0.365,
+   "v": 0.0,
+   "start": 61.97155,
+   "neighbor_starts": [
+    61.867397,
+    62.060824
+   ],
+   "lift": 62.731178,
+   "hit": 63.483356,
+   "land": 63.951617,
+   "end": 66.863161,
+   "family": "plurality"
+  },
+  {
+   "word": "house",
+   "other": "houses",
+   "u": 0.495,
+   "v": 0.0,
+   "start": 62.759832,
+   "neighbor_starts": [
+    62.745505,
+    62.917432
+   ],
+   "lift": 63.663617,
+   "hit": 64.519617,
+   "land": 65.095392,
+   "end": 66.863161,
+   "family": "plurality"
+  }
+ ],
+ "surface": {
+  "start": 40.5,
+  "open": 44.6,
+  "close": 68.25,
+  "end": 70.35
+ },
+ "mode_cues": {
+  "inherited": 0,
+  "crowd": 1.15,
+  "shell": 8.6,
+  "recall": 10.4,
+  "axes": 17,
+  "points": 27.2,
+  "path": 32,
+  "atlas": 43.167864,
+  "kinship": 49.386543,
+  "comparison": 57.5,
+  "number": 61.711168,
+  "ascent": 67.666666,
+  "recovery": 71.25,
+  "perspective": 75.566186,
+  "mean": 81.192685,
+  "english": 85.4,
+  "common_grid": 85.55
+ },
+ "exit": {
+  "beat": "B083",
+  "visible_languages": [
+   "English"
+  ],
+  "transfer_id": "boat",
+  "carry": "The boat stays at its tip until the next unit."
+ }
 }

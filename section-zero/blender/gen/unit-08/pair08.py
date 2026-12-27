@@ -24,10 +24,10 @@ def pics(path):
  rows=[r.split(',') for r in out.decode().splitlines() if r and r[0]!='#']
  check([int(r[2]) for r in rows]==list(range(len(rows))),'Frame timestamps')
  return [r[-1].strip() for r in rows]
-def build(a,b,c,d,e,n8=2763):
+def build(a,b,c,d,e,n8=2805):
  with wave.open(str(b),"rb") as head:
   n7,remainder=divmod(head.getnframes(),1600)
-  check(not remainder and n7 in (2560,2620),"Expected Unit 7 R2 or R1 with an exact 30 Hz clock")
+  check(not remainder and n7 in (2560,2620),"Expected Unit 7 R3, R2 or R1 with an exact 30 Hz clock")
  for path,n,mix in [(a,n7,b),(c,n8,d)]:
   probe(path,n)
   with wave.open(str(mix),'rb') as wav:

@@ -1,6 +1,6 @@
 {
   "next_entrance": {
-    "frame": 2620,
+    "frame": 2560,
     "origin": [
       4.383329391479492,
       2.8148293495178223,
@@ -1288,7 +1288,7 @@
     "fps": 30,
     "sample_rate": 48000,
     "final_cue": "B079",
-    "last_voice_end_s": 84.31575,
+    "last_voice_end_s": 82.315917,
     "hold_frames": 12,
     "world": "Interior • midnight",
     "glow": [
@@ -1377,10 +1377,10 @@
         ]
       }
     ],
-    "motion": "Orbit slows to a stop. Hold this exact pose before the next growth.",
+    "motion": "The bearing settles and the last fine rays grow into the opening of Unit 8.",
     "last_cameras": [
       {
-        "frame": 2530,
+        "frame": 2470,
         "camera": {
           "world": [
             [
@@ -1418,7 +1418,7 @@
         }
       },
       {
-        "frame": 2570,
+        "frame": 2510,
         "camera": {
           "world": [
             [
@@ -1456,7 +1456,7 @@
         }
       },
       {
-        "frame": 2590,
+        "frame": 2530,
         "camera": {
           "world": [
             [
@@ -1494,7 +1494,7 @@
         }
       },
       {
-        "frame": 2609,
+        "frame": 2549,
         "camera": {
           "world": [
             [
@@ -1532,7 +1532,7 @@
         }
       },
       {
-        "frame": 2618,
+        "frame": 2558,
         "camera": {
           "world": [
             [
@@ -1570,7 +1570,7 @@
         }
       },
       {
-        "frame": 2619,
+        "frame": 2559,
         "camera": {
           "world": [
             [
@@ -1608,7 +1608,7 @@
         }
       },
       {
-        "frame": 2620,
+        "frame": 2560,
         "camera": {
           "world": [
             [
@@ -1648,3 +1648,4 @@
     ]
   }
 }
+

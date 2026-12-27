@@ -97,14 +97,89 @@ def object_shader(material):
                 strength=emission.inputs['Strength'].default_value)
 
 
-def card(obj):
-    surface = only(obj.active_material.node_tree.nodes, 'OUTPUT_MATERIAL').inputs['Surface']
-    emission = linked(surface, 'EMISSION')
-    require(not obj.hide_render and not emission.inputs['Color'].is_linked and
-            not emission.inputs['Strength'].is_linked, 'English card changed')
-    return dict(world=matrix(obj.matrix_world), dimensions=list(obj.dimensions),
-                emission=list(emission.inputs['Color'].default_value),
-                strength=emission.inputs['Strength'].default_value)
+def language_grid(scene, objects, distant, recorded):
+    """Read the evaluated GN inputs. The dashed meshes themselves have identity poses."""
+    name = 'Origin grid | Language space'
+    grid = objects[name]
+    library = grid.modifiers['Grid screen width'].node_group.library
+    require(library and not library.is_missing, 'Missing linked grid library')
+    origin = grid.matrix_world.translation
+    size = grid['world_size']
+    require((origin-distant).length < TOL and size > 0 and
+            max(abs(x-size) for x in grid.matrix_world.to_scale()) < TOL,
+            'Detached or rescaled language grid')
+    require(grid['env'] == 'computer' and grid['grid_alpha'] > 0 and
+            grid['grid_reveal'] > 0, 'Missing computer grid at cut')
+
+    def occurrence(obj, modifier, group):
+        md = obj.modifiers[modifier]
+        nt = md.node_group
+        require(obj.get('grid_asset') and obj.visible_camera and not obj.hide_render and
+                md.show_render and nt.name == group and nt.library == library and
+                len(obj.data.vertices) > 0, 'Missing grid geometry '+obj.name)
+        values = {}
+        for socket in nt.interface.items_tree:
+            if getattr(socket, 'in_out', None) != 'INPUT' or socket.name == 'Geometry':
+                continue
+            value = md[socket.identifier]
+            if socket.name in ('Grid','Material'):
+                require(value.library == library, 'Unlinked grid input '+socket.name)
+            values[socket.name] = value.name if isinstance(value,bpy.types.ID) else value
+        require(values['Camera'] == scene.camera.name and
+                abs(values['Lens']-scene.camera.data.lens) < TOL and
+                abs(values['Sensor']-scene.camera.data.sensor_width) < TOL,
+                'Wrong grid camera '+obj.name)
+        recorded.add(obj.name)
+        return dict(name=obj.name, world=matrix(obj.matrix_world), rgba=list(obj.color),
+                    grid_alpha=obj['grid_alpha'], node_group=nt.name, inputs=values)
+
+    sheet = occurrence(grid, 'Grid screen width', 'GridAsset | screen width')
+    sheet.update(library_sha256=digest(bpy.path.abspath(library.filepath)),
+                 origin=list(origin), world_size=size, grid_reveal=grid['grid_reveal'],
+                 grid_base_line=grid['grid_base_line'], grid_base_principal=grid['grid_base_principal'],
+                 hub=grid.parent.name, hub_world=matrix(grid.parent.matrix_world), rulers={})
+    z = grid.matrix_world.to_3x3().col[2].normalized()
+    for sign, key in ((1,'z+'),(-1,'z-')):
+        ruler = objects[name+' | '+key+' ruler']
+        row = occurrence(ruler, 'Screen dash', 'SZ Screen Dash')
+        inputs = row['inputs']
+        a = objects[inputs['Start']].matrix_world.translation
+        b = objects[inputs['End']].matrix_world.translation
+        require(inputs['End'] == name+' | '+key+' end' and (a-origin).length < TOL and
+                ((b-a).normalized()-sign*z).length < TOL and inputs['Radius'] > 0 and
+                abs(row['grid_alpha']-grid['grid_alpha']) < TOL, 'Detached ruler '+key)
+        row.update(start=list(a), end=list(b), z_weight=ruler['z_weight'])
+        sheet['rulers'][key] = row
+    return sheet
+
+
+def world_label(objects, name, word, shader, projection, width, height, recorded):
+    """World transforms are authoritative. Pixel boxes use a top-left origin."""
+    text = objects['Text | '+name]
+    data = text.data
+    label = dict(body=word, size=data.size, align=[data.align_x,data.align_y],
+                 font=Path(data.font.filepath).name, font_sha256=digest(bpy.path.abspath(data.font.filepath)))
+    anchor = objects.get('Tag | '+name)
+    if anchor is not None:
+        label['anchor'] = list(anchor.matrix_world.translation)
+        label['pixel_size'] = anchor.get('pixel_size')
+    for layer in ('Text','Shade'):
+        obj = objects[layer+' | '+name]
+        require(obj.type == 'FONT' and obj.data.body == word and obj.data.font == data.font and
+                not obj.hide_render and obj.visible_camera and obj.color[3] > 0 and
+                obj.active_material == shader, 'Wrong label or underprint '+obj.name)
+        corners = [projection @ obj.matrix_world @ Vector((*v,1)) for v in obj.bound_box]
+        require(all(p.w > 0 for p in corners), 'Label behind camera '+obj.name)
+        x = [(1+p.x/p.w)*width/2 for p in corners]
+        y = [(1-p.y/p.w)*height/2 for p in corners]
+        require(0 <= min(x) < max(x) <= width and 0 <= min(y) < max(y) <= height,
+                'Clipped label '+obj.name)
+        recorded.add(obj.name)
+        label[layer] = dict(name=obj.name, world=matrix(obj.matrix_world), rgba=list(obj.color),
+                            dimensions=list(obj.dimensions), bbox_px=[min(x),min(y),max(x),max(y)],
+                            resolution_u=obj.data.resolution_u, size=obj.data.size, offset=obj.data.offset,
+                            align=[obj.data.align_x,obj.data.align_y])
+    return label
 
 
 def camera_at(scene, frame):
@@ -160,7 +235,7 @@ def export(scene):
             and max(scale)-min(scale) < TOL, 'Common origin or radius drift')
     distant = objects['Origin | apparent to distant'].matrix_world.translation
     require((distant-hub).length > radius, 'Missing distant origin')
-    lamp = objects['Warm origin']
+    lamp = objects.get('Warm origin',objects['Lantern | 0'])
     shader = lamp.active_material
     visual = style(scene, objects)
     visual['vector_shader'] = object_shader(shader)
@@ -216,29 +291,38 @@ def export(scene):
     mean_anchor = objects['Arithmetic mean of 13'].matrix_world.translation
     require((mean-mean_anchor).length < TOL, 'Incorrect arithmetic mean')
     languages = {'English':arrow('English • mean',mean)}
-    for index in range(2,6):
-        name = 'Language '+str(index)
-        languages[name] = arrow(name)
-    text = objects['Text | English']
-    require(text.data.body == 'English', 'Unexpected final title')
-    label = {k:card(objects[k+' | English']) for k in ('Text','Ivory','Gilt')}
-    label['body'] = text.data.body
-    label['size'] = text.data.size
-    label['align'] = [text.data.align_x,text.data.align_y]
-    label['font_sha256'] = digest(bpy.path.abspath(text.data.font.filepath))
-    marker = dot(lamp,distant)
+    others = sorted(n.removesuffix(' · shaft') for n in objects
+                    if n.startswith('Language ') and n.endswith(' · shaft'))
+    require(not others and list(languages)==['English'], 'Only English is visible at B083')
+    cam = scene.camera.evaluated_get(dg)
+    w,h = render.resolution_x,render.resolution_y
+    project = cam.calc_matrix_camera(dg,x=w,y=h,scale_x=render.pixel_aspect_x,
+                                     scale_y=render.pixel_aspect_y) @ cam.matrix_world.normalized().inverted()
+    labels = {word:world_label(objects,name,word,shader,project,w,h,profiles)
+              for name,word in [('English','English'),('common origin','common origin')]}
+    grid = language_grid(scene,objects,distant,profiles)
+    marker = dict(name=lamp.name, **dot(lamp,distant))
+    glow = []
+    for i in range(6):
+        obj = objects['Lantern | '+str(i)]
+        glow.append(dict(name=obj.name, **dot(obj,distant)))
     drawn = {name for name,o in objects.items() if o.type in {'MESH','CURVE','FONT'}
              and not o.hide_render and o.visible_camera}
-    require(drawn == profiles | {k+' | English' for k in ('Text','Ivory','Gilt')},
-            'The final picture contains an unrecorded drawable')
+    require(drawn == profiles, 'Final drawable mismatch '+str(sorted(drawn ^ profiles)))
     shot = dict(frame=scene.frame_end, origin=list(hub), radius=radius, active=active,
                 distant_origin=list(distant), distant_marker=marker, camera=camera,
-                english_mean=list(mean_anchor), languages=languages, label=label)
-    return dict(schema='direction.concept-exit.v1', from_beat='B082.8', to_beat='B083',
+                english_mean=list(mean_anchor), languages=languages, label=labels['English'],
+                labels=labels, grid=grid, glow=glow,
+                transfer=dict(id='boat', source_language='English', next_beat='B083',
+                  status='Still attached. Take the idea from the English tip in Unit 9.',
+                  idea_offset_world=list(Vector(active['boat']['tip'])-mean)))
+    return dict(schema='direction.concept-exit.v2', from_beat='B082.8', to_beat='B083',
                 entrance_provisional=bool(scene['entrance_provisional']), approved=False,
                 conventions='World XYZ, Z up. Row-major matrices act on column vectors. '
                 'Use optical_world without inherited camera scale. Lens and sensors in mm. '
-                'Active tips use the common hub. Arrow vectors use the actual distant tail.',
+                'Active tips use the common hub. Arrow vectors use the actual distant tail. '
+                'Pixel boxes use the unscaled render size, origin upper left. '
+                'label aliases labels.English. Use labels once for the two names.',
                 scene_sha256=digest(bpy.data.filepath), profiles_sha256=library_hash,
                 blender=bpy.app.version_string, fps=fps,
                 resolution=[render.resolution_x,render.resolution_y,render.resolution_percentage],

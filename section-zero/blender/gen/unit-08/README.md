@@ -1,62 +1,57 @@
 # Direction · Unit 8 · The concept sphere
 
-The same Blender stage carries the opening bearings, sphere, flight over the contour map and the reveal of the common direction. The unit runs for 2,763 pictures at 30 fps. The composition targets 1280 × 720 and the sound has 1,600 stereo sample frames per picture.
+R3 runs for 2,805 frames at 30 fps, or 93.50 seconds. The picture is 1280 × 720. Each frame spans 1,600 samples per channel in the 48 kHz stereo mix. The clock starts at local frame 1. The two three-second silences belong to the picture.
 
-## What the code does
+## Camera and geometry
 
-| Layer | Where to edit |
+The linked concept scene supplies 13 stable directions. The entrance takes its evaluated camera, bearings, eleven labels, faint rays and origin glow from B079. With the 2,560-frame Unit 7 cut, Unit 8 begins on joined frame 2,561 at sample 4,096,000.
+
+Select **ATLAS • Concept sphere**. The mode markers locate the change from bearings to points, surface, print, local directions and depth. The contour field controls color and ink on a constant-radius surface. Lora, Fraunces and Oswald distinguish the primary words and their neighbors. Each lift and its ground print share the same angular address. The paired tips use one three-dimensional displacement per family. The larger comparison arrow scales that step uniformly. This geometry illustrates the lesson.
+
+When the camera withdraws, the thirteen tips stay registered while the tails move. The side magnifier uses the actual frame. The camera then travels from side-on to an oblique view so the growing gold arrow remains visible. The grid is anchored to the shared tail. The last shot names only English and the common origin. The English tip is the centroid of the 13 concept tips.
+
+| Change | Source |
 | --- | --- |
-| Inbound common-space geometry and type | `filmwork/kit/entrance08.py` and `seam.py` |
-| World frame, shared meshes, material and clock helpers | `filmwork/kit/space08.py` |
-| Staged directions, point field and persistent spherical shell | `filmwork/kit/sphere08.py` |
-| Contour bands, ink and curved letterforms | `filmwork/kit/cartography08.py` |
-| World-space name cards, camera rails and canoe recollection | `filmwork/kit/view08.py` |
-| Rising columns and matching steps | `filmwork/kit/lessons08.py` |
-| Fixed tips, depth, perpendicular axes, live inset and language directions | `filmwork/kit/reveal08.py` |
-| Editable site positions, word pairs, timing and camera knots | `filmwork/unit8-build/spec/map.json` and `camera.json` |
-| Assembly and rendering | `filmwork/build08.py`, `filmwork/render08.py` and `run.py` |
-| Geometry, timing and relocation checks | `filmwork/check08.py`, `edit_test.py`, `verify.py` and `continuity.py` |
+| Opening registration | `filmwork/kit/entrance08.py`, `seam.py` |
+| World, shared profiles, timing | `filmwork/kit/space08.py` |
+| Direction density, shell, mode controls | `filmwork/kit/sphere08.py` |
+| Surface ink, curved baselines, print visibility | `filmwork/kit/cartography08.py` |
+| Lens, camera path, type size and canoe | `filmwork/kit/view08.py` |
+| Lift, local axes, displacements and comparison holds | `filmwork/kit/lessons08.py` |
+| Depth, live inset, linked grid, mean and labels | `filmwork/kit/reveal08.py` |
+| Map positions, family steps, camera timing | `filmwork/unit8-build/spec/map.json` and `camera.json` |
+| Build, survey and render | `filmwork/build08.py`, `filmwork/check08.py`, `camera08.py`, `filmwork/render08.py` |
+| Scene handoff and package tests | `continuity.py`, `storycheck.py`, `edit_test.py`, `verify.py` |
 
-The chart defines a smooth scalar field in angular coordinates. Its values choose the ink and tint. All contour vertices share a constant radius. Each primary print and its local origin share the same angular coordinates. Branches grow relative to that origin. A step family has one three-dimensional displacement for all its examples. The longer comparison arrows scale that vector uniformly. These are teaching illustrations of a shared direction.
+## Reproduce the review
 
-## Using the source
-
-This branch carries the Unit 8 code and editable picture settings. The matching standalone production archive provides the linked Blender library, original opening kit, fonts, photo, scene, measured timing, approved script and audio. Start with a copy of that archive and apply changes at matching paths. Keep the directory layout intact. The source tree by itself cannot reproduce the sound or the linked assets.
-
-Run with Blender 4.3.2, FFmpeg and Python 3.11 or later from the folder containing this file.
+Use a fresh copy of the corresponding R3 archive. This directory in Git contains the Unit 8 logic and picture specifications. The archive supplies the saved scene, linked libraries, shared construction kit, fonts, photographic print, dialogue, timings and measured evidence. Keep the relative paths intact. Use Blender 4.3.2, Python 3.11 or later, FFmpeg and ffprobe. Run these commands from the extracted folder.
 
 ```sh
 python3 verify.py
 python3 run.py audit
 python3 run.py handoff
-blender -b --factory-startup --disable-autoexec filmwork/unit8-final/Picture-08-GEN.blend --python-exit-code 1 -P seam.py -- filmwork/unit8-build/spec/B079.json
-python3 run.py render shots 1 1331 1460 1799 2000 2096 2502 2763
+python3 run.py render shots 1 1441 1612 1800 2029 2462 2510 2657 2701 2805
 python3 run.py edit-test disposable
 ```
 
-The archive's saved scene is ready to inspect. To regenerate, work in a separate copy. Building writes the generated scene and its render manifest. Export a new handoff after changes. Keep each edit in a fresh render directory. The renderer rejects a directory whose build fingerprint differs.
+For a fresh build, duplicate the folder. The build replaces the generated scene and its manifest. Edit the source in this duplicate, then regenerate the scene and its evaluated exit. A rebuild changes the Blender file hash. The supplied checksums and approval evidence describe the original review copy only.
 
 ```sh
 python3 run.py build
 python3 run.py audit
 python3 run.py export
 python3 guide.py
-python3 run.py render frames 1:2763
+blender -b --factory-startup --disable-autoexec -t 2 filmwork/unit8-final/Picture-08-GEN.blend --python-exit-code 1 -P camera08.py -- new-camera.json
+blender -b --factory-startup --disable-autoexec -t 2 filmwork/unit8-final/Picture-08-GEN.blend --python-exit-code 1 -P seam.py -- filmwork/unit8-build/spec/B079.json
+python3 run.py render frames 1:2805
 python3 run.py encode frames review.mp4
 ```
 
-Picture settings use design seconds. `guide.json` holds the design anchors and `timing.json` supplies measured word times. The scene stores the resolved clock and mode frames. The first frame is time zero. Frame numbers in the render command are one-based and ranges include both endpoints.
+Frame ranges include both endpoints. The design clock in `guide.json` maps to the recorded clock in `timing.json`. Use a fresh render directory for each edit. The renderer checks the build and render profile before resuming. Cycles uses four samples by default, twelve for the live magnifier at twice the linear resolution, and eight from frame 2,616 to the end. The encode step requires complete PNGs. The optional SRT remains separate.
 
-The entrance uses the evaluated Unit 7 B079 camera, concepts, labels, origin glow and 28 faint rays. The export supplies the evaluated final camera, both origins, thirteen concepts, mean direction, neighboring directions and boat identity for B083. A standalone check cannot certify a joined film.
+## Opening Unit 9
 
-## Pairing the review cuts
+Read `exit.json` → `shared_scene`. Use `camera.optical_world` for the incoming pose. Reuse the registered grid, pale boat and exact `english_mean`. The idea vector is `transfer.idea_offset_world`, measured from that gold tip. Keep it intact when translating the idea. The original sphere center and the distant common origin are distinct. The camera already holds for 41 frames at the cut.
 
-Use [the Unit 7 R2 export](https://github.com/hadi-nayebi/hadosh-production-contexts/blob/4bd128e58abddefb45c5db1a1868ed693168b1c2/section-zero/blender/gen/unit-07/filmwork/unit7-build/continuity.json) as the argument to `seam.py` on both scenes. The standalone archive retains the earlier Unit 7 R1 reference. The final geometry agrees across both versions. The R2 cut arrives 60 frames earlier, with the final ray completing its launch on frame 2,560. Its bearing must stay fixed through that approach. The check requires the final position, thickness and opacity at the cut.
-
-For the R2 pairing, use the original PCM mix from each unit, including the packed stereo mix from the Unit 7 scene. Use a new destination.
-
-```sh
-python3 pair08.py Unit07.mp4 Unit07.wav Unit08.mp4 Unit08.wav Pair.mp4
-```
-
-Unit 8 starts at picture 2,561 and zero-based stereo sample 4,096,000. The complete pair contains 5,323 pictures. The assembler compares every decoded picture to its source, then reports the frame count and hashes.
+Begin B083 with the boat still in place. Open the local map around English before lifting the idea. Travel back along English, then reveal Spanish outward from the common origin. The destination word and wider set of languages belong to Unit 9.

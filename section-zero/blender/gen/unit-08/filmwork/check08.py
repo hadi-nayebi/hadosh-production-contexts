@@ -198,7 +198,7 @@ def card_rectangles(scene, camera, dg, cards, frame, findings):
             findings[key][2] += 1
 
     for card in cards:
-        if card.hide_render:
+        if card.hide_render or card.color[3]<.10:
             continue
         ev = card.evaluated_get(dg)
         project = projection @ ev.matrix_world
@@ -287,7 +287,7 @@ def audit(args, report):
     sample=sorted({1,last,*[f+j for f in markers.values() for j in (-1,0,1) if 1<=f+j<=last]})
     frames=sample if args.quick else range(1,last+1)
     max_tip=(0.,1,'');max_delta=(0.,1);max_turn=(0.,1); max_apex=(0.,1,'')
-    cards=[obj for obj in scene.objects if obj.name.startswith('Ivory | ') and obj.type=='MESH']
+    cards=[obj for obj in scene.objects if obj.name.startswith('Text | ') and obj.type=='FONT']
     prints=print_geometry(scene)
     readable={o['text']:[] for o in prints}
     card_flags={}

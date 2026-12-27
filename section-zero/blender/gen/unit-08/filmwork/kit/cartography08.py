@@ -5,17 +5,18 @@ surface at a fixed print register. No displacement or height map reaches geometr
 Words and their neighboring bands share an analytic baseline. This avoids a UV seam
 or a camera-dependent projection while preserving the same location for takeoff.
 """
+from pathlib import Path
 import math
 import bpy
 import numpy as np
 
 # (left and right neighbors, tint in scene linear, local baseline slope)
 LEXICON = {
-    'man':     (('person', 'adult'),    (.112, .314, .300), .080),
-    'brother': (('family', 'sibling'),  (.274, .146, .202), -.065),
-    'king':    (('crown', 'royal'),     (.368, .233, .094), .06),
-    'boat':    (('canoe', 'yacht'),     (.066, .301, .347), -.055),
-    'house':   (('cabin', 'cottage'),   (.288, .233, .118), .07),
+    'man':     (('person', 'adult'),    (.089, .306, .294), .080),
+    'brother': (('family', 'sibling'),  (.142, .223, .315), -.065),
+    'king':    (('crown', 'royal'),     (.262, .250, .160), .06),
+    'boat':    (('canoe', 'yacht'),     (.061, .286, .360), -.055),
+    'house':   (('cabin', 'cottage'),   (.225, .265, .187), .07),
 }
 
 def _ease(x):
@@ -79,43 +80,73 @@ def _ink(name, sequence, frame, kind, rgb=None):
             mid=op('FLOOR',s,None,-1400,200,'Contour index')
             d=op('SUBTRACT',h,mid,-1200,200,'Signed gap')
             d=op('ABSOLUTE',d,None,-1000,200,'Distance')
-            k=op('MODULO',mid,3,-1200,-60,'Interval')
+            k=op('MODULO',mid,4,-1200,-60,'Interval')
             major=op('LESS_THAN',k,.5,-1000,-60,'Index contour')
-            width=op('MULTIPLY',major,.62,-800,-60,'Index line width')
-            width=op('ADD',width,1.,-600,-60,'Stroke')
+            weight=op('MULTIPLY',major,.65,-800,-60,'Index line width')
+            weight=op('ADD',weight,1.,-600,-60,'Stroke')
             grad=attr('Ink spacing',-830,-270)
-            width=op('MULTIPLY',width,grad,-415,-60,'Constant angular width')
-            value=op('DIVIDE',d,width,-220,200,'Pen')
-            value=op('SUBTRACT',1.52,value,-35,200,'Edge softness')
-            value=op('MAXIMUM',value,0.,155,200,'Outside line')
-            value=op('MINIMUM',value,1.,340,200,'Inside line')
-            w=op('MULTIPLY',major,.36,-100,0,'Index brightness')
-            w=op('ADD',w,.51,100,0,'Minor brightness')
-            value=op('MULTIPLY',value,w,525,200,'Isolines')
-            opacity=attr('Type clearance',310,-320)
-            value=op('MULTIPLY',value,opacity,530,420,'Protect type')
+            width=op('MULTIPLY',weight,grad,-415,-60,'Constant angular width')
+
+            # Analytic box filtering in chart space. A grazing ray spans
+            # several strokes near the horizon. Its footprint is calculated
+            # in radius units using local coordinates, so a new shot or a
+            # rescaled sphere does not require rebaking the ink.
+            xyz=node('TexCoord',-1900,-650,'Fixed chart').outputs['Object']
+            cam=node('VectorTransform',-1900,-1050,'Optical position')
+            cam.vector_type='POINT'; cam.convert_from='CAMERA';cam.convert_to='OBJECT'
+            cam.inputs[0].default_value=(0.,0.,0.)
+            def vec(key,a,b,x,y,label,idx=0):
+                n=node('VectorMath',x,y,label)
+                n.operation=key
+                put(n.inputs[0],a)
+                if b is not None:put(n.inputs[1],b)
+                return n.outputs[idx]
+            ray=vec('SUBTRACT',cam.outputs[0],xyz,-1660,-650,'Eye ray')
+            dist=vec('LENGTH',ray,None,-1440,-630,'Eye distance',1)
+            eye=vec('NORMALIZE',ray,None,-1440,-870,'Ray direction')
+            incidence=vec('DOT_PRODUCT',eye,xyz,-1220,-860,'Incidence',1)
+            clip=op('MAXIMUM',incidence,.035,-1020,-860,'Horizon')
+            foot=op('DIVIDE',dist,clip,-820,-650,'Projected sheet')
+            # At 720p the lens spans ~1200 pixels in the flyover. Convert
+            # half a pixel to units of the contour field.
+            px=op('MULTIPLY',foot,.53/(1200*.000138),-620,-660,'Half sample')
+            px=op('MAXIMUM',px,.63,-435,-660,'Soft near edge')
+            pixel=op('MULTIPLY',px,grad,-235,-620,'Filter in band units')
+            reach=op('ADD',width,pixel,-225,-60,'Filter support')
+            edge=op('SUBTRACT',reach,d,-20,150,'Coverage interval')
+            edge=op('MAXIMUM',edge,0.,155,150,'Outside line')
+            span=op('MINIMUM',width,pixel,-20,-180,'Narrowest interval')
+            span=op('MULTIPLY',span,2.,155,-180,'Overlap bound')
+            edge=op('MINIMUM',edge,span,340,150,'Integrated pen')
+            denom=op('MULTIPLY',pixel,2.,340,-200,'Sample width')
+            value=op('DIVIDE',edge,denom,535,150,'Screen coverage')
+            w=op('MULTIPLY',major,.29,-100,-400,'Index brightness')
+            w=op('ADD',w,.42,100,-400,'Minor brightness')
+            value=op('MULTIPLY',value,w,725,200,'Isolines')
+            opacity=attr('Type clearance',525,-420)
+            value=op('MULTIPLY',value,opacity,920,220,'Protect type')
         else:
             # Deliberately discrete, low-contrast ink washes between neighboring lines.
             h=op('FLOOR',h,None,-1430,200,'Band index')
             c=op('MULTIPLY',h,1.04719755,-1240,200,'Six washes')
             c=op('COSINE',c,None,-1050,200,'Wash')
-            c=op('MULTIPLY',c,.044,-860,200,'Tone')
-            value=op('ADD',c,.079,-665,200,'Shade')
+            c=op('MULTIPLY',c,.018,-860,200,'Tone')
+            value=op('ADD',c,.045,-665,200,'Shade')
         # Tint already includes a smooth, irregular falloff at the chart's outer limits.
         rgb=tint
-        a=node('Value',520,-130,'Chart exposure').outputs[0]
+        a=node('Value',940,-130,'Chart exposure').outputs[0]
         _track(a,sequence,frame)
-        power=op('MULTIPLY',value,a,710,200,'Visible ink')
+        power=op('MULTIPLY',value,a,1110,200,'Visible ink')
     else:
-        power=node('Value',720,20,'Print exposure').outputs[0]
+        power=node('Value',1060,20,'Print exposure').outputs[0]
         _track(power,sequence,frame)
-    em=node('Emission',930,200,'Printed color')
+    em=node('Emission',1310,200,'Printed color')
     put(em.inputs[0],rgb)
     put(em.inputs[1],power)
-    clear=node('BsdfTransparent',930,0,'Clear space')
-    add=node('AddShader',1140,140,'Over spherical paper')
+    clear=node('BsdfTransparent',1310,0,'Clear space')
+    add=node('AddShader',1510,140,'Over spherical paper')
     put(add.inputs[0],clear.outputs[0]); put(add.inputs[1],em.outputs[0])
-    out=node('OutputMaterial',1330,140,'Cartography')
+    out=node('OutputMaterial',1700,140,'Cartography')
     put(out.inputs[0],add.outputs[0])
     return m
 
@@ -123,44 +154,97 @@ def _line(x, q):
     return q['slope']*x + q['curve']*x*x
 
 def _labels(sites):
-    # Ink, not a row of floating captions. Each belongs to one topographical region.
+    # Use a distinct face for each role. Every face is from the opening kit.
     labels=[]
-    def word(text,u,v,start,lift,slope,curve,hero=False,cap=.0106):
+    def word(text,u,v,start,lift,slope,curve,role='neighbor'):
         labels.append(dict(text=text,u=u,v=v,begin=start,lift=lift,slope=slope,
-                           curve=curve,hero=hero,cap=cap))
-    for i,s in enumerate(sites):
+                           curve=curve,hero=role=='focus',role=role))
+    for s in sites:
         subject=s['word']
         pair,_,slope=LEXICON[subject]
         pair=s.get('neighbors',pair)
-        end=min(s['lift']+.34,s['hit']-.045)
         u,v=s['u'],s['v']
-        # Let the next neighborhood enter the frame before exposing its ink.
-        first,last=s['neighbor_starts']; onset=s['start']
-        word(subject,u,v,onset,end,slope,3.55,True,.0145)
-        word(pair[0],u-.043,v-.025,first,s['land']-.04,-.18,2.45)
-        word(pair[1],u+.043,v-.022,last,s['land']+.15,.19,2.95)
+        first,last=s['neighbor_starts']
+        # Keep a reading beat before every rise. The world point and the
+        # print cross at takeoff, before the lifted word moves past the ink.
+        end=s['lift']-.11
+        onset=min(s['start'],s['lift']-.83)
+        word(subject,u,v,onset,end,slope,4.30,'focus')
+        word(pair[0],u-.036,v-.022,min(first,onset+.14),s['land']-.04,-.18,2.75)
+        word(pair[1],u+.036,v-.021,min(last,onset+.35),s['land']+.15,.19,3.10)
     for text,u,v,a,b,slope in (
-        ('village',-.244,-.125,44.52,45.67,-.18),
-        ('town',-.167,-.117,44.49,45.80,.12),
-        ('city',-.201,-.145,44.94,45.99,.085),
-        ('street',-.142,-.147,45.10,46.36,.20),
-        ('people',-.219,-.091,45.67,47.12,-.12)):
-        word(text,u,v,a,b,slope,3.2,cap=.0119)
+        ('village',-.264,-.061,45.17,46.61,-.18),
+        ('town',-.194,-.055,45.07,46.82,.12),
+        ('city',-.227,-.083,45.47,47.05,.085),
+        ('street',-.150,-.097,45.80,47.30,.20),
+        ('people',-.217,-.024,46.41,48.13,-.12)):
+        word(text,u,v,a,b,slope,3.2,'settlement')
     return labels
 
+def _type_scale(parent,labels,frame):
+    """Compensate for grazing incidence during construction.
+
+    Estimate the local angular scale at seven moments, with projected
+    height measured perpendicular to the sloped baseline. Use one fixed,
+    readable mesh per word. No screen-space scaling occurs during flight.
+    """
+    sc=bpy.context.scene
+    saved=sc.frame_current
+    cache={}
+    def view_at(f):
+        if f not in cache:
+            sc.frame_set(f)
+            dg=bpy.context.evaluated_depsgraph_get()
+            cam=sc.camera.evaluated_get(dg)
+            proj=cam.calc_matrix_camera(dg,x=1280,y=720)
+            transform=cam.matrix_world.normalized().inverted()@parent.evaluated_get(dg).matrix_world
+            cache[f]=np.array(proj@transform).T
+        return cache[f]
+    try:
+        for q in labels:
+            u,v=q['u'],q['v']
+            du=np.array([0.,.001,0.])
+            dv=np.array([0.,.001*q['slope'],.001])
+            vertices=np.column_stack([_sphere(u+du,v+dv)*1.00060,np.ones(3)])
+            samples=[]
+            q['views']=[]
+            start,stop=frame(q['begin']),frame(q['lift']+.20)
+            q['exposure']={f:view_at(f) for f in range(start,stop+1)}
+            for t in np.linspace(q['begin']+.16,q['lift']-.03,7):
+                vp=view_at(frame(t))
+                clip=vertices@vp
+                if clip[:,3].min()<=0:continue
+                xy=clip[:,:2]/clip[:,3:]
+                if np.abs(xy[0]).max()>1:continue
+                a,b=(xy[1:]-xy[0])*np.array([640000.,360000.])
+                if abs(a[0])>.001:
+                    samples.append((abs(a[0]),abs(b[1]-b[0]*a[1]/a[0]),b[0]/a[0]))
+                    q['views'].append(vp)
+            dx,dy,skew=np.median(samples,axis=0) if samples else (5100.,2200.,0.)
+            q['shear']=np.clip(.81*skew,-.55,.55)
+            q['target']=target=21.8 if q['hero'] else 17.6
+            q['cap']=np.clip(target/max(dy,1.),.0034,.0195)
+            q['across']=np.clip(target/max(dx,1.),.0021,.0075)
+    finally:
+        sc.frame_set(saved)
+
 def _letterforms(parent,labels,font,frame):
-    # Evaluate native Lora curves only once, then wrap their meshes on the sphere.
-    # Retain source wording and chart positions as inspectable named properties.
+    # Evaluate the original type curves once and wrap them onto the sphere.
+    # Source wording, face and angular coordinates travel with each print.
+    _type_scale(parent,labels,frame)
+    folder=Path(__file__).resolve().parent/'fonts'
+    faces={'focus':font,'settlement':bpy.data.fonts.load(str(folder/'Fraunces_700Bold.ttf'),check_existing=True),
+           'neighbor':bpy.data.fonts.load(str(folder/'Oswald_700Bold.ttf'),check_existing=True)}
     tmp=bpy.data.curves.new('Atlas print master','FONT')
-    tmp.font=font
     tmp.align_x='CENTER'
     tmp.align_y='CENTER'
-    tmp.resolution_u=5
-    tmp.space_character=1.05
+    tmp.resolution_u=8
     font_obj=bpy.data.objects.new('Atlas type matrix',tmp)
     bpy.context.scene.collection.objects.link(font_obj)
     try:
         for q in labels:
+            tmp.font=faces[q['role']]
+            tmp.space_character=1.045 if q['hero'] else 1.11
             tmp.body=q['text']
             dg=bpy.context.evaluated_depsgraph_get()
             ev=font_obj.evaluated_get(dg)
@@ -172,9 +256,27 @@ def _letterforms(parent,labels,font,frame):
             x-=.5*(x.min()+x.max())
             y-=.5*(y.min()+y.max())
             # Optical correction for grazing incidence. The base stays curved and flush.
-            scale=q['cap']/(y.max()-y.min())
-            x*=min(scale*.9,(.057 if q['hero'] else .036)/(2*x.max()))
-            y*=scale*1.14
+            height=y.max()-y.min()
+            stretch=1.16 if q['role']=='neighbor' else 1.08
+            x*=min(stretch*q['across']/height,(.031 if q['hero'] else .023)/(2*x.max()))
+            y*=q['cap']/height
+            # Compensate for the lateral lean near the edge of the lens.
+            # Keep a little perspective and keep the baseline on the contour.
+            x-=q['shear']*y
+            # Ascenders, descenders and italic perspective change the apparent
+            # glyph height. Refine the initial estimate using the real outlines.
+            projected=[]
+            trial=_sphere(q['u']+x,q['v']+_line(x,q)+y)*1.00060
+            local=np.column_stack([trial,np.ones(len(x))])
+            for vp in q.pop('views'):
+                clip=local@vp
+                xy=clip[:,:2]/clip[:,3:]
+                if np.abs(xy).max()>=1:continue
+                px=640*(xy[:,0]-xy[:,0].mean())
+                py=360*xy[:,1]
+                projected.append(np.ptp(py-np.polyval(np.polyfit(px,py,2),px)))
+            if projected:
+                y*=np.clip(q['target']/max(np.median(projected),1.),.76,1.30)
             q['hw']=max(abs(x.min()),x.max())
             q['hh']=max(abs(y.min()),y.max())
             v1=q['v']+_line(x,q)+y
@@ -183,15 +285,29 @@ def _letterforms(parent,labels,font,frame):
             mesh.vertices.foreach_set('co',points.astype(np.float32).ravel())
             mesh.update()
             o=_link(parent,'Print | '+q['text'],mesh)
-            for key in ('text','u','v','begin','lift','hero'):
+            o['face']=Path(tmp.font.filepath).stem
+            for key in ('text','u','v','begin','lift','hero','role'):
                 o[key]=q[key]
             if q['hero']:
-                rgb=(1.52,1.20,.70,1.)
-                keys=[(q['begin'],0.),(q['begin']+.30,.77),(q['lift'],1.05),(q['lift']+.20,0.)]
+                rgb=(1.,.865,.585,1.)
+                keys=[(q['begin'],0.),(q['begin']+.30,.77),(q['lift'],.98),(q['lift']+.20,0.)]
             else:
-                rgb=(.56,.86,.78,1.)
+                rgb=(.57,.84,.77,1.) if q['role']=='neighbor' else (.56,.76,.87,1.)
                 keys=[(q['begin'],0.),(q['begin']+.36,.63),(q['lift']-.10,.57),(q['lift']+.20,0.)]
-            o.data.materials.append(_ink(q['text'],keys,frame,'word',rgb))
+            # Keep an entering or departing word blank while clipped by
+            # the frame edge. Bake only the exposure times, never the mesh.
+            vertices=np.column_stack([points,np.ones(len(points))])
+            inside=[]
+            for f,vp in q.pop('exposure').items():
+                clip=vertices@vp
+                if clip[:,3].min()>0 and np.max(np.abs(clip[:,:2]/clip[:,3:]))<.99:
+                    inside.append(f)
+            keys=[(frame(t),level) for t,level in keys]
+            if len(inside)>=15:
+                start,stop=inside[0],inside[-1]
+                keys=[(start,0.),(max(start+5,keys[1][0]),keys[1][1]),
+                      (min(stop-5,keys[2][0]),keys[2][1]),(stop,0.)]
+            o.data.materials.append(_ink(q['text'],keys,int,'word',rgb))
     finally:
         bpy.data.objects.remove(font_obj,do_unlink=True)
         bpy.data.curves.remove(tmp)
@@ -201,7 +317,7 @@ def _levels(u,v,sites,labels):
     y=v+.021*np.cos(10*u-3*v)+.010*np.sin(29*u+5*v)+.0026*np.sin(66*v-23*u)
     h=35.+2.2*np.sin(13*x+6*y)+1.74*np.cos(17*y-8*x)+.89*np.sin(32*x+18*y)+.35*np.cos(49*y-7*x)
     t=.5+.5*np.cos(x*7.+4.*y)
-    base=np.array([.163,.168,.255])
+    base=np.array([.075,.160,.223])
     other=np.array([.052,.261,.273])
     rgb=base+(other-base)*t[:,:,None]
     for j,s in enumerate(sites):
@@ -216,6 +332,8 @@ def _levels(u,v,sites,labels):
         chan=LEXICON[s['word']][1]
         weight=_ease((.189-np.hypot(dx,dy-.005))/.144)
         rgb+=weight[:,:,None]*(np.array(chan)-rgb)
+    # Tighter intervals preserve the concentric islands without altering the shell.
+    h=35.+1.94*(h-35.)
     # Match the local isocurve tangent and curvature exactly to the printed baseline.
     # The center of each line of type sits at the middle of a band, never on its border.
     for q in labels:
@@ -223,12 +341,10 @@ def _levels(u,v,sites,labels):
         dy=v-q['v']-_line(dx,q)
         z0=h[np.argmin(abs(v[:,0]-q['v'])),np.argmin(abs(u[0]-q['u']))]
         mid=math.floor(z0)+.5
-        if q['hero']:
-            mid=37.5
-        hw=q['hw']+.002
-        hh=q['hh']+.001
-        mask=_ease(1.-np.maximum(abs(dx)-hw,0.)/.022)*_ease(1.-np.maximum(abs(dy)-hh,0.)/.018)
-        h+=mask*(mid+dy*(.31/hh)-h)
+        hw=q['hw']+.0022
+        hh=q['hh']+.0015
+        mask=_ease(1.-np.maximum(abs(dx)-hw,0.)/.018)*_ease(1.-np.maximum(abs(dy)-hh,0.)/.015)
+        h+=mask*(mid+dy*(.35/hh)-h)
     # Smooth the interval field, protecting the wall of clean paper around each word.
     # Four binomial passes remove sharp plateaus at brush boundaries.
     for _ in range(4):
@@ -238,8 +354,8 @@ def _levels(u,v,sites,labels):
     for q in labels:
         dx=u-q['u']
         dy=v-q['v']-_line(dx,q)
-        mask=_ease(1.-np.maximum(abs(dx)-q['hw'],0.)/.0045)*_ease(1.-np.maximum(abs(dy)-q['hh']-.001,0.)/.0039)
-        clearance*=1.-.98*mask
+        mask=_ease(1.-np.maximum(abs(dx)-q['hw']-.0008,0.)/.0028)*_ease(1.-np.maximum(abs(dy)-q['hh']-.0009,0.)/.0029)
+        clearance*=1.-mask
     margin=np.minimum(np.minimum(u+1.2,1.75-u),np.minimum(v+1.1,1.4-v))
     rgb*=_ease((margin-.025+.021*np.sin(9*u+7*v))/.26)[:,:,None]
     return h,rgb,clearance
@@ -248,13 +364,13 @@ def _paper(parent,sites,labels,frame):
     # Subdivide the flight corridor more finely than the distant horizon.
     def grid(lo,a,b,hi):
         return np.concatenate([np.linspace(x,y,math.ceil((y-x)/step),endpoint=False)
-                            for x,y,step in [(lo,a,.013),(a,b,.0034),(b,hi,.013)]]+[[hi]])
-    uu=grid(-1.20,-.46,.82,1.75)
-    vv=grid(-1.10,-.36,.47,1.4)
+                            for x,y,step in [(lo,a,.013),(a,b,.0023),(b,hi,.013)]]+[[hi]])
+    uu=grid(-1.20,-.39,.71,1.75)
+    vv=grid(-1.10,-.24,.24,1.4)
     u,v=np.meshgrid(uu,vv)
     h,rgb,clearance=_levels(u,v,sites,labels)
     dy,dx=np.gradient(h,vv,uu)
-    width=np.clip(np.hypot(dx,dy)*.000230,.0035,.04)
+    width=np.clip(np.hypot(dx,dy)*.000138,.002,.047)
     verts=_sphere(u.ravel(),v.ravel())
     ids=np.arange(u.size,dtype=np.int32).reshape(u.shape)
     faces=np.column_stack([s.ravel() for s in

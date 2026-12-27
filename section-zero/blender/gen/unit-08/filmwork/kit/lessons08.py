@@ -1,96 +1,105 @@
-"""The elements teach by changing scale around invariant world-space anchors."""
+"""Ground address → raised origin → local directions → comparison.
+
+Each start tip and its partner are children of the same unscaled anchor.
+The second local spoke is deliberately revealed just after the translation.
+"""
 from view08 import *
-def rings(name,g,anchor,direction,color0):
- o=obj(name,None,g,anchor);quat(o,direction)
- for i in range(3):
-  d=.0046+.0017*i
-  for j in range(10):
-   a=j*pi/5+i*.22
-   q=dot(name+' · %02d.%d'%(i,j),g,o,(d*cos(a),d*sin(a),.004+i*.006),color0,.00062)
- return o
-def shorten(o,t,a,b):
- w=o.scale.x
- keys(o,'scale',[(t,(w,w,0)),(b,(w,w,a))])
-def bead(g,par,name,p,c,r,start,stop):
- o=dot(name,g,par,p,c,r);size(o,[(start,.000001),(start+.22,r),(stop-.33,r),(stop,.000001)])
- vis(o,[(start,stop)])
- return o
+def window(o,ps):
+ vis(o,[(at(a),at(d)) for a,b,c,d,m in ps])
+ opacity(o,[(at(t),v) for a,b,c,d,m in ps for t,v in ((a,0),(b,m),(c,m),(d,0))])
+def windows(s,begin,full,level=1.):
+ fam=s['family']
+ if fam=='plurality':return [(begin,full,69.61,70.41,level)]
+ hold=moment(s['end'])
+ if s['word']=='king':return [(begin,full,61.44,62.17,level)]
+ return [(begin,full,hold-.24,hold+.10,level),(57.94 if s['word']=='man' else 57.59,58.55,61.44,62.17,level)]
 def flower(s):
  w=s['word'];other=s['other'];fam=s['family'];cg=fam=='gender'
- t=s['lift'];hit=s['hit'];land=s['land'];leave=s['end'];out=61.97 if cg else 68.91
+ t,hit,land,leave=[moment(s[k]) for k in ('lift','hit','land','end')]
  g='06 • '+fam+' | '+w
  u,v=s['u'],s['v'];p=sphere(u,v);normal=p;right=norm(V((cos(u),0,-sin(u))))
- here=obj('Local origin | '+w,None,g,patch,p);here['word']=w;here['group']=fam;here['u']=u;here['v']=v
- tim=max(t+.26,min(hit-.16,t+.78))
- size(here,[(t-.05,.00002),(tim,1.),(out-.71,1.),(out,.00002)])
- # Native 3-D type travels from the same print. Curve and label both meet
- # the same moving tip. The old map stays fixed under them.
- high=.061 if cg else .055
- offset=V(spec[fam]['step']);left=normal*high-offset*.50;rightend=left+offset
- k=normal*.029
- c=boost(spec[fam]['color'],1.7)
- rootdot=bead(g,here,'Map origin | '+w,k,boost('#fff4cb',3.),.0024,t-.08,out)
- base=bead(g,here,'Location | '+w,normal*.0012,boost('#fff4cb',2.3),.0019,t-.10,out)
- pulse=rings('Column | '+w,g,here,normal,boost('#fff0be',1.42))
- size(pulse,[(t,0),(t+.32,1),(min(t+1.1,leave),.77),(min(t+1.65,leave+.35),.20),(out-.68,.20),(out,0)])
- for a in list(pulse.children):vis(a,[(t,out)])
- # One bend, tangent to the rising trunk, then a straight approach to the tip.
- for j,off in enumerate([left,normal*.069+right*.006+Y*.024,normal*.045-right*.044+Y*.019,normal*(.040 if cg else .054)+right*.043+Y*.023]):
-  hue=boost(('#fff2c9','#84cddb','#84e4b6','#e7b585')[j],(1.44,.53,.67,.67)[j])
-  d=norm(off-k);a=off-d*.006;ps=[normal*.0007,k-normal*.010]
-  for q in range(1,19):
-   h=q/18;ps.append((k-normal*.010)*(1-h)**2+2*k*(1-h)*h+(k+d*.011)*h*h)
-  ps.append(a)
-  line=arc(w+' | branch %d'%j,g,here,ps,hue,.00073 if j==0 else .00043,t-.03,tim)
-  head=item(w+' | direction %d'%j,'Shared head',g,here,a,hue);quat(head,d);head.scale=(.00165,.00165,.006)
-  keys(head,'scale',[(tim-.10,(.000001,)*3),(tim,(.0016,.0016,.006))]);vis(head,[(tim-.10,out)])
-  vis(line,[(t-.03,out)])
-  for o in [line,head]:
-   opacity(o,[(t,1),(land-.12,1),(leave,.38 if j else .78),(out-.90,.49),(out,0)])
- pair=arrow('Step | '+w,g,here,left,rightend,c,.00148,.010,.004)
- draw(pair,hit-.08,land); 
+ site=obj('Local origin | '+w,None,g,patch,p);site['word']=w;site['group']=fam;site['u']=u;site['v']=v
+ rise=.74 if w=='man' else .49
+ lifted=t+rise;opened=hit-(.51 if w=='man' else .19)
+ stem=normal*(.050 if cg else .046)
+ k=normal*.0009
+ # A fixed position stays lit below the copy as it rises. Both the
+ # point and tether sample the identical lift interval.
+ hub=obj('Raised hub | '+w,None,g,site,k)
+ keys(hub,'location',[(at(t),k),(at(lifted),stem)])
+ lent=stick('Registration | '+w,g,site,k,stem,lit(tones['house']),.00020)
+ width=lent.scale.x
+ keys(lent,'scale',[(at(t),(width,width,.00001)),(at(lifted),(width,width,lent.scale.z))])
+ window(lent,windows(s,t,t+.19,.64))
+ pin=dot('Location | '+w,g,site,k,tones['boat'],.00116)
+ window(pin,windows(s,t-.025,t+.16,.90))
+ for i,(scale,alpha) in enumerate([(.00132,1),(.00191,.32),(.00260,.14),(.0035,.069),(.0045,.036)]):
+  amber=dot(('Map origin | ' if not i else 'Lift glow %s | '%i)+w,g,hub,zero,lit(tones['house'],.26),scale)
+  window(amber,windows(s,t-.015,t+.10,alpha))
+ off=V(spec[fam]['step']);a=normal*(.081 if cg else .088)-off*.5;b=a+off
+ tint=tuple(spec[fam]['color'])
+ # Controlled opening. All the local arrows share one point but face
+ # different directions. The faint depth spokes stay below the comparison.
+ for j,(q,hue) in enumerate([(a,tones['boat']),
+                            (stem-right*.040+normal*.004+Y*.014,tones['speed'] if cg else tones['transport']),
+                            (stem+right*.041-normal*.006+Y*.011,tones['wood']),
+                            (stem+right*.014-normal*.023+Y*.019,tones['patrol']),(b,lit(tint,.22))]):
+  start=lifted-.06 if j==0 else (land-.18 if j==4 else lifted-.09+(j-1)*.047)
+  finish=opened if j==0 else (land+.20 if j==4 else max(start+.32,opened+.025*j))
+  strength=[1,.64,.58,.58,.79][j]
+  # Shared conic mesh. Reserve at least one full stem width at comparison scale.
+  radius=.00037 if j in (0,4) else .00027
+  pair=arrow(w+' | local '+str(j),g,hub,zero,q-stem,hue,radius,radius*10.95,radius*3.78)
+  draw(pair,at(start),at(finish))
+  for l in pair:window(l,windows(s,start,start+.13,strength))
+ # Use the same screen-aware gauges and native cone profiles as the family
+ # scene. No light pulse, sphere at the cone, bent shaft or separate flare.
+ radius=.00053 if cg else .00064
+ pair=arrow('Step | '+w,g,site,a,b,tint,radius,radius*10.96,radius*3.83)
+ draw(pair,at(hit-.15),at(land+.02))
  for o in pair:
-  vis(o,[(hit-.08,out)])
-  opacity(o,[(hit-.08,1),(leave-.08,1),(leave+.12,.82),(58.04 if cg else 66.02,1),(out-.61,1),(out,0)])
-  o['step_family']=fam;o['world_displacement']=list((W@offset)*R)
-  for q,channel in enumerate(c[:3]):
-   for time,bright in [((57.34 if cg else 65.6),1),((58.21 if cg else 66.53),1.65),((58.99 if cg else 67.22),1)]:
-    o.color[q]=channel*bright;o.keyframe_insert(data_path='color',index=q,frame=frame(time))
- bead(g,here,'From | '+w,left,c,.0018,tim-.15,out)
- zoom=.0106 if w not in ('brother','king') else .010
- # Open the tag from the printed word's location on the lift.
- ends=[(leave-.085 if w=='brother' else leave+.18,0.)]
- if cg:ends+=[(57.49,0.),(58.13,.019),(59.18,.0193),(59.75,0.)]
- else:
-  # Release the first pair during the pan. Re-open it in the comparison.
-  ends=[(64.39,0.),(65.89,0.)] if w=='boat' else []
-  ends+=[(66.25,.017),(67.56,.017),(68.11,0.)]
- def profile(begin,finish):
-  hold=max(land+.125,leave-.36) if w in ('boat','brother') else max(land+.24,leave-.19)
-  middle=[(begin,0.),(finish,zoom),(hold,zoom)]
-  return sorted(middle+[(a,z) for a,z in ends if a>middle[-1][0]])
- origin=tag(w,w,here,left,profile(t+.04,tim),(-.60,1.24) if cg else (-1.87,.10),g)
- # Subtle lift past the first stem to the left word. This is a world-space arc.
- keys(origin,'location',[(t+.03,normal*.0008),((tim+t)/2,normal*.023),(tim,left)])
- endtag=tag(other,other,here,rightend,profile(hit+.12,land+.06),(2.03,.0) if cg else (.10,.94),g)
- if w=='man':
-  for name,off in [('age',normal*.044-right*.044+Y*.019),('rank',normal*.069+right*.006+Y*.024)]:
-   tag('Local '+name,name,here,off,[(49.90,0),(50.38,.0085),(50.99,.0085),(51.50,0)],(0,-1.02 if name=='age' else 1.1),g)
- return here
+  window(o,windows(s,hit-.15,hit+.03))
+  o['step_family']=fam;o['world_displacement']=list((W@off)*R)
+ # Secondary spokes withdraw in the wide view, the relation stays bright.
+ for i,(word,point) in enumerate([(w,a),(other,b)]):
+  end=land-.04 if i else t+.26
+  start=land-.32 if i else t+.045
+  if cg:
+   show=(at(start),at(end),at(leave-.27),at(leave+.085))
+   w2=tuple(at(x) for x in (58.57,58.96,60.02,60.47))
+   xshift=0 if i else -2
+  else:
+   show=tuple(at(x) for x in (start,end,68.36,68.72));w2=None
+   xshift=(-49,8)[i]
+  mark=title(word,word,site,point,*show,(xshift,32 if cg else (32 if i else 9)),g,lit(tint,.45) if i else lit(tones['boat']),px=38,window2=w2)
+  if not i:
+   # The type rides the copy and the leading spoke. The printed site,
+   # moving name, and lifted tip have one uninterrupted spatial lineage.
+   keys(mark,'location',[(at(t),k),(at(lifted),stem),(at(opened),a)])
+  if cg:
+   for ta,val in [(at(leave+.11),38.),(at(58.23),34.5)]:
+    mark["pixel_size"]=val;mark.keyframe_insert(data_path='["pixel_size"]',frame=at(ta))
+ # Adjust the gauges smoothly as the camera climbs out to see all 3 steps.
+ if cg:
+  for q in list(group(g).objects):
+   if q.type!='MESH' or q.data.library is None:continue
+   if q.name.startswith(('Registration','Lift glow')):continue
+   for j in [0,1]:
+    val=q.scale[j];q.scale[j]=val;q.keyframe_insert(data_path='scale',index=j,frame=at(57.21))
+    q.scale[j]=val*1.52;q.keyframe_insert(data_path='scale',index=j,frame=at(58.87))
+ return site
 def comparisons():
- for fam,t,hit,stop,u,h in [('gender',59.01,60.84,61.94,0,.157),('plurality',65.89,66.99,68.66,.456,.137)]:
-  par=obj('Summary | '+fam,None,'06 • Shared steps',patch,sphere(u,-.038)*(1+h))
-  # Identical basis, only its length is magnified. Distinct mint inclination.
-  v=norm(V(spec[fam]['step']))*(.109 if fam=='plurality' else .139)
-  if fam=='plurality':par.location.z-=.011
-  col=boost(spec[fam]['color'],1.45)
-  pair=arrow('Common step | '+fam,'06 • Shared steps',par,-v*.5,v*.5,col,.0034,.025,.010)
-  draw(pair,t,t+.99)
-  for o in pair:vis(o,[(t,stop)])
-  size(par,[(stop-.47,1.),(stop,0.)])
-  tag('Summary '+fam,fam,par,V((0,0,0)),[(hit-.31,0),(hit,.022),(stop-.36,.022),(stop,0)],(-3.25,1.35) if fam=='plurality' else (0,1.20),'06 • Shared steps')
+ # One summary is magnified uniformly with respect to its three-dimensional step.
+ for fam,t,hit,stop,u,h in [('gender',59.79,61.23,62.60,0,.136),('plurality',67.93,69.13,70.53,.441,.103)]:
+  g='06 • Shared steps'
+  par=obj('Summary | '+fam,None,g,patch,sphere(u,-.024)*(1+h))
+  v=norm(V(spec[fam]['step']))*(.073 if fam=='plurality' else .135)
+  col=tuple(spec[fam]['color'])
+  pair=arrow('Common step | '+fam,g,par,-v*.5,v*.5,col,.00132,.0145,.00507)
+  draw(pair,at(t),at(t+1.01))
+  for q in pair:window(q,[(t,t+.22,stop-.48,stop,1.)])
+  title('Summary '+fam,fam,par,zero,at(hit-.31),at(hit+.05),at(stop-.42),at(stop),((0,34) if fam=='gender' else (-101,18)),g,lit(col,.27),px=40)
 def lesson():
  for s in spec['sites']:flower(s)
  comparisons()
  import reveal08;reveal08.make()
-

@@ -23,71 +23,115 @@ for t,a,r,s in rail['approach_sec_angle_distance_shift']:
   Q=A@rot('Y',.103)
   path.append((3.74,Q@Z*5.68,Q,5.68,40.8))
  else:path.append((t,pos,Q,r,35 if t else E['camera']['lens']))
-for t,u,v,h,p,b,l in rail['flight_sec_longitude_latitude_altitude_pitch_bank_lens']:
- Q=W@rot('Y',u)@rot('X',-v)
- pos=Q@(Z*(1+h)); Q=Q@rot('X',radians(90-p))@rot('Z',radians(b))
- path.append((t,pos,Q,max(h*1.6,.18),l))
-for t,a,r,z,l in rail['reveal_sec_angle_deg_orbit_distance_center_Z_lens']:
- Q=A@rot('Y',radians(a));pos=A@(Z*z)+Q@(Z*r)
- path.append((t,pos,Q,r,l))
-# The position and aim rails are independently editable. The target lies
-# exactly one radius ahead at every knot, preserving the intended tangent.
-keys(cam,'location',[(t,p)for t,p,Q,d,l in path])
-quatkeys(cam,[(t,Q.to_quaternion())for t,p,Q,d,l in path])
-keys(cam.data,'lens',[(t,l)for t,p,Q,d,l in path])
-keys(target,'location',[(t,p-Q@Z)for t,p,Q,d,l in path])
-track=cam.constraints.new('DAMPED_TRACK');track.target=target;track.track_axis='TRACK_NEGATIVE_Z'
-cam['rail']='spec/camera.json • longitude, latitude, altitude, pitch, roll and lens'
-# Printable amber stock. Each card is parented in real space with a soft bevel.
-ink=emission('Letterpress • midnight','#122334')
-paper=emission('Letterpress • ivory','#ffedc6')
-rim=emission('Letterpress • gilt','#d49c44')
+# Flight takes place at a controlled optical tilt above one persistent sphere.
+# Interpolate the parameters before projecting the eye into the world. An
+# independent track constraint creates an unintended rotation during dollies.
+from bisect import bisect_right
+def pchip(rows,t):
+ if t<=rows[0][0]:return rows[0][1:]
+ if t>=rows[-1][0]:return rows[-1][1:]
+ i=bisect_right([r[0] for r in rows],t)-1
+ def tangent(k,j):
+  if k in (0,len(rows)-1):return 0.
+  a,b,c=rows[k-1:k+2];l=b[0]-a[0];r=c[0]-b[0]
+  s=(b[j]-a[j])/l;w=(c[j]-b[j])/r
+  if s*w<=0:return 0.
+  return 3*(l+r)/((2*r+l)/s+(2*l+r)/w)
+ a,b=rows[i:i+2];dt=b[0]-a[0];f=(t-a[0])/dt
+ return [a[j]+(b[j]-a[j])*ease(f)+dt*f*(1-f)*((1-f)*tangent(i,j)-f*tangent(i+1,j)) for j in range(1,len(a))]
+flight=[[frame(t),*p] for t,*p in rail['flight_sec_longitude_latitude_altitude_pitch_bank_lens']]
+reveal=[[secframe(t),*p] for t,*p in rail['english_sec_azimuth_tip_depth_screen_x_screen_y_roll']]
+def land(fo):
+ u,v,h,p,b,l=pchip(flight,fo)
+ Q=W@rot('Y',u)@rot('X',-v);pos=Q@(Z*(1+h))
+ return pos,Q@rot('X',radians(90-p))@rot('Z',radians(b)),l
+def approach(fo):
+ # Travel the long arc around the same tip cluster, prescribing its place
+ # in the film gate. One focus rail drives translation, aim and magnification.
+ a,d,x,y,b=pchip(reveal,fo)
+ start,end,around=rail['language_basis_turn']
+ cone=around*ramp((fo-1)/30,start,end)
+ Q=A@rot('Z',radians(cone))@rot('Y',radians(a))@rot('Z',radians(b))
+ f=1280*35/cam.data.sensor_width
+ return Q@V(((640-x)*d/f,(y-360)*d/f,d)),Q,35.
+def travel():
+ last=None
+ def add(f,p,Q,l):
+  nonlocal last
+  q=Q.to_quaternion()
+  if last is not None and last.dot(q)<0:q.negate()
+  last=q.copy()
+  for o,k,v in [(cam,'location',p),(cam,'rotation_quaternion',q),(cam.data,'lens',l),(target,'location',p-Q@Z)]:
+   setattr(o,k,v);o.keyframe_insert(data_path=k,frame=f)
+ for t,pos,Q,d,l in path:add(frame(t),pos,Q,l)
+ # Approach the horizon from the inspection point, easing out of the orbit.
+ first=flight[0][0];start=frame(path[-1][0]);p0,Q0=path[-1][1:3];p1,Q1,_=land(first)
+ for fo in range(start+2,first,2):
+  q=ease((fo-start)/(first-start))
+  add(fo,p0.lerp(p1,q),Q0.to_quaternion().slerp(Q1.to_quaternion(),q).to_matrix(),35)
+ for fo in sorted(set(range(first,reveal[-1][0]+1,3))|{r[0] for r in flight+reveal}):
+  add(fo,*(land(fo) if fo<reveal[0][0] else approach(fo)))
+ for o in (cam,cam.data,target):
+  for fc in o.animation_data.action.fcurves:
+   for k in fc.keyframe_points:
+    if k.co.x>=start:
+     k.handle_left_type=k.handle_right_type='AUTO'
+travel()
+cam['rail']='camera.json • survey flight and registered retreat'
 def bill(o):
  c=o.constraints.new('COPY_ROTATION');c.target=cam;c.owner_space=c.target_space='WORLD'
-def rounded(n,g,par,w,h,z,material):
- ps=[];r=min(h*.19,w*.16)
- for j,(xx,yy) in enumerate(((1,1),(-1,1),(-1,-1),(1,-1))):
-  for i in range(5):
-   a=(j+i/4)*pi/2;ps.append((xx*(w*.5-r)+r*cos(a),yy*(h*.5-r)+r*sin(a),z))
- m=mesh(n,ps,[tuple(range(len(ps)))],material)
- return obj(n,m,g,par)
-def tag(n,word,par,p,sizes,offset=(0,0),g='07 • Names',gold=False):
+tones={row['id']:row['color'] for row in E['rays']}
+def lit(c,v=.27):
+ return tuple(min(1.,a*(1-v)+v*b) for a,b in zip(c,(1,.96,.84)))+(1.,)
+def title(n,word,par,p,begin,show,fade,stop,offset=(0,0),g='07 • Names',tint=None,px=26,window2=None):
+ # Sizes and offsets are in final frame pixels so far and near type have
+ # the same optical weight. Empty remains anchored to its physical endpoint.
  o=obj('Tag | '+n,None,g,par,p);bill(o)
- d=bpy.data.curves.new('Lora | '+n,'FONT');d.body=word;d.size=1.;d.font=font;d.align_x=d.align_y='CENTER';d.resolution_u=7
- d.materials.append(ink);k=obj('Text | '+n,d,g,o);k.location=(offset[0],offset[1]+.025,.015)
- # Local typography metrics from evaluated body with no inherited transforms.
- d2=k.data
- from bpy_extras.object_utils import world_to_camera_view
- # Lora advance measurements are cached by character rather than depsgraph calls.
- ww=0
- for c in word:
-  ww+=.30 if c in 'iljrtf' else .855 if c in 'wm' else .565
- ww=ww+.42
- bg=rounded('Ivory | '+n,g,o,ww,1.085,0,paper);bg.location=(offset[0],offset[1],0)
- if gold:
-  edge=rounded('Gilt | '+n,g,o,ww+.13,1.215,-.012,rim);edge.location=bg.location
- size(o,sizes);spans=[];last=None
- for t,v in sizes:
-  if v>0 and last is None:last=prev if 'prev' in locals() else t
-  if v==0 and last!=None:spans.append((last,t));last=None
-  prev=t
- if last!=None:spans.append((last,100))
- for a in [k,bg]+([edge] if gold else []):vis(a,spans)
+ o['pixel_size']=float(px);o['text']=word
+ # World-space distance along the camera optical axis from a transform
+ # variable, measured by a child with Copy Location in the camera basis.
+ probe=obj('Range | '+n,None,'01 • Camera paths',cam)
+ follow=probe.constraints.new('COPY_LOCATION');follow.target=o
+ # A camera-space probe must not feed back to its own parent. The size
+ # compensation is placed only on a sibling beneath the constrained anchor.
+ scale=obj('Optical size | '+n,None,g,o)
+ for i in range(3):
+  dr=scale.driver_add('scale',i).driver
+  d=dr.variables.new();d.name='z';d.type='TRANSFORMS';a=d.targets[0];a.id=probe;a.transform_type='LOC_Z';a.transform_space='LOCAL_SPACE'
+  for keyname,name,idtype,owner in [('lens','lens','CAMERA',cam.data),('pt','["pixel_size"]','OBJECT',o)]:
+   v=dr.variables.new();v.name=keyname;v.type='SINGLE_PROP';v.targets[0].id_type=idtype;v.targets[0].id=owner;v.targets[0].data_path=name
+  dr.expression='max(0.00001,-z)*pt*36/(1280*lens)'
+ d=bpy.data.curves.new('Lora | '+n,'FONT');d.body=word;d.font=font;d.size=1.;d.align_x=d.align_y='CENTER';d.resolution_u=10
+ d.materials.append(profiles['Origin'].materials[0])
+ for sh in (True,False):
+  k=obj(('Shade' if sh else 'Text')+' | '+n,d,g,scale)
+  # Put the origin wording a little in front of the real XY plane.
+  # Z rulers and grid ribbons may otherwise occlude individual letters.
+  if n=='common origin':
+   if sh:
+    under=d.copy();under.offset=.034;under.resolution_u=10;k.data=under
+   k.location.z=4.5
+  k.location=((offset[0]+(.7 if sh else 0))/px,(offset[1]-(1.4 if sh else 0))/px,k.location.z+(-.018 if sh else 0))
+  k.color=(.002,.007,.014,1.) if sh else (tuple(tint) if tint else (1,.942,.793,1))
+  windows=[(begin,show,fade,stop)]+([window2] if window2 else [])
+  vis(k,[(a,z) for a,b,c,z in windows])
+  opacity(k,[(t,v) for a,b,c,z in windows for t,v in ((a,0),(b,.84 if sh else 1),(c,.84 if sh else 1),(z,0))])
  return o
 def fit_cards():
  sc.frame_set(1);bpy.context.view_layer.update()
  for o in list(sc.objects):
   if not o.name.startswith('Text | '):continue
   n=o.name.split(' | ',1)[1];bounds=[V(q) for q in o.bound_box];xs=[b.x for b in bounds];ys=[b.y for b in bounds]
-  ww=max(xs)-min(xs)+.45;h=max(1.05,max(ys)-min(ys)+.30)
-  for prefix in ['Ivory','Gilt']:
-   a=bpy.data.objects.get(prefix+' | '+n)
-   if not a:continue
-   m=a.data
-   f=ww+(.13 if prefix=='Gilt' else 0.)
-   a.scale.x=f/(max(v.co.x for v in m.vertices)-min(v.co.x for v in m.vertices));a.scale.y=h/1.05
-  if o.animation_data is None:
-   bg=bpy.data.objects['Ivory | '+n];o.location.x=bg.location.x-(max(xs)+min(xs))*.5;o.location.y=bg.location.y-(max(ys)+min(ys))*.5
+  height=max(ys)-min(ys)
+  for prefix in ['Text','Shade']:
+   t=bpy.data.objects[prefix+' | '+n]
+   # Match x-height, preserve the face's natural descenders.
+   fac=max(1.,min(1.59, .535/height))
+   t.scale=(fac,)*3
+   t.location.x-=(max(xs)+min(xs))*.5*fac
+   t.location.y-=(max(ys)+min(ys))*.5*fac
+   t['measured_em_height']=height
+
 def canoe():
  g='04 • One number'
  # A spatial photographic print, sampled from the approved opening at f1531.

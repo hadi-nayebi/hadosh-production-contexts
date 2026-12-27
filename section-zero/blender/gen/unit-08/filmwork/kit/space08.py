@@ -39,6 +39,11 @@ def frame(t):
  if t<0:return secframe(t)
  if t>=guide['duration']:return secframe(audio['duration']+t-guide['duration'])
  return secframe(sample(t,clock,False))
+def at(seconds):
+ # Convert the measured spoken clock to the common cue-edit clock.
+ if seconds>=audio['duration']:return guide['duration']+seconds-audio['duration']
+ return sample(seconds,[(b,a) for a,b in clock],False)
+def moment(t):return sample(t,clock,False)
 def timing_path():
  r=B.spec(str(S),'render')
  r['frame_end']=round(audio['duration']*30)
@@ -61,7 +66,7 @@ link(sub.outputs['Value'],gr.inputs[0]);bg=new('ShaderNodeBackground');link(gr.o
 def glow():
  sc.use_nodes=True;t=sc.node_tree;t.nodes.clear()
  x=t.nodes.new('CompositorNodeRLayers');g=t.nodes.new('CompositorNodeGlare');g.glare_type='FOG_GLOW';g.quality='MEDIUM';g.threshold=.85;g.size=7;g.mix=-.28;g.location.x=250
- keys_glow=[(0,-1.),(1.33,-1.),(4.73,-.28)]
+ keys_glow=[(0,-1.),(1.33,-1.),(4.73,-.87)]
  for t0,v in keys_glow:g.mix=v;g.keyframe_insert(data_path='mix',frame=frame(t0))
  out=t.nodes.new('CompositorNodeComposite');out.location.x=510;t.links.new(x.outputs['Image'],g.inputs['Image']);t.links.new(g.outputs['Image'],out.inputs['Image'])
 glow()

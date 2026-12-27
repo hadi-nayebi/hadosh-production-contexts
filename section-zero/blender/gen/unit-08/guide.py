@@ -11,7 +11,7 @@ def code(t,sep='.'):
 def assemble():
  cues=timing['cues'];out=P/'guide';out.mkdir(exist_ok=True)
  notes=[
- ("3", "13 registered bearings, 11 inherited cards and swarms of new directions","Recover the boat identifier and retire the opening names before the newcomers. Start the orbit.","reveal08.inherit, sphere08.shell"),
+ ("3", "13 registered bearings, 11 inherited names and swarms of new directions","Recover the boat identifier and retire the opening names before the newcomers. Start the orbit.","reveal08.inherit, sphere08.shell"),
  ("4", "Uniform reach and lit tips","Widen. Clear names, let the tips define the sphere and thin out the shafts.","sphere08.density"),
  ("5–6", "Canoe at two, then three orthogonal number lines","Slide toward the real R5 photograph, recenter, illuminate the coordinate values and mark the square corner.","view08.canoe, reveal08.number_lines"),
  ("7", "Cone heads to points","Back up to show the shell. Let three ghost lines meet their own tips.","sphere08.stars, reveal08.number_lines"),
@@ -20,12 +20,12 @@ def assemble():
  ("9", "Settlement and person neighborhoods","Read along the bending bands as they pass. Keep the surface smooth.","cartography08._labels"),
  ("10–11", "man → woman, brother → sister, king → queen","Lift from the registered print. Follow the horizon from one branching origin to the next.","lessons08.flower"),
  ("11–12", "Three pink steps, then gender","Rise and reframe all three. Let the names clear and give their shared direction room.","lessons08.comparisons"),
- ("12–13", "boat → boats, house → houses, then plurality","Descend to the boat site. Show the steeper mint steps before the second comparison.","lessons08.flower, lessons08.comparisons"),
+ ("12–13", "boat → boats, house → houses, then plurality","Frame both plural sites together. Show the steeper mint steps one after another.","lessons08.flower, lessons08.comparisons"),
  ("13", "Return to the full sphere","Retract the branches, climb and recover the thirteen anchors.","sphere08.stars, reveal08.inherit"),
- ("14", "Apparent origin","Push in gently until the apparent hub is aligned. Reuse the five original cards.","reveal08.inherit"),
+ ("14", "Apparent origin","Push in gently until the apparent hub is aligned. Reuse the five original names.","reveal08.inherit"),
  ("15–16", "True origin and live magnifier","Orbit off axis. Extend the tails during the retreat. Lock side-on for a live crop of the tip end.","reveal08.inherit, reveal08.magnifier"),
- ("16", "Gold mean","Go behind the tips as the gold mean grows toward the viewer. Keep it unnamed.","reveal08.languages"),
- ("17", "English and four other directions","Come alongside. Name English and widen to show four other directions. Preserve boat for B083.","reveal08.languages, continuity.py")]
+ ("16", "Gold mean","Follow the growing mean around the tips without reversing the camera. Keep it unnamed.","reveal08.languages"),
+ ("17", "English at the common language origin","Follow the gold shaft and reveal the shared grid. Settle on English. The boat stays in place for B083.","reveal08.languages, continuity.py")]
  assert len(notes)==len(cues)==len(approved['cues'])
  marks=render['markers'];ends=[x[1]-1 for x in marks[1:]]+[render['frame_end']]
  text=['# Direction · The concept sphere','','Unit 8 · Standalone · 30 fps · 48 kHz stereo','', 'The first frame contains the lead-in. Each cue below uses its measured local time. The ranges include the pause before the next cue.','']
@@ -67,7 +67,7 @@ def assemble():
     body=line[:cut]+'\n'+line[cut+1:]
    subs.append(f'{len(subs)+1}\n{code(t0,",")} --> {code(t1,",")}\n{body}\n')
  (out/'Transcript.md').write_text('\n'.join(text)+'\n')
- (out/'Direction-Unit-08-R2.srt').write_text('\n'.join(subs)+'\n')
+ (out/'Direction-Unit-08-R3.srt').write_text('\n'.join(subs)+'\n')
  for f,fields,r in [('Cues','cue first_frame last_frame frames start_sec stop_sec board_page narration subject camera_and_action control',rows),('Words','cue word start_sec end_sec frame cue_offset',words)]:
   with (out/(f+'.csv')).open('w',newline='') as h:
    wr=csv.writer(h);wr.writerow(fields.split());wr.writerows(r)
