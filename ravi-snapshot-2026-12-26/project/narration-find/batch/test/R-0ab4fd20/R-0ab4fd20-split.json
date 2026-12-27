@@ -1,0 +1,41 @@
+{
+ "request": "R-0ab4fd20",
+ "take": "0ab4fd20_013xIqIeXB9l9Yerda0l1.wav",
+ "sr": 24000,
+ "asr_words": 24,
+ "locked_words": 24,
+ "matched": 24,
+ "dropped_silent": [],
+ "cuts": [
+  {
+   "after": "s0",
+   "status": "OK",
+   "t": 2.83,
+   "gap": 0.66,
+   "floor_db": -70.30000305175781
+  }
+ ],
+ "beats": [
+  {
+   "beat": "s0",
+   "file": "/home/hatch/workspace/projects/section-zero-blender/narration-find/batch/test/R-0ab4fd20/s0.wav",
+   "start": 0.0,
+   "end": 2.83,
+   "dur": 2.83,
+   "asr": "on the line we could arrange these boats by size",
+   "status": "PASS",
+   "diff": []
+  },
+  {
+   "beat": "s1",
+   "file": "/home/hatch/workspace/projects/section-zero-blender/narration-find/batch/test/R-0ab4fd20/s1.wav",
+   "start": 2.83,
+   "end": 6.68,
+   "dur": 3.85,
+   "asr": "on the plane we can see how they compare in both size and history",
+   "status": "PASS",
+   "diff": []
+  }
+ ],
+ "ok": true
+}

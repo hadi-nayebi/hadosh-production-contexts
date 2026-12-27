@@ -1,0 +1,37 @@
+{
+ "args": [
+  "{dump_dir}",
+  "--gen",
+  "{gen}",
+  "--ref",
+  "{ref_prefix}",
+  "--out",
+  "{out}"
+ ],
+ "dump_dir": "unit6-build/dump-gen",
+ "gen_label": "gen",
+ "inputs_sha256": {
+  "kit/sparse_keys.py": "2589b06e34d55448739dba32007650f85b687c9ffdad79510ca0d97c50fdb599",
+  "kit/spec_eval.py": "4ef536303ee668d91be736db54e761a90ccab3a7b353719b7632138edf789550",
+  "unit6-build/spec/camera.json": "f75a50ae74676db06f2dc4dea451bfb133ac8cc97ea4bce625816bc8d5acead4",
+  "unit6-build/spec/intended-differences.json": "9ba7d999e3f200477e28a016b55eef5fa23698bfd08dd3146577f1114871dfde",
+  "work/u6-gen-inputs/retime.json": "bdd74718c461719352d2c3d6e5c8b0e8b638ad449c2ae319ce86db5df666fe37"
+ },
+ "note": "PREPARATION ONLY, no PASS: pinned before the C1 redraw (houseboat alpha + Mean geometry); compare on the current GEN dump FAILs exactly 3 and film_gate records that FAIL honestly, never a PASS. Interface fixed by U6-FILMGATE-COMPARE-INTERFACE: script unit6-build/compare_u6.py declared + SHA-pinned, split ref_dump_dir unit6-build/dump passed as --ref {ref_prefix}, proof carries n_fails/frames. Re-pin after the redraw with: python3 draft/pin_compare.py u6 unit6-build/compare_u6.py unit6-build/dump-gen gen v5g U6-GEN-C1 --ref-dump-dir unit6-build/dump --by <JOB> --write ; see work/u6-film-gate-table/README.md and work/u6-filmgate-interface/README.md.",
+ "pinned_at": "2026-12-26T23:10:41-05:00",
+ "pinned_by": "U6-FILMGATE-COMPARE-INTERFACE",
+ "proof_job": "U6-GEN-C1",
+ "ref_dump_dir": "unit6-build/dump",
+ "ref_files_sha256": {
+  "v5g.ch.f32": "ed482588d08c7d73e0a4682bf62bca83264191cc40f298d9a482419a50160350",
+  "v5g.col.f32": "a04946f5810a740ba19330eeeb1e8eca552a838ddc23d2b566b8132e818e48c6",
+  "v5g.json": "ac4cd16750cc6f1f0048823816c60f7b26d89b47c7a0951dc1e58378ba49a3ce",
+  "v5g.mw.f32": "56b832bf7ba82cb433e2a2d497f6cf4a4b20376ef555546f9d1cda88443e5720",
+  "v5g.pres.u8": "92fe8b2dc4ea2002ab720701401d0b3c6c30bbd7994d389c6fdd04d96215400b"
+ },
+ "ref_label": "v5g",
+ "ref_source_sha256": "ba0ea40b57107945fb393d0e44c7dd88a253a76d6b8dc5490d1daff7dd7d0652",
+ "script": "unit6-build/compare_u6.py",
+ "script_sha256": "b4b2701cbae1656ce4da2475dd431c63c6a238876ef4beca1266f20a982c027f",
+ "unit": "u6"
+}

@@ -1,0 +1,35 @@
+{
+ "unit": "u4",
+ "chunk": "c03",
+ "checks": {
+  "draft-frames": {
+   "verdict": "PASS",
+   "rc": 0,
+   "cmd": [
+    "/usr/bin/python3",
+    "/home/hatch/workspace/projects/section-zero-blender/draft/draft_core.py",
+    "check",
+    "u4",
+    "c03",
+    "--frames",
+    "1950",
+    "--step",
+    "3",
+    "--percent",
+    "40",
+    "--samples",
+    "1",
+    "--blend",
+    "/home/hatch/workspace/projects/section-zero-blender/unit4-build/Picture-04-GEN-whole-retimed.blend"
+   ],
+   "time": "2026-12-27T03:56:04+0000",
+   "seconds": 3.0,
+   "blend_sha256": "1db0157f9144697dc6062a1e6b86b5485877671b029d8756a4ef7c25b0bd8072",
+   "manifest_sha256": "328787509a7e5a9c79b52972767962f391dcb061cb11360d85e6dbc7c8d8703e",
+   "built_by": "film_gate",
+   "tail": [
+    "{\"chunk\": \"c03\", \"step\": 3, \"percent\": 40, \"samples\": 1, \"rendered_frames\": 222, \"problems\": 0, \"first\": [], \"manifest_problems\": []}"
+   ]
+  }
+ }
+}

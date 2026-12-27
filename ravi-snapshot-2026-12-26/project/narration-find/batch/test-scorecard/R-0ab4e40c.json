@@ -1,0 +1,87 @@
+{
+ "reference": "approved-unit-one-voice.mp3",
+ "reference_median_f0": 135.5,
+ "bands": {
+  "pace": [
+   4.8,
+   5.4
+  ],
+  "max_len_s": 38.0,
+  "pitch_st": 1,
+  "drift_pct": 10,
+  "rise_st": 1.0,
+  "min_gap_s": 0.12
+ },
+ "ranked": [
+  {
+   "take": "R-0ab4e40c",
+   "file": "0ab4e40c_kwQcBkD-RUNyL_3IeOOKn.wav",
+   "duration_s": 6.44,
+   "rules": {
+    "R0_split": [
+     "PASS",
+     "every cut in silence, every beat word-for-word"
+    ],
+    "R1_length": [
+     "PASS",
+     "6.4 s, ends on \"like\", tail -75 dBFS"
+    ],
+    "R2_pace": [
+     "FLAG",
+     "take 5.62 syll/s (target 4.8-5.4, fail outside approved 4.38-6.1); short beats out of band (flag): s1 6.28"
+    ],
+    "R3_drift": [
+     "FAIL",
+     "first->last beat pace 5.33->4.90 (8%, flag >10%), pitch 2.60 st (flag >1, fail >2.4)"
+    ],
+    "R4_pitch": [
+     "FAIL",
+     "144.4 Hz vs ref 135.5 Hz (+1.10 st)"
+    ],
+    "R5_question": [
+     "FLAG",
+     "end rise: s2 -5.9 st"
+    ],
+    "R6_gaps": [
+     "PASS",
+     "all gaps >= 120 ms"
+    ]
+   },
+   "beats": [
+    {
+     "beat": "s0",
+     "syllables": 4,
+     "speech_s": 0.75,
+     "pace": 5.33,
+     "median_f0": 135.1
+    },
+    {
+     "beat": "s1",
+     "syllables": 12,
+     "speech_s": 1.91,
+     "pace": 6.28,
+     "median_f0": 147.7
+    },
+    {
+     "beat": "s2",
+     "syllables": 7,
+     "speech_s": 1.43,
+     "pace": 4.9,
+     "median_f0": 157.0,
+     "end_rise_st": -5.9
+    }
+   ],
+   "pace": 5.62,
+   "median_f0": 144.4,
+   "fails": 2,
+   "flags": 2,
+   "verdict": "FAIL",
+   "rank_key": [
+    2,
+    2,
+    0.523,
+    1.1
+   ]
+  }
+ ]
+}

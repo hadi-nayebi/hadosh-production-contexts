@@ -1,0 +1,36 @@
+{
+ "args": [
+  "{dump_dir}",
+  "--gen",
+  "{gen}",
+  "--ref",
+  "{ref}",
+  "--out",
+  "{out}"
+ ],
+ "dump_dir": "unit3-build/dump-gen-c04",
+ "gen_label": "gen",
+ "inputs_sha256": {
+  "unit3-build/spec/arrows.json": "fe105b2e75946e0abd6c9047fa35f55b9c934725c216da2ac4e0423b4ea15c6b",
+  "unit3-build/spec/boats_map.json": "909664eff141c2d1f286f49f72994f6fc6fc393de251c29b15fc053f531a2135",
+  "unit3-build/spec/intended-differences.json": "7405a09895a70f255d2d23059ed6a6b3c88251662abb3405d8e3521f5824b9ee",
+  "unit3-build/spec/leaders.json": "8722c664ea1747411a5004095a498d24e1248febab332ed12f1a1a8857dce878",
+  "unit3-build/spec/look.json": "aff8c6d8fb7782ef436fa992f41fe7f2a6715cb6211490d2b044b9fb3a1265c9",
+  "unit3-build/spec/sets.json": "9b1c11a79ab4cbdb9b19872f67b807794229d0b8ffe5962a8f7c66d9d3dbc715"
+ },
+ "pinned_at": "2026-12-26T08:35:24-05:00",
+ "pinned_by": "U3-COMPARE-HARDEN-2",
+ "proof_job": "U3-COMPARE",
+ "ref_files_sha256": {
+  "v6.ch.f32": "4709eafaed3b2a1c95333f481829b5a3090f2598df2373dbdf1d22fd868ae870",
+  "v6.col.f32": "08a5b11d991462fbf21694f8458b1d58769572928de9f9a5677660fa5d99cddc",
+  "v6.json": "f537422b912469ccd967112f0aa0b4af77ded5730bcac6ae959f127a0d14fcd4",
+  "v6.mw.f32": "4d9ad7e386f235dc7a14395a947860cc33e21e6e1eed0ec18c3de3cbb81195c0",
+  "v6.pres.u8": "3fff0c5fcd303f0373ff67ffd2b9c7b0005976556d056c5b83492263a2d77462"
+ },
+ "ref_label": "v6",
+ "ref_source_sha256": "a61a5be80de42cdcf7fe87afacce37402bce094fe0b8551ccb2f9c2fd44a3c7a",
+ "script": "unit3-build/compare_gen_u3.py",
+ "script_sha256": "bd927b688e29bb8badbaeff9886a45882675e337bc0ea5961605ba3f38c054f4",
+ "unit": "u3"
+}

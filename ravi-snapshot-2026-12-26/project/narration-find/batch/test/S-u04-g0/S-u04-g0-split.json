@@ -1,0 +1,126 @@
+{
+ "request": "S-u04-g0",
+ "take": "S-u04-g0.wav",
+ "sr": 48000,
+ "asr_words": 93,
+ "locked_words": 93,
+ "matched": 93,
+ "dropped_silent": [],
+ "cuts": [
+  {
+   "after": "B037",
+   "status": "OK",
+   "t": 5.83,
+   "gap": 0.54,
+   "floor_db": -94.4000015258789
+  },
+  {
+   "after": "B038",
+   "status": "OK",
+   "t": 11.76,
+   "gap": 0.54,
+   "floor_db": -240.0
+  },
+  {
+   "after": "B039",
+   "status": "OK",
+   "t": 15.55,
+   "gap": 0.42,
+   "floor_db": -240.0
+  },
+  {
+   "after": "B040",
+   "status": "OK",
+   "t": 17.38,
+   "gap": 0.34,
+   "floor_db": -240.0
+  },
+  {
+   "after": "B041",
+   "status": "OK",
+   "t": 20.13,
+   "gap": 0.4,
+   "floor_db": -240.0
+  },
+  {
+   "after": "B042",
+   "status": "OK",
+   "t": 22.02,
+   "gap": 0.46,
+   "floor_db": -240.0
+  }
+ ],
+ "beats": [
+  {
+   "beat": "B037",
+   "file": "/home/hatch/workspace/projects/section-zero-blender/narration-find/batch/test/S-u04-g0/B037.wav",
+   "start": 0.0,
+   "end": 5.83,
+   "dur": 5.83,
+   "asr": "let this grid mark a reference speed the speedboat points above it the slower houseboat points below",
+   "status": "PASS",
+   "diff": []
+  },
+  {
+   "beat": "B038",
+   "file": "/home/hatch/workspace/projects/section-zero-blender/narration-find/batch/test/S-u04-g0/B038.wav",
+   "start": 5.83,
+   "end": 11.76,
+   "dur": 5.93,
+   "asr": "watch the speedboat rise its mark on the tray stays put speed changes without touching size or history",
+   "status": "PASS",
+   "diff": []
+  },
+  {
+   "beat": "B039",
+   "file": "/home/hatch/workspace/projects/section-zero-blender/narration-find/batch/test/S-u04-g0/B039.wav",
+   "start": 11.76,
+   "end": 15.55,
+   "dur": 3.79,
+   "asr": "what would our map look like if we gave every vessel a number for speed",
+   "status": "PASS",
+   "diff": []
+  },
+  {
+   "beat": "B040",
+   "file": "/home/hatch/workspace/projects/section-zero-blender/narration-find/batch/test/S-u04-g0/B040.wav",
+   "start": 15.55,
+   "end": 17.38,
+   "dur": 1.83,
+   "asr": "lets keep a picture of this pattern too",
+   "status": "PASS",
+   "diff": []
+  },
+  {
+   "beat": "B041",
+   "file": "/home/hatch/workspace/projects/section-zero-blender/narration-find/batch/test/S-u04-g0/B041.wav",
+   "start": 17.38,
+   "end": 20.13,
+   "dur": 2.75,
+   "asr": "which two arrows still point almost the same way",
+   "status": "PASS",
+   "diff": []
+  },
+  {
+   "beat": "B042",
+   "file": "/home/hatch/workspace/projects/section-zero-blender/narration-find/batch/test/S-u04-g0/B042.wav",
+   "start": 20.13,
+   "end": 22.02,
+   "dur": 1.89,
+   "asr": "look at the houseboat and the cutter",
+   "status": "PASS",
+   "diff": []
+  },
+  {
+   "beat": "B043",
+   "file": "/home/hatch/workspace/projects/section-zero-blender/narration-find/batch/test/S-u04-g0/B043.wav",
+   "start": 22.02,
+   "end": 27.8,
+   "dur": 5.78,
+   "asr": "this cutter patrols the coast on our map it comes close to the houseboat in size history and speed",
+   "status": "PASS",
+   "diff": []
+  }
+ ],
+ "ok": true
+}

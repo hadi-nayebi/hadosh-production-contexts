@@ -1,0 +1,126 @@
+{
+ "unit": "u3",
+ "chunk": "c01",
+ "checks": {
+  "draft-frames": {
+   "verdict": "PASS",
+   "rc": 0,
+   "cmd": [
+    "/usr/bin/python3",
+    "/home/hatch/workspace/projects/section-zero-blender/draft/draft_core.py",
+    "check",
+    "u3",
+    "c01",
+    "--frames",
+    "4084",
+    "--step",
+    "3",
+    "--percent",
+    "40",
+    "--samples",
+    "1",
+    "--blend",
+    "/home/hatch/workspace/projects/section-zero-blender/unit3-build/Picture-03-GEN-c01.blend"
+   ],
+   "time": "2026-12-26T11:30:20+0000",
+   "seconds": 3.8,
+   "blend_sha256": "223247883094b84466d0b9aa7f58e9466c2c4cedb4026b6fc30b1a72de104b53",
+   "manifest_sha256": "91bfcf2acaa6d15feeefd9bdd346f0ba582d5d120f5dab43c2628e423abe7479",
+   "built_by": "film_gate",
+   "tail": [
+    "{\"chunk\": \"c01\", \"step\": 3, \"percent\": 40, \"samples\": 1, \"rendered_frames\": 281, \"problems\": 0, \"first\": [], \"manifest_problems\": []}"
+   ]
+  },
+  "every-frame-compare": {
+   "verdict": "PASS",
+   "rc": 0,
+   "cmd": [
+    "/usr/bin/python3",
+    "/home/hatch/workspace/projects/section-zero-blender/draft/trace_open.py",
+    "/home/hatch/workspace/projects/section-zero-blender/draft/u3/c01/compare-trace.json",
+    "/home/hatch/workspace/projects/section-zero-blender/unit3-build/compare_gen_u3.py",
+    "/home/hatch/workspace/projects/section-zero-blender/unit3-build/dump-gen",
+    "--gen",
+    "gen",
+    "--ref",
+    "v6",
+    "--out",
+    "/home/hatch/workspace/projects/section-zero-blender/draft/u3/c01/compare-proof.json"
+   ],
+   "time": "2026-12-26T13:36:34+0000",
+   "seconds": 17.8,
+   "blend_sha256": "223247883094b84466d0b9aa7f58e9466c2c4cedb4026b6fc30b1a72de104b53",
+   "manifest_sha256": "91bfcf2acaa6d15feeefd9bdd346f0ba582d5d120f5dab43c2628e423abe7479",
+   "built_by": "film_gate",
+   "tail": [
+    "U3-COMPARE PASS fails 0 frames 1 842 judged {'matrix': 634381, 'presence': 828528, 'colour': 634555, 'head_geometry': 174, 'camera_px': 10592, 'sign': 7578, 'finite': 1300791, 'removed': 2, 'judged_difference': 0, 'channels': 296384, 'look': 550668, 'camera_lens': 3368} camera worst px 0.027775313607786005"
+   ],
+   "pin_sha256": "bcef9ee1c3633e5a67eec030b6b35adb6d4658ca40a68a6020be735223a39478",
+   "script_sha256": "bd927b688e29bb8badbaeff9886a45882675e337bc0ea5961605ba3f38c054f4",
+   "gen_source_sha256": "223247883094b84466d0b9aa7f58e9466c2c4cedb4026b6fc30b1a72de104b53",
+   "gen_files_sha256": {
+    "gen.ch.f32": "42cda4be29fdf1e220b9cedd019b719ac61d9cf4db8f790c352eb104daf6ba23",
+    "gen.col.f32": "7373c2c990f97e4536781b7c42bbd6592fbed96d8d19e14816eab08be45bf6e0",
+    "gen.json": "133a4c66b66437f80bc586a30de0d02e71f6ac5ba8c62d597ddf157283581aa5",
+    "gen.mw.f32": "3523601fb9a2773c9e51b3145d62542b450aa61a4fcf031c1170dc19811e8ec9",
+    "gen.pres.u8": "f47ba33a31a648c526fc80fcfa5899e41d39f62478e45d20cf177847b4ea3389"
+   },
+   "gen_seal_sha256": {
+    "gen.mw.f32": "3523601fb9a2773c9e51b3145d62542b450aa61a4fcf031c1170dc19811e8ec9",
+    "gen.col.f32": "7373c2c990f97e4536781b7c42bbd6592fbed96d8d19e14816eab08be45bf6e0",
+    "gen.pres.u8": "f47ba33a31a648c526fc80fcfa5899e41d39f62478e45d20cf177847b4ea3389",
+    "gen.ch.f32": "42cda4be29fdf1e220b9cedd019b719ac61d9cf4db8f790c352eb104daf6ba23"
+   },
+   "ref_files_sha256": {
+    "v6.ch.f32": "4709eafaed3b2a1c95333f481829b5a3090f2598df2373dbdf1d22fd868ae870",
+    "v6.col.f32": "08a5b11d991462fbf21694f8458b1d58769572928de9f9a5677660fa5d99cddc",
+    "v6.json": "f537422b912469ccd967112f0aa0b4af77ded5730bcac6ae959f127a0d14fcd4",
+    "v6.mw.f32": "4d9ad7e386f235dc7a14395a947860cc33e21e6e1eed0ec18c3de3cbb81195c0",
+    "v6.pres.u8": "3fff0c5fcd303f0373ff67ffd2b9c7b0005976556d056c5b83492263a2d77462"
+   },
+   "inputs_sha256": {
+    "unit3-build/spec/arrows.json": "fe105b2e75946e0abd6c9047fa35f55b9c934725c216da2ac4e0423b4ea15c6b",
+    "unit3-build/spec/boats_map.json": "909664eff141c2d1f286f49f72994f6fc6fc393de251c29b15fc053f531a2135",
+    "unit3-build/spec/intended-differences.json": "7405a09895a70f255d2d23059ed6a6b3c88251662abb3405d8e3521f5824b9ee",
+    "unit3-build/spec/leaders.json": "8722c664ea1747411a5004095a498d24e1248febab332ed12f1a1a8857dce878",
+    "unit3-build/spec/look.json": "aff8c6d8fb7782ef436fa992f41fe7f2a6715cb6211490d2b044b9fb3a1265c9",
+    "unit3-build/spec/sets.json": "9b1c11a79ab4cbdb9b19872f67b807794229d0b8ffe5962a8f7c66d9d3dbc715"
+   },
+   "tracer_sha256": "78fd541ae68998ebca0e88be08c0a1950aadf6c6c26305364e9c1cd35b218bb2",
+   "proof_sha256": "ef9f1ebaa7d2a344660e66adb49cfda0596c9a50d6a395154c85fbe39eba846f",
+   "trace_sha256": "84d00d080c2e5deb12856132906bbfe171c2c443e3e866912749293a0b125bdb"
+  },
+  "unit-gate": {
+   "verdict": "PASS",
+   "rc": 0,
+   "cmd": [
+    "python3",
+    "unit3-build/gate_u3_gen.py",
+    "--dump-dir",
+    "unit3-build/dump-gen",
+    "--label",
+    "gen",
+    "--range",
+    "1-842",
+    "--blend",
+    "unit3-build/Picture-03-GEN-c01.blend",
+    "--blend",
+    "unit3-build/assets/u3_props.blend",
+    "--json",
+    "work/u3-rebind-c01-bead/gate-c01.json"
+   ],
+   "time": "2026-12-26T11:31:35+0000",
+   "seconds": 0.9,
+   "blend_sha256": "223247883094b84466d0b9aa7f58e9466c2c4cedb4026b6fc30b1a72de104b53",
+   "manifest_sha256": "91bfcf2acaa6d15feeefd9bdd346f0ba582d5d120f5dab43c2628e423abe7479",
+   "built_by": "caller",
+   "tail": [
+    "G9 PASS hub [0.1, -0.58, 0.1442]; judged grid origin 744 f, Rod | B023 EARLIER plane 105 f, Arrowhead | B023 EARLIER plane 105 f, Rod | B023 RECENT plane 69 f, Arrowhead | B023 RECENT plane 69 f; all within 0.0001 u",
+    "G10 PASS grid present while subject f104-842 (window f104-4084 from spec appear 98 + alpha rise 6, leave 4108 - exit 24): alpha>=0.9 scale>=0.8488; every frame",
+    "G11 PASS no Rim card drawn in f1-842: no card subject in this chunk range",
+    "FONT PASS desk words omitted by spec; dump carries no desk-word objects, no desk_words library",
+    "OVERALL PASS"
+   ]
+  }
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "unit": "u6",
+ "frames": 2323,
+ "source": "U6-FILM-GATE-TABLE Dec 26 2026: GEN basis 2323 frames (work/u6-gen-inputs/chunks.json gen ranges + beats; retime map_B v5g 2346 -> GEN 2323, work/u6-gen-inputs/retime.json). Draft basis = GEN basis; the reference retime lives inside compare_u6.py, so no film_gate retime record applies.",
+ "chunks": [
+  {
+   "id": "c01",
+   "start": 1,
+   "end": 702,
+   "beats": [
+    "B057",
+    "B058",
+    "B059",
+    "B059.1"
+   ]
+  },
+  {
+   "id": "c02",
+   "start": 703,
+   "end": 1319,
+   "beats": [
+    "B060",
+    "B061"
+   ]
+  },
+  {
+   "id": "c03",
+   "start": 1320,
+   "end": 1835,
+   "beats": [
+    "B062",
+    "B063"
+   ]
+  },
+  {
+   "id": "c04",
+   "start": 1836,
+   "end": 2323,
+   "beats": [
+    "B064",
+    "B065"
+   ]
+  }
+ ]
+}

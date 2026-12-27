@@ -1,0 +1,19 @@
+queued 04:44:26
+start 04:48:07
+u3 exit 0 04:50:54
+u4 exit 1 04:52:36
+gate u3 exit 0 04:52:43
+done
+flock-exit 0 04:52:43
+queued2 04:53:11
+start 04:54:55
+u3 exit 0 04:58:05
+u4 exit 1 05:00:15
+gate u3 exit 0 05:00:20
+done
+flock-exit 0 05:00:20
+queued3 05:00:45
+start 05:02:15
+u3 skipped (v9 saved 04:58, proof passed)
+u4 exit 1 05:04:04
+killed 00:07 (Unit 1 first): U3 gate mid-dump, no file writes

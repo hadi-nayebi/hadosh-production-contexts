@@ -1,0 +1,24 @@
+{
+ "unit": "u4",
+ "chunk": "c01",
+ "source_blend": "/home/hatch/workspace/projects/section-zero-blender/unit4-build/Picture-04-GEN-c01.blend",
+ "source_sha256": "dcb322350550966f4eed4846a12348a8023023374460550221d77f78bbc7395a",
+ "output_blend": "/home/hatch/workspace/projects/section-zero-blender/unit4-build/Picture-04-GEN-c01-retimed.blend",
+ "output_sha256": "93579b91a600d66ac5643432fa3768f6713544ecb55d5a6ef849182571447715",
+ "pauses": [
+  [
+   119,
+   -9
+  ],
+  [
+   1290,
+   -3
+  ]
+ ],
+ "orig_frames": 1962,
+ "new_frames": 1950,
+ "retime_report": "/home/hatch/workspace/projects/section-zero-blender/unit4-build/Picture-04-GEN-c01-retimed.retime.json",
+ "retime_report_sha256": "40224e3dce7ca39627c263b8bc68b3c3a849051ae3fd2d9e09c05fbeacab219f",
+ "produced_by": "draft/retime_record.py",
+ "time": "2026-12-26T23:39:21+0000"
+}

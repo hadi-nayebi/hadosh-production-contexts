@@ -1,0 +1,67 @@
+{
+ "unit": "u6",
+ "chunk": "c01",
+ "checks": {
+  "every-frame-compare": {
+   "verdict": "FAIL",
+   "rc": 1,
+   "cmd": [
+    "/usr/bin/python3",
+    "/home/hatch/workspace/projects/section-zero-blender/draft/trace_open.py",
+    "/home/hatch/workspace/projects/section-zero-blender/draft/u6/c01/compare-trace.json",
+    "/home/hatch/workspace/projects/section-zero-blender/unit6-build/compare_u6.py",
+    "/home/hatch/workspace/projects/section-zero-blender/unit6-build/dump-gen",
+    "--gen",
+    "gen",
+    "--ref",
+    "/home/hatch/workspace/projects/section-zero-blender/unit6-build/dump/v5g",
+    "--out",
+    "/home/hatch/workspace/projects/section-zero-blender/draft/u6/c01/compare-proof.json"
+   ],
+   "time": "2026-12-27T04:15:30+0000",
+   "seconds": 5.5,
+   "blend_sha256": "1dffa74e290d9bf9bc4f8539c8a66c2eeddce21d08a0eba83701577b793abcb8",
+   "manifest_sha256": "5712fece68f817bac13eb68ffe2481b1c629909ea625e794e53ac122f8a7c43d",
+   "built_by": "film_gate",
+   "tail": [
+    "COMPARE FAIL frames 1 702 judged {'common': 347, 'removed_declared': 140, 'gen_only_declared': 6, 'grid_declared': 3, 'rotation_declared': 5, 'kit_geometry_declared': 58, 'presence_scale_declared': 26, 'duplicate_declared': 12, 'bounded_residual_declared': 87} worst_mw 2.08e-05 worst_col 0.14 cam 6.129398049115053e-07",
+    " FAIL kit-geometry-colour Shaft | houseboat frames 702 1 - 702 worst 0.14000260829925537",
+    " FAIL kit-geometry-colour Head | houseboat frames 702 1 - 702 worst 0.14000260829925537",
+    " FAIL kit-geometry-origin Head | mean frames 702 1 - 702 worst 0.0003805471030156588"
+   ],
+   "pin_sha256": "fc59bf80baf81803b3e130675ebb33e79c321ce1e663ba34fd9a51c9f02d1402",
+   "script_sha256": "b4b2701cbae1656ce4da2475dd431c63c6a238876ef4beca1266f20a982c027f",
+   "gen_source_sha256": "1dffa74e290d9bf9bc4f8539c8a66c2eeddce21d08a0eba83701577b793abcb8",
+   "gen_files_sha256": {
+    "gen.ch.f32": "7bd1f1af0b5da839bad4ad9f578e42093086d5874ae0997f9705b9ac8eaa72f6",
+    "gen.col.f32": "b263345d8580138f7e1736c1f36387d16a74faeda2b72d16bc354dc5ce3773b9",
+    "gen.json": "7053e07332d4c8270adf213acda061ba82c34bb8296f006f1430899914de88de",
+    "gen.mw.f32": "0cd96890f6f8386a0e16f3dd25efba2dd95ad2f2f3122595d505884c565720ce",
+    "gen.pres.u8": "81fad14d4106fda29e4dbedc061f3578e003f898633a3af18a579b622a583971"
+   },
+   "gen_seal_sha256": {
+    "gen.mw.f32": "0cd96890f6f8386a0e16f3dd25efba2dd95ad2f2f3122595d505884c565720ce",
+    "gen.col.f32": "b263345d8580138f7e1736c1f36387d16a74faeda2b72d16bc354dc5ce3773b9",
+    "gen.pres.u8": "81fad14d4106fda29e4dbedc061f3578e003f898633a3af18a579b622a583971",
+    "gen.ch.f32": "7bd1f1af0b5da839bad4ad9f578e42093086d5874ae0997f9705b9ac8eaa72f6"
+   },
+   "ref_files_sha256": {
+    "v5g.ch.f32": "ed482588d08c7d73e0a4682bf62bca83264191cc40f298d9a482419a50160350",
+    "v5g.col.f32": "a04946f5810a740ba19330eeeb1e8eca552a838ddc23d2b566b8132e818e48c6",
+    "v5g.json": "ac4cd16750cc6f1f0048823816c60f7b26d89b47c7a0951dc1e58378ba49a3ce",
+    "v5g.mw.f32": "56b832bf7ba82cb433e2a2d497f6cf4a4b20376ef555546f9d1cda88443e5720",
+    "v5g.pres.u8": "92fe8b2dc4ea2002ab720701401d0b3c6c30bbd7994d389c6fdd04d96215400b"
+   },
+   "inputs_sha256": {
+    "kit/sparse_keys.py": "2589b06e34d55448739dba32007650f85b687c9ffdad79510ca0d97c50fdb599",
+    "kit/spec_eval.py": "4ef536303ee668d91be736db54e761a90ccab3a7b353719b7632138edf789550",
+    "unit6-build/spec/camera.json": "f75a50ae74676db06f2dc4dea451bfb133ac8cc97ea4bce625816bc8d5acead4",
+    "unit6-build/spec/intended-differences.json": "9ba7d999e3f200477e28a016b55eef5fa23698bfd08dd3146577f1114871dfde",
+    "work/u6-gen-inputs/retime.json": "bdd74718c461719352d2c3d6e5c8b0e8b638ad449c2ae319ce86db5df666fe37"
+   },
+   "tracer_sha256": "78fd541ae68998ebca0e88be08c0a1950aadf6c6c26305364e9c1cd35b218bb2",
+   "proof_sha256": "7f281b5345c4b2a3cad6fcc1c4cf7b17170c5065a66432d687d24749866e60ea",
+   "trace_sha256": "79e3e79e4110323cc2394de2c86ee205ebe9ffbae64fc92c9001a6e12770ae42"
+  }
+ }
+}

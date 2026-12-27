@@ -1,0 +1,34 @@
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit1-final/Atelier-Ravi-FIX1.blend"
+INFO frame_dump u1: grids [], arrows 1, covers 0, points 0, frames 1356 (step 1)
+INFO eval mode fcurve
+INFO frame_dump f1 (1/1356)
+INFO frame_dump f101 (101/1356)
+INFO frame_dump f201 (201/1356)
+INFO frame_dump f301 (301/1356)
+INFO frame_dump f401 (401/1356)
+INFO frame_dump f501 (501/1356)
+INFO frame_dump f601 (601/1356)
+INFO frame_dump f701 (701/1356)
+INFO frame_dump f801 (801/1356)
+INFO frame_dump f901 (901/1356)
+INFO frame_dump f1001 (1001/1356)
+INFO frame_dump f1101 (1101/1356)
+INFO frame_dump f1201 (1201/1356)
+INFO frame_dump f1301 (1301/1356)
+PASS G0 sampling: 1356 frames f1-1356, 0 unsampled
+WAIVED G10 no subject window in the spec; arrows on with no grid at f1-1356 (Unit 1 is the workshop opening: no origin grid and no arrow fan exist in the scene (0 grid objects, scouted Dec 24); the first grid is Unit 3's plane. G10 grid life has no subject.)
+WAIVED G11 nothing to check (covers 0, points 0) (Unit 1 has no cards/labels over arrow tips or pins (no Rim | k cards, no map pins; scouted Dec 24); G11 clearance has no subject.)
+OVERALL G0+G8-G11 PASS 
+
+===== G1-G7/W (always run with the gate)
+INFO read f1 (1/1356)
+INFO read f201 (201/1356)
+INFO read f401 (401/1356)
+INFO read f601 (601/1356)
+INFO read f801 (801/1356)
+INFO read f1001 (1001/1356)
+INFO read f1201 (1201/1356)
+INFO W objects checked 112, violations 0, flags 0
+OVERALL PASS 
+GATE RESULT PASS 

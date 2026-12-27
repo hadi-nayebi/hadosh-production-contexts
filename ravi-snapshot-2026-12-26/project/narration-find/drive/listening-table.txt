@@ -1,0 +1,117 @@
+﻿Section Zero narration
+Listening table • original readings and first-word auditions
+The table covers all twenty narration beats in the approved 2:00.47 film. Each first-column link opens the original FAL recording. Beats 1 and 4 also have a new recording in the third column. Each pair uses the same voice reference, seed, punctuation and generation settings. Only the first word changes case. Film times refer to the approved cut.
+What the existing takes can tell us
+The original Chatterbox requests contained the spoken text, Hadi’s voice reference, exaggeration, CFG, temperature and a seed. The endpoint has no separate field for a written delivery instruction. The notes below describe the intended performance and give us something audible to test. Only ONE in Beat 2 was capitalized for emphasis in an original take.
+The eight opening notes are in the storyboard’s sentence roles. Eleven more are in the 1D voice recipes for Beats 9–19. Beat 20 has a timed closing hold and a visual plan, but no separate voice-direction note in its recipe. The previous prompt export left out the opening roles.
+What to listen for
+1 and 4 • Hadi heard no significant difference in either comparison and selected the original “Have” and “Where” readings. The variants remain available in their rows for reference. Use ordinary case by default.
+6 and 18 • On 6, the invitation lands on “next move.” Let “on the screen” pass lightly. On 18, the last sentence states what both moves demonstrated. Give “changes” a little weight and let the voice fall on “size.”
+Opening | Beats 1–8
+
+
+Original audio and exact prose
+	Direction on file
+	Recommended read
+	Listen 01  |  0:00.00
+Have you ever wondered how a language model turns words into numbers without losing their meaning?
+	Ask with curiosity; language model is the subject. Let meaning fall gently in ordinary case.
+	Invite one person to consider the puzzle and give “losing their meaning” room. Compare whether stressing the opening makes the question more inviting.
+Play HAVE take
+HAVE you ever wondered how a language model turns words into numbers without losing their meaning?
+	Listen 02  |  0:05.30
+Suppose I gave you every word in English, and asked you to do ONE thing.
+	Give ONE a light contrast: this exercise has a single task.
+	Offer the imaginary task as a favor. Broaden slightly on “every word in English,” take a small breath, and give ONE a light beat. Let “thing” follow easily.
+	Listen 03  |  0:09.37
+Turn each word into numbers in such a way that a computer could understand what they mean.
+	Let understand carry the change from assigning numbers to interpreting them. Keep mean conversational.
+	Give the instruction plainly. Carry “turn each word into numbers” in one breath, then lean on “understand.” Let “what they mean” finish the thought gently.
+	Listen 04  |  0:14.57
+Where would you begin?
+	A direct, short question; let begin take the natural final stress.
+	Give the listener time to answer. Compare whether WHERE draws attention to the choice of a starting place while “begin” still sounds natural.
+Play WHERE take
+WHERE would you begin?
+	Listen 05  |  0:16.10
+At a few points, we will stop just where that idea runs into trouble.
+	The idea meeting trouble motivates the pause; lower-case stop avoids a command.
+	Keep “we will stop” conversational. Slow just before “runs into trouble,” and let “trouble” explain why you would pause there.
+	Listen 06  |  0:19.60
+See if you can find the next move, before it appears on the screen.
+	Invite the listener to find the next move. A comma separates the challenge from the reveal.
+	Make “next move” the invitation. Give “move” the clearest beat. Carry “before it appears on the screen” through in one quieter, quicker phrase, with “screen” low and short.
+	Listen 07  |  0:23.33
+Starting with what you already know about words and numbers, you can discover some of the reasoning behind the transformers that researchers at Google built.
+	Let the pivot from words and numbers to transformers emerge from the clause break. Google takes its ordinary proper-name stress.
+	Speak the opening clause as shared ground. Take a breath after “numbers,” then lean on “you can discover.” Give “transformers” enough space to register and carry “researchers at Google built” through in an ordinary voice.
+	Listen 08  |  0:30.67
+And the picture you develop here will be one of our tools throughout the rest of the series.
+	Land on tools and then series. Here connects the thought and needs no extra stress.
+	Let “the picture you develop” sound like something the listener owns. Land on “tools,” then soften through “the rest of the series.” Leave the transition quiet.
+	
+
+One number | Beats 9–20
+
+
+Original audio and exact prose
+	Direction on file
+	Recommended read
+	Listen 09  |  0:35.30
+Let’s try the simplest thing. One number for every word. Say canoe is two, yacht is four, and galleon is eight.
+	Invite the experiment in the first clause. Lean on one, then let each pair resolve. Ordinary spelling and case throughout.
+	Give “Let’s try the simplest thing” its own breath on both sides. State “one number for every word” as the rule. Say each boat and its number together, with an even space between pairs.
+	Listen 10  |  0:43.13
+If I send you a four and you have my list, you can tell exactly which word I mean.
+	Clean four, a clause pause after list and a deliberate exactly which word.
+	Make “four” easy to hear, then keep “and you have my list” connected. Pause after “list.” Put the payoff on “exactly which word” and let “I mean” trail lightly.
+	Listen 11  |  0:47.83
+So a single number works beautifully as a name tag.
+	A brief conclusion, with single number and name tag as the two stresses. Lower the energy on the closing noun.
+	Give this the warmth of recognizing a useful idea. Ease through “works beautifully,” then land once on “name tag.” Let the line feel complete.
+	Listen 12  |  0:50.93
+But suppose you only had the numbers. What could they tell you about the meanings of the words?
+	Turn from looking up an identity to asking about meanings. Leave the question open.
+	Lean on “only” so the listener notices the list has gone away. Pause. Ask the second sentence with real curiosity, giving “meanings” the weight and “of the words” a light finish.
+	Listen 13  |  0:56.53
+Look at four and eight. Eight is twice four. Was there anything in the word galleon that meant twice a yacht?
+	Direct attention on four and eight. Land on twice, then ask the question as a genuine invitation. Give the viewer a viewing interval between each sentence.
+	Give four and eight equal weight the first time. Let “twice” stand out in the arithmetic. Ask the galleon question with curiosity, as if testing whether the numerical relationship belongs to the word.
+	Listen 14  |  1:03.53
+Watch what happens if we trade two labels. Now a canoe is twice a yacht. Did we just discover something about canoes?
+	Invite attention on Watch. Give the physical exchange time after labels. State the new assignment directly. Stress twice. Ask the final question with genuine curiosity, then hold.
+	Let “trade two labels” cue the exchange, then wait. Stress “canoe” in the new assignment. Ask the last question straight and leave time to decide what the swap proved.
+	Listen 15  |  1:11.33
+We could give anything twice yacht’s number by putting its name over eight. The arithmetic relationship was there before we put a single word on the line.
+	Attach twice to the number assigned to the word. Let the inference follow.
+	Lean on “anything,” and keep “twice yacht’s number” together. In the second sentence, put the strongest beat on “before.” The timing of the arithmetic is the discovery.
+	Listen 16  |  1:20.03
+Maybe we could choose the numbers more carefully. Suppose we put these three vessels in order by size. Now farther right means larger.
+	Try a different rule. Let the listener follow the three specimens, then stress right and larger.
+	Let “Maybe” sound like an idea you’ve just had. Give the viewer a moment at “by size.” Say “farther right means larger” slowly enough to follow the motion, matching the beats on “right” and “larger.”
+	Listen 17  |  1:28.23
+But a galleon also brings to mind an earlier era. Where on this size line could you move it to show that?
+	Recall the earlier era warmly, then direct the size-line question to the viewer. Leave time to look before the question and after its last word.
+	Bring in “an earlier era” as a second fact worth noticing. Pause for the date. Ask “where on this size line” with genuine uncertainty and give the listener time to look.
+	Listen 18  |  1:35.53
+Move it left and you’re saying it’s smaller. Move it right and you’re saying it’s bigger. Either move changes what the line says about size.
+	Use matching stresses on left and right. Give smaller and bigger distinct landing points and resolve the third sentence on size.
+	Match the rhythm of “left … smaller” and “right … bigger.” Then bring both trials together on “either move changes.” Ease down through “what the line says about size” and finish “size” low. The original pitch turns up on “size.” Hadi approved the corrected reading. It lowers the vowel from about 117 to 102 Hz. The final sentence now has a falling ending.
+Compare both endings  •  Corrected audio  •  Video preview
+	Listen 19  |  1:43.93
+So one number can identify a word. And if we assign the numbers by size, their order can express one aspect of meaning.
+	Acknowledge the first success warmly. Let the condition by size and the concluding one aspect carry the second sentence. Give the viewer time to read each use.
+	Let “identify a word” close the first thought. Take a breath. Make “if” audible, then land on “one aspect” so the listener hears the limit of ordering by size.
+	Listen 20  |  1:52.23
+We want to build a map of meaning for all words. What could we add to represent the galleon’s size and era independently?
+	No separate voice direction in the recipe. The closing plan specifies a thinking pause.
+	Open out on “all words,” then pause. Give “size” and “era” equal weight. Slow through “independently,” keep the question genuinely open, and leave the listener a beat to think.
+	
+
+Fresh-session handoff
+Resume video production from the approved 2:00.47 cut and its matching editable package linked below. Beat 20 closes 1D with the galleon and the question about representing size and era independently. Preserve its thinking pause.
+The next session begins with Beat 21, the first 2D beat. Continue from the actual final frame and introduce the second direction on the existing tray. Build one 5–10 second beat ending on a complete sentence or talking point.
+Hadi approved the corrected Beat 18. Its final statement settles on “size.” The cumulative film and editable package below both use that reading.
+Keep the approved opening and 1D audio. New narration uses Hadi’s authorized FAL voice. Preserve the editable scene assets and compiler.
+For the new beat, check cue timing, physical support, shadows and legibility in full-size and phone-size frames from the cumulative export.
+Approved film   •   Editable package   •   Original takes   •   Prompt audit   •   Production job

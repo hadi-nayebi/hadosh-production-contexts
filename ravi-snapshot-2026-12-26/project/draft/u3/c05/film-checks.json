@@ -1,0 +1,147 @@
+{
+ "unit": "u3",
+ "chunk": "c05",
+ "checks": {
+  "draft-frames": {
+   "verdict": "PASS",
+   "rc": 0,
+   "cmd": [
+    "/usr/bin/python3",
+    "/home/hatch/workspace/projects/section-zero-blender/draft/draft_core.py",
+    "check",
+    "u3",
+    "c05",
+    "--frames",
+    "4084",
+    "--step",
+    "3",
+    "--percent",
+    "40",
+    "--samples",
+    "1",
+    "--blend",
+    "/home/hatch/workspace/projects/section-zero-blender/unit3-build/Picture-03-GEN-c05.blend"
+   ],
+   "time": "2026-12-26T12:17:55+0000",
+   "seconds": 2.2,
+   "blend_sha256": "1caac6a224888d0321f35d452fc701adc6f62ba8aed8799e80660c7964bd4962",
+   "manifest_sha256": "3e31c065b46d361e3a61c15c18aefc868d697fd19ddfcd557542bb1418bdc6a7",
+   "built_by": "film_gate",
+   "tail": [
+    "{\"chunk\": \"c05\", \"step\": 3, \"percent\": 40, \"samples\": 1, \"rendered_frames\": 172, \"problems\": 0, \"first\": [], \"manifest_problems\": []}"
+   ]
+  },
+  "every-frame-compare": {
+   "verdict": "PASS",
+   "rc": 0,
+   "cmd": [
+    "/usr/bin/python3",
+    "/home/hatch/workspace/projects/section-zero-blender/draft/trace_open.py",
+    "/home/hatch/workspace/projects/section-zero-blender/draft/u3/c05/compare-trace.json",
+    "/home/hatch/workspace/projects/section-zero-blender/unit3-build/compare_gen_u3.py",
+    "/home/hatch/workspace/projects/section-zero-blender/unit3-build/dump-gen-c05",
+    "--gen",
+    "gen",
+    "--ref",
+    "v6",
+    "--out",
+    "/home/hatch/workspace/projects/section-zero-blender/draft/u3/c05/compare-proof.json"
+   ],
+   "time": "2026-12-26T13:37:36+0000",
+   "seconds": 13.7,
+   "blend_sha256": "1caac6a224888d0321f35d452fc701adc6f62ba8aed8799e80660c7964bd4962",
+   "manifest_sha256": "3e31c065b46d361e3a61c15c18aefc868d697fd19ddfcd557542bb1418bdc6a7",
+   "built_by": "film_gate",
+   "tail": [
+    "U3-COMPARE PASS fails 0 frames 2919 3491 judged {'matrix': 455227, 'presence': 494499, 'colour': 470698, 'head_geometry': 6876, 'camera_px': 6402, 'sign': 5157, 'finite': 964316, 'removed': 2, 'judged_difference': 0, 'boat_arrow': 6876, 'leader': 1719, 'channels': 201696, 'look': 485331, 'camera_lens': 2292} camera worst px 3.553679504659075e-05"
+   ],
+   "pin_sha256": "7bcb487fe34496c9be19079c1e6b6c64f130b204a6bab41725e71574a1c51d03",
+   "script_sha256": "bd927b688e29bb8badbaeff9886a45882675e337bc0ea5961605ba3f38c054f4",
+   "gen_source_sha256": "1caac6a224888d0321f35d452fc701adc6f62ba8aed8799e80660c7964bd4962",
+   "gen_files_sha256": {
+    "gen.ch.f32": "b205a404ad1d741a1b0b415abe9036834ff3a220ee47966414eb444fcc804b81",
+    "gen.col.f32": "d5cc2dfb43d7326170a46e078fa8b96cb0f03f6d401d1cabb20a5eb58a52cda8",
+    "gen.json": "5af3501ab4d28378416c4fe9fda5adffb44c4679f894fa342e10d811529e6294",
+    "gen.mw.f32": "0e2491bb09a03b6ef9dafd01e762107e147c7ccae814e55129ef9339f2d0ab4a",
+    "gen.pres.u8": "77470bcb992e022bc8b1c4c3479fa95eeb6a85ba666eb33abbde400a834d3bf7"
+   },
+   "gen_seal_sha256": {
+    "gen.mw.f32": "0e2491bb09a03b6ef9dafd01e762107e147c7ccae814e55129ef9339f2d0ab4a",
+    "gen.col.f32": "d5cc2dfb43d7326170a46e078fa8b96cb0f03f6d401d1cabb20a5eb58a52cda8",
+    "gen.pres.u8": "77470bcb992e022bc8b1c4c3479fa95eeb6a85ba666eb33abbde400a834d3bf7",
+    "gen.ch.f32": "b205a404ad1d741a1b0b415abe9036834ff3a220ee47966414eb444fcc804b81"
+   },
+   "ref_files_sha256": {
+    "v6.ch.f32": "4709eafaed3b2a1c95333f481829b5a3090f2598df2373dbdf1d22fd868ae870",
+    "v6.col.f32": "08a5b11d991462fbf21694f8458b1d58769572928de9f9a5677660fa5d99cddc",
+    "v6.json": "f537422b912469ccd967112f0aa0b4af77ded5730bcac6ae959f127a0d14fcd4",
+    "v6.mw.f32": "4d9ad7e386f235dc7a14395a947860cc33e21e6e1eed0ec18c3de3cbb81195c0",
+    "v6.pres.u8": "3fff0c5fcd303f0373ff67ffd2b9c7b0005976556d056c5b83492263a2d77462"
+   },
+   "inputs_sha256": {
+    "unit3-build/spec/arrows.json": "fe105b2e75946e0abd6c9047fa35f55b9c934725c216da2ac4e0423b4ea15c6b",
+    "unit3-build/spec/boats_map.json": "909664eff141c2d1f286f49f72994f6fc6fc393de251c29b15fc053f531a2135",
+    "unit3-build/spec/intended-differences.json": "7405a09895a70f255d2d23059ed6a6b3c88251662abb3405d8e3521f5824b9ee",
+    "unit3-build/spec/leaders.json": "8722c664ea1747411a5004095a498d24e1248febab332ed12f1a1a8857dce878",
+    "unit3-build/spec/look.json": "aff8c6d8fb7782ef436fa992f41fe7f2a6715cb6211490d2b044b9fb3a1265c9",
+    "unit3-build/spec/sets.json": "9b1c11a79ab4cbdb9b19872f67b807794229d0b8ffe5962a8f7c66d9d3dbc715"
+   },
+   "tracer_sha256": "78fd541ae68998ebca0e88be08c0a1950aadf6c6c26305364e9c1cd35b218bb2",
+   "proof_sha256": "5a048765bfb2721cfad8f9e3be5480ec98b105b8bd02948fbb6af23895b30758",
+   "trace_sha256": "a139adf0f592dd755326d499af9b53caedd7eb1a2b393e1dac5af7f28d9a60a0"
+  },
+  "unit-gate": {
+   "verdict": "PASS",
+   "rc": 0,
+   "cmd": [
+    "python3",
+    "unit3-build/gate_u3_gen.py",
+    "--dump-dir",
+    "unit3-build/dump-gen-c05",
+    "--range",
+    "2949-3461",
+    "--blend",
+    "unit3-build/Picture-03-GEN-c05.blend",
+    "--blend",
+    "unit3-build/assets/u3_props.blend",
+    "--json",
+    "work/u3-rebind-c05-bead/gate-c05.json"
+   ],
+   "time": "2026-12-26T12:18:43+0000",
+   "seconds": 5.5,
+   "blend_sha256": "1caac6a224888d0321f35d452fc701adc6f62ba8aed8799e80660c7964bd4962",
+   "manifest_sha256": "3e31c065b46d361e3a61c15c18aefc868d697fd19ddfcd557542bb1418bdc6a7",
+   "built_by": "caller",
+   "tail": [
+    "G9 PASS hub [0.1, -0.58, 0.1442]; judged grid origin 513 f, galleon tail 513 f, yacht tail 513 f, runabout tail 513 f, canoe tail 513 f, kayak tail 513 f, coracle tail 513 f, longship tail 513 f, trireme tail 513 f, carrack tail 513 f, hovercraft tail 513 f, houseboat tail 513 f, speedboat tail 513 f; all within 0.0001 u",
+    "G10 PASS grid present while subject f2949-3461 (window f104-4084 from spec appear 98 + alpha rise 6, leave 4108 - exit 24): alpha>=0.9 scale>=0.8488; every frame",
+    "G11 PASS card clearance: 12 covers x 24 points, 276 pairs judged; clear",
+    "FONT PASS desk words omitted by spec; dump carries no desk-word objects, no desk_words library",
+    "OVERALL PASS"
+   ]
+  },
+  "photo-apply": {
+   "verdict": "PASS",
+   "rc": 0,
+   "cmd": [
+    "python3",
+    "kit/photo_apply.py",
+    "check",
+    "--spec",
+    "unit3-build/spec/photo.json",
+    "--kind",
+    "draft",
+    "--blend",
+    "unit3-build/Picture-03-GEN-c05.blend"
+   ],
+   "time": "2026-12-26T12:18:44+0000",
+   "seconds": 0.1,
+   "blend_sha256": "1caac6a224888d0321f35d452fc701adc6f62ba8aed8799e80660c7964bd4962",
+   "manifest_sha256": "3e31c065b46d361e3a61c15c18aefc868d697fd19ddfcd557542bb1418bdc6a7",
+   "built_by": "caller",
+   "tail": [
+    "PHOTO-APPLY CHECK PASS kind=draft blend=unit3-build/Picture-03-GEN-c05.blend"
+   ]
+  }
+ }
+}

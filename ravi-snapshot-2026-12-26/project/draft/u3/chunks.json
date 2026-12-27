@@ -1,0 +1,68 @@
+{
+ "unit": "u3",
+ "frames": 4084,
+ "source": "derived from draft/CHUNKS.json U3 (CHUNK-MAP-2, v6 frames); boundaries checked against accepted v6 dump unit3-build/dump/v6.* (4084 frames, sha256 a61a5be8) 2026-12-25: cuts after c01/c03/c04 perfectly still in dump, c03 cut re-snapped to 1303 (U3-C3-MAP-ARROWS-PREP, exactly-still edge, see c03 note); c06 cut re-snapped to 3462 (U3-C4-C6-PREP, see c06 note)",
+ "chunks": [
+  {
+   "id": "c01",
+   "start": 1,
+   "end": 842,
+   "beats": [
+    "B021",
+    "B022",
+    "B023",
+    "B024"
+   ]
+  },
+  {
+   "id": "c02",
+   "start": 843,
+   "end": 1302,
+   "beats": [
+    "B025",
+    "B026"
+   ]
+  },
+  {
+   "id": "c03",
+   "start": 1303,
+   "end": 2188,
+   "beats": [
+    "B027",
+    "B028",
+    "B029"
+   ],
+   "note": "re-snapped U3-C3-MAP-ARROWS-PREP Dec 26 2026 on the accepted v6 dump: frames 1302-1304 are exactly identical (max matrix diff into 1303 and into 1304 = 0 over drawn objects), so the cut sits between identical frames in the silent gap (B026 voice ends 1283, B027 take starts 1334); Projection | History settling 1290-1302 stays in c02, camera move from 1307 opens c03; 1303 is on the global step-3 draft grid. No 4-frames-each-side still exists in the gap (accent to 1289, projection to 1302, model creep 1305, camera 1307)."
+  },
+  {
+   "id": "c04",
+   "start": 2189,
+   "end": 2948,
+   "beats": [
+    "B030",
+    "B031",
+    "B032"
+   ]
+  },
+  {
+   "id": "c05",
+   "start": 2949,
+   "end": 3461,
+   "beats": [
+    "B033",
+    "B034"
+   ]
+  },
+  {
+   "id": "c06",
+   "start": 3462,
+   "end": 4084,
+   "beats": [
+    "B035",
+    "B035.1",
+    "B036"
+   ],
+   "note": "re-snapped U3-C4-C6-PREP Dec 26 2026 on the accepted v6 dump: frames 3461-3462 exactly identical (max matrix/colour diff into 3462 = 0, no presence change); projection marks grow 3463-3478 and stay whole in c06 with B035 (take starts 3476); old cut 3470/3471 crossed that motion (max diff 0.096). c05 end 3461, c06 start 3462 (own first frame, then global step-3 grid from 3463). c04/c05 cut 2948/2949 already exactly still, unchanged."
+  }
+ ]
+}

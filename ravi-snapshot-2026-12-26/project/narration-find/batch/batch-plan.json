@@ -1,0 +1,1372 @@
+{
+ "7": [
+  {
+   "kind": "combined",
+   "beats": [
+    {
+     "beat": "B066",
+     "text": "At the tip of the house arrow, we have a local map again. Just like the boats, homes spread out by floor area and age.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 6.5
+    },
+    {
+     "beat": "B067",
+     "text": "A timber cabin and a stone cottage land close together. Same size, same age. What would tell them apart?",
+     "cand": 5,
+     "why": "question",
+     "req": 2,
+     "target": 6.0
+    },
+    {
+     "beat": "B068",
+     "text": "Give each home a third number: what it's built from. Wood, brick, or stone changes its price and how long it lasts.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 5.3
+    },
+    {
+     "beat": "B068.1",
+     "text": "Now the cabin and the cottage pull apart. And homes built from the same material start to point together.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 5.9
+    }
+   ],
+   "id": "U07-R01",
+   "chars": 445,
+   "est_s": 25.2,
+   "beat_ids": [
+    "B066",
+    "B067",
+    "B068",
+    "B068.1"
+   ]
+  },
+  {
+   "kind": "combined",
+   "beats": [
+    {
+     "beat": "B071",
+     "text": "Pulling back from the house local space, the arrows draw together into the shared direction for house.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 5.0
+    },
+    {
+     "beat": "B076",
+     "text": "But the differences we saw up close don't vanish. Each material leaves a small step of its own: a direction for wood, for brick, for stone.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 7.3
+    },
+    {
+     "beat": "B073",
+     "text": "The boat map left steps too. The houseboat's step pointed toward house. The cutter's points toward patrol, and the others toward sport and transport.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 2,
+     "target": 7.6
+    },
+    {
+     "beat": "B075.1",
+     "text": "So inside one category, smaller directions sort things into kinds.",
+     "cand": 5,
+     "why": "short thesis/landing (Unit 7 table)",
+     "req": 1,
+     "target": 3.6
+    }
+   ],
+   "id": "U07-R02",
+   "chars": 459,
+   "est_s": 25.0,
+   "beat_ids": [
+    "B071",
+    "B076",
+    "B073",
+    "B075.1"
+   ]
+  },
+  {
+   "kind": "held",
+   "beats": [
+    {
+     "beat": "B072",
+     "text": "From here, boats and houses trace back to one origin.",
+     "cand": 5,
+     "why": "short thesis/landing (Unit 7 table)",
+     "req": 1,
+     "target": 2.6
+    },
+    {
+     "beat": "B078",
+     "text": "Size, age, and speed join them, each with a direction of its own.",
+     "cand": 3,
+     "why": "\u2014 \u00b7 **HOLD** (see \u00a72)",
+     "req": 1,
+     "target": 3.0
+    }
+   ],
+   "why": "held for Hadi's \"home\"/\"floor area\" answer; B072 rides with it",
+   "id": "U07-R03",
+   "chars": 119,
+   "est_s": 6.1,
+   "beat_ids": [
+    "B072",
+    "B078"
+   ]
+  },
+  {
+   "kind": "combined",
+   "beats": [
+    {
+     "beat": "B081",
+     "text": "Now the directions regroup. Wood and stone come from nature. Boats, houses, and bricks are things people make. Size, age, and speed are how we describe them.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 2,
+     "target": 8.3
+    },
+    {
+     "beat": "B082",
+     "text": "Patrol, sport, and transport gather too. They're things people do.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 3.3
+    },
+    {
+     "beat": "B079",
+     "text": "Together, these directions make our concept space. And there's room for many more.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 4.3
+    }
+   ],
+   "id": "U07-R04",
+   "chars": 307,
+   "est_s": 16.9,
+   "beat_ids": [
+    "B081",
+    "B082",
+    "B079"
+   ]
+  }
+ ],
+ "8": [
+  {
+   "kind": "combined",
+   "beats": [
+    {
+     "beat": "B079.1",
+     "text": "Now add every concept we know, each with a direction of its own.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 3.6
+    },
+    {
+     "beat": "B079.2",
+     "text": "Together, they shape a ball. Not an ordinary ball: a hypersphere.",
+     "cand": 5,
+     "why": "coined term",
+     "req": 1,
+     "target": 4.1
+    },
+    {
+     "beat": "B079.3",
+     "text": "Remember giving every word one number? Language models like GPT, the model behind ChatGPT, give every word, or piece of a word, about twelve thousand. Each number is its own direction, and almost all of them are perpendicular.",
+     "cand": 5,
+     "why": "question \u00b7 GPT/ChatGPT said as letters/name",
+     "req": 2,
+     "target": 13.0
+    },
+    {
+     "beat": "B079.4",
+     "text": "From out here, each arrow shows up as a single point, where it reaches the surface.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 4.0
+    }
+   ],
+   "id": "U08-R01",
+   "chars": 441,
+   "est_s": 26.2,
+   "beat_ids": [
+    "B079.1",
+    "B079.2",
+    "B079.3",
+    "B079.4"
+   ]
+  },
+  {
+   "kind": "combined",
+   "beats": [
+    {
+     "beat": "B079.5",
+     "text": "But every arrow is a whole path through those twelve thousand dimensions. Where it begins, and the local maps it passes through on the way, stay hidden.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 8.1
+    },
+    {
+     "beat": "B079.6",
+     "text": "Seeing inside takes a new way of looking, and we'll build it later. For now, let's stay on the surface.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 5.5
+    },
+    {
+     "beat": "B080",
+     "text": "Some neighborhoods up here, we can already read.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 2.4
+    },
+    {
+     "beat": "B080.1",
+     "text": "In one, a small step takes man to woman. Far across the sphere, brother to sister. Somewhere else, king to queen.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 2,
+     "target": 6.6
+    }
+   ],
+   "id": "U08-R02",
+   "chars": 419,
+   "est_s": 24.1,
+   "beat_ids": [
+    "B079.5",
+    "B079.6",
+    "B080",
+    "B080.1"
+   ]
+  },
+  {
+   "kind": "combined",
+   "beats": [
+    {
+     "beat": "B082.1",
+     "text": "Different places, the same step. Each one points toward the idea of gender.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 4.3
+    },
+    {
+     "beat": "B082.2",
+     "text": "Other steps repeat too. Boat to boats, house to houses: one direction, toward plurality.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 5.1
+    },
+    {
+     "beat": "B082.5",
+     "text": "Look back at a few of these concepts. Up close, each seems to point its own way.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 4.1
+    },
+    {
+     "beat": "B082.6",
+     "text": "But just like our boats, from far enough away, they've been leaning the same way all along.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 4.2
+    },
+    {
+     "beat": "B082.8",
+     "text": "What they share is English. And English is only one language.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 3.5
+    }
+   ],
+   "id": "U08-R03",
+   "chars": 399,
+   "est_s": 23.2,
+   "beat_ids": [
+    "B082.1",
+    "B082.2",
+    "B082.5",
+    "B082.6",
+    "B082.8"
+   ]
+  }
+ ],
+ "9": [
+  {
+   "kind": "combined",
+   "beats": [
+    {
+     "beat": "B083",
+     "text": "Let's carry one idea out of English: the one we started with, boat.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 3.4
+    },
+    {
+     "beat": "B083.1",
+     "text": "The idea stays the same. Only the language it travels through changes.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 3.9
+    },
+    {
+     "beat": "B084",
+     "text": "Barco. Same idea, same direction, in Spanish.",
+     "cand": 5,
+     "why": "foreign word",
+     "req": 1,
+     "target": 2.9
+    },
+    {
+     "beat": "B085",
+     "text": "That trip is a translation.",
+     "cand": 5,
+     "why": "short thesis line",
+     "req": 1,
+     "target": 1.4
+    },
+    {
+     "beat": "B086",
+     "text": "Every language has a direction of its own, and the same idea waits in each of them: bateau, Boot, fune, ghayegh.",
+     "cand": 5,
+     "why": "foreign word",
+     "req": 1,
+     "target": 5.6
+    },
+    {
+     "beat": "B086.1",
+     "text": "This is language space.",
+     "cand": 5,
+     "why": "short line",
+     "req": 1,
+     "target": 1.0
+    }
+   ],
+   "id": "U09-R01",
+   "chars": 349,
+   "est_s": 20.7,
+   "beat_ids": [
+    "B083",
+    "B083.1",
+    "B084",
+    "B085",
+    "B086",
+    "B086.1"
+   ]
+  },
+  {
+   "kind": "combined",
+   "beats": [
+    {
+     "beat": "B086.2",
+     "text": "No one drew these directions. A model learns them from translations: books, laws, websites, subtitles. Millions of sentences, said in multiple languages.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 2,
+     "target": 8.6
+    },
+    {
+     "beat": "B086.3",
+     "text": "Each pair is a small equation the directions have to satisfy. Like in algebra, one equation can't pin the unknowns down. Millions can. Training is that solving, and because languages lean so alike, each pair tightens many directions at once.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 2,
+     "target": 13.9
+    }
+   ],
+   "id": "U09-R02",
+   "chars": 395,
+   "est_s": 23.0,
+   "beat_ids": [
+    "B086.2",
+    "B086.3"
+   ]
+  },
+  {
+   "kind": "combined",
+   "beats": [
+    {
+     "beat": "B086.4",
+     "text": "Most people first met language models as chatbots. We can also see them as text calculators: keep the meaning, change the language.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 6.9
+    },
+    {
+     "beat": "B086.5",
+     "text": "In fact, the 2017 Google paper behind today's language models was first tested on translation.",
+     "cand": 3,
+     "why": "\u2014request text: \"twenty seventeen\"",
+     "req": 1,
+     "target": 4.6
+    },
+    {
+     "beat": "B086.6",
+     "text": "But translation is just one thing a text calculator can do. Every relationship we add pins the directions down a little more. Back in English, let's see what else it can calculate.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 2,
+     "target": 10.6
+    }
+   ],
+   "id": "U09-R03",
+   "chars": 407,
+   "est_s": 23.1,
+   "beat_ids": [
+    "B086.4",
+    "B086.5",
+    "B086.6"
+   ]
+  }
+ ],
+ "10": [
+  {
+   "kind": "combined",
+   "beats": [
+    {
+     "beat": "B087.1",
+     "text": "When we started building this concept space, the first idea we named was boatness.",
+     "cand": 5,
+     "why": "coinage",
+     "req": 1,
+     "target": 4.0
+    },
+    {
+     "beat": "B087.2",
+     "text": "We made that word up. We could have simply used boat for what all boats share.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 4.1
+    },
+    {
+     "beat": "B087.3",
+     "text": "But a text calculator can join any two pieces. Boat, plus ness.",
+     "cand": 5,
+     "why": "coinage (ness)",
+     "req": 1,
+     "target": 3.9
+    },
+    {
+     "beat": "B087.4",
+     "text": "Pieces like these are called tokens. The same tokens our last video counted in the quadrillions.",
+     "cand": 3,
+     "why": "\u2014quadrillions",
+     "req": 1,
+     "target": 5.3
+    },
+    {
+     "beat": "B090",
+     "text": "So what does ness mean on its own? To find out, we follow boat home.",
+     "cand": 5,
+     "why": "question, coinage (ness)",
+     "req": 1,
+     "target": 3.7
+    },
+    {
+     "beat": "B090.1",
+     "text": "Every word belongs to bigger and bigger families, all the way back to the center.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 4.6
+    }
+   ],
+   "id": "U10-R01",
+   "chars": 473,
+   "est_s": 28.1,
+   "beat_ids": [
+    "B087.1",
+    "B087.2",
+    "B087.3",
+    "B087.4",
+    "B090",
+    "B090.1"
+   ]
+  },
+  {
+   "kind": "combined",
+   "beats": [
+    {
+     "beat": "B091",
+     "text": "A boat is an invention.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 1.4
+    },
+    {
+     "beat": "B091.1",
+     "text": "So is a house. And house takes the same ending: houseness, what makes a house a house.",
+     "cand": 5,
+     "why": "coinage",
+     "req": 1,
+     "target": 4.9
+    },
+    {
+     "beat": "B091.2",
+     "text": "Boatness, houseness: different words, the same kind of idea.",
+     "cand": 5,
+     "why": "coinage",
+     "req": 1,
+     "target": 3.0
+    },
+    {
+     "beat": "B091.3",
+     "text": "And every invention starts as an idea.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 2.4
+    },
+    {
+     "beat": "B091.4",
+     "text": "Ideas can be new, useful, clever. Newness, usefulness, cleverness.",
+     "cand": 5,
+     "why": "coinage",
+     "req": 1,
+     "target": 4.3
+    },
+    {
+     "beat": "B094",
+     "text": "Take away the words, and what's left is ness itself: the quality of being.",
+     "cand": 5,
+     "why": "coinage (ness)",
+     "req": 1,
+     "target": 3.6
+    },
+    {
+     "beat": "B094.3",
+     "text": "All of these ness steps point the same way. That's the direction boat borrowed to make boatness.",
+     "cand": 5,
+     "why": "coinage",
+     "req": 1,
+     "target": 4.9
+    }
+   ],
+   "id": "U10-R02",
+   "chars": 449,
+   "est_s": 27.5,
+   "beat_ids": [
+    "B091",
+    "B091.1",
+    "B091.2",
+    "B091.3",
+    "B091.4",
+    "B094",
+    "B094.3"
+   ]
+  },
+  {
+   "kind": "combined",
+   "beats": [
+    {
+     "beat": "B088",
+     "text": "As we step back from the center, the path we just traveled comes into view.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 4.0
+    },
+    {
+     "beat": "B088.1",
+     "text": "Every step of that ride was boat's direction.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 2.4
+    },
+    {
+     "beat": "B088.2",
+     "text": "We can only picture three dimensions at a time. To show more, we move the origin.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 4.9
+    },
+    {
+     "beat": "B088.3",
+     "text": "Besides the one origin every direction shares, we place phantom origins along the way, like the ones we used for boats and houses.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 7.8
+    },
+    {
+     "beat": "B088.4",
+     "text": "Each one spreads its family apart, so differences too small to see become easy to see.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 4.8
+    }
+   ],
+   "id": "U10-R03",
+   "chars": 421,
+   "est_s": 25.9,
+   "beat_ids": [
+    "B088",
+    "B088.1",
+    "B088.2",
+    "B088.3",
+    "B088.4"
+   ]
+  },
+  {
+   "kind": "combined",
+   "beats": [
+    {
+     "beat": "B088.5",
+     "text": "Count the directions on screen, and this one picture holds about fifty dimensions.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 4.0
+    },
+    {
+     "beat": "B088.6",
+     "text": "Boat's direction passes through every one of them. In twelve thousand dimensions, it's still one straight direction.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 5.9
+    },
+    {
+     "beat": "B088.7",
+     "text": "And inside a language model, this concept space is a token space.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 3.4
+    },
+    {
+     "beat": "B094.1",
+     "text": "And if small pieces like ness can add up, so can whole words.",
+     "cand": 5,
+     "why": "coinage (ness)",
+     "req": 1,
+     "target": 3.0
+    }
+   ],
+   "id": "U10-R04",
+   "chars": 327,
+   "est_s": 17.8,
+   "beat_ids": [
+    "B088.5",
+    "B088.6",
+    "B088.7",
+    "B094.1"
+   ]
+  }
+ ],
+ "11": [
+  {
+   "kind": "combined",
+   "beats": [
+    {
+     "beat": "B095.1",
+     "text": "Boat and ness added up to boatness: two pieces, one new direction. Whole words add up the same way. Take a phrase. A vessel made to travel on water.",
+     "cand": 5,
+     "why": "coinage",
+     "req": 2,
+     "target": 9.1
+    },
+    {
+     "beat": "B095.2",
+     "text": "Each word has its own direction. Added together, they point toward boat.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 4.1
+    },
+    {
+     "beat": "B095.3",
+     "text": "That's how a dictionary works. Every word is explained with other words.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 4.5
+    },
+    {
+     "beat": "B095.4",
+     "text": "And every definition is one more equation: these directions, added up, should land on that word.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 5.2
+    }
+   ],
+   "id": "U11-R01",
+   "chars": 391,
+   "est_s": 24.4,
+   "beat_ids": [
+    "B095.1",
+    "B095.2",
+    "B095.3",
+    "B095.4"
+   ]
+  },
+  {
+   "kind": "combined",
+   "beats": [
+    {
+     "beat": "B095.5",
+     "text": "Millions of them, from every dictionary and every page ever written. Training solves them all at once.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 6.3
+    },
+    {
+     "beat": "B096",
+     "text": "Now change one word. A vessel made to store water.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 2.9
+    },
+    {
+     "beat": "B096.1",
+     "text": "Same vessel, same water. Now we're describing a container.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 3.5
+    },
+    {
+     "beat": "B097",
+     "text": "Sentences add up the same way. The boat crossed the lake before dawn, to bring the keeper home.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 5.1
+    },
+    {
+     "beat": "B097.1",
+     "text": "A lantern waited on the far shore.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 1.8
+    },
+    {
+     "beat": "B097.2",
+     "text": "Sentence by sentence, the direction carries more of the story.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 3.2
+    }
+   ],
+   "id": "U11-R02",
+   "chars": 406,
+   "est_s": 25.3,
+   "beat_ids": [
+    "B095.5",
+    "B096",
+    "B096.1",
+    "B097",
+    "B097.1",
+    "B097.2"
+   ]
+  },
+  {
+   "kind": "combined",
+   "beats": [
+    {
+     "beat": "B097.3",
+     "text": "Paragraphs, chapters, a whole book: each one a direction, built from its pieces.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 4.0
+    },
+    {
+     "beat": "B098",
+     "text": "A prompt is a direction too. When you give one to an AI assistant, it lands in the model's context window, everything the model is reading right now.",
+     "cand": 3,
+     "why": "\u2014AI said as letters",
+     "req": 1,
+     "target": 8.5
+    },
+    {
+     "beat": "B098.1",
+     "text": "Add one more piece, and the whole window points somewhere new. That's how a prompt changes what the model does.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 5.7
+    },
+    {
+     "beat": "B098.2",
+     "text": "Later in this series, we'll see how far that steering can go.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 3.0
+    },
+    {
+     "beat": "B098.3",
+     "text": "But adding has a catch. The same word doesn't always point the same way.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 3.7
+    }
+   ],
+   "id": "U11-R03",
+   "chars": 477,
+   "est_s": 26.9,
+   "beat_ids": [
+    "B097.3",
+    "B098",
+    "B098.1",
+    "B098.2",
+    "B098.3"
+   ]
+  }
+ ],
+ "12": [
+  {
+   "kind": "combined",
+   "beats": [
+    {
+     "beat": "B099",
+     "text": "Language is tricky. Some words are spelled the same, but mean different things. Take bank.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 2,
+     "target": 5.0
+    },
+    {
+     "beat": "B099.1",
+     "text": "The river rose over its bank. She paid the cash into the bank.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 3.7
+    },
+    {
+     "beat": "B099.2",
+     "text": "On its own, bank brings the same direction to both. Add it the way we have so far, and the two sentences can't tell their banks apart.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 6.9
+    },
+    {
+     "beat": "B099.3",
+     "text": "We never mix these up, because we read every word in its context.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 3.6
+    },
+    {
+     "beat": "B100",
+     "text": "So the words before bank have to change what it means. And the only thing they have is their direction.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 5.3
+    }
+   ],
+   "id": "U12-R01",
+   "chars": 458,
+   "est_s": 26.5,
+   "beat_ids": [
+    "B099",
+    "B099.1",
+    "B099.2",
+    "B099.3",
+    "B100"
+   ]
+  },
+  {
+   "kind": "combined",
+   "beats": [
+    {
+     "beat": "B100.1",
+     "text": "Bank borrows some of theirs. River pulls it toward water. Cash pulls it toward money.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 2,
+     "target": 5.2
+    },
+    {
+     "beat": "B100.2",
+     "text": "It's still adding, but not one simple sum anymore. Every word takes a little from every word before it, and its direction keeps turning.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 8.1
+    },
+    {
+     "beat": "B100.3",
+     "text": "Not every word lends the same amount. River lends a lot. \"The\" lends almost nothing.",
+     "cand": 3,
+     "why": "\u2014request text: drop the quotes round \"The\"",
+     "req": 2,
+     "target": 5.2
+    },
+    {
+     "beat": "B100.4",
+     "text": "And they don't look back just once. Again and again, each word looks back, and its meaning gets deeper.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 5.1
+    }
+   ],
+   "id": "U12-R02",
+   "chars": 411,
+   "est_s": 25.1,
+   "beat_ids": [
+    "B100.1",
+    "B100.2",
+    "B100.3",
+    "B100.4"
+   ]
+  },
+  {
+   "kind": "combined",
+   "beats": [
+    {
+     "beat": "B101",
+     "text": "This looking back is called attention. Google's 2017 paper put it right in the title: Attention Is All You Need.",
+     "cand": 3,
+     "why": "\u2014request text: \"twenty seventeen\"; request text: sentence case for the paper title",
+     "req": 1,
+     "target": 6.1
+    },
+    {
+     "beat": "B101.1",
+     "text": "Remember the context window, everything the model is reading right now? That's how far a word can look back. Every word in your prompt borrows from every word before it.",
+     "cand": 5,
+     "why": "question",
+     "req": 2,
+     "target": 10.0
+    },
+    {
+     "beat": "B101.2",
+     "text": "But how much should each word lend, and to which? That's a whole new set of knobs to set.",
+     "cand": 5,
+     "why": "question",
+     "req": 1,
+     "target": 4.5
+    }
+   ],
+   "id": "U12-R03",
+   "chars": 372,
+   "est_s": 21.6,
+   "beat_ids": [
+    "B101",
+    "B101.1",
+    "B101.2"
+   ]
+  },
+  {
+   "kind": "combined",
+   "beats": [
+    {
+     "beat": "B102",
+     "text": "Translations helped set the first ones. But there are only so many translations, and there are a lot of knobs. We need far more equations.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 2,
+     "target": 8.0
+    },
+    {
+     "beat": "B102.1",
+     "text": "Luckily, there's one kind we have plenty of, and it's simple. Hide the next word, and guess it.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 5.1
+    },
+    {
+     "beat": "B102.2",
+     "text": "Every page ever written already holds the answers. Each word is the answer for the words before it.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 5.9
+    },
+    {
+     "beat": "B102.3",
+     "text": "And to guess the next word well, a model has to know how every word before it shapes the meaning.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 5.2
+    }
+   ],
+   "id": "U12-R04",
+   "chars": 432,
+   "est_s": 25.7,
+   "beat_ids": [
+    "B102",
+    "B102.1",
+    "B102.2",
+    "B102.3"
+   ]
+  }
+ ],
+ "13": [
+  {
+   "kind": "solo",
+   "beats": [
+    {
+     "beat": "B103",
+     "text": "Take the river again. The river rose over its bank, and flooded the\u2026",
+     "cand": 3,
+     "why": "\u2014trails off on purpose; no full stop in request text",
+     "req": 1,
+     "target": 4.1
+    }
+   ],
+   "why": "deliberate trail-off: ends without a full stop, so it cannot run on into the next beat",
+   "id": "U13-R01",
+   "chars": 68,
+   "est_s": 4.1,
+   "beat_ids": [
+    "B103"
+   ]
+  },
+  {
+   "kind": "combined",
+   "beats": [
+    {
+     "beat": "B103.1",
+     "text": "What word came to your mind?",
+     "cand": 5,
+     "why": "question",
+     "req": 1,
+     "target": 1.2
+    },
+    {
+     "beat": "B103.2",
+     "text": "The model faces the same blank. After all that borrowing, the last word's direction points ahead, toward what should come next.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 6.5
+    },
+    {
+     "beat": "B103.3",
+     "text": "To see where it lands, let's go back to the surface.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 2.4
+    },
+    {
+     "beat": "B103.4",
+     "text": "Like every arrow, the guess shows up as a single point, where it reaches the surface.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 4.4
+    },
+    {
+     "beat": "B103.5",
+     "text": "Look closer.",
+     "cand": 5,
+     "why": "short line",
+     "req": 1,
+     "target": 0.6
+    },
+    {
+     "beat": "B103.6",
+     "text": "The area around the point keeps shrinking, but it never narrows to just one word. Fields, town, village: a few always sit nearby.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 6.7
+    }
+   ],
+   "id": "U13-R02",
+   "chars": 438,
+   "est_s": 24.3,
+   "beat_ids": [
+    "B103.1",
+    "B103.2",
+    "B103.3",
+    "B103.4",
+    "B103.5",
+    "B103.6"
+   ]
+  },
+  {
+   "kind": "combined",
+   "beats": [
+    {
+     "beat": "B103.7",
+     "text": "The closer a word is, the more likely it is to be picked. Usually it's the nearest. Sometimes, the one just beside it. This time, town.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 2,
+     "target": 8.9
+    },
+    {
+     "beat": "B103.8",
+     "text": "Why town, and not village? Bank still carries everything the model has read about it. If bank shows up more often in pages about towns than about villages, that leaning comes along.",
+     "cand": 5,
+     "why": "question",
+     "req": 2,
+     "target": 10.6
+    },
+    {
+     "beat": "B103.9",
+     "text": "It's a bias, baked in from the text it learned from.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 2.6
+    }
+   ],
+   "id": "U13-R03",
+   "chars": 370,
+   "est_s": 23.1,
+   "beat_ids": [
+    "B103.7",
+    "B103.8",
+    "B103.9"
+   ]
+  },
+  {
+   "kind": "combined",
+   "beats": [
+    {
+     "beat": "B104",
+     "text": "Pick one, and the sentence grows by a word. Then every word looks back again, borrows again, and the next guess points somewhere new.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 6.9
+    },
+    {
+     "beat": "B104.1",
+     "text": "Word by word, that's how a model writes. Every answer you've read from a chatbot was built this way.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 5.5
+    },
+    {
+     "beat": "B104.2",
+     "text": "During training, the real next word is known. When a guess lands off, every knob gets nudged toward the right answer, and so do the directions.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 7.5
+    }
+   ],
+   "id": "U13-R04",
+   "chars": 378,
+   "est_s": 20.9,
+   "beat_ids": [
+    "B104",
+    "B104.1",
+    "B104.2"
+   ]
+  },
+  {
+   "kind": "combined",
+   "beats": [
+    {
+     "beat": "B104.3",
+     "text": "Do that across more text than anyone could read in many lifetimes, and the guesses land closer and closer.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 5.6
+    },
+    {
+     "beat": "B104.4",
+     "text": "Guessing the next word sounds like a small job. But to do it well, a model has to learn how we use every word, and what we write about.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 7.3
+    },
+    {
+     "beat": "B104.5",
+     "text": "Five thousand years of writing. Twelve thousand dimensions leave room for all of it.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 4.3
+    },
+    {
+     "beat": "B104.6",
+     "text": "So guessing, again and again, set every knob. Everything the model knows, it learned from what people wrote.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 6.3
+    }
+   ],
+   "id": "U13-R05",
+   "chars": 436,
+   "est_s": 25.0,
+   "beat_ids": [
+    "B104.3",
+    "B104.4",
+    "B104.5",
+    "B104.6"
+   ]
+  }
+ ],
+ "14": [
+  {
+   "kind": "combined",
+   "beats": [
+    {
+     "beat": "B106",
+     "text": "We started with one question. How does a language model turn words into numbers without losing their meaning?",
+     "cand": 5,
+     "why": "question",
+     "req": 1,
+     "target": 5.9
+    },
+    {
+     "beat": "B106.1",
+     "text": "One number could name a word, but it couldn't hold what the word means.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 3.0
+    },
+    {
+     "beat": "B106.2",
+     "text": "A direction could. Two words can point alike in more than one way.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 3.7
+    },
+    {
+     "beat": "B106.3",
+     "text": "And every number we added gave directions more ways to differ, until they could tell apart almost anything we say.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 6.4
+    }
+   ],
+   "id": "U14-R01",
+   "chars": 363,
+   "est_s": 20.5,
+   "beat_ids": [
+    "B106",
+    "B106.1",
+    "B106.2",
+    "B106.3"
+   ]
+  },
+  {
+   "kind": "combined",
+   "beats": [
+    {
+     "beat": "B106.4",
+     "text": "So a language model doesn't give a word one number. It gives it a direction, and lets the words before it adjust that direction.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 7.3
+    },
+    {
+     "beat": "B106.5",
+     "text": "That's how meaning survives the trip into numbers.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 2.6
+    },
+    {
+     "beat": "B107",
+     "text": "That design was the birth of transformers, the language models behind today's chatbots.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 4.2
+    },
+    {
+     "beat": "B107.1",
+     "text": "In the next episodes, we'll follow that one paper all the way to ChatGPT, and see how language models grew so far, so fast, in less than ten years.",
+     "cand": 3,
+     "why": "\u2014GPT/ChatGPT said as letters/name",
+     "req": 1,
+     "target": 7.2
+    },
+    {
+     "beat": "B107.2",
+     "text": "What changed along the way, and what stayed the same.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 2.4
+    }
+   ],
+   "id": "U14-R02",
+   "chars": 469,
+   "est_s": 25.7,
+   "beat_ids": [
+    "B106.4",
+    "B106.5",
+    "B107",
+    "B107.1",
+    "B107.2"
+   ]
+  },
+  {
+   "kind": "combined",
+   "beats": [
+    {
+     "beat": "B107.3",
+     "text": "That journey starts in Chapter One. Subscribe and follow along, so you don't miss it.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 4.5
+    },
+    {
+     "beat": "B107.4",
+     "text": "And the picture you developed here comes with us.",
+     "cand": 3,
+     "why": "\u2014",
+     "req": 1,
+     "target": 2.8
+    }
+   ],
+   "id": "U14-R03",
+   "chars": 135,
+   "est_s": 7.8,
+   "beat_ids": [
+    "B107.3",
+    "B107.4"
+   ]
+  }
+ ]
+}

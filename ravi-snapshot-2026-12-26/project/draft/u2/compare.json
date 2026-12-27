@@ -1,0 +1,36 @@
+{
+ "args": [
+  "{dump_dir}",
+  "--gen",
+  "{gen}",
+  "--ref",
+  "{ref}",
+  "--out",
+  "{out}"
+ ],
+ "dump_dir": "unit2-build/dump",
+ "gen_label": "gen",
+ "inputs_sha256": {
+  "unit2-build/spec/fades.json": "16abc3ef8a16aaa738ee1e200d0ca80ff159fbd58924449adadbae5340bcb784",
+  "unit2-build/spec/intended-differences.json": "f441093ff6e1aaf9191588466786c6adc4b59007212ee04a15ca3d6bf7ea746b",
+  "unit2-build/spec/layout.json": "61af64e059719adc67247a7ceff4224197b4e0ff86ab1f63f4e18cc4f0b59881",
+  "unit2-build/spec/look.json": "aee7c0375a1690caaecfc4cb7d5dc0b2582806042c5a9b263820b555d138005b",
+  "unit2-build/spec/render.json": "1780664f5ce3f36e714e45be7f3bec267bb1bceee15c819236db4f17a24d414b"
+ },
+ "note": "Unit 2 GEN compare against FIX1; inputs traced by draft/pin_compare.py (KIT-BUILD-NO-CI-GATE-4); GEN header sealed by re-dump (byte-identical data) Dec 26 2026",
+ "pinned_at": "2026-12-25T23:07:26-05:00",
+ "pinned_by": "KIT-BUILD-NO-CI-GATE-4",
+ "proof_job": "U2-COMPARE",
+ "ref_files_sha256": {
+  "fix1.ch.f32": "5c54102f4ce3a6d53465b0ffef8e1c627fd7885c11af88945fd9899107dd2753",
+  "fix1.col.f32": "5b537559fcdd757c5a2ff7d72651998be1e3ed431499d62a2ee0315de9d5426b",
+  "fix1.json": "0ec6f737b5608e24d26ddf2302ebcf1f835ab159e17b00efc1d8b05de48bf631",
+  "fix1.mw.f32": "81a8b10e31203ed2f6f7e90cb592ed33a46350feed90ffb5fc4bcf29824d9307",
+  "fix1.pres.u8": "43c3ae6a7933c297ba1cd66bedf784b137bdeea89fb5a9cdf094b1db79eb9002"
+ },
+ "ref_label": "fix1",
+ "ref_source_sha256": "c4b010e9f017fc9079c18d8abdc0609f1ec9ce26eaf5ba61e5057a8ea78500ce",
+ "script": "unit2-build/compare_gen_fix1.py",
+ "script_sha256": "53d64e5fb9040627124b1c284a54c8fe7b4151ba0c811082a146142465563fb3",
+ "unit": "u2"
+}

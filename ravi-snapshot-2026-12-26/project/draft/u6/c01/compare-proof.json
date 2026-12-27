@@ -1,0 +1,80 @@
+{
+ "job": "U6-GEN-C1",
+ "compare": "unit6-build/compare_u6.py",
+ "verdict": "FAIL",
+ "n_fails": 3,
+ "frames": [
+  1,
+  702
+ ],
+ "frame_range": [
+  1,
+  702
+ ],
+ "ref_frames": [
+  1,
+  674
+ ],
+ "gen_dump_header_sha256": "7053e07332d4c8270adf213acda061ba82c34bb8296f006f1430899914de88de",
+ "gen_blend_sha256": "1dffa74e290d9bf9bc4f8539c8a66c2eeddce21d08a0eba83701577b793abcb8",
+ "ref_dump_header_sha256": "ac4cd16750cc6f1f0048823816c60f7b26d89b47c7a0951dc1e58378ba49a3ce",
+ "ref_blend_sha256": "ba0ea40b57107945fb393d0e44c7dd88a253a76d6b8dc5490d1daff7dd7d0652",
+ "gen_keys": 562,
+ "ref_keys": 617,
+ "judged": {
+  "common": 347,
+  "removed_declared": 140,
+  "gen_only_declared": 6,
+  "grid_declared": 3,
+  "rotation_declared": 5,
+  "kit_geometry_declared": 58,
+  "presence_scale_declared": 26,
+  "duplicate_declared": 12,
+  "bounded_residual_declared": 87
+ },
+ "worst_matrix_err": 2.07643024623394e-05,
+ "worst_colour_err": 0.14000260829925537,
+ "camera_judged_against": "spec/camera.json rig.mf9 intended path",
+ "camera_mf9_scope": [
+  1,
+  2323
+ ],
+ "camera_worst_err": 6.129398049115053e-07,
+ "camera_vs_reference_worst_err": 0.3542928993701935,
+ "tolerances": {
+  "matrix": 2e-05,
+  "colour": 0.0001,
+  "camera": 0.0001
+ },
+ "declared_entries_in_range": 312,
+ "failures": [
+  {
+   "kind": "kit-geometry-colour",
+   "object": "Shaft | houseboat",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": 0.14000260829925537
+  },
+  {
+   "kind": "kit-geometry-colour",
+   "object": "Head | houseboat",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": 0.14000260829925537
+  },
+  {
+   "kind": "kit-geometry-origin",
+   "object": "Head | mean",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": 0.0003805471030156588
+  }
+ ],
+ "failure_kinds": {
+  "kit-geometry-colour": 2,
+  "kit-geometry-origin": 1
+ }
+}

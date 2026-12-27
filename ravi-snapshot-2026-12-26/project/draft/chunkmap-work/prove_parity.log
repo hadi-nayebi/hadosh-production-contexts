@@ -1,0 +1,32 @@
+| unit | chunk | old start | new start | shift | still f..f (4 each side) | voice at f-2..f | verdict |
+| 2 | U2-C2 | 600 | 599 | -1 | True | False | still+silent (4 f each side) |
+| 2 | U2-C3 | 1449 | 1449 | +0 | True | False | still+silent (4 f each side) |
+| 2 | U2-C4 | 2165 | 2165 | +0 | True | False | still+silent (4 f each side) |
+| 3 | U3-C2 | 844 | 843 | -1 | True | False | still+silent (4 f each side) |
+| 3 | U3-C3 | 1302 | 1301 | -1 | False | False | edge still+silent (into s-1 0.008, into s 0.000; motion max s-4..s+3 0.032) |
+| 3 | U3-C4 | 2190 | 2189 | -1 | True | False | still+silent (4 f each side) |
+| 3 | U3-C5 | 2950 | 2949 | -1 | True | False | still+silent (4 f each side) |
+| 3 | U3-C6 | 3471 | 3471 | +0 | True | False | still+silent (4 f each side) |
+| 4 | U4-C2 | 682 | 681 | -1 | True | False | still+silent (4 f each side) |
+| 4 | U4-C3 | 1299 | 1299 | +0 | True | False | still+silent (4 f each side) |
+| 5 | U5-C2 | 532 | 531 | -1 | False | True | edge still+silent (into s-1 0.001, into s 0.004; motion max s-4..s+3 0.252) |
+| 5 | U5-C3 | 1067 | 1067 | +0 | True | False | still+silent (4 f each side) |
+| 5 | U5-C4 | 1539 | 1539 | +0 | True | False | still+silent (4 f each side) |
+| 5 | U5-C5 | 2129 | 2129 | +0 | True | False | still+silent (4 f each side) |
+| 5 | U5-C6 | 2956 | 2957 | +1 | False | False | edge still+silent (into s-1 0.000, into s 0.000; motion max s-4..s+3 0.037) |
+| 6 | U6-C2 | 676 | 675 | -1 | True | False | still+silent (4 f each side) |
+| 6 | U6-C3 | 1323 | 1323 | +0 | False | False | HAND TROUGH, flag for GEN re-snap: no still frame; lowest-motion odd frame in +-4 (into s-1 0.069, into s 0.049) |
+| 6 | U6-C4 | 1872 | 1871 | -1 | True | False | still+silent (4 f each side) |
+
+validate u2: with beats ACCEPTED | frames only ACCEPTED
+validate u3: with beats ACCEPTED | frames only ACCEPTED
+validate u4: with beats ACCEPTED | frames only ACCEPTED
+validate u5: with beats ACCEPTED | frames only ACCEPTED
+validate u6: with beats ACCEPTED | frames only ACCEPTED
+snap probe still 150-199 onset 201 -> 195 ok
+snap probe still 151-199 onset 201 -> 195 ok
+snap probe still 186-199 onset 201 -> 195 ok
+snap probe still 187-199 onset 201 -> 195 ok
+snap narrow-window probe: [195, 197, 197, 199]
+
+RESULT PASS

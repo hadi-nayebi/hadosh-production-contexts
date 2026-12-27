@@ -1,0 +1,45 @@
+{
+ "unit": "u4",
+ "frames": 1950,
+ "source": "U4-COMPARE-GATE-AUDIO Dec 26 2026 (coordinator 14:05 + 14:15): DRAFT basis = the retimed 1950-frame copy. GEN build + compare stay on the 1962-frame v3 basis; then the GEN edit list [[119,-9],[1290,-3]] (unit4-build/gen-inputs-decisions.json PA-1/PA-3, work/u4-gen-inputs-2/README.md) is applied by kit/retime_scene.py to chunk-blend copies for drafts/assembly. Chunk ranges here are 1950-basis.",
+ "note": "COMPARE ranges (1962 basis, unit4-build/dump/v3; use for compare_gen_u4.py / gate_u4_gen.py --range): c01 1-680, c02 681-1298, c03 1299-1962. DRAFT ranges (this table, 1950 basis): c01 1-671, c02 672-1286, c03 1287-1950 (c01 loses 9 at P=119, c02 loses 3 at P=1290). If the GEN dump re-picks P, recompute. The old f1685 +28 pause is already inside the v2 voice and is never re-applied.",
+ "chunks": [
+  {
+   "id": "c01",
+   "start": 1,
+   "end": 671,
+   "beats": [
+    "B036",
+    "B037",
+    "B038",
+    "B039"
+   ],
+   "note": "compare range 1-680 (1962 basis); contains the -9 trim at P=119"
+  },
+  {
+   "id": "c02",
+   "start": 672,
+   "end": 1286,
+   "beats": [
+    "B040",
+    "B041",
+    "B042",
+    "B043",
+    "B044"
+   ],
+   "note": "compare range 681-1298 (1962 basis); contains the -3 trim at P=1290"
+  },
+  {
+   "id": "c03",
+   "start": 1287,
+   "end": 1950,
+   "beats": [
+    "B045",
+    "B046",
+    "B047",
+    "B048"
+   ],
+   "note": "compare range 1299-1962 (1962 basis); v3 dump unreadable from f1865 (compare fails closed there)"
+  }
+ ]
+}

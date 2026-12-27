@@ -1,0 +1,91 @@
+{
+ "unit": "u4",
+ "chunk": "c02",
+ "checks": {
+  "draft-frames": {
+   "verdict": "PASS",
+   "rc": 0,
+   "cmd": [
+    "/usr/bin/python3",
+    "/home/hatch/workspace/projects/section-zero-blender/draft/draft_core.py",
+    "check",
+    "u4",
+    "c02",
+    "--frames",
+    "1950",
+    "--step",
+    "3",
+    "--percent",
+    "40",
+    "--samples",
+    "1",
+    "--blend",
+    "/home/hatch/workspace/projects/section-zero-blender/unit4-build/Picture-04-GEN-whole-retimed.blend"
+   ],
+   "time": "2026-12-27T03:49:29+0000",
+   "seconds": 3.1,
+   "blend_sha256": "1db0157f9144697dc6062a1e6b86b5485877671b029d8756a4ef7c25b0bd8072",
+   "manifest_sha256": "c407d1fc573ae06297516df9717c94b5562e8dc21865012a7cda0407cceaaaaa",
+   "built_by": "film_gate",
+   "tail": [
+    "{\"chunk\": \"c02\", \"step\": 3, \"percent\": 40, \"samples\": 1, \"rendered_frames\": 206, \"problems\": 0, \"first\": [], \"manifest_problems\": []}"
+   ]
+  },
+  "film-checks-c2": {
+   "verdict": "FAIL",
+   "rc": 1,
+   "cmd": [
+    "python3",
+    "work/u4-gen-c2/film_checks_c2.py",
+    "--dir",
+    "unit4-build/dump-gen-c02/",
+    "--label",
+    "gen"
+   ],
+   "time": "2026-12-26T23:59:31+0000",
+   "seconds": 2.1,
+   "blend_sha256": "4a454fd1666d56cf663989c3d02e7ed9b4c4aa332e07a14aabef16f50ca1e8c0",
+   "manifest_sha256": "fbd2f33b86694645312a3dc117e29bec22cb40effbde6ab3087f32726c875d91",
+   "built_by": "caller",
+   "tail": [
+    "   \"note\": \"declared plan->v3 focus step at C2/C3 join; dim-in-C3 question for Hadi/U4-GEN-C3\"",
+    "  }",
+    " },",
+    " \"overall\": \"FAIL\"",
+    "}"
+   ]
+  },
+  "unit-gate": {
+   "verdict": "FAIL",
+   "rc": 1,
+   "cmd": [
+    "python3",
+    "unit4-build/gate_u4_gen.py",
+    "--dump-dir",
+    "unit4-build/dump-gen-c02",
+    "--label",
+    "gen",
+    "--range",
+    "681-1298",
+    "--blend",
+    "unit4-build/Picture-04-GEN-c02.blend",
+    "--blend",
+    "unit4-build/assets/u4_props.blend",
+    "--blend",
+    "unit3-build/assets/u3_props.blend"
+   ],
+   "time": "2026-12-26T23:59:59+0000",
+   "seconds": 27.4,
+   "blend_sha256": "4a454fd1666d56cf663989c3d02e7ed9b4c4aa332e07a14aabef16f50ca1e8c0",
+   "manifest_sha256": "fbd2f33b86694645312a3dc117e29bec22cb40effbde6ab3087f32726c875d91",
+   "built_by": "caller",
+   "tail": [
+    "G10 PASS subject window f-47-70 outside judged range f681-1298: no subject here",
+    "G11 FAIL card clearance: 13 covers x 26 points, 325 pairs judged; FAIL 2 failing pairs: Rim | houseboat vs Head | trireme settled -21.5 px at f681; Rim | houseboat vs Head | carrack settled -20.3 px at f681",
+    "ZAX PASS z_axis false, intro f58; kit Z none in dump; story Z Spindle | inlay; first drawn f681",
+    "FONT PASS desk words omitted by spec; dump carries no desk-word objects, no desk_words library",
+    "OVERALL FAIL"
+   ]
+  }
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "unit": "u3",
+ "chunk": "c01",
+ "start": 1,
+ "end": 842,
+ "percent": 40,
+ "step": 3,
+ "samples": 1,
+ "blend": "/home/hatch/workspace/projects/section-zero-blender/unit3-build/Picture-03-GEN-c01.blend",
+ "blend_sha256": "223247883094b84466d0b9aa7f58e9466c2c4cedb4026b6fc30b1a72de104b53",
+ "inputs": [
+  {
+   "kind": "script",
+   "path": "/home/hatch/workspace/projects/section-zero-blender/draft/draft_core.py",
+   "sha256": "b15d944b81b7fdb0797c32917209bffc83e56f7e0e39690c3c5ad3a269fdc04c"
+  },
+  {
+   "kind": "script",
+   "path": "/home/hatch/workspace/projects/section-zero-blender/draft/draft_preset.py",
+   "sha256": "dd98dc889759bb9dc1d13d781e7178e9423973cddf34096618eabd65da65ae7d"
+  },
+  {
+   "kind": "library",
+   "path": "/home/hatch/workspace/projects/section-zero-blender/kit/assets/dictionary.blend",
+   "sha256": "fb2937dfceecebddf115858c3e4b61a29ebc5b6bf91c9bf5d1ec8b4ea7b7687c"
+  },
+  {
+   "kind": "library",
+   "path": "/home/hatch/workspace/projects/section-zero-blender/kit/assets/grid.blend",
+   "sha256": "d778f7bafb9ce1e640eef2d0203872a97ae6777615951b0ea1abda72e2b8de3c"
+  },
+  {
+   "kind": "script",
+   "path": "/home/hatch/workspace/projects/section-zero-blender/kit/render_preset.py",
+   "sha256": "9ff17a118c6b66cbfbece6bad444bdcb6cb3becf66f4238adfaa040c550d20bc"
+  },
+  {
+   "kind": "library",
+   "path": "/home/hatch/workspace/projects/section-zero-blender/kit/workshop_set.blend",
+   "sha256": "ec7ac065122f5ac061c0f21ec025bc0844d17c6fe00fee9736838269e56f8b6f"
+  },
+  {
+   "kind": "library",
+   "path": "/home/hatch/workspace/projects/section-zero-blender/unit3-build/assets/u3_props.blend",
+   "sha256": "a81f68daadf0149db63a35d8d5da164a35b4e8a78d2ede2d91b76eadf2f77842"
+  }
+ ]
+}

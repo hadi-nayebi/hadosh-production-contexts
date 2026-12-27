@@ -1,0 +1,91 @@
+{
+ "unit": "u4",
+ "chunk": "c01",
+ "checks": {
+  "draft-frames": {
+   "verdict": "PASS",
+   "rc": 0,
+   "cmd": [
+    "/usr/bin/python3",
+    "/home/hatch/workspace/projects/section-zero-blender/draft/draft_core.py",
+    "check",
+    "u4",
+    "c01",
+    "--frames",
+    "1950",
+    "--step",
+    "3",
+    "--percent",
+    "40",
+    "--samples",
+    "1",
+    "--blend",
+    "/home/hatch/workspace/projects/section-zero-blender/unit4-build/Picture-04-GEN-whole-retimed.blend"
+   ],
+   "time": "2026-12-27T03:42:12+0000",
+   "seconds": 2.5,
+   "blend_sha256": "1db0157f9144697dc6062a1e6b86b5485877671b029d8756a4ef7c25b0bd8072",
+   "manifest_sha256": "b3d7a94ab07de03d861e232b98e5971f56b7283421ba97ea523be3200edfbb00",
+   "built_by": "film_gate",
+   "tail": [
+    "{\"chunk\": \"c01\", \"step\": 3, \"percent\": 40, \"samples\": 1, \"rendered_frames\": 224, \"problems\": 0, \"first\": [], \"manifest_problems\": []}"
+   ]
+  },
+  "unit-gate": {
+   "verdict": "FAIL",
+   "rc": 1,
+   "cmd": [
+    "python3",
+    "unit4-build/gate_u4_gen.py",
+    "--dump-dir",
+    "unit4-build/dump-gen-c01",
+    "--label",
+    "gen",
+    "--range",
+    "1-680",
+    "--blend",
+    "unit4-build/Picture-04-GEN-c01.blend",
+    "--blend",
+    "unit4-build/assets/u4_props.blend",
+    "--json",
+    "draft/u4/c01/gate.json"
+   ],
+   "time": "2026-12-26T22:42:09+0000",
+   "seconds": 14.0,
+   "blend_sha256": "19a5616a92db2281dcd3d5f8841741c47fc8cb3fdd7447364a3b9dde6f3658ae",
+   "manifest_sha256": "fb87b0342d84763c33afc17bb5ce4ab179aafac64acc028028aeb7f0b8fb45d2",
+   "built_by": "caller",
+   "tail": [
+    "G11 FAIL card clearance: 13 covers x 26 points, 325 pairs judged; FAIL 12 failing pairs: Rim | houseboat vs Head | galleon settled -16.4 px at f581, moving overlap -20.9 px at f293; Rim | houseboat vs Head | canoe moving overlap -17.2 px at f161; Rim | houseboat vs Head | kayak moving overlap -19.0 px at f162; Rim | houseboat vs Head | longship moving overlap -19.8 px at f161; Rim | houseboat vs Head | trireme settled -21.7 px at f613, moving overlap -4.3 px at f165; Rim | houseboat vs Head | carrack settled -21.6 px at f602, moving overlap -13.4 px at f292; Rim | houseboat vs Head | houseboat moving overlap -10.4 px at f154; Rim | houseboat vs Head | speedboat moving overlap -9.9 px at f154; Rim | speedboat vs Map pin | galleon settled -1.8 px at f215, moving overlap -2.3 px at f221; Rim | speedboat vs Map pin | houseboat settled 4.1 px at f25; Rim | speedboat vs Map pin | hovercraft settled 1.3 px at f190, moving overlap -13.1 px at f58; Rim | speedboat vs Map pin | yacht settled -4.7 px at f187, moving overlap -8.7 px at f154; moving-clearance flags 1: Rim | houseboat vs Head | cutter 3.6 px at f154 while moving",
+    "ZAX PASS z_axis false, intro f58; kit Z none in dump; story Z Spindle | inlay; first drawn f58",
+    "FONT PASS desk words omitted by spec; dump carries no desk-word objects, no desk_words library",
+    "FLAG G11 Rim | houseboat vs Head | cutter 3.6 px at f154 while moving",
+    "OVERALL FAIL"
+   ]
+  },
+  "film-checks-c1": {
+   "verdict": "PASS",
+   "rc": 0,
+   "cmd": [
+    "python3",
+    "work/u4-gen-c1/film_checks_c1.py",
+    "--dir",
+    "unit4-build/dump-gen-c01/",
+    "--label",
+    "gen"
+   ],
+   "time": "2026-12-27T00:12:35+0000",
+   "seconds": 1.3,
+   "blend_sha256": "93579b91a600d66ac5643432fa3768f6713544ecb55d5a6ef849182571447715",
+   "manifest_sha256": "27fbfacf37bac452f2908a9f72a82b2424679e33969f7e353b2410da1cf53746",
+   "built_by": "caller",
+   "tail": [
+    "   \"note\": \"Z axis introduced in Unit 4 B036, drawn from f58 (BRIEF-COMMON); a spindle before f58 = story-order fault\"",
+    "  }",
+    " },",
+    " \"overall\": \"PASS\"",
+    "}"
+   ]
+  }
+ }
+}
