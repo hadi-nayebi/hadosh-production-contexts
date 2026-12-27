@@ -1,0 +1,155 @@
+10,15c10,21
+<     the reference. Z-axis objects = every rendered key matching Z_PAT (kit 'GridZ | spindle',
+<     reference 'Spindle | inlay', a kit arrow 'Rod/Arrowhead | B036 Speed axis'). z_axis false:
+<     any drawn Z frame FAILs. z_axis true: a Z frame drawn before the intro frame FAILs by name;
+<     a range covering intro..intro+INTRO_GRACE with no Z drawn FAILs (the narration introduces it,
+<     the picture must show it). Intro frame = spec grid instance z_axis_from when declared, else the
+<     first drawn frame of the reference Z object ('Spindle | inlay') in unit4-build/dump/v3.
+---
+>     the reference. Two Z sets, judged separately (U4-GATE-ZAX-FIX, review rev-u4-compare-gate-audio
+>     MUST-FIX 1: one pattern for both made the correct film FAIL with z_axis false):
+>       - KIT Z = the grid asset's own Z axis (kit/grid_asset.py: 'GridZ | spindle' mesh,
+>         'Origin grid | <name> | z spindle' instancer, '<name> | z+/z- ruler'), any type.
+>         Governed by spec grid z_axis: while z_axis is false, any drawn kit Z frame FAILs by name.
+>       - STORY Z = scene objects matching Z_PAT that are not kit Z ('Spindle | inlay', a
+>         'B036 | Speed axis' rod/arrowhead), MESH/CURVE/FONT. Judged whatever z_axis says: drawn
+>         before the intro frame FAILs by name; a range covering intro..intro+INTRO_GRACE with no
+>         Z (story, or kit when z_axis true) drawn FAILs (the narration introduces it, the picture
+>         must show it). With z_axis true the kit Z also must not draw before the intro.
+>     Intro frame = spec grid instance z_axis_from when declared, else the first drawn frame of the
+>     reference Z object ('Spindle | inlay') in unit4-build/dump/v3.
+124a131,132
+> # kit grid Z axis names (kit/grid_asset.py MESH_SPINDLE / z spindle instancer / z+ z- rulers)
+> KIT_Z_PAT = re.compile(r"^GridZ\b|^Origin grid \|.*\| z spindle$|\| z[+-] ruler$")   # z+/z- end empties never render
+549,553c557,571
+<     # ---- ZAX story order for the Z axis (Unit 4 introduces it at B036)
+<     zkeys = [n for n in d.keys if Z_PAT.search(n)
+<              and (meta.get("types") or {}).get(n, "MESH") in ("MESH", "CURVE", "FONT")]
+<     zdrawn = {n: d.drawn(n)[sl] for n in zkeys}
+<     zframes = sorted({frames[i] for n in zkeys for i in np.nonzero(zdrawn[n])[0]})
+---
+>     # ---- ZAX story order for the Z axis (Unit 4 introduces it at B036); kit Z and story Z
+>     # judged separately (U4-GATE-ZAX-FIX)
+>     types = meta.get("types") or {}
+>     kit_keys = [n for n in d.keys if KIT_Z_PAT.search(n)]
+>     story_keys = [n for n in d.keys if Z_PAT.search(n) and not KIT_Z_PAT.search(n)
+>                   and types.get(n, "MESH") in ("MESH", "CURVE", "FONT")]
+>     zdrawn = {n: d.drawn(n)[sl] for n in kit_keys + story_keys}
+> 
+>     def _fr(keys):
+>         return sorted({frames[i] for n in keys for i in np.nonzero(zdrawn[n])[0]})
+> 
+>     def _who(keys, fs):
+>         fs = set(fs)
+>         return ", ".join(n for n in keys if any(frames[i] in fs for i in np.nonzero(zdrawn[n])[0]))
+>     kit_fr, story_fr = _fr(kit_keys), _fr(story_keys)
+555,572c573,594
+<     if not cfg["z_axis"]:
+<         row("ZAX", not zframes, "z_axis false in spec; Z objects drawn %s"
+<             % (("on " + _ranges(zframes) + " (" + ", ".join(n for n in zkeys if zdrawn[n].any()) + ")")
+<                if zframes else "never in f%d-%d" % (lo, hi)))
+<     else:
+<         early = [f for f in zframes if f < zf]
+<         need = lo <= zf and hi >= zf + INTRO_GRACE
+<         missing = need and not any(zf <= f <= zf + INTRO_GRACE for f in zframes)
+<         bits = []
+<         if early:
+<             bits.append("drawn before the intro f%d on %s (%s)" % (zf, _ranges(early), ", ".join(
+<                 n for n in zkeys if any(zdrawn[n][f - lo] for f in early))))
+<         if missing:
+<             bits.append("not drawn in f%d-%d although B036 introduces it" % (zf, zf + INTRO_GRACE))
+<         row("ZAX", not bits, "z_axis true, intro f%d; Z objects %s; %s"
+<             % (zf, ", ".join(zkeys) or "none in dump",
+<                "; ".join(bits) if bits else ("first drawn f%d" % zframes[0] if zframes
+<                                              else "none drawn in f%d-%d (intro outside range)" % (lo, hi))))
+---
+>     bits = []
+>     if not cfg["z_axis"] and kit_fr:
+>         bits.append("kit grid Z drawn while spec z_axis false on %s (%s)"
+>                     % (_ranges(kit_fr), _who(kit_keys, kit_fr)))
+>     shown = story_fr + (kit_fr if cfg["z_axis"] else [])
+>     early_s = [f for f in story_fr if f < zf]
+>     if early_s:
+>         bits.append("story Z drawn before the intro f%d on %s (%s)"
+>                     % (zf, _ranges(early_s), _who(story_keys, early_s)))
+>     early_k = [f for f in kit_fr if f < zf] if cfg["z_axis"] else []
+>     if early_k:
+>         bits.append("kit grid Z drawn before the intro f%d on %s (%s)"
+>                     % (zf, _ranges(early_k), _who(kit_keys, early_k)))
+>     need = lo <= zf and hi >= zf + INTRO_GRACE
+>     if need and not any(zf <= f <= zf + INTRO_GRACE for f in shown):
+>         bits.append("not drawn in f%d-%d although B036 introduces it" % (zf, zf + INTRO_GRACE))
+>     row("ZAX", not bits, "z_axis %s, intro f%d; kit Z %s; story Z %s; %s"
+>         % (str(cfg["z_axis"]).lower(), zf, ", ".join(kit_keys) or "none in dump",
+>            ", ".join(story_keys) or "none in dump",
+>            "; ".join(bits) if bits else (
+>                "first drawn f%d" % min(shown) if shown
+>                else "none drawn in f%d-%d (intro outside range)" % (lo, hi))))
+670c692,693
+<                z_axis=True, z_from=ref_z_intro(), hist_ids=["B023 EARLIER", "B023 RECENT"])
+---
+>                z_axis=False, z_from=ref_z_intro(), hist_ids=["B023 EARLIER", "B023 RECENT"])
+>     # z_axis False = the live, approved spec (sets.json grid z_axis false: the scene draws Z)
+681a705,707
+>     live_z = json.load(open(os.path.join(SPEC_DIR, "sets.json")))["grid"]["instance"].get("z_axis")
+>     out.append((live_z is cfg["z_axis"], "live spec sets.json grid z_axis %r = fixture z_axis %r "
+>                 "(ZAX probes below judge the live declaration)" % (live_z, cfg["z_axis"])))
+684,685c710,712
+<         config()
+<         out.append((True, "live spec config() loads (filled): %s" % SPEC_DIR))
+---
+>         live = config()
+>         out.append((live["z_axis"] == cfg["z_axis"], "live spec config() loads (filled): %s; z_axis %s "
+>                     "(fixture %s)" % (SPEC_DIR, live["z_axis"], cfg["z_axis"])))
+694,698c721,726
+<     keys = list(vmeta["keys"]) + [GRID_GEN]
+<     nf, no = hi - lo + 1, len(keys)
+<     mw = np.zeros((nf, no, 3, 4)); mw[:, :-1] = vmw[lo - 1:hi]
+<     pres = np.zeros((nf, no), dtype=np.uint8); pres[:, :-1] = vpres[lo - 1:hi]
+<     col = np.ones((nf, no, 4)); col[:, :-1] = vcol[lo - 1:hi]
+---
+>     KIT_SP, KIT_INST = "GridZ | spindle", "Origin grid | " + cfg["grid_name"] + " | z spindle"
+>     keys = list(vmeta["keys"]) + [KIT_SP, KIT_INST, GRID_GEN]   # kit Z keys present, never drawn
+>     nf, no, nv = hi - lo + 1, len(keys), len(vmeta["keys"])
+>     mw = np.zeros((nf, no, 3, 4)); mw[:, :nv] = vmw[lo - 1:hi]
+>     pres = np.zeros((nf, no), dtype=np.uint8); pres[:, :nv] = vpres[lo - 1:hi]
+>     col = np.ones((nf, no, 4)); col[:, :nv] = vcol[lo - 1:hi]
+711a740
+>     types[KIT_INST] = "EMPTY"   # collection instancer (kit/grid_asset.py), draws the spindle
+741a771
+>     ki, kj = keys.index(KIT_SP), keys.index(KIT_INST)
+744d773
+<     expect("Z drawn from f41 (before intro f58)", mutated(early_z), "ZAX", False)
+749,751c778,800
+<     expect("Z never drawn in C1", mutated(no_z), "ZAX", False)
+<     expect("z_axis false with Z drawn", mutated(lambda *a: None, dict(cfg, z_axis=False)), "ZAX", False)
+<     expect("z_axis false, Z hidden", mutated(no_z, dict(cfg, z_axis=False)), "ZAX", True)
+---
+>     def kit_on(k, f0):
+>         def fn(m2, p2, c2):
+>             m2[f0 - 1:, k, :, :3] = np.eye(3) * cfg["size"]; m2[f0 - 1:, k, :, 3] = cfg["hub"]
+>             p2[f0 - 1:, k] = 1; c2[f0 - 1:, k, 3] = 1.0
+>         return fn
+>     def both(*fns):
+>         def fn(m2, p2, c2):
+>             for g in fns:
+>                 g(m2, p2, c2)
+>         return fn
+>     T = dict(cfg, z_axis=True)
+>     # z_axis false (live): story Z from f58 is the right film; kit Z must never draw
+>     expect("z_axis false: real v3 story Z from f58, kit Z undrawn", rows, "ZAX", True)
+>     expect("z_axis false: story Z drawn from f41 (before intro f58)", mutated(early_z), "ZAX", False)
+>     expect("z_axis false: kit GridZ spindle drawn from f1", mutated(kit_on(ki, 1)), "ZAX", False)
+>     expect("z_axis false: kit z spindle instancer drawn from f58", mutated(kit_on(kj, 58)), "ZAX", False)
+>     expect("z_axis false: Z never drawn in C1", mutated(no_z), "ZAX", False)
+>     # z_axis true: kit Z allowed from the intro, never before; story Z rule unchanged
+>     expect("z_axis true: real v3 story Z from f58", mutated(lambda *a: None, T), "ZAX", True)
+>     expect("z_axis true: story Z drawn from f41", mutated(early_z, T), "ZAX", False)
+>     expect("z_axis true: kit spindle from f58 only", mutated(both(no_z, kit_on(ki, 58)), T), "ZAX", True)
+>     expect("z_axis true: kit spindle from f1", mutated(kit_on(ki, 1), T), "ZAX", False)
+>     expect("z_axis true: Z never drawn in C1", mutated(no_z, T), "ZAX", False)
+758c807,808
+<     meta2 = dict(meta, keys=raw_keys, types={k: vmeta["types"].get(k, "MESH") for k in raw_keys})
+---
+>     meta2 = dict(meta, keys=raw_keys, types=dict({k: vmeta["types"].get(k, "MESH") for k in raw_keys},
+>                                                   **{KIT_INST: "EMPTY"}))

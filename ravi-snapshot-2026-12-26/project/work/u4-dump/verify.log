@@ -1,0 +1,12 @@
+frames [1, 1962] n_frames 1962
+keys 1516 channels 1016
+not_evaluated 45 all Clear plate True
+unreadable 10 ['f1865']
+sha_before==sha_after True e6ecc3aafe98
+eval_mode depsgraph late_keys {} camera Camera | Wide → Tray
+inventory objects 1376 view_layers [['ViewLayer', True], ['Under the prints', True]]
+compositor types ['CompositorNodeComposite', 'CompositorNodeMixRGB', 'CompositorNodeRLayers'] tree fcurves []
+mix fac_default 0.0 fac_linked False tree drivers [] nla 0
+excluded ViewLayer [['Scene Collection/Dissolve | linked surfaces', True, False]]
+excluded Under the prints [['Scene Collection/Printed surfaces', True, False]]
+sdna objects 1376 meshes 1022 strips 0

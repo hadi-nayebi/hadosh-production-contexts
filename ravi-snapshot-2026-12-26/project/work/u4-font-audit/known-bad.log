@@ -1,0 +1,19 @@
+reference axis: class axis verdict PASS (want axis/PASS) 
+reference boat: class boat verdict PASS (want boat/PASS) 
+reference readout: class readout verdict PASS (want readout/PASS) 
+reference title: class title verdict PASS (want title/PASS) 
+reference sign: class sign verdict PASS (want sign/PASS) 
+planted wrong font axis: class axis verdict FAIL (want axis/FAIL) font Lora Bold != Oswald Bold
+planted missing font: class axis verdict FAIL-MISSING-FONT (want axis/FAIL-MISSING-FONT) font None not a datablock
+planted unknown font: class boat verdict FAIL-MISSING-FONT (want boat/FAIL-MISSING-FONT) font 'Comic Sans' not a datablock
+planted builtin boat: class boat verdict FAIL (want boat/FAIL) font Bfont Regular != Lora Bold; builtin font, not a film font file
+planted lowercase axis: class axis verdict FAIL (want axis/FAIL) body not CAPITALS: 'speed'
+planted CAPS boat: class boat verdict FAIL (want boat/FAIL) body not lowercase: 'CANOE'
+planted Lora CAPS title: class title verdict FAIL (want title/FAIL) title font Lora Bold not in ['Fraunces Bold', 'Oswald Bold']
+planted Oswald readout: class readout verdict FAIL (want readout/FAIL) font Oswald Bold != DM Mono Regular
+prop keyboard: class prop verdict PROP-BUILTIN (want prop/PROP-BUILTIN) 
+unseen synonym label: class near-miss verdict NEAR-MISS (want near-miss/NEAR-MISS) 
+unseen two-char print: class near-miss verdict NEAR-MISS (want near-miss/NEAR-MISS) 
+extra axis member: class axis verdict PASS (want axis/PASS) 
+kit contract fonts match CONTRACT
+KNOWN-BAD PASS

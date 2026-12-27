@@ -1,0 +1,3 @@
+z_axis 'TODO' string -> refused by name: spec grid z_axis is 'TODO': not a bool (story order undeclared)
+z_axis missing -> refused by name: spec grid z_axis is None: not a bool (story order undeclared)
+z_axis_from NaN -> refused by name: spec grid z_axis_from is nan: not a finite number (TODO not filled?)

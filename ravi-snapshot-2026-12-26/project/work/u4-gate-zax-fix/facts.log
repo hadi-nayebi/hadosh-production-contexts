@@ -1,0 +1,13 @@
+## sound note before/after
+work/u4-gate-zax-fix/spec-sound-fill.json.before:  "post_compare_retime": "drafts/assembly copy: mix.pauses [[P,-9]] (P in f97-133, U4-GEN-INPUTS-2) -> build_u4_audio.py --retime sound.json --label NAME -> 1953 frames, 3,124,800 samples; bed = same continuous run from 8574735 cut to the new length"
+unit4-build/spec-sound-fill.json:  "post_compare_retime": "drafts/assembly copy: mix.pauses [[119,-9],[1290,-3]] (approved, U4-GEN-INPUTS-2) -> build_u4_audio.py --retime sound.json --label NAME -> 1950 frames, 3,120,000 samples; bed = same continuous run from 8574735 cut to the new length"
+## 1950*1600 =
+3,120,000
+## gate constants
+130:Z_PAT = re.compile(r"(?i)spindle|speed axis")
+132:KIT_Z_PAT = re.compile(r"^GridZ\b|^Origin grid \|.*\| z spindle$|\| z[+-] ruler$")   # z+/z- end empties never render
+134:INTRO_GRACE = 30
+## hashes
+3a14ac13c49c3687e27f64e4e962882986f9748146c6b0d42dbef7f24a99a2f0  work/u4-gate-zax-fix/gate_u4_gen.py.before
+313eb2a174154af6e5feb869ea49e1bd306d98b03429df33babec861cf537a2e  unit4-build/gate_u4_gen.py
+b9835ed04c32cf0ab9736914101ee3f1c2a9e8720bc1e2b6d30577ac4fce9036  unit4-build/spec-sound-fill.json
