@@ -1,0 +1,76 @@
+"""Derive the Unit 8 edit guide from the measured dialogue and the approved scenes."""
+import csv, json, pathlib, textwrap
+P=pathlib.Path(__file__).resolve().parent
+d=P/'filmwork/unit8-build/spec'
+timing=json.loads((d/'timing.json').read_text())
+render=json.loads((d/'render.json').read_text())
+approved=json.loads((P/'approved.json').read_text())
+def code(t,sep='.'):
+ t=round(t*1000)
+ return f'{t//3600000:02}:{t//60000%60:02}:{t//1000%60:02}{sep}{t%1000:03}'
+def assemble():
+ cues=timing['cues'];out=P/'guide';out.mkdir(exist_ok=True)
+ notes=[
+ ("3", "13 registered bearings, 11 inherited cards and swarms of new directions","Recover the boat identifier and retire the opening names before the newcomers. Start the orbit.","reveal08.inherit, sphere08.shell"),
+ ("4", "Uniform reach and lit tips","Widen. Clear names, let the tips define the sphere and thin out the shafts.","sphere08.density"),
+ ("5–6", "Canoe at two, then three orthogonal number lines","Slide toward the real R5 photograph, recenter, illuminate the coordinate values and mark the square corner.","view08.canoe, reveal08.number_lines"),
+ ("7", "Cone heads to points","Back up to show the shell. Let three ghost lines meet their own tips.","sphere08.stars, reveal08.number_lines"),
+ ("7–8", "A point and an incomplete path","Approach the pale point. Reveal the dotted thread and a brief fan. Stop the thread before the center.","reveal08.thread"),
+ ("8–9", "Tilt toward the horizon","Descend into a grazing view. Surface ink replaces the point field.","view08.path, sphere08.surface"),
+ ("9", "Settlement and person neighborhoods","Read along the bending bands as they pass. Keep the surface smooth.","cartography08._labels"),
+ ("10–11", "man → woman, brother → sister, king → queen","Lift from the registered print. Follow the horizon from one branching origin to the next.","lessons08.flower"),
+ ("11–12", "Three pink steps, then gender","Rise and reframe all three. Let the names clear and give their shared direction room.","lessons08.comparisons"),
+ ("12–13", "boat → boats, house → houses, then plurality","Descend to the boat site. Show the steeper mint steps before the second comparison.","lessons08.flower, lessons08.comparisons"),
+ ("13", "Return to the full sphere","Retract the branches, climb and recover the thirteen anchors.","sphere08.stars, reveal08.inherit"),
+ ("14", "Apparent origin","Push in gently until the apparent hub is aligned. Reuse the five original cards.","reveal08.inherit"),
+ ("15–16", "True origin and live magnifier","Orbit off axis. Extend the tails during the retreat. Lock side-on for a live crop of the tip end.","reveal08.inherit, reveal08.magnifier"),
+ ("16", "Gold mean","Go behind the tips as the gold mean grows toward the viewer. Keep it unnamed.","reveal08.languages"),
+ ("17", "English and four other directions","Come alongside. Name English and widen to show four other directions. Preserve boat for B083.","reveal08.languages, continuity.py")]
+ assert len(notes)==len(cues)==len(approved['cues'])
+ marks=render['markers'];ends=[x[1]-1 for x in marks[1:]]+[render['frame_end']]
+ text=['# Direction · The concept sphere','','Unit 8 · Standalone · 30 fps · 48 kHz stereo','', 'The first frame contains the lead-in. Each cue below uses its measured local time. The ranges include the pause before the next cue.','']
+ subs=[];words=[];rows=[]
+ for i,(c,a,(k,start),end,note) in enumerate(zip(cues,approved['cues'],marks,ends,notes,strict=True)):
+  assert k==c['id']==a['id'] and a['text']==c['text']
+  assert round(c['start']*30)+1==start
+  page,subject,action,control=note
+  msg=c['text'] or 'Silent picture cue · 3 seconds'
+  text+=['## '+k+' · '+code(c['start'])[3:]+' · '+subject,'',msg,'',action,'',f'Frames {start}–{end} · Storyboard {page} · `{control}`','']
+  rows.append([k,start,end,end-start+1,c['start'],c['end'],page,c['text'] or '',subject,action,control])
+  ws=c['words']
+  for w in ws:
+   words.append([k,w['word'],w['start'],w['end'],round(w['start']*30)+1,round(w['start']*30)+1-start])
+  if not c['text']:continue
+  assert ' '.join(w['word'] for w in ws)==c['text']
+  # Breaks use phrases already present in the approved words.
+  ends_at={
+   'B079.1':['know,'],'B079.2':['ball.'],
+   'B079.3':['number?','GPT-3','numbers','word.','line,'],
+   'B079.4':['point,'],'B079.5':['path','dimensions.','begins,','way,'],
+   'B079.6':['looking,','later.'],'B080.1':['woman.','sister.'],
+   'B082.1':['step.'],'B082.2':['too.','houses:'],
+   'B082.5':['concepts.'],'B082.6':['boats,','away,'],'B082.8':['English.']}.get(k,[])
+  parts=[];tmp=[]
+  for w in ws:
+   tmp.append(w)
+   if ends_at and w['word']==ends_at[0]:
+    parts.append(tmp);tmp=[];ends_at.pop(0)
+  if tmp:parts.append(tmp)
+  assert not ends_at,(k,ends_at)
+  for j,bit in enumerate(parts):
+   t0=bit[0]['start']
+   t1=parts[j+1][0]['start'] if j+1<len(parts) else min(c['end']+.16,end/30)
+   line=' '.join(x['word'] for x in bit)
+   body=line
+   if len(line)>38:
+    cut=min((j for j,x in enumerate(line) if x==' ' and j<=39 and len(line)-j<=40),key=lambda j:abs(j-len(line)*.5)-(6 if line[j-1]==',' else 0))
+    body=line[:cut]+'\n'+line[cut+1:]
+   subs.append(f'{len(subs)+1}\n{code(t0,",")} --> {code(t1,",")}\n{body}\n')
+ (out/'Transcript.md').write_text('\n'.join(text)+'\n')
+ (out/'Direction-Unit-08-R1.srt').write_text('\n'.join(subs)+'\n')
+ for f,fields,r in [('Cues','cue first_frame last_frame frames start_sec stop_sec board_page narration subject camera_and_action control',rows),('Words','cue word start_sec end_sec frame cue_offset',words)]:
+  with (out/(f+'.csv')).open('w',newline='') as h:
+   wr=csv.writer(h);wr.writerow(fields.split());wr.writerows(r)
+ print('Written',len(rows),'cues,',len(words),'words,',len(subs),'subtitles')
+if __name__=='__main__':assemble()
+
