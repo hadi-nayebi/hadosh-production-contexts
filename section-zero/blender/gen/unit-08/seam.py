@@ -160,10 +160,10 @@ def inspect(scene, pose, frame, outgoing):
         obj = visible(row['name'])
         point('seed_tail_world',obj,origin)
         end = obj.matrix_world @ Vector((0,0,1))
-        # Unit 7 R2 families07.py schedules the final launch (25) to
-        # finish ON frame 2560. Its angular bearing stays fixed. Its tip
+        # Unit 7 families07.py schedules the final launch (25) to
+        # finish on the last frame. Its angular bearing stays fixed. Its tip
         # advances and the shaft settles to its final radius and opacity.
-        reaches_cut = outgoing and pose['frame']==2560 and obj.name=='Seed 25'
+        reaches_cut = outgoing and obj.name=='Seed 25'
         if reaches_cut:
             scale = obj.matrix_world.to_scale()
             growth = [(end-origin).length, scale.x, obj.color[3]]
@@ -211,7 +211,7 @@ def audit(report):
                   audio=audio_clock(scene,outgoing), frames=[])
     for frame in frames:
         report['frames'].append(inspect(scene,pose,frame,outgoing))
-    if outgoing and cut==2560:
+    if outgoing:
         a,b,c = [f['last_seed'] for f in report['frames']]
         check(0<a[0]<b[0]<c[0] and a[1]>b[1]>c[1]>0 and 1>=a[2]>b[2]>c[2]>0,
               'Final seed must advance and settle through the cut')

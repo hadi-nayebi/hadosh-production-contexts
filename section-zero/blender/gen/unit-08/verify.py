@@ -28,8 +28,10 @@ def verify():
   require(result['ok'] and not result['issues'] and result.get('scene_sha256',result.get('sha256'))==e['scene_sha256'],'Check '+name)
  orbit=read('evidence/movement.json')['orbit']
  require(abs(orbit['duration']-7.54)<.001 and orbit['degrees_per_second']['value']<16 and orbit['hub_reversal_px']<.02,'Check orbit speed or settling')
- for item in ['seam8','seam7','seam7-r3','seam7-r4']:
-  require(read('evidence/'+item+'.json')['ok'],'Check '+item)
+ for item in ['seam8','seam7-r5']:
+  rec=read('evidence/'+item+'.json')
+  require(rec['ok'] and rec['reference_sha256']==sha(P/'filmwork/unit8-build/spec/B079.json'),'Check '+item)
+  require(rec['last_07_frame']==3340 and rec['cut_sample_zero_based']==5344000,'Check the Unit 7 R5 boundary')
  require(e['ok'] and not e['source_drift'] and not e['card_projection']['first_last_count'] and not e['brief_prints'],'Scene audit flags')
  require(sha(P/'filmwork/unit8-final/Picture-08-GEN.blend')==read('exit.json')['scene_sha256']==e['scene_sha256'],'Scene identity')
  require(t['fps']==30 and t['samples']==1600*t['frames']==5270400 and e['evaluated_frames']==t['frames'],'Clock or scene checks')

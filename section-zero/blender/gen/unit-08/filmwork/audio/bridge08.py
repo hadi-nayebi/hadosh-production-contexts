@@ -4,7 +4,7 @@
 Run beside mix08.py (same requirements and relative Unit 8 paths).
 python3 bridge08.py /path/to/unit7/audio-work /new/path/check-7-8.wav
 
-Unit 7 R2–R4 share a 1.21 s fade. In R4 the voice ends inside it.
+Unit 7 R5 has a 1.21 s fade with a little word decay inside it.
 Keep every voiced sample intact, bridge the exposed music and remove the
 standalone start fade on Unit 8. Keep the natural samples and all speech.
 """
@@ -62,11 +62,9 @@ def main():
     (t0,d0),(t1,d1)=next((a,b) for a,b in zip(controls,controls[1:]) if a[0]<=t<=b[0])
     d7=info['gain_db']+d0+(d1-d0)*blend((t-t0)/(t1-t0))
     d8=db(g[0])
-    # The natural decay falls another 16 dB before a fresh attack 0.10 s
-    # ahead of the picture cut. Support the decay, release into the attack.
-    t=(np.arange(fade)-fade)/SR
-    peak=-12.20
-    curve=d7+(peak-d7)*blend((t+1.21)/.71)+(d8-peak)*blend((t+.40)/.31)
+    # The handoff falls on a sustained phrase. A short, continuous gain
+    # ramp leaves the existing orchestration intact through the edit.
+    curve=d7+(d8-d7)*blend(np.linspace(0,1,fade))
     start=music7[cut:n].astype(np.float64)/32768.*10.**(curve[:,None]/20.)
     if protect:
         # Restore the score after the last word with a 150 ms cosine blend.

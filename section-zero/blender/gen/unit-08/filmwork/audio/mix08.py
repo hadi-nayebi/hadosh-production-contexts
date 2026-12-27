@@ -28,7 +28,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent
 SR = 48000
-FIRST = 15877062   # Unit 7 starts at 11781062 and uses 4,096,000 sample frames.
+FIRST = 17125062   # Unit 7 starts at 11781062 and uses 5,344,000 sample frames.
 SCORE_SHA = "bd790d65a86d6d8cbf12058e22f1b5c1d1b2e48433bbfeb807edea9d20235dc5"
 VOICE = ROOT / 'Dialogue.wav'
 TIMING = ROOT / 'timing.json'

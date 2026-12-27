@@ -21,7 +21,7 @@ import wave
 import numpy as np
 
 RATE, FPS, SPF = 48000, 30, 1600
-N7, N8 = 2560, 3294
+N7, N8 = 3340, 3294
 JOIN = N7 * SPF
 FIRST, LAST = JOIN - 58080, JOIN + 13440
 FF = ['ffmpeg', '-nostdin', '-loglevel', 'error', '-xerror']

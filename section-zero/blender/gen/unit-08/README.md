@@ -4,7 +4,7 @@ R5 is a standalone review. The local clock runs 3,294 frames at 30 fps, or 109.8
 
 ## Follow the sphere
 
-Select **ATLAS • Concept sphere**. Unit 7 supplies the registered B079 camera, thirteen bearings, eleven names and opening glow. The first appearance inherits the incoming labels. The return to a single boat uses the singular name. The original world tips remain registered throughout the change of scale. At the comparison Unit 7 length of 2,560 frames, the first Unit 8 frame becomes 2,561 at sample 4,096,000.
+Select **ATLAS • Concept sphere**. Unit 7 supplies the registered B079 camera, thirteen bearings, eleven names and opening glow. The first appearance inherits the incoming labels. The return to a single boat uses the singular name. The original world tips remain registered throughout the change of scale. With Unit 7 R5 at 3,340 frames, the first Unit 8 frame becomes 3,341 at sample 5,344,000. If the preceding cut moves, confirm the outgoing camera and audio clock again.
 
 The three memory layers use the original canoe in Units 2, 3 and 4. Each has its own optical framing and all share a broad falloff into the existing world. After the third memory, a moving window samples a deterministic vector. The displayed numbers illustrate the count. They are not measured token coordinates. The width comes from the largest model in [Brown et al., Table 2.1](https://arxiv.org/pdf/2005.14165). The first three decimals return in the same colors at two, three and four tick intervals.
 
