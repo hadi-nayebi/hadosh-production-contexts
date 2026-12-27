@@ -1,0 +1,171 @@
+ok   U1 proof frames exact 
+ok   U1 hide frames exact 
+ok   U1 pencil rig declared 
+ok   U1 dash entry + legacy proof 
+ok   U1 sign intended from f1124 
+ok   U1 aliases + helpers 
+ok   U1 camera rig matrix finite 
+ok   U1 composition names exclude replaced+camera 
+ok   U2 proof/hide frames quantiles in range 
+ok   U2 no pencil/dash declared 
+BUILD VERIFY pencil: no pencil rig declared in spec, skipped
+BUILD VERIFY dash: no ink-dash entry declared in spec, skipped
+ok   U2 verify_pencil/dash skip undeclared 
+ok   U2 dash_spec empty (procedural=[]) 
+ok   U1 dash_spec replaces identical 
+ok   U2 no aliases/sign rule, helpers from declared camera 
+ok   U2 camera expectation finite 
+ok   U1/U2 camera matrix assert, identical passes 
+ok   KNOWN-BAD camera rotated aim 0.01 rad, same position 
+ok   camera rotation 1e-4 rad inside tolerance passes 
+ok   KNOWN-BAD camera matrix non-finite 
+ok   KNOWN-BAD camera position shifted (assert kept) 
+ok   KNOWN-BAD camera reflected axis 0, same position 
+ok   KNOWN-BAD camera reflected axis 1, same position 
+ok   KNOWN-BAD camera reflected axis 2, same position 
+ok   KNOWN-BAD camera mirror reflected 
+ok   U1 desk words declared plan 
+ok   U2 desk words omit plan 
+BUILD L3 desk words omitted by spec decision
+ok   U2 L3_desk_words omit builds nothing 
+ok   declared intended list honoured 
+ok   KNOWN-BAD pencil rig, no asserts.ref 
+ok   KNOWN-BAD pencil rig, ref missing 
+ok   KNOWN-BAD dash entry, spec missing 
+ok   KNOWN-BAD dash proof stroke count mismatch 
+ok   KNOWN-BAD unknown anim rig job 
+ok   KNOWN-BAD two pencil rigs 
+ok   KNOWN-BAD two dash entries 
+ok   KNOWN-BAD dash_spec, spec missing 
+ok   KNOWN-BAD dash_spec, no spec field 
+ok   KNOWN-BAD dash_spec, two entries 
+ok   KNOWN-BAD dash_spec, procedural not a list 
+ok   KNOWN-BAD dash_spec, replaces missing 
+ok   KNOWN-BAD dash_spec, replaces not a list 
+ok   KNOWN-BAD dash_spec, replaces non-string 
+ok   dash_spec kit-typo entry still consumed 
+ok   KNOWN-BAD dash entry, kit typo + spec renamed 
+ok   KNOWN-BAD dash entry, no kit field 
+ok   KNOWN-BAD dash entry, job-only entry 
+ok   KNOWN-BAD dash entry, kit typo, spec is not a dash spec 
+ok   U1 pencil reference shape clean 
+ok   KNOWN-BAD pencil ref, frames={} 
+ok   KNOWN-BAD pencil ref, entry missing tip 
+ok   KNOWN-BAD pencil ref, entry missing eraser 
+ok   KNOWN-BAD pencil ref, entry missing reveal 
+ok   KNOWN-BAD pencil ref, drawing_frames not a pair 
+ok   KNOWN-BAD desk_words, omit but words declared 
+ok   KNOWN-BAD desk_words, omit but glint declared 
+ok   KNOWN-BAD desk_words, unknown decision 'link' 
+ok   KNOWN-BAD desk_words, unknown decision 'Omit' 
+ok   KNOWN-BAD desk_words, unknown decision 123 
+ok   KNOWN-BAD desk_words, words present, glint missing 
+ok   KNOWN-BAD desk_words, glint instancer not a word 
+ok   KNOWN-BAD desk_words, word missing root 
+ok   KNOWN-BAD desk_words, empty words, no decision 
+ok   KNOWN-BAD desk_words, no library 
+ok   KNOWN-BAD desk_words, no desk_words at all 
+ok   look colour: one prop+rest per component 
+ok   look colour: Combine Color (3 inputs, no Alpha) + 3 Attribute(View Layer) wired 
+ok   look colour: prepared Combine Color reads back identical 
+ok   KNOWN-BAD look colour, linked material unprepared 
+ok   KNOWN-BAD look component index 4 
+ok   KNOWN-BAD look alpha component index 3 (Combine Color has no Alpha) 
+ok   KNOWN-BAD look duplicate component 
+ok   KNOWN-BAD look index disagrees with prop 
+ok   KNOWN-BAD look colour exposed as one scalar 
+ok   look scalar unprepared editable: Attribute+ADD(rest) built 
+BUILDER VERIFY SELFTEST PASS 74/74 
+builder-verify-rc=0
+PASS T1 check names unique
+PASS T1 every CHECKS entry tiered exactly
+PASS T1 no TIERS key without a CHECKS entry
+PASS T2 report FAIL does not refuse, is listed
+PASS T3 film FAIL refuses by name
+PASS T3 film check not run refuses
+PASS T3 film verdict None refuses
+PASS T3 film verdict 'pass' refuses
+PASS T3 film verdict 'TIMEOUT' refuses
+PASS T3 film verdict '' refuses
+PASS T3 no per-check results refuses
+PASS T4 tier missing = film, FAIL refuses
+PASS T4 tier 'Report' = film, FAIL refuses
+PASS T4 tier 'report ' = film, FAIL refuses
+PASS T4 tier None = film, FAIL refuses
+PASS T4 unknown check name is film on live TIERS
+PASS T5 kit/*.py vouched by film gate
+PASS T5 report-only ops scripts not in film keys
+PASS T5 report-only kit script (staging-imports) not in film keys
+PASS T9 every kit/*.py module in film keys (80)
+PASS T9 report-only set holds only test/check entry scripts, no kit module: ['kit/test_drawn_opacity.py', 'kit/test_look_census.py', 'kit/test_staging_imports.py']
+PASS T9 kit/arrow_seat in film keys
+PASS T9 kit/leader_rig in film keys
+PASS T9 kit/world_sizing in film keys
+PASS T9 kit/arrow_pair in film keys
+PASS T9 kit/catalogue_allow in film keys
+PASS T9 P4: kit/arrow_seat edited after a green run refuses
+PASS T9 report importer never removes a kit module; its own script leaves
+PASS T9 same script tiered film is vouched
+PASS T10 arrow-logic and draft-selftest are film
+PASS T10 staging-imports is report
+PASS T10 P5: arrow-logic FAIL refuses by name
+PASS T10 retired mixed check arrow-staging gone from CHECKS
+PASS T11 P1 duplicate build-checks rows FAIL/PASS refuse
+PASS T11 P1 duplicate build-checks rows PASS/FAIL refuse
+PASS T11 P1 duplicate build-checks rows PASS/PASS refuse
+PASS T11 duplicate report-check row refuses (corrupt record)
+PASS T12 untiered draft/ test file found by discovery
+PASS T12 live discovery clean: []
+PASS T5 film check script in film keys
+PASS T5 changed report-only file does not refuse
+PASS T5 changed film file refuses
+PASS T5 vanished film file refuses
+PASS T5 film file changed during run refuses
+PASS T5 report file changed during run does not refuse
+PASS T6 report-only run keeps film record
+PASS T6 a run with film checks replaces the record
+PASS T7 discovery problem refuses
+PASS T8 CI-TIERS.md table equals TIERS (93 rows)
+PASS T13 draft/render_chunk.sh enumerated and in film keys
+PASS T13 draft/CHUNKS.json enumerated and in film keys
+PASS T13 draft/u3/chunks.json enumerated and in film keys
+PASS T13 unit1-build spec JSON enumerated (13 files)
+PASS T13 unit2-build spec JSON enumerated (15 files)
+PASS T13 unit3-build spec JSON enumerated (19 files)
+PASS T13 every enumerated input matches the key predicate
+PASS T13 non-input key 'draft/u3/c01/chunks.json' does not match
+PASS T13 non-input key 'unit3-build/spec/sub/x.json' does not match
+PASS T13 non-input key 'draft/ux/chunks.json' does not match
+PASS T13 non-input key 'unit3-build/look.json' does not match
+PASS T13 non-input key 'kit/ci.py' does not match
+PASS T13 non-input key 'draft/render_chunk.sh.bak' does not match
+PASS T13 non-input key None does not match
+PASS T13 non-input key 42 does not match
+PASS T13 freshness_hashes records a real hash for every non-Python film input (95)
+PASS T13 planted tree enumerates exactly the film inputs: ['draft/CHUNKS.json', 'draft/render_chunk.sh', 'draft/u9/chunks.json', 'unit9-build/spec/anim.json', 'unit9-build/spec/look.json']
+PASS T13 deleted fixed input stays a key (hashes MISSING, refuses)
+PASS T13 draft/render_chunk.sh edited after green refuses by name
+PASS T13 draft/render_chunk.sh deleted after green refuses by name
+PASS T13 draft/CHUNKS.json edited after green refuses by name
+PASS T13 draft/CHUNKS.json deleted after green refuses by name
+PASS T13 draft/u3/chunks.json edited after green refuses by name
+PASS T13 draft/u3/chunks.json deleted after green refuses by name
+PASS T13 unit3-build/spec/CONSUMED-PINS.json edited after green refuses by name
+PASS T13 unit3-build/spec/CONSUMED-PINS.json deleted after green refuses by name
+PASS T13 spec JSON added after green refuses by name
+PASS T13 hashing record with marker admits unchanged
+PASS T13 hashing record stripped of non-Python keys refuses (marker remains): film code changed since last CI PASS (SHA-256): draft/CHUNKS.json, draft/render_chunk.sh, 
+PASS T13 enumerated input set changed refuses via marker
+PASS T13 freshness_hashes records the marker
+PASS T13 pre-hashing record admits, names inputs unvouched: film checks PASS, fresh; 95 non-Python film input(s) unvouched (record predates SYS-CI-FILM-INPUTS hashing) - rerun python3 kit/ci.py --tier film to vouch
+PASS T14 arrow-logic timeout 600 s = ~2x measured 304 s (register: 600 s)
+PASS T15 result row 'arrow-logic ' trailing space refuses by name: ci-last.json has result rows for unknown checks: 'arrow-logic ' - rerun python3 kit/ci.py 
+PASS T15 result row unknown name refuses by name: ci-last.json has result rows for unknown checks: 'no-such-check' - rerun python3 kit/ci.py
+PASS T15 result row name None refuses by name: ci-last.json has result rows for unknown checks: {'name': None, 'verdict': 'PASS'} - rerun
+PASS T15 result row name int refuses by name: ci-last.json has result rows for unknown checks: {'name': 42, 'verdict': 'PASS'} - rerun p
+PASS T15 result row name missing refuses by name: ci-last.json has result rows for unknown checks: {'verdict': 'PASS'} - rerun python3 kit/c
+PASS T15 result row row not a dict refuses by name: ci-last.json has result rows for unknown checks: 'arrow-logic PASS' - rerun python3 kit/ci
+PASS T16 selftest_draft runs the probe from draft/, no ops/scratch dependency
+PASS T16 draft/probe_rev_draft_preset3.py exists
+ALL PASS
+ci-tiers-rc=0

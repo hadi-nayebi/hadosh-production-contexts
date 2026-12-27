@@ -1,0 +1,19 @@
+cpulock: normal waited 17.8s
+arrow-layer                  rc=0 want=0 leftover=[] PASS
+film-frame                   rc=0 want=0 leftover=[] PASS
+loudness                     rc=0 want=0 leftover=[] PASS
+audio-selftest               rc=0 want=0 leftover=[] PASS
+photo-reexpose               rc=0 want=0 leftover=[] PASS
+check-skeleton-live          rc=1 want=1 leftover=[] PASS
+check-skeleton-preedit       rc=1 want=1 leftover=[] PASS
+pin-compare-die              rc=4 want=4 leftover=[] PASS
+builder-verify               rc=0 want=0 leftover=[] PASS
+builder-verify-noworkleak    new=[] PASS
+builder-verify-err           rc=1 want=1 leftover=[] PASS
+builder-verify-err-noworkleak new=[] PASS
+film-frame-err               rc=1 want=1 leftover=[] PASS
+loudness-err                 rc=1 want=1 leftover=[] PASS
+audio-err                    rc=1 want=1 leftover=[] PASS
+photo-err                    rc=1 want=1 leftover=[] PASS
+check-skeleton-err           rc=1 want=1 leftover=[] PASS
+PROOF ALL PASS 17/17

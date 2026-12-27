@@ -1,0 +1,47 @@
+{
+ "unit": "u2",
+ "chunk": "c01",
+ "checks": {
+  "every-frame-compare": {
+   "verdict": "PASS",
+   "rc": 0,
+   "cmd": [
+    "/usr/bin/python3",
+    "/home/hatch/workspace/projects/section-zero-blender/unit2-build/compare_gen_fix1.py",
+    "/home/hatch/workspace/projects/section-zero-blender/unit2-build/dump",
+    "--gen",
+    "gen",
+    "--ref",
+    "fix1",
+    "--out",
+    "/home/hatch/workspace/projects/section-zero-blender/draft/u2/c01/compare-proof.json"
+   ],
+   "time": "2026-12-26T03:07:55+0000",
+   "seconds": 8.9,
+   "blend_sha256": "c39583173a972663011bd5573016fc8642aaf313a043388b184d31ee09fd6f46",
+   "manifest_sha256": "5229a5685914b173124e590fcc7021549c174fe9803648c40a816bb5d1475122",
+   "built_by": "film_gate",
+   "tail": [
+    "COMPARE PASS frames [1, 2748] compared 1161 object-frames 2195391 camera worst 0.0079 px mapped {'NON-RENDERING': 14, 'PACING-P1': 11, 'U2-CAM-RIG': 1, 'U2-DELETE-CLEAR': 424, 'U2-DELETE-LEFTOVER': 125, 'U2-DISSOLVE': 88, 'U2-FLIGHT-APEX': 52, 'U2-LABEL-SIZES': 44, 'U2-SET-LINK': 9} fails 0 -> /home/hatch/workspace/projects/section-zero-blender/draft/u2/c01/compare-proof.json"
+   ],
+   "pin_sha256": "18a33e82395ee3dd3486c909f5da8ea73d9a49ea7eb8977efbabae36307e0e85",
+   "script_sha256": "53d64e5fb9040627124b1c284a54c8fe7b4151ba0c811082a146142465563fb3",
+   "gen_source_sha256": "c39583173a972663011bd5573016fc8642aaf313a043388b184d31ee09fd6f46",
+   "gen_files_sha256": {
+    "gen.ch.f32": "e9a2341a151d54ab0d9b75389e469485ffb699393fbd8cbe4808894a4974e9c5",
+    "gen.col.f32": "e1ba3fc33f4b026773510578d967bf0a936bfbdb3868ec154d83ce823400fe78",
+    "gen.json": "0edff4aabd543d48babcffbe5acd60c4153cb484c765bde21e9182cea6526653",
+    "gen.mw.f32": "4e9b2ced394f9806340dd2805d04a675a8b470f602296ec1369e48ea0c02ae28",
+    "gen.pres.u8": "2e2e2db3e87153d705fac2ba40dec67dc72b6ebc58fbb08a021b01da7baa0abb"
+   },
+   "ref_files_sha256": {
+    "fix1.ch.f32": "5c54102f4ce3a6d53465b0ffef8e1c627fd7885c11af88945fd9899107dd2753",
+    "fix1.col.f32": "5b537559fcdd757c5a2ff7d72651998be1e3ed431499d62a2ee0315de9d5426b",
+    "fix1.json": "0ec6f737b5608e24d26ddf2302ebcf1f835ab159e17b00efc1d8b05de48bf631",
+    "fix1.mw.f32": "81a8b10e31203ed2f6f7e90cb592ed33a46350feed90ffb5fc4bcf29824d9307",
+    "fix1.pres.u8": "43c3ae6a7933c297ba1cd66bedf784b137bdeea89fb5a9cdf094b1db79eb9002"
+   },
+   "proof_sha256": "96550c15ec828c8e318f80dceb3940d99754eb474196f4ea1e05bc721504da53"
+  }
+ }
+}

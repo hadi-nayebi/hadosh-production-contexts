@@ -1,0 +1,19 @@
+== test_constraint.py
+PASS admit: malformed waiting_on keeps DO NOW order
+PASS admit: absent waiting_on keeps DO NOW order
+27/27 ALL PASS
+rc=0
+== test_focus.py
+PASS method orders filtered to focus
+PASS no review order for held-unit build FA-J12
+ALL PASS
+rc=0
+== test_drift.py
+22 rules, 44 cases
+ALL PASS
+rc=0
+== test_dash_panels_agree.py
+PASS live: H193 not debt (requests[] linkage)
+live debt_state: {'total': 0, 'request_n': 0, 'request_ids': [], 'ledger_n': 0, 'ledger_rows': [], 'work_label': 'Work debt: none', 'requests_label': 'every request has a job', 'pill_label': 'Debt none'}
+ALL PASS
+rc=0

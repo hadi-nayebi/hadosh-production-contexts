@@ -1,0 +1,61 @@
+verdict FAIL passed 32 / 35 wall 726.6 serial False queue_s 0.0 lock_waited_behind None lock_budget_left 1800.0 kit_changed_during_run []
+PASS arrow-layer 1.3 queue 0.0
+FAIL arrow-logic 583.8 queue 0.0
+PASS audio 0.9 queue 0.0
+PASS build-checks 55.8 queue 0.0
+PASS builder-dryrun 132.9 queue 0.0
+FAIL builder-preflight 588.9 queue 0.0
+PASS builder-verify 1.1 queue 0.0
+PASS chunk-scope 14.6 queue 0.0
+PASS ci-render-detect 19.2 queue 0.0
+PASS ci-snapshot 51.8 queue 0.0
+PASS ci-tiers 36.0 queue 0.0
+PASS compare-gen 175.9 queue 0.0
+PASS cpu-lock 35.8 queue 0.0
+PASS draft-selftest 111.1 queue 0.0
+PASS encode-splice 20.6 queue 0.0
+PASS eval-state-plain 0.2 queue 0.0
+PASS fades 1.9 queue 0.0
+PASS gate-motion-audit 34.9 queue 0.0
+PASS grid-asset-pure 1.4 queue 0.0
+PASS leader-fade 0.6 queue 0.0
+PASS loudness 4.2 queue 0.0
+PASS overlap-stable 11.1 queue 0.0
+PASS photo-apply 0.3 queue 0.0
+PASS presence 0.4 queue 0.0
+PASS selftest-info 232.6 queue 0.0
+PASS set-expose-compare 1.8 queue 0.0
+PASS sparse-keys 3.3 queue 0.0
+PASS spec-eval-delta 0.9 queue 0.0
+FAIL u2-cam-rig 6.0 queue 0.0
+PASS u2-check-dump 7.5 queue 0.0
+PASS u2-check-fades 1.0 queue 0.0
+PASS u2-export-fades 8.1 queue 0.0
+PASS u2-look-auto 0.2 queue 0.0
+PASS u2-preview 17.3 queue 0.0
+PASS u2-set-link 0.1 queue 0.0
+
+=== arrow-logic /usr/bin/python3 kit/test_arrow_logic.py
+catalogue track: {'missing_vs_empty': 7, 'declared_evidence_skipped': 7, 'duplicate_keep_last': 7, 'bool_fraction_as_int': 7, 'nonfinite_value': 7, 'one_side_only': 7, 'proof_not_content_bound': 7, 'enum_and_spelling': 7, 'set_equality_both_ways': 8, 'identity_swap_count_preserving': 7, 'boundary_and_span': 7, 'malformed_mixed_entries': 7, 'timestamp_value': 7, 'matrix_improper': 7, 'tolerance_perturbation': 8, 'wrong_container': 7, 'extent_vs_origin': 7}
+catalogue shadows: {'missing_vs_empty': 8, 'declared_evidence_skipped': 7, 'duplicate_keep_last': 7, 'bool_fraction_as_int': 7, 'nonfinite_value': 7, 'one_side_only': 7, 'proof_not_content_bound': 8, 'enum_and_spelling': 8, 'set_equality_both_ways': 8, 'identity_swap_count_preserving': 8, 'boundary_and_span': 7, 'malformed_mixed_entries': 7, 'timestamp_value': 7, 'matrix_improper': 7, 'tolerance_perturbation': 7, 'wrong_container': 7, 'extent_vs_origin': 7}
+catalogue world: {'missing_vs_empty': 8, 'declared_evidence_skipped': 7, 'duplicate_keep_last': 7, 'bool_fraction_as_int': 7, 'nonfinite_value': 7, 'one_side_only': 7, 'proof_not_content_bound': 8, 'enum_and_spelling': 8, 'set_equality_both_ways': 8, 'identity_swap_count_preserving': 8, 'boundary_and_span': 7, 'malformed_mixed_entries': 8, 'timestamp_value': 7, 'matrix_improper': 7, 'tolerance_perturbation': 8, 'wrong_container': 7, 'extent_vs_origin': 7}
+catalogue pair: {'missing_vs_empty': 8, 'declared_evidence_skipped': 7, 'duplicate_keep_last': 7, 'bool_fraction_as_int': 7, 'nonfinite_value': 7, 'one_side_only': 7, 'proof_not_content_bound': 7, 'enum_and_spelling': 7, 'set_equality_both_ways': 8, 'identity_swap_count_preserving': 8, 'boundary_and_span': 7, 'malformed_mixed_entries': 7, 'timestamp_value': 7, 'matrix_improper': 7, 'tolerance_perturbation': 8, 'wrong_container': 7, 'extent_vs_origin': 7}
+FAIL 1 of 807
+  - K6 live skeleton arrows.json refused by name until fill: ['B023 EARLIER: arrow_seat record shaft_d differs from the spec entry (0.014 vs spec 0.018; spec is the only source)']
+
+=== builder-preflight /usr/bin/python3 kit/preflight_build.py --ci
+  census via symlinked .blend (snapshot shape) reads set           PASS ['00  •  Camera & light', '01  •  Atelier', '02  •  Cherry workbench', '03  •  Brush jar', '05  •  Terminal & keyboard', '06  •  B007   /   The idea', '10  •  B008   /   Ceramic tray', 'Back bench sign', 'Ceramic tray', 
+PREFLIGHT SELFTEST FAIL (4 failures)
+/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-131240-855120-115784/proj/kit/spec_eval.py:29: RuntimeWarning: invalid value encountered in divide
+  x = np.cross([0, 0, 1.0], z); x /= np.linalg.norm(x); y = np.cross(z, x)
+/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-131240-855120-115784/proj/kit/spec_eval.py:29: RuntimeWarning: invalid value encountered in divide
+  x = np.cross([0, 0, 1.0], z); x /= np.linalg.norm(x); y = np.cross(z, x)
+
+=== u2-cam-rig /usr/bin/python3 unit2-build/check_cam_rig.py --selftest
+  File "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-131240-855120-115784/proj/unit2-build/check_cam_rig.py", line 57, in <module>
+    main()
+  File "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-131240-855120-115784/proj/unit2-build/check_cam_rig.py", line 29, in main
+    assert abs(sp.get('worst_px', -1) - pr['worst_px']) < 1e-9 and sp.get('worst_frame') == pr['worst_frame'], \
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('spec proof != recomputed', {'worst_px': 0.007627042597732725, 'worst_frame': 58, 'points': 1220, 'frames': [1, 2748], 'tol_px': 0.05, 'by': 'unit2-build/check_cam_rig.py'}, {'worst_px': 0.007574773378394184, 'worst_frame': 37, 'points': 1220, 'frames': [1, 2748], 'tol_px': 0.05})
+

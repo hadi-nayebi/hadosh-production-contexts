@@ -1,0 +1,333 @@
+{
+ "_status": "C1-complete U6-SPEC-FILL Dec 26 2026 from accepted v5g dump (2346f -> GEN 2323f, scope GEN 1-1319); owned TODO rows name their job",
+ "must_fix": {
+  "MF1": "applied in spec: one hub O fleet shaft origins, grid local world Z-up",
+  "MF2": "applied: grid window 1-1916, house grid removed",
+  "MF3": "declared: house hidden until GEN 1892, applied in C2+ fill (C1 has no house)",
+  "MF4": "applied: 9 leaders excluded, declared removed",
+  "MF5": "applied C1: Follow labels grow-from-dot; Voyage/Destination/Boatness in later scope; FONT world-placed",
+  "MF6": "declared pending: light sweep + mean edge fade (later chunks)",
+  "MF7": "applied: map B via kit.timing.remap_fn, cuts 93f inserts 70f",
+  "MF8": "applied: drums world-placed sparse refit; >=8px card clearance owner U6-PROPS-LIB",
+  "MF9": "applied U6-CAM-RIG: -25deg pitch orbit about mean tip, angle 0.0001 -> 25.0deg, declared entry Camera matrix GEN 1-1319; C3/C4 owner U6-CAM-RIG-C34",
+  "MF10": "applied in part (U6-SPEC-FONT-ROT): drum-engraved FONT rotation restored sparse-refit from dump; label FONT facing declared spec-pending/u6-facing.json, kit route owner KIT-TEXT-FACING",
+  "MF11": "declared pending: tip tracks spec-pending, kit has no 3D tip layer, owner U5-ARROW-3D",
+  "MF12": "declared: line >=1.5px owner U5-ARROW-3D/U6-PROPS-LIB",
+  "MF13": "applied U6-AXIS-DASH: 3 GN screen-dash lines in spec-pending/u6-axis-dash-fill.json, merge into arrows.json axis_dashes at U6-GEN-C1 (tip shaft_d owner U5-ARROW-3D); Blender GN proof owed in GEN-C1 session",
+  "MF14": "applied: absence CONSTANT hide_render",
+  "MF15": "applied: sound.json from U6-AUDIO clean bed",
+  "MF16": "applied: sets.library null, no LANGUAGE MODELS sign, one encode route"
+ },
+ "entries": [
+  {
+   "object": "ID houseboat • leader",
+   "channel": "presence",
+   "span_gen": [
+    63,
+    469
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=4 word labels"
+  },
+  {
+   "object": "ID cutter • leader",
+   "channel": "presence",
+   "span_gen": [
+    82,
+    469
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=4 word labels"
+  },
+  {
+   "object": "Trace houseboat",
+   "channel": "presence",
+   "span_gen": [
+    664,
+    1368
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=7 word labels"
+  },
+  {
+   "object": "Trace cutter",
+   "channel": "presence",
+   "span_gen": [
+    664,
+    1357
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=7 word labels"
+  },
+  {
+   "object": "Voyage pointer",
+   "channel": "presence",
+   "span_gen": [
+    1204,
+    1353
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=7 word labels"
+  },
+  {
+   "object": "To mean",
+   "channel": "presence",
+   "span_gen": [
+    1387,
+    2083
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=3 word labels"
+  },
+  {
+   "object": "Houseboat tip",
+   "channel": "presence",
+   "span_gen": [
+    1360,
+    2058
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=3 word labels"
+  },
+  {
+   "object": "Outside hull",
+   "channel": "presence",
+   "span_gen": [
+    1703,
+    2059
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=3 word labels"
+  },
+  {
+   "object": "Long label",
+   "channel": "presence",
+   "span_gen": [
+    1885,
+    2075
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=3 word labels"
+  },
+  {
+   "object": "Grid • local 1",
+   "channel": "presence/orientation",
+   "span_gen": [
+    1,
+    1916
+   ],
+   "kind": "intended",
+   "reason": "MF1/MF2 grid at fleet hub O world Z-up, window follows fan, house grid removed"
+  },
+  {
+   "object": "Follow cutter",
+   "channel": "scale+color.alpha",
+   "span_gen": [
+    665,
+    681
+   ],
+   "kind": "intended",
+   "reason": "MF5 fade entrance replaced by grow-from-dot"
+  },
+  {
+   "object": "Follow houseboat",
+   "channel": "scale+color.alpha",
+   "span_gen": [
+    665,
+    681
+   ],
+   "kind": "intended",
+   "reason": "MF5 fade entrance replaced by grow-from-dot"
+  },
+  {
+   "object": "Voyage",
+   "channel": "scale+color.alpha",
+   "span_gen": [
+    1205,
+    1221
+   ],
+   "kind": "intended",
+   "reason": "MF5 fade entrance replaced by grow-from-dot"
+  },
+  {
+   "object": "house fan/pins/mean (later chunks)",
+   "channel": "presence+color.alpha",
+   "span_gen": [
+    1,
+    1891
+   ],
+   "kind": "must_not_draw_gen",
+   "reason": "MF3 nothing house before house. GEN 1892; alpha ramp compressed to preserve later sync in C2+ fill"
+  },
+  {
+   "object": "picture",
+   "channel": "timing",
+   "span_gen": [
+    723,
+    724
+   ],
+   "kind": "intended",
+   "reason": "MF7 cut 696-726 voice earlier, picture keeps speed under narration"
+  },
+  {
+   "object": "picture",
+   "channel": "timing",
+   "span_gen": [
+    1391,
+    1392
+   ],
+   "kind": "intended",
+   "reason": "MF7 cut 1395-1447 voice earlier, picture keeps speed under narration"
+  },
+  {
+   "object": "picture",
+   "channel": "timing",
+   "span_gen": [
+    2026,
+    2027
+   ],
+   "kind": "intended",
+   "reason": "MF7 cut 2062-2064 voice earlier, picture keeps speed under narration"
+  },
+  {
+   "object": "picture",
+   "channel": "timing",
+   "span_gen": [
+    2206,
+    2207
+   ],
+   "kind": "intended",
+   "reason": "MF7 cut 2224-2229 voice earlier, picture keeps speed under narration"
+  },
+  {
+   "object": "Camera • continuous",
+   "channel": "matrix",
+   "span_gen": [
+    1,
+    1319
+   ],
+   "kind": "intended",
+   "reason": "MF9 camera -25deg pitch orbit about mean tip: angle off mean axis 0.0001 -> 25.0 deg, tip centre and camera-tip distance preserved, hub above top edge; compare must judge GEN camera against rig.mf9 intended path, not reference_path"
+  },
+  {
+   "object": "Axis 0/1/2 pieces (60 baked rods)",
+   "channel": "presence+geometry",
+   "span_gen": [
+    340,
+    699
+   ],
+   "kind": "intended",
+   "reason": "MF13: 60 baked axis pieces replaced by 3 GN screen-dash lines (dash/gap constant on screen per axis, width floored 1.5px); dash count changes as camera nears (MF9 rig), alpha/colour/endpoints from dump"
+  },
+  {
+   "object": "Follow cutter",
+   "channel": "rotation",
+   "kind": "intended",
+   "span_gen": [
+    665,
+    1319
+   ],
+   "reason": "MF10 Damped Track TRACK_Z facing: reference label is exactly screen-parallel (R_label=R_camera), constraint rotation deviates 4.237-21.429deg at first drawn, max 25.007deg (REV-U6-SPEC-FONT-ROT archive); judge translation/scale/presence/colour vs reference, rotation vs camera direction (verify_facing), never rotation vs reference"
+  },
+  {
+   "object": "Follow houseboat",
+   "channel": "rotation",
+   "kind": "intended",
+   "span_gen": [
+    665,
+    1319
+   ],
+   "reason": "MF10 Damped Track TRACK_Z facing: reference label is exactly screen-parallel (R_label=R_camera), constraint rotation deviates 4.237-21.429deg at first drawn, max 25.007deg (REV-U6-SPEC-FONT-ROT archive); judge translation/scale/presence/colour vs reference, rotation vs camera direction (verify_facing), never rotation vs reference"
+  },
+  {
+   "object": "ID cutter",
+   "channel": "rotation",
+   "kind": "intended",
+   "span_gen": [
+    82,
+    1319
+   ],
+   "reason": "MF10 Damped Track TRACK_Z facing: reference label is exactly screen-parallel (R_label=R_camera), constraint rotation deviates 4.237-21.429deg at first drawn, max 25.007deg (REV-U6-SPEC-FONT-ROT archive); judge translation/scale/presence/colour vs reference, rotation vs camera direction (verify_facing), never rotation vs reference"
+  },
+  {
+   "object": "ID houseboat",
+   "channel": "rotation",
+   "kind": "intended",
+   "span_gen": [
+    63,
+    1319
+   ],
+   "reason": "MF10 Damped Track TRACK_Z facing: reference label is exactly screen-parallel (R_label=R_camera), constraint rotation deviates 4.237-21.429deg at first drawn, max 25.007deg (REV-U6-SPEC-FONT-ROT archive); judge translation/scale/presence/colour vs reference, rotation vs camera direction (verify_facing), never rotation vs reference"
+  },
+  {
+   "object": "Role cutter",
+   "channel": "rotation",
+   "kind": "intended",
+   "span_gen": [
+    279,
+    1319
+   ],
+   "reason": "MF10 Damped Track TRACK_Z facing: reference label is exactly screen-parallel (R_label=R_camera), constraint rotation deviates 4.237-21.429deg at first drawn, max 25.007deg (REV-U6-SPEC-FONT-ROT archive); judge translation/scale/presence/colour vs reference, rotation vs camera direction (verify_facing), never rotation vs reference"
+  },
+  {
+   "object": "Role houseboat",
+   "channel": "rotation",
+   "kind": "intended",
+   "span_gen": [
+    234,
+    1319
+   ],
+   "reason": "MF10 Damped Track TRACK_Z facing: reference label is exactly screen-parallel (R_label=R_camera), constraint rotation deviates 4.237-21.429deg at first drawn, max 25.007deg (REV-U6-SPEC-FONT-ROT archive); judge translation/scale/presence/colour vs reference, rotation vs camera direction (verify_facing), never rotation vs reference"
+  },
+  {
+   "object": "Use 0",
+   "channel": "rotation",
+   "kind": "intended",
+   "span_gen": [
+    1076,
+    1319
+   ],
+   "reason": "MF10 Damped Track TRACK_Z facing: reference label is exactly screen-parallel (R_label=R_camera), constraint rotation deviates 4.237-21.429deg at first drawn, max 25.007deg (REV-U6-SPEC-FONT-ROT archive); judge translation/scale/presence/colour vs reference, rotation vs camera direction (verify_facing), never rotation vs reference"
+  },
+  {
+   "object": "Use 1",
+   "channel": "rotation",
+   "kind": "intended",
+   "span_gen": [
+    1138,
+    1319
+   ],
+   "reason": "MF10 Damped Track TRACK_Z facing: reference label is exactly screen-parallel (R_label=R_camera), constraint rotation deviates 4.237-21.429deg at first drawn, max 25.007deg (REV-U6-SPEC-FONT-ROT archive); judge translation/scale/presence/colour vs reference, rotation vs camera direction (verify_facing), never rotation vs reference"
+  },
+  {
+   "object": "Use 2",
+   "channel": "rotation",
+   "kind": "intended",
+   "span_gen": [
+    1159,
+    1319
+   ],
+   "reason": "MF10 Damped Track TRACK_Z facing: reference label is exactly screen-parallel (R_label=R_camera), constraint rotation deviates 4.237-21.429deg at first drawn, max 25.007deg (REV-U6-SPEC-FONT-ROT archive); judge translation/scale/presence/colour vs reference, rotation vs camera direction (verify_facing), never rotation vs reference"
+  },
+  {
+   "object": "Use 3",
+   "channel": "rotation",
+   "kind": "intended",
+   "span_gen": [
+    1294,
+    1319
+   ],
+   "reason": "MF10 Damped Track TRACK_Z facing: reference label is exactly screen-parallel (R_label=R_camera), constraint rotation deviates 4.237-21.429deg at first drawn, max 25.007deg (REV-U6-SPEC-FONT-ROT archive); judge translation/scale/presence/colour vs reference, rotation vs camera direction (verify_facing), never rotation vs reference"
+  },
+  {
+   "object": "Voyage",
+   "channel": "rotation",
+   "kind": "intended",
+   "span_gen": [
+    1205,
+    1319
+   ],
+   "reason": "MF10 Damped Track TRACK_Z facing: reference label is exactly screen-parallel (R_label=R_camera), constraint rotation deviates 4.237-21.429deg at first drawn, max 25.007deg (REV-U6-SPEC-FONT-ROT archive); judge translation/scale/presence/colour vs reference, rotation vs camera direction (verify_facing), never rotation vs reference"
+  }
+ ]
+}

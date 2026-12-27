@@ -1,0 +1,7 @@
+cpulock: critical waited 30.0s
+baseline: 118 checks, 1 fail in temp layout: ['live draft/u2/compare.json: valid pin for unit2-build/compare_gen_fix1.py, reference FIX1 c4b010e9..']
+MUTANT pin allows gen label == ref label             KILLED  compare known-bad reference against itself (gen label = ref label): refused/failed by name, no PASS written
+MUTANT dump frame coverage not checked               KILLED  compare known-bad chunk frames not covered by the dumps: refused/failed by name, no PASS written
+MUTANT proof verdict ignored                         KILLED  compare known-bad compare exits 0 but its own proof says FAIL: refused/failed by name, no PASS written
+MUTANT proof frame coverage ignored                  KILLED  compare known-bad proof frame range does not cover the chunk (dumps do): refused/failed by name, no PASS writt
+MUTANTS KILLED 4/4

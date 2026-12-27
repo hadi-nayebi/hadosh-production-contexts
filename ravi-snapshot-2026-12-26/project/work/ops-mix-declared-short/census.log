@@ -1,0 +1,47 @@
+live dashboard.py:527: _launch, _min_applies = _focus.launch_plan(ready, nw, _run_focus,
+live dashboard.py:692: _launch_b, _ = _focus.launch_plan(_ready_b, len(workers_running), _run_blocks,
+live dashboard.py:1144: string rule/severity/evidence/order (what drift_diag and strip_lines read)."""
+live dashboard.py:1176: def drift_diag(res):
+live dashboard.py:1255: dd = [d for d in drift_diag(drift_res) if all(x["change"] != d["change"] for x in diag)]
+live drift_check.py:1162: out.append(finding("MIX", f"{len(vid)} video jobs running (minimum {MIX_VIDEO}); ready vid
+live drift_check.py:1163: f"DO NOW: Ravi launch the ready video jobs ({ids}), render-feeding first. Done when {MIX_V
+live drift_check.py:1166: out.append(finding("MIX", f"{len(vid)} video jobs running (minimum {MIX_VIDEO}); review co
+live drift_check.py:1177: out.append(finding("MIX", f"{len(vid)} video jobs running (minimum {MIX_VIDEO}); none read
+live drift_check.py:1182: out.append(finding("MIX", f"{len(vid)} video jobs running (minimum {MIX_VIDEO}); none read
+live drift_check.py:1183: f"DO NOW: Ravi split the next unit or the next delivery into code-only video jobs (researc
+live focus.py:1270: def launch_plan(ready, n_workers, n_running_focus, feeding=(), n_awaiting_review=None, reg
+live throughput.py:516: cur["order"] = (f"DO NOW: Ravi split the measured video bottleneck ({cur.get('bottleneck',
+unjudged-test roles/test_lanes.py:71: if flat2 and "split the measured video bottleneck" not in o:
+unjudged-test roles/test_lanes.py:105: and "split the next unit" not in txt:
+unjudged-test roles/test_lanes.py:107: if focus.review_gate_binds(n_rev) and "split the next unit" in txt:
+unjudged-test roles/test_roles.py:147: len(f) == 1 and "DO NOW: Ravi split the next unit" in f[0]["order"])
+unjudged-test roles/test_roles.py:177: c["verdict"] == "video_flat_2" and "DO NOW: Ravi split the measured video bottleneck" in c
+unjudged-test roles/test_roles_fix.py:616: lp, _ = focus.launch_plan(rdy, 0, 3, n_awaiting_review=4)
+unjudged-test roles/test_roles_fix.py:620: lp, _ = focus.launch_plan(rdy, 0, 3, n_awaiting_review=3)
+unjudged-test roles/test_roles_fix.py:622: lp, _ = focus.launch_plan(rdy, 0, 3, n_awaiting_review=2)
+unjudged-test roles/test_roles_fix.py:643: "lp,_=f.launch_plan(r,0,3,n_awaiting_review=3); print(json.dumps([j['id'] for j in lp]))")
+unjudged-test roles/test_roles_fix.py:671: lp, _ = focus.launch_plan(rdy, 0, 6, n_awaiting_review=0)
+unjudged-test roles/test_roles_fix.py:673: lp, _ = focus.launch_plan(rdy, 0, 5, n_awaiting_review=0)
+unjudged-test roles/test_roles_fix.py:675: lp, _ = focus.launch_plan(rdy, 0, 3, n_awaiting_review=None)
+unjudged-test roles/test_roles_fix.py:678: lp, _ = focus.launch_plan(rdy, 0, 3, n_awaiting_review=4)
+unjudged-test roles/test_roles_fix.py:682: "try:\n lp,_=f.launch_plan(r,0,3,n_awaiting_review=4); print(json.dumps([j['id'] for j in 
+unjudged-test roles/test_roles_fix.py:683: "except TypeError:\n lp,_=f.launch_plan(r,0,3); print(json.dumps([j['id'] for j in lp]))")
+unjudged-test roles/test_roles_fix.py:729: any("launch the ready video jobs (B-READY0" in x["order"] for x in _m2), str(_m2)[:200])
+unjudged-test roles/test_roles_fix.py:734: any("launch the ready video jobs (REV-READY)" in x["order"] for x in _mr)
+unjudged-test roles/test_roles_fix.py:753: and any("launch the ready video jobs (B-READY" in x for x in o), str(o)[:250])
+unjudged-test roles/test_roles_fix.py:841: 'DO NOW: Ravi launch the ready video jobs ({}), render-feeding first. Done when {} video j
+unjudged-test roles/test_roles_fix.py:867: 'DO NOW: Ravi split the next unit or the next delivery into code-only video jobs (research
+unjudged-test roles/test_roles_fix.py:868: 'DO NOW: Ravi split the measured video bottleneck ({}) into code-only video jobs for the f
+unjudged-test roles/test_roles_fix.py:1155: all(not any("cut system jobs" in x or "split the next unit" in x for x in _cut_orders(n)) 
+unjudged-test test_daily_feeds_constraint.py:158: launch, _ = F.launch_plan(ready, 0, 0, reg=reg)
+unjudged-test test_daily_feeds_constraint.py:161: launch, _ = F.launch_plan(ready, 0, 0,
+unjudged-test test_dash_problem_stale.py:13: drift_diag() (Problem panel) and drift_check.strip_lines() (strip),
+unjudged-test test_dash_problem_stale.py:84: d.drift_diag(res); drift_check.strip_lines(res, max_lines=2); drew = True
+unjudged-test test_dash_problem_stale.py:137: diag = d.drift_diag(res)
+unjudged-test test_rules_0155.py:62: launch, mn = F.launch_plan(three, 1, 0)
+unjudged-test test_rules_0155.py:64: launch, mn = F.launch_plan(three[:1], 1, 0)
+unjudged-test test_rules_0155.py:66: launch, mn = F.launch_plan(three, 3, 3)
+unjudged-test test_rules_0155.py:68: launch, mn = F.launch_plan(three, 0, 6)
+unjudged-test test_rules_0155.py:70: launch, _ = F.launch_plan(three, 2, 0, feeding={"U1-C"})
+unjudged-test test_rules_0155.py:86: launch, _ = F.launch_plan(ready, 0, 0)
+source 46 judged 13 named_unjudged 33 difference 0

@@ -1,0 +1,7 @@
+FAIL A refill-before-run: no lane findings [('WIP', '4 awaiting review > 3: U1-C0, U1-C1, U1-C2, U1-C3'), ('MIN3', '1 focus workers running; review column full (4/3 a')]
+FAIL B refill-during-run: no lane findings [('WIP', '4 awaiting review > 3: U1-C0, U1-C1, U1-C2, U1-C3'), ('MIN3', '1 focus workers running; review column full (4/3 a'), ('MIX', '0 video jobs running (minimum 3); review column fu'), ('MIX', '1 system jobs running (minimum 2); review column f')]
+ok   C real short lane reports WIP+MIN3+MIX ['MIN3', 'MIX', 'WIP']
+FAIL D emptied-during-run reports MIX []
+FAIL E unreadable live register named []
+ok   F no reg_path: snapshot still judged ['MIN3', 'MIX', 'WIP']
+PROBE FAIL ['A refill-before-run: no lane findings', 'B refill-during-run: no lane findings', 'D emptied-during-run reports MIX', 'E unreadable live register named']

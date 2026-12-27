@@ -1,0 +1,454 @@
+cpulock: critical waited 28.2s
+PASS real default draft step is 3 (10 fps, Hadi H147 16:31)
+PASS default draft is 40% / samples 1 (512x288, benchmark DRAFT-BENCH-RES)
+PASS only overrides are percent 40 and samples 1
+PASS draft folder draft/<unit>/<chunk>
+PASS output path f_ in chunk folder
+PASS no overwrite + placeholder + extension
+PASS percent 40 and samples 1 by default, base resolution unchanged
+PASS draft look rows clean
+PASS every Cycles look setting except percent/samples equals the final preset
+PASS preset drift named: engine
+PASS preset drift named: samples
+PASS preset drift named: resolution
+PASS preset drift named: percent 100
+PASS preset drift named: percent 25
+PASS preset drift named: fps
+PASS preset drift named: filter type
+PASS preset drift named: filter width
+PASS preset drift named: view
+PASS preset drift named: motion blur
+PASS preset drift named: denoise
+PASS preset drift named: dof
+PASS missing preset row named
+PASS unknown preset row named
+PASS malformed row named
+PASS bool percent refused
+PASS float percent refused
+PASS percent is a parameter: 25 -> 320x180 and look rows clean at 25
+PASS percent 25 scene judged against default 40 is named
+PASS explicit old setting percent 50 / samples 3 honoured
+PASS bad percent 33 refused
+PASS bad percent 0 refused
+PASS bad percent 101 refused
+PASS bad percent True refused
+PASS bad percent 50.0 refused
+PASS bad percent '50' refused
+PASS bad step 0 refused
+PASS bad step 11 refused
+PASS bad step True refused
+PASS bad step 3.0 refused
+PASS bad step '3' refused
+PASS apply_draft refuses a look that differs from the final
+PASS valid table passes
+PASS real sub-beat ids accepted (B035.1/B052.1/B053.1/B059.1, never renamed)
+PASS malformed sub-beat id refused: 'B052.'
+PASS malformed sub-beat id refused: 'B052.x'
+PASS malformed sub-beat id refused: 'B052.123'
+PASS malformed sub-beat id refused: 'B52.1'
+PASS malformed sub-beat id refused: 'B052-1'
+PASS malformed sub-beat id refused: 'b052.1'
+PASS malformed sub-beat id refused: 'B052.1 '
+PASS table for another unit refused
+PASS odd unit length: last chunk may end odd
+PASS no parity rule on chunk edges (H147): odd end / even start tiling accepted
+PASS output frames exact per chunk
+PASS chunk audio window frame-exact
+PASS chunk table refused: even start leaving a gap
+PASS chunk table refused: gap
+PASS chunk table refused: overlap
+PASS chunk table refused: short of end
+PASS chunk table refused: past end
+PASS chunk table refused: duplicate id
+PASS chunk table refused: empty id
+PASS chunk table refused: path id
+PASS chunk table refused: bool start
+PASS chunk table refused: float end
+PASS chunk table refused: unknown chunk key
+PASS chunk table refused: unknown table key
+PASS chunk table refused: frames mismatch
+PASS chunk table refused: no chunks
+PASS chunk table refused: missing end
+PASS chunk table refused: beats not list
+PASS chunk table refused: reordered
+PASS chunk table refused: unit missing
+PASS chunk table refused: unit spelled U2
+PASS chunk table refused: id out of order
+PASS chunk table refused: beat id padded
+PASS chunk table refused: beats empty
+PASS chunk table refused: beats duplicate
+PASS chunk table refused: note not text
+PASS non-dict table refused
+PASS bad n refused
+PASS known-bad catalogue: every mutant of the chunk table killed (named allows only)
+PASS manifest binds frames to this blend
+PASS complete chunk has no frame problems
+DRAFT OK {"kind": "chunk", "unit": "u9", "chunk": "c02", "range": [7, 12], "step": 2, "percent": 40, "samples": 1, "blend_sha256": "8808ed598de48ab2027ef5806a0f7534cf1c148467f6523e54f07fd509637344", "wav": "/tmp/draft-selftest-4589j5ft/u9.wav", "wav_sha256": "76a3064abba2f17e428c19acd0a232ef1ca737b250b564242df9c86c515eeda8", "frames": 6, "video_s": 0.2, "audio_s": 0.2, "out": "/tmp/draft-selftest-4589j5ft/out/u9-c02.mp4", "seconds": 0.7}
+PASS chunk report records blend and wav SHA-256
+PASS chunk draft: 6 frames at default 512x288, BT.709, A/V matched
+PASS chunk draft holds each odd frame twice in order (7,7,9,9,11,11)
+PASS chunk audio cut to the chunk (0.2 s)
+DRAFT OK {"kind": "unit", "unit": "u9", "chunks": ["c01", "c02"], "step": 2, "percent": 40, "samples": 1, "blend_sha256": "8808ed598de48ab2027ef5806a0f7534cf1c148467f6523e54f07fd509637344", "chunk_blend_sha256": {"c01": "8808ed598de48ab2027ef5806a0f7534cf1c148467f6523e54f07fd509637344", "c02": "8808ed598de48ab2027ef5806a0f7534cf1c148467f6523e54f07fd509637344"}, "mixed_blends": [], "wav": "/tmp/draft-selftest-4589j5ft/u9.wav", "wav_sha256": "76a3064abba2f17e428c19acd0a232ef1ca737b250b564242df9c86c515eeda8", "frames": 12, "video_s": 0.4, "audio_s": 0.4, "out": "/tmp/draft-selftest-4589j5ft/out/u9.mp4", "seconds": 0.5}
+PASS unit report: one blend, no mixed chunks, wav SHA
+PASS unit draft: 12 frames across chunks
+PASS unit draft order 1,1,3,3,...,11,11
+DRAFT OK {"kind": "joined", "parts": ["/tmp/draft-selftest-4589j5ft/u1.mp4", "/tmp/draft-selftest-4589j5ft/out/u9.mp4"], "audio": "/tmp/draft-selftest-4589j5ft/joined.wav", "audio_sha256": "afbabef3062480484c09e491a63a1a8deab144fdb832c5fe198dd30589052f16", "frames": 27, "video_s": 0.9, "audio_s": 0.9, "out": "/tmp/draft-selftest-4589j5ft/out/j.mp4", "seconds": 1.5}
+PASS joined draft: 15 + 12 frames, BT.709, A/V matched
+PASS joined draft at draft size
+PASS joined without --audio refused
+PASS final-size 1280x720 frame in a draft chunk refused by frame number
+PASS 0-byte placeholder named
+PASS same blend + range: only the placeholder quarantined (resume keeps good frames)
+PASS unit draft refused naming the chunk with a missing frame
+PASS table not covering the unit refused on load
+PASS table for another unit refused on load
+PASS manifest blend_sha256 equal -> trusted
+PASS manifest blend_sha256 differ -> refused
+PASS manifest blend_sha256 missing -> refused
+PASS manifest blend_sha256 malformed -> refused
+PASS manifest start equal -> trusted
+PASS manifest start differ -> refused
+PASS manifest start missing -> refused
+PASS manifest start malformed -> refused
+PASS manifest end equal -> trusted
+PASS manifest end differ -> refused
+PASS manifest end missing -> refused
+PASS manifest end malformed -> refused
+PASS manifest percent equal -> trusted
+PASS manifest percent differ -> refused
+PASS manifest percent missing -> refused
+PASS manifest percent malformed -> refused
+PASS manifest unit differs -> refused
+PASS manifest chunk differs -> refused
+PASS manifest unreadable -> refused
+PASS manifest unknown key -> refused
+PASS stale same-size frames from an older blend all moved before re-draw
+PASS superseded frames recoverable with old manifest + reason
+PASS new manifest names the new blend
+PASS same blend + range: resume keeps every good frame
+PASS changed range supersedes all frames (in and out of the new range)
+PASS missing manifest: quarantine with no SHA supersedes every frame (probe H1 shape)
+PASS assembly refuses a chunk with no manifest
+PASS assembly refuses a chunk whose manifest names another blend
+PASS assembly refuses without --blend
+PASS unit draft mixing chunk blends refused unless named
+DRAFT OK {"kind": "unit", "unit": "u9", "chunks": ["c01", "c02"], "step": 2, "percent": 40, "samples": 1, "blend_sha256": "78cae7e2a718efa39d7b3a9d1e84492fd4b957bc0d05c54e9e54720fb26f7b0d", "chunk_blend_sha256": {"c01": "ffdc44d3c6f09b4c505333761b3940136829e3e15ab987dbec314618b493aaba", "c02": "78cae7e2a718efa39d7b3a9d1e84492fd4b957bc0d05c54e9e54720fb26f7b0d"}, "mixed_blends": ["c01"], "wav": "/tmp/draft-selftest-4589j5ft/prov/u9.wav", "wav_sha256": "76a3064abba2f17e428c19acd0a232ef1ca737b250b564242df9c86c515eeda8", "frames": 12, "video_s": 0.4, "audio_s": 0.4, "out": "/tmp/draft-selftest-4589j5ft/prov/o.mp4", "seconds": 0.5}
+PASS unit draft with the differing chunk named passes and reports it
+PASS bad --chunk-blend refused: c09=/prov/a-old.blend
+PASS bad --chunk-blend refused: c01
+PASS bad --chunk-blend refused: c01=/prov/a-old.blend,c01=/prov/a-old.blend
+DRAFT OK {"kind": "chunk", "unit": "u9", "chunk": "c02", "range": [7, 60], "step": 2, "percent": 40, "samples": 1, "blend_sha256": "ffdc44d3c6f09b4c505333761b3940136829e3e15ab987dbec314618b493aaba", "wav": "/tmp/draft-selftest-4589j5ft/aud/w.wav", "wav_sha256": "af49089ff49f4ebe4e67e7ab4bfa3461454e312b948a91f153c48b3c5da2f4d8", "frames": 54, "video_s": 1.8, "audio_s": 1.8, "out": "/tmp/draft-selftest-4589j5ft/aud/o.mp4", "seconds": 0.6}
+PASS chunk wav equal -> accepted
+DRAFT OK {"kind": "unit", "unit": "u9", "chunks": ["c01", "c02"], "step": 2, "percent": 40, "samples": 1, "blend_sha256": "ffdc44d3c6f09b4c505333761b3940136829e3e15ab987dbec314618b493aaba", "chunk_blend_sha256": {"c01": "ffdc44d3c6f09b4c505333761b3940136829e3e15ab987dbec314618b493aaba", "c02": "ffdc44d3c6f09b4c505333761b3940136829e3e15ab987dbec314618b493aaba"}, "mixed_blends": [], "wav": "/tmp/draft-selftest-4589j5ft/aud/w.wav", "wav_sha256": "af49089ff49f4ebe4e67e7ab4bfa3461454e312b948a91f153c48b3c5da2f4d8", "frames": 60, "video_s": 2.0, "audio_s": 2.0, "out": "/tmp/draft-selftest-4589j5ft/aud/o.mp4", "seconds": 0.6}
+PASS unit wav equal -> accepted
+PASS chunk wav +1 s -> refused
+PASS unit wav +1 s -> refused
+PASS chunk wav -1 s -> refused
+PASS unit wav -1 s -> refused
+PASS chunk wav x2 -> refused
+PASS unit wav x2 -> refused
+PASS chunk wav +1 sample -> refused
+PASS unit wav +1 sample -> refused
+PASS missing wav refused
+DRAFT OK {"kind": "unit", "unit": "u9", "chunks": ["c01", "c02"], "step": 2, "percent": 40, "samples": 1, "blend_sha256": "ffdc44d3c6f09b4c505333761b3940136829e3e15ab987dbec314618b493aaba", "chunk_blend_sha256": {"c01": "ffdc44d3c6f09b4c505333761b3940136829e3e15ab987dbec314618b493aaba", "c02": "ffdc44d3c6f09b4c505333761b3940136829e3e15ab987dbec314618b493aaba"}, "mixed_blends": [], "wav": "/tmp/draft-selftest-4589j5ft/aud/w.wav", "wav_sha256": "af49089ff49f4ebe4e67e7ab4bfa3461454e312b948a91f153c48b3c5da2f4d8", "frames": 60, "video_s": 2.0, "audio_s": 2.0, "out": "/tmp/draft-selftest-4589j5ft/aud/u9.mp4", "seconds": 1.0}
+DRAFT OK {"kind": "joined", "parts": ["/tmp/draft-selftest-4589j5ft/aud/u1.mp4", "/tmp/draft-selftest-4589j5ft/aud/u9.mp4"], "audio": "/tmp/draft-selftest-4589j5ft/aud/j.wav", "audio_sha256": "9363ef6d68b9da36aa1cd6100db07f0dea5afaa77376614baf36105e41da79e6", "frames": 75, "video_s": 2.5, "audio_s": 2.5, "out": "/tmp/draft-selftest-4589j5ft/aud/j.mp4", "seconds": 1.9}
+PASS joined audio equal -> accepted
+PASS joined audio x2 -> refused
+PASS joined audio -1 s -> refused
+PASS joined audio +1 s -> refused
+PASS AAC joined audio of the joined length accepted (published film shape)
+PASS AAC joined audio of another length refused
+PASS input set = direct + indirect libraries, local + linked images, linked font, clip (exact set)
+PASS indirect library resolved against the MAIN blend (Blender fix_relpaths_library), never its parent
+PASS linked image // resolved against its library file
+PASS image owned by an INDIRECT library resolved against that library's real file
+PASS packed, VIEWER, GENERATED, unused (users 0) and <builtin> skipped
+PASS our path rule equals bpy.path.abspath on every datablock (fake bpy = Blender 4.3 path.py)
+PASS collect_inputs: sorted unique abs paths, scripts included, shape valid
+PASS every recorded sha256 is the file hash
+PASS image source SEQUENCE (many files) refused by name
+PASS image source TILED (many files) refused by name
+PASS volume sequence refused
+PASS used FILE image with no path refused by name
+PASS used image file missing on disk refused by name + path (never a pink draft)
+PASS linked library missing on disk refused
+PASS packed library skipped (bytes inside the hashed shot blend)
+PASS absolute paths kept as given (normalised)
+PASS path enumeration: 162 cases (3 depths x 3 forms x 3 locations x 6 kinds) all resolve like Blender
+PASS path enumeration exercised 42 stale decoys at the parent-relative location (none bound)
+PASS fidelity check (draft_preset, vs bpy.path.abspath) catches the DRAFT-PRESET-3 rule wherever it differs (42/42)
+PASS reviewer probe H1 passes
+PASS reviewer probe H1b passes
+PASS reviewer probe H2 passes
+PASS reviewer probe H3 passes
+PASS input shot equal: check outside Blender trusts recorded files
+PASS input shot equal: resume keeps every frame
+PASS input shot changed: check refuses naming the input
+PASS input shot changed: every frame superseded before the re-draw
+PASS input shot changed: after bind the manifest trusts the new inputs
+PASS input shot missing: prep refuses (no blend to hash)
+PASS input library equal: check outside Blender trusts recorded files
+PASS input library equal: resume keeps every frame
+PASS input library changed: check refuses naming the input
+PASS input library changed: every frame superseded before the re-draw
+PASS input library changed: WHY.txt names the changed input
+PASS input library changed: after bind the manifest trusts the new inputs
+PASS input library missing: check refuses naming the input
+PASS input library missing: frames superseded and render refused naming the file
+PASS input library added: check outside Blender trusts recorded files
+PASS input library added: every frame superseded before the re-draw
+PASS input library added: after bind the manifest trusts the new inputs
+PASS input library removed: check outside Blender trusts recorded files
+PASS input library removed: every frame superseded before the re-draw
+PASS input library removed: after bind the manifest trusts the new inputs
+PASS input indirect library equal: check outside Blender trusts recorded files
+PASS input indirect library equal: resume keeps every frame
+PASS input indirect library changed: check refuses naming the input
+PASS input indirect library changed: every frame superseded before the re-draw
+PASS input indirect library changed: WHY.txt names the changed input
+PASS input indirect library changed: after bind the manifest trusts the new inputs
+PASS input indirect library missing: check refuses naming the input
+PASS input indirect library missing: frames superseded and render refused naming the file
+PASS input indirect library added: check outside Blender trusts recorded files
+PASS input indirect library added: every frame superseded before the re-draw
+PASS input indirect library added: after bind the manifest trusts the new inputs
+PASS input indirect library removed: check outside Blender trusts recorded files
+PASS input indirect library removed: every frame superseded before the re-draw
+PASS input indirect library removed: after bind the manifest trusts the new inputs
+PASS input image equal: check outside Blender trusts recorded files
+PASS input image equal: resume keeps every frame
+PASS input image changed: check refuses naming the input
+PASS input image changed: every frame superseded before the re-draw
+PASS input image changed: WHY.txt names the changed input
+PASS input image changed: after bind the manifest trusts the new inputs
+PASS input image missing: check refuses naming the input
+PASS input image missing: frames superseded and render refused naming the file
+PASS input image added: check outside Blender trusts recorded files
+PASS input image added: every frame superseded before the re-draw
+PASS input image added: after bind the manifest trusts the new inputs
+PASS input image removed: check outside Blender trusts recorded files
+PASS input image removed: every frame superseded before the re-draw
+PASS input image removed: after bind the manifest trusts the new inputs
+PASS input font equal: check outside Blender trusts recorded files
+PASS input font equal: resume keeps every frame
+PASS input font changed: check refuses naming the input
+PASS input font changed: every frame superseded before the re-draw
+PASS input font changed: WHY.txt names the changed input
+PASS input font changed: after bind the manifest trusts the new inputs
+PASS input font missing: check refuses naming the input
+PASS input font missing: frames superseded and render refused naming the file
+PASS input font added: check outside Blender trusts recorded files
+PASS input font added: every frame superseded before the re-draw
+PASS input font added: after bind the manifest trusts the new inputs
+PASS input font removed: check outside Blender trusts recorded files
+PASS input font removed: every frame superseded before the re-draw
+PASS input font removed: after bind the manifest trusts the new inputs
+PASS input render_preset equal: check outside Blender trusts recorded files
+PASS input render_preset equal: resume keeps every frame
+PASS input render_preset changed: check refuses naming the input
+PASS input render_preset changed: every frame superseded before the re-draw
+PASS input render_preset changed: WHY.txt names the changed input
+PASS input render_preset changed: after bind the manifest trusts the new inputs
+PASS input render_preset missing: check refuses naming the input
+PASS input render_preset missing: frames superseded and render refused naming the file
+PASS input draft_preset equal: check outside Blender trusts recorded files
+PASS input draft_preset equal: resume keeps every frame
+PASS input draft_preset changed: check refuses naming the input
+PASS input draft_preset changed: every frame superseded before the re-draw
+PASS input draft_preset changed: WHY.txt names the changed input
+PASS input draft_preset changed: after bind the manifest trusts the new inputs
+PASS input draft_preset missing: check refuses naming the input
+PASS input draft_preset missing: frames superseded and render refused naming the file
+PASS input draft_core equal: check outside Blender trusts recorded files
+PASS input draft_core equal: resume keeps every frame
+PASS input draft_core changed: check refuses naming the input
+PASS input draft_core changed: every frame superseded before the re-draw
+PASS input draft_core changed: WHY.txt names the changed input
+PASS input draft_core changed: after bind the manifest trusts the new inputs
+PASS input draft_core missing: check refuses naming the input
+PASS input draft_core missing: frames superseded and render refused naming the file
+PASS prep alone leaves inputs pending (None)
+PASS manifest without input set (pending / pre-DRAFT-PRESET-3) is never trusted
+PASS prep on a pending manifest supersedes every frame
+PASS bind with frames present on a pending manifest supersedes them (unknown provenance)
+PASS manifest inputs legacy manifest (no inputs key) -> refused
+PASS manifest inputs not a list -> refused
+PASS manifest inputs entry not object -> refused
+PASS manifest inputs unknown key -> refused
+PASS manifest inputs missing key -> refused
+PASS manifest inputs bad kind -> refused
+PASS manifest inputs relative path -> refused
+PASS manifest inputs bad sha -> refused
+PASS manifest inputs duplicate path -> refused
+PASS manifest inputs unsorted -> refused
+PASS manifest inputs scripts dropped -> refused
+PASS manifest inputs script kind relabelled -> refused
+PASS manifest with a valid input set trusted
+PASS bind without a prep manifest refused
+PASS bind refuses a blend edited after prep
+DRAFT OK {"kind": "chunk", "unit": "u9", "chunk": "c02", "range": [7, 12], "step": 2, "percent": 40, "samples": 1, "blend_sha256": "ffdc44d3c6f09b4c505333761b3940136829e3e15ab987dbec314618b493aaba", "wav": "/tmp/draft-selftest-4589j5ft/asm/u9.wav", "wav_sha256": "76a3064abba2f17e428c19acd0a232ef1ca737b250b564242df9c86c515eeda8", "frames": 6, "video_s": 0.2, "audio_s": 0.2, "out": "/tmp/draft-selftest-4589j5ft/asm/ok.mp4", "seconds": 0.8}
+PASS chunk bound to its library assembles
+PASS assembly refuses the chunk naming the changed library
+PASS unit assembly refuses naming the chunk and library
+PASS known-bad catalogue: every manifest mutant refused (named allows only)
+PASS default grid frames 1,4,7,10 for 1..12 (step 3)
+PASS step 2 1-12: rendered = global grid + off-grid first frame
+PASS step 2 1-12: Blender args render exactly those frames
+PASS step 2 1-12: every output frame holds the nearest earlier rendered frame, at most step times
+PASS step 2 8-20: rendered = global grid + off-grid first frame
+PASS step 2 8-20: Blender args render exactly those frames
+PASS step 2 8-20: every output frame holds the nearest earlier rendered frame, at most step times
+PASS step 2 21-21: rendered = global grid + off-grid first frame
+PASS step 2 21-21: Blender args render exactly those frames
+PASS step 2 21-21: every output frame holds the nearest earlier rendered frame, at most step times
+PASS step 2 22-23: rendered = global grid + off-grid first frame
+PASS step 2 22-23: Blender args render exactly those frames
+PASS step 2 22-23: every output frame holds the nearest earlier rendered frame, at most step times
+PASS step 3 1-12: rendered = global grid + off-grid first frame
+PASS step 3 1-12: Blender args render exactly those frames
+PASS step 3 1-12: every output frame holds the nearest earlier rendered frame, at most step times
+PASS step 3 8-20: rendered = global grid + off-grid first frame
+PASS step 3 8-20: Blender args render exactly those frames
+PASS step 3 8-20: every output frame holds the nearest earlier rendered frame, at most step times
+PASS step 3 21-21: rendered = global grid + off-grid first frame
+PASS step 3 21-21: Blender args render exactly those frames
+PASS step 3 21-21: every output frame holds the nearest earlier rendered frame, at most step times
+PASS step 3 22-23: rendered = global grid + off-grid first frame
+PASS step 3 22-23: Blender args render exactly those frames
+PASS step 3 22-23: every output frame holds the nearest earlier rendered frame, at most step times
+PASS step 5 1-12: rendered = global grid + off-grid first frame
+PASS step 5 1-12: Blender args render exactly those frames
+PASS step 5 1-12: every output frame holds the nearest earlier rendered frame, at most step times
+PASS step 5 8-20: rendered = global grid + off-grid first frame
+PASS step 5 8-20: Blender args render exactly those frames
+PASS step 5 8-20: every output frame holds the nearest earlier rendered frame, at most step times
+PASS step 5 21-21: rendered = global grid + off-grid first frame
+PASS step 5 21-21: Blender args render exactly those frames
+PASS step 5 21-21: every output frame holds the nearest earlier rendered frame, at most step times
+PASS step 5 22-23: rendered = global grid + off-grid first frame
+PASS step 5 22-23: Blender args render exactly those frames
+PASS step 5 22-23: every output frame holds the nearest earlier rendered frame, at most step times
+PASS global grid: a chunk boundary adds only its own first frame, never shifts the grid
+PASS manifest records step 3, percent 40, samples 1 (defaults)
+DRAFT OK {"kind": "unit", "unit": "u9", "chunks": ["c01", "c02"], "step": 3, "percent": 40, "samples": 1, "blend_sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c", "chunk_blend_sha256": {"c01": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c", "c02": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c"}, "mixed_blends": [], "wav": "/tmp/draft-selftest-4589j5ft/steps/u9.wav", "wav_sha256": "8a2b9c86ef8a2a4f3d51b64ae8258783a620f2f5802763f7d14e5be9f02fde7f", "frames": 20, "video_s": 0.666667, "audio_s": 0.666667, "out": "/tmp/draft-selftest-4589j5ft/steps/u9.mp4", "seconds": 1.2}
+PASS step-3 unit draft: 20 frames, each the held grid frame (off-grid chunk start 8 shown at 8, 9)
+DRAFT OK {"kind": "chunk", "unit": "u9", "chunk": "c02", "range": [8, 20], "step": 3, "percent": 40, "samples": 1, "blend_sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c", "wav": "/tmp/draft-selftest-4589j5ft/steps/u9.wav", "wav_sha256": "8a2b9c86ef8a2a4f3d51b64ae8258783a620f2f5802763f7d14e5be9f02fde7f", "frames": 13, "video_s": 0.433333, "audio_s": 0.433333, "out": "/tmp/draft-selftest-4589j5ft/steps/c02.mp4", "seconds": 0.8}
+PASS step-3 chunk draft starting off-grid: 13 frames, audio = its window
+PASS assembly at step 2 of step-3 frames refused naming step
+PASS assembly at percent 25 of percent-40 frames refused naming percent
+PASS manifest step 3 -> 5: every frame superseded, new manifest pending
+PASS manifest step 3 -> 5 recorded
+PASS bind refuses a step/percent other than prep recorded (step 3 -> 5)
+PASS manifest percent 40 -> 25: every frame superseded, new manifest pending
+PASS manifest percent 40 -> 25 recorded
+PASS bind refuses a step/percent other than prep recorded (percent 40 -> 25)
+PASS manifest step 0 malformed -> refused
+PASS manifest step 11 malformed -> refused
+PASS manifest step True malformed -> refused
+PASS manifest step 3.0 malformed -> refused
+PASS manifest step '3' malformed -> refused
+PASS manifest step None malformed -> refused
+PASS manifest without step (pre-H147) -> refused
+PASS percent-25 chunk: a 640x360 frame named
+PASS default draft samples = 1 (benchmark), kit preset cap 3
+PASS samples 0 refused
+PASS samples -1 refused
+PASS samples 4 refused
+PASS samples 64 refused
+PASS samples True refused
+PASS samples 2.0 refused
+PASS samples '1' refused
+PASS samples <class 'NoneType'> refused
+PASS preset_diff: samples-1 draft scene judged at samples 1 is clean
+PASS preset_diff: samples-3 scene judged at default samples 1 is named
+PASS preset_diff: samples-1 scene judged at explicit samples 3 is named
+PASS explicit old setting 50/3 honoured by the judge
+PASS preset_diff: bool/float samples row refused
+PASS preset_diff: every other preset row still must equal the final look at samples 1 (9 rows)
+PASS apply_draft(samples=1) sets Cycles samples 1 and passes the draft judge
+PASS apply_draft(samples=0) refused
+PASS manifest records percent 40 / samples 1 (default)
+PASS samples 3: manifest trusted at samples 3
+PASS samples 3: same samples resumes every frame
+PASS check at default samples refuses a samples-3 chunk by name
+PASS assembly at default samples refuses the samples-3 chunk naming samples
+DRAFT OK {"kind": "chunk", "unit": "u9", "chunk": "c02", "range": [7, 12], "step": 3, "percent": 40, "samples": 3, "blend_sha256": "ffdc44d3c6f09b4c505333761b3940136829e3e15ab987dbec314618b493aaba", "wav": "/tmp/draft-selftest-4589j5ft/smp/u9.wav", "wav_sha256": "76a3064abba2f17e428c19acd0a232ef1ca737b250b564242df9c86c515eeda8", "frames": 6, "video_s": 0.2, "audio_s": 0.2, "out": "/tmp/draft-selftest-4589j5ft/smp/ok.mp4", "seconds": 0.7}
+PASS assembly at explicit samples 3 accepts and reports samples
+PASS bind at another samples than prep refused
+PASS samples changed after draw: every frame superseded (2)
+PASS WHY.txt names samples
+PASS manifest without samples (pre-DRAFT-PRESET-4) refused
+PASS manifest samples True malformed -> refused
+PASS manifest samples 2.0 malformed -> refused
+PASS manifest samples '2' malformed -> refused
+PASS manifest samples None malformed -> refused
+PASS old 50/3 chunk trusted at explicit 50/3
+PASS old 50/3 manifest re-drawn under default 40/1, WHY names percent and samples
+PASS parses under Blender Python 3.11: draft_core.py
+PASS parses under Blender Python 3.11: draft_preset.py
+PASS parses under Blender Python 3.11: assemble_draft.py
+PASS parses under Blender Python 3.11: film_gate.py
+PASS parses under Blender Python 3.11: chunk_stills.py
+PASS render_chunk.sh syntax
+PASS render_chunk takes the Blender slot lock and refuses when busy
+PASS render_chunk renders exactly draft_core blender-args (grid + off-grid start), step/percent passed through
+PASS render_chunk exits on a refused preset (--python-exit-code)
+PASS render_chunk calls film_gate draft (information only since KIT-BUILD-NO-CI-GATE) after the slot lock, before prep and Blender
+PASS render_chunk prep and check bind frames to BLEND, step, percent and samples
+PASS render_chunk default step/percent come from draft_core (no second copy)
+PASS render_chunk default line yields exactly "3 40 1" (step/percent/samples)
+PASS draft_preset sets cycles samples from the draft parameter and judges it
+PASS draft_preset refuses when our path rule differs from bpy.path.abspath
+PASS kit/ untouched by draft code (no writes into kit)
+PASS gate: no bypass flag or environment override
+PASS gate: draft/still never run kit/ci.py (Blender never waits on code tests)
+PASS gate: required film checks are draft-frames + every-frame-compare
+PASS gate: ci_info on a missing ci-last.json is information, never a verdict
+PASS render_chunk, code tests film_fail: Blender ran, prep + frame check ran, exit 0
+PASS render_chunk, code tests film_fail: gate logged ADMIT (information only), draft-frames PASS recorded beside the draft
+PASS render_chunk, code tests report_fail_only: Blender ran, prep + frame check ran, exit 0
+PASS render_chunk, code tests report_fail_only: gate logged ADMIT (information only), draft-frames PASS recorded beside the draft
+PASS render_chunk, code tests ok: Blender ran, prep + frame check ran, exit 0
+PASS render_chunk, code tests ok: gate logged ADMIT (information only), draft-frames PASS recorded beside the draft
+PASS render_chunk, code tests crash: Blender ran, prep + frame check ran, exit 0
+PASS render_chunk, code tests crash: gate logged ADMIT (information only), draft-frames PASS recorded beside the draft
+PASS render_chunk, code tests exit0_no_verdict: Blender ran, prep + frame check ran, exit 0
+PASS render_chunk, code tests exit0_no_verdict: gate logged ADMIT (information only), draft-frames PASS recorded beside the draft
+PASS render_chunk, code tests exit0_refused_line: Blender ran, prep + frame check ran, exit 0
+PASS render_chunk, code tests exit0_refused_line: gate logged ADMIT (information only), draft-frames PASS recorded beside the draft
+PASS render_chunk, code tests exit2: Blender ran, prep + frame check ran, exit 0
+PASS render_chunk, code tests exit2: gate logged ADMIT (information only), draft-frames PASS recorded beside the draft
+PASS render_chunk, code tests signal: Blender ran, prep + frame check ran, exit 0
+PASS render_chunk, code tests signal: gate logged ADMIT (information only), draft-frames PASS recorded beside the draft
+PASS render_chunk, code tests missing: Blender ran, prep + frame check ran, exit 0
+PASS render_chunk, code tests missing: gate logged ADMIT (information only), draft-frames PASS recorded beside the draft
+PASS render_chunk, frame check fails: recorded FAIL beside the draft, exit non-zero
+PASS render_chunk with film_gate.py deleted: exit 4, no Blender
+PASS render_chunk with slot held: SLOT BUSY exit 3 before the gate
+PASS Unit 2 dry run (real draft_core, u2 c01), code tests ok: Blender called with the real frame args + draft params
+PASS Unit 2 dry run (real draft_core, u2 c01), code tests film_fail: Blender called with the real frame args + draft params
+PASS chunk_stills command starts with film_gate still u9 U9-C1 && before mkdir/flock/Blender
+PASS chunk_stills gate part, code tests failing: chain continues (exit 0), next step runs
+PASS record with no manifest (chunk never drawn): refused 4 by name
+PASS record with a malformed check name: refused 4
+PASS record with no command: refused 4
+PASS record of a failing check: exit = check rc (3), verdict FAIL written
+PASS deliver, every-frame-compare FAIL: refused 4 naming the check, nothing copied
+PASS deliver, every-frame-compare never recorded: refused naming the missing required check
+PASS deliver, both required PASS on the current manifest: admitted, file copied byte-identical
+PASS deliver admission logged with the delivered SHA-256
+PASS deliver, an extra recorded film check FAILED (required ones PASS): refused naming it
+PASS deliver, chunk re-drawn after its checks passed (manifest changed): refused, PASS belongs to an older draft
+PASS deliver, report assembled from a different blend than the frames: refused
+PASS deliver, corrupt film-checks.json: refused
+PASS deliver unit, one chunk (c02) failed its compare: refused naming u9 c02 only
+PASS deliver joined, its draft part has a failed chunk: refused
+PASS deliver joined, all draft chunks PASS: admitted; the locked part listed as not judged
+PASS deliver joined with no draft part at all: refused (nothing to judge)
+PASS deliver given the mp4 instead of its .report.json: refused 4
+PASS unknown entry: usage, exit 4
+ALL PASS: 436/436
+
+real	0m59.282s
+user	0m15.264s
+sys	0m6.878s

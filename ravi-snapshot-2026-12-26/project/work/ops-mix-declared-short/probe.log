@@ -1,0 +1,18 @@
+A declared+held+none-ready video: note: No action required: video lane runs under 3 by declaration O
+B no declaration video:           drift: DO NOW: Ravi split the next unit or the next delivery into c
+C declared+ready video:           drift: DO NOW: Ravi launch the ready video jobs (U3-V9), render-fee
+D malformed prose          video: drift: DO NOW: Ravi split the next unit or the next delivery into c
+D malformed lane-system    video: drift: DO NOW: Ravi split the next unit or the next delivery into c
+D malformed until-ghost    video: drift: DO NOW: Ravi split the next unit or the next delivery into c
+D malformed since-future   video: drift: DO NOW: Ravi split the next unit or the next delivery into c
+D malformed reason-short   video: drift: DO NOW: Ravi split the next unit or the next delivery into c
+D malformed extra-key      video: drift: DO NOW: Ravi split the next unit or the next delivery into c
+D declaration not done video:     drift: DO NOW: Ravi split the next unit or the next delivery into c
+D prose waiting_on video:         drift: DO NOW: Ravi split the next unit or the next delivery into c
+E declared+ready system system:   drift: DO NOW: Ravi launch the ready system jobs (OPS-R0). Done whe
+G declared+slot-blocked video:    drift: DO NOW: Ravi split the next unit or the next delivery into c
+F hostile none       state: None
+F hostile list       state: None
+F hostile jobs-str   state: None
+F hostile job-list   state: None
+F hostile decl-list  state: None

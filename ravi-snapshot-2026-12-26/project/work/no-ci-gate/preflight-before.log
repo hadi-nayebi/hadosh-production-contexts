@@ -1,0 +1,170 @@
+cpulock: critical waited 16.6s
+PREFLIGHT SELFTEST
+  layer enumeration: defined == main == dryrun == FAILURE_MODES    FAIL ['build_unit.main() attribute call chunk_scope.parse_range() is unclassified dispatch (name it in MAIN_ATTRIBUTE_CALLS if it is not a layer)', 'build_unit.main() attribute call chunk_scope.scope_spec() is unclassified di
+  consumed spec files read from source, none computed              PASS ['INDEX', 'anim', 'assets', 'camera', 'dictionary_rig', 'fades', 'layout', 'look', 'render', 'sets', 'sound']
+  known-bad: new L8 defined, not called/no row -> named            PASS ['top-level function L8_new in build_unit.py is unclassified: a layer needs a FAILURE_MODES row + dryrun run_layer(), a helper needs naming in NON_LAYER_FUNCTIONS', 'build_unit.main() attribute call chunk_scope.parse_ran
+  known-bad: L8 called, no dryrun/row -> named                     PASS ['top-level function L8_new in build_unit.py is unclassified: a layer needs a FAILURE_MODES row + dryrun run_layer(), a helper needs naming in NON_LAYER_FUNCTIONS', 'build_unit.main() attribute call chunk_scope.parse_ran
+  known-bad: dryrun layer renamed -> both directions named         PASS ['build_unit.main() attribute call chunk_scope.parse_range() is unclassified dispatch (name it in MAIN_ATTRIBUTE_CALLS if it is not a layer)', 'build_unit.main() attribute call chunk_scope.scope_spec() is unclassified di
+  known-bad: layer spelling L4c_extra defined+called -> named      PASS ['top-level function L4c_extra in build_unit.py is unclassified: a layer needs a FAILURE_MODES row + dryrun run_layer(), a helper needs naming in NON_LAYER_FUNCTIONS', 'build_unit.main() attribute call chunk_scope.parse_
+  known-bad: layer spelling L8_new2 defined+called -> named        PASS ['top-level function L8_new2 in build_unit.py is unclassified: a layer needs a FAILURE_MODES row + dryrun run_layer(), a helper needs naming in NON_LAYER_FUNCTIONS', 'build_unit.main() attribute call chunk_scope.parse_ra
+  known-bad: layer spelling L8_New defined+called -> named         PASS ['top-level function L8_New in build_unit.py is unclassified: a layer needs a FAILURE_MODES row + dryrun run_layer(), a helper needs naming in NON_LAYER_FUNCTIONS', 'build_unit.main() attribute call chunk_scope.parse_ran
+  known-bad: layer spelling L8 defined+called -> named             PASS ['top-level function L8 in build_unit.py is unclassified: a layer needs a FAILURE_MODES row + dryrun run_layer(), a helper needs naming in NON_LAYER_FUNCTIONS', 'build_unit.main() attribute call chunk_scope.parse_range()
+  known-bad: layer spelling layer_new defined+called -> named      PASS ['top-level function layer_new in build_unit.py is unclassified: a layer needs a FAILURE_MODES row + dryrun run_layer(), a helper needs naming in NON_LAYER_FUNCTIONS', 'build_unit.main() attribute call chunk_scope.parse_
+  known-bad: layer spelling NewLayer defined+called -> named       PASS ['top-level function NewLayer in build_unit.py is unclassified: a layer needs a FAILURE_MODES row + dryrun run_layer(), a helper needs naming in NON_LAYER_FUNCTIONS', 'build_unit.main() attribute call chunk_scope.parse_r
+  known-bad: layer spelling _L8_new defined+called -> named        PASS ['top-level function _L8_new in build_unit.py is unclassified: a layer needs a FAILURE_MODES row + dryrun run_layer(), a helper needs naming in NON_LAYER_FUNCTIONS', 'build_unit.main() attribute call chunk_scope.parse_ra
+  known-bad: layer spelling L8_new_extra defined+called -> named   PASS ['top-level function L8_new_extra in build_unit.py is unclassified: a layer needs a FAILURE_MODES row + dryrun run_layer(), a helper needs naming in NON_LAYER_FUNCTIONS', 'build_unit.main() attribute call chunk_scope.par
+  known-bad: async layer defined+called -> named                   PASS ['top-level function L8_new in build_unit.py is unclassified: a layer needs a FAILURE_MODES row + dryrun run_layer(), a helper needs naming in NON_LAYER_FUNCTIONS', 'build_unit.main() attribute call chunk_scope.parse_ran
+  known-bad: unclassified helper defined, not called -> named      PASS ['top-level function extra_helper in build_unit.py is unclassified: a layer needs a FAILURE_MODES row + dryrun run_layer(), a helper needs naming in NON_LAYER_FUNCTIONS', 'build_unit.main() attribute call chunk_scope.par
+  known-bad: alias dispatch in main() -> named                     PASS ['top-level function L8_new in build_unit.py is unclassified: a layer needs a FAILURE_MODES row + dryrun run_layer(), a helper needs naming in NON_LAYER_FUNCTIONS', 'build_unit.main() attribute call chunk_scope.parse_ran
+  known-bad: helper dispatch in main() -> named                    PASS ['top-level function L8_new in build_unit.py is unclassified: a layer needs a FAILURE_MODES row + dryrun run_layer(), a helper needs naming in NON_LAYER_FUNCTIONS', 'top-level function run_extra in build_unit.py is uncla
+  known-bad: getattr literal dispatch in main() -> named           PASS ['top-level function L8_new in build_unit.py is unclassified: a layer needs a FAILURE_MODES row + dryrun run_layer(), a helper needs naming in NON_LAYER_FUNCTIONS', 'computed dispatch in build_unit.main() (line 829) cann
+  known-bad: getattr computed dispatch in main() -> named          PASS ['top-level function L8_new in build_unit.py is unclassified: a layer needs a FAILURE_MODES row + dryrun run_layer(), a helper needs naming in NON_LAYER_FUNCTIONS', 'computed dispatch in build_unit.main() (line 829) cann
+  known-bad: globals dispatch in main() -> named                   PASS ['top-level function L8_new in build_unit.py is unclassified: a layer needs a FAILURE_MODES row + dryrun run_layer(), a helper needs naming in NON_LAYER_FUNCTIONS', 'computed dispatch in build_unit.main() (line 829) cann
+  known-bad: eval dispatch in main() -> named                      PASS ['top-level function L8_new in build_unit.py is unclassified: a layer needs a FAILURE_MODES row + dryrun run_layer(), a helper needs naming in NON_LAYER_FUNCTIONS', 'computed dispatch in build_unit.main() (line 829) cann
+  known-bad: lambda dispatch in main() -> named                    PASS ['top-level function L8_new in build_unit.py is unclassified: a layer needs a FAILURE_MODES row + dryrun run_layer(), a helper needs naming in NON_LAYER_FUNCTIONS', 'computed dispatch in build_unit.main() (line 829) cann
+  known-bad: nested dispatch in main() -> named                    PASS ['nested function L8_new defined in build_unit.main() is unclassified dispatch', 'build_unit.main() calls L8_new(), not a defined layer, named helper or allowlisted builtin', 'build_unit.main() attribute call chunk_scope
+  known-bad: attribute dispatch in main() -> named                 PASS ['build_unit.main() attribute call layers.L8_new() is unclassified dispatch (name it in MAIN_ATTRIBUTE_CALLS if it is not a layer)', 'build_unit.main() attribute call chunk_scope.parse_range() is unclassified dispatch (n
+  known-bad: undefined dispatch in main() -> named                 PASS ['build_unit.main() calls L8_new(), not a defined layer, named helper or allowlisted builtin', 'build_unit.main() attribute call chunk_scope.parse_range() is unclassified dispatch (name it in MAIN_ATTRIBUTE_CALLS if it i
+  known-bad: dryrun run_layer computed name -> named               PASS ['build_unit.main() attribute call chunk_scope.parse_range() is unclassified dispatch (name it in MAIN_ATTRIBUTE_CALLS if it is not a layer)', 'build_unit.main() attribute call chunk_scope.scope_spec() is unclassified di
+  known-bad: dryrun run_layer computed binop -> named              PASS ['build_unit.main() attribute call chunk_scope.parse_range() is unclassified dispatch (name it in MAIN_ATTRIBUTE_CALLS if it is not a layer)', 'build_unit.main() attribute call chunk_scope.scope_spec() is unclassified di
+  known-bad: dryrun run_layer computed f-string -> named           PASS ['build_unit.main() attribute call chunk_scope.parse_range() is unclassified dispatch (name it in MAIN_ATTRIBUTE_CALLS if it is not a layer)', 'build_unit.main() attribute call chunk_scope.scope_spec() is unclassified di
+  known-bad: dryrun run_layer missing arg -> named                 PASS ['build_unit.main() attribute call chunk_scope.parse_range() is unclassified dispatch (name it in MAIN_ATTRIBUTE_CALLS if it is not a layer)', 'build_unit.main() attribute call chunk_scope.scope_spec() is unclassified di
+  control: dryrun run_layer alias still enumerated                 FAIL ['build_unit.main() attribute call chunk_scope.parse_range() is unclassified dispatch (name it in MAIN_ATTRIBUTE_CALLS if it is not a layer)', 'build_unit.main() attribute call chunk_scope.scope_spec() is unclassified di
+  control: dryrun run_layer attribute still enumerated             FAIL ['build_unit.main() attribute call chunk_scope.parse_range() is unclassified dispatch (name it in MAIN_ATTRIBUTE_CALLS if it is not a layer)', 'build_unit.main() attribute call chunk_scope.scope_spec() is unclassified di
+  control: dryrun run_layer keyword literal still enumerated       FAIL ['build_unit.main() attribute call chunk_scope.parse_range() is unclassified dispatch (name it in MAIN_ATTRIBUTE_CALLS if it is not a layer)', 'build_unit.main() attribute call chunk_scope.scope_spec() is unclassified di
+  unit1 live spec passes every layer in one pass                   FAIL ['build_unit.main() attribute call chunk_scope.parse_range() is unclassified dispatch (name it in MAIN_ATTRIBUTE_CALLS if it is not a layer)', 'build_unit.main() attribute call chunk_scope.scope_spec() is unclassified di
+  unit2 live spec passes every layer in one pass                   FAIL ['build_unit.main() attribute call chunk_scope.parse_range() is unclassified dispatch (name it in MAIN_ATTRIBUTE_CALLS if it is not a layer)', 'build_unit.main() attribute call chunk_scope.scope_spec() is unclassified di
+  combined known-bad: L0_render named in the same pass             PASS ['render.scene_props missing (builder dereferences it)', 'render.scene_props is not an object']
+  combined known-bad: L2_assets named in the same pass             PASS ["duplicate/unresolved editable owner: owner 'Assignment | canoe' resolves to 2 editable objects ['u2_props:02.01   /   The assignments', 'u2_props:Printed surfaces']", "duplicate/unresolved editable owner: owner 'Assign
+  combined known-bad: L4_anim named in the same pass               PASS ["anim.channels[0] Assignment | canoe scale[0] keys: ('key x not distinct in float32 storage', 'anim.channels[0] Assignment | canoe scale[0] keys', 1, 1000000.0, 1000000.02)", "dryrun assert: no single editable object 'A
+  combined known-bad: L5_look named in the same pass               PASS ["look.params[0]: component '3' outside 0..2 -- Combine Color has 3 RGB inputs, no Alpha (look|ID | yacht glaze|Body|0|3)", "dryrun assert: ('look component index outside 0..2 (Combine Color is RGB, no Alpha)', 'look|ID 
+  combined known-bad: L6_camera named in the same pass             PASS ["camera.rig.aim_remap_keys (percent-scaled, as written): ('key x gap <= 0.01: Blender insert/update merges keys this close; scale the domain', 'camera.rig.aim_remap_keys (percent-scaled, as written)', 1, 0.0, 0.005)", "
+  combined known-bad: L7_sound named in the same pass              PASS ['sound strip known-bad src: declared-but-missing file unit2-build/spec/no-such-sound.wav', "sound strip known-bad: channel is not an int >= 1: 'x'"]
+  combined known-bad: sound channel/start strings named (typed args) PASS ['sound strip known-bad src: declared-but-missing file unit2-build/spec/no-such-sound.wav', "sound strip known-bad: channel is not an int >= 1: 'x'", "sound strip known-bad: start is not an int frame: 'y'"]
+  combined known-bad: overall FAIL, problems span >=6 layers       PASS {'L0_render': 3, 'L2_assets': 44, 'L4_anim': 2, 'L4b_hide': 1, 'L5_look': 2, 'L5b_fades': 1, 'L6_camera': 2, 'L7_sound': 3, 'verify': 1}
+  missing assets.library file -> L2 named                          PASS ['assets.library: declared-but-missing file no/such.blend']
+  unknown rig job -> L6b named                                     PASS ["anim rig 'U9-NOPE' declared but builder has no such rig (fails closed)"]
+  duplicate written channel -> L4 named                            PASS ["duplicate written channel ('OBJECT', 'Assignment | canoe', 'scale', 0) (anim.channels[332] also anim.channels[0]): second write_keys clears the first curve"]
+  look.params not a list -> L5 named, no crash                     PASS ['look.params missing or not a list']
+  anim channel owner_kind typo -> L4 named                         PASS ["anim.channels[0] (Assignment | canoe): owner_kind 'OBJEC' not in builder vocabulary"]
+  known-bad: sound channel string -> named                         PASS ["sound strip Music (one continuous score, volume only): channel is not an int >= 1: 'x'"]
+  known-bad: sound start string -> named                           PASS ["sound strip Music (one continuous score, volume only): start is not an int frame: 'y'"]
+  known-bad: sound channel bool -> named                           PASS ['sound strip Music (one continuous score, volume only): channel is not an int >= 1: True']
+  known-bad: sound start float -> named                            PASS ['sound strip Music (one continuous score, volume only): start is not an int frame: 1.5']
+  known-bad: sound name int -> named                               PASS ['sound.strips[0]: name is not a non-empty string: 3']
+  known-bad: render name int -> named                              PASS ['render.name is not a non-empty string: 3']
+  known-bad: render look int -> named                              PASS ['render.look is not a non-empty string (view_settings.look enum): 3']
+  known-bad: render look FOO -> named (enum value)                 PASS ["render.look 'FOO' is not a view_settings.look value under view_transform 'Standard' (vocabulary None): Blender RNA assignment raises at L0"]
+  known-bad: render look AgX - Punchy under Standard -> named      PASS ["render.look 'AgX - Punchy' is not a view_settings.look value under view_transform 'Standard' (vocabulary None): Blender RNA assignment raises at L0"]
+  known-bad: render look Medium Contrast under Standard -> named   PASS ["render.look 'Medium Contrast' is not a view_settings.look value under view_transform 'Standard' (vocabulary None): Blender RNA assignment raises at L0"]
+  known-bad: render look none lowercase -> named                   PASS ["render.look 'none' is not a view_settings.look value under view_transform 'Standard' (vocabulary None): Blender RNA assignment raises at L0"]
+  known-bad: render world color len 4 -> named                     PASS ['render.world.color is not exactly 3 finite numbers (World.color float[3]): [0, 0, 0, 1]']
+  known-bad: render world color len 2 -> named                     PASS ['render.world.color is not exactly 3 finite numbers (World.color float[3]): [0, 0]']
+  known-bad: render world color len 0 -> named                     PASS ['render.world.color is not exactly 3 finite numbers (World.color float[3]): []']
+  known-bad: render world color string -> named                    PASS ["render.world.color is not exactly 3 finite numbers (World.color float[3]): 'black'"]
+  known-bad: render world color bool element -> named              PASS ['render.world.color is not exactly 3 finite numbers (World.color float[3]): [0, 0, True]']
+  known-bad: render world color nan element -> named               PASS ['render.world.color is not exactly 3 finite numbers (World.color float[3]): [0, 0, nan]']
+  known-bad: render exposure string -> named                       PASS ["render.exposure is not a finite number: '0'"]
+  known-bad: render gamma bool -> named                            PASS ['render.gamma is not a finite number: True']
+  known-bad: render film_transparent int -> named                  PASS ['render.film_transparent is not a bool: 0']
+  known-bad: render frame_start bool -> named                      PASS ['render frame range malformed: True..2748']
+  known-bad: render marker frame string -> named                   PASS ['render.markers is not [[name, int frame], ...]']
+  known-bad: rigid mover members string -> named                   PASS ["rigid mover bench_sign: members is not a non-empty list of names: 'B008 | Tray'"]
+  known-bad: rigid mover members [int] -> named                    PASS ['rigid mover bench_sign: members is not a non-empty list of names: [3]']
+  known-bad: dictionary_rig owners list -> named                   PASS ["dictionary_rig.owners is not {action: [kind, owner]}: ['x']"]
+  known-bad: assets group members string -> named                  PASS ["assets group u2_props:02.01   /   The assignments: members is not a list of names: 'Assignment | canoe'"]
+  known-bad: assets group animated string -> named                 PASS ["assets group u2_props:02.01   /   The assignments: animated is neither bool nor list of names: 'yes'"]
+  known-bad: duplicate static channel -> named                     PASS ["duplicate static channel ('OBJECT', 'B009 | Traced baseline', 'scale', 1) (anim.static[317] also anim.static[0]): second assignment silently overwrites the first"]
+  known-bad: anim action missing -> named                          PASS ['anim.channels[0] (Assignment | canoe): action missing or not a string (builder concatenates it)']
+  known-bad: anim extend bogus -> named                            PASS ["anim.channels[0] (Assignment | canoe): extend 'LOOP' is not CONSTANT|LINEAR (F-curve extrapolation enum)"]
+  known-bad: look owner int -> named                               PASS ['look.params[0]: owner missing or not a string (look|ID | yacht glaze|Body|0|0)']
+  known-bad: look index bool -> named                              PASS ['look.params[0]: index True disagrees with prop component (look|ID | yacht glaze|Body|0|0)']
+  known-bad: fades first string -> named                           PASS ['fades spec: F-1453-walnut_cover: first < last (ints) required', "fades group F-1453-walnut_cover: first is not an int frame: 'x'"]
+  known-bad: fades members [int] -> named                          PASS ['fades group F-1453-walnut_cover: members is not a list of names: [3]']
+  known-bad: camera lens string -> named                           PASS ["camera.data.lens is not a positive finite number: '35'"]
+  known-bad: camera clip string -> named                           PASS ["camera.data.clip is not [number, number]: 'x'"]
+  known-bad: camera dof int -> named                               PASS ['camera.data.dof is not a bool: 0']
+  known-bad: camera rig start string -> named                      PASS ["camera.rig.start is not [x, y, z] numbers: 'x'"]
+  known-bad: camera rail_resolution string -> named                PASS ["camera.rig.rail_resolution is not a positive int: '64'"]
+  known-bad: camera rig track FOO -> named (enum value)            PASS ["camera.rig.track 'FOO' is not in the track_axis vocabulary TRACK_X|TRACK_Y|TRACK_Z|TRACK_NEGATIVE_X|TRACK_NEGATIVE_Y|TRACK_NEGATIVE_Z"]
+  known-bad: camera rig track TRACK_NEGATIVE_W -> named            PASS ["camera.rig.track 'TRACK_NEGATIVE_W' is not in the track_axis vocabulary TRACK_X|TRACK_Y|TRACK_Z|TRACK_NEGATIVE_X|TRACK_NEGATIVE_Y|TRACK_NEGATIVE_Z"]
+  known-bad: camera rig track int -> named                         PASS ['camera.rig.track is not a non-empty string: 3']
+  known-bad: camera rig up FOO -> named (enum value)               PASS ["camera.rig.up 'FOO' is not in the up_axis vocabulary UP_X|UP_Y|UP_Z"]
+  known-bad: camera rig up UP_W -> named                           PASS ["camera.rig.up 'UP_W' is not in the up_axis vocabulary UP_X|UP_Y|UP_Z"]
+  known-bad: camera rig up int -> named                            PASS ['camera.rig.up is not a non-empty string: 3']
+  known-bad: camera rig constraint typo -> named (no TRACK_TO fallthrough) PASS ["camera.rig.constraint 'DAMPED_TRAK' is not in the rig constraint vocabulary TRACK_TO|DAMPED_TRACK"]
+  known-bad: camera rig constraint lowercase -> named              PASS ["camera.rig.constraint 'damped_track' is not in the rig constraint vocabulary TRACK_TO|DAMPED_TRACK"]
+  known-bad: camera rig constraint int -> named                    PASS ['camera.rig.constraint is not a non-empty string: 3']
+  known-bad: anim rig job int -> named                             PASS ['anim.rigs entry job missing or not a string: 3']
+  known-bad: hide runs string -> named                             PASS ["hide layer u2-hide-render: [8] | enamel runs/hidden_runs is not [[int, int], ...]: 'x'"]
+  known-bad: render {} names missing keys                          PASS ['render.name missing (builder dereferences it)', 'render.frame_start missing (builder dereferences it)']
+  known-bad: sets {} names library/groups                          PASS ['sets.library missing or not an object', 'sets.groups missing or not an object (rigid_movers/rigged_assets)']
+  known-bad: dictionary_rig {} names asset/control/rig             PASS ['dictionary_rig.asset: path missing or not a string (None)', 'dictionary_rig.control_object missing or not a string']
+  known-bad: assets {} names library/groups/procedural             PASS ['assets.library: path missing or not a string (None)', 'assets.groups missing or empty']
+  known-bad: assets {} desk_words named                            PASS ["desk_words declaration malformed: ('assets.desk_words is not an object', 'NoneType')"]
+  known-bad: anim {} names channels/static                         PASS ['anim.channels missing or not a list', 'anim.static missing or not a list']
+  known-bad: anim {} names rigs                                    PASS ['anim.rigs missing or not a list']
+  known-bad: hide {} names objects                                 PASS ['hide layer u2-hide-render: objects missing or empty']
+  known-bad: look {} names params                                  PASS ['look.params missing or not a list']
+  known-bad: fades {} names schema                                 PASS ['fades spec: schema None != sz-fades/1']
+  known-bad: camera {} names object/data/rig                       PASS ['camera.object missing or not a string', 'camera.data missing or not an object']
+  known-bad: sound {} names strips                                 PASS ['sound.strips missing or not a list']
+  known-bad: layout {} names objects                               PASS ['layout.objects missing or empty']
+  known-bad: INDEX {} names inputs                                 PASS ['INDEX.inputs missing (main stamps it into the build)']
+  known-bad: empty render.json named on L0_render row              PASS ['render.name missing (builder dereferences it)', 'render.frame_start missing (builder dereferences it)']
+  known-bad: empty sound.json named on L7_sound row                PASS ['sound.strips missing or not a list']
+  known-bad: empty layout.json named on verify row                 PASS ['layout.objects missing or empty']
+  control: look None under Standard passes                         PASS []
+  control: world color len 3 passes                                PASS []
+  control: every track vocabulary value passes                     PASS []
+  control: every up vocabulary value passes                        PASS []
+  control: every constraint vocabulary value passes                PASS []
+  control: absent track/up/constraint keep rig defaults            PASS []
+  known-bad: duplicate channel, all 16 list/kind orderings named   PASS []
+  control: replaced_by + distinct triple, no duplicate named       PASS []
+  known-bad: unhashable owner named, probe does not crash          PASS ['anim.channels[0]: owner missing or not a string']
+  enum consumption: live builder modules classified, none unclassified FAIL ["chunk_scope.py:63 dispatch on unclassified spec field 'eval_mode': declare its vocabulary/validator in DISPATCH_FIELDS", "chunk_scope.py:143 dispatch on unclassified spec field 'timing': declare its vocabulary/validato
+  known-bad: enum enumeration new enum attribute from spec -> named PASS ['build_unit.py:66 attribute blend_type assigned but unclassified: an enum attribute needs ENUM_ATTRS vocabulary + validator, a non-enum attribute needs naming in NON_ENUM_ATTRS', "chunk_scope.py:63 dispatch on unclassif
+  known-bad: enum enumeration known enum from wrong field -> named PASS ["build_unit.py:66 enum assignment rotation_mode from ('field', 'other') is an unclassified site: declare it in ENUM_SITES with its validator (layout rot_mode, _probe_L1)", "chunk_scope.py:63 dispatch on unclassified spe
+  known-bad: enum enumeration literal enum typo -> named           PASS ["chunk_scope.py:63 dispatch on unclassified spec field 'eval_mode': declare its vocabulary/validator in DISPATCH_FIELDS", "chunk_scope.py:143 dispatch on unclassified spec field 'timing': declare its vocabulary/validato/home/hatch/workspace/projects/section-zero-blender/kit/spec_eval.py:29: RuntimeWarning: invalid value encountered in divide
+  x = np.cross([0, 0, 1.0], z); x /= np.linalg.norm(x); y = np.cross(z, x)
+
+  known-bad: enum enumeration literal-only enum from spec -> named PASS ["chunk_scope.py:63 dispatch on unclassified spec field 'eval_mode': declare its vocabulary/validator in DISPATCH_FIELDS", "chunk_scope.py:143 dispatch on unclassified spec field 'timing': declare its vocabulary/validato
+  known-bad: enum enumeration unknown .new receiver -> named       PASS ["build_unit.py:66 .new() on unclassified receiver 'bpy.data.meshes': declare it in NEW_TYPE_RECEIVERS or NEW_NAME_RECEIVERS", "chunk_scope.py:63 dispatch on unclassified spec field 'eval_mode': declare its vocabulary/va
+  known-bad: enum enumeration spec-derived constraint type -> named PASS ["chunk_scope.py:63 dispatch on unclassified spec field 'eval_mode': declare its vocabulary/validator in DISPATCH_FIELDS", "chunk_scope.py:143 dispatch on unclassified spec field 'timing': declare its vocabulary/validato
+  known-bad: enum enumeration computed setattr -> named            PASS ['build_unit.py:66 computed setattr is unclassified: name the site in COMPUTED_ATTR_SITES with its reason', "chunk_scope.py:63 dispatch on unclassified spec field 'eval_mode': declare its vocabulary/validator in DISPATCH
+  known-bad: enum enumeration new dispatch field -> named          PASS ["build_unit.py:66 dispatch on unclassified spec field 'blend': declare its vocabulary/validator in DISPATCH_FIELDS", "chunk_scope.py:63 dispatch on unclassified spec field 'eval_mode': declare its vocabulary/validator i
+  known-bad: enum enumeration dispatch literal outside vocabulary -> named PASS ["chunk_scope.py:63 dispatch on unclassified spec field 'eval_mode': declare its vocabulary/validator in DISPATCH_FIELDS", "chunk_scope.py:143 dispatch on unclassified spec field 'timing': declare its vocabulary/validato
+  known-bad: enum enumeration pencil modifier dispatch typo -> named PASS ["chunk_scope.py:63 dispatch on unclassified spec field 'eval_mode': declare its vocabulary/validator in DISPATCH_FIELDS", "chunk_scope.py:143 dispatch on unclassified spec field 'timing': declare its vocabulary/validato
+  control: every rot_mode vocabulary value passes                  PASS []
+  known-bad: desk-word root rot_mode FOO named (preflight-3 hole)  PASS ["layout object 'B001 | Words' rot_mode 'FOO' is not an Object.rotation_mode value (vocabulary XYZ|XZY|YXZ|YZX|ZXY|ZYX|AXIS_ANGLE|QUATERNION): Blender RNA assignment raises in place_like"]
+  control: pencil modifier/function_type vocabularies pass         PASS []
+  known-bad: pencil modifier FOO named                             PASS ["pencil rig heading.modifier 'FOO' is not an F-curve modifier the builder builds (vocabulary GENERATOR|FNGENERATOR): modifiers.new / function fields raise at L6b"]
+  known-bad: pencil function_type FOO named                        PASS ["pencil rig tilt.function_type 'FOO' is not an FModifierFunctionGenerator.function_type value (vocabulary SIN|COS|TAN|SQRT|LN|SINC)"]
+  known-bad: pencil mapping_end FOO named                          PASS ["pencil rig bevel.mapping_end 'FOO' is not a bevel_factor_mapping_end value (RESOLUTION|SEGMENTS|SPLINE)"]
+  control: OBJECT vs MATERIAL same triple is not a duplicate       PASS []
+  control: OBJECT vs SHAPE_KEY same triple is not a duplicate      PASS []
+  control: OBJECT vs DATA same triple is not a duplicate           PASS []
+  known-bad: DATA vs OBJECT exposed property duplicate named       PASS ['duplicate written channel (\'OBJECT\', \'Dup | probe\', \'["data|location|0"]\', 0) (anim.channels[1] also anim.channels[0]): second write_keys clears the first curve']
+  known-bad: static channel number to enum attribute named         PASS ["anim.channels[0] (Dup | probe): static channel path 'rotation_mode' assigns a number to enum attribute rotation_mode (vocabulary XYZ|XZY|YXZ|YZX|ZXY|ZYX|AXIS_ANGLE|QUATERNION)"]
+  known-bad: look extend FOO named                                 PASS ["look.params[0]: extend 'FOO' is not CONSTANT|LINEAR (F-curve extrapolation enum, look|ID | yacht glaze|Body|0|0)"]
+  full preflight: not a view_settings.look value named on L0_render PASS ["render.look 'FOO' is not a view_settings.look value under view_transform 'Standard' (vocabulary None): Blender RNA assignment raises at L0", 'render.world.color is not exactly 3 finite numbers (World.color float[3]): [
+  full preflight: world.color is not exactly 3 named on L0_render  PASS ["render.look 'FOO' is not a view_settings.look value under view_transform 'Standard' (vocabulary None): Blender RNA assignment raises at L0", 'render.world.color is not exactly 3 finite numbers (World.color float[3]): [
+  full preflight: track_axis vocabulary named on L6_camera         PASS ["camera.rig.track 'FOO' is not in the track_axis vocabulary TRACK_X|TRACK_Y|TRACK_Z|TRACK_NEGATIVE_X|TRACK_NEGATIVE_Y|TRACK_NEGATIVE_Z", "camera.rig.up 'FOO' is not in the up_axis vocabulary UP_X|UP_Y|UP_Z", "camera.rig
+  full preflight: up_axis vocabulary named on L6_camera            PASS ["camera.rig.track 'FOO' is not in the track_axis vocabulary TRACK_X|TRACK_Y|TRACK_Z|TRACK_NEGATIVE_X|TRACK_NEGATIVE_Y|TRACK_NEGATIVE_Z", "camera.rig.up 'FOO' is not in the up_axis vocabulary UP_X|UP_Y|UP_Z", "camera.rig
+  full preflight: rig constraint vocabulary named on L6_camera     PASS ["camera.rig.track 'FOO' is not in the track_axis vocabulary TRACK_X|TRACK_Y|TRACK_Z|TRACK_NEGATIVE_X|TRACK_NEGATIVE_Y|TRACK_NEGATIVE_Z", "camera.rig.up 'FOO' is not in the up_axis vocabulary UP_X|UP_Y|UP_Z", "camera.rig
+  full preflight: extend named on L5_look                          PASS ["look.params[0]: extend 'FOO' is not CONSTANT|LINEAR (F-curve extrapolation enum, look|ID | yacht glaze|Body|0|0)"]
+  full preflight: duplicates static channel named on L4_anim       PASS ["keyed channel ('OBJECT', 'Assignment | canoe', 'scale', 0) at anim.channels[1] duplicates static channel at anim.channels[0]: one resolved channel, two declarations -- the curve wins and the static value is dead"]
+  full preflight: enum known-bad overall FAIL                      PASS 
+  full preflight unit1: rot_mode named on L1_sets                  PASS ["layout object 'B001 | Words' rot_mode 'FOO' is not an Object.rotation_mode value (vocabulary XYZ|XZY|YXZ|YZX|ZXY|ZYX|AXIS_ANGLE|QUATERNION): Blender RNA assignment raises in place_like"]
+  full preflight unit1: heading.modifier named on L6b_rigs         PASS ["pencil rig heading.modifier 'FOO' is not an F-curve modifier the builder builds (vocabulary GENERATOR|FNGENERATOR): modifiers.new / function fields raise at L6b", "pencil rig tilt.function_type 'FOO' is not an FModifie
+  full preflight unit1: tilt.function_type named on L6b_rigs       PASS ["pencil rig heading.modifier 'FOO' is not an F-curve modifier the builder builds (vocabulary GENERATOR|FNGENERATOR): modifiers.new / function fields raise at L6b", "pencil rig tilt.function_type 'FOO' is not an FModifie
+  full preflight unit1: enum known-bad overall FAIL                PASS 
+  missing render.json -> L0 named, never vacuous pass              PASS ['declared-but-missing spec file render.json (consumed by L0_render, hide_plan, verify_hide, L5b_fades, verify)']
+  missing spec dir -> FAIL by name                                 PASS ['build_unit.main() attribute call chunk_scope.parse_range() is unclassified dispatch (name it in MAIN_ATTRIBUTE_CALLS if it is not a layer)', 'build_unit.main() attribute call chunk_scope.scope_spec() is unclassified di
+  empty spec dir -> problems on layers, never vacuous pass         PASS ['build_unit.main() attribute call chunk_scope.parse_range() is unclassified dispatch (name it in MAIN_ATTRIBUTE_CALLS if it is not a layer)', 'build_unit.main() attribute call chunk_scope.scope_spec() is unclassified di
+PREFLIGHT SELFTEST FAIL (7 failures)
+
+real	2m10.753s
+user	1m49.985s
+sys	0m1.618s

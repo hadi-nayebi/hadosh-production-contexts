@@ -1,0 +1,12 @@
+JUDGED constraint_panel.py hits 1: fixed here: waiting_hadi + no proven -> note
+JUDGED drift_check.py hits 2: r_constraint needs blender_waiting; r_admit needs proven film + open render (both proven-gated)
+JUDGED focus.py hits 1: docstring quoting the old order, not an emitter
+JUDGED render_policy.py hits 1: queued final only when queue released/admissible
+JUDGED roles/render_wrangler.py hits 2: names a ready Blender job or says none waits
+NAMED-UNJUDGED backup_constraint_panel.pre-headline-20261225.py hits 1: test/backup, not a live emitter
+NAMED-UNJUDGED roles/test_roles_fix.py hits 5: test/backup, not a live emitter
+NAMED-UNJUDGED roles/test_wrangler_draft.py hits 1: test/backup, not a live emitter
+NAMED-UNJUDGED test_constraint.py hits 3: test/backup, not a live emitter
+NAMED-UNJUDGED test_dash_problem_stale.py hits 1: test/backup, not a live emitter
+NAMED-UNJUDGED test_drift.py hits 1: test/backup, not a live emitter
+source 7 judged 7 named_unjudged 12 difference 0

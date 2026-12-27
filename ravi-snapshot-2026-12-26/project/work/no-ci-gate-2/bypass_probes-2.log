@@ -1,0 +1,56 @@
+--- T1 draft/still with no CI file (must admit)
+FILM GATE OK (draft u9 c01): Blender does not wait on code tests; code tests: no readable ci-last.json (FileNotFoundError) - information only
+rc=0
+FILM GATE OK (still u9 c01): Blender does not wait on code tests; code tests: no readable ci-last.json (FileNotFoundError) - information only
+rc=0
+--- T2 corrupt ci-last (must admit)
+FILM GATE OK (draft u9 c01): Blender does not wait on code tests; code tests: no readable ci-last.json (JSONDecodeError) - information only
+rc=0
+--- T3a required check recorded via 'true' (must refuse)
+FILM CHECK RECORD REFUSED (u9 c01 every-frame-compare): recorded command malformed
+rc=4
+--- T3b c01 checks via real tools PASS, c02 compare FAIL
+FILM CHECK u9 c01 every-frame-compare: PASS (rc 0)
+rc=0
+FILM CHECK u9 c02 every-frame-compare: FAIL (rc 1)
+c02 compare rc=1
+--- T4 deliver c01 (must admit)
+FILM GATE OK (deliver): 1 chunk(s) carry PASS film checks (draft-frames, every-frame-compare); copied to /tmp/fg3-a5hC/dest/a.mp4 (sha256 73cb3858a687)
+rc=0
+--- T5 deliver c02 failing (must refuse)
+DELIVERY REFUSED BY FILM GATE: u9 c02: film check every-frame-compare FAIL (rc 1)
+rc=4
+--- T6 swap MP4 content under c01 report (must refuse)
+DELIVERY REFUSED BY FILM GATE: /tmp/fg3-a5hC/out/c01.mp4 is not the picture its report judged (SHA-256 differs from out_sha256): re-assemble
+rc=4
+ls: cannot access 'dest/c.mp4': No such file or directory
+--- T7 joined: c01 + c02 with c02 report deleted (must refuse)
+DELIVERY REFUSED BY FILM GATE: joined part /tmp/fg3-a5hC/out/c02.mp4 has no draft report and is not a recorded locked deliverable
+rc=4
+--- T8 joined (absolute parts, as assemble now writes) delivered from another cwd (must admit)
+FILM GATE OK (deliver): 1 chunk(s) carry PASS film checks (draft-frames, every-frame-compare); copied to /tmp/fg3-a5hC/dest/r.mp4 (sha256 8e54b0ca1802)
+rc=0
+--- T8b joined with a relative part (must refuse by name, from any cwd)
+DELIVERY REFUSED BY FILM GATE: joined part 'out/c01.mp4' is not an absolute path
+rc=4
+--- T9 chunk report without blend_sha256 (must refuse)
+DELIVERY REFUSED BY FILM GATE: u9 c01: draft report carries no blend binding (blend_sha256)
+rc=4
+--- T10 unit path traversal (must refuse)
+DELIVERY REFUSED BY FILM GATE: unit/chunk '../x' 'c01': names must be lowercase letters, digits, dashes (no / or ..)
+rc=4
+--- T11 corrupt film-checks (must refuse)
+DELIVERY REFUSED BY FILM GATE: u9 c01: /tmp/fg3-a5hC/draft/u9/c01/film-checks.json unreadable (JSONDecodeError)
+rc=4
+--- T12 redraw (manifest change) after PASS (must refuse)
+DELIVERY REFUSED BY FILM GATE: u9 c01: assembled from blend aaaaaaaaaaaa but its frames were drawn from bbbbbbbbbbbb; u9 c01: film check draft-frames PASS belongs to an older draft of this chunk - rerun it; u9 c01: film check every-frame-compare PASS belongs to an older draft of this chunk - rerun it
+rc=4
+--- T13 env override attempt on failing c02 (must refuse)
+DELIVERY REFUSED BY FILM GATE: u9 c02: film check every-frame-compare FAIL (rc 1)
+rc=4
+--- T14 hand-edited film-checks claims compare PASS via true (must refuse)
+DELIVERY REFUSED BY FILM GATE: u9 c01: required film check every-frame-compare not run by its real tool (recorded command malformed)
+rc=4
+--- dest folder after all probes (only a.mp4 and r.mp4 may exist)
+a.mp4
+r.mp4

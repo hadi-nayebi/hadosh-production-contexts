@@ -1,0 +1,35 @@
+cpulock: normal waited 86.6s
+baseline: 158 checks, 2 fail in temp layout: ['live Unit 2 pin lists the compare data files it reads (traced): intended-differences, layout, fades, look, render', 'live draft/u2/compare.json: valid pin for unit2-build/compare_gen_fix1.py, reference FIX1 c4b010e9..']
+MUTANT pin without inputs_sha256 accepted            KILLED  compare known-bad pin without inputs_sha256 (round-3 format): refused/failed by name, no PASS written
+MUTANT pin input shape not checked                   KILLED  compare known-bad pin input entry is a dump file: refused/failed by name, no PASS written
+MUTANT pinned input hashes not checked before run    KILLED  R2b input edited before the run: refused 4 BEFORE the compare runs (no record written)
+MUTANT pinned input hashes not checked after run     SURVIVED  
+MUTANT trace not judged after run                    KILLED  compare known-bad a tracer that records no reads (hook not watching): refused/failed by name, no PASS written
+MUTANT unpinned project read accepted                KILLED  compare known-bad compare reads a project file not in the pin: refused/failed by name, no PASS written
+MUTANT outside-project read accepted                 KILLED  compare known-bad compare reads /dev/shm (writable, never system): refused/failed by name, no PASS written
+MUTANT /dev/shm treated as system                    KILLED  compare known-bad compare reads /dev/shm (writable, never system): refused/failed by name, no PASS written
+MUTANT any gen.* in dump folder accepted             KILLED  compare known-bad compare reads an unsealed gen.* file in the dump folder: refused/failed by name, no PASS wri
+MUTANT process start accepted                        KILLED  compare known-bad compare starts a process: refused/failed by name, no PASS written
+MUTANT missing trace accepted                        KILLED  compare known-bad compare leaves by os._exit (no trace): refused/failed by name, no PASS written
+MUTANT n_fails type not checked                      KILLED  compare known-bad proof n_fails "DROP" with verdict PASS: refused/failed by name, no PASS written
+MUTANT GEN seal not checked before run               KILLED  compare known-bad GEN data file deleted: refused/failed by name, no PASS written
+MUTANT GEN header without seal accepted              KILLED  compare known-bad GEN header without files_sha256 (old dumper): refused/failed by name, no PASS written
+MUTANT GEN seal names not matched                    KILLED  compare known-bad GEN seal naming other files than its shapes: refused/failed by name, no PASS written
+MUTANT GEN header content edit accepted              KILLED  compare known-bad GEN header content edited after sealing (keys reordered): refused/failed by name, no PASS wr
+MUTANT GEN data size vs shape not checked            KILLED  compare known-bad GEN data file truncated (size != shape), seal recomputed: refused/failed by name, no PASS wr
+MUTANT trace may omit the compare script             KILLED  compare known-bad a tracer that records no reads (hook not watching): refused/failed by name, no PASS written
+MUTANT read of a vanished file accepted              KILLED  compare known-bad compare reads a project file it then deletes: refused/failed by name, no PASS written
+MUTANT trace shape not checked                       SURVIVED  
+MUTANT deliver skips pinned input re-hash            KILLED  deliver known-bad R1 declarations edited after a PASS record: refused 4 by name, nothing copied
+MUTANT deliver skips GEN seal                        KILLED  deliver known-bad R2a GEN data rewritten in place after a PASS record: refused 4 by name, nothing copied
+MUTANT deliver skips recorded-inputs match           KILLED  deliver known-bad old-format record (round-2 caller command): refused 4 by name, nothing copied
+MUTANT deliver skips tracer hash                     KILLED  deliver known-bad old-format record (round-2 caller command): refused 4 by name, nothing copied
+MUTANT deliver skips trace re-hash                   KILLED  deliver known-bad old-format record (round-2 caller command): refused 4 by name, nothing copied
+MUTANT deliver compare argv without tracer           KILLED  deliver known-bad old-format record (round-2 caller command): refused 4 by name, nothing copied
+MUTANT rc 0 without proof counts as PASS             KILLED  compare known-bad compare exits 0 but its own proof says FAIL: refused/failed by name, no PASS written
+MUTANT proof verdict ignored                         KILLED  compare known-bad compare exits 0 but its own proof says FAIL: refused/failed by name, no PASS written
+MUTANT deliver skips script-edited check             KILLED  deliver known-bad R1 declarations edited after a PASS record: refused 4 by name, nothing copied
+MUTANTS KILLED 27/29
+EXIT 1
+mutants rerun of 2 survivors with new tests: KILLED 2/2 (baseline 160 checks, 2 temp-layout live-pin fails subtracted)
+full run: 27/29 killed; 2 survivors killed after adding 'pinned input edited during the compare run' + 'misshapen trace' tests => 29/29

@@ -1,0 +1,6 @@
+cte-join header problems: ['no IN-subquery primary: bodies not fetched by IN form', 'join to runtime.messages in documented query: join forms timed out under load', 'known-bad join shape present (flat or CTE-join)']
+flat-join header problems: ['no IN-subquery primary: bodies not fetched by IN form', 'join to runtime.messages in documented query: join forms timed out under load', 'known-bad join shape present (flat or CTE-join)', 'LIMIT 200 missing from one of the two queries']
+lowercase join problems: ['join to runtime.messages in documented query: join forms timed out under load']
+cte-name comment + alias flat join problems: ['join to runtime.messages in documented query: join forms timed out under load']
+new header problems: []
+PROBE PASS

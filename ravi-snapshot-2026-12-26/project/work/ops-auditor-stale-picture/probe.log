@@ -1,0 +1,7 @@
+ok   A refill-before-run: no lane findings []
+ok   B refill-during-run: no lane findings []
+ok   C real short lane reports WIP+MIN3+MIX ['MIN3', 'MIX', 'WIP']
+ok   D emptied-during-run reports MIX ['MIN3', 'MIX', 'WIP']
+ok   E unreadable live register named ["lane recheck: ValueError('live register unreadable at /tmp/t"]
+ok   F no reg_path: snapshot still judged ['MIN3', 'MIX', 'WIP']
+PROBE PASS []

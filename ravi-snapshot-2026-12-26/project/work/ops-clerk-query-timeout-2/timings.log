@@ -1,0 +1,20 @@
+OPS-CLERK-QUERY-TIMEOUT-2 measurements, Dec 26 2026, muse.db tool
+(statement_timeout_ms 3000 in every result envelope; single runs, load-dependent)
+IN two-query primary, day window SINCE 2026-12-26T00:00:00:
+  query 1 events alone: ok, row_count 200, lo 13790, hi 14961
+  query 2 messages IN aggregate: ok, n 200, totlen 51837, lo 13790, hi 14961
+  query 2 full-row shape aggregate: ok, n 200, kept 28035, lo 13790, hi 14961
+IN two-query primary, short window SINCE 2026-12-26T12:36:00:
+  query 2 messages IN aggregate: ok, n 67, totlen 14542, lo 18865, hi 19188
+known-bad join forms (review REV-OPS-CLERK-QUERY-TIMEOUT, same day):
+  CTE-join day window: statement timeout twice in a row at review
+  flat join short window: statement timeout at review
+  join+IN hybrid day window this run: statement timeout
+  CTE-join count/aggregate day window this run: ok n 200 totlen 51837
+  (join forms pass when load is low and time out under load; the IN
+   form was fast in every measurement, both windows, both rounds)
+same rows: day n 200 totlen 51837 matches round-1 CTE measurement;
+short-window rows grow with the chat, shape identical
+census: source 1 judged 1 named_unjudged 0 difference 0 count_outside 0
+test_chat_scan.py: 44 PASS, 0 FAIL
+probe: PROBE PASS (cte-join, flat-join, lowercase-join and alias plants refused)

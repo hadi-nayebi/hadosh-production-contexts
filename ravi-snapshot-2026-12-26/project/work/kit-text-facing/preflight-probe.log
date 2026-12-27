@@ -1,0 +1,6 @@
+wrong method ['facing layer u2-facing: (\'facing declaration refused\', ["facing declaration: wrong method \'Track To\' (only \'Damped Track constraint on the label override, target = shot camera, track_axis TRACK_Z, rotation only (position/scale stay world-placed from layout+anim); rest rotation in layout.json is first-drawn v5g facing\' is built)"])']
+missing ['facing layer u2-facing: (\'facing declaration refused\', ["facing object \'No such label\' missing from layout.objects"])']
+duplicate ['facing layer u2-facing: (\'facing declaration refused\', ["facing declaration: duplicate object \'B001 | LLM\'"])']
+engraved census ['facing layer u2-facing: (\'facing declaration refused\', ["facing object \'B001 | LLM\' is census kind \'engraved\', not label (engraved text is keyed in anim, never constrained)"])']
+valid label []
+no declaration []

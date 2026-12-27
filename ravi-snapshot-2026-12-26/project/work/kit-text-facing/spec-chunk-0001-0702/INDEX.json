@@ -1,0 +1,67 @@
+{
+ "_status": "C1-complete U6-SPEC-FILL Dec 26 2026 from accepted v5g dump (2346f -> GEN 2323f, scope GEN 1-1319); owned TODO rows name their job",
+ "order": [
+  "render",
+  "sets",
+  "assets",
+  "layout",
+  "anim",
+  "look",
+  "camera",
+  "sound",
+  "u6-hide-render",
+  "photo",
+  "intended-differences",
+  "u6-facing"
+ ],
+ "reference": {
+  "blend": "unit6-build/ref/u6-v5g-build-ref.blend",
+  "sha256": "ba0ea40b57107945fb393d0e44c7dd88a253a76d6b8dc5490d1daff7dd7d0652"
+ },
+ "inputs": {
+  "unit6-build/dump/dump-v5g.json": "54cf342d04d3abda4b0dc608c7626c6d420ad72316d85e1e6c276e605ddb4ae6",
+  "unit6-build/dump/v5g.json": "ac4cd16750cc6f1f0048823816c60f7b26d89b47c7a0951dc1e58378ba49a3ce",
+  "unit6-build/dump/v5g.mw.f32": "56b832bf7ba82cb433e2a2d497f6cf4a4b20376ef555546f9d1cda88443e5720",
+  "unit6-build/dump/v5g.col.f32": "a04946f5810a740ba19330eeeb1e8eca552a838ddc23d2b566b8132e818e48c6",
+  "unit6-build/dump/v5g.pres.u8": "92fe8b2dc4ea2002ab720701401d0b3c6c30bbd7994d389c6fdd04d96215400b",
+  "work/u6-gen-inputs/retime.json": "bdd74718c461719352d2c3d6e5c8b0e8b638ad449c2ae319ce86db5df666fe37",
+  "work/u6-gen-inputs/chunks.json": "a04ba9ff8e77ef7fa09c7603eb6101a55a96464a04cce989b87228c67b005554",
+  "work/u6-gen-inputs/findings.json": "bbae45dd6edbecc212de24642891fc6289eac9e32c10aa9858976f182516f47f",
+  "unit6-build/audio/sound.json": "ba24895fa3c47f54fedd9ddab7a70049f4ea8773393650c3bde3c1dc2eb186f7"
+ },
+ "gen_frames": 2323,
+ "scope_gen": [
+  1,
+  1319
+ ],
+ "chunks": [
+  {
+   "chunk": "U6-C1",
+   "frames": [
+    1,
+    702
+   ]
+  },
+  {
+   "chunk": "U6-C2",
+   "frames": [
+    703,
+    1319
+   ]
+  },
+  {
+   "chunk": "U6-C3",
+   "frames": [
+    1320,
+    1835
+   ]
+  },
+  {
+   "chunk": "U6-C4",
+   "frames": [
+    1836,
+    2323
+   ]
+  }
+ ]
+}

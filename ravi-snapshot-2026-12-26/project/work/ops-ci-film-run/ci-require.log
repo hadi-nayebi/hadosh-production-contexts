@@ -1,0 +1,5 @@
+START 2026-12-26T13:25:44+00:00 epoch 1798291544.265918848
+CI REPORT (does not block): 48 report-tier check(s) not PASS: archive-report, auditor-dailies-rule, blender-detect, chat-scan, chunk-stills, claim-dims, code-done-evidence, code-done-review-entry, constraint, dailies-trigger, daily-feeds-constraint, dash-panels-agree, dash-problem-stale, dashboard-atomic-png, dead-worker-held-state, debt-duplicate, drawn-opacity, drift, estimate-rebase, finished-at-on-done, focus, future-timestamp-gate, headline-watchable, known-bad-shapes, lanes, long-job-split, look-census, method-panel, ready-count, redo-chain, render-policy, rework-gate, roles, roles-fix, rules-0155, skill-render-policy, skills-panel-match, skills-table-r2, staging-imports, started-kind-gate, strip-counter, throughput, throughput-first-round, timestamp-order-gate, under-review-cap, verdict-per-job, verdict-rereview, wrangler-draft - file a job
+CI GATE REFUSED: film check not PASS: builder-preflight FAIL, u2-cam-rig FAIL, arrow-logic FAIL
+RC 1
+END 2026-12-26T13:25:54+00:00 epoch 1798291554.135932877

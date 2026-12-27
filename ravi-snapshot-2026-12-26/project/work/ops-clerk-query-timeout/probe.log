@@ -1,0 +1,3 @@
+old header problems: ['no hatch_cte_ev CTE: events not filtered before join', 'LIMIT 200 after JOIN: join runs before limit', 'flat events-messages join present']
+new header problems: []
+PROBE PASS

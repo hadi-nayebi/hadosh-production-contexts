@@ -1,0 +1,5 @@
+proof assert_all_fail OK: 68 mutants, 1 equivalent allowed, not applicable (no such structure in this input): duplicate_keep_last, identity_swap_count_preserving, boundary_and_span, timestamp_value, matrix_improper, wrong_container, extent_vs_origin
+seal assert_all_fail OK: 274 mutants, 0 equivalent allowed, not applicable (no such structure in this input): duplicate_keep_last, boundary_and_span, timestamp_value, matrix_improper, extent_vs_origin
+inputs assert_all_fail OK: 71 mutants, 11 equivalent allowed, not applicable (no such structure in this input): declared_evidence_skipped, duplicate_keep_last, bool_fraction_as_int, nonfinite_value, one_side_only, identity_swap_count_preserving, boundary_and_span, malformed_mixed_entries, timestamp_value, matrix_improper, tolerance_perturbation, wrong_container, extent_vs_origin
+trace assert_all_fail OK: 185 mutants, 56 equivalent allowed, not applicable (no such structure in this input): declared_evidence_skipped, duplicate_keep_last, one_side_only, boundary_and_span, timestamp_value, matrix_improper, tolerance_perturbation, extent_vs_origin
+EXIT 0

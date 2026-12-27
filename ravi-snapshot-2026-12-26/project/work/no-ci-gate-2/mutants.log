@@ -1,0 +1,14 @@
+cpulock: critical waited 83.8s
+KILLED  out_sha256 compare removed
+KILLED  missing out_sha256 accepted
+KILLED  relative joined part accepted
+KILLED  no-report part admitted without locked match
+KILLED  part changed after assembly accepted
+KILLED  canonical check ignored at deliver
+KILLED  canonical check ignored at record
+KILLED  blend binding optional
+KILLED  names unchecked at deliver
+KILLED  compare script dir unchecked
+KILLED  symlinked script accepted
+KILLED  unit report needs no per-chunk binding
+mutants killed 12/12

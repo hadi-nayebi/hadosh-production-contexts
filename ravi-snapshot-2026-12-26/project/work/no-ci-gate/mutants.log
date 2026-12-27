@@ -1,0 +1,11 @@
+cpulock: critical waited 15.3s
+PASS baseline (unmutated copy) passes test_film_gate 
+PASS mutant killed: required loop removed (FAILS 1)
+PASS mutant killed: older-draft binding ignored (FAILS 1)
+PASS mutant killed: non-required FAIL ignored (FAILS 2)
+PASS mutant killed: joined with nothing judged admits (FAILS 1)
+PASS mutant killed: draft entry refuses again (old CI gate) (FAIL render_chunk, code tests missing: gate logged ADMIT (information only), draft-frames PASS recorded beside the draft  ([{'time': '2026-12-26T02:30:32+0000', 'entry': 'draft', 'unit': 'u9', 'chunk': 'c01', 'verdict': 'ADMIT', 'reason': 'code tests: no readable ci-last.json (FileNotFoundError) - information only'}], {}))
+PASS mutant killed: record writes PASS for a failing check (FAILS 8)
+PASS mutant killed: report blend mismatch ignored (FAILS 1)
+PASS mutant killed: deliver copies before judging (FAIL deliver admission logged with the delivered SHA-256  {'time': '2026-12-26T02:30:55+0000', 'entry': 'record', 'unit': 'u9', 'chunk': 'c01', 'check': 'every-frame-compare', 'verdict': 'PASS', 'rc': 0})
+MUTANTS PASS 8/8 killed

@@ -1,0 +1,27 @@
+cpulock: critical waited 106.8s
+baseline: 116 checks, 1 fail in temp layout: ['live draft/u2/compare.json: valid pin for unit2-build/compare_gen_fix1.py, reference FIX1 c4b010e9..']
+MUTANT required check accepts a caller command       KILLED  record draft-frames with a caller command 'c01 --root /tmp': refused 4 (takes no command), nothing written
+MUTANT draft-frames argv drops --blend               KILLED  draft-frames built by film_gate: check u9 c01 --frames 100 --step 3 --percent 40 --samples 1 --blend <manifest
+MUTANT deliver skips draft-frames argv rebuild       KILLED  deliver known-bad compare proof replaced by a FAIL: refused 4 by name, nothing copied
+MUTANT pin allows any option (--selftest/--help)     KILLED  compare known-bad pin args --help: refused/failed by name, no PASS written
+MUTANT pin allows unknown placeholder                KILLED  compare known-bad pin args unknown placeholder: refused/failed by name, no PASS written
+MUTANT pin allows gen label == ref label             SURVIVED  
+MUTANT GEN dump blend not tied to chunk manifest     KILLED  compare known-bad proof from another blend (GEN dump of another blend): refused/failed by name, no PASS writte
+MUTANT reference not checked against pin             KILLED  compare known-bad reference not the pinned one: refused/failed by name, no PASS written
+MUTANT dump frame coverage not checked               SURVIVED  
+MUTANT script sha not checked before run             KILLED  compare known-bad script edited after pinning: refused/failed by name, no PASS written
+MUTANT proof verdict ignored                         SURVIVED  
+MUTANT proof frame coverage ignored                  SURVIVED  
+MUTANT deliver skips compare argv check              KILLED  T6 deliver, MP4 replaced under a passing report: refused (SHA-256 differs), nothing copied
+MUTANT deliver skips proof re-hash                   KILLED  deliver known-bad compare proof replaced by a FAIL: refused 4 by name, nothing copied
+MUTANT any compare_*.py accepted (compare_extras2)   KILLED  compare known-bad compare_extras2.py pinned: refused/failed by name, no PASS written
+MUTANT dump change during run ignored                KILLED  compare known-bad GEN dump changed during the compare run: refused/failed by name, no PASS written
+MUTANT reference dump file hashes ignored            KILLED  compare known-bad reference dump bytes differ from the pin: refused/failed by name, no PASS written
+MUTANT manifest naming another chunk accepted        KILLED  draft-frames with a manifest naming another chunk: refused 4
+MUTANT chunk drawn from reference accepted           KILLED  compare known-bad chunk drawn from the reference blend: refused/failed by name, no PASS written
+MUTANT deliver skips script-edited check             KILLED  deliver known-bad old-format record (round-2 caller command): refused 4 by name, nothing copied
+MUTANT deliver skips judged-blend check              KILLED  deliver known-bad compare proof replaced by a FAIL: refused 4 by name, nothing copied
+MUTANT deliver skips pin-changed check               KILLED  deliver known-bad old-format record (round-2 caller command): refused 4 by name, nothing copied
+MUTANT rc 0 without proof counts as PASS             KILLED  compare known-bad compare exits 0 but writes no proof: refused/failed by name, no PASS written
+MUTANT pin symlinked/other-unit script accepted      KILLED  compare known-bad another unit's compare script: refused/failed by name, no PASS written
+MUTANTS KILLED 20/24

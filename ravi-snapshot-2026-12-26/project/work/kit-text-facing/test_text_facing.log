@@ -1,0 +1,29 @@
+PASS live U6 declaration: plan is exactly the census labels ['Follow cutter', 'Follow houseboat', 'ID cutter', 'ID houseboat', 'Role cutter', 'Role houseboat', 'Use 0', 'Use 1', 'Use 2', 'Use 3', 'Voyage']
+PASS live U6 declaration: 11 labels, 31 engraved excluded (11, 31)
+PASS live U6 labels are FONT in layout, no anim rotation channels 
+PASS unit1 spec declares no facing layer (L6e no-op) 
+PASS unit2 spec declares no facing layer (L6e no-op) 
+PASS unit3 spec declares no facing layer (L6e no-op) 
+PASS unit4 spec declares no facing layer (L6e no-op) 
+PASS unit5 spec declares no facing layer (L6e no-op) 
+PASS unit6 spec declares no facing layer yet (pending overlay only) 
+PASS missing object refused by name ('facing declaration refused', ["facing object 'No such label' missing from layout.objects", "facing object 'No such label' is census kind None, not label (engraved text is keyed in anim, never constrained)"])
+PASS non-FONT object refused by name ('facing declaration refused', ["facing object 'Distant | hearth' is 'MESH', not FONT text", "facing object 'Distant | hearth' also has anim rotation channel 'rotation_quaternion' (constraint + keys double-drive rotation
+PASS duplicate object refused by name ('facing declaration refused', ["facing declaration: duplicate object 'Follow cutter'"])
+PASS wrong method refused by name ('facing declaration refused', ["facing declaration: wrong method 'Track To TRACK_NEGATIVE_Z, rotation only' (only 'Damped Track constraint on the label override, target = shot camera, track_axis TRACK_Z, rotation only (
+PASS engraved FONT refused by name (keyed, never constrained) ('facing declaration refused', ["facing object 'Drum 1 engraved 00 size' is census kind 'engraved', not label (engraved text is keyed in anim, never constrained)", "facing census label 'Follow cutter' is not in the facin
+PASS census label omitted refused by name ('facing declaration refused', ["facing census label 'Voyage' is not in the facing list (declared-but-missing: it would be built unfaced)"])
+PASS unknown key refused by name ('facing declaration refused', ["facing declaration: unknown key 'bogus_key' (nothing builds it)"])
+PASS empty facing list, no census refused ('facing declaration refused', ['facing declaration: facing list is empty and the census holds no label evidence either (nothing would be built)'])
+PASS facing not a list refused ('facing declaration refused', ["facing declaration: facing is not a list of names: 'Voyage'", 'facing declaration: facing list is empty and the census holds no label evidence either (nothing would be built)'])
+PASS unhashable name refused, no crash ('facing declaration refused', ["facing declaration: name is not a clean string: ['Voyage']"])
+PASS anim rotation also keyed refused by name ('facing declaration refused', ["facing object 'Follow cutter' also has anim rotation channel 'rotation_quaternion' (constraint + keys double-drive rotation)"])
+PASS scoped-empty declaration (no labels left) accepted 
+PASS apply_facing adds Damped Track TRACK_Z to camera, canonical name 
+PASS facing_problems accepts the built label 
+PASS second apply_facing refused (no stacking) ('facing object already carries a facing/Damped Track constraint', 'Follow cutter', 'SZ facing | Damped Track')
+PASS apply_facing non-FONT refused ('facing object is not FONT text', 'Mesh thing', 'MESH')
+PASS apply_facing linked original refused ('facing object not editable (linked original)', 'Follow houseboat')
+PASS undeclared holder refused by name (engraved guard) ["undeclared object 'Drum 1 engraved 00 size' carries the facing constraint (engraved text must not face the camera)"]
+PASS declared label without constraint refused by name ["facing object 'Follow houseboat' carries 0 facing constraints, not 1"]
+TEXT FACING PASS (0 failures)

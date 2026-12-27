@@ -1,0 +1,13 @@
+PASS library null + reason, no dictionary -> L1 ok (no set linked)  L1_sets: ok 
+PASS library null + reason, no dictionary -> L4 never reads dictionary_rig L4_anim: ok  dictionary_rig paths read: 0 []
+PASS library null, no reason -> refused by name                     L1_sets: assert ('sets.library is null but sets.library_reason is missing: name why this unit links no set', None)
+PASS library null, reason blank -> refused by name                  L1_sets: assert ('sets.library is null but sets.library_reason is missing: name why this unit links no set', '  ')
+PASS library null + rigid movers -> refused by name                 L1_sets: assert ('sets.library is null but sets.groups.rigid_movers declares movers instanced from the set library', ['tray'])
+PASS library "" (string) -> refused by name                         L1_sets: assert ('sets.library must be an object {path, collection} or null', '')
+PASS library {} (falsy object) -> refused by name                   L1_sets: assert ('sets.library must be an object {path, collection} or null', {})
+PASS library [] (falsy list) -> refused by name                     L1_sets: assert ('sets.library must be an object {path, collection} or null', [])
+PASS library key deleted -> KeyError library (unchanged)            L1_sets: gap KeyError: 'library'
+PASS rigged_assets {} but dictionary_rig.json present -> L4 refused L4_anim: assert ('dictionary_rig.json present but sets.groups.rigged_assets declares no rigged asset (nothing would build it)', '/tmp/kso-ee1i3oai/spec')
+PASS rigged declared, dictionary_rig.json missing -> L1 fails by name L1_sets: gap FileNotFoundError: [Errno 2] No such file or directory: '/tmp/kso-2wow1hxe/spec/dictionary_rig.json'
+PASS rigged_assets key missing -> KeyError rigged_assets            L1_sets: gap KeyError: 'rigged_assets'
+PROBES 12/12 PASS

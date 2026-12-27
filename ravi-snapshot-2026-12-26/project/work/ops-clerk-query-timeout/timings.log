@@ -1,0 +1,11 @@
+OPS-CLERK-QUERY-TIMEOUT measurements, Dec 26 2026, muse.db tool
+(statement_timeout_ms 3000 in every result envelope)
+old flat join, SINCE 2026-12-26T12:36:00: ok, row_count 56
+old flat join count, SINCE 2026-12-26T00:00:00: statement timeout
+old flat join ORDER BY event_seq LIMIT 200, SINCE 2026-12-26T00:00:00: statement timeout
+events only count, SINCE 2026-12-26T00:00:00: ok, n 1077, lo 13790, hi 19133
+messages event_seq BETWEEN 13790 AND 19133 count: ok, n 5042
+CTE filter-first join count, SINCE 2026-12-26T00:00:00: ok, n 200, totlen 51837
+CTE filter-first join, SINCE 2026-12-26T12:36:00: ok, n 56, totlen 13111, lo 18865, hi 19133
+census: files naming runtime.events in ops *.py roles/*.py: source 1 judged 1 named_unjudged 0 difference 0
+test_chat_scan.py: 44 PASS, 0 FAIL
