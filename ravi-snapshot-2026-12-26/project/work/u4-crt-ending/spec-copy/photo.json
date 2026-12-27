@@ -1,0 +1,25 @@
+{
+ "_note": "U4 photo (B040, chunk C2): re-exposed from the GEN scene and applied by kit/photo_apply.py after the C2 blend is built and checked (Unit 3 U3-PHOTO-APPLY pattern); the packed v3 image never shows. Owned by the C2 photo job; C1 never reads it.",
+ "capture_frame": 697,
+ "capture_source": "derived from v3 shutter-blade motion by unit3-build/check_photo_reexpose.py derive_capture_frame with RIG_ROOTS (Flash, B040, B040 | Photograph) on unit4-build/dump v3 (last frame before the blades enter the view: 696-697 clear, 698 enter, full 701, clear 705); log work/u4-c2-rows/build.log",
+ "exposure_dir": "work/u4-photo-reexpose",
+ "images": {
+  "draft": "B040-exposure-draft.png",
+  "final": "B040-exposure-final.png"
+ },
+ "manifest": "manifest.json",
+ "material": "B040 | Photograph",
+ "resolutions": {
+  "draft": [
+   512,
+   288
+  ],
+  "final": [
+   1280,
+   720
+  ]
+ },
+ "surfaces": [
+  "Photo | Full frame"
+ ]
+}
