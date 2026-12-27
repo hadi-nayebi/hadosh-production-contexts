@@ -1,0 +1,95 @@
+{
+ "_status": "filled U5-SPEC-EXTRACT Dec 26 2026 from accepted v7 dump (CHECK_DUMP v7 PASS, 3236 f -> GEN 3380 f); owned TODO rows name their job",
+ "job": "U5-SPEC-EXTRACT",
+ "library": null,
+ "library_reason": "Unit 5 is inside the computer (Interior • midnight world, no workshop object in the 754-object census); the LANGUAGE MODELS sign appears only inside photo 02 (F12)",
+ "groups": {
+  "rigged_assets": {},
+  "rigid_movers": {}
+ },
+ "hubs": {
+  "Hub | local": [
+   3.792702221,
+   2.224240564,
+   1.026971817
+  ],
+  "Hub | distant": [
+   4.383331547,
+   2.81486989,
+   0.436342491
+  ]
+ },
+ "hub_why": {
+  "Hub | local": "O = least-squares meeting point of the three v7 axis rod lines (line error 1.67e-08), fixed by the F1 rotation about O",
+  "Hub | distant": "F3 equal-angle: FAR = O - 1.023 * d4, d4 = (-1,-1,1)/sqrt3 in the film frame (FINDINGS F3)"
+ },
+ "z_story_frame": 393,
+ "grids": [
+  {
+   "name": "Grid • local 1",
+   "hub": "Hub | local",
+   "env": "computer",
+   "size": 0.031896,
+   "appear": 217,
+   "leave": 953,
+   "pulses": [],
+   "level": 1.0,
+   "z_axis": false,
+   "z_axis_reason": "window opens GEN 217 before \"speed\" GEN 393: the speed axis asset grows Z on its word (F5), the grid draws no Z",
+   "reason": "F4 window [217-929] on Hub | local; leave +24 f = kit exit dissolve overlapping the arriving grid at the slide (grid grammar); size from 13 drawn heads"
+  },
+  {
+   "name": "Grid • local 2",
+   "hub": "Hub | local",
+   "env": "computer",
+   "size": 0.036972,
+   "appear": 1815,
+   "leave": 2319,
+   "pulses": [],
+   "level": 1.0,
+   "z_axis": true,
+   "z_axis_reason": "Z axis re-given on \"speed\" GEN 393 (F5) before this window opens",
+   "reason": "F4 window [1815-2295] on Hub | local; leave +24 f = kit exit dissolve overlapping the arriving grid at the slide (grid grammar); size from 13 drawn heads"
+  },
+  {
+   "name": "Grid • local 3",
+   "hub": "Hub | local",
+   "env": "computer",
+   "size": 0.037882,
+   "appear": 3116,
+   "leave": 3380,
+   "pulses": [],
+   "level": 1.0,
+   "z_axis": true,
+   "z_axis_reason": "Z axis re-given on \"speed\" GEN 393 (F5) before this window opens",
+   "reason": "F4 window [3116-3380] on Hub | local; leave +24 f = kit exit dissolve overlapping the arriving grid at the slide (grid grammar); size from 13 drawn heads"
+  },
+  {
+   "name": "Grid • distant 1",
+   "hub": "Hub | distant",
+   "env": "computer",
+   "size": 1.018817,
+   "appear": 930,
+   "leave": 1838,
+   "pulses": [],
+   "level": 1.0,
+   "z_axis": true,
+   "z_axis_reason": "Z axis re-given on \"speed\" GEN 393 (F5) before this window opens",
+   "reason": "F4 window [930-1814] on Hub | distant; leave +24 f = kit exit dissolve overlapping the arriving grid at the slide (grid grammar); size from 13 drawn heads"
+  },
+  {
+   "name": "Grid • distant 2",
+   "hub": "Hub | distant",
+   "env": "computer",
+   "size": 1.018528,
+   "appear": 2296,
+   "leave": 3139,
+   "pulses": [],
+   "level": 1.0,
+   "z_axis": true,
+   "z_axis_reason": "Z axis re-given on \"speed\" GEN 393 (F5) before this window opens",
+   "reason": "F4 window [2296-3115] on Hub | distant; leave +24 f = kit exit dissolve overlapping the arriving grid at the slide (grid grammar); size from 13 drawn heads"
+  }
+ ],
+ "grid_note": "size = median |tip - hub| of the drawn arrows at the window middle (kit grid: unit grid x size = L); pulses none (v7 drew no grid, so no pulse words exist in the reference; per-grid pulses stay a build choice for review)"
+}

@@ -1,0 +1,67 @@
+PASS 13 tip arrows planned got 13
+PASS hubs local+distant 
+PASS canoe distant span hub+3D dir dir_z 0.581 length 1.0291
+PASS canoe local span hub length 0.0275
+PASS canoe built tip tracks declared <= 1e-4 worst 4.99e-05 at f901, 175 anim keys
+PASS canoe head standard capped head_len 0.00957 min_len 0.0273 shaft_d 0.001281
+PASS carrack distant span hub+3D dir dir_z 0.611 length 1.0033
+PASS carrack local span hub length 0.0258
+PASS carrack built tip tracks declared <= 1e-4 worst 4.7e-05 at f985, 188 anim keys
+PASS carrack head standard capped head_len 0.00895 min_len 0.0256 shaft_d 0.001373
+PASS coracle distant span hub+3D dir dir_z 0.566 length 1.0284
+PASS coracle local span hub length 0.0236
+PASS coracle built tip tracks declared <= 1e-4 worst 4.97e-05 at f916, 173 anim keys
+PASS coracle head standard capped head_len 0.00823 min_len 0.0235 shaft_d 0.001087
+PASS cutter distant span hub+3D dir dir_z 0.563 length 1.0143
+PASS cutter local span hub length 0.0188
+PASS cutter built tip tracks declared <= 1e-4 worst 4.13e-05 at f3212, 142 anim keys
+PASS cutter head standard capped head_len 0.00658 min_len 0.0188 shaft_d 0.001770
+PASS galleon distant span hub+3D dir dir_z 0.606 length 0.9877
+PASS galleon local span hub length 0.0341
+PASS galleon built tip tracks declared <= 1e-4 worst 4.72e-05 at f483, 179 anim keys
+PASS galleon head standard capped head_len 0.00983 min_len 0.0338 shaft_d 0.001157
+PASS houseboat distant span hub+3D dir dir_z 0.560 length 1.0185
+PASS houseboat local span hub length 0.0216
+PASS houseboat built tip tracks declared <= 1e-4 worst 4.99e-05 at f529, 149 anim keys
+PASS houseboat head standard capped head_len 0.00749 min_len 0.0215 shaft_d 0.000881
+PASS hovercraft distant span hub+3D dir dir_z 0.580 length 1.0097
+PASS hovercraft local span hub length 0.0353
+PASS hovercraft built tip tracks declared <= 1e-4 worst 4.93e-05 at f348, 148 anim keys
+PASS hovercraft head standard capped head_len 0.00785 min_len 0.0353 shaft_d 0.000923
+PASS kayak distant span hub+3D dir dir_z 0.589 length 1.0309
+PASS kayak local span hub length 0.0284
+PASS kayak built tip tracks declared <= 1e-4 worst 4.91e-05 at f478, 177 anim keys
+PASS kayak head standard capped head_len 0.00987 min_len 0.0282 shaft_d 0.001430
+PASS longship distant span hub+3D dir dir_z 0.604 length 1.0293
+PASS longship local span hub length 0.0170
+PASS longship built tip tracks declared <= 1e-4 worst 4.91e-05 at f502, 201 anim keys
+PASS longship head standard capped head_len 0.00592 min_len 0.0169 shaft_d 0.001671
+PASS runabout distant span hub+3D dir dir_z 0.555 length 1.0398
+PASS runabout local span hub length 0.0285
+PASS runabout built tip tracks declared <= 1e-4 worst 4.88e-05 at f326, 169 anim keys
+PASS runabout head standard capped head_len 0.00836 min_len 0.0285 shaft_d 0.000983
+PASS speedboat distant span hub+3D dir dir_z 0.595 length 1.0452
+PASS speedboat local span hub length 0.0212
+PASS speedboat built tip tracks declared <= 1e-4 worst 4.98e-05 at f497, 156 anim keys
+PASS speedboat head standard capped head_len 0.00735 min_len 0.0210 shaft_d 0.001350
+PASS trireme distant span hub+3D dir dir_z 0.584 length 0.9903
+PASS trireme local span hub length 0.0211
+PASS trireme built tip tracks declared <= 1e-4 worst 4.91e-05 at f1009, 180 anim keys
+PASS trireme head standard capped head_len 0.00734 min_len 0.0210 shaft_d 0.001014
+PASS yacht distant span hub+3D dir dir_z 0.589 length 1.0094
+PASS yacht local span hub length 0.0371
+PASS yacht built tip tracks declared <= 1e-4 worst 4.99e-05 at f509, 148 anim keys
+PASS yacht head standard capped head_len 0.00857 min_len 0.0371 shaft_d 0.001008
+PASS tip eval == sparse_keys.eval_fcurve worst 3.28e-07
+PASS unknown hub refused canoe.hub_spans[0]: hub 'Hub | nowhere' is not declared in sets.hubs ['Hub | distant', 'Hub | local']
+PASS span gap refused canoe.hub_spans[1]: hub_spans must be contiguous (previous span ends 929, this starts 931; a gap or overlap leaves the tail hub undefined)
+PASS span overlap refused canoe.hub_spans[1]: hub_spans must be contiguous (previous span ends 929, this starts 929; a gap or overlap leaves the tail hub undefined)
+PASS NaN tip refused canoe.tip_keys.x[0].co: non-finite or out of range
+PASS bool shaft_d refused ValueError: canoe shaft_d: not a number (bool)
+PASS drawn run outside spans refused canoe.drawn_runs[0]: drawn run [1, 4000] outside hub_spans coverage [1, 3380]
+PASS unknown item key refused tip_arrows.items[0]: unknown key(s) ['angle_deg'] (the layer builds or cross-checks ['drawn_runs', 'hub_spans', 'id', 'material', 'shaft_d',
+PASS missing material refused tip_arrows.items[0] canoe: material missing (declare {shaft, head} material names carried by the assets library; an arrow without one render
+PASS unsorted tip keys refused canoe.tip_keys.x: key frames not strictly increasing (3380 then 2252)
+PASS empty items refused arrows.tip_arrows.items: must be a non-empty list of tip arrow entries
+PASS tip in single-hub unit refused arrows.tip_arrows: hub_spans need named hubs (sets.hubs); a single-hub unit declares map_arrows with story angles
+U5-ARROW-3D PROBES PASS 66/66

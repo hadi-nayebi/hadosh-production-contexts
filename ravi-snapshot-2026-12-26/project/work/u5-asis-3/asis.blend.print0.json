@@ -1,0 +1,26 @@
+{
+ "_note": "Memory 01 (B033 print) = the Unit 3 GEN re-exposure (U3-PHOTO-REEXPOSE-2, reviewed right way; Unit 3 locked 15:21 Dec 26 2026). Same picture Unit 3 shows.",
+ "material": "Print / B033-exposure.png",
+ "surfaces": [
+  "Memory 01 • the tray"
+ ],
+ "capture_frame": 2966,
+ "capture_source": "Unit 3 GEN unit3-build/Picture-03-GEN-c05.blend, derive_capture_frame on v6 shutter motion (manifest work/u3-photo-reexpose/manifest.json)",
+ "exposure_dir": "work/u3-photo-reexpose",
+ "manifest": "manifest.json",
+ "images": {
+  "draft": "B033-exposure-draft.png",
+  "final": "B033-exposure-final.png"
+ },
+ "resolutions": {
+  "draft": [
+   512,
+   288
+  ],
+  "final": [
+   1280,
+   720
+  ]
+ },
+ "source_blend": "unit3-build/Picture-03-GEN-c05.blend"
+}

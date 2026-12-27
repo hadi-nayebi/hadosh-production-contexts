@@ -1,0 +1,29 @@
+{
+ "verdict": "FAIL",
+ "passed": 23,
+ "total": 26,
+ "failed": [
+  "camera rig vs spec rail/channels",
+  "hide_render listing incl. rig helpers; runs vs spec partition/complement",
+  "owner resolution: every anim owner in an animated group = one editable object, every builder-resolved name = one ID in its library census"
+ ],
+ "failures": [
+  {
+   "check": "camera rig vs spec rail/channels",
+   "kind": "reference must PASS",
+   "evidence": "\"raised IndexError('list index out of range')\""
+  },
+  {
+   "check": "hide_render listing incl. rig helpers; runs vs spec partition/complement",
+   "kind": "reference must PASS",
+   "evidence": "{\"keyed\": 145, \"helpers\": [\"Camera rig | aim rail\", \"Camera rig | camera rail\"], \"arrow_built\": 0, \"layer\": \"u5-hide-render\", \"bad\": [[\"arrow layer\", \"arrow layer: arrows.map_arrows missing or not an object: None\"]], \"n_bad\": 1}"
+  },
+  {
+   "check": "owner resolution: every anim owner in an animated group = one editable object, every builder-resolved name = one ID in its library census",
+   "kind": "reference must PASS",
+   "evidence": "{\"owners\": 171, \"resolution\": {\"arrow_built\": 0, \"assets_groups\": 173, \"anim_owners\": 316, \"hide_carriers\": 145, \"camera_names\": 5, \"composition_names\": 145}, \"placement\": {\"placement\": 145}, \"fonts\": {\"fonts\": 8}, \"channels\": 2134, \"census_objects\": 145, \"census_materials\": 3, \"problems\": [\"arrow layer: arrows.map_arrows missing or not an object: None\", \"anim_owners 'Shaft | canoe' resolves to 0 editable objects\", \"anim_owners 'Head | canoe' resolves to 0 editable objects\", \"anim_owners 'Shaft | carrack' resolves to 0 editable objects\", \"anim_owners 'Head | carrack' resolves to 0 editable obj"
+  }
+ ],
+ "blocks_build": false,
+ "spec": "/home/hatch/workspace/projects/section-zero-blender/unit5-build/spec"
+}

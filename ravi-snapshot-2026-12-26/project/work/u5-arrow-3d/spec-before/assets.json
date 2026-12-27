@@ -1,0 +1,357 @@
+{
+ "_status": "filled U5-SPEC-EXTRACT Dec 26 2026 from accepted v7 dump (CHECK_DUMP v7 PASS, 3236 f -> GEN 3380 f); owned TODO rows name their job",
+ "layer": 2,
+ "library": "unit5-build/assets/u5_props.blend",
+ "library_job": "U5-PROPS-LIB: extract once from unit5-build/ref/u5-v7-build-ref.blend (geometry, materials, rest transforms, no actions), only the 145 layout objects; F7 hearth world size + card facing constraint",
+ "how": "linked, never appended; GEN frame rest transforms from layout.json",
+ "groups": {
+  "u5_props:Amber": {
+   "collection": "U5 | Amber",
+   "members": [
+    "Amber • CRT phosphor"
+   ],
+   "animated": true
+  },
+  "u5_props:Axis history": {
+   "collection": "U5 | Axis history",
+   "members": [
+    "Axis history + 0",
+    "Axis history + 1",
+    "Axis history + 2",
+    "Axis history + 3",
+    "Axis history + 4",
+    "Axis history + 5",
+    "Axis history + 6",
+    "Axis history + 7",
+    "Axis history + 8",
+    "Axis history + 9",
+    "Axis history − 0",
+    "Axis history − 1",
+    "Axis history − 2",
+    "Axis history − 3",
+    "Axis history − 4",
+    "Axis history − 5",
+    "Axis history − 6",
+    "Axis history − 7",
+    "Axis history − 8",
+    "Axis history − 9"
+   ],
+   "animated": true
+  },
+  "u5_props:Axis pill history": {
+   "collection": "U5 | Axis pill history",
+   "members": [
+    "Axis pill history"
+   ],
+   "animated": true
+  },
+  "u5_props:Axis pill size": {
+   "collection": "U5 | Axis pill size",
+   "members": [
+    "Axis pill size"
+   ],
+   "animated": true
+  },
+  "u5_props:Axis pill speed": {
+   "collection": "U5 | Axis pill speed",
+   "members": [
+    "Axis pill speed"
+   ],
+   "animated": true
+  },
+  "u5_props:Axis size": {
+   "collection": "U5 | Axis size",
+   "members": [
+    "Axis size + 0",
+    "Axis size + 1",
+    "Axis size + 10",
+    "Axis size + 11",
+    "Axis size + 12",
+    "Axis size + 13",
+    "Axis size + 14",
+    "Axis size + 15",
+    "Axis size + 16",
+    "Axis size + 17",
+    "Axis size + 2",
+    "Axis size + 3",
+    "Axis size + 4",
+    "Axis size + 5",
+    "Axis size + 6",
+    "Axis size + 7",
+    "Axis size + 8",
+    "Axis size + 9",
+    "Axis size − 0",
+    "Axis size − 1",
+    "Axis size − 10",
+    "Axis size − 11",
+    "Axis size − 12",
+    "Axis size − 13",
+    "Axis size − 14",
+    "Axis size − 15",
+    "Axis size − 16",
+    "Axis size − 17",
+    "Axis size − 2",
+    "Axis size − 3",
+    "Axis size − 4",
+    "Axis size − 5",
+    "Axis size − 6",
+    "Axis size − 7",
+    "Axis size − 8",
+    "Axis size − 9"
+   ],
+   "animated": true
+  },
+  "u5_props:Axis speed": {
+   "collection": "U5 | Axis speed",
+   "members": [
+    "Axis speed + 0",
+    "Axis speed + 1",
+    "Axis speed + 10",
+    "Axis speed + 11",
+    "Axis speed + 12",
+    "Axis speed + 2",
+    "Axis speed + 3",
+    "Axis speed + 4",
+    "Axis speed + 5",
+    "Axis speed + 6",
+    "Axis speed + 7",
+    "Axis speed + 8",
+    "Axis speed + 9",
+    "Axis speed − 0",
+    "Axis speed − 1",
+    "Axis speed − 10",
+    "Axis speed − 11",
+    "Axis speed − 12",
+    "Axis speed − 2",
+    "Axis speed − 3",
+    "Axis speed − 4",
+    "Axis speed − 5",
+    "Axis speed − 6",
+    "Axis speed − 7",
+    "Axis speed − 8",
+    "Axis speed − 9"
+   ],
+   "animated": true
+  },
+  "u5_props:Axis word history": {
+   "collection": "U5 | Axis word history",
+   "members": [
+    "Axis word history"
+   ],
+   "animated": true
+  },
+  "u5_props:Axis word size": {
+   "collection": "U5 | Axis word size",
+   "members": [
+    "Axis word size"
+   ],
+   "animated": true
+  },
+  "u5_props:Axis word speed": {
+   "collection": "U5 | Axis word speed",
+   "members": [
+    "Axis word speed"
+   ],
+   "animated": true
+  },
+  "u5_props:Distant": {
+   "collection": "U5 | Distant",
+   "members": [
+    "Distant | hearth",
+    "Distant | hearth | heart"
+   ],
+   "animated": true
+  },
+  "u5_props:Ending": {
+   "collection": "U5 | Ending",
+   "members": [
+    "Ending | ness"
+   ],
+   "animated": true
+  },
+  "u5_props:Lift": {
+   "collection": "U5 | Lift",
+   "members": [
+    "Lift | houseboat",
+    "Lift | speedboat"
+   ],
+   "animated": true
+  },
+  "u5_props:Light on common": {
+   "collection": "U5 | Light on common",
+   "members": [
+    "Light on common 0",
+    "Light on common 1",
+    "Light on common 10",
+    "Light on common 11",
+    "Light on common 12",
+    "Light on common 13",
+    "Light on common 2",
+    "Light on common 3",
+    "Light on common 4",
+    "Light on common 5",
+    "Light on common 6",
+    "Light on common 7",
+    "Light on common 8",
+    "Light on common 9"
+   ],
+   "animated": true
+  },
+  "u5_props:Light on mean": {
+   "collection": "U5 | Light on mean",
+   "members": [
+    "Light on mean 0",
+    "Light on mean 1",
+    "Light on mean 10",
+    "Light on mean 11",
+    "Light on mean 12",
+    "Light on mean 13",
+    "Light on mean 2",
+    "Light on mean 3",
+    "Light on mean 4",
+    "Light on mean 5",
+    "Light on mean 6",
+    "Light on mean 7",
+    "Light on mean 8",
+    "Light on mean 9"
+   ],
+   "animated": true
+  },
+  "u5_props:Memory": {
+   "collection": "U5 | Memory",
+   "members": [
+    "Memory 01 • the tray / acetate",
+    "Memory 01 • the tray / copper",
+    "Memory 01 • the tray / cuts",
+    "Memory 01 • the tray / edge",
+    "Memory 01 • the tray / rebate"
+   ],
+   "animated": true
+  },
+  "u5_props:Name": {
+   "collection": "U5 | Name",
+   "members": [
+    "Name • boatness"
+   ],
+   "animated": true
+  },
+  "u5_props:Print accent": {
+   "collection": "U5 | Print accent",
+   "members": [
+    "Print accent 00",
+    "Print accent 10",
+    "Print accent 11"
+   ],
+   "animated": true
+  },
+  "u5_props:Print example cutter": {
+   "collection": "U5 | Print example cutter",
+   "members": [
+    "Print example cutter"
+   ],
+   "animated": true
+  },
+  "u5_props:Print example galleon": {
+   "collection": "U5 | Print example galleon",
+   "members": [
+    "Print example galleon"
+   ],
+   "animated": true
+  },
+  "u5_props:Print example runabout": {
+   "collection": "U5 | Print example runabout",
+   "members": [
+    "Print example runabout"
+   ],
+   "animated": true
+  },
+  "u5_props:Print example speedboat": {
+   "collection": "U5 | Print example speedboat",
+   "members": [
+    "Print example speedboat"
+   ],
+   "animated": true
+  },
+  "u5_props:Print example yacht": {
+   "collection": "U5 | Print example yacht",
+   "members": [
+    "Print example yacht"
+   ],
+   "animated": true
+  },
+  "u5_props:Projection": {
+   "collection": "U5 | Projection",
+   "members": [
+    "Projection | houseboat",
+    "Projection | speedboat"
+   ],
+   "animated": true
+  },
+  "u5_props:Root": {
+   "collection": "U5 | Root",
+   "members": [
+    "Root | boat",
+    "Root | dark",
+    "Root | kind"
+   ],
+   "animated": true
+  },
+  "u5_props:Suffix": {
+   "collection": "U5 | Suffix",
+   "members": [
+    "Suffix | dark",
+    "Suffix | kind"
+   ],
+   "animated": true
+  },
+  "u5_props:Tag": {
+   "collection": "U5 | Tag",
+   "members": [
+    "Tag | houseboat • lettering",
+    "Tag | speedboat • lettering"
+   ],
+   "animated": true
+  }
+ },
+ "animated_root": {
+  "collection": "U5 | props",
+  "groups": [
+   "u5_props:Amber",
+   "u5_props:Axis history",
+   "u5_props:Axis pill history",
+   "u5_props:Axis pill size",
+   "u5_props:Axis pill speed",
+   "u5_props:Axis size",
+   "u5_props:Axis speed",
+   "u5_props:Axis word history",
+   "u5_props:Axis word size",
+   "u5_props:Axis word speed",
+   "u5_props:Distant",
+   "u5_props:Ending",
+   "u5_props:Lift",
+   "u5_props:Light on common",
+   "u5_props:Light on mean",
+   "u5_props:Memory",
+   "u5_props:Name",
+   "u5_props:Print accent",
+   "u5_props:Print example cutter",
+   "u5_props:Print example galleon",
+   "u5_props:Print example runabout",
+   "u5_props:Print example speedboat",
+   "u5_props:Print example yacht",
+   "u5_props:Projection",
+   "u5_props:Root",
+   "u5_props:Suffix",
+   "u5_props:Tag"
+  ]
+ },
+ "procedural": [],
+ "label_rescale": null,
+ "desk_words": {
+  "job": "U5-SPEC-EXTRACT",
+  "decision": "omit",
+  "library": "kit/assets/desk_words.blend",
+  "how": "no workshop desk in Unit 5",
+  "words": {}
+ }
+}
