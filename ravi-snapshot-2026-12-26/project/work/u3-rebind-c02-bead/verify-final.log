@@ -1,0 +1,24 @@
+blend live 253767d9d8c90b06d894e39d43e45849bb0fa8c08ea33815e5a47a9c98fc7fc0
+manifest blend 253767d9d8c90b06d894e39d43e45849bb0fa8c08ea33815e5a47a9c98fc7fc0
+manifest input draft_core.py True
+manifest input draft_preset.py True
+manifest input dictionary.blend True
+manifest input grid.blend True
+manifest input render_preset.py True
+manifest input workshop_set.blend True
+manifest input u3_props.blend True
+pin script ok True pinned_by U3-REBIND-C02-BEAD
+pin input unit3-build/spec/arrows.json True
+pin input unit3-build/spec/boats_map.json True
+pin input unit3-build/spec/intended-differences.json True
+pin input unit3-build/spec/leaders.json True
+pin input unit3-build/spec/sets.json True
+check draft-frames PASS blend_bound True
+check unit-gate PASS blend_bound True
+check every-frame-compare-c02 PASS blend_bound False
+check every-frame-compare PASS blend_bound True
+draft pngs 154
+final check draft-frames PASS blend_bound True
+final check unit-gate PASS blend_bound True
+final check every-frame-compare-c02 PASS blend_bound True
+final check every-frame-compare PASS blend_bound True
