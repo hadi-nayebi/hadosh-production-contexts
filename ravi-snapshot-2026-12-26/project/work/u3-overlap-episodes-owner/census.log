@@ -1,0 +1,13 @@
+marker arrows.json.overlap_episodes owner LOCK-U3 status held
+marker camera.json.proof.worst_px owner none status no owner declared
+marker u3-hide-render.json.intended_diff_frames owner none status no owner declared
+source_count 3
+judged_count 1
+named_unjudged_count 2
+difference 0
+dead_owner_count 0
+hardcoded_refusal_owner U3-SPEC-FILL status superseded
+live_owner LOCK-U3 status held
+overlap_episodes_is_todo True
+static_overlap_arrows 4 canoe,kayak,houseboat,speedboat
+arrows_json_sha256 fe105b2e75946e0abd6c9047fa35f55b9c934725c216da2ac4e0423b4ea15c6b

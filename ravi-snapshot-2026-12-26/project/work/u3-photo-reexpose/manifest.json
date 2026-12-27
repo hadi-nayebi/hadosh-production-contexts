@@ -1,0 +1,294 @@
+{
+ "blend": "/home/hatch/workspace/projects/section-zero-blender/unit3-build/Picture-03-GEN-c05.blend",
+ "blend_sha256": "0c5c1e39d6c764b3694e8f2f2330efc38b4318d9091c5626a3fc9375b0ca6036",
+ "camera": "Camera | Wide \u2192 Tray",
+ "camera_child_parents": {
+  "B033": "Camera | Wide \u2192 Tray",
+  "Flash": "Camera | Wide \u2192 Tray"
+ },
+ "camera_matrix_world": [
+  [
+   1.0,
+   0.0,
+   0.0,
+   0.10000000149011612
+  ],
+  [
+   0.0,
+   0.8973802924156189,
+   -0.4412579834461212,
+   -3.0025062561035156
+  ],
+  [
+   0.0,
+   0.4412579834461212,
+   0.8973802924156189,
+   5.012618064880371
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "capture_derivation": {
+  "blade_coverage": [
+   [
+    2965,
+    0.0
+   ],
+   [
+    2966,
+    0.0
+   ],
+   [
+    2967,
+    0.0556
+   ],
+   [
+    2968,
+    0.4444
+   ],
+   [
+    2969,
+    0.8333
+   ],
+   [
+    2970,
+    1.0
+   ],
+   [
+    2971,
+    0.8889
+   ],
+   [
+    2972,
+    0.6111
+   ],
+   [
+    2973,
+    0.2778
+   ],
+   [
+    2974,
+    0.0
+   ],
+   [
+    2975,
+    0.0
+   ],
+   [
+    2976,
+    0.0
+   ]
+  ],
+  "rule": "last frame before the shutter blades (children of Flash) enter the view = shutter firing instant; from v6 dump motion"
+ },
+ "capture_frame": 2966,
+ "engine": "CYCLES",
+ "hide_render_keys_muted": [
+  "01 | enamel",
+  "B033",
+  "B033 | Photograph",
+  "Flash",
+  "Ink | 01",
+  "Photo | Full frame",
+  "Photo | paper",
+  "Photo | rim",
+  "Shutter blade",
+  "Shutter blade.001",
+  "Tag | 01",
+  "Viewfinder corner",
+  "Viewfinder corner.001",
+  "Viewfinder corner.002",
+  "Viewfinder corner.003"
+ ],
+ "images": {
+  "draft": {
+   "path": "B033-exposure-draft.png",
+   "resolution": [
+    512,
+    288
+   ],
+   "samples": 1,
+   "sha256": "4a69d3c4b8d346ebd628d3f20ed5ec6b0e3e1af45f931299e87fc7e5b080f99c"
+  },
+  "final": {
+   "path": "B033-exposure-final.png",
+   "resolution": [
+    1280,
+    720
+   ],
+   "samples": 3,
+   "sha256": "622397618141cd7943a6ed6137723c5ff76e7e956de9d28b8b05313507941761"
+  }
+ },
+ "job": "U3-PHOTO-REEXPOSE-2",
+ "lens_mm": 35.0,
+ "photograph_parent": null,
+ "pins_world": {
+  "Map pin | canoe": [
+   -0.7657389044761658,
+   -0.059811532497406006,
+   0.11900000274181366
+  ],
+  "Map pin | carrack": [
+   0.9300000071525574,
+   0.16800004243850708,
+   0.11900000274181366
+  ],
+  "Map pin | coracle": [
+   -0.9409999847412109,
+   -0.38999998569488525,
+   0.11900000274181366
+  ],
+  "Map pin | galleon": [
+   1.399999976158142,
+   0.053000032901763916,
+   0.11900000274181366
+  ],
+  "Map pin | houseboat": [
+   0.3866943418979645,
+   -1.326864242553711,
+   0.11900000274181366
+  ],
+  "Map pin | hovercraft": [
+   1.3257492780685425,
+   -1.3165044784545898,
+   0.11900000274181366
+  ],
+  "Map pin | kayak": [
+   -0.6849173903465271,
+   0.055613577365875244,
+   0.11900000274181366
+  ],
+  "Map pin | longship": [
+   -0.289000004529953,
+   0.19900000095367432,
+   0.11900000274181366
+  ],
+  "Map pin | runabout": [
+   -1.0199999809265137,
+   -1.1749999523162842,
+   0.11900000274181366
+  ],
+  "Map pin | speedboat": [
+   0.4878476858139038,
+   -1.279695749282837,
+   0.11900000274181366
+  ],
+  "Map pin | trireme": [
+   0.4479999840259552,
+   0.25999999046325684,
+   0.11900000274181366
+  ],
+  "Map pin | yacht": [
+   1.399999976158142,
+   -1.1749999523162842,
+   0.11900000274181366
+  ]
+ },
+ "rig": [
+  "01 | enamel",
+  "B033",
+  "B033 | Photograph",
+  "Flash",
+  "Ink | 01",
+  "Photo | Full frame",
+  "Photo | paper",
+  "Photo | rim",
+  "Shutter blade",
+  "Shutter blade.001",
+  "Tag | 01",
+  "Viewfinder corner",
+  "Viewfinder corner.001",
+  "Viewfinder corner.002",
+  "Viewfinder corner.003"
+ ],
+ "rig_roots": [
+  "Flash",
+  "B033",
+  "B033 | Photograph"
+ ],
+ "rig_visibility": {
+  "01 | enamel": {
+   "hide_render_eval": true,
+   "parent": "Tag | 01",
+   "type": "MESH"
+  },
+  "B033": {
+   "hide_render_eval": true,
+   "parent": "Camera | Wide \u2192 Tray",
+   "type": "EMPTY"
+  },
+  "B033 | Photograph": {
+   "hide_render_eval": true,
+   "parent": null,
+   "type": "EMPTY"
+  },
+  "Flash": {
+   "hide_render_eval": true,
+   "parent": "Camera | Wide \u2192 Tray",
+   "type": "EMPTY"
+  },
+  "Ink | 01": {
+   "hide_render_eval": true,
+   "parent": "Tag | 01",
+   "type": "FONT"
+  },
+  "Photo | Full frame": {
+   "hide_render_eval": true,
+   "parent": "B033 | Photograph",
+   "type": "MESH"
+  },
+  "Photo | paper": {
+   "hide_render_eval": true,
+   "parent": "B033 | Photograph",
+   "type": "MESH"
+  },
+  "Photo | rim": {
+   "hide_render_eval": true,
+   "parent": "B033 | Photograph",
+   "type": "MESH"
+  },
+  "Shutter blade": {
+   "hide_render_eval": true,
+   "parent": "Flash",
+   "type": "MESH"
+  },
+  "Shutter blade.001": {
+   "hide_render_eval": true,
+   "parent": "Flash",
+   "type": "MESH"
+  },
+  "Tag | 01": {
+   "hide_render_eval": true,
+   "parent": "B033",
+   "type": "EMPTY"
+  },
+  "Viewfinder corner": {
+   "hide_render_eval": true,
+   "parent": "B033",
+   "type": "CURVE"
+  },
+  "Viewfinder corner.001": {
+   "hide_render_eval": true,
+   "parent": "B033",
+   "type": "CURVE"
+  },
+  "Viewfinder corner.002": {
+   "hide_render_eval": true,
+   "parent": "B033",
+   "type": "CURVE"
+  },
+  "Viewfinder corner.003": {
+   "hide_render_eval": true,
+   "parent": "B033",
+   "type": "CURVE"
+  }
+ },
+ "sensor_fit": "AUTO",
+ "sensor_height_mm": 24.0,
+ "sensor_width_mm": 36.0
+}

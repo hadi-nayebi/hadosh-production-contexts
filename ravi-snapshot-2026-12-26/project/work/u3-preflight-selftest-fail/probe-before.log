@@ -1,0 +1,5 @@
+  census via symlink (snapshot shape) reads collections      FAIL ValueError: blend census: zstd decompress failed for /home/hatch/workspace/projects/section-zero-blender/work/tmp9ln__iae/workshop_set.blend: Command '['zstd', '-dc', '/home/hatch/workspace/projects/s
+  truncated zstd refused by name                             PASS blend census: zstd decompress failed for /home/hatch/workspace/projects/section-zero-blender/work/tmp9ln__iae/trunc.blend: Command '['zstd', '-dc', '/home/hatch/workspace/projects/section-zero-blender
+  missing library refused by name                            PASS blend census: library file missing: '/home/hatch/workspace/projects/section-zero-blender/work/tmp9ln__iae/nope.blend'
+  non-blend refused by name                                  PASS blend census: not a .blend file: /home/hatch/workspace/projects/section-zero-blender/work/tmp9ln__iae/garbage.blend
+PROBE FAIL (1 failures)

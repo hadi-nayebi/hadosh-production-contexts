@@ -1,0 +1,6 @@
+FAIL live spec refusal names LOCK-U3 :: LayerError: arrows.overlap_episodes not filled (arrows.overlap_episodes still TODO; U3-SPEC-FILL owns it)
+FAIL marker-declared owner named :: LayerError: arrows.overlap_episodes not filled (arrows.overlap_episodes still TODO; U3-SPEC-FILL owns it)
+FAIL no owner named as gap :: LayerError: arrows.overlap_episodes not filled (arrows.overlap_episodes still TODO; U3-SPEC-FILL owns it)
+FAIL malformed manifest owner refused by name :: LayerError: arrows.overlap_episodes not filled (arrows.overlap_episodes still TODO; U3-SPEC-FILL owns it)
+FAIL conflicting manifest owners refused by name :: LayerError: arrows.overlap_episodes not filled (arrows.overlap_episodes still TODO; U3-SPEC-FILL owns it)
+FAILURES ['live spec refusal names LOCK-U3', 'marker-declared owner named', 'no owner named as gap', 'malformed manifest owner refused by name', 'conflicting manifest owners refused by name']

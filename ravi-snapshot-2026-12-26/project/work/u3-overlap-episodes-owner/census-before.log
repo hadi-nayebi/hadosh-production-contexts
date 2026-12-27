@@ -1,0 +1,12 @@
+marker arrows.json.overlap_episodes owner none status post-build roundtrip (chunk_scope POST_BUILD)
+marker camera.json.proof.worst_px owner none status post-build roundtrip (chunk_scope POST_BUILD)
+marker u3-hide-render.json.intended_diff_frames owner none status post-build roundtrip (chunk_scope POST_BUILD)
+source_count 3
+judged_count 0
+named_unjudged_count 3
+difference 0
+dead_owner_count 0
+hardcoded_refusal_owner U3-SPEC-FILL status superseded
+live_owner LOCK-U3 status held
+overlap_episodes_is_todo True
+static_overlap_arrows 4 canoe,kayak,houseboat,speedboat

@@ -1,0 +1,6 @@
+  census via symlink (snapshot shape) reads collections      PASS 
+  symlink census == real-path census                         PASS 
+  truncated zstd refused by name                             PASS blend census: zstd decompress failed for /home/hatch/workspace/projects/section-zero-blender/work/tmpuju4ejex/trunc.blend: Command '['zstd', '-dc']' returned non-zero exit status 1.
+  missing library refused by name                            PASS blend census: library file missing: '/home/hatch/workspace/projects/section-zero-blender/work/tmpuju4ejex/nope.blend'
+  non-blend refused by name                                  PASS blend census: not a .blend file: /home/hatch/workspace/projects/section-zero-blender/work/tmpuju4ejex/garbage.blend
+PROBE PASS (0 failures)

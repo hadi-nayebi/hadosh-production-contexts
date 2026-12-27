@@ -1,0 +1,38 @@
+cpulock: normal waited 90.3s
+PHOTO-APPLY OK kind=draft frame=2966 image=B033-exposure-draft.png already=False record=/tmp/tmp_ag4kzd7/Picture-03-GEN-c05.blend.photo-apply.json
+PASS apply draft record kind
+PASS apply old image named
+PASS apply local copy assigned
+PASS apply image swapped+packed
+PASS check draft PASS
+PASS check wrong kind FAILs by name
+PASS missing record FAILs (old picture)
+PASS blend changed after apply FAILs
+PASS wrong-frame exposure refused
+PASS exposure from another blend refused
+PASS wrong-kind resolution refused
+PASS wrong-kind image path refused
+PASS bool capture_frame refused
+PASS missing kind refused
+PASS image bytes changed refused
+PASS bad kind refused
+PASS spec unknown key
+PASS spec missing key
+PASS spec bool frame
+PASS spec NaN frame
+PASS spec empty surfaces
+PASS spec dup surfaces
+PASS spec traversal
+PASS spec abs path
+PASS spec one kind only
+PASS spec bad resolution
+PASS spec not object
+PASS DATA-linked linked mesh refused
+PASS two distinct pictures refused
+PASS no image node refused
+PASS missing surface refused
+PASS wrong material refused
+PHOTO-APPLY OK kind=final frame=2966 image=B033-exposure-final.png already=False record=/tmp/tmp_ag4kzd7/w8/Picture-03-GEN-c05.blend.photo-apply.json
+PASS apply final + check PASS
+PASS live spec/photo.json validates
+FAILURES none

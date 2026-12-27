@@ -1,0 +1,743 @@
+FILM GATE OK (still u3 U3-C1): Blender does not wait on code tests; code tests: last recorded run FAIL at 1798247443.6109686 - information only, does not block
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit3-build/Picture-03-GEN-c01.blend"
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/kit/assets/dictionary.blend', '//../kit/assets/dictionary.blend', parent '<direct>'
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/kit/assets/grid.blend', '//../kit/assets/grid.blend', parent '<direct>'
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/unit3-build/assets/u3_props.blend', '//assets/u3_props.blend', parent '<direct>'
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/kit/workshop_set.blend', '//../kit/workshop_set.blend', parent '<direct>'
+Fra:211 Mem:220.98M (Peak 221.50M) | Time:00:01.09 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Oiled floorboard
+Fra:211 Mem:221.08M (Peak 221.50M) | Time:00:01.10 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Ivy runners
+Fra:211 Mem:221.24M (Peak 221.50M) | Time:00:01.10 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Oiled floorboard.001
+Fra:211 Mem:221.27M (Peak 221.50M) | Time:00:01.10 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Oiled floorboard.002
+Fra:211 Mem:221.33M (Peak 221.50M) | Time:00:01.10 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Ivy runners.001
+Fra:211 Mem:221.29M (Peak 221.50M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Oiled floorboard.003
+Fra:211 Mem:221.42M (Peak 221.50M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Oiled floorboard.004
+Fra:211 Mem:221.44M (Peak 221.50M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Oiled floorboard.005
+Fra:211 Mem:221.48M (Peak 221.50M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Ivy runners.002
+Fra:211 Mem:221.57M (Peak 221.57M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Keyboard | cord
+Fra:211 Mem:221.65M (Peak 221.65M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | 1
+Fra:211 Mem:221.65M (Peak 221.65M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | 2
+Fra:211 Mem:221.68M (Peak 221.68M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | 3
+Fra:211 Mem:221.72M (Peak 221.72M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | 4
+Fra:211 Mem:221.72M (Peak 221.72M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | 5
+Fra:211 Mem:221.74M (Peak 221.74M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | 6
+Fra:211 Mem:221.77M (Peak 221.77M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | 7
+Fra:211 Mem:221.78M (Peak 221.78M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | 8
+Fra:211 Mem:221.83M (Peak 221.83M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | 9
+Fra:211 Mem:221.86M (Peak 221.86M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | 0
+Fra:211 Mem:221.89M (Peak 221.89M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | Q
+Fra:211 Mem:221.93M (Peak 221.93M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | W
+Fra:211 Mem:221.93M (Peak 221.93M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | E
+Fra:211 Mem:221.94M (Peak 221.94M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | R
+Fra:211 Mem:221.96M (Peak 221.96M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | T
+Fra:211 Mem:221.97M (Peak 221.97M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | Y
+Fra:211 Mem:221.97M (Peak 221.97M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | U
+Fra:211 Mem:221.99M (Peak 221.99M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | I
+Fra:211 Mem:221.99M (Peak 221.99M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | O
+Fra:211 Mem:222.02M (Peak 222.02M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | P
+Fra:211 Mem:222.03M (Peak 222.03M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | A
+Fra:211 Mem:222.04M (Peak 222.04M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | S
+Fra:211 Mem:222.07M (Peak 222.07M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | D
+Fra:211 Mem:222.09M (Peak 222.09M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | F
+Fra:211 Mem:222.09M (Peak 222.09M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | G
+Fra:211 Mem:222.12M (Peak 222.12M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | H
+Fra:211 Mem:222.12M (Peak 222.12M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | J
+Fra:211 Mem:222.13M (Peak 222.13M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | K
+Fra:211 Mem:222.14M (Peak 222.14M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | L
+Fra:211 Mem:222.14M (Peak 222.14M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | Z
+Fra:211 Mem:222.14M (Peak 222.14M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | X
+Fra:211 Mem:222.15M (Peak 222.15M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | C
+Fra:211 Mem:222.18M (Peak 222.18M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | V
+Fra:211 Mem:222.18M (Peak 222.18M) | Time:00:01.11 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | B
+Fra:211 Mem:222.21M (Peak 222.21M) | Time:00:01.14 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | N
+Fra:211 Mem:222.21M (Peak 222.21M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Oiled floorboard.006
+Fra:211 Mem:222.24M (Peak 222.24M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Print | M
+Fra:211 Mem:222.23M (Peak 222.24M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Oiled floorboard.007
+Fra:211 Mem:222.26M (Peak 222.26M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Oiled floorboard.008
+Fra:211 Mem:222.29M (Peak 222.29M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Models | base
+Fra:211 Mem:222.30M (Peak 222.30M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Oiled floorboard.009
+Fra:211 Mem:222.35M (Peak 222.35M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Oiled floorboard.010
+Fra:211 Mem:222.34M (Peak 222.35M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Models | base.001
+Fra:211 Mem:222.37M (Peak 222.37M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Oiled floorboard.011
+Fra:211 Mem:222.39M (Peak 222.39M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | B007 | LANGUAGE MODELS
+Fra:211 Mem:222.36M (Peak 222.39M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Oiled floorboard.012
+Fra:211 Mem:222.59M (Peak 222.59M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Oiled floorboard.013
+Fra:211 Mem:222.60M (Peak 222.60M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Oiled floorboard.014
+Fra:211 Mem:223.08M (Peak 223.08M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Oiled floorboard.015
+Fra:211 Mem:223.27M (Peak 223.27M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Oiled floorboard.016
+Fra:211 Mem:223.28M (Peak 223.28M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Oiled floorboard.017
+Fra:211 Mem:223.42M (Peak 223.42M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Oiled floorboard.018
+Fra:211 Mem:223.43M (Peak 223.43M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Oiled floorboard.019
+Fra:211 Mem:223.45M (Peak 223.45M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Painted wall
+Fra:211 Mem:223.45M (Peak 223.45M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Side wall
+Fra:211 Mem:223.45M (Peak 223.45M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Wall trim
+Fra:211 Mem:223.47M (Peak 223.47M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Wall trim.001
+Fra:211 Mem:223.49M (Peak 223.49M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Wall batten
+Fra:211 Mem:223.50M (Peak 223.50M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Wall batten.001
+Fra:211 Mem:223.52M (Peak 223.52M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Side wall.001
+Fra:211 Mem:223.52M (Peak 223.52M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Wall trim.002
+Fra:211 Mem:223.54M (Peak 223.54M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Wall trim.003
+Fra:211 Mem:223.55M (Peak 223.55M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Wall batten.002
+Fra:211 Mem:223.57M (Peak 223.57M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Wall batten.003
+Fra:211 Mem:223.59M (Peak 223.59M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Skirting
+Fra:211 Mem:223.61M (Peak 223.61M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden light
+Fra:211 Mem:223.61M (Peak 223.61M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy
+Fra:211 Mem:223.61M (Peak 223.61M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.001
+Fra:211 Mem:223.61M (Peak 223.61M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.002
+Fra:211 Mem:223.61M (Peak 223.61M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.003
+Fra:211 Mem:223.61M (Peak 223.61M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.004
+Fra:211 Mem:223.61M (Peak 223.61M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.005
+Fra:211 Mem:223.62M (Peak 223.62M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.006
+Fra:211 Mem:223.62M (Peak 223.62M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.007
+Fra:211 Mem:223.62M (Peak 223.62M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.008
+Fra:211 Mem:223.62M (Peak 223.62M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.009
+Fra:211 Mem:223.62M (Peak 223.62M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.010
+Fra:211 Mem:223.62M (Peak 223.62M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.011
+Fra:211 Mem:223.63M (Peak 223.63M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.012
+Fra:211 Mem:223.63M (Peak 223.63M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.013
+Fra:211 Mem:223.63M (Peak 223.63M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.014
+Fra:211 Mem:223.63M (Peak 223.63M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.015
+Fra:211 Mem:223.63M (Peak 223.63M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.016
+Fra:211 Mem:223.63M (Peak 223.63M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.017
+Fra:211 Mem:223.63M (Peak 223.63M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.018
+Fra:211 Mem:223.64M (Peak 223.64M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.019
+Fra:211 Mem:223.64M (Peak 223.64M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.020
+Fra:211 Mem:223.64M (Peak 223.64M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.021
+Fra:211 Mem:223.64M (Peak 223.64M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.022
+Fra:211 Mem:223.64M (Peak 223.64M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.023
+Fra:211 Mem:223.64M (Peak 223.64M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.024
+Fra:211 Mem:223.65M (Peak 223.65M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.025
+Fra:211 Mem:223.65M (Peak 223.65M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.026
+Fra:211 Mem:223.65M (Peak 223.65M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.027
+Fra:211 Mem:223.65M (Peak 223.65M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.028
+Fra:211 Mem:223.65M (Peak 223.65M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.029
+Fra:211 Mem:223.65M (Peak 223.65M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.030
+Fra:211 Mem:223.65M (Peak 223.65M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.031
+Fra:211 Mem:223.66M (Peak 223.66M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.032
+Fra:211 Mem:223.66M (Peak 223.66M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.033
+Fra:211 Mem:223.66M (Peak 223.66M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.034
+Fra:211 Mem:223.66M (Peak 223.66M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.035
+Fra:211 Mem:223.66M (Peak 223.66M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.036
+Fra:211 Mem:223.66M (Peak 223.66M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.037
+Fra:211 Mem:223.67M (Peak 223.67M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.038
+Fra:211 Mem:223.67M (Peak 223.67M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.039
+Fra:211 Mem:223.67M (Peak 223.67M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.040
+Fra:211 Mem:223.67M (Peak 223.67M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.041
+Fra:211 Mem:223.67M (Peak 223.67M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.042
+Fra:211 Mem:223.67M (Peak 223.67M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.043
+Fra:211 Mem:223.68M (Peak 223.68M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.044
+Fra:211 Mem:223.68M (Peak 223.68M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.045
+Fra:211 Mem:223.68M (Peak 223.68M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.046
+Fra:211 Mem:223.68M (Peak 223.68M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.047
+Fra:211 Mem:223.68M (Peak 223.68M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.048
+Fra:211 Mem:223.68M (Peak 223.68M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.049
+Fra:211 Mem:223.68M (Peak 223.68M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.050
+Fra:211 Mem:223.69M (Peak 223.69M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.051
+Fra:211 Mem:223.69M (Peak 223.69M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.052
+Fra:211 Mem:223.69M (Peak 223.69M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.053
+Fra:211 Mem:223.69M (Peak 223.69M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.054
+Fra:211 Mem:223.69M (Peak 223.69M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.055
+Fra:211 Mem:223.69M (Peak 223.69M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.056
+Fra:211 Mem:223.70M (Peak 223.70M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.057
+Fra:211 Mem:223.70M (Peak 223.70M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.058
+Fra:211 Mem:223.70M (Peak 223.70M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.059
+Fra:211 Mem:223.70M (Peak 223.70M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.060
+Fra:211 Mem:223.70M (Peak 223.70M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.061
+Fra:211 Mem:223.70M (Peak 223.70M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.062
+Fra:211 Mem:223.71M (Peak 223.71M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.063
+Fra:211 Mem:223.71M (Peak 223.71M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.064
+Fra:211 Mem:223.71M (Peak 223.71M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.065
+Fra:211 Mem:223.71M (Peak 223.71M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.066
+Fra:211 Mem:223.71M (Peak 223.71M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.067
+Fra:211 Mem:223.71M (Peak 223.71M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.068
+Fra:211 Mem:223.71M (Peak 223.71M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.069
+Fra:211 Mem:223.72M (Peak 223.72M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.070
+Fra:211 Mem:223.72M (Peak 223.72M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.071
+Fra:211 Mem:223.72M (Peak 223.72M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.072
+Fra:211 Mem:223.72M (Peak 223.72M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.073
+Fra:211 Mem:223.72M (Peak 223.72M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.074
+Fra:211 Mem:223.72M (Peak 223.72M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.075
+Fra:211 Mem:223.73M (Peak 223.73M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.076
+Fra:211 Mem:223.73M (Peak 223.73M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.077
+Fra:211 Mem:223.73M (Peak 223.73M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.078
+Fra:211 Mem:223.73M (Peak 223.73M) | Time:00:01.15 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.079
+Fra:211 Mem:223.73M (Peak 223.73M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Garden · sunlit canopy.080
+Fra:211 Mem:223.73M (Peak 223.73M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Window casing
+Fra:211 Mem:223.75M (Peak 223.75M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Window bevel
+Fra:211 Mem:223.77M (Peak 223.77M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Window casing.001
+Fra:211 Mem:223.78M (Peak 223.78M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Window bevel.001
+Fra:211 Mem:223.80M (Peak 223.80M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Sash
+Fra:211 Mem:223.82M (Peak 223.82M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Sash glint
+Fra:211 Mem:223.82M (Peak 223.82M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Sash.001
+Fra:211 Mem:223.84M (Peak 223.84M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Sash glint.001
+Fra:211 Mem:223.84M (Peak 223.84M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Sash.002
+Fra:211 Mem:223.85M (Peak 223.85M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Sash glint.002
+Fra:211 Mem:223.85M (Peak 223.85M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Sash.003
+Fra:211 Mem:223.87M (Peak 223.87M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Sash glint.003
+Fra:211 Mem:223.87M (Peak 223.87M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Sash.004
+Fra:211 Mem:223.89M (Peak 223.89M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Sash glint.004
+Fra:211 Mem:223.89M (Peak 223.89M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Sash.005
+Fra:211 Mem:223.91M (Peak 223.91M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Sash glint.005
+Fra:211 Mem:223.91M (Peak 223.91M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Sash.006
+Fra:211 Mem:223.93M (Peak 223.93M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Sash glint.006
+Fra:211 Mem:223.93M (Peak 223.93M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Window stool
+Fra:211 Mem:223.94M (Peak 223.94M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Window apron
+Fra:211 Mem:223.96M (Peak 223.96M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Wheel-thrown pottery
+Fra:211 Mem:223.99M (Peak 223.99M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf
+Fra:211 Mem:223.99M (Peak 223.99M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.001
+Fra:211 Mem:223.99M (Peak 223.99M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.002
+Fra:211 Mem:223.99M (Peak 223.99M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.003
+Fra:211 Mem:224.00M (Peak 224.00M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.004
+Fra:211 Mem:224.00M (Peak 224.00M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.005
+Fra:211 Mem:224.00M (Peak 224.00M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.006
+Fra:211 Mem:224.00M (Peak 224.00M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.007
+Fra:211 Mem:224.01M (Peak 224.01M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.008
+Fra:211 Mem:224.01M (Peak 224.01M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.009
+Fra:211 Mem:224.01M (Peak 224.01M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.010
+Fra:211 Mem:224.01M (Peak 224.01M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.011
+Fra:211 Mem:224.02M (Peak 224.02M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.012
+Fra:211 Mem:224.02M (Peak 224.02M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.013
+Fra:211 Mem:224.02M (Peak 224.02M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.014
+Fra:211 Mem:224.03M (Peak 224.03M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.015
+Fra:211 Mem:224.03M (Peak 224.03M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.016
+Fra:211 Mem:224.03M (Peak 224.03M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.017
+Fra:211 Mem:224.03M (Peak 224.03M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.018
+Fra:211 Mem:224.04M (Peak 224.04M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Wheel-thrown pottery.001
+Fra:211 Mem:224.07M (Peak 224.07M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Wheel-thrown pottery.002
+Fra:211 Mem:224.12M (Peak 224.12M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Porcelain lid
+Fra:211 Mem:224.14M (Peak 224.14M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Wheel-thrown pottery.003
+Fra:211 Mem:224.18M (Peak 224.18M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Recess
+Fra:211 Mem:224.18M (Peak 224.18M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Vertical stile
+Fra:211 Mem:224.20M (Peak 224.20M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Vertical stile.001
+Fra:211 Mem:224.22M (Peak 224.22M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Vertical stile.002
+Fra:211 Mem:224.23M (Peak 224.23M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Vertical stile.003
+Fra:211 Mem:224.25M (Peak 224.25M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Panel rail
+Fra:211 Mem:224.27M (Peak 224.27M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Panel rail.001
+Fra:211 Mem:224.28M (Peak 224.28M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Panel bead
+Fra:211 Mem:224.30M (Peak 224.30M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Panel bead.001
+Fra:211 Mem:224.32M (Peak 224.32M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Back bench | shadow
+Fra:211 Mem:224.33M (Peak 224.33M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Back bench | maple
+Fra:211 Mem:224.35M (Peak 224.35M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Back bench | edge
+Fra:211 Mem:224.37M (Peak 224.37M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Bench leg
+Fra:211 Mem:224.38M (Peak 224.38M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Bench leg.001
+Fra:211 Mem:224.40M (Peak 224.40M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Bench leg.002
+Fra:211 Mem:224.42M (Peak 224.42M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Bench leg.003
+Fra:211 Mem:224.44M (Peak 224.44M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Bench stretcher
+Fra:211 Mem:224.45M (Peak 224.45M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Bench drawer
+Fra:211 Mem:224.47M (Peak 224.47M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Drawer face
+Fra:211 Mem:224.49M (Peak 224.49M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Recessed grip
+Fra:211 Mem:224.50M (Peak 224.50M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Bench drawer.001
+Fra:211 Mem:224.52M (Peak 224.52M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Drawer face.001
+Fra:211 Mem:224.54M (Peak 224.54M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Recessed grip.001
+Fra:211 Mem:224.55M (Peak 224.55M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Bench drawer.002
+Fra:211 Mem:224.57M (Peak 224.57M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Drawer face.002
+Fra:211 Mem:224.59M (Peak 224.59M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Recessed grip.002
+Fra:211 Mem:224.61M (Peak 224.61M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Cupboard interior
+Fra:211 Mem:224.61M (Peak 224.61M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Bookcase side
+Fra:211 Mem:224.62M (Peak 224.62M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Bookcase nosing
+Fra:211 Mem:224.64M (Peak 224.64M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Bookcase side.001
+Fra:211 Mem:224.66M (Peak 224.66M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Bookcase nosing.001
+Fra:211 Mem:224.67M (Peak 224.67M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Bookcase side.002
+Fra:211 Mem:224.69M (Peak 224.69M) | Time:00:01.16 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Bookcase nosing.002
+Fra:211 Mem:224.71M (Peak 224.71M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Walnut shelf
+Fra:211 Mem:224.72M (Peak 224.72M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Shelf lip
+Fra:211 Mem:224.74M (Peak 224.74M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Walnut shelf.001
+Fra:211 Mem:224.76M (Peak 224.76M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Shelf lip.001
+Fra:211 Mem:224.78M (Peak 224.78M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Walnut shelf.002
+Fra:211 Mem:224.79M (Peak 224.79M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Shelf lip.002
+Fra:211 Mem:224.81M (Peak 224.81M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Walnut shelf.003
+Fra:211 Mem:225.06M (Peak 225.06M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Shelf lip.003
+Fra:211 Mem:225.07M (Peak 225.07M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Wheel-thrown pottery.004
+Fra:211 Mem:225.12M (Peak 225.12M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Porcelain lid.001
+Fra:211 Mem:225.14M (Peak 225.14M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Wheel-thrown pottery.005
+Fra:211 Mem:225.18M (Peak 225.18M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Wheel-thrown pottery.006
+Fra:211 Mem:225.22M (Peak 225.22M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Porcelain lid.002
+Fra:211 Mem:225.25M (Peak 225.25M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Wheel-thrown pottery.007
+Fra:211 Mem:225.37M (Peak 225.37M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Porcelain lid.003
+Fra:211 Mem:225.40M (Peak 225.40M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Wheel-thrown pottery.008
+Fra:211 Mem:225.44M (Peak 225.44M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Porcelain lid.004
+Fra:211 Mem:225.47M (Peak 225.47M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Wheel-thrown pottery.009
+Fra:211 Mem:225.51M (Peak 225.51M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Porcelain lid.005
+Fra:211 Mem:225.53M (Peak 225.53M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Wheel-thrown pottery.010
+Fra:211 Mem:225.57M (Peak 225.57M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Wheel-thrown pottery.011
+Fra:211 Mem:225.61M (Peak 225.61M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Wheel-thrown pottery.012
+Fra:211 Mem:225.65M (Peak 225.65M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Porcelain lid.006
+Fra:211 Mem:225.68M (Peak 225.68M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Wheel-thrown pottery.013
+Fra:211 Mem:225.71M (Peak 225.71M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Wheel-thrown pottery.014
+Fra:211 Mem:225.75M (Peak 225.75M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Porcelain lid.007
+Fra:211 Mem:225.78M (Peak 225.78M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Wheel-thrown pottery.015
+Fra:211 Mem:225.81M (Peak 225.81M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Wheel-thrown pottery.016
+Fra:211 Mem:225.91M (Peak 225.91M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Sketchbook
+Fra:211 Mem:226.10M (Peak 226.10M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Sketchbook.001
+Fra:211 Mem:225.95M (Peak 226.10M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Models | body
+Fra:211 Mem:225.97M (Peak 226.10M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Models | brass pin
+Fra:211 Mem:226.01M (Peak 226.10M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Sketchbook.002
+Fra:211 Mem:226.03M (Peak 226.10M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Sketchbook.003
+Fra:211 Mem:226.03M (Peak 226.10M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Models | brass pin.001
+Fra:211 Mem:226.05M (Peak 226.10M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Field guide
+Fra:211 Mem:226.08M (Peak 226.10M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Raised band
+Fra:211 Mem:226.06M (Peak 226.10M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Models | fine keyline
+Fra:211 Mem:226.12M (Peak 226.12M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Raised band.001
+Fra:211 Mem:226.10M (Peak 226.12M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Models | inset
+Fra:211 Mem:226.13M (Peak 226.13M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Raised band.002
+Fra:211 Mem:226.13M (Peak 226.13M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | B008 | Tray • fluted stoneware
+Fra:211 Mem:226.20M (Peak 226.20M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Field guide.001
+Fra:211 Mem:226.26M (Peak 226.26M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Cover | Dictionary
+Fra:211 Mem:226.37M (Peak 226.37M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Raised band.003
+Fra:211 Mem:226.48M (Peak 226.48M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Raised band.004
+Fra:211 Mem:226.55M (Peak 226.55M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Raised band.005
+Fra:211 Mem:226.59M (Peak 226.59M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Field guide.002
+Fra:211 Mem:226.61M (Peak 226.61M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Raised band.006
+Fra:211 Mem:226.68M (Peak 226.68M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Cover | English
+Fra:211 Mem:226.68M (Peak 226.68M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Raised band.007
+Fra:211 Mem:226.86M (Peak 226.86M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Raised band.008
+Fra:211 Mem:226.90M (Peak 226.90M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Field guide.003
+Fra:211 Mem:226.91M (Peak 226.91M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Raised band.009
+Fra:211 Mem:226.97M (Peak 226.97M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Raised band.010
+Fra:211 Mem:226.96M (Peak 226.97M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Raised band.011
+Fra:211 Mem:226.98M (Peak 226.98M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Field guide.004
+Fra:211 Mem:226.99M (Peak 226.99M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Raised band.012
+Fra:211 Mem:227.01M (Peak 227.01M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Raised band.013
+Fra:211 Mem:227.04M (Peak 227.04M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Ink | SIZE
+Fra:211 Mem:227.08M (Peak 227.08M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Raised band.014
+Fra:211 Mem:227.11M (Peak 227.11M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Materials cabinet
+Fra:211 Mem:227.12M (Peak 227.12M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Ink | smaller
+Fra:211 Mem:227.22M (Peak 227.22M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Storage drawer
+Fra:211 Mem:227.25M (Peak 227.25M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Drawer knob
+Fra:211 Mem:227.35M (Peak 227.35M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Ink | GALLEON
+Fra:211 Mem:227.34M (Peak 227.35M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Storage drawer.001
+Fra:211 Mem:227.35M (Peak 227.35M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Drawer knob.001
+Fra:211 Mem:227.60M (Peak 227.60M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Storage drawer.002
+Fra:211 Mem:227.66M (Peak 227.66M) | Time:00:01.17 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Drawer knob.002
+Fra:211 Mem:227.76M (Peak 227.76M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Storage drawer.003
+Fra:211 Mem:227.77M (Peak 227.77M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Drawer knob.003
+Fra:211 Mem:227.81M (Peak 227.81M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Storage drawer.004
+Fra:211 Mem:227.88M (Peak 227.88M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Drawer knob.004
+Fra:211 Mem:227.91M (Peak 227.91M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Storage drawer.005
+Fra:211 Mem:228.02M (Peak 228.02M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Drawer knob.005
+Fra:211 Mem:228.04M (Peak 228.04M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | B001 | LLM
+Fra:211 Mem:227.98M (Peak 228.04M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Storage drawer.006
+Fra:211 Mem:228.07M (Peak 228.07M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | B007 | Google
+Fra:211 Mem:228.22M (Peak 228.22M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Drawer knob.006
+Fra:211 Mem:228.85M (Peak 228.85M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Storage drawer.007
+Fra:211 Mem:228.98M (Peak 228.98M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Drawer knob.007
+Fra:211 Mem:229.05M (Peak 229.05M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Storage drawer.008
+Fra:211 Mem:229.24M (Peak 229.24M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Drawer knob.008
+Fra:211 Mem:229.28M (Peak 229.28M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Storage drawer.009
+Fra:211 Mem:229.30M (Peak 229.30M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Drawer knob.009
+Fra:211 Mem:229.41M (Peak 229.41M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Storage drawer.010
+Fra:211 Mem:229.43M (Peak 229.43M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Drawer knob.010
+Fra:211 Mem:229.46M (Peak 229.46M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Storage drawer.011
+Fra:211 Mem:229.54M (Peak 229.54M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Drawer knob.011
+Fra:211 Mem:229.58M (Peak 229.58M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Storage drawer.012
+Fra:211 Mem:229.75M (Peak 229.75M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Drawer knob.012
+Fra:211 Mem:229.70M (Peak 229.75M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | From words to numbers
+Fra:211 Mem:229.64M (Peak 229.75M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | GridRing | ring
+Fra:211 Mem:229.63M (Peak 229.75M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Storage drawer.013
+Fra:211 Mem:229.67M (Peak 229.75M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Origin grid | Grid • size and history
+Fra:211 Mem:230.57M (Peak 230.57M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Drawer knob.013
+Fra:211 Mem:230.61M (Peak 230.61M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Storage drawer.014
+Fra:211 Mem:232.15M (Peak 232.15M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Drawer knob.014
+Fra:211 Mem:232.56M (Peak 232.56M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Stool seat
+Fra:211 Mem:233.21M (Peak 233.21M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Stool rim
+Fra:211 Mem:233.25M (Peak 233.25M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Turned legs
+Fra:211 Mem:233.25M (Peak 233.25M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Turned legs.001
+Fra:211 Mem:233.25M (Peak 233.25M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Turned legs.002
+Fra:211 Mem:233.26M (Peak 233.26M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Turned legs.003
+Fra:211 Mem:233.26M (Peak 233.26M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Wheel-thrown pottery.017
+Fra:211 Mem:233.29M (Peak 233.29M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Brush • handle
+Fra:211 Mem:233.29M (Peak 233.29M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Brush • ferrule
+Fra:211 Mem:233.29M (Peak 233.29M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Brush • bristles
+Fra:211 Mem:233.30M (Peak 233.30M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Brush • handle.001
+Fra:211 Mem:233.76M (Peak 233.76M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Brush • ferrule.001
+Fra:211 Mem:233.76M (Peak 233.76M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Brush • bristles.001
+Fra:211 Mem:233.76M (Peak 233.76M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Brush • handle.002
+Fra:211 Mem:233.77M (Peak 233.77M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Brush • ferrule.002
+Fra:211 Mem:233.77M (Peak 233.77M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Brush • bristles.002
+Fra:211 Mem:233.77M (Peak 233.77M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Brush • handle.003
+Fra:211 Mem:233.78M (Peak 233.78M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Brush • ferrule.003
+Fra:211 Mem:233.78M (Peak 233.78M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Brush • bristles.003
+Fra:211 Mem:233.79M (Peak 233.79M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Brush • handle.004
+Fra:211 Mem:233.79M (Peak 233.79M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Brush • ferrule.004
+Fra:211 Mem:233.79M (Peak 233.79M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Brush • bristles.004
+Fra:211 Mem:233.80M (Peak 233.80M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Brush • handle.005
+Fra:211 Mem:233.80M (Peak 233.80M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Brush • ferrule.005
+Fra:211 Mem:233.80M (Peak 233.80M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Brush • bristles.005
+Fra:211 Mem:233.81M (Peak 233.81M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Brush • handle.006
+Fra:211 Mem:233.81M (Peak 233.81M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Brush • ferrule.006
+Fra:211 Mem:233.81M (Peak 233.81M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Brush • bristles.006
+Fra:211 Mem:233.82M (Peak 233.82M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Brush • handle.007
+Fra:211 Mem:233.82M (Peak 233.82M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Brush • ferrule.007
+Fra:211 Mem:233.83M (Peak 233.83M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Brush • bristles.007
+Fra:211 Mem:233.83M (Peak 233.83M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Brush • handle.008
+Fra:211 Mem:233.83M (Peak 233.83M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Brush • ferrule.008
+Fra:211 Mem:233.84M (Peak 233.84M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Brush • bristles.008
+Fra:211 Mem:233.84M (Peak 233.84M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Stool seat.001
+Fra:211 Mem:233.87M (Peak 233.87M) | Time:00:01.18 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Stool rim.001
+Fra:211 Mem:233.91M (Peak 233.91M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Turned legs.004
+Fra:211 Mem:233.91M (Peak 233.91M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Turned legs.005
+Fra:211 Mem:233.92M (Peak 233.92M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Turned legs.006
+Fra:211 Mem:233.92M (Peak 233.92M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Turned legs.007
+Fra:211 Mem:233.92M (Peak 233.92M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Stool seat.002
+Fra:211 Mem:234.11M (Peak 234.11M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Stool rim.002
+Fra:211 Mem:234.91M (Peak 234.91M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Turned legs.008
+Fra:211 Mem:234.91M (Peak 234.91M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Turned legs.009
+Fra:211 Mem:234.91M (Peak 234.91M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Turned legs.010
+Fra:211 Mem:234.92M (Peak 234.92M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Turned legs.011
+Fra:211 Mem:234.92M (Peak 234.92M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Wheel-thrown pottery.018
+Fra:211 Mem:234.95M (Peak 234.95M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.019
+Fra:211 Mem:234.95M (Peak 234.95M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.020
+Fra:211 Mem:234.95M (Peak 234.95M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.021
+Fra:211 Mem:234.96M (Peak 234.96M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.022
+Fra:211 Mem:234.96M (Peak 234.96M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.023
+Fra:211 Mem:234.96M (Peak 234.96M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.024
+Fra:211 Mem:234.96M (Peak 234.96M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.025
+Fra:211 Mem:234.97M (Peak 234.97M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.026
+Fra:211 Mem:234.97M (Peak 234.97M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.027
+Fra:211 Mem:234.97M (Peak 234.97M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.028
+Fra:211 Mem:234.97M (Peak 234.97M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.029
+Fra:211 Mem:234.98M (Peak 234.98M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.030
+Fra:211 Mem:234.98M (Peak 234.98M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.031
+Fra:211 Mem:234.98M (Peak 234.98M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.032
+Fra:211 Mem:234.98M (Peak 234.98M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.033
+Fra:211 Mem:234.99M (Peak 234.99M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.034
+Fra:211 Mem:234.99M (Peak 234.99M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.035
+Fra:211 Mem:234.99M (Peak 234.99M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.036
+Fra:211 Mem:235.00M (Peak 235.00M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Leaf.037
+Fra:211 Mem:235.00M (Peak 235.00M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Wheel-thrown pottery.019
+Fra:211 Mem:235.04M (Peak 235.04M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Porcelain lid.008
+Fra:211 Mem:235.07M (Peak 235.07M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Wheel-thrown pottery.020
+Fra:211 Mem:235.10M (Peak 235.10M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Wheel-thrown pottery.021
+Fra:211 Mem:235.15M (Peak 235.15M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Porcelain lid.009
+Fra:211 Mem:235.17M (Peak 235.17M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Hanging ivy
+Fra:211 Mem:235.17M (Peak 235.17M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Hanging ivy.001
+Fra:211 Mem:235.17M (Peak 235.17M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Hanging ivy.002
+Fra:211 Mem:235.17M (Peak 235.17M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Hanging ivy.003
+Fra:211 Mem:235.17M (Peak 235.17M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Hanging ivy.004
+Fra:211 Mem:235.17M (Peak 235.17M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Hanging ivy.005
+Fra:211 Mem:235.17M (Peak 235.17M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Hanging ivy.006
+Fra:211 Mem:235.18M (Peak 235.18M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Hanging ivy.007
+Fra:211 Mem:235.18M (Peak 235.18M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Hanging ivy.008
+Fra:211 Mem:235.18M (Peak 235.18M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Hanging ivy.009
+Fra:211 Mem:235.18M (Peak 235.18M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Hanging ivy.010
+Fra:211 Mem:235.18M (Peak 235.18M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Hanging ivy.011
+Fra:211 Mem:235.18M (Peak 235.18M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Hanging ivy.012
+Fra:211 Mem:235.18M (Peak 235.18M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Hanging ivy.013
+Fra:211 Mem:235.18M (Peak 235.18M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Hanging ivy.014
+Fra:211 Mem:235.18M (Peak 235.18M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Hanging ivy.015
+Fra:211 Mem:235.18M (Peak 235.18M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Hanging ivy.016
+Fra:211 Mem:235.18M (Peak 235.18M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Hanging ivy.017
+Fra:211 Mem:235.18M (Peak 235.18M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Hanging ivy.018
+Fra:211 Mem:235.18M (Peak 235.18M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Hanging ivy.019
+Fra:211 Mem:235.18M (Peak 235.18M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Hanging ivy.020
+Fra:211 Mem:235.19M (Peak 235.19M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Hanging ivy.021
+Fra:211 Mem:235.19M (Peak 235.19M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Hanging ivy.022
+Fra:211 Mem:235.19M (Peak 235.19M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Hanging ivy.023
+Fra:211 Mem:235.19M (Peak 235.19M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Foot ring
+Fra:211 Mem:235.22M (Peak 235.22M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Glazed lip
+Fra:211 Mem:235.26M (Peak 235.26M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Foot ring.001
+Fra:211 Mem:235.14M (Peak 235.26M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Glazed lip.001
+Fra:211 Mem:235.63M (Peak 235.63M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Foot ring.002
+Fra:211 Mem:235.67M (Peak 235.67M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Glazed lip.002
+Fra:211 Mem:235.70M (Peak 235.70M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Slipware band
+Fra:211 Mem:235.71M (Peak 235.71M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Slipware band.001
+Fra:211 Mem:235.72M (Peak 235.72M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Slipware band.002
+Fra:211 Mem:235.72M (Peak 235.72M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Slipware band.003
+Fra:211 Mem:235.73M (Peak 235.73M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Slipware band.004
+Fra:211 Mem:235.74M (Peak 235.74M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Slipware band.005
+Fra:211 Mem:235.75M (Peak 235.75M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Sill bead
+Fra:211 Mem:235.76M (Peak 235.76M) | Time:00:01.19 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Seat detail
+Fra:211 Mem:235.80M (Peak 235.80M) | Time:00:01.20 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Seat insert
+Fra:211 Mem:235.83M (Peak 235.83M) | Time:00:01.20 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Seat detail.001
+Fra:211 Mem:235.87M (Peak 235.87M) | Time:00:01.20 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Seat insert.001
+Fra:211 Mem:235.90M (Peak 235.90M) | Time:00:01.20 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Cherry | hardwood bench surface
+Fra:211 Mem:235.92M (Peak 235.92M) | Time:00:01.20 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Cherry | apron
+Fra:211 Mem:235.94M (Peak 235.94M) | Time:00:01.20 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Cherry | brass inlay
+Fra:211 Mem:235.95M (Peak 235.95M) | Time:00:01.20 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Fitted planks
+Fra:211 Mem:235.95M (Peak 235.95M) | Time:00:01.20 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Fitted planks.001
+Fra:211 Mem:235.96M (Peak 235.96M) | Time:00:01.20 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Fitted planks.002
+Fra:211 Mem:235.96M (Peak 235.96M) | Time:00:01.20 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Fitted planks.003
+Fra:211 Mem:235.96M (Peak 235.96M) | Time:00:01.20 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Fitted planks.004
+Fra:211 Mem:235.96M (Peak 235.96M) | Time:00:01.20 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Mortise | endcap
+Fra:211 Mem:235.97M (Peak 235.97M) | Time:00:01.20 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Mortise | plug
+Fra:211 Mem:235.97M (Peak 235.97M) | Time:00:01.20 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Mortise | endcap.001
+Fra:211 Mem:235.98M (Peak 235.98M) | Time:00:01.20 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Mortise | plug.001
+Fra:211 Mem:235.98M (Peak 235.98M) | Time:00:01.20 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Mortise | endcap.002
+Fra:211 Mem:235.99M (Peak 235.99M) | Time:00:01.20 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Mortise | plug.002
+Fra:211 Mem:235.99M (Peak 235.99M) | Time:00:01.20 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Mortise | endcap.003
+Fra:211 Mem:236.00M (Peak 236.00M) | Time:00:01.20 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Mortise | plug.003
+Fra:211 Mem:236.01M (Peak 236.01M) | Time:00:01.20 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Glazed belly
+Fra:211 Mem:236.05M (Peak 236.05M) | Time:00:01.20 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Glazed foot
+Fra:211 Mem:236.09M (Peak 236.09M) | Time:00:01.20 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Rim
+Fra:211 Mem:236.12M (Peak 236.12M) | Time:00:01.20 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Rim | slip
+Fra:211 Mem:236.16M (Peak 236.16M) | Time:00:01.20 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Interior
+Fra:211 Mem:236.16M (Peak 236.16M) | Time:00:01.20 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Handle
+Fra:211 Mem:236.17M (Peak 236.17M) | Time:00:01.20 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Ferrule
+Fra:211 Mem:236.20M (Peak 236.20M) | Time:00:01.24 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Sable
+Fra:211 Mem:236.55M (Peak 236.55M) | Time:00:01.24 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Handle.001
+Fra:211 Mem:236.56M (Peak 236.56M) | Time:00:01.24 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Ferrule.001
+Fra:211 Mem:236.59M (Peak 236.59M) | Time:00:01.24 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Sable.001
+Fra:211 Mem:236.64M (Peak 236.64M) | Time:00:01.24 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Handle.002
+Fra:211 Mem:236.80M (Peak 236.80M) | Time:00:01.24 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Ferrule.002
+Fra:211 Mem:237.75M (Peak 237.75M) | Time:00:01.24 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Sable.002
+Fra:211 Mem:237.80M (Peak 237.80M) | Time:00:01.24 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Handle.003
+Fra:211 Mem:237.80M (Peak 237.80M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Ferrule.003
+Fra:211 Mem:238.45M (Peak 238.45M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Sable.003
+Fra:211 Mem:238.49M (Peak 238.49M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Handle.004
+Fra:211 Mem:238.50M (Peak 238.50M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Ferrule.004
+Fra:211 Mem:239.14M (Peak 239.14M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Sable.004
+Fra:211 Mem:239.19M (Peak 239.19M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Handle.005
+Fra:211 Mem:239.19M (Peak 239.19M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Ferrule.005
+Fra:211 Mem:239.23M (Peak 239.23M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Sable.005
+Fra:211 Mem:238.66M (Peak 239.23M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Handle.006
+Fra:211 Mem:238.82M (Peak 239.23M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Ferrule.006
+Fra:211 Mem:239.31M (Peak 239.31M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Sable.006
+Fra:211 Mem:239.36M (Peak 239.36M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Handle.007
+Fra:211 Mem:239.36M (Peak 239.36M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Ferrule.007
+Fra:211 Mem:239.40M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Sable.007
+Fra:211 Mem:238.83M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Porcelain pin.045
+Fra:211 Mem:238.83M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Handle.008
+Fra:211 Mem:238.84M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Ferrule.008
+Fra:211 Mem:238.84M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Porcelain pin.044
+Fra:211 Mem:238.86M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Porcelain pin.043
+Fra:211 Mem:238.93M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Porcelain pin.039
+Fra:211 Mem:238.91M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Porcelain pin.038
+Fra:211 Mem:238.93M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Porcelain pin.037
+Fra:211 Mem:238.93M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Porcelain pin.036
+Fra:211 Mem:238.98M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Porcelain pin.035
+Fra:211 Mem:238.98M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Porcelain pin.034
+Fra:211 Mem:238.99M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | PillRim | galleon
+Fra:211 Mem:238.99M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | GALLEON | enamel
+Fra:211 Mem:238.94M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Fleet | Yacht.001
+Fra:211 Mem:238.93M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Sable.008
+Fra:211 Mem:239.03M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Fleet | Galleon.002
+Fra:211 Mem:239.05M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Ink dish
+Fra:211 Mem:239.26M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Fleet | Canoe.001
+Fra:211 Mem:239.21M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Ink dish | inside
+Fra:211 Mem:239.22M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | non-slip foot
+Fra:211 Mem:239.23M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | B022 | Stud.006
+Fra:211 Mem:239.25M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | B022 | Stud.004
+Fra:211 Mem:239.29M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | B022 | Stud.003
+Fra:211 Mem:239.29M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Time notch.007
+Fra:211 Mem:239.31M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Time notch.006
+Fra:211 Mem:239.29M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Time notch.005
+Fra:211 Mem:239.30M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Time notch.004
+Fra:211 Mem:239.31M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Time notch.003
+Fra:211 Mem:239.35M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Time notch.002
+Fra:211 Mem:239.35M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Time notch.001
+Fra:211 Mem:239.35M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Time notch
+Fra:211 Mem:239.35M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Scale notch.007
+Fra:211 Mem:239.35M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Scale notch.006
+Fra:211 Mem:239.35M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Scale notch.005
+Fra:211 Mem:239.34M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Scale notch.004
+Fra:211 Mem:239.28M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Scale notch.003
+Fra:211 Mem:239.28M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | non-slip foot.001
+Fra:211 Mem:239.29M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Scale notch.002
+Fra:211 Mem:239.30M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Scale notch.001
+Fra:211 Mem:239.34M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Scale notch
+Fra:211 Mem:239.34M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | SIZE | enamel
+Fra:211 Mem:239.37M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Dictionary | Left typeset leaf
+Fra:211 Mem:239.39M (Peak 239.40M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Dictionary | Left signatures
+Fra:211 Mem:239.49M (Peak 239.49M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | non-slip foot.002
+Fra:211 Mem:239.51M (Peak 239.51M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Dictionary | Left endpaper
+Fra:211 Mem:239.58M (Peak 239.58M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | non-slip foot.003
+Fra:211 Mem:239.55M (Peak 239.58M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Dictionary | Left board
+Fra:211 Mem:239.64M (Peak 239.64M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Spine | rounded leather
+Fra:211 Mem:239.65M (Peak 239.65M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | plinth
+Fra:211 Mem:239.62M (Peak 239.65M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Spine | raised band.005
+Fra:211 Mem:239.68M (Peak 239.68M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | plinth trim
+Fra:211 Mem:239.65M (Peak 239.68M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Spine | raised band.004
+Fra:211 Mem:239.69M (Peak 239.69M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | swivel mount
+Fra:211 Mem:239.68M (Peak 239.69M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Spine | raised band.003
+Fra:211 Mem:239.75M (Peak 239.75M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Spine | raised band.002
+Fra:211 Mem:239.74M (Peak 239.75M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | turntable
+Fra:211 Mem:239.80M (Peak 239.80M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Spine | raised band.001
+Fra:211 Mem:239.85M (Peak 239.85M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Spine | raised band
+Fra:211 Mem:239.84M (Peak 239.85M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | tapered rear hood
+Fra:211 Mem:239.86M (Peak 239.86M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | shell gasket
+Fra:211 Mem:239.84M (Peak 239.86M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | cream housing
+Fra:211 Mem:239.84M (Peak 239.86M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Binding | silk bookmark
+Fra:211 Mem:239.85M (Peak 239.86M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | shadow recess
+Fra:211 Mem:239.87M (Peak 239.87M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Dictionary | Right typeset leaf
+Fra:211 Mem:239.89M (Peak 239.89M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | bevel lip
+Fra:211 Mem:239.91M (Peak 239.91M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | screen surround
+Fra:211 Mem:239.93M (Peak 239.93M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Dictionary | Right signatures
+Fra:211 Mem:239.99M (Peak 239.99M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | face gasket
+Fra:211 Mem:240.03M (Peak 240.03M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | glass
+Fra:211 Mem:240.07M (Peak 240.07M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | grille 01
+Fra:211 Mem:240.14M (Peak 240.14M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Dictionary | Right endpaper
+Fra:211 Mem:240.11M (Peak 240.14M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | grille 02
+Fra:211 Mem:240.14M (Peak 240.14M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | grille 03
+Fra:211 Mem:240.15M (Peak 240.15M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Dictionary | Right board
+Fra:211 Mem:240.18M (Peak 240.18M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | grille 04
+Fra:211 Mem:240.18M (Peak 240.18M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Cover | ornament.001
+Fra:211 Mem:240.25M (Peak 240.25M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | grille 05
+Fra:211 Mem:240.22M (Peak 240.25M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Cover | ornament
+Fra:211 Mem:240.28M (Peak 240.28M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | grille 06
+Fra:211 Mem:240.27M (Peak 240.28M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Cover | gilt upright.003
+Fra:211 Mem:240.29M (Peak 240.29M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | strip
+Fra:211 Mem:240.32M (Peak 240.32M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Cover | gilt upright.002
+Fra:211 Mem:240.33M (Peak 240.33M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | dial 1 trim 0
+Fra:211 Mem:240.33M (Peak 240.33M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Cover | gilt upright.001
+Fra:211 Mem:240.39M (Peak 240.39M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Cover | gilt upright
+Fra:211 Mem:240.44M (Peak 240.44M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Cover | gilt edge.003
+Fra:211 Mem:240.39M (Peak 240.44M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | dial 1 trim 1
+Fra:211 Mem:240.46M (Peak 240.46M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Cover | gilt edge.002
+Fra:211 Mem:240.51M (Peak 240.51M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Cover | gilt edge.001
+Fra:211 Mem:240.46M (Peak 240.51M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | dial 1 trim 2
+Fra:211 Mem:240.53M (Peak 240.53M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Cover | gilt edge
+Fra:211 Mem:240.59M (Peak 240.59M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Cover | fleuron.003
+Fra:211 Mem:240.57M (Peak 240.59M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | dial 1 trim 3
+Fra:211 Mem:240.54M (Peak 240.59M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Cover | fleuron.002
+Fra:211 Mem:240.62M (Peak 240.62M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Cover | fleuron.001
+Fra:211 Mem:240.63M (Peak 240.63M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | dial index
+Fra:211 Mem:240.61M (Peak 240.63M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Cover | fleuron
+Fra:211 Mem:240.64M (Peak 240.64M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | dial 2 trim 0
+Fra:211 Mem:240.64M (Peak 240.64M) | Time:00:01.25 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Keyboard | status
+Fra:211 Mem:240.72M (Peak 240.72M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Keyboard | num lock
+Fra:211 Mem:240.71M (Peak 240.72M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | dial 2 trim 1
+Fra:211 Mem:240.71M (Peak 240.72M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Keypad | +
+Fra:211 Mem:240.78M (Peak 240.78M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Keypad | .
+Fra:211 Mem:240.79M (Peak 240.79M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Keypad | 0
+Fra:211 Mem:240.81M (Peak 240.81M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Keypad | 3
+Fra:211 Mem:240.87M (Peak 240.87M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Keypad | 2
+Fra:211 Mem:240.88M (Peak 240.88M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Keypad | 1
+Fra:211 Mem:240.83M (Peak 240.88M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | dial 2 trim 2
+Fra:211 Mem:240.83M (Peak 240.88M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Keypad | 6
+Fra:211 Mem:240.86M (Peak 240.88M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Keypad | 5
+Fra:211 Mem:240.87M (Peak 240.88M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Keypad | 4
+Fra:211 Mem:240.93M (Peak 240.93M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Keypad | 9
+Fra:211 Mem:240.95M (Peak 240.95M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Keypad | 8
+Fra:211 Mem:241.00M (Peak 241.00M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Keypad | 7
+Fra:211 Mem:241.02M (Peak 241.02M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Macro key | F10
+Fra:211 Mem:240.97M (Peak 241.02M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Macro key | F09
+Fra:211 Mem:240.96M (Peak 241.02M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | dial 2 trim 3
+Fra:211 Mem:240.99M (Peak 241.02M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Macro key | F08
+Fra:211 Mem:241.05M (Peak 241.05M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Macro key | F07
+Fra:211 Mem:241.07M (Peak 241.07M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Macro key | F06
+Fra:211 Mem:241.13M (Peak 241.13M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Macro key | F05
+Fra:211 Mem:241.14M (Peak 241.14M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Macro key | F04
+Fra:211 Mem:241.09M (Peak 241.14M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Macro key | F03
+Fra:211 Mem:241.10M (Peak 241.14M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | dial index.001
+Fra:211 Mem:241.13M (Peak 241.14M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Macro key | F02
+Fra:211 Mem:241.15M (Peak 241.15M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Macro key | F01
+Fra:211 Mem:241.18M (Peak 241.18M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | Fn
+Fra:211 Mem:241.16M (Peak 241.18M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | power recess
+Fra:211 Mem:241.17M (Peak 241.18M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | Ctrl.001
+Fra:211 Mem:241.19M (Peak 241.19M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | power switch
+Fra:211 Mem:241.20M (Peak 241.20M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | Alt.001
+Fra:211 Mem:241.21M (Peak 241.21M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | pilot bezel
+Fra:211 Mem:241.23M (Peak 241.23M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | Space
+Fra:211 Mem:241.26M (Peak 241.26M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | Alt
+Fra:211 Mem:241.30M (Peak 241.30M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | Ctrl
+Fra:211 Mem:241.28M (Peak 241.30M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | pilot light
+Fra:211 Mem:241.28M (Peak 241.30M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | Shift.001
+Fra:211 Mem:241.34M (Peak 241.34M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | /
+Fra:211 Mem:241.35M (Peak 241.35M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | air intake
+Fra:211 Mem:241.36M (Peak 241.36M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | .
+Fra:211 Mem:241.41M (Peak 241.41M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | ,
+Fra:211 Mem:241.44M (Peak 241.44M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | M
+Fra:211 Mem:241.42M (Peak 241.44M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | N
+Fra:211 Mem:241.43M (Peak 241.44M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | air intake.001
+Fra:211 Mem:241.44M (Peak 241.44M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | B
+Fra:211 Mem:241.48M (Peak 241.48M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | V
+Fra:211 Mem:241.51M (Peak 241.51M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | C
+Fra:211 Mem:241.53M (Peak 241.53M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | X
+Fra:211 Mem:241.51M (Peak 241.53M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | air intake.002
+Fra:211 Mem:241.51M (Peak 241.53M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | Z
+Fra:211 Mem:241.57M (Peak 241.57M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | Shift
+Fra:211 Mem:241.55M (Peak 241.57M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | air intake.003
+Fra:211 Mem:241.56M (Peak 241.57M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | Enter
+Fra:211 Mem:241.59M (Peak 241.59M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | '
+Fra:211 Mem:241.63M (Peak 241.63M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | ;
+Fra:211 Mem:241.61M (Peak 241.63M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | air intake.004
+Fra:211 Mem:241.61M (Peak 241.63M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | L
+Fra:211 Mem:241.65M (Peak 241.65M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | K
+Fra:211 Mem:241.69M (Peak 241.69M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | J
+Fra:211 Mem:241.67M (Peak 241.69M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | air intake.005
+Fra:211 Mem:241.70M (Peak 241.70M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | H
+Fra:211 Mem:241.72M (Peak 241.72M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | G
+Fra:211 Mem:241.72M (Peak 241.72M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | F
+Fra:211 Mem:241.72M (Peak 241.72M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | air intake.006
+Fra:211 Mem:241.77M (Peak 241.77M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | D
+Fra:211 Mem:241.80M (Peak 241.80M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | S
+Fra:211 Mem:241.78M (Peak 241.80M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | air intake.007
+Fra:211 Mem:241.78M (Peak 241.80M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | A
+Fra:211 Mem:241.82M (Peak 241.82M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | Lock
+Fra:211 Mem:241.86M (Peak 241.86M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | Del
+Fra:211 Mem:241.84M (Peak 241.86M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | air intake.008
+Fra:211 Mem:241.85M (Peak 241.86M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | ]
+Fra:211 Mem:241.89M (Peak 241.89M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | [
+Fra:211 Mem:241.89M (Peak 241.89M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | P
+Fra:211 Mem:241.90M (Peak 241.90M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | CRT | air intake.009
+Fra:211 Mem:241.90M (Peak 241.90M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | O
+Fra:211 Mem:241.95M (Peak 241.95M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | I
+Fra:211 Mem:241.94M (Peak 241.95M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Keyboard | outer casing
+Fra:211 Mem:241.96M (Peak 241.96M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | U
+Fra:211 Mem:241.96M (Peak 241.96M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Keyboard | switch well
+Fra:211 Mem:241.99M (Peak 241.99M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | ESC
+Fra:211 Mem:241.99M (Peak 241.99M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | Y
+Fra:211 Mem:242.01M (Peak 242.01M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | 1
+Fra:211 Mem:242.03M (Peak 242.03M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | T
+Fra:211 Mem:242.04M (Peak 242.04M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | 2
+Fra:211 Mem:242.06M (Peak 242.06M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | R
+Fra:211 Mem:242.08M (Peak 242.08M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | 3
+Fra:211 Mem:242.09M (Peak 242.09M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | E
+Fra:211 Mem:242.10M (Peak 242.10M) | Time:00:01.26 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | 4
+Fra:211 Mem:242.12M (Peak 242.12M) | Time:00:01.27 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | W
+Fra:211 Mem:242.14M (Peak 242.14M) | Time:00:01.27 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | 5
+Fra:211 Mem:242.15M (Peak 242.15M) | Time:00:01.27 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | Q
+Fra:211 Mem:242.17M (Peak 242.17M) | Time:00:01.27 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | 6
+Fra:211 Mem:242.18M (Peak 242.18M) | Time:00:01.27 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | Tab
+Fra:211 Mem:242.18M (Peak 242.18M) | Time:00:01.27 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | 7
+Fra:211 Mem:242.21M (Peak 242.21M) | Time:00:01.27 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | Back
+Fra:211 Mem:242.23M (Peak 242.23M) | Time:00:01.27 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | 8
+Fra:211 Mem:242.24M (Peak 242.24M) | Time:00:01.27 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | =
+Fra:211 Mem:242.24M (Peak 242.24M) | Time:00:01.27 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | 9
+Fra:211 Mem:242.27M (Peak 242.27M) | Time:00:01.27 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | -
+Fra:211 Mem:242.28M (Peak 242.28M) | Time:00:01.27 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Synchronizing object | Key | 0
+Fra:211 Mem:242.30M (Peak 242.30M) | Time:00:01.27 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Initializing
+Fra:211 Mem:242.29M (Peak 242.30M) | Time:00:01.27 | Mem:0.00M, Peak:0.00M | 03 • Plane and direction, ViewLayer | Updating Images | Loading B033 | Full exposure v6
+Fra:211 Mem:245.82M (Peak 252.85M) | Time:00:01.37 | Mem:3.52M, Peak:3.52M | 03 • Plane and direction, ViewLayer | Waiting for render to start
+Fra:211 Mem:245.82M (Peak 252.85M) | Time:00:01.38 | Mem:3.52M, Peak:3.52M | 03 • Plane and direction, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:211 Mem:245.82M (Peak 252.85M) | Time:00:01.38 | Mem:3.52M, Peak:3.52M | 03 • Plane and direction, ViewLayer | Updating Scene
+Fra:211 Mem:245.82M (Peak 252.85M) | Time:00:01.38 | Mem:3.52M, Peak:3.52M | 03 • Plane and direction, ViewLayer | Updating Shaders
+Fra:211 Mem:245.97M (Peak 252.85M) | Time:00:01.38 | Mem:3.58M, Peak:3.58M | 03 • Plane and direction, ViewLayer | Updating Procedurals
+Fra:211 Mem:245.97M (Peak 252.85M) | Time:00:01.38 | Mem:3.58M, Peak:3.58M | 03 • Plane and direction, ViewLayer | Updating Background
+Fra:211 Mem:245.97M (Peak 252.85M) | Time:00:01.38 | Mem:3.58M, Peak:3.58M | 03 • Plane and direction, ViewLayer | Updating Camera
+Fra:211 Mem:245.97M (Peak 252.85M) | Time:00:01.38 | Mem:3.58M, Peak:3.58M | 03 • Plane and direction, ViewLayer | Updating Meshes Flags
+Fra:211 Mem:245.97M (Peak 252.85M) | Time:00:01.38 | Mem:3.58M, Peak:3.58M | 03 • Plane and direction, ViewLayer | Updating Objects
+Fra:211 Mem:245.97M (Peak 252.85M) | Time:00:01.38 | Mem:3.58M, Peak:3.58M | 03 • Plane and direction, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:211 Mem:246.13M (Peak 252.85M) | Time:00:01.38 | Mem:3.73M, Peak:3.73M | 03 • Plane and direction, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:211 Mem:246.13M (Peak 252.85M) | Time:00:01.38 | Mem:3.73M, Peak:3.73M | 03 • Plane and direction, ViewLayer | Updating Particle Systems
+Fra:211 Mem:246.13M (Peak 252.85M) | Time:00:01.38 | Mem:3.73M, Peak:3.73M | 03 • Plane and direction, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:211 Mem:246.13M (Peak 252.85M) | Time:00:01.38 | Mem:3.73M, Peak:3.73M | 03 • Plane and direction, ViewLayer | Updating Meshes
+Fra:211 Mem:250.14M (Peak 252.85M) | Time:00:01.40 | Mem:3.73M, Peak:3.73M | 03 • Plane and direction, ViewLayer | Updating Mesh | Computing attributes
+Fra:211 Mem:251.91M (Peak 252.85M) | Time:00:01.41 | Mem:3.76M, Peak:3.76M | 03 • Plane and direction, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:211 Mem:251.85M (Peak 252.85M) | Time:00:01.42 | Mem:5.44M, Peak:5.44M | 03 • Plane and direction, ViewLayer | Updating Scene BVH | Building
+Fra:211 Mem:251.86M (Peak 252.85M) | Time:00:01.42 | Mem:5.44M, Peak:5.44M | 03 • Plane and direction, ViewLayer | Updating Scene BVH | Building BVH
+Fra:211 Mem:251.86M (Peak 252.85M) | Time:00:01.42 | Mem:13.46M, Peak:13.46M | 03 • Plane and direction, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:211 Mem:251.86M (Peak 252.85M) | Time:00:01.58 | Mem:21.35M, Peak:29.36M | 03 • Plane and direction, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:211 Mem:251.86M (Peak 252.85M) | Time:00:01.58 | Mem:21.35M, Peak:29.36M | 03 • Plane and direction, ViewLayer | Updating Mesh | Computing normals
+Fra:211 Mem:263.79M (Peak 263.79M) | Time:00:01.59 | Mem:21.35M, Peak:29.36M | 03 • Plane and direction, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:211 Mem:263.79M (Peak 263.79M) | Time:00:01.59 | Mem:33.28M, Peak:33.28M | 03 • Plane and direction, ViewLayer | Updating Objects Flags
+Fra:211 Mem:263.79M (Peak 263.79M) | Time:00:01.59 | Mem:33.28M, Peak:33.28M | 03 • Plane and direction, ViewLayer | Updating Primitive Offsets
+Fra:211 Mem:263.79M (Peak 263.79M) | Time:00:01.59 | Mem:33.28M, Peak:33.28M | 03 • Plane and direction, ViewLayer | Updating Images
+Fra:211 Mem:263.79M (Peak 263.79M) | Time:00:01.59 | Mem:33.28M, Peak:33.28M | 03 • Plane and direction, ViewLayer | Updating Camera Volume
+Fra:211 Mem:263.79M (Peak 263.79M) | Time:00:01.59 | Mem:33.28M, Peak:33.28M | 03 • Plane and direction, ViewLayer | Updating Lookup Tables
+Fra:211 Mem:263.79M (Peak 263.79M) | Time:00:01.59 | Mem:33.37M, Peak:33.37M | 03 • Plane and direction, ViewLayer | Updating Lights
+Fra:211 Mem:263.79M (Peak 263.79M) | Time:00:01.59 | Mem:33.37M, Peak:33.37M | 03 • Plane and direction, ViewLayer | Updating Lights | Computing tree
+Fra:211 Mem:277.11M (Peak 286.86M) | Time:00:02.45 | Mem:46.69M, Peak:46.69M | 03 • Plane and direction, ViewLayer | Updating Integrator
+Fra:211 Mem:277.11M (Peak 286.86M) | Time:00:02.45 | Mem:46.69M, Peak:46.69M | 03 • Plane and direction, ViewLayer | Updating Film
+Fra:211 Mem:277.12M (Peak 286.86M) | Time:00:02.45 | Mem:46.61M, Peak:46.69M | 03 • Plane and direction, ViewLayer | Updating Lookup Tables
+Fra:211 Mem:277.12M (Peak 286.86M) | Time:00:02.45 | Mem:46.69M, Peak:46.69M | 03 • Plane and direction, ViewLayer | Updating Baking
+Fra:211 Mem:277.12M (Peak 286.86M) | Time:00:02.45 | Mem:46.69M, Peak:46.69M | 03 • Plane and direction, ViewLayer | Updating Device | Writing constant memory
+Fra:211 Mem:277.13M (Peak 286.86M) | Time:00:02.45 | Mem:46.69M, Peak:46.69M | 03 • Plane and direction, ViewLayer | Sample 0/3
+Fra:211 Mem:291.20M (Peak 291.20M) | Time:00:08.05 | Remaining:00:11.18 | Mem:60.76M, Peak:60.76M | 03 • Plane and direction, ViewLayer | Sample 1/3
+Fra:211 Mem:305.27M (Peak 333.39M) | Time:00:16.97 | Mem:60.76M, Peak:60.76M | 03 • Plane and direction, ViewLayer | Sample 3/3
+Fra:211 Mem:305.27M (Peak 333.39M) | Time:00:16.97 | Mem:60.76M, Peak:60.76M | 03 • Plane and direction, ViewLayer | Finished
+Saved: '/home/hatch/workspace/projects/section-zero-blender/draft/u3/c01/still_0211.png'
+Time: 00:17.29 (Saving: 00:00.29)
+
+
+Blender quit

@@ -1,0 +1,15 @@
+pin script stale: True unit3-build/compare_gen_u3.py
+pin input unit3-build/spec/arrows.json stale
+pin input unit3-build/spec/boats_map.json fresh
+pin input unit3-build/spec/intended-differences.json stale
+pin input unit3-build/spec/leaders.json fresh
+pin input unit3-build/spec/sets.json fresh
+manifest input draft/draft_core.py fresh
+manifest input draft/draft_preset.py fresh
+manifest input kit/assets/dictionary.blend fresh
+manifest input kit/assets/grid.blend fresh
+manifest input kit/render_preset.py fresh
+manifest input kit/workshop_set.blend fresh
+manifest input unit3-build/assets/u3_props.blend stale
+blend sha 08698d12057a manifest 08698d12057a
+frames 281
