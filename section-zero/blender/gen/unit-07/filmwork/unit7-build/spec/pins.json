@@ -1,0 +1,34 @@
+{
+  "source": "bacdf3fbc06d7433508af26175bf668b15b61261db2342b544bab4eb187c8ebb",
+  "filmwork": {
+    "concept_space.py": "f0577c5f4c7162604349c713d8ac59f89bd84ccff571279c308ef770f04a3040",
+    "concept-space.json": "88567d13019dfae028710bb4679c30fdac5a775854b818bab64af23094001cab",
+    "sources/Concepts.blend": "77d76ca1a26340f066a7a0d80c66eb587a54ee4d4c0096279fe182ec25a669a3",
+    "kit/assets/grid.blend": "d778f7bafb9ce1e640eef2d0203872a97ae6777615951b0ea1abda72e2b8de3c"
+  },
+  "unit6": "233558cb76b5e2a71e168fc545ee222d02f9e2b8",
+  "entrance": 2346,
+  "return": 1961,
+  "requires": [
+    "sources/fleet06.blend",
+    "homes06.py",
+    "hubgrid.py",
+    "fleet.py",
+    "unit6-build/continuity.json"
+  ],
+  "forbid": [
+    "decorative leaders",
+    "init from incoming spec/entrance.json",
+    "overlay"
+  ],
+  "rig": {
+    "sources/fleet06.blend": "665f8cac3e8b388f36fbf6474c53d1d66ccdd6cdbc682a9be7ad50cf88011f4f",
+    "homes06.py": "9ea2c9f66e299993d98460789ef15a933724f25f06f3988df4f4f74e6ab7148a",
+    "hubgrid.py": "ea4d4724f71369896305211117fa59924d66616253f338786c32cbe2b38a96ee",
+    "fleet.py": "112c7a680296ef9f78e3d69b8cfef07e385a4d3dc360c4e094b30e1858544051",
+    "unit6-build/continuity.json": "66b0569bce2f69e4d322ad2ec7e1a9110799b261fc26552f9abfc4b207010cee",
+    "unit6-build/Picture-06-GEN.blend": "1e2c5cb7a8632d06b8de5bf9888b8b325e0777570968cfa9220fbad2f17881a4",
+    "concept_space.py": "f0577c5f4c7162604349c713d8ac59f89bd84ccff571279c308ef770f04a3040",
+    "continuity06.py": "09e913f348d72b5066594ce813812ba1c4b70ffeae89b2769114cdc4a5372702"
+  }
+}
