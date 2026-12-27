@@ -116,5 +116,48 @@
    "unit": "R5 04",
    "local_or_joined_frame": 871
   }
- ]
+ ],
+ "r5_timing": [
+  [
+   0,
+   0
+  ],
+  [
+   67.24,
+   67.24
+  ],
+  [
+   68.27,
+   68.67
+  ],
+  [
+   68.73,
+   69.13
+  ],
+  [
+   69.6,
+   70.8
+  ],
+  [
+   70,
+   71.2
+  ],
+  [
+   70.94,
+   72.54
+  ],
+  [
+   84.76,
+   86.36
+  ],
+  [
+   89.5,
+   93.9
+  ],
+  [
+   105.4,
+   109.8
+  ]
+ ],
+ "r5_notes": "Seconds in R4 to seconds in R5. Extend two comparisons and one orbit. No speech stretching. See Originals/spacing.py."
 }

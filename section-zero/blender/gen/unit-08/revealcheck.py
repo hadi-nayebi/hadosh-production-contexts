@@ -88,6 +88,7 @@ def gather(start):
         return json.loads((specs/(name+'.json')).read_text(encoding='utf-8'))
     mp=load('map')
     rail=load('camera')['reveal']
+    rail.update(json.loads(sc['delivery_rail']))
     timing=load('timing')
     entrance=load('entrance')
     center=V(entrance['origin'])
@@ -308,7 +309,7 @@ def survey(raw):
     side=span(*rail['side'])
     back=span(*rail['return'])
     end=data[-1]
-    check(data[0]['f']<=at(72.) and len(data)==end['f']-data[0]['f']+1,
+    check(data[0]['f']<=at(raw['cues']['B082.2'][-1]['start']) and len(data)==end['f']-data[0]['f']+1,
           'Include the end of the plural comparison and the full pullback')
     shape=report['sphere']
     check(shape['count']==shape['expected'] and shape['radial_error']<2.e-5 and shape['contraction_drift']<2.e-5,
@@ -485,10 +486,9 @@ def survey(raw):
     check(max(abs(motion['side_axis_deg'][k]-90.) for k in ('min','max'))<.05,'Missing the orthogonal view')
     for k in ('side_hub_motion','side_mean_motion'):within(motion[k],.02,'Drift during the locked side view')
     check(motion['depth_delta']['min']>=-.0001,'The common origin moves backwards')
-    # The perspective orbit eases beyond the side framing before it locks.
-    # Bound that small settling move separately from the monotone return.
+    # The common origin must land monotonically, within subpixel noise.
     motion['side_settle_px']=round(orbit[-1]['hub'][0]-min(r['hub'][0] for r in orbit),4)
-    check(motion['side_settle_px']<10. and motion['orbit_hub_x_delta']['max']<1.,
+    check(motion['side_settle_px']<.02 and motion['orbit_hub_x_delta']['max']<.02 and motion['hub_speed']['max']<4.,
           'Excess travel before the side lock')
     within(motion['rotation_deg_s'],30.,'Abrupt change of camera heading')
     within(motion['rotation_change_deg_s2'],45.,'Abrupt camera acceleration')
@@ -540,7 +540,7 @@ def survey(raw):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output',type=Path,help='Save a portable JSON report to this path.')
-    parser.add_argument('--start',type=int,default=2150,help='Frame to start the pullback survey.')
+    parser.add_argument('--start',type=int,default=2198,help='Frame to start the pullback survey.')
     args=parser.parse_args(sys.argv[sys.argv.index('--')+1:])
     result=survey(gather(args.start))
     args.output.parent.mkdir(exist_ok=True,parents=True)

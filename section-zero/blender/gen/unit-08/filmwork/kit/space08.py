@@ -21,7 +21,23 @@ def projected(t):
 def source_time(t):
  if t>=edits[-1][1]:return t-edits[-1][1]+edits[-1][0]
  return sample(t,[(y,x)for x,y in edits],False)
-def secframe(t):return round(projected(t)*30)+1
+# All earlier authored events stay in their own time domains. Only the final
+# key insertion moves them onto the picture clock. Preserve exact frame ties
+# on the constant-offset parts of the edit, including Python's even rounding.
+timing5=B.spec(str(S),'edit')['r5_timing']
+def remap(t,pairs):
+ if t<=pairs[0][0]:return t
+ if t>=pairs[-1][0]:return t+round(pairs[-1][1]-pairs[-1][0],8)
+ a,b=pairs[bisect_right([r[0] for r in pairs],t)-1:][:2]
+ return t+round(a[1]-a[0],8) if abs(a[1]-a[0]-b[1]+b[0])<1e-8 else sample(t,pairs,False)
+def r5_time(t):return remap(t,timing5)
+def undo_r5_time(t):return remap(t,[(y,x) for x,y in timing5])
+def baseff(t):return round(t*30)+1
+def r5ff(t):
+ offset=(r5_time(t)-t)*30
+ if abs(offset-round(offset))<1e-7:return baseff(t)+round(offset)
+ return baseff(r5_time(t))
+def secframe(t):return r5ff(projected(t))
 def film(t):return at(source_time(t))
 def interp(a,b,x):return a+(b-a)*x
 def clamp(v):return max(0.,min(1.,v))

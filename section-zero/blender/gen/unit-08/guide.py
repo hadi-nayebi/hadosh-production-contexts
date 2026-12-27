@@ -15,15 +15,15 @@ def assemble():
  ("4", "Uniform reach and lit tips","Widen. Clear names, let the tips define the sphere and thin out the shafts.","sphere08.density"),
  ("5–6", "One number, then two, then three","Recall the same canoe in three earlier views. Follow the moving sample to 12,288, then give three illustrated coordinates their own axes.","memories08.make, reveal08.number_lines"),
  ("7", "Cone heads to points","Back up to show the shell. Let three ghost lines meet their own tips.","sphere08.stars, reveal08.number_lines"),
- ("7–8", "A point and an incomplete path","Approach the pale point. Reveal the dotted thread and a brief fan. Stop the thread before the center.","reveal08.thread"),
+ ("7–8", "A point and an incomplete path","Follow the pale point into a partial curve. Open two small maps where it passes. Leave the beginning of the journey unseen.","interior08.make"),
  ("8–9", "Tilt toward the horizon","Descend into a grazing view. Surface ink replaces the point field.","view08.path, sphere08.surface"),
  ("9", "Settlement and person neighborhoods","Read along the bending bands as they pass. Keep the surface smooth.","cartography08._labels"),
- ("10–11", "man → woman, brother → sister, king → queen","Lift from the registered print. Follow the horizon from one branching origin to the next.","lessons08.flower"),
+ ("10–11", "man → woman, brother → sister, king → queen","Lift from the printed word. Let eight bearings bend out from its own grid. Only the two named words receive labels.","lessons08.flower"),
  ("11–12", "Three pink steps, then gender","Rise and reframe all three. Let the names clear and give their shared direction room.","lessons08.comparisons"),
- ("12–13", "boat → boats, house → houses, then plurality","Frame both plural sites together. Show the steeper mint steps one after another.","lessons08.flower, lessons08.comparisons"),
+ ("12–13", "boat → boats, house → houses, then plurality","Let the boat comparison settle before house opens. Let the two matching steps register before naming plurality.","lessons08.flower, lessons08.comparisons"),
  ("13", "Return to the full sphere","Back away until the whole sphere fits. Leave its thirteen original tips lit while the other lights subside.","sphere08.stars, reveal08.inherit"),
  ("14", "Apparent origin","Trace the thirteen tips back to the hub. Reveal a horizontal grid and hold the local map through the boat reminder.","reveal08.inherit"),
- ("15–16", "True origin and live magnifier","Leave the local origin on one arc. Magnify the spread for two seconds from the same live frame. Establish the distant origin before the gold arrow.","reveal08.inherit, reveal08.magnifier"),
+ ("15–16", "True origin and live magnifier","Spend 7.54 seconds turning from the local origin to the side view. Magnify the spread for two seconds from the same live frame. Establish the distant origin before the gold arrow.","reveal08.inherit, reveal08.magnifier"),
  ("16", "What the words share","Recall boatness, then relight the original boat, house and sport arrows in spoken order. Start the gold arrow as the question opens.","reveal08.inherit, reveal08.languages"),
  ("16", "Gold mean","Allow the gold arrow to reach the average of the thirteen tips before naming the shared direction.","reveal08.languages"),
  ("17", "English at the common language origin","Name English at the gold tip. Hold the grid and camera steady. The boat stays in place for B083.","reveal08.languages, continuity.py")]
@@ -49,7 +49,7 @@ def assemble():
    'B079.3':['number?','three.','GPT-3','numbers','word.','line,'],
    'B079.4':['point,'],'B079.5':['path','dimensions.','begins,','way,'],
    'B079.6':['looking,','later.'],'B080.1':['woman.','sister.'],
-   'B082.1':['step.'],'B082.2':['too.','houses:'],
+   'B082.1':['step.'],'B082.2':['too.','boats,','houses:'],
    'B082.5':['concepts.'],'B082.6':['boats,','away,'],'B082.6a':['boatness.','sport'],'B082.8':['English.']}.get(k,[])
   parts=[];tmp=[]
   for w in ws:
@@ -68,7 +68,7 @@ def assemble():
     body=line[:cut]+'\n'+line[cut+1:]
    subs.append(f'{len(subs)+1}\n{code(t0,",")} --> {code(t1,",")}\n{body}\n')
  (out/'Transcript.md').write_text('\n'.join(text)+'\n')
- (out/'Direction-Unit-08-R4.srt').write_text('\n'.join(subs)+'\n')
+ (out/'Direction-Unit-08-R5.srt').write_text('\n'.join(subs)+'\n')
  for f,fields,r in [('Cues','cue first_frame last_frame frames start_sec stop_sec board_page narration subject camera_and_action control',rows),('Words','cue word start_sec end_sec frame cue_offset',words)]:
   with (out/(f+'.csv')).open('w',newline='') as h:
    wr=csv.writer(h);wr.writerow(fields.split());wr.writerows(r)

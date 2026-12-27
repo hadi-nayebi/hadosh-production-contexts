@@ -6,7 +6,7 @@ music08.flac. Python 3.11+, NumPy and FFmpeg with ffprobe are required.
 
     python3 mix08.py                         # fresh mix from supplied FLAC
     python3 mix08.py --verify                # recompute and compare
-    python3 mix08.py --verify --film R4.mp4  # also check the encoded sound
+    python3 mix08.py --verify --film R5.mp4  # also check the encoded sound
 
 To change duration, align the voice and timing first, then extract a fresh
 excerpt using the original private workshop-underscore.mp3, in a clean copy.

@@ -41,7 +41,7 @@ def pchip(rows,t):
  return [a[j]+(b[j]-a[j])*ease(f)+dt*f*(1-f)*((1-f)*tangent(i,j)-f*tangent(i+1,j)) for j in range(1,len(a))]
 flight=[[frame(t),*p] for t,*p in rail['flight_sec_longitude_latitude_altitude_pitch_bank_lens']]
 depth_rail=rail['reveal']
-def ff(s):return round(s*30)+1
+def ff(s):return r5ff(s)
 reveal=[[ff(t)]for k in ('hold','orbit','side','return')for t in depth_rail[k]]+[[sc.frame_end]]
 def lift(t,a,b,part=.216):
  # Integral of a cosine acceleration, constant speed, cosine braking path.
@@ -51,7 +51,12 @@ def lift(t,a,b,part=.216):
  if v>1.-part:return 1.-lo(1-v)
  return (v-.5*part)/(1-part)
 def depth(t):
- a,b=depth_rail['orbit'];return ramp(t,a+.25,b)
+ # Grow the visible origin in proportion to camera distance. The old
+ # independent ramp overshot the final position and slid back on screen.
+ a,b=depth_rail['orbit'];v=ramp(t,a+.25,b)
+ d0=depth_rail['local_depth'];d1=depth_rail['side_depth']
+ d=math.exp(interp(math.log(d0),math.log(d1),ramp(t,a,b)))
+ return (d/d1)*v/(.30+.70*v)
 def land(fo):
  u,v,h,p,b,l=pchip(flight,fo)
  Q=W@rot('Y',u)@rot('X',-v);pos=Q@(Z*(1+h))
@@ -81,7 +86,7 @@ def pose(t):
   y=360+f*v.y/(2*d-v.z)
   y=interp(y,k['finish_centroid'][1],b)
  return Q@V(((640-x)*d/f,(y-360)*d/f,d)),Q,35.
-def approach(fo):return pose((fo-1)/30)
+def approach(fo):return pose(undo_r5_time((fo-1)/30))
 def travel():
  last=None
  def add(f,p,Q,l):

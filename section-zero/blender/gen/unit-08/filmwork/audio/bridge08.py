@@ -4,8 +4,8 @@
 Run beside mix08.py (same requirements and relative Unit 8 paths).
 python3 bridge08.py /path/to/unit7/audio-work /new/path/check-7-8.wav
 
-Unit 7 R2 and R3 contain the same 1.21 s fade on a dialogue-free tail.
-In this copy, bridge its level to the incoming music instead. Remove the
+Unit 7 R2–R4 share a 1.21 s fade. In R4 the voice ends inside it.
+Keep every voiced sample intact, bridge the exposed music and remove the
 standalone start fade on Unit 8. Keep the natural samples and all speech.
 """
 import argparse
@@ -38,7 +38,10 @@ def main():
     n=len(prev)
     fade=round(SR*info['fade_out'])
     require(n==FIRST-info['source_first_sample']==len(prev_v),'Different predecessor length')
-    require(not np.any(prev_v[-fade:]),'Expected dialogue-free end of Unit 7')
+    active=np.flatnonzero(np.any(prev_v[-fade:]!=0,axis=1))
+    # Preserve even low-level word decay and the next 10 ms of original mix.
+    protect=int(active[-1])+1+SR//100 if active.size else 0
+    require(protect<round(.20*SR),'Voice too close to this music transition')
     music7=pcm(oldmusic)
     music8=pcm(BED)
     handle=len(music7)-n
@@ -65,6 +68,10 @@ def main():
     peak=-12.20
     curve=d7+(peak-d7)*blend((t+1.21)/.71)+(d8-peak)*blend((t+.40)/.31)
     start=music7[cut:n].astype(np.float64)/32768.*10.**(curve[:,None]/20.)
+    if protect:
+        # Restore the score after the last word with a 150 ms cosine blend.
+        progress=blend((np.arange(fade)-protect)/(.15*SR))[:,None]
+        start=prev[cut:]+progress*(start-prev[cut:])
     require(np.max(np.abs(prev[cut]-start[0]))<1/32768., 'Mismatched starting gain')
     prev[cut:]=start
     joined=np.concatenate((prev,mix8),axis=0)
@@ -78,7 +85,7 @@ def main():
         result=check_levels(work)
         original=pcm(OUT,'f32le')
         verify=pcm(work,'f32le')
-        require(np.array_equal(verify[:cut],pcm(a.prior/'Unit-07.wav','f32le')[:cut]),
+        require(np.array_equal(verify[:cut+protect],pcm(a.prior/'Unit-07.wav','f32le')[:cut+protect]),
                 'Premature Unit 7 change')
         require(np.array_equal(verify[n+ramp:],original[ramp:]), 'Unit 8 edit beyond the standalone fade')
         a.output.parent.mkdir(parents=True,exist_ok=True)
@@ -86,7 +93,7 @@ def main():
             while b:=wav.read(2**20):
                 out.write(b)
     result.update(first_unit8_sample=n,joined_samples=len(joined),verified_handle=handle,
-                  changed_range_half_open=[cut,n+ramp],prior_end_gain_db=round(float(d7),4),
+                  protected_in_fade=protect,changed_range_half_open=[cut+protect,n+ramp],prior_end_gain_db=round(float(d7),4),
                   incoming_gain_db=round(float(d8),4),rms_250ms_dbfs_from_minus_1s=rms,
                   sha256=digest(a.output))
     print(json.dumps(result,indent=1))

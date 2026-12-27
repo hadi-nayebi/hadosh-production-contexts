@@ -12,7 +12,7 @@ s.render.use_persistent_data=True
 s.render.image_settings.color_depth='8'
 s.render.image_settings.color_mode='RGB'
 s.render.image_settings.compression=12
-assert s.frame_end==3162 and s.cycles.samples==3 and s.render.resolution_percentage==100
+assert s.frame_end==3294 and s.cycles.samples==3 and s.render.resolution_percentage==100
 assert pathlib.Path(bpy.data.filepath).resolve().is_relative_to(P)
 # Lock the two guards to original values. Use the same Cycles settings.
 def take(name):

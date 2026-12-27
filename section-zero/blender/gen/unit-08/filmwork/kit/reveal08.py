@@ -42,7 +42,12 @@ def inherit():
  tail=obj('Origin | apparent to distant',None,H,root)
  # Leave the local hub together. The camera depth rail keeps the
  # distant tail on screen through the entire side reveal.
- props(root,'Depth',[(film(f/30),depth(f/30)) for f in range(ff(84.64)-1,ff(89.66),2)])
+ # Sample on the final picture clock. Rounding old keys onto the longer
+ # move would alternate one and two frame gaps and shake the distant hub.
+ for f in range(ff(84.64),ff(89.66)+1):
+  root['Depth']=depth(undo_r5_time((f-1)/30))
+  root.keyframe_insert(data_path='["Depth"]',frame=f)
+ root.id_properties_ui('Depth').update(min=0.,max=1.,description='Projection toward distant origin')
  for i,x in enumerate(far):drv(tail,'location',root,'Depth',i,'u*'+str(x))
  handoff(g)
  # Maintain the same apparent angular weight as distance varies.
@@ -146,20 +151,8 @@ def number_lines(tips):
  for p in [tips[1],tips[4],tips[8]]:
   q=stick('Witness shaft',C,root,zero,p,'#fbe8b2',.0046);fade_window(q,26.76,27.41,28.28,29.34)
 def thread():
- g='05 • Through the shell';d=sphere(-.720,-.205)
- pt=dot('Pale yellow point',g,patch,d,boost('#ffe779',3.4),.022)
- size(pt,[(31.2,0),(32.22,.031),(33.18,.022),(38.78,.017),(40.23,0)])
- vis(pt,[(31.2,40.23)])
- for i in range(18):
-  f=i/17
-  o=dot('Path inward',g,patch,d*(.958-.77*f),boost('#ffdb85',2.1),.0098-.004*f)
-  fade_window(o,32.28+f*2.4,32.7+f*2.45,36.1+1.86*(1-f),37.5+1.83*(1-f))
- for j in range(5):
-  v=V((cos(j*2*pi/5),sin(j*2*pi/5),-.20))
-  p=d*.64
-  pair=arrow('Glimpse',g,patch,p,p+v*.205,boost(spec['palette'][j],1.15),.0031,.032,.012)
-  draw(pair,34.98+j*.11,35.75+j*.114)
-  for o in pair:fade_window(o,34.95+j*.11,35.41+j*.11,37.68,38.73)
+ import interior08
+ interior08.make()
 
 def languages(tips):
  avg=sum(tips,V((0,0,0)))/len(tips)
@@ -171,7 +164,7 @@ def languages(tips):
  # Grow as the dolly starts. Compensate for projective foreshortening by
  # controlling the screen progression, rather than accelerating at the end.
  # Trace from a single point on the emerging floor to the true mean.
- for f in range(ff(94.48)-2,ff(99.61)+3,2):
+ for f in range(baseff(94.48)-2,baseff(99.61)+3,2):
   t=(f-1)/30;v=clamp((t-94.5)/4.85);progress=1-(1-v*v*(3-2*v))**1.32
   k=ramp(t,94.49,95.09)
   w=interp(.071,.045,ramp(t,96.7,99.35))

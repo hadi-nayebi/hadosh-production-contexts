@@ -17,16 +17,22 @@ def verify():
   require(path.is_relative_to(P) and path.is_file() and sha(path)==h,'Changed package member '+name)
  t=read('filmwork/unit8-build/spec/timing.json')
  a=read('approved.json')
+ require(a['cues']==read('approval-before-R5.json')['cues'],'R5 speech must equal the full R4 script')
  g=read('approval-before-R4.json')
  voice=read('filmwork/audio/timing.json')
  e=read('evidence/scene-check.json')
  late=read('evidence/reveal.json')
- require(late['ok'] and not late['issues'] and late['frames']==[2150,3162] and late['sha256']==e['scene_sha256'],'Late reveal verification')
- for item in ['seam8','seam7','seam7-r3']:
+ require(late['ok'] and not late['issues'] and late['frames']==[2198,3294] and late['sha256']==e['scene_sha256'],'Late reveal verification')
+ for name in ('interior','movement','cones'):
+  result=read('evidence/'+name+'.json')
+  require(result['ok'] and not result['issues'] and result.get('scene_sha256',result.get('sha256'))==e['scene_sha256'],'Check '+name)
+ orbit=read('evidence/movement.json')['orbit']
+ require(abs(orbit['duration']-7.54)<.001 and orbit['degrees_per_second']['value']<16 and orbit['hub_reversal_px']<.02,'Check orbit speed or settling')
+ for item in ['seam8','seam7','seam7-r3','seam7-r4']:
   require(read('evidence/'+item+'.json')['ok'],'Check '+item)
  require(e['ok'] and not e['source_drift'] and not e['card_projection']['first_last_count'] and not e['brief_prints'],'Scene audit flags')
  require(sha(P/'filmwork/unit8-final/Picture-08-GEN.blend')==read('exit.json')['scene_sha256']==e['scene_sha256'],'Scene identity')
- require(t['fps']==30 and t['samples']==1600*t['frames']==5059200 and e['evaluated_frames']==t['frames'],'Clock or scene checks')
+ require(t['fps']==30 and t['samples']==1600*t['frames']==5270400 and e['evaluated_frames']==t['frames'],'Clock or scene checks')
  require(e['fixed_tip_checks']==t['frames']*13 and e['max_visible_head_distance'][0]<.0001,'Shell registration')
  check=read('evidence/local-edit.json')
  require(check['1459']['changed_pixels']==check['1461']['changed_pixels']==0 and check['1460']['changed_pixels']>0,'Local edit')
@@ -43,7 +49,7 @@ def verify():
   require([(v['id'],v['text']) for v in x['cues']]==[(v['id'],v['text']) for v in a['cues']],'Cue or speech mismatch')
  txt=' '.join(c['text'] for c in t['cues'] if c['text'])
  require(len(txt.split())==253,'Word count')
- srt=(P/'guide/Direction-Unit-08-R4.srt').read_text()
+ srt=(P/'guide/Direction-Unit-08-R5.srt').read_text()
  require(' '.join(r for r in srt.splitlines() if r and not r.isdigit() and '-->' not in r)==txt,'SRT words')
  require(' '.join(row['word'] for row in csv.DictReader((P/'guide/Words.csv').open()))==txt,'Word clock')
  require([c['id'] for c in t['cues'] if c['text']==None]==['B082.4','B082.7'],'Silences')
@@ -62,7 +68,7 @@ def verify():
   mix=read('filmwork/audio/mix08.json')
   require(sha(audio/'Unit-08.wav')==mix['mix_sha256'] and sha(audio/'Dialogue.wav')==mix['dialogue_sha256'],'Mix identity')
  with wave.open(str(audio/'Unit-08.wav'),'rb') as wav:
-  require((wav.getnframes(),wav.getnchannels(),wav.getframerate())==(5059200,2,48000),'Audio format')
+  require((wav.getnframes(),wav.getnchannels(),wav.getframerate())==(5270400,2,48000),'Audio format')
   for c in ticks:
    start=round(c['start']*48000)
    wav.setpos(start)
@@ -72,16 +78,16 @@ def verify():
 def film(path,receipt):
  r=json.loads(receipt.read_text())
  require(read('exit.json')['scene_sha256'] in (r['scene_sha256'],r['viewer_scene_sha256']),'Receipt scene mismatch')
- require(sha(path)==r['film_sha256'],'Wrong film for Unit 8 R4')
+ require(sha(path)==r['film_sha256'],'Wrong film for Unit 8 R5')
  raw=subprocess.check_output(['ffprobe','-v','error','-count_frames','-show_streams','-of','json',str(path)])
  tracks=json.loads(raw)['streams']
  v,a=tracks
  require(v['codec_type']=='video' and a['codec_type']=='audio','Stream order')
- require([v['width'],v['height'],int(v['nb_read_frames']),Fraction(v['avg_frame_rate'])]==[1280,720,3162,30],'Picture format')
+ require([v['width'],v['height'],int(v['nb_read_frames']),Fraction(v['avg_frame_rate'])]==[1280,720,3294,30],'Picture format')
  require(v['codec_name']=='h264' and v['pix_fmt']=='yuv420p' and v['color_space']=='bt709','Color or codec')
  require(int(a['sample_rate'])==48000 and a['channels']==2 and a['codec_name']=='aac','Audio format')
  for x in tracks:
-  require(Fraction(x['time_base'])*x['duration_ts']==Fraction(527,5) and int(x['start_pts'])==0,'Stream length')
+  require(Fraction(x['time_base'])*x['duration_ts']==Fraction(549,5) and int(x['start_pts'])==0,'Stream length')
  subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(path),'-map','0:v','-map','0:a','-f','null','-'],check=True)
  print('Exact movie and full decode verified')
 if __name__=='__main__':

@@ -1,12 +1,14 @@
 """Ground address → raised origin → local directions → comparison.
 
 Each start tip and its partner are children of the same unscaled anchor.
-The second local spoke is deliberately revealed just after the translation.
+A local fan unfolds once. The straight step and the partner reach the same tip.
 """
 from view08 import *
+from family08 import bearing,lattice,grid_fade
 def window(o,ps):
  vis(o,[(at(a),at(d)) for a,b,c,d,m in ps])
- opacity(o,[(at(t),v) for a,b,c,d,m in ps for t,v in ((a,0),(b,m),(c,m),(d,0))])
+ write=grid_fade if 'grid_level' in o else opacity
+ write(o,[(at(t),v) for a,b,c,d,m in ps for t,v in ((a,0),(b,m),(c,m),(d,0))])
 def windows(s,begin,full,level=1.):
  fam=s['family']
  # The spoken family name finishes before the local map withdraws.
@@ -20,8 +22,12 @@ def flower(s):
  g='06 • '+fam+' | '+w
  u,v=s['u'],s['v'];p=sphere(u,v);normal=p;right=norm(V((cos(u),0,-sin(u))))
  site=obj('Local origin | '+w,None,g,patch,p);site['word']=w;site['group']=fam;site['u']=u;site['v']=v
- rise=.74 if w=='man' else .49
- lifted=t+rise;opened=hit-(.51 if w=='man' else .19)
+ # Keep takeoff synchronized with the print fade. The first example
+ # affords a longer look. Later occurrences echo its order and colors.
+ rise=.78 if w=='man' else (.445 if cg else .54)
+ lifted=t+rise
+ opened=hit-.39 if w=='man' else hit+.132 if cg else hit-.015
+ forward=norm(normal.cross(right))
  stem=normal*(.050 if cg else .046)
  k=normal*.0009
  # A fixed position stays lit below the copy as it rises. Both the
@@ -31,40 +37,72 @@ def flower(s):
  lent=stick('Registration | '+w,g,site,k,stem,lit(tones['house']),.00020)
  width=lent.scale.x
  keys(lent,'scale',[(at(t),(width,width,.00001)),(at(lifted),(width,width,lent.scale.z))])
- window(lent,windows(s,t,t+.19,.64))
+ window(lent,windows(s,t,t+.25,.64))
  pin=dot('Location | '+w,g,site,k,tones['boat'],.00116)
  window(pin,windows(s,t-.025,t+.16,.90))
  for i,(scale,alpha) in enumerate([(.00132,1),(.00191,.32),(.00260,.14),(.0035,.069),(.0045,.036)]):
   amber=dot(('Map origin | ' if not i else 'Lift glow %s | '%i)+w,g,hub,zero,lit(tones['house'],.26),scale)
-  window(amber,windows(s,t-.015,t+.10,alpha))
+  window(amber,windows(s,t-.03,t+.21,alpha))
  off=V(spec[fam]['step']);a=normal*(.081 if cg else .088)-off*.5;b=a+off
  tint=tuple(spec[fam]['color'])
- # Controlled opening. All the local arrows share one point but face
- # different directions. The faint depth spokes stay below the comparison.
- for j,(q,hue) in enumerate([(a,tones['boat']),
-                            (stem-right*.040+normal*.004+Y*.014,tones['speed'] if cg else tones['transport']),
-                            (stem+right*.041-normal*.006+Y*.011,tones['wood']),
-                            (stem+right*.014-normal*.023+Y*.019,tones['patrol']),(b,lit(tint,.22))]):
-  start=lifted-.06 if j==0 else (land-.18 if j==4 else lifted-.09+(j-1)*.047)
-  finish=opened if j==0 else (land+.20 if j==4 else max(start+.32,opened+.025*j))
-  strength=[1,.64,.58,.58,.79][j]
-  # Shared conic mesh. Reserve at least one full stem width at comparison scale.
-  radius=.00037 if j in (0,4) else .00027
-  pair=arrow(w+' | local '+str(j),g,hub,zero,q-stem,hue,radius,radius*10.95,radius*3.78)
-  draw(pair,at(start),at(finish))
-  for l in pair:window(l,windows(s,start,start+.13,strength))
- # Use the same screen-aware gauges and native cone profiles as the family
- # scene. No light pulse, sphere at the cone, bent shaft or separate flare.
- radius=.00053 if cg else .00064
+ # A local tangent grid belongs to the lifted hub, not the skin of
+ # the sphere. The original screen-gauge node group stays linked.
+ grid_start=lifted-.18
+ grid_end=opened+.29
+ for meshpart in lattice('Local grid | '+w,g,hub,right,forward,.060,
+                         at(grid_start),at(grid_end),alpha=.50):
+  window(meshpart,windows(s,grid_start,grid_start+.46))
+ # Eight outgoing bearings. The six unlabeled examples occupy the
+ # sides and depth of the volume so the comparison reads first.
+ dirs=[
+  (a-stem,tones['boat']),
+  (right*(-.040)+normal*.001+forward*.013,tones['speed' if cg else 'transport']),
+  (right*.041-normal*.003+forward*.011,tones['wood']),
+  (right*.024-normal*.021-forward*.009,tones['patrol']),
+  (b-stem,lit(tint,.36)),
+  (right*(-.032)-normal*.012-forward*.014,tones['age']),
+  ((right*.032+normal*.012+forward*.003 if cg else normal*.024-right*.002+forward*.008),tones['sport']),
+  (right*(-.012)-normal*.027+forward*.005,tones['stone'])]
+ elbows=[(normal,.28),(normal,.27),(normal,.27),
+         (right+.18*normal,.34),
+         ((normal if cg else normal+1.45*right),(.22 if cg else .34)),
+         (-right+.30*normal,.38),((normal+.10*right if cg else normal+.36*right),.34),
+         (-right-.15*normal,.36)]
+ trail=[]
+ step_start=max(opened-.035,hit-.04)
+ target_start=land-.86
+ target_stop=land+.08
+ assert frame(at(target_stop))-frame(at(target_start))>=26
+ for j,(endpoint,hue) in enumerate(dirs):
+  if j==0:
+   start=lifted
+   finish=opened
+   strength=1.
+  elif j==4:
+   start=target_start
+   finish=target_stop
+   strength=.69
+  else:
+   start=lifted-.13+(1,0,2,4,0,3,1,5)[j]*.047
+   finish=start+(.91 if w=='man' else .74)
+   strength=(1,.47,.46,.43,1,.41,.38,.40)[j]
+  radius=(.00053 if j==0 else .00045 if j==4 else .00036) if cg else (.00049 if j==0 else .000425 if j==4 else .00034)
+  axis,bend=elbows[j]
+  pair=bearing(w+' | local '+str(j),g,hub,endpoint,hue,radius,at(start),
+               at(finish),normal=axis,bend=bend,trail=trail if j==0 else None)
+  for part in pair:
+   window(part,windows(s,start,start+.34,strength))
+ # The common step is an exact displacement. Only the local bearings bend.
+ radius=.00067 if cg else .00065
  pair=arrow('Step | '+w,g,site,a,b,tint,radius,radius*10.96,radius*3.83)
- draw(pair,at(hit-.15),at(land+.02))
+ draw(pair,at(step_start),at(land+.15 if cg else land+.105))
  for o in pair:
-  window(o,windows(s,hit-.15,hit+.03))
+  window(o,windows(s,step_start,step_start+.30))
   o['step_family']=fam;o['world_displacement']=list((W@off)*R)
- # Secondary spokes withdraw in the wide view, the relation stays bright.
+ # Both example labels clear before the shared gender comparison.
  for i,(word,point) in enumerate([(w,a),(other,b)]):
-  end=land-.04 if i else t+.26
-  start=land-.32 if i else t+.045
+  end=land-.074 if i else t+.32
+  start=land-.408 if i else t+.012
   if cg:
    show=(at(start),at(end),at(leave-.07),at(leave+.16))
    w2=tuple(at(x) for x in (58.52,58.92,60.83,61.23))
@@ -76,8 +114,11 @@ def flower(s):
   if not i:
    # The type rides the copy and the leading spoke. The printed site,
    # moving name, and lifted tip have one uninterrupted spatial lineage.
-   keys(mark,'location',[(at(t),k),(at(lifted),stem),(at(opened),a)])
-   # The third key of the traveling name changes the auto handles of
+   keys(mark,'location',[(at(t),k),(at(lifted),stem)])
+   for f,point in trail[1:]:
+    mark.location=stem+point
+    mark.keyframe_insert(data_path='location',frame=f)
+   # The traveling name changes the automatic handles of
    # its first leg. Copy that leg exactly from the two-key hub track.
    # Let the word leave the point only when its own spoke opens.
    for fc in mark.animation_data.action.fcurves:
@@ -91,13 +132,6 @@ def flower(s):
    # offset during the opening, before comparing the two upper tips.
    mark['clear_lift']=(at(lifted),at(opened),0 if cg else -24,11 if cg else 4)
   if cg:mark['pixel_size']=34.5
- # Keep the same optical weight during each comparison. The tested
- # close and wide gauges are constant on the raised spokes and their steps.
- if cg:
-  for q in list(group(g).objects):
-   if q.type!='MESH' or q.data.library is None:continue
-   if q.name.startswith(('Registration','Lift glow')):continue
-   for j in [0,1]:q.scale[j]*=1.52
  return site
 def comparisons():
  # One summary is magnified uniformly with respect to its three-dimensional step.
