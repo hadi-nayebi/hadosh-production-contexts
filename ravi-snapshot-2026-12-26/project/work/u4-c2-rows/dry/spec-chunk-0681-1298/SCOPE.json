@@ -1,0 +1,220 @@
+{
+ "range": [
+  681,
+  1298
+ ],
+ "kept_map_arrows": [
+  "galleon",
+  "yacht",
+  "runabout",
+  "canoe",
+  "kayak",
+  "coracle",
+  "longship",
+  "trireme",
+  "carrack",
+  "hovercraft",
+  "houseboat",
+  "speedboat",
+  "cutter"
+ ],
+ "skipped": [
+  {
+   "row": "leaders.items[B035 | Copper line]",
+   "owners": {
+    "B035 | Copper line": [
+     [
+      1,
+      46
+     ]
+    ]
+   },
+   "why": "not drawn in 681-1298"
+  },
+  {
+   "row": "leaders.items[Leader thread | houseboat]",
+   "owners": {
+    "Leader thread | houseboat": [
+     [
+      1,
+      46
+     ]
+    ]
+   },
+   "why": "not drawn in 681-1298"
+  },
+  {
+   "row": "leaders.items[Leader thread | carrack]",
+   "owners": {
+    "Leader thread | carrack": [
+     [
+      1,
+      16
+     ]
+    ]
+   },
+   "why": "not drawn in 681-1298"
+  }
+ ],
+ "unbuilt": {
+  "B035 | Copper line": "leader B035 | Copper line skipped",
+  "Leader thread | carrack": "leader Leader thread | carrack skipped",
+  "Leader thread | houseboat": "leader Leader thread | houseboat skipped",
+  "Tether.A | B035 | Copper line": "leader B035 | Copper line skipped",
+  "Tether.A | Leader thread | carrack": "leader Leader thread | carrack skipped",
+  "Tether.A | Leader thread | houseboat": "leader Leader thread | houseboat skipped",
+  "Tether.B | B035 | Copper line": "leader B035 | Copper line skipped",
+  "Tether.B | Leader thread | carrack": "leader Leader thread | carrack skipped",
+  "Tether.B | Leader thread | houseboat": "leader Leader thread | houseboat skipped"
+ },
+ "unbuilt_materials": {},
+ "owned_rows_dropped": [
+  {
+   "path": "differences[2].objects[0]",
+   "object": "B035 | Copper line",
+   "why": "leader B035 | Copper line skipped",
+   "file": "intended-differences"
+  },
+  {
+   "path": "differences[2].objects[1]",
+   "object": "Leader thread | houseboat",
+   "why": "leader Leader thread | houseboat skipped",
+   "file": "intended-differences"
+  },
+  {
+   "path": "differences[2]",
+   "object": null,
+   "why": "every member of ['objects'] unbuilt",
+   "file": "intended-differences"
+  },
+  {
+   "path": "differences[3].objects[0]",
+   "object": "B035 | Copper line",
+   "why": "leader B035 | Copper line skipped",
+   "file": "intended-differences"
+  },
+  {
+   "path": "differences[3].objects[14]",
+   "object": "Leader thread | carrack",
+   "why": "leader Leader thread | carrack skipped",
+   "file": "intended-differences"
+  },
+  {
+   "path": "differences[3].objects[15]",
+   "object": "Leader thread | houseboat",
+   "why": "leader Leader thread | houseboat skipped",
+   "file": "intended-differences"
+  },
+  {
+   "path": "differences[11].objects[0]",
+   "object": "B035 | Copper line",
+   "why": "leader B035 | Copper line skipped",
+   "file": "intended-differences"
+  },
+  {
+   "path": "differences[11].objects[14]",
+   "object": "Leader thread | carrack",
+   "why": "leader Leader thread | carrack skipped",
+   "file": "intended-differences"
+  },
+  {
+   "path": "differences[11].objects[15]",
+   "object": "Leader thread | houseboat",
+   "why": "leader Leader thread | houseboat skipped",
+   "file": "intended-differences"
+  },
+  {
+   "path": "differences[18].objects[0]",
+   "object": "B035 | Copper line",
+   "why": "leader B035 | Copper line skipped",
+   "file": "intended-differences"
+  },
+  {
+   "path": "differences[18].objects[1]",
+   "object": "Leader thread | carrack",
+   "why": "leader Leader thread | carrack skipped",
+   "file": "intended-differences"
+  },
+  {
+   "path": "differences[18].objects[2]",
+   "object": "Leader thread | houseboat",
+   "why": "leader Leader thread | houseboat skipped",
+   "file": "intended-differences"
+  },
+  {
+   "path": "differences[18]",
+   "object": null,
+   "why": "every member of ['objects'] unbuilt",
+   "file": "intended-differences"
+  }
+ ],
+ "owned_rows_by_file": {
+  "intended-differences": 13
+ },
+ "post_build_rows": [
+  {
+   "row": "camera.proof.worst_px",
+   "why": "roundtrip writes it after the build (worst projected camera error)"
+  },
+  {
+   "row": "u4-hide-render.intended_diff_frames",
+   "why": "roundtrip writes it after the build (compare output)"
+  }
+ ],
+ "proof": "walk of every scoped file: 0 strings name an unbuilt object",
+ "spec_dir": "/home/hatch/workspace/projects/section-zero-blender/work/u4-c2-rows/dry/spec",
+ "inputs": {
+  "INDEX.json": "b3b2f0fc82024488a46ed25207e085f465f8f30d32bf6b6459d870bd5482b68f",
+  "anim.json": "c587594cb2c73cbef6f0f45915e422c26c53d88ad9f57050a85282f8f005bf5c",
+  "arrows.json": "e5dcc6e02cf2de38ad2045ff6e46252c8993daf1b43a3f4579528e3bb5bffe0c",
+  "assets.json": "56d9c6e81ce4250b39c356c98e99683e4b4c89bfc136462e98660cdd40df1bb4",
+  "boats_map.json": "f553cd8433ea0a7bcdec7ed933de2bb618cb8b3e0c7c81af1b0af62d1c81b7e6",
+  "camera.json": "6947fa03957414ed4a73ce3f2152cc5f4ce97be01682ed40f2e61dca7b16bec8",
+  "dictionary_rig.json": "bd5bdb9fc6238df00c681d23ab087f3b1e41601f60122b16a19de7b6a38f5ed6",
+  "fades.json": "43d1a5348e782ac18b45b0f6e4a04c9ed56991e160681ad6ebf164b8394fbfa2",
+  "intended-differences.json": "a30b6e13297fb20b6d3a922f8e5dfe831a2a37be39d16cb02a5e61a05b611d26",
+  "layout.json": "ab3d97e059d45225cb0ddbe7df70303e0395dd49071c1943d312a04258e2296f",
+  "leaders.json": "a3a4f60375898d7fcf03bcef8bb7f29abff2f6cf72563e76d770d015fdb2a807",
+  "look.json": "a55578c449b24b6167093149802d0a79f6b7e0a82da47ff25012db0f16b2bf6d",
+  "photo.json": "da831c25e67ca8d8e32cba60d550ac85e9b673d82bc23c8b481bb96812eb9206",
+  "render.json": "afa80fa87c284d8518e03993eeaca849dff8acad1a3e11c8ed93fd4816b9b99d",
+  "sets.json": "9182968e8b07910d8b9dd2181003259308c71b60a351a9dea722fad5b2d485d4",
+  "sound.json": "f6820346f72698de027a8464935226f8cd7c0d9441b7986eac19cfc69a21a4d3",
+  "u4-hide-render.json": "e13390ca05484ea85d3ed2e0da46abe976a9c8fa745ce98e3d9271130496ab3d"
+ },
+ "scoped_inputs": {
+  "INDEX.json": "b3b2f0fc82024488a46ed25207e085f465f8f30d32bf6b6459d870bd5482b68f",
+  "anim.json": "c587594cb2c73cbef6f0f45915e422c26c53d88ad9f57050a85282f8f005bf5c",
+  "arrows.json": "e5dcc6e02cf2de38ad2045ff6e46252c8993daf1b43a3f4579528e3bb5bffe0c",
+  "assets.json": "56d9c6e81ce4250b39c356c98e99683e4b4c89bfc136462e98660cdd40df1bb4",
+  "boats_map.json": "f553cd8433ea0a7bcdec7ed933de2bb618cb8b3e0c7c81af1b0af62d1c81b7e6",
+  "camera.json": "6947fa03957414ed4a73ce3f2152cc5f4ce97be01682ed40f2e61dca7b16bec8",
+  "dictionary_rig.json": "bd5bdb9fc6238df00c681d23ab087f3b1e41601f60122b16a19de7b6a38f5ed6",
+  "fades.json": "43d1a5348e782ac18b45b0f6e4a04c9ed56991e160681ad6ebf164b8394fbfa2",
+  "intended-differences.json": "fb47ebf40120c02ccce7245200f317ada34a490a3129ae789fa75194c9b8510b",
+  "layout.json": "ab3d97e059d45225cb0ddbe7df70303e0395dd49071c1943d312a04258e2296f",
+  "leaders.json": "845ee3c47683bd6aa74fba53b43c9d1cdeabe10fd121e18396dabbbdd270f985",
+  "look.json": "a55578c449b24b6167093149802d0a79f6b7e0a82da47ff25012db0f16b2bf6d",
+  "photo.json": "da831c25e67ca8d8e32cba60d550ac85e9b673d82bc23c8b481bb96812eb9206",
+  "render.json": "afa80fa87c284d8518e03993eeaca849dff8acad1a3e11c8ed93fd4816b9b99d",
+  "sets.json": "9182968e8b07910d8b9dd2181003259308c71b60a351a9dea722fad5b2d485d4",
+  "sound.json": "f6820346f72698de027a8464935226f8cd7c0d9441b7986eac19cfc69a21a4d3",
+  "u4-hide-render.json": "e13390ca05484ea85d3ed2e0da46abe976a9c8fa745ce98e3d9271130496ab3d"
+ },
+ "dump": {
+  "dir": "/home/hatch/workspace/projects/section-zero-blender/work/u4-c2-rows/dry/dump",
+  "label": "v3",
+  "source": "/home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v3.blend",
+  "sha256": "e6ecc3aafe98557c0d0aa69472a14cc98b487729cd687cd3354fb0f38dc24901",
+  "rule": "present & finite & max world column length > 0.001",
+  "pres_sha256": "7e4ea67184e1c7444a1b18fddd3cf72e96e8cadfdfe282a62d50fd01a1b4cab5",
+  "late_unknown": {
+   "B001 | LLM#2": 1865,
+   "B007 | Google#2": 1865,
+   "Echo | opening#2": 1865,
+   "Echo | fork#2": 1865,
+   "Echo | fork.001#2": 1865,
+   "Echo | junction#2": 1865
+  }
+ }
+}
