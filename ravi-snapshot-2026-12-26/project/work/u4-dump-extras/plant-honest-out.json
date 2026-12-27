@@ -1,0 +1,63 @@
+{
+ "objects": 1376,
+ "meshes": 1022,
+ "strips": 0,
+ "dump_build_objects": 1376,
+ "evaluated_differs": [
+  {
+   "name": "B002 | turning leaf 1",
+   "causes": [
+    "shape_key:Curl 09=1.0"
+   ]
+  },
+  {
+   "name": "B002 | turning leaf 2",
+   "causes": [
+    "shape_key:Curl 09=1.0"
+   ]
+  },
+  {
+   "name": "B002 | turning leaf 3",
+   "causes": [
+    "shape_key:Curl 09=1.0"
+   ]
+  },
+  {
+   "name": "Dictionary | Left signatures",
+   "causes": [
+    "shape_key:Pressed together=1.0"
+   ]
+  },
+  {
+   "name": "Dictionary | Left typeset leaf",
+   "causes": [
+    "shape_key:Pressed together=1.0"
+   ]
+  },
+  {
+   "name": "Dictionary | Right signatures",
+   "causes": [
+    "shape_key:Pressed together=1.0"
+   ]
+  },
+  {
+   "name": "Dictionary | Right typeset leaf",
+   "causes": [
+    "shape_key:Pressed together=1.0"
+   ]
+  },
+  {
+   "name": "Direction | head",
+   "causes": [
+    "modifier:Roundover",
+    "modifier:Surface normals"
+   ]
+  }
+ ],
+ "modifier_types": {
+  "24": "BEVEL",
+  "54": "WEIGHTED_NORMAL"
+ },
+ "sequencer_present": true,
+ "sound_datablocks": 0
+}

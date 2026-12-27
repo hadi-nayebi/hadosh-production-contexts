@@ -1,0 +1,16 @@
+cpulock: normal waited 5.0s
+PASS reference exists unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v3.blend
+PASS reference hash matches script e6ecc3aafe98
+PASS delivered mp4 hash matches CHANGES.md 8774e1c8aa50
+PASS frames 1962 1962
+PASS tool exists unit2-build/check_dump.py
+PASS tool exists unit1-inventory/inv_method/dump_build.py
+PASS tool exists unit1-build/gen_proof_dump.py
+PASS no save call in script
+measured: U3 eval 1496.6s 4084f 1766 keys -> U4 estimate 560s
+PASS build timeout >= 2x measured 18s 120
+PASS eval timeout >= 2x scaled estimate 1200 >= 1120
+PASS known-bad: v7 blend hash refused 3fb571e7d575
+PASS known-bad: missing reference refused
+PASS known-bad: timeout at estimate refused
+FAILURES none

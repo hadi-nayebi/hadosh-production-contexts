@@ -1,0 +1,7 @@
+PASS honest rc=0 out_file=True :: EXTRAS2 AGREE {"objects": 1376, "meshes": 1022, "strips": 0, "dump_build_objects": 1376, "evaluated_differs": [{"name": "B002 | turning leaf 1", "causes": ["sha
+PASS sdna-rot rc=1 out_file=False :: EXTRAS2 FAIL objects[B008 | Tray • fluted stoneware].rot[0]: 0.1 vs 0.0
+PASS geom-surface-vert rc=1 out_file=False :: EXTRAS2 FAIL surfaces[B008 | Tray • fluted stoneware].verts[0][2]: 0.0 vs 0.01
+PASS no-surface rc=1 out_file=False :: EXTRAS2 FAIL sdna.surfaces: empty (the tray surface is the point of the extraction; run with --surface)
+PASS geom-missing-mesh rc=1 out_file=False :: EXTRAS2 FAIL mesh sets differ: sdna-only ['Direction | head'], geom-only []
+PASS sdna-only-wrong-frames rc=1 :: EXTRAS2 FAIL sdna.scene: frame_end 1962 != 4084
+PROBE ALL PASS

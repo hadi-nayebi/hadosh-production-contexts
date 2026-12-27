@@ -1,0 +1,5 @@
+PROBE {"view_layers": {"ViewLayer": {"use": true, "excluded_or_hidden": [["Scene Collection/Dissolve | linked surfaces", true, false]]}, "Under the prints": {"use": true, "excluded_or_hidden": [["Scene Collection/Printed surfaces", true, false]]}}, "nodes": [{"name": "Render Layers", "type": "CompositorNodeRLayers", "layer": "ViewLayer", "inputs_linked": []}, {"name": "Render Layers.001", "type": "CompositorNodeRLayers", "layer": "Under the prints", "inputs_linked": []}, {"name": "Mix", "type": "CompositorNodeMixRGB", "blend_type": "MIX", "fac_default": 0.0, "fac_linked": false, "inputs_linked": ["Image", "Image"]}, {"name": "Composite", "type": "CompositorNodeComposite", "inputs_linked": ["Image"]}], "links": [["Render Layers", "Image", "Mix", "Image"], ["Render Layers.001", "Image", "Mix", "Image"], ["Mix", "Image", "Composite", "Image"]], "tree_anim": {"action": "Compositing NodetreeAction", "fcurves": [], "drivers": [], "nla_tracks": 0}}
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v3.blend"
+
+Blender quit

@@ -1,0 +1,15 @@
+e6ecc3aafe98557c0d0aa69472a14cc98b487729cd687cd3354fb0f38dc24901  unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v3.blend
+== 09:06:46 0 plain: extras2 self-test
+311 checks, 0 FAIL
+ALL PASS
+== 09:07:22 0b plain: SDNA extras (rotation, geometry, tray surface, sequencer, scene flags) v3
+SDNA OK objects=1376 meshes=1022 strips=0 surfaces=['B008 | Tray • fluted stoneware']
+EXTRAS2 SDNA OK {"objects": 1376, "meshes": 1022, "strips": 0}
+CENSUS OK libraries=0 files=7 scripts=6
+== 09:07:24 1 Blender session under blender.lock: extras (arrow scale keys, tether evidence) v3, then geometry v3
+== 09:08:36 2 plain: extras2 agreement (SDNA vs Blender geometry dump vs dump_build)
+EXTRAS2 AGREE {"objects": 1376, "meshes": 1022, "strips": 0, "dump_build_objects": 1376, "evaluated_differs": [{"name": "B002 | turning leaf 1", "causes": ["shape_key:Curl 09=1.0"]}, {"name": "B002 | turning leaf 2", "causes": ["shape_key:Curl 09=1.0"]}, {"name": "B002 | turning leaf 3", "causes": ["shape_key:Curl 09=1.0"]}, {"name": "Dictionary | Left signatures", "causes": ["shape_key:Pressed together=1.0"]}, {"name": "Dictionary | Left typeset leaf", "causes": ["shape_key:Pressed together=1.0"]}, {"name": "Dictionary | Right signatures", "causes": ["shape_key:Pressed together=1.0"]}, {"name": "Dictionary | Right typeset leaf", "causes": ["shape_key:Pressed together=1.0"]}, {"name": "Direction | head", "causes": ["modifier:Roundover", "modifier:Surface normals"]}], "modifier_types": {"24": "BEVEL", "54": "WEIGHTED_NORMAL"}, "sequencer_present": true, "sound_datablocks": 0}
+e6ecc3aafe98557c0d0aa69472a14cc98b487729cd687cd3354fb0f38dc24901  unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v3.blend
+198M	unit4-build/dump
+RESULT extras2=PASS
+U4 EXTRAS SESSION DONE

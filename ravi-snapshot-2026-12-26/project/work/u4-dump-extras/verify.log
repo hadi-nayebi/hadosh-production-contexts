@@ -1,0 +1,9 @@
+reference sha256 e6ecc3aafe98557c0d0aa69472a14cc98b487729cd687cd3354fb0f38dc24901
+agree objects=1376 meshes=1022 strips=0 dump_build_objects=1376
+evaluated_differs 8 [('B002 | turning leaf 1', ['shape_key:Curl 09=1.0']), ('B002 | turning leaf 2', ['shape_key:Curl 09=1.0']), ('B002 | turning leaf 3', ['shape_key:Curl 09=1.0']), ('Dictionary | Left signatures', ['shape_key:Pressed together=1.0']), ('Dictionary | Left typeset leaf', ['shape_key:Pressed together=1.0']), ('Dictionary | Right signatures', ['shape_key:Pressed together=1.0']), ('Dictionary | Right typeset leaf', ['shape_key:Pressed together=1.0']), ('Direction | head', ['modifier:Roundover', 'modifier:Surface normals'])]
+modifier_types {'24': 'BEVEL', '54': 'WEIGHTED_NORMAL'}
+extras frames 1-1962 fps 30 arrows 19 tethers 5 missing ['Tether.A', 'Tether.B']
+surface verts 560 tris 1116
+scene {'engine': 'CYCLES', 'use_nodes': True, 'frame_start': 1, 'frame_end': 1962, 'frame_current': 1957, 'fps': 30, 'cycles_written': True, 'compositor_written': True, 'sequencer_present': True, 'sound_datablocks': 0}
+deps libraries 0 files 7 scripts 6
+scratch present False
