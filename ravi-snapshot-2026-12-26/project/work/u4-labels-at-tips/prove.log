@@ -1,0 +1,80 @@
+== BEFORE (G11, front-plane labels) ==
+BEFORE galleon: worst settled 15.8 moving -5.7 failing 1
+  FAIL galleon vs Map pin | galleon: moving -5.7@f1881 settled 15.8@f1
+BEFORE yacht: worst settled 29.9 moving -49.2 failing 2
+  FAIL yacht vs Head | yacht: moving -45.3@f1900 settled 41.0@f1
+  FAIL yacht vs Map pin | yacht: moving -49.2@f1902 settled 29.9@f1
+BEFORE runabout: worst settled 34.0 moving 44.2 failing 0
+BEFORE canoe: worst settled 26.3 moving 70.9 failing 0
+BEFORE kayak: worst settled 16.0 moving 31.5 failing 0
+BEFORE coracle: worst settled 27.3 moving 45.6 failing 0
+BEFORE longship: worst settled -0.6 moving 0.9 failing 1
+  FAIL longship vs Map pin | longship: moving 0.9@f1856 settled -0.6@f1299
+BEFORE trireme: worst settled 14.7 moving 10.7 failing 0
+BEFORE carrack: worst settled 54.2 moving 3.1 failing 0
+BEFORE hovercraft: worst settled 16.7 moving -26.4 failing 2
+  FAIL hovercraft vs Head | hovercraft: moving -13.9@f1889 settled 51.1@f1299
+  FAIL hovercraft vs Map pin | hovercraft: moving -26.4@f1896 settled 16.7@f1299
+BEFORE houseboat: worst settled 10.0 moving 15.5 failing 0
+BEFORE speedboat: worst settled 10.0 moving 8.9 failing 0
+BEFORE cutter: worst settled 35.8 moving -37.5 failing 4
+  FAIL cutter vs Head | houseboat: moving -16.9@f1889 settled 72.2@f1299
+  FAIL cutter vs Map pin | houseboat: moving -24.8@f1891 settled 60.0@f1299
+  FAIL cutter vs Head | cutter: moving -8.1@f1884 settled 54.9@f1856
+  FAIL cutter vs Map pin | cutter: moving -37.5@f1890 settled 35.8@f1856
+BEFORE total failing pairs 10
+BEFORE label-label worst [(-0.8, 'hovercraft', 'speedboat', 3), (9.9, 'trireme', 'cutter', 1894), (9.9, 'kayak', 'longship', 3), (12.0, 'canoe', 'kayak', 3), (13.6, 'trireme', 'carrack', 3)]
+== AFTER (labels at tips) ==
+AFTER galleon: worst settled 10.1 moving 10.2 failing 0
+AFTER yacht: worst settled 11.1 moving 10.7 failing 0
+AFTER runabout: worst settled 9.7 moving 10.3 failing 0
+AFTER canoe: worst settled 9.9 moving 10.0 failing 0
+AFTER kayak: worst settled 9.9 moving 10.0 failing 0
+AFTER coracle: worst settled 10.1 moving 8.2 failing 0
+AFTER longship: worst settled 22.8 moving 23.0 failing 0
+AFTER trireme: worst settled 15.3 moving 8.8 failing 0
+AFTER carrack: worst settled 10.0 moving 10.0 failing 0
+AFTER hovercraft: worst settled 10.8 moving 8.2 failing 0
+AFTER houseboat: worst settled 10.0 moving 3.7 failing 0
+AFTER speedboat: worst settled 10.0 moving 0.6 failing 0
+AFTER cutter: worst settled 10.8 moving 7.7 failing 0
+AFTER total failing pairs 0
+AFTER worst settled 9.7 worst moving 0.6
+AFTER label-label worst [(-0.8, 'hovercraft', 'speedboat', 3), (0.0, 'longship', 'speedboat', 1887), (1.8, 'yacht', 'trireme', 1901), (4.9, 'hovercraft', 'cutter', 1895), (6.1, 'carrack', 'speedboat', 603), (9.9, 'kayak', 'longship', 3), (12.0, 'canoe', 'kayak', 3), (13.6, 'trireme', 'carrack', 3)]
+frame 680: boat dist_before dist_after gap_before gap_after rect_after
+  galleon 133 -> 33 gap 57.7 -> 10.1 rect [808, 233, 958, 277] w=149 h=43
+  yacht 114 -> 49 gap 49.8 -> 11.1 rect [899, 352, 1027, 395] w=128 h=43
+  runabout 132 -> 61 gap 42.7 -> 8.2 rect [256, 403, 432, 446] w=177 h=43
+  canoe 135 -> 67 gap 68.3 -> 10.2 rect [351, 246, 482, 289] w=131 h=43
+  kayak 98 -> 32 gap 29.3 -> 9.9 rect [422, 190, 553, 233] w=131 h=43
+  coracle 131 -> 31 gap 56.4 -> 8.8 rect [359, 341, 508, 384] w=149 h=43
+  longship 83 -> 107 gap -0.6 -> 22.8 rect [386, 90, 553, 134] w=167 h=44
+  trireme 114 -> 30 gap 35.4 -> 8.5 rect [625, 346, 781, 389] w=156 h=43
+  carrack 132 -> 90 gap 54.3 -> 10.0 rect [799, 161, 954, 205] w=154 h=43
+  hovercraft 113 -> 37 gap 16.6 -> 13.8 rect [811, 423, 1003, 466] w=192 h=43
+  houseboat 60 -> 46 gap 32.7 -> 23.7 rect [614, 532, 802, 575] w=189 h=43
+  speedboat 153 -> 35 gap 55.5 -> 12.7 rect [630, 111, 821, 155] w=191 h=44
+  cutter 104 -> 43 gap 35.8 -> 21.1 rect [666, 436, 802, 478] w=136 h=42
+frame 1501: boat dist_before dist_after gap_before gap_after rect_after
+  galleon 133 -> 33 gap 57.7 -> 10.1 rect [808, 233, 958, 277] w=149 h=43
+  yacht 114 -> 49 gap 49.8 -> 11.1 rect [899, 352, 1027, 395] w=128 h=43
+  runabout 132 -> 61 gap 42.7 -> 8.2 rect [256, 403, 432, 446] w=177 h=43
+  canoe 135 -> 67 gap 68.3 -> 10.2 rect [351, 246, 482, 289] w=131 h=43
+  kayak 98 -> 32 gap 29.3 -> 9.9 rect [422, 190, 553, 233] w=131 h=43
+  coracle 131 -> 31 gap 56.4 -> 8.8 rect [359, 341, 508, 384] w=149 h=43
+  longship 83 -> 107 gap -0.6 -> 22.8 rect [386, 90, 553, 134] w=167 h=44
+  trireme 114 -> 30 gap 35.4 -> 8.5 rect [625, 346, 781, 389] w=156 h=43
+  carrack 132 -> 90 gap 54.3 -> 10.0 rect [799, 161, 954, 205] w=154 h=43
+  hovercraft 113 -> 37 gap 16.6 -> 13.8 rect [811, 423, 1003, 466] w=192 h=43
+  houseboat 60 -> 46 gap 32.7 -> 23.7 rect [614, 532, 802, 575] w=189 h=43
+  speedboat 153 -> 35 gap 55.5 -> 12.7 rect [630, 111, 821, 155] w=191 h=44
+  cutter 104 -> 43 gap 35.8 -> 21.1 rect [666, 436, 802, 478] w=136 h=42
+houseboat rect top 532 anchor y 508 below_by 24px centre_y 553 max head y 497
+leaders before 16 removed 13 kept ['B035 | Copper line', 'Leader thread | houseboat', 'Leader thread | carrack']
+fine leaders before 13 after 0
+f1501 fine leaders drawn 13 mean length 145px max 549px; after 0 drawn
+KNOWN-BAD before-front-plane: FAIL pairs 10 (longship over own pin named)
+KNOWN-BAD planted houseboat-on-cutter-head: worst settled -21.0 moving -37.7 cutter head settled -21.0
+KNOWN-BAD planted centre fan: 13 fine leaders mean 145px at f1501 FAILs no-fan rule
+AFTER label-label worst f>=21 [(0.0, 'longship', 'speedboat', 1887), (1.8, 'yacht', 'trireme', 1901), (4.9, 'hovercraft', 'cutter', 1895), (6.1, 'carrack', 'speedboat', 603), (18.5, 'runabout', 'coracle', 1299)]
+PROVE OK

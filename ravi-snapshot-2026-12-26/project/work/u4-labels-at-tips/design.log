@@ -1,0 +1,82 @@
+points at f680 26
+galleon anchor [1.4, 0.053, 1.702] s 1.482 cap_unscaled 12.8 rect_w 149 rect_h 43
+yacht anchor [1.4, -1.175, 1.557] s 1.224 cap_unscaled 15.6 rect_w 128 rect_h 43
+runabout anchor [-1.02, -1.175, 1.03] s 1.239 cap_unscaled 15.4 rect_w 176 rect_h 43
+canoe anchor [-0.802, 0.024, 1.635] s 1.478 cap_unscaled 12.9 rect_w 130 rect_h 43
+kayak anchor [-0.727, 0.166, 1.939] s 1.499 cap_unscaled 12.7 rect_w 131 rect_h 43
+coracle anchor [-0.941, -0.39, 1.184] s 1.403 cap_unscaled 13.6 rect_w 149 rect_h 43
+longship anchor [-0.289, 0.199, 2.454] s 1.49 cap_unscaled 12.8 rect_w 166 rect_h 43
+trireme anchor [0.448, 0.26, 1.046] s 1.546 cap_unscaled 12.3 rect_w 155 rect_h 43
+carrack anchor [0.93, 0.168, 2.145] s 1.493 cap_unscaled 12.7 rect_w 154 rect_h 43
+hovercraft anchor [1.243, -1.345, 1.27] s 1.196 cap_unscaled 15.9 rect_w 193 rect_h 43
+houseboat anchor [0.367, -1.355, 0.822] s 1.21 cap_unscaled 15.7 rect_w 190 rect_h 43
+speedboat anchor [0.463, -1.309, 2.333] s 1.195 cap_unscaled 15.9 rect_w 190 rect_h 44
+cutter anchor [0.478, -1.307, 0.85] s 1.216 cap_unscaled 15.6 rect_w 136 rect_h 42
+search houseboat step 0.02: dist 48px centre [0.407, -1.355, 0.602] min_clear 12.1 own_gap 25.8
+search houseboat step 0.005: dist 46px centre [0.407, -1.355, 0.612] min_clear 10.0 own_gap 23.6
+search speedboat step 0.02: dist 37px centre [0.463, -1.309, 2.493] min_clear 15.8 own_gap 15.2
+search speedboat step 0.005: dist 35px centre [0.473, -1.309, 2.483] min_clear 13.4 own_gap 12.8
+search cutter step 0.02: dist 44px centre [0.518, -1.307, 1.05] min_clear 12.0 own_gap 22.3
+search cutter step 0.005: dist 43px centre [0.523, -1.307, 1.045] min_clear 10.9 own_gap 21.2
+search trireme step 0.02: dist 31px centre [0.468, 0.26, 1.226] min_clear 16.3 own_gap 9.4
+search trireme step 0.005: dist 30px centre [0.463, 0.26, 1.221] min_clear 15.4 own_gap 8.5
+search hovercraft step 0.02: dist 37px centre [1.303, -1.345, 1.11] min_clear 10.8 own_gap 13.7
+search hovercraft step 0.005: dist 37px centre [1.293, -1.345, 1.11] min_clear 10.8 own_gap 13.7
+search yacht step 0.02: dist 52px centre [1.58, -1.175, 1.397] min_clear 13.2 own_gap 13.2
+search yacht step 0.005: dist 49px centre [1.575, -1.175, 1.407] min_clear 11.0 own_gap 11.0
+search galleon step 0.02: dist 34px centre [1.44, 0.053, 1.882] min_clear 11.2 own_gap 11.2
+search galleon step 0.005: dist 33px centre [1.435, 0.053, 1.877] min_clear 10.3 own_gap 10.3
+search carrack step 0.02: dist 90px centre [1.41, 0.168, 2.265] min_clear 10.2 own_gap 10.2
+search carrack step 0.005: dist 90px centre [1.41, 0.168, 2.27] min_clear 10.3 own_gap 10.3
+search longship step 0.02: dist 108px centre [-0.849, 0.199, 2.654] min_clear 23.9 own_gap 23.9
+search longship step 0.005: dist 107px centre [-0.839, 0.199, 2.659] min_clear 23.2 own_gap 23.2
+search kayak step 0.02: dist 33px centre [-0.747, 0.166, 2.119] min_clear 10.9 own_gap 10.9
+search kayak step 0.005: dist 32px centre [-0.747, 0.166, 2.114] min_clear 10.0 own_gap 10.0
+search canoe step 0.02: dist 71px centre [-1.142, 0.024, 1.815] min_clear 11.2 own_gap 11.2
+search canoe step 0.005: dist 67px centre [-1.122, 0.024, 1.81] min_clear 10.2 own_gap 10.3
+search coracle step 0.02: dist 31px centre [-0.981, -0.39, 1.344] min_clear 10.2 own_gap 8.8
+search coracle step 0.005: dist 31px centre [-0.976, -0.39, 1.344] min_clear 10.2 own_gap 8.8
+search runabout step 0.02: dist 61px centre [-1.26, -1.175, 1.17] min_clear 10.0 own_gap 8.2
+search runabout step 0.005: dist 61px centre [-1.26, -1.175, 1.17] min_clear 10.0 own_gap 8.2
+pass 0: worst min_clear680 10.0 max dist 107
+search houseboat step 0.02: dist 48px centre [0.407, -1.355, 0.602] min_clear 12.1 own_gap 25.8
+search houseboat step 0.005: dist 46px centre [0.407, -1.355, 0.612] min_clear 10.0 own_gap 23.6
+search speedboat step 0.02: dist 38px centre [0.483, -1.309, 2.493] min_clear 15.8 own_gap 15.2
+search speedboat step 0.005: dist 35px centre [0.473, -1.309, 2.483] min_clear 13.4 own_gap 12.8
+search cutter step 0.02: dist 44px centre [0.518, -1.307, 1.05] min_clear 12.0 own_gap 22.3
+search cutter step 0.005: dist 43px centre [0.523, -1.307, 1.045] min_clear 10.9 own_gap 21.2
+search trireme step 0.02: dist 31px centre [0.468, 0.26, 1.226] min_clear 16.3 own_gap 9.4
+search trireme step 0.005: dist 30px centre [0.463, 0.26, 1.221] min_clear 15.4 own_gap 8.5
+search hovercraft step 0.02: dist 37px centre [1.303, -1.345, 1.11] min_clear 10.8 own_gap 13.7
+search hovercraft step 0.005: dist 37px centre [1.293, -1.345, 1.11] min_clear 10.8 own_gap 13.7
+search yacht step 0.02: dist 52px centre [1.58, -1.175, 1.397] min_clear 13.2 own_gap 13.2
+search yacht step 0.005: dist 49px centre [1.575, -1.175, 1.407] min_clear 11.0 own_gap 11.0
+search galleon step 0.02: dist 34px centre [1.44, 0.053, 1.882] min_clear 11.2 own_gap 11.2
+search galleon step 0.005: dist 33px centre [1.435, 0.053, 1.877] min_clear 10.3 own_gap 10.3
+search carrack step 0.02: dist 90px centre [1.41, 0.168, 2.265] min_clear 10.2 own_gap 10.2
+search carrack step 0.005: dist 90px centre [1.41, 0.168, 2.27] min_clear 10.3 own_gap 10.3
+search longship step 0.02: dist 108px centre [-0.849, 0.199, 2.654] min_clear 23.9 own_gap 23.9
+search longship step 0.005: dist 107px centre [-0.839, 0.199, 2.659] min_clear 23.2 own_gap 23.2
+search kayak step 0.02: dist 33px centre [-0.747, 0.166, 2.119] min_clear 10.9 own_gap 10.9
+search kayak step 0.005: dist 32px centre [-0.747, 0.166, 2.114] min_clear 10.0 own_gap 10.0
+search canoe step 0.02: dist 71px centre [-1.142, 0.024, 1.815] min_clear 11.2 own_gap 11.2
+search canoe step 0.005: dist 67px centre [-1.122, 0.024, 1.81] min_clear 10.2 own_gap 10.3
+search coracle step 0.02: dist 31px centre [-0.981, -0.39, 1.344] min_clear 10.2 own_gap 8.8
+search coracle step 0.005: dist 31px centre [-0.976, -0.39, 1.344] min_clear 10.2 own_gap 8.8
+search runabout step 0.02: dist 61px centre [-1.26, -1.175, 1.17] min_clear 10.0 own_gap 8.2
+search runabout step 0.005: dist 61px centre [-1.26, -1.175, 1.17] min_clear 10.0 own_gap 8.2
+pass 1: worst min_clear680 10.0 max dist 107
+galleon off [-0.034, 2.221, -0.06] s 1.482 centre [1.435, 0.053, 1.877] rect [809, 234, 957, 277] dist 33 own_gap 10.3 min_clear 10.3
+yacht off [-0.011, 1.028, -0.281] s 1.224 centre [1.575, -1.175, 1.407] rect [899, 352, 1027, 395] dist 49 own_gap 11.0 min_clear 11.0
+runabout off [0.03, 1.095, -0.038] s 1.239 centre [-1.26, -1.175, 1.17] rect [256, 403, 432, 446] dist 61 own_gap 8.2 min_clear 10.0
+canoe off [-0.115, 2.196, -0.106] s 1.478 centre [-1.122, 0.024, 1.81] rect [352, 246, 482, 289] dist 67 own_gap 10.3 min_clear 10.2
+kayak off [0.053, 2.304, -0.041] s 1.499 centre [-0.747, 0.166, 2.114] rect [422, 190, 553, 233] dist 32 own_gap 10.0 min_clear 10.0
+coracle off [0.153, 1.842, -0.135] s 1.403 centre [-0.976, -0.39, 1.344] rect [359, 341, 507, 384] dist 31 own_gap 8.8 min_clear 10.2
+longship off [-0.371, 2.297, 0.223] s 1.49 centre [-0.839, 0.199, 2.659] rect [387, 90, 553, 133] dist 107 own_gap 23.2 min_clear 23.2
+trireme off [-0.255, 2.516, -0.094] s 1.546 centre [0.463, 0.26, 1.221] rect [626, 346, 781, 389] dist 30 own_gap 8.5 min_clear 15.4
+carrack off [0.266, 2.292, 0.02] s 1.493 centre [1.41, 0.168, 2.27] rect [800, 161, 953, 205] dist 90 own_gap 10.3 min_clear 10.3
+hovercraft off [-0.184, 0.897, -0.297] s 1.196 centre [1.293, -1.345, 1.11] rect [810, 423, 1004, 466] dist 37 own_gap 13.7 min_clear 10.8
+houseboat off [-0.005, 0.973, -0.259] s 1.21 centre [0.407, -1.355, 0.612] rect [613, 532, 803, 575] dist 46 own_gap 23.6 min_clear 10.0
+speedboat off [-0.467, 0.876, 0.011] s 1.195 centre [0.473, -1.309, 2.483] rect [631, 111, 821, 155] dist 35 own_gap 12.8 min_clear 13.4
+cutter off [-0.273, 0.979, -0.05] s 1.216 centre [0.523, -1.307, 1.045] rect [666, 436, 802, 478] dist 43 own_gap 21.2 min_clear 10.9
+DESIGN DONE

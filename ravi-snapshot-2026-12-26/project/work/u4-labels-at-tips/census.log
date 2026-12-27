@@ -1,0 +1,160 @@
+basis frames 1962 boats 13 points 26
+CARD galleon: drawn 1331 worst settled 15.8 moving -5.7 failing pairs 1
+  FAIL galleon vs Map pin | galleon: moving -5.7@f1881 settled 15.8@f1
+CARD yacht: drawn 1332 worst settled 29.9 moving -49.2 failing pairs 2
+  FAIL yacht vs Map pin | yacht: moving -49.2@f1902 settled 29.9@f1
+  FAIL yacht vs Head | yacht: moving -45.3@f1900 settled 41.0@f1
+CARD runabout: drawn 1356 worst settled 34.0 moving 44.2 failing pairs 0
+CARD canoe: drawn 1357 worst settled 26.3 moving 70.9 failing pairs 0
+CARD kayak: drawn 1342 worst settled 16.0 moving 31.5 failing pairs 0
+CARD coracle: drawn 1357 worst settled 27.3 moving 45.6 failing pairs 0
+CARD longship: drawn 1343 worst settled -0.6 moving 0.9 failing pairs 1
+  FAIL longship vs Map pin | longship: moving 0.9@f1856 settled -0.6@f1299
+CARD trireme: drawn 1315 worst settled 14.7 moving 10.7 failing pairs 0
+CARD carrack: drawn 1346 worst settled 54.2 moving 3.1 failing pairs 0
+CARD hovercraft: drawn 1331 worst settled 16.7 moving -26.4 failing pairs 2
+  FAIL hovercraft vs Map pin | hovercraft: moving -26.4@f1896 settled 16.7@f1299
+  FAIL hovercraft vs Head | hovercraft: moving -13.9@f1889 settled 51.1@f1299
+CARD houseboat: drawn 1916 worst settled 10.0 moving 15.5 failing pairs 0
+CARD speedboat: drawn 1917 worst settled 10.0 moving 8.9 failing pairs 0
+CARD cutter: drawn 1299 worst settled 35.8 moving -37.5 failing pairs 4
+  FAIL cutter vs Map pin | cutter: moving -37.5@f1890 settled 35.8@f1856
+  FAIL cutter vs Map pin | houseboat: moving -24.8@f1891 settled 60.0@f1299
+  FAIL cutter vs Head | houseboat: moving -16.9@f1889 settled 72.2@f1299
+  FAIL cutter vs Head | cutter: moving -8.1@f1884 settled 54.9@f1856
+total failing card-point pairs (G11 classes) 10
+frame 150: boat centre_px rect_w rect_h own_pin_px dist_centre_pin gap_own_pin gap_own_head
+  galleon drawn=False c=(1008,272) w=0 h=0 pin=(870,503) dist=268 gap_pin=268.4 gap_head=294.9
+  yacht drawn=False c=(1039,340) w=0 h=0 pin=(918,569) dist=259 gap_pin=259.5 gap_head=282.1
+  runabout drawn=False c=(267,470) w=0 h=0 pin=(400,569) dist=167 gap_pin=166.6 gap_head=212.6
+  canoe drawn=False c=(343,278) w=0 h=0 pin=(480,504) dist=265 gap_pin=264.5 gap_head=294.0
+  kayak drawn=False c=(398,213) w=0 h=0 pin=(496,498) dist=301 gap_pin=301.0 gap_head=330.1
+  coracle drawn=False c=(310,396) w=0 h=0 pin=(444,524) dist=185 gap_pin=184.8 gap_head=222.5
+  longship drawn=False c=(487,137) w=0 h=0 pin=(573,497) dist=369 gap_pin=369.4 gap_head=397.7
+  trireme drawn=False c=(806,441) w=0 h=0 pin=(700,494) dist=119 gap_pin=118.6 gap_head=139.9
+  carrack drawn=False c=(920,187) w=0 h=0 pin=(785,498) dist=339 gap_pin=338.9 gap_head=371.3
+  hovercraft drawn=False c=(1010,416) w=0 h=0 pin=(892,581) dist=203 gap_pin=202.8 gap_head=216.3
+  houseboat drawn=True c=(594,648) w=183 h=42 pin=(699,582) dist=124 gap_pin=46.7 gap_head=67.6
+  speedboat drawn=True c=(1029,564) w=184 h=43 pin=(719,654) dist=323 gap_pin=228.6 gap_head=260.6
+  cutter drawn=False c=(827,501) w=0 h=0 pin=(723,578) dist=130 gap_pin=129.9 gap_head=148.6
+frame 613: boat centre_px rect_w rect_h own_pin_px dist_centre_pin gap_own_pin gap_own_head
+  galleon drawn=True c=(1008,272) w=115 h=33 pin=(876,287) dist=133 gap_pin=74.5 gap_head=111.3
+  yacht drawn=True c=(1039,340) w=99 h=33 pin=(925,341) dist=114 gap_pin=64.2 gap_head=117.1
+  runabout drawn=True c=(266,470) w=176 h=43 pin=(397,461) dist=131 gap_pin=42.9 gap_head=93.2
+  canoe drawn=True c=(342,278) w=131 h=43 pin=(476,300) dist=135 gap_pin=68.3 gap_head=105.5
+  kayak drawn=True c=(398,213) w=131 h=43 pin=(492,243) dist=98 gap_pin=29.3 gap_head=64.4
+  coracle drawn=True c=(310,396) w=149 h=43 pin=(441,397) dist=131 gap_pin=56.5 gap_head=101.3
+  longship drawn=True c=(487,137) w=166 h=43 pin=(570,149) dist=83 gap_pin=-0.6 gap_head=17.7
+  trireme drawn=False c=(806,441) w=0 h=0 pin=(700,402) dist=112 gap_pin=112.5 gap_head=126.7
+  carrack drawn=True c=(921,187) w=154 h=43 pin=(789,206) dist=132 gap_pin=54.3 gap_head=84.5
+  hovercraft drawn=True c=(1010,416) w=150 h=33 pin=(897,412) dist=113 gap_pin=38.5 gap_head=72.9
+  houseboat drawn=True c=(724,562) w=190 h=43 pin=(699,522) dist=48 gap_pin=19.1 gap_head=43.9
+  speedboat drawn=True c=(870,126) w=191 h=44 pin=(719,654) dist=549 gap_pin=509.1 gap_head=72.1
+  cutter drawn=False c=(827,501) w=0 h=0 pin=(724,488) dist=104 gap_pin=104.2 gap_head=132.1
+frame 680: boat centre_px rect_w rect_h own_pin_px dist_centre_pin gap_own_pin gap_own_head
+  galleon drawn=True c=(1008,272) w=149 h=43 pin=(876,287) dist=133 gap_pin=57.7 gap_head=94.5
+  yacht drawn=True c=(1039,340) w=128 h=43 pin=(925,341) dist=114 gap_pin=49.8 gap_head=102.7
+  runabout drawn=True c=(266,470) w=176 h=43 pin=(397,461) dist=131 gap_pin=42.9 gap_head=93.2
+  canoe drawn=True c=(342,278) w=131 h=43 pin=(476,300) dist=135 gap_pin=68.3 gap_head=105.5
+  kayak drawn=True c=(398,213) w=131 h=43 pin=(492,243) dist=98 gap_pin=29.3 gap_head=64.4
+  coracle drawn=True c=(310,396) w=149 h=43 pin=(441,397) dist=131 gap_pin=56.5 gap_head=101.3
+  longship drawn=True c=(487,137) w=166 h=43 pin=(570,149) dist=83 gap_pin=-0.6 gap_head=17.7
+  trireme drawn=True c=(806,441) w=155 h=43 pin=(700,405) dist=112 gap_pin=31.6 gap_head=45.3
+  carrack drawn=True c=(921,187) w=154 h=43 pin=(789,206) dist=132 gap_pin=54.3 gap_head=84.5
+  hovercraft drawn=True c=(1010,416) w=193 h=43 pin=(897,412) dist=113 gap_pin=16.7 gap_head=51.1
+  houseboat drawn=True c=(724,562) w=190 h=43 pin=(699,522) dist=48 gap_pin=19.1 gap_head=43.9
+  speedboat drawn=True c=(870,126) w=191 h=44 pin=(719,654) dist=549 gap_pin=509.1 gap_head=72.1
+  cutter drawn=True c=(827,501) w=136 h=42 pin=(723,512) dist=104 gap_pin=35.9 gap_head=54.9
+frame 1000: boat centre_px rect_w rect_h own_pin_px dist_centre_pin gap_own_pin gap_own_head
+  galleon drawn=True c=(1008,272) w=149 h=43 pin=(876,287) dist=133 gap_pin=57.7 gap_head=94.5
+  yacht drawn=True c=(1039,340) w=128 h=43 pin=(925,341) dist=114 gap_pin=49.8 gap_head=102.7
+  runabout drawn=True c=(266,470) w=176 h=43 pin=(397,461) dist=131 gap_pin=42.9 gap_head=93.2
+  canoe drawn=True c=(342,278) w=131 h=43 pin=(476,300) dist=135 gap_pin=68.3 gap_head=105.5
+  kayak drawn=True c=(398,213) w=131 h=43 pin=(492,243) dist=98 gap_pin=29.3 gap_head=64.4
+  coracle drawn=True c=(310,396) w=149 h=43 pin=(441,397) dist=131 gap_pin=56.5 gap_head=101.3
+  longship drawn=True c=(487,137) w=166 h=43 pin=(570,149) dist=83 gap_pin=-0.6 gap_head=17.7
+  trireme drawn=True c=(806,441) w=155 h=43 pin=(700,405) dist=112 gap_pin=31.6 gap_head=45.3
+  carrack drawn=True c=(921,187) w=154 h=43 pin=(789,206) dist=132 gap_pin=54.3 gap_head=84.5
+  hovercraft drawn=True c=(1010,416) w=193 h=43 pin=(897,412) dist=113 gap_pin=16.7 gap_head=51.1
+  houseboat drawn=True c=(724,562) w=190 h=43 pin=(699,522) dist=48 gap_pin=19.1 gap_head=43.9
+  speedboat drawn=True c=(870,126) w=191 h=44 pin=(719,654) dist=549 gap_pin=509.1 gap_head=72.1
+  cutter drawn=True c=(827,501) w=136 h=42 pin=(723,512) dist=104 gap_pin=35.9 gap_head=54.9
+frame 1298: boat centre_px rect_w rect_h own_pin_px dist_centre_pin gap_own_pin gap_own_head
+  galleon drawn=True c=(1008,272) w=149 h=43 pin=(876,287) dist=133 gap_pin=57.7 gap_head=94.5
+  yacht drawn=True c=(1039,340) w=128 h=43 pin=(925,341) dist=114 gap_pin=49.8 gap_head=102.7
+  runabout drawn=True c=(266,470) w=176 h=43 pin=(397,461) dist=131 gap_pin=42.9 gap_head=93.2
+  canoe drawn=True c=(342,278) w=131 h=43 pin=(476,300) dist=135 gap_pin=68.3 gap_head=105.5
+  kayak drawn=True c=(398,213) w=131 h=43 pin=(492,243) dist=98 gap_pin=29.3 gap_head=64.4
+  coracle drawn=True c=(310,396) w=149 h=43 pin=(441,397) dist=131 gap_pin=56.5 gap_head=101.3
+  longship drawn=True c=(487,137) w=166 h=43 pin=(570,149) dist=83 gap_pin=-0.6 gap_head=17.7
+  trireme drawn=True c=(806,441) w=155 h=43 pin=(700,405) dist=112 gap_pin=31.6 gap_head=45.3
+  carrack drawn=True c=(921,187) w=154 h=43 pin=(789,206) dist=132 gap_pin=54.3 gap_head=84.5
+  hovercraft drawn=True c=(1010,416) w=193 h=43 pin=(897,412) dist=113 gap_pin=16.7 gap_head=51.1
+  houseboat drawn=True c=(724,562) w=190 h=43 pin=(699,522) dist=48 gap_pin=19.1 gap_head=43.9
+  speedboat drawn=True c=(870,126) w=191 h=44 pin=(719,654) dist=549 gap_pin=509.1 gap_head=72.1
+  cutter drawn=True c=(827,501) w=136 h=42 pin=(723,512) dist=104 gap_pin=35.9 gap_head=54.9
+frame 1501: boat centre_px rect_w rect_h own_pin_px dist_centre_pin gap_own_pin gap_own_head
+  galleon drawn=True c=(1008,272) w=149 h=43 pin=(876,287) dist=133 gap_pin=57.7 gap_head=94.5
+  yacht drawn=True c=(1039,340) w=128 h=43 pin=(925,341) dist=114 gap_pin=49.8 gap_head=102.7
+  runabout drawn=True c=(266,470) w=176 h=43 pin=(397,461) dist=131 gap_pin=42.9 gap_head=93.2
+  canoe drawn=True c=(342,278) w=131 h=43 pin=(476,300) dist=135 gap_pin=68.3 gap_head=105.5
+  kayak drawn=True c=(398,213) w=131 h=43 pin=(492,243) dist=98 gap_pin=29.3 gap_head=64.4
+  coracle drawn=True c=(310,396) w=149 h=43 pin=(441,397) dist=131 gap_pin=56.5 gap_head=101.3
+  longship drawn=True c=(487,137) w=166 h=43 pin=(570,149) dist=83 gap_pin=-0.6 gap_head=17.7
+  trireme drawn=True c=(806,441) w=155 h=43 pin=(700,405) dist=112 gap_pin=31.6 gap_head=45.3
+  carrack drawn=True c=(921,187) w=154 h=43 pin=(789,206) dist=132 gap_pin=54.3 gap_head=84.5
+  hovercraft drawn=True c=(1010,416) w=193 h=43 pin=(897,412) dist=113 gap_pin=16.7 gap_head=51.1
+  houseboat drawn=True c=(724,562) w=190 h=43 pin=(699,522) dist=48 gap_pin=19.1 gap_head=43.9
+  speedboat drawn=True c=(870,126) w=191 h=44 pin=(719,654) dist=549 gap_pin=509.1 gap_head=72.1
+  cutter drawn=True c=(827,501) w=136 h=42 pin=(723,512) dist=104 gap_pin=35.9 gap_head=54.9
+frame 1962: boat centre_px rect_w rect_h own_pin_px dist_centre_pin gap_own_pin gap_own_head
+  galleon drawn=False c=(1079,436) w=165 h=59 pin=(2044,586) dist=976 gap_pin=890.1 gap_head=903.9
+  yacht drawn=False c=(1043,356) w=144 h=57 pin=(1355,357) dist=312 gap_pin=240.3 gap_head=360.2
+  runabout drawn=False c=(1778,196) w=150 h=46 pin=(2165,119) dist=394 gap_pin=316.7 gap_head=314.2
+  canoe drawn=False c=(1720,401) w=114 h=51 pin=(2980,458) dist=1261 gap_pin=1203.1 gap_head=917.2
+  kayak drawn=False c=(1674,473) w=117 h=53 pin=(3081,661) dist=1419 gap_pin=1357.6 gap_head=999.3
+  coracle drawn=False c=(1745,275) w=129 h=48 pin=(2666,181) dist=926 gap_pin=859.9 gap_head=741.1
+  longship drawn=False c=(1598,560) w=152 h=59 pin=(2878,999) dist=1354 gap_pin=1271.9 gap_head=979.1
+  trireme drawn=False c=(1285,231) w=160 h=51 pin=(2905,54) dist=1629 gap_pin=1547.2 gap_head=1271.1
+  carrack drawn=False c=(1175,533) w=165 h=62 pin=(2355,898) dist=1235 gap_pin=1146.8 gap_head=1046.9
+  hovercraft drawn=False c=(1071,263) w=214 h=55 pin=(1367,222) dist=299 gap_pin=189.4 gap_head=286.9
+  houseboat drawn=False c=(1360,93) w=188 h=53 pin=(1680,20) dist=328 gap_pin=229.9 gap_head=326.9
+  speedboat drawn=False c=(1215,590) w=192 h=64 pin=(1698,-259) dist=977 gap_pin=905.2 gap_head=384.7
+  cutter drawn=False c=(1262,162) w=141 h=50 pin=(1661,29) dist=421 gap_pin=345.6 gap_head=445.0
+label-label worst overlaps:
+  trireme vs cutter: gap -1403.4@f1917
+  kayak vs longship: gap -869.4@f1914
+  canoe vs kayak: gap -379.9@f1914
+  runabout vs coracle: gap -205.8@f1913
+  houseboat vs cutter: gap -125.0@f1916
+  hovercraft vs speedboat: gap -0.8@f3
+  trireme vs carrack: gap 13.6@f3
+  canoe vs coracle: gap 15.3@f3
+  galleon vs carrack: gap 15.6@f3
+  galleon vs trireme: gap 16.2@f3
+  carrack vs speedboat: gap 16.8@f603
+  galleon vs yacht: gap 24.3@f1299
+leaders in spec 16 items 3 more_items 13
+  B035 | Copper line: from Head | speedboat to Word | speedboat drawn 17 f1-17
+  Leader thread | houseboat: from Head | houseboat to Word | houseboat drawn 17 f1-17
+  Leader thread | carrack: from Head | carrack to Word | carrack drawn 17 f1-17
+  B039 | Fine leader galleon: from Map pin | galleon to Word | galleon drawn 1359 f604-1962
+  B039 | Fine leader yacht: from Map pin | yacht to Word | yacht drawn 1359 f604-1962
+  B039 | Fine leader runabout: from Map pin | runabout to Word | runabout drawn 1389 f574-1962
+  B039 | Fine leader canoe: from Map pin | canoe to Word | canoe drawn 1389 f574-1962
+  B039 | Fine leader kayak: from Map pin | kayak to Word | kayak drawn 1374 f589-1962
+  B039 | Fine leader coracle: from Map pin | coracle to Word | coracle drawn 1389 f574-1962
+  B039 | Fine leader longship: from Map pin | longship to Word | longship drawn 1374 f589-1962
+  B039 | Fine leader trireme: from Map pin | trireme to Word | trireme drawn 1344 f619-1962
+  B039 | Fine leader carrack: from Map pin | carrack to Word | carrack drawn 1374 f589-1962
+  B039 | Fine leader hovercraft: from Map pin | hovercraft to Word | hovercraft drawn 1359 f604-1962
+  B039 | Fine leader houseboat: from Map pin | houseboat to Word | houseboat drawn 1355 f608-1962
+  B039 | Fine leader speedboat: from Map pin | speedboat to Word | speedboat drawn 1355 f608-1962
+  B039 | Fine leader cutter: from Map pin | cutter to Word | cutter drawn 1344 f619-1962
+all leaders count runs [(1, 17, 3), (18, 573, 0), (574, 588, 3), (589, 603, 6), (604, 607, 9), (608, 618, 11), (619, 1962, 13)]
+all leaders max drawn 13 frames >=5 drawn 1374 frames >=10 drawn 1355
+fine leaders count runs [(1, 573, 0), (574, 588, 3), (589, 603, 6), (604, 607, 9), (608, 618, 11), (619, 1962, 13)]
+fine leaders max drawn 13 frames >=5 drawn 1374 frames >=10 drawn 1355
+f1501 fine leaders drawn 13 mean length px 145 min 48 max 549
+f1501 from-points spread x 397-925 y 149-654; to-points spread x 266-1039 y 126-562
+CENSUS DONE
