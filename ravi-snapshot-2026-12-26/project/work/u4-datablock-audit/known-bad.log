@@ -1,0 +1,42 @@
+plant clean class MESH verdict PASS want PASS ok 1
+plant zero-user drawn class MESH verdict ZERO-USER want ZERO-USER ok 1
+plant zero-user still class MESH verdict ZERO-USER want ZERO-USER ok 1
+plant nan users class MESH verdict NONFINITE want NONFINITE ok 1
+plant inf users class MESH verdict NONFINITE want NONFINITE ok 1
+plant bool users class MESH verdict NONFINITE want NONFINITE ok 1
+plant string users class MESH verdict NONFINITE want NONFINITE ok 1
+plant fractional users class MESH verdict NONFINITE want NONFINITE ok 1
+plant negative users class MESH verdict NONFINITE want NONFINITE ok 1
+plant unknown family class near-miss verdict UNKNOWN-FAMILY want UNKNOWN-FAMILY ok 1
+plant lowercase family class near-miss verdict UNKNOWN-FAMILY want UNKNOWN-FAMILY ok 1
+plant plural family class near-miss verdict UNKNOWN-FAMILY want UNKNOWN-FAMILY ok 1
+plant duplicate name class MESH verdict DUPLICATE-NAME want DUPLICATE-NAME ok 1
+plant linked lib class MESH verdict LINKED want LINKED ok 1
+plant packed flag string class MESH verdict NONFINITE want NONFINITE ok 1
+plant nan drawn class MESH verdict NONFINITE want NONFINITE ok 1
+plant empty name class MESH verdict NONFINITE want NONFINITE ok 1
+plant packed image clean class IMAGE verdict PASS want PASS ok 1
+plant text no users recorded class TEXT verdict PASS want PASS ok 1
+reference_u3_source data_kinds CAMERA 1 CURVE 49 FONT 91 LIGHT 1 MESH 1218 count_outside 0
+reference_u3_source source 2090 judged 2090 named_unjudged 0 difference 0
+reference_u3_source families ACTION 325 CAMERA 1 COLLECTION 16 CURVE 49 FONT 91 IMAGE 1 LIGHT 1 MATERIAL 377 MESH 1218 TEXT 5 VECTORFONT 5 WORLD 1
+reference_u3_source verdicts PASS 2090
+reference_u3_source empty_objects_no_datablock 271 objects 1631
+reference_u3_source recon meshes counts 1218 rows 1218 match 1
+reference_u3_source recon curves=CURVE+FONT counts 140 rows 140 match 1
+reference_u3_source recon materials counts 377 rows 377 match 1
+reference_u3_source recon images counts 1 rows 1 match 1
+reference_u3_source recon actions counts 325 rows 325 match 1
+reference_u3_source recon node_groups counts 0 rows 0 match 1
+reference_u3_source recon collections counts 16 rows 16 match 1
+reference_u3_source recon lights counts 1 rows 1 match 1
+reference_u3_source recon cameras counts 1 rows 1 match 1
+reference_u3_source recon fonts counts 5 rows 5 match 1
+reference_u3_source recon libraries counts 0 rows 0 match 1
+reference_u3_source recon texts counts 5 rows 5 match 1
+reference_u3_source zero_user 0 linked 0 duplicate_conflicts 0
+reference_u3_source packed 5 IMAGE:B033 | Full exposure v6 VECTORFONT:DM Mono Regular VECTORFONT:Fraunces Bold.001 VECTORFONT:Lora Bold VECTORFONT:Oswald Bold
+reference_u3_source shared_names 6 B001 | Numbers | brass lip=FONT+MATERIAL B001 | Numbers | enamel=FONT+MATERIAL B001 | Numbers | sides=FONT+MATERIAL B002 | English | brass lip=FONT+MATERIAL B002 | English | enamel=FONT+MATERIAL B002 | English | sides=FONT+MATERIAL
+reference_u3_source users_ne_refs 35 MATERIAL:Fleet • #102C42:users3:refs2 MATERIAL:Fleet • #107377:users3:refs1 MATERIAL:Fleet • #127D77:users1:refs0 MATERIAL:Fleet • #152D44:users6:refs3 MATERIAL:Fleet • #20556A:users6:refs4 MATERIAL:Fleet • #4A2830:users4:refs3 MATERIAL:Fleet • #502421:users3:refs2 MATERIAL:Fleet • #532810:users3:refs2 MATERIAL:Fleet • #8C4228:users3:refs2 MATERIAL:Fleet • #B07440:users3:refs2
+reference_u3_source users_max 311 users_one 1901 users_none_recorded 22
+KNOWN-BAD PASS plants 19 bad 0

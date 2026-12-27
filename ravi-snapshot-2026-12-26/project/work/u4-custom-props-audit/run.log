@@ -1,0 +1,23 @@
+u4 source 743 judged 743 named_unjudged 0 difference 0
+u4 verdicts PASS 737 PASS-OPAQUE 6
+u4 shapes ARRAY-REPR 5 BOOL 51 FLOAT 12 IDPROP-REPR 1 INT 648 JSON 1 TEXT 25
+u4 distinct_keys 23 distinct_kv 39
+u4 keys arc_height=5 arrival_frame=5 arrow_upgraded=20 background=48 c8_key_pull_done=1 contact_frames=5 cue=1 cycles=1 exit_step=1 front plane=1 gravity_per_frame=5 hop_count=5 launch_frame=5 lead_frames=1 lesson=628 origin_depth=1 photo_surface=3 preceding frames=1 projection_frame=1 prop=2 retime=1 type safe=1 unit=1
+objects 1376 owners_with_props 636 owners_empty 740 scene_props 6
+owner_kinds CURVE=20 EMPTY=171 FONT=51 MESH=394
+object_types CAMERA=1 CURVE=49 EMPTY=201 FONT=102 LIGHT=1 MESH=1022
+max_value_len 147 trunc_obj 120 trunc_scene 200
+lesson_values 4=628
+synonym_keys 11 count_outside 0 []
+owner_kinds_outside 0
+section_custom_props materials 0
+section_custom_props collections 0
+section_custom_props world 0
+section_custom_props actions 0
+section_custom_props images 0
+section_custom_props fonts 0
+section_custom_props texts 0
+section_custom_props node_groups 0
+section_custom_props libraries 0
+opaque_rows 6 opaque_keys ['contact_frames', 'cycles']
+props_csv_rows 743

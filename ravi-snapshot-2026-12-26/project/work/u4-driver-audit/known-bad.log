@@ -1,0 +1,29 @@
+plant none want PASS-NONE got PASS-NONE
+plant clean-action want PASS-ACTION got PASS-ACTION
+plant empty-action want EMPTY-ACTION got EMPTY-ACTION
+plant unlisted-action want FAIL-UNLISTED-ACTION got FAIL-UNLISTED-ACTION
+plant fcurve-count want FAIL-FCURVE-COUNT got FAIL-FCURVE-COUNT
+plant clean-driver want DRIVER-PRESENT got DRIVER-PRESENT
+plant muted-driver want MUTED-DRIVER got MUTED-DRIVER
+plant nan-influence want NONFINITE got NONFINITE
+plant bool-idx want NONFINITE got NONFINITE
+plant missing-target want FAIL-MISSING-TARGET got FAIL-MISSING-TARGET
+plant unknown-driver-type want FAIL-UNKNOWN-TYPE got FAIL-UNKNOWN-TYPE
+plant lowercase-driver-type want FAIL-UNKNOWN-TYPE got FAIL-UNKNOWN-TYPE
+plant unknown-var-type want FAIL-UNKNOWN-TYPE got FAIL-UNKNOWN-TYPE
+plant clean-nla want NLA-PRESENT got NLA-PRESENT
+plant nla-missing-action want FAIL-MISSING-ACTION got FAIL-MISSING-ACTION
+plant nla-unlisted-action want FAIL-MISSING-ACTION got FAIL-MISSING-ACTION
+plant nla-bad-span want FAIL-SPAN got FAIL-SPAN
+plant nla-nan-blend want NONFINITE got NONFINITE
+plant nla-muted want MUTED-NLA got MUTED-NLA
+plant extra-key want NONFINITE got NONFINITE
+plant empty-anim want NONFINITE got NONFINITE
+plant action-assigned want PASS-ASSIGNED got PASS-ASSIGNED
+plant action-orphan want ORPHAN got ORPHAN
+plant action-duplicate want DUPLICATE got DUPLICATE
+plant action-users-zero want FAIL-USERS got FAIL-USERS
+plant action-users-nan-shape want NONFINITE got NONFINITE
+reference_u3_source slots 4026 judged 4026 named_unjudged 0 drivers 0 nla_tracks 0 actions 325 orphan 0
+reference_u3_source verdicts EMPTY-ACTION 1 PASS-ACTION 324 PASS-NONE 3701
+KNOWN-BAD PASS

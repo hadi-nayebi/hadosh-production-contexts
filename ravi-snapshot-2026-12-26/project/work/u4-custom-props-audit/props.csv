@@ -1,0 +1,744 @@
+owner,owner_kind,key,value,shape,verdict
+Bow wash,CURVE,lesson,4,INT,PASS
+Bow wash.001,CURVE,lesson,4,INT,PASS
+Bracket,CURVE,lesson,4,INT,PASS
+Bracket.001,CURVE,lesson,4,INT,PASS
+Corner,CURVE,lesson,4,INT,PASS
+Corner.001,CURVE,lesson,4,INT,PASS
+Foam,CURVE,lesson,4,INT,PASS
+Foam.001,CURVE,lesson,4,INT,PASS
+Focus ring,CURVE,lesson,4,INT,PASS
+Focus ring.001,CURVE,lesson,4,INT,PASS
+Focus ring.002,CURVE,lesson,4,INT,PASS
+Focus ring.003,CURVE,lesson,4,INT,PASS
+Right angle,CURVE,lesson,4,INT,PASS
+Right angle.001,CURVE,lesson,4,INT,PASS
+Right angle.002,CURVE,lesson,4,INT,PASS
+Right angle.003,CURVE,lesson,4,INT,PASS
+Viewfinder corner,CURVE,lesson,4,INT,PASS
+Viewfinder corner.001,CURVE,lesson,4,INT,PASS
+Viewfinder corner.002,CURVE,lesson,4,INT,PASS
+Viewfinder corner.003,CURVE,lesson,4,INT,PASS
+03.02   /   Size and history • origin,EMPTY,lesson,4,INT,PASS
+03.04   /   Direction and comparison • origin,EMPTY,lesson,4,INT,PASS
+04 | Purpose study,EMPTY,lesson,4,INT,PASS
+"04.01    /   Size, history and speed • origin",EMPTY,lesson,4,INT,PASS
+B001 | Numbers,EMPTY,arc_height,0.54,FLOAT,PASS
+B001 | Numbers,EMPTY,arrival_frame,114,INT,PASS
+B001 | Numbers,EMPTY,contact_frames,<bpy id property array [4]>,ARRAY-REPR,PASS-OPAQUE
+B001 | Numbers,EMPTY,gravity_per_frame,0.03,FLOAT,PASS
+B001 | Numbers,EMPTY,hop_count,3,INT,PASS
+B001 | Numbers,EMPTY,launch_frame,97,INT,PASS
+B001 | Words,EMPTY,arc_height,0.79,FLOAT,PASS
+B001 | Words,EMPTY,arrival_frame,95,INT,PASS
+B001 | Words,EMPTY,contact_frames,<bpy id property array [4]>,ARRAY-REPR,PASS-OPAQUE
+B001 | Words,EMPTY,gravity_per_frame,0.03,FLOAT,PASS
+B001 | Words,EMPTY,hop_count,3,INT,PASS
+B001 | Words,EMPTY,launch_frame,76,INT,PASS
+B002 | English,EMPTY,arc_height,0.42,FLOAT,PASS
+B002 | English,EMPTY,arrival_frame,264,INT,PASS
+B002 | English,EMPTY,contact_frames,<bpy id property array [4]>,ARRAY-REPR,PASS-OPAQUE
+B002 | English,EMPTY,gravity_per_frame,0.03,FLOAT,PASS
+B002 | English,EMPTY,hop_count,3,INT,PASS
+B002 | English,EMPTY,launch_frame,242,INT,PASS
+B003 | First numbers,EMPTY,arc_height,0.54,FLOAT,PASS
+B003 | First numbers,EMPTY,arrival_frame,375,INT,PASS
+B003 | First numbers,EMPTY,contact_frames,<bpy id property array [4]>,ARRAY-REPR,PASS-OPAQUE
+B003 | First numbers,EMPTY,gravity_per_frame,0.03,FLOAT,PASS
+B003 | First numbers,EMPTY,hop_count,3,INT,PASS
+B003 | First numbers,EMPTY,launch_frame,358,INT,PASS
+B007 | On the back bench,EMPTY,arc_height,0.31,FLOAT,PASS
+B007 | On the back bench,EMPTY,arrival_frame,959,INT,PASS
+B007 | On the back bench,EMPTY,contact_frames,<bpy id property array [3]>,ARRAY-REPR,PASS-OPAQUE
+B007 | On the back bench,EMPTY,gravity_per_frame,0.023,FLOAT,PASS
+B007 | On the back bench,EMPTY,hop_count,2,INT,PASS
+B007 | On the back bench,EMPTY,launch_frame,938,INT,PASS
+B027 | Compass cap,EMPTY,lesson,4,INT,PASS
+B035 | Speedboat coordinates,EMPTY,lesson,4,INT,PASS
+B035 | Tether,EMPTY,lesson,4,INT,PASS
+B036 | Speed axis,EMPTY,lesson,4,INT,PASS
+B036 | Speed heading,EMPTY,lesson,4,INT,PASS
+B036 | Speed study,EMPTY,lesson,4,INT,PASS
+B036 | Speedboat coordinates,EMPTY,lesson,4,INT,PASS
+B037 | Fulcrum,EMPTY,lesson,4,INT,PASS
+B037 | History,EMPTY,lesson,4,INT,PASS
+B037 | Lift houseboat,EMPTY,lesson,4,INT,PASS
+B037 | Lift speedboat,EMPTY,lesson,4,INT,PASS
+B037 | Radial light edge,EMPTY,lesson,4,INT,PASS
+B037 | Radial light edge.001,EMPTY,lesson,4,INT,PASS
+B037 | Size,EMPTY,lesson,4,INT,PASS
+B037 | Suspended XY,EMPTY,lesson,4,INT,PASS
+B037 | The speed reference,EMPTY,lesson,4,INT,PASS
+B038 | Plumb line,EMPTY,lesson,4,INT,PASS
+B038 | Size and history stay fixed,EMPTY,lesson,4,INT,PASS
+B039 | Fine leader canoe,EMPTY,lesson,4,INT,PASS
+B039 | Fine leader carrack,EMPTY,lesson,4,INT,PASS
+B039 | Fine leader coracle,EMPTY,lesson,4,INT,PASS
+B039 | Fine leader cutter,EMPTY,lesson,4,INT,PASS
+B039 | Fine leader galleon,EMPTY,lesson,4,INT,PASS
+B039 | Fine leader houseboat,EMPTY,lesson,4,INT,PASS
+B039 | Fine leader hovercraft,EMPTY,lesson,4,INT,PASS
+B039 | Fine leader kayak,EMPTY,lesson,4,INT,PASS
+B039 | Fine leader longship,EMPTY,lesson,4,INT,PASS
+B039 | Fine leader runabout,EMPTY,lesson,4,INT,PASS
+B039 | Fine leader speedboat,EMPTY,lesson,4,INT,PASS
+B039 | Fine leader trireme,EMPTY,lesson,4,INT,PASS
+B039 | Fine leader yacht,EMPTY,lesson,4,INT,PASS
+B039 | Vertical projection canoe,EMPTY,lesson,4,INT,PASS
+B039 | Vertical projection carrack,EMPTY,lesson,4,INT,PASS
+B039 | Vertical projection coracle,EMPTY,lesson,4,INT,PASS
+B039 | Vertical projection cutter,EMPTY,lesson,4,INT,PASS
+B039 | Vertical projection galleon,EMPTY,lesson,4,INT,PASS
+B039 | Vertical projection hovercraft,EMPTY,lesson,4,INT,PASS
+B039 | Vertical projection kayak,EMPTY,lesson,4,INT,PASS
+B039 | Vertical projection longship,EMPTY,lesson,4,INT,PASS
+B039 | Vertical projection runabout,EMPTY,lesson,4,INT,PASS
+B039 | Vertical projection trireme,EMPTY,lesson,4,INT,PASS
+B039 | Vertical projection yacht,EMPTY,lesson,4,INT,PASS
+B040,EMPTY,lesson,4,INT,PASS
+B040 | Photograph,EMPTY,lesson,4,INT,PASS
+B043 | Patrol course,EMPTY,lesson,4,INT,PASS
+B044 | Home,EMPTY,lesson,4,INT,PASS
+B045 | HISTORY,EMPTY,lesson,4,INT,PASS
+B045 | History,EMPTY,lesson,4,INT,PASS
+B045 | SIZE,EMPTY,lesson,4,INT,PASS
+B045 | SPEED,EMPTY,lesson,4,INT,PASS
+B045 | Shared corner,EMPTY,lesson,4,INT,PASS
+B045 | Size,EMPTY,lesson,4,INT,PASS
+B045 | Speed,EMPTY,lesson,4,INT,PASS
+B045 | Three independent values,EMPTY,lesson,4,INT,PASS
+B045 | history,EMPTY,lesson,4,INT,PASS
+B045 | size,EMPTY,lesson,4,INT,PASS
+B045 | speed,EMPTY,lesson,4,INT,PASS
+B046 | A fourth value,EMPTY,lesson,4,INT,PASS
+B046 | FOURTH underline,EMPTY,lesson,4,INT,PASS
+B046 | Make room,EMPTY,lesson,4,INT,PASS
+B046 | Right angle witness,EMPTY,lesson,4,INT,PASS
+B047 | Corner extension,EMPTY,lesson,4,INT,PASS
+B047 | Right angle,EMPTY,lesson,4,INT,PASS
+B047 | Right angle.001,EMPTY,lesson,4,INT,PASS
+B047 | Trial direction,EMPTY,lesson,4,INT,PASS
+B048 | Phosphor projection,EMPTY,background,True,BOOL,PASS
+B048 | Phosphor projection,EMPTY,lesson,4,INT,PASS
+Coordinate register,EMPTY,lesson,4,INT,PASS
+Coordinates | 2,EMPTY,lesson,4,INT,PASS
+Coordinates | 6,EMPTY,lesson,4,INT,PASS
+Dictionary | lift or move this root,EMPTY,cue,Leaves turn on every word in English. The binding closes before the tray arrives.,TEXT,PASS
+Dictionary | lift or move this root,EMPTY,prop,B001 B002 B008 • English dictionary,TEXT,PASS
+Flash,EMPTY,lesson,4,INT,PASS
+Function | Home,EMPTY,lesson,4,INT,PASS
+Function | Patrol,EMPTY,lesson,4,INT,PASS
+Grid • divisions,EMPTY,lesson,4,INT,PASS
+Grid • size and history,EMPTY,lesson,4,INT,PASS
+Head | canoe,EMPTY,lesson,4,INT,PASS
+Head | carrack,EMPTY,lesson,4,INT,PASS
+Head | coracle,EMPTY,lesson,4,INT,PASS
+Head | cutter,EMPTY,lesson,4,INT,PASS
+Head | galleon,EMPTY,lesson,4,INT,PASS
+Head | houseboat,EMPTY,lesson,4,INT,PASS
+Head | hovercraft,EMPTY,lesson,4,INT,PASS
+Head | kayak,EMPTY,lesson,4,INT,PASS
+Head | longship,EMPTY,lesson,4,INT,PASS
+Head | runabout,EMPTY,lesson,4,INT,PASS
+Head | speedboat,EMPTY,lesson,4,INT,PASS
+Head | trireme,EMPTY,lesson,4,INT,PASS
+Head | yacht,EMPTY,lesson,4,INT,PASS
+History axis,EMPTY,lesson,4,INT,PASS
+Home | Cabin window,EMPTY,lesson,4,INT,PASS
+Home | Cabin window.001,EMPTY,lesson,4,INT,PASS
+Leader | carrack,EMPTY,lesson,4,INT,PASS
+Leader | houseboat,EMPTY,lesson,4,INT,PASS
+Length | canoe,EMPTY,lesson,4,INT,PASS
+Length | carrack,EMPTY,lesson,4,INT,PASS
+Length | coracle,EMPTY,lesson,4,INT,PASS
+Length | cutter,EMPTY,lesson,4,INT,PASS
+Length | galleon,EMPTY,lesson,4,INT,PASS
+Length | houseboat,EMPTY,lesson,4,INT,PASS
+Length | hovercraft,EMPTY,lesson,4,INT,PASS
+Length | kayak,EMPTY,lesson,4,INT,PASS
+Length | longship,EMPTY,lesson,4,INT,PASS
+Length | runabout,EMPTY,lesson,4,INT,PASS
+Length | speedboat,EMPTY,lesson,4,INT,PASS
+Length | trireme,EMPTY,lesson,4,INT,PASS
+Length | yacht,EMPTY,lesson,4,INT,PASS
+Map pin | canoe,EMPTY,lesson,4,INT,PASS
+Map pin | carrack,EMPTY,lesson,4,INT,PASS
+Map pin | coracle,EMPTY,lesson,4,INT,PASS
+Map pin | cutter,EMPTY,lesson,4,INT,PASS
+Map pin | galleon,EMPTY,lesson,4,INT,PASS
+Map pin | houseboat,EMPTY,lesson,4,INT,PASS
+Map pin | hovercraft,EMPTY,lesson,4,INT,PASS
+Map pin | kayak,EMPTY,lesson,4,INT,PASS
+Map pin | longship,EMPTY,lesson,4,INT,PASS
+Map pin | runabout,EMPTY,lesson,4,INT,PASS
+Map pin | speedboat,EMPTY,lesson,4,INT,PASS
+Map pin | trireme,EMPTY,lesson,4,INT,PASS
+Map pin | yacht,EMPTY,lesson,4,INT,PASS
+Model | houseboat,EMPTY,lesson,4,INT,PASS
+Model | speedboat,EMPTY,lesson,4,INT,PASS
+Origin,EMPTY,lesson,4,INT,PASS
+Patrol | Wake,EMPTY,lesson,4,INT,PASS
+Register jaw,EMPTY,lesson,4,INT,PASS
+Register jaw.001,EMPTY,lesson,4,INT,PASS
+Size axis,EMPTY,lesson,4,INT,PASS
+Tag | 02,EMPTY,lesson,4,INT,PASS
+Tag | EARLIER,EMPTY,lesson,4,INT,PASS
+Tag | RECENT,EMPTY,lesson,4,INT,PASS
+Tag | SIZE,EMPTY,lesson,4,INT,PASS
+Tag | SPEED,EMPTY,lesson,4,INT,PASS
+"Third slot | ,",EMPTY,lesson,4,INT,PASS
+Third slot | 0,EMPTY,lesson,4,INT,PASS
+Third slot | 3,EMPTY,lesson,4,INT,PASS
+Third slot | 4,EMPTY,lesson,4,INT,PASS
+Vector | canoe,EMPTY,lesson,4,INT,PASS
+Vector | carrack,EMPTY,lesson,4,INT,PASS
+Vector | coracle,EMPTY,lesson,4,INT,PASS
+Vector | cutter,EMPTY,lesson,4,INT,PASS
+Vector | galleon,EMPTY,lesson,4,INT,PASS
+Vector | houseboat,EMPTY,lesson,4,INT,PASS
+Vector | hovercraft,EMPTY,lesson,4,INT,PASS
+Vector | kayak,EMPTY,lesson,4,INT,PASS
+Vector | longship,EMPTY,lesson,4,INT,PASS
+Vector | runabout,EMPTY,lesson,4,INT,PASS
+Vector | speedboat,EMPTY,lesson,4,INT,PASS
+Vector | trireme,EMPTY,lesson,4,INT,PASS
+Vector | yacht,EMPTY,lesson,4,INT,PASS
+Word | canoe,EMPTY,lesson,4,INT,PASS
+Word | carrack,EMPTY,lesson,4,INT,PASS
+Word | coracle,EMPTY,lesson,4,INT,PASS
+Word | cutter,EMPTY,lesson,4,INT,PASS
+Word | galleon,EMPTY,lesson,4,INT,PASS
+Word | houseboat,EMPTY,lesson,4,INT,PASS
+Word | hovercraft,EMPTY,lesson,4,INT,PASS
+Word | kayak,EMPTY,lesson,4,INT,PASS
+Word | longship,EMPTY,lesson,4,INT,PASS
+Word | runabout,EMPTY,lesson,4,INT,PASS
+Word | speedboat,EMPTY,lesson,4,INT,PASS
+Word | trireme,EMPTY,lesson,4,INT,PASS
+Word | yacht,EMPTY,lesson,4,INT,PASS
+Workshop | CRT terminal and keyboard,EMPTY,prop,B001–B009 • Desk terminal,TEXT,PASS
+Clear plate | Ink | CANOE.001,FONT,background,True,BOOL,PASS
+Clear plate | Ink | CANOE.001,FONT,lesson,4,INT,PASS
+Clear plate | Ink | CARRACK,FONT,background,True,BOOL,PASS
+Clear plate | Ink | CARRACK,FONT,lesson,4,INT,PASS
+Clear plate | Ink | CORACLE,FONT,background,True,BOOL,PASS
+Clear plate | Ink | CORACLE,FONT,lesson,4,INT,PASS
+Clear plate | Ink | CUTTER,FONT,background,True,BOOL,PASS
+Clear plate | Ink | CUTTER,FONT,lesson,4,INT,PASS
+Clear plate | Ink | GALLEON.001,FONT,background,True,BOOL,PASS
+Clear plate | Ink | GALLEON.001,FONT,lesson,4,INT,PASS
+Clear plate | Ink | HOVERCRAFT,FONT,background,True,BOOL,PASS
+Clear plate | Ink | HOVERCRAFT,FONT,lesson,4,INT,PASS
+Clear plate | Ink | KAYAK.001,FONT,background,True,BOOL,PASS
+Clear plate | Ink | KAYAK.001,FONT,lesson,4,INT,PASS
+Clear plate | Ink | LONGSHIP,FONT,background,True,BOOL,PASS
+Clear plate | Ink | LONGSHIP,FONT,lesson,4,INT,PASS
+Clear plate | Ink | RUNABOUT.001,FONT,background,True,BOOL,PASS
+Clear plate | Ink | RUNABOUT.001,FONT,lesson,4,INT,PASS
+Clear plate | Ink | TRIREME,FONT,background,True,BOOL,PASS
+Clear plate | Ink | TRIREME,FONT,lesson,4,INT,PASS
+Clear plate | Ink | YACHT.001,FONT,background,True,BOOL,PASS
+Clear plate | Ink | YACHT.001,FONT,lesson,4,INT,PASS
+"Ink | ,",FONT,lesson,4,INT,PASS
+"Ink | ,.001",FONT,lesson,4,INT,PASS
+"Ink | ,.002",FONT,lesson,4,INT,PASS
+"Ink | ,.003",FONT,lesson,4,INT,PASS
+"Ink | ,.004",FONT,lesson,4,INT,PASS
+"Ink | ,.005",FONT,lesson,4,INT,PASS
+Ink | 0,FONT,lesson,4,INT,PASS
+Ink | 02,FONT,lesson,4,INT,PASS
+Ink | 2,FONT,lesson,4,INT,PASS
+Ink | 2.001,FONT,lesson,4,INT,PASS
+Ink | 3,FONT,lesson,4,INT,PASS
+Ink | 4,FONT,lesson,4,INT,PASS
+Ink | 6,FONT,lesson,4,INT,PASS
+Ink | 6.001,FONT,lesson,4,INT,PASS
+Ink | ?,FONT,lesson,4,INT,PASS
+Ink | CANOE.001,FONT,lesson,4,INT,PASS
+Ink | CARRACK,FONT,lesson,4,INT,PASS
+Ink | CORACLE,FONT,lesson,4,INT,PASS
+Ink | CUTTER,FONT,lesson,4,INT,PASS
+Ink | EARLIER,FONT,lesson,4,INT,PASS
+Ink | GALLEON.001,FONT,lesson,4,INT,PASS
+Ink | HISTORY,FONT,lesson,4,INT,PASS
+Ink | HOUSEBOAT,FONT,lesson,4,INT,PASS
+Ink | HOVERCRAFT,FONT,lesson,4,INT,PASS
+Ink | KAYAK.001,FONT,lesson,4,INT,PASS
+Ink | LONGSHIP,FONT,lesson,4,INT,PASS
+Ink | RECENT,FONT,lesson,4,INT,PASS
+Ink | RUNABOUT.001,FONT,lesson,4,INT,PASS
+Ink | SIZE,FONT,lesson,4,INT,PASS
+Ink | SIZE.001,FONT,lesson,4,INT,PASS
+Ink | SPEED,FONT,lesson,4,INT,PASS
+Ink | SPEED.001,FONT,lesson,4,INT,PASS
+Ink | SPEEDBOAT,FONT,lesson,4,INT,PASS
+Ink | TRIREME,FONT,lesson,4,INT,PASS
+Ink | YACHT.001,FONT,lesson,4,INT,PASS
+Ink | [,FONT,lesson,4,INT,PASS
+Ink | [.001,FONT,lesson,4,INT,PASS
+Ink | ],FONT,lesson,4,INT,PASS
+Ink | ].001,FONT,lesson,4,INT,PASS
+Ink | smaller,FONT,lesson,4,INT,PASS
+02 | enamel,MESH,lesson,4,INT,PASS
+Arrowhead,MESH,arrow_upgraded,rodcone x2.00 seg32,TEXT,PASS
+Arrowhead,MESH,lesson,4,INT,PASS
+Arrowhead.001,MESH,arrow_upgraded,rodcone x2.00 seg32,TEXT,PASS
+Arrowhead.001,MESH,lesson,4,INT,PASS
+Arrowhead.002,MESH,arrow_upgraded,rodcone x2.00 seg32,TEXT,PASS
+Arrowhead.002,MESH,lesson,4,INT,PASS
+Arrowhead.003,MESH,arrow_upgraded,rodcone x2.00 seg32,TEXT,PASS
+Arrowhead.003,MESH,lesson,4,INT,PASS
+Arrowhead.004,MESH,arrow_upgraded,rodcone x2.00 seg32,TEXT,PASS
+Arrowhead.004,MESH,lesson,4,INT,PASS
+Arrowhead.005,MESH,arrow_upgraded,rodcone x2.00 seg32,TEXT,PASS
+Arrowhead.005,MESH,lesson,4,INT,PASS
+Arrowhead.006,MESH,arrow_upgraded,rodcone x2.00 seg32,TEXT,PASS
+Arrowhead.006,MESH,lesson,4,INT,PASS
+Arrowhead.007,MESH,arrow_upgraded,rodcone x2.00 seg32,TEXT,PASS
+Arrowhead.007,MESH,lesson,4,INT,PASS
+Arrowhead.008,MESH,arrow_upgraded,rodcone x2.00 seg32,TEXT,PASS
+Arrowhead.008,MESH,lesson,4,INT,PASS
+Arrowhead.009,MESH,arrow_upgraded,rodcone x2.00 seg32,TEXT,PASS
+Arrowhead.009,MESH,lesson,4,INT,PASS
+Arrowhead.010,MESH,arrow_upgraded,rodcone x2.00 seg32,TEXT,PASS
+Arrowhead.010,MESH,lesson,4,INT,PASS
+Arrowhead.011,MESH,arrow_upgraded,rodcone x2.00 seg32,TEXT,PASS
+Arrowhead.011,MESH,lesson,4,INT,PASS
+Arrowhead.012,MESH,arrow_upgraded,rodcone x2.00 seg32,TEXT,PASS
+Arrowhead.012,MESH,lesson,4,INT,PASS
+Arrowhead.013,MESH,arrow_upgraded,rodcone x2.00 seg32,TEXT,PASS
+Arrowhead.013,MESH,lesson,4,INT,PASS
+Arrowhead.014,MESH,arrow_upgraded,rodcone x2.00 seg32,TEXT,PASS
+Arrowhead.014,MESH,lesson,4,INT,PASS
+Arrowhead.015,MESH,arrow_upgraded,rodcone x2.00 seg32,TEXT,PASS
+Arrowhead.015,MESH,lesson,4,INT,PASS
+B035 | Copper line,MESH,lesson,4,INT,PASS
+B036 | Brass keyline,MESH,lesson,4,INT,PASS
+B037 | Brass stud,MESH,lesson,4,INT,PASS
+B037 | Parallel to history,MESH,lesson,4,INT,PASS
+B037 | Parallel to history.001,MESH,lesson,4,INT,PASS
+B037 | Parallel to history.002,MESH,lesson,4,INT,PASS
+B037 | Parallel to history.003,MESH,lesson,4,INT,PASS
+B037 | Parallel to history.004,MESH,lesson,4,INT,PASS
+B037 | Parallel to history.005,MESH,lesson,4,INT,PASS
+B037 | Parallel to history.006,MESH,lesson,4,INT,PASS
+B037 | Parallel to history.007,MESH,lesson,4,INT,PASS
+B037 | Parallel to history.008,MESH,lesson,4,INT,PASS
+B037 | Parallel to history.009,MESH,lesson,4,INT,PASS
+B037 | Parallel to history.010,MESH,lesson,4,INT,PASS
+B037 | Parallel to history.011,MESH,lesson,4,INT,PASS
+B037 | Parallel to history.012,MESH,lesson,4,INT,PASS
+B037 | Parallel to history.013,MESH,lesson,4,INT,PASS
+B037 | Parallel to history.014,MESH,lesson,4,INT,PASS
+B037 | Parallel to history.015,MESH,lesson,4,INT,PASS
+B037 | Parallel to history.016,MESH,lesson,4,INT,PASS
+B037 | Parallel to history.017,MESH,lesson,4,INT,PASS
+B037 | Parallel to history.018,MESH,lesson,4,INT,PASS
+B037 | Parallel to history.019,MESH,lesson,4,INT,PASS
+B037 | Parallel to history.020,MESH,lesson,4,INT,PASS
+B037 | Parallel to history.021,MESH,lesson,4,INT,PASS
+B037 | Parallel to size,MESH,lesson,4,INT,PASS
+B037 | Parallel to size.001,MESH,lesson,4,INT,PASS
+B037 | Parallel to size.002,MESH,lesson,4,INT,PASS
+B037 | Parallel to size.003,MESH,lesson,4,INT,PASS
+B037 | Parallel to size.004,MESH,lesson,4,INT,PASS
+B037 | Parallel to size.005,MESH,lesson,4,INT,PASS
+B037 | Parallel to size.006,MESH,lesson,4,INT,PASS
+B037 | Parallel to size.007,MESH,lesson,4,INT,PASS
+B037 | Parallel to size.008,MESH,lesson,4,INT,PASS
+B037 | Parallel to size.009,MESH,lesson,4,INT,PASS
+B037 | Parallel to size.010,MESH,lesson,4,INT,PASS
+B037 | Parallel to size.011,MESH,lesson,4,INT,PASS
+B037 | Parallel to size.012,MESH,lesson,4,INT,PASS
+B037 | Parallel to size.013,MESH,lesson,4,INT,PASS
+B037 | Pivot,MESH,lesson,4,INT,PASS
+B037 | Radial light,MESH,lesson,4,INT,PASS
+B037 | Radial light.001,MESH,lesson,4,INT,PASS
+B039 | Drop canoe,MESH,lesson,4,INT,PASS
+B039 | Drop canoe.001,MESH,lesson,4,INT,PASS
+B039 | Drop canoe.002,MESH,lesson,4,INT,PASS
+B039 | Drop carrack,MESH,lesson,4,INT,PASS
+B039 | Drop carrack.001,MESH,lesson,4,INT,PASS
+B039 | Drop carrack.002,MESH,lesson,4,INT,PASS
+B039 | Drop carrack.003,MESH,lesson,4,INT,PASS
+B039 | Drop carrack.004,MESH,lesson,4,INT,PASS
+B039 | Drop carrack.005,MESH,lesson,4,INT,PASS
+B039 | Drop carrack.006,MESH,lesson,4,INT,PASS
+B039 | Drop carrack.007,MESH,lesson,4,INT,PASS
+B039 | Drop carrack.008,MESH,lesson,4,INT,PASS
+B039 | Drop carrack.009,MESH,lesson,4,INT,PASS
+B039 | Drop coracle,MESH,lesson,4,INT,PASS
+B039 | Drop coracle.001,MESH,lesson,4,INT,PASS
+B039 | Drop coracle.002,MESH,lesson,4,INT,PASS
+B039 | Drop cutter,MESH,lesson,4,INT,PASS
+B039 | Drop cutter.001,MESH,lesson,4,INT,PASS
+B039 | Drop cutter.002,MESH,lesson,4,INT,PASS
+B039 | Drop cutter.003,MESH,lesson,4,INT,PASS
+B039 | Drop cutter.004,MESH,lesson,4,INT,PASS
+B039 | Drop cutter.005,MESH,lesson,4,INT,PASS
+B039 | Drop cutter.006,MESH,lesson,4,INT,PASS
+B039 | Drop galleon,MESH,lesson,4,INT,PASS
+B039 | Drop galleon.001,MESH,lesson,4,INT,PASS
+B039 | Drop galleon.002,MESH,lesson,4,INT,PASS
+B039 | Drop galleon.003,MESH,lesson,4,INT,PASS
+B039 | Drop hovercraft,MESH,lesson,4,INT,PASS
+B039 | Drop hovercraft.001,MESH,lesson,4,INT,PASS
+B039 | Drop kayak,MESH,lesson,4,INT,PASS
+B039 | Drop kayak.001,MESH,lesson,4,INT,PASS
+B039 | Drop kayak.002,MESH,lesson,4,INT,PASS
+B039 | Drop kayak.003,MESH,lesson,4,INT,PASS
+B039 | Drop kayak.004,MESH,lesson,4,INT,PASS
+B039 | Drop kayak.005,MESH,lesson,4,INT,PASS
+B039 | Drop kayak.006,MESH,lesson,4,INT,PASS
+B039 | Drop longship,MESH,lesson,4,INT,PASS
+B039 | Drop longship.001,MESH,lesson,4,INT,PASS
+B039 | Drop longship.002,MESH,lesson,4,INT,PASS
+B039 | Drop longship.003,MESH,lesson,4,INT,PASS
+B039 | Drop longship.004,MESH,lesson,4,INT,PASS
+B039 | Drop longship.005,MESH,lesson,4,INT,PASS
+B039 | Drop longship.006,MESH,lesson,4,INT,PASS
+B039 | Drop longship.007,MESH,lesson,4,INT,PASS
+B039 | Drop longship.008,MESH,lesson,4,INT,PASS
+B039 | Drop longship.009,MESH,lesson,4,INT,PASS
+B039 | Drop longship.010,MESH,lesson,4,INT,PASS
+B039 | Drop longship.011,MESH,lesson,4,INT,PASS
+B039 | Drop longship.012,MESH,lesson,4,INT,PASS
+B039 | Drop longship.013,MESH,lesson,4,INT,PASS
+B039 | Drop runabout,MESH,lesson,4,INT,PASS
+B039 | Drop runabout.001,MESH,lesson,4,INT,PASS
+B039 | Drop runabout.002,MESH,lesson,4,INT,PASS
+B039 | Drop runabout.003,MESH,lesson,4,INT,PASS
+B039 | Drop runabout.004,MESH,lesson,4,INT,PASS
+B039 | Drop trireme,MESH,lesson,4,INT,PASS
+B039 | Drop trireme.001,MESH,lesson,4,INT,PASS
+B039 | Drop trireme.002,MESH,lesson,4,INT,PASS
+B039 | Drop trireme.003,MESH,lesson,4,INT,PASS
+B039 | Drop trireme.004,MESH,lesson,4,INT,PASS
+B039 | Drop yacht,MESH,lesson,4,INT,PASS
+B039 | Drop yacht.001,MESH,lesson,4,INT,PASS
+B045 | Highlight,MESH,lesson,4,INT,PASS
+B045 | Highlight.001,MESH,lesson,4,INT,PASS
+B045 | Highlight.002,MESH,lesson,4,INT,PASS
+B048 | Interior,MESH,background,True,BOOL,PASS
+B048 | Interior,MESH,exit_step,0.0565081136621735,FLOAT,PASS
+B048 | Interior,MESH,lesson,4,INT,PASS
+B048 | Interior,MESH,origin_depth,1.29,FLOAT,PASS
+B048 | Interior,MESH,projection_frame,1896,INT,PASS
+B048 | Phosphor,MESH,background,True,BOOL,PASS
+B048 | Phosphor,MESH,lesson,4,INT,PASS
+CRT | glass,MESH,front plane,"Local Y -0.015, use -0.026 for lettering",TEXT,PASS
+CRT | glass,MESH,type safe,"1.52 × 0.87, centered",TEXT,PASS
+Clear plate | Filament | canoe,MESH,background,True,BOOL,PASS
+Clear plate | Filament | canoe,MESH,lesson,4,INT,PASS
+Clear plate | Filament | carrack,MESH,background,True,BOOL,PASS
+Clear plate | Filament | carrack,MESH,lesson,4,INT,PASS
+Clear plate | Filament | coracle,MESH,background,True,BOOL,PASS
+Clear plate | Filament | coracle,MESH,lesson,4,INT,PASS
+Clear plate | Filament | cutter,MESH,background,True,BOOL,PASS
+Clear plate | Filament | cutter,MESH,lesson,4,INT,PASS
+Clear plate | Filament | galleon,MESH,background,True,BOOL,PASS
+Clear plate | Filament | galleon,MESH,lesson,4,INT,PASS
+Clear plate | Filament | hovercraft,MESH,background,True,BOOL,PASS
+Clear plate | Filament | hovercraft,MESH,lesson,4,INT,PASS
+Clear plate | Filament | kayak,MESH,background,True,BOOL,PASS
+Clear plate | Filament | kayak,MESH,lesson,4,INT,PASS
+Clear plate | Filament | longship,MESH,background,True,BOOL,PASS
+Clear plate | Filament | longship,MESH,lesson,4,INT,PASS
+Clear plate | Filament | runabout,MESH,background,True,BOOL,PASS
+Clear plate | Filament | runabout,MESH,lesson,4,INT,PASS
+Clear plate | Filament | trireme,MESH,background,True,BOOL,PASS
+Clear plate | Filament | trireme,MESH,lesson,4,INT,PASS
+Clear plate | Filament | yacht,MESH,background,True,BOOL,PASS
+Clear plate | Filament | yacht,MESH,lesson,4,INT,PASS
+Clear plate | Glaze | canoe,MESH,background,True,BOOL,PASS
+Clear plate | Glaze | canoe,MESH,lesson,4,INT,PASS
+Clear plate | Glaze | carrack,MESH,background,True,BOOL,PASS
+Clear plate | Glaze | carrack,MESH,lesson,4,INT,PASS
+Clear plate | Glaze | coracle,MESH,background,True,BOOL,PASS
+Clear plate | Glaze | coracle,MESH,lesson,4,INT,PASS
+Clear plate | Glaze | cutter,MESH,background,True,BOOL,PASS
+Clear plate | Glaze | cutter,MESH,lesson,4,INT,PASS
+Clear plate | Glaze | galleon,MESH,background,True,BOOL,PASS
+Clear plate | Glaze | galleon,MESH,lesson,4,INT,PASS
+Clear plate | Glaze | hovercraft,MESH,background,True,BOOL,PASS
+Clear plate | Glaze | hovercraft,MESH,lesson,4,INT,PASS
+Clear plate | Glaze | kayak,MESH,background,True,BOOL,PASS
+Clear plate | Glaze | kayak,MESH,lesson,4,INT,PASS
+Clear plate | Glaze | longship,MESH,background,True,BOOL,PASS
+Clear plate | Glaze | longship,MESH,lesson,4,INT,PASS
+Clear plate | Glaze | runabout,MESH,background,True,BOOL,PASS
+Clear plate | Glaze | runabout,MESH,lesson,4,INT,PASS
+Clear plate | Glaze | trireme,MESH,background,True,BOOL,PASS
+Clear plate | Glaze | trireme,MESH,lesson,4,INT,PASS
+Clear plate | Glaze | yacht,MESH,background,True,BOOL,PASS
+Clear plate | Glaze | yacht,MESH,lesson,4,INT,PASS
+Clear plate | Leader thread | carrack,MESH,background,True,BOOL,PASS
+Clear plate | Leader thread | carrack,MESH,lesson,4,INT,PASS
+Clear plate | Rim | canoe,MESH,background,True,BOOL,PASS
+Clear plate | Rim | canoe,MESH,lesson,4,INT,PASS
+Clear plate | Rim | carrack,MESH,background,True,BOOL,PASS
+Clear plate | Rim | carrack,MESH,lesson,4,INT,PASS
+Clear plate | Rim | coracle,MESH,background,True,BOOL,PASS
+Clear plate | Rim | coracle,MESH,lesson,4,INT,PASS
+Clear plate | Rim | cutter,MESH,background,True,BOOL,PASS
+Clear plate | Rim | cutter,MESH,lesson,4,INT,PASS
+Clear plate | Rim | galleon,MESH,background,True,BOOL,PASS
+Clear plate | Rim | galleon,MESH,lesson,4,INT,PASS
+Clear plate | Rim | hovercraft,MESH,background,True,BOOL,PASS
+Clear plate | Rim | hovercraft,MESH,lesson,4,INT,PASS
+Clear plate | Rim | kayak,MESH,background,True,BOOL,PASS
+Clear plate | Rim | kayak,MESH,lesson,4,INT,PASS
+Clear plate | Rim | longship,MESH,background,True,BOOL,PASS
+Clear plate | Rim | longship,MESH,lesson,4,INT,PASS
+Clear plate | Rim | runabout,MESH,background,True,BOOL,PASS
+Clear plate | Rim | runabout,MESH,lesson,4,INT,PASS
+Clear plate | Rim | trireme,MESH,background,True,BOOL,PASS
+Clear plate | Rim | trireme,MESH,lesson,4,INT,PASS
+Clear plate | Rim | yacht,MESH,background,True,BOOL,PASS
+Clear plate | Rim | yacht,MESH,lesson,4,INT,PASS
+Connection | Home,MESH,lesson,4,INT,PASS
+Connection | Patrol,MESH,lesson,4,INT,PASS
+Coordinate ink,MESH,lesson,4,INT,PASS
+Coordinates | ink,MESH,lesson,4,INT,PASS
+Coordinates | ink.001,MESH,lesson,4,INT,PASS
+Corner extension,MESH,lesson,4,INT,PASS
+Corner extension.001,MESH,lesson,4,INT,PASS
+Corner | Copper rivet,MESH,lesson,4,INT,PASS
+Corner | History,MESH,lesson,4,INT,PASS
+Corner | Receding tick,MESH,lesson,4,INT,PASS
+Corner | Receding tick.001,MESH,lesson,4,INT,PASS
+Corner | Receding tick.002,MESH,lesson,4,INT,PASS
+Drop | warm core,MESH,lesson,4,INT,PASS
+Drop | warm core.001,MESH,lesson,4,INT,PASS
+Drop | warm core.002,MESH,lesson,4,INT,PASS
+Drop | warm core.003,MESH,lesson,4,INT,PASS
+Drop | warm core.004,MESH,lesson,4,INT,PASS
+Drop | warm core.005,MESH,lesson,4,INT,PASS
+Drop | warm core.006,MESH,lesson,4,INT,PASS
+Drop | warm core.007,MESH,lesson,4,INT,PASS
+Drop | warm core.008,MESH,lesson,4,INT,PASS
+Drop | warm core.009,MESH,lesson,4,INT,PASS
+Drop | warm core.010,MESH,lesson,4,INT,PASS
+Drop | warm core.011,MESH,lesson,4,INT,PASS
+Drop | warm core.012,MESH,lesson,4,INT,PASS
+Drop | warm core.013,MESH,lesson,4,INT,PASS
+Drop | warm core.014,MESH,lesson,4,INT,PASS
+Drop | warm core.015,MESH,lesson,4,INT,PASS
+Drop | warm core.016,MESH,lesson,4,INT,PASS
+Drop | warm core.017,MESH,lesson,4,INT,PASS
+Drop | warm core.018,MESH,lesson,4,INT,PASS
+Drop | warm core.019,MESH,lesson,4,INT,PASS
+Drop | warm core.020,MESH,lesson,4,INT,PASS
+Drop | warm edge,MESH,lesson,4,INT,PASS
+Drop | warm edge.001,MESH,lesson,4,INT,PASS
+Drop | warm edge.002,MESH,lesson,4,INT,PASS
+Drop | warm edge.003,MESH,lesson,4,INT,PASS
+Drop | warm edge.004,MESH,lesson,4,INT,PASS
+Drop | warm edge.005,MESH,lesson,4,INT,PASS
+Drop | warm edge.006,MESH,lesson,4,INT,PASS
+Drop | warm edge.007,MESH,lesson,4,INT,PASS
+Drop | warm edge.008,MESH,lesson,4,INT,PASS
+Drop | warm edge.009,MESH,lesson,4,INT,PASS
+Drop | warm edge.010,MESH,lesson,4,INT,PASS
+Drop | warm edge.011,MESH,lesson,4,INT,PASS
+Drop | warm edge.012,MESH,lesson,4,INT,PASS
+Drop | warm edge.013,MESH,lesson,4,INT,PASS
+Drop | warm edge.014,MESH,lesson,4,INT,PASS
+Drop | warm edge.015,MESH,lesson,4,INT,PASS
+Drop | warm edge.016,MESH,lesson,4,INT,PASS
+Drop | warm edge.017,MESH,lesson,4,INT,PASS
+Drop | warm edge.018,MESH,lesson,4,INT,PASS
+Drop | warm edge.019,MESH,lesson,4,INT,PASS
+Drop | warm edge.020,MESH,lesson,4,INT,PASS
+EARLIER | enamel,MESH,lesson,4,INT,PASS
+Filament | canoe,MESH,lesson,4,INT,PASS
+Filament | carrack,MESH,lesson,4,INT,PASS
+Filament | coracle,MESH,lesson,4,INT,PASS
+Filament | cutter,MESH,lesson,4,INT,PASS
+Filament | galleon,MESH,lesson,4,INT,PASS
+Filament | houseboat,MESH,lesson,4,INT,PASS
+Filament | hovercraft,MESH,lesson,4,INT,PASS
+Filament | kayak,MESH,lesson,4,INT,PASS
+Filament | longship,MESH,lesson,4,INT,PASS
+Filament | runabout,MESH,lesson,4,INT,PASS
+Filament | speedboat,MESH,lesson,4,INT,PASS
+Filament | trireme,MESH,lesson,4,INT,PASS
+Filament | yacht,MESH,lesson,4,INT,PASS
+Fleet | Cutter,MESH,lesson,4,INT,PASS
+Fleet | Houseboat,MESH,lesson,4,INT,PASS
+Fleet | Houseboat.001,MESH,lesson,4,INT,PASS
+Fleet | Speedboat,MESH,lesson,4,INT,PASS
+Glaze | canoe,MESH,lesson,4,INT,PASS
+Glaze | carrack,MESH,lesson,4,INT,PASS
+Glaze | coracle,MESH,lesson,4,INT,PASS
+Glaze | cutter,MESH,lesson,4,INT,PASS
+Glaze | galleon,MESH,lesson,4,INT,PASS
+Glaze | houseboat,MESH,lesson,4,INT,PASS
+Glaze | hovercraft,MESH,lesson,4,INT,PASS
+Glaze | kayak,MESH,lesson,4,INT,PASS
+Glaze | longship,MESH,lesson,4,INT,PASS
+Glaze | runabout,MESH,lesson,4,INT,PASS
+Glaze | speedboat,MESH,lesson,4,INT,PASS
+Glaze | trireme,MESH,lesson,4,INT,PASS
+Glaze | yacht,MESH,lesson,4,INT,PASS
+History division,MESH,lesson,4,INT,PASS
+History division.001,MESH,lesson,4,INT,PASS
+History division.002,MESH,lesson,4,INT,PASS
+History division.003,MESH,lesson,4,INT,PASS
+History division.004,MESH,lesson,4,INT,PASS
+History division.005,MESH,lesson,4,INT,PASS
+History division.006,MESH,lesson,4,INT,PASS
+History division.007,MESH,lesson,4,INT,PASS
+History division.008,MESH,lesson,4,INT,PASS
+History division.009,MESH,lesson,4,INT,PASS
+History | Arrow,MESH,arrow_upgraded,flat->cone x2.00,TEXT,PASS
+History | Arrow,MESH,lesson,4,INT,PASS
+History | Depth cue,MESH,lesson,4,INT,PASS
+History | Depth cue.001,MESH,lesson,4,INT,PASS
+History | Depth cue.002,MESH,lesson,4,INT,PASS
+History | Depth notch,MESH,lesson,4,INT,PASS
+History | Depth notch.001,MESH,lesson,4,INT,PASS
+History | Depth notch.002,MESH,lesson,4,INT,PASS
+History | Rail,MESH,lesson,4,INT,PASS
+Home | Lamp,MESH,lesson,4,INT,PASS
+Home | Lamp.001,MESH,lesson,4,INT,PASS
+Home | Lamp.002,MESH,lesson,4,INT,PASS
+Home | Lamp.003,MESH,lesson,4,INT,PASS
+Home | Reflector,MESH,lesson,4,INT,PASS
+Home | Reflector.001,MESH,lesson,4,INT,PASS
+Home | Reflector.002,MESH,lesson,4,INT,PASS
+Home | Reflector.003,MESH,lesson,4,INT,PASS
+Indicator | FOURTH,MESH,lesson,4,INT,PASS
+Indicator | HISTORY,MESH,lesson,4,INT,PASS
+Indicator | SIZE,MESH,lesson,4,INT,PASS
+Indicator | SPEED,MESH,lesson,4,INT,PASS
+Leader thread | carrack,MESH,lesson,4,INT,PASS
+Leader thread | houseboat,MESH,lesson,4,INT,PASS
+Major axis,MESH,lesson,4,INT,PASS
+Major axis.001,MESH,lesson,4,INT,PASS
+Photo | Full frame,MESH,lesson,4,INT,PASS
+Photo | Full frame,MESH,photo_surface,True,BOOL,PASS
+Photo | paper,MESH,lesson,4,INT,PASS
+Photo | paper,MESH,photo_surface,True,BOOL,PASS
+Photo | rim,MESH,lesson,4,INT,PASS
+Photo | rim,MESH,photo_surface,True,BOOL,PASS
+Porcelain pin,MESH,lesson,4,INT,PASS
+Porcelain pin.001,MESH,lesson,4,INT,PASS
+Porcelain pin.002,MESH,lesson,4,INT,PASS
+Porcelain pin.032,MESH,lesson,4,INT,PASS
+Porcelain pin.033,MESH,lesson,4,INT,PASS
+Porcelain pin.059,MESH,lesson,4,INT,PASS
+Porcelain pin.060,MESH,lesson,4,INT,PASS
+Porcelain pin.061,MESH,lesson,4,INT,PASS
+Porcelain pin.068,MESH,lesson,4,INT,PASS
+Porcelain pin.069,MESH,lesson,4,INT,PASS
+Porcelain pin.070,MESH,lesson,4,INT,PASS
+Porcelain pin.071,MESH,lesson,4,INT,PASS
+Porcelain pin.072,MESH,lesson,4,INT,PASS
+Porcelain pin.073,MESH,lesson,4,INT,PASS
+Porcelain pin.074,MESH,lesson,4,INT,PASS
+Porcelain pin.075,MESH,lesson,4,INT,PASS
+Porcelain pin.076,MESH,lesson,4,INT,PASS
+Porcelain pin.077,MESH,lesson,4,INT,PASS
+Porcelain pin.078,MESH,lesson,4,INT,PASS
+Porcelain pin.079,MESH,lesson,4,INT,PASS
+Porcelain pin.080,MESH,lesson,4,INT,PASS
+Porcelain pin.081,MESH,lesson,4,INT,PASS
+Porcelain pin.082,MESH,lesson,4,INT,PASS
+Porcelain pin.083,MESH,lesson,4,INT,PASS
+Porcelain pin.084,MESH,lesson,4,INT,PASS
+Porcelain pin.085,MESH,lesson,4,INT,PASS
+Porcelain pin.086,MESH,lesson,4,INT,PASS
+Porcelain pin.087,MESH,lesson,4,INT,PASS
+Porcelain pin.088,MESH,lesson,4,INT,PASS
+Porcelain pin.089,MESH,lesson,4,INT,PASS
+Porcelain pin.090,MESH,lesson,4,INT,PASS
+Porcelain pin.091,MESH,lesson,4,INT,PASS
+Principal measure,MESH,lesson,4,INT,PASS
+Principal measure.001,MESH,lesson,4,INT,PASS
+RECENT | enamel,MESH,lesson,4,INT,PASS
+Rim | canoe,MESH,lesson,4,INT,PASS
+Rim | carrack,MESH,lesson,4,INT,PASS
+Rim | coracle,MESH,lesson,4,INT,PASS
+Rim | cutter,MESH,lesson,4,INT,PASS
+Rim | galleon,MESH,lesson,4,INT,PASS
+Rim | houseboat,MESH,lesson,4,INT,PASS
+Rim | hovercraft,MESH,lesson,4,INT,PASS
+Rim | kayak,MESH,lesson,4,INT,PASS
+Rim | longship,MESH,lesson,4,INT,PASS
+Rim | runabout,MESH,lesson,4,INT,PASS
+Rim | speedboat,MESH,lesson,4,INT,PASS
+Rim | trireme,MESH,lesson,4,INT,PASS
+Rim | yacht,MESH,lesson,4,INT,PASS
+SIZE | enamel,MESH,lesson,4,INT,PASS
+SPEED | enamel,MESH,lesson,4,INT,PASS
+Scale notch,MESH,lesson,4,INT,PASS
+Scale notch.001,MESH,lesson,4,INT,PASS
+Scale notch.002,MESH,lesson,4,INT,PASS
+Scale notch.003,MESH,lesson,4,INT,PASS
+Scale notch.004,MESH,lesson,4,INT,PASS
+Scale notch.005,MESH,lesson,4,INT,PASS
+Scale notch.006,MESH,lesson,4,INT,PASS
+Scale notch.007,MESH,lesson,4,INT,PASS
+Shaft | canoe,MESH,lesson,4,INT,PASS
+Shaft | carrack,MESH,lesson,4,INT,PASS
+Shaft | coracle,MESH,lesson,4,INT,PASS
+Shaft | cutter,MESH,lesson,4,INT,PASS
+Shaft | galleon,MESH,lesson,4,INT,PASS
+Shaft | houseboat,MESH,lesson,4,INT,PASS
+Shaft | hovercraft,MESH,lesson,4,INT,PASS
+Shaft | kayak,MESH,lesson,4,INT,PASS
+Shaft | longship,MESH,lesson,4,INT,PASS
+Shaft | runabout,MESH,lesson,4,INT,PASS
+Shaft | speedboat,MESH,lesson,4,INT,PASS
+Shaft | trireme,MESH,lesson,4,INT,PASS
+Shaft | yacht,MESH,lesson,4,INT,PASS
+Shutter blade,MESH,lesson,4,INT,PASS
+Shutter blade.001,MESH,lesson,4,INT,PASS
+Size division,MESH,lesson,4,INT,PASS
+Size division.001,MESH,lesson,4,INT,PASS
+Size division.002,MESH,lesson,4,INT,PASS
+Size division.003,MESH,lesson,4,INT,PASS
+Size division.004,MESH,lesson,4,INT,PASS
+Size division.005,MESH,lesson,4,INT,PASS
+Size division.006,MESH,lesson,4,INT,PASS
+Size division.007,MESH,lesson,4,INT,PASS
+Size division.008,MESH,lesson,4,INT,PASS
+Size division.009,MESH,lesson,4,INT,PASS
+Size division.010,MESH,lesson,4,INT,PASS
+Size division.011,MESH,lesson,4,INT,PASS
+Size division.012,MESH,lesson,4,INT,PASS
+Size division.013,MESH,lesson,4,INT,PASS
+Size division.014,MESH,lesson,4,INT,PASS
+Size division.015,MESH,lesson,4,INT,PASS
+Size | Arrow,MESH,arrow_upgraded,flat->cone x2.00,TEXT,PASS
+Size | Arrow,MESH,lesson,4,INT,PASS
+Size | Rail,MESH,lesson,4,INT,PASS
+Speed | Arrow,MESH,arrow_upgraded,flat->cone x2.00,TEXT,PASS
+Speed | Arrow,MESH,lesson,4,INT,PASS
+Speed | Rail,MESH,lesson,4,INT,PASS
+Speed | Starting mark,MESH,lesson,4,INT,PASS
+Spindle | inlay,MESH,lesson,4,INT,PASS
+Time notch,MESH,lesson,4,INT,PASS
+Time notch.001,MESH,lesson,4,INT,PASS
+Time notch.002,MESH,lesson,4,INT,PASS
+Time notch.003,MESH,lesson,4,INT,PASS
+Time notch.004,MESH,lesson,4,INT,PASS
+Time notch.005,MESH,lesson,4,INT,PASS
+Time notch.006,MESH,lesson,4,INT,PASS
+Time notch.007,MESH,lesson,4,INT,PASS
+Trial | Point,MESH,arrow_upgraded,flat->cone x2.00,TEXT,PASS
+Trial | Point,MESH,lesson,4,INT,PASS
+Trial | Segment,MESH,lesson,4,INT,PASS
+Trial | Segment.001,MESH,lesson,4,INT,PASS
+Trial | Segment.002,MESH,lesson,4,INT,PASS
+Trial | Segment.003,MESH,lesson,4,INT,PASS
+Trial | Segment.004,MESH,lesson,4,INT,PASS
+Trial | Segment.005,MESH,lesson,4,INT,PASS
+Trial | Segment.006,MESH,lesson,4,INT,PASS
+04 • A third number,SCENE,c8_key_pull_done,1,INT,PASS
+04 • A third number,SCENE,cycles,"<bpy id prop: owner=""SC04 • A third number"", name=""cycles"", address=0x7f3bf34d57a0>",IDPROP-REPR,PASS-OPAQUE
+04 • A third number,SCENE,lead_frames,26,INT,PASS
+04 • A third number,SCENE,preceding frames,8217,INT,PASS
+04 • A third number,SCENE,retime,"{""orig_frames"": 1908, ""pauses"": [[318, 10], [655, -27], [760, 8], [769, 6], [1160, 9], [1272, -9], [1272, -8], [1514, 17], [1685, 28], [1785, 20]]}",JSON,PASS
+04 • A third number,SCENE,unit,4,INT,PASS

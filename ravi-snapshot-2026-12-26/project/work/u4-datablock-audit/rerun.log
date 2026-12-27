@@ -1,0 +1,23 @@
+u4 data_kinds CAMERA 1 CURVE 49 FONT 102 LIGHT 1 MESH 1022 count_outside 0
+u4 source 1811 judged 1811 named_unjudged 0 difference 0
+u4 families ACTION 427 CAMERA 1 COLLECTION 18 CURVE 49 FONT 91 IMAGE 1 LIGHT 1 MATERIAL 224 MESH 988 TEXT 5 VECTORFONT 5 WORLD 1
+u4 verdicts PASS 1811
+u4 empty_objects_no_datablock 201 objects 1376
+u4 recon meshes counts 988 rows 988 match 1
+u4 recon curves=CURVE+FONT counts 140 rows 140 match 1
+u4 recon materials counts 224 rows 224 match 1
+u4 recon images counts 1 rows 1 match 1
+u4 recon actions counts 427 rows 427 match 1
+u4 recon node_groups counts 0 rows 0 match 1
+u4 recon collections counts 18 rows 18 match 1
+u4 recon lights counts 1 rows 1 match 1
+u4 recon cameras counts 1 rows 1 match 1
+u4 recon fonts counts 5 rows 5 match 1
+u4 recon libraries counts 0 rows 0 match 1
+u4 recon texts counts 5 rows 5 match 1
+u4 zero_user 0 linked 0 duplicate_conflicts 0
+u4 packed 5 IMAGE:B040 | Full exposure v2 VECTORFONT:DM Mono Regular VECTORFONT:Fraunces Bold VECTORFONT:Lora Bold VECTORFONT:Oswald Bold
+u4 shared_names 6 B001 | Numbers | brass lip=FONT+MATERIAL B001 | Numbers | enamel=FONT+MATERIAL B001 | Numbers | sides=FONT+MATERIAL B002 | English | brass lip=FONT+MATERIAL B002 | English | enamel=FONT+MATERIAL B002 | English | sides=FONT+MATERIAL
+u4 users_ne_refs 44 MATERIAL:Map | canoe | edge:users1:refs2 MATERIAL:Map | canoe | ink:users1:refs2 MATERIAL:Map | canoe | line:users7:refs8 MATERIAL:Map | canoe | tablet:users1:refs2 MATERIAL:Map | carrack | edge:users1:refs2 MATERIAL:Map | carrack | ink:users1:refs2 MATERIAL:Map | carrack | line:users15:refs17 MATERIAL:Map | carrack | tablet:users1:refs2 MATERIAL:Map | coracle | edge:users1:refs2 MATERIAL:Map | coracle | ink:users1:refs2
+u4 users_max 311 users_one 1604 users_none_recorded 24
+datablocks_csv_rows 1811

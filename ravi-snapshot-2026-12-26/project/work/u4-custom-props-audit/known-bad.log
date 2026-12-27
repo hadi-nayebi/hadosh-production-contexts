@@ -1,0 +1,7 @@
+KNOWN-BAD PASS plants 33 bad 0 NONFINITE FAIL-KEY DUPLICATE-KEY UNKNOWN-OWNER FAIL-UNRECORDED-KEY FAIL-TRUNC PASS-OPAQUE PASS
+reference_u3_source source 985 judged 985 named_unjudged 0 difference 0
+reference_u3_source verdicts PASS 979 PASS-OPAQUE 6
+reference_u3_source shapes ARRAY-REPR 5 BOOL 13 FLOAT 25 IDPROP-REPR 1 INT 891 JSON 1 TEXT 49
+reference_u3_source distinct_keys 26 distinct_kv 51
+reference_u3_source keys Edit status=1 arc_height=5 arrival_frame=5 arrow_overlap_k=6 arrow_upgraded=14 arrow_world=7 art_height=3 art_width=3 contact_frames=5 crossfade_view=22 cue=1 cycles=1 front plane=1 gravity_per_frame=5 hop_count=5 launch_frame=5 lead_frames=1 lesson=873 photo_surface=3 preceding frames=1 print=10 prop=2 retime=1 thickness=3 type safe=1 unit=1
+reference objects 1631 owners 881 scene_props 7

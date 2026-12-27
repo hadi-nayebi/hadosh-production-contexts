@@ -1,0 +1,10 @@
+cpulock: normal waited 7.1s
+BOUNDARY constant-fac-0: uncovered layer None on Fac change intervals [] (0 frames), unreadable 10 -> v3-acceptance.json
+CHECK_DUMP v3 PASS
+U4_rc=0
+FAIL unreadable channels ['B001 | LLM#2|body_hash', 'B007 | Google#2|body_hash', 'Echo | fork#2|bevel_end', 'Echo | fork#2|bevel_start', 'Echo | fork.001#2|bevel_end', 'Echo | fork.001#2|bevel_start', 'Echo | junction#2|bevel_end', 'Echo | junction#2|bevel_start', 'Echo | opening#2|bevel_end', 'Echo | opening#2|bevel_start'] need a named waiver (--allow-unreadable 10)
+BOUNDARY constant-fac-0: uncovered layer None on Fac change intervals [] (0 frames), unreadable 10 -> v3-acceptance.json
+CHECK_DUMP v3 FAIL (1)
+U4_no_waiver_rc=1
+unit2-build/run_u2_dump.sh:REF_SHA=c4b010e9f017fc9079c18d8abdc0609f1ec9ce26eaf5ba61e5057a8ea78500ce
+unit3-build/run_u3_dump.sh:REF_SHA=a61a5be80de42cdcf7fe87afacce37402bce094fe0b8551ccb2f9c2fd44a3c7a

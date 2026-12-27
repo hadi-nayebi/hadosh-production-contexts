@@ -1,0 +1,39 @@
+census keys 1516 rows 1516 difference 0
+class: {'other': 1010, 'near-miss-line-like': 180, 'curve-stroke': 98, 'line-rig': 18, 'grid-line': 67, 'leader-thread': 3, 'named-line': 78, 'drop-dash': 62}
+drawn by class: {'other': 977, 'near-miss-line-like': 180, 'curve-stroke': 98, 'line-rig': 18, 'grid-line': 67, 'leader-thread': 2, 'named-line': 67, 'drop-dash': 62}
+verdicts: {'PASS': 181, 'UNJUDGED-no-settled-frame': 48, 'FAIL-THIN': 67}
+grid-line judged 67 verdicts {'FAIL-THIN': 62, 'PASS': 5} settled-min range 0.10..3.25 px
+leader-thread judged 2 verdicts {'PASS': 2} settled-min range 2.02..2.19 px
+named-line judged 67 verdicts {'PASS': 66, 'FAIL-THIN': 1} settled-min range 1.50..6.81 px
+drop-dash judged 62 verdicts {'PASS': 62} settled-min range 1.74..2.25 px
+curve-stroke judged 98 verdicts {'PASS': 46, 'UNJUDGED-no-settled-frame': 48, 'FAIL-THIN': 4} settled-min range 0.98..20.80 px
+FAIL-THIN families: {'Size division': 16, 'History division': 10, 'B037 | Parallel to size': 14, 'B037 | Parallel to history': 22, 'Focus ring': 3, 'Filament | trireme': 1, 'Focus ring.001': 1}
+  thin 0.10px median 0.11 B037 | Parallel to history.020 below f124-508
+  thin 0.10px median 0.11 B037 | Parallel to history.021 below f124-508
+  thin 0.13px median 0.14 B037 | Parallel to size.013 below f115-508
+  thin 0.25px median 0.28 B037 | Parallel to size.012 below f115-508
+  thin 0.26px median 0.29 B037 | Parallel to history.018 below f121-508
+  thin 0.26px median 0.29 B037 | Parallel to history.019 below f121-508
+  thin 0.33px median 0.36 B037 | Parallel to size.011 below f113-508
+  thin 0.44px median 0.48 B037 | Parallel to history.016 below f119-508
+  thin 0.44px median 0.48 B037 | Parallel to history.017 below f119-508
+  thin 0.55px median 0.61 B037 | Parallel to size.009 below f111-508
+  thin 0.56px median 0.70 History division.009 below f1-65
+  thin 0.57px median 0.64 B037 | Parallel to size.010 below f113-508
+  thin 0.58px median 0.71 History division.008 below f1-65
+  thin 0.59px median 0.72 History division.007 below f1-65
+  thin 0.60px median 0.74 History division.006 below f1-65
+near-miss line-like families: {'Oiled floorboard': 20, 'Raised band': 15, 'Turned legs': 12, 'CRT | air intake': 10, 'Brush • handle': 9, 'Handle': 9, 'Sash': 7, 'Sash glint': 7, 'Fitted planks': 5, 'Wall trim': 4, 'Wall batten': 4, 'Vertical stile': 4, 'Bench leg': 4, 'Shelf lip': 4, 'Cover | gilt upright': 4, 'Cover | gilt edge': 4, 'Bookcase side': 3, 'Bookcase nosing': 3, 'Window casing': 2, 'Window bevel': 2, 'Panel rail': 2, 'Panel bead': 2, 'Cover | ornament': 2, 'Indicator | FOURTH': 1, 'Skirting': 1, 'Window apron': 1, 'Back bench | edge': 1, 'Bench stretcher': 1, 'Sill bead': 1, 'CRT | plinth trim': 1, 'CRT | grille 01': 1, 'CRT | grille 02': 1, 'CRT | grille 03': 1, 'CRT | grille 04': 1, 'CRT | grille 05': 1, 'CRT | grille 06': 1, 'CRT | strip': 1, 'Key | Space': 1, 'Models | inset': 1, 'Paper | margin': 1, 'Barrel': 1, 'Shaft | galleon': 1, 'Shaft | yacht': 1, 'Shaft | runabout': 1, 'Shaft | canoe': 1, 'Shaft | kayak': 1, 'Shaft | coracle': 1, 'Shaft | longship': 1, 'Shaft | trireme': 1, 'Shaft | carrack': 1, 'Shaft | hovercraft': 1, 'Shaft | houseboat': 1, 'Shaft | speedboat': 1, 'Corner | History': 1, 'Shaft | cutter': 1, 'Connection | Home': 1, 'Connection | Patrol': 1, 'Coordinate ink': 1, 'Indicator | SIZE': 1, 'Indicator | HISTORY': 1, 'Indicator | SPEED': 1, 'Size | Rail': 1, 'History | Rail': 1, 'Speed | Rail': 1, 'Speed | Starting mark': 1}
+drop-dash groups:
+  canoe segments 3 frames f576-597 dash px median 7.2 range 6.6..7.2 ratio 1.10 gap median 8.2 verdict PASS
+  carrack segments 10 frames f591-612 dash px median 6.4 range 5.8..6.4 ratio 1.10 gap median 7.2 verdict PASS
+  coracle segments 3 frames f571-592 dash px median 6.5 range 5.9..6.5 ratio 1.10 gap median 7.3 verdict PASS
+  cutter segments 7 frames f616-637 dash px median 8.6 range 7.9..8.6 ratio 1.10 gap median 9.7 verdict PASS
+  galleon segments 4 frames f596-617 dash px median 6.8 range 6.2..6.8 ratio 1.10 gap median 7.7 verdict PASS
+  hovercraft segments 2 frames f606-627 dash px median 6.4 range 5.8..6.4 ratio 1.10 gap median 7.2 verdict PASS
+  kayak segments 7 frames f581-602 dash px median 6.7 range 6.1..6.7 ratio 1.10 gap median 7.5 verdict PASS
+  longship segments 14 frames f586-607 dash px median 6.5 range 5.8..6.5 ratio 1.10 gap median 7.3 verdict PASS
+  runabout segments 5 frames f566-587 dash px median 7.7 range 7.0..7.7 ratio 1.10 gap median 8.7 verdict PASS
+  trireme segments 5 frames f611-632 dash px median 6.1 range 5.5..6.1 ratio 1.10 gap median 6.9 verdict PASS
+  yacht segments 2 frames f601-622 dash px median 9.1 range 8.2..9.1 ratio 1.10 gap median 10.2 verdict PASS
+csv rows 1516 work/u4-dashed-line-audit/lines-rerun.csv
