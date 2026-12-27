@@ -1,0 +1,27 @@
+cpulock: critical waited 63.5s
+grid origin z 0.086 (old plane)              REFUSED ok
+grid pulses as dicts                         REFUSED ok
+marker third value not null                  REFUSED ok
+arrow material renamed                       REFUSED ok
+unclassified non-library anim owner          REFUSED ok
+unclassified non-library hide owner          REFUSED ok
+layout object outside libraries              REFUSED ok
+library object parent != census parent       REFUSED ok
+key handle outside Blender vocabulary        REFUSED ok
+dropped parent -> census parent/basis        NOT REPAIRED rc=0 ,
+ "look_material_owners_unresolved": [],
+ "layout_dropped_excluded": [],
+ "layout_reparented_from_census": [
+  {
+   "object": "History axis",
+   "old_parent": "Grid \u2022 size and history",
+   "parent": "03.02   /   Size and history \u2022 origin"
+  }
+ ],
+ "handle_enums_normalised": []
+}
+rows 221
+
+dump spelling ALIGN -> ALIGNED               REPAIRED ok
+merge twice = byte-identical                 ok
+FAIL 1/12

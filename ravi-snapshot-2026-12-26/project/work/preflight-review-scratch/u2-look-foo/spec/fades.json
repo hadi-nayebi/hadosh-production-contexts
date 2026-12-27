@@ -1,0 +1,184 @@
+{
+ "schema": "sz-fades/1",
+ "property": "sz_fade",
+ "layer": "fades",
+ "status": "authored (U2-DISSOLVE)",
+ "what": "One view layer, no Clear plates, no compositor mix. Exactly one fade event: the walnut cover roll enters f1453-1468 (under \"we could choose the...\"), sz_fade keyed on its control by kit/fades.py key_fade (2 sparse keys, flat handles at the fitted ratio), members driven 1:1, presence via asset_place.add_presence (hidden until f1452, shown from f1453 at alpha 0; FIX1 presence starts f1454 -- that one frame is alpha 0 in both). The other 17 Fac intervals get no GEN fade: 16 stale dissolve leftovers (v1 replaced them with grow/shrink in the live layer; the shipped FINAL never showed a dissolve there) and f1679-1696 (no visible change). Classification: spec/fades18.json (U2-INV-FADES-18, reviewed right way).",
+ "kit": "kit/fades.py apply_spec / key_fade; materials via ensure_fade_material (Attribute INSTANCER sz_fade -> ADD 0 -> Mix with white Transparent)",
+ "groups": [
+  {
+   "id": "F-1453-walnut_cover",
+   "control": "B016 | Walnut cover",
+   "members": [
+    "Porcelain pin.043",
+    "Porcelain pin.044",
+    "Porcelain pin.045",
+    "Porcelain pin.046",
+    "Porcelain pin.047",
+    "Porcelain pin.048",
+    "Screw | slot",
+    "Screw | slot.001",
+    "Veneer | flame",
+    "Veneer | flame.001",
+    "Veneer | flame.002",
+    "Veneer | flame.003",
+    "Veneer | flame.004",
+    "Veneer | flame.005",
+    "Veneer | flame.006",
+    "Veneer | flame.007",
+    "Veneer | flame.008",
+    "Veneer | flame.009",
+    "Veneer | flame.010",
+    "Veneer | flame.011",
+    "Walnut | honey face",
+    "Walnut | inset rail",
+    "Walnut | inset rail.001",
+    "Walnut | inset rail.002",
+    "Walnut | inset rail.003",
+    "Walnut | return",
+    "Walnut | roll",
+    "Walnut | stringing",
+    "Walnut | stringing.001"
+   ],
+   "kind": "enter",
+   "first": 1453,
+   "last": 1468,
+   "curve": "bezier_flat",
+   "handle": 0.333333,
+   "handle_source": "fit to measured FIX1 colour[3] alpha of 29 members (identical ramps, spread 0), max residual 1.19e-07; stored keys are 2 Bezier keys with flat handles at span/3",
+   "hide_after": true,
+   "path": "driver",
+   "asset_type": "walnut cover roll (29-part group)",
+   "reason": "whole 29-part cover group enters at once under \"we could choose the...\"; a group clearing/arriving together reads as a fade, and FIX1/shipped FINAL faded it (the only interval whose originals still carry the alpha ramp); neighbouring card/arrow exits shrink, this is a set piece"
+  }
+ ],
+ "measured_alpha": {
+  "frames": [
+   1453,
+   1468
+  ],
+  "alpha": [
+   0.0,
+   0.012741,
+   0.048593,
+   0.104,
+   0.175407,
+   0.259259,
+   0.352,
+   0.450074,
+   0.549926,
+   0.648,
+   0.740741,
+   0.824593,
+   0.896,
+   0.951408,
+   0.987259,
+   1.0
+  ],
+  "source": "stored colour[3] keys of the 29 members (anim.json, replaced_by=U2-DISSOLVE; builder must not key colour alpha, kit/fades.py owns it), evaluated per frame; roundtrip.py checks GEN opacity against the evaluated dump alpha on every frame 1-2748"
+ },
+ "no_gen_fade": [
+  {
+   "first": 50,
+   "last": 59,
+   "kind": "enter",
+   "status": "stale_leftover_changes_cycles_pixels"
+  },
+  {
+   "first": 84,
+   "last": 93,
+   "kind": "enter",
+   "status": "stale_leftover_changes_cycles_pixels"
+  },
+  {
+   "first": 117,
+   "last": 126,
+   "kind": "enter",
+   "status": "stale_leftover_changes_cycles_pixels"
+  },
+  {
+   "first": 419,
+   "last": 455,
+   "kind": "exit",
+   "status": "stale_leftover_changes_cycles_pixels"
+  },
+  {
+   "first": 716,
+   "last": 727,
+   "kind": "enter",
+   "status": "stale_leftover_changes_cycles_pixels"
+  },
+  {
+   "first": 751,
+   "last": 762,
+   "kind": "enter",
+   "status": "stale_leftover_changes_cycles_pixels"
+  },
+  {
+   "first": 817,
+   "last": 828,
+   "kind": "enter",
+   "status": "stale_leftover_changes_cycles_pixels"
+  },
+  {
+   "first": 1082,
+   "last": 1108,
+   "kind": "exit",
+   "status": "stale_leftover_changes_cycles_pixels"
+  },
+  {
+   "first": 1273,
+   "last": 1305,
+   "kind": "exit",
+   "status": "stale_leftover_changes_cycles_pixels"
+  },
+  {
+   "first": 1409,
+   "last": 1444,
+   "kind": "exit",
+   "status": "stale_leftover_changes_cycles_pixels"
+  },
+  {
+   "first": 1516,
+   "last": 1527,
+   "kind": "enter",
+   "status": "stale_leftover_changes_cycles_pixels"
+  },
+  {
+   "first": 1538,
+   "last": 1549,
+   "kind": "enter",
+   "status": "stale_leftover_changes_cycles_pixels"
+  },
+  {
+   "first": 1560,
+   "last": 1571,
+   "kind": "enter",
+   "status": "stale_leftover_changes_cycles_pixels"
+  },
+  {
+   "first": 1679,
+   "last": 1696,
+   "kind": "exit",
+   "status": "no_visible_change"
+  },
+  {
+   "first": 1727,
+   "last": 1752,
+   "kind": "enter",
+   "status": "stale_leftover_changes_cycles_pixels"
+  },
+  {
+   "first": 2250,
+   "last": 2262,
+   "kind": "exit",
+   "status": "stale_leftover_changes_cycles_pixels"
+  },
+  {
+   "first": 2440,
+   "last": 2457,
+   "kind": "exit",
+   "status": "stale_leftover_changes_cycles_pixels"
+  }
+ ]
+}

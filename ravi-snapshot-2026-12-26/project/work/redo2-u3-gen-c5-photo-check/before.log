@@ -1,0 +1,11 @@
+PASS honest []
+FAIL both-before-missing []
+FAIL both-before-empty []
+FAIL both-before-int7 []
+FAIL both-before-list []
+PASS uppercase-before ["FAIL: photo-apply record blend_sha256_before '4D37EA4B8E472A1B6D7BD796CEE5E67C36866735650BEFFF350D63E3F8D53D97' != manifest blend_sha256 '4d37ea4b8e472a1b6d7bd796cee5e67c36866735650befff350d63e3f8d53d97' (the exposure was not rendered from the blend this record applied to)"]
+PASS before-eq-after-eq-manifest ["FAIL: photo-apply record blend_sha256_after '4d37ea4b8e472a1b6d7bd796cee5e67c36866735650befff350d63e3f8d53d97' != GEN dump source sha256 '1704572d3a212029833e7748f62107c4a80e4de7d70532a2a254658f4d82739c' (the GEN dump was not taken from the blend this record produced)"]
+PASS header-list ['FAIL: GEN dump header carries no sha256_before (None); the blend binding is unproven']
+PASS manifest-list ["FAIL: photo-apply record blend_sha256_before '4d37ea4b8e472a1b6d7bd796cee5e67c36866735650befff350d63e3f8d53d97' != manifest blend_sha256 None (the exposure was not rendered from the blend this record applied to)"]
+PASS record-set-like-list ["FAIL: photo-apply record is not a JSON object ('list'); it cannot bind manifest blend_sha256 '4d37ea4b8e472a1b6d7bd796cee5e67c36866735650befff350d63e3f8d53d97' to GEN dump source sha256 '1704572d3a212029833e7748f62107c4a80e4de7d70532a2a254658f4d82739c'"]
+FAILURES PRESENT 6 / 10

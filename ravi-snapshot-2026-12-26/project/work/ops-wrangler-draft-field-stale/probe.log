@@ -1,0 +1,14 @@
+activity u3 c05 complete latest {'unit': 'u3', 'chunk': 'c06', 'state': 'finished', 'frames_done': 209, 'frames_expected': 209, 'manifest_t': 1798280000.0}
+PASS known-bad: latest chunk is c06 despite older manifest
+PASS activity subject stays c05 (latest manifest, wake logic)
+PASS c10 is later than c09 (numeric, not lexical)
+PASS u4/c01 is later than u3/c06 (unit order first)
+PASS unreadable newest chunk named as latest unreadable
+PASS old c04 checks-FAIL raises no standing wake
+PASS summary carries latest c06 finished 209/209
+PASS empty tree: state none, latest none
+PASS missing root: state none, latest none
+live activity u3 c05 complete 172 / 172
+live latest {'unit': 'u3', 'chunk': 'c06', 'state': 'finished', 'frames_done': 209, 'frames_expected': 209, 'manifest_t': 1798281523.5739899}
+PASS live latest chunk is u3/c06 finished 209/209
+FAILURES none

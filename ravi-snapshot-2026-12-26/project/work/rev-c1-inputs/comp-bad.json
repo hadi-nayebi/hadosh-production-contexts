@@ -1,0 +1,8645 @@
+[
+{
+"f": 1,
+"n": "01 | enamel",
+"e": 5.515459842064756,
+"built_parent": [
+"Tag | 01",
+"B033"
+],
+"spec_parent": "Tag | 01",
+"exp_t": [
+0.09998357149046441,
+-0.8403318890436577,
+0.6154597466973237
+],
+"got_t": [
+-1.6429999959655106e-05,
+1.1670000276353676e-05,
+-4.900000095367432
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "B033",
+"e": 5.515454540029781,
+"built_parent": [],
+"spec_parent": "Camera | Wide \u2192 Tray",
+"exp_t": [
+0.10000000149011612,
+-0.8403422864582959,
+0.6154544446623493
+],
+"got_t": [
+0.0,
+0.0,
+-4.900000095367432
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "B035 | Speedboat coordinates",
+"e": 0.032467782497406006,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+0.7919999733567238,
+-1.6919999718666077,
+0.11999999731779099
+],
+"got_t": [
+0.778027355670929,
+-1.7244677543640137,
+0.11999999731779099
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Coordinates | 2",
+"e": 0.03246780933981719,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.7920009833567334,
+-1.692000064233486,
+0.12000023048802605
+],
+"got_t": [
+0.7780284881591797,
+-1.7244678735733032,
+0.12000025808811188
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Coordinates | 4",
+"e": 0.03246780933981719,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.7920009833567334,
+-1.692000064233486,
+0.12000023048802605
+],
+"got_t": [
+0.7780284881591797,
+-1.7244678735733032,
+0.12000025808811188
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Coordinates | 6",
+"e": 0.03246780933981719,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.7919988633567375,
+-1.692000064233486,
+0.12000023048802605
+],
+"got_t": [
+0.7780261039733887,
+-1.7244678735733032,
+0.12000025808811188
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Coordinates | 7",
+"e": 0.03246780933981719,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.7919988633567375,
+-1.692000064233486,
+0.12000023048802605
+],
+"got_t": [
+0.7780261039733887,
+-1.7244678735733032,
+0.12000025808811188
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Coordinates | ink",
+"e": 0.03246773395903357,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.7919999733567238,
+-1.69200002040498,
+0.1200000960296224
+],
+"got_t": [
+0.778027355670929,
+-1.7244677543640137,
+0.12000010907649994
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Flash",
+"e": 5.484668614414006,
+"built_parent": [],
+"spec_parent": "Camera | Wide \u2192 Tray",
+"exp_t": [
+0.10000000149011612,
+-0.9727197539417887,
+0.8846687097814376
+],
+"got_t": [
+0.0,
+0.0,
+-4.599999904632568
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Glaze | carrack",
+"e": 0.25283052772283554,
+"built_parent": [
+"Word | carrack",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | carrack",
+"exp_t": [
+1.4650000110268593,
+0.5309998967390547,
+0.14300012485838418
+],
+"got_t": [
+1.7178305387496948,
+0.5777534246444702,
+0.14300012588500977
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Glaze | hovercraft",
+"e": 0.2084776737432965,
+"built_parent": [
+"Word | hovercraft",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | hovercraft",
+"exp_t": [
+1.5850000157952309,
+-1.5640000722665302,
+0.14300012485838418
+],
+"got_t": [
+1.517725944519043,
+-1.7724777460098267,
+0.14300012588500977
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Glaze | kayak",
+"e": 0.02233481190018749,
+"built_parent": [
+"Word | kayak",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | kayak",
+"exp_t": [
+-1.1519999727606773,
+0.2269999363165388,
+0.14300012485838418
+],
+"got_t": [
+-1.1498868465423584,
+0.20466512441635132,
+0.14300012588500977
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Glaze | longship",
+"e": 0.19022325426340103,
+"built_parent": [
+"Word | longship",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | longship",
+"exp_t": [
+-0.6160000190138817,
+0.5059999205809126,
+0.14300012485838418
+],
+"got_t": [
+-0.8062232732772827,
+0.5059999227523804,
+0.14300012588500977
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Glaze | runabout",
+"e": 0.16284940391778946,
+"built_parent": [
+"Word | runabout",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | runabout",
+"exp_t": [
+-1.015000008046627,
+-1.4240000269670001,
+0.14300012485838418
+],
+"got_t": [
+-1.1778494119644165,
+-1.4240001440048218,
+0.14300012588500977
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Glaze | speedboat",
+"e": 0.24104949086904526,
+"built_parent": [
+"Word | speedboat",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | speedboat",
+"exp_t": [
+0.7919999733567238,
+-1.468000056530904,
+0.14300012485838418
+],
+"got_t": [
+1.033049464225769,
+-1.5061612129211426,
+0.14300012588500977
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Glaze | trireme",
+"e": 0.146612249314785,
+"built_parent": [
+"Word | trireme",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | trireme",
+"exp_t": [
+0.766000010073185,
+0.510999915812541,
+0.14300012485838418
+],
+"got_t": [
+0.91261225938797,
+0.5809224843978882,
+0.14300012588500977
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Ink | ,.001",
+"e": 0.03246774382470341,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.7919997533567306,
+-1.6920000105393103,
+0.12000023460331449
+],
+"got_t": [
+0.7780271172523499,
+-1.7244677543640137,
+0.12000026553869247
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Ink | 01",
+"e": 5.515459490860842,
+"built_parent": [
+"Tag | 01",
+"B033"
+],
+"spec_parent": "Tag | 01",
+"exp_t": [
+0.09998357149046441,
+-0.8403319508197703,
+0.6154598723305683
+],
+"got_t": [
+-1.6429999959655106e-05,
+1.1670000276353676e-05,
+-4.899999618530273
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Ink | 2",
+"e": 0.03246780933981719,
+"built_parent": [
+"Coordinates | 2",
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Coordinates | 2",
+"exp_t": [
+0.7920009833567334,
+-1.692000064233486,
+0.12000023048802605
+],
+"got_t": [
+0.7780284881591797,
+-1.7244678735733032,
+0.12000025808811188
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Ink | 4",
+"e": 0.03246780933981719,
+"built_parent": [
+"Coordinates | 4",
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Coordinates | 4",
+"exp_t": [
+0.7920009833567334,
+-1.692000064233486,
+0.12000023048802605
+],
+"got_t": [
+0.7780284881591797,
+-1.7244678735733032,
+0.12000025808811188
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Ink | 6",
+"e": 0.03246780933981719,
+"built_parent": [
+"Coordinates | 6",
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Coordinates | 6",
+"exp_t": [
+0.7919988633567375,
+-1.692000064233486,
+0.12000023048802605
+],
+"got_t": [
+0.7780261039733887,
+-1.7244678735733032,
+0.12000025808811188
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Ink | 7",
+"e": 0.03246780933981719,
+"built_parent": [
+"Coordinates | 7",
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Coordinates | 7",
+"exp_t": [
+0.7919988633567375,
+-1.692000064233486,
+0.12000023048802605
+],
+"got_t": [
+0.7780261039733887,
+-1.7244678735733032,
+0.12000025808811188
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Ink | [.001",
+"e": 0.03246774382470341,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.7919979733567445,
+-1.6920000105393103,
+0.12000023460331449
+],
+"got_t": [
+0.7780250906944275,
+-1.7244677543640137,
+0.12000026553869247
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Ink | ].001",
+"e": 0.03246774382470341,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.7920019733567031,
+-1.6920000105393103,
+0.12000023460331449
+],
+"got_t": [
+0.7780296206474304,
+-1.7244677543640137,
+0.12000026553869247
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Ink | CARRACK",
+"e": 0.25283052772283554,
+"built_parent": [
+"Word | carrack",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | carrack",
+"exp_t": [
+1.4650000110268593,
+0.5309998870676044,
+0.14300020925112944
+],
+"got_t": [
+1.7178305387496948,
+0.5777533650398254,
+0.14300021529197693
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Ink | HOVERCRAFT",
+"e": 0.20847766407184642,
+"built_parent": [
+"Word | hovercraft",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | hovercraft",
+"exp_t": [
+1.5850000157952309,
+-1.5640000819379802,
+0.14300020925112944
+],
+"got_t": [
+1.517725944519043,
+-1.7724777460098267,
+0.14300021529197693
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Ink | KAYAK.001",
+"e": 0.022334817129898404,
+"built_parent": [
+"Word | kayak",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | kayak",
+"exp_t": [
+-1.1519999727606773,
+0.22699992664508853,
+0.14300020925112944
+],
+"got_t": [
+-1.1498868465423584,
+0.20466510951519012,
+0.14300021529197693
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Ink | LONGSHIP",
+"e": 0.19022325426340103,
+"built_parent": [
+"Word | longship",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | longship",
+"exp_t": [
+-0.6160000190138817,
+0.5059999109094623,
+0.14300020925112944
+],
+"got_t": [
+-0.8062232732772827,
+0.5059998631477356,
+0.14300021529197693
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Ink | RUNABOUT.001",
+"e": 0.16284940391778946,
+"built_parent": [
+"Word | runabout",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | runabout",
+"exp_t": [
+-1.015000008046627,
+-1.4240000366384502,
+0.14300020925112944
+],
+"got_t": [
+-1.1778494119644165,
+-1.4240001440048218,
+0.14300021529197693
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Ink | SPEEDBOAT",
+"e": 0.24104949086904526,
+"built_parent": [
+"Word | speedboat",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | speedboat",
+"exp_t": [
+0.7919999733567238,
+-1.468000066202354,
+0.14300020925112944
+],
+"got_t": [
+1.033049464225769,
+-1.5061612129211426,
+0.14300021529197693
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Ink | TRIREME",
+"e": 0.146612249314785,
+"built_parent": [
+"Word | trireme",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | trireme",
+"exp_t": [
+0.766000010073185,
+0.5109999061410907,
+0.14300020925112944
+],
+"got_t": [
+0.91261225938797,
+0.5809224247932434,
+0.14300021529197693
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Rim | carrack",
+"e": 0.25283052772283554,
+"built_parent": [
+"Word | carrack",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | carrack",
+"exp_t": [
+1.4650000110268593,
+0.530999940864849,
+0.14300003512035295
+],
+"got_t": [
+1.7178305387496948,
+0.577753484249115,
+0.1430000364780426
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Rim | hovercraft",
+"e": 0.20847759865980153,
+"built_parent": [
+"Word | hovercraft",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | hovercraft",
+"exp_t": [
+1.5850000157952309,
+-1.5640000281407356,
+0.14300003512035295
+],
+"got_t": [
+1.517725944519043,
+-1.772477626800537,
+0.1430000364780426
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Rim | kayak",
+"e": 0.022334811322498288,
+"built_parent": [
+"Word | kayak",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | kayak",
+"exp_t": [
+-1.1519999727606773,
+0.2269999804423332,
+0.14300003512035295
+],
+"got_t": [
+-1.1498868465423584,
+0.2046651691198349,
+0.1430000364780426
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Rim | longship",
+"e": 0.19022325426340103,
+"built_parent": [
+"Word | longship",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | longship",
+"exp_t": [
+-0.6160000190138817,
+0.5059999647067069,
+0.14300003512035295
+],
+"got_t": [
+-0.8062232732772827,
+0.5059999823570251,
+0.1430000364780426
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Rim | runabout",
+"e": 0.16284940391778946,
+"built_parent": [
+"Word | runabout",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | runabout",
+"exp_t": [
+-1.015000008046627,
+-1.4239999828412055,
+0.14300003512035295
+],
+"got_t": [
+-1.1778494119644165,
+-1.4240000247955322,
+0.1430000364780426
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Rim | speedboat",
+"e": 0.24104949086904526,
+"built_parent": [
+"Word | speedboat",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | speedboat",
+"exp_t": [
+0.7919999733567238,
+-1.4680000124051094,
+0.14300003512035295
+],
+"got_t": [
+1.033049464225769,
+-1.506161093711853,
+0.1430000364780426
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Rim | trireme",
+"e": 0.146612249314785,
+"built_parent": [
+"Word | trireme",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | trireme",
+"exp_t": [
+0.766000010073185,
+0.5109999599383354,
+0.14300003512035295
+],
+"got_t": [
+0.91261225938797,
+0.580922544002533,
+0.1430000364780426
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Shutter blade",
+"e": 5.484658862613513,
+"built_parent": [
+"Flash"
+],
+"spec_parent": "Flash",
+"exp_t": [
+0.10000000149011612,
+-0.9727395860465515,
+0.8846589579809444
+],
+"got_t": [
+0.0,
+-2.209999911428895e-05,
+-4.599999904632568
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Shutter blade.001",
+"e": 5.484678366214499,
+"built_parent": [
+"Flash"
+],
+"spec_parent": "Flash",
+"exp_t": [
+0.10000000149011612,
+-0.9726999218370258,
+0.8846784615819309
+],
+"got_t": [
+0.0,
+2.209999911428895e-05,
+-4.599999904632568
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Tag | 01",
+"e": 5.515459743352924,
+"built_parent": [
+"B033"
+],
+"spec_parent": "B033",
+"exp_t": [
+0.09998357149046441,
+-0.8403318405052853,
+0.6154596479854924
+],
+"got_t": [
+-1.6429999959655106e-05,
+1.1670000276353676e-05,
+-4.900000095367432
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Viewfinder corner",
+"e": 5.515454540029781,
+"built_parent": [
+"B033"
+],
+"spec_parent": "B033",
+"exp_t": [
+0.10000000149011612,
+-0.8403422864582959,
+0.6154544446623493
+],
+"got_t": [
+0.0,
+0.0,
+-4.900000095367432
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Viewfinder corner.001",
+"e": 5.515454540029781,
+"built_parent": [
+"B033"
+],
+"spec_parent": "B033",
+"exp_t": [
+0.10000000149011612,
+-0.8403422864582959,
+0.6154544446623493
+],
+"got_t": [
+0.0,
+0.0,
+-4.900000095367432
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Viewfinder corner.002",
+"e": 5.515454540029781,
+"built_parent": [
+"B033"
+],
+"spec_parent": "B033",
+"exp_t": [
+0.10000000149011612,
+-0.8403422864582959,
+0.6154544446623493
+],
+"got_t": [
+0.0,
+0.0,
+-4.900000095367432
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Viewfinder corner.003",
+"e": 5.515454540029781,
+"built_parent": [
+"B033"
+],
+"spec_parent": "B033",
+"exp_t": [
+0.10000000149011612,
+-0.8403422864582959,
+0.6154544446623493
+],
+"got_t": [
+0.0,
+0.0,
+-4.900000095367432
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Word | carrack",
+"e": 0.25283052772283554,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+1.4650000110268593,
+0.5309999585151672,
+0.14299999922513962
+],
+"got_t": [
+1.7178305387496948,
+0.577753484249115,
+0.14300000667572021
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Word | hovercraft",
+"e": 0.20847761631011963,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+1.5850000157952309,
+-1.5640000104904175,
+0.14299999922513962
+],
+"got_t": [
+1.517725944519043,
+-1.772477626800537,
+0.14300000667572021
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Word | kayak",
+"e": 0.022334814071655273,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+-1.1519999727606773,
+0.22699999809265137,
+0.14299999922513962
+],
+"got_t": [
+-1.1498868465423584,
+0.2046651840209961,
+0.14300000667572021
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Word | longship",
+"e": 0.19022325426340103,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+-0.6160000190138817,
+0.5059999823570251,
+0.14299999922513962
+],
+"got_t": [
+-0.8062232732772827,
+0.5059999823570251,
+0.14300000667572021
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Word | runabout",
+"e": 0.16284940391778946,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+-1.015000008046627,
+-1.4239999651908875,
+0.14299999922513962
+],
+"got_t": [
+-1.1778494119644165,
+-1.4240000247955322,
+0.14300000667572021
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Word | speedboat",
+"e": 0.24104949086904526,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+0.7919999733567238,
+-1.4679999947547913,
+0.14299999922513962
+],
+"got_t": [
+1.033049464225769,
+-1.506161093711853,
+0.14300000667572021
+],
+"lib": null
+},
+{
+"f": 1,
+"n": "Word | trireme",
+"e": 0.146612249314785,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+0.766000010073185,
+0.5109999775886536,
+0.14299999922513962
+],
+"got_t": [
+0.91261225938797,
+0.580922544002533,
+0.14300000667572021
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "01 | enamel",
+"e": 5.515459842064756,
+"built_parent": [
+"Tag | 01",
+"B033"
+],
+"spec_parent": "Tag | 01",
+"exp_t": [
+0.09998357149046441,
+-0.8403318890436577,
+0.6154597466973237
+],
+"got_t": [
+-1.6429999959655106e-05,
+1.1670000276353676e-05,
+-4.900000095367432
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "B017 | Era ticket.001",
+"e": 0.4047936424612999,
+"built_parent": [
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "03.03   /   Place the boats \u2022 origin",
+"exp_t": [
+0.9259999766945839,
+0.06499999761581421,
+0.5490000024437904
+],
+"got_t": [
+1.3307936191558838,
+0.11167556047439575,
+0.5490000247955322
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "B033",
+"e": 5.515454540029781,
+"built_parent": [],
+"spec_parent": "Camera | Wide \u2192 Tray",
+"exp_t": [
+0.10000000149011612,
+-0.8403422864582959,
+0.6154544446623493
+],
+"got_t": [
+0.0,
+0.0,
+-4.900000095367432
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "B035 | Speedboat coordinates",
+"e": 0.032467782497406006,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+0.7919999733567238,
+-1.6919999718666077,
+0.11999999731779099
+],
+"got_t": [
+0.778027355670929,
+-1.7244677543640137,
+0.11999999731779099
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Clip | brass.002",
+"e": 0.4047936424612999,
+"built_parent": [
+"Compass | rolled pin.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Compass | rolled pin.001",
+"exp_t": [
+0.9259999766945839,
+0.06499989803294905,
+0.5490000599379806
+],
+"got_t": [
+1.3307936191558838,
+0.1116754338145256,
+0.549000084400177
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Clip | brass.003",
+"e": 0.4047936424612999,
+"built_parent": [
+"Compass | rolled pin.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Compass | rolled pin.001",
+"exp_t": [
+0.9259999766945839,
+0.06499979845008388,
+0.5490001174321707
+],
+"got_t": [
+1.3307936191558838,
+0.11167529970407486,
+0.5490002036094666
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Compass | rolled pin.001",
+"e": 0.4047936424612999,
+"built_parent": [
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "B017 | Era ticket.001",
+"exp_t": [
+0.9259999766945839,
+0.06499999761581421,
+0.5490000024437904
+],
+"got_t": [
+1.3307936191558838,
+0.11167556047439575,
+0.5490000247955322
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Coordinates | 2",
+"e": 0.03246780933981719,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.7920009833567334,
+-1.692000064233486,
+0.12000023048802605
+],
+"got_t": [
+0.7780284881591797,
+-1.7244678735733032,
+0.12000025808811188
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Coordinates | 4",
+"e": 0.03246780933981719,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.7920009833567334,
+-1.692000064233486,
+0.12000023048802605
+],
+"got_t": [
+0.7780284881591797,
+-1.7244678735733032,
+0.12000025808811188
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Coordinates | 6",
+"e": 0.03246780933981719,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.7919988633567375,
+-1.692000064233486,
+0.12000023048802605
+],
+"got_t": [
+0.7780261039733887,
+-1.7244678735733032,
+0.12000025808811188
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Coordinates | 7",
+"e": 0.03246780933981719,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.7919988633567375,
+-1.692000064233486,
+0.12000023048802605
+],
+"got_t": [
+0.7780261039733887,
+-1.7244678735733032,
+0.12000025808811188
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Coordinates | ink",
+"e": 0.03246773395903357,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.7919999733567238,
+-1.69200002040498,
+0.1200000960296224
+],
+"got_t": [
+0.778027355670929,
+-1.7244677543640137,
+0.12000010907649994
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "EARLIER | enamel",
+"e": 0.1856287717819214,
+"built_parent": [
+"Tag | EARLIER",
+"History axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "Tag | EARLIER",
+"exp_t": [
+0.10000000149011612,
+0.6384737819617087,
+0.19749999344528124
+],
+"got_t": [
+0.10000000149011612,
+0.6367054581642151,
+0.1985209584236145
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Era | compass.001",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | concertina.001",
+"exp_t": [
+0.9259892316680282,
+0.06499959928435356,
+0.549000232420551
+],
+"got_t": [
+1.3307796716690063,
+0.11167503893375397,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Era | concertina.001",
+"e": 0.4047935786926533,
+"built_parent": [
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "B017 | Era ticket.001",
+"exp_t": [
+0.9259996828353618,
+0.06499999761581421,
+0.5490000024437904
+],
+"got_t": [
+1.3307932615280151,
+0.11167556047439575,
+0.5490000247955322
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Era | deckled edge.004",
+"e": 0.4047916988312772,
+"built_parent": [
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | concertina.001",
+"exp_t": [
+0.925993575674338,
+0.06499983164436883,
+0.5490000982674427
+],
+"got_t": [
+1.3307852745056152,
+0.11167534440755844,
+0.5490001440048218
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Era | deckled edge.005",
+"e": 0.4047916988312772,
+"built_parent": [
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | concertina.001",
+"exp_t": [
+0.925993575674338,
+0.0649997763205537,
+0.54900013020866
+],
+"got_t": [
+1.3307852745056152,
+0.11167526990175247,
+0.5490002036094666
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Era | deckled edge.006",
+"e": 0.4047916988312772,
+"built_parent": [
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | concertina.001",
+"exp_t": [
+0.925993575674338,
+0.06499972099672828,
+0.5490001621498835
+],
+"got_t": [
+1.3307852745056152,
+0.1116752028465271,
+0.5490002036094666
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Era | deckled edge.007",
+"e": 0.4047916988312772,
+"built_parent": [
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | concertina.001",
+"exp_t": [
+0.925993575674338,
+0.06499966567292347,
+0.5490001940910949
+],
+"got_t": [
+1.3307852745056152,
+0.11167512834072113,
+0.5490002632141113
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Flash",
+"e": 5.484668614414006,
+"built_parent": [],
+"spec_parent": "Camera | Wide \u2192 Tray",
+"exp_t": [
+0.10000000149011612,
+-0.9727197539417887,
+0.8846687097814376
+],
+"got_t": [
+0.0,
+0.0,
+-4.599999904632568
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Focus ring.003",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499959928435356,
+0.549000232420551
+],
+"got_t": [
+1.3307796716690063,
+0.11167503893375397,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "GALLEON | enamel",
+"e": 0.0983109101653099,
+"built_parent": [
+"Tag | GALLEON",
+"Caption | galleon",
+"B022 | Label galleon",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Tag | GALLEON",
+"exp_t": [
+0.684999980032444,
+0.1326077314682689,
+0.2470000038038255
+],
+"got_t": [
+0.7833108901977539,
+0.13260772824287415,
+0.24699999392032623
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Glaze | carrack",
+"e": 0.25283052772283554,
+"built_parent": [
+"Word | carrack",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | carrack",
+"exp_t": [
+1.4650000110268593,
+0.5309998967390547,
+0.14300012485838418
+],
+"got_t": [
+1.7178305387496948,
+0.5777534246444702,
+0.14300012588500977
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Glaze | hovercraft",
+"e": 0.2084776737432965,
+"built_parent": [
+"Word | hovercraft",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | hovercraft",
+"exp_t": [
+1.5850000157952309,
+-1.5640000722665302,
+0.14300012485838418
+],
+"got_t": [
+1.517725944519043,
+-1.7724777460098267,
+0.14300012588500977
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Glaze | kayak",
+"e": 0.02233481190018749,
+"built_parent": [
+"Word | kayak",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | kayak",
+"exp_t": [
+-1.1519999727606773,
+0.2269999363165388,
+0.14300012485838418
+],
+"got_t": [
+-1.1498868465423584,
+0.20466512441635132,
+0.14300012588500977
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Glaze | longship",
+"e": 0.19022325426340103,
+"built_parent": [
+"Word | longship",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | longship",
+"exp_t": [
+-0.6160000190138817,
+0.5059999205809126,
+0.14300012485838418
+],
+"got_t": [
+-0.8062232732772827,
+0.5059999227523804,
+0.14300012588500977
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Glaze | runabout",
+"e": 0.16284940391778946,
+"built_parent": [
+"Word | runabout",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | runabout",
+"exp_t": [
+-1.015000008046627,
+-1.4240000269670001,
+0.14300012485838418
+],
+"got_t": [
+-1.1778494119644165,
+-1.4240001440048218,
+0.14300012588500977
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Glaze | speedboat",
+"e": 0.24104949086904526,
+"built_parent": [
+"Word | speedboat",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | speedboat",
+"exp_t": [
+0.7919999733567238,
+-1.468000056530904,
+0.14300012485838418
+],
+"got_t": [
+1.033049464225769,
+-1.5061612129211426,
+0.14300012588500977
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Glaze | trireme",
+"e": 0.146612249314785,
+"built_parent": [
+"Word | trireme",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | trireme",
+"exp_t": [
+0.766000010073185,
+0.510999915812541,
+0.14300012485838418
+],
+"got_t": [
+0.91261225938797,
+0.5809224843978882,
+0.14300012588500977
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Ink | ,.001",
+"e": 0.03246774382470341,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.7919997533567306,
+-1.6920000105393103,
+0.12000023460331449
+],
+"got_t": [
+0.7780271172523499,
+-1.7244677543640137,
+0.12000026553869247
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Ink | 01",
+"e": 5.515459490860842,
+"built_parent": [
+"Tag | 01",
+"B033"
+],
+"spec_parent": "Tag | 01",
+"exp_t": [
+0.09998357149046441,
+-0.8403319508197703,
+0.6154598723305683
+],
+"got_t": [
+-1.6429999959655106e-05,
+1.1670000276353676e-05,
+-4.899999618530273
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Ink | 2",
+"e": 0.03246780933981719,
+"built_parent": [
+"Coordinates | 2",
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Coordinates | 2",
+"exp_t": [
+0.7920009833567334,
+-1.692000064233486,
+0.12000023048802605
+],
+"got_t": [
+0.7780284881591797,
+-1.7244678735733032,
+0.12000025808811188
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Ink | 4",
+"e": 0.03246780933981719,
+"built_parent": [
+"Coordinates | 4",
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Coordinates | 4",
+"exp_t": [
+0.7920009833567334,
+-1.692000064233486,
+0.12000023048802605
+],
+"got_t": [
+0.7780284881591797,
+-1.7244678735733032,
+0.12000025808811188
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Ink | 6",
+"e": 0.03246780933981719,
+"built_parent": [
+"Coordinates | 6",
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Coordinates | 6",
+"exp_t": [
+0.7919988633567375,
+-1.692000064233486,
+0.12000023048802605
+],
+"got_t": [
+0.7780261039733887,
+-1.7244678735733032,
+0.12000025808811188
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Ink | 7",
+"e": 0.03246780933981719,
+"built_parent": [
+"Coordinates | 7",
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Coordinates | 7",
+"exp_t": [
+0.7919988633567375,
+-1.692000064233486,
+0.12000023048802605
+],
+"got_t": [
+0.7780261039733887,
+-1.7244678735733032,
+0.12000025808811188
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Ink | [.001",
+"e": 0.03246774382470341,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.7919979733567445,
+-1.6920000105393103,
+0.12000023460331449
+],
+"got_t": [
+0.7780250906944275,
+-1.7244677543640137,
+0.12000026553869247
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Ink | ].001",
+"e": 0.03246774382470341,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.7920019733567031,
+-1.6920000105393103,
+0.12000023460331449
+],
+"got_t": [
+0.7780296206474304,
+-1.7244677543640137,
+0.12000026553869247
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Ink | c. 1600.001",
+"e": 0.404792026343995,
+"built_parent": [
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | concertina.001",
+"exp_t": [
+0.9259945594638053,
+0.06499956312523855,
+0.5490002975560764
+],
+"got_t": [
+1.3307865858078003,
+0.11167499423027039,
+0.5490004420280457
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Ink | CARRACK",
+"e": 0.25283052772283554,
+"built_parent": [
+"Word | carrack",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | carrack",
+"exp_t": [
+1.4650000110268593,
+0.5309998870676044,
+0.14300020925112944
+],
+"got_t": [
+1.7178305387496948,
+0.5777533650398254,
+0.14300021529197693
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Ink | EARLIER",
+"e": 0.03020399808883667,
+"built_parent": [
+"Tag | EARLIER",
+"History axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "Tag | EARLIER",
+"exp_t": [
+0.10000000149011612,
+0.6263494257305012,
+0.2044999933080331
+],
+"got_t": [
+0.10000000149011612,
+0.6223304271697998,
+0.20682035386562347
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Ink | GALLEON",
+"e": 0.09831090705120005,
+"built_parent": [
+"Tag | GALLEON",
+"Caption | galleon",
+"B022 | Label galleon",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Tag | GALLEON",
+"exp_t": [
+0.6845680282858666,
+0.12048337523706154,
+0.2540000036665774
+],
+"got_t": [
+0.7828789353370667,
+0.12048337608575821,
+0.2539999783039093
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Ink | HOVERCRAFT",
+"e": 0.20847766407184642,
+"built_parent": [
+"Word | hovercraft",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | hovercraft",
+"exp_t": [
+1.5850000157952309,
+-1.5640000819379802,
+0.14300020925112944
+],
+"got_t": [
+1.517725944519043,
+-1.7724777460098267,
+0.14300021529197693
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Ink | KAYAK.001",
+"e": 0.022334817129898404,
+"built_parent": [
+"Word | kayak",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | kayak",
+"exp_t": [
+-1.1519999727606773,
+0.22699992664508853,
+0.14300020925112944
+],
+"got_t": [
+-1.1498868465423584,
+0.20466510951519012,
+0.14300021529197693
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Ink | LONGSHIP",
+"e": 0.19022325426340103,
+"built_parent": [
+"Word | longship",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | longship",
+"exp_t": [
+-0.6160000190138817,
+0.5059999109094623,
+0.14300020925112944
+],
+"got_t": [
+-0.8062232732772827,
+0.5059998631477356,
+0.14300021529197693
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Ink | RECENT",
+"e": 0.026893049478530884,
+"built_parent": [
+"Tag | RECENT",
+"History axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "Tag | RECENT",
+"exp_t": [
+0.10000000149011612,
+-1.8826506372120035,
+0.1964999919967309
+],
+"got_t": [
+0.10000000149011612,
+-1.8790723085403442,
+0.19443398714065552
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Ink | RUNABOUT.001",
+"e": 0.16284940391778946,
+"built_parent": [
+"Word | runabout",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | runabout",
+"exp_t": [
+-1.015000008046627,
+-1.4240000366384502,
+0.14300020925112944
+],
+"got_t": [
+-1.1778494119644165,
+-1.4240001440048218,
+0.14300021529197693
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Ink | SIZE",
+"e": 0.003190964460372925,
+"built_parent": [
+"Tag | SIZE",
+"Size axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "Tag | SIZE",
+"exp_t": [
+1.9580000415444374,
+-0.43465062338372606,
+0.20649999736114893
+],
+"got_t": [
+1.9580000638961792,
+-0.43423041701316833,
+0.2062573879957199
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Ink | smaller",
+"e": 0.026415079832077026,
+"built_parent": [
+"Size axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "Size axis",
+"exp_t": [
+-1.712000034749508,
+-0.8179999887943268,
+0.14499999536201358
+],
+"got_t": [
+-1.7120000123977661,
+-0.8179999589920044,
+0.14499999582767487
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Ink | SPEEDBOAT",
+"e": 0.24104949086904526,
+"built_parent": [
+"Word | speedboat",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | speedboat",
+"exp_t": [
+0.7919999733567238,
+-1.468000066202354,
+0.14300020925112944
+],
+"got_t": [
+1.033049464225769,
+-1.5061612129211426,
+0.14300021529197693
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Ink | TRIREME",
+"e": 0.146612249314785,
+"built_parent": [
+"Word | trireme",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | trireme",
+"exp_t": [
+0.766000010073185,
+0.5109999061410907,
+0.14300020925112944
+],
+"got_t": [
+0.91261225938797,
+0.5809224247932434,
+0.14300021529197693
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "PillRim | galleon",
+"e": 0.0983109101653099,
+"built_parent": [
+"Tag | GALLEON",
+"Caption | galleon",
+"B022 | Label galleon",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Tag | GALLEON",
+"exp_t": [
+0.684999980032444,
+0.13607183330622452,
+0.24500000380977774
+],
+"got_t": [
+0.7833108901977539,
+0.1360718309879303,
+0.2449999898672104
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Porcelain pin.052",
+"e": 0.4047936424612999,
+"built_parent": [
+"Compass | rolled pin.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Compass | rolled pin.001",
+"exp_t": [
+0.9259999766945839,
+0.06500026274438202,
+0.5490011771433515
+],
+"got_t": [
+1.3307936191558838,
+0.11167590320110321,
+0.5490015745162964
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Porcelain pin.053",
+"e": 0.4047936424612999,
+"built_parent": [
+"Compass | rolled pin.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Compass | rolled pin.001",
+"exp_t": [
+0.9259999766945839,
+0.06500014103198667,
+0.549001247414031
+],
+"got_t": [
+1.3307936191558838,
+0.11167574673891068,
+0.5490016341209412
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Porcelain pin.054",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499952183100827,
+0.5490002771382577
+],
+"got_t": [
+1.3307796716690063,
+0.11167493462562561,
+0.5490003824234009
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "RECENT | enamel",
+"e": 0.16528016328811646,
+"built_parent": [
+"Tag | RECENT",
+"History axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "Tag | RECENT",
+"exp_t": [
+0.10000000149011612,
+-1.8705262809807963,
+0.18949999213397906
+],
+"got_t": [
+0.10000000149011612,
+-1.8689517974853516,
+0.18859094381332397
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Rim | carrack",
+"e": 0.25283052772283554,
+"built_parent": [
+"Word | carrack",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | carrack",
+"exp_t": [
+1.4650000110268593,
+0.530999940864849,
+0.14300003512035295
+],
+"got_t": [
+1.7178305387496948,
+0.577753484249115,
+0.1430000364780426
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Rim | hovercraft",
+"e": 0.20847759865980153,
+"built_parent": [
+"Word | hovercraft",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | hovercraft",
+"exp_t": [
+1.5850000157952309,
+-1.5640000281407356,
+0.14300003512035295
+],
+"got_t": [
+1.517725944519043,
+-1.772477626800537,
+0.1430000364780426
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Rim | kayak",
+"e": 0.022334811322498288,
+"built_parent": [
+"Word | kayak",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | kayak",
+"exp_t": [
+-1.1519999727606773,
+0.2269999804423332,
+0.14300003512035295
+],
+"got_t": [
+-1.1498868465423584,
+0.2046651691198349,
+0.1430000364780426
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Rim | longship",
+"e": 0.19022325426340103,
+"built_parent": [
+"Word | longship",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | longship",
+"exp_t": [
+-0.6160000190138817,
+0.5059999647067069,
+0.14300003512035295
+],
+"got_t": [
+-0.8062232732772827,
+0.5059999823570251,
+0.1430000364780426
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Rim | runabout",
+"e": 0.16284940391778946,
+"built_parent": [
+"Word | runabout",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | runabout",
+"exp_t": [
+-1.015000008046627,
+-1.4239999828412055,
+0.14300003512035295
+],
+"got_t": [
+-1.1778494119644165,
+-1.4240000247955322,
+0.1430000364780426
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Rim | speedboat",
+"e": 0.24104949086904526,
+"built_parent": [
+"Word | speedboat",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | speedboat",
+"exp_t": [
+0.7919999733567238,
+-1.4680000124051094,
+0.14300003512035295
+],
+"got_t": [
+1.033049464225769,
+-1.506161093711853,
+0.1430000364780426
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Rim | trireme",
+"e": 0.146612249314785,
+"built_parent": [
+"Word | trireme",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | trireme",
+"exp_t": [
+0.766000010073185,
+0.5109999599383354,
+0.14300003512035295
+],
+"got_t": [
+0.91261225938797,
+0.580922544002533,
+0.1430000364780426
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Rose | point.008",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499956609006345,
+0.549000251585282
+],
+"got_t": [
+1.3307796716690063,
+0.11167499423027039,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Rose | point.009",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499956609006345,
+0.549000251585282
+],
+"got_t": [
+1.3307796716690063,
+0.11167499423027039,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Rose | point.010",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499956609006345,
+0.549000251585282
+],
+"got_t": [
+1.3307796716690063,
+0.11167499423027039,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Rose | point.011",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499956609006345,
+0.549000251585282
+],
+"got_t": [
+1.3307796716690063,
+0.11167499423027039,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Rose | point.012",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499956609006345,
+0.549000251585282
+],
+"got_t": [
+1.3307796716690063,
+0.11167499423027039,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Rose | point.013",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499956609006345,
+0.549000251585282
+],
+"got_t": [
+1.3307796716690063,
+0.11167499423027039,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Rose | point.014",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499956609006345,
+0.549000251585282
+],
+"got_t": [
+1.3307796716690063,
+0.11167499423027039,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Rose | point.015",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499956609006345,
+0.549000251585282
+],
+"got_t": [
+1.3307796716690063,
+0.11167499423027039,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Shutter blade",
+"e": 5.484658862613513,
+"built_parent": [
+"Flash"
+],
+"spec_parent": "Flash",
+"exp_t": [
+0.10000000149011612,
+-0.9727395860465515,
+0.8846589579809444
+],
+"got_t": [
+0.0,
+-2.209999911428895e-05,
+-4.599999904632568
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Shutter blade.001",
+"e": 5.484678366214499,
+"built_parent": [
+"Flash"
+],
+"spec_parent": "Flash",
+"exp_t": [
+0.10000000149011612,
+-0.9726999218370258,
+0.8846784615819309
+],
+"got_t": [
+0.0,
+2.209999911428895e-05,
+-4.599999904632568
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "SIZE | enamel",
+"e": 0.0194089412689209,
+"built_parent": [
+"Tag | SIZE",
+"Size axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "Tag | SIZE",
+"exp_t": [
+1.9580000415444374,
+-0.4225262671525187,
+0.19949999749839709
+],
+"got_t": [
+1.9580000638961792,
+-0.42234137654304504,
+0.19939325749874115
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Tag | 01",
+"e": 5.515459743352924,
+"built_parent": [
+"B033"
+],
+"spec_parent": "B033",
+"exp_t": [
+0.09998357149046441,
+-0.8403318405052853,
+0.6154596479854924
+],
+"got_t": [
+-1.6429999959655106e-05,
+1.1670000276353676e-05,
+-4.900000095367432
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Tag | EARLIER",
+"e": 0.1856287717819214,
+"built_parent": [
+"History axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "History axis",
+"exp_t": [
+0.10000000149011612,
+0.6480000615119934,
+0.19199999375268817
+],
+"got_t": [
+0.10000000149011612,
+0.6480000615119934,
+0.19200000166893005
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Tag | GALLEON",
+"e": 0.0983109101653099,
+"built_parent": [
+"Caption | galleon",
+"B022 | Label galleon",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Caption | galleon",
+"exp_t": [
+0.684999980032444,
+0.1421340110185537,
+0.24150000411123243
+],
+"got_t": [
+0.7833108901977539,
+0.14213401079177856,
+0.24149999022483826
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Tag | RECENT",
+"e": 0.16528016328811646,
+"built_parent": [
+"History axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "History axis",
+"exp_t": [
+0.10000000149011612,
+-1.8610000014305115,
+0.18399999244138598
+],
+"got_t": [
+0.10000000149011612,
+-1.8610000610351562,
+0.18399998545646667
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Tag | SIZE",
+"e": 0.0194089412689209,
+"built_parent": [
+"Size axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "Size axis",
+"exp_t": [
+1.9580000415444374,
+-0.4129999876022339,
+0.19399999780580401
+],
+"got_t": [
+1.9580000638961792,
+-0.4129999876022339,
+0.1940000057220459
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Viewfinder corner",
+"e": 5.515454540029781,
+"built_parent": [
+"B033"
+],
+"spec_parent": "B033",
+"exp_t": [
+0.10000000149011612,
+-0.8403422864582959,
+0.6154544446623493
+],
+"got_t": [
+0.0,
+0.0,
+-4.900000095367432
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Viewfinder corner.001",
+"e": 5.515454540029781,
+"built_parent": [
+"B033"
+],
+"spec_parent": "B033",
+"exp_t": [
+0.10000000149011612,
+-0.8403422864582959,
+0.6154544446623493
+],
+"got_t": [
+0.0,
+0.0,
+-4.900000095367432
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Viewfinder corner.002",
+"e": 5.515454540029781,
+"built_parent": [
+"B033"
+],
+"spec_parent": "B033",
+"exp_t": [
+0.10000000149011612,
+-0.8403422864582959,
+0.6154544446623493
+],
+"got_t": [
+0.0,
+0.0,
+-4.900000095367432
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Viewfinder corner.003",
+"e": 5.515454540029781,
+"built_parent": [
+"B033"
+],
+"spec_parent": "B033",
+"exp_t": [
+0.10000000149011612,
+-0.8403422864582959,
+0.6154544446623493
+],
+"got_t": [
+0.0,
+0.0,
+-4.900000095367432
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Word | carrack",
+"e": 0.25283052772283554,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+1.4650000110268593,
+0.5309999585151672,
+0.14299999922513962
+],
+"got_t": [
+1.7178305387496948,
+0.577753484249115,
+0.14300000667572021
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Word | hovercraft",
+"e": 0.20847761631011963,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+1.5850000157952309,
+-1.5640000104904175,
+0.14299999922513962
+],
+"got_t": [
+1.517725944519043,
+-1.772477626800537,
+0.14300000667572021
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Word | kayak",
+"e": 0.022334814071655273,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+-1.1519999727606773,
+0.22699999809265137,
+0.14299999922513962
+],
+"got_t": [
+-1.1498868465423584,
+0.2046651840209961,
+0.14300000667572021
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Word | longship",
+"e": 0.19022325426340103,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+-0.6160000190138817,
+0.5059999823570251,
+0.14299999922513962
+],
+"got_t": [
+-0.8062232732772827,
+0.5059999823570251,
+0.14300000667572021
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Word | runabout",
+"e": 0.16284940391778946,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+-1.015000008046627,
+-1.4239999651908875,
+0.14299999922513962
+],
+"got_t": [
+-1.1778494119644165,
+-1.4240000247955322,
+0.14300000667572021
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Word | speedboat",
+"e": 0.24104949086904526,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+0.7919999733567238,
+-1.4679999947547913,
+0.14299999922513962
+],
+"got_t": [
+1.033049464225769,
+-1.506161093711853,
+0.14300000667572021
+],
+"lib": null
+},
+{
+"f": 1022,
+"n": "Word | trireme",
+"e": 0.146612249314785,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+0.766000010073185,
+0.5109999775886536,
+0.14299999922513962
+],
+"got_t": [
+0.91261225938797,
+0.580922544002533,
+0.14300000667572021
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "01 | enamel",
+"e": 5.515459842064756,
+"built_parent": [
+"Tag | 01",
+"B033"
+],
+"spec_parent": "Tag | 01",
+"exp_t": [
+0.09998357149046441,
+-0.8403318890436577,
+0.6154597466973237
+],
+"got_t": [
+-1.6429999959655106e-05,
+1.1670000276353676e-05,
+-4.900000095367432
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "B017 | Era ticket.001",
+"e": 0.4047936424612999,
+"built_parent": [
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "03.03   /   Place the boats \u2022 origin",
+"exp_t": [
+0.9259999766945839,
+0.06499999761581421,
+0.5490000024437904
+],
+"got_t": [
+1.3307936191558838,
+0.11167556047439575,
+0.5490000247955322
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "B033",
+"e": 5.515454540029781,
+"built_parent": [],
+"spec_parent": "Camera | Wide \u2192 Tray",
+"exp_t": [
+0.10000000149011612,
+-0.8403422864582959,
+0.6154544446623493
+],
+"got_t": [
+0.0,
+0.0,
+-4.900000095367432
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "B035 | Speedboat coordinates",
+"e": 0.032467782497406006,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+0.7919999733567238,
+-1.6919999718666077,
+0.11999999731779099
+],
+"got_t": [
+0.778027355670929,
+-1.7244677543640137,
+0.11999999731779099
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "CANOE | enamel",
+"e": 0.09092245250940323,
+"built_parent": [
+"Tag | CANOE",
+"Caption | canoe",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Tag | CANOE",
+"exp_t": [
+-1.2359999641776085,
+0.5727049137324397,
+0.1467685711384063
+],
+"got_t": [
+-1.3269224166870117,
+0.5727049112319946,
+0.14676856994628906
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Clip | brass.002",
+"e": 0.4047936424612999,
+"built_parent": [
+"Compass | rolled pin.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Compass | rolled pin.001",
+"exp_t": [
+0.9259999766945839,
+0.06499989803294905,
+0.5490000599379806
+],
+"got_t": [
+1.3307936191558838,
+0.1116754338145256,
+0.549000084400177
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Clip | brass.003",
+"e": 0.4047936424612999,
+"built_parent": [
+"Compass | rolled pin.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Compass | rolled pin.001",
+"exp_t": [
+0.9259999766945839,
+0.06499979845008388,
+0.5490001174321707
+],
+"got_t": [
+1.3307936191558838,
+0.11167529970407486,
+0.5490002036094666
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Compass | rolled pin.001",
+"e": 0.4047936424612999,
+"built_parent": [
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "B017 | Era ticket.001",
+"exp_t": [
+0.9259999766945839,
+0.06499999761581421,
+0.5490000024437904
+],
+"got_t": [
+1.3307936191558838,
+0.11167556047439575,
+0.5490000247955322
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Coordinates | 2",
+"e": 0.03246780933981719,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.7920009833567334,
+-1.692000064233486,
+0.12000023048802605
+],
+"got_t": [
+0.7780284881591797,
+-1.7244678735733032,
+0.12000025808811188
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Coordinates | 4",
+"e": 0.03246780933981719,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.7920009833567334,
+-1.692000064233486,
+0.12000023048802605
+],
+"got_t": [
+0.7780284881591797,
+-1.7244678735733032,
+0.12000025808811188
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Coordinates | 6",
+"e": 0.03246780933981719,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.7919988633567375,
+-1.692000064233486,
+0.12000023048802605
+],
+"got_t": [
+0.7780261039733887,
+-1.7244678735733032,
+0.12000025808811188
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Coordinates | 7",
+"e": 0.03246780933981719,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.7919988633567375,
+-1.692000064233486,
+0.12000023048802605
+],
+"got_t": [
+0.7780261039733887,
+-1.7244678735733032,
+0.12000025808811188
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Coordinates | ink",
+"e": 0.03246773395903357,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.7919999733567238,
+-1.69200002040498,
+0.1200000960296224
+],
+"got_t": [
+0.778027355670929,
+-1.7244677543640137,
+0.12000010907649994
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "EARLIER | enamel",
+"e": 0.1856287717819214,
+"built_parent": [
+"Tag | EARLIER",
+"History axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "Tag | EARLIER",
+"exp_t": [
+0.10000000149011612,
+0.5080000758171082,
+0.11299999570474029
+],
+"got_t": [
+0.10000000149011612,
+0.5080000758171082,
+0.11504191160202026
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Era | compass.001",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | concertina.001",
+"exp_t": [
+0.9259892316680282,
+0.06499959928435356,
+0.549000232420551
+],
+"got_t": [
+1.3307796716690063,
+0.11167503893375397,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Era | concertina.001",
+"e": 0.4047935786926533,
+"built_parent": [
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "B017 | Era ticket.001",
+"exp_t": [
+0.9259996828353618,
+0.06499999761581421,
+0.5490000024437904
+],
+"got_t": [
+1.3307932615280151,
+0.11167556047439575,
+0.5490000247955322
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Era | deckled edge.004",
+"e": 0.4047916988312772,
+"built_parent": [
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | concertina.001",
+"exp_t": [
+0.925993575674338,
+0.06499983164436883,
+0.5490000982674427
+],
+"got_t": [
+1.3307852745056152,
+0.11167534440755844,
+0.5490001440048218
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Era | deckled edge.005",
+"e": 0.4047916988312772,
+"built_parent": [
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | concertina.001",
+"exp_t": [
+0.925993575674338,
+0.0649997763205537,
+0.54900013020866
+],
+"got_t": [
+1.3307852745056152,
+0.11167526990175247,
+0.5490002036094666
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Era | deckled edge.006",
+"e": 0.4047916988312772,
+"built_parent": [
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | concertina.001",
+"exp_t": [
+0.925993575674338,
+0.06499972099672828,
+0.5490001621498835
+],
+"got_t": [
+1.3307852745056152,
+0.1116752028465271,
+0.5490002036094666
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Era | deckled edge.007",
+"e": 0.4047916988312772,
+"built_parent": [
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | concertina.001",
+"exp_t": [
+0.925993575674338,
+0.06499966567292347,
+0.5490001940910949
+],
+"got_t": [
+1.3307852745056152,
+0.11167512834072113,
+0.5490002632141113
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Flash",
+"e": 5.484668614414006,
+"built_parent": [],
+"spec_parent": "Camera | Wide \u2192 Tray",
+"exp_t": [
+0.10000000149011612,
+-0.9727197539417887,
+0.8846687097814376
+],
+"got_t": [
+0.0,
+0.0,
+-4.599999904632568
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Focus ring.003",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499959928435356,
+0.549000232420551
+],
+"got_t": [
+1.3307796716690063,
+0.11167503893375397,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "GALLEON | enamel",
+"e": 0.0983109101653099,
+"built_parent": [
+"Tag | GALLEON",
+"Caption | galleon",
+"B022 | Label galleon",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Tag | GALLEON",
+"exp_t": [
+0.684999980032444,
+0.13770494115057624,
+0.25176856786015084
+],
+"got_t": [
+0.7833108901977539,
+0.13770493865013123,
+0.251768559217453
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Glaze | carrack",
+"e": 0.25283052772283554,
+"built_parent": [
+"Word | carrack",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | carrack",
+"exp_t": [
+1.4650000110268593,
+0.5309998967390547,
+0.14300012485838418
+],
+"got_t": [
+1.7178305387496948,
+0.5777534246444702,
+0.14300012588500977
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Glaze | hovercraft",
+"e": 0.2084776737432965,
+"built_parent": [
+"Word | hovercraft",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | hovercraft",
+"exp_t": [
+1.5850000157952309,
+-1.5640000722665302,
+0.14300012485838418
+],
+"got_t": [
+1.517725944519043,
+-1.7724777460098267,
+0.14300012588500977
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Glaze | kayak",
+"e": 0.02233481190018749,
+"built_parent": [
+"Word | kayak",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | kayak",
+"exp_t": [
+-1.1519999727606773,
+0.2269999363165388,
+0.14300012485838418
+],
+"got_t": [
+-1.1498868465423584,
+0.20466512441635132,
+0.14300012588500977
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Glaze | longship",
+"e": 0.19022325426340103,
+"built_parent": [
+"Word | longship",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | longship",
+"exp_t": [
+-0.6160000190138817,
+0.5059999205809126,
+0.14300012485838418
+],
+"got_t": [
+-0.8062232732772827,
+0.5059999227523804,
+0.14300012588500977
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Glaze | runabout",
+"e": 0.16284940391778946,
+"built_parent": [
+"Word | runabout",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | runabout",
+"exp_t": [
+-1.015000008046627,
+-1.4240000269670001,
+0.14300012485838418
+],
+"got_t": [
+-1.1778494119644165,
+-1.4240001440048218,
+0.14300012588500977
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Glaze | speedboat",
+"e": 0.24104949086904526,
+"built_parent": [
+"Word | speedboat",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | speedboat",
+"exp_t": [
+0.7919999733567238,
+-1.468000056530904,
+0.14300012485838418
+],
+"got_t": [
+1.033049464225769,
+-1.5061612129211426,
+0.14300012588500977
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Glaze | trireme",
+"e": 0.146612249314785,
+"built_parent": [
+"Word | trireme",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | trireme",
+"exp_t": [
+0.766000010073185,
+0.510999915812541,
+0.14300012485838418
+],
+"got_t": [
+0.91261225938797,
+0.5809224843978882,
+0.14300012588500977
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Ink | ,.001",
+"e": 0.03246774382470341,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.7919997533567306,
+-1.6920000105393103,
+0.12000023460331449
+],
+"got_t": [
+0.7780271172523499,
+-1.7244677543640137,
+0.12000026553869247
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Ink | 01",
+"e": 5.515459490860842,
+"built_parent": [
+"Tag | 01",
+"B033"
+],
+"spec_parent": "Tag | 01",
+"exp_t": [
+0.09998357149046441,
+-0.8403319508197703,
+0.6154598723305683
+],
+"got_t": [
+-1.6429999959655106e-05,
+1.1670000276353676e-05,
+-4.899999618530273
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Ink | 2",
+"e": 0.03246780933981719,
+"built_parent": [
+"Coordinates | 2",
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Coordinates | 2",
+"exp_t": [
+0.7920009833567334,
+-1.692000064233486,
+0.12000023048802605
+],
+"got_t": [
+0.7780284881591797,
+-1.7244678735733032,
+0.12000025808811188
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Ink | 4",
+"e": 0.03246780933981719,
+"built_parent": [
+"Coordinates | 4",
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Coordinates | 4",
+"exp_t": [
+0.7920009833567334,
+-1.692000064233486,
+0.12000023048802605
+],
+"got_t": [
+0.7780284881591797,
+-1.7244678735733032,
+0.12000025808811188
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Ink | 6",
+"e": 0.03246780933981719,
+"built_parent": [
+"Coordinates | 6",
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Coordinates | 6",
+"exp_t": [
+0.7919988633567375,
+-1.692000064233486,
+0.12000023048802605
+],
+"got_t": [
+0.7780261039733887,
+-1.7244678735733032,
+0.12000025808811188
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Ink | 7",
+"e": 0.03246780933981719,
+"built_parent": [
+"Coordinates | 7",
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Coordinates | 7",
+"exp_t": [
+0.7919988633567375,
+-1.692000064233486,
+0.12000023048802605
+],
+"got_t": [
+0.7780261039733887,
+-1.7244678735733032,
+0.12000025808811188
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Ink | [.001",
+"e": 0.03246774382470341,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.7919979733567445,
+-1.6920000105393103,
+0.12000023460331449
+],
+"got_t": [
+0.7780250906944275,
+-1.7244677543640137,
+0.12000026553869247
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Ink | ].001",
+"e": 0.03246774382470341,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.7920019733567031,
+-1.6920000105393103,
+0.12000023460331449
+],
+"got_t": [
+0.7780296206474304,
+-1.7244677543640137,
+0.12000026553869247
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Ink | c. 1600.001",
+"e": 0.404792026343995,
+"built_parent": [
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | concertina.001",
+"exp_t": [
+0.9259945594638053,
+0.06499956312523855,
+0.5490002975560764
+],
+"got_t": [
+1.3307865858078003,
+0.11167499423027039,
+0.5490004420280457
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Ink | CANOE",
+"e": 0.09092250777757727,
+"built_parent": [
+"Tag | CANOE",
+"Caption | canoe",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Tag | CANOE",
+"exp_t": [
+-1.236259308323497,
+0.566527302320147,
+0.15933189591087218
+],
+"got_t": [
+-1.3271818161010742,
+0.5665273070335388,
+0.15933188796043396
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Ink | CARRACK",
+"e": 0.25283052772283554,
+"built_parent": [
+"Word | carrack",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | carrack",
+"exp_t": [
+1.4650000110268593,
+0.5309998870676044,
+0.14300020925112944
+],
+"got_t": [
+1.7178305387496948,
+0.5777533650398254,
+0.14300021529197693
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Ink | EARLIER",
+"e": 0.03020399808883667,
+"built_parent": [
+"Tag | EARLIER",
+"History axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "Tag | EARLIER",
+"exp_t": [
+0.10000000149011612,
+0.5080000758171082,
+0.12699999613687396
+],
+"got_t": [
+0.10000000149011612,
+0.5080000758171082,
+0.1316407173871994
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Ink | GALLEON",
+"e": 0.09831090705120005,
+"built_parent": [
+"Tag | GALLEON",
+"Caption | galleon",
+"B022 | Label galleon",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Tag | GALLEON",
+"exp_t": [
+0.6845680282858666,
+0.13152732973828357,
+0.2643318926326167
+],
+"got_t": [
+0.7828789353370667,
+0.13152733445167542,
+0.2643318772315979
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Ink | HOVERCRAFT",
+"e": 0.20847766407184642,
+"built_parent": [
+"Word | hovercraft",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | hovercraft",
+"exp_t": [
+1.5850000157952309,
+-1.5640000819379802,
+0.14300020925112944
+],
+"got_t": [
+1.517725944519043,
+-1.7724777460098267,
+0.14300021529197693
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Ink | KAYAK",
+"e": 0.07174840081279399,
+"built_parent": [
+"Tag | KAYAK",
+"Caption | kayak",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Tag | KAYAK",
+"exp_t": [
+-0.5300647963231313,
+0.566527302320147,
+0.16233188708938476
+],
+"got_t": [
+-0.6018131971359253,
+0.5665273070335388,
+0.16233187913894653
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Ink | KAYAK.001",
+"e": 0.022334817129898404,
+"built_parent": [
+"Word | kayak",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | kayak",
+"exp_t": [
+-1.1519999727606773,
+0.22699992664508853,
+0.14300020925112944
+],
+"got_t": [
+-1.1498868465423584,
+0.20466510951519012,
+0.14300021529197693
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Ink | LONGSHIP",
+"e": 0.19022325426340103,
+"built_parent": [
+"Word | longship",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | longship",
+"exp_t": [
+-0.6160000190138817,
+0.5059999109094623,
+0.14300020925112944
+],
+"got_t": [
+-0.8062232732772827,
+0.5059998631477356,
+0.14300021529197693
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Ink | RECENT",
+"e": 0.026893049478530884,
+"built_parent": [
+"Tag | RECENT",
+"History axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "Tag | RECENT",
+"exp_t": [
+0.10000000149011612,
+-1.6639999747276306,
+0.12699999613687396
+],
+"got_t": [
+0.10000000149011612,
+-1.6640000343322754,
+0.12286799401044846
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Ink | RUNABOUT.001",
+"e": 0.16284940391778946,
+"built_parent": [
+"Word | runabout",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | runabout",
+"exp_t": [
+-1.015000008046627,
+-1.4240000366384502,
+0.14300020925112944
+],
+"got_t": [
+-1.1778494119644165,
+-1.4240001440048218,
+0.14300021529197693
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Ink | SIZE",
+"e": 0.003190964460372925,
+"built_parent": [
+"Tag | SIZE",
+"Size axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "Tag | SIZE",
+"exp_t": [
+1.7820000424981117,
+-0.5799999833106995,
+0.12699999613687396
+],
+"got_t": [
+1.7820000648498535,
+-0.5799999833106995,
+0.12651477754116058
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Ink | smaller",
+"e": 0.026415079832077026,
+"built_parent": [
+"Size axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "Size axis",
+"exp_t": [
+-1.4379999861121178,
+-0.6859999820590019,
+0.10099999560043216
+],
+"got_t": [
+-1.437999963760376,
+-0.6859999895095825,
+0.10099999606609344
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Ink | SPEEDBOAT",
+"e": 0.24104949086904526,
+"built_parent": [
+"Word | speedboat",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | speedboat",
+"exp_t": [
+0.7919999733567238,
+-1.468000066202354,
+0.14300020925112944
+],
+"got_t": [
+1.033049464225769,
+-1.5061612129211426,
+0.14300021529197693
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Ink | TRIREME",
+"e": 0.146612249314785,
+"built_parent": [
+"Word | trireme",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | trireme",
+"exp_t": [
+0.766000010073185,
+0.5109999061410907,
+0.14300020925112944
+],
+"got_t": [
+0.91261225938797,
+0.5809224247932434,
+0.14300021529197693
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "KAYAK | enamel",
+"e": 0.07174841314554214,
+"built_parent": [
+"Tag | KAYAK",
+"Caption | kayak",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Tag | KAYAK",
+"exp_t": [
+-0.5299999937415123,
+0.5727049137324397,
+0.14976856231691887
+],
+"got_t": [
+-0.6017484068870544,
+0.5727049112319946,
+0.14976856112480164
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "PillRim | canoe",
+"e": 0.09092245250940323,
+"built_parent": [
+"Tag | CANOE",
+"Caption | canoe",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Tag | CANOE",
+"exp_t": [
+-1.2359999641776085,
+0.5744699455938771,
+0.14317904971514817
+],
+"got_t": [
+-1.3269224166870117,
+0.5744699239730835,
+0.1431790441274643
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "PillRim | galleon",
+"e": 0.0983109101653099,
+"built_parent": [
+"Tag | GALLEON",
+"Caption | galleon",
+"B022 | Label galleon",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Tag | GALLEON",
+"exp_t": [
+0.684999980032444,
+0.13946997301201366,
+0.2481790464368927
+],
+"got_t": [
+0.7833108901977539,
+0.13946998119354248,
+0.24817903339862823
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "PillRim | kayak",
+"e": 0.07174841314554214,
+"built_parent": [
+"Tag | KAYAK",
+"Caption | kayak",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Tag | KAYAK",
+"exp_t": [
+-0.5299999937415123,
+0.5744699455938771,
+0.14617904089366074
+],
+"got_t": [
+-0.6017484068870544,
+0.5744699239730835,
+0.14617903530597687
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Porcelain pin.052",
+"e": 0.4047936424612999,
+"built_parent": [
+"Compass | rolled pin.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Compass | rolled pin.001",
+"exp_t": [
+0.9259999766945839,
+0.06500026274438202,
+0.5490011771433515
+],
+"got_t": [
+1.3307936191558838,
+0.11167590320110321,
+0.5490015745162964
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Porcelain pin.053",
+"e": 0.4047936424612999,
+"built_parent": [
+"Compass | rolled pin.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Compass | rolled pin.001",
+"exp_t": [
+0.9259999766945839,
+0.06500014103198667,
+0.549001247414031
+],
+"got_t": [
+1.3307936191558838,
+0.11167574673891068,
+0.5490016341209412
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Porcelain pin.054",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499952183100827,
+0.5490002771382577
+],
+"got_t": [
+1.3307796716690063,
+0.11167493462562561,
+0.5490003824234009
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "RECENT | enamel",
+"e": 0.16528016328811646,
+"built_parent": [
+"Tag | RECENT",
+"History axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "Tag | RECENT",
+"exp_t": [
+0.10000000149011612,
+-1.6639999747276306,
+0.11299999570474029
+],
+"got_t": [
+0.10000000149011612,
+-1.6640000343322754,
+0.11118191480636597
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Rim | carrack",
+"e": 0.25283052772283554,
+"built_parent": [
+"Word | carrack",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | carrack",
+"exp_t": [
+1.4650000110268593,
+0.530999940864849,
+0.14300003512035295
+],
+"got_t": [
+1.7178305387496948,
+0.577753484249115,
+0.1430000364780426
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Rim | hovercraft",
+"e": 0.20847759865980153,
+"built_parent": [
+"Word | hovercraft",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | hovercraft",
+"exp_t": [
+1.5850000157952309,
+-1.5640000281407356,
+0.14300003512035295
+],
+"got_t": [
+1.517725944519043,
+-1.772477626800537,
+0.1430000364780426
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Rim | kayak",
+"e": 0.022334811322498288,
+"built_parent": [
+"Word | kayak",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | kayak",
+"exp_t": [
+-1.1519999727606773,
+0.2269999804423332,
+0.14300003512035295
+],
+"got_t": [
+-1.1498868465423584,
+0.2046651691198349,
+0.1430000364780426
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Rim | longship",
+"e": 0.19022325426340103,
+"built_parent": [
+"Word | longship",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | longship",
+"exp_t": [
+-0.6160000190138817,
+0.5059999647067069,
+0.14300003512035295
+],
+"got_t": [
+-0.8062232732772827,
+0.5059999823570251,
+0.1430000364780426
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Rim | runabout",
+"e": 0.16284940391778946,
+"built_parent": [
+"Word | runabout",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | runabout",
+"exp_t": [
+-1.015000008046627,
+-1.4239999828412055,
+0.14300003512035295
+],
+"got_t": [
+-1.1778494119644165,
+-1.4240000247955322,
+0.1430000364780426
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Rim | speedboat",
+"e": 0.24104949086904526,
+"built_parent": [
+"Word | speedboat",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | speedboat",
+"exp_t": [
+0.7919999733567238,
+-1.4680000124051094,
+0.14300003512035295
+],
+"got_t": [
+1.033049464225769,
+-1.506161093711853,
+0.1430000364780426
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Rim | trireme",
+"e": 0.146612249314785,
+"built_parent": [
+"Word | trireme",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | trireme",
+"exp_t": [
+0.766000010073185,
+0.5109999599383354,
+0.14300003512035295
+],
+"got_t": [
+0.91261225938797,
+0.580922544002533,
+0.1430000364780426
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Rose | point.008",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499956609006345,
+0.549000251585282
+],
+"got_t": [
+1.3307796716690063,
+0.11167499423027039,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Rose | point.009",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499956609006345,
+0.549000251585282
+],
+"got_t": [
+1.3307796716690063,
+0.11167499423027039,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Rose | point.010",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499956609006345,
+0.549000251585282
+],
+"got_t": [
+1.3307796716690063,
+0.11167499423027039,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Rose | point.011",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499956609006345,
+0.549000251585282
+],
+"got_t": [
+1.3307796716690063,
+0.11167499423027039,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Rose | point.012",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499956609006345,
+0.549000251585282
+],
+"got_t": [
+1.3307796716690063,
+0.11167499423027039,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Rose | point.013",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499956609006345,
+0.549000251585282
+],
+"got_t": [
+1.3307796716690063,
+0.11167499423027039,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Rose | point.014",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499956609006345,
+0.549000251585282
+],
+"got_t": [
+1.3307796716690063,
+0.11167499423027039,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Rose | point.015",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499956609006345,
+0.549000251585282
+],
+"got_t": [
+1.3307796716690063,
+0.11167499423027039,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Shutter blade",
+"e": 5.484658862613513,
+"built_parent": [
+"Flash"
+],
+"spec_parent": "Flash",
+"exp_t": [
+0.10000000149011612,
+-0.9727395860465515,
+0.8846589579809444
+],
+"got_t": [
+0.0,
+-2.209999911428895e-05,
+-4.599999904632568
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Shutter blade.001",
+"e": 5.484678366214499,
+"built_parent": [
+"Flash"
+],
+"spec_parent": "Flash",
+"exp_t": [
+0.10000000149011612,
+-0.9726999218370258,
+0.8846784615819309
+],
+"got_t": [
+0.0,
+2.209999911428895e-05,
+-4.599999904632568
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "SIZE | enamel",
+"e": 0.0194089412689209,
+"built_parent": [
+"Tag | SIZE",
+"Size axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "Tag | SIZE",
+"exp_t": [
+1.7820000424981117,
+-0.5799999833106995,
+0.11299999570474029
+],
+"got_t": [
+1.7820000648498535,
+-0.5799999833106995,
+0.11278650164604187
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Tag | 01",
+"e": 5.515459743352924,
+"built_parent": [
+"B033"
+],
+"spec_parent": "B033",
+"exp_t": [
+0.09998357149046441,
+-0.8403318405052853,
+0.6154596479854924
+],
+"got_t": [
+-1.6429999959655106e-05,
+1.1670000276353676e-05,
+-4.900000095367432
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Tag | CANOE",
+"e": 0.09092245250940323,
+"built_parent": [
+"Caption | canoe",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Caption | canoe",
+"exp_t": [
+-1.2359999641776085,
+0.5775587510945467,
+0.1368973877467905
+],
+"got_t": [
+-1.3269224166870117,
+0.5775587558746338,
+0.13689738512039185
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Tag | EARLIER",
+"e": 0.1856287717819214,
+"built_parent": [
+"History axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "History axis",
+"exp_t": [
+0.10000000149011612,
+0.5080000758171082,
+0.10199999576434493
+],
+"got_t": [
+0.10000000149011612,
+0.5080000758171082,
+0.10199999809265137
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Tag | GALLEON",
+"e": 0.0983109101653099,
+"built_parent": [
+"Caption | galleon",
+"B022 | Label galleon",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Caption | galleon",
+"exp_t": [
+0.684999980032444,
+0.14255877851268325,
+0.24189738446853504
+],
+"got_t": [
+0.7833108901977539,
+0.14255878329277039,
+0.2418973743915558
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Tag | KAYAK",
+"e": 0.07174841314554214,
+"built_parent": [
+"Caption | kayak",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Caption | kayak",
+"exp_t": [
+-0.5299999937415123,
+0.5775587510945467,
+0.13989737892530307
+],
+"got_t": [
+-0.6017484068870544,
+0.5775587558746338,
+0.13989737629890442
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Tag | RECENT",
+"e": 0.16528016328811646,
+"built_parent": [
+"History axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "History axis",
+"exp_t": [
+0.10000000149011612,
+-1.6639999747276306,
+0.10199999576434493
+],
+"got_t": [
+0.10000000149011612,
+-1.6640000343322754,
+0.10199999809265137
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Tag | SIZE",
+"e": 0.0194089412689209,
+"built_parent": [
+"Size axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "Size axis",
+"exp_t": [
+1.7820000424981117,
+-0.5799999833106995,
+0.10199999576434493
+],
+"got_t": [
+1.7820000648498535,
+-0.5799999833106995,
+0.10199999809265137
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Viewfinder corner",
+"e": 5.515454540029781,
+"built_parent": [
+"B033"
+],
+"spec_parent": "B033",
+"exp_t": [
+0.10000000149011612,
+-0.8403422864582959,
+0.6154544446623493
+],
+"got_t": [
+0.0,
+0.0,
+-4.900000095367432
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Viewfinder corner.001",
+"e": 5.515454540029781,
+"built_parent": [
+"B033"
+],
+"spec_parent": "B033",
+"exp_t": [
+0.10000000149011612,
+-0.8403422864582959,
+0.6154544446623493
+],
+"got_t": [
+0.0,
+0.0,
+-4.900000095367432
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Viewfinder corner.002",
+"e": 5.515454540029781,
+"built_parent": [
+"B033"
+],
+"spec_parent": "B033",
+"exp_t": [
+0.10000000149011612,
+-0.8403422864582959,
+0.6154544446623493
+],
+"got_t": [
+0.0,
+0.0,
+-4.900000095367432
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Viewfinder corner.003",
+"e": 5.515454540029781,
+"built_parent": [
+"B033"
+],
+"spec_parent": "B033",
+"exp_t": [
+0.10000000149011612,
+-0.8403422864582959,
+0.6154544446623493
+],
+"got_t": [
+0.0,
+0.0,
+-4.900000095367432
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Word | carrack",
+"e": 0.25283052772283554,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+1.4650000110268593,
+0.5309999585151672,
+0.14299999922513962
+],
+"got_t": [
+1.7178305387496948,
+0.577753484249115,
+0.14300000667572021
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Word | hovercraft",
+"e": 0.20847761631011963,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+1.5850000157952309,
+-1.5640000104904175,
+0.14299999922513962
+],
+"got_t": [
+1.517725944519043,
+-1.772477626800537,
+0.14300000667572021
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Word | kayak",
+"e": 0.022334814071655273,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+-1.1519999727606773,
+0.22699999809265137,
+0.14299999922513962
+],
+"got_t": [
+-1.1498868465423584,
+0.2046651840209961,
+0.14300000667572021
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Word | longship",
+"e": 0.19022325426340103,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+-0.6160000190138817,
+0.5059999823570251,
+0.14299999922513962
+],
+"got_t": [
+-0.8062232732772827,
+0.5059999823570251,
+0.14300000667572021
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Word | runabout",
+"e": 0.16284940391778946,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+-1.015000008046627,
+-1.4239999651908875,
+0.14299999922513962
+],
+"got_t": [
+-1.1778494119644165,
+-1.4240000247955322,
+0.14300000667572021
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Word | speedboat",
+"e": 0.24104949086904526,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+0.7919999733567238,
+-1.4679999947547913,
+0.14299999922513962
+],
+"got_t": [
+1.033049464225769,
+-1.506161093711853,
+0.14300000667572021
+],
+"lib": null
+},
+{
+"f": 2043,
+"n": "Word | trireme",
+"e": 0.146612249314785,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+0.766000010073185,
+0.5109999775886536,
+0.14299999922513962
+],
+"got_t": [
+0.91261225938797,
+0.580922544002533,
+0.14300000667572021
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "01 | enamel",
+"e": 5.515459842064756,
+"built_parent": [
+"Tag | 01",
+"B033"
+],
+"spec_parent": "Tag | 01",
+"exp_t": [
+0.09998357149046441,
+-0.8403318890436577,
+0.6154597466973237
+],
+"got_t": [
+-1.6429999959655106e-05,
+1.1670000276353676e-05,
+-4.900000095367432
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "B017 | Era ticket.001",
+"e": 0.4047936424612999,
+"built_parent": [
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "03.03   /   Place the boats \u2022 origin",
+"exp_t": [
+0.9259999766945839,
+0.06499999761581421,
+0.5490000024437904
+],
+"got_t": [
+1.3307936191558838,
+0.11167556047439575,
+0.5490000247955322
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "B033",
+"e": 5.515454540029781,
+"built_parent": [],
+"spec_parent": "Camera | Wide \u2192 Tray",
+"exp_t": [
+0.10000000149011612,
+-0.8403422864582959,
+0.6154544446623493
+],
+"got_t": [
+0.0,
+0.0,
+-4.900000095367432
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "B035 | Speedboat coordinates",
+"e": 0.032467782497406006,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+0.7919999733567238,
+-1.6919999718666077,
+0.11999999731779099
+],
+"got_t": [
+0.778027355670929,
+-1.7244677543640137,
+0.11999999731779099
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Clip | brass.002",
+"e": 0.4047936424612999,
+"built_parent": [
+"Compass | rolled pin.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Compass | rolled pin.001",
+"exp_t": [
+0.9259999766945839,
+0.06499989803294905,
+0.5490000599379806
+],
+"got_t": [
+1.3307936191558838,
+0.1116754338145256,
+0.549000084400177
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Clip | brass.003",
+"e": 0.4047936424612999,
+"built_parent": [
+"Compass | rolled pin.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Compass | rolled pin.001",
+"exp_t": [
+0.9259999766945839,
+0.06499979845008388,
+0.5490001174321707
+],
+"got_t": [
+1.3307936191558838,
+0.11167529970407486,
+0.5490002036094666
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Compass | rolled pin.001",
+"e": 0.4047936424612999,
+"built_parent": [
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "B017 | Era ticket.001",
+"exp_t": [
+0.9259999766945839,
+0.06499999761581421,
+0.5490000024437904
+],
+"got_t": [
+1.3307936191558838,
+0.11167556047439575,
+0.5490000247955322
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Coordinates | 2",
+"e": 0.03246780933981719,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.7920009833567334,
+-1.692000064233486,
+0.12000023048802605
+],
+"got_t": [
+0.7780284881591797,
+-1.7244678735733032,
+0.12000025808811188
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Coordinates | 4",
+"e": 0.03246780933981719,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.7920009833567334,
+-1.692000064233486,
+0.12000023048802605
+],
+"got_t": [
+0.7780284881591797,
+-1.7244678735733032,
+0.12000025808811188
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Coordinates | 6",
+"e": 0.03246780933981719,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.7919988633567375,
+-1.692000064233486,
+0.12000023048802605
+],
+"got_t": [
+0.7780261039733887,
+-1.7244678735733032,
+0.12000025808811188
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Coordinates | 7",
+"e": 0.03246780933981719,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.7919988633567375,
+-1.692000064233486,
+0.12000023048802605
+],
+"got_t": [
+0.7780261039733887,
+-1.7244678735733032,
+0.12000025808811188
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Coordinates | ink",
+"e": 0.03246773395903357,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.7919999733567238,
+-1.69200002040498,
+0.1200000960296224
+],
+"got_t": [
+0.778027355670929,
+-1.7244677543640137,
+0.12000010907649994
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "EARLIER | enamel",
+"e": 0.1856287717819214,
+"built_parent": [
+"Tag | EARLIER",
+"History axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "Tag | EARLIER",
+"exp_t": [
+0.10000000149011612,
+0.5080000758171082,
+0.11299999570474029
+],
+"got_t": [
+0.10000000149011612,
+0.5080000758171082,
+0.11504191160202026
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Era | compass.001",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | concertina.001",
+"exp_t": [
+0.9259892316680282,
+0.06499959928435356,
+0.549000232420551
+],
+"got_t": [
+1.3307796716690063,
+0.11167503893375397,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Era | concertina.001",
+"e": 0.4047935786926533,
+"built_parent": [
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "B017 | Era ticket.001",
+"exp_t": [
+0.9259996828353618,
+0.06499999761581421,
+0.5490000024437904
+],
+"got_t": [
+1.3307932615280151,
+0.11167556047439575,
+0.5490000247955322
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Era | deckled edge.004",
+"e": 0.4047916988312772,
+"built_parent": [
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | concertina.001",
+"exp_t": [
+0.925993575674338,
+0.06499983164436883,
+0.5490000982674427
+],
+"got_t": [
+1.3307852745056152,
+0.11167534440755844,
+0.5490001440048218
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Era | deckled edge.005",
+"e": 0.4047916988312772,
+"built_parent": [
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | concertina.001",
+"exp_t": [
+0.925993575674338,
+0.0649997763205537,
+0.54900013020866
+],
+"got_t": [
+1.3307852745056152,
+0.11167526990175247,
+0.5490002036094666
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Era | deckled edge.006",
+"e": 0.4047916988312772,
+"built_parent": [
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | concertina.001",
+"exp_t": [
+0.925993575674338,
+0.06499972099672828,
+0.5490001621498835
+],
+"got_t": [
+1.3307852745056152,
+0.1116752028465271,
+0.5490002036094666
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Era | deckled edge.007",
+"e": 0.4047916988312772,
+"built_parent": [
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | concertina.001",
+"exp_t": [
+0.925993575674338,
+0.06499966567292347,
+0.5490001940910949
+],
+"got_t": [
+1.3307852745056152,
+0.11167512834072113,
+0.5490002632141113
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Flash",
+"e": 5.484668614414006,
+"built_parent": [],
+"spec_parent": "Camera | Wide \u2192 Tray",
+"exp_t": [
+0.10000000149011612,
+-0.9727197539417887,
+0.8846687097814376
+],
+"got_t": [
+0.0,
+0.0,
+-4.599999904632568
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Focus ring.003",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499959928435356,
+0.549000232420551
+],
+"got_t": [
+1.3307796716690063,
+0.11167503893375397,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Glaze | carrack",
+"e": 0.25283052772283554,
+"built_parent": [
+"Word | carrack",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | carrack",
+"exp_t": [
+1.4650000110268593,
+0.5248223471028746,
+0.15556333144818607
+],
+"got_t": [
+1.7178305387496948,
+0.5715758800506592,
+0.1555633246898651
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Glaze | hovercraft",
+"e": 0.20847766870092754,
+"built_parent": [
+"Word | hovercraft",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | hovercraft",
+"exp_t": [
+1.5850000157952309,
+-1.5701776219027102,
+0.15556333144818607
+],
+"got_t": [
+1.517725944519043,
+-1.7786552906036377,
+0.1555633246898651
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Glaze | kayak",
+"e": 0.02233480685781844,
+"built_parent": [
+"Word | kayak",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | kayak",
+"exp_t": [
+-1.1519999727606773,
+0.22082238668035872,
+0.15556332399760547
+],
+"got_t": [
+-1.1498868465423584,
+0.19848757982254028,
+0.1555633246898651
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Glaze | longship",
+"e": 0.19022325426340103,
+"built_parent": [
+"Word | longship",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | longship",
+"exp_t": [
+-0.6160000190138817,
+0.4998223709447325,
+0.15556333144818607
+],
+"got_t": [
+-0.8062232732772827,
+0.49982237815856934,
+0.1555633246898651
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Glaze | runabout",
+"e": 0.16284940391778946,
+"built_parent": [
+"Word | runabout",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | runabout",
+"exp_t": [
+-1.015000008046627,
+-1.4301775766031801,
+0.15556332399760547
+],
+"got_t": [
+-1.1778494119644165,
+-1.4301776885986328,
+0.1555633246898651
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Glaze | speedboat",
+"e": 0.24104949086904526,
+"built_parent": [
+"Word | speedboat",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | speedboat",
+"exp_t": [
+0.7919999733567238,
+-1.474177606167084,
+0.15556333144818607
+],
+"got_t": [
+1.033049464225769,
+-1.5123387575149536,
+0.1555633246898651
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Glaze | trireme",
+"e": 0.146612249314785,
+"built_parent": [
+"Word | trireme",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | trireme",
+"exp_t": [
+0.766000010073185,
+0.5048223661763609,
+0.15556333144818607
+],
+"got_t": [
+0.91261225938797,
+0.5747449398040771,
+0.1555633246898651
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Ink | ,.001",
+"e": 0.03246774382470341,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.7919997533567306,
+-1.6920000105393103,
+0.12000023460331449
+],
+"got_t": [
+0.7780271172523499,
+-1.7244677543640137,
+0.12000026553869247
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Ink | 01",
+"e": 5.515459490860842,
+"built_parent": [
+"Tag | 01",
+"B033"
+],
+"spec_parent": "Tag | 01",
+"exp_t": [
+0.09998357149046441,
+-0.8403319508197703,
+0.6154598723305683
+],
+"got_t": [
+-1.6429999959655106e-05,
+1.1670000276353676e-05,
+-4.899999618530273
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Ink | 2",
+"e": 0.03246780933981719,
+"built_parent": [
+"Coordinates | 2",
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Coordinates | 2",
+"exp_t": [
+0.7920009833567334,
+-1.692000064233486,
+0.12000023048802605
+],
+"got_t": [
+0.7780284881591797,
+-1.7244678735733032,
+0.12000025808811188
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Ink | 4",
+"e": 0.03246780933981719,
+"built_parent": [
+"Coordinates | 4",
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Coordinates | 4",
+"exp_t": [
+0.7920009833567334,
+-1.692000064233486,
+0.12000023048802605
+],
+"got_t": [
+0.7780284881591797,
+-1.7244678735733032,
+0.12000025808811188
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Ink | 6",
+"e": 0.03246780933981719,
+"built_parent": [
+"Coordinates | 6",
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Coordinates | 6",
+"exp_t": [
+0.7919988633567375,
+-1.692000064233486,
+0.12000023048802605
+],
+"got_t": [
+0.7780261039733887,
+-1.7244678735733032,
+0.12000025808811188
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Ink | 7",
+"e": 0.03246780933981719,
+"built_parent": [
+"Coordinates | 7",
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Coordinates | 7",
+"exp_t": [
+0.7919988633567375,
+-1.692000064233486,
+0.12000023048802605
+],
+"got_t": [
+0.7780261039733887,
+-1.7244678735733032,
+0.12000025808811188
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Ink | [.001",
+"e": 0.03246774382470341,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.7919979733567445,
+-1.6920000105393103,
+0.12000023460331449
+],
+"got_t": [
+0.7780250906944275,
+-1.7244677543640137,
+0.12000026553869247
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Ink | ].001",
+"e": 0.03246774382470341,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.7920019733567031,
+-1.6920000105393103,
+0.12000023460331449
+],
+"got_t": [
+0.7780296206474304,
+-1.7244677543640137,
+0.12000026553869247
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Ink | c. 1600.001",
+"e": 0.404792026343995,
+"built_parent": [
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | concertina.001",
+"exp_t": [
+0.9259945594638053,
+0.06499956312523855,
+0.5490002975560764
+],
+"got_t": [
+1.3307865858078003,
+0.11167499423027039,
+0.5490004420280457
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Ink | CARRACK",
+"e": 0.25283052772283554,
+"built_parent": [
+"Word | carrack",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | carrack",
+"exp_t": [
+1.4650000110268593,
+0.5238552020495507,
+0.16400260618952525
+],
+"got_t": [
+1.7178305387496948,
+0.5706087350845337,
+0.16400261223316193
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Ink | EARLIER",
+"e": 0.03020399808883667,
+"built_parent": [
+"Tag | EARLIER",
+"History axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "Tag | EARLIER",
+"exp_t": [
+0.10000000149011612,
+0.5080000758171082,
+0.12699999613687396
+],
+"got_t": [
+0.10000000149011612,
+0.5080000758171082,
+0.1316407173871994
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Ink | HOVERCRAFT",
+"e": 0.2084776686137293,
+"built_parent": [
+"Word | hovercraft",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | hovercraft",
+"exp_t": [
+1.5850000157952309,
+-1.571144766956034,
+0.16400260618952525
+],
+"got_t": [
+1.517725944519043,
+-1.7796224355697632,
+0.16400261223316193
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Ink | KAYAK.001",
+"e": 0.02233480677062008,
+"built_parent": [
+"Word | kayak",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | kayak",
+"exp_t": [
+-1.1519999727606773,
+0.21985524162703488,
+0.16400259873894465
+],
+"got_t": [
+-1.1498868465423584,
+0.1975204348564148,
+0.16400261223316193
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Ink | LONGSHIP",
+"e": 0.19022325426340103,
+"built_parent": [
+"Word | longship",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | longship",
+"exp_t": [
+-0.6160000190138817,
+0.4988552258914086,
+0.16400260618952525
+],
+"got_t": [
+-0.8062232732772827,
+0.49885520339012146,
+0.16400261223316193
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Ink | RECENT",
+"e": 0.026893049478530884,
+"built_parent": [
+"Tag | RECENT",
+"History axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "Tag | RECENT",
+"exp_t": [
+0.10000000149011612,
+-1.6639999747276306,
+0.12699999613687396
+],
+"got_t": [
+0.10000000149011612,
+-1.6640000343322754,
+0.12286799401044846
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Ink | RUNABOUT.001",
+"e": 0.16284940391778946,
+"built_parent": [
+"Word | runabout",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | runabout",
+"exp_t": [
+-1.015000008046627,
+-1.4311447216565039,
+0.16400259873894465
+],
+"got_t": [
+-1.1778494119644165,
+-1.4311448335647583,
+0.16400261223316193
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Ink | SIZE",
+"e": 0.003190964460372925,
+"built_parent": [
+"Tag | SIZE",
+"Size axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "Tag | SIZE",
+"exp_t": [
+1.7820000424981117,
+-0.5799999833106995,
+0.12699999613687396
+],
+"got_t": [
+1.7820000648498535,
+-0.5799999833106995,
+0.12651477754116058
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Ink | smaller",
+"e": 0.026415079832077026,
+"built_parent": [
+"Size axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "Size axis",
+"exp_t": [
+-1.4379999861121178,
+-0.6859999820590019,
+0.10099999560043216
+],
+"got_t": [
+-1.437999963760376,
+-0.6859999895095825,
+0.10099999606609344
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Ink | SPEEDBOAT",
+"e": 0.24104949086904526,
+"built_parent": [
+"Word | speedboat",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | speedboat",
+"exp_t": [
+0.7919999733567238,
+-1.4751447512204077,
+0.16400260618952525
+],
+"got_t": [
+1.033049464225769,
+-1.513305902481079,
+0.16400261223316193
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Ink | TRIREME",
+"e": 0.146612249314785,
+"built_parent": [
+"Word | trireme",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | trireme",
+"exp_t": [
+0.766000010073185,
+0.503855221123037,
+0.16400260618952525
+],
+"got_t": [
+0.91261225938797,
+0.5737777948379517,
+0.16400261223316193
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Porcelain pin.052",
+"e": 0.4047936424612999,
+"built_parent": [
+"Compass | rolled pin.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Compass | rolled pin.001",
+"exp_t": [
+0.9259999766945839,
+0.06500026274438202,
+0.5490011771433515
+],
+"got_t": [
+1.3307936191558838,
+0.11167590320110321,
+0.5490015745162964
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Porcelain pin.053",
+"e": 0.4047936424612999,
+"built_parent": [
+"Compass | rolled pin.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Compass | rolled pin.001",
+"exp_t": [
+0.9259999766945839,
+0.06500014103198667,
+0.549001247414031
+],
+"got_t": [
+1.3307936191558838,
+0.11167574673891068,
+0.5490016341209412
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Porcelain pin.054",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499952183100827,
+0.5490002771382577
+],
+"got_t": [
+1.3307796716690063,
+0.11167493462562561,
+0.5490003824234009
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "RECENT | enamel",
+"e": 0.16528016328811646,
+"built_parent": [
+"Tag | RECENT",
+"History axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "Tag | RECENT",
+"exp_t": [
+0.10000000149011612,
+-1.6639999747276306,
+0.11299999570474029
+],
+"got_t": [
+0.10000000149011612,
+-1.6640000343322754,
+0.11118191480636597
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Rim | carrack",
+"e": 0.25283052772283554,
+"built_parent": [
+"Word | carrack",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | carrack",
+"exp_t": [
+1.4650000110268593,
+0.5292349266537298,
+0.14658952809897835
+],
+"got_t": [
+1.7178305387496948,
+0.5759884715080261,
+0.14658953249454498
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Rim | hovercraft",
+"e": 0.208477597189771,
+"built_parent": [
+"Word | hovercraft",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | hovercraft",
+"exp_t": [
+1.5850000157952309,
+-1.565765042351855,
+0.14658952809897835
+],
+"got_t": [
+1.517725944519043,
+-1.774242639541626,
+0.14658953249454498
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Rim | kayak",
+"e": 0.022334809852467885,
+"built_parent": [
+"Word | kayak",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | kayak",
+"exp_t": [
+-1.1519999727606773,
+0.22523496623121392,
+0.14658952064839775
+],
+"got_t": [
+-1.1498868465423584,
+0.20290015637874603,
+0.14658953249454498
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Rim | longship",
+"e": 0.19022325426340103,
+"built_parent": [
+"Word | longship",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | longship",
+"exp_t": [
+-0.6160000190138817,
+0.5042349504955878,
+0.14658952809897835
+],
+"got_t": [
+-0.8062232732772827,
+0.5042349696159363,
+0.14658953249454498
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Rim | runabout",
+"e": 0.16284940391778946,
+"built_parent": [
+"Word | runabout",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | runabout",
+"exp_t": [
+-1.015000008046627,
+-1.425764997052325,
+0.14658952064839775
+],
+"got_t": [
+-1.1778494119644165,
+-1.425765037536621,
+0.14658953249454498
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Rim | speedboat",
+"e": 0.24104949086904526,
+"built_parent": [
+"Word | speedboat",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | speedboat",
+"exp_t": [
+0.7919999733567238,
+-1.4697650266162288,
+0.14658952809897835
+],
+"got_t": [
+1.033049464225769,
+-1.507926106452942,
+0.14658953249454498
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Rim | trireme",
+"e": 0.146612249314785,
+"built_parent": [
+"Word | trireme",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | trireme",
+"exp_t": [
+0.766000010073185,
+0.5092349457272162,
+0.14658952809897835
+],
+"got_t": [
+0.91261225938797,
+0.5791575312614441,
+0.14658953249454498
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Rose | point.008",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499956609006345,
+0.549000251585282
+],
+"got_t": [
+1.3307796716690063,
+0.11167499423027039,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Rose | point.009",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499956609006345,
+0.549000251585282
+],
+"got_t": [
+1.3307796716690063,
+0.11167499423027039,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Rose | point.010",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499956609006345,
+0.549000251585282
+],
+"got_t": [
+1.3307796716690063,
+0.11167499423027039,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Rose | point.011",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499956609006345,
+0.549000251585282
+],
+"got_t": [
+1.3307796716690063,
+0.11167499423027039,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Rose | point.012",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499956609006345,
+0.549000251585282
+],
+"got_t": [
+1.3307796716690063,
+0.11167499423027039,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Rose | point.013",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499956609006345,
+0.549000251585282
+],
+"got_t": [
+1.3307796716690063,
+0.11167499423027039,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Rose | point.014",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499956609006345,
+0.549000251585282
+],
+"got_t": [
+1.3307796716690063,
+0.11167499423027039,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Rose | point.015",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499956609006345,
+0.549000251585282
+],
+"got_t": [
+1.3307796716690063,
+0.11167499423027039,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Shutter blade",
+"e": 5.484658862613513,
+"built_parent": [
+"Flash"
+],
+"spec_parent": "Flash",
+"exp_t": [
+0.10000000149011612,
+-0.9727395860465515,
+0.8846589579809444
+],
+"got_t": [
+0.0,
+-2.209999911428895e-05,
+-4.599999904632568
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Shutter blade.001",
+"e": 5.484678366214499,
+"built_parent": [
+"Flash"
+],
+"spec_parent": "Flash",
+"exp_t": [
+0.10000000149011612,
+-0.9726999218370258,
+0.8846784615819309
+],
+"got_t": [
+0.0,
+2.209999911428895e-05,
+-4.599999904632568
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "SIZE | enamel",
+"e": 0.0194089412689209,
+"built_parent": [
+"Tag | SIZE",
+"Size axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "Tag | SIZE",
+"exp_t": [
+1.7820000424981117,
+-0.5799999833106995,
+0.11299999570474029
+],
+"got_t": [
+1.7820000648498535,
+-0.5799999833106995,
+0.11278650164604187
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Tag | 01",
+"e": 5.515459743352924,
+"built_parent": [
+"B033"
+],
+"spec_parent": "B033",
+"exp_t": [
+0.09998357149046441,
+-0.8403318405052853,
+0.6154596479854924
+],
+"got_t": [
+-1.6429999959655106e-05,
+1.1670000276353676e-05,
+-4.900000095367432
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Tag | EARLIER",
+"e": 0.1856287717819214,
+"built_parent": [
+"History axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "History axis",
+"exp_t": [
+0.10000000149011612,
+0.5080000758171082,
+0.10199999576434493
+],
+"got_t": [
+0.10000000149011612,
+0.5080000758171082,
+0.10199999809265137
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Tag | RECENT",
+"e": 0.16528016328811646,
+"built_parent": [
+"History axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "History axis",
+"exp_t": [
+0.10000000149011612,
+-1.6639999747276306,
+0.10199999576434493
+],
+"got_t": [
+0.10000000149011612,
+-1.6640000343322754,
+0.10199999809265137
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Tag | SIZE",
+"e": 0.0194089412689209,
+"built_parent": [
+"Size axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "Size axis",
+"exp_t": [
+1.7820000424981117,
+-0.5799999833106995,
+0.10199999576434493
+],
+"got_t": [
+1.7820000648498535,
+-0.5799999833106995,
+0.10199999809265137
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Viewfinder corner",
+"e": 5.515454540029781,
+"built_parent": [
+"B033"
+],
+"spec_parent": "B033",
+"exp_t": [
+0.10000000149011612,
+-0.8403422864582959,
+0.6154544446623493
+],
+"got_t": [
+0.0,
+0.0,
+-4.900000095367432
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Viewfinder corner.001",
+"e": 5.515454540029781,
+"built_parent": [
+"B033"
+],
+"spec_parent": "B033",
+"exp_t": [
+0.10000000149011612,
+-0.8403422864582959,
+0.6154544446623493
+],
+"got_t": [
+0.0,
+0.0,
+-4.900000095367432
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Viewfinder corner.002",
+"e": 5.515454540029781,
+"built_parent": [
+"B033"
+],
+"spec_parent": "B033",
+"exp_t": [
+0.10000000149011612,
+-0.8403422864582959,
+0.6154544446623493
+],
+"got_t": [
+0.0,
+0.0,
+-4.900000095367432
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Viewfinder corner.003",
+"e": 5.515454540029781,
+"built_parent": [
+"B033"
+],
+"spec_parent": "B033",
+"exp_t": [
+0.10000000149011612,
+-0.8403422864582959,
+0.6154544446623493
+],
+"got_t": [
+0.0,
+0.0,
+-4.900000095367432
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Word | carrack",
+"e": 0.25283052772283554,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+1.4650000110268593,
+0.5309999585151672,
+0.14300000667572021
+],
+"got_t": [
+1.7178305387496948,
+0.577753484249115,
+0.14300000667572021
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Word | hovercraft",
+"e": 0.20847761631011963,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+1.5850000157952309,
+-1.5640000104904175,
+0.14300000667572021
+],
+"got_t": [
+1.517725944519043,
+-1.772477626800537,
+0.14300000667572021
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Word | kayak",
+"e": 0.022334814071655273,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+-1.1519999727606773,
+0.22699999809265137,
+0.14299999922513962
+],
+"got_t": [
+-1.1498868465423584,
+0.2046651840209961,
+0.14300000667572021
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Word | longship",
+"e": 0.19022325426340103,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+-0.6160000190138817,
+0.5059999823570251,
+0.14300000667572021
+],
+"got_t": [
+-0.8062232732772827,
+0.5059999823570251,
+0.14300000667572021
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Word | runabout",
+"e": 0.16284940391778946,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+-1.015000008046627,
+-1.4239999651908875,
+0.14299999922513962
+],
+"got_t": [
+-1.1778494119644165,
+-1.4240000247955322,
+0.14300000667572021
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Word | speedboat",
+"e": 0.24104949086904526,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+0.7919999733567238,
+-1.4679999947547913,
+0.14300000667572021
+],
+"got_t": [
+1.033049464225769,
+-1.506161093711853,
+0.14300000667572021
+],
+"lib": null
+},
+{
+"f": 3063,
+"n": "Word | trireme",
+"e": 0.146612249314785,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+0.766000010073185,
+0.5109999775886536,
+0.14300000667572021
+],
+"got_t": [
+0.91261225938797,
+0.580922544002533,
+0.14300000667572021
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "01 | enamel",
+"e": 5.515459842064756,
+"built_parent": [
+"Tag | 01",
+"B033"
+],
+"spec_parent": "Tag | 01",
+"exp_t": [
+0.09998357149046441,
+-0.8403318890436577,
+0.6154597466973237
+],
+"got_t": [
+-1.6429999959655106e-05,
+1.1670000276353676e-05,
+-4.900000095367432
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "B017 | Era ticket.001",
+"e": 0.4047936424612999,
+"built_parent": [
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "03.03   /   Place the boats \u2022 origin",
+"exp_t": [
+0.9259999766945839,
+0.06499999761581421,
+0.5490000024437904
+],
+"got_t": [
+1.3307936191558838,
+0.11167556047439575,
+0.5490000247955322
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "B033",
+"e": 5.515454540029781,
+"built_parent": [],
+"spec_parent": "Camera | Wide \u2192 Tray",
+"exp_t": [
+0.10000000149011612,
+-0.8403422864582959,
+0.6154544446623493
+],
+"got_t": [
+0.0,
+0.0,
+-4.900000095367432
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "B035 | Speedboat coordinates",
+"e": 0.13636362552642822,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+0.7919999733567238,
+-1.6919999718666077,
+0.11999999731779099
+],
+"got_t": [
+0.778027355670929,
+-1.7244677543640137,
+0.11999999731779099
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Clip | brass.002",
+"e": 0.4047936424612999,
+"built_parent": [
+"Compass | rolled pin.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Compass | rolled pin.001",
+"exp_t": [
+0.9259999766945839,
+0.06499989803294905,
+0.5490000599379806
+],
+"got_t": [
+1.3307936191558838,
+0.1116754338145256,
+0.549000084400177
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Clip | brass.003",
+"e": 0.4047936424612999,
+"built_parent": [
+"Compass | rolled pin.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Compass | rolled pin.001",
+"exp_t": [
+0.9259999766945839,
+0.06499979845008388,
+0.5490001174321707
+],
+"got_t": [
+1.3307936191558838,
+0.11167529970407486,
+0.5490002036094666
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Compass | rolled pin.001",
+"e": 0.4047936424612999,
+"built_parent": [
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "B017 | Era ticket.001",
+"exp_t": [
+0.9259999766945839,
+0.06499999761581421,
+0.5490000024437904
+],
+"got_t": [
+1.3307936191558838,
+0.11167556047439575,
+0.5490000247955322
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Coordinates | 2",
+"e": 0.13636362552642822,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.8929999768733978,
+-1.7012366599293782,
+0.1433170214125914
+],
+"got_t": [
+0.8928000926971436,
+-1.7349638938903809,
+0.14649662375450134
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Coordinates | 4",
+"e": 0.033727233961002634,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.8929999768733978,
+-1.7012366599293782,
+0.1433170214125914
+],
+"got_t": [
+0.8928000926971436,
+-1.7349638938903809,
+0.14649662375450134
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Coordinates | 6",
+"e": 0.13636362552642822,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.6809999719262123,
+-1.7012366599293782,
+0.1433170214125914
+],
+"got_t": [
+0.6518909931182861,
+-1.7349638938903809,
+0.14649662375450134
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Coordinates | 7",
+"e": 0.033727233961002634,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.6809999719262123,
+-1.7012366599293782,
+0.1433170214125914
+],
+"got_t": [
+0.6518909931182861,
+-1.7349638938903809,
+0.14649662375450134
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Coordinates | ink",
+"e": 0.13636362552642822,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.7919999733567238,
+-1.6968538092287146,
+0.12987118070940679
+],
+"got_t": [
+0.778027355670929,
+-1.7299834489822388,
+0.13121725618839264
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "EARLIER | enamel",
+"e": 0.1856287717819214,
+"built_parent": [
+"Tag | EARLIER",
+"History axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "Tag | EARLIER",
+"exp_t": [
+0.10000000149011612,
+0.5080000758171082,
+0.11299999570474029
+],
+"got_t": [
+0.10000000149011612,
+0.5080000758171082,
+0.11504191160202026
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Era | compass.001",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | concertina.001",
+"exp_t": [
+0.9259892316680282,
+0.06499959928435356,
+0.549000232420551
+],
+"got_t": [
+1.3307796716690063,
+0.11167503893375397,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Era | concertina.001",
+"e": 0.4047935786926533,
+"built_parent": [
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "B017 | Era ticket.001",
+"exp_t": [
+0.9259996828353618,
+0.06499999761581421,
+0.5490000024437904
+],
+"got_t": [
+1.3307932615280151,
+0.11167556047439575,
+0.5490000247955322
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Era | deckled edge.004",
+"e": 0.4047916988312772,
+"built_parent": [
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | concertina.001",
+"exp_t": [
+0.925993575674338,
+0.06499983164436883,
+0.5490000982674427
+],
+"got_t": [
+1.3307852745056152,
+0.11167534440755844,
+0.5490001440048218
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Era | deckled edge.005",
+"e": 0.4047916988312772,
+"built_parent": [
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | concertina.001",
+"exp_t": [
+0.925993575674338,
+0.0649997763205537,
+0.54900013020866
+],
+"got_t": [
+1.3307852745056152,
+0.11167526990175247,
+0.5490002036094666
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Era | deckled edge.006",
+"e": 0.4047916988312772,
+"built_parent": [
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | concertina.001",
+"exp_t": [
+0.925993575674338,
+0.06499972099672828,
+0.5490001621498835
+],
+"got_t": [
+1.3307852745056152,
+0.1116752028465271,
+0.5490002036094666
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Era | deckled edge.007",
+"e": 0.4047916988312772,
+"built_parent": [
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | concertina.001",
+"exp_t": [
+0.925993575674338,
+0.06499966567292347,
+0.5490001940910949
+],
+"got_t": [
+1.3307852745056152,
+0.11167512834072113,
+0.5490002632141113
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Flash",
+"e": 5.484668614414006,
+"built_parent": [],
+"spec_parent": "Camera | Wide \u2192 Tray",
+"exp_t": [
+0.10000000149011612,
+-0.9727197539417887,
+0.8846687097814376
+],
+"got_t": [
+0.0,
+0.0,
+-4.599999904632568
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Focus ring.003",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499959928435356,
+0.549000232420551
+],
+"got_t": [
+1.3307796716690063,
+0.11167503893375397,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Glaze | carrack",
+"e": 0.25283052772283554,
+"built_parent": [
+"Word | carrack",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | carrack",
+"exp_t": [
+1.4650000110268593,
+0.5248223471028746,
+0.15556333144818607
+],
+"got_t": [
+1.7178305387496948,
+0.5715758800506592,
+0.1555633246898651
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Glaze | hovercraft",
+"e": 0.20847766870092754,
+"built_parent": [
+"Word | hovercraft",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | hovercraft",
+"exp_t": [
+1.5850000157952309,
+-1.5701776219027102,
+0.15556333144818607
+],
+"got_t": [
+1.517725944519043,
+-1.7786552906036377,
+0.1555633246898651
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Glaze | kayak",
+"e": 0.02233480685781844,
+"built_parent": [
+"Word | kayak",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | kayak",
+"exp_t": [
+-1.1519999727606773,
+0.22082238668035872,
+0.15556332399760547
+],
+"got_t": [
+-1.1498868465423584,
+0.19848757982254028,
+0.1555633246898651
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Glaze | longship",
+"e": 0.19022325426340103,
+"built_parent": [
+"Word | longship",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | longship",
+"exp_t": [
+-0.6160000190138817,
+0.4998223709447325,
+0.15556333144818607
+],
+"got_t": [
+-0.8062232732772827,
+0.49982237815856934,
+0.1555633246898651
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Glaze | runabout",
+"e": 0.16284940391778946,
+"built_parent": [
+"Word | runabout",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | runabout",
+"exp_t": [
+-1.015000008046627,
+-1.4301775766031801,
+0.15556332399760547
+],
+"got_t": [
+-1.1778494119644165,
+-1.4301776885986328,
+0.1555633246898651
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Glaze | speedboat",
+"e": 0.24104949086904526,
+"built_parent": [
+"Word | speedboat",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | speedboat",
+"exp_t": [
+0.7919999733567238,
+-1.474177606167084,
+0.15556333144818607
+],
+"got_t": [
+1.033049464225769,
+-1.5123387575149536,
+0.1555633246898651
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Glaze | trireme",
+"e": 0.146612249314785,
+"built_parent": [
+"Word | trireme",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | trireme",
+"exp_t": [
+0.766000010073185,
+0.5048223661763609,
+0.15556333144818607
+],
+"got_t": [
+0.91261225938797,
+0.5747449398040771,
+0.1555633246898651
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Ink | ,.001",
+"e": 0.03299516260198598,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.7699999734759331,
+-1.6958672422213172,
+0.1437285502674523
+],
+"got_t": [
+0.7530273795127869,
+-1.7288624048233032,
+0.14696426689624786
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Ink | 01",
+"e": 5.515459490860842,
+"built_parent": [
+"Tag | 01",
+"B033"
+],
+"spec_parent": "Tag | 01",
+"exp_t": [
+0.09998357149046441,
+-0.8403319508197703,
+0.6154598723305683
+],
+"got_t": [
+-1.6429999959655106e-05,
+1.1670000276353676e-05,
+-4.899999618530273
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Ink | 2",
+"e": 0.033727233961002634,
+"built_parent": [
+"Coordinates | 2",
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Coordinates | 2",
+"exp_t": [
+0.8929999768733978,
+-1.7012366599293782,
+0.1433170214125914
+],
+"got_t": [
+0.8928000926971436,
+-1.7349638938903809,
+0.14649662375450134
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Ink | 4",
+"e": 0.033727233961002634,
+"built_parent": [
+"Coordinates | 4",
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Coordinates | 4",
+"exp_t": [
+0.8929999768733978,
+-1.7012366599293782,
+0.1433170214125914
+],
+"got_t": [
+0.8928000926971436,
+-1.7349638938903809,
+0.14649662375450134
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Ink | 6",
+"e": 0.033727233961002634,
+"built_parent": [
+"Coordinates | 6",
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Coordinates | 6",
+"exp_t": [
+0.6809999719262123,
+-1.7012366599293782,
+0.1433170214125914
+],
+"got_t": [
+0.6518909931182861,
+-1.7349638938903809,
+0.14649662375450134
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Ink | 7",
+"e": 0.033727233961002634,
+"built_parent": [
+"Coordinates | 7",
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Coordinates | 7",
+"exp_t": [
+0.6809999719262123,
+-1.7012366599293782,
+0.1433170214125914
+],
+"got_t": [
+0.6518909931182861,
+-1.7349638938903809,
+0.14649662375450134
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Ink | [.001",
+"e": 0.041245363652706146,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.5919999703764915,
+-1.6958672422213172,
+0.1437285502674523
+],
+"got_t": [
+0.5507546067237854,
+-1.7288624048233032,
+0.14696426689624786
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Ink | ].001",
+"e": 0.03299516260198598,
+"built_parent": [
+"B035 | Speedboat coordinates",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "B035 | Speedboat coordinates",
+"exp_t": [
+0.991999976336956,
+-1.6958672422213172,
+0.1437285502674523
+],
+"got_t": [
+1.0053000450134277,
+-1.7288624048233032,
+0.14696426689624786
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Ink | c. 1600.001",
+"e": 0.404792026343995,
+"built_parent": [
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | concertina.001",
+"exp_t": [
+0.9259945594638053,
+0.06499956312523855,
+0.5490002975560764
+],
+"got_t": [
+1.3307865858078003,
+0.11167499423027039,
+0.5490004420280457
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Ink | CARRACK",
+"e": 0.25283052772283554,
+"built_parent": [
+"Word | carrack",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | carrack",
+"exp_t": [
+1.4650000110268593,
+0.5238552020495507,
+0.16400260618952525
+],
+"got_t": [
+1.7178305387496948,
+0.5706087350845337,
+0.16400261223316193
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Ink | EARLIER",
+"e": 0.03020399808883667,
+"built_parent": [
+"Tag | EARLIER",
+"History axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "Tag | EARLIER",
+"exp_t": [
+0.10000000149011612,
+0.5080000758171082,
+0.12699999613687396
+],
+"got_t": [
+0.10000000149011612,
+0.5080000758171082,
+0.1316407173871994
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Ink | HOVERCRAFT",
+"e": 0.2084776686137293,
+"built_parent": [
+"Word | hovercraft",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | hovercraft",
+"exp_t": [
+1.5850000157952309,
+-1.571144766956034,
+0.16400260618952525
+],
+"got_t": [
+1.517725944519043,
+-1.7796224355697632,
+0.16400261223316193
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Ink | KAYAK.001",
+"e": 0.02233480677062008,
+"built_parent": [
+"Word | kayak",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | kayak",
+"exp_t": [
+-1.1519999727606773,
+0.21985524162703488,
+0.16400259873894465
+],
+"got_t": [
+-1.1498868465423584,
+0.1975204348564148,
+0.16400261223316193
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Ink | LONGSHIP",
+"e": 0.19022325426340103,
+"built_parent": [
+"Word | longship",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | longship",
+"exp_t": [
+-0.6160000190138817,
+0.4988552258914086,
+0.16400260618952525
+],
+"got_t": [
+-0.8062232732772827,
+0.49885520339012146,
+0.16400261223316193
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Ink | RECENT",
+"e": 0.026893049478530884,
+"built_parent": [
+"Tag | RECENT",
+"History axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "Tag | RECENT",
+"exp_t": [
+0.10000000149011612,
+-1.6639999747276306,
+0.12699999613687396
+],
+"got_t": [
+0.10000000149011612,
+-1.6640000343322754,
+0.12286799401044846
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Ink | RUNABOUT.001",
+"e": 0.16284940391778946,
+"built_parent": [
+"Word | runabout",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | runabout",
+"exp_t": [
+-1.015000008046627,
+-1.4311447216565039,
+0.16400259873894465
+],
+"got_t": [
+-1.1778494119644165,
+-1.4311448335647583,
+0.16400261223316193
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Ink | SIZE",
+"e": 0.003190964460372925,
+"built_parent": [
+"Tag | SIZE",
+"Size axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "Tag | SIZE",
+"exp_t": [
+1.7820000424981117,
+-0.5799999833106995,
+0.12699999613687396
+],
+"got_t": [
+1.7820000648498535,
+-0.5799999833106995,
+0.12651477754116058
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Ink | smaller",
+"e": 0.026415079832077026,
+"built_parent": [
+"Size axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "Size axis",
+"exp_t": [
+-1.4379999861121178,
+-0.6859999820590019,
+0.10099999560043216
+],
+"got_t": [
+-1.437999963760376,
+-0.6859999895095825,
+0.10099999606609344
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Ink | SPEEDBOAT",
+"e": 0.24104949086904526,
+"built_parent": [
+"Word | speedboat",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | speedboat",
+"exp_t": [
+0.7919999733567238,
+-1.4751447512204077,
+0.16400260618952525
+],
+"got_t": [
+1.033049464225769,
+-1.513305902481079,
+0.16400261223316193
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Ink | TRIREME",
+"e": 0.146612249314785,
+"built_parent": [
+"Word | trireme",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | trireme",
+"exp_t": [
+0.766000010073185,
+0.503855221123037,
+0.16400260618952525
+],
+"got_t": [
+0.91261225938797,
+0.5737777948379517,
+0.16400261223316193
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Porcelain pin.052",
+"e": 0.4047936424612999,
+"built_parent": [
+"Compass | rolled pin.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Compass | rolled pin.001",
+"exp_t": [
+0.9259999766945839,
+0.06500026274438202,
+0.5490011771433515
+],
+"got_t": [
+1.3307936191558838,
+0.11167590320110321,
+0.5490015745162964
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Porcelain pin.053",
+"e": 0.4047936424612999,
+"built_parent": [
+"Compass | rolled pin.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Compass | rolled pin.001",
+"exp_t": [
+0.9259999766945839,
+0.06500014103198667,
+0.549001247414031
+],
+"got_t": [
+1.3307936191558838,
+0.11167574673891068,
+0.5490016341209412
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Porcelain pin.054",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499952183100827,
+0.5490002771382577
+],
+"got_t": [
+1.3307796716690063,
+0.11167493462562561,
+0.5490003824234009
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "RECENT | enamel",
+"e": 0.16528016328811646,
+"built_parent": [
+"Tag | RECENT",
+"History axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "Tag | RECENT",
+"exp_t": [
+0.10000000149011612,
+-1.6639999747276306,
+0.11299999570474029
+],
+"got_t": [
+0.10000000149011612,
+-1.6640000343322754,
+0.11118191480636597
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Rim | carrack",
+"e": 0.25283052772283554,
+"built_parent": [
+"Word | carrack",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | carrack",
+"exp_t": [
+1.4650000110268593,
+0.5292349266537298,
+0.14658952809897835
+],
+"got_t": [
+1.7178305387496948,
+0.5759884715080261,
+0.14658953249454498
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Rim | hovercraft",
+"e": 0.208477597189771,
+"built_parent": [
+"Word | hovercraft",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | hovercraft",
+"exp_t": [
+1.5850000157952309,
+-1.565765042351855,
+0.14658952809897835
+],
+"got_t": [
+1.517725944519043,
+-1.774242639541626,
+0.14658953249454498
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Rim | kayak",
+"e": 0.022334809852467885,
+"built_parent": [
+"Word | kayak",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | kayak",
+"exp_t": [
+-1.1519999727606773,
+0.22523496623121392,
+0.14658952064839775
+],
+"got_t": [
+-1.1498868465423584,
+0.20290015637874603,
+0.14658953249454498
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Rim | longship",
+"e": 0.19022325426340103,
+"built_parent": [
+"Word | longship",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | longship",
+"exp_t": [
+-0.6160000190138817,
+0.5042349504955878,
+0.14658952809897835
+],
+"got_t": [
+-0.8062232732772827,
+0.5042349696159363,
+0.14658953249454498
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Rim | runabout",
+"e": 0.16284940391778946,
+"built_parent": [
+"Word | runabout",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | runabout",
+"exp_t": [
+-1.015000008046627,
+-1.425764997052325,
+0.14658952064839775
+],
+"got_t": [
+-1.1778494119644165,
+-1.425765037536621,
+0.14658953249454498
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Rim | speedboat",
+"e": 0.24104949086904526,
+"built_parent": [
+"Word | speedboat",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | speedboat",
+"exp_t": [
+0.7919999733567238,
+-1.4697650266162288,
+0.14658952809897835
+],
+"got_t": [
+1.033049464225769,
+-1.507926106452942,
+0.14658953249454498
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Rim | trireme",
+"e": 0.146612249314785,
+"built_parent": [
+"Word | trireme",
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "Word | trireme",
+"exp_t": [
+0.766000010073185,
+0.5092349457272162,
+0.14658952809897835
+],
+"got_t": [
+0.91261225938797,
+0.5791575312614441,
+0.14658953249454498
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Rose | point.008",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499956609006345,
+0.549000251585282
+],
+"got_t": [
+1.3307796716690063,
+0.11167499423027039,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Rose | point.009",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499956609006345,
+0.549000251585282
+],
+"got_t": [
+1.3307796716690063,
+0.11167499423027039,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Rose | point.010",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499956609006345,
+0.549000251585282
+],
+"got_t": [
+1.3307796716690063,
+0.11167499423027039,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Rose | point.011",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499956609006345,
+0.549000251585282
+],
+"got_t": [
+1.3307796716690063,
+0.11167499423027039,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Rose | point.012",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499956609006345,
+0.549000251585282
+],
+"got_t": [
+1.3307796716690063,
+0.11167499423027039,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Rose | point.013",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499956609006345,
+0.549000251585282
+],
+"got_t": [
+1.3307796716690063,
+0.11167499423027039,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Rose | point.014",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499956609006345,
+0.549000251585282
+],
+"got_t": [
+1.3307796716690063,
+0.11167499423027039,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Rose | point.015",
+"e": 0.4047904400009782,
+"built_parent": [
+"Era | compass.001",
+"Era | concertina.001",
+"B017 | Era ticket.001",
+"03.03   /   Place the boats \u2022 origin"
+],
+"spec_parent": "Era | compass.001",
+"exp_t": [
+0.9259892316680282,
+0.06499956609006345,
+0.549000251585282
+],
+"got_t": [
+1.3307796716690063,
+0.11167499423027039,
+0.5490003228187561
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Shutter blade",
+"e": 5.484658862613513,
+"built_parent": [
+"Flash"
+],
+"spec_parent": "Flash",
+"exp_t": [
+0.10000000149011612,
+-0.9727395860465515,
+0.8846589579809444
+],
+"got_t": [
+0.0,
+-2.209999911428895e-05,
+-4.599999904632568
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Shutter blade.001",
+"e": 5.484678366214499,
+"built_parent": [
+"Flash"
+],
+"spec_parent": "Flash",
+"exp_t": [
+0.10000000149011612,
+-0.9726999218370258,
+0.8846784615819309
+],
+"got_t": [
+0.0,
+2.209999911428895e-05,
+-4.599999904632568
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "SIZE | enamel",
+"e": 0.0194089412689209,
+"built_parent": [
+"Tag | SIZE",
+"Size axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "Tag | SIZE",
+"exp_t": [
+1.7820000424981117,
+-0.5799999833106995,
+0.11299999570474029
+],
+"got_t": [
+1.7820000648498535,
+-0.5799999833106995,
+0.11278650164604187
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Tag | 01",
+"e": 5.515459743352924,
+"built_parent": [
+"B033"
+],
+"spec_parent": "B033",
+"exp_t": [
+0.09998357149046441,
+-0.8403318405052853,
+0.6154596479854924
+],
+"got_t": [
+-1.6429999959655106e-05,
+1.1670000276353676e-05,
+-4.900000095367432
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Tag | EARLIER",
+"e": 0.1856287717819214,
+"built_parent": [
+"History axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "History axis",
+"exp_t": [
+0.10000000149011612,
+0.5080000758171082,
+0.10199999576434493
+],
+"got_t": [
+0.10000000149011612,
+0.5080000758171082,
+0.10199999809265137
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Tag | RECENT",
+"e": 0.16528016328811646,
+"built_parent": [
+"History axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "History axis",
+"exp_t": [
+0.10000000149011612,
+-1.6639999747276306,
+0.10199999576434493
+],
+"got_t": [
+0.10000000149011612,
+-1.6640000343322754,
+0.10199999809265137
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Tag | SIZE",
+"e": 0.0194089412689209,
+"built_parent": [
+"Size axis",
+"03.02   /   Size and history \u2022 origin"
+],
+"spec_parent": "Size axis",
+"exp_t": [
+1.7820000424981117,
+-0.5799999833106995,
+0.10199999576434493
+],
+"got_t": [
+1.7820000648498535,
+-0.5799999833106995,
+0.10199999809265137
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Viewfinder corner",
+"e": 5.515454540029781,
+"built_parent": [
+"B033"
+],
+"spec_parent": "B033",
+"exp_t": [
+0.10000000149011612,
+-0.8403422864582959,
+0.6154544446623493
+],
+"got_t": [
+0.0,
+0.0,
+-4.900000095367432
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Viewfinder corner.001",
+"e": 5.515454540029781,
+"built_parent": [
+"B033"
+],
+"spec_parent": "B033",
+"exp_t": [
+0.10000000149011612,
+-0.8403422864582959,
+0.6154544446623493
+],
+"got_t": [
+0.0,
+0.0,
+-4.900000095367432
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Viewfinder corner.002",
+"e": 5.515454540029781,
+"built_parent": [
+"B033"
+],
+"spec_parent": "B033",
+"exp_t": [
+0.10000000149011612,
+-0.8403422864582959,
+0.6154544446623493
+],
+"got_t": [
+0.0,
+0.0,
+-4.900000095367432
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Viewfinder corner.003",
+"e": 5.515454540029781,
+"built_parent": [
+"B033"
+],
+"spec_parent": "B033",
+"exp_t": [
+0.10000000149011612,
+-0.8403422864582959,
+0.6154544446623493
+],
+"got_t": [
+0.0,
+0.0,
+-4.900000095367432
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Word | carrack",
+"e": 0.25283052772283554,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+1.4650000110268593,
+0.5309999585151672,
+0.14300000667572021
+],
+"got_t": [
+1.7178305387496948,
+0.577753484249115,
+0.14300000667572021
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Word | hovercraft",
+"e": 0.20847761631011963,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+1.5850000157952309,
+-1.5640000104904175,
+0.14300000667572021
+],
+"got_t": [
+1.517725944519043,
+-1.772477626800537,
+0.14300000667572021
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Word | kayak",
+"e": 0.022334814071655273,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+-1.1519999727606773,
+0.22699999809265137,
+0.14299999922513962
+],
+"got_t": [
+-1.1498868465423584,
+0.2046651840209961,
+0.14300000667572021
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Word | longship",
+"e": 0.19022325426340103,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+-0.6160000190138817,
+0.5059999823570251,
+0.14300000667572021
+],
+"got_t": [
+-0.8062232732772827,
+0.5059999823570251,
+0.14300000667572021
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Word | runabout",
+"e": 0.16284940391778946,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+-1.015000008046627,
+-1.4239999651908875,
+0.14299999922513962
+],
+"got_t": [
+-1.1778494119644165,
+-1.4240000247955322,
+0.14300000667572021
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Word | speedboat",
+"e": 0.24104949086904526,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+0.7919999733567238,
+-1.4679999947547913,
+0.14300000667572021
+],
+"got_t": [
+1.033049464225769,
+-1.506161093711853,
+0.14300000667572021
+],
+"lib": null
+},
+{
+"f": 4084,
+"n": "Word | trireme",
+"e": 0.146612249314785,
+"built_parent": [
+"03.04   /   Direction and comparison \u2022 origin"
+],
+"spec_parent": "03.04   /   Direction and comparison \u2022 origin",
+"exp_t": [
+0.766000010073185,
+0.5109999775886536,
+0.14300000667572021
+],
+"got_t": [
+0.91261225938797,
+0.580922544002533,
+0.14300000667572021
+],
+"lib": null
+}
+]

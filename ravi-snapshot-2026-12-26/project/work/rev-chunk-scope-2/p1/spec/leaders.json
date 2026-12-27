@@ -1,0 +1,145 @@
+{
+ "_status": "filled U3-SPEC-FILL Dec 25 2026 from accepted v6 dump (check_dump PASS, 4084 frames); owned TODO rows name their job",
+ "layer": "leaders",
+ "patterns": [
+  "P3",
+  "P4"
+ ],
+ "kit": "kit/leader_rig.py (merged from kit-staging; Stretch To, shadow off, kit fade)",
+ "defaults": {
+  "shadow": false,
+  "constraint": "STRETCH_TO",
+  "keys": "none (assert refuses scale/rotation/length keys)"
+ },
+ "items": [
+  {
+   "id": "B035 | Copper line",
+   "from": {
+    "obj": "Head | speedboat",
+    "local": [
+     0.118401987,
+     -0.005210905,
+     0.012999975
+    ]
+   },
+   "to": {
+    "obj": "Word | speedboat",
+    "local": [
+     -0.51604942,
+     0.108772182,
+     -0.060171347
+    ]
+   },
+   "radius": 0.005,
+   "material": "Map | speedboat | line",
+   "shadow": false,
+   "enter": {
+    "frame": 2570,
+    "frames": 8,
+    "mode": "fade"
+   }
+  },
+  {
+   "id": "Leader thread | houseboat",
+   "from": {
+    "obj": "Head | houseboat",
+    "local": [
+     0.095999946,
+     2e-09,
+     0.013000008
+    ]
+   },
+   "to": {
+    "obj": "Word | houseboat",
+    "local": [
+     0.408000008,
+     -0.00175005,
+     -0.005825625
+    ]
+   },
+   "radius": 0.005,
+   "material": "Map | houseboat | line",
+   "shadow": false,
+   "enter": {
+    "frame": 2561,
+    "frames": 8,
+    "mode": "fade"
+   }
+  },
+  {
+   "id": "Leader thread | carrack",
+   "from": {
+    "obj": "Head | carrack",
+    "local": [
+     0.095999988,
+     7.6e-08,
+     0.013000005
+    ]
+   },
+   "to": {
+    "obj": "Word | carrack",
+    "local": [
+     -0.526830498,
+     -0.128956935,
+     0.056724282
+    ]
+   },
+   "radius": 0.005,
+   "material": "Map | carrack | line",
+   "shadow": false,
+   "enter": {
+    "frame": 2541,
+    "frames": 8,
+    "mode": "fade"
+   }
+  }
+ ],
+ "more_items": [
+  {
+   "id": "Leader | galleon",
+   "from": {
+    "obj": "B022 | Pin galleon.002",
+    "local": [
+     -0.052999985,
+     0.015000047,
+     0.043999986
+    ]
+   },
+   "to": {
+    "obj": "Head | canoe",
+    "local": [
+     0.205689084,
+     2.1e-08,
+     -0.000999952
+    ]
+   },
+   "radius": 0.005,
+   "material": "Inlay | #9C3D23.001",
+   "shadow": false,
+   "enter": {
+    "frame": 203,
+    "frames": 6,
+    "mode": "fade"
+   }
+  }
+ ],
+ "print": {
+  "id": "B033 photo print",
+  "pattern": "P5b",
+  "parent": "world (not camera)",
+  "placement": "tray rim nearest camera at the hold (default; WAITING ON HADI: final placement, shown in preview)",
+  "world_size": [
+   1.11964924,
+   0.668447355
+  ],
+  "hold_frame": 3011,
+  "camera_attached_ok": [
+   "viewfinder corners",
+   "flash"
+  ]
+ },
+ "known_bad": {
+  "B035": "v6 end hard-coded (0.517,-1.382), 0.24 u off the word at f3757 pre-retime",
+  "threads": "v6 carrack/houseboat visible_shadow True"
+ }
+}

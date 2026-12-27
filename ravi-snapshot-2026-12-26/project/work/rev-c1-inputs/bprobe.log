@@ -1,0 +1,8 @@
+BUILD L2c arrow materials: declared 41 already in shot 0 linked 41
+BUILD L2c arrow materials: declared 41 already in shot 41 linked 0
+/tmp/rvc1/bprobe.py:55: UserWarning: load: '/home/hatch/workspace/projects/section-zero-blender/kit/assets/grid.blend' does not contain collections["NoSuchCollection"]
+  with bpy.data.libraries.load(P + '/kit/assets/grid.blend', link=True) as (src, dst):
+BPROBE {"grid_collections": ["GridAsset", "GridRing", "GridZ_spindle"], "grid_node_groups": ["GridAsset | screen width", "SZ Screen Dash"], "grid_materials": ["GridAsset | emission", "GridRing | emission", "GridZ | brass", "GridZ | ruler"], "grid_missing": {"collections": [], "node_groups": [], "materials": []}, "linked_count": 41, "resolve_fail": [], "all_linked_not_local": true, "second_call_links": 0, "dup_after_second": [], "absent_refuses": true, "materials_after_absent": 41, "from_pydata_sig": "ok", "poly_use_smooth_default": false, "obj_attrs": {"matrix_parent_inverse": true, "color": true, "active_material": true}, "matrix": {"to_scale": [1.0, 1.0, 1.0], "q_angle": 0.0, "identity_ret": "None"}, "ng_items_tree": true, "socket_fields": {"name": true, "in_out": true, "socket_type": true, "identifier": true}, "missing_coll_after_link": [null]}
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+
+Blender quit

@@ -1,0 +1,6 @@
+{} rc 0 sentinel_kept False out ['chat-scan.json: 0 items, 0 replies, 0 voice notes']
+{'result': {}} rc 0 sentinel_kept False out ['chat-scan.json: 0 items, 0 replies, 0 voice notes']
+{'rows': {}} rc 0 sentinel_kept False out ['chat-scan.json: 0 items, 0 replies, 0 voice notes']
+{'rows': None} rc 1 sentinel_kept True out ["TypeError: 'NoneType' object is not iterable"]
+{'result': 5} rc 1 sentinel_kept True out ["AttributeError: 'int' object has no attribute 'get'"]
+5 rc 1 sentinel_kept True out ["TypeError: 'int' object is not iterable"]

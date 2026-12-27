@@ -1,0 +1,94 @@
+{
+ "job": "LIB-DESKWORDS",
+ "library": "kit/assets/desk_words.blend",
+ "build": "unit1-build/build_desk_words.py (admitted session)",
+ "method": "rigid mover per word: linked collection instanced by a local empty that carries the root keys; glint via Attribute(Instancer, glint) + rest -0.22",
+ "words": {
+  "WORDS": {
+   "collection": "Desk word | WORDS",
+   "instancer": "DW | WORDS",
+   "motion_from_action": "B001 | WordsAction",
+   "parts": [
+    "B001 | Words | profile",
+    "B001 | Words | sides",
+    "B001 | Words | enamel"
+   ]
+  },
+  "NUMBERS": {
+   "collection": "Desk word | NUMBERS",
+   "instancer": "DW | NUMBERS",
+   "motion_from_action": "B001 | NumbersAction",
+   "parts": [
+    "B001 | Numbers | profile",
+    "B001 | Numbers | sides",
+    "B001 | Numbers | enamel",
+    "B001 | Numbers | brass lip"
+   ]
+  },
+  "ENGLISH": {
+   "collection": "Desk word | ENGLISH",
+   "instancer": "DW | ENGLISH",
+   "motion_from_action": "B002 | EnglishAction",
+   "parts": [
+    "B002 | English | profile",
+    "B002 | English | sides",
+    "B002 | English | enamel",
+    "B002 | English | brass lip"
+   ]
+  },
+  "1, 2, 3": {
+   "collection": "Desk word | 1, 2, 3",
+   "instancer": "DW | 1, 2, 3",
+   "motion_from_action": "B003 | First numbersAction",
+   "parts": [
+    "B003 | First numbers | profile",
+    "B003 | First numbers | sides",
+    "B003 | First numbers | enamel"
+   ]
+  }
+ },
+ "glint": {
+  "material": "B007 | Numeral glint",
+  "instancer": "DW | 1, 2, 3",
+  "prop": "glint",
+  "rest": -0.22,
+  "keys": [
+   [
+    919.0,
+    1.19209286886246e-09,
+    2,
+    912.3333129882812,
+    1.19209286886246e-09,
+    925.6666870117188,
+    1.19209286886246e-09
+   ],
+   [
+    939.0,
+    1.440000057220459,
+    2,
+    932.3333129882812,
+    1.440000057220459,
+    945.6666870117188,
+    1.440000057220459
+   ]
+  ],
+  "max_err_vs_fix1": 5.933416935555158e-08
+ },
+ "dead_channels_dropped": [
+  "Shader NodetreeAction.015 (Glaze | seafoam Body/Bounce colour, constant)"
+ ],
+ "pixel_check_frames": {
+  "glint": "919-939 (instancer attribute read is shader-side; only pixels prove it)"
+ },
+ "pre_proof": {
+  "parts_rigid_to_root_max": 0.0,
+  "frames": [
+   1,
+   300,
+   700,
+   1016,
+   1100,
+   1356
+  ]
+ }
+}

@@ -1,0 +1,89 @@
+cpulock: critical waited 77.1s
+--- pass: as-found
+PASS KNOWN-BAD: old substring detector fires on worker shells (no Blender)
+PASS spawned shell/python/flock (no Blender among them): none counted ([])
+PASS exe basename 'blender' -> detected ([(5232, '/tmp/ci-detect-test-ii2uu4qx/as-found-t_real_processes/blender')])
+PASS exe basename 'notblender' -> ignored ([])
+PASS exe basename 'blender-4.3.2' -> ignored ([])
+PASS zombie blender-named child not counted
+PASS exited (reaped) pid not counted
+PASS real unlink while running: counted before [(5236, '/tmp/ci-detect-test-ii2uu4qx/as-found-t_real_processes/blender')] and after [(5236, '/tmp/ci-detect-test-ii2uu4qx/as-found-t_real_processes/blender')]
+PASS process kind shell naming project + cpu.lock            -> False
+PASS process kind flock on cpu.lock                          -> False
+PASS process kind python under project                       -> False
+PASS process kind blender -b --python dump                   -> True
+PASS process kind blender -a render                          -> True
+PASS process kind blender via argv0 only (exe unreadable)    -> True
+PASS process kind argv0 path to blender (exe unreadable)     -> True
+PASS process kind argv0 merely containing blender            -> False
+PASS process kind exe named blender.py                       -> False
+PASS process kind deleted blender binary                     -> True
+PASS process kind deleted notblender binary                  -> False
+PASS process kind exe with (deleted) not as suffix           -> False
+PASS missing /proc: empty, no raise
+PASS pid filter judges only the listed pid (31 ignored)
+PASS empty pid filter -> empty, not whole /proc
+PASS no filter -> every pid (production path)
+PASS blender.lock free + no Blender -> not serial
+PASS blender.lock held -> serial
+PASS blender.lock released -> not serial
+PASS SZ_CI_SERIAL=1 -> True
+PASS SZ_CI_SERIAL=0 -> False
+PASS SZ_CI_SERIAL='yes' refused by name (SZ_CI_SERIAL='yes': only 1 (force serial), 0 (force parallel) or unset)
+PASS SZ_CI_SERIAL='' refused by name (SZ_CI_SERIAL='': only 1 (force serial), 0 (force parallel) or unset)
+PASS SZ_CI_SERIAL='2' refused by name (SZ_CI_SERIAL='2': only 1 (force serial), 0 (force parallel) or unset)
+PASS SZ_CI_SERIAL='true' refused by name (SZ_CI_SERIAL='true': only 1 (force serial), 0 (force parallel) or unset)
+CI SERIAL: blender render running (or forced) - cpu.lock held once for the run (waited 0.2s behind nobody)
+PASS serial under probe traffic: all 4 checks ran (PASS)
+PASS one wait only: queue 0.20s wall 0.80s (per-check queueing would re-queue 4 times)
+PASS holders waited behind are named: []
+CI SERIAL: blender render running (or forced) - cpu.lock held once for the run (waited 1.0s behind 5258 python3.12)
+PASS lock held past budget: every check FAIL rc125 named, none run
+PASS fails fast after one budget: queue 1.00s wall 1.01s
+PASS the holder pid is named (['5258 python3.12'])
+PASS plant: foreign blender visible to the production (unfiltered) path
+PASS plant: default blender.lock path is held
+PASS KNOWN-BAD: round-2 global assertion blender_processes()==[] is False under the plant
+--- pass: planted
+PASS KNOWN-BAD: old substring detector fires on worker shells (no Blender)
+PASS spawned shell/python/flock (no Blender among them): none counted ([])
+PASS exe basename 'blender' -> detected ([(5268, '/tmp/ci-detect-test-ii2uu4qx/planted-t_real_processes/blender')])
+PASS exe basename 'notblender' -> ignored ([])
+PASS exe basename 'blender-4.3.2' -> ignored ([])
+PASS zombie blender-named child not counted
+PASS exited (reaped) pid not counted
+PASS real unlink while running: counted before [(5281, '/tmp/ci-detect-test-ii2uu4qx/planted-t_real_processes/blender')] and after [(5281, '/tmp/ci-detect-test-ii2uu4qx/planted-t_real_processes/blender')]
+PASS process kind shell naming project + cpu.lock            -> False
+PASS process kind flock on cpu.lock                          -> False
+PASS process kind python under project                       -> False
+PASS process kind blender -b --python dump                   -> True
+PASS process kind blender -a render                          -> True
+PASS process kind blender via argv0 only (exe unreadable)    -> True
+PASS process kind argv0 path to blender (exe unreadable)     -> True
+PASS process kind argv0 merely containing blender            -> False
+PASS process kind exe named blender.py                       -> False
+PASS process kind deleted blender binary                     -> True
+PASS process kind deleted notblender binary                  -> False
+PASS process kind exe with (deleted) not as suffix           -> False
+PASS missing /proc: empty, no raise
+PASS pid filter judges only the listed pid (31 ignored)
+PASS empty pid filter -> empty, not whole /proc
+PASS no filter -> every pid (production path)
+PASS blender.lock free + no Blender -> not serial
+PASS blender.lock held -> serial
+PASS blender.lock released -> not serial
+PASS SZ_CI_SERIAL=1 -> True
+PASS SZ_CI_SERIAL=0 -> False
+PASS SZ_CI_SERIAL='yes' refused by name (SZ_CI_SERIAL='yes': only 1 (force serial), 0 (force parallel) or unset)
+PASS SZ_CI_SERIAL='' refused by name (SZ_CI_SERIAL='': only 1 (force serial), 0 (force parallel) or unset)
+PASS SZ_CI_SERIAL='2' refused by name (SZ_CI_SERIAL='2': only 1 (force serial), 0 (force parallel) or unset)
+PASS SZ_CI_SERIAL='true' refused by name (SZ_CI_SERIAL='true': only 1 (force serial), 0 (force parallel) or unset)
+CI SERIAL: blender render running (or forced) - cpu.lock held once for the run (waited 0.2s behind nobody)
+PASS serial under probe traffic: all 4 checks ran (PASS)
+PASS one wait only: queue 0.20s wall 0.77s (per-check queueing would re-queue 4 times)
+PASS holders waited behind are named: []
+CI SERIAL: blender render running (or forced) - cpu.lock held once for the run (waited 1.0s behind 5307 python3.12)
+PASS lock held past budget: every check FAIL rc125 named, none run
+PASS fails fast after one budget: queue 1.00s wall 1.08s
+PASS the holder pid is named (['5307 python3.12'])
+ci render-detect + serial lock: 81 passed, 0 failed

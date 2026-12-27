@@ -1,0 +1,47 @@
+cpulock: normal waited 218.4s
+PASS honest 300-char body passes, promise past char 240 kept
+PASS short honest body passes
+PASS empty body passes
+PASS null body passes as empty
+PASS voice presentation classified
+PASS snippet (90 of 300 chars) refused by name
+PASS same-length paraphrase refused by name
+PASS row without blen/bmd5 refused by name
+PASS body longer than source refused
+PASS 301-char body refused (only chat_scan truncates)
+PASS blen bool refused by name
+PASS blen float refused by name
+PASS blen str refused by name
+PASS blen negative refused by name
+PASS blen huge refused by name
+PASS bmd5 missing refused by name
+PASS bmd5 int refused by name
+PASS bmd5 empty refused by name
+PASS b int refused by name
+PASS b list refused by name
+PASS b missing refused by name
+PASS unknown en refused by name
+PASS en missing refused by name
+PASS t missing refused by name
+PASS row not dict refused by name
+PASS main refuses snippet rc!=0, chat-scan.json untouched
+PASS main accepts honest rows rc0
+PASS main refuses empty object {} by name rc1, writes nothing
+PASS main refuses result without rows by name rc1, writes nothing
+PASS main refuses rows is object by name rc1, writes nothing
+PASS main refuses rows null by name rc1, writes nothing
+PASS main refuses result rows null by name rc1, writes nothing
+PASS main refuses result is int by name rc1, writes nothing
+PASS main refuses result null by name rc1, writes nothing
+PASS main refuses top level int by name rc1, writes nothing
+PASS main refuses top level string by name rc1, writes nothing
+PASS main refuses top level null by name rc1, writes nothing
+PASS main refuses top level bool by name rc1, writes nothing
+PASS main accepts wrapped result rows rc0
+PASS main accepts bare rows list rc0
+PASS main accepts honest empty rows rc0
+PASS main accepts honest empty wrapped rc0
+PASS main accepts honest empty bare list rc0
+PASS known-bad catalogue: all binding mutants killed
+catalogue mutants: 66
+44 PASS, 0 FAIL []

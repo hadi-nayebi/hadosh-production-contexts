@@ -1,0 +1,14 @@
+activity u3 c05 complete latest None
+FAIL known-bad: latest chunk is c06 despite older manifest :: None
+PASS activity subject stays c05 (latest manifest, wake logic)
+FAIL c10 is later than c09 (numeric, not lexical) :: None
+FAIL u4/c01 is later than u3/c06 (unit order first) :: None
+FAIL unreadable newest chunk named as latest unreadable :: None
+PASS old c04 checks-FAIL raises no standing wake
+FAIL summary carries latest c06 finished 209/209 :: None
+FAIL empty tree: state none, latest none :: 
+FAIL missing root: state none, latest none :: 
+live activity u3 c05 complete 172 / 172
+live latest None
+FAIL live latest chunk is u3/c06 finished 209/209 :: None
+FAILURES ['known-bad: latest chunk is c06 despite older manifest', 'c10 is later than c09 (numeric, not lexical)', 'u4/c01 is later than u3/c06 (unit order first)', 'unreadable newest chunk named as latest unreadable', 'summary carries latest c06 finished 209/209', 'empty tree: state none, latest none', 'missing root: state none, latest none', 'live latest chunk is u3/c06 finished 209/209']

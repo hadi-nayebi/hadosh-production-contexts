@@ -1,0 +1,16 @@
+PASS base_done_shortcut
+PASS base_redo_closure_recorded
+PASS review_done
+PASS redo_entry
+redo_count 1 ['REDO-SYS-REVIEW-METHOD']
+PASS exactly_one_redo
+PASS command_form_from_ops
+PASS old_bad_form_absent
+archive_report_check_rc 0
+archive items 348 · without valid disposition 0 [] · resolved by done owner job 32
+dead disposition targets 0
+SKILL GAP: audit judge: printed dimension never judged seen 6 times (lesson 6) -> fix at source (brief/skill/tool)
+GAP BASELINE: worker_build: fail closed by name total 22, 2 since source fix SYS-ARCHIVE-GAP-SOURCE-DEC26 2026-12-26T06:30:12-05:00 (gap re-fires at 3) (spellings merged: ['worker_build fail-closed by name', 'worker_build: fail closed by name'])
+GAP BASELINE: worker_research
+PASS archive_report_rc0
+FAILURES none

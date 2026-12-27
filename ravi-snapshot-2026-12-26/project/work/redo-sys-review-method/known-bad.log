@@ -1,0 +1,6 @@
+PASS refused old_command_form
+PASS refused missing_redo_closure
+PASS refused duplicate_redo
+PASS refused base_not_done
+PASS refused archive_rc_nonzero
+FAILURES none
