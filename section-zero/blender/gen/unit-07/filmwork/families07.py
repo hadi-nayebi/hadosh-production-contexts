@@ -1,36 +1,43 @@
-"""Bring each sector into focus separately, then disperse to the Unit 8 opening."""
+"""Two different questions about brick, followed by the three human actions."""
 exec((P/'accents07.py').read_text())
-family=[
- ('from nature',['wood','stone'],68.34,70.46,(1091,463)),
- ('things people make',['boat','house','brick'],70.48,72.98,(198,191)),
- ('how we describe them',['size','age','speed'],73.02,75.56,(1045,112)),
- ('things people do',['patrol','sport','transport'],75.95,78.88,(254,590))]
-accents={
- 'wood':(68.8,65,9),'stone':(69.55,87,0),'boat':(70.59,-87,-52),'house':(70.98,-75,6),'brick':(71.58,-75,13),
- 'size':(73.18,-7,-34),'age':(73.6,24,-46),'speed':(74.15,72,-3),'patrol':(76.24,-66,10),'sport':(76.75,38,29),'transport':(77.55,113,21)}
-for text,items,a,b,xy in family:
- bracket(text,items,b-.07,80.13)
- label('family '+text,text,xy,(29 if text.startswith('how') else 36),ink,b-.32,80.28,'Caveat',.48,.48)
- for k in items:
-  cue,dx,dy=accents[k]
-  # Only label the emerging neighborhood as it settles.
-  # A word waits by its destination, readable throughout the last part
-  # of the movement. It must not skate across the other incoming words.
-  at=max(cue-.06,cuts[k][1]-.72) if k in cuts else cue
-  landing=cuts[k][1] if k in cuts else cue
-  label(k+' family', 'boats' if k=='boat' else k,lambda t:loc2(k,max(t,landing),dx,dy),25,mix(palette[k],ink,.28),at,b,enter=.26,leave=.27)
-  focuslight(main[k],k,cue+.21,.76)
+# Inside the tips, a fine partial arc makes membership visible without moving the names.
+for text,items,a,b,xy,enter,leave in [
+ ('building materials',['wood','brick','stone'],69.83,72.27,(1026,217),69.84,72.08),
+ ('things we make',['boat','brick','house'],73.46,75.94,(197,197),72.74,76.3),
+ ('things we do',['patrol','sport','transport'],77.87,80.30,(307,553),76.73,80.32)]:
+ bracket(text,items,a,b)
+ label('family '+text,text,xy,35,ink,enter,leave,'Caveat',.53,.53)
+def on_rim(t):
+ x,y=loc2('brick',t,0,0)
+ a=math.atan2(360-y,x-640)
+ rx=math.cos(a);ry=math.sin(a)
+ return 640+355*rx,360-309*ry
+label('brick changes family','brick',on_rim,29,mix(palette['brick'],milk,.4),67.78,75.69,enter=.39,leave=.42)
+focuslight(main['brick'],'brick',67.92,1.23)
+aura('Same brick',main['brick'],palette['brick'],.077,67.69,75.73,.87)
+for k,dx,dy,a,b,at in [
+ ('wood',79,8,70.02,72.14,70.73),
+ ('stone',92,-6,70.92,72.14,71.27),
+ ('house',-88,7,74.14,75.92,74.38),
+ ('boat',-68,-29,74.64,75.94,74.96),
+ ('patrol',-85,7,77.01,80.19,77.25),
+ ('sport',0,42,77.82,80.18,78.14),
+ ('transport',127,13,78.37,80.22,78.76)]:
+ tag(k,dx,dy,a,b,'boats' if k=='boat' else k,h=26)
+ focuslight(main[k],k,at,.84)
+# Direct attention to the active question and let the prior group recede.
 for k,ar in arrows.items():
  c=palette[k]
- def power(t):
-  obj=next((g for _,g,a,b,_ in family if a<=t<=b),None)
-  if obj is None or k in obj:return 1
-  return .31
- blendseq=json.loads(ar[0].get("attention","[]"))+[(66.86,1)]
- for _,group0,a,b,xy in family:
-  v=1 if k in group0 else (.18 if k not in ['water','glass'] else .075)
-  blendseq.extend([(a+.18,v),(b-.1,v)])
- blendseq.extend([(79.26,.93 if k not in ['water','glass'] else .15),(80.32,1),(87.33,1)])
+ blendseq=json.loads(ar[0].get("attention","[]"))+[(66.72,1 if k in ('size','age','speed') else .41)]
+ for group0,a,b in [
+   (('brick',),67.5,68.34),
+   (('wood','stone','brick'),69.32,71.52),
+   (('brick',),72.22,72.54),
+   (('boat','house','brick'),73.43,75.54),
+   (('patrol','sport','transport'),76.54,79.09)]:
+  v=1 if k in group0 else (.22 if k not in ['water','glass'] else .10)
+  blendseq.extend([(a,v),(b,v)])
+ blendseq.extend([(79.96,.87 if k not in ('water','glass') else .49),(80.87,1),(87.33,1)])
  for z in ar:tint(z,[(t,tuple(v*x for x in c)) for t,v in blendseq])
 # Give the outer rays a subtle depth cue. The sphere itself belongs to the next scene.
 rng=Random(7724);seeds=[]
@@ -57,6 +64,7 @@ for i in range(28):
 finalLabel={'house':(-74,14),'boat':(-74,-6),'wood':(69,7),'brick':(-69,10),'stone':(30,-43),'size':(-46,-17),'age':(53,0),'patrol':(13,29),'sport':(71,0),'speed':(66,-11),'transport':(101,6)}
 for i,(k,(x,y))in enumerate(finalLabel.items()):
  a=81.62 if k in ['size','boat','house','wood','transport','patrol']else 84.94+.153*i
+ if k=='wood':a=82.96
  def shown(t):
   u,v=loc2(k,t,x,y)
   return u,max(42,min(674,v))

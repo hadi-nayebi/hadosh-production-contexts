@@ -1,0 +1,43 @@
+{
+  "map_distance": 0.274,
+  "map_center": [
+    640,
+    407
+  ],
+  "comparison_azimuth": -107,
+  "comparison_elevation": 35,
+  "comparison_origin": [
+    389,
+    613
+  ],
+  "comparison_lens_distance": 3.45,
+  "comparison_width": 520,
+  "landing_distance": 0.181,
+  "landing_reference": [
+    -126.75,
+    18,
+    3.95,
+    600
+  ],
+  "local_step_pixels": 154,
+  "local_focus": [
+    1338,
+    1504
+  ],
+  "reveal_start": 1350,
+  "early_share": 2.0,
+  "return_weight": 0.32,
+  "fleet_read": {
+    "enter": 1010,
+    "settle": 1080,
+    "hold": 1209,
+    "reset": 1262,
+    "azimuth": -50,
+    "elevation": 13.5,
+    "distance": 0.235,
+    "center": [
+      640,
+      355
+    ]
+  }
+}

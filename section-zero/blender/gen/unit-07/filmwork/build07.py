@@ -5,7 +5,7 @@ from fleet import *
 from math import exp,log
 from statistics import mean
 import concept_space as stage
-from clock07 import retime
+from clock07 import retime, shot_frame
 assert unit==7 and sc.frame_end==end
 revision=B.spec(str(S),"revision")
 assert end==revision["frames"]==2560
@@ -66,16 +66,17 @@ def dot(n,source,col,scales,vis):
  z=dup('Distant | hearth',n,col);z.parent=source;size(z,scales);fade(z,vis);return z
 def rot(ax,d):return Matrix.Rotation(radians(d),3,ax).to_quaternion()
 cam0=V([row[3] for row in start['camera']['world'][:3]])
+def hinge(t):
+ # Evaluate tilt in elapsed film time. The denser keys near the axis entrance
+ # cannot change angular velocity when the spoken beats have different lengths.
+ return ease(shot_frame(t*30+1),shot_frame(15.26*30+1),shot_frame(18.76*30+1))
 def initial(t):
- turn=ease(t,15.03,17.58);low=ease(t,25.23,28.52)
- q=Q@rot('Z',-36*turn+6*low)@rot('X',55*turn+2*low)
- light=ease(t,.6,5.56)*(1-ease(t,7.75,11.35))
- focus=ease(t,7.6,11.24)*(1-ease(t,15.02,17.54))
- initial_distance=(cam0-house).length
- dist=interp(initial_distance,.219,turn)+.003*low
- ratio=1-1/revision["inset_zoom"]+.019*ease(t,10.48,15.25)
- target=house+(X*revision['inset_xy'][0]+Y*revision['inset_xy'][1])*focus
- return target+q@V((0,0,dist*(1-.012*light-ratio*focus))),q,35.,(0.,0.)
+ # Hold the inherited projection through the whole question. Then gently
+ # hinge the plane to make room for the third dimension.
+ turn=hinge(t)
+ q=Q@rot('Z',15*turn)@rot('X',57*turn)
+ dist=interp((cam0-house).length,.202,turn)
+ return (cam0 if t<15.26 else house+q@V((0,0,dist))),q,35.,(0.,0.)
 exec((P/'orbit07.py').read_text())
 samples={f:pose(time(f)) for f in range(1,end+1)}
 def screen(p,t):
@@ -96,6 +97,16 @@ def label(name,text,pos,height,col,a,b,font='Lora',enter=.38,leave=.33):
  solid(o,(*col[:3],1));root=empty('Text position | '+name,g='04 • Lettering');root.parent=cam
  o.parent=root
  sc.view_layers[0].update();bb=[V(v) for v in o.bound_box];h=max(v.y for v in bb)-min(v.y for v in bb);w=max(v.x for v in bb)-min(v.x for v in bb)
+ # Fixed type scales for siblings. Equal box heights would enlarge words without
+ # ascenders and shrink words with descenders. Preserve the registered Unit 8 exit.
+ family_scale=None
+ if not name.startswith('end '):
+  if font=='Caveat': family_scale=54
+  if font=='Lora':
+   family_scale=46 if name.startswith(('reading ','estimate ','same estimate ')) else 51
+   if name.startswith(('key ','priced ')): family_scale=55
+   if name.startswith(('Material in ','step ')): family_scale=49
+ if family_scale:height=family_scale*h
  center=sum(bb,V())/8;o.location=-center*(height/h);o.scale=(height/h,)*3
  tags.append((name,a,b,w*height/h,height))
  track=[];zs=[]
@@ -120,8 +131,11 @@ exec((P/'houses07.py').read_text())
 exec((P/'concepts07.py').read_text())
 ga,gd=G._kit();ga.setup_layers(sc)
 retime(bpy.data.actions)
+for task in turns:solve_turn(*task)
+sc.timeline_markers.clear()
+for cue,sec in spec['cues'].items():sc.timeline_markers.new(cue,frame=F(sec))
 end=sc.frame_end
-sc["unit_revision"]="R3"
+sc["unit_revision"]="R4"
 sc["cue_clock"]=json.dumps(revision["design_seconds"])
 track=sc.sequence_editor_create().sequences.new_sound("07 • Stereo",str(P.parent/"audio-work"/"Unit-07.wav"),1,1)
 assert track.frame_final_duration==end

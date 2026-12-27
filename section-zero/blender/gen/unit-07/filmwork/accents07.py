@@ -1,6 +1,6 @@
-"""Four small open arcs track the settled families as the camera orbits."""
+"""Three small open arcs track the settled families as the camera orbits."""
 def bracket(title,items,a,b):
- # Open arc in a plane through the hub. Its radius keeps it just outside
+ # Open arc in a plane through the hub. Its radius keeps it inside
  # the visible tips at this lens. No line from a word to an object.
  times=sample(a,b,3)
  tracks=[[]for i in range(30)]
@@ -11,7 +11,7 @@ def bracket(title,items,a,b):
    x,y=screen(full(k,t),t)
    angles.append(math.atan2(360-y,x-640))
   angles=[angles[0]+math.remainder(x-angles[0],2*pi) for x in angles]
-  radius=291*(e-base).length*36/(1280*l)
+  radius=174*(e-base).length*36/(1280*l)
   for i,arr in enumerate(tracks):
    ang=interp(min(angles)-.089,max(angles)+.089,i/29)
    arr.append((F(t),(*(base+q@V((radius*cos(ang),radius*sin(ang),0))),1)))

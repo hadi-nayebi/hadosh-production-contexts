@@ -10,6 +10,10 @@ import os, sys, argparse, subprocess, tempfile, json, hashlib, wave
 if not __debug__:
     raise RuntimeError('Run without Python optimization so every check stays enabled')
 SELF=Path(__file__).resolve()
+sys.dont_write_bytecode=True
+sys.path.insert(0,str(SELF.parent))
+from bridge67 import raw_sound
+PINS=SELF.with_name('pins67.json')
 RATE=48000
 SPF=1600
 FPS=30
@@ -19,10 +23,6 @@ def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 def picture(unit,n):
     return unit/'filmwork'/f'unit{n}-build'/f'Picture-{n:02d}-GEN.blend'
-def six_audio(six):
-    return six/'audio-work'/'Unit-06.m4a'
-def seven_audio(seven):
-    return seven/'audio-work'/'Unit-07.wav'
 def checked_paths(u6,u7,output,building):
     if output.suffix!='.blend' or (building and (output.exists() or output.with_suffix('.checks.json').exists())):
         raise ValueError('Choose a fresh .blend file for build')
@@ -30,12 +30,20 @@ def checked_paths(u6,u7,output,building):
         raise ValueError('Keep both unit roots and the output separate')
     f6,f7=u6/'filmwork',u7/'filmwork'
     spec=f7/'unit7-build/spec'
+    # The original incoming rig manifest remains evidence of the R6 source.
+    # R7 has a revised camera and house reveal. The two new scenes, the
+    # entrance data and both audio sources have their own immutable pins.
+    pins=json.loads(PINS.read_text())
+    assert (pins['unit6_revision'],pins['unit7_revision'])==('R7','R4')
+    for label,root in [('six',u6),('seven',u7)]:
+        for path,digest in pins[label].items():
+            assert sha(root/path)==digest, f'Unexpected {label} source {path}'
     cfg=json.loads((spec/'pins.json').read_text())
     assert cfg['source']=='bacdf3fbc06d7433508af26175bf668b15b61261db2342b544bab4eb187c8ebb'
-    assert sha(six_audio(u6))=='7e9cb392148339d567b606df6e6e78519398fa54a7730192769ffb7008ffbadb'
-    assert sha(picture(u6,6))=='1e2c5cb7a8632d06b8de5bf9888b8b325e0777570968cfa9220fbad2f17881a4'
+    assert cfg['entrance']==N6
     for k,v in {**cfg['filmwork'],**cfg['rig']}.items():
-        assert sha(f6/k)==v,k
+        expected=pins['six'].get('filmwork/'+k,v)
+        assert sha(f6/k)==expected,k
         if k in cfg['filmwork'] or k in ['sources/fleet06.blend','hubgrid.py','fleet.py'] or (f7/k).is_file():
             assert sha(f7/k)==v,k
     entrance=json.loads((f6/'unit6-build/continuity.json').read_text())
@@ -43,18 +51,8 @@ def checked_paths(u6,u7,output,building):
     assert entrance['next_entrance']['frame']==N6
     assert len(entrance['next_entrance']['homes'])==12
     n7=int(json.loads((spec/'map.json').read_text())['frames'])
-    assert n7>0
+    assert n7==2560
     return n7
-def raw_sound(u6,u7,n7):
-    # The R6 AAC has a partial last packet. Honor the exact picture interval.
-    lead=subprocess.check_output(['ffmpeg','-v','error','-xerror','-nostdin','-threads','1',
-        '-i',str(six_audio(u6)),'-map','0:a:0','-af',f'atrim=end_sample={SPF*N6}',
-        '-ac','2','-ar',str(RATE),'-f','s16le','-'])
-    with wave.open(str(seven_audio(u7))) as wav:
-        assert (wav.getnchannels(),wav.getsampwidth(),wav.getframerate(),wav.getnframes())==(2,2,RATE,SPF*n7)
-        tail=wav.readframes(wav.getnframes())
-    assert len(lead)==4*SPF*N6 and len(tail)==4*SPF*n7
-    return lead+tail
 def save_wav(p,pcm):
     with wave.open(str(p),'wb') as out:
         out.setparams((2,2,RATE,0,'NONE','not compressed'))
@@ -193,7 +191,8 @@ def inspect(output,folder):
     deltas={k:float(np.max(np.abs(np.asarray(snaps[0][k])-np.asarray(snaps[1][k])))) for k in snaps[0]}
     print('JOIN DELTAS',deltas,flush=True)
     assert max(deltas.values())<2e-6,deltas
-    pcm=raw_sound(u6,u7,n7)
+    proof={}
+    pcm=raw_sound(u6,u7,n7,proof)
     expected=folder/'expected.wav'
     save_wav(expected,pcm)
     assert sha(expected)==hashlib.sha256(mix.sound.packed_file.data).hexdigest()
@@ -216,7 +215,8 @@ def inspect(output,folder):
                 sources=[dict(unit=i,hash=sc[f'source_{i:02d}_hash'],start=s.frame_final_start,end=s.frame_final_end-1)
                          for i,s in zip([6,7],strips)],relative_libraries=libraries,
                 sha256_pcm=hashlib.sha256(pcm).hexdigest(),max_error_s16=error,silent_padding_in_test_only=pad,
-                join_abs_max=deltas,sha256_blend=sha(output))
+                join_abs_max=deltas,sha256_blend=sha(output),
+                source_pins_sha256=sha(PINS),paired_mix=proof,paired_wav_sha256=sha(expected))
     (folder/'results.json').write_text(json.dumps(report,indent=2)+'\n')
     print('PAIR CHECK PASSED',length)
 def render_frame(folder,role):
@@ -277,12 +277,15 @@ def main():
                              help='Render the end and start of each unit and compare them with the paired timeline')
     opt=cli.parse_args()
     out=opt.output.resolve()
+    if opt.mode=='build':
+        u6,u7=opt.six.resolve(),opt.seven.resolve()
+        n7=checked_paths(u6,u7,out,True)
+    elif not out.is_file():
+        raise ValueError('Choose the existing paired Blender file')
     out.parent.mkdir(exist_ok=True,parents=True)
-    with tempfile.TemporaryDirectory(dir=out.parent) as t:
+    with tempfile.TemporaryDirectory() as t:
         tmp=Path(t)
         if opt.mode=='build':
-            u6,u7=opt.six.resolve(),opt.seven.resolve()
-            n7=checked_paths(u6,u7,out,True)
             wav=tmp/'Direction-06-07-packed.wav'
             save_wav(wav,raw_sound(u6,u7,n7))
             subprocess.run(BLENDER+['--app-template','Video_Editing','-P',str(SELF),'--','make',str(u6),str(u7),str(out),str(wav)],check=True)
@@ -292,9 +295,18 @@ def main():
             report=json.loads((tmp/'results.json').read_text())
             report['compared_rgb8']=rendered_join(out,tmp)
             (tmp/'results.json').write_text(json.dumps(report,indent=2)+'\n')
+        # Render checks can outlast a simultaneous revision of either unit.
+        # Refuse to certify an edit if any pinned source changed meanwhile.
+        paths=json.loads((tmp/'sources.json').read_text())
+        left,right=(Path(p).parents[2] for p in paths)
+        checked_paths(left,right,out,False)
+        report=json.loads((tmp/'results.json').read_text())
+        assert report['source_pins_sha256']==sha(PINS) and report['sha256_blend']==sha(out)
+        assert [sha(Path(f)) for f in paths]==[r['hash'] for r in report['sources']]
         print((tmp/'results.json').read_text())
         if opt.mode=='build':
-            (tmp/'results.json').replace(out.with_suffix('.checks.json'))
+            with out.with_suffix('.checks.json').open('xb') as fp:
+                fp.write((tmp/'results.json').read_bytes())
 if __name__=='__main__':
     if '--' in sys.argv and '-P' in sys.argv:
         op,*args=sys.argv[sys.argv.index('--')+1:]

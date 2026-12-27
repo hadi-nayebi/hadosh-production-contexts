@@ -36,25 +36,32 @@ O=V(B['origin']);Q=Matrix(A['world']);inv=Q.inverted()
 homes=[h['id'] for h in A['homes']];T=V(B['active']['house']['tip'])
 tiles={k:[] for k in C['copy_times']}
 peakxy=peakmean=diam=0.
-def frame(t):return round(t*30)+1-(60 if t>22.5 else 0)
+sys.path.insert(0,str(P))
+from clock07 import shot_frame
+def frame(t):return shot_frame(round(t*30)+1)
+data=read('spec/homes.json')
+def local(f,ix):
+ head=ob['House %02d • head'%ix]
+ assert head.parent.name=='Tip | Home %02d'%ix and not head.hide_render and head.color[3]>.25
+ return loc(head.name)
 gaps=[];prev=None
 for f in range(1,s.frame_end+1):
  s.frame_set(f);p=camera.matrix_world.translation.copy()
  if prev is not None:gaps.append((f,(prev-p).length))
  prev=p
  compare(loc('Hub | common'),O)
- if f<=1020:
-  tips=[loc('Tip | '+n)for n in homes];mean=sum(tips,V())/len(tips)
+ if f<=frame(29.25):
+  tips=[local(f,i)for i,n in enumerate(homes)];mean=sum(tips,V())/len(tips)
   peakmean=max(peakmean,(mean-T).length)
   for i,v in enumerate(tips):
    xy=inv@v;peakxy=max(peakxy,delta(xy[:2],A['homes'][i]['xy']))
-   if f<=frame(23.6):assert abs(xy.z)<.000002,(f,i,xy)
-  if f==730:
-   z=M['height']
-   for k,h in zip(['wood','brick','stone'],[-z,0,z]):
-    for i in M['materials'][k]:compare((inv@tips[i]).z,h)
+   if f<=frame(22.87):assert abs(xy.z)<.000002,(f,i,xy)
+  if f==1000:
+   for i,r in enumerate(data['rows']):
+    z=(r['materials_usd_per_m2']-data['mean'][2])*data['scale'][2]
+    compare((inv@tips[i]).z,z)
    diam=(project2(tips[0])-project2(tips[2])).length
-  if f<frame(15.94):assert ob['Material ruler 1'].hide_render
+  if f<frame(16.33):assert ob['Price ruler 1'].hide_render
  for k,(a,b)in C['copy_times'].items():
   if frame(a)<=f<=frame(b):
    root=loc('Travel | '+k);v=loc('Carried tip | '+k);local=loc('Tip | small '+k)
@@ -62,8 +69,13 @@ for f in range(1,s.frame_end+1):
    toward=(local-anchor).normalized()
    assert (root-anchor).cross(O-anchor).length<.000005,(k,f)
    tiles[k].append((f,(v-root).length,(v-root).normalized().cross(toward).length,(project2(v)-project2(root)).length,(O-root).length))
-   if f==frame(a):assert (v-local).length<.0002,(k,f)
-   if f==frame(b):compare(root,O)
+
+  if f==math.ceil(frame(b)):compare(loc('Travel | '+k),O)
+for k,(a,b)in C['copy_times'].items():
+ for sec in (a,b):
+  t=frame(sec);s.frame_set(int(t),subframe=t-int(t))
+  if sec==a:compare(loc('Carried tip | '+k),loc('Tip | small '+k),.00001)
+  else:compare(loc('Travel | '+k),O)
 print("MEANS",peakxy,peakmean,flush=True)
 assert peakxy<.000002 and peakmean<.000002
 stats={}

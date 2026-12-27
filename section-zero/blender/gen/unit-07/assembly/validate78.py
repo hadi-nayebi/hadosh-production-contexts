@@ -1,4 +1,4 @@
-"""Verify a retimed Unit 7 against its predecessor and the registered Unit 8 R2 entrance.
+"""Verify a retimed Unit 7 against its predecessor and the registered Unit 8 entrance.
 
 Use Python 3.11+, NumPy and FFmpeg/FFprobe. The optional --scene7 flag also
 opens the outgoing scene read-only in Blender and samples all 12 camera frames.

@@ -1,29 +1,38 @@
-# Direction · Unit 6 into Unit 7
+# Direction • Unit 6 R7 into Unit 7 R4
 
-This private review links the complete Unit 6 R6 and Unit 7 scenes. Keep the two source folders together with the paired Blender file. A single stereo strip contains the two finished mixes. The scene strips read each unit’s camera picture. Only the paired strip provides the sound.
+Keep the three folders `six`, `seven` and `pair` together. Open `pair/Direction-06-07.blend` in Blender 4.3.2. The Video Editing workspace has two linked camera scenes on channel 2 and one packed stereo recording on channel 1. The source scenes retain their own cameras, drawings, timing and materials. The strips can be edited in the paired file. Save changes to a separate copy.
 
-## Build a review
+| Pictures at 30 fps | What to check |
+| --- | --- |
+| 1–2,346 | The boat map gives way to the house map. |
+| 2,346 → 2,347 | The map holds its position. The score continues through the 78.200 s cut. |
+| 2,347–4,906 | The opening words land over the same houses. Unit 7 runs for 2,560 frames. |
 
-Use Blender 4.3.2, Python 3.10 or later with NumPy, and FFmpeg. Both executables must be on the command path. You can set the `BLENDER` environment variable to the Blender executable.
+Linked camera scenes can play slowly. Use the paired movie for real-time review and the Blender file for detailed inspection. Move all three folders together to preserve relative links.
 
-1. Unpack each private source archive in its own directory. The examples use `six` and `seven`. Each should contain `filmwork` and `audio-work` directly.
-2. Place `pair67.py` alongside those two directories. Open a terminal there and run the first command. The second command checks an existing edit, including after moving the complete folder.
+## Check or rebuild the Blender edit
+
+From the directory containing the three folders, with Blender, Python 3.10 or later, NumPy, FFmpeg and ffprobe 7.1 on the command path, run either command. Set `BLENDER` to the Blender executable if needed.
 
 ```sh
-python3 pair67.py build six seven Direction-06-07.blend --render-join
-python3 pair67.py check Direction-06-07.blend --render-join
+python3 seven/assembly/pair67.py check pair/Direction-06-07.blend --render-join
+python3 seven/assembly/pair67.py build six seven check/Direction-06-07.blend --render-join
 ```
 
-Choose a fresh output name for each build. The script saves the paired file, reopens it and writes a matching `.checks.json` only after successful verification. The check command prints a report and leaves the project unchanged. Omit `--render-join` for a quicker check without the four test renders.
+Build needs a fresh output path outside both unit folders. It writes a companion `.checks.json` only after the saved edit reopens and passes verification. Check prints the measurements without resaving. Omit `--render-join` to skip the four control renders.
 
-## Inspect the transition
+The scripts read the shared asset identities in Unit 7's original handoff record and the exact R7 and R4 source identities in `pins67.json`. The R7 scene, house movement script and continuity file have their own entries. Both maps must agree on the camera, lens, grid, map plane, twelve drawing transforms and twelve tip positions at the cut. The optional render check compares both timeline frames against separate 1280 × 720 renders of the source scenes. It disables dither for this comparison.
 
-Open the paired file and switch to the Video Editing workspace if needed. Unit 6 occupies frames 1 through 2,346. Unit 7 starts at frame 2,347, exactly 78.2 seconds into the review. For R3, frame 4,906 is the final picture. The two colored strips sit on channel 2. The packed soundtrack sits on channel 1. Camera scenes can render slowly during interactive playback. Use the paired review movie for real-time viewing.
+## Reproduce the soundtrack and review movie
 
-All scene paths are relative to the paired file. To make a new revision, work in copies of the unit folders, rebuild the changed standalone scene or mix and build a fresh pair. The checks detect changes to linked scene hashes and to the packed soundtrack. Moving the paired file alone will break the links.
+The individual movies keep their own fades. The paired mix uses the existing score in `seven/audio-work/music07.flac`. A sustained passage crosses the cut at its original speed, blended into the opening music before the first word. Only the interval from 76.950 to 78.690 seconds can change in the PCM mix. The stereo waveform before and after that interval is checked sample by sample against the decoded Unit 6 mix and Unit 7 WAV.
 
-## What the checks measure
+To create a new pair from the two standalone movies, substitute their actual filenames below. Use fresh output paths. The final command also requires ImageMagick's `montage` and DejaVu Sans Mono.
 
-The script checks the Unit 6 R6 picture and AAC identities, pinned shared assets, both scene ranges, the relative links and the twelve house transforms at the cut. It compares the camera, lens, grid, map, tips and drawings with the Unit 6 exit record. With `--render-join`, it renders both boundary pictures on the paired timeline and opens each original independently for the corresponding control render. It compares RGB values at 1280 × 720 with dither disabled for this test.
+```sh
+python3 seven/assembly/bridge67.py six seven check/pair.wav --report check/bridge.json
+python3 seven/assembly/join67.py join Unit-06-R7.mp4 Unit-07-R4.mp4 --frames 2560 --pair-wav check/pair.wav -o check/Direction-06-07.mp4
+python3 seven/assembly/seam.py Unit-07-R4.mp4 --before Unit-06-R7.mp4 --join check/Direction-06-07.mp4 --pair-wav check/pair.wav -o check/seam
+```
 
-The first 3,753,600 stereo sample frames are decoded from the approved Unit 6 AAC mix. Unit 7 follows immediately with the supplied 48 kHz stereo WAV. R3 contributes 4,096,000 stereo sample frames. Verification compares the entire 7,849,600-frame packed mix and a fresh Blender PCM mixdown against the input audio. Blender can append a silent block to its temporary test export. The check measures that block separately and excludes it from the review.
+The packed WAV and Blender's fresh PCM mixdown are checked over all 7,849,600 stereo sample frames at 48 kHz. Blender may append a silent block to the temporary export. Verification measures it separately. The movie assembly copies every video packet, preserves 3,606 opening AAC packets and encodes the remaining sound on the same sample clock. The decoded movie is checked against its five source frames around the cut and the planned stereo bridge, including each channel and a mono fold-down. The seam report records the standalone fades separately from the continuous paired result.

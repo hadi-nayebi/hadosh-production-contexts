@@ -1,24 +1,6 @@
 {
- "order": {"wood": [0, 5, 1, 6], "brick": [4, 3, 7, 9], "stone": [11, 10, 8, 2]},
- "levels": {"wood": -1, "brick": 0, "stone": 1},
- "local_xy": [
-  [-0.0310828784, 0.0051082174],
-  [-0.0268341601, -0.0089139550],
-  [-0.0192217222, 0.0197451197],
-  [0.0324914851, -0.0257517232],
-  [0.0255322776, -0.0330468979],
-  [-0.0293371272, -0.0023772161],
-  [-0.0236296563, -0.0144982724],
-  [0.0393810527, -0.0173448458],
-  [-0.0118733400, 0.0250299647],
-  [0.0460505537, -0.0078555764],
-  [-0.0043953135, 0.0288812903],
-  [0.0029188286, 0.0310238946]
- ],
- "turn_clearance": 0.012,
- "gather_start": 25.86,
- "gather_end": 28.52,
- "return_start": 30.13,
- "return_end": 33.4,
- "spoken_names": {"wood": 17.43, "brick": 17.93, "stone": 18.45}
+  "description": "R4 uses this file only as a readability check. No fan targets, extra display tips or categorical heights are used.",
+  "measure_at": 1040,
+  "coordinates": ["m2", "years", "materials_usd_per_m2"],
+  "bounds": {"min_gap": 32, "min_radius": 55, "min_span": [640, 270]}
 }

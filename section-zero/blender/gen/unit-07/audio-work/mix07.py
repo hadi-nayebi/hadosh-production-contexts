@@ -30,10 +30,10 @@ def captions(record,rate,start,end):
     assert ' '.join(' '.join(row.split()) for row in record['captions'])==record['text']
     for line in record['captions']:
         onset=start+480*record['words_10ms'][i][0]
-        # A dense caption may borrow up to 100 ms from the next one.
+        # A dense caption may borrow up to 200 ms from the next one.
         if groups:
             prev,text=groups[-1]
-            onset=max(onset,min(onset+round(.10*rate),prev+round(rate*len(text)/19.55)))
+            onset=max(onset,min(onset+round(.20*rate),prev+round(rate*max(1.,len(text)/19.55))))
         groups.append((onset,line))
         i += len(line.split())
     for i,(first,line) in enumerate(groups):

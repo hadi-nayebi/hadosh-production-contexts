@@ -9,7 +9,7 @@ import subprocess
 folder = Path(__file__).resolve().parent.parent / 'checks'
 folder.mkdir(exist_ok=True)
 scene = bpy.context.scene
-obj = scene.objects['Type | Cabin']
+obj = scene.objects['Type | reading 0']
 label = obj.data
 assert label.users == 1
 original = label.body
@@ -28,7 +28,7 @@ with TemporaryDirectory() as wd:
         bpy.ops.render.render(write_still=True)
         rgb = subprocess.check_output(['ffmpeg','-v','error','-threads','1','-i',str(png),'-pix_fmt','rgb24','-threads','1','-f','rawvideo','-'])
         return hashlib.sha256(rgb).hexdigest()
-    frames = [1,355,565]
+    frames = [1,387,731]
     before = {f:take(f) for f in frames}
     try:
         label.body = 'edit test'
@@ -36,9 +36,9 @@ with TemporaryDirectory() as wd:
     finally:
         label.body = original
     print('RGB',before,after,flush=True)
-    assert [f for f in frames if before[f]!=after[f]] == [355]
-    assert take(355)==before[355]
+    assert [f for f in frames if before[f]!=after[f]] == [387]
+    assert take(387)==before[387]
     receipt = dict(object=obj.name, original=original, before=before, after=after,
-                   restored=True, changed_frames_in_test=[355])
+                   restored=True, changed_frames_in_test=[387])
     (folder / 'edit.json').write_text(json.dumps(receipt, indent=2)+'\n')
-    print('EDIT OK', original, frames, [355], flush=True)
+    print('EDIT OK', original, frames, [387], flush=True)

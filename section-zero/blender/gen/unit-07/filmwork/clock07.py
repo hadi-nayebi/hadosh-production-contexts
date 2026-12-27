@@ -1,19 +1,21 @@
-"""Map the original cue sheet to the new take. Only the quiet pose between the
-last material name and the onset of the separation has a shorter duration."""
+"""Design poses -> measured speech time. All actions, including the grid, share one clock."""
+import json
+from pathlib import Path
+points=json.loads((Path(__file__).parent/'unit7-build/spec/revision.json').read_text())['design_seconds']
+assert all(a<c and b<d for (a,b),(c,d) in zip(points,points[1:]))
 def shot_frame(f):
-    left,right=598.9,676.0
-    if f<=left:return f
-    if f>=right:return f-60
-    return left+(f-left)*(right-left-60)/(right-left)
-
+    t=(f-1.)/30.
+    for (a,b),(c,d) in zip(points,points[1:]):
+        if t<=c:
+            return (f-1-30*a)*(d-b)/(c-a)+30*b+1
+    return f+30*(points[-1][1]-points[-1][0])
 def retime(actions):
-    for a in actions:
-        for fc in a.fcurves:
-            keys=fc.keyframe_points
-            if not len(keys) or keys[-1].co.x<=598:continue
-            for prop in ['co','handle_left','handle_right']:
-                parts=[0.]*(len(keys)*2)
-                keys.foreach_get(prop,parts)
-                parts[::2]=[shot_frame(v) for v in parts[::2]]
-                keys.foreach_set(prop,parts)
+    for act in actions:
+        for fc in act.fcurves:
+            k=fc.keyframe_points
+            if not len(k):continue
+            for prop in ('co','handle_left','handle_right'):
+                xyz=[0.]*(len(k)*2);k.foreach_get(prop,xyz)
+                xyz[::2]=[shot_frame(v) for v in xyz[::2]]
+                k.foreach_set(prop,xyz)
             fc.update()
