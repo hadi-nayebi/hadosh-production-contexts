@@ -1,20 +1,20 @@
 # Direction · Unit 8 · The concept sphere
 
-R5 is a standalone review. The local clock runs 3,294 frames at 30 fps, or 109.80 seconds. Each 1280 × 720 frame spans 1,600 samples per channel in the 48 kHz stereo mix. Frame 1 starts at zero. The two score-only beats last 5.90 and 1.20 seconds.
+R6 is the standalone Unit 8 cut. The local clock runs 3,294 frames at 30 fps, or 109.80 seconds. Each 1280 × 720 frame spans 1,600 samples per channel in the 48 kHz stereo mix. Frame 1 starts at zero. The two score-only beats last 5.90 and 1.20 seconds.
 
 ## Follow the sphere
 
-Select **ATLAS • Concept sphere**. Unit 7 supplies the registered B079 camera, thirteen bearings, eleven names and opening glow. The first appearance inherits the incoming labels. The return to a single boat uses the singular name. The original world tips remain registered throughout the change of scale. With Unit 7 R5 at 3,340 frames, the first Unit 8 frame becomes 3,341 at sample 5,344,000. If the preceding cut moves, confirm the outgoing camera and audio clock again.
+Select **ATLAS • Concept sphere**. Unit 7 supplies the registered B079 camera, thirteen bearings, eleven names and opening glow. Those names stay with their tips as the field fills. Other names enter in turn, with up to thirteen legible at once. Names dissolve before the memory sequence. The return to a single boat uses the singular name. The original world tips remain registered throughout the change of scale. With Unit 7 R6 at 3,160 frames, the first Unit 8 frame becomes 3,161 at sample 5,056,000. If the preceding cut moves, confirm the outgoing camera and audio clock again.
 
-The three memory layers use the original canoe in Units 2, 3 and 4. Each has its own optical framing and all share a broad falloff into the existing world. After the third memory, a moving window samples a deterministic vector. The displayed numbers illustrate the count. They are not measured token coordinates. The width comes from the largest model in [Brown et al., Table 2.1](https://arxiv.org/pdf/2005.14165). The first three decimals return in the same colors at two, three and four tick intervals.
+The memory follows one speedboat. A soft aperture shows the first coordinate [6] on the original two-value plate. It opens for [6, 2] and follows the lift to [6, 2, 4]. The brackets stay in place as the digits appear. The first view isolates size from the earlier tray shot. After the third memory, a moving window samples a deterministic vector. The displayed numbers illustrate the count. They are not measured token coordinates. The width comes from the largest model in [Brown et al., Table 2.1](https://arxiv.org/pdf/2005.14165). The first three decimals return in the same colors at two, three and four tick intervals.
 
-The same pale surface point leads into a curved path. Two local maps open in sequence on that path. The picture is a partial projection of the journey. Screen distance can change with the view. Keep “Far across the sphere” in the narration. The unfinished trace deliberately leaves the earlier journey for a later lesson.
+The shafts disappear before the surface point is selected. The eye follows a single curve backward through two local maps to the glowing common origin. The curve ends there. The picture is a projection. Screen distance can change with the view. Keep “Far across the sphere” in the narration. The earlier bends stand for a journey that later lessons can examine in more detail.
 
 The contour pattern changes the ink on a constant-radius surface. The lifted words and their surface print share angular positions. Lora, Fraunces and Oswald distinguish kinds of print. Five local grids rise with their hubs. Eight curved bearings open from each one. Only the spoken pairs have names. The straight segment shows the repeated step from the first word to the second. Arrows, directions and local maps illustrate an analogy. They are not a reconstruction of the learned geometry of GPT-3.
 
 The camera clears the horizon before the field recedes to thirteen points. Shafts trace inward from those tips. A level local grid appears, then the view swings around to the distant origin. The magnifier uses the current render. The boat, house and sport examples return as the question is spoken. The gold mean grows from the distant grid to the centroid of the thirteen tips. The camera holds its final placement for 170 frames.
 
-The 7.54-second turn starts at 86.36 s. The radial distance of the common origin is sampled at every output frame and coupled to the camera distance. This removes the short backward slide at the side view. The standalone clock leaves the two comparisons and the turn a total of 4.40 extra seconds without changing the R4 words or their playback rate.
+The 7.54-second turn starts at 86.36 s. The radial distance of the common origin is sampled at every output frame and coupled to the camera distance. This removes the short backward slide at the side view. The standalone clock leaves the two comparisons and the turn a total of 4.40 extra seconds relative to R4. R6 preserves that timing and revises only the sentence about what is hidden beneath the surface.
 
 ## Find the controls
 
@@ -35,7 +35,7 @@ The 7.54-second turn starts at 86.36 s. The radial distance of the common origin
 | Motion, trace and arrowhead joins | `movement08.py`, `interiorcheck.py`, `conecheck.py` |
 | Surveys and handoff | `camera08.py`, `revealcheck.py`, `storycheck.py`, `continuity.py` |
 
-The Git directory contains the Unit 8 code and selected specifications. The matching private Blender archive supplies all media, text, libraries, fonts, timings, checks and the saved scene. The scene-only archive omits the separate audio sources and contains the listening mix. Preserve relative paths. The two archives contain separate saves. Use their own evidence and hashes.
+The Git directory contains the Unit 8 code and selected specifications. The matching private Blender archive supplies all media, text, libraries, fonts, timings, checks and the saved scene. The scene-only archive omits the separate audio sources and contains the listening mix. Preserve relative paths. Only the private production copy includes the individual takes and sound assembly scripts. The two archives contain separate saves. Use their own evidence and hashes.
 
 ## Check the supplied copy
 
@@ -53,7 +53,7 @@ The edit test changes one print on a disposable copy and checks the two adjacent
 
 ## Make a local change
 
-Work on a duplicate. Frame numbers start at one and ranges include both endpoints. The initial design clock in `guide.json` maps through `source-clock.json` and the piecewise timing in `edit.json`. Actual delivery markers, word estimates and precise audio offsets come from `timing.json`. The `film(seconds)` helper accepts R4 listening time. The `r5_timing` anchors translate it to the review. Use `film(undo_r5_time(seconds))` to author a cue directly in R5 seconds. Keep updated speech and picture copies of the timing file equal. Rebuild after changing media, timing or geometry. The new save has its own digest. Original receipts belong to the supplied review copy.
+Work on a duplicate. Frame numbers start at one and ranges include both endpoints. The initial design clock in `guide.json` maps through `source-clock.json` and the piecewise timing in `edit.json`. Actual delivery markers, word estimates and precise audio offsets come from `timing.json`. The `film(seconds)` helper accepts R4 listening time. The `r5_timing` anchors translate it to the R6 clock inherited from R5. Use `film(undo_r5_time(seconds))` to author a cue directly in R6 seconds. Keep updated speech and picture copies of the timing file equal. Rebuild after changing media, timing or geometry. The new save has its own digest. Original receipts belong to the supplied review copy.
 
 ```sh
 python3 run.py build

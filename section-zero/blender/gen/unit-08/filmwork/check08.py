@@ -303,7 +303,14 @@ def audit(args, report):
     sample=sorted({1,last,*[f+j for f in markers.values() for j in (-1,0,1) if 1<=f+j<=last]})
     frames=sample if args.quick else range(1,last+1)
     max_tip=(0.,1,'');max_delta=(0.,1);max_turn=(0.,1); max_apex=(0.,1,'')
-    cards=[obj for obj in scene.objects if obj.name.startswith('Text | ') and obj.type=='FONT']
+    check(not any(o.name.startswith('Witness shaft') for o in scene.objects),'Remove leftover yellow shafts')
+    panel=scene.objects['Memory • One / two / three']
+    check(list(panel['coordinates'])==[6,2,4],'Retain the three speedboat values')
+    sources={n.image.name for n in panel.active_material.node_tree.nodes if n.type=='TEX_IMAGE'}
+    check(sources=={row['shot'] for row in read(spec/'edit.json')['source_pictures']},'Memory crop or picture source changed')
+    opening_labels=[o for o in scene.objects if o.type=='FONT' and o.name.startswith(('Inherit | ','Text | First '))]
+    opening_counts=[]
+    cards=[obj for obj in scene.objects if obj.name.startswith(('Text | ','Inherit | ')) and obj.type=='FONT']
     prints=print_geometry(scene)
     readable={o['text']:[] for o in prints}
     card_flags={}
@@ -321,6 +328,10 @@ def audit(args, report):
         eye=matrix.translation
         rotation=matrix.to_quaternion()
         min_height=min(min_height,((eye-center).length/radius-1.,frame))
+        if frame<=335:
+            names=[o.data.body for o in opening_labels if not o.hide_render and o.color[3]>.10]
+            opening_counts.append(len(names))
+            check(len(names)<=13 and len(names)==len(set(names)),'Check name count at frame '+str(frame))
         if cards:
             most_cards=max(most_cards,(card_rectangles(scene,camera,dg,cards,frame,card_flags),frame))
         if not args.quick:
@@ -352,6 +363,10 @@ def audit(args, report):
             if not head.hide_render and head.color[3]>.95:
                 apex = head.matrix_world @ Vector((0,0,1))
                 max_apex=max(max_apex,((apex-targets[name]).length,frame,name))
+    if not args.quick:
+        check(sum(n==13 for n in opening_counts)>=22 and min(opening_counts[:130])>=10, 'Opening names lost too soon')
+        check(max(opening_counts[-29:])==0, 'Labels overlap numerical recall')
+        report['readable_opening']={'peak':max(opening_counts),'at_peak_frames':sum(n==13 for n in opening_counts),'last_visible_frame':max(i+1 for i,n in enumerate(opening_counts) if n)}
     report.update(evaluated_frames=len(frames),fixed_tip_checks=len(frames)*len(tips),
                   max_tip_error=max_tip, max_visible_head_distance=max_apex,
                   card_projection=dict(max_count_frame=most_cards, first_last_count=card_flags),

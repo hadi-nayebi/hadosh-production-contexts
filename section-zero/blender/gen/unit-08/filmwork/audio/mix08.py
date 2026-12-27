@@ -6,7 +6,7 @@ music08.flac. Python 3.11+, NumPy and FFmpeg with ffprobe are required.
 
     python3 mix08.py                         # fresh mix from supplied FLAC
     python3 mix08.py --verify                # recompute and compare
-    python3 mix08.py --verify --film R5.mp4  # also check the encoded sound
+    python3 mix08.py --verify --film R6.mp4  # also check the encoded sound
 
 To change duration, align the voice and timing first, then extract a fresh
 excerpt using the original private workshop-underscore.mp3, in a clean copy.
@@ -28,7 +28,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent
 SR = 48000
-FIRST = 17125062   # Unit 7 starts at 11781062 and uses 5,344,000 sample frames.
+FIRST = 16837062   # Unit 7 starts at 11781062 and uses 5,056,000 sample frames.
 SCORE_SHA = "bd790d65a86d6d8cbf12058e22f1b5c1d1b2e48433bbfeb807edea9d20235dc5"
 VOICE = ROOT / 'Dialogue.wav'
 TIMING = ROOT / 'timing.json'

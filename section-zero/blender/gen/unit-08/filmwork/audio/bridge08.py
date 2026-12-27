@@ -4,7 +4,7 @@
 Run beside mix08.py (same requirements and relative Unit 8 paths).
 python3 bridge08.py /path/to/unit7/audio-work /new/path/check-7-8.wav
 
-Unit 7 R5 has a 1.21 s fade with a little word decay inside it.
+Unit 7 R6 has a 1.21 s fade at the end of its 3,160 frames.
 Keep every voiced sample intact, bridge the exposed music and remove the
 standalone start fade on Unit 8. Keep the natural samples and all speech.
 """

@@ -42,7 +42,7 @@ for c in doc['cues']:
   for k in ('start','end'):move(w,k,q)
  move(c,'start',offset);move(c,'end',offset+sum(n for cut,n,t in spans))
 doc.update(duration=109.8,frames=3294,samples=5270400)
-for f in [audio/'timing.json',dest/'timing.json']:
+for f in [base/'R5/timing.json']:
  if update:f.write_text(json.dumps(doc,ensure_ascii=False,indent=1)+'\n')
  assert json.loads(f.read_text())==doc
-print('Speech verified against the R4 originals and unchanged word order.')
+print('R5 spacing verified. Use surface.py for the R6 insertion.')

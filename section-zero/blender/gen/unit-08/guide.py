@@ -11,11 +11,11 @@ def code(t,sep='.'):
 def assemble():
  cues=timing['cues'];out=P/'guide';out.mkdir(exist_ok=True)
  notes=[
- ("3", "13 registered bearings, 11 inherited names and swarms of new directions","Recover the boat identifier and retire the opening names before the newcomers. Start the orbit.","reveal08.inherit, sphere08.shell"),
- ("4", "Uniform reach and lit tips","Widen. Clear names, let the tips define the sphere and thin out the shafts.","sphere08.density"),
- ("5–6", "One number, then two, then three","Recall the same canoe in three earlier views. Follow the moving sample to 12,288, then give three illustrated coordinates their own axes.","memories08.make, reveal08.number_lines"),
- ("7", "Cone heads to points","Back up to show the shell. Let three ghost lines meet their own tips.","sphere08.stars, reveal08.number_lines"),
- ("7–8", "A point and an incomplete path","Follow the pale point into a partial curve. Open two small maps where it passes. Leave the beginning of the journey unseen.","interior08.make"),
+ ("3", "13 registered bearings, 11 inherited names and swarms of new directions","Carry the eleven names forward. Water and glass complete the thirteen, then new words appear in stages as the sphere fills.","reveal08.inherit, sphere08.shell"),
+ ("4", "Uniform reach and lit tips","Widen. Keep rotating examples readable until the tips define the sphere, then clear the names before the memory.","sphere08.density"),
+ ("5–6", "One number, then two, then three","Reveal [6], [6, 2] and [6, 2, 4] in the original speedboat cards. Follow the moving sample to 12,288, then give three illustrated coordinates their own axes.","memories08.make, reveal08.number_lines"),
+ ("7", "Cone heads to points","Back up to show the shell. Let the three axes withdraw completely before the arrowheads resolve into surface points.","sphere08.stars, reveal08.number_lines"),
+ ("7–8", "A point and its path to the common origin","Trace the pale point backward through two small maps. Light the common origin before the curve reaches it, hold, then return to the surface.","interior08.make"),
  ("8–9", "Tilt toward the horizon","Descend into a grazing view. Surface ink replaces the point field.","view08.path, sphere08.surface"),
  ("9", "Settlement and person neighborhoods","Read along the bending bands as they pass. Keep the surface smooth.","cartography08._labels"),
  ("10–11", "man → woman, brother → sister, king → queen","Lift from the printed word. Let eight bearings bend out from its own grid. Only the two named words receive labels.","lessons08.flower"),
@@ -47,7 +47,7 @@ def assemble():
   ends_at={
    'B079.1':['know,'],'B079.2':['ball.'],
    'B079.3':['number?','three.','GPT-3','numbers','word.','line,'],
-   'B079.4':['point,'],'B079.5':['path','dimensions.','begins,','way,'],
+   'B079.4':['point,'],'B079.5':['path','dimensions.','surface,','begins,','maps'],
    'B079.6':['looking,','later.'],'B080.1':['woman.','sister.'],
    'B082.1':['step.'],'B082.2':['too.','boats,','houses:'],
    'B082.5':['concepts.'],'B082.6':['boats,','away,'],'B082.6a':['boatness.','sport'],'B082.8':['English.']}.get(k,[])
@@ -68,7 +68,7 @@ def assemble():
     body=line[:cut]+'\n'+line[cut+1:]
    subs.append(f'{len(subs)+1}\n{code(t0,",")} --> {code(t1,",")}\n{body}\n')
  (out/'Transcript.md').write_text('\n'.join(text)+'\n')
- (out/'Direction-Unit-08-R5.srt').write_text('\n'.join(subs)+'\n')
+ (out/'Direction-Unit-08-R6.srt').write_text('\n'.join(subs)+'\n')
  for f,fields,r in [('Cues','cue first_frame last_frame frames start_sec stop_sec board_page narration subject camera_and_action control',rows),('Words','cue word start_sec end_sec frame cue_offset',words)]:
   with (out/(f+'.csv')).open('w',newline='') as h:
    wr=csv.writer(h);wr.writerow(fields.split());wr.writerows(r)

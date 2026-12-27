@@ -1,4 +1,4 @@
-"""Inspect the saved B079.5 journey and its two local maps in Blender.
+"""Inspect the saved B079.5 journey, two local maps and arrival at the common origin in Blender.
 
 blender -b --disable-autoexec -t 2 Picture-08-GEN.blend \
     --python-exit-code 1 -P interiorcheck.py -- evidence/interior.json
@@ -65,11 +65,17 @@ def survey(scene):
           (entry-point.location).length<1.e-6 and (xyz[0]-entry).length<1.e-6,
           'The route must start at the same illuminated surface point')
     radius=max(q.length for q in xyz)
-    check(radius<=1.000001 and xyz[-1].length<.96 and xyz[-1].length>.05 and
-          stroke.data.splines[0].points[-1].radius<.02,
-          'The route must taper away inside the shell without fixing an origin')
+    reach=o['Trace origin • 0']
+    center=o['Hub | common']
+    check(radius<=1.000001 and xyz[-1].length<1.e-6 and
+          stroke.data.splines[0].points[-1].radius>.65 and
+          stage.parent==center and reach.parent==stage and reach.location.length<1.e-6,
+          'Trace must finish visibly at the shared concept origin')
+    check(min((b-a).normalized().dot((c-b).normalized())
+              for a,b,c in zip(xyz,xyz[1:],xyz[2:]))>.97,
+          'Check continuity of the curved return')
     draw=fc(stroke.data,'bevel_factor_end')
-    travel=range(991,1112)
+    travel=range(991,1142)
     fractions=[draw.evaluate(f) for f in travel]
     check(fractions[0]<.001 and fractions[-1]>.999 and
           all(b>=a-1.e-7 for a,b in zip(fractions,fractions[1:])),
@@ -80,6 +86,15 @@ def survey(scene):
     record['route']={'points':len(xyz),'max_radius':radius,'light_checks':len(travel),
                      'frames':[travel[0],travel[-1]],'peak_light_error_r':drift}
 
+    arrival=next(f for f,v in zip(travel,fractions) if v>.99999)
+    lamp_alpha=fc(reach,'color',3)
+    glowing=next(f for f in travel if lamp_alpha.evaluate(f)>.85)
+    release=next(f for f in range(arrival,1221) if fc(stroke,'color',3).evaluate(f)<.95)
+    check(glowing<=arrival-12 and release-arrival>=36 and
+          fc(reach,'color',3).evaluate(release)>.9,
+          'Light the common origin before arrival and allow a settled read')
+    record['route'].update(arrival=arrival,lit=glowing,release=release,
+                           endpoint=center.name,hold_frames=release-arrival)
     maps=[]
     for i in (1,2):
         hub=o[f'Interior map | {i}']
@@ -112,10 +127,21 @@ def survey(scene):
     outside=[f for f in range(start,end+1) if f<991 or f>=1221]
     spill=max(abs(gain.evaluate(f)-1.) for f in outside)
     check(spill<1.e-6,'Point contrast changes outside the interior shot')
+    dots=o['ATLAS • Surface dots'].data.shape_keys
+    opening=fc(dots,'key_blocks["Interior • clear sightline"].value')
+    collapse=fc(dots,'key_blocks["Only the map"].value')
+    opals=[fc(p,'color',3) for p in o if p.name.startswith('Opal | ')]
+    mask_spill=max(abs(opening.evaluate(f)) for f in outside)
+    opacity_spill=max(abs(1.-c.evaluate(f)) for c in opals for f in outside)
+    check(mask_spill<1.e-6 and opacity_spill<1.e-6 and len(opals)==13,
+          'The interior sightline must leave the outside sphere unchanged')
+    contraction=max(collapse.evaluate(f)+.791*opening.evaluate(f) for f in range(991,1221))
+    check(contraction<1.,'Foreground contraction crosses a dot center')
     visibility=[fc(p,'hide_render') for p in parts]
     check(all(c.evaluate(f)>.5 for c in visibility for f in outside),
           'Interior geometry visible outside the inspection window')
-    record['outside']={'frames_checked':len(outside),'peak_contrast_change':spill,'parts':len(parts)}
+    record['outside']={'frames_checked':len(outside),'peak_contrast_change':spill,'parts':len(parts),
+                       'peak_mask_change':mask_spill,'peak_opal_change':opacity_spill}
     hold={second[1],*range(1150,1181,5)}
     samples=sorted({start,990,1007,1040,1060,1080,1100,1120,*hold,1190,1200,1210,1230,end})
     result=[]
@@ -126,6 +152,14 @@ def survey(scene):
         if f not in hold:
             continue
         path=[pixel(trace.matrix_world@q) for q in xyz]
+        shared=pixel(center.matrix_world.translation)
+        gap=max(((trace.matrix_world@xyz[-1])-center.matrix_world.translation).length,
+                (reach.matrix_world.translation-center.matrix_world.translation).length,
+                ((trace.matrix_world@positions[-1])-center.matrix_world.translation).length)
+        check(gap<1.e-5 and not reach.hide_render and reach.color[3]>.90,
+              'Final light, route and common origin no longer coincide')
+        clearance=min(segment_gap(shared,a,b) for a,b in zip(path,path[1:maps[1][3]['trace_point']+1]))
+        check(clearance>22,'Early curve obscures the common origin')
         tips=[]
         radii=[]
         drift=[]
@@ -144,13 +178,13 @@ def survey(scene):
                 drift.append((hub.matrix_world.inverted()@apex-V(shaft['target'])).length)
                 tips.append(p)
                 radii.append((p-origin).length)
-        rows={'frame':f,'shortest_arrow_px':min(radii),'peak_grid_roll_deg':max(angles),
+        rows={'frame':f,'origin_error':gap,'origin_clearance_px':clearance,'shortest_arrow_px':min(radii),'peak_grid_roll_deg':max(angles),
               'minimum_tip_spacing_px':min((p-q).length for p,q in combinations(tips,2)),
               'minimum_tip_to_path_px':min(segment_gap(p,a,b) for a,b in zip(path,path[1:]) for p in tips),
               'peak_tip_error_r':max(drift)}
         check(max(drift)<.0001,'A linked head misses its intended endpoint')
         check(rows['shortest_arrow_px']>38 and rows['minimum_tip_spacing_px']>16 and
-              rows['minimum_tip_to_path_px']>7 and max(angles)<8,
+              rows['minimum_tip_to_path_px']>16 and max(angles)<8,
               'Map legibility or grid level at frame '+str(f))
         result.append(rows)
     record.update(scene_samples=samples,hold=result,ok=not failures,issues=failures)

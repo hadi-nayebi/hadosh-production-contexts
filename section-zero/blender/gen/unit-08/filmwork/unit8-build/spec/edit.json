@@ -102,19 +102,19 @@
  },
  "source_pictures": [
   {
-   "shot": "Unit02-1501.png",
-   "unit": "R5 01-04",
-   "local_or_joined_frame": 1501
-  },
-  {
-   "shot": "Unit03-1801.png",
+   "shot": "Unit03-4051.png",
    "unit": "R5 03",
-   "local_or_joined_frame": 1801
+   "local_or_joined_frame": 4051
   },
   {
-   "shot": "Unit04-0871.png",
+   "shot": "Unit04-0001.png",
    "unit": "R5 04",
-   "local_or_joined_frame": 871
+   "local_or_joined_frame": 1
+  },
+  {
+   "shot": "Unit04-0451.png",
+   "unit": "R5 04",
+   "local_or_joined_frame": 451
   }
  ],
  "r5_timing": [
@@ -159,5 +159,6 @@
    109.8
   ]
  ],
- "r5_notes": "Seconds in R4 to seconds in R5. Extend two comparisons and one orbit. No speech stretching. See Originals/spacing.py."
+ "r5_notes": "Seconds in R4 to seconds in R5. Extend two comparisons and one orbit. No speech stretching. See Originals/spacing.py.",
+ "r6_notes": "Use the same speedboat with its bracketed positions. B079.5 second sentence changes within the existing cue. Preserve design timing and all subsequent markers."
 }

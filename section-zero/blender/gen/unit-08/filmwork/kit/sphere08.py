@@ -48,7 +48,7 @@ def stars():
  mt=emission('Opal • Point clusters','#ffffff')
  tr=mt.node_tree;em=next(n for n in tr.nodes if n.type=='EMISSION')
  node=tr.nodes.new('ShaderNodeAttribute');node.attribute_name='Tint';tr.links.new(node.outputs[0],em.inputs[0])
- props(root,'Point field',[(24.65,0),(29.95,1),(32,1),(34.62,.087),(37,.092),(40,.74),(41,.66),(44,.02),(68,.02),(69.51,.81),(70.36,.78),(70.94,.40),(72.45,0)])
+ props(root,'Point field',[(24.65,0),(film(28.57),.29),(film(30.38),.74),(32,1),(34.62,.087),(37,.092),(40,.74),(41,.66),(44,.02),(68,.02),(69.51,.81),(70.36,.78),(70.94,.40),(72.45,0)])
  drv(em.inputs[1],'default_value',root,'Point field')
  m.materials.append(mt);o=obj('ATLAS • Surface dots',m,'03 • Points',root)
  vis(o,[(24.70,44.1),(68.35,72.94)])
@@ -97,7 +97,7 @@ def density():
  props(root,'Retract shafts',[(0,0),(7.83,0),(9.74,.60),(13.41,.64),(16.95,1)])
  props(root,'Shell light',[(0,.62),(6,.68),(9.37,1),(10.55,.81),(15.46,.56),(25.54,.65),(27.94,.89)])
  crowns={c:emission('Head • '+c,boost(c,1.95)) for c in spec['palette']};stems={c:emission('Ray • '+c,boost(c,.50)) for c in spec['palette']}
- props(root,'Number line contrast',[(film(20.33),1),(film(22.42),.096),(film(26.23),.096),(film(28.09),1)])
+ props(root,'Number line contrast',[(film(20.33),1),(film(22.42),.096),(film(26.23),.096),(film(27.80),.55),(film(29.35),.69),(film(31.40),1)])
  for m in crowns.values():
   em=next(n for n in m.node_tree.nodes if n.type=='EMISSION');drv(em.inputs[1],'default_value',root,'Shell light',expr='u*focus')
   driver=next(fc.driver for fc in m.node_tree.animation_data.drivers if fc.data_path.endswith('default_value'))

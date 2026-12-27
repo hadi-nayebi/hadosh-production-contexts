@@ -116,15 +116,12 @@ def inherit():
    link=arc('Reader • '+n,g,bpy.data.objects['Optical size | '+tag],[V((x,y,7))/39 for x,y in path],lit(c,.14),.019)
    vis(link,[(start,end)]);opacity(link,[(start,0),(full,.83),(hold,.83),(end,0)])
   if not row['label']:continue
-  delay=.54 if n in ['size','stone','age','speed','brick'] else 1.15 if j>1 else 1.92
-  inherit_label(n,delay)
+  inherit_label(n)
   if j<5:title('Recall '+n,'boat' if j==0 else row['label'],tip,zero,film(79.99+j*.132),film(80.61+j*.132),film(84.67),film(85.42),off[n],g,lit(c),34)
  from sphere08 import tipdirs
  rays=list(tipdirs())[::spec['points']//spec['directions']]
  random.Random(spec['seed']+2).shuffle(rays)
- for i,(s,u,v) in enumerate([('man',-.61,.71),('king',.79,.37),('music',.02,-.91)]):
-  p=min(rays[1::12],key=lambda r:(A.transposed()@r[0]-V((u,v,.32))).length)[0]
-  title('First '+s,s,root,p,1.95+i*.23,2.30+i*.23,3.97+i*.14,4.46+i*.18,[(-51,37),(67,22),(0,-37)][i],g,lit(tones[['boat','house','speed'][i]]),35)
+ populate(rays)
  landmarks(tail)
  return tips
 def number_lines(tips):
@@ -148,8 +145,7 @@ def number_lines(tips):
   title('Read coordinate '+str(j+1),['+0.22','+0.33','+0.44'][j],anchor,zero,film(when),film(when+.34),film(25.98),film(26.40),[(16,-35),(70,-6),(-72,6)][j],C,lit(col,.21),40)
  corner=arc('Right angle',C,axes,[X*.185,(X+Y)*.185,Y*.185],boost('#ffedc7',2),.007,23.57,24.33)
  fade_window(corner,23.54,23.84,25.31,26.07)
- for p in [tips[1],tips[4],tips[8]]:
-  q=stick('Witness shaft',C,root,zero,p,'#fbe8b2',.0046);fade_window(q,26.76,27.41,28.28,29.34)
+ # The colored axes recede completely. The tips themselves resolve into points.
 def thread():
  import interior08
  interior08.make()

@@ -17,7 +17,11 @@ def verify():
   require(path.is_relative_to(P) and path.is_file() and sha(path)==h,'Changed package member '+name)
  t=read('filmwork/unit8-build/spec/timing.json')
  a=read('approved.json')
- require(a['cues']==read('approval-before-R5.json')['cues'],'R5 speech must equal the full R4 script')
+ r5=read('approval-before-R6.json')['cues']
+ require(r5==read('approval-before-R5.json')['cues'],'R5 speech must equal the full R4 script')
+ require([z['id'] for z,v in zip(a['cues'],r5,strict=True) if z!=v]==['B079.5'],'Preserve the other fifteen cues')
+ require(hashlib.sha256(a['cues'][4]['text'].encode()).hexdigest()=='575e12d22a12a70f52af31a1bbff949164b8c3a8c6f3c033a4a6410720cbdcba','R6 narration')
+ require(a['cues'][4]['id']==r5[4]['id'],'Interior cue ID')
  g=read('approval-before-R4.json')
  voice=read('filmwork/audio/timing.json')
  e=read('evidence/scene-check.json')
@@ -28,10 +32,10 @@ def verify():
   require(result['ok'] and not result['issues'] and result.get('scene_sha256',result.get('sha256'))==e['scene_sha256'],'Check '+name)
  orbit=read('evidence/movement.json')['orbit']
  require(abs(orbit['duration']-7.54)<.001 and orbit['degrees_per_second']['value']<16 and orbit['hub_reversal_px']<.02,'Check orbit speed or settling')
- for item in ['seam8','seam7-r5']:
+ for item in ['seam8','seam7-r6']:
   rec=read('evidence/'+item+'.json')
   require(rec['ok'] and rec['reference_sha256']==sha(P/'filmwork/unit8-build/spec/B079.json'),'Check '+item)
-  require(rec['last_07_frame']==3340 and rec['cut_sample_zero_based']==5344000,'Check the Unit 7 R5 boundary')
+  require(rec['last_07_frame']==3160 and rec['cut_sample_zero_based']==5056000,'Check the Unit 7 R6 boundary')
  require(e['ok'] and not e['source_drift'] and not e['card_projection']['first_last_count'] and not e['brief_prints'],'Scene audit flags')
  require(sha(P/'filmwork/unit8-final/Picture-08-GEN.blend')==read('exit.json')['scene_sha256']==e['scene_sha256'],'Scene identity')
  require(t['fps']==30 and t['samples']==1600*t['frames']==5270400 and e['evaluated_frames']==t['frames'],'Clock or scene checks')
@@ -42,6 +46,7 @@ def verify():
  require(len(t['cues'])==len(a['cues'])==16,'Expected 16 cues')
  previous=[c['text'] for c in g['cues']]
  def kept(c):
+  if c['id']=='B079.5':return r5[4]['text']
   if c['id']=='B079.3':
    w=c['text'].split()
    return ' '.join(w[:6]+w[10:])
@@ -50,8 +55,8 @@ def verify():
  for x in t,voice:
   require([(v['id'],v['text']) for v in x['cues']]==[(v['id'],v['text']) for v in a['cues']],'Cue or speech mismatch')
  txt=' '.join(c['text'] for c in t['cues'] if c['text'])
- require(len(txt.split())==253,'Word count')
- srt=(P/'guide/Direction-Unit-08-R5.srt').read_text()
+ require(len(txt.split())==257,'Word count')
+ srt=(P/'guide/Direction-Unit-08-R6.srt').read_text()
  require(' '.join(r for r in srt.splitlines() if r and not r.isdigit() and '-->' not in r)==txt,'SRT words')
  require(' '.join(row['word'] for row in csv.DictReader((P/'guide/Words.csv').open()))==txt,'Word clock')
  require([c['id'] for c in t['cues'] if c['text']==None]==['B082.4','B082.7'],'Silences')
@@ -76,11 +81,11 @@ def verify():
    wav.setpos(start)
    for blk in range((round(c['end']*48000)-start)//4800):
     require(any(wav.readframes(4800)),'Music missing in '+c['id'])
- print('Verified',len(rows),'members, 16 cues, 253 words, two score-only beats and unit boundaries')
+ print('Verified',len(rows),'members, 16 cues, 257 words, two score-only beats and unit boundaries')
 def film(path,receipt):
  r=json.loads(receipt.read_text())
  require(read('exit.json')['scene_sha256'] in (r['scene_sha256'],r['viewer_scene_sha256']),'Receipt scene mismatch')
- require(sha(path)==r['film_sha256'],'Wrong film for Unit 8 R5')
+ require(sha(path)==r['film_sha256'],'Wrong film for Unit 8 R6')
  raw=subprocess.check_output(['ffprobe','-v','error','-count_frames','-show_streams','-of','json',str(path)])
  tracks=json.loads(raw)['streams']
  v,a=tracks

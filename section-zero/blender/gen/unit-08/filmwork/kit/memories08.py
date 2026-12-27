@@ -16,7 +16,14 @@ def printed(n,body,par,px,dx,dy,tint):
  k=obj(n,q,G,par,(dx,dy,.12));k.color=tint
  return k
 def aperture():
- m=bpy.data.materials.new('Memory • feathered light');m.use_nodes=True
+ """Read the same speedboat plate in all three memories.
+
+ The R5 speedboat reads [6, 2] on the tray and [6, 2, 4] at the lift.
+ Show just its first component at first. Both brackets, the six and
+ the grain of the navy enamel are sampled from the real ceramic plate.
+ All coordinates below are native 1280 × 720 picture pixels.
+ """
+ m=bpy.data.materials.new('Memory • speedboat enamel');m.use_nodes=True
  nt=m.node_tree;nt.nodes.clear();nd=nt.nodes.new;ln=nt.links.new
  def op(key,a,b):
   n=nd('ShaderNodeMath');n.operation=key
@@ -24,42 +31,92 @@ def aperture():
    if hasattr(v,'node'):ln(v,n.inputs[j])
    else:n.inputs[j].default_value=v
   return n.outputs[0]
+ def animated(label,start,finish,first,last):
+  n=nd('ShaderNodeValue');n.name=n.label=label
+  keys(n.outputs[0],'default_value',[(film(start),first),(film(finish),last)])
+  return n.outputs[0]
+ def add(a,b):return op('ADD',a,b)
+ def mul(a,b):return op('MULTIPLY',a,b)
+ def absolute(a):return op('ABSOLUTE',a,0)
+ def sat(z):return op('MINIMUM',1.,op('MAXIMUM',z,0.))
+ def after(a,b):return op('GREATER_THAN',a,b)
  u=nd('ShaderNodeTexCoord').outputs['Generated']
  sep=nd('ShaderNodeSeparateXYZ');ln(u,sep.inputs[0])
+ x=mul(add(sep.outputs[0],-.5),600.)
+ y=mul(add(sep.outputs[1],-.5),-452.)
  noise=nd('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=3.6;noise.inputs['Detail'].default_value=3;ln(u,noise.inputs[0])
- x,y=[op('POWER',op('ABSOLUTE',op('SUBTRACT',e,.5),0),2.)for e in list(sep.outputs)[:2]]
- xmul=nd('ShaderNodeValue').outputs[0];keys(xmul,'default_value',[(film(12.52),1.93),(film(13.25),1.)])
- dist=op('ADD',op('MULTIPLY',x,xmul),y)
- dist=op('ADD',dist,op('MULTIPLY',op('SUBTRACT',noise.outputs[0],.5),.043))
- mask=nd('ShaderNodeValToRGB');r=mask.color_ramp;r.interpolation='EASE'
- r.elements[0].position=.008;r.elements[0].color=(1,1,1,1)
- r.elements[1].position=.248;r.elements[1].color=(0,0,0,1);r.elements.new(.11).color=(.091,.091,.091,1);r.elements.new(.18).color=(.006,.006,.006,1);ln(dist,mask.inputs[0])
+ # The second slot opens before the second spoken count. The closing
+ # bracket travels with the right edge. Restrict the aperture to the
+ # plate, retaining the unmodified word tag and background.
+ skip=animated('History • covered width',12.69,13.30,58.,0.)
+ third=animated('Speed • covered width',14.37,14.83,56.,0.)
+ light=animated('Lift • light change',14.07,14.38,0.,1.)
+ # Preserve the bracket's screen center as the tray recedes and the
+ # raised navy plate passes in front of the dark board.
+ def register(cx,cy,zoom,blank,seam,mask):
+  dx=mul(x,1/zoom)
+  dy=mul(y,1/zoom)
+  half=mul(blank,.5)
+  # Read from the far side of the covered interval only after the
+  # unmasked part of the printed slot passes through the aperture.
+  offset=mul(half,add(mul(after(dx,add(seam,mul(half,-1))),2.),-1.))
+  # Keep surrounding print in its original place. Feathers at either
+  # edge of the plate only touch blank paper or blackboard.
+  shade=sat(mul(add(add(120.,mul(-1,half)),mul(absolute(dx),-1)),.030))
+  shift=mul(offset,mul(shade,mask))
+  uv=nd('ShaderNodeCombineXYZ')
+  ln(mul(add(cx,add(dx,shift)),1./1280),uv.inputs[0])
+  ln(add(1.,mul(add(cy,dy),-1./720)),uv.inputs[1])
+  return uv.outputs[0]
+ tray=register(831.,561.,1.85,skip,42.,sat(mul(add(59.,mul(-1.,absolute(y))),.085)))
+ lift=register(813.,68.,1.94,third,67.,after(46.,absolute(y)))
  image=None
- # Centre coordinates are measured from the top left of the 1280x720 originals.
- for file,x,y,w,h,a,b in shots:
-  uv=nd('ShaderNodeVectorMath');uv.operation='MULTIPLY_ADD';ln(u,uv.inputs[0])
-  uv.inputs[1].default_value=(w/1280,h/720,1.);uv.inputs[2].default_value=((x-w/2)/1280,1-(y+h/2)/720,0)
+ for file,uv,a,b in [('Unit03-4051.png',tray,0,0),('Unit04-0001.png',tray,12.56,13.15),('Unit04-0451.png',lift,14.07,14.38)]:
   pic=nd('ShaderNodeTexImage');pic.image=bpy.data.images.load(str(P/'sources'/file));pic.extension='EXTEND';pic.interpolation='Cubic'
-  ln(uv.outputs[0],pic.inputs['Vector'])
+  ln(uv,pic.inputs['Vector'])
   p=pic.outputs[0]
   if image is not None:
-   dissolve=nd('ShaderNodeMixRGB');ln(image,dissolve.inputs[1]);ln(p,dissolve.inputs[2])
+   dissolve=nd('ShaderNodeMixRGB');ln(image,dissolve.inputs[1])
+   if file=='Unit04-0001.png':
+    # A single upper label persists across the cut between units.
+    held=nd('ShaderNodeMixRGB');ln(mul(sat(mul(add(y,56.),.09)),sat(mul(add(181.,mul(absolute(x),-1)),.032))),held.inputs[0])
+    ln(image,held.inputs[1]);ln(p,held.inputs[2]);p=held.outputs[0]
+   ln(p,dissolve.inputs[2])
    keys(dissolve.inputs[0],'default_value',[(film(a),0.),(film(b),1.)]);p=dissolve.outputs[0]
   image=p
- # An exact copy of the world falloff through the shoulder of the aperture
- # prevents stochastic transparency noise in the long soft edge.
+ # An irregular soft shoulder and a flat central response maintain the
+ # full contrast of both brackets even during the final lift.
+ v=add(y,add(43.,mul(-106.,light)))
+ # Within the three-value memory retain the speedboat directly under
+ # the card. Neighboring labels fall beyond this optical vignette.
+ horizontal=op('POWER',absolute(mul(x,1./275)),2.25)
+ dist=add(horizontal,op('POWER',absolute(mul(v,1./185)),2.))
+ narrow=op('POWER',absolute(mul(x,1./205)),8.)
+ bounds=add(narrow,op('POWER',absolute(mul(v,1./177)),3.))
+ bounds=add(bounds,mul(sat(mul(add(y,-53.),.019)),op('POWER',absolute(mul(x,1./165)),5.)))
+ dist=add(mul(dist,add(1.,mul(-1.,light))),mul(bounds,light))
+ # Close the field a little in the initial single-value exposure.
+ dist=add(dist,mul(op('POWER',absolute(mul(x,1./213)),4.),mul(skip,1./200)))
+ dist=add(dist,mul(add(noise.outputs[0],-.5),.113))
+ mask=nd('ShaderNodeValToRGB');r=mask.color_ramp;r.interpolation='EASE'
+ r.elements[0].position=.12;r.elements[0].color=(1,1,1,1)
+ r.elements[1].position=.94;r.elements[1].color=(0,0,0,1)
+ r.elements.new(.71).color=(.009,.009,.009,1);r.elements.new(.84).color=(.0002,.0002,.0002,1)
+ r.elements.new(.465).color=(.23,.23,.23,1)
+ ln(dist,mask.inputs[0])
  rgb=nd('ShaderNodeValToRGB');rgb.color_ramp.elements[0].color=(.004,.024,.036,1)
  rgb.color_ramp.elements[1].position=.68;rgb.color_ramp.elements[1].color=(.0012,.004,.009,1)
  dl=nd('ShaderNodeVectorMath');dl.operation='DISTANCE';ln(nd('ShaderNodeTexCoord').outputs['Window'],dl.inputs[0]);dl.inputs[1].default_value=(.5,.52,0)
  ln(dl.outputs['Value'],rgb.inputs[0])
  mg=nd('ShaderNodeMixRGB');ln(rgb.outputs[0],mg.inputs[1]);ln(image,mg.inputs[2])
- ln(op('MULTIPLY',mask.outputs[0],nd('ShaderNodeObjectInfo').outputs['Alpha']),mg.inputs[0])
+ ln(mul(mask.outputs[0],nd('ShaderNodeObjectInfo').outputs['Alpha']),mg.inputs[0])
  e=nd('ShaderNodeEmission');ln(mg.outputs[0],e.inputs[0]);ln(e.outputs[0],nd('ShaderNodeOutputMaterial').inputs[0])
- for i,q in enumerate(nt.nodes):q.location=(i%6*300,-(i//6)*560)
- par=gate('Recall • optical plane',941,296)
- o=obj('Memory • One / two / three',mesh('Projection gate',[(-293,-271,0),(293,-271,0),(293,271,0),(-293,271,0)],[(0,1,2,3)],m),G,par)
- fade(o,10.69,11.40,15.96,16.65)
- o['source']='Units 2, 3, 4 • GEN R5'
+ for i,q in enumerate(nt.nodes):q.location=(i%12*310,-(i//12)*560)
+ par=gate('Recall • optical plane',941,329)
+ o=obj('Memory • One / two / three',mesh('Projection gate',[(-300,-226,0),(300,-226,0),(300,226,0),(-300,226,0)],[(0,1,2,3)],m),G,par)
+ fade(o,10.69,11.40,15.96,16.49)
+ o['source']='Speedboat • Unit 3 (4051) → Unit 4 (1, 451) • GEN R5'
+ o['coordinates']=[6,2,4]
 def samples():
  # The synthetic values are a schematic illustration. The model width
  # comes from table 2.1 of Brown et al. (2020), GPT-3 175B.
@@ -69,12 +126,16 @@ def samples():
  for i,(body,t0,t1,t2,t3)in enumerate([('1 number',11.22,11.75,12.68,12.99),('2 numbers',12.98,13.28,14.20,14.52),('3 numbers',14.48,14.79,16.18,16.67)]):
   q=printed('Count • '+body,body,g,48,0,-223,iv)
   fade(q,t0,t1,t2,t3)
-  # Keep the same boat, introducing a single extra coordinate per memory.
+  # Keep the same speedboat, introducing a single extra coordinate per memory.
   q=printed('Meaning • '+body,['size','size,  history','size,  history,  speed'][i],g,34,0,-276,aqua)
   fade(q,t0,t1,t2,t3)
  for s,k in [('[',-1),(']',1)]:
   q=printed('Bracket '+s,s,g,78,k*256,0,gold)
-  fade(q,16.12,16.79,21.06,21.76)
+  # Take over the ceramic brackets at their exact optical position,
+  # then extend them into the sampled coordinate stream.
+  keys(q,'location',[(film(t),(k*dx,dy,.12)) for t,dx,dy in
+                      [(16.13,159,5),(16.44,159,5),(16.83,256,0)]])
+  fade(q,16.13,16.49,21.06,21.76)
  # A moving window through a 12,288-value example. Each displayed decimal
  # is one of the sampled indices in order. Every column remains editable.
  stream=random.Random(12288);values=[round(stream.gauss(0,.32),2)for j in range(12288)]
@@ -105,4 +166,3 @@ def samples():
  keys(s,'location',[(film(t),(x,-116,.12)) for t,x in [(16.42,65),(17.32,65),(17.69,86),(18.33,87),(18.54,84)]])
 def make():
  aperture();samples()
-shots=[('Unit02-1501.png',395,335,381,381,0,0),('Unit03-1801.png',419,267,633,570,12.55,13.21),('Unit04-0871.png',427,298,692,594,14.07,14.81)]
