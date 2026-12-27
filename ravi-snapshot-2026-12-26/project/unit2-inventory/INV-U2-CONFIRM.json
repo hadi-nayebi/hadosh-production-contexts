@@ -1,0 +1,4625 @@
+{
+ "job": "INV-U2-3",
+ "counts": {
+  "objects": 1591,
+  "by_type": {
+   "EMPTY": 155,
+   "MESH": 1294,
+   "FONT": 89,
+   "CURVE": 51,
+   "CAMERA": 1,
+   "LIGHT": 1
+  },
+  "collections": 15,
+  "materials": 225,
+  "actions": 688,
+  "libraries": 0,
+  "fcurves": 1886,
+  "fcurves_by_path": {
+   "scale": 243,
+   "location": 84,
+   "color": 594,
+   "hide_render": 594,
+   "rotation_euler": 9,
+   "hide_viewport": 297,
+   "nodes[\"Body\"].inputs[0].default_value": 32,
+   "nodes[\"Bounce\"].inputs[0].default_value": 32
+  },
+  "compositor_curves": 1,
+  "compositor_keys": 326,
+  "compositor_span": [
+   50,
+   2457
+  ],
+  "compositor_intervals": [
+   [
+    50,
+    59
+   ],
+   [
+    84,
+    93
+   ],
+   [
+    117,
+    126
+   ],
+   [
+    419,
+    455
+   ],
+   [
+    716,
+    727
+   ],
+   [
+    751,
+    762
+   ],
+   [
+    817,
+    828
+   ],
+   [
+    1082,
+    1108
+   ],
+   [
+    1273,
+    1305
+   ],
+   [
+    1409,
+    1444
+   ],
+   [
+    1453,
+    1468
+   ],
+   [
+    1516,
+    1527
+   ],
+   [
+    1538,
+    1549
+   ],
+   [
+    1560,
+    1571
+   ],
+   [
+    1679,
+    1696
+   ],
+   [
+    1727,
+    1752
+   ],
+   [
+    2250,
+    2262
+   ],
+   [
+    2440,
+    2457
+   ]
+  ],
+  "clear_copies": 297,
+  "animated_objects": 679,
+  "view_layers": [
+   [
+    "ViewLayer",
+    true
+   ],
+   [
+    "Under the prints",
+    true
+   ]
+  ],
+  "scene": {
+   "name": "02 \u2022 One number",
+   "engine": "CYCLES",
+   "res": [
+    1280,
+    720,
+    100
+   ],
+   "fps": 30,
+   "view_transform": "Standard",
+   "camera": "Camera | Wide \u2192 Tray"
+  },
+  "cycles": {
+   "samples": 3,
+   "adaptive": false,
+   "denoise": false,
+   "max_bounces": 0,
+   "transparent": 5,
+   "device": "CPU",
+   "persistent": true,
+   "filter": 1.5,
+   "light_tree": false
+  },
+  "eval": {
+   "frames": [
+    1,
+    2748
+   ],
+   "keys": 1705,
+   "channels": 501,
+   "not_evaluated": 297,
+   "late_keys": 0,
+   "sha_same": true,
+   "acceptance": "PASS",
+   "out_of_dump_intervals": 18,
+   "out_of_dump_frames": 326
+  },
+  "alpha_curves_nonclear": 297,
+  "alpha_flat_1": 268,
+  "alpha_varying": 29,
+  "alpha_varying_span": [
+   [
+    1453,
+    1468
+   ]
+  ],
+  "scale_curves": 243,
+  "scale_bottom": {
+   "0.0": 45,
+   "1e-05": 156,
+   "0.0001": 31,
+   "1.0": 6,
+   "0.42": 3,
+   "0.03": 1,
+   "0.4": 1
+  }
+ },
+ "items": {
+  "I01": {
+   "present_in_dump": true,
+   "proof": [
+    "Atelier \u2022 room"
+   ],
+   "evidence": {}
+  },
+  "I02": {
+   "present_in_dump": true,
+   "proof": [
+    "B007 | LANGUAGE MODELS"
+   ],
+   "evidence": {}
+  },
+  "I03": {
+   "present_in_dump": true,
+   "proof": [
+    "Dictionary | lift or move this root",
+    "B008 | closing hinge"
+   ],
+   "evidence": {}
+  },
+  "I04": {
+   "present_in_dump": true,
+   "proof": [
+    "B001 | Words",
+    "B002 | English",
+    "B003 | First numbers",
+    "B004 | Prompt card",
+    "B006 | next step",
+    "B007 | Lamp"
+   ],
+   "evidence": {}
+  },
+  "I05": {
+   "present_in_dump": true,
+   "proof": [
+    "B008 | Tray \u2022 fluted stoneware"
+   ],
+   "evidence": {}
+  },
+  "I06": {
+   "present_in_dump": true,
+   "proof": [
+    "B009 | Number row"
+   ],
+   "evidence": {}
+  },
+  "I07": {
+   "present_in_dump": true,
+   "proof": [
+    "ID | print canoe",
+    "ID | print yacht",
+    "ID | print galleon"
+   ],
+   "evidence": {}
+  },
+  "I08": {
+   "present_in_dump": true,
+   "proof": [
+    "B010 | Carry the four",
+    "Name tag | brass eye",
+    "B011 | Fit the eye"
+   ],
+   "evidence": {}
+  },
+  "I09": {
+   "present_in_dump": true,
+   "proof": [
+    "B013 | Folding rule",
+    "B013 | Twice",
+    "B013 | Keeper",
+    "B013 | Hinge"
+   ],
+   "evidence": {}
+  },
+  "I10": {
+   "present_in_dump": true,
+   "proof": [
+    "B013 | Card galleon",
+    "B013 | Card yacht",
+    "B013 | Card canoe",
+    "B015 | anything plaque"
+   ],
+   "evidence": {}
+  },
+  "I11": {
+   "present_in_dump": true,
+   "proof": [
+    "B015 | Composing tip"
+   ],
+   "evidence": {}
+  },
+  "I12": {
+   "present_in_dump": true,
+   "proof": [
+    "B015 | 4 to 8"
+   ],
+   "evidence": {}
+  },
+  "I13": {
+   "present_in_dump": true,
+   "proof": [
+    "B016 | Walnut cover"
+   ],
+   "evidence": {}
+  },
+  "I14": {
+   "present_in_dump": true,
+   "proof": [
+    "Rank | canoe",
+    "B016 | Stop 1",
+    "B016 | Qualitative size"
+   ],
+   "evidence": {}
+  },
+  "I15": {
+   "present_in_dump": true,
+   "proof": [
+    "B016 | Right means larger",
+    "B016 | Growing head"
+   ],
+   "evidence": {}
+  },
+  "I16": {
+   "present_in_dump": true,
+   "proof": [
+    "B017 | Era ticket",
+    "B020 | Era bookmark"
+   ],
+   "evidence": {}
+  },
+  "I17": {
+   "present_in_dump": true,
+   "proof": [
+    "B017 | Follow the groove",
+    "B017 | Direction left",
+    "B018 | Carriage jaw",
+    "B018 | Witness 1"
+   ],
+   "evidence": {}
+  },
+  "I18": {
+   "present_in_dump": true,
+   "proof": [
+    "B019 | Recall the tag"
+   ],
+   "evidence": {}
+  },
+  "I19": {
+   "present_in_dump": true,
+   "proof": [
+    "B019 | Order register",
+    "B019 | Brass reader",
+    "B019 | Read 1"
+   ],
+   "evidence": {}
+  },
+  "I20": {
+   "present_in_dump": true,
+   "proof": [
+    "B020 | Other words",
+    "B020 | Keep size"
+   ],
+   "evidence": {}
+  },
+  "I21": {
+   "present_in_dump": true,
+   "proof": [
+    "B021 | first coordinate"
+   ],
+   "evidence": {}
+  },
+  "I22": {
+   "present_in_dump": true,
+   "proof": [
+    "Camera | Wide \u2192 Tray"
+   ],
+   "evidence": {}
+  },
+  "I23": {
+   "present_in_dump": true,
+   "proof": [
+    "Window wash"
+   ],
+   "evidence": {}
+  },
+  "I24": {
+   "present_in_dump": true,
+   "proof": [],
+   "evidence": {
+    "engine": "CYCLES",
+    "res": [
+     1280,
+     720,
+     100
+    ],
+    "fps": 30,
+    "view_transform": "Standard",
+    "camera": "Camera | Wide \u2192 Tray",
+    "view_layers": [
+     [
+      "ViewLayer",
+      true
+     ],
+     [
+      "Under the prints",
+      true
+     ]
+    ],
+    "compositor_fac_keys": 326,
+    "cycles_samples": 3
+   },
+   "boundary": "scene settings in dump; shipped route was fast compositor (RENDER-ROUTE.md)"
+  },
+  "I25": {
+   "present_in_dump": false,
+   "proof": [],
+   "evidence": {
+    "sequencer_strips": 0,
+    "external_proof": "U2-AUDIO kit proof (sample-identical), not this dump"
+   },
+   "boundary": "excluded from dump-present count"
+  },
+  "I26": {
+   "present_in_dump": true,
+   "proof": [
+    "Clear plate | Walnut | roll"
+   ],
+   "evidence": {}
+  }
+ },
+ "rows": {
+  "U2-01": {
+   "frames": [
+    1,
+    59
+   ],
+   "drivers": [
+    "Camera | Wide \u2192 Tray"
+   ],
+   "expanded": 1,
+   "claimed": [
+    "location",
+    "rotation_euler"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "Camera | Wide \u2192 Tray",
+     "path": "location",
+     "a": 1,
+     "b": 59
+    },
+    {
+     "owner": "Camera | Wide \u2192 Tray",
+     "path": "location",
+     "a": 1,
+     "b": 59
+    },
+    {
+     "owner": "Camera | Wide \u2192 Tray",
+     "path": "location",
+     "a": 1,
+     "b": 59
+    },
+    {
+     "owner": "Camera | Wide \u2192 Tray",
+     "path": "rotation_euler",
+     "a": 1,
+     "b": 59
+    }
+   ],
+   "n_evidence": 4
+  },
+  "U2-02": {
+   "frames": [
+    39,
+    62
+   ],
+   "drivers": [
+    "B009 | Traced baseline"
+   ],
+   "expanded": 3,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B009 | Traced baseline",
+     "path": "scale",
+     "a": 39,
+     "b": 62
+    }
+   ],
+   "n_evidence": 1
+  },
+  "U2-03": {
+   "frames": [
+    40,
+    46
+   ],
+   "drivers": [
+    "Line | Datum"
+   ],
+   "expanded": 2,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "Line | Datum",
+     "path": "scale",
+     "a": 40,
+     "b": 46
+    },
+    {
+     "owner": "Line | Datum",
+     "path": "scale",
+     "a": 40,
+     "b": 46
+    },
+    {
+     "owner": "Line | Datum",
+     "path": "scale",
+     "a": 40,
+     "b": 46
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-04": {
+   "frames": [
+    47,
+    54
+   ],
+   "drivers": [
+    "Registration | 2"
+   ],
+   "expanded": 5,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "Registration | 2",
+     "path": "scale",
+     "a": 47,
+     "b": 54
+    },
+    {
+     "owner": "Registration | 2",
+     "path": "scale",
+     "a": 47,
+     "b": 54
+    },
+    {
+     "owner": "Registration | 2",
+     "path": "scale",
+     "a": 47,
+     "b": 54
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-05": {
+   "frames": [
+    41,
+    57
+   ],
+   "drivers": [
+    "Ivory glaze | canoe",
+    "ID | canoe plaque",
+    "ID | print canoe"
+   ],
+   "expanded": 38,
+   "claimed": [
+    "color",
+    "location",
+    "matnode",
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "ID | canoe plaque",
+     "path": "location",
+     "a": 41,
+     "b": 57
+    },
+    {
+     "owner": "ID | canoe plaque",
+     "path": "location",
+     "a": 41,
+     "b": 61
+    },
+    {
+     "owner": "ID | canoe plaque",
+     "path": "location",
+     "a": 41,
+     "b": 61
+    },
+    {
+     "owner": "ID | canoe plaque",
+     "path": "scale",
+     "a": 40,
+     "b": 48
+    }
+   ],
+   "n_evidence": 12
+  },
+  "U2-06": {
+   "frames": [
+    51,
+    58
+   ],
+   "drivers": [
+    "Registration | 4"
+   ],
+   "expanded": 5,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "Registration | 4",
+     "path": "scale",
+     "a": 51,
+     "b": 58
+    },
+    {
+     "owner": "Registration | 4",
+     "path": "scale",
+     "a": 51,
+     "b": 58
+    },
+    {
+     "owner": "Registration | 4",
+     "path": "scale",
+     "a": 51,
+     "b": 58
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-07": {
+   "frames": [
+    58,
+    65
+   ],
+   "drivers": [
+    "Registration | 8"
+   ],
+   "expanded": 5,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "Registration | 8",
+     "path": "scale",
+     "a": 58,
+     "b": 65
+    },
+    {
+     "owner": "Registration | 8",
+     "path": "scale",
+     "a": 58,
+     "b": 65
+    },
+    {
+     "owner": "Registration | 8",
+     "path": "scale",
+     "a": 58,
+     "b": 65
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-08": {
+   "frames": [
+    61,
+    67
+   ],
+   "drivers": [
+    "Line | Datum.001"
+   ],
+   "expanded": 2,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "Line | Datum.001",
+     "path": "scale",
+     "a": 61,
+     "b": 67
+    },
+    {
+     "owner": "Line | Datum.001",
+     "path": "scale",
+     "a": 61,
+     "b": 67
+    },
+    {
+     "owner": "Line | Datum.001",
+     "path": "scale",
+     "a": 61,
+     "b": 67
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-09": {
+   "frames": [
+    64,
+    74
+   ],
+   "drivers": [
+    "Printed number | 2"
+   ],
+   "expanded": 3,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "Printed number | 2",
+     "path": "scale",
+     "a": 64,
+     "b": 74
+    },
+    {
+     "owner": "Printed number | 2",
+     "path": "scale",
+     "a": 64,
+     "b": 74
+    },
+    {
+     "owner": "Printed number | 2",
+     "path": "scale",
+     "a": 64,
+     "b": 74
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-10": {
+   "frames": [
+    76,
+    92
+   ],
+   "drivers": [
+    "Ivory glaze | yacht",
+    "ID | yacht plaque",
+    "ID | print yacht"
+   ],
+   "expanded": 42,
+   "claimed": [
+    "location",
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "ID | print yacht",
+     "path": "location",
+     "a": 76,
+     "b": 92
+    },
+    {
+     "owner": "ID | print yacht",
+     "path": "location",
+     "a": 76,
+     "b": 96
+    },
+    {
+     "owner": "ID | print yacht",
+     "path": "location",
+     "a": 76,
+     "b": 96
+    },
+    {
+     "owner": "ID | print yacht",
+     "path": "scale",
+     "a": 75,
+     "b": 82
+    }
+   ],
+   "n_evidence": 12
+  },
+  "U2-11": {
+   "frames": [
+    96,
+    106
+   ],
+   "drivers": [
+    "Printed number | 4"
+   ],
+   "expanded": 3,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "Printed number | 4",
+     "path": "scale",
+     "a": 96,
+     "b": 106
+    },
+    {
+     "owner": "Printed number | 4",
+     "path": "scale",
+     "a": 96,
+     "b": 106
+    },
+    {
+     "owner": "Printed number | 4",
+     "path": "scale",
+     "a": 96,
+     "b": 106
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-12": {
+   "frames": [
+    110,
+    126
+   ],
+   "drivers": [
+    "ID | galleon plaque",
+    "ID | print galleon"
+   ],
+   "expanded": 42,
+   "claimed": [
+    "location",
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "ID | galleon plaque",
+     "path": "location",
+     "a": 110,
+     "b": 126
+    },
+    {
+     "owner": "ID | galleon plaque",
+     "path": "location",
+     "a": 110,
+     "b": 130
+    },
+    {
+     "owner": "ID | galleon plaque",
+     "path": "location",
+     "a": 110,
+     "b": 130
+    },
+    {
+     "owner": "ID | galleon plaque",
+     "path": "scale",
+     "a": 109,
+     "b": 116
+    }
+   ],
+   "n_evidence": 12
+  },
+  "U2-13": {
+   "frames": [
+    135,
+    145
+   ],
+   "drivers": [
+    "Printed number | 8"
+   ],
+   "expanded": 3,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "Printed number | 8",
+     "path": "scale",
+     "a": 135,
+     "b": 145
+    },
+    {
+     "owner": "Printed number | 8",
+     "path": "scale",
+     "a": 135,
+     "b": 145
+    },
+    {
+     "owner": "Printed number | 8",
+     "path": "scale",
+     "a": 135,
+     "b": 145
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-14": {
+   "frames": [
+    180,
+    196
+   ],
+   "drivers": [
+    "B010 | Carry the four"
+   ],
+   "expanded": 23,
+   "claimed": [
+    "location",
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B010 | Carry the four",
+     "path": "location",
+     "a": 180,
+     "b": 196
+    },
+    {
+     "owner": "B010 | Carry the four",
+     "path": "location",
+     "a": 180,
+     "b": 196
+    },
+    {
+     "owner": "B010 | Carry the four",
+     "path": "scale",
+     "a": 179,
+     "b": 186
+    },
+    {
+     "owner": "B010 | Carry the four",
+     "path": "scale",
+     "a": 196,
+     "b": 217
+    }
+   ],
+   "n_evidence": 8
+  },
+  "U2-15": {
+   "frames": [
+    196,
+    217
+   ],
+   "drivers": [
+    "B010 | Carry the four"
+   ],
+   "expanded": 23,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B010 | Carry the four",
+     "path": "scale",
+     "a": 196,
+     "b": 217
+    },
+    {
+     "owner": "B010 | Carry the four",
+     "path": "scale",
+     "a": 196,
+     "b": 217
+    },
+    {
+     "owner": "B010 | Carry the four",
+     "path": "scale",
+     "a": 196,
+     "b": 217
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-16": {
+   "frames": [
+    228,
+    287
+   ],
+   "drivers": [
+    "B010 | Match the lookup"
+   ],
+   "expanded": 4,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B010 | Match the lookup",
+     "path": "scale",
+     "a": 228,
+     "b": 239
+    },
+    {
+     "owner": "B010 | Match the lookup",
+     "path": "scale",
+     "a": 274,
+     "b": 287
+    },
+    {
+     "owner": "B010 | Match the lookup",
+     "path": "scale",
+     "a": 228,
+     "b": 239
+    },
+    {
+     "owner": "B010 | Match the lookup",
+     "path": "scale",
+     "a": 274,
+     "b": 287
+    }
+   ],
+   "n_evidence": 6
+  },
+  "U2-17": {
+   "frames": [
+    268,
+    269
+   ],
+   "drivers": [
+    "ID | yacht glaze",
+    "ID | yacht lettering"
+   ],
+   "expanded": 2,
+   "claimed": [
+    "matnode"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "ID | yacht glaze",
+     "path": "nodes[\"Body\"].inputs[0].default_value",
+     "a": 268,
+     "b": 269
+    },
+    {
+     "owner": "ID | yacht glaze",
+     "path": "nodes[\"Body\"].inputs[0].default_value",
+     "a": 268,
+     "b": 269
+    },
+    {
+     "owner": "ID | yacht glaze",
+     "path": "nodes[\"Body\"].inputs[0].default_value",
+     "a": 268,
+     "b": 269
+    },
+    {
+     "owner": "ID | yacht glaze",
+     "path": "nodes[\"Bounce\"].inputs[0].default_value",
+     "a": 268,
+     "b": 269
+    }
+   ],
+   "n_evidence": 12
+  },
+  "U2-18": {
+   "frames": [
+    268,
+    301
+   ],
+   "drivers": [
+    "Recognition | glint"
+   ],
+   "expanded": 4,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "Recognition | glint",
+     "path": "scale",
+     "a": 268,
+     "b": 279
+    },
+    {
+     "owner": "Recognition | glint",
+     "path": "scale",
+     "a": 292,
+     "b": 301
+    },
+    {
+     "owner": "Recognition | glint",
+     "path": "scale",
+     "a": 268,
+     "b": 269
+    },
+    {
+     "owner": "Recognition | glint",
+     "path": "scale",
+     "a": 292,
+     "b": 301
+    }
+   ],
+   "n_evidence": 6
+  },
+  "U2-19": {
+   "frames": [
+    341,
+    357
+   ],
+   "drivers": [
+    "B010 | Carry the four"
+   ],
+   "expanded": 23,
+   "claimed": [
+    "location"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B010 | Carry the four",
+     "path": "location",
+     "a": 341,
+     "b": 357
+    },
+    {
+     "owner": "B010 | Carry the four",
+     "path": "location",
+     "a": 341,
+     "b": 357
+    },
+    {
+     "owner": "B010 | Carry the four",
+     "path": "location",
+     "a": 341,
+     "b": 357
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-20": {
+   "frames": [
+    347,
+    358
+   ],
+   "drivers": [
+    "B011 | Fit the eye"
+   ],
+   "expanded": 7,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B011 | Fit the eye",
+     "path": "scale",
+     "a": 347,
+     "b": 358
+    },
+    {
+     "owner": "B011 | Fit the eye",
+     "path": "scale",
+     "a": 347,
+     "b": 358
+    },
+    {
+     "owner": "B011 | Fit the eye",
+     "path": "scale",
+     "a": 347,
+     "b": 358
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-21": {
+   "frames": [
+    357,
+    365
+   ],
+   "drivers": [
+    "Name tag | brass eye"
+   ],
+   "expanded": 10,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "Name tag | brass eye",
+     "path": "scale",
+     "a": 357,
+     "b": 365
+    },
+    {
+     "owner": "Name tag | brass eye",
+     "path": "scale",
+     "a": 357,
+     "b": 365
+    },
+    {
+     "owner": "Name tag | brass eye",
+     "path": "scale",
+     "a": 357,
+     "b": 365
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-22": {
+   "frames": [
+    361,
+    373
+   ],
+   "drivers": [
+    "Name tag | linen loop"
+   ],
+   "expanded": 11,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "Name tag | linen loop",
+     "path": "scale",
+     "a": 361,
+     "b": 373
+    },
+    {
+     "owner": "Name tag | linen loop",
+     "path": "scale",
+     "a": 361,
+     "b": 362
+    },
+    {
+     "owner": "Name tag | linen loop",
+     "path": "scale",
+     "a": 361,
+     "b": 362
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-23": {
+   "frames": [
+    430,
+    444
+   ],
+   "drivers": [
+    "Assignment | canoe",
+    "Assignment | yacht",
+    "Assignment | galleon",
+    "B010 | Carry the four",
+    "Name tag | brass eye",
+    "Name tag | linen loop",
+    "B010 | Match the lookup"
+   ],
+   "expanded": 158,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "Assignment | canoe",
+     "path": "scale",
+     "a": 430,
+     "b": 444
+    },
+    {
+     "owner": "Assignment | canoe",
+     "path": "scale",
+     "a": 430,
+     "b": 444
+    },
+    {
+     "owner": "Assignment | canoe",
+     "path": "scale",
+     "a": 430,
+     "b": 444
+    },
+    {
+     "owner": "Assignment | galleon",
+     "path": "scale",
+     "a": 430,
+     "b": 444
+    }
+   ],
+   "n_evidence": 18
+  },
+  "U2-24": {
+   "frames": [
+    462,
+    463
+   ],
+   "drivers": [
+    "ID | yacht glaze",
+    "ID | yacht lettering"
+   ],
+   "expanded": 2,
+   "claimed": [
+    "matnode"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "ID | yacht glaze",
+     "path": "nodes[\"Body\"].inputs[0].default_value",
+     "a": 462,
+     "b": 463
+    },
+    {
+     "owner": "ID | yacht glaze",
+     "path": "nodes[\"Body\"].inputs[0].default_value",
+     "a": 462,
+     "b": 463
+    },
+    {
+     "owner": "ID | yacht glaze",
+     "path": "nodes[\"Body\"].inputs[0].default_value",
+     "a": 462,
+     "b": 463
+    },
+    {
+     "owner": "ID | yacht glaze",
+     "path": "nodes[\"Bounce\"].inputs[0].default_value",
+     "a": 462,
+     "b": 463
+    }
+   ],
+   "n_evidence": 12
+  },
+  "U2-25": {
+   "frames": [
+    465,
+    485
+   ],
+   "drivers": [
+    "Number | warm focus 2"
+   ],
+   "expanded": 3,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "Number | warm focus 2",
+     "path": "scale",
+     "a": 465,
+     "b": 471
+    },
+    {
+     "owner": "Number | warm focus 2",
+     "path": "scale",
+     "a": 477,
+     "b": 485
+    },
+    {
+     "owner": "Number | warm focus 2",
+     "path": "scale",
+     "a": 465,
+     "b": 471
+    },
+    {
+     "owner": "Number | warm focus 2",
+     "path": "scale",
+     "a": 477,
+     "b": 485
+    }
+   ],
+   "n_evidence": 6
+  },
+  "U2-26": {
+   "frames": [
+    482,
+    502
+   ],
+   "drivers": [
+    "Number | warm focus 4"
+   ],
+   "expanded": 3,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "Number | warm focus 4",
+     "path": "scale",
+     "a": 482,
+     "b": 488
+    },
+    {
+     "owner": "Number | warm focus 4",
+     "path": "scale",
+     "a": 494,
+     "b": 502
+    },
+    {
+     "owner": "Number | warm focus 4",
+     "path": "scale",
+     "a": 482,
+     "b": 488
+    },
+    {
+     "owner": "Number | warm focus 4",
+     "path": "scale",
+     "a": 494,
+     "b": 502
+    }
+   ],
+   "n_evidence": 6
+  },
+  "U2-27": {
+   "frames": [
+    499,
+    519
+   ],
+   "drivers": [
+    "Number | warm focus 8"
+   ],
+   "expanded": 3,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "Number | warm focus 8",
+     "path": "scale",
+     "a": 499,
+     "b": 505
+    },
+    {
+     "owner": "Number | warm focus 8",
+     "path": "scale",
+     "a": 511,
+     "b": 519
+    },
+    {
+     "owner": "Number | warm focus 8",
+     "path": "scale",
+     "a": 499,
+     "b": 505
+    },
+    {
+     "owner": "Number | warm focus 8",
+     "path": "scale",
+     "a": 511,
+     "b": 519
+    }
+   ],
+   "n_evidence": 6
+  },
+  "U2-29": {
+   "frames": [
+    603,
+    623
+   ],
+   "drivers": [
+    "Number | warm focus 4.001"
+   ],
+   "expanded": 3,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "Number | warm focus 4.001",
+     "path": "scale",
+     "a": 603,
+     "b": 609
+    },
+    {
+     "owner": "Number | warm focus 4.001",
+     "path": "scale",
+     "a": 615,
+     "b": 623
+    },
+    {
+     "owner": "Number | warm focus 4.001",
+     "path": "scale",
+     "a": 603,
+     "b": 609
+    },
+    {
+     "owner": "Number | warm focus 4.001",
+     "path": "scale",
+     "a": 615,
+     "b": 623
+    }
+   ],
+   "n_evidence": 6
+  },
+  "U2-30": {
+   "frames": [
+    610,
+    633
+   ],
+   "drivers": [
+    "B013 | First span"
+   ],
+   "expanded": 81,
+   "claimed": [
+    "location",
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B013 | First span",
+     "path": "scale",
+     "a": 610,
+     "b": 633
+    },
+    {
+     "owner": "B013 | First span",
+     "path": "scale",
+     "a": 610,
+     "b": 611
+    },
+    {
+     "owner": "B013 | First span",
+     "path": "scale",
+     "a": 610,
+     "b": 611
+    },
+    {
+     "owner": "B013 | First span",
+     "path": "location",
+     "a": 611,
+     "b": 633
+    }
+   ],
+   "n_evidence": 4
+  },
+  "U2-31": {
+   "frames": [
+    619,
+    639
+   ],
+   "drivers": [
+    "Number | warm focus 8.001"
+   ],
+   "expanded": 3,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "Number | warm focus 8.001",
+     "path": "scale",
+     "a": 619,
+     "b": 625
+    },
+    {
+     "owner": "Number | warm focus 8.001",
+     "path": "scale",
+     "a": 631,
+     "b": 639
+    },
+    {
+     "owner": "Number | warm focus 8.001",
+     "path": "scale",
+     "a": 619,
+     "b": 625
+    },
+    {
+     "owner": "Number | warm focus 8.001",
+     "path": "scale",
+     "a": 631,
+     "b": 639
+    }
+   ],
+   "n_evidence": 6
+  },
+  "U2-32": {
+   "frames": [
+    628,
+    635
+   ],
+   "drivers": [
+    "B013 | Hinge"
+   ],
+   "expanded": 12,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B013 | Hinge",
+     "path": "scale",
+     "a": 628,
+     "b": 635
+    },
+    {
+     "owner": "B013 | Hinge",
+     "path": "scale",
+     "a": 628,
+     "b": 635
+    },
+    {
+     "owner": "B013 | Hinge",
+     "path": "scale",
+     "a": 628,
+     "b": 635
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-33": {
+   "frames": [
+    641,
+    670
+   ],
+   "drivers": [
+    "B013 | Second span"
+   ],
+   "expanded": 152,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B013 | Second span",
+     "path": "scale",
+     "a": 641,
+     "b": 670
+    },
+    {
+     "owner": "B013 | Second span",
+     "path": "scale",
+     "a": 641,
+     "b": 642
+    },
+    {
+     "owner": "B013 | Second span",
+     "path": "scale",
+     "a": 641,
+     "b": 642
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-34": {
+   "frames": [
+    651,
+    671
+   ],
+   "drivers": [
+    "Number | warm focus 8.002"
+   ],
+   "expanded": 3,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "Number | warm focus 8.002",
+     "path": "scale",
+     "a": 651,
+     "b": 657
+    },
+    {
+     "owner": "Number | warm focus 8.002",
+     "path": "scale",
+     "a": 663,
+     "b": 671
+    },
+    {
+     "owner": "Number | warm focus 8.002",
+     "path": "scale",
+     "a": 651,
+     "b": 657
+    },
+    {
+     "owner": "Number | warm focus 8.002",
+     "path": "scale",
+     "a": 663,
+     "b": 671
+    }
+   ],
+   "n_evidence": 6
+  },
+  "U2-35": {
+   "frames": [
+    655,
+    677
+   ],
+   "drivers": [
+    "B013 | Twice"
+   ],
+   "expanded": 18,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B013 | Twice",
+     "path": "scale",
+     "a": 655,
+     "b": 677
+    },
+    {
+     "owner": "B013 | Twice",
+     "path": "scale",
+     "a": 655,
+     "b": 677
+    },
+    {
+     "owner": "B013 | Twice",
+     "path": "scale",
+     "a": 655,
+     "b": 677
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-36": {
+   "frames": [
+    656,
+    665
+   ],
+   "drivers": [
+    "B013 | Keeper"
+   ],
+   "expanded": 7,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B013 | Keeper",
+     "path": "scale",
+     "a": 656,
+     "b": 657
+    },
+    {
+     "owner": "B013 | Keeper",
+     "path": "scale",
+     "a": 656,
+     "b": 665
+    },
+    {
+     "owner": "B013 | Keeper",
+     "path": "scale",
+     "a": 656,
+     "b": 657
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-37": {
+   "frames": [
+    669,
+    689
+   ],
+   "drivers": [
+    "Number | warm focus 4.002"
+   ],
+   "expanded": 3,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "Number | warm focus 4.002",
+     "path": "scale",
+     "a": 669,
+     "b": 675
+    },
+    {
+     "owner": "Number | warm focus 4.002",
+     "path": "scale",
+     "a": 681,
+     "b": 689
+    },
+    {
+     "owner": "Number | warm focus 4.002",
+     "path": "scale",
+     "a": 669,
+     "b": 675
+    },
+    {
+     "owner": "Number | warm focus 4.002",
+     "path": "scale",
+     "a": 681,
+     "b": 689
+    }
+   ],
+   "n_evidence": 6
+  },
+  "U2-38": {
+   "frames": [
+    721,
+    737
+   ],
+   "drivers": [
+    "B013 | Card galleon"
+   ],
+   "expanded": 43,
+   "claimed": [
+    "location",
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B013 | Card galleon",
+     "path": "location",
+     "a": 721,
+     "b": 737
+    },
+    {
+     "owner": "B013 | Card galleon",
+     "path": "location",
+     "a": 721,
+     "b": 741
+    },
+    {
+     "owner": "B013 | Card galleon",
+     "path": "location",
+     "a": 721,
+     "b": 741
+    },
+    {
+     "owner": "B013 | Card galleon",
+     "path": "scale",
+     "a": 720,
+     "b": 724
+    }
+   ],
+   "n_evidence": 6
+  },
+  "U2-39": {
+   "frames": [
+    750,
+    769
+   ],
+   "drivers": [
+    "B013 | Twice"
+   ],
+   "expanded": 18,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B013 | Twice",
+     "path": "scale",
+     "a": 750,
+     "b": 769
+    },
+    {
+     "owner": "B013 | Twice",
+     "path": "scale",
+     "a": 750,
+     "b": 769
+    },
+    {
+     "owner": "B013 | Twice",
+     "path": "scale",
+     "a": 750,
+     "b": 769
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-40": {
+   "frames": [
+    751,
+    767
+   ],
+   "drivers": [
+    "B013 | Card yacht"
+   ],
+   "expanded": 39,
+   "claimed": [
+    "location",
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B013 | Card yacht",
+     "path": "location",
+     "a": 751,
+     "b": 767
+    },
+    {
+     "owner": "B013 | Card yacht",
+     "path": "location",
+     "a": 751,
+     "b": 771
+    },
+    {
+     "owner": "B013 | Card yacht",
+     "path": "location",
+     "a": 751,
+     "b": 771
+    },
+    {
+     "owner": "B013 | Card yacht",
+     "path": "scale",
+     "a": 750,
+     "b": 756
+    }
+   ],
+   "n_evidence": 6
+  },
+  "U2-41": {
+   "frames": [
+    806,
+    822
+   ],
+   "drivers": [
+    "B013 | Card canoe"
+   ],
+   "expanded": 43,
+   "claimed": [
+    "location",
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B013 | Card canoe",
+     "path": "location",
+     "a": 806,
+     "b": 822
+    },
+    {
+     "owner": "B013 | Card canoe",
+     "path": "location",
+     "a": 806,
+     "b": 826
+    },
+    {
+     "owner": "B013 | Card canoe",
+     "path": "location",
+     "a": 806,
+     "b": 826
+    },
+    {
+     "owner": "B013 | Card canoe",
+     "path": "scale",
+     "a": 805,
+     "b": 811
+    }
+   ],
+   "n_evidence": 6
+  },
+  "U2-42": {
+   "frames": [
+    841,
+    908
+   ],
+   "drivers": [
+    "Trade | galleon plaque",
+    "B013 | Card galleon",
+    "B013 | Card canoe"
+   ],
+   "expanded": 81,
+   "claimed": [
+    "location"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B013 | Card canoe",
+     "path": "location",
+     "a": 842,
+     "b": 899
+    },
+    {
+     "owner": "B013 | Card canoe",
+     "path": "location",
+     "a": 827,
+     "b": 900
+    },
+    {
+     "owner": "B013 | Card canoe",
+     "path": "location",
+     "a": 827,
+     "b": 841
+    },
+    {
+     "owner": "B013 | Card galleon",
+     "path": "location",
+     "a": 849,
+     "b": 908
+    }
+   ],
+   "n_evidence": 7
+  },
+  "U2-43": {
+   "frames": [
+    912,
+    945
+   ],
+   "drivers": [
+    "Recognition | glint.001"
+   ],
+   "expanded": 4,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "Recognition | glint.001",
+     "path": "scale",
+     "a": 912,
+     "b": 923
+    },
+    {
+     "owner": "Recognition | glint.001",
+     "path": "scale",
+     "a": 936,
+     "b": 945
+    },
+    {
+     "owner": "Recognition | glint.001",
+     "path": "scale",
+     "a": 912,
+     "b": 913
+    },
+    {
+     "owner": "Recognition | glint.001",
+     "path": "scale",
+     "a": 936,
+     "b": 945
+    }
+   ],
+   "n_evidence": 6
+  },
+  "U2-44": {
+   "frames": [
+    912,
+    1038
+   ],
+   "drivers": [
+    "Trade | canoe glaze",
+    "Trade | canoe lettering"
+   ],
+   "expanded": 2,
+   "claimed": [
+    "matnode"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "Trade | canoe glaze",
+     "path": "nodes[\"Body\"].inputs[0].default_value",
+     "a": 912,
+     "b": 913
+    },
+    {
+     "owner": "Trade | canoe glaze",
+     "path": "nodes[\"Body\"].inputs[0].default_value",
+     "a": 1037,
+     "b": 1038
+    },
+    {
+     "owner": "Trade | canoe glaze",
+     "path": "nodes[\"Body\"].inputs[0].default_value",
+     "a": 912,
+     "b": 913
+    },
+    {
+     "owner": "Trade | canoe glaze",
+     "path": "nodes[\"Body\"].inputs[0].default_value",
+     "a": 1037,
+     "b": 1038
+    }
+   ],
+   "n_evidence": 24
+  },
+  "U2-45": {
+   "frames": [
+    923,
+    942
+   ],
+   "drivers": [
+    "B013 | Twice"
+   ],
+   "expanded": 18,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B013 | Twice",
+     "path": "scale",
+     "a": 923,
+     "b": 942
+    },
+    {
+     "owner": "B013 | Twice",
+     "path": "scale",
+     "a": 923,
+     "b": 942
+    },
+    {
+     "owner": "B013 | Twice",
+     "path": "scale",
+     "a": 923,
+     "b": 942
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-47": {
+   "frames": [
+    1088,
+    1102
+   ],
+   "drivers": [
+    "B013 | Card canoe"
+   ],
+   "expanded": 43,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B013 | Card canoe",
+     "path": "scale",
+     "a": 1088,
+     "b": 1102
+    },
+    {
+     "owner": "B013 | Card canoe",
+     "path": "scale",
+     "a": 1088,
+     "b": 1102
+    },
+    {
+     "owner": "B013 | Card canoe",
+     "path": "scale",
+     "a": 1088,
+     "b": 1102
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-48": {
+   "frames": [
+    1100,
+    1119
+   ],
+   "drivers": [
+    "B013 | Twice"
+   ],
+   "expanded": 18,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B013 | Twice",
+     "path": "scale",
+     "a": 1100,
+     "b": 1119
+    },
+    {
+     "owner": "B013 | Twice",
+     "path": "scale",
+     "a": 1100,
+     "b": 1119
+    },
+    {
+     "owner": "B013 | Twice",
+     "path": "scale",
+     "a": 1100,
+     "b": 1119
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-49": {
+   "frames": [
+    1109,
+    1156
+   ],
+   "drivers": [
+    "B015 | anything plaque",
+    "B015 | Composing tip"
+   ],
+   "expanded": 44,
+   "claimed": [
+    "location",
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B015 | anything plaque",
+     "path": "location",
+     "a": 1109,
+     "b": 1156
+    },
+    {
+     "owner": "B015 | anything plaque",
+     "path": "location",
+     "a": 1110,
+     "b": 1156
+    },
+    {
+     "owner": "B015 | anything plaque",
+     "path": "scale",
+     "a": 1109,
+     "b": 1122
+    },
+    {
+     "owner": "B015 | anything plaque",
+     "path": "scale",
+     "a": 1109,
+     "b": 1122
+    }
+   ],
+   "n_evidence": 10
+  },
+  "U2-50": {
+   "frames": [
+    1172,
+    1196
+   ],
+   "drivers": [
+    "B015 | Composing tip"
+   ],
+   "expanded": 31,
+   "claimed": [
+    "location",
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B015 | Composing tip",
+     "path": "location",
+     "a": 1172,
+     "b": 1195
+    },
+    {
+     "owner": "B015 | Composing tip",
+     "path": "location",
+     "a": 1172,
+     "b": 1195
+    },
+    {
+     "owner": "B015 | Composing tip",
+     "path": "scale",
+     "a": 1181,
+     "b": 1196
+    },
+    {
+     "owner": "B015 | Composing tip",
+     "path": "scale",
+     "a": 1181,
+     "b": 1196
+    }
+   ],
+   "n_evidence": 5
+  },
+  "U2-51": {
+   "frames": [
+    1204,
+    1223
+   ],
+   "drivers": [
+    "B013 | Twice"
+   ],
+   "expanded": 18,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B013 | Twice",
+     "path": "scale",
+     "a": 1204,
+     "b": 1223
+    },
+    {
+     "owner": "B013 | Twice",
+     "path": "scale",
+     "a": 1204,
+     "b": 1223
+    },
+    {
+     "owner": "B013 | Twice",
+     "path": "scale",
+     "a": 1204,
+     "b": 1223
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-52": {
+   "frames": [
+    1210,
+    1237
+   ],
+   "drivers": [
+    "B015 | 4 to 8"
+   ],
+   "expanded": 13,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B015 | 4 to 8",
+     "path": "scale",
+     "a": 1210,
+     "b": 1237
+    },
+    {
+     "owner": "B015 | 4 to 8",
+     "path": "scale",
+     "a": 1210,
+     "b": 1211
+    },
+    {
+     "owner": "B015 | 4 to 8",
+     "path": "scale",
+     "a": 1210,
+     "b": 1211
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-53": {
+   "frames": [
+    1282,
+    1296
+   ],
+   "drivers": [
+    "B013 | Card galleon",
+    "B013 | Card yacht",
+    "B015 | anything plaque",
+    "B015 | Composing tip"
+   ],
+   "expanded": 117,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B013 | Card galleon",
+     "path": "scale",
+     "a": 1282,
+     "b": 1296
+    },
+    {
+     "owner": "B013 | Card galleon",
+     "path": "scale",
+     "a": 1282,
+     "b": 1296
+    },
+    {
+     "owner": "B013 | Card galleon",
+     "path": "scale",
+     "a": 1282,
+     "b": 1296
+    },
+    {
+     "owner": "B013 | Card yacht",
+     "path": "scale",
+     "a": 1282,
+     "b": 1296
+    }
+   ],
+   "n_evidence": 9
+  },
+  "U2-54": {
+   "frames": [
+    1308,
+    1348
+   ],
+   "drivers": [
+    "B015 | Specular"
+   ],
+   "expanded": 10,
+   "claimed": [
+    "location",
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B015 | Specular",
+     "path": "location",
+     "a": 1308,
+     "b": 1348
+    },
+    {
+     "owner": "B015 | Specular",
+     "path": "scale",
+     "a": 1308,
+     "b": 1314
+    },
+    {
+     "owner": "B015 | Specular",
+     "path": "scale",
+     "a": 1342,
+     "b": 1348
+    },
+    {
+     "owner": "B015 | Specular",
+     "path": "scale",
+     "a": 1308,
+     "b": 1314
+    }
+   ],
+   "n_evidence": 7
+  },
+  "U2-55": {
+   "frames": [
+    1354,
+    1394
+   ],
+   "drivers": [
+    "B015 | Specular.001"
+   ],
+   "expanded": 10,
+   "claimed": [
+    "location",
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B015 | Specular.001",
+     "path": "location",
+     "a": 1354,
+     "b": 1394
+    },
+    {
+     "owner": "B015 | Specular.001",
+     "path": "scale",
+     "a": 1354,
+     "b": 1360
+    },
+    {
+     "owner": "B015 | Specular.001",
+     "path": "scale",
+     "a": 1388,
+     "b": 1394
+    },
+    {
+     "owner": "B015 | Specular.001",
+     "path": "scale",
+     "a": 1354,
+     "b": 1360
+    }
+   ],
+   "n_evidence": 7
+  },
+  "U2-57": {
+   "frames": [
+    1419,
+    1433
+   ],
+   "drivers": [
+    "B013 | Folding rule",
+    "B015 | 4 to 8"
+   ],
+   "expanded": 285,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B013 | Folding rule",
+     "path": "scale",
+     "a": 1419,
+     "b": 1433
+    },
+    {
+     "owner": "B013 | Folding rule",
+     "path": "scale",
+     "a": 1419,
+     "b": 1433
+    },
+    {
+     "owner": "B013 | Folding rule",
+     "path": "scale",
+     "a": 1419,
+     "b": 1433
+    },
+    {
+     "owner": "B015 | 4 to 8",
+     "path": "scale",
+     "a": 1419,
+     "b": 1433
+    }
+   ],
+   "n_evidence": 6
+  },
+  "U2-58": {
+   "frames": [
+    1453,
+    1510
+   ],
+   "drivers": [
+    "B016 | Walnut cover",
+    "Walnut | roll"
+   ],
+   "expanded": 73,
+   "claimed": [
+    "color",
+    "location",
+    "matnode"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B016 | Walnut cover",
+     "path": "location",
+     "a": 1453,
+     "b": 1510
+    },
+    {
+     "owner": "Porcelain pin.043",
+     "path": "color",
+     "a": 1453,
+     "b": 1468
+    },
+    {
+     "owner": "Porcelain pin.044",
+     "path": "color",
+     "a": 1453,
+     "b": 1468
+    },
+    {
+     "owner": "Porcelain pin.045",
+     "path": "color",
+     "a": 1453,
+     "b": 1468
+    }
+   ],
+   "n_evidence": 30
+  },
+  "U2-59": {
+   "frames": [
+    1511,
+    1512
+   ],
+   "drivers": [
+    "B009 | Number row"
+   ],
+   "expanded": 37,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B009 | Number row",
+     "path": "scale",
+     "a": 1511,
+     "b": 1512
+    },
+    {
+     "owner": "B009 | Number row",
+     "path": "scale",
+     "a": 1511,
+     "b": 1512
+    },
+    {
+     "owner": "B009 | Number row",
+     "path": "scale",
+     "a": 1511,
+     "b": 1512
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-60": {
+   "frames": [
+    1517,
+    1533
+   ],
+   "drivers": [
+    "Rank | canoe"
+   ],
+   "expanded": 39,
+   "claimed": [
+    "location",
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "Rank | canoe",
+     "path": "location",
+     "a": 1517,
+     "b": 1533
+    },
+    {
+     "owner": "Rank | canoe",
+     "path": "location",
+     "a": 1517,
+     "b": 1537
+    },
+    {
+     "owner": "Rank | canoe",
+     "path": "location",
+     "a": 1517,
+     "b": 1537
+    },
+    {
+     "owner": "Rank | canoe",
+     "path": "scale",
+     "a": 1516,
+     "b": 1523
+    }
+   ],
+   "n_evidence": 6
+  },
+  "U2-61": {
+   "frames": [
+    1529,
+    1542
+   ],
+   "drivers": [
+    "B016 | Stop 1"
+   ],
+   "expanded": 10,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B016 | Stop 1",
+     "path": "scale",
+     "a": 1529,
+     "b": 1542
+    },
+    {
+     "owner": "B016 | Stop 1",
+     "path": "scale",
+     "a": 1529,
+     "b": 1542
+    },
+    {
+     "owner": "B016 | Stop 1",
+     "path": "scale",
+     "a": 1529,
+     "b": 1542
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-62": {
+   "frames": [
+    1539,
+    1555
+   ],
+   "drivers": [
+    "Rank | yacht"
+   ],
+   "expanded": 42,
+   "claimed": [
+    "location",
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "Rank | yacht",
+     "path": "location",
+     "a": 1539,
+     "b": 1555
+    },
+    {
+     "owner": "Rank | yacht",
+     "path": "location",
+     "a": 1539,
+     "b": 1559
+    },
+    {
+     "owner": "Rank | yacht",
+     "path": "location",
+     "a": 1539,
+     "b": 1559
+    },
+    {
+     "owner": "Rank | yacht",
+     "path": "scale",
+     "a": 1538,
+     "b": 1544
+    }
+   ],
+   "n_evidence": 6
+  },
+  "U2-63": {
+   "frames": [
+    1549,
+    1562
+   ],
+   "drivers": [
+    "B016 | Stop 2"
+   ],
+   "expanded": 10,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B016 | Stop 2",
+     "path": "scale",
+     "a": 1549,
+     "b": 1562
+    },
+    {
+     "owner": "B016 | Stop 2",
+     "path": "scale",
+     "a": 1549,
+     "b": 1562
+    },
+    {
+     "owner": "B016 | Stop 2",
+     "path": "scale",
+     "a": 1549,
+     "b": 1562
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-64": {
+   "frames": [
+    1561,
+    1577
+   ],
+   "drivers": [
+    "Rank | galleon"
+   ],
+   "expanded": 43,
+   "claimed": [
+    "location",
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "Rank | galleon",
+     "path": "location",
+     "a": 1561,
+     "b": 1577
+    },
+    {
+     "owner": "Rank | galleon",
+     "path": "location",
+     "a": 1561,
+     "b": 1581
+    },
+    {
+     "owner": "Rank | galleon",
+     "path": "location",
+     "a": 1561,
+     "b": 1581
+    },
+    {
+     "owner": "Rank | galleon",
+     "path": "scale",
+     "a": 1560,
+     "b": 1564
+    }
+   ],
+   "n_evidence": 6
+  },
+  "U2-65": {
+   "frames": [
+    1568,
+    1581
+   ],
+   "drivers": [
+    "B016 | Stop 3"
+   ],
+   "expanded": 25,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B016 | Stop 3",
+     "path": "scale",
+     "a": 1568,
+     "b": 1581
+    },
+    {
+     "owner": "B016 | Stop 3",
+     "path": "scale",
+     "a": 1568,
+     "b": 1581
+    },
+    {
+     "owner": "B016 | Stop 3",
+     "path": "scale",
+     "a": 1568,
+     "b": 1581
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-66": {
+   "frames": [
+    1575,
+    1594
+   ],
+   "drivers": [
+    "B016 | Qualitative size"
+   ],
+   "expanded": 20,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B016 | Qualitative size",
+     "path": "scale",
+     "a": 1575,
+     "b": 1594
+    },
+    {
+     "owner": "B016 | Qualitative size",
+     "path": "scale",
+     "a": 1575,
+     "b": 1594
+    },
+    {
+     "owner": "B016 | Qualitative size",
+     "path": "scale",
+     "a": 1575,
+     "b": 1594
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-67": {
+   "frames": [
+    1613,
+    1621
+   ],
+   "drivers": [
+    "B016 | Right means larger"
+   ],
+   "expanded": 20,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B016 | Growing head",
+     "path": "scale",
+     "a": 1621,
+     "b": 1661
+    },
+    {
+     "owner": "B016 | Growing head",
+     "path": "scale",
+     "a": 1621,
+     "b": 1661
+    },
+    {
+     "owner": "B016 | Growing head",
+     "path": "scale",
+     "a": 1621,
+     "b": 1661
+    },
+    {
+     "owner": "B016 | Right means larger",
+     "path": "scale",
+     "a": 1613,
+     "b": 1621
+    }
+   ],
+   "n_evidence": 8
+  },
+  "U2-68": {
+   "frames": [
+    1621,
+    1661
+   ],
+   "drivers": [
+    "B016 | Growing head",
+    "B016 | Rising length"
+   ],
+   "expanded": 15,
+   "claimed": [
+    "location",
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B016 | Growing head",
+     "path": "location",
+     "a": 1621,
+     "b": 1661
+    },
+    {
+     "owner": "B016 | Growing head",
+     "path": "scale",
+     "a": 1621,
+     "b": 1661
+    },
+    {
+     "owner": "B016 | Growing head",
+     "path": "scale",
+     "a": 1621,
+     "b": 1661
+    },
+    {
+     "owner": "B016 | Growing head",
+     "path": "scale",
+     "a": 1621,
+     "b": 1661
+    }
+   ],
+   "n_evidence": 6
+  },
+  "U2-69": {
+   "frames": [
+    1697,
+    1711
+   ],
+   "drivers": [
+    "B016 | Right means larger",
+    "B016 | Growing head",
+    "B016 | Rising length"
+   ],
+   "expanded": 20,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B016 | Right means larger",
+     "path": "scale",
+     "a": 1697,
+     "b": 1711
+    },
+    {
+     "owner": "B016 | Right means larger",
+     "path": "scale",
+     "a": 1697,
+     "b": 1711
+    },
+    {
+     "owner": "B016 | Right means larger",
+     "path": "scale",
+     "a": 1697,
+     "b": 1711
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-70": {
+   "frames": [
+    1751,
+    1767
+   ],
+   "drivers": [
+    "B017 | Era ticket",
+    "Clip | brass"
+   ],
+   "expanded": 51,
+   "claimed": [
+    "color",
+    "location",
+    "matnode"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B017 | Era ticket",
+     "path": "location",
+     "a": 1751,
+     "b": 1767
+    },
+    {
+     "owner": "B017 | Era ticket",
+     "path": "location",
+     "a": 1751,
+     "b": 1771
+    },
+    {
+     "owner": "B017 | Era ticket",
+     "path": "location",
+     "a": 1751,
+     "b": 1771
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-71": {
+   "frames": [
+    1797,
+    1828
+   ],
+   "drivers": [
+    "B017 | Follow the groove"
+   ],
+   "expanded": 7,
+   "claimed": [
+    "location",
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B017 | Follow the groove",
+     "path": "location",
+     "a": 1797,
+     "b": 1828
+    },
+    {
+     "owner": "B017 | Follow the groove",
+     "path": "scale",
+     "a": 1797,
+     "b": 1803
+    },
+    {
+     "owner": "B017 | Follow the groove",
+     "path": "scale",
+     "a": 1821,
+     "b": 1828
+    },
+    {
+     "owner": "B017 | Follow the groove",
+     "path": "scale",
+     "a": 1797,
+     "b": 1803
+    }
+   ],
+   "n_evidence": 7
+  },
+  "U2-72": {
+   "frames": [
+    1826,
+    1841
+   ],
+   "drivers": [
+    "B017 | Direction left",
+    "B017 | Direction right"
+   ],
+   "expanded": 11,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B017 | Direction left",
+     "path": "scale",
+     "a": 1826,
+     "b": 1841
+    },
+    {
+     "owner": "B017 | Direction left",
+     "path": "scale",
+     "a": 1826,
+     "b": 1841
+    },
+    {
+     "owner": "B017 | Direction left",
+     "path": "scale",
+     "a": 1826,
+     "b": 1841
+    },
+    {
+     "owner": "B017 | Direction right",
+     "path": "scale",
+     "a": 1826,
+     "b": 1841
+    }
+   ],
+   "n_evidence": 6
+  },
+  "U2-74": {
+   "frames": [
+    1902,
+    1915
+   ],
+   "drivers": [
+    "B018 | Carriage jaw"
+   ],
+   "expanded": 9,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B018 | Carriage jaw",
+     "path": "scale",
+     "a": 1902,
+     "b": 1915
+    },
+    {
+     "owner": "B018 | Carriage jaw",
+     "path": "scale",
+     "a": 1902,
+     "b": 1915
+    },
+    {
+     "owner": "B018 | Carriage jaw",
+     "path": "scale",
+     "a": 1902,
+     "b": 1915
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-75": {
+   "frames": [
+    1915,
+    1965
+   ],
+   "drivers": [
+    "B017 | Direction left"
+   ],
+   "expanded": 7,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B017 | Direction left",
+     "path": "scale",
+     "a": 1915,
+     "b": 1930
+    },
+    {
+     "owner": "B017 | Direction left",
+     "path": "scale",
+     "a": 1951,
+     "b": 1965
+    },
+    {
+     "owner": "B017 | Direction left",
+     "path": "scale",
+     "a": 1915,
+     "b": 1930
+    },
+    {
+     "owner": "B017 | Direction left",
+     "path": "scale",
+     "a": 1951,
+     "b": 1965
+    }
+   ],
+   "n_evidence": 6
+  },
+  "U2-76": {
+   "frames": [
+    1917,
+    1964
+   ],
+   "drivers": [
+    "Rank | galleon",
+    "B016 | Stop 3",
+    "B017 | Era ticket"
+   ],
+   "expanded": 117,
+   "claimed": [
+    "location"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B016 | Stop 3",
+     "path": "location",
+     "a": 1917,
+     "b": 1964
+    },
+    {
+     "owner": "B017 | Era ticket",
+     "path": "location",
+     "a": 1917,
+     "b": 1964
+    },
+    {
+     "owner": "Rank | galleon",
+     "path": "location",
+     "a": 1917,
+     "b": 1964
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-77": {
+   "frames": [
+    1923,
+    2000
+   ],
+   "drivers": [
+    "Size | smaller"
+   ],
+   "expanded": 1,
+   "claimed": [
+    "matnode"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "Size | smaller",
+     "path": "nodes[\"Body\"].inputs[0].default_value",
+     "a": 1923,
+     "b": 1933
+    },
+    {
+     "owner": "Size | smaller",
+     "path": "nodes[\"Body\"].inputs[0].default_value",
+     "a": 1989,
+     "b": 2000
+    },
+    {
+     "owner": "Size | smaller",
+     "path": "nodes[\"Body\"].inputs[0].default_value",
+     "a": 1923,
+     "b": 1933
+    },
+    {
+     "owner": "Size | smaller",
+     "path": "nodes[\"Body\"].inputs[0].default_value",
+     "a": 1989,
+     "b": 2000
+    }
+   ],
+   "n_evidence": 12
+  },
+  "U2-78": {
+   "frames": [
+    1961,
+    1972
+   ],
+   "drivers": [
+    "B018 | Witness 1"
+   ],
+   "expanded": 7,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B018 | Witness 1",
+     "path": "scale",
+     "a": 1961,
+     "b": 1972
+    },
+    {
+     "owner": "B018 | Witness 1",
+     "path": "scale",
+     "a": 1961,
+     "b": 1972
+    },
+    {
+     "owner": "B018 | Witness 1",
+     "path": "scale",
+     "a": 1961,
+     "b": 1972
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-79": {
+   "frames": [
+    2000,
+    2045
+   ],
+   "drivers": [
+    "B017 | Direction right"
+   ],
+   "expanded": 7,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B017 | Direction right",
+     "path": "scale",
+     "a": 2000,
+     "b": 2015
+    },
+    {
+     "owner": "B017 | Direction right",
+     "path": "scale",
+     "a": 2031,
+     "b": 2045
+    },
+    {
+     "owner": "B017 | Direction right",
+     "path": "scale",
+     "a": 2000,
+     "b": 2015
+    },
+    {
+     "owner": "B017 | Direction right",
+     "path": "scale",
+     "a": 2031,
+     "b": 2045
+    }
+   ],
+   "n_evidence": 6
+  },
+  "U2-80": {
+   "frames": [
+    2002,
+    2044
+   ],
+   "drivers": [
+    "Rank | galleon",
+    "B016 | Stop 3",
+    "B017 | Era ticket"
+   ],
+   "expanded": 117,
+   "claimed": [
+    "location"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B016 | Stop 3",
+     "path": "location",
+     "a": 2002,
+     "b": 2044
+    },
+    {
+     "owner": "B017 | Era ticket",
+     "path": "location",
+     "a": 2002,
+     "b": 2044
+    },
+    {
+     "owner": "Rank | galleon",
+     "path": "location",
+     "a": 2002,
+     "b": 2044
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-81": {
+   "frames": [
+    2006,
+    2067
+   ],
+   "drivers": [
+    "Size | larger"
+   ],
+   "expanded": 1,
+   "claimed": [
+    "matnode"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "Size | larger",
+     "path": "nodes[\"Body\"].inputs[0].default_value",
+     "a": 2006,
+     "b": 2016
+    },
+    {
+     "owner": "Size | larger",
+     "path": "nodes[\"Body\"].inputs[0].default_value",
+     "a": 2056,
+     "b": 2067
+    },
+    {
+     "owner": "Size | larger",
+     "path": "nodes[\"Body\"].inputs[0].default_value",
+     "a": 2006,
+     "b": 2016
+    },
+    {
+     "owner": "Size | larger",
+     "path": "nodes[\"Body\"].inputs[0].default_value",
+     "a": 2056,
+     "b": 2067
+    }
+   ],
+   "n_evidence": 12
+  },
+  "U2-82": {
+   "frames": [
+    2042,
+    2053
+   ],
+   "drivers": [
+    "B018 | Witness 2"
+   ],
+   "expanded": 7,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B018 | Witness 2",
+     "path": "scale",
+     "a": 2042,
+     "b": 2053
+    },
+    {
+     "owner": "B018 | Witness 2",
+     "path": "scale",
+     "a": 2042,
+     "b": 2053
+    },
+    {
+     "owner": "B018 | Witness 2",
+     "path": "scale",
+     "a": 2042,
+     "b": 2053
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-83": {
+   "frames": [
+    2076,
+    2118
+   ],
+   "drivers": [
+    "Rank | galleon",
+    "B016 | Stop 3",
+    "B017 | Era ticket"
+   ],
+   "expanded": 117,
+   "claimed": [
+    "location"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B016 | Stop 3",
+     "path": "location",
+     "a": 2076,
+     "b": 2118
+    },
+    {
+     "owner": "B017 | Era ticket",
+     "path": "location",
+     "a": 2076,
+     "b": 2118
+    },
+    {
+     "owner": "Rank | galleon",
+     "path": "location",
+     "a": 2076,
+     "b": 2118
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-84": {
+   "frames": [
+    2120,
+    2145
+   ],
+   "drivers": [
+    "B018 | Carriage jaw",
+    "B018 | Witness 1",
+    "B018 | Witness 2",
+    "B017 | Direction left",
+    "B017 | Direction right"
+   ],
+   "expanded": 26,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B017 | Direction left",
+     "path": "scale",
+     "a": 2131,
+     "b": 2145
+    },
+    {
+     "owner": "B017 | Direction left",
+     "path": "scale",
+     "a": 2131,
+     "b": 2145
+    },
+    {
+     "owner": "B017 | Direction left",
+     "path": "scale",
+     "a": 2131,
+     "b": 2145
+    },
+    {
+     "owner": "B017 | Direction right",
+     "path": "scale",
+     "a": 2131,
+     "b": 2145
+    }
+   ],
+   "n_evidence": 15
+  },
+  "U2-85": {
+   "frames": [
+    2168,
+    2205
+   ],
+   "drivers": [
+    "B019 | Four",
+    "Name tag | brass eye.001",
+    "Name tag | linen loop.001"
+   ],
+   "expanded": 41,
+   "claimed": [
+    "location",
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B019 | Four",
+     "path": "scale",
+     "a": 2168,
+     "b": 2181
+    },
+    {
+     "owner": "B019 | Four",
+     "path": "scale",
+     "a": 2168,
+     "b": 2181
+    },
+    {
+     "owner": "B019 | Four",
+     "path": "scale",
+     "a": 2168,
+     "b": 2181
+    },
+    {
+     "owner": "B019 | Four",
+     "path": "location",
+     "a": 2168,
+     "b": 2193
+    }
+   ],
+   "n_evidence": 10
+  },
+  "U2-86": {
+   "frames": [
+    2184,
+    2262
+   ],
+   "drivers": [
+    "Ordinal | yacht glaze",
+    "Ordinal | yacht lettering",
+    "Recognition | glint.002"
+   ],
+   "expanded": 5,
+   "claimed": [
+    "matnode"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "Ordinal | yacht glaze",
+     "path": "nodes[\"Body\"].inputs[0].default_value",
+     "a": 2184,
+     "b": 2185
+    },
+    {
+     "owner": "Ordinal | yacht glaze",
+     "path": "nodes[\"Body\"].inputs[0].default_value",
+     "a": 2261,
+     "b": 2262
+    },
+    {
+     "owner": "Ordinal | yacht glaze",
+     "path": "nodes[\"Body\"].inputs[0].default_value",
+     "a": 2184,
+     "b": 2185
+    },
+    {
+     "owner": "Ordinal | yacht glaze",
+     "path": "nodes[\"Body\"].inputs[0].default_value",
+     "a": 2261,
+     "b": 2262
+    }
+   ],
+   "n_evidence": 24
+  },
+  "U2-87": {
+   "frames": [
+    2248,
+    2262
+   ],
+   "drivers": [
+    "B019 | Recall the tag"
+   ],
+   "expanded": 42,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B019 | Recall the tag",
+     "path": "scale",
+     "a": 2248,
+     "b": 2262
+    },
+    {
+     "owner": "B019 | Recall the tag",
+     "path": "scale",
+     "a": 2248,
+     "b": 2262
+    },
+    {
+     "owner": "B019 | Recall the tag",
+     "path": "scale",
+     "a": 2248,
+     "b": 2262
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-88": {
+   "frames": [
+    2258,
+    2271
+   ],
+   "drivers": [
+    "B016 | Stop 1",
+    "B016 | Stop 2",
+    "B016 | Stop 3"
+   ],
+   "expanded": 37,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B016 | Stop 1",
+     "path": "scale",
+     "a": 2258,
+     "b": 2271
+    },
+    {
+     "owner": "B016 | Stop 1",
+     "path": "scale",
+     "a": 2258,
+     "b": 2271
+    },
+    {
+     "owner": "B016 | Stop 1",
+     "path": "scale",
+     "a": 2258,
+     "b": 2271
+    },
+    {
+     "owner": "B016 | Stop 2",
+     "path": "scale",
+     "a": 2258,
+     "b": 2271
+    }
+   ],
+   "n_evidence": 9
+  },
+  "U2-89": {
+   "frames": [
+    2262,
+    2286
+   ],
+   "drivers": [
+    "B019 | Order key 1",
+    "B019 | Order key 2",
+    "B019 | Order key 3"
+   ],
+   "expanded": 32,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B019 | Order key 1",
+     "path": "scale",
+     "a": 2262,
+     "b": 2278
+    },
+    {
+     "owner": "B019 | Order key 1",
+     "path": "scale",
+     "a": 2262,
+     "b": 2278
+    },
+    {
+     "owner": "B019 | Order key 1",
+     "path": "scale",
+     "a": 2262,
+     "b": 2278
+    },
+    {
+     "owner": "B019 | Order key 2",
+     "path": "scale",
+     "a": 2266,
+     "b": 2282
+    }
+   ],
+   "n_evidence": 9
+  },
+  "U2-90": {
+   "frames": [
+    2316,
+    2421
+   ],
+   "drivers": [
+    "B019 | Brass reader"
+   ],
+   "expanded": 19,
+   "claimed": [
+    "location",
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B019 | Brass reader",
+     "path": "scale",
+     "a": 2316,
+     "b": 2328
+    },
+    {
+     "owner": "B019 | Brass reader",
+     "path": "scale",
+     "a": 2410,
+     "b": 2421
+    },
+    {
+     "owner": "B019 | Brass reader",
+     "path": "scale",
+     "a": 2316,
+     "b": 2328
+    },
+    {
+     "owner": "B019 | Brass reader",
+     "path": "scale",
+     "a": 2410,
+     "b": 2421
+    }
+   ],
+   "n_evidence": 9
+  },
+  "U2-91": {
+   "frames": [
+    2337,
+    2397
+   ],
+   "drivers": [
+    "B019 | Read 1",
+    "B019 | Read 2",
+    "B019 | Read 3"
+   ],
+   "expanded": 18,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B019 | Read 1",
+     "path": "scale",
+     "a": 2337,
+     "b": 2347
+    },
+    {
+     "owner": "B019 | Read 1",
+     "path": "scale",
+     "a": 2337,
+     "b": 2347
+    },
+    {
+     "owner": "B019 | Read 1",
+     "path": "scale",
+     "a": 2337,
+     "b": 2347
+    },
+    {
+     "owner": "B019 | Read 2",
+     "path": "scale",
+     "a": 2362,
+     "b": 2372
+    }
+   ],
+   "n_evidence": 9
+  },
+  "U2-92": {
+   "frames": [
+    2442,
+    2456
+   ],
+   "drivers": [
+    "B016 | Qualitative size",
+    "Size | smaller",
+    "Size | larger"
+   ],
+   "expanded": 20,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B016 | Qualitative size",
+     "path": "scale",
+     "a": 2442,
+     "b": 2456
+    },
+    {
+     "owner": "B016 | Qualitative size",
+     "path": "scale",
+     "a": 2442,
+     "b": 2456
+    },
+    {
+     "owner": "B016 | Qualitative size",
+     "path": "scale",
+     "a": 2442,
+     "b": 2456
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-93": {
+   "frames": [
+    2474,
+    2512
+   ],
+   "drivers": [
+    "B020 | Other words",
+    "Folio | oak",
+    "Folio | key"
+   ],
+   "expanded": 44,
+   "claimed": [
+    "rotation_euler",
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B020 | Other words",
+     "path": "scale",
+     "a": 2474,
+     "b": 2485
+    },
+    {
+     "owner": "B020 | Other words",
+     "path": "scale",
+     "a": 2474,
+     "b": 2485
+    },
+    {
+     "owner": "B020 | Other words",
+     "path": "scale",
+     "a": 2474,
+     "b": 2485
+    },
+    {
+     "owner": "Folio | key",
+     "path": "rotation_euler",
+     "a": 2475,
+     "b": 2512
+    }
+   ],
+   "n_evidence": 5
+  },
+  "U2-95": {
+   "frames": [
+    2584,
+    2606
+   ],
+   "drivers": [
+    "B020 | Keep size"
+   ],
+   "expanded": 11,
+   "claimed": [
+    "location",
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B020 | Keep size",
+     "path": "location",
+     "a": 2584,
+     "b": 2606
+    },
+    {
+     "owner": "B020 | Keep size",
+     "path": "location",
+     "a": 2584,
+     "b": 2606
+    },
+    {
+     "owner": "B020 | Keep size",
+     "path": "scale",
+     "a": 2584,
+     "b": 2601
+    },
+    {
+     "owner": "B020 | Keep size",
+     "path": "scale",
+     "a": 2584,
+     "b": 2601
+    }
+   ],
+   "n_evidence": 5
+  },
+  "U2-96": {
+   "frames": [
+    2610,
+    2634
+   ],
+   "drivers": [
+    "B020 | Era bookmark"
+   ],
+   "expanded": 6,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B020 | Era bookmark",
+     "path": "scale",
+     "a": 2610,
+     "b": 2611
+    },
+    {
+     "owner": "B020 | Era bookmark",
+     "path": "scale",
+     "a": 2610,
+     "b": 2634
+    },
+    {
+     "owner": "B020 | Era bookmark",
+     "path": "scale",
+     "a": 2610,
+     "b": 2611
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-98": {
+   "frames": [
+    2709,
+    2726
+   ],
+   "drivers": [
+    "B021 | first coordinate"
+   ],
+   "expanded": 5,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B021 | first coordinate",
+     "path": "scale",
+     "a": 2709,
+     "b": 2726
+    },
+    {
+     "owner": "B021 | first coordinate",
+     "path": "scale",
+     "a": 2709,
+     "b": 2726
+    },
+    {
+     "owner": "B021 | first coordinate",
+     "path": "scale",
+     "a": 2709,
+     "b": 2726
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-103": {
+   "frames": [
+    1561,
+    1577
+   ],
+   "drivers": [
+    "Rank | galleon"
+   ],
+   "expanded": 43,
+   "claimed": [
+    "location"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "Rank | galleon",
+     "path": "location",
+     "a": 1561,
+     "b": 1577
+    },
+    {
+     "owner": "Rank | galleon",
+     "path": "location",
+     "a": 1561,
+     "b": 1581
+    },
+    {
+     "owner": "Rank | galleon",
+     "path": "location",
+     "a": 1561,
+     "b": 1581
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-105": {
+   "frames": [
+    1511,
+    1512
+   ],
+   "drivers": [
+    "B009 | Number row",
+    "Line | Datum"
+   ],
+   "expanded": 37,
+   "claimed": [
+    "scale"
+   ],
+   "present": true,
+   "evidence": [
+    {
+     "owner": "B009 | Number row",
+     "path": "scale",
+     "a": 1511,
+     "b": 1512
+    },
+    {
+     "owner": "B009 | Number row",
+     "path": "scale",
+     "a": 1511,
+     "b": 1512
+    },
+    {
+     "owner": "B009 | Number row",
+     "path": "scale",
+     "a": 1511,
+     "b": 1512
+    }
+   ],
+   "n_evidence": 3
+  },
+  "U2-99": {
+   "frames": [
+    430,
+    2457
+   ],
+   "drivers": [
+    "Assignment | canoe",
+    "Assignment | yacht",
+    "Assignment | galleon",
+    "B010 | Carry the four",
+    "Name tag | brass eye",
+    "Name tag | linen loop",
+    "B010 | Match the lookup",
+    "B013 | Card canoe",
+    "B013 | Card yacht",
+    "B013 | Card galleon",
+    "B015 | anything plaque",
+    "B015 | Composing tip",
+    "B013 | Folding rule",
+    "B015 | 4 to 8",
+    "B016 | Right means larger",
+    "B019 | Recall the tag",
+    "B016 | Qualitative size"
+   ],
+   "present": true,
+   "evidence": {
+    "scale_bottoms": {
+     "0.0": 45,
+     "1e-05": 156,
+     "0.0001": 31,
+     "1.0": 6,
+     "0.42": 3,
+     "0.03": 1,
+     "0.4": 1
+    },
+    "exit_groups": 7
+   }
+  },
+  "U2-100": {
+   "frames": [
+    1,
+    2748
+   ],
+   "drivers": [],
+   "present": true,
+   "evidence": {
+    "alpha_flat_1": 268,
+    "alpha_varying": 29,
+    "alpha_varying_span": [
+     [
+      1453,
+      1468
+     ]
+    ]
+   }
+  },
+  "U2-101": {
+   "frames": [
+    1,
+    2748
+   ],
+   "drivers": [],
+   "present": true,
+   "evidence": {
+    "clear_copies": 297,
+    "clear_intervals": 1005,
+    "compositor_intervals": 18,
+    "compositor_keys": 326
+   }
+  },
+  "U2-102": {
+   "frames": [
+    41,
+    1786
+   ],
+   "drivers": [
+    "ID | print canoe",
+    "ID | print yacht",
+    "ID | print galleon",
+    "B013 | Card galleon",
+    "B013 | Card yacht",
+    "B013 | Card canoe",
+    "Rank | canoe",
+    "Rank | yacht",
+    "Rank | galleon",
+    "B017 | Era ticket",
+    "B010 | Carry the four"
+   ],
+   "present": true,
+   "evidence": {
+    "flights": 11
+   }
+  },
+  "U2-104": {
+   "frames": [
+    1575,
+    2456
+   ],
+   "drivers": [
+    "Ink | smaller",
+    "Ink | larger",
+    "Ink | SIZE"
+   ],
+   "present": true,
+   "evidence": {
+    "note": "static label-size row: identities exist in dump; px from FINAL crops, no interval expected"
+   }
+  },
+  "U2-28": {
+   "frames": [
+    520,
+    602
+   ],
+   "drivers": [],
+   "present": true,
+   "evidence": {
+    "spans": [
+     [
+      515,
+      606
+     ]
+    ],
+    "still_coverage": 1.0,
+    "blips": 0
+   },
+   "note": "hold asserted against pixel-still spans (u2-dmean, STILL_T=0.02)"
+  },
+  "U2-46": {
+   "frames": [
+    959,
+    1037
+   ],
+   "drivers": [],
+   "present": true,
+   "evidence": {
+    "spans": [
+     [
+      959,
+      1000
+     ],
+     [
+      1002,
+      1037
+     ]
+    ],
+    "still_coverage": 0.9872,
+    "blips": 1
+   },
+   "note": "hold asserted against pixel-still spans (u2-dmean, STILL_T=0.02)"
+  },
+  "U2-56": {
+   "frames": [
+    1395,
+    1408
+   ],
+   "drivers": [],
+   "present": true,
+   "evidence": {
+    "spans": [
+     [
+      1385,
+      1406
+     ]
+    ],
+    "still_coverage": 0.9231,
+    "blips": 1
+   },
+   "note": "hold asserted against pixel-still spans (u2-dmean, STILL_T=0.02)"
+  },
+  "U2-73": {
+   "frames": [
+    1842,
+    1909
+   ],
+   "drivers": [],
+   "present": true,
+   "evidence": {
+    "spans": [
+     [
+      1826,
+      1887
+     ],
+     [
+      1891,
+      1911
+     ]
+    ],
+    "still_coverage": 0.9701,
+    "blips": 2
+   },
+   "note": "hold asserted against pixel-still spans (u2-dmean, STILL_T=0.02)"
+  },
+  "U2-94": {
+   "frames": [
+    2513,
+    2583
+   ],
+   "drivers": [],
+   "present": true,
+   "evidence": {
+    "spans": [
+     [
+      2513,
+      2589
+     ]
+    ],
+    "still_coverage": 1.0,
+    "blips": 0
+   },
+   "note": "hold asserted against pixel-still spans (u2-dmean, STILL_T=0.02)"
+  },
+  "U2-97": {
+   "frames": [
+    2635,
+    2708
+   ],
+   "drivers": [],
+   "present": true,
+   "evidence": {
+    "spans": [
+     [
+      2621,
+      2713
+     ]
+    ],
+    "still_coverage": 1.0,
+    "blips": 0
+   },
+   "note": "hold asserted against pixel-still spans (u2-dmean, STILL_T=0.02)"
+  }
+ },
+ "trace": {
+  "intervals_total": 962,
+  "intervals_mapped": 962,
+  "intervals_uncovered": 0,
+  "uncovered": [],
+  "clear_intervals": 1005,
+  "mapped_by_construction": {
+   "U2_99": 202,
+   "U2_102": 27,
+   "U2_101": 18
+  },
+  "method": "backward: owner in row expanded identity (descendants+materials) + frame overlap + channel in row explicit set (claimed + overrides U2-42/U2-70/U2-86 scale), hide_render only as boundary toggle (start within 2 f of row start/end); construction scopes U2-99 (exit hide_render start in (row_end, row_end+25]), U2-102 (flight location start in (row_end, row_end+25]), U2-101 (compositor Fac) as documented in confirm_dump.py",
+  "shift30_still_pass": [
+   "U2-01",
+   "U2-05",
+   "U2-10",
+   "U2-12",
+   "U2-14",
+   "U2-16",
+   "U2-18",
+   "U2-38",
+   "U2-40",
+   "U2-41",
+   "U2-42",
+   "U2-43",
+   "U2-44",
+   "U2-49",
+   "U2-54",
+   "U2-55",
+   "U2-58",
+   "U2-60",
+   "U2-62",
+   "U2-64",
+   "U2-67",
+   "U2-68",
+   "U2-70",
+   "U2-71",
+   "U2-75",
+   "U2-76",
+   "U2-77",
+   "U2-79",
+   "U2-80",
+   "U2-81",
+   "U2-83",
+   "U2-85",
+   "U2-86",
+   "U2-90",
+   "U2-91",
+   "U2-93",
+   "U2-103"
+  ]
+ },
+ "rows_present": 105,
+ "rows_total": 105,
+ "items_present_in_dump": 25,
+ "items_total": 26,
+ "items_boundary": "I25 audio excluded (not in dump); I24 by scene-settings evidence",
+ "uncovered_intervals": [],
+ "pacing_from_dump": {
+  "unit": 2,
+  "frames": 2748,
+  "seconds": 91.6,
+  "n_events": 138,
+  "n_onsets": 83,
+  "onsets_per_10s": 9.06,
+  "moving_share": 0.463,
+  "clear_share": 0.348,
+  "longest_still_s": 3.1,
+  "longest_still_speaking_s": 3.1,
+  "max_concurrent": 4,
+  "frames_ge3_concurrent": 148,
+  "longest_ge3_s": 0.93,
+  "emphasis_on_time": 31,
+  "emphasis_generic": 14,
+  "emphasis_none": 1,
+  "emphasis_total": 46,
+  "busy_first": [
+   {
+    "first": 40,
+    "last": 67,
+    "seconds": 0.93,
+    "max_concurrent": 4,
+    "labels": [
+     "B009 | Traced baseline",
+     "ID | canoe plaque",
+     "ID | print canoe",
+     "Line | Datum",
+     "Printed number | 2",
+     "Registration | 2",
+     "Registration | 4",
+     "Registration | 8"
+    ],
+    "words": "Say canoe"
+   }
+  ],
+  "emphasis_rule": "on_time = motion onset in -31..+15 f of the named word, OR an emphasis interval already active on the word (B016 \"larger.\" f1655: Growing head 1621-1661 active, onset offset -34, on_time by the active rule)"
+ },
+ "stutter": {
+  "limit_px": 54.2,
+  "datum_frames": [
+   {
+    "frame": 1509,
+    "present": 1,
+    "pos": [
+     -1.8,
+     -0.66,
+     0.098
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "frame": 1510,
+    "present": 1,
+    "pos": [
+     -1.8,
+     -0.66,
+     0.098
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "frame": 1511,
+    "present": 1,
+    "pos": [
+     -1.8,
+     -0.66,
+     0.098
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "frame": 1512,
+    "present": 1,
+    "pos": [
+     0.1,
+     -0.58,
+     0.084
+    ],
+    "scale": [
+     1e-05,
+     1e-05,
+     1e-05
+    ]
+   },
+   {
+    "frame": 1513,
+    "present": 1,
+    "pos": [
+     0.1,
+     -0.58,
+     0.084
+    ],
+    "scale": [
+     1e-05,
+     1e-05,
+     1e-05
+    ]
+   },
+   {
+    "frame": 1514,
+    "present": 1,
+    "pos": [
+     0.1,
+     -0.58,
+     0.084
+    ],
+    "scale": [
+     1e-05,
+     1e-05,
+     1e-05
+    ]
+   }
+  ],
+  "number_row_children": [
+   "B009 | Traced baseline",
+   "Line | Datum",
+   "Line | Datum.001",
+   "Number | warm focus 2",
+   "Number | warm focus 4",
+   "Number | warm focus 4.001",
+   "Number | warm focus 4.002",
+   "Number | warm focus 8",
+   "Number | warm focus 8.001",
+   "Number | warm focus 8.002",
+   "Printed number | 2",
+   "Printed number | 4",
+   "Printed number | 8",
+   "Registration | 2",
+   "Registration | 4",
+   "Registration | 8"
+  ],
+  "origin_jump_world": {
+   "B009 | Traced baseline": 1.902,
+   "Line | Datum": 1.902,
+   "Line | Datum.001": 1.902,
+   "Number | warm focus 2": 1.132,
+   "Number | warm focus 4": 0.403,
+   "Number | warm focus 4.001": 0.403,
+   "Number | warm focus 4.002": 0.403,
+   "Number | warm focus 8": 1.328,
+   "Number | warm focus 8.001": 1.328,
+   "Number | warm focus 8.002": 1.328,
+   "Printed number | 2": 1.132,
+   "Printed number | 4": 0.403,
+   "Printed number | 8": 1.328,
+   "Registration | 2": 1.103,
+   "Registration | 4": 0.311,
+   "Registration | 8": 1.303
+  },
+  "fast_launches": [
+   {
+    "who": "ID | print galleon",
+    "row": "U2-12",
+    "frames": [
+     109,
+     127
+    ],
+    "t": [
+     3.6,
+     4.2
+    ],
+    "peak_px": 120.7,
+    "limit_px": 54.2,
+    "over_2x": true
+   },
+   {
+    "who": "Trade | print galleon",
+    "row": "U2-38",
+    "frames": [
+     720,
+     737
+    ],
+    "t": [
+     23.97,
+     24.53
+    ],
+    "peak_px": 129.5,
+    "limit_px": 54.2,
+    "over_2x": true
+   },
+   {
+    "who": "Rank | print galleon",
+    "row": "U2-64",
+    "frames": [
+     1560,
+     1577
+    ],
+    "t": [
+     51.97,
+     52.53
+    ],
+    "peak_px": 127.8,
+    "limit_px": 54.2,
+    "over_2x": true
+   },
+   {
+    "who": "B016 | Growing head",
+    "row": "U2-69",
+    "frames": [
+     1698,
+     1710
+    ],
+    "t": [
+     56.57,
+     56.97
+    ],
+    "peak_px": 118.5,
+    "limit_px": 54.2,
+    "over_2x": true
+   },
+   {
+    "who": "Porcelain pin.061",
+    "row": "U2-70",
+    "frames": [
+     1750,
+     1767
+    ],
+    "t": [
+     58.3,
+     58.87
+    ],
+    "peak_px": 123.3,
+    "limit_px": 54.2,
+    "over_2x": true
+   }
+  ],
+  "datum_verdict": "snap/pop defect (construction), intended hiding: parent B009 | Number row scale 1->1e-5 in ONE frame 1511->1512 after the walnut cover slide ends f1510; Line | Datum present+alpha 1 both frames, world origin jumps (-1.8,-0.66,0.098)->(0.10,-0.58,0.084), scale 1->1e-5; all 16 row children jump with it. Spec: hide_render Constant at f1512, scale stays 1 (U2-105)."
+ },
+ "focus_ring": {
+  "parent": "Era | compass",
+  "collections": [
+   [
+    "Printed surfaces",
+    "local"
+   ]
+  ],
+  "color_span": [
+   1727,
+   1752
+  ],
+  "color_flat": true,
+  "hide_render_span": [
+   1750,
+   1751
+  ],
+  "present_from": 1751
+ }
+}

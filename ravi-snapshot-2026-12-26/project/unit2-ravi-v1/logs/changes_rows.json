@@ -1,0 +1,132 @@
+[
+ {
+  "change": "C1",
+  "what": "Word ID cards (canoe, yacht, galleon) fly out of the dictionary on ballistic arcs, grow from a 3% dot to full size at the apex, land on their words.",
+  "new_frames": "41–145",
+  "edit_s": 3.3,
+  "render_s": "n01 316.8",
+  "verify_s": 8.7,
+  "checks": "all passed",
+  "note": "n01 shared with C9 and C10"
+ },
+ {
+  "change": "C2",
+  "what": "Trade cards (galleon, yacht, canoe) fly out of the dictionary the same way. Galleon lands on \"galleon\", yacht on \"yacht?\". Canoe (no spoken cue) now lands 12 frames earlier so its bounces finish before the trade starts.",
+  "new_frames": "721–841",
+  "edit_s": 2.4,
+  "render_s": "n05 14.7",
+  "verify_s": 8.8,
+  "checks": "all passed",
+  "note": "n05 shared with C7 and C9"
+ },
+ {
+  "change": "C3",
+  "what": "Size cards (canoe, yacht, galleon) fly out of the dictionary the same way, landing on their old frames.",
+  "new_frames": "1517–1596",
+  "edit_s": 2.3,
+  "render_s": "n07 21.1",
+  "verify_s": 9.0,
+  "checks": "all passed",
+  "note": "n07 shared with C9"
+ },
+ {
+  "change": "C4",
+  "what": "\"c. 1600\" era ticket flies out of the dictionary and lands on \"era\" (before: faded in 40 frames early).",
+  "new_frames": "1751–1786",
+  "edit_s": 1.0,
+  "render_s": "n09 11.7",
+  "verify_s": 3.0,
+  "checks": "all passed",
+  "note": "n09 shared with C9"
+ },
+ {
+  "change": "C5",
+  "what": "Counter \"4\" pops out of the printed 4 (ballistic hop, grows from a dot), lands on \"four\" F196. Its own tap-bounce 196–217 untouched.",
+  "new_frames": "180–196",
+  "edit_s": 0.7,
+  "render_s": "n02 15.1",
+  "verify_s": 3.0,
+  "checks": "all passed",
+  "note": "n02 shared with C6"
+ },
+ {
+  "change": "C6",
+  "what": "Counter \"4\" hops to the yacht label in one 16-frame arc (before: 45-frame slide). Lands F357; tie-on 357–373 untouched.",
+  "new_frames": "341–357",
+  "edit_s": 0.8,
+  "render_s": "n02 15.1",
+  "verify_s": 2.9,
+  "checks": "all passed",
+  "note": "n02 shared with C5"
+ },
+ {
+  "change": "C7",
+  "what": "Pauses set to researched values by moving whole voice takes (music untouched). Net −34 frames. The \"twice a yacht?\" pause is now inserted at old F775 (was F772) so it does not freeze the yacht card mid-bounce.",
+  "new_frames": "whole unit",
+  "edit_s": 0.4,
+  "render_s": "s04 49.6 + s06 60.1 + s10 91.9",
+  "verify_s": 10.4,
+  "checks": "all passed",
+  "note": "unchanged segments reused from pass 1; F775 insert re-rendered in n05"
+ },
+ {
+  "change": "C8",
+  "what": "ONE shared arc rule (kit/motion.py, same code as Unit 1, regression-tested): smallest gravity whose apex is ≥ 80 px above launch on screen; if the frame top stops it, the highest arc that fits. Measured rise: print canoe 82 px, print yacht 81 px, print galleon 55 px (frame top limits it), Card galleon 10 px (frame top limits it), Card yacht 49 px (frame top limits it), Card canoe 56 px (frame top limits it), canoe 67 px (frame top limits it), yacht 46 px (frame top limits it), galleon 5 px (frame top limits it), Era ticket 109 px; counter hop 239 px.",
+  "new_frames": "all flights",
+  "edit_s": 10.5,
+  "render_s": "see note",
+  "verify_s": 35.4,
+  "checks": "all passed",
+  "note": "edit/verify = the flight steps (same steps as C1–C6); rendered in n01–n09"
+ },
+ {
+  "change": "C9",
+  "what": "Unit 1 landing on all 10 flying cards: three shrinking bounces, contacts at landing +0, +9, +15, +19 frames, one gravity, peaks 10g : 4.5g : 2g (measured from Unit 1 FINAL). First hop 22.9 px on screen, as Unit 1 WORDS.",
+  "new_frames": "57–76, 92–111, 126–145, 737–756, 767–786, 822–841, 1533–1552, 1555–1574, 1577–1596, 1767–1786",
+  "edit_s": 9.2,
+  "render_s": "see note",
+  "verify_s": 29.5,
+  "checks": "all passed",
+  "note": "rendered in n01, n05, n07, n09"
+ },
+ {
+  "change": "C10",
+  "what": "Cut 14 persistent LANGUAGE MODELS sign merged (opening/stage.py from work/cut14): its bottom edge shows on the back bench in frames 1–9 of the camera push.",
+  "new_frames": "1–9",
+  "edit_s": 0.5,
+  "render_s": "n01 316.8",
+  "verify_s": "-",
+  "checks": "visual check",
+  "note": "stage.py copy took < 1 s; rendered inside n01 (Cycles backdrops of the push)"
+ },
+ {
+  "change": "C11",
+  "what": "Exits chosen per asset (Hadi 00:46): 7 groups that faded in Cut 13 now shrink with Unit 1's 14-frame slow-fast-slow curve into their own origin (table below). kit/exits.py neighbourhood check: 0 flags at 5 s and at 30 s across the Unit 1 -> 2 join (Cut 13 had 4 at 30 s).",
+  "new_frames": "430–444, 1088–1102, 1282–1296, 1419–1433, 1681–1695, 2248–2262, 2442–2456",
+  "edit_s": 7.7,
+  "render_s": "r1 12.9 + r3 9.4 + r4 9.5 + r5 9.2 + r6 9.0 + r7 9.0 + r8 9.2",
+  "verify_s": 20.4,
+  "checks": "all passed",
+  "note": "one render per exit window (pass 4)"
+ },
+ {
+  "change": "C13",
+  "what": "Look match (Hadi 00:46): frame 783 rendered both ways (fast tray path and full Cycles), side-by-side + numbers in look-match.jpg/.json. Then 37 shadow settings swept; none matched Cycles better than Cut 13, so the fast path is unchanged.",
+  "new_frames": "frame 783 only",
+  "edit_s": 0.5,
+  "render_s": "lm-plate 6.6 + lm-fast 1.7 + lm-cycles 12.6 + lm-sweep 19.0",
+  "verify_s": "-",
+  "checks": "visual check",
+  "note": "edit = raster_tunable.cpp + sweep scripts (~10 min coding); no change shipped"
+ },
+ {
+  "change": "C12",
+  "what": "Canoe trade-card bounce tail (new F836–845) re-rendered: the bounce from C9 ran past the old segment edge.",
+  "new_frames": "836–845",
+  "edit_s": 0.5,
+  "render_s": "r2 9.4",
+  "verify_s": "-",
+  "checks": "visual check",
+  "note": "pass 4"
+ }
+]

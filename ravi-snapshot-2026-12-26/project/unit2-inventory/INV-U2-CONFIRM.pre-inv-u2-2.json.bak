@@ -1,0 +1,4034 @@
+{
+ "job": "INV-U2",
+ "counts": {
+  "objects": 1591,
+  "by_type": {
+   "EMPTY": 155,
+   "MESH": 1294,
+   "FONT": 89,
+   "CURVE": 51,
+   "CAMERA": 1,
+   "LIGHT": 1
+  },
+  "collections": 15,
+  "materials": 225,
+  "actions": 688,
+  "libraries": 0,
+  "fcurves": 1886,
+  "fcurves_by_path": {
+   "scale": 243,
+   "location": 84,
+   "color": 594,
+   "hide_render": 594,
+   "rotation_euler": 9,
+   "hide_viewport": 297,
+   "nodes[\"Body\"].inputs[0].default_value": 32,
+   "nodes[\"Bounce\"].inputs[0].default_value": 32
+  },
+  "compositor_curves": 1,
+  "compositor_keys": 326,
+  "compositor_span": [
+   50,
+   2457
+  ],
+  "compositor_intervals": [
+   [
+    50,
+    59
+   ],
+   [
+    84,
+    93
+   ],
+   [
+    117,
+    126
+   ],
+   [
+    419,
+    455
+   ],
+   [
+    716,
+    727
+   ],
+   [
+    751,
+    762
+   ],
+   [
+    817,
+    828
+   ],
+   [
+    1082,
+    1108
+   ],
+   [
+    1273,
+    1305
+   ],
+   [
+    1409,
+    1444
+   ],
+   [
+    1453,
+    1468
+   ],
+   [
+    1516,
+    1527
+   ],
+   [
+    1538,
+    1549
+   ],
+   [
+    1560,
+    1571
+   ],
+   [
+    1679,
+    1696
+   ],
+   [
+    1727,
+    1752
+   ],
+   [
+    2250,
+    2262
+   ],
+   [
+    2440,
+    2457
+   ]
+  ],
+  "clear_copies": 297,
+  "animated_objects": 679,
+  "view_layers": [
+   [
+    "ViewLayer",
+    true
+   ],
+   [
+    "Under the prints",
+    true
+   ]
+  ],
+  "scene": {
+   "name": "02 \u2022 One number",
+   "engine": "CYCLES",
+   "res": [
+    1280,
+    720,
+    100
+   ],
+   "fps": 30,
+   "view_transform": "Standard",
+   "camera": "Camera | Wide \u2192 Tray"
+  },
+  "cycles": {
+   "samples": 3,
+   "adaptive": false,
+   "denoise": false,
+   "max_bounces": 0,
+   "transparent": 5,
+   "device": "CPU",
+   "persistent": true,
+   "filter": 1.5,
+   "light_tree": false
+  },
+  "eval": {
+   "frames": [
+    1,
+    2748
+   ],
+   "keys": 1705,
+   "channels": 501,
+   "not_evaluated": 297,
+   "late_keys": 0,
+   "sha_same": true,
+   "acceptance": "PASS",
+   "out_of_dump_intervals": 18,
+   "out_of_dump_frames": 326
+  },
+  "alpha_curves_nonclear": 297,
+  "alpha_flat_1": 268,
+  "alpha_varying": 29,
+  "alpha_varying_span": [
+   [
+    1453,
+    1468
+   ]
+  ],
+  "scale_curves": 243,
+  "scale_bottom": {
+   "0.0": 45,
+   "1e-05": 156,
+   "0.0001": 31,
+   "1.0": 6,
+   "0.42": 3,
+   "0.03": 1,
+   "0.4": 1
+  }
+ },
+ "items": {
+  "I01": {
+   "present": true,
+   "proof": [
+    "Atelier \u2022 room"
+   ],
+   "note": ""
+  },
+  "I02": {
+   "present": true,
+   "proof": [
+    "B007 | LANGUAGE MODELS"
+   ],
+   "note": ""
+  },
+  "I03": {
+   "present": true,
+   "proof": [
+    "Dictionary | lift or move this root",
+    "B008 | closing hinge"
+   ],
+   "note": ""
+  },
+  "I04": {
+   "present": true,
+   "proof": [
+    "B001 | Words",
+    "B002 | English",
+    "B003 | First numbers",
+    "B004 | Prompt card",
+    "B006 | next step",
+    "B007 | Lamp"
+   ],
+   "note": ""
+  },
+  "I05": {
+   "present": true,
+   "proof": [
+    "B008 | Tray \u2022 fluted stoneware"
+   ],
+   "note": ""
+  },
+  "I06": {
+   "present": true,
+   "proof": [
+    "B009 | Number row"
+   ],
+   "note": ""
+  },
+  "I07": {
+   "present": true,
+   "proof": [
+    "ID | print canoe",
+    "ID | print yacht",
+    "ID | print galleon"
+   ],
+   "note": ""
+  },
+  "I08": {
+   "present": true,
+   "proof": [
+    "B010 | Carry the four",
+    "Name tag | brass eye",
+    "B011 | Fit the eye"
+   ],
+   "note": ""
+  },
+  "I09": {
+   "present": true,
+   "proof": [
+    "B013 | Folding rule",
+    "B013 | Twice",
+    "B013 | Keeper",
+    "B013 | Hinge"
+   ],
+   "note": ""
+  },
+  "I10": {
+   "present": true,
+   "proof": [
+    "B013 | Card galleon",
+    "B013 | Card yacht",
+    "B013 | Card canoe",
+    "B015 | anything plaque"
+   ],
+   "note": ""
+  },
+  "I11": {
+   "present": true,
+   "proof": [
+    "B015 | Composing tip"
+   ],
+   "note": ""
+  },
+  "I12": {
+   "present": true,
+   "proof": [
+    "B015 | 4 to 8"
+   ],
+   "note": ""
+  },
+  "I13": {
+   "present": true,
+   "proof": [
+    "B016 | Walnut cover"
+   ],
+   "note": ""
+  },
+  "I14": {
+   "present": true,
+   "proof": [
+    "Rank | canoe",
+    "B016 | Stop 1",
+    "B016 | Qualitative size"
+   ],
+   "note": ""
+  },
+  "I15": {
+   "present": true,
+   "proof": [
+    "B016 | Right means larger",
+    "B016 | Growing head"
+   ],
+   "note": ""
+  },
+  "I16": {
+   "present": true,
+   "proof": [
+    "B017 | Era ticket",
+    "B020 | Era bookmark"
+   ],
+   "note": ""
+  },
+  "I17": {
+   "present": true,
+   "proof": [
+    "B017 | Follow the groove",
+    "B017 | Direction left",
+    "B018 | Carriage jaw",
+    "B018 | Witness 1"
+   ],
+   "note": ""
+  },
+  "I18": {
+   "present": true,
+   "proof": [
+    "B019 | Recall the tag"
+   ],
+   "note": ""
+  },
+  "I19": {
+   "present": true,
+   "proof": [
+    "B019 | Order register",
+    "B019 | Brass reader",
+    "B019 | Read 1"
+   ],
+   "note": ""
+  },
+  "I20": {
+   "present": true,
+   "proof": [
+    "B020 | Other words",
+    "B020 | Keep size"
+   ],
+   "note": ""
+  },
+  "I21": {
+   "present": true,
+   "proof": [
+    "B021 | first coordinate"
+   ],
+   "note": ""
+  },
+  "I22": {
+   "present": true,
+   "proof": [
+    "Camera | Wide \u2192 Tray"
+   ],
+   "note": ""
+  },
+  "I23": {
+   "present": true,
+   "proof": [
+    "Window wash"
+   ],
+   "note": ""
+  },
+  "I24": {
+   "present": true,
+   "proof": [],
+   "note": "scene settings in counts.scene/cycles + 2 view layers"
+  },
+  "I25": {
+   "present": true,
+   "proof": [],
+   "note": "sequencer empty in dump; audio proof is U2-AUDIO, not this dump"
+  },
+  "I26": {
+   "present": true,
+   "proof": [
+    "Clear plate | Walnut | roll"
+   ],
+   "note": ""
+  }
+ },
+ "rows": {
+  "U2-01": {
+   "frames": [
+    1,
+    59
+   ],
+   "drivers": [
+    "Camera | Wide \u2192 Tray"
+   ],
+   "overlap": 4,
+   "present": true,
+   "evidence": [
+    [
+     "Camera | Wide \u2192 Tray",
+     1,
+     59,
+     "location"
+    ],
+    [
+     "Camera | Wide \u2192 Tray",
+     1,
+     59,
+     "location"
+    ],
+    [
+     "Camera | Wide \u2192 Tray",
+     1,
+     59,
+     "location"
+    ],
+    [
+     "Camera | Wide \u2192 Tray",
+     1,
+     59,
+     "rotation_euler"
+    ]
+   ]
+  },
+  "U2-02": {
+   "frames": [
+    39,
+    62
+   ],
+   "drivers": [
+    "B009 | Traced baseline"
+   ],
+   "overlap": 1,
+   "present": true,
+   "evidence": [
+    [
+     "B009 | Traced baseline",
+     39,
+     62,
+     "scale"
+    ]
+   ]
+  },
+  "U2-03": {
+   "frames": [
+    40,
+    46
+   ],
+   "drivers": [
+    "Line | Datum"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "Line | Datum",
+     40,
+     46,
+     "scale"
+    ],
+    [
+     "Line | Datum",
+     40,
+     46,
+     "scale"
+    ],
+    [
+     "Line | Datum",
+     40,
+     46,
+     "scale"
+    ]
+   ]
+  },
+  "U2-04": {
+   "frames": [
+    47,
+    54
+   ],
+   "drivers": [
+    "Registration | 2"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "Registration | 2",
+     47,
+     54,
+     "scale"
+    ],
+    [
+     "Registration | 2",
+     47,
+     54,
+     "scale"
+    ],
+    [
+     "Registration | 2",
+     47,
+     54,
+     "scale"
+    ]
+   ]
+  },
+  "U2-05": {
+   "frames": [
+    41,
+    57
+   ],
+   "drivers": [
+    "Ivory glaze | canoe",
+    "ID | canoe plaque",
+    "ID | print canoe"
+   ],
+   "overlap": 13,
+   "present": true,
+   "evidence": [
+    [
+     "Ivory glaze | canoe",
+     40,
+     41,
+     "hide_render"
+    ],
+    [
+     "ID | canoe plaque",
+     41,
+     57,
+     "location"
+    ],
+    [
+     "ID | canoe plaque",
+     41,
+     61,
+     "location"
+    ],
+    [
+     "ID | canoe plaque",
+     41,
+     61,
+     "location"
+    ]
+   ]
+  },
+  "U2-06": {
+   "frames": [
+    51,
+    58
+   ],
+   "drivers": [
+    "Registration | 4"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "Registration | 4",
+     51,
+     58,
+     "scale"
+    ],
+    [
+     "Registration | 4",
+     51,
+     58,
+     "scale"
+    ],
+    [
+     "Registration | 4",
+     51,
+     58,
+     "scale"
+    ]
+   ]
+  },
+  "U2-07": {
+   "frames": [
+    58,
+    65
+   ],
+   "drivers": [
+    "Registration | 8"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "Registration | 8",
+     58,
+     65,
+     "scale"
+    ],
+    [
+     "Registration | 8",
+     58,
+     65,
+     "scale"
+    ],
+    [
+     "Registration | 8",
+     58,
+     65,
+     "scale"
+    ]
+   ]
+  },
+  "U2-08": {
+   "frames": [
+    61,
+    67
+   ],
+   "drivers": [
+    "Line | Datum.001"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "Line | Datum.001",
+     61,
+     67,
+     "scale"
+    ],
+    [
+     "Line | Datum.001",
+     61,
+     67,
+     "scale"
+    ],
+    [
+     "Line | Datum.001",
+     61,
+     67,
+     "scale"
+    ]
+   ]
+  },
+  "U2-09": {
+   "frames": [
+    64,
+    74
+   ],
+   "drivers": [
+    "Printed number | 2"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "Printed number | 2",
+     64,
+     74,
+     "scale"
+    ],
+    [
+     "Printed number | 2",
+     64,
+     74,
+     "scale"
+    ],
+    [
+     "Printed number | 2",
+     64,
+     74,
+     "scale"
+    ]
+   ]
+  },
+  "U2-10": {
+   "frames": [
+    76,
+    92
+   ],
+   "drivers": [
+    "Ivory glaze | yacht",
+    "ID | yacht plaque",
+    "ID | print yacht"
+   ],
+   "overlap": 13,
+   "present": true,
+   "evidence": [
+    [
+     "Ivory glaze | yacht",
+     75,
+     76,
+     "hide_render"
+    ],
+    [
+     "ID | yacht plaque",
+     76,
+     92,
+     "location"
+    ],
+    [
+     "ID | yacht plaque",
+     76,
+     96,
+     "location"
+    ],
+    [
+     "ID | yacht plaque",
+     76,
+     96,
+     "location"
+    ]
+   ]
+  },
+  "U2-11": {
+   "frames": [
+    96,
+    106
+   ],
+   "drivers": [
+    "Printed number | 4"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "Printed number | 4",
+     96,
+     106,
+     "scale"
+    ],
+    [
+     "Printed number | 4",
+     96,
+     106,
+     "scale"
+    ],
+    [
+     "Printed number | 4",
+     96,
+     106,
+     "scale"
+    ]
+   ]
+  },
+  "U2-12": {
+   "frames": [
+    110,
+    126
+   ],
+   "drivers": [
+    "ID | galleon plaque",
+    "ID | print galleon"
+   ],
+   "overlap": 12,
+   "present": true,
+   "evidence": [
+    [
+     "ID | galleon plaque",
+     110,
+     126,
+     "location"
+    ],
+    [
+     "ID | galleon plaque",
+     110,
+     130,
+     "location"
+    ],
+    [
+     "ID | galleon plaque",
+     110,
+     130,
+     "location"
+    ],
+    [
+     "ID | galleon plaque",
+     109,
+     116,
+     "scale"
+    ]
+   ]
+  },
+  "U2-13": {
+   "frames": [
+    135,
+    145
+   ],
+   "drivers": [
+    "Printed number | 8"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "Printed number | 8",
+     135,
+     145,
+     "scale"
+    ],
+    [
+     "Printed number | 8",
+     135,
+     145,
+     "scale"
+    ],
+    [
+     "Printed number | 8",
+     135,
+     145,
+     "scale"
+    ]
+   ]
+  },
+  "U2-14": {
+   "frames": [
+    180,
+    196
+   ],
+   "drivers": [
+    "B010 | Carry the four"
+   ],
+   "overlap": 8,
+   "present": true,
+   "evidence": [
+    [
+     "B010 | Carry the four",
+     180,
+     196,
+     "location"
+    ],
+    [
+     "B010 | Carry the four",
+     180,
+     196,
+     "location"
+    ],
+    [
+     "B010 | Carry the four",
+     179,
+     186,
+     "scale"
+    ],
+    [
+     "B010 | Carry the four",
+     196,
+     217,
+     "scale"
+    ]
+   ]
+  },
+  "U2-15": {
+   "frames": [
+    196,
+    217
+   ],
+   "drivers": [
+    "B010 | Carry the four"
+   ],
+   "overlap": 5,
+   "present": true,
+   "evidence": [
+    [
+     "B010 | Carry the four",
+     180,
+     196,
+     "location"
+    ],
+    [
+     "B010 | Carry the four",
+     180,
+     196,
+     "location"
+    ],
+    [
+     "B010 | Carry the four",
+     196,
+     217,
+     "scale"
+    ],
+    [
+     "B010 | Carry the four",
+     196,
+     217,
+     "scale"
+    ]
+   ]
+  },
+  "U2-16": {
+   "frames": [
+    228,
+    287
+   ],
+   "drivers": [
+    "B010 | Match the lookup"
+   ],
+   "overlap": 6,
+   "present": true,
+   "evidence": [
+    [
+     "B010 | Match the lookup",
+     228,
+     239,
+     "scale"
+    ],
+    [
+     "B010 | Match the lookup",
+     274,
+     287,
+     "scale"
+    ],
+    [
+     "B010 | Match the lookup",
+     228,
+     239,
+     "scale"
+    ],
+    [
+     "B010 | Match the lookup",
+     274,
+     287,
+     "scale"
+    ]
+   ]
+  },
+  "U2-17": {
+   "frames": [
+    268,
+    269
+   ],
+   "drivers": [
+    "ID | yacht glaze",
+    "ID | yacht lettering"
+   ],
+   "overlap": 12,
+   "present": true,
+   "evidence": [
+    [
+     "ID | yacht glaze",
+     268,
+     269,
+     "matnode"
+    ],
+    [
+     "ID | yacht glaze",
+     268,
+     269,
+     "matnode"
+    ],
+    [
+     "ID | yacht glaze",
+     268,
+     269,
+     "matnode"
+    ],
+    [
+     "ID | yacht glaze",
+     268,
+     269,
+     "matnode"
+    ]
+   ]
+  },
+  "U2-18": {
+   "frames": [
+    268,
+    301
+   ],
+   "drivers": [
+    "Recognition | glint"
+   ],
+   "overlap": 6,
+   "present": true,
+   "evidence": [
+    [
+     "Recognition | glint",
+     268,
+     279,
+     "scale"
+    ],
+    [
+     "Recognition | glint",
+     292,
+     301,
+     "scale"
+    ],
+    [
+     "Recognition | glint",
+     268,
+     269,
+     "scale"
+    ],
+    [
+     "Recognition | glint",
+     292,
+     301,
+     "scale"
+    ]
+   ]
+  },
+  "U2-19": {
+   "frames": [
+    341,
+    357
+   ],
+   "drivers": [
+    "B010 | Carry the four"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "B010 | Carry the four",
+     341,
+     357,
+     "location"
+    ],
+    [
+     "B010 | Carry the four",
+     341,
+     357,
+     "location"
+    ],
+    [
+     "B010 | Carry the four",
+     341,
+     357,
+     "location"
+    ]
+   ]
+  },
+  "U2-20": {
+   "frames": [
+    347,
+    358
+   ],
+   "drivers": [
+    "B011 | Fit the eye"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "B011 | Fit the eye",
+     347,
+     358,
+     "scale"
+    ],
+    [
+     "B011 | Fit the eye",
+     347,
+     358,
+     "scale"
+    ],
+    [
+     "B011 | Fit the eye",
+     347,
+     358,
+     "scale"
+    ]
+   ]
+  },
+  "U2-21": {
+   "frames": [
+    357,
+    365
+   ],
+   "drivers": [
+    "Name tag | brass eye"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "Name tag | brass eye",
+     357,
+     365,
+     "scale"
+    ],
+    [
+     "Name tag | brass eye",
+     357,
+     365,
+     "scale"
+    ],
+    [
+     "Name tag | brass eye",
+     357,
+     365,
+     "scale"
+    ]
+   ]
+  },
+  "U2-22": {
+   "frames": [
+    361,
+    373
+   ],
+   "drivers": [
+    "Name tag | linen loop"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "Name tag | linen loop",
+     361,
+     373,
+     "scale"
+    ],
+    [
+     "Name tag | linen loop",
+     361,
+     362,
+     "scale"
+    ],
+    [
+     "Name tag | linen loop",
+     361,
+     362,
+     "scale"
+    ]
+   ]
+  },
+  "U2-23": {
+   "frames": [
+    430,
+    444
+   ],
+   "drivers": [
+    "Assignment | canoe",
+    "Assignment | yacht",
+    "Assignment | galleon"
+   ],
+   "overlap": 9,
+   "present": true,
+   "evidence": [
+    [
+     "Assignment | canoe",
+     430,
+     444,
+     "scale"
+    ],
+    [
+     "Assignment | canoe",
+     430,
+     444,
+     "scale"
+    ],
+    [
+     "Assignment | canoe",
+     430,
+     444,
+     "scale"
+    ],
+    [
+     "Assignment | yacht",
+     430,
+     444,
+     "scale"
+    ]
+   ]
+  },
+  "U2-24": {
+   "frames": [
+    462,
+    463
+   ],
+   "drivers": [
+    "ID | yacht glaze"
+   ],
+   "overlap": 6,
+   "present": true,
+   "evidence": [
+    [
+     "ID | yacht glaze",
+     462,
+     463,
+     "matnode"
+    ],
+    [
+     "ID | yacht glaze",
+     462,
+     463,
+     "matnode"
+    ],
+    [
+     "ID | yacht glaze",
+     462,
+     463,
+     "matnode"
+    ],
+    [
+     "ID | yacht glaze",
+     462,
+     463,
+     "matnode"
+    ]
+   ]
+  },
+  "U2-25": {
+   "frames": [
+    465,
+    485
+   ],
+   "drivers": [
+    "Number | warm focus 2"
+   ],
+   "overlap": 6,
+   "present": true,
+   "evidence": [
+    [
+     "Number | warm focus 2",
+     465,
+     471,
+     "scale"
+    ],
+    [
+     "Number | warm focus 2",
+     477,
+     485,
+     "scale"
+    ],
+    [
+     "Number | warm focus 2",
+     465,
+     471,
+     "scale"
+    ],
+    [
+     "Number | warm focus 2",
+     477,
+     485,
+     "scale"
+    ]
+   ]
+  },
+  "U2-26": {
+   "frames": [
+    482,
+    502
+   ],
+   "drivers": [
+    "Number | warm focus 4"
+   ],
+   "overlap": 6,
+   "present": true,
+   "evidence": [
+    [
+     "Number | warm focus 4",
+     482,
+     488,
+     "scale"
+    ],
+    [
+     "Number | warm focus 4",
+     494,
+     502,
+     "scale"
+    ],
+    [
+     "Number | warm focus 4",
+     482,
+     488,
+     "scale"
+    ],
+    [
+     "Number | warm focus 4",
+     494,
+     502,
+     "scale"
+    ]
+   ]
+  },
+  "U2-27": {
+   "frames": [
+    499,
+    519
+   ],
+   "drivers": [
+    "Number | warm focus 8"
+   ],
+   "overlap": 6,
+   "present": true,
+   "evidence": [
+    [
+     "Number | warm focus 8",
+     499,
+     505,
+     "scale"
+    ],
+    [
+     "Number | warm focus 8",
+     511,
+     519,
+     "scale"
+    ],
+    [
+     "Number | warm focus 8",
+     499,
+     505,
+     "scale"
+    ],
+    [
+     "Number | warm focus 8",
+     511,
+     519,
+     "scale"
+    ]
+   ]
+  },
+  "U2-28": {
+   "frames": [
+    520,
+    602
+   ],
+   "drivers": [],
+   "overlap": 0,
+   "present": true,
+   "evidence": [],
+   "note": "hold: pixel-still span, no curve expected"
+  },
+  "U2-29": {
+   "frames": [
+    603,
+    623
+   ],
+   "drivers": [
+    "Number | warm focus 4.001"
+   ],
+   "overlap": 6,
+   "present": true,
+   "evidence": [
+    [
+     "Number | warm focus 4.001",
+     603,
+     609,
+     "scale"
+    ],
+    [
+     "Number | warm focus 4.001",
+     615,
+     623,
+     "scale"
+    ],
+    [
+     "Number | warm focus 4.001",
+     603,
+     609,
+     "scale"
+    ],
+    [
+     "Number | warm focus 4.001",
+     615,
+     623,
+     "scale"
+    ]
+   ]
+  },
+  "U2-30": {
+   "frames": [
+    610,
+    633
+   ],
+   "drivers": [
+    "B013 | First span"
+   ],
+   "overlap": 4,
+   "present": true,
+   "evidence": [
+    [
+     "B013 | First span",
+     610,
+     633,
+     "scale"
+    ],
+    [
+     "B013 | First span",
+     610,
+     611,
+     "scale"
+    ],
+    [
+     "B013 | First span",
+     610,
+     611,
+     "scale"
+    ],
+    [
+     "B013 | First span",
+     611,
+     633,
+     "location"
+    ]
+   ]
+  },
+  "U2-31": {
+   "frames": [
+    619,
+    639
+   ],
+   "drivers": [
+    "Number | warm focus 8.001"
+   ],
+   "overlap": 6,
+   "present": true,
+   "evidence": [
+    [
+     "Number | warm focus 8.001",
+     619,
+     625,
+     "scale"
+    ],
+    [
+     "Number | warm focus 8.001",
+     631,
+     639,
+     "scale"
+    ],
+    [
+     "Number | warm focus 8.001",
+     619,
+     625,
+     "scale"
+    ],
+    [
+     "Number | warm focus 8.001",
+     631,
+     639,
+     "scale"
+    ]
+   ]
+  },
+  "U2-32": {
+   "frames": [
+    628,
+    635
+   ],
+   "drivers": [
+    "B013 | Hinge"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "B013 | Hinge",
+     628,
+     635,
+     "scale"
+    ],
+    [
+     "B013 | Hinge",
+     628,
+     635,
+     "scale"
+    ],
+    [
+     "B013 | Hinge",
+     628,
+     635,
+     "scale"
+    ]
+   ]
+  },
+  "U2-33": {
+   "frames": [
+    641,
+    670
+   ],
+   "drivers": [
+    "B013 | Second span"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "B013 | Second span",
+     641,
+     670,
+     "scale"
+    ],
+    [
+     "B013 | Second span",
+     641,
+     642,
+     "scale"
+    ],
+    [
+     "B013 | Second span",
+     641,
+     642,
+     "scale"
+    ]
+   ]
+  },
+  "U2-34": {
+   "frames": [
+    651,
+    671
+   ],
+   "drivers": [
+    "Number | warm focus 8.002"
+   ],
+   "overlap": 6,
+   "present": true,
+   "evidence": [
+    [
+     "Number | warm focus 8.002",
+     651,
+     657,
+     "scale"
+    ],
+    [
+     "Number | warm focus 8.002",
+     663,
+     671,
+     "scale"
+    ],
+    [
+     "Number | warm focus 8.002",
+     651,
+     657,
+     "scale"
+    ],
+    [
+     "Number | warm focus 8.002",
+     663,
+     671,
+     "scale"
+    ]
+   ]
+  },
+  "U2-35": {
+   "frames": [
+    655,
+    677
+   ],
+   "drivers": [
+    "B013 | Twice"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "B013 | Twice",
+     655,
+     677,
+     "scale"
+    ],
+    [
+     "B013 | Twice",
+     655,
+     677,
+     "scale"
+    ],
+    [
+     "B013 | Twice",
+     655,
+     677,
+     "scale"
+    ]
+   ]
+  },
+  "U2-36": {
+   "frames": [
+    656,
+    665
+   ],
+   "drivers": [
+    "B013 | Keeper"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "B013 | Keeper",
+     656,
+     657,
+     "scale"
+    ],
+    [
+     "B013 | Keeper",
+     656,
+     665,
+     "scale"
+    ],
+    [
+     "B013 | Keeper",
+     656,
+     657,
+     "scale"
+    ]
+   ]
+  },
+  "U2-37": {
+   "frames": [
+    669,
+    689
+   ],
+   "drivers": [
+    "Number | warm focus 4.002"
+   ],
+   "overlap": 6,
+   "present": true,
+   "evidence": [
+    [
+     "Number | warm focus 4.002",
+     669,
+     675,
+     "scale"
+    ],
+    [
+     "Number | warm focus 4.002",
+     681,
+     689,
+     "scale"
+    ],
+    [
+     "Number | warm focus 4.002",
+     669,
+     675,
+     "scale"
+    ],
+    [
+     "Number | warm focus 4.002",
+     681,
+     689,
+     "scale"
+    ]
+   ]
+  },
+  "U2-38": {
+   "frames": [
+    721,
+    737
+   ],
+   "drivers": [
+    "B013 | Card galleon"
+   ],
+   "overlap": 6,
+   "present": true,
+   "evidence": [
+    [
+     "B013 | Card galleon",
+     721,
+     737,
+     "location"
+    ],
+    [
+     "B013 | Card galleon",
+     721,
+     741,
+     "location"
+    ],
+    [
+     "B013 | Card galleon",
+     721,
+     741,
+     "location"
+    ],
+    [
+     "B013 | Card galleon",
+     720,
+     724,
+     "scale"
+    ]
+   ]
+  },
+  "U2-39": {
+   "frames": [
+    750,
+    769
+   ],
+   "drivers": [
+    "B013 | Twice"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "B013 | Twice",
+     750,
+     769,
+     "scale"
+    ],
+    [
+     "B013 | Twice",
+     750,
+     769,
+     "scale"
+    ],
+    [
+     "B013 | Twice",
+     750,
+     769,
+     "scale"
+    ]
+   ]
+  },
+  "U2-40": {
+   "frames": [
+    751,
+    767
+   ],
+   "drivers": [
+    "B013 | Card yacht"
+   ],
+   "overlap": 6,
+   "present": true,
+   "evidence": [
+    [
+     "B013 | Card yacht",
+     751,
+     767,
+     "location"
+    ],
+    [
+     "B013 | Card yacht",
+     751,
+     771,
+     "location"
+    ],
+    [
+     "B013 | Card yacht",
+     751,
+     771,
+     "location"
+    ],
+    [
+     "B013 | Card yacht",
+     750,
+     756,
+     "scale"
+    ]
+   ]
+  },
+  "U2-41": {
+   "frames": [
+    806,
+    822
+   ],
+   "drivers": [
+    "B013 | Card canoe"
+   ],
+   "overlap": 6,
+   "present": true,
+   "evidence": [
+    [
+     "B013 | Card canoe",
+     806,
+     822,
+     "location"
+    ],
+    [
+     "B013 | Card canoe",
+     806,
+     826,
+     "location"
+    ],
+    [
+     "B013 | Card canoe",
+     806,
+     826,
+     "location"
+    ],
+    [
+     "B013 | Card canoe",
+     805,
+     811,
+     "scale"
+    ]
+   ]
+  },
+  "U2-42": {
+   "frames": [
+    841,
+    908
+   ],
+   "drivers": [
+    "Trade | galleon plaque",
+    "B013 | Card galleon",
+    "B013 | Card canoe"
+   ],
+   "overlap": 17,
+   "present": true,
+   "evidence": [
+    [
+     "Trade | galleon plaque",
+     849,
+     878,
+     "scale"
+    ],
+    [
+     "Trade | galleon plaque",
+     879,
+     908,
+     "scale"
+    ],
+    [
+     "Trade | galleon plaque",
+     849,
+     878,
+     "scale"
+    ],
+    [
+     "Trade | galleon plaque",
+     879,
+     908,
+     "scale"
+    ]
+   ]
+  },
+  "U2-43": {
+   "frames": [
+    912,
+    945
+   ],
+   "drivers": [
+    "Recognition | glint.001"
+   ],
+   "overlap": 6,
+   "present": true,
+   "evidence": [
+    [
+     "Recognition | glint.001",
+     912,
+     923,
+     "scale"
+    ],
+    [
+     "Recognition | glint.001",
+     936,
+     945,
+     "scale"
+    ],
+    [
+     "Recognition | glint.001",
+     912,
+     913,
+     "scale"
+    ],
+    [
+     "Recognition | glint.001",
+     936,
+     945,
+     "scale"
+    ]
+   ]
+  },
+  "U2-44": {
+   "frames": [
+    912,
+    1038
+   ],
+   "drivers": [
+    "Trade | canoe glaze",
+    "Trade | canoe lettering"
+   ],
+   "overlap": 24,
+   "present": true,
+   "evidence": [
+    [
+     "Trade | canoe glaze",
+     912,
+     913,
+     "matnode"
+    ],
+    [
+     "Trade | canoe glaze",
+     1037,
+     1038,
+     "matnode"
+    ],
+    [
+     "Trade | canoe glaze",
+     912,
+     913,
+     "matnode"
+    ],
+    [
+     "Trade | canoe glaze",
+     1037,
+     1038,
+     "matnode"
+    ]
+   ]
+  },
+  "U2-45": {
+   "frames": [
+    923,
+    942
+   ],
+   "drivers": [
+    "B013 | Twice"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "B013 | Twice",
+     923,
+     942,
+     "scale"
+    ],
+    [
+     "B013 | Twice",
+     923,
+     942,
+     "scale"
+    ],
+    [
+     "B013 | Twice",
+     923,
+     942,
+     "scale"
+    ]
+   ]
+  },
+  "U2-46": {
+   "frames": [
+    959,
+    1037
+   ],
+   "drivers": [],
+   "overlap": 0,
+   "present": true,
+   "evidence": [],
+   "note": "hold: pixel-still span, no curve expected"
+  },
+  "U2-47": {
+   "frames": [
+    1088,
+    1102
+   ],
+   "drivers": [
+    "B013 | Card canoe"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "B013 | Card canoe",
+     1088,
+     1102,
+     "scale"
+    ],
+    [
+     "B013 | Card canoe",
+     1088,
+     1102,
+     "scale"
+    ],
+    [
+     "B013 | Card canoe",
+     1088,
+     1102,
+     "scale"
+    ]
+   ]
+  },
+  "U2-48": {
+   "frames": [
+    1100,
+    1119
+   ],
+   "drivers": [
+    "B013 | Twice"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "B013 | Twice",
+     1100,
+     1119,
+     "scale"
+    ],
+    [
+     "B013 | Twice",
+     1100,
+     1119,
+     "scale"
+    ],
+    [
+     "B013 | Twice",
+     1100,
+     1119,
+     "scale"
+    ]
+   ]
+  },
+  "U2-49": {
+   "frames": [
+    1109,
+    1156
+   ],
+   "drivers": [
+    "B015 | anything plaque",
+    "B015 | Composing tip"
+   ],
+   "overlap": 10,
+   "present": true,
+   "evidence": [
+    [
+     "B015 | anything plaque",
+     1109,
+     1156,
+     "location"
+    ],
+    [
+     "B015 | anything plaque",
+     1110,
+     1156,
+     "location"
+    ],
+    [
+     "B015 | anything plaque",
+     1109,
+     1122,
+     "scale"
+    ],
+    [
+     "B015 | anything plaque",
+     1109,
+     1122,
+     "scale"
+    ]
+   ]
+  },
+  "U2-50": {
+   "frames": [
+    1172,
+    1196
+   ],
+   "drivers": [
+    "B015 | Composing tip"
+   ],
+   "overlap": 5,
+   "present": true,
+   "evidence": [
+    [
+     "B015 | Composing tip",
+     1172,
+     1195,
+     "location"
+    ],
+    [
+     "B015 | Composing tip",
+     1172,
+     1195,
+     "location"
+    ],
+    [
+     "B015 | Composing tip",
+     1181,
+     1196,
+     "scale"
+    ],
+    [
+     "B015 | Composing tip",
+     1181,
+     1196,
+     "scale"
+    ]
+   ]
+  },
+  "U2-51": {
+   "frames": [
+    1204,
+    1223
+   ],
+   "drivers": [
+    "B013 | Twice"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "B013 | Twice",
+     1204,
+     1223,
+     "scale"
+    ],
+    [
+     "B013 | Twice",
+     1204,
+     1223,
+     "scale"
+    ],
+    [
+     "B013 | Twice",
+     1204,
+     1223,
+     "scale"
+    ]
+   ]
+  },
+  "U2-52": {
+   "frames": [
+    1210,
+    1237
+   ],
+   "drivers": [
+    "B015 | 4 to 8"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "B015 | 4 to 8",
+     1210,
+     1237,
+     "scale"
+    ],
+    [
+     "B015 | 4 to 8",
+     1210,
+     1211,
+     "scale"
+    ],
+    [
+     "B015 | 4 to 8",
+     1210,
+     1211,
+     "scale"
+    ]
+   ]
+  },
+  "U2-53": {
+   "frames": [
+    1282,
+    1296
+   ],
+   "drivers": [
+    "B013 | Card galleon",
+    "B013 | Card yacht",
+    "B015 | anything plaque"
+   ],
+   "overlap": 9,
+   "present": true,
+   "evidence": [
+    [
+     "B013 | Card galleon",
+     1282,
+     1296,
+     "scale"
+    ],
+    [
+     "B013 | Card galleon",
+     1282,
+     1296,
+     "scale"
+    ],
+    [
+     "B013 | Card galleon",
+     1282,
+     1296,
+     "scale"
+    ],
+    [
+     "B013 | Card yacht",
+     1282,
+     1296,
+     "scale"
+    ]
+   ]
+  },
+  "U2-54": {
+   "frames": [
+    1308,
+    1348
+   ],
+   "drivers": [
+    "B015 | Specular"
+   ],
+   "overlap": 7,
+   "present": true,
+   "evidence": [
+    [
+     "B015 | Specular",
+     1308,
+     1348,
+     "location"
+    ],
+    [
+     "B015 | Specular",
+     1308,
+     1314,
+     "scale"
+    ],
+    [
+     "B015 | Specular",
+     1342,
+     1348,
+     "scale"
+    ],
+    [
+     "B015 | Specular",
+     1308,
+     1314,
+     "scale"
+    ]
+   ]
+  },
+  "U2-55": {
+   "frames": [
+    1354,
+    1394
+   ],
+   "drivers": [
+    "B015 | Specular.001"
+   ],
+   "overlap": 7,
+   "present": true,
+   "evidence": [
+    [
+     "B015 | Specular.001",
+     1354,
+     1394,
+     "location"
+    ],
+    [
+     "B015 | Specular.001",
+     1354,
+     1360,
+     "scale"
+    ],
+    [
+     "B015 | Specular.001",
+     1388,
+     1394,
+     "scale"
+    ],
+    [
+     "B015 | Specular.001",
+     1354,
+     1360,
+     "scale"
+    ]
+   ]
+  },
+  "U2-56": {
+   "frames": [
+    1395,
+    1408
+   ],
+   "drivers": [],
+   "overlap": 0,
+   "present": true,
+   "evidence": [],
+   "note": "hold: pixel-still span, no curve expected"
+  },
+  "U2-57": {
+   "frames": [
+    1419,
+    1433
+   ],
+   "drivers": [
+    "B013 | Folding rule",
+    "B015 | 4 to 8"
+   ],
+   "overlap": 6,
+   "present": true,
+   "evidence": [
+    [
+     "B013 | Folding rule",
+     1419,
+     1433,
+     "scale"
+    ],
+    [
+     "B013 | Folding rule",
+     1419,
+     1433,
+     "scale"
+    ],
+    [
+     "B013 | Folding rule",
+     1419,
+     1433,
+     "scale"
+    ],
+    [
+     "B015 | 4 to 8",
+     1419,
+     1433,
+     "scale"
+    ]
+   ]
+  },
+  "U2-58": {
+   "frames": [
+    1453,
+    1510
+   ],
+   "drivers": [
+    "B016 | Walnut cover",
+    "Walnut | roll"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "B016 | Walnut cover",
+     1453,
+     1510,
+     "location"
+    ],
+    [
+     "Walnut | roll",
+     1453,
+     1468,
+     "color"
+    ],
+    [
+     "Walnut | roll",
+     1453,
+     1454,
+     "hide_render"
+    ]
+   ]
+  },
+  "U2-59": {
+   "frames": [
+    1511,
+    1512
+   ],
+   "drivers": [
+    "B009 | Number row"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "B009 | Number row",
+     1511,
+     1512,
+     "scale"
+    ],
+    [
+     "B009 | Number row",
+     1511,
+     1512,
+     "scale"
+    ],
+    [
+     "B009 | Number row",
+     1511,
+     1512,
+     "scale"
+    ]
+   ]
+  },
+  "U2-60": {
+   "frames": [
+    1517,
+    1533
+   ],
+   "drivers": [
+    "Rank | canoe"
+   ],
+   "overlap": 6,
+   "present": true,
+   "evidence": [
+    [
+     "Rank | canoe",
+     1517,
+     1533,
+     "location"
+    ],
+    [
+     "Rank | canoe",
+     1517,
+     1537,
+     "location"
+    ],
+    [
+     "Rank | canoe",
+     1517,
+     1537,
+     "location"
+    ],
+    [
+     "Rank | canoe",
+     1516,
+     1523,
+     "scale"
+    ]
+   ]
+  },
+  "U2-61": {
+   "frames": [
+    1529,
+    1542
+   ],
+   "drivers": [
+    "B016 | Stop 1"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "B016 | Stop 1",
+     1529,
+     1542,
+     "scale"
+    ],
+    [
+     "B016 | Stop 1",
+     1529,
+     1542,
+     "scale"
+    ],
+    [
+     "B016 | Stop 1",
+     1529,
+     1542,
+     "scale"
+    ]
+   ]
+  },
+  "U2-62": {
+   "frames": [
+    1539,
+    1555
+   ],
+   "drivers": [
+    "Rank | yacht"
+   ],
+   "overlap": 6,
+   "present": true,
+   "evidence": [
+    [
+     "Rank | yacht",
+     1539,
+     1555,
+     "location"
+    ],
+    [
+     "Rank | yacht",
+     1539,
+     1559,
+     "location"
+    ],
+    [
+     "Rank | yacht",
+     1539,
+     1559,
+     "location"
+    ],
+    [
+     "Rank | yacht",
+     1538,
+     1544,
+     "scale"
+    ]
+   ]
+  },
+  "U2-63": {
+   "frames": [
+    1549,
+    1562
+   ],
+   "drivers": [
+    "B016 | Stop 2"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "B016 | Stop 2",
+     1549,
+     1562,
+     "scale"
+    ],
+    [
+     "B016 | Stop 2",
+     1549,
+     1562,
+     "scale"
+    ],
+    [
+     "B016 | Stop 2",
+     1549,
+     1562,
+     "scale"
+    ]
+   ]
+  },
+  "U2-64": {
+   "frames": [
+    1561,
+    1577
+   ],
+   "drivers": [
+    "Rank | galleon"
+   ],
+   "overlap": 6,
+   "present": true,
+   "evidence": [
+    [
+     "Rank | galleon",
+     1561,
+     1577,
+     "location"
+    ],
+    [
+     "Rank | galleon",
+     1561,
+     1581,
+     "location"
+    ],
+    [
+     "Rank | galleon",
+     1561,
+     1581,
+     "location"
+    ],
+    [
+     "Rank | galleon",
+     1560,
+     1564,
+     "scale"
+    ]
+   ]
+  },
+  "U2-65": {
+   "frames": [
+    1568,
+    1581
+   ],
+   "drivers": [
+    "B016 | Stop 3"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "B016 | Stop 3",
+     1568,
+     1581,
+     "scale"
+    ],
+    [
+     "B016 | Stop 3",
+     1568,
+     1581,
+     "scale"
+    ],
+    [
+     "B016 | Stop 3",
+     1568,
+     1581,
+     "scale"
+    ]
+   ]
+  },
+  "U2-66": {
+   "frames": [
+    1575,
+    1594
+   ],
+   "drivers": [
+    "B016 | Qualitative size"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "B016 | Qualitative size",
+     1575,
+     1594,
+     "scale"
+    ],
+    [
+     "B016 | Qualitative size",
+     1575,
+     1594,
+     "scale"
+    ],
+    [
+     "B016 | Qualitative size",
+     1575,
+     1594,
+     "scale"
+    ]
+   ]
+  },
+  "U2-67": {
+   "frames": [
+    1613,
+    1621
+   ],
+   "drivers": [
+    "B016 | Right means larger"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "B016 | Right means larger",
+     1613,
+     1621,
+     "scale"
+    ],
+    [
+     "B016 | Right means larger",
+     1613,
+     1621,
+     "scale"
+    ],
+    [
+     "B016 | Right means larger",
+     1613,
+     1621,
+     "scale"
+    ]
+   ]
+  },
+  "U2-68": {
+   "frames": [
+    1621,
+    1661
+   ],
+   "drivers": [
+    "B016 | Growing head"
+   ],
+   "overlap": 4,
+   "present": true,
+   "evidence": [
+    [
+     "B016 | Growing head",
+     1621,
+     1661,
+     "location"
+    ],
+    [
+     "B016 | Growing head",
+     1621,
+     1661,
+     "scale"
+    ],
+    [
+     "B016 | Growing head",
+     1621,
+     1661,
+     "scale"
+    ],
+    [
+     "B016 | Growing head",
+     1621,
+     1661,
+     "scale"
+    ]
+   ]
+  },
+  "U2-69": {
+   "frames": [
+    1697,
+    1711
+   ],
+   "drivers": [
+    "Porcelain pin.055"
+   ],
+   "overlap": 1,
+   "present": true,
+   "evidence": [
+    [
+     "Porcelain pin.055",
+     1711,
+     1712,
+     "hide_render"
+    ]
+   ]
+  },
+  "U2-70": {
+   "frames": [
+    1751,
+    1767
+   ],
+   "drivers": [
+    "B017 | Era ticket",
+    "Clip | brass"
+   ],
+   "overlap": 7,
+   "present": true,
+   "evidence": [
+    [
+     "B017 | Era ticket",
+     1751,
+     1767,
+     "location"
+    ],
+    [
+     "B017 | Era ticket",
+     1751,
+     1771,
+     "location"
+    ],
+    [
+     "B017 | Era ticket",
+     1751,
+     1771,
+     "location"
+    ],
+    [
+     "B017 | Era ticket",
+     1750,
+     1762,
+     "scale"
+    ]
+   ]
+  },
+  "U2-71": {
+   "frames": [
+    1797,
+    1828
+   ],
+   "drivers": [
+    "B017 | Follow the groove"
+   ],
+   "overlap": 7,
+   "present": true,
+   "evidence": [
+    [
+     "B017 | Follow the groove",
+     1797,
+     1828,
+     "location"
+    ],
+    [
+     "B017 | Follow the groove",
+     1797,
+     1803,
+     "scale"
+    ],
+    [
+     "B017 | Follow the groove",
+     1821,
+     1828,
+     "scale"
+    ],
+    [
+     "B017 | Follow the groove",
+     1797,
+     1803,
+     "scale"
+    ]
+   ]
+  },
+  "U2-72": {
+   "frames": [
+    1826,
+    1841
+   ],
+   "drivers": [
+    "B017 | Direction left"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "B017 | Direction left",
+     1826,
+     1841,
+     "scale"
+    ],
+    [
+     "B017 | Direction left",
+     1826,
+     1841,
+     "scale"
+    ],
+    [
+     "B017 | Direction left",
+     1826,
+     1841,
+     "scale"
+    ]
+   ]
+  },
+  "U2-73": {
+   "frames": [
+    1842,
+    1909
+   ],
+   "drivers": [],
+   "overlap": 0,
+   "present": true,
+   "evidence": [],
+   "note": "hold: pixel-still span, no curve expected"
+  },
+  "U2-74": {
+   "frames": [
+    1902,
+    1915
+   ],
+   "drivers": [
+    "B018 | Carriage jaw"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "B018 | Carriage jaw",
+     1902,
+     1915,
+     "scale"
+    ],
+    [
+     "B018 | Carriage jaw",
+     1902,
+     1915,
+     "scale"
+    ],
+    [
+     "B018 | Carriage jaw",
+     1902,
+     1915,
+     "scale"
+    ]
+   ]
+  },
+  "U2-75": {
+   "frames": [
+    1915,
+    1965
+   ],
+   "drivers": [
+    "B017 | Direction left"
+   ],
+   "overlap": 6,
+   "present": true,
+   "evidence": [
+    [
+     "B017 | Direction left",
+     1915,
+     1930,
+     "scale"
+    ],
+    [
+     "B017 | Direction left",
+     1951,
+     1965,
+     "scale"
+    ],
+    [
+     "B017 | Direction left",
+     1915,
+     1930,
+     "scale"
+    ],
+    [
+     "B017 | Direction left",
+     1951,
+     1965,
+     "scale"
+    ]
+   ]
+  },
+  "U2-76": {
+   "frames": [
+    1917,
+    1964
+   ],
+   "drivers": [
+    "Rank | galleon"
+   ],
+   "overlap": 1,
+   "present": true,
+   "evidence": [
+    [
+     "Rank | galleon",
+     1917,
+     1964,
+     "location"
+    ]
+   ]
+  },
+  "U2-77": {
+   "frames": [
+    1923,
+    2000
+   ],
+   "drivers": [
+    "Size | smaller"
+   ],
+   "overlap": 12,
+   "present": true,
+   "evidence": [
+    [
+     "Size | smaller",
+     1923,
+     1933,
+     "matnode"
+    ],
+    [
+     "Size | smaller",
+     1989,
+     2000,
+     "matnode"
+    ],
+    [
+     "Size | smaller",
+     1923,
+     1933,
+     "matnode"
+    ],
+    [
+     "Size | smaller",
+     1989,
+     2000,
+     "matnode"
+    ]
+   ]
+  },
+  "U2-78": {
+   "frames": [
+    1961,
+    1972
+   ],
+   "drivers": [
+    "B018 | Witness 1"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "B018 | Witness 1",
+     1961,
+     1972,
+     "scale"
+    ],
+    [
+     "B018 | Witness 1",
+     1961,
+     1972,
+     "scale"
+    ],
+    [
+     "B018 | Witness 1",
+     1961,
+     1972,
+     "scale"
+    ]
+   ]
+  },
+  "U2-79": {
+   "frames": [
+    2000,
+    2045
+   ],
+   "drivers": [
+    "B017 | Direction right"
+   ],
+   "overlap": 6,
+   "present": true,
+   "evidence": [
+    [
+     "B017 | Direction right",
+     2000,
+     2015,
+     "scale"
+    ],
+    [
+     "B017 | Direction right",
+     2031,
+     2045,
+     "scale"
+    ],
+    [
+     "B017 | Direction right",
+     2000,
+     2015,
+     "scale"
+    ],
+    [
+     "B017 | Direction right",
+     2031,
+     2045,
+     "scale"
+    ]
+   ]
+  },
+  "U2-80": {
+   "frames": [
+    2002,
+    2044
+   ],
+   "drivers": [
+    "Rank | galleon"
+   ],
+   "overlap": 1,
+   "present": true,
+   "evidence": [
+    [
+     "Rank | galleon",
+     2002,
+     2044,
+     "location"
+    ]
+   ]
+  },
+  "U2-81": {
+   "frames": [
+    2006,
+    2067
+   ],
+   "drivers": [
+    "Size | larger"
+   ],
+   "overlap": 12,
+   "present": true,
+   "evidence": [
+    [
+     "Size | larger",
+     2006,
+     2016,
+     "matnode"
+    ],
+    [
+     "Size | larger",
+     2056,
+     2067,
+     "matnode"
+    ],
+    [
+     "Size | larger",
+     2006,
+     2016,
+     "matnode"
+    ],
+    [
+     "Size | larger",
+     2056,
+     2067,
+     "matnode"
+    ]
+   ]
+  },
+  "U2-82": {
+   "frames": [
+    2042,
+    2053
+   ],
+   "drivers": [
+    "B018 | Witness 2"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "B018 | Witness 2",
+     2042,
+     2053,
+     "scale"
+    ],
+    [
+     "B018 | Witness 2",
+     2042,
+     2053,
+     "scale"
+    ],
+    [
+     "B018 | Witness 2",
+     2042,
+     2053,
+     "scale"
+    ]
+   ]
+  },
+  "U2-83": {
+   "frames": [
+    2076,
+    2118
+   ],
+   "drivers": [
+    "Rank | galleon"
+   ],
+   "overlap": 1,
+   "present": true,
+   "evidence": [
+    [
+     "Rank | galleon",
+     2076,
+     2118,
+     "location"
+    ]
+   ]
+  },
+  "U2-84": {
+   "frames": [
+    2120,
+    2145
+   ],
+   "drivers": [
+    "B018 | Carriage jaw",
+    "B018 | Witness 1",
+    "B018 | Witness 2",
+    "B017 | Direction left",
+    "B017 | Direction right"
+   ],
+   "overlap": 15,
+   "present": true,
+   "evidence": [
+    [
+     "B018 | Carriage jaw",
+     2120,
+     2133,
+     "scale"
+    ],
+    [
+     "B018 | Carriage jaw",
+     2120,
+     2133,
+     "scale"
+    ],
+    [
+     "B018 | Carriage jaw",
+     2120,
+     2133,
+     "scale"
+    ],
+    [
+     "B018 | Witness 1",
+     2123,
+     2137,
+     "scale"
+    ]
+   ]
+  },
+  "U2-85": {
+   "frames": [
+    2168,
+    2205
+   ],
+   "drivers": [
+    "Name tag | brass eye.001",
+    "B019 | Four"
+   ],
+   "overlap": 7,
+   "present": true,
+   "evidence": [
+    [
+     "Name tag | brass eye.001",
+     2189,
+     2197,
+     "scale"
+    ],
+    [
+     "Name tag | brass eye.001",
+     2189,
+     2197,
+     "scale"
+    ],
+    [
+     "Name tag | brass eye.001",
+     2189,
+     2197,
+     "scale"
+    ],
+    [
+     "B019 | Four",
+     2168,
+     2181,
+     "scale"
+    ]
+   ]
+  },
+  "U2-86": {
+   "frames": [
+    2184,
+    2262
+   ],
+   "drivers": [
+    "Ordinal | yacht glaze",
+    "Recognition | glint.002"
+   ],
+   "overlap": 18,
+   "present": true,
+   "evidence": [
+    [
+     "Ordinal | yacht glaze",
+     2184,
+     2185,
+     "matnode"
+    ],
+    [
+     "Ordinal | yacht glaze",
+     2261,
+     2262,
+     "matnode"
+    ],
+    [
+     "Ordinal | yacht glaze",
+     2184,
+     2185,
+     "matnode"
+    ],
+    [
+     "Ordinal | yacht glaze",
+     2261,
+     2262,
+     "matnode"
+    ]
+   ]
+  },
+  "U2-87": {
+   "frames": [
+    2248,
+    2262
+   ],
+   "drivers": [
+    "Porcelain pin.064"
+   ],
+   "overlap": 1,
+   "present": true,
+   "evidence": [
+    [
+     "Porcelain pin.064",
+     2261,
+     2262,
+     "hide_render"
+    ]
+   ]
+  },
+  "U2-88": {
+   "frames": [
+    2258,
+    2271
+   ],
+   "drivers": [
+    "B016 | Stop 1"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "B016 | Stop 1",
+     2258,
+     2271,
+     "scale"
+    ],
+    [
+     "B016 | Stop 1",
+     2258,
+     2271,
+     "scale"
+    ],
+    [
+     "B016 | Stop 1",
+     2258,
+     2271,
+     "scale"
+    ]
+   ]
+  },
+  "U2-89": {
+   "frames": [
+    2262,
+    2286
+   ],
+   "drivers": [
+    "B019 | Order key 1",
+    "B019 | Order key 2",
+    "B019 | Order key 3"
+   ],
+   "overlap": 9,
+   "present": true,
+   "evidence": [
+    [
+     "B019 | Order key 1",
+     2262,
+     2278,
+     "scale"
+    ],
+    [
+     "B019 | Order key 1",
+     2262,
+     2278,
+     "scale"
+    ],
+    [
+     "B019 | Order key 1",
+     2262,
+     2278,
+     "scale"
+    ],
+    [
+     "B019 | Order key 2",
+     2266,
+     2282,
+     "scale"
+    ]
+   ]
+  },
+  "U2-90": {
+   "frames": [
+    2316,
+    2421
+   ],
+   "drivers": [
+    "B019 | Brass reader"
+   ],
+   "overlap": 9,
+   "present": true,
+   "evidence": [
+    [
+     "B019 | Brass reader",
+     2316,
+     2328,
+     "scale"
+    ],
+    [
+     "B019 | Brass reader",
+     2410,
+     2421,
+     "scale"
+    ],
+    [
+     "B019 | Brass reader",
+     2316,
+     2328,
+     "scale"
+    ],
+    [
+     "B019 | Brass reader",
+     2410,
+     2421,
+     "scale"
+    ]
+   ]
+  },
+  "U2-91": {
+   "frames": [
+    2337,
+    2397
+   ],
+   "drivers": [
+    "B019 | Read 1",
+    "B019 | Read 2",
+    "B019 | Read 3"
+   ],
+   "overlap": 9,
+   "present": true,
+   "evidence": [
+    [
+     "B019 | Read 1",
+     2337,
+     2347,
+     "scale"
+    ],
+    [
+     "B019 | Read 1",
+     2337,
+     2347,
+     "scale"
+    ],
+    [
+     "B019 | Read 1",
+     2337,
+     2347,
+     "scale"
+    ],
+    [
+     "B019 | Read 2",
+     2362,
+     2372,
+     "scale"
+    ]
+   ]
+  },
+  "U2-92": {
+   "frames": [
+    2442,
+    2456
+   ],
+   "drivers": [
+    "Ink | SIZE"
+   ],
+   "overlap": 1,
+   "present": true,
+   "evidence": [
+    [
+     "Ink | SIZE",
+     2456,
+     2457,
+     "hide_render"
+    ]
+   ]
+  },
+  "U2-93": {
+   "frames": [
+    2474,
+    2512
+   ],
+   "drivers": [
+    "B020 | Other words",
+    "Folio | oak"
+   ],
+   "overlap": 4,
+   "present": true,
+   "evidence": [
+    [
+     "B020 | Other words",
+     2474,
+     2485,
+     "scale"
+    ],
+    [
+     "B020 | Other words",
+     2474,
+     2485,
+     "scale"
+    ],
+    [
+     "B020 | Other words",
+     2474,
+     2485,
+     "scale"
+    ],
+    [
+     "Folio | oak",
+     2475,
+     2512,
+     "rotation_euler"
+    ]
+   ]
+  },
+  "U2-94": {
+   "frames": [
+    2513,
+    2583
+   ],
+   "drivers": [],
+   "overlap": 0,
+   "present": true,
+   "evidence": [],
+   "note": "hold: pixel-still span, no curve expected"
+  },
+  "U2-95": {
+   "frames": [
+    2584,
+    2606
+   ],
+   "drivers": [
+    "B020 | Keep size"
+   ],
+   "overlap": 5,
+   "present": true,
+   "evidence": [
+    [
+     "B020 | Keep size",
+     2584,
+     2606,
+     "location"
+    ],
+    [
+     "B020 | Keep size",
+     2584,
+     2606,
+     "location"
+    ],
+    [
+     "B020 | Keep size",
+     2584,
+     2601,
+     "scale"
+    ],
+    [
+     "B020 | Keep size",
+     2584,
+     2601,
+     "scale"
+    ]
+   ]
+  },
+  "U2-96": {
+   "frames": [
+    2610,
+    2634
+   ],
+   "drivers": [
+    "B020 | Era bookmark"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "B020 | Era bookmark",
+     2610,
+     2611,
+     "scale"
+    ],
+    [
+     "B020 | Era bookmark",
+     2610,
+     2634,
+     "scale"
+    ],
+    [
+     "B020 | Era bookmark",
+     2610,
+     2611,
+     "scale"
+    ]
+   ]
+  },
+  "U2-97": {
+   "frames": [
+    2635,
+    2708
+   ],
+   "drivers": [],
+   "overlap": 0,
+   "present": true,
+   "evidence": [],
+   "note": "hold: pixel-still span, no curve expected"
+  },
+  "U2-98": {
+   "frames": [
+    2709,
+    2726
+   ],
+   "drivers": [
+    "B021 | first coordinate"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "B021 | first coordinate",
+     2709,
+     2726,
+     "scale"
+    ],
+    [
+     "B021 | first coordinate",
+     2709,
+     2726,
+     "scale"
+    ],
+    [
+     "B021 | first coordinate",
+     2709,
+     2726,
+     "scale"
+    ]
+   ]
+  },
+  "U2-99": {
+   "frames": [
+    430,
+    2457
+   ],
+   "drivers": [
+    "Assignment | canoe"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "Assignment | canoe",
+     430,
+     444,
+     "scale"
+    ],
+    [
+     "Assignment | canoe",
+     430,
+     444,
+     "scale"
+    ],
+    [
+     "Assignment | canoe",
+     430,
+     444,
+     "scale"
+    ]
+   ]
+  },
+  "U2-100": {
+   "frames": [
+    1,
+    2748
+   ],
+   "drivers": [
+    "Clay | canoe"
+   ],
+   "overlap": 2,
+   "present": true,
+   "evidence": [
+    [
+     "Clay | canoe",
+     40,
+     41,
+     "hide_render"
+    ],
+    [
+     "Clay | canoe",
+     454,
+     455,
+     "hide_render"
+    ]
+   ]
+  },
+  "U2-101": {
+   "frames": [
+    1,
+    2748
+   ],
+   "drivers": [
+    "Clear plate | Walnut | roll"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "Clear plate | Walnut | roll",
+     1453,
+     1468,
+     "color"
+    ],
+    [
+     "Clear plate | Walnut | roll",
+     1467,
+     1468,
+     "hide_render"
+    ],
+    [
+     "Clear plate | Walnut | roll",
+     1467,
+     1468,
+     "hide_viewport"
+    ]
+   ]
+  },
+  "U2-102": {
+   "frames": [
+    41,
+    1786
+   ],
+   "drivers": [
+    "ID | print canoe",
+    "B017 | Era ticket"
+   ],
+   "overlap": 16,
+   "present": true,
+   "evidence": [
+    [
+     "ID | print canoe",
+     41,
+     57,
+     "location"
+    ],
+    [
+     "ID | print canoe",
+     41,
+     61,
+     "location"
+    ],
+    [
+     "ID | print canoe",
+     62,
+     76,
+     "location"
+    ],
+    [
+     "ID | print canoe",
+     41,
+     61,
+     "location"
+    ]
+   ]
+  },
+  "U2-103": {
+   "frames": [
+    1561,
+    1577
+   ],
+   "drivers": [
+    "Rank | galleon"
+   ],
+   "overlap": 6,
+   "present": true,
+   "evidence": [
+    [
+     "Rank | galleon",
+     1561,
+     1577,
+     "location"
+    ],
+    [
+     "Rank | galleon",
+     1561,
+     1581,
+     "location"
+    ],
+    [
+     "Rank | galleon",
+     1561,
+     1581,
+     "location"
+    ],
+    [
+     "Rank | galleon",
+     1560,
+     1564,
+     "scale"
+    ]
+   ]
+  },
+  "U2-104": {
+   "frames": [
+    1575,
+    2456
+   ],
+   "drivers": [
+    "Ink | smaller",
+    "Ink | larger",
+    "Ink | SIZE"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "Ink | smaller",
+     2456,
+     2457,
+     "hide_render"
+    ],
+    [
+     "Ink | larger",
+     2456,
+     2457,
+     "hide_render"
+    ],
+    [
+     "Ink | SIZE",
+     2456,
+     2457,
+     "hide_render"
+    ]
+   ]
+  },
+  "U2-105": {
+   "frames": [
+    1511,
+    1512
+   ],
+   "drivers": [
+    "B009 | Number row",
+    "Line | Datum"
+   ],
+   "overlap": 3,
+   "present": true,
+   "evidence": [
+    [
+     "B009 | Number row",
+     1511,
+     1512,
+     "scale"
+    ],
+    [
+     "B009 | Number row",
+     1511,
+     1512,
+     "scale"
+    ],
+    [
+     "B009 | Number row",
+     1511,
+     1512,
+     "scale"
+    ]
+   ]
+  }
+ },
+ "rows_present": 105,
+ "rows_total": 105,
+ "items_present": 26,
+ "items_total": 26,
+ "uncovered_intervals": [],
+ "pacing_from_dump": {
+  "unit": 2,
+  "frames": 2748,
+  "seconds": 91.6,
+  "n_events": 138,
+  "n_onsets": 83,
+  "onsets_per_10s": 9.06,
+  "moving_share": 0.463,
+  "clear_share": 0.348,
+  "longest_still_s": 3.1,
+  "longest_still_speaking_s": 3.1,
+  "max_concurrent": 4,
+  "frames_ge3_concurrent": 148,
+  "longest_ge3_s": 0.93,
+  "emphasis_on_time": 31,
+  "emphasis_generic": 14,
+  "emphasis_none": 1,
+  "emphasis_total": 46,
+  "busy_first": [
+   {
+    "first": 40,
+    "last": 67,
+    "seconds": 0.93,
+    "max_concurrent": 4,
+    "labels": [
+     "B009 | Traced baseline",
+     "ID | canoe plaque",
+     "ID | print canoe",
+     "Line | Datum",
+     "Printed number | 2",
+     "Registration | 2",
+     "Registration | 4",
+     "Registration | 8"
+    ],
+    "words": "Say canoe"
+   }
+  ],
+  "emphasis_rule": "on_time = motion onset in -31..+15 f of the named word, OR an emphasis interval already active on the word (B016 \"larger.\" f1655: Growing head 1621-1661 active, onset offset -34, on_time by the active rule)"
+ },
+ "stutter": {
+  "limit_px": 54.2,
+  "datum_frames": [
+   {
+    "frame": 1509,
+    "present": 1,
+    "pos": [
+     -1.8,
+     -0.66,
+     0.098
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "frame": 1510,
+    "present": 1,
+    "pos": [
+     -1.8,
+     -0.66,
+     0.098
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "frame": 1511,
+    "present": 1,
+    "pos": [
+     -1.8,
+     -0.66,
+     0.098
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "frame": 1512,
+    "present": 1,
+    "pos": [
+     0.1,
+     -0.58,
+     0.084
+    ],
+    "scale": [
+     1e-05,
+     1e-05,
+     1e-05
+    ]
+   },
+   {
+    "frame": 1513,
+    "present": 1,
+    "pos": [
+     0.1,
+     -0.58,
+     0.084
+    ],
+    "scale": [
+     1e-05,
+     1e-05,
+     1e-05
+    ]
+   },
+   {
+    "frame": 1514,
+    "present": 1,
+    "pos": [
+     0.1,
+     -0.58,
+     0.084
+    ],
+    "scale": [
+     1e-05,
+     1e-05,
+     1e-05
+    ]
+   }
+  ],
+  "number_row_children": [
+   "B009 | Traced baseline",
+   "Line | Datum",
+   "Line | Datum.001",
+   "Number | warm focus 2",
+   "Number | warm focus 4",
+   "Number | warm focus 4.001",
+   "Number | warm focus 4.002",
+   "Number | warm focus 8",
+   "Number | warm focus 8.001",
+   "Number | warm focus 8.002",
+   "Printed number | 2",
+   "Printed number | 4",
+   "Printed number | 8",
+   "Registration | 2",
+   "Registration | 4",
+   "Registration | 8"
+  ],
+  "origin_jump_world": {
+   "B009 | Traced baseline": 1.902,
+   "Line | Datum": 1.902,
+   "Line | Datum.001": 1.902,
+   "Number | warm focus 2": 1.132,
+   "Number | warm focus 4": 0.403,
+   "Number | warm focus 4.001": 0.403,
+   "Number | warm focus 4.002": 0.403,
+   "Number | warm focus 8": 1.328,
+   "Number | warm focus 8.001": 1.328,
+   "Number | warm focus 8.002": 1.328,
+   "Printed number | 2": 1.132,
+   "Printed number | 4": 0.403,
+   "Printed number | 8": 1.328,
+   "Registration | 2": 1.103,
+   "Registration | 4": 0.311,
+   "Registration | 8": 1.303
+  },
+  "fast_launches": [
+   {
+    "who": "ID | print galleon",
+    "row": "U2-12",
+    "frames": [
+     109,
+     127
+    ],
+    "t": [
+     3.6,
+     4.2
+    ],
+    "peak_px": 120.7,
+    "limit_px": 54.2,
+    "over_2x": true
+   },
+   {
+    "who": "Trade | print galleon",
+    "row": "U2-38",
+    "frames": [
+     720,
+     737
+    ],
+    "t": [
+     23.97,
+     24.53
+    ],
+    "peak_px": 129.5,
+    "limit_px": 54.2,
+    "over_2x": true
+   },
+   {
+    "who": "Rank | print galleon",
+    "row": "U2-64",
+    "frames": [
+     1560,
+     1577
+    ],
+    "t": [
+     51.97,
+     52.53
+    ],
+    "peak_px": 127.8,
+    "limit_px": 54.2,
+    "over_2x": true
+   },
+   {
+    "who": "B016 | Growing head",
+    "row": "U2-69",
+    "frames": [
+     1698,
+     1710
+    ],
+    "t": [
+     56.57,
+     56.97
+    ],
+    "peak_px": 118.5,
+    "limit_px": 54.2,
+    "over_2x": true
+   },
+   {
+    "who": "Porcelain pin.061",
+    "row": "U2-70",
+    "frames": [
+     1750,
+     1767
+    ],
+    "t": [
+     58.3,
+     58.87
+    ],
+    "peak_px": 123.3,
+    "limit_px": 54.2,
+    "over_2x": true
+   }
+  ],
+  "datum_verdict": "snap/pop defect (construction), intended hiding: parent B009 | Number row scale 1->1e-5 in ONE frame 1511->1512 after the walnut cover slide ends f1510; Line | Datum present+alpha 1 both frames, world origin jumps (-1.8,-0.66,0.098)->(0.10,-0.58,0.084), scale 1->1e-5; all 16 row children jump with it. Spec: hide_render Constant at f1512, scale stays 1 (U2-105)."
+ },
+ "focus_ring": {
+  "parent": "Era | compass",
+  "collections": [
+   [
+    "Printed surfaces",
+    "local"
+   ]
+  ],
+  "color_span": [
+   1727,
+   1752
+  ],
+  "color_flat": true,
+  "hide_render_span": [
+   1750,
+   1751
+  ],
+  "present_from": 1751
+ }
+}

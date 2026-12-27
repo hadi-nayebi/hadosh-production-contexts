@@ -1,0 +1,23 @@
+{
+ "verdict": "FAIL",
+ "passed": 22,
+ "total": 24,
+ "failed": [
+  "camera rig vs spec channels/segment",
+  "owner resolution: every anim owner in an animated group = one editable object, every builder-resolved name = one ID in its library census"
+ ],
+ "failures": [
+  {
+   "check": "camera rig vs spec channels/segment",
+   "kind": "reference must PASS",
+   "evidence": "{\"frames\": [1, 1022, 2043, 3063, 4084], \"bad\": [[1022, \"position off the dolly segment\", [0.10000000149011612, -5.360452482741716, 2.9450126759520936]]], \"reference\": null}"
+  },
+  {
+   "check": "owner resolution: every anim owner in an animated group = one editable object, every builder-resolved name = one ID in its library census",
+   "kind": "reference must PASS",
+   "evidence": "{\"owners\": 180, \"resolution\": {\"arrow_built\": 79, \"sets_collection\": 1, \"dictionary\": 41, \"assets_groups\": 789, \"anim_owners\": 377, \"look_owners\": 137, \"hide_carriers\": 837, \"fade_names\": 28, \"camera_names\": 5, \"composition_names\": 1444, \"layout_parents\": 1413}, \"placement\": {\"placement\": 1443}, \"fonts\": {\"fonts\": 11}, \"channels\": 1847, \"census_objects\": 778, \"census_materials\": 282, \"problems\": [\"placement 'B033' census parent None != layout parent 'Camera | Wide \\u2192 Tray' (assets library)\", \"placement 'Flash' census parent None != layout parent 'Camera | Wide \\u2192 Tray' (assets library)"
+  }
+ ],
+ "blocks_build": false,
+ "spec": "/home/hatch/workspace/projects/section-zero-blender/unit3-build/spec-chunk-2949-3461"
+}

@@ -1,0 +1,301 @@
+{
+ "rows": [
+  {
+   "id": "X1",
+   "asset": "ID cards canoe / yacht / galleon; counter \"4\"; name tag",
+   "objects": "Assignment | canoe, Assignment | yacht, Assignment | galleon, B010 | Carry the four, Name tag | brass eye, Name tag | linen loop, B010 | Match the lookup",
+   "cut13_local": "419–455",
+   "v1_local": "430–444",
+   "cut13_exit": "fade (alpha dissolve) 419–455",
+   "v1_exit": "shrink 430–444 (14 frames, Unit 1 curve)",
+   "reason": "Word ID cards, counter \"4\" and name tag are single props that arrived by growing from a dot: shrinking back mirrors the entrance, and matches Unit 1 (words, numbers, card all shrink)."
+  },
+  {
+   "id": "X2",
+   "asset": "trade card canoe",
+   "objects": "B013 | Card canoe",
+   "cut13_local": "1037–1063",
+   "v1_local": "1088–1102",
+   "cut13_exit": "fade (alpha dissolve) 1037–1063",
+   "v1_exit": "shrink 1088–1102 (14 frames, Unit 1 curve)",
+   "reason": "Single word card leaving alone: shrink, same as the word cards before and after it."
+  },
+  {
+   "id": "X3",
+   "asset": "trade cards yacht / galleon + \"anything\" plaque",
+   "objects": "B013 | Card yacht, B013 | Card galleon, B015 | anything plaque, B015 | Composing tip",
+   "cut13_local": "1228–1260",
+   "v1_local": "1282–1296",
+   "cut13_exit": "fade (alpha dissolve) 1228–1260",
+   "v1_exit": "shrink 1282–1296 (14 frames, Unit 1 curve)",
+   "reason": "Word cards and their plaque: shrink, consistent with X1 and X2 (no mixing within a few seconds)."
+  },
+  {
+   "id": "X4",
+   "asset": "folding rule with \"twice\"; \"4 to 8\" bracket",
+   "objects": "B013 | Folding rule, B015 | 4 to 8",
+   "cut13_local": "1434–1469",
+   "v1_local": "1419–1433",
+   "cut13_exit": "fade (alpha dissolve) 1434–1469",
+   "v1_exit": "shrink 1419–1433 (14 frames, Unit 1 curve)",
+   "reason": "The folding rule with its \"twice\" tag and ink link is one solid prop: it shrinks as one piece into its centre; the \"4 to 8\" bracket shrinks into its own base."
+  },
+  {
+   "id": "X5",
+   "asset": "arrow \"right means larger\"",
+   "objects": "B016 | Right means larger",
+   "cut13_local": "1704–1721",
+   "v1_local": "1681–1695",
+   "cut13_exit": "fade (alpha dissolve) 1704–1721",
+   "v1_exit": "shrink 1681–1695 (14 frames, Unit 1 curve)",
+   "reason": "The arrow grew out of its tail; it shrinks back into its tail (Unit 1 diagram precedent: shrink)."
+  },
+  {
+   "id": "X6",
+   "asset": "recall tag + hook",
+   "objects": "B019 | Recall the tag",
+   "cut13_local": "2269–2281",
+   "v1_local": "2248–2262",
+   "cut13_exit": "fade (alpha dissolve) 2269–2281",
+   "v1_exit": "shrink 2248–2262 (14 frames, Unit 1 curve)",
+   "reason": "Tag and its hook: shrink, because the stops right beside it shrink at the same moment (F2277): one exit type, not two."
+  },
+  {
+   "id": "X7",
+   "asset": "size guide \"smaller - SIZE - larger\"",
+   "objects": "B016 | Qualitative size",
+   "cut13_local": "2464–2481",
+   "v1_local": "2442–2456",
+   "cut13_exit": "fade (alpha dissolve) 2464–2481",
+   "v1_exit": "shrink 2442–2456 (14 frames, Unit 1 curve)",
+   "reason": "The \"smaller - SIZE - larger\" guide grew in from 0 (F1600-1619); it shrinks back the same way, like Unit 1 words."
+  },
+  {
+   "id": "kept",
+   "asset": "carriage jaw, witnesses, wings",
+   "objects": "",
+   "cut13_local": "2154",
+   "v1_local": "2120",
+   "cut13_exit": "shrink",
+   "v1_exit": "shrink (unchanged)",
+   "reason": "Kept from Cut 13: solid props, already shrink (Unit 1 precedent)."
+  },
+  {
+   "id": "kept",
+   "asset": "stops 1-3",
+   "objects": "",
+   "cut13_local": "2277",
+   "v1_local": "2258",
+   "cut13_exit": "shrink",
+   "v1_exit": "shrink (unchanged)",
+   "reason": "Kept from Cut 13: solid props, already shrink."
+  }
+ ],
+ "cut13_flags": [],
+ "v1_flags": [],
+ "cut13_flags_30s": [
+  {
+   "type": "word",
+   "a": "WORDS",
+   "a_kind": "shrink",
+   "a_frame": 1111,
+   "a_unit": "U1",
+   "b": "ID cards canoe / yacht / galleon",
+   "b_kind": "dissolve",
+   "b_frame": 1775,
+   "b_unit": "U2",
+   "gap_s": 22.13
+  },
+  {
+   "type": "number",
+   "a": "\"1, 2, 3…\"",
+   "a_kind": "shrink",
+   "a_frame": 1111,
+   "a_unit": "U1",
+   "b": "counter \"4\"",
+   "b_kind": "dissolve",
+   "b_frame": 1775,
+   "b_unit": "U2",
+   "gap_s": 22.13
+  },
+  {
+   "type": "prop",
+   "a": "folding rule with \"twice\"",
+   "a_kind": "dissolve",
+   "a_frame": 2790,
+   "a_unit": "U2",
+   "b": "carriage jaw, witnesses, wings",
+   "b_kind": "shrink",
+   "b_frame": 3510,
+   "b_unit": "U2",
+   "gap_s": 24.0
+  },
+  {
+   "type": "prop",
+   "a": "folding rule with \"twice\"",
+   "a_kind": "dissolve",
+   "a_frame": 2790,
+   "a_unit": "U2",
+   "b": "stops 1-3",
+   "b_kind": "shrink",
+   "b_frame": 3633,
+   "b_unit": "U2",
+   "gap_s": 28.1
+  }
+ ],
+ "v1_flags_30s": [],
+ "v1_plan": [
+  {
+   "asset": "NUMBERS",
+   "type": "number",
+   "unit": "U1",
+   "frame": 195,
+   "kind": "shrink",
+   "reason": "Unit 1 FINAL (locked): shrinks into its base."
+  },
+  {
+   "asset": "ENGLISH",
+   "type": "word",
+   "unit": "U1",
+   "frame": 345,
+   "kind": "shrink",
+   "reason": "Unit 1 FINAL (locked): shrinks into its base."
+  },
+  {
+   "asset": "Two possibilities (fork diagram)",
+   "type": "diagram",
+   "unit": "U1",
+   "frame": 1040,
+   "kind": "shrink",
+   "reason": "Unit 1 FINAL (locked): shrinks into its base."
+  },
+  {
+   "asset": "Lamp (bulb)",
+   "type": "prop",
+   "unit": "U1",
+   "frame": 1087,
+   "kind": "shrink",
+   "reason": "Unit 1 FINAL (locked): shrinks into its base."
+  },
+  {
+   "asset": "Prompt card",
+   "type": "card",
+   "unit": "U1",
+   "frame": 1099,
+   "kind": "shrink",
+   "reason": "Unit 1 FINAL (locked): shrinks into its base."
+  },
+  {
+   "asset": "WORDS",
+   "type": "word",
+   "unit": "U1",
+   "frame": 1111,
+   "kind": "shrink",
+   "reason": "Unit 1 FINAL (locked): shrinks into its base."
+  },
+  {
+   "asset": "\"1, 2, 3…\"",
+   "type": "number",
+   "unit": "U1",
+   "frame": 1111,
+   "kind": "shrink",
+   "reason": "Unit 1 FINAL (locked): shrinks into its base."
+  },
+  {
+   "asset": "ID cards canoe / yacht / galleon",
+   "type": "word",
+   "unit": "U2",
+   "frame": 1786,
+   "kind": "shrink",
+   "reason": "Word ID cards, counter \"4\" and name tag are single props that arrived by growing from a dot: shrinking back mirrors the entrance, and matches Unit 1 (words, numbers, card all shrink)."
+  },
+  {
+   "asset": "counter \"4\"",
+   "type": "number",
+   "unit": "U2",
+   "frame": 1786,
+   "kind": "shrink",
+   "reason": "Word ID cards, counter \"4\" and name tag are single props that arrived by growing from a dot: shrinking back mirrors the entrance, and matches Unit 1 (words, numbers, card all shrink)."
+  },
+  {
+   "asset": "name tag",
+   "type": "tag",
+   "unit": "U2",
+   "frame": 1786,
+   "kind": "shrink",
+   "reason": "Word ID cards, counter \"4\" and name tag are single props that arrived by growing from a dot: shrinking back mirrors the entrance, and matches Unit 1 (words, numbers, card all shrink)."
+  },
+  {
+   "asset": "trade card canoe",
+   "type": "word",
+   "unit": "U2",
+   "frame": 2444,
+   "kind": "shrink",
+   "reason": "Single word card leaving alone: shrink, same as the word cards before and after it."
+  },
+  {
+   "asset": "trade cards yacht / galleon + \"anything\" plaque",
+   "type": "word",
+   "unit": "U2",
+   "frame": 2638,
+   "kind": "shrink",
+   "reason": "Word cards and their plaque: shrink, consistent with X1 and X2 (no mixing within a few seconds)."
+  },
+  {
+   "asset": "folding rule with \"twice\"",
+   "type": "prop",
+   "unit": "U2",
+   "frame": 2775,
+   "kind": "shrink",
+   "reason": "The folding rule with its \"twice\" tag and ink link is one solid prop: it shrinks as one piece into its centre; the \"4 to 8\" bracket shrinks into its own base."
+  },
+  {
+   "asset": "\"4 to 8\" bracket",
+   "type": "diagram",
+   "unit": "U2",
+   "frame": 2775,
+   "kind": "shrink",
+   "reason": "The folding rule with its \"twice\" tag and ink link is one solid prop: it shrinks as one piece into its centre; the \"4 to 8\" bracket shrinks into its own base."
+  },
+  {
+   "asset": "arrow \"right means larger\"",
+   "type": "diagram",
+   "unit": "U2",
+   "frame": 3037,
+   "kind": "shrink",
+   "reason": "The arrow grew out of its tail; it shrinks back into its tail (Unit 1 diagram precedent: shrink)."
+  },
+  {
+   "asset": "recall tag + hook",
+   "type": "tag",
+   "unit": "U2",
+   "frame": 3604,
+   "kind": "shrink",
+   "reason": "Tag and its hook: shrink, because the stops right beside it shrink at the same moment (F2277): one exit type, not two."
+  },
+  {
+   "asset": "size guide \"smaller - SIZE - larger\"",
+   "type": "diagram",
+   "unit": "U2",
+   "frame": 3798,
+   "kind": "shrink",
+   "reason": "The \"smaller - SIZE - larger\" guide grew in from 0 (F1600-1619); it shrinks back the same way, like Unit 1 words."
+  },
+  {
+   "asset": "carriage jaw, witnesses, wings",
+   "type": "prop",
+   "unit": "U2",
+   "frame": 3476,
+   "kind": "shrink",
+   "reason": "Kept from Cut 13: solid props, already shrink (Unit 1 precedent)."
+  },
+  {
+   "asset": "stops 1-3",
+   "type": "prop",
+   "unit": "U2",
+   "frame": 3614,
+   "kind": "shrink",
+   "reason": "Kept from Cut 13: solid props, already shrink."
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "kind": "joined",
+ "parts": [
+  "unit1-final/out/Unit-01-GEN.mp4",
+  "/home/hatch/workspace/your_files/unit2-gen/Unit-02-GEN-preview.mp4"
+ ],
+ "audio": "/home/hatch/workspace/your_files/unit2-gen/Units-01-02-GEN-preview.mp4",
+ "audio_sha256": "94bb0701b721986d9801efae456645b7f4933f1d5a3695f5b4d3dd2e38dc69da",
+ "frames": 4104,
+ "video_s": 136.8,
+ "audio_s": 136.8,
+ "out": "/home/hatch/workspace/projects/section-zero-blender/unit3-build/assembly-dryrun-work/Units-01-02-draftsize-dryrun.mp4",
+ "seconds": 31.2
+}

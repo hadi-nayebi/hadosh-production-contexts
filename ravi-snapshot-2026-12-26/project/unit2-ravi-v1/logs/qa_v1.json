@@ -1,0 +1,71 @@
+{
+ "streams": [
+  {
+   "codec_type": "video",
+   "width": 1280,
+   "height": 720,
+   "r_frame_rate": "30/1",
+   "nb_read_frames": "2748"
+  },
+  {
+   "codec_type": "audio",
+   "sample_rate": "48000",
+   "channels": 2,
+   "r_frame_rate": "0/0",
+   "nb_read_frames": "4294"
+  }
+ ],
+ "size_MB": 18.24,
+ "frames": 2748,
+ "black_frames": 0,
+ "max_luma_jump": 1.5841319444444366,
+ "luma_jump_frames_over_6": [],
+ "flicker_frames": [],
+ "unchanged_frames_compared": 1858,
+ "unchanged_mean_absdiff": 1.272,
+ "unchanged_worst5": [
+  [
+   1.8302314814814815,
+   1775,
+   1750
+  ],
+  [
+   1.805133101851852,
+   1774,
+   1749
+  ],
+  [
+   1.7751041666666667,
+   1773,
+   1748
+  ],
+  [
+   1.730295138888889,
+   1772,
+   1747
+  ],
+  [
+   1.6952604166666667,
+   1771,
+   1746
+  ]
+ ],
+ "inserted_holds_static": {
+  "575": 0.001,
+  "775": 0.009,
+  "1020": 0.0,
+  "2182": 0.001
+ },
+ "stitch_u1_last_vs_u2_first": 10.2,
+ "stitch_u1_motion_last2": 9.7,
+ "stitch_u2_last_vs_u3_first": 1.36,
+ "stitch_cut13_u2_last_vs_u3_first": 0.53,
+ "audio_seam_u2v1_to_u3": {
+  "step": 0.0002,
+  "typical_sample_step_at_end": 0.0007
+ },
+ "audio_seam_u1_to_u2v1": {
+  "step": 0.0,
+  "typical": 0.0
+ }
+}

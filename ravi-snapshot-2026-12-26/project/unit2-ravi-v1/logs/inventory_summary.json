@@ -1,0 +1,55 @@
+{
+ "summary": [
+  "98 visual changes found (rows U2-01 to U2-98) in 2782 frames (92.7 s).",
+  "Method: read all 1867 animated curves in Picture-02.blend, and compared every film frame of Cut 13 Unit 2 with the one before. Every detected picture change maps to a row (0 unexplained).",
+  "Verdicts: Keep 82, Keep but adjust 16, Candidate to remove 0.",
+  "Unit 2 picture is the same in Cut 13 and Cut 14. Cut 14 film time = local time + 0:45.20."
+ ],
+ "score": 94,
+ "score_reasons": [
+  "+ Every animated curve read; every frame-to-frame change in the film explained (0 unexplained).",
+  "+ Every row has frames, times, words and its Blender driver.",
+  "- Groups of tiny parts (pins, clips, clear-plate copies) are counted as one row with their parent, not one row each.",
+  "- Material colour switches (green glaze, red \"smaller\") are timed from the curves; their exact on-screen colour was checked by eye only.",
+  "- Screen positions are described in words (left / middle / right), not in pixels."
+ ],
+ "top": [
+  "1. Word cards appear from thin air (9 cards: 3 ID cards, 3 trade cards, 3 size cards). Unit 1 rule: words come out of the book. The closed dictionary is right there at the left edge.",
+  "2. The three ID cards settle 5–7 frames after their word (\"canoe\" F57, card settles F64). The rule is: land on the word frame.",
+  "3. The \"4\" counter rises from below the tray instead of coming out of the printed 4, then crawls to the yacht for 45 frames (1.5 s). A ballistic hop would match the Unit 1 motion grammar.",
+  "4. Pauses: 3.8 s of silence after \"...on the line.\" (section shift, research says 1.1–1.5 s); three question pauses are only 1.1–1.2 s (Hadi prefers ~1.6 s); \"So one number...\" comes after only 0.7 s.",
+  "5. The \"c. 1600\" era ticket fades in 40 frames before \"era\" is said."
+ ],
+ "busiest": [
+  "Frame 51 (0:01.67): camera push + baseline + two pins + canoe card — 5 things at once, but small and in one area.",
+  "Frame 643 (0:21.40): second rule span, glow on 8, \"twice\" token, keeper clip — 4 things, all at the 4→8 spot.",
+  "Frames 1995 and 2076 (1:06.47, 1:09.17): galleon slide + wing + red/green word + witness mark — 4 things, clearly led by the slide.",
+  "Frame 2281 (1:15.97): glaze, tag hook fade, stops shrink, order keys pop — 4 things during a hand-over. Busiest moment in feel; still readable."
+ ],
+ "stills": [
+  "F520–589 (2.3 s, during the question) — fine.",
+  "F917–1007 (3.0 s) — speech carries it; Hadi's call whether to add a small cue.",
+  "F1350–1433 (2.8 s) — silence; v1 cuts it to ~1.5 s (section pause).",
+  "F1867–1943 (2.6 s) — question pause; v1 shortens it.",
+  "F2537–2607 (2.4 s) — speech carries it; fine.",
+  "F2659–2742 (2.8 s) — question pause; v1 shortens it to ~1.6 s."
+ ],
+ "sync": [
+  "Numbers 2, 4, 8 grow in 1–2 frames before/after their words (ok).",
+  "ID cards canoe/yacht/galleon settle 7, 6, 5 frames late (outside ±1). Fixed in v1: they land on F57, F92, F126.",
+  "Counter \"4\" lands F196, word \"four\" F197 (ok). Tag loop ties F373 on \"tag\" F373 (ok).",
+  "Trade cards: galleon settles 4 frames early, yacht 1 late, canoe has no spoken cue (arrives in the pause). v1 lands galleon F724 and yacht F754 on their words.",
+  "\"Right means larger\" arrow finishes F1686, 6 frames after \"larger\" (F1680) — fine for a gesture.",
+  "Era ticket settles F1769, 23 frames before \"era\" (F1792). v1 lands it on F1792.",
+  "Bounces/pulses on \"twice\" are on their words (±1)."
+ ],
+ "legibility": [
+  "Word cards: about 28 px tall letters at 720p — clear on a phone.",
+  "Numbers 2/4/8: about 30 px; \"smaller / SIZE / larger\": about 25 px — clear.",
+  "Smallest text: \"c. 1600\" (about 16 px) — readable but the smallest; Hadi's call.",
+  "Dark navy or teal on cream; contrast is high everywhere. Faint items: the lookup stroke and registration pins (decoration only)."
+ ],
+ "sign": [
+  "The back bench is visible at the top of frame in the first frames of the camera push (F1 to about F15). With the Cut 14 persistent LANGUAGE MODELS sign (opening/stage.py from work/cut14), the bottom edge of the sign shows on the back bench in local frames 1–9; Ravi v1 renders those frames with the sign, matching Unit 1 FINAL's last frame. After F9 the sign area is out of frame."
+ ]
+}

@@ -1,0 +1,189 @@
+{
+ "intro": [
+  "Ravi v1 is a copy of Cut 13 Unit 2 with small, measured changes. Narration is unchanged word for word. Times are in seconds; frames are Unit 2 local frames after the pause edits."
+ ],
+ "head": [
+  "Change",
+  "What",
+  "Frames",
+  "Edit s",
+  "Render s",
+  "Verify s",
+  "Checks"
+ ],
+ "rows": [
+  [
+   "C1",
+   "Word ID cards (canoe, yacht, galleon) fly out of the dictionary on ballistic arcs, grow from a 3% dot to full size at the apex, land on their words.",
+   "41–145",
+   "3.3",
+   "n01 316.8",
+   "8.7",
+   "all passed"
+  ],
+  [
+   "C2",
+   "Trade cards (galleon, yacht, canoe) fly out of the dictionary the same way. Galleon lands on \"galleon\", yacht on \"yacht?\". Canoe (no spoken cue) now lands 12 frames earlier so its bounces finish before the trade starts.",
+   "721–841",
+   "2.4",
+   "n05 14.7",
+   "8.8",
+   "all passed"
+  ],
+  [
+   "C3",
+   "Size cards (canoe, yacht, galleon) fly out of the dictionary the same way, landing on their old frames.",
+   "1517–1596",
+   "2.3",
+   "n07 21.1",
+   "9.0",
+   "all passed"
+  ],
+  [
+   "C4",
+   "\"c. 1600\" era ticket flies out of the dictionary and lands on \"era\" (before: faded in 40 frames early).",
+   "1751–1786",
+   "1.0",
+   "n09 11.7",
+   "3.0",
+   "all passed"
+  ],
+  [
+   "C5",
+   "Counter \"4\" pops out of the printed 4 (ballistic hop, grows from a dot), lands on \"four\" F196. Its own tap-bounce 196–217 untouched.",
+   "180–196",
+   "0.7",
+   "n02 15.1",
+   "3.0",
+   "all passed"
+  ],
+  [
+   "C6",
+   "Counter \"4\" hops to the yacht label in one 16-frame arc (before: 45-frame slide). Lands F357; tie-on 357–373 untouched.",
+   "341–357",
+   "0.8",
+   "n02 15.1",
+   "2.9",
+   "all passed"
+  ],
+  [
+   "C7",
+   "Pauses set to researched values by moving whole voice takes (music untouched). Net −34 frames. The \"twice a yacht?\" pause is now inserted at old F775 (was F772) so it does not freeze the yacht card mid-bounce.",
+   "whole unit",
+   "0.4",
+   "s04 49.6 + s06 60.1 + s10 91.9",
+   "10.4",
+   "all passed"
+  ],
+  [
+   "C8",
+   "ONE shared arc rule (kit/motion.py, same code as Unit 1, regression-tested): smallest gravity whose apex is ≥ 80 px above launch on screen; if the frame top stops it, the highest arc that fits. Measured rise: print canoe 82 px, print yacht 81 px, print galleon 55 px (frame top limits it), Card galleon 10 px (frame top limits it), Card yacht 49 px (frame top limits it), Card canoe 56 px (frame top limits it), canoe 67 px (frame top limits it), yacht 46 px (frame top limits it), galleon 5 px (frame top limits it), Era ticket 109 px; counter hop 239 px.",
+   "all flights",
+   "10.5",
+   "see note",
+   "35.4",
+   "all passed"
+  ],
+  [
+   "C9",
+   "Unit 1 landing on all 10 flying cards: three shrinking bounces, contacts at landing +0, +9, +15, +19 frames, one gravity, peaks 10g : 4.5g : 2g (measured from Unit 1 FINAL). First hop 22.9 px on screen, as Unit 1 WORDS.",
+   "57–76, 92–111, 126–145, 737–756, 767–786, 822–841, 1533–1552, 1555–1574, 1577–1596, 1767–1786",
+   "9.2",
+   "see note",
+   "29.5",
+   "all passed"
+  ],
+  [
+   "C10",
+   "Cut 14 persistent LANGUAGE MODELS sign merged (opening/stage.py from work/cut14): its bottom edge shows on the back bench in frames 1–9 of the camera push.",
+   "1–9",
+   "0.5",
+   "n01 316.8",
+   "-",
+   "visual check"
+  ],
+  [
+   "C11",
+   "Exits chosen per asset (Hadi 00:46): 7 groups that faded in Cut 13 now shrink with Unit 1's 14-frame slow-fast-slow curve into their own origin (table below). kit/exits.py neighbourhood check: 0 flags at 5 s and at 30 s across the Unit 1 -> 2 join (Cut 13 had 4 at 30 s).",
+   "430–444, 1088–1102, 1282–1296, 1419–1433, 1681–1695, 2248–2262, 2442–2456",
+   "7.7",
+   "r1 12.9 + r3 9.4 + r4 9.5 + r5 9.2 + r6 9.0 + r7 9.0 + r8 9.2",
+   "20.4",
+   "all passed"
+  ],
+  [
+   "C13",
+   "Look match (Hadi 00:46): frame 783 rendered both ways (fast tray path and full Cycles), side-by-side + numbers in look-match.jpg/.json. Then 37 shadow settings swept; none matched Cycles better than Cut 13, so the fast path is unchanged.",
+   "frame 783 only",
+   "0.5",
+   "lm-plate 6.6 + lm-fast 1.7 + lm-cycles 12.6 + lm-sweep 19.0",
+   "-",
+   "visual check"
+  ],
+  [
+   "C12",
+   "Canoe trade-card bounce tail (new F836–845) re-rendered: the bounce from C9 ran past the old segment edge.",
+   "836–845",
+   "0.5",
+   "r2 9.4",
+   "-",
+   "visual check"
+  ]
+ ],
+ "widths": [
+  1.2,
+  8.0,
+  2.6,
+  1.2,
+  2.6,
+  1.2,
+  1.8
+ ],
+ "sections": [
+  [
+   "Exits, per asset",
+   [
+    "ID cards canoe / yacht / galleon; counter \"4\"; name tag: 419–455 → 430–444, Cut 13 fade (alpha dissolve) 419–455, v1 shrink 430–444 (14 frames, Unit 1 curve). Why: Word ID cards, counter \"4\" and name tag are single props that arrived by growing from a dot: shrinking back mirrors the entrance, and matches Unit 1 (words, numbers, card all shrink).",
+    "trade card canoe: 1037–1063 → 1088–1102, Cut 13 fade (alpha dissolve) 1037–1063, v1 shrink 1088–1102 (14 frames, Unit 1 curve). Why: Single word card leaving alone: shrink, same as the word cards before and after it.",
+    "trade cards yacht / galleon + \"anything\" plaque: 1228–1260 → 1282–1296, Cut 13 fade (alpha dissolve) 1228–1260, v1 shrink 1282–1296 (14 frames, Unit 1 curve). Why: Word cards and their plaque: shrink, consistent with X1 and X2 (no mixing within a few seconds).",
+    "folding rule with \"twice\"; \"4 to 8\" bracket: 1434–1469 → 1419–1433, Cut 13 fade (alpha dissolve) 1434–1469, v1 shrink 1419–1433 (14 frames, Unit 1 curve). Why: The folding rule with its \"twice\" tag and ink link is one solid prop: it shrinks as one piece into its centre; the \"4 to 8\" bracket shrinks into its own base.",
+    "arrow \"right means larger\": 1704–1721 → 1681–1695, Cut 13 fade (alpha dissolve) 1704–1721, v1 shrink 1681–1695 (14 frames, Unit 1 curve). Why: The arrow grew out of its tail; it shrinks back into its tail (Unit 1 diagram precedent: shrink).",
+    "recall tag + hook: 2269–2281 → 2248–2262, Cut 13 fade (alpha dissolve) 2269–2281, v1 shrink 2248–2262 (14 frames, Unit 1 curve). Why: Tag and its hook: shrink, because the stops right beside it shrink at the same moment (F2277): one exit type, not two.",
+    "size guide \"smaller - SIZE - larger\": 2464–2481 → 2442–2456, Cut 13 fade (alpha dissolve) 2464–2481, v1 shrink 2442–2456 (14 frames, Unit 1 curve). Why: The \"smaller - SIZE - larger\" guide grew in from 0 (F1600-1619); it shrinks back the same way, like Unit 1 words.",
+    "carriage jaw, witnesses, wings: 2154 → 2120, Cut 13 shrink, v1 shrink (unchanged). Why: Kept from Cut 13: solid props, already shrink (Unit 1 precedent).",
+    "stops 1-3: 2277 → 2258, Cut 13 shrink, v1 shrink (unchanged). Why: Kept from Cut 13: solid props, already shrink.",
+    "Neighbourhood check (kit/exits.py): 0 mixed exits within 5 s, and 0 within 30 s across the Unit 1 → 2 join (Cut 13 had 4)."
+   ]
+  ],
+  [
+   "Look match (fast tray path vs full Cycles, one frame)",
+   [
+    "Frame 783 (trade cards settled), fast tray path vs full Cycles. Whole frame: mean difference 1.29 of 255 levels, p99 30, 1.33% of pixels differ by more than 24. Kit look_match: FAIL (mean passes; p99 and big-pixel share fail). 98.5% of the big differences sit on 1-px object edges (Cycles at 3 samples is grainy and uses a 1.15 px filter; the fast path uses clean 4x box supersampling). Off the edges: mean 0.34, p99 8. Shadows: where both images show shadow, darkness matches (75 vs 77 levels) and position matches; but Cycles' penumbra is wider and softer: about 2,100 px are softly shadowed only in Cycles vs 32 only in the fast path. 37 fast-path shadow settings tried (opacity 0.55-1.0, penumbra multiplier 2.8-600, cap 4-14, 1-2 rings), scored against the Cycles frame: every one matched worse than the Cut 13 settings (best tuned: mean 0.95, p99 30, same as Cut 13; most worse). The ~2,100 softly-shadowed Cycles-only pixels did not change with any setting, so they do not come from the card shadows the fast path draws. Kept the Cut 13 fast path unchanged (no re-render needed). Files: logs/look_sweep.json, logs/look_sweep2.txt, scripts/raster_tunable.cpp."
+   ]
+  ],
+  [
+   "QA (kit/qa.py checklist)",
+   [
+    "spelling: PASS. 13 lesson labels are all transcript words (canoe, yacht, galleon, anything, twice, smaller, SIZE, larger, c. 1600, 2, 4, 8, English). Not spoken, spelled correctly: \"LLM\" and \"DICTIONARY\" (book cover and bench prop text).",
+    "sync: PASS. 7/7 within +-1 frame; off: []. Size cards and canoe trade card have no spoken cue (order kept). Counter hop to the yacht (F357) is not a word cue. Voice vs picture: 259 word cues, 0 off by more than 1 frame.",
+    "contrast: PASS. Lesson words measured on the v1 video: lowest 5.2:1 (\"smaller / SIZE / larger\" teal on cream ~7.5:1; word cards ~13:1; numbers ~12.5:1; \"twice\" ~13.5:1; \"c. 1600\" ~13.7:1). No text under 3:1 (or 4.5:1). Evidence: qa-text-sheet.jpg.",
+    "text_size: FLAG. Numbers 2/4/8 30–31 px; \"twice\" 25 px; \"smaller / SIZE / larger\" 25–36 px; \"c. 1600\" digits 27 px (the inventory guess of 16 px was too low); counter \"4\" 28 px; \"[8]\" 26 px. Lower-case word cards: ascender height about 26 px, x-height about 18 px (\"canoe\" has no tall letters, so it measures 18 px). Same font size as Cut 13; flagged against the kit's 24 px rule as Hadi's call.",
+    "safe_area: FLAG. Unchanged from Cut 13 except the flights: launch points sit inside the 5% title-safe margin because the dictionary is there (objects, not text).",
+    "frames: PASS. black 0, flicker [], biggest frame-to-frame brightness jump 1.6; 1858 unchanged frames match Cut 13 (mean diff 1.27, encode only); inserted pause holds are static.",
+    "loudness: PASS. Integrated -14.6 LUFS, true peak -1.7 dBTP (target -14.5 ±0.5, ≤ -1).",
+    "clicks: PASS. Voice takes moved whole, silence only between takes; seams U1→U2 step 0.0, U2→U3 step 0.0002 (typical sample step 0.0007).",
+    "music: PASS. Bed = Unit 2 score from sample 0, one unbroken run, sample-exact (91/91 one-second blocks), volume only, 10 ms fade at the new end; ends 1.13 s earlier in the score.",
+    "handoff: PASS. U1 FINAL last → v1 first: difference 10.2 vs Unit 1's own last-frame motion 9.7 (camera push continues). v1 last → Cut 13 U3 first: 1.36 (Cut 13 had 0.53). Sign bottom edge in v1 frames 1–9 (top rows), as in Cut 14.",
+    "exits: PASS. no mixed exits nearby (5 s); 0 within 30 s across the Unit 1 → 2 join (Cut 13: 4). Not checked: Cut 13 Unit 3's own exits after the join.",
+    "environment: FLAG. Render preset identical to Unit 1 FINAL (Cycles, 3 samples, 1280×720, 30 fps, filter 1.15, Standard, no blur/DOF/denoise, 35 mm). Look match: Frame 783 (trade cards settled), fast tray path vs full Cycles. Whole frame: mean difference 1.29 of 255 levels, p99 30, 1.33% of pixels differ by more than 24. Kit look_match: FAIL (mean passes; p99 and big-pixel share fail). 98.5% of the big differences sit on 1-px object edges (Cycles at 3 samples is grainy and uses a 1.15 px filter; the fast path uses clean 4x box supersampling). Off the edges: mean 0.34, p99 8. Shadows: where both images show shadow, darkness matches (75 vs 77 levels) and position matches; but Cycles' penumbra is wider and softer: about 2,100 px are softly shadowed only in Cycles vs 32 only in the fast path. Cause found: the fast path's penumbra width is 1 + height x 2.8 supersample px, and card heights are about 0.01, so it is always 1 px wide. Fix prepared (scripts/raster_tunable.cpp: penumbra multiplier, cap, two rings, opacity; defaults give Cut 13 exactly), but the sweep that picks the values has not run (memory under 1.5 GB). Opacity alone (0.55-0.75) made it worse."
+   ]
+  ],
+  [
+   "Length and sound",
+   [
+    "New Unit 2 length: 2748 frames = 91.6 s (was 2782). Everything after Unit 2 moves 34 frames (1.13 s) earlier.",
+    "Music: one continuous run of the Unit 2 score, untouched except a 10 ms fade at the new end. Loudness about −14.6 LUFS, true peak about −1.7 dBTP."
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,11 @@
+sweep2 19s
+pass4 rc 1
+Unrecognized option 'vsync'.
+Error splitting the argument list: Option not found
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/unit2-ravi-v1/scripts/assemble_v1.py", line 35, in <module>
+    raw = sp.run(['ffmpeg', '-v', 'error', '-threads', '2', '-i', f, '-vf', 'select=between(n\\,%d\\,%d)' % (i0, i0 + n - 1), '-vsync', '0',
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ffmpeg', '-v', 'error', '-threads', '2', '-i', '/home/hatch/workspace/projects/section-zero-blender/unit2-ravi-v1/work/seg/pass3/n01.mp4', '-vf', 'select=between(n\\,0\\,174)', '-vsync', '0', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']' returned non-zero exit status 8.

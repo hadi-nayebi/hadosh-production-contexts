@@ -1,0 +1,140 @@
+{
+ "bed_equals_score_except_last_10ms": true,
+ "last_10ms_is_score_times_fade_only": true,
+ "blocks_at_own_position": 91,
+ "blocks": 91,
+ "takes": [
+  {
+   "take": "B009",
+   "old": 1,
+   "new": 1,
+   "max_err": 0.0
+  },
+  {
+   "take": "B010",
+   "old": 171,
+   "new": 171,
+   "max_err": 0.0
+  },
+  {
+   "take": "B011",
+   "old": 316,
+   "new": 316,
+   "max_err": 0.0
+  },
+  {
+   "take": "B012",
+   "old": 415,
+   "new": 415,
+   "max_err": 0.0
+  },
+  {
+   "take": "B013",
+   "old": 589,
+   "new": 602,
+   "max_err": 0.0
+  },
+  {
+   "take": "B014",
+   "old": 795,
+   "new": 824,
+   "max_err": 0.0
+  },
+  {
+   "take": "B015",
+   "old": 1036,
+   "new": 1081,
+   "max_err": 0.0
+  },
+  {
+   "take": "B016",
+   "old": 1475,
+   "new": 1450,
+   "max_err": 0.0
+  },
+  {
+   "take": "B017",
+   "old": 1721,
+   "new": 1696,
+   "max_err": 0.0
+  },
+  {
+   "take": "B018",
+   "old": 1949,
+   "new": 1915,
+   "max_err": 0.0
+  },
+  {
+   "take": "B019",
+   "old": 2188,
+   "new": 2169,
+   "max_err": 0.0
+  },
+  {
+   "take": "B020",
+   "old": 2488,
+   "new": 2464,
+   "max_err": 0.0
+  },
+  {
+   "take": "B021",
+   "old": 2745,
+   "new": 2711,
+   "max_err": 0.0
+  }
+ ],
+ "takes_exact_(<1e-6, 24-bit rounding)": true,
+ "only_silence_between_takes": true,
+ "word_cues": 259,
+ "word_cues_off_by_more_than_1_frame": [],
+ "pauses_v1": [
+  {
+   "between": "B009->B010",
+   "seconds": 0.85
+  },
+  {
+   "between": "B010->B011",
+   "seconds": 0.89
+  },
+  {
+   "between": "B011->B012",
+   "seconds": 1.2
+  },
+  {
+   "between": "B012->B013",
+   "seconds": 1.66
+  },
+  {
+   "between": "B013->B014",
+   "seconds": 1.65
+  },
+  {
+   "between": "B014->B015",
+   "seconds": 1.64
+  },
+  {
+   "between": "B015->B016",
+   "seconds": 1.53
+  },
+  {
+   "between": "B016->B017",
+   "seconds": 1.17
+  },
+  {
+   "between": "B017->B018",
+   "seconds": 1.62
+  },
+  {
+   "between": "B018->B019",
+   "seconds": 1.25
+  },
+  {
+   "between": "B019->B020",
+   "seconds": 1.54
+  },
+  {
+   "between": "B020->B021",
+   "seconds": 1.63
+  }
+ ]
+}

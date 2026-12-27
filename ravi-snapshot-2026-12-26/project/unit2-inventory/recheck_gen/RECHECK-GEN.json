@@ -1,0 +1,2004 @@
+{
+ "job": "INV-U2-RECHECK-5",
+ "gen_blend": "unit2-build/Picture-02-GEN.blend",
+ "gen_sha256": "d2def5740835265395c2cf5165ca97e608e296ef6285a47aa3b3b78c92c13e20",
+ "rows_total": 131,
+ "rows_mapped": 131,
+ "items": 26,
+ "animation_rows": 105,
+ "confirm_rows_present": 105,
+ "confirm_rows_total": 105,
+ "global_checks": [
+  {
+   "check": "G-CENSUS GEN census identity = layout minus 626 static_set minus 5 static-linked ['B001 | LLM', 'B003 | Curl', 'B007 | Amber spill', 'B007 | Google', 'From words to numbers'] plus 5 rig helpers ['Camera rig | aim', 'Camera rig | aim rail', 'Camera rig | camera rail', 'Camera rig | controller', 'DICT | controls']; only-census [] only-expected [], duplicates 0",
+   "ok": true
+  },
+  {
+   "check": "G-LIBRARIES exactly {'dictionary.blend': '//../kit/assets/dictionary.blend', 'u2_props.blend': '//assets/u2_props.blend', 'workshop_set.blend': '//../kit/workshop_set.blend'}, all files exist (missing [])",
+   "ok": true
+  },
+  {
+   "check": "G-GROUPS every assets group members identity = layout group, declared exact sizes {'u2_props:02.01   /   The assignments': 54, 'u2_props:02.02   /   Twice belongs to the numbers': 31, 'u2_props:02.03   /   Size and era': 164, 'u2_props:Printed surfaces': 297, 'u2_props:05  \u2022  Terminal & keyboard': 2, 'u2_props:06  \u2022  B007   /   The idea': 1, 'u2_props:07  \u2022  B001\u201303   /   The task': 2}, subset of u2_props census (exact)",
+   "ok": true
+  },
+  {
+   "check": "G-HIDE hide partition by identity: 539 carriers + 3 always-hidden + 675 always-visible = 1217 layout objects, disjoint, groups match (exact)",
+   "ok": true
+  },
+  {
+   "check": "G-BUILDLOG BUILD SAVED + camera/composition/hide verify PASS in GEN build log",
+   "ok": true
+  },
+  {
+   "check": "G-SPARSE no per-frame baked channel (max 36 keys/channel over 332 channels); every channel owner in layout (strays [])",
+   "ok": true
+  },
+  {
+   "check": "G-FADE one fade event f1453-1468, 29 members = colour channel owners (build log L5b driven 29)",
+   "ok": true
+  },
+  {
+   "check": "G-LOOK 48 look params, owners exactly ['ID | yacht glaze', 'ID | yacht lettering', 'Ordinal | yacht glaze', 'Ordinal | yacht lettering', 'Size | larger', 'Size | smaller', 'Trade | canoe glaze', 'Trade | canoe lettering'], each a u2_props material",
+   "ok": true
+  },
+  {
+   "check": "G-SOURCES consumed spec files classified mechanically (spec() literals + hide layer): ['INDEX', 'anim', 'assets', 'camera', 'dictionary_rig', 'fades', 'layout', 'look', 'render', 'sets', 'sound', 'u2-hide-render']; timed events {'anim': 1650, 'hide': 1078, 'look': 192, 'camera': 34, 'fades': 2, 'dictionary': 8}, non-constant spans 1202; problems none",
+   "ok": true
+  },
+  {
+   "check": "G-PRESENCE every layout object visible somewhere except declared hidden exceptions ['B002 | turning leaf 1', 'B002 | turning leaf 2', 'B002 | turning leaf 3'] (never-visible []); always_hidden == exceptions: True",
+   "ok": true
+  },
+  {
+   "check": "G-SCALEHIDE per frame 1-2748: world scale <1e-3 => render-hidden (513 candidates evaluated, 704 non-candidates proven by singular-value bound, min bound 0.2785; 513 ever tiny, 1127734 tiny object-frames, visible-while-tiny none)",
+   "ok": true
+  }
+ ],
+ "selftest": [
+  {
+   "check": "known-bad: census identity swap -> G-CENSUS fails",
+   "ok": true
+  },
+  {
+   "check": "known-bad: Clear object in census -> I26 fails",
+   "ok": true
+  },
+  {
+   "check": "known-bad: library filepath changed -> G-LIBRARIES fails",
+   "ok": true
+  },
+  {
+   "check": "known-bad: Line | Datum channels deleted -> U2-03 fails",
+   "ok": true
+  },
+  {
+   "check": "known-bad: Line | Datum keys +500 f -> U2-03 fails",
+   "ok": true
+  },
+  {
+   "check": "known-bad: nonsense look owner -> U2-77 fails",
+   "ok": true
+  },
+  {
+   "check": "known-bad: group-count-preserving swap of 10 objects -> G-GROUPS fails",
+   "ok": true
+  },
+  {
+   "check": "known-bad: exit scale keys deleted -> U2-23 fails",
+   "ok": true
+  },
+  {
+   "check": "known-bad: key shifted into hold -> U2-28 fails",
+   "ok": true
+  },
+  {
+   "check": "known-bad: item member root renamed -> I13 fails",
+   "ok": true
+  },
+  {
+   "check": "known-bad: hide carrier removed ([8] | enamel) -> G-SCALEHIDE fails",
+   "ok": true
+  },
+  {
+   "check": "known-bad: tiny static scale on always-visible 02.01   /   The assignments \u2022 origin -> G-SCALEHIDE fails",
+   "ok": true
+  },
+  {
+   "check": "known-bad: Line | Datum runs=[] -> U2-03 fails presence",
+   "ok": true
+  },
+  {
+   "check": "known-bad: ancestor B009 | Number row runs=[] -> U2-03 fails presence",
+   "ok": true
+  },
+  {
+   "check": "known-bad: Ink | smaller runs=[] -> U2-77 fails presence",
+   "ok": true
+  },
+  {
+   "check": "known-bad: Assignment | canoe runs=[] -> I07 fails presence",
+   "ok": true
+  },
+  {
+   "check": "known-bad: Line | Datum group G02->G04 consistent in layout+assets+hide -> U2-03 fails expected group",
+   "ok": true
+  },
+  {
+   "check": "known-bad: item descendant Walnut | stringing.001 group Printed->G02 consistent in layout+assets+hide -> I13 fails expected group",
+   "ok": true
+  },
+  {
+   "check": "known-bad: U2-68 named channels deleted (parent entrance masking) -> U2-68 fails",
+   "ok": true
+  },
+  {
+   "check": "known-bad: exit scale[1]/[2] deleted -> U2-23 fails",
+   "ok": true
+  },
+  {
+   "check": "known-bad: hide run of B009 | Number row ends f550 inside hold -> U2-28 fails",
+   "ok": true
+  },
+  {
+   "check": "known-bad: camera dolly key f550 inside hold -> U2-28 fails",
+   "ok": true
+  },
+  {
+   "check": "known-bad: fade span f540-555 inside hold -> U2-28 fails",
+   "ok": true
+  },
+  {
+   "check": "known-bad: dictionary control key f550 inside hold -> U2-28 fails",
+   "ok": true
+  },
+  {
+   "check": "known-bad: non-constant anim segment f500-700 bracketing hold -> U2-28 fails",
+   "ok": true
+  },
+  {
+   "check": "known-bad: look key f550 inside hold -> U2-28 fails",
+   "ok": true
+  },
+  {
+   "check": "known-bad: look segment f500-700 bracketing hold -> U2-28 fails",
+   "ok": true
+  },
+  {
+   "check": "known-bad: camera dolly segment f500-700 bracketing hold -> U2-28 fails",
+   "ok": true
+  },
+  {
+   "check": "control: constant camera dolly segment f500-700 bracketing hold -> U2-28 still maps",
+   "ok": true
+  },
+  {
+   "check": "known-bad: fade span f500-700 bracketing hold -> U2-28 fails",
+   "ok": true
+  },
+  {
+   "check": "known-bad: dictionary control segment f500-700 bracketing hold -> U2-28 fails",
+   "ok": true
+  },
+  {
+   "check": "known-bad: procedural reveal key f550 inside hold -> U2-28 fails",
+   "ok": true
+  },
+  {
+   "check": "known-bad: procedural reveal segment f500-700 bracketing hold -> U2-28 fails",
+   "ok": true
+  },
+  {
+   "check": "control: constant procedural reveal segment f500-700 bracketing hold -> U2-28 still maps",
+   "ok": true
+  },
+  {
+   "check": "known-bad: procedural reveal value malformed -> U2-28 fails by name",
+   "ok": true
+  },
+  {
+   "check": "known-bad: desk-words glint key f550 inside hold -> U2-28 fails",
+   "ok": true
+  },
+  {
+   "check": "known-bad: desk-words glint segment f500-700 bracketing hold -> U2-28 fails",
+   "ok": true
+  },
+  {
+   "check": "control: CONSTANT desk-words glint segment f500-700 bracketing hold -> U2-28 still maps",
+   "ok": true
+  },
+  {
+   "check": "known-bad: desk_words omit carrying glint -> U2-28 fails by name",
+   "ok": true
+  },
+  {
+   "check": "known-bad: declared desk_words without glint -> U2-28 fails by name",
+   "ok": true
+  },
+  {
+   "check": "control: hide run f500-700 bracketing hold (constant visibility) -> U2-28 still maps",
+   "ok": true
+  },
+  {
+   "check": "known-bad: B008 | closing hinge always_hidden -> I03 fails presence",
+   "ok": true
+  },
+  {
+   "check": "known-bad: static_set Atelier \u2022 room always_hidden -> I01 fails presence",
+   "ok": true
+  },
+  {
+   "check": "known-bad: MATERIAL-kind channels only for Line | Datum -> U2-03 fails typed evidence",
+   "ok": true
+  },
+  {
+   "check": "known-bad: look owner_kind OBJECT -> U2-77 fails",
+   "ok": true
+  },
+  {
+   "check": "known-bad: dangling parent of Line | Datum -> U2-03 fails by name",
+   "ok": true
+  },
+  {
+   "check": "known-bad: unclassified consumed file -> G-SOURCES fails",
+   "ok": true
+  },
+  {
+   "check": "known-bad: unknown spec-dir file -> G-SOURCES fails",
+   "ok": true
+  },
+  {
+   "check": "known-bad: sign removed from workshop census -> I02 fails",
+   "ok": true
+  }
+ ],
+ "scalehide": {
+  "candidates": 513,
+  "non_candidates": 704,
+  "min_non_candidate_bound": 0.27846731268923275,
+  "objects_ever_tiny": 513,
+  "tiny_object_frames": 1127734,
+  "visible_while_tiny": []
+ },
+ "new_objects_in_gen": [
+  "Camera rig | aim",
+  "Camera rig | aim rail",
+  "Camera rig | camera rail",
+  "Camera rig | controller",
+  "DICT | controls"
+ ],
+ "rows": [
+  {
+   "id": "I01",
+   "kind": "item",
+   "thing": "Workshop set",
+   "old_verdict": "shortcut",
+   "construction": "linked workshop set whole, no override; 626 static_set objects identical to workshop_set census minus the declared sign/tray instance subtree and linked wide camera",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": []
+  },
+  {
+   "id": "I02",
+   "kind": "item",
+   "thing": "LANGUAGE MODELS sign",
+   "old_verdict": "shortcut",
+   "construction": "sign inside linked set ('B007 | LANGUAGE MODELS' + 'Set rest | Back bench sign' instance in workshop_set census), rest pose, no channels, no hide carrier",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": []
+  },
+  {
+   "id": "I03",
+   "kind": "item",
+   "thing": "Dictionary (closed) + closing hinge",
+   "old_verdict": "shortcut",
+   "construction": "linked rigged dictionary, 39 members identical in layout, sets.json and dictionary census; shot keys DICT | controls only",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": []
+  },
+  {
+   "id": "I04",
+   "kind": "item",
+   "thing": "Unit 1 leftovers (B001 Words, B002 English, B003, B004 prompt card, B006, B007 lamp/back bench)",
+   "old_verdict": "shortcut",
+   "construction": "77 Unit 1 leftovers deleted (U2-DELETE-LEFTOVER applied, B004/B006 absent from layout and census); visible CRT text B001 | LLM + B007 | Google kept as static u2_props (U2-CRT-TEXT)",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": []
+  },
+  {
+   "id": "I05",
+   "kind": "item",
+   "thing": "Tray card (cream tray, overhead)",
+   "old_verdict": "shortcut",
+   "construction": "tray inside linked set rest pose (B008 tray objects static_set, always-visible; 'Set rest | Ceramic tray' instance in workshop census)",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": []
+  },
+  {
+   "id": "I06",
+   "kind": "item",
+   "thing": "Number row (line, datums, pins, printed 2/4/8, warm-focus glows)",
+   "old_verdict": "shortcut",
+   "construction": "u2_props library, override hierarchy under animated root 'U2 | props'; members 34 under B009 | Number row",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": []
+  },
+  {
+   "id": "I07",
+   "kind": "item",
+   "thing": "ID cards canoe/yacht/galleon (Transparent carrier)",
+   "old_verdict": "shortcut",
+   "construction": "u2_props library, override hierarchy under animated root 'U2 | props'; members 33 under Assignment | canoe, Assignment | yacht, Assignment | galleon",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": []
+  },
+  {
+   "id": "I08",
+   "kind": "item",
+   "thing": "Counter \"4\" + name tag (brass eye, linen loop) + Fit-the-eye socket",
+   "old_verdict": "shortcut",
+   "construction": "u2_props library, override hierarchy under animated root 'U2 | props'; members 21 under B010 | Carry the four, B011 | Fit the eye, Name tag | brass eye, Name tag | linen loop",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": []
+  },
+  {
+   "id": "I09",
+   "kind": "item",
+   "thing": "Folding brass rule + \"twice\" token + keeper + hinge",
+   "old_verdict": "shortcut",
+   "construction": "u2_props library, override hierarchy under animated root 'U2 | props'; members 138 under B013 | Folding rule",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": []
+  },
+  {
+   "id": "I10",
+   "kind": "item",
+   "thing": "Trade cards galleon/yacht/canoe + \"anything\" plaque",
+   "old_verdict": "shortcut",
+   "construction": "u2_props library, override hierarchy under animated root 'U2 | props'; members 53 under B013 | Interchangeable cards",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": []
+  },
+  {
+   "id": "I11",
+   "kind": "item",
+   "thing": "Setting tool (composing tip)",
+   "old_verdict": "shortcut",
+   "construction": "u2_props library, override hierarchy under animated root 'U2 | props'; members 14 under B015 | Composing tip",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": []
+  },
+  {
+   "id": "I12",
+   "kind": "item",
+   "thing": "Ink link 4->8",
+   "old_verdict": "shortcut",
+   "construction": "u2_props library, override hierarchy under animated root 'U2 | props'; members 6 under B015 | 4 to 8",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": []
+  },
+  {
+   "id": "I13",
+   "kind": "item",
+   "thing": "Walnut cover",
+   "old_verdict": "shortcut",
+   "construction": "u2_props library, override hierarchy under animated root 'U2 | props'; members 30 under B016 | Walnut cover",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": []
+  },
+  {
+   "id": "I14",
+   "kind": "item",
+   "thing": "Size rail: rank cards, stops 1-3, SIZE guide (smaller/SIZE/larger)",
+   "old_verdict": "shortcut",
+   "construction": "u2_props library, override hierarchy under animated root 'U2 | props'; members 73 under B016 | Qualitative size, B016 | Stop 1, B016 | Stop 2, B016 | Stop 3, Rank | canoe, Rank | yacht, Rank | galleon",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": []
+  },
+  {
+   "id": "I15",
+   "kind": "item",
+   "thing": "Arrow \"Right means larger\"",
+   "old_verdict": "shortcut",
+   "construction": "u2_props library, override hierarchy under animated root 'U2 | props'; members 10 under B016 | Right means larger",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": []
+  },
+  {
+   "id": "I16",
+   "kind": "item",
+   "thing": "Era ticket \"c. 1600\" + bookmark",
+   "old_verdict": "shortcut",
+   "construction": "u2_props library, override hierarchy under animated root 'U2 | props'; members 27 under B017 | Era ticket, B020 | Era bookmark",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": []
+  },
+  {
+   "id": "I17",
+   "kind": "item",
+   "thing": "Groove sheen, direction wings, carriage jaw, witnesses",
+   "old_verdict": "shortcut",
+   "construction": "u2_props library, override hierarchy under animated root 'U2 | props'; members 26 under B017 | Follow the groove, B017 | Direction left, B017 | Direction right, B018 | Carriage jaw, B018 | Witness 1, B018 | Witness 2",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": []
+  },
+  {
+   "id": "I18",
+   "kind": "item",
+   "thing": "Recall tag (second counter + tag)",
+   "old_verdict": "shortcut",
+   "construction": "u2_props library, override hierarchy under animated root 'U2 | props'; members 18 under B019 | Recall the tag",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": []
+  },
+  {
+   "id": "I19",
+   "kind": "item",
+   "thing": "Order register + brass reader + read marks",
+   "old_verdict": "shortcut",
+   "construction": "u2_props library, override hierarchy under animated root 'U2 | props'; members 43 under B019 | Order register",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": []
+  },
+  {
+   "id": "I20",
+   "kind": "item",
+   "thing": "\"Other words\" book + oak/key folios + size keeper",
+   "old_verdict": "shortcut",
+   "construction": "u2_props library, override hierarchy under animated root 'U2 | props'; members 42 under B020 | Other words, B020 | Keep size",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": []
+  },
+  {
+   "id": "I21",
+   "kind": "item",
+   "thing": "[8] first-coordinate tag",
+   "old_verdict": "shortcut",
+   "construction": "u2_props library, override hierarchy under animated root 'U2 | props'; members 3 under B021 | first coordinate",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": []
+  },
+  {
+   "id": "I22",
+   "kind": "item",
+   "thing": "Camera | Wide -> Tray",
+   "old_verdict": "shortcut",
+   "construction": "camera dolly rig (controller/aim/rails in GEN census, dolly keys f1-59, camera verify PASS in build log)",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": []
+  },
+  {
+   "id": "I23",
+   "kind": "item",
+   "thing": "Light (Window wash) + world",
+   "old_verdict": "shortcut",
+   "construction": "Window wash LIGHT in linked set (static_set, always-visible) + render.json world Atelier plain black",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": []
+  },
+  {
+   "id": "I24",
+   "kind": "item",
+   "thing": "Render route",
+   "old_verdict": "shortcut",
+   "construction": "one view layer, Cycles kit/render_preset, compositor off, f1-2748 30 fps 1280x720 (render.json, camera in census)",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": []
+  },
+  {
+   "id": "I25",
+   "kind": "item",
+   "thing": "Audio (13 takes + u2-score run)",
+   "old_verdict": "right",
+   "construction": "FLAG: audio not in GEN (0 strips, L7 sound ok 0 strips); 13 takes + score exist on disk, sample-identical mix owed at assembly (separate audio job)",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": []
+  },
+  {
+   "id": "I26",
+   "kind": "item",
+   "thing": "Clear plate copies + 2nd view layer + compositor blend",
+   "old_verdict": "shortcut",
+   "construction": "deleted: no Clear objects in layout or GEN census, one view layer, no compositor (U2-DELETE-CLEAR applied, 297)",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": []
+  },
+  {
+   "id": "U2-01",
+   "kind": "animation",
+   "thing": "Camera pushes in from the wide workshop view and tilts down to look straight down on the t",
+   "old_verdict": "shortcut",
+   "construction": "camera dolly rig, dolly keys f1-59 (U2-CAM-RIG, worst 0.0076 px); camera + rig in GEN census",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1,
+    59
+   ]
+  },
+  {
+   "id": "U2-02",
+   "kind": "animation",
+   "thing": "Traced baseline draws across the tray (the number line)",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B009 | Traced baseline [u2_props:02.01   /   The assignments] visible f15-38 via B009 | Traced baseline scale[0] keys [15, 38]; PACING-P1 shift -24 f",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    39,
+    62
+   ]
+  },
+  {
+   "id": "U2-03",
+   "kind": "animation",
+   "thing": "Datum tick pops up at the start of the line",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; Line | Datum [u2_props:02.01   /   The assignments] visible f16-22 via Line | Datum scale[0] keys [16, 22]; PACING-P1 shift -24 f",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    40,
+    46
+   ]
+  },
+  {
+   "id": "U2-04",
+   "kind": "animation",
+   "thing": "Registration pin for 2 pops up",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; Registration | 2 [u2_props:02.01   /   The assignments] visible f23-30 via Registration | 2 scale[0] keys [23, 30]; PACING-P1 shift -24 f",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    47,
+    54
+   ]
+  },
+  {
+   "id": "U2-05",
+   "kind": "animation",
+   "thing": "\"canoe\" sticker + plaque float in  over the line (from nowhere) (v1: 16-frame ballistic ar",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; Ivory glaze | canoe [u2_props:Printed surfaces] visible f41-57 via ID | canoe plaque location[0] keys [41, 57] (printed surface riding ID | canoe plaque); ID | canoe plaque [u2_props:02.01   /   The assignments] visible f41-57 via ID | canoe plaque location[0] keys [41, 57]; ID | print canoe [u2_props:02.01   /   The assignments] visible f41-57 via ID | print canoe location[0] keys [41, 57]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    41,
+    57
+   ]
+  },
+  {
+   "id": "U2-06",
+   "kind": "animation",
+   "thing": "Registration pin for 4 pops up",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; Registration | 4 [u2_props:02.01   /   The assignments] visible f27-34 via Registration | 4 scale[0] keys [27, 34]; PACING-P1 shift -24 f",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    51,
+    58
+   ]
+  },
+  {
+   "id": "U2-07",
+   "kind": "animation",
+   "thing": "Registration pin for 8 pops up",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; Registration | 8 [u2_props:02.01   /   The assignments] visible f34-41 via Registration | 8 scale[0] keys [34, 41]; PACING-P1 shift -24 f",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    58,
+    65
+   ]
+  },
+  {
+   "id": "U2-08",
+   "kind": "animation",
+   "thing": "Second datum tick pops up",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; Line | Datum.001 [u2_props:02.01   /   The assignments] visible f37-43 via Line | Datum.001 scale[0] keys [37, 43]; PACING-P1 shift -24 f",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    61,
+    67
+   ]
+  },
+  {
+   "id": "U2-09",
+   "kind": "animation",
+   "thing": "Printed number 2 grows onto the line under canoe",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; Printed number | 2 [u2_props:02.01   /   The assignments] visible f64-74 via Printed number | 2 scale[0] keys [64, 74]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    64,
+    74
+   ]
+  },
+  {
+   "id": "U2-10",
+   "kind": "animation",
+   "thing": "\"yacht\" sticker + plaque float in  (v1: 16-frame ballistic arc out of the dictionary/print",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; Ivory glaze | yacht [u2_props:Printed surfaces] visible f76-92 via ID | yacht plaque location[0] keys [76, 92] (printed surface riding ID | yacht plaque); ID | yacht plaque [u2_props:02.01   /   The assignments] visible f76-92 via ID | yacht plaque location[0] keys [76, 92]; ID | print yacht [u2_props:02.01   /   The assignments] visible f76-92 via ID | print yacht location[0] keys [76, 92]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    76,
+    92
+   ]
+  },
+  {
+   "id": "U2-11",
+   "kind": "animation",
+   "thing": "Printed number 4 grows onto the line under yacht",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; Printed number | 4 [u2_props:02.01   /   The assignments] visible f96-106 via Printed number | 4 scale[0] keys [96, 106]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    96,
+    106
+   ]
+  },
+  {
+   "id": "U2-12",
+   "kind": "animation",
+   "thing": "\"galleon\" sticker + plaque float in  (v1: 16-frame ballistic arc out of the dictionary/pri",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; ID | galleon plaque [u2_props:02.01   /   The assignments] visible f110-126 via ID | galleon plaque location[0] keys [110, 126]; ID | print galleon [u2_props:02.01   /   The assignments] visible f110-126 via ID | print galleon location[0] keys [110, 126]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    110,
+    126
+   ]
+  },
+  {
+   "id": "U2-13",
+   "kind": "animation",
+   "thing": "Printed number 8 grows onto the line under galleon",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; Printed number | 8 [u2_props:02.01   /   The assignments] visible f135-145 via Printed number | 8 scale[0] keys [135, 145]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    135,
+    145
+   ]
+  },
+  {
+   "id": "U2-14",
+   "kind": "animation",
+   "thing": "Brass counter \"4\" rises up from below the line and grows (v1: 16-frame ballistic arc out o",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B010 | Carry the four [u2_props:02.01   /   The assignments] visible f180-196 via B010 | Carry the four location[0] keys [180, 196]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    180,
+    196
+   ]
+  },
+  {
+   "id": "U2-15",
+   "kind": "animation",
+   "thing": "Counter \"4\" taps (bounce) as \"four\" is said",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B010 | Carry the four [u2_props:02.01   /   The assignments] visible f196-217 via B010 | Carry the four scale[0] keys [196, 206, 217]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    196,
+    217
+   ]
+  },
+  {
+   "id": "U2-16",
+   "kind": "animation",
+   "thing": "\"Match the lookup\" stroke grows in, then shrinks away",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B010 | Match the lookup [u2_props:02.01   /   The assignments] visible f228-287 via B010 | Match the lookup scale[0] keys [228, 239, 274, 287]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    228,
+    287
+   ]
+  },
+  {
+   "id": "U2-17",
+   "kind": "animation",
+   "thing": "Yacht label glaze turns dark green (recognised)",
+   "old_verdict": "shortcut",
+   "construction": "look params (Attribute View Layer): ID | yacht glaze Body/Bounce keys [268, 269, 462, 463]; ID | yacht lettering Body/Bounce keys [268, 269, 462, 463]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    268,
+    269
+   ]
+  },
+  {
+   "id": "U2-18",
+   "kind": "animation",
+   "thing": "Recognition glint flashes on the yacht label",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; Recognition | glint [u2_props:02.01   /   The assignments] visible f268-301 via Recognition | glint scale[0] keys [268, 269, 279, 292, 301]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    268,
+    301
+   ]
+  },
+  {
+   "id": "U2-19",
+   "kind": "animation",
+   "thing": "Counter \"4\" slides slowly along a curve up to the yacht label (v1: 16-frame ballistic arc ",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B010 | Carry the four [u2_props:02.01   /   The assignments] visible f341-357 via B010 | Carry the four location[0] keys [341, 357]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    341,
+    357
+   ]
+  },
+  {
+   "id": "U2-20",
+   "kind": "animation",
+   "thing": "Socket \"Fit the eye\" grows on the yacht label",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B011 | Fit the eye [u2_props:02.01   /   The assignments] visible f347-358 via B011 | Fit the eye scale[0] keys [347, 358]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    347,
+    358
+   ]
+  },
+  {
+   "id": "U2-21",
+   "kind": "animation",
+   "thing": "Brass eye pops on the counter",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; Name tag | brass eye [u2_props:02.01   /   The assignments] visible f357-365 via Name tag | brass eye scale[0] keys [357, 365]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    357,
+    365
+   ]
+  },
+  {
+   "id": "U2-22",
+   "kind": "animation",
+   "thing": "Linen loop ties the counter to the yacht label",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; Name tag | linen loop [u2_props:02.01   /   The assignments] visible f361-373 via Name tag | linen loop scale[0] keys [361, 362, 373]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    361,
+    373
+   ]
+  },
+  {
+   "id": "U2-23",
+   "kind": "animation",
+   "thing": "Whole card layer (words, stickers, tag, pins) shrinks away (v1: 14-frame shrink, was alpha",
+   "old_verdict": "shortcut",
+   "construction": "shrink exit + Constant hide_render presence: Assignment | canoe scale[0] 1@f430 -> 0@f444; Assignment | canoe scale[1] 1@f430 -> 0@f444; Assignment | canoe scale[2] 1@f430 -> 0@f444; Assignment | yacht scale[0] 1@f430 -> 0@f444; Assignment | yacht scale[1] 1@f430 -> 0@f444; Assignment | yacht scale[2] 1@f430 -> 0@f444; Assignment | galleon scale[0] 1@f430 -> 0@f444; Assignment | galleon scale[1] 1@f430 -> 0@f444; Assignment | galleon scale[2] 1@f430 -> 0@f444; colour-alpha exits deleted (U2-DEAD-COLOUR)",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    430,
+    444
+   ]
+  },
+  {
+   "id": "U2-24",
+   "kind": "animation",
+   "thing": "Yacht glaze returns to normal",
+   "old_verdict": "shortcut",
+   "construction": "look params (Attribute View Layer): ID | yacht glaze Body/Bounce keys [268, 269, 462, 463]; ID | yacht lettering Body/Bounce keys [268, 269, 462, 463]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    462,
+    463
+   ]
+  },
+  {
+   "id": "U2-25",
+   "kind": "animation",
+   "thing": "Warm focus glow on number 2",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; Number | warm focus 2 [u2_props:02.01   /   The assignments] visible f465-485 via Number | warm focus 2 scale[0] keys [465, 471, 477, 485]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    465,
+    485
+   ]
+  },
+  {
+   "id": "U2-26",
+   "kind": "animation",
+   "thing": "Warm focus glow on number 4",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; Number | warm focus 4 [u2_props:02.01   /   The assignments] visible f482-502 via Number | warm focus 4 scale[0] keys [482, 488, 494, 502]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    482,
+    502
+   ]
+  },
+  {
+   "id": "U2-27",
+   "kind": "animation",
+   "thing": "Warm focus glow on number 8",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; Number | warm focus 8 [u2_props:02.01   /   The assignments] visible f499-519 via Number | warm focus 8 scale[0] keys [499, 505, 511, 519]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    499,
+    519
+   ]
+  },
+  {
+   "id": "U2-28",
+   "kind": "animation",
+   "thing": "Hold under narration: one still 2.77 s",
+   "old_verdict": "right",
+   "construction": "hold under narration f520-602 (2.73 s): no picture-change events or non-constant segments strictly inside from any timed source (anim/hide/look/camera/fades/dictionary/procedural/desk-words) except declared []",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    520,
+    602
+   ]
+  },
+  {
+   "id": "U2-29",
+   "kind": "animation",
+   "thing": "Warm focus glow on 4 (on \"four\")",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; Number | warm focus 4.001 [u2_props:02.01   /   The assignments] visible f603-623 via Number | warm focus 4.001 scale[0] keys [603, 609, 615, 623]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    603,
+    623
+   ]
+  },
+  {
+   "id": "U2-30",
+   "kind": "animation",
+   "thing": "First span of the brass rule unfolds 0\u21924",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B013 | First span [u2_props:02.02   /   Twice belongs to the numbers] visible f610-633 via B013 | First span scale[0] keys [610, 611, 633]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    610,
+    633
+   ]
+  },
+  {
+   "id": "U2-31",
+   "kind": "animation",
+   "thing": "Warm focus glow on 8 (on \"eight\")",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; Number | warm focus 8.001 [u2_props:02.01   /   The assignments] visible f619-639 via Number | warm focus 8.001 scale[0] keys [619, 625, 631, 639]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    619,
+    639
+   ]
+  },
+  {
+   "id": "U2-32",
+   "kind": "animation",
+   "thing": "Hinge pops at 4",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B013 | Hinge [u2_props:02.02   /   Twice belongs to the numbers] visible f628-635 via B013 | Hinge scale[0] keys [628, 635]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    628,
+    635
+   ]
+  },
+  {
+   "id": "U2-33",
+   "kind": "animation",
+   "thing": "Second span swings out 4\u21928",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B013 | Second span [u2_props:02.02   /   Twice belongs to the numbers] visible f641-670 via B013 | Second span scale[0] keys [641, 642, 670]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    641,
+    670
+   ]
+  },
+  {
+   "id": "U2-34",
+   "kind": "animation",
+   "thing": "Warm focus glow on 8 (on \"Eight\")",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; Number | warm focus 8.002 [u2_props:02.01   /   The assignments] visible f651-671 via Number | warm focus 8.002 scale[0] keys [651, 657, 663, 671]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    651,
+    671
+   ]
+  },
+  {
+   "id": "U2-35",
+   "kind": "animation",
+   "thing": "\"twice\" token grows in, hanging from the hinge",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B013 | Twice [u2_props:02.02   /   Twice belongs to the numbers] visible f655-677 via B013 | Twice scale[0] keys [655, 668, 677]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    655,
+    677
+   ]
+  },
+  {
+   "id": "U2-36",
+   "kind": "animation",
+   "thing": "Keeper clip pops on the rule",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B013 | Keeper [u2_props:02.02   /   Twice belongs to the numbers] visible f656-665 via B013 | Keeper scale[0] keys [656, 657, 665]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    656,
+    665
+   ]
+  },
+  {
+   "id": "U2-37",
+   "kind": "animation",
+   "thing": "Warm focus glow on 4 (on \"four\")",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; Number | warm focus 4.002 [u2_props:02.01   /   The assignments] visible f669-689 via Number | warm focus 4.002 scale[0] keys [669, 675, 681, 689]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    669,
+    689
+   ]
+  },
+  {
+   "id": "U2-38",
+   "kind": "animation",
+   "thing": "\"galleon\" trade card floats in  (v1: 16-frame ballistic arc out of the dictionary/printed ",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B013 | Card galleon [u2_props:02.02   /   Twice belongs to the numbers] visible f721-737 via B013 | Card galleon location[0] keys [721, 737]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    721,
+    737
+   ]
+  },
+  {
+   "id": "U2-39",
+   "kind": "animation",
+   "thing": "\"twice\" pulses",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B013 | Twice [u2_props:02.02   /   Twice belongs to the numbers] visible f750-769 via B013 | Twice scale[0] keys [750, 759, 769]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    750,
+    769
+   ]
+  },
+  {
+   "id": "U2-40",
+   "kind": "animation",
+   "thing": "\"yacht\" trade card floats in  (v1: 16-frame ballistic arc out of the dictionary/printed nu",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B013 | Card yacht [u2_props:02.02   /   Twice belongs to the numbers] visible f751-767 via B013 | Card yacht location[0] keys [751, 767]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    751,
+    767
+   ]
+  },
+  {
+   "id": "U2-41",
+   "kind": "animation",
+   "thing": "\"canoe\" trade card floats in  (v1: 16-frame ballistic arc out of the dictionary/printed nu",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B013 | Card canoe [u2_props:02.02   /   Twice belongs to the numbers] visible f806-822 via B013 | Card canoe location[0] keys [806, 822]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    806,
+    822
+   ]
+  },
+  {
+   "id": "U2-42",
+   "kind": "animation",
+   "thing": "Canoe and galleon cards swap places along arches",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; Trade | galleon plaque [u2_props:02.02   /   Twice belongs to the numbers] visible f841-908 via Trade | galleon plaque scale[0] keys [849, 851, 853, 855, 857, 859]; B013 | Card galleon [u2_props:02.02   /   Twice belongs to the numbers] visible f841-908 via B013 | Card galleon location[0] keys [849, 851, 853, 855, 857, 859]; B013 | Card canoe [u2_props:02.02   /   Twice belongs to the numbers] visible f841-908 via B013 | Card canoe location[0] keys [842, 845, 847, 849, 851, 853]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    841,
+    908
+   ]
+  },
+  {
+   "id": "U2-43",
+   "kind": "animation",
+   "thing": "Recognition glint on the canoe card",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; Recognition | glint.001 [u2_props:02.02   /   Twice belongs to the numbers] visible f912-945 via Recognition | glint.001 scale[0] keys [912, 913, 923, 936, 945]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    912,
+    945
+   ]
+  },
+  {
+   "id": "U2-44",
+   "kind": "animation",
+   "thing": "Canoe card glaze turns dark green",
+   "old_verdict": "shortcut",
+   "construction": "look params (Attribute View Layer): Trade | canoe glaze Body/Bounce keys [912, 913, 1037, 1038]; Trade | canoe lettering Body/Bounce keys [912, 913, 1037, 1038]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    912,
+    1038
+   ]
+  },
+  {
+   "id": "U2-45",
+   "kind": "animation",
+   "thing": "\"twice\" pulses (\"Now a canoe is twice a yacht\")",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B013 | Twice [u2_props:02.02   /   Twice belongs to the numbers] visible f923-942 via B013 | Twice scale[0] keys [923, 932, 942]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    923,
+    942
+   ]
+  },
+  {
+   "id": "U2-46",
+   "kind": "animation",
+   "thing": "Hold under narration: two stills 959-1000 + 1002-1037, not one 3.0 s hold",
+   "old_verdict": "right",
+   "construction": "hold under narration f959-1037 (2.60 s): no picture-change events or non-constant segments strictly inside from any timed source (anim/hide/look/camera/fades/dictionary/procedural/desk-words) except declared []",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    959,
+    1037
+   ]
+  },
+  {
+   "id": "U2-47",
+   "kind": "animation",
+   "thing": "Canoe card shrinks away (v1: 14-frame shrink, was alpha dissolve in Cut 13)",
+   "old_verdict": "shortcut",
+   "construction": "shrink exit + Constant hide_render presence: B013 | Card canoe scale[0] 1@f1088 -> 0@f1102; B013 | Card canoe scale[1] 1@f1088 -> 0@f1102; B013 | Card canoe scale[2] 1@f1088 -> 0@f1102; colour-alpha exits deleted (U2-DEAD-COLOUR)",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1088,
+    1102
+   ]
+  },
+  {
+   "id": "U2-48",
+   "kind": "animation",
+   "thing": "\"twice\" pulses (on \"twice\")",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B013 | Twice [u2_props:02.02   /   Twice belongs to the numbers] visible f1100-1119 via B013 | Twice scale[0] keys [1100, 1109, 1119]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1100,
+    1119
+   ]
+  },
+  {
+   "id": "U2-49",
+   "kind": "animation",
+   "thing": "Brass setting tool lowers the \"anything\" plaque over 8",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B015 | anything plaque [u2_props:02.02   /   Twice belongs to the numbers] visible f1109-1156 via B015 | anything plaque location[1] keys [1109, 1127, 1156]; B015 | Composing tip [u2_props:02.02   /   Twice belongs to the numbers] visible f1109-1156 via B015 | Composing tip location[1] keys [1109, 1127, 1156]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1109,
+    1156
+   ]
+  },
+  {
+   "id": "U2-50",
+   "kind": "animation",
+   "thing": "Setting tool rises away and shrinks",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B015 | Composing tip [u2_props:02.02   /   Twice belongs to the numbers] visible f1172-1196 via B015 | Composing tip location[1] keys [1172, 1195]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1172,
+    1196
+   ]
+  },
+  {
+   "id": "U2-51",
+   "kind": "animation",
+   "thing": "\"twice\" pulses (quoted \"twice\")",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B013 | Twice [u2_props:02.02   /   Twice belongs to the numbers] visible f1204-1223 via B013 | Twice scale[0] keys [1204, 1213, 1223]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1204,
+    1223
+   ]
+  },
+  {
+   "id": "U2-52",
+   "kind": "animation",
+   "thing": "Ink link draws from 4 to 8",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B015 | 4 to 8 [u2_props:02.02   /   Twice belongs to the numbers] visible f1210-1237 via B015 | 4 to 8 scale[0] keys [1210, 1211, 1237]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1210,
+    1237
+   ]
+  },
+  {
+   "id": "U2-53",
+   "kind": "animation",
+   "thing": "Remaining cards (galleon, yacht, anything) shrink (v1: 14-frame shrink, was alpha dissolve",
+   "old_verdict": "shortcut",
+   "construction": "shrink exit + Constant hide_render presence: B013 | Card galleon scale[0] 1@f1282 -> 0@f1296; B013 | Card galleon scale[1] 1@f1282 -> 0@f1296; B013 | Card galleon scale[2] 1@f1282 -> 0@f1296; B013 | Card yacht scale[0] 1@f1282 -> 0@f1296; B013 | Card yacht scale[1] 1@f1282 -> 0@f1296; B013 | Card yacht scale[2] 1@f1282 -> 0@f1296; B015 | anything plaque scale[0] 1@f1282 -> 0@f1296; B015 | anything plaque scale[1] 1@f1282 -> 0@f1296; B015 | anything plaque scale[2] 1@f1282 -> 0@f1296; colour-alpha exits deleted (U2-DEAD-COLOUR)",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1282,
+    1296
+   ]
+  },
+  {
+   "id": "U2-54",
+   "kind": "animation",
+   "thing": "Light sweep runs along the brass rule",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B015 | Specular [u2_props:02.02   /   Twice belongs to the numbers] visible f1308-1348 via B015 | Specular location[0] keys [1308, 1348]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1308,
+    1348
+   ]
+  },
+  {
+   "id": "U2-55",
+   "kind": "animation",
+   "thing": "Second light sweep along the rule",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B015 | Specular.001 [u2_props:02.02   /   Twice belongs to the numbers] visible f1354-1394 via B015 | Specular.001 location[0] keys [1354, 1394]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1354,
+    1394
+   ]
+  },
+  {
+   "id": "U2-56",
+   "kind": "animation",
+   "thing": "Hold under narration: one still 0.47 s, not 2.9 s",
+   "old_verdict": "right",
+   "construction": "hold under narration f1395-1408 (0.43 s): no picture-change events or non-constant segments strictly inside from any timed source (anim/hide/look/camera/fades/dictionary/procedural/desk-words) except declared []",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1395,
+    1408
+   ]
+  },
+  {
+   "id": "U2-57",
+   "kind": "animation",
+   "thing": "Rule, \"twice\" and ink link shrink away (v1: 14-frame shrink, was alpha dissolve in Cut 13)",
+   "old_verdict": "shortcut",
+   "construction": "shrink exit + Constant hide_render presence: B013 | Folding rule scale[0] 1@f1419 -> 0@f1433; B013 | Folding rule scale[1] 1@f1419 -> 0@f1433; B013 | Folding rule scale[2] 1@f1419 -> 0@f1433; colour-alpha exits deleted (U2-DEAD-COLOUR)",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1419,
+    1433
+   ]
+  },
+  {
+   "id": "U2-58",
+   "kind": "animation",
+   "thing": "Walnut cover slides over the number row and hides it",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B016 | Walnut cover [u2_props:02.03   /   Size and era] visible f1453-1510 via B016 | Walnut cover location[1] keys [1453, 1510]; Walnut | roll [u2_props:Printed surfaces] visible f1453-1510 via B016 | Walnut cover location[1] keys [1453, 1510] (printed surface riding B016 | Walnut cover)",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1453,
+    1510
+   ]
+  },
+  {
+   "id": "U2-59",
+   "kind": "animation",
+   "thing": "Number row hidden under the cover",
+   "old_verdict": "shortcut",
+   "construction": "shrink exit + Constant hide_render presence: B009 | Number row scale[0] 1@f1511 -> 1e-05@f1512; B009 | Number row scale[1] 1@f1511 -> 1e-05@f1512; B009 | Number row scale[2] 1@f1511 -> 1e-05@f1512; colour-alpha exits deleted (U2-DEAD-COLOUR)",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1511,
+    1512
+   ]
+  },
+  {
+   "id": "U2-60",
+   "kind": "animation",
+   "thing": "\"canoe\" size card floats in (v1: 16-frame ballistic arc out of the dictionary/printed numb",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; Rank | canoe [u2_props:02.03   /   Size and era] visible f1517-1533 via Rank | canoe location[0] keys [1517, 1533]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1517,
+    1533
+   ]
+  },
+  {
+   "id": "U2-61",
+   "kind": "animation",
+   "thing": "Stop 1 pops up",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B016 | Stop 1 [u2_props:02.03   /   Size and era] visible f1529-1542 via B016 | Stop 1 scale[0] keys [1529, 1542]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1529,
+    1542
+   ]
+  },
+  {
+   "id": "U2-62",
+   "kind": "animation",
+   "thing": "\"yacht\" size card floats in (v1: 16-frame ballistic arc out of the dictionary/printed numb",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; Rank | yacht [u2_props:02.03   /   Size and era] visible f1539-1555 via Rank | yacht location[0] keys [1539, 1555]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1539,
+    1555
+   ]
+  },
+  {
+   "id": "U2-63",
+   "kind": "animation",
+   "thing": "Stop 2 pops up",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B016 | Stop 2 [u2_props:02.03   /   Size and era] visible f1549-1562 via B016 | Stop 2 scale[0] keys [1549, 1562]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1549,
+    1562
+   ]
+  },
+  {
+   "id": "U2-64",
+   "kind": "animation",
+   "thing": "\"galleon\" size card floats in (v1: 16-frame ballistic arc out of the dictionary/printed nu",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; Rank | galleon [u2_props:02.03   /   Size and era] visible f1561-1577 via Rank | galleon location[0] keys [1561, 1577]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1561,
+    1577
+   ]
+  },
+  {
+   "id": "U2-65",
+   "kind": "animation",
+   "thing": "Stop 3 pops up",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B016 | Stop 3 [u2_props:02.03   /   Size and era] visible f1568-1581 via B016 | Stop 3 scale[0] keys [1568, 1581]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1568,
+    1581
+   ]
+  },
+  {
+   "id": "U2-66",
+   "kind": "animation",
+   "thing": "\"SIZE\" scale with bars grows in",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B016 | Qualitative size [u2_props:02.03   /   Size and era] visible f1575-1594 via B016 | Qualitative size scale[0] keys [1575, 1594]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1575,
+    1594
+   ]
+  },
+  {
+   "id": "U2-67",
+   "kind": "animation",
+   "thing": "\"Right means larger\" arrow base appears",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B016 | Right means larger [u2_props:02.03   /   Size and era] visible f1613-1621 via B016 | Right means larger scale[0] keys [1613, 1621]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1613,
+    1621
+   ]
+  },
+  {
+   "id": "U2-68",
+   "kind": "animation",
+   "thing": "Arrow head travels right and grows; shaft lengthens",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B016 | Growing head [u2_props:02.03   /   Size and era] visible f1621-1661 via B016 | Growing head location[0] keys [1621, 1661]; B016 | Rising length [u2_props:02.03   /   Size and era] visible f1621-1661 via B016 | Rising length scale[0] keys [1621, 1661]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1621,
+    1661
+   ]
+  },
+  {
+   "id": "U2-69",
+   "kind": "animation",
+   "thing": "Arrow shrinks away (v1: 14-frame shrink, was alpha dissolve in Cut 13)",
+   "old_verdict": "shortcut",
+   "construction": "shrink exit + Constant hide_render presence: B016 | Right means larger scale[0] 1@f1697 -> 0@f1711; B016 | Right means larger scale[1] 1@f1697 -> 0@f1711; B016 | Right means larger scale[2] 1@f1697 -> 0@f1711; FA-J22 moved the arrow exit to f1697-1711 (inventory notes); colour-alpha exits deleted (U2-DEAD-COLOUR)",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1681,
+    1695
+   ]
+  },
+  {
+   "id": "U2-70",
+   "kind": "animation",
+   "thing": "\"c. 1600\" era ticket drops above the galleon (v1: 16-frame ballistic arc out of the dictio",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B017 | Era ticket [u2_props:02.03   /   Size and era] visible f1751-1767 via B017 | Era ticket location[0] keys [1751, 1767]; Clip | brass [u2_props:Printed surfaces] visible f1751-1767 via B017 | Era ticket location[0] keys [1751, 1767] (printed surface riding B017 | Era ticket)",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1751,
+    1767
+   ]
+  },
+  {
+   "id": "U2-71",
+   "kind": "animation",
+   "thing": "Sheen runs along the groove",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B017 | Follow the groove [u2_props:02.03   /   Size and era] visible f1797-1828 via B017 | Follow the groove location[0] keys [1797, 1828]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1797,
+    1828
+   ]
+  },
+  {
+   "id": "U2-72",
+   "kind": "animation",
+   "thing": "Left/right direction wings open on the galleon stop",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B017 | Direction left [u2_props:02.03   /   Size and era] visible f1826-1841 via B017 | Direction left scale[0] keys [1826, 1841]; B017 | Direction right [u2_props:02.03   /   Size and era] visible f1826-1841 via B017 | Direction right scale[0] keys [1826, 1841]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1826,
+    1841
+   ]
+  },
+  {
+   "id": "U2-73",
+   "kind": "animation",
+   "thing": "Hold under narration: one still 2.27 s",
+   "old_verdict": "right",
+   "construction": "hold under narration f1842-1909 (2.23 s): no picture-change events or non-constant segments strictly inside from any timed source (anim/hide/look/camera/fades/dictionary/procedural/desk-words) except declared [('anim', 'B018 | Carriage jaw', 1902.0), ('hide', 'B018 | Carriage jaw', 1903.0), ('hide', 'Carriage | jaw', 1903.0), ('hide', 'Carriage | light', 1903.0), ('hide', 'Carriage | shoulder', 1903.0), ('hide', 'Carriage | stem', 1903.0), ('hide', 'Carriage | stem inset', 1903.0)]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1842,
+    1909
+   ]
+  },
+  {
+   "id": "U2-74",
+   "kind": "animation",
+   "thing": "Carriage jaw grips the galleon stop",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B018 | Carriage jaw [u2_props:02.03   /   Size and era] visible f1902-1915 via B018 | Carriage jaw scale[0] keys [1902, 1915]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1902,
+    1915
+   ]
+  },
+  {
+   "id": "U2-75",
+   "kind": "animation",
+   "thing": "Left wing flashes",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B017 | Direction left [u2_props:02.03   /   Size and era] visible f1915-1965 via B017 | Direction left scale[0] keys [1915, 1930, 1951, 1965]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1915,
+    1965
+   ]
+  },
+  {
+   "id": "U2-76",
+   "kind": "animation",
+   "thing": "Galleon (card, stop, ticket) slides left",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; Rank | galleon [u2_props:02.03   /   Size and era] visible f1917-1964 via Rank | galleon location[0] keys [1917, 1964]; B016 | Stop 3 [u2_props:02.03   /   Size and era] visible f1917-1964 via B016 | Stop 3 location[0] keys [1917, 1964]; B017 | Era ticket [u2_props:02.03   /   Size and era] visible f1917-1964 via B017 | Era ticket location[0] keys [1917, 1964]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1917,
+    1964
+   ]
+  },
+  {
+   "id": "U2-77",
+   "kind": "animation",
+   "thing": "\"smaller\" glows red",
+   "old_verdict": "shortcut",
+   "construction": "look params (Attribute View Layer): Size | smaller Body/Bounce keys [1923, 1933, 1989, 2000]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1923,
+    2000
+   ]
+  },
+  {
+   "id": "U2-78",
+   "kind": "animation",
+   "thing": "Witness mark 1 pops up",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B018 | Witness 1 [u2_props:02.03   /   Size and era] visible f1961-1972 via B018 | Witness 1 scale[0] keys [1961, 1968, 1972]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1961,
+    1972
+   ]
+  },
+  {
+   "id": "U2-79",
+   "kind": "animation",
+   "thing": "Right wing flashes (twice)",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B017 | Direction right [u2_props:02.03   /   Size and era] visible f2000-2045 via B017 | Direction right scale[0] keys [2000, 2015, 2031, 2045]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    2000,
+    2045
+   ]
+  },
+  {
+   "id": "U2-80",
+   "kind": "animation",
+   "thing": "Galleon slides right",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; Rank | galleon [u2_props:02.03   /   Size and era] visible f2002-2044 via Rank | galleon location[0] keys [2002, 2044]; B016 | Stop 3 [u2_props:02.03   /   Size and era] visible f2002-2044 via B016 | Stop 3 location[0] keys [2002, 2044]; B017 | Era ticket [u2_props:02.03   /   Size and era] visible f2002-2044 via B017 | Era ticket location[0] keys [2002, 2044]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    2002,
+    2044
+   ]
+  },
+  {
+   "id": "U2-81",
+   "kind": "animation",
+   "thing": "\"larger\" glows",
+   "old_verdict": "shortcut",
+   "construction": "look params (Attribute View Layer): Size | larger Body/Bounce keys [2006, 2016, 2056, 2067]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    2006,
+    2067
+   ]
+  },
+  {
+   "id": "U2-82",
+   "kind": "animation",
+   "thing": "Witness mark 2 pops up",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B018 | Witness 2 [u2_props:02.03   /   Size and era] visible f2042-2053 via B018 | Witness 2 scale[0] keys [2042, 2049, 2053]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    2042,
+    2053
+   ]
+  },
+  {
+   "id": "U2-83",
+   "kind": "animation",
+   "thing": "Galleon slides back to its true spot",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; Rank | galleon [u2_props:02.03   /   Size and era] visible f2076-2118 via Rank | galleon location[0] keys [2076, 2118]; B016 | Stop 3 [u2_props:02.03   /   Size and era] visible f2076-2118 via B016 | Stop 3 location[0] keys [2076, 2118]; B017 | Era ticket [u2_props:02.03   /   Size and era] visible f2076-2118 via B017 | Era ticket location[0] keys [2076, 2118]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    2076,
+    2118
+   ]
+  },
+  {
+   "id": "U2-84",
+   "kind": "animation",
+   "thing": "Carriage jaw, witnesses and wings shrink away",
+   "old_verdict": "shortcut",
+   "construction": "shrink exit + Constant hide_render presence: B018 | Carriage jaw scale[0] 1@f2120 -> 1e-05@f2133; B018 | Carriage jaw scale[1] 1@f2120 -> 1e-05@f2133; B018 | Carriage jaw scale[2] 1@f2120 -> 1e-05@f2133; B018 | Witness 1 scale[0] 1@f2123 -> 1e-05@f2137; B018 | Witness 1 scale[1] 1@f2123 -> 1e-05@f2137; B018 | Witness 1 scale[2] 1@f2123 -> 1e-05@f2137; B018 | Witness 2 scale[0] 1@f2126 -> 1e-05@f2140; B018 | Witness 2 scale[1] 1@f2126 -> 1e-05@f2140; B018 | Witness 2 scale[2] 1@f2126 -> 1e-05@f2140; B017 | Direction left scale[0] 1@f2131 -> 1e-05@f2145; B017 | Direction left scale[1] 1@f2131 -> 1e-05@f2145; B017 | Direction left scale[2] 1@f2131 -> 1e-05@f2145; B017 | Direction right scale[0] 1@f2131 -> 1e-05@f2145; B017 | Direction right scale[1] 1@f2131 -> 1e-05@f2145; B017 | Direction right scale[2] 1@f2131 -> 1e-05@f2145; colour-alpha exits deleted (U2-DEAD-COLOUR)",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    2120,
+    2145
+   ]
+  },
+  {
+   "id": "U2-85",
+   "kind": "animation",
+   "thing": "Counter \"4\" slides in and ties to the yacht card again",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; Name tag | brass eye.001 [u2_props:02.03   /   Size and era] visible f2168-2205 via Name tag | brass eye.001 scale[0] keys [2189, 2197]; B019 | Four [u2_props:02.03   /   Size and era] visible f2168-2205 via B019 | Four scale[0] keys [2168, 2181]; Name tag | linen loop.001 [u2_props:02.03   /   Size and era] visible f2168-2205 via Name tag | linen loop.001 scale[0] keys [2193, 2194, 2205]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    2168,
+    2205
+   ]
+  },
+  {
+   "id": "U2-86",
+   "kind": "animation",
+   "thing": "Yacht card glaze turns green; glint",
+   "old_verdict": "shortcut",
+   "construction": "look params (Attribute View Layer): Ordinal | yacht glaze Body/Bounce keys [2184, 2185, 2261, 2262]; Ordinal | yacht lettering Body/Bounce keys [2184, 2185, 2261, 2262]; Recognition | glint.002 scale keys in window",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    2184,
+    2262
+   ]
+  },
+  {
+   "id": "U2-87",
+   "kind": "animation",
+   "thing": "Tag hook shrinks away (v1: 14-frame shrink, was alpha dissolve in Cut 13)",
+   "old_verdict": "shortcut",
+   "construction": "shrink exit + Constant hide_render presence: B019 | Recall the tag scale[0] 1@f2248 -> 0@f2262; B019 | Recall the tag scale[1] 1@f2248 -> 0@f2262; B019 | Recall the tag scale[2] 1@f2248 -> 0@f2262; colour-alpha exits deleted (U2-DEAD-COLOUR)",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    2248,
+    2262
+   ]
+  },
+  {
+   "id": "U2-88",
+   "kind": "animation",
+   "thing": "Stops 1\u20133 shrink away",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B016 | Stop 1 [u2_props:02.03   /   Size and era] visible f2258-2271 via B016 | Stop 1 scale[0] keys [2258, 2271]; B016 | Stop 2 [u2_props:02.03   /   Size and era] visible f2258-2271 via B016 | Stop 2 scale[0] keys [2258, 2271]; B016 | Stop 3 [u2_props:02.03   /   Size and era] visible f2258-2271 via B016 | Stop 3 scale[0] keys [2258, 2271]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    2258,
+    2271
+   ]
+  },
+  {
+   "id": "U2-89",
+   "kind": "animation",
+   "thing": "Three teal order keys pop up one after another",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B019 | Order key 1 [u2_props:02.03   /   Size and era] visible f2262-2286 via B019 | Order key 1 scale[0] keys [2262, 2278]; B019 | Order key 2 [u2_props:02.03   /   Size and era] visible f2262-2286 via B019 | Order key 2 scale[0] keys [2266, 2282]; B019 | Order key 3 [u2_props:02.03   /   Size and era] visible f2262-2286 via B019 | Order key 3 scale[0] keys [2270, 2286]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    2262,
+    2286
+   ]
+  },
+  {
+   "id": "U2-90",
+   "kind": "animation",
+   "thing": "Brass reader appears, steps across the keys, and leaves",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B019 | Brass reader [u2_props:02.03   /   Size and era] visible f2316-2421 via B019 | Brass reader scale[0] keys [2316, 2328, 2410, 2421]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    2316,
+    2421
+   ]
+  },
+  {
+   "id": "U2-91",
+   "kind": "animation",
+   "thing": "Read marks 1, 2, 3 pop as the reader passes",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B019 | Read 1 [u2_props:02.03   /   Size and era] visible f2337-2397 via B019 | Read 1 scale[0] keys [2337, 2347]; B019 | Read 2 [u2_props:02.03   /   Size and era] visible f2337-2397 via B019 | Read 2 scale[0] keys [2362, 2372]; B019 | Read 3 [u2_props:02.03   /   Size and era] visible f2337-2397 via B019 | Read 3 scale[0] keys [2387, 2397]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    2337,
+    2397
+   ]
+  },
+  {
+   "id": "U2-92",
+   "kind": "animation",
+   "thing": "\"SIZE\" scale and \"smaller\" shrink away (v1: 14-frame shrink, was alpha dissolve in Cut 13)",
+   "old_verdict": "shortcut",
+   "construction": "shrink exit + Constant hide_render presence: B016 | Qualitative size scale[0] 1@f2442 -> 0@f2456; B016 | Qualitative size scale[1] 1@f2442 -> 0@f2456; B016 | Qualitative size scale[2] 1@f2442 -> 0@f2456; colour-alpha exits deleted (U2-DEAD-COLOUR)",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    2442,
+    2456
+   ]
+  },
+  {
+   "id": "U2-93",
+   "kind": "animation",
+   "thing": "\"Other words\" book grows in; oak and key leaves fold open",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B020 | Other words [u2_props:02.03   /   Size and era] visible f2474-2512 via B020 | Other words scale[0] keys [2474, 2485]; Folio | oak [u2_props:02.03   /   Size and era] visible f2474-2512 via Folio | oak rotation_euler[1] keys [2475, 2512]; Folio | key [u2_props:02.03   /   Size and era] visible f2474-2512 via Folio | key rotation_euler[1] keys [2475, 2512]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    2474,
+    2512
+   ]
+  },
+  {
+   "id": "U2-94",
+   "kind": "animation",
+   "thing": "Hold under narration: one still 2.37 s",
+   "old_verdict": "right",
+   "construction": "hold under narration f2513-2583 (2.33 s): no picture-change events or non-constant segments strictly inside from any timed source (anim/hide/look/camera/fades/dictionary/procedural/desk-words) except declared []",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    2513,
+    2583
+   ]
+  },
+  {
+   "id": "U2-95",
+   "kind": "animation",
+   "thing": "Size keeper latches onto the galleon key",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B020 | Keep size [u2_props:02.03   /   Size and era] visible f2584-2606 via B020 | Keep size location[1] keys [2584, 2606]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    2584,
+    2606
+   ]
+  },
+  {
+   "id": "U2-96",
+   "kind": "animation",
+   "thing": "Red ribbon (era bookmark) drops from c. 1600",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B020 | Era bookmark [u2_props:02.03   /   Size and era] visible f2610-2634 via B020 | Era bookmark scale[0] keys [2610, 2611, 2634]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    2610,
+    2634
+   ]
+  },
+  {
+   "id": "U2-97",
+   "kind": "animation",
+   "thing": "Hold under narration: one still 2.47 s",
+   "old_verdict": "right",
+   "construction": "hold under narration f2635-2708 (2.43 s): no picture-change events or non-constant segments strictly inside from any timed source (anim/hide/look/camera/fades/dictionary/procedural/desk-words) except declared []",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    2635,
+    2708
+   ]
+  },
+  {
+   "id": "U2-98",
+   "kind": "animation",
+   "thing": "[8] first-coordinate tag pops in under the register",
+   "old_verdict": "shortcut",
+   "construction": "sparse keys on override, presence = Constant hide_render; B021 | first coordinate [u2_props:02.03   /   Size and era] visible f2709-2726 via B021 | first coordinate scale[0] keys [2709, 2726]",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    2709,
+    2726
+   ]
+  },
+  {
+   "id": "U2-99",
+   "kind": "animation",
+   "thing": "Scale-hide gap after exits: 6 of 7 exit groups stay renderable at scale 1e-5 for 1-11 fram",
+   "old_verdict": "shortcut",
+   "construction": "absence = Constant hide_render wherever world scale <=1e-3 (U2-HIDE-PRESENCE applied; hide partition by identity and G-SCALEHIDE per frame below)",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    430,
+    2457
+   ]
+  },
+  {
+   "id": "U2-100",
+   "kind": "animation",
+   "thing": "Dead alpha colour curves: 268 of 297 non-Clear alpha curves flat at 1.0 in FIX1 (230 in th",
+   "old_verdict": "shortcut",
+   "construction": "dead alpha curves deleted as channels (268 static colour values remain); the only colour channels are the 29 walnut fade members, alpha index 3",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1,
+    2748
+   ]
+  },
+  {
+   "id": "U2-101",
+   "kind": "animation",
+   "thing": "Clear plate copies never deleted: 297 objects + 297 colour + 297 hide_viewport + 297 hide_",
+   "old_verdict": "shortcut",
+   "construction": "deleted in spec: no Clear copies / 2nd layer / compositor / dead curves (U2-DELETE-CLEAR); one fade event remains (walnut roll f1453-1468, 29 members)",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1,
+    2748
+   ]
+  },
+  {
+   "id": "U2-102",
+   "kind": "animation",
+   "thing": "Landing bounces of all 11 flights keyed every frame (changes-log C9, land_bounces; era tic",
+   "old_verdict": "shortcut",
+   "construction": "sparse Bezier flight keys with landing bounces on all 11 flight owners (ID | print canoe loc keys 6, ID | print yacht loc keys 6, ID | print galleon loc keys 5, B013 | Card galleon loc keys 36, B013 | Card yacht loc keys 5, B013 | Card canoe loc keys 34, Rank | canoe loc keys 5, Rank | yacht loc keys 5, Rank | galleon loc keys 11, B017 | Era ticket loc keys 11, B015 | anything plaque loc keys 3); U2-FLIGHT-APEX applied (7 apex-fixed flights)",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    41,
+    1786
+   ]
+  },
+  {
+   "id": "U2-103",
+   "kind": "animation",
+   "thing": "Flight collision: Rank galleon card passes over the yacht card at f1573",
+   "old_verdict": "shortcut",
+   "construction": "Rank | galleon flight f1561-1577 over Rank | yacht (both visible at f1573); collision flagged for the preview daily",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1561,
+    1577
+   ]
+  },
+  {
+   "id": "U2-104",
+   "kind": "animation",
+   "thing": "Size-guide end words \"smaller\"/\"larger\" lowercase and oversized (x-height 18, ascender 26 ",
+   "old_verdict": "shortcut",
+   "construction": "style-B labels: 12 FONT labels with declared label_rescale identical in layout and U2-LABEL-SIZES (SIZE/smaller/larger CAPITALS 16 px)",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1575,
+    2456
+   ]
+  },
+  {
+   "id": "U2-105",
+   "kind": "animation",
+   "thing": "Number-row snap/pop under the walnut cover: parent B009 | Number row scale 1->1e-5 in ONE ",
+   "old_verdict": "shortcut",
+   "construction": "shrink exit + Constant hide_render presence: B009 | Number row scale[0] 1@f1511 -> 1e-05@f1512; B009 | Number row scale[1] 1@f1511 -> 1e-05@f1512; B009 | Number row scale[2] 1@f1511 -> 1e-05@f1512; colour-alpha exits deleted (U2-DEAD-COLOUR)",
+   "status": "mapped",
+   "gen": "PASS",
+   "problems": [],
+   "frames": [
+    1511,
+    1512
+   ]
+  }
+ ],
+ "owed": "evaluated GEN dump re-confirmation: a dump of the current GEN exists (unit2-build/dump/gen.*) but the fade-driver defect means GEN is rebuilt and re-dumped; this spec + census + log re-list must re-confirm against the rebuilt GEN dump. Audio I25 flagged (0 strips, separate job).",
+ "verdict": "PASS"
+}

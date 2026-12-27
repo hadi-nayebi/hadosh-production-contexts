@@ -1,0 +1,117 @@
+1 | Camera | Wide → Tray | 1 ['Camera | Wide → Tray'] [] | {'location': [(1, 59)], 'rotation_euler': [(1, 59)]}
+39 | B009 | Number row | 1 ['B009 | Traced baseline'] [] | {'scale': [(39, 62)]}
+40 | B009 | Number row | 1 ['Line | Datum'] [] | {'scale': [(40, 46)]}
+47 | B009 | Number row | 1 ['Registration | 2'] [] | {'scale': [(47, 54)]}
+50 | B009 | Transparent carrier | 1 ['ID | print canoe'] [] | {'location': [(50, 64)], 'scale': [(50, 64)]}
+50 | B009 | Transparent carrier | 6 ['Clay | canoe', 'Ivory glaze | canoe'] ['canoe'] | {'color': [(50, 59), (419, 455)], 'hide_render': [(50, 51), (454, 455)]}
+50 | B009 | Transparent carrier | 6 ['Clear plate | Clay | canoe', 'Clear plate | Ivory glaze | canoe'] ['canoe'] | {'color': [(50, 59), (419, 455)], 'hide_render': [(58, 59), (419, 420)]}
+51 | B009 | Number row | 1 ['Registration | 4'] [] | {'scale': [(51, 58)]}
+54 | B009 | Transparent carrier | 1 ['ID | canoe plaque'] [] | {'location': [(54, 68)], 'scale': [(54, 68)]}
+58 | B009 | Number row | 1 ['Registration | 8'] [] | {'scale': [(58, 65)]}
+61 | B009 | Number row | 1 ['Line | Datum.001'] [] | {'scale': [(61, 67)]}
+64 | B009 | Number row | 1 ['Printed number | 2'] [] | {'scale': [(64, 74)]}
+84 | B009 | Transparent carrier | 1 ['ID | print yacht'] [] | {'location': [(84, 98)], 'scale': [(84, 98)]}
+84 | B009 | Transparent carrier | 6 ['Clay | yacht', 'Ivory glaze | yacht'] ['yacht'] | {'color': [(84, 93), (419, 455)], 'hide_render': [(84, 85), (454, 455)]}
+84 | B009 | Transparent carrier | 6 ['Clear plate | Clay | yacht', 'Clear plate | Ivory glaze | yacht'] ['yacht'] | {'color': [(84, 93), (419, 455)], 'hide_render': [(92, 93), (419, 420)]}
+88 | B009 | Transparent carrier | 1 ['ID | yacht plaque'] [] | {'location': [(88, 102)], 'scale': [(88, 102)]}
+96 | B009 | Number row | 1 ['Printed number | 4'] [] | {'scale': [(96, 106)]}
+117 | B009 | Transparent carrier | 1 ['ID | print galleon'] [] | {'location': [(117, 131)], 'scale': [(117, 131)]}
+117 | B009 | Transparent carrier | 7 ['Clay | galleon', 'Ivory glaze | galleon'] ['galleon'] | {'color': [(117, 126), (419, 455)], 'hide_render': [(117, 118), (454, 455)]}
+117 | B009 | Transparent carrier | 7 ['Clear plate | Clay | galleon', 'Clear plate | Ivory glaze | galleon'] ['galleon'] | {'color': [(117, 126), (419, 455)], 'hide_render': [(125, 126), (419, 420)]}
+121 | B009 | Transparent carrier | 1 ['ID | galleon plaque'] [] | {'location': [(121, 135)], 'scale': [(121, 135)]}
+135 | B009 | Number row | 1 ['Printed number | 8'] [] | {'scale': [(135, 145)]}
+175 | B009 | Transparent carrier | 1 ['B010 | Carry the four'] [] | {'location': [(175, 196), (312, 357)], 'scale': [(175, 189), (196, 217)]}
+228 | B009 | Transparent carrier | 1 ['B010 | Match the lookup'] [] | {'scale': [(228, 239), (274, 287)]}
+268 | B009 | Transparent carrier | 1 ['Recognition | glint'] [] | {'scale': [(268, 269), (268, 279), (292, 301)]}
+347 | B009 | Transparent carrier | 1 ['B011 | Fit the eye'] [] | {'scale': [(347, 358)]}
+357 | B009 | Transparent carrier | 1 ['Name tag | brass eye'] [] | {'scale': [(357, 365)]}
+361 | B009 | Transparent carrier | 1 ['Name tag | linen loop'] [] | {'scale': [(361, 362), (361, 373)]}
+419 | B009 | Transparent carrier | 16 ['Clear plate | Porcelain pin.006', 'Clear plate | Porcelain pin.007'] ['4'] | {'color': [(419, 455)], 'hide_render': [(419, 420)]}
+419 | B009 | Transparent carrier | 16 ['Porcelain pin.006', 'Porcelain pin.007'] ['4'] | {'color': [(419, 455)], 'hide_render': [(454, 455)]}
+465 | B009 | Number row | 1 ['Number | warm focus 2'] [] | {'scale': [(465, 471), (477, 485)]}
+482 | B009 | Number row | 1 ['Number | warm focus 4'] [] | {'scale': [(482, 488), (494, 502)]}
+499 | B009 | Number row | 1 ['Number | warm focus 8'] [] | {'scale': [(499, 505), (511, 519)]}
+590 | B009 | Number row | 1 ['Number | warm focus 4.001'] [] | {'scale': [(590, 596), (602, 610)]}
+597 | B013 | Folding rule | 1 ['B013 | First span'] [] | {'location': [(598, 620)], 'scale': [(597, 598), (597, 620)]}
+606 | B009 | Number row | 1 ['Number | warm focus 8.001'] [] | {'scale': [(606, 612), (618, 626)]}
+615 | B013 | Folding rule | 1 ['B013 | Hinge'] [] | {'scale': [(615, 622)]}
+628 | B013 | Folding rule | 1 ['B013 | Second span'] [] | {'scale': [(628, 629), (628, 657)]}
+638 | B009 | Number row | 1 ['Number | warm focus 8.002'] [] | {'scale': [(638, 644), (650, 658)]}
+642 | B013 | Folding rule | 1 ['B013 | Twice'] [] | {'scale': [(642, 664), (737, 756), (894, 913), (1055, 1074), (1159, 1178)]}
+643 | B013 | Folding rule | 1 ['B013 | Keeper'] [] | {'scale': [(643, 644), (643, 652)]}
+656 | B009 | Number row | 1 ['Number | warm focus 4.002'] [] | {'scale': [(656, 662), (668, 676)]}
+703 | B013 | Interchangeable cards | 1 ['B013 | Card galleon'] [] | {'location': [(703, 720), (820, 879)], 'scale': [(703, 720), (820, 879)]}
+703 | B013 | Interchangeable cards | 7 ['Clay | galleon.001', 'Ivory glaze | galleon.001'] ['galleon'] | {'color': [(703, 714), (1228, 1260)], 'hide_render': [(703, 704), (1259, 1260)]}
+703 | B013 | Interchangeable cards | 7 ['Clear plate | Clay | galleon.001', 'Clear plate | Ivory glaze | galleon.001'] ['galleon'] | {'color': [(703, 714), (1228, 1260)], 'hide_render': [(713, 714), (1228, 1229)]}
+738 | B013 | Interchangeable cards | 1 ['B013 | Card yacht'] [] | {'location': [(738, 755)], 'scale': [(738, 755)]}
+738 | B013 | Interchangeable cards | 6 ['Clay | yacht.001', 'Ivory glaze | yacht.001'] ['yacht'] | {'color': [(738, 749), (1228, 1260)], 'hide_render': [(738, 739), (1259, 1260)]}
+738 | B013 | Interchangeable cards | 6 ['Clear plate | Clay | yacht.001', 'Clear plate | Ivory glaze | yacht.001'] ['yacht'] | {'color': [(738, 749), (1228, 1260)], 'hide_render': [(748, 749), (1228, 1229)]}
+788 | B013 | Interchangeable cards | 1 ['B013 | Card canoe'] [] | {'location': [(788, 805), (812, 871), (813, 870)], 'scale': [(788, 805), (812, 871), (1063, 1064)]}
+788 | B013 | Interchangeable cards | 6 ['Clay | canoe.001', 'Ivory glaze | canoe.001'] ['canoe'] | {'color': [(788, 799), (1037, 1063)], 'hide_render': [(788, 789), (1062, 1063)]}
+788 | B013 | Interchangeable cards | 6 ['Clear plate | Clay | canoe.001', 'Clear plate | Ivory glaze | canoe.001'] ['canoe'] | {'color': [(788, 799), (1037, 1063)], 'hide_render': [(798, 799), (1037, 1038)]}
+820 | B013 | Interchangeable cards | 1 ['Trade | galleon plaque'] [] | {'location': [(820, 849), (850, 879)], 'scale': [(820, 849), (850, 879)]}
+883 | B013 | Interchangeable cards | 1 ['Recognition | glint.001'] [] | {'scale': [(883, 884), (883, 894), (907, 916)]}
+1037 | B013 | Interchangeable cards | 1 ['Clear plate | Glaze | highlight.001'] [] | {'color': [(1037, 1063)], 'hide_render': [(1037, 1038)]}
+1037 | B013 | Interchangeable cards | 1 ['Glaze | highlight.001'] [] | {'color': [(1037, 1063)], 'hide_render': [(1062, 1063)]}
+1064 | B013 | Interchangeable cards | 1 ['B015 | Composing tip'] [] | {'location': [(1064, 1111), (1065, 1111), (1127, 1150)], 'scale': [(1064, 1077), (1136, 1151)]}
+1064 | B013 | Interchangeable cards | 1 ['B015 | anything plaque'] [] | {'location': [(1064, 1111), (1065, 1111)], 'scale': [(1064, 1077)]}
+1165 | B015 | 4 to 8 | 1 ['B015 | 4 to 8'] [] | {'scale': [(1165, 1166), (1165, 1192)]}
+1228 | B013 | Interchangeable cards | 17 ['Clay | anything', 'Ivory glaze | anything'] ['anything'] | {'color': [(1228, 1260)], 'hide_render': [(1259, 1260)]}
+1228 | B013 | Interchangeable cards | 17 ['Clear plate | Clay | anything', 'Clear plate | Ivory glaze | anything'] ['anything'] | {'color': [(1228, 1260)], 'hide_render': [(1228, 1229)]}
+1263 | B013 | Folding rule | 1 ['B015 | Specular'] [] | {'location': [(1263, 1303)], 'scale': [(1263, 1269), (1297, 1303)]}
+1309 | B013 | Folding rule | 1 ['B015 | Specular.001'] [] | {'location': [(1309, 1349)], 'scale': [(1309, 1315), (1343, 1349)]}
+1434 | B013 | Folding rule | 125 ['Cast body', 'Brass face'] ['twice'] | {'color': [(1434, 1469)], 'hide_render': [(1468, 1469)]}
+1434 | B013 | Folding rule | 125 ['Clear plate | Cast body', 'Clear plate | Brass face'] ['twice'] | {'color': [(1434, 1469)], 'hide_render': [(1434, 1435)]}
+1434 | B015 | 4 to 8 | 5 ['Clear plate | Ink | connection', 'Clear plate | Porcelain pin.039'] [] | {'color': [(1434, 1469)], 'hide_render': [(1434, 1435)]}
+1434 | B015 | 4 to 8 | 5 ['Ink | connection', 'Porcelain pin.039'] [] | {'color': [(1434, 1469)], 'hide_render': [(1468, 1469)]}
+1478 | B016 | Walnut cover | 1 ['B016 | Walnut cover'] [] | {'location': [(1478, 1535)]}
+1478 | B016 | Walnut cover | 29 ['Clear plate | Walnut | return', 'Clear plate | Walnut | roll'] [] | {'color': [(1478, 1493)], 'hide_render': [(1492, 1493)]}
+1478 | B016 | Walnut cover | 29 ['Walnut | return', 'Walnut | roll'] [] | {'color': [(1478, 1493)], 'hide_render': [(1478, 1479)]}
+1536 | B009 | Number row | 1 ['B009 | Number row'] [] | {'scale': [(1536, 1537)]}
+1541 | 02.03   /   Size and era • ori | 1 ['Rank | canoe'] [] | {'location': [(1541, 1558)], 'scale': [(1541, 1558)]}
+1541 | 02.03   /   Size and era • ori | 6 ['Clay | canoe.002', 'Ivory glaze | canoe.002'] ['canoe'] | {'color': [(1541, 1552)], 'hide_render': [(1541, 1542)]}
+1541 | 02.03   /   Size and era • ori | 6 ['Clear plate | Clay | canoe.002', 'Clear plate | Ivory glaze | canoe.002'] ['canoe'] | {'color': [(1541, 1552)], 'hide_render': [(1551, 1552)]}
+1554 | B016 | Stop 1 | 1 ['B016 | Stop 1'] [] | {'scale': [(1554, 1567), (2277, 2290)]}
+1563 | 02.03   /   Size and era • ori | 1 ['Rank | yacht'] [] | {'location': [(1563, 1580)], 'scale': [(1563, 1580)]}
+1563 | 02.03   /   Size and era • ori | 6 ['Clay | yacht.002', 'Ivory glaze | yacht.002'] ['yacht'] | {'color': [(1563, 1574)], 'hide_render': [(1563, 1564)]}
+1563 | 02.03   /   Size and era • ori | 6 ['Clear plate | Clay | yacht.002', 'Clear plate | Ivory glaze | yacht.002'] ['yacht'] | {'color': [(1563, 1574)], 'hide_render': [(1573, 1574)]}
+1574 | B016 | Stop 2 | 1 ['B016 | Stop 2'] [] | {'scale': [(1574, 1587), (2277, 2290)]}
+1585 | 02.03   /   Size and era • ori | 1 ['Rank | galleon'] [] | {'location': [(1585, 1602), (1951, 1998), (2036, 2078), (2110, 2152)], 'scale': [(1585, 1602)]}
+1585 | 02.03   /   Size and era • ori | 7 ['Clay | galleon.002', 'Ivory glaze | galleon.002'] ['galleon'] | {'color': [(1585, 1596)], 'hide_render': [(1585, 1586)]}
+1585 | 02.03   /   Size and era • ori | 7 ['Clear plate | Clay | galleon.002', 'Clear plate | Ivory glaze | galleon.002'] ['galleon'] | {'color': [(1585, 1596)], 'hide_render': [(1595, 1596)]}
+1593 | B016 | Stop 3 | 1 ['B016 | Stop 3'] [] | {'location': [(1951, 1998), (2036, 2078), (2110, 2152)], 'scale': [(1593, 1606), (2277, 2290)]}
+1600 | B016 | Qualitative size | 1 ['B016 | Qualitative size'] [] | {'scale': [(1600, 1619)]}
+1638 | B016 | Right means larger | 1 ['B016 | Right means larger'] [] | {'scale': [(1638, 1646)]}
+1646 | B016 | Right means larger | 1 ['B016 | Growing head'] [] | {'location': [(1646, 1686)], 'scale': [(1646, 1686)]}
+1646 | B016 | Right means larger | 1 ['B016 | Rising length'] [] | {'scale': [(1646, 1686)]}
+1704 | B016 | Right means larger | 7 ['Clear plate | Porcelain pin.055', 'Clear plate | Porcelain pin.056'] [] | {'color': [(1704, 1721)], 'hide_render': [(1704, 1705)]}
+1704 | B016 | Right means larger | 7 ['Porcelain pin.055', 'Porcelain pin.056'] [] | {'color': [(1704, 1721)], 'hide_render': [(1720, 1721)]}
+1752 | B017 | Era ticket | 1 ['B017 | Era ticket'] [] | {'location': [(1752, 1769), (1951, 1998), (2036, 2078), (2110, 2152)]}
+1752 | B017 | Era ticket | 19 ['Clear plate | Clip | brass', 'Clear plate | Clip | brass.001'] ['c. 1600'] | {'color': [(1752, 1777)], 'hide_render': [(1776, 1777)]}
+1752 | B017 | Era ticket | 19 ['Clip | brass', 'Clip | brass.001'] ['c. 1600'] | {'color': [(1752, 1777)], 'hide_render': [(1752, 1753)]}
+1822 | B017 | Follow the groove | 1 ['B017 | Follow the groove'] [] | {'location': [(1822, 1853)], 'scale': [(1822, 1828), (1846, 1853)]}
+1851 | B016 | Stop 3 | 1 ['B017 | Direction left'] [] | {'scale': [(1851, 1866), (1949, 1964), (1985, 1999), (2165, 2179)]}
+1851 | B016 | Stop 3 | 1 ['B017 | Direction right'] [] | {'scale': [(1851, 1866), (2034, 2049), (2065, 2079), (2165, 2179)]}
+1936 | B016 | Stop 3 | 1 ['B018 | Carriage jaw'] [] | {'scale': [(1936, 1949), (2154, 2167)]}
+1995 | B018 | Witness 1 | 1 ['B018 | Witness 1'] [] | {'scale': [(1995, 2006), (2157, 2171)]}
+2076 | B018 | Witness 2 | 1 ['B018 | Witness 2'] [] | {'scale': [(2076, 2087), (2160, 2174)]}
+2187 | B019 | Recall the tag | 1 ['B019 | Four'] [] | {'location': [(2187, 2212)], 'scale': [(2187, 2200)]}
+2203 | 02.03   /   Size and era • ori | 1 ['Recognition | glint.002'] [] | {'scale': [(2203, 2204), (2203, 2214), (2227, 2236)]}
+2208 | B019 | Recall the tag | 1 ['Name tag | brass eye.001'] [] | {'scale': [(2208, 2216)]}
+2212 | B019 | Recall the tag | 1 ['Name tag | linen loop.001'] [] | {'scale': [(2212, 2213), (2212, 2224)]}
+2269 | B019 | Recall the tag | 14 ['Clear plate | Porcelain pin.064', 'Clear plate | Porcelain pin.065'] ['4'] | {'color': [(2269, 2281)], 'hide_render': [(2269, 2270)]}
+2269 | B019 | Recall the tag | 14 ['Porcelain pin.064', 'Porcelain pin.065'] ['4'] | {'color': [(2269, 2281)], 'hide_render': [(2280, 2281)]}
+2281 | B019 | Order register | 1 ['B019 | Order key 1'] [] | {'scale': [(2281, 2297)]}
+2285 | B019 | Order register | 1 ['B019 | Order key 2'] [] | {'scale': [(2285, 2301)]}
+2289 | B019 | Order register | 1 ['B019 | Order key 3'] [] | {'scale': [(2289, 2305)]}
+2335 | B019 | Order register | 1 ['B019 | Brass reader'] [] | {'location': [(2347, 2359), (2366, 2384), (2391, 2409), (2416, 2429)], 'scale': [(2335, 2347), (2429, 2440)]}
+2356 | B019 | Order register | 1 ['B019 | Read 1'] [] | {'scale': [(2356, 2366)]}
+2381 | B019 | Order register | 1 ['B019 | Read 2'] [] | {'scale': [(2381, 2391)]}
+2406 | B019 | Order register | 1 ['B019 | Read 3'] [] | {'scale': [(2406, 2416)]}
+2464 | B016 | Qualitative size | 7 ['Clear plate | Ink | SIZE', 'Clear plate | Ink | smaller'] ['SIZE', 'smaller'] | {'color': [(2464, 2481)], 'hide_render': [(2464, 2465)]}
+2464 | B016 | Qualitative size | 7 ['Ink | SIZE', 'Ink | smaller'] ['SIZE', 'smaller'] | {'color': [(2464, 2481)], 'hide_render': [(2480, 2481)]}
+2498 | B020 | Other words | 1 ['B020 | Other words'] [] | {'scale': [(2498, 2509)]}
+2499 | B020 | Other words | 2 ['Folio | oak', 'Folio | key'] [] | {'rotation_euler': [(2499, 2536)]}
+2608 | B020 | Keep size | 1 ['B020 | Keep size'] [] | {'location': [(2608, 2630)], 'scale': [(2608, 2625)]}
+2634 | B020 | Era bookmark | 1 ['B020 | Era bookmark'] [] | {'scale': [(2634, 2635), (2634, 2658)]}
+2743 | B021 | first coordinate | 1 ['B021 | first coordinate'] [] | {'scale': [(2743, 2760)]}

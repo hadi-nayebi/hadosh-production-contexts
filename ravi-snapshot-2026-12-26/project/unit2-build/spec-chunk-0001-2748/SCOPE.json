@@ -1,0 +1,57 @@
+{
+ "range": [
+  1,
+  2748
+ ],
+ "kept_map_arrows": [],
+ "skipped": [],
+ "unbuilt": {},
+ "unbuilt_materials": {},
+ "owned_rows_dropped": [],
+ "owned_rows_by_file": {},
+ "post_build_rows": [],
+ "proof": "walk of every scoped file: 0 strings name an unbuilt object",
+ "spec_dir": "/home/hatch/workspace/projects/section-zero-blender/unit2-build/spec",
+ "inputs": {
+  "INDEX.json": "045fc894be05f811303addc2242f7eeabb37befe4ed2014a4ab01a902fff12bd",
+  "anim.json": "8e9475faa6f14ed185d50286098bf36441d93bfacb07b0f50c1227b491cfd007",
+  "assets.json": "adbfa2a234744d1ec66c458e1619e3c4aebefd11fc5ad41049e677f132c1a43f",
+  "camera.json": "385429cd952f08a47b33537b84d51d92ae66ad9d5941d1154aebe59df9b11fa6",
+  "compare-intended-fac.json": "cc5c1ded223c8d796be58e1a2372ed9fbb004853cd2b5fca6cf6979a13153627",
+  "dictionary_rig.json": "af49fbce3763ce5716d2ee98ab94cca14843d6490c1fc96e2417d8fc6f40746a",
+  "fades.json": "16abc3ef8a16aaa738ee1e200d0ca80ff159fbd58924449adadbae5340bcb784",
+  "fades18.json": "abb20ab5a9d11472dc639d6a077effefd9a0a7e1fcc3cdaab2397fffd2f071aa",
+  "intended-differences.json": "f441093ff6e1aaf9191588466786c6adc4b59007212ee04a15ca3d6bf7ea746b",
+  "layout.json": "61af64e059719adc67247a7ceff4224197b4e0ff86ab1f63f4e18cc4f0b59881",
+  "look.json": "aee7c0375a1690caaecfc4cb7d5dc0b2582806042c5a9b263820b555d138005b",
+  "render.json": "1780664f5ce3f36e714e45be7f3bec267bb1bceee15c819236db4f17a24d414b",
+  "sets.json": "0e57b6470f3d430fb1cb0380a45b8ff8c7bd4c27c05d2630e2fbe7684e3d51fc",
+  "sound.json": "356f97dd7ee21debe8547269194535fdf057d42c1ffabb444b3f8703d91eea15",
+  "u2-hide-render.json": "9bed1bfe9ca2c5c44557c1451fa45d9147196c4d5333f09c3820fe67cf16c737"
+ },
+ "scoped_inputs": {
+  "INDEX.json": "045fc894be05f811303addc2242f7eeabb37befe4ed2014a4ab01a902fff12bd",
+  "anim.json": "8e9475faa6f14ed185d50286098bf36441d93bfacb07b0f50c1227b491cfd007",
+  "assets.json": "adbfa2a234744d1ec66c458e1619e3c4aebefd11fc5ad41049e677f132c1a43f",
+  "camera.json": "385429cd952f08a47b33537b84d51d92ae66ad9d5941d1154aebe59df9b11fa6",
+  "compare-intended-fac.json": "cc5c1ded223c8d796be58e1a2372ed9fbb004853cd2b5fca6cf6979a13153627",
+  "dictionary_rig.json": "af49fbce3763ce5716d2ee98ab94cca14843d6490c1fc96e2417d8fc6f40746a",
+  "fades.json": "16abc3ef8a16aaa738ee1e200d0ca80ff159fbd58924449adadbae5340bcb784",
+  "fades18.json": "abb20ab5a9d11472dc639d6a077effefd9a0a7e1fcc3cdaab2397fffd2f071aa",
+  "intended-differences.json": "f441093ff6e1aaf9191588466786c6adc4b59007212ee04a15ca3d6bf7ea746b",
+  "layout.json": "61af64e059719adc67247a7ceff4224197b4e0ff86ab1f63f4e18cc4f0b59881",
+  "look.json": "aee7c0375a1690caaecfc4cb7d5dc0b2582806042c5a9b263820b555d138005b",
+  "render.json": "1780664f5ce3f36e714e45be7f3bec267bb1bceee15c819236db4f17a24d414b",
+  "sets.json": "0e57b6470f3d430fb1cb0380a45b8ff8c7bd4c27c05d2630e2fbe7684e3d51fc",
+  "sound.json": "356f97dd7ee21debe8547269194535fdf057d42c1ffabb444b3f8703d91eea15",
+  "u2-hide-render.json": "9bed1bfe9ca2c5c44557c1451fa45d9147196c4d5333f09c3820fe67cf16c737"
+ },
+ "dump": {
+  "dir": "/home/hatch/workspace/projects/section-zero-blender/unit2-build/dump",
+  "label": "fix1",
+  "source": "/home/hatch/workspace/projects/section-zero-blender/unit2-ravi-v1/work/project/opening/Picture-02-FIX1.blend",
+  "sha256": "c4b010e9f017fc9079c18d8abdc0609f1ec9ce26eaf5ba61e5057a8ea78500ce",
+  "rule": "present & finite & max world column length > 0.001",
+  "pres_sha256": "43c3ae6a7933c297ba1cd66bedf784b137bdeea89fb5a9cdf094b1db79eb9002"
+ }
+}

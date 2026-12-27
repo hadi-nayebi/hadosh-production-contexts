@@ -1,0 +1,749 @@
+{
+ "labels": [
+  {
+   "object": "B001 | LLM",
+   "text": "LLM",
+   "visible_frames": "1-31",
+   "measured_at": 31,
+   "box": [
+    1266,
+    -47,
+    1547,
+    60
+   ],
+   "spelling": "FLAG LLM",
+   "glyph_px": 68.1,
+   "size": "PASS",
+   "contrast": 1.0,
+   "contrast_verdict": "FLAG <3:1"
+  },
+  {
+   "object": "Cover | Dictionary",
+   "text": "DICTIONARY",
+   "visible_frames": "1-37",
+   "measured_at": 37,
+   "box": [
+    -176,
+    -34,
+    52,
+    4
+   ],
+   "spelling": "FLAG DICTIONARY",
+   "glyph_px": 23.5,
+   "size": "NOTE under 24 px",
+   "contrast": 1.07,
+   "contrast_verdict": "FLAG <3:1"
+  },
+  {
+   "object": "Cover | English",
+   "text": "E N G L I S H",
+   "visible_frames": "1-31",
+   "measured_at": 31,
+   "box": [
+    -59,
+    -13,
+    47,
+    5
+   ],
+   "spelling": "FLAG E,N,G,L,S,H",
+   "glyph_px": 11.1,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": 1.1,
+   "contrast_verdict": "FLAG <3:1"
+  },
+  {
+   "object": "Print | 0",
+   "text": "0",
+   "visible_frames": "1-17",
+   "measured_at": 17,
+   "box": [
+    1279,
+    240,
+    1283,
+    245
+   ],
+   "spelling": "FLAG 0",
+   "glyph_px": 4.5,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": null,
+   "contrast_verdict": "n/a"
+  },
+  {
+   "object": "Print | 1",
+   "text": "1",
+   "visible_frames": "1-45",
+   "measured_at": 45,
+   "box": [
+    1274,
+    73,
+    1277,
+    80
+   ],
+   "spelling": "PASS",
+   "glyph_px": 6.9,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": null,
+   "contrast_verdict": "n/a"
+  },
+  {
+   "object": "Print | 2",
+   "text": "2",
+   "visible_frames": "1-41",
+   "measured_at": 41,
+   "box": [
+    1276,
+    96,
+    1282,
+    104
+   ],
+   "spelling": "PASS",
+   "glyph_px": 6.6,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": 1.04,
+   "contrast_verdict": "FLAG <3:1"
+  },
+  {
+   "object": "Print | 3",
+   "text": "3",
+   "visible_frames": "1-37",
+   "measured_at": 37,
+   "box": [
+    1277,
+    121,
+    1281,
+    128
+   ],
+   "spelling": "PASS",
+   "glyph_px": 6.3,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": null,
+   "contrast_verdict": "n/a"
+  },
+  {
+   "object": "Print | 4",
+   "text": "4",
+   "visible_frames": "1-33",
+   "measured_at": 33,
+   "box": [
+    1273,
+    146,
+    1278,
+    153
+   ],
+   "spelling": "PASS",
+   "glyph_px": 5.9,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": 1.12,
+   "contrast_verdict": "FLAG <3:1"
+  },
+  {
+   "object": "Print | 5",
+   "text": "5",
+   "visible_frames": "1-29",
+   "measured_at": 29,
+   "box": [
+    1268,
+    170,
+    1272,
+    176
+   ],
+   "spelling": "FLAG 5",
+   "glyph_px": 5.5,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": 1.09,
+   "contrast_verdict": "FLAG <3:1"
+  },
+  {
+   "object": "Print | 6",
+   "text": "6",
+   "visible_frames": "1-27",
+   "measured_at": 27,
+   "box": [
+    1275,
+    183,
+    1279,
+    189
+   ],
+   "spelling": "FLAG 6",
+   "glyph_px": 5.4,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": 1.07,
+   "contrast_verdict": "FLAG <3:1"
+  },
+  {
+   "object": "Print | 7",
+   "text": "7",
+   "visible_frames": "1-23",
+   "measured_at": 23,
+   "box": [
+    1266,
+    205,
+    1270,
+    210
+   ],
+   "spelling": "FLAG 7",
+   "glyph_px": 4.9,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": 1.05,
+   "contrast_verdict": "FLAG <3:1"
+  },
+  {
+   "object": "Print | 8",
+   "text": "8",
+   "visible_frames": "1-21",
+   "measured_at": 21,
+   "box": [
+    1271,
+    217,
+    1275,
+    222
+   ],
+   "spelling": "PASS",
+   "glyph_px": 4.8,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": 1.07,
+   "contrast_verdict": "FLAG <3:1"
+  },
+  {
+   "object": "Print | 9",
+   "text": "9",
+   "visible_frames": "1-19",
+   "measured_at": 19,
+   "box": [
+    1275,
+    228,
+    1279,
+    234
+   ],
+   "spelling": "FLAG 9",
+   "glyph_px": 4.7,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": 1.11,
+   "contrast_verdict": "FLAG <3:1"
+  },
+  {
+   "object": "Print | A",
+   "text": "A",
+   "visible_frames": "1-43",
+   "measured_at": 43,
+   "box": [
+    1273,
+    128,
+    1281,
+    136
+   ],
+   "spelling": "PASS",
+   "glyph_px": 6.8,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": 5.41,
+   "contrast_verdict": "PASS"
+  },
+  {
+   "object": "Print | B",
+   "text": "B",
+   "visible_frames": "1-27",
+   "measured_at": 27,
+   "box": [
+    1276,
+    235,
+    1281,
+    241
+   ],
+   "spelling": "FLAG B",
+   "glyph_px": 5.4,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": 1.09,
+   "contrast_verdict": "FLAG <3:1"
+  },
+  {
+   "object": "Print | C",
+   "text": "C",
+   "visible_frames": "1-33",
+   "measured_at": 33,
+   "box": [
+    1271,
+    203,
+    1277,
+    210
+   ],
+   "spelling": "FLAG C",
+   "glyph_px": 6.1,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": 1.05,
+   "contrast_verdict": "FLAG <3:1"
+  },
+  {
+   "object": "Print | D",
+   "text": "D",
+   "visible_frames": "1-35",
+   "measured_at": 35,
+   "box": [
+    1276,
+    173,
+    1283,
+    181
+   ],
+   "spelling": "FLAG D",
+   "glyph_px": 6.1,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": 1.06,
+   "contrast_verdict": "FLAG <3:1"
+  },
+  {
+   "object": "Print | E",
+   "text": "E",
+   "visible_frames": "1-35",
+   "measured_at": 35,
+   "box": [
+    1273,
+    153,
+    1278,
+    160
+   ],
+   "spelling": "FLAG E",
+   "glyph_px": 6.0,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": 1.06,
+   "contrast_verdict": "FLAG <3:1"
+  },
+  {
+   "object": "Print | F",
+   "text": "F",
+   "visible_frames": "1-31",
+   "measured_at": 31,
+   "box": [
+    1275,
+    195,
+    1279,
+    202
+   ],
+   "spelling": "FLAG F",
+   "glyph_px": 5.7,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": 1.06,
+   "contrast_verdict": "FLAG <3:1"
+  },
+  {
+   "object": "Print | G",
+   "text": "G",
+   "visible_frames": "1-27",
+   "measured_at": 27,
+   "box": [
+    1268,
+    216,
+    1274,
+    222
+   ],
+   "spelling": "FLAG G",
+   "glyph_px": 5.5,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": 1.07,
+   "contrast_verdict": "FLAG <3:1"
+  },
+  {
+   "object": "Print | H",
+   "text": "H",
+   "visible_frames": "1-25",
+   "measured_at": 25,
+   "box": [
+    1275,
+    228,
+    1280,
+    234
+   ],
+   "spelling": "FLAG H",
+   "glyph_px": 5.2,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": 1.11,
+   "contrast_verdict": "FLAG <3:1"
+  },
+  {
+   "object": "Print | I",
+   "text": "I",
+   "visible_frames": "1-19",
+   "measured_at": 19,
+   "box": [
+    1267,
+    242,
+    1268,
+    246
+   ],
+   "spelling": "PASS",
+   "glyph_px": 4.6,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": null,
+   "contrast_verdict": "n/a"
+  },
+  {
+   "object": "Print | J",
+   "text": "J",
+   "visible_frames": "1-21",
+   "measured_at": 21,
+   "box": [
+    1267,
+    247,
+    1269,
+    253
+   ],
+   "spelling": "FLAG J",
+   "glyph_px": 6.4,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": null,
+   "contrast_verdict": "n/a"
+  },
+  {
+   "object": "Print | K",
+   "text": "K",
+   "visible_frames": "1-19",
+   "measured_at": 19,
+   "box": [
+    1271,
+    257,
+    1276,
+    263
+   ],
+   "spelling": "FLAG K",
+   "glyph_px": 4.6,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": 1.06,
+   "contrast_verdict": "FLAG <3:1"
+  },
+  {
+   "object": "Print | L",
+   "text": "L",
+   "visible_frames": "1-17",
+   "measured_at": 17,
+   "box": [
+    1276,
+    268,
+    1280,
+    273
+   ],
+   "spelling": "FLAG L",
+   "glyph_px": 4.5,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": 1.05,
+   "contrast_verdict": "FLAG <3:1"
+  },
+  {
+   "object": "Print | M",
+   "text": "M",
+   "visible_frames": "1-21",
+   "measured_at": 21,
+   "box": [
+    1274,
+    263,
+    1279,
+    269
+   ],
+   "spelling": "FLAG M",
+   "glyph_px": 4.9,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": 1.07,
+   "contrast_verdict": "FLAG <3:1"
+  },
+  {
+   "object": "Print | N",
+   "text": "N",
+   "visible_frames": "1-23",
+   "measured_at": 23,
+   "box": [
+    1268,
+    253,
+    1273,
+    259
+   ],
+   "spelling": "FLAG N",
+   "glyph_px": 5.0,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": 1.08,
+   "contrast_verdict": "FLAG <3:1"
+  },
+  {
+   "object": "Print | O",
+   "text": "O",
+   "visible_frames": "1-17",
+   "measured_at": 17,
+   "box": [
+    1269,
+    252,
+    1275,
+    258
+   ],
+   "spelling": "FLAG O",
+   "glyph_px": 4.5,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": 1.13,
+   "contrast_verdict": "FLAG <3:1"
+  },
+  {
+   "object": "Print | P",
+   "text": "P",
+   "visible_frames": "1-15",
+   "measured_at": 15,
+   "box": [
+    1274,
+    263,
+    1277,
+    268
+   ],
+   "spelling": "FLAG P",
+   "glyph_px": 4.3,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": null,
+   "contrast_verdict": "n/a"
+  },
+  {
+   "object": "Print | Q",
+   "text": "Q",
+   "visible_frames": "1-45",
+   "measured_at": 45,
+   "box": [
+    1278,
+    96,
+    1288,
+    106
+   ],
+   "spelling": "FLAG Q",
+   "glyph_px": 8.4,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": null,
+   "contrast_verdict": "n/a"
+  },
+  {
+   "object": "Print | R",
+   "text": "R",
+   "visible_frames": "1-31",
+   "measured_at": 31,
+   "box": [
+    1269,
+    176,
+    1275,
+    183
+   ],
+   "spelling": "FLAG R",
+   "glyph_px": 5.7,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": 1.09,
+   "contrast_verdict": "FLAG <3:1"
+  },
+  {
+   "object": "Print | S",
+   "text": "S",
+   "visible_frames": "1-39",
+   "measured_at": 39,
+   "box": [
+    1278,
+    151,
+    1282,
+    158
+   ],
+   "spelling": "FLAG S",
+   "glyph_px": 6.6,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": null,
+   "contrast_verdict": "n/a"
+  },
+  {
+   "object": "Print | T",
+   "text": "T",
+   "visible_frames": "1-29",
+   "measured_at": 29,
+   "box": [
+    1277,
+    189,
+    1282,
+    195
+   ],
+   "spelling": "FLAG T",
+   "glyph_px": 5.5,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": null,
+   "contrast_verdict": "n/a"
+  },
+  {
+   "object": "Print | U",
+   "text": "U",
+   "visible_frames": "1-23",
+   "measured_at": 23,
+   "box": [
+    1275,
+    222,
+    1280,
+    228
+   ],
+   "spelling": "FLAG U",
+   "glyph_px": 5.0,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": 1.08,
+   "contrast_verdict": "FLAG <3:1"
+  },
+  {
+   "object": "Print | V",
+   "text": "V",
+   "visible_frames": "1-29",
+   "measured_at": 29,
+   "box": [
+    1267,
+    223,
+    1273,
+    230
+   ],
+   "spelling": "FLAG V",
+   "glyph_px": 5.6,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": 1.08,
+   "contrast_verdict": "FLAG <3:1"
+  },
+  {
+   "object": "Print | W",
+   "text": "W",
+   "visible_frames": "1-39",
+   "measured_at": 39,
+   "box": [
+    1271,
+    128,
+    1282,
+    137
+   ],
+   "spelling": "FLAG W",
+   "glyph_px": 6.4,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": 1.1,
+   "contrast_verdict": "FLAG <3:1"
+  },
+  {
+   "object": "Print | X",
+   "text": "X",
+   "visible_frames": "1-37",
+   "measured_at": 37,
+   "box": [
+    1271,
+    181,
+    1279,
+    189
+   ],
+   "spelling": "FLAG X",
+   "glyph_px": 6.3,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": 1.05,
+   "contrast_verdict": "FLAG <3:1"
+  },
+  {
+   "object": "Print | Y",
+   "text": "Y",
+   "visible_frames": "1-25",
+   "measured_at": 25,
+   "box": [
+    1269,
+    210,
+    1275,
+    216
+   ],
+   "spelling": "FLAG Y",
+   "glyph_px": 5.1,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": 1.05,
+   "contrast_verdict": "FLAG <3:1"
+  },
+  {
+   "object": "Print | Z",
+   "text": "Z",
+   "visible_frames": "1-43",
+   "measured_at": 43,
+   "box": [
+    1278,
+    152,
+    1286,
+    160
+   ],
+   "spelling": "FLAG Z",
+   "glyph_px": 6.7,
+   "size": "FLAG tiny (<20 px)",
+   "contrast": null,
+   "contrast_verdict": "n/a"
+  }
+ ],
+ "sync": [
+  {
+   "label": "ID | print canoe",
+   "lands": 57,
+   "word": "canoe",
+   "word_frame": 57,
+   "diff": 0,
+   "verdict": "PASS"
+  },
+  {
+   "label": "ID | print yacht",
+   "lands": 92,
+   "word": "yacht",
+   "word_frame": 92,
+   "diff": 0,
+   "verdict": "PASS"
+  },
+  {
+   "label": "ID | print galleon",
+   "lands": 126,
+   "word": "galleon",
+   "word_frame": 126,
+   "diff": 0,
+   "verdict": "PASS"
+  },
+  {
+   "label": "B013 | Card galleon",
+   "lands": 737,
+   "word": "galleon",
+   "word_frame": 737,
+   "diff": 0,
+   "verdict": "PASS"
+  },
+  {
+   "label": "B013 | Card yacht",
+   "lands": 767,
+   "word": "yacht?",
+   "word_frame": 767,
+   "diff": 0,
+   "verdict": "PASS"
+  },
+  {
+   "label": "B013 | Card canoe",
+   "lands": 822,
+   "word": null,
+   "verdict": "n/a (no spoken cue; arrival kept from Cut 13 order)"
+  },
+  {
+   "label": "Rank | canoe",
+   "lands": 1533,
+   "word": null,
+   "verdict": "n/a (no spoken cue; arrival kept from Cut 13 order)"
+  },
+  {
+   "label": "Rank | yacht",
+   "lands": 1555,
+   "word": null,
+   "verdict": "n/a (no spoken cue; arrival kept from Cut 13 order)"
+  },
+  {
+   "label": "Rank | galleon",
+   "lands": 1577,
+   "word": null,
+   "verdict": "n/a (no spoken cue; arrival kept from Cut 13 order)"
+  },
+  {
+   "label": "B017 | Era ticket",
+   "lands": 1767,
+   "word": "era.",
+   "word_frame": 1767,
+   "diff": 0,
+   "verdict": "PASS"
+  },
+  {
+   "label": "B010 | Carry the four",
+   "lands": 357,
+   "word": "four",
+   "word_frame": 197,
+   "diff": 160,
+   "verdict": "FLAG"
+  }
+ ]
+}

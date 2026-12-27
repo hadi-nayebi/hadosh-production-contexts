@@ -1,0 +1,1982 @@
+{
+ "steps": [
+  {
+   "id": "A-ID-canoe",
+   "title": "\"canoe\" card (sticker + label) arcs out of the dictionary, grows from a dot, lands on \"canoe\" (F57)",
+   "apply_s": 1.226,
+   "verify_s": 2.955,
+   "touched": 24,
+   "stray": {},
+   "checks": [
+    {
+     "what": "whole element stays inside the frame top (no clipping)",
+     "ok": true,
+     "detail": "highest point 77 px from the top"
+    },
+    {
+     "what": "flight 16 frames 41-57 (old 50-68)",
+     "ok": true,
+     "detail": "screen [[89, 237], [104, 215], [120, 197], [137, 181], [153, 170], [171, 161], [188, 156], [207, 155], [226, 158], [245, 164], [265, 174], [286, 187], [306, 204], [328, 225], [349, 248], [370, 275], [392, 306]]"
+    },
+    {
+     "what": "sideways speed constant (2nd diff x ~0)",
+     "ok": true,
+     "detail": "2.4e-07"
+    },
+    {
+     "what": "screen-vertical = gravity (2nd diff y constant)",
+     "ok": true,
+     "detail": "g 0.0145 /frame^2"
+    },
+    {
+     "what": "height lift = gravity (2nd diff z constant)",
+     "ok": true,
+     "detail": "up vector (0.0, 1.0, 0.30000001192092896)"
+    },
+    {
+     "what": "apex above launch on screen (shared rule: >= 80 px, else highest arc that fits)",
+     "ok": true,
+     "detail": "81.6 px above launch; 80 px target MET"
+    },
+    {
+     "what": "apex above landing on screen",
+     "ok": true,
+     "detail": "150 px above landing; apex frame 48"
+    },
+    {
+     "what": "same landing spot; lands on frame 57",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "everything after landing untouched (60 frames)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "shown from launch (hidden before)",
+     "ok": true,
+     "detail": "[0.0]"
+    },
+    {
+     "what": "invisible before launch",
+     "ok": true,
+     "detail": "0.0001"
+    },
+    {
+     "what": "starts as a 3 % dot",
+     "ok": true,
+     "detail": "0.030"
+    },
+    {
+     "what": "grows every frame to the apex, ease-out",
+     "ok": true,
+     "detail": "[0.2573, 0.2178, 0.1782, 0.1386, 0.099, 0.0594, 0.0198]"
+    },
+    {
+     "what": "100 % at the apex, never above (no overshoot)",
+     "ok": true,
+     "detail": "max 1.0000"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "A-ID-yacht",
+   "title": "\"yacht\" card (sticker + label) arcs out of the dictionary, grows from a dot, lands on \"yacht\" (F92)",
+   "apply_s": 1.073,
+   "verify_s": 2.898,
+   "touched": 24,
+   "stray": {},
+   "checks": [
+    {
+     "what": "whole element stays inside the frame top (no clipping)",
+     "ok": true,
+     "detail": "highest point 34 px from the top"
+    },
+    {
+     "what": "flight 16 frames 76-92 (old 84-102)",
+     "ok": true,
+     "detail": "screen [[46, 208], [77, 184], [109, 164], [141, 149], [174, 137], [207, 130], [241, 126], [274, 127], [308, 132], [342, 141], [376, 153], [410, 170], [443, 190], [476, 214], [509, 241], [541, 272], [572, 305]]"
+    },
+    {
+     "what": "sideways speed constant (2nd diff x ~0)",
+     "ok": true,
+     "detail": "3.0e-08"
+    },
+    {
+     "what": "screen-vertical = gravity (2nd diff y constant)",
+     "ok": true,
+     "detail": "g 0.0160 /frame^2"
+    },
+    {
+     "what": "height lift = gravity (2nd diff z constant)",
+     "ok": true,
+     "detail": "up vector (0.0, 1.0, 0.30000001192092896)"
+    },
+    {
+     "what": "apex above launch on screen (shared rule: >= 80 px, else highest arc that fits)",
+     "ok": true,
+     "detail": "81.4 px above launch; 80 px target MET"
+    },
+    {
+     "what": "apex above landing on screen",
+     "ok": true,
+     "detail": "179 px above landing; apex frame 82"
+    },
+    {
+     "what": "same landing spot; lands on frame 92",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "everything after landing untouched (60 frames)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "shown from launch (hidden before)",
+     "ok": true,
+     "detail": "[0.0]"
+    },
+    {
+     "what": "invisible before launch",
+     "ok": true,
+     "detail": "0.0001"
+    },
+    {
+     "what": "starts as a 3 % dot",
+     "ok": true,
+     "detail": "0.030"
+    },
+    {
+     "what": "grows every frame to the apex, ease-out",
+     "ok": true,
+     "detail": "[0.2964, 0.2425, 0.1886, 0.1347, 0.0808, 0.0269]"
+    },
+    {
+     "what": "100 % at the apex, never above (no overshoot)",
+     "ok": true,
+     "detail": "max 1.0000"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "A-ID-galleon",
+   "title": "\"galleon\" card (sticker + label) arcs out of the dictionary, grows from a dot, lands on \"galleon\" (F126)",
+   "apply_s": 1.042,
+   "verify_s": 2.846,
+   "touched": 26,
+   "stray": {},
+   "checks": [
+    {
+     "what": "whole element stays inside the frame top (no clipping)",
+     "ok": true,
+     "detail": "highest point 6 px from the top"
+    },
+    {
+     "what": "flight 16 frames 110-126 (old 117-135)",
+     "ok": true,
+     "detail": "screen [[46, 208], [102, 191], [158, 177], [215, 166], [273, 159], [330, 154], [387, 153], [445, 155], [501, 160], [558, 168], [614, 179], [669, 194], [724, 211], [778, 230], [831, 253], [883, 278], [934, 305]]"
+    },
+    {
+     "what": "sideways speed constant (2nd diff x ~0)",
+     "ok": true,
+     "detail": "6.0e-07"
+    },
+    {
+     "what": "screen-vertical = gravity (2nd diff y constant)",
+     "ok": true,
+     "detail": "g 0.0125 /frame^2"
+    },
+    {
+     "what": "height lift = gravity (2nd diff z constant)",
+     "ok": true,
+     "detail": "up vector (0.0, 1.0, 0.30000001192092896)"
+    },
+    {
+     "what": "apex above launch on screen (shared rule: >= 80 px, else highest arc that fits)",
+     "ok": true,
+     "detail": "54.7 px above launch; 80 px target NOT MET - frame top limits it"
+    },
+    {
+     "what": "apex above landing on screen",
+     "ok": true,
+     "detail": "152 px above landing; apex frame 116"
+    },
+    {
+     "what": "same landing spot; lands on frame 126",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "everything after landing untouched (60 frames)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "shown from launch (hidden before)",
+     "ok": true,
+     "detail": "[0.0]"
+    },
+    {
+     "what": "invisible before launch",
+     "ok": true,
+     "detail": "0.0001"
+    },
+    {
+     "what": "starts as a 3 % dot",
+     "ok": true,
+     "detail": "0.030"
+    },
+    {
+     "what": "grows every frame to the apex, ease-out",
+     "ok": true,
+     "detail": "[0.2964, 0.2425, 0.1886, 0.1347, 0.0808, 0.0269]"
+    },
+    {
+     "what": "100 % at the apex, never above (no overshoot)",
+     "ok": true,
+     "detail": "max 1.0000"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "A-TR-galleon",
+   "title": "\"galleon\" trade card arcs out of the dictionary, grows from a dot, lands F724",
+   "apply_s": 0.837,
+   "verify_s": 2.873,
+   "touched": 20,
+   "stray": {},
+   "checks": [
+    {
+     "what": "whole element stays inside the frame top (no clipping)",
+     "ok": true,
+     "detail": "highest point 8 px from the top"
+    },
+    {
+     "what": "flight 16 frames 708-724 (old 703-720)",
+     "ok": true,
+     "detail": "screen [[85, 217], [137, 211], [190, 208], [244, 207], [297, 207], [351, 210], [405, 214], [459, 221], [513, 229], [566, 239], [620, 251], [673, 265], [726, 280], [779, 298], [831, 317], [882, 338], [933, 360]]"
+    },
+    {
+     "what": "sideways speed constant (2nd diff x ~0)",
+     "ok": true,
+     "detail": "2.4e-07"
+    },
+    {
+     "what": "screen-vertical = gravity (2nd diff y constant)",
+     "ok": true,
+     "detail": "g 0.0080 /frame^2"
+    },
+    {
+     "what": "height lift = gravity (2nd diff z constant)",
+     "ok": true,
+     "detail": "up vector (0.0, 1.0, 0.30000001192092896)"
+    },
+    {
+     "what": "apex above launch on screen (shared rule: >= 80 px, else highest arc that fits)",
+     "ok": true,
+     "detail": "9.8 px above launch; 80 px target NOT MET - frame top limits it"
+    },
+    {
+     "what": "apex above landing on screen",
+     "ok": true,
+     "detail": "153 px above landing; apex frame 711"
+    },
+    {
+     "what": "same landing spot; lands on frame 724",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "everything after landing untouched (60 frames)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "shown from launch (hidden before)",
+     "ok": true,
+     "detail": "[0.0]"
+    },
+    {
+     "what": "invisible before launch",
+     "ok": true,
+     "detail": "0.0001"
+    },
+    {
+     "what": "starts as a 3 % dot",
+     "ok": true,
+     "detail": "0.030"
+    },
+    {
+     "what": "grows every frame to the apex, ease-out",
+     "ok": true,
+     "detail": "[0.5389, 0.3233, 0.1078]"
+    },
+    {
+     "what": "100 % at the apex, never above (no overshoot)",
+     "ok": true,
+     "detail": "max 1.0000"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "A-TR-yacht",
+   "title": "\"yacht\" trade card arcs out of the dictionary, grows from a dot, lands F754",
+   "apply_s": 0.712,
+   "verify_s": 2.998,
+   "touched": 18,
+   "stray": {},
+   "checks": [
+    {
+     "what": "whole element stays inside the frame top (no clipping)",
+     "ok": true,
+     "detail": "highest point 7 px from the top"
+    },
+    {
+     "what": "flight 16 frames 738-754 (old 738-755)",
+     "ok": true,
+     "detail": "screen [[46, 208], [77, 191], [109, 177], [142, 167], [175, 161], [208, 159], [242, 160], [276, 165], [309, 173], [343, 185], [377, 201], [410, 220], [444, 242], [476, 267], [509, 295], [541, 326], [572, 360]]"
+    },
+    {
+     "what": "sideways speed constant (2nd diff x ~0)",
+     "ok": true,
+     "detail": "2.4e-07"
+    },
+    {
+     "what": "screen-vertical = gravity (2nd diff y constant)",
+     "ok": true,
+     "detail": "g 0.0145 /frame^2"
+    },
+    {
+     "what": "height lift = gravity (2nd diff z constant)",
+     "ok": true,
+     "detail": "up vector (0.0, 1.0, 0.30000001192092896)"
+    },
+    {
+     "what": "apex above launch on screen (shared rule: >= 80 px, else highest arc that fits)",
+     "ok": true,
+     "detail": "49.0 px above launch; 80 px target NOT MET - frame top limits it"
+    },
+    {
+     "what": "apex above landing on screen",
+     "ok": true,
+     "detail": "201 px above landing; apex frame 743"
+    },
+    {
+     "what": "same landing spot; lands on frame 754",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "everything after landing untouched (60 frames)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "shown from launch (hidden before)",
+     "ok": true,
+     "detail": "[0.0]"
+    },
+    {
+     "what": "invisible before launch",
+     "ok": true,
+     "detail": "0.0001"
+    },
+    {
+     "what": "starts as a 3 % dot",
+     "ok": true,
+     "detail": "0.030"
+    },
+    {
+     "what": "grows every frame to the apex, ease-out",
+     "ok": true,
+     "detail": "[0.3492, 0.2716, 0.194, 0.1164, 0.0388]"
+    },
+    {
+     "what": "100 % at the apex, never above (no overshoot)",
+     "ok": true,
+     "detail": "max 1.0000"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "A-TR-canoe",
+   "title": "\"canoe\" trade card arcs out of the dictionary, grows from a dot, lands F793",
+   "apply_s": 0.813,
+   "verify_s": 2.962,
+   "touched": 18,
+   "stray": {},
+   "checks": [
+    {
+     "what": "whole element stays inside the frame top (no clipping)",
+     "ok": true,
+     "detail": "highest point 9 px from the top"
+    },
+    {
+     "what": "flight 16 frames 777-793 (old 788-805)",
+     "ok": true,
+     "detail": "screen [[46, 208], [65, 189], [85, 174], [105, 162], [126, 155], [147, 152], [169, 152], [191, 157], [213, 165], [235, 178], [258, 193], [280, 213], [303, 236], [325, 262], [348, 292], [370, 325], [392, 360]]"
+    },
+    {
+     "what": "sideways speed constant (2nd diff x ~0)",
+     "ok": true,
+     "detail": "2.4e-07"
+    },
+    {
+     "what": "screen-vertical = gravity (2nd diff y constant)",
+     "ok": true,
+     "detail": "g 0.0155 /frame^2"
+    },
+    {
+     "what": "height lift = gravity (2nd diff z constant)",
+     "ok": true,
+     "detail": "up vector (0.0, 1.0, 0.30000001192092896)"
+    },
+    {
+     "what": "apex above launch on screen (shared rule: >= 80 px, else highest arc that fits)",
+     "ok": true,
+     "detail": "56.0 px above launch; 80 px target NOT MET - frame top limits it"
+    },
+    {
+     "what": "apex above landing on screen",
+     "ok": true,
+     "detail": "208 px above landing; apex frame 782"
+    },
+    {
+     "what": "same landing spot; lands on frame 793",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "everything after landing untouched (60 frames)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "shown from launch (hidden before)",
+     "ok": true,
+     "detail": "[0.0]"
+    },
+    {
+     "what": "invisible before launch",
+     "ok": true,
+     "detail": "0.0001"
+    },
+    {
+     "what": "starts as a 3 % dot",
+     "ok": true,
+     "detail": "0.030"
+    },
+    {
+     "what": "grows every frame to the apex, ease-out",
+     "ok": true,
+     "detail": "[0.3492, 0.2716, 0.194, 0.1164, 0.0388]"
+    },
+    {
+     "what": "100 % at the apex, never above (no overshoot)",
+     "ok": true,
+     "detail": "max 1.0000"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "A-RK-canoe",
+   "title": "\"canoe\" size-order card arcs out of the dictionary, grows from a dot, lands F1558 (unchanged)",
+   "apply_s": 0.713,
+   "verify_s": 2.996,
+   "touched": 12,
+   "stray": {},
+   "checks": [
+    {
+     "what": "whole element stays inside the frame top (no clipping)",
+     "ok": true,
+     "detail": "highest point 9 px from the top"
+    },
+    {
+     "what": "flight 16 frames 1542-1558 (old 1541-1558)",
+     "ok": true,
+     "detail": "screen [[46, 208], [61, 186], [78, 168], [95, 155], [112, 146], [131, 141], [149, 141], [168, 145], [187, 153], [207, 166], [227, 182], [247, 203], [267, 227], [287, 255], [307, 287], [327, 322], [347, 360]]"
+    },
+    {
+     "what": "sideways speed constant (2nd diff x ~0)",
+     "ok": true,
+     "detail": "2.4e-07"
+    },
+    {
+     "what": "screen-vertical = gravity (2nd diff y constant)",
+     "ok": true,
+     "detail": "g 0.0170 /frame^2"
+    },
+    {
+     "what": "height lift = gravity (2nd diff z constant)",
+     "ok": true,
+     "detail": "up vector (0.0, 1.0, 0.30000001192092896)"
+    },
+    {
+     "what": "apex above launch on screen (shared rule: >= 80 px, else highest arc that fits)",
+     "ok": true,
+     "detail": "66.8 px above launch; 80 px target NOT MET - frame top limits it"
+    },
+    {
+     "what": "apex above landing on screen",
+     "ok": true,
+     "detail": "219 px above landing; apex frame 1548"
+    },
+    {
+     "what": "same landing spot; lands on frame 1558",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "everything after landing untouched (60 frames)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "shown from launch (hidden before)",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "what": "invisible before launch",
+     "ok": true,
+     "detail": "0.0001"
+    },
+    {
+     "what": "starts as a 3 % dot",
+     "ok": true,
+     "detail": "0.030"
+    },
+    {
+     "what": "grows every frame to the apex, ease-out",
+     "ok": true,
+     "detail": "[0.2964, 0.2425, 0.1886, 0.1347, 0.0808, 0.0269]"
+    },
+    {
+     "what": "100 % at the apex, never above (no overshoot)",
+     "ok": true,
+     "detail": "max 1.0000"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "A-RK-yacht",
+   "title": "\"yacht\" size-order card arcs out of the dictionary, grows from a dot, lands F1580 (unchanged)",
+   "apply_s": 0.761,
+   "verify_s": 3.059,
+   "touched": 12,
+   "stray": {},
+   "checks": [
+    {
+     "what": "whole element stays inside the frame top (no clipping)",
+     "ok": true,
+     "detail": "highest point 9 px from the top"
+    },
+    {
+     "what": "flight 16 frames 1564-1580 (old 1563-1580)",
+     "ok": true,
+     "detail": "screen [[46, 208], [82, 192], [119, 179], [156, 170], [193, 164], [231, 162], [269, 164], [307, 169], [346, 177], [384, 189], [421, 205], [459, 223], [496, 245], [533, 269], [569, 297], [605, 327], [640, 360]]"
+    },
+    {
+     "what": "sideways speed constant (2nd diff x ~0)",
+     "ok": true,
+     "detail": "3.6e-07"
+    },
+    {
+     "what": "screen-vertical = gravity (2nd diff y constant)",
+     "ok": true,
+     "detail": "g 0.0140 /frame^2"
+    },
+    {
+     "what": "height lift = gravity (2nd diff z constant)",
+     "ok": true,
+     "detail": "up vector (0.0, 1.0, 0.30000001192092896)"
+    },
+    {
+     "what": "apex above launch on screen (shared rule: >= 80 px, else highest arc that fits)",
+     "ok": true,
+     "detail": "45.5 px above launch; 80 px target NOT MET - frame top limits it"
+    },
+    {
+     "what": "apex above landing on screen",
+     "ok": true,
+     "detail": "198 px above landing; apex frame 1569"
+    },
+    {
+     "what": "same landing spot; lands on frame 1580",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "everything after landing untouched (60 frames)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "shown from launch (hidden before)",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "what": "invisible before launch",
+     "ok": true,
+     "detail": "0.0001"
+    },
+    {
+     "what": "starts as a 3 % dot",
+     "ok": true,
+     "detail": "0.030"
+    },
+    {
+     "what": "grows every frame to the apex, ease-out",
+     "ok": true,
+     "detail": "[0.3492, 0.2716, 0.194, 0.1164, 0.0388]"
+    },
+    {
+     "what": "100 % at the apex, never above (no overshoot)",
+     "ok": true,
+     "detail": "max 1.0000"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "A-RK-galleon",
+   "title": "\"galleon\" size-order card arcs out of the dictionary, grows from a dot, lands F1602 (unchanged)",
+   "apply_s": 0.785,
+   "verify_s": 2.941,
+   "touched": 13,
+   "stray": {},
+   "checks": [
+    {
+     "what": "whole element stays inside the frame top (no clipping)",
+     "ok": true,
+     "detail": "highest point 8 px from the top"
+    },
+    {
+     "what": "flight 16 frames 1586-1602 (old 1585-1602)",
+     "ok": true,
+     "detail": "screen [[85, 217], [138, 213], [191, 212], [244, 211], [298, 213], [351, 216], [405, 221], [459, 228], [513, 236], [566, 246], [620, 258], [673, 271], [726, 286], [778, 302], [831, 320], [882, 339], [933, 360]]"
+    },
+    {
+     "what": "sideways speed constant (2nd diff x ~0)",
+     "ok": true,
+     "detail": "2.4e-07"
+    },
+    {
+     "what": "screen-vertical = gravity (2nd diff y constant)",
+     "ok": true,
+     "detail": "g 0.0070 /frame^2"
+    },
+    {
+     "what": "height lift = gravity (2nd diff z constant)",
+     "ok": true,
+     "detail": "up vector (0.0, 1.0, 0.30000001192092896)"
+    },
+    {
+     "what": "apex above launch on screen (shared rule: >= 80 px, else highest arc that fits)",
+     "ok": true,
+     "detail": "5.1 px above launch; 80 px target NOT MET - frame top limits it"
+    },
+    {
+     "what": "apex above landing on screen",
+     "ok": true,
+     "detail": "149 px above landing; apex frame 1589"
+    },
+    {
+     "what": "same landing spot; lands on frame 1602",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "everything after landing untouched (60 frames)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "shown from launch (hidden before)",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "what": "invisible before launch",
+     "ok": true,
+     "detail": "0.0001"
+    },
+    {
+     "what": "starts as a 3 % dot",
+     "ok": true,
+     "detail": "0.030"
+    },
+    {
+     "what": "grows every frame to the apex, ease-out",
+     "ok": true,
+     "detail": "[0.5389, 0.3233, 0.1078]"
+    },
+    {
+     "what": "100 % at the apex, never above (no overshoot)",
+     "ok": true,
+     "detail": "max 1.0000"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "A-ERA",
+   "title": "\"c. 1600\" era ticket arcs out of the dictionary, grows from a dot, lands on \"era\" (F1792)",
+   "apply_s": 1.022,
+   "verify_s": 2.963,
+   "touched": 44,
+   "stray": {},
+   "checks": [
+    {
+     "what": "whole element stays inside the frame top (no clipping)",
+     "ok": true,
+     "detail": "highest point 65 px from the top"
+    },
+    {
+     "what": "flight 16 frames 1776-1792 (old 1752-1769)",
+     "ok": true,
+     "detail": "screen [[46, 208], [103, 188], [161, 170], [219, 155], [277, 141], [335, 129], [393, 119], [450, 111], [507, 105], [563, 101], [619, 99], [675, 99], [730, 100], [784, 104], [838, 109], [891, 116], [943, 124]]"
+    },
+    {
+     "what": "sideways speed constant (2nd diff x ~0)",
+     "ok": true,
+     "detail": "2.4e-07"
+    },
+    {
+     "what": "screen-vertical = gravity (2nd diff y constant)",
+     "ok": true,
+     "detail": "g 0.0075 /frame^2"
+    },
+    {
+     "what": "height lift = gravity (2nd diff z constant)",
+     "ok": true,
+     "detail": "up vector (0.0, 1.0, 0.30000001192092896)"
+    },
+    {
+     "what": "apex above launch on screen (shared rule: >= 80 px, else highest arc that fits)",
+     "ok": true,
+     "detail": "109.1 px above launch; 80 px target MET"
+    },
+    {
+     "what": "apex above landing on screen",
+     "ok": true,
+     "detail": "26 px above landing; apex frame 1787"
+    },
+    {
+     "what": "same landing spot; lands on frame 1792",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "everything after landing untouched (60 frames)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "shown from launch (hidden before)",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "what": "invisible before launch",
+     "ok": true,
+     "detail": "0.0001"
+    },
+    {
+     "what": "starts as a 3 % dot",
+     "ok": true,
+     "detail": "0.030"
+    },
+    {
+     "what": "grows every frame to the apex, ease-out",
+     "ok": true,
+     "detail": "[0.1683, 0.1523, 0.1363, 0.1202, 0.1042, 0.0882, 0.0721, 0.0561, 0.0401, 0.024, 0.008]"
+    },
+    {
+     "what": "100 % at the apex, never above (no overshoot)",
+     "ok": true,
+     "detail": "max 1.0000"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "B-4-in",
+   "title": "Counter \"4\" hops out of the printed 4, grows from a dot, lands F196 on \"four\"; tap-bounce 196-217 kept",
+   "apply_s": 0.734,
+   "verify_s": 2.962,
+   "touched": 5,
+   "stray": {},
+   "checks": [
+    {
+     "what": "whole element stays inside the frame top (no clipping)",
+     "ok": true,
+     "detail": "highest point 303 px from the top"
+    },
+    {
+     "what": "flight 16 frames 180-196 (old 175-196)",
+     "ok": true,
+     "detail": "screen [[572, 421], [572, 397], [571, 377], [571, 362], [570, 350], [570, 343], [570, 340], [570, 341], [570, 346], [570, 356], [570, 371], [570, 389], [570, 412], [571, 438], [571, 469], [572, 503], [572, 541]]"
+    },
+    {
+     "what": "sideways speed constant (2nd diff x ~0)",
+     "ok": true,
+     "detail": "0.0e+00"
+    },
+    {
+     "what": "screen-vertical = gravity (2nd diff y constant)",
+     "ok": true,
+     "detail": "g 0.0185 /frame^2"
+    },
+    {
+     "what": "height lift = gravity (2nd diff z constant)",
+     "ok": true,
+     "detail": "up vector (0.0, 1.0, 0.30000001192092896)"
+    },
+    {
+     "what": "apex above launch on screen (shared rule: >= 80 px, else highest arc that fits)",
+     "ok": true,
+     "detail": "81.2 px above launch; 80 px target MET"
+    },
+    {
+     "what": "apex above landing on screen",
+     "ok": true,
+     "detail": "201 px above landing; apex frame 186"
+    },
+    {
+     "what": "same landing spot; lands on frame 196",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "everything after landing untouched (60 frames)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "shown from launch (hidden before)",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "what": "invisible before launch",
+     "ok": true,
+     "detail": "0.0001"
+    },
+    {
+     "what": "starts as a 3 % dot",
+     "ok": true,
+     "detail": "0.030"
+    },
+    {
+     "what": "grows every frame to the apex, ease-out",
+     "ok": true,
+     "detail": "[0.2964, 0.2425, 0.1886, 0.1347, 0.0808, 0.0269]"
+    },
+    {
+     "what": "100 % at the apex, never above (no overshoot)",
+     "ok": true,
+     "detail": "max 1.0000"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "B-4-hop",
+   "title": "Counter \"4\" hops to the yacht label as one ballistic arc (16 frames, was a 45-frame slide), lands F357",
+   "apply_s": 0.753,
+   "verify_s": 2.909,
+   "touched": 3,
+   "stray": {},
+   "checks": [
+    {
+     "what": "whole element stays inside the frame top (no clipping)",
+     "ok": true,
+     "detail": "highest point 266 px from the top"
+    },
+    {
+     "what": "flight 16 frames 341-357 (old 313-357)",
+     "ok": true,
+     "detail": "screen [[572, 541], [581, 504], [591, 470], [600, 438], [610, 410], [620, 385], [630, 363], [640, 344], [650, 329], [660, 317], [669, 309], [679, 304], [689, 302], [699, 304], [708, 309], [718, 317], [727, 329]]"
+    },
+    {
+     "what": "sideways speed constant (2nd diff x ~0)",
+     "ok": true,
+     "detail": "6.0e-08"
+    },
+    {
+     "what": "screen-vertical = gravity (2nd diff y constant)",
+     "ok": true,
+     "detail": "g 0.0145 /frame^2"
+    },
+    {
+     "what": "height lift = gravity (2nd diff z constant)",
+     "ok": true,
+     "detail": "up vector (0.0, 1.0, 0.30000001192092896)"
+    },
+    {
+     "what": "apex above launch on screen (shared rule: >= 80 px, else highest arc that fits)",
+     "ok": true,
+     "detail": "238.9 px above launch; 80 px target MET"
+    },
+    {
+     "what": "apex above landing on screen",
+     "ok": true,
+     "detail": "27 px above landing; apex frame 353"
+    },
+    {
+     "what": "same landing spot; lands on frame 357",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "everything after landing untouched (60 frames)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "shown from launch (hidden before)",
+     "ok": true,
+     "detail": "[]"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "L-print-canoe",
+   "title": "ID | print canoe lands with Unit 1's three shrinking bounces (F57-76)",
+   "apply_s": 1.291,
+   "verify_s": 3.079,
+   "touched": 4,
+   "stray": {},
+   "checks": [
+    {
+     "what": "card was at rest through the bounce window (nothing else moves it)",
+     "ok": true,
+     "detail": "frames 57-76"
+    },
+    {
+     "what": "touches down on frames [57, 66, 72, 76] (Unit 1: C, +9, +15, +19)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "each hop is a gravity parabola (matches kit within 1e-6)",
+     "ok": true,
+     "detail": "err 1.9e-08"
+    },
+    {
+     "what": "hop peaks shrink 10g : 4.5g : 2g, as Unit 1 (one gravity)",
+     "ok": true,
+     "detail": "[0.0969, 0.0436, 0.0194]"
+    },
+    {
+     "what": "first hop 22.9 px on screen (Unit 1 measured 22.9 px)",
+     "ok": true,
+     "detail": "hops px [22.9, 10.6, 5.0]"
+    },
+    {
+     "what": "everything after the last contact untouched (60 frames)",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "L-print-yacht",
+   "title": "ID | print yacht lands with Unit 1's three shrinking bounces (F92-111)",
+   "apply_s": 1.273,
+   "verify_s": 2.943,
+   "touched": 4,
+   "stray": {},
+   "checks": [
+    {
+     "what": "card was at rest through the bounce window (nothing else moves it)",
+     "ok": true,
+     "detail": "frames 92-111"
+    },
+    {
+     "what": "touches down on frames [92, 101, 107, 111] (Unit 1: C, +9, +15, +19)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "each hop is a gravity parabola (matches kit within 1e-6)",
+     "ok": true,
+     "detail": "err 1.9e-08"
+    },
+    {
+     "what": "hop peaks shrink 10g : 4.5g : 2g, as Unit 1 (one gravity)",
+     "ok": true,
+     "detail": "[0.0995, 0.0448, 0.0199]"
+    },
+    {
+     "what": "first hop 22.9 px on screen (Unit 1 measured 22.9 px)",
+     "ok": true,
+     "detail": "hops px [22.9, 10.3, 4.6]"
+    },
+    {
+     "what": "everything after the last contact untouched (60 frames)",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "L-print-galleon",
+   "title": "ID | print galleon lands with Unit 1's three shrinking bounces (F126-145)",
+   "apply_s": 1.234,
+   "verify_s": 2.902,
+   "touched": 4,
+   "stray": {},
+   "checks": [
+    {
+     "what": "card was at rest through the bounce window (nothing else moves it)",
+     "ok": true,
+     "detail": "frames 126-145"
+    },
+    {
+     "what": "touches down on frames [126, 135, 141, 145] (Unit 1: C, +9, +15, +19)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "each hop is a gravity parabola (matches kit within 1e-6)",
+     "ok": true,
+     "detail": "err 1.9e-08"
+    },
+    {
+     "what": "hop peaks shrink 10g : 4.5g : 2g, as Unit 1 (one gravity)",
+     "ok": true,
+     "detail": "[0.0995, 0.0448, 0.0199]"
+    },
+    {
+     "what": "first hop 22.9 px on screen (Unit 1 measured 22.9 px)",
+     "ok": true,
+     "detail": "hops px [22.9, 10.3, 4.6]"
+    },
+    {
+     "what": "everything after the last contact untouched (60 frames)",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "L-Card-galleon",
+   "title": "B013 | Card galleon lands with Unit 1's three shrinking bounces (F724-743)",
+   "apply_s": 0.838,
+   "verify_s": 2.876,
+   "touched": 2,
+   "stray": {},
+   "checks": [
+    {
+     "what": "card was at rest through the bounce window (nothing else moves it)",
+     "ok": true,
+     "detail": "frames 724-743"
+    },
+    {
+     "what": "touches down on frames [724, 733, 739, 743] (Unit 1: C, +9, +15, +19)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "each hop is a gravity parabola (matches kit within 1e-6)",
+     "ok": true,
+     "detail": "err 2.9e-08"
+    },
+    {
+     "what": "hop peaks shrink 10g : 4.5g : 2g, as Unit 1 (one gravity)",
+     "ok": true,
+     "detail": "[0.1009, 0.0454, 0.0202]"
+    },
+    {
+     "what": "first hop 22.9 px on screen (Unit 1 measured 22.9 px)",
+     "ok": true,
+     "detail": "hops px [22.9, 10.3, 4.6]"
+    },
+    {
+     "what": "everything after the last contact untouched (60 frames)",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "L-Card-yacht",
+   "title": "B013 | Card yacht lands with Unit 1's three shrinking bounces (F754-773)",
+   "apply_s": 0.708,
+   "verify_s": 2.881,
+   "touched": 2,
+   "stray": {},
+   "checks": [
+    {
+     "what": "card was at rest through the bounce window (nothing else moves it)",
+     "ok": true,
+     "detail": "frames 754-773"
+    },
+    {
+     "what": "touches down on frames [754, 763, 769, 773] (Unit 1: C, +9, +15, +19)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "each hop is a gravity parabola (matches kit within 1e-6)",
+     "ok": true,
+     "detail": "err 2.9e-08"
+    },
+    {
+     "what": "hop peaks shrink 10g : 4.5g : 2g, as Unit 1 (one gravity)",
+     "ok": true,
+     "detail": "[0.1009, 0.0454, 0.0202]"
+    },
+    {
+     "what": "first hop 22.9 px on screen (Unit 1 measured 22.9 px)",
+     "ok": true,
+     "detail": "hops px [22.9, 10.3, 4.6]"
+    },
+    {
+     "what": "everything after the last contact untouched (60 frames)",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "L-Card-canoe",
+   "title": "B013 | Card canoe lands with Unit 1's three shrinking bounces (F793-812)",
+   "apply_s": 0.893,
+   "verify_s": 2.98,
+   "touched": 2,
+   "stray": {},
+   "checks": [
+    {
+     "what": "card was at rest through the bounce window (nothing else moves it)",
+     "ok": true,
+     "detail": "frames 793-812"
+    },
+    {
+     "what": "touches down on frames [793, 802, 808, 812] (Unit 1: C, +9, +15, +19)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "each hop is a gravity parabola (matches kit within 1e-6)",
+     "ok": true,
+     "detail": "err 2.9e-08"
+    },
+    {
+     "what": "hop peaks shrink 10g : 4.5g : 2g, as Unit 1 (one gravity)",
+     "ok": true,
+     "detail": "[0.1009, 0.0454, 0.0202]"
+    },
+    {
+     "what": "first hop 22.9 px on screen (Unit 1 measured 22.9 px)",
+     "ok": true,
+     "detail": "hops px [22.9, 10.3, 4.6]"
+    },
+    {
+     "what": "everything after the last contact untouched (60 frames)",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "L-canoe",
+   "title": "Rank | canoe lands with Unit 1's three shrinking bounces (F1558-1577)",
+   "apply_s": 0.761,
+   "verify_s": 2.975,
+   "touched": 2,
+   "stray": {},
+   "checks": [
+    {
+     "what": "card was at rest through the bounce window (nothing else moves it)",
+     "ok": true,
+     "detail": "frames 1558-1577"
+    },
+    {
+     "what": "touches down on frames [1558, 1567, 1573, 1577] (Unit 1: C, +9, +15, +19)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "each hop is a gravity parabola (matches kit within 1e-6)",
+     "ok": true,
+     "detail": "err 2.9e-08"
+    },
+    {
+     "what": "hop peaks shrink 10g : 4.5g : 2g, as Unit 1 (one gravity)",
+     "ok": true,
+     "detail": "[0.1009, 0.0454, 0.0202]"
+    },
+    {
+     "what": "first hop 22.9 px on screen (Unit 1 measured 22.9 px)",
+     "ok": true,
+     "detail": "hops px [22.9, 10.3, 4.6]"
+    },
+    {
+     "what": "everything after the last contact untouched (60 frames)",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "L-yacht",
+   "title": "Rank | yacht lands with Unit 1's three shrinking bounces (F1580-1599)",
+   "apply_s": 0.706,
+   "verify_s": 2.794,
+   "touched": 2,
+   "stray": {},
+   "checks": [
+    {
+     "what": "card was at rest through the bounce window (nothing else moves it)",
+     "ok": true,
+     "detail": "frames 1580-1599"
+    },
+    {
+     "what": "touches down on frames [1580, 1589, 1595, 1599] (Unit 1: C, +9, +15, +19)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "each hop is a gravity parabola (matches kit within 1e-6)",
+     "ok": true,
+     "detail": "err 2.9e-08"
+    },
+    {
+     "what": "hop peaks shrink 10g : 4.5g : 2g, as Unit 1 (one gravity)",
+     "ok": true,
+     "detail": "[0.1009, 0.0454, 0.0202]"
+    },
+    {
+     "what": "first hop 22.9 px on screen (Unit 1 measured 22.9 px)",
+     "ok": true,
+     "detail": "hops px [22.9, 10.3, 4.6]"
+    },
+    {
+     "what": "everything after the last contact untouched (60 frames)",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "L-galleon",
+   "title": "Rank | galleon lands with Unit 1's three shrinking bounces (F1602-1621)",
+   "apply_s": 0.692,
+   "verify_s": 3.017,
+   "touched": 2,
+   "stray": {},
+   "checks": [
+    {
+     "what": "card was at rest through the bounce window (nothing else moves it)",
+     "ok": true,
+     "detail": "frames 1602-1621"
+    },
+    {
+     "what": "touches down on frames [1602, 1611, 1617, 1621] (Unit 1: C, +9, +15, +19)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "each hop is a gravity parabola (matches kit within 1e-6)",
+     "ok": true,
+     "detail": "err 2.9e-08"
+    },
+    {
+     "what": "hop peaks shrink 10g : 4.5g : 2g, as Unit 1 (one gravity)",
+     "ok": true,
+     "detail": "[0.1009, 0.0454, 0.0202]"
+    },
+    {
+     "what": "first hop 22.9 px on screen (Unit 1 measured 22.9 px)",
+     "ok": true,
+     "detail": "hops px [22.9, 10.3, 4.6]"
+    },
+    {
+     "what": "everything after the last contact untouched (60 frames)",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "L-Era-ticket",
+   "title": "B017 | Era ticket lands with Unit 1's three shrinking bounces (F1792-1811)",
+   "apply_s": 0.823,
+   "verify_s": 3.095,
+   "touched": 2,
+   "stray": {},
+   "checks": [
+    {
+     "what": "card was at rest through the bounce window (nothing else moves it)",
+     "ok": true,
+     "detail": "frames 1792-1811"
+    },
+    {
+     "what": "touches down on frames [1792, 1801, 1807, 1811] (Unit 1: C, +9, +15, +19)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "each hop is a gravity parabola (matches kit within 1e-6)",
+     "ok": true,
+     "detail": "err 5.8e-08"
+    },
+    {
+     "what": "hop peaks shrink 10g : 4.5g : 2g, as Unit 1 (one gravity)",
+     "ok": true,
+     "detail": "[0.0952, 0.0428, 0.019]"
+    },
+    {
+     "what": "first hop 22.9 px on screen (Unit 1 measured 22.9 px)",
+     "ok": true,
+     "detail": "hops px [22.9, 10.3, 4.6]"
+    },
+    {
+     "what": "everything after the last contact untouched (60 frames)",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "X1",
+   "title": "Exit by shrink (was fade 419-455): Assignment | canoe, Assignment | yacht, Assignment | galleon, B010 | Carry the four, Name tag | brass eye, Name tag | linen loop, B010 | Match the lookup",
+   "apply_s": 1.96,
+   "verify_s": 3.026,
+   "touched": 53,
+   "stray": {},
+   "checks": [
+    {
+     "what": "shrinks 1 -> 0 over 14 frames (Unit 1), F430-444, ease in-out",
+     "ok": true,
+     "detail": "6 assets shrink (1 already gone)"
+    },
+    {
+     "what": "no alpha fade left: fully opaque until hidden",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "what": "hidden after the old fade end as before",
+     "ok": true,
+     "detail": "35 objects"
+    },
+    {
+     "what": "gone before it is hidden (shrink ends <= old fade end)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "scale untouched outside the exit (all earlier motion kept)",
+     "ok": true,
+     "detail": "{}"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "X2",
+   "title": "Exit by shrink (was fade 1037-1063): B013 | Card canoe",
+   "apply_s": 0.488,
+   "verify_s": 2.813,
+   "touched": 10,
+   "stray": {},
+   "checks": [
+    {
+     "what": "shrinks 1 -> 0 over 14 frames (Unit 1), F1043-1057, ease in-out",
+     "ok": true,
+     "detail": "1 assets shrink (0 already gone)"
+    },
+    {
+     "what": "no alpha fade left: fully opaque until hidden",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "what": "hidden after the old fade end as before",
+     "ok": true,
+     "detail": "7 objects"
+    },
+    {
+     "what": "gone before it is hidden (shrink ends <= old fade end)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "scale untouched outside the exit (all earlier motion kept)",
+     "ok": true,
+     "detail": "{}"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "X3",
+   "title": "Exit by shrink (was fade 1228-1260): B013 | Card yacht, B013 | Card galleon, B015 | anything plaque, B015 | Composing tip",
+   "apply_s": 0.958,
+   "verify_s": 2.78,
+   "touched": 39,
+   "stray": {},
+   "checks": [
+    {
+     "what": "shrinks 1 -> 0 over 14 frames (Unit 1), F1237-1251, ease in-out",
+     "ok": true,
+     "detail": "3 assets shrink (1 already gone)"
+    },
+    {
+     "what": "no alpha fade left: fully opaque until hidden",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "what": "hidden after the old fade end as before",
+     "ok": true,
+     "detail": "30 objects"
+    },
+    {
+     "what": "gone before it is hidden (shrink ends <= old fade end)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "scale untouched outside the exit (all earlier motion kept)",
+     "ok": true,
+     "detail": "{}"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "X4",
+   "title": "Exit by shrink (was fade 1434-1469): B013 | Folding rule, B015 | 4 to 8",
+   "apply_s": 2.924,
+   "verify_s": 3.051,
+   "touched": 136,
+   "stray": {},
+   "checks": [
+    {
+     "what": "shrinks 1 -> 0 over 14 frames (Unit 1), F1444-1458, ease in-out",
+     "ok": true,
+     "detail": "2 assets shrink (0 already gone)"
+    },
+    {
+     "what": "no alpha fade left: fully opaque until hidden",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "what": "hidden after the old fade end as before",
+     "ok": true,
+     "detail": "130 objects"
+    },
+    {
+     "what": "gone before it is hidden (shrink ends <= old fade end)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "scale untouched outside the exit (all earlier motion kept)",
+     "ok": true,
+     "detail": "{}"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "X5",
+   "title": "Exit by shrink (was fade 1704-1721): B016 | Right means larger",
+   "apply_s": 0.393,
+   "verify_s": 2.893,
+   "touched": 10,
+   "stray": {},
+   "checks": [
+    {
+     "what": "shrinks 1 -> 0 over 14 frames (Unit 1), F1706-1720, ease in-out",
+     "ok": true,
+     "detail": "1 assets shrink (0 already gone)"
+    },
+    {
+     "what": "no alpha fade left: fully opaque until hidden",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "what": "hidden after the old fade end as before",
+     "ok": true,
+     "detail": "7 objects"
+    },
+    {
+     "what": "gone before it is hidden (shrink ends <= old fade end)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "scale untouched outside the exit (all earlier motion kept)",
+     "ok": true,
+     "detail": "{}"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "X6",
+   "title": "Exit by shrink (was fade 2269-2281): B019 | Recall the tag",
+   "apply_s": 0.607,
+   "verify_s": 2.982,
+   "touched": 17,
+   "stray": {},
+   "checks": [
+    {
+     "what": "shrinks 1 -> 0 over 14 frames (Unit 1), F2267-2281, ease in-out",
+     "ok": true,
+     "detail": "1 assets shrink (0 already gone)"
+    },
+    {
+     "what": "no alpha fade left: fully opaque until hidden",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "what": "hidden after the old fade end as before",
+     "ok": true,
+     "detail": "14 objects"
+    },
+    {
+     "what": "gone before it is hidden (shrink ends <= old fade end)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "scale untouched outside the exit (all earlier motion kept)",
+     "ok": true,
+     "detail": "{}"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "X7",
+   "title": "Exit by shrink (was fade 2464-2481): B016 | Qualitative size",
+   "apply_s": 0.377,
+   "verify_s": 2.875,
+   "touched": 10,
+   "stray": {},
+   "checks": [
+    {
+     "what": "shrinks 1 -> 0 over 14 frames (Unit 1), F2466-2480, ease in-out",
+     "ok": true,
+     "detail": "1 assets shrink (0 already gone)"
+    },
+    {
+     "what": "no alpha fade left: fully opaque until hidden",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "what": "hidden after the old fade end as before",
+     "ok": true,
+     "detail": "7 objects"
+    },
+    {
+     "what": "gone before it is hidden (shrink ends <= old fade end)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "scale untouched outside the exit (all earlier motion kept)",
+     "ok": true,
+     "detail": "{}"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "P",
+   "title": "Pauses to researched values (picture keys remapped)",
+   "apply_s": 0.38,
+   "verify_s": 10.435,
+   "checks": [
+    {
+     "what": "-10 frames after F2700: B020->B021 after \"...independently?\" 1.94 s -> 1.60 s (rhetorical question)",
+     "ok": true,
+     "detail": "still across the edit point"
+    },
+    {
+     "what": "-5 frames after F2445: B019->B020 idea shift 1.67 s -> 1.50 s",
+     "ok": true,
+     "detail": "still across the edit point"
+    },
+    {
+     "what": "+15 frames after F2182: B018->B019 \"...about size.\" -> \"So one number...\" 0.70 s -> 1.20 s (summary / idea shift)",
+     "ok": true,
+     "detail": "still across the edit point"
+    },
+    {
+     "what": "-9 frames after F1900: B017->B018 after \"...to show that?\" 1.89 s -> 1.59 s (question)",
+     "ok": true,
+     "detail": "still across the edit point"
+    },
+    {
+     "what": "-70 frames after F1355: B015->B016 section shift 3.83 s -> 1.50 s (removes a 2.3 s still hold)",
+     "ok": true,
+     "detail": "still across the edit point"
+    },
+    {
+     "what": "+16 frames after F1020: B014->B015 after \"...about canoes?\" 1.07 s -> 1.61 s (rhetorical question)",
+     "ok": true,
+     "detail": "still across the edit point"
+    },
+    {
+     "what": "+16 frames after F775: B013->B014 after \"...twice a yacht?\" 1.08 s -> 1.61 s (rhetorical question)",
+     "ok": true,
+     "detail": "still across the edit point"
+    },
+    {
+     "what": "+13 frames after F575: B012->B013 after \"...meanings of the words?\" 1.18 s -> 1.62 s (question)",
+     "ok": true,
+     "detail": "still across the edit point"
+    },
+    {
+     "what": "new length 2748 frames (-34)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "what": "every curve value preserved under the remap (all surviving frames)",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "what": "markers",
+     "ok": true,
+     "detail": "{\"B009\": 1, \"B010\": 168, \"B011\": 311, \"B012\": 415, \"B013\": 572, \"B014\": 820, \"B015\": 1080, \"B016\": 1444, \"B017\": 1695, \"B018\": 1910, \"B019\": 2164, \"B020\": 2460, \"B021\": 2705}"
+    }
+   ],
+   "ok": true
+  }
+ ],
+ "pauses": [
+  [
+   575,
+   13,
+   "B012->B013 after \"...meanings of the words?\" 1.18 s -> 1.62 s (question)"
+  ],
+  [
+   775,
+   16,
+   "B013->B014 after \"...twice a yacht?\" 1.08 s -> 1.61 s (rhetorical question)"
+  ],
+  [
+   1020,
+   16,
+   "B014->B015 after \"...about canoes?\" 1.07 s -> 1.61 s (rhetorical question)"
+  ],
+  [
+   1355,
+   -70,
+   "B015->B016 section shift 3.83 s -> 1.50 s (removes a 2.3 s still hold)"
+  ],
+  [
+   1900,
+   -9,
+   "B017->B018 after \"...to show that?\" 1.89 s -> 1.59 s (question)"
+  ],
+  [
+   2182,
+   15,
+   "B018->B019 \"...about size.\" -> \"So one number...\" 0.70 s -> 1.20 s (summary / idea shift)"
+  ],
+  [
+   2445,
+   -5,
+   "B019->B020 idea shift 1.67 s -> 1.50 s"
+  ],
+  [
+   2700,
+   -10,
+   "B020->B021 after \"...independently?\" 1.94 s -> 1.60 s (rhetorical question)"
+  ]
+ ],
+ "frame_end": 2748,
+ "flights": {
+  "ID | print canoe": {
+   "L": 41,
+   "C": 57,
+   "rise_px": 81.6,
+   "met": true,
+   "g": 0.0145,
+   "top_px": 76.6
+  },
+  "ID | print yacht": {
+   "L": 76,
+   "C": 92,
+   "rise_px": 81.4,
+   "met": true,
+   "g": 0.016,
+   "top_px": 34.1
+  },
+  "ID | print galleon": {
+   "L": 110,
+   "C": 126,
+   "rise_px": 54.7,
+   "met": false,
+   "g": 0.0125,
+   "top_px": 6.2
+  },
+  "B013 | Card galleon": {
+   "L": 708,
+   "C": 724,
+   "rise_px": 9.8,
+   "met": false,
+   "g": 0.008,
+   "top_px": 8.1
+  },
+  "B013 | Card yacht": {
+   "L": 738,
+   "C": 754,
+   "rise_px": 49.0,
+   "met": false,
+   "g": 0.0145,
+   "top_px": 7.2
+  },
+  "B013 | Card canoe": {
+   "L": 777,
+   "C": 793,
+   "rise_px": 56.0,
+   "met": false,
+   "g": 0.0155,
+   "top_px": 8.9
+  },
+  "Rank | canoe": {
+   "L": 1542,
+   "C": 1558,
+   "rise_px": 66.8,
+   "met": false,
+   "g": 0.017,
+   "top_px": 9.5
+  },
+  "Rank | yacht": {
+   "L": 1564,
+   "C": 1580,
+   "rise_px": 45.5,
+   "met": false,
+   "g": 0.014,
+   "top_px": 9.3
+  },
+  "Rank | galleon": {
+   "L": 1586,
+   "C": 1602,
+   "rise_px": 5.1,
+   "met": false,
+   "g": 0.007,
+   "top_px": 8.4
+  },
+  "B017 | Era ticket": {
+   "L": 1776,
+   "C": 1792,
+   "rise_px": 109.1,
+   "met": true,
+   "g": 0.0075,
+   "top_px": 64.5
+  },
+  "B010 | Carry the four": {
+   "L": 341,
+   "C": 357,
+   "rise_px": 238.9,
+   "met": true,
+   "g": 0.0145,
+   "top_px": 265.8
+  }
+ },
+ "bounces": {
+  "ID | print canoe": {
+   "C": 57,
+   "g": 0.009693088009953499,
+   "hop_px": [
+    22.9,
+    10.6,
+    5.0
+   ]
+  },
+  "ID | print yacht": {
+   "C": 92,
+   "g": 0.009953407570719719,
+   "hop_px": [
+    22.9,
+    10.3,
+    4.6
+   ]
+  },
+  "ID | print galleon": {
+   "C": 126,
+   "g": 0.009953407570719719,
+   "hop_px": [
+    22.9,
+    10.3,
+    4.6
+   ]
+  },
+  "B013 | Card galleon": {
+   "C": 724,
+   "g": 0.010094698145985605,
+   "hop_px": [
+    22.9,
+    10.3,
+    4.6
+   ]
+  },
+  "B013 | Card yacht": {
+   "C": 754,
+   "g": 0.010094698145985605,
+   "hop_px": [
+    22.9,
+    10.3,
+    4.6
+   ]
+  },
+  "B013 | Card canoe": {
+   "C": 793,
+   "g": 0.010094698145985605,
+   "hop_px": [
+    22.9,
+    10.3,
+    4.6
+   ]
+  },
+  "Rank | canoe": {
+   "C": 1558,
+   "g": 0.010094698145985605,
+   "hop_px": [
+    22.9,
+    10.3,
+    4.6
+   ]
+  },
+  "Rank | yacht": {
+   "C": 1580,
+   "g": 0.010094698145985605,
+   "hop_px": [
+    22.9,
+    10.3,
+    4.6
+   ]
+  },
+  "Rank | galleon": {
+   "C": 1602,
+   "g": 0.010094698145985605,
+   "hop_px": [
+    22.9,
+    10.3,
+    4.6
+   ]
+  },
+  "B017 | Era ticket": {
+   "C": 1792,
+   "g": 0.009518757089972494,
+   "hop_px": [
+    22.9,
+    10.3,
+    4.6
+   ]
+  }
+ },
+ "exits": [
+  {
+   "assets": [
+    "Assignment | canoe",
+    "Assignment | yacht",
+    "Assignment | galleon",
+    "B010 | Carry the four",
+    "Name tag | brass eye",
+    "Name tag | linen loop",
+    "B010 | Match the lookup"
+   ],
+   "cut13_exit": "fade 419-455",
+   "v1_exit": "shrink 430-444",
+   "reason": "Word ID cards, counter \"4\" and name tag are single props that arrived by growing from a dot: shrinking back mirrors the entrance, and matches Unit 1 (words, numbers, card all shrink).",
+   "fade_objects": 35
+  },
+  {
+   "assets": [
+    "B013 | Card canoe"
+   ],
+   "cut13_exit": "fade 1037-1063",
+   "v1_exit": "shrink 1043-1057",
+   "reason": "Single word card leaving alone: shrink, same as the word cards before and after it.",
+   "fade_objects": 7
+  },
+  {
+   "assets": [
+    "B013 | Card yacht",
+    "B013 | Card galleon",
+    "B015 | anything plaque",
+    "B015 | Composing tip"
+   ],
+   "cut13_exit": "fade 1228-1260",
+   "v1_exit": "shrink 1237-1251",
+   "reason": "Word cards and their plaque: shrink, consistent with X1 and X2 (no mixing within a few seconds).",
+   "fade_objects": 30
+  },
+  {
+   "assets": [
+    "B013 | Folding rule",
+    "B015 | 4 to 8"
+   ],
+   "cut13_exit": "fade 1434-1469",
+   "v1_exit": "shrink 1444-1458",
+   "reason": "The folding rule with its \"twice\" tag and ink link is one solid prop: it shrinks as one piece into its centre; the \"4 to 8\" bracket shrinks into its own base.",
+   "fade_objects": 130
+  },
+  {
+   "assets": [
+    "B016 | Right means larger"
+   ],
+   "cut13_exit": "fade 1704-1721",
+   "v1_exit": "shrink 1706-1720",
+   "reason": "The arrow grew out of its tail; it shrinks back into its tail (Unit 1 diagram precedent: shrink).",
+   "fade_objects": 7
+  },
+  {
+   "assets": [
+    "B019 | Recall the tag"
+   ],
+   "cut13_exit": "fade 2269-2281",
+   "v1_exit": "shrink 2267-2281",
+   "reason": "Tag and its hook: shrink, because the stops right beside it shrink at the same moment (F2277): one exit type, not two.",
+   "fade_objects": 14
+  },
+  {
+   "assets": [
+    "B016 | Qualitative size"
+   ],
+   "cut13_exit": "fade 2464-2481",
+   "v1_exit": "shrink 2466-2480",
+   "reason": "The \"smaller - SIZE - larger\" guide grew in from 0 (F1600-1619); it shrinks back the same way, like Unit 1 words.",
+   "fade_objects": 7
+  }
+ ]
+}
