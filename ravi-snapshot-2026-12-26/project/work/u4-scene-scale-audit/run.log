@@ -1,0 +1,72 @@
+reference_chunks 6
+census keys 1516 judged 1168 named_unjudged 348 sum 1516 difference 0
+families arrow 68 boat 4 card 40 grid 121 near-miss 43 other 563 workshop 677
+verdicts FAIL-SCALE 30 FAIL-SCALE-ANISO 21 NAMED-NEW 317 NEVER-DRAWN 160 PASS 800 RIG 188
+named_unjudged_reasons NEVER-DRAWN 160 RIG 188
+near-miss 43 named: B004 | Prompt card; Map pin | longship; Map pin | houseboat; Ink | HOUSEBOAT; Leader | houseboat; Leader thread | houseboat; Map pin | speedboat; Ink | SPEEDBOAT; B035 | Speedboat coordinates; B039 | Fine leader speedboat; Filament | speedboat; B039 | Fine leader houseboat; Filament | houseboat; B039 | Vertical projection longship; B039 | Drop longship; B039 | Drop longship.001; B039 | Drop longship.002; B039 | Drop longship.003; B039 | Drop longship.004; B039 | Drop longship.005; B039 | Drop longship.006; B039 | Drop longship.007; B039 | Drop longship.008; B039 | Drop longship.009; B039 | Drop longship.010; B039 | Drop longship.011; B039 | Drop longship.012; B039 | Drop longship.013; B039 | Fine leader longship; B036 | Speedboat coordinates; B037 | Lift speedboat; Model | speedboat; B037 | Lift houseboat; Model | houseboat; Ink | LONGSHIP; Filament | longship; Clear plate | Rim | longship; Clear plate | Glaze | longship; Clear plate | Ink | LONGSHIP; Clear plate | Filament | longship
+family boat      keys 4 judged 4 pass 0 fail 2 new 2 ratio_n 6 ratio_med 1.3552 ratio_min 1.3388 ratio_max 1.3716 wdim_max_med 0.4765 wdim_max_min 0.4600 wdim_max_max 0.5020
+family card      keys 40 judged 27 pass 15 fail 10 new 2 ratio_n 111 ratio_med 0.9703 ratio_min 0.8211 ratio_max 1.0000 wdim_max_med 0.6917 wdim_max_min 0.4867 wdim_max_max 0.9026
+family arrow     keys 68 judged 29 pass 0 fail 12 new 17 ratio_n 144 ratio_med 1.0000 ratio_min 0.6056 ratio_max 2.6588 wdim_max_med 0.1740 wdim_max_min 0.1540 wdim_max_max 1.3906
+family grid      keys 121 judged 104 pass 27 fail 4 new 73 ratio_n 114 ratio_med 1.0000 ratio_min 0.0182 ratio_max 2.0397 wdim_max_med 3.2900 wdim_max_min 0.0350 wdim_max_max 6.7200
+family workshop  keys 677 judged 648 pass 648 fail 0 new 0 ratio_n 1998 ratio_med 1.0000 ratio_min 1.0000 ratio_max 1.0000 wdim_max_med 0.6241 wdim_max_min 0.0460 wdim_max_max 20.0000
+family near-miss keys 43 judged 24 pass 2 fail 5 new 17 ratio_n 33 ratio_med 1.0000 ratio_min 1.0000 ratio_max 5.6791 wdim_max_med 0.0354 wdim_max_min 0.0354 wdim_max_max 2.2177
+family other     keys 563 judged 332 pass 108 fail 18 new 206 ratio_n 438 ratio_med 1.0000 ratio_min 0.0678 ratio_max 5.7357 wdim_max_med 0.0522 wdim_max_min 0.0208 wdim_max_max 4.8500
+FAIL B035 | Copper line family other drawn 46 ratio 1.0000 5.7357 0.0678
+FAIL Fleet | Houseboat family boat drawn 258 ratio 1.3388 1.3388 1.3388
+FAIL Fleet | Speedboat family boat drawn 321 ratio 1.3716 1.3716 1.3716
+FAIL Focus ring family grid drawn 54 ratio 2.0396 2.0396 0.0184
+FAIL Focus ring#2 family grid drawn 54 ratio 2.0396 2.0396 0.0184
+FAIL Focus ring.001 family grid drawn 53 ratio 2.0397 2.0397 0.0182
+FAIL Focus ring.001#2 family grid drawn 53 ratio 2.0397 2.0397 0.0182
+FAIL Focus ring.002 family other drawn 429 ratio 1.5321 1.5321 1.5321
+FAIL Focus ring.002#2 family other drawn 429 ratio 1.5321 1.5321 1.5321
+FAIL Focus ring.003 family other drawn 429 ratio 1.6870 1.5336 1.5336
+FAIL Focus ring.003#2 family other drawn 429 ratio 1.6870 1.5336 1.5336
+FAIL Glaze | canoe family card drawn 1405 ratio 0.9454 0.9454 0.9454
+FAIL Glaze | coracle family card drawn 1405 ratio 0.9231 0.9231 0.9231
+FAIL Glaze | hovercraft family card drawn 1375 ratio 0.8211 0.8211 0.8211
+FAIL Glaze | runabout family card drawn 1405 ratio 0.8469 0.8469 0.8469
+FAIL Glaze | yacht family card drawn 1375 ratio 0.8818 0.8818 0.8818
+FAIL Ink | , family other drawn 519 ratio 0.6634 0.6634 0.6634
+FAIL Ink | ,#2 family other drawn 519 ratio 0.6634 0.6634 0.6634
+FAIL Ink | 4 family other drawn 157 ratio 1.2321 1.2321 1.2321
+FAIL Ink | 4#2 family other drawn 157 ratio 1.2321 1.2321 1.2321
+FAIL Ink | HOUSEBOAT family near-miss drawn 1962 ratio 1.1695 1.1695 1.1695
+FAIL Ink | HOUSEBOAT#2 family near-miss drawn 1962 ratio 1.1695 1.1695 1.1695
+FAIL Ink | SPEEDBOAT family near-miss drawn 1962 ratio 1.1820 1.1820 1.1820
+FAIL Ink | SPEEDBOAT#2 family near-miss drawn 1962 ratio 1.1820 1.1820 1.1820
+FAIL Ink | [ family other drawn 519 ratio 0.6207 0.6207 0.6207
+FAIL Ink | [#2 family other drawn 519 ratio 0.6207 0.6207 0.6207
+FAIL Ink | ] family other drawn 519 ratio 0.6207 0.6207 0.6207
+FAIL Ink | ]#2 family other drawn 519 ratio 0.6207 0.6207 0.6207
+FAIL Leader thread | carrack family other drawn 16 ratio 1.0000 1.9122 1.0000
+FAIL Leader thread | houseboat family near-miss drawn 46 ratio 1.0000 5.6791 1.0000
+FAIL Photo | Full frame family other drawn 84 ratio 0.7694 0.7694 0.7694
+FAIL Photo | paper family other drawn 84 ratio 0.7694 0.7694 0.7694
+FAIL Photo | rim family other drawn 84 ratio 0.7694 0.7694 0.7694
+FAIL Porcelain pin.002 family other drawn 429 ratio 1.5321 1.5321 1.5321
+FAIL Rim | canoe family card drawn 1405 ratio 0.9454 0.9454 0.9454
+FAIL Rim | coracle family card drawn 1405 ratio 0.9231 0.9231 0.9231
+FAIL Rim | hovercraft family card drawn 1375 ratio 0.8211 0.8211 0.8211
+FAIL Rim | runabout family card drawn 1405 ratio 0.8469 0.8469 0.8469
+FAIL Rim | yacht family card drawn 1375 ratio 0.8818 0.8818 0.8818
+FAIL Shaft | canoe family arrow drawn 1962 ratio 0.8781 0.6960 1.0248
+FAIL Shaft | carrack family arrow drawn 1962 ratio 0.8088 0.7063 1.2637
+FAIL Shaft | coracle family arrow drawn 1962 ratio 0.9607 0.7822 0.9896
+FAIL Shaft | galleon family arrow drawn 1962 ratio 0.6056 0.7278 1.3906
+FAIL Shaft | houseboat family arrow drawn 1962 ratio 2.6588 1.6300 0.9370
+FAIL Shaft | hovercraft family arrow drawn 1962 ratio 0.8831 1.0473 1.2897
+FAIL Shaft | kayak family arrow drawn 1962 ratio 0.8687 0.6886 1.1559
+FAIL Shaft | longship family arrow drawn 1962 ratio 1.1355 0.7116 1.2924
+FAIL Shaft | runabout family arrow drawn 1962 ratio 0.9728 0.9964 1.2335
+FAIL Shaft | speedboat family arrow drawn 1962 ratio 2.1270 1.3040 1.2174
+FAIL Shaft | trireme family arrow drawn 1962 ratio 1.5032 1.0000 0.8182
+FAIL Shaft | yacht family arrow drawn 1962 ratio 0.8473 1.0047 1.3497
+fail_total 51
+common_counterpart 948 ratio_axes 2844 ratio_median 1.0000 within_tol_axes 2639
+arrow_head_rigs_empty 13
+arrow_heads 16 head_len_med 0.1540 head_base_med 0.1320 shafts 13 shaft_d_med 0.0179 shaft_len_med 1.2174 head_len_over_shaft_d 8.5866
+grid_extent_members 121 lo -2.9690 -2.6310 0.0840 hi 3.1690 1.4710 1.3930 span 6.1380 4.1020 1.3090
+world_extent_members 1168 lo -8.8350 -3.6807 -3.0500 hi 8.8350 6.1600 3.8063 span 17.6700 9.8407 6.8563
+unit_scale_settings_found 0  verdict NAMED-ABSENT
+csv_rows 1516

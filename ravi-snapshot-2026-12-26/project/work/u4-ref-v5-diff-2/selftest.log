@@ -1,0 +1,7 @@
+selftest eased 1.1 u / 20 f (v5 travel, one segment)   max|d2p| 0.0149  -> pass (want pass)
+selftest eased 0.5 u / 12 f                            max|d2p| 0.0174  -> pass (want pass)
+selftest v3-shaped snap 0.0609 x4                      max|d2p| 0.0609  -> fail (want fail)
+selftest linear launch 0.025 u/frame from rest         max|d2p| 0.0250  -> fail (want fail)
+selftest 90-degree direction snap at constant 0.015    max|d2p| 0.0212  -> fail (want fail)
+selftest OK
+rc=0

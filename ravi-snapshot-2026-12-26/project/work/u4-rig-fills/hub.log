@@ -1,0 +1,3 @@
+hub [0.1, -0.58, 0.1442] floor 0.083 max r 0.0612 in max 12 lifted-only ['cutter'] equals U3 hub True
+z axis (v3 asset as it stands) on hub xy True base [0.1, -0.58, 0.102] tip z 2.58
+plane lift [[129, 190]] delta 1.264

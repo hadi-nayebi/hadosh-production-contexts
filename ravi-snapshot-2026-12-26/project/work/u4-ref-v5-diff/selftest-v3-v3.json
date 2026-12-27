@@ -1,0 +1,38 @@
+{
+ "a": {
+  "dir": "unit4-build/dump",
+  "label": "v3",
+  "source": "/home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v3.blend",
+  "sha": "e6ecc3aafe98557c0d0aa69472a14cc98b487729cd687cd3354fb0f38dc24901"
+ },
+ "b": {
+  "dir": "unit4-build/dump",
+  "label": "v3",
+  "source": "/home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v3.blend",
+  "sha": "e6ecc3aafe98557c0d0aa69472a14cc98b487729cd687cd3354fb0f38dc24901",
+  "sha_after": "e6ecc3aafe98557c0d0aa69472a14cc98b487729cd687cd3354fb0f38dc24901"
+ },
+ "frames": 1962,
+ "tol": {
+  "t": 0.001,
+  "basis": 0.001,
+  "col": 0.001,
+  "ch": 0.0001
+ },
+ "n_common": 1516,
+ "only_a": [],
+ "only_b": [],
+ "n_channels_common": 1016,
+ "channels_only_a": [],
+ "channels_only_b": [],
+ "camera": {
+  "key": "Camera | Wide \u2192 Tray",
+  "max_t": 0.0,
+  "max_b": 0.0
+ },
+ "n_keys_differ": 0,
+ "n_keys_differ_visible": 0,
+ "families": [],
+ "keys": [],
+ "channels": []
+}

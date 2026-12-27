@@ -1,0 +1,12 @@
+dump objects 1376
+groups total 1376 deleted 100 excluded 141 kept 1135 INDEX kept 1135
+kept split static_set 636 dictionary 39 u4_props 459 camera 1
+U4-ASSETS groups.json members 459
+layout objects 1132 = kept 1135 - dropped 3 -> True
+layout names not in dump 0 []
+anim channels 565 static 284 look 403 decimated 53 hide objects 408 always_visible 711 always_hidden 13
+decisions dispositions {'spec': 31, 'pending': 18, 'kit': 26, 'declared': 5, 'none': 4}
+intended differences 29
+boats_map rows 13 cutter rows 1
+owned TODO rows 21 {'LOCK-U3': 1, 'U4-RIG-FILLS': 14, 'ROUNDTRIP': 2, 'U4-GEN-INPUTS': 1, 'U4-PHOTO-C2': 2, 'U4-COMPARE-GATE-AUDIO': 1}
+census source 1376 judged 1376 named_unjudged 0

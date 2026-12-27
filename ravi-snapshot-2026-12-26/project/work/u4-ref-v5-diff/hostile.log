@@ -1,0 +1,6 @@
+== probe missing label
+FileNotFoundError: [Errno 2] No such file or directory: '/home/hatch/workspace/projects/section-zero-blender/unit4-build/dump/v9.json'
+== probe frame-count mismatch (Unit 3 v6 dump 4084 f vs U4 v3 1962 f)
+AssertionError: (4084, 1962)
+== probe self v3 vs v3
+selftest keys_differ 0 channels_differ 0

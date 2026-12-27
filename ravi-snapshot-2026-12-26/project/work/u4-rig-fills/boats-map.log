@@ -1,0 +1,15 @@
+canoe      angle  146.194845 length 1.067013 pin r 1.086013 (az spread 5.9e-06, first f1)
+carrack    angle   42.025330 length 1.098320 pin r 1.117320 (az spread 6.5e-06, first f1)
+coracle    angle  169.656408 length 1.039197 pin r 1.058197 (az spread 2.4e-06, first f1)
+cutter     angle  -62.512830 length 0.800950 pin r 0.819950 (az spread 1.6e-04, first f566)
+galleon    angle   25.962517 length 1.426922 pin r 1.445921 (az spread 3.3e-06, first f1)
+houseboat  angle  -70.992602 length 0.800950 pin r 0.819950 (az spread 6.8e-06, first f1)
+hovercraft angle  -33.805148 length 1.356263 pin r 1.375263 (az spread 1.0e-05, first f1)
+kayak      angle  137.937323 length 1.095111 pin r 1.114111 (az spread 6.8e-06, first f1)
+longship   angle  116.535622 length 0.851725 pin r 0.870725 (az spread 3.9e-06, first f1)
+runabout   angle -152.020529 length 1.249237 pin r 1.268237 (az spread 6.1e-06, first f1)
+speedboat  angle  -63.553048 length 0.795399 pin r 0.814399 (az spread 1.0e-05, first f1)
+trireme    angle   67.496471 length 0.890233 pin r 0.909233 (az spread 4.2e-06, first f1)
+yacht      angle  -24.593207 length 1.410694 pin r 1.429694 (az spread 6.6e-06, first f1)
+PASS boats=13 consumer=13 known_bads=13 refused; U3 differences: ['canoe', 'carrack', 'coracle', 'galleon', 'houseboat', 'hovercraft', 'kayak', 'longship', 'runabout', 'speedboat', 'trireme', 'yacht']
+wrote /home/hatch/workspace/projects/section-zero-blender/unit4-build/spec-boats-map-fill.json

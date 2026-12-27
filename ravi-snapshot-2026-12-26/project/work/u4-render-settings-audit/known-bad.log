@@ -1,0 +1,26 @@
+plant scene/engine='BLENDER_EEVEE_NEXT' -> FAIL want FAIL ok
+plant scene/engine='cycles' -> FAIL want FAIL ok
+plant scene/view_transform='Filmic' -> FAIL want FAIL ok
+plant scene/view_transform='AgX' -> FAIL want FAIL ok
+plant scene/cycles/denoise=True -> FAIL want FAIL ok
+plant scene/cycles/samples=1 -> FAIL want FAIL ok
+plant scene/cycles/adaptive=True -> FAIL want FAIL ok
+plant scene/cycles/max_bounces=4 -> FAIL want FAIL ok
+plant scene/cycles/device='GPU' -> FAIL want FAIL ok
+plant scene/cycles/filter=nan -> NONFINITE want NONFINITE ok
+plant scene/cycles/filter='1.5' -> FAIL-TYPE want FAIL-TYPE ok
+plant scene/res_percent=40 -> FAIL want FAIL ok
+plant scene/fps=24 -> FAIL want FAIL ok
+plant scene/motion_blur=True -> FAIL want FAIL ok
+plant camera/dof=True -> FAIL want FAIL ok
+plant camera/lens=50.0 -> FAIL want FAIL ok
+plant scene/engine='CYCLES' -> PASS want PASS ok
+plant scene/cycles/samples=3 -> PASS want PASS ok
+plant camera/dof=False -> PASS want PASS ok
+plant synonym scene/render_engine -> near-miss want near-miss ok
+plant synonym scene/eevee/taa_samples -> near-miss want near-miss ok
+plant synonym scene/colour_space -> near-miss want near-miss ok
+reference U1-GEN: judged 25 FAIL 0 []
+reference U2-FIX1: judged 25 FAIL 0 []
+reference U3-src: judged 25 FAIL 0 []
+KNOWN-BAD PASS plants 22 refs 3 wrong 0

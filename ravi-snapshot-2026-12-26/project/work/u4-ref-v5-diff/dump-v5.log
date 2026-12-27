@@ -1,0 +1,30 @@
+sha before OK 19:49:03
+EVALDUMP START v5 /home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v5-C5.blend keys 1516 channels 1016 frames 1-1962
+EVALDUMP v5 f100 (100/1962) 53.1s 0.531 s/f
+EVALDUMP v5 f200 (200/1962) 100.8s 0.504 s/f
+EVALDUMP v5 f300 (300/1962) 146.9s 0.490 s/f
+EVALDUMP v5 f400 (400/1962) 190.4s 0.476 s/f
+EVALDUMP v5 f500 (500/1962) 236.0s 0.472 s/f
+EVALDUMP v5 f600 (600/1962) 281.1s 0.469 s/f
+EVALDUMP v5 f700 (700/1962) 325.0s 0.464 s/f
+EVALDUMP v5 f800 (800/1962) 368.6s 0.461 s/f
+EVALDUMP v5 f900 (900/1962) 415.2s 0.461 s/f
+EVALDUMP v5 f1000 (1000/1962) 463.1s 0.463 s/f
+EVALDUMP v5 f1100 (1100/1962) 511.5s 0.465 s/f
+EVALDUMP v5 f1200 (1200/1962) 558.0s 0.465 s/f
+EVALDUMP v5 f1300 (1300/1962) 604.7s 0.465 s/f
+EVALDUMP v5 f1400 (1400/1962) 650.7s 0.465 s/f
+EVALDUMP v5 f1500 (1500/1962) 696.3s 0.464 s/f
+EVALDUMP v5 f1600 (1600/1962) 742.7s 0.464 s/f
+EVALDUMP v5 f1700 (1700/1962) 794.0s 0.467 s/f
+EVALDUMP v5 f1800 (1800/1962) 841.8s 0.468 s/f
+EVALDUMP v5 f1900 (1900/1962) 888.3s 0.468 s/f
+EVALDUMP v5 f1962 (1962/1962) 917.6s 0.468 s/f
+EVALDUMP OK v5 keys 1516 channels 1016 not_evaluated 45 late 0 unreadable 10 bytes 201309048 seconds 917.7
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v5-C5.blend"
+
+Blender quit
+blender rc=0 20:04:36
+sha after OK
+DUMP_OK

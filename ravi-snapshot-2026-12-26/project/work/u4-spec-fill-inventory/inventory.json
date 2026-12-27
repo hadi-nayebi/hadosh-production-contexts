@@ -1,0 +1,2235 @@
+{
+ "reference": {
+  "blend": "/home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v3.blend",
+  "sha256": "e6ecc3aafe98557c0d0aa69472a14cc98b487729cd687cd3354fb0f38dc24901",
+  "frames": [
+   1,
+   1962
+  ],
+  "acceptance": "PASS",
+  "scene": "04 \u2022 A third number"
+ },
+ "counts": {
+  "objects": 1376,
+  "meshes": 988,
+  "curves": 140,
+  "materials": 224,
+  "images": 1,
+  "actions": 427,
+  "node_groups": 0,
+  "collections": 18,
+  "lights": 1,
+  "cameras": 1,
+  "fonts": 5,
+  "libraries": 0,
+  "texts": 5
+ },
+ "eval_keys": 1516,
+ "channels": 1016,
+ "not_evaluated": 45,
+ "primary_layers": {
+  "assets": 884,
+  "sets": 451,
+  "dictionary_rig": 39,
+  "camera": 2
+ },
+ "collections_first": {
+  "01  \u2022  Atelier": 391,
+  "04.01    /   Size, history and speed": 334,
+  "05  \u2022  Terminal & keyboard": 180,
+  "03.04   /   Direction and comparison": 133,
+  "03.02   /   Size and history": 62,
+  "Dissolve | linked surfaces": 45,
+  "Printed surfaces": 45,
+  "03  \u2022  Brush jar": 44,
+  "04  \u2022  B001\u201302   /   English dictionary": 39,
+  "06  \u2022  B007   /   The idea": 29,
+  "08  \u2022  B004\u201306   /   Where to begin": 24,
+  "07  \u2022  B001\u201303   /   The task": 21,
+  "02  \u2022  Cherry workbench": 16,
+  "Scene Collection": 6,
+  "B048  \u2022  Inside the computer": 3,
+  "10  \u2022  B008   /   Ceramic tray": 2,
+  "00  \u2022  Camera & light": 2
+ },
+ "types": {
+  "MESH": 1022,
+  "EMPTY": 201,
+  "FONT": 102,
+  "CURVE": 49,
+  "CAMERA": 1,
+  "LIGHT": 1
+ },
+ "animated_objects": 344,
+ "fcurves": 1120,
+ "fcurve_paths": {
+  "scale": 486,
+  "location": 201,
+  "rotation_euler": 129,
+  "hide_render": 107,
+  "visible_shadow": 102,
+  "hide_viewport": 62,
+  "delta_scale": 27,
+  "delta_location": 6
+ },
+ "hide_render_keyed": 107,
+ "materials_declared": 224,
+ "materials_used": 224,
+ "channel_kinds_top": {
+  "body_hash": 193,
+  "0": 135,
+  "1": 134,
+  "2": 134,
+  "3": 134,
+  "bevel_start": 98,
+  "bevel_end": 98,
+  "n": 7,
+  "cx": 7,
+  "cy": 7,
+  "cz": 7,
+  "ex": 7
+ },
+ "arrows": {
+  "Arrowhead": {
+   "parent": "B036 | Speed axis",
+   "animated": [
+    "scale"
+   ],
+   "drawn": [
+    58,
+    514,
+    457
+   ]
+  },
+  "Arrowhead.001": {
+   "parent": "B045 | size",
+   "animated": [
+    "delta_scale"
+   ],
+   "drawn": [
+    1347,
+    1387,
+    41
+   ]
+  },
+  "Arrowhead.002": {
+   "parent": "Head | galleon",
+   "animated": [],
+   "drawn": [
+    1,
+    1962,
+    1962
+   ]
+  },
+  "Arrowhead.003": {
+   "parent": "Head | yacht",
+   "animated": [
+    "delta_scale"
+   ],
+   "drawn": [
+    1,
+    1962,
+    1962
+   ]
+  },
+  "Arrowhead.004": {
+   "parent": "Head | runabout",
+   "animated": [],
+   "drawn": [
+    1,
+    1962,
+    1962
+   ]
+  },
+  "Arrowhead.005": {
+   "parent": "Head | canoe",
+   "animated": [
+    "delta_scale"
+   ],
+   "drawn": [
+    1,
+    1962,
+    1962
+   ]
+  },
+  "Arrowhead.006": {
+   "parent": "Head | kayak",
+   "animated": [
+    "delta_scale"
+   ],
+   "drawn": [
+    1,
+    1962,
+    1962
+   ]
+  },
+  "Arrowhead.007": {
+   "parent": "Head | coracle",
+   "animated": [],
+   "drawn": [
+    1,
+    1962,
+    1962
+   ]
+  },
+  "Arrowhead.008": {
+   "parent": "Head | longship",
+   "animated": [],
+   "drawn": [
+    1,
+    1962,
+    1962
+   ]
+  },
+  "Arrowhead.009": {
+   "parent": "Head | trireme",
+   "animated": [
+    "delta_scale"
+   ],
+   "drawn": [
+    1,
+    1962,
+    1962
+   ]
+  },
+  "Arrowhead.010": {
+   "parent": "Head | carrack",
+   "animated": [],
+   "drawn": [
+    1,
+    1962,
+    1962
+   ]
+  },
+  "Arrowhead.011": {
+   "parent": "Head | hovercraft",
+   "animated": [
+    "delta_scale"
+   ],
+   "drawn": [
+    1,
+    1962,
+    1962
+   ]
+  },
+  "Arrowhead.012": {
+   "parent": "Head | houseboat",
+   "animated": [
+    "delta_scale"
+   ],
+   "drawn": [
+    1,
+    1962,
+    1962
+   ]
+  },
+  "Arrowhead.013": {
+   "parent": "Head | speedboat",
+   "animated": [
+    "delta_scale"
+   ],
+   "drawn": [
+    1,
+    1962,
+    1962
+   ]
+  },
+  "Arrowhead.014": {
+   "parent": "B045 | speed",
+   "animated": [],
+   "drawn": [
+    1453,
+    1520,
+    68
+   ]
+  },
+  "Arrowhead.015": {
+   "parent": "Head | cutter",
+   "animated": [
+    "delta_scale",
+    "visible_shadow"
+   ],
+   "drawn": [
+    566,
+    1962,
+    1397
+   ]
+  },
+  "History | Arrow": {
+   "parent": "B045 | History",
+   "animated": [],
+   "drawn": [
+    1393,
+    1816,
+    424
+   ]
+  },
+  "Size | Arrow": {
+   "parent": "B045 | Size",
+   "animated": [],
+   "drawn": [
+    1327,
+    1816,
+    490
+   ]
+  },
+  "Speed | Arrow": {
+   "parent": "B045 | Speed",
+   "animated": [],
+   "drawn": [
+    1443,
+    1816,
+    374
+   ]
+  }
+ },
+ "tethers": {
+  "B035 | Copper line": {
+   "parent": "B035 | Tether",
+   "drawn": [
+    1,
+    46,
+    46
+   ]
+  },
+  "Leader thread | carrack": {
+   "parent": "Leader | carrack",
+   "drawn": [
+    1,
+    16,
+    16
+   ]
+  },
+  "Leader thread | houseboat": {
+   "parent": "Leader | houseboat",
+   "drawn": [
+    1,
+    46,
+    46
+   ]
+  },
+  "Leader | carrack": {
+   "parent": "03.04   /   Direction and comparison \u2022 origin",
+   "drawn": [
+    1,
+    16,
+    16
+   ]
+  },
+  "Leader | houseboat": {
+   "parent": "03.04   /   Direction and comparison \u2022 origin",
+   "drawn": [
+    1,
+    46,
+    46
+   ]
+  }
+ },
+ "tethers_missing_rig": [
+  "Tether.A",
+  "Tether.B"
+ ],
+ "tethers_note": "v6 lines are keyed (no Tether.A/B rig): parent/local offset recorded per line; pin/word world points come from the main eval dump mw by name",
+ "tray_surfaces": [
+  "B008 | Tray \u2022 fluted stoneware"
+ ],
+ "unreadable_never_read": [
+  "B001 | LLM#2|body_hash",
+  "B007 | Google#2|body_hash",
+  "Echo | fork#2|bevel_end",
+  "Echo | fork#2|bevel_start",
+  "Echo | fork.001#2|bevel_end",
+  "Echo | fork.001#2|bevel_start",
+  "Echo | junction#2|bevel_end",
+  "Echo | junction#2|bevel_start",
+  "Echo | opening#2|bevel_end",
+  "Echo | opening#2|bevel_start"
+ ],
+ "elements": {
+  "tray surface (B008)": {
+   "objects": 2,
+   "names": [
+    "B008 | Tray \u2022 drop",
+    "B008 | Tray \u2022 fluted stoneware"
+   ],
+   "drawn_by_name": {
+    "B008 | Tray \u2022 drop": [
+     1,
+     1962,
+     1962
+    ],
+    "B008 | Tray \u2022 fluted stoneware": [
+     1,
+     1962,
+     1962
+    ]
+   },
+   "first_drawn": 1,
+   "last_drawn": 1962,
+   "presence_span": [
+    1,
+    1962
+   ],
+   "beat_at_first": "B036"
+  },
+  "Z/speed axis (B036+spindle+head)": {
+   "objects": 5,
+   "names": [
+    "Arrowhead",
+    "B036 | Speed axis",
+    "B036 | Speed heading",
+    "B036 | Speed study",
+    "Spindle | inlay"
+   ],
+   "drawn_by_name": {
+    "Arrowhead": [
+     58,
+     514,
+     457
+    ],
+    "B036 | Speed axis": [
+     58,
+     1325,
+     1268
+    ],
+    "B036 | Speed heading": [
+     84,
+     514,
+     431
+    ],
+    "B036 | Speed study": [
+     1,
+     1962,
+     1962
+    ],
+    "Spindle | inlay": [
+     58,
+     1325,
+     1268
+    ]
+   },
+   "first_drawn": 1,
+   "last_drawn": 1962,
+   "presence_span": [
+    1,
+    1962
+   ],
+   "beat_at_first": "B036"
+  },
+  "speed-reference grid (B037 lines)": {
+   "objects": 39,
+   "names": [
+    "B037 | Brass stud",
+    "B037 | Fulcrum",
+    "B037 | Parallel to history",
+    "B037 | Parallel to history.001",
+    "B037 | Parallel to history.002",
+    "B037 | Parallel to history.003",
+    "B037 | Parallel to history.004",
+    "B037 | Parallel to history.005",
+    "B037 | Parallel to history.006",
+    "B037 | Parallel to history.007",
+    "B037 | Parallel to history.008",
+    "B037 | Parallel to history.009",
+    "B037 | Parallel to history.010",
+    "B037 | Parallel to history.011",
+    "B037 | Parallel to history.012",
+    "B037 | Parallel to history.013",
+    "B037 | Parallel to history.014",
+    "B037 | Parallel to history.015",
+    "B037 | Parallel to history.016",
+    "B037 | Parallel to history.017",
+    "B037 | Parallel to history.018",
+    "B037 | Parallel to history.019",
+    "B037 | Parallel to history.020",
+    "B037 | Parallel to history.021",
+    "B037 | Parallel to size",
+    "B037 | Parallel to size.001",
+    "B037 | Parallel to size.002",
+    "B037 | Parallel to size.003",
+    "B037 | Parallel to size.004",
+    "B037 | Parallel to size.005",
+    "B037 | Parallel to size.006",
+    "B037 | Parallel to size.007",
+    "B037 | Parallel to size.008",
+    "B037 | Parallel to size.009",
+    "B037 | Parallel to size.010",
+    "B037 | Parallel to size.011",
+    "B037 | Parallel to size.012",
+    "B037 | Parallel to size.013",
+    "B037 | Suspended XY"
+   ],
+   "drawn_by_name": {
+    "B037 | Brass stud": [
+     79,
+     1801,
+     1723
+    ],
+    "B037 | Fulcrum": [
+     79,
+     1801,
+     1723
+    ],
+    "B037 | Parallel to history": [
+     77,
+     1801,
+     1725
+    ],
+    "B037 | Parallel to history.001": [
+     77,
+     1801,
+     1725
+    ],
+    "B037 | Parallel to history.002": [
+     79,
+     1801,
+     1723
+    ],
+    "B037 | Parallel to history.003": [
+     79,
+     1801,
+     1723
+    ],
+    "B037 | Parallel to history.004": [
+     82,
+     1801,
+     1720
+    ],
+    "B037 | Parallel to history.005": [
+     82,
+     1801,
+     1720
+    ],
+    "B037 | Parallel to history.006": [
+     84,
+     1801,
+     1718
+    ],
+    "B037 | Parallel to history.007": [
+     84,
+     1801,
+     1718
+    ],
+    "B037 | Parallel to history.008": [
+     86,
+     1801,
+     1716
+    ],
+    "B037 | Parallel to history.009": [
+     86,
+     1801,
+     1716
+    ],
+    "B037 | Parallel to history.010": [
+     88,
+     1801,
+     1714
+    ],
+    "B037 | Parallel to history.011": [
+     88,
+     1801,
+     1714
+    ],
+    "B037 | Parallel to history.012": [
+     91,
+     1801,
+     1711
+    ],
+    "B037 | Parallel to history.013": [
+     91,
+     1801,
+     1711
+    ],
+    "B037 | Parallel to history.014": [
+     93,
+     1801,
+     1709
+    ],
+    "B037 | Parallel to history.015": [
+     93,
+     1801,
+     1709
+    ],
+    "B037 | Parallel to history.016": [
+     95,
+     1801,
+     1707
+    ],
+    "B037 | Parallel to history.017": [
+     95,
+     1801,
+     1707
+    ],
+    "B037 | Parallel to history.018": [
+     97,
+     1801,
+     1705
+    ],
+    "B037 | Parallel to history.019": [
+     97,
+     1801,
+     1705
+    ],
+    "B037 | Parallel to history.020": [
+     100,
+     1801,
+     1702
+    ],
+    "B037 | Parallel to history.021": [
+     100,
+     1801,
+     1702
+    ],
+    "B037 | Parallel to size": [
+     77,
+     1801,
+     1725
+    ],
+    "B037 | Parallel to size.001": [
+     77,
+     1801,
+     1725
+    ],
+    "B037 | Parallel to size.002": [
+     80,
+     1801,
+     1722
+    ],
+    "B037 | Parallel to size.003": [
+     80,
+     1801,
+     1722
+    ],
+    "B037 | Parallel to size.004": [
+     82,
+     1801,
+     1720
+    ],
+    "B037 | Parallel to size.005": [
+     82,
+     1801,
+     1720
+    ],
+    "B037 | Parallel to size.006": [
+     84,
+     1801,
+     1718
+    ],
+    "B037 | Parallel to size.007": [
+     84,
+     1801,
+     1718
+    ],
+    "B037 | Parallel to size.008": [
+     87,
+     1801,
+     1715
+    ],
+    "B037 | Parallel to size.009": [
+     87,
+     1801,
+     1715
+    ],
+    "B037 | Parallel to size.010": [
+     89,
+     1801,
+     1713
+    ],
+    "B037 | Parallel to size.011": [
+     89,
+     1801,
+     1713
+    ],
+    "B037 | Parallel to size.012": [
+     91,
+     1801,
+     1711
+    ],
+    "B037 | Parallel to size.013": [
+     91,
+     1801,
+     1711
+    ],
+    "B037 | Suspended XY": [
+     1,
+     1962,
+     1962
+    ]
+   },
+   "first_drawn": 1,
+   "last_drawn": 1962,
+   "presence_span": [
+    1,
+    1962
+   ],
+   "beat_at_first": "B036"
+  },
+  "readout third slot": {
+   "objects": 4,
+   "names": [
+    "Third slot | ,",
+    "Third slot | 0",
+    "Third slot | 3",
+    "Third slot | 4"
+   ],
+   "drawn_by_name": {
+    "Third slot | ,": [
+     20,
+     527,
+     508
+    ],
+    "Third slot | 0": [
+     20,
+     234,
+     215
+    ],
+    "Third slot | 3": [
+     234,
+     371,
+     138
+    ],
+    "Third slot | 4": [
+     371,
+     527,
+     157
+    ]
+   },
+   "first_drawn": 20,
+   "last_drawn": 527,
+   "presence_span": [
+    1,
+    1962
+   ],
+   "beat_at_first": "B036"
+  },
+  "13 boat arrows (Shaft/Vector)": {
+   "objects": 26,
+   "names": [
+    "Shaft | canoe",
+    "Shaft | carrack",
+    "Shaft | coracle",
+    "Shaft | cutter",
+    "Shaft | galleon",
+    "Shaft | houseboat",
+    "Shaft | hovercraft",
+    "Shaft | kayak",
+    "Shaft | longship",
+    "Shaft | runabout",
+    "Shaft | speedboat",
+    "Shaft | trireme",
+    "Shaft | yacht",
+    "Vector | canoe",
+    "Vector | carrack",
+    "Vector | coracle",
+    "Vector | cutter",
+    "Vector | galleon",
+    "Vector | houseboat",
+    "Vector | hovercraft",
+    "Vector | kayak",
+    "Vector | longship",
+    "Vector | runabout",
+    "Vector | speedboat",
+    "Vector | trireme",
+    "Vector | yacht"
+   ],
+   "drawn_by_name": {
+    "Shaft | canoe": [
+     1,
+     1962,
+     1962
+    ],
+    "Shaft | carrack": [
+     1,
+     1962,
+     1962
+    ],
+    "Shaft | coracle": [
+     1,
+     1962,
+     1962
+    ],
+    "Shaft | cutter": [
+     566,
+     1962,
+     1397
+    ],
+    "Shaft | galleon": [
+     1,
+     1962,
+     1962
+    ],
+    "Shaft | houseboat": [
+     1,
+     1962,
+     1962
+    ],
+    "Shaft | hovercraft": [
+     1,
+     1962,
+     1962
+    ],
+    "Shaft | kayak": [
+     1,
+     1962,
+     1962
+    ],
+    "Shaft | longship": [
+     1,
+     1962,
+     1962
+    ],
+    "Shaft | runabout": [
+     1,
+     1962,
+     1962
+    ],
+    "Shaft | speedboat": [
+     1,
+     1962,
+     1962
+    ],
+    "Shaft | trireme": [
+     1,
+     1962,
+     1962
+    ],
+    "Shaft | yacht": [
+     1,
+     1962,
+     1962
+    ],
+    "Vector | canoe": [
+     1,
+     1962,
+     1962
+    ],
+    "Vector | carrack": [
+     1,
+     1962,
+     1962
+    ],
+    "Vector | coracle": [
+     1,
+     1962,
+     1962
+    ],
+    "Vector | cutter": [
+     566,
+     1962,
+     1397
+    ],
+    "Vector | galleon": [
+     1,
+     1962,
+     1962
+    ],
+    "Vector | houseboat": [
+     1,
+     1962,
+     1962
+    ],
+    "Vector | hovercraft": [
+     1,
+     1962,
+     1962
+    ],
+    "Vector | kayak": [
+     1,
+     1962,
+     1962
+    ],
+    "Vector | longship": [
+     1,
+     1962,
+     1962
+    ],
+    "Vector | runabout": [
+     1,
+     1962,
+     1962
+    ],
+    "Vector | speedboat": [
+     1,
+     1962,
+     1962
+    ],
+    "Vector | trireme": [
+     1,
+     1962,
+     1962
+    ],
+    "Vector | yacht": [
+     1,
+     1962,
+     1962
+    ]
+   },
+   "first_drawn": 1,
+   "last_drawn": 1962,
+   "presence_span": [
+    1,
+    1962
+   ],
+   "beat_at_first": "B036"
+  },
+  "arrowheads (extras 19)": {
+   "objects": 16,
+   "names": [
+    "Arrowhead",
+    "Arrowhead.001",
+    "Arrowhead.002",
+    "Arrowhead.003",
+    "Arrowhead.004",
+    "Arrowhead.005",
+    "Arrowhead.006",
+    "Arrowhead.007",
+    "Arrowhead.008",
+    "Arrowhead.009",
+    "Arrowhead.010",
+    "Arrowhead.011",
+    "Arrowhead.012",
+    "Arrowhead.013",
+    "Arrowhead.014",
+    "Arrowhead.015"
+   ],
+   "drawn_by_name": {
+    "Arrowhead": [
+     58,
+     514,
+     457
+    ],
+    "Arrowhead.001": [
+     1347,
+     1387,
+     41
+    ],
+    "Arrowhead.002": [
+     1,
+     1962,
+     1962
+    ],
+    "Arrowhead.003": [
+     1,
+     1962,
+     1962
+    ],
+    "Arrowhead.004": [
+     1,
+     1962,
+     1962
+    ],
+    "Arrowhead.005": [
+     1,
+     1962,
+     1962
+    ],
+    "Arrowhead.006": [
+     1,
+     1962,
+     1962
+    ],
+    "Arrowhead.007": [
+     1,
+     1962,
+     1962
+    ],
+    "Arrowhead.008": [
+     1,
+     1962,
+     1962
+    ],
+    "Arrowhead.009": [
+     1,
+     1962,
+     1962
+    ],
+    "Arrowhead.010": [
+     1,
+     1962,
+     1962
+    ],
+    "Arrowhead.011": [
+     1,
+     1962,
+     1962
+    ],
+    "Arrowhead.012": [
+     1,
+     1962,
+     1962
+    ],
+    "Arrowhead.013": [
+     1,
+     1962,
+     1962
+    ],
+    "Arrowhead.014": [
+     1453,
+     1520,
+     68
+    ],
+    "Arrowhead.015": [
+     566,
+     1962,
+     1397
+    ]
+   },
+   "first_drawn": 1,
+   "last_drawn": 1962,
+   "presence_span": [
+    1,
+    1962
+   ],
+   "beat_at_first": "B036"
+  },
+  "leaders/tethers": {
+   "objects": 6,
+   "names": [
+    "B035 | Copper line",
+    "B035 | Tether",
+    "Leader thread | carrack",
+    "Leader thread | houseboat",
+    "Leader | carrack",
+    "Leader | houseboat"
+   ],
+   "drawn_by_name": {
+    "B035 | Copper line": [
+     1,
+     46,
+     46
+    ],
+    "B035 | Tether": [
+     1,
+     46,
+     46
+    ],
+    "Leader thread | carrack": [
+     1,
+     16,
+     16
+    ],
+    "Leader thread | houseboat": [
+     1,
+     46,
+     46
+    ],
+    "Leader | carrack": [
+     1,
+     16,
+     16
+    ],
+    "Leader | houseboat": [
+     1,
+     46,
+     46
+    ]
+   },
+   "first_drawn": 1,
+   "last_drawn": 46,
+   "presence_span": [
+    1,
+    1962
+   ],
+   "beat_at_first": "B036"
+  },
+  "word labels (13)": {
+   "objects": 13,
+   "names": [
+    "Word | canoe",
+    "Word | carrack",
+    "Word | coracle",
+    "Word | cutter",
+    "Word | galleon",
+    "Word | houseboat",
+    "Word | hovercraft",
+    "Word | kayak",
+    "Word | longship",
+    "Word | runabout",
+    "Word | speedboat",
+    "Word | trireme",
+    "Word | yacht"
+   ],
+   "drawn_by_name": {
+    "Word | canoe": [
+     1,
+     1962,
+     1405
+    ],
+    "Word | carrack": [
+     1,
+     1962,
+     1390
+    ],
+    "Word | coracle": [
+     1,
+     1962,
+     1405
+    ],
+    "Word | cutter": [
+     619,
+     1962,
+     1344
+    ],
+    "Word | galleon": [
+     1,
+     1962,
+     1375
+    ],
+    "Word | houseboat": [
+     1,
+     1962,
+     1962
+    ],
+    "Word | hovercraft": [
+     1,
+     1962,
+     1375
+    ],
+    "Word | kayak": [
+     1,
+     1962,
+     1390
+    ],
+    "Word | longship": [
+     1,
+     1962,
+     1390
+    ],
+    "Word | runabout": [
+     1,
+     1962,
+     1405
+    ],
+    "Word | speedboat": [
+     1,
+     1962,
+     1962
+    ],
+    "Word | trireme": [
+     1,
+     1962,
+     1360
+    ],
+    "Word | yacht": [
+     1,
+     1962,
+     1375
+    ]
+   },
+   "first_drawn": 1,
+   "last_drawn": 1962,
+   "presence_span": [
+    1,
+    1962
+   ],
+   "beat_at_first": "B036"
+  },
+  "photo (B040)": {
+   "objects": 5,
+   "names": [
+    "B040",
+    "B040 | Photograph",
+    "Photo | Full frame",
+    "Photo | paper",
+    "Photo | rim"
+   ],
+   "drawn_by_name": {
+    "B040": [
+     682,
+     701,
+     20
+    ],
+    "B040 | Photograph": [
+     708,
+     791,
+     84
+    ],
+    "Photo | Full frame": [
+     708,
+     791,
+     84
+    ],
+    "Photo | paper": [
+     708,
+     791,
+     84
+    ],
+    "Photo | rim": [
+     708,
+     791,
+     84
+    ]
+   },
+   "first_drawn": 682,
+   "last_drawn": 791,
+   "presence_span": [
+    1,
+    1962
+   ],
+   "beat_at_first": "B039"
+  },
+  "register SIZE/HISTORY/SPEED": {
+   "objects": 17,
+   "names": [
+    "B045 | Highlight",
+    "B045 | Highlight.001",
+    "B045 | Highlight.002",
+    "B045 | history",
+    "B045 | HISTORY",
+    "B045 | History",
+    "B045 | Shared corner",
+    "B045 | size",
+    "B045 | SIZE",
+    "B045 | Size",
+    "B045 | speed",
+    "B045 | SPEED",
+    "B045 | Speed",
+    "B045 | Three independent values",
+    "Coordinate register",
+    "Register jaw",
+    "Register jaw.001"
+   ],
+   "drawn_by_name": {
+    "B045 | Highlight": [
+     1347,
+     1387,
+     41
+    ],
+    "B045 | Highlight.001": [
+     1404,
+     1438,
+     35
+    ],
+    "B045 | Highlight.002": [
+     1453,
+     1520,
+     68
+    ],
+    "B045 | history": [
+     1404,
+     1438,
+     35
+    ],
+    "B045 | HISTORY": [
+     1413,
+     1902,
+     149
+    ],
+    "B045 | History": [
+     1393,
+     1816,
+     424
+    ],
+    "B045 | Shared corner": [
+     1,
+     1816,
+     1816
+    ],
+    "B045 | size": [
+     1347,
+     1387,
+     41
+    ],
+    "B045 | SIZE": [
+     1356,
+     1902,
+     159
+    ],
+    "B045 | Size": [
+     1327,
+     1816,
+     490
+    ],
+    "B045 | speed": [
+     1453,
+     1520,
+     68
+    ],
+    "B045 | SPEED": [
+     1462,
+     1902,
+     156
+    ],
+    "B045 | Speed": [
+     1443,
+     1816,
+     374
+    ],
+    "B045 | Three independent values": [
+     1,
+     1962,
+     1962
+    ],
+    "Coordinate register": [
+     1305,
+     1902,
+     598
+    ],
+    "Register jaw": [
+     1305,
+     1902,
+     598
+    ],
+    "Register jaw.001": [
+     1305,
+     1902,
+     598
+    ]
+   },
+   "first_drawn": 1,
+   "last_drawn": 1962,
+   "presence_span": [
+    1,
+    1962
+   ],
+   "beat_at_first": "B036"
+  },
+  "fourth slot": {
+   "objects": 5,
+   "names": [
+    "B046 | A fourth value",
+    "B046 | FOURTH underline",
+    "B046 | Make room",
+    "B046 | Right angle witness",
+    "Indicator | FOURTH"
+   ],
+   "drawn_by_name": {
+    "B046 | A fourth value": [
+     1594,
+     1902,
+     309
+    ],
+    "B046 | FOURTH underline": [
+     1531,
+     1902,
+     183
+    ],
+    "B046 | Make room": [
+     1305,
+     1902,
+     598
+    ],
+    "B046 | Right angle witness": [
+     1522,
+     1816,
+     295
+    ],
+    "Indicator | FOURTH": [
+     1531,
+     1902,
+     183
+    ]
+   },
+   "first_drawn": 1305,
+   "last_drawn": 1902,
+   "presence_span": [
+    1,
+    1962
+   ],
+   "beat_at_first": "B044"
+  },
+  "trial direction": {
+   "objects": 12,
+   "names": [
+    "B047 | Corner extension",
+    "B047 | Right angle",
+    "B047 | Right angle.001",
+    "B047 | Trial direction",
+    "Trial | Point",
+    "Trial | Segment",
+    "Trial | Segment.001",
+    "Trial | Segment.002",
+    "Trial | Segment.003",
+    "Trial | Segment.004",
+    "Trial | Segment.005",
+    "Trial | Segment.006"
+   ],
+   "drawn_by_name": {
+    "B047 | Corner extension": [
+     1745,
+     1816,
+     72
+    ],
+    "B047 | Right angle": [
+     172,
+     221,
+     50
+    ],
+    "B047 | Right angle.001": [
+     1748,
+     1815,
+     68
+    ],
+    "B047 | Trial direction": [
+     1643,
+     1779,
+     137
+    ],
+    "Trial | Point": [
+     1643,
+     1779,
+     137
+    ],
+    "Trial | Segment": [
+     1643,
+     1779,
+     137
+    ],
+    "Trial | Segment.001": [
+     1643,
+     1779,
+     137
+    ],
+    "Trial | Segment.002": [
+     1643,
+     1779,
+     137
+    ],
+    "Trial | Segment.003": [
+     1643,
+     1779,
+     137
+    ],
+    "Trial | Segment.004": [
+     1643,
+     1779,
+     137
+    ],
+    "Trial | Segment.005": [
+     1643,
+     1779,
+     137
+    ],
+    "Trial | Segment.006": [
+     1643,
+     1779,
+     137
+    ]
+   },
+   "first_drawn": 172,
+   "last_drawn": 1816,
+   "presence_span": [
+    1,
+    1962
+   ],
+   "beat_at_first": "B037"
+  },
+  "CRT/terminal": {
+   "objects": 48,
+   "names": [
+    "CRT | air intake",
+    "CRT | air intake.001",
+    "CRT | air intake.002",
+    "CRT | air intake.003",
+    "CRT | air intake.004",
+    "CRT | air intake.005",
+    "CRT | air intake.006",
+    "CRT | air intake.007",
+    "CRT | air intake.008",
+    "CRT | air intake.009",
+    "CRT | bevel lip",
+    "CRT | cream housing",
+    "CRT | dial 1 trim 0",
+    "CRT | dial 1 trim 1",
+    "CRT | dial 1 trim 2",
+    "CRT | dial 1 trim 3",
+    "CRT | dial 2 trim 0",
+    "CRT | dial 2 trim 1",
+    "CRT | dial 2 trim 2",
+    "CRT | dial 2 trim 3",
+    "CRT | dial index",
+    "CRT | dial index.001",
+    "CRT | face gasket",
+    "CRT | glass",
+    "CRT | grille 01",
+    "CRT | grille 02",
+    "CRT | grille 03",
+    "CRT | grille 04",
+    "CRT | grille 05",
+    "CRT | grille 06",
+    "CRT | non-slip foot",
+    "CRT | non-slip foot.001",
+    "CRT | non-slip foot.002",
+    "CRT | non-slip foot.003",
+    "CRT | pilot bezel",
+    "CRT | pilot light",
+    "CRT | pitched enclosure",
+    "CRT | plinth",
+    "CRT | plinth trim",
+    "CRT | power recess",
+    "CRT | power switch",
+    "CRT | screen surround",
+    "CRT | shadow recess",
+    "CRT | shell gasket",
+    "CRT | strip",
+    "CRT | swivel mount",
+    "CRT | tapered rear hood",
+    "CRT | turntable"
+   ],
+   "drawn_by_name": {
+    "CRT | air intake": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | air intake.001": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | air intake.002": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | air intake.003": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | air intake.004": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | air intake.005": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | air intake.006": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | air intake.007": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | air intake.008": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | air intake.009": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | bevel lip": [
+     1,
+     1949,
+     1949
+    ],
+    "CRT | cream housing": [
+     1,
+     1949,
+     1949
+    ],
+    "CRT | dial 1 trim 0": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | dial 1 trim 1": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | dial 1 trim 2": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | dial 1 trim 3": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | dial 2 trim 0": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | dial 2 trim 1": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | dial 2 trim 2": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | dial 2 trim 3": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | dial index": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | dial index.001": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | face gasket": [
+     1,
+     1949,
+     1949
+    ],
+    "CRT | glass": [
+     1,
+     1949,
+     1949
+    ],
+    "CRT | grille 01": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | grille 02": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | grille 03": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | grille 04": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | grille 05": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | grille 06": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | non-slip foot": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | non-slip foot.001": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | non-slip foot.002": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | non-slip foot.003": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | pilot bezel": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | pilot light": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | pitched enclosure": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | plinth": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | plinth trim": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | power recess": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | power switch": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | screen surround": [
+     1,
+     1949,
+     1949
+    ],
+    "CRT | shadow recess": [
+     1,
+     1949,
+     1949
+    ],
+    "CRT | shell gasket": [
+     1,
+     1949,
+     1949
+    ],
+    "CRT | strip": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | swivel mount": [
+     1,
+     1962,
+     1962
+    ],
+    "CRT | tapered rear hood": [
+     1,
+     1949,
+     1949
+    ],
+    "CRT | turntable": [
+     1,
+     1962,
+     1962
+    ]
+   },
+   "first_drawn": 1,
+   "last_drawn": 1962,
+   "presence_span": [
+    1,
+    1962
+   ],
+   "beat_at_first": "B036"
+  },
+  "dictionary": {
+   "objects": 10,
+   "names": [
+    "Dictionary | Left board",
+    "Dictionary | Left endpaper",
+    "Dictionary | Left signatures",
+    "Dictionary | Left typeset leaf",
+    "Dictionary | lift or move this root",
+    "Dictionary | recto",
+    "Dictionary | Right board",
+    "Dictionary | Right endpaper",
+    "Dictionary | Right signatures",
+    "Dictionary | Right typeset leaf"
+   ],
+   "drawn_by_name": {
+    "Dictionary | Left board": [
+     1,
+     1962,
+     1962
+    ],
+    "Dictionary | Left endpaper": [
+     1,
+     1962,
+     1962
+    ],
+    "Dictionary | Left signatures": [
+     1,
+     1962,
+     1962
+    ],
+    "Dictionary | Left typeset leaf": [
+     1,
+     1962,
+     1962
+    ],
+    "Dictionary | lift or move this root": [
+     1,
+     1962,
+     1962
+    ],
+    "Dictionary | recto": [
+     1,
+     1962,
+     1962
+    ],
+    "Dictionary | Right board": [
+     1,
+     1962,
+     1962
+    ],
+    "Dictionary | Right endpaper": [
+     1,
+     1962,
+     1962
+    ],
+    "Dictionary | Right signatures": [
+     1,
+     1962,
+     1962
+    ],
+    "Dictionary | Right typeset leaf": [
+     1,
+     1962,
+     1962
+    ]
+   },
+   "first_drawn": 1,
+   "last_drawn": 1962,
+   "presence_span": [
+    1,
+    1962
+   ],
+   "beat_at_first": "B036"
+  },
+  "LANGUAGE MODELS sign": {
+   "objects": 1,
+   "names": [
+    "B007 | LANGUAGE MODELS"
+   ],
+   "drawn_by_name": {
+    "B007 | LANGUAGE MODELS": [
+     null,
+     null,
+     0
+    ]
+   },
+   "first_drawn": null,
+   "last_drawn": null,
+   "presence_span": [
+    1,
+    1962
+   ],
+   "beat_at_first": null
+  },
+  "clear plates (dissolve, not evaluated)": {
+   "objects": 45,
+   "names": [
+    "Clear plate | Filament | canoe",
+    "Clear plate | Filament | carrack",
+    "Clear plate | Filament | coracle",
+    "Clear plate | Filament | cutter",
+    "Clear plate | Filament | galleon",
+    "Clear plate | Filament | hovercraft",
+    "Clear plate | Filament | kayak",
+    "Clear plate | Filament | longship",
+    "Clear plate | Filament | runabout",
+    "Clear plate | Filament | trireme",
+    "Clear plate | Filament | yacht",
+    "Clear plate | Glaze | canoe",
+    "Clear plate | Glaze | carrack",
+    "Clear plate | Glaze | coracle",
+    "Clear plate | Glaze | cutter",
+    "Clear plate | Glaze | galleon",
+    "Clear plate | Glaze | hovercraft",
+    "Clear plate | Glaze | kayak",
+    "Clear plate | Glaze | longship",
+    "Clear plate | Glaze | runabout",
+    "Clear plate | Glaze | trireme",
+    "Clear plate | Glaze | yacht",
+    "Clear plate | Ink | CANOE.001",
+    "Clear plate | Ink | CARRACK",
+    "Clear plate | Ink | CORACLE",
+    "Clear plate | Ink | CUTTER",
+    "Clear plate | Ink | GALLEON.001",
+    "Clear plate | Ink | HOVERCRAFT",
+    "Clear plate | Ink | KAYAK.001",
+    "Clear plate | Ink | LONGSHIP",
+    "Clear plate | Ink | RUNABOUT.001",
+    "Clear plate | Ink | TRIREME",
+    "Clear plate | Ink | YACHT.001",
+    "Clear plate | Leader thread | carrack",
+    "Clear plate | Rim | canoe",
+    "Clear plate | Rim | carrack",
+    "Clear plate | Rim | coracle",
+    "Clear plate | Rim | cutter",
+    "Clear plate | Rim | galleon",
+    "Clear plate | Rim | hovercraft",
+    "Clear plate | Rim | kayak",
+    "Clear plate | Rim | longship",
+    "Clear plate | Rim | runabout",
+    "Clear plate | Rim | trireme",
+    "Clear plate | Rim | yacht"
+   ],
+   "drawn_by_name": {
+    "Clear plate | Filament | canoe": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Filament | carrack": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Filament | coracle": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Filament | cutter": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Filament | galleon": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Filament | hovercraft": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Filament | kayak": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Filament | longship": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Filament | runabout": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Filament | trireme": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Filament | yacht": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Glaze | canoe": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Glaze | carrack": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Glaze | coracle": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Glaze | cutter": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Glaze | galleon": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Glaze | hovercraft": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Glaze | kayak": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Glaze | longship": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Glaze | runabout": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Glaze | trireme": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Glaze | yacht": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Ink | CANOE.001": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Ink | CARRACK": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Ink | CORACLE": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Ink | CUTTER": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Ink | GALLEON.001": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Ink | HOVERCRAFT": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Ink | KAYAK.001": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Ink | LONGSHIP": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Ink | RUNABOUT.001": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Ink | TRIREME": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Ink | YACHT.001": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Leader thread | carrack": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Rim | canoe": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Rim | carrack": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Rim | coracle": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Rim | cutter": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Rim | galleon": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Rim | hovercraft": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Rim | kayak": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Rim | longship": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Rim | runabout": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Rim | trireme": [
+     null,
+     null,
+     0
+    ],
+    "Clear plate | Rim | yacht": [
+     null,
+     null,
+     0
+    ]
+   },
+   "first_drawn": null,
+   "last_drawn": null,
+   "presence_span": [
+    null,
+    null
+   ],
+   "beat_at_first": null
+  },
+  "echo (unreadable bevels)": {
+   "objects": 4,
+   "names": [
+    "Echo | fork",
+    "Echo | fork.001",
+    "Echo | junction",
+    "Echo | opening"
+   ],
+   "drawn_by_name": {
+    "Echo | fork": [
+     null,
+     null,
+     0
+    ],
+    "Echo | fork.001": [
+     null,
+     null,
+     0
+    ],
+    "Echo | junction": [
+     null,
+     null,
+     0
+    ],
+    "Echo | opening": [
+     null,
+     null,
+     0
+    ]
+   },
+   "first_drawn": null,
+   "last_drawn": null,
+   "presence_span": [
+    1,
+    1864
+   ],
+   "beat_at_first": null
+  },
+  "inside-computer (B048)": {
+   "objects": 3,
+   "names": [
+    "B048 | Interior",
+    "B048 | Phosphor",
+    "B048 | Phosphor projection"
+   ],
+   "drawn_by_name": {
+    "B048 | Interior": [
+     1950,
+     1962,
+     13
+    ],
+    "B048 | Phosphor": [
+     1865,
+     1949,
+     85
+    ],
+    "B048 | Phosphor projection": [
+     1,
+     1962,
+     1962
+    ]
+   },
+   "first_drawn": 1,
+   "last_drawn": 1962,
+   "presence_span": [
+    1,
+    1962
+   ],
+   "beat_at_first": "B036"
+  }
+ },
+ "takes_v2": [
+  {
+   "id": "B036",
+   "v1_frame": 1,
+   "v2_frame": 1
+  },
+  {
+   "id": "B037",
+   "v1_frame": 143,
+   "v2_frame": 143
+  },
+  {
+   "id": "B038",
+   "v1_frame": 338,
+   "v2_frame": 338
+  },
+  {
+   "id": "B039",
+   "v1_frame": 535,
+   "v2_frame": 535
+  },
+  {
+   "id": "B040",
+   "v1_frame": 692,
+   "v2_frame": 692
+  },
+  {
+   "id": "B041",
+   "v1_frame": 769,
+   "v2_frame": 775
+  },
+  {
+   "id": "B042",
+   "v1_frame": 893,
+   "v2_frame": 899
+  },
+  {
+   "id": "B043",
+   "v1_frame": 974,
+   "v2_frame": 980
+  },
+  {
+   "id": "B044",
+   "v1_frame": 1167,
+   "v2_frame": 1173
+  },
+  {
+   "id": "B045",
+   "v1_frame": 1318,
+   "v2_frame": 1324
+  },
+  {
+   "id": "B046",
+   "v1_frame": 1515,
+   "v2_frame": 1521
+  },
+  {
+   "id": "B047",
+   "v1_frame": 1633,
+   "v2_frame": 1639
+  },
+  {
+   "id": "B048",
+   "v1_frame": 1813,
+   "v2_frame": 1847
+  }
+ ]
+}

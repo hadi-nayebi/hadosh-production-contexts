@@ -1,0 +1,182 @@
+{
+ "id": "U4-REF-V5-DIFF",
+ "status": "code-done",
+ "code_done_at": "2026-12-26T15:09:30-05:00",
+ "note": "15:09 code-done: dump-v5 (917.7 s, sha unchanged; first attempt killed by VM restart 19:48 UTC at ~f769, rerun clean). 185 keys / 48 families / 60 channels differ, camera identical; 12 groups all classified; 3 MUST-CARRY (REFV5-1 cutter true XY -60.5202, REFV5-2 speedboat word no snap, REFV5-3 print world not camera) in unit4-build/ref-v5-requirements.json + REF-V5-DIFF.md + addendum GEN-INPUTS-DECISIONS.md. Dropped: v5 grid fade/no-grid f548-1801 (EX-2/OG-7, screenshots 8/9/12), v5 cutter model on pin (U4-G11-PATROL, screenshot 10).",
+ "code_done": {
+  "derived": [
+   {
+    "claim": "185 keys differ, 184 visible, 48 families, 60 channels differ, camera max_t 0",
+    "source": "work/u4-ref-v5-diff/diff-raw.json counts",
+    "basis": "1516 common keys x 1962 frames, tol 1e-3 u / 1e-4 channels",
+    "cwd": "PROJ",
+    "command": "python3 work/u4-ref-v5-diff/diff_dumps.py unit4-build/dump v3 unit4-build/dump-v5 v5 work/u4-ref-v5-diff/diff-raw.json",
+    "log": "work/u4-ref-v5-diff/diff.log"
+   },
+   {
+    "claim": "cutter v5 -60.5202 vs spec/v3 -62.5128; shared boats v5-spec angle +0.0000 deg",
+    "source": "work/u4-ref-v5-diff/boats-v3-v5.json + spec/boats_map.json",
+    "basis": "boats_map_u4.measure on both dumps, 12 shared boats + cutter, drawn frames",
+    "cwd": "PROJ",
+    "command": "python3 work/u4-ref-v5-diff/boats_v5.py",
+    "log": "work/u4-ref-v5-diff/boats.log"
+   },
+   {
+    "claim": "speedboat word max step v3 0.0609 vs v5 0.0511",
+    "source": "Word | speedboat world translation both dumps",
+    "basis": "frames 1-599",
+    "cwd": "PROJ",
+    "command": "python3 work/u4-ref-v5-diff/word_runs.py",
+    "log": "work/u4-ref-v5-diff/words.log"
+   },
+   {
+    "claim": "every family classified: groups 12 requirements 3 families 48 unclassified 0",
+    "source": "unit4-build/ref-v5-diff.json",
+    "basis": "48 differing families from diff-raw.json",
+    "cwd": "PROJ",
+    "command": "python3 work/u4-ref-v5-diff/write_ref.py",
+    "log": "work/u4-ref-v5-diff/write.log"
+   }
+  ],
+  "hostile": [
+   {
+    "shape": "missing input (label v9 absent)",
+    "result": "refused by name: FileNotFoundError unit4-build/dump/v9.json (work/u4-ref-v5-diff/hostile.log)"
+   },
+   {
+    "shape": "wrong frame count (Unit 3 v6 4084 f vs U4 v3 1962 f)",
+    "result": "refused by name: AssertionError (4084, 1962) (work/u4-ref-v5-diff/hostile.log)"
+   }
+  ]
+ },
+ "prose_count_evidence": {
+  "files": [
+   {
+    "path": "unit4-build/REF-V5-DIFF.md",
+    "cwd": "PROJ",
+    "logs": [
+     "work/u4-ref-v5-diff/diff.log",
+     "work/u4-ref-v5-diff/boats.log",
+     "work/u4-ref-v5-diff/words.log",
+     "work/u4-ref-v5-diff/write.log",
+     "work/u4-ref-v5-diff/facts.log",
+     "work/u4-ref-v5-diff/hostile.log",
+     "work/u4-ref-v5-diff/dump-v5.log",
+     "work/u4-ref-v5-diff/probe.log"
+    ],
+    "exempt": [
+     {
+      "token": "26",
+      "reason": "date (Dec 26)"
+     },
+     {
+      "token": "2026",
+      "reason": "date"
+     },
+     {
+      "token": "unit4-build/dump-v5",
+      "reason": "path"
+     },
+     {
+      "token": "GRID_EDGE_FADE=1",
+      "reason": "render env setting quoted from ru4_render.sh"
+     },
+     {
+      "token": "19:48",
+      "reason": "VM restart clock time (uptime -s)"
+     },
+     {
+      "token": "1e-3",
+      "reason": "diff tolerance constant"
+     },
+     {
+      "token": "1e-4",
+      "reason": "diff tolerance constant"
+     },
+     {
+      "token": "boats-u3-continuity",
+      "reason": "decision id"
+     },
+     {
+      "token": "f985–1040",
+      "reason": "frame window of c2.json patrol keys (source window, cited in ref-v5-diff.json)"
+     },
+     {
+      "token": "f1019–1281",
+      "reason": "Connection | Patrol differing frame run, diff-raw.json visible_runs"
+     },
+     {
+      "token": "f504–548",
+      "reason": "v4c fade window name from jobs.json J10 history"
+     },
+     {
+      "token": "8",
+      "reason": "Hadi screenshot number"
+     },
+     {
+      "token": "9",
+      "reason": "Hadi screenshot number"
+     },
+     {
+      "token": "44",
+      "reason": "quoted Hadi screenshot caption"
+     },
+     {
+      "token": "204–208",
+      "reason": "source line numbers in raster.cpp"
+     },
+     {
+      "token": "f14–17",
+      "reason": "v3 snap frame window (keys every 4 frames; words.log max step at f15)"
+     },
+     {
+      "token": "4",
+      "reason": "frames in the v3 snap window f14-17"
+     },
+     {
+      "token": "dump-v5",
+      "reason": "folder name"
+     },
+     {
+      "token": "boats_map_u4.measure",
+      "reason": "function name"
+     },
+     {
+      "token": "f1–60",
+      "reason": "requirement window (keys to replace)"
+     },
+     {
+      "token": "f13–60",
+      "reason": "requirement test window"
+     },
+     {
+      "token": "2×",
+      "reason": "requirement test threshold constant"
+     },
+     {
+      "token": "0.03",
+      "reason": "requirement test threshold constant"
+     },
+     {
+      "token": "f96–1843",
+      "reason": "camera hold window from GEN-INPUTS PS rows"
+     }
+    ]
+   }
+  ]
+ },
+ "census_evidence": {
+  "censuses": [
+   {
+    "source": "every differing object family in work/u4-ref-v5-diff/diff-raw.json (all 1516 common keys diffed on all 1962 frames; 185 differing keys grouped into families)",
+    "source_count": 48,
+    "judged_count": 48,
+    "named_unjudged_count": 0,
+    "unjudged_reasons": [],
+    "command": "python3 work/u4-ref-v5-diff/write_ref.py",
+    "cwd": "PROJ",
+    "log": "work/u4-ref-v5-diff/write.log"
+   }
+  ]
+ }
+}

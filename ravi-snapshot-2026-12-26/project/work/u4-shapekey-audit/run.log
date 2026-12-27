@@ -1,0 +1,16 @@
+u4 owner_kinds CAMERA 1 CURVE 49 EMPTY 201 FONT 102 LIGHT 1 MESH 1022 count_outside 0
+u4 field_synonyms claimed_shape_keys 2051 count_outside 0 
+u4 owners_source 1022 owners_with_shape_keys 7 owners_without 1015
+u4 source 38 judged 38 named_unjudged 0 difference 0
+u4 verdicts PASS 38
+u4 extractor_agree 7 extractor_disagree 0 owner_set_symmetric_difference 0
+u4 reference_blocks 7 animated 0 value_zero 31 value_at_max 7 value_between 0
+u4 mute_recorded 0 range_recorded 0 relative_recorded 0 use_relative_recorded 0
+u4 owner B002 | turning leaf 1 key Key.004 blocks 10 reference At rest drawn 0 values At rest=0.0,Curl 01=0.0,Curl 02=0.0,Curl 03=0.0,Curl 04=0.0,Curl 05=0.0,Curl 06=0.0,Curl 07=0.0,Curl 08=0.0,Curl 09=1.0
+u4 owner B002 | turning leaf 2 key Key.005 blocks 10 reference At rest drawn 0 values At rest=0.0,Curl 01=0.0,Curl 02=0.0,Curl 03=0.0,Curl 04=0.0,Curl 05=0.0,Curl 06=0.0,Curl 07=0.0,Curl 08=0.0,Curl 09=1.0
+u4 owner B002 | turning leaf 3 key Key.006 blocks 10 reference At rest drawn 0 values At rest=0.0,Curl 01=0.0,Curl 02=0.0,Curl 03=0.0,Curl 04=0.0,Curl 05=0.0,Curl 06=0.0,Curl 07=0.0,Curl 08=0.0,Curl 09=1.0
+u4 owner Dictionary | Left signatures key Key.001 blocks 2 reference Relaxed spread drawn 1962 values Relaxed spread=0.0,Pressed together=1.0
+u4 owner Dictionary | Left typeset leaf key Key blocks 2 reference Relaxed spread drawn 1962 values Relaxed spread=0.0,Pressed together=1.0
+u4 owner Dictionary | Right signatures key Key.003 blocks 2 reference Relaxed spread drawn 1962 values Relaxed spread=0.0,Pressed together=1.0
+u4 owner Dictionary | Right typeset leaf key Key.002 blocks 2 reference Relaxed spread drawn 1962 values Relaxed spread=0.0,Pressed together=1.0
+shapekeys_csv_rows 38

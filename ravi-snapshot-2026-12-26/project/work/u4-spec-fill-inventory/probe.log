@@ -1,0 +1,4 @@
+arrow dropped (18) rc 2 ['REFUSE: arrows 18 != 19'] PASS
+unreadable channel removed (9) rc 2 ['REFUSE: unreadable 9 != 10'] PASS
+frame end moved rc 2 ['REFUSE: frames != 1-1962'] PASS
+ALL PASS

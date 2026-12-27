@@ -1,0 +1,18 @@
+dump v5 frames 1962 keys 1516 channels 1016 seconds 917.7
+counts {'keys_common': 1516, 'keys_differ': 185, 'keys_differ_visible': 184, 'families': 48, 'channels_differ': 60, 'only_v3': 0, 'only_v5': 0}
+rotation canoe +2.81 deg
+rotation kayak +3.06 deg
+rotation speedboat +2.55 deg
+rotation houseboat +1.99 deg
+rotation hovercraft +2.81 deg
+rotation cutter +1.99 deg
+photo v5 t [-4.477, 5.294, 3.043] scale 2.967 cam_dist 12.954 | v3 cam_dist 4.367
+glow v5 hold 0.6514 v3 f540 0.1878
+grid v5 alpha f520 0.662 f548 0.0
+no-grid span f548-1801 frames 1253 seconds 42
+family Map pin | * max_t 0.11855
+family Word | * max_t 0.22923
+family Word | * max_t 0.22923
+FACTS OK
+boats unmoved v3==v5 7 ['carrack', 'coracle', 'galleon', 'longship', 'runabout', 'trireme', 'yacht']
+FACTS2 OK

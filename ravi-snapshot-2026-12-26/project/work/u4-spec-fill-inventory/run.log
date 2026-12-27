@@ -1,0 +1,55 @@
+{
+ "counts": {
+  "objects": 1376,
+  "meshes": 988,
+  "curves": 140,
+  "materials": 224,
+  "images": 1,
+  "actions": 427,
+  "node_groups": 0,
+  "collections": 18,
+  "lights": 1,
+  "cameras": 1,
+  "fonts": 5,
+  "libraries": 0,
+  "texts": 5
+ },
+ "eval_keys": 1516,
+ "channels": 1016,
+ "not_evaluated": 45,
+ "primary_layers": {
+  "assets": 885,
+  "sets": 450,
+  "dictionary_rig": 39,
+  "camera": 2
+ },
+ "animated_objects": 344,
+ "fcurves": 1120,
+ "hide_render_keyed": 107,
+ "materials_declared": 224,
+ "materials_used": 224,
+ "tray_surfaces": [
+  "B008 | Tray \u2022 fluted stoneware"
+ ]
+}
+collections {'01  •  Atelier': 390, '04.01    /   Size, history and speed': 334, '05  •  Terminal & keyboard': 181, '03.04   /   Direction and comparison': 133, '03.02   /   Size and history': 62, 'Dissolve | linked surfaces': 45, 'Printed surfaces': 45, '03  •  Brush jar': 44, '04  •  B001–02   /   English dictionary': 39, '06  •  B007   /   The idea': 29, '08  •  B004–06   /   Where to begin': 24, '07  •  B001–03   /   The task': 21, '02  •  Cherry workbench': 16, 'Scene Collection': 6, 'B048  •  Inside the computer': 3, '10  •  B008   /   Ceramic tray': 2, '00  •  Camera & light': 2}
+paths {'scale': 486, 'location': 201, 'rotation_euler': 129, 'hide_render': 107, 'visible_shadow': 102, 'hide_viewport': 62, 'delta_scale': 27, 'delta_location': 6}
+tray surface (B008) 2 1 1962 B036
+Z/speed axis (B036+spindle+head) 5 1 1962 B036
+speed-reference grid (B037 lines) 39 1 1962 B036
+readout third slot 4 20 527 B036
+13 boat arrows (Shaft/Vector) 26 1 1962 B036
+arrowheads (extras 19) 16 1 1962 B036
+leaders/tethers 6 1 46 B036
+word labels (13) 13 1 1962 B036
+photo (B040) 5 682 791 B039
+register SIZE/HISTORY/SPEED 17 1 1962 B036
+fourth slot 5 1305 1902 B044
+trial direction 12 172 1816 B037
+CRT/terminal 48 1 1962 B036
+dictionary 10 1 1962 B036
+LANGUAGE MODELS sign 1 None None None
+clear plates (dissolve, not evaluated) 45 None None None
+echo (unreadable bevels) 4 None None None
+inside-computer (B048) 3 1 1962 B036
+ALL PASS

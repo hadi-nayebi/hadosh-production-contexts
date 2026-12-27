@@ -1,0 +1,37 @@
+field,present,kind,verdict,owner,value
+frames,1,frames,PASS,scene-data,"[1, 1962]"
+blender,1,blender,PASS,scene-data,"""4.3.2"""
+anim,1,anim,PASS,scene-data,null
+camera,1,string,PASS,scene-data,"""Camera | Wide \u2192 Tray"""
+compositor,1,bool,PASS,compositor,true
+compositor_nodes,1,compositor_nodes,PASS-OWNED-ELSEWHERE,compositor,"{""types"": [""CompositorNodeComposite"", ""CompositorNodeMixRGB"", ""CompositorNodeRLayers""], ""images"": [], ""groups"": [], ""ani"
+custom_props,1,custom_props,PASS,scene-data,"{""cycles"": ""<bpy id prop: owner=\""SC04 \u2022 A third number\"", name=\""cycles\"", address=0x7f3bf34d57a0>"", ""lead_frames"""
+cycles,1,cycles,PASS-OWNED-ELSEWHERE,render-settings,"{""samples"": 3, ""adaptive"": false, ""denoise"": false, ""max_bounces"": 0, ""transparent"": 5, ""device"": ""CPU"", ""persistent"": t"
+engine,1,string,PASS,render-settings,"""CYCLES"""
+exposure,1,numeric,PASS,world,0.0
+film_transparent,1,bool,PASS,world,false
+fps,1,numeric,PASS,scene-data,30
+gamma,1,numeric,PASS,world,1.0
+handlers,1,handlers,PASS,scene-data,"{""frame_change_pre"": [], ""frame_change_post"": [], ""render_pre"": [], ""render_post"": [], ""load_post"": [""_on_blendfile_load"
+look,1,string,PASS,world,"""None"""
+markers,1,markers,PASS,scene-data,"[[""B036"", 1, null], [""B037"", 141, null], [""B038"", 333, null], [""B039"", 518, null], [""B040"", 669, null], [""B041"", 776, nu"
+motion_blur,1,bool,PASS,render-settings,false
+name,1,string,PASS,scene-data,"""04 \u2022 A third number"""
+render_post,1,render_post,PASS-OWNED-ELSEWHERE,sequencer/compositor,"{""use_compositing"": true, ""use_sequencer"": false, ""use_single_layer"": false}"
+res,1,res,PASS,render-settings,"[1280, 720, 100]"
+view_layer_collections,1,view_layer_collections,PASS-OWNED-ELSEWHERE,collection-visibility,"{""ViewLayer"": [[""Scene Collection"", false, false], [""Scene Collection/00  \u2022  Camera & light"", false, false], [""Scen"
+view_layers,1,view_layers,PASS,scene-data,"[[""ViewLayer"", true], [""Under the prints"", true]]"
+view_transform,1,string,PASS,world,"""Standard"""
+world,1,string,PASS,world,"""Atelier"""
+frame_step,0,absent-claimed,ABSENT-UNRECORDED,scene-data,
+frame_current,0,absent-claimed,ABSENT-UNRECORDED,scene-data,
+fps_base,0,absent-claimed,ABSENT-UNRECORDED,scene-data,
+unit_system,0,absent-claimed,ABSENT-UNRECORDED,scene-data,
+scale_length,0,absent-claimed,ABSENT-UNRECORDED,scene-data,
+gravity,0,absent-claimed,ABSENT-UNRECORDED,scene-data,
+use_simplify,0,absent-claimed,ABSENT-UNRECORDED,scene-data,
+scene_count,0,absent-claimed,ABSENT-UNRECORDED,scene-data,
+active_view_layer,0,absent-claimed,ABSENT-UNRECORDED,scene-data,
+use_preview_range,0,absent-claimed,ABSENT-UNRECORDED,scene-data,
+frame_preview_start,0,absent-claimed,ABSENT-UNRECORDED,scene-data,
+frame_preview_end,0,absent-claimed,ABSENT-UNRECORDED,scene-data,

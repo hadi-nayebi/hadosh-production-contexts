@@ -1,0 +1,50 @@
+source /home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v3.blend
+census source_count 62 = judged 28 + named_unjudged 34 sum 62
+verdicts FAIL 1 NAMED 1 NAMED-UNJUDGED 34 PASS 26
+judged camera/dof = True FAIL
+judged camera/lens = 35.0 PASS
+judged camera/sensor = 36.0 PASS
+judged camera/type = 'PERSP' PASS
+judged scene/compositor = True PASS
+judged scene/cycles/adaptive = False PASS
+judged scene/cycles/denoise = False PASS
+judged scene/cycles/device = 'CPU' PASS
+judged scene/cycles/filter = 1.5 PASS
+judged scene/cycles/light_tree = False NAMED
+judged scene/cycles/max_bounces = 0 PASS
+judged scene/cycles/persistent = True PASS
+judged scene/cycles/samples = 3 PASS
+judged scene/cycles/transparent = 5 PASS
+judged scene/engine = 'CYCLES' PASS
+judged scene/exposure = 0.0 PASS
+judged scene/film_transparent = False PASS
+judged scene/fps = 30 PASS
+judged scene/gamma = 1.0 PASS
+judged scene/look = 'None' PASS
+judged scene/motion_blur = False PASS
+judged scene/render_post/use_compositing = True PASS
+judged scene/render_post/use_sequencer = False PASS
+judged scene/render_post/use_single_layer = False PASS
+judged scene/res_percent = 100 PASS
+judged scene/res_x = 1280 PASS
+judged scene/res_y = 720 PASS
+judged scene/view_transform = 'Standard' PASS
+camera anim dof.aperture_fstop keys 5 span [1, 1893] vmin 0.6399999856948853 vmax 64.0 first 64.0 last 64.0
+camera anim dof.focus_distance keys 5 span [1, 1893] vmin 4.0 vmax 6.099999904632568 first 5.489999771118164 last 4.0
+comp node Render Layers CompositorNodeRLayers layer ViewLayer inputs []
+comp node Render Layers.001 CompositorNodeRLayers layer Under the prints inputs []
+comp node Mix CompositorNodeMixRGB layer None inputs [('Fac', 0.0), ('Image', None), ('Image', None)]
+comp node Composite CompositorNodeComposite layer None inputs [('Image', None), ('Alpha', 1.0)]
+comp links [['Render Layers', 0, 'Mix', 1], ['Render Layers.001', 0, 'Mix', 2], ['Mix', 0, 'Composite', 0]]
+view_layers [['ViewLayer', True], ['Under the prints', True]]
+layer ViewLayer collections 19 excluded ['Scene Collection/Dissolve | linked surfaces']
+layer Under the prints collections 19 excluded ['Scene Collection/Printed surfaces']
+sequencer strips 0 frames [1, 1962]
+U1-GEN light_tree True compositor False view_layers None
+U2-FIX1 light_tree False compositor True view_layers [['ViewLayer', True], ['Under the prints', True]]
+U3-src light_tree False compositor True view_layers [['ViewLayer', False], ['Paper profile', True], ['Solid hull', True]]
+U4 light_tree False compositor True view_layers [['ViewLayer', True], ['Under the prints', True]]
+absent contract keys named 5
+camera anim dof.aperture_fstop vmin_rounded 0.64 vmax_rounded 64.0
+camera anim dof.focus_distance vmin_rounded 4.0 vmax_rounded 6.1
+settings.csv rows 62

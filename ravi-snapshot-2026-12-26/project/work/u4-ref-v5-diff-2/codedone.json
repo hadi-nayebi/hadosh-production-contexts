@@ -1,0 +1,257 @@
+{
+ "jobs": [
+  {
+   "id": "U4-REF-V5-DIFF-2",
+   "status": "code-done",
+   "code_done_at": "2026-12-26T15:18:48-05:00",
+   "note": "15:18 code-done: REFV5-2 proof rewritten. Rule: Word | speedboat (+Rim/Glaze) world translation f13-60, max |p[f+1]-2p[f]+p[f-1]| <= 0.02 u/frame^2 (bounds step change too). v3 FAIL 0.0631@f17 (step change 0.0609@f14); v5 PASS 0.0075@f48 (0.0054@f50); selftest: eased AUTO_CLAMPED launch 1.1u/20f 0.0149 pass, 0.5u/12f 0.0174 pass, v3-shaped snap/linear launch/direction snap fail. ref-v5-requirements.json + ref-v5-diff.json regenerated from fixed source write_ref.py (only REFV5-2 proof/evidence changed); REF-V5-DIFF.md row 2 + GEN-INPUTS-DECISIONS addendum updated.",
+   "code_done": {
+    "derived": [
+     {
+      "claim": "v3 FAIL max|d2p| 0.0631 @f17, max|dstep| 0.0609 @f14",
+      "source": "unit4-build/dump v3.mw.f32 Word | speedboat",
+      "basis": "f13-60, thresh 0.02",
+      "cwd": "PROJ",
+      "command": "python3 work/u4-ref-v5-diff-2/refv5_2_check.py --dump unit4-build/dump --label v3 --json work/u4-ref-v5-diff-2/v3.json",
+      "log": "work/u4-ref-v5-diff-2/v3.log"
+     },
+     {
+      "claim": "v5 PASS max|d2p| 0.0075 @f48, max|dstep| 0.0054 @f50",
+      "source": "unit4-build/dump-v5 v5.mw.f32 Word | speedboat",
+      "basis": "f13-60, thresh 0.02",
+      "cwd": "PROJ",
+      "command": "python3 work/u4-ref-v5-diff-2/refv5_2_check.py --dump unit4-build/dump-v5 --label v5 --json work/u4-ref-v5-diff-2/v5.json",
+      "log": "work/u4-ref-v5-diff-2/v5.log"
+     },
+     {
+      "claim": "selftest OK: eased bezier launches pass (0.0149, 0.0174); v3-shaped snap 0.0609, linear launch 0.0250, direction snap 0.0212 fail",
+      "source": "synthetic smoothstep = Blender AUTO_CLAMPED 2-key bezier",
+      "basis": "5 cases",
+      "cwd": "PROJ",
+      "command": "python3 work/u4-ref-v5-diff-2/refv5_2_check.py --selftest",
+      "log": "work/u4-ref-v5-diff-2/selftest.log"
+     },
+     {
+      "claim": "only REFV5-2 proof/evidence changed in regenerated ref-v5-requirements.json / ref-v5-diff.json",
+      "source": "work/u4-ref-v5-diff/write_ref.py (fixed at source) vs work/u4-ref-v5-diff-2/before/",
+      "basis": "json walk diff",
+      "cwd": "PROJ",
+      "command": "python3 work/u4-ref-v5-diff/write_ref.py",
+      "log": "work/u4-ref-v5-diff-2/write_ref.log"
+     }
+    ],
+    "hostile": [
+     {
+      "shape": "missing dump/label",
+      "result": "refused by name: INPUT ERROR: missing unit4-build/nope/v9.json or unit4-build/nope/v9.mw.f32, rc=2 (work/u4-ref-v5-diff-2/hostile.log)"
+     },
+     {
+      "shape": "window past dump end (--to 1962)",
+      "result": "refused by name: INPUT ERROR: window f13-1962 needs frames 12..1963, dump has 1..1962, rc=2 (work/u4-ref-v5-diff-2/hostile.log)"
+     }
+    ]
+   },
+   "prose_count_evidence": {
+    "files": [
+     {
+      "path": "unit4-build/REF-V5-DIFF.md",
+      "cwd": "PROJ",
+      "logs": [
+       "work/u4-ref-v5-diff/diff.log",
+       "work/u4-ref-v5-diff/boats.log",
+       "work/u4-ref-v5-diff/words.log",
+       "work/u4-ref-v5-diff/write.log",
+       "work/u4-ref-v5-diff/facts.log",
+       "work/u4-ref-v5-diff/hostile.log",
+       "work/u4-ref-v5-diff/dump-v5.log",
+       "work/u4-ref-v5-diff/probe.log",
+       "work/u4-ref-v5-diff-2/v3.log",
+       "work/u4-ref-v5-diff-2/v5.log",
+       "work/u4-ref-v5-diff-2/selftest.log",
+       "work/u4-ref-v5-diff-2/hostile.log",
+       "work/u4-ref-v5-diff-2/write_ref.log"
+      ],
+      "exempt": [
+       {
+        "token": "26",
+        "reason": "date (Dec 26)"
+       },
+       {
+        "token": "2026",
+        "reason": "date"
+       },
+       {
+        "token": "unit4-build/dump-v5",
+        "reason": "path"
+       },
+       {
+        "token": "GRID_EDGE_FADE=1",
+        "reason": "render env setting quoted from ru4_render.sh"
+       },
+       {
+        "token": "19:48",
+        "reason": "VM restart clock time (uptime -s)"
+       },
+       {
+        "token": "1e-3",
+        "reason": "diff tolerance constant"
+       },
+       {
+        "token": "1e-4",
+        "reason": "diff tolerance constant"
+       },
+       {
+        "token": "boats-u3-continuity",
+        "reason": "decision id"
+       },
+       {
+        "token": "f985\u20131040",
+        "reason": "frame window of c2.json patrol keys (source window, cited in ref-v5-diff.json)"
+       },
+       {
+        "token": "f1019\u20131281",
+        "reason": "Connection | Patrol differing frame run, diff-raw.json visible_runs"
+       },
+       {
+        "token": "f504\u2013548",
+        "reason": "v4c fade window name from jobs.json J10 history"
+       },
+       {
+        "token": "8",
+        "reason": "Hadi screenshot number"
+       },
+       {
+        "token": "9",
+        "reason": "Hadi screenshot number"
+       },
+       {
+        "token": "44",
+        "reason": "quoted Hadi screenshot caption"
+       },
+       {
+        "token": "204\u2013208",
+        "reason": "source line numbers in raster.cpp"
+       },
+       {
+        "token": "f14\u201317",
+        "reason": "v3 snap frame window (keys every 4 frames; words.log max step at f15)"
+       },
+       {
+        "token": "4",
+        "reason": "frames in the v3 snap window f14-17"
+       },
+       {
+        "token": "dump-v5",
+        "reason": "folder name"
+       },
+       {
+        "token": "boats_map_u4.measure",
+        "reason": "function name"
+       },
+       {
+        "token": "f1\u201360",
+        "reason": "requirement window (keys to replace)"
+       },
+       {
+        "token": "f13\u201360",
+        "reason": "requirement test window"
+       },
+       {
+        "token": "f96\u20131843",
+        "reason": "camera hold window from GEN-INPUTS PS rows"
+       },
+       {
+        "token": "|p[f+1",
+        "reason": "formula fragment (second difference)"
+       },
+       {
+        "token": "2p[f",
+        "reason": "formula fragment (second difference)"
+       },
+       {
+        "token": "p[f\u22121]|",
+        "reason": "formula fragment (second difference)"
+       },
+       {
+        "token": "step[f\u22121]|",
+        "reason": "formula fragment (step change)"
+       },
+       {
+        "token": "0.02",
+        "reason": "threshold constant of the new rule (THRESH in refv5_2_check.py; printed as 0.020 in v3.log/v5.log)"
+       },
+       {
+        "token": "20-frame",
+        "reason": "selftest synthetic segment length (selftest.log case name '1.1 u / 20 f')"
+       },
+       {
+        "token": "2\u00d7",
+        "reason": "name of the withdrawn old rule, quoted"
+       },
+       {
+        "token": "u/frame\u00b2",
+        "reason": "unit of the threshold"
+       },
+       {
+        "token": "6\u00b7D/N\u00b2",
+        "reason": "bezier max second-difference formula (derivation in refv5_2_check.py docstring)"
+       }
+      ]
+     }
+    ]
+   },
+   "census_evidence": {
+    "censuses": [
+     {
+      "source": "every frame of the REFV5-2 window f13-60 for the gated keys Word | speedboat, Rim | speedboat, Glaze | speedboat in unit4-build/dump (v3)",
+      "source_count": 48,
+      "judged_count": 48,
+      "named_unjudged_count": 0,
+      "unjudged_reasons": [],
+      "command": "python3 work/u4-ref-v5-diff-2/refv5_2_check.py --dump unit4-build/dump --label v3 --json work/u4-ref-v5-diff-2/v3.json",
+      "cwd": "PROJ",
+      "log": "work/u4-ref-v5-diff-2/v3.log"
+     },
+     {
+      "source": "every frame of the REFV5-2 window f13-60 for the gated keys in unit4-build/dump-v5 (v5)",
+      "source_count": 48,
+      "judged_count": 48,
+      "named_unjudged_count": 0,
+      "unjudged_reasons": [],
+      "command": "python3 work/u4-ref-v5-diff-2/refv5_2_check.py --dump unit4-build/dump-v5 --label v5 --json work/u4-ref-v5-diff-2/v5.json",
+      "cwd": "PROJ",
+      "log": "work/u4-ref-v5-diff-2/v5.log"
+     }
+    ]
+   }
+  },
+  {
+   "id": "REV-U4-REF-V5-DIFF-2",
+   "type": "review",
+   "unit": "U4",
+   "request": "H148",
+   "kind": "video",
+   "est_min": 4,
+   "status": "scheduled",
+   "created": "2026-12-26T15:18:48-05:00",
+   "reviews": [
+    "U4-REF-V5-DIFF-2"
+   ],
+   "depends_on": [
+    "U4-REF-V5-DIFF-2"
+   ],
+   "skills": [
+    "~/workspace/custom-skills/worker_review/SKILL.md",
+    "~/workspace/custom-skills/section_zero_unit_upgrade/SKILL.md"
+   ],
+   "task": "Review REFV5-2 proof redo: run work/u4-ref-v5-diff-2/refv5_2_check.py on unit4-build/dump (v3) and dump-v5 (v5) and --selftest; confirm v3 FAILS, v5 PASSES, threshold 0.02 u/frame^2 admits a CC-1 sparse-eased launch and rejects snaps (plant own known-bad); confirm REFV5-2 text in ref-v5-requirements.json, REF-V5-DIFF.md row 2, GEN-INPUTS-DECISIONS addendum carries the rule + command and that only REFV5-2 changed.",
+   "claim_proof": {
+    "scope": "single",
+    "boundary": "REFV5-2 proof rule, script and its three text homes; out of scope: REFV5-1/3, spec, Blender, GEN build",
+    "reference": "REV-U4-REF-V5-DIFF must-fix (v3 0.0609 @f14, v5 0.0054 @f50); dumps unit4-build/dump, unit4-build/dump-v5",
+    "known_bad": "v3 dump must FAIL (rc 1); reviewer-planted snap (e.g. 0.03 u/frame jump from rest on a copy of v5 translations) must FAIL",
+    "live_shape": "v5 dump PASSES (rc 0); eased bezier launch of ~1.1 u over 20 f passes"
+   }
+  }
+ ]
+}

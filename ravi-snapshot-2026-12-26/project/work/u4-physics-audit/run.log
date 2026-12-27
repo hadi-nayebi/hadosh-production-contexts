@@ -1,0 +1,23 @@
+u4 owner_kinds CAMERA 1 CURVE 49 EMPTY 201 FONT 102 LIGHT 1 MESH 1022 count_outside 0
+u4 field_synonyms claimed_rigid_body 0 claimed_rigid_body_world 0 count_outside 0 
+u4 scene_keys 22 anim camera compositor compositor_nodes custom_props cycles engine exposure film_transparent fps gamma handlers look markers motion_blur name render_post res view_layer_collections view_layers view_transform world
+u4 source 1376 judged 1376 named_unjudged 0 difference 0
+u4 verdicts UNRECORDED 1376
+u4 bodies_recorded 0 owners_unrecorded 1376
+u4 modifiers BEVEL 253 WEIGHTED_NORMAL 253 physics_modifiers 0 objects_with_modifiers 253
+u4 extractor_rigid_body_reads 0
+u4 extractor_cloth_reads 0
+u4 extractor_soft_body_reads 0
+u4 extractor_fluid_reads 0
+u4 extractor_collision_reads 0
+u4 extractor_force_field_reads 0
+u4 extractor_dynamic_paint_reads 0
+u4 extractor_physics_reads 0
+reference_u3_source owner_kinds CAMERA 1 CURVE 49 EMPTY 271 FONT 91 LIGHT 1 MESH 1218 count_outside 0
+reference_u3_source field_synonyms claimed_rigid_body 0 claimed_rigid_body_world 0 count_outside 0 
+reference_u3_source scene_keys 20 anim camera compositor compositor_nodes custom_props cycles engine exposure film_transparent fps gamma handlers look markers motion_blur name res view_layers view_transform world
+reference_u3_source source 1631 judged 1631 named_unjudged 0 difference 0
+reference_u3_source verdicts UNRECORDED 1631
+reference_u3_source bodies_recorded 0 owners_unrecorded 1631
+reference_u3_source modifiers BEVEL 253 WEIGHTED_NORMAL 253 physics_modifiers 0 objects_with_modifiers 253
+physics_csv_rows 1376

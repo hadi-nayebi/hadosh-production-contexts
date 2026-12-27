@@ -1,0 +1,21 @@
+census keys 1516 members 10 near-miss 5 plane-neighbours 1 missing 0 frames 1962
+verdicts {'ABSENT': 10}
+member Models | panel drawn 0/1962 basis 0.0000..0.0000 pos 0.000 4.220 0.552 ref 0.000 4.220 1.014 dev 0.462 alpha 0.000 ABSENT
+member Models | body drawn 0/1962 basis 0.0000..0.0000 pos 0.000 4.220 0.552 ref 0.000 4.220 1.014 dev 0.462 alpha 0.000 ABSENT
+member Models | fine keyline drawn 0/1962 basis 0.0000..0.0000 pos 0.000 4.220 0.552 ref 0.000 4.170 1.032 dev 0.483 alpha 0.000 ABSENT
+member Models | inset drawn 0/1962 basis 0.0000..0.0000 pos 0.000 4.220 0.552 ref 0.000 4.150 1.040 dev 0.493 alpha 0.000 ABSENT
+member Models | base drawn 0/1962 basis 0.0000..0.0000 pos -0.000 4.220 0.552 ref -1.910 4.220 0.604 dev 1.911 alpha 0.000 ABSENT
+member Models | brass pin drawn 0/1962 basis 0.0000..0.0000 pos -0.000 4.220 0.552 ref -2.212 4.119 1.051 dev 2.270 alpha 0.000 ABSENT
+member Models | base.001 drawn 0/1962 basis 0.0000..0.0000 pos 0.000 4.220 0.552 ref 1.910 4.220 0.604 dev 1.911 alpha 0.000 ABSENT
+member Models | brass pin.001 drawn 0/1962 basis 0.0000..0.0000 pos 0.000 4.220 0.552 ref 2.212 4.119 1.051 dev 2.270 alpha 0.000 ABSENT
+member B007 | LANGUAGE MODELS drawn 0/1962 basis 0.0000..0.0000 pos -0.000 4.220 0.552 ref -0.008 4.106 1.087 dev 0.547 alpha 0.000 ABSENT
+member B007 | LANGUAGE MODELS#2 drawn 0/1962 basis 0.0000..0.0000 pos -0.000 4.220 0.552 ref -0.008 4.106 1.087 dev 0.547 alpha 0.000 ABSENT
+near-miss Dictionary | Left signatures -- dictionary page ink, not the sign
+near-miss Dictionary | Right signatures -- dictionary page ink, not the sign
+near-miss Language | glow on bezel -- CRT bezel glow rig, not the sign
+near-miss Model | speedboat -- boat model rig, not the sign
+near-miss Model | houseboat -- boat model rig, not the sign
+plane-neighbour B007 | On the back bench -- bench caption text on the sign plane, not sign member
+unnamed near-miss/neighbour 0
+census arithmetic source 16 = judged 10 + named 6
+members.csv rows 10

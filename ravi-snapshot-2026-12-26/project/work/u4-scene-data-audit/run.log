@@ -1,0 +1,28 @@
+u4 source 36 judged 24 named_unjudged 12 difference 0
+u4 verdicts ABSENT-UNRECORDED 12 PASS 20 PASS-OWNED-ELSEWHERE 4
+scene_fields_csv_rows 36
+recorded_fields 24 absent_fields 12
+absent_names frame_step,frame_current,fps_base,unit_system,scale_length,gravity,use_simplify,scene_count,active_view_layer,use_preview_range,frame_preview_start,frame_preview_end
+frames [1, 1962] frame_count 1962 fps 30 duration_s 65.4
+scene_name 04 • A third number camera Camera | Wide → Tray camera_objects 1
+markers 13 first ['B036', 1, None] last ['B048', 1842, None] marker_cameras 0
+view_layers [["ViewLayer", true], ["Under the prints", true]] layers_use_true 2
+handlers {"frame_change_pre": [], "frame_change_post": [], "render_pre": [], "render_post": [], "load_post": ["_on_blendfile_load_post"]}
+custom_props_keys c8_key_pull_done,cycles,lead_frames,preceding frames,retime,unit unit_prop 4 preceding_frames 8217 lead_frames 26
+geom-v3.json frame_start 1 frame_end 1962 frame_current 1957 fps 30 agree 1
+sdna-v3.json frame_start 1 frame_end 1962 frame_current 1957 fps 30 agree 1
+extras-v3.json frame_start 1 frame_end 1962 fps 30 agree 1
+synonym_keys 17 count_outside 13
+synonym_outside arrival_frame 5
+synonym_outside contact_frames 5
+synonym_outside exit_step 1
+synonym_outside frame_change_post 1
+synonym_outside frame_change_pre 1
+synonym_outside gravity_per_frame 5
+synonym_outside in_scene 1376
+synonym_outside launch_frame 5
+synonym_outside lead_frames 1
+synonym_outside max_consec_frame_keys 1659
+synonym_outside preceding frames 1
+synonym_outside projection_frame 1
+synonym_outside unit 1

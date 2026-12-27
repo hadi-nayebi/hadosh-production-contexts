@@ -1,0 +1,7615 @@
+{
+ "a": {
+  "dir": "unit4-build/dump",
+  "label": "v3",
+  "source": "/home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v3.blend",
+  "sha": "e6ecc3aafe98557c0d0aa69472a14cc98b487729cd687cd3354fb0f38dc24901"
+ },
+ "b": {
+  "dir": "unit4-build/dump-v5",
+  "label": "v5",
+  "source": "/home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v5-C5.blend",
+  "sha": "2e3ab724f083195f5761dafd87595cb806a5e0eecac92b6b965723e24d9026f2",
+  "sha_after": "2e3ab724f083195f5761dafd87595cb806a5e0eecac92b6b965723e24d9026f2"
+ },
+ "frames": 1962,
+ "tol": {
+  "t": 0.001,
+  "basis": 0.001,
+  "col": 0.001,
+  "ch": 0.0001
+ },
+ "n_common": 1516,
+ "only_a": [],
+ "only_b": [],
+ "n_channels_common": 1016,
+ "channels_only_a": [],
+ "channels_only_b": [],
+ "camera": {
+  "key": "Camera | Wide \u2192 Tray",
+  "max_t": 0.0,
+  "max_b": 0.0
+ },
+ "n_keys_differ": 185,
+ "n_keys_differ_visible": 184,
+ "families": [
+  {
+   "family": "Photo | rim",
+   "n": 1,
+   "max_t": 8.60324,
+   "max_b": 1.96661,
+   "max_c": 0,
+   "n_visible": 1,
+   "keys": [
+    "Photo | rim"
+   ],
+   "visible_runs": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "visible_frames": 1962
+  },
+  {
+   "family": "Photo | paper",
+   "n": 1,
+   "max_t": 8.59423,
+   "max_b": 1.96661,
+   "max_c": 0,
+   "n_visible": 1,
+   "keys": [
+    "Photo | paper"
+   ],
+   "visible_runs": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "visible_frames": 1962
+  },
+  {
+   "family": "B040 | Photograph",
+   "n": 1,
+   "max_t": 8.58761,
+   "max_b": 1.96661,
+   "max_c": 0,
+   "n_visible": 1,
+   "keys": [
+    "B040 | Photograph"
+   ],
+   "visible_runs": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "visible_frames": 1962
+  },
+  {
+   "family": "Photo | Full frame",
+   "n": 1,
+   "max_t": 8.58761,
+   "max_b": 1.96661,
+   "max_c": 0,
+   "n_visible": 1,
+   "keys": [
+    "Photo | Full frame"
+   ],
+   "visible_runs": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "visible_frames": 1962
+  },
+  {
+   "family": "B048 | Interior",
+   "n": 1,
+   "max_t": 4.51514,
+   "max_b": 0.20791,
+   "max_c": 0,
+   "n_visible": 0,
+   "keys": [
+    "B048 | Interior"
+   ],
+   "visible_runs": [],
+   "visible_frames": 0
+  },
+  {
+   "family": "Connection | Patrol",
+   "n": 1,
+   "max_t": 0.58692,
+   "max_b": 3.00692,
+   "max_c": 0,
+   "n_visible": 1,
+   "keys": [
+    "Connection | Patrol"
+   ],
+   "visible_runs": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "visible_frames": 1962
+  },
+  {
+   "family": "Fleet | *",
+   "n": 3,
+   "max_t": 1.37986,
+   "max_b": 0,
+   "max_c": 0,
+   "n_visible": 3,
+   "keys": [
+    "Fleet | Speedboat",
+    "Fleet | Houseboat",
+    "Fleet | Cutter"
+   ],
+   "visible_runs": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "visible_frames": 1962
+  },
+  {
+   "family": "B043 | Patrol course",
+   "n": 1,
+   "max_t": 1.37986,
+   "max_b": 0,
+   "max_c": 0,
+   "n_visible": 1,
+   "keys": [
+    "B043 | Patrol course"
+   ],
+   "visible_runs": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "visible_frames": 1962
+  },
+  {
+   "family": "Patrol | Wake",
+   "n": 1,
+   "max_t": 1.37986,
+   "max_b": 0,
+   "max_c": 0,
+   "n_visible": 1,
+   "keys": [
+    "Patrol | Wake"
+   ],
+   "visible_runs": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "visible_frames": 1962
+  },
+  {
+   "family": "Foam",
+   "n": 4,
+   "max_t": 1.37986,
+   "max_b": 0,
+   "max_c": 0,
+   "n_visible": 4,
+   "keys": [
+    "Foam",
+    "Foam.001",
+    "Foam#2",
+    "Foam.001#2"
+   ],
+   "visible_runs": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "visible_frames": 1962
+  },
+  {
+   "family": "Bow wash",
+   "n": 4,
+   "max_t": 1.37986,
+   "max_b": 0,
+   "max_c": 0,
+   "n_visible": 4,
+   "keys": [
+    "Bow wash",
+    "Bow wash.001",
+    "Bow wash#2",
+    "Bow wash.001#2"
+   ],
+   "visible_runs": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "visible_frames": 1962
+  },
+  {
+   "family": "B037 | Parallel to size",
+   "n": 14,
+   "max_t": 0,
+   "max_b": 0.999,
+   "max_c": 1.0,
+   "n_visible": 14,
+   "keys": [
+    "B037 | Parallel to size",
+    "B037 | Parallel to size.001",
+    "B037 | Parallel to size.002",
+    "B037 | Parallel to size.003",
+    "B037 | Parallel to size.004",
+    "B037 | Parallel to size.005",
+    "B037 | Parallel to size.006",
+    "B037 | Parallel to size.007",
+    "B037 | Parallel to size.008",
+    "B037 | Parallel to size.009",
+    "B037 | Parallel to size.010",
+    "B037 | Parallel to size.011",
+    "B037 | Parallel to size.012",
+    "B037 | Parallel to size.013"
+   ],
+   "visible_runs": [
+    [
+     501,
+     1962
+    ]
+   ],
+   "visible_frames": 1462
+  },
+  {
+   "family": "B037 | Parallel to history",
+   "n": 22,
+   "max_t": 0,
+   "max_b": 0.999,
+   "max_c": 1.0,
+   "n_visible": 22,
+   "keys": [
+    "B037 | Parallel to history",
+    "B037 | Parallel to history.001",
+    "B037 | Parallel to history.002",
+    "B037 | Parallel to history.003",
+    "B037 | Parallel to history.004",
+    "B037 | Parallel to history.005",
+    "B037 | Parallel to history.006",
+    "B037 | Parallel to history.007",
+    "B037 | Parallel to history.008",
+    "B037 | Parallel to history.009",
+    "B037 | Parallel to history.010",
+    "B037 | Parallel to history.011",
+    "B037 | Parallel to history.012",
+    "B037 | Parallel to history.013",
+    "B037 | Parallel to history.014",
+    "B037 | Parallel to history.015",
+    "B037 | Parallel to history.016",
+    "B037 | Parallel to history.017",
+    "B037 | Parallel to history.018",
+    "B037 | Parallel to history.019",
+    "B037 | Parallel to history.020",
+    "B037 | Parallel to history.021"
+   ],
+   "visible_runs": [
+    [
+     501,
+     1962
+    ]
+   ],
+   "visible_frames": 1462
+  },
+  {
+   "family": "Principal measure",
+   "n": 2,
+   "max_t": 0,
+   "max_b": 0,
+   "max_c": 1.0,
+   "n_visible": 2,
+   "keys": [
+    "Principal measure",
+    "Principal measure.001"
+   ],
+   "visible_runs": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "visible_frames": 1458
+  },
+  {
+   "family": "Word | *",
+   "n": 2,
+   "max_t": 0.22923,
+   "max_b": 0,
+   "max_c": 0,
+   "n_visible": 2,
+   "keys": [
+    "Word | houseboat",
+    "Word | speedboat"
+   ],
+   "visible_runs": [
+    [
+     14,
+     591
+    ]
+   ],
+   "visible_frames": 578
+  },
+  {
+   "family": "Rim | *",
+   "n": 2,
+   "max_t": 0.22923,
+   "max_b": 0,
+   "max_c": 0,
+   "n_visible": 2,
+   "keys": [
+    "Rim | houseboat",
+    "Rim | speedboat"
+   ],
+   "visible_runs": [
+    [
+     14,
+     591
+    ]
+   ],
+   "visible_frames": 578
+  },
+  {
+   "family": "Glaze | *",
+   "n": 2,
+   "max_t": 0.22923,
+   "max_b": 0,
+   "max_c": 0,
+   "n_visible": 2,
+   "keys": [
+    "Glaze | houseboat",
+    "Glaze | speedboat"
+   ],
+   "visible_runs": [
+    [
+     14,
+     591
+    ]
+   ],
+   "visible_frames": 578
+  },
+  {
+   "family": "Ink | *",
+   "n": 4,
+   "max_t": 0.22923,
+   "max_b": 0,
+   "max_c": 0,
+   "n_visible": 4,
+   "keys": [
+    "Ink | HOUSEBOAT",
+    "Ink | SPEEDBOAT",
+    "Ink | HOUSEBOAT#2",
+    "Ink | SPEEDBOAT#2"
+   ],
+   "visible_runs": [
+    [
+     14,
+     591
+    ]
+   ],
+   "visible_frames": 578
+  },
+  {
+   "family": "Function | Patrol",
+   "n": 1,
+   "max_t": 0.12422,
+   "max_b": 0,
+   "max_c": 0,
+   "n_visible": 1,
+   "keys": [
+    "Function | Patrol"
+   ],
+   "visible_runs": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "visible_frames": 1962
+  },
+  {
+   "family": "Map pin | *",
+   "n": 6,
+   "max_t": 0.11855,
+   "max_b": 0,
+   "max_c": 0,
+   "n_visible": 6,
+   "keys": [
+    "Map pin | canoe",
+    "Map pin | kayak",
+    "Map pin | hovercraft",
+    "Map pin | houseboat",
+    "Map pin | speedboat",
+    "Map pin | cutter"
+   ],
+   "visible_runs": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "visible_frames": 1962
+  },
+  {
+   "family": "Porcelain pin",
+   "n": 13,
+   "max_t": 0.11855,
+   "max_b": 0,
+   "max_c": 0,
+   "n_visible": 13,
+   "keys": [
+    "Porcelain pin.074",
+    "Porcelain pin.075",
+    "Porcelain pin.076",
+    "Porcelain pin.077",
+    "Porcelain pin.086",
+    "Porcelain pin.087",
+    "Porcelain pin.088",
+    "Porcelain pin.089",
+    "Porcelain pin.090",
+    "Porcelain pin.091",
+    "Porcelain pin",
+    "Porcelain pin.001",
+    "Porcelain pin.002"
+   ],
+   "visible_runs": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "visible_frames": 1962
+  },
+  {
+   "family": "B039 | Vertical projection *",
+   "n": 4,
+   "max_t": 0.11855,
+   "max_b": 0,
+   "max_c": 0,
+   "n_visible": 4,
+   "keys": [
+    "B039 | Vertical projection canoe",
+    "B039 | Vertical projection kayak",
+    "B039 | Vertical projection hovercraft",
+    "B039 | Vertical projection cutter"
+   ],
+   "visible_runs": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "visible_frames": 1962
+  },
+  {
+   "family": "B039 | Drop *",
+   "n": 19,
+   "max_t": 0.11855,
+   "max_b": 0,
+   "max_c": 0,
+   "n_visible": 19,
+   "keys": [
+    "B039 | Drop canoe",
+    "B039 | Drop canoe.001",
+    "B039 | Drop canoe.002",
+    "B039 | Drop kayak",
+    "B039 | Drop kayak.001",
+    "B039 | Drop kayak.002",
+    "B039 | Drop kayak.003",
+    "B039 | Drop kayak.004",
+    "B039 | Drop kayak.005",
+    "B039 | Drop kayak.006",
+    "B039 | Drop hovercraft",
+    "B039 | Drop hovercraft.001",
+    "B039 | Drop cutter",
+    "B039 | Drop cutter.001",
+    "B039 | Drop cutter.002",
+    "B039 | Drop cutter.003",
+    "B039 | Drop cutter.004",
+    "B039 | Drop cutter.005",
+    "B039 | Drop cutter.006"
+   ],
+   "visible_runs": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "visible_frames": 1962
+  },
+  {
+   "family": "B039 | Fine leader *",
+   "n": 6,
+   "max_t": 0.11855,
+   "max_b": 0,
+   "max_c": 0,
+   "n_visible": 6,
+   "keys": [
+    "B039 | Fine leader canoe",
+    "B039 | Fine leader kayak",
+    "B039 | Fine leader speedboat",
+    "B039 | Fine leader houseboat",
+    "B039 | Fine leader hovercraft",
+    "B039 | Fine leader cutter"
+   ],
+   "visible_runs": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "visible_frames": 1962
+  },
+  {
+   "family": "Filament | *",
+   "n": 6,
+   "max_t": 0.11855,
+   "max_b": 0.10068,
+   "max_c": 0,
+   "n_visible": 6,
+   "keys": [
+    "Filament | speedboat",
+    "Filament | houseboat",
+    "Filament | canoe",
+    "Filament | kayak",
+    "Filament | hovercraft",
+    "Filament | cutter"
+   ],
+   "visible_runs": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "visible_frames": 1962
+  },
+  {
+   "family": "Arrowhead",
+   "n": 6,
+   "max_t": 0.11806,
+   "max_b": 0.05174,
+   "max_c": 0,
+   "n_visible": 6,
+   "keys": [
+    "Arrowhead.005",
+    "Arrowhead.006",
+    "Arrowhead.011",
+    "Arrowhead.012",
+    "Arrowhead.013",
+    "Arrowhead.015"
+   ],
+   "visible_runs": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "visible_frames": 1962
+  },
+  {
+   "family": "Head | *",
+   "n": 6,
+   "max_t": 0.11618,
+   "max_b": 0.05174,
+   "max_c": 0,
+   "n_visible": 6,
+   "keys": [
+    "Head | canoe",
+    "Head | kayak",
+    "Head | hovercraft",
+    "Head | houseboat",
+    "Head | speedboat",
+    "Head | cutter"
+   ],
+   "visible_runs": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "visible_frames": 1962
+  },
+  {
+   "family": "Length | *",
+   "n": 6,
+   "max_t": 0,
+   "max_b": 0.10708,
+   "max_c": 0,
+   "n_visible": 6,
+   "keys": [
+    "Length | canoe",
+    "Length | kayak",
+    "Length | hovercraft",
+    "Length | houseboat",
+    "Length | speedboat",
+    "Length | cutter"
+   ],
+   "visible_runs": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "visible_frames": 1962
+  },
+  {
+   "family": "Shaft | *",
+   "n": 6,
+   "max_t": 0.05815,
+   "max_b": 0.10708,
+   "max_c": 0,
+   "n_visible": 6,
+   "keys": [
+    "Shaft | canoe",
+    "Shaft | kayak",
+    "Shaft | hovercraft",
+    "Shaft | houseboat",
+    "Shaft | speedboat",
+    "Shaft | cutter"
+   ],
+   "visible_runs": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "visible_frames": 1962
+  },
+  {
+   "family": "Vector | *",
+   "n": 6,
+   "max_t": 0,
+   "max_b": 0.0482,
+   "max_c": 0,
+   "n_visible": 6,
+   "keys": [
+    "Vector | canoe",
+    "Vector | kayak",
+    "Vector | hovercraft",
+    "Vector | houseboat",
+    "Vector | speedboat",
+    "Vector | cutter"
+   ],
+   "visible_runs": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "visible_frames": 1962
+  },
+  {
+   "family": "B038 | Size and history stay fixed",
+   "n": 1,
+   "max_t": 0.03874,
+   "max_b": 0,
+   "max_c": 0,
+   "n_visible": 1,
+   "keys": [
+    "B038 | Size and history stay fixed"
+   ],
+   "visible_runs": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "visible_frames": 1962
+  },
+  {
+   "family": "Focus ring",
+   "n": 4,
+   "max_t": 0.03874,
+   "max_b": 0,
+   "max_c": 0,
+   "n_visible": 4,
+   "keys": [
+    "Focus ring.002",
+    "Focus ring.003",
+    "Focus ring.002#2",
+    "Focus ring.003#2"
+   ],
+   "visible_runs": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "visible_frames": 1962
+  },
+  {
+   "family": "B036 | * coordinates",
+   "n": 1,
+   "max_t": 0.02947,
+   "max_b": 0,
+   "max_c": 0,
+   "n_visible": 1,
+   "keys": [
+    "B036 | Speedboat coordinates"
+   ],
+   "visible_runs": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "visible_frames": 1898
+  },
+  {
+   "family": "Coordinates | ink",
+   "n": 1,
+   "max_t": 0.02947,
+   "max_b": 0,
+   "max_c": 0,
+   "n_visible": 1,
+   "keys": [
+    "Coordinates | ink.001"
+   ],
+   "visible_runs": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "visible_frames": 1898
+  },
+  {
+   "family": "Ink | [",
+   "n": 2,
+   "max_t": 0.02947,
+   "max_b": 0,
+   "max_c": 0,
+   "n_visible": 2,
+   "keys": [
+    "Ink | [",
+    "Ink | [#2"
+   ],
+   "visible_runs": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "visible_frames": 1898
+  },
+  {
+   "family": "Ink | ,",
+   "n": 4,
+   "max_t": 0.02947,
+   "max_b": 0,
+   "max_c": 0,
+   "n_visible": 4,
+   "keys": [
+    "Ink | ,",
+    "Ink | ,.002",
+    "Ink | ,#2",
+    "Ink | ,.002#2"
+   ],
+   "visible_runs": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "visible_frames": 1898
+  },
+  {
+   "family": "Ink | ]",
+   "n": 2,
+   "max_t": 0.02947,
+   "max_b": 0,
+   "max_c": 0,
+   "n_visible": 2,
+   "keys": [
+    "Ink | ]",
+    "Ink | ]#2"
+   ],
+   "visible_runs": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "visible_frames": 1898
+  },
+  {
+   "family": "Ink | 6",
+   "n": 2,
+   "max_t": 0.02947,
+   "max_b": 0,
+   "max_c": 0,
+   "n_visible": 2,
+   "keys": [
+    "Ink | 6.001",
+    "Ink | 6.001#2"
+   ],
+   "visible_runs": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "visible_frames": 1898
+  },
+  {
+   "family": "Ink | 2",
+   "n": 2,
+   "max_t": 0.02947,
+   "max_b": 0,
+   "max_c": 0,
+   "n_visible": 2,
+   "keys": [
+    "Ink | 2.001",
+    "Ink | 2.001#2"
+   ],
+   "visible_runs": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "visible_frames": 1898
+  },
+  {
+   "family": "Third slot | ,",
+   "n": 1,
+   "max_t": 0.02947,
+   "max_b": 0,
+   "max_c": 0,
+   "n_visible": 1,
+   "keys": [
+    "Third slot | ,"
+   ],
+   "visible_runs": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "visible_frames": 1898
+  },
+  {
+   "family": "Third slot | 0",
+   "n": 1,
+   "max_t": 0.02947,
+   "max_b": 0,
+   "max_c": 0,
+   "n_visible": 1,
+   "keys": [
+    "Third slot | 0"
+   ],
+   "visible_runs": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "visible_frames": 1898
+  },
+  {
+   "family": "Ink | 0",
+   "n": 2,
+   "max_t": 0.02947,
+   "max_b": 0,
+   "max_c": 0,
+   "n_visible": 2,
+   "keys": [
+    "Ink | 0",
+    "Ink | 0#2"
+   ],
+   "visible_runs": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "visible_frames": 1898
+  },
+  {
+   "family": "Third slot | 3",
+   "n": 1,
+   "max_t": 0.02947,
+   "max_b": 0,
+   "max_c": 0,
+   "n_visible": 1,
+   "keys": [
+    "Third slot | 3"
+   ],
+   "visible_runs": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "visible_frames": 1898
+  },
+  {
+   "family": "Ink | 3",
+   "n": 2,
+   "max_t": 0.02947,
+   "max_b": 0,
+   "max_c": 0,
+   "n_visible": 2,
+   "keys": [
+    "Ink | 3",
+    "Ink | 3#2"
+   ],
+   "visible_runs": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "visible_frames": 1898
+  },
+  {
+   "family": "Third slot | 4",
+   "n": 1,
+   "max_t": 0.02947,
+   "max_b": 0,
+   "max_c": 0,
+   "n_visible": 1,
+   "keys": [
+    "Third slot | 4"
+   ],
+   "visible_runs": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "visible_frames": 1898
+  },
+  {
+   "family": "Ink | 4",
+   "n": 2,
+   "max_t": 0.02947,
+   "max_b": 0,
+   "max_c": 0,
+   "n_visible": 2,
+   "keys": [
+    "Ink | 4",
+    "Ink | 4#2"
+   ],
+   "visible_runs": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "visible_frames": 1898
+  },
+  {
+   "family": "B037 | Lift *",
+   "n": 2,
+   "max_t": 0.02947,
+   "max_b": 0,
+   "max_c": 0,
+   "n_visible": 2,
+   "keys": [
+    "B037 | Lift speedboat",
+    "B037 | Lift houseboat"
+   ],
+   "visible_runs": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "visible_frames": 1962
+  },
+  {
+   "family": "Model | *",
+   "n": 2,
+   "max_t": 0.02947,
+   "max_b": 0,
+   "max_c": 0,
+   "n_visible": 2,
+   "keys": [
+    "Model | speedboat",
+    "Model | houseboat"
+   ],
+   "visible_runs": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "visible_frames": 1962
+  }
+ ],
+ "keys": [
+  {
+   "key": "B040 | Photograph",
+   "family": "B040 | Photograph",
+   "type": "EMPTY",
+   "max_t": 8.58761,
+   "at_t": 97,
+   "max_b": 1.96661,
+   "at_b": 719,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 84,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [
+    [
+     708,
+     791
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Photo | rim",
+   "family": "Photo | rim",
+   "type": "MESH",
+   "max_t": 8.60324,
+   "at_t": 719,
+   "max_b": 1.96661,
+   "at_b": 719,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 84,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [
+    [
+     708,
+     791
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Photo | paper",
+   "family": "Photo | paper",
+   "type": "MESH",
+   "max_t": 8.59423,
+   "at_t": 719,
+   "max_b": 1.96661,
+   "at_b": 719,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 84,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [
+    [
+     708,
+     791
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Photo | Full frame",
+   "family": "Photo | Full frame",
+   "type": "MESH",
+   "max_t": 8.58761,
+   "at_t": 97,
+   "max_b": 1.96661,
+   "at_b": 719,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 84,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [
+    [
+     708,
+     791
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Vector | canoe",
+   "family": "Vector | *",
+   "type": "EMPTY",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.04228,
+   "at_b": 582,
+   "max_c": 0.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1962,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Length | canoe",
+   "family": "Length | *",
+   "type": "EMPTY",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.08028,
+   "at_b": 1,
+   "max_c": 0.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1962,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Shaft | canoe",
+   "family": "Shaft | *",
+   "type": "MESH",
+   "max_t": 0.04464,
+   "at_t": 1,
+   "max_b": 0.08028,
+   "at_b": 1,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 1962,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Head | canoe",
+   "family": "Head | *",
+   "type": "EMPTY",
+   "max_t": 0.08914,
+   "at_t": 1,
+   "max_b": 0.04228,
+   "at_b": 582,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 1962,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Arrowhead.005",
+   "family": "Arrowhead",
+   "type": "MESH",
+   "max_t": 0.09117,
+   "at_t": 1,
+   "max_b": 0.04228,
+   "at_b": 582,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 1962,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Vector | kayak",
+   "family": "Vector | *",
+   "type": "EMPTY",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.0482,
+   "at_b": 587,
+   "max_c": 0.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1962,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Length | kayak",
+   "family": "Length | *",
+   "type": "EMPTY",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.10708,
+   "at_b": 1,
+   "max_c": 0.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1962,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Shaft | kayak",
+   "family": "Shaft | *",
+   "type": "MESH",
+   "max_t": 0.05815,
+   "at_t": 556,
+   "max_b": 0.10708,
+   "at_b": 540,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 1962,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Head | kayak",
+   "family": "Head | *",
+   "type": "EMPTY",
+   "max_t": 0.11618,
+   "at_t": 1,
+   "max_b": 0.0482,
+   "at_b": 587,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 1962,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Arrowhead.006",
+   "family": "Arrowhead",
+   "type": "MESH",
+   "max_t": 0.11806,
+   "at_t": 557,
+   "max_b": 0.0482,
+   "at_b": 587,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 1962,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Map pin | canoe",
+   "family": "Map pin | *",
+   "type": "EMPTY",
+   "max_t": 0.09169,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Porcelain pin.074",
+   "family": "Porcelain pin",
+   "type": "MESH",
+   "max_t": 0.09169,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Porcelain pin.075",
+   "family": "Porcelain pin",
+   "type": "MESH",
+   "max_t": 0.09169,
+   "at_t": 46,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Map pin | kayak",
+   "family": "Map pin | *",
+   "type": "EMPTY",
+   "max_t": 0.11855,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Porcelain pin.076",
+   "family": "Porcelain pin",
+   "type": "MESH",
+   "max_t": 0.11855,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Porcelain pin.077",
+   "family": "Porcelain pin",
+   "type": "MESH",
+   "max_t": 0.11855,
+   "at_t": 6,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Vector | hovercraft",
+   "family": "Vector | *",
+   "type": "EMPTY",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.04133,
+   "at_b": 581,
+   "max_c": 0.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1962,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Length | hovercraft",
+   "family": "Length | *",
+   "type": "EMPTY",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.08061,
+   "at_b": 1,
+   "max_c": 0.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1962,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Shaft | hovercraft",
+   "family": "Shaft | *",
+   "type": "MESH",
+   "max_t": 0.04218,
+   "at_t": 581,
+   "max_b": 0.08061,
+   "at_b": 1,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 1962,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Head | hovercraft",
+   "family": "Head | *",
+   "type": "EMPTY",
+   "max_t": 0.08418,
+   "at_t": 582,
+   "max_b": 0.05174,
+   "at_b": 594,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 1962,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Arrowhead.011",
+   "family": "Arrowhead",
+   "type": "MESH",
+   "max_t": 0.08708,
+   "at_t": 582,
+   "max_b": 0.05174,
+   "at_b": 594,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 1962,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Map pin | hovercraft",
+   "family": "Map pin | *",
+   "type": "EMPTY",
+   "max_t": 0.0878,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Porcelain pin.086",
+   "family": "Porcelain pin",
+   "type": "MESH",
+   "max_t": 0.0878,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Porcelain pin.087",
+   "family": "Porcelain pin",
+   "type": "MESH",
+   "max_t": 0.0878,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Vector | houseboat",
+   "family": "Vector | *",
+   "type": "EMPTY",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.03268,
+   "at_b": 1,
+   "max_c": 0.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1962,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Length | houseboat",
+   "family": "Length | *",
+   "type": "EMPTY",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.05326,
+   "at_b": 937,
+   "max_c": 0.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1962,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Shaft | houseboat",
+   "family": "Shaft | *",
+   "type": "MESH",
+   "max_t": 0.01605,
+   "at_t": 302,
+   "max_b": 0.05326,
+   "at_b": 937,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 1962,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Head | houseboat",
+   "family": "Head | *",
+   "type": "EMPTY",
+   "max_t": 0.03198,
+   "at_t": 302,
+   "max_b": 0.03637,
+   "at_b": 595,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 1962,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Arrowhead.012",
+   "family": "Arrowhead",
+   "type": "MESH",
+   "max_t": 0.03401,
+   "at_t": 302,
+   "max_b": 0.03637,
+   "at_b": 595,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 1962,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Map pin | houseboat",
+   "family": "Map pin | *",
+   "type": "EMPTY",
+   "max_t": 0.03452,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Porcelain pin.088",
+   "family": "Porcelain pin",
+   "type": "MESH",
+   "max_t": 0.03452,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Porcelain pin.089",
+   "family": "Porcelain pin",
+   "type": "MESH",
+   "max_t": 0.03452,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Word | houseboat",
+   "family": "Word | *",
+   "type": "EMPTY",
+   "max_t": 0.0063,
+   "at_t": 526,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 445,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     147,
+     591
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Rim | houseboat",
+   "family": "Rim | *",
+   "type": "MESH",
+   "max_t": 0.0063,
+   "at_t": 526,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 445,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     147,
+     591
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Glaze | houseboat",
+   "family": "Glaze | *",
+   "type": "MESH",
+   "max_t": 0.0063,
+   "at_t": 526,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 445,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     147,
+     591
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Ink | HOUSEBOAT",
+   "family": "Ink | *",
+   "type": "FONT",
+   "max_t": 0.0063,
+   "at_t": 526,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 445,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     147,
+     591
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Vector | speedboat",
+   "family": "Vector | *",
+   "type": "EMPTY",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.03944,
+   "at_b": 1,
+   "max_c": 0.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1962,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Length | speedboat",
+   "family": "Length | *",
+   "type": "EMPTY",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.04743,
+   "at_b": 595,
+   "max_c": 0.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1962,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Shaft | speedboat",
+   "family": "Shaft | *",
+   "type": "MESH",
+   "max_t": 0.01809,
+   "at_t": 378,
+   "max_b": 0.04743,
+   "at_b": 595,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 1962,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Head | speedboat",
+   "family": "Head | *",
+   "type": "EMPTY",
+   "max_t": 0.03604,
+   "at_t": 378,
+   "max_b": 0.0436,
+   "at_b": 595,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 1962,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Arrowhead.013",
+   "family": "Arrowhead",
+   "type": "MESH",
+   "max_t": 0.0382,
+   "at_t": 378,
+   "max_b": 0.0436,
+   "at_b": 595,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 1962,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Map pin | speedboat",
+   "family": "Map pin | *",
+   "type": "EMPTY",
+   "max_t": 0.03874,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Porcelain pin.090",
+   "family": "Porcelain pin",
+   "type": "MESH",
+   "max_t": 0.03874,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Porcelain pin.091",
+   "family": "Porcelain pin",
+   "type": "MESH",
+   "max_t": 0.03874,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Word | speedboat",
+   "family": "Word | *",
+   "type": "EMPTY",
+   "max_t": 0.22923,
+   "at_t": 17,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 427,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     14,
+     224
+    ],
+    [
+     324,
+     539
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Rim | speedboat",
+   "family": "Rim | *",
+   "type": "MESH",
+   "max_t": 0.22923,
+   "at_t": 17,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 427,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     14,
+     224
+    ],
+    [
+     324,
+     539
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Glaze | speedboat",
+   "family": "Glaze | *",
+   "type": "MESH",
+   "max_t": 0.22923,
+   "at_t": 17,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 427,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     14,
+     224
+    ],
+    [
+     324,
+     539
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Ink | SPEEDBOAT",
+   "family": "Ink | *",
+   "type": "FONT",
+   "max_t": 0.22923,
+   "at_t": 17,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 427,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     14,
+     224
+    ],
+    [
+     324,
+     539
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to size",
+   "family": "B037 | Parallel to size",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to size.001",
+   "family": "B037 | Parallel to size",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to size.002",
+   "family": "B037 | Parallel to size",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to size.003",
+   "family": "B037 | Parallel to size",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to size.004",
+   "family": "B037 | Parallel to size",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to size.005",
+   "family": "B037 | Parallel to size",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to size.006",
+   "family": "B037 | Parallel to size",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to size.007",
+   "family": "B037 | Parallel to size",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to size.008",
+   "family": "B037 | Parallel to size",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to size.009",
+   "family": "B037 | Parallel to size",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to size.010",
+   "family": "B037 | Parallel to size",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to size.011",
+   "family": "B037 | Parallel to size",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to size.012",
+   "family": "B037 | Parallel to size",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to size.013",
+   "family": "B037 | Parallel to size",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to history",
+   "family": "B037 | Parallel to history",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to history.001",
+   "family": "B037 | Parallel to history",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to history.002",
+   "family": "B037 | Parallel to history",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to history.003",
+   "family": "B037 | Parallel to history",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to history.004",
+   "family": "B037 | Parallel to history",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to history.005",
+   "family": "B037 | Parallel to history",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to history.006",
+   "family": "B037 | Parallel to history",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to history.007",
+   "family": "B037 | Parallel to history",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to history.008",
+   "family": "B037 | Parallel to history",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to history.009",
+   "family": "B037 | Parallel to history",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to history.010",
+   "family": "B037 | Parallel to history",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to history.011",
+   "family": "B037 | Parallel to history",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to history.012",
+   "family": "B037 | Parallel to history",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to history.013",
+   "family": "B037 | Parallel to history",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to history.014",
+   "family": "B037 | Parallel to history",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to history.015",
+   "family": "B037 | Parallel to history",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to history.016",
+   "family": "B037 | Parallel to history",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to history.017",
+   "family": "B037 | Parallel to history",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to history.018",
+   "family": "B037 | Parallel to history",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to history.019",
+   "family": "B037 | Parallel to history",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to history.020",
+   "family": "B037 | Parallel to history",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Parallel to history.021",
+   "family": "B037 | Parallel to history",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.999,
+   "at_b": 1801,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1301,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     501,
+     1801
+    ]
+   ],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Principal measure",
+   "family": "Principal measure",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Principal measure.001",
+   "family": "Principal measure",
+   "type": "MESH",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 1.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 1458,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [],
+   "runs_c": [
+    [
+     505,
+     1962
+    ]
+   ],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B039 | Vertical projection canoe",
+   "family": "B039 | Vertical projection *",
+   "type": "EMPTY",
+   "max_t": 0.09169,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B039 | Drop canoe",
+   "family": "B039 | Drop *",
+   "type": "MESH",
+   "max_t": 0.09169,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B039 | Drop canoe.001",
+   "family": "B039 | Drop *",
+   "type": "MESH",
+   "max_t": 0.09169,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B039 | Drop canoe.002",
+   "family": "B039 | Drop *",
+   "type": "MESH",
+   "max_t": 0.09169,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B039 | Fine leader canoe",
+   "family": "B039 | Fine leader *",
+   "type": "EMPTY",
+   "max_t": 0.09169,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B039 | Vertical projection kayak",
+   "family": "B039 | Vertical projection *",
+   "type": "EMPTY",
+   "max_t": 0.11855,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B039 | Drop kayak",
+   "family": "B039 | Drop *",
+   "type": "MESH",
+   "max_t": 0.11855,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B039 | Drop kayak.001",
+   "family": "B039 | Drop *",
+   "type": "MESH",
+   "max_t": 0.11855,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B039 | Drop kayak.002",
+   "family": "B039 | Drop *",
+   "type": "MESH",
+   "max_t": 0.11855,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B039 | Drop kayak.003",
+   "family": "B039 | Drop *",
+   "type": "MESH",
+   "max_t": 0.11855,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B039 | Drop kayak.004",
+   "family": "B039 | Drop *",
+   "type": "MESH",
+   "max_t": 0.11855,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B039 | Drop kayak.005",
+   "family": "B039 | Drop *",
+   "type": "MESH",
+   "max_t": 0.11855,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B039 | Drop kayak.006",
+   "family": "B039 | Drop *",
+   "type": "MESH",
+   "max_t": 0.11855,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B039 | Fine leader kayak",
+   "family": "B039 | Fine leader *",
+   "type": "EMPTY",
+   "max_t": 0.11855,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B039 | Fine leader speedboat",
+   "family": "B039 | Fine leader *",
+   "type": "EMPTY",
+   "max_t": 0.03874,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Filament | speedboat",
+   "family": "Filament | *",
+   "type": "MESH",
+   "max_t": 0.03874,
+   "at_t": 1,
+   "max_b": 0.04183,
+   "at_b": 619,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 1354,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [
+    [
+     609,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B039 | Fine leader houseboat",
+   "family": "B039 | Fine leader *",
+   "type": "EMPTY",
+   "max_t": 0.03452,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Filament | houseboat",
+   "family": "Filament | *",
+   "type": "MESH",
+   "max_t": 0.03451,
+   "at_t": 1,
+   "max_b": 0.03215,
+   "at_b": 619,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 1354,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [
+    [
+     609,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B039 | Vertical projection hovercraft",
+   "family": "B039 | Vertical projection *",
+   "type": "EMPTY",
+   "max_t": 0.0878,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B039 | Drop hovercraft",
+   "family": "B039 | Drop *",
+   "type": "MESH",
+   "max_t": 0.0878,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B039 | Drop hovercraft.001",
+   "family": "B039 | Drop *",
+   "type": "MESH",
+   "max_t": 0.0878,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B039 | Fine leader hovercraft",
+   "family": "B039 | Fine leader *",
+   "type": "EMPTY",
+   "max_t": 0.0878,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Vector | cutter",
+   "family": "Vector | *",
+   "type": "EMPTY",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.03057,
+   "at_b": 590,
+   "max_c": 0.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1395,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     568,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Length | cutter",
+   "family": "Length | *",
+   "type": "EMPTY",
+   "max_t": 0.0,
+   "at_t": 0,
+   "max_b": 0.04982,
+   "at_b": 937,
+   "max_c": 0.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 1395,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [],
+   "runs_b": [
+    [
+     568,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Shaft | cutter",
+   "family": "Shaft | *",
+   "type": "MESH",
+   "max_t": 0.01605,
+   "at_t": 622,
+   "max_b": 0.04982,
+   "at_b": 937,
+   "max_c": 0.0,
+   "frames_t_drawn": 1394,
+   "frames_b_drawn": 1395,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     569,
+     1962
+    ]
+   ],
+   "runs_b": [
+    [
+     568,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Head | cutter",
+   "family": "Head | *",
+   "type": "EMPTY",
+   "max_t": 0.03196,
+   "at_t": 622,
+   "max_b": 0.03503,
+   "at_b": 592,
+   "max_c": 0.0,
+   "frames_t_drawn": 1395,
+   "frames_b_drawn": 1395,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     568,
+     1962
+    ]
+   ],
+   "runs_b": [
+    [
+     568,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Arrowhead.015",
+   "family": "Arrowhead",
+   "type": "MESH",
+   "max_t": 0.034,
+   "at_t": 622,
+   "max_b": 0.03503,
+   "at_b": 592,
+   "max_c": 0.0,
+   "frames_t_drawn": 1395,
+   "frames_b_drawn": 1395,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     568,
+     1962
+    ]
+   ],
+   "runs_b": [
+    [
+     568,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Map pin | cutter",
+   "family": "Map pin | *",
+   "type": "EMPTY",
+   "max_t": 0.03451,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Porcelain pin",
+   "family": "Porcelain pin",
+   "type": "MESH",
+   "max_t": 0.03451,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Porcelain pin.001",
+   "family": "Porcelain pin",
+   "type": "MESH",
+   "max_t": 0.03451,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B039 | Vertical projection cutter",
+   "family": "B039 | Vertical projection *",
+   "type": "EMPTY",
+   "max_t": 0.03451,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B039 | Drop cutter",
+   "family": "B039 | Drop *",
+   "type": "MESH",
+   "max_t": 0.03451,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B039 | Drop cutter.001",
+   "family": "B039 | Drop *",
+   "type": "MESH",
+   "max_t": 0.03451,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B039 | Drop cutter.002",
+   "family": "B039 | Drop *",
+   "type": "MESH",
+   "max_t": 0.03451,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B039 | Drop cutter.003",
+   "family": "B039 | Drop *",
+   "type": "MESH",
+   "max_t": 0.03451,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B039 | Drop cutter.004",
+   "family": "B039 | Drop *",
+   "type": "MESH",
+   "max_t": 0.03451,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B039 | Drop cutter.005",
+   "family": "B039 | Drop *",
+   "type": "MESH",
+   "max_t": 0.03451,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B039 | Drop cutter.006",
+   "family": "B039 | Drop *",
+   "type": "MESH",
+   "max_t": 0.03451,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B039 | Fine leader cutter",
+   "family": "B039 | Fine leader *",
+   "type": "EMPTY",
+   "max_t": 0.03451,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B036 | Speedboat coordinates",
+   "family": "B036 | * coordinates",
+   "type": "EMPTY",
+   "max_t": 0.02947,
+   "at_t": 98,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1898,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Coordinates | ink.001",
+   "family": "Coordinates | ink",
+   "type": "MESH",
+   "max_t": 0.02947,
+   "at_t": 98,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1898,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Ink | [",
+   "family": "Ink | [",
+   "type": "FONT",
+   "max_t": 0.02947,
+   "at_t": 98,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1898,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Ink | ,",
+   "family": "Ink | ,",
+   "type": "FONT",
+   "max_t": 0.02947,
+   "at_t": 98,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1898,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Ink | ]",
+   "family": "Ink | ]",
+   "type": "FONT",
+   "max_t": 0.02947,
+   "at_t": 98,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1898,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Ink | 6.001",
+   "family": "Ink | 6",
+   "type": "FONT",
+   "max_t": 0.02947,
+   "at_t": 98,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1898,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Ink | 2.001",
+   "family": "Ink | 2",
+   "type": "FONT",
+   "max_t": 0.02947,
+   "at_t": 98,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1898,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Third slot | ,",
+   "family": "Third slot | ,",
+   "type": "EMPTY",
+   "max_t": 0.02947,
+   "at_t": 98,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1898,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Ink | ,.002",
+   "family": "Ink | ,",
+   "type": "FONT",
+   "max_t": 0.02947,
+   "at_t": 98,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1898,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Third slot | 0",
+   "family": "Third slot | 0",
+   "type": "EMPTY",
+   "max_t": 0.02947,
+   "at_t": 98,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1898,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Ink | 0",
+   "family": "Ink | 0",
+   "type": "FONT",
+   "max_t": 0.02947,
+   "at_t": 98,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1898,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Third slot | 3",
+   "family": "Third slot | 3",
+   "type": "EMPTY",
+   "max_t": 0.02947,
+   "at_t": 98,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1898,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Ink | 3",
+   "family": "Ink | 3",
+   "type": "FONT",
+   "max_t": 0.02947,
+   "at_t": 98,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1898,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Third slot | 4",
+   "family": "Third slot | 4",
+   "type": "EMPTY",
+   "max_t": 0.02947,
+   "at_t": 98,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1898,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Ink | 4",
+   "family": "Ink | 4",
+   "type": "FONT",
+   "max_t": 0.02947,
+   "at_t": 98,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1898,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Lift speedboat",
+   "family": "B037 | Lift *",
+   "type": "EMPTY",
+   "max_t": 0.02947,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Model | speedboat",
+   "family": "Model | *",
+   "type": "EMPTY",
+   "max_t": 0.02947,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Fleet | Speedboat",
+   "family": "Fleet | *",
+   "type": "MESH",
+   "max_t": 0.02947,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B037 | Lift houseboat",
+   "family": "B037 | Lift *",
+   "type": "EMPTY",
+   "max_t": 0.02838,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Model | houseboat",
+   "family": "Model | *",
+   "type": "EMPTY",
+   "max_t": 0.02838,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Fleet | Houseboat",
+   "family": "Fleet | *",
+   "type": "MESH",
+   "max_t": 0.02838,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B038 | Size and history stay fixed",
+   "family": "B038 | Size and history stay fixed",
+   "type": "EMPTY",
+   "max_t": 0.03874,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Focus ring.002",
+   "family": "Focus ring",
+   "type": "CURVE",
+   "max_t": 0.03874,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Focus ring.003",
+   "family": "Focus ring",
+   "type": "CURVE",
+   "max_t": 0.03874,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Porcelain pin.002",
+   "family": "Porcelain pin",
+   "type": "MESH",
+   "max_t": 0.03874,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B043 | Patrol course",
+   "family": "B043 | Patrol course",
+   "type": "EMPTY",
+   "max_t": 1.37986,
+   "at_t": 985,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Fleet | Cutter",
+   "family": "Fleet | *",
+   "type": "MESH",
+   "max_t": 1.37986,
+   "at_t": 985,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Patrol | Wake",
+   "family": "Patrol | Wake",
+   "type": "EMPTY",
+   "max_t": 1.37986,
+   "at_t": 999,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Foam",
+   "family": "Foam",
+   "type": "CURVE",
+   "max_t": 1.37986,
+   "at_t": 999,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Bow wash",
+   "family": "Bow wash",
+   "type": "CURVE",
+   "max_t": 1.37986,
+   "at_t": 999,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Foam.001",
+   "family": "Foam",
+   "type": "CURVE",
+   "max_t": 1.37986,
+   "at_t": 999,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Bow wash.001",
+   "family": "Bow wash",
+   "type": "CURVE",
+   "max_t": 1.37986,
+   "at_t": 999,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Function | Patrol",
+   "family": "Function | Patrol",
+   "type": "EMPTY",
+   "max_t": 0.12422,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Connection | Patrol",
+   "family": "Connection | Patrol",
+   "type": "MESH",
+   "max_t": 0.58692,
+   "at_t": 1032,
+   "max_b": 3.00692,
+   "at_b": 1032,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 263,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [
+    [
+     1019,
+     1281
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "B048 | Interior",
+   "family": "B048 | Interior",
+   "type": "MESH",
+   "max_t": 4.51514,
+   "at_t": 1,
+   "max_b": 0.20791,
+   "at_b": 1,
+   "max_c": 0.0,
+   "frames_t_drawn": 0,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 1949,
+   "runs_t": [],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 13,
+   "pres_b_drawn": 13
+  },
+  {
+   "key": "Filament | canoe",
+   "family": "Filament | *",
+   "type": "MESH",
+   "max_t": 0.09169,
+   "at_t": 1,
+   "max_b": 0.03944,
+   "at_b": 588,
+   "max_c": 0.0,
+   "frames_t_drawn": 1389,
+   "frames_b_drawn": 1389,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 573,
+   "runs_t": [
+    [
+     574,
+     1962
+    ]
+   ],
+   "runs_b": [
+    [
+     574,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1389,
+   "pres_b_drawn": 1389
+  },
+  {
+   "key": "Filament | kayak",
+   "family": "Filament | *",
+   "type": "MESH",
+   "max_t": 0.11855,
+   "at_t": 1,
+   "max_b": 0.04968,
+   "at_b": 603,
+   "max_c": 0.0,
+   "frames_t_drawn": 1374,
+   "frames_b_drawn": 1374,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 588,
+   "runs_t": [
+    [
+     589,
+     1962
+    ]
+   ],
+   "runs_b": [
+    [
+     589,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1374,
+   "pres_b_drawn": 1374
+  },
+  {
+   "key": "Filament | hovercraft",
+   "family": "Filament | *",
+   "type": "MESH",
+   "max_t": 0.0878,
+   "at_t": 1,
+   "max_b": 0.10068,
+   "at_b": 618,
+   "max_c": 0.0,
+   "frames_t_drawn": 1359,
+   "frames_b_drawn": 1359,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 603,
+   "runs_t": [
+    [
+     604,
+     1962
+    ]
+   ],
+   "runs_b": [
+    [
+     604,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1359,
+   "pres_b_drawn": 1359
+  },
+  {
+   "key": "Filament | cutter",
+   "family": "Filament | *",
+   "type": "MESH",
+   "max_t": 0.03451,
+   "at_t": 1,
+   "max_b": 0.03245,
+   "at_b": 633,
+   "max_c": 0.0,
+   "frames_t_drawn": 1344,
+   "frames_b_drawn": 1343,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 618,
+   "runs_t": [
+    [
+     619,
+     1962
+    ]
+   ],
+   "runs_b": [
+    [
+     620,
+     1962
+    ]
+   ],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1344,
+   "pres_b_drawn": 1344
+  },
+  {
+   "key": "Ink | HOUSEBOAT#2",
+   "family": "Ink | *",
+   "type": "FONT",
+   "max_t": 0.0063,
+   "at_t": 526,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 445,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     147,
+     591
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Ink | SPEEDBOAT#2",
+   "family": "Ink | *",
+   "type": "FONT",
+   "max_t": 0.22923,
+   "at_t": 17,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 427,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     14,
+     224
+    ],
+    [
+     324,
+     539
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Ink | [#2",
+   "family": "Ink | [",
+   "type": "FONT",
+   "max_t": 0.02947,
+   "at_t": 98,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1898,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Ink | ,#2",
+   "family": "Ink | ,",
+   "type": "FONT",
+   "max_t": 0.02947,
+   "at_t": 98,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1898,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Ink | ]#2",
+   "family": "Ink | ]",
+   "type": "FONT",
+   "max_t": 0.02947,
+   "at_t": 98,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1898,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Ink | 6.001#2",
+   "family": "Ink | 6",
+   "type": "FONT",
+   "max_t": 0.02947,
+   "at_t": 98,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1898,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Ink | 2.001#2",
+   "family": "Ink | 2",
+   "type": "FONT",
+   "max_t": 0.02947,
+   "at_t": 98,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1898,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Ink | ,.002#2",
+   "family": "Ink | ,",
+   "type": "FONT",
+   "max_t": 0.02947,
+   "at_t": 98,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1898,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Ink | 0#2",
+   "family": "Ink | 0",
+   "type": "FONT",
+   "max_t": 0.02947,
+   "at_t": 98,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1898,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Ink | 3#2",
+   "family": "Ink | 3",
+   "type": "FONT",
+   "max_t": 0.02947,
+   "at_t": 98,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1898,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Ink | 4#2",
+   "family": "Ink | 4",
+   "type": "FONT",
+   "max_t": 0.02947,
+   "at_t": 98,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1898,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     65,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Focus ring.002#2",
+   "family": "Focus ring",
+   "type": "CURVE",
+   "max_t": 0.03874,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Focus ring.003#2",
+   "family": "Focus ring",
+   "type": "CURVE",
+   "max_t": 0.03874,
+   "at_t": 1,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Foam#2",
+   "family": "Foam",
+   "type": "CURVE",
+   "max_t": 1.37986,
+   "at_t": 999,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Bow wash#2",
+   "family": "Bow wash",
+   "type": "CURVE",
+   "max_t": 1.37986,
+   "at_t": 999,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Foam.001#2",
+   "family": "Foam",
+   "type": "CURVE",
+   "max_t": 1.37986,
+   "at_t": 999,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  },
+  {
+   "key": "Bow wash.001#2",
+   "family": "Bow wash",
+   "type": "CURVE",
+   "max_t": 1.37986,
+   "at_t": 999,
+   "max_b": 0.0,
+   "at_b": 0,
+   "max_c": 0.0,
+   "frames_t_drawn": 1962,
+   "frames_b_drawn": 0,
+   "frames_c_drawn": 0,
+   "frames_pres": 0,
+   "frames_any_undrawn_only": 0,
+   "runs_t": [
+    [
+     1,
+     1962
+    ]
+   ],
+   "runs_b": [],
+   "runs_c": [],
+   "runs_pres": [],
+   "pres_a_drawn": 1962,
+   "pres_b_drawn": 1962
+  }
+ ],
+ "channels": [
+  {
+   "channel": "look|mat|Speed grid | Grid|nodes[\"Glow\"].inputs[0].default_value|0",
+   "max": 0.1748,
+   "at": 540,
+   "frames": 1533,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     132,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid|nodes[\"Glow\"].inputs[0].default_value|1",
+   "max": 0.463585,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid|nodes[\"Glow\"].inputs[0].default_value|2",
+   "max": 0.425939,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.001|nodes[\"Glow\"].inputs[0].default_value|0",
+   "max": 0.1748,
+   "at": 540,
+   "frames": 1533,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     132,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.001|nodes[\"Glow\"].inputs[0].default_value|1",
+   "max": 0.463585,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.001|nodes[\"Glow\"].inputs[0].default_value|2",
+   "max": 0.425939,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.002|nodes[\"Glow\"].inputs[0].default_value|0",
+   "max": 0.1748,
+   "at": 540,
+   "frames": 1533,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     132,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.002|nodes[\"Glow\"].inputs[0].default_value|1",
+   "max": 0.463585,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.002|nodes[\"Glow\"].inputs[0].default_value|2",
+   "max": 0.425939,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.003|nodes[\"Glow\"].inputs[0].default_value|0",
+   "max": 0.1748,
+   "at": 540,
+   "frames": 1533,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     132,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.003|nodes[\"Glow\"].inputs[0].default_value|1",
+   "max": 0.463585,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.003|nodes[\"Glow\"].inputs[0].default_value|2",
+   "max": 0.425939,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.004|nodes[\"Glow\"].inputs[0].default_value|0",
+   "max": 0.1748,
+   "at": 540,
+   "frames": 1533,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     132,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.004|nodes[\"Glow\"].inputs[0].default_value|1",
+   "max": 0.463585,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.004|nodes[\"Glow\"].inputs[0].default_value|2",
+   "max": 0.425939,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.005|nodes[\"Glow\"].inputs[0].default_value|0",
+   "max": 0.1748,
+   "at": 540,
+   "frames": 1533,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     132,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.005|nodes[\"Glow\"].inputs[0].default_value|1",
+   "max": 0.463585,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.005|nodes[\"Glow\"].inputs[0].default_value|2",
+   "max": 0.425939,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.006|nodes[\"Glow\"].inputs[0].default_value|0",
+   "max": 0.1748,
+   "at": 540,
+   "frames": 1533,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     132,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.006|nodes[\"Glow\"].inputs[0].default_value|1",
+   "max": 0.463585,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.006|nodes[\"Glow\"].inputs[0].default_value|2",
+   "max": 0.425939,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.007|nodes[\"Glow\"].inputs[0].default_value|0",
+   "max": 0.1748,
+   "at": 540,
+   "frames": 1533,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     132,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.007|nodes[\"Glow\"].inputs[0].default_value|1",
+   "max": 0.463585,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.007|nodes[\"Glow\"].inputs[0].default_value|2",
+   "max": 0.425939,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.008|nodes[\"Glow\"].inputs[0].default_value|0",
+   "max": 0.1748,
+   "at": 540,
+   "frames": 1533,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     132,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.008|nodes[\"Glow\"].inputs[0].default_value|1",
+   "max": 0.463585,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.008|nodes[\"Glow\"].inputs[0].default_value|2",
+   "max": 0.425939,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.009|nodes[\"Glow\"].inputs[0].default_value|0",
+   "max": 0.1748,
+   "at": 540,
+   "frames": 1533,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     132,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.009|nodes[\"Glow\"].inputs[0].default_value|1",
+   "max": 0.463585,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.009|nodes[\"Glow\"].inputs[0].default_value|2",
+   "max": 0.425939,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.010|nodes[\"Glow\"].inputs[0].default_value|0",
+   "max": 0.1748,
+   "at": 540,
+   "frames": 1533,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     132,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.010|nodes[\"Glow\"].inputs[0].default_value|1",
+   "max": 0.463585,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.010|nodes[\"Glow\"].inputs[0].default_value|2",
+   "max": 0.425939,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.011|nodes[\"Glow\"].inputs[0].default_value|0",
+   "max": 0.1748,
+   "at": 540,
+   "frames": 1533,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     132,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.011|nodes[\"Glow\"].inputs[0].default_value|1",
+   "max": 0.463585,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.011|nodes[\"Glow\"].inputs[0].default_value|2",
+   "max": 0.425939,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.012|nodes[\"Glow\"].inputs[0].default_value|0",
+   "max": 0.1748,
+   "at": 540,
+   "frames": 1533,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     132,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.012|nodes[\"Glow\"].inputs[0].default_value|1",
+   "max": 0.463585,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.012|nodes[\"Glow\"].inputs[0].default_value|2",
+   "max": 0.425939,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.013|nodes[\"Glow\"].inputs[0].default_value|0",
+   "max": 0.1748,
+   "at": 540,
+   "frames": 1533,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     132,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.013|nodes[\"Glow\"].inputs[0].default_value|1",
+   "max": 0.463585,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.013|nodes[\"Glow\"].inputs[0].default_value|2",
+   "max": 0.425939,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.014|nodes[\"Glow\"].inputs[0].default_value|0",
+   "max": 0.1748,
+   "at": 540,
+   "frames": 1533,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     132,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.014|nodes[\"Glow\"].inputs[0].default_value|1",
+   "max": 0.463585,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.014|nodes[\"Glow\"].inputs[0].default_value|2",
+   "max": 0.425939,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.015|nodes[\"Glow\"].inputs[0].default_value|0",
+   "max": 0.1748,
+   "at": 540,
+   "frames": 1533,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     132,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.015|nodes[\"Glow\"].inputs[0].default_value|1",
+   "max": 0.463585,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.015|nodes[\"Glow\"].inputs[0].default_value|2",
+   "max": 0.425939,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.016|nodes[\"Glow\"].inputs[0].default_value|0",
+   "max": 0.1748,
+   "at": 540,
+   "frames": 1533,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     132,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.016|nodes[\"Glow\"].inputs[0].default_value|1",
+   "max": 0.463585,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.016|nodes[\"Glow\"].inputs[0].default_value|2",
+   "max": 0.425939,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.017|nodes[\"Glow\"].inputs[0].default_value|0",
+   "max": 0.1748,
+   "at": 540,
+   "frames": 1533,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     132,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.017|nodes[\"Glow\"].inputs[0].default_value|1",
+   "max": 0.463585,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Grid.017|nodes[\"Glow\"].inputs[0].default_value|2",
+   "max": 0.425939,
+   "at": 540,
+   "frames": 1534,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     131,
+     165
+    ],
+    [
+     167,
+     190
+    ],
+    [
+     192,
+     201
+    ],
+    [
+     498,
+     1962
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | History axis|nodes[\"Glow\"].inputs[0].default_value|0",
+   "max": 0.090511,
+   "at": 516,
+   "frames": 52,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     493,
+     544
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | History axis|nodes[\"Glow\"].inputs[0].default_value|1",
+   "max": 0.183469,
+   "at": 516,
+   "frames": 52,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     493,
+     544
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | History axis|nodes[\"Glow\"].inputs[0].default_value|2",
+   "max": 0.155809,
+   "at": 516,
+   "frames": 52,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     493,
+     544
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Principal axes|nodes[\"Glow\"].inputs[0].default_value|0",
+   "max": 0.090511,
+   "at": 516,
+   "frames": 52,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     493,
+     544
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Principal axes|nodes[\"Glow\"].inputs[0].default_value|1",
+   "max": 0.183469,
+   "at": 516,
+   "frames": 52,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     493,
+     544
+    ]
+   ]
+  },
+  {
+   "channel": "look|mat|Speed grid | Principal axes|nodes[\"Glow\"].inputs[0].default_value|2",
+   "max": 0.155809,
+   "at": 516,
+   "frames": 52,
+   "nan_mismatch": 0,
+   "runs": [
+    [
+     493,
+     544
+    ]
+   ]
+  }
+ ]
+}

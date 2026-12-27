@@ -1,0 +1,42 @@
+{
+ "job": "U4-REF-V5-DIFF",
+ "consumer": "U4-SPEC-MERGE",
+ "items": [
+  {
+   "id": "REFV5-1",
+   "chunk": "C1",
+   "scope": "unit-wide",
+   "source": "U4-REF-V5-DIFF G2 (watched v5 C2 cutter true map XY)",
+   "finding": "spec/boats_map.json cutter row (-62.51283 deg, 0.80095) is the v3 radial()-compensated measurement (spec-boats-map-fill.json, v3 dump) and on the v3 length convention; the picture Hadi watched (v5) had the cutter at true map XY.",
+   "decision": "Cutter row = true map XY: angle_deg -60.5202, length 0.709 (v5 in-plane 0.78100 minus the constant 0.07200 fill-method offset every other row carries; equals houseboat/speedboat 0.709). Derive it with boats_map_u4.measure on unit4-build/dump-v5 (work/u4-ref-v5-diff/boats_v5.py), never from v3.",
+   "apply": "U4-SPEC-MERGE: spec/boats_map.json cutter row; cutter-attached props (pin, card, focus ring, leader end) re-placed by the same rigid rotation about the hub as boats-u3-continuity.",
+   "proof": "boats_map_u4 measure on the built GEN dump: cutter azimuth -60.5202 +/- 1e-3 deg; known-bad v3 -62.5128 fails.",
+   "evidence": "work/u4-ref-v5-diff/boats.log",
+   "taste": false
+  },
+  {
+   "id": "REFV5-2",
+   "chunk": "C1",
+   "scope": "chunk",
+   "source": "U4-REF-V5-DIFF G9 (watched v5 C5 speedboat word ease)",
+   "finding": "spec/anim.json carries Word | speedboat location keys from v3 (fix null) with the f14-17 snap: 0.0609 u/frame for 4 frames, then 0.0038.",
+   "decision": "No snap: the speedboat word card (Word | speedboat and its Rim/Glaze/Ink) starts its flight on the kit arc chosen by CC-1 (sparse eased keys); per-frame travel rises smoothly from rest, no 4-frame jump. Watched v5 reference: 0.0002 -> 0.017 u/frame over f14-45, max 0.0511 u/frame (f56).",
+   "apply": "U4-SPEC-MERGE: replace the v3 Word | speedboat location keys f1-60 with the CC-1 route (fix field set); do not carry source keys.",
+   "proof": "built GEN dump: Word | speedboat per-frame step f13-60 has no frame where step > 2x both neighbours and > 0.03 u; known-bad v3 (0.0609 after 0.0) fails.",
+   "evidence": "work/u4-ref-v5-diff/words.log; probe-groups.json word_speedboat",
+   "taste": false
+  },
+  {
+   "id": "REFV5-3",
+   "chunk": "C2",
+   "scope": "chunk",
+   "source": "U4-REF-V5-DIFF G7 (watched v5 world-space print)",
+   "finding": "PS-2 applies camera_parent to 15 names including B040 | Photograph (and its children Photo | rim/paper/Full frame); spec/layout.json still parents B040 | Photograph to the camera at depth 4, scale 1e-5. That contradicts the carried print-world difference and regresses the watched v5, where the print was a world object (fixed at (-4.477, 5.294, 3.043), scale 2.967) with the same on-screen box.",
+   "decision": "print-world wins for the print: B040 | Photograph + Photo | rim/paper/Full frame are world objects at a fixed spot whose on-screen box at the hold equals v3/v5 (v5 spot is an accepted default; Unit 3 Q3 tray-rim spot also acceptable since the camera holds f96-1843). Only the viewfinder corners, Flash and shutter stay camera-relative (PS-2 list minus the print).",
+   "apply": "U4-SPEC-MERGE: remove B040 | Photograph (+ its 3 children inherit) from layout camera_parent; world transform per print-world.",
+   "proof": "built GEN: B040 | Photograph parent is not the camera; world translation constant f708-791; hold box vs v5 render-v5 frame within 2 px; known-bad v3 (camera child at depth 4) fails.",
+   "evidence": "probe-groups.json photo; render-v5/print-undo.log; spec/layout.json objects[\"B040 | Photograph\"]",
+   "taste": false
+  }
+ ]
+}

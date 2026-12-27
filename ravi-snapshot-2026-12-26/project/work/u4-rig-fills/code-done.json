@@ -1,0 +1,63 @@
+[
+ {
+  "id": "U4-RIG-FILLS",
+  "status": "code-done",
+  "code_done_at": "2026-12-26T14:14:52-05:00",
+  "outputs": [
+   "unit4-build/fit_cam_rig_u4.py", "unit4-build/check_cam_rig_u4.py", "unit4-build/spec-camera-fill.json",
+   "unit4-build/hub_u4.py", "unit4-build/spec-hub-fill.json",
+   "unit4-build/boats_map_u4.py", "unit4-build/spec-boats-map-fill.json", "unit4-build/proof/boats-map-proof.json"
+  ],
+  "result": "Camera rig: moves detected from dump v3 (1-97, 1842-1962; hold 97-1842), one Bezier rail knot per move frame, TRACK_TO, proof on the Blender percent domain: worst 0.0015 px every frame 1-1962 (C1 worst 0.0001), hold drift 0.0, 8 known-bads caught. Hub [0.1,-0.58,0.1442] = tray floor 0.083 + rest head r 0.0612 (12 tray arrows; cutter lifted-only, kit-built at proposed rest seat), equals U3 hub. Z axis = v3 B036 asset as it stands, recorded only (coordinator 14:05). boats_map 13 rows from dump head/pin azimuths and in-plane lengths, real consumer plan_arrows accepts 13, 13 known-bads refused. Limits: spec_eval mirror evaluates remap unscaled and reads 0.0819 px at f95 (kit gap, not fixed here); camera DOF data animation not in rig; 12 of 12 shared boats differ from U3 GEN boats_map (join decision GEN-INPUTS); lift height and cutter rest thickness are GEN-INPUTS decisions; B045 C3 arrows and v3 head-shrink episodes not in these fills; spec/ untouched.",
+  "code_done": {
+   "derived": [
+    {"claim": "camera rig worst 0.0015 px every frame, C1 worst 0.0001, 1290 points, tol 0.05, hold drift 0.0",
+     "source": "unit4-build/spec-camera-fill.json proof.worst_px / c1_worst_px / hold_drift",
+     "basis": "every object origin (Clear plates excluded) in front of camera within frame+100px, frames 1-1962, rig evaluated on kit/rigs percent domain vs dump/v3 keyed camera",
+     "cwd": "PROJ", "command": "python3 unit4-build/check_cam_rig_u4.py", "log": "work/u4-rig-fills/check-cam.log"},
+    {"claim": "known-bads damped track 170.049, no aim remap 912.359, end shifted 44.669, dolly keys 191.483, lens 317.142, unscaled remap 0.082, hold creep 1.88 all above tolerance",
+     "source": "check_cam_rig_u4.py known-bad list output",
+     "basis": "move frames (and hold frames for creep), worst px",
+     "cwd": "PROJ", "command": "python3 unit4-build/check_cam_rig_u4.py", "log": "work/u4-rig-fills/check-cam.log"},
+    {"claim": "hub 0.1442 = floor 0.083 + r 0.0612, max over 12 tray arrows",
+     "source": "unit4-build/spec-hub-fill.json hub.point / floor_z",
+     "basis": "boat arrows drawn in the plane while it rests on the tray, dump v3",
+     "cwd": "PROJ", "command": "python3 unit4-build/hub_u4.py", "log": "work/u4-rig-fills/hub.log"},
+    {"claim": "boats_map PASS boats=13 consumer=13 known_bads=13",
+     "source": "unit4-build/spec-boats-map-fill.json boats; proof/boats-map-proof.json",
+     "basis": "13 Vector | <boat> rigs in dump v3 (cutter from f566); kit/arrow_layer.plan_arrows on a probe arrows.json",
+     "cwd": "PROJ", "command": "python3 unit4-build/boats_map_u4.py", "log": "work/u4-rig-fills/boats-map.log"}
+   ],
+   "hostile": [
+    {"shape": "wrong value: U3 story angle 149 for canoe (constant from notes)", "result": "refused by name: canoe angle 149.000000 != dump 146.194845"},
+    {"shape": "missing row: cutter absent", "result": "refused by name: boats_map.boats: missing boats ['cutter'] (and plan_arrows: cutter: no boats_map entry)"},
+    {"shape": "wrong type: TODO string instead of rows", "result": "refused by name: boats_map.boats: not a list of rows"},
+    {"shape": "duplicate boat row", "result": "refused by name: boats_map.boats: duplicate boat 'canoe'"},
+    {"shape": "camera constraint DAMPED_TRACK instead of TRACK_TO", "result": "refused by name: check_cam_rig_u4 known-bad caught (worst 170.049 px > 0.05)"}
+   ]
+  },
+  "prose_count_evidence": {"claim": "none", "reason": "no evidence prose file written; all numbers live in the fill/proof JSON and the stored logs bound above"},
+  "census_evidence": {"claim": "none", "reason": "no census universe claimed: fills measure named rig objects (13 'Vector | ' keys = every Vector key in dump v3, camera, tray, B036); no classification of all drawn objects"}
+ },
+ {
+  "id": "REV-U4-RIG-FILLS",
+  "type": "review",
+  "kind": "video",
+  "unit": "U4",
+  "lane": "video",
+  "status": "scheduled",
+  "est_min": 6,
+  "depends_on": ["U4-RIG-FILLS"],
+  "reviews": ["U4-RIG-FILLS"],
+  "requests": ["H201"],
+  "skills": ["~/workspace/custom-skills/worker_review/SKILL.md", "~/workspace/custom-skills/section_zero_unit_upgrade/SKILL.md", "~/workspace/custom-skills/section_zero_standards/SKILL.md"],
+  "task": "Judge U4-RIG-FILLS: unit4-build/fit_cam_rig_u4.py + check_cam_rig_u4.py (camera rig fit to dump v3, proof on the kit/rigs percent domain via rig_matrix_blender), hub_u4.py, boats_map_u4.py and the three spec-*-fill.json. Re-run check_cam_rig_u4.py under cpulock (~3 min), hub_u4.py, boats_map_u4.py. Independently re-derive: moves/holds from dump camera matrices; hub = tray floor 0.083 + rest head radius; boat azimuth/length from dump heads/pins. Judge right way: one rail knot per frame (vs U3 least squares) and the claim that spec_eval's unscaled remap domain differs from Blender's (f95 0.08 px). Plant own known-bads. Confirm Z axis handled per coordinator decision (v3 B036 asset kept, no kit Z arrow) and cutter included.",
+  "claim_proof": {
+   "scope": "single",
+   "boundary": "three fill files and their scripts/check only; out of scope: spec/ edits, GEN build, kit/spec_eval fix, GEN-INPUTS join decisions",
+   "reference": "dump/v3 accepted evaluated dump (sha e6ecc3aa...4901) and unit3-build fit_cam_rig_u3/hub_height/boats_map_fill accepted pattern",
+   "known_bad": "camera moves as constants from notes or Damped Track on the yawed move; hub from old grid z 0.086 not tray floor; U3 story angles reused for U4 boats",
+   "live_shape": "U4 v3 dump camera 'Camera | Wide → Tray', 13 boat arrow rigs, tray B008"
+  }
+ }
+]

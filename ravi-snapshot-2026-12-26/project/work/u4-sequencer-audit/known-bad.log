@@ -1,0 +1,31 @@
+plant clean voice verdict PASS want PASS ok
+plant clean color volume none verdict PASS want PASS ok
+plant muted verdict MUTED want MUTED ok
+plant mute string verdict NONFINITE want NONFINITE ok
+plant nan volume verdict NONFINITE want NONFINITE ok
+plant bool volume verdict NONFINITE want NONFINITE ok
+plant negative volume verdict FAIL-VOLUME want FAIL-VOLUME ok
+plant string channel verdict NONFINITE want NONFINITE ok
+plant channel zero verdict FAIL-CHANNEL want FAIL-CHANNEL ok
+plant end before start verdict FAIL-RANGE want FAIL-RANGE ok
+plant inf end verdict NONFINITE want NONFINITE ok
+plant unknown type plural verdict UNKNOWN-TYPE want UNKNOWN-TYPE ok
+plant lowercase type verdict UNKNOWN-TYPE want UNKNOWN-TYPE ok
+plant volume key nan verdict NONFINITE want NONFINITE ok
+plant animated flag mismatch verdict FAIL-ANIMATED-FLAG want FAIL-ANIMATED-FLAG ok
+plant animated ok verdict PASS want PASS ok
+plant overlap same channel verdict OVERLAP want OVERLAP ok
+plant adjacent same channel verdict PASS want PASS ok
+plant overlap other channel verdict PASS want PASS ok
+plant duplicate name verdict DUPLICATE-NAME want DUPLICATE-NAME ok
+KNOWN-BAD PASS plants 20 bad 0
+reference_u3 unit3-build/dump/dump-v9.json source 0 judged 0 named_unjudged 0 difference 0
+reference_u3 unit3-build/dump/dump-v9.json verdicts none
+reference_u3 unit3-build/dump/dump-v9.json synonym_outside_role count_outside 0 names []
+reference_u3 unit3-build/dump/sdna-v6.json source 0 judged 0 named_unjudged 0 difference 0
+reference_u3 unit3-build/dump/sdna-v6.json verdicts none
+reference_u3 unit3-build/dump/sdna-v6.json synonym_outside_role count_outside 0 names []
+reference_u3 unit3-build/dump/geom-v6.json source 0 judged 0 named_unjudged 0 difference 0
+reference_u3 unit3-build/dump/geom-v6.json verdicts none
+reference_u3 unit3-build/dump/geom-v6.json synonym_outside_role count_outside 0 names []
+reference_u3_gen_spec strips 0 layer 7 mix_frames 4084 mix_takes 17 mix_kit kit/audio.build_unit_audio

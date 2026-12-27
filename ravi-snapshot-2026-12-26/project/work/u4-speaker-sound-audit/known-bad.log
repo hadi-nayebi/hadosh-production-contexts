@@ -1,0 +1,41 @@
+plant clean speaker class SPEAKER verdict PASS want PASS ok 1
+plant no sound class SPEAKER verdict PASS want PASS ok 1
+plant packed mono class SPEAKER verdict PASS want PASS ok 1
+plant field absent mesh class MESH verdict UNRECORDED want UNRECORDED ok 1
+plant field absent empty class EMPTY verdict UNRECORDED want UNRECORDED ok 1
+plant field absent speaker kind class SPEAKER verdict UNRECORDED want UNRECORDED ok 1
+plant duplicate speaker class SPEAKER verdict NONFINITE want NONFINITE ok 1
+plant blank speaker class SPEAKER verdict NONFINITE want NONFINITE ok 1
+plant whitespace speaker class SPEAKER verdict NONFINITE want NONFINITE ok 1
+plant padded speaker class SPEAKER verdict NONFINITE want NONFINITE ok 1
+plant blank sound class SPEAKER verdict NONFINITE want NONFINITE ok 1
+plant list sound class SPEAKER verdict NONFINITE want NONFINITE ok 1
+plant nan volume class SPEAKER verdict NONFINITE want NONFINITE ok 1
+plant inf pitch class SPEAKER verdict NONFINITE want NONFINITE ok 1
+plant bool volume class SPEAKER verdict NONFINITE want NONFINITE ok 1
+plant string pitch class SPEAKER verdict NONFINITE want NONFINITE ok 1
+plant nan attenuation class SPEAKER verdict NONFINITE want NONFINITE ok 1
+plant none cone inner class SPEAKER verdict NONFINITE want NONFINITE ok 1
+plant int muted class SPEAKER verdict NONFINITE want NONFINITE ok 1
+plant int packed class SPEAKER verdict NONFINITE want NONFINITE ok 1
+plant none filepath class SPEAKER verdict NONFINITE want NONFINITE ok 1
+plant bool samplerate class SPEAKER verdict NONFINITE want NONFINITE ok 1
+plant float samplerate class SPEAKER verdict NONFINITE want NONFINITE ok 1
+plant lowercase channels class SPEAKER verdict UNKNOWN-CHANNELS want UNKNOWN-CHANNELS ok 1
+plant plural channels class SPEAKER verdict UNKNOWN-CHANNELS want UNKNOWN-CHANNELS ok 1
+plant joined channels class SPEAKER verdict UNKNOWN-CHANNELS want UNKNOWN-CHANNELS ok 1
+plant list channels class SPEAKER verdict UNKNOWN-CHANNELS want UNKNOWN-CHANNELS ok 1
+plant volume above one class SPEAKER verdict FAIL-RANGE want FAIL-RANGE ok 1
+plant negative volume_min class SPEAKER verdict FAIL-RANGE want FAIL-RANGE ok 1
+plant pitch below floor class SPEAKER verdict FAIL-RANGE want FAIL-RANGE ok 1
+plant pitch above ceiling class SPEAKER verdict FAIL-RANGE want FAIL-RANGE ok 1
+plant cone above full class SPEAKER verdict FAIL-RANGE want FAIL-RANGE ok 1
+plant negative attenuation class SPEAKER verdict FAIL-RANGE want FAIL-RANGE ok 1
+plant volume min above max class SPEAKER verdict FAIL-RANGE want FAIL-RANGE ok 1
+plant cone inner above outer class SPEAKER verdict FAIL-RANGE want FAIL-RANGE ok 1
+plant plural owner kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant lowercase owner kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant joined owner kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant unhashable owner kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant absent on unknown kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+KNOWN-BAD PASS plants 40 bad 0

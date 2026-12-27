@@ -1,0 +1,64 @@
+cpulock: normal waited 35.1s
+edits (orig frame, delta): [(318, 10), (655, -27), (760, 8), (769, 6), (1160, 9), (1272, -9), (1272, -8), (1514, 17), (1685, 28), (1785, 20)]  sum +54  1908 -> 1962
+rows 53; verbatim copy wrong on 41; rows spanning an edit: ['U4-02', 'U4-03', 'U4-09', 'U4-16', 'U4-26', 'U4-28', 'U4-29', 'U4-33', 'U4-34', 'U4-36', 'U4-42', 'U4-43', 'U4-46', 'U4-47', 'U4-51']
+anchor B040 'Let's': orig 711 -> mapped 694 vs measured 694 (CHUNKS U4-C2 voice onset) diff +0
+anchor B045 'Move': orig 1337 -> mapped 1326 vs measured 1327 (CHUNKS U4-C3 voice onset) diff -1
+gap U4-29 mapped 737-777  next take B041 v2 775
+gap U4-34 mapped 1147-1174  next take B044 v2 1173
+gap U4-36 mapped 1278-1324  next take B045 v2 1324
+gap U4-43 mapped 1502-1525  next take B046 v2 1521
+gap U4-51 mapped 1817-1842  next take B048 v2 1847
+U4-01    1-97   ->    1-97   d+0/+0                        Camera swings from the Unit 3 top view down to a low view across
+U4-02    1-1908 ->    1-1962 d+0/+54 318+10 655-27 760+8 769+6 1160+9 1272-9 1272-8 1514+17 1685+28 1785+20 Name style and size: 3D name plaques are capital Oswald on cream
+U4-03    1-1908 ->    1-1962 d+0/+54 318+10 655-27 760+8 769+6 1160+9 1272-9 1272-8 1514+17 1685+28 1785+20 Music: Unit 4 score runs once, untouched, from film 272.9 s to 3
+U4-04    3-21   ->    3-21   d+0/+0                        Ten background name tags (canoe, kayak, galleon...) fade out at 
+U4-05    8-9    ->    8-9    d+0/+0                        Readout [6, 2] becomes [6, 2, 0]: the third slot and "0" swap in
+U4-06    8-114  ->    8-114  d+0/+0                        Vertical SPEED axis and its tag grow up from the origin; plumb l
+U4-07   20-37   ->   20-37   d+0/+0                        Axis tags SIZE, EARLIER, RECENT shrink (14 f); "smaller" ink shr
+U4-08   23-47   ->   23-47   d+0/+0                        Houseboat leader and the speedboat tether shrink (22 f)
+U4-09   48-1849 ->   48-1903 d+0/+54 318+10 655-27 760+8 769+6 1160+9 1272-9 1272-8 1514+17 1685+28 1785+20 LANGUAGE MODELS sign visible on the back bench behind the 3D map
+U4-10   53-94   ->   53-94   d+0/+0                        Grid "size and history" settles and hands over to the new grid; 
+U4-11   57-128  ->   57-128  d+0/+0                        Horizontal speed-reference grid builds (staggered lines, 27 f ea
+U4-12  127-253  ->  127-253  d+0/+0                        Speedboat (with its plumb line) lifts above the grid
+U4-13  153-207  ->  153-207  d+0/+0                        A light passes across the grid (glow 0.27 -> 1.0 -> 0.12)
+U4-14  234-247  ->  234-247  d+0/+0                        Third digit "0" leaves and "3" appears in one frame, then swells
+U4-15  264-302  ->  264-302  d+0/+0                        Houseboat (with plumb line) sinks below the grid
+U4-16  303-321  ->  303-331  d+0/+10 318+10                 Gap after "...houseboat points below." before "Watch the speedbo
+U4-17  321-410  ->  331-420  d+10/+10                        Speedboat rises higher; its mark on the tray stays put; "size an
+U4-18  361-375  ->  371-385  d+10/+10                        Digit "3" becomes "4" in one frame, then swells to 117 %
+U4-19  435-456  ->  445-466  d+10/+10                        Digit "4" pulses to 125 % on "Speed changes"
+U4-20  452-505  ->  462-515  d+10/+10                        A second light pass across the grid
+U4-21  466-533  ->  476-543  d+10/+10                        Lift lines, readout [6, 2, 4], speed heading and arrowhead shrin
+U4-22  490-603  ->  500-613  d+10/+10                        Houseboat and speedboat name tags travel to their new 3D tips (a
+U4-23  492-623  ->  502-633  d+10/+10                        All 13 arrows gain their speed component: tips rise/sink, heads 
+U4-24  530-628  ->  540-638  d+10/+10                        Dashed vertical projections drop from each of 13 tips to the tra
+U4-25  563-623  ->  573-633  d+10/+10                        The ten names return beside their own tips in four groups (F564/
+U4-26  624-710  ->  634-693  d+10/-17 655-27                 Still picture after "...a number for speed?" (2.49 s pause befor
+U4-27  642-647  ->  652-657  d+10/+10                        Shutter sound is baked into the Unit 4 music file and plays 69 f
+U4-28  684-795  ->  667-792  d-17/-3 760+8 769+6            Viewfinder grows, flash and shutter blades, photograph shrinks i
+U4-29  754-780  ->  737-777  d-17/-3 760+8 769+6            Gap after "...of this pattern, too." before "Which two arrows...
+U4-30  794-908  ->  791-905  d-3/-3                        Still picture during and after "Which two arrows still point alm
+U4-31  901-941  ->  898-938  d-3/-3                        Houseboat and cutter arrows stay bright, the others dim
+U4-32  985-1040 ->  982-1037 d-3/-3                        Cutter model appears on the tray and sails its patrol course wit
+U4-33 1035-1172 -> 1032-1178 d-3/+6 1160+9                 Nothing moves for 4.6 s during "On our map, it comes close to th
+U4-34 1150-1168 -> 1147-1174 d-3/+6 1160+9                 Gap after "...and speed." before "But the houseboat..." is 0.50 
+U4-35 1169-1218 -> 1175-1224 d+6/+6                        Houseboat model ("Home") grows on the tray; its cabin windows li
+U4-36 1272-1335 -> 1278-1324 d+6/-11 1272-9 1272-8          Gap after "Where does that purpose show up?" is 2.15 s, then the
+U4-37 1280-1301 -> 1269-1290 d-11/-11                        Cutter, its patrol course and tag shrink away (20 f)
+U4-38 1305-1354 -> 1294-1343 d-11/-11                        Register [ SIZE , HISTORY , SPEED ] appears under the tray; a co
+U4-39 1324-1363 -> 1313-1352 d-11/-11                        Houseboat model moves along the size direction; SIZE underline g
+U4-40 1381-1431 -> 1370-1420 d-11/-11                        Houseboat model moves along history; HISTORY underline glows
+U4-41 1436-1488 -> 1425-1477 d-11/-11                        Houseboat model lifts; SPEED underline glows
+U4-42 1490-1515 -> 1479-1521 d-11/+6 1514+17                Houseboat returns; size/history/speed underlines and SPEED tag s
+U4-43 1513-1519 -> 1502-1525 d-11/+6 1514+17                Gap after "...its speed changes." before "To give purpose..." is
+U4-44 1515-1528 -> 1521-1534 d+6/+6                        Right-angle witness mark grows at the corner
+U4-45 1580-1597 -> 1586-1603 d+6/+6                        Register makes room: jaws widen and a fourth slot "?" appears
+U4-46 1636-1718 -> 1642-1752 d+6/+34 1685+28                A trial direction arrow appears at the corner and swings to test
+U4-47 1662-1689 -> 1668-1723 d+6/+34 1685+28                Inside one voice take: "Where could its arrow go?" -> "There's n
+U4-48 1710-1781 -> 1744-1815 d+34/+34                        Corner extension, right angles, witness and trial arrow shrink (
+U4-49 1744-1783 -> 1778-1817 d+34/+34                        Speed-reference grid, 36 parallel lines, fulcrum and SIZE/HISTOR
+U4-50 1768-1783 -> 1802-1817 d+34/+34                        Houseboat model and shared-corner rivet shrink (15 f)
+U4-51 1783-1788 -> 1817-1842 d+34/+54 1785+20                Gap after "...perpendicular to all three." before "Let's step in
+U4-52 1788-1908 -> 1842-1962 d+54/+54                        Camera leaves the tray, tracks to the CRT and pushes into its sc
+U4-53 1789-1908 -> 1843-1962 d+54/+54                        A pale dot glows on the CRT screen and grows to fill the frame; 
+MAP PASS
