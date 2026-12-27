@@ -1,0 +1,6 @@
+PASS kit-grammar overlap episode passes (control)
+PASS camera-tracking size inside declared overlap span fails: ['Head | houseboat: scale_keys key change f30 outside every declared span (undeclared size animation)']
+PASS pop to 0.612 with no ramp fails: ['Head | houseboat: scale_keys key change f30 outside every declared span (undeclared size animation)']
+PASS hold at 0.3 vs declared 0.612 fails: ['Head | houseboat: f31 overlap size x0.9949/0.9949/0.9949 vs kit grammar x0.9972 (held declared factor 0.612, ramp 20 f)']
+PASS near-whole-life overlap span with free size fails: ['Head | houseboat: scale_keys key change f11 outside every declared span (undeclared size animation)']
+5/5 PASS

@@ -1,0 +1,95 @@
+{
+ "boats": [
+  {
+   "boat": "galleon",
+   "angle_deg": 25.96251956826284,
+   "length": 1.354921492
+  },
+  {
+   "boat": "yacht",
+   "angle_deg": -24.59320538801769,
+   "length": 1.338693971
+  },
+  {
+   "boat": "runabout",
+   "angle_deg": -152.02052561151984,
+   "length": 1.177236937
+  },
+  {
+   "boat": "canoe",
+   "angle_deg": 149.0,
+   "length": 0.918999983
+  },
+  {
+   "boat": "kayak",
+   "angle_deg": 141.0,
+   "length": 0.918999993
+  },
+  {
+   "boat": "coracle",
+   "angle_deg": 169.65641072282855,
+   "length": 0.967197086
+  },
+  {
+   "boat": "longship",
+   "angle_deg": 116.53562345521104,
+   "length": 0.779724988
+  },
+  {
+   "boat": "trireme",
+   "angle_deg": 67.49647150023257,
+   "length": 0.818232653
+  },
+  {
+   "boat": "carrack",
+   "angle_deg": 42.02532836267465,
+   "length": 1.026320026
+  },
+  {
+   "boat": "hovercraft",
+   "angle_deg": -31.0,
+   "length": 1.338999995
+  },
+  {
+   "boat": "houseboat",
+   "angle_deg": -69.0,
+   "length": 0.709000001
+  },
+  {
+   "boat": "speedboat",
+   "angle_deg": -61.0,
+   "length": 0.709000003
+  }
+ ],
+ "dump_cross_check": {
+  "frames": [
+   2600,
+   2900,
+   3200,
+   3600,
+   4084
+  ],
+  "worst_angle_deg": 1.1702874701313704e-05,
+  "worst_radius": 9.844898396504931e-08,
+  "dump_sha256": "a61a5be80de42cdcf7fe87afacce37402bce094fe0b8551ccb2f9c2fd44a3c7a"
+ },
+ "known_bads_refused": [
+  "angle off/validate refused: canoe angle_deg 148 != story angle 149",
+  "length off/validate refused: galleon length 1.3 != arrow spec length 1.35492149 (one length, never two)",
+  "length off/plan_arrows refused: galleon: boats_map length 1.3 != arrow length 1.35492 (one length, never two)",
+  "photo world arrow present/validate refused: boats_map.boats: 'photo' has no map arrow (photo/world-arrow rows are removed)",
+  "photo world arrow present/plan_arrows refused: boats_map has boats with no map arrow: ['photo']",
+  "B033 row present/validate refused: boats_map.boats: 'B033' has no map arrow (photo/world-arrow rows are removed)",
+  "B033 row present/plan_arrows refused: boats_map has boats with no map arrow: ['B033']",
+  "TODO string/validate refused: boats_map.boats: not a list of rows: 'TODO_DUMP:story values per boat'",
+  "TODO string/plan_arrows refused: boats_map.boats not filled (boats_map.boats still TODO; U3-SPEC-FILL owns it)",
+  "duplicate boat/validate refused: boats_map.boats: duplicate boat 'galleon'",
+  "duplicate boat/plan_arrows refused: boats_map.boats: duplicate boat 'galleon'",
+  "missing boat/validate refused: boats_map.boats: missing boats ['speedboat']",
+  "missing boat/plan_arrows refused: speedboat: no boats_map entry (direction comes from the story angle)",
+  "extra key/validate refused: boats_map.boats: row keys ['angle_deg', 'boat', 'length', 'shrink'] != {boat, angle_deg, length}: {'boat': 'yacht', 'angle_deg': -24.59320538801769, 'length': 1.338693971, 'shrink': 0.9}",
+  "story-equal broken/validate refused: kayak length 0.928999993 != arrow spec length 0.918999993 (one length, never two)"
+ ],
+ "catalogue_mutants_killed": 483,
+ "fill_sha256": "bf1a556b4ce9ef578cf9b7b0bc396c596b89bd15f438b9e2401e616df3429dc6"
+}

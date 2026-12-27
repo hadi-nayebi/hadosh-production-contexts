@@ -1,0 +1,86 @@
+PASS R1 perfect screen/point/axial/none cards at centre, 4 edges, 4 corners (30 deg elev, 35/36 mm) pass
+  R1 max facing error per type (deg): {'screen': 0.0, 'point': 8.537736462515939e-07, 'axial': 0.0}; closest corner 14.3 px inside
+PASS known-bad: screen-built card at right edge declared point fails
+PASS known-bad: point-built card at top edge declared screen fails
+PASS known-bad: upright axial card declared screen fails at 30 deg elevation
+PASS known-bad: axial card with reversed axis (upside down) fails
+PASS R3 R1 scene at 512x288 draft res passes (margins scale)
+  R3 slack ratio draft/full 0.400000 (expect 0.4)
+PASS known-bad: card 50 px from right edge (inside 64 px safe) fails
+PASS card 50 px from top edge (outside 36 px safe) passes: margins are per axis
+PASS known-bad: card 30 px from top edge fails
+PASS known-bad: label half out of frame (static) fails
+PASS R2 perfect cards of each type over a 40 deg orbit pass
+  R2 stats: {'Card | screen': {'facing': 'screen', 'frames_checked': 61, 'full_size_frames': 61, 'worst_slack_px': 320.4076, 'worst_edge': 'top', 'worst_frame': 2, 'worst_slack_full_px': 320.4076, 'worst_full_edge': 'top', 'worst_full_frame': 2, 'readable_frames': 61, 'worst_slack_readable_px': 320.4076, 'worst_readable_frame': 2, 'max_normal_deg': 0.0, 'max_roll_deg': 0.0, 'max_location_move_u': 0.0}, 'Card | point': {'facing': 'point', 'frames_checked': 61, 'full_size_frames': 61, 'worst_slack_px': 270.8947, 'worst_edge': 'top', 'worst_frame': 1, 'worst_slack_full_px': 270.8947, 'worst_full_edge': 'top', 'worst_full_frame': 1, 'readable_frames': 61, 'worst_slack_readable_px': 270.8947, 'worst_readable_frame': 1, 'max_normal_deg': 0.0, 'max_roll_deg': 0.0, 'max_location_move_u': 0.0}, 'Card | axial': {'facing': 'axial', 'frames_checked': 61, 'full_size_frames': 61, 'worst_slack_px': 302.047, 'worst_edge': 'top', 'worst_frame': 61, 'worst_slack_full_px': 302.047, 'worst_full_edge': 'top', 'worst_full_frame': 61, 'readable_frames': 61, 'worst_slack_readable_px': 302.047, 'worst_readable_frame': 61, 'max_axis_deg': 0.0, 'max_normal_deg': 0.0, 'max_location_move_u': 0.0}, 'Card | none': {'facing': 'none', 'frames_checked': 61, 'full_size_frames': 61, 'worst_slack_px': 287.921, 'worst_edge': 'top', 'worst_frame': 21, 'worst_slack_full_px': 287.921, 'worst_full_edge': 'top', 'worst_full_frame': 21, 'readable_frames': 61, 'worst_slack_readable_px': 287.921, 'worst_readable_frame': 21, 'max_location_move_u': 0.0}}
+PASS known-bad: screen card rotation frozen while camera orbits 40 deg fails
+PASS known-bad: screen card upside down (rotated 180 about normal) fails
+PASS known-bad: screen card facing away (rotated 180 about up) fails
+PASS known-bad: point card rotation frozen while camera orbits 40 deg fails
+PASS known-bad: point card upside down (rotated 180 about normal) fails
+PASS known-bad: point card facing away (rotated 180 about up) fails
+PASS known-bad: axial card rotation frozen while camera orbits 40 deg fails
+PASS known-bad: axial card upside down (rotated 180 about normal) fails
+PASS known-bad: axial card facing away (rotated 180 about up) fails
+PASS none card frozen during orbit passes (not built to face)
+PASS known-bad: location follows the camera fails
+PASS known-bad: label pushed half out of frame during orbit fails
+PASS known-bad: card behind camera fails
+PASS known-bad: reflection matrix (det -1) fails
+PASS known-bad: NaN matrix on present frame fails
+PASS known-bad: pres value 7 fails
+PASS known-bad: label never present fails
+PASS known-bad: nonzero camera shift refused
+PASS known-bad: lens channel missing
+PASS known-bad: duplicate dump keys
+PASS known-bad: bool pres dtype refused
+PASS known-bad: axial card with camera straight down its axis refused (undefined)
+PASS unknown facing type refused by name
+PASS missing facing refused
+PASS facing wrong case refused
+PASS axial without axis refused
+PASS axial zero axis refused
+PASS axis on non-axial row refused
+PASS facing card without fixed_frames refused
+PASS round-1 half_extents key refused by name
+PASS round-1 margin_px key refused by name
+PASS margin_frac wrong length refused
+PASS margin_frac bool refused
+PASS margin_frac 0.5 refused
+PASS facing_limits unknown type refused
+PASS facing_limits unknown key refused
+PASS facing_limits NaN refused
+PASS facing_limits not an object refused
+PASS perfect cards measure ~0: 0.001 deg limits still pass
+PASS rect min > max refused
+PASS rect bool refused
+PASS duplicate label row refused
+PASS dropped row fails on label_count
+PASS declared object absent from dump fails
+PASS subject span outside dump fails
+PASS empty labels fails
+PASS non-dict table fails
+PASS bool location_tol fails
+PASS R4 approved Unit 2 GEN: 16 Ink labels in 5% graphics-safe area
+  U2 Ink | SIZE           frames   880 full   852  closest   107.3 px (bottom, f1594)  full-size   107.3 px (bottom, f1594)
+  U2 Ink | [8]            frames    39 full    25  closest   149.0 px (bottom, f2726)  full-size   149.0 px (bottom, f2726)
+  U2 Ink | anything       frames   186 full   163  closest   133.2 px (top, f1121)  full-size   133.2 px (top, f1121)
+  U2 Ink | c. 1600        frames   998 full   989  closest   -23.7 px (left, f1751)  full-size    32.1 px (top, f1762)
+  U2 Ink | canoe          frames   403 full   385  closest    23.3 px (left, f41)  full-size    78.8 px (left, f47)
+  U2 Ink | canoe.001      frames   296 full   230  closest     5.6 px (left, f806)  full-size    51.8 px (left, f811)
+  U2 Ink | canoe.002      frames  1232 full  1227  closest     5.5 px (left, f1518)  full-size    36.0 px (left, f1522)
+  U2 Ink | galleon        frames   334 full   316  closest     5.3 px (left, f110)  full-size   133.4 px (top, f117)
+  U2 Ink | galleon.001    frames   575 full   506  closest    19.2 px (left, f721)  full-size   111.6 px (top, f728)
+  U2 Ink | galleon.002    frames  1188 full  1182  closest    19.2 px (left, f1561)  full-size   120.8 px (top, f1568)
+  U2 Ink | larger         frames   880 full   852  closest   104.0 px (bottom, f1594)  full-size   104.0 px (bottom, f1594)
+  U2 Ink | smaller        frames   880 full   852  closest   106.9 px (bottom, f1594)  full-size   106.9 px (bottom, f1594)
+  U2 Ink | twice          frames   777 full   753  closest    93.2 px (bottom, f668)  full-size    93.2 px (bottom, f668)
+  U2 Ink | yacht          frames   368 full   351  closest   -19.8 px (left, f76)  full-size    87.7 px (top, f82)
+  U2 Ink | yacht.001      frames   545 full   528  closest     5.7 px (left, f751)  full-size    58.6 px (top, f757)
+  U2 Ink | yacht.002      frames  1210 full  1205  closest     5.7 px (left, f1539)  full-size    62.8 px (top, f1545)
+PASS R4 reference bites: margin 15% per edge fails
+PASS known-bad: U2 yacht.002 pushed right of frame from full-size f1545 on fails
+PASS projection equals kit/spec_eval.project on U2 camera: 1179 points, max diff 2.84e-13 px
+PASS entrance dot (3% scale) past the left safe edge passes, then settles inside
+PASS known-bad: label at 60% size past the left safe edge fails
+PASS known-bad catalogue: {'missing_vs_empty': {'mutants': 100, 'sites': 100, 'passed_wrong': ['labels.3.fixed_frames deleted'], 'crashed': [], 'crashed_detail': {}, 'unprobed': [], 'not_applicable': False, 'allowed_surviving': ['labels.3.fixed_frames deleted']}, 'declared_evidence_skipped': {'mutants': 12, 'sites': 12, 'passed_wrong': ['labels.3.fixed_frames evidence deleted'], 'crashed': [], 'crashed_detail': {}, 'unprobed': [], 'not_applicable': False, 'allowed_surviving': ['labels.3.fixed_frames evidence deleted']}, 'duplicate_keep_last': {'mutants': 0, 'sites': 0, 'passed_wrong': [], 'crashed': [], 'crashed_detail': {}, 'unprobed': [], 'not_applicable': True}, 'bool_fraction_as_int': {'mutants': 24, 'sites': 24, 'passed_wrong': ['labels.2.axis.2 int -> +0.5'], 'crashed': [], 'crashed_detail': {}, 'unprobed': [], 'not_applicable': False, 'allowed_surviving': ['labels.2.axis.2 int -> +0.5']}, 'nonfinite_value': {'mutants': 87, 'sites': 87, 'passed_wrong': [], 'crashed': [], 'crashed_detail': {}, 'unprobed': [], 'not_applicable': False}, 'one_side_only': {'mutants': 8, 'sites': 8, 'passed_wrong': [], 'crashed': [], 'crashed_detail': {}, 'unprobed': [], 'not_applicable': False}, 'proof_not_content_bound': {'mutants': 36, 'sites': 36, 'passed_wrong': ['location_tol_u data mutated, proof untouched', 'labels.0.rect.2 data mutated, proof untouched', 'labels.0.rect.3 data mutated, proof untouched', 'labels.1.rect.2 data mutated, proof untouched', 'labels.1.rect.3 data mutated, proof untouched', 'labels.2.rect.2 data mutated, proof untouched', 'labels.2.rect.3 data mutated, proof untouched', 'labels.2.axis.2 data mutated, proof untouched', 'labels.3.rect.2 data mutated, proof untouched', 'labels.3.rect.3 data mutated, proof untouched'], 'crashed': [], 'crashed_detail': {}, 'unprobed': [], 'not_applicable': False, 'allowed_surviving': ['location_tol_u data mutated, proof untouched', 'labels.0.rect.2 data mutated, proof untouched', 'labels.0.rect.3 data mutated, proof untouched', 'labels.1.rect.2 data mutated, proof untouched', 'labels.1.rect.3 data mutated, proof untouched', 'labels.2.rect.2 data mutated, proof untouched', 'labels.2.rect.3 data mutated, proof untouched', 'labels.2.axis.2 data mutated, proof untouched', 'labels.3.rect.2 data mutated, proof untouched', 'labels.3.rect.3 data mutated, proof untouched']}, 'enum_and_spelling': {'mutants': 52, 'sites': 52, 'passed_wrong': [], 'crashed': [], 'crashed_detail': {}, 'unprobed': [], 'not_applicable': False}, 'set_equality_both_ways': {'mutants': 65, 'sites': 65, 'passed_wrong': ['labels.3.fixed_frames container/entry deleted'], 'crashed': [], 'crashed_detail': {}, 'unprobed': [], 'not_applicable': False, 'allowed_surviving': ['labels.3.fixed_frames container/entry deleted']}, 'identity_swap_count_preserving': {'mutants': 0, 'sites': 0, 'passed_wrong': [], 'crashed': [], 'crashed_detail': {}, 'unprobed': [], 'not_applicable': True}, 'boundary_and_span': {'mutants': 0, 'sites': 0, 'passed_wrong': [], 'crashed': [], 'crashed_detail': {}, 'unprobed': [], 'not_applicable': True}, 'malformed_mixed_entries': {'mutants': 20, 'sites': 20, 'passed_wrong': [], 'crashed': [], 'crashed_detail': {}, 'unprobed': [], 'not_applicable': False}, 'timestamp_value': {'mutants': 0, 'sites': 0, 'passed_wrong': [], 'crashed': [], 'crashed_detail': {}, 'unprobed': [], 'not_applicable': True}, 'matrix_improper': {'mutants': 0, 'sites': 0, 'passed_wrong': [], 'crashed': [], 'crashed_detail': {}, 'unprobed': [], 'not_applicable': True}, 'tolerance_perturbation': {'mutants': 54, 'sites': 54, 'passed_wrong': ['location_tol_u value x(1+0.0005)', 'location_tol_u value x(1+0.004)', 'labels.0.rect.0 value x(1+0.0005)', 'labels.0.rect.0 value x(1+0.004)', 'labels.0.rect.1 value x(1+0.0005)', 'labels.0.rect.1 value x(1+0.004)', 'labels.0.rect.2 value x(1+0.0005)', 'labels.0.rect.2 value x(1+0.004)', 'labels.0.rect.3 value x(1+0.0005)', 'labels.0.rect.3 value x(1+0.004)', 'labels.1.rect.0 value x(1+0.0005)', 'labels.1.rect.0 value x(1+0.004)', 'labels.1.rect.1 value x(1+0.0005)', 'labels.1.rect.1 value x(1+0.004)', 'labels.1.rect.2 value x(1+0.0005)', 'labels.1.rect.2 value x(1+0.004)', 'labels.1.rect.3 value x(1+0.0005)', 'labels.1.rect.3 value x(1+0.004)', 'labels.2.rect.0 value x(1+0.0005)', 'labels.2.rect.0 value x(1+0.004)', 'labels.2.rect.1 value x(1+0.0005)', 'labels.2.rect.1 value x(1+0.004)', 'labels.2.rect.2 value x(1+0.0005)', 'labels.2.rect.2 value x(1+0.004)', 'labels.2.rect.3 value x(1+0.0005)', 'labels.2.rect.3 value x(1+0.004)', 'labels.2.axis.2 value x(1+0.0005)', 'labels.2.axis.2 value x(1+0.004)', 'labels.3.rect.0 value x(1+0.0005)', 'labels.3.rect.0 value x(1+0.004)', 'labels.3.rect.1 value x(1+0.0005)', 'labels.3.rect.1 value x(1+0.004)', 'labels.3.rect.2 value x(1+0.0005)', 'labels.3.rect.2 value x(1+0.004)', 'labels.3.rect.3 value x(1+0.0005)', 'labels.3.rect.3 value x(1+0.004)'], 'crashed': [], 'crashed_detail': {}, 'unprobed': [], 'not_applicable': False, 'allowed_surviving': ['location_tol_u value x(1+0.0005)', 'location_tol_u value x(1+0.004)', 'labels.0.rect.0 value x(1+0.0005)', 'labels.0.rect.0 value x(1+0.004)', 'labels.0.rect.1 value x(1+0.0005)', 'labels.0.rect.1 value x(1+0.004)', 'labels.0.rect.2 value x(1+0.0005)', 'labels.0.rect.2 value x(1+0.004)', 'labels.0.rect.3 value x(1+0.0005)', 'labels.0.rect.3 value x(1+0.004)', 'labels.1.rect.0 value x(1+0.0005)', 'labels.1.rect.0 value x(1+0.004)', 'labels.1.rect.1 value x(1+0.0005)', 'labels.1.rect.1 value x(1+0.004)', 'labels.1.rect.2 value x(1+0.0005)', 'labels.1.rect.2 value x(1+0.004)', 'labels.1.rect.3 value x(1+0.0005)', 'labels.1.rect.3 value x(1+0.004)', 'labels.2.rect.0 value x(1+0.0005)', 'labels.2.rect.0 value x(1+0.004)', 'labels.2.rect.1 value x(1+0.0005)', 'labels.2.rect.1 value x(1+0.004)', 'labels.2.rect.2 value x(1+0.0005)', 'labels.2.rect.2 value x(1+0.004)', 'labels.2.rect.3 value x(1+0.0005)', 'labels.2.rect.3 value x(1+0.004)', 'labels.2.axis.2 value x(1+0.0005)', 'labels.2.axis.2 value x(1+0.004)', 'labels.3.rect.0 value x(1+0.0005)', 'labels.3.rect.0 value x(1+0.004)', 'labels.3.rect.1 value x(1+0.0005)', 'labels.3.rect.1 value x(1+0.004)', 'labels.3.rect.2 value x(1+0.0005)', 'labels.3.rect.2 value x(1+0.004)', 'labels.3.rect.3 value x(1+0.0005)', 'labels.3.rect.3 value x(1+0.004)']}, 'wrong_container': {'mutants': 67, 'sites': 67, 'passed_wrong': [], 'crashed': [], 'crashed_detail': {}, 'unprobed': [], 'not_applicable': False}, 'extent_vs_origin': {'mutants': 0, 'sites': 0, 'passed_wrong': [], 'crashed': [], 'crashed_detail': {}, 'unprobed': [], 'not_applicable': True}}
+ALL PASS

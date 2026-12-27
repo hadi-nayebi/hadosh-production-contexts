@@ -1,0 +1,34 @@
+{
+ "_status": "filled U3-SPEC-FILL Dec 25 2026 from accepted v6 dump (check_dump PASS, 4084 frames); owned TODO rows name their job",
+ "layer": "boats_map",
+ "pattern": "P5a",
+ "rule": "XY = angle x length on the tray plane from story values; no camera input (AST/import check); radial() deleted",
+ "boats": [
+  {
+   "boat": "galleon",
+   "angle_deg": 25.96251956826284,
+   "length": 1.354921492
+  },
+  {
+   "boat": "yacht",
+   "angle_deg": -24.59320538801769,
+   "length": 1.338693971
+  },
+  {
+   "boat": "runabout",
+   "angle_deg": -152.02052561151984,
+   "length": 1.177236937
+  },
+  {
+   "boat": "canoe",
+   "angle_deg": 149.0,
+   "length": 0.918999983
+  },
+  {
+   "boat": "kayak",
+   "angle_deg": 141.0,
+   "length": 0.918999993
+  }
+ ],
+ "known_bad": "v6 maproom.radial() camera-compensated XY"
+}

@@ -1,0 +1,91 @@
+a61a5be80de42cdcf7fe87afacce37402bce094fe0b8551ccb2f9c2fd44a3c7a  unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v6.blend
+dbae361097c9af5c50d64c4651318475cdaf4590bb29e547186f85318747d9ea  unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v9.blend
+== 18:48:09 0 plain: check_dump self-test
+PASS known-bad fails: acceptance JSON missing the Fac-link item 9
+CHECK_DUMP SELFTEST PASS 59/59
+== 18:48:09 0b plain: SDNA extras (rotation, geometry, tray surface, sequencer, scene flags) v6
+263 checks, 0 FAIL
+ALL PASS
+SDNA OK objects=1626 meshes=1218 strips=0 surfaces=['B008 | Tray • fluted stoneware']
+EXTRAS2 SDNA OK {"objects": 1626, "meshes": 1218, "strips": 0}
+CENSUS OK libraries=0 files=7 scripts=5
+== 18:49:05 1 Blender: build-method dump v6
+INV DUMP OK {'objects': 1626, 'meshes': 1218, 'curves': 140, 'materials': 377, 'images': 1, 'actions': 323, 'node_groups': 0, 'collections': 16, 'lights': 1, 'cameras': 1, 'fonts': 5, 'libraries': 0, 'texts': 5}
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v6.blend"
+
+Blender quit
+== 18:49:23 2 Blender: build-method dump v9 (read-only, diff only)
+INV DUMP OK {'objects': 1631, 'meshes': 1218, 'curves': 140, 'materials': 377, 'images': 1, 'actions': 325, 'node_groups': 0, 'collections': 16, 'lights': 1, 'cameras': 1, 'fonts': 5, 'libraries': 0, 'texts': 5}
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v9.blend"
+
+Blender quit
+== 18:49:35 3 Blender: extras (arrow scale keys, tether evidence) v6
+EXTRAS frame 500
+EXTRAS frame 1000
+EXTRAS frame 1500
+EXTRAS frame 2000
+EXTRAS frame 2500
+EXTRAS frame 3000
+EXTRAS frame 3500
+EXTRAS frame 4000
+EXTRAS OK 17 arrows 6 tethers missing ['Tether.A', 'Tether.B']
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v6.blend"
+
+Blender quit
+== 18:53:48 3b Blender: geometry/rotation/sequencer dump v6 (evaluated mesh bbox)
+GEOM OK objects=1626 meshes=1218 strips=0 dirty_before=True
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v6.blend"
+
+Blender quit
+== 18:53:52 4 Blender: evaluated render-state dump v6, every frame
+EVALDUMP START v6 /home/hatch/workspace/projects/section-zero-blender/unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v6.blend keys 1766 channels 1589 frames 1-4084
+EVALDUMP v6 f100 (100/4084) 41.3s 0.413 s/f
+EVALDUMP v6 f200 (200/4084) 82.8s 0.414 s/f
+EVALDUMP v6 f300 (300/4084) 122.1s 0.407 s/f
+EVALDUMP v6 f400 (400/4084) 160.7s 0.402 s/f
+EVALDUMP v6 f500 (500/4084) 195.4s 0.391 s/f
+EVALDUMP v6 f600 (600/4084) 230.0s 0.383 s/f
+EVALDUMP v6 f700 (700/4084) 268.9s 0.384 s/f
+EVALDUMP v6 f800 (800/4084) 308.5s 0.386 s/f
+EVALDUMP v6 f900 (900/4084) 346.4s 0.385 s/f
+EVALDUMP v6 f1000 (1000/4084) 385.5s 0.385 s/f
+EVALDUMP v6 f1100 (1100/4084) 415.6s 0.378 s/f
+EVALDUMP v6 f1200 (1200/4084) 444.6s 0.371 s/f
+EVALDUMP v6 f1300 (1300/4084) 473.3s 0.364 s/f
+EVALDUMP v6 f1400 (1400/4084) 506.3s 0.362 s/f
+EVALDUMP v6 f1500 (1500/4084) 541.3s 0.361 s/f
+EVALDUMP v6 f1600 (1600/4084) 581.6s 0.364 s/f
+EVALDUMP v6 f1700 (1700/4084) 626.3s 0.368 s/f
+EVALDUMP v6 f1800 (1800/4084) 680.2s 0.378 s/f
+EVALDUMP v6 f1900 (1900/4084) 719.5s 0.379 s/f
+EVALDUMP v6 f2000 (2000/4084) 754.3s 0.377 s/f
+EVALDUMP v6 f2100 (2100/4084) 794.0s 0.378 s/f
+EVALDUMP v6 f2200 (2200/4084) 834.6s 0.379 s/f
+EVALDUMP v6 f2300 (2300/4084) 871.6s 0.379 s/f
+EVALDUMP v6 f2400 (2400/4084) 912.4s 0.380 s/f
+EVALDUMP v6 f2500 (2500/4084) 951.8s 0.381 s/f
+EVALDUMP v6 f2600 (2600/4084) 985.4s 0.379 s/f
+EVALDUMP v6 f2700 (2700/4084) 1026.5s 0.380 s/f
+EVALDUMP v6 f2800 (2800/4084) 1054.9s 0.377 s/f
+EVALDUMP v6 f2900 (2900/4084) 1086.6s 0.375 s/f
+EVALDUMP v6 f3000 (3000/4084) 1117.4s 0.372 s/f
+EVALDUMP v6 f3100 (3100/4084) 1152.9s 0.372 s/f
+EVALDUMP v6 f3200 (3200/4084) 1191.2s 0.372 s/f
+EVALDUMP v6 f3300 (3300/4084) 1232.8s 0.374 s/f
+EVALDUMP v6 f3400 (3400/4084) 1264.2s 0.372 s/f
+EVALDUMP v6 f3500 (3500/4084) 1290.6s 0.369 s/f
+EVALDUMP v6 f3600 (3600/4084) 1316.2s 0.366 s/f
+EVALDUMP v6 f3700 (3700/4084) 1342.6s 0.363 s/f
+EVALDUMP v6 f3800 (3800/4084) 1384.3s 0.364 s/f
+EVALDUMP v6 f3900 (3900/4084) 1424.4s 0.365 s/f
+EVALDUMP v6 f4000 (4000/4084) 1463.3s 0.366 s/f
+EVALDUMP v6 f4084 (4084/4084) 1496.5s 0.366 s/f
+EVALDUMP OK v6 keys 1766 channels 1589 not_evaluated 0 late 0 unreadable 0 bytes 494760264 seconds 1496.6
+== 19:18:52 STOP: evaluated dump failed rc=124
+a61a5be80de42cdcf7fe87afacce37402bce094fe0b8551ccb2f9c2fd44a3c7a  unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v6.blend
+dbae361097c9af5c50d64c4651318475cdaf4590bb29e547186f85318747d9ea  unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v9.blend
+U3 DUMP SESSION STOPPED

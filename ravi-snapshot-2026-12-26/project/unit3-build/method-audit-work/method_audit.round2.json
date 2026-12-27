@@ -1,0 +1,3562 @@
+{
+ "job": "AUDIT-U3-METHOD-2",
+ "made": "2026-12-25T21:39:22+00:00",
+ "reference": "unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v6.blend (4,084 frames); rows from unit3-inventory/logs/inventory_u3.json (Cut 15 Picture-03, PRE-RETIME frames to 4145)",
+ "frames_note": "frames_v6_derived are v6 frames; evidence channels are from the accepted v6 dump (dump/keys-v6.json, dump/dump-v6.json, sha a61a5be8...).",
+ "counts": {
+  "rows": 69,
+  "row_verdicts": {
+   "shortcut": 51,
+   "right way": 8,
+   "unprofessional": 10
+  },
+  "unit_wide": {
+   "unprofessional": 1,
+   "shortcut": 4,
+   "right way": 2
+  },
+  "unsure": 0,
+  "construction_classes": {
+   "SCALE_ABS": 37,
+   "PERFRAME": 11,
+   "CAMKEYS": 2,
+   "FACECAM": 5,
+   "COMPOSITOR": 1,
+   "GRID": 1,
+   "LINE_SCALE": 12,
+   "PULSE": 4,
+   "NONE": 8,
+   "ARROW": 5,
+   "MATKEYS": 12,
+   "RADIAL": 8,
+   "TETHER": 2,
+   "LENSPIN": 1
+  },
+  "hadi_calls": 5
+ },
+ "new_intended_differences": [
+  "NEW emphasis-on-word",
+  "NEW exit-shrink-14f",
+  "NEW grid-master-instance",
+  "NEW label-entrance-grammar",
+  "NEW stroke-reveal",
+  "NEW text-face-constraint"
+ ],
+ "unit_wide": [
+  {
+   "id": "W1",
+   "item": "Renderer",
+   "construction_now": "Fast home-made compositor over cached Cycles backdrop plates (157 poses) \u2014 a second production method",
+   "verdict": "unprofessional",
+   "right_way": "One method film-wide: full Cycles with kit/render_preset; drafts at the draft step, final after lock",
+   "spec_entries": [
+    "render.json"
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/render/cycles/index.html; Hadi Dec 24 23:33 one production method"
+   ]
+  },
+  {
+   "id": "W2",
+   "item": "Workshop set + LANGUAGE MODELS sign",
+   "construction_now": "Local duplicate of the workshop (Atelier room 390, CRT 173, brush pot 42 objects); sign from cached plates",
+   "verdict": "shortcut",
+   "right_way": "Link kit/workshop_set.blend (sign permanent, never overridden)",
+   "spec_entries": [
+    "sets.json"
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/files/linked_libraries/index.html"
+   ]
+  },
+  {
+   "id": "W3",
+   "item": "Unit 1\u20132 leftovers in the file",
+   "construction_now": "Prompt card, lamp, back bench, closing hinge, dictionary root kept in the scene and hidden",
+   "verdict": "shortcut",
+   "right_way": "Not in the GEN; only what the spec writes",
+   "spec_entries": [
+    "layout.json (kept-object list) + assets.json"
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/files/linked_libraries/index.html"
+   ]
+  },
+  {
+   "id": "W4",
+   "item": "Unit 3 props (boats, pins, cards, tickets, readouts)",
+   "construction_now": "Built by opening/*.py into the shot, local",
+   "verdict": "shortcut",
+   "right_way": "Extracted once into unit3-build/assets/u3_props.blend, linked and instanced (Unit 2 U2-ASSETS pattern)",
+   "spec_entries": [
+    "assets.json"
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/files/linked_libraries/index.html; Unit 2 assets right way"
+   ]
+  },
+  {
+   "id": "W5",
+   "item": "Labels",
+   "construction_now": "Style B already (boat 20 px lowercase, axis 16 px caps, readouts \u226524 px, SPEED violet)",
+   "verdict": "right way",
+   "right_way": "Keep values; declare label rescale exactly",
+   "spec_entries": [
+    "assets.json label_rescale"
+   ],
+   "method_source": [
+    "section_zero_standards Labels; v3/v4 pixel proofs"
+   ]
+  },
+  {
+   "id": "W6",
+   "item": "Music and shutter",
+   "construction_now": "Clean continuous bed + one separate shutter sound",
+   "verdict": "right way",
+   "right_way": "Keep: clean bed u3-clean-bed.wav, shutter-x0346.wav separate",
+   "spec_entries": [
+    "sound.json"
+   ],
+   "method_source": [
+    "Hadi music rule Dec 22\u201323; clean-music PLAN"
+   ]
+  },
+  {
+   "id": "W7",
+   "item": "Dead data",
+   "construction_now": "Flat curves, Clear plates, 2nd view layer",
+   "verdict": "shortcut",
+   "right_way": "GEN has only channels the spec writes",
+   "spec_entries": [
+    "anim.json static/refused"
+   ],
+   "method_source": [
+    "Unit 2 inventory row \"dead data\""
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "id": "U3-01",
+   "category": "Number",
+   "what": "Readout box [8] grows sideways and a \"\u22125\" appears in the new slot: [8] becomes [8, \u22125]",
+   "frames_pre_retime": [
+    16,
+    43
+   ],
+   "frames_v6_derived": [
+    16,
+    43
+   ],
+   "words": "one more number to every",
+   "rational": "yes",
+   "quality_as_seen": "Lands on \"number\" (F31): \"\u22125\" starts F32, +1 frame. Grows in place (a bracket expanding is its own physical origin). Clear on a phone.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5).",
+    "Moves keyed frame-by-frame, linear (v6 probe: word flight 38 location keys over 37 frames; B035 tether 148 scale/rotation keys)."
+   ],
+   "right_way": [
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile).",
+    "Pose-to-pose sparse Bezier keys (kit/sparse_keys) or a rig; flights via kit/labels.fly_in / kit/motion arcs."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way",
+    "https://docs.blender.org/manual/en/latest/animation/keyframes/introduction.html (keys at poses, curves interpolate); Unit 1 arcs reviewed right way"
+   ],
+   "classes": [
+    "SCALE_ABS"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: u3-hide-render.json + anim.json; anim.json (sparse_keys)",
+   "spec_entries": [
+    "u3-hide-render.json + anim.json",
+    "anim.json (sparse_keys)"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "SCALE_ABS: keys-v6 B021 | Galleon pair scale[0] 2 keys 16-17 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 B021 | Galleon pair scale[1] 2 keys 16-17 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 B021 | Galleon pair scale[2] 2 keys 16-17 v 1e-05..1; hide_render=False"
+   ]
+  },
+  {
+   "id": "U3-02",
+   "category": "Unit 2 props",
+   "what": "Era ticket \"c. 1600\", the green leaf + key cards and the era bookmark shrink away",
+   "frames_pre_retime": [
+    72,
+    92
+   ],
+   "frames_v6_derived": [
+    72,
+    92
+   ],
+   "words": "With two numbers,",
+   "rational": "yes",
+   "quality_as_seen": "Exit is a 19-frame shrink; Unit 2 FINAL exits use the kit 14-frame shrink. Same asset family, 4 s apart across the join: harmonise to 14 f.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5)."
+   ],
+   "right_way": [
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile)."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way"
+   ],
+   "classes": [
+    "SCALE_ABS"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: u3-hide-render.json + anim.json; NEW exit-shrink-14f",
+   "spec_entries": [
+    "u3-hide-render.json + anim.json",
+    "NEW exit-shrink-14f"
+   ],
+   "extra_findings": [
+    "exit is 19 f vs the kit 14-frame shrink used by the same asset family across the join"
+   ],
+   "hadi_call": null,
+   "evidence": [
+    "SCALE_ABS: inventory Driver field 'B017 | Era ticket, B020 | Other words / Keep size / Era bookmark: scale off 72-91 (19 f)' (no matching dump channel resolved)"
+   ]
+  },
+  {
+   "id": "U3-03",
+   "category": "Unit 2 props",
+   "what": "Word plaques \"canoe\", \"yacht\", \"galleon\" shrink one after another",
+   "frames_pre_retime": [
+    73,
+    96
+   ],
+   "frames_v6_derived": [
+    73,
+    96
+   ],
+   "words": "two numbers,",
+   "rational": "yes",
+   "quality_as_seen": "Staggered 16-f shrinks read well. Close to kit 14 f; harmonise with the row above in the same pass.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5)."
+   ],
+   "right_way": [
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile)."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way"
+   ],
+   "classes": [
+    "SCALE_ABS"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: u3-hide-render.json + anim.json; NEW exit-shrink-14f",
+   "spec_entries": [
+    "u3-hide-render.json + anim.json",
+    "NEW exit-shrink-14f"
+   ],
+   "extra_findings": [
+    "exit is 16 f vs the kit 14-frame shrink used by the same asset family across the join"
+   ],
+   "hadi_call": null,
+   "evidence": [
+    "SCALE_ABS: inventory Driver field 'Ordinal | canoe/yacht/galleon plaque: scale off 73-89, 76-92, 79-95 (16 f, 3 f stagger)' (no matching dump channel resolved)"
+   ]
+  },
+  {
+   "id": "U3-04",
+   "category": "Camera",
+   "what": "Camera tilts from top-down to the low 30\u00b0 view of the tray",
+   "frames_pre_retime": [
+    84,
+    169
+   ],
+   "frames_v6_derived": [
+    84,
+    169
+   ],
+   "words": "we can now place every word at a point on a plane.",
+   "rational": "yes",
+   "quality_as_seen": "Lands at F169, 10 frames after \"plane\" (F159). Smooth, no overshoot.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Camera location + rotation keyed directly."
+   ],
+   "right_way": [
+    "kit/rigs.camera_dolly_rig: Bezier dolly rails + Damped Track, one eased dolly value (Unit 2 U2-CAM-RIG right way)."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/animation/constraints/tracking/damped_track.html; https://docs.blender.org/manual/en/latest/animation/constraints/relationship/follow_path.html"
+   ],
+   "classes": [
+    "PERFRAME",
+    "CAMKEYS"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: camera.json",
+   "spec_entries": [
+    "camera.json"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "PERFRAME: keys-v6 Camera | Wide \u2192 Tray location[0] 86 keys 84-169 v 0.1..0.1",
+    "PERFRAME: keys-v6 Camera | Wide \u2192 Tray location[1] 86 keys 84-169 v -5.36..-0.58",
+    "PERFRAME: keys-v6 Camera | Wide \u2192 Tray location[2] 86 keys 84-169 v 2.945..5.601",
+    "CAMKEYS: keys-v6 Camera | Wide \u2192 Tray rotation_euler[0] 86 keys 84-169 v 0..1.047",
+    "CAMKEYS: keys-v6 Camera | Wide \u2192 Tray rotation_euler[1] 86 keys 84-169 v 0..0",
+    "CAMKEYS: keys-v6 Camera | Wide \u2192 Tray rotation_euler[2] 86 keys 84-169 v 0..0",
+    "CAMKEYS: keys-v6 Camera | Wide \u2192 Tray 516 camera keys in window",
+    "CAMKEYS: keys-v6 Camera | Wide \u2192 Tray 516 location/rotation keys in window (camera keyed directly)"
+   ]
+  },
+  {
+   "id": "U3-05",
+   "category": "Labels",
+   "what": "\"SIZE\" tag and \"smaller\" ink appear at the ends of the horizontal axis",
+   "frames_pre_retime": [
+    84,
+    169
+   ],
+   "frames_v6_derived": [
+    84,
+    169
+   ],
+   "words": "we can now place every word at a point on a plane.",
+   "rational": "yes",
+   "quality_as_seen": "\"smaller\" is ~10 px tall at 720p - below the 24 px phone minimum (inherited from Unit 2's look). Flag only.",
+   "already_fixed_in_v6": "\"smaller\" now SMALLER upright Oswald caps at the 16 px axis standard (v3 C2).",
+   "construction_now": [
+    "Text kept readable by keyed rotation copied from the camera move (follow_lens): world position is right, rotation is baked.",
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5)."
+   ],
+   "right_way": [
+    "Rotation-only constraint to the camera (Locked/Damped Track), so text follows any camera re-time; position stays world.",
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile)."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/animation/constraints/tracking/locked_track.html",
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way"
+   ],
+   "classes": [
+    "FACECAM"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: NEW text-face-constraint; u3-hide-render.json + anim.json",
+   "spec_entries": [
+    "NEW text-face-constraint",
+    "u3-hide-render.json + anim.json"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "FACECAM: keys-v6 Tag | SIZE rotation_euler[0] 158 keys 84-1375 v 0..1.047 (follow_lens baked rotation)"
+   ]
+  },
+  {
+   "id": "U3-06",
+   "category": "Number line",
+   "what": "Walnut cover and the brass order register (the Unit 2 rule with sliders) slide to the centre and collapse into the line",
+   "frames_pre_retime": [
+    85,
+    113
+   ],
+   "frames_v6_derived": [
+    85,
+    113
+   ],
+   "words": "we can now place",
+   "rational": "yes",
+   "quality_as_seen": "Exit-drift scan flags both (they move 0.18 / 0.11 while shrinking) - intended: it is a morph into the axis, not an exit. Order register vanishes in one frame at 104 while flattened (no visible pop at 720p).",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5).",
+    "Moves keyed frame-by-frame, linear (v6 probe: word flight 38 location keys over 37 frames; B035 tether 148 scale/rotation keys)."
+   ],
+   "right_way": [
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile).",
+    "Pose-to-pose sparse Bezier keys (kit/sparse_keys) or a rig; flights via kit/labels.fly_in / kit/motion arcs."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way",
+    "https://docs.blender.org/manual/en/latest/animation/keyframes/introduction.html (keys at poses, curves interpolate); Unit 1 arcs reviewed right way"
+   ],
+   "classes": [
+    "SCALE_ABS",
+    "PERFRAME"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: u3-hide-render.json + anim.json; anim.json (sparse_keys)",
+   "spec_entries": [
+    "u3-hide-render.json + anim.json",
+    "anim.json (sparse_keys)"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "SCALE_ABS: inventory Driver field 'B016 | Walnut cover + B019 | Order register: location[1] 85-113, scale to (.9,.04,.18) then 0 at 113/104' (no matching dump channel resolved)",
+    "PERFRAME: inventory Driver field 'B016 | Walnut cover + B019 | Order register: location[1] 85-113, scale to (.9,.04,.18) then 0 at 113/104' (no matching dump channel resolved)"
+   ]
+  },
+  {
+   "id": "U3-07",
+   "category": "Boats",
+   "what": "Paper prints of canoe, yacht, galleon stand up and dissolve into the 3D models (shared keel)",
+   "frames_pre_retime": [
+    86,
+    169
+   ],
+   "frames_v6_derived": [
+    86,
+    169
+   ],
+   "words": "we can now place every word at a point on a plane.",
+   "rational": "yes",
+   "quality_as_seen": "Clean; check_lift asserts ink and hull share a keel every frame. Brief two-view dissolve 126-146 is intended.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Dissolve done in the compositor over a second view layer.",
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5).",
+    "Moves keyed frame-by-frame, linear (v6 probe: word flight 38 location keys over 37 frames; B035 tether 148 scale/rotation keys)."
+   ],
+   "right_way": [
+    "kit/fades.py single view layer: material Mix(Transparent) on sz_fade at the library reference.",
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile).",
+    "Pose-to-pose sparse Bezier keys (kit/sparse_keys) or a rig; flights via kit/labels.fly_in / kit/motion arcs."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/mix.html + transparent.html; Unit 2 fade fix reviewed right way",
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way",
+    "https://docs.blender.org/manual/en/latest/animation/keyframes/introduction.html (keys at poses, curves interpolate); Unit 1 arcs reviewed right way"
+   ],
+   "classes": [
+    "COMPOSITOR"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: fades.json; u3-hide-render.json + anim.json; anim.json (sparse_keys)",
+   "spec_entries": [
+    "fades.json",
+    "u3-hide-render.json + anim.json",
+    "anim.json (sparse_keys)"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "COMPOSITOR: dump-v6 scene compositor Crossfade inputs[0] 2 keys span 126-146 v 0..1"
+   ]
+  },
+  {
+   "id": "U3-08",
+   "category": "Number",
+   "what": "Readout [8, \u22125] rides the camera move, then shrinks away",
+   "frames_pre_retime": [
+    90,
+    193
+   ],
+   "frames_v6_derived": [
+    90,
+    193
+   ],
+   "words": "we can now place every word at a point on a plane.",
+   "rational": "yes",
+   "quality_as_seen": "Exit 15 f \u2248 kit 14 f. Good.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Text kept readable by keyed rotation copied from the camera move (follow_lens): world position is right, rotation is baked.",
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5).",
+    "Moves keyed frame-by-frame, linear (v6 probe: word flight 38 location keys over 37 frames; B035 tether 148 scale/rotation keys)."
+   ],
+   "right_way": [
+    "Rotation-only constraint to the camera (Locked/Damped Track), so text follows any camera re-time; position stays world.",
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile).",
+    "Pose-to-pose sparse Bezier keys (kit/sparse_keys) or a rig; flights via kit/labels.fly_in / kit/motion arcs."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/animation/constraints/tracking/locked_track.html",
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way",
+    "https://docs.blender.org/manual/en/latest/animation/keyframes/introduction.html (keys at poses, curves interpolate); Unit 1 arcs reviewed right way"
+   ],
+   "classes": [
+    "SCALE_ABS",
+    "FACECAM"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: NEW text-face-constraint; u3-hide-render.json + anim.json; anim.json (sparse_keys)",
+   "spec_entries": [
+    "NEW text-face-constraint",
+    "u3-hide-render.json + anim.json",
+    "anim.json (sparse_keys)"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "SCALE_ABS: keys-v6 B021 | Galleon pair scale[0] 2 keys 178-192 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 B021 | Galleon pair scale[1] 2 keys 178-192 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 B021 | Galleon pair scale[2] 2 keys 178-192 v 1e-05..1; hide_render=False",
+    "FACECAM: keys-v6 Tag | SIZE rotation_euler[0] 158 keys 84-1375 v 0..1.047 (follow_lens baked rotation)"
+   ]
+  },
+  {
+   "id": "U3-09",
+   "category": "Grid",
+   "what": "Grid divisions, the size axis and the history axis appear",
+   "frames_pre_retime": [
+    97,
+    170
+   ],
+   "frames_v6_derived": [
+    97,
+    170
+   ],
+   "words": "we can now place every word at a point on a plane.",
+   "rational": "yes",
+   "quality_as_seen": "Builds during \"point on a plane\". Grid lines are thin at 720p but read as texture.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5).",
+    "Moves keyed frame-by-frame, linear (v6 probe: word flight 38 location keys over 37 frames; B035 tether 148 scale/rotation keys).",
+    "Grid built in the shot as world boxes (OK in world space) but not the one master grid asset."
+   ],
+   "right_way": [
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile).",
+    "Pose-to-pose sparse Bezier keys (kit/sparse_keys) or a rig; flights via kit/labels.fly_in / kit/motion arcs.",
+    "kit/grid_asset master grid linked and instanced at the tray origin; only location/size/alpha timing per grid."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way",
+    "https://docs.blender.org/manual/en/latest/animation/keyframes/introduction.html (keys at poses, curves interpolate); Unit 1 arcs reviewed right way",
+    "https://docs.blender.org/manual/en/latest/files/linked_libraries/index.html; Hadi Dec 24 23:06 one grid asset"
+   ],
+   "classes": [
+    "SCALE_ABS",
+    "PERFRAME",
+    "GRID"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: u3-hide-render.json + anim.json; anim.json (sparse_keys); NEW grid-master-instance",
+   "spec_entries": [
+    "u3-hide-render.json + anim.json",
+    "anim.json (sparse_keys)",
+    "NEW grid-master-instance"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "SCALE_ABS: inventory Driver field 'Grid \u2022 divisions scale 97-163; Size axis loc+scale 98-113; History axis scale 107-170' (no matching dump channel resolved)",
+    "PERFRAME: inventory Driver field 'Grid \u2022 divisions scale 97-163; Size axis loc+scale 98-113; History axis scale 107-170' (no matching dump channel resolved)",
+    "GRID: inventory Driver field 'Grid \u2022 divisions scale 97-163; Size axis loc+scale 98-113; History axis scale 107-170' (no matching dump channel resolved)"
+   ]
+  },
+  {
+   "id": "U3-10",
+   "category": "Pins",
+   "what": "Porcelain studs/pins grow under each boat",
+   "frames_pre_retime": [
+    129,
+    146
+   ],
+   "frames_v6_derived": [
+    129,
+    146
+   ],
+   "words": "at a point",
+   "rational": "yes",
+   "quality_as_seen": "Small; fine.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5)."
+   ],
+   "right_way": [
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile)."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way"
+   ],
+   "classes": [
+    "SCALE_ABS"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: u3-hide-render.json + anim.json",
+   "spec_entries": [
+    "u3-hide-render.json + anim.json"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "SCALE_ABS: inventory Driver field 'B022 | Stud*, Porcelain pin.023-031: scale 130-146 (16 f)' (no matching dump channel resolved)"
+   ]
+  },
+  {
+   "id": "U3-11",
+   "category": "Grid",
+   "what": "Origin dot appears at the crossing of the axes",
+   "frames_pre_retime": [
+    130,
+    145
+   ],
+   "frames_v6_derived": [
+    130,
+    145
+   ],
+   "words": "at a point",
+   "rational": "yes",
+   "quality_as_seen": "Fine.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5)."
+   ],
+   "right_way": [
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile)."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way"
+   ],
+   "classes": [
+    "SCALE_ABS"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: u3-hide-render.json + anim.json",
+   "spec_entries": [
+    "u3-hide-render.json + anim.json"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "SCALE_ABS: keys-v6 Origin scale[0] 2 keys 130-145 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Origin scale[1] 2 keys 130-145 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Origin scale[2] 2 keys 130-145 v 1e-05..1; hide_render=False"
+   ]
+  },
+  {
+   "id": "U3-12",
+   "category": "Boats",
+   "what": "Canoe and yacht shrink away; galleon stays (shelf boats swap to placement copies at 194-196, invisible)",
+   "frames_pre_retime": [
+    194,
+    226
+   ],
+   "frames_v6_derived": [
+    194,
+    226
+   ],
+   "words": "Think about the galleon.",
+   "rational": "yes",
+   "quality_as_seen": "On \"Think about the galleon\" (F204-219): good. 19 f vs the kit 14 f.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5)."
+   ],
+   "right_way": [
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile)."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way"
+   ],
+   "classes": [
+    "SCALE_ABS"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: u3-hide-render.json + anim.json; NEW exit-shrink-14f",
+   "spec_entries": [
+    "u3-hide-render.json + anim.json",
+    "NEW exit-shrink-14f"
+   ],
+   "extra_findings": [
+    "exit is 19 f vs the kit 14-frame shrink used by the same asset family across the join"
+   ],
+   "hadi_call": null,
+   "evidence": [
+    "SCALE_ABS: keys-v6 B021 | Shelf canoe.001 scale[0] 2 keys 203-217 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 B021 | Shelf canoe.001 scale[1] 2 keys 203-217 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 B021 | Shelf canoe.001 scale[2] 2 keys 203-217 v 1e-05..1; hide_render=False"
+   ]
+  },
+  {
+   "id": "U3-13",
+   "category": "Highlight",
+   "what": "A brown trace draws along the line among the larger boats (\"Larger boats\")",
+   "frames_pre_retime": [
+    244,
+    343
+   ],
+   "frames_v6_derived": [
+    244,
+    343
+   ],
+   "words": "On our line, we had a place for it among the larger boats. Where",
+   "rational": "yes",
+   "quality_as_seen": "Starts on \"On\" (F244). Exit 15 f. Good.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5).",
+    "Drawn lines (projections, guides, traces, tethers) grown by stretching the object scale."
+   ],
+   "right_way": [
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile).",
+    "One curve per line revealed by bevel factor end / Trim Curve (kit/ink_dash.py, dashes constant on screen)."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way",
+    "https://docs.blender.org/manual/en/latest/modeling/curves/properties/geometry.html (Bevel Start/End); Unit 1 U1-DASH-METHOD right way"
+   ],
+   "classes": [
+    "SCALE_ABS",
+    "LINE_SCALE"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: u3-hide-render.json + anim.json; NEW stroke-reveal",
+   "spec_entries": [
+    "u3-hide-render.json + anim.json",
+    "NEW stroke-reveal"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "SCALE_ABS: keys-v6 B022 | Larger boats scale[0] 5 keys 244-343 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 B022 | Larger boats scale[1] 5 keys 244-343 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 B022 | Larger boats scale[2] 5 keys 244-343 v 1e-05..1; hide_render=False",
+    "LINE_SCALE: scale-stretched line channel \u2014 SCALE_ABS: keys-v6 B022 | Larger boats scale[0] 5 keys 244-343 v 1e-05..1; hide_render=False"
+   ]
+  },
+  {
+   "id": "U3-14",
+   "category": "Label",
+   "what": "\"GALLEON\" name tag appears beside the galleon",
+   "frames_pre_retime": [
+    246,
+    261
+   ],
+   "frames_v6_derived": [
+    246,
+    261
+   ],
+   "words": "our line, we",
+   "rational": "yes",
+   "quality_as_seen": "Appears in place, 27 f after \"galleon\" (F219). Grows in place from nothing. Unit 2 FINAL word cards fly out of the dictionary on ~16-frame ballistic arcs, grow from a 3 % dot and bounce three times; the same asset type 1-2 minutes later should do the same (dictionary visible at the left edge). Land on \"place\" (F275) or earlier on \"galleon\".",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5).",
+    "Moves keyed frame-by-frame, linear (v6 probe: word flight 38 location keys over 37 frames; B035 tether 148 scale/rotation keys)."
+   ],
+   "right_way": [
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile).",
+    "Pose-to-pose sparse Bezier keys (kit/sparse_keys) or a rig; flights via kit/labels.fly_in / kit/motion arcs."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way",
+    "https://docs.blender.org/manual/en/latest/animation/keyframes/introduction.html (keys at poses, curves interpolate); Unit 1 arcs reviewed right way"
+   ],
+   "classes": [
+    "PERFRAME"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: u3-hide-render.json + anim.json; anim.json (sparse_keys); NEW label-entrance-grammar",
+   "spec_entries": [
+    "u3-hide-render.json + anim.json",
+    "anim.json (sparse_keys)",
+    "NEW label-entrance-grammar"
+   ],
+   "extra_findings": [
+    "tag grows from nothing with no bounce; film-wide label entrance is a 3%% dot grow with the standard bounces, origin stays at its boat"
+   ],
+   "hadi_call": null,
+   "evidence": [
+    "PERFRAME: keys-v6 B022 | Label galleon location[0] 28 keys 240-267 v 1.3..1.3",
+    "PERFRAME: keys-v6 B022 | Label galleon location[1] 28 keys 240-267 v 0..0",
+    "PERFRAME: keys-v6 B022 | Label galleon location[2] 28 keys 240-267 v 0..0"
+   ]
+  },
+  {
+   "id": "U3-15",
+   "category": "Highlight",
+   "what": "Ring circles the galleon's position (\"Selected position\")",
+   "frames_pre_retime": [
+    269,
+    350
+   ],
+   "frames_v6_derived": [
+    269,
+    350
+   ],
+   "words": "had a place for it among the larger boats. Where could we",
+   "rational": "yes",
+   "quality_as_seen": "On \"place\" (F277). Good.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5)."
+   ],
+   "right_way": [
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile)."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way"
+   ],
+   "classes": [
+    "SCALE_ABS"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: u3-hide-render.json + anim.json",
+   "spec_entries": [
+    "u3-hide-render.json + anim.json"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "SCALE_ABS: keys-v6 B022 | Selected position scale[0] 4 keys 269-350 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 B022 | Selected position scale[1] 4 keys 269-350 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 B022 | Selected position scale[2] 4 keys 269-350 v 1e-05..1; hide_render=False"
+   ]
+  },
+  {
+   "id": "U3-16",
+   "category": "Labels",
+   "what": "SIZE tag pulses",
+   "frames_pre_retime": [
+    289,
+    317
+   ],
+   "frames_v6_derived": [
+    289,
+    317
+   ],
+   "words": "it among the larger boats.",
+   "rational": "yes",
+   "quality_as_seen": "Subtle; on \"larger boats\" (F308). Fine.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5)."
+   ],
+   "right_way": [
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile)."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way"
+   ],
+   "classes": [
+    "PULSE"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: u3-hide-render.json + anim.json",
+   "spec_entries": [
+    "u3-hide-render.json + anim.json"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "PULSE: keys-v6 Tag | SIZE scale[0] 3 keys 289-317 v 1..1.12 (visible swell/pulse, never near 0)",
+    "PULSE: keys-v6 Tag | SIZE scale[1] 3 keys 289-317 v 1..1.12 (visible swell/pulse, never near 0)",
+    "PULSE: keys-v6 Tag | SIZE scale[2] 3 keys 289-317 v 1..1.12 (visible swell/pulse, never near 0)"
+   ]
+  },
+  {
+   "id": "U3-17",
+   "category": "Prop",
+   "what": "The \"c. 1600\" era ticket pops back out of the galleon and unfolds (concertina)",
+   "frames_pre_retime": [
+    350,
+    388
+   ],
+   "frames_v6_derived": [
+    350,
+    388
+   ],
+   "words": "move it to show its history?",
+   "rational": "yes",
+   "quality_as_seen": "Physical origin (comes from the galleon) - good. On \"move\" (F352).",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5).",
+    "Moves keyed frame-by-frame, linear (v6 probe: word flight 38 location keys over 37 frames; B035 tether 148 scale/rotation keys)."
+   ],
+   "right_way": [
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile).",
+    "Pose-to-pose sparse Bezier keys (kit/sparse_keys) or a rig; flights via kit/labels.fly_in / kit/motion arcs."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way",
+    "https://docs.blender.org/manual/en/latest/animation/keyframes/introduction.html (keys at poses, curves interpolate); Unit 1 arcs reviewed right way"
+   ],
+   "classes": [
+    "SCALE_ABS"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: u3-hide-render.json + anim.json; anim.json (sparse_keys)",
+   "spec_entries": [
+    "u3-hide-render.json + anim.json",
+    "anim.json (sparse_keys)"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "SCALE_ABS: keys-v6 B017 | Era ticket.001 scale[0] 2 keys 350-363 v 1e-05..0.672; hide_render=False",
+    "SCALE_ABS: keys-v6 B017 | Era ticket.001 scale[1] 2 keys 350-363 v 1e-05..0.672; hide_render=False",
+    "SCALE_ABS: keys-v6 B017 | Era ticket.001 scale[2] 2 keys 350-363 v 1e-05..0.672; hide_render=False"
+   ]
+  },
+  {
+   "id": "U3-18",
+   "category": "Guide",
+   "what": "Dashed vertical guide drops through the galleon (\"Same width\")",
+   "frames_pre_retime": [
+    355,
+    684
+   ],
+   "frames_v6_derived": [
+    355,
+    675
+   ],
+   "words": "it to show its history? Let's use the space above the line for boats whose designs go back a long way, and the space below for more recent designs. What",
+   "rational": "yes",
+   "quality_as_seen": "Good. Exit 14 f.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5).",
+    "Drawn lines (projections, guides, traces, tethers) grown by stretching the object scale."
+   ],
+   "right_way": [
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile).",
+    "One curve per line revealed by bevel factor end / Trim Curve (kit/ink_dash.py, dashes constant on screen)."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way",
+    "https://docs.blender.org/manual/en/latest/modeling/curves/properties/geometry.html (Bevel Start/End); Unit 1 U1-DASH-METHOD right way"
+   ],
+   "classes": [
+    "SCALE_ABS",
+    "LINE_SCALE"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: u3-hide-render.json + anim.json; NEW stroke-reveal",
+   "spec_entries": [
+    "u3-hide-render.json + anim.json",
+    "NEW stroke-reveal"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "SCALE_ABS: inventory Driver field 'B022 | Same width (+.001): scale on 355-388, off 669-683' (no matching dump channel resolved)",
+    "LINE_SCALE: inventory Driver field 'B022 | Same width (+.001): scale on 355-388, off 669-683' (no matching dump channel resolved)"
+   ]
+  },
+  {
+   "id": "U3-19",
+   "category": "Highlight",
+   "what": "Upper half tints amber with arrow \"Read history\"; \"EARLIER\" tag grows at the top",
+   "frames_pre_retime": [
+    455,
+    582
+   ],
+   "frames_v6_derived": [
+    446,
+    573
+   ],
+   "words": "use the space above the line for boats whose designs go back a long way, and",
+   "rational": "yes",
+   "quality_as_seen": "On \"above\" (F483) area. Good.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5)."
+   ],
+   "right_way": [
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile)."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way"
+   ],
+   "classes": [
+    "SCALE_ABS"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: u3-hide-render.json + anim.json",
+   "spec_entries": [
+    "u3-hide-render.json + anim.json"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "SCALE_ABS: inventory Driver field 'B023 | Earlier scale 458-490 / off 562-582; B023 | Read history 459-483 / off 554-565; Tag | EARLIER 460-481 + 512-547' (no matching dump channel resolved)"
+   ]
+  },
+  {
+   "id": "U3-20",
+   "category": "Boats",
+   "what": "Galleon (with pin, label, ticket) lifts up its guide to the top",
+   "frames_pre_retime": [
+    455,
+    608
+   ],
+   "frames_v6_derived": [
+    446,
+    599
+   ],
+   "words": "use the space above the line for boats whose designs go back a long way, and the space below",
+   "rational": "yes",
+   "quality_as_seen": "Long glide (78 f) matches the sentence. Ticket exits 22 f (longer than the kit 14 f).",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Moves keyed frame-by-frame, linear (v6 probe: word flight 38 location keys over 37 frames; B035 tether 148 scale/rotation keys)."
+   ],
+   "right_way": [
+    "Pose-to-pose sparse Bezier keys (kit/sparse_keys) or a rig; flights via kit/labels.fly_in / kit/motion arcs."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/animation/keyframes/introduction.html (keys at poses, curves interpolate); Unit 1 arcs reviewed right way"
+   ],
+   "classes": [
+    "PERFRAME"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: anim.json (sparse_keys); NEW exit-shrink-14f",
+   "spec_entries": [
+    "anim.json (sparse_keys)",
+    "NEW exit-shrink-14f"
+   ],
+   "extra_findings": [
+    "exit is ticket fold 22 f vs the kit 14-frame shrink used by the same asset family across the join"
+   ],
+   "hadi_call": null,
+   "evidence": [
+    "PERFRAME: inventory Driver field 'Boat/Pin/Label galleon.002 location[1] 474-552; Era ticket.001 follows 455-552 then folds 584-608' (no matching dump channel resolved)"
+   ]
+  },
+  {
+   "id": "U3-21",
+   "category": "Highlight",
+   "what": "Lower half tints teal with arrow; \"RECENT\" tag grows at the bottom",
+   "frames_pre_retime": [
+    574,
+    668
+   ],
+   "frames_v6_derived": [
+    565,
+    659
+   ],
+   "words": "and the space below for more recent designs.",
+   "rational": "yes",
+   "quality_as_seen": "Starts on \"and the space\" (F579-591) ahead of \"below\" (F598). RECENT tag grows with a 2 % overshoot (1.021). Fine.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5)."
+   ],
+   "right_way": [
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile)."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way"
+   ],
+   "classes": [
+    "SCALE_ABS"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: u3-hide-render.json + anim.json",
+   "spec_entries": [
+    "u3-hide-render.json + anim.json"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "SCALE_ABS: inventory Driver field 'B023 | Recent 580-612 / off 648-668; Read history.001 581-605 / off 640-651; Tag | RECENT 574-599 + 606-637' (no matching dump channel resolved)"
+   ]
+  },
+  {
+   "id": "U3-22",
+   "category": "Boats",
+   "what": "Yacht (with pin and \"YACHT\" label) arrives at the lower right",
+   "frames_pre_retime": [
+    670,
+    694
+   ],
+   "frames_v6_derived": [
+    661,
+    685
+   ],
+   "words": "What about a yacht?",
+   "rational": "yes",
+   "quality_as_seen": "Boat lands on \"yacht?\" (F693). The YACHT tag grows in place. Unit 2 FINAL word cards fly out of the dictionary on ~16-frame ballistic arcs, grow from a 3 % dot and bounce three times; the same asset type 1-2 minutes later should do the same (dictionary visible at the left edge). The 3D boat itself growing from a point is Hadi's call.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5).",
+    "Moves keyed frame-by-frame, linear (v6 probe: word flight 38 location keys over 37 frames; B035 tether 148 scale/rotation keys)."
+   ],
+   "right_way": [
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile).",
+    "Pose-to-pose sparse Bezier keys (kit/sparse_keys) or a rig; flights via kit/labels.fly_in / kit/motion arcs."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way",
+    "https://docs.blender.org/manual/en/latest/animation/keyframes/introduction.html (keys at poses, curves interpolate); Unit 1 arcs reviewed right way"
+   ],
+   "classes": [
+    "SCALE_ABS",
+    "PERFRAME"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: u3-hide-render.json + anim.json; anim.json (sparse_keys); NEW label-entrance-grammar",
+   "spec_entries": [
+    "u3-hide-render.json + anim.json",
+    "anim.json (sparse_keys)",
+    "NEW label-entrance-grammar"
+   ],
+   "extra_findings": [
+    "tag grows from nothing with no bounce; film-wide label entrance is a 3%% dot grow with the standard bounces, origin stays at its boat"
+   ],
+   "hadi_call": null,
+   "evidence": [
+    "SCALE_ABS: inventory Driver field 'Boat/Pin yacht.002 loc+scale 672-694 (22 f); Label yacht 680-694' (no matching dump channel resolved)",
+    "PERFRAME: inventory Driver field 'Boat/Pin yacht.002 loc+scale 672-694 (22 f); Label yacht 680-694' (no matching dump channel resolved)"
+   ]
+  },
+  {
+   "id": "U3-23",
+   "category": "Boats",
+   "what": "Yacht slides to its spot, then up the same-size column next to the galleon",
+   "frames_pre_retime": [
+    724,
+    799
+   ],
+   "frames_v6_derived": [
+    715,
+    790
+   ],
+   "words": "with a modern design, about as big as the galleon.",
+   "rational": "yes",
+   "quality_as_seen": "On \"Picture\" (F716-725) and \"about as big\" (F763). Good.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Moves keyed frame-by-frame, linear (v6 probe: word flight 38 location keys over 37 frames; B035 tether 148 scale/rotation keys)."
+   ],
+   "right_way": [
+    "Pose-to-pose sparse Bezier keys (kit/sparse_keys) or a rig; flights via kit/labels.fly_in / kit/motion arcs."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/animation/keyframes/introduction.html (keys at poses, curves interpolate); Unit 1 arcs reviewed right way"
+   ],
+   "classes": [
+    "PERFRAME"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: anim.json (sparse_keys)",
+   "spec_entries": [
+    "anim.json (sparse_keys)"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "PERFRAME: inventory Driver field 'yacht.002 + label + pin: location 724-752, 761-799' (no matching dump channel resolved)"
+   ]
+  },
+  {
+   "id": "U3-24",
+   "category": "Guide",
+   "what": "\"Shared size\" column line connects galleon and yacht",
+   "frames_pre_retime": [
+    758,
+    1254
+   ],
+   "frames_v6_derived": [
+    749,
+    1244
+   ],
+   "words": "about as big as the galleon. Where would it go? And where would you put a runabout? It's a small motorboat, so it belongs on the modern side with the yacht, over toward the smaller boats. On the line, we could arrange these boats by size. On the plane, we can see how they compare both size",
+   "rational": "yes",
+   "quality_as_seen": "Good.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5).",
+    "Drawn lines (projections, guides, traces, tethers) grown by stretching the object scale."
+   ],
+   "right_way": [
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile).",
+    "One curve per line revealed by bevel factor end / Trim Curve (kit/ink_dash.py, dashes constant on screen)."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way",
+    "https://docs.blender.org/manual/en/latest/modeling/curves/properties/geometry.html (Bevel Start/End); Unit 1 U1-DASH-METHOD right way"
+   ],
+   "classes": [
+    "SCALE_ABS",
+    "LINE_SCALE"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: u3-hide-render.json + anim.json; NEW stroke-reveal",
+   "spec_entries": [
+    "u3-hide-render.json + anim.json",
+    "NEW stroke-reveal"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "SCALE_ABS: keys-v6 B024 | Shared size scale[0] 5 keys 749-1244 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 B024 | Shared size scale[1] 5 keys 749-1244 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 B024 | Shared size scale[2] 5 keys 749-1244 v 1e-05..1; hide_render=False",
+    "LINE_SCALE: scale-stretched line channel \u2014 SCALE_ABS: keys-v6 B024 | Shared size scale[0] 5 keys 749-1244 v 1e-05..1; hide_render=False"
+   ]
+  },
+  {
+   "id": "U3-25",
+   "category": "Highlight",
+   "what": "Accent rings pulse on galleon, then yacht",
+   "frames_pre_retime": [
+    759,
+    824
+   ],
+   "frames_v6_derived": [
+    750,
+    815
+   ],
+   "words": "about as big as the galleon. Where would it go?",
+   "rational": "yes",
+   "quality_as_seen": "Pulses are 10-frame shrink exits (shorter than kit 14 f) - consistent within Unit 3 (all accents 10 f). Keep.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5)."
+   ],
+   "right_way": [
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile)."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way"
+   ],
+   "classes": [
+    "SCALE_ABS"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: u3-hide-render.json + anim.json",
+   "spec_entries": [
+    "u3-hide-render.json + anim.json"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "SCALE_ABS: inventory Driver field 'Accent | galleon 760-771 / off 791-801; Accent | yacht 791-802 / off 814-824' (no matching dump channel resolved)"
+   ]
+  },
+  {
+   "id": "U3-26",
+   "category": "Still",
+   "what": "Hold during \"Where would it go?\" and its 2.01 s pause",
+   "frames_pre_retime": [
+    825,
+    894
+   ],
+   "frames_v6_derived": [
+    816,
+    873
+   ],
+   "words": "And where",
+   "rational": "yes",
+   "quality_as_seen": "2.73 s still. Pause after the question 2.01 s vs target 1.6 s: trim ~12 f.",
+   "already_fixed_in_v6": "pause trimmed \u221212 f in the v2d retime.",
+   "construction_now": [
+    "No construction: a hold under narration."
+   ],
+   "right_way": [
+    "Hold under narration."
+   ],
+   "method_source": [
+    "pacing standard (researched pause bounds)"
+   ],
+   "classes": [
+    "NONE"
+   ],
+   "verdict": "right way",
+   "gen_action": "keep (hold)",
+   "spec_entries": [
+    "none"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "inventory Driver '(no keys)'; no dump channel keys in [816, 873] window for named objects"
+   ]
+  },
+  {
+   "id": "U3-27",
+   "category": "Boats",
+   "what": "Runabout (pin + label) grows in near the centre-left",
+   "frames_pre_retime": [
+    895,
+    919
+   ],
+   "frames_v6_derived": [
+    874,
+    898
+   ],
+   "words": "would you put a runabout?",
+   "rational": "yes",
+   "quality_as_seen": "On \"runabout?\" (F911). Boat glides in from the centre as the storyboard says. The RUNABOUT tag grows in place. Unit 2 FINAL word cards fly out of the dictionary on ~16-frame ballistic arcs, grow from a 3 % dot and bounce three times; the same asset type 1-2 minutes later should do the same (dictionary visible at the left edge).",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5).",
+    "Moves keyed frame-by-frame, linear (v6 probe: word flight 38 location keys over 37 frames; B035 tether 148 scale/rotation keys)."
+   ],
+   "right_way": [
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile).",
+    "Pose-to-pose sparse Bezier keys (kit/sparse_keys) or a rig; flights via kit/labels.fly_in / kit/motion arcs."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way",
+    "https://docs.blender.org/manual/en/latest/animation/keyframes/introduction.html (keys at poses, curves interpolate); Unit 1 arcs reviewed right way"
+   ],
+   "classes": [
+    "SCALE_ABS",
+    "PERFRAME"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: u3-hide-render.json + anim.json; anim.json (sparse_keys); NEW label-entrance-grammar",
+   "spec_entries": [
+    "u3-hide-render.json + anim.json",
+    "anim.json (sparse_keys)",
+    "NEW label-entrance-grammar"
+   ],
+   "extra_findings": [
+    "tag grows from nothing with no bounce; film-wide label entrance is a 3%% dot grow with the standard bounces, origin stays at its boat"
+   ],
+   "hadi_call": null,
+   "evidence": [
+    "SCALE_ABS: inventory Driver field 'Boat/Pin runabout loc+scale 897-919 (22 f); Label runabout 905-919' (no matching dump channel resolved)",
+    "PERFRAME: inventory Driver field 'Boat/Pin runabout loc+scale 897-919 (22 f); Label runabout 905-919' (no matching dump channel resolved)"
+   ]
+  },
+  {
+   "id": "U3-28",
+   "category": "Boats",
+   "what": "Runabout glides to the yacht's row, then left toward the smaller boats",
+   "frames_pre_retime": [
+    945,
+    1087
+   ],
+   "frames_v6_derived": [
+    924,
+    1066
+   ],
+   "words": "a small motorboat, so it belongs on the modern side with the yacht, over toward the smaller boats.",
+   "rational": "yes",
+   "quality_as_seen": "On \"motorboat\" (F944) and \"over toward\" (F1052). Good.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Moves keyed frame-by-frame, linear (v6 probe: word flight 38 location keys over 37 frames; B035 tether 148 scale/rotation keys)."
+   ],
+   "right_way": [
+    "Pose-to-pose sparse Bezier keys (kit/sparse_keys) or a rig; flights via kit/labels.fly_in / kit/motion arcs."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/animation/keyframes/introduction.html (keys at poses, curves interpolate); Unit 1 arcs reviewed right way"
+   ],
+   "classes": [
+    "PERFRAME"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: anim.json (sparse_keys)",
+   "spec_entries": [
+    "anim.json (sparse_keys)"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "PERFRAME: inventory Driver field 'runabout + label + pin: location 945-1010, 1042-1087' (no matching dump channel resolved)"
+   ]
+  },
+  {
+   "id": "U3-29",
+   "category": "Guide",
+   "what": "\"Same era\" dashed row joins runabout and yacht",
+   "frames_pre_retime": [
+    984,
+    1282
+   ],
+   "frames_v6_derived": [
+    963,
+    1272
+   ],
+   "words": "on the modern side with the yacht, over toward the smaller boats. On the line, we could arrange these boats by size. On the plane, we can see how they compare both size and history.",
+   "rational": "yes",
+   "quality_as_seen": "Good.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5).",
+    "Drawn lines (projections, guides, traces, tethers) grown by stretching the object scale."
+   ],
+   "right_way": [
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile).",
+    "One curve per line revealed by bevel factor end / Trim Curve (kit/ink_dash.py, dashes constant on screen)."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way",
+    "https://docs.blender.org/manual/en/latest/modeling/curves/properties/geometry.html (Bevel Start/End); Unit 1 U1-DASH-METHOD right way"
+   ],
+   "classes": [
+    "SCALE_ABS",
+    "LINE_SCALE"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: u3-hide-render.json + anim.json; NEW stroke-reveal",
+   "spec_entries": [
+    "u3-hide-render.json + anim.json",
+    "NEW stroke-reveal"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "SCALE_ABS: keys-v6 B025 | Same era scale[0] 7 keys 963-1272 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 B025 | Same era scale[1] 7 keys 963-1272 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 B025 | Same era scale[2] 7 keys 963-1272 v 1e-05..1; hide_render=False",
+    "LINE_SCALE: scale-stretched line channel \u2014 SCALE_ABS: keys-v6 B025 | Same era scale[0] 7 keys 963-1272 v 1e-05..1; hide_render=False"
+   ]
+  },
+  {
+   "id": "U3-30",
+   "category": "Highlight",
+   "what": "Accent ring pulses on the yacht",
+   "frames_pre_retime": [
+    999,
+    1034
+   ],
+   "frames_v6_derived": [
+    978,
+    1013
+   ],
+   "words": "side with the yacht,",
+   "rational": "yes",
+   "quality_as_seen": "On \"yacht\" (F1019). Good.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5)."
+   ],
+   "right_way": [
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile)."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way"
+   ],
+   "classes": [
+    "SCALE_ABS",
+    "PULSE"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: u3-hide-render.json + anim.json",
+   "spec_entries": [
+    "u3-hide-render.json + anim.json"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "SCALE_ABS: keys-v6 Accent | yacht.001 scale[0] 4 keys 978-1013 v 1e-05..1; hide_render=False",
+    "PULSE: keys-v6 Accent | yacht.001 scale[0] 4 keys 978-1013 v 1e-05..1 (accent ring pulse: grows, holds, clears)",
+    "SCALE_ABS: keys-v6 Accent | yacht.001 scale[1] 4 keys 978-1013 v 1e-05..1; hide_render=False",
+    "PULSE: keys-v6 Accent | yacht.001 scale[1] 4 keys 978-1013 v 1e-05..1 (accent ring pulse: grows, holds, clears)",
+    "SCALE_ABS: keys-v6 Accent | yacht.001 scale[2] 4 keys 978-1013 v 1e-05..1; hide_render=False",
+    "PULSE: keys-v6 Accent | yacht.001 scale[2] 4 keys 978-1013 v 1e-05..1 (accent ring pulse: grows, holds, clears)"
+   ]
+  },
+  {
+   "id": "U3-31",
+   "category": "Highlight",
+   "what": "Size axis highlights warm brown (\"Size alone\"); shorter projection appears",
+   "frames_pre_retime": [
+    1106,
+    1200
+   ],
+   "frames_v6_derived": [
+    1096,
+    1190
+   ],
+   "words": "On the line, we could arrange these boats by size. On the plane,",
+   "rational": "yes",
+   "quality_as_seen": "On \"On the line\" (F1107). Good.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5)."
+   ],
+   "right_way": [
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile)."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way"
+   ],
+   "classes": [
+    "SCALE_ABS"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: u3-hide-render.json + anim.json",
+   "spec_entries": [
+    "u3-hide-render.json + anim.json"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "SCALE_ABS: inventory Driver field 'B026 | Size alone 1109-1140 / off 1180-1197; B026 | Shorter projection 1115 / off 1184-1199; Tag | SIZE pulse 1143-1166' (no matching dump channel resolved)"
+   ]
+  },
+  {
+   "id": "U3-32",
+   "category": "Guide",
+   "what": "Equal Size / Equal History guides turn solid; accents pulse on yacht, galleon, runabout; EARLIER/RECENT pulse",
+   "frames_pre_retime": [
+    1227,
+    1312
+   ],
+   "frames_v6_derived": [
+    1217,
+    1302
+   ],
+   "words": "they compare both size and history.",
+   "rational": "yes",
+   "quality_as_seen": "Accents pop 10.5 % past full size (1.105) before settling - the only overshooting entries in Unit 3. Busy moment: 8 things change in 85 frames.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Drawn lines (projections, guides, traces, tethers) grown by stretching the object scale.",
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5)."
+   ],
+   "right_way": [
+    "One curve per line revealed by bevel factor end / Trim Curve (kit/ink_dash.py, dashes constant on screen).",
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile)."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/modeling/curves/properties/geometry.html (Bevel Start/End); Unit 1 U1-DASH-METHOD right way",
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way"
+   ],
+   "classes": [
+    "SCALE_ABS",
+    "PULSE",
+    "FACECAM",
+    "LINE_SCALE"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: NEW stroke-reveal; u3-hide-render.json + anim.json",
+   "spec_entries": [
+    "NEW stroke-reveal",
+    "u3-hide-render.json + anim.json"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "SCALE_ABS: keys-v6 Accent | yacht.002 scale[0] 7 keys 1220-1290 v 1e-05..1.21; hide_render=False",
+    "PULSE: keys-v6 Accent | yacht.002 scale[0] 7 keys 1220-1290 v 1e-05..1.21 (accent ring pulse: grows, holds, clears)",
+    "SCALE_ABS: keys-v6 Accent | yacht.002 scale[1] 7 keys 1220-1290 v 1e-05..1.21; hide_render=False",
+    "PULSE: keys-v6 Accent | yacht.002 scale[1] 7 keys 1220-1290 v 1e-05..1.21 (accent ring pulse: grows, holds, clears)",
+    "SCALE_ABS: keys-v6 Accent | yacht.002 scale[2] 7 keys 1220-1290 v 1e-05..1.21; hide_render=False",
+    "PULSE: keys-v6 Accent | yacht.002 scale[2] 7 keys 1220-1290 v 1e-05..1.21 (accent ring pulse: grows, holds, clears)",
+    "FACECAM: keys-v6 Tag | EARLIER rotation_euler[0] 5 keys 1304-1308 v 1.045..1.047",
+    "FACECAM: keys-v6 Tag | EARLIER rotation_euler[1] 5 keys 1304-1308 v 0..0",
+    "FACECAM: keys-v6 Tag | EARLIER rotation_euler[2] 5 keys 1304-1308 v 0..0",
+    "PULSE: keys-v6 Tag | EARLIER scale[0] 3 keys 1232-1266 v 1..1.12 (visible swell/pulse, never near 0)",
+    "PULSE: keys-v6 Tag | EARLIER scale[1] 3 keys 1232-1266 v 1..1.12 (visible swell/pulse, never near 0)",
+    "PULSE: keys-v6 Tag | EARLIER scale[2] 3 keys 1232-1266 v 1..1.12 (visible swell/pulse, never near 0)",
+    "LINE_SCALE: scale-stretched line channel \u2014 SCALE_ABS: keys-v6 Accent | yacht.002 scale[0] 7 keys 1220-1290 v 1e-05..1.21; hide_render=False"
+   ]
+  },
+  {
+   "id": "U3-33",
+   "category": "Camera",
+   "what": "Camera rises to the higher view of the plane; all labels counter-rotate to stay readable",
+   "frames_pre_retime": [
+    1314,
+    1385
+   ],
+   "frames_v6_derived": [
+    1304,
+    1375
+   ],
+   "words": "Now draw an arrow from the center",
+   "rational": "yes",
+   "quality_as_seen": "Runs during the 1.84 s pause and \"Now draw\" (F1347). Good.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Camera location + rotation keyed directly.",
+    "Text kept readable by keyed rotation copied from the camera move (follow_lens): world position is right, rotation is baked."
+   ],
+   "right_way": [
+    "kit/rigs.camera_dolly_rig: Bezier dolly rails + Damped Track, one eased dolly value (Unit 2 U2-CAM-RIG right way).",
+    "Rotation-only constraint to the camera (Locked/Damped Track), so text follows any camera re-time; position stays world."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/animation/constraints/tracking/damped_track.html; https://docs.blender.org/manual/en/latest/animation/constraints/relationship/follow_path.html",
+    "https://docs.blender.org/manual/en/latest/animation/constraints/tracking/locked_track.html"
+   ],
+   "classes": [
+    "FACECAM",
+    "CAMKEYS"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: camera.json; NEW text-face-constraint",
+   "spec_entries": [
+    "camera.json",
+    "NEW text-face-constraint"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "FACECAM: keys-v6 Tag | EARLIER rotation_euler[0] 72 keys 1304-1375 v 0..1.047",
+    "FACECAM: keys-v6 Tag | EARLIER rotation_euler[1] 72 keys 1304-1375 v 0..0",
+    "FACECAM: keys-v6 Tag | EARLIER rotation_euler[2] 72 keys 1304-1375 v 0..0",
+    "FACECAM: keys-v6 Tag | RECENT rotation_euler[0] 72 keys 1304-1375 v 0..1.047",
+    "FACECAM: keys-v6 Tag | RECENT rotation_euler[1] 72 keys 1304-1375 v 0..0",
+    "FACECAM: keys-v6 Tag | RECENT rotation_euler[2] 72 keys 1304-1375 v 0..0",
+    "FACECAM: keys-v6 Tag | SIZE rotation_euler[0] 72 keys 1304-1375 v 0..1.047",
+    "FACECAM: keys-v6 Tag | SIZE rotation_euler[1] 72 keys 1304-1375 v 0..0",
+    "FACECAM: keys-v6 Tag | SIZE rotation_euler[2] 72 keys 1304-1375 v 0..0",
+    "CAMKEYS: keys-v6 Camera | Wide \u2192 Tray 432 location/rotation keys in window (camera keyed directly)"
+   ]
+  },
+  {
+   "id": "U3-34",
+   "category": "Grid",
+   "what": "Compass cap / origin dot swells, ready for arrows",
+   "frames_pre_retime": [
+    1354,
+    1396
+   ],
+   "frames_v6_derived": [
+    1344,
+    1386
+   ],
+   "words": "draw an arrow from the center to",
+   "rational": "yes",
+   "quality_as_seen": "On \"draw\" (F1356). Good.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5)."
+   ],
+   "right_way": [
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile)."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way"
+   ],
+   "classes": [
+    "SCALE_ABS"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: u3-hide-render.json + anim.json",
+   "spec_entries": [
+    "u3-hide-render.json + anim.json"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "SCALE_ABS: inventory Driver field 'B027 | Compass cap 1355-1366; Origin scale 1368-1396' (no matching dump channel resolved)"
+   ]
+  },
+  {
+   "id": "U3-35",
+   "category": "Arrows",
+   "what": "Three arrows draw from the centre to galleon, yacht, runabout (staggered 18 f)",
+   "frames_pre_retime": [
+    1385,
+    1448
+   ],
+   "frames_v6_derived": [
+    1375,
+    1438
+   ],
+   "words": "center to each word. Unlike a single",
+   "rational": "yes",
+   "quality_as_seen": "Starts exactly on \"center\" (F1385). Physical origin = the origin. 25-frame draws. Good.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Arrows drawn by scaling a vector/length object, with head and shaft re-sized every frame from the camera (WORLD-AUDIT U3 #8)."
+   ],
+   "right_way": [
+    "Fixed world size from arrows.head_dims, seated on the tray, drawn by one length control (kit/arrows; kit-staging arrow_seat/world_sizing)."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/animation/constraints/tracking/stretch_to.html; world-space rule (Hadi Dec 24 15:18)"
+   ],
+   "classes": [
+    "ARROW",
+    "SCALE_ABS"
+   ],
+   "verdict": "unprofessional",
+   "gen_action": "rebuild from spec: arrows.json (P1/P2/P5c) + arrow-world-size",
+   "spec_entries": [
+    "arrows.json (P1/P2/P5c) + arrow-world-size"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "ARROW: dump-v6 Vector | canoe local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Vector | carrack local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Vector | coracle local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "SCALE_ABS: keys-v6 Vector | galleon scale[0] 2 keys 1375-1377 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Vector | galleon scale[1] 2 keys 1375-1377 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Vector | galleon scale[2] 2 keys 1375-1377 v 1e-05..1; hide_render=False",
+    "ARROW: dump-v6 Vector | galleon local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Vector | houseboat local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Vector | hovercraft local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Vector | kayak local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Vector | longship local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "SCALE_ABS: keys-v6 Vector | runabout scale[0] 2 keys 1411-1413 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Vector | runabout scale[1] 2 keys 1411-1413 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Vector | runabout scale[2] 2 keys 1411-1413 v 1e-05..1; hide_render=False",
+    "ARROW: dump-v6 Vector | runabout local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Vector | speedboat local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Vector | trireme local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "SCALE_ABS: keys-v6 Vector | yacht scale[0] 2 keys 1393-1395 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Vector | yacht scale[1] 2 keys 1393-1395 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Vector | yacht scale[2] 2 keys 1393-1395 v 1e-05..1; hide_render=False",
+    "ARROW: dump-v6 Vector | yacht local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Head | canoe local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Head | carrack local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Head | coracle local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "SCALE_ABS: keys-v6 Head | galleon scale[0] 2 keys 1375-1381 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Head | galleon scale[1] 2 keys 1375-1381 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Head | galleon scale[2] 2 keys 1375-1381 v 1e-05..1; hide_render=False",
+    "ARROW: dump-v6 Head | galleon local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Head | houseboat local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Head | hovercraft local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Head | kayak local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Head | longship local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "SCALE_ABS: keys-v6 Head | runabout scale[0] 2 keys 1411-1417 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Head | runabout scale[1] 2 keys 1411-1417 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Head | runabout scale[2] 2 keys 1411-1417 v 1e-05..1; hide_render=False",
+    "ARROW: dump-v6 Head | runabout local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Head | speedboat local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Head | trireme local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "SCALE_ABS: keys-v6 Head | yacht scale[0] 2 keys 1393-1399 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Head | yacht scale[1] 2 keys 1393-1399 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Head | yacht scale[2] 2 keys 1393-1399 v 1e-05..1; hide_render=False",
+    "ARROW: dump-v6 Head | yacht local converted arrow part, scale=[1.0, 1.0, 1.0]"
+   ]
+  },
+  {
+   "id": "U3-36",
+   "category": "Still",
+   "what": "Picture holds still for 7.4 s while \"Unlike a single number, two numbers start to point in a direction. And a direction fits words and their meanings better than a single value.\" is spoken",
+   "frames_pre_retime": [
+    1449,
+    1660
+   ],
+   "frames_v6_derived": [
+    1439,
+    1640
+   ],
+   "words": "number, two numbers start to point in a direction. And a direction fits words and their meanings better than a single value.",
+   "rational": "flag: long still, Hadi's call",
+   "quality_as_seen": "Longest still with speech in Unit 3. Storyboard P13 notes \"projections fade (direction now the subject)\" - not in the render. Candidate: one small accent on \"direction\" (F1518).",
+   "already_fixed_in_v6": "B027 pause trimmed \u221210 f in the retime.",
+   "construction_now": [
+    "No construction: a hold under narration."
+   ],
+   "right_way": [
+    "Hold under narration."
+   ],
+   "method_source": [
+    "pacing standard (researched pause bounds)"
+   ],
+   "classes": [
+    "NONE"
+   ],
+   "verdict": "right way",
+   "gen_action": "keep (hold) | Hadi's call (taste)",
+   "spec_entries": [
+    "none"
+   ],
+   "extra_findings": [],
+   "hadi_call": "Unit 3, about 0:48 to 0:55 of the unit (v6 frames ~1439\u20131640): narration \"Unlike a single number, two numbers start to point in a direction. And a direction fits words and their meanings...\" The picture holds still for about 7 seconds with three arrows on the tray. Options: (A) keep the still; (B) one small pulse on the three arrows on the word \"direction\", no timing change; (C) a short prose line, A/B tested as two video versions. Recommendation: B, because the word names what the arrows show and it costs no retime.",
+   "evidence": [
+    "inventory Driver '(no keys)'; no dump channel keys in [1439, 1640] window for named objects"
+   ]
+  },
+  {
+   "id": "U3-37",
+   "category": "Dim",
+   "what": "Galleon, yacht, runabout and their arrows/labels dim",
+   "frames_pre_retime": [
+    1661,
+    1681
+   ],
+   "frames_v6_derived": [
+    1641,
+    1661
+   ],
+   "words": "",
+   "rational": "yes",
+   "quality_as_seen": "Anticipates \"Think about a canoe\" (F1698) by 17 f. Good.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Dim/highlight by keying default_value on per-object duplicate materials."
+   ],
+   "right_way": [
+    "One shared library material reading a property through the Attribute node; keys only on the property (Unit 2 look contract)."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/render/shader_nodes/input/attribute.html; Blender Studio Rigging Shaders"
+   ],
+   "classes": [
+    "MATKEYS"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: look.json",
+   "spec_entries": [
+    "look.json"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "MATKEYS: keys-v6 material action 'Map | speedboat | line | sheen head | action' nodes[\"Body\"].inputs[0].default_value[0] 2 keys 1641-1661 v 0.2346..0.2346; 936 material channels keyed in window"
+   ]
+  },
+  {
+   "id": "U3-38",
+   "category": "Boats",
+   "what": "Canoe (pin + caption) appears upper left; then kayak",
+   "frames_pre_retime": [
+    1700,
+    1744
+   ],
+   "frames_v6_derived": [
+    1680,
+    1724
+   ],
+   "words": "about a canoe and a kayak.",
+   "rational": "yes",
+   "quality_as_seen": "Land on \"canoe\" (F1717) and \"kayak\" (F1737) - good sync. CANOE/KAYAK captions grow in place. Unit 2 FINAL word cards fly out of the dictionary on ~16-frame ballistic arcs, grow from a 3 % dot and bounce three times; the same asset type 1-2 minutes later should do the same (dictionary visible at the left edge).",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5).",
+    "Boat/pin/arrow XY distorted (radial()) so arrows look equal from one camera pose (WORLD-AUDIT U3 #2)."
+   ],
+   "right_way": [
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile).",
+    "XY from story angle and length on the tray; no camera input."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way",
+    "world-space rule (Hadi Dec 24 15:18); FIX-PATTERNS P5a"
+   ],
+   "classes": [
+    "RADIAL"
+   ],
+   "verdict": "unprofessional",
+   "gen_action": "rebuild from spec: u3-hide-render.json + anim.json; boats_map.json + map-true-xy; NEW label-entrance-grammar",
+   "spec_entries": [
+    "u3-hide-render.json + anim.json",
+    "boats_map.json + map-true-xy",
+    "NEW label-entrance-grammar"
+   ],
+   "extra_findings": [
+    "tag grows from nothing with no bounce; film-wide label entrance is a 3%% dot grow with the standard bounces, origin stays at its boat"
+   ],
+   "hadi_call": null,
+   "evidence": [
+    "RADIAL: spec/boats_map.json story angle/length vs dump-v6 Head world_loc (camera-compensated XY, map-true-xy known_bad)"
+   ]
+  },
+  {
+   "id": "U3-39",
+   "category": "Projections",
+   "what": "Dotted tethers drop from canoe and kayak (small, long history)",
+   "frames_pre_retime": [
+    1750,
+    1825
+   ],
+   "frames_v6_derived": [
+    1730,
+    1805
+   ],
+   "words": "Both are small boats with long histories.",
+   "rational": "yes",
+   "quality_as_seen": "On \"Both\" (F1757). Good.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5).",
+    "Drawn lines (projections, guides, traces, tethers) grown by stretching the object scale.",
+    "Boat/pin/arrow XY distorted (radial()) so arrows look equal from one camera pose (WORLD-AUDIT U3 #2)."
+   ],
+   "right_way": [
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile).",
+    "One curve per line revealed by bevel factor end / Trim Curve (kit/ink_dash.py, dashes constant on screen).",
+    "XY from story angle and length on the tray; no camera input."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way",
+    "https://docs.blender.org/manual/en/latest/modeling/curves/properties/geometry.html (Bevel Start/End); Unit 1 U1-DASH-METHOD right way",
+    "world-space rule (Hadi Dec 24 15:18); FIX-PATTERNS P5a"
+   ],
+   "classes": [
+    "SCALE_ABS",
+    "RADIAL",
+    "LINE_SCALE"
+   ],
+   "verdict": "unprofessional",
+   "gen_action": "rebuild from spec: u3-hide-render.json + anim.json; NEW stroke-reveal; boats_map.json + map-true-xy",
+   "spec_entries": [
+    "u3-hide-render.json + anim.json",
+    "NEW stroke-reveal",
+    "boats_map.json + map-true-xy"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "SCALE_ABS: keys-v6 Projection | canoe scale[0] 5 keys 1730-1800 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Projection | canoe scale[1] 5 keys 1730-1800 v 8.609e-06..0.8609; hide_render=False",
+    "SCALE_ABS: keys-v6 Projection | canoe scale[2] 5 keys 1730-1800 v 1e-05..1; hide_render=False",
+    "RADIAL: spec/boats_map.json story angle/length vs dump-v6 Head world_loc (camera-compensated XY, map-true-xy known_bad)",
+    "LINE_SCALE: scale-stretched line channel \u2014 SCALE_ABS: keys-v6 Projection | canoe scale[0] 5 keys 1730-1800 v 1e-05..1; hide_render=False"
+   ]
+  },
+  {
+   "id": "U3-40",
+   "category": "Still",
+   "what": "Hold during \"Which way would their arrows point?\" and its 1.64 s pause",
+   "frames_pre_retime": [
+    1826,
+    1908
+   ],
+   "frames_v6_derived": [
+    1806,
+    1888
+   ],
+   "words": "Which way would their arrows point?",
+   "rational": "yes",
+   "quality_as_seen": "Intended pause. 1.64 s after the question = target ~1.6 s. Keep.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "No construction: a hold under narration."
+   ],
+   "right_way": [
+    "Hold under narration."
+   ],
+   "method_source": [
+    "pacing standard (researched pause bounds)"
+   ],
+   "classes": [
+    "NONE"
+   ],
+   "verdict": "right way",
+   "gen_action": "keep (hold)",
+   "spec_entries": [
+    "none"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "inventory Driver '(no keys)'; no dump channel keys in [1806, 1888] window for named objects"
+   ]
+  },
+  {
+   "id": "U3-41",
+   "category": "Arrows",
+   "what": "Canoe and kayak arrows draw from the centre; accents pulse on both",
+   "frames_pre_retime": [
+    1909,
+    1989
+   ],
+   "frames_v6_derived": [
+    1889,
+    1969
+   ],
+   "words": "They point almost the same way.",
+   "rational": "yes",
+   "quality_as_seen": "Arrows start 18 f before \"They\" (F1927); accents on \"almost\" (F1937). README: tilt compensated so lengths match (F1970). Good.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5).",
+    "Arrows drawn by scaling a vector/length object, with head and shaft re-sized every frame from the camera (WORLD-AUDIT U3 #8).",
+    "Boat/pin/arrow XY distorted (radial()) so arrows look equal from one camera pose (WORLD-AUDIT U3 #2)."
+   ],
+   "right_way": [
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile).",
+    "Fixed world size from arrows.head_dims, seated on the tray, drawn by one length control (kit/arrows; kit-staging arrow_seat/world_sizing).",
+    "XY from story angle and length on the tray; no camera input."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way",
+    "https://docs.blender.org/manual/en/latest/animation/constraints/tracking/stretch_to.html; world-space rule (Hadi Dec 24 15:18)",
+    "world-space rule (Hadi Dec 24 15:18); FIX-PATTERNS P5a"
+   ],
+   "classes": [
+    "SCALE_ABS",
+    "ARROW",
+    "RADIAL"
+   ],
+   "verdict": "unprofessional",
+   "gen_action": "rebuild from spec: u3-hide-render.json + anim.json; arrows.json (P1/P2/P5c) + arrow-world-size; boats_map.json + map-true-xy",
+   "spec_entries": [
+    "u3-hide-render.json + anim.json",
+    "arrows.json (P1/P2/P5c) + arrow-world-size",
+    "boats_map.json + map-true-xy"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "SCALE_ABS: keys-v6 Vector | canoe scale[0] 2 keys 1889-1891 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Vector | canoe scale[1] 2 keys 1889-1891 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Vector | canoe scale[2] 2 keys 1889-1891 v 1e-05..1; hide_render=False",
+    "ARROW: dump-v6 Vector | canoe local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Vector | carrack local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Vector | coracle local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Vector | galleon local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Vector | houseboat local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Vector | hovercraft local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "SCALE_ABS: keys-v6 Vector | kayak scale[0] 2 keys 1898-1900 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Vector | kayak scale[1] 2 keys 1898-1900 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Vector | kayak scale[2] 2 keys 1898-1900 v 1e-05..1; hide_render=False",
+    "ARROW: dump-v6 Vector | kayak local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Vector | longship local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Vector | runabout local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Vector | speedboat local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Vector | trireme local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Vector | yacht local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "SCALE_ABS: keys-v6 Head | canoe scale[0] 2 keys 1889-1895 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Head | canoe scale[1] 2 keys 1889-1895 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Head | canoe scale[2] 2 keys 1889-1895 v 1e-05..1; hide_render=False",
+    "ARROW: dump-v6 Head | canoe local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Head | carrack local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Head | coracle local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Head | galleon local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Head | houseboat local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Head | hovercraft local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "SCALE_ABS: keys-v6 Head | kayak scale[0] 2 keys 1898-1904 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Head | kayak scale[1] 2 keys 1898-1904 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Head | kayak scale[2] 2 keys 1898-1904 v 1e-05..1; hide_render=False",
+    "ARROW: dump-v6 Head | kayak local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Head | longship local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Head | runabout local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Head | speedboat local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Head | trireme local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Head | yacht local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "RADIAL: spec/boats_map.json story angle/length vs dump-v6 Head world_loc (camera-compensated XY, map-true-xy known_bad)"
+   ]
+  },
+  {
+   "id": "U3-42",
+   "category": "Dim",
+   "what": "Canoe/kayak dim, yacht brightens",
+   "frames_pre_retime": [
+    1988,
+    2010
+   ],
+   "frames_v6_derived": [
+    1968,
+    1990
+   ],
+   "words": "Now look at the yacht.",
+   "rational": "yes",
+   "quality_as_seen": "On \"look\" (F2002). Good.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Dim/highlight by keying default_value on per-object duplicate materials."
+   ],
+   "right_way": [
+    "One shared library material reading a property through the Attribute node; keys only on the property (Unit 2 look contract)."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/render/shader_nodes/input/attribute.html; Blender Studio Rigging Shaders"
+   ],
+   "classes": [
+    "MATKEYS"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: look.json",
+   "spec_entries": [
+    "look.json"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "MATKEYS: keys-v6 material action 'Shader NodetreeAction | canoe head honey W4b' nodes[\"Body\"].inputs[0].default_value[0] 2 keys 1968-1988 v 0.2346..0.4397; 368 material channels keyed in window"
+   ]
+  },
+  {
+   "id": "U3-43",
+   "category": "Projections",
+   "what": "Yacht's size projection then history projection draw and clear; accent pulses",
+   "frames_pre_retime": [
+    2014,
+    2169
+   ],
+   "frames_v6_derived": [
+    1994,
+    2149
+   ],
+   "words": "It's larger, and its design is more recent. Its arrow points a different way.",
+   "rational": "yes",
+   "quality_as_seen": "On \"larger\" (F2033) and \"design\" (F2062). Good.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5).",
+    "Drawn lines (projections, guides, traces, tethers) grown by stretching the object scale."
+   ],
+   "right_way": [
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile).",
+    "One curve per line revealed by bevel factor end / Trim Curve (kit/ink_dash.py, dashes constant on screen)."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way",
+    "https://docs.blender.org/manual/en/latest/modeling/curves/properties/geometry.html (Bevel Start/End); Unit 1 U1-DASH-METHOD right way"
+   ],
+   "classes": [
+    "SCALE_ABS",
+    "LINE_SCALE"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: u3-hide-render.json + anim.json; NEW stroke-reveal",
+   "spec_entries": [
+    "u3-hide-render.json + anim.json",
+    "NEW stroke-reveal"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "SCALE_ABS: inventory Driver field 'Accent | yacht.003 2014-2043 / off 2159-2169; Projection | yacht 2019-2035 off 2094-2105; yacht.001 2057-2073 off 2108-2119' (no matching dump channel resolved)",
+    "LINE_SCALE: inventory Driver field 'Accent | yacht.003 2014-2043 / off 2159-2169; Projection | yacht 2019-2035 off 2094-2105; yacht.001 2057-2073 off 2108-2119' (no matching dump channel resolved)"
+   ]
+  },
+  {
+   "id": "U3-44",
+   "category": "Dim",
+   "what": "Runabout brightens with the yacht",
+   "frames_pre_retime": [
+    2183,
+    2204
+   ],
+   "frames_v6_derived": [
+    2163,
+    2184
+   ],
+   "words": "",
+   "rational": "yes",
+   "quality_as_seen": "Just before \"With one number\" (F2210). Fine.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Dim/highlight by keying default_value on per-object duplicate materials."
+   ],
+   "right_way": [
+    "One shared library material reading a property through the Attribute node; keys only on the property (Unit 2 look contract)."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/render/shader_nodes/input/attribute.html; Blender Studio Rigging Shaders"
+   ],
+   "classes": [
+    "MATKEYS"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: look.json",
+   "spec_entries": [
+    "look.json"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "MATKEYS: keys-v6 material action 'Shader NodetreeAction.008' nodes[\"Body\"].inputs[0].default_value[0] 2 keys 2163-2184 v 0.2346..0.4397; 136 material channels keyed in window"
+   ]
+  },
+  {
+   "id": "U3-45",
+   "category": "Projections",
+   "what": "SIZE tag pulses; yacht and runabout drop to the size axis",
+   "frames_pre_retime": [
+    2224,
+    2308
+   ],
+   "frames_v6_derived": [
+    2204,
+    2288
+   ],
+   "words": "we could only say bigger or smaller.",
+   "rational": "timing off the named word: SIZE pulse ~40 f (1.3 s) before \"bigger\"",
+   "quality_as_seen": "SIZE pulse precedes \"bigger\" (F2266) by ~40 f; projections fine.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5).",
+    "Drawn lines (projections, guides, traces, tethers) grown by stretching the object scale."
+   ],
+   "right_way": [
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile).",
+    "One curve per line revealed by bevel factor end / Trim Curve (kit/ink_dash.py, dashes constant on screen)."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way",
+    "https://docs.blender.org/manual/en/latest/modeling/curves/properties/geometry.html (Bevel Start/End); Unit 1 U1-DASH-METHOD right way"
+   ],
+   "classes": [
+    "SCALE_ABS",
+    "LINE_SCALE"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: u3-hide-render.json + anim.json; NEW stroke-reveal; NEW emphasis-on-word",
+   "spec_entries": [
+    "u3-hide-render.json + anim.json",
+    "NEW stroke-reveal",
+    "NEW emphasis-on-word"
+   ],
+   "extra_findings": [
+    "SIZE pulse ~40 f (1.3 s) before \"bigger\"; named thing should land within ~0.5 s"
+   ],
+   "hadi_call": null,
+   "evidence": [
+    "SCALE_ABS: inventory Driver field 'Tag | SIZE 2224-2251; Projection | yacht.002 2225-2241, runabout 2257-2273, off 2296-2307' (no matching dump channel resolved)",
+    "LINE_SCALE: inventory Driver field 'Tag | SIZE 2224-2251; Projection | yacht.002 2225-2241, runabout 2257-2273, off 2296-2307' (no matching dump channel resolved)"
+   ]
+  },
+  {
+   "id": "U3-46",
+   "category": "Dim",
+   "what": "Canoe and kayak brighten again, others dim",
+   "frames_pre_retime": [
+    2310,
+    2332
+   ],
+   "frames_v6_derived": [
+    2290,
+    2312
+   ],
+   "words": "With a direction,",
+   "rational": "yes",
+   "quality_as_seen": "On \"With a direction\" (F2316). Good.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Dim/highlight by keying default_value on per-object duplicate materials."
+   ],
+   "right_way": [
+    "One shared library material reading a property through the Attribute node; keys only on the property (Unit 2 look contract)."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/render/shader_nodes/input/attribute.html; Blender Studio Rigging Shaders"
+   ],
+   "classes": [
+    "MATKEYS"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: look.json",
+   "spec_entries": [
+    "look.json"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "MATKEYS: keys-v6 material action 'Shader NodetreeAction | canoe head honey W4b' nodes[\"Body\"].inputs[0].default_value[0] 2 keys 2290-2312 v 0.2346..0.4397; 504 material channels keyed in window"
+   ]
+  },
+  {
+   "id": "U3-47",
+   "category": "Still",
+   "what": "Hold during \"...the canoe and kayak are alike in more than one way:\"",
+   "frames_pre_retime": [
+    2333,
+    2418
+   ],
+   "frames_v6_derived": [
+    2313,
+    2398
+   ],
+   "words": "we can see that the canoe and kayak are alike in more than one",
+   "rational": "yes",
+   "quality_as_seen": "3.57 s still with speech (2319-2425). Acceptable; the colon leads into the projections.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "No construction: a hold under narration."
+   ],
+   "right_way": [
+    "Hold under narration."
+   ],
+   "method_source": [
+    "pacing standard (researched pause bounds)"
+   ],
+   "classes": [
+    "NONE"
+   ],
+   "verdict": "right way",
+   "gen_action": "keep (hold)",
+   "spec_entries": [
+    "none"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "inventory Driver '(no keys)'; no dump channel keys in [2313, 2398] window for named objects"
+   ]
+  },
+  {
+   "id": "U3-48",
+   "category": "Projections",
+   "what": "Canoe/kayak drop to the size axis, EARLIER pulses, then their history projections",
+   "frames_pre_retime": [
+    2419,
+    2503
+   ],
+   "frames_v6_derived": [
+    2399,
+    2483
+   ],
+   "words": "way: in size and in history.",
+   "rational": "timing off the named word: size drop lands 13\u201319 f before \"in size\"; EARLIER pulse ends 26 f before \"history\"",
+   "quality_as_seen": "Size drops land at F2435, 13 f before \"in\" (F2448) and 19 f before \"size\" (F2454); EARLIER pulse ends 26 f before \"history\" (F2475). Shift the size drop to start ~F2440 and the EARLIER pulse to ~F2455.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5).",
+    "Drawn lines (projections, guides, traces, tethers) grown by stretching the object scale."
+   ],
+   "right_way": [
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile).",
+    "One curve per line revealed by bevel factor end / Trim Curve (kit/ink_dash.py, dashes constant on screen)."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way",
+    "https://docs.blender.org/manual/en/latest/modeling/curves/properties/geometry.html (Bevel Start/End); Unit 1 U1-DASH-METHOD right way"
+   ],
+   "classes": [
+    "SCALE_ABS",
+    "LINE_SCALE"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: u3-hide-render.json + anim.json; NEW stroke-reveal; NEW emphasis-on-word",
+   "spec_entries": [
+    "u3-hide-render.json + anim.json",
+    "NEW stroke-reveal",
+    "NEW emphasis-on-word"
+   ],
+   "extra_findings": [
+    "size drop lands 13\u201319 f before \"in size\"; EARLIER pulse ends 26 f before \"history\"; named thing should land within ~0.5 s"
+   ],
+   "hadi_call": null,
+   "evidence": [
+    "SCALE_ABS: keys-v6 Projection | canoe.002 scale[0] 5 keys 2418-2480 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Projection | canoe.002 scale[1] 5 keys 2418-2480 v 8.609e-06..0.8609; hide_render=False",
+    "SCALE_ABS: keys-v6 Projection | canoe.002 scale[2] 5 keys 2418-2480 v 1e-05..1; hide_render=False",
+    "LINE_SCALE: scale-stretched line channel \u2014 SCALE_ABS: keys-v6 Projection | canoe.002 scale[0] 5 keys 2418-2480 v 1e-05..1; hide_render=False"
+   ]
+  },
+  {
+   "id": "U3-49",
+   "category": "Boats",
+   "what": "All five 3D boats shrink away; their labels turn into paper word tags; pins swap to map pins; all arrows return to full colour",
+   "frames_pre_retime": [
+    2462,
+    2518
+   ],
+   "frames_v6_derived": [
+    2442,
+    2498
+   ],
+   "words": "and in history. Let's",
+   "rational": "yes",
+   "quality_as_seen": "Starts before \"Let's add\" (F2512) during the 0.68 s gap. Boats exit 22 f (kit 14 f). Busiest moment: ~30 objects change in 48 frames. Flag exit length.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Dim/highlight by keying default_value on per-object duplicate materials.",
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5)."
+   ],
+   "right_way": [
+    "One shared library material reading a property through the Attribute node; keys only on the property (Unit 2 look contract).",
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile)."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/render/shader_nodes/input/attribute.html; Blender Studio Rigging Shaders",
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way"
+   ],
+   "classes": [
+    "MATKEYS"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: look.json; u3-hide-render.json + anim.json; NEW exit-shrink-14f",
+   "spec_entries": [
+    "look.json",
+    "u3-hide-render.json + anim.json",
+    "NEW exit-shrink-14f"
+   ],
+   "extra_findings": [
+    "exit is 22 f vs the kit 14-frame shrink used by the same asset family across the join"
+   ],
+   "hadi_call": null,
+   "evidence": [
+    "MATKEYS: keys-v6 material action 'Map | speedboat | line | sheen head | action' nodes[\"Body\"].inputs[0].default_value[0] 2 keys 2465-2492 v 0.2346..0.2346; 608 material channels keyed in window"
+   ]
+  },
+  {
+   "id": "U3-50",
+   "category": "Arrows",
+   "what": "Seven new vessel words arrive at arrow tips, each with arrow + map pin (coracle, longship, trireme, carrack, hovercraft, houseboat, speedboat), 10 f apart",
+   "frames_pre_retime": [
+    2519,
+    2599
+   ],
+   "frames_v6_derived": [
+    2499,
+    2579
+   ],
+   "words": "add a few more vessel words.",
+   "rational": "yes",
+   "quality_as_seen": "On \"vessel words\" (F2548-2556); arrows draw from the origin (good physical origin). The seven new words grow in place at the tips. Unit 2 FINAL word cards fly out of the dictionary on ~16-frame ballistic arcs, grow from a 3 % dot and bounce three times; the same asset type 1-2 minutes later should do the same (dictionary visible at the left edge). Keep the 10-frame rhythm; arcs must stay inside the frame.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Arrows drawn by scaling a vector/length object, with head and shaft re-sized every frame from the camera (WORLD-AUDIT U3 #8).",
+    "Copper line / leaders keyed to hard-coded world points; carrack/houseboat threads cast shadows.",
+    "Boat/pin/arrow XY distorted (radial()) so arrows look equal from one camera pose (WORLD-AUDIT U3 #2)."
+   ],
+   "right_way": [
+    "Fixed world size from arrows.head_dims, seated on the tray, drawn by one length control (kit/arrows; kit-staging arrow_seat/world_sizing).",
+    "Leader rig: end empties parented to boat and word, kit cylinder + Stretch To, no keys, visible_shadow off.",
+    "XY from story angle and length on the tray; no camera input."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/animation/constraints/tracking/stretch_to.html; world-space rule (Hadi Dec 24 15:18)",
+    "https://docs.blender.org/manual/en/latest/animation/constraints/tracking/stretch_to.html; https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (Ray Visibility)",
+    "world-space rule (Hadi Dec 24 15:18); FIX-PATTERNS P5a"
+   ],
+   "classes": [
+    "ARROW",
+    "SCALE_ABS",
+    "TETHER",
+    "RADIAL"
+   ],
+   "verdict": "unprofessional",
+   "gen_action": "rebuild from spec: arrows.json (P1/P2/P5c) + arrow-world-size; leaders.json + tether-live-anchor + thread-shadows-off; boats_map.json + map-true-xy | Hadi's call (taste)",
+   "spec_entries": [
+    "arrows.json (P1/P2/P5c) + arrow-world-size",
+    "leaders.json + tether-live-anchor + thread-shadows-off",
+    "boats_map.json + map-true-xy"
+   ],
+   "extra_findings": [],
+   "hadi_call": "Unit 3, about 1:24 (v6 frames ~2499\u20132579): \"Let's add a few more vessel words.\" Seven new words (coracle, longship, trireme, carrack, hovercraft, houseboat, speedboat) grow in place at their arrow tips. Options: (A) keep growing at the tips, with the standard dot-grow and bounce; (B) fly them from the dictionary on ballistic arcs like Unit 2, if the book is in frame. Recommendation: A unless the book is in frame, because the arrow tip is where each word belongs and a flight across the tray would cross the other arrows.",
+   "evidence": [
+    "ARROW: dump-v6 Vector | canoe local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "SCALE_ABS: keys-v6 Vector | carrack scale[0] 2 keys 2529-2531 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Vector | carrack scale[1] 2 keys 2529-2531 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Vector | carrack scale[2] 2 keys 2529-2531 v 1e-05..1; hide_render=False",
+    "ARROW: dump-v6 Vector | carrack local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "SCALE_ABS: keys-v6 Vector | coracle scale[0] 2 keys 2499-2501 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Vector | coracle scale[1] 2 keys 2499-2501 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Vector | coracle scale[2] 2 keys 2499-2501 v 1e-05..1; hide_render=False",
+    "ARROW: dump-v6 Vector | coracle local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Vector | galleon local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "SCALE_ABS: keys-v6 Vector | houseboat scale[0] 2 keys 2549-2551 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Vector | houseboat scale[1] 2 keys 2549-2551 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Vector | houseboat scale[2] 2 keys 2549-2551 v 1e-05..1; hide_render=False",
+    "ARROW: dump-v6 Vector | houseboat local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "SCALE_ABS: keys-v6 Vector | hovercraft scale[0] 2 keys 2539-2541 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Vector | hovercraft scale[1] 2 keys 2539-2541 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Vector | hovercraft scale[2] 2 keys 2539-2541 v 1e-05..1; hide_render=False",
+    "ARROW: dump-v6 Vector | hovercraft local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Vector | kayak local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "SCALE_ABS: keys-v6 Vector | longship scale[0] 2 keys 2509-2511 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Vector | longship scale[1] 2 keys 2509-2511 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Vector | longship scale[2] 2 keys 2509-2511 v 1e-05..1; hide_render=False",
+    "ARROW: dump-v6 Vector | longship local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Vector | runabout local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "SCALE_ABS: keys-v6 Vector | speedboat scale[0] 2 keys 2559-2561 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Vector | speedboat scale[1] 2 keys 2559-2561 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Vector | speedboat scale[2] 2 keys 2559-2561 v 1e-05..1; hide_render=False",
+    "ARROW: dump-v6 Vector | speedboat local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "SCALE_ABS: keys-v6 Vector | trireme scale[0] 2 keys 2519-2521 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Vector | trireme scale[1] 2 keys 2519-2521 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Vector | trireme scale[2] 2 keys 2519-2521 v 1e-05..1; hide_render=False",
+    "ARROW: dump-v6 Vector | trireme local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Vector | yacht local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Head | canoe local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "SCALE_ABS: keys-v6 Head | carrack scale[0] 2 keys 2529-2535 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Head | carrack scale[1] 2 keys 2529-2535 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Head | carrack scale[2] 2 keys 2529-2535 v 1e-05..1; hide_render=False",
+    "ARROW: dump-v6 Head | carrack local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "SCALE_ABS: keys-v6 Head | coracle scale[0] 2 keys 2499-2505 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Head | coracle scale[1] 2 keys 2499-2505 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Head | coracle scale[2] 2 keys 2499-2505 v 1e-05..1; hide_render=False",
+    "ARROW: dump-v6 Head | coracle local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Head | galleon local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "SCALE_ABS: keys-v6 Head | houseboat scale[0] 2 keys 2549-2555 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Head | houseboat scale[1] 2 keys 2549-2555 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Head | houseboat scale[2] 2 keys 2549-2555 v 1e-05..1; hide_render=False",
+    "ARROW: dump-v6 Head | houseboat local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "SCALE_ABS: keys-v6 Head | hovercraft scale[0] 2 keys 2539-2545 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Head | hovercraft scale[1] 2 keys 2539-2545 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Head | hovercraft scale[2] 2 keys 2539-2545 v 1e-05..1; hide_render=False",
+    "ARROW: dump-v6 Head | hovercraft local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Head | kayak local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "SCALE_ABS: keys-v6 Head | longship scale[0] 2 keys 2509-2515 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Head | longship scale[1] 2 keys 2509-2515 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Head | longship scale[2] 2 keys 2509-2515 v 1e-05..1; hide_render=False",
+    "ARROW: dump-v6 Head | longship local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Head | runabout local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "SCALE_ABS: keys-v6 Head | speedboat scale[0] 2 keys 2559-2565 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Head | speedboat scale[1] 2 keys 2559-2565 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Head | speedboat scale[2] 2 keys 2559-2565 v 1e-05..1; hide_render=False",
+    "ARROW: dump-v6 Head | speedboat local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "SCALE_ABS: keys-v6 Head | trireme scale[0] 2 keys 2519-2525 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Head | trireme scale[1] 2 keys 2519-2525 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Head | trireme scale[2] 2 keys 2519-2525 v 1e-05..1; hide_render=False",
+    "ARROW: dump-v6 Head | trireme local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Head | yacht local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "SCALE_ABS: keys-v6 Leader | carrack scale[0] 2 keys 2540-2549 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Leader | carrack scale[1] 2 keys 2540-2549 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Leader | carrack scale[2] 2 keys 2540-2549 v 1e-05..1; hide_render=False",
+    "TETHER: dump-v6 Leader | carrack constraints=[] cycles shadow=True",
+    "RADIAL: spec/boats_map.json story angle/length vs dump-v6 Head world_loc (camera-compensated XY, map-true-xy known_bad)"
+   ]
+  },
+  {
+   "id": "U3-51",
+   "category": "Prop",
+   "what": "Tether thread appears under the speedboat",
+   "frames_pre_retime": [
+    2589,
+    2598
+   ],
+   "frames_v6_derived": [
+    2569,
+    2578
+   ],
+   "words": "",
+   "rational": "yes",
+   "quality_as_seen": "Barely visible. Fine.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5).",
+    "Drawn lines (projections, guides, traces, tethers) grown by stretching the object scale.",
+    "Copper line / leaders keyed to hard-coded world points; carrack/houseboat threads cast shadows."
+   ],
+   "right_way": [
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile).",
+    "One curve per line revealed by bevel factor end / Trim Curve (kit/ink_dash.py, dashes constant on screen).",
+    "Leader rig: end empties parented to boat and word, kit cylinder + Stretch To, no keys, visible_shadow off."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way",
+    "https://docs.blender.org/manual/en/latest/modeling/curves/properties/geometry.html (Bevel Start/End); Unit 1 U1-DASH-METHOD right way",
+    "https://docs.blender.org/manual/en/latest/animation/constraints/tracking/stretch_to.html; https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (Ray Visibility)"
+   ],
+   "classes": [
+    "SCALE_ABS",
+    "TETHER",
+    "LINE_SCALE"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: u3-hide-render.json + anim.json; NEW stroke-reveal; leaders.json + tether-live-anchor + thread-shadows-off",
+   "spec_entries": [
+    "u3-hide-render.json + anim.json",
+    "NEW stroke-reveal",
+    "leaders.json + tether-live-anchor + thread-shadows-off"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "SCALE_ABS: keys-v6 B035 | Tether scale[0] 2 keys 2569-2578 v 1e-05..0.08338; hide_render=False",
+    "SCALE_ABS: keys-v6 B035 | Tether scale[1] 2 keys 2569-2578 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 B035 | Tether scale[2] 2 keys 2569-2578 v 1e-05..1; hide_render=False",
+    "TETHER: dump-v6 B035 | Tether constraints=[] cycles shadow=True",
+    "LINE_SCALE: scale-stretched line channel \u2014 SCALE_ABS: keys-v6 B035 | Tether scale[0] 2 keys 2569-2578 v 1e-05..0.08338; hide_render=False"
+   ]
+  },
+  {
+   "id": "U3-52",
+   "category": "Dim",
+   "what": "Canoe and kayak highlight; others dim",
+   "frames_pre_retime": [
+    2590,
+    2607
+   ],
+   "frames_v6_derived": [
+    2570,
+    2587
+   ],
+   "words": "The canoe",
+   "rational": "yes",
+   "quality_as_seen": "Highlight lands ~F2607 on \"canoe\" (F2603). Good.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Dim/highlight by keying default_value on per-object duplicate materials."
+   ],
+   "right_way": [
+    "One shared library material reading a property through the Attribute node; keys only on the property (Unit 2 look contract)."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/render/shader_nodes/input/attribute.html; Blender Studio Rigging Shaders"
+   ],
+   "classes": [
+    "MATKEYS"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: look.json",
+   "spec_entries": [
+    "look.json"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "MATKEYS: keys-v6 material action 'Map | speedboat | line | sheen head | action' nodes[\"Body\"].inputs[0].default_value[0] 2 keys 2570-2587 v 0.2346..0.2346; 608 material channels keyed in window"
+   ]
+  },
+  {
+   "id": "U3-53",
+   "category": "Still",
+   "what": "Hold during \"...pointed almost the same way. Their direction gave us a clue to their meaning.\"",
+   "frames_pre_retime": [
+    2608,
+    2751
+   ],
+   "frames_v6_derived": [
+    2588,
+    2731
+   ],
+   "words": "and kayak pointed almost the same way. Their direction gave us a clue to their meaning.",
+   "rational": "yes",
+   "quality_as_seen": "4.87 s still with speech. Recap line; acceptable.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "No construction: a hold under narration."
+   ],
+   "right_way": [
+    "Hold under narration."
+   ],
+   "method_source": [
+    "pacing standard (researched pause bounds)"
+   ],
+   "classes": [
+    "NONE"
+   ],
+   "verdict": "right way",
+   "gen_action": "keep (hold)",
+   "spec_entries": [
+    "none"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "inventory Driver '(no keys)'; no dump channel keys in [2588, 2731] window for named objects"
+   ]
+  },
+  {
+   "id": "U3-54",
+   "category": "Highlight",
+   "what": "Canoe + hovercraft highlight (green), kayak dims",
+   "frames_pre_retime": [
+    2752,
+    2780
+   ],
+   "frames_v6_derived": [
+    2732,
+    2760
+   ],
+   "words": "Now look at the",
+   "rational": "yes",
+   "quality_as_seen": "On \"Now look\" (F2763). Good.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Dim/highlight by keying default_value on per-object duplicate materials.",
+    "Boat/pin/arrow XY distorted (radial()) so arrows look equal from one camera pose (WORLD-AUDIT U3 #2)."
+   ],
+   "right_way": [
+    "One shared library material reading a property through the Attribute node; keys only on the property (Unit 2 look contract).",
+    "XY from story angle and length on the tray; no camera input."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/render/shader_nodes/input/attribute.html; Blender Studio Rigging Shaders",
+    "world-space rule (Hadi Dec 24 15:18); FIX-PATTERNS P5a"
+   ],
+   "classes": [
+    "RADIAL",
+    "MATKEYS"
+   ],
+   "verdict": "unprofessional",
+   "gen_action": "rebuild from spec: look.json; boats_map.json + map-true-xy",
+   "spec_entries": [
+    "look.json",
+    "boats_map.json + map-true-xy"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "RADIAL: spec/boats_map.json story angle/length vs dump-v6 Head world_loc (camera-compensated XY, map-true-xy known_bad)",
+    "MATKEYS: keys-v6 material action 'Shader NodetreeAction | hovercraft head honey W4b' nodes[\"Body\"].inputs[0].default_value[0] 2 keys 2732-2760 v 0.2346..0.4397; 72 material channels keyed in window"
+   ]
+  },
+  {
+   "id": "U3-55",
+   "category": "Still",
+   "what": "Hold during \"Their arrows point almost opposite ways. Yet both are boats.\"",
+   "frames_pre_retime": [
+    2781,
+    2922
+   ],
+   "frames_v6_derived": [
+    2761,
+    2902
+   ],
+   "words": "canoe and the hovercraft. Their arrows point almost opposite ways. Yet both",
+   "rational": "yes",
+   "quality_as_seen": "4.8 s still. Storyboard WEAK 2: \"the picture does not change on 'Yet both are boats'\". Hadi's taste call: e.g. both arrowheads take one matching colour on \"both\" (F2913).",
+   "already_fixed_in_v6": "pulse on \"both\" added (v5, peak 2893-2895).",
+   "construction_now": [
+    "Pulse on \"both\" keyed per material (Bounce emission R 0.44->1.48->0.44, peak 2893-2895) on duplicate head materials."
+   ],
+   "right_way": [
+    "One shared library material reading a property through the Attribute node; keys only on the property (Unit 2 look contract)."
+   ],
+   "method_source": [
+    "pacing standard (researched pause bounds)"
+   ],
+   "classes": [
+    "MATKEYS"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: look.json (pulse timing kept, on \"both\")",
+   "spec_entries": [
+    "look.json"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "MATKEYS: keys-v6 'Shader NodetreeAction | canoe head honey W4b' and '... hovercraft head honey W4b' nodes[\"Bounce\"].inputs[0] R keys 2889-2902, 0.44 -> peak 1.48 at 2893-2895 -> 0.44 (per-material emission keys on duplicate materials)"
+   ]
+  },
+  {
+   "id": "U3-56",
+   "category": "Dim",
+   "what": "All arrows return to the neutral state",
+   "frames_pre_retime": [
+    2923,
+    2944
+   ],
+   "frames_v6_derived": [
+    2903,
+    2924
+   ],
+   "words": "are boats.",
+   "rational": "yes",
+   "quality_as_seen": "Fine.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Dim/highlight by keying default_value on per-object duplicate materials."
+   ],
+   "right_way": [
+    "One shared library material reading a property through the Attribute node; keys only on the property (Unit 2 look contract)."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/render/shader_nodes/input/attribute.html; Blender Studio Rigging Shaders"
+   ],
+   "classes": [
+    "MATKEYS"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: look.json",
+   "spec_entries": [
+    "look.json"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "MATKEYS: keys-v6 material action 'Map | speedboat | line | sheen head | action' nodes[\"Body\"].inputs[0].default_value[0] 2 keys 2903-2924 v 0.2346..0.2346; 608 material channels keyed in window"
+   ]
+  },
+  {
+   "id": "U3-57",
+   "category": "Photo",
+   "what": "Viewfinder corners + \"01\" counter appear, flash, shutter blades close and open (two white frames)",
+   "frames_pre_retime": [
+    2956,
+    2983
+   ],
+   "frames_v6_derived": [
+    2936,
+    2963
+   ],
+   "words": "",
+   "rational": "yes",
+   "quality_as_seen": "Flash at F2970 lands 14 f before \"Let's\" (F2984) and 32 f before \"picture\" (F3002); the shutter SFX is tied to it. Hadi's call whether to move it onto \"keep\" (F2990).",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5).",
+    "Moves keyed frame-by-frame, linear (v6 probe: word flight 38 location keys over 37 frames; B035 tether 148 scale/rotation keys)."
+   ],
+   "right_way": [
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile).",
+    "Pose-to-pose sparse Bezier keys (kit/sparse_keys) or a rig; flights via kit/labels.fly_in / kit/motion arcs."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way",
+    "https://docs.blender.org/manual/en/latest/animation/keyframes/introduction.html (keys at poses, curves interpolate); Unit 1 arcs reviewed right way"
+   ],
+   "classes": [
+    "SCALE_ABS",
+    "PERFRAME"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: u3-hide-render.json + anim.json; anim.json (sparse_keys) | Hadi's call (taste); NEW emphasis-on-word",
+   "spec_entries": [
+    "u3-hide-render.json + anim.json",
+    "anim.json (sparse_keys)",
+    "NEW emphasis-on-word"
+   ],
+   "extra_findings": [
+    "Objective, not taste: flash/shutter move onto \"keep\" (emphasis-on-word intended difference)."
+   ],
+   "hadi_call": null,
+   "evidence": [
+    "SCALE_ABS: inventory Driver field 'B033 scale 2957-2971 (off 2976); Flash 2970-2983; Shutter blade(.001) location 2972-2981' (no matching dump channel resolved)",
+    "PERFRAME: inventory Driver field 'B033 scale 2957-2971 (off 2976); Flash 2970-2983; Shutter blade(.001) location 2972-2981' (no matching dump channel resolved)"
+   ]
+  },
+  {
+   "id": "U3-58",
+   "category": "Photo",
+   "what": "Photo thumbnail pins at top-left, then shrinks away",
+   "frames_pre_retime": [
+    2982,
+    3067
+   ],
+   "frames_v6_derived": [
+    2962,
+    3047
+   ],
+   "words": "Let's keep that picture for later. Now, back",
+   "rational": "yes",
+   "quality_as_seen": "Exits on \"Now, back\" (F3055). Good.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Print parented to the camera at a pixel box: pinned to the lens (WORLD-AUDIT U3 #7).",
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5)."
+   ],
+   "right_way": [
+    "World plane with the photo texture at a fixed world spot and size; camera reframes.",
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile)."
+   ],
+   "method_source": [
+    "world-space rule (Hadi Dec 24 15:18); FIX-PATTERNS P5b",
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way"
+   ],
+   "classes": [
+    "SCALE_ABS",
+    "LENSPIN"
+   ],
+   "verdict": "unprofessional",
+   "gen_action": "rebuild from spec: print-world (leaders/print entry); u3-hide-render.json + anim.json | Hadi's call (taste)",
+   "spec_entries": [
+    "print-world (leaders/print entry)",
+    "u3-hide-render.json + anim.json"
+   ],
+   "extra_findings": [],
+   "hadi_call": "Unit 3, about 1:39 (v6 frames ~2962-3047): narration \"Let's keep that picture for later. Now, back to the tray.\" The photo thumbnail is pinned to the camera lens at top-left. In the rebuild it must sit somewhere real in the room. Options: (A) lying on the tray rim; (B) pinned on a board beside the tray. Recommendation: A, it is in frame already and needs no camera change.",
+   "evidence": [
+    "SCALE_ABS: keys-v6 B033 | Photograph scale[0] 4 keys 2976-3047 v 1.3e-05..1.3; hide_render=False",
+    "SCALE_ABS: keys-v6 B033 | Photograph scale[1] 4 keys 2976-3047 v 1.3e-05..1.3; hide_render=False",
+    "SCALE_ABS: keys-v6 B033 | Photograph scale[2] 4 keys 2976-3047 v 1.3e-05..1.3; hide_render=False",
+    "LENSPIN: dump-v6 B033 parent=Camera | Wide \u2192 Tray loc z=-4.9 and Flash parent=camera loc z=-4.6 (camera-space); B033 | Photograph itself parent=None scale 1.3e-5..1.3 keys 2976-3047 \u2014 print-world wording corrected: viewfinder/flash are lens-pinned, print is not"
+   ]
+  },
+  {
+   "id": "U3-59",
+   "category": "Still",
+   "what": "Hold during \"Now, back to the tray. Can you spot another pair whose arrows point in similar directions?\" + 1.87 s pause",
+   "frames_pre_retime": [
+    3068,
+    3256
+   ],
+   "frames_v6_derived": [
+    3048,
+    3228
+   ],
+   "words": "to the tray. Can you spot another pair whose arrows point in similar directions?",
+   "rational": "yes",
+   "quality_as_seen": "6.4 s still; the question invites a search. Pause 1.87 s vs target 1.6 s: trim ~8 f.",
+   "already_fixed_in_v6": "pause trimmed \u22128 f in the retime.",
+   "construction_now": [
+    "No construction: a hold under narration."
+   ],
+   "right_way": [
+    "Hold under narration."
+   ],
+   "method_source": [
+    "pacing standard (researched pause bounds)"
+   ],
+   "classes": [
+    "NONE"
+   ],
+   "verdict": "right way",
+   "gen_action": "keep (hold)",
+   "spec_entries": [
+    "none"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "inventory Driver '(no keys)'; no dump channel keys in [3048, 3228] window for named objects"
+   ]
+  },
+  {
+   "id": "U3-60",
+   "category": "Dim",
+   "what": "Other arrows dim; houseboat model then speedboat model appear on their tags; speedboat tag turns orange",
+   "frames_pre_retime": [
+    3257,
+    3317
+   ],
+   "frames_v6_derived": [
+    3229,
+    3289
+   ],
+   "words": "Look at houseboat and speedboat.",
+   "rational": "yes",
+   "quality_as_seen": "On \"houseboat\" (F3282) and \"speedboat\" (F3306). Grow in place. Good.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Dim/highlight by keying default_value on per-object duplicate materials.",
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5).",
+    "Boat/pin/arrow XY distorted (radial()) so arrows look equal from one camera pose (WORLD-AUDIT U3 #2)."
+   ],
+   "right_way": [
+    "One shared library material reading a property through the Attribute node; keys only on the property (Unit 2 look contract).",
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile).",
+    "XY from story angle and length on the tray; no camera input."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/render/shader_nodes/input/attribute.html; Blender Studio Rigging Shaders",
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way",
+    "world-space rule (Hadi Dec 24 15:18); FIX-PATTERNS P5a"
+   ],
+   "classes": [
+    "RADIAL",
+    "MATKEYS"
+   ],
+   "verdict": "unprofessional",
+   "gen_action": "rebuild from spec: look.json; u3-hide-render.json + anim.json; boats_map.json + map-true-xy | Hadi's call (taste)",
+   "spec_entries": [
+    "look.json",
+    "u3-hide-render.json + anim.json",
+    "boats_map.json + map-true-xy"
+   ],
+   "extra_findings": [],
+   "hadi_call": "Unit 3, about 1:51 (v6 frames ~3229-3289): narration \"Look at houseboat and speedboat.\" Houseboat and speedboat arrowheads overlap at full size, so v6 shrinks both heads to 0.612. Options: (A) keep the uniform 0.612 shrink; (B) thinner heads only (narrower, same length). Recommendation: A, it keeps the head shape identical to every other arrow in the unit.",
+   "evidence": [
+    "RADIAL: spec/boats_map.json story angle/length vs dump-v6 Head world_loc (camera-compensated XY, map-true-xy known_bad)",
+    "MATKEYS: keys-v6 material action 'Map | speedboat | line | sheen head | action' nodes[\"Body\"].inputs[0].default_value[0] 4 keys 3229-3283 v 0.2346..0.4397; 608 material channels keyed in window"
+   ]
+  },
+  {
+   "id": "U3-61",
+   "category": "Still",
+   "what": "Hold during \"Their arrows point almost the same way. Which one would you expect to move faster?\" + 2.12 s pause",
+   "frames_pre_retime": [
+    3318,
+    3505
+   ],
+   "frames_v6_derived": [
+    3290,
+    3461
+   ],
+   "words": "Their arrows point almost the same way. Which one would you expect to move faster?",
+   "rational": "yes",
+   "quality_as_seen": "6.47 s still. Pause after the question 2.12 s vs target 1.6 s: trim ~16 f.",
+   "already_fixed_in_v6": "pause trimmed \u221216 f in the retime.",
+   "construction_now": [
+    "No construction: a hold under narration."
+   ],
+   "right_way": [
+    "Hold under narration."
+   ],
+   "method_source": [
+    "pacing standard (researched pause bounds)"
+   ],
+   "classes": [
+    "NONE"
+   ],
+   "verdict": "right way",
+   "gen_action": "keep (hold)",
+   "spec_entries": [
+    "none"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "inventory Driver '(no keys)'; no dump channel keys in [3290, 3461] window for named objects"
+   ]
+  },
+  {
+   "id": "U3-62",
+   "category": "Projections",
+   "what": "Houseboat and speedboat drop to both axes, then clear; speedboat chip pulses",
+   "frames_pre_retime": [
+    3506,
+    3610
+   ],
+   "frames_v6_derived": [
+    3462,
+    3566
+   ],
+   "words": "They're similar in size and history, but the speedboat is faster.",
+   "rational": "yes",
+   "quality_as_seen": "Drops 21 f before \"similar\" (F3527); speedboat pulse on \"speedboat\" (F3589). Good.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5).",
+    "Drawn lines (projections, guides, traces, tethers) grown by stretching the object scale.",
+    "Boat/pin/arrow XY distorted (radial()) so arrows look equal from one camera pose (WORLD-AUDIT U3 #2)."
+   ],
+   "right_way": [
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile).",
+    "One curve per line revealed by bevel factor end / Trim Curve (kit/ink_dash.py, dashes constant on screen).",
+    "XY from story angle and length on the tray; no camera input."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way",
+    "https://docs.blender.org/manual/en/latest/modeling/curves/properties/geometry.html (Bevel Start/End); Unit 1 U1-DASH-METHOD right way",
+    "world-space rule (Hadi Dec 24 15:18); FIX-PATTERNS P5a"
+   ],
+   "classes": [
+    "SCALE_ABS",
+    "RADIAL",
+    "LINE_SCALE"
+   ],
+   "verdict": "unprofessional",
+   "gen_action": "rebuild from spec: u3-hide-render.json + anim.json; NEW stroke-reveal; boats_map.json + map-true-xy",
+   "spec_entries": [
+    "u3-hide-render.json + anim.json",
+    "NEW stroke-reveal",
+    "boats_map.json + map-true-xy"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "SCALE_ABS: keys-v6 Projection | houseboat scale[0] 5 keys 3462-3533 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 Projection | houseboat scale[1] 5 keys 3462-3533 v 9.634e-06..0.9634; hide_render=False",
+    "SCALE_ABS: keys-v6 Projection | houseboat scale[2] 5 keys 3462-3533 v 1e-05..1; hide_render=False",
+    "RADIAL: spec/boats_map.json story angle/length vs dump-v6 Head world_loc (camera-compensated XY, map-true-xy known_bad)",
+    "LINE_SCALE: scale-stretched line channel \u2014 SCALE_ABS: keys-v6 Projection | houseboat scale[0] 5 keys 3462-3533 v 1e-05..1; hide_render=False"
+   ]
+  },
+  {
+   "id": "U3-63",
+   "category": "Boats",
+   "what": "Houseboat and speedboat models shrink away",
+   "frames_pre_retime": [
+    3671,
+    3690
+   ],
+   "frames_v6_derived": [
+    3627,
+    3646
+   ],
+   "words": "",
+   "rational": "yes",
+   "quality_as_seen": "On \"map?\" (F3669). 18 f vs kit 14 f.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5)."
+   ],
+   "right_way": [
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile)."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way"
+   ],
+   "classes": [
+    "SCALE_ABS"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: u3-hide-render.json + anim.json; NEW exit-shrink-14f",
+   "spec_entries": [
+    "u3-hide-render.json + anim.json",
+    "NEW exit-shrink-14f"
+   ],
+   "extra_findings": [
+    "exit is 18 f vs the kit 14-frame shrink used by the same asset family across the join"
+   ],
+   "hadi_call": null,
+   "evidence": [
+    "SCALE_ABS: keys-v6 B034 | houseboat scale[0] 2 keys 3630-3644 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 B034 | houseboat scale[1] 2 keys 3630-3644 v 1e-05..1; hide_render=False",
+    "SCALE_ABS: keys-v6 B034 | houseboat scale[2] 2 keys 3630-3644 v 1e-05..1; hide_render=False"
+   ]
+  },
+  {
+   "id": "U3-64",
+   "category": "Number",
+   "what": "Readout [6, 2] grows under the speedboat",
+   "frames_pre_retime": [
+    3699,
+    3714
+   ],
+   "frames_v6_derived": [
+    3655,
+    3670
+   ],
+   "words": "",
+   "rational": "yes",
+   "quality_as_seen": "Grows in place in the pause before \"Slide\". Fine.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Absence made by scaling objects to 0 / 1e-5 while they stay renderable (all 1,619 objects hide_render False, 0 hide_render curves in the v6-era scene scan; v6 heads seen at world scale 1e-5)."
+   ],
+   "right_way": [
+    "Absent = keyed Constant hide_render via kit/asset_place.add_presence; entrances/exits as sparse scale keys (kit/exits.exit_shrink, kit/motion grow_profile)."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (hide_render is the render switch); REV-U1-SCALEHIDE right way"
+   ],
+   "classes": [
+    "SCALE_ABS"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: u3-hide-render.json + anim.json",
+   "spec_entries": [
+    "u3-hide-render.json + anim.json"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "SCALE_ABS: inventory Driver field 'B035 | Speedboat coordinates + Coordinates | 6, 2: scale 3700-3714' (no matching dump channel resolved)"
+   ]
+  },
+  {
+   "id": "U3-65",
+   "category": "Arrows",
+   "what": "Speedboat arrow and tag slide across the tray: readout [6,2]\u2192[7,2]\u2192[7,4]; then slides back to [6,2]",
+   "frames_pre_retime": [
+    3748,
+    3893
+   ],
+   "frames_v6_derived": [
+    3704,
+    3849
+   ],
+   "words": "Slide the speedboat across the tray. Its size or history changes.",
+   "rational": "yes",
+   "quality_as_seen": "On \"Slide\" (F3749). The return slide has a 18 % anticipation dip at F3870 (moves back 0.005 before going forward) - not past the end key, not an overshoot. Digit swaps are 1-frame cuts.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Moves keyed frame-by-frame, linear (v6 probe: word flight 38 location keys over 37 frames; B035 tether 148 scale/rotation keys).",
+    "Drawn lines (projections, guides, traces, tethers) grown by stretching the object scale.",
+    "Arrows drawn by scaling a vector/length object, with head and shaft re-sized every frame from the camera (WORLD-AUDIT U3 #8).",
+    "Copper line / leaders keyed to hard-coded world points; carrack/houseboat threads cast shadows.",
+    "Boat/pin/arrow XY distorted (radial()) so arrows look equal from one camera pose (WORLD-AUDIT U3 #2)."
+   ],
+   "right_way": [
+    "Pose-to-pose sparse Bezier keys (kit/sparse_keys) or a rig; flights via kit/labels.fly_in / kit/motion arcs.",
+    "One curve per line revealed by bevel factor end / Trim Curve (kit/ink_dash.py, dashes constant on screen).",
+    "Fixed world size from arrows.head_dims, seated on the tray, drawn by one length control (kit/arrows; kit-staging arrow_seat/world_sizing).",
+    "Leader rig: end empties parented to boat and word, kit cylinder + Stretch To, no keys, visible_shadow off.",
+    "XY from story angle and length on the tray; no camera input."
+   ],
+   "method_source": [
+    "https://docs.blender.org/manual/en/latest/animation/keyframes/introduction.html (keys at poses, curves interpolate); Unit 1 arcs reviewed right way",
+    "https://docs.blender.org/manual/en/latest/modeling/curves/properties/geometry.html (Bevel Start/End); Unit 1 U1-DASH-METHOD right way",
+    "https://docs.blender.org/manual/en/latest/animation/constraints/tracking/stretch_to.html; world-space rule (Hadi Dec 24 15:18)",
+    "https://docs.blender.org/manual/en/latest/animation/constraints/tracking/stretch_to.html; https://docs.blender.org/manual/en/latest/scene_layout/object/properties/visibility.html (Ray Visibility)",
+    "world-space rule (Hadi Dec 24 15:18); FIX-PATTERNS P5a"
+   ],
+   "classes": [
+    "ARROW",
+    "PULSE",
+    "PERFRAME",
+    "RADIAL",
+    "LINE_SCALE"
+   ],
+   "verdict": "unprofessional",
+   "gen_action": "rebuild from spec: anim.json (sparse_keys); NEW stroke-reveal; arrows.json (P1/P2/P5c) + arrow-world-size; leaders.json + tether-live-anchor + thread-shadows-off; boats_map.json + map-true-xy",
+   "spec_entries": [
+    "anim.json (sparse_keys)",
+    "NEW stroke-reveal",
+    "arrows.json (P1/P2/P5c) + arrow-world-size",
+    "leaders.json + tether-live-anchor + thread-shadows-off",
+    "boats_map.json + map-true-xy"
+   ],
+   "extra_findings": [],
+   "hadi_call": null,
+   "evidence": [
+    "ARROW: dump-v6 Length | canoe local converted arrow part, scale=[0.9190000295639038, 1.0, 1.0]",
+    "ARROW: dump-v6 Length | carrack local converted arrow part, scale=[1.026319980621338, 1.0, 1.0]",
+    "ARROW: dump-v6 Length | coracle local converted arrow part, scale=[0.967197060585022, 1.0, 1.0]",
+    "ARROW: dump-v6 Length | galleon local converted arrow part, scale=[1.3549214601516724, 1.0, 1.0]",
+    "ARROW: dump-v6 Length | houseboat local converted arrow part, scale=[0.7089999914169312, 1.0, 1.0]",
+    "ARROW: dump-v6 Length | hovercraft local converted arrow part, scale=[1.3389999866485596, 1.0, 1.0]",
+    "ARROW: dump-v6 Length | kayak local converted arrow part, scale=[0.9190000295639038, 1.0, 1.0]",
+    "ARROW: dump-v6 Length | longship local converted arrow part, scale=[0.7797249555587769, 1.0, 1.0]",
+    "ARROW: dump-v6 Length | runabout local converted arrow part, scale=[1.1772369146347046, 1.0, 1.0]",
+    "PULSE: keys-v6 Length | speedboat scale[0] 146 keys 3704-3849 v 0.6853..0.8464 (visible swell/pulse, never near 0)",
+    "PERFRAME: keys-v6 Length | speedboat scale[0] 146 keys 3704-3849 v 0.6853..0.8464",
+    "PERFRAME: keys-v6 Length | speedboat scale[1] 146 keys 3704-3849 v 1..1",
+    "PERFRAME: keys-v6 Length | speedboat scale[2] 146 keys 3704-3849 v 1..1",
+    "ARROW: dump-v6 Length | speedboat local converted arrow part, scale=[0.7089999914169312, 1.0, 1.0]",
+    "ARROW: dump-v6 Length | trireme local converted arrow part, scale=[0.8182326555252075, 1.0, 1.0]",
+    "ARROW: dump-v6 Length | yacht local converted arrow part, scale=[1.3386939764022827, 1.0, 1.0]",
+    "ARROW: dump-v6 Vector | canoe local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Vector | carrack local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Vector | coracle local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Vector | galleon local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Vector | houseboat local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Vector | hovercraft local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Vector | kayak local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Vector | longship local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Vector | runabout local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Vector | speedboat local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Vector | trireme local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "ARROW: dump-v6 Vector | yacht local converted arrow part, scale=[1.0, 1.0, 1.0]",
+    "PERFRAME: keys-v6 Map pin | speedboat location[0] 146 keys 3704-3849 v 0.3878..0.6238",
+    "PERFRAME: keys-v6 Map pin | speedboat location[1] 146 keys 3704-3849 v -0.6997..-0.4797",
+    "PERFRAME: keys-v6 Map pin | speedboat location[2] 146 keys 3704-3849 v 0.035..0.035",
+    "RADIAL: spec/boats_map.json story angle/length vs dump-v6 Head world_loc (camera-compensated XY, map-true-xy known_bad)",
+    "LINE_SCALE: scale-stretched line channel \u2014 ARROW: dump-v6 Length | canoe local converted arrow part, scale=[0.9190000295639038, 1.0, 1.0]"
+   ]
+  },
+  {
+   "id": "U3-66",
+   "category": "Still",
+   "what": "Hold for \"So speed needs its own direction, perpendicular to both. Can you find it?\" + 2.17 s pause + \"You guessed it again.\"",
+   "frames_pre_retime": [
+    3894,
+    4145
+   ],
+   "frames_v6_derived": [
+    3850,
+    4084
+   ],
+   "words": "So speed needs its own direction, perpendicular to both. Can you find it? You guessed it again.",
+   "rational": "flag: long still, Hadi's call",
+   "quality_as_seen": "8.43 s still - longest in Unit 3, and B035.1 has no motion of its own (storyboard WEAK 4). Pause after \"Can you find it?\" 2.17 s vs 1.6 s: trim ~17 f. Motion on \"perpendicular\" (F3976) is Hadi's taste call (storyboard proposal: faint shimmer).",
+   "already_fixed_in_v6": "pause trimmed \u221217 f in the retime.",
+   "construction_now": [
+    "No construction: a hold under narration."
+   ],
+   "right_way": [
+    "Hold under narration."
+   ],
+   "method_source": [
+    "pacing standard (researched pause bounds)"
+   ],
+   "classes": [
+    "NONE"
+   ],
+   "verdict": "right way",
+   "gen_action": "keep (hold) | Hadi's call (taste)",
+   "spec_entries": [
+    "none"
+   ],
+   "extra_findings": [],
+   "hadi_call": "Unit 3, last 8 seconds (v6 frames ~3820\u20134084): narration \"So speed needs its own direction, perpendicular to both. Can you find it? ... You guessed it again.\" The tray holds still. Options: (A) keep the still into Unit 4, which shows the SPEED axis; (B) a faint vertical hint at the origin on \"perpendicular\" that Unit 4 then turns into the SPEED axis. Recommendation: A, because Unit 4 opens on the answer and a hint would give it away before \"Can you find it?\".",
+   "evidence": [
+    "inventory Driver '(no keys)'; no dump channel keys in [3850, 4084] window for named objects"
+   ]
+  },
+  {
+   "id": "U3-67",
+   "category": "v3-v5 construction",
+   "what": "Caption pills GALLEON/YACHT/RUNABOUT/CANOE/KAYAK converted to boat-name standard with new PillRim border meshes (v3 C5, frames ~205-2485)",
+   "frames_pre_retime": [
+    205,
+    2485
+   ],
+   "frames_v6_derived": [
+    205,
+    2485
+   ],
+   "words": "",
+   "rational": "yes",
+   "quality_as_seen": "As watched in v6; construction judged.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Pill text lowercase Lora ink on cream card (standard values, right); PillRim meshes built in the shot using each boat's duplicate edge material, so focus colour is carried by per-material keys."
+   ],
+   "right_way": [
+    "Pills from the shared label builder; rim is part of the linked label asset and its role colour reads a property through the Attribute node (look contract).",
+    "Rotation-only constraint to the camera instead of baked rotation keys."
+   ],
+   "method_source": [
+    "unit3-ravi-v3/CHANGES.md; v6 dump"
+   ],
+   "classes": [
+    "MATKEYS",
+    "FACECAM"
+   ],
+   "evidence": [
+    "MATKEYS: dump-v6 PillRim | galleon MESH parent Tag | GALLEON materials=['Map | galleon | edge'] hide_render=False; rim colour follows per-boat duplicate edge materials keyed for focus (keys-v6 Body/Bounce material channels)",
+    "FACECAM: keys-v6 Caption | galleon rotation_euler[0] 158 keys 84-1375 v 0..1.047 (baked face-camera, same as Tag | SIZE)",
+    "dump-v6 PillRim | yacht MESH parent Tag | YACHT materials=['Map | yacht | edge'] hide_render=False",
+    "dump-v6 PillRim | runabout MESH parent Tag | RUNABOUT materials=['Map | runabout | edge'] hide_render=False",
+    "dump-v6 PillRim | canoe MESH parent Tag | CANOE materials=['Map | canoe | edge'] hide_render=False",
+    "dump-v6 PillRim | kayak MESH parent Tag | KAYAK materials=['Map | kayak | edge'] hide_render=False"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: look.json; NEW text-face-constraint",
+   "spec_entries": [
+    "look.json",
+    "NEW text-face-constraint"
+   ],
+   "extra_findings": [],
+   "hadi_call": null
+  },
+  {
+   "id": "U3-68",
+   "category": "v3-v5 construction",
+   "what": "Label colour roles applied to every keyed Map material (v3 C2): ink/tablet constants, edge/line teal/red/honey states -> focus honey, dark/rest -> context grey; key times untouched",
+   "frames_pre_retime": [
+    1,
+    4084
+   ],
+   "frames_v6_derived": [
+    1,
+    4084
+   ],
+   "words": "",
+   "rational": "yes",
+   "quality_as_seen": "As watched in v6; construction judged.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Correct role values (Sizes B, reserved axis colours) written as keyed values on duplicate materials per boat; 3 px border static because focus moves."
+   ],
+   "right_way": [
+    "One shared library material per role reading a property through the Attribute node; focus/context is a property key, values from style.LABEL_ROLES."
+   ],
+   "method_source": [
+    "unit3-ravi-v3/CHANGES.md; v6 dump"
+   ],
+   "classes": [
+    "MATKEYS"
+   ],
+   "evidence": [
+    "MATKEYS: keys-v6 548 Body + 548 Bounce material node channels across duplicate per-boat materials (Map | <boat> | ink/tablet/edge/line); role values are re-valued keys on duplicates, not one shared material + property"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: look.json",
+   "spec_entries": [
+    "look.json"
+   ],
+   "extra_findings": [],
+   "hadi_call": null
+  },
+  {
+   "id": "U3-69",
+   "category": "v3-v5 construction",
+   "what": "Tray arrows converted to doubled rod-cones in the shot (v3 C1); overlap shrink baked as static head scale: canoe/kayak x0.904, houseboat/speedboat x0.612, tips unmoved",
+   "frames_pre_retime": [
+    1375,
+    4084
+   ],
+   "frames_v6_derived": [
+    1375,
+    4084
+   ],
+   "words": "",
+   "rational": "yes",
+   "quality_as_seen": "As watched in v6; construction judged.",
+   "already_fixed_in_v6": null,
+   "construction_now": [
+    "Converter upgraded heads in the inherited shot file; overlap shrink is one static factor per pair for the whole unit."
+   ],
+   "right_way": [
+    "Arrows built by kit/arrow_layer from arrows.json at fixed world size; overlap via kit stable_overlap_factors per episode."
+   ],
+   "method_source": [
+    "unit3-ravi-v3/CHANGES.md; v6 dump"
+   ],
+   "classes": [
+    "ARROW"
+   ],
+   "evidence": [
+    "ARROW: dump-v6 Arrowhead..Arrowhead.013 local objects (14 tray heads) + Head | <boat> scale keys 0->1 over 6 f at each draw (e.g. Head | galleon 1375-1381); overlap factor is a baked static scale, not a stable-overlap episode with eased in/out (standards: heads hold one factor per episode, ease >=20 f, no frame step >6%)"
+   ],
+   "verdict": "shortcut",
+   "gen_action": "rebuild from spec: arrows.json (P1/P2/P5c) + arrow-world-size",
+   "spec_entries": [
+    "arrows.json (P1/P2/P5c) + arrow-world-size"
+   ],
+   "extra_findings": [],
+   "hadi_call": null
+  }
+ ],
+ "changes_map": {
+  "C0 heads 0.612 waiting-on-Hadi": [
+   "U3-60",
+   "U3-69"
+  ],
+  "C1 arrows converted + overlap": [
+   "U3-69",
+   "U3-35",
+   "U3-41",
+   "U3-50"
+  ],
+  "C2 labels B + colour roles": [
+   "U3-68"
+  ],
+  "C3 readouts >=24px": [
+   "U3-01",
+   "U3-17",
+   "U3-64"
+  ],
+  "C4 kept accents/glow/shimmer": [
+   "U3-55",
+   "U3-65"
+  ],
+  "C5 caption pills + PillRim": [
+   "U3-67"
+  ],
+  "Kit sizing/SPEED colour": [
+   "U3-68"
+  ],
+  "B033 print re-exposure": [
+   "U3-58"
+  ],
+  "v4.1 boat names 20px": [
+   "U3-67",
+   "U3-68"
+  ],
+  "v4.2 c.1600 ticket 24px": [
+   "U3-17"
+  ],
+  "v4.3/v5 pulse on both": [
+   "U3-55"
+  ]
+ },
+ "q2_bounce_check": {
+  "verdict": "REFUTED for v6; rebuild claim unproven in spec",
+  "evidence": {
+   "B022 | Label galleon": {
+    "entrance_values": [
+     0.03,
+     0.326,
+     0.569,
+     0.757,
+     0.892,
+     0.973,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "overshoot": false
+   },
+   "B022 | Label yacht": {
+    "entrance_values": [
+     0.03,
+     0.326,
+     0.569,
+     0.757,
+     0.892,
+     0.973,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "overshoot": false
+   },
+   "B022 | Label runabout": {
+    "entrance_values": [
+     0.03,
+     0.326,
+     0.569,
+     0.757,
+     0.892,
+     0.973,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "overshoot": false
+   },
+   "Caption | canoe": {
+    "entrance_values": [
+     0.03,
+     0.234,
+     0.413,
+     0.569,
+     0.701,
+     0.808,
+     0.892,
+     0.952,
+     0.988,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "overshoot": false
+   },
+   "Caption | kayak": {
+    "entrance_values": [
+     0.03,
+     0.234,
+     0.413,
+     0.569,
+     0.701,
+     0.808,
+     0.892,
+     0.952,
+     0.988,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "overshoot": false
+   },
+   "Word | coracle": {
+    "entrance_values": [
+     0.03,
+     0.326,
+     0.569,
+     0.757,
+     0.892,
+     0.973,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "overshoot": false
+   },
+   "Word | houseboat": {
+    "entrance_values": [
+     0.03,
+     0.379,
+     0.651,
+     0.845,
+     0.961,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "overshoot": false
+   }
+  },
+  "note": "Every v6 name-tag entrance is a monotonic 0.03->1.0 grow over ~7-9 f with no overshoot (max 1.0), i.e. no bounce. TASTE-QUESTIONS Q2 option A (\"the entrance the rebuild gives every name tag\") relies on the label-entrance-grammar intended difference, which is not yet declared in spec/intended-differences.json; reword Q2 or declare+build it before the question goes to Hadi."
+ },
+ "intended_difference_declarations": [
+  {
+   "id": "emphasis-on-word",
+   "rows": [
+    "U3-45",
+    "U3-48",
+    "U3-57"
+   ],
+   "what": "emphasis lands on its spoken word within ~0.5 s (SIZE pulse, size drop/EARLIER pulse, flash+shutter onto \"keep\")",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "exit-shrink-14f",
+   "rows": [
+    "U3-02",
+    "U3-03",
+    "U3-12",
+    "U3-20",
+    "U3-49",
+    "U3-63"
+   ],
+   "what": "16-22 f exits become the kit 14-frame shrink, same family as across the Unit 2 join",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "text-face-constraint",
+   "rows": [
+    "U3-05",
+    "U3-08",
+    "U3-33",
+    "U3-67"
+   ],
+   "what": "text faces camera by rotation-only constraint, not baked rotation keys (158 keys 84-1375 in v6)",
+   "compare": "judged, never exempted"
+  }
+ ]
+}

@@ -1,0 +1,2739 @@
+{
+ "range": [
+  1303,
+  2188
+ ],
+ "kept_map_arrows": [
+  "galleon",
+  "yacht",
+  "runabout",
+  "canoe",
+  "kayak"
+ ],
+ "skipped": [
+  {
+   "row": "arrows.map_arrows.items[coracle]",
+   "owners": {
+    "Vector | coracle": [
+     [
+      2500,
+      4084
+     ]
+    ],
+    "Length | coracle": [
+     [
+      2500,
+      4084
+     ]
+    ],
+    "Head | coracle": [
+     [
+      2500,
+      4084
+     ]
+    ],
+    "Shaft | coracle": [
+     [
+      2500,
+      4084
+     ]
+    ]
+   },
+   "why": "no owner drawn in 1303-2188"
+  },
+  {
+   "row": "arrows.map_arrows.items[longship]",
+   "owners": {
+    "Vector | longship": [
+     [
+      2510,
+      4084
+     ]
+    ],
+    "Length | longship": [
+     [
+      2510,
+      4084
+     ]
+    ],
+    "Head | longship": [
+     [
+      2510,
+      4084
+     ]
+    ],
+    "Shaft | longship": [
+     [
+      2510,
+      4084
+     ]
+    ]
+   },
+   "why": "no owner drawn in 1303-2188"
+  },
+  {
+   "row": "arrows.map_arrows.items[trireme]",
+   "owners": {
+    "Vector | trireme": [
+     [
+      2520,
+      4084
+     ]
+    ],
+    "Length | trireme": [
+     [
+      2520,
+      4084
+     ]
+    ],
+    "Head | trireme": [
+     [
+      2520,
+      4084
+     ]
+    ],
+    "Shaft | trireme": [
+     [
+      2520,
+      4084
+     ]
+    ]
+   },
+   "why": "no owner drawn in 1303-2188"
+  },
+  {
+   "row": "arrows.map_arrows.items[carrack]",
+   "owners": {
+    "Vector | carrack": [
+     [
+      2530,
+      4084
+     ]
+    ],
+    "Length | carrack": [
+     [
+      2530,
+      4084
+     ]
+    ],
+    "Head | carrack": [
+     [
+      2530,
+      4084
+     ]
+    ],
+    "Shaft | carrack": [
+     [
+      2530,
+      4084
+     ]
+    ]
+   },
+   "why": "no owner drawn in 1303-2188"
+  },
+  {
+   "row": "arrows.map_arrows.items[hovercraft]",
+   "owners": {
+    "Vector | hovercraft": [
+     [
+      2540,
+      4084
+     ]
+    ],
+    "Length | hovercraft": [
+     [
+      2540,
+      4084
+     ]
+    ],
+    "Head | hovercraft": [
+     [
+      2540,
+      4084
+     ]
+    ],
+    "Shaft | hovercraft": [
+     [
+      2540,
+      4084
+     ]
+    ]
+   },
+   "why": "no owner drawn in 1303-2188"
+  },
+  {
+   "row": "arrows.map_arrows.items[houseboat]",
+   "owners": {
+    "Vector | houseboat": [
+     [
+      2550,
+      4084
+     ]
+    ],
+    "Length | houseboat": [
+     [
+      2550,
+      4084
+     ]
+    ],
+    "Head | houseboat": [
+     [
+      2550,
+      4084
+     ]
+    ],
+    "Shaft | houseboat": [
+     [
+      2550,
+      4084
+     ]
+    ]
+   },
+   "why": "no owner drawn in 1303-2188"
+  },
+  {
+   "row": "arrows.map_arrows.items[speedboat]",
+   "owners": {
+    "Vector | speedboat": [
+     [
+      2560,
+      4084
+     ]
+    ],
+    "Length | speedboat": [
+     [
+      2560,
+      4084
+     ]
+    ],
+    "Head | speedboat": [
+     [
+      2560,
+      4084
+     ]
+    ],
+    "Shaft | speedboat": [
+     [
+      2560,
+      4084
+     ]
+    ]
+   },
+   "why": "no owner drawn in 1303-2188"
+  },
+  {
+   "row": "arrows.arrow_children[Shimmer bead | speedboat | rim]",
+   "owners": {},
+   "why": "its arrow speedboat is out of range"
+  },
+  {
+   "row": "arrows.overlap_episodes",
+   "owners": {},
+   "why": "no kept map arrow has episode timing",
+   "was": "TODO_DUMP:keep a shrink only where two heads overlap in WORLD space (canoe/kayak x0.904, houseboat/speedboat x0.612 in v6; thinner-only heads = Hadi's call)"
+  },
+  {
+   "row": "boats_map.boats[coracle]",
+   "owners": {},
+   "why": "its map arrow is out of range"
+  },
+  {
+   "row": "boats_map.boats[longship]",
+   "owners": {},
+   "why": "its map arrow is out of range"
+  },
+  {
+   "row": "boats_map.boats[trireme]",
+   "owners": {},
+   "why": "its map arrow is out of range"
+  },
+  {
+   "row": "boats_map.boats[carrack]",
+   "owners": {},
+   "why": "its map arrow is out of range"
+  },
+  {
+   "row": "boats_map.boats[hovercraft]",
+   "owners": {},
+   "why": "its map arrow is out of range"
+  },
+  {
+   "row": "boats_map.boats[houseboat]",
+   "owners": {},
+   "why": "its map arrow is out of range"
+  },
+  {
+   "row": "boats_map.boats[speedboat]",
+   "owners": {},
+   "why": "its map arrow is out of range"
+  },
+  {
+   "row": "leaders.items[B035 | Copper line]",
+   "owners": {
+    "B035 | Copper line": [
+     [
+      2570,
+      4084
+     ]
+    ]
+   },
+   "why": "not drawn in 1303-2188"
+  },
+  {
+   "row": "leaders.items[Leader thread | houseboat]",
+   "owners": {
+    "Leader thread | houseboat": [
+     [
+      2561,
+      4084
+     ]
+    ]
+   },
+   "why": "not drawn in 1303-2188"
+  },
+  {
+   "row": "leaders.items[Leader thread | carrack]",
+   "owners": {
+    "Leader thread | carrack": [
+     [
+      2541,
+      4084
+     ]
+    ]
+   },
+   "why": "not drawn in 1303-2188"
+  }
+ ],
+ "unbuilt": {
+  "Arrowhead | carrack": "map arrow carrack skipped",
+  "Arrowhead | coracle": "map arrow coracle skipped",
+  "Arrowhead | houseboat": "map arrow houseboat skipped",
+  "Arrowhead | hovercraft": "map arrow hovercraft skipped",
+  "Arrowhead | longship": "map arrow longship skipped",
+  "Arrowhead | speedboat": "map arrow speedboat skipped",
+  "Arrowhead | trireme": "map arrow trireme skipped",
+  "B035 | Copper line": "leader B035 | Copper line skipped",
+  "Head | carrack": "map arrow carrack skipped",
+  "Head | coracle": "map arrow coracle skipped",
+  "Head | houseboat": "map arrow houseboat skipped",
+  "Head | hovercraft": "map arrow hovercraft skipped",
+  "Head | longship": "map arrow longship skipped",
+  "Head | speedboat": "map arrow speedboat skipped",
+  "Head | trireme": "map arrow trireme skipped",
+  "Leader thread | carrack": "leader Leader thread | carrack skipped",
+  "Leader thread | houseboat": "leader Leader thread | houseboat skipped",
+  "Length | carrack": "map arrow carrack skipped",
+  "Length | coracle": "map arrow coracle skipped",
+  "Length | houseboat": "map arrow houseboat skipped",
+  "Length | hovercraft": "map arrow hovercraft skipped",
+  "Length | longship": "map arrow longship skipped",
+  "Length | speedboat": "map arrow speedboat skipped",
+  "Length | trireme": "map arrow trireme skipped",
+  "Shaft | carrack": "map arrow carrack skipped",
+  "Shaft | coracle": "map arrow coracle skipped",
+  "Shaft | houseboat": "map arrow houseboat skipped",
+  "Shaft | hovercraft": "map arrow hovercraft skipped",
+  "Shaft | longship": "map arrow longship skipped",
+  "Shaft | speedboat": "map arrow speedboat skipped",
+  "Shaft | trireme": "map arrow trireme skipped",
+  "Tether.A | B035 | Copper line": "leader B035 | Copper line skipped",
+  "Tether.A | Leader thread | carrack": "leader Leader thread | carrack skipped",
+  "Tether.A | Leader thread | houseboat": "leader Leader thread | houseboat skipped",
+  "Tether.B | B035 | Copper line": "leader B035 | Copper line skipped",
+  "Tether.B | Leader thread | carrack": "leader Leader thread | carrack skipped",
+  "Tether.B | Leader thread | houseboat": "leader Leader thread | houseboat skipped",
+  "Vector | carrack": "map arrow carrack skipped",
+  "Vector | coracle": "map arrow coracle skipped",
+  "Vector | houseboat": "map arrow houseboat skipped",
+  "Vector | hovercraft": "map arrow hovercraft skipped",
+  "Vector | longship": "map arrow longship skipped",
+  "Vector | speedboat": "map arrow speedboat skipped",
+  "Vector | trireme": "map arrow trireme skipped"
+ },
+ "unbuilt_materials": {
+  "Map | hovercraft | head honey W4b": "material only of unbuilt hovercraft",
+  "Map | speedboat | line | sheen head": "material only of unbuilt speedboat",
+  "Map | speedboat | line | sheen shaft 01": "material only of unbuilt speedboat",
+  "Map | speedboat | line | sheen shaft 02": "material only of unbuilt speedboat",
+  "Map | speedboat | line | sheen shaft 03": "material only of unbuilt speedboat",
+  "Map | speedboat | line | sheen shaft 04": "material only of unbuilt speedboat",
+  "Map | speedboat | line | sheen shaft 05": "material only of unbuilt speedboat",
+  "Map | speedboat | line | sheen shaft 06": "material only of unbuilt speedboat",
+  "Map | speedboat | line | sheen shaft 07": "material only of unbuilt speedboat",
+  "Map | speedboat | line | sheen shaft 08": "material only of unbuilt speedboat",
+  "Map | speedboat | line | sheen shaft 09": "material only of unbuilt speedboat",
+  "Map | speedboat | line | sheen shaft 10": "material only of unbuilt speedboat",
+  "Map | speedboat | line | sheen shaft 11": "material only of unbuilt speedboat",
+  "Map | speedboat | line | sheen shaft 12": "material only of unbuilt speedboat",
+  "Map | speedboat | line | sheen shaft 13": "material only of unbuilt speedboat",
+  "Map | speedboat | line | sheen shaft 14": "material only of unbuilt speedboat",
+  "Map | speedboat | line | sheen shaft 15": "material only of unbuilt speedboat",
+  "Map | speedboat | line | sheen shaft 16": "material only of unbuilt speedboat",
+  "Map | speedboat | line | sheen shaft 17": "material only of unbuilt speedboat",
+  "Map | speedboat | line | sheen shaft 18": "material only of unbuilt speedboat",
+  "Map | speedboat | line | sheen shaft 19": "material only of unbuilt speedboat",
+  "Map | speedboat | line | sheen shaft 20": "material only of unbuilt speedboat",
+  "Map | speedboat | line | sheen shaft 21": "material only of unbuilt speedboat",
+  "Map | speedboat | line | sheen shaft 22": "material only of unbuilt speedboat",
+  "Map | speedboat | line | sheen shaft 23": "material only of unbuilt speedboat",
+  "Map | speedboat | line | sheen shaft 24": "material only of unbuilt speedboat"
+ },
+ "owned_rows_dropped": [
+  {
+   "path": "channels[258]",
+   "object": "Head | carrack",
+   "why": "record owner='Head | carrack': map arrow carrack skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[259]",
+   "object": "Head | carrack",
+   "why": "record owner='Head | carrack': map arrow carrack skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[260]",
+   "object": "Head | carrack",
+   "why": "record owner='Head | carrack': map arrow carrack skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[261]",
+   "object": "Head | carrack",
+   "why": "record owner='Head | carrack': map arrow carrack skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[262]",
+   "object": "Head | coracle",
+   "why": "record owner='Head | coracle': map arrow coracle skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[263]",
+   "object": "Head | coracle",
+   "why": "record owner='Head | coracle': map arrow coracle skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[264]",
+   "object": "Head | coracle",
+   "why": "record owner='Head | coracle': map arrow coracle skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[265]",
+   "object": "Head | coracle",
+   "why": "record owner='Head | coracle': map arrow coracle skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[270]",
+   "object": "Head | houseboat",
+   "why": "record owner='Head | houseboat': map arrow houseboat skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[271]",
+   "object": "Head | houseboat",
+   "why": "record owner='Head | houseboat': map arrow houseboat skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[272]",
+   "object": "Head | houseboat",
+   "why": "record owner='Head | houseboat': map arrow houseboat skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[273]",
+   "object": "Head | houseboat",
+   "why": "record owner='Head | houseboat': map arrow houseboat skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[274]",
+   "object": "Head | hovercraft",
+   "why": "record owner='Head | hovercraft': map arrow hovercraft skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[275]",
+   "object": "Head | hovercraft",
+   "why": "record owner='Head | hovercraft': map arrow hovercraft skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[276]",
+   "object": "Head | hovercraft",
+   "why": "record owner='Head | hovercraft': map arrow hovercraft skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[277]",
+   "object": "Head | hovercraft",
+   "why": "record owner='Head | hovercraft': map arrow hovercraft skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[282]",
+   "object": "Head | longship",
+   "why": "record owner='Head | longship': map arrow longship skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[283]",
+   "object": "Head | longship",
+   "why": "record owner='Head | longship': map arrow longship skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[284]",
+   "object": "Head | longship",
+   "why": "record owner='Head | longship': map arrow longship skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[285]",
+   "object": "Head | longship",
+   "why": "record owner='Head | longship': map arrow longship skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[290]",
+   "object": "Head | speedboat",
+   "why": "record owner='Head | speedboat': map arrow speedboat skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[291]",
+   "object": "Head | speedboat",
+   "why": "record owner='Head | speedboat': map arrow speedboat skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[292]",
+   "object": "Head | speedboat",
+   "why": "record owner='Head | speedboat': map arrow speedboat skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[293]",
+   "object": "Head | speedboat",
+   "why": "record owner='Head | speedboat': map arrow speedboat skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[294]",
+   "object": "Head | trireme",
+   "why": "record owner='Head | trireme': map arrow trireme skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[295]",
+   "object": "Head | trireme",
+   "why": "record owner='Head | trireme': map arrow trireme skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[296]",
+   "object": "Head | trireme",
+   "why": "record owner='Head | trireme': map arrow trireme skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[297]",
+   "object": "Head | trireme",
+   "why": "record owner='Head | trireme': map arrow trireme skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[314]",
+   "object": "Length | carrack",
+   "why": "record owner='Length | carrack': map arrow carrack skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[315]",
+   "object": "Length | coracle",
+   "why": "record owner='Length | coracle': map arrow coracle skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[317]",
+   "object": "Length | houseboat",
+   "why": "record owner='Length | houseboat': map arrow houseboat skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[318]",
+   "object": "Length | hovercraft",
+   "why": "record owner='Length | hovercraft': map arrow hovercraft skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[320]",
+   "object": "Length | longship",
+   "why": "record owner='Length | longship': map arrow longship skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[322]",
+   "object": "Length | speedboat",
+   "why": "record owner='Length | speedboat': map arrow speedboat skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[323]",
+   "object": "Length | trireme",
+   "why": "record owner='Length | trireme': map arrow trireme skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[503]",
+   "object": "Vector | carrack",
+   "why": "record owner='Vector | carrack': map arrow carrack skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[504]",
+   "object": "Vector | carrack",
+   "why": "record owner='Vector | carrack': map arrow carrack skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[505]",
+   "object": "Vector | carrack",
+   "why": "record owner='Vector | carrack': map arrow carrack skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[506]",
+   "object": "Vector | coracle",
+   "why": "record owner='Vector | coracle': map arrow coracle skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[507]",
+   "object": "Vector | coracle",
+   "why": "record owner='Vector | coracle': map arrow coracle skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[508]",
+   "object": "Vector | coracle",
+   "why": "record owner='Vector | coracle': map arrow coracle skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[512]",
+   "object": "Vector | houseboat",
+   "why": "record owner='Vector | houseboat': map arrow houseboat skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[513]",
+   "object": "Vector | houseboat",
+   "why": "record owner='Vector | houseboat': map arrow houseboat skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[514]",
+   "object": "Vector | houseboat",
+   "why": "record owner='Vector | houseboat': map arrow houseboat skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[515]",
+   "object": "Vector | hovercraft",
+   "why": "record owner='Vector | hovercraft': map arrow hovercraft skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[516]",
+   "object": "Vector | hovercraft",
+   "why": "record owner='Vector | hovercraft': map arrow hovercraft skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[517]",
+   "object": "Vector | hovercraft",
+   "why": "record owner='Vector | hovercraft': map arrow hovercraft skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[521]",
+   "object": "Vector | longship",
+   "why": "record owner='Vector | longship': map arrow longship skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[522]",
+   "object": "Vector | longship",
+   "why": "record owner='Vector | longship': map arrow longship skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[523]",
+   "object": "Vector | longship",
+   "why": "record owner='Vector | longship': map arrow longship skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[527]",
+   "object": "Vector | speedboat",
+   "why": "record owner='Vector | speedboat': map arrow speedboat skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[528]",
+   "object": "Vector | speedboat",
+   "why": "record owner='Vector | speedboat': map arrow speedboat skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[529]",
+   "object": "Vector | speedboat",
+   "why": "record owner='Vector | speedboat': map arrow speedboat skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[530]",
+   "object": "Vector | speedboat",
+   "why": "record owner='Vector | speedboat': map arrow speedboat skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[531]",
+   "object": "Vector | trireme",
+   "why": "record owner='Vector | trireme': map arrow trireme skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[532]",
+   "object": "Vector | trireme",
+   "why": "record owner='Vector | trireme': map arrow trireme skipped",
+   "file": "anim"
+  },
+  {
+   "path": "channels[533]",
+   "object": "Vector | trireme",
+   "why": "record owner='Vector | trireme': map arrow trireme skipped",
+   "file": "anim"
+  },
+  {
+   "path": "static[39]",
+   "object": "Head | carrack",
+   "why": "record owner='Head | carrack': map arrow carrack skipped",
+   "file": "anim"
+  },
+  {
+   "path": "static[40]",
+   "object": "Head | carrack",
+   "why": "record owner='Head | carrack': map arrow carrack skipped",
+   "file": "anim"
+  },
+  {
+   "path": "static[41]",
+   "object": "Head | coracle",
+   "why": "record owner='Head | coracle': map arrow coracle skipped",
+   "file": "anim"
+  },
+  {
+   "path": "static[42]",
+   "object": "Head | coracle",
+   "why": "record owner='Head | coracle': map arrow coracle skipped",
+   "file": "anim"
+  },
+  {
+   "path": "static[45]",
+   "object": "Head | houseboat",
+   "why": "record owner='Head | houseboat': map arrow houseboat skipped",
+   "file": "anim"
+  },
+  {
+   "path": "static[46]",
+   "object": "Head | houseboat",
+   "why": "record owner='Head | houseboat': map arrow houseboat skipped",
+   "file": "anim"
+  },
+  {
+   "path": "static[47]",
+   "object": "Head | hovercraft",
+   "why": "record owner='Head | hovercraft': map arrow hovercraft skipped",
+   "file": "anim"
+  },
+  {
+   "path": "static[48]",
+   "object": "Head | hovercraft",
+   "why": "record owner='Head | hovercraft': map arrow hovercraft skipped",
+   "file": "anim"
+  },
+  {
+   "path": "static[51]",
+   "object": "Head | longship",
+   "why": "record owner='Head | longship': map arrow longship skipped",
+   "file": "anim"
+  },
+  {
+   "path": "static[52]",
+   "object": "Head | longship",
+   "why": "record owner='Head | longship': map arrow longship skipped",
+   "file": "anim"
+  },
+  {
+   "path": "static[55]",
+   "object": "Head | speedboat",
+   "why": "record owner='Head | speedboat': map arrow speedboat skipped",
+   "file": "anim"
+  },
+  {
+   "path": "static[56]",
+   "object": "Head | speedboat",
+   "why": "record owner='Head | speedboat': map arrow speedboat skipped",
+   "file": "anim"
+  },
+  {
+   "path": "static[57]",
+   "object": "Head | trireme",
+   "why": "record owner='Head | trireme': map arrow trireme skipped",
+   "file": "anim"
+  },
+  {
+   "path": "static[58]",
+   "object": "Head | trireme",
+   "why": "record owner='Head | trireme': map arrow trireme skipped",
+   "file": "anim"
+  },
+  {
+   "path": "static[67]",
+   "object": "Length | carrack",
+   "why": "record owner='Length | carrack': map arrow carrack skipped",
+   "file": "anim"
+  },
+  {
+   "path": "static[68]",
+   "object": "Length | carrack",
+   "why": "record owner='Length | carrack': map arrow carrack skipped",
+   "file": "anim"
+  },
+  {
+   "path": "static[69]",
+   "object": "Length | coracle",
+   "why": "record owner='Length | coracle': map arrow coracle skipped",
+   "file": "anim"
+  },
+  {
+   "path": "static[70]",
+   "object": "Length | coracle",
+   "why": "record owner='Length | coracle': map arrow coracle skipped",
+   "file": "anim"
+  },
+  {
+   "path": "static[73]",
+   "object": "Length | houseboat",
+   "why": "record owner='Length | houseboat': map arrow houseboat skipped",
+   "file": "anim"
+  },
+  {
+   "path": "static[74]",
+   "object": "Length | houseboat",
+   "why": "record owner='Length | houseboat': map arrow houseboat skipped",
+   "file": "anim"
+  },
+  {
+   "path": "static[75]",
+   "object": "Length | hovercraft",
+   "why": "record owner='Length | hovercraft': map arrow hovercraft skipped",
+   "file": "anim"
+  },
+  {
+   "path": "static[76]",
+   "object": "Length | hovercraft",
+   "why": "record owner='Length | hovercraft': map arrow hovercraft skipped",
+   "file": "anim"
+  },
+  {
+   "path": "static[79]",
+   "object": "Length | longship",
+   "why": "record owner='Length | longship': map arrow longship skipped",
+   "file": "anim"
+  },
+  {
+   "path": "static[80]",
+   "object": "Length | longship",
+   "why": "record owner='Length | longship': map arrow longship skipped",
+   "file": "anim"
+  },
+  {
+   "path": "static[83]",
+   "object": "Length | speedboat",
+   "why": "record owner='Length | speedboat': map arrow speedboat skipped",
+   "file": "anim"
+  },
+  {
+   "path": "static[84]",
+   "object": "Length | speedboat",
+   "why": "record owner='Length | speedboat': map arrow speedboat skipped",
+   "file": "anim"
+  },
+  {
+   "path": "static[85]",
+   "object": "Length | trireme",
+   "why": "record owner='Length | trireme': map arrow trireme skipped",
+   "file": "anim"
+  },
+  {
+   "path": "static[86]",
+   "object": "Length | trireme",
+   "why": "record owner='Length | trireme': map arrow trireme skipped",
+   "file": "anim"
+  },
+  {
+   "path": "static[90]",
+   "object": "Map | speedboat | line | sheen head",
+   "why": "record owner='Map | speedboat | line | sheen head': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[91]",
+   "object": "Map | speedboat | line | sheen head",
+   "why": "record owner='Map | speedboat | line | sheen head': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[92]",
+   "object": "Map | speedboat | line | sheen shaft 01",
+   "why": "record owner='Map | speedboat | line | sheen shaft 01': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[93]",
+   "object": "Map | speedboat | line | sheen shaft 01",
+   "why": "record owner='Map | speedboat | line | sheen shaft 01': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[94]",
+   "object": "Map | speedboat | line | sheen shaft 02",
+   "why": "record owner='Map | speedboat | line | sheen shaft 02': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[95]",
+   "object": "Map | speedboat | line | sheen shaft 02",
+   "why": "record owner='Map | speedboat | line | sheen shaft 02': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[96]",
+   "object": "Map | speedboat | line | sheen shaft 03",
+   "why": "record owner='Map | speedboat | line | sheen shaft 03': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[97]",
+   "object": "Map | speedboat | line | sheen shaft 03",
+   "why": "record owner='Map | speedboat | line | sheen shaft 03': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[98]",
+   "object": "Map | speedboat | line | sheen shaft 04",
+   "why": "record owner='Map | speedboat | line | sheen shaft 04': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[99]",
+   "object": "Map | speedboat | line | sheen shaft 04",
+   "why": "record owner='Map | speedboat | line | sheen shaft 04': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[100]",
+   "object": "Map | speedboat | line | sheen shaft 05",
+   "why": "record owner='Map | speedboat | line | sheen shaft 05': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[101]",
+   "object": "Map | speedboat | line | sheen shaft 05",
+   "why": "record owner='Map | speedboat | line | sheen shaft 05': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[102]",
+   "object": "Map | speedboat | line | sheen shaft 06",
+   "why": "record owner='Map | speedboat | line | sheen shaft 06': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[103]",
+   "object": "Map | speedboat | line | sheen shaft 06",
+   "why": "record owner='Map | speedboat | line | sheen shaft 06': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[104]",
+   "object": "Map | speedboat | line | sheen shaft 07",
+   "why": "record owner='Map | speedboat | line | sheen shaft 07': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[105]",
+   "object": "Map | speedboat | line | sheen shaft 07",
+   "why": "record owner='Map | speedboat | line | sheen shaft 07': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[106]",
+   "object": "Map | speedboat | line | sheen shaft 08",
+   "why": "record owner='Map | speedboat | line | sheen shaft 08': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[107]",
+   "object": "Map | speedboat | line | sheen shaft 08",
+   "why": "record owner='Map | speedboat | line | sheen shaft 08': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[108]",
+   "object": "Map | speedboat | line | sheen shaft 09",
+   "why": "record owner='Map | speedboat | line | sheen shaft 09': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[109]",
+   "object": "Map | speedboat | line | sheen shaft 09",
+   "why": "record owner='Map | speedboat | line | sheen shaft 09': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[110]",
+   "object": "Map | speedboat | line | sheen shaft 10",
+   "why": "record owner='Map | speedboat | line | sheen shaft 10': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[111]",
+   "object": "Map | speedboat | line | sheen shaft 10",
+   "why": "record owner='Map | speedboat | line | sheen shaft 10': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[112]",
+   "object": "Map | speedboat | line | sheen shaft 11",
+   "why": "record owner='Map | speedboat | line | sheen shaft 11': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[113]",
+   "object": "Map | speedboat | line | sheen shaft 11",
+   "why": "record owner='Map | speedboat | line | sheen shaft 11': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[114]",
+   "object": "Map | speedboat | line | sheen shaft 12",
+   "why": "record owner='Map | speedboat | line | sheen shaft 12': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[115]",
+   "object": "Map | speedboat | line | sheen shaft 12",
+   "why": "record owner='Map | speedboat | line | sheen shaft 12': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[116]",
+   "object": "Map | speedboat | line | sheen shaft 13",
+   "why": "record owner='Map | speedboat | line | sheen shaft 13': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[117]",
+   "object": "Map | speedboat | line | sheen shaft 13",
+   "why": "record owner='Map | speedboat | line | sheen shaft 13': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[118]",
+   "object": "Map | speedboat | line | sheen shaft 14",
+   "why": "record owner='Map | speedboat | line | sheen shaft 14': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[119]",
+   "object": "Map | speedboat | line | sheen shaft 14",
+   "why": "record owner='Map | speedboat | line | sheen shaft 14': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[120]",
+   "object": "Map | speedboat | line | sheen shaft 15",
+   "why": "record owner='Map | speedboat | line | sheen shaft 15': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[121]",
+   "object": "Map | speedboat | line | sheen shaft 15",
+   "why": "record owner='Map | speedboat | line | sheen shaft 15': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[122]",
+   "object": "Map | speedboat | line | sheen shaft 16",
+   "why": "record owner='Map | speedboat | line | sheen shaft 16': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[123]",
+   "object": "Map | speedboat | line | sheen shaft 16",
+   "why": "record owner='Map | speedboat | line | sheen shaft 16': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[124]",
+   "object": "Map | speedboat | line | sheen shaft 17",
+   "why": "record owner='Map | speedboat | line | sheen shaft 17': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[125]",
+   "object": "Map | speedboat | line | sheen shaft 17",
+   "why": "record owner='Map | speedboat | line | sheen shaft 17': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[126]",
+   "object": "Map | speedboat | line | sheen shaft 18",
+   "why": "record owner='Map | speedboat | line | sheen shaft 18': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[127]",
+   "object": "Map | speedboat | line | sheen shaft 18",
+   "why": "record owner='Map | speedboat | line | sheen shaft 18': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[128]",
+   "object": "Map | speedboat | line | sheen shaft 19",
+   "why": "record owner='Map | speedboat | line | sheen shaft 19': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[129]",
+   "object": "Map | speedboat | line | sheen shaft 19",
+   "why": "record owner='Map | speedboat | line | sheen shaft 19': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[130]",
+   "object": "Map | speedboat | line | sheen shaft 20",
+   "why": "record owner='Map | speedboat | line | sheen shaft 20': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[131]",
+   "object": "Map | speedboat | line | sheen shaft 20",
+   "why": "record owner='Map | speedboat | line | sheen shaft 20': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[132]",
+   "object": "Map | speedboat | line | sheen shaft 21",
+   "why": "record owner='Map | speedboat | line | sheen shaft 21': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[133]",
+   "object": "Map | speedboat | line | sheen shaft 21",
+   "why": "record owner='Map | speedboat | line | sheen shaft 21': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[134]",
+   "object": "Map | speedboat | line | sheen shaft 22",
+   "why": "record owner='Map | speedboat | line | sheen shaft 22': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[135]",
+   "object": "Map | speedboat | line | sheen shaft 22",
+   "why": "record owner='Map | speedboat | line | sheen shaft 22': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[136]",
+   "object": "Map | speedboat | line | sheen shaft 23",
+   "why": "record owner='Map | speedboat | line | sheen shaft 23': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[137]",
+   "object": "Map | speedboat | line | sheen shaft 23",
+   "why": "record owner='Map | speedboat | line | sheen shaft 23': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[138]",
+   "object": "Map | speedboat | line | sheen shaft 24",
+   "why": "record owner='Map | speedboat | line | sheen shaft 24': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[139]",
+   "object": "Map | speedboat | line | sheen shaft 24",
+   "why": "record owner='Map | speedboat | line | sheen shaft 24': material only of unbuilt speedboat",
+   "file": "anim"
+  },
+  {
+   "path": "static[170]",
+   "object": "Map | hovercraft | head honey W4b",
+   "why": "record owner='Map | hovercraft | head honey W4b': material only of unbuilt hovercraft",
+   "file": "anim"
+  },
+  {
+   "path": "static[171]",
+   "object": "Map | hovercraft | head honey W4b",
+   "why": "record owner='Map | hovercraft | head honey W4b': material only of unbuilt hovercraft",
+   "file": "anim"
+  },
+  {
+   "path": "static[404]",
+   "object": "Vector | speedboat",
+   "why": "record owner='Vector | speedboat': map arrow speedboat skipped",
+   "file": "anim"
+  },
+  {
+   "path": "static[405]",
+   "object": "Vector | speedboat",
+   "why": "record owner='Vector | speedboat': map arrow speedboat skipped",
+   "file": "anim"
+  },
+  {
+   "path": "differences[2].objects[0]",
+   "object": "B035 | Copper line",
+   "why": "leader B035 | Copper line skipped",
+   "file": "intended-differences"
+  },
+  {
+   "path": "differences[2].objects[1]",
+   "object": "Leader thread | houseboat",
+   "why": "leader Leader thread | houseboat skipped",
+   "file": "intended-differences"
+  },
+  {
+   "path": "differences[2]",
+   "object": null,
+   "why": "every member of ['objects'] unbuilt",
+   "file": "intended-differences"
+  },
+  {
+   "path": "differences[3].objects[0]",
+   "object": "B035 | Copper line",
+   "why": "leader B035 | Copper line skipped",
+   "file": "intended-differences"
+  },
+  {
+   "path": "differences[3].objects[1]",
+   "object": "Leader thread | carrack",
+   "why": "leader Leader thread | carrack skipped",
+   "file": "intended-differences"
+  },
+  {
+   "path": "differences[3].objects[2]",
+   "object": "Leader thread | houseboat",
+   "why": "leader Leader thread | houseboat skipped",
+   "file": "intended-differences"
+  },
+  {
+   "path": "differences[4].objects[1]",
+   "object": "Head | carrack",
+   "why": "map arrow carrack skipped",
+   "file": "intended-differences"
+  },
+  {
+   "path": "differences[4].objects[2]",
+   "object": "Head | coracle",
+   "why": "map arrow coracle skipped",
+   "file": "intended-differences"
+  },
+  {
+   "path": "differences[4].objects[4]",
+   "object": "Head | houseboat",
+   "why": "map arrow houseboat skipped",
+   "file": "intended-differences"
+  },
+  {
+   "path": "differences[4].objects[5]",
+   "object": "Head | hovercraft",
+   "why": "map arrow hovercraft skipped",
+   "file": "intended-differences"
+  },
+  {
+   "path": "differences[4].objects[7]",
+   "object": "Head | longship",
+   "why": "map arrow longship skipped",
+   "file": "intended-differences"
+  },
+  {
+   "path": "differences[4].objects[9]",
+   "object": "Head | speedboat",
+   "why": "map arrow speedboat skipped",
+   "file": "intended-differences"
+  },
+  {
+   "path": "differences[4].objects[10]",
+   "object": "Head | trireme",
+   "why": "map arrow trireme skipped",
+   "file": "intended-differences"
+  },
+  {
+   "path": "differences[4].objects[13]",
+   "object": "Vector | carrack",
+   "why": "map arrow carrack skipped",
+   "file": "intended-differences"
+  },
+  {
+   "path": "differences[4].objects[14]",
+   "object": "Vector | coracle",
+   "why": "map arrow coracle skipped",
+   "file": "intended-differences"
+  },
+  {
+   "path": "differences[4].objects[16]",
+   "object": "Vector | houseboat",
+   "why": "map arrow houseboat skipped",
+   "file": "intended-differences"
+  },
+  {
+   "path": "differences[4].objects[17]",
+   "object": "Vector | hovercraft",
+   "why": "map arrow hovercraft skipped",
+   "file": "intended-differences"
+  },
+  {
+   "path": "differences[4].objects[19]",
+   "object": "Vector | longship",
+   "why": "map arrow longship skipped",
+   "file": "intended-differences"
+  },
+  {
+   "path": "differences[4].objects[21]",
+   "object": "Vector | speedboat",
+   "why": "map arrow speedboat skipped",
+   "file": "intended-differences"
+  },
+  {
+   "path": "differences[4].objects[22]",
+   "object": "Vector | trireme",
+   "why": "map arrow trireme skipped",
+   "file": "intended-differences"
+  },
+  {
+   "path": "differences[11].objects[0]",
+   "object": "Leader thread | carrack",
+   "why": "leader Leader thread | carrack skipped",
+   "file": "intended-differences"
+  },
+  {
+   "path": "differences[11].objects[1]",
+   "object": "Leader thread | houseboat",
+   "why": "leader Leader thread | houseboat skipped",
+   "file": "intended-differences"
+  },
+  {
+   "path": "differences[11].objects[2]",
+   "object": "B035 | Copper line",
+   "why": "leader B035 | Copper line skipped",
+   "file": "intended-differences"
+  },
+  {
+   "path": "differences[11]",
+   "object": null,
+   "why": "every member of ['objects'] unbuilt",
+   "file": "intended-differences"
+  },
+  {
+   "path": "params[0]",
+   "object": "Map | speedboat | line | sheen head",
+   "why": "record owner='Map | speedboat | line | sheen head': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[1]",
+   "object": "Map | speedboat | line | sheen head",
+   "why": "record owner='Map | speedboat | line | sheen head': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[2]",
+   "object": "Map | speedboat | line | sheen head",
+   "why": "record owner='Map | speedboat | line | sheen head': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[3]",
+   "object": "Map | speedboat | line | sheen head",
+   "why": "record owner='Map | speedboat | line | sheen head': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[4]",
+   "object": "Map | speedboat | line | sheen head",
+   "why": "record owner='Map | speedboat | line | sheen head': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[5]",
+   "object": "Map | speedboat | line | sheen head",
+   "why": "record owner='Map | speedboat | line | sheen head': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[6]",
+   "object": "Map | speedboat | line | sheen head",
+   "why": "record owner='Map | speedboat | line | sheen head': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[7]",
+   "object": "Map | speedboat | line | sheen shaft 01",
+   "why": "record owner='Map | speedboat | line | sheen shaft 01': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[8]",
+   "object": "Map | speedboat | line | sheen shaft 01",
+   "why": "record owner='Map | speedboat | line | sheen shaft 01': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[9]",
+   "object": "Map | speedboat | line | sheen shaft 01",
+   "why": "record owner='Map | speedboat | line | sheen shaft 01': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[10]",
+   "object": "Map | speedboat | line | sheen shaft 01",
+   "why": "record owner='Map | speedboat | line | sheen shaft 01': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[11]",
+   "object": "Map | speedboat | line | sheen shaft 01",
+   "why": "record owner='Map | speedboat | line | sheen shaft 01': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[12]",
+   "object": "Map | speedboat | line | sheen shaft 01",
+   "why": "record owner='Map | speedboat | line | sheen shaft 01': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[13]",
+   "object": "Map | speedboat | line | sheen shaft 01",
+   "why": "record owner='Map | speedboat | line | sheen shaft 01': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[14]",
+   "object": "Map | speedboat | line | sheen shaft 02",
+   "why": "record owner='Map | speedboat | line | sheen shaft 02': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[15]",
+   "object": "Map | speedboat | line | sheen shaft 02",
+   "why": "record owner='Map | speedboat | line | sheen shaft 02': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[16]",
+   "object": "Map | speedboat | line | sheen shaft 02",
+   "why": "record owner='Map | speedboat | line | sheen shaft 02': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[17]",
+   "object": "Map | speedboat | line | sheen shaft 02",
+   "why": "record owner='Map | speedboat | line | sheen shaft 02': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[18]",
+   "object": "Map | speedboat | line | sheen shaft 02",
+   "why": "record owner='Map | speedboat | line | sheen shaft 02': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[19]",
+   "object": "Map | speedboat | line | sheen shaft 02",
+   "why": "record owner='Map | speedboat | line | sheen shaft 02': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[20]",
+   "object": "Map | speedboat | line | sheen shaft 02",
+   "why": "record owner='Map | speedboat | line | sheen shaft 02': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[21]",
+   "object": "Map | speedboat | line | sheen shaft 03",
+   "why": "record owner='Map | speedboat | line | sheen shaft 03': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[22]",
+   "object": "Map | speedboat | line | sheen shaft 03",
+   "why": "record owner='Map | speedboat | line | sheen shaft 03': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[23]",
+   "object": "Map | speedboat | line | sheen shaft 03",
+   "why": "record owner='Map | speedboat | line | sheen shaft 03': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[24]",
+   "object": "Map | speedboat | line | sheen shaft 03",
+   "why": "record owner='Map | speedboat | line | sheen shaft 03': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[25]",
+   "object": "Map | speedboat | line | sheen shaft 03",
+   "why": "record owner='Map | speedboat | line | sheen shaft 03': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[26]",
+   "object": "Map | speedboat | line | sheen shaft 03",
+   "why": "record owner='Map | speedboat | line | sheen shaft 03': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[27]",
+   "object": "Map | speedboat | line | sheen shaft 03",
+   "why": "record owner='Map | speedboat | line | sheen shaft 03': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[28]",
+   "object": "Map | speedboat | line | sheen shaft 04",
+   "why": "record owner='Map | speedboat | line | sheen shaft 04': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[29]",
+   "object": "Map | speedboat | line | sheen shaft 04",
+   "why": "record owner='Map | speedboat | line | sheen shaft 04': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[30]",
+   "object": "Map | speedboat | line | sheen shaft 04",
+   "why": "record owner='Map | speedboat | line | sheen shaft 04': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[31]",
+   "object": "Map | speedboat | line | sheen shaft 04",
+   "why": "record owner='Map | speedboat | line | sheen shaft 04': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[32]",
+   "object": "Map | speedboat | line | sheen shaft 04",
+   "why": "record owner='Map | speedboat | line | sheen shaft 04': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[33]",
+   "object": "Map | speedboat | line | sheen shaft 04",
+   "why": "record owner='Map | speedboat | line | sheen shaft 04': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[34]",
+   "object": "Map | speedboat | line | sheen shaft 04",
+   "why": "record owner='Map | speedboat | line | sheen shaft 04': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[35]",
+   "object": "Map | speedboat | line | sheen shaft 05",
+   "why": "record owner='Map | speedboat | line | sheen shaft 05': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[36]",
+   "object": "Map | speedboat | line | sheen shaft 05",
+   "why": "record owner='Map | speedboat | line | sheen shaft 05': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[37]",
+   "object": "Map | speedboat | line | sheen shaft 05",
+   "why": "record owner='Map | speedboat | line | sheen shaft 05': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[38]",
+   "object": "Map | speedboat | line | sheen shaft 05",
+   "why": "record owner='Map | speedboat | line | sheen shaft 05': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[39]",
+   "object": "Map | speedboat | line | sheen shaft 05",
+   "why": "record owner='Map | speedboat | line | sheen shaft 05': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[40]",
+   "object": "Map | speedboat | line | sheen shaft 05",
+   "why": "record owner='Map | speedboat | line | sheen shaft 05': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[41]",
+   "object": "Map | speedboat | line | sheen shaft 05",
+   "why": "record owner='Map | speedboat | line | sheen shaft 05': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[42]",
+   "object": "Map | speedboat | line | sheen shaft 06",
+   "why": "record owner='Map | speedboat | line | sheen shaft 06': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[43]",
+   "object": "Map | speedboat | line | sheen shaft 06",
+   "why": "record owner='Map | speedboat | line | sheen shaft 06': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[44]",
+   "object": "Map | speedboat | line | sheen shaft 06",
+   "why": "record owner='Map | speedboat | line | sheen shaft 06': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[45]",
+   "object": "Map | speedboat | line | sheen shaft 06",
+   "why": "record owner='Map | speedboat | line | sheen shaft 06': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[46]",
+   "object": "Map | speedboat | line | sheen shaft 06",
+   "why": "record owner='Map | speedboat | line | sheen shaft 06': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[47]",
+   "object": "Map | speedboat | line | sheen shaft 06",
+   "why": "record owner='Map | speedboat | line | sheen shaft 06': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[48]",
+   "object": "Map | speedboat | line | sheen shaft 06",
+   "why": "record owner='Map | speedboat | line | sheen shaft 06': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[49]",
+   "object": "Map | speedboat | line | sheen shaft 07",
+   "why": "record owner='Map | speedboat | line | sheen shaft 07': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[50]",
+   "object": "Map | speedboat | line | sheen shaft 07",
+   "why": "record owner='Map | speedboat | line | sheen shaft 07': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[51]",
+   "object": "Map | speedboat | line | sheen shaft 07",
+   "why": "record owner='Map | speedboat | line | sheen shaft 07': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[52]",
+   "object": "Map | speedboat | line | sheen shaft 07",
+   "why": "record owner='Map | speedboat | line | sheen shaft 07': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[53]",
+   "object": "Map | speedboat | line | sheen shaft 07",
+   "why": "record owner='Map | speedboat | line | sheen shaft 07': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[54]",
+   "object": "Map | speedboat | line | sheen shaft 07",
+   "why": "record owner='Map | speedboat | line | sheen shaft 07': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[55]",
+   "object": "Map | speedboat | line | sheen shaft 07",
+   "why": "record owner='Map | speedboat | line | sheen shaft 07': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[56]",
+   "object": "Map | speedboat | line | sheen shaft 08",
+   "why": "record owner='Map | speedboat | line | sheen shaft 08': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[57]",
+   "object": "Map | speedboat | line | sheen shaft 08",
+   "why": "record owner='Map | speedboat | line | sheen shaft 08': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[58]",
+   "object": "Map | speedboat | line | sheen shaft 08",
+   "why": "record owner='Map | speedboat | line | sheen shaft 08': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[59]",
+   "object": "Map | speedboat | line | sheen shaft 08",
+   "why": "record owner='Map | speedboat | line | sheen shaft 08': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[60]",
+   "object": "Map | speedboat | line | sheen shaft 08",
+   "why": "record owner='Map | speedboat | line | sheen shaft 08': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[61]",
+   "object": "Map | speedboat | line | sheen shaft 08",
+   "why": "record owner='Map | speedboat | line | sheen shaft 08': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[62]",
+   "object": "Map | speedboat | line | sheen shaft 08",
+   "why": "record owner='Map | speedboat | line | sheen shaft 08': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[63]",
+   "object": "Map | speedboat | line | sheen shaft 09",
+   "why": "record owner='Map | speedboat | line | sheen shaft 09': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[64]",
+   "object": "Map | speedboat | line | sheen shaft 09",
+   "why": "record owner='Map | speedboat | line | sheen shaft 09': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[65]",
+   "object": "Map | speedboat | line | sheen shaft 09",
+   "why": "record owner='Map | speedboat | line | sheen shaft 09': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[66]",
+   "object": "Map | speedboat | line | sheen shaft 09",
+   "why": "record owner='Map | speedboat | line | sheen shaft 09': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[67]",
+   "object": "Map | speedboat | line | sheen shaft 09",
+   "why": "record owner='Map | speedboat | line | sheen shaft 09': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[68]",
+   "object": "Map | speedboat | line | sheen shaft 09",
+   "why": "record owner='Map | speedboat | line | sheen shaft 09': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[69]",
+   "object": "Map | speedboat | line | sheen shaft 09",
+   "why": "record owner='Map | speedboat | line | sheen shaft 09': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[70]",
+   "object": "Map | speedboat | line | sheen shaft 10",
+   "why": "record owner='Map | speedboat | line | sheen shaft 10': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[71]",
+   "object": "Map | speedboat | line | sheen shaft 10",
+   "why": "record owner='Map | speedboat | line | sheen shaft 10': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[72]",
+   "object": "Map | speedboat | line | sheen shaft 10",
+   "why": "record owner='Map | speedboat | line | sheen shaft 10': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[73]",
+   "object": "Map | speedboat | line | sheen shaft 10",
+   "why": "record owner='Map | speedboat | line | sheen shaft 10': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[74]",
+   "object": "Map | speedboat | line | sheen shaft 10",
+   "why": "record owner='Map | speedboat | line | sheen shaft 10': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[75]",
+   "object": "Map | speedboat | line | sheen shaft 10",
+   "why": "record owner='Map | speedboat | line | sheen shaft 10': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[76]",
+   "object": "Map | speedboat | line | sheen shaft 10",
+   "why": "record owner='Map | speedboat | line | sheen shaft 10': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[77]",
+   "object": "Map | speedboat | line | sheen shaft 11",
+   "why": "record owner='Map | speedboat | line | sheen shaft 11': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[78]",
+   "object": "Map | speedboat | line | sheen shaft 11",
+   "why": "record owner='Map | speedboat | line | sheen shaft 11': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[79]",
+   "object": "Map | speedboat | line | sheen shaft 11",
+   "why": "record owner='Map | speedboat | line | sheen shaft 11': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[80]",
+   "object": "Map | speedboat | line | sheen shaft 11",
+   "why": "record owner='Map | speedboat | line | sheen shaft 11': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[81]",
+   "object": "Map | speedboat | line | sheen shaft 11",
+   "why": "record owner='Map | speedboat | line | sheen shaft 11': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[82]",
+   "object": "Map | speedboat | line | sheen shaft 11",
+   "why": "record owner='Map | speedboat | line | sheen shaft 11': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[83]",
+   "object": "Map | speedboat | line | sheen shaft 11",
+   "why": "record owner='Map | speedboat | line | sheen shaft 11': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[84]",
+   "object": "Map | speedboat | line | sheen shaft 12",
+   "why": "record owner='Map | speedboat | line | sheen shaft 12': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[85]",
+   "object": "Map | speedboat | line | sheen shaft 12",
+   "why": "record owner='Map | speedboat | line | sheen shaft 12': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[86]",
+   "object": "Map | speedboat | line | sheen shaft 12",
+   "why": "record owner='Map | speedboat | line | sheen shaft 12': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[87]",
+   "object": "Map | speedboat | line | sheen shaft 12",
+   "why": "record owner='Map | speedboat | line | sheen shaft 12': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[88]",
+   "object": "Map | speedboat | line | sheen shaft 12",
+   "why": "record owner='Map | speedboat | line | sheen shaft 12': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[89]",
+   "object": "Map | speedboat | line | sheen shaft 12",
+   "why": "record owner='Map | speedboat | line | sheen shaft 12': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[90]",
+   "object": "Map | speedboat | line | sheen shaft 12",
+   "why": "record owner='Map | speedboat | line | sheen shaft 12': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[91]",
+   "object": "Map | speedboat | line | sheen shaft 13",
+   "why": "record owner='Map | speedboat | line | sheen shaft 13': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[92]",
+   "object": "Map | speedboat | line | sheen shaft 13",
+   "why": "record owner='Map | speedboat | line | sheen shaft 13': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[93]",
+   "object": "Map | speedboat | line | sheen shaft 13",
+   "why": "record owner='Map | speedboat | line | sheen shaft 13': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[94]",
+   "object": "Map | speedboat | line | sheen shaft 13",
+   "why": "record owner='Map | speedboat | line | sheen shaft 13': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[95]",
+   "object": "Map | speedboat | line | sheen shaft 13",
+   "why": "record owner='Map | speedboat | line | sheen shaft 13': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[96]",
+   "object": "Map | speedboat | line | sheen shaft 13",
+   "why": "record owner='Map | speedboat | line | sheen shaft 13': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[97]",
+   "object": "Map | speedboat | line | sheen shaft 13",
+   "why": "record owner='Map | speedboat | line | sheen shaft 13': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[98]",
+   "object": "Map | speedboat | line | sheen shaft 14",
+   "why": "record owner='Map | speedboat | line | sheen shaft 14': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[99]",
+   "object": "Map | speedboat | line | sheen shaft 14",
+   "why": "record owner='Map | speedboat | line | sheen shaft 14': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[100]",
+   "object": "Map | speedboat | line | sheen shaft 14",
+   "why": "record owner='Map | speedboat | line | sheen shaft 14': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[101]",
+   "object": "Map | speedboat | line | sheen shaft 14",
+   "why": "record owner='Map | speedboat | line | sheen shaft 14': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[102]",
+   "object": "Map | speedboat | line | sheen shaft 14",
+   "why": "record owner='Map | speedboat | line | sheen shaft 14': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[103]",
+   "object": "Map | speedboat | line | sheen shaft 14",
+   "why": "record owner='Map | speedboat | line | sheen shaft 14': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[104]",
+   "object": "Map | speedboat | line | sheen shaft 14",
+   "why": "record owner='Map | speedboat | line | sheen shaft 14': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[105]",
+   "object": "Map | speedboat | line | sheen shaft 15",
+   "why": "record owner='Map | speedboat | line | sheen shaft 15': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[106]",
+   "object": "Map | speedboat | line | sheen shaft 15",
+   "why": "record owner='Map | speedboat | line | sheen shaft 15': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[107]",
+   "object": "Map | speedboat | line | sheen shaft 15",
+   "why": "record owner='Map | speedboat | line | sheen shaft 15': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[108]",
+   "object": "Map | speedboat | line | sheen shaft 15",
+   "why": "record owner='Map | speedboat | line | sheen shaft 15': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[109]",
+   "object": "Map | speedboat | line | sheen shaft 15",
+   "why": "record owner='Map | speedboat | line | sheen shaft 15': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[110]",
+   "object": "Map | speedboat | line | sheen shaft 15",
+   "why": "record owner='Map | speedboat | line | sheen shaft 15': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[111]",
+   "object": "Map | speedboat | line | sheen shaft 15",
+   "why": "record owner='Map | speedboat | line | sheen shaft 15': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[112]",
+   "object": "Map | speedboat | line | sheen shaft 16",
+   "why": "record owner='Map | speedboat | line | sheen shaft 16': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[113]",
+   "object": "Map | speedboat | line | sheen shaft 16",
+   "why": "record owner='Map | speedboat | line | sheen shaft 16': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[114]",
+   "object": "Map | speedboat | line | sheen shaft 16",
+   "why": "record owner='Map | speedboat | line | sheen shaft 16': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[115]",
+   "object": "Map | speedboat | line | sheen shaft 16",
+   "why": "record owner='Map | speedboat | line | sheen shaft 16': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[116]",
+   "object": "Map | speedboat | line | sheen shaft 16",
+   "why": "record owner='Map | speedboat | line | sheen shaft 16': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[117]",
+   "object": "Map | speedboat | line | sheen shaft 16",
+   "why": "record owner='Map | speedboat | line | sheen shaft 16': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[118]",
+   "object": "Map | speedboat | line | sheen shaft 16",
+   "why": "record owner='Map | speedboat | line | sheen shaft 16': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[119]",
+   "object": "Map | speedboat | line | sheen shaft 17",
+   "why": "record owner='Map | speedboat | line | sheen shaft 17': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[120]",
+   "object": "Map | speedboat | line | sheen shaft 17",
+   "why": "record owner='Map | speedboat | line | sheen shaft 17': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[121]",
+   "object": "Map | speedboat | line | sheen shaft 17",
+   "why": "record owner='Map | speedboat | line | sheen shaft 17': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[122]",
+   "object": "Map | speedboat | line | sheen shaft 17",
+   "why": "record owner='Map | speedboat | line | sheen shaft 17': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[123]",
+   "object": "Map | speedboat | line | sheen shaft 17",
+   "why": "record owner='Map | speedboat | line | sheen shaft 17': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[124]",
+   "object": "Map | speedboat | line | sheen shaft 17",
+   "why": "record owner='Map | speedboat | line | sheen shaft 17': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[125]",
+   "object": "Map | speedboat | line | sheen shaft 17",
+   "why": "record owner='Map | speedboat | line | sheen shaft 17': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[126]",
+   "object": "Map | speedboat | line | sheen shaft 18",
+   "why": "record owner='Map | speedboat | line | sheen shaft 18': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[127]",
+   "object": "Map | speedboat | line | sheen shaft 18",
+   "why": "record owner='Map | speedboat | line | sheen shaft 18': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[128]",
+   "object": "Map | speedboat | line | sheen shaft 18",
+   "why": "record owner='Map | speedboat | line | sheen shaft 18': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[129]",
+   "object": "Map | speedboat | line | sheen shaft 18",
+   "why": "record owner='Map | speedboat | line | sheen shaft 18': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[130]",
+   "object": "Map | speedboat | line | sheen shaft 18",
+   "why": "record owner='Map | speedboat | line | sheen shaft 18': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[131]",
+   "object": "Map | speedboat | line | sheen shaft 18",
+   "why": "record owner='Map | speedboat | line | sheen shaft 18': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[132]",
+   "object": "Map | speedboat | line | sheen shaft 18",
+   "why": "record owner='Map | speedboat | line | sheen shaft 18': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[133]",
+   "object": "Map | speedboat | line | sheen shaft 19",
+   "why": "record owner='Map | speedboat | line | sheen shaft 19': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[134]",
+   "object": "Map | speedboat | line | sheen shaft 19",
+   "why": "record owner='Map | speedboat | line | sheen shaft 19': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[135]",
+   "object": "Map | speedboat | line | sheen shaft 19",
+   "why": "record owner='Map | speedboat | line | sheen shaft 19': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[136]",
+   "object": "Map | speedboat | line | sheen shaft 19",
+   "why": "record owner='Map | speedboat | line | sheen shaft 19': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[137]",
+   "object": "Map | speedboat | line | sheen shaft 19",
+   "why": "record owner='Map | speedboat | line | sheen shaft 19': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[138]",
+   "object": "Map | speedboat | line | sheen shaft 19",
+   "why": "record owner='Map | speedboat | line | sheen shaft 19': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[139]",
+   "object": "Map | speedboat | line | sheen shaft 19",
+   "why": "record owner='Map | speedboat | line | sheen shaft 19': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[140]",
+   "object": "Map | speedboat | line | sheen shaft 20",
+   "why": "record owner='Map | speedboat | line | sheen shaft 20': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[141]",
+   "object": "Map | speedboat | line | sheen shaft 20",
+   "why": "record owner='Map | speedboat | line | sheen shaft 20': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[142]",
+   "object": "Map | speedboat | line | sheen shaft 20",
+   "why": "record owner='Map | speedboat | line | sheen shaft 20': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[143]",
+   "object": "Map | speedboat | line | sheen shaft 20",
+   "why": "record owner='Map | speedboat | line | sheen shaft 20': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[144]",
+   "object": "Map | speedboat | line | sheen shaft 20",
+   "why": "record owner='Map | speedboat | line | sheen shaft 20': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[145]",
+   "object": "Map | speedboat | line | sheen shaft 20",
+   "why": "record owner='Map | speedboat | line | sheen shaft 20': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[146]",
+   "object": "Map | speedboat | line | sheen shaft 20",
+   "why": "record owner='Map | speedboat | line | sheen shaft 20': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[147]",
+   "object": "Map | speedboat | line | sheen shaft 21",
+   "why": "record owner='Map | speedboat | line | sheen shaft 21': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[148]",
+   "object": "Map | speedboat | line | sheen shaft 21",
+   "why": "record owner='Map | speedboat | line | sheen shaft 21': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[149]",
+   "object": "Map | speedboat | line | sheen shaft 21",
+   "why": "record owner='Map | speedboat | line | sheen shaft 21': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[150]",
+   "object": "Map | speedboat | line | sheen shaft 21",
+   "why": "record owner='Map | speedboat | line | sheen shaft 21': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[151]",
+   "object": "Map | speedboat | line | sheen shaft 21",
+   "why": "record owner='Map | speedboat | line | sheen shaft 21': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[152]",
+   "object": "Map | speedboat | line | sheen shaft 21",
+   "why": "record owner='Map | speedboat | line | sheen shaft 21': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[153]",
+   "object": "Map | speedboat | line | sheen shaft 21",
+   "why": "record owner='Map | speedboat | line | sheen shaft 21': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[154]",
+   "object": "Map | speedboat | line | sheen shaft 22",
+   "why": "record owner='Map | speedboat | line | sheen shaft 22': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[155]",
+   "object": "Map | speedboat | line | sheen shaft 22",
+   "why": "record owner='Map | speedboat | line | sheen shaft 22': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[156]",
+   "object": "Map | speedboat | line | sheen shaft 22",
+   "why": "record owner='Map | speedboat | line | sheen shaft 22': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[157]",
+   "object": "Map | speedboat | line | sheen shaft 22",
+   "why": "record owner='Map | speedboat | line | sheen shaft 22': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[158]",
+   "object": "Map | speedboat | line | sheen shaft 22",
+   "why": "record owner='Map | speedboat | line | sheen shaft 22': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[159]",
+   "object": "Map | speedboat | line | sheen shaft 22",
+   "why": "record owner='Map | speedboat | line | sheen shaft 22': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[160]",
+   "object": "Map | speedboat | line | sheen shaft 22",
+   "why": "record owner='Map | speedboat | line | sheen shaft 22': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[161]",
+   "object": "Map | speedboat | line | sheen shaft 23",
+   "why": "record owner='Map | speedboat | line | sheen shaft 23': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[162]",
+   "object": "Map | speedboat | line | sheen shaft 23",
+   "why": "record owner='Map | speedboat | line | sheen shaft 23': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[163]",
+   "object": "Map | speedboat | line | sheen shaft 23",
+   "why": "record owner='Map | speedboat | line | sheen shaft 23': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[164]",
+   "object": "Map | speedboat | line | sheen shaft 23",
+   "why": "record owner='Map | speedboat | line | sheen shaft 23': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[165]",
+   "object": "Map | speedboat | line | sheen shaft 23",
+   "why": "record owner='Map | speedboat | line | sheen shaft 23': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[166]",
+   "object": "Map | speedboat | line | sheen shaft 23",
+   "why": "record owner='Map | speedboat | line | sheen shaft 23': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[167]",
+   "object": "Map | speedboat | line | sheen shaft 23",
+   "why": "record owner='Map | speedboat | line | sheen shaft 23': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[168]",
+   "object": "Map | speedboat | line | sheen shaft 24",
+   "why": "record owner='Map | speedboat | line | sheen shaft 24': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[169]",
+   "object": "Map | speedboat | line | sheen shaft 24",
+   "why": "record owner='Map | speedboat | line | sheen shaft 24': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[170]",
+   "object": "Map | speedboat | line | sheen shaft 24",
+   "why": "record owner='Map | speedboat | line | sheen shaft 24': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[171]",
+   "object": "Map | speedboat | line | sheen shaft 24",
+   "why": "record owner='Map | speedboat | line | sheen shaft 24': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[172]",
+   "object": "Map | speedboat | line | sheen shaft 24",
+   "why": "record owner='Map | speedboat | line | sheen shaft 24': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[173]",
+   "object": "Map | speedboat | line | sheen shaft 24",
+   "why": "record owner='Map | speedboat | line | sheen shaft 24': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[174]",
+   "object": "Map | speedboat | line | sheen shaft 24",
+   "why": "record owner='Map | speedboat | line | sheen shaft 24': material only of unbuilt speedboat",
+   "file": "look"
+  },
+  {
+   "path": "params[193]",
+   "object": "Map | hovercraft | head honey W4b",
+   "why": "record owner='Map | hovercraft | head honey W4b': material only of unbuilt hovercraft",
+   "file": "look"
+  },
+  {
+   "path": "params[194]",
+   "object": "Map | hovercraft | head honey W4b",
+   "why": "record owner='Map | hovercraft | head honey W4b': material only of unbuilt hovercraft",
+   "file": "look"
+  },
+  {
+   "path": "params[195]",
+   "object": "Map | hovercraft | head honey W4b",
+   "why": "record owner='Map | hovercraft | head honey W4b': material only of unbuilt hovercraft",
+   "file": "look"
+  },
+  {
+   "path": "params[196]",
+   "object": "Map | hovercraft | head honey W4b",
+   "why": "record owner='Map | hovercraft | head honey W4b': material only of unbuilt hovercraft",
+   "file": "look"
+  },
+  {
+   "path": "params[197]",
+   "object": "Map | hovercraft | head honey W4b",
+   "why": "record owner='Map | hovercraft | head honey W4b': material only of unbuilt hovercraft",
+   "file": "look"
+  },
+  {
+   "path": "params[198]",
+   "object": "Map | hovercraft | head honey W4b",
+   "why": "record owner='Map | hovercraft | head honey W4b': material only of unbuilt hovercraft",
+   "file": "look"
+  },
+  {
+   "path": "objects.Arrowhead | coracle",
+   "object": "Arrowhead | coracle",
+   "why": "map arrow coracle skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Arrowhead | longship",
+   "object": "Arrowhead | longship",
+   "why": "map arrow longship skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Arrowhead | trireme",
+   "object": "Arrowhead | trireme",
+   "why": "map arrow trireme skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Arrowhead | carrack",
+   "object": "Arrowhead | carrack",
+   "why": "map arrow carrack skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Arrowhead | hovercraft",
+   "object": "Arrowhead | hovercraft",
+   "why": "map arrow hovercraft skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Arrowhead | houseboat",
+   "object": "Arrowhead | houseboat",
+   "why": "map arrow houseboat skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Arrowhead | speedboat",
+   "object": "Arrowhead | speedboat",
+   "why": "map arrow speedboat skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.B035 | Copper line",
+   "object": "B035 | Copper line",
+   "why": "leader B035 | Copper line skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Head | carrack",
+   "object": "Head | carrack",
+   "why": "map arrow carrack skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Head | coracle",
+   "object": "Head | coracle",
+   "why": "map arrow coracle skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Head | houseboat",
+   "object": "Head | houseboat",
+   "why": "map arrow houseboat skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Head | hovercraft",
+   "object": "Head | hovercraft",
+   "why": "map arrow hovercraft skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Head | longship",
+   "object": "Head | longship",
+   "why": "map arrow longship skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Head | speedboat",
+   "object": "Head | speedboat",
+   "why": "map arrow speedboat skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Head | trireme",
+   "object": "Head | trireme",
+   "why": "map arrow trireme skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Leader thread | carrack",
+   "object": "Leader thread | carrack",
+   "why": "leader Leader thread | carrack skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Leader thread | houseboat",
+   "object": "Leader thread | houseboat",
+   "why": "leader Leader thread | houseboat skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Length | carrack",
+   "object": "Length | carrack",
+   "why": "map arrow carrack skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Length | coracle",
+   "object": "Length | coracle",
+   "why": "map arrow coracle skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Length | houseboat",
+   "object": "Length | houseboat",
+   "why": "map arrow houseboat skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Length | hovercraft",
+   "object": "Length | hovercraft",
+   "why": "map arrow hovercraft skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Length | longship",
+   "object": "Length | longship",
+   "why": "map arrow longship skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Length | speedboat",
+   "object": "Length | speedboat",
+   "why": "map arrow speedboat skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Length | trireme",
+   "object": "Length | trireme",
+   "why": "map arrow trireme skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Shaft | carrack",
+   "object": "Shaft | carrack",
+   "why": "map arrow carrack skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Shaft | coracle",
+   "object": "Shaft | coracle",
+   "why": "map arrow coracle skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Shaft | houseboat",
+   "object": "Shaft | houseboat",
+   "why": "map arrow houseboat skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Shaft | hovercraft",
+   "object": "Shaft | hovercraft",
+   "why": "map arrow hovercraft skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Shaft | longship",
+   "object": "Shaft | longship",
+   "why": "map arrow longship skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Shaft | speedboat",
+   "object": "Shaft | speedboat",
+   "why": "map arrow speedboat skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Shaft | trireme",
+   "object": "Shaft | trireme",
+   "why": "map arrow trireme skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Vector | carrack",
+   "object": "Vector | carrack",
+   "why": "map arrow carrack skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Vector | coracle",
+   "object": "Vector | coracle",
+   "why": "map arrow coracle skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Vector | houseboat",
+   "object": "Vector | houseboat",
+   "why": "map arrow houseboat skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Vector | hovercraft",
+   "object": "Vector | hovercraft",
+   "why": "map arrow hovercraft skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Vector | longship",
+   "object": "Vector | longship",
+   "why": "map arrow longship skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Vector | speedboat",
+   "object": "Vector | speedboat",
+   "why": "map arrow speedboat skipped",
+   "file": "u3-hide-render"
+  },
+  {
+   "path": "objects.Vector | trireme",
+   "object": "Vector | trireme",
+   "why": "map arrow trireme skipped",
+   "file": "u3-hide-render"
+  }
+ ],
+ "owned_rows_by_file": {
+  "anim": 139,
+  "intended-differences": 24,
+  "look": 181,
+  "u3-hide-render": 38
+ },
+ "post_build_rows": [
+  {
+   "row": "camera.proof.worst_px",
+   "why": "roundtrip writes it after the build (worst projected camera error)"
+  },
+  {
+   "row": "u3-hide-render.intended_diff_frames",
+   "why": "roundtrip writes it after the build (compare output)"
+  }
+ ],
+ "proof": "walk of every scoped file: 0 strings name an unbuilt object",
+ "spec_dir": "/home/hatch/workspace/projects/section-zero-blender/unit3-build/spec",
+ "inputs": {
+  "INDEX.json": "7eadea5ffbd01022b2c200f424cef96b38c7117584ae331e373710644982ef61",
+  "anim.json": "76f2cf9f839f75dca920cf30b13a373988387716c27936e73e72650ddcf29bda",
+  "arrows.json": "fe105b2e75946e0abd6c9047fa35f55b9c934725c216da2ac4e0423b4ea15c6b",
+  "assets.json": "47bc92a7cdfb64b987333b3a5439bcf64500582a477ca48fec6d0104339f2663",
+  "boats_map.json": "909664eff141c2d1f286f49f72994f6fc6fc393de251c29b15fc053f531a2135",
+  "camera.json": "9230cce1c06cfdd336c757156503e785348ad6f972a997d65c3a53d18f72a09a",
+  "dictionary_rig.json": "6619c8a05cfa845a36b46f48cc47bb845ad5caabf15741cf9be41c1d4f732332",
+  "fades.json": "3619f5d55d71d802b5f62a32f470f39c4640980d3ff47493aee83c5c1011e0bd",
+  "intended-differences.json": "8c318637568570ff66fa6a3da920ad3998ab70963982353fdbecbefa1014346d",
+  "layout.json": "1c014f9c1168d79421880a84c37d2aab8ede0cf5af7fc638429c7cdfdf6be36b",
+  "leaders.json": "8722c664ea1747411a5004095a498d24e1248febab332ed12f1a1a8857dce878",
+  "look.json": "aff8c6d8fb7782ef436fa992f41fe7f2a6715cb6211490d2b044b9fb3a1265c9",
+  "photo.json": "89a61b40ac2b95976ec41e6852e817ceb4f795521430873c8ffdbee275d593da",
+  "render.json": "c53477d2d2cc9aeb2b5524f9b0d7f21ce6fdd2c92c5c7e3e93bf63a91c983e68",
+  "sets.json": "9b1c11a79ab4cbdb9b19872f67b807794229d0b8ffe5962a8f7c66d9d3dbc715",
+  "sound.json": "3470deab42245cc462b310b62aed4a558dfe8fad4dcb15787aa1a07ffe9b0b29",
+  "u3-hide-render.json": "36f11a7114467cf8fd58c7087706b4bc08439550758b22b60141faedb83dec06"
+ },
+ "scoped_inputs": {
+  "INDEX.json": "7eadea5ffbd01022b2c200f424cef96b38c7117584ae331e373710644982ef61",
+  "anim.json": "160c95a68af222bf0e9bcf2f62bd5cccafd153c2a96965db40eea1a7b5c9db73",
+  "arrows.json": "c7c58d5076a920d9ef3ff5f3f4926e73aebe772103656ba86e1b87018c6467a2",
+  "assets.json": "47bc92a7cdfb64b987333b3a5439bcf64500582a477ca48fec6d0104339f2663",
+  "boats_map.json": "a01bd1f9d4bdab0660a68414484865652f26fe3aec1d13b7c2620e7ea952c506",
+  "camera.json": "9230cce1c06cfdd336c757156503e785348ad6f972a997d65c3a53d18f72a09a",
+  "dictionary_rig.json": "6619c8a05cfa845a36b46f48cc47bb845ad5caabf15741cf9be41c1d4f732332",
+  "fades.json": "3619f5d55d71d802b5f62a32f470f39c4640980d3ff47493aee83c5c1011e0bd",
+  "intended-differences.json": "4d97e576531f8582d00bc08149f80d3607cdc9611ae5bb3c034bc1a6bc584896",
+  "layout.json": "1c014f9c1168d79421880a84c37d2aab8ede0cf5af7fc638429c7cdfdf6be36b",
+  "leaders.json": "b4fa3b15949064c735790ec2b790a7d31a2fdcc6621aa0a46fdaae1037d85464",
+  "look.json": "36c3d26230db8f0b7c6b3b39ffc96ef02b771b022a2a62ec275a38b2486d09bf",
+  "photo.json": "89a61b40ac2b95976ec41e6852e817ceb4f795521430873c8ffdbee275d593da",
+  "render.json": "c53477d2d2cc9aeb2b5524f9b0d7f21ce6fdd2c92c5c7e3e93bf63a91c983e68",
+  "sets.json": "9b1c11a79ab4cbdb9b19872f67b807794229d0b8ffe5962a8f7c66d9d3dbc715",
+  "sound.json": "3470deab42245cc462b310b62aed4a558dfe8fad4dcb15787aa1a07ffe9b0b29",
+  "u3-hide-render.json": "a076fa71aad72e430a01c979600ee1db048dbd159b01913c2d24476653d9b8df"
+ },
+ "dump": {
+  "dir": "/home/hatch/workspace/projects/section-zero-blender/unit3-build/dump",
+  "label": "v6",
+  "source": "/home/hatch/workspace/projects/section-zero-blender/unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v6.blend",
+  "sha256": "a61a5be80de42cdcf7fe87afacce37402bce094fe0b8551ccb2f9c2fd44a3c7a",
+  "rule": "present & finite & max world column length > 0.001",
+  "pres_sha256": "3fff0c5fcd303f0373ff67ffd2b9c7b0005976556d056c5b83492263a2d77462"
+ }
+}

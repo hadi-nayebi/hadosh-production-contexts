@@ -1,0 +1,21 @@
+reviewer probe, individual checks (modules unchanged): holes 3 of 13
+ok   P1 refused with spec = seat values  -> ['houseboat: world_sizing record shaft_d differs from the spec entry (0.008568 vs spec 0.014; spec is the only source)', "houseboat: world_sizing record overlap differs from the spec entry (timing 'ep
+ok   P1 refused with spec = world values  -> ['houseboat: arrow_seat record shaft_d differs from the spec entry (0.014 vs spec 0.008568; spec is the only source)', "houseboat: arrow_seat record overlap differs from the spec entry (timing 'static
+ok   P1b refused with spec = seat values  -> ['houseboat: world_sizing record shaft_d differs from the spec entry (0.008568 vs spec 0.014; spec is the only source)']
+ok   P1b refused with spec = world values  -> ['houseboat: arrow_seat record shaft_d differs from the spec entry (0.014 vs spec 0.008568; spec is the only source)']
+ok   P2 refused with spec = seat values  -> ["houseboat: world_sizing record overlap differs from the spec entry (timing 'episode' vs spec 'static'; spec is the only source)"]
+ok   P2 refused with spec = world values  -> ["houseboat: arrow_seat record overlap differs from the spec entry (timing 'static' vs spec 'episode'; spec is the only source)"]
+ok   P2 literal (seat has no length) refused by name  -> ['houseboat: arrow_seat record has no length (must carry the spec value)', "houseboat: arrow_seat record overlap differs from the spec entry (timing 'static' vs spec 'episode'; spec is the only source
+ok   P2b length-only disagreement (individual checks: pass) refused naming length, spec = seat values  -> ['houseboat: world_sizing record length differs from the spec entry (0.20808000000000001 vs spec 0.5; spec is the only source)']
+ok   P2b length-only disagreement (individual checks: pass) refused naming length, spec = world values  -> ['houseboat: arrow_seat record length differs from the spec entry (0.5 vs spec 0.20808000000000001; spec is the only source)']
+ok   P3 x0.904 double static: pair verdict == individual verdict (refused)  -> ['houseboat: overlap.timing static (head built once at standard x factor) but 1 overlap span(s) declared -- the factor would apply twice; declare timing episode with a standard head or drop the span']
+ok   P3 x0.904 double episode: pair verdict == individual verdict (refused)  -> ['houseboat: head length 0.1076 vs expected 0.119 (x0.904) -- head not built once from standard x declared overlap (static) / standard (episode)', 'houseboat: head base 0.08606 vs expected 0.0952 (sta
+ok   P4 settled 0.98 episode: pair verdict == individual verdict (refused)  -> ['houseboat: head length 0.1166 vs expected 0.119 (x0.98) -- head not built once from standard x declared overlap (static) / standard (episode)', 'houseboat: head base 0.0933 vs expected 0.0952 (stand
+ok   P5 two honest episodes: pair verdict == individual verdict (pass)  -> []
+ok   P5b second episode x0.375: pair verdict == individual verdict (refused)  -> ['houseboat: f121 overlap size x0.9955/0.9955/0.9955 vs kit grammar x0.9972 (held declared factor 0.612, ramp 20 f)']
+ok   P6 multiplying spans: pair verdict == individual verdict (refused)  -> ['houseboat: scale_keys key change f80 outside every declared span (undeclared size animation)', 'houseboat: overlap span f80-f119 not bound to its scale_keys key range (changes 100-119)', 'houseboat:
+ok   P7 static no span x0.612: pair verdict == individual verdict (pass)  -> []
+ok   P9 timing missing: pair verdict == individual verdict (refused)  -> ["houseboat: spec entry houseboat: overlap.timing must be one of ('static', 'episode') (static = head built once at standard x factor; episode = standard head shrinking only inside a declared overlap 
+ok   P10 overlap declared in seat only: now refused by name (overlap)  -> ['houseboat: world_sizing record overlap differs from the spec entry (declared in one, None in the other; spec is the only source)']
+ok   P8 thinner honest: pair verdict == individual verdict (pass)  -> []
+PROBE6 19/19

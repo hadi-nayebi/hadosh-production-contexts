@@ -1,0 +1,129 @@
+{
+ "job": "RD-AUDIO",
+ "out": "/home/hatch/workspace/projects/section-zero-blender/unit3-build/audio/u3-gen.wav",
+ "out_sha256": "0afb0d8dc6b02cbfb77c00f7d345384c54d47c7298df3bf2c34a4ec98e3c58a1",
+ "bed": "/home/hatch/workspace/projects/section-zero-blender/unit3-build/audio/u3-gen-music-bed.wav",
+ "bed_sha256": "0a4313cdd7ff2b2c5df186ebe24c2fa6088fb648585f940a9a562cdbce8e091f",
+ "shipped": "/home/hatch/workspace/projects/section-zero-blender/unit3-ravi-v2/work/audio/u3-v2.wav",
+ "shipped_sha256": "0afb0d8dc6b02cbfb77c00f7d345384c54d47c7298df3bf2c34a4ec98e3c58a1",
+ "clean_bed": "/home/hatch/workspace/projects/section-zero-blender/clean-music/units/u3-clean-bed.wav",
+ "clean_bed_sha256": "0a4313cdd7ff2b2c5df186ebe24c2fa6088fb648585f940a9a562cdbce8e091f",
+ "spec": "/home/hatch/workspace/projects/section-zero-blender/unit3-build/spec/sound.json",
+ "spec_sha256": "3470deab42245cc462b310b62aed4a558dfe8fad4dcb15787aa1a07ffe9b0b29",
+ "kit_audio_sha256": "e5740459affee1c9567d1a98259b793a79cc28d60501d4dfcd7ef0564d97ba7e",
+ "frames": 4084,
+ "samples": 6534400,
+ "mix_identical_to_shipped": true,
+ "bed_identical_to_clean": true,
+ "verify_music_run": {
+  "ok": true,
+  "max_err": 0.0,
+  "max_err_lsb24": 0.0,
+  "samples": 6534400
+ },
+ "shutter": {
+  "wav": "/home/hatch/workspace/projects/section-zero-blender/clean-music/units/shutter-x0346.wav",
+  "sample_offset": 4745643,
+  "frame": 2967.026875
+ },
+ "takes": [
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/03/B021.wav",
+   "old": 1,
+   "new": 1
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/03/B022.wav",
+   "old": 194,
+   "new": 194
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/03/B023.wav",
+   "old": 434,
+   "new": 434
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/03/B024.wav",
+   "old": 663,
+   "new": 663
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/03/B025.wav",
+   "old": 865,
+   "new": 865
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/03/B026.wav",
+   "old": 1095,
+   "new": 1095
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/03/B027.wav",
+   "old": 1334,
+   "new": 1334
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/03/B028.wav",
+   "old": 1668,
+   "new": 1668
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/03/B029.wav",
+   "old": 1898,
+   "new": 1898
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/03/B030.wav",
+   "old": 2187,
+   "new": 2187
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/03/B031.wav",
+   "old": 2483,
+   "new": 2483
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/03/B032.wav",
+   "old": 2578,
+   "new": 2578
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/03/B033.wav",
+   "old": 2961,
+   "new": 2961
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/03/B034.wav",
+   "old": 3232,
+   "new": 3232
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/03/B035.wav",
+   "old": 3476,
+   "new": 3476
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/03/B035.1.wav",
+   "old": 3861,
+   "new": 3861
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/03/B036.wav",
+   "old": 4054,
+   "new": 4054
+  }
+ ],
+ "known_bads": {
+  "bed 1-LSB edit": "caught",
+  "shutter mixed into bed": "caught",
+  "take B024 moved 1 frame": "caught",
+  "one sample short": "caught"
+ },
+ "problems": [],
+ "verdict": "PASS",
+ "loudness": {
+  "lufs": -14.5,
+  "true_peak": -1.8,
+  "ok": true
+ }
+}

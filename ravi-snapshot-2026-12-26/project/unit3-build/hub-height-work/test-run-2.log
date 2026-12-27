@@ -1,0 +1,54 @@
+PASS floor = tray world z 0.001 + inner cap local 0.082 = 0.083000 (not 0.086)
+PASS hub z 0.144200 = floor + head_dims(0.018) base/2 0.0612
+PASS every settled length > 0.437: the 35% cap never binds (min 0.781)
+PASS all 12 boat shafts d 0.018
+PASS all 12 boat tails at hub XY [0.1, -0.58] on every drawn frame (spread < 1e-6)
+PASS every boat head footprint lies over the flat floor cap
+PASS spec-hub-fill.json == fresh derivation (file not hand-edited)
+PASS fill has no TODO_DUMP
+PASS one-hub: grid instance origin == every hub tail (G9 1e-4)
+PASS seats: builder plan_arrow puts all 14 axes (12 boats + 2 history) at hub z, no head below floor
+PASS plane membership: 14 arrows in the grid plane, history axis included
+PASS B023 EARLIER rides hub z 0.1442 on drawn frames [451, 555], start 0.083 off hub kept, shaft_d 0.018 declared (v6 0.028 intended diff)
+PASS B023 EARLIER: same origin as the boats, on the grid Y line (x = hub x)
+PASS B023 RECENT rides hub z 0.1442 on drawn frames [573, 641], start 0.083 off hub kept, shaft_d 0.018 declared (v6 0.028 intended diff)
+PASS B023 RECENT: same origin as the boats, on the grid Y line (x = hub x)
+PASS hub = floor + max rest r over all 14 plane arrows
+PASS declaring static shrinks does not move the hub (max r unchanged)
+PASS seats with static shrinks: clearance {'canoe': 0.0106, 'houseboat': 0.0228, 'kayak': 0.0106, 'speedboat': 0.0228} keeps every axis on the hub
+PASS gate entry arrow_pair.check_unit_arrows passes on hub-seated arrows: []
+PASS KB1 v6 state (grid 0.086, tails 0.124) fails one-hub: ['one-hub: canoe tail 0.0380 u off the grid origin (dz 0.0380; limit 0.0001)']
+PASS KB2 grid left on the tray (0.0582 u below the lifted hub) fails: ['one-hub: canoe tail 0.0582 u off the grid origin (dz 0.0582; limit 0.0001)']
+PASS KB3 grid 0.06 u above the hub fails for all 12 tails: ['one-hub: canoe tail 0.0600 u off the grid origin (dz -0.0600; limit 0.0001)']
+PASS KB4 per-arrow heights (own seat each, shrunk heads lower) fail one-hub for the 4 shrunk arrows: 4
+PASS KB5 trace per-arrow seats 0.134/0.148 at one XY fail: ['one-hub: rods tail 0.0140 u off the grid origin (dz -0.0140; limit 0.0001)']
+PASS KB6 per-arrow seats via the planner (clearance 0) refused: 4
+PASS KB7 loosened tolerance 0.07 refused by name: ['one-hub: tolerance 0.07 refused; G9 tolerance is motion_audit FLIM hub_u 0.0001 (never loosened)']
+PASS KB7b explicit tol equal to G9 still fails v6
+PASS KB8 loosened motion_audit.FLIM hub_u refused: G9 tolerance changed in motion_audit.FLIM (hub_u 0.07, hub_px 1.0): never loosen
+PASS KB9 common hub at v6 tail z 0.124 (< floor + 0.0612) refused: Arrow | canoe: rest head r 0.0612 exceeds hub 0.1240 - floor 0.0830 (head would sink)
+PASS KB10 negative clearance (head sinking) refused by the planner: ['seats: clearance: must be >= 0 (a negative clearance sinks the head)']
+PASS KB11 a head at v6 axis z 0.124 dips below the tray floor in the gate: ['Arrow | canoe: head dips 0.0202 u below the surface']
+PASS KB12 v6 head (r 0.062) at hub 0.1442 dips 0.0008 u: builder must build the standard head: ['Arrow | canoe: head dips 0.0008 u below the surface']
+PASS KB13 shrunk houseboat without its clearance is caught (seat float / off hub)
+PASS KB14 history axis at its own seat 0.1782 (round-1 fill) fails: axis off the grid plane: ['seats: B023 EARLIER axis z 0.17820 != hub 0.14420 (tails at two heights at one hub)']
+PASS KB15 history shaft_d 0.028 with hub 0.1442 refused (head r 0.0952 sinks below floor): B023 EARLIER: rest head r 0.0952 exceeds hub 0.1442 - floor 0.0830 (head would sink)
+PASS KB15b planner puts 0.028 history axis at 0.1782 != hub: ['seats: B023 EARLIER axis z 0.17820 != hub 0.14420 (tails at two heights at one hub)']
+PASS KB16 seat gate alone cannot catch a floated history axis (clearance makes it self-consistent); the hub-equality check (check_seats) is what catches it -- U3-GATE-SPEC must wire it for history too
+PASS malformed origin NaN refused by name: ['one-hub: grid origin malformed ((nan, 0, 0))']
+PASS malformed origin 2D refused by name: ['one-hub: grid origin malformed ([1, 2])']
+PASS malformed empty tails refused by name: ['one-hub: no assigned tails (empty evidence)']
+PASS malformed tail 2D refused by name: ['one-hub: tail a malformed ([0, 0])']
+PASS malformed tail str refused by name: ["one-hub: tail a malformed ('x')"]
+PASS malformed origin None refused by name: ['one-hub: grid origin malformed (None)']
+PASS malformed tail inf refused by name: ['one-hub: tail a malformed ([0, 0, inf])']
+PASS malformed tails list refused by name: ['one-hub: no assigned tails (empty evidence)']
+PASS malformed: empty seat list refused
+PASS malformed: string shaft_d refused by name: ['seats: shaft_d: not a number (str)']
+PASS dump of another blend refused by name
+PASS mutant killed: xy-only distance
+PASS mutant killed: tol ignored
+PASS mutant killed: guard removed + tol used
+PASS mutant killed: empty tails pass
+PASS mutant killed: max r -> min r
+TOTAL pass 53 fail 0

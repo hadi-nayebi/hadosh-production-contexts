@@ -1,0 +1,9 @@
+PASS H1 kept overlap x0.904: declared accepted [], undeclared fails 2
+PASS H1 plan_arrow: overlap input builds x0.904, unknown overlap_factor refused by name
+PASS H1 kept overlap x0.612: declared accepted [], undeclared fails 2
+PASS H1 plan_arrow: overlap input builds x0.612, unknown overlap_factor refused by name
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/unit3-build/kit-staging/probe_rev.py", line 35, in <module>
+    assert L.check_leader_obj(good) == [], L.check_leader_obj(good)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['B035 | Copper line: declared from end missing (spec {obj, local} required as evidence)', 'B035 | Copper line: declared to end missing (spec {obj, local} required as evidence)']
