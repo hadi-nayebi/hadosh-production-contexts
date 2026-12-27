@@ -1,0 +1,2269 @@
+{
+ "job": "U4-C3-ROWS",
+ "basis": "1962 frames (unit4-build/dump v3), chunk C3 1299-1962; live spec read-only",
+ "status": "fill only; spec/ untouched (C2 building); apply with U4-GEN-C3 after C2 promote, refusing on was-value drift (check_c3.py asserts every was value)",
+ "ops": {
+  "replace_channel": "anim.json channels: the entry with owner/path/index == select is replaced by value (full channel); appended if absent (U4-C1-ROWS-B semantics)",
+  "add_static": "anim.json static: append value (full static channel); refuse if owner/path/index already in static or channels",
+  "replace_runs": "u4-hide-render.json objects[select.object].runs = value (U4-C1-ROWS-A semantics)",
+  "set": "target JSON: walk select.path (list of keys/indices) and set the last one to value",
+  "splice_keys": "look.json params entry owner/path/index == select: drop its keys with window[0] <= co.x <= window[1], insert value keys, sort by frame (keys outside C2 untouched, so C1/C3 fills stay valid)",
+  "add_difference": "intended-differences.json differences: append value; refuse a duplicate id",
+  "assert": "no write: target value at select.path must equal value (checked by check_c2.py and by the merge)",
+  "requirement": "no spec write: names the owner job and the requirement it must carry (rule 13)"
+ },
+ "cutter_option": "A dim (recommended, pending Hadi); option B in unit4-build/spec-rows-C3-cutter-focus-fill.json (apply INSTEAD of the CUTTER-DIM entries)",
+ "entries": [
+  {
+   "row": "SO-3",
+   "op": "replace_runs",
+   "target": "u4-hide-render.json",
+   "select": {
+    "object": "Coordinate register"
+   },
+   "value": [
+    [
+     1325,
+     1902
+    ]
+   ],
+   "reason": "register builds on B045 (take f1324, Move f1326), not in the B044 pause f1305 (SO-3)"
+  },
+  {
+   "row": "SO-3",
+   "op": "replace_runs",
+   "target": "u4-hide-render.json",
+   "select": {
+    "object": "Coordinate ink"
+   },
+   "value": [
+    [
+     1325,
+     1902
+    ]
+   ],
+   "reason": "register builds on B045 (take f1324, Move f1326), not in the B044 pause f1305 (SO-3)"
+  },
+  {
+   "row": "SO-3",
+   "op": "replace_runs",
+   "target": "u4-hide-render.json",
+   "select": {
+    "object": "B046 | Make room"
+   },
+   "value": [
+    [
+     1325,
+     1902
+    ]
+   ],
+   "reason": "register builds on B045 (take f1324, Move f1326), not in the B044 pause f1305 (SO-3)"
+  },
+  {
+   "row": "SO-3",
+   "op": "replace_runs",
+   "target": "u4-hide-render.json",
+   "select": {
+    "object": "Ink | ,.003"
+   },
+   "value": [
+    [
+     1325,
+     1902
+    ]
+   ],
+   "reason": "register builds on B045 (take f1324, Move f1326), not in the B044 pause f1305 (SO-3)"
+  },
+  {
+   "row": "SO-3",
+   "op": "replace_runs",
+   "target": "u4-hide-render.json",
+   "select": {
+    "object": "Ink | ,.004"
+   },
+   "value": [
+    [
+     1325,
+     1902
+    ]
+   ],
+   "reason": "register builds on B045 (take f1324, Move f1326), not in the B044 pause f1305 (SO-3)"
+  },
+  {
+   "row": "SO-3",
+   "op": "replace_runs",
+   "target": "u4-hide-render.json",
+   "select": {
+    "object": "Ink | SIZE.001"
+   },
+   "value": [
+    [
+     1325,
+     1902
+    ]
+   ],
+   "reason": "register builds on B045 (take f1324, Move f1326), not in the B044 pause f1305 (SO-3)"
+  },
+  {
+   "row": "SO-3",
+   "op": "replace_runs",
+   "target": "u4-hide-render.json",
+   "select": {
+    "object": "Ink | HISTORY"
+   },
+   "value": [
+    [
+     1325,
+     1902
+    ]
+   ],
+   "reason": "register builds on B045 (take f1324, Move f1326), not in the B044 pause f1305 (SO-3)"
+  },
+  {
+   "row": "SO-3",
+   "op": "replace_runs",
+   "target": "u4-hide-render.json",
+   "select": {
+    "object": "Ink | SPEED.001"
+   },
+   "value": [
+    [
+     1325,
+     1902
+    ]
+   ],
+   "reason": "register builds on B045 (take f1324, Move f1326), not in the B044 pause f1305 (SO-3)"
+  },
+  {
+   "row": "SO-3",
+   "op": "replace_runs",
+   "target": "u4-hide-render.json",
+   "select": {
+    "object": "Register jaw"
+   },
+   "value": [
+    [
+     1325,
+     1902
+    ]
+   ],
+   "reason": "register builds on B045 (take f1324, Move f1326), not in the B044 pause f1305 (SO-3)"
+  },
+  {
+   "row": "SO-3",
+   "op": "replace_runs",
+   "target": "u4-hide-render.json",
+   "select": {
+    "object": "Bracket"
+   },
+   "value": [
+    [
+     1325,
+     1902
+    ]
+   ],
+   "reason": "register builds on B045 (take f1324, Move f1326), not in the B044 pause f1305 (SO-3)"
+  },
+  {
+   "row": "SO-3",
+   "op": "replace_runs",
+   "target": "u4-hide-render.json",
+   "select": {
+    "object": "Register jaw.001"
+   },
+   "value": [
+    [
+     1325,
+     1902
+    ]
+   ],
+   "reason": "register builds on B045 (take f1324, Move f1326), not in the B044 pause f1305 (SO-3)"
+  },
+  {
+   "row": "SO-3",
+   "op": "replace_runs",
+   "target": "u4-hide-render.json",
+   "select": {
+    "object": "Bracket.001"
+   },
+   "value": [
+    [
+     1325,
+     1902
+    ]
+   ],
+   "reason": "register builds on B045 (take f1324, Move f1326), not in the B044 pause f1305 (SO-3)"
+  },
+  {
+   "row": "SO-3",
+   "op": "replace_channel",
+   "target": "anim.json",
+   "select": {
+    "owner": "Coordinate register",
+    "path": "scale",
+    "index": 0
+   },
+   "value": {
+    "action": "Coordinate registerAction",
+    "owner_kind": "OBJECT",
+    "owner": "Coordinate register",
+    "data": null,
+    "path": "scale",
+    "index": 0,
+    "extend": "CONSTANT",
+    "source": "U4-C3-ROWS",
+    "fix": "U4-C3-ROWS SO-3",
+    "keys": [
+     {
+      "co": [
+       1324.0,
+       9.999999747378752e-06
+      ],
+      "hl": [
+       1317.6666259765625,
+       9.999999747378752e-06
+      ],
+      "hr": [
+       1330.3333740234375,
+       9.999999747378752e-06
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       1343.0,
+       1.0
+      ],
+      "hl": [
+       1336.6666259765625,
+       1.0
+      ],
+      "hr": [
+       1514.3333740234375,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       1902.0,
+       1.0
+      ],
+      "hl": [
+       1730.6666259765625,
+       1.0
+      ],
+      "hr": [
+       1902.3333740234375,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       1903.0,
+       9.999999747378752e-06
+      ],
+      "hl": [
+       1902.6666259765625,
+       9.999999747378752e-06
+      ],
+      "hr": [
+       1903.3333740234375,
+       9.999999747378752e-06
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     }
+    ]
+   },
+   "reason": "register grow 1324-1343, full on \"way\" f1342, before size pill f1346"
+  },
+  {
+   "row": "SO-3",
+   "op": "replace_channel",
+   "target": "anim.json",
+   "select": {
+    "owner": "Coordinate register",
+    "path": "scale",
+    "index": 1
+   },
+   "value": {
+    "action": "Coordinate registerAction",
+    "owner_kind": "OBJECT",
+    "owner": "Coordinate register",
+    "data": null,
+    "path": "scale",
+    "index": 1,
+    "extend": "CONSTANT",
+    "source": "U4-C3-ROWS",
+    "fix": "U4-C3-ROWS SO-3",
+    "keys": [
+     {
+      "co": [
+       1324.0,
+       9.999999747378752e-06
+      ],
+      "hl": [
+       1317.6666259765625,
+       9.999999747378752e-06
+      ],
+      "hr": [
+       1330.3333740234375,
+       9.999999747378752e-06
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       1343.0,
+       1.0
+      ],
+      "hl": [
+       1336.6666259765625,
+       1.0
+      ],
+      "hr": [
+       1514.3333740234375,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       1902.0,
+       1.0
+      ],
+      "hl": [
+       1730.6666259765625,
+       1.0
+      ],
+      "hr": [
+       1902.3333740234375,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       1903.0,
+       9.999999747378752e-06
+      ],
+      "hl": [
+       1902.6666259765625,
+       9.999999747378752e-06
+      ],
+      "hr": [
+       1903.3333740234375,
+       9.999999747378752e-06
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     }
+    ]
+   },
+   "reason": "register grow 1324-1343, full on \"way\" f1342, before size pill f1346"
+  },
+  {
+   "row": "SO-3",
+   "op": "replace_channel",
+   "target": "anim.json",
+   "select": {
+    "owner": "Coordinate register",
+    "path": "scale",
+    "index": 2
+   },
+   "value": {
+    "action": "Coordinate registerAction",
+    "owner_kind": "OBJECT",
+    "owner": "Coordinate register",
+    "data": null,
+    "path": "scale",
+    "index": 2,
+    "extend": "CONSTANT",
+    "source": "U4-C3-ROWS",
+    "fix": "U4-C3-ROWS SO-3",
+    "keys": [
+     {
+      "co": [
+       1324.0,
+       9.999999747378752e-06
+      ],
+      "hl": [
+       1317.6666259765625,
+       9.999999747378752e-06
+      ],
+      "hr": [
+       1330.3333740234375,
+       9.999999747378752e-06
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       1343.0,
+       1.0
+      ],
+      "hl": [
+       1336.6666259765625,
+       1.0
+      ],
+      "hr": [
+       1514.3333740234375,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       1902.0,
+       1.0
+      ],
+      "hl": [
+       1730.6666259765625,
+       1.0
+      ],
+      "hr": [
+       1902.3333740234375,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       1903.0,
+       9.999999747378752e-06
+      ],
+      "hl": [
+       1902.6666259765625,
+       9.999999747378752e-06
+      ],
+      "hr": [
+       1903.3333740234375,
+       9.999999747378752e-06
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     }
+    ]
+   },
+   "reason": "register grow 1324-1343, full on \"way\" f1342, before size pill f1346"
+  },
+  {
+   "row": "BT-2",
+   "op": "replace_channel",
+   "target": "anim.json",
+   "select": {
+    "owner": "B046 | FOURTH underline",
+    "path": "scale",
+    "index": 0
+   },
+   "value": {
+    "action": "B046 | FOURTH underlineAction",
+    "owner_kind": "OBJECT",
+    "owner": "B046 | FOURTH underline",
+    "data": null,
+    "path": "scale",
+    "index": 0,
+    "extend": "CONSTANT",
+    "source": "U4-C3-ROWS",
+    "fix": "U4-C3-ROWS BT-2",
+    "keys": [
+     {
+      "co": [
+       1591.0,
+       0.0
+      ],
+      "hl": [
+       1588.3333740234375,
+       0.0
+      ],
+      "hr": [
+       1593.6666259765625,
+       0.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "AUTO_CLAMPED",
+      "h2": "AUTO_CLAMPED"
+     },
+     {
+      "co": [
+       1599.0,
+       1.0
+      ],
+      "hl": [
+       1596.3333740234375,
+       1.0
+      ],
+      "hr": [
+       1618.3333740234375,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "AUTO_CLAMPED",
+      "h2": "AUTO_CLAMPED"
+     },
+     {
+      "co": [
+       1615.0,
+       1.0
+      ],
+      "hl": [
+       1612.3333740234375,
+       1.0
+      ],
+      "hr": [
+       1634.3333740234375,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "AUTO_CLAMPED",
+      "h2": "AUTO_CLAMPED"
+     },
+     {
+      "co": [
+       1622.0,
+       0.0
+      ],
+      "hl": [
+       1619.6666259765625,
+       0.0
+      ],
+      "hr": [
+       1684.6666259765625,
+       0.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "AUTO_CLAMPED",
+      "h2": "AUTO_CLAMPED"
+     },
+     {
+      "co": [
+       1791.0,
+       0.0
+      ],
+      "hl": [
+       1728.3333740234375,
+       0.0
+      ],
+      "hr": [
+       1793.6666259765625,
+       0.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "AUTO_CLAMPED",
+      "h2": "AUTO_CLAMPED"
+     },
+     {
+      "co": [
+       1799.0,
+       1.0
+      ],
+      "hl": [
+       1796.3333740234375,
+       1.0
+      ],
+      "hr": [
+       1801.6666259765625,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "AUTO_CLAMPED",
+      "h2": "AUTO_CLAMPED"
+     }
+    ]
+   },
+   "reason": "FOURTH grow 1591-1599 full on B046 \"fourth\" f1599 (was full f1538, 61f early); sibling pattern 8f grow full on word; hold to 1615, shrink to 1622 before B047 f1639; second bracket episode 1791-1799 unchanged"
+  },
+  {
+   "row": "BT-2",
+   "op": "replace_channel",
+   "target": "anim.json",
+   "select": {
+    "owner": "B046 | FOURTH underline",
+    "path": "scale",
+    "index": 1
+   },
+   "value": {
+    "action": "B046 | FOURTH underlineAction",
+    "owner_kind": "OBJECT",
+    "owner": "B046 | FOURTH underline",
+    "data": null,
+    "path": "scale",
+    "index": 1,
+    "extend": "CONSTANT",
+    "source": "U4-C3-ROWS",
+    "fix": "U4-C3-ROWS BT-2",
+    "keys": [
+     {
+      "co": [
+       1591.0,
+       0.0
+      ],
+      "hl": [
+       1588.3333740234375,
+       0.0
+      ],
+      "hr": [
+       1593.6666259765625,
+       0.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "AUTO_CLAMPED",
+      "h2": "AUTO_CLAMPED"
+     },
+     {
+      "co": [
+       1599.0,
+       1.0
+      ],
+      "hl": [
+       1596.3333740234375,
+       1.0
+      ],
+      "hr": [
+       1618.3333740234375,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "AUTO_CLAMPED",
+      "h2": "AUTO_CLAMPED"
+     },
+     {
+      "co": [
+       1615.0,
+       1.0
+      ],
+      "hl": [
+       1612.3333740234375,
+       1.0
+      ],
+      "hr": [
+       1634.3333740234375,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "AUTO_CLAMPED",
+      "h2": "AUTO_CLAMPED"
+     },
+     {
+      "co": [
+       1622.0,
+       0.0
+      ],
+      "hl": [
+       1619.6666259765625,
+       0.0
+      ],
+      "hr": [
+       1684.6666259765625,
+       0.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "AUTO_CLAMPED",
+      "h2": "AUTO_CLAMPED"
+     },
+     {
+      "co": [
+       1791.0,
+       0.0
+      ],
+      "hl": [
+       1728.3333740234375,
+       0.0
+      ],
+      "hr": [
+       1793.6666259765625,
+       0.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "AUTO_CLAMPED",
+      "h2": "AUTO_CLAMPED"
+     },
+     {
+      "co": [
+       1799.0,
+       1.0
+      ],
+      "hl": [
+       1796.3333740234375,
+       1.0
+      ],
+      "hr": [
+       1801.6666259765625,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "AUTO_CLAMPED",
+      "h2": "AUTO_CLAMPED"
+     }
+    ]
+   },
+   "reason": "FOURTH grow 1591-1599 full on B046 \"fourth\" f1599 (was full f1538, 61f early); sibling pattern 8f grow full on word; hold to 1615, shrink to 1622 before B047 f1639; second bracket episode 1791-1799 unchanged"
+  },
+  {
+   "row": "BT-2",
+   "op": "replace_channel",
+   "target": "anim.json",
+   "select": {
+    "owner": "B046 | FOURTH underline",
+    "path": "scale",
+    "index": 2
+   },
+   "value": {
+    "action": "B046 | FOURTH underlineAction",
+    "owner_kind": "OBJECT",
+    "owner": "B046 | FOURTH underline",
+    "data": null,
+    "path": "scale",
+    "index": 2,
+    "extend": "CONSTANT",
+    "source": "U4-C3-ROWS",
+    "fix": "U4-C3-ROWS BT-2",
+    "keys": [
+     {
+      "co": [
+       1591.0,
+       0.0
+      ],
+      "hl": [
+       1588.3333740234375,
+       0.0
+      ],
+      "hr": [
+       1593.6666259765625,
+       0.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "AUTO_CLAMPED",
+      "h2": "AUTO_CLAMPED"
+     },
+     {
+      "co": [
+       1599.0,
+       1.0
+      ],
+      "hl": [
+       1596.3333740234375,
+       1.0
+      ],
+      "hr": [
+       1618.3333740234375,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "AUTO_CLAMPED",
+      "h2": "AUTO_CLAMPED"
+     },
+     {
+      "co": [
+       1615.0,
+       1.0
+      ],
+      "hl": [
+       1612.3333740234375,
+       1.0
+      ],
+      "hr": [
+       1634.3333740234375,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "AUTO_CLAMPED",
+      "h2": "AUTO_CLAMPED"
+     },
+     {
+      "co": [
+       1622.0,
+       0.0
+      ],
+      "hl": [
+       1619.6666259765625,
+       0.0
+      ],
+      "hr": [
+       1684.6666259765625,
+       0.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "AUTO_CLAMPED",
+      "h2": "AUTO_CLAMPED"
+     },
+     {
+      "co": [
+       1791.0,
+       0.0
+      ],
+      "hl": [
+       1728.3333740234375,
+       0.0
+      ],
+      "hr": [
+       1793.6666259765625,
+       0.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "AUTO_CLAMPED",
+      "h2": "AUTO_CLAMPED"
+     },
+     {
+      "co": [
+       1799.0,
+       1.0
+      ],
+      "hl": [
+       1796.3333740234375,
+       1.0
+      ],
+      "hr": [
+       1801.6666259765625,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "AUTO_CLAMPED",
+      "h2": "AUTO_CLAMPED"
+     }
+    ]
+   },
+   "reason": "FOURTH grow 1591-1599 full on B046 \"fourth\" f1599 (was full f1538, 61f early); sibling pattern 8f grow full on word; hold to 1615, shrink to 1622 before B047 f1639; second bracket episode 1791-1799 unchanged"
+  },
+  {
+   "row": "BT-2",
+   "op": "replace_channel",
+   "target": "anim.json",
+   "select": {
+    "owner": "B046 | FOURTH underline",
+    "path": "location",
+    "index": 0
+   },
+   "value": {
+    "action": "B046 | FOURTH underlineAction",
+    "owner_kind": "OBJECT",
+    "owner": "B046 | FOURTH underline",
+    "data": null,
+    "path": "location",
+    "index": 0,
+    "extend": "CONSTANT",
+    "source": "U4-C3-ROWS",
+    "fix": "U4-C3-ROWS BT-2",
+    "keys": [
+     {
+      "co": [
+       1591.0,
+       0.9330000281333923
+      ],
+      "hl": [
+       1509.3333740234375,
+       0.9330000281333923
+      ],
+      "hr": [
+       1672.6666259765625,
+       0.9330000281333923
+      ],
+      "ipo": "BEZIER",
+      "h1": "AUTO_CLAMPED",
+      "h2": "AUTO_CLAMPED"
+     },
+     {
+      "co": [
+       1799.0,
+       0.9330000281333923
+      ],
+      "hl": [
+       1717.3333740234375,
+       0.9330000281333923
+      ],
+      "hr": [
+       1880.6666259765625,
+       0.9330000281333923
+      ],
+      "ipo": "BEZIER",
+      "h1": "AUTO_CLAMPED",
+      "h2": "AUTO_CLAMPED"
+     }
+    ]
+   },
+   "reason": "underline enters at its final slot x=0.933 (make-room widening 1586-1602 opens it); no slide while hidden"
+  },
+  {
+   "row": "BT-2",
+   "op": "replace_runs",
+   "target": "u4-hide-render.json",
+   "select": {
+    "object": "B046 | FOURTH underline"
+   },
+   "value": [
+    [
+     1592,
+     1621
+    ],
+    [
+     1792,
+     1902
+    ]
+   ],
+   "reason": "presence matches the retimed grow (sibling hide start = word-7)"
+  },
+  {
+   "row": "BT-2",
+   "op": "replace_runs",
+   "target": "u4-hide-render.json",
+   "select": {
+    "object": "Indicator | FOURTH"
+   },
+   "value": [
+    [
+     1592,
+     1621
+    ],
+    [
+     1792,
+     1902
+    ]
+   ],
+   "reason": "presence matches the retimed grow (sibling hide start = word-7)"
+  },
+  {
+   "row": "CUTTER-DIM",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | line | glow C6",
+    "path": "nodes[\"Body\"].inputs[0].default_value",
+    "index": 0
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.2345505803823471
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.2345505803823471
+     ],
+     "hr": [
+      1300.0,
+      0.2345505803823471
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.2345505803823471
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.2345505803823471
+     ],
+     "hr": [
+      1963.0,
+      0.2345505803823471
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option A RECOMMENDED, Hadi decides: cutter stays context through C3 (houseboat is the discussed boat B044-B047; no colour pop at the C2/C3 join)"
+  },
+  {
+   "row": "CUTTER-DIM",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | line | glow C6",
+    "path": "nodes[\"Body\"].inputs[0].default_value",
+    "index": 1
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.20507873594760895
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.20507873594760895
+     ],
+     "hr": [
+      1300.0,
+      0.20507873594760895
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.20507873594760895
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.20507873594760895
+     ],
+     "hr": [
+      1963.0,
+      0.20507873594760895
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option A RECOMMENDED, Hadi decides: cutter stays context through C3 (houseboat is the discussed boat B044-B047; no colour pop at the C2/C3 join)"
+  },
+  {
+   "row": "CUTTER-DIM",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | line | glow C6",
+    "path": "nodes[\"Body\"].inputs[0].default_value",
+    "index": 2
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.16202937066555023
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.16202937066555023
+     ],
+     "hr": [
+      1300.0,
+      0.16202937066555023
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.16202937066555023
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.16202937066555023
+     ],
+     "hr": [
+      1963.0,
+      0.16202937066555023
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option A RECOMMENDED, Hadi decides: cutter stays context through C3 (houseboat is the discussed boat B044-B047; no colour pop at the C2/C3 join)"
+  },
+  {
+   "row": "CUTTER-DIM",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | line | glow C6",
+    "path": "nodes[\"Bounce\"].inputs[0].default_value",
+    "index": 0
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.2345505803823471
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.2345505803823471
+     ],
+     "hr": [
+      1300.0,
+      0.2345505803823471
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.2345505803823471
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.2345505803823471
+     ],
+     "hr": [
+      1963.0,
+      0.2345505803823471
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option A RECOMMENDED, Hadi decides: cutter stays context through C3 (houseboat is the discussed boat B044-B047; no colour pop at the C2/C3 join)"
+  },
+  {
+   "row": "CUTTER-DIM",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | line | glow C6",
+    "path": "nodes[\"Bounce\"].inputs[0].default_value",
+    "index": 1
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.20507873594760895
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.20507873594760895
+     ],
+     "hr": [
+      1300.0,
+      0.20507873594760895
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.20507873594760895
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.20507873594760895
+     ],
+     "hr": [
+      1963.0,
+      0.20507873594760895
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option A RECOMMENDED, Hadi decides: cutter stays context through C3 (houseboat is the discussed boat B044-B047; no colour pop at the C2/C3 join)"
+  },
+  {
+   "row": "CUTTER-DIM",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | line | glow C6",
+    "path": "nodes[\"Bounce\"].inputs[0].default_value",
+    "index": 2
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.16202937066555023
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.16202937066555023
+     ],
+     "hr": [
+      1300.0,
+      0.16202937066555023
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.16202937066555023
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.16202937066555023
+     ],
+     "hr": [
+      1963.0,
+      0.16202937066555023
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option A RECOMMENDED, Hadi decides: cutter stays context through C3 (houseboat is the discussed boat B044-B047; no colour pop at the C2/C3 join)"
+  },
+  {
+   "row": "CUTTER-DIM",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | line",
+    "path": "nodes[\"Body\"].inputs[0].default_value",
+    "index": 0
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.2345505803823471
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.2345505803823471
+     ],
+     "hr": [
+      1300.0,
+      0.2345505803823471
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.2345505803823471
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.2345505803823471
+     ],
+     "hr": [
+      1963.0,
+      0.2345505803823471
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option A RECOMMENDED, Hadi decides: cutter stays context through C3 (houseboat is the discussed boat B044-B047; no colour pop at the C2/C3 join)"
+  },
+  {
+   "row": "CUTTER-DIM",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | line",
+    "path": "nodes[\"Body\"].inputs[0].default_value",
+    "index": 1
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.20507873594760895
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.20507873594760895
+     ],
+     "hr": [
+      1300.0,
+      0.20507873594760895
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.20507873594760895
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.20507873594760895
+     ],
+     "hr": [
+      1963.0,
+      0.20507873594760895
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option A RECOMMENDED, Hadi decides: cutter stays context through C3 (houseboat is the discussed boat B044-B047; no colour pop at the C2/C3 join)"
+  },
+  {
+   "row": "CUTTER-DIM",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | line",
+    "path": "nodes[\"Body\"].inputs[0].default_value",
+    "index": 2
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.16202937066555023
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.16202937066555023
+     ],
+     "hr": [
+      1300.0,
+      0.16202937066555023
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.16202937066555023
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.16202937066555023
+     ],
+     "hr": [
+      1963.0,
+      0.16202937066555023
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option A RECOMMENDED, Hadi decides: cutter stays context through C3 (houseboat is the discussed boat B044-B047; no colour pop at the C2/C3 join)"
+  },
+  {
+   "row": "CUTTER-DIM",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | line",
+    "path": "nodes[\"Bounce\"].inputs[0].default_value",
+    "index": 0
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.2345505803823471
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.2345505803823471
+     ],
+     "hr": [
+      1300.0,
+      0.2345505803823471
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.2345505803823471
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.2345505803823471
+     ],
+     "hr": [
+      1963.0,
+      0.2345505803823471
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option A RECOMMENDED, Hadi decides: cutter stays context through C3 (houseboat is the discussed boat B044-B047; no colour pop at the C2/C3 join)"
+  },
+  {
+   "row": "CUTTER-DIM",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | line",
+    "path": "nodes[\"Bounce\"].inputs[0].default_value",
+    "index": 1
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.20507873594760895
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.20507873594760895
+     ],
+     "hr": [
+      1300.0,
+      0.20507873594760895
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.20507873594760895
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.20507873594760895
+     ],
+     "hr": [
+      1963.0,
+      0.20507873594760895
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option A RECOMMENDED, Hadi decides: cutter stays context through C3 (houseboat is the discussed boat B044-B047; no colour pop at the C2/C3 join)"
+  },
+  {
+   "row": "CUTTER-DIM",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | line",
+    "path": "nodes[\"Bounce\"].inputs[0].default_value",
+    "index": 2
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.16202937066555023
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.16202937066555023
+     ],
+     "hr": [
+      1300.0,
+      0.16202937066555023
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.16202937066555023
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.16202937066555023
+     ],
+     "hr": [
+      1963.0,
+      0.16202937066555023
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option A RECOMMENDED, Hadi decides: cutter stays context through C3 (houseboat is the discussed boat B044-B047; no colour pop at the C2/C3 join)"
+  },
+  {
+   "row": "CUTTER-DIM",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | edge",
+    "path": "nodes[\"Body\"].inputs[0].default_value",
+    "index": 0
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.2345505803823471
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.2345505803823471
+     ],
+     "hr": [
+      1300.0,
+      0.2345505803823471
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.2345505803823471
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.2345505803823471
+     ],
+     "hr": [
+      1963.0,
+      0.2345505803823471
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option A RECOMMENDED, Hadi decides: cutter stays context through C3 (houseboat is the discussed boat B044-B047; no colour pop at the C2/C3 join)"
+  },
+  {
+   "row": "CUTTER-DIM",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | edge",
+    "path": "nodes[\"Body\"].inputs[0].default_value",
+    "index": 1
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.20507873594760895
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.20507873594760895
+     ],
+     "hr": [
+      1300.0,
+      0.20507873594760895
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.20507873594760895
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.20507873594760895
+     ],
+     "hr": [
+      1963.0,
+      0.20507873594760895
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option A RECOMMENDED, Hadi decides: cutter stays context through C3 (houseboat is the discussed boat B044-B047; no colour pop at the C2/C3 join)"
+  },
+  {
+   "row": "CUTTER-DIM",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | edge",
+    "path": "nodes[\"Body\"].inputs[0].default_value",
+    "index": 2
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.16202937066555023
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.16202937066555023
+     ],
+     "hr": [
+      1300.0,
+      0.16202937066555023
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.16202937066555023
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.16202937066555023
+     ],
+     "hr": [
+      1963.0,
+      0.16202937066555023
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option A RECOMMENDED, Hadi decides: cutter stays context through C3 (houseboat is the discussed boat B044-B047; no colour pop at the C2/C3 join)"
+  },
+  {
+   "row": "CUTTER-DIM",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | edge",
+    "path": "nodes[\"Bounce\"].inputs[0].default_value",
+    "index": 0
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.2345505803823471
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.2345505803823471
+     ],
+     "hr": [
+      1300.0,
+      0.2345505803823471
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.2345505803823471
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.2345505803823471
+     ],
+     "hr": [
+      1963.0,
+      0.2345505803823471
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option A RECOMMENDED, Hadi decides: cutter stays context through C3 (houseboat is the discussed boat B044-B047; no colour pop at the C2/C3 join)"
+  },
+  {
+   "row": "CUTTER-DIM",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | edge",
+    "path": "nodes[\"Bounce\"].inputs[0].default_value",
+    "index": 1
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.20507873594760895
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.20507873594760895
+     ],
+     "hr": [
+      1300.0,
+      0.20507873594760895
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.20507873594760895
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.20507873594760895
+     ],
+     "hr": [
+      1963.0,
+      0.20507873594760895
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option A RECOMMENDED, Hadi decides: cutter stays context through C3 (houseboat is the discussed boat B044-B047; no colour pop at the C2/C3 join)"
+  },
+  {
+   "row": "CUTTER-DIM",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | edge",
+    "path": "nodes[\"Bounce\"].inputs[0].default_value",
+    "index": 2
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.16202937066555023
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.16202937066555023
+     ],
+     "hr": [
+      1300.0,
+      0.16202937066555023
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.16202937066555023
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.16202937066555023
+     ],
+     "hr": [
+      1963.0,
+      0.16202937066555023
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option A RECOMMENDED, Hadi decides: cutter stays context through C3 (houseboat is the discussed boat B044-B047; no colour pop at the C2/C3 join)"
+  },
+  {
+   "row": "CUTTER-DIM",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | tablet",
+    "path": "nodes[\"Body\"].inputs[0].default_value",
+    "index": 0
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.5485814809799194
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.5485814809799194
+     ],
+     "hr": [
+      1300.0,
+      0.5485814809799194
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.5485814809799194
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.5485814809799194
+     ],
+     "hr": [
+      1963.0,
+      0.5485814809799194
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option A RECOMMENDED, Hadi decides: cutter stays context through C3 (houseboat is the discussed boat B044-B047; no colour pop at the C2/C3 join)"
+  },
+  {
+   "row": "CUTTER-DIM",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | tablet",
+    "path": "nodes[\"Body\"].inputs[0].default_value",
+    "index": 1
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.480093777179718
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.480093777179718
+     ],
+     "hr": [
+      1300.0,
+      0.480093777179718
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.480093777179718
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.480093777179718
+     ],
+     "hr": [
+      1963.0,
+      0.480093777179718
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option A RECOMMENDED, Hadi decides: cutter stays context through C3 (houseboat is the discussed boat B044-B047; no colour pop at the C2/C3 join)"
+  },
+  {
+   "row": "CUTTER-DIM",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | tablet",
+    "path": "nodes[\"Body\"].inputs[0].default_value",
+    "index": 2
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.3509090840816498
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.3509090840816498
+     ],
+     "hr": [
+      1300.0,
+      0.3509090840816498
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.3509090840816498
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.3509090840816498
+     ],
+     "hr": [
+      1963.0,
+      0.3509090840816498
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option A RECOMMENDED, Hadi decides: cutter stays context through C3 (houseboat is the discussed boat B044-B047; no colour pop at the C2/C3 join)"
+  },
+  {
+   "row": "CUTTER-DIM",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | tablet",
+    "path": "nodes[\"Bounce\"].inputs[0].default_value",
+    "index": 0
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.5485814809799194
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.5485814809799194
+     ],
+     "hr": [
+      1300.0,
+      0.5485814809799194
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.5485814809799194
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.5485814809799194
+     ],
+     "hr": [
+      1963.0,
+      0.5485814809799194
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option A RECOMMENDED, Hadi decides: cutter stays context through C3 (houseboat is the discussed boat B044-B047; no colour pop at the C2/C3 join)"
+  },
+  {
+   "row": "CUTTER-DIM",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | tablet",
+    "path": "nodes[\"Bounce\"].inputs[0].default_value",
+    "index": 1
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.480093777179718
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.480093777179718
+     ],
+     "hr": [
+      1300.0,
+      0.480093777179718
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.480093777179718
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.480093777179718
+     ],
+     "hr": [
+      1963.0,
+      0.480093777179718
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option A RECOMMENDED, Hadi decides: cutter stays context through C3 (houseboat is the discussed boat B044-B047; no colour pop at the C2/C3 join)"
+  },
+  {
+   "row": "CUTTER-DIM",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | tablet",
+    "path": "nodes[\"Bounce\"].inputs[0].default_value",
+    "index": 2
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.3509090840816498
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.3509090840816498
+     ],
+     "hr": [
+      1300.0,
+      0.3509090840816498
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.3509090840816498
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.3509090840816498
+     ],
+     "hr": [
+      1963.0,
+      0.3509090840816498
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option A RECOMMENDED, Hadi decides: cutter stays context through C3 (houseboat is the discussed boat B044-B047; no colour pop at the C2/C3 join)"
+  },
+  {
+   "row": "BT-2",
+   "op": "add_difference",
+   "target": "intended-differences.json",
+   "select": {},
+   "value": {
+    "id": "fourth-indicator-on-word",
+    "pattern": "emphasis lands on its spoken word",
+    "status": "declared U4-C3-ROWS Dec 26 2026 from BT-2/TW-3",
+    "what": "Indicator | FOURTH + underline grow 1591-1599, full on B046 \"fourth\" f1599 (v3 drawn 1531-1602, full f1538); shrink 1615-1622; bracket episode 1792-1902 unchanged",
+    "span": "1531-1622",
+    "objects": [
+     "Indicator | FOURTH",
+     "B046 | FOURTH underline"
+    ],
+    "proof": "check_c3.py BT-2 per-frame scale/presence on spec copy",
+    "known_bad": "v3 indicator full 61f before its word",
+    "compare": "judged, never exempted"
+   },
+   "reason": "declared intended difference vs v3"
+  },
+  {
+   "row": "SO-3",
+   "op": "add_difference",
+   "target": "intended-differences.json",
+   "select": {},
+   "value": {
+    "id": "register-builds-on-b045",
+    "pattern": "nothing before the story introduces it",
+    "status": "declared U4-C3-ROWS Dec 26 2026 from SO-3",
+    "what": "coordinate register + labels build 1324-1343 on B045 (v3 drawn from f1305 in the B044 pause)",
+    "span": "1305-1343",
+    "objects": [
+     "Coordinate register",
+     "Coordinate ink",
+     "B046 | Make room",
+     "Ink | ,.003",
+     "Ink | ,.004",
+     "Ink | SIZE.001",
+     "Ink | HISTORY",
+     "Ink | SPEED.001",
+     "Register jaw",
+     "Bracket",
+     "Register jaw.001",
+     "Bracket.001"
+    ],
+    "proof": "check_c3.py SO-3 per-frame presence/scale on spec copy",
+    "known_bad": "v3 register labels drawn f1305 before B045",
+    "compare": "judged, never exempted"
+   },
+   "reason": "declared intended difference vs v3"
+  },
+  {
+   "row": "CUTTER-DIM",
+   "op": "add_difference",
+   "target": "intended-differences.json",
+   "select": {},
+   "value": {
+    "id": "cutter-context-in-c3-option-a",
+    "pattern": "focus colour = discussed boat",
+    "status": "declared U4-C3-ROWS Dec 26 2026, OPTION A pending Hadi (option B = spec-rows-C3-cutter-focus-fill.json)",
+    "what": "cutter line/edge/tablet/glow stay context colour 1299-1962 (v3 focus; C2 fill steps back to focus at f1299). Recommended: houseboat alone is discussed in C3 and dim removes the unexplained pop at the chunk join. Hadi decides in CHUNK-NOTES; not decided silently.",
+    "span": "1299-1962",
+    "objects": [
+     "Map | cutter | edge",
+     "Map | cutter | line",
+     "Map | cutter | line | glow C6",
+     "Map | cutter | tablet"
+    ],
+    "proof": "check_c3.py CUTTER per-frame both variants on spec copies",
+    "known_bad": "cutter silently focus or dim with no Hadi flag",
+    "compare": "judged, never exempted"
+   },
+   "reason": "declared option, pending Hadi"
+  },
+  {
+   "row": "F1865",
+   "op": "requirement",
+   "target": null,
+   "select": {},
+   "value": {
+    "owner": "U4-GEN-C3",
+    "requirement": "10 v3 dump channels unreadable from f1865 (B001 | LLM#2|body_hash, B007 | Google#2|body_hash, Echo | opening#2/fork#2/fork.001#2/junction#2 bevel_start+bevel_end) belong to #2 duplicate objects absent from the spec (0 hits in anim/look/layout/hide) and are constant before f1865; C3 build needs no values for them and must never read the NaN tail as data. Compare treats those channels/owners late-unknown from f1865; built-scene values come from the GEN evaluated dump only."
+   },
+   "reason": "evaluated data only; nothing guessed"
+  },
+  {
+   "row": "RIGHT-ANGLE-C3",
+   "op": "requirement",
+   "target": null,
+   "select": {},
+   "value": {
+    "owner": "U4-GEN-C3",
+    "requirement": "CHUNK-NOTES flag: right-angle family f1748-1815 (B047 | Right angle.001, Right angle.002/.003 + corner extension f1745) sits inside the B047 answer (\"left in this room that's perpendicular to all three\", words f1750-1802), after the trial direction f1643-1779 and the 1.60s pause; census PASS, no timing change in this fill. Hadi judges the mark on the watchable chunk."
+   },
+   "reason": "flag, not a silent change"
+  }
+ ]
+}

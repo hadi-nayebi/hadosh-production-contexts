@@ -1,0 +1,8377 @@
+{
+ "job": "U4-C1-G11-FIX-REDO2",
+ "redo_of": "U4-C1-G11-FIX-REDO",
+ "method_source": "REV-U4-C1-G11-FIX-REDO",
+ "basis": "fresh copy of live unit4-build/spec/ at redo start (work/u4-c1-g11-fix-redo/spec-basis/, sha256 list live-spec-sha-before.txt; live had drifted DOF/camera/decisions since the first fill); 1962-frame build basis, C1 f1-680 judged, head_z keys f1-1962",
+ "status": "fill only; live unit4-build/spec/ untouched; apply with the kit change below (U4-KIT-TIPZ repointed to this head_z geometry, gated on REV-U4-C1-G11-FIX-REDO2), then C1 re-draft + gate",
+ "design": "restore head rise on the head-origin datum + CC-1/CC-2 card offsets clearance-searched on that exact geometry (prove_g11.py): houseboat (0.0, -0.011) speedboat (0.211, -0.093) (XY only; card z = speed height, never moved). The first fill's declared tilt geometry (tip XY datum, tip_z = v3 head z) FAILs G11 5 pairs and no constant houseboat offset within 0.60 u clears it (smallest clearing constant offset 0.82 u); head-origin geometry clears with the offsets above, worst settled/moving in prove.log.",
+ "geometry": "ONE geometry, head-origin datum (work/u4-c1-g11-fix-redo/geometry.py DEFINITION, embedded verbatim by make_fill): hub = plan tail (grid origin); dir = (cos angle_deg, sin angle_deg) from boats_map; length = item length; head_len = plan_arrows head_len (kit standard_head x static overlap shrink where declared: houseboat/speedboat/cutter factor 0.627, canoe/kayak 0.826, else none; per-boat values in derived). Builder span = [render.frame_start, render.frame_end] (Unit 4 f1-1962), always the full unit span regardless of chunk --range scope; all evaluations at integer frames in the span. head_z schema EXACT: a map_arrows item field head_z = {interpolation, keys} and no other subkey (provenance settled/fit/source lives in the fill derived table, never in the spec item); interpolation exactly the string 'linear'; keys a non-empty list of [frame, z] pairs, frame a JSON integer >= 1 (bool and float frames refused by name, even integral floats: kit _frame grammar), z a finite non-bool number, frames strictly increasing, first key frame <= span start and last key frame >= span end (uncovered span refused by name, no silent extrapolation); head_z(t) = piecewise LINEAR interpolation of keys, constant outside the key range; keys are an RDP fit (tol 0.01 u) to v3 evaluated Head world z f1-1962. head_z on a history/tip item, or any unknown item key, refused by name; plan_arrows strips head_z before arrow_seat.plan_arrow / arrow_pair.spec_problems (hub-strip precedent), plan['spec'] is the entry without head_z, plan['head_z'] the validated keys; head_z present but anim channels or frame span not supplied to the plan refused by name (plan_layer passes anim.json channels+static and render span). q source and channel disposition (anim.json channels+static, owners Vector/Length/Shaft/Head/Arrowhead | <boat>): Head location[0] is REQUIRED exactly once, keyed (static refused), and is the q source READ-NOT-KEYED: q(t) = s_root(t)*HeadLocX_anim(t)/(length-head_len), HeadLocX_anim evaluated as an F-curve at integer frames (key co/hl/hr/ipo, ipo LINEAR/BEZIER/CONSTANT default BEZIER, handles default co, arrow_layer._eval_tip_curve semantics, CONSTANT extrapolation outside first/last key; Unit 4 LINEAR f1-626 then constant, q within 4e-8 of 1 after f626; in the GEN dump q equals Head XY radial distance from hub/(length-head_len)); Length scale[0] is REQUIRED exactly once, keyed, cross-checked evaluated-equal to Head location[0] within 1e-6 u at every integer frame in the span (mismatch refused by name). Both channels are INPUT-ONLY: they stay in anim.json (never deleted by fill or apply), anim_problems exempts exactly these two from double-keying/rest checks and applies the q rules instead, plan exposes them as input_only_anim {(owner,path,index)}, and build_unit L4_anim SKIPS exactly them (replaced_by precedent) because the builder writes replacement Length scale[0] / Head location[0] keys; a chunk scope that drops either channel for a kept head_z arrow is refused by name as missing q source. Vector scale[0..2] optional, at most once each, is the s_root source and is keyed as-is by L4_anim (builder never writes root scale); Head scale[0..2] optional, at most once each, is the head_scale source and is keyed as-is (builder never writes Head scale); an absent scale index = 1, a static scale channel = its value, a keyed scale channel evaluated like q; s_root(t) and head_scale(t) must each be uniform (x=y=z within 1e-9), finite and > 0 at every integer frame in the span, else refused by name (Unit 4 census channels+static per boat: Head location[0] + Length scale[0] keyed, Head location[1,2] static 0, Head scale[0] static 1, nothing else; so s_root = head_scale = 1 on every frame). A STATIC channel (no keys, finite value) at exactly its rest value is allowed and applied/proven as-is by L4_anim for Head location[1,2] = 0 and Length scale[1,2] = 1 only; a keyed or non-rest version of those, and every other anim channel on the five rig objects (Vector location/rotation_euler/rotation_quaternion, any Shaft/Arrowhead channel incl. color/hide_render), is refused by name for a head_z arrow; presence stays in the hide layer and colour in look/materials as now. length-head_len > 0 and |H(t)-hub| > 0 at every integer frame in the span, else refused by name (u undefined). Head origin H(t) = (hub.x+dir.x*q(t)*(length-head_len), hub.y+dir.y*q(t)*(length-head_len), head_z(t)); axis u(t) = normalize(H(t)-hub); shaft hub->H; cone base at H, axis u, cone length head_len, tip T(t) = H(t) + s_root(t)*head_scale(t)*head_len*u(t), so settled tip_z = head_z + head_len*u.z (tip is not the datum; Head origin is: XY inset datum + speed height). Rig keying (builder, tip-arrow precedent): Vector root location = hub unkeyed (tail at hub, G9 unchanged), rotation_mode QUATERNION, root quaternion = arrow_layer._aim_quat(u(t)): local +X -> u, roll pinned by up reference world +Z when |u.z| < 0.9 else world +Y, local Y = normalize(up x u), local Z = u x Y (local Z as close to world +Z as u allows; leader Head-local offsets rotate with exactly this roll, world offset = s_root*head_scale*R*offset); Length scale[0] = Head location[0] = |H(t)-hub|/s_root(t) (identical builder keys on both); Head location[1,2] = 0, Length scale[1,2] = 1, root/Head scale rest 1. Builder keys are LINEAR (handles at co, F-curve extrapolation CONSTANT) at integer frames: seed = span ends + head_z key frames + q-source key frames + s_root/head_scale key frames (all inside the span), then repeatedly insert the midpoint floor((a+b)/2) of any segment [a,b] whose built Head origin (hub + s_root(t)*x_interp(t)*R(q_interp(t))*+X, x LINEAR-interpolated, quaternion components LINEAR-interpolated then normalised) deviates from H(t) by > 5e-5 u at any integer frame inside the segment, until every integer frame in the span is within 5e-5 u; quaternion sign continuity in frame order (flip q if dot(q, previous key q) < 0, first key sign as _aim_quat returns). Rest pose = state at span end: root quat _aim_quat(u(span end)), Length scale[0] = Head location[0] = |H(span end)-hub|/s_root(span end), other rest values as above; verify/geometry judged at that rest state, tray-seat gate does not apply to a head_z arrow (its axis_z is H(span end).z). Units/items without head_z build byte-identically to before.",
+ "apply": {
+  "set_arrows_item_field": "arrows.json map_arrows.items[id==select.id][field] = value; refuse if current != was",
+  "replace_channel": "anim.json channels entry owner/path/index == select replaced by value; refuse if sha256 of current (sort_keys json) != was_sha256",
+  "set_layout_loc_xy": "layout.json objects[select.object].loc = value; refuse if current != was",
+  "promote": "back up live spec first (dated copy plus sha256 list of every spec JSON); hash-compare live spec against work/u4-c1-g11-fix-redo/live-spec-sha-before.txt and REFUSE on any drift (rerun make_fill.py on a fresh copy instead of promoting); after apply, verify by identity: live JSON diff against work/u4-c1-g11-fix-redo/spec-copy/ must be zero paths, plus the chunk dry run; a stale-but-buildable spec passing a dry run is not verification"
+ },
+ "kit_changes_needed": [
+  "kit/arrow_layer.py + kit/build_unit.py L4_anim: map_arrows item field head_z built EXACTLY as the geometry field above (geometry.DEFINITION, executable form geometry.validate_head_z / rig_channel_disposition / builder_keys in work/u4-c1-g11-fix-redo/geometry.py; proof check_rig.py): schema exact {interpolation: 'linear', keys [[int frame, z]...]} covering the builder span render.frame_start..frame_end, every other subkey/frame shape refused by name; plan_arrows strips head_z before plan_arrow/spec_problems (plan['spec'] without it, plan['head_z'] validated keys), plan_layer passes anim channels+static and render span (head_z without them refused by name). Channel disposition: Head location[0] q source READ-NOT-KEYED + Length scale[0] evaluated-equal cross-check, both INPUT-ONLY (stay in anim.json, anim_problems exempts exactly them from double-keying/rest and applies the q rules, plan input_only_anim, L4_anim skips exactly them, builder writes replacement Length/Head x); Vector scale = s_root source and Head scale = head_scale source, keyed as-is by L4_anim, absent index = 1, uniform finite > 0 every integer frame else refused; every other rig anim channel refused by name. Builder: root at hub rotation_mode QUATERNION, _aim_quat(u) roll/up (+Z ref |u.z|<0.9 else +Y, Y=normalize(up x u), Z=u x Y), sign continuity, LINEAR quat components normalised + Length/Head x = |H-hub|/s_root, seed+midpoint adaptive subdivision to built Head within 5e-5 u of H(t) every integer frame in span, CONSTANT extrapolation; rest pose = span-end state; tray-seat gate N/A to head_z (axis_z = H(span end).z); shaft tail at hub (G9 unchanged); leaders ride Head with the pinned roll; frozen Units 1-3 / items without head_z byte-identical. Kit tests land the check_rig.py hostile shapes (extra subkey, float frame, non-linear, uncovered span, missing q source, Length!=Head, rotation_euler anim, non-uniform/zero scale) in kit/test_arrow_layer.py.",
+  "intended-differences.json: boat-head-lift row rewritten (Head origin at XY inset datum + head_z(t) linear keys, proof: built Head origin within 5e-5 u of H(t), tail == hub every drawn frame).",
+  "compare_gen_u4.py: Head/Shaft expected positions from H(t) formula, not tray and not tilt tip datum."
+ ],
+ "derived": {
+  "galleon": {
+   "head_z_keys": 17,
+   "settled_head_z_f613": 1.686071,
+   "fit_tol_u": 0.01,
+   "fit_max_err_u": 0.008656,
+   "source": "unit4-build/dump-gen-c01 v3 Head | galleon world z, f1-1962",
+   "head_len": 0.153,
+   "length": 1.354921,
+   "z_f1": 0.124,
+   "z_max": 1.6861
+  },
+  "yacht": {
+   "head_z_keys": 16,
+   "settled_head_z_f613": 1.550139,
+   "fit_tol_u": 0.01,
+   "fit_max_err_u": 0.008656,
+   "source": "unit4-build/dump-gen-c01 v3 Head | yacht world z, f1-1962",
+   "head_len": 0.153,
+   "length": 1.338694,
+   "z_f1": 0.124,
+   "z_max": 1.5501
+  },
+  "runabout": {
+   "head_z_keys": 17,
+   "settled_head_z_f613": 1.029687,
+   "fit_tol_u": 0.01,
+   "fit_max_err_u": 0.009828,
+   "source": "unit4-build/dump-gen-c01 v3 Head | runabout world z, f1-1962",
+   "head_len": 0.153,
+   "length": 1.177237,
+   "z_f1": 0.124,
+   "z_max": 1.384
+  },
+  "canoe": {
+   "head_z_keys": 16,
+   "settled_head_z_f613": 1.617974,
+   "fit_tol_u": 0.01,
+   "fit_max_err_u": 0.008656,
+   "source": "unit4-build/dump-gen-c01 v3 Head | canoe world z, f1-1962",
+   "head_len": 0.126378,
+   "length": 0.919,
+   "z_f1": 0.124,
+   "z_max": 1.618
+  },
+  "kayak": {
+   "head_z_keys": 18,
+   "settled_head_z_f613": 1.900886,
+   "fit_tol_u": 0.01,
+   "fit_max_err_u": 0.008656,
+   "source": "unit4-build/dump-gen-c01 v3 Head | kayak world z, f1-1962",
+   "head_len": 0.126378,
+   "length": 0.919,
+   "z_f1": 0.124,
+   "z_max": 1.9009
+  },
+  "coracle": {
+   "head_z_keys": 16,
+   "settled_head_z_f613": 1.184455,
+   "fit_tol_u": 0.01,
+   "fit_max_err_u": 0.008656,
+   "source": "unit4-build/dump-gen-c01 v3 Head | coracle world z, f1-1962",
+   "head_len": 0.153,
+   "length": 0.967197,
+   "z_f1": 0.124,
+   "z_max": 1.384
+  },
+  "longship": {
+   "head_z_keys": 19,
+   "settled_head_z_f613": 2.384401,
+   "fit_tol_u": 0.01,
+   "fit_max_err_u": 0.009119,
+   "source": "unit4-build/dump-gen-c01 v3 Head | longship world z, f1-1962",
+   "head_len": 0.153,
+   "length": 0.779725,
+   "z_f1": 0.124,
+   "z_max": 2.3844
+  },
+  "trireme": {
+   "head_z_keys": 17,
+   "settled_head_z_f613": 1.060359,
+   "fit_tol_u": 0.01,
+   "fit_max_err_u": 0.009338,
+   "source": "unit4-build/dump-gen-c01 v3 Head | trireme world z, f1-1962",
+   "head_len": 0.153,
+   "length": 0.818233,
+   "z_f1": 0.124,
+   "z_max": 1.384
+  },
+  "carrack": {
+   "head_z_keys": 18,
+   "settled_head_z_f613": 2.095717,
+   "fit_tol_u": 0.01,
+   "fit_max_err_u": 0.00976,
+   "source": "unit4-build/dump-gen-c01 v3 Head | carrack world z, f1-1962",
+   "head_len": 0.153,
+   "length": 1.02632,
+   "z_f1": 0.124,
+   "z_max": 2.0957
+  },
+  "hovercraft": {
+   "head_z_keys": 16,
+   "settled_head_z_f613": 1.270483,
+   "fit_tol_u": 0.01,
+   "fit_max_err_u": 0.008656,
+   "source": "unit4-build/dump-gen-c01 v3 Head | hovercraft world z, f1-1962",
+   "head_len": 0.153,
+   "length": 1.339,
+   "z_f1": 0.124,
+   "z_max": 1.384
+  },
+  "houseboat": {
+   "head_z_keys": 19,
+   "settled_head_z_f613": 0.821901,
+   "fit_tol_u": 0.01,
+   "fit_max_err_u": 0.008656,
+   "source": "unit4-build/dump-gen-c01 v3 Head | houseboat world z, f1-1962",
+   "head_len": 0.095931,
+   "length": 0.709,
+   "z_f1": 0.124,
+   "z_max": 1.384
+  },
+  "speedboat": {
+   "head_z_keys": 22,
+   "settled_head_z_f613": 2.332865,
+   "fit_tol_u": 0.01,
+   "fit_max_err_u": 0.00953,
+   "source": "unit4-build/dump-gen-c01 v3 Head | speedboat world z, f1-1962",
+   "head_len": 0.095931,
+   "length": 0.709,
+   "z_f1": 0.124,
+   "z_max": 2.3329
+  },
+  "cutter": {
+   "head_z_keys": 19,
+   "settled_head_z_f613": 0.955974,
+   "fit_tol_u": 0.01,
+   "fit_max_err_u": 0.008656,
+   "source": "unit4-build/dump-gen-c01 v3 Head | cutter world z, f1-1962",
+   "head_len": 0.095931,
+   "length": 0.709,
+   "z_f1": 0.124,
+   "z_max": 1.384
+  }
+ },
+ "entries": [
+  {
+   "row": "G11-RISE",
+   "op": "set_arrows_item_field",
+   "target": "arrows.json",
+   "select": {
+    "id": "galleon"
+   },
+   "field": "head_z",
+   "was": null,
+   "value": {
+    "interpolation": "linear",
+    "keys": [
+     [
+      1,
+      0.124
+     ],
+     [
+      128,
+      0.12
+     ],
+     [
+      132,
+      0.135105
+     ],
+     [
+      138,
+      0.20804
+     ],
+     [
+      146,
+      0.377756
+     ],
+     [
+      152,
+      0.541574
+     ],
+     [
+      168,
+      1.019493
+     ],
+     [
+      176,
+      1.219758
+     ],
+     [
+      180,
+      1.29596
+     ],
+     [
+      184,
+      1.350778
+     ],
+     [
+      190,
+      1.384
+     ],
+     [
+      570,
+      1.384
+     ],
+     [
+      577,
+      1.420977
+     ],
+     [
+      594,
+      1.63875
+     ],
+     [
+      598,
+      1.673051
+     ],
+     [
+      602,
+      1.686071
+     ],
+     [
+      1962,
+      1.686071
+     ]
+    ]
+   }
+  },
+  {
+   "row": "G11-RISE",
+   "op": "set_arrows_item_field",
+   "target": "arrows.json",
+   "select": {
+    "id": "yacht"
+   },
+   "field": "head_z",
+   "was": null,
+   "value": {
+    "interpolation": "linear",
+    "keys": [
+     [
+      1,
+      0.124
+     ],
+     [
+      128,
+      0.12
+     ],
+     [
+      132,
+      0.135105
+     ],
+     [
+      138,
+      0.20804
+     ],
+     [
+      146,
+      0.377756
+     ],
+     [
+      152,
+      0.541574
+     ],
+     [
+      168,
+      1.019493
+     ],
+     [
+      176,
+      1.219758
+     ],
+     [
+      180,
+      1.29596
+     ],
+     [
+      184,
+      1.350778
+     ],
+     [
+      190,
+      1.384
+     ],
+     [
+      575,
+      1.384
+     ],
+     [
+      582,
+      1.404361
+     ],
+     [
+      599,
+      1.524158
+     ],
+     [
+      607,
+      1.550139
+     ],
+     [
+      1962,
+      1.550139
+     ]
+    ]
+   }
+  },
+  {
+   "row": "G11-RISE",
+   "op": "set_arrows_item_field",
+   "target": "arrows.json",
+   "select": {
+    "id": "runabout"
+   },
+   "field": "head_z",
+   "was": null,
+   "value": {
+    "interpolation": "linear",
+    "keys": [
+     [
+      1,
+      0.124
+     ],
+     [
+      128,
+      0.12
+     ],
+     [
+      132,
+      0.135105
+     ],
+     [
+      138,
+      0.20804
+     ],
+     [
+      146,
+      0.377756
+     ],
+     [
+      152,
+      0.541574
+     ],
+     [
+      168,
+      1.019493
+     ],
+     [
+      176,
+      1.219758
+     ],
+     [
+      180,
+      1.29596
+     ],
+     [
+      184,
+      1.350778
+     ],
+     [
+      190,
+      1.384
+     ],
+     [
+      540,
+      1.384
+     ],
+     [
+      547,
+      1.340702
+     ],
+     [
+      564,
+      1.085333
+     ],
+     [
+      568,
+      1.045005
+     ],
+     [
+      572,
+      1.029687
+     ],
+     [
+      1962,
+      1.029687
+     ]
+    ]
+   }
+  },
+  {
+   "row": "G11-RISE",
+   "op": "set_arrows_item_field",
+   "target": "arrows.json",
+   "select": {
+    "id": "canoe"
+   },
+   "field": "head_z",
+   "was": null,
+   "value": {
+    "interpolation": "linear",
+    "keys": [
+     [
+      1,
+      0.124
+     ],
+     [
+      128,
+      0.12
+     ],
+     [
+      132,
+      0.135105
+     ],
+     [
+      138,
+      0.20804
+     ],
+     [
+      146,
+      0.377756
+     ],
+     [
+      152,
+      0.541574
+     ],
+     [
+      168,
+      1.019493
+     ],
+     [
+      176,
+      1.219758
+     ],
+     [
+      180,
+      1.29596
+     ],
+     [
+      184,
+      1.350778
+     ],
+     [
+      190,
+      1.384
+     ],
+     [
+      550,
+      1.384
+     ],
+     [
+      557,
+      1.412617
+     ],
+     [
+      574,
+      1.581273
+     ],
+     [
+      582,
+      1.617974
+     ],
+     [
+      1962,
+      1.617974
+     ]
+    ]
+   }
+  },
+  {
+   "row": "G11-RISE",
+   "op": "set_arrows_item_field",
+   "target": "arrows.json",
+   "select": {
+    "id": "kayak"
+   },
+   "field": "head_z",
+   "was": null,
+   "value": {
+    "interpolation": "linear",
+    "keys": [
+     [
+      1,
+      0.124
+     ],
+     [
+      128,
+      0.12
+     ],
+     [
+      132,
+      0.135105
+     ],
+     [
+      138,
+      0.20804
+     ],
+     [
+      146,
+      0.377756
+     ],
+     [
+      152,
+      0.541574
+     ],
+     [
+      168,
+      1.019493
+     ],
+     [
+      176,
+      1.219758
+     ],
+     [
+      182,
+      1.326297
+     ],
+     [
+      188,
+      1.380139
+     ],
+     [
+      555,
+      1.384
+     ],
+     [
+      558,
+      1.39665
+     ],
+     [
+      562,
+      1.446761
+     ],
+     [
+      566,
+      1.52396
+     ],
+     [
+      579,
+      1.819017
+     ],
+     [
+      583,
+      1.878322
+     ],
+     [
+      587,
+      1.900886
+     ],
+     [
+      1962,
+      1.900886
+     ]
+    ]
+   }
+  },
+  {
+   "row": "G11-RISE",
+   "op": "set_arrows_item_field",
+   "target": "arrows.json",
+   "select": {
+    "id": "coracle"
+   },
+   "field": "head_z",
+   "was": null,
+   "value": {
+    "interpolation": "linear",
+    "keys": [
+     [
+      1,
+      0.124
+     ],
+     [
+      128,
+      0.12
+     ],
+     [
+      132,
+      0.135105
+     ],
+     [
+      138,
+      0.20804
+     ],
+     [
+      146,
+      0.377756
+     ],
+     [
+      152,
+      0.541574
+     ],
+     [
+      168,
+      1.019493
+     ],
+     [
+      176,
+      1.219758
+     ],
+     [
+      180,
+      1.29596
+     ],
+     [
+      184,
+      1.350778
+     ],
+     [
+      190,
+      1.384
+     ],
+     [
+      545,
+      1.384
+     ],
+     [
+      552,
+      1.359582
+     ],
+     [
+      569,
+      1.215732
+     ],
+     [
+      577,
+      1.184455
+     ],
+     [
+      1962,
+      1.184455
+     ]
+    ]
+   }
+  },
+  {
+   "row": "G11-RISE",
+   "op": "set_arrows_item_field",
+   "target": "arrows.json",
+   "select": {
+    "id": "longship"
+   },
+   "field": "head_z",
+   "was": null,
+   "value": {
+    "interpolation": "linear",
+    "keys": [
+     [
+      1,
+      0.124
+     ],
+     [
+      128,
+      0.12
+     ],
+     [
+      132,
+      0.135105
+     ],
+     [
+      138,
+      0.20804
+     ],
+     [
+      146,
+      0.377756
+     ],
+     [
+      152,
+      0.541574
+     ],
+     [
+      168,
+      1.019493
+     ],
+     [
+      176,
+      1.219758
+     ],
+     [
+      182,
+      1.326297
+     ],
+     [
+      188,
+      1.380139
+     ],
+     [
+      561,
+      1.386744
+     ],
+     [
+      565,
+      1.446783
+     ],
+     [
+      569,
+      1.56904
+     ],
+     [
+      573,
+      1.733017
+     ],
+     [
+      581,
+      2.10114
+     ],
+     [
+      585,
+      2.256646
+     ],
+     [
+      589,
+      2.358575
+     ],
+     [
+      592,
+      2.384401
+     ],
+     [
+      1962,
+      2.384401
+     ]
+    ]
+   }
+  },
+  {
+   "row": "G11-RISE",
+   "op": "set_arrows_item_field",
+   "target": "arrows.json",
+   "select": {
+    "id": "trireme"
+   },
+   "field": "head_z",
+   "was": null,
+   "value": {
+    "interpolation": "linear",
+    "keys": [
+     [
+      1,
+      0.124
+     ],
+     [
+      128,
+      0.12
+     ],
+     [
+      132,
+      0.135105
+     ],
+     [
+      138,
+      0.20804
+     ],
+     [
+      146,
+      0.377756
+     ],
+     [
+      152,
+      0.541574
+     ],
+     [
+      168,
+      1.019493
+     ],
+     [
+      176,
+      1.219758
+     ],
+     [
+      180,
+      1.29596
+     ],
+     [
+      184,
+      1.350778
+     ],
+     [
+      190,
+      1.384
+     ],
+     [
+      585,
+      1.384
+     ],
+     [
+      592,
+      1.342866
+     ],
+     [
+      609,
+      1.099145
+     ],
+     [
+      613,
+      1.060359
+     ],
+     [
+      617,
+      1.045603
+     ],
+     [
+      1962,
+      1.045603
+     ]
+    ]
+   }
+  },
+  {
+   "row": "G11-RISE",
+   "op": "set_arrows_item_field",
+   "target": "arrows.json",
+   "select": {
+    "id": "carrack"
+   },
+   "field": "head_z",
+   "was": null,
+   "value": {
+    "interpolation": "linear",
+    "keys": [
+     [
+      1,
+      0.124
+     ],
+     [
+      128,
+      0.12
+     ],
+     [
+      132,
+      0.135105
+     ],
+     [
+      138,
+      0.20804
+     ],
+     [
+      146,
+      0.377756
+     ],
+     [
+      152,
+      0.541574
+     ],
+     [
+      168,
+      1.019493
+     ],
+     [
+      176,
+      1.219758
+     ],
+     [
+      182,
+      1.326297
+     ],
+     [
+      188,
+      1.380139
+     ],
+     [
+      565,
+      1.384
+     ],
+     [
+      568,
+      1.401308
+     ],
+     [
+      572,
+      1.469885
+     ],
+     [
+      576,
+      1.575636
+     ],
+     [
+      589,
+      1.982244
+     ],
+     [
+      593,
+      2.064423
+     ],
+     [
+      597,
+      2.095717
+     ],
+     [
+      1962,
+      2.095717
+     ]
+    ]
+   }
+  },
+  {
+   "row": "G11-RISE",
+   "op": "set_arrows_item_field",
+   "target": "arrows.json",
+   "select": {
+    "id": "hovercraft"
+   },
+   "field": "head_z",
+   "was": null,
+   "value": {
+    "interpolation": "linear",
+    "keys": [
+     [
+      1,
+      0.124
+     ],
+     [
+      128,
+      0.12
+     ],
+     [
+      132,
+      0.135105
+     ],
+     [
+      138,
+      0.20804
+     ],
+     [
+      146,
+      0.377756
+     ],
+     [
+      152,
+      0.541574
+     ],
+     [
+      168,
+      1.019493
+     ],
+     [
+      176,
+      1.219758
+     ],
+     [
+      180,
+      1.29596
+     ],
+     [
+      184,
+      1.350778
+     ],
+     [
+      190,
+      1.384
+     ],
+     [
+      580,
+      1.384
+     ],
+     [
+      587,
+      1.370085
+     ],
+     [
+      604,
+      1.288228
+     ],
+     [
+      612,
+      1.270483
+     ],
+     [
+      1962,
+      1.270483
+     ]
+    ]
+   }
+  },
+  {
+   "row": "G11-RISE",
+   "op": "set_arrows_item_field",
+   "target": "arrows.json",
+   "select": {
+    "id": "houseboat"
+   },
+   "field": "head_z",
+   "was": null,
+   "value": {
+    "interpolation": "linear",
+    "keys": [
+     [
+      1,
+      0.124
+     ],
+     [
+      128,
+      0.12
+     ],
+     [
+      132,
+      0.135105
+     ],
+     [
+      138,
+      0.20804
+     ],
+     [
+      146,
+      0.377756
+     ],
+     [
+      152,
+      0.541574
+     ],
+     [
+      168,
+      1.019493
+     ],
+     [
+      176,
+      1.219758
+     ],
+     [
+      180,
+      1.29596
+     ],
+     [
+      184,
+      1.350778
+     ],
+     [
+      190,
+      1.384
+     ],
+     [
+      266,
+      1.37961
+     ],
+     [
+      270,
+      1.347361
+     ],
+     [
+      274,
+      1.290121
+     ],
+     [
+      290,
+      0.958448
+     ],
+     [
+      294,
+      0.888287
+     ],
+     [
+      298,
+      0.839906
+     ],
+     [
+      302,
+      0.821901
+     ],
+     [
+      1962,
+      0.821901
+     ]
+    ]
+   }
+  },
+  {
+   "row": "G11-RISE",
+   "op": "set_arrows_item_field",
+   "target": "arrows.json",
+   "select": {
+    "id": "speedboat"
+   },
+   "field": "head_z",
+   "was": null,
+   "value": {
+    "interpolation": "linear",
+    "keys": [
+     [
+      1,
+      0.124
+     ],
+     [
+      128,
+      0.12
+     ],
+     [
+      132,
+      0.135105
+     ],
+     [
+      138,
+      0.20804
+     ],
+     [
+      146,
+      0.377756
+     ],
+     [
+      152,
+      0.541574
+     ],
+     [
+      168,
+      1.019493
+     ],
+     [
+      174,
+      1.17491
+     ],
+     [
+      178,
+      1.260277
+     ],
+     [
+      184,
+      1.350778
+     ],
+     [
+      188,
+      1.380139
+     ],
+     [
+      215,
+      1.394601
+     ],
+     [
+      217,
+      1.42421
+     ],
+     [
+      221,
+      1.527552
+     ],
+     [
+      233,
+      1.964591
+     ],
+     [
+      237,
+      2.061024
+     ],
+     [
+      239,
+      2.083194
+     ],
+     [
+      342,
+      2.088096
+     ],
+     [
+      350,
+      2.128079
+     ],
+     [
+      368,
+      2.290308
+     ],
+     [
+      376,
+      2.330871
+     ],
+     [
+      1962,
+      2.332865
+     ]
+    ]
+   }
+  },
+  {
+   "row": "G11-RISE",
+   "op": "set_arrows_item_field",
+   "target": "arrows.json",
+   "select": {
+    "id": "cutter"
+   },
+   "field": "head_z",
+   "was": null,
+   "value": {
+    "interpolation": "linear",
+    "keys": [
+     [
+      1,
+      0.124
+     ],
+     [
+      128,
+      0.12
+     ],
+     [
+      132,
+      0.135105
+     ],
+     [
+      138,
+      0.20804
+     ],
+     [
+      146,
+      0.377756
+     ],
+     [
+      152,
+      0.541574
+     ],
+     [
+      168,
+      1.019493
+     ],
+     [
+      176,
+      1.219758
+     ],
+     [
+      180,
+      1.29596
+     ],
+     [
+      184,
+      1.350778
+     ],
+     [
+      190,
+      1.384
+     ],
+     [
+      590,
+      1.384
+     ],
+     [
+      593,
+      1.371123
+     ],
+     [
+      597,
+      1.320092
+     ],
+     [
+      601,
+      1.241301
+     ],
+     [
+      614,
+      0.936008
+     ],
+     [
+      618,
+      0.873799
+     ],
+     [
+      622,
+      0.85007
+     ],
+     [
+      1962,
+      0.85007
+     ]
+    ]
+   }
+  },
+  {
+   "row": "CC-2",
+   "op": "replace_channel",
+   "target": "anim.json",
+   "select": {
+    "owner": "Word | houseboat",
+    "path": "location",
+    "index": 1
+   },
+   "was_sha256": "dbc3e9e378438bb82323845b806e7890466006d63ef13ca6be9cfdb8d74c2809",
+   "value": {
+    "action": "Word | houseboatAction",
+    "owner_kind": "OBJECT",
+    "owner": "Word | houseboat",
+    "data": null,
+    "path": "location",
+    "index": 1,
+    "extend": "CONSTANT",
+    "source": "U4-C1-G11-FIX-REDO",
+    "fix": "U4-C1-G11-FIX-REDO CC-1/CC-2 card offset (0.0, -0.011)",
+    "keys": [
+     {
+      "co": [
+       1.0,
+       -0.8160000071525574
+      ],
+      "hl": [
+       -0.3333333730697632,
+       -0.8160000071525574
+      ],
+      "hr": [
+       2.3333334922790527,
+       -0.8160000071525574
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       5.0,
+       -0.8160000071525574
+      ],
+      "hl": [
+       3.6666665077209473,
+       -0.8160000071525574
+      ],
+      "hr": [
+       6.333333492279053,
+       -0.8160000071525574
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       9.0,
+       -0.8160000071525574
+      ],
+      "hl": [
+       7.666666507720947,
+       -0.8160000071525574
+      ],
+      "hr": [
+       10.333333015441895,
+       -0.8160000071525574
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       13.0,
+       -0.8160000071525574
+      ],
+      "hl": [
+       11.666666984558105,
+       -0.8160000071525574
+      ],
+      "hr": [
+       14.333333015441895,
+       -0.8160000071525574
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       17.0,
+       -0.816556058883667
+      ],
+      "hl": [
+       15.666666984558105,
+       -0.8160000071525574
+      ],
+      "hr": [
+       18.33333396911621,
+       -0.8171121106147766
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       21.0,
+       -0.8293739185333252
+      ],
+      "hl": [
+       19.66666603088379,
+       -0.8221704587936401
+      ],
+      "hr": [
+       22.33333396911621,
+       -0.8365773782730103
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       25.0,
+       -0.8576237187385559
+      ],
+      "hl": [
+       23.66666603088379,
+       -0.8459259495735169
+      ],
+      "hr": [
+       26.33333396911621,
+       -0.869321487903595
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       29.0,
+       -0.8992817625999451
+      ],
+      "hl": [
+       27.66666603088379,
+       -0.8833683953285217
+      ],
+      "hr": [
+       30.33333396911621,
+       -0.9151951298713684
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       33.0,
+       -0.95232399559021
+      ],
+      "hl": [
+       31.66666603088379,
+       -0.9329748377799988
+      ],
+      "hr": [
+       34.33333206176758,
+       -0.9716731534004212
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       37.0,
+       -1.0147267208099364
+      ],
+      "hl": [
+       35.66666793823242,
+       -0.9925916419029236
+      ],
+      "hr": [
+       38.33333206176758,
+       -1.0368618593215941
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       41.0,
+       -1.0844659433364867
+      ],
+      "hl": [
+       39.66666793823242,
+       -1.0602135286331176
+      ],
+      "hr": [
+       42.33333206176758,
+       -1.1087183580398559
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       45.0,
+       -1.1595177278518676
+      ],
+      "hl": [
+       43.66666793823242,
+       -1.1338716373443603
+      ],
+      "hr": [
+       46.33333206176758,
+       -1.185163818359375
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       49.0,
+       -1.237858377456665
+      ],
+      "hl": [
+       47.66666793823242,
+       -1.2113028392791747
+      ],
+      "hr": [
+       50.33333206176758,
+       -1.2644139156341552
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       53.0,
+       -1.3174639568328856
+      ],
+      "hl": [
+       51.66666793823242,
+       -1.2913859710693358
+      ],
+      "hr": [
+       54.33333206176758,
+       -1.3435419425964354
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       57.0,
+       -1.401745997428894
+      ],
+      "hl": [
+       55.66666793823242,
+       -1.368725977897644
+      ],
+      "hr": [
+       58.33333206176758,
+       -1.434766016960144
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       61.0,
+       -1.5240770206451415
+      ],
+      "hl": [
+       59.66666793823242,
+       -1.4756220207214354
+      ],
+      "hr": [
+       62.33333206176758,
+       -1.5725320205688476
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       65.0,
+       -1.6916683540344237
+      ],
+      "hl": [
+       63.66666793823242,
+       -1.6285861358642577
+      ],
+      "hr": [
+       66.33333587646484,
+       -1.7547505722045897
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       69.0,
+       -1.9000638351440429
+      ],
+      "hl": [
+       67.66666412353516,
+       -1.824860774040222
+      ],
+      "hr": [
+       70.33333587646484,
+       -1.9752668962478637
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       73.0,
+       -2.1380318031311036
+      ],
+      "hl": [
+       71.66666412353516,
+       -2.055562816619873
+      ],
+      "hr": [
+       74.33333587646484,
+       -2.220500789642334
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       77.0,
+       -2.3880501613616945
+      ],
+      "hl": [
+       75.66666412353516,
+       -2.3051431999206544
+      ],
+      "hr": [
+       78.33333587646484,
+       -2.4709571228027345
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       81.0,
+       -2.6273880825042726
+      ],
+      "hl": [
+       79.66666412353516,
+       -2.5521291122436525
+      ],
+      "hr": [
+       82.33333587646484,
+       -2.7026470527648927
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       85.0,
+       -2.8297832832336427
+      ],
+      "hl": [
+       83.66666412353516,
+       -2.771993003845215
+      ],
+      "hr": [
+       86.33333587646484,
+       -2.8875735626220704
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       89.0,
+       -2.972949348449707
+      ],
+      "hl": [
+       87.66666412353516,
+       -2.9338076934814454
+      ],
+      "hr": [
+       90.33333587646484,
+       -3.012091003417969
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       93.0,
+       -3.066215835571289
+      ],
+      "hl": [
+       91.66666412353516,
+       -3.044139944076538
+      ],
+      "hr": [
+       94.33333587646484,
+       -3.08829172706604
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       97.0,
+       -3.1003940925598146
+      ],
+      "hl": [
+       95.66666412353516,
+       -3.1003940925598146
+      ],
+      "hr": [
+       97.33333587646484,
+       -3.1003940925598146
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       98.0,
+       -3.1003940925598146
+      ],
+      "hl": [
+       97.66666412353516,
+       -3.1003940925598146
+      ],
+      "hr": [
+       98.66666412353516,
+       -3.1003940925598146
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       100.0,
+       -3.1003940925598146
+      ],
+      "hl": [
+       99.33333587646484,
+       -3.1003940925598146
+      ],
+      "hr": [
+       100.66666412353516,
+       -3.1003940925598146
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       102.0,
+       -3.1003940925598146
+      ],
+      "hl": [
+       101.33333587646484,
+       -3.1003940925598146
+      ],
+      "hr": [
+       102.66666412353516,
+       -3.1003940925598146
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       104.0,
+       -3.1003940925598146
+      ],
+      "hl": [
+       103.33333587646484,
+       -3.1003940925598146
+      ],
+      "hr": [
+       104.66666412353516,
+       -3.1003940925598146
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       106.0,
+       -3.1003940925598146
+      ],
+      "hl": [
+       105.33333587646484,
+       -3.1003940925598146
+      ],
+      "hr": [
+       106.66666412353516,
+       -3.1003940925598146
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       108.0,
+       -3.1003940925598146
+      ],
+      "hl": [
+       107.33333587646484,
+       -3.1003940925598146
+      ],
+      "hr": [
+       108.66666412353516,
+       -3.1003940925598146
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       110.0,
+       -3.1003940925598146
+      ],
+      "hl": [
+       109.33333587646484,
+       -3.1003940925598146
+      ],
+      "hr": [
+       110.66666412353516,
+       -3.1003940925598146
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       112.0,
+       -3.1003940925598146
+      ],
+      "hl": [
+       111.33333587646484,
+       -3.1003940925598146
+      ],
+      "hr": [
+       112.66666412353516,
+       -3.1003940925598146
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       114.0,
+       -3.1003940925598146
+      ],
+      "hl": [
+       113.33333587646484,
+       -3.1003940925598146
+      ],
+      "hr": [
+       114.66666412353516,
+       -3.1003940925598146
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       116.0,
+       -3.1003940925598146
+      ],
+      "hl": [
+       115.33333587646484,
+       -3.1003940925598146
+      ],
+      "hr": [
+       116.66666412353516,
+       -3.1003940925598146
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       118.0,
+       -3.1003940925598146
+      ],
+      "hl": [
+       117.33333587646484,
+       -3.1003940925598146
+      ],
+      "hr": [
+       118.66666412353516,
+       -3.1003940925598146
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       120.0,
+       -3.1003940925598146
+      ],
+      "hl": [
+       119.33333587646484,
+       -3.1003940925598146
+      ],
+      "hr": [
+       120.66666412353516,
+       -3.1003940925598146
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       122.0,
+       -3.1003940925598146
+      ],
+      "hl": [
+       121.33333587646484,
+       -3.1003940925598146
+      ],
+      "hr": [
+       122.66666412353516,
+       -3.1003940925598146
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       124.0,
+       -3.1003940925598146
+      ],
+      "hl": [
+       123.33333587646484,
+       -3.1003940925598146
+      ],
+      "hr": [
+       124.66666412353516,
+       -3.1003940925598146
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       126.0,
+       -3.1003940925598146
+      ],
+      "hl": [
+       125.33333587646484,
+       -3.1003940925598146
+      ],
+      "hr": [
+       126.66666412353516,
+       -3.1003940925598146
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       128.0,
+       -3.1003940925598146
+      ],
+      "hl": [
+       127.33333587646484,
+       -3.1003940925598146
+      ],
+      "hr": [
+       128.6666717529297,
+       -3.1003940925598146
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       130.0,
+       -3.1003940925598146
+      ],
+      "hl": [
+       129.3333282470703,
+       -3.1003940925598146
+      ],
+      "hr": [
+       130.6666717529297,
+       -3.1003940925598146
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       132.0,
+       -3.1003940925598146
+      ],
+      "hl": [
+       131.3333282470703,
+       -3.1003940925598146
+      ],
+      "hr": [
+       132.6666717529297,
+       -3.1003940925598146
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       134.0,
+       -3.1003940925598146
+      ],
+      "hl": [
+       133.3333282470703,
+       -3.1003940925598146
+      ],
+      "hr": [
+       134.6666717529297,
+       -3.1003940925598146
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       136.0,
+       -3.1003940925598146
+      ],
+      "hl": [
+       135.3333282470703,
+       -3.1003940925598146
+      ],
+      "hr": [
+       136.6666717529297,
+       -3.1003940925598146
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       138.0,
+       -3.1003940925598146
+      ],
+      "hl": [
+       137.3333282470703,
+       -3.1003940925598146
+      ],
+      "hr": [
+       138.6666717529297,
+       -3.1003940925598146
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       140.0,
+       -3.1003940925598146
+      ],
+      "hl": [
+       139.3333282470703,
+       -3.1003940925598146
+      ],
+      "hr": [
+       140.6666717529297,
+       -3.1003940925598146
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       142.0,
+       -3.1003940925598146
+      ],
+      "hl": [
+       141.3333282470703,
+       -3.1003940925598146
+      ],
+      "hr": [
+       142.6666717529297,
+       -3.1003940925598146
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       144.0,
+       -3.1003940925598146
+      ],
+      "hl": [
+       143.3333282470703,
+       -3.1003940925598146
+      ],
+      "hr": [
+       144.6666717529297,
+       -3.1003940925598146
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       146.0,
+       -3.1003940925598146
+      ],
+      "hl": [
+       145.3333282470703,
+       -3.1003940925598146
+      ],
+      "hr": [
+       146.6666717529297,
+       -3.1003940925598146
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       148.0,
+       -3.099036298751831
+      ],
+      "hl": [
+       147.3333282470703,
+       -3.100054346084595
+      ],
+      "hr": [
+       148.6666717529297,
+       -3.0980182514190675
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       150.0,
+       -3.094765745162964
+      ],
+      "hl": [
+       149.3333282470703,
+       -3.096322380065918
+      ],
+      "hr": [
+       150.6666717529297,
+       -3.09320911026001
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       152.0,
+       -3.0903039798736573
+      ],
+      "hl": [
+       151.3333282470703,
+       -3.0917921886444093
+      ],
+      "hr": [
+       152.6666717529297,
+       -3.0888157711029054
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       154.0,
+       -3.085690103530884
+      ],
+      "hl": [
+       153.3333282470703,
+       -3.087256275177002
+      ],
+      "hr": [
+       154.6666717529297,
+       -3.0841239318847657
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       156.0,
+       -3.0809622631073
+      ],
+      "hl": [
+       155.3333282470703,
+       -3.0825510845184327
+      ],
+      "hr": [
+       156.6666717529297,
+       -3.079373441696167
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       158.0,
+       -3.076159797668457
+      ],
+      "hl": [
+       157.3333282470703,
+       -3.0777691230773927
+      ],
+      "hr": [
+       158.6666717529297,
+       -3.0745504722595216
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       160.0,
+       -3.0713229999542238
+      ],
+      "hl": [
+       159.3333282470703,
+       -3.072936378479004
+      ],
+      "hr": [
+       160.6666717529297,
+       -3.0697096214294435
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       162.0,
+       -3.0664916858673097
+      ],
+      "hl": [
+       161.3333282470703,
+       -3.0680969581604005
+      ],
+      "hr": [
+       162.6666717529297,
+       -3.064886413574219
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       164.0,
+       -3.061706148147583
+      ],
+      "hl": [
+       163.3333282470703,
+       -3.0632890090942384
+      ],
+      "hr": [
+       164.6666717529297,
+       -3.060123287200928
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       166.0,
+       -3.057008586883545
+      ],
+      "hl": [
+       165.3333282470703,
+       -3.058555208206177
+      ],
+      "hr": [
+       166.6666717529297,
+       -3.055461965560913
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       168.0,
+       -3.052439771652222
+      ],
+      "hl": [
+       167.3333282470703,
+       -3.0539365634918214
+      ],
+      "hr": [
+       168.6666717529297,
+       -3.050942979812622
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       170.0,
+       -3.0480423793792726
+      ],
+      "hl": [
+       169.3333282470703,
+       -3.049475036621094
+      ],
+      "hr": [
+       170.6666717529297,
+       -3.0466097221374513
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       172.0,
+       -3.04385813331604
+      ],
+      "hl": [
+       171.3333282470703,
+       -3.045212589263916
+      ],
+      "hr": [
+       172.6666717529297,
+       -3.042503677368164
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       174.0,
+       -3.0399306640625
+      ],
+      "hl": [
+       173.3333282470703,
+       -3.0411921367645265
+      ],
+      "hr": [
+       174.6666717529297,
+       -3.0386691913604738
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       176.0,
+       -3.0363028869628907
+      ],
+      "hl": [
+       175.3333282470703,
+       -3.0374575481414796
+      ],
+      "hr": [
+       176.6666717529297,
+       -3.035148225784302
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       178.0,
+       -3.0330179557800294
+      ],
+      "hl": [
+       177.3333282470703,
+       -3.0340507850646974
+      ],
+      "hr": [
+       178.6666717529297,
+       -3.0319851264953614
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       180.0,
+       -3.03011997795105
+      ],
+      "hl": [
+       179.3333282470703,
+       -3.031016670227051
+      ],
+      "hr": [
+       180.6666717529297,
+       -3.029223285675049
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       182.0,
+       -3.0276516304016114
+      ],
+      "hl": [
+       181.3333282470703,
+       -3.0283978805541993
+      ],
+      "hr": [
+       182.6666717529297,
+       -3.0269053802490236
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       184.0,
+       -3.025657258987427
+      ],
+      "hl": [
+       183.3333282470703,
+       -3.0262382850646974
+      ],
+      "hr": [
+       184.6666717529297,
+       -3.0250762329101564
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       186.0,
+       -3.0241797790527345
+      ],
+      "hl": [
+       185.3333282470703,
+       -3.0245812759399415
+      ],
+      "hr": [
+       186.6666717529297,
+       -3.0237782821655275
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       188.0,
+       -3.0232621059417726
+      ],
+      "hl": [
+       187.3333282470703,
+       -3.023470006942749
+      ],
+      "hr": [
+       188.6666717529297,
+       -3.023054204940796
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       190.0,
+       -3.022946678161621
+      ],
+      "hl": [
+       189.3333282470703,
+       -3.022946678161621
+      ],
+      "hr": [
+       194.3333282470703,
+       -3.022946678161621
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       203.0,
+       -3.022946678161621
+      ],
+      "hl": [
+       198.6666717529297,
+       -3.022946678161621
+      ],
+      "hr": [
+       203.6666717529297,
+       -3.022946678161621
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       205.0,
+       -3.022946678161621
+      ],
+      "hl": [
+       204.3333282470703,
+       -3.022946678161621
+      ],
+      "hr": [
+       205.6666717529297,
+       -3.022946678161621
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       207.0,
+       -3.022946678161621
+      ],
+      "hl": [
+       206.3333282470703,
+       -3.022946678161621
+      ],
+      "hr": [
+       207.6666717529297,
+       -3.022946678161621
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       209.0,
+       -3.022946678161621
+      ],
+      "hl": [
+       208.3333282470703,
+       -3.022946678161621
+      ],
+      "hr": [
+       209.6666717529297,
+       -3.022946678161621
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       211.0,
+       -3.022946678161621
+      ],
+      "hl": [
+       210.3333282470703,
+       -3.022946678161621
+      ],
+      "hr": [
+       211.6666717529297,
+       -3.022946678161621
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       213.0,
+       -3.022946678161621
+      ],
+      "hl": [
+       212.3333282470703,
+       -3.022946678161621
+      ],
+      "hr": [
+       213.6666717529297,
+       -3.022946678161621
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       215.0,
+       -3.022946678161621
+      ],
+      "hl": [
+       214.3333282470703,
+       -3.022946678161621
+      ],
+      "hr": [
+       215.6666717529297,
+       -3.022946678161621
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       217.0,
+       -3.022946678161621
+      ],
+      "hl": [
+       216.3333282470703,
+       -3.022946678161621
+      ],
+      "hr": [
+       217.6666717529297,
+       -3.022946678161621
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       219.0,
+       -3.022946678161621
+      ],
+      "hl": [
+       218.3333282470703,
+       -3.022946678161621
+      ],
+      "hr": [
+       219.6666717529297,
+       -3.022946678161621
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       221.0,
+       -3.022946678161621
+      ],
+      "hl": [
+       220.3333282470703,
+       -3.022946678161621
+      ],
+      "hr": [
+       221.6666717529297,
+       -3.022946678161621
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       223.0,
+       -3.022946678161621
+      ],
+      "hl": [
+       222.3333282470703,
+       -3.022946678161621
+      ],
+      "hr": [
+       223.6666717529297,
+       -3.022946678161621
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       225.0,
+       -3.022946678161621
+      ],
+      "hl": [
+       224.3333282470703,
+       -3.022946678161621
+      ],
+      "hr": [
+       225.6666717529297,
+       -3.022946678161621
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       227.0,
+       -3.022946678161621
+      ],
+      "hl": [
+       226.3333282470703,
+       -3.022946678161621
+      ],
+      "hr": [
+       227.6666717529297,
+       -3.022946678161621
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       229.0,
+       -3.022946678161621
+      ],
+      "hl": [
+       228.3333282470703,
+       -3.022946678161621
+      ],
+      "hr": [
+       229.6666717529297,
+       -3.022946678161621
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       231.0,
+       -3.022946678161621
+      ],
+      "hl": [
+       230.3333282470703,
+       -3.022946678161621
+      ],
+      "hr": [
+       231.6666717529297,
+       -3.022946678161621
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       233.0,
+       -3.022946678161621
+      ],
+      "hl": [
+       232.3333282470703,
+       -3.022946678161621
+      ],
+      "hr": [
+       233.6666717529297,
+       -3.022946678161621
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       235.0,
+       -3.022946678161621
+      ],
+      "hl": [
+       234.3333282470703,
+       -3.022946678161621
+      ],
+      "hr": [
+       235.6666717529297,
+       -3.022946678161621
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       237.0,
+       -3.022946678161621
+      ],
+      "hl": [
+       236.3333282470703,
+       -3.022946678161621
+      ],
+      "hr": [
+       237.6666717529297,
+       -3.022946678161621
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       239.0,
+       -3.022946678161621
+      ],
+      "hl": [
+       238.3333282470703,
+       -3.022946678161621
+      ],
+      "hr": [
+       239.3333282470703,
+       -3.022946678161621
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       240.0,
+       -3.022946678161621
+      ],
+      "hl": [
+       239.6666717529297,
+       -3.022946678161621
+      ],
+      "hr": [
+       240.3333282470703,
+       -3.022946678161621
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       241.0,
+       -3.022946678161621
+      ],
+      "hl": [
+       240.6666717529297,
+       -3.022946678161621
+      ],
+      "hr": [
+       241.6666717529297,
+       -3.022946678161621
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       243.0,
+       -3.022946678161621
+      ],
+      "hl": [
+       242.3333282470703,
+       -3.022946678161621
+      ],
+      "hr": [
+       243.6666717529297,
+       -3.022946678161621
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       245.0,
+       -3.022946678161621
+      ],
+      "hl": [
+       244.3333282470703,
+       -3.022946678161621
+      ],
+      "hr": [
+       245.6666717529297,
+       -3.022946678161621
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       247.0,
+       -3.022946678161621
+      ],
+      "hl": [
+       246.3333282470703,
+       -3.022946678161621
+      ],
+      "hr": [
+       247.6666717529297,
+       -3.022946678161621
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       249.0,
+       -3.022946678161621
+      ],
+      "hl": [
+       248.3333282470703,
+       -3.022946678161621
+      ],
+      "hr": [
+       249.6666717529297,
+       -3.022946678161621
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       251.0,
+       -3.022946678161621
+      ],
+      "hl": [
+       250.3333282470703,
+       -3.022946678161621
+      ],
+      "hr": [
+       251.6666717529297,
+       -3.022946678161621
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       253.0,
+       -3.022946678161621
+      ],
+      "hl": [
+       252.3333282470703,
+       -3.022946678161621
+      ],
+      "hr": [
+       253.6666717529297,
+       -3.022946678161621
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       255.0,
+       -3.022946678161621
+      ],
+      "hl": [
+       254.3333282470703,
+       -3.022946678161621
+      ],
+      "hr": [
+       255.6666717529297,
+       -3.022946678161621
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       257.0,
+       -3.022946678161621
+      ],
+      "hl": [
+       256.3333435058594,
+       -3.022946678161621
+      ],
+      "hr": [
+       257.6666564941406,
+       -3.022946678161621
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       259.0,
+       -3.022946678161621
+      ],
+      "hl": [
+       258.3333435058594,
+       -3.022946678161621
+      ],
+      "hr": [
+       260.6666564941406,
+       -3.022946678161621
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       264.0,
+       -3.022946678161621
+      ],
+      "hl": [
+       262.3333435058594,
+       -3.022946678161621
+      ],
+      "hr": [
+       264.6666564941406,
+       -3.022946678161621
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       266.0,
+       -3.023352466583252
+      ],
+      "hl": [
+       265.3333435058594,
+       -3.023086868286133
+      ],
+      "hr": [
+       266.6666564941406,
+       -3.023618064880371
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       268.0,
+       -3.0245107040405275
+      ],
+      "hl": [
+       267.3333435058594,
+       -3.0240090713500978
+      ],
+      "hr": [
+       268.6666564941406,
+       -3.025012336730957
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       270.0,
+       -3.026331268310547
+      ],
+      "hl": [
+       269.3333435058594,
+       -3.0256241188049318
+      ],
+      "hr": [
+       270.6666564941406,
+       -3.0270384178161622
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       272.0,
+       -3.028723083496094
+      ],
+      "hl": [
+       271.3333435058594,
+       -3.02784045791626
+      ],
+      "hr": [
+       272.6666564941406,
+       -3.029605709075928
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       274.0,
+       -3.031596504211426
+      ],
+      "hl": [
+       273.3333435058594,
+       -3.030568681716919
+      ],
+      "hr": [
+       274.6666564941406,
+       -3.0326243267059327
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       276.0,
+       -3.034860216140747
+      ],
+      "hl": [
+       275.3333435058594,
+       -3.0337172374725343
+      ],
+      "hr": [
+       276.6666564941406,
+       -3.03600319480896
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       278.0,
+       -3.0384243354797364
+      ],
+      "hl": [
+       277.3333435058594,
+       -3.0371962413787843
+      ],
+      "hr": [
+       278.6666564941406,
+       -3.0396524295806886
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       280.0,
+       -3.0421994552612306
+      ],
+      "hl": [
+       279.3333435058594,
+       -3.0409158096313478
+      ],
+      "hr": [
+       280.6666564941406,
+       -3.0434831008911134
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       282.0,
+       -3.046097122192383
+      ],
+      "hl": [
+       281.3333435058594,
+       -3.044787488937378
+      ],
+      "hr": [
+       282.6666564941406,
+       -3.047406755447388
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       284.0,
+       -3.0500284061431886
+      ],
+      "hl": [
+       283.3333435058594,
+       -3.048722110748291
+      ],
+      "hr": [
+       284.6666564941406,
+       -3.051334701538086
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       286.0,
+       -3.0539067611694337
+      ],
+      "hl": [
+       285.3333435058594,
+       -3.052632413864136
+      ],
+      "hr": [
+       286.6666564941406,
+       -3.0551811084747316
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       288.0,
+       -3.0576456413269044
+      ],
+      "hl": [
+       287.3333435058594,
+       -3.0564320907592775
+      ],
+      "hr": [
+       288.6666564941406,
+       -3.0588591918945314
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       290.0,
+       -3.0611594543457032
+      ],
+      "hl": [
+       289.3333435058594,
+       -3.0600350723266603
+      ],
+      "hr": [
+       290.6666564941406,
+       -3.062283836364746
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       292.0,
+       -3.0643638000488282
+      ],
+      "hl": [
+       291.3333435058594,
+       -3.0633567199707032
+      ],
+      "hr": [
+       292.6666564941406,
+       -3.0653708801269532
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       294.0,
+       -3.0671740398406984
+      ],
+      "hl": [
+       293.3333435058594,
+       -3.066312156677246
+      ],
+      "hr": [
+       294.6666564941406,
+       -3.0680359230041505
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       296.0,
+       -3.06950625038147
+      ],
+      "hl": [
+       295.3333435058594,
+       -3.0688179359436036
+      ],
+      "hr": [
+       296.6666564941406,
+       -3.070194564819336
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       298.0,
+       -3.0712757930755616
+      ],
+      "hl": [
+       297.3333435058594,
+       -3.070788703918457
+      ],
+      "hr": [
+       298.6666564941406,
+       -3.071762882232666
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       300.0,
+       -3.0724001750946046
+      ],
+      "hl": [
+       299.3333435058594,
+       -3.072142444610596
+      ],
+      "hr": [
+       300.6666564941406,
+       -3.0726579055786134
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       302.0,
+       -3.072793565750122
+      ],
+      "hl": [
+       301.3333435058594,
+       -3.072793565750122
+      ],
+      "hr": [
+       311.3333435058594,
+       -3.072793565750122
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       340.0,
+       -3.072793565750122
+      ],
+      "hl": [
+       330.6666564941406,
+       -3.072793565750122
+      ],
+      "hr": [
+       340.6666564941406,
+       -3.072793565750122
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       342.0,
+       -3.072793565750122
+      ],
+      "hl": [
+       341.3333435058594,
+       -3.072793565750122
+      ],
+      "hr": [
+       342.6666564941406,
+       -3.072793565750122
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       344.0,
+       -3.072793565750122
+      ],
+      "hl": [
+       343.3333435058594,
+       -3.072793565750122
+      ],
+      "hr": [
+       344.6666564941406,
+       -3.072793565750122
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       346.0,
+       -3.072793565750122
+      ],
+      "hl": [
+       345.3333435058594,
+       -3.072793565750122
+      ],
+      "hr": [
+       346.6666564941406,
+       -3.072793565750122
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       348.0,
+       -3.072793565750122
+      ],
+      "hl": [
+       347.3333435058594,
+       -3.072793565750122
+      ],
+      "hr": [
+       348.6666564941406,
+       -3.072793565750122
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       350.0,
+       -3.072793565750122
+      ],
+      "hl": [
+       349.3333435058594,
+       -3.072793565750122
+      ],
+      "hr": [
+       350.6666564941406,
+       -3.072793565750122
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       352.0,
+       -3.072793565750122
+      ],
+      "hl": [
+       351.3333435058594,
+       -3.072793565750122
+      ],
+      "hr": [
+       352.6666564941406,
+       -3.072793565750122
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       354.0,
+       -3.072793565750122
+      ],
+      "hl": [
+       353.3333435058594,
+       -3.072793565750122
+      ],
+      "hr": [
+       354.6666564941406,
+       -3.072793565750122
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       356.0,
+       -3.072793565750122
+      ],
+      "hl": [
+       355.3333435058594,
+       -3.072793565750122
+      ],
+      "hr": [
+       356.6666564941406,
+       -3.072793565750122
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       358.0,
+       -3.072793565750122
+      ],
+      "hl": [
+       357.3333435058594,
+       -3.072793565750122
+      ],
+      "hr": [
+       358.6666564941406,
+       -3.072793565750122
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       360.0,
+       -3.072793565750122
+      ],
+      "hl": [
+       359.3333435058594,
+       -3.072793565750122
+      ],
+      "hr": [
+       360.6666564941406,
+       -3.072793565750122
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       362.0,
+       -3.072793565750122
+      ],
+      "hl": [
+       361.3333435058594,
+       -3.072793565750122
+      ],
+      "hr": [
+       362.6666564941406,
+       -3.072793565750122
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       364.0,
+       -3.072793565750122
+      ],
+      "hl": [
+       363.3333435058594,
+       -3.072793565750122
+      ],
+      "hr": [
+       364.6666564941406,
+       -3.072793565750122
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       366.0,
+       -3.072793565750122
+      ],
+      "hl": [
+       365.3333435058594,
+       -3.072793565750122
+      ],
+      "hr": [
+       366.6666564941406,
+       -3.072793565750122
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       368.0,
+       -3.072793565750122
+      ],
+      "hl": [
+       367.3333435058594,
+       -3.072793565750122
+      ],
+      "hr": [
+       368.6666564941406,
+       -3.072793565750122
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       370.0,
+       -3.072793565750122
+      ],
+      "hl": [
+       369.3333435058594,
+       -3.072793565750122
+      ],
+      "hr": [
+       370.6666564941406,
+       -3.072793565750122
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       372.0,
+       -3.072793565750122
+      ],
+      "hl": [
+       371.3333435058594,
+       -3.072793565750122
+      ],
+      "hr": [
+       372.6666564941406,
+       -3.072793565750122
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       374.0,
+       -3.072793565750122
+      ],
+      "hl": [
+       373.3333435058594,
+       -3.072793565750122
+      ],
+      "hr": [
+       374.6666564941406,
+       -3.072793565750122
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       376.0,
+       -3.072793565750122
+      ],
+      "hl": [
+       375.3333435058594,
+       -3.072793565750122
+      ],
+      "hr": [
+       376.6666564941406,
+       -3.072793565750122
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       378.0,
+       -3.072793565750122
+      ],
+      "hl": [
+       377.3333435058594,
+       -3.072793565750122
+      ],
+      "hr": [
+       418.6666564941406,
+       -3.072793565750122
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       500.0,
+       -3.072793565750122
+      ],
+      "hl": [
+       459.3333435058594,
+       -3.072793565750122
+      ],
+      "hr": [
+       500.6666564941406,
+       -3.072793565750122
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       502.0,
+       -3.0500069484710695
+      ],
+      "hl": [
+       501.3333435058594,
+       -3.0647874698638917
+      ],
+      "hr": [
+       502.6666564941406,
+       -3.035226427078247
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       504.0,
+       -2.986573539733887
+      ],
+      "hl": [
+       503.3333435058594,
+       -3.013671241760254
+      ],
+      "hr": [
+       504.6666564941406,
+       -2.9594758377075197
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       506.0,
+       -2.8898840770721437
+      ],
+      "hl": [
+       505.3333435058594,
+       -2.9268356189727784
+      ],
+      "hr": [
+       506.6666564941406,
+       -2.852932535171509
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       508.0,
+       -2.767328105926514
+      ],
+      "hl": [
+       507.3333435058594,
+       -2.8116699085235597
+      ],
+      "hr": [
+       508.6666564941406,
+       -2.722986303329468
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       510.0,
+       -2.6262968406677247
+      ],
+      "hl": [
+       509.3333435058594,
+       -2.6755653247833253
+      ],
+      "hr": [
+       510.6666564941406,
+       -2.577028356552124
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       512.0,
+       -2.4741803035736085
+      ],
+      "hl": [
+       511.3333435058594,
+       -2.5259123668670656
+      ],
+      "hr": [
+       512.6666259765625,
+       -2.4224482402801515
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       514.0,
+       -2.318368278503418
+      ],
+      "hl": [
+       513.3333740234375,
+       -2.370100341796875
+      ],
+      "hr": [
+       514.6666259765625,
+       -2.266636215209961
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       516.0,
+       -2.1662515029907228
+      ],
+      "hl": [
+       515.3333740234375,
+       -2.2155199871063234
+      ],
+      "hr": [
+       516.6666259765625,
+       -2.116983018875122
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       518.0,
+       -2.0252202377319337
+      ],
+      "hl": [
+       517.3333740234375,
+       -2.0695620403289796
+      ],
+      "hr": [
+       518.6666259765625,
+       -1.9808784351348876
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       520.0,
+       -1.9026645050048827
+      ],
+      "hl": [
+       519.3333740234375,
+       -1.939615927696228
+      ],
+      "hr": [
+       520.6666259765625,
+       -1.8657130823135375
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       522.0,
+       -1.8059752807617186
+      ],
+      "hl": [
+       521.3333740234375,
+       -1.8330729827880858
+      ],
+      "hr": [
+       522.6666870117188,
+       -1.7788775787353515
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       524.0,
+       -1.742541633605957
+      ],
+      "hl": [
+       523.3333129882812,
+       -1.7573223934173583
+      ],
+      "hr": [
+       524.6666870117188,
+       -1.7277608737945556
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       526.0,
+       -1.7197550163269042
+      ],
+      "hl": [
+       525.3333129882812,
+       -1.7197550163269042
+      ],
+      "hr": [
+       555.0,
+       -1.7197550163269042
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       613.0,
+       -1.7447006330490111
+      ],
+      "hl": [
+       584.0,
+       -1.7447006330490111
+      ],
+      "hr": [
+       642.0,
+       -1.7447006330490111
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     }
+    ]
+   }
+  },
+  {
+   "row": "CC-2",
+   "op": "set_layout_loc_xy",
+   "target": "layout.json",
+   "select": {
+    "object": "Word | houseboat"
+   },
+   "was": [
+    0.312173992395401,
+    -1.7337006330490112,
+    0.7864789366722107
+   ],
+   "value": [
+    0.312173992395401,
+    -1.7447006330490111,
+    0.7864789366722107
+   ]
+  },
+  {
+   "row": "CC-1",
+   "op": "replace_channel",
+   "target": "anim.json",
+   "select": {
+    "owner": "Word | speedboat",
+    "path": "location",
+    "index": 0
+   },
+   "was_sha256": "b57d82ec6f769ec74612a8f45e9a6ffd868d50c4c72f6ac1b057057621166349",
+   "value": {
+    "action": "Word | speedboatAction",
+    "owner_kind": "OBJECT",
+    "owner": "Word | speedboat",
+    "data": null,
+    "path": "location",
+    "index": 0,
+    "extend": "CONSTANT",
+    "source": "U4-C1-G11-FIX-REDO",
+    "fix": "U4-C1-G11-FIX-REDO CC-1/CC-2 card offset (0.211, -0.093)",
+    "keys": [
+     {
+      "co": [
+       1.0,
+       1.1440494403839112
+      ],
+      "hl": [
+       -0.3333333730697632,
+       1.1440494403839112
+      ],
+      "hr": [
+       2.3333334922790527,
+       1.1440494403839112
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       5.0,
+       1.1440494403839112
+      ],
+      "hl": [
+       3.6666665077209473,
+       1.1440494403839112
+      ],
+      "hr": [
+       6.333333492279053,
+       1.1440494403839112
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       9.0,
+       1.1440494403839112
+      ],
+      "hl": [
+       7.666666507720947,
+       1.1440494403839112
+      ],
+      "hr": [
+       10.333333015441895,
+       1.1440494403839112
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       13.0,
+       1.1440494403839112
+      ],
+      "hl": [
+       11.666666984558105,
+       1.1440494403839112
+      ],
+      "hr": [
+       17.0,
+       1.1440494403839112
+      ],
+      "ipo": "BEZIER",
+      "h1": "AUTO_CLAMPED",
+      "h2": "AUTO_CLAMPED"
+     },
+     {
+      "co": [
+       25.0,
+       0.9249668464660644
+      ],
+      "hl": [
+       21.0,
+       0.9249668464660644
+      ],
+      "hr": [
+       26.33333396911621,
+       0.9249668464660644
+      ],
+      "ipo": "BEZIER",
+      "h1": "AUTO_CLAMPED",
+      "h2": "AUTO_CLAMPED"
+     },
+     {
+      "co": [
+       29.0,
+       0.9469518408775329
+      ],
+      "hl": [
+       27.66666603088379,
+       0.9385534868240356
+      ],
+      "hr": [
+       30.33333396911621,
+       0.9553501949310302
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       33.0,
+       0.9749448642730713
+      ],
+      "hl": [
+       31.66666603088379,
+       0.9647336945533752
+      ],
+      "hr": [
+       34.33333206176758,
+       0.9851560339927673
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       37.0,
+       1.0078778610229493
+      ],
+      "hl": [
+       35.66666793823242,
+       0.9961948738098144
+      ],
+      "hr": [
+       38.33333206176758,
+       1.019560848236084
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       41.0,
+       1.0446827158927918
+      ],
+      "hl": [
+       39.66666793823242,
+       1.0318879828453065
+      ],
+      "hr": [
+       42.33333206176758,
+       1.0574774489402772
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       45.0,
+       1.0842912540435792
+      ],
+      "hl": [
+       43.66666793823242,
+       1.0707397208213807
+      ],
+      "hr": [
+       46.33333206176758,
+       1.0978427872657777
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       49.0,
+       1.1256355390548707
+      ],
+      "hl": [
+       47.66666793823242,
+       1.1116835222244263
+      ],
+      "hr": [
+       50.33333206176758,
+       1.139587555885315
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       53.0,
+       1.1676473364830018
+      ],
+      "hl": [
+       51.66666793823242,
+       1.153650854587555
+      ],
+      "hr": [
+       54.33333206176758,
+       1.1816438183784486
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       57.0,
+       1.2092585906982423
+      ],
+      "hl": [
+       55.66666793823242,
+       1.195573543071747
+      ],
+      "hr": [
+       58.33333206176758,
+       1.2229435787200928
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       61.0,
+       1.249401246070862
+      ],
+      "hl": [
+       59.66666793823242,
+       1.2363839492797852
+      ],
+      "hr": [
+       62.33333206176758,
+       1.2624185428619386
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       65.0,
+       1.287007127761841
+      ],
+      "hl": [
+       63.66666793823242,
+       1.2750127658843995
+      ],
+      "hr": [
+       66.33333587646484,
+       1.2990014896392823
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       69.0,
+       1.3210082397460938
+      ],
+      "hl": [
+       67.66666412353516,
+       1.3103959903717042
+      ],
+      "hr": [
+       70.33333587646484,
+       1.3316204891204835
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       73.0,
+       1.3503363475799561
+      ],
+      "hl": [
+       71.66666412353516,
+       1.3414506063461304
+      ],
+      "hr": [
+       74.33333587646484,
+       1.3592220888137818
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       77.0,
+       1.3739234552383424
+      ],
+      "hl": [
+       75.66666412353516,
+       1.3671633348464967
+      ],
+      "hr": [
+       78.33333587646484,
+       1.380683575630188
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       81.0,
+       1.390701566696167
+      ],
+      "hl": [
+       79.66666412353516,
+       1.3862625703811646
+      ],
+      "hr": [
+       82.33333587646484,
+       1.3951405630111695
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       85.0,
+       1.3996023283004762
+      ],
+      "hl": [
+       83.66666412353516,
+       1.3984396800994874
+      ],
+      "hr": [
+       86.33333587646484,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       89.0,
+       1.400764976501465
+      ],
+      "hl": [
+       87.66666412353516,
+       1.400764976501465
+      ],
+      "hr": [
+       90.33333587646484,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       93.0,
+       1.400764976501465
+      ],
+      "hl": [
+       91.66666412353516,
+       1.400764976501465
+      ],
+      "hr": [
+       94.33333587646484,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       97.0,
+       1.400764976501465
+      ],
+      "hl": [
+       95.66666412353516,
+       1.400764976501465
+      ],
+      "hr": [
+       107.33333587646484,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       128.0,
+       1.400764976501465
+      ],
+      "hl": [
+       117.66666412353516,
+       1.400764976501465
+      ],
+      "hr": [
+       128.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       130.0,
+       1.400764976501465
+      ],
+      "hl": [
+       129.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       130.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       132.0,
+       1.400764976501465
+      ],
+      "hl": [
+       131.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       132.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       134.0,
+       1.400764976501465
+      ],
+      "hl": [
+       133.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       134.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       136.0,
+       1.400764976501465
+      ],
+      "hl": [
+       135.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       136.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       138.0,
+       1.400764976501465
+      ],
+      "hl": [
+       137.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       138.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       140.0,
+       1.400764976501465
+      ],
+      "hl": [
+       139.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       140.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       142.0,
+       1.400764976501465
+      ],
+      "hl": [
+       141.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       142.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       144.0,
+       1.400764976501465
+      ],
+      "hl": [
+       143.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       144.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       146.0,
+       1.400764976501465
+      ],
+      "hl": [
+       145.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       146.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       148.0,
+       1.400764976501465
+      ],
+      "hl": [
+       147.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       148.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       150.0,
+       1.400764976501465
+      ],
+      "hl": [
+       149.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       150.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       152.0,
+       1.400764976501465
+      ],
+      "hl": [
+       151.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       152.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       154.0,
+       1.400764976501465
+      ],
+      "hl": [
+       153.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       154.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       156.0,
+       1.400764976501465
+      ],
+      "hl": [
+       155.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       156.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       158.0,
+       1.400764976501465
+      ],
+      "hl": [
+       157.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       158.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       160.0,
+       1.400764976501465
+      ],
+      "hl": [
+       159.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       160.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       162.0,
+       1.400764976501465
+      ],
+      "hl": [
+       161.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       162.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       164.0,
+       1.400764976501465
+      ],
+      "hl": [
+       163.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       164.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       166.0,
+       1.400764976501465
+      ],
+      "hl": [
+       165.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       166.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       168.0,
+       1.400764976501465
+      ],
+      "hl": [
+       167.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       168.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       170.0,
+       1.400764976501465
+      ],
+      "hl": [
+       169.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       170.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       172.0,
+       1.400764976501465
+      ],
+      "hl": [
+       171.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       172.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       174.0,
+       1.400764976501465
+      ],
+      "hl": [
+       173.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       174.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       176.0,
+       1.400764976501465
+      ],
+      "hl": [
+       175.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       176.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       178.0,
+       1.400764976501465
+      ],
+      "hl": [
+       177.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       178.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       180.0,
+       1.400764976501465
+      ],
+      "hl": [
+       179.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       180.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       182.0,
+       1.400764976501465
+      ],
+      "hl": [
+       181.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       182.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       184.0,
+       1.400764976501465
+      ],
+      "hl": [
+       183.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       184.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       186.0,
+       1.400764976501465
+      ],
+      "hl": [
+       185.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       186.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       188.0,
+       1.400764976501465
+      ],
+      "hl": [
+       187.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       188.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       190.0,
+       1.400764976501465
+      ],
+      "hl": [
+       189.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       194.3333282470703,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       203.0,
+       1.400764976501465
+      ],
+      "hl": [
+       198.6666717529297,
+       1.400764976501465
+      ],
+      "hr": [
+       203.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       205.0,
+       1.400764976501465
+      ],
+      "hl": [
+       204.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       205.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       207.0,
+       1.400764976501465
+      ],
+      "hl": [
+       206.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       207.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       209.0,
+       1.400764976501465
+      ],
+      "hl": [
+       208.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       209.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       211.0,
+       1.400764976501465
+      ],
+      "hl": [
+       210.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       211.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       213.0,
+       1.400764976501465
+      ],
+      "hl": [
+       212.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       213.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       215.0,
+       1.400764976501465
+      ],
+      "hl": [
+       214.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       215.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       217.0,
+       1.400764976501465
+      ],
+      "hl": [
+       216.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       217.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       219.0,
+       1.400764976501465
+      ],
+      "hl": [
+       218.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       219.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       221.0,
+       1.400764976501465
+      ],
+      "hl": [
+       220.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       221.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       223.0,
+       1.400764976501465
+      ],
+      "hl": [
+       222.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       223.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       225.0,
+       1.400764976501465
+      ],
+      "hl": [
+       224.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       225.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       227.0,
+       1.400764976501465
+      ],
+      "hl": [
+       226.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       227.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       229.0,
+       1.400764976501465
+      ],
+      "hl": [
+       228.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       229.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       231.0,
+       1.400764976501465
+      ],
+      "hl": [
+       230.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       231.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       233.0,
+       1.400764976501465
+      ],
+      "hl": [
+       232.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       233.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       235.0,
+       1.400764976501465
+      ],
+      "hl": [
+       234.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       235.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       237.0,
+       1.400764976501465
+      ],
+      "hl": [
+       236.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       237.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       239.0,
+       1.400764976501465
+      ],
+      "hl": [
+       238.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       239.3333282470703,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       240.0,
+       1.400764976501465
+      ],
+      "hl": [
+       239.6666717529297,
+       1.400764976501465
+      ],
+      "hr": [
+       240.3333282470703,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       241.0,
+       1.400764976501465
+      ],
+      "hl": [
+       240.6666717529297,
+       1.400764976501465
+      ],
+      "hr": [
+       241.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       243.0,
+       1.400764976501465
+      ],
+      "hl": [
+       242.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       243.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       245.0,
+       1.400764976501465
+      ],
+      "hl": [
+       244.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       245.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       247.0,
+       1.400764976501465
+      ],
+      "hl": [
+       246.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       247.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       249.0,
+       1.400764976501465
+      ],
+      "hl": [
+       248.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       249.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       251.0,
+       1.400764976501465
+      ],
+      "hl": [
+       250.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       251.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       253.0,
+       1.400764976501465
+      ],
+      "hl": [
+       252.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       253.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       255.0,
+       1.400764976501465
+      ],
+      "hl": [
+       254.3333282470703,
+       1.400764976501465
+      ],
+      "hr": [
+       255.6666717529297,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       257.0,
+       1.400764976501465
+      ],
+      "hl": [
+       256.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       257.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       259.0,
+       1.400764976501465
+      ],
+      "hl": [
+       258.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       260.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       264.0,
+       1.400764976501465
+      ],
+      "hl": [
+       262.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       264.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       266.0,
+       1.400764976501465
+      ],
+      "hl": [
+       265.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       266.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       268.0,
+       1.400764976501465
+      ],
+      "hl": [
+       267.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       268.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       270.0,
+       1.400764976501465
+      ],
+      "hl": [
+       269.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       270.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       272.0,
+       1.400764976501465
+      ],
+      "hl": [
+       271.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       272.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       274.0,
+       1.400764976501465
+      ],
+      "hl": [
+       273.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       274.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       276.0,
+       1.400764976501465
+      ],
+      "hl": [
+       275.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       276.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       278.0,
+       1.400764976501465
+      ],
+      "hl": [
+       277.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       278.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       280.0,
+       1.400764976501465
+      ],
+      "hl": [
+       279.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       280.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       282.0,
+       1.400764976501465
+      ],
+      "hl": [
+       281.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       282.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       284.0,
+       1.400764976501465
+      ],
+      "hl": [
+       283.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       284.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       286.0,
+       1.400764976501465
+      ],
+      "hl": [
+       285.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       286.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       288.0,
+       1.400764976501465
+      ],
+      "hl": [
+       287.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       288.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       290.0,
+       1.400764976501465
+      ],
+      "hl": [
+       289.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       290.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       292.0,
+       1.400764976501465
+      ],
+      "hl": [
+       291.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       292.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       294.0,
+       1.400764976501465
+      ],
+      "hl": [
+       293.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       294.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       296.0,
+       1.400764976501465
+      ],
+      "hl": [
+       295.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       296.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       298.0,
+       1.400764976501465
+      ],
+      "hl": [
+       297.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       298.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       300.0,
+       1.400764976501465
+      ],
+      "hl": [
+       299.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       300.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       302.0,
+       1.400764976501465
+      ],
+      "hl": [
+       301.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       311.3333435058594,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       340.0,
+       1.400764976501465
+      ],
+      "hl": [
+       330.6666564941406,
+       1.400764976501465
+      ],
+      "hr": [
+       340.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       342.0,
+       1.400764976501465
+      ],
+      "hl": [
+       341.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       342.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       344.0,
+       1.400764976501465
+      ],
+      "hl": [
+       343.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       344.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       346.0,
+       1.400764976501465
+      ],
+      "hl": [
+       345.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       346.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       348.0,
+       1.400764976501465
+      ],
+      "hl": [
+       347.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       348.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       350.0,
+       1.400764976501465
+      ],
+      "hl": [
+       349.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       350.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       352.0,
+       1.400764976501465
+      ],
+      "hl": [
+       351.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       352.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       354.0,
+       1.400764976501465
+      ],
+      "hl": [
+       353.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       354.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       356.0,
+       1.400764976501465
+      ],
+      "hl": [
+       355.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       356.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       358.0,
+       1.400764976501465
+      ],
+      "hl": [
+       357.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       358.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       360.0,
+       1.400764976501465
+      ],
+      "hl": [
+       359.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       360.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       362.0,
+       1.400764976501465
+      ],
+      "hl": [
+       361.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       362.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       364.0,
+       1.400764976501465
+      ],
+      "hl": [
+       363.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       364.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       366.0,
+       1.400764976501465
+      ],
+      "hl": [
+       365.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       366.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       368.0,
+       1.400764976501465
+      ],
+      "hl": [
+       367.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       368.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       370.0,
+       1.400764976501465
+      ],
+      "hl": [
+       369.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       370.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       372.0,
+       1.400764976501465
+      ],
+      "hl": [
+       371.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       372.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       374.0,
+       1.400764976501465
+      ],
+      "hl": [
+       373.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       374.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       376.0,
+       1.400764976501465
+      ],
+      "hl": [
+       375.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       376.6666564941406,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       378.0,
+       1.400764976501465
+      ],
+      "hl": [
+       377.3333435058594,
+       1.400764976501465
+      ],
+      "hr": [
+       427.3333435058594,
+       1.400764976501465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       526.0,
+       1.400764976501465
+      ],
+      "hl": [
+       476.6666564941406,
+       1.400764976501465
+      ],
+      "hr": [
+       555.0,
+       1.400764976501465
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       613.0,
+       0.8397760138511657
+      ],
+      "hl": [
+       584.0,
+       0.8397760138511657
+      ],
+      "hr": [
+       642.0,
+       0.8397760138511657
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     }
+    ]
+   }
+  },
+  {
+   "row": "CC-1",
+   "op": "replace_channel",
+   "target": "anim.json",
+   "select": {
+    "owner": "Word | speedboat",
+    "path": "location",
+    "index": 1
+   },
+   "was_sha256": "00938a1cab7f6f6b97a064ecd0975440393388142e178bd881ee1527b3a6775c",
+   "value": {
+    "action": "Word | speedboatAction",
+    "owner_kind": "OBJECT",
+    "owner": "Word | speedboat",
+    "data": null,
+    "path": "location",
+    "index": 1,
+    "extend": "CONSTANT",
+    "source": "U4-C1-G11-FIX-REDO",
+    "fix": "U4-C1-G11-FIX-REDO CC-1/CC-2 card offset (0.211, -0.093)",
+    "keys": [
+     {
+      "co": [
+       1.0,
+       -1.0191611104011535
+      ],
+      "hl": [
+       -0.3333333730697632,
+       -1.0191611104011535
+      ],
+      "hr": [
+       2.3333334922790527,
+       -1.0191611104011535
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       5.0,
+       -1.0191611104011535
+      ],
+      "hl": [
+       3.6666665077209473,
+       -1.0191611104011535
+      ],
+      "hr": [
+       6.333333492279053,
+       -1.0191611104011535
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       9.0,
+       -1.0191611104011535
+      ],
+      "hl": [
+       7.666666507720947,
+       -1.0191611104011535
+      ],
+      "hr": [
+       10.333333015441895,
+       -1.0191611104011535
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       13.0,
+       -1.0191611104011535
+      ],
+      "hl": [
+       11.666666984558105,
+       -1.0191611104011535
+      ],
+      "hr": [
+       17.0,
+       -1.0191611104011535
+      ],
+      "ipo": "BEZIER",
+      "h1": "AUTO_CLAMPED",
+      "h2": "AUTO_CLAMPED"
+     },
+     {
+      "co": [
+       25.0,
+       -1.0174874715805053
+      ],
+      "hl": [
+       21.0,
+       -1.0174874715805053
+      ],
+      "hr": [
+       26.33333396911621,
+       -1.0174874715805053
+      ],
+      "ipo": "BEZIER",
+      "h1": "AUTO_CLAMPED",
+      "h2": "AUTO_CLAMPED"
+     },
+     {
+      "co": [
+       29.0,
+       -1.0540050320625305
+      ],
+      "hl": [
+       27.66666603088379,
+       -1.040055160999298
+      ],
+      "hr": [
+       30.33333396911621,
+       -1.067954903125763
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       33.0,
+       -1.1005020790100097
+      ],
+      "hl": [
+       31.66666603088379,
+       -1.0835411005020141
+      ],
+      "hr": [
+       34.33333206176758,
+       -1.1174630575180053
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       37.0,
+       -1.155204360961914
+      ],
+      "hl": [
+       35.66666793823242,
+       -1.1357987575531006
+      ],
+      "hr": [
+       38.33333206176758,
+       -1.1746099643707275
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       41.0,
+       -1.216337984085083
+      ],
+      "hl": [
+       39.66666793823242,
+       -1.1950857095718384
+      ],
+      "hr": [
+       42.33333206176758,
+       -1.2375902585983276
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       45.0,
+       -1.2821286373138427
+      ],
+      "hl": [
+       43.66666793823242,
+       -1.2596193008422851
+      ],
+      "hr": [
+       46.33333206176758,
+       -1.3046379737854004
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       49.0,
+       -1.3508023672103882
+      ],
+      "hl": [
+       47.66666793823242,
+       -1.3276278429031372
+      ],
+      "hr": [
+       50.33333206176758,
+       -1.3739768915176391
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       53.0,
+       -1.4205847434997558
+      ],
+      "hl": [
+       51.66666793823242,
+       -1.3973363094329834
+      ],
+      "hr": [
+       54.33333206176758,
+       -1.4438331775665283
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       57.0,
+       -1.4897019319534301
+      ],
+      "hl": [
+       55.66666793823242,
+       -1.4669707469940185
+      ],
+      "hr": [
+       58.33333206176758,
+       -1.5124331169128418
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       61.0,
+       -1.5563797407150268
+      ],
+      "hl": [
+       59.66666793823242,
+       -1.5347577981948852
+      ],
+      "hr": [
+       62.33333206176758,
+       -1.5780016832351684
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       65.0,
+       -1.618843858718872
+      ],
+      "hl": [
+       63.66666793823242,
+       -1.5989210062026977
+      ],
+      "hr": [
+       66.33333587646484,
+       -1.6387667112350464
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       69.0,
+       -1.6753203325271606
+      ],
+      "hl": [
+       67.66666412353516,
+       -1.6576930932998657
+      ],
+      "hr": [
+       70.33333587646484,
+       -1.6929475717544555
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       73.0,
+       -1.7240350894927978
+      ],
+      "hl": [
+       71.66666412353516,
+       -1.709275668144226
+      ],
+      "hr": [
+       74.33333587646484,
+       -1.7387945108413696
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       77.0,
+       -1.7632138185501098
+      ],
+      "hl": [
+       75.66666412353516,
+       -1.751985137939453
+      ],
+      "hr": [
+       78.33333587646484,
+       -1.7744424991607666
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       81.0,
+       -1.791082447052002
+      ],
+      "hl": [
+       79.66666412353516,
+       -1.7837092332839966
+      ],
+      "hr": [
+       82.33333587646484,
+       -1.7984556608200073
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       85.0,
+       -1.8058667831420898
+      ],
+      "hl": [
+       83.66666412353516,
+       -1.8039354734420776
+      ],
+      "hr": [
+       86.33333587646484,
+       -1.807798092842102
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       89.0,
+       -1.807798092842102
+      ],
+      "hl": [
+       87.66666412353516,
+       -1.807798092842102
+      ],
+      "hr": [
+       90.33333587646484,
+       -1.807798092842102
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       93.0,
+       -1.807798092842102
+      ],
+      "hl": [
+       91.66666412353516,
+       -1.807798092842102
+      ],
+      "hr": [
+       94.33333587646484,
+       -1.807798092842102
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       97.0,
+       -1.807798092842102
+      ],
+      "hl": [
+       95.66666412353516,
+       -1.807798092842102
+      ],
+      "hr": [
+       107.33333587646484,
+       -1.807798092842102
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       128.0,
+       -1.807798092842102
+      ],
+      "hl": [
+       117.66666412353516,
+       -1.807798092842102
+      ],
+      "hr": [
+       128.6666717529297,
+       -1.807798092842102
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       130.0,
+       -1.807798092842102
+      ],
+      "hl": [
+       129.3333282470703,
+       -1.807798092842102
+      ],
+      "hr": [
+       130.6666717529297,
+       -1.807798092842102
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       132.0,
+       -1.807798092842102
+      ],
+      "hl": [
+       131.3333282470703,
+       -1.807798092842102
+      ],
+      "hr": [
+       132.6666717529297,
+       -1.807798092842102
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       134.0,
+       -1.807798092842102
+      ],
+      "hl": [
+       133.3333282470703,
+       -1.807798092842102
+      ],
+      "hr": [
+       134.6666717529297,
+       -1.807798092842102
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       136.0,
+       -1.8075366668701172
+      ],
+      "hl": [
+       135.3333282470703,
+       -1.807798092842102
+      ],
+      "hr": [
+       136.6666717529297,
+       -1.8072752408981323
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       138.0,
+       -1.8042267017364502
+      ],
+      "hl": [
+       137.3333282470703,
+       -1.805628960609436
+      ],
+      "hr": [
+       138.6666717529297,
+       -1.8028244428634643
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       140.0,
+       -1.8003270082473755
+      ],
+      "hl": [
+       139.3333282470703,
+       -1.8016663246154785
+      ],
+      "hr": [
+       140.6666717529297,
+       -1.7989876918792724
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       142.0,
+       -1.7958906345367431
+      ],
+      "hl": [
+       141.3333282470703,
+       -1.7974672966003418
+      ],
+      "hr": [
+       142.6666717529297,
+       -1.7943139724731445
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       144.0,
+       -1.7909700326919555
+      ],
+      "hl": [
+       143.3333282470703,
+       -1.792681282043457
+      ],
+      "hr": [
+       144.6666717529297,
+       -1.789258783340454
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       146.0,
+       -1.7856183700561523
+      ],
+      "hl": [
+       145.3333282470703,
+       -1.7874692134857177
+      ],
+      "hr": [
+       146.6666717529297,
+       -1.7837675266265869
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       148.0,
+       -1.7798886947631836
+      ],
+      "hl": [
+       147.3333282470703,
+       -1.7818554096221924
+      ],
+      "hr": [
+       148.6666717529297,
+       -1.7779219799041748
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       150.0,
+       -1.7738345317840576
+      ],
+      "hl": [
+       149.3333282470703,
+       -1.7759007863998413
+      ],
+      "hr": [
+       150.6666717529297,
+       -1.771768277168274
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       152.0,
+       -1.767509882926941
+      ],
+      "hl": [
+       151.3333282470703,
+       -1.7696570806503296
+      ],
+      "hr": [
+       152.6666717529297,
+       -1.7653626852035522
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       154.0,
+       -1.7609691076278686
+      ],
+      "hl": [
+       153.3333282470703,
+       -1.76317924785614
+      ],
+      "hr": [
+       154.6666717529297,
+       -1.7587589673995971
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       156.0,
+       -1.7542672805786133
+      ],
+      "hl": [
+       155.3333282470703,
+       -1.7565218858718872
+      ],
+      "hr": [
+       156.6666717529297,
+       -1.7520126752853393
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       158.0,
+       -1.747460072517395
+      ],
+      "hl": [
+       157.3333282470703,
+       -1.7497404270172119
+      ],
+      "hr": [
+       158.6666717529297,
+       -1.745179718017578
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       160.0,
+       -1.7406038694381714
+      ],
+      "hl": [
+       159.3333282470703,
+       -1.7428911380767822
+      ],
+      "hr": [
+       160.6666717529297,
+       -1.7383166007995605
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       162.0,
+       -1.7337556533813476
+      ],
+      "hl": [
+       161.3333282470703,
+       -1.7360306434631347
+      ],
+      "hr": [
+       162.6666717529297,
+       -1.7314806632995605
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       164.0,
+       -1.7269731216430664
+      ],
+      "hl": [
+       163.3333282470703,
+       -1.7292165212631225
+      ],
+      "hr": [
+       164.6666717529297,
+       -1.7247297220230102
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       166.0,
+       -1.720314567565918
+      ],
+      "hl": [
+       165.3333282470703,
+       -1.7225069456100464
+      ],
+      "hr": [
+       166.6666717529297,
+       -1.7181221895217895
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       168.0,
+       -1.71383899974823
+      ],
+      "hl": [
+       167.3333282470703,
+       -1.715960329055786
+      ],
+      "hr": [
+       168.6666717529297,
+       -1.7117176704406738
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       170.0,
+       -1.707606261253357
+      ],
+      "hl": [
+       169.3333282470703,
+       -1.7096367530822754
+      ],
+      "hr": [
+       170.6666717529297,
+       -1.7055757694244384
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       172.0,
+       -1.7016764335632324
+      ],
+      "hl": [
+       171.3333282470703,
+       -1.7035958223342895
+      ],
+      "hr": [
+       172.6666717529297,
+       -1.6997570447921753
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       174.0,
+       -1.6961101942062378
+      ],
+      "hl": [
+       173.3333282470703,
+       -1.69789821434021
+      ],
+      "hr": [
+       174.6666717529297,
+       -1.6943221740722656
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       176.0,
+       -1.6909688167572021
+      ],
+      "hl": [
+       175.3333282470703,
+       -1.6926049642562866
+      ],
+      "hr": [
+       176.6666717529297,
+       -1.6893326692581176
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       178.0,
+       -1.6863136940002441
+      ],
+      "hl": [
+       177.3333282470703,
+       -1.6877775840759277
+      ],
+      "hr": [
+       178.6666717529297,
+       -1.6848498039245605
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       180.0,
+       -1.682206337928772
+      ],
+      "hl": [
+       179.3333282470703,
+       -1.6834772281646728
+      ],
+      "hr": [
+       180.6666717529297,
+       -1.680935447692871
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       182.0,
+       -1.678708737373352
+      ],
+      "hl": [
+       181.3333282470703,
+       -1.6797661237716675
+      ],
+      "hr": [
+       182.6666717529297,
+       -1.6776513509750366
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       184.0,
+       -1.6758821659088134
+      ],
+      "hl": [
+       183.3333282470703,
+       -1.6767056636810302
+      ],
+      "hr": [
+       184.6666717529297,
+       -1.6750586681365967
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       186.0,
+       -1.673788254737854
+      ],
+      "hl": [
+       185.3333282470703,
+       -1.6743573598861694
+      ],
+      "hr": [
+       186.6666717529297,
+       -1.6732191495895385
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       188.0,
+       -1.6724878005981445
+      ],
+      "hl": [
+       187.3333282470703,
+       -1.6727823667526245
+      ],
+      "hr": [
+       188.6666717529297,
+       -1.6721932344436645
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       190.0,
+       -1.6720411233901977
+      ],
+      "hl": [
+       189.3333282470703,
+       -1.6720411233901977
+      ],
+      "hr": [
+       194.3333282470703,
+       -1.6720411233901977
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       203.0,
+       -1.6720411233901977
+      ],
+      "hl": [
+       198.6666717529297,
+       -1.6720411233901977
+      ],
+      "hr": [
+       203.6666717529297,
+       -1.6720411233901977
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       205.0,
+       -1.6720411233901977
+      ],
+      "hl": [
+       204.3333282470703,
+       -1.6720411233901977
+      ],
+      "hr": [
+       205.6666717529297,
+       -1.6720411233901977
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       207.0,
+       -1.6720411233901977
+      ],
+      "hl": [
+       206.3333282470703,
+       -1.6720411233901977
+      ],
+      "hr": [
+       207.6666717529297,
+       -1.6720411233901977
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       209.0,
+       -1.6720411233901977
+      ],
+      "hl": [
+       208.3333282470703,
+       -1.6720411233901977
+      ],
+      "hr": [
+       209.6666717529297,
+       -1.6720411233901977
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       211.0,
+       -1.6720411233901977
+      ],
+      "hl": [
+       210.3333282470703,
+       -1.6720411233901977
+      ],
+      "hr": [
+       211.6666717529297,
+       -1.6720411233901977
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       213.0,
+       -1.6720411233901977
+      ],
+      "hl": [
+       212.3333282470703,
+       -1.6720411233901977
+      ],
+      "hr": [
+       213.6666717529297,
+       -1.6720411233901977
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       215.0,
+       -1.6709420137405395
+      ],
+      "hl": [
+       214.3333282470703,
+       -1.6716559581756592
+      ],
+      "hr": [
+       215.6666717529297,
+       -1.67022806930542
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       217.0,
+       -1.66786891746521
+      ],
+      "hl": [
+       216.3333282470703,
+       -1.6691853456497192
+      ],
+      "hr": [
+       217.6666717529297,
+       -1.6665524892807007
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       219.0,
+       -1.6631535940170288
+      ],
+      "hl": [
+       218.3333282470703,
+       -1.6649623565673828
+      ],
+      "hr": [
+       219.6666717529297,
+       -1.6613448314666748
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       221.0,
+       -1.6571261339187622
+      ],
+      "hl": [
+       220.3333282470703,
+       -1.6593172006607055
+      ],
+      "hr": [
+       221.6666717529297,
+       -1.6549350671768188
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       223.0,
+       -1.6501179389953613
+      ],
+      "hl": [
+       222.3333282470703,
+       -1.6525803260803222
+      ],
+      "hr": [
+       223.6666717529297,
+       -1.6476555519104004
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       225.0,
+       -1.642464464187622
+      ],
+      "hl": [
+       224.3333282470703,
+       -1.6450853996276855
+      ],
+      "hr": [
+       225.6666717529297,
+       -1.6398435287475586
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       227.0,
+       -1.6345072441101074
+      ],
+      "hl": [
+       226.3333282470703,
+       -1.637171690940857
+      ],
+      "hr": [
+       227.6666717529297,
+       -1.6318427972793579
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       229.0,
+       -1.6265952043533325
+      ],
+      "hl": [
+       228.3333282470703,
+       -1.629185622215271
+      ],
+      "hr": [
+       229.6666717529297,
+       -1.624004786491394
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       231.0,
+       -1.6190844230651855
+      ],
+      "hl": [
+       230.3333282470703,
+       -1.6214808874130249
+      ],
+      "hr": [
+       231.6666717529297,
+       -1.6166879587173462
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       233.0,
+       -1.6123382501602173
+      ],
+      "hl": [
+       232.3333282470703,
+       -1.6144186906814575
+      ],
+      "hr": [
+       233.6666717529297,
+       -1.610257809638977
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       235.0,
+       -1.6067252807617187
+      ],
+      "hl": [
+       234.3333282470703,
+       -1.6083660774230957
+      ],
+      "hr": [
+       235.6666717529297,
+       -1.6050844841003418
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       237.0,
+       -1.602617567062378
+      ],
+      "hl": [
+       236.3333282470703,
+       -1.6036945037841797
+      ],
+      "hr": [
+       237.6666717529297,
+       -1.6015406303405761
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       239.0,
+       -1.6003871612548828
+      ],
+      "hl": [
+       238.3333282470703,
+       -1.6007766180038452
+      ],
+      "hr": [
+       239.3333282470703,
+       -1.6001923732757568
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       240.0,
+       -1.6000912837982177
+      ],
+      "hl": [
+       239.6666717529297,
+       -1.6000912837982177
+      ],
+      "hr": [
+       240.3333282470703,
+       -1.6000912837982177
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       241.0,
+       -1.6000912837982177
+      ],
+      "hl": [
+       240.6666717529297,
+       -1.6000912837982177
+      ],
+      "hr": [
+       241.6666717529297,
+       -1.6000912837982177
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       243.0,
+       -1.6000912837982177
+      ],
+      "hl": [
+       242.3333282470703,
+       -1.6000912837982177
+      ],
+      "hr": [
+       243.6666717529297,
+       -1.6000912837982177
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       245.0,
+       -1.6000912837982177
+      ],
+      "hl": [
+       244.3333282470703,
+       -1.6000912837982177
+      ],
+      "hr": [
+       245.6666717529297,
+       -1.6000912837982177
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       247.0,
+       -1.6000912837982177
+      ],
+      "hl": [
+       246.3333282470703,
+       -1.6000912837982177
+      ],
+      "hr": [
+       247.6666717529297,
+       -1.6000912837982177
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       249.0,
+       -1.6000912837982177
+      ],
+      "hl": [
+       248.3333282470703,
+       -1.6000912837982177
+      ],
+      "hr": [
+       249.6666717529297,
+       -1.6000912837982177
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       251.0,
+       -1.6000912837982177
+      ],
+      "hl": [
+       250.3333282470703,
+       -1.6000912837982177
+      ],
+      "hr": [
+       251.6666717529297,
+       -1.6000912837982177
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       253.0,
+       -1.6000912837982177
+      ],
+      "hl": [
+       252.3333282470703,
+       -1.6000912837982177
+      ],
+      "hr": [
+       253.6666717529297,
+       -1.6000912837982177
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       255.0,
+       -1.6000912837982177
+      ],
+      "hl": [
+       254.3333282470703,
+       -1.6000912837982177
+      ],
+      "hr": [
+       255.6666717529297,
+       -1.6000912837982177
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       257.0,
+       -1.6000912837982177
+      ],
+      "hl": [
+       256.3333435058594,
+       -1.6000912837982177
+      ],
+      "hr": [
+       257.6666564941406,
+       -1.6000912837982177
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       259.0,
+       -1.6000912837982177
+      ],
+      "hl": [
+       258.3333435058594,
+       -1.6000912837982177
+      ],
+      "hr": [
+       260.6666564941406,
+       -1.6000912837982177
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       264.0,
+       -1.6000912837982177
+      ],
+      "hl": [
+       262.3333435058594,
+       -1.6000912837982177
+      ],
+      "hr": [
+       264.6666564941406,
+       -1.6000912837982177
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       266.0,
+       -1.6000912837982177
+      ],
+      "hl": [
+       265.3333435058594,
+       -1.6000912837982177
+      ],
+      "hr": [
+       266.6666564941406,
+       -1.6000912837982177
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       268.0,
+       -1.6000912837982177
+      ],
+      "hl": [
+       267.3333435058594,
+       -1.6000912837982177
+      ],
+      "hr": [
+       268.6666564941406,
+       -1.6000912837982177
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       270.0,
+       -1.6000912837982177
+      ],
+      "hl": [
+       269.3333435058594,
+       -1.6000912837982177
+      ],
+      "hr": [
+       270.6666564941406,
+       -1.6000912837982177
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       272.0,
+       -1.6000912837982177
+      ],
+      "hl": [
+       271.3333435058594,
+       -1.6000912837982177
+      ],
+      "hr": [
+       272.6666564941406,
+       -1.6000912837982177
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       274.0,
+       -1.6000912837982177
+      ],
+      "hl": [
+       273.3333435058594,
+       -1.6000912837982177
+      ],
+      "hr": [
+       274.6666564941406,
+       -1.6000912837982177
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       276.0,
+       -1.6000912837982177
+      ],
+      "hl": [
+       275.3333435058594,
+       -1.6000912837982177
+      ],
+      "hr": [
+       276.6666564941406,
+       -1.6000912837982177
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       278.0,
+       -1.6000912837982177
+      ],
+      "hl": [
+       277.3333435058594,
+       -1.6000912837982177
+      ],
+      "hr": [
+       278.6666564941406,
+       -1.6000912837982177
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       280.0,
+       -1.6000912837982177
+      ],
+      "hl": [
+       279.3333435058594,
+       -1.6000912837982177
+      ],
+      "hr": [
+       280.6666564941406,
+       -1.6000912837982177
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       282.0,
+       -1.6000912837982177
+      ],
+      "hl": [
+       281.3333435058594,
+       -1.6000912837982177
+      ],
+      "hr": [
+       282.6666564941406,
+       -1.6000912837982177
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       284.0,
+       -1.6000912837982177
+      ],
+      "hl": [
+       283.3333435058594,
+       -1.6000912837982177
+      ],
+      "hr": [
+       284.6666564941406,
+       -1.6000912837982177
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       286.0,
+       -1.6000912837982177
+      ],
+      "hl": [
+       285.3333435058594,
+       -1.6000912837982177
+      ],
+      "hr": [
+       286.6666564941406,
+       -1.6000912837982177
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       288.0,
+       -1.6000912837982177
+      ],
+      "hl": [
+       287.3333435058594,
+       -1.6000912837982177
+      ],
+      "hr": [
+       288.6666564941406,
+       -1.6000912837982177
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       290.0,
+       -1.6000912837982177
+      ],
+      "hl": [
+       289.3333435058594,
+       -1.6000912837982177
+      ],
+      "hr": [
+       290.6666564941406,
+       -1.6000912837982177
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       292.0,
+       -1.6000912837982177
+      ],
+      "hl": [
+       291.3333435058594,
+       -1.6000912837982177
+      ],
+      "hr": [
+       292.6666564941406,
+       -1.6000912837982177
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       294.0,
+       -1.6000912837982177
+      ],
+      "hl": [
+       293.3333435058594,
+       -1.6000912837982177
+      ],
+      "hr": [
+       294.6666564941406,
+       -1.6000912837982177
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       296.0,
+       -1.6000912837982177
+      ],
+      "hl": [
+       295.3333435058594,
+       -1.6000912837982177
+      ],
+      "hr": [
+       296.6666564941406,
+       -1.6000912837982177
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       298.0,
+       -1.6000912837982177
+      ],
+      "hl": [
+       297.3333435058594,
+       -1.6000912837982177
+      ],
+      "hr": [
+       298.6666564941406,
+       -1.6000912837982177
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       300.0,
+       -1.6000912837982177
+      ],
+      "hl": [
+       299.3333435058594,
+       -1.6000912837982177
+      ],
+      "hr": [
+       300.6666564941406,
+       -1.6000912837982177
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       302.0,
+       -1.6000912837982177
+      ],
+      "hl": [
+       301.3333435058594,
+       -1.6000912837982177
+      ],
+      "hr": [
+       311.3333435058594,
+       -1.6000912837982177
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       340.0,
+       -1.6000912837982177
+      ],
+      "hl": [
+       330.6666564941406,
+       -1.6000912837982177
+      ],
+      "hr": [
+       340.6666564941406,
+       -1.6000912837982177
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       342.0,
+       -1.599844401359558
+      ],
+      "hl": [
+       341.3333435058594,
+       -1.600006049156189
+      ],
+      "hr": [
+       342.6666564941406,
+       -1.5996827535629272
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       344.0,
+       -1.5991392784118652
+      ],
+      "hl": [
+       343.3333435058594,
+       -1.5994446926116943
+      ],
+      "hr": [
+       344.6666564941406,
+       -1.598833864212036
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       346.0,
+       -1.598029559135437
+      ],
+      "hl": [
+       345.3333435058594,
+       -1.5984609775543213
+      ],
+      "hr": [
+       346.6666564941406,
+       -1.5975981407165527
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       348.0,
+       -1.5965686492919922
+      ],
+      "hl": [
+       347.3333435058594,
+       -1.5971083097457885
+      ],
+      "hr": [
+       348.6666564941406,
+       -1.5960289888381958
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       350.0,
+       -1.5948097162246704
+      ],
+      "hl": [
+       349.3333435058594,
+       -1.5954397373199463
+      ],
+      "hr": [
+       350.6666564941406,
+       -1.5941796951293945
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       352.0,
+       -1.5928064041137695
+      ],
+      "hl": [
+       351.3333435058594,
+       -1.5935090236663818
+      ],
+      "hr": [
+       352.6666564941406,
+       -1.5921037845611572
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       354.0,
+       -1.5906119995117187
+      ],
+      "hl": [
+       353.3333435058594,
+       -1.5913693361282348
+      ],
+      "hr": [
+       354.6666564941406,
+       -1.5898546628952026
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       356.0,
+       -1.588280146598816
+      ],
+      "hl": [
+       355.3333435058594,
+       -1.5890743188858032
+      ],
+      "hr": [
+       356.6666564941406,
+       -1.5874859743118286
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       358.0,
+       -1.585864727973938
+      ],
+      "hl": [
+       357.3333435058594,
+       -1.5866778545379638
+      ],
+      "hr": [
+       358.6666564941406,
+       -1.585051601409912
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       360.0,
+       -1.5834197454452514
+      ],
+      "hl": [
+       359.3333435058594,
+       -1.5842337064743042
+      ],
+      "hr": [
+       360.6666564941406,
+       -1.5826057844161987
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       362.0,
+       -1.5809993200302124
+      ],
+      "hl": [
+       361.3333435058594,
+       -1.5817959957122802
+      ],
+      "hr": [
+       362.6666564941406,
+       -1.5802026443481445
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       364.0,
+       -1.578658049583435
+      ],
+      "hl": [
+       363.3333435058594,
+       -1.5794192008972168
+      ],
+      "hr": [
+       364.6666564941406,
+       -1.5778968982696533
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       366.0,
+       -1.5764505319595337
+      ],
+      "hl": [
+       365.3333435058594,
+       -1.5771580390930175
+      ],
+      "hr": [
+       366.6666564941406,
+       -1.5757430248260498
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       368.0,
+       -1.574431484222412
+      ],
+      "hl": [
+       367.3333435058594,
+       -1.5750669889450073
+      ],
+      "hr": [
+       368.6666564941406,
+       -1.5737959794998169
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       370.0,
+       -1.5726561002731323
+      ],
+      "hl": [
+       369.3333435058594,
+       -1.5732011251449585
+      ],
+      "hr": [
+       370.6666564941406,
+       -1.5721110754013061
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       372.0,
+       -1.5711793355941772
+      ],
+      "hl": [
+       371.3333435058594,
+       -1.571615641593933
+      ],
+      "hr": [
+       372.6666564941406,
+       -1.5707430295944214
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       374.0,
+       -1.5700563840866089
+      ],
+      "hl": [
+       373.3333435058594,
+       -1.5703656129837036
+      ],
+      "hr": [
+       374.6666564941406,
+       -1.5697471551895141
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       376.0,
+       -1.5693424396514892
+      ],
+      "hl": [
+       375.3333435058594,
+       -1.569506233215332
+      ],
+      "hr": [
+       376.6666564941406,
+       -1.5691786460876465
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       378.0,
+       -1.5690922193527221
+      ],
+      "hl": [
+       377.3333435058594,
+       -1.5690922193527221
+      ],
+      "hr": [
+       427.3333435058594,
+       -1.5690922193527221
+      ],
+      "ipo": "LINEAR",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       526.0,
+       -1.5690922193527221
+      ],
+      "hl": [
+       476.6666564941406,
+       -1.5690922193527221
+      ],
+      "hr": [
+       555.0,
+       -1.5690922193527221
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       613.0,
+       -1.601663535118103
+      ],
+      "hl": [
+       584.0,
+       -1.601663535118103
+      ],
+      "hr": [
+       642.0,
+       -1.601663535118103
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     }
+    ]
+   }
+  },
+  {
+   "row": "CC-1",
+   "op": "set_layout_loc_xy",
+   "target": "layout.json",
+   "select": {
+    "object": "Word | speedboat"
+   },
+   "was": [
+    0.6287760138511658,
+    -1.508663535118103,
+    2.3877007961273193
+   ],
+   "value": [
+    0.8397760138511657,
+    -1.601663535118103,
+    2.3877007961273193
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1241 @@
+{
+ "job": "U4-C3-ROWS",
+ "basis": "1962 frames (unit4-build/dump v3), chunk C3 1299-1962; live spec read-only",
+ "status": "OPTION B only: apply instead of CUTTER-DIM entries in spec-rows-C3-fill.json, only if Hadi chooses cutter focus as v3",
+ "ops": {
+  "replace_channel": "anim.json channels: the entry with owner/path/index == select is replaced by value (full channel); appended if absent (U4-C1-ROWS-B semantics)",
+  "add_static": "anim.json static: append value (full static channel); refuse if owner/path/index already in static or channels",
+  "replace_runs": "u4-hide-render.json objects[select.object].runs = value (U4-C1-ROWS-A semantics)",
+  "set": "target JSON: walk select.path (list of keys/indices) and set the last one to value",
+  "splice_keys": "look.json params entry owner/path/index == select: drop its keys with window[0] <= co.x <= window[1], insert value keys, sort by frame (keys outside C2 untouched, so C1/C3 fills stay valid)",
+  "add_difference": "intended-differences.json differences: append value; refuse a duplicate id",
+  "assert": "no write: target value at select.path must equal value (checked by check_c2.py and by the merge)",
+  "requirement": "no spec write: names the owner job and the requirement it must carry (rule 13)"
+ },
+ "entries": [
+  {
+   "row": "CUTTER-FOCUS",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | line | glow C6",
+    "path": "nodes[\"Body\"].inputs[0].default_value",
+    "index": 0
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.43965718150138855
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.43965718150138855
+     ],
+     "hr": [
+      1300.0,
+      0.43965718150138855
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.43965718150138855
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.43965718150138855
+     ],
+     "hr": [
+      1963.0,
+      0.43965718150138855
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option B, Hadi decides: cutter focus as v3 through C3 (pop at join f1299)"
+  },
+  {
+   "row": "CUTTER-FOCUS",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | line | glow C6",
+    "path": "nodes[\"Body\"].inputs[0].default_value",
+    "index": 1
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.15292614698410034
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.15292614698410034
+     ],
+     "hr": [
+      1300.0,
+      0.15292614698410034
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.15292614698410034
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.15292614698410034
+     ],
+     "hr": [
+      1963.0,
+      0.15292614698410034
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option B, Hadi decides: cutter focus as v3 through C3 (pop at join f1299)"
+  },
+  {
+   "row": "CUTTER-FOCUS",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | line | glow C6",
+    "path": "nodes[\"Body\"].inputs[0].default_value",
+    "index": 2
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.009721217676997185
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.009721217676997185
+     ],
+     "hr": [
+      1300.0,
+      0.009721217676997185
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.009721217676997185
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.009721217676997185
+     ],
+     "hr": [
+      1963.0,
+      0.009721217676997185
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option B, Hadi decides: cutter focus as v3 through C3 (pop at join f1299)"
+  },
+  {
+   "row": "CUTTER-FOCUS",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | line | glow C6",
+    "path": "nodes[\"Bounce\"].inputs[0].default_value",
+    "index": 0
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.43965718150138855
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.43965718150138855
+     ],
+     "hr": [
+      1300.0,
+      0.43965718150138855
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.43965718150138855
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.43965718150138855
+     ],
+     "hr": [
+      1963.0,
+      0.43965718150138855
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option B, Hadi decides: cutter focus as v3 through C3 (pop at join f1299)"
+  },
+  {
+   "row": "CUTTER-FOCUS",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | line | glow C6",
+    "path": "nodes[\"Bounce\"].inputs[0].default_value",
+    "index": 1
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.15292614698410034
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.15292614698410034
+     ],
+     "hr": [
+      1300.0,
+      0.15292614698410034
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.15292614698410034
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.15292614698410034
+     ],
+     "hr": [
+      1963.0,
+      0.15292614698410034
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option B, Hadi decides: cutter focus as v3 through C3 (pop at join f1299)"
+  },
+  {
+   "row": "CUTTER-FOCUS",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | line | glow C6",
+    "path": "nodes[\"Bounce\"].inputs[0].default_value",
+    "index": 2
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.009721217676997185
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.009721217676997185
+     ],
+     "hr": [
+      1300.0,
+      0.009721217676997185
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.009721217676997185
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.009721217676997185
+     ],
+     "hr": [
+      1963.0,
+      0.009721217676997185
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option B, Hadi decides: cutter focus as v3 through C3 (pop at join f1299)"
+  },
+  {
+   "row": "CUTTER-FOCUS",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | line",
+    "path": "nodes[\"Body\"].inputs[0].default_value",
+    "index": 0
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.43965718150138855
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.43965718150138855
+     ],
+     "hr": [
+      1300.0,
+      0.43965718150138855
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.43965718150138855
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.43965718150138855
+     ],
+     "hr": [
+      1963.0,
+      0.43965718150138855
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option B, Hadi decides: cutter focus as v3 through C3 (pop at join f1299)"
+  },
+  {
+   "row": "CUTTER-FOCUS",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | line",
+    "path": "nodes[\"Body\"].inputs[0].default_value",
+    "index": 1
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.15292614698410034
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.15292614698410034
+     ],
+     "hr": [
+      1300.0,
+      0.15292614698410034
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.15292614698410034
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.15292614698410034
+     ],
+     "hr": [
+      1963.0,
+      0.15292614698410034
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option B, Hadi decides: cutter focus as v3 through C3 (pop at join f1299)"
+  },
+  {
+   "row": "CUTTER-FOCUS",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | line",
+    "path": "nodes[\"Body\"].inputs[0].default_value",
+    "index": 2
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.009721217676997185
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.009721217676997185
+     ],
+     "hr": [
+      1300.0,
+      0.009721217676997185
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.009721217676997185
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.009721217676997185
+     ],
+     "hr": [
+      1963.0,
+      0.009721217676997185
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option B, Hadi decides: cutter focus as v3 through C3 (pop at join f1299)"
+  },
+  {
+   "row": "CUTTER-FOCUS",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | line",
+    "path": "nodes[\"Bounce\"].inputs[0].default_value",
+    "index": 0
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.43965718150138855
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.43965718150138855
+     ],
+     "hr": [
+      1300.0,
+      0.43965718150138855
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.43965718150138855
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.43965718150138855
+     ],
+     "hr": [
+      1963.0,
+      0.43965718150138855
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option B, Hadi decides: cutter focus as v3 through C3 (pop at join f1299)"
+  },
+  {
+   "row": "CUTTER-FOCUS",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | line",
+    "path": "nodes[\"Bounce\"].inputs[0].default_value",
+    "index": 1
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.15292614698410034
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.15292614698410034
+     ],
+     "hr": [
+      1300.0,
+      0.15292614698410034
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.15292614698410034
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.15292614698410034
+     ],
+     "hr": [
+      1963.0,
+      0.15292614698410034
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option B, Hadi decides: cutter focus as v3 through C3 (pop at join f1299)"
+  },
+  {
+   "row": "CUTTER-FOCUS",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | line",
+    "path": "nodes[\"Bounce\"].inputs[0].default_value",
+    "index": 2
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.009721217676997185
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.009721217676997185
+     ],
+     "hr": [
+      1300.0,
+      0.009721217676997185
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.009721217676997185
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.009721217676997185
+     ],
+     "hr": [
+      1963.0,
+      0.009721217676997185
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option B, Hadi decides: cutter focus as v3 through C3 (pop at join f1299)"
+  },
+  {
+   "row": "CUTTER-FOCUS",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | edge",
+    "path": "nodes[\"Body\"].inputs[0].default_value",
+    "index": 0
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.43965718150138855
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.43965718150138855
+     ],
+     "hr": [
+      1300.0,
+      0.43965718150138855
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.43965718150138855
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.43965718150138855
+     ],
+     "hr": [
+      1963.0,
+      0.43965718150138855
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option B, Hadi decides: cutter focus as v3 through C3 (pop at join f1299)"
+  },
+  {
+   "row": "CUTTER-FOCUS",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | edge",
+    "path": "nodes[\"Body\"].inputs[0].default_value",
+    "index": 1
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.15292614698410034
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.15292614698410034
+     ],
+     "hr": [
+      1300.0,
+      0.15292614698410034
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.15292614698410034
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.15292614698410034
+     ],
+     "hr": [
+      1963.0,
+      0.15292614698410034
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option B, Hadi decides: cutter focus as v3 through C3 (pop at join f1299)"
+  },
+  {
+   "row": "CUTTER-FOCUS",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | edge",
+    "path": "nodes[\"Body\"].inputs[0].default_value",
+    "index": 2
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.009721217676997185
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.009721217676997185
+     ],
+     "hr": [
+      1300.0,
+      0.009721217676997185
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.009721217676997185
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.009721217676997185
+     ],
+     "hr": [
+      1963.0,
+      0.009721217676997185
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option B, Hadi decides: cutter focus as v3 through C3 (pop at join f1299)"
+  },
+  {
+   "row": "CUTTER-FOCUS",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | edge",
+    "path": "nodes[\"Bounce\"].inputs[0].default_value",
+    "index": 0
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.43965718150138855
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.43965718150138855
+     ],
+     "hr": [
+      1300.0,
+      0.43965718150138855
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.43965718150138855
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.43965718150138855
+     ],
+     "hr": [
+      1963.0,
+      0.43965718150138855
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option B, Hadi decides: cutter focus as v3 through C3 (pop at join f1299)"
+  },
+  {
+   "row": "CUTTER-FOCUS",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | edge",
+    "path": "nodes[\"Bounce\"].inputs[0].default_value",
+    "index": 1
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.15292614698410034
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.15292614698410034
+     ],
+     "hr": [
+      1300.0,
+      0.15292614698410034
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.15292614698410034
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.15292614698410034
+     ],
+     "hr": [
+      1963.0,
+      0.15292614698410034
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option B, Hadi decides: cutter focus as v3 through C3 (pop at join f1299)"
+  },
+  {
+   "row": "CUTTER-FOCUS",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | edge",
+    "path": "nodes[\"Bounce\"].inputs[0].default_value",
+    "index": 2
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.009721217676997185
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.009721217676997185
+     ],
+     "hr": [
+      1300.0,
+      0.009721217676997185
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.009721217676997185
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.009721217676997185
+     ],
+     "hr": [
+      1963.0,
+      0.009721217676997185
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option B, Hadi decides: cutter focus as v3 through C3 (pop at join f1299)"
+  },
+  {
+   "row": "CUTTER-FOCUS",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | tablet",
+    "path": "nodes[\"Body\"].inputs[0].default_value",
+    "index": 0
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.9130986332893372
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.9130986332893372
+     ],
+     "hr": [
+      1300.0,
+      0.9130986332893372
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.9130986332893372
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.9130986332893372
+     ],
+     "hr": [
+      1963.0,
+      0.9130986332893372
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option B, Hadi decides: cutter focus as v3 through C3 (pop at join f1299)"
+  },
+  {
+   "row": "CUTTER-FOCUS",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | tablet",
+    "path": "nodes[\"Body\"].inputs[0].default_value",
+    "index": 1
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.7991027235984802
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.7991027235984802
+     ],
+     "hr": [
+      1300.0,
+      0.7991027235984802
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.7991027235984802
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.7991027235984802
+     ],
+     "hr": [
+      1963.0,
+      0.7991027235984802
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option B, Hadi decides: cutter focus as v3 through C3 (pop at join f1299)"
+  },
+  {
+   "row": "CUTTER-FOCUS",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | tablet",
+    "path": "nodes[\"Body\"].inputs[0].default_value",
+    "index": 2
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.5840784311294556
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.5840784311294556
+     ],
+     "hr": [
+      1300.0,
+      0.5840784311294556
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.5840784311294556
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.5840784311294556
+     ],
+     "hr": [
+      1963.0,
+      0.5840784311294556
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option B, Hadi decides: cutter focus as v3 through C3 (pop at join f1299)"
+  },
+  {
+   "row": "CUTTER-FOCUS",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | tablet",
+    "path": "nodes[\"Bounce\"].inputs[0].default_value",
+    "index": 0
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.9130986332893372
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.9130986332893372
+     ],
+     "hr": [
+      1300.0,
+      0.9130986332893372
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.9130986332893372
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.9130986332893372
+     ],
+     "hr": [
+      1963.0,
+      0.9130986332893372
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option B, Hadi decides: cutter focus as v3 through C3 (pop at join f1299)"
+  },
+  {
+   "row": "CUTTER-FOCUS",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | tablet",
+    "path": "nodes[\"Bounce\"].inputs[0].default_value",
+    "index": 1
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.7991027235984802
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.7991027235984802
+     ],
+     "hr": [
+      1300.0,
+      0.7991027235984802
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.7991027235984802
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.7991027235984802
+     ],
+     "hr": [
+      1963.0,
+      0.7991027235984802
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option B, Hadi decides: cutter focus as v3 through C3 (pop at join f1299)"
+  },
+  {
+   "row": "CUTTER-FOCUS",
+   "op": "splice_keys",
+   "target": "look.json",
+   "select": {
+    "owner": "Map | cutter | tablet",
+    "path": "nodes[\"Bounce\"].inputs[0].default_value",
+    "index": 2
+   },
+   "window": [
+    1299,
+    1962
+   ],
+   "value": [
+    {
+     "co": [
+      1299.0,
+      0.5840784311294556
+     ],
+     "hl": [
+      1298.6666666666667,
+      0.5840784311294556
+     ],
+     "hr": [
+      1300.0,
+      0.5840784311294556
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    },
+    {
+     "co": [
+      1962.0,
+      0.5840784311294556
+     ],
+     "hl": [
+      1961.6666666666667,
+      0.5840784311294556
+     ],
+     "hr": [
+      1963.0,
+      0.5840784311294556
+     ],
+     "ipo": "CONSTANT",
+     "h1": "FREE",
+     "h2": "FREE"
+    }
+   ],
+   "reason": "option B, Hadi decides: cutter focus as v3 through C3 (pop at join f1299)"
+  }
+ ]
+}

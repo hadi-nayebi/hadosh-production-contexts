@@ -1,0 +1,543 @@
+{
+ "job": "U4-C1-STORY-FIX",
+ "basis": "1962-frame build basis; live unit4-build/spec read-only at build time; apply to live spec with the C1 re-draft after C2 (owner U4-C1-STORY-FIX fill, application job to be registered by coordinator at C1 re-draft)",
+ "status": "fill only; this job never writes spec/ (C2 build running); proof on work/u4-c1-story-fix/spec-copy",
+ "rows": [
+  "REV-U4-GEN-C1-2",
+  "REV-U4-GEN-C1-3"
+ ],
+ "apply": {
+  "schema": "entries[] like spec-rows-NE1-fill.json; every op checked against was",
+  "replace_runs": "u4-hide-render.json objects[match.object].runs: assert == was, set value",
+  "replace_channel": "anim.json channels entry (owner,path,index): assert key co list == was_keys, replace with value",
+  "add_always_hidden": "u4-hide-render.json always_hidden += value (each name must be undeclared in objects/always_visible/always_hidden)",
+  "reference_applier": "work/u4-c1-story-fix/story_lib.py apply_fill(spec, fill) (pure; the proof uses it)"
+ },
+ "values": {
+  "speed_word_frame": 185,
+  "speed_word_source": "rows_a_lib.word_frames B037 (locked word list re-anchored to take onsets); take start f143",
+  "pill_family": [
+   "B036 | Speed heading",
+   "B036 | Brass keyline",
+   "Tag | SPEED",
+   "Ink | SPEED",
+   "SPEED | enamel"
+  ],
+  "pill_first_drawn": 185,
+  "pill_exit_kept": 514,
+  "right_angle_early_never_drawn": [
+   "B047 | Right angle",
+   "Right angle",
+   "Right angle.001"
+  ],
+  "right_angle_c3_unchanged": [
+   "B047 | Right angle.001",
+   "Right angle.002",
+   "Right angle.003"
+  ],
+  "declared_presence_diff_windows": {
+   "B036 | Speed heading": [
+    84,
+    184
+   ],
+   "B036 | Brass keyline": [
+    84,
+    184
+   ],
+   "Tag | SPEED": [
+    84,
+    184
+   ],
+   "Ink | SPEED": [
+    84,
+    184
+   ],
+   "SPEED | enamel": [
+    84,
+    184
+   ],
+   "B047 | Right angle": [
+    1,
+    1962
+   ],
+   "Right angle": [
+    1,
+    1962
+   ],
+   "Right angle.001": [
+    1,
+    1962
+   ]
+  },
+  "declared_scale_diff_windows": {
+   "B036 | Speed heading scale[0]": [
+    84,
+    197
+   ],
+   "B036 | Speed heading scale[1]": [
+    84,
+    197
+   ],
+   "B036 | Speed heading scale[2]": [
+    84,
+    197
+   ]
+  }
+ },
+ "entries": [
+  {
+   "row": "REV-U4-GEN-C1-2",
+   "target": "spec/u4-hide-render.json",
+   "op": "replace_runs",
+   "match": {
+    "object": "B036 | Speed heading"
+   },
+   "was": [
+    [
+     84,
+     514
+    ]
+   ],
+   "value": [
+    [
+     185,
+     514
+    ]
+   ],
+   "why": "SPEED pill first drawn on B037 spoken word speed (f185); exit kept"
+  },
+  {
+   "row": "REV-U4-GEN-C1-2",
+   "target": "spec/u4-hide-render.json",
+   "op": "replace_runs",
+   "match": {
+    "object": "B036 | Brass keyline"
+   },
+   "was": [
+    [
+     84,
+     514
+    ]
+   ],
+   "value": [
+    [
+     185,
+     514
+    ]
+   ],
+   "why": "SPEED pill first drawn on B037 spoken word speed (f185); exit kept"
+  },
+  {
+   "row": "REV-U4-GEN-C1-2",
+   "target": "spec/u4-hide-render.json",
+   "op": "replace_runs",
+   "match": {
+    "object": "Tag | SPEED"
+   },
+   "was": [
+    [
+     84,
+     514
+    ]
+   ],
+   "value": [
+    [
+     185,
+     514
+    ]
+   ],
+   "why": "SPEED pill first drawn on B037 spoken word speed (f185); exit kept"
+  },
+  {
+   "row": "REV-U4-GEN-C1-2",
+   "target": "spec/u4-hide-render.json",
+   "op": "replace_runs",
+   "match": {
+    "object": "Ink | SPEED"
+   },
+   "was": [
+    [
+     84,
+     514
+    ]
+   ],
+   "value": [
+    [
+     185,
+     514
+    ]
+   ],
+   "why": "SPEED pill first drawn on B037 spoken word speed (f185); exit kept"
+  },
+  {
+   "row": "REV-U4-GEN-C1-2",
+   "target": "spec/u4-hide-render.json",
+   "op": "replace_runs",
+   "match": {
+    "object": "SPEED | enamel"
+   },
+   "was": [
+    [
+     84,
+     514
+    ]
+   ],
+   "value": [
+    [
+     185,
+     514
+    ]
+   ],
+   "why": "SPEED pill first drawn on B037 spoken word speed (f185); exit kept"
+  },
+  {
+   "row": "REV-U4-GEN-C1-2",
+   "target": "spec/anim.json",
+   "op": "replace_channel",
+   "select": {
+    "owner": "B036 | Speed heading",
+    "path": "scale",
+    "index": 0
+   },
+   "was_keys": [
+    [
+     83.0,
+     9.999999747378752e-06
+    ],
+    [
+     97.0,
+     1.0
+    ],
+    [
+     501.0,
+     1.0
+    ],
+    [
+     515.0,
+     9.999999747378752e-06
+    ]
+   ],
+   "value": {
+    "action": "B036 | Speed headingAction",
+    "owner_kind": "OBJECT",
+    "owner": "B036 | Speed heading",
+    "data": null,
+    "path": "scale",
+    "index": 0,
+    "extend": "CONSTANT",
+    "source": "v3",
+    "fix": null,
+    "keys": [
+     {
+      "co": [
+       184.0,
+       9.999999747378752e-06
+      ],
+      "hl": [
+       179.33333587646484,
+       9.999999747378752e-06
+      ],
+      "hr": [
+       188.66666412353516,
+       9.999999747378752e-06
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       198.0,
+       1.0
+      ],
+      "hl": [
+       193.33333587646484,
+       1.0
+      ],
+      "hr": [
+       329.3333282470703,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       501.0,
+       1.0
+      ],
+      "hl": [
+       369.66668701171875,
+       1.0
+      ],
+      "hr": [
+       505.6666564941406,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       515.0,
+       9.999999747378752e-06
+      ],
+      "hl": [
+       510.3333435058594,
+       9.999999747378752e-06
+      ],
+      "hr": [
+       519.6666259765625,
+       9.999999747378752e-06
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     }
+    ]
+   },
+   "why": "entrance grow shifted +101 f: grow-start key f184 (scale ~0, not drawn), first drawn f185 = word frame, full f198; exit keys f501/f515 unchanged"
+  },
+  {
+   "row": "REV-U4-GEN-C1-2",
+   "target": "spec/anim.json",
+   "op": "replace_channel",
+   "select": {
+    "owner": "B036 | Speed heading",
+    "path": "scale",
+    "index": 1
+   },
+   "was_keys": [
+    [
+     83.0,
+     9.999999747378752e-06
+    ],
+    [
+     97.0,
+     1.0
+    ],
+    [
+     501.0,
+     1.0
+    ],
+    [
+     515.0,
+     9.999999747378752e-06
+    ]
+   ],
+   "value": {
+    "action": "B036 | Speed headingAction",
+    "owner_kind": "OBJECT",
+    "owner": "B036 | Speed heading",
+    "data": null,
+    "path": "scale",
+    "index": 1,
+    "extend": "CONSTANT",
+    "source": "v3",
+    "fix": null,
+    "keys": [
+     {
+      "co": [
+       184.0,
+       9.999999747378752e-06
+      ],
+      "hl": [
+       179.33333587646484,
+       9.999999747378752e-06
+      ],
+      "hr": [
+       188.66666412353516,
+       9.999999747378752e-06
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       198.0,
+       1.0
+      ],
+      "hl": [
+       193.33333587646484,
+       1.0
+      ],
+      "hr": [
+       329.3333282470703,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       501.0,
+       1.0
+      ],
+      "hl": [
+       369.66668701171875,
+       1.0
+      ],
+      "hr": [
+       505.6666564941406,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       515.0,
+       9.999999747378752e-06
+      ],
+      "hl": [
+       510.3333435058594,
+       9.999999747378752e-06
+      ],
+      "hr": [
+       519.6666259765625,
+       9.999999747378752e-06
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     }
+    ]
+   },
+   "why": "entrance grow shifted +101 f: grow-start key f184 (scale ~0, not drawn), first drawn f185 = word frame, full f198; exit keys f501/f515 unchanged"
+  },
+  {
+   "row": "REV-U4-GEN-C1-2",
+   "target": "spec/anim.json",
+   "op": "replace_channel",
+   "select": {
+    "owner": "B036 | Speed heading",
+    "path": "scale",
+    "index": 2
+   },
+   "was_keys": [
+    [
+     83.0,
+     9.999999747378752e-06
+    ],
+    [
+     97.0,
+     1.0
+    ],
+    [
+     501.0,
+     1.0
+    ],
+    [
+     515.0,
+     9.999999747378752e-06
+    ]
+   ],
+   "value": {
+    "action": "B036 | Speed headingAction",
+    "owner_kind": "OBJECT",
+    "owner": "B036 | Speed heading",
+    "data": null,
+    "path": "scale",
+    "index": 2,
+    "extend": "CONSTANT",
+    "source": "v3",
+    "fix": null,
+    "keys": [
+     {
+      "co": [
+       184.0,
+       9.999999747378752e-06
+      ],
+      "hl": [
+       179.33333587646484,
+       9.999999747378752e-06
+      ],
+      "hr": [
+       188.66666412353516,
+       9.999999747378752e-06
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       198.0,
+       1.0
+      ],
+      "hl": [
+       193.33333587646484,
+       1.0
+      ],
+      "hr": [
+       329.3333282470703,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       501.0,
+       1.0
+      ],
+      "hl": [
+       369.66668701171875,
+       1.0
+      ],
+      "hr": [
+       505.6666564941406,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       515.0,
+       9.999999747378752e-06
+      ],
+      "hl": [
+       510.3333435058594,
+       9.999999747378752e-06
+      ],
+      "hr": [
+       519.6666259765625,
+       9.999999747378752e-06
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     }
+    ]
+   },
+   "why": "entrance grow shifted +101 f: grow-start key f184 (scale ~0, not drawn), first drawn f185 = word frame, full f198; exit keys f501/f515 unchanged"
+  },
+  {
+   "row": "REV-U4-GEN-C1-3",
+   "target": "spec/u4-hide-render.json",
+   "op": "add_always_hidden",
+   "match": {
+    "objects": [
+     "B047 | Right angle",
+     "Right angle",
+     "Right angle.001"
+    ]
+   },
+   "was": [],
+   "value": [
+    "B047 | Right angle",
+    "Right angle",
+    "Right angle.001"
+   ],
+   "why": "SO-6: early right-angle marks removed from GEN, no mark added at B047; the C3 mark is the separate B047 | Right angle.001 family (runs 1748-1815, unchanged). These three leaked via asset membership with no hide row, so they drew every frame at scale 1."
+  }
+ ]
+}

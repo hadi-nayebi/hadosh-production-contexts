@@ -1,0 +1,844 @@
+{
+ "job": "U4-NE4-SPEED-PULSE",
+ "basis": "1962-frame build basis; base work/u4-c2-merge-prep/spec-c2 (NE-1 applied); apply AFTER NE-1 fill + NE4 pulse fill",
+ "status": "code-done candidate; declaration only, no spec write; never written to spec/ or spec-c2 by this job",
+ "rows": [
+  "NE-4"
+ ],
+ "apply": {
+  "schema": "entries[] same shape as spec-rows-NE4-pulse-fill.json",
+  "order": "NE-1 fill first, then NE4 pulse fill, then this fill",
+  "note": "entries is empty by decision: the speed acknowledgment already exists as a glow pulse on the drawn speed axis member (values.speed_glow_existing). No second pulse, no axis scaling."
+ },
+ "values": {
+  "speed_glow_existing": {
+   "word": [
+    "B043",
+    "speed"
+   ],
+   "word_frame": 1139,
+   "declaration": "EXISTING GLOW PULSE: Spindle | inlay, the drawn member of B036 | Speed axis at f1139, already pulses its material glow on the word (v3 keys in look.json), peak plateau f1139-1141, same axis-glow grammar as size (Principal axes, plateau f1100-1102 on size f1100) and history (History axis, plateau f1114-1116 on history f1114). NE-4 speed third is fulfilled in the picture; Tag | SPEED is undrawn then (runs [[84, 514]]). Adding the briefed 14+14 glow pulse peaking f1143 would double-acknowledge speed and retime it off the sibling axis-glow grammar, so no entry is added. Hadi judges the strength/timing in the C2 chunk watch.",
+   "member": "Spindle | inlay",
+   "axis": "B036 | Speed axis",
+   "material": "Speed grid | Spindle",
+   "channel": {
+    "target": "look.json",
+    "owner": "Speed grid | Spindle",
+    "path": "nodes[\"Glow\"].inputs[0].default_value",
+    "indices": [
+     0,
+     1,
+     2
+    ]
+   },
+   "window": [
+    1135,
+    1147
+   ],
+   "peak_plateau": [
+    1139,
+    1141
+   ],
+   "base_rgb": [
+    0.12743768095970154,
+    0.11953842639923096,
+    0.09305896610021591
+   ],
+   "peak_rgb": [
+    0.7984097599983215,
+    0.3940364420413971,
+    1.5724339485168457
+   ],
+   "peak_over_base": [
+    6.2650995685553585,
+    3.296316121189396,
+    16.89717836348493
+   ],
+   "amplitude_mapping": "tag pulse is 1.12x scale; existing glow peak/base is far above a 1.12x brightness mapping on every channel (see peak_over_base), so no amplitude is added",
+   "siblings": {
+    "size": {
+     "owner": "Speed grid | Principal axes",
+     "window": [
+      1095,
+      1109
+     ],
+     "base_rgb": [
+      0.15896083414554596,
+      0.25015828013420105,
+      0.23074005544185638
+     ],
+     "peak_rgb": [
+      0.22149811685085297,
+      1.1116176843643188,
+      1.0041117668151855
+     ],
+     "peak_over_base": [
+      1.3934131513681371,
+      4.443657366719884,
+      4.351701159524984
+     ],
+     "peak_plateau": [
+      1100,
+      1102
+     ]
+    },
+    "history": {
+     "owner": "Speed grid | History axis",
+     "window": [
+      1109,
+      1123
+     ],
+     "base_rgb": [
+      0.15896083414554596,
+      0.25015828013420105,
+      0.23074005544185638
+     ],
+     "peak_rgb": [
+      0.6994276642799377,
+      1.5815047025680542,
+      2.5654702186584473
+     ],
+     "peak_over_base": [
+      4.399999962503566,
+      6.3220162119744066,
+      11.118443279151043
+     ],
+     "peak_plateau": [
+      1114,
+      1116
+     ]
+    }
+   },
+   "material_users": [
+    {
+     "name": "Arrowhead",
+     "runs": [
+      [
+       58,
+       514
+      ]
+     ],
+     "drawn_at_word": false
+    },
+    {
+     "name": "Spindle | inlay",
+     "runs": [
+      [
+       58,
+       1325
+      ]
+     ],
+     "drawn_at_word": true
+    }
+   ]
+  },
+  "census": {
+   "word_frame": 1139,
+   "members": [
+    {
+     "name": "Arrowhead",
+     "family": "speed axis subtree",
+     "type": "MESH",
+     "parent": "B036 | Speed axis",
+     "materials": [
+      "Speed grid | Spindle"
+     ],
+     "runs": [
+      [
+       58,
+       514
+      ]
+     ],
+     "drawn_at_word": false
+    },
+    {
+     "name": "B036 | Speed axis",
+     "family": "speed axis subtree",
+     "type": "EMPTY",
+     "parent": "B037 | The speed reference",
+     "materials": [],
+     "runs": [
+      [
+       58,
+       1325
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to history",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid.007"
+     ],
+     "runs": [
+      [
+       144,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to history.001",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid.007"
+     ],
+     "runs": [
+      [
+       144,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to history.002",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid.008"
+     ],
+     "runs": [
+      [
+       146,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to history.003",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid.008"
+     ],
+     "runs": [
+      [
+       146,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to history.004",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid.009"
+     ],
+     "runs": [
+      [
+       149,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to history.005",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid.009"
+     ],
+     "runs": [
+      [
+       149,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to history.006",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid.010"
+     ],
+     "runs": [
+      [
+       151,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to history.007",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid.010"
+     ],
+     "runs": [
+      [
+       151,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to history.008",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid.011"
+     ],
+     "runs": [
+      [
+       153,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to history.009",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid.011"
+     ],
+     "runs": [
+      [
+       153,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to history.010",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid.012"
+     ],
+     "runs": [
+      [
+       155,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to history.011",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid.012"
+     ],
+     "runs": [
+      [
+       155,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to history.012",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid.013"
+     ],
+     "runs": [
+      [
+       158,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to history.013",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid.013"
+     ],
+     "runs": [
+      [
+       158,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to history.014",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid.014"
+     ],
+     "runs": [
+      [
+       160,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to history.015",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid.014"
+     ],
+     "runs": [
+      [
+       160,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to history.016",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid.015"
+     ],
+     "runs": [
+      [
+       162,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to history.017",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid.015"
+     ],
+     "runs": [
+      [
+       162,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to history.018",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid.016"
+     ],
+     "runs": [
+      [
+       164,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to history.019",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid.016"
+     ],
+     "runs": [
+      [
+       164,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to history.020",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid.017"
+     ],
+     "runs": [
+      [
+       167,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to history.021",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid.017"
+     ],
+     "runs": [
+      [
+       167,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to size",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid"
+     ],
+     "runs": [
+      [
+       144,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to size.001",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid"
+     ],
+     "runs": [
+      [
+       144,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to size.002",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid.001"
+     ],
+     "runs": [
+      [
+       147,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to size.003",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid.001"
+     ],
+     "runs": [
+      [
+       147,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to size.004",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid.002"
+     ],
+     "runs": [
+      [
+       149,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to size.005",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid.002"
+     ],
+     "runs": [
+      [
+       149,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to size.006",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid.003"
+     ],
+     "runs": [
+      [
+       151,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to size.007",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid.003"
+     ],
+     "runs": [
+      [
+       151,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to size.008",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid.004"
+     ],
+     "runs": [
+      [
+       154,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to size.009",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid.004"
+     ],
+     "runs": [
+      [
+       154,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to size.010",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid.005"
+     ],
+     "runs": [
+      [
+       156,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to size.011",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid.005"
+     ],
+     "runs": [
+      [
+       156,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to size.012",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid.006"
+     ],
+     "runs": [
+      [
+       158,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "B037 | Parallel to size.013",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Suspended XY",
+     "materials": [
+      "Speed grid | Grid.006"
+     ],
+     "runs": [
+      [
+       158,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "Ink | SPEED",
+     "family": "SPEED tag family",
+     "type": "FONT",
+     "parent": "Tag | SPEED",
+     "materials": [
+      "Inlay | #FFF0CA"
+     ],
+     "runs": [
+      [
+       84,
+       514
+      ]
+     ],
+     "drawn_at_word": false
+    },
+    {
+     "name": "Principal measure",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | Size",
+     "materials": [
+      "Speed grid | Principal axes"
+     ],
+     "runs": [
+      [
+       143,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "Principal measure.001",
+     "family": "grid lines",
+     "type": "MESH",
+     "parent": "B037 | History",
+     "materials": [
+      "Speed grid | History axis"
+     ],
+     "runs": [
+      [
+       143,
+       1801
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "SPEED | enamel",
+     "family": "SPEED tag family",
+     "type": "MESH",
+     "parent": "Tag | SPEED",
+     "materials": [
+      "Inlay | #5B2A86"
+     ],
+     "runs": [
+      [
+       84,
+       514
+      ]
+     ],
+     "drawn_at_word": false
+    },
+    {
+     "name": "Spindle | inlay",
+     "family": "speed axis subtree",
+     "type": "MESH",
+     "parent": "B036 | Speed axis",
+     "materials": [
+      "Speed grid | Spindle"
+     ],
+     "runs": [
+      [
+       58,
+       1325
+      ]
+     ],
+     "drawn_at_word": true
+    },
+    {
+     "name": "Tag | SPEED",
+     "family": "SPEED tag family",
+     "type": "EMPTY",
+     "parent": "B036 | Speed heading",
+     "materials": [],
+     "runs": [
+      [
+       84,
+       514
+      ]
+     ],
+     "drawn_at_word": false
+    }
+   ],
+   "grid_lines_drawn": 38,
+   "grid_lines_total": 38
+  }
+ },
+ "entries": []
+}

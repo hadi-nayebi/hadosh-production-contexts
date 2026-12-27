@@ -1,0 +1,1660 @@
+{
+ "job": "U4-KIT-GRID-AXES",
+ "basis": "1962-frame build basis (unit4-build/dump), before the GEN retime",
+ "status": "code-done candidate; values for the merge (U4-SPEC-MERGE); never written to spec/ by this job",
+ "rows": [
+  "NE-1"
+ ],
+ "apply": {
+  "schema": "entries[] like spec-rows-B-fill.json; every op names its target and is checked against `was`",
+  "set_grid_axes": "sets.json grid.instance[\"axes\"] = value (was = current value, null = absent)",
+  "replace_channel": "same as ROWS-B: drop the (owner,path,index) entry from anim channels/static, append value",
+  "replace_runs": "same as ROWS-A: u4-hide-render.json objects[match.object].runs: assert == was, set value",
+  "set_replaced_by": "intended-differences.json replaced_by[match.v3]: assert == was, set value",
+  "set_difference_objects": "intended-differences.json differences[id==match.id].objects: assert == was, set value",
+  "reference_applier": "work/u4-kit-grid-axes/ne1_lib.py apply_fill(spec, fill) (pure; the proof uses it)",
+  "merge_note": "merge_spec_u4.py lists NE-1 under U4-C1-ROWS-B; it does not read this file yet: add it (job U4-KIT-GRID-AXES) with these five ops"
+ },
+ "values": {
+  "exit": {
+   "start": 1299,
+   "end": 1313,
+   "kind": "shrink",
+   "frames": 14,
+   "why": "first frame of C3 (C2 1-1298 ends with the axes steady); after B044 last word f1270; clear of PA-3 1290..1294; gone before SO-3 register f1324; drawn f94-1312 matches the declared proof of axes-kept-past-f93"
+  },
+  "pulses": {
+   "Tag | SIZE": {
+    "word": [
+     "B038",
+     "size"
+    ],
+    "word_frame": 486,
+    "peak": 490,
+    "keys": [
+     [
+      476,
+      1.0
+     ],
+     [
+      490,
+      1.12
+     ],
+     [
+      504,
+      1.0
+     ],
+     [
+      1299,
+      1.0
+     ],
+     [
+      1313,
+      1e-05
+     ]
+    ]
+   },
+   "Tag | EARLIER": {
+    "word": [
+     "B038",
+     "history"
+    ],
+    "word_frame": 499,
+    "peak": 503,
+    "keys": [
+     [
+      489,
+      1.0
+     ],
+     [
+      503,
+      1.12
+     ],
+     [
+      517,
+      1.0
+     ],
+     [
+      1299,
+      1.0
+     ],
+     [
+      1313,
+      1e-05
+     ]
+    ]
+   },
+   "Tag | RECENT": {
+    "word": [
+     "B038",
+     "history"
+    ],
+    "word_frame": 499,
+    "peak": 503,
+    "keys": [
+     [
+      489,
+      1.0
+     ],
+     [
+      503,
+      1.12
+     ],
+     [
+      517,
+      1.0
+     ],
+     [
+      1299,
+      1.0
+     ],
+     [
+      1313,
+      1e-05
+     ]
+    ]
+   }
+  },
+  "word_source": "work/u4-c1-rows-a/rows_a_lib.word_frames (locked word list /home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v2/work/project/opening/sound/u4.json re-anchored to take onsets, residual <= 1 f) -- the Words alignment the decisions cite",
+  "word_frames_data_only": {
+   "B038": [
+    [
+     340,
+     "Watch"
+    ],
+    [
+     347,
+     "the"
+    ],
+    [
+     351,
+     "speedboat"
+    ],
+    [
+     365,
+     "rise."
+    ],
+    [
+     390,
+     "Its"
+    ],
+    [
+     395,
+     "mark"
+    ],
+    [
+     401,
+     "on"
+    ],
+    [
+     405,
+     "the"
+    ],
+    [
+     407,
+     "tray"
+    ],
+    [
+     414,
+     "stays"
+    ],
+    [
+     426,
+     "put."
+    ],
+    [
+     443,
+     "Speed"
+    ],
+    [
+     452,
+     "changes"
+    ],
+    [
+     467,
+     "without"
+    ],
+    [
+     476,
+     "touching"
+    ],
+    [
+     486,
+     "size"
+    ],
+    [
+     496,
+     "or"
+    ],
+    [
+     499,
+     "history."
+    ]
+   ],
+   "B043": [
+    [
+     982,
+     "This"
+    ],
+    [
+     991,
+     "cutter"
+    ],
+    [
+     1000,
+     "patrols"
+    ],
+    [
+     1015,
+     "the"
+    ],
+    [
+     1018,
+     "coast."
+    ],
+    [
+     1034,
+     "On"
+    ],
+    [
+     1038,
+     "our"
+    ],
+    [
+     1043,
+     "map,"
+    ],
+    [
+     1053,
+     "it"
+    ],
+    [
+     1057,
+     "comes"
+    ],
+    [
+     1064,
+     "close"
+    ],
+    [
+     1071,
+     "to"
+    ],
+    [
+     1075,
+     "the"
+    ],
+    [
+     1080,
+     "houseboat"
+    ],
+    [
+     1095,
+     "in"
+    ],
+    [
+     1100,
+     "size,"
+    ],
+    [
+     1114,
+     "history,"
+    ],
+    [
+     1132,
+     "and"
+    ],
+    [
+     1139,
+     "speed."
+    ]
+   ]
+  },
+  "ne4_frames_data_only": {
+   "size": 1100,
+   "history": 1114,
+   "speed": 1139
+  },
+  "speed_pulse_note": "B038 \"Speed changes\" (Speed f443): the speed axis is the story asset B036 | Speed axis, not a grid axis; not in this fill"
+ },
+ "entries": [
+  {
+   "row": "NE-1",
+   "target": "spec/sets.json",
+   "op": "set_grid_axes",
+   "select": {
+    "grid": "Grid • size and history"
+   },
+   "was": null,
+   "value": {
+    "leave": 1313,
+    "exit": "shrink",
+    "exit_len": 14,
+    "reason": "NE-1: size and history axis lines stay while B038-B043 speak about them; leave by shrink (their lines retract into the hub, the mirror of their centre-out build) f1299-1313 in the B044->B045 pause, before the B045 register builds (f1324), clear of the PA-3 retime stillness 1290..1294"
+   },
+   "why": "kit grid AXES window (kit/grid_asset.py AXES, arrow_layer GRID_KEYS_SINGLE axes): the two principal lines drawn by a second object from the same linked master, own lifetime"
+  },
+  {
+   "row": "NE-1",
+   "target": "spec/anim.json",
+   "op": "replace_channel",
+   "select": {
+    "owner": "Tag | SIZE",
+    "path": "scale",
+    "index": 0
+   },
+   "value": {
+    "action": "Tag | SIZEAction",
+    "owner_kind": "OBJECT",
+    "owner": "Tag | SIZE",
+    "data": null,
+    "path": "scale",
+    "index": 0,
+    "extend": "CONSTANT",
+    "source": "U4-KIT-GRID-AXES",
+    "fix": "NE-1",
+    "keys": [
+     {
+      "co": [
+       476.0,
+       1.0
+      ],
+      "hl": [
+       475.0,
+       1.0
+      ],
+      "hr": [
+       480.6666666666667,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       490.0,
+       1.12
+      ],
+      "hl": [
+       485.3333333333333,
+       1.12
+      ],
+      "hr": [
+       494.6666666666667,
+       1.12
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       504.0,
+       1.0
+      ],
+      "hl": [
+       499.3333333333333,
+       1.0
+      ],
+      "hr": [
+       769.0,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       1299.0,
+       1.0
+      ],
+      "hl": [
+       1034.0,
+       1.0
+      ],
+      "hr": [
+       1303.6666666666667,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       1313.0,
+       1e-05
+      ],
+      "hl": [
+       1308.3333333333333,
+       1e-05
+      ],
+      "hr": [
+       1314.0,
+       1e-05
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     }
+    ]
+   },
+   "was_keys": [
+    [
+     23.0,
+     1.0
+    ],
+    [
+     37.0,
+     9.999999747378752e-06
+    ]
+   ],
+   "why": "Tag | SIZE held at full size past f93; pulse 1 -> 1.12 -> 1 peaking f490 on B038 'size' (word f486); shrink f1299-1313 with the axis lines"
+  },
+  {
+   "row": "NE-1",
+   "target": "spec/anim.json",
+   "op": "replace_channel",
+   "select": {
+    "owner": "Tag | SIZE",
+    "path": "scale",
+    "index": 1
+   },
+   "value": {
+    "action": "Tag | SIZEAction",
+    "owner_kind": "OBJECT",
+    "owner": "Tag | SIZE",
+    "data": null,
+    "path": "scale",
+    "index": 1,
+    "extend": "CONSTANT",
+    "source": "U4-KIT-GRID-AXES",
+    "fix": "NE-1",
+    "keys": [
+     {
+      "co": [
+       476.0,
+       1.0
+      ],
+      "hl": [
+       475.0,
+       1.0
+      ],
+      "hr": [
+       480.6666666666667,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       490.0,
+       1.12
+      ],
+      "hl": [
+       485.3333333333333,
+       1.12
+      ],
+      "hr": [
+       494.6666666666667,
+       1.12
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       504.0,
+       1.0
+      ],
+      "hl": [
+       499.3333333333333,
+       1.0
+      ],
+      "hr": [
+       769.0,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       1299.0,
+       1.0
+      ],
+      "hl": [
+       1034.0,
+       1.0
+      ],
+      "hr": [
+       1303.6666666666667,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       1313.0,
+       1e-05
+      ],
+      "hl": [
+       1308.3333333333333,
+       1e-05
+      ],
+      "hr": [
+       1314.0,
+       1e-05
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     }
+    ]
+   },
+   "was_keys": [
+    [
+     23.0,
+     1.0
+    ],
+    [
+     37.0,
+     9.999999747378752e-06
+    ]
+   ],
+   "why": "Tag | SIZE held at full size past f93; pulse 1 -> 1.12 -> 1 peaking f490 on B038 'size' (word f486); shrink f1299-1313 with the axis lines"
+  },
+  {
+   "row": "NE-1",
+   "target": "spec/anim.json",
+   "op": "replace_channel",
+   "select": {
+    "owner": "Tag | SIZE",
+    "path": "scale",
+    "index": 2
+   },
+   "value": {
+    "action": "Tag | SIZEAction",
+    "owner_kind": "OBJECT",
+    "owner": "Tag | SIZE",
+    "data": null,
+    "path": "scale",
+    "index": 2,
+    "extend": "CONSTANT",
+    "source": "U4-KIT-GRID-AXES",
+    "fix": "NE-1",
+    "keys": [
+     {
+      "co": [
+       476.0,
+       1.0
+      ],
+      "hl": [
+       475.0,
+       1.0
+      ],
+      "hr": [
+       480.6666666666667,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       490.0,
+       1.12
+      ],
+      "hl": [
+       485.3333333333333,
+       1.12
+      ],
+      "hr": [
+       494.6666666666667,
+       1.12
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       504.0,
+       1.0
+      ],
+      "hl": [
+       499.3333333333333,
+       1.0
+      ],
+      "hr": [
+       769.0,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       1299.0,
+       1.0
+      ],
+      "hl": [
+       1034.0,
+       1.0
+      ],
+      "hr": [
+       1303.6666666666667,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       1313.0,
+       1e-05
+      ],
+      "hl": [
+       1308.3333333333333,
+       1e-05
+      ],
+      "hr": [
+       1314.0,
+       1e-05
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     }
+    ]
+   },
+   "was_keys": [
+    [
+     23.0,
+     1.0
+    ],
+    [
+     37.0,
+     9.999999747378752e-06
+    ]
+   ],
+   "why": "Tag | SIZE held at full size past f93; pulse 1 -> 1.12 -> 1 peaking f490 on B038 'size' (word f486); shrink f1299-1313 with the axis lines"
+  },
+  {
+   "row": "NE-1",
+   "target": "spec/anim.json",
+   "op": "replace_channel",
+   "select": {
+    "owner": "Tag | EARLIER",
+    "path": "scale",
+    "index": 0
+   },
+   "value": {
+    "action": "Tag | EARLIERAction",
+    "owner_kind": "OBJECT",
+    "owner": "Tag | EARLIER",
+    "data": null,
+    "path": "scale",
+    "index": 0,
+    "extend": "CONSTANT",
+    "source": "U4-KIT-GRID-AXES",
+    "fix": "NE-1",
+    "keys": [
+     {
+      "co": [
+       489.0,
+       1.0
+      ],
+      "hl": [
+       488.0,
+       1.0
+      ],
+      "hr": [
+       493.6666666666667,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       503.0,
+       1.12
+      ],
+      "hl": [
+       498.3333333333333,
+       1.12
+      ],
+      "hr": [
+       507.6666666666667,
+       1.12
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       517.0,
+       1.0
+      ],
+      "hl": [
+       512.3333333333334,
+       1.0
+      ],
+      "hr": [
+       777.6666666666667,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       1299.0,
+       1.0
+      ],
+      "hl": [
+       1038.3333333333333,
+       1.0
+      ],
+      "hr": [
+       1303.6666666666667,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       1313.0,
+       1e-05
+      ],
+      "hl": [
+       1308.3333333333333,
+       1e-05
+      ],
+      "hr": [
+       1314.0,
+       1e-05
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     }
+    ]
+   },
+   "was_keys": [
+    [
+     23.0,
+     1.0
+    ],
+    [
+     37.0,
+     9.999999747378752e-06
+    ]
+   ],
+   "why": "Tag | EARLIER held at full size past f93; pulse 1 -> 1.12 -> 1 peaking f503 on B038 'history' (word f499); shrink f1299-1313 with the axis lines"
+  },
+  {
+   "row": "NE-1",
+   "target": "spec/anim.json",
+   "op": "replace_channel",
+   "select": {
+    "owner": "Tag | EARLIER",
+    "path": "scale",
+    "index": 1
+   },
+   "value": {
+    "action": "Tag | EARLIERAction",
+    "owner_kind": "OBJECT",
+    "owner": "Tag | EARLIER",
+    "data": null,
+    "path": "scale",
+    "index": 1,
+    "extend": "CONSTANT",
+    "source": "U4-KIT-GRID-AXES",
+    "fix": "NE-1",
+    "keys": [
+     {
+      "co": [
+       489.0,
+       1.0
+      ],
+      "hl": [
+       488.0,
+       1.0
+      ],
+      "hr": [
+       493.6666666666667,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       503.0,
+       1.12
+      ],
+      "hl": [
+       498.3333333333333,
+       1.12
+      ],
+      "hr": [
+       507.6666666666667,
+       1.12
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       517.0,
+       1.0
+      ],
+      "hl": [
+       512.3333333333334,
+       1.0
+      ],
+      "hr": [
+       777.6666666666667,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       1299.0,
+       1.0
+      ],
+      "hl": [
+       1038.3333333333333,
+       1.0
+      ],
+      "hr": [
+       1303.6666666666667,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       1313.0,
+       1e-05
+      ],
+      "hl": [
+       1308.3333333333333,
+       1e-05
+      ],
+      "hr": [
+       1314.0,
+       1e-05
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     }
+    ]
+   },
+   "was_keys": [
+    [
+     23.0,
+     1.0
+    ],
+    [
+     37.0,
+     9.999999747378752e-06
+    ]
+   ],
+   "why": "Tag | EARLIER held at full size past f93; pulse 1 -> 1.12 -> 1 peaking f503 on B038 'history' (word f499); shrink f1299-1313 with the axis lines"
+  },
+  {
+   "row": "NE-1",
+   "target": "spec/anim.json",
+   "op": "replace_channel",
+   "select": {
+    "owner": "Tag | EARLIER",
+    "path": "scale",
+    "index": 2
+   },
+   "value": {
+    "action": "Tag | EARLIERAction",
+    "owner_kind": "OBJECT",
+    "owner": "Tag | EARLIER",
+    "data": null,
+    "path": "scale",
+    "index": 2,
+    "extend": "CONSTANT",
+    "source": "U4-KIT-GRID-AXES",
+    "fix": "NE-1",
+    "keys": [
+     {
+      "co": [
+       489.0,
+       1.0
+      ],
+      "hl": [
+       488.0,
+       1.0
+      ],
+      "hr": [
+       493.6666666666667,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       503.0,
+       1.12
+      ],
+      "hl": [
+       498.3333333333333,
+       1.12
+      ],
+      "hr": [
+       507.6666666666667,
+       1.12
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       517.0,
+       1.0
+      ],
+      "hl": [
+       512.3333333333334,
+       1.0
+      ],
+      "hr": [
+       777.6666666666667,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       1299.0,
+       1.0
+      ],
+      "hl": [
+       1038.3333333333333,
+       1.0
+      ],
+      "hr": [
+       1303.6666666666667,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       1313.0,
+       1e-05
+      ],
+      "hl": [
+       1308.3333333333333,
+       1e-05
+      ],
+      "hr": [
+       1314.0,
+       1e-05
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     }
+    ]
+   },
+   "was_keys": [
+    [
+     23.0,
+     1.0
+    ],
+    [
+     37.0,
+     9.999999747378752e-06
+    ]
+   ],
+   "why": "Tag | EARLIER held at full size past f93; pulse 1 -> 1.12 -> 1 peaking f503 on B038 'history' (word f499); shrink f1299-1313 with the axis lines"
+  },
+  {
+   "row": "NE-1",
+   "target": "spec/anim.json",
+   "op": "replace_channel",
+   "select": {
+    "owner": "Tag | RECENT",
+    "path": "scale",
+    "index": 0
+   },
+   "value": {
+    "action": "Tag | RECENTAction",
+    "owner_kind": "OBJECT",
+    "owner": "Tag | RECENT",
+    "data": null,
+    "path": "scale",
+    "index": 0,
+    "extend": "CONSTANT",
+    "source": "U4-KIT-GRID-AXES",
+    "fix": "NE-1",
+    "keys": [
+     {
+      "co": [
+       489.0,
+       1.0
+      ],
+      "hl": [
+       488.0,
+       1.0
+      ],
+      "hr": [
+       493.6666666666667,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       503.0,
+       1.12
+      ],
+      "hl": [
+       498.3333333333333,
+       1.12
+      ],
+      "hr": [
+       507.6666666666667,
+       1.12
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       517.0,
+       1.0
+      ],
+      "hl": [
+       512.3333333333334,
+       1.0
+      ],
+      "hr": [
+       777.6666666666667,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       1299.0,
+       1.0
+      ],
+      "hl": [
+       1038.3333333333333,
+       1.0
+      ],
+      "hr": [
+       1303.6666666666667,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       1313.0,
+       1e-05
+      ],
+      "hl": [
+       1308.3333333333333,
+       1e-05
+      ],
+      "hr": [
+       1314.0,
+       1e-05
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     }
+    ]
+   },
+   "was_keys": [
+    [
+     23.0,
+     1.0
+    ],
+    [
+     37.0,
+     9.999999747378752e-06
+    ]
+   ],
+   "why": "Tag | RECENT held at full size past f93; pulse 1 -> 1.12 -> 1 peaking f503 on B038 'history' (word f499); shrink f1299-1313 with the axis lines"
+  },
+  {
+   "row": "NE-1",
+   "target": "spec/anim.json",
+   "op": "replace_channel",
+   "select": {
+    "owner": "Tag | RECENT",
+    "path": "scale",
+    "index": 1
+   },
+   "value": {
+    "action": "Tag | RECENTAction",
+    "owner_kind": "OBJECT",
+    "owner": "Tag | RECENT",
+    "data": null,
+    "path": "scale",
+    "index": 1,
+    "extend": "CONSTANT",
+    "source": "U4-KIT-GRID-AXES",
+    "fix": "NE-1",
+    "keys": [
+     {
+      "co": [
+       489.0,
+       1.0
+      ],
+      "hl": [
+       488.0,
+       1.0
+      ],
+      "hr": [
+       493.6666666666667,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       503.0,
+       1.12
+      ],
+      "hl": [
+       498.3333333333333,
+       1.12
+      ],
+      "hr": [
+       507.6666666666667,
+       1.12
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       517.0,
+       1.0
+      ],
+      "hl": [
+       512.3333333333334,
+       1.0
+      ],
+      "hr": [
+       777.6666666666667,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       1299.0,
+       1.0
+      ],
+      "hl": [
+       1038.3333333333333,
+       1.0
+      ],
+      "hr": [
+       1303.6666666666667,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       1313.0,
+       1e-05
+      ],
+      "hl": [
+       1308.3333333333333,
+       1e-05
+      ],
+      "hr": [
+       1314.0,
+       1e-05
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     }
+    ]
+   },
+   "was_keys": [
+    [
+     23.0,
+     1.0
+    ],
+    [
+     37.0,
+     9.999999747378752e-06
+    ]
+   ],
+   "why": "Tag | RECENT held at full size past f93; pulse 1 -> 1.12 -> 1 peaking f503 on B038 'history' (word f499); shrink f1299-1313 with the axis lines"
+  },
+  {
+   "row": "NE-1",
+   "target": "spec/anim.json",
+   "op": "replace_channel",
+   "select": {
+    "owner": "Tag | RECENT",
+    "path": "scale",
+    "index": 2
+   },
+   "value": {
+    "action": "Tag | RECENTAction",
+    "owner_kind": "OBJECT",
+    "owner": "Tag | RECENT",
+    "data": null,
+    "path": "scale",
+    "index": 2,
+    "extend": "CONSTANT",
+    "source": "U4-KIT-GRID-AXES",
+    "fix": "NE-1",
+    "keys": [
+     {
+      "co": [
+       489.0,
+       1.0
+      ],
+      "hl": [
+       488.0,
+       1.0
+      ],
+      "hr": [
+       493.6666666666667,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       503.0,
+       1.12
+      ],
+      "hl": [
+       498.3333333333333,
+       1.12
+      ],
+      "hr": [
+       507.6666666666667,
+       1.12
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       517.0,
+       1.0
+      ],
+      "hl": [
+       512.3333333333334,
+       1.0
+      ],
+      "hr": [
+       777.6666666666667,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       1299.0,
+       1.0
+      ],
+      "hl": [
+       1038.3333333333333,
+       1.0
+      ],
+      "hr": [
+       1303.6666666666667,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       1313.0,
+       1e-05
+      ],
+      "hl": [
+       1308.3333333333333,
+       1e-05
+      ],
+      "hr": [
+       1314.0,
+       1e-05
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     }
+    ]
+   },
+   "was_keys": [
+    [
+     23.0,
+     1.0
+    ],
+    [
+     37.0,
+     9.999999747378752e-06
+    ]
+   ],
+   "why": "Tag | RECENT held at full size past f93; pulse 1 -> 1.12 -> 1 peaking f503 on B038 'history' (word f499); shrink f1299-1313 with the axis lines"
+  },
+  {
+   "row": "NE-1",
+   "target": "spec/u4-hide-render.json",
+   "op": "replace_runs",
+   "match": {
+    "object": "Tag | SIZE"
+   },
+   "was": [
+    [
+     1,
+     36
+    ]
+   ],
+   "value": [
+    [
+     1,
+     1312
+    ]
+   ],
+   "why": "drawn until the shrink ends; hidden (keyed Constant hide_render) from f1313"
+  },
+  {
+   "row": "NE-1",
+   "target": "spec/u4-hide-render.json",
+   "op": "replace_runs",
+   "match": {
+    "object": "Tag | EARLIER"
+   },
+   "was": [
+    [
+     1,
+     36
+    ]
+   ],
+   "value": [
+    [
+     1,
+     1312
+    ]
+   ],
+   "why": "drawn until the shrink ends; hidden (keyed Constant hide_render) from f1313"
+  },
+  {
+   "row": "NE-1",
+   "target": "spec/u4-hide-render.json",
+   "op": "replace_runs",
+   "match": {
+    "object": "Tag | RECENT"
+   },
+   "was": [
+    [
+     1,
+     36
+    ]
+   ],
+   "value": [
+    [
+     1,
+     1312
+    ]
+   ],
+   "why": "drawn until the shrink ends; hidden (keyed Constant hide_render) from f1313"
+  },
+  {
+   "row": "NE-1",
+   "target": "spec/u4-hide-render.json",
+   "op": "replace_runs",
+   "match": {
+    "object": "Ink | SIZE"
+   },
+   "was": [
+    [
+     1,
+     36
+    ]
+   ],
+   "value": [
+    [
+     1,
+     1312
+    ]
+   ],
+   "why": "drawn until the shrink ends; hidden (keyed Constant hide_render) from f1313"
+  },
+  {
+   "row": "NE-1",
+   "target": "spec/u4-hide-render.json",
+   "op": "replace_runs",
+   "match": {
+    "object": "SIZE | enamel"
+   },
+   "was": [
+    [
+     1,
+     36
+    ]
+   ],
+   "value": [
+    [
+     1,
+     1312
+    ]
+   ],
+   "why": "drawn until the shrink ends; hidden (keyed Constant hide_render) from f1313"
+  },
+  {
+   "row": "NE-1",
+   "target": "spec/u4-hide-render.json",
+   "op": "replace_runs",
+   "match": {
+    "object": "Ink | EARLIER"
+   },
+   "was": [
+    [
+     1,
+     36
+    ]
+   ],
+   "value": [
+    [
+     1,
+     1312
+    ]
+   ],
+   "why": "drawn until the shrink ends; hidden (keyed Constant hide_render) from f1313"
+  },
+  {
+   "row": "NE-1",
+   "target": "spec/u4-hide-render.json",
+   "op": "replace_runs",
+   "match": {
+    "object": "EARLIER | enamel"
+   },
+   "was": [
+    [
+     1,
+     36
+    ]
+   ],
+   "value": [
+    [
+     1,
+     1312
+    ]
+   ],
+   "why": "drawn until the shrink ends; hidden (keyed Constant hide_render) from f1313"
+  },
+  {
+   "row": "NE-1",
+   "target": "spec/u4-hide-render.json",
+   "op": "replace_runs",
+   "match": {
+    "object": "Ink | RECENT"
+   },
+   "was": [
+    [
+     1,
+     36
+    ]
+   ],
+   "value": [
+    [
+     1,
+     1312
+    ]
+   ],
+   "why": "drawn until the shrink ends; hidden (keyed Constant hide_render) from f1313"
+  },
+  {
+   "row": "NE-1",
+   "target": "spec/u4-hide-render.json",
+   "op": "replace_runs",
+   "match": {
+    "object": "RECENT | enamel"
+   },
+   "was": [
+    [
+     1,
+     36
+    ]
+   ],
+   "value": [
+    [
+     1,
+     1312
+    ]
+   ],
+   "why": "drawn until the shrink ends; hidden (keyed Constant hide_render) from f1313"
+  },
+  {
+   "row": "NE-1",
+   "target": "spec/u4-hide-render.json",
+   "op": "replace_runs",
+   "match": {
+    "object": "Size axis"
+   },
+   "was": [
+    [
+     1,
+     93
+    ]
+   ],
+   "value": [
+    [
+     1,
+     1312
+    ]
+   ],
+   "why": "drawn until the shrink ends; hidden (keyed Constant hide_render) from f1313"
+  },
+  {
+   "row": "NE-1",
+   "target": "spec/u4-hide-render.json",
+   "op": "replace_runs",
+   "match": {
+    "object": "History axis"
+   },
+   "was": [
+    [
+     1,
+     93
+    ]
+   ],
+   "value": [
+    [
+     1,
+     1312
+    ]
+   ],
+   "why": "drawn until the shrink ends; hidden (keyed Constant hide_render) from f1313"
+  },
+  {
+   "row": "NE-1",
+   "target": "spec/intended-differences.json",
+   "op": "set_replaced_by",
+   "match": {
+    "v3": "Major axis"
+   },
+   "was": [
+    "Origin grid | Grid • size and history"
+   ],
+   "value": [
+    "Origin grid | Grid • size and history | axes"
+   ],
+   "why": "the v3 flat axis lines are now drawn by the kit AXES object, not the grid object"
+  },
+  {
+   "row": "NE-1",
+   "target": "spec/intended-differences.json",
+   "op": "set_replaced_by",
+   "match": {
+    "v3": "Major axis.001"
+   },
+   "was": [
+    "Origin grid | Grid • size and history"
+   ],
+   "value": [
+    "Origin grid | Grid • size and history | axes"
+   ],
+   "why": "the v3 flat axis lines are now drawn by the kit AXES object, not the grid object"
+  },
+  {
+   "row": "NE-1",
+   "target": "spec/intended-differences.json",
+   "op": "set_difference_objects",
+   "match": {
+    "id": "axes-kept-past-f93"
+   },
+   "was": [
+    "History axis",
+    "Major axis",
+    "Major axis.001",
+    "Size axis"
+   ],
+   "value": [
+    "EARLIER | enamel",
+    "History axis",
+    "Ink | EARLIER",
+    "Ink | RECENT",
+    "Ink | SIZE",
+    "Major axis",
+    "Major axis.001",
+    "RECENT | enamel",
+    "SIZE | enamel",
+    "Size axis",
+    "Tag | EARLIER",
+    "Tag | RECENT",
+    "Tag | SIZE"
+   ],
+   "why": "the tags and their inks/enamels differ from v3 after f23 (held, pulsed, later shrink)"
+  }
+ ]
+}

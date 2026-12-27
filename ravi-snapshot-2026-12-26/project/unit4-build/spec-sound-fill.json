@@ -1,0 +1,13 @@
+{
+ "_source": "U4-COMPARE-GATE-AUDIO Dec 26 2026: values printed by unit4-build/build_u4_audio.py (proof unit4-build/proof/u4-audio.json, verdict PASS); for U4-SPEC-MERGE into spec/sound.json mix. Separate fill file; spec/ untouched.",
+ "mix": {
+  "frames": 1962,
+  "takes": "unit4-ravi-v2/work/audio/u4-v2.json v2 frames: B036 1, B037 143, B038 338, B039 535, B040 692, B041 775, B042 899, B043 980, B044 1173, B045 1324, B046 1521, B047 1639 (unit4-build/audio/takes/B047.wav) + 1712 (takes/B047.1.wav, split at take sample 72000 in silence), B048 1847",
+  "gain": 1.0,
+  "pauses": [],
+  "shutter": [["/home/hatch/workspace/projects/section-zero-blender/clean-music/units/shutter-x0346.wav", 1115243]],
+  "shutter_rule": "(F-1)*1600 + 3243 with F = Flash first full frame in v3 = 696 (equals shipped reviewed u4-v2-effects.wav first sample 1115243; Unit 3 relation). The skeleton's '+4843' would land 1600 samples (1 frame) late.",
+  "proof": "unit4-build/proof/u4-audio.json",
+  "post_compare_retime": "drafts/assembly copy: mix.pauses [[119,-9],[1290,-3]] (approved, U4-GEN-INPUTS-2) -> build_u4_audio.py --retime sound.json --label NAME -> 1950 frames, 3,120,000 samples; bed = same continuous run from 8574735 cut to the new length"
+ }
+}

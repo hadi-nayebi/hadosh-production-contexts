@@ -1,0 +1,592 @@
+{
+ "job": "U4-PHOTO02-VIEWFINDER",
+ "basis": "1962-frame build basis; live unit4-build/spec read-only, proof on work/u4-photo02-viewfinder/spec-copy",
+ "status": "guard fill: moment already correct in live spec (SO-2); entries assert was and re-apply the same value, so application is a no-op unless the base drifted, which refuses by name; never written to spec/ by this job",
+ "rows": [
+  "PHOTO02"
+ ],
+ "apply": {
+  "schema": "entries[] like spec-rows-NE1-fill.json; every op checked against was/was_keys",
+  "replace_runs": "u4-hide-render.json objects[select.object].runs: assert == was, set value",
+  "replace_channel": "anim.json channels (owner,path,index): assert key co list == was_keys, replace with value",
+  "reference_applier": "work/u4-photo02-viewfinder/photo02_lib.py apply_fill(spec, fill)",
+  "order": "any time before the all-Unit-4 build; no sibling fill touches this family"
+ },
+ "values": {
+  "photo02_existing": {
+   "window": [
+    692,
+    701
+   ],
+   "family": [
+    "B040",
+    "Tag | 02",
+    "02 | enamel",
+    "Ink | 02",
+    "Viewfinder corner",
+    "Viewfinder corner.001",
+    "Viewfinder corner.002",
+    "Viewfinder corner.003"
+   ],
+   "corners": [
+    "Viewfinder corner",
+    "Viewfinder corner.001",
+    "Viewfinder corner.002",
+    "Viewfinder corner.003"
+   ],
+   "counter": {
+    "tag": "Tag | 02",
+    "enamel": "02 | enamel",
+    "ink": "Ink | 02",
+    "body": "02",
+    "font": "DM Mono Regular",
+    "style": "existing readout tag grammar (style B readout), same objects as Unit 3 Tag | 01 with body 02; no new asset needed"
+   },
+   "asset_need": null,
+   "timing": {
+    "b040_take_start": 692,
+    "b040_words": "Let's keep a picture of this pattern, too",
+    "grow": [
+     691,
+     696
+    ],
+    "full": [
+     696,
+     701
+    ],
+    "gone": 702,
+    "flash": [
+     696,
+     707
+    ],
+    "shutter_blades": [
+     696,
+     707
+    ],
+    "capture_frame": 697,
+    "shutter_sample": 1115243,
+    "shutter_frame": 697.026875,
+    "print": [
+     708,
+     791
+    ],
+    "why": "story order: nothing before the B040 words (SO-2 delayed the v3 f682 entrance); corners+counter full at the flash frame, held through capture and blade close, gone the frame after blade-full; print follows"
+   },
+   "grammar": "declared camera-relative overlay, Unit 3 B033 precedent: B040 root parented to Camera | Wide → Tray at loc z -4.9 (PS-2 declared camera apparatus; a viewfinder belongs to the lens), corners/counter ride it; the print B040 | Photograph is the world object (print-world). No camera-derived placement invented here: existing linked props, existing transforms.",
+   "precedent_unit3": {
+    "root": "B033",
+    "counter": "Tag | 01 / Ink | 01 body 01",
+    "corners_runs": [
+     2951,
+     2970
+    ],
+    "flash_runs": [
+     2965,
+     2976
+    ],
+    "note": "same family shape; Unit 4 corner material cream Inlay #FFF0CA vs Unit 3 teal Inlay #00595B, as built in v3 and as in ChatGPT R2 still"
+   },
+   "reference_still": "work/chatgpt-ref/stills/sheet-u4.png middle-left: corners at frame edges + 02 top-left during the photo moment"
+  }
+ },
+ "entries": [
+  {
+   "row": "PHOTO02",
+   "target": "spec/u4-hide-render.json",
+   "op": "replace_runs",
+   "select": {
+    "object": "B040"
+   },
+   "was": [
+    [
+     692,
+     701
+    ]
+   ],
+   "value": [
+    [
+     692,
+     701
+    ]
+   ],
+   "why": "viewfinder/counter family drawn only in the photo window"
+  },
+  {
+   "row": "PHOTO02",
+   "target": "spec/u4-hide-render.json",
+   "op": "replace_runs",
+   "select": {
+    "object": "Tag | 02"
+   },
+   "was": [
+    [
+     692,
+     701
+    ]
+   ],
+   "value": [
+    [
+     692,
+     701
+    ]
+   ],
+   "why": "viewfinder/counter family drawn only in the photo window"
+  },
+  {
+   "row": "PHOTO02",
+   "target": "spec/u4-hide-render.json",
+   "op": "replace_runs",
+   "select": {
+    "object": "02 | enamel"
+   },
+   "was": [
+    [
+     692,
+     701
+    ]
+   ],
+   "value": [
+    [
+     692,
+     701
+    ]
+   ],
+   "why": "viewfinder/counter family drawn only in the photo window"
+  },
+  {
+   "row": "PHOTO02",
+   "target": "spec/u4-hide-render.json",
+   "op": "replace_runs",
+   "select": {
+    "object": "Ink | 02"
+   },
+   "was": [
+    [
+     692,
+     701
+    ]
+   ],
+   "value": [
+    [
+     692,
+     701
+    ]
+   ],
+   "why": "viewfinder/counter family drawn only in the photo window"
+  },
+  {
+   "row": "PHOTO02",
+   "target": "spec/u4-hide-render.json",
+   "op": "replace_runs",
+   "select": {
+    "object": "Viewfinder corner"
+   },
+   "was": [
+    [
+     692,
+     701
+    ]
+   ],
+   "value": [
+    [
+     692,
+     701
+    ]
+   ],
+   "why": "viewfinder/counter family drawn only in the photo window"
+  },
+  {
+   "row": "PHOTO02",
+   "target": "spec/u4-hide-render.json",
+   "op": "replace_runs",
+   "select": {
+    "object": "Viewfinder corner.001"
+   },
+   "was": [
+    [
+     692,
+     701
+    ]
+   ],
+   "value": [
+    [
+     692,
+     701
+    ]
+   ],
+   "why": "viewfinder/counter family drawn only in the photo window"
+  },
+  {
+   "row": "PHOTO02",
+   "target": "spec/u4-hide-render.json",
+   "op": "replace_runs",
+   "select": {
+    "object": "Viewfinder corner.002"
+   },
+   "was": [
+    [
+     692,
+     701
+    ]
+   ],
+   "value": [
+    [
+     692,
+     701
+    ]
+   ],
+   "why": "viewfinder/counter family drawn only in the photo window"
+  },
+  {
+   "row": "PHOTO02",
+   "target": "spec/u4-hide-render.json",
+   "op": "replace_runs",
+   "select": {
+    "object": "Viewfinder corner.003"
+   },
+   "was": [
+    [
+     692,
+     701
+    ]
+   ],
+   "value": [
+    [
+     692,
+     701
+    ]
+   ],
+   "why": "viewfinder/counter family drawn only in the photo window"
+  },
+  {
+   "row": "PHOTO02",
+   "target": "spec/anim.json",
+   "op": "replace_channel",
+   "select": {
+    "owner": "B040",
+    "path": "scale",
+    "index": 0
+   },
+   "was_keys": [
+    [
+     691.0,
+     9.999999747378752e-06
+    ],
+    [
+     696.0,
+     1.0
+    ],
+    [
+     701.0,
+     1.0
+    ],
+    [
+     702.0,
+     9.999999747378752e-06
+    ]
+   ],
+   "value": {
+    "action": "B040Action",
+    "owner_kind": "OBJECT",
+    "owner": "B040",
+    "data": null,
+    "path": "scale",
+    "index": 0,
+    "extend": "CONSTANT",
+    "source": "U4-C2-ROWS",
+    "fix": "U4-C2-ROWS SO-2",
+    "keys": [
+     {
+      "co": [
+       691.0,
+       9.999999747378752e-06
+      ],
+      "hl": [
+       689.3333129882812,
+       9.999999747378752e-06
+      ],
+      "hr": [
+       692.6666870117188,
+       9.999999747378752e-06
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       696.0,
+       1.0
+      ],
+      "hl": [
+       694.3333129882812,
+       1.0
+      ],
+      "hr": [
+       697.6666870117188,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       701.0,
+       1.0
+      ],
+      "hl": [
+       699.3333129882812,
+       1.0
+      ],
+      "hr": [
+       701.3333129882812,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       702.0,
+       9.999999747378752e-06
+      ],
+      "hl": [
+       701.6666870117188,
+       9.999999747378752e-06
+      ],
+      "hr": [
+       702.3333129882812,
+       9.999999747378752e-06
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     }
+    ]
+   },
+   "why": "grow on the B040 words, full at flash, gone after window"
+  },
+  {
+   "row": "PHOTO02",
+   "target": "spec/anim.json",
+   "op": "replace_channel",
+   "select": {
+    "owner": "B040",
+    "path": "scale",
+    "index": 1
+   },
+   "was_keys": [
+    [
+     691.0,
+     9.999999747378752e-06
+    ],
+    [
+     696.0,
+     1.0
+    ],
+    [
+     701.0,
+     1.0
+    ],
+    [
+     702.0,
+     9.999999747378752e-06
+    ]
+   ],
+   "value": {
+    "action": "B040Action",
+    "owner_kind": "OBJECT",
+    "owner": "B040",
+    "data": null,
+    "path": "scale",
+    "index": 1,
+    "extend": "CONSTANT",
+    "source": "U4-C2-ROWS",
+    "fix": "U4-C2-ROWS SO-2",
+    "keys": [
+     {
+      "co": [
+       691.0,
+       9.999999747378752e-06
+      ],
+      "hl": [
+       689.3333129882812,
+       9.999999747378752e-06
+      ],
+      "hr": [
+       692.6666870117188,
+       9.999999747378752e-06
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       696.0,
+       1.0
+      ],
+      "hl": [
+       694.3333129882812,
+       1.0
+      ],
+      "hr": [
+       697.6666870117188,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       701.0,
+       1.0
+      ],
+      "hl": [
+       699.3333129882812,
+       1.0
+      ],
+      "hr": [
+       701.3333129882812,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       702.0,
+       9.999999747378752e-06
+      ],
+      "hl": [
+       701.6666870117188,
+       9.999999747378752e-06
+      ],
+      "hr": [
+       702.3333129882812,
+       9.999999747378752e-06
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     }
+    ]
+   },
+   "why": "grow on the B040 words, full at flash, gone after window"
+  },
+  {
+   "row": "PHOTO02",
+   "target": "spec/anim.json",
+   "op": "replace_channel",
+   "select": {
+    "owner": "B040",
+    "path": "scale",
+    "index": 2
+   },
+   "was_keys": [
+    [
+     691.0,
+     9.999999747378752e-06
+    ],
+    [
+     696.0,
+     1.0
+    ],
+    [
+     701.0,
+     1.0
+    ],
+    [
+     702.0,
+     9.999999747378752e-06
+    ]
+   ],
+   "value": {
+    "action": "B040Action",
+    "owner_kind": "OBJECT",
+    "owner": "B040",
+    "data": null,
+    "path": "scale",
+    "index": 2,
+    "extend": "CONSTANT",
+    "source": "U4-C2-ROWS",
+    "fix": "U4-C2-ROWS SO-2",
+    "keys": [
+     {
+      "co": [
+       691.0,
+       9.999999747378752e-06
+      ],
+      "hl": [
+       689.3333129882812,
+       9.999999747378752e-06
+      ],
+      "hr": [
+       692.6666870117188,
+       9.999999747378752e-06
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       696.0,
+       1.0
+      ],
+      "hl": [
+       694.3333129882812,
+       1.0
+      ],
+      "hr": [
+       697.6666870117188,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       701.0,
+       1.0
+      ],
+      "hl": [
+       699.3333129882812,
+       1.0
+      ],
+      "hr": [
+       701.3333129882812,
+       1.0
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     },
+     {
+      "co": [
+       702.0,
+       9.999999747378752e-06
+      ],
+      "hl": [
+       701.6666870117188,
+       9.999999747378752e-06
+      ],
+      "hr": [
+       702.3333129882812,
+       9.999999747378752e-06
+      ],
+      "ipo": "BEZIER",
+      "h1": "FREE",
+      "h2": "FREE"
+     }
+    ]
+   },
+   "why": "grow on the B040 words, full at flash, gone after window"
+  }
+ ]
+}
