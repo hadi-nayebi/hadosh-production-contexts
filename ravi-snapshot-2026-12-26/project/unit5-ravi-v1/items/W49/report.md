@@ -1,0 +1,4 @@
+- U5-49 `Root | boat`: entrance (alpha, scale.z grow, rotation wiggle) moved −7 with u5lib.shift_segment(2650,2675,−7). Alpha 100 % F2669 → **F2662** = "boat" (clock 88.71 s → F2661.3; ±0 vs inventory). Scale.z full F2675 → F2668.
+- Render F2643–2675 (changed 2644–2674). Exit F2676+ byte-identical; no blink, no overshoot; other-curves signature identical; `Ending | ness` untouched.
+- On screen F2644–2662: teal "ness" highlight fading out (1.0 → 0.05) while amber "boat" highlight fades in; they cross ~F2653 (both ~0.6). Reads as the highlight handing over from suffix to root during the pause after "darkness." / on "But" (F2656) — different colours, different letters, no flash. Before, the same crossover happened ~7 f later (~F2660) with ness gone before boat was full, so overlap is not new, just earlier.
+- Time: 212 s (3.5 min) total vs 8 min estimate. Test copy work/project/Direction-05-W49.blend (applied); source blend untouched.

@@ -1,0 +1,22 @@
+W45 / U5-45 verify (code only, -t 1, on fresh copies of Direction-05.blend). Word "Boatness." = F2447 (inventory; clock.json t0 81.52 s, frame_start 1 => F2447).
+Measured BEFORE fix: lettering alpha 100% F2443 (-4); card porcelain and amber edge alpha 100% F2447 (0.9999 at F2446) => card already on the word.
+== APPLY (lettering only)
+signature other objects before 86478a4382bbb5fa after 86478a4382bbb5fa identical=True
+Name • boatness: alpha 100% before F2443 (word F2447, -4) after F2447 (+0); changed frames (2433, 2446); warm 2700-2799 untouched=True; exit 2800-2860 untouched=True; blink=False; overshoot=False
+   alpha before 2430-2452: 0.000 0.000 0.000 0.021 0.071 0.147 0.243 0.354 0.475 0.601 0.727 0.848 0.958 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000
+   alpha after  2430-2452: 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.021 0.071 0.147 0.243 0.354 0.475 0.601 0.727 0.848 0.958 1.000 1.000 1.000 1.000 1.000 1.000
+Keystone | porcelain: alpha 100% before F2447 (word F2447, +0) after F2447 (+0); changed frames None; warm 2700-2799 untouched=True; exit 2800-2860 untouched=True; blink=False; overshoot=False
+Keystone | amber edge: alpha 100% before F2447 (word F2447, +0) after F2447 (+0); changed frames None; warm 2700-2799 untouched=True; exit 2800-2860 untouched=True; blink=False; overshoot=False
+== ALT all three +4
+signature other objects before 86478a4382bbb5fa after 86478a4382bbb5fa identical=True
+Name • boatness: alpha 100% before F2443 (word F2447, -4) after F2447 (+0); changed frames (2433, 2446); warm 2700-2799 untouched=True; exit 2800-2860 untouched=True; blink=False; overshoot=False
+   alpha before 2430-2452: 0.000 0.000 0.000 0.021 0.071 0.147 0.243 0.354 0.475 0.601 0.727 0.848 0.958 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000
+   alpha after  2430-2452: 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.021 0.071 0.147 0.243 0.354 0.475 0.601 0.727 0.848 0.958 1.000 1.000 1.000 1.000 1.000 1.000
+Keystone | porcelain: alpha 100% before F2447 (word F2447, +0) after F2451 (+4); changed frames (2433, 2450); warm 2700-2799 untouched=True; exit 2800-2860 untouched=True; blink=False; overshoot=False
+   alpha before 2430-2452: 0.000 0.000 0.000 0.017 0.059 0.122 0.202 0.295 0.396 0.501 0.606 0.706 0.799 0.878 0.941 0.983 1.000 1.000 1.000 1.000 1.000 1.000 1.000
+   alpha after  2430-2452: 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.017 0.059 0.122 0.202 0.295 0.396 0.501 0.606 0.706 0.799 0.878 0.941 0.983 1.000 1.000 1.000
+Keystone | amber edge: alpha 100% before F2447 (word F2447, +0) after F2451 (+4); changed frames (2433, 2450); warm 2700-2799 untouched=True; exit 2800-2860 untouched=True; blink=False; overshoot=False
+   alpha before 2430-2452: 0.000 0.000 0.000 0.017 0.059 0.122 0.202 0.295 0.396 0.501 0.606 0.706 0.799 0.878 0.941 0.983 1.000 1.000 1.000 1.000 1.000 1.000 1.000
+   alpha after  2430-2452: 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.017 0.059 0.122 0.202 0.295 0.396 0.501 0.606 0.706 0.799 0.878 0.941 0.983 1.000 1.000 1.000
+Scale: lettering scale goes 0 -> 0.0021 one frame after alpha starts, shifted with it (2433->2437); no blink, no overshoot.
+Decision: apply.py = lettering only (+4). All three land 100% on F2447. apply_all3.py (as briefed) would make the card land F2451, 4 f late - not recommended.

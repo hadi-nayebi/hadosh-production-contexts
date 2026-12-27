@@ -1,0 +1,9 @@
+found True 1
+Ravi v1 changes (Dec 23, 2026, overnight, not published)
+Unit 5 v1 is 3,085 frames (+10 from two pauses). The audio is final: voice takes moved whole, and the music is the clean recording as one continuous run, volume only.
+Applied (each by its own timed worker, landing checked in code):
+- U5-03 print accent on the SIZE badge: +3 frames, now at 100% on "size" (F137).
+- U5-12 SPEEDBOAT tag: grows i
+... ort pause after "sent others below it."
+QA: all pass. 0 blinks; untouched curves are identical; there is no picture change outside the edited frames; brightness matches Cut 16; -14.7 LUFS, true peak -1.9 dBFS; music is sample-exact to the recording.
+

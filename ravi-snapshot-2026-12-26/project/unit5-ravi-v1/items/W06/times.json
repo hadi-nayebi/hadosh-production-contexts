@@ -1,0 +1,3 @@
+{"start": "2026-12-23T05:19:46-05:00", "edit_s": 190, "verify_s": 215, "total_s": 405,
+ "estimate_s": {"edit": 360, "verify": 300}, "within_2x": true,
+ "notes": "edit = inspection + apply.py + first saved run; verify = 3 PNG-pair renders (~25-37 s each at -t 1: before, peak 0.5, peak 0.3), luma measurement, code checks (signature, fresh-copy reproducibility, re-run guard)."}

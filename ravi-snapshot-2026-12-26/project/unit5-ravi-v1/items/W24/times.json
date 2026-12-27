@@ -1,0 +1,7 @@
+{
+ "start_epoch": 1798021184,
+ "edit_s": 0,
+ "verify_s": 388,
+ "total_s": 388,
+ "notes": "analysis-only item; no scene edit. ~2.5 min lost to a slow select-filter full decode (killed), replaced by accurate -ss decode (pts verified)."
+}

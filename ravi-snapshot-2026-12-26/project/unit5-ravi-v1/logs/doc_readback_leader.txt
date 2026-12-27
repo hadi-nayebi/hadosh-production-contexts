@@ -1,0 +1,8 @@
+count 1
+ recording.
+
+Ravi v1 changes: follow-up after independent review (Dec 23, 2026, about 06:45 EST)
+- SPEEDBOAT and HOUSEBOAT leader lines (U5-12, U5-14): in the first v1 each line snapped on at full strength in one frame (F409 and F458) while its tag was still a 3% dot. Now each line fades in with its tag over the same 8 grow frames (opacity follows the tag's own grow, 0.02 up to 0.78 at full size), so line and tag arrive together. Why fade: every connecting line in Unit 5 enters by fading in, and in Cut 16 these two lines faded with their tags. Only frames 405-420 and 454-470 were re-rendered and spliced; worst one-frame step on the line pixels dropped from 113 to 40 levels (SPEEDBOAT) and from 80 to 52 (HOUSEBOAT). Sound unchanged (bit-identical). Times: edit 8 s, check 33 s, renders 27 s, assembly 220 s.
+- Questions for Hadi file: times now given in the v1 video, shorthand removed, Q2 now cites the 3:1 contrast standard.
+- Flag for Unit 4: the new Unit 4 v1 last frame is darker than Cut 16 (origin dot smaller), so the Unit 4 to Unit 5 join now shows a small step; Unit 5 itself still matches Cut 16 at its first frame.
+

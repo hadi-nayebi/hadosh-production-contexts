@@ -1,0 +1,102 @@
+{
+ "size_jumps_v3": 271,
+ "size_jumps_v3_houseboat_cutter": 185,
+ "worst_v3": [
+  [
+   "Head | houseboat",
+   1096,
+   1.7287
+  ],
+  [
+   "Head | cutter",
+   988,
+   1.7285
+  ],
+  [
+   "Head | cutter",
+   1083,
+   1.7284
+  ]
+ ],
+ "size_jumps_v4": 0,
+ "size_jumps_v4_houseboat_cutter": 0,
+ "worst_v4": [],
+ "named_ranges": {
+  "f320": {
+   "v3": 2,
+   "v4": 0
+  },
+  "f489-495": {
+   "v3": 8,
+   "v4": 0
+  },
+  "f694": {
+   "v3": 2,
+   "v4": 0
+  },
+  "f768": {
+   "v3": 2,
+   "v4": 0
+  },
+  "f888": {
+   "v3": 2,
+   "v4": 0
+  },
+  "f924-988": {
+   "v3": 70,
+   "v4": 0
+  },
+  "f1070-1142": {
+   "v3": 62,
+   "v4": 0
+  },
+  "f1177": {
+   "v3": 2,
+   "v4": 0
+  },
+  "f1205": {
+   "v3": 2,
+   "v4": 0
+  },
+  "f1292": {
+   "v3": 4,
+   "v4": 0
+  },
+  "f2973-2995": {
+   "v3": 30,
+   "v4": 0
+  }
+ },
+ "factor_match_max_err": 2e-05,
+ "tip_moved_max_px": 0.01,
+ "alpha_changed_max": 0.0,
+ "untouched_heads_max_diff": 0.0,
+ "max_step_v3": {
+  "Head | canoe": 1.2316,
+  "Head | carrack": 1.6712,
+  "Head | coracle": 0.3096,
+  "Head | cutter": 1.7285,
+  "Head | galleon": 0.319,
+  "Head | houseboat": 1.7287,
+  "Head | hovercraft": 0.062,
+  "Head | kayak": 1.6223,
+  "Head | runabout": 0,
+  "Head | speedboat": 1.6007,
+  "Head | trireme": 0.4276,
+  "Head | yacht": 0.0463
+ },
+ "max_step_v4": {
+  "Head | canoe": 0.0588,
+  "Head | carrack": 0.0302,
+  "Head | coracle": 0.0355,
+  "Head | cutter": 0.0588,
+  "Head | galleon": 0.0135,
+  "Head | houseboat": 0.0598,
+  "Head | hovercraft": 0.0588,
+  "Head | kayak": 0.059,
+  "Head | runabout": 0.0207,
+  "Head | speedboat": 0.059,
+  "Head | trireme": 0.0278,
+  "Head | yacht": 0.0587
+ }
+}

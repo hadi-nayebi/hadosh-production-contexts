@@ -1,0 +1,12 @@
+W24 / U5-24 verify (Unit 5 local frames, Cut 16 numbering)
+Frame index check: ffprobe CFR 30 fps, start_time 0; -ss 364.200 -> film idx 10926 = local F770.
+Consecutive-frame yuv diff (mean / max / px>4):
+ F818->819 0.0082/2/0   F819->820 0.0009/1/0   F820->821 0.0005/1/0
+ F821->822 0.0002/1/0  <- HOLD PAIR      F822->823 0.0054/1/0
+ F829->830 0.0315/3/0   F830->831 0.0136/6/15  (motion resumes F830+)
+ No pair in F770-859 is bit-identical (H.264 noise); still = max<=3, px>4=0.  PASS (codec-noise level)
+Voice (film-voice.wav, Unit 5 slice start sample 16251200):
+ B051 off ~26.17 s, tail < -60 dB by 26.28 s; floor -72..-84 dB 26.41-27.379 s
+ insert at local sample 1313600 (27.3667 s) = F821 end; B052 first rise 27.380 s -> margin 13 ms. PASS
+ Gap 1.41 s -> 1.61 s (target ~1.6 s after rhetorical question). PASS
+Music: not touched. Narration: no samples removed or altered, 9600 zero samples inserted. PASS

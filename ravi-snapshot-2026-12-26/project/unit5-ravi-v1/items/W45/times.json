@@ -1,0 +1,2 @@
+{"start": "2026-12-23T05:19:42-05:00", "edit_s": 150, "verify_s": 190, "total_s": 278, "estimate_s": 480,
+ "notes": "Blender loads slow (~30 s each) due to CPU shared with Unit 4 render; 6 runs incl. alternative. Within 2x."}

@@ -1,0 +1,52 @@
+W46 / U5-46  object "Ending | ness"  shift_segment(2486,2509,-7) -> rewrote F2479-2509
+Word "ness": clock t0 83.31 s x30 = 2499.3 -> F2500 (inventory)
+alpha 100% landing: before F2507, after F2500, target F2500, error +0 f
+
+frame  alpha_before alpha_after  scaleZ_before scaleZ_after  visible(scaleX>0) b/a
+2476 0.0000 0.0000   0.0000000 0.0000000   False/False
+2477 0.0000 0.0000   0.0000000 0.0000000   False/False
+2478 0.0000 0.0000   0.0000000 0.0000000   False/False
+2479 0.0000 0.0000   0.0000000 0.0000000   False/False
+2480 0.0000 0.0082   0.0000000 0.0000050   False/True
+2481 0.0000 0.0288   0.0000000 0.0000436   False/True
+2482 0.0000 0.0606   0.0000000 0.0001170   False/True
+2483 0.0000 0.1022   0.0000000 0.0002218   False/True
+2484 0.0000 0.1522   0.0000000 0.0003539   False/True
+2485 0.0000 0.2093   0.0000000 0.0005097   False/True
+2486 0.0000 0.2722   0.0000000 0.0006855   False/True
+2487 0.0082 0.3395   0.0000050 0.0008774   True/True
+2488 0.0288 0.4099   0.0000436 0.0010818   True/True
+2489 0.0606 0.4819   0.0001170 0.0012947   True/True
+2490 0.1022 0.5543   0.0002218 0.0015126   True/True
+2491 0.1522 0.6256   0.0003539 0.0017316   True/True
+2492 0.2093 0.6946   0.0005097 0.0019480   True/True
+2493 0.2722 0.7598   0.0006855 0.0021579   True/True
+2494 0.3395 0.8200   0.0008774 0.0023577   True/True
+2495 0.4099 0.8738   0.0010818 0.0025436   True/True
+2496 0.4819 0.9198   0.0012947 0.0027119   True/True
+2497 0.5543 0.9566   0.0015126 0.0028587   True/True
+2498 0.6256 0.9830   0.0017316 0.0029803   True/True
+2499 0.6946 0.9975   0.0019480 0.0030730   True/True
+2500 0.7598 1.0000   0.0021579 0.0031330   True/True
+2501 0.8200 1.0000   0.0023577 0.0031565   True/True
+2502 0.8738 1.0000   0.0025436 0.0031567   True/True
+2503 0.9198 1.0000   0.0027119 0.0031567   True/True
+2504 0.9566 1.0000   0.0028587 0.0031567   True/True
+2505 0.9830 1.0000   0.0029803 0.0031567   True/True
+2506 0.9975 1.0000   0.0030730 0.0031567   True/True
+2507 1.0000 1.0000   0.0031330 0.0031567   True/True
+2508 1.0000 1.0000   0.0031565 0.0031567   True/True
+2509 1.0000 1.0000   0.0031567 0.0031567   True/True
+2510 1.0000 1.0000   0.0031567 0.0031567   True/True
+2511 1.0000 1.0000   0.0031567 0.0031567   True/True
+
+after[f] == before[f+7] on every channel F2479-2502: True
+F2503-2509 hold the F2509 value on every channel: True
+changed frames outside F2479-2509 (F2470-2680 checked): none
+second segment F2646-2665 (and all keys >=2510) keys identical before/after: True
+ alpha F2646..2665 after: [0.9997, 0.9881, 0.9613, 0.9214, 0.8701, 0.8092, 0.7407, 0.6665, 0.5883, 0.5081, 0.4276, 0.3489, 0.2737, 0.2039, 0.1414, 0.088, 0.0457, 0.0161, 0.0014, 0.0]
+blink check (alpha or scale = 0 inside F2480-2645): none
+max color[3] before 1.0000000 after 1.0000000 -> overshoot False
+max scale[2] before 0.0031567 after 0.0031567 -> overshoot False
+quaternion max |diff| after vs before shifted: 0.00e+00
+all_curves_signature(skip=Ending | ness) before a0ba397a3462543e after a0ba397a3462543e identical: True

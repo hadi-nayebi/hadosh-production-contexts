@@ -1,0 +1,67 @@
+{
+ "_status": "filled U5-SPEC-EXTRACT Dec 26 2026 from accepted v7 dump (CHECK_DUMP v7 PASS, 3236 f -> GEN 3380 f); owned TODO rows name their job",
+ "layer": 0,
+ "preset": "kit/render_preset.PRESET (Cycles, 3 samples, filter 1.5 Blackman-Harris)",
+ "name": "05 • Two origins",
+ "frame_start": 1,
+ "frame_end": 3380,
+ "fps": 30,
+ "resolution": [
+  1280,
+  720
+ ],
+ "percent": 100,
+ "view_transform": "Standard",
+ "look": "None",
+ "exposure": 0.0,
+ "gamma": 1.0,
+ "film_transparent": false,
+ "motion_blur": false,
+ "compositor": false,
+ "view_layers": [
+  "ViewLayer"
+ ],
+ "v7_engine": "BLENDER_EEVEE_NEXT",
+ "v7_view_transform": "AgX",
+ "camera": "Camera • continuous",
+ "world": {
+  "name": "Interior • midnight",
+  "color": [
+   0.002203251,
+   0.011612245,
+   0.02121901
+  ],
+  "use_nodes": false
+ },
+ "markers": [
+  [
+   "C1 B049+B050",
+   1
+  ],
+  [
+   "C2 B051+B052",
+   577
+  ],
+  [
+   "C3 B052.1+B053",
+   1115
+  ],
+  [
+   "C4 B053.1",
+   1599
+  ],
+  [
+   "C5 B054+B055",
+   2179
+  ],
+  [
+   "C6 B055+B056",
+   2617
+  ]
+ ],
+ "scene_props": {
+  "unit": 5,
+  "retime": "work/u5-gen-inputs/retime.json"
+ },
+ "intended": "v7 EEVEE Next + AgX -> kit Cycles preset + Standard (one production method film-wide)"
+}

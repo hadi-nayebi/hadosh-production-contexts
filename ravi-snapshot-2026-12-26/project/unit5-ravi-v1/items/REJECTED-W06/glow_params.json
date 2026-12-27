@@ -1,0 +1,10 @@
+{"peak": 0.3,
+ "P": 222, "word": "direction.", "clock_t0_s": 7.37, "frame_rule": "round(t0*30)+1 = 222 (frame_start 1), matches inventory",
+ "color_linear": [0.922, 0.521, 0.125], "hex": "#F6BF63",
+ "envelope": {"P-6": 0.0, "P": 1.0, "P+6": 1.0, "P+14": 0.0}, "interpolation": "LINEAR, baked per frame 216-236 (u5lib.add_glow)",
+ "mechanism": "object colour RGB += peak*s(f)*AMBER on each Head | <boat> (renderer reads object colour only)",
+ "objects": "13 Head | <boat>; Head | cutter is alpha 0 / zero-size during F184-320 so its glow is invisible",
+ "proof_frames": {"before": ["frames/before/f0215.png", "frames/before/f0222.png"], "peak_0.3": ["frames/p0.3/f0215.png", "frames/p0.3/f0222.png"], "peak_0.5_rejected": ["frames/p0.5/f0222.png"], "crop": "frames/compare_F222_before_vs_peak0.3.png"},
+ "measured_F222_peak_0.3": {"mean_head_luma_step": 28.5, "min_head_luma_step": 25.3, "max_px_step": 40.9, "saturated_px": "1 of 1757 changed", "P-7_F215_max_pixel_diff": 0, "head_luma": "138 -> 167", "surround_paper_luma": 191, "head_minus_paper": "-53 -> -25"},
+ "measured_F222_peak_0.5": {"mean_head_luma_step": 41.9, "saturated_px": "166 of 1847", "head_minus_paper": "-10 (heads nearly vanish into the cream paper)"},
+ "note_for_W27": "On a light background, additive amber lightens heads TOWARD the paper; a bigger peak lowers contrast. Check head-vs-surround contrast, not only the luma step."}

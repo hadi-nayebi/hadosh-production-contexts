@@ -1,0 +1,5 @@
+- 10:19:48 start, brief read
+- 10:20:43 probed: alpha entrance F653(0)→F664(1.0), scale on at F654, exit fade F681→F696; speed t0 21.9933s = F661 (frame_start 1)
+- 10:23:13 apply.py run on Direction-05-W21.blend, saved; before/after dumps taken
+- 10:23:26 verify PASS, writing deliverables
+- 10:23:26 done

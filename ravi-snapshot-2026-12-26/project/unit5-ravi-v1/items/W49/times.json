@@ -1,0 +1,1 @@
+{"start":"2026-12-23T05:19:44-05:00","edit_s":106,"verify_s":106,"total_s":212,"estimate_s":480,"notes":"edit = probe channels + write apply.py; verify = one Blender run (apply on fresh copy + checks, 94 s incl. ~70 s scene load/save at -t 1) + table check. No renders."}

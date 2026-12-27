@@ -1,0 +1,4 @@
+{"objects": ["Head | canoe","Head | carrack","Head | coracle","Head | cutter","Head | galleon","Head | houseboat","Head | hovercraft","Head | kayak","Head | longship","Head | runabout","Head | speedboat","Head | trireme","Head | yacht"],
+ "channels": "color[0..2] only (+ custom prop w06_glow as re-run guard)",
+ "changed_frames": [217, 235], "render_range": [216, 236],
+ "note": "Head | cutter changes but is alpha 0 here (invisible)"}

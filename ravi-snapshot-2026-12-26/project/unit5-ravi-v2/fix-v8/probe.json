@@ -1,0 +1,1447 @@
+{
+ "frames": [
+  1,
+  3236
+ ],
+ "camera": "Camera \u2022 continuous",
+ "prefix": [
+  [
+   "Common grid",
+   "MESH",
+   10728
+  ],
+  [
+   "Origin grid",
+   "MESH",
+   10728
+  ],
+  [
+   "Arc",
+   "MESH",
+   429
+  ],
+  [
+   "Dash",
+   "MESH",
+   182
+  ],
+  [
+   "Wire boat",
+   "CURVE",
+   52
+  ],
+  [
+   "Common grid",
+   "EMPTY",
+   38
+  ],
+  [
+   "Origin grid",
+   "EMPTY",
+   38
+  ],
+  [
+   "Arrow base",
+   "MESH",
+   14
+  ],
+  [
+   "Glow run",
+   "MESH",
+   13
+  ],
+  [
+   "Head",
+   "MESH",
+   13
+  ],
+  [
+   "Nucleus",
+   "MESH",
+   13
+  ],
+  [
+   "Pin",
+   "MESH",
+   13
+  ],
+  [
+   "Shaft",
+   "MESH",
+   13
+  ],
+  [
+   "Tag",
+   "MESH",
+   6
+  ],
+  [
+   "Distant",
+   "MESH",
+   2
+  ],
+  [
+   "Foot",
+   "MESH",
+   2
+  ],
+  [
+   "Keystone",
+   "MESH",
+   2
+  ],
+  [
+   "Lift",
+   "MESH",
+   2
+  ],
+  [
+   "Projection",
+   "MESH",
+   2
+  ],
+  [
+   "Root",
+   "FONT",
+   2
+  ],
+  [
+   "Suffix",
+   "FONT",
+   2
+  ],
+  [
+   "Tag",
+   "FONT",
+   2
+  ],
+  [
+   "Amber \u2022 CRT phosphor",
+   "MESH",
+   1
+  ],
+  [
+   "Axis history + 0",
+   "MESH",
+   1
+  ],
+  [
+   "Axis history + 1",
+   "MESH",
+   1
+  ],
+  [
+   "Axis history + 2",
+   "MESH",
+   1
+  ],
+  [
+   "Axis history + 3",
+   "MESH",
+   1
+  ],
+  [
+   "Axis history + 4",
+   "MESH",
+   1
+  ],
+  [
+   "Axis history + 5",
+   "MESH",
+   1
+  ],
+  [
+   "Axis history + 6",
+   "MESH",
+   1
+  ],
+  [
+   "Axis history + 7",
+   "MESH",
+   1
+  ],
+  [
+   "Axis history + 8",
+   "MESH",
+   1
+  ],
+  [
+   "Axis history + 9",
+   "MESH",
+   1
+  ],
+  [
+   "Axis history \u2212 0",
+   "MESH",
+   1
+  ],
+  [
+   "Axis history \u2212 1",
+   "MESH",
+   1
+  ],
+  [
+   "Axis history \u2212 2",
+   "MESH",
+   1
+  ],
+  [
+   "Axis history \u2212 3",
+   "MESH",
+   1
+  ],
+  [
+   "Axis history \u2212 4",
+   "MESH",
+   1
+  ],
+  [
+   "Axis history \u2212 5",
+   "MESH",
+   1
+  ],
+  [
+   "Axis history \u2212 6",
+   "MESH",
+   1
+  ],
+  [
+   "Axis history \u2212 7",
+   "MESH",
+   1
+  ],
+  [
+   "Axis history \u2212 8",
+   "MESH",
+   1
+  ],
+  [
+   "Axis history \u2212 9",
+   "MESH",
+   1
+  ],
+  [
+   "Axis pill history",
+   "MESH",
+   1
+  ],
+  [
+   "Axis pill size",
+   "MESH",
+   1
+  ],
+  [
+   "Axis pill speed",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size + 0",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size + 1",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size + 10",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size + 11",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size + 12",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size + 13",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size + 14",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size + 15",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size + 16",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size + 17",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size + 2",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size + 3",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size + 4",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size + 5",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size + 6",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size + 7",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size + 8",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size + 9",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size \u2212 0",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size \u2212 1",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size \u2212 10",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size \u2212 11",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size \u2212 12",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size \u2212 13",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size \u2212 14",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size \u2212 15",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size \u2212 16",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size \u2212 17",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size \u2212 2",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size \u2212 3",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size \u2212 4",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size \u2212 5",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size \u2212 6",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size \u2212 7",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size \u2212 8",
+   "MESH",
+   1
+  ],
+  [
+   "Axis size \u2212 9",
+   "MESH",
+   1
+  ],
+  [
+   "Axis speed + 0",
+   "MESH",
+   1
+  ],
+  [
+   "Axis speed + 1",
+   "MESH",
+   1
+  ],
+  [
+   "Axis speed + 10",
+   "MESH",
+   1
+  ],
+  [
+   "Axis speed + 11",
+   "MESH",
+   1
+  ],
+  [
+   "Axis speed + 12",
+   "MESH",
+   1
+  ],
+  [
+   "Axis speed + 2",
+   "MESH",
+   1
+  ],
+  [
+   "Axis speed + 3",
+   "MESH",
+   1
+  ],
+  [
+   "Axis speed + 4",
+   "MESH",
+   1
+  ],
+  [
+   "Axis speed + 5",
+   "MESH",
+   1
+  ],
+  [
+   "Axis speed + 6",
+   "MESH",
+   1
+  ],
+  [
+   "Axis speed + 7",
+   "MESH",
+   1
+  ],
+  [
+   "Axis speed + 8",
+   "MESH",
+   1
+  ],
+  [
+   "Axis speed + 9",
+   "MESH",
+   1
+  ],
+  [
+   "Axis speed \u2212 0",
+   "MESH",
+   1
+  ],
+  [
+   "Axis speed \u2212 1",
+   "MESH",
+   1
+  ],
+  [
+   "Axis speed \u2212 10",
+   "MESH",
+   1
+  ],
+  [
+   "Axis speed \u2212 11",
+   "MESH",
+   1
+  ],
+  [
+   "Axis speed \u2212 12",
+   "MESH",
+   1
+  ],
+  [
+   "Axis speed \u2212 2",
+   "MESH",
+   1
+  ],
+  [
+   "Axis speed \u2212 3",
+   "MESH",
+   1
+  ],
+  [
+   "Axis speed \u2212 4",
+   "MESH",
+   1
+  ],
+  [
+   "Axis speed \u2212 5",
+   "MESH",
+   1
+  ],
+  [
+   "Axis speed \u2212 6",
+   "MESH",
+   1
+  ],
+  [
+   "Axis speed \u2212 7",
+   "MESH",
+   1
+  ],
+  [
+   "Axis speed \u2212 8",
+   "MESH",
+   1
+  ],
+  [
+   "Axis speed \u2212 9",
+   "MESH",
+   1
+  ],
+  [
+   "Axis word history",
+   "FONT",
+   1
+  ],
+  [
+   "Axis word size",
+   "FONT",
+   1
+  ],
+  [
+   "Axis word speed",
+   "FONT",
+   1
+  ],
+  [
+   "Camera \u2022 continuous",
+   "CAMERA",
+   1
+  ],
+  [
+   "Common run",
+   "MESH",
+   1
+  ],
+  [
+   "Datum X-1",
+   "MESH",
+   1
+  ],
+  [
+   "Datum X-2",
+   "MESH",
+   1
+  ],
+  [
+   "Datum X-3",
+   "MESH",
+   1
+  ],
+  [
+   "Datum X-4",
+   "MESH",
+   1
+  ],
+  [
+   "Datum X-5",
+   "MESH",
+   1
+  ],
+  [
+   "Datum X-6",
+   "MESH",
+   1
+  ],
+  [
+   "Datum X0",
+   "MESH",
+   1
+  ],
+  [
+   "Datum X1",
+   "MESH",
+   1
+  ],
+  [
+   "Datum X2",
+   "MESH",
+   1
+  ],
+  [
+   "Datum X3",
+   "MESH",
+   1
+  ],
+  [
+   "Datum X4",
+   "MESH",
+   1
+  ],
+  [
+   "Datum X5",
+   "MESH",
+   1
+  ],
+  [
+   "Datum X6",
+   "MESH",
+   1
+  ],
+  [
+   "Datum Y-1",
+   "MESH",
+   1
+  ],
+  [
+   "Datum Y-2",
+   "MESH",
+   1
+  ],
+  [
+   "Datum Y-3",
+   "MESH",
+   1
+  ],
+  [
+   "Datum Y-4",
+   "MESH",
+   1
+  ],
+  [
+   "Datum Y-5",
+   "MESH",
+   1
+  ],
+  [
+   "Datum Y-6",
+   "MESH",
+   1
+  ],
+  [
+   "Datum Y0",
+   "MESH",
+   1
+  ],
+  [
+   "Datum Y1",
+   "MESH",
+   1
+  ],
+  [
+   "Datum Y2",
+   "MESH",
+   1
+  ],
+  [
+   "Datum Y3",
+   "MESH",
+   1
+  ],
+  [
+   "Datum Y4",
+   "MESH",
+   1
+  ],
+  [
+   "Datum Y5",
+   "MESH",
+   1
+  ],
+  [
+   "Datum Y6",
+   "MESH",
+   1
+  ],
+  [
+   "Ending",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 0 +0",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 0 +1",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 0 +2",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 0 +3",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 0 +4",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 0 +5",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 0 +6",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 0 +7",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 0 +8",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 0 +9",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 0 -1",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 0 -10",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 0 -2",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 0 -3",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 0 -4",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 0 -5",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 0 -6",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 0 -7",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 0 -8",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 0 -9",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 1 +0",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 1 +1",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 1 +2",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 1 +3",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 1 +4",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 1 +5",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 1 +6",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 1 +7",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 1 +8",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 1 +9",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 1 -1",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 1 -10",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 1 -2",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 1 -3",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 1 -4",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 1 -5",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 1 -6",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 1 -7",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 1 -8",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 1 -9",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 2 +0",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 2 +1",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 2 +2",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 2 +3",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 2 +4",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 2 +5",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 2 +6",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 2 +7",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 2 +8",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 2 +9",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 2 -1",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 2 -10",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 2 -2",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 2 -3",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 2 -4",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 2 -5",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 2 -6",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 2 -7",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 2 -8",
+   "MESH",
+   1
+  ],
+  [
+   "Landed axis 2 -9",
+   "MESH",
+   1
+  ],
+  [
+   "Light on common 0",
+   "MESH",
+   1
+  ],
+  [
+   "Light on common 1",
+   "MESH",
+   1
+  ],
+  [
+   "Light on common 10",
+   "MESH",
+   1
+  ],
+  [
+   "Light on common 11",
+   "MESH",
+   1
+  ],
+  [
+   "Light on common 12",
+   "MESH",
+   1
+  ],
+  [
+   "Light on common 13",
+   "MESH",
+   1
+  ],
+  [
+   "Light on common 2",
+   "MESH",
+   1
+  ],
+  [
+   "Light on common 3",
+   "MESH",
+   1
+  ],
+  [
+   "Light on common 4",
+   "MESH",
+   1
+  ],
+  [
+   "Light on common 5",
+   "MESH",
+   1
+  ],
+  [
+   "Light on common 6",
+   "MESH",
+   1
+  ],
+  [
+   "Light on common 7",
+   "MESH",
+   1
+  ],
+  [
+   "Light on common 8",
+   "MESH",
+   1
+  ],
+  [
+   "Light on common 9",
+   "MESH",
+   1
+  ],
+  [
+   "Light on mean 0",
+   "MESH",
+   1
+  ],
+  [
+   "Light on mean 1",
+   "MESH",
+   1
+  ],
+  [
+   "Light on mean 10",
+   "MESH",
+   1
+  ],
+  [
+   "Light on mean 11",
+   "MESH",
+   1
+  ],
+  [
+   "Light on mean 12",
+   "MESH",
+   1
+  ],
+  [
+   "Light on mean 13",
+   "MESH",
+   1
+  ],
+  [
+   "Light on mean 2",
+   "MESH",
+   1
+  ],
+  [
+   "Light on mean 3",
+   "MESH",
+   1
+  ],
+  [
+   "Light on mean 4",
+   "MESH",
+   1
+  ],
+  [
+   "Light on mean 5",
+   "MESH",
+   1
+  ],
+  [
+   "Light on mean 6",
+   "MESH",
+   1
+  ],
+  [
+   "Light on mean 7",
+   "MESH",
+   1
+  ],
+  [
+   "Light on mean 8",
+   "MESH",
+   1
+  ],
+  [
+   "Light on mean 9",
+   "MESH",
+   1
+  ],
+  [
+   "Mean \u2022 head",
+   "MESH",
+   1
+  ],
+  [
+   "Mean \u2022 shaft",
+   "MESH",
+   1
+  ],
+  [
+   "Mean \u2022 shaft edge",
+   "MESH",
+   1
+  ],
+  [
+   "Mean \u2022 tip edge",
+   "MESH",
+   1
+  ],
+  [
+   "Memory 01 \u2022 the tray",
+   "MESH",
+   1
+  ],
+  [
+   "Memory 01 \u2022 the tray / acetate",
+   "MESH",
+   1
+  ],
+  [
+   "Memory 01 \u2022 the tray / copper",
+   "MESH",
+   1
+  ],
+  [
+   "Memory 01 \u2022 the tray / cuts",
+   "MESH",
+   1
+  ],
+  [
+   "Memory 01 \u2022 the tray / edge",
+   "MESH",
+   1
+  ],
+  [
+   "Memory 01 \u2022 the tray / rebate",
+   "MESH",
+   1
+  ],
+  [
+   "Memory 02 \u2022 speed",
+   "MESH",
+   1
+  ],
+  [
+   "Memory 02 \u2022 speed / acetate",
+   "MESH",
+   1
+  ],
+  [
+   "Memory 02 \u2022 speed / copper",
+   "MESH",
+   1
+  ],
+  [
+   "Memory 02 \u2022 speed / cuts",
+   "MESH",
+   1
+  ],
+  [
+   "Memory 02 \u2022 speed / edge",
+   "MESH",
+   1
+  ],
+  [
+   "Memory 02 \u2022 speed / rebate",
+   "MESH",
+   1
+  ],
+  [
+   "Name \u2022 boatness",
+   "FONT",
+   1
+  ],
+  [
+   "Print accent 00",
+   "MESH",
+   1
+  ],
+  [
+   "Print accent 10",
+   "MESH",
+   1
+  ],
+  [
+   "Print accent 11",
+   "MESH",
+   1
+  ],
+  [
+   "Print example cutter",
+   "MESH",
+   1
+  ],
+  [
+   "Print example galleon",
+   "MESH",
+   1
+  ],
+  [
+   "Print example runabout",
+   "MESH",
+   1
+  ],
+  [
+   "Print example speedboat",
+   "MESH",
+   1
+  ],
+  [
+   "Print example yacht",
+   "MESH",
+   1
+  ],
+  [
+   "Root",
+   "MESH",
+   1
+  ]
+ ],
+ "parents": [
+  [
+   null,
+   1234
+  ],
+  [
+   "Common grid | line Px",
+   280
+  ],
+  [
+   "Common grid | line Py",
+   280
+  ],
+  [
+   "Common grid | line x+1",
+   280
+  ],
+  [
+   "Common grid | line x+2",
+   280
+  ],
+  [
+   "Common grid | line x+3",
+   280
+  ],
+  [
+   "Common grid | line x+4",
+   280
+  ],
+  [
+   "Common grid | line x+5",
+   280
+  ],
+  [
+   "Common grid | line x+6",
+   280
+  ],
+  [
+   "Common grid | line x+7",
+   280
+  ],
+  [
+   "Common grid | line x-1",
+   280
+  ],
+  [
+   "Common grid | line x-2",
+   280
+  ],
+  [
+   "Common grid | line x-3",
+   280
+  ],
+  [
+   "Common grid | line x-4",
+   280
+  ],
+  [
+   "Common grid | line x-5",
+   280
+  ],
+  [
+   "Common grid | line x-6",
+   280
+  ],
+  [
+   "Common grid | line x-7",
+   280
+  ],
+  [
+   "Common grid | line y+1",
+   280
+  ],
+  [
+   "Common grid | line y+10",
+   280
+  ],
+  [
+   "Common grid | line y+11",
+   280
+  ]
+ ],
+ "anim": [
+  [
+   "color",
+   22385
+  ],
+  [
+   "scale",
+   860
+  ],
+  [
+   "location",
+   807
+  ],
+  [
+   "rotation_quaternion",
+   607
+  ],
+  [
+   "[\"bloom\"]",
+   28
+  ],
+  [
+   "[\"halo\"]",
+   1
+  ],
+  [
+   "[\"interior\"]",
+   1
+  ]
+ ],
+ "constraints": [],
+ "handlers": [],
+ "collections": [
+  [
+   "00  /  Camera",
+   1
+  ],
+  [
+   "01  /  Memory \u00b7 two film negatives",
+   21
+  ],
+  [
+   "02  /  Reference planes and coordinates",
+   111
+  ],
+  [
+   "03  /  The 13 directions",
+   515
+  ],
+  [
+   "04  /  Names \u2022 porcelain and leader lines",
+   6
+  ],
+  [
+   "05  /  Local and distant origins",
+   2
+  ],
+  [
+   "08  /  Mean \u2022 13 boat vectors",
+   19
+  ],
+  [
+   "09  /  Fleet in passage",
+   52
+  ],
+  [
+   "10  /  Word study",
+   9
+  ],
+  [
+   "Common grid",
+   10766
+  ],
+  [
+   "Grammar dashes",
+   195
+  ],
+  [
+   "Grammar landed axes",
+   60
+  ],
+  [
+   "Origin grid",
+   10766
+  ]
+ ]
+}

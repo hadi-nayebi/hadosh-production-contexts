@@ -1,0 +1,68 @@
+{
+ "sr": [
+  48000,
+  48000
+ ],
+ "len_s": {
+  "bed": 102.83333333333333,
+  "mix": 102.83333333333333,
+  "voice": 102.83333333333333,
+  "frames_s": 102.83333333333333
+ },
+ "gain_db_range_after_xf": [
+  -24.840049166409763,
+  -18.813085475560207
+ ],
+ "resid_rel_db_max_after_xf": -24.195014805938023,
+ "resid_abs_db_max_after_xf": -60.144455311428466,
+ "min_corr_per_s": 0.9668287070184376,
+ "min_corr_at_s": 78,
+ "max_gain_step_db_10ms": 1.7767794429382207,
+ "mix_minus_voice_bed_max": 2.9802322387695312e-08,
+ "bed_min_db_voiced": -55.57526091569884,
+ "voiced_blocks_below_-55": [
+  3.5
+ ],
+ "bed_low_runs_any": [
+  [
+   3.5,
+   0.5
+  ],
+  [
+   10.5,
+   0.5
+  ]
+ ],
+ "voice_minus_music_db": {
+  "median": 23.70028885434436,
+  "p5": 7.775133689152222,
+  "min": 1.8391097427122602,
+  "min_at": 26.0
+ },
+ "env_shape": [
+  4936000
+ ],
+ "envelope_fit_max_err_after_xf": 1.1897643627614175e-07,
+ "envelope_fit_max_err_LSB24": 0.9980466851575329,
+ "env_max_step_per_sample": 6.980715923259051e-05,
+ "env_db_range": [
+  -24.84,
+  -18.699552786694248
+ ],
+ "blockgain_vs_env_max_db": 0.23359292450141847,
+ "xf_check_note": "first 1 s = gout*rec[U4 run] + gin*rec[P]; fitted per 10 ms",
+ "xf_gains_first_last": [
+  [
+   0.057312764804473275,
+   0.0003997323837671307
+  ],
+  [
+   0.040191800308272824,
+   0.04098385028649987
+  ],
+  [
+   0.0005243687750039556,
+   0.06656328602709931
+  ]
+ ]
+}

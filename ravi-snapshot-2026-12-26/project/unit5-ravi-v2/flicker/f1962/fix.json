@@ -1,0 +1,105 @@
+{
+ "sig_before": [
+  "3945f23d5c686d95a36dc86afad0decb27880f5eefaaf88f54ba02db81d4b14c",
+  9619
+ ],
+ "sig_after": [
+  "3945f23d5c686d95a36dc86afad0decb27880f5eefaaf88f54ba02db81d4b14c",
+  9619
+ ],
+ "key_times_identical": true,
+ "changed": 3101,
+ "by_path": {
+  "scale": 1329,
+  "color": 1772
+ },
+ "sample": [
+  [
+   "Arc | canoe 0",
+   "scale",
+   0,
+   0.000428,
+   0.000696
+  ],
+  [
+   "Arc | canoe 0",
+   "scale",
+   1,
+   0.000428,
+   0.000696
+  ],
+  [
+   "Arc | canoe 0",
+   "scale",
+   2,
+   0.000138,
+   0.000283
+  ],
+  [
+   "Arc | canoe 0",
+   "color",
+   0,
+   0.134767,
+   0.219532
+  ],
+  [
+   "Arc | canoe 0",
+   "color",
+   1,
+   0.466887,
+   0.760546
+  ],
+  [
+   "Arc | canoe 0",
+   "color",
+   2,
+   0.327379,
+   0.533291
+  ],
+  [
+   "Common run",
+   "scale",
+   0,
+   0.001374,
+   0.002233
+  ],
+  [
+   "Common run",
+   "scale",
+   1,
+   0.001374,
+   0.002233
+  ],
+  [
+   "Common run",
+   "scale",
+   2,
+   0.002427,
+   0.006876
+  ],
+  [
+   "Common run",
+   "color",
+   0,
+   0.581544,
+   0.947307
+  ],
+  [
+   "Common run",
+   "color",
+   1,
+   0.362576,
+   0.590619
+  ],
+  [
+   "Common run",
+   "color",
+   2,
+   0.117377,
+   0.191202
+  ]
+ ],
+ "scan_frames_with_switch_blend": {
+  "1962": 1800
+ }
+}

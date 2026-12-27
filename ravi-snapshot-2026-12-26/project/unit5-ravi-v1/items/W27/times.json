@@ -1,0 +1,1 @@
+{"start":"2026-12-23T05:19:38-05:00","end":"2026-12-23T05:24:45-05:00","edit_s":250,"verify_s":55,"total_s":307,"estimate_s":660,"notes":"edit includes inspection and two peak-test renders (0.35, 0.6) of F1024+F1031 (~2 min of Blender at -t 1); verify = fresh-copy apply + dump/signature (40 s) + write-up. Within estimate, no 2x stop."}

@@ -1,0 +1,4 @@
+- 05:19 start, read brief
+- probe clock, copied blend
+- 05:24 probed: Root|boat alpha 0@2650 ->1.0@2669, scale.z full @2675, rot wiggle 2652-2675; exit 2697-2717; Ending|ness fade 2646-2665 teal vs boat amber
+- 10:23 apply+verify done, deliverables written, total 212s

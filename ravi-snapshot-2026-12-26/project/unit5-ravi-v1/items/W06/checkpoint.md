@@ -1,0 +1,4 @@
+- 10:20:41 start: read brief, inspected 13 heads (cutter alpha 0 during F184-320; others colour max 0.47 linear at F222, brightening after F270)
+- 10:22:42 apply.py written; before frames 215/222 rendered; head bboxes projected
+- 10:24:50 peaks tested: 0.5 (+41.9 luma, 166/1847 px clip, heads nearly paper-coloured) and 0.3 (+28.5, 1 px clip) -> chose 0.3
+- 10:26:19 verify done (sig identical, reproducible, guard works, landing F222 +0)
