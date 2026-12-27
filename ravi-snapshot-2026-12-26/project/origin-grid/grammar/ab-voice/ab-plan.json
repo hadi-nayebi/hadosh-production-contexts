@@ -1,0 +1,68 @@
+{
+ "5": [
+  {
+   "kind": "ab-test",
+   "beats": [
+    {
+     "beat": "PRE-A",
+     "text": "As straight lines from the distant origin.",
+     "cand": 3
+    },
+    {
+     "beat": "NEW-A",
+     "text": "That way, every arrow carries the long part they all have in common.",
+     "cand": 3
+    },
+    {
+     "beat": "OR-A",
+     "text": "Or bend them at the local origin.",
+     "cand": 3
+    },
+    {
+     "beat": "PRE-B",
+     "text": "As straight lines from the distant origin.",
+     "cand": 3
+    },
+    {
+     "beat": "NEW-B",
+     "text": "Seen from there, what they share is so large it hides how they differ.",
+     "cand": 3
+    },
+    {
+     "beat": "OR-B",
+     "text": "Or bend them at the local origin.",
+     "cand": 3
+    },
+    {
+     "beat": "PRE-C",
+     "text": "As straight lines from the distant origin.",
+     "cand": 3
+    },
+    {
+     "beat": "NEW-C",
+     "text": "That shows how much they share, but it buries what sets them apart.",
+     "cand": 3
+    },
+    {
+     "beat": "OR-C",
+     "text": "Or bend them at the local origin.",
+     "cand": 3
+    }
+   ],
+   "id": "U05-AB-ABC",
+   "chars": 438,
+   "est_s": 20.1,
+   "beat_ids": [
+    "PRE-A",
+    "NEW-A",
+    "OR-A",
+    "PRE-B",
+    "NEW-B",
+    "OR-B",
+    "PRE-C",
+    "NEW-C",
+    "OR-C"
+   ]
+  }
+ ]
+}

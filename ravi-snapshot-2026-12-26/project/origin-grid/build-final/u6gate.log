@@ -1,0 +1,6 @@
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/work/project/unit-06/Direction-06-Ravi-v4.blend"
+MASKCHECK objects sampled 7600 missing 26 ['Origin grid | line Px | seg 138', 'Origin grid | line Px | seg 139', 'Origin grid | line Px | seg 140', 'Origin grid | line Px | seg 141', 'Origin grid | line Py | seg 138']
+MASKCHECK U6 D2 {"step": 1.0, "frame": 594, "line": "y-4", "segs": [183, 184], "ms": [1.0, 0.0], "peak_alpha": 0.0} inner_ms_min 0.0 full 67017 half 173193
+MASKCHECK wrote origin-grid/build-final/masks-u6-real.json
+MASKGATE FAIL {"U6 D2": {"step": 0.1856, "frame": 515, "line": "Py", "segs": [128, 129], "ms": [0.19, 0.0043], "peak_alpha": 0.1046}}

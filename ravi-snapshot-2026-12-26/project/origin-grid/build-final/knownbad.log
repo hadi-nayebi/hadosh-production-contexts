@@ -1,0 +1,9 @@
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/origin-grid/prep/u5/u5-grid-baked.blend"
+MASKCHECK objects sampled 1520 missing 0 []
+MASKCHECK U5 A1 {"step": 1.0, "frame": 489, "line": "x-3", "segs": [104, 105], "ms": [0.0, 1.0], "peak_alpha": 0.0977} inner_ms_min 0.0 full 22763 half 43078
+MASKCHECK U5 A2 {"step": 0.9792, "frame": 735, "line": "x-3", "segs": [104, 105], "ms": [0.0, 0.9792], "peak_alpha": 0.0998} inner_ms_min 0.0 full 8030 half 19172
+MASKCHECK U5 B {"step": 0.6396, "frame": 1700, "line": "x-3", "segs": [104, 105], "ms": [0.0, 0.6396], "peak_alpha": 0.1527} inner_ms_min 0.0 full 652 half 2020
+MASKCHECK U5 C {"step": 0.0104, "frame": 2988, "line": "y-9", "segs": [108, 109], "ms": [0.9479, 0.9375], "peak_alpha": 0.0335} inner_ms_min 0.8333 full 0 half 0
+MASKCHECK wrote origin-grid/build-final/knownbad-u5-scratch.json
+MASKGATE FAIL {"U5 A1": {"step": 1.0, "frame": 489, "line": "x-3", "segs": [104, 105], "ms": [0.0, 1.0], "peak_alpha": 0.0977}, "U5 A2": {"step": 0.9792, "frame": 735, "line": "x-3", "segs": [104, 105], "ms": [0.0, 0.9792], "peak_alpha": 0.0998}, "U5 B": {"step": 0.6396, "frame": 1700, "line": "x-3", "segs": [104, 105], "ms": [0.0, 0.6396], "peak_alpha": 0.1527}}

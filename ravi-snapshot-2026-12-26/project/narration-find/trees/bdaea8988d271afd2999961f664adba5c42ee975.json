@@ -1,0 +1,271 @@
+{
+ "sha": "bdaea8988d271afd2999961f664adba5c42ee975",
+ "url": "https://api.github.com/repos/hadi-nayebi/hadosh-production-contexts/git/trees/bdaea8988d271afd2999961f664adba5c42ee975",
+ "tree": [
+  {
+   "path": "LICENSE-CODE",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "21bb7c4b741a3ffe96d72c52cc54ae8ce2766419",
+   "size": 1085,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh-production-contexts/git/blobs/21bb7c4b741a3ffe96d72c52cc54ae8ce2766419"
+  },
+  {
+   "path": "LICENSE-CONTENT",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "b2b4ac108c0393e91b2886eb623c33e35bab95f7",
+   "size": 19175,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh-production-contexts/git/blobs/b2b4ac108c0393e91b2886eb623c33e35bab95f7"
+  },
+  {
+   "path": "LICENSE.md",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "b5a2ece8493343df74db77a8d3e0850a46303d95",
+   "size": 902,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh-production-contexts/git/blobs/b5a2ece8493343df74db77a8d3e0850a46303d95"
+  },
+  {
+   "path": "NOTICE.md",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "61144b7b2183e1cfdc79a8c1dea55208bd24879f",
+   "size": 2633,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh-production-contexts/git/blobs/61144b7b2183e1cfdc79a8c1dea55208bd24879f"
+  },
+  {
+   "path": "README.md",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "8ff3755c8008efdb619c907f691573819f5e6f1f",
+   "size": 4432,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh-production-contexts/git/blobs/8ff3755c8008efdb619c907f691573819f5e6f1f"
+  },
+  {
+   "path": "audio",
+   "mode": "040000",
+   "type": "tree",
+   "sha": "3dde4d224038aa56d11f5e9cc09e248e4249b619",
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh-production-contexts/git/trees/3dde4d224038aa56d11f5e9cc09e248e4249b619"
+  },
+  {
+   "path": "audio/audio.json",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "a3753958fffca61d690f44129ea0cb2383888695",
+   "size": 2673,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh-production-contexts/git/blobs/a3753958fffca61d690f44129ea0cb2383888695"
+  },
+  {
+   "path": "audio/narration.m4a",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "8e086f038706199673a7ef898d1f5f315a1d87d9",
+   "size": 830340,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh-production-contexts/git/blobs/8e086f038706199673a7ef898d1f5f315a1d87d9"
+  },
+  {
+   "path": "decisions",
+   "mode": "040000",
+   "type": "tree",
+   "sha": "aeee86a5987ba67d54f2b5ddb15069cc5d433fec",
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh-production-contexts/git/trees/aeee86a5987ba67d54f2b5ddb15069cc5d433fec"
+  },
+  {
+   "path": "decisions/decisions.json",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "c0f42f5f34c1a25182f594974ce82fe64cf69fac",
+   "size": 11946,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh-production-contexts/git/blobs/c0f42f5f34c1a25182f594974ce82fe64cf69fac"
+  },
+  {
+   "path": "decisions/word-decisions.json",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "a3f7a6e2ad999786f94ea849f21a49fd6fe92718",
+   "size": 44175,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh-production-contexts/git/blobs/a3f7a6e2ad999786f94ea849f21a49fd6fe92718"
+  },
+  {
+   "path": "experiments",
+   "mode": "040000",
+   "type": "tree",
+   "sha": "3bfa3147a00d0ec0f03e09275b5391b2196c9237",
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh-production-contexts/git/trees/3bfa3147a00d0ec0f03e09275b5391b2196c9237"
+  },
+  {
+   "path": "experiments/exp-02",
+   "mode": "040000",
+   "type": "tree",
+   "sha": "01517e64bb36f77f0cf1416a86f6b1b3dd83cf65",
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh-production-contexts/git/trees/01517e64bb36f77f0cf1416a86f6b1b3dd83cf65"
+  },
+  {
+   "path": "experiments/exp-02/EXPERIMENT.md",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "5473b647d11a35acb02ace802f5711f83db69304",
+   "size": 9573,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh-production-contexts/git/blobs/5473b647d11a35acb02ace802f5711f83db69304"
+  },
+  {
+   "path": "experiments/exp-02/cinematic-scene.html",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "bb01a2eec2bd728fcce31c66552df3f300cb6e3c",
+   "size": 417340,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh-production-contexts/git/blobs/bb01a2eec2bd728fcce31c66552df3f300cb6e3c"
+  },
+  {
+   "path": "experiments/exp-02/cinematic-segment.mp4",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "4cb5ea4592088ddd553bec6e6b9c7fc1225299d9",
+   "size": 1906650,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh-production-contexts/git/blobs/4cb5ea4592088ddd553bec6e6b9c7fc1225299d9"
+  },
+  {
+   "path": "experiments/exp-02/frames",
+   "mode": "040000",
+   "type": "tree",
+   "sha": "949cc61b809b49f48c8d781639ad08f90e15593b",
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh-production-contexts/git/trees/949cc61b809b49f48c8d781639ad08f90e15593b"
+  },
+  {
+   "path": "experiments/exp-02/frames/g01-title.jpg",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "fb271ffb9c3cd57a83f6e69f7d8a1ef69945a6a8",
+   "size": 49470,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh-production-contexts/git/blobs/fb271ffb9c3cd57a83f6e69f7d8a1ef69945a6a8"
+  },
+  {
+   "path": "experiments/exp-02/frames/g02-number-assembly.jpg",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "a02356fe6b897e1d4398d1e1ede7e350c9fcb847",
+   "size": 46048,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh-production-contexts/git/blobs/a02356fe6b897e1d4398d1e1ede7e350c9fcb847"
+  },
+  {
+   "path": "experiments/exp-02/frames/g03-billion.jpg",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "f85bf763f3ec12af7060dbbc6eb58244fa71b785",
+   "size": 68937,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh-production-contexts/git/blobs/f85bf763f3ec12af7060dbbc6eb58244fa71b785"
+  },
+  {
+   "path": "experiments/exp-02/frames/g04-l2-full.jpg",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "39a9ee340913e01e9038e61d1c6ab7e4a713ce5d",
+   "size": 80311,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh-production-contexts/git/blobs/39a9ee340913e01e9038e61d1c6ab7e4a713ce5d"
+  },
+  {
+   "path": "experiments/exp-02/frames/g05-l3-correction.jpg",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "e857af46cbbb4a1165b514017febe618292fb2aa",
+   "size": 56712,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh-production-contexts/git/blobs/e857af46cbbb4a1165b514017febe618292fb2aa"
+  },
+  {
+   "path": "experiments/exp-02/frames/g06-l3-billion-echo.jpg",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "2c1107b10ab1ec92faf9c77fc864a2fe5c735673",
+   "size": 81138,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh-production-contexts/git/blobs/2c1107b10ab1ec92faf9c77fc864a2fe5c735673"
+  },
+  {
+   "path": "experiments/exp-02/frames/g07-final.jpg",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "e4d4b5c53f9ccf46e4bc1767ad34b5fc40d41831",
+   "size": 94513,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh-production-contexts/git/blobs/e4d4b5c53f9ccf46e4bc1767ad34b5fc40d41831"
+  },
+  {
+   "path": "metadata.json",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "1187f98f1329f2d45af05ef4a08509706153d310",
+   "size": 8465,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh-production-contexts/git/blobs/1187f98f1329f2d45af05ef4a08509706153d310"
+  },
+  {
+   "path": "render",
+   "mode": "040000",
+   "type": "tree",
+   "sha": "4e24f71056fe94bc21de23dc58ed8b044ba471c5",
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh-production-contexts/git/trees/4e24f71056fe94bc21de23dc58ed8b044ba471c5"
+  },
+  {
+   "path": "render/render.mp4",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "c7fb1c19fcc624d0cc4298b51c229c4fa5a25aa2",
+   "size": 2200688,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh-production-contexts/git/blobs/c7fb1c19fcc624d0cc4298b51c229c4fa5a25aa2"
+  },
+  {
+   "path": "render/verification.json",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "006445c523f9ecf713ea130f7f442c98051cea16",
+   "size": 863,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh-production-contexts/git/blobs/006445c523f9ecf713ea130f7f442c98051cea16"
+  },
+  {
+   "path": "scene",
+   "mode": "040000",
+   "type": "tree",
+   "sha": "3641930db3b4d503a3d05fa3e33e283a40c18fa2",
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh-production-contexts/git/trees/3641930db3b4d503a3d05fa3e33e283a40c18fa2"
+  },
+  {
+   "path": "scene/index.html",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "8bed2aca3a1630c72d0de7e7ffd814e41076d078",
+   "size": 7340140,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh-production-contexts/git/blobs/8bed2aca3a1630c72d0de7e7ffd814e41076d078"
+  },
+  {
+   "path": "scene/scene.json",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "81e51028291d95a6eaafca66763978a5c8d38540",
+   "size": 1882,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh-production-contexts/git/blobs/81e51028291d95a6eaafca66763978a5c8d38540"
+  },
+  {
+   "path": "transcript",
+   "mode": "040000",
+   "type": "tree",
+   "sha": "1693a19f5129dab7e1c9151de5d48e3b1d18af05",
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh-production-contexts/git/trees/1693a19f5129dab7e1c9151de5d48e3b1d18af05"
+  },
+  {
+   "path": "transcript/source-script.md",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "e5d70bce3989759fbad2c97a80aaa6fbcacf9be7",
+   "size": 3774,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh-production-contexts/git/blobs/e5d70bce3989759fbad2c97a80aaa6fbcacf9be7"
+  },
+  {
+   "path": "transcript/transcript.md",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "c744b33aa0bd1ae6f18d3d15a4852bd714b456a8",
+   "size": 1248,
+   "url": "https://api.github.com/repos/hadi-nayebi/hadosh-production-contexts/git/blobs/c744b33aa0bd1ae6f18d3d15a4852bd714b456a8"
+  }
+ ],
+ "truncated": false
+}

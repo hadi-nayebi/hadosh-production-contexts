@@ -1,0 +1,8 @@
+EVENT U6 D2 peak 547 fade worst step 1.264 worst end 0.0 pass True heads changed px 0 label max diff 1.0 peak contrast 69.65 boundary max 0.72 frac>3 0.0
+Info: Saved "Direction-06-Ravi-v4.blend"
+BAKE U6 DONE {"counts_before": {"objects": 501, "grid_objects": 0, "fcurves": 5528, "grid_fcurves": 0, "drivers": 0, "handlers": 0}, "counts_after": {"objects": 11267, "grid_objects": 10766, "fcurves": 48996, "grid_fcurves": 43468, "drivers": 0, "handlers": 0}, "size_bytes": 17086508, "frames_after": [1, 2346]} key-time changes 0 axis fades stretched 49
+REPORT {'name': 'U6 D2', 'appear': 505, 'peak': 547, 'leave': 594, 'edge_on_min': 90.0, 'masked': 126650, 'floor_min': 0.49073404955863953}
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/work/project/unit-06/Direction-06-Ravi-v3b.blend"
+
+Blender quit
