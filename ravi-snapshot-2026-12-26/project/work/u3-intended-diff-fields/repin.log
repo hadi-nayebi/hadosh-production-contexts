@@ -1,0 +1,23 @@
+cpulock: normal waited 254.6s
+=== unit: pin_compare u3 unit3-build/compare_gen_u3.py unit3-build/dump-gen gen v6 U3-COMPARE
+pinned u3: 5 inputs, honest PASS frames [1, 842] -> /home/hatch/workspace/projects/section-zero-blender/draft/u3/compare.json
+=== unit rc=0
+=== c01: pin_compare u3 unit3-build/compare_gen_u3.py unit3-build/dump-gen gen v6 U3-COMPARE --chunk c01
+pinned u3: 5 inputs, honest PASS frames [1, 842] -> /home/hatch/workspace/projects/section-zero-blender/draft/u3/c01/compare.json
+=== c01 rc=0
+=== c02: pin_compare u3 unit3-build/compare_gen_u3.py unit3-build/dump-gen-c02 gen v6 U3-COMPARE --chunk c02
+pinned u3: 5 inputs, honest PASS frames [813, 1330] -> /home/hatch/workspace/projects/section-zero-blender/draft/u3/c02/compare.json
+=== c02 rc=0
+=== c03: pin_compare u3 unit3-build/compare_gen_u3.py unit3-build/dump-gen-c03 gen v6 U3-COMPARE --chunk c03
+pinned u3: 5 inputs, honest PASS frames [1273, 2218] -> /home/hatch/workspace/projects/section-zero-blender/draft/u3/c03/compare.json
+=== c03 rc=0
+=== c04: pin_compare u3 unit3-build/compare_gen_u3.py unit3-build/dump-gen-c04 gen v6 U3-COMPARE --chunk c04
+pinned u3: 5 inputs, honest PASS frames [2159, 2978] -> /home/hatch/workspace/projects/section-zero-blender/draft/u3/c04/compare.json
+=== c04 rc=0
+=== c05: pin_compare u3 unit3-build/compare_gen_u3.py unit3-build/dump-gen-c05 gen v6 U3-COMPARE --chunk c05
+pinned u3: 5 inputs, honest PASS frames [2919, 3491] -> /home/hatch/workspace/projects/section-zero-blender/draft/u3/c05/compare.json
+=== c05 rc=0
+=== c06: pin_compare u3 unit3-build/compare_gen_u3.py unit3-build/dump-gen-c06 gen v6 U3-COMPARE --chunk c06
+pinned u3: 5 inputs, honest PASS frames [3432, 4084] -> /home/hatch/workspace/projects/section-zero-blender/draft/u3/c06/compare.json
+=== c06 rc=0
+REPIN fail=0

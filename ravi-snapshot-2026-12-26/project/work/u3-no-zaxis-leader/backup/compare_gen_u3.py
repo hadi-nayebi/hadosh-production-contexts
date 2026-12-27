@@ -1,0 +1,357 @@
+"""U3-GEN-BUILD: every-frame compare of the Unit 3 GEN scene against the Blender-produced v6 dump.
+
+Usage: python3 unit3-build/compare_gen_u3.py DUMPDIR --gen gen --ref v6 --out PROOF.json
+Exit 0 = PASS, 1 = FAIL. The pin (draft/u3/compare.json) passes exactly these args.
+
+Both dumps come from unit1-build/gen_proof_dump.py (depsgraph evaluated). The GEN dump may live in
+its own directory (unit3-build/dump-gen/gen.*); --ref may name a path prefix (unit3-build/dump/v6).
+
+Model (Unit 2 lesson, U2-COMPARE-BLINDSPOT): judge every DRAWN object's world matrix and object
+colour on every frame of the GEN dump range. Drawn = render presence AND world scale > 1e-3
+(kit/chunk_scope's rule): v6 hides by scaling to 1e-5 with hide_render False, GEN hides with
+hide_render, so presence alone compares the hiding mechanism, not the picture. EMPTYs are not
+judged: their rendered descendants are judged individually, so a moved parent shows in every child. The camera is judged
+in pixels (projected reference points), because a rig reproduces the reference camera to ~0.03 px,
+not to matrix equality.
+
+Declared differences are DATA in unit3-build/spec/intended-differences.json:
+  built_names  v6 name -> GEN name for objects the kit rebuilds (arrowheads, leaders). The GEN
+               object is judged against the v6 object it replaces; where the entry also declares
+               a geometry change (axis-head-size-lift / arrow-world-size: standard head dims,
+               seated on the tray) the head is judged by that declared geometry instead of matrix
+               equality: the arrow rig's draw-on scales (axial q, cross-section p) equal v6's
+               on every frame, the head base rides the shaft end, axis = rod axis, settled cone
+               length/base from arrows.json head_dims, lowest point >= tray.
+  replaced_by  v6 rendered keys the GEN build replaces with kit objects (grid lines, rods, leader
+               threads): each replacement is listed and must exist in GEN; the v6 key is not
+               matrix-judged. Anything rendered in v6 in range that is neither in GEN nor declared
+               here FAILS by name; anything rendered in GEN that v6 does not have and is not
+               declared FAILS by name. No silent drops either way.
+  entries whose span does not touch the GEN range are not judged (later chunks judge them).
+
+Finite guard (REV-U3-COMPARE-NAN-FIX): every drawn rendered key on both sides must carry a finite
+world matrix and colour on every frame of the GEN range, whatever branch or declaration covers it.
+"""
+import argparse, json, math, os, sys
+import numpy as np
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SPEC = os.path.join(ROOT, 'unit3-build', 'spec')
+TOL = 2e-5          # world-matrix element tolerance (same as builder composition COMP_TOL)
+COL_TOL = 1e-4
+CAM_PX = 0.05       # camera projected-point tolerance (Unit 2 U2-CAM-RIG)
+RENDERED = ('MESH', 'FONT', 'CURVE', 'LIGHT')
+
+
+def err(v):
+    """Every error value fails closed on non-finite input: abs(nan) > tol is False, so a NaN
+    object colour once PASSed this judge (REV-U3-GEN-BUILD). Non-finite error = inf = FAIL."""
+    v = float(v)
+    return v if math.isfinite(v) else float('inf')
+
+
+def load(prefix):
+    h = json.load(open(prefix + '.json'))
+    NF, NO = h['n_frames'], len(h['keys'])
+    return h, {
+        'mw': np.fromfile(prefix + '.mw.f32', dtype='<f4').reshape(NF, NO, 3, 4).astype(float),
+        'col': np.fromfile(prefix + '.col.f32', dtype='<f4').reshape(NF, NO, 4).astype(float),
+        'pres': np.fromfile(prefix + '.pres.u8', dtype='u1').reshape(NF, NO),
+    }
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('dumpdir'); ap.add_argument('--gen', required=True)
+    ap.add_argument('--ref', required=True); ap.add_argument('--out', required=True)
+    a = ap.parse_args()
+    gen_prefix = os.path.join(a.dumpdir, a.gen)
+    ref_prefix = a.ref if os.path.exists(a.ref + '.json') else os.path.join(a.dumpdir, a.ref)
+    gh, g = load(gen_prefix); rh, r = load(ref_prefix)
+    decl = json.load(open(os.path.join(SPEC, 'intended-differences.json')))
+    built = {k: v for k, v in decl.get('built_names', {}).items() if not k.startswith('_')}
+    replaced = {k: v for k, v in decl.get('replaced_by', {}).items() if not k.startswith('_')}
+    gen_keys = {k: i for i, k in enumerate(gh['keys'])}
+    ref_keys = {k: i for i, k in enumerate(rh['keys'])}
+    gf0, gf1 = gh['frames']; rf0 = rh['frames'][0]
+    frames = list(range(gf0, gf1 + 1))
+    fails = []          # (frame, key, kind, detail)
+    judged = {'matrix': 0, 'presence': 0, 'colour': 0, 'head_geometry': 0, 'camera_px': 0}
+
+    def gidx(f): return f - gf0
+    def ridx(f): return f - rf0
+    def drawn_mask(h, d):
+        sc = np.linalg.norm(d['mw'][:, :, :3, :3], axis=2).max(2)
+        # non-finite scale counts as drawn, so it is judged (and fails) instead of hidden
+        return (d['pres'] == 1) & ((sc > 1e-3) | ~np.isfinite(sc))
+    gdrawn, rdrawn = drawn_mask(gh, g), drawn_mask(rh, r)
+    def present(h, d, f, i):
+        fi = (f - h['frames'][0])
+        m = gdrawn if h is gh else rdrawn
+        return 0 <= fi < h['n_frames'] and bool(m[fi, i])
+
+    # head-geometry entries: v6 heads whose declared difference is the standard head geometry
+    head_entries = {}
+    for e in decl['differences']:
+        if e['id'] in ('axis-head-size-lift', 'arrow-world-size'):
+            for o in e['objects']:
+                head_entries[o] = e
+    leader_objects = set()
+    for e in decl['differences']:
+        if e['id'] == 'leader-rig-ends':
+            leader_objects = set(e['objects'])
+    leaders_spec = {}
+    _ls = json.load(open(os.path.join(SPEC, 'leaders.json')))
+    for it in (_ls.get('items') or []) + (_ls.get('more_items') or []):
+        leaders_spec[it['id']] = it
+
+    def leader_fail(f, name):
+        it = leaders_spec.get(name)
+        if it is None:
+            return 'no leaders.json item'
+        M = g['mw'][gidx(f), gen_keys[name]]
+        start = M[:3, 3]
+        axis = M[:3, 1]; length = float(np.linalg.norm(axis))
+        if not math.isfinite(length):
+            return 'leader ends non-finite'
+        if length <= 1e-9:
+            return 'zero length'
+        end = start + axis
+        errs = {}
+        for tag, pt, spec_end in (('start', start, it['from']), ('end', end, it['to'])):
+            anchor = spec_end['obj']
+            if anchor not in gen_keys:
+                return 'anchor %r missing' % anchor
+            A = np.vstack([g['mw'][gidx(f), gen_keys[anchor]], [0, 0, 0, 1]])
+            want = (A @ np.append(spec_end['local'], 1.0))[:3]
+            errs[tag] = err(np.linalg.norm(pt - want))
+        # radius is baked into the mesh (unit_cylinder_y(radius)); object scale must stay 1 in X/Z
+        errs['radius'] = err(max(abs(float(np.linalg.norm(M[:3, 0])) - 1.0), abs(float(np.linalg.norm(M[:3, 2])) - 1.0)))
+        bad = {k: round(v, 6) for k, v in errs.items() if v > (0.05 if k == 'radius' else 2e-3)}
+        return ('leader ends %s' % bad) if bad else None
+
+    sign_objects = set()
+    for e in decl['differences']:
+        if e['id'] == 'workshop-sign-linked':
+            sign_objects = set(e['objects'])
+    arrows = json.load(open(os.path.join(SPEC, 'arrows.json')))
+    hist = {x['id']: x for x in arrows['history_axis']}
+    hist_place = arrows.get('history_axis_placement', {})
+
+    def head_geometry_fail(f, v6name, genname):
+        """Declared standard head, judged through its draw-on, not as a static arrow.
+
+        Rig grammar (kit/arrow_layer, anim.json History vector scale keys, same keys v6 carries):
+        the Vector root scales anisotropically -- local X by the draw-on fraction q (0 -> 1 over
+        the grow), local Y/Z by the cross-section pop p (1e-5 -> 1 in 3 frames, then 1). So on a
+        grow frame the evaluated cone is head_len*q long and base_d*p across: a squat cone at the
+        shaft end, exactly as v6 draws it. What must hold every drawn frame: q and p equal v6's
+        own basis scales (v6 head local Z = axial, X/Y = cross-section), shaft length =
+        (length - head_len)*q, head base on the rod axis at the shaft end, cone tip at
+        tail + length*q, axis = rod axis, cone seated (lowest point >= tray). At q = p = 1 these
+        are the declared settled dims (head_len = 8.5*shaft_d capped, base = 0.80*head_len)."""
+        rod_id = genname.split('| ', 1)[1]
+        rod = 'Rod | ' + rod_id
+        if rod not in gen_keys:
+            return 'rod %r missing' % rod
+        shaft_d = hist[rod_id]['shaft_d']; length = hist[rod_id]['length']
+        head_len = min(8.5 * shaft_d, 0.35 * length); base_d = 0.80 * head_len
+        Rm = g['mw'][gidx(f), gen_keys[rod]]; Hm = g['mw'][gidx(f), gen_keys[genname]]
+        Vm = r['mw'][ridx(f), ref_keys[v6name]]
+        # GEN head local +X = arrow direction; Rod origin = tail, basis X = shaft length;
+        # Arrowhead origin = cone base centre, tip at +head_len in local X (mesh-baked dims).
+        axis = Rm[:3, 0] / max(np.linalg.norm(Rm[:3, 0]), 1e-12)
+        shaft_len = float(np.linalg.norm(Rm[:3, 0]))
+        q = float(np.linalg.norm(Hm[:3, 0]))        # axial draw-on fraction
+        p = float(np.linalg.norm(Hm[:3, 1]))        # cross-section pop
+        haxis = Hm[:3, 0] / max(q, 1e-12)
+        base_c = Hm[:3, 3]
+        tip = Rm[:3, 3] + axis * length * q
+        errs = {
+            'axis': float(np.abs(haxis - axis).max()),
+            'base_off_axis': float(np.linalg.norm((base_c - Rm[:3, 3]) - axis * np.dot(base_c - Rm[:3, 3], axis))),
+            'base_at_shaft_end': abs(float(np.dot(base_c - Rm[:3, 3], axis)) - shaft_len),
+            'tip_gap': float(np.linalg.norm((base_c + haxis * head_len * q) - tip)),
+            'shaft_len': abs(shaft_len - (length - head_len) * q),
+            'axial_scale_vs_v6': abs(q - float(np.linalg.norm(Vm[:3, 2]))),
+            'cross_scale_vs_v6': abs(p - float(np.linalg.norm(Vm[:3, 0]))),
+            'cross_z_vs_y': abs(float(np.linalg.norm(Hm[:3, 2])) - p),
+            'rod_cross_vs_v6': abs(float(np.linalg.norm(Rm[:3, 1])) - float(np.linalg.norm(Vm[:3, 0]))),
+        }
+        # absolute placement (a whole-arrow shift must fail, not just head-vs-rod relations):
+        place = hist_place.get(rod_id)
+        if place:
+            sx, sy = place['start']; ex, ey = place['end']
+            want_tail = np.array([sx, sy, hist[rod_id]['surface_z'] + base_d / 2.0])
+            want_axis = np.array([ex - sx, ey - sy, 0.0]); want_axis = want_axis / np.linalg.norm(want_axis)
+            errs['tail_pos'] = float(np.linalg.norm(Rm[:3, 3] - want_tail))
+            errs['axis_vs_placement'] = float(np.abs(axis - want_axis).max())
+        low = base_c[2] - (base_d / 2.0) * p
+        if not math.isfinite(low) or low < hist[rod_id]['surface_z'] - 1e-4:
+            errs['sunk'] = hist[rod_id]['surface_z'] - low
+        errs = {k: err(v) for k, v in errs.items()}
+        bad = {k: v for k, v in errs.items() if v > 1e-3}
+        return ('head geometry %s' % bad) if bad else None
+
+    # --- finite guard, independent of every branch below (REV-U3-COMPARE-NAN-FIX must-fix):
+    # some drawn objects get no error computed (presence difference declared, e.g. the sign drawn
+    # in GEN but hidden in v6; replaced_by replacements judged by existence only; GEN-only declared
+    # objects). A NaN there must still FAIL. Every DRAWN rendered key on both sides, every frame of
+    # the GEN range: world matrix and object colour all finite, else one FAIL per key by name.
+    judged['finite'] = 0
+    for side, h, d, m, f0 in (('gen', gh, g, gdrawn, gf0), ('ref', rh, r, rdrawn, rf0)):
+        lo, hi = gf0 - f0, gf1 - f0 + 1
+        for name, i in (gen_keys if side == 'gen' else ref_keys).items():
+            if h['types'][name] not in RENDERED:
+                continue
+            dm = m[lo:hi, i]
+            if not dm.any():
+                continue
+            judged['finite'] += int(dm.sum())
+            bad = dm & ~(np.isfinite(d['mw'][lo:hi, i]).all(axis=(1, 2)) &
+                         np.isfinite(d['col'][lo:hi, i]).all(axis=1))
+            if bad.any():
+                fb = np.nonzero(bad)[0]
+                fails.append((int(fb[0]) + gf0, name, 'non-finite',
+                              '%s matrix/colour non-finite on %d drawn frame(s)' % (side, len(fb))))
+
+    # --- every rendered v6 key present in range: judged, mapped, or declared replaced
+    declared_gen = set()
+    for v6name, genname in built.items():
+        declared_gen.add(genname)
+    for v6name, gens in replaced.items():
+        declared_gen.update(gens)
+    for name, ri in ref_keys.items():
+        if rh['types'][name] not in RENDERED:
+            continue
+        pres_frames = [f for f in frames if rdrawn[f - rf0, ri]]
+        if not pres_frames:
+            continue
+        if name in replaced:
+            for gn in replaced[name]:
+                if gn not in gen_keys:
+                    fails.append((pres_frames[0], name, 'replacement-missing', gn))
+            continue
+        genname = built.get(name, name)
+        if genname not in gen_keys:
+            fails.append((pres_frames[0], name, 'missing-in-gen', genname)); continue
+        gi = gen_keys[genname]
+        for f in frames:
+            rp = present(rh, r, f, ri); gp = present(gh, g, f, gi)
+            judged['presence'] += 1
+            if rp != gp:
+                # presence may differ only where a declared entry covers this object+frame
+                covered = any(name in e['objects'] and _span(e, f) for e in decl['differences'])
+                if not covered:
+                    fails.append((f, name, 'presence', 'ref %s gen %s' % (rp, gp)))
+                continue
+            if not rp:
+                continue
+            if name in leader_objects:
+                judged['leader'] = judged.get('leader', 0) + 1
+                why = leader_fail(f, name)
+                if why:
+                    fails.append((f, name, 'leader-ends', why))
+            elif name in sign_objects:
+                judged['sign'] = judged.get('sign', 0) + 1
+                if not (g['mw'][gidx(f), gi][1, 3] > 3.5):   # at the back of the workshop, drawn
+                    fails.append((f, name, 'sign-place', 'y=%.3f' % g['mw'][gidx(f), gi][1, 3]))
+            elif name in head_entries and genname in gen_keys and _span(head_entries[name], f):
+                judged['head_geometry'] += 1
+                why = head_geometry_fail(f, name, genname)
+                if why:
+                    fails.append((f, name, 'head-geometry', why))
+            else:
+                judged['matrix'] += 1
+                e = err(np.abs(g['mw'][gidx(f), gi] - r['mw'][ridx(f), ri]).max())
+                if e > TOL:
+                    fails.append((f, name, 'matrix', 'err %.3e' % e))
+            judged['colour'] += 1
+            ce = err(np.abs(g['col'][gidx(f), gi] - r['col'][ridx(f), ri]).max())
+            if ce > COL_TOL:
+                fails.append((f, name, 'colour', 'err %.3e' % ce))
+
+    # --- every rendered GEN key present in range must be declared or in v6
+    for name, gi in gen_keys.items():
+        if gh['types'][name] not in RENDERED:
+            continue
+        if not gdrawn[:, gi].any():
+            continue
+        if name in declared_gen or name in ref_keys:
+            continue
+        fails.append((gf0, name, 'undeclared-in-gen', ''))
+
+    # --- camera in pixels: project reference origins through both cameras
+    cam = rh['camera_key']
+    gcam = gh.get('camera_key_exact') or cam   # the scene camera's own row (a linked set may carry a same-named rest camera first)
+    rcam = rh.get('camera_key_exact') or cam
+    if gcam in gen_keys and rcam in ref_keys:
+        res = rh.get('res') or [1280, 720]
+        lens_r = _chan(rh, r, cam + '|lens'); lens_g = _chan(gh, g, cam + '|lens')
+        worst = (0.0, None)
+        sample = [n for n, i in ref_keys.items() if rh['types'][n] in RENDERED]
+        for f in frames:
+            for name in sample[::37]:   # deterministic spread of reference points
+                if not present(rh, r, f, ref_keys[name]):
+                    continue
+                p = r['mw'][ridx(f), ref_keys[name]][:3, 3]
+                pr = _project(p, r['mw'][ridx(f), ref_keys[rcam]], lens_r, f, rf0, res)
+                pg = _project(p, g['mw'][gidx(f), gen_keys[gcam]], lens_g, f, gf0, res)
+                if pr is None or pg is None:
+                    continue
+                judged['camera_px'] += 1
+                d = err(np.linalg.norm(np.array(pr) - np.array(pg)))
+                if d > worst[0]:
+                    worst = (d, (f, name))
+        if worst[0] > CAM_PX:
+            fails.append((worst[1][0], cam, 'camera-px', '%.4f px at %s' % (worst[0], worst[1][1])))
+        cam_worst = worst[0] if math.isfinite(worst[0]) else 1e30
+    else:
+        cam_worst = None
+        fails.append((gf0, cam, 'camera-missing', ''))
+
+    verdict = 'PASS' if not fails else 'FAIL'
+    proof = {'job': 'U3-COMPARE', 'verdict': verdict, 'n_fails': int(len(fails)),
+             'frames': [gf0, gf1], 'gen_sha256': gh.get('sha256_before'),
+             'ref_source_sha256': rh.get('sha256_before'), 'judged': judged,
+             'camera_worst_px': cam_worst,
+             'fails': [list(x) for x in fails[:200]]}
+    with open(a.out, 'w') as fh:
+        json.dump(proof, fh, indent=1)
+    print('U3-COMPARE', verdict, 'fails', len(fails), 'frames', gf0, gf1, 'judged', judged,
+          'camera worst px', cam_worst)
+    for x in fails[:30]:
+        print(' FAIL', x)
+    return 0 if verdict == 'PASS' else 1
+
+
+def _span(entry, f):
+    s = entry.get('span', '')
+    try:
+        lo, hi = s.split('-'); return int(lo) <= f <= int(hi)
+    except Exception:
+        return False
+
+
+def _chan(h, d, name):
+    return None
+
+
+def _project(p, cam_mw, lens, f, f0, res):
+    if not (np.isfinite(p).all() and np.isfinite(cam_mw).all()):
+        return (float('nan'), float('nan'))   # judged as inf px error, never skipped
+    C = np.vstack([cam_mw, [0, 0, 0, 1]])
+    q = np.linalg.inv(C) @ np.append(p, 1.0)
+    if q[2] >= -0.1:
+        return None
+    # 35 mm lens, 36 mm sensor (spec camera data); focal in px
+    focal = 35.0 / 36.0 * res[0]
+    x = res[0] / 2.0 + focal * q[0] / -q[2]
+    y = res[1] / 2.0 - focal * q[1] / -q[2]
+    if abs(x - res[0] / 2.0) > res[0] / 2.0 + 100 or abs(y - res[1] / 2.0) > res[1] / 2.0 + 100:
+        return None
+    return (x, y)
+
+
+if __name__ == '__main__':
+    sys.exit(main())

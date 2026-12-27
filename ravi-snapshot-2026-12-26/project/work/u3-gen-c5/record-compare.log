@@ -1,0 +1,3 @@
+cpulock: normal waited 4.8s
+U3-COMPARE PASS fails 0 frames 2919 3491 judged {'matrix': 455227, 'presence': 489342, 'colour': 470698, 'head_geometry': 6876, 'camera_px': 6402, 'finite': 964316, 'removed': 2, 'boat_arrow': 6876, 'leader': 1719} camera worst px 3.553679504659075e-05
+FILM CHECK u3 c05 every-frame-compare: PASS (rc 0)

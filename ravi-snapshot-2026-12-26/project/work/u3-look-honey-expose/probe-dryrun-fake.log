@@ -1,0 +1,9 @@
+Map | canoe | head honey W4b Body linked True from Look colour | Body|0 ShaderNodeCombineColor
+Map | canoe | head honey W4b Bounce linked True from Look colour | Bounce|0 ShaderNodeCombineColor
+Map | galleon | line | glow W3 Body linked True from Look colour | Body|0 ShaderNodeCombineColor
+Map | galleon | line | glow W3 Bounce linked True from Look colour | Bounce|0 ShaderNodeCombineColor
+Map | canoe | head honey W4b Body [0, 1, 2]
+Map | canoe | head honey W4b Bounce [0, 1, 2]
+Map | galleon | line | glow W3 Body [0, 1, 2]
+Map | galleon | line | glow W3 Bounce [0, 1, 2]
+ENSURE OK

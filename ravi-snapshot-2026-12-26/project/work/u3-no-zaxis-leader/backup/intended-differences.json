@@ -1,0 +1,353 @@
+{
+ "what": "Every intended difference between Unit 3 GEN spec and v6, as data. Round-trip/compare allow a difference only where listed, and JUDGE each listed span (Unit 2 compare lesson).",
+ "_status": "filled U3-SPEC-FILL Dec 25 2026 from accepted v6 dump (check_dump PASS, 4084 frames); owned TODO rows name their job",
+ "differences": [
+  {
+   "id": "axis-head-size-lift",
+   "pattern": "P1",
+   "status": "declared (skeleton)",
+   "what": "EARLIER/RECENT heads built once from head_dims; whole arrow lifted to tray_z+base_r",
+   "span": "451-641",
+   "objects": [
+    "Arrowhead",
+    "Arrowhead.001"
+   ],
+   "proof": "per drawn frame: draw-on scales (axial q, cross-section p) equal v6's basis scales; shaft length = (length-head_len)*q; head base on rod axis at shaft end; cone tip at tail+length*q; cone min z - tray z >= -1e-4; settled (q=p=1) head length/shaft_d = 8.5, base = 0.80*head_len",
+   "known_bad": "v6 0.268x0.24 head sunk ~0.10 u fails both",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "boat-head-lift",
+   "pattern": "P2",
+   "status": "declared (skeleton)",
+   "what": "every map arrow seated: axis z = tray_z + own base_r (rod+head together)",
+   "span": "1376-4084",
+   "objects": [
+    "Arrowhead.002",
+    "Arrowhead.003",
+    "Arrowhead.004",
+    "Arrowhead.005",
+    "Arrowhead.006",
+    "Arrowhead.007",
+    "Arrowhead.008",
+    "Arrowhead.009",
+    "Arrowhead.010",
+    "Arrowhead.011",
+    "Arrowhead.012",
+    "Arrowhead.013"
+   ],
+   "proof": "min z >= tray every frame for every Arrowhead* on the tray",
+   "known_bad": "v6 dips 0.024 u",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "tether-live-anchor",
+   "pattern": "P3",
+   "status": "declared (skeleton)",
+   "what": "B035 copper line and houseboat leader end follow their words via Stretch To, no keys",
+   "span": "2561-4084",
+   "objects": [
+    "B035 | Copper line",
+    "Leader thread | houseboat"
+   ],
+   "proof": "per frame |line end - word attach point| <= 1e-4",
+   "known_bad": "v6 0.24 u off at f3757 pre-retime",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "thread-shadows-off",
+   "pattern": "P4",
+   "status": "declared (skeleton)",
+   "what": "visible_shadow False on every leader/tether/thread annotation",
+   "span": "1-4084",
+   "objects": [
+    "B035 | Copper line",
+    "Leader thread | carrack",
+    "Leader thread | houseboat",
+    "Leader | carrack",
+    "Leader | galleon",
+    "Leader | houseboat"
+   ],
+   "proof": "dump visible_shadow false for every leader; preview shows no second line by carrack thread",
+   "known_bad": "v6 carrack/houseboat True",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "map-true-xy",
+   "pattern": "P5a",
+   "status": "declared (skeleton)",
+   "what": "boat/pin/arrow XY from story values, no camera compensation; camera may reframe",
+   "span": "1376-4084",
+   "objects": [
+    "Head | canoe",
+    "Head | carrack",
+    "Head | coracle",
+    "Head | galleon",
+    "Head | houseboat",
+    "Head | hovercraft",
+    "Head | kayak",
+    "Head | longship",
+    "Head | runabout",
+    "Head | speedboat",
+    "Head | trireme",
+    "Head | yacht",
+    "Vector | canoe",
+    "Vector | carrack",
+    "Vector | coracle",
+    "Vector | galleon",
+    "Vector | houseboat",
+    "Vector | hovercraft",
+    "Vector | kayak",
+    "Vector | longship",
+    "Vector | runabout",
+    "Vector | speedboat",
+    "Vector | trireme",
+    "Vector | yacht"
+   ],
+   "proof": "builder placement has no camera input; story-equal arrows equal world length +-1e-4",
+   "known_bad": "v6 radial() XY",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "print-world",
+   "pattern": "P5b",
+   "status": "declared (skeleton)",
+   "what": "B033 print is a world object at a fixed spot (default tray rim), same on-screen size at the hold",
+   "span": "2977-3046",
+   "objects": [
+    "B033 | Photograph",
+    "Photo | paper",
+    "Photo | rim"
+   ],
+   "proof": "print not parented to camera; on-screen box at hold ~256x144 px",
+   "known_bad": "v6 print parented to camera at depth 4",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "arrow-world-size",
+   "pattern": "P5c",
+   "status": "declared (skeleton)",
+   "what": "all arrows fixed world sizes; no per-frame camera-derived scale",
+   "span": "451-4084",
+   "objects": [
+    "Arrowhead",
+    "Arrowhead.001",
+    "Arrowhead.002",
+    "Arrowhead.003",
+    "Arrowhead.004",
+    "Arrowhead.005",
+    "Arrowhead.006",
+    "Arrowhead.007",
+    "Arrowhead.008",
+    "Arrowhead.009",
+    "Arrowhead.010",
+    "Arrowhead.011",
+    "Arrowhead.012",
+    "Arrowhead.013",
+    "B016 | arrowhead",
+    "B016 | arrowhead.001",
+    "B016 | arrowhead.002"
+   ],
+   "proof": "zero animated scale channels on heads/shafts except declared world-overlap episodes; world dims constant",
+   "known_bad": "v6 per-frame scale channels",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "workshop-sign-linked",
+   "pattern": "W2",
+   "status": "declared (U3-GEN-BUILD Dec 25 2026, from AUDIT-U3-METHOD-2)",
+   "what": "workshop set + LANGUAGE MODELS sign from the linked kit/workshop_set.blend at the back of the workshop; v6 carried a local duplicate scaled 1e-4 (not drawn). GEN sign is drawn (Hadi: the sign never disappears).",
+   "span": "1-4084",
+   "objects": [
+    "Models | base",
+    "Models | base.001",
+    "Models | body",
+    "Models | brass pin",
+    "Models | brass pin.001",
+    "Models | fine keyline",
+    "Models | inset",
+    "B007 | LANGUAGE MODELS",
+    "B007 | LANGUAGE MODELS#2"
+   ],
+   "proof": "drawn in GEN every frame at the back of the workshop (world y > 3.5); v6 same keys scale 1e-4, not drawn",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "emphasis-on-word",
+   "status": "declared (AUDIT-U3-METHOD-2 Dec 25 2026; rows U3-45, U3-48, U3-57)",
+   "what": "emphasis lands on its spoken word within ~0.5 s (SIZE pulse, size drop/EARLIER pulse, flash+shutter onto 'keep')",
+   "span": "1-4084",
+   "objects": [],
+   "proof": "audit rows U3-45/U3-48/U3-57 in unit3-build/method_audit.json",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "exit-shrink-14f",
+   "status": "declared (AUDIT-U3-METHOD-2 Dec 25 2026; rows U3-02, U3-03, U3-12, U3-20, U3-49, U3-63)",
+   "what": "16-22 f exits become the kit 14-frame shrink, same family as across the Unit 2 join",
+   "span": "1-4084",
+   "objects": [],
+   "proof": "audit rows in unit3-build/method_audit.json",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "text-face-constraint",
+   "status": "declared (AUDIT-U3-METHOD-2 Dec 25 2026; rows U3-05, U3-08, U3-33, U3-67)",
+   "what": "text faces camera by rotation-only constraint, not baked rotation keys (158 keys 84-1375 in v6)",
+   "span": "1-4084",
+   "objects": [],
+   "proof": "audit rows in unit3-build/method_audit.json",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "leader-rig-ends",
+   "pattern": "P3/P4",
+   "status": "declared (U3-GEN-BUILD Dec 25 2026)",
+   "what": "leaders are kit Stretch-To rigs between tether empties on their anchor objects; v6 keyed the line object itself. The line's matrix differs by construction; what must match is where the line sits: start = from-anchor point, end = to-anchor point, radius = declared.",
+   "span": "1-4084",
+   "objects": [
+    "Leader | galleon"
+   ],
+   "proof": "per drawn frame: line start/end within 2e-3 of the anchor points (anchor world matrix @ declared local, from leaders.json); cross-section radius within 5% of declared",
+   "compare": "judged, never exempted"
+  }
+ ],
+ "also_carried_not_counted": [
+  "renderer: fast compositor -> full Cycles (render.json intended)",
+  "sign from linked workshop_set (sets.json)",
+  "hide_render presence instead of 1e-4 scale (u3-hide-render.json)",
+  "fades via kit/fades.py (fades.json)"
+ ],
+ "built_names": {
+  "Arrowhead": "Arrowhead | B023 EARLIER",
+  "Arrowhead.001": "Arrowhead | B023 RECENT",
+  "_note": "v6 name -> GEN name for kit-rebuilt objects judged against the v6 object they replace (U3-GEN-BUILD Dec 25 2026). Boat arrowheads Arrowhead.002-.013 map to Arrowhead | <boat> when the boats map builds (chunk C3+); declared then, by the job that builds them."
+ },
+ "replaced_by": {
+  "History division": [
+   "Origin grid | Grid \u2022 size and history",
+   "GridZ | spindle"
+  ],
+  "History division.001": [
+   "Origin grid | Grid \u2022 size and history",
+   "GridZ | spindle"
+  ],
+  "History division.002": [
+   "Origin grid | Grid \u2022 size and history",
+   "GridZ | spindle"
+  ],
+  "History division.003": [
+   "Origin grid | Grid \u2022 size and history",
+   "GridZ | spindle"
+  ],
+  "History division.004": [
+   "Origin grid | Grid \u2022 size and history",
+   "GridZ | spindle"
+  ],
+  "History division.005": [
+   "Origin grid | Grid \u2022 size and history",
+   "GridZ | spindle"
+  ],
+  "History division.006": [
+   "Origin grid | Grid \u2022 size and history",
+   "GridZ | spindle"
+  ],
+  "History division.007": [
+   "Origin grid | Grid \u2022 size and history",
+   "GridZ | spindle"
+  ],
+  "History division.008": [
+   "Origin grid | Grid \u2022 size and history",
+   "GridZ | spindle"
+  ],
+  "History division.009": [
+   "Origin grid | Grid \u2022 size and history",
+   "GridZ | spindle"
+  ],
+  "Major axis": [
+   "Origin grid | Grid \u2022 size and history",
+   "GridZ | spindle"
+  ],
+  "Major axis.001": [
+   "Origin grid | Grid \u2022 size and history",
+   "GridZ | spindle"
+  ],
+  "Size division": [
+   "Origin grid | Grid \u2022 size and history",
+   "GridZ | spindle"
+  ],
+  "Size division.001": [
+   "Origin grid | Grid \u2022 size and history",
+   "GridZ | spindle"
+  ],
+  "Size division.002": [
+   "Origin grid | Grid \u2022 size and history",
+   "GridZ | spindle"
+  ],
+  "Size division.003": [
+   "Origin grid | Grid \u2022 size and history",
+   "GridZ | spindle"
+  ],
+  "Size division.004": [
+   "Origin grid | Grid \u2022 size and history",
+   "GridZ | spindle"
+  ],
+  "Size division.005": [
+   "Origin grid | Grid \u2022 size and history",
+   "GridZ | spindle"
+  ],
+  "Size division.006": [
+   "Origin grid | Grid \u2022 size and history",
+   "GridZ | spindle"
+  ],
+  "Size division.007": [
+   "Origin grid | Grid \u2022 size and history",
+   "GridZ | spindle"
+  ],
+  "Size division.008": [
+   "Origin grid | Grid \u2022 size and history",
+   "GridZ | spindle"
+  ],
+  "Size division.009": [
+   "Origin grid | Grid \u2022 size and history",
+   "GridZ | spindle"
+  ],
+  "Size division.010": [
+   "Origin grid | Grid \u2022 size and history",
+   "GridZ | spindle"
+  ],
+  "Size division.011": [
+   "Origin grid | Grid \u2022 size and history",
+   "GridZ | spindle"
+  ],
+  "Size division.012": [
+   "Origin grid | Grid \u2022 size and history",
+   "GridZ | spindle"
+  ],
+  "Size division.013": [
+   "Origin grid | Grid \u2022 size and history",
+   "GridZ | spindle"
+  ],
+  "Size division.014": [
+   "Origin grid | Grid \u2022 size and history",
+   "GridZ | spindle"
+  ],
+  "Size division.015": [
+   "Origin grid | Grid \u2022 size and history",
+   "GridZ | spindle"
+  ],
+  "History cue": [
+   "Rod | B023 EARLIER"
+  ],
+  "History cue.001": [
+   "Rod | B023 RECENT"
+  ],
+  "_note": "v6 rendered keys the GEN build replaces with kit objects (master grid instance; history rods; the two hub porcelain pins at (0.1,-0.58,0.132/0.148) replaced by the kit Hub | tray empty at hub height 0.1442). Each replacement must exist in GEN; the v6 key is not matrix-judged.",
+  "Porcelain pin.032": [
+   "Hub | tray"
+  ],
+  "Porcelain pin.033": [
+   "Hub | tray"
+  ]
+ }
+}
