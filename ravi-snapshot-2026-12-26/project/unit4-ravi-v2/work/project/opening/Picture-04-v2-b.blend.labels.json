@@ -1,0 +1,815 @@
+{
+ "log": [
+  {
+   "boat": "canoe",
+   "ppu": 269.5,
+   "cap_px": 20,
+   "card_w": 0.438,
+   "old_card_w": 0.413
+  },
+  {
+   "boat": "carrack",
+   "ppu": 269.5,
+   "cap_px": 20,
+   "card_w": 0.514,
+   "old_card_w": 0.494
+  },
+  {
+   "boat": "coracle",
+   "ppu": 269.5,
+   "cap_px": 20,
+   "card_w": 0.497,
+   "old_card_w": 0.491
+  },
+  {
+   "boat": "cutter",
+   "ppu": 269.5,
+   "cap_px": 20,
+   "card_w": 0.457,
+   "old_card_w": 0.462
+  },
+  {
+   "boat": "galleon",
+   "ppu": 269.5,
+   "cap_px": 20,
+   "card_w": 0.497,
+   "old_card_w": 0.518
+  },
+  {
+   "boat": "houseboat",
+   "ppu": 269.5,
+   "cap_px": 20,
+   "card_w": 0.63,
+   "old_card_w": 0.594
+  },
+  {
+   "boat": "hovercraft",
+   "ppu": 269.5,
+   "cap_px": 20,
+   "card_w": 0.643,
+   "old_card_w": 0.599
+  },
+  {
+   "boat": "kayak",
+   "ppu": 269.5,
+   "cap_px": 20,
+   "card_w": 0.44,
+   "old_card_w": 0.409
+  },
+  {
+   "boat": "longship",
+   "ppu": 269.5,
+   "cap_px": 20,
+   "card_w": 0.556,
+   "old_card_w": 0.554
+  },
+  {
+   "boat": "runabout",
+   "ppu": 269.5,
+   "cap_px": 20,
+   "card_w": 0.587,
+   "old_card_w": 0.574
+  },
+  {
+   "boat": "speedboat",
+   "ppu": 269.5,
+   "cap_px": 20,
+   "card_w": 0.622,
+   "old_card_w": 0.519
+  },
+  {
+   "boat": "trireme",
+   "ppu": 269.5,
+   "cap_px": 20,
+   "card_w": 0.52,
+   "old_card_w": 0.492
+  },
+  {
+   "boat": "yacht",
+   "ppu": 269.5,
+   "cap_px": 20,
+   "card_w": 0.43,
+   "old_card_w": 0.442
+  },
+  {
+   "axis": "SIZE",
+   "frame": 1,
+   "old_cap_px": 16.3,
+   "k": 0.981,
+   "colour": "#00595B"
+  },
+  {
+   "axis": "EARLIER",
+   "frame": 1,
+   "old_cap_px": 13.5,
+   "k": 1.186,
+   "colour": "#132B39"
+  },
+  {
+   "axis": "RECENT",
+   "frame": 1,
+   "old_cap_px": 19.2,
+   "k": 0.835,
+   "colour": "#132B39"
+  },
+  {
+   "axis": "SPEED",
+   "frame": 300,
+   "old_cap_px": 19.5,
+   "k": 0.82,
+   "colour": "#085353"
+  },
+  {
+   "axis": "SMALLER",
+   "k": 1.126
+  }
+ ],
+ "mapping": [
+  [
+   "canoe",
+   "ink",
+   6
+  ],
+  [
+   "canoe",
+   "tablet",
+   6
+  ],
+  [
+   "canoe",
+   "edge",
+   6
+  ],
+  [
+   "canoe",
+   "line",
+   6
+  ],
+  [
+   "carrack",
+   "ink",
+   6
+  ],
+  [
+   "carrack",
+   "tablet",
+   6
+  ],
+  [
+   "carrack",
+   "edge",
+   6
+  ],
+  [
+   "carrack",
+   "line",
+   6
+  ],
+  [
+   "coracle",
+   "ink",
+   6
+  ],
+  [
+   "coracle",
+   "tablet",
+   6
+  ],
+  [
+   "coracle",
+   "edge",
+   6
+  ],
+  [
+   "coracle",
+   "line",
+   6
+  ],
+  [
+   "cutter",
+   "ink",
+   6
+  ],
+  [
+   "cutter",
+   "tablet",
+   6
+  ],
+  [
+   "cutter",
+   "edge",
+   6
+  ],
+  [
+   "cutter",
+   "line",
+   6
+  ],
+  [
+   "cutter",
+   "line | glow C6",
+   6
+  ],
+  [
+   "galleon",
+   "ink",
+   6
+  ],
+  [
+   "galleon",
+   "tablet",
+   6
+  ],
+  [
+   "galleon",
+   "edge",
+   6
+  ],
+  [
+   "galleon",
+   "line",
+   6
+  ],
+  [
+   "houseboat",
+   "ink",
+   6
+  ],
+  [
+   "houseboat",
+   "tablet",
+   6
+  ],
+  [
+   "houseboat",
+   "edge",
+   6
+  ],
+  [
+   "houseboat",
+   "line",
+   6
+  ],
+  [
+   "houseboat",
+   "line | glow C6",
+   6
+  ],
+  [
+   "hovercraft",
+   "ink",
+   6
+  ],
+  [
+   "hovercraft",
+   "tablet",
+   6
+  ],
+  [
+   "hovercraft",
+   "edge",
+   6
+  ],
+  [
+   "hovercraft",
+   "line",
+   6
+  ],
+  [
+   "kayak",
+   "ink",
+   6
+  ],
+  [
+   "kayak",
+   "tablet",
+   6
+  ],
+  [
+   "kayak",
+   "edge",
+   6
+  ],
+  [
+   "kayak",
+   "line",
+   6
+  ],
+  [
+   "longship",
+   "ink",
+   6
+  ],
+  [
+   "longship",
+   "tablet",
+   6
+  ],
+  [
+   "longship",
+   "edge",
+   6
+  ],
+  [
+   "longship",
+   "line",
+   6
+  ],
+  [
+   "runabout",
+   "ink",
+   6
+  ],
+  [
+   "runabout",
+   "tablet",
+   6
+  ],
+  [
+   "runabout",
+   "edge",
+   6
+  ],
+  [
+   "runabout",
+   "line",
+   6
+  ],
+  [
+   "speedboat",
+   "ink",
+   6
+  ],
+  [
+   "speedboat",
+   "tablet",
+   6
+  ],
+  [
+   "speedboat",
+   "edge",
+   6
+  ],
+  [
+   "speedboat",
+   "line",
+   6
+  ],
+  [
+   "trireme",
+   "ink",
+   6
+  ],
+  [
+   "trireme",
+   "tablet",
+   6
+  ],
+  [
+   "trireme",
+   "edge",
+   6
+  ],
+  [
+   "trireme",
+   "line",
+   6
+  ],
+  [
+   "yacht",
+   "ink",
+   6
+  ],
+  [
+   "yacht",
+   "tablet",
+   6
+  ],
+  [
+   "yacht",
+   "edge",
+   6
+  ],
+  [
+   "yacht",
+   "line",
+   6
+  ]
+ ],
+ "checks": {
+  "300": {
+   "boxes": {
+    "Rim | slip": [
+     -137,
+     380,
+     2,
+     401
+    ],
+    "Rim | houseboat": [
+     728,
+     563,
+     898,
+     607
+    ],
+    "Rim | speedboat": [
+     874,
+     189,
+     1040,
+     230
+    ],
+    "SPEED | enamel": [
+     590,
+     68,
+     690,
+     103
+    ]
+   },
+   "tight": []
+  },
+  "528": {
+   "boxes": {
+    "Rim | slip": [
+     -137,
+     380,
+     2,
+     401
+    ],
+    "Rim | houseboat": [
+     727,
+     573,
+     897,
+     617
+    ],
+    "Rim | speedboat": [
+     862,
+     117,
+     1027,
+     159
+    ]
+   },
+   "tight": []
+  },
+  "700": {
+   "boxes": {
+    "Rim | slip": [
+     -137,
+     380,
+     2,
+     401
+    ],
+    "Rim | houseboat": [
+     636,
+     539,
+     812,
+     584
+    ],
+    "Rim | speedboat": [
+     723,
+     105,
+     895,
+     149
+    ],
+    "02 | enamel": [
+     127,
+     40,
+     193,
+     85
+    ],
+    "Rim | galleon": [
+     954,
+     256,
+     1061,
+     289
+    ],
+    "Rim | yacht": [
+     993,
+     323,
+     1086,
+     356
+    ],
+    "Rim | runabout": [
+     203,
+     453,
+     329,
+     487
+    ],
+    "Rim | canoe": [
+     295,
+     261,
+     390,
+     295
+    ],
+    "Rim | kayak": [
+     351,
+     196,
+     446,
+     230
+    ],
+    "Rim | coracle": [
+     256,
+     380,
+     363,
+     413
+    ],
+    "Rim | longship": [
+     428,
+     120,
+     547,
+     154
+    ],
+    "Rim | trireme": [
+     750,
+     424,
+     862,
+     458
+    ],
+    "Rim | carrack": [
+     865,
+     170,
+     976,
+     204
+    ],
+    "Rim | hovercraft": [
+     941,
+     399,
+     1079,
+     433
+    ],
+    "Rim | cutter": [
+     777,
+     483,
+     877,
+     518
+    ]
+   },
+   "tight": []
+  },
+  "1095": {
+   "boxes": {
+    "Rim | slip": [
+     -137,
+     380,
+     2,
+     401
+    ],
+    "Rim | houseboat": [
+     636,
+     539,
+     812,
+     584
+    ],
+    "Rim | speedboat": [
+     723,
+     105,
+     895,
+     149
+    ],
+    "Rim | galleon": [
+     954,
+     256,
+     1061,
+     289
+    ],
+    "Rim | yacht": [
+     993,
+     323,
+     1086,
+     356
+    ],
+    "Rim | runabout": [
+     203,
+     453,
+     329,
+     487
+    ],
+    "Rim | canoe": [
+     295,
+     261,
+     390,
+     295
+    ],
+    "Rim | kayak": [
+     351,
+     196,
+     446,
+     230
+    ],
+    "Rim | coracle": [
+     256,
+     380,
+     363,
+     413
+    ],
+    "Rim | longship": [
+     428,
+     120,
+     547,
+     154
+    ],
+    "Rim | trireme": [
+     750,
+     424,
+     862,
+     458
+    ],
+    "Rim | carrack": [
+     865,
+     170,
+     976,
+     204
+    ],
+    "Rim | hovercraft": [
+     941,
+     399,
+     1079,
+     433
+    ],
+    "Rim | cutter": [
+     777,
+     483,
+     877,
+     518
+    ]
+   },
+   "tight": []
+  },
+  "1216": {
+   "boxes": {
+    "Rim | slip": [
+     -137,
+     380,
+     2,
+     401
+    ],
+    "Rim | houseboat": [
+     636,
+     539,
+     812,
+     584
+    ],
+    "Rim | speedboat": [
+     723,
+     105,
+     895,
+     149
+    ],
+    "Rim | galleon": [
+     954,
+     256,
+     1061,
+     289
+    ],
+    "Rim | yacht": [
+     993,
+     323,
+     1086,
+     356
+    ],
+    "Rim | runabout": [
+     203,
+     453,
+     329,
+     487
+    ],
+    "Rim | canoe": [
+     295,
+     261,
+     390,
+     295
+    ],
+    "Rim | kayak": [
+     351,
+     196,
+     446,
+     230
+    ],
+    "Rim | coracle": [
+     256,
+     380,
+     363,
+     413
+    ],
+    "Rim | longship": [
+     428,
+     120,
+     547,
+     154
+    ],
+    "Rim | trireme": [
+     750,
+     424,
+     862,
+     458
+    ],
+    "Rim | carrack": [
+     865,
+     170,
+     976,
+     204
+    ],
+    "Rim | hovercraft": [
+     941,
+     399,
+     1079,
+     433
+    ],
+    "Rim | cutter": [
+     777,
+     483,
+     877,
+     518
+    ]
+   },
+   "tight": []
+  },
+  "1530": {
+   "boxes": {
+    "Rim | slip": [
+     -137,
+     380,
+     2,
+     401
+    ],
+    "Rim | houseboat": [
+     636,
+     539,
+     812,
+     584
+    ],
+    "Rim | speedboat": [
+     723,
+     105,
+     895,
+     149
+    ],
+    "Rim | galleon": [
+     954,
+     256,
+     1061,
+     289
+    ],
+    "Rim | yacht": [
+     993,
+     323,
+     1086,
+     356
+    ],
+    "Rim | runabout": [
+     203,
+     453,
+     329,
+     487
+    ],
+    "Rim | canoe": [
+     295,
+     261,
+     390,
+     295
+    ],
+    "Rim | kayak": [
+     351,
+     196,
+     446,
+     230
+    ],
+    "Rim | coracle": [
+     256,
+     380,
+     363,
+     413
+    ],
+    "Rim | longship": [
+     428,
+     120,
+     547,
+     154
+    ],
+    "Rim | trireme": [
+     750,
+     424,
+     862,
+     458
+    ],
+    "Rim | carrack": [
+     865,
+     170,
+     976,
+     204
+    ],
+    "Rim | hovercraft": [
+     941,
+     399,
+     1079,
+     433
+    ],
+    "Rim | cutter": [
+     777,
+     483,
+     877,
+     518
+    ]
+   },
+   "tight": []
+  }
+ }
+}

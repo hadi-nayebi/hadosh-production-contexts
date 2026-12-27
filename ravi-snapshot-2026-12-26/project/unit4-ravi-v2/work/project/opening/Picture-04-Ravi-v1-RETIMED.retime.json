@@ -1,0 +1,151 @@
+{
+ "src": "/home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v1/work/project/opening/Picture-04-Ravi-v1.blend",
+ "dst": "/home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v1/work/project/opening/Picture-04-Ravi-v1-RETIMED.blend",
+ "scene": "04 \u2022 A third number",
+ "pauses": [
+  [
+   318,
+   10
+  ],
+  [
+   655,
+   -27
+  ],
+  [
+   760,
+   8
+  ],
+  [
+   1160,
+   9
+  ],
+  [
+   1263,
+   -9
+  ],
+  [
+   1506,
+   17
+  ],
+  [
+   1777,
+   20
+  ]
+ ],
+ "old_frames": 1900,
+ "new_frames": 1928,
+ "actions_made_local": 0,
+ "curves": 1619,
+ "fractional_keys": 6,
+ "segments_baked": 12,
+ "keys_moved": 24007,
+ "keys_removed_in_dropped_frames": 54,
+ "markers": [
+  [
+   "B036",
+   1,
+   1
+  ],
+  [
+   "B037",
+   141,
+   141
+  ],
+  [
+   "B038",
+   323,
+   333
+  ],
+  [
+   "B039",
+   508,
+   518
+  ],
+  [
+   "B040",
+   686,
+   669
+  ],
+  [
+   "B041",
+   779,
+   770
+  ],
+  [
+   "B042",
+   902,
+   893
+  ],
+  [
+   "B043",
+   985,
+   976
+  ],
+  [
+   "B044",
+   1149,
+   1140
+  ],
+  [
+   "B045",
+   1337,
+   1320
+  ],
+  [
+   "B046",
+   1516,
+   1516
+  ],
+  [
+   "B047",
+   1621,
+   1621
+  ],
+  [
+   "B048",
+   1788,
+   1808
+  ]
+ ],
+ "retime_property": {
+  "orig_frames": 1908,
+  "pauses": [
+   [
+    318,
+    10
+   ],
+   [
+    655,
+    -27
+   ],
+   [
+    760,
+    8
+   ],
+   [
+    1160,
+    9
+   ],
+   [
+    1272,
+    -9
+   ],
+   [
+    1272,
+    -8
+   ],
+   [
+    1514,
+    17
+   ],
+   [
+    1785,
+    20
+   ]
+  ]
+ },
+ "max_rel_error": 2.3116785791666903e-06,
+ "curve_mismatches": 0,
+ "mismatch_examples": [],
+ "seconds": 7.4
+}

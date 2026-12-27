@@ -1,0 +1,17 @@
+# Diff Unit 4 f1 vs Unit 3 last frame in card/readout regions. python3 join_diff.py U3.png U4.png OUT.json
+import sys, json, numpy as np
+from PIL import Image
+a=np.asarray(Image.open(sys.argv[1]).convert('RGB')).astype(int); b=np.asarray(Image.open(sys.argv[2]).convert('RGB')).astype(int)
+d=np.abs(a-b).mean(2)
+cards=json.load(open('review/cards-join.json'))
+R={}
+for c in cards:
+    x,y=c['u3_centre']; w=c['u3_w']+40
+    R[c['boat']]=(int(x-w/2),int(y-24),int(x+w/2),int(y+24))
+R.update({'readout':(725,585,885,640),'SMALLER':(230,365,335,395),'EARLIER':(570,135,710,175),'RECENT':(580,575,700,615),'SIZE':(975,340,1055,375),'heads_mid':(560,320,800,560)})
+out={k:round(float(d[y0:y1,x0:x1].mean()),2) for k,(x0,y0,x1,y1) in R.items()}
+out['_whole']=round(float(d.mean()),2)
+ys,xs=np.where(d>40); g={}
+for y,x in zip(ys,xs): g[(x//40*40,y//40*40)]=g.get((x//40*40,y//40*40),0)+1
+out["_hot"]=sorted(((int(v),[int(k[0]),int(k[1])]) for k,v in g.items()),reverse=True)[:8]
+json.dump(out,open(sys.argv[3],'w'),indent=1); print(json.dumps(out))

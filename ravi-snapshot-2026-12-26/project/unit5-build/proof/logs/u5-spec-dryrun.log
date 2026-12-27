@@ -1,0 +1,18 @@
+DRYRUN /home/hatch/workspace/projects/section-zero-blender/unit5-build/spec: FAIL
+  L0_render      ok
+  L1_sets        ok
+  L2_assets      GAP: KeyError: 'U5 | props not in /home/hatch/workspace/projects/section-zero-blender/unit5-build/assets/u5_props.blend'  [dryrun_build.py:1745 <lambda> <- build_unit.py:194 L2_assets <- asset_place.py:37 link_collection]
+  L3_desk_words  ok
+  L2c_arrows     ok
+  L4_anim        ASSERT (cascade): no single editable object 'Amber • CRT phosphor' (0): []  [dryrun_build.py:1748 <lambda> <- build_unit.py:349 L4_anim <- build_unit.py:80 local_obj]
+  L4b_hide       ASSERT (cascade): no single editable object 'Amber • CRT phosphor' (0): []  [build_unit.py:422 L4b_hide <- build_unit.py:397 hide_carrier <- build_unit.py:80 local_obj]
+  L5_look        ok
+  L5b_fades      ok
+  L6_camera      ERROR (cascade): AttributeError: 'str' object has no attribute 'get'  [build_unit.py:683 L6_camera <- rigs.py:130 camera_dolly_rig <- check_expect.py:1462 camera_rig_objects]
+  L6b_rigs       ok
+  L6d_camera_children ok
+  L6c_grid       ERROR (cascade): AttributeError: 'NoneType' object has no attribute 'data'  [arrow_layer.py:1438 layer_grid <- arrow_layer.py:1338 build_grids <- grid_asset.py:685 place]
+  L7_sound       ok
+  spec paths dereferenced: 415
+  census assets     unit5-build/assets/u5_props.blend objects=0 materials=0 collections=0 ERROR library file missing: /home/hatch/workspace/projects/section-zero-blender/unit5-build/assets/u5_props.blend ([Errno 2] No such file or directory: '/home/hatch/workspace/projects/section-zero-blender/unit5-build/assets/u5_props.blend')
+rc=1

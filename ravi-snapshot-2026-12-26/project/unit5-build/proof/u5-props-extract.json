@@ -1,0 +1,256 @@
+{
+ "job": "U5-PROPS-LIB",
+ "source": "/home/hatch/workspace/projects/section-zero-blender/unit5-build/ref/u5-v7-build-ref.blend",
+ "source_sha256": "a7a5befe96f026cbc679d2b15d8162eaad75a566bf7f56b7c10139fecc625a7b",
+ "source_sha256_after": "a7a5befe96f026cbc679d2b15d8162eaad75a566bf7f56b7c10139fecc625a7b",
+ "output": "/home/hatch/workspace/projects/section-zero-blender/unit5-build/assets/u5_props.blend",
+ "output_sha256": "27ad4bcd90b6e66b31e9fb75ebcf707b4918b1c77fafeda3deb741c51cbf3dc0",
+ "kept": 152,
+ "collections": {
+  "u5_props:Amber": {
+   "collection": "U5 | Amber",
+   "kept": 1
+  },
+  "u5_props:Axis history": {
+   "collection": "U5 | Axis history",
+   "kept": 20
+  },
+  "u5_props:Axis pill history": {
+   "collection": "U5 | Axis pill history",
+   "kept": 1
+  },
+  "u5_props:Axis pill size": {
+   "collection": "U5 | Axis pill size",
+   "kept": 1
+  },
+  "u5_props:Axis pill speed": {
+   "collection": "U5 | Axis pill speed",
+   "kept": 1
+  },
+  "u5_props:Axis size": {
+   "collection": "U5 | Axis size",
+   "kept": 36
+  },
+  "u5_props:Axis speed": {
+   "collection": "U5 | Axis speed",
+   "kept": 26
+  },
+  "u5_props:Axis word history": {
+   "collection": "U5 | Axis word history",
+   "kept": 1
+  },
+  "u5_props:Axis word size": {
+   "collection": "U5 | Axis word size",
+   "kept": 1
+  },
+  "u5_props:Axis word speed": {
+   "collection": "U5 | Axis word speed",
+   "kept": 1
+  },
+  "u5_props:Distant": {
+   "collection": "U5 | Distant",
+   "kept": 2
+  },
+  "u5_props:Ending": {
+   "collection": "U5 | Ending",
+   "kept": 1
+  },
+  "u5_props:Lift": {
+   "collection": "U5 | Lift",
+   "kept": 2
+  },
+  "u5_props:Light on common": {
+   "collection": "U5 | Light on common",
+   "kept": 14
+  },
+  "u5_props:Light on mean": {
+   "collection": "U5 | Light on mean",
+   "kept": 14
+  },
+  "u5_props:Memory": {
+   "collection": "U5 | Memory",
+   "kept": 12
+  },
+  "u5_props:Name": {
+   "collection": "U5 | Name",
+   "kept": 1
+  },
+  "u5_props:Print accent": {
+   "collection": "U5 | Print accent",
+   "kept": 3
+  },
+  "u5_props:Print example cutter": {
+   "collection": "U5 | Print example cutter",
+   "kept": 1
+  },
+  "u5_props:Print example galleon": {
+   "collection": "U5 | Print example galleon",
+   "kept": 1
+  },
+  "u5_props:Print example runabout": {
+   "collection": "U5 | Print example runabout",
+   "kept": 1
+  },
+  "u5_props:Print example speedboat": {
+   "collection": "U5 | Print example speedboat",
+   "kept": 1
+  },
+  "u5_props:Print example yacht": {
+   "collection": "U5 | Print example yacht",
+   "kept": 1
+  },
+  "u5_props:Projection": {
+   "collection": "U5 | Projection",
+   "kept": 2
+  },
+  "u5_props:Root": {
+   "collection": "U5 | Root",
+   "kept": 3
+  },
+  "u5_props:Suffix": {
+   "collection": "U5 | Suffix",
+   "kept": 2
+  },
+  "u5_props:Tag": {
+   "collection": "U5 | Tag",
+   "kept": 2
+  }
+ },
+ "animated_root": {
+  "collection": "U5 | props",
+  "groups": [
+   "u5_props:Amber",
+   "u5_props:Axis history",
+   "u5_props:Axis pill history",
+   "u5_props:Axis pill size",
+   "u5_props:Axis pill speed",
+   "u5_props:Axis size",
+   "u5_props:Axis speed",
+   "u5_props:Axis word history",
+   "u5_props:Axis word size",
+   "u5_props:Axis word speed",
+   "u5_props:Distant",
+   "u5_props:Ending",
+   "u5_props:Lift",
+   "u5_props:Light on common",
+   "u5_props:Light on mean",
+   "u5_props:Memory",
+   "u5_props:Name",
+   "u5_props:Print accent",
+   "u5_props:Print example cutter",
+   "u5_props:Print example galleon",
+   "u5_props:Print example runabout",
+   "u5_props:Print example speedboat",
+   "u5_props:Print example yacht",
+   "u5_props:Projection",
+   "u5_props:Root",
+   "u5_props:Suffix",
+   "u5_props:Tag"
+  ],
+  "objects": 152
+ },
+ "parents_before": {},
+ "stripped_animdata": 754,
+ "fonts": [
+  [
+   "Bfont Regular",
+   "<builtin>",
+   "builtin"
+  ],
+  [
+   "Lora Bold",
+   "//../../work/cut13/opening/fonts/Lora_700Bold.ttf",
+   "packed"
+  ],
+  [
+   "Oswald Bold",
+   "//../../unit5-ravi-v2/flicker/f1962/assets/fonts/oswald/Oswald_700Bold.ttf",
+   "packed"
+  ],
+  [
+   "Workshop Serif Bold",
+   "//../../unit5-ravi-v2/flicker/f1962/assets/fonts/fraunces/WorkshopSerif-Bold.ttf",
+   "packed"
+  ]
+ ],
+ "fonts_copied": [],
+ "images": [
+  {
+   "name": "B033-exposure.png",
+   "filepath": "//../../unit5-ravi-v2/photos/B033-exposure-v2.png",
+   "packed": true,
+   "users": 1
+  },
+  {
+   "name": "B040-exposure.png",
+   "filepath": "//../../unit5-ravi-v2/photos/B040-exposure-v5.png",
+   "packed": true,
+   "users": 1
+  }
+ ],
+ "labels": [
+  {
+   "object": "Axis word history",
+   "body": "HISTORY",
+   "font": "Oswald Bold"
+  },
+  {
+   "object": "Axis word size",
+   "body": "SIZE",
+   "font": "Oswald Bold"
+  },
+  {
+   "object": "Axis word speed",
+   "body": "SPEED",
+   "font": "Oswald Bold"
+  },
+  {
+   "object": "Name • boatness",
+   "body": "boatness",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Root | dark",
+   "body": "dark",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Root | kind",
+   "body": "kind",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Suffix | dark",
+   "body": "ness",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Suffix | kind",
+   "body": "ness",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Tag | houseboat • lettering",
+   "body": "houseboat",
+   "font": "Lora Bold"
+  },
+  {
+   "object": "Tag | speedboat • lettering",
+   "body": "speedboat",
+   "font": "Lora Bold"
+  }
+ ],
+ "fade_properties": 152,
+ "fade_materials": {
+  "Glass • object emission": "added",
+  "Print / B033-exposure.png": "added",
+  "Print / B040-exposure.png": "added"
+ },
+ "fade_unprepared": [],
+ "excluded_materials": [
+  "Glass • object emission"
+ ],
+ "excluded_only_fake_user": [],
+ "actions_left": [],
+ "f7": "hearth/pill sizes are world-unit scale keys in spec layout/anim; pill facing constraint has no consumer in the loaded spec (layout constraints []), owner U5-CAM-RIG"
+}

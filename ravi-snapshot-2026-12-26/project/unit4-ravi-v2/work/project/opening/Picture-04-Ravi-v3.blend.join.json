@@ -1,0 +1,428 @@
+{
+ "T0": 1,
+ "sig_before": [
+  "3a78ab14eed0faf8713c3f44b52ec6a88e20669a34a91c15c706464aafd4fca4",
+  1659,
+  47668
+ ],
+ "objects": {
+  "Word | canoe": {
+   "k_ink": 0.9454,
+   "scale[0]": "offset 2 keys",
+   "scale[1]": "offset 2 keys",
+   "scale[2]": "offset 2 keys",
+   "Glaze_ratio_u4/u3": [
+    1.0,
+    1.0
+   ],
+   "Rim_ratio_u4/u3": [
+    1.0,
+    1.0
+   ]
+  },
+  "Word | carrack": {
+   "k_ink": 0.9952,
+   "location[0]": "offset 1 keys",
+   "location[1]": "offset 1 keys",
+   "scale[0]": "offset 2 keys",
+   "scale[1]": "offset 2 keys",
+   "scale[2]": "offset 2 keys",
+   "Glaze_ratio_u4/u3": [
+    1.0,
+    1.0
+   ],
+   "Rim_ratio_u4/u3": [
+    1.0,
+    1.0
+   ]
+  },
+  "Word | coracle": {
+   "k_ink": 0.9231,
+   "scale[0]": "offset 2 keys",
+   "scale[1]": "offset 2 keys",
+   "scale[2]": "offset 2 keys",
+   "Glaze_ratio_u4/u3": [
+    1.0,
+    1.0
+   ],
+   "Rim_ratio_u4/u3": [
+    1.0,
+    1.0
+   ]
+  },
+  "Word | galleon": {
+   "k_ink": 0.9703,
+   "scale[0]": "offset 2 keys",
+   "scale[1]": "offset 2 keys",
+   "scale[2]": "offset 2 keys",
+   "Glaze_ratio_u4/u3": [
+    1.0,
+    1.0
+   ],
+   "Rim_ratio_u4/u3": [
+    1.0,
+    1.0
+   ]
+  },
+  "Word | houseboat": {
+   "k_ink": 0.8498,
+   "scale[0]": "offset 4 keys",
+   "scale[1]": "offset 4 keys",
+   "scale[2]": "offset 4 keys",
+   "Glaze_ratio_u4/u3": [
+    1.0,
+    1.0
+   ],
+   "Rim_ratio_u4/u3": [
+    1.0,
+    1.0
+   ]
+  },
+  "Word | hovercraft": {
+   "k_ink": 0.8211,
+   "location[0]": "offset 1 keys",
+   "location[1]": "offset 1 keys",
+   "scale[0]": "offset 2 keys",
+   "scale[1]": "offset 2 keys",
+   "scale[2]": "offset 2 keys",
+   "Glaze_ratio_u4/u3": [
+    1.0,
+    1.0
+   ],
+   "Rim_ratio_u4/u3": [
+    1.0,
+    1.0
+   ]
+  },
+  "Word | kayak": {
+   "k_ink": 0.9692,
+   "location[0]": "offset 1 keys",
+   "location[1]": "offset 1 keys",
+   "scale[0]": "offset 2 keys",
+   "scale[1]": "offset 2 keys",
+   "scale[2]": "offset 2 keys",
+   "Glaze_ratio_u4/u3": [
+    1.0,
+    1.0
+   ],
+   "Rim_ratio_u4/u3": [
+    1.0,
+    1.0
+   ]
+  },
+  "Word | longship": {
+   "k_ink": 0.9898,
+   "location[0]": "offset 1 keys",
+   "scale[0]": "offset 2 keys",
+   "scale[1]": "offset 2 keys",
+   "scale[2]": "offset 2 keys",
+   "Glaze_ratio_u4/u3": [
+    1.0,
+    1.0
+   ],
+   "Rim_ratio_u4/u3": [
+    1.0,
+    1.0
+   ]
+  },
+  "Word | runabout": {
+   "k_ink": 0.8469,
+   "location[0]": "offset 1 keys",
+   "scale[0]": "offset 2 keys",
+   "scale[1]": "offset 2 keys",
+   "scale[2]": "offset 2 keys",
+   "Glaze_ratio_u4/u3": [
+    1.0,
+    1.0
+   ],
+   "Rim_ratio_u4/u3": [
+    1.0,
+    1.0
+   ]
+  },
+  "Word | speedboat": {
+   "k_ink": 0.8408,
+   "location[0]": "offset 4 keys",
+   "location[1]": "offset 4 keys",
+   "scale[0]": "offset 4 keys",
+   "scale[1]": "offset 4 keys",
+   "scale[2]": "offset 4 keys",
+   "Glaze_ratio_u4/u3": [
+    1.0,
+    1.0
+   ],
+   "Rim_ratio_u4/u3": [
+    1.0,
+    1.0
+   ]
+  },
+  "Word | trireme": {
+   "k_ink": 0.9954,
+   "location[0]": "offset 1 keys",
+   "location[1]": "offset 1 keys",
+   "scale[0]": "offset 2 keys",
+   "scale[1]": "offset 2 keys",
+   "scale[2]": "offset 2 keys",
+   "Glaze_ratio_u4/u3": [
+    1.0,
+    1.0
+   ],
+   "Rim_ratio_u4/u3": [
+    1.0,
+    1.0
+   ]
+  },
+  "Word | yacht": {
+   "k_ink": 0.8818,
+   "scale[0]": "offset 2 keys",
+   "scale[1]": "offset 2 keys",
+   "scale[2]": "offset 2 keys",
+   "Glaze_ratio_u4/u3": [
+    1.0,
+    1.0
+   ],
+   "Rim_ratio_u4/u3": [
+    1.0,
+    1.0
+   ]
+  },
+  "Arrowhead.002": {},
+  "Arrowhead.003": {
+   "location[0]": "NOT KEYED IN HOLD: need -0.07700 have 0.00000"
+  },
+  "Arrowhead.004": {},
+  "Arrowhead.005": {
+   "location[0]": "NOT KEYED IN HOLD: need -0.07700 have 0.00000",
+   "scale[0]": "NOT KEYED IN HOLD: need 1.10742 have 1.00000",
+   "scale[1]": "NOT KEYED IN HOLD: need 1.10742 have 1.00000",
+   "scale[2]": "NOT KEYED IN HOLD: need 1.10742 have 1.00000"
+  },
+  "Arrowhead.006": {
+   "location[0]": "NOT KEYED IN HOLD: need -0.07700 have 0.00000",
+   "scale[0]": "NOT KEYED IN HOLD: need 1.10742 have 1.00000",
+   "scale[1]": "NOT KEYED IN HOLD: need 1.10742 have 1.00000",
+   "scale[2]": "NOT KEYED IN HOLD: need 1.10742 have 1.00000"
+  },
+  "Arrowhead.007": {},
+  "Arrowhead.008": {},
+  "Arrowhead.009": {
+   "location[0]": "NOT KEYED IN HOLD: need -0.07700 have 0.00000"
+  },
+  "Arrowhead.010": {},
+  "Arrowhead.011": {
+   "location[0]": "NOT KEYED IN HOLD: need -0.07700 have 0.00000"
+  },
+  "Arrowhead.012": {
+   "location[0]": "NOT KEYED IN HOLD: need -0.07700 have 0.00000",
+   "scale[0]": "NOT KEYED IN HOLD: need 1.63399 have 1.00000",
+   "scale[1]": "NOT KEYED IN HOLD: need 1.63399 have 1.00000",
+   "scale[2]": "NOT KEYED IN HOLD: need 1.63399 have 1.00000"
+  },
+  "Arrowhead.013": {
+   "location[0]": "NOT KEYED IN HOLD: need -0.07700 have 0.00000",
+   "scale[0]": "NOT KEYED IN HOLD: need 1.63399 have 1.00000",
+   "scale[1]": "NOT KEYED IN HOLD: need 1.63399 have 1.00000",
+   "scale[2]": "NOT KEYED IN HOLD: need 1.63399 have 1.00000"
+  },
+  "B001 | Numbers | enamel": {
+   "location[0]": "NOT KEYED IN HOLD: need -0.01074 have -0.00939",
+   "location[1]": "NOT KEYED IN HOLD: need -0.00011 have 0.00000",
+   "location[2]": "NOT KEYED IN HOLD: need 0.09799 have 0.09818"
+  },
+  "B001 | Words | enamel": {
+   "location[0]": "NOT KEYED IN HOLD: need 0.00195 have 0.00000",
+   "location[1]": "NOT KEYED IN HOLD: need 0.00009 have 0.00000",
+   "location[2]": "NOT KEYED IN HOLD: need 0.06396 have 0.06388"
+  },
+  "B002 | English | enamel": {
+   "location[0]": "NOT KEYED IN HOLD: need -0.00098 have -0.00000",
+   "location[1]": "NOT KEYED IN HOLD: need 0.00087 have 0.00000",
+   "location[2]": "NOT KEYED IN HOLD: need 0.09397 have 0.09276"
+  },
+  "B003 | First numbers | enamel": {
+   "location[0]": "NOT KEYED IN HOLD: need -0.00098 have 0.00000",
+   "location[1]": "NOT KEYED IN HOLD: need -0.00013 have 0.00000",
+   "location[2]": "NOT KEYED IN HOLD: need 0.06524 have 0.06535"
+  },
+  "B007 | Amber spill": {},
+  "B035 | Copper line": {},
+  "B035 | Speedboat coordinates": {
+   "location[0]": "static set (readout)",
+   "location[1]": "static set (readout)",
+   "scale[0]": "offset 1 keys",
+   "scale[1]": "offset 1 keys",
+   "scale[2]": "offset 1 keys"
+  },
+  "B035 | Tether": {},
+  "Coordinates | 2": {},
+  "Coordinates | 6": {},
+  "Coordinates | ink": {},
+  "Direction | head": {},
+  "EARLIER | enamel": {},
+  "Head | canoe": {},
+  "Head | carrack": {},
+  "Head | coracle": {},
+  "Head | galleon": {},
+  "Head | houseboat": {},
+  "Head | hovercraft": {},
+  "Head | kayak": {},
+  "Head | longship": {},
+  "Head | runabout": {},
+  "Head | speedboat": {},
+  "Head | trireme": {},
+  "Head | yacht": {},
+  "Key | [": {},
+  "RECENT | enamel": {},
+  "Shaft | canoe": {},
+  "Shaft | carrack": {},
+  "Shaft | coracle": {},
+  "Shaft | galleon": {},
+  "Shaft | houseboat": {},
+  "Shaft | hovercraft": {},
+  "Shaft | kayak": {},
+  "Shaft | longship": {},
+  "Shaft | runabout": {},
+  "Shaft | speedboat": {},
+  "Shaft | trireme": {},
+  "Shaft | yacht": {},
+  "SIZE | enamel": {},
+  "Tag | EARLIER": {},
+  "Tag | RECENT": {},
+  "Tag | SIZE": {},
+  "Ink | ,.001": {},
+  "Ink | 2": {},
+  "Ink | 6": {},
+  "Ink | [.001": {},
+  "Ink | ].001": {},
+  "Ink | smaller": {
+   "scale[0]": "offset 1 keys",
+   "scale[1]": "offset 1 keys",
+   "scale[2]": "offset 1 keys"
+  },
+  "Word | cutter": {
+   "card_recipe_ratio": [
+    1.207,
+    1.0772
+   ]
+  }
+ },
+ "materials": {
+  "Map | canoe | tablet": {
+   "Body[0]": "offset 1 keys 0.8386->0.9131",
+   "Body[1]": "offset 1 keys 0.7339->0.7991",
+   "Body[2]": "offset 1 keys 0.5364->0.5841",
+   "Bounce[0]": "offset 1 keys 0.8386->0.9131",
+   "Bounce[1]": "offset 1 keys 0.7339->0.7991",
+   "Bounce[2]": "offset 1 keys 0.5364->0.5841"
+  },
+  "Map | carrack | tablet": {
+   "Body[0]": "offset 1 keys 0.8386->0.9131",
+   "Body[1]": "offset 1 keys 0.7339->0.7991",
+   "Body[2]": "offset 1 keys 0.5364->0.5841",
+   "Bounce[0]": "offset 1 keys 0.8386->0.9131",
+   "Bounce[1]": "offset 1 keys 0.7339->0.7991",
+   "Bounce[2]": "offset 1 keys 0.5364->0.5841"
+  },
+  "Map | coracle | tablet": {
+   "Body[0]": "offset 1 keys 0.8386->0.9131",
+   "Body[1]": "offset 1 keys 0.7339->0.7991",
+   "Body[2]": "offset 1 keys 0.5364->0.5841",
+   "Bounce[0]": "offset 1 keys 0.8386->0.9131",
+   "Bounce[1]": "offset 1 keys 0.7339->0.7991",
+   "Bounce[2]": "offset 1 keys 0.5364->0.5841"
+  },
+  "Map | galleon | tablet": {
+   "Body[0]": "offset 1 keys 0.8386->0.9131",
+   "Body[1]": "offset 1 keys 0.7339->0.7991",
+   "Body[2]": "offset 1 keys 0.5364->0.5841",
+   "Bounce[0]": "offset 1 keys 0.8386->0.9131",
+   "Bounce[1]": "offset 1 keys 0.7339->0.7991",
+   "Bounce[2]": "offset 1 keys 0.5364->0.5841"
+  },
+  "Map | hovercraft | tablet": {
+   "Body[0]": "offset 1 keys 0.8386->0.9131",
+   "Body[1]": "offset 1 keys 0.7339->0.7991",
+   "Body[2]": "offset 1 keys 0.5364->0.5841",
+   "Bounce[0]": "offset 1 keys 0.8386->0.9131",
+   "Bounce[1]": "offset 1 keys 0.7339->0.7991",
+   "Bounce[2]": "offset 1 keys 0.5364->0.5841"
+  },
+  "Map | kayak | tablet": {
+   "Body[0]": "offset 1 keys 0.8386->0.9131",
+   "Body[1]": "offset 1 keys 0.7339->0.7991",
+   "Body[2]": "offset 1 keys 0.5364->0.5841",
+   "Bounce[0]": "offset 1 keys 0.8386->0.9131",
+   "Bounce[1]": "offset 1 keys 0.7339->0.7991",
+   "Bounce[2]": "offset 1 keys 0.5364->0.5841"
+  },
+  "Map | longship | tablet": {
+   "Body[0]": "offset 1 keys 0.8386->0.9131",
+   "Body[1]": "offset 1 keys 0.7339->0.7991",
+   "Body[2]": "offset 1 keys 0.5364->0.5841",
+   "Bounce[0]": "offset 1 keys 0.8386->0.9131",
+   "Bounce[1]": "offset 1 keys 0.7339->0.7991",
+   "Bounce[2]": "offset 1 keys 0.5364->0.5841"
+  },
+  "Map | runabout | tablet": {
+   "Body[0]": "offset 1 keys 0.8386->0.9131",
+   "Body[1]": "offset 1 keys 0.7339->0.7991",
+   "Body[2]": "offset 1 keys 0.5364->0.5841",
+   "Bounce[0]": "offset 1 keys 0.8386->0.9131",
+   "Bounce[1]": "offset 1 keys 0.7339->0.7991",
+   "Bounce[2]": "offset 1 keys 0.5364->0.5841"
+  },
+  "Map | trireme | tablet": {
+   "Body[0]": "offset 1 keys 0.8386->0.9131",
+   "Body[1]": "offset 1 keys 0.7339->0.7991",
+   "Body[2]": "offset 1 keys 0.5364->0.5841",
+   "Bounce[0]": "offset 1 keys 0.8386->0.9131",
+   "Bounce[1]": "offset 1 keys 0.7339->0.7991",
+   "Bounce[2]": "offset 1 keys 0.5364->0.5841"
+  },
+  "Map | yacht | tablet": {
+   "Body[0]": "offset 1 keys 0.8386->0.9131",
+   "Body[1]": "offset 1 keys 0.7339->0.7991",
+   "Body[2]": "offset 1 keys 0.5364->0.5841",
+   "Bounce[0]": "offset 1 keys 0.8386->0.9131",
+   "Bounce[1]": "offset 1 keys 0.7339->0.7991",
+   "Bounce[2]": "offset 1 keys 0.5364->0.5841"
+  }
+ },
+ "readout_visible_frames": {
+  "Coordinates | ink": [
+   1,
+   7,
+   2
+  ],
+  "Ink | ,.001": [
+   1,
+   7,
+   2
+  ],
+  "Ink | 2": [
+   1,
+   7,
+   2
+  ],
+  "Ink | 6": [
+   1,
+   7,
+   2
+  ],
+  "Ink | [.001": [
+   1,
+   7,
+   2
+  ],
+  "Ink | ].001": [
+   1,
+   7,
+   2
+  ]
+ },
+ "sig_after": [
+  "3a78ab14eed0faf8713c3f44b52ec6a88e20669a34a91c15c706464aafd4fca4",
+  1659,
+  47668
+ ]
+}

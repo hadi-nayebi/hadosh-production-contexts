@@ -1,0 +1,115 @@
+{
+ "mode": "tray",
+ "src": "/home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v2-src.blend",
+ "upgraded": [
+  [
+   "Arrowhead",
+   "K1 rodcone x2, 32 sides",
+   "Speed grid | Spindle"
+  ],
+  [
+   "Arrowhead.001",
+   "K1 rodcone x2, 32 sides",
+   "Speed grid | size"
+  ],
+  [
+   "Arrowhead.002",
+   "K1 rodcone x2, 32 sides",
+   "Map | galleon | line"
+  ],
+  [
+   "Arrowhead.003",
+   "K1 rodcone x2, 32 sides",
+   "Map | yacht | line"
+  ],
+  [
+   "Arrowhead.004",
+   "K1 rodcone x2, 32 sides",
+   "Map | runabout | line"
+  ],
+  [
+   "Arrowhead.005",
+   "K1 rodcone x2, 32 sides",
+   "Map | canoe | line"
+  ],
+  [
+   "Arrowhead.006",
+   "K1 rodcone x2, 32 sides",
+   "Map | kayak | line"
+  ],
+  [
+   "Arrowhead.007",
+   "K1 rodcone x2, 32 sides",
+   "Map | coracle | line"
+  ],
+  [
+   "Arrowhead.008",
+   "K1 rodcone x2, 32 sides",
+   "Map | longship | line"
+  ],
+  [
+   "Arrowhead.009",
+   "K1 rodcone x2, 32 sides",
+   "Map | trireme | line"
+  ],
+  [
+   "Arrowhead.010",
+   "K1 rodcone x2, 32 sides",
+   "Map | carrack | line"
+  ],
+  [
+   "Arrowhead.011",
+   "K1 rodcone x2, 32 sides",
+   "Map | hovercraft | line"
+  ],
+  [
+   "Arrowhead.012",
+   "K1 rodcone x2, 32 sides",
+   "Map | houseboat | line | glow C6"
+  ],
+  [
+   "Arrowhead.013",
+   "K1 rodcone x2, 32 sides",
+   "Map | speedboat | line"
+  ],
+  [
+   "Arrowhead.014",
+   "K1 rodcone x2, 32 sides",
+   "Speed grid | speed"
+  ],
+  [
+   "Arrowhead.015",
+   "K1 rodcone x2, 32 sides",
+   "Map | cutter | line | glow C6"
+  ],
+  [
+   "History | Arrow",
+   "K2-3D flat->cone x2"
+  ],
+  [
+   "Size | Arrow",
+   "K2-3D flat->cone x2"
+  ],
+  [
+   "Speed | Arrow",
+   "K2-3D flat->cone x2"
+  ],
+  [
+   "Trial | Point",
+   "K8 flat->cone x2"
+  ]
+ ],
+ "skipped": [],
+ "separated": {
+  "factors": {
+   "Arrowhead.003": 0.675,
+   "Arrowhead.005": 0.548,
+   "Arrowhead.006": 0.548,
+   "Arrowhead.011": 0.675,
+   "Arrowhead.012": 0.61,
+   "Arrowhead.013": 0.61,
+   "Arrowhead.015": 0.628
+  },
+  "unresolved": []
+ }
+}

@@ -1,0 +1,120 @@
+{
+ "frame": {
+  "O": [
+   3.792702221,
+   2.224240564,
+   1.026971817
+  ],
+  "X": [
+   0.978147522,
+   -0.20791206,
+   0.0
+  ],
+  "Y": [
+   0.116815598,
+   0.549576864,
+   0.827235992
+  ],
+  "Z": [
+   -0.171992378,
+   -0.809158331,
+   0.561855335
+  ],
+  "tilt_deg": 55.816,
+  "line_err": 1.6741443694277126e-08,
+  "ortho": 8.64668983358019e-07,
+  "rods": [
+   36,
+   20,
+   26
+  ]
+ },
+ "census": {
+  "library": 143,
+  "not_drawn": 525,
+  "kit_arrow": 81,
+  "camera": 1,
+  "kit_label": 4
+ },
+ "kept": 145,
+ "tags": [
+  "Tag | houseboat • lettering",
+  "Tag | speedboat • lettering"
+ ],
+ "tag_leaders_dropped": [
+  "Tag | houseboat • leader",
+  "Tag | speedboat • leader"
+ ],
+ "fit": {
+  "static": 1548,
+  "keys": 15653,
+  "animated": 614
+ },
+ "worst_err": {
+  "location": 3.632270075226707e-05,
+  "rotation_quaternion": 3.426042437282284e-05,
+  "scale": 3.655341554662699e-05,
+  "color": 0.0003699660301208496
+ },
+ "shift": {
+  "Axis speed": -5
+ },
+ "boats": [
+  "canoe",
+  "carrack",
+  "coracle",
+  "cutter",
+  "galleon",
+  "houseboat",
+  "hovercraft",
+  "kayak",
+  "longship",
+  "runabout",
+  "speedboat",
+  "trireme",
+  "yacht"
+ ],
+ "far": [
+  4.383331547,
+  2.81486989,
+  0.436342491
+ ],
+ "cam_holds": [
+  [
+   42,
+   317
+  ],
+  [
+   380,
+   759
+  ],
+  [
+   1043,
+   1129
+  ],
+  [
+   1421,
+   1683
+  ],
+  [
+   1798,
+   2048
+  ],
+  [
+   2157,
+   3116
+  ]
+ ],
+ "cam_roll": [
+  7.999981450030112,
+  76.9700300736164
+ ],
+ "todo": [
+  "camera.json.rig -> U5-CAM-RIG",
+  "camera.json.proof.worst_px -> U5-CAM-RIG",
+  "spec-pending/u5-arrows-pending.json.arcs -> U5-ARCS-DASHES",
+  "spec-pending/u5-arrows-pending.json.dashes.owner -> U5-ARCS-DASHES",
+  "photo.json.prints[0].reexpose_from -> U5-PHOTO-REEXPOSE",
+  "photo.json.prints[1].reexpose_from -> U5-PHOTO-REEXPOSE"
+ ]
+}
