@@ -1,0 +1,769 @@
+{
+ "what": "Every intended difference between Unit 4 GEN spec and v3, as data. Round-trip/compare allow a difference only where listed, and JUDGE each listed span (Unit 2 compare lesson).",
+ "_status": "filled U4-SPEC-FILL Dec 26 2026 from accepted v3 dump (check_dump PASS, 1962 frames); owned TODO rows name their job",
+ "differences": [
+  {
+   "id": "axis-head-size-lift",
+   "pattern": "P1",
+   "what": "EARLIER/RECENT heads built once from head_dims; whole arrow lifted to tray_z+base_r",
+   "proof": "per drawn frame: draw-on scales (axial q, cross-section p) equal v6's basis scales; shaft length = (length-head_len)*q; head base on rod axis at shaft end; cone tip at tail+length*q; cone min z - tray z >= -1e-4; settled (q=p=1) head length/shaft_d = 8.5, base = 0.80*head_len",
+   "known_bad": "v6 0.268x0.24 head sunk ~0.10 u fails both",
+   "compare": "judged, never exempted",
+   "status": "carried from Unit 3 as built (U4-SPEC-FILL skeleton)",
+   "span": "1-93",
+   "objects": [
+    "Major axis",
+    "Major axis.001"
+   ]
+  },
+  {
+   "id": "boat-head-lift",
+   "pattern": "P2",
+   "what": "every map arrow seated: axis z = tray_z + own base_r (rod+head together)",
+   "proof": "min z >= tray every frame for every Arrowhead* on the tray",
+   "known_bad": "v6 dips 0.024 u",
+   "compare": "judged, never exempted",
+   "status": "carried from Unit 3 as built (U4-SPEC-FILL skeleton)",
+   "span": "1-1962",
+   "objects": [
+    "Arrowhead.002",
+    "Arrowhead.003",
+    "Arrowhead.004",
+    "Arrowhead.005",
+    "Arrowhead.006",
+    "Arrowhead.007",
+    "Arrowhead.008",
+    "Arrowhead.009",
+    "Arrowhead.010",
+    "Arrowhead.011",
+    "Arrowhead.012",
+    "Arrowhead.013",
+    "Arrowhead.015"
+   ]
+  },
+  {
+   "id": "tether-live-anchor",
+   "pattern": "P3",
+   "what": "B035 copper line and houseboat leader end follow their words via Stretch To, no keys",
+   "proof": "per frame |line end - word attach point| <= 1e-4",
+   "known_bad": "v6 0.24 u off at f3757 pre-retime",
+   "compare": "judged, never exempted",
+   "status": "carried from Unit 3 as built (U4-SPEC-FILL skeleton)",
+   "span": "1-46",
+   "objects": [
+    "B035 | Copper line",
+    "Leader thread | houseboat"
+   ]
+  },
+  {
+   "id": "thread-shadows-off",
+   "pattern": "P4",
+   "what": "visible_shadow False on every leader/tether/thread annotation",
+   "proof": "dump visible_shadow false for every leader; preview shows no second line by carrack thread",
+   "known_bad": "v6 carrack/houseboat True",
+   "compare": "judged, never exempted",
+   "status": "carried from Unit 3 as built (U4-SPEC-FILL skeleton)",
+   "span": "1-1962",
+   "objects": [
+    "B035 | Copper line",
+    "Filament | canoe",
+    "Filament | carrack",
+    "Filament | coracle",
+    "Filament | cutter",
+    "Filament | galleon",
+    "Filament | houseboat",
+    "Filament | hovercraft",
+    "Filament | kayak",
+    "Filament | longship",
+    "Filament | runabout",
+    "Filament | speedboat",
+    "Filament | trireme",
+    "Filament | yacht",
+    "Leader thread | carrack",
+    "Leader thread | houseboat"
+   ]
+  },
+  {
+   "id": "map-true-xy",
+   "pattern": "P5a",
+   "what": "boat/pin/arrow XY from story values, no camera compensation; camera may reframe",
+   "proof": "builder placement has no camera input; story-equal arrows equal world length +-1e-4",
+   "known_bad": "v6 radial() XY",
+   "compare": "judged, never exempted",
+   "status": "carried from Unit 3 as built (U4-SPEC-FILL skeleton)",
+   "span": "1-1962",
+   "objects": [
+    "Head | canoe",
+    "Head | carrack",
+    "Head | coracle",
+    "Head | cutter",
+    "Head | galleon",
+    "Head | houseboat",
+    "Head | hovercraft",
+    "Head | kayak",
+    "Head | longship",
+    "Head | runabout",
+    "Head | speedboat",
+    "Head | trireme",
+    "Head | yacht",
+    "Vector | canoe",
+    "Vector | carrack",
+    "Vector | coracle",
+    "Vector | cutter",
+    "Vector | galleon",
+    "Vector | houseboat",
+    "Vector | hovercraft",
+    "Vector | kayak",
+    "Vector | longship",
+    "Vector | runabout",
+    "Vector | speedboat",
+    "Vector | trireme",
+    "Vector | yacht"
+   ]
+  },
+  {
+   "id": "print-world",
+   "pattern": "P5b",
+   "what": "B040 | Photograph print is a world object (not camera-parented) at the watched v5 spot at the hold f748 (REFV5-3 accepted default: loc [-4.477, 5.294, 3.043], world scale 0.000); Photo | rim/paper/Full frame ride with it; only B040 viewfinder and Flash stay on the camera",
+   "proof": "print not parented to camera; on-screen box at hold ~256x144 px",
+   "known_bad": "v6 print parented to camera at depth 4",
+   "compare": "judged, never exempted",
+   "status": "applied U4-SPEC-MERGE Dec 26 2026 (REFV5-3, U4-REF-V5-DIFF)",
+   "span": "708-791",
+   "objects": [
+    "B040 | Photograph",
+    "Photo | Full frame",
+    "Photo | paper",
+    "Photo | rim"
+   ]
+  },
+  {
+   "id": "arrow-world-size",
+   "pattern": "P5c",
+   "what": "all arrows fixed world sizes; no per-frame camera-derived scale",
+   "proof": "zero animated scale channels on heads/shafts except declared world-overlap episodes; world dims constant",
+   "known_bad": "v6 per-frame scale channels",
+   "compare": "judged, never exempted",
+   "status": "carried from Unit 3 as built (U4-SPEC-FILL skeleton)",
+   "span": "1-1962",
+   "objects": [
+    "Arrowhead",
+    "Arrowhead.001",
+    "Arrowhead.002",
+    "Arrowhead.003",
+    "Arrowhead.004",
+    "Arrowhead.005",
+    "Arrowhead.006",
+    "Arrowhead.007",
+    "Arrowhead.008",
+    "Arrowhead.009",
+    "Arrowhead.010",
+    "Arrowhead.011",
+    "Arrowhead.012",
+    "Arrowhead.013",
+    "Arrowhead.014",
+    "Arrowhead.015",
+    "History | Arrow",
+    "Size | Arrow",
+    "Speed | Arrow"
+   ]
+  },
+  {
+   "id": "workshop-sign-linked",
+   "pattern": "W2",
+   "what": "workshop set + LANGUAGE MODELS sign from the linked kit/workshop_set.blend at the back of the workshop; v6 carried a local duplicate scaled 1e-4 (not drawn). GEN sign is drawn (Hadi: the sign never disappears).",
+   "presence_difference": true,
+   "proof": "drawn in GEN every frame at the back of the workshop (world y > 3.5, judged sign-place on the declared presence difference); v6 same keys scale 1e-4, not drawn",
+   "compare": "judged, never exempted",
+   "known_bad": "v6 local duplicate scaled 1e-4, sign not drawn; GEN sign drawn away from the back (y <= 3.5) FAILs sign-place (U3-COMPARE-HARDEN: before, the ref-drawn gate skipped these keys entirely)",
+   "status": "carried from Unit 3 as built (U4-SPEC-FILL skeleton)",
+   "span": "1-1962",
+   "objects": [
+    "B007 | LANGUAGE MODELS",
+    "Models | base",
+    "Models | base.001",
+    "Models | body",
+    "Models | brass pin",
+    "Models | brass pin.001",
+    "Models | fine keyline",
+    "Models | inset",
+    "Models | panel"
+   ]
+  },
+  {
+   "id": "emphasis-on-word",
+   "what": "emphasis lands on its spoken word within ~0.5 s (SIZE pulse, size drop/EARLIER pulse, flash+shutter onto 'keep')",
+   "proof": "audit rows U3-45/U3-48/U3-57 in unit3-build/method_audit.json",
+   "compare": "judged, never exempted",
+   "pattern": "emphasis lands on its spoken word",
+   "known_bad": "v6 SIZE pulse ~40 f before 'bigger' (U3-45), size drop 13-19 f before 'in size' and EARLIER pulse ending 26 f before 'history' (U3-48), flash 32 f before 'picture' (U3-57)",
+   "status": "carried from Unit 3 as built (U4-SPEC-FILL skeleton)",
+   "span": "1-1962",
+   "objects": []
+  },
+  {
+   "id": "exit-shrink-14f",
+   "what": "16-22 f exits become the kit 14-frame shrink, same family as across the Unit 2 join",
+   "proof": "audit rows in unit3-build/method_audit.json",
+   "compare": "judged, never exempted",
+   "pattern": "kit 14-frame shrink exit",
+   "known_bad": "v6 16-22 f exits (19 f era ticket U3-02, 16 f word plaques U3-03; rows U3-12, U3-20, U3-49, U3-63)",
+   "status": "carried from Unit 3 as built (U4-SPEC-FILL skeleton)",
+   "span": "1-1962",
+   "objects": []
+  },
+  {
+   "id": "text-face-constraint",
+   "what": "text faces camera by rotation-only constraint, not baked rotation keys (158 keys 84-1375 in v6)",
+   "proof": "audit rows in unit3-build/method_audit.json",
+   "compare": "judged, never exempted",
+   "pattern": "rotation-only face-camera constraint",
+   "known_bad": "v6 158 baked rotation keys 84-1375",
+   "status": "carried from Unit 3 as built (U4-SPEC-FILL skeleton)",
+   "span": "1-1962",
+   "objects": []
+  },
+  {
+   "id": "leader-rig-ends",
+   "pattern": "P3/P4",
+   "what": "leaders are kit Stretch-To rigs between tether empties on their anchor objects; v6 keyed the line object itself. The line's matrix differs by construction; what must match is where the line sits: start = from-anchor point, end = to-anchor point, radius = declared.",
+   "presence_judged": true,
+   "proof": "per drawn frame: line start/end within 2e-3 of the anchor points (anchor world matrix @ declared local, from leaders.json); cross-section radius within 5% of declared; presence judged separately (presence_judged, U3-COMPARE-HARDEN after REV-U3-GEN-C6 plant: a leader thread dropped a frame PASSed), never covered by this entry",
+   "compare": "judged, never exempted",
+   "known_bad": "v6 keyed the line object itself: ends not bound to the anchor points",
+   "status": "carried from Unit 3 as built (U4-SPEC-FILL skeleton)",
+   "span": "1-1962",
+   "objects": [
+    "B035 | Copper line",
+    "Filament | canoe",
+    "Filament | carrack",
+    "Filament | coracle",
+    "Filament | cutter",
+    "Filament | galleon",
+    "Filament | houseboat",
+    "Filament | hovercraft",
+    "Filament | kayak",
+    "Filament | longship",
+    "Filament | runabout",
+    "Filament | speedboat",
+    "Filament | trireme",
+    "Filament | yacht",
+    "Leader thread | carrack",
+    "Leader thread | houseboat"
+   ]
+  },
+  {
+   "id": "leader-only-when-needed",
+   "what": "Leader | galleon removed: a leader joins a word to its boat only when words alone would be ambiguous (many word labels, the ~13-boat stage). Over its whole v6 life (203-2469) 1-5 boat shapes with their own tags/captions are on screen and 0 boat word labels, so it fails; carrack/houseboat threads and the B035 copper line (2541/2561/2570-4084: 0 boat shapes, 9-13 word labels) stay.",
+   "proof": "compare: Leader | galleon drawn on any GEN frame FAILs (drawn-but-removed); leaders.json more_items empty; counts from v6 dump (Model | * and Word | * drawn) per frame",
+   "known_bad": "previous c01 GEN dump (leader drawn 203-842, galleon moving 466-543) FAILs",
+   "compare": "judged, never exempted",
+   "pattern": "leader only when many word labels need it",
+   "status": "carried from Unit 3 as built (U4-SPEC-FILL skeleton)",
+   "span": "1-1962",
+   "objects": []
+  },
+  {
+   "id": "z-axis-scene-drawn",
+   "pattern": "story order: axis drawn only once the story introduces it",
+   "status": "declared (U4-SPEC-FILL Dec 26 2026)",
+   "what": "Unit 4 introduces the Z axis (B036 'We need a third number, pointing straight up from the tray'); the scene draws its own Z axis (Spindle | inlay + Arrowhead under B036 | Speed axis, at the hub) from the frame v3 draws it, so the kit hub grid declares z_axis false: a kit spindle would appear at grid appear (frame 1), before the narration introduces Z, and pop in at the 3->4 join",
+   "span": "58-1325",
+   "objects": [
+    "GridZ | spindle"
+   ],
+   "must_not_draw_gen": [
+    "GridZ | spindle"
+   ],
+   "proof": "compare: GridZ | spindle drawn on any GEN frame FAILs; Spindle | inlay first drawn frame equals v3",
+   "known_bad": "grid z_axis true: spindle drawn from frame 1, 57 frames before the scene's own Z axis",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "grid-exit-dissolve",
+   "pattern": "grid concept: smooth dissolve inside frame (kit grid exit)",
+   "status": "declared (U4-SPEC-FILL Dec 26 2026)",
+   "what": "the Unit 3 hub grid leaves by the kit 24-frame alpha dissolve ending f94; v3 squashed the grid root (scale y 1->0.19, z 1->0.05 f53-88, then 1e-5 by f94)",
+   "span": "53-94",
+   "objects": [
+    "Grid • size and history",
+    "Grid • divisions"
+   ],
+   "proof": "grid alpha 1 to f70, 0 at f94 (kit Occurrence exit); no grid drawn after f94",
+   "known_bad": "v3 squash: grid lines collapse to a slanted sliver before vanishing (a grid must never look slanted, Hadi Dec 24)",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "right-angle-early-dropped",
+   "pattern": "story order: nothing before the narration introduces it",
+   "status": "declared U4-SPEC-FILL Dec 26 2026 from SO-6",
+   "what": "early right-angle marks f172-221 not built (no right angle named in B037)",
+   "span": "172-221",
+   "objects": [
+    "B047 | Right angle",
+    "Right angle",
+    "Right angle.001"
+   ],
+   "proof": "no right-angle object drawn f172-221 in the GEN",
+   "known_bad": "v3 draws them f172-221 under B037 with no narration of a right angle",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "speed-grid-on-words",
+   "pattern": "story order: the grid builds on the words that introduce it",
+   "status": "declared U4-SPEC-FILL Dec 26 2026 from SO-1, GA-1",
+   "what": "speed-reference grid build + rise + drop marks shifted +67 frames (keys before f300) so nothing draws before B037 \"Let this grid\" (f143); build order and durations unchanged",
+   "span": "76-367",
+   "objects": [
+    "B037 | Brass stud",
+    "B037 | Fulcrum",
+    "B037 | Parallel to history",
+    "B037 | Parallel to history.001",
+    "B037 | Parallel to history.002",
+    "B037 | Parallel to history.003",
+    "B037 | Parallel to history.004",
+    "B037 | Parallel to history.005",
+    "B037 | Parallel to history.006",
+    "B037 | Parallel to history.007",
+    "B037 | Parallel to history.008",
+    "B037 | Parallel to history.009",
+    "B037 | Parallel to history.010",
+    "B037 | Parallel to history.011",
+    "B037 | Parallel to history.012",
+    "B037 | Parallel to history.013",
+    "B037 | Parallel to history.014",
+    "B037 | Parallel to history.015",
+    "B037 | Parallel to history.016",
+    "B037 | Parallel to history.017",
+    "B037 | Parallel to history.018",
+    "B037 | Parallel to history.019",
+    "B037 | Parallel to history.020",
+    "B037 | Parallel to history.021",
+    "B037 | Parallel to size",
+    "B037 | Parallel to size.001",
+    "B037 | Parallel to size.002",
+    "B037 | Parallel to size.003",
+    "B037 | Parallel to size.004",
+    "B037 | Parallel to size.005",
+    "B037 | Parallel to size.006",
+    "B037 | Parallel to size.007",
+    "B037 | Parallel to size.008",
+    "B037 | Parallel to size.009",
+    "B037 | Parallel to size.010",
+    "B037 | Parallel to size.011",
+    "B037 | Parallel to size.012",
+    "B037 | Parallel to size.013",
+    "B037 | Pivot",
+    "B037 | Suspended XY",
+    "Drop | warm core",
+    "Drop | warm core.001",
+    "Drop | warm core.002",
+    "Drop | warm core.003",
+    "Drop | warm core.004",
+    "Drop | warm core.005",
+    "Drop | warm core.006",
+    "Drop | warm core.007",
+    "Drop | warm core.008",
+    "Drop | warm core.009",
+    "Drop | warm core.010",
+    "Drop | warm core.011",
+    "Drop | warm core.012",
+    "Drop | warm core.013",
+    "Drop | warm core.014",
+    "Drop | warm core.015",
+    "Drop | warm core.016",
+    "Drop | warm core.017",
+    "Drop | warm core.018",
+    "Drop | warm core.019",
+    "Drop | warm core.020",
+    "Drop | warm edge",
+    "Drop | warm edge.001",
+    "Drop | warm edge.002",
+    "Drop | warm edge.003",
+    "Drop | warm edge.004",
+    "Drop | warm edge.005",
+    "Drop | warm edge.006",
+    "Drop | warm edge.007",
+    "Drop | warm edge.008",
+    "Drop | warm edge.009",
+    "Drop | warm edge.010",
+    "Drop | warm edge.011",
+    "Drop | warm edge.012",
+    "Drop | warm edge.013",
+    "Drop | warm edge.014",
+    "Drop | warm edge.015",
+    "Drop | warm edge.016",
+    "Drop | warm edge.017",
+    "Drop | warm edge.018",
+    "Drop | warm edge.019",
+    "Drop | warm edge.020",
+    "Focus ring.002",
+    "Focus ring.003",
+    "Porcelain pin.002",
+    "Principal measure",
+    "Principal measure.001"
+   ],
+   "proof": "first speed-grid member drawn f143 (was f76); no member drawn before f143",
+   "known_bad": "v3 draws 88 members from f76 under B036 \"pointing straight up\", before the grid is named",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "dof-off",
+   "pattern": "one production method film-wide (locked Units 1-3: no depth of field)",
+   "status": "declared U4-SPEC-FILL Dec 26 2026 from RS-1-DOF",
+   "what": "v3 camera f-stop 64 -> 0.64 (f1-97, held to 1842, back by 1893) and focus keys dropped; dof off all unit",
+   "span": "1-1962",
+   "objects": [
+    "Camera | Wide → Tray"
+   ],
+   "proof": "camera.data.dof False; no dof channels in anim.json",
+   "known_bad": "v3 defocus blur on the tray f97-1842",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "leader-exit-with-label",
+   "pattern": "leaders only when needed; exit with the label they serve",
+   "status": "declared U4-SPEC-FILL Dec 26 2026 from SO-5, EX-3",
+   "what": "the three Unit 3 leaders (B035 | Copper line, Leader thread | houseboat, Leader thread | carrack) shrink out with their tray name labels, last drawn <= f16 (v3: f16/f46/f46)",
+   "span": "1-46",
+   "objects": [
+    "B035 | Copper line",
+    "Leader thread | carrack",
+    "Leader thread | houseboat"
+   ],
+   "proof": "no leader drawn after f16; each leader gone the frame its label is gone",
+   "known_bad": "v3 Copper line + houseboat thread still drawn f17-46 with only 2 labels left",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "axes-kept-past-f93",
+   "pattern": "emphasis on word / stays while narration is about it",
+   "status": "declared U4-SPEC-FILL Dec 26 2026 from NE-1",
+   "what": "size and history axes (grid principal axes via kit grid axes, SIZE/HISTORY titles) stay drawn after the divisions leave (f93) through B043, exit by shrink f1299-1313 before the B045 register builds (f1324); pulse on \"size\"/\"history\" in B038. The Unit 3 history_axis rods (B023 EARLIER/RECENT: Rod, Arrowhead, History vector/length/head) are hidden all of Unit 4 (u4-hide-render always_hidden; Unit 3 hides them after f641, so drawing them would pop them in at the 3->4 join beside the grid's history line) - REV-U4-KIT-GRID-AXES, U4-SPEC-MERGE",
+   "span": "94-1326",
+   "objects": [
+    "EARLIER | enamel",
+    "History axis",
+    "Ink | EARLIER",
+    "Ink | RECENT",
+    "Ink | SIZE",
+    "Major axis",
+    "Major axis.001",
+    "RECENT | enamel",
+    "SIZE | enamel",
+    "Size axis",
+    "Tag | EARLIER",
+    "Tag | RECENT",
+    "Tag | SIZE"
+   ],
+   "proof": "titles/axes drawn f94-1312, gone from f1313; the 10 B023 history-rod objects never drawn in Unit 4 (always_hidden)",
+   "known_bad": "v3 removes them at f93 with the grid while B038 still speaks about size and history",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "boats-u3-continuity",
+   "pattern": "one world across the 3->4 join (no jump)",
+   "status": "applied U4-SPEC-MERGE Dec 26 2026 (declared U4-SPEC-FILL from CO-3, coordinator 14:16)",
+   "what": "12 shared boats keep Unit 3 GEN boats_map/arrow values (v3 rows 2-3 deg off, some longer); cutter = REFV5-1 (-60.5202 deg, 0.709; arrow length 0.709, rest shaft 0.018); boat-attached props re-placed from boats_map with the Unit 3 GEN relation pin XY = hub + (length + 0.091) dir(angle) (measured on all 12 U3 GEN pins): Map pin and B039 | Vertical projection XY = pin XY; B037 | Lift y = pin y (v3: equal every frame; x column kept - inferred from the measured relation); B038 | Plumb line + Size and history stay fixed stand on the speedboat pin spot (move with it); children (Porcelain pins, Drops, Models, Focus rings) follow; Word | <boat> cards are not position-attached (U3 GEN f4084 == v3 f1), unchanged here; leaders ride the kit arrow heads (U4-SPEC-MERGE applied)",
+   "span": "1-1962",
+   "objects": [
+    "Vector | canoe",
+    "Vector | carrack",
+    "Vector | cutter",
+    "Vector | galleon",
+    "Vector | houseboat",
+    "Vector | hovercraft",
+    "Vector | kayak",
+    "Vector | speedboat"
+   ],
+   "proof": "frame 1 boat arrows equal Unit 3 GEN last frame (0 px jump at the join); Map pin world XY == Unit 3 GEN f4084 within 1e-4 for the 12 shared boats; proof/spec-merge-u4.json props_replaced",
+   "known_bad": "v3 boat arrows rotated 2.8-3.1 deg and longer at f1 -> visible jump at the join",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "fleet-locked-scale",
+   "pattern": "video-agnostic asset scale identical film-wide",
+   "status": "declared U4-SPEC-FILL Dec 26 2026 from SC-2, coordinator 14:05",
+   "what": "Fleet | Speedboat / Fleet | Houseboat rescaled to the locked fleet scale; cards/pins/focus rings/leader ends placed from the rescaled hulls",
+   "span": "207-1816",
+   "objects": [
+    "Fleet | Houseboat",
+    "Fleet | Houseboat.001",
+    "Fleet | Speedboat"
+   ],
+   "proof": "fleet hull dimensions equal the locked fleet model dimensions",
+   "known_bad": "v3 fleet hulls at a non-locked scale",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "camera-rush-ease",
+   "pattern": "camera grammar: only easing changes",
+   "status": "declared U4-SPEC-FILL Dec 26 2026 from coordinator 14:05",
+   "what": "camera rush end pose exactly v3 last frame; only the easing of the move changes",
+   "span": "1842-1962",
+   "objects": [
+    "Camera | Wide → Tray"
+   ],
+   "proof": "camera pose at f1962 equals v3 f1962 within 1e-6",
+   "known_bad": "v3 linear rush (LINEAR keys) jolts at start/end",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "retime-pending",
+   "pattern": "pauses within researched bounds (voice only)",
+   "status": "declared U4-SPEC-FILL Dec 26 2026 from PA-1, coordinator",
+   "what": "pause trims [[119,-9],[1290,-3]] (U4-GEN-INPUTS-2) are NOT in this spec: spec stays on the 1962 basis, sound.mix.pauses []; the trim is applied post-compare on a copy (coordinator 14:05)",
+   "span": "119-1290",
+   "objects": [],
+   "proof": "spec frame_end 1962 and sound.mix.pauses []; the approved trims ride as sound.json post_compare_retime (build_u4_audio.py --retime on a copy -> 1950)",
+   "known_bad": "retime baked into the spec before compare (compare against v3 would fail on every frame after f119)",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "shutter-mechanical",
+   "pattern": "mechanical motion kept as built",
+   "status": "declared U4-SPEC-FILL Dec 26 2026 from MG-3",
+   "what": "shutter blades keep their mechanical motion (no arc-grow)",
+   "span": "696-707",
+   "objects": [
+    "Flash"
+   ],
+   "proof": "shutter blade keys = v3",
+   "known_bad": "arc-grow applied to shutter blades",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "photo-rim",
+   "pattern": "photo fills the frame (accepted)",
+   "status": "declared U4-SPEC-FILL Dec 26 2026 from CF-2",
+   "what": "photo rim 22.7 px from frame edge f715-782 accepted",
+   "span": "708-791",
+   "objects": [
+    "B040 | Photograph"
+   ],
+   "proof": "rim inside frame f715-782",
+   "known_bad": "photo cropped by the frame edge",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "unit-opening-lead",
+   "pattern": "unit-opening lead",
+   "status": "declared U4-SPEC-FILL Dec 26 2026 from VP-2",
+   "what": "first-beat lead-in 11.4 frames kept as the unit-opening lead (camera swing under it)",
+   "span": "1-12",
+   "objects": [],
+   "proof": "B036 take starts f1, bed unmoved",
+   "known_bad": "bed shifted to remove the lead",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "model-paint-exempt",
+   "pattern": "reserved axis colour governs marks only",
+   "status": "declared U4-SPEC-FILL Dec 26 2026 from BC-3",
+   "what": "fleet hull paint is model surface, exempt from the axis colour rule",
+   "span": "1-1962",
+   "objects": [],
+   "proof": "axis colour on axes/labels/arrows/cards only",
+   "known_bad": "hull paint recoloured",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "set-extras-dropped",
+   "pattern": "never-drawn objects not carried",
+   "status": "applied U4-SPEC-MERGE Dec 26 2026 (dryrun blocker)",
+   "what": "never-drawn workshop extras dropped by name (lamp assembly, glints, rays, echo) Unit 4: the 8 CRT shell parts (bevel lip, cream housing, face gasket, glass, screen surround, shadow recess, shell gasket, tapered rear hood) were hide_render in v3 f1-1949; the linked workshop set cannot be keyed per object, so they draw as the set draws them (behind the C1 camera view of the tray). U4-SPEC-MERGE dropped their anim/hide rows; set-override route archived. Unit 4: the 8 CRT shell parts (bevel lip, cream housing, face gasket, glass, screen surround, shadow recess, shell gasket, tapered rear hood) were hide_render in v3 f1-1949; the linked workshop set cannot be keyed per object, so they draw as the set draws them (behind the C1 camera view of the tray). U4-SPEC-MERGE dropped their anim/hide rows; set-override route archived. Unit 4: the 8 CRT shell parts (bevel lip, cream housing, face gasket, glass, screen surround, shadow recess, shell gasket, tapered rear hood) were hide_render in v3 f1-1949; the linked workshop set cannot be keyed per object, so they draw as the set draws them (behind the C1 camera view of the tray). U4-SPEC-MERGE dropped their anim/hide rows; set-override route archived. Unit 4: the 8 CRT shell parts (bevel lip, cream housing, face gasket, glass, screen surround, shadow recess, shell gasket, tapered rear hood) were hide_render in v3 f1-1949; the linked workshop set cannot be keyed per object, so they draw as the set draws them (behind the C1 camera view of the tray). U4-SPEC-MERGE dropped their anim/hide rows; set-override route archived. Unit 4: the 8 CRT shell parts (bevel lip, cream housing, face gasket, glass, screen surround, shadow recess, shell gasket, tapered rear hood) were hide_render in v3 f1-1949; the linked workshop set cannot be keyed per object, so they draw as the set draws them (behind the C1 camera view of the tray). U4-SPEC-MERGE dropped their anim/hide rows; set-override route archived. Unit 4: the 8 CRT shell parts (bevel lip, cream housing, face gasket, glass, screen surround, shadow recess, shell gasket, tapered rear hood) were hide_render in v3 f1-1949; the linked workshop set cannot be keyed per object, so they draw as the set draws them (behind the C1 camera view of the tray). U4-SPEC-MERGE dropped their anim/hide rows; set-override route archived. Unit 4: the 8 CRT shell parts (bevel lip, cream housing, face gasket, glass, screen surround, shadow recess, shell gasket, tapered rear hood) were hide_render in v3 f1-1949; the linked workshop set cannot be keyed per object, so they draw as the set draws them (behind the C1 camera view of the tray). U4-SPEC-MERGE dropped their anim/hide rows; set-override route archived.",
+   "span": "1-1962",
+   "objects": [
+    "CRT | bevel lip",
+    "CRT | cream housing",
+    "CRT | face gasket",
+    "CRT | glass",
+    "CRT | screen surround",
+    "CRT | shadow recess",
+    "CRT | shell gasket",
+    "CRT | tapered rear hood"
+   ],
+   "proof": "none of them in layout",
+   "known_bad": "invisible duplicates carried into the GEN",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "viewfinder-on-words",
+   "pattern": "story order",
+   "status": "declared U4-C2-ROWS Dec 26 2026 from SO-2",
+   "what": "viewfinder corners + 02 counter (B040 subtree) first drawn on the B040 words, grow f691->f696 instead of f681->f696",
+   "span": "682-691",
+   "objects": [
+    "B040",
+    "Tag | 02",
+    "Viewfinder corner",
+    "Viewfinder corner.001",
+    "Viewfinder corner.002",
+    "Viewfinder corner.003",
+    "02 | enamel",
+    "Ink | 02"
+   ],
+   "proof": "work/u4-c2-rows/check_c2.py SO-2: first drawn >= B040 onset; full at flash frame",
+   "known_bad": "v3 drawn f682, 10 f before \"Let's keep a picture\"",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "shutter-blades-from-edges",
+   "pattern": "camera apparatus",
+   "status": "declared U4-C2-ROWS Dec 26 2026 from CF-4",
+   "what": "shutter blades start and end outside the frame and close in from the edges (a shutter); not a framing fault",
+   "span": "696-707",
+   "objects": [
+    "Shutter blade",
+    "Shutter blade.001"
+   ],
+   "proof": "blade coverage table 0 at 696-697, peak 1.0 at 701, 0 at 705-707 (derive_capture_frame on v3)",
+   "known_bad": "a framing check that flags the blades out of frame",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "print-settle-on-word",
+   "pattern": "emphasis lands on its spoken word",
+   "status": "declared U4-C2-ROWS Dec 26 2026 from BT-3",
+   "what": "print grow ends f718 (was 719) so it settles by the end of \"picture\" (f717)",
+   "span": "707-719",
+   "objects": [
+    "B040 | Photograph"
+   ],
+   "proof": "check_c2.py BT-3: settle (first frame >= 0.95 of hold) <= 717",
+   "known_bad": "v3 settle f718",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "question-stillness-b041",
+   "pattern": "rhetorical question",
+   "status": "declared U4-C2-ROWS Dec 26 2026 from NE-3",
+   "what": "B041 \"Which two arrows still point almost the same way?\" holds the picture still: the viewer is asked to look; B042 grow is its motion",
+   "span": "775-898",
+   "objects": [],
+   "proof": "no entrance in B041 (beat-timing audit: B041 total 4, exit only)",
+   "known_bad": "an animation added under the question",
+   "compare": "judged, never exempted"
+  }
+ ],
+ "also_carried_not_counted": [
+  "renderer: two-view-layer compositor -> full Cycles one view layer (render.json intended)",
+  "sign from linked workshop_set (sets.json)",
+  "hide_render presence instead of 1e-4 scale (u4-hide-render.json)",
+  "fades via kit/fades.py (fades.json)"
+ ],
+ "built_names": {
+  "_note": "v3 name -> GEN name for kit-rebuilt objects judged against the v3 object they replace; boat heads map to Arrowhead | <boat> (arrow_layer names)",
+  "Arrowhead.002": "Arrowhead | galleon",
+  "Arrowhead.003": "Arrowhead | yacht",
+  "Arrowhead.004": "Arrowhead | runabout",
+  "Arrowhead.005": "Arrowhead | canoe",
+  "Arrowhead.006": "Arrowhead | kayak",
+  "Arrowhead.007": "Arrowhead | coracle",
+  "Arrowhead.008": "Arrowhead | longship",
+  "Arrowhead.009": "Arrowhead | trireme",
+  "Arrowhead.010": "Arrowhead | carrack",
+  "Arrowhead.011": "Arrowhead | hovercraft",
+  "Arrowhead.012": "Arrowhead | houseboat",
+  "Arrowhead.013": "Arrowhead | speedboat",
+  "Arrowhead.015": "Arrowhead | cutter"
+ },
+ "replaced_by": {
+  "Grid • divisions": [
+   "Origin grid | Grid • size and history"
+  ],
+  "Grid • size and history": [
+   "Origin grid | Grid • size and history"
+  ],
+  "History division": [
+   "Origin grid | Grid • size and history"
+  ],
+  "History division.001": [
+   "Origin grid | Grid • size and history"
+  ],
+  "History division.002": [
+   "Origin grid | Grid • size and history"
+  ],
+  "History division.003": [
+   "Origin grid | Grid • size and history"
+  ],
+  "History division.004": [
+   "Origin grid | Grid • size and history"
+  ],
+  "History division.005": [
+   "Origin grid | Grid • size and history"
+  ],
+  "History division.006": [
+   "Origin grid | Grid • size and history"
+  ],
+  "History division.007": [
+   "Origin grid | Grid • size and history"
+  ],
+  "History division.008": [
+   "Origin grid | Grid • size and history"
+  ],
+  "History division.009": [
+   "Origin grid | Grid • size and history"
+  ],
+  "Major axis": [
+   "Origin grid | Grid • size and history | axes"
+  ],
+  "Major axis.001": [
+   "Origin grid | Grid • size and history | axes"
+  ],
+  "Porcelain pin.032": [
+   "Origin grid | Grid • size and history"
+  ],
+  "Porcelain pin.033": [
+   "Origin grid | Grid • size and history"
+  ],
+  "Size division": [
+   "Origin grid | Grid • size and history"
+  ],
+  "Size division.001": [
+   "Origin grid | Grid • size and history"
+  ],
+  "Size division.002": [
+   "Origin grid | Grid • size and history"
+  ],
+  "Size division.003": [
+   "Origin grid | Grid • size and history"
+  ],
+  "Size division.004": [
+   "Origin grid | Grid • size and history"
+  ],
+  "Size division.005": [
+   "Origin grid | Grid • size and history"
+  ],
+  "Size division.006": [
+   "Origin grid | Grid • size and history"
+  ],
+  "Size division.007": [
+   "Origin grid | Grid • size and history"
+  ],
+  "Size division.008": [
+   "Origin grid | Grid • size and history"
+  ],
+  "Size division.009": [
+   "Origin grid | Grid • size and history"
+  ],
+  "Size division.010": [
+   "Origin grid | Grid • size and history"
+  ],
+  "Size division.011": [
+   "Origin grid | Grid • size and history"
+  ],
+  "Size division.012": [
+   "Origin grid | Grid • size and history"
+  ],
+  "Size division.013": [
+   "Origin grid | Grid • size and history"
+  ],
+  "Size division.014": [
+   "Origin grid | Grid • size and history"
+  ],
+  "Size division.015": [
+   "Origin grid | Grid • size and history"
+  ]
+ }
+}

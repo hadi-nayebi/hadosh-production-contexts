@@ -1,0 +1,281 @@
+probe drop NE-1 Tag | SIZE scale[0] channel                CAUGHT
+probe revert NE-1 Tag | EARLIER runs to [[1,36]]           CAUGHT
+probe change C2 IMG capture_frame value                    CAUGHT
+probe undeclared key in render.json                        CAUGHT
+probe drop Rod | B023 EARLIER from always_hidden           CAUGHT
+probe drop NE4 B043 pulse (Tag | SIZE back to NE-1 only)   CAUGHT
+probe cutter colour leak into C3 at f1400                  CAUGHT
+probe glow C6 Bounce pulse deleted f1059-1073              CAUGHT
+probe C2 B040 scale change at f100 (C1)                    CAUGHT
+probe speed declaration missing                            CAUGHT
+probe speed fill carries an entry                          CAUGHT
+NE-4 entries in redone C2 fill: 49 (splice_keys 48, requirement 1; glow pulse restored, cutter hold at f1298/f1299)
+C2 fill entries total: 97, requirement entries: 6
+headline: axes kept f1-1312, SIZE pulse peak f490, EARLIER/RECENT pulse peak f503, NE4 B043 SIZE peak f1104, EARLIER/RECENT peak f1118, speed glow peak plateau f1139-1141 (existing, declaration entries 0), shrink exit f1299-1313, B023 rods hidden all Unit 4: 10
+apply order: NE-1 (24 entries) -> NE4 pulse (9 entries) -> NE4 speed declaration (0 entries) -> redone C2 (97 entries)
+NE-1 entries applied: 24
+NE4 pulse entries applied: 9
+NE4 speed declaration entries applied: 0 (existing glow validated in copy)
+C2 entries applied: 91 (requirement entries not applied, owners: [('IMG', 'U4-GEN-C2'), ('NE-4', 'U4-KIT-GRID-AXES'), ('NE-6', 'U4-GEN-C2'), ('U4-G11-PATROL', 'U4-GEN-C2'), ('PA-3', 'U4-GEN-C2'), ('ROUNDTRIP', 'U4-GEN-C2')])
+frame census f1-1962: judged 2016 identities (anim channels+static, look params, hide objects), unjudged 0, diff identities 89, diff identity-frames 36035, cutter C3 diff frames 0
+frame census C1: diff identities 20, diff identity-frames 12883, sources ['NE-1']
+  C1 diff anim ('Tag | EARLIER', 'scale', 0) ['NE-1'] frames 657 f24-f680
+  C1 diff anim ('Tag | EARLIER', 'scale', 1) ['NE-1'] frames 657 f24-f680
+  C1 diff anim ('Tag | EARLIER', 'scale', 2) ['NE-1'] frames 657 f24-f680
+  C1 diff anim ('Tag | RECENT', 'scale', 0) ['NE-1'] frames 657 f24-f680
+  C1 diff anim ('Tag | RECENT', 'scale', 1) ['NE-1'] frames 657 f24-f680
+  C1 diff anim ('Tag | RECENT', 'scale', 2) ['NE-1'] frames 657 f24-f680
+  C1 diff anim ('Tag | SIZE', 'scale', 0) ['NE-1'] frames 657 f24-f680
+  C1 diff anim ('Tag | SIZE', 'scale', 1) ['NE-1'] frames 657 f24-f680
+  C1 diff anim ('Tag | SIZE', 'scale', 2) ['NE-1'] frames 657 f24-f680
+  C1 diff hide EARLIER | enamel ['NE-1'] frames 644 f37-f680
+  C1 diff hide History axis ['NE-1'] frames 587 f94-f680
+  C1 diff hide Ink | EARLIER ['NE-1'] frames 644 f37-f680
+  C1 diff hide Ink | RECENT ['NE-1'] frames 644 f37-f680
+  C1 diff hide Ink | SIZE ['NE-1'] frames 644 f37-f680
+  C1 diff hide RECENT | enamel ['NE-1'] frames 644 f37-f680
+  C1 diff hide SIZE | enamel ['NE-1'] frames 644 f37-f680
+  C1 diff hide Size axis ['NE-1'] frames 587 f94-f680
+  C1 diff hide Tag | EARLIER ['NE-1'] frames 644 f37-f680
+  C1 diff hide Tag | RECENT ['NE-1'] frames 644 f37-f680
+  C1 diff hide Tag | SIZE ['NE-1'] frames 644 f37-f680
+frame census C2: diff identities 89, diff identity-frames 22872, sources ['C2', 'NE-1', 'NE-4']
+  C2 diff anim ('B040 | Photograph', 'scale', 0) ['C2'] frames 11 f708-f718
+  C2 diff anim ('B040 | Photograph', 'scale', 1) ['C2'] frames 84 f708-f791
+  C2 diff anim ('B040 | Photograph', 'scale', 2) ['C2'] frames 84 f708-f791
+  C2 diff anim ('B040', 'scale', 0) ['C2'] frames 14 f682-f695
+  C2 diff anim ('B040', 'scale', 1) ['C2'] frames 14 f682-f695
+  C2 diff anim ('B040', 'scale', 2) ['C2'] frames 14 f682-f695
+  C2 diff anim ('Fleet | Houseboat.001', 'delta_location', 2) ['C2'] frames 2 f1244-f1246
+  C2 diff anim ('Function | Home', 'scale', 0) ['C2'] frames 24 f1183-f1281
+  C2 diff anim ('Function | Home', 'scale', 1) ['C2'] frames 24 f1183-f1281
+  C2 diff anim ('Function | Home', 'scale', 2) ['C2'] frames 24 f1183-f1281
+  C2 diff anim ('Function | Patrol', 'scale', 0) ['C2'] frames 24 f1019-f1281
+  C2 diff anim ('Function | Patrol', 'scale', 1) ['C2'] frames 24 f1019-f1281
+  C2 diff anim ('Function | Patrol', 'scale', 2) ['C2'] frames 24 f1019-f1281
+  C2 diff anim ('Tag | EARLIER', 'scale', 0) ['NE-1', 'NE-4'] frames 618 f681-f1298
+  C2 diff anim ('Tag | EARLIER', 'scale', 1) ['NE-1', 'NE-4'] frames 618 f681-f1298
+  C2 diff anim ('Tag | EARLIER', 'scale', 2) ['NE-1', 'NE-4'] frames 618 f681-f1298
+  C2 diff anim ('Tag | RECENT', 'scale', 0) ['NE-1', 'NE-4'] frames 618 f681-f1298
+  C2 diff anim ('Tag | RECENT', 'scale', 1) ['NE-1', 'NE-4'] frames 618 f681-f1298
+  C2 diff anim ('Tag | RECENT', 'scale', 2) ['NE-1', 'NE-4'] frames 618 f681-f1298
+  C2 diff anim ('Tag | SIZE', 'scale', 0) ['NE-1', 'NE-4'] frames 618 f681-f1298
+  C2 diff anim ('Tag | SIZE', 'scale', 1) ['NE-1', 'NE-4'] frames 618 f681-f1298
+  C2 diff anim ('Tag | SIZE', 'scale', 2) ['NE-1', 'NE-4'] frames 618 f681-f1298
+  C2 diff hide 02 | enamel ['C2'] frames 10 f682-f691
+  C2 diff hide B040 ['C2'] frames 10 f682-f691
+  C2 diff hide EARLIER | enamel ['NE-1'] frames 618 f681-f1298
+  C2 diff hide History axis ['NE-1'] frames 618 f681-f1298
+  C2 diff hide Ink | 02 ['C2'] frames 10 f682-f691
+  C2 diff hide Ink | EARLIER ['NE-1'] frames 618 f681-f1298
+  C2 diff hide Ink | RECENT ['NE-1'] frames 618 f681-f1298
+  C2 diff hide Ink | SIZE ['NE-1'] frames 618 f681-f1298
+  C2 diff hide RECENT | enamel ['NE-1'] frames 618 f681-f1298
+  C2 diff hide SIZE | enamel ['NE-1'] frames 618 f681-f1298
+  C2 diff hide Size axis ['NE-1'] frames 618 f681-f1298
+  C2 diff hide Tag | 02 ['C2'] frames 10 f682-f691
+  C2 diff hide Tag | EARLIER ['NE-1'] frames 618 f681-f1298
+  C2 diff hide Tag | RECENT ['NE-1'] frames 618 f681-f1298
+  C2 diff hide Tag | SIZE ['NE-1'] frames 618 f681-f1298
+  C2 diff hide Viewfinder corner ['C2'] frames 10 f682-f691
+  C2 diff hide Viewfinder corner.001 ['C2'] frames 10 f682-f691
+  C2 diff hide Viewfinder corner.002 ['C2'] frames 10 f682-f691
+  C2 diff hide Viewfinder corner.003 ['C2'] frames 10 f682-f691
+  C2 diff look ('Map | cutter | edge', 'nodes["Body"].inputs[0].default_value', 0) ['C2'] frames 167 f902-f1298
+  C2 diff look ('Map | cutter | edge', 'nodes["Body"].inputs[0].default_value', 1) ['C2'] frames 167 f902-f1298
+  C2 diff look ('Map | cutter | edge', 'nodes["Body"].inputs[0].default_value', 2) ['C2'] frames 167 f902-f1298
+  C2 diff look ('Map | cutter | edge', 'nodes["Bounce"].inputs[0].default_value', 0) ['C2'] frames 167 f902-f1298
+  C2 diff look ('Map | cutter | edge', 'nodes["Bounce"].inputs[0].default_value', 1) ['C2'] frames 167 f902-f1298
+  C2 diff look ('Map | cutter | edge', 'nodes["Bounce"].inputs[0].default_value', 2) ['C2'] frames 167 f902-f1298
+  C2 diff look ('Map | cutter | line | glow C6', 'nodes["Body"].inputs[0].default_value', 0) ['C2'] frames 167 f902-f1298
+  C2 diff look ('Map | cutter | line | glow C6', 'nodes["Body"].inputs[0].default_value', 1) ['C2'] frames 167 f902-f1298
+  C2 diff look ('Map | cutter | line | glow C6', 'nodes["Body"].inputs[0].default_value', 2) ['C2'] frames 167 f902-f1298
+  C2 diff look ('Map | cutter | line | glow C6', 'nodes["Bounce"].inputs[0].default_value', 0) ['C2'] frames 167 f902-f1298
+  C2 diff look ('Map | cutter | line | glow C6', 'nodes["Bounce"].inputs[0].default_value', 1) ['C2'] frames 167 f902-f1298
+  C2 diff look ('Map | cutter | line | glow C6', 'nodes["Bounce"].inputs[0].default_value', 2) ['C2'] frames 167 f902-f1298
+  C2 diff look ('Map | cutter | line', 'nodes["Body"].inputs[0].default_value', 0) ['C2'] frames 167 f902-f1298
+  C2 diff look ('Map | cutter | line', 'nodes["Body"].inputs[0].default_value', 1) ['C2'] frames 167 f902-f1298
+  C2 diff look ('Map | cutter | line', 'nodes["Body"].inputs[0].default_value', 2) ['C2'] frames 167 f902-f1298
+  C2 diff look ('Map | cutter | line', 'nodes["Bounce"].inputs[0].default_value', 0) ['C2'] frames 167 f902-f1298
+  C2 diff look ('Map | cutter | line', 'nodes["Bounce"].inputs[0].default_value', 1) ['C2'] frames 167 f902-f1298
+  C2 diff look ('Map | cutter | line', 'nodes["Bounce"].inputs[0].default_value', 2) ['C2'] frames 167 f902-f1298
+  C2 diff look ('Map | cutter | tablet', 'nodes["Body"].inputs[0].default_value', 0) ['C2'] frames 388 f681-f1298
+  C2 diff look ('Map | cutter | tablet', 'nodes["Body"].inputs[0].default_value', 1) ['C2'] frames 388 f681-f1298
+  C2 diff look ('Map | cutter | tablet', 'nodes["Body"].inputs[0].default_value', 2) ['C2'] frames 388 f681-f1298
+  C2 diff look ('Map | cutter | tablet', 'nodes["Bounce"].inputs[0].default_value', 0) ['C2'] frames 388 f681-f1298
+  C2 diff look ('Map | cutter | tablet', 'nodes["Bounce"].inputs[0].default_value', 1) ['C2'] frames 388 f681-f1298
+  C2 diff look ('Map | cutter | tablet', 'nodes["Bounce"].inputs[0].default_value', 2) ['C2'] frames 388 f681-f1298
+  C2 diff look ('Map | houseboat | edge', 'nodes["Body"].inputs[0].default_value', 0) ['C2'] frames 144 f902-f1099
+  C2 diff look ('Map | houseboat | edge', 'nodes["Body"].inputs[0].default_value', 1) ['C2'] frames 144 f902-f1099
+  C2 diff look ('Map | houseboat | edge', 'nodes["Body"].inputs[0].default_value', 2) ['C2'] frames 144 f902-f1099
+  C2 diff look ('Map | houseboat | edge', 'nodes["Bounce"].inputs[0].default_value', 0) ['C2'] frames 144 f902-f1099
+  C2 diff look ('Map | houseboat | edge', 'nodes["Bounce"].inputs[0].default_value', 1) ['C2'] frames 144 f902-f1099
+  C2 diff look ('Map | houseboat | edge', 'nodes["Bounce"].inputs[0].default_value', 2) ['C2'] frames 144 f902-f1099
+  C2 diff look ('Map | houseboat | line | glow C6', 'nodes["Body"].inputs[0].default_value', 0) ['C2'] frames 144 f902-f1099
+  C2 diff look ('Map | houseboat | line | glow C6', 'nodes["Body"].inputs[0].default_value', 1) ['C2'] frames 144 f902-f1099
+  C2 diff look ('Map | houseboat | line | glow C6', 'nodes["Body"].inputs[0].default_value', 2) ['C2'] frames 144 f902-f1099
+  C2 diff look ('Map | houseboat | line | glow C6', 'nodes["Bounce"].inputs[0].default_value', 0) ['C2'] frames 141 f902-f1099
+  C2 diff look ('Map | houseboat | line | glow C6', 'nodes["Bounce"].inputs[0].default_value', 1) ['C2'] frames 141 f902-f1099
+  C2 diff look ('Map | houseboat | line | glow C6', 'nodes["Bounce"].inputs[0].default_value', 2) ['C2'] frames 141 f902-f1099
+  C2 diff look ('Map | houseboat | line', 'nodes["Body"].inputs[0].default_value', 0) ['C2'] frames 144 f902-f1099
+  C2 diff look ('Map | houseboat | line', 'nodes["Body"].inputs[0].default_value', 1) ['C2'] frames 144 f902-f1099
+  C2 diff look ('Map | houseboat | line', 'nodes["Body"].inputs[0].default_value', 2) ['C2'] frames 144 f902-f1099
+  C2 diff look ('Map | houseboat | line', 'nodes["Bounce"].inputs[0].default_value', 0) ['C2'] frames 144 f902-f1099
+  C2 diff look ('Map | houseboat | line', 'nodes["Bounce"].inputs[0].default_value', 1) ['C2'] frames 144 f902-f1099
+  C2 diff look ('Map | houseboat | line', 'nodes["Bounce"].inputs[0].default_value', 2) ['C2'] frames 144 f902-f1099
+  C2 diff look ('Map | houseboat | tablet', 'nodes["Body"].inputs[0].default_value', 0) ['C2'] frames 358 f681-f1099
+  C2 diff look ('Map | houseboat | tablet', 'nodes["Body"].inputs[0].default_value', 1) ['C2'] frames 358 f681-f1099
+  C2 diff look ('Map | houseboat | tablet', 'nodes["Body"].inputs[0].default_value', 2) ['C2'] frames 358 f681-f1099
+  C2 diff look ('Map | houseboat | tablet', 'nodes["Bounce"].inputs[0].default_value', 0) ['C2'] frames 358 f681-f1099
+  C2 diff look ('Map | houseboat | tablet', 'nodes["Bounce"].inputs[0].default_value', 1) ['C2'] frames 358 f681-f1099
+  C2 diff look ('Map | houseboat | tablet', 'nodes["Bounce"].inputs[0].default_value', 2) ['C2'] frames 358 f681-f1099
+frame census C3: diff identities 20, diff identity-frames 280, sources ['NE-1']
+  C3 diff anim ('Tag | EARLIER', 'scale', 0) ['NE-1'] frames 14 f1299-f1312
+  C3 diff anim ('Tag | EARLIER', 'scale', 1) ['NE-1'] frames 14 f1299-f1312
+  C3 diff anim ('Tag | EARLIER', 'scale', 2) ['NE-1'] frames 14 f1299-f1312
+  C3 diff anim ('Tag | RECENT', 'scale', 0) ['NE-1'] frames 14 f1299-f1312
+  C3 diff anim ('Tag | RECENT', 'scale', 1) ['NE-1'] frames 14 f1299-f1312
+  C3 diff anim ('Tag | RECENT', 'scale', 2) ['NE-1'] frames 14 f1299-f1312
+  C3 diff anim ('Tag | SIZE', 'scale', 0) ['NE-1'] frames 14 f1299-f1312
+  C3 diff anim ('Tag | SIZE', 'scale', 1) ['NE-1'] frames 14 f1299-f1312
+  C3 diff anim ('Tag | SIZE', 'scale', 2) ['NE-1'] frames 14 f1299-f1312
+  C3 diff hide EARLIER | enamel ['NE-1'] frames 14 f1299-f1312
+  C3 diff hide History axis ['NE-1'] frames 14 f1299-f1312
+  C3 diff hide Ink | EARLIER ['NE-1'] frames 14 f1299-f1312
+  C3 diff hide Ink | RECENT ['NE-1'] frames 14 f1299-f1312
+  C3 diff hide Ink | SIZE ['NE-1'] frames 14 f1299-f1312
+  C3 diff hide RECENT | enamel ['NE-1'] frames 14 f1299-f1312
+  C3 diff hide SIZE | enamel ['NE-1'] frames 14 f1299-f1312
+  C3 diff hide Size axis ['NE-1'] frames 14 f1299-f1312
+  C3 diff hide Tag | EARLIER ['NE-1'] frames 14 f1299-f1312
+  C3 diff hide Tag | RECENT ['NE-1'] frames 14 f1299-f1312
+  C3 diff hide Tag | SIZE ['NE-1'] frames 14 f1299-f1312
+glow C6 Bounce peaks f1059-1073 in copy: {'Map | cutter | line | glow C6[0]': 3.000768, 'Map | cutter | line | glow C6[1]': 1.600148, 'Map | cutter | line | glow C6[2]': 0.356943, 'Map | houseboat | line | glow C6[0]': 3.000768, 'Map | houseboat | line | glow C6[1]': 1.600148, 'Map | houseboat | line | glow C6[2]': 0.356943}
+diff vs spec-c2.before-rerun: files differing ['INDEX.json', 'anim.json', 'layout.json'], changed paths 17
+  before-rerun changed INDEX.json ('counts', 'anim_channels')
+  before-rerun changed anim.json ('channels', 'B001 | LLM', 'hide_viewport', 0)
+  before-rerun changed anim.json ('channels', 'B007 | Google', 'hide_viewport', 0)
+  before-rerun changed anim.json ('channels', 'B048 | Interior', 'hide_viewport', 0)
+  before-rerun changed anim.json ('channels', 'B048 | Phosphor', 'hide_viewport', 0)
+  before-rerun changed anim.json ('channels', 'Tag | EARLIER', 'scale', 0)
+  before-rerun changed anim.json ('channels', 'Tag | EARLIER', 'scale', 1)
+  before-rerun changed anim.json ('channels', 'Tag | EARLIER', 'scale', 2)
+  before-rerun changed anim.json ('channels', 'Tag | RECENT', 'scale', 0)
+  before-rerun changed anim.json ('channels', 'Tag | RECENT', 'scale', 1)
+  before-rerun changed anim.json ('channels', 'Tag | RECENT', 'scale', 2)
+  before-rerun changed anim.json ('channels', 'Tag | SIZE', 'scale', 0)
+  before-rerun changed anim.json ('channels', 'Tag | SIZE', 'scale', 1)
+  before-rerun changed anim.json ('channels', 'Tag | SIZE', 'scale', 2)
+  before-rerun changed layout.json ('objects', 'History axis', 'parent')
+  before-rerun changed layout.json ('objects', 'Origin', 'parent')
+  before-rerun changed layout.json ('objects', 'Size axis', 'parent')
+B023 always_hidden added by prep: [] (already in live spec: 10)
+INDEX counts before {'anim_channels': 554, 'static': 513, 'look': 553} after {'anim_channels': 550, 'static': 513, 'look': 553}
+declared changed paths vs live spec: 104
+  changed INDEX.json ('counts', 'anim_channels')
+  changed anim.json ('channels', 'B040 | Photograph', 'scale', 0)
+  changed anim.json ('channels', 'B040 | Photograph', 'scale', 1)
+  changed anim.json ('channels', 'B040 | Photograph', 'scale', 2)
+  changed anim.json ('channels', 'B040', 'scale', 0)
+  changed anim.json ('channels', 'B040', 'scale', 1)
+  changed anim.json ('channels', 'B040', 'scale', 2)
+  changed anim.json ('channels', 'Fleet | Houseboat.001', 'delta_location', 2)
+  changed anim.json ('channels', 'Function | Home', 'scale', 0)
+  changed anim.json ('channels', 'Function | Home', 'scale', 1)
+  changed anim.json ('channels', 'Function | Home', 'scale', 2)
+  changed anim.json ('channels', 'Function | Patrol', 'scale', 0)
+  changed anim.json ('channels', 'Function | Patrol', 'scale', 1)
+  changed anim.json ('channels', 'Function | Patrol', 'scale', 2)
+  changed anim.json ('channels', 'Tag | EARLIER', 'scale', 0)
+  changed anim.json ('channels', 'Tag | EARLIER', 'scale', 1)
+  changed anim.json ('channels', 'Tag | EARLIER', 'scale', 2)
+  changed anim.json ('channels', 'Tag | RECENT', 'scale', 0)
+  changed anim.json ('channels', 'Tag | RECENT', 'scale', 1)
+  changed anim.json ('channels', 'Tag | RECENT', 'scale', 2)
+  changed anim.json ('channels', 'Tag | SIZE', 'scale', 0)
+  changed anim.json ('channels', 'Tag | SIZE', 'scale', 1)
+  changed anim.json ('channels', 'Tag | SIZE', 'scale', 2)
+  changed intended-differences.json ('differences', 'axes-kept-past-f93', 'objects')
+  changed intended-differences.json ('differences', 'axes-kept-past-f93', 'proof')
+  changed intended-differences.json ('differences', 'axes-kept-past-f93', 'what')
+  changed intended-differences.json ('differences', 'print-settle-on-word')
+  changed intended-differences.json ('differences', 'question-stillness-b041')
+  changed intended-differences.json ('differences', 'shutter-blades-from-edges')
+  changed intended-differences.json ('differences', 'viewfinder-on-words')
+  changed intended-differences.json ('replaced_by', 'Major axis')
+  changed intended-differences.json ('replaced_by', 'Major axis.001')
+  changed look.json ('params', 'Map | cutter | edge', 'nodes["Body"].inputs[0].default_value', 0)
+  changed look.json ('params', 'Map | cutter | edge', 'nodes["Body"].inputs[0].default_value', 1)
+  changed look.json ('params', 'Map | cutter | edge', 'nodes["Body"].inputs[0].default_value', 2)
+  changed look.json ('params', 'Map | cutter | edge', 'nodes["Bounce"].inputs[0].default_value', 0)
+  changed look.json ('params', 'Map | cutter | edge', 'nodes["Bounce"].inputs[0].default_value', 1)
+  changed look.json ('params', 'Map | cutter | edge', 'nodes["Bounce"].inputs[0].default_value', 2)
+  changed look.json ('params', 'Map | cutter | line | glow C6', 'nodes["Body"].inputs[0].default_value', 0)
+  changed look.json ('params', 'Map | cutter | line | glow C6', 'nodes["Body"].inputs[0].default_value', 1)
+  changed look.json ('params', 'Map | cutter | line | glow C6', 'nodes["Body"].inputs[0].default_value', 2)
+  changed look.json ('params', 'Map | cutter | line | glow C6', 'nodes["Bounce"].inputs[0].default_value', 0)
+  changed look.json ('params', 'Map | cutter | line | glow C6', 'nodes["Bounce"].inputs[0].default_value', 1)
+  changed look.json ('params', 'Map | cutter | line | glow C6', 'nodes["Bounce"].inputs[0].default_value', 2)
+  changed look.json ('params', 'Map | cutter | line', 'nodes["Body"].inputs[0].default_value', 0)
+  changed look.json ('params', 'Map | cutter | line', 'nodes["Body"].inputs[0].default_value', 1)
+  changed look.json ('params', 'Map | cutter | line', 'nodes["Body"].inputs[0].default_value', 2)
+  changed look.json ('params', 'Map | cutter | line', 'nodes["Bounce"].inputs[0].default_value', 0)
+  changed look.json ('params', 'Map | cutter | line', 'nodes["Bounce"].inputs[0].default_value', 1)
+  changed look.json ('params', 'Map | cutter | line', 'nodes["Bounce"].inputs[0].default_value', 2)
+  changed look.json ('params', 'Map | cutter | tablet', 'nodes["Body"].inputs[0].default_value', 0)
+  changed look.json ('params', 'Map | cutter | tablet', 'nodes["Body"].inputs[0].default_value', 1)
+  changed look.json ('params', 'Map | cutter | tablet', 'nodes["Body"].inputs[0].default_value', 2)
+  changed look.json ('params', 'Map | cutter | tablet', 'nodes["Bounce"].inputs[0].default_value', 0)
+  changed look.json ('params', 'Map | cutter | tablet', 'nodes["Bounce"].inputs[0].default_value', 1)
+  changed look.json ('params', 'Map | cutter | tablet', 'nodes["Bounce"].inputs[0].default_value', 2)
+  changed look.json ('params', 'Map | houseboat | edge', 'nodes["Body"].inputs[0].default_value', 0)
+  changed look.json ('params', 'Map | houseboat | edge', 'nodes["Body"].inputs[0].default_value', 1)
+  changed look.json ('params', 'Map | houseboat | edge', 'nodes["Body"].inputs[0].default_value', 2)
+  changed look.json ('params', 'Map | houseboat | edge', 'nodes["Bounce"].inputs[0].default_value', 0)
+  changed look.json ('params', 'Map | houseboat | edge', 'nodes["Bounce"].inputs[0].default_value', 1)
+  changed look.json ('params', 'Map | houseboat | edge', 'nodes["Bounce"].inputs[0].default_value', 2)
+  changed look.json ('params', 'Map | houseboat | line | glow C6', 'nodes["Body"].inputs[0].default_value', 0)
+  changed look.json ('params', 'Map | houseboat | line | glow C6', 'nodes["Body"].inputs[0].default_value', 1)
+  changed look.json ('params', 'Map | houseboat | line | glow C6', 'nodes["Body"].inputs[0].default_value', 2)
+  changed look.json ('params', 'Map | houseboat | line | glow C6', 'nodes["Bounce"].inputs[0].default_value', 0)
+  changed look.json ('params', 'Map | houseboat | line | glow C6', 'nodes["Bounce"].inputs[0].default_value', 1)
+  changed look.json ('params', 'Map | houseboat | line | glow C6', 'nodes["Bounce"].inputs[0].default_value', 2)
+  changed look.json ('params', 'Map | houseboat | line', 'nodes["Body"].inputs[0].default_value', 0)
+  changed look.json ('params', 'Map | houseboat | line', 'nodes["Body"].inputs[0].default_value', 1)
+  changed look.json ('params', 'Map | houseboat | line', 'nodes["Body"].inputs[0].default_value', 2)
+  changed look.json ('params', 'Map | houseboat | line', 'nodes["Bounce"].inputs[0].default_value', 0)
+  changed look.json ('params', 'Map | houseboat | line', 'nodes["Bounce"].inputs[0].default_value', 1)
+  changed look.json ('params', 'Map | houseboat | line', 'nodes["Bounce"].inputs[0].default_value', 2)
+  changed look.json ('params', 'Map | houseboat | tablet', 'nodes["Body"].inputs[0].default_value', 0)
+  changed look.json ('params', 'Map | houseboat | tablet', 'nodes["Body"].inputs[0].default_value', 1)
+  changed look.json ('params', 'Map | houseboat | tablet', 'nodes["Body"].inputs[0].default_value', 2)
+  changed look.json ('params', 'Map | houseboat | tablet', 'nodes["Bounce"].inputs[0].default_value', 0)
+  changed look.json ('params', 'Map | houseboat | tablet', 'nodes["Bounce"].inputs[0].default_value', 1)
+  changed look.json ('params', 'Map | houseboat | tablet', 'nodes["Bounce"].inputs[0].default_value', 2)
+  changed photo.json ('capture_frame',)
+  changed photo.json ('capture_source',)
+  changed photo.json ('images', 'draft')
+  changed photo.json ('images', 'final')
+  changed sets.json ('grid', 'instance', 'axes')
+  changed u4-hide-render.json ('objects', '02 | enamel', 'runs')
+  changed u4-hide-render.json ('objects', 'B040', 'runs')
+  changed u4-hide-render.json ('objects', 'EARLIER | enamel', 'runs')
+  changed u4-hide-render.json ('objects', 'History axis', 'runs')
+  changed u4-hide-render.json ('objects', 'Ink | 02', 'runs')
+  changed u4-hide-render.json ('objects', 'Ink | EARLIER', 'runs')
+  changed u4-hide-render.json ('objects', 'Ink | RECENT', 'runs')
+  changed u4-hide-render.json ('objects', 'Ink | SIZE', 'runs')
+  changed u4-hide-render.json ('objects', 'RECENT | enamel', 'runs')
+  changed u4-hide-render.json ('objects', 'SIZE | enamel', 'runs')
+  changed u4-hide-render.json ('objects', 'Size axis', 'runs')
+  changed u4-hide-render.json ('objects', 'Tag | 02', 'runs')
+  changed u4-hide-render.json ('objects', 'Tag | EARLIER', 'runs')
+  changed u4-hide-render.json ('objects', 'Tag | RECENT', 'runs')
+  changed u4-hide-render.json ('objects', 'Tag | SIZE', 'runs')
+  changed u4-hide-render.json ('objects', 'Viewfinder corner', 'runs')
+  changed u4-hide-render.json ('objects', 'Viewfinder corner.001', 'runs')
+  changed u4-hide-render.json ('objects', 'Viewfinder corner.002', 'runs')
+  changed u4-hide-render.json ('objects', 'Viewfinder corner.003', 'runs')
+anim list positions differing by order only: {'channels': 352, 'static': 0}
+live spec files hashed: 23, unchanged during prep: True
+CENSUS PASS: every NE-1 (24) + NE4 pulse (9) + speed declaration (0 entries) + C2 (91 applied) fill entry present same value; no undeclared change; frame census f1-1962 judged 2016 unjudged 0; probes 11/11 caught

@@ -1,0 +1,8 @@
+identity verify live /home/hatch/workspace/projects/section-zero-blender/unit4-build/spec vs copy /home/hatch/workspace/projects/section-zero-blender/work/u4-c2-merge-prep/spec-c2
+identity diff paths 4
+json files judged 19
+  diff DECISIONS-APPLIED.json:counts.pending (allowed bookkeeping)
+  diff DECISIONS-APPLIED.json:counts.spec (allowed bookkeeping)
+  diff DECISIONS-APPLIED.json:rows.NE-1.disposition (allowed bookkeeping)
+  diff DECISIONS-APPLIED.json:rows.NE-1.what (allowed bookkeeping)
+IDENTITY VERIFY PASS: diff paths 4, allowed bookkeeping 4, unallowed 0

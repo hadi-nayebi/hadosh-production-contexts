@@ -1,0 +1,95 @@
+{
+ "_status": "filled U4-SPEC-FILL Dec 26 2026 from accepted v3 dump (check_dump PASS, 1962 frames); owned TODO rows name their job",
+ "job": "U4-ASSETS",
+ "library": {
+  "collection": "Workshop set",
+  "path": "kit/workshop_set.blend",
+  "how": "link, never append; no override. LANGUAGE MODELS sign permanent from the linked set (Hadi: never disappears); verify sign visible in every workshop frame",
+  "never_override": [
+   "Window wash sun",
+   "LANGUAGE MODELS sign (never hidden, never shrunk)"
+  ]
+ },
+ "groups": {
+  "rigged_assets": {
+   "dictionary": {
+    "members": [
+     "B002 | turning leaf 1",
+     "B002 | turning leaf 2",
+     "B002 | turning leaf 3",
+     "B008 | closing hinge",
+     "Binding | silk bookmark",
+     "Binding | spine",
+     "Cover | Dictionary",
+     "Cover | English",
+     "Cover | fleuron",
+     "Cover | fleuron.001",
+     "Cover | fleuron.002",
+     "Cover | fleuron.003",
+     "Cover | gilt edge",
+     "Cover | gilt edge.001",
+     "Cover | gilt edge.002",
+     "Cover | gilt edge.003",
+     "Cover | gilt upright",
+     "Cover | gilt upright.001",
+     "Cover | gilt upright.002",
+     "Cover | gilt upright.003",
+     "Cover | ornament",
+     "Cover | ornament.001",
+     "Dictionary | Left board",
+     "Dictionary | Left endpaper",
+     "Dictionary | Left signatures",
+     "Dictionary | Left typeset leaf",
+     "Dictionary | Right board",
+     "Dictionary | Right endpaper",
+     "Dictionary | Right signatures",
+     "Dictionary | Right typeset leaf",
+     "Dictionary | lift or move this root",
+     "Dictionary | recto",
+     "Spine | raised band",
+     "Spine | raised band.001",
+     "Spine | raised band.002",
+     "Spine | raised band.003",
+     "Spine | raised band.004",
+     "Spine | raised band.005",
+     "Spine | rounded leather"
+    ],
+    "collection": "Dictionary",
+    "how": "own asset file kit/assets/dictionary.blend, link + override hierarchy at root; shot keys only DICT | controls props, constant 1 (closed) all unit (spec/dictionary_rig.json, U2-ASSETS)"
+   }
+  },
+  "rigid_movers": {}
+ },
+ "tray": {
+  "top_z": 0.083,
+  "how": "Unit 3 as-built floor (hub fill floor_z); v3 evaluated interior floor ring z 0.082 local + tray world z 0.001 agree within 1.5e-3; tray static all unit"
+ },
+ "pending": [
+  "admitted Blender session: check_set.py verify list as unit2-build/SET-LINK.md"
+ ],
+ "grid": {
+  "asset": "kit/assets/grid.blend",
+  "how": "one master grid instanced at the tray origin; per-grid timing/size (Hadi grid concept Dec 24)",
+  "instance": {
+   "name": "Grid \u2022 size and history",
+   "origin": [
+    0.1,
+    -0.58,
+    0.1442
+   ],
+   "size": 0.943098539,
+   "appear": -53,
+   "leave": 94,
+   "pulses": [],
+   "reason": "Unit 3 hub grid continued across the 3->4 join: origin/size = Unit 3 as built (unit3-build/spec/sets.json grid.instance.origin (Unit 3 as built; v3 grid root XY equal)); open before f1 (appear 1-REVEAL_T=-53) so it is fully open at f1 like Unit 3's last frame; leave 94 = first frame v3 no longer draws it (Grid root scale 1e-5 f94, keys-v3); kit exit = 24-frame alpha dissolve; no pulse words in Unit 4 (no Origin pin keys in keys-v3)",
+   "z_axis": false,
+   "z_axis_reason": "Z drawn by story asset B036 | Speed axis at the same hub (introduced B036 f57); kit spindle would duplicate it. Unit 4 introduces the Z axis (B036 \"We need a third number, pointing straight up from the tray\"), but the SCENE draws it: Spindle | inlay + Arrowhead under B036 | Speed axis at the hub (0.1,-0.58), first drawn f58 (v3 eval). kit/origin_grid: z_axis False when the scene already draws its own axis through this origin. A kit spindle would show from frame 1, 57 frames before the story draws Z, and pop in at the 3->4 join (Unit 3 GEN z_axis false).",
+   "axes": {
+    "leave": 1313,
+    "exit": "shrink",
+    "exit_len": 14,
+    "reason": "NE-1: size and history axis lines stay while B038-B043 speak about them; leave by shrink (their lines retract into the hub, the mirror of their centre-out build) f1299-1313 in the B044->B045 pause, before the B045 register builds (f1324), clear of the PA-3 retime stillness 1290..1294"
+   }
+  }
+ }
+}
