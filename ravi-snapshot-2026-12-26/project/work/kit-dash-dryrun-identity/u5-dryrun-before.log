@@ -1,0 +1,17 @@
+DRYRUN /home/hatch/workspace/projects/section-zero-blender/unit5-build/spec: FAIL
+  L0_render      ok
+  L1_sets        ok
+  L2_assets      ok
+  L3_desk_words  ok
+  L2c_arrows     ok
+  L4_anim        ok
+  L4b_hide       ok
+  L5_look        ok
+  L5b_fades      ok
+  L6_camera      ok
+  L6b_rigs       ok
+  L6d_camera_children ok
+  L6c_grid       ERROR: AttributeError: 'FakeMatrix' object has no attribute 'Identity'  [arrow_layer.py:1724 build_grids <- grid_asset.py:808 place <- gn_screen_dash.py:147 make_dash_line]
+  L7_sound       ok
+  spec paths dereferenced: 470
+  census assets     unit5-build/assets/u5_props.blend objects=145 materials=3 collections=28

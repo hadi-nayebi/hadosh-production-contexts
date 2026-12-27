@@ -1,0 +1,14 @@
+cpulock: normal waited 36.0s
+PASS honest chunk: no frame problems
+PASS stale-but-valid PNG refused by frame number
+PASS refusal names provenance/stale
+PASS quarantine moves only the stale frame
+PASS re-drawn frame passes
+PASS blend path newer than frames: honest frames still pass
+PASS missing manifest: all frames refused by name
+PASS malformed manifest '[]' refused by name
+PASS malformed manifest '"x"' refused by name
+PASS malformed manifest '{"blend": 3}' refused by name
+PASS malformed manifest 'not json' refused by name
+PASS restored manifest passes again
+FAILURES none

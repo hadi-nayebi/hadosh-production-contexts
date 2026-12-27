@@ -1,0 +1,19 @@
+FAIL known-bad: sample at float64 key x is the key value, finite  got nan
+PASS exact window inside f=10.0 -> key value  got 1.0
+FAIL exact window inside f=10.00009 -> key value  got 1.0000089406967163
+FAIL exact window inside f=9.99991 -> key value  got 0.9999910593032837
+PASS exact window outside f=10.00011 -> interpolated  got 1.0000109672546387
+PASS exact window outside f=9.99989 -> interpolated  got 0.9999890327453613
+FAIL exact window CONSTANT f=9.99995 -> following key value  got 0.0
+PASS CONSTANT mid-segment still holds prev value
+FAIL endpoint value is float32  got 0.3
+FAIL findzero failure -> 0.0 not NaN  got nan
+PASS fail-closed f=nan -> NaN  got nan
+FAIL fail-closed f=inf -> NaN  got 2.0
+PASS fail-closed key x=nan -> NaN  got nan
+FAIL fail-closed key y=inf -> NaN  got inf
+PASS fail-closed handle nan -> NaN  got nan
+PASS mid-segment bezier finite + monotone sample
+PASS empty keys -> 0.0
+PASS before first / after last CONSTANT hold
+FAILURES 8

@@ -1,0 +1,10 @@
+GRID U5 local 1 parent Hub | local world (0.0, 0.0, 0.0)
+GRID U5 distant 1 parent Hub | distant world (0.590629, 0.590629, -0.590629)
+ZOBJ Origin grid | U5 distant 1 | z+ end chain Origin grid | U5 distant 1 | z+ end < Hub | distant world (0.590629, 0.590629, 0.509371) bbox None
+ZOBJ Origin grid | U5 distant 1 | z+ ruler chain Origin grid | U5 distant 1 | z+ ruler world (0.0, 0.0, 0.0) bbox ((0.588928, 0.59233), (0.588949, 0.592309), (-0.590629, 0.509371))
+ZOBJ Origin grid | U5 distant 1 | z- end chain Origin grid | U5 distant 1 | z- end < Hub | distant world (0.590629, 0.590629, -1.540629) bbox None
+ZOBJ Origin grid | U5 distant 1 | z- ruler chain Origin grid | U5 distant 1 | z- ruler world (0.0, 0.0, 0.0) bbox ((0.588928, 0.59233), (0.588949, 0.592309), (-1.540629, -0.590629))
+DIAG DONE
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+
+Blender quit

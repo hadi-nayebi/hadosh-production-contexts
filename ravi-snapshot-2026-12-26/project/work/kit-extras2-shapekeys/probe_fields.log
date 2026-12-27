@@ -1,0 +1,29 @@
+cpulock: normal waited 62.7s
+Mesh key {'type': 'Key', 'name': '*key', 'base': 'key', 'off': 224, 'size': 8, 'ptr': True, 'dims': []}
+Key block {'type': 'ListBase', 'name': 'block', 'base': 'block', 'off': 264, 'size': 16, 'ptr': False, 'dims': []}
+Key refkey {'type': 'KeyBlock', 'name': '*refkey', 'base': 'refkey', 'off': 216, 'size': 8, 'ptr': True, 'dims': []}
+Key adt {'type': 'AnimData', 'name': '*adt', 'base': 'adt', 'off': 208, 'size': 8, 'ptr': True, 'dims': []}
+KeyBlock name {'type': 'char', 'name': 'name[64]', 'base': 'name', 'off': 48, 'size': 64, 'ptr': False, 'dims': [64]}
+KeyBlock curval {'type': 'float', 'name': 'curval', 'base': 'curval', 'off': 20, 'size': 4, 'ptr': False, 'dims': []}
+KeyBlock next {'type': 'KeyBlock', 'name': '*next', 'base': 'next', 'off': 0, 'size': 8, 'ptr': True, 'dims': []}
+AnimData action {'type': 'bAction', 'name': '*action', 'base': 'action', 'off': 0, 'size': 8, 'ptr': True, 'dims': []}
+AnimData drivers {'type': 'ListBase', 'name': 'drivers', 'base': 'drivers', 'off': 192, 'size': 16, 'ptr': False, 'dims': []}
+FCurve rna_path {'type': 'char', 'name': '*rna_path', 'base': 'rna_path', 'off': 88, 'size': 8, 'ptr': True, 'dims': []}
+FCurve next {'type': 'FCurve', 'name': '*next', 'base': 'next', 'off': 0, 'size': 8, 'ptr': True, 'dims': []}
+KEY B002 | turning leaf 1 | key Key.004 | ref At rest | blocks [('At rest', 0.0), ('Curl 01', 0.0), ('Curl 02', 0.0), ('Curl 03', 0.0), ('Curl 04', 0.0), ('Curl 05', 0.0), ('Curl 06', 0.0), ('Curl 07', 0.0), ('Curl 08', 0.0), ('Curl 09', 1.0)] | adt paths []
+KEY B002 | turning leaf 2 | key Key.005 | ref At rest | blocks [('At rest', 0.0), ('Curl 01', 0.0), ('Curl 02', 0.0), ('Curl 03', 0.0), ('Curl 04', 0.0), ('Curl 05', 0.0), ('Curl 06', 0.0), ('Curl 07', 0.0), ('Curl 08', 0.0), ('Curl 09', 1.0)] | adt paths []
+KEY B002 | turning leaf 3 | key Key.006 | ref At rest | blocks [('At rest', 0.0), ('Curl 01', 0.0), ('Curl 02', 0.0), ('Curl 03', 0.0), ('Curl 04', 0.0), ('Curl 05', 0.0), ('Curl 06', 0.0), ('Curl 07', 0.0), ('Curl 08', 0.0), ('Curl 09', 1.0)] | adt paths []
+KEY Dictionary | Left signatures | key Key.001 | ref Relaxed spread | blocks [('Relaxed spread', 0.0), ('Pressed together', 1.0)] | adt paths []
+KEY Dictionary | Left typeset leaf | key Key | ref Relaxed spread | blocks [('Relaxed spread', 0.0), ('Pressed together', 1.0)] | adt paths []
+KEY Dictionary | Right signatures | key Key.003 | ref Relaxed spread | blocks [('Relaxed spread', 0.0), ('Pressed together', 1.0)] | adt paths []
+KEY Dictionary | Right typeset leaf | key Key.002 | ref Relaxed spread | blocks [('Relaxed spread', 0.0), ('Pressed together', 1.0)] | adt paths []
+meshes with Mesh.key: 7
+evaluated!=base meshes in geom-v6: 8
+DIFF ('B002 | turning leaf 1', [], [])
+DIFF ('B002 | turning leaf 2', [], [])
+DIFF ('B002 | turning leaf 3', [], [])
+DIFF ('Dictionary | Left signatures', [], [])
+DIFF ('Dictionary | Left typeset leaf', [], [])
+DIFF ('Dictionary | Right signatures', [], [])
+DIFF ('Dictionary | Right typeset leaf', [], [])
+DIFF ('Direction | head', ['Roundover', 'Surface normals'], [])

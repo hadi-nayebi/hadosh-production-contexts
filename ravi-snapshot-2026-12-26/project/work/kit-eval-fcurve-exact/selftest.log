@@ -1,0 +1,58 @@
+PASS cubic polynomial exact through one Bezier segment (quarter frames)  max err 2.50e-07
+PASS auto breaks = launch + contacts  [79.0, 95.0, 104.0, 110.0, 114.0]
+PASS z: 5 keys reproduce 36 baked frames + holds  keys 5 err 6.56e-07 @93
+PASS x: 2 keys, LINEAR (constant tail trimmed, extrapolation holds)  keys 2 err 2.38e-07
+PASS arc_keys_1d(z, hops) == motion.arc_points + bounce_heights  err 6.56e-07 @93
+PASS arc_keys_1d(x) linear  err 2.38e-07
+PASS grow_keys == motion.grow_profile (dot -> 1.0 at apex)  err 1.49e-07 @80
+PASS negative control: flat launch handle is caught  err 1.028
+PASS negative control: one segment across contacts refused
+PASS splice
+PASS write_fcurve: percent-scaled aim remap 18 keys all land (min gap 0.0687 > 0.01)  18 landed
+PASS write_fcurve: scaled remap co/handles exact in float32
+FAIL scaled remap == 0..1 remap composed (affine domain, sampled)
+PASS identity remap percent -> factor exact
+PASS eval at float64 key x = key value (was NaN)  got -1.555788278579712
+PASS eval exact window 0.0001 inside -> key value
+FAIL eval exact window 0.0001 outside -> interpolated
+PASS eval findzero failure -> 0.0 (Blender cvalue), not NaN
+PASS eval non-finite f/coords fail closed NaN
+PASS write_fcurve: kept outside range + new keys land  [(10.0, 1.0), (50.02000045776367, 5.0), (50.040000915527344, 6.0), (90.0, 3.0)]
+PASS write_fcurve duplicate x refused  ('key x not strictly increasing (duplicate or unsorted)', 'write_fcurve new_keys', 1, 1.0, 1.0)
+PASS write_fcurve unsorted x refused  ('key x not strictly increasing (duplicate or unsorted)', 'write_fcurve new_keys', 1, 2.0, 1.0)
+PASS write_fcurve empty refused  ('empty key set', 'write_fcurve new_keys')
+PASS write_fcurve non-finite refused  ('key field not a finite pair', 'write_fcurve new_keys', 0, 'co', [nan, 0.0])
+PASS write_fcurve missing handle field refused  ('key field not a finite pair', 'write_fcurve new_keys', 0, 'hl', None)
+PASS write_fcurve new key colliding with kept key refused  ('key x not strictly increasing (duplicate or unsorted)', 'write_fcurve merged (kept outside [40, 60] + new)', 1, 10.0, 
+PASS validate_key_xs duplicate refused  ('key x not strictly increasing (duplicate or unsorted)', 'probe', 1, 1, 1)
+PASS raw 0..1 aim remap refused by name (GEN 09:34 known-bad)  ('key x gap <= 0.01: Blender insert/update merges keys this close; scale the domain', 'write_fcurve new_keys', 15, 0.989
+PASS write_fcurve close pair 50.005/50.009 refused  ('key x gap <= 0.01: Blender insert/update merges keys this close; scale the domain', 'write_fcurve new_keys', 1, 50.005
+PASS validate_key_xs gap exactly 0.01 refused  ('key x gap <= 0.01: Blender insert/update merges keys this close; scale the domain', 'probe', 1, 0.0, 0.01)
+PASS validate_key_xs float32-colliding xs refused (gap > 0.01, ulp bigger)  ('key x not distinct in float32 storage', 'probe', 1, 1000000000.0, 1000000000.02)
+PASS validate_keys accepts every Blender ipo value
+PASS validate_keys ipo=FOO refused by name  ('key field not a Blender enum value', 'probe', 1, 'ipo', 'FOO')
+PASS validate_keys accepts every Blender h1 value
+PASS validate_keys h1=FOO refused by name  ('key field not a Blender enum value', 'probe', 1, 'h1', 'FOO')
+PASS validate_keys accepts every Blender h2 value
+PASS validate_keys h2=FOO refused by name  ('key field not a Blender enum value', 'probe', 1, 'h2', 'FOO')
+PASS validate_keys accepts every Blender easing value
+PASS validate_keys easing=FOO refused by name  ('key field not a Blender enum value', 'probe', 1, 'easing', 'FOO')
+PASS validate_keys accepts every Blender type value
+PASS validate_keys type=FOO refused by name  ('key field not a Blender enum value', 'probe', 1, 'type', 'FOO')
+PASS validate_keys back=nan refused by name  ('key field not a finite number', 'probe', 0, 'back', nan)
+PASS validate_keys amplitude=inf refused by name  ('key field not a finite number', 'probe', 0, 'amplitude', inf)
+PASS validate_keys period=inf refused by name  ('key field not a finite number', 'probe', 0, 'period', inf)
+PASS validate_keys back=True refused by name  ('key field not a finite number', 'probe', 0, 'back', True)
+PASS validate_keys period='FOO' refused by name  ('key field not a finite number', 'probe', 0, 'period', 'FOO')
+PASS validate_keys optional easing/back/amplitude/period/type None = absent
+PASS validate_key_xs dict container refused  ('key xs not a sequence', 'probe', 'dict')
+PASS validate_key_xs string container refused  ('key xs not a sequence', 'probe', 'str')
+PASS validate_keys dict container refused  ('key set not a sequence', 'probe', 'dict')
+PASS write_fcurve kept key type preserved (BREAKDOWN)  [((10.0, 1.0), 'BREAKDOWN'), ((50.0, 3.0), 'KEYFRAME')]
+PASS ink_dash reveal pair 100/100.02 lands both keys exact LINEAR  [(100.0, 0.0), (100.0199966430664, 1.0)]
+PASS ink_dash close reveal pair 100/100.005 refused by name  ('key x gap <= 0.01: Blender insert/update merges keys this close; scale the domain', 'ink_dash reveal Stroke', 1, 100, 
+PASS ink_dash reveal non-finite value refused by name  ('ink_dash reveal value not a finite number', 'Stroke', 0, nan)
+PASS ink_dash reveal duplicate frame refused by name  ('key x not strictly increasing (duplicate or unsorted)', 'ink_dash reveal Stroke', 1, 1, 1)
+PASS ink_dash has no keyframe_insert call left
+PASS enumeration: 2866 spec key sets / 19674 keys all survive Blender storage (gap > 0.01, float32 distinct)
+SELFTEST SPARSE_KEYS FAIL ['scaled remap == 0..1 remap composed (affine domain, sampled)', 'eval exact window 0.0001 outside -> interpolated']

@@ -1,0 +1,10 @@
+rows 77: run 25 listed 17 film-ci 35; pass 13; digest 62419068fc8389be
+PROBLEM section_zero_unit_upgrade:71 fails in the film-check run (rc missing-from-film-run) and has no owner job: python3 kit/test_drawn_opacity.py
+PROBLEM section_zero_unit_upgrade:86 fails in the film-check run (rc 1); owner KIT-CI-TIERS-DISCOVERY-R2 is superseded (closed = done/superseded): python3 kit/test_ci_tiers.py
+PROBLEM section_zero_unit_upgrade:91 fails in the film-check run (rc 1); owner KIT-SELFTEST-INFO-STANDIN is done (closed = done/superseded): python3 kit/test_selftest_info.py
+PROBLEM section_zero_unit_upgrade:154 not run: python3 work/u3-compare-nan-2/nan2_known_bads.py
+PROBLEM section_zero_unit_upgrade:164 not run: python3 unit3-build/test_gate_u3_gen.py
+PROBLEM section_zero_unit_upgrade:164 not run: python3 unit3-build/test_blendread_sdna.py
+PROBLEM worker_build:47 not run: python3 -c "import known_bad_shapes; print(len(known_bad_shapes.SHAPES))"
+PROBLEM worker_build:60 not run: python3 test_code_done_evidence.py
+PROBLEM worker_review:18 not run: python3 review-method/archive_report.py --check

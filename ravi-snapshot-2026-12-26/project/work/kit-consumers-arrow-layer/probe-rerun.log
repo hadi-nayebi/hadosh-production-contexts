@@ -1,0 +1,34 @@
+PASS consumed count grew past 330 474
+PASS read boats_map.boats.*.angle_deg 
+PASS read sets.grid.instance.z_axis 
+PASS read sets.grid.instance.origin 
+PASS read arrows.map_arrows.defaults.seat.hub_z 
+PASS read arrows.history_axis_placement.*.start 
+PASS read arrows.overlap_episodes 
+PASS read arrows.map_arrows.items.*.material.shaft 
+PASS read leaders.more_items.*.enter.mode 
+PASS read leaders.defaults.constraint 
+PASS read u3-hide-render.objects 
+PASS read u3-hide-render.always_visible 
+PASS read SCOPE.range 
+PASS boats length guarded-optional 
+PASS hide objects.* schema-union optional 
+PASS check_skeleton consumer_problems live spec []
+PASS arrow_built names 79
+PASS arrow_problems empty []
+PASS builder_resolution anim/hide problems 0 (was 63+67) []
+PASS builder_resolution total problems 0 []
+PASS arrow_built counted 79
+PASS chk_hide passes (partition layout+arrow-built) []
+PASS synthetic built names 5+5+3+3 (16, [])
+PASS entry without id refused by name ["arrow layer: arrows.map_arrows.items[0] has no id: {'noid': 1}"]
+PASS duplicate arrow id refused by name ["arrow layer: map arrow 'canoe' builds 'Vector | canoe' twice", "arrow layer: map arrow 'canoe' builds 'Length | canoe' twice", "arrow layer: map arrow 'canoe' builds 'Shaft | canoe' twice", "arrow layer: map arrow 'canoe' builds 'Head | canoe' twice", "arrow layer: map arrow 'canoe' builds 'Arrowhead | canoe' twice"]
+PASS leaders without arrows refused by name ['arrow layer: leaders.json without arrows.json (the layer is declared by arrows.json)']
+PASS built name in layout refused by name ["arrow layer: built name(s) already in layout ['Shaft | canoe'] (the shot would hold two objects of one name)"]
+PASS no arrows layer = empty, no problem (Unit 1/2) 
+PASS malformed arrow_built refused by name ["arrow_built: not a list of object names: 'Shaft | canoe'", "anim_owners 'History vector | B023 RECENT' resolves to 0 editable objects"]
+PASS non-name arrow_built refused by name ['arrow_built: not a list of object names: [42]', "anim_owners 'History vector | B023 RECENT' resolves to 0 editable objects"]
+PASS duplicate arrow_built refused by name ["arrow_built: duplicate built names ['A']", "anim_owners 'History vector | B023 RECENT' resolves to 0 editable objects"]
+PASS arrow_built colliding with created camera refused by name ["arrow_built: name(s) also created elsewhere ['Camera | Wide → Tray'] (the shot would hold two objects of one name)"]
+PASS hide partition extra unknown name fails [('hide partition != layout + arrow-built', 0, 1)]
+ALL PASS

@@ -1,0 +1,28 @@
+PASS prepared colour group passes 
+PASS scalar exposure for colour group named 
+PASS unlinked colour input named 
+PASS lost per-component exposure named x3 
+PASS wrong exposed prop named 
+PASS non-VIEW_LAYER attribute named 
+PASS non-ADD Math named 
+PASS NaN rest named 
+PASS bool rest named 
+PASS stale unanimated component named 
+PASS two-component group on prepared tree passes 
+PASS owner in no library named 
+PASS owner twice across libraries named 
+PASS missing node named 
+PASS missing input named 
+PASS scalar group direct ADD passes 
+PASS scalar group via Combine component 0 passes 
+PASS unlinked scalar named 
+PASS malformed refused: params not a list 
+PASS malformed refused: param not an object 
+PASS malformed refused: prop malformed 
+PASS malformed refused: component 3 
+PASS malformed refused: duplicate component 
+PASS malformed refused: owner missing 
+PASS live unit1 census clean (17 groups, 0 multi) 
+PASS live unit2 census clean (16 groups, 16 multi) 
+PASS live unit3 census clean (299 groups, 274 multi) 
+FAILURES none

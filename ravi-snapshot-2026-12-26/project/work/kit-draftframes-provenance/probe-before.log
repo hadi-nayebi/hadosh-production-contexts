@@ -1,0 +1,13 @@
+PASS honest chunk: no frame problems
+FAIL stale-but-valid PNG refused by frame number  {}
+FAIL refusal names provenance/stale  {}
+FAIL quarantine moves only the stale frame  []
+PASS re-drawn frame passes
+FAIL frame predating blend refused  {}
+FAIL missing manifest: all frames refused by name  {}
+FAIL malformed manifest '[]' refused by name  {}
+FAIL malformed manifest '"x"' refused by name  {}
+FAIL malformed manifest '{"blend": 3}' refused by name  {}
+FAIL malformed manifest 'not json' refused by name  {}
+PASS restored manifest passes again
+FAILURES ['stale-but-valid PNG refused by frame number', 'refusal names provenance/stale', 'quarantine moves only the stale frame', 'frame predating blend refused', 'missing manifest: all frames refused by name', "malformed manifest '[]' refused by name", 'malformed manifest \'"x"\' refused by name', 'malformed manifest \'{"blend": 3}\' refused by name', "malformed manifest 'not json' refused by name"]

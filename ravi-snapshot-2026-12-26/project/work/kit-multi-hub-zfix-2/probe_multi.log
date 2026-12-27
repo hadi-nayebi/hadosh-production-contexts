@@ -1,0 +1,73 @@
+PASS A plan: multi form has hubs/grids, hub=None grid=None 
+PASS A plan: arrows equal single mode (minus the hub name), 2 arrows 
+PASS A plan: every multi arrow names Hub | tray 
+PASS A plan: grid window equals the single grid (origin = hub point) 
+PASS A plan: leaders and arrow_children equal 
+PASS A dryrun: both build ok (layers L2c/L6c) 
+PASS A dryrun: library seed census identical (seed counts only, not built objects) 
+PASS A dryrun: log identical apart from the L2c/L6c hub lines 
+   single L2c/L6c: ['L2c arrows ok: hub (0.1, -0.58, 0.1442) arrows 2 leaders 0', 'L6c grid ok: Origin grid | Grid • size and history on Hub | tray']
+   multi  L2c/L6c: ["L2c arrows ok: hubs {'Hub | tray': [0.1, -0.58, 0.1442]} arrows 2 leaders 0", 'L6c grid ok: Origin grid | Grid • size and history on Hub | tray [98-4108] z_axis False']
+PASS A plan (full Unit 3, 12 map arrows): multi arrows equal single mode minus hub 
+PASS B plan: two hubs, two windows, cross-hub overlap 650-700 allowed 
+PASS B dryrun: build ok 
+    ['L6c grid ok: Origin grid | Origin local 1 on Hub | local [98-700] z_axis False', 'L6c grid ok: Origin grid | Origin distant 1 on Hub | distant [650-840] z_axis False']
+PASS B dryrun: one grid per window, each on its own hub 
+PASS B dryrun: L2c built both hub empties (log names them), no Hub | tray 
+PASS B dryrun: L6c built grid objects named per window (Origin grid | <window>), z_axis false on both 
+PASS C plan: grid-only multi unit plans its grids with no arrows 
+PASS C single mode without arrows.json is still a no-op (None) 
+PASS KB grid hub undeclared 
+PASS KB grid hub unhashable (list) 
+PASS KB duplicate hub key in sets.json text 
+PASS KB two hubs at one point 
+PASS KB fill without hubs 
+PASS KB fill hubs not an object 
+PASS KB fill point disagrees 
+PASS KB fill hub names differ 
+PASS KB grid and hubs together 
+PASS KB hubs empty object 
+PASS KB hubs a list 
+PASS KB hubs null (z_story_frame present) 
+PASS KB hub point 2 numbers 
+PASS KB hub point a dict 
+PASS KB hub name without "Hub | " 
+PASS KB hubs TODO 
+PASS KB grids missing 
+PASS KB grids empty list 
+PASS KB grid window a list 
+PASS KB grid window carries origin 
+PASS KB grid env bad 
+PASS KB grid env missing 
+PASS KB grid reason missing 
+PASS KB grid unknown key 
+PASS KB grid z_axis not bool 
+PASS KB grid z_axis_reason blank 
+PASS KB z_story_frame missing 
+PASS KB z_story_frame bool 
+PASS KB z_axis true, story never introduces Z 
+PASS KB z_axis true, window opens before z_story_frame 
+PASS KB grid event rules (window too short) 
+PASS KB duplicate grid names 
+PASS KB overlapping windows on one hub 
+PASS KB touching windows on one hub (same frame) 
+PASS KB unused hub 
+PASS KB two hubs, arrow without hub 
+PASS KB arrow hub undeclared 
+PASS KB arrow hub unhashable 
+PASS KB history rod hub undeclared 
+PASS KB arrow on a hub at another height (axis z != its hub z) 
+PASS KB hub_z default with hubs at different heights 
+PASS single mode unchanged: an arrow declaring hub is refused by the entry rules 
+PASS single mode unchanged: even hub "Hub | tray" is refused (named hubs need sets.hubs) 
+PASS B plan: multi arrows planned without "hub" in plan spec (arrow_pair entry rules) 
+PASS KB multi: leaders.json without arrows.json 
+PASS KB build_hubs: hub already in the shot 
+PASS V verify_grids: built as planned -> no problems 
+PASS V verify_grids: distant grid on the local hub refused 
+PASS V verify_grids: missing window refused 
+PASS V verify_grids: unplanned grid refused 
+PASS V verify_grids: unlinked node group refused 
+PASS V verify_grids: wrong size refused 
+PASS V verify_grids: arrow tail off its own hub refused 
+KIT-MULTI-HUB PROBES PASS 69/69

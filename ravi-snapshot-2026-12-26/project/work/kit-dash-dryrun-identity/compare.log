@@ -1,0 +1,43 @@
+same u1-full.json 1565 lines
+same u2-full.json 2033 lines
+DIFFERS u3-c1.json
+--- 
++++ 
+@@ -50,2 +50,3 @@
+    "arrows.rules",
++   "arrows.tip_arrows (get)",
+    "assets.animated_root (get)",
+@@ -2491,3 +2492,3 @@
+    "L3 desk words omitted by spec decision",
+-   "L2c arrow materials: declared 1 already in shot 1 linked 0",
++   "L2c arrow materials: declared 110 already in shot 110 linked 0",
+    "L2c arrows ok: hub (0.1, -0.58, 0.1442) arrows 2 leaders 0",
+DIFFERS u3-full.json
+--- 
++++ 
+@@ -65,2 +65,3 @@
+    "arrows.rules",
++   "arrows.tip_arrows (get)",
+    "assets.animated_root (get)",
+DIFFERS u4-full.json
+--- 
++++ 
+@@ -1801,11 +1801,5 @@
+    {
+-    "cascade": true,
+-    "error": "('fades layer not applied', ['fades layer present (0 group(s)) but not applied'])",
++    "cascade": false,
+     "layer": "L5b_fades",
+-    "status": "assert",
+-    "where": [
+-     "dryrun_build.py:N run_layer",
+-     "dryrun_build.py:N <lambda>",
+-     "build_unit.py:N L5b_fades"
+-    ]
++    "status": "ok"
+    },
+@@ -1849,2 +1843,3 @@
+    "L3 desk words omitted by spec decision",
++   "L5b fades ok [] materials {}",
+    "L6b rigs ok []",
+DIFFERENT 3

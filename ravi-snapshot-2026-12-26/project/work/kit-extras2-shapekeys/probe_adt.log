@@ -1,0 +1,6 @@
+AnimData action {'type': 'bAction', 'name': '*action', 'base': 'action', 'off': 0, 'size': 8, 'ptr': True, 'dims': []}
+AnimData drivers {'type': 'ListBase', 'name': 'drivers', 'base': 'drivers', 'off': 192, 'size': 16, 'ptr': False, 'dims': []}
+AnimData nla_tracks {'type': 'ListBase', 'name': 'nla_tracks', 'base': 'nla_tracks', 'off': 160, 'size': 16, 'ptr': False, 'dims': []}
+AnimData tmpact {'type': 'bAction', 'name': '*tmpact', 'base': 'tmpact', 'off': 80, 'size': 8, 'ptr': True, 'dims': []}
+B002 | turning leaf 1 adt ptr 0
+Dictionary | Left typeset leaf adt ptr 0

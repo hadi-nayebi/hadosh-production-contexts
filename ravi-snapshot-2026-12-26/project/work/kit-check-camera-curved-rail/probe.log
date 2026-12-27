@@ -1,0 +1,14 @@
+cpulock: normal waited 5.6s
+unit1-build/spec proof_frames [1, 300, 700, 1016, 1100, 1356] ref True
+  positive (True, {'worst_px': 0.0008269793862041297, 'frame': 1356, 'tol': 0.05})
+  shifted0.02 (must FAIL) (False, {'worst_px': 1.5083102003267186, 'frame': 1356, 'tol': 0.05})
+  max outside start/end AABB 0.000000 u at fNone
+unit2-build/spec proof_frames [1, 688, 1375, 2061, 2748] ref False
+  positive (True, {'frames': [1, 688, 1375, 2061, 2748], 'worst': 0.0, 'bad': [], 'reference': None, 'oracle': 'spec rail (spec_eval rig eval)'})
+  shifted0.02 (must FAIL) (False, {'frames': [1, 688, 1375, 2061, 2748], 'worst': 0.020000000000000004, 'bad': [(688, 'off the spec rail', 0.02), (1375, 'off the spec rail', 0.02), (2061, 'off the spec rail', 0.02), (2748, 'off the spec rail', 0.02)], 'reference': None, 'oracle': 'spec rail (spec_eval rig eval)'})
+  max outside start/end AABB 0.000000 u at fNone
+unit3-build/spec proof_frames [1, 1022, 2043, 3063, 4084] ref False
+  positive (True, {'frames': [1, 1022, 2043, 3063, 4084], 'worst': 0.0, 'bad': [], 'reference': None, 'oracle': 'spec rail (spec_eval rig eval)'})
+  shifted0.02 (must FAIL) (False, {'frames': [1, 1022, 2043, 3063, 4084], 'worst': 0.020000000000000004, 'bad': [(1022, 'off the spec rail', 0.000617), (2043, 'off the spec rail', 0.02), (3063, 'off the spec rail', 0.02), (4084, 'off the spec rail', 0.02)], 'reference': None, 'oracle': 'spec rail (spec_eval rig eval)'})
+  max outside start/end AABB 2.357946 u at f169
+PROBE ALL PASS

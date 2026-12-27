@@ -1,0 +1,36 @@
+census problems: []
+live placement problems total=6 mpi=4 counts={'placement': 1443}
+  MPI-PROBLEM placement 'History axis' census parentinv != layout mpi
+  MPI-PROBLEM placement 'Origin' census parentinv != layout mpi
+  MPI-PROBLEM placement 'Shimmer bead | speedboat | rim' census parentinv != layout mpi
+  MPI-PROBLEM placement 'Size axis' census parentinv != layout mpi
+  other-problem placement 'B033' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+  other-problem placement 'Flash' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+four re-parented objects: census parentinv vs layout mpi
+  History axis                     untransposed max|diff|=0.002 transposed=0
+  Origin                           untransposed max|diff|=0.002 transposed=0
+  Size axis                        untransposed max|diff|=0.002 transposed=0
+  Shimmer bead | speedboat | rim   untransposed max|diff|=1.74924 transposed=0
+known-bad layout mpi stored column-major: mpi problems=0
+  hostile layout mpi missing     -> placement 'Shimmer bead | speedboat | rim' census parentinv malformed
+  hostile layout mpi NaN         -> placement 'Shimmer bead | speedboat | rim' census parentinv malformed
+  hostile layout mpi bool        -> placement 'Shimmer bead | speedboat | rim' census parentinv malformed
+  hostile layout mpi flat list   -> placement 'Shimmer bead | speedboat | rim' census parentinv malformed
+  hostile layout mpi 3 rows      -> placement 'Shimmer bead | speedboat | rim' census parentinv malformed
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/work/kit-check-expect-mpi-transpose/probe.py", line 169, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/work/kit-check-expect-mpi-transpose/probe.py", line 103, in main
+    ps, _ = X.placement_problems(assets, lay, anim, censuses, paths)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/check_expect.py", line 564, in placement_problems
+    and all(_finite_number(x) for x in mpi + flat)):
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/check_expect.py", line 564, in <genexpr>
+    and all(_finite_number(x) for x in mpi + flat)):
+            ^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/check_expect.py", line 61, in _finite_number
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+                                                                       ^^^^^^^^^^^^^^^^
+OverflowError: int too large to convert to float

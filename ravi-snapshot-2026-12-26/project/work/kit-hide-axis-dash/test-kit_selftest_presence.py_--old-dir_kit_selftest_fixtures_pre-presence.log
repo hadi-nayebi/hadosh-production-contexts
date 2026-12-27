@@ -1,0 +1,19 @@
+PASS lint: exits.py keys presence only through asset_place []
+PASS lint: labels.py keys presence only through asset_place []
+PASS lint REFUSES old exits.py (keyframe_insert hide_render path) [(69, '.hide_render = ...'), (70, '.hide_render = ...'), (69, "keyframe_insert('hide_render')"), (70, "keyframe_insert('hide_render')")]
+PASS lint REFUSES old labels.py (keyframe_insert hide_render path) [(471, '.hide_render = ...'), (473, '.hide_render = ...'), (472, "keyframe_insert('hide_render')"), (474, "keyframe_insert('hide_render')"), (425, '.hide_render = ...'), (426, "keyframe_insert('hide_render')")]
+PASS lint refuses hide_viewport keying 
+PASS dissolve after entrance: one CONSTANT curve, CONSTANT extrapolation 
+PASS dissolve after entrance: hidden f1-99, shown 100-314, hidden 315+ (entrance kept) {1: 1, 99: 1, 100: 0, 200: 0, 314: 0, 315: 1, 900: 1}
+PASS exit_shrink: shown before, hidden from the frame scale hits 0 (0.0, 1.0)
+PASS exit_shrink per-frame rule: never renderable at scale < 1e-3 []
+PASS exit_return: hidden once back in origin, never renderable at scale < 1e-3 []
+PASS merge is order-independent (exit then entrance) {1: 1, 99: 1, 100: 0, 200: 0, 314: 0, 315: 1, 900: 1}
+PASS known-bad: old keyframe_insert hide_render curve (BEZIER) fails the curve check 
+PASS add_presence repairs an old curve to CONSTANT, keeps its events 
+PASS refuses non-0/1 presence value 
+PASS refuses a linked original 
+PASS duplicate presence frame refused ('key x not strictly increasing (duplicate or unsorted)', 'key_presence Dup', 1, 10, 10)
+PASS unsorted presence frames refused ('key x not strictly increasing (duplicate or unsorted)', 'key_presence Dup', 1, 20, 10)
+PASS known-bad: old exit_shrink is renderable at scale 0 (rule catches it) [214, 215, 216]
+SELFTEST presence PASS 18/18

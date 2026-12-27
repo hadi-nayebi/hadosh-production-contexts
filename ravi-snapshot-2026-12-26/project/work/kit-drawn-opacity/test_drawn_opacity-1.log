@@ -1,0 +1,28 @@
+cpulock: normal waited 27.1s
+PASS property cells: mechanism x kind x scale state (100 cells)
+PASS known-bad: text dissolving via sz_fade is not drawn
+PASS known-bad: card dissolved out reads closed under visible text
+PASS y-only card grow reads (both axes)
+PASS colour alpha is not an input
+PASS NaN sz_fade refuses
+PASS bool pres refuses
+PASS pres 255 refuses
+PASS no scale declared refuses (never assume full size)
+PASS settled_scale ignores pulse peak
+PASS settled_scale tie takes full size reached
+PASS settled_scale empty is 0
+PASS control map: member and control -> control
+PASS children_recursive without parents refuses
+PASS children_recursive expands through parents
+PASS two controls claiming one element refuses
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/test_drawn_opacity.py", line 174, in <module>
+    op, full, pres = d.series('Card')
+                     ^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/drawn_opacity.py", line 378, in series
+    mw = self._column('mw', i)               # (F,3,4)
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/drawn_opacity.py", line 338, in _column
+    out[s:e] = np.asarray(arr[s:e], dtype=out.dtype)[:, i] \
+    ~~~^^^^^
+ValueError: could not broadcast input array from shape (2,3,4) into shape (2,12)

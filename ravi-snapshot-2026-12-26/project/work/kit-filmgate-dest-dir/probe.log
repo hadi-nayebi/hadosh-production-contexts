@@ -1,0 +1,10 @@
+DELIVERY REFUSED BY FILM GATE: destination /tmp/fgdest-p0ss4ya9/destdir is a directory: give the file path to copy to
+DELIVERY REFUSED BY FILM GATE: could not copy to destination /tmp/fgdest-p0ss4ya9/out.mp4/x.mp4 (FileExistsError: [Errno 17] File exists: '/tmp/fgdest-p0ss4ya9/out.mp4')
+directory dest rc 4
+directory dest tmp left: False
+parent is a file rc 4
+parent is a file tmp left: False
+FILM GATE OK (deliver): 1 chunk(s) carry PASS film checks (draft-frames, every-frame-compare); copied to /tmp/fgdest-p0ss4ya9/sub/copy.mp4 (sha256 a4c40c565348)
+honest dest rc 0
+honest dest tmp left: False
+honest bytes ok: True

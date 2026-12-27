@@ -1,0 +1,41 @@
+PASS Identity(2) class
+PASS Identity(2) instance
+PASS Identity(3) class
+PASS Identity(3) instance
+PASS Identity(4) class
+PASS Identity(4) instance
+PASS Identity() default
+PASS identity result is_identity
+PASS Identity(0) refused by name Matrix.Identity size must be in [2, 4], got 0
+PASS Identity(1) refused by name Matrix.Identity size must be in [2, 4], got 1
+PASS Identity(5) refused by name Matrix.Identity size must be in [2, 4], got 5
+PASS Identity(-1) refused by name Matrix.Identity size must be in [2, 4], got -1
+PASS Identity(10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000) refused by name Matrix.Identity size must be in [2, 4], got 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+PASS Identity('4') refused by name Matrix.Identity size must be an int, got '4'
+PASS Identity(None) refused by name Matrix.Identity size must be an int, got None
+PASS Identity(True) refused by name Matrix.Identity size must be an int, got True
+PASS Identity(4.0) refused by name Matrix.Identity size must be an int, got 4.0
+PASS Identity([]) refused by name Matrix.Identity size must be an int, got []
+PASS Identity({}) refused by name Matrix.Identity size must be an int, got {}
+PASS modifiers['Screen dash'] by name
+PASS modifiers[0] by index
+PASS modifiers['Nope'] refused by name "modifier 'Nope' not found"
+PASS modifiers[None] refused by name modifier key must be a name or int index, got None
+PASS modifiers[1.5] refused by name modifier key must be a name or int index, got 1.5
+PASS modifiers[True] refused by name modifier key must be a name or int index, got True
+PASS modifiers[[]] refused by name modifier key must be a name or int index, got []
+PASS SINGLE_PROP one target
+PASS LOC_DIFF two targets, first kept
+PASS ROTATION_DIFF two targets
+PASS back to SINGLE_PROP one target kept
+PASS var.type='BOGUS' refused by name driver variable type 'BOGUS' not in ['LOC_DIFF', 'ROTATION_DIFF', 'SINGLE_PROP', 'TRANSFORMS']
+PASS var.type=None refused by name driver variable type None not in ['LOC_DIFF', 'ROTATION_DIFF', 'SINGLE_PROP', 'TRANSFORMS']
+PASS var.type=3 refused by name driver variable type 3 not in ['LOC_DIFF', 'ROTATION_DIFF', 'SINGLE_PROP', 'TRANSFORMS']
+PASS var.type=[] refused by name driver variable type [] not in ['LOC_DIFF', 'ROTATION_DIFF', 'SINGLE_PROP', 'TRANSFORMS']
+PASS known-bad grid spec: unknown hub rc=1
+    L2c_arrows     GAP: LayerError: sets.grids[0]: hub 'Hub | nowhere' is not declared in sets.hubs ['Hub | distant', 'Hub | local']  [arrow_layer.py:1122 _plan_layer <- arrow_layer.py:1014 _plan_multi <- arrow_layer.py:960 plan_grids]
+PASS known-bad grid spec: z_axis string rc=1
+    L2c_arrows     GAP: LayerError: sets.grids[1].z_axis must be true or false (does the story introduce the Z axis while this grid is on screen? a kit default never decides it), got 'yes'  [arrow_layer.py:1014 _plan_multi <- arrow_layer.py:968 plan_grids <- arrow_layer.py:859 _grid_entry]
+PASS known-bad grid spec: negative size rc=1
+    L2c_arrows     GAP: LayerError: ValueError: sets.grids[0].size: must be > 0  [dryrun_build.py:1792 <lambda> <- build_unit.py:326 L2c_arrows <- arrow_layer.py:1114 plan_layer]
+PROBE PASS

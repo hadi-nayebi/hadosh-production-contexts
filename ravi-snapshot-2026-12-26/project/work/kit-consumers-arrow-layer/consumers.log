@@ -1,0 +1,76 @@
+ok   reference must PASS composition (proof frames vs declared reference dump) :: {"compared": 4388, "worst": 1.2880964923023264e-06, "bad": 0, "first_bad": [], "missing": []}
+ok   reference must PASS camera rig vs declared reference dump :: {"worst_px": 0.0008269793862041297, "frame": 1356, "tol": 0.05}
+ok   reference must PASS pencil reference vs declared reference dump :: {"frames": [700, 1016, 1100], "worst": 7.040299525584715e-07, "tol": 2e-05}
+ok   reference must PASS dash islands vs approved stroke / reference ends :: {"compared": 10, "bad": []}
+ok   reference must PASS hide_render listing incl. rig helpers; runs vs reference :: {"keyed": 42, "helpers": ["Camera rig | aim rail", "Camera rig | camera rail"], "arrow_built": 0, "layer": "u1-hide-render", "bad": [], "n_bad": 0}
+ok   reference must PASS spec layers: authored fades accepted, own hide layer discovered/planned :: {"layer": "u1-hide-render", "fades_groups": 0}
+ok   reference must PASS fades applied: report + ensured materials pass; presence merge mirrors add_presence :: {"groups": 1, "material": "Inlay"}
+ok   reference must PASS owner resolution: every anim owner in an animated group = one editable object, every builder-resolved name = one ID in its library census :: {"owners": 47, "resolution": {"arrow_built": 0, "sets_collection": 1, "rigid_movers": 14, "dictionary": 41, "assets_groups": 47, "desk_words": 9, "dash": 14, "anim_owners": 35, "look_owners": 10, "hide_carriers": 42, "pencil_names": 3, "camera_names": 5, "comp
+ok   known-bad must FAIL KNOWN-BAD 00:58 rig parts expected from hybrid layout+anim :: {"compared": 4388, "worst": 2.669879, "bad": 30, "first_bad": [[1, "Barrel", 2.669794], [1, "Birch", 2.669879], [1, "Brass ferrule", 2.669728], [1, "Eraser", 2.669718], [1, "Lead", 2.669879], [300, "Barrel", 2.669794]], "missing": []}
+ok   known-bad must FAIL KNOWN-BAD proof frame inside the pencil drawing span :: {"proof_frames_inside_rig_span": [577], "span": [531, 623]}
+ok   known-bad must FAIL KNOWN-BAD pencil reference from hybrid layout :: {"frames": [700, 1016, 1100], "worst": 2.080761026226044, "tol": 2e-05}
+ok   known-bad must FAIL KNOWN-BAD 01:01 dash shared count at every stroke end frame :: {"compared": 10, "bad": [[" Alternative 2 \u2022 dashed stroke", 674, 6.0, 4]]}
+ok   known-bad must FAIL KNOWN-BAD dash mirror without the 1e-6 cutoff :: {"expectation_raised": "('mirror disagrees with FIX1', 'B005 | Alternative 1 \u2022 dashed stroke', 663, 1, 0.0)"}
+ok   known-bad must FAIL KNOWN-BAD 01:05 hide listing omitting ['Camera rig | aim rail', 'Camera rig | camera rail'] :: {"keyed": 42, "helpers": ["Camera rig | aim rail", "Camera rig | camera rail"], "arrow_built": 0, "layer": "u1-hide-render", "bad": [["listing", 1, ["Camera rig | aim rail", "Camera rig | camera rail"], []], ["listing", 300, ["Camera rig | aim rail", "Camera r
+ok   known-bad must FAIL KNOWN-BAD camera expectation shifted 0.02 u :: {"worst_px": 1.5083102003267186, "frame": 1356, "tol": 0.05}
+ok   known-bad must FAIL KNOWN-BAD fades-placeholder.json layer added to this spec :: "('refusing to build: placeholder spec layer in /home/hatch/workspace/projects/section-zero-blender/work/spec-layer-u1mcpq8t', ['spec/fades-placeholder.json exis"
+ok   known-bad must FAIL KNOWN-BAD INDEX lists fades-placeholder in this spec :: "('refusing to build: placeholder spec layer in /home/hatch/workspace/projects/section-zero-blender/work/spec-layer-s5bvncsv', ['INDEX.json order lists fades-pla"
+ok   known-bad must FAIL KNOWN-BAD fades.json status PLACEHOLDER in this spec :: "('refusing to build: placeholder spec layer in /home/hatch/workspace/projects/section-zero-blender/work/spec-layer-l1jp5keh', ['spec/fades.json status is PLACEH"
+ok   known-bad must FAIL KNOWN-BAD intended-differences PLACEHOLDER entry in this spec :: "('refusing to build: placeholder spec layer in /home/hatch/workspace/projects/section-zero-blender/work/spec-layer-b_pmuv4t', ['intended-differences still carri"
+ok   known-bad must FAIL KNOWN-BAD second hide-render layer added to this spec :: "('more than one hide-render layer in /home/hatch/workspace/projects/section-zero-blender/work/spec-layer-rc6mvdke', ['u1-hide-render', 'zz-hide-render'])"
+ok   known-bad must FAIL KNOWN-BAD fades layer present but not applied :: ["fades layer present (1 group(s)) but not applied"]
+ok   known-bad must FAIL KNOWN-BAD fades applied, materials not ensured :: ["fade member materials not ensured (ensure_fade_material not run)"]
+ok   known-bad must FAIL KNOWN-BAD fade material linked-unprepared :: ["fade material 'Inlay': linked-unprepared"]
+ok   known-bad must FAIL KNOWN-BAD applied fade group id differs :: ["applied fade groups ['F-1-OTHER'] != spec groups ['F-1']"]
+ok   known-bad must FAIL KNOWN-BAD duplicate override hierarchy (owners resolve twice) :: {"owners": 47, "resolution": {"arrow_built": 0, "sets_collection": 1, "rigid_movers": 14, "dictionary": 41, "assets_groups": 68, "desk_words": 9, "dash": 14, "anim_owners": 35, "look_owners": 10, "hide_carriers": 42, "pencil_names": 3, "camera_names": 5, "comp
+ok   known-bad must FAIL KNOWN-BAD assets.library census missing a static/look material owner :: {"owners": 47, "resolution": {"arrow_built": 0, "sets_collection": 1, "rigid_movers": 14, "dictionary": 41, "assets_groups": 47, "desk_words": 9, "dash": 14, "anim_owners": 35, "look_owners": 10, "hide_carriers": 42, "pencil_names": 3, "camera_names": 5, "comp
+ok   known-bad must FAIL KNOWN-BAD census missing a hide carrier + a static-set object :: {"owners": 47, "resolution": {"arrow_built": 0, "sets_collection": 1, "rigid_movers": 14, "dictionary": 41, "assets_groups": 47, "desk_words": 9, "dash": 14, "anim_owners": 35, "look_owners": 10, "hide_carriers": 42, "pencil_names": 3, "camera_names": 5, "comp
+ok   known-bad must FAIL KNOWN-BAD census parentless cross-library member + missing font file :: {"owners": 47, "resolution": {"arrow_built": 0, "sets_collection": 1, "rigid_movers": 14, "dictionary": 41, "assets_groups": 47, "desk_words": 9, "dash": 14, "anim_owners": 35, "look_owners": 10, "hide_carriers": 42, "pencil_names": 3, "camera_names": 5, "comp
+ok   known-bad must FAIL KNOWN-BAD builder_resolution declared-but-missing names (per-guard enumeration) :: {"mutations": ["sets.library.collection removed", "dictionary_rig.control_object removed", "camera.object removed", "dash.parent removed", "dash.material removed", "rigid mover collection unparseable in how", "look param non-dict", "look owner None", "look own
+ok   known-bad must FAIL KNOWN-BAD placement FONT ratio unbounded + font evidence aggregate (per-guard enumeration) :: {"font_object": "B001 | LLM", "role": "assets", "libraries": ["assets", "desk_words", "dictionary", "sets"], "caught": ["FONT census size declared x layout +1e-5 (within COMP_TOL, control)", "FONT census size declared x layout +3e-5 (just over COMP_TOL)", "FON
+SELFTEST CHECKS PASS 30/30 13.1s 
+selftest-u1 rc=0
+CONSUMER SCAN PASS (398 read paths)
+FAILS (good) pins: stale pin (not consumed) ['pin render.json:percent no longer a consumed literal (stale pin or field turned into something else)']
+FAILS (good) pins: missing pin ['rule pin render.json:gamma missing from CONSUMED-PINS.json (skeleton-frozen rule)']
+FAILS (good) pins: malformed pins ['CONSUMED-PINS.json malformed (want {file:path: {value, source}})']
+FAILS (good) pins: path pin sourced only by 'file exists' ["pin sound.json:mix.score = /home/hatch/workspace/projects/section-zero-blender/clean-music/units/u3-clean-bed.wav has no authoritative source ('u3: Unit 3 clean score (clean-music plan); file exists'); existence is not provenance"]
+FAILS (good) pins: path pin with no authoritative source ["pin sets.json:library.path = kit/workshop_set.blend has no authoritative source ('looks right'); existence is not provenance"]
+FAILS (good) pins: pin and spec both on old baked u3-score.wav (refused by name) ['sound.json:mix.score = /home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/03/u3-score.wav is a superseded source: old Cut 16 unit score: shutter baked into the music (clean-music/FOUND.md section 1); PLAN.md: never take the bed from the old score files']
+AUDIO ENUMERATION PASS (146 cases from inspect.signature)
+FAILS (good) signature: unmapped new build_unit_audio parameter ["kit/audio.build_unit_audio parameter 'new_param' has no disposition in consumers.AUDIO_DISPOSITION (map it, or declare it empty/absent/output with a reason)"]
+LIVE FAIL ['photo.json not in INDEX order', 'photo.json: no _status', 'TODO_DUMP markers differ from manifest: missing [(\'assets.json.label_rescale\', \'census size / layout scale per Ink label, declared exactly (U2-LABEL-SIZES lesson)\'), (\'boats_map.json.boats\', \'story values per boat {boat, angle_deg, length}: start from c1 true-map XY positions, re-derived from story (equal where the story says equal)\'), (\'camera.json.rig.aim_rail\', "U3-CAM-RIG fit from unit3-build/dump/keys-v6.json camera channels (Unit 2 rig key \'aim_rail\')")], extra []', 'photo.json: _status empty or not text', 'INDEX counts.anim_channels 610 != len(anim.json.channels) 594', 'INDEX counts.static 411 != len(anim.json.static) 406', "intended ids not set-equal: missing [], extra ['emphasis-on-word', 'exit-shrink-14f', 'leader-only-when-needed', 'leader-rig-ends', 'text-face-constraint', 'workshop-sign-linked', 'z-axis-not-introduced']", 'workshop-sign-linked: known_bad missing', 'emphasis-on-word: known_bad missing', 'emphasis-on-word: pattern missing', 'exit-shrink-14f: known_bad missing', 'exit-shrink-14f: pattern missing', 'text-face-constraint: known_bad missing', 'text-face-constraint: pattern missing', 'leader-rig-ends: known_bad missing', 'z-axis-not-introduced: pattern missing', 'leader-only-when-needed: pattern missing']
+SURVIVED delete layer file anim.json ['no Unit 3 counterpart for anim.json (anim.json)']
+SURVIVED delete counterpart u3-hide-render.json ['no Unit 3 counterpart for u2-hide-render.json (u3-hide-render.json)']
+SURVIVED frame_end pre-retime 4145 ['photo.json not in INDEX order']
+SURVIVED tray top_z grid plane 0.086 ['photo.json not in INDEX order']
+SURVIVED B023 take pre-retime 443 ['photo.json not in INDEX order']
+SURVIVED TODO marker with empty source ['photo.json not in INDEX order']
+SURVIVED drop one intended id ['photo.json not in INDEX order']
+SURVIVED extra intended id ['photo.json not in INDEX order']
+SURVIVED duplicate intended id ['photo.json not in INDEX order']
+SURVIVED difference without proof ['photo.json not in INDEX order']
+SURVIVED difference without known_bad ['photo.json not in INDEX order']
+SURVIVED difference exempted not judged ['photo.json not in INDEX order']
+SURVIVED empty differences ['photo.json not in INDEX order']
+SURVIVED file not in INDEX order ['leaders.json not in INDEX order']
+SURVIVED fades.json lost groups (fades18 carrier) ['fades.json lacks groups carrying compare-intended-fac.json']
+SURVIVED file without _status ['photo.json not in INDEX order']
+SURVIVED difference without pattern ['photo.json not in INDEX order']
+SURVIVED TODO field deleted (render.world) ['photo.json not in INDEX order']
+SURVIVED leader material not a name ['photo.json not in INDEX order']
+SURVIVED fade handle 0.02 invented-handle fit ['photo.json not in INDEX order']
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/unit3-build/spec/check_skeleton.py", line 714, in <module>
+    for name, s in mutants(spec):
+  File "/home/hatch/workspace/projects/section-zero-blender/unit3-build/spec/check_skeleton.py", line 599, in mutants
+    yield "leader dead-era anchor local norm", m(lambda s: s["leaders.json"]["more_items"][0]["from"].__setitem__("local", [-41100.0, 9000.0, 15700.0]))
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/unit3-build/spec/check_skeleton.py", line 577, in m
+    s = copy.deepcopy(base); fn(s); return s
+                             ^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/unit3-build/spec/check_skeleton.py", line 599, in <lambda>
+    yield "leader dead-era anchor local norm", m(lambda s: s["leaders.json"]["more_items"][0]["from"].__setitem__("local", [-41100.0, 9000.0, 15700.0]))
+                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+check-skeleton rc=1

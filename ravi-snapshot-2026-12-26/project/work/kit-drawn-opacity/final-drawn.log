@@ -1,0 +1,36 @@
+PASS property cells: mechanism x kind x scale state (100 cells)
+PASS known-bad: text dissolving via sz_fade is not drawn
+PASS known-bad: card dissolved out reads closed under visible text
+PASS y-only card grow reads (both axes)
+PASS colour alpha is not an input
+PASS NaN sz_fade refuses
+PASS bool pres refuses
+PASS pres 255 refuses
+PASS no scale declared refuses (never assume full size)
+PASS settled_scale ignores pulse peak
+PASS settled_scale tie takes full size reached
+PASS settled_scale empty is 0
+PASS control map: member and control -> control
+PASS children_recursive without parents refuses
+PASS children_recursive expands through parents
+PASS two controls claiming one element refuses
+PASS synthetic: dissolving card opacity 1 -> 0
+PASS synthetic: unfaded text stays drawn
+PASS known-bad: fade member, control channel missing
+PASS undeclared sz_fade channel refuses
+PASS member opacity from control channel, not own copy
+PASS dump pres 255 refuses
+PASS dump NaN sz_fade refuses
+PASS declared settled full_scale: pulse reads 1.042, settled 1.0
+PASS U2 GEN reference: walnut member opacity follows control enter
+U2 member 'Porcelain pin.043' full_scale [1.0, 1.0] opacity f1453 0.000 -> f1468 1.000
+PASS U2 GEN text: settled full_scale, drawn at settle
+U2 Ink | twice settled full_scale [0.24528302252292633, 0.24528302252292633] max opacity 1.0420
+PASS U3 GEN C1: paper canoe member dissolves f126-146
+U3 Canoe | Cut board opacity f126 0.614 -> f146 0.000
+PASS U3 GEN: undeclared Leader sz_fade channel refuses
+PASS v6 dump carries no sz_fade channels
+PASS v6 element: presence x scale only, drawn somewhere
+PASS known-bad catalogue
+
+ALL PASS

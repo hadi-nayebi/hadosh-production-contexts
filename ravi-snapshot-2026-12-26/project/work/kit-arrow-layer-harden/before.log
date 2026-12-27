@@ -1,0 +1,23 @@
+PASS live arrows+boats plan -> accepted
+PASS live leaders plan -> accepted
+PASS verify_grid honest hub+grid -> accepted
+FAIL KB verify_grid hub NaN scale -> NOT refused, returned []
+FAIL KB verify_grid hub NaN origin -> NOT refused, returned []
+FAIL KB verify_grid grid NaN scale -> NOT refused, returned []
+FAIL KB verify_grid grid inf entry -> NOT refused, returned ['grid rotation/scale not world-aligned (col 1)', 'grid scale [0.943099, inf, 0.943099] != uniform planned size 0.943099 (kit grid: one scale, square, world axes)']
+FAIL KB verify_grid hub bool entry -> NOT refused, returned ['hub rotation/scale not world-aligned (col 1)']
+FAIL KB verify_grid grid string entry -> raised TypeError can't multiply sequence by non-int of type 'str'
+FAIL KB verify_grid hub last row NaN -> NOT refused, returned []
+FAIL KB leaders.defaults.keys list -> NOT refused, returned [{'id': 'B035 | Copper line', 'from': {'obj': 'Head | speedboat', 'local': [0.118401987, -0.005210905, 0.012999975]}, 'to': {'obj': 'Word | speedboat', 'local': [-0.51604942, 0.108772182, -0.060171347
+FAIL KB leaders.defaults.keys other prose -> NOT refused, returned [{'id': 'B035 | Copper line', 'from': {'obj': 'Head | speedboat', 'local': [0.118401987, -0.005210905, 0.012999975]}, 'to': {'obj': 'Word | speedboat', 'local': [-0.51604942, 0.108772182, -0.060171347
+FAIL KB leaders.defaults.keys dict -> NOT refused, returned [{'id': 'B035 | Copper line', 'from': {'obj': 'Head | speedboat', 'local': [0.118401987, -0.005210905, 0.012999975]}, 'to': {'obj': 'Word | speedboat', 'local': [-0.51604942, 0.108772182, -0.060171347
+FAIL KB seat.surface other name -> NOT refused, returned [{'id': 'galleon', 'head_len': 0.1529999915, 'head_base_d': 0.1223999932, 'axis_z': 0.1441999996, 'rod_z': 0.1441999996, 'sizing': 'world', 'spec': {'id': 'galleon', 'shaft_d': 0.017999999, 'length': 
+FAIL KB seat.surface list -> NOT refused, returned [{'id': 'galleon', 'head_len': 0.1529999915, 'head_base_d': 0.1223999932, 'axis_z': 0.1441999996, 'rod_z': 0.1441999996, 'sizing': 'world', 'spec': {'id': 'galleon', 'shaft_d': 0.017999999, 'length': 
+FAIL KB seat.surface number -> NOT refused, returned [{'id': 'galleon', 'head_len': 0.1529999915, 'head_base_d': 0.1223999932, 'axis_z': 0.1441999996, 'rod_z': 0.1441999996, 'sizing': 'world', 'spec': {'id': 'galleon', 'shaft_d': 0.017999999, 'length': 
+FAIL KB boats_map row extra key -> NOT refused, returned [{'id': 'galleon', 'head_len': 0.1529999915, 'head_base_d': 0.1223999932, 'axis_z': 0.1441999996, 'rod_z': 0.1441999996, 'sizing': 'world', 'spec': {'id': 'galleon', 'shaft_d': 0.017999999, 'length': 
+FAIL KB placement entry extra key -> NOT refused, returned [{'id': 'galleon', 'head_len': 0.1529999915, 'head_base_d': 0.1223999932, 'axis_z': 0.1441999996, 'rod_z': 0.1441999996, 'sizing': 'world', 'spec': {'id': 'galleon', 'shaft_d': 0.017999999, 'length': 
+FAIL KB arrows patterns list of items -> NOT refused, returned [{'id': 'galleon', 'head_len': 0.1529999915, 'head_base_d': 0.1223999932, 'axis_z': 0.1441999996, 'rod_z': 0.1441999996, 'sizing': 'world', 'spec': {'id': 'galleon', 'shaft_d': 0.017999999, 'length': 
+FAIL KB arrows known_bad list of items -> NOT refused, returned [{'id': 'galleon', 'head_len': 0.1529999915, 'head_base_d': 0.1223999932, 'axis_z': 0.1441999996, 'rod_z': 0.1441999996, 'sizing': 'world', 'spec': {'id': 'galleon', 'shaft_d': 0.017999999, 'length': 
+FAIL KB leaders rules list of items -> NOT refused, returned [{'id': 'B035 | Copper line', 'from': {'obj': 'Head | speedboat', 'local': [0.118401987, -0.005210905, 0.012999975]}, 'to': {'obj': 'Word | speedboat', 'local': [-0.51604942, 0.108772182, -0.060171347
+PASS honest DOC patterns list of strings -> accepted
+FAILS ['KB verify_grid hub NaN scale', 'KB verify_grid hub NaN origin', 'KB verify_grid grid NaN scale', 'KB verify_grid grid inf entry', 'KB verify_grid hub bool entry', 'KB verify_grid grid string entry', 'KB verify_grid hub last row NaN', 'KB leaders.defaults.keys list', 'KB leaders.defaults.keys other prose', 'KB leaders.defaults.keys dict', 'KB seat.surface other name', 'KB seat.surface list', 'KB seat.surface number', 'KB boats_map row extra key', 'KB placement entry extra key', 'KB arrows patterns list of items', 'KB arrows known_bad list of items', 'KB leaders rules list of items']

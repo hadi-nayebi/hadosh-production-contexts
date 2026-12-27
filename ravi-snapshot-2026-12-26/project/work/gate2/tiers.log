@@ -1,0 +1,50 @@
+PASS T1 check names unique
+PASS T1 every CHECKS entry tiered exactly
+PASS T1 no TIERS key without a CHECKS entry
+PASS T2 report FAIL does not refuse, is listed
+PASS T3 film FAIL refuses by name
+PASS T3 film check not run refuses
+PASS T3 film verdict None refuses
+PASS T3 film verdict 'pass' refuses
+PASS T3 film verdict 'TIMEOUT' refuses
+PASS T3 film verdict '' refuses
+PASS T3 no per-check results refuses
+PASS T4 tier missing = film, FAIL refuses
+PASS T4 tier 'Report' = film, FAIL refuses
+PASS T4 tier 'report ' = film, FAIL refuses
+PASS T4 tier None = film, FAIL refuses
+PASS T4 unknown check name is film on live TIERS
+PASS T5 kit/*.py vouched by film gate
+PASS T5 report-only ops scripts not in film keys
+PASS T5 report-only kit script (staging-imports) not in film keys
+PASS T9 every kit/*.py module in film keys (62)
+PASS T9 report-only set holds only test/check entry scripts, no kit module: ['kit/test_staging_imports.py']
+PASS T9 kit/arrow_seat in film keys
+PASS T9 kit/leader_rig in film keys
+PASS T9 kit/world_sizing in film keys
+PASS T9 kit/arrow_pair in film keys
+PASS T9 kit/catalogue_allow in film keys
+PASS T9 P4: kit/arrow_seat edited after a green run refuses
+PASS T9 report importer never removes a kit module; its own script leaves
+PASS T9 same script tiered film is vouched
+PASS T10 arrow-logic and draft-selftest are film
+PASS T10 staging-imports is report
+PASS T10 P5: arrow-logic FAIL refuses by name
+PASS T10 retired mixed check arrow-staging gone from CHECKS
+PASS T11 P1 duplicate build-checks rows FAIL/PASS refuse
+PASS T11 P1 duplicate build-checks rows PASS/FAIL refuse
+PASS T11 P1 duplicate build-checks rows PASS/PASS refuse
+PASS T11 duplicate report-check row refuses (corrupt record)
+PASS T12 untiered draft/ test file found by discovery
+PASS T12 live discovery clean: []
+PASS T5 film check script in film keys
+PASS T5 changed report-only file does not refuse
+PASS T5 changed film file refuses
+PASS T5 vanished film file refuses
+PASS T5 film file changed during run refuses
+PASS T5 report file changed during run does not refuse
+PASS T6 report-only run keeps film record
+PASS T6 a run with film checks replaces the record
+PASS T7 discovery problem refuses
+PASS T8 CI-TIERS.md table equals TIERS (55 rows)
+ALL PASS

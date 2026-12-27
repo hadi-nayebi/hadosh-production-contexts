@@ -1,0 +1,72 @@
+cpulock: normal waited 25.8s
+PASS property cells: mechanism x kind x scale state (100 cells)
+PASS known-bad: text dissolving via sz_fade is not drawn
+PASS known-bad: card dissolved out reads closed under visible text
+PASS y-only card grow reads (both axes)
+PASS colour alpha is not an input
+PASS NaN sz_fade refuses
+PASS bool pres refuses
+PASS pres 255 refuses
+PASS no scale declared refuses (never assume full size)
+PASS settled_scale ignores pulse peak
+PASS settled_scale tie takes full size reached
+PASS settled_scale empty is 0
+PASS control map: member and control -> control
+PASS children_recursive without parents refuses
+PASS children_recursive expands through parents
+PASS two controls claiming one element refuses
+PASS synthetic: dissolving card opacity 1 -> 0
+PASS synthetic: unfaded text stays drawn
+PASS known-bad: fade member, control channel missing
+PASS undeclared sz_fade channel refuses
+PASS member opacity from control channel, not own copy
+PASS dump pres 255 refuses
+PASS dump NaN sz_fade refuses
+PASS declared settled full_scale: pulse reads 1.042, settled 1.0
+PASS U2 GEN reference: walnut member opacity follows control enter
+U2 member 'Porcelain pin.043' full_scale [1.0, 1.0] opacity f1453 0.000 -> f1468 1.000
+PASS U2 GEN text: settled full_scale, drawn at settle
+U2 Ink | twice settled full_scale [0.24528302252292633, 0.24528302252292633] max opacity 1.0420
+PASS U3 GEN C1: paper canoe member dissolves f126-146
+U3 Canoe | Cut board opacity f126 0.614 -> f146 0.000
+PASS U3 GEN: undeclared Leader sz_fade channel refuses
+PASS v6 dump carries no sz_fade channels
+PASS v6 element: presence x scale only, drawn somewhere
+
+ALL PASS
+RC1=0
+PASS reference (FIX1 transformed) passes C1-C6, C7 flags the stacked text failed=[] flags=1
+PASS known-bad C1: one member left unmapped failed=['C1'] flags=1
+PASS known-bad C1: member not driven by its control failed=['C1'] flags=1
+PASS known-bad C2: linear instead of smoothstep failed=['C2'] flags=1
+PASS known-bad C2: span shifted by 1 frame failed=['C2'] flags=1
+PASS known-bad C3: hide_render keyed Bezier failed=['C3'] flags=1
+PASS known-bad C3: hide_viewport keyed failed=['C3'] flags=1
+PASS known-bad C3: never hidden after the exit (renderable at fade 1) failed=['C2', 'C3'] flags=1
+PASS known-bad C4: second view layer left enabled failed=['C4'] flags=1
+PASS known-bad C4: Clear plate copy left failed=['C4'] flags=1
+PASS known-bad C5: per-frame keys on a control failed=['C5'] flags=1
+PASS known-bad C5: member keyed itself failed=['C5'] flags=1
+PASS known-bad C6: material without the ADD-0 path failed=['C6'] flags=1
+PASS known-bad C6: faded object on a material without the fade node failed=['C6'] flags=1
+PASS known-bad C2: FIX1 measured auto-clamped shape, GEN exact smoothstep (diff ~0.018 > 0.01) failed=['C2'] flags=1
+PASS fitted handle from the measured curve ([0.3904]) -> kit curve PASSES C2 against it
+PASS known-bad C2: faded FIX1 object without its measured curve failed=['C2'] flags=1
+PASS known-bad C2: partial-amplitude measured fade refused failed=['C2'] flags=1
+PASS known-bad SPEC: two exits in a row on one control failed=['C1', 'SPEC'] flags=1
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/unit2-build/check_fades.py", line 369, in <module>
+    sys.exit(0 if selftest() else 1)
+                  ^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/unit2-build/check_fades.py", line 358, in selftest
+    run('known-bad C2: NaN sz_fade refuses by name, never reads solid', fix1, gn, spec, 'C2', expect_flag=True)
+  File "/home/hatch/workspace/projects/section-zero-blender/unit2-build/check_fades.py", line 300, in run
+    fl, fg = check(fx, gn, sp)
+             ^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/unit2-build/check_fades.py", line 155, in check
+    and DO.fade_opacity(_fade(g, int(f)), n, int(f)) <= 1e-6]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/unit2-build/../kit/drawn_opacity.py", line 90, in fade_opacity
+    raise DrawnOpacityError(
+drawn_opacity.DrawnOpacityError: Card A f437: sz_fade nan (float) is not a finite number
+RC2=1

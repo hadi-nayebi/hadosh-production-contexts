@@ -1,0 +1,39 @@
+cpulock: normal waited 3.8s
+U6 keyed 336 late ['Axis dash | axis-0', 'Axis dash | axis-1', 'Axis dash | axis-2']
+Axis dash | axis-0 drawn [[340, 699]] hidden [[1, 339], [700, 2323]]
+Axis dash | axis-1 drawn [[349, 699]] hidden [[1, 348], [700, 2323]]
+Axis dash | axis-2 drawn [[359, 699]] hidden [[1, 358], [700, 2323]]
+listing frame 1 plan 280 recorded build 280
+listing frame 581 plan 202 recorded build 202
+listing frame 1162 plan 185 recorded build 185
+listing frame 1743 plan 262 recorded build 262
+listing frame 2323 plan 226 recorded build 226
+U6 listing residual 0 at all sample frames
+BUILD L4b hide ok: keyed 333 carriers; late (keyed by their own layer) ['Axis dash | axis-0', 'Axis dash | axis-1', 'Axis dash | axis-2'] ; driven in asset 0 ; dropped (replaced) 0
+L4b keyed 333 of 336 carriers; late skipped 3
+BUILD VERIFY hide_render bad 0 [] listing {1: 280, 581: 202, 1162: 185, 1743: 262, 2323: 226}
+verify_hide PASS keyed 336 listing {1: 280, 581: 202, 1162: 185, 1743: 262, 2323: 226}
+BUILD VERIFY hide_render bad 2 [('keyed', 'Axis dash | axis-0', 1), ('listing', 1, [], ['Axis dash | axis-0'])] listing {1: 279, 581: 202, 1162: 185, 1743: 262, 2323: 226}
+plant {'shift': 'Axis dash | axis-0'} refused naming Axis dash | axis-0 True
+BUILD VERIFY hide_render bad 5 [('no hide_render curve', 'Axis dash | axis-1'), ('listing', 1, [], ['Axis dash | axis-1']), ('listing', 1162, [], ['Axis dash | axis-1']), ('listing', 1743, [], ['Axis dash | axis-1']), ('listing', 2323, [], ['Axis dash | axis-1'])] listing {1: 279, 581: 202, 1162: 184, 1743: 261, 2323: 225}
+plant {'drop': 'Axis dash | axis-1'} refused naming Axis dash | axis-1 True
+U2 keyed 542 late [] equals spec_eval plan True
+U3 keyed 837 late [] axis dash carriers []
+U5 keyed 158 late count 6 late ['Axis dash | landed-history-minus', 'Axis dash | landed-history-plus', 'Axis dash | landed-size-minus', 'Axis dash | landed-size-plus', 'Axis dash | landed-speed-minus', 'Axis dash | landed-speed-plus']
+Axis dash | landed-history-minus hidden [[1, 3218]]
+Axis dash | landed-history-plus hidden [[1, 3218]]
+Axis dash | landed-size-minus hidden [[1, 3218]]
+Axis dash | landed-size-plus hidden [[1, 3218]]
+Axis dash | landed-speed-minus hidden [[1, 3218]]
+Axis dash | landed-speed-plus hidden [[1, 3218]]
+hostile shifted axis-0 drawn 350-699: hidden@345 plan False hostile True
+hostile malformed drawn_runs refused: LayerError axis_dashes.items[0] axis-0: drawn_runs must be a non-empty list of [first, last]
+builder_resolution valid late exempts late carrier hide_carriers problems 0 []
+builder_resolution no late: unknown carrier fails hide_carriers problems 1 ["hide_carriers 'Axis dash | axis-0' resolves to 0 editable objects"]
+builder_resolution late as string hide_carriers problems 2 ["hide_carriers: hide plan late is not a list of distinct keyed carrier names: 'Axis dash | axis-0'"]
+builder_resolution late naming non-keyed hide_carriers problems 2 ["hide_carriers: hide plan late is not a list of distinct keyed carrier names: ['Nope']"]
+builder_resolution late duplicate hide_carriers problems 2 ["hide_carriers: hide plan late is not a list of distinct keyed carrier names: ['Axis dash | axis-0', 'Axis dash | axis-0']"]
+builder_resolution late falsy 0 hide_carriers problems 2 ['hide_carriers: hide plan late is not a list of distinct keyed carrier names: 0']
+builder_resolution late falsy empty string hide_carriers problems 2 ["hide_carriers: hide plan late is not a list of distinct keyed carrier names: ''"]
+builder_resolution late falsy False hide_carriers problems 2 ['hide_carriers: hide plan late is not a list of distinct keyed carrier names: False']
+KIT-HIDE-AXIS-DASH PROOF PASS
