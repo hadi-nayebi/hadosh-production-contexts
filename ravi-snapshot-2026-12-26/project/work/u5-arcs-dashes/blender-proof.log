@@ -1,0 +1,30 @@
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+built arrows 14 bend ['canoe', 'carrack', 'common', 'coracle', 'cutter', 'galleon', 'glow:canoe', 'glow:carrack', 'glow:coracle', 'glow:cutter', 'glow:galleon', 'glow:houseboat', 'glow:hovercraft', 'glow:kayak', 'glow:longship', 'glow:runabout', 'glow:speedboat', 'glow:trireme', 'glow:yacht', 'houseboat', 'hovercraft', 'kayak', 'longship', 'runabout', 'speedboat', 'trireme', 'yacht'] dashes 13 axis 6
+frame 1816 arcs evaluated ok so far, bad 0
+frame 1840 arcs evaluated ok so far, bad 0
+frame 1900 arcs evaluated ok so far, bad 0
+frame 2155 arcs evaluated ok so far, bad 0
+arc canoe hide_render at 1813 True
+arc canoe hide_render at 1814 False
+arc canoe hide_render at 2155 False
+arc canoe hide_render at 2156 True
+dash canoe frame 1715 verts 22760 alpha 0.0
+dash canoe frame 1800 verts 22770 alpha 1.0
+dash canoe frame 1900 verts 22650 alpha 0.824
+dash canoe frame 1942 verts 22670 alpha 0.0
+glow canoe frame 1613 verts 48 alpha 0.14
+glow canoe frame 1633 verts 48 alpha 0.9
+glow canoe frame 1654 verts 48 alpha 0.105
+Mean • shaft frame 2446 verts 48 alpha 0.029 hide False
+Mean • head frame 2446 verts 50 alpha 0.0 hide False
+Mean • shaft frame 2500 verts 48 alpha 1.0 hide False
+Mean • head frame 2500 verts 50 alpha 1.0 hide False
+Mean • shaft frame 3200 verts 48 alpha 0.274 hide False
+Mean • head frame 3200 verts 50 alpha 0.274 hide False
+Mean • shaft frame 3380 verts 48 alpha 0.002 hide False
+Mean • head frame 3380 verts 50 alpha 0.002 hide False
+common run 1900 verts 48 near FAR 0.0003 near O 0.0003
+landed size+ frame 3219 verts 24180 alpha 0.0
+landed size+ frame 3300 verts 24180 alpha 0.95
+landed size+ frame 3380 verts 24180 alpha 0.95
+BLENDER PROOF PASS

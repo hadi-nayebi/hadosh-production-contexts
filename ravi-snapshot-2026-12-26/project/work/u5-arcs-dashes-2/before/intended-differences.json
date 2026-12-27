@@ -1,0 +1,20 @@
+{
+ "_status": "filled U5-SPEC-EXTRACT Dec 26 2026 from accepted v7 dump (CHECK_DUMP v7 PASS, 3236 f -> GEN 3380 f); owned TODO rows name their job",
+ "must_fix": {
+  "F1": "applied: frame measured from axis rods (tilt 55.82 deg), every placement + camera path rotated about O",
+  "F2": "applied in spec: sets.hubs Hub | local / Hub | distant; built by KIT-MULTI-HUB",
+  "F3": "applied in spec: FAR = O - 1.023 d4; shaft tails on hub_spans (U5-ARROW-3D); arcs built U5-ARCS-DASHES (spec/arrows.json arcs, FAR tail)",
+  "F4": "applied in spec: sets.grids windows + overlap_at_slides; sizes owned by KIT-MULTI-HUB",
+  "F5": "applied: speed axis family shifted -5 f to grow on \"speed\" GEN 393; local grid z_from 393",
+  "F6": "applied in spec: arrows.dashes straight FAR->tip GEN 1715-1942 + arrows.axis_dashes landed O +/- 1.5L GEN 3219-3380, FA-J32 GN screen-constant 20/16 px (U5-ARCS-DASHES); 242 v7 rods not in the census (replaced)",
+  "F7": "partly: all sizes come from world geometry (no camera input anywhere in this extractor); hearth size and pill facing constraint owned by U5-PROPS-LIB",
+  "F8": "applied in spec: tag growth plan (anim.tag_growth), 2 leader pieces dropped",
+  "F9": "applied: arrows.tip_arrows built by kit/arrow_layer.py (U5-ARROW-3D); arcs/mean arrow built U5-ARCS-DASHES (one GN curve per boat, mean tip-rig arrow)",
+  "F10": "applied in spec: bend is arc control morph GEN 1816-1840 (starts on \"bend\", lands by \"local origin.\") U5-ARCS-DASHES; tip track itself is the v7 track retimed",
+  "F11": "declared: camera.rig (owner U5-CAM-RIG); holds measured in reference_path.holds_gen",
+  "F12": "declared: photo.json (owner U5-PHOTO-REEXPOSE, depends on Unit 4 GEN capture)",
+  "F13": "applied: photos/overlays keep their alpha fades; tags exit by shrink (tag_growth.exit)",
+  "F14": "applied: GEN timeline from kit/timing.remap_fn(retime.edits), inserts hold; sound.json from U5-AUDIO",
+  "F15": "owned: word re-alignment on take A by U5-AUDIO (sound.json line_take A)"
+ }
+}

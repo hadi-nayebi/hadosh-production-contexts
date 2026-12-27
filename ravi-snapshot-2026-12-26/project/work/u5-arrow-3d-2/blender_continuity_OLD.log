@@ -1,0 +1,7 @@
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+MODE OLD kit /tmp/u5a3d2-oldkit-cygnxkig/kit/arrow_layer.py spec /tmp/u5a3d2-oldspec-wit9vxz3/spec
+canoe {"max_tail_err": 2e-07, "max_tip_err": 4.98e-05, "hide_faults": 0, "max_step": 1.0230002, "max_step_f": 930, "max_ratio": 26.3054908, "max_ratio_f": 930}
+cutter {"max_tail_err": 2e-07, "max_tip_err": 4.14e-05, "hide_faults": 0, "max_step": 1.0230002, "max_step_f": 930, "max_ratio": 36.1662106, "max_ratio_f": 2296}
+houseboat {"max_tail_err": 2e-07, "max_tip_err": 4.97e-05, "hide_faults": 0, "max_step": 1.0230002, "max_step_f": 930, "max_ratio": 33.9114857, "max_ratio_f": 2296}
+longship {"max_tail_err": 2e-07, "max_tip_err": 4.9e-05, "hide_faults": 0, "max_step": 1.0230002, "max_step_f": 930, "max_ratio": 22.4871192, "max_ratio_f": 930}
+CONTINUITY OLD FAIL ['canoe tail jumps 1.0230 u in one frame at f930 (bound 0.01188)', 'canoe length changes x27.31 in one frame at f930', 'cutter tail jumps 1.0230 u in one frame at f930 (bound 0.01188)', 'cutter length changes x37.17 in one frame at f2296', 'houseboat tail jumps 1.0230 u in one frame at f930 (bound 0.01188)', 'houseboat length changes x34.91 in one frame at f2296', 'longship tail jumps 1.0230 u in one frame at f930 (bound 0.01188)', 'longship length changes x23.49 in one frame at f930']

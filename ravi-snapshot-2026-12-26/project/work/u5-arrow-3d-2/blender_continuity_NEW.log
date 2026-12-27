@@ -1,0 +1,7 @@
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+MODE NEW kit /home/hatch/workspace/projects/section-zero-blender/kit/arrow_layer.py spec /home/hatch/workspace/projects/section-zero-blender/unit5-build/spec
+canoe {"max_tail_err": 4.8e-05, "max_tip_err": 4.88e-05, "hide_faults": 0, "max_step": 0.0104318, "max_step_f": 971, "max_ratio": 0.0722414, "max_ratio_f": 912}
+cutter {"max_tail_err": 4.8e-05, "max_tip_err": 4.18e-05, "hide_faults": 0, "max_step": 0.0104387, "max_step_f": 973, "max_ratio": 0.0837716, "max_ratio_f": 914}
+houseboat {"max_tail_err": 4.8e-05, "max_tip_err": 4.97e-05, "hide_faults": 0, "max_step": 0.0104252, "max_step_f": 974, "max_ratio": 0.075952, "max_ratio_f": 915}
+longship {"max_tail_err": 4.8e-05, "max_tip_err": 4.9e-05, "hide_faults": 0, "max_step": 0.0104252, "max_step_f": 974, "max_ratio": 0.0641134, "max_ratio_f": 915}
+CONTINUITY NEW FAIL ['canoe length changes x1.07 in one frame at f912', 'cutter length changes x1.08 in one frame at f914', 'houseboat length changes x1.08 in one frame at f915', 'longship length changes x1.06 in one frame at f915']

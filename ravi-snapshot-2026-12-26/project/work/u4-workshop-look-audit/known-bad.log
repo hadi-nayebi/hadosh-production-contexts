@@ -1,0 +1,14 @@
+reference verdicts {'PASS': 639}
+plant classify judged ['Window wash', 'Oiled floorboard', 'Models | panel', 'Models | panel#2'] near ['window wash', 'Lamp | fitting', 'Set rest | Back bench sign'] other ['B037 | Parallel']
+plant moved member MOVED
+plant missing/hidden member ABSENT
+plant shrunk member SCALED
+plant nan member NONFINITE
+plant extra member EXTRA
+plant light reference PASS
+plant moved sun FAIL-ROTATION
+plant shadow off FAIL-SHADOW-OFF
+plant energy drift FAIL-ENERGY
+plant colour drift FAIL-COLOR
+plant nan energy NONFINITE
+KNOWN-BAD PASS

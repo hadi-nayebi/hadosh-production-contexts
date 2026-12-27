@@ -1,0 +1,39 @@
+plant {'kind': 'workspace', 'name': 'Layout', 'recorded': True, 'users': 1, 'use_pin_scene': False, 'object_mode': 'OBJECT', 'screens': ['Layout']} want PASS-RECORDED got PASS-RECORDED ok
+plant {'kind': 'screen', 'name': 'Layout', 'recorded': True, 'users': 1, 'scene': 'Scene', 'areas': 4, 'show_fullscreen': False} want PASS-RECORDED got PASS-RECORDED ok
+plant {'kind': 'window_manager', 'name': 'WinMan', 'recorded': True, 'users': 1} want PASS-RECORDED got PASS-RECORDED ok
+plant {'kind': 'workspace', 'name': 'workspaces', 'recorded': False} want UNRECORDED got UNRECORDED ok
+plant {'kind': 'workspace', 'name': '', 'recorded': True, 'users': 1, 'use_pin_scene': False, 'object_mode': 'OBJECT', 'screens': ['Layout']} want NONFINITE got NONFINITE ok
+plant {'kind': 'workspace', 'name': '  ', 'recorded': True, 'users': 1, 'use_pin_scene': False, 'object_mode': 'OBJECT', 'screens': ['Layout']} want NONFINITE got NONFINITE ok
+plant {'kind': 'workspace', 'name': ' Layout', 'recorded': True, 'users': 1, 'use_pin_scene': False, 'object_mode': 'OBJECT', 'screens': ['Layout']} want NONFINITE got NONFINITE ok
+plant {'kind': 'workspace', 'name': None, 'recorded': True, 'users': 1, 'use_pin_scene': False, 'object_mode': 'OBJECT', 'screens': ['Layout']} want NONFINITE got NONFINITE ok
+plant {'kind': 'workspace', 'name': ['Layout'], 'recorded': True, 'users': 1, 'use_pin_scene': False, 'object_mode': 'OBJECT', 'screens': ['Layout']} want NONFINITE got NONFINITE ok
+plant {'kind': 'workspace', 'name': 'Layout', 'recorded': True, 'users': nan, 'use_pin_scene': False, 'object_mode': 'OBJECT', 'screens': ['Layout']} want NONFINITE got NONFINITE ok
+plant {'kind': 'workspace', 'name': 'Layout', 'recorded': True, 'users': inf, 'use_pin_scene': False, 'object_mode': 'OBJECT', 'screens': ['Layout']} want NONFINITE got NONFINITE ok
+plant {'kind': 'workspace', 'name': 'Layout', 'recorded': True, 'users': True, 'use_pin_scene': False, 'object_mode': 'OBJECT', 'screens': ['Layout']} want NONFINITE got NONFINITE ok
+plant {'kind': 'workspace', 'name': 'Layout', 'recorded': True, 'users': '1', 'use_pin_scene': False, 'object_mode': 'OBJECT', 'screens': ['Layout']} want NONFINITE got NONFINITE ok
+plant {'kind': 'workspace', 'name': 'Layout', 'recorded': True, 'users': -1, 'use_pin_scene': False, 'object_mode': 'OBJECT', 'screens': ['Layout']} want NONFINITE got NONFINITE ok
+plant {'kind': 'workspace', 'name': 'Layout', 'recorded': True, 'users': 1.5, 'use_pin_scene': False, 'object_mode': 'OBJECT', 'screens': ['Layout']} want NONFINITE got NONFINITE ok
+plant {'kind': 'workspace', 'name': 'Layout', 'recorded': True, 'users': 1, 'use_pin_scene': 1, 'object_mode': 'OBJECT', 'screens': ['Layout']} want NONFINITE got NONFINITE ok
+plant {'kind': 'workspace', 'name': 'Layout', 'recorded': True, 'users': 1, 'use_pin_scene': 'yes', 'object_mode': 'OBJECT', 'screens': ['Layout']} want NONFINITE got NONFINITE ok
+plant {'kind': 'workspace', 'name': 'Layout', 'recorded': True, 'users': 1, 'use_pin_scene': False, 'object_mode': 'OBJECT', 'screens': ['Layout'], 'use_scene_time_sync': None} want NONFINITE got NONFINITE ok
+plant {'kind': 'workspace', 'name': 'Layout', 'recorded': True, 'users': 1, 'use_pin_scene': False, 'object_mode': '', 'screens': ['Layout']} want NONFINITE got NONFINITE ok
+plant {'kind': 'workspace', 'name': 'Layout', 'recorded': True, 'users': 1, 'use_pin_scene': False, 'object_mode': None, 'screens': ['Layout']} want NONFINITE got NONFINITE ok
+plant {'kind': 'workspace', 'name': 'Layout', 'recorded': True, 'users': 1, 'use_pin_scene': False, 'object_mode': 'OBJECT', 'screens': 'Layout'} want NONFINITE got NONFINITE ok
+plant {'kind': 'workspace', 'name': 'Layout', 'recorded': True, 'users': 1, 'use_pin_scene': False, 'object_mode': 'OBJECT', 'screens': ['']} want NONFINITE got NONFINITE ok
+plant {'kind': 'workspace', 'name': 'Layout', 'recorded': True, 'users': 1, 'use_pin_scene': False, 'object_mode': 'OBJECT', 'screens': [None]} want NONFINITE got NONFINITE ok
+plant {'kind': 'screen', 'name': 'Layout', 'recorded': True, 'users': 1, 'scene': None, 'areas': 4, 'show_fullscreen': False} want NONFINITE got NONFINITE ok
+plant {'kind': 'screen', 'name': 'Layout', 'recorded': True, 'users': 1, 'scene': '', 'areas': 4, 'show_fullscreen': False} want NONFINITE got NONFINITE ok
+plant {'kind': 'screen', 'name': 'Layout', 'recorded': True, 'users': 1, 'scene': 'Scene', 'areas': nan, 'show_fullscreen': False} want NONFINITE got NONFINITE ok
+plant {'kind': 'screen', 'name': 'Layout', 'recorded': True, 'users': 1, 'scene': 'Scene', 'areas': -1, 'show_fullscreen': False} want NONFINITE got NONFINITE ok
+plant {'kind': 'screen', 'name': 'Layout', 'recorded': True, 'users': 1, 'scene': 'Scene', 'areas': True, 'show_fullscreen': False} want NONFINITE got NONFINITE ok
+plant {'kind': 'screen', 'name': 'Layout', 'recorded': True, 'users': 1, 'scene': 'Scene', 'areas': '4', 'show_fullscreen': False} want NONFINITE got NONFINITE ok
+plant {'kind': 'screen', 'name': 'Layout', 'recorded': True, 'users': 1, 'scene': 'Scene', 'areas': 4, 'show_fullscreen': 1} want NONFINITE got NONFINITE ok
+plant {'kind': 'screen', 'name': 'Layout', 'recorded': True, 'users': 1, 'scene': 'Scene', 'areas': 4, 'show_fullscreen': False, 'is_animation_playing': 'no'} want NONFINITE got NONFINITE ok
+plant {'kind': 'workspaces', 'name': 'Layout', 'recorded': True} want UNKNOWN-KIND got UNKNOWN-KIND ok
+plant {'kind': 'WORKSPACE', 'name': 'Layout', 'recorded': True} want UNKNOWN-KIND got UNKNOWN-KIND ok
+plant {'kind': 'window-manager', 'name': 'WinMan', 'recorded': True} want UNKNOWN-KIND got UNKNOWN-KIND ok
+plant {'kind': 'windowmanager', 'name': 'WinMan', 'recorded': True} want UNKNOWN-KIND got UNKNOWN-KIND ok
+plant {'name': 'Layout', 'recorded': True} want UNKNOWN-KIND got UNKNOWN-KIND ok
+plant 'not-a-dict' want UNKNOWN-KIND got UNKNOWN-KIND ok
+plant duplicate_sibling want NONFINITE got NONFINITE
+KNOWN-BAD PASS plants 38 bad 0

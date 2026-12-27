@@ -1,0 +1,82 @@
+v7 frames 3236 GEN frames 3380
+Arc | canoe N: n=33 in_layout=0 kit_arrow=1 not_drawn=32 distinct_gen_spans=2 sample=Arc | canoe 0 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Arc | carrack N: n=33 in_layout=0 kit_arrow=1 not_drawn=32 distinct_gen_spans=2 sample=Arc | carrack 0 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Arc | coracle N: n=33 in_layout=0 kit_arrow=1 not_drawn=32 distinct_gen_spans=2 sample=Arc | coracle 0 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Arc | cutter N: n=33 in_layout=0 kit_arrow=1 not_drawn=32 distinct_gen_spans=2 sample=Arc | cutter 0 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Arc | galleon N: n=33 in_layout=0 kit_arrow=1 not_drawn=32 distinct_gen_spans=2 sample=Arc | galleon 0 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Arc | houseboat N: n=33 in_layout=0 kit_arrow=1 not_drawn=32 distinct_gen_spans=2 sample=Arc | houseboat 0 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Arc | hovercraft N: n=33 in_layout=0 kit_arrow=1 not_drawn=32 distinct_gen_spans=2 sample=Arc | hovercraft 0 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Arc | kayak N: n=33 in_layout=0 kit_arrow=1 not_drawn=32 distinct_gen_spans=2 sample=Arc | kayak 0 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Arc | longship N: n=33 in_layout=0 kit_arrow=1 not_drawn=32 distinct_gen_spans=2 sample=Arc | longship 0 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Arc | runabout N: n=33 in_layout=0 kit_arrow=1 not_drawn=32 distinct_gen_spans=2 sample=Arc | runabout 0 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Arc | speedboat N: n=33 in_layout=0 kit_arrow=1 not_drawn=32 distinct_gen_spans=2 sample=Arc | speedboat 0 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Arc | trireme N: n=33 in_layout=0 kit_arrow=1 not_drawn=32 distinct_gen_spans=2 sample=Arc | trireme 0 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Arc | yacht N: n=33 in_layout=0 kit_arrow=1 not_drawn=32 distinct_gen_spans=2 sample=Arc | yacht 0 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Arrow base | Mean • head: n=1 in_layout=0 kit_arrow=1 not_drawn=0 distinct_gen_spans=1 sample=Arrow base | Mean • head {'type': 'MESH', 'v7_drawn': [[1, 2374], [2376, 3211]], 'gen_drawn': [[1, 2445], [2447, 3355]], 'gen_drawn_alpha_pos': [[2471, 3133]], 'alpha_min_drawn': 0.0}
+Axis history + N: n=10 in_layout=10 kit_arrow=0 not_drawn=0 distinct_gen_spans=10 sample=Axis history + 0 {'type': 'MESH', 'v7_drawn': [[715, 975]], 'gen_drawn': [[765, 1026]], 'gen_drawn_alpha_pos': [[765, 1026]], 'alpha_min_drawn': 0.0027977926656603813}
+Axis history − N: n=10 in_layout=10 kit_arrow=0 not_drawn=0 distinct_gen_spans=10 sample=Axis history − 0 {'type': 'MESH', 'v7_drawn': [[715, 975]], 'gen_drawn': [[765, 1026]], 'gen_drawn_alpha_pos': [[765, 1026]], 'alpha_min_drawn': 0.0016786755295470357}
+Axis size + N: n=18 in_layout=18 kit_arrow=0 not_drawn=0 distinct_gen_spans=17 sample=Axis size + 0 {'type': 'MESH', 'v7_drawn': [[704, 975]], 'gen_drawn': [[754, 1026]], 'gen_drawn_alpha_pos': [[754, 1026]], 'alpha_min_drawn': 0.0027977926656603813}
+Axis size − N: n=18 in_layout=18 kit_arrow=0 not_drawn=0 distinct_gen_spans=17 sample=Axis size − 0 {'type': 'MESH', 'v7_drawn': [[704, 975]], 'gen_drawn': [[754, 1026]], 'gen_drawn_alpha_pos': [[754, 1026]], 'alpha_min_drawn': 0.0016786755295470357}
+Axis speed + N: n=13 in_layout=13 kit_arrow=0 not_drawn=0 distinct_gen_spans=13 sample=Axis speed + 0 {'type': 'MESH', 'v7_drawn': [[368, 540], [710, 975]], 'gen_drawn': [[399, 578], [760, 1026]], 'gen_drawn_alpha_pos': [[399, 578], [760, 1026]], 'alpha_min_drawn': 0.0027977926656603813}
+Axis speed − N: n=13 in_layout=13 kit_arrow=0 not_drawn=0 distinct_gen_spans=13 sample=Axis speed − 0 {'type': 'MESH', 'v7_drawn': [[368, 540], [710, 975]], 'gen_drawn': [[399, 578], [760, 1026]], 'gen_drawn_alpha_pos': [[399, 578], [760, 1026]], 'alpha_min_drawn': 0.0016786755295470357}
+Common run: n=1 in_layout=0 kit_arrow=1 not_drawn=0 distinct_gen_spans=1 sample=Common run {'type': 'MESH', 'v7_drawn': [[1743, 2084]], 'gen_drawn': [[1814, 2155]], 'gen_drawn_alpha_pos': [[1814, 2155]], 'alpha_min_drawn': 1.0}
+Datum X-1: n=1 in_layout=0 kit_arrow=0 not_drawn=1 distinct_gen_spans=1 sample=Datum X-1 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Datum X-2: n=1 in_layout=0 kit_arrow=0 not_drawn=1 distinct_gen_spans=1 sample=Datum X-2 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Datum X-3: n=1 in_layout=0 kit_arrow=0 not_drawn=1 distinct_gen_spans=1 sample=Datum X-3 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Datum X-4: n=1 in_layout=0 kit_arrow=0 not_drawn=1 distinct_gen_spans=1 sample=Datum X-4 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Datum X-5: n=1 in_layout=0 kit_arrow=0 not_drawn=1 distinct_gen_spans=1 sample=Datum X-5 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Datum X-6: n=1 in_layout=0 kit_arrow=0 not_drawn=1 distinct_gen_spans=1 sample=Datum X-6 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Datum X0: n=1 in_layout=0 kit_arrow=0 not_drawn=1 distinct_gen_spans=1 sample=Datum X0 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Datum X1: n=1 in_layout=0 kit_arrow=0 not_drawn=1 distinct_gen_spans=1 sample=Datum X1 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Datum X2: n=1 in_layout=0 kit_arrow=0 not_drawn=1 distinct_gen_spans=1 sample=Datum X2 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Datum X3: n=1 in_layout=0 kit_arrow=0 not_drawn=1 distinct_gen_spans=1 sample=Datum X3 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Datum X4: n=1 in_layout=0 kit_arrow=0 not_drawn=1 distinct_gen_spans=1 sample=Datum X4 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Datum X5: n=1 in_layout=0 kit_arrow=0 not_drawn=1 distinct_gen_spans=1 sample=Datum X5 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Datum X6: n=1 in_layout=0 kit_arrow=0 not_drawn=1 distinct_gen_spans=1 sample=Datum X6 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Datum Y-1: n=1 in_layout=0 kit_arrow=0 not_drawn=1 distinct_gen_spans=1 sample=Datum Y-1 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Datum Y-2: n=1 in_layout=0 kit_arrow=0 not_drawn=1 distinct_gen_spans=1 sample=Datum Y-2 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Datum Y-3: n=1 in_layout=0 kit_arrow=0 not_drawn=1 distinct_gen_spans=1 sample=Datum Y-3 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Datum Y-4: n=1 in_layout=0 kit_arrow=0 not_drawn=1 distinct_gen_spans=1 sample=Datum Y-4 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Datum Y-5: n=1 in_layout=0 kit_arrow=0 not_drawn=1 distinct_gen_spans=1 sample=Datum Y-5 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Datum Y-6: n=1 in_layout=0 kit_arrow=0 not_drawn=1 distinct_gen_spans=1 sample=Datum Y-6 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Datum Y0: n=1 in_layout=0 kit_arrow=0 not_drawn=1 distinct_gen_spans=1 sample=Datum Y0 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Datum Y1: n=1 in_layout=0 kit_arrow=0 not_drawn=1 distinct_gen_spans=1 sample=Datum Y1 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Datum Y2: n=1 in_layout=0 kit_arrow=0 not_drawn=1 distinct_gen_spans=1 sample=Datum Y2 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Datum Y3: n=1 in_layout=0 kit_arrow=0 not_drawn=1 distinct_gen_spans=1 sample=Datum Y3 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Datum Y4: n=1 in_layout=0 kit_arrow=0 not_drawn=1 distinct_gen_spans=1 sample=Datum Y4 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Datum Y5: n=1 in_layout=0 kit_arrow=0 not_drawn=1 distinct_gen_spans=1 sample=Datum Y5 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Datum Y6: n=1 in_layout=0 kit_arrow=0 not_drawn=1 distinct_gen_spans=1 sample=Datum Y6 {'type': 'MESH', 'v7_drawn': [], 'gen_drawn': [], 'gen_drawn_alpha_pos': [], 'alpha_min_drawn': None}
+Glow run | canoe: n=1 in_layout=0 kit_arrow=1 not_drawn=0 distinct_gen_spans=1 sample=Glow run | canoe {'type': 'MESH', 'v7_drawn': [[1, 3236]], 'gen_drawn': [[1, 3380]], 'gen_drawn_alpha_pos': [[1613, 1654]], 'alpha_min_drawn': 0.0}
+Glow run | carrack: n=1 in_layout=0 kit_arrow=1 not_drawn=0 distinct_gen_spans=1 sample=Glow run | carrack {'type': 'MESH', 'v7_drawn': [[1, 3236]], 'gen_drawn': [[1, 3380]], 'gen_drawn_alpha_pos': [[1613, 1654]], 'alpha_min_drawn': 0.0}
+Glow run | coracle: n=1 in_layout=0 kit_arrow=1 not_drawn=0 distinct_gen_spans=1 sample=Glow run | coracle {'type': 'MESH', 'v7_drawn': [[1, 3236]], 'gen_drawn': [[1, 3380]], 'gen_drawn_alpha_pos': [[1613, 1654]], 'alpha_min_drawn': 0.0}
+Glow run | cutter: n=1 in_layout=0 kit_arrow=1 not_drawn=0 distinct_gen_spans=1 sample=Glow run | cutter {'type': 'MESH', 'v7_drawn': [[1, 3236]], 'gen_drawn': [[1, 3380]], 'gen_drawn_alpha_pos': [[1613, 1654]], 'alpha_min_drawn': 0.0}
+Glow run | galleon: n=1 in_layout=0 kit_arrow=1 not_drawn=0 distinct_gen_spans=1 sample=Glow run | galleon {'type': 'MESH', 'v7_drawn': [[1, 3236]], 'gen_drawn': [[1, 3380]], 'gen_drawn_alpha_pos': [[1613, 1654]], 'alpha_min_drawn': 0.0}
+Glow run | houseboat: n=1 in_layout=0 kit_arrow=1 not_drawn=0 distinct_gen_spans=1 sample=Glow run | houseboat {'type': 'MESH', 'v7_drawn': [[1, 3236]], 'gen_drawn': [[1, 3380]], 'gen_drawn_alpha_pos': [[1613, 1654]], 'alpha_min_drawn': 0.0}
+Glow run | hovercraft: n=1 in_layout=0 kit_arrow=1 not_drawn=0 distinct_gen_spans=1 sample=Glow run | hovercraft {'type': 'MESH', 'v7_drawn': [[1, 3236]], 'gen_drawn': [[1, 3380]], 'gen_drawn_alpha_pos': [[1613, 1654]], 'alpha_min_drawn': 0.0}
+Glow run | kayak: n=1 in_layout=0 kit_arrow=1 not_drawn=0 distinct_gen_spans=1 sample=Glow run | kayak {'type': 'MESH', 'v7_drawn': [[1, 3236]], 'gen_drawn': [[1, 3380]], 'gen_drawn_alpha_pos': [[1613, 1654]], 'alpha_min_drawn': 0.0}
+Glow run | longship: n=1 in_layout=0 kit_arrow=1 not_drawn=0 distinct_gen_spans=1 sample=Glow run | longship {'type': 'MESH', 'v7_drawn': [[1, 3236]], 'gen_drawn': [[1, 3380]], 'gen_drawn_alpha_pos': [[1613, 1654]], 'alpha_min_drawn': 0.0}
+Glow run | runabout: n=1 in_layout=0 kit_arrow=1 not_drawn=0 distinct_gen_spans=1 sample=Glow run | runabout {'type': 'MESH', 'v7_drawn': [[1, 3236]], 'gen_drawn': [[1, 3380]], 'gen_drawn_alpha_pos': [[1613, 1654]], 'alpha_min_drawn': 0.0}
+Glow run | speedboat: n=1 in_layout=0 kit_arrow=1 not_drawn=0 distinct_gen_spans=1 sample=Glow run | speedboat {'type': 'MESH', 'v7_drawn': [[1, 3236]], 'gen_drawn': [[1, 3380]], 'gen_drawn_alpha_pos': [[1613, 1654]], 'alpha_min_drawn': 0.0}
+Glow run | trireme: n=1 in_layout=0 kit_arrow=1 not_drawn=0 distinct_gen_spans=1 sample=Glow run | trireme {'type': 'MESH', 'v7_drawn': [[1, 3236]], 'gen_drawn': [[1, 3380]], 'gen_drawn_alpha_pos': [[1613, 1654]], 'alpha_min_drawn': 0.0}
+Glow run | yacht: n=1 in_layout=0 kit_arrow=1 not_drawn=0 distinct_gen_spans=1 sample=Glow run | yacht {'type': 'MESH', 'v7_drawn': [[1, 3236]], 'gen_drawn': [[1, 3380]], 'gen_drawn_alpha_pos': [[1613, 1654]], 'alpha_min_drawn': 0.0}
+Mean • head: n=1 in_layout=0 kit_arrow=1 not_drawn=0 distinct_gen_spans=1 sample=Mean • head {'type': 'MESH', 'v7_drawn': [[1, 2374], [2376, 3211]], 'gen_drawn': [[1, 2445], [2447, 3355]], 'gen_drawn_alpha_pos': [[2447, 3355]], 'alpha_min_drawn': 0.0}
+Mean • shaft: n=1 in_layout=0 kit_arrow=1 not_drawn=0 distinct_gen_spans=1 sample=Mean • shaft {'type': 'MESH', 'v7_drawn': [[2375, 3236]], 'gen_drawn': [[2446, 3380]], 'gen_drawn_alpha_pos': [[2446, 3380]], 'alpha_min_drawn': 0.029400359839200974}
+Mean • shaft edge: n=1 in_layout=0 kit_arrow=1 not_drawn=0 distinct_gen_spans=1 sample=Mean • shaft edge {'type': 'MESH', 'v7_drawn': [[2375, 3236]], 'gen_drawn': [[2446, 3380]], 'gen_drawn_alpha_pos': [[2446, 3380]], 'alpha_min_drawn': 0.029400359839200974}
+Mean • tip edge: n=1 in_layout=0 kit_arrow=1 not_drawn=0 distinct_gen_spans=1 sample=Mean • tip edge {'type': 'MESH', 'v7_drawn': [[1, 3211]], 'gen_drawn': [[1, 3355]], 'gen_drawn_alpha_pos': [[2446, 3355]], 'alpha_min_drawn': 0.0}
+--- replaced / same-name ref spans (GEN frames)
+Arc | canoe 32 {'type': 'MESH', 'v7_drawn': [[1743, 2084]], 'gen_drawn': [[1814, 2155]], 'gen_drawn_alpha_pos': [[1814, 2155]], 'alpha_min_drawn': 1.0}
+Arc | houseboat 32 {'type': 'MESH', 'v7_drawn': [[1743, 2084]], 'gen_drawn': [[1814, 2155]], 'gen_drawn_alpha_pos': [[1814, 2155]], 'alpha_min_drawn': 1.0}
+Common run {'type': 'MESH', 'v7_drawn': [[1743, 2084]], 'gen_drawn': [[1814, 2155]], 'gen_drawn_alpha_pos': [[1814, 2155]], 'alpha_min_drawn': 1.0}
+Glow run | canoe {'type': 'MESH', 'v7_drawn': [[1, 3236]], 'gen_drawn': [[1, 3380]], 'gen_drawn_alpha_pos': [[1613, 1654]], 'alpha_min_drawn': 0.0}
+Mean • shaft {'type': 'MESH', 'v7_drawn': [[2375, 3236]], 'gen_drawn': [[2446, 3380]], 'gen_drawn_alpha_pos': [[2446, 3380]], 'alpha_min_drawn': 0.029400359839200974}
+Mean • head {'type': 'MESH', 'v7_drawn': [[1, 2374], [2376, 3211]], 'gen_drawn': [[1, 2445], [2447, 3355]], 'gen_drawn_alpha_pos': [[2447, 3355]], 'alpha_min_drawn': 0.0}
+Mean • shaft edge {'type': 'MESH', 'v7_drawn': [[2375, 3236]], 'gen_drawn': [[2446, 3380]], 'gen_drawn_alpha_pos': [[2446, 3380]], 'alpha_min_drawn': 0.029400359839200974}
+Mean • tip edge {'type': 'MESH', 'v7_drawn': [[1, 3211]], 'gen_drawn': [[1, 3355]], 'gen_drawn_alpha_pos': [[2446, 3355]], 'alpha_min_drawn': 0.0}
+Arrow base | Mean • head {'type': 'MESH', 'v7_drawn': [[1, 2374], [2376, 3211]], 'gen_drawn': [[1, 2445], [2447, 3355]], 'gen_drawn_alpha_pos': [[2471, 3133]], 'alpha_min_drawn': 0.0}
+arc32 distinct gen spans {'[[1814, 2155]]'}
+arcs canoe span [1814, 2155] color alpha min 1.0 fade alpha min None
+dashes canoe span [1715, 1942] color alpha min 1.0 fade alpha min 0.0
+glow_runs canoe span [1613, 1654] color alpha min 0.104651161 fade alpha min None
+axis_dashes landed-size-plus span [3219, 3380] color alpha min None fade alpha min 0.0
+mean shaft alpha min 0.002 head alpha min 0.000167321 head alpha first keys [[2446, [1.0, 0.610495567, 0.114435375, 0.000167321]], [2447, [1.0, 0.610495567, 0.114435375, 0.020033456]], [2448, [1.0, 0.610495567, 0.114435375, 0.130980499]]] last [[3373, [1.0, 0.610495567, 0.114435375, 0.004067733]], [3377, [1.0, 0.610495567, 0.114435375, 0.002383693]], [3380, [1.0, 0.610495567, 0.114435375, 0.002]]]
+common alpha min 1.0

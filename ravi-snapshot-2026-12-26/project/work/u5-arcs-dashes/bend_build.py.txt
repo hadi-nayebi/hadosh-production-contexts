@@ -1,0 +1,277 @@
+
+# ------------------------------------------------------------------ bend build (U5-ARCS-DASHES)
+def _hide_keys(runs, last):
+    hide, cursor = [], 1
+    for a, b in runs:
+        if a > cursor:
+            hide.append((cursor, 1.0, 'CONSTANT'))
+        hide.append((a, 0.0, 'CONSTANT'))
+        cursor = b + 1
+    if cursor <= last:
+        hide.append((cursor, 1.0, 'CONSTANT'))
+    return hide
+
+
+def _key_color(bpy, ob, color_keys, action):
+    for idx in range(4):
+        _write_keys(bpy, ob, 'color', idx,
+                    [(f, c[idx], 'LINEAR') for f, c in color_keys], action)
+    ob.color = color_keys[0][1]
+
+
+def _key_track(bpy, ob, frames_pts, action):
+    """LINEAR location keys [(frame, point)] on an empty (adaptive frames from the plan)."""
+    for idx in range(3):
+        _write_keys(bpy, ob, 'location', idx,
+                    [(f, pt[idx], 'LINEAR') for f, pt in frames_pts], action)
+
+
+def _adaptive_frames(fn, frames, tol=TIP_TOL):
+    """Subdivide key frames until LINEAR interpolation of fn(frame)->point stays within tol
+    of fn at the third-points (same judge as _tip_anim_keys). Returns [(frame, point)]."""
+    state = {f: fn(f) for f in frames}
+    stack = list(zip(frames, frames[1:]))
+    while stack:
+        fa, fb = stack.pop()
+        if fb - fa <= 1:
+            continue
+        bad = False
+        for f in {fa + (fb - fa) // 3, (fa + fb) // 2, fa + 2 * (fb - fa) // 3}:
+            if not fa < f < fb:
+                continue
+            t = (f - fa) / (fb - fa)
+            lin = tuple(state[fa][i] + t * (state[fb][i] - state[fa][i]) for i in range(3))
+            if math.dist(lin, fn(f)) > tol:
+                bad = True
+                break
+        if bad:
+            fm = (fa + fb) // 2
+            state[fm] = fn(fm)
+            stack += [(fa, fm), (fm, fb)]
+    return sorted(state.items())
+
+
+def _arc_group(bpy):
+    """'SZ Arc' GN group: quadratic Bezier Start/Middle/End (objects, RELATIVE Object Info so
+    the arc object itself sits at identity in world space) tubed at Radius, Set Material."""
+    name = 'SZ Arc'
+    if name in bpy.data.node_groups:
+        return bpy.data.node_groups[name]
+    nt = bpy.data.node_groups.new(name, 'GeometryNodeTree')
+    nt.interface.new_socket('Geometry', in_out='OUTPUT', socket_type='NodeSocketGeometry')
+    for nm, typ in (('Geometry', 'NodeSocketGeometry'), ('Start', 'NodeSocketObject'),
+                    ('Middle', 'NodeSocketObject'), ('End', 'NodeSocketObject'),
+                    ('Radius', 'NodeSocketFloat'), ('Material', 'NodeSocketMaterial')):
+        nt.interface.new_socket(nm, in_out='INPUT', socket_type=typ)
+    N, L = nt.nodes, nt.links
+    gi, go = N.new('NodeGroupInput'), N.new('NodeGroupOutput')
+    bez = N.new('GeometryNodeCurvePrimitiveQuadraticBezier')
+    bez.inputs['Resolution'].default_value = 32
+    for sock, inp in (('Start', 'Start'), ('Middle', 'Middle'), ('End', 'End')):
+        o = N.new('GeometryNodeObjectInfo'); o.transform_space = 'RELATIVE'
+        L.new(gi.outputs[sock], o.inputs['Object'])
+        L.new(o.outputs['Location'], bez.inputs[inp])
+    circ = N.new('GeometryNodeCurvePrimitiveCircle'); circ.inputs['Resolution'].default_value = 10
+    L.new(gi.outputs['Radius'], circ.inputs['Radius'])
+    tube = N.new('GeometryNodeCurveToMesh')
+    L.new(bez.outputs[0], tube.inputs['Curve'])
+    L.new(circ.outputs['Curve'], tube.inputs['Profile Curve'])
+    if 'Fill Caps' in tube.inputs:
+        tube.inputs['Fill Caps'].default_value = True
+    sm = N.new('GeometryNodeSetMaterial')
+    L.new(tube.outputs[0], sm.inputs['Geometry'])
+    L.new(gi.outputs['Material'], sm.inputs['Material'])
+    L.new(sm.outputs[0], go.inputs[0])
+    return nt
+
+
+def _group_ident(nt, name):
+    for it in nt.interface.items_tree:
+        if getattr(it, 'in_out', None) == 'INPUT' and it.name == name:
+            return it.identifier
+    raise LayerError('node group %s: no input %r' % (nt.name, name))
+
+
+def _tube_mesh(radius):
+    """Unit tube along +X, 0..1, radius baked (object scale x owns length only)."""
+    n = SEGMENTS
+    verts = [(x, radius * math.cos(2 * math.pi * k / n), radius * math.sin(2 * math.pi * k / n))
+             for x in (0.0, 1.0) for k in range(n)]
+    faces = [(k, (k + 1) % n, n + (k + 1) % n, n + k) for k in range(n)]
+    faces += [tuple(range(n - 1, -1, -1)), tuple(range(n, 2 * n))]
+    smooth = [True] * n + [False, False]
+    return verts, faces, smooth
+
+
+def build_bend(bpy, plan, coll):
+    """Arcs + common run + glow runs (grid phase builds the straight dashes: they read the
+    camera). Every object world-space at identity; motion is keyed empties only."""
+    bend = plan.get('bend') or {}
+    arcs, glow, common = bend.get('arcs') or [], bend.get('glow') or [], bend.get('common')
+    if not arcs and not glow and not common:
+        return {}
+    hubs = plan['hubs']
+    mats = {}
+    for p in arcs + glow + ([common] if common else []):
+        mats[p['material']] = resolve_material(bpy, p['material'], p.get('id', 'common'))
+    for p in arcs + glow + ([common] if common else []):
+        for n in p['names'].values():
+            if bpy.data.objects.get(n) is not None:
+                raise LayerError('%s: object %r already in the shot (the arrows layer builds it)'
+                                 % (p.get('id', 'common'), n))
+    made = {}
+    if arcs:
+        nt = _arc_group(bpy)
+    for p in arcs:
+        n = p['names']
+        a, b = p['drawn_runs'][0][0], p['drawn_runs'][-1][1]
+        frames = sorted({a, b} | {f for f, _s in p['bend_keys']} |
+                        {int(round(k[0])) for c in 'xyz' for k in p['tip']['tip_curves'][c]
+                         if a <= k[0] <= b})
+        start = _empty(bpy, n['start'], coll, None, tuple(hubs[p['from_hub']]))
+        mid = _empty(bpy, n['mid'], coll, None, arc_points(p, hubs, a)[1])
+        end = _empty(bpy, n['end'], coll, None, tip_at(p['tip'], a))
+        _key_track(bpy, mid, _adaptive_frames(lambda f: arc_points(p, hubs, f)[1], frames),
+                   '%s | GEN' % n['mid'])
+        _key_track(bpy, end, _adaptive_frames(lambda f: tip_at(p['tip'], f), frames),
+                   '%s | GEN' % n['end'])
+        me = bpy.data.meshes.new(n['line'] + ' base')
+        line = bpy.data.objects.new(n['line'], me)
+        coll.objects.link(line)
+        md = line.modifiers.new('Arc', 'NODES'); md.node_group = nt
+        for sock, val in (('Start', start), ('Middle', mid), ('End', end),
+                          ('Radius', p['tip']['shaft_d'] / 2), ('Material', mats[p['material']])):
+            md[_group_ident(nt, sock)] = val
+        line['arc'] = json.dumps({'id': p['id'], 'from_hub': p['from_hub'],
+                                  'control_hub': p['control_hub'], 'bend_keys': p['bend_keys']})
+        line.visible_shadow = False
+        _key_color(bpy, line, p['color_keys'], '%s | GEN' % n['line'])
+        _write_keys(bpy, line, 'hide_render', 0, _hide_keys(p['drawn_runs'], b), '%s | GEN' % n['line'])
+        made[p['id']] = line
+    if common:
+        p, n = common, common['names']
+        a, b = p['drawn_runs'][0][0], p['drawn_runs'][-1][1]
+        frm, to = tuple(hubs[p['from_hub']]), tuple(hubs[p['to_hub']])
+        d = tuple(to[i] - frm[i] for i in range(3))
+        dist = math.sqrt(sum(c * c for c in d))
+        root = _empty(bpy, n['root'], coll, None, frm,
+                      quat=_aim_quat(tuple(c / dist for c in d)))
+        verts, faces, smooth = _tube_mesh(p['radius'])
+        line = _mesh_obj(bpy, n['line'], (verts, faces), coll, root,
+                         ([mats[p['material']]], [0] * len(faces), smooth))
+        _write_keys(bpy, root, 'scale', 0,
+                    [(f, max(bend_s(p['grow_keys'], f), 1e-4) * dist, 'LINEAR')
+                     for f in sorted({a, b} | {f for f, _s in p['grow_keys']})],
+                    '%s | GEN' % n['root'])
+        _key_color(bpy, line, p['color_keys'], '%s | GEN' % n['line'])
+        _write_keys(bpy, line, 'hide_render', 0, _hide_keys(p['drawn_runs'], b), '%s | GEN' % n['line'])
+        line.visible_shadow = False
+        made['common'] = line
+    for p in glow:
+        n = p['names']
+        a, b = p['drawn_runs'][0][0], p['drawn_runs'][-1][1]
+        centre = lambda f: tuple(_eval_tip_curve(p['center_curves'][c], f) for c in 'xyz')  # noqa: E731
+        frames = sorted({a, b} | {int(round(k[0])) for c in 'xyz' for k in p['center_curves'][c]
+                                  if a <= k[0] <= b} |
+                        {int(round(k[0])) for c in 'xyz' for k in p['tip']['tip_curves'][c]
+                         if a <= k[0] <= b})
+        root = _empty(bpy, n['root'], coll, None, centre(a), quat=(1.0, 0.0, 0.0, 0.0))
+        verts, faces, smooth = _tube_mesh(p['tip']['shaft_d'] / 2)
+        line = _mesh_obj(bpy, n['line'], (verts, faces), coll, root,
+                         ([mats[p['material']]], [0] * len(faces), smooth))
+        line.location = (-0.5, 0.0, 0.0)   # segment centred on the root track
+        keys = _adaptive_frames(centre, frames)
+        _key_track(bpy, root, keys, '%s | GEN' % n['root'])
+        quats = []
+        for f, cpt in keys:
+            tip = tip_at(p['tip'], f)
+            d = tuple(tip[i] - cpt[i] for i in range(3))
+            ln = math.sqrt(sum(c * c for c in d)) or 1.0
+            quats.append((f, _aim_quat(tuple(c / ln for c in d))))
+        fixed, prev = [], None
+        for f, q in quats:
+            if prev is not None and sum(q[i] * prev[i] for i in range(4)) < 0:
+                q = tuple(-c for c in q)
+            prev = q
+            fixed.append((f, q))
+        for idx in range(4):
+            _write_keys(bpy, root, 'rotation_quaternion', idx,
+                        [(f, q[idx], 'LINEAR') for f, q in fixed], '%s | GEN' % n['root'])
+        _write_keys(bpy, root, 'scale', 0, [(a, p['length'], 'CONSTANT')], '%s | GEN' % n['root'])
+        _key_color(bpy, line, p['color_keys'], '%s | GEN' % n['line'])
+        _write_keys(bpy, line, 'hide_render', 0, _hide_keys(p['drawn_runs'], b), '%s | GEN' % n['line'])
+        line.visible_shadow = False
+        made['glow:' + p['id']] = line
+    return made
+
+
+def build_dashes(bpy, plan, camera, coll):
+    """Straight FAR->tip dash sets (U5-ARCS-DASHES F6): FA-J32 GN screen-constant dashes,
+    start empty on the hub, end empty keyed on the tip track, mid empty keyed halfway for
+    the screen-width radius driver (same floor as axis dashes). Alpha = color_keys alpha x
+    alpha_keys (fade in/out), keyed on the line object colour."""
+    bend = plan.get('bend') or {}
+    dashes = bend.get('dashes') or []
+    if not dashes:
+        return {}
+    import grid_asset as G
+    if G.DASH_DIR not in sys.path:
+        sys.path.insert(0, G.DASH_DIR)
+    import gn_screen_dash as gd
+    mats = {p['material']: resolve_material(bpy, p['material'], p['id']) for p in dashes}
+    for p in dashes:
+        for n in p['names'].values():
+            if bpy.data.objects.get(n) is not None:
+                raise LayerError('%s: object %r already in the shot (the arrows layer builds the GN line)'
+                                 % (p['id'], n))
+    sc = bpy.context.scene
+    rx = sc.render.resolution_x * sc.render.resolution_percentage / 100.
+    hubs = plan['hubs']
+    made = {}
+    for p in dashes:
+        n = p['names']
+        a, b = p['drawn_runs'][0][0], p['drawn_runs'][-1][1]
+        start_pt = tuple(hubs[p['from_hub']])
+        frames = sorted({a, b} | {int(round(k[0])) for c in 'xyz' for k in p['tip']['tip_curves'][c]
+                                  if a <= k[0] <= b})
+        start = _empty(bpy, n['start'], coll, None, start_pt)
+        end = _empty(bpy, n['end'], coll, None, tip_at(p['tip'], a))
+        mid = _empty(bpy, n['mid'], coll, None,
+                     tuple((start_pt[i] + tip_at(p['tip'], a)[i]) / 2 for i in range(3)))
+        _key_track(bpy, end, _adaptive_frames(lambda f: tip_at(p['tip'], f), frames),
+                   '%s | GEN' % n['end'])
+        _key_track(bpy, mid,
+                   _adaptive_frames(lambda f: tuple((start_pt[i] + tip_at(p['tip'], f)[i]) / 2
+                                                    for i in range(3)), frames),
+                   '%s | GEN' % n['mid'])
+        line = gd.make_dash_line(n['line'], start=start, end=end, camera=camera,
+                                 dash_px=p['dash_px'], gap_px=p['gap_px'], phase_px=p['phase_px'],
+                                 radius=0.001, material=mats[p['material']],
+                                 color=p['color_keys'][0][1], collection=coll, res_x=rx)
+        line['dash'] = json.dumps({k: p[k] for k in ('id', 'dash_px', 'gap_px', 'phase_px', 'width_px')})
+        line.visible_shadow = False
+        md = line.modifiers['Screen dash']
+        rid = _group_ident(md.node_group, 'Radius')
+        half_px = max(p['width_px'], AXIS_DASH_FLOOR_PX) / 2
+        fc = line.driver_add('modifiers["Screen dash"]["%s"]' % rid)
+        fc.driver.expression = '%r*d/(lens/%r*%r)' % (half_px, float(camera.data.sensor_width), float(rx))
+        var = fc.driver.variables.new(); var.name = 'd'; var.type = 'LOC_DIFF'
+        var.targets[0].id = camera; var.targets[1].id = mid
+        var = fc.driver.variables.new(); var.name = 'lens'; var.type = 'SINGLE_PROP'
+        var.targets[0].id_type = 'CAMERA'; var.targets[0].id = camera.data
+        var.targets[0].data_path = 'lens'
+        # colour rgb from color_keys; alpha = color alpha x fade alpha, sampled at both key sets
+        fade = lambda f: bend_s([(fr, v) for fr, v in p['alpha_keys']], f) \
+            if f >= p['alpha_keys'][0][0] else p['alpha_keys'][0][1]  # noqa: E731
+        calpha = lambda f: _eval_tip_curve(  # noqa: E731
+            [(fr, c[3], (fr, c[3]), (fr, c[3]), 'LINEAR') for fr, c in p['color_keys']], f)
+        for idx in range(3):
+            _write_keys(bpy, line, 'color', idx,
+                        [(f, c[idx], 'LINEAR') for f, c in p['color_keys']], '%s | GEN' % n['line'])
+        aframes = sorted({f for f, _c in p['color_keys']} | {f for f, _v in p['alpha_keys']})
+        _write_keys(bpy, line, 'color', 3,
+                    [(f, calpha(f) * fade(f), 'LINEAR') for f in aframes], '%s | GEN' % n['line'])
+        _write_keys(bpy, line, 'hide_render', 0, _hide_keys(p['drawn_runs'], b), '%s | GEN' % n['line'])
+        made[p['id']] = line
+    return made
+

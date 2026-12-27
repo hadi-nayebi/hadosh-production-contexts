@@ -1,0 +1,18 @@
+arrows 14 arcs 13 dashes 13 glow 13 axis_dashes 6
+bend_keys first/last (1816, 0.0) (1840, 1.0)
+arc tails on FAR, controls land on O at 1840: ok
+arc canoe t=.5 max one-frame step 0.01551 u at frame 1824
+arc trireme t=.5 max one-frame step 0.01608 u at frame 1824
+glow canoe centre max one-frame step 0.03341 u at frame 1633
+mean tip max one-frame step 0.05241 u at frame 2460
+dash canoe dash/gap/phase/width px 20.0 16.0 8.0 2.0 drawn [(1715, 1942)] alpha [(1715, 0.0), (1772, 1.0), (1891, 1.0), (1942, 0.0)]
+landed landed-size-plus len 0.056823 dash/gap/phase/width 20.0 16.0 8.0 2.0 drawn [(3219, 3380)]
+landed landed-size-minus len 0.056823 dash/gap/phase/width 20.0 16.0 8.0 2.0 drawn [(3219, 3380)]
+landed landed-history-plus len 0.056823 dash/gap/phase/width 20.0 16.0 8.0 2.0 drawn [(3219, 3380)]
+landed landed-history-minus len 0.056823 dash/gap/phase/width 20.0 16.0 8.0 2.0 drawn [(3219, 3380)]
+landed landed-speed-plus len 0.056823 dash/gap/phase/width 20.0 16.0 8.0 2.0 drawn [(3219, 3380)]
+landed landed-speed-minus len 0.056823 dash/gap/phase/width 20.0 16.0 8.0 2.0 drawn [(3219, 3380)]
+camera.json sha256 8489664066f0c5831b6f174c5a7bece61eaba827f58e3c96543dcf0a2d25151e
+arrows.json sha256 06a1bbace3717981a00b8f0b9ed52f7d1a48e460efff294480b05d9cc8befd15
+census bend pieces source_count 46 judged_count 46 named_unjudged_count 0
+PROOF PASS

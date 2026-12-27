@@ -1,0 +1,286 @@
+
+# ------------------------------------------------------------------ bend passage (U5-ARCS-DASHES)
+# arcs: one quadratic-Bezier GN curve per tip arrow, from_hub -> control -> tip. The control
+# point morphs from the from-tip midpoint (curve == the straight shaft: invisible hand-off)
+# to control_hub over bend_keys [[frame, s]] (s 0 -> 1 monotone), so the curve leaves the
+# distant hub along the common direction and arrives at the tip along the local direction.
+# dashes: straight from_hub -> tip GN screen-constant dash sets (FA-J32 group, moving end
+# empty keyed on the tip track). glow_runs: a short tube segment travelling a declared
+# centre track, aimed at the tip. mean_arrow: a tip-rig arrow with declared measured head
+# dims and builder-keyed colours. common: the from->to hub tube growing with grow_keys.
+ARC_ITEM_KEYS = {'id', 'from_hub', 'control_hub', 'bend_keys', 'drawn_runs', 'material', 'color_keys'}
+COMMON_KEYS = {'from_hub', 'to_hub', 'radius', 'material', 'grow_keys', 'color_keys', 'drawn_runs'}
+DASH_ITEM_KEYS = {'id', 'from_hub', 'dash_px', 'gap_px', 'phase_px', 'width_px', 'material',
+                  'color_keys', 'alpha_keys', 'drawn_runs'}
+GLOW_ITEM_KEYS = {'id', 'from_hub', 'length', 'material', 'center_keys', 'color_keys', 'drawn_runs'}
+MEAN_KEYS = {'id', 'shaft_d', 'head_len', 'head_base_d', 'material', 'hub_spans', 'tip_keys',
+             'drawn_runs', 'shaft_color_keys', 'head_color_keys'}
+
+
+def _runs(raw, where):
+    if not isinstance(raw, list) or not raw:
+        raise LayerError('%s: drawn_runs must be a non-empty list of [first, last]' % where)
+    runs = []
+    for r in raw:
+        if not isinstance(r, list) or len(r) != 2:
+            raise LayerError('%s: run must be [first, last], got %r' % (where, r))
+        a, b = _frame(r[0], where), _frame(r[1], where)
+        if b < a or (runs and a <= runs[-1][1]):
+            raise LayerError('%s: drawn_runs overlap/out of order at [%d, %d]' % (where, a, b))
+        runs.append((a, b))
+    return runs
+
+
+def _color_keys(raw, where):
+    if not isinstance(raw, list) or not raw:
+        raise LayerError('%s: color_keys must be a non-empty list of [frame, [r, g, b, a]]' % where)
+    out = []
+    for k in raw:
+        if not isinstance(k, list) or len(k) != 2:
+            raise LayerError('%s: color key must be [frame, [r, g, b, a]], got %r' % (where, k))
+        f = _frame(k[0], where)
+        c = _vec(k[1], 4, where + '.color')
+        if any(v < 0 or v > 1 for v in c):
+            raise LayerError('%s: color %r outside 0..1' % (where, c))
+        if out and f <= out[-1][0]:
+            raise LayerError('%s: color key frames not strictly increasing (%d then %d)' % (where, out[-1][0], f))
+        out.append((f, c))
+    return out
+
+
+def _alpha_keys(raw, where):
+    if not isinstance(raw, list) or not raw:
+        raise LayerError('%s: alpha_keys must be a non-empty list of [frame, alpha]' % where)
+    out = []
+    for k in raw:
+        if not isinstance(k, list) or len(k) != 2:
+            raise LayerError('%s: alpha key must be [frame, alpha], got %r' % (where, k))
+        f = _frame(k[0], where)
+        try:
+            v = _S._num(k[1], where + ' alpha')
+        except ValueError as ex:
+            raise LayerError(str(ex))
+        if v < 0 or v > 1 or (out and f <= out[-1][0]):
+            raise LayerError('%s: alpha key %r out of range/order' % (where, k))
+        out.append((f, v))
+    return out
+
+
+def _bend_keys(raw, where, runs):
+    if not isinstance(raw, list) or len(raw) < 2:
+        raise LayerError('%s: bend_keys must be [[frame, s], ...] with at least the two ends' % where)
+    out = []
+    for k in raw:
+        if not isinstance(k, list) or len(k) != 2:
+            raise LayerError('%s: bend key must be [frame, s], got %r' % (where, k))
+        f = _frame(k[0], where)
+        try:
+            s = _S._num(k[1], where + ' bend s')
+        except ValueError as ex:
+            raise LayerError(str(ex))
+        if s < 0 or s > 1 or (out and (f <= out[-1][0] or s < out[-1][1])):
+            raise LayerError('%s: bend key %r out of range/order (s monotone 0 -> 1)' % (where, k))
+        out.append((f, s))
+    if out[0][1] != 0.0 or out[-1][1] != 1.0:
+        raise LayerError('%s: bend_keys must start at s=0 (straight) and land at s=1, got %r..%r'
+                         % (where, out[0], out[-1]))
+    if not any(a <= out[0][0] and out[-1][0] <= b for a, b in runs):
+        raise LayerError('%s: bend [%d, %d] outside drawn_runs %s (the bend happens while drawn)'
+                         % (where, out[0][0], out[-1][0], runs))
+    return out
+
+
+def _hub_name(v, hubs, where):
+    if not isinstance(v, str) or v not in hubs:
+        raise LayerError('%s: hub %r is not declared in sets.hubs %s' % (where, v, sorted(hubs)))
+    return v
+
+
+def _bend_items(arrows, key, owners):
+    sec = arrows.get(key)
+    if sec is None:
+        return None
+    _refuse_todo(sec, 'arrows.' + key, owners)
+    if not isinstance(sec, dict):
+        raise LayerError('arrows.%s must be an object {items: [...]}, got %r' % (key, sec))
+    return sec
+
+
+def plan_bend(arrows, hubs, tip_plans, owners=None):
+    """arrows.arcs/dashes/glow_runs/mean_arrow -> bend plans. Multi-hub tip units only: every
+    arc/dash/glow id names a tip arrow (its tip track and shaft_d are the single source);
+    a declared piece with no tip arrow, a duplicate, or a malformed value refuses by name."""
+    out = dict(arcs=[], common=None, dashes=[], glow=[], mean=None)
+    if not any(k in arrows for k in BEND_KEYS):
+        return out
+    if hubs is None:
+        raise LayerError('arrows.%s: bend pieces need named hubs (sets.hubs) and tip_arrows'
+                         % [k for k in BEND_KEYS if k in arrows])
+    by_id = {p['id']: p for p in tip_plans}
+    sec = _bend_items(arrows, 'arcs', owners)
+    if sec is not None:
+        _keys_problems(sec, {'items', 'common'}, 'arrows.arcs')
+        items = sec.get('items')
+        if not isinstance(items, list) or not items:
+            raise LayerError('arrows.arcs.items: must be a non-empty list of arc entries')
+        seen = set()
+        for i, e in enumerate(items):
+            where = 'arcs.items[%d]' % i
+            if not isinstance(e, dict):
+                raise LayerError('%s: arc entry is not a dict' % where)
+            _keys_problems(e, ARC_ITEM_KEYS, where)
+            aid = e.get('id')
+            if aid not in by_id or aid in seen:
+                raise LayerError('%s: id %r is not a tip arrow id or is duplicate (tips %s)'
+                                 % (where, aid, sorted(by_id)))
+            seen.add(aid)
+            runs = _runs(e.get('drawn_runs'), where + ' ' + aid)
+            out['arcs'].append(dict(
+                id=aid, kind='arc', tip=by_id[aid],
+                from_hub=_hub_name(e.get('from_hub'), hubs, where),
+                control_hub=_hub_name(e.get('control_hub'), hubs, where),
+                bend_keys=_bend_keys(e.get('bend_keys'), where + ' ' + aid, runs),
+                drawn_runs=runs, material=_name(e.get('material'), where),
+                color_keys=_color_keys(e.get('color_keys'), where + ' ' + aid),
+                names={'line': 'Arc | %s' % aid, 'start': 'Arc | %s | start' % aid,
+                       'mid': 'Arc | %s | mid' % aid, 'end': 'Arc | %s | end' % aid},
+                spec=dict(e)))
+        com = sec.get('common')
+        if com is not None:
+            if not isinstance(com, dict):
+                raise LayerError('arrows.arcs.common: must be an object, got %r' % (com,))
+            _keys_problems(com, COMMON_KEYS, 'arrows.arcs.common')
+            runs = _runs(com.get('drawn_runs'), 'arcs.common')
+            try:
+                radius = _S._num(com.get('radius'), 'common radius', positive=True)
+            except ValueError as ex:
+                raise LayerError(str(ex))
+            out['common'] = dict(
+                kind='common', from_hub=_hub_name(com.get('from_hub'), hubs, 'arcs.common'),
+                to_hub=_hub_name(com.get('to_hub'), hubs, 'arcs.common'), radius=radius,
+                grow_keys=_bend_keys(com.get('grow_keys'), 'arcs.common', runs),
+                drawn_runs=runs, material=_name(com.get('material'), 'arcs.common'),
+                color_keys=_color_keys(com.get('color_keys'), 'arcs.common'),
+                names={'line': 'Common run', 'root': 'Common run | root'}, spec=dict(com))
+    sec = _bend_items(arrows, 'dashes', owners)
+    if sec is not None:
+        _keys_problems(sec, {'items'}, 'arrows.dashes')
+        items = sec.get('items')
+        if not isinstance(items, list) or not items:
+            raise LayerError('arrows.dashes.items: must be a non-empty list of dash entries')
+        seen = set()
+        for i, e in enumerate(items):
+            where = 'dashes.items[%d]' % i
+            if not isinstance(e, dict):
+                raise LayerError('%s: dash entry is not a dict' % where)
+            _keys_problems(e, DASH_ITEM_KEYS, where)
+            aid = e.get('id')
+            if aid not in by_id or aid in seen:
+                raise LayerError('%s: id %r is not a tip arrow id or is duplicate' % (where, aid))
+            seen.add(aid)
+            nums = {}
+            try:
+                for k in ('dash_px', 'gap_px', 'width_px'):
+                    nums[k] = _S._num(e.get(k), '%s %s' % (aid, k), positive=True)
+                nums['phase_px'] = _S._num(e.get('phase_px'), aid + ' phase_px')
+            except ValueError as ex:
+                raise LayerError(str(ex))
+            if nums['width_px'] < AXIS_DASH_FLOOR_PX:
+                raise LayerError('%s %s: width_px %.3g below the %.3g px solid-line floor (Hadi Dec 24 23:02)'
+                                 % (where, aid, nums['width_px'], AXIS_DASH_FLOOR_PX))
+            out['dashes'].append(dict(
+                id=aid, kind='dash', tip=by_id[aid],
+                from_hub=_hub_name(e.get('from_hub'), hubs, where),
+                drawn_runs=_runs(e.get('drawn_runs'), where + ' ' + aid),
+                material=_name(e.get('material'), where),
+                color_keys=_color_keys(e.get('color_keys'), where + ' ' + aid),
+                alpha_keys=_alpha_keys(e.get('alpha_keys'), where + ' ' + aid),
+                names={'line': 'Dash | %s' % aid, 'start': 'Dash | %s | start' % aid,
+                       'end': 'Dash | %s | end' % aid, 'mid': 'Dash | %s | mid' % aid},
+                spec=dict(e), **nums))
+    sec = _bend_items(arrows, 'glow_runs', owners)
+    if sec is not None:
+        _keys_problems(sec, {'items'}, 'arrows.glow_runs')
+        items = sec.get('items')
+        if not isinstance(items, list) or not items:
+            raise LayerError('arrows.glow_runs.items: must be a non-empty list of glow entries')
+        seen = set()
+        for i, e in enumerate(items):
+            where = 'glow_runs.items[%d]' % i
+            if not isinstance(e, dict):
+                raise LayerError('%s: glow entry is not a dict' % where)
+            _keys_problems(e, GLOW_ITEM_KEYS, where)
+            aid = e.get('id')
+            if aid not in by_id or aid in seen:
+                raise LayerError('%s: id %r is not a tip arrow id or is duplicate' % (where, aid))
+            seen.add(aid)
+            ck = e.get('center_keys')
+            if not isinstance(ck, dict) or set(ck) != {'x', 'y', 'z'}:
+                raise LayerError('%s %s: center_keys must be {x, y, z} sparse key lists' % (where, aid))
+            try:
+                length = _S._num(e.get('length'), aid + ' glow length', positive=True)
+            except ValueError as ex:
+                raise LayerError(str(ex))
+            out['glow'].append(dict(
+                id=aid, kind='glow', tip=by_id[aid], length=length,
+                from_hub=_hub_name(e.get('from_hub'), hubs, where),
+                center_curves={c: _tip_curve(ck[c], '%s.center_keys.%s' % (where, c)) for c in 'xyz'},
+                drawn_runs=_runs(e.get('drawn_runs'), where + ' ' + aid),
+                material=_name(e.get('material'), where),
+                color_keys=_color_keys(e.get('color_keys'), where + ' ' + aid),
+                names={'line': 'Glow run | %s' % aid, 'root': 'Glow run | %s | root' % aid},
+                spec=dict(e)))
+    mean = arrows.get('mean_arrow')
+    if mean is not None:
+        _refuse_todo(mean, 'arrows.mean_arrow', owners)
+        if not isinstance(mean, dict):
+            raise LayerError('arrows.mean_arrow must be an object, got %r' % (mean,))
+        _keys_problems(mean, MEAN_KEYS, 'arrows.mean_arrow')
+        if mean.get('id') in by_id or not isinstance(mean.get('id'), str) or not mean['id'].strip():
+            raise LayerError('arrows.mean_arrow: id %r missing or already a tip arrow id' % (mean.get('id'),))
+        try:
+            head_dims = (_S._num(mean.get('head_len'), 'mean head_len', positive=True),
+                         _S._num(mean.get('head_base_d'), 'mean head_base_d', positive=True))
+        except ValueError as ex:
+            raise LayerError(str(ex))
+        p = _plan_tip_item(mean, hubs, 'mean_arrow', owners,
+                           names={'root': 'Vector | mean', 'length': 'Length | mean',
+                                  'shaft': 'Mean • shaft', 'headpivot': 'Headpivot | mean',
+                                  'head': 'Mean • head'},
+                           head_dims=head_dims,
+                           extra_keys={'head_len', 'head_base_d', 'shaft_color_keys', 'head_color_keys'})
+        p['shaft_color_keys'] = _color_keys(mean.get('shaft_color_keys'), 'mean_arrow shaft')
+        p['head_color_keys'] = _color_keys(mean.get('head_color_keys'), 'mean_arrow head')
+        out['mean'] = p
+    return out
+
+
+def bend_s(bend_keys, frame):
+    """Bend/grow profile s at frame (LINEAR between keys, CONSTANT outside)."""
+    if frame <= bend_keys[0][0]:
+        return bend_keys[0][1]
+    if frame >= bend_keys[-1][0]:
+        return bend_keys[-1][1]
+    for (fa, sa), (fb, sb) in zip(bend_keys, bend_keys[1:]):
+        if fa <= frame <= fb:
+            return sa + (sb - sa) * (frame - fa) / (fb - fa)
+    return bend_keys[-1][1]
+
+
+def arc_points(p, hubs, frame):
+    """(start, control, end) world points of an arc plan at frame: start on from_hub, end on
+    the tip track, control morphing from the start-end midpoint to control_hub by bend s."""
+    start = tuple(hubs[p['from_hub']])
+    end = tip_at(p['tip'], frame)
+    s = bend_s(p['bend_keys'], frame)
+    mid = tuple((start[i] + end[i]) / 2 for i in range(3))
+    ctrl = tuple(hubs[p['control_hub']])
+    return start, tuple(mid[i] + s * (ctrl[i] - mid[i]) for i in range(3)), end
+
+
+def arc_curve_point(p, hubs, frame, t):
+    """Quadratic Bezier point of an arc plan at frame, parameter t in [0, 1]."""
+    a, c, b = arc_points(p, hubs, frame)
+    u = 1 - t
+    return tuple(u * u * a[i] + 2 * u * t * c[i] + t * t * b[i] for i in range(3))
+

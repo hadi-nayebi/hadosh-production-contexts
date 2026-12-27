@@ -1,0 +1,23 @@
+census keys 1516 judged 717 near-miss 18 other 781 difference 0
+named unjudged 799
+near-miss named: B037 | Radial light, B037 | Radial light edge, B037 | Radial light edge.001, B037 | Radial light.001, B045 | Highlight, B045 | Highlight.001, B045 | Highlight.002, B046 | Make room, Bow wash, Bow wash#2, Bow wash.001, Bow wash.001#2, Home | Cabin window, Home | Cabin window.001, Home | Lamp, Home | Lamp.001, Home | Lamp.002, Home | Lamp.003
+membership set 639 u4-set-collections 664 common 637 extra 27 missing 2
+extra: B001 | LLM, B006 | Two possibilities, B006 | next step, B007 | Amber spill, B007 | Google, B007 | Lamp, Echo | fork, Echo | fork.001, Echo | junction, Echo | opening, Glint, Lamp | fitting, Lamp | fitting.001, Lamp | fitting.002, Lamp | fitting.003, Lamp | fitting.004, Lamp | opal glass, Lamp | spiral, Lamp | spiral.001, Lamp | spiral.002, Lamp | spiral.003, Ray, Ray.001, Ray.002, Ray.003, Ray.004, Ray.005
+missing: Set rest | Back bench sign, Set rest | Ceramic tray
+member verdicts {'ABSENT': 10, 'ANIMATED': 1, 'PASS': 626}
+ABSENT 10 B007 | LANGUAGE MODELS, B007 | On the back bench, Models | base, Models | base.001, Models | body, Models | brass pin, Models | brass pin.001, Models | fine keyline, Models | inset, Models | panel
+ANIMATED named 1 Camera | Wide → Tray
+PASS not drawn every frame 8 [('CRT | bevel lip', 1949), ('CRT | cream housing', 1949), ('CRT | face gasket', 1949), ('CRT | glass', 1949), ('CRT | screen surround', 1949), ('CRT | shadow recess', 1949), ('CRT | shell gasket', 1949), ('CRT | tapered rear hood', 1949)]
+PASS drawn full 618
+static pos_dev max 0.0000 basis_ratio range 1.0000..1.0000
+members.csv rows 637
+lights 1 ['Window wash']
+light Window wash type SUN energy 2.8700 color [1.0, 0.93, 0.82] shadow True rot [0.6879, 0.0, -1.1325] pos [-6.0, -3.0, 9.0] matrix_spread 0.000000 verdict PASS
+  channel energy min 2.8700 max 2.8700
+  channel color0 min 1.0000 max 1.0000
+  channel color1 min 0.9300 max 0.9300
+  channel color2 min 0.8200 max 0.8200
+scene engine CYCLES view Standard look None exposure 0.000 gamma 1.000 world Atelier [0.0, 0.0, 0.0]
+cycles {'samples': 3, 'adaptive': False, 'denoise': False, 'max_bounces': 0, 'transparent': 5, 'device': 'CPU', 'persistent': True, 'filter': 1.5, 'light_tree': False}
+libraries [] counts libraries 0
+set materials 70 used-by-common 55 not-in-set 0

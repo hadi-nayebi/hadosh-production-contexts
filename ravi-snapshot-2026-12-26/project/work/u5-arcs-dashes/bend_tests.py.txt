@@ -1,0 +1,82 @@
+
+# ---- bend passage (U5-ARCS-DASHES): arcs/dashes/glow/mean plans + hostile shapes
+BHUBS = {'Hub | local': (0.0, 0.0, 0.0), 'Hub | distant': (1.0, 1.0, -1.0)}
+def bend_fixture():
+    tip = {'id': 'canoe', 'shaft_d': 0.002, 'material': {'shaft': 'M', 'head': 'M'},
+           'hub_spans': [[1, 300, 'Hub | distant']],
+           'tip_keys': {c: [{'co': [1, v], 'ipo': 'CONSTANT'}] for c, v in zip('xyz', (0.1, 0.0, 0.05))},
+           'drawn_runs': [[1, 100], [200, 300]]}
+    arrows = {'tip_arrows': {'items': [tip]},
+              'arcs': {'items': [{'id': 'canoe', 'from_hub': 'Hub | distant', 'control_hub': 'Hub | local',
+                                  'bend_keys': [[110, 0.0], [130, 1.0]], 'drawn_runs': [[101, 199]],
+                                  'material': 'M', 'color_keys': [[101, [1, 0, 0, 1]]]}],
+                       'common': {'from_hub': 'Hub | distant', 'to_hub': 'Hub | local', 'radius': 0.001,
+                                  'material': 'M', 'grow_keys': [[110, 0.0], [130, 1.0]],
+                                  'color_keys': [[101, [1, 0.5, 0, 1]]], 'drawn_runs': [[101, 199]]}},
+              'dashes': {'items': [{'id': 'canoe', 'from_hub': 'Hub | distant', 'dash_px': 20, 'gap_px': 16,
+                                    'phase_px': 8, 'width_px': 2.0, 'material': 'M',
+                                    'color_keys': [[90, [1, 0, 0, 1]]],
+                                    'alpha_keys': [[90, 0.0], [110, 1.0], [150, 0.0]],
+                                    'drawn_runs': [[90, 150]]}]},
+              'glow_runs': {'items': [{'id': 'canoe', 'from_hub': 'Hub | distant', 'length': 0.07,
+                                       'material': 'M',
+                                       'center_keys': {c: [{'co': [10, v]}] for c, v in zip('xyz', (0.5, 0.5, -0.5))},
+                                       'color_keys': [[10, [1, 1, 1, 0.5]]], 'drawn_runs': [[10, 50]]}]},
+              'mean_arrow': {'id': 'mean', 'shaft_d': 0.005, 'head_len': 0.05, 'head_base_d': 0.028,
+                             'material': {'shaft': 'M', 'head': 'M'},
+                             'hub_spans': [[1, 300, 'Hub | distant']],
+                             'tip_keys': {c: [{'co': [1, v], 'ipo': 'CONSTANT'}]
+                                          for c, v in zip('xyz', (0.0, 0.0, 0.0))},
+                             'drawn_runs': [[150, 300]],
+                             'shaft_color_keys': [[150, [1, 0.5, 0, 1]]],
+                             'head_color_keys': [[150, [1, 0.6, 0, 1]]]}}
+    return arrows
+def bend_plan_of(mut=None):
+    a = bend_fixture()
+    if mut: mut(a)
+    tips = AL.plan_tip_arrows(a, BHUBS)
+    return AL.plan_bend(a, BHUBS, tips)
+BP = bend_plan_of()
+ok('bend fixture plans arcs/dashes/glow/common/mean',
+   len(BP['arcs']) == len(BP['dashes']) == len(BP['glow']) == 1 and BP['common'] and BP['mean']['id'] == 'mean')
+_a, _c, _e = AL.arc_points(BP['arcs'][0], BHUBS, 110)
+ok('arc at bend start is the straight shaft (control = midpoint)',
+   _a == BHUBS['Hub | distant'] and _e == (0.1, 0.0, 0.05)
+   and math.dist(_c, tuple((_a[i] + _e[i]) / 2 for i in range(3))) < 1e-12)
+_a, _c, _e = AL.arc_points(BP['arcs'][0], BHUBS, 130)
+ok('arc landed: control on Hub | local, tail on Hub | distant',
+   _c == BHUBS['Hub | local'] and _a == BHUBS['Hub | distant'])
+ok('arc curve endpoints are tail and tip',
+   AL.arc_curve_point(BP['arcs'][0], BHUBS, 130, 0.0) == _a
+   and math.dist(AL.arc_curve_point(BP['arcs'][0], BHUBS, 130, 1.0), _e) < 1e-12)
+ok('mean head dims are the declared measured dims',
+   (BP['mean']['head_len'], BP['mean']['head_base_d']) == (0.05, 0.028))
+def b_arc_id(a): a['arcs']['items'][0]['id'] = 'nope'
+refused('KB arc id not a tip arrow refused', lambda: bend_plan_of(b_arc_id), 'arcs', 'tip')
+def b_arc_dup(a): a['arcs']['items'].append(dict(a['arcs']['items'][0]))
+refused('KB duplicate arc refused', lambda: bend_plan_of(b_arc_dup), 'duplicate')
+def b_bend_early(a): a['arcs']['items'][0]['bend_keys'] = [[50, 0.0], [130, 1.0]]
+refused('KB bend outside drawn run refused', lambda: bend_plan_of(b_bend_early), 'bend', 'drawn')
+def b_bend_s(a): a['arcs']['items'][0]['bend_keys'] = [[110, 0.2], [130, 1.0]]
+refused('KB bend not starting straight refused', lambda: bend_plan_of(b_bend_s), 's=0')
+def b_bend_mono(a): a['arcs']['items'][0]['bend_keys'] = [[110, 0.0], [120, 0.9], [130, 0.5]]
+refused('KB bend s not monotone refused', lambda: bend_plan_of(b_bend_mono), 'monotone')
+def b_bend_nan(a): a['arcs']['items'][0]['bend_keys'] = [[110, 0.0], [130, float('nan')]]
+refused('KB bend s NaN refused', lambda: bend_plan_of(b_bend_nan), 'bend')
+def b_dash_width(a): a['dashes']['items'][0]['width_px'] = 1.0
+refused('KB dash width below 1.5px floor refused', lambda: bend_plan_of(b_dash_width), 'floor')
+def b_dash_key(a): a['dashes']['items'][0]['colour'] = 'red'
+refused('KB dash unknown key refused', lambda: bend_plan_of(b_dash_key), 'colour')
+def b_glow_len(a): a['glow_runs']['items'][0]['length'] = -1
+refused('KB glow negative length refused', lambda: bend_plan_of(b_glow_len), 'length')
+def b_mean_id(a): a['mean_arrow']['id'] = 'canoe'
+refused('KB mean id colliding with tip refused', lambda: bend_plan_of(b_mean_id), 'mean')
+def b_mean_head(a): del a['mean_arrow']['head_len']
+refused('KB mean missing head_len refused', lambda: bend_plan_of(b_mean_head), 'head_len')
+def b_color_alpha(a): a['arcs']['items'][0]['color_keys'] = [[101, [1, 0, 0, 2]]]
+refused('KB color alpha >1 refused', lambda: bend_plan_of(b_color_alpha), 'alpha')
+def b_hub(a): a['arcs']['items'][0]['control_hub'] = 'Hub | nowhere'
+refused('KB arc control hub undeclared refused', lambda: bend_plan_of(b_hub), 'hub')
+refused('KB bend pieces without hubs refused',
+        lambda: AL.plan_bend(bend_fixture(), None, []), 'named hubs')
+

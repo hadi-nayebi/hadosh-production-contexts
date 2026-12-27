@@ -1,0 +1,26 @@
+source /home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v3.blend
+world.name world 'Atelier' PASS
+world.lib world 'local' PASS
+world.use_nodes world False PASS
+world.color.0 world 0.0 PASS
+world.color.1 world 0.0 PASS
+world.color.2 world 0.0 PASS
+world.nodes world None PASS
+world.anim world None PASS
+scene.world colour 'Atelier' PASS
+scene.view_transform colour 'Standard' PASS
+scene.look colour 'None' PASS
+scene.exposure colour 0.0 PASS
+scene.gamma colour 1.0 PASS
+scene.film_transparent colour False PASS
+scene.render_post.use_sequencer colour False PASS
+scene.render_post.use_compositing colour True PASS
+scene.render_post.use_single_layer colour False PASS
+display_device absent '<absent>' NAMED-UNJUDGED
+sequencer_colorspace absent '<absent>' NAMED-UNJUDGED
+world_node_mute_recorded absent '<absent>' NAMED-UNJUDGED
+world_node_strength_recorded absent '<absent>' NAMED-UNJUDGED
+verdicts {'NAMED-UNJUDGED': 4, 'PASS': 17}
+census source 21 judged 17 named_unjudged 4 difference 0
+synonym count_outside 0 []
+world_nodes_recorded None

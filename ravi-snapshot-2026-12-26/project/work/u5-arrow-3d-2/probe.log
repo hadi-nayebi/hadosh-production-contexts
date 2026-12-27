@@ -1,0 +1,14 @@
+positive: 79 passes, 0 fails
+refused U5-ARROW-3D one-frame switch at 930 -> canoe: tail hub changes Hub | local -> Hub | distant between drawn frames 929 and 930 with no declared tail_slides entry (the tail would jump 1.023 u in one fra
+refused slide removed, switch while drawn -> canoe: tail hub changes Hub | local -> Hub | distant between drawn frames 929 and 930 with no declared tail_slides entry (the tail would jump 1.023 u in one fra
+refused slide first key off O -> canoe.tail_slides[0].keys.x: first key must sit on Hub | local at frame 895 (3.79270222), got (895, 3.80270222) -- the slide leaves/lands exactly on the span hu
+refused slide last key off FAR -> canoe.tail_slides[0].keys.x: last key must sit on Hub | distant at frame 1042 (4.38333155), got (1042, 4.39333155) -- the slide leaves/lands exactly on the span
+refused span overlaps slide -> canoe: hub_spans/tail_slides must be contiguous (piece ends 900, next starts 896; a gap or overlap leaves the tail hub undefined)
+refused gap before slide -> canoe: hub_spans/tail_slides must be contiguous (piece ends 895, next starts 899; a gap or overlap leaves the tail hub undefined)
+refused two slides back to back -> canoe: two tail slides [896, 968] and [969, 1041] back to back (a slide runs from one span hub to the next)
+refused slide at life start -> canoe: a tail slide must sit between two hub spans (life starts/ends on a hub)
+refused slide key before window -> canoe.tail_slides[0].keys.y: first key must sit on Hub | local at frame 895 (2.22424056), got (892, 2.22424056) -- the slide leaves/lands exactly on the span hu
+refused unknown slide key -> canoe.tail_slides[0]: unknown key(s) ['ease'] (the layer builds or cross-checks ['first', 'keys', 'last']; anything else would be silently dropped)
+refused slide not a dict -> canoe.tail_slides[0]: slide must be {first, last, keys}, got [896, 1042]
+refused NaN slide key -> canoe.tail_slides[0].keys.z[1].co: non-finite or out of range
+PROBES 91/91 PASS

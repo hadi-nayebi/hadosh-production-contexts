@@ -1,0 +1,76 @@
+PASS classify Arc | canoe excluded
+PASS classify Dash | canoe excluded
+PASS classify Glow run | canoe line
+PASS classify Arc | carrack excluded
+PASS classify Dash | carrack excluded
+PASS classify Glow run | carrack line
+PASS classify Arc | coracle excluded
+PASS classify Dash | coracle excluded
+PASS classify Glow run | coracle line
+PASS classify Arc | cutter excluded
+PASS classify Dash | cutter excluded
+PASS classify Glow run | cutter line
+PASS classify Arc | galleon excluded
+PASS classify Dash | galleon excluded
+PASS classify Glow run | galleon line
+PASS classify Arc | houseboat excluded
+PASS classify Dash | houseboat excluded
+PASS classify Glow run | houseboat line
+PASS classify Arc | hovercraft excluded
+PASS classify Dash | hovercraft excluded
+PASS classify Glow run | hovercraft line
+PASS classify Arc | kayak excluded
+PASS classify Dash | kayak excluded
+PASS classify Glow run | kayak line
+PASS classify Arc | longship excluded
+PASS classify Dash | longship excluded
+PASS classify Glow run | longship line
+PASS classify Arc | runabout excluded
+PASS classify Dash | runabout excluded
+PASS classify Glow run | runabout line
+PASS classify Arc | speedboat excluded
+PASS classify Dash | speedboat excluded
+PASS classify Glow run | speedboat line
+PASS classify Arc | trireme excluded
+PASS classify Dash | trireme excluded
+PASS classify Glow run | trireme line
+PASS classify Arc | yacht excluded
+PASS classify Dash | yacht excluded
+PASS classify Glow run | yacht line
+PASS classify Common run line
+PASS classify Mean shaft line
+PASS classify Mean head head
+PASS classify Axis dash | landed-size-plus excluded
+PASS classify Axis dash | landed-size-minus excluded
+PASS classify Axis dash | landed-history-plus excluded
+PASS classify Axis dash | landed-history-minus excluded
+PASS classify Axis dash | landed-speed-plus excluded
+PASS classify Axis dash | landed-speed-minus excluded
+PASS classify 'Arc | other' None (known-bad)
+PASS classify 'Dash | other' None (known-bad)
+PASS classify 'Glow run | other' None (known-bad)
+PASS classify 'Common run x' None (known-bad)
+PASS classify 'Mean • shaftx' None (known-bad)
+PASS scope built bend names: 43 candidates 16 judged 27 excluded
+PASS scope planted Dash | other refused by name
+PASS entries validate in compare vocabulary: 76
+PASS buckets: gen_only 32 removed 30 inert 0
+PASS inert intended plant detected
+PASS Arc | canoe good plant passes
+PASS Arc | canoe absent plant fails
+PASS Arc | canoe undrawn plant fails
+PASS Arc | canoe alpha-0 plant fails
+PASS Arc | canoe drawn-outside plant fails
+PASS Dash | canoe good plant passes
+PASS Dash | canoe absent plant fails
+PASS Dash | canoe undrawn plant fails
+PASS Dash | canoe alpha-0 plant fails
+PASS Dash | canoe drawn-outside plant fails
+PASS Axis dash | landed-size-plus good plant passes
+PASS Axis dash | landed-size-plus absent plant fails
+PASS Axis dash | landed-size-plus undrawn plant fails
+PASS Axis dash | landed-size-plus alpha-0 plant fails
+PASS Axis dash | landed-size-plus drawn-outside plant fails
+PASS removed GEN-drawn plant fails
+PASS gen_only alpha min over spans 0.0015 > 0
+PROBE PASS

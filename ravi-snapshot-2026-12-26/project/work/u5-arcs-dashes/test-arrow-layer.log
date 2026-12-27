@@ -1,0 +1,25 @@
+PASS KB boats_map row extra key refused 
+PASS KB history_axis_placement entry extra key refused 
+PASS KB arrows patterns list of items refused 
+PASS KB leaders rules list of items refused 
+PASS documentation list of strings plans 
+PASS bend fixture plans arcs/dashes/glow/common/mean 
+PASS arc at bend start is the straight shaft (control = midpoint) 
+PASS arc landed: control on Hub | local, tail on Hub | distant 
+PASS arc curve endpoints are tail and tip 
+PASS mean head dims are the declared measured dims 
+PASS KB arc id not a tip arrow refused 
+PASS KB duplicate arc refused 
+PASS KB bend outside drawn run refused 
+PASS KB bend not starting straight refused 
+PASS KB bend s not monotone refused 
+PASS KB bend s NaN refused 
+PASS KB dash width below 1.5px floor refused 
+PASS KB dash unknown key refused 
+PASS KB glow negative length refused 
+PASS KB mean id colliding with tip refused 
+PASS KB mean missing head_len refused 
+PASS KB color alpha >1 refused 
+PASS KB arc control hub undeclared refused 
+PASS KB bend pieces without hubs refused 
+ARROW LAYER TESTS PASS 197/197

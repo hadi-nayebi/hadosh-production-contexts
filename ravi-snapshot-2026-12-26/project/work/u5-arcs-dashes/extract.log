@@ -1,0 +1,19 @@
+bend_keys [[1816, 0.0], [1820, 0.094381], [1824, 0.290154], [1828, 0.533599], [1832, 0.769547], [1836, 0.942486], [1840, 1.0]]
+arc window GEN 1814 2155 dash GEN 1715 1942 fade 1772 1891 glow GEN 1613 1654 mean GEN 2446 landed GEN 3219 3280
+canoe glow runs [[1613, 1654]] len 0.06997 centre refit err 1.5e-05
+carrack glow runs [[1613, 1654]] len 0.06965 centre refit err 1.5e-05
+coracle glow runs [[1613, 1654]] len 0.0705 centre refit err 1.6e-05
+cutter glow runs [[1613, 1654]] len 0.07252 centre refit err 1.5e-05
+galleon glow runs [[1613, 1654]] len 0.06964 centre refit err 1.5e-05
+houseboat glow runs [[1613, 1654]] len 0.0728 centre refit err 1.5e-05
+hovercraft glow runs [[1613, 1654]] len 0.07272 centre refit err 1.5e-05
+kayak glow runs [[1613, 1654]] len 0.06977 centre refit err 1.5e-05
+longship glow runs [[1613, 1654]] len 0.0696 centre refit err 1.5e-05
+runabout glow runs [[1613, 1654]] len 0.07204 centre refit err 1.6e-05
+speedboat glow runs [[1613, 1654]] len 0.0732 centre refit err 1.5e-05
+trireme glow runs [[1613, 1654]] len 0.06918 centre refit err 1.5e-05
+yacht glow runs [[1613, 1654]] len 0.07246 centre refit err 1.5e-05
+common radius 0.0003351 color [0.947394729, 0.590967774, 0.191554457, 1.0]
+landed L 0.037882 half-length 0.056823 axis colours {'size': [0.309468925, 0.830769897, 0.752942204, 0.949999988], 'history': [0.439657182, 0.651405632, 1.0, 0.949999988], 'speed': [1.0, 0.665387273, 0.287440836, 0.949999988]}
+mean shaft_d 0.005361326930490189 head_len 0.04994445832558353 head_base_d 0.028676126947230596 tip refit err 3.4e-05
+wrote spec/arrows.json arcs 13 dashes 13 glow 13 landed 6 mean 1; tip_arrows unchanged

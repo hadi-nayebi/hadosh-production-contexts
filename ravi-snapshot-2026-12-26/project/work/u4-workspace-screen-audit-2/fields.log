@@ -1,0 +1,4 @@
+workspace_fields 8 ('active_addon', 'asset_library_reference', 'object_mode', 'owner_ids', 'screens', 'tools', 'use_filter_by_owner', 'use_pin_scene')
+screen_fields 16 ('areas', 'is_animation_playing', 'is_scrubbing', 'is_temporary', 'show_fullscreen', 'show_statusbar', 'use_follow', 'use_play_3d_editors', 'use_play_animation_editors', 'use_play_clip_editors', 'use_play_image_editors', 'use_play_node_editors', 'use_play_properties_editors', 'use_play_sequence_editors', 'use_play_spreadsheet_editors', 'use_play_top_left_3d_editor')
+screen_bools 15
+invented_in_sets []

@@ -1,0 +1,5 @@
+u1-full dryrun_ok False plan NoneType sha 87eb178251e7fe24
+u2-full dryrun_ok False plan NoneType sha f3f55f8f0d5666cb
+u3-full dryrun_ok False plan REFUSED LayerError: arrows.overlap_episodes not filled (arrows.overlap_episodes still TODO; owner LOCK-U3) sha 9b03faf62db495a8
+u3-c1 dryrun_ok False plan dict sha 914c659d1a69ccef
+u4-full dryrun_ok False plan REFUSED LayerError: boats_map.boats not filled (boats_map.boats still TODO; owner U4-RIG-FILLS) sha 68357b2c85ea7ada
