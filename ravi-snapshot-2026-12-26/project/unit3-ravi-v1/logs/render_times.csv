@@ -1,0 +1,11 @@
+segment,first,last,change,seconds
+r01,70,100,C2-X1,X2,99.2
+r02,175,240,C2-X3,X4+C1-galleon,28.1
+r03,580,610,C2-X5,25.3
+r04,675,714,C1-yacht,26.0
+r05,893,932,C1-runabout,27.4
+r06,1228,1292,C3,31.1
+r07,1699,1758,C1-canoe,kayak,33.1
+r08,2415,2620,C4+C2-X6+C1-vessel-words,28.5
+r09,3669,3692,C2-X7,14.4
+DONE

@@ -1,0 +1,18 @@
+LIVE PASS
+CAUGHT  render.json frame_start = 0
+CAUGHT  render.json film_transparent = True
+CAUGHT  render.json exposure = 1.0
+CAUGHT  render.json gamma = 2.2
+CAUGHT  render.json look = High Contrast
+CAUGHT  render.json view_transform = Filmic
+CAUGHT  render.json percent = 50
+CAUGHT  render.json motion_blur = True
+CAUGHT  sets.json library.path = kit/assets/other.blend
+CAUGHT  sets.json library.collection = Nope
+CAUGHT  assets.json library = unit2-build/assets/u2_props.blend
+CAUGHT  fades.json property = alpha
+CAUGHT  leaders.json items.1.enter.mode = grow
+CAUGHT  leaders.json items.2.enter.mode = grow
+CAUGHT  arrows.json history_axis.0.head = doubled
+CAUGHT  sound.json mix.score = /tmp/x.wav
+16/16 caught

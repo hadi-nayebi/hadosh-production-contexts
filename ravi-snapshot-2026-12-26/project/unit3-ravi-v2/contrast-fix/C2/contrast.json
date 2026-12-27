@@ -1,0 +1,106 @@
+{
+ "scene_frame": 2923,
+ "output_frame": 2903,
+ "mask_px": 277,
+ "cream": [
+  245,
+  228,
+  193
+ ],
+ "rest_v1": {
+  "colour": [
+   2,
+   97,
+   78
+  ],
+  "ratio": 5.94,
+  "left": {
+   "colour": [
+    4,
+    96,
+    78
+   ],
+   "ratio": 5.99,
+   "px": 127
+  },
+  "right": {
+   "colour": [
+    2,
+    97,
+    78
+   ],
+   "ratio": 5.93,
+   "px": 150
+  }
+ },
+ "old_v2": {
+  "colour": [
+   209,
+   150,
+   57
+  ],
+  "ratio": 2.03,
+  "left": {
+   "colour": [
+    201,
+    154,
+    58
+   ],
+   "ratio": 2.08,
+   "px": 127
+  },
+  "right": {
+   "colour": [
+    211,
+    150,
+    56
+   ],
+   "ratio": 2.02,
+   "px": 150
+  }
+ },
+ "new_C2": {
+  "colour": [
+   167,
+   106,
+   30
+  ],
+  "ratio": 3.51,
+  "left": {
+   "colour": [
+    163,
+    108,
+    34
+   ],
+   "ratio": 3.4,
+   "px": 127
+  },
+  "right": {
+   "colour": [
+    168,
+    105,
+    23
+   ],
+   "ratio": 3.52,
+   "px": 150
+  }
+ },
+ "outside_mask_px_diff_gt8": 53580,
+ "colour_constant": {
+  "hex": "#B16D19",
+  "linear": [
+   0.43966,
+   0.15293,
+   0.00972
+  ],
+  "try1_hex": "#B9721B",
+  "try1_new_ratio": 3.26,
+  "try1_colour": [
+   175,
+   111,
+   30
+  ],
+  "kit_HONEY": "#E69F37"
+ },
+ "note": "Peak measured at scene 2923 (output 2903) = last ramp key, the lightest/most-saturated frame; there is no hold after it (return to neutral starts immediately, body at 2933 ~60% of peak), so 2930 would understate the peak. Mask = review pic3 mask (v2 vs v1 diff>60); cream = median ring. new_C2 rendered by render_t1 (not the assembled delivery), outside-mask pixel diffs vs delivered v2 are encode/assembly noise; code diff proves only the two head actions changed."
+}

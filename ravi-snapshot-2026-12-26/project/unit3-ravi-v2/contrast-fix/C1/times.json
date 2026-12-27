@@ -1,0 +1,14 @@
+{
+ "start": "2026-12-23T11:04:32.041345",
+ "edit_s": 18.3,
+ "verify_s": 25.0,
+ "tries": [
+  {
+   "try": 1,
+   "queue_wait_s": 0.0,
+   "render_s": 42.6
+  }
+ ],
+ "total_s": 121.2,
+ "note": "edit = read brief + write apply.py + apply; verify = before/after F-curve+material dump diff and frame measurement (excl. render)"
+}

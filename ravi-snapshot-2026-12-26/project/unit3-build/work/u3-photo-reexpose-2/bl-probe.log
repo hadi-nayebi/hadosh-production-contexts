@@ -1,0 +1,12 @@
+PASS round1-manual-hide-overwritten (keyed visible wins after frame_set: the reason for M2)
+PASS round1-already-hidden-false-refusal (keyed hidden at 70: round-1 would refuse a correct blend)
+PASS rig-structural-includes-grandchild ['B033', 'B033 | Photograph', 'Blade grandchild', 'Flash', 'Photo | paper', 'Shutter blade', 'Viewfinder corner']
+PASS rig-excludes-unrelated 
+PASS all-rig-hidden-eval {'B033': {'hide_render_eval': True, 'type': 'EMPTY', 'parent': 'Cam'}, 'B033 | Photograph': {'hide_render_eval': True, 'type': 'EMPTY', 'parent': None}, 'Blade grandchild': {'hide_render_eval': True, 'type': 'EMPTY', 'parent': 'Shutter blade'}, 'Flash': {'hide_render_eval': True, 'type': 'EMPTY', 'parent': 'Cam'}, 'Photo | paper': {'hide_render_eval': True, 'type': 'EMPTY', 'parent': 'B033 | Photograph'}, 'Shutter blade': {'hide_render_eval': True, 'type': 'EMPTY', 'parent': 'Flash'}, 'Viewfinder corner': {'hide_render_eval': True, 'type': 'EMPTY', 'parent': 'B033'}}
+PASS still-hidden-after-another-jump 
+PASS shared-action-user-keeps-keys (non-rig user of the shared action still visible at 50)
+PASS shared-action-user-still-keyed 
+PASS muted-recorded ['B033', 'B033 | Photograph', 'Blade grandchild', 'Flash', 'Photo | paper', 'Shutter blade', 'Viewfinder corner']
+PASS never-saved 
+PASS nla-hide-render-refuses REFUSE: 'NLA child' keys hide_render in NLA strip 'nla_hide'; not handled
+BL-PROBE PASS 11 checks

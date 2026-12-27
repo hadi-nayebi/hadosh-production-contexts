@@ -1,0 +1,37 @@
+{
+ "frames": 8740,
+ "joins_s": [
+  91.6,
+  227.73333333333332
+ ],
+ "music_join": [
+  [
+   "music_join",
+   "pass",
+   "join 91.60 s: min bed -47.1 dB; 0.0 s below -55 dB under voice"
+  ],
+  [
+   "music_join",
+   "pass",
+   "join 227.73 s: min bed -47.6 dB; 0.0 s below -55 dB under voice"
+  ]
+ ],
+ "score_continuity_max_err": {
+  "u3_across_u2_join": 8.706934750080109e-05,
+  "u3_tail": 0.0,
+  "u4_head": 0.0
+ },
+ "levels_db": {
+  "U2->3 -1.0 s": -44.1,
+  "U2->3 +0.5 s": -39.4,
+  "U3->4 -1.0 s": -40.4,
+  "U3->4 +0.5 s": -41.5
+ },
+ "u4_score_enters_frames_before_join": 1.0,
+ "loudness": {
+  "lufs": -14.6,
+  "true_peak": -1.7,
+  "ok": true
+ },
+ "out": "/home/hatch/workspace/projects/section-zero-blender/unit3-ravi-v1/work/stitch/U2FINAL-U3v1-U4.mp4"
+}

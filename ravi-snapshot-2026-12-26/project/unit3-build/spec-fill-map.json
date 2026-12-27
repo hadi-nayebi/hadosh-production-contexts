@@ -1,0 +1,1058 @@
+{
+ "job": "U3-SPEC-FILL-PREP",
+ "markers": 128,
+ "status_prose_mentions": 16,
+ "dump_session_outputs": [
+  "dump/dump-v6.json",
+  "dump/dump-v9.json",
+  "dump/extras-v6.json",
+  "dump/v6.json",
+  "dump/v6.mw.f32",
+  "dump/v6.col.f32",
+  "dump/v6.pres.u8",
+  "dump/v6.ch.f32",
+  "dump/v6-acceptance.json"
+ ],
+ "not_produced_by_dump_session": [
+  "dump/keys-v6.json (run: python3 unit1-fix2/read_keys.py unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v6.blend unit3-build/dump/keys-v6.json; pure Python, read-only)"
+ ],
+ "source_classes": {
+  "other/file": 3,
+  "dump/dump-v6.json": 39,
+  "dump/keys-v6.json": 21,
+  "DERIVED": 20,
+  "GEOMETRY GAP": 3,
+  "dump/v6.json+v6.{mw,col,pres,ch}": 17,
+  "DECISION": 2,
+  "LATER": 15,
+  "SDNA parse of v6 .blend (extract_spec.py sdna_objects precedent)": 1,
+  "dump/extras-v6.json": 6,
+  "SOURCE GAP": 1
+ },
+ "rows": [
+  {
+   "path": "INDEX.json.reference.sha256",
+   "tsv_note": "sha256 of the v6 blend at dump time",
+   "marker": "TODO_DUMP:sha256 of the v6 blend at dump time",
+   "source": "v6 .blend file",
+   "transform": "sha256 full hex; must equal run_u3_dump.sh REF_SHA a61a5be8\u2026 and v6-acceptance.json sha",
+   "proof": "check_dump acceptance PASS with same sha"
+  },
+  {
+   "path": "INDEX.json.inputs.unit3-build/dump/dump-v6.json",
+   "tsv_note": "hash16 of dump-v6.json",
+   "marker": "TODO_DUMP:hash16 of dump-v6.json",
+   "source": "dump/dump-v6.json",
+   "transform": "hash16 = sha256(file bytes)[:16] (extract_spec.sha)",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "INDEX.json.inputs.unit3-build/dump/keys-v6.json",
+   "tsv_note": "hash16 of keys-v6.json",
+   "marker": "TODO_DUMP:hash16 of keys-v6.json",
+   "source": "dump/keys-v6.json",
+   "transform": "hash16 after read_keys run",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "INDEX.json.inputs.unit3-build/spec/sets.json",
+   "tsv_note": "hash16 after fill",
+   "marker": "TODO_DUMP:hash16 after fill",
+   "source": "spec/sets.json after fill",
+   "transform": "hash16, computed after sets fill, before INDEX",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "INDEX.json.inputs.unit1-final/work/snd/03/strips.json",
+   "tsv_note": "hash16 at fill time",
+   "marker": "TODO_DUMP:hash16 at fill time",
+   "source": "unit1-final/work/snd/03/strips.json",
+   "transform": "hash16 at fill time (provenance only; takes come from v6 sequencer, row sound.mix.takes)",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "INDEX.json.counts.objects",
+   "tsv_note": "unit3-build/dump/dump-v6.json len(objects); inventory dump said 1,619 (pre-retime file)",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json len(objects); inventory dump said 1,619 (pre-retime file)",
+   "source": "dump/dump-v6.json counts.objects / len(objects)",
+   "transform": "copy int; cross-check counts dict",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "INDEX.json.counts.kept",
+   "tsv_note": "objects - deleted groups",
+   "marker": "TODO_DUMP:objects - deleted groups",
+   "source": "DERIVED: counts.objects - deleted groups (assets/layout classification)",
+   "transform": "arithmetic after classification; kept+deleted=objects",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned; kit/dryrun_build.py on filled spec"
+  },
+  {
+   "path": "INDEX.json.counts.groups",
+   "tsv_note": "per-group counts after classification",
+   "marker": "TODO_DUMP:per-group counts after classification",
+   "source": "DERIVED: assets.json.groups classification",
+   "transform": "per-group member counts; sum = kept",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "INDEX.json.counts.anim_channels",
+   "tsv_note": "unit3-build/dump/keys-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/keys-v6.json",
+   "source": "DERIVED: len(anim.json.channels) after fill",
+   "transform": "count",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "INDEX.json.counts.static",
+   "tsv_note": "unit3-build/dump/keys-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/keys-v6.json",
+   "source": "DERIVED: len(anim.json.static) after fill",
+   "transform": "count",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "INDEX.json.counts.look",
+   "tsv_note": "unit3-build/dump/keys-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/keys-v6.json",
+   "source": "DERIVED: len(look.json.params) after fill",
+   "transform": "count",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "INDEX.json.counts.decimated_channels",
+   "tsv_note": "sparse_keys pass",
+   "marker": "TODO_DUMP:sparse_keys pass",
+   "source": "DERIVED: sparse_keys decimation pass over anim channels",
+   "transform": "count channels decimated (kit/sparse_keys, tol 1e-5, U2 precedent)",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "INDEX.json.counts.hide_objects",
+   "tsv_note": "u3-hide-render.json",
+   "marker": "TODO_DUMP:u3-hide-render.json",
+   "source": "DERIVED: u3-hide-render.json.objects",
+   "transform": "count keys",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "INDEX.json.counts.always_visible",
+   "tsv_note": "u3-hide-render.json",
+   "marker": "TODO_DUMP:u3-hide-render.json",
+   "source": "DERIVED: u3-hide-render.json.always_visible",
+   "transform": "len",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "INDEX.json.counts.always_hidden",
+   "tsv_note": "u3-hide-render.json",
+   "marker": "TODO_DUMP:u3-hide-render.json",
+   "source": "DERIVED: u3-hide-render.json.always_hidden",
+   "transform": "len",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "INDEX.json.counts.delta_objects",
+   "tsv_note": "unit3-build/dump/dump-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json",
+   "source": "dump/dump-v6.json objects + SDNA parse of v6 .blend (extract_spec.py sdna_objects precedent)",
+   "transform": "objects with nonzero delta loc/rot or delta scale != 1 (extract_spec delta list)",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "anim.json.channels",
+   "tsv_note": "unit3-build/dump/keys-v6.json every animated channel, Unit 2 channel schema",
+   "marker": "TODO_DUMP:unit3-build/dump/keys-v6.json every animated channel, Unit 2 channel schema",
+   "source": "dump/keys-v6.json actions{} + dump/dump-v6.json owner map (object/data/shape-key/material/compositor anim.action)",
+   "transform": "every animated channel in Unit 2 channel schema; per-frame baked runs -> sparse Bezier (kit/sparse_keys decimate_baked tol 1e-5); flat colour-alpha -> static",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned; roundtrip compare vs v6 eval dump (judged, never exempted)"
+  },
+  {
+   "path": "anim.json.static",
+   "tsv_note": "unit3-build/dump/keys-v6.json flat channels -> static values",
+   "marker": "TODO_DUMP:unit3-build/dump/keys-v6.json flat channels -> static values",
+   "source": "dump/keys-v6.json flat channels",
+   "transform": "channels constant over 1..4084 -> static values dict",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned; roundtrip compare vs v6 eval dump (judged, never exempted)"
+  },
+  {
+   "path": "arrows.json.history_axis[0].shaft_d",
+   "tsv_note": "unit3-build/dump/dump-v6.json rod diameter (audit 0.014)",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json rod diameter (audit 0.014)",
+   "source": "GEOMETRY GAP: no mesh dimensions in any dump output; SDNA parse of v6 .blend (extract_spec.py sdna_objects precedent) mesh bbox of rod object (named in history_axis_placement) x world scale from dump/v6.json+v6.{mw,col,pres,ch} mw",
+   "transform": "rod diameter = bbox cross-section x evaluated scale at a settled frame; audit expects ~0.014",
+   "proof": "arrow_pair.check_unit_arrows (head_dims tie); check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "arrows.json.history_axis[0].length",
+   "tsv_note": "unit3-build/dump/dump-v6.json |end - start| of the rod+head",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json |end - start| of the rod+head",
+   "source": "DERIVED: history_axis_placement start/end (below) + head extent",
+   "transform": "|end-start| of rod+head in world units",
+   "proof": "arrow_pair.check_unit_arrows; check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "arrows.json.history_axis[0].surface_z",
+   "tsv_note": "sets.json tray.top_z under the history axis (fresh v6 dump)",
+   "marker": "TODO_DUMP:sets.json tray.top_z under the history axis (fresh v6 dump)",
+   "source": "DERIVED: sets.json.tray.top_z (same fill)",
+   "transform": "copy tray top z under history axis",
+   "proof": "arrow_seat seat check (lowest cone point >= surface_z); check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "arrows.json.history_axis[1].shaft_d",
+   "tsv_note": "unit3-build/dump/dump-v6.json rod diameter (audit 0.014)",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json rod diameter (audit 0.014)",
+   "source": "GEOMETRY GAP: no mesh dimensions in any dump output; SDNA parse of v6 .blend (extract_spec.py sdna_objects precedent) mesh bbox of rod object (named in history_axis_placement) x world scale from dump/v6.json+v6.{mw,col,pres,ch} mw",
+   "transform": "rod diameter = bbox cross-section x evaluated scale at a settled frame; audit expects ~0.014",
+   "proof": "arrow_pair.check_unit_arrows (head_dims tie); check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "arrows.json.history_axis[1].length",
+   "tsv_note": "unit3-build/dump/dump-v6.json |end - start| of the rod+head",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json |end - start| of the rod+head",
+   "source": "DERIVED: history_axis_placement start/end (below) + head extent",
+   "transform": "|end-start| of rod+head in world units",
+   "proof": "arrow_pair.check_unit_arrows; check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "arrows.json.history_axis[1].surface_z",
+   "tsv_note": "sets.json tray.top_z under the history axis (fresh v6 dump)",
+   "marker": "TODO_DUMP:sets.json tray.top_z under the history axis (fresh v6 dump)",
+   "source": "DERIVED: sets.json.tray.top_z (same fill)",
+   "transform": "copy tray top z under history axis",
+   "proof": "arrow_seat seat check (lowest cone point >= surface_z); check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "arrows.json.history_axis_placement.B023 EARLIER.start",
+   "tsv_note": "unit3-build/dump/dump-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json",
+   "source": "dump/v6.json+v6.{mw,col,pres,ch} mw translation of rod/head objects for B023 EARLIER at settled frame; names from dump/dump-v6.json objects[]",
+   "transform": "world XYZ of rod tail (start) / head tip (end); axis direction = end-start",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned; roundtrip compare vs v6 eval dump (judged, never exempted)"
+  },
+  {
+   "path": "arrows.json.history_axis_placement.B023 EARLIER.end",
+   "tsv_note": "unit3-build/dump/dump-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json",
+   "source": "dump/v6.json+v6.{mw,col,pres,ch} mw translation of rod/head objects for B023 EARLIER at settled frame; names from dump/dump-v6.json objects[]",
+   "transform": "world XYZ of rod tail (start) / head tip (end); axis direction = end-start",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned; roundtrip compare vs v6 eval dump (judged, never exempted)"
+  },
+  {
+   "path": "arrows.json.history_axis_placement.B023 RECENT.start",
+   "tsv_note": "unit3-build/dump/dump-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json",
+   "source": "dump/v6.json+v6.{mw,col,pres,ch} mw translation of rod/head objects for B023 RECENT at settled frame; names from dump/dump-v6.json objects[]",
+   "transform": "world XYZ of rod tail (start) / head tip (end); axis direction = end-start",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned; roundtrip compare vs v6 eval dump (judged, never exempted)"
+  },
+  {
+   "path": "arrows.json.history_axis_placement.B023 RECENT.end",
+   "tsv_note": "unit3-build/dump/dump-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json",
+   "source": "dump/v6.json+v6.{mw,col,pres,ch} mw translation of rod/head objects for B023 RECENT at settled frame; names from dump/dump-v6.json objects[]",
+   "transform": "world XYZ of rod tail (start) / head tip (end); axis direction = end-start",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned; roundtrip compare vs v6 eval dump (judged, never exempted)"
+  },
+  {
+   "path": "arrows.json.map_arrows.items",
+   "tsv_note": "unit3-build/dump/dump-v6.json every Arrowhead*/rod on the tray (boats, canoe/kayak, houseboat/speedboat, three centre arrows)",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json every Arrowhead*/rod on the tray (boats, canoe/kayak, houseboat/speedboat, three centre arrows)",
+   "source": "dump/dump-v6.json objects[] Arrowhead*/rod census + dump/extras-v6.json arrows{} (scale_keys, world_scale_runs, parent, presence) + dump/v6.json+v6.{mw,col,pres,ch} mw",
+   "transform": "EXPAND one TODO string -> list of records, each exactly arrow_seat.SPEC_KEYS {id, shaft_d, length, surface_z, clearance, head, sizing, overlap}: shaft_d/length as history_axis rows (geometry gap applies), surface_z = tray.top_z under boats, overlap null or {factor, mode, source, timing} per overlap_episodes; every tray arrow once (boats, canoe/kayak, houseboat/speedboat, three centre)",
+   "proof": "arrow_pair.check_unit_arrows single entry point; consumers staged keyset set-equal; check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "arrows.json.overlap_episodes",
+   "tsv_note": "keep a shrink only where two heads overlap in WORLD space (canoe/kayak x0.904, houseboat/speedboat x0.612 in v6; thinner-only heads = Hadi's call)",
+   "marker": "TODO_DUMP:keep a shrink only where two heads overlap in WORLD space (canoe/kayak x0.904, houseboat/speedboat x0.612 in v6; thinner-only heads = Hadi's call)",
+   "source": "DECISION + measurement: dump/v6.json+v6.{mw,col,pres,ch} mw head world positions/sizes (world-space overlap test) + dump/extras-v6.json arrows scale_keys (v6 shrink factors canoe/kayak x0.904, houseboat/speedboat x0.612)",
+   "transform": "keep a shrink only where heads overlap in WORLD space; factor/mode/timing declared per episode; thinner-only heads is Hadi taste Q4 (~1:48) \u2014 do not decide silently",
+   "proof": "world_sizing overlap tie in check_unit_arrows; Hadi verdict on Q4 recorded"
+  },
+  {
+   "path": "assets.json.groups",
+   "tsv_note": "unit3-build/dump/dump-v6.json collections -> u3_props:<collection> {collection, members}",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json collections -> u3_props:<collection> {collection, members}",
+   "source": "dump/dump-v6.json collections[] + objects[].collections/lib + presence (dump/v6.json+v6.{mw,col,pres,ch} pres/mw)",
+   "transform": "classify collections -> u3_props:<collection> {collection, members}; set-library members excluded via kit/blend_census census of workshop_set.blend (U2 precedent); never-visible leftovers deleted by name",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned; kit/dryrun_build.py on filled spec; U3-ASSETS extraction census"
+  },
+  {
+   "path": "assets.json.animated_root",
+   "tsv_note": "unit3-build/dump/dump-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json",
+   "source": "dump/dump-v6.json objects[] anim/parent census",
+   "transform": "name the animated root object(s) per group schema (Unit 2 shape)",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "assets.json.label_rescale",
+   "tsv_note": "census size / layout scale per Ink label, declared exactly (U2-LABEL-SIZES lesson)",
+   "marker": "TODO_DUMP:census size / layout scale per Ink label, declared exactly (U2-LABEL-SIZES lesson)",
+   "source": "DERIVED: label census size / layout scale per Ink label",
+   "transform": "declare exactly per label (U2-LABEL-SIZES lesson); census from kit/blend_census on u3_props after U3-ASSETS",
+   "proof": "check_expect label-rescale bounds; check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "assets.json.desk_words",
+   "tsv_note": "unit3-build/dump/dump-v6.json desk words visible in any v6 frame? none -> Unit 2 block {job, decision: 'omit', library: 'kit/assets/desk_words.blend', how, words: {}}; else Unit 1 declaration (check_expect.desk_words_plan refuses a missing block)",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json desk words visible in any v6 frame? none -> Unit 2 block {job, decision: 'omit', library: 'kit/assets/desk_words.blend', how, words: {}}; else Unit 1 declaration (check_expect.desk_words_plan refuses a missing block)",
+   "source": "dump/v6.json+v6.{mw,col,pres,ch} pres for desk-word objects, any frame 1..4084",
+   "transform": "none visible -> Unit 2 omit block {job, decision:omit, library:kit/assets/desk_words.blend, how, words:{}}; else Unit 1 declaration",
+   "proof": "check_expect.desk_words_plan refuses missing block; check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "assets.json.unit2_props_carryover",
+   "tsv_note": "unit3-build/dump/dump-v6.json Unit 2 props/plaques present f1 that shrink away f72-96 pre-retime: link from unit2-build/assets/u2_props.blend, never re-extract",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json Unit 2 props/plaques present f1 that shrink away f72-96 pre-retime: link from unit2-build/assets/u2_props.blend, never re-extract",
+   "source": "dump/v6.json+v6.{mw,col,pres,ch} pres/mw f1 + shrink-away span (pre-retime f72-96 -> fresh frames) + dump/dump-v6.json objects[]",
+   "transform": "list Unit 2 props/plaques present at f1; link from unit2-build/assets/u2_props.blend, never re-extract",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned; kit/dryrun_build.py on filled spec"
+  },
+  {
+   "path": "boats_map.json.boats",
+   "tsv_note": "story values per boat {boat, angle_deg, length}: start from c1 true-map XY positions, re-derived from story (equal where the story says equal)",
+   "marker": "TODO_DUMP:story values per boat {boat, angle_deg, length}: start from c1 true-map XY positions, re-derived from story (equal where the story says equal)",
+   "source": "DECISION/story: c1 true-map XY from dump/v6.json+v6.{mw,col,pres,ch} mw boat positions at settled map frame, re-derived from story angle/length (equal where story says equal); NO camera input",
+   "transform": "list {boat, angle_deg, length} per boat; XY = tray origin + angle x length on tray plane; radial() camera compensation deleted (P5a)",
+   "proof": "boats_map AST/import no-camera check; camera reframe row; roundtrip compare vs v6 eval dump (judged, never exempted)"
+  },
+  {
+   "path": "camera.json.object",
+   "tsv_note": "unit3-build/dump/dump-v6.json scene.camera name",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json scene.camera name",
+   "source": "dump/dump-v6.json scene.camera",
+   "transform": "copy name",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "camera.json.data",
+   "tsv_note": "unit3-build/dump/dump-v6.json camera data {name, lens, sensor, type, clip, shift, dof}",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json camera data {name, lens, sensor, type, clip, shift, dof}",
+   "source": "dump/dump-v6.json objects[scene.camera].data {name,lens,sensor,type,clip,shift,dof}",
+   "transform": "copy dict (data_info CAMERA branch)",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "camera.json.rig.moves[0].frames",
+   "tsv_note": "unit3-build/dump/keys-v6.json (pre-retime 84-169)",
+   "marker": "TODO_DUMP:unit3-build/dump/keys-v6.json (pre-retime 84-169)",
+   "source": "dump/keys-v6.json camera object action location/rotation channels",
+   "transform": "move span where camera channels change (pre-retime 84-169 is NOT the answer; fresh v6 frames)",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "camera.json.rig.moves[1].frames",
+   "tsv_note": "unit3-build/dump/keys-v6.json (pre-retime 1314-1385)",
+   "marker": "TODO_DUMP:unit3-build/dump/keys-v6.json (pre-retime 1314-1385)",
+   "source": "dump/keys-v6.json camera channels",
+   "transform": "second move span (pre-retime 1314-1385 likewise stale)",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "camera.json.rig.keys",
+   "tsv_note": "unit3-build/dump/keys-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/keys-v6.json",
+   "source": "dump/keys-v6.json camera channels",
+   "transform": "key frames/values feeding the rig fit",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "camera.json.rig.controller",
+   "tsv_note": "U3-CAM-RIG fit from unit3-build/dump/keys-v6.json camera channels (Unit 2 rig key 'controller')",
+   "marker": "TODO_DUMP:U3-CAM-RIG fit from unit3-build/dump/keys-v6.json camera channels (Unit 2 rig key 'controller')",
+   "source": "LATER JOB U3-CAM-RIG: fit from dump/keys-v6.json camera channels (fit_cam_rig.py precedent, Unit 2 rig key)",
+   "transform": "copy fitted controller from U3-CAM-RIG output; not a dump read",
+   "proof": "check_cam_rig-style proof vs eval dump mw camera; check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "camera.json.rig.prop",
+   "tsv_note": "U3-CAM-RIG fit from unit3-build/dump/keys-v6.json camera channels (Unit 2 rig key 'prop')",
+   "marker": "TODO_DUMP:U3-CAM-RIG fit from unit3-build/dump/keys-v6.json camera channels (Unit 2 rig key 'prop')",
+   "source": "LATER JOB U3-CAM-RIG: fit from dump/keys-v6.json camera channels (fit_cam_rig.py precedent, Unit 2 rig key)",
+   "transform": "copy fitted prop from U3-CAM-RIG output; not a dump read",
+   "proof": "check_cam_rig-style proof vs eval dump mw camera; check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "camera.json.rig.start",
+   "tsv_note": "U3-CAM-RIG fit from unit3-build/dump/keys-v6.json camera channels (Unit 2 rig key 'start')",
+   "marker": "TODO_DUMP:U3-CAM-RIG fit from unit3-build/dump/keys-v6.json camera channels (Unit 2 rig key 'start')",
+   "source": "LATER JOB U3-CAM-RIG: fit from dump/keys-v6.json camera channels (fit_cam_rig.py precedent, Unit 2 rig key)",
+   "transform": "copy fitted start from U3-CAM-RIG output; not a dump read",
+   "proof": "check_cam_rig-style proof vs eval dump mw camera; check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "camera.json.rig.end",
+   "tsv_note": "U3-CAM-RIG fit from unit3-build/dump/keys-v6.json camera channels (Unit 2 rig key 'end')",
+   "marker": "TODO_DUMP:U3-CAM-RIG fit from unit3-build/dump/keys-v6.json camera channels (Unit 2 rig key 'end')",
+   "source": "LATER JOB U3-CAM-RIG: fit from dump/keys-v6.json camera channels (fit_cam_rig.py precedent, Unit 2 rig key)",
+   "transform": "copy fitted end from U3-CAM-RIG output; not a dump read",
+   "proof": "check_cam_rig-style proof vs eval dump mw camera; check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "camera.json.rig.look",
+   "tsv_note": "U3-CAM-RIG fit from unit3-build/dump/keys-v6.json camera channels (Unit 2 rig key 'look')",
+   "marker": "TODO_DUMP:U3-CAM-RIG fit from unit3-build/dump/keys-v6.json camera channels (Unit 2 rig key 'look')",
+   "source": "LATER JOB U3-CAM-RIG: fit from dump/keys-v6.json camera channels (fit_cam_rig.py precedent, Unit 2 rig key)",
+   "transform": "copy fitted look from U3-CAM-RIG output; not a dump read",
+   "proof": "check_cam_rig-style proof vs eval dump mw camera; check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "camera.json.rig.target",
+   "tsv_note": "U3-CAM-RIG fit from unit3-build/dump/keys-v6.json camera channels (Unit 2 rig key 'target')",
+   "marker": "TODO_DUMP:U3-CAM-RIG fit from unit3-build/dump/keys-v6.json camera channels (Unit 2 rig key 'target')",
+   "source": "LATER JOB U3-CAM-RIG: fit from dump/keys-v6.json camera channels (fit_cam_rig.py precedent, Unit 2 rig key)",
+   "transform": "copy fitted target from U3-CAM-RIG output; not a dump read",
+   "proof": "check_cam_rig-style proof vs eval dump mw camera; check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "camera.json.rig.track",
+   "tsv_note": "U3-CAM-RIG fit from unit3-build/dump/keys-v6.json camera channels (Unit 2 rig key 'track')",
+   "marker": "TODO_DUMP:U3-CAM-RIG fit from unit3-build/dump/keys-v6.json camera channels (Unit 2 rig key 'track')",
+   "source": "LATER JOB U3-CAM-RIG: fit from dump/keys-v6.json camera channels (fit_cam_rig.py precedent, Unit 2 rig key)",
+   "transform": "copy fitted track from U3-CAM-RIG output; not a dump read",
+   "proof": "check_cam_rig-style proof vs eval dump mw camera; check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "camera.json.rig.constraint",
+   "tsv_note": "U3-CAM-RIG fit from unit3-build/dump/keys-v6.json camera channels (Unit 2 rig key 'constraint')",
+   "marker": "TODO_DUMP:U3-CAM-RIG fit from unit3-build/dump/keys-v6.json camera channels (Unit 2 rig key 'constraint')",
+   "source": "LATER JOB U3-CAM-RIG: fit from dump/keys-v6.json camera channels (fit_cam_rig.py precedent, Unit 2 rig key)",
+   "transform": "copy fitted constraint from U3-CAM-RIG output; not a dump read",
+   "proof": "check_cam_rig-style proof vs eval dump mw camera; check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "camera.json.rig.rail_resolution",
+   "tsv_note": "U3-CAM-RIG fit from unit3-build/dump/keys-v6.json camera channels (Unit 2 rig key 'rail_resolution')",
+   "marker": "TODO_DUMP:U3-CAM-RIG fit from unit3-build/dump/keys-v6.json camera channels (Unit 2 rig key 'rail_resolution')",
+   "source": "LATER JOB U3-CAM-RIG: fit from dump/keys-v6.json camera channels (fit_cam_rig.py precedent, Unit 2 rig key)",
+   "transform": "copy fitted rail_resolution from U3-CAM-RIG output; not a dump read",
+   "proof": "check_cam_rig-style proof vs eval dump mw camera; check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "camera.json.rig.camera_rail",
+   "tsv_note": "U3-CAM-RIG fit from unit3-build/dump/keys-v6.json camera channels (Unit 2 rig key 'camera_rail')",
+   "marker": "TODO_DUMP:U3-CAM-RIG fit from unit3-build/dump/keys-v6.json camera channels (Unit 2 rig key 'camera_rail')",
+   "source": "LATER JOB U3-CAM-RIG: fit from dump/keys-v6.json camera channels (fit_cam_rig.py precedent, Unit 2 rig key)",
+   "transform": "copy fitted camera_rail from U3-CAM-RIG output; not a dump read",
+   "proof": "check_cam_rig-style proof vs eval dump mw camera; check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "camera.json.rig.aim_rail",
+   "tsv_note": "U3-CAM-RIG fit from unit3-build/dump/keys-v6.json camera channels (Unit 2 rig key 'aim_rail')",
+   "marker": "TODO_DUMP:U3-CAM-RIG fit from unit3-build/dump/keys-v6.json camera channels (Unit 2 rig key 'aim_rail')",
+   "source": "LATER JOB U3-CAM-RIG: fit from dump/keys-v6.json camera channels (fit_cam_rig.py precedent, Unit 2 rig key)",
+   "transform": "copy fitted aim_rail from U3-CAM-RIG output; not a dump read",
+   "proof": "check_cam_rig-style proof vs eval dump mw camera; check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "camera.json.rig.dolly_keys",
+   "tsv_note": "U3-CAM-RIG fit from unit3-build/dump/keys-v6.json camera channels (Unit 2 rig key 'dolly_keys')",
+   "marker": "TODO_DUMP:U3-CAM-RIG fit from unit3-build/dump/keys-v6.json camera channels (Unit 2 rig key 'dolly_keys')",
+   "source": "LATER JOB U3-CAM-RIG: fit from dump/keys-v6.json camera channels (fit_cam_rig.py precedent, Unit 2 rig key)",
+   "transform": "copy fitted dolly_keys from U3-CAM-RIG output; not a dump read",
+   "proof": "check_cam_rig-style proof vs eval dump mw camera; check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "camera.json.rig.aim_remap_keys",
+   "tsv_note": "U3-CAM-RIG fit from unit3-build/dump/keys-v6.json camera channels (Unit 2 rig key 'aim_remap_keys')",
+   "marker": "TODO_DUMP:U3-CAM-RIG fit from unit3-build/dump/keys-v6.json camera channels (Unit 2 rig key 'aim_remap_keys')",
+   "source": "LATER JOB U3-CAM-RIG: fit from dump/keys-v6.json camera channels (fit_cam_rig.py precedent, Unit 2 rig key)",
+   "transform": "copy fitted aim_remap_keys from U3-CAM-RIG output; not a dump read",
+   "proof": "check_cam_rig-style proof vs eval dump mw camera; check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "camera.json.rig.reframe_for_map_true_xy",
+   "tsv_note": "after boats_map fill: check every boat in frame (P5a)",
+   "marker": "TODO_DUMP:after boats_map fill: check every boat in frame (P5a)",
+   "source": "DERIVED after boats_map fill: project every boat XY through rig camera at map frames",
+   "transform": "boolean/adjustment: every boat in frame (P5a); if reframe needed it is an intended difference, declared",
+   "proof": "roundtrip compare vs v6 eval dump (judged, never exempted); contact sheet viewed"
+  },
+  {
+   "path": "camera.json.proof.worst_px",
+   "tsv_note": "roundtrip",
+   "marker": "TODO_DUMP:roundtrip",
+   "source": "LATER: roundtrip compare GEN vs v6 eval dump",
+   "transform": "worst camera reprojection error px, measured not estimated",
+   "proof": "roundtrip compare vs v6 eval dump (judged, never exempted)"
+  },
+  {
+   "path": "dictionary_rig.json.present",
+   "tsv_note": "unit3-build/dump/dump-v6.json dictionary visible in any frame?",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json dictionary visible in any frame?",
+   "source": "dump/v6.json+v6.{mw,col,pres,ch} pres for dictionary objects, any frame",
+   "transform": "boolean; agrees with sets rigged_assets.dictionary row",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "dictionary_rig.json.owners",
+   "tsv_note": "unit3-build/dump/keys-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/keys-v6.json",
+   "source": "dump/keys-v6.json actions owner map via dump/dump-v6.json",
+   "transform": "dictionary control owners (DICT | controls root)",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "dictionary_rig.json.rig",
+   "tsv_note": "unit3-build/dump/keys-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/keys-v6.json",
+   "source": "dump/keys-v6.json dictionary control channels",
+   "transform": "rig keys in Unit 2 dictionary_rig schema; shot keys only the controls",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "fades.json.groups",
+   "tsv_note": "unit3-build/dump/dump-v6.json v6 compositor Mix/dissolve intervals classified like unit2 fades18 (real fade / leftover / no visible change); leaders enter with mode=fade (P3)",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json v6 compositor Mix/dissolve intervals classified like unit2 fades18 (real fade / leftover / no visible change); leaders enter with mode=fade (P3)",
+   "source": "dump/dump-v6.json scene.compositor_nodes anim (Mix Fac channels) + dump/keys-v6.json compositor action",
+   "transform": "classify each Mix/dissolve interval like unit2 fades18: real fade / leftover / no visible change; real fades -> kit/fades groups; leaders enter mode=fade (P3)",
+   "proof": "fades classification proof (check_fades precedent); check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "fades.json.no_gen_fade",
+   "tsv_note": "classification",
+   "marker": "TODO_DUMP:classification",
+   "source": "DERIVED: fades classification above",
+   "transform": "list intervals deliberately given no GEN fade, each with reason",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "intended-differences.json.differences[0].span",
+   "tsv_note": "history axis life (pre-retime f~560-end)",
+   "marker": "TODO_DUMP:history axis life (pre-retime f~560-end)",
+   "source": "dump/v6.json+v6.{mw,col,pres,ch} pres runs (presence = pres==1 and world scale > 1e-3 from mw)",
+   "transform": "frame span(s): history axis life; fresh v6 frames only",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "intended-differences.json.differences[0].objects",
+   "tsv_note": "unit3-build/dump/dump-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json",
+   "source": "dump/dump-v6.json objects[] census",
+   "transform": "object name list: EARLIER/RECENT rod+head objects; every name exists in dump",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "intended-differences.json.differences[1].span",
+   "tsv_note": "each map arrow life",
+   "marker": "TODO_DUMP:each map arrow life",
+   "source": "dump/v6.json+v6.{mw,col,pres,ch} pres runs (presence = pres==1 and world scale > 1e-3 from mw)",
+   "transform": "frame span(s): each map arrow life; fresh v6 frames only",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "intended-differences.json.differences[1].objects",
+   "tsv_note": "unit3-build/dump/dump-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json",
+   "source": "dump/dump-v6.json objects[] census",
+   "transform": "object name list: map arrow rod/head objects; every name exists in dump",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "intended-differences.json.differences[2].span",
+   "tsv_note": "B035 life incl. word slide (pre-retime f3748-3893)",
+   "marker": "TODO_DUMP:B035 life incl. word slide (pre-retime f3748-3893)",
+   "source": "dump/v6.json+v6.{mw,col,pres,ch} pres runs (presence = pres==1 and world scale > 1e-3 from mw)",
+   "transform": "frame span(s): B035 life incl. word slide (pre-retime f3748-3893 stale); fresh v6 frames only",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "intended-differences.json.differences[2].objects",
+   "tsv_note": "unit3-build/dump/dump-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json",
+   "source": "dump/dump-v6.json objects[] census",
+   "transform": "object name list: B035 tether/word objects; every name exists in dump",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "intended-differences.json.differences[3].span",
+   "tsv_note": "whole unit",
+   "marker": "TODO_DUMP:whole unit",
+   "source": "dump/v6.json+v6.{mw,col,pres,ch} pres runs (presence = pres==1 and world scale > 1e-3 from mw)",
+   "transform": "frame span(s): whole unit [1,4084]; fresh v6 frames only",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "intended-differences.json.differences[3].objects",
+   "tsv_note": "unit3-build/dump/dump-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json",
+   "source": "dump/dump-v6.json objects[] census",
+   "transform": "object name list: leader/thread objects (shadow off); every name exists in dump",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "intended-differences.json.differences[4].span",
+   "tsv_note": "whole map (boats placed onward)",
+   "marker": "TODO_DUMP:whole map (boats placed onward)",
+   "source": "dump/v6.json+v6.{mw,col,pres,ch} pres runs (presence = pres==1 and world scale > 1e-3 from mw)",
+   "transform": "frame span(s): whole map, boats placed onward; fresh v6 frames only",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "intended-differences.json.differences[4].objects",
+   "tsv_note": "unit3-build/dump/dump-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json",
+   "source": "dump/dump-v6.json objects[] census",
+   "transform": "object name list: boat objects; every name exists in dump",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "intended-differences.json.differences[5].span",
+   "tsv_note": "print life from B033 photo",
+   "marker": "TODO_DUMP:print life from B033 photo",
+   "source": "dump/v6.json+v6.{mw,col,pres,ch} pres runs (presence = pres==1 and world scale > 1e-3 from mw)",
+   "transform": "frame span(s): print life from B033 photo; fresh v6 frames only",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "intended-differences.json.differences[5].objects",
+   "tsv_note": "unit3-build/dump/dump-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json",
+   "source": "dump/dump-v6.json objects[] census",
+   "transform": "object name list: photo print object; every name exists in dump",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "intended-differences.json.differences[6].span",
+   "tsv_note": "every arrow life",
+   "marker": "TODO_DUMP:every arrow life",
+   "source": "dump/v6.json+v6.{mw,col,pres,ch} pres runs (presence = pres==1 and world scale > 1e-3 from mw)",
+   "transform": "frame span(s): every arrow life; fresh v6 frames only",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "intended-differences.json.differences[6].objects",
+   "tsv_note": "unit3-build/dump/dump-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json",
+   "source": "dump/dump-v6.json objects[] census",
+   "transform": "object name list: all arrow rod/head objects; every name exists in dump",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "layout.json.delta_objects",
+   "tsv_note": "unit3-build/dump/dump-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json",
+   "source": "SDNA parse of v6 .blend (extract_spec.py sdna_objects precedent)",
+   "transform": "objects with nonzero delta transforms (same list as INDEX counts.delta_objects source)",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "layout.json.objects",
+   "tsv_note": "unit3-build/dump/dump-v6.json per kept object {loc, rot, scale, parent, ...}",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json per kept object {loc, rot, scale, parent, ...}",
+   "source": "dump/dump-v6.json objects[] {loc, scale, parent, collections, lib} + SDNA parse of v6 .blend (extract_spec.py sdna_objects precedent) exact rot/delta/parentinv (DUMP has rot_mode only, no rotation values)",
+   "transform": "per kept object {loc, rot, scale, parent, ...} Unit 2 schema; SDNA loc/scale/parent asserted vs dump <1e-6 (extract_spec precedent)",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned; kit/dryrun_build.py on filled spec; roundtrip compare vs v6 eval dump (judged, never exempted)"
+  },
+  {
+   "path": "leaders.json.items[0].from.obj",
+   "tsv_note": "unit3-build/dump/dump-v6.json speedboat pin/boat",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json speedboat pin/boat",
+   "source": "dump/dump-v6.json objects[] + dump/extras-v6.json tethers{} parent",
+   "transform": "name of speedboat pin/boat object the line anchors to",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "leaders.json.items[0].from.local",
+   "tsv_note": "unit3-build/dump/dump-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json",
+   "source": "dump/extras-v6.json tethers runs start (world) + dump/v6.json+v6.{mw,col,pres,ch} mw of from.obj at hold frame",
+   "transform": "world attach point -> from.obj local space (inverse mw); constant over life or flag",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "leaders.json.items[0].to.local",
+   "tsv_note": "unit3-build/dump/dump-v6.json attach point in the word's local space",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json attach point in the word's local space",
+   "source": "dump/extras-v6.json tethers runs end (world) + dump/v6.json+v6.{mw,col,pres,ch} mw of to.obj at hold frame",
+   "transform": "world attach point -> word local space (inverse mw)",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "leaders.json.items[0].colour",
+   "tsv_note": "unit3-build/dump/dump-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json",
+   "source": "dump/dump-v6.json materials[line material].diffuse/nodes + objects[].color; cross-check dump/v6.json+v6.{mw,col,pres,ch} col",
+   "transform": "line colour RGB(A); state which source won if diffuse != object colour",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "leaders.json.items[0].enter.frame",
+   "tsv_note": "unit3-build/dump/keys-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/keys-v6.json",
+   "source": "dump/keys-v6.json line object action (scale/alpha/hide channels) + dump/v6.json+v6.{mw,col,pres,ch} pres first-present frame",
+   "transform": "enter start frame, fresh v6",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "leaders.json.items[0].enter.frames",
+   "tsv_note": "unit3-build/dump/keys-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/keys-v6.json",
+   "source": "dump/keys-v6.json same channels",
+   "transform": "enter duration frames (fade length)",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "leaders.json.items[1].from.obj",
+   "tsv_note": "unit3-build/dump/dump-v6.json houseboat",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json houseboat",
+   "source": "dump/dump-v6.json objects[] + dump/extras-v6.json tethers{} parent",
+   "transform": "name of houseboat object the line anchors to",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "leaders.json.items[1].from.local",
+   "tsv_note": "unit3-build/dump/dump-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json",
+   "source": "dump/extras-v6.json tethers runs start (world) + dump/v6.json+v6.{mw,col,pres,ch} mw of from.obj at hold frame",
+   "transform": "world attach point -> from.obj local space (inverse mw); constant over life or flag",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "leaders.json.items[1].to.obj",
+   "tsv_note": "unit3-build/dump/dump-v6.json houseboat word",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json houseboat word",
+   "source": "dump/dump-v6.json objects[]",
+   "transform": "name of houseboat word object",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "leaders.json.items[1].to.local",
+   "tsv_note": "unit3-build/dump/dump-v6.json attach point in the word's local space",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json attach point in the word's local space",
+   "source": "dump/extras-v6.json tethers runs end (world) + dump/v6.json+v6.{mw,col,pres,ch} mw of to.obj at hold frame",
+   "transform": "world attach point -> word local space (inverse mw)",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "leaders.json.items[1].colour",
+   "tsv_note": "unit3-build/dump/dump-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json",
+   "source": "dump/dump-v6.json materials[line material].diffuse/nodes + objects[].color; cross-check dump/v6.json+v6.{mw,col,pres,ch} col",
+   "transform": "line colour RGB(A); state which source won if diffuse != object colour",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "leaders.json.items[1].enter.frame",
+   "tsv_note": "unit3-build/dump/keys-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/keys-v6.json",
+   "source": "dump/keys-v6.json line object action (scale/alpha/hide channels) + dump/v6.json+v6.{mw,col,pres,ch} pres first-present frame",
+   "transform": "enter start frame, fresh v6",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "leaders.json.items[1].enter.frames",
+   "tsv_note": "unit3-build/dump/keys-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/keys-v6.json",
+   "source": "dump/keys-v6.json same channels",
+   "transform": "enter duration frames (fade length)",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "leaders.json.items[2].from.obj",
+   "tsv_note": "unit3-build/dump/dump-v6.json carrack",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json carrack",
+   "source": "dump/dump-v6.json objects[] + dump/extras-v6.json tethers{} parent",
+   "transform": "name of carrack object the line anchors to",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "leaders.json.items[2].from.local",
+   "tsv_note": "unit3-build/dump/dump-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json",
+   "source": "dump/extras-v6.json tethers runs start (world) + dump/v6.json+v6.{mw,col,pres,ch} mw of from.obj at hold frame",
+   "transform": "world attach point -> from.obj local space (inverse mw); constant over life or flag",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "leaders.json.items[2].to.obj",
+   "tsv_note": "unit3-build/dump/dump-v6.json carrack word",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json carrack word",
+   "source": "dump/dump-v6.json objects[]",
+   "transform": "name of carrack word object",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "leaders.json.items[2].to.local",
+   "tsv_note": "unit3-build/dump/dump-v6.json attach point in the word's local space",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json attach point in the word's local space",
+   "source": "dump/extras-v6.json tethers runs end (world) + dump/v6.json+v6.{mw,col,pres,ch} mw of to.obj at hold frame",
+   "transform": "world attach point -> word local space (inverse mw)",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "leaders.json.items[2].colour",
+   "tsv_note": "unit3-build/dump/dump-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json",
+   "source": "dump/dump-v6.json materials[line material].diffuse/nodes + objects[].color; cross-check dump/v6.json+v6.{mw,col,pres,ch} col",
+   "transform": "line colour RGB(A); state which source won if diffuse != object colour",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "leaders.json.items[2].enter.frame",
+   "tsv_note": "unit3-build/dump/keys-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/keys-v6.json",
+   "source": "dump/keys-v6.json line object action (scale/alpha/hide channels) + dump/v6.json+v6.{mw,col,pres,ch} pres first-present frame",
+   "transform": "enter start frame, fresh v6",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "leaders.json.items[2].enter.frames",
+   "tsv_note": "unit3-build/dump/keys-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/keys-v6.json",
+   "source": "dump/keys-v6.json same channels",
+   "transform": "enter duration frames (fade length)",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "leaders.json.more_items",
+   "tsv_note": "unit3-build/dump/dump-v6.json every other Leader*|Tether*|*line annotation object (inventory: canoe/kayak tethers f1700-1989 pre-retime): append each as a leader record to items",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json every other Leader*|Tether*|*line annotation object (inventory: canoe/kayak tethers f1700-1989 pre-retime): append each as a leader record to items",
+   "source": "dump/dump-v6.json objects[] Leader*|Tether*|*line census + dump/extras-v6.json tethers{} (every annotation object, missing Tether.A/B named)",
+   "transform": "EXPAND: append each remaining annotation as a full leader record to items (same fields as items[0..2]); inventory canoe/kayak tethers pre-retime f1700-1989 -> fresh frames; census set-equal, none dropped",
+   "proof": "leader_rig validate_leader_spec per record; census count reconciles; check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "leaders.json.print.world_size",
+   "tsv_note": "256x144 px at the hold frame -> W x H from depth/focal",
+   "marker": "TODO_DUMP:256x144 px at the hold frame -> W x H from depth/focal",
+   "source": "DERIVED: 256x144 px at hold frame -> world W x H from depth/focal (camera.json.data lens/sensor + print depth from dump/v6.json+v6.{mw,col,pres,ch} mw)",
+   "transform": "W = 256/1280 * frame width at print depth; H likewise; print is world object, never lens-pinned (P5c/print-world)",
+   "proof": "roundtrip compare vs v6 eval dump (judged, never exempted); contact sheet"
+  },
+  {
+   "path": "leaders.json.print.hold_frame",
+   "tsv_note": "unit3-build/dump/keys-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/keys-v6.json",
+   "source": "dump/keys-v6.json print object channels + dump/v6.json+v6.{mw,col,pres,ch} pres/mw settled span",
+   "transform": "frame where print is at hold size/pose",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "look.json.params",
+   "tsv_note": "unit3-build/dump/keys-v6.json highlight/dim/tint/pulse channels (EARLIER/RECENT tint, SIZE pulses, pulse on 'both')",
+   "marker": "TODO_DUMP:unit3-build/dump/keys-v6.json highlight/dim/tint/pulse channels (EARLIER/RECENT tint, SIZE pulses, pulse on 'both')",
+   "source": "dump/keys-v6.json material node-tree actions (owner map via dump/dump-v6.json materials[].nodes.anim) + dump/v6.json+v6.{mw,col,pres,ch} ch look channels (--look auto discovery)",
+   "transform": "highlight/dim/tint/pulse channels (EARLIER/RECENT tint, SIZE pulses, pulse on both) in Unit 2 look schema",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned; roundtrip compare vs v6 eval dump (judged, never exempted)"
+  },
+  {
+   "path": "render.json.name",
+   "tsv_note": "unit3-build/dump/dump-v6.json scene.name (strips.json names it '03 \u2022 Plane and direction')",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json scene.name (strips.json names it '03 \u2022 Plane and direction')",
+   "source": "dump/dump-v6.json scene.name",
+   "transform": "copy (strips.json calls it 03 \u2022 Plane and direction; dump wins)",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "render.json.frame_end",
+   "tsv_note": "unit3-build/dump/dump-v6.json scene.frame_end (delivered v6 movie 4,084 frames; strips.json score ends 4146 pre-retime)",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json scene.frame_end (delivered v6 movie 4,084 frames; strips.json score ends 4146 pre-retime)",
+   "source": "dump/dump-v6.json frames[1] / scene frame_end",
+   "transform": "must be 4084; if not, STOP: clean bed + chunk map + acceptance all keyed to 4084",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "render.json.v6_view_layers",
+   "tsv_note": "unit3-build/dump/dump-v6.json view_layers",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json view_layers",
+   "source": "dump/dump-v6.json scene.view_layers",
+   "transform": "copy [[name,use],...] (record of divergent v6 setup)",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "render.json.v6_compositor",
+   "tsv_note": "unit3-build/dump/dump-v6.json scene.use_nodes (v6 = fast compositor over cached Cycles plates: divergent, replaced)",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json scene.use_nodes (v6 = fast compositor over cached Cycles plates: divergent, replaced)",
+   "source": "dump/dump-v6.json scene.compositor (use_nodes)",
+   "transform": "copy boolean (divergent fast compositor, replaced by kit)",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "render.json.camera",
+   "tsv_note": "unit3-build/dump/dump-v6.json scene.camera",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json scene.camera",
+   "source": "dump/dump-v6.json scene.camera",
+   "transform": "copy name; equals camera.json.object",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "render.json.world",
+   "tsv_note": "unit3-build/dump/dump-v6.json world {name,color,use_nodes}",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json world {name,color,use_nodes}",
+   "source": "dump/dump-v6.json world {name,color,use_nodes}",
+   "transform": "copy dict",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "render.json.markers",
+   "tsv_note": "unit3-build/dump/dump-v6.json timeline_markers",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json timeline_markers",
+   "source": "dump/dump-v6.json scene.markers",
+   "transform": "copy [[name,frame,camera],...]",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "render.json.v6_cycles",
+   "tsv_note": "unit3-build/dump/dump-v6.json cycles settings (record only)",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json cycles settings (record only)",
+   "source": "dump/dump-v6.json scene.cycles",
+   "transform": "copy dict, record only (GEN uses kit preset)",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "render.json.scene_props.lead_frames",
+   "tsv_note": "unit3-build/dump/dump-v6.json scene custom props",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json scene custom props",
+   "source": "dump/dump-v6.json scene.custom_props",
+   "transform": "copy lead_frames value if present; absent -> declared absent, not invented",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "render.json.scene_props.preceding frames",
+   "tsv_note": "Unit 1 1356 + Unit 2 2748 = 4104; confirm against join",
+   "marker": "TODO_DUMP:Unit 1 1356 + Unit 2 2748 = 4104; confirm against join",
+   "source": "DERIVED arithmetic: Unit 1 1356 + Unit 2 2748 = 4104",
+   "transform": "confirm against joined Units 1-2 deliverable frame count",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "sets.json.groups.rigged_assets.dictionary",
+   "tsv_note": "unit3-build/dump/dump-v6.json is the dictionary in any Unit 3 frame? if yes copy unit2 sets.json dictionary block; else omit",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json is the dictionary in any Unit 3 frame? if yes copy unit2 sets.json dictionary block; else omit",
+   "source": "dump/v6.json+v6.{mw,col,pres,ch} pres dictionary any frame (same evidence as dictionary_rig.present)",
+   "transform": "visible -> copy unit2 sets.json dictionary block; else omit key entirely",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "sets.json.groups.rigid_movers",
+   "tsv_note": "unit3-build/dump/dump-v6.json do sign/tray move in Unit 3? (rest pose = Unit 2 last frame)",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json do sign/tray move in Unit 3? (rest pose = Unit 2 last frame)",
+   "source": "dump/v6.json+v6.{mw,col,pres,ch} mw sign/tray translation over 1..4084",
+   "transform": "do sign/tray move? rest pose = Unit 2 last frame; movers listed with spans or empty",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "sets.json.tray.top_z",
+   "tsv_note": "unit3-build/dump/dump-v6.json evaluated top z of Ceramic tray under the history axis AND under the boats (P2: audit 0.086 gives no dip; local plane differs)",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json evaluated top z of Ceramic tray under the history axis AND under the boats (P2: audit 0.086 gives no dip; local plane differs)",
+   "source": "GEOMETRY GAP: evaluated tray top needs mesh bbox; SDNA parse of v6 .blend (extract_spec.py sdna_objects precedent)/kit blend_census tray mesh max z x dump/v6.json+v6.{mw,col,pres,ch} mw tray matrix, sampled under history axis AND under boats",
+   "transform": "top z at both footprints; if planes differ, declare both (audit 0.086 no-dip is pre-retime, re-measure)",
+   "proof": "arrow_seat seat check both footprints; check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "sets.json.grid.instance.origin",
+   "tsv_note": "unit3-build/dump/dump-v6.json world origin (audit: hub 0.000)",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json world origin (audit: hub 0.000)",
+   "source": "dump/dump-v6.json grid object world_loc + dump/v6.json+v6.{mw,col,pres,ch} mw",
+   "transform": "world origin XYZ (audit hub 0.000, verify)",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "sets.json.grid.instance.size",
+   "tsv_note": "unit3-build/dump/dump-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json",
+   "source": "dump/dump-v6.json grid object scale + dump/v6.json+v6.{mw,col,pres,ch} mw column lengths",
+   "transform": "world size of master grid instance",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "sets.json.grid.instance.appear",
+   "tsv_note": "unit3-build/dump/keys-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/keys-v6.json",
+   "source": "dump/keys-v6.json grid object alpha/scale/hide channels + dump/v6.json+v6.{mw,col,pres,ch} pres",
+   "transform": "appear frame(s), fresh v6",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "sets.json.grid.instance.leave",
+   "tsv_note": "unit3-build/dump/keys-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/keys-v6.json",
+   "source": "dump/keys-v6.json grid channels + dump/v6.json+v6.{mw,col,pres,ch} pres",
+   "transform": "leave frame(s)",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "sets.json.grid.instance.pulses",
+   "tsv_note": "unit3-build/dump/keys-v6.json pulse keys + words",
+   "marker": "TODO_DUMP:unit3-build/dump/keys-v6.json pulse keys + words",
+   "source": "dump/keys-v6.json grid pulse channels + locked transcript words at those frames",
+   "transform": "pulse spans + spoken word per pulse (per-grid timing, Hadi grid concept)",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "sound.json.mix.frames",
+   "tsv_note": "unit3-build/dump/dump-v6.json frame_end; MUST equal the clean bed length: u3-clean-bed.wav is 6,534,400 samples = 4,084 frames at 48 kHz/30 fps (clean-music/logs/plan.json units.3.frames 4084). If the v6 frame_end differs, set plan.json units.3 frames/pauses and rerun clean-music/build_units.py 3, never trim or pad the bed",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json frame_end; MUST equal the clean bed length: u3-clean-bed.wav is 6,534,400 samples = 4,084 frames at 48 kHz/30 fps (clean-music/logs/plan.json units.3.frames 4084). If the v6 frame_end differs, set plan.json units.3 frames/pauses and rerun clean-music/build_units.py 3, never trim or pad the bed",
+   "source": "dump/dump-v6.json frames[1]",
+   "transform": "frame_end; MUST equal clean bed 4084 (6,534,400 samples); mismatch -> rebuild bed via clean-music/build_units.py 3, never trim/pad",
+   "proof": "audio disposition + bed length equality in check_skeleton"
+  },
+  {
+   "path": "sound.json.mix.takes",
+   "tsv_note": "unit1-final/work/snd/03/strips.json is PRE-retime (score to 4146); take starts from the v6 dump's sequencer strips. Takes B021..B036 + B035.1 exist in unit1-final/work/snd/03/",
+   "marker": "TODO_DUMP:unit1-final/work/snd/03/strips.json is PRE-retime (score to 4146); take starts from the v6 dump's sequencer strips. Takes B021..B036 + B035.1 exist in unit1-final/work/snd/03/",
+   "source": "dump/dump-v6.json sequencer[] SOUND strips (name,start,end,src) \u2014 v6 strips post-retime; strips.json is pre-retime, provenance only",
+   "transform": "takes B021..B036 + B035.1 start frames from sequencer; src files in unit1-final/work/snd/03/",
+   "proof": "kit/audio build proof; word-sync vs transcript"
+  },
+  {
+   "path": "sound.json.mix.gain",
+   "tsv_note": "v6 dump sequencer music strip volume (clean bed is built at its final level, expect 1.0)",
+   "marker": "TODO_DUMP:v6 dump sequencer music strip volume (clean bed is built at its final level, expect 1.0)",
+   "source": "dump/dump-v6.json sequencer[] music strip volume",
+   "transform": "copy; expect 1.0 (bed built at final level); !=1.0 is a finding, not a silent fill",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "sound.json.mix.end_fade",
+   "tsv_note": "v6 dump sequencer strip fade",
+   "marker": "TODO_DUMP:v6 dump sequencer strip fade",
+   "source": "SOURCE GAP: dump sequencer has no fade fields (name/type/channel/start/end/src/packed/volume only); SDNA parse of v6 .blend (extract_spec.py sdna_objects precedent) sequencer strip fade_in/fade_out, or add fields to dump_build.py before dump session",
+   "transform": "end fade frames + inclusive/exclusive shape (SPEC-SKELETON-4 flag)",
+   "proof": "audio disposition; joined-audio click/loudness check"
+  },
+  {
+   "path": "sound.json.mix.shutter[0][1]",
+   "tsv_note": "effects sample offset for the B033 photo flash in the v6 dump: (flash start frame - 1) x 1600 + 4,843 samples (clean-music/PLAN.md: same flash-to-sound relation as Unit 3 Cut 13 and u4-effects.json); own effect strip, never inside the music bed",
+   "marker": "TODO_DUMP:effects sample offset for the B033 photo flash in the v6 dump: (flash start frame - 1) x 1600 + 4,843 samples (clean-music/PLAN.md: same flash-to-sound relation as Unit 3 Cut 13 and u4-effects.json); own effect strip, never inside the music bed",
+   "source": "dump/v6.json+v6.{mw,col,pres,ch} pres/mw B033 flash/print first frame + dump/keys-v6.json flash channels",
+   "transform": "sample offset = (flash start frame - 1) x 1600 + 4843 (clean-music/PLAN.md relation); own effect strip, never in bed",
+   "proof": "audio proof; shutter audible at flash frame in draft"
+  },
+  {
+   "path": "u3-hide-render.json.objects",
+   "tsv_note": "unit3-build/dump/dump-v6.json per object presence runs where evaluated world scale <= 1e-3",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json per object presence runs where evaluated world scale <= 1e-3",
+   "source": "dump/v6.json+v6.{mw,col,pres,ch} pres + mw world scale per object per frame",
+   "transform": "presence runs where pres==1 AND world scale > 1e-3 (U2 precedent); per-object run list",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned; roundtrip compare vs v6 eval dump (judged, never exempted)"
+  },
+  {
+   "path": "u3-hide-render.json.always_visible",
+   "tsv_note": "unit3-build/dump/dump-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json",
+   "source": "DERIVED from objects runs above",
+   "transform": "objects present all 4084 frames",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "u3-hide-render.json.always_hidden",
+   "tsv_note": "unit3-build/dump/dump-v6.json",
+   "marker": "TODO_DUMP:unit3-build/dump/dump-v6.json",
+   "source": "DERIVED from objects runs above",
+   "transform": "objects present 0 frames (deletion candidates, cross-check assets classification)",
+   "proof": "check_skeleton.py: marker gone, TSV row deleted, consumer literal pinned"
+  },
+  {
+   "path": "u3-hide-render.json.intended_diff_frames",
+   "tsv_note": "roundtrip",
+   "marker": "TODO_DUMP:roundtrip",
+   "source": "LATER: roundtrip compare",
+   "transform": "frames where GEN intentionally differs (from intended-differences spans, measured)",
+   "proof": "roundtrip compare vs v6 eval dump (judged, never exempted)"
+  }
+ ]
+}
