@@ -1,0 +1,156 @@
+{
+ "dump": "unit4-build/dump-gen-c02/gen",
+ "frames": [
+  651,
+  1328
+ ],
+ "checks": {
+  "L_leaders": {
+   "leaders_drawn": {
+    "Tether.A | B039 | Fine leader galleon": "f681-1298",
+    "Tether.B | B039 | Fine leader galleon": "f681-1298",
+    "B039 | Fine leader galleon": "f681-1298",
+    "Tether.A | B039 | Fine leader yacht": "f681-1298",
+    "Tether.B | B039 | Fine leader yacht": "f681-1298",
+    "B039 | Fine leader yacht": "f681-1298",
+    "Tether.A | B039 | Fine leader runabout": "f681-1298",
+    "Tether.B | B039 | Fine leader runabout": "f681-1298",
+    "B039 | Fine leader runabout": "f681-1298",
+    "Tether.A | B039 | Fine leader canoe": "f681-1298",
+    "Tether.B | B039 | Fine leader canoe": "f681-1298",
+    "B039 | Fine leader canoe": "f681-1298",
+    "Tether.A | B039 | Fine leader kayak": "f681-1298",
+    "Tether.B | B039 | Fine leader kayak": "f681-1298",
+    "B039 | Fine leader kayak": "f681-1298",
+    "Tether.A | B039 | Fine leader coracle": "f681-1298",
+    "Tether.B | B039 | Fine leader coracle": "f681-1298",
+    "B039 | Fine leader coracle": "f681-1298",
+    "Tether.A | B039 | Fine leader longship": "f681-1298",
+    "Tether.B | B039 | Fine leader longship": "f681-1298",
+    "B039 | Fine leader longship": "f681-1298",
+    "Tether.A | B039 | Fine leader trireme": "f681-1298",
+    "Tether.B | B039 | Fine leader trireme": "f681-1298",
+    "B039 | Fine leader trireme": "f681-1298",
+    "Tether.A | B039 | Fine leader carrack": "f681-1298",
+    "Tether.B | B039 | Fine leader carrack": "f681-1298",
+    "B039 | Fine leader carrack": "f681-1298",
+    "Tether.A | B039 | Fine leader hovercraft": "f681-1298",
+    "Tether.B | B039 | Fine leader hovercraft": "f681-1298",
+    "B039 | Fine leader hovercraft": "f681-1298",
+    "Tether.A | B039 | Fine leader houseboat": "f681-1298",
+    "Tether.B | B039 | Fine leader houseboat": "f681-1298",
+    "B039 | Fine leader houseboat": "f681-1298",
+    "Tether.A | B039 | Fine leader speedboat": "f681-1298",
+    "Tether.B | B039 | Fine leader speedboat": "f681-1298",
+    "B039 | Fine leader speedboat": "f681-1298",
+    "Tether.A | B039 | Fine leader cutter": "f681-1298",
+    "Tether.B | B039 | Fine leader cutter": "f681-1298",
+    "B039 | Fine leader cutter": "f681-1298"
+   },
+   "word_labels_drawn_min_max_in_C2": [
+    13,
+    13
+   ],
+   "pass": true
+  },
+  "F_focus_rings": {
+   "Focus ring": "",
+   "Focus ring.001": "",
+   "Focus ring.002": "",
+   "Focus ring.003": "",
+   "Focus ring#2": "",
+   "Focus ring.001#2": "",
+   "Focus ring.002#2": "",
+   "Focus ring.003#2": "",
+   "pass": true
+  },
+  "Z_spindle_drawn_C2": {
+   "drawn": {
+    "Spindle | inlay": "f681-1298"
+   },
+   "pass": true,
+   "note": "Z introduced B036 f58; drawn in C2 is story-order correct"
+  },
+  "H_b023_hidden": {
+   "objects": 10,
+   "drawn": {},
+   "pass": true
+  },
+  "NE4_tag_peaks": {
+   "Tag | SIZE": {
+    "peak_frame": 1104,
+    "scale_ratio_vs_base": 1.12,
+    "argmax_in_window": 1104,
+    "drawn_at_peak": true,
+    "pass": true
+   },
+   "Tag | EARLIER": {
+    "peak_frame": 1118,
+    "scale_ratio_vs_base": 1.12,
+    "argmax_in_window": 1118,
+    "drawn_at_peak": true,
+    "pass": true
+   },
+   "Tag | RECENT": {
+    "peak_frame": 1118,
+    "scale_ratio_vs_base": 1.12,
+    "argmax_in_window": 1118,
+    "drawn_at_peak": true,
+    "pass": true
+   }
+  },
+  "speed_glow": {
+   "values_f1135_1139_1140_1141_1147": [
+    0.1274,
+    1.5724,
+    1.5724,
+    1.5724,
+    0.1274
+   ],
+   "pass": true,
+   "note": "existing glow, no added pulse; strength Hadi call"
+  },
+  "glow_C6_bounce": {
+   "Map | houseboat | line | glow C6": {
+    "peak_in_1059_1073": NaN,
+    "argmax": 1059,
+    "values_1059_1066_1073": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "pass": false
+   },
+   "Map | cutter | line | glow C6": {
+    "peak_in_1059_1073": 3.0008,
+    "argmax": 1064,
+    "values_1059_1066_1073": [
+     0.4397,
+     3.0008,
+     0.4397
+    ],
+    "pass": true
+   }
+  },
+  "cutter_hold_step": {
+   "objects": {
+    "Map | cutter | line": {
+     "col_f1298": 0.2346,
+     "col_f1299": 0.4397
+    },
+    "Map | cutter | edge": {
+     "col_f1298": 0.2346,
+     "col_f1299": 0.4397
+    },
+    "Map | cutter | tablet": {
+     "col_f1298": 0.5486,
+     "col_f1299": 0.9131
+    }
+   },
+   "step_at_1298_1299_declared": true,
+   "pass": true,
+   "note": "declared plan->v3 focus step at C2/C3 join; dim-in-C3 question for Hadi/U4-GEN-C3"
+  }
+ },
+ "overall": "FAIL"
+}

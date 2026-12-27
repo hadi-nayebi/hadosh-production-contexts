@@ -1,0 +1,9 @@
+cpulock: normal waited 17.2s
+G0 PASS provenance: depsgraph, nothing unevaluated, 678 frames x 1366 keys
+G8 FAIL Origin grid | Grid • size and history never drawn in f681-1298
+G9 FAIL hub [0.1, -0.58, 0.1442]; arrows drawn in f681-1298 but the grid is never drawn there
+G10 PASS subject window f-47-70 outside judged range f681-1298: no subject here
+G11 FAIL card clearance: 13 covers x 26 points, 325 pairs judged; FAIL 2 failing pairs: Rim | houseboat vs Head | trireme settled -21.5 px at f681; Rim | houseboat vs Head | carrack settled -20.3 px at f681
+ZAX PASS z_axis false, intro f58; kit Z none in dump; story Z Spindle | inlay; first drawn f681
+FONT PASS desk words omitted by spec; dump carries no desk-word objects, no desk_words library
+OVERALL FAIL

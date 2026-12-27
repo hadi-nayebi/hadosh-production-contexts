@@ -1,0 +1,65 @@
+{
+ "job": "U4-GATE",
+ "verdict": "FAIL",
+ "rows": [
+  {
+   "code": "G0",
+   "ok": true,
+   "msg": "provenance: depsgraph, nothing unevaluated, 678 frames x 1366 keys"
+  },
+  {
+   "code": "G8",
+   "ok": false,
+   "msg": "Origin grid | Grid \u2022 size and history never drawn in f681-1298"
+  },
+  {
+   "code": "G9",
+   "ok": false,
+   "msg": "hub [0.1, -0.58, 0.1442]; arrows drawn in f681-1298 but the grid is never drawn there"
+  },
+  {
+   "code": "G10",
+   "ok": true,
+   "msg": "subject window f-47-70 outside judged range f681-1298: no subject here"
+  },
+  {
+   "code": "G11",
+   "ok": false,
+   "msg": "card clearance: 13 covers x 26 points, 325 pairs judged; FAIL 2 failing pairs: Rim | houseboat vs Head | trireme settled -21.5 px at f681; Rim | houseboat vs Head | carrack settled -20.3 px at f681"
+  },
+  {
+   "code": "ZAX",
+   "ok": true,
+   "msg": "z_axis false, intro f58; kit Z none in dump; story Z Spindle | inlay; first drawn f681"
+  },
+  {
+   "code": "FONT",
+   "ok": true,
+   "msg": "desk words omitted by spec; dump carries no desk-word objects, no desk_words library"
+  }
+ ],
+ "flags": [],
+ "g11": {
+  "failing": [
+   {
+    "card": "Rim | houseboat",
+    "point": "Head | trireme",
+    "settled": {
+     "gap_px": -21.497,
+     "frame": 681
+    },
+    "moving": null
+   },
+   {
+    "card": "Rim | houseboat",
+    "point": "Head | carrack",
+    "settled": {
+     "gap_px": -20.285,
+     "frame": 681
+    },
+    "moving": null
+   }
+  ],
+  "flagged": []
+ }
+}

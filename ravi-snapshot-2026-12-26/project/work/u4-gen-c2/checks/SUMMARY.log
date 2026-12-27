@@ -1,0 +1,14 @@
+PROMOTE spec-c2 to live backup work/u4-gen-c2/spec-before-promote dryrun live PASS 681-1298 PASS 1-680
+PREFLIGHT FAULTS total 0 groups 183
+BUILD c02 rc 0 sha256 ab774922b49447a4b9bf82ace2fadfb80e1ea705d5abc0d8728b618dff6adce1 dump 651-1328 rc 0
+BUILD c01-ne1 rc 0 sha256 dcb322350550966f4eed4846a12348a8023023374460550221d77f78bbc7395a dump 1-710 rc 0
+RETIME 1962 to 1950 curve_mismatches 0 pauses [[119,-9],[1290,-3]] records c01 c02 written
+FILM C2 FAIL houseboat glow NaN leaders 13 words NE4 peaks 1104 1118 speed glow 1139-1141 cutter step 1298 1299
+FILM C1 PASS refv5 PASS
+GATE C2 FAIL G8 G9 G11 2 pairs f681
+COMPARE FAIL fails 52062 camera worst 0.003907632676967976 no crash no pin
+DRAFT c02 rendered 206 draft-frames PASS c01 rendered 224 draft-frames PASS
+CHUNK c02 frames 615 sha256 e53b18a19a5584bf1add81f81550075476a4785d117406d355ea0118f0230159
+JOINED c02 frames 9474 sha256 0fe57aa309bcd7b32373a86c6276d67373d71b5cfd60a86f683d649371322763
+CHUNK c01 frames 671 sha256 7e50fc5047f7ed8b325b78a8b790a7e181f0404970ccff8e0475752854690ba5
+JOINED c01 frames 8859 sha256 1cc38fd71f1224e0154c64ec2c3546fc9b439c498a2d4df2e10ddcf0f8c33fee

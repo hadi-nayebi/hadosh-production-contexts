@@ -1,0 +1,1257 @@
+{
+ "job": "U4-COMPARE",
+ "verdict": "FAIL",
+ "n_fails": 52062,
+ "fails_by_kind": {
+  "boat-shaft-geometry": 8814,
+  "head-geometry": 8814,
+  "head-geometry-refused": 1,
+  "look-channel": 108,
+  "look-channel-missing": 150,
+  "matrix": 27416,
+  "missing-in-gen": 13,
+  "presence": 6746
+ },
+ "frames": [
+  651,
+  1328
+ ],
+ "gen_sha256": "ab774922b49447a4b9bf82ace2fadfb80e1ea705d5abc0d8728b618dff6adce1",
+ "ref_source_sha256": "e6ecc3aafe98557c0d0aa69472a14cc98b487729cd687cd3354fb0f38dc24901",
+ "judged": {
+  "matrix": 551332,
+  "presence": 614946,
+  "colour": 568962,
+  "head_geometry": 8816,
+  "camera_px": 13757,
+  "presence_readable": 1674660,
+  "sign": 6102,
+  "finite": 1169078,
+  "removed": 1,
+  "judged_difference": 0,
+  "boat_arrow": 8814,
+  "channels": 238656,
+  "look": 269166,
+  "camera_lens": 2712
+ },
+ "declared_unjudged": {
+  "entries": [
+   "emphasis-on-word",
+   "exit-shrink-14f",
+   "text-face-constraint",
+   "leader-only-when-needed",
+   "retime-pending",
+   "unit-opening-lead",
+   "model-paint-exempt",
+   "question-stillness-b041"
+  ],
+  "channel_owner_missing": 0,
+  "look_absent_gen": 6,
+  "look_unmapped_gen": 13,
+  "look_unmapped_ref": 134,
+  "sz_fade_gen": 13
+ },
+ "camera_worst_px": 0.003907632676967976,
+ "fails": [
+  [
+   1327,
+   "Size | Arrow",
+   "head-geometry-refused",
+   "declared head 'Size | Arrow' has GEN name 'Size | Arrow': not 'Arrowhead | '<boat|rod>, so no head judge applies; declare its geometry or a built name (entry arrow-world-size); drawn on 2 frame(s) in range, geometry not judged until declared"
+  ],
+  [
+   708,
+   "Photo | rim",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   709,
+   "Photo | rim",
+   "matrix",
+   "err 6.525e+00"
+  ],
+  [
+   710,
+   "Photo | rim",
+   "matrix",
+   "err 6.527e+00"
+  ],
+  [
+   711,
+   "Photo | rim",
+   "matrix",
+   "err 6.529e+00"
+  ],
+  [
+   712,
+   "Photo | rim",
+   "matrix",
+   "err 6.532e+00"
+  ],
+  [
+   713,
+   "Photo | rim",
+   "matrix",
+   "err 6.536e+00"
+  ],
+  [
+   714,
+   "Photo | rim",
+   "matrix",
+   "err 6.538e+00"
+  ],
+  [
+   715,
+   "Photo | rim",
+   "matrix",
+   "err 6.541e+00"
+  ],
+  [
+   716,
+   "Photo | rim",
+   "matrix",
+   "err 6.543e+00"
+  ],
+  [
+   717,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   718,
+   "Photo | rim",
+   "matrix",
+   "err 6.545e+00"
+  ],
+  [
+   719,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   720,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   721,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   722,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   723,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   724,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   725,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   726,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   727,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   728,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   729,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   730,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   731,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   732,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   733,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   734,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   735,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   736,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   737,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   738,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   739,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   740,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   741,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   742,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   743,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   744,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   745,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   746,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   747,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   748,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   749,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   750,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   751,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   752,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   753,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   754,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   755,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   756,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   757,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   758,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   759,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   760,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   761,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   762,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   763,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   764,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   765,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   766,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   767,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   768,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   769,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   770,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   771,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   772,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   773,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   774,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   775,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   776,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   777,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   778,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   779,
+   "Photo | rim",
+   "matrix",
+   "err 6.544e+00"
+  ],
+  [
+   780,
+   "Photo | rim",
+   "matrix",
+   "err 6.543e+00"
+  ],
+  [
+   781,
+   "Photo | rim",
+   "matrix",
+   "err 6.542e+00"
+  ],
+  [
+   782,
+   "Photo | rim",
+   "matrix",
+   "err 6.540e+00"
+  ],
+  [
+   783,
+   "Photo | rim",
+   "matrix",
+   "err 6.538e+00"
+  ],
+  [
+   784,
+   "Photo | rim",
+   "matrix",
+   "err 6.536e+00"
+  ],
+  [
+   785,
+   "Photo | rim",
+   "matrix",
+   "err 6.533e+00"
+  ],
+  [
+   786,
+   "Photo | rim",
+   "matrix",
+   "err 6.531e+00"
+  ],
+  [
+   787,
+   "Photo | rim",
+   "matrix",
+   "err 6.529e+00"
+  ],
+  [
+   788,
+   "Photo | rim",
+   "matrix",
+   "err 6.527e+00"
+  ],
+  [
+   789,
+   "Photo | rim",
+   "matrix",
+   "err 6.525e+00"
+  ],
+  [
+   790,
+   "Photo | rim",
+   "matrix",
+   "err 6.524e+00"
+  ],
+  [
+   791,
+   "Photo | rim",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   708,
+   "Photo | paper",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   709,
+   "Photo | paper",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   710,
+   "Photo | paper",
+   "matrix",
+   "err 6.524e+00"
+  ],
+  [
+   711,
+   "Photo | paper",
+   "matrix",
+   "err 6.525e+00"
+  ],
+  [
+   712,
+   "Photo | paper",
+   "matrix",
+   "err 6.526e+00"
+  ],
+  [
+   713,
+   "Photo | paper",
+   "matrix",
+   "err 6.527e+00"
+  ],
+  [
+   714,
+   "Photo | paper",
+   "matrix",
+   "err 6.528e+00"
+  ],
+  [
+   715,
+   "Photo | paper",
+   "matrix",
+   "err 6.529e+00"
+  ],
+  [
+   716,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   717,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   718,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   719,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   720,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   721,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   722,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   723,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   724,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   725,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   726,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   727,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   728,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   729,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   730,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   731,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   732,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   733,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   734,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   735,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   736,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   737,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   738,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   739,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   740,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   741,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   742,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   743,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   744,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   745,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   746,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   747,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   748,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   749,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   750,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   751,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   752,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   753,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   754,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   755,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   756,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   757,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   758,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   759,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   760,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   761,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   762,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   763,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   764,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   765,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   766,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   767,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   768,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   769,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   770,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   771,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   772,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   773,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   774,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   775,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   776,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   777,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   778,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   779,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   780,
+   "Photo | paper",
+   "matrix",
+   "err 6.530e+00"
+  ],
+  [
+   781,
+   "Photo | paper",
+   "matrix",
+   "err 6.529e+00"
+  ],
+  [
+   782,
+   "Photo | paper",
+   "matrix",
+   "err 6.529e+00"
+  ],
+  [
+   783,
+   "Photo | paper",
+   "matrix",
+   "err 6.528e+00"
+  ],
+  [
+   784,
+   "Photo | paper",
+   "matrix",
+   "err 6.527e+00"
+  ],
+  [
+   785,
+   "Photo | paper",
+   "matrix",
+   "err 6.526e+00"
+  ],
+  [
+   786,
+   "Photo | paper",
+   "matrix",
+   "err 6.526e+00"
+  ],
+  [
+   787,
+   "Photo | paper",
+   "matrix",
+   "err 6.525e+00"
+  ],
+  [
+   788,
+   "Photo | paper",
+   "matrix",
+   "err 6.524e+00"
+  ],
+  [
+   789,
+   "Photo | paper",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   790,
+   "Photo | paper",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   791,
+   "Photo | paper",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   708,
+   "Photo | Full frame",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   709,
+   "Photo | Full frame",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   710,
+   "Photo | Full frame",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   711,
+   "Photo | Full frame",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   712,
+   "Photo | Full frame",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   713,
+   "Photo | Full frame",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   714,
+   "Photo | Full frame",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   715,
+   "Photo | Full frame",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   716,
+   "Photo | Full frame",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   717,
+   "Photo | Full frame",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   718,
+   "Photo | Full frame",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   719,
+   "Photo | Full frame",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   720,
+   "Photo | Full frame",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   721,
+   "Photo | Full frame",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   722,
+   "Photo | Full frame",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   723,
+   "Photo | Full frame",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   724,
+   "Photo | Full frame",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   725,
+   "Photo | Full frame",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   726,
+   "Photo | Full frame",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   727,
+   "Photo | Full frame",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   728,
+   "Photo | Full frame",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   729,
+   "Photo | Full frame",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   730,
+   "Photo | Full frame",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   731,
+   "Photo | Full frame",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   732,
+   "Photo | Full frame",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   733,
+   "Photo | Full frame",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   734,
+   "Photo | Full frame",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   735,
+   "Photo | Full frame",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   736,
+   "Photo | Full frame",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   737,
+   "Photo | Full frame",
+   "matrix",
+   "err 6.523e+00"
+  ],
+  [
+   738,
+   "Photo | Full frame",
+   "matrix",
+   "err 6.523e+00"
+  ]
+ ]
+}

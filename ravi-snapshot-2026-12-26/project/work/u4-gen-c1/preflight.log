@@ -1,0 +1,34 @@
+PREFLIGHT scoped /home/hatch/workspace/projects/section-zero-blender/unit4-build/spec-chunk-0001-0680 1 680
+BUILD L0 render ok 1 1962
+BUILD L1 sets ok: static Workshop set movers [] rigged True
+BUILD L2 assets ok 9 groups; procedural 0 ; animated root U4 | props
+BUILD L3 desk words omitted by spec decision
+BUILD L2c arrow materials: declared 109 already in shot 80 linked 29
+BUILD L2c arrows ok: hub (0.1, -0.58, 0.1442) arrows 15 leaders 16
+BUILD L4 static values proven in their libraries (not editable in the shot): 132
+BUILD L4 anim ok 554 channels
+BUILD L4b hide ok: keyed 413 carriers; driven in asset 0 ; dropped (replaced) 0
+PREFLIGHT prefix ok (L0-L4b)
+PREFLIGHT L5_look groups 183 faults 1
+BUILD L5b fades ok [] materials {}
+PREFLIGHT L5b_fades ok
+BUILD L6 camera rig ok
+PREFLIGHT L6_camera ok
+BUILD L6b rigs ok []
+PREFLIGHT L6b_rigs ok
+BUILD L6d camera children ok ['B040', 'Flash'] arrow children []
+PREFLIGHT L6d_camera_children ok
+BUILD L6e facing: no facing layer declared
+PREFLIGHT L6e_facing ok
+BUILD L6c grid ok: Origin grid | Grid • size and history on Hub | tray
+PREFLIGHT L6c_grid ok
+BUILD L7 sound ok 0 strips
+PREFLIGHT L7_sound ok
+BUILD VERIFY camera rig max pos err 3.63e-05 max rot err 5.94e-05 rad
+PREFLIGHT verify FAULT KeyError 'Grid • size and history'
+PREFLIGHT FAULTS total 2
+FAULT ["L5_look", "B048 | Glow in deep teal", "Mix (Legacy)", 0, "material matches 2"]
+FAULT ["verify", "", "", "", "KeyError: 'Grid \u2022 size and history'"]
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+
+Blender quit
