@@ -1,0 +1,6 @@
+cpulock: normal waited 394.2s
+probe rc=0 105 PASS 
+verdict_per_job rc=1 FAILED 2
+FAIL precedence/shape: valid finished_at + garbage finished -> accepted  future timestamp: R: finished='soon' is not a timestamp (unparseable timestamp); refusing to set it
+FAIL precedence/shape: False finished_at + valid finished -> accepted  future timestamp: R: finished_at=False is not a timestamp (boolean is not a timestamp); refusing to set it
+FAILED 2

@@ -1,0 +1,19 @@
+FAIL audit/review-only named, not improving: improving []
+PASS build-bearing window improving unchanged: improving []
+PASS 1 build boundary improving: improving []
+PASS empty window not audit-only: ['video jobs/hour not >10% up and lead time not >10% down', 'video jobs/hour fell 10->0 (-100%)']
+FAIL other-only no-build named: improving []
+FAIL hostile build str fails closed: improving []
+FAIL hostile build bool fails closed: improving []
+FAIL hostile build NaN fails closed: improving []
+FAIL hostile build>done fails closed: improving []
+FAIL hostile split sum!=done fails closed: improving []
+FAIL hostile split not dict fails closed: improving []
+FAIL hostile split missing key fails closed: improving []
+FAIL hostile split extra key fails closed: improving []
+FAIL hostile build huge fails closed: improving []
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/work/sys-throughput-video-build-split/probe.py", line 59, in <module>
+    chk(m["video_done"] == 10 and m["video_done_by_type"] == {"build": 1, "research": 1, "review": 1, "other": 7}
+                                  ~^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'video_done_by_type'

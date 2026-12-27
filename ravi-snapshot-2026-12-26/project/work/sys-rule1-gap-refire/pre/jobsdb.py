@@ -1,0 +1,2094 @@
+#!/usr/bin/env python3
+"""Locked, atomic access to the job register jobs.json (JOBS-LOCK, Dec 24 2026).
+
+Why: two workers saved jobs.json at the same moment (23:49) and corrupted it.
+Method: POSIX advisory lock (fcntl.flock) on a sidecar lock file serialises
+read-modify-write; the write goes to a temp file in the same directory, is
+fsync'd, then os.replace()s the original (atomic rename on POSIX), so readers
+never see a half-written file. Standard pattern: Python docs fcntl.flock,
+os.replace ("the renaming will be an atomic operation (POSIX requirement)").
+
+Python:
+    import jobsdb
+    jobsdb.update(lambda d: ...mutate d in place or return new d...)
+    d = jobsdb.read()            # shared lock, consistent snapshot
+CLI:
+    python3 jobsdb.py set JOB key=value [key=value ...]   (value parsed as JSON if it parses, else string)
+    python3 jobsdb.py add-json FILE   (FILE: one job dict, a list of jobs, or {"jobs":[...],"requests":[...]};
+                                      an existing id is updated (merged), a new id appended)
+    python3 jobsdb.py check
+"""
+import fcntl, json, os, sys, tempfile, time
+
+OPS = os.path.dirname(os.path.abspath(__file__))
+PATH = os.environ.get("JOBSDB_PATH", os.path.join(OPS, "jobs.json"))
+LOCK_WAIT = float(os.environ.get("JOBSDB_LOCK_WAIT", "30"))
+
+
+class LockTimeout(RuntimeError):
+    pass
+
+
+def _lock(path, exclusive):
+    fd = os.open(path + ".lock", os.O_RDWR | os.O_CREAT, 0o660)
+    mode = (fcntl.LOCK_EX if exclusive else fcntl.LOCK_SH) | fcntl.LOCK_NB
+    deadline = time.monotonic() + LOCK_WAIT
+    while True:  # bounded: gives up at LOCK_WAIT seconds
+        try:
+            fcntl.flock(fd, mode)
+            return fd
+        except BlockingIOError:
+            if time.monotonic() >= deadline:
+                os.close(fd)
+                raise LockTimeout(f"jobsdb: lock on {path}.lock not acquired in {LOCK_WAIT:.0f} s")
+            time.sleep(0.05)
+
+
+def _unlock(fd):
+    fcntl.flock(fd, fcntl.LOCK_UN)
+    os.close(fd)
+
+
+# Fixed status vocabulary (AUDIT-FIXES-1, Dec 25 2026, audit item B3/#9).
+# scheduled = waits only on dependencies, inside focus; held = out of focus or
+# waiting its unit's turn (reason in `hold`); running = live worker or
+# worker "ravi-slot" + log; code-done = built, awaiting right-way review;
+# done = finished and (for build jobs) reviewed right way; superseded = replaced.
+STATUSES = ("scheduled", "held", "running", "code-done", "done", "superseded",
+            "waiting_blender_admission")
+# Fixed type / admission_role vocabulary (SYS-VOCAB-CLOSE, Dec 25 2026,
+# rescope of REV-SYS-CI-GREEN-U3-3): three rounds of test_drift spelling
+# lists kept missing the next free-text word ('draft' typed on a gate id,
+# admission_role 'film-gate' / 'film_gate_maybe' counted as film proof by
+# a loosened classifier). Closing the vocabulary here, at the write edge,
+# makes the test enumeration complete over every value the register can
+# hold. Exact spellings only: no case/space/separator variants, no lists.
+# A job with no `type` key at all stays valid (history/fixtures; a
+# typeless gate-shaped id classifies as neither in drift_check, so it is
+# not a proof hole) -- but a present type must be one of these, and a
+# present admission_role (None included) must be render or film_gate.
+TYPES = ("build", "ops", "research", "publish", "review", "research+build")
+ADMISSION_ROLES = ("render", "film_gate")
+# Lane vocabulary (SYS-STARTED-KIND-AT-LAUNCH, Dec 26 2026): kind is
+# exactly video (makes/checks film) or system (improves production);
+# focus.job_kind honours only these two spellings and silently infers
+# for anything else, so a present kind outside the pair is refused at
+# the write edge like type. Absent kind stays valid on scheduled/held
+# history; entering running/code-done/done requires it (below).
+KINDS = ("video", "system")
+SKILL_ROOT = "~/workspace/custom-skills/"
+
+
+TIME_FIELDS = ("started_at", "finished_at", "started", "finished", "queued_at", "closed_at",
+               "created_at", "created", "registered_at", "slot_acquired")
+
+
+def norm_time(v):
+    """One timestamp form on write (REV-ROLES defect 3): ISO 8601 with seconds and
+    the America/New_York offset, e.g. 2026-12-25T01:45:00-05:00. Accepts every
+    shape the register held (fractional seconds, Z, +00:00, ' EST', space
+    separator, naive = EST). Unparseable values are returned unchanged."""
+    import datetime as _dt, re as _re
+    from zoneinfo import ZoneInfo
+    tz = ZoneInfo("America/New_York")
+    if not isinstance(v, str) or not v.strip():
+        return v
+    s = v.strip()
+    if s.endswith((" EST", " EDT")):
+        s = s[:-4]
+    try:
+        x = _dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
+    except ValueError:
+        return v
+    if x.tzinfo is None:
+        x = x.replace(tzinfo=tz)
+    return x.astimezone(tz).replace(microsecond=0).isoformat()
+
+
+FUTURE_SKEW_S = 300  # clock-skew allowance: stamps <=5 min ahead pass
+
+
+def _stamp_epoch(v):
+    """Epoch seconds for a timestamp value in any register shape (ISO
+    string, epoch int/float), or None when absent/empty. Raises ValueError
+    for a present value that is not a finite time (garbage, bool, NaN)."""
+    import math as _math
+    if v is None or (isinstance(v, str) and not v.strip()):
+        return None
+    if isinstance(v, bool):
+        raise ValueError("boolean is not a timestamp")
+    if isinstance(v, (int, float)):
+        try:
+            finite = _math.isfinite(v)
+        except OverflowError:
+            raise ValueError("epoch out of range")
+        if not finite:
+            raise ValueError("non-finite epoch")
+        return float(v)
+    x = _parse_time(v)
+    if x is None and isinstance(v, str):
+        # Shapes _finish_time/throughput accept as a finish instant
+        # (epoch string, 'YYYY-MM-DD HH:MM UTC'): the gate must parse
+        # what the consumer parses, or it names a readable stamp garbage
+        # (SYS-TIMESTAMP-ORDER-GATE, Dec 25 2026).
+        import datetime as _dt, re as _re
+        s = v.strip()
+        if _re.fullmatch(r"\d{9,11}(\.\d+)?", s):
+            return float(s)
+        for fmt in ("%Y-%m-%d %H:%M %Z", "%Y-%m-%dT%H:%M:%S.%f%z"):
+            try:
+                x = _dt.datetime.strptime(s, fmt)
+                break
+            except ValueError:
+                pass
+        if x is not None and x.tzinfo is None:
+            from zoneinfo import ZoneInfo
+            x = x.replace(tzinfo=ZoneInfo("America/New_York"))
+    if x is None:
+        raise ValueError("unparseable timestamp")
+    return x.timestamp()
+
+
+def future_stamp_problems(before_jobs, after_jobs, now_epoch=None):
+    """Refused: a NEW or CHANGED timestamp more than FUTURE_SKEW_S in the
+    future, or a present-but-unparseable one being set (SYS-FUTURE-
+    TIMESTAMP-GATE, Dec 25 2026: UTC clock time stamped with a -05:00
+    offset put finished_at hours ahead -- REV-DRAFT-PRESET-4 22:01 written
+    at 17:42 -- inflating system minutes and making dependents read ready
+    early). Every TIME_FIELDS field is guarded: throughput reads
+    started_at|started and finished_at|finished|closed_at, and `created`
+    carries the same bug live, so guarding only started_at/finished_at
+    leaves the spelling evasion open. History-safe: a pre-existing future
+    stamp at the same instant (any spelling) is not refused and never
+    rewritten; future_stamps() names it for `jobsdb check`. Comparison is
+    by instant, so normalize() respelling a stamp is not a change."""
+    import time as _time
+    now = _time.time() if now_epoch is None else now_epoch
+    prev = {j.get("id"): j for j in before_jobs if isinstance(j, dict)}
+    out = []
+    for j in after_jobs:
+        if not isinstance(j, dict):
+            continue
+        p = prev.get(j.get("id")) or {}
+        for k in TIME_FIELDS:
+            if k not in j:
+                continue
+            try:
+                after = _stamp_epoch(j[k])
+            except ValueError as e:
+                try:
+                    before = _stamp_epoch(p.get(k))
+                except ValueError:
+                    before = "garbage"
+                if before != "garbage" or p.get(k) != j[k]:
+                    out.append(f"{j.get('id')}: {k}={j[k]!r} is not a "
+                               f"timestamp ({e}); refusing to set it")
+                continue
+            if after is None:
+                continue
+            try:
+                before = _stamp_epoch(p.get(k))
+            except ValueError:
+                before = None
+            if before is not None and abs(before - after) < 1:
+                continue  # same instant already recorded: history
+            if after > now + FUTURE_SKEW_S:
+                out.append(f"{j.get('id')}: {k}={j[k]!r} is "
+                           f"{(after - now) / 60:.0f} min in the future "
+                           f"(allowance {FUTURE_SKEW_S // 60} min); stamps "
+                           f"are America/New_York, not UTC with a -05:00 label")
+    return out
+
+
+def future_stamps(d, now_epoch=None):
+    """Pre-existing future stamps in the register, named for `jobsdb
+    check` (report only: history is never rewritten, and check does not
+    fail on them -- a failing check would gate every worker's register
+    verification while the stamps age into the past)."""
+    import time as _time
+    now = _time.time() if now_epoch is None else now_epoch
+    out = []
+    for j in d.get("jobs", []):
+        if not isinstance(j, dict):
+            continue
+        for k in TIME_FIELDS:
+            if k not in j:
+                continue
+            try:
+                t = _stamp_epoch(j[k])
+            except ValueError:
+                continue
+            if t is not None and t > now + FUTURE_SKEW_S:
+                out.append(f"{j.get('id')}: {k}={j[k]!r} "
+                           f"({(t - now) / 60:.0f} min in the future)")
+    return out
+
+
+# Split timestamp spellings (SYS-TIMESTAMP-ORDER-GATE, Dec 25 2026):
+# started/finished are the legacy spellings of started_at/finished_at.
+# Consumers disagree on precedence (throughput reads finished_at first,
+# _REVIEW_TIME_FIELDS reads finished first), so two spellings carrying
+# different instants give two consumers two different durations, and a
+# finished earlier than started reads as a negative duration in every
+# windowed metric. normalize() canonicalises agreeing spellings to the
+# _at field on every write (instants unchanged, like the estimate_min
+# migration); disagreeing or unparseable pairs are left exactly as
+# recorded. Refusal is transition-based, like the future-stamp gate:
+# only a write that adds/changes/removes a start or finish instant is
+# judged, so pre-existing bad pairs never block an unrelated edit --
+# timestamp_order_issues() names them for `jobsdb check`, never rewrites.
+_SPELLING_PAIRS = (("started", "started_at"), ("finished", "finished_at"))
+
+
+def _concept_values(j, fields):
+    """({field: epoch}, {field: raw garbage}) for present non-empty fields."""
+    vals, garbage = {}, {}
+    for k in fields:
+        if k not in j:
+            continue
+        if type(j[k]) in (int, float) and j[k] == 0:
+            continue  # falsy: consumers' `or` chains fall through to the
+            # other spelling, so 0 records no instant (test_verdict_per_job)
+        try:
+            t = _stamp_epoch(j[k])
+        except ValueError:
+            garbage[k] = j[k]
+            continue
+        if t is not None:
+            vals[k] = t
+    return vals, garbage
+
+
+def _concept_key(j, fields):
+    vals, garbage = _concept_values(j, fields)
+    return (frozenset(vals.values()),
+            frozenset((k, repr(v)) for k, v in garbage.items()))
+
+
+def _order_issues_for(j):
+    """Disagreeing spellings / finished-before-started on one job, named.
+    closed_at counts as the finish only when no finished spelling is
+    present -- that is exactly when throughput reads it as the finish;
+    beside a finished_at it may legitimately differ (closed later)."""
+    out = []
+    starts, s_garbage = _concept_values(j, ("started", "started_at"))
+    finishes, f_garbage = _concept_values(j, ("finished", "finished_at"))
+    for k, v in sorted({**s_garbage, **f_garbage}.items()):
+        out.append(f"{j.get('id')}: {k}={v!r} is not a timestamp; "
+                   f"start/finish order cannot be judged")
+    for label, vals in (("start", starts), ("finish", finishes)):
+        if len(set(vals.values())) > 1:
+            named = ", ".join(f"{k}={j[k]!r}" for k in sorted(vals))
+            out.append(f"{j.get('id')}: {label} spellings disagree ({named}); "
+                       f"consumers read different instants")
+    start = next(iter(set(starts.values())), None) \
+        if len(set(starts.values())) == 1 else None
+    finish = next(iter(set(finishes.values())), None) \
+        if len(set(finishes.values())) == 1 else None
+    finish_field = "finished_at" if "finished_at" in finishes else "finished"
+    if finish is None and not finishes and not f_garbage:
+        closed, c_garbage = _concept_values(j, ("closed_at",))
+        if closed:
+            finish = next(iter(closed.values()))
+            finish_field = "closed_at"
+    if start is not None and finish is not None and finish < start:
+        out.append(f"{j.get('id')}: {finish_field}={j[finish_field]!r} is "
+                   f"{(start - finish) / 60:.1f} min before the start "
+                   f"({', '.join(f'{k}={j[k]!r}' for k in sorted(starts))}); "
+                   f"negative duration")
+    return out
+
+
+def timestamp_order_problems(before_jobs, after_jobs):
+    """Refused: a write that adds/changes/removes a start or finish
+    instant and leaves disagreeing spellings, an unparseable stamp, or
+    finished earlier than started. Comparison is by instant per concept,
+    so normalize() migrating started->started_at at the same instant is
+    not a change and history stays history; correcting a bad pair (or
+    clearing one side) passes."""
+    prev = {j.get("id"): j for j in before_jobs if isinstance(j, dict)}
+    out = []
+    for j in after_jobs:
+        if not isinstance(j, dict):
+            continue
+        p = prev.get(j.get("id")) or {}
+        touched = any(
+            _concept_key(p, fields) != _concept_key(j, fields)
+            for fields in (("started", "started_at"),
+                           ("finished", "finished_at"), ("closed_at",)))
+        if touched:
+            out.extend(_order_issues_for(j))
+    return out
+
+
+def timestamp_order_issues(d):
+    """Pre-existing bad pairs in the register, named for `jobsdb check`
+    (report only: history is never rewritten and check does not fail)."""
+    out = []
+    for j in d.get("jobs", []):
+        if isinstance(j, dict):
+            out.extend(_order_issues_for(j))
+    return out
+
+
+def _canonicalise_spellings(j):
+    """started->started_at, finished->finished_at when the legacy field
+    is the only spelling or both carry the same instant. Disagreeing or
+    unparseable pairs are left untouched for the gate/check to name."""
+    for legacy, canon in _SPELLING_PAIRS:
+        if legacy not in j:
+            continue
+        try:
+            legacy_t = _stamp_epoch(j[legacy])
+        except ValueError:
+            continue
+        if legacy_t is None:
+            del j[legacy]
+            continue
+        try:
+            canon_t = _stamp_epoch(j.get(canon))
+        except ValueError:
+            continue
+        if type(j.get(canon)) in (int, float) and j.get(canon) == 0:
+            canon_t = None  # falsy placeholder, consumers fall through
+        if canon_t is None:
+            j[canon] = j[legacy]
+            del j[legacy]
+        elif canon_t == legacy_t:
+            del j[legacy]
+
+
+def normalize(d):
+    """Map legacy status spellings and relative skill paths on every write.
+    'held: <reason>' -> held + hold=<reason>; 'applied' -> code-done (or done
+    when a right-way verdict is recorded); 'custom-skills/x' -> full path."""
+    for j in d.get("jobs", []):
+        if not isinstance(j, dict):
+            continue  # malformed row: gates/validate refuse it by name
+        st = j.get("status")
+        if isinstance(st, str) and st.startswith("held:"):
+            j.setdefault("prev_status", st)
+            j["status"] = "held"
+            j.setdefault("hold", st.split(":", 1)[1].strip())
+        elif st == "applied":
+            j.setdefault("prev_status", st)
+            v = str(j.get("method_verdict") or "").lower()
+            j["status"] = "done" if v.startswith("right") else "code-done"
+        sk = j.get("skills")
+        if isinstance(sk, str):
+            sk = [x.strip() for x in sk.split(",") if x.strip()]
+        if isinstance(sk, list):
+            out = []
+            for x in sk:
+                x = str(x)
+                if x.startswith("custom-skills/"):
+                    x = "~/workspace/" + x
+                elif x.startswith("/home/hatch/"):
+                    x = "~/" + x[len("/home/hatch/"):]
+                elif x.startswith("workspace/custom-skills/"):
+                    x = "~/" + x
+                elif not x.startswith(("~", "/")) and "/" not in x:
+                    x = SKILL_ROOT + x + "/SKILL.md"
+                elif not x.startswith(("~", "/")) and os.path.isfile(os.path.expanduser("~/workspace/" + x)):
+                    x = "~/workspace/" + x
+                out.append(x)
+            j["skills"] = out
+        dep = j.get("depends_on")
+        if isinstance(dep, str):
+            j["depends_on"] = [x.strip() for x in dep.split(",") if x.strip()]
+        # One estimate field (OPS-RULES-0155, Dec 25 2026): est_min. Legacy
+        # estimate_min is migrated on every write, then rejected by validate().
+        if "estimate_min" in j:
+            legacy = j.pop("estimate_min")
+            if j.get("est_min") in (None, ""):
+                j["est_min"] = legacy
+        for k in TIME_FIELDS:
+            if k in j:
+                j[k] = norm_time(j[k])
+        _canonicalise_spellings(j)
+    _copy_review_verdicts(d)
+    return d
+
+
+def _reviewed_ids(j):
+    r = j.get("reviews")
+    if isinstance(r, str):
+        r = [x.strip() for x in r.split(",") if x.strip()]
+    return [x for x in (r or []) if isinstance(x, str)]
+
+
+def _bucket(v):
+    v = str(v or "").strip().lower()
+    if not v:
+        return ""
+    if v.startswith("mixed"):       # before shortcut/right: "mixed: 1 right way, 3 shortcut"
+        return "mixed"
+    if v.startswith("right"):
+        return "right"
+    if "shortcut" in v or "wrong" in v:
+        return "shortcut"
+    return v
+
+
+_REVIEW_TIME_FIELDS = ("finished", "finished_at", "closed_at", "started_at", "started",
+                       "created_at", "created", "registered_at")
+
+
+def _parse_time(v):
+    import datetime as _dt
+    if not isinstance(v, str) or not v.strip():
+        return None
+    s = v.strip()
+    if s.endswith((" EST", " EDT")):
+        s = s[:-4]
+    try:
+        x = _dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if x.tzinfo is None:
+        from zoneinfo import ZoneInfo
+        x = x.replace(tzinfo=ZoneInfo("America/New_York"))
+    return x
+
+
+def _review_order(d):
+    """{review_id: rank}, earliest first. Order is by review finished time
+    (started/created when no finish was recorded — 48 of 86 live reviews have
+    none). A review with no time at all inherits the latest time of the reviews
+    registered before it, so register order breaks the tie and a timeless
+    re-review still supersedes an earlier copied verdict."""
+    import datetime as _dt
+    inherited = _dt.datetime.min.replace(tzinfo=_dt.timezone.utc)
+    keyed = []
+    for i, j in enumerate(d.get("jobs", [])):
+        if not isinstance(j, dict) or j.get("type") != "review" \
+                or not isinstance(j.get("id"), str):
+            continue
+        t = next((x for x in (_parse_time(j.get(k)) for k in _REVIEW_TIME_FIELDS) if x), None)
+        if t is None:
+            t = inherited
+        else:
+            inherited = max(inherited, t)
+        keyed.append((t, i, j["id"]))
+    return {rid: rank for rank, (_, _, rid) in enumerate(sorted(keyed))}
+
+
+def _given_verdict(review, rid):
+    """The verdict a review gives job rid: its per-job entry, else its single
+    method_verdict. A "mixed ..." summary gives nothing. None = no verdict."""
+    rv = review.get("review_verdicts") if isinstance(review.get("review_verdicts"), dict) else {}
+    if rv.get(rid):
+        return rv[rid]
+    single = review.get("method_verdict")
+    if single and _bucket(single) != "mixed":
+        return single
+    return None
+
+
+def _latest_giving(d, order=None):
+    """{job_id: (review, verdict)}: the latest review, in verdict order, that
+    gives the job a verdict. The latest review of a revision is the verdict of
+    record (Gerrit resets votes on a new patchset; REV-U2-STRIP section 2)."""
+    order = _review_order(d) if order is None else order
+    latest = {}
+    for j in d.get("jobs", []):
+        if j.get("type") != "review":
+            continue
+        for rid in _reviewed_ids(j):
+            v = _given_verdict(j, rid)
+            if v and (rid not in latest or order[j["id"]] > order[latest[rid][0]["id"]]):
+                latest[rid] = (j, v)
+    return latest
+
+
+def review_verdict_problems(d):
+    """Refused when (a) a review's review_verdicts hold more than one bucket and
+    it also sets a single method_verdict that is not "mixed ..." (JOBSDB-VERDICT-
+    PER-JOB, Dec 25 2026), or (b) ANY covered job reads a different bucket from
+    what its latest covering review gives it (JOBSDB-REREVIEW, REV-U2-STRIP
+    section 2: the old check only looked at jobs whose reviewed_by was that
+    review, so a re-review that could not land its verdict disagreed silently —
+    live case REV-ROLES-FIX vs three superseded shortcut jobs). Resolve (b) by
+    per-job review_verdicts on the latest review, or by aligning the verdict."""
+    bad = []
+    byid = {j.get("id"): j for j in d.get("jobs", [])}
+    for j in d.get("jobs", []):
+        if j.get("type") != "review":
+            continue
+        single = j.get("method_verdict")
+        rv = j.get("review_verdicts") or {}
+        if not isinstance(rv, dict):
+            bad.append(f"{j['id']}: review_verdicts must be a {{job_id: verdict}} object")
+            continue
+        if single and _bucket(single) != "mixed" \
+                and len({_bucket(v) for v in rv.values() if v}) > 1:
+            bad.append(f"{j['id']}: single method_verdict {single!r} on a review with mixed review_verdicts")
+    for rid, (rev, v) in _latest_giving(d).items():
+        t = byid.get(rid)
+        if t is None or not t.get("method_verdict"):
+            continue
+        if _bucket(t["method_verdict"]) != _bucket(v):
+            bad.append(f"{rid}: reads {t['method_verdict']!r} (reviewed_by {t.get('reviewed_by')!r}) "
+                       f"but latest covering review {rev['id']} gives {v!r}; give per-job "
+                       f"review_verdicts on {rev['id']} or align the verdict")
+    return bad
+
+
+def _copy_review_verdicts(d):
+    """A review job that names `reviews` writes a verdict onto each reviewed job
+    (dashboard lesson Dec 25 01:53: a verdict left on the review job alone reads
+    unreviewed). Per-job verdicts come from the review's `review_verdicts`
+    {job_id: verdict}; a single method_verdict is the fallback for jobs not listed
+    there ("mixed ..." singles are never copied).
+    The target records verdict_copy {by, value} (JOBSDB-VERDICT-PER-JOB, Dec 25
+    2026). Reviews are applied in verdict order (_review_order: finished time,
+    register order for timeless reviews). A review may overwrite only a verdict
+    that is still exactly what an earlier-or-same review copied (cur ==
+    verdict_copy.value): so a re-review supersedes the earlier review's verdict
+    and a review may revise its own (JOBSDB-REREVIEW, REV-U2-STRIP section 2).
+    It never overwrites a hand edit (cur differs from the copy record), a legacy
+    verdict with no copy record, or a later review's copy; a disagreement left
+    standing is flagged by review_verdict_problems, never silent."""
+    byid = {j["id"]: j for j in d.get("jobs", [])
+            if isinstance(j, dict) and isinstance(j.get("id"), str)}
+    order = _review_order(d)
+    reviews = sorted((j for j in d.get("jobs", [])
+                      if isinstance(j, dict) and j.get("type") == "review"
+                      and isinstance(j.get("id"), str)),
+                     key=lambda j: order[j["id"]])
+    for j in reviews:
+        for rid in _reviewed_ids(j):
+            t = byid.get(rid)
+            if t is None or t is j:
+                continue
+            v = _given_verdict(j, rid)
+            if not v:
+                continue
+            cur = t.get("method_verdict")
+            rec = t.get("verdict_copy") if isinstance(t.get("verdict_copy"), dict) else None
+            if not cur:
+                ok = True
+            elif rec and cur == rec.get("value") and rec.get("by") in order \
+                    and order[rec["by"]] <= order[j["id"]]:
+                ok = cur != v or t.get("reviewed_by") != j["id"]   # supersede / revise own
+            else:
+                ok = False             # hand edit, legacy copy, or later review: never overwrite
+            if ok:
+                t["method_verdict"] = v
+                t["reviewed_by"] = j["id"]
+                t["verdict_copy"] = {"by": j["id"], "value": v}
+
+
+_FINISH_TIME_FIELDS = ("finished_at", "finished", "closed_at")
+# Sane verdict-timestamp bounds, shared with throughput.verdict_time (keep
+# the two in sync; test_verdict_per_job cross-checks guard vs consumer over
+# the shape matrix): a review finish is a real past instant -- not before
+# 2000-01-01 UTC, not more than a day of clock skew in the future. Outside
+# that, -1/0/inf/nan/1/1e308/year-9999 all window nowhere and the verdict
+# falls out of every throughput window unnamed (REV-SYS-REVIEW-TIMESTAMP-
+# WINDOW, Dec 25 2026).
+_VERDICT_TIME_MIN = 946684800.0          # 2000-01-01T00:00:00Z
+_VERDICT_TIME_SKEW_S = 86400.0
+
+
+def _valid_verdict_epoch(t):
+    import math as _math
+    return t is not None and _math.isfinite(t) \
+        and _VERDICT_TIME_MIN <= t <= time.time() + _VERDICT_TIME_SKEW_S
+
+
+def _finish_time(j):
+    """Valid finish timestamp, with throughput.t_finish's exact precedence:
+    the FIRST truthy of finished_at/finished/closed_at is the value read
+    (a garbage/bool/-1/inf first field is not skipped for a valid second
+    one -- guard and consumer must read the same field). Shapes are the
+    ones drift_check.parse_t accepts: ISO forms and epoch numbers/strings.
+    None when absent, bool, unparseable, non-finite or outside the sane
+    bounds above."""
+    import datetime as _dt, re as _re
+    v = next((j.get(k) for k in _FINISH_TIME_FIELDS if j.get(k)), None)
+    if v is None or isinstance(v, bool):
+        return None
+    if isinstance(v, (int, float)):
+        try:
+            t = float(v)
+        except OverflowError:
+            return None     # huge int: not a finish instant, never crash
+    elif isinstance(v, str) and _re.fullmatch(r"\d{9,11}(\.\d+)?", v.strip()):
+        t = float(v.strip())
+    else:
+        parsed = _parse_time(v)
+        if parsed is None and isinstance(v, str):
+            s = v.strip()
+            if s.endswith((" EST", " EDT")):
+                s = s[:-4]
+            for fmt in ("%Y-%m-%d %H:%M %Z", "%Y-%m-%dT%H:%M:%S.%f%z"):
+                try:
+                    parsed = _dt.datetime.strptime(s, fmt)
+                    break
+                except ValueError:
+                    pass
+            if parsed is not None and parsed.tzinfo is None:
+                from zoneinfo import ZoneInfo
+                parsed = parsed.replace(tzinfo=ZoneInfo("America/New_York"))
+        t = parsed.timestamp() if parsed is not None else None
+    return t if _valid_verdict_epoch(t) else None
+
+
+def _finish_field(j):
+    """(field, value) of the first truthy finish field, for naming it."""
+    for k in _FINISH_TIME_FIELDS:
+        if j.get(k):
+            return k, j.get(k)
+    return None, None
+
+
+def _verdict_nonempty(v):
+    if isinstance(v, dict):
+        return any(str(x or "").strip() for x in v.values())
+    return bool(str(v or "").strip())
+
+
+def verdict_timestamp_problems(before_jobs, after_jobs):
+    """Refused: a NEW or CHANGED review verdict with no finished_at
+    (SYS-REVIEW-TIMESTAMP-WINDOW, Dec 25 2026). Throughput windows a verdict
+    by its review's finish time; REV-U2-BUILDER-HIDE-CARRIER,
+    REV-U2-BUILDER-HIDE-CARRIER-2 and REV-U2-BUILDER-CAMERA-KEYS wrote
+    review_verdicts with no timestamp at all and fell out of the 07:41-09:39
+    window, reporting first-round 3/3 right while two shortcuts landed in it.
+    Validate at the write edge (schema validation at ingestion; a record
+    missing its event timestamp is rejected, never dropped downstream).
+    Transition-based, like the redo-chain cap: a verdict already in the
+    register and unchanged is history and never refused here; only a verdict
+    this write adds or changes (review_verdicts on any job type, since
+    throughput consumes it regardless of type; method_verdict on a review;
+    a hand-written method_verdict on a reviewed job) must carry a parseable
+    finished_at/finished/closed_at -- on the review itself, or, for a
+    target's method_verdict, on the reviewed_by review. A target verdict
+    normalize() copies from a verdict the review already gave before this
+    write is derived history, not a new write. Clearing a verdict is a
+    change too: it needs the timestamp recorded, never a timeless erasure.
+    The timestamp VALUE is validated in every accepted shape with the
+    consumer's first-truthy-field precedence (_finish_time), and the
+    reviewed_by job must actually be a review: -1/inf/nan/0/bool/garbage-
+    first-field and a non-review reviewer all windowed exact at a time no
+    window contains, or at an unrelated job's finish (REV-SYS-REVIEW-
+    TIMESTAMP-WINDOW, Dec 25 2026)."""
+    bad = []
+    before = {j.get("id"): j for j in before_jobs if isinstance(j, dict)}
+    after = {j.get("id"): j for j in after_jobs if isinstance(j, dict)}
+    for j in after_jobs:
+        if not isinstance(j, dict) or not j.get("id"):
+            continue
+        prev = before.get(j["id"], {})
+        rv_changed = prev.get("review_verdicts") != j.get("review_verdicts") and (
+            _verdict_nonempty(prev.get("review_verdicts"))
+            or _verdict_nonempty(j.get("review_verdicts")))
+        if rv_changed and _finish_time(j) is None:
+            k, v = _finish_field(j)
+            bad.append(f"{j['id']}: review_verdicts written without a valid "
+                       f"finished_at (first set of finished_at/finished/closed_at "
+                       f"must be a finite sane timestamp; got {k}={v!r}); "
+                       f"throughput cannot window it")
+        mv_changed = prev.get("method_verdict") != j.get("method_verdict") and (
+            _verdict_nonempty(prev.get("method_verdict"))
+            or _verdict_nonempty(j.get("method_verdict")))
+        became_review = prev.get("type") != "review" and j.get("type") == "review" \
+            and _verdict_nonempty(j.get("method_verdict"))
+        if not (mv_changed or became_review):
+            continue
+        if j.get("type") == "review":
+            if _finish_time(j) is None:
+                k, v = _finish_field(j)
+                bad.append(f"{j['id']}: method_verdict written without a valid "
+                           f"finished_at (first set of finished_at/finished/closed_at "
+                           f"must be a finite sane timestamp; got {k}={v!r}); "
+                           f"throughput cannot window it")
+            continue
+        # target job: the verdict windows by its reviewer's finish time;
+        # the reviewer must be a review job, never any job with a finish
+        rb = j.get("reviewed_by")
+        reviewer = after.get(rb) if isinstance(rb, str) else None
+        if reviewer is not None and reviewer.get("type") == "review" \
+                and _finish_time(reviewer) is not None:
+            continue
+        prev_reviewer = before.get(rb) if isinstance(rb, str) else None
+        if prev_reviewer is not None and prev_reviewer.get("type") == "review" \
+                and j.get("method_verdict") \
+                and _given_verdict(prev_reviewer, j["id"]) == j["method_verdict"]:
+            continue    # copy of a verdict already given before this write
+        if reviewer is not None and reviewer.get("type") != "review":
+            why = f"reviewed_by {rb!r} is type {reviewer.get('type')!r}, not a review"
+        elif reviewer is not None:
+            k, v = _finish_field(reviewer)
+            why = f"reviewed_by {rb!r} has no valid finished_at (got {k}={v!r})"
+        else:
+            why = f"reviewed_by {rb!r} names no review job"
+        bad.append(f"{j['id']}: method_verdict written without a valid finished_at "
+                   f"on its review ({why}); throughput cannot window it")
+    return bad
+
+
+# Register entry gate (SYS-REGISTER-CLAIMPROOF-AT-ENTRY, Dec 25 2026).
+# Cause: the standards auditor caught, twice in one evening, jobs that had
+# become READY (scheduled, dependencies done -- no write happens at that
+# moment) with an incomplete claim_proof, and jobs set running with no
+# worker; Ravi hand-filled them (a patch). The write-time gate below makes
+# both states unreachable for anything written from now on:
+#  * a job ENTERING a not-finished status (new id, or status changed to
+#    scheduled/held/waiting_blender_admission/running/code-done) must carry
+#    a complete claim_proof -- the auditor's own predicate,
+#    focus.claim_proof_problems(..., register=True), so the two can never
+#    disagree; scheduled/held are included because a dependency finishing
+#    or a trigger being met makes them ready with no write to gate;
+#  * an unfinished job whose claim_proof was complete may not be edited
+#    into an incomplete one (weakening);
+#  * a job entering `running` needs a non-empty string `worker`, and a
+#    running job may not lose its worker.
+# Out of scope (named, not silent): jobs already in a not-finished status
+# with an incomplete claim_proof before this gate (53 legacy held/waiting
+# jobs on Dec 25 19:45) are grandfathered until they change status; other
+# field edits on them pass. done/superseded never checked. validate()
+# stays history-safe (fixtures and the live file load unchanged); the
+# gate runs only in update(), on the before/after diff.
+ENTRY_STATUSES = ("scheduled", "held", "waiting_blender_admission", "running", "code-done")
+
+
+def entry_problems(before_jobs, d):
+    import focus as _focus
+    prev = {j.get("id"): j for j in before_jobs if isinstance(j, dict)}
+    out = []
+    for j in d.get("jobs", []):
+        if not isinstance(j, dict):
+            continue
+        st = j.get("status")
+        if st not in ENTRY_STATUSES:
+            continue
+        p = prev.get(j.get("id"))
+        entering = p is None or p.get("status") != st
+        bad = _focus.claim_proof_problems(j, d, register=True)
+        if bad:
+            if entering:
+                out.append(f"{j['id']}: cannot enter {st} without complete "
+                           f"claim_proof: {'; '.join(bad)}")
+            elif not _focus.claim_proof_problems(p, d, register=True):
+                out.append(f"{j['id']}: edit would make its complete "
+                           f"claim_proof incomplete: {'; '.join(bad)}")
+        if st == "running":
+            w = j.get("worker")
+            if not (isinstance(w, str) and w.strip()):
+                if entering:
+                    out.append(f"{j['id']}: cannot enter running without a "
+                               f"non-empty string worker (got {w!r})")
+                elif isinstance(p.get("worker"), str) and p.get("worker").strip():
+                    out.append(f"{j['id']}: running job may not lose its "
+                               f"worker (was {p.get('worker')!r})")
+    return out
+
+
+# Code-done evidence gate (SYS-ARCHIVE-SKILL-GAP-SOURCE, Dec 26 2026).
+# Cause: archive repeat_keys worker_build rule 1 (derived numbers/commands,
+# x5) and fail-closed-by-name (x4) hit the skill-gap threshold even after
+# rule 1 and rule 4 were rewritten as prose -- a builder could still mark
+# code-done quoting a number with no reproduction and a check that silently
+# passes hostile input, and nothing refused. Fix at the write edge, like
+# claim_proof: a build job ENTERING code-done, or entering done from any
+# status except code-done/done (every skip-review path: new, scheduled,
+# held, waiting_blender_admission, running, superseded), must carry a
+# structured `code_done` record:
+#   {"derived": [{"claim","source","basis","cwd","command","log"}, ...],
+#    "hostile": [{"shape","result"}, ...]}
+# derived may be [] only with "derived_none": <reason>; hostile may be []
+# only with "hostile_na": <reason>. Each derived entry names its source
+# (file+field), basis (window/population/denominator), working folder
+# (cwd OPS or PROJ), the exact command in rule-1 form (starts python3,
+# bash or AUD; no placeholder, no elision) and a log file that exists.
+# Each hostile entry names a shape probed (missing/empty/NaN/wrong-type/
+# unhashable/...) and a result that is a refusal by name -- a silent PASS
+# result refuses the transition. Wrong-type shapes anywhere in the record
+# refuse by name, never crash (the gate obeys fail-closed-by-name itself).
+# History-safe: jobs already code-done/done without the record are
+# untouched (legacy code-done still closes to done). Once a record is
+# recorded it is monotonic (REV-SYS-ARCHIVE-SKILL-GAP-SOURCE, Dec 26):
+# no edit may delete the record or remove a derived/hostile entry, and a
+# record that was valid may not be edited into an invalid one --
+# strengthening (adding entries) stays allowed, validity alone is not
+# monotonicity (a valid-but-emptier record is still weakening). Build-ness
+# is read from the before OR after job, so re-typing in the same edit
+# cannot evade. Nothing here sits in front of Blender, a draft or
+# delivery -- only the register transition to awaiting-review/done.
+CODE_DONE_ROOTS = {"OPS": OPS,
+                   "PROJ": os.path.expanduser(
+                       "~/workspace/projects/section-zero-blender")}
+CODE_DONE_TEMPLATE = (
+    'code_done={"derived": [{"claim": "<value>", "source": "<file+field>", '
+    '"basis": "<window/population/denominator>", "cwd": "OPS", '
+    '"command": "python3 jobsdb.py check", "log": "<existing log path>"}], '
+    '"hostile": [{"shape": "missing input", '
+    '"result": "refused by name: <name>"}]} '
+    '(derived [] needs derived_none reason; hostile [] needs hostile_na)')
+
+
+def _cd_str(v):
+    return isinstance(v, str) and bool(v.strip())
+
+
+def code_done_record_problems(rec):
+    """Problems with one code_done record; [] when valid. Never raises."""
+    if not isinstance(rec, dict):
+        return [f"code_done must be an object, got {type(rec).__name__}"]
+    bad = []
+    derived = rec.get("derived")
+    if not isinstance(derived, list):
+        bad.append(f"code_done.derived must be a list, got "
+                   f"{type(derived).__name__}")
+        derived = []
+    if not derived and not _cd_str(rec.get("derived_none")):
+        bad.append("code_done.derived is empty and derived_none gives no "
+                   "reason (every derived number needs its reproduction, "
+                   "or say why there are none)")
+    for i, e in enumerate(derived):
+        if not isinstance(e, dict):
+            bad.append(f"code_done.derived[{i}] must be an object, got "
+                       f"{type(e).__name__}")
+            continue
+        for f in ("claim", "source", "basis"):
+            if not _cd_str(e.get(f)):
+                bad.append(f"code_done.derived[{i}].{f} missing/empty "
+                           f"(got {e.get(f)!r})")
+        cwd = e.get("cwd")
+        if not isinstance(cwd, str) or cwd not in CODE_DONE_ROOTS:
+            bad.append(f"code_done.derived[{i}].cwd must name the working "
+                       f"folder OPS or PROJ (got {cwd!r}; no marker means "
+                       f"the command runs in the wrong folder)")
+        cmd = e.get("command")
+        if not _cd_str(cmd):
+            bad.append(f"code_done.derived[{i}].command missing/empty "
+                       f"(got {cmd!r})")
+        else:
+            import re as _re
+            if not _re.match(r"^(python3|bash|AUD) \S", cmd.strip()):
+                bad.append(f"code_done.derived[{i}].command must start "
+                           f"python3, bash or AUD plus a real path "
+                           f"(got {cmd!r})")
+            if ("..." in cmd or "…" in cmd or "<" in cmd or ">" in cmd
+                    or "`" in cmd or "TODO" in cmd):
+                bad.append(f"code_done.derived[{i}].command carries a "
+                           f"placeholder or elision (got {cmd!r}); write "
+                           f"the exact command that prints the value")
+        log = e.get("log")
+        if not _cd_str(log):
+            bad.append(f"code_done.derived[{i}].log missing/empty "
+                       f"(got {log!r}); store the command output beside "
+                       f"the work")
+        else:
+            p = os.path.expanduser(log.strip())
+            if not os.path.isabs(p) and isinstance(cwd, str) \
+                    and cwd in CODE_DONE_ROOTS:
+                p = os.path.join(CODE_DONE_ROOTS[cwd], p)
+            if not os.path.isfile(p):
+                bad.append(f"code_done.derived[{i}].log {log!r} is not an "
+                           f"existing file")
+    hostile = rec.get("hostile")
+    if not isinstance(hostile, list):
+        bad.append(f"code_done.hostile must be a list, got "
+                   f"{type(hostile).__name__}")
+        hostile = []
+    if not hostile and not _cd_str(rec.get("hostile_na")):
+        bad.append("code_done.hostile is empty and hostile_na gives no "
+                   "reason (probe missing/empty/NaN/wrong-type shapes, "
+                   "or say why none apply)")
+    for i, e in enumerate(hostile):
+        if not isinstance(e, dict):
+            bad.append(f"code_done.hostile[{i}] must be an object, got "
+                       f"{type(e).__name__}")
+            continue
+        if not _cd_str(e.get("shape")):
+            bad.append(f"code_done.hostile[{i}].shape missing/empty "
+                       f"(got {e.get('shape')!r})")
+        r = e.get("result")
+        if not _cd_str(r):
+            bad.append(f"code_done.hostile[{i}].result missing/empty "
+                       f"(got {r!r})")
+        elif not r.strip().lower().startswith(
+                ("refused", "refuses", "fail", "cannot-judge",
+                 "cannot judge")):
+            bad.append(f"code_done.hostile[{i}] ({e.get('shape')!r}) "
+                       f"result {r!r} is not a refusal by name; a check "
+                       f"that silently passes hostile input is not done")
+    return bad
+
+
+def _is_build(job):
+    types = job.get("type") if isinstance(job, dict) else None
+    return isinstance(types, str) and "build" in types.split("+")
+
+
+def _entries(rec, key):
+    v = rec.get(key) if isinstance(rec, dict) else None
+    return v if isinstance(v, list) else []
+
+
+def _removed_entries(before, after):
+    """Entries of `before` not present (with multiplicity) in `after`."""
+    rest = list(after)
+    gone = []
+    for e in before:
+        for i, a in enumerate(rest):
+            if a == e:
+                del rest[i]
+                break
+        else:
+            gone.append(e)
+    return gone
+
+
+def code_done_problems(before_jobs, d):
+    prev = {j.get("id"): j for j in before_jobs if isinstance(j, dict)}
+    out = []
+    for j in d.get("jobs", []):
+        if not isinstance(j, dict):
+            continue
+        p = prev.get(j.get("id"))
+        if not (_is_build(j) or _is_build(p)):
+            continue
+        st = j.get("status")
+        pst = p.get("status") if p is not None else None
+        # Transition gate: entering code-done, or entering done from any
+        # status except code-done (Ravi's close of a reviewed build) and
+        # done itself (history). Every other from-status skips review.
+        entering = (st == "code-done" and pst != "code-done") or \
+            (st == "done" and pst not in ("code-done", "done"))
+        if entering:
+            bad = code_done_record_problems(j.get("code_done"))
+            if bad:
+                out.append(f"{j['id']}: cannot enter {st} without valid "
+                           f"code-done evidence: {'; '.join(bad)}. "
+                           f"Template: {CODE_DONE_TEMPLATE}")
+        # Monotonicity: a recorded record never loses the record itself,
+        # a derived/hostile entry, or its validity, in any edit.
+        if p is None or "code_done" not in p:
+            continue
+        before, after = p.get("code_done"), j.get("code_done")
+        if "code_done" not in j or after is None:
+            out.append(f"{j['id']}: recorded code_done evidence may not "
+                       f"be deleted (strengthen it, never remove it)")
+            continue
+        for key in ("derived", "hostile"):
+            gone = _removed_entries(_entries(before, key),
+                                    _entries(after, key))
+            if gone:
+                out.append(f"{j['id']}: code_done.{key} entries may not "
+                           f"be removed once recorded ({len(gone)} "
+                           f"removed; add entries to strengthen, never "
+                           f"delete evidence)")
+        if after != before and not code_done_record_problems(before):
+            bad = code_done_record_problems(after)
+            if bad:
+                out.append(f"{j['id']}: recorded code_done evidence may "
+                           f"not be weakened into an invalid record: "
+                           f"{'; '.join(bad)}")
+    return out
+
+
+# Started/kind-at-launch gate (SYS-STARTED-KIND-AT-LAUNCH, Dec 26 2026).
+# Cause (process review window 01:39-03:39 Dec 26): 26/55 done jobs had
+# no started_at and 42/55 no kind, all 5 running jobs had neither, so
+# throughput lead_med_min rested on a partial sample, system_job_min
+# collapsed 271.5 -> 26.9, and drift r_overrun read 0 beside a 42.5 min
+# job at est 20 (it skips jobs with no parseable start). Consumers:
+# throughput.t_start and drift r_overrun read started_at|started (first
+# truthy wins); throughput/focus.job_kind read kind, honouring only
+# "video"/"system" and silently inferring otherwise. Fix at the write
+# edge, transition-based like the entry/code-done gates: a job ENTERING
+# running, code-done or done (new id, or any status change into one --
+# running->code-done and code-done->done included, so a legacy unstamped
+# job is stamped explicitly at its next transition, never silently
+# rewritten) must carry a valid started_at and a kind in KINDS, refused
+# by name otherwise. A job already in a gated status may not lose a
+# valid started_at/kind it had (weakening); unrelated edits on legacy
+# unstamped rows (verdict copies, notes) pass -- history is named by
+# `jobsdb check` (started_kind_issues), never rewritten and never
+# blocking. scheduled/held/waiting/superseded registration stays open
+# without either field, so entries complete before launch. Register
+# logic only: nothing here sits in front of Blender, a draft or delivery.
+STARTED_KIND_STATUSES = ("running", "code-done", "done")
+_START_TIME_FIELDS = ("started_at", "started")
+
+
+def _start_time(j):
+    """Valid start epoch, throughput.t_start's exact precedence: the
+    first truthy of started_at/started is the value read (a garbage
+    first field is not skipped for a valid second one). None when
+    absent, bool, unparseable, non-finite or outside the sane bounds
+    _finish_time uses. Never raises."""
+    v = next((j.get(k) for k in _START_TIME_FIELDS if j.get(k)), None)
+    if v is None:
+        return None
+    try:
+        t = _stamp_epoch(v)
+    except (ValueError, OverflowError):
+        return None
+    return t if _valid_verdict_epoch(t) else None
+
+
+def _started_kind_missing(j):
+    """['started_at', 'kind'] subset this job lacks a valid value for."""
+    missing = []
+    if _start_time(j) is None:
+        missing.append("started_at")
+    if j.get("kind") not in KINDS:
+        missing.append("kind")
+    return missing
+
+
+def started_kind_problems(before_jobs, d):
+    prev = {j.get("id"): j for j in before_jobs if isinstance(j, dict)}
+    out = []
+    for j in d.get("jobs", []):
+        if not isinstance(j, dict):
+            continue
+        st = j.get("status")
+        if st not in STARTED_KIND_STATUSES:
+            continue
+        p = prev.get(j.get("id"))
+        missing = _started_kind_missing(j)
+        if not missing:
+            continue
+        entering = p is None or p.get("status") != st
+        if entering:
+            detail = "; ".join(
+                f"{f}={j.get(f)!r}" if f in j else f"no {f}"
+                for f in missing)
+            out.append(
+                f"{j['id']}: cannot enter {st} without started_at and "
+                f"kind ({detail}); stamp started_at (America/New_York "
+                f"ISO, the actual launch time) and kind "
+                f"({'|'.join(KINDS)}) in the same edit -- throughput "
+                f"lead time, system minutes and the overrun check read "
+                f"exactly these fields")
+        else:
+            # Same gated status: refuse only weakening -- losing a valid
+            # value the job already had. Legacy unstamped rows keep
+            # passing unrelated edits; check names them.
+            had = [f for f in missing if f not in _started_kind_missing(p)]
+            if had:
+                out.append(
+                    f"{j['id']}: {st} job may not lose its "
+                    f"{' and '.join(had)} (was "
+                    f"{', '.join(f'{f}={p.get(f)!r}' for f in had)}); "
+                    f"started_at/kind are monotonic once recorded")
+    return out
+
+
+def started_kind_issues(d):
+    """Pre-existing running/code-done/done rows missing a valid
+    started_at or kind, named for `jobsdb check` (report only: history
+    is never rewritten and check does not fail). Returns
+    {status: {field: [ids]}}."""
+    out = {}
+    for j in d.get("jobs", []):
+        if not isinstance(j, dict) or j.get("status") not in STARTED_KIND_STATUSES:
+            continue
+        for f in _started_kind_missing(j):
+            out.setdefault(j["status"], {}).setdefault(f, []).append(j.get("id"))
+    return out
+
+
+# Finished-at-on-done gate (SYS-FINISHED-AT-ON-DONE, Dec 26 2026).
+# Cause (process review window 03:39-05:39 Dec 26): 20/50 done jobs
+# started in-window carried no finished_at (10 video incl.
+# DAILY-U3-C4/C5), so throughput video_done counted timestamped
+# reviews and missed the builds, video_per_h read 8.5 vs 13.0 and the
+# flat-2 order aimed at review lead time. Consumers: throughput.t_finish
+# reads finished_at|finished|closed_at, first truthy wins; a missing
+# or garbage finish windows the job nowhere, unnamed. Fix at the write
+# edge, transition-based like the started/kind gate: a job ENTERING
+# done from an existing open status (any status change into done,
+# normalize()'s applied->done included) with no finish instant is
+# auto-stamped
+# finished_at = the write instant (America/New_York ISO) and the stamp
+# is named in the write by finished_at_source, so an auto-stamp never
+# masquerades as a recorded finish; a closed_at-only finish is stamped
+# into finished_at at the same instant (source names closed_at).
+# Entering done with a garbage, disagreeing-spellings or future
+# (> FUTURE_SKEW_S, the future-stamp gate's allowance -- a pre-existing
+# future stamp is history there, but it is not a valid finish here)
+# finish refuses by name: auto-overwriting a recorded-but-wrong stamp
+# would falsify provenance, so the writer fixes it explicitly.
+# A NEW job registered straight into done with no finish refuses by
+# name instead: there is no transition instant to stamp, and stamping
+# a possibly historical import with the write instant would window it
+# in throughput at the wrong time (the same disease, reversed; it
+# also keeps the verdict-timestamp gate's refusal for a new review
+# carrying a verdict and no finish). A done job may not lose a valid
+# finished_at it had (weakening), and
+# an auto-stamped finished_at may not be hand-moved while its source
+# marker still claims the auto-stamp. Legacy done rows without a
+# valid finish pass unrelated edits and are named by `jobsdb check`
+# (finished_at_issues), never rewritten. scheduled/code-done
+# registration stays open without a finish. Register logic only:
+# nothing here sits in front of Blender, a draft or delivery.
+FINISHED_AT_AUTO_SOURCE = "auto-stamp: done transition " \
+                          "(SYS-FINISHED-AT-ON-DONE)"
+FINISHED_AT_CLOSED_SOURCE = "auto-stamp: closed_at " \
+                            "(SYS-FINISHED-AT-ON-DONE)"
+
+
+def _finish_state(j, now_epoch=None):
+    """(state, detail) for job j's finish instant, read with
+    throughput.t_finish's first-truthy precedence over
+    finished_at/finished/closed_at. state is absent (no truthy finish
+    field: consumers read no instant), closed_only (only closed_at
+    carries a valid instant), valid, invalid (garbage in either
+    finished spelling, disagreeing spellings, or a first-truthy value
+    outside the sane bounds _finish_time enforces) or future (valid
+    shape, more than FUTURE_SKEW_S ahead). Never raises."""
+    import time as _time
+    now = _time.time() if now_epoch is None else now_epoch
+    vals, garbage = _concept_values(j, ("finished", "finished_at"))
+    if garbage:
+        return "invalid", ", ".join(
+            f"{k}={j[k]!r} is not a timestamp" for k in sorted(garbage))
+    if len(set(vals.values())) > 1:
+        return "invalid", "finish spellings disagree (" + ", ".join(
+            f"{k}={j[k]!r}" for k in sorted(vals)) + \
+            "); consumers read different instants"
+    field, value = _finish_field(j)
+    if field is None:
+        return "absent", "no finished_at/finished/closed_at"
+    t = _finish_time(j)
+    if t is None:
+        return "invalid", f"{field}={value!r} is not a finite sane " \
+                          f"timestamp"
+    if t > now + FUTURE_SKEW_S:
+        return "future", f"{field}={value!r} is " \
+                         f"{(t - now) / 60:.0f} min in the future " \
+                         f"(allowance {FUTURE_SKEW_S // 60} min)"
+    if field == "closed_at":
+        return "closed_only", f"closed_at={value!r} only"
+    return "valid", f"{field}={value!r}"
+
+
+def _ny_iso(epoch):
+    import datetime as _dt
+    from zoneinfo import ZoneInfo
+    return _dt.datetime.fromtimestamp(
+        epoch, ZoneInfo("America/New_York")).replace(
+            microsecond=0).isoformat()
+
+
+def stamp_finished_at(before_jobs, d, now_epoch=None):
+    """Auto-stamp finished_at on jobs entering done with no finish
+    instant (absent -> the write instant; closed_only -> the closed_at
+    instant), naming the stamp in finished_at_source. Runs in update()
+    after normalize() and before every gate, so the verdict, future
+    and order gates judge the stamped write. Returns stamped ids."""
+    import time as _time
+    now = _time.time() if now_epoch is None else now_epoch
+    prev = {j.get("id"): j for j in before_jobs if isinstance(j, dict)}
+    stamped = []
+    for j in d.get("jobs", []):
+        if not isinstance(j, dict) or j.get("status") != "done":
+            continue
+        p = prev.get(j.get("id"))
+        if p is not None and p.get("status") == "done":
+            continue    # legacy done rows are named, never rewritten
+        state, _detail = _finish_state(j, now)
+        if state == "absent" and p is not None:
+            j["finished_at"] = _ny_iso(now)
+            j["finished_at_source"] = FINISHED_AT_AUTO_SOURCE
+            stamped.append(j.get("id"))
+        elif state == "closed_only":
+            j["finished_at"] = _ny_iso(_finish_time(j))
+            j["finished_at_source"] = FINISHED_AT_CLOSED_SOURCE
+            stamped.append(j.get("id"))
+    return stamped
+
+
+def finished_at_problems(before_jobs, d, now_epoch=None):
+    """Write-edge gate: entering done without a valid finished_at
+    (absent reaches here only when stamp_finished_at did not run --
+    update() stamps first, so in the write path only invalid/future
+    refuse), weakening a done job's valid finish away, or hand-moving
+    an auto-stamped finish under its source marker, refuses by name.
+    Legacy done rows without a valid finish pass unrelated edits;
+    check names them."""
+    prev = {j.get("id"): j for j in before_jobs if isinstance(j, dict)}
+    out = []
+    for j in d.get("jobs", []):
+        if not isinstance(j, dict) or j.get("status") != "done":
+            continue
+        p = prev.get(j.get("id"))
+        state, detail = _finish_state(j, now_epoch)
+        entering = p is None or p.get("status") != "done"
+        if entering:
+            if state != "valid":
+                out.append(
+                    f"{j.get('id')}: cannot enter done without a valid "
+                    f"finished_at ({detail}); stamp finished_at "
+                    f"(America/New_York ISO, the actual finish time) "
+                    f"in the same edit (an existing job transitioning "
+                    f"to done may instead leave every finish field "
+                    f"absent: the transition auto-stamps it and names "
+                    f"the stamp in finished_at_source) -- "
+                    f"throughput windows done jobs by exactly this "
+                    f"field")
+            continue
+        prev_state, _ = _finish_state(p, now_epoch)
+        if prev_state == "valid" and state != "valid":
+            out.append(
+                f"{j.get('id')}: done job may not lose its valid "
+                f"finished_at (was {p.get('finished_at')!r}, now "
+                f"{detail}); finished_at is monotonic once recorded")
+        elif prev_state == "valid" and state == "valid" \
+                and isinstance(p.get("finished_at_source"), str) \
+                and p["finished_at_source"].startswith("auto-stamp") \
+                and j.get("finished_at_source") \
+                == p.get("finished_at_source") \
+                and abs((_finish_time(j) or 0)
+                        - (_finish_time(p) or 0)) >= 1:
+            out.append(
+                f"{j.get('id')}: finished_at was auto-stamped "
+                f"({p.get('finished_at')!r}, "
+                f"{p.get('finished_at_source')!r}) and may not be "
+                f"hand-moved to {j.get('finished_at')!r} while the "
+                f"source marker still claims the auto-stamp; update "
+                f"or remove finished_at_source in the same edit")
+    return out
+
+
+def finished_at_issues(d, now_epoch=None):
+    """Pre-existing done rows without a valid finished_at, named for
+    `jobsdb check` (report only: history is never rewritten and check
+    does not fail; the write gate stops new ones)."""
+    out = []
+    for j in d.get("jobs", []):
+        if not isinstance(j, dict) or j.get("status") != "done":
+            continue
+        state, detail = _finish_state(j, now_epoch)
+        if state != "valid":
+            out.append(f"{j.get('id')}: done without a valid "
+                       f"finished_at ({detail})")
+    return out
+
+
+# Long-job split-reason gate (SYS-LONG-JOB-SPLIT-REASON, Dec 26 2026).
+# Cause: the atomic-job rule (Hadi Dec 24 15:24: one aspect, edit <=5 min;
+# a longer job is split or marked LONG with a measured reason) lived only
+# in prose -- scheduled KIT-PREFLIGHT-ARROW-GRAPH est 60 and
+# SYS-DAILY-PICTURES-FROM-REGISTER est 30 sat in the register with no
+# long_reason/split_into and nothing named them, while lead_med_min
+# doubled in the Dec 25 21:39-23:39 window on long jobs overrunning.
+# Fix at the write edge, transition-based like the entry/started-kind
+# gates: a job with est_min over LONG_JOB_EST_MIN (25) must carry a
+# long_reason (non-empty measured reason it cannot split) or a split_into
+# list naming the atomic jobs it was split into (entries must exist in
+# the register -- declared-but-missing is not a split). A write that
+# REGISTERS such a job (new id, any open status), LAUNCHES it (entering
+# scheduled/running/waiting_blender_admission), or WEAKENS a justified
+# job into an unjustified one (est raised over the threshold, reason
+# removed/emptied, split child deleted, est made unreadable) without a
+# justification is refused by name. A non-numeric/missing/bool/non-finite
+# est_min on such a write refuses by name too -- the rule cannot tell
+# whether it splits, and an unreadable estimate is never a pass.
+# History-safe: done/superseded are never refused or rewritten, and a
+# pre-existing unjustified scheduled/running job (grandfathered) keeps
+# passing unrelated edits; `jobsdb check` NAMES every scheduled/running
+# offender (long_job_issues, report only, like future stamps) until its
+# owner splits it or records the reason. Held/code-done rows are not
+# named (parked/awaiting review), but releasing one into
+# scheduled/running is gated. Register logic only: nothing here sits in
+# front of Blender, a draft or delivery (pipeline freeze).
+LONG_JOB_EST_MIN = 25
+LONG_JOB_NAMED_STATUSES = ("scheduled", "running")
+LONG_JOB_LAUNCH_STATUSES = ("scheduled", "running",
+                            "waiting_blender_admission")
+
+
+def _est_value(j):
+    """Finite positive est_min as a number, else None. Bool is not a
+    number here (True is not a 1-minute estimate); NaN/inf/huge-float
+    refuse. A huge int (10**400) is a real, very long estimate."""
+    v = j.get("est_min") if isinstance(j, dict) else None
+    if isinstance(v, bool) or not isinstance(v, (int, float)):
+        return None
+    if isinstance(v, float):
+        import math as _math
+        if not _math.isfinite(v):
+            return None
+    return v if v > 0 else None
+
+
+def _justified(j, ids):
+    """True when a long job carries its split justification: a
+    long_reason of at least 12 stripped chars (the claim_proof field
+    floor; 'x' is filling a field to quiet a finding, not a measured
+    reason), or split_into naming >=1 existing other job, no dupes."""
+    r = j.get("long_reason")
+    if isinstance(r, str) and len(r.strip()) >= 12:
+        return True
+    s = j.get("split_into")
+    if not isinstance(s, list) or not s:
+        return False
+    if any(not isinstance(x, str) or not x.strip() for x in s):
+        return False
+    names = [x.strip() for x in s]
+    return len(set(names)) == len(names) \
+        and j.get("id") not in names \
+        and all(x in ids for x in names)
+
+
+def long_job_problem(j, ids):
+    """One named problem string when job j is a long job without a
+    justification (or its est_min is unreadable), else None. Status is
+    the caller's call; never raises."""
+    if not isinstance(j, dict):
+        return None
+    est = _est_value(j)
+    if est is None:
+        return (f"{j.get('id')}: est_min {j.get('est_min')!r} is not a "
+                f"positive finite number, so the atomic-job rule cannot "
+                f"tell whether it splits; set est_min from the brief")
+    if est <= LONG_JOB_EST_MIN or _justified(j, ids):
+        return None
+    return (f"{j.get('id')}: est_min {est} is over "
+            f"{LONG_JOB_EST_MIN} with no long_reason (measured reason "
+            f"it cannot split) or split_into list naming existing jobs "
+            f"(got long_reason={j.get('long_reason')!r}, "
+            f"split_into={j.get('split_into')!r}); split it into atomic "
+            f"jobs or record why it cannot split")
+
+
+def long_job_issues(d):
+    """Scheduled/running long jobs without justification, named for
+    `jobsdb check` (report only: pre-existing rows are never rewritten
+    and check does not fail; the write gate stops new ones)."""
+    ids = {j.get("id") for j in d.get("jobs", []) if isinstance(j, dict)}
+    out = []
+    for j in d.get("jobs", []):
+        if not isinstance(j, dict) \
+                or j.get("status") not in LONG_JOB_NAMED_STATUSES:
+            continue
+        p = long_job_problem(j, ids)
+        if p:
+            out.append(p)
+    return out
+
+
+def long_job_problems(before_jobs, d):
+    """Write-edge gate: registering, launching or weakening into an
+    unjustified long job refuses by name. Grandfathered offenders pass
+    unrelated edits (check names them); done/superseded never refused."""
+    prev = {j.get("id"): j for j in before_jobs if isinstance(j, dict)}
+    before_ids = set(prev)
+    after_ids = {j.get("id") for j in d.get("jobs", [])
+                 if isinstance(j, dict)}
+    out = []
+    for j in d.get("jobs", []):
+        if not isinstance(j, dict) or j.get("status") in ("done",
+                                                          "superseded"):
+            continue
+        problem = long_job_problem(j, after_ids)
+        if problem is None:
+            continue
+        p = prev.get(j.get("id"))
+        if p is None:
+            out.append(f"cannot register: {problem}")
+        elif j.get("status") in LONG_JOB_LAUNCH_STATUSES \
+                and p.get("status") != j.get("status"):
+            out.append(f"cannot enter {j.get('status')}: {problem}")
+        elif long_job_problem(p, before_ids) is None:
+            out.append(f"edit would make it an unjustified long job: "
+                       f"{problem}")
+        else:
+            # Grandfathered offender: unrelated edits pass, but raising
+            # the estimate further while unjustified is worsening.
+            before_est, after_est = _est_value(p), _est_value(j)
+            if before_est is not None and (after_est is None
+                                           or after_est > before_est):
+                out.append(f"est_min raised on an unjustified long "
+                           f"job: {problem}")
+    return out
+
+
+# Estimate-rebase gate (SYS-ESTIMATE-REBASE-REPEAT, Dec 26 2026).
+# Cause (process review 07:44): repeat-task estimates never learned from
+# the first actual -- U3-REBIND-C01..C05-BEAD est 15/15/30/30/30, actual
+# 37.4/33.2/57.1/52.0/51.7 min (111.4 excess video min, same task five
+# times); 18 overruns / 234.1 excess min in the 05:39-07:39 window.
+# Fix at the write edge, transition-based like the long-job gate: when
+# the last measurable done sibling in a job's id family finished over
+# ESTIMATE_REBASE_RATIO (1.5) x its own est_min, a sibling whose est_min
+# is under that measured actual is STALE. Registering a stale sibling
+# (new id, any open status), launching one (entering scheduled/running/
+# waiting_blender_admission), or weakening one into staleness by its own
+# edit (est lowered, est_rebase_reason removed) refuses by name until
+# est_min is rebased to at least the measured actual or an
+# est_rebase_reason (>= 12 stripped chars, why this sibling measurably
+# differs) is recorded. A sibling finishing in the same edit never
+# blocks that edit's other jobs: pre-existing stale siblings pass
+# unrelated edits and are NAMED by `jobsdb check`
+# (estimate_rebase_issues, report only) until rebased. Done/superseded
+# history is never refused or rewritten.
+# Family (finite boundary): the id with a chunk token -C<1-2 digits>
+# (followed by '-' or end) replaced by -C#, then a trailing round
+# suffix -<1-99, no leading zero> replaced by -# (redo_chain.split_id's
+# round rule; OPS-RULES-0155 / U1-ARC-123 keep their number), and -#
+# appended when not already trailing, so bare, chunk and chunk+round
+# spellings all key together (U3-REBIND-C05-BEAD =
+# U3-REBIND-C01-BEAD-2; REV-SYS-ESTIMATE-REBASE-REPEAT must-fix: the
+# combined spelling keyed apart and a stale redo launched unrefused).
+# Unit and REV- prefixes stay in the family key, so U3/U4 and
+# build/review never share actuals. Renaming to a new family evades
+# by definition (same boundary as the redo-chain cap).
+# Last actual: the most recently finished done sibling (finish-time
+# precedence finished_at/finished/closed_at, start started_at/started,
+# the throughput reads) whose actual and est_min are both readable; if
+# that sibling finished within 1.5x its estimate the family has
+# learned and nothing is stale. An unreadable candidate est_min is the
+# long-job gate's refusal, not this one's. Register logic only:
+# nothing here sits in front of Blender, a draft or delivery.
+ESTIMATE_REBASE_RATIO = 1.5
+ESTIMATE_REBASE_NAMED_STATUSES = ("scheduled", "held")
+ESTIMATE_REBASE_LAUNCH_STATUSES = ("scheduled", "running",
+                                   "waiting_blender_admission")
+
+
+def estimate_family(job_id):
+    """Id family key: chunk token and round suffix stripped (above).
+    A bare base is round 1 of its family (redo_chain.split_id), so it
+    keys with its -2/-3 rounds."""
+    import re as _re
+    x = _re.sub(r"-C\d{1,2}(?=-|$)", "-C#", str(job_id or ""))
+    m = _re.match(r"^(.+)-([1-9]\d?)$", x)
+    if m:
+        return m.group(1) + "-#"
+    return x if x.endswith("-#") else x + "-#"
+
+
+def _start_time(j):
+    """Valid start epoch, throughput.t_start precedence (first truthy
+    of started_at/started), same sane bounds as _finish_time."""
+    v = next((j.get(k) for k in ("started_at", "started") if j.get(k)),
+             None)
+    if v is None or isinstance(v, bool):
+        return None
+    return _finish_time({"finished_at": v})
+
+
+def _job_actual_min(j):
+    """(actual_min, finish_epoch) for a done job, else (None, None).
+    Actual is finish minus start; a non-positive span is no evidence."""
+    if not isinstance(j, dict) or j.get("status") != "done":
+        return None, None
+    start, finish = _start_time(j), _finish_time(j)
+    if start is None or finish is None or finish <= start:
+        return None, None
+    return (finish - start) / 60.0, finish
+
+
+def _last_sibling_actual(jobs, candidate):
+    """(sibling, actual_min) of the last measurable done sibling in
+    candidate's family when it overran past the ratio, else None."""
+    fam = estimate_family(candidate.get("id"))
+    best = None
+    for j in jobs:
+        if not isinstance(j, dict) or j.get("id") == candidate.get("id") \
+                or estimate_family(j.get("id")) != fam:
+            continue
+        actual, finish = _job_actual_min(j)
+        est = _est_value(j)
+        if actual is None or est is None:
+            continue
+        key = (finish, actual, str(j.get("id")))
+        if best is None or key > best[0]:
+            best = (key, j, actual, est)
+    if best is None or best[2] <= ESTIMATE_REBASE_RATIO * best[3]:
+        return None
+    return best[1], best[2]
+
+
+def _rebase_reason_ok(j):
+    r = j.get("est_rebase_reason") if isinstance(j, dict) else None
+    return isinstance(r, str) and len(r.strip()) >= 12
+
+
+def estimate_rebase_problem(j, jobs):
+    """One named problem string when job j is a stale sibling (above),
+    else None. Status is the caller's call; never raises."""
+    if not isinstance(j, dict) or not j.get("id"):
+        return None
+    est = _est_value(j)
+    if est is None or _rebase_reason_ok(j):
+        return None
+    found = _last_sibling_actual(jobs, j)
+    if found is None:
+        return None
+    sibling, actual = found
+    if est >= actual:
+        return None
+    return (f"{j.get('id')}: est_min {est} is stale -- last sibling "
+            f"{sibling.get('id')} took {actual:.1f} min against est_min "
+            f"{_est_value(sibling)} (over {ESTIMATE_REBASE_RATIO}x), so "
+            f"the estimate never learned from the measured actual; "
+            f"rebase est_min to at least {actual:.1f} (over "
+            f"{LONG_JOB_EST_MIN} also needs long_reason/split_into) or "
+            f"record est_rebase_reason saying why this sibling "
+            f"measurably differs")
+
+
+def estimate_rebase_issues(d):
+    """Scheduled/held stale siblings, named for `jobsdb check`
+    (report only: pre-existing rows are never rewritten and check
+    does not fail; the write gate stops new ones)."""
+    jobs = [j for j in d.get("jobs", []) if isinstance(j, dict)]
+    out = []
+    for j in jobs:
+        if j.get("status") not in ESTIMATE_REBASE_NAMED_STATUSES:
+            continue
+        p = estimate_rebase_problem(j, jobs)
+        if p:
+            out.append(p)
+    return out
+
+
+def estimate_rebase_problems(before_jobs, d):
+    """Write-edge gate: registering, launching or weakening into a
+    stale sibling estimate refuses by name. A sibling finishing in
+    this edit makes pre-existing siblings stale only for naming, never
+    a refusal of that edit; grandfathered stale siblings pass
+    unrelated edits, but lowering est_min further while stale is
+    worsening. Done/superseded never refused."""
+    prev = {j.get("id"): j for j in before_jobs if isinstance(j, dict)}
+    after = [j for j in d.get("jobs", []) if isinstance(j, dict)]
+    out = []
+    for j in after:
+        if j.get("status") in ("done", "superseded"):
+            continue
+        problem = estimate_rebase_problem(j, after)
+        if problem is None:
+            continue
+        p = prev.get(j.get("id"))
+        if p is None:
+            out.append(f"cannot register: {problem}")
+        elif j.get("status") in ESTIMATE_REBASE_LAUNCH_STATUSES \
+                and p.get("status") != j.get("status"):
+            out.append(f"cannot enter {j.get('status')}: {problem}")
+        elif estimate_rebase_problem(p, before_jobs) is None:
+            # Weakening only by the candidate's own edit: a sibling
+            # finishing in this same write is new evidence, not an
+            # edit to this job, and must not block closing that
+            # sibling. est/reason/status are the fields that can
+            # weaken; anything else is an unrelated edit.
+            if _est_value(p) != _est_value(j) \
+                    or _rebase_reason_ok(p) != _rebase_reason_ok(j):
+                out.append(f"edit would make it a stale sibling "
+                           f"estimate: {problem}")
+        else:
+            before_est, after_est = _est_value(p), _est_value(j)
+            if before_est is not None and after_est is not None \
+                    and after_est < before_est:
+                out.append(f"est_min lowered on a stale sibling "
+                           f"estimate: {problem}")
+    return out
+
+
+# Code-done review-entry gate (SYS-CODEDONE-REVIEW-ENTRY, Dec 26 2026).
+# Cause: Dec 25 21:39 scan found U3-SCREEN-FLOORS code-done since 21:03
+# and SYS-CPULOCK-MIGRATE-CALLERS code-done since 21:09, neither with a
+# scheduled/running review naming it -- awaiting-review WIP with no
+# reviewer registered, discovered only by a later scan. Fix at the write
+# edge, transition-based like the entry/code-done-evidence gates: a
+# build/research job (research+build composite included; read from the
+# before OR after job, so re-typing in the same edit cannot evade)
+# ENTERING code-done -- new id, or any status change into it -- is
+# refused by name unless a scheduled/running review job lists it in
+# `reviews` or a method_verdict is already recorded on it. Registering
+# that review in the same update/add-json batch passes, because the
+# gate judges the after state of the whole register. Coverage is the
+# canonical shape only (worker_ops: a review lists the jobs it reviews
+# in `reviews`): exact type "review", status scheduled/running, and
+# `reviews` a list of exact non-empty strings naming the job. A string
+# `reviews`, a malformed/padded entry beside the name, review_of, a
+# REV-<id> id with no list, a done/held review, or a non-review job
+# listing it is a near miss, named in the refusal, never coverage --
+# verdict copying still parses the legacy string shape, so a done
+# review's verdict lands on the target and covers it that way.
+# History-safe: a pre-existing code-done job without coverage passes
+# unrelated edits and is named by `jobsdb check`
+# (code_done_review_issues, report only), never rewritten. But coverage
+# once present is monotonic while the job stays code-done: deleting
+# the review, finishing/superseding it without a verdict, dropping the
+# name from its list, or removing the verdict in an edit that leaves
+# the job code-done refuses by name (the same bad state by a second
+# write). Review/ops/publish/typeless jobs need no coverage of their
+# own. Register-status rule only: nothing here sits in front of
+# Blender, a draft or a film check (pipeline freeze).
+CODE_DONE_REVIEW_TYPES = ("build", "research")
+CODE_DONE_REVIEW_STATUSES = ("scheduled", "running")
+
+
+def _needs_review_coverage(job):
+    t = job.get("type") if isinstance(job, dict) else None
+    return isinstance(t, str) and any(
+        x in t.split("+") for x in CODE_DONE_REVIEW_TYPES)
+
+
+def _verdict_recorded(job):
+    v = job.get("method_verdict") if isinstance(job, dict) else None
+    return isinstance(v, str) and bool(v.strip())
+
+
+def _review_covers(review, target_id):
+    """True only for the canonical coverage shape: exact type review,
+    scheduled/running, `reviews` a list of exact non-empty strings
+    naming target_id, and not the target itself. Never raises."""
+    if not isinstance(review, dict) or review.get("type") != "review" \
+            or review.get("status") not in CODE_DONE_REVIEW_STATUSES \
+            or review.get("id") == target_id:
+        return False
+    r = review.get("reviews")
+    return isinstance(r, list) and bool(r) and all(
+        isinstance(x, str) and x and x == x.strip() for x in r) \
+        and target_id in r
+
+
+def _has_review_coverage(jobs, target):
+    return _verdict_recorded(target) or any(
+        _review_covers(j, target.get("id")) for j in jobs)
+
+
+def _coverage_near_misses(jobs, target_id):
+    """Review-shaped records that name target_id but do not cover it,
+    named so the refusal says exactly what to fix. Never raises."""
+    out = []
+    for j in jobs:
+        if not isinstance(j, dict) or j.get("id") == target_id:
+            continue
+        r = j.get("reviews")
+        named_list = isinstance(r, list) and target_id in r
+        padded_list = isinstance(r, list) and any(
+            isinstance(x, str) and x.strip() == target_id and x != target_id
+            for x in r)
+        named_string = isinstance(r, str) and target_id in [
+            x.strip() for x in r.split(",")]
+        ro = j.get("review_of")
+        named_review_of = ro == target_id or (
+            isinstance(ro, str) and target_id in [
+                x.strip() for x in ro.split(",")])
+        if j.get("type") != "review":
+            if named_list or named_string:
+                out.append(f"{j.get('id')} lists it but is type "
+                           f"{j.get('type')!r}, not review")
+            continue
+        if named_string:
+            out.append(f"{j.get('id')} reviews={r!r} is a string, not a "
+                       f"list")
+        elif named_list and j.get("status") \
+                not in CODE_DONE_REVIEW_STATUSES:
+            out.append(f"{j.get('id')} lists it but is "
+                       f"{j.get('status')}, not scheduled/running")
+        elif named_list or padded_list:
+            out.append(f"{j.get('id')} reviews={r!r} carries a "
+                       f"malformed/padded entry")
+        elif named_review_of:
+            out.append(f"{j.get('id')} names it in review_of, not "
+                       f"reviews")
+        elif j.get("id") == f"REV-{target_id}":
+            out.append(f"{j.get('id')} is named for it but does not "
+                       f"list it in reviews")
+    return out
+
+
+def _coverage_problem(target, jobs, verb):
+    near = _coverage_near_misses(jobs, target.get("id"))
+    return (f"{target.get('id')}: {verb} without review coverage: no "
+            f"scheduled/running review job lists it in reviews (list "
+            f"form) and no method_verdict is recorded"
+            + (f" (near misses: {'; '.join(near)})" if near else "")
+            + f"; register REV-{target.get('id')} (type review, status "
+              f"scheduled, reviews=[{target.get('id')!r}]) in the same "
+              f"batch, or record the verdict first")
+
+
+def code_done_review_problems(before_jobs, d):
+    """Write-edge gate: entering code-done uncovered, or weakening a
+    covered code-done job into an uncovered one, refuses by name.
+    Legacy uncovered code-done rows pass unrelated edits (check names
+    them); done/superseded history is never judged here. Malformed
+    register shapes (jobs not a list, non-object entry, missing/
+    non-string/duplicate id) refuse by name here too -- validate()
+    refuses them on every write anyway, and this gate must never crash
+    or silently skip a row it cannot read. Deleting a code-done
+    build/research job outright refuses: close or supersede it, so
+    awaiting-review work never vanishes from the register unnamed."""
+    raw = d.get("jobs") if isinstance(d, dict) else None
+    if not isinstance(raw, list):
+        return [f"register jobs must be a list, got "
+                f"{type(raw).__name__}; review coverage cannot be judged"]
+    out = []
+    seen = set()
+    for i, j in enumerate(raw):
+        if not isinstance(j, dict):
+            out.append(f"job #{i} is not an object "
+                       f"({type(j).__name__}); review coverage cannot "
+                       f"be judged")
+        elif not isinstance(j.get("id"), str) or not j["id"].strip():
+            out.append(f"job #{i} has no usable id ({j.get('id')!r}); "
+                       f"review coverage cannot be judged")
+        elif j["id"] in seen:
+            out.append(f"duplicate job id {j['id']!r}; review coverage "
+                       f"cannot tell the copies apart")
+        else:
+            seen.add(j["id"])
+    if out:
+        return out
+    jobs = raw
+    prev = {j["id"]: j for j in before_jobs
+            if isinstance(j, dict) and isinstance(j.get("id"), str)}
+    for p in before_jobs:
+        if isinstance(p, dict) and p.get("status") == "code-done" \
+                and _needs_review_coverage(p) \
+                and p.get("id") not in seen:
+            out.append(f"{p.get('id')}: code-done {p.get('type')} job "
+                       f"may not be deleted from the register; close "
+                       f"it to done or supersede it so the review "
+                       f"record stands")
+    for j in jobs:
+        if j.get("status") != "code-done":
+            continue
+        p = prev.get(j.get("id"))
+        if not (_needs_review_coverage(j) or _needs_review_coverage(p)):
+            continue
+        if _has_review_coverage(jobs, j):
+            continue
+        entering = p is None or p.get("status") != "code-done" \
+            or (_needs_review_coverage(j)
+                and not _needs_review_coverage(p))
+        if entering:
+            out.append(_coverage_problem(j, jobs, "cannot enter code-done"))
+        elif _has_review_coverage(before_jobs, p):
+            out.append(_coverage_problem(
+                j, jobs,
+                "edit would leave this code-done job"))
+    return out
+
+
+def code_done_review_issues(d):
+    """Pre-existing code-done build/research jobs without review
+    coverage, named for `jobsdb check` (report only: history is never
+    rewritten and check does not fail; the write gate stops new ones
+    and stops covered ones being weakened into this state)."""
+    raw = d.get("jobs") if isinstance(d, dict) else None
+    if not isinstance(raw, list):
+        return [f"register jobs must be a list, got "
+                f"{type(raw).__name__}; review coverage cannot be judged"]
+    jobs = [j for j in raw if isinstance(j, dict)]
+    out = []
+    for j in jobs:
+        if j.get("status") != "code-done" \
+                or not _needs_review_coverage(j) \
+                or _has_review_coverage(jobs, j):
+            continue
+        near = _coverage_near_misses(jobs, j.get("id"))
+        out.append(f"{j.get('id')}: code-done {j.get('type')} with no "
+                   f"scheduled/running review listing it in reviews "
+                   f"and no method_verdict recorded"
+                   + (f" (near misses: {'; '.join(near)})" if near
+                      else ""))
+    return out
+
+
+def skill_problems(d):
+    bad = []
+    for j in d["jobs"]:
+        for x in j.get("skills") or []:
+            if not os.path.isfile(os.path.expanduser(x)):
+                bad.append(f"{j['id']}: {x}")
+    return bad
+
+
+def validate(d):
+    if not isinstance(d, dict):
+        raise ValueError("register must be a JSON object")
+    for k in ("requests", "jobs"):
+        if not isinstance(d.get(k), list):
+            raise ValueError(f"register missing list '{k}'")
+    seen = set()
+    for i, j in enumerate(d["jobs"]):
+        if not isinstance(j, dict) or not j.get("id"):
+            raise ValueError(f"job #{i} has no id")
+        if j["id"] in seen:
+            raise ValueError(f"duplicate job id {j['id']}")
+        seen.add(j["id"])
+        if j.get("status") not in STATUSES:
+            raise ValueError(f"job {j['id']}: status {j.get('status')!r} not in {STATUSES}")
+        if "estimate_min" in j:
+            raise ValueError(f"job {j['id']}: use est_min, not estimate_min")
+        if "type" in j and j["type"] not in TYPES:
+            raise ValueError(f"job {j['id']}: type {j['type']!r} not in {TYPES}")
+        if "admission_role" in j and j["admission_role"] not in ADMISSION_ROLES:
+            raise ValueError(f"job {j['id']}: admission_role "
+                             f"{j['admission_role']!r} not in {ADMISSION_ROLES}")
+        if "kind" in j and j["kind"] not in KINDS:
+            raise ValueError(f"job {j['id']}: kind {j['kind']!r} not in {KINDS}")
+        # Held needs a reason naming the live blocker (SYS-DEAD-WORKER-
+        # HELD-STATE, Dec 26 2026): focus.hold_reason_problems is the one
+        # predicate (missing/whitespace/short/non-text/disagreeing all
+        # refuse by name; a truthy list passed the old check). Live held
+        # reasons all pass, so no history is refused.
+        import focus as _focus_hold
+        _hp = _focus_hold.hold_reason_problems(j)
+        if _hp:
+            raise ValueError(f"job {j['id']}: {'; '.join(_hp)}")
+    # Claim-proof gate (SYS-REWORK-GATE + SYS-VIDEO-CLAIM-GATE, Dec 25
+    # 2026): a system register job or video build job may be scheduled
+    # with an incomplete entry, but it never reads running or code-done
+    # (awaiting review) until claim_proof names its scope and finite
+    # boundary and, for a class claim, reference, known-bad, live-data
+    # shape test and the mechanical enumeration test.
+    # focus.claim_proof_problems is the one predicate; launch orders
+    # filter through focus.gated_ready. Done/superseded history untouched.
+    import focus as _focus
+    # Machine triggers (SYS-DAILIES-TRIGGER): a trigger field is exactly
+    # {job, condition} with a vocabulary condition naming a register job;
+    # anything else refuses at the write edge instead of reading unmet
+    # forever on the dashboard. focus.trigger_problems is the one predicate.
+    for j in d["jobs"]:
+        if j.get("trigger") is not None:
+            bad = _focus.trigger_problems(j["trigger"], seen, j["id"])
+            if bad:
+                raise ValueError(f"job {j['id']}: {'; '.join(bad)}")
+    for j in d["jobs"]:
+        if j.get("status") in ("running", "code-done"):
+            bad = _focus.claim_proof_problems(j, d)
+            if bad:
+                raise ValueError(f"job {j['id']}: {j['status']} job without "
+                                 f"complete claim_proof: {'; '.join(bad)}")
+    rvp = review_verdict_problems(d)
+    if rvp:
+        raise ValueError("review verdicts: " + "; ".join(rvp))
+    for i, r in enumerate(d["requests"]):
+        if not isinstance(r, dict) or not r.get("id"):
+            raise ValueError(f"request #{i} has no id")
+    json.dumps(d)  # serialisable
+    return d
+
+
+def read(path=PATH):
+    fd = _lock(path, exclusive=False)
+    try:
+        with open(path) as f:
+            return json.load(f)
+    finally:
+        _unlock(fd)
+
+
+def update(fn, path=PATH):
+    """Lock, read, apply fn(d) (mutate in place or return a new dict), validate, atomic write."""
+    fd = _lock(path, exclusive=True)
+    try:
+        with open(path) as f:
+            d = json.load(f)
+        import copy as _copy
+        before_jobs = _copy.deepcopy([j for j in d.get("jobs", []) if isinstance(j, dict)])
+        out = fn(d)
+        d = out if out is not None else d
+        normalize(d)
+        # Finished-at auto-stamp (SYS-FINISHED-AT-ON-DONE): entering
+        # done with no finish instant stamps finished_at here, named
+        # in finished_at_source, before every gate judges the write.
+        stamp_finished_at(before_jobs, d)
+        # Code-done review-entry gate first: it refuses malformed rows
+        # (non-object, unusable/duplicate id) by name, so no later gate
+        # can crash on a shape it cannot read.
+        crp = code_done_review_problems(before_jobs, d)
+        if crp:
+            raise ValueError("code-done review-entry gate: "
+                             + "; ".join(crp))
+        # Redo-chain cap (SYS-REDO-CHAIN-CAP/-2/-3, Dec 25 2026):
+        # registering a NEW job into a chain with >= 3 shortcut verdicts
+        # (any round spelling, -1 and bare base included), or launching
+        # a pre-registered redo into running/code-done from any other
+        # status (scheduled, held, waiting_blender_admission, done,
+        # superseded) into a capped chain, is refused until a
+        # rescope_decision note exists on the chain. Existing running
+        # jobs/chains are history and
+        # never refused here; validate() stays history-safe.
+        # redo_chain is the one predicate, shared with
+        # drift_check.r_redo_chain.
+        import redo_chain as _redo_chain
+        problems = (_redo_chain.new_redo_problems(before_jobs, d.get("jobs", []))
+                    + _redo_chain.launch_problems(before_jobs, d.get("jobs", [])))
+        if problems:
+            raise ValueError("redo chain cap: " + "; ".join(problems))
+        vtp = verdict_timestamp_problems(before_jobs, d.get("jobs", []))
+        if vtp:
+            raise ValueError("review verdict timestamp: " + "; ".join(vtp))
+        fsp = future_stamp_problems(before_jobs, d.get("jobs", []))
+        if fsp:
+            raise ValueError("future timestamp: " + "; ".join(fsp))
+        top = timestamp_order_problems(before_jobs, d.get("jobs", []))
+        if top:
+            raise ValueError("timestamp order: " + "; ".join(top))
+        aep = entry_problems(before_jobs, d)
+        if aep:
+            raise ValueError("register entry gate: " + "; ".join(aep))
+        cdp = code_done_problems(before_jobs, d)
+        if cdp:
+            raise ValueError("code-done evidence gate: " + "; ".join(cdp))
+        skp = started_kind_problems(before_jobs, d)
+        if skp:
+            raise ValueError("started/kind gate: " + "; ".join(skp))
+        fap = finished_at_problems(before_jobs, d)
+        if fap:
+            raise ValueError("finished-at gate: " + "; ".join(fap))
+        ljp = long_job_problems(before_jobs, d)
+        if ljp:
+            raise ValueError("long-job split-reason gate: "
+                             + "; ".join(ljp))
+        erp = estimate_rebase_problems(before_jobs, d)
+        if erp:
+            raise ValueError("estimate-rebase gate: "
+                             + "; ".join(erp))
+        validate(d)
+        dirn = os.path.dirname(path) or "."
+        tmp = tempfile.NamedTemporaryFile("w", dir=dirn, prefix=".jobs.", suffix=".tmp", delete=False)
+        try:
+            json.dump(d, tmp, indent=1, ensure_ascii=False)
+            tmp.write("\n")
+            tmp.flush()
+            os.fsync(tmp.fileno())
+            tmp.close()
+            try:
+                os.chmod(tmp.name, os.stat(path).st_mode & 0o777)
+            except OSError:
+                pass
+            os.replace(tmp.name, path)
+        except BaseException:
+            tmp.close()
+            if os.path.exists(tmp.name):
+                os.unlink(tmp.name)
+            raise
+        return d
+    finally:
+        _unlock(fd)
+
+
+def _val(s):
+    try:
+        return json.loads(s)
+    except ValueError:
+        return s
+
+
+def set_fields(job_id, fields, path=PATH):
+    def fn(d):
+        for j in d["jobs"]:
+            if j["id"] == job_id:
+                j.update(fields)
+                return
+        raise KeyError(f"no job {job_id}")
+    return update(fn, path)
+
+
+def add_json(obj, path=PATH):
+    if isinstance(obj, dict) and ("jobs" in obj or "requests" in obj):
+        jobs, reqs = obj.get("jobs", []), obj.get("requests", [])
+    elif isinstance(obj, list):
+        jobs, reqs = obj, []
+    else:
+        jobs, reqs = [obj], []
+
+    def merge(lst, items):
+        idx = {x["id"]: x for x in lst}
+        for it in items:
+            if it["id"] in idx:
+                idx[it["id"]].update(it)
+            else:
+                lst.append(it)
+                idx[it["id"]] = it
+
+    def fn(d):
+        merge(d["jobs"], jobs)
+        merge(d["requests"], reqs)
+    return update(fn, path)
+
+
+def main(argv):
+    if len(argv) >= 3 and argv[1] == "set":
+        fields = {}
+        for kv in argv[3:]:
+            k, _, v = kv.partition("=")
+            fields[k] = _val(v)
+        set_fields(argv[2], fields)
+        print(f"jobsdb: {argv[2]} updated: {', '.join(fields)}")
+    elif len(argv) == 3 and argv[1] == "add-json":
+        with open(argv[2]) as f:
+            add_json(json.load(f))
+        print("jobsdb: merged", argv[2])
+    elif len(argv) == 2 and argv[1] == "check":
+        d = validate(read())
+        bad = skill_problems(d)
+        if bad:
+            print("jobsdb: FAIL skill paths missing:\n  " + "\n  ".join(bad[:40]))
+            return 1
+        fut = future_stamps(d)
+        if fut:
+            print(f"jobsdb: {len(fut)} pre-existing future stamp(s), "
+                  f"named not rewritten (SYS-FUTURE-TIMESTAMP-GATE):\n  "
+                  + "\n  ".join(fut))
+        bad_pairs = timestamp_order_issues(d)
+        if bad_pairs:
+            print(f"jobsdb: {len(bad_pairs)} pre-existing timestamp "
+                  f"order/spelling problem(s), named not rewritten "
+                  f"(SYS-TIMESTAMP-ORDER-GATE):\n  "
+                  + "\n  ".join(bad_pairs))
+        sk = started_kind_issues(d)
+        if sk:
+            total = sum(len(ids) for fields in sk.values()
+                        for ids in fields.values())
+            print(f"jobsdb: {total} pre-existing running/code-done/done "
+                  f"row(s) missing started_at/kind, named not rewritten "
+                  f"(SYS-STARTED-KIND-AT-LAUNCH; entering a gated status "
+                  f"now requires both):")
+            for st in STARTED_KIND_STATUSES:
+                for f in ("started_at", "kind"):
+                    ids = sk.get(st, {}).get(f)
+                    if ids:
+                        print(f"  {st} without {f} ({len(ids)}): "
+                              + ", ".join(str(i) for i in ids))
+        fa = finished_at_issues(d)
+        if fa:
+            print(f"jobsdb: {len(fa)} pre-existing done row(s) "
+                  f"without a valid finished_at, named not rewritten "
+                  f"(SYS-FINISHED-AT-ON-DONE; entering done now "
+                  f"auto-stamps or refuses):\n  " + "\n  ".join(fa))
+        lj = long_job_issues(d)
+        if lj:
+            print(f"jobsdb: {len(lj)} scheduled/running long job(s) "
+                  f"without long_reason/split_into, named not rewritten "
+                  f"(SYS-LONG-JOB-SPLIT-REASON; registering/launching "
+                  f"one now refuses):\n  " + "\n  ".join(lj))
+        cr = code_done_review_issues(d)
+        if cr:
+            print(f"jobsdb: {len(cr)} code-done build/research job(s) "
+                  f"without review coverage, named not rewritten "
+                  f"(SYS-CODEDONE-REVIEW-ENTRY; entering code-done "
+                  f"uncovered now refuses):\n  " + "\n  ".join(cr))
+        er = estimate_rebase_issues(d)
+        if er:
+            print(f"jobsdb: {len(er)} scheduled/held job(s) with a "
+                  f"stale sibling estimate, named not rewritten "
+                  f"(SYS-ESTIMATE-REBASE-REPEAT; registering/launching "
+                  f"one now refuses):\n  " + "\n  ".join(er))
+        print(f"jobsdb: OK {len(d['jobs'])} jobs, {len(d['requests'])} requests")
+    else:
+        print(__doc__)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

@@ -1,0 +1,44 @@
+PASS right-first counted: A-RIGHT, D-ONE, H-LATE (got {'first_round_n': 7, 'first_round_right': 3, 'first_round_shortcut': 4, 'first_round_right_rate': 0.429, 'first_round_shortcut_ids': ['B-FIX', 'C-FIX', 'D-TWO', 'I-FALLBACK'], 'first_round_approx_timestamp': [], 'first_round_unwindowed': [], 'first_round_unwindowed_targets': []})
+PASS shortcut-first counted: B-FIX, C-FIX, D-TWO, I-FALLBACK (got {'first_round_n': 7, 'first_round_right': 3, 'first_round_shortcut': 4, 'first_round_right_rate': 0.429, 'first_round_shortcut_ids': ['B-FIX', 'C-FIX', 'D-TWO', 'I-FALLBACK'], 'first_round_approx_timestamp': [], 'first_round_unwindowed': [], 'first_round_unwindowed_targets': []})
+PASS rate 3/7 (got 0.429)
+PASS shortcut ids named (got ['B-FIX', 'C-FIX', 'D-TWO', 'I-FALLBACK'])
+PASS redo-round shapes: -2/-10/redo_of yes; plain and -1 no
+PASS empty register: n=0, rate None (never a fake 0% or 100%), none unwindowed
+PASS same-timestamp shortcut-then-right counts shortcut; right-then-shortcut counts right; fallback tie by review position (got {'first_round_n': 3, 'first_round_right': 1, 'first_round_shortcut': 2, 'first_round_right_rate': 0.333, 'first_round_shortcut_ids': ['J-TIE', 'L-TIE'], 'first_round_approx_timestamp': [], 'first_round_unwindowed': ['REV-M', 'REV-MISSING', 'REV-N'], 'first_round_unwindowed_targets': ['M-NOFIN', 'N-NOFIN', 'O-NOREVIEW']})
+PASS no-finish/missing-review verdicts named unwindowed, not counted (got {'first_round_n': 3, 'first_round_right': 1, 'first_round_shortcut': 2, 'first_round_right_rate': 0.333, 'first_round_shortcut_ids': ['J-TIE', 'L-TIE'], 'first_round_approx_timestamp': [], 'first_round_unwindowed': ['REV-M', 'REV-MISSING', 'REV-N'], 'first_round_unwindowed_targets': ['M-NOFIN', 'N-NOFIN', 'O-NOREVIEW']})
+PASS live baseline 06:00-06:41 EST: 8 right / 4 shortcut of 12 (got {'first_round_n': 12, 'first_round_right': 8, 'first_round_shortcut': 4, 'first_round_right_rate': 0.667, 'first_round_shortcut_ids': ['U2-BUILDER-VERIFY-GEN', 'U2-FLIGHT-APEX', 'U2-SELFTEST-GEN', 'U2-VERIFY-CAM-ROT'], 'first_round_approx_timestamp': [], 'first_round_unwindowed': [], 'first_round_unwindowed_targets': []})
+PASS live baseline shortcut ids (got ['U2-BUILDER-VERIFY-GEN', 'U2-FLIGHT-APEX', 'U2-SELFTEST-GEN', 'U2-VERIFY-CAM-ROT'])
+PASS timeless reviews window by recorded timestamp, approx named (got {'first_round_n': 3, 'first_round_right': 1, 'first_round_shortcut': 2, 'first_round_right_rate': 0.333, 'first_round_shortcut_ids': ['P-TARGETFIN', 'R-FALLBACK'], 'first_round_approx_timestamp': ['REV-P', 'REV-Q', 'REV-R'], 'first_round_unwindowed': [], 'first_round_unwindowed_targets': []})
+PASS live timeless reviews window by target finish, not unwindowed (got [])
+PASS live 07:41-09:39: 3 right / 2 shortcut, approx named, none unwindowed (got {'first_round_n': 5, 'first_round_right': 3, 'first_round_shortcut': 2, 'first_round_right_rate': 0.6, 'first_round_shortcut_ids': ['U2-BUILDER-CAMERA-KEYS', 'U2-BUILDER-HIDE-CARRIER'], 'first_round_approx_timestamp': ['REV-U2-BUILDER-CAMERA-KEYS', 'REV-U2-BUILDER-HIDE-CARRIER'], 'first_round_unwindowed': [], 'first_round_unwindowed_targets': []})
+PASS verdict_time finished_at=-1 is not exact/approx (got None, False)
+PASS verdict_time finished_at=0 is not exact/approx (got None, False)
+PASS verdict_time finished_at=inf is not exact/approx (got None, False)
+PASS verdict_time finished_at=-inf is not exact/approx (got None, False)
+PASS verdict_time finished_at=nan is not exact/approx (got None, False)
+PASS verdict_time finished_at=True is not exact/approx (got None, False)
+PASS verdict_time finished_at='soon' is not exact/approx (got None, False)
+PASS verdict_time finished_at='-1' is not exact/approx (got None, False)
+PASS verdict_time finished_at=1 is not exact/approx (got None, False)
+PASS verdict_time finished_at=1e+308 is not exact/approx (got None, False)
+PASS verdict_time finished_at='9999-12-31T00:00:00-05:00' is not exact/approx (got None, False)
+PASS garbage first field: consumer reads it too, falls to target approx (got 1798197300.0, True)
+PASS invalid started_at never approx (got 1798197300.0, True)
+PASS fake reviewer: approx by target finish / unwindowed, named (got {'first_round_n': 1, 'first_round_right': 0, 'first_round_shortcut': 1, 'first_round_right_rate': 0.0, 'first_round_shortcut_ids': ['S-FAKE'], 'first_round_approx_timestamp': ['FAKE-BUILD'], 'first_round_unwindowed': ['FAKE-BUILD'], 'first_round_unwindowed_targets': ['T-FAKE-NOFIN']})
+PASS compute fake reviewer: turn/defect by target finish (got 10.0, 1)
+PASS fix-turn own review lag 20m counted (got 30.0, [])
+PASS fix-turn lag exactly 24h counted (over = strictly over)
+PASS fix-turn lag 24h+1s excluded+named (got ['FIX-OWN'])
+PASS fix-turn legacy reviewer REV-LEGACY-U3-NO-METHOD-VERDICT excluded+named (got n=0, ['FIX-LEG'])
+PASS fix-turn legacy reviewer rev-legacy-x excluded+named (got n=0, ['FIX-LEG'])
+PASS fix-turn legacy reviewer REV-BATCH excluded+named (got n=0, ['FIX-LEG'])
+PASS fix-turn legacy reviewer REV-BATCH excluded+named (got n=0, ['FIX-LEG'])
+PASS fix-turn missing reviewer excluded+named
+PASS fix-turn hostile reviewed_by=['REV-OWN'] excluded+named, no crash
+PASS fix-turn hostile reviewed_by={'id': 'REV-OWN'} excluded+named, no crash
+PASS fix-turn hostile reviewed_by=42 excluded+named, no crash
+PASS fix-turn hostile reviewed_by=True excluded+named, no crash
+PASS fix-turn hostile reviewed_by='' excluded+named, no crash
+PASS fix-turn verdict before start excluded+named (never negative)
+PASS live 05:39-07:39 Dec 26 RD-AUDIO excluded+named (got med=None n=0 excl=['RD-AUDIO'])
+ALL PASS

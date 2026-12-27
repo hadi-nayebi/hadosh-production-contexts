@@ -1,0 +1,28 @@
+jobs total: 1407
+waiting_on values: {"'hadi'": 1}
+depends_on shapes: {'list': 1049, 'NoneType': 358}
+held waiting-on-Hadi locks: 1 ['LOCK-U3']
+LOCK-U3 open dependents: 21
+  U4-GEN-INPUTS status=scheduled kind=video corrects_finding=None
+  SYS-DAILY-PICTURES-FROM-REGISTER status=scheduled kind=system corrects_finding=None
+  U3-GATE-MSG-TRUNCATION-REST status=scheduled kind=video corrects_finding=None
+  KIT-HIDE-PARTITION-ARROW-ROWS status=scheduled kind=system corrects_finding=None
+  KIT-REMAP-EVAL-DOMAIN status=scheduled kind=system corrects_finding=None
+  KIT-PREFLIGHT-MAIN-CALLS-HARDEN status=scheduled kind=system corrects_finding=None
+  U3-SKELETON-LEADER-END-SHAPE status=scheduled kind=video corrects_finding=None
+  KIT-ARROW-LAYER-FALSY-CONTAINERS status=scheduled kind=system corrects_finding=None
+  KIT-ARROW-CHILD-TYPE-NAMES status=scheduled kind=system corrects_finding=None
+  SYS-HOLD-REASON-SPELLING status=scheduled kind=system corrects_finding=None
+  SYS-CLAIM-DIMS-POINTER-STEM status=scheduled kind=system corrects_finding=None
+  SYS-REVIEW-CLOSES-WITH-VERDICT status=scheduled kind=system corrects_finding=None
+  SYS-STALEHOLD-HADI-WAIT status=scheduled kind=system corrects_finding=None
+  SYS-HOLD-FIXTURE-TESTS status=scheduled kind=system corrects_finding=None
+  U3-SKELETON-LIVE-CONSUMER-SHAPE status=scheduled kind=video corrects_finding=None
+  U3-CATALOGUE-U3-OOM status=scheduled kind=video corrects_finding=None
+  SYS-ARCHIVE-BASELINE-FUTURE-T status=scheduled kind=system corrects_finding=None
+  U2-CAM-RIG-PROOF-REFRESH status=scheduled kind=system corrects_finding=None
+  OPS-CI-REPORT-RUN status=scheduled kind=system corrects_finding=None
+  SYS-DAILIES-HADI-WAIT status=scheduled kind=system corrects_finding=None
+  SYS-CODEDONE-ADD-RECORD-BIND status=scheduled kind=system corrects_finding=None
+LOCK-U3 corrective dependents: 0 []
+LOCK-U3 non-corrective dependents: 21

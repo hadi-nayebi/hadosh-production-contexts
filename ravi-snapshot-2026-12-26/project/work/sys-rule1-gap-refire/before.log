@@ -1,0 +1,18 @@
+FAIL refuse row 08:13 bucket counts 490/479  
+FAIL refuse row 08:13 pin count 7  
+FAIL refuse row 08:22 PASS count 23  
+FAIL refuse row 08:33 wrapper times  
+PASS accept numbers printed in log
+PASS accept decimal printed as claimed
+PASS accept identifier numbers not extracted
+PASS accept basis numbers unbound
+PASS accept no numbers in claim
+PASS accept fraction both printed
+FAIL refuse number inside larger number 1479  
+FAIL refuse number inside hash a479f  
+FAIL refuse decimal form mismatch 726.60 vs 726.6  
+PASS accept legacy code-done -> done, unbound old entry untouched
+FAIL refuse strengthening with unbound new entry  
+PASS accept strengthening with bound new entry
+PASS refuse weakening old record (monotonicity intact)
+PROBE FAIL 8 failures

@@ -1,0 +1,30 @@
+jobsdb from: /home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/jobsdb.py
+FAIL corrective depends on waiting lock refuses  
+PASS corrective with no lock dependency accepts
+FAIL corrective transitive via MID-1 refuses  
+PASS film job depending on lock accepts
+PASS unrelated system job depending on lock accepts
+PASS corrective naming done lock, depending on it, accepts
+FAIL corrective naming other-held (not waiting) refuses  
+FAIL corrective comma-string dependency refuses  
+FAIL corrective padded dependency refuses  
+FAIL malformed corrects_finding string field refuses  
+FAIL malformed corrects_finding list field refuses  
+FAIL malformed corrects_finding empty dict refuses  
+FAIL malformed corrects_finding missing waiting_on_job refuses  
+FAIL malformed corrects_finding missing rule refuses  
+FAIL malformed corrects_finding extra key refuses  
+FAIL malformed corrects_finding rule not text refuses  
+FAIL malformed corrects_finding rule empty refuses  
+FAIL malformed corrects_finding rule padded refuses  
+FAIL malformed corrects_finding waiting padded refuses  
+FAIL malformed corrects_finding waiting missing job refuses  
+FAIL malformed corrects_finding waiting self refuses  
+FAIL malformed corrects_finding waiting unhashable refuses  
+FAIL malformed corrects_finding field None refuses  
+FAIL malformed corrects_finding field True refuses  
+FAIL corrective malformed depends_on int refuses  
+FAIL corrective malformed depends_on list with int refuses  
+FAIL corrective malformed depends_on dict refuses  
+FAIL corrective malformed depends_on list with list refuses  
+PROBE PASS 4 FAIL 24

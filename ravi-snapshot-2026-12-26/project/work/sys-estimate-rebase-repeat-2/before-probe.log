@@ -1,0 +1,12 @@
+FAIL family U3-REBIND-C01-BEAD-2 == U3-REBIND-C05-BEAD U3-REBIND-C#-BEAD-# vs U3-REBIND-C#-BEAD
+FAIL family U3-REBIND-C1-BEAD-3 == U3-REBIND-C03-BEAD U3-REBIND-C#-BEAD-# vs U3-REBIND-C#-BEAD
+FAIL family DAILY-U3-C1-2 == DAILY-U3-C2 DAILY-U3-C#-# vs DAILY-U3-C#
+PASS family SYS-FOO == SYS-FOO-2 SYS-FOO-# vs SYS-FOO-#
+PASS family U3-REBIND-C01-BEAD-2 != REV-U3-REBIND-C03-BEAD U3-REBIND-C#-BEAD-# vs REV-U3-REBIND-C#-BEAD
+PASS family U3-REBIND-C01-BEAD-2 != U4-REBIND-C03-BEAD U3-REBIND-C#-BEAD-# vs U4-REBIND-C#-BEAD
+PASS family DAILY-U3-C6-CHUNK != DAILY-U3-C5 DAILY-U3-C#-CHUNK vs DAILY-U3-C#
+FAIL stale chunk+round candidate named by predicate None
+FAIL registering stale chunk+round refused by name accepted
+PASS rebased chunk+round registers clean 
+
+5 FAIL

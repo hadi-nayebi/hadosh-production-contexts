@@ -1,0 +1,28 @@
+FAIL P1 redesign-suffix closed right way: not capped ['X']
+FAIL P2 new-base redesign closed right way: not capped ['X']
+FAIL P3 decision-on-older + latest superseded: not capped ['X']
+FAIL plain done right-way successor: not capped ['X']
+FAIL decision + superseded, successor running: not capped ['X']
+PASS P4 held round3 no decision: capped ['X']
+PASS P4 launch refused
+PASS done shortcut chain end: capped ['X']
+PASS P1 closure does not licence registering X-3 without decision
+PASS P1 entry carrying its own decision: allowed
+PASS P2 closure does not licence registering X-3 without decision
+PASS P2 entry carrying its own decision: allowed
+PASS P3 closure does not licence registering X-4 without decision
+PASS P3 entry carrying its own decision: allowed
+PASS P1 closure does not licence launching held X-3 without decision
+PASS hostile successor dangling: still capped ['X']
+PASS hostile successor not done: still capped ['X']
+PASS hostile successor done shortcut, no decision: still capped ['X']
+PASS hostile successor done mixed: still capped ['X']
+PASS hostile superseded_by list: still capped ['X']
+PASS hostile latest held, superseded_by set: still capped ['X']
+PASS hostile successor same numeric base: still capped ['X']
+PASS hostile successor is review-of-other: still capped ['X']
+PASS hostile decision older, superseded_by dangling: still capped ['X']
+PASS hostile decision older, latest done not superseded: still capped ['X']
+PASS hostile redesign_of alone, no superseded_by: still capped ['X']
+PASS hostile decision older, latest superseded, no successor named: still capped ['X']
+FAIL

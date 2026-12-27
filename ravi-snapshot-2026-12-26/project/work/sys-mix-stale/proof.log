@@ -1,0 +1,15 @@
+cpulock: normal waited 5.6s
+PASS stale-short live-full silent
+PASS stale-full live-short fires naming ready
+PASS fresh short fires
+PASS fresh full silent
+PASS no reg_path uses ctx reg
+PASS hostile missing file refuses by name
+PASS hostile malformed json refuses by name
+PASS hostile top-level list refuses by name
+PASS hostile jobs not a list refuses by name
+PASS hostile jobs missing refuses by name
+PASS hostile job entry not a dict refuses by name
+PASS context() carries reg_path to jobs.json
+PASS catalogue _live_reg (51 mutants, 43 equivalent allowed)
+ALL PASS

@@ -1,0 +1,11 @@
+cpulock: normal waited 25.3s
+awaiting=0 state=ready order=DO NOW: Ravi launch DAILY-U3-C9 and send the daily. Done when DAILY-U3-C9 is running or the newest dailies entry is under 60 min old.
+awaiting=2 state=ready order=DO NOW: Ravi launch DAILY-U3-C9 and send the daily. Done when DAILY-U3-C9 is running or the newest dailies entry is under 60 min old.
+awaiting=3 state=ready order=DO NOW: Ravi launch DAILY-U3-C9 and send the daily. Done when DAILY-U3-C9 is running or the newest dailies entry is under 60 min old.
+awaiting=4 state=ready order=DO NOW: Ravi launch DAILY-U3-C9 and send the daily. Done when DAILY-U3-C9 is running or the newest dailies entry is under 60 min old.
+claim-blocked state=ready order=DO NOW: Ravi launch DAILY-U3-C9 and send the daily. Done when DAILY-U3-C9 is running or the newest dailies entry is under 60 min old.
+hostile jobs not list: state=absent order=DO NOW: Ravi send Hadi a preview of the latest changed stretch and log it in dailies.json. Done when the newest dailies entry is under 60 min old.
+hostile daily deps not list: state=broken order=DO NOW: Ravi fix the broken chain behind DAILY-U3-C9 (DAILY-U3-C9 depends_on is str, not a list). Done when the chain is live again or the daily is sent and logged in dailies.json.
+hostile awaiting unmeasurable: state=ready order=DO NOW: Ravi launch DAILY-U3-C9 and send the daily. Done when DAILY-U3-C9 is running or the newest dailies entry is under 60 min old.
+PROBE FAILS: ['awaiting=3: build launch ordered at full review column', 'awaiting=3: gated order does not name reviews', 'awaiting=4: build launch ordered at full review column', 'awaiting=4: gated order does not name reviews', 'claim-blocked daily launch-ordered', 'claim-blocked order does not name claim_proof']
+PROBE FAIL

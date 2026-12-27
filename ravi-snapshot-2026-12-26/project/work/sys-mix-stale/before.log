@@ -1,0 +1,13 @@
+FAIL stale-short live-full silent  [{'rule': 'MIX', 'severity': 'note', 'evidence': '1 system jobs running (minimum 2); none ready and no traced problem in process-review.json', 'order': 'No action required: no revealed process problem to work on; do not invent system busywork.', 'subject': 'system'}]
+FAIL stale-full live-short fires naming ready  []
+PASS fresh short fires
+PASS fresh full silent
+PASS no reg_path uses ctx reg
+FAIL hostile missing file refuses by name  no refusal
+FAIL hostile malformed json refuses by name  no refusal
+FAIL hostile top-level list refuses by name  no refusal
+FAIL hostile jobs not a list refuses by name  no refusal
+FAIL hostile jobs missing refuses by name  no refusal
+FAIL hostile job entry not a dict refuses by name  no refusal
+FAIL context() carries reg_path to jobs.json  None
+FAILURES: ['stale-short live-full silent', 'stale-full live-short fires naming ready', 'hostile missing file refuses by name', 'hostile malformed json refuses by name', 'hostile top-level list refuses by name', 'hostile jobs not a list refuses by name', 'hostile jobs missing refuses by name', 'hostile job entry not a dict refuses by name', 'context() carries reg_path to jobs.json']

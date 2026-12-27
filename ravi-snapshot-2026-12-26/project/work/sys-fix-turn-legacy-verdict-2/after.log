@@ -1,0 +1,28 @@
+PASS verdict 'right way' counted (n=1 med=30.0)
+PASS verdict 'right' counted (n=1 med=30.0)
+PASS verdict 'right-way' counted (n=1 med=30.0)
+PASS verdict 'Right Way' counted (n=1 med=30.0)
+PASS verdict 'right way (REV-U1-CHECKS)' counted (n=1 med=30.0)
+PASS starts-with-right prose counted per _verdict_class (n=1)
+PASS verdict 'shortcut' not a fix candidate (n=0 excl=[])
+PASS verdict 'shortcut: round-1 holes closed, evidence right, but two holes' not a fix candidate (n=0 excl=[])
+PASS verdict 'mixed: 1 right way, 1 shortcut (superseded)' not a fix candidate (n=0 excl=[])
+PASS verdict 'mixed: 9 right way, 1 shortcut, 2 not reviewed - legacy' not a fix candidate (n=0 excl=[])
+PASS verdict 'not right way' not a fix candidate (n=0 excl=[])
+PASS verdict 'not-right-way' not a fix candidate (n=0 excl=[])
+PASS verdict 'not reviewed - legacy, evidence does not survive' not a fix candidate (n=0 excl=[])
+PASS verdict 'unsure' not a fix candidate (n=0 excl=[])
+PASS verdict '' not a fix candidate (n=0 excl=[])
+PASS verdict None not a fix candidate (n=0 excl=[])
+PASS verdict 42 not a fix candidate (n=0 excl=[])
+PASS verdict True not a fix candidate (n=0 excl=[])
+PASS verdict ['right way'] not a fix candidate (n=0 excl=[])
+PASS verdict {'v': 'right way'} not a fix candidate (n=0 excl=[])
+PASS live 4 shortcut-prose fixes not counted (n=0 med=None excl=[])
+INFO U3-KIT-STAGING-2 verdict_class=shortcut
+INFO U3-KIT-STAGING-3 verdict_class=shortcut
+INFO U3-KIT-STAGING-5 verdict_class=shortcut
+INFO U3-SPEC-SKELETON-2 verdict_class=shortcut
+PASS live 05:39-07:39 Dec 26 RD-AUDIO excluded+named (n=0 excl=['RD-AUDIO'])
+INFO wide window fix_n=29 med=12.0 excluded=['AUDIT-U3-METHOD-3', 'RD-AUDIO', 'REV-INV-U2-FIX', 'REV-REDO2-U3-GEN-C5-PHOTO-CHECK', 'U1-ARC-123', 'U1-ARC-ENGLISH', 'U1-ARC-NUMBERS', 'U1-ARC-WORDS', 'U1-AUDIO-KIT', 'U1-CAM-RIG', 'U1-PENCIL-PATH', 'U1-SESSION1-FIX', 'U1-SIGN-KEEP', 'U1-TRAY-SPARSE', 'U3-PHOTO-APPLY-2']
+PROBE PASS

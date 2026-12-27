@@ -1,0 +1,37 @@
+live derived claims 278
+census capital-X dimension: 0 []
+census triple dimension: 0 []
+census fraction digit/digit: 54 ['32/35', '30/30', '21/24', '17/17', '166/166']
+census ratio digit:digit: 7 ['01:47', '03:39', '06:27', '05:39', '05:39']
+census hyphen range plain: 33 ['1-842', '1-1962', '3704-3849', '3432-4084', '1273-2218']
+census dotdot with unit: 0 []
+census dimension with unit: 0 []
+census plus-minus: 0 []
+census tilde range: 0 []
+census slash-unit digit tail: 1 ['842f/2']
+extract 'still 1280X720' -> ['1280X720']
+extract 'vol 1280x720x30' -> ['1280x720x30']
+extract 'half 1/2 done' -> ['1/2']
+extract 'aspect 16:9' -> ['16:9']
+extract 'range 5-10 frames' -> ['5-10']
+extract 'span 0..5s' -> ['0..5s']
+extract 'size 1280x720px' -> ['1280x720px']
+extract 'rate 3/worker' -> ['3/worker']
+extract 'tol 0.1+/-0.02' -> ['0.1+/-0.02']
+PASS refuse unbound unseen claim 'still 1280X720'
+PASS refuse unbound unseen claim 'vol 1280x720x30'
+PASS refuse unbound unseen claim 'half 1/2 done'
+PASS refuse unbound unseen claim 'aspect 16:9'
+PASS refuse unbound unseen claim 'span 0..5s'
+PASS refuse unbound unseen claim 'size 1280x720px'
+PASS honest dimension/slash/dotdot/number-word pass
+PASS bare 720 does not bind inside 1280x720 log token
+PASS silent-PASS hostile on invalid record refuses
+PASS wrong-shape hostile on invalid record refuses
+PASS valid hostile repair on invalid record passes
+PASS hostile container to string on invalid record refuses
+PASS record to string refuses
+PASS unbound dimension derived on invalid record refuses
+INFO duplicate hostile append on invalid record ok= True 
+PASS swap-out recorded hostile entry refuses (monotonic)
+PLANTS PASS 0 failures []

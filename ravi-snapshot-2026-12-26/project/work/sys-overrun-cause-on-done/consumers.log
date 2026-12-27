@@ -1,0 +1,6 @@
+consumer test_code_done_evidence.py rc=0 overrun_gate_fails=0
+consumer test_corrective_wait_unblock.py rc=0 overrun_gate_fails=0
+consumer test_finished_at_on_done.py rc=0 overrun_gate_fails=0
+consumer test_prose_count_evidence.py rc=0 overrun_gate_fails=0
+consumer test_review_spelling_evidence.py rc=0 overrun_gate_fails=0
+consumer test_census_evidence.py rc=0 overrun_gate_fails=0

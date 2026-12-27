@@ -1,0 +1,45 @@
+PASS prose-edited files->none -> REFUSED ['PROBE: recorded prose_count_evidence files record may not be replaced by claim "none", removed or turned bogus: bound prose entries are evidence and a still-valid emptier record is weakening, whatever the prose/log files now say (strengthen or repair it, never empty it)']
+PASS prose-edited files->padded none -> REFUSED ['PROBE: recorded prose_count_evidence files record may not be replaced by claim "none", removed or turned bogus: bound prose entries are evidence and a still-valid emptier record is weakening, whatever the prose/log files now say (strengthen or repair it, never empty it)']
+PASS prose-edited entry drop -> REFUSED ["PROBE: recorded prose_count_evidence prose entries may not be removed once recorded (['work/sys-prose-count-drift-3/tmp/OTHER.md'] gone; add entries to strengthen, never delete bound prose)"]
+PASS prose-edited record removed -> REFUSED ['PROBE: recorded prose_count_evidence files record may not be replaced by claim "none", removed or turned bogus: bound prose entries are evidence and a still-valid emptier record is weakening, whatever the prose/log files now say (strengthen or repair it, never empty it)']
+PASS prose-edited unchanged unrelated -> ACCEPTED
+PASS prose-edited repair by exemption -> ACCEPTED
+PASS log-deleted files->none -> REFUSED ['PROBE: recorded prose_count_evidence files record may not be replaced by claim "none", removed or turned bogus: bound prose entries are evidence and a still-valid emptier record is weakening, whatever the prose/log files now say (strengthen or repair it, never empty it)']
+PASS log-deleted entry drop -> REFUSED ["PROBE: recorded prose_count_evidence prose entries may not be removed once recorded (['work/sys-prose-count-drift-3/tmp/OTHER.md'] gone; add entries to strengthen, never delete bound prose)"]
+PASS log-deleted unchanged unrelated -> ACCEPTED
+PASS log-deleted repair by new log -> ACCEPTED
+PASS stale-exempt files->none -> REFUSED ['PROBE: recorded prose_count_evidence files record may not be replaced by claim "none", removed or turned bogus: bound prose entries are evidence and a still-valid emptier record is weakening, whatever the prose/log files now say (strengthen or repair it, never empty it)']
+PASS stale-exempt entry drop -> REFUSED ["PROBE: recorded prose_count_evidence prose entries may not be removed once recorded (['work/sys-prose-count-drift-3/tmp/OTHER.md'] gone; add entries to strengthen, never delete bound prose)"]
+PASS stale-exempt unchanged unrelated -> ACCEPTED
+PASS stale-exempt repair drop exemption -> ACCEPTED
+PASS prose-deleted files->none -> REFUSED ['PROBE: recorded prose_count_evidence files record may not be replaced by claim "none", removed or turned bogus: bound prose entries are evidence and a still-valid emptier record is weakening, whatever the prose/log files now say (strengthen or repair it, never empty it)']
+PASS prose-deleted entry drop -> REFUSED ["PROBE: recorded prose_count_evidence prose entries may not be removed once recorded (['work/sys-prose-count-drift-3/tmp/OTHER.md'] gone; add entries to strengthen, never delete bound prose)"]
+PASS prose-deleted unchanged unrelated -> ACCEPTED
+PASS prose-recreated same path kept -> ACCEPTED
+PASS files-empty -> none -> REFUSED ['PROBE: recorded prose_count_evidence files record may not be replaced by claim "none", removed or turned bogus: bound prose entries are evidence and a still-valid emptier record is weakening, whatever the prose/log files now say (strengthen or repair it, never empty it)']
+PASS files-empty -> repaired files -> ACCEPTED
+PASS files-nonlist -> none -> REFUSED ['PROBE: recorded prose_count_evidence files record may not be replaced by claim "none", removed or turned bogus: bound prose entries are evidence and a still-valid emptier record is weakening, whatever the prose/log files now say (strengthen or repair it, never empty it)']
+PASS none+files -> none -> REFUSED ['PROBE: recorded prose_count_evidence files record may not be replaced by claim "none", removed or turned bogus: bound prose entries are evidence and a still-valid emptier record is weakening, whatever the prose/log files now say (strengthen or repair it, never empty it)']
+PASS none -> removed -> REFUSED ['PROBE: recorded prose_count_evidence claim "none" may not be removed or turned bogus; strengthen it to files or repair it, never empty it']
+PASS none -> bogus claim -> REFUSED ['PROBE: recorded prose_count_evidence claim "none" may not be removed or turned bogus; strengthen it to files or repair it, never empty it']
+PASS none -> files strengthening -> ACCEPTED
+PASS none invalid reason -> repaired none -> ACCEPTED
+PASS none invalid reason -> removed -> REFUSED ['PROBE: recorded prose_count_evidence claim "none" may not be removed or turned bogus; strengthen it to files or repair it, never empty it']
+PASS bogus record -> none repair -> ACCEPTED
+PASS bogus record unchanged unrelated -> ACCEPTED
+PASS valid files->none -> REFUSED ['PROBE: recorded prose_count_evidence files record may not be replaced by claim "none", removed or turned bogus: bound prose entries are evidence and a still-valid emptier record is weakening, whatever the prose/log files now say (strengthen or repair it, never empty it)']
+PASS valid entry drop -> REFUSED ["PROBE: recorded prose_count_evidence prose entries may not be removed once recorded (['work/sys-prose-count-drift-3/tmp/OTHER.md'] gone; add entries to strengthen, never delete bound prose)"]
+PASS valid files->files add entry -> ACCEPTED
+live U4-NAMING-EMPHASIS-AUDIT record invalid: True ["prose_count_evidence.files[0].exempt token 'unit4-build/dump' is not a digit-bearing token in 'work/u4-naming-emphasis-audit/README.md' (stale or copied exemption; identifiers/hashes/paths are already exempt by the grammar)", "prose_count_evidence.files[0] prose tokens ['6'] in 'work/u4-naming-emphasis-audit/README.md' not printed whole in its stored logs: a derived count in evidence prose binds to a stored command/log like a code_done derived entry, is exempted by name with a reason, or is removed"]
+PASS live naming-audit files->none -> REFUSED ['U4-NAMING-EMPHASIS-AUDIT: recorded prose_count_evidence files record may not be replaced by claim "none", removed or turned bogus: bound prose entries are evidence and a still-valid emptier record is weakening, whatever the prose/log files now say (strengthen or repair it, never empty it)']
+PASS live naming-audit unchanged unrelated -> ACCEPTED
+PASS entry renamed before edit refused -> REFUSED ["PROBE: recorded prose_count_evidence prose entries may not be removed once recorded (['work/sys-prose-count-drift-3/tmp/OTHER.md'] gone; add entries to strengthen, never delete bound prose)"]
+PASS entry renamed added not replaced -> ACCEPTED
+PASS entry swap identical copy -> REFUSED ["PROBE: recorded prose_count_evidence prose entries may not be removed once recorded (['work/sys-prose-count-drift-3/tmp/OTHER.md'] gone; add entries to strengthen, never delete bound prose)"]
+PASS duplicate entry one dropped -> REFUSED ["PROBE: recorded prose_count_evidence prose entries may not be removed once recorded (['work/sys-prose-count-drift-3/tmp/OTHER.md'] gone; add entries to strengthen, never delete bound prose)"]
+PASS malformed entry dropped -> REFUSED ['PROBE: recorded prose_count_evidence prose entries may not be removed once recorded ([\'{"cwd": "PROJ", "logs": ["work/sys-prose-count-drift-3/tmp/run.log"]}\'] gone; add entries to strengthen, never delete bound prose)']
+PASS malformed entry kept unchanged -> ACCEPTED
+PASS unhashable after entry -> REFUSED ["PROBE: recorded prose_count_evidence prose entries may not be removed once recorded (['work/sys-prose-count-drift-3/tmp/README.md'] gone; add entries to strengthen, never delete bound prose)"]
+PASS files-dict -> none -> REFUSED ['PROBE: recorded prose_count_evidence files record may not be replaced by claim "none", removed or turned bogus: bound prose entries are evidence and a still-valid emptier record is weakening, whatever the prose/log files now say (strengthen or repair it, never empty it)']
+PASS files-dict -> repaired files -> ACCEPTED
+PROBE PASS 43 FAIL 0

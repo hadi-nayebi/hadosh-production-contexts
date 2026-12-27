@@ -1,0 +1,9 @@
+source jobs 1457
+judged chain members 8
+named unjudged 1449
+capped chains 3 ['CHUNK-MAP', 'RQ-FLAMENCO-TRIAL', 'SKILL-CHECKS-IN-SKILLS']
+CHUNK-MAP shortcuts 2 ['CHUNK-MAP', 'CHUNK-MAP-2'] latest CHUNK-MAP-3 held latest_decision False capped True closure None
+RQ-FLAMENCO-TRIAL shortcuts 2 ['RQ-FLAMENCO-TRIAL', 'RQ-FLAMENCO-TRIAL-2'] latest RQ-FLAMENCO-TRIAL-3 held latest_decision False capped True closure None
+SKILL-CHECKS-IN-SKILLS shortcuts 2 ['SKILL-CHECKS-IN-SKILLS', 'SKILL-CHECKS-IN-SKILLS-2'] latest SKILL-CHECKS-IN-SKILLS-2 done latest_decision False capped True closure None
+cited reviews REV-CHUNK-MAP REV-CHUNK-MAP-2 REV-RQ-FLAMENCO-TRIAL REV-RQ-FLAMENCO-TRIAL-2 REV-SKILL-CHECKS-IN-SKILLS REV-SKILL-CHECKS-IN-SKILLS-2
+successor SKILL-COMMANDS-RUNNER-2

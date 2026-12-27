@@ -1,0 +1,483 @@
+FAIL RENDER id seed status=scheduled: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed status=scheduled: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed status=scheduled: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=scheduled dep=running: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=scheduled dep=running: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed status=scheduled: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=scheduled dep=code-done: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=scheduled dep=code-done: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed status=scheduled: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=scheduled dep=held: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=scheduled dep=held: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed status=scheduled: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=scheduled dep=done: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=scheduled dep=done: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed status=scheduled: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=scheduled dep=superseded: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=scheduled dep=superseded: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed status=scheduled: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=scheduled dep=applied: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=scheduled dep=applied: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed status=scheduled: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=scheduled dep=None: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=scheduled dep=None: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed status=running: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed status=running: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed status=running: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=running dep=running: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=running dep=running: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed status=running: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=running dep=code-done: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=running dep=code-done: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed status=running: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=running dep=held: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=running dep=held: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed status=running: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=running dep=done: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=running dep=done: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed status=running: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=running dep=superseded: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=running dep=superseded: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed status=running: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=running dep=applied: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=running dep=applied: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed status=running: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=running dep=None: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=running dep=None: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed status=code-done: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed status=code-done: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed status=code-done: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=code-done dep=running: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=code-done dep=running: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed status=code-done: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=code-done dep=code-done: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=code-done dep=code-done: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed status=code-done: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=code-done dep=held: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=code-done dep=held: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed status=code-done: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=code-done dep=done: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=code-done dep=done: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed status=code-done: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=code-done dep=superseded: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=code-done dep=superseded: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed status=code-done: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=code-done dep=applied: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=code-done dep=applied: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed status=code-done: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=code-done dep=None: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=code-done dep=None: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed status=waiting_blender_admission: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed status=waiting_blender_admission: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed status=waiting_blender_admission: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=waiting_blender_admission dep=running: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=waiting_blender_admission dep=running: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed status=waiting_blender_admission: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=waiting_blender_admission dep=code-done: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=waiting_blender_admission dep=code-done: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed status=waiting_blender_admission: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=waiting_blender_admission dep=held: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=waiting_blender_admission dep=held: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed status=waiting_blender_admission: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=waiting_blender_admission dep=done: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=waiting_blender_admission dep=done: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed status=waiting_blender_admission: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=waiting_blender_admission dep=superseded: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=waiting_blender_admission dep=superseded: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed status=waiting_blender_admission: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=waiting_blender_admission dep=applied: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=waiting_blender_admission dep=applied: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed status=waiting_blender_admission: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=waiting_blender_admission dep=None: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=waiting_blender_admission dep=None: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=applied dep=scheduled: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=applied dep=scheduled: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=applied dep=waiting_blender_admission: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=applied dep=waiting_blender_admission: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=applied dep=running: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=applied dep=running: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=applied dep=code-done: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=applied dep=code-done: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=applied dep=held: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=applied dep=held: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=applied dep=done: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=applied dep=done: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=applied dep=superseded: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=applied dep=superseded: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=applied dep=applied: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=applied dep=applied: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=applied dep=None: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=applied dep=None: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=None dep=scheduled: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=None dep=scheduled: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=None dep=waiting_blender_admission: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=None dep=waiting_blender_admission: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=None dep=running: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=None dep=running: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=None dep=code-done: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=None dep=code-done: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=None dep=held: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=None dep=held: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=None dep=done: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=None dep=done: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=None dep=superseded: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=None dep=superseded: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=None dep=applied: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=None dep=applied: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=None dep=None: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id seed=None dep=None: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=scheduled: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=scheduled: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=scheduled: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=scheduled dep=running: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=scheduled dep=running: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=scheduled: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=scheduled dep=code-done: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=scheduled dep=code-done: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=scheduled: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=scheduled dep=held: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=scheduled dep=held: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=scheduled: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=scheduled dep=done: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=scheduled dep=done: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=scheduled: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=scheduled dep=superseded: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=scheduled dep=superseded: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=scheduled: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=scheduled dep=applied: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=scheduled dep=applied: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=scheduled: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=scheduled dep=None: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=scheduled dep=None: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=running: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=running: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=running: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=running dep=running: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=running dep=running: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=running: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=running dep=code-done: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=running dep=code-done: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=running: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=running dep=held: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=running dep=held: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=running: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=running dep=done: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=running dep=done: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=running: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=running dep=superseded: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=running dep=superseded: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=running: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=running dep=applied: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=running dep=applied: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=running: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=running dep=None: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=running dep=None: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=code-done: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=code-done: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=code-done: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=code-done dep=running: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=code-done dep=running: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=code-done: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=code-done dep=code-done: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=code-done dep=code-done: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=code-done: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=code-done dep=held: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=code-done dep=held: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=code-done: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=code-done dep=done: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=code-done dep=done: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=code-done: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=code-done dep=superseded: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=code-done dep=superseded: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=code-done: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=code-done dep=applied: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=code-done dep=applied: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=code-done: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=code-done dep=None: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=code-done dep=None: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=waiting_blender_admission: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=waiting_blender_admission: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=waiting_blender_admission: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=waiting_blender_admission dep=running: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=waiting_blender_admission dep=running: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=waiting_blender_admission: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=waiting_blender_admission dep=code-done: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=waiting_blender_admission dep=code-done: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=waiting_blender_admission: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=waiting_blender_admission dep=held: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=waiting_blender_admission dep=held: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=waiting_blender_admission: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=waiting_blender_admission dep=done: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=waiting_blender_admission dep=done: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=waiting_blender_admission: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=waiting_blender_admission dep=superseded: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=waiting_blender_admission dep=superseded: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=waiting_blender_admission: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=waiting_blender_admission dep=applied: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=waiting_blender_admission dep=applied: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed status=waiting_blender_admission: seed membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=waiting_blender_admission dep=None: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=waiting_blender_admission dep=None: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=applied dep=scheduled: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=applied dep=scheduled: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=applied dep=waiting_blender_admission: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=applied dep=waiting_blender_admission: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=applied dep=running: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=applied dep=running: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=applied dep=code-done: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=applied dep=code-done: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=applied dep=held: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=applied dep=held: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=applied dep=done: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=applied dep=done: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=applied dep=superseded: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=applied dep=superseded: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=applied dep=applied: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=applied dep=applied: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=applied dep=None: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=applied dep=None: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=None dep=scheduled: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=None dep=scheduled: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=None dep=waiting_blender_admission: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=None dep=waiting_blender_admission: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=None dep=running: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=None dep=running: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=None dep=code-done: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=None dep=code-done: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=None dep=held: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=None dep=held: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=None dep=done: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=None dep=done: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=None dep=superseded: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=None dep=superseded: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=None dep=applied: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=None dep=applied: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=None dep=None: input membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL RENDER id render_kind final seed=None dep=None: transitive membership {'U3-INPUT', 'U3-INPUT-2'}
+FAIL render_kind draft seed status=scheduled: seed membership set()
+FAIL render_kind draft seed=scheduled dep=scheduled: input membership set()
+FAIL render_kind draft seed=scheduled dep=scheduled: transitive membership set()
+FAIL render_kind draft seed status=scheduled: seed membership set()
+FAIL render_kind draft seed=scheduled dep=waiting_blender_admission: input membership set()
+FAIL render_kind draft seed=scheduled dep=waiting_blender_admission: transitive membership set()
+FAIL render_kind draft seed status=scheduled: seed membership set()
+FAIL render_kind draft seed status=scheduled: seed membership set()
+FAIL render_kind draft seed status=scheduled: seed membership set()
+FAIL render_kind draft seed status=scheduled: seed membership set()
+FAIL render_kind draft seed status=scheduled: seed membership set()
+FAIL render_kind draft seed status=scheduled: seed membership set()
+FAIL render_kind draft seed status=scheduled: seed membership set()
+FAIL render_kind draft seed status=running: seed membership set()
+FAIL render_kind draft seed=running dep=scheduled: input membership set()
+FAIL render_kind draft seed=running dep=scheduled: transitive membership set()
+FAIL render_kind draft seed status=running: seed membership set()
+FAIL render_kind draft seed=running dep=waiting_blender_admission: input membership set()
+FAIL render_kind draft seed=running dep=waiting_blender_admission: transitive membership set()
+FAIL render_kind draft seed status=running: seed membership set()
+FAIL render_kind draft seed status=running: seed membership set()
+FAIL render_kind draft seed status=running: seed membership set()
+FAIL render_kind draft seed status=running: seed membership set()
+FAIL render_kind draft seed status=running: seed membership set()
+FAIL render_kind draft seed status=running: seed membership set()
+FAIL render_kind draft seed status=running: seed membership set()
+FAIL render_kind draft seed status=code-done: seed membership set()
+FAIL render_kind draft seed=code-done dep=scheduled: input membership set()
+FAIL render_kind draft seed=code-done dep=scheduled: transitive membership set()
+FAIL render_kind draft seed status=code-done: seed membership set()
+FAIL render_kind draft seed=code-done dep=waiting_blender_admission: input membership set()
+FAIL render_kind draft seed=code-done dep=waiting_blender_admission: transitive membership set()
+FAIL render_kind draft seed status=code-done: seed membership set()
+FAIL render_kind draft seed status=code-done: seed membership set()
+FAIL render_kind draft seed status=code-done: seed membership set()
+FAIL render_kind draft seed status=code-done: seed membership set()
+FAIL render_kind draft seed status=code-done: seed membership set()
+FAIL render_kind draft seed status=code-done: seed membership set()
+FAIL render_kind draft seed status=code-done: seed membership set()
+FAIL render_kind draft seed status=waiting_blender_admission: seed membership set()
+FAIL render_kind draft seed=waiting_blender_admission dep=scheduled: input membership set()
+FAIL render_kind draft seed=waiting_blender_admission dep=scheduled: transitive membership set()
+FAIL render_kind draft seed status=waiting_blender_admission: seed membership set()
+FAIL render_kind draft seed=waiting_blender_admission dep=waiting_blender_admission: input membership set()
+FAIL render_kind draft seed=waiting_blender_admission dep=waiting_blender_admission: transitive membership set()
+FAIL render_kind draft seed status=waiting_blender_admission: seed membership set()
+FAIL render_kind draft seed status=waiting_blender_admission: seed membership set()
+FAIL render_kind draft seed status=waiting_blender_admission: seed membership set()
+FAIL render_kind draft seed status=waiting_blender_admission: seed membership set()
+FAIL render_kind draft seed status=waiting_blender_admission: seed membership set()
+FAIL render_kind draft seed status=waiting_blender_admission: seed membership set()
+FAIL render_kind draft seed status=waiting_blender_admission: seed membership set()
+FAIL DAILY id seed status=scheduled: seed membership set()
+FAIL DAILY id seed=scheduled dep=scheduled: input membership set()
+FAIL DAILY id seed=scheduled dep=scheduled: transitive membership set()
+FAIL DAILY id seed status=scheduled: seed membership set()
+FAIL DAILY id seed=scheduled dep=waiting_blender_admission: input membership set()
+FAIL DAILY id seed=scheduled dep=waiting_blender_admission: transitive membership set()
+FAIL DAILY id seed status=scheduled: seed membership set()
+FAIL DAILY id seed status=scheduled: seed membership set()
+FAIL DAILY id seed status=scheduled: seed membership set()
+FAIL DAILY id seed status=scheduled: seed membership set()
+FAIL DAILY id seed status=scheduled: seed membership set()
+FAIL DAILY id seed status=scheduled: seed membership set()
+FAIL DAILY id seed status=scheduled: seed membership set()
+FAIL DAILY id seed status=running: seed membership set()
+FAIL DAILY id seed=running dep=scheduled: input membership set()
+FAIL DAILY id seed=running dep=scheduled: transitive membership set()
+FAIL DAILY id seed status=running: seed membership set()
+FAIL DAILY id seed=running dep=waiting_blender_admission: input membership set()
+FAIL DAILY id seed=running dep=waiting_blender_admission: transitive membership set()
+FAIL DAILY id seed status=running: seed membership set()
+FAIL DAILY id seed status=running: seed membership set()
+FAIL DAILY id seed status=running: seed membership set()
+FAIL DAILY id seed status=running: seed membership set()
+FAIL DAILY id seed status=running: seed membership set()
+FAIL DAILY id seed status=running: seed membership set()
+FAIL DAILY id seed status=running: seed membership set()
+FAIL DAILY id seed status=code-done: seed membership set()
+FAIL DAILY id seed=code-done dep=scheduled: input membership set()
+FAIL DAILY id seed=code-done dep=scheduled: transitive membership set()
+FAIL DAILY id seed status=code-done: seed membership set()
+FAIL DAILY id seed=code-done dep=waiting_blender_admission: input membership set()
+FAIL DAILY id seed=code-done dep=waiting_blender_admission: transitive membership set()
+FAIL DAILY id seed status=code-done: seed membership set()
+FAIL DAILY id seed status=code-done: seed membership set()
+FAIL DAILY id seed status=code-done: seed membership set()
+FAIL DAILY id seed status=code-done: seed membership set()
+FAIL DAILY id seed status=code-done: seed membership set()
+FAIL DAILY id seed status=code-done: seed membership set()
+FAIL DAILY id seed status=code-done: seed membership set()
+FAIL DAILY id seed status=waiting_blender_admission: seed membership set()
+FAIL DAILY id seed=waiting_blender_admission dep=scheduled: input membership set()
+FAIL DAILY id seed=waiting_blender_admission dep=scheduled: transitive membership set()
+FAIL DAILY id seed status=waiting_blender_admission: seed membership set()
+FAIL DAILY id seed=waiting_blender_admission dep=waiting_blender_admission: input membership set()
+FAIL DAILY id seed=waiting_blender_admission dep=waiting_blender_admission: transitive membership set()
+FAIL DAILY id seed status=waiting_blender_admission: seed membership set()
+FAIL DAILY id seed status=waiting_blender_admission: seed membership set()
+FAIL DAILY id seed status=waiting_blender_admission: seed membership set()
+FAIL DAILY id seed status=waiting_blender_admission: seed membership set()
+FAIL DAILY id seed status=waiting_blender_admission: seed membership set()
+FAIL DAILY id seed status=waiting_blender_admission: seed membership set()
+FAIL DAILY id seed status=waiting_blender_admission: seed membership set()
+FAIL DRAFT id seed status=scheduled: seed membership set()
+FAIL DRAFT id seed=scheduled dep=scheduled: input membership set()
+FAIL DRAFT id seed=scheduled dep=scheduled: transitive membership set()
+FAIL DRAFT id seed status=scheduled: seed membership set()
+FAIL DRAFT id seed=scheduled dep=waiting_blender_admission: input membership set()
+FAIL DRAFT id seed=scheduled dep=waiting_blender_admission: transitive membership set()
+FAIL DRAFT id seed status=scheduled: seed membership set()
+FAIL DRAFT id seed status=scheduled: seed membership set()
+FAIL DRAFT id seed status=scheduled: seed membership set()
+FAIL DRAFT id seed status=scheduled: seed membership set()
+FAIL DRAFT id seed status=scheduled: seed membership set()
+FAIL DRAFT id seed status=scheduled: seed membership set()
+FAIL DRAFT id seed status=scheduled: seed membership set()
+FAIL DRAFT id seed status=running: seed membership set()
+FAIL DRAFT id seed=running dep=scheduled: input membership set()
+FAIL DRAFT id seed=running dep=scheduled: transitive membership set()
+FAIL DRAFT id seed status=running: seed membership set()
+FAIL DRAFT id seed=running dep=waiting_blender_admission: input membership set()
+FAIL DRAFT id seed=running dep=waiting_blender_admission: transitive membership set()
+FAIL DRAFT id seed status=running: seed membership set()
+FAIL DRAFT id seed status=running: seed membership set()
+FAIL DRAFT id seed status=running: seed membership set()
+FAIL DRAFT id seed status=running: seed membership set()
+FAIL DRAFT id seed status=running: seed membership set()
+FAIL DRAFT id seed status=running: seed membership set()
+FAIL DRAFT id seed status=running: seed membership set()
+FAIL DRAFT id seed status=code-done: seed membership set()
+FAIL DRAFT id seed=code-done dep=scheduled: input membership set()
+FAIL DRAFT id seed=code-done dep=scheduled: transitive membership set()
+FAIL DRAFT id seed status=code-done: seed membership set()
+FAIL DRAFT id seed=code-done dep=waiting_blender_admission: input membership set()
+FAIL DRAFT id seed=code-done dep=waiting_blender_admission: transitive membership set()
+FAIL DRAFT id seed status=code-done: seed membership set()
+FAIL DRAFT id seed status=code-done: seed membership set()
+FAIL DRAFT id seed status=code-done: seed membership set()
+FAIL DRAFT id seed status=code-done: seed membership set()
+FAIL DRAFT id seed status=code-done: seed membership set()
+FAIL DRAFT id seed status=code-done: seed membership set()
+FAIL DRAFT id seed status=code-done: seed membership set()
+FAIL DRAFT id seed status=waiting_blender_admission: seed membership set()
+FAIL DRAFT id seed=waiting_blender_admission dep=scheduled: input membership set()
+FAIL DRAFT id seed=waiting_blender_admission dep=scheduled: transitive membership set()
+FAIL DRAFT id seed status=waiting_blender_admission: seed membership set()
+FAIL DRAFT id seed=waiting_blender_admission dep=waiting_blender_admission: input membership set()
+FAIL DRAFT id seed=waiting_blender_admission dep=waiting_blender_admission: transitive membership set()
+FAIL DRAFT id seed status=waiting_blender_admission: seed membership set()
+FAIL DRAFT id seed status=waiting_blender_admission: seed membership set()
+FAIL DRAFT id seed status=waiting_blender_admission: seed membership set()
+FAIL DRAFT id seed status=waiting_blender_admission: seed membership set()
+FAIL DRAFT id seed status=waiting_blender_admission: seed membership set()
+FAIL DRAFT id seed status=waiting_blender_admission: seed membership set()
+FAIL DRAFT id seed status=waiting_blender_admission: seed membership set()
+FAIL preview_delivery true seed status=scheduled: seed membership set()
+FAIL preview_delivery true seed=scheduled dep=scheduled: input membership set()
+FAIL preview_delivery true seed=scheduled dep=scheduled: transitive membership set()
+FAIL preview_delivery true seed status=scheduled: seed membership set()
+FAIL preview_delivery true seed=scheduled dep=waiting_blender_admission: input membership set()
+FAIL preview_delivery true seed=scheduled dep=waiting_blender_admission: transitive membership set()
+FAIL preview_delivery true seed status=scheduled: seed membership set()
+FAIL preview_delivery true seed status=scheduled: seed membership set()
+FAIL preview_delivery true seed status=scheduled: seed membership set()
+FAIL preview_delivery true seed status=scheduled: seed membership set()
+FAIL preview_delivery true seed status=scheduled: seed membership set()
+FAIL preview_delivery true seed status=scheduled: seed membership set()
+FAIL preview_delivery true seed status=scheduled: seed membership set()
+FAIL preview_delivery true seed status=running: seed membership set()
+FAIL preview_delivery true seed=running dep=scheduled: input membership set()
+FAIL preview_delivery true seed=running dep=scheduled: transitive membership set()
+FAIL preview_delivery true seed status=running: seed membership set()
+FAIL preview_delivery true seed=running dep=waiting_blender_admission: input membership set()
+FAIL preview_delivery true seed=running dep=waiting_blender_admission: transitive membership set()
+FAIL preview_delivery true seed status=running: seed membership set()
+FAIL preview_delivery true seed status=running: seed membership set()
+FAIL preview_delivery true seed status=running: seed membership set()
+FAIL preview_delivery true seed status=running: seed membership set()
+FAIL preview_delivery true seed status=running: seed membership set()
+FAIL preview_delivery true seed status=running: seed membership set()
+FAIL preview_delivery true seed status=running: seed membership set()
+FAIL preview_delivery true seed status=code-done: seed membership set()
+FAIL preview_delivery true seed=code-done dep=scheduled: input membership set()
+FAIL preview_delivery true seed=code-done dep=scheduled: transitive membership set()
+FAIL preview_delivery true seed status=code-done: seed membership set()
+FAIL preview_delivery true seed=code-done dep=waiting_blender_admission: input membership set()
+FAIL preview_delivery true seed=code-done dep=waiting_blender_admission: transitive membership set()
+FAIL preview_delivery true seed status=code-done: seed membership set()
+FAIL preview_delivery true seed status=code-done: seed membership set()
+FAIL preview_delivery true seed status=code-done: seed membership set()
+FAIL preview_delivery true seed status=code-done: seed membership set()
+FAIL preview_delivery true seed status=code-done: seed membership set()
+FAIL preview_delivery true seed status=code-done: seed membership set()
+FAIL preview_delivery true seed status=code-done: seed membership set()
+FAIL preview_delivery true seed status=waiting_blender_admission: seed membership set()
+FAIL preview_delivery true seed=waiting_blender_admission dep=scheduled: input membership set()
+FAIL preview_delivery true seed=waiting_blender_admission dep=scheduled: transitive membership set()
+FAIL preview_delivery true seed status=waiting_blender_admission: seed membership set()
+FAIL preview_delivery true seed=waiting_blender_admission dep=waiting_blender_admission: input membership set()
+FAIL preview_delivery true seed=waiting_blender_admission dep=waiting_blender_admission: transitive membership set()
+FAIL preview_delivery true seed status=waiting_blender_admission: seed membership set()
+FAIL preview_delivery true seed status=waiting_blender_admission: seed membership set()
+FAIL preview_delivery true seed status=waiting_blender_admission: seed membership set()
+FAIL preview_delivery true seed status=waiting_blender_admission: seed membership set()
+FAIL preview_delivery true seed status=waiting_blender_admission: seed membership set()
+FAIL preview_delivery true seed status=waiting_blender_admission: seed membership set()
+FAIL preview_delivery true seed status=waiting_blender_admission: seed membership set()
+FAIL depends_on list: input membership set()
+FAIL depends_on list: seed itself ranks set()
+FAIL depends_on comma string: input membership set()
+FAIL depends_on comma string: seed itself ranks set()
+FAIL depends_on missing: seed itself ranks set()
+FAIL depends_on dict: seed itself ranks set()
+FAIL depends_on int: seed itself ranks set()
+FAIL depends_on list with non-string: seed itself ranks set()
+FAIL depends_on missing dep id: seed itself ranks set()
+FAIL depends_on self dep: seed itself ranks set()
+FAIL dependency cycle terminates with both inputs members
+Traceback (most recent call last):
+  File "/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/test_daily_feeds_constraint.py", line 131, in <module>
+    chk(F.feeds_constraint(bad) == set(), f"jobs={bad!r} feeds nothing")
+        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/focus.py", line 670, in feeds_constraint
+    byid = {j.get("id"): j for j in jobs}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not iterable

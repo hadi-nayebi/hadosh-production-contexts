@@ -1,0 +1,12 @@
+PASS row148 README 48 unbound -> refuse
+PASS row1 report 6 unbound -> refuse
+PASS absent prose_count_evidence -> refuse
+PASS research absent record -> refuse
+PASS bound 46 -> accept
+PASS claim none + reason -> accept
+PASS claim none no reason -> refuse
+PASS date exempt named -> accept
+PASS exempt no reason -> refuse
+PASS stale exempt -> refuse
+PASS census 1352 bound -> accept
+PROBE PASS 11 FAIL 0

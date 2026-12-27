@@ -1,0 +1,34 @@
+PASS 07:08 auditor snapshot: scheduled review, code-done dep -> Ready 1
+FAIL 07:08 strip snapshot: same review running -> Ready 0, In progress counts it
+PASS enumeration status x type x dep-status (378 cases)
+PASS focus unit ready
+PASS allowed unit ready
+PASS out-of-focus unit never ready
+PASS explicit unit-neutral ready
+PASS unproven unit never ready (fail closed)
+PASS held focus job never ready
+PASS two deps, one unfinished -> not ready
+PASS depends spelling read too
+PASS LOCK-U3 live shape (held, waiting_on hadi, unmet dep) not ready
+PASS scheduled + waiting_on hadi + deps done -> not ready
+PASS scheduled + malformed prose waiting_on -> not ready (fail closed)
+PASS held, no trigger, deps done -> not ready
+PASS scheduled, unmet dep -> not ready
+PASS scheduled, deps done -> ready
+PASS malformed depends_on 42 not ready, no crash
+PASS malformed depends_on {'U3-DEP': 1} not ready, no crash
+PASS malformed depends_on [42] not ready, no crash
+PASS malformed depends_on [None] not ready, no crash
+PASS malformed depends_on True not ready, no crash
+PASS comma-string depends_on still read
+PASS future finished_at dep -> not ready
+PASS future finished dep -> not ready
+PASS future closed_at dep -> not ready
+PASS future epoch finished_at dep -> not ready
+PASS code-done dep with future finish -> not ready
+PASS past finished_at dep -> ready
+PASS finish inside 5-min skew -> ready
+PASS job_done trigger on future-done target unmet
+PASS job_done trigger on past-done target met
+PASS daily chain on future-done dep is live, waiting on it
+32/33 checks

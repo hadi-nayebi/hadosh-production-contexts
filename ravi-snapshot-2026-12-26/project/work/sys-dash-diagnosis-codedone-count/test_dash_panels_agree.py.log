@@ -1,0 +1,34 @@
+PASS known-bad: old panels disagreed on 00:08 state
+PASS 00:08 state now agrees: no debt anywhere
+PASS H161/H162 requests[] linkage reads no debt
+PASS planted register debt in both panels
+PASS planted ledger debt in both panels
+PASS same ask both sources counts once
+PASS ledger DEBT for linked request counts
+PASS missing register is debt, both labels
+PASS linkage request str: no debt, one job
+PASS linkage request comma: no debt, one job
+PASS linkage request list: no debt, one job
+PASS linkage requests list: no debt, one job
+PASS linkage request.jobs: no debt, one job
+PASS linkage both fields dedupe: no debt, one job
+PASS superseded-only linkage is still debt
+PASS request.jobs naming a missing job is debt
+PASS only job scheduled: debt iff superseded
+PASS only job held: debt iff superseded
+PASS only job running: debt iff superseded
+PASS only job code-done: debt iff superseded
+PASS only job done: debt iff superseded
+PASS only job superseded: debt iff superseded
+PASS only job waiting_blender_admission: debt iff superseded
+PASS waiting_blender_admission via request.jobs: no debt
+PASS register-only: labels agree, legend DEBT qualified
+PASS ledger-only: labels agree on 1
+PASS both sources: label names total and both subsets
+PASS neither: every label reads none
+PASS non-leading evidence id dedupes
+PASS non-leading linked id still counts
+PASS live: work/requests/pill labels agree with total
+PASS live: H193 not debt (requests[] linkage)
+live debt_state: {'total': 0, 'request_n': 0, 'request_ids': [], 'ledger_n': 0, 'ledger_rows': [], 'work_label': 'Work debt: none', 'requests_label': 'every request has a job', 'pill_label': 'Debt none'}
+ALL PASS

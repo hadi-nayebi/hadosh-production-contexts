@@ -1,0 +1,27 @@
+PASS extract 'C1 842f/28.067s ccc32ec1, joined 5406f/1' -> ['842f', '28.067s', '5406f', '180.2s']
+PASS extract 'wall 775.7s timeout 2x worst -24.6px ste' -> ['775.7s', '2x', '24.6px', '40%']
+PASS extract 'bound 2e-6 sampled 5.83e-05 max 1.66e-04' -> ['2e-6', '5.83e-05', '1.66e-04']
+PASS extract 'frame f490 card C1 hash 21ca62df sha 877' -> []
+PASS extract 'problems 490 -> 479 wall 726.6 s' -> ['490', '479', '726.6']
+PASS accept honest live unit claim, hash fragments unextracted
+PASS refuse plain claim, unit log
+PASS refuse unit claim, plain log
+PASS refuse unit claim, longer word log
+PASS refuse percent claim, plain log
+PASS refuse e-notation case respelled
+PASS refuse e-notation zeros respelled
+PASS refuse ordinal claim, plain log
+PASS accept percent printed
+PASS accept ordinal printed
+PASS accept range printed
+PASS accept fraction printed
+PASS accept strengthening invalid record with bound new entry (repair)
+PASS refuse strengthening invalid record, new entry string entry
+PASS refuse strengthening invalid record, new entry log int
+PASS refuse strengthening invalid record, new entry log list
+PASS refuse strengthening invalid record, new entry claim missing
+PASS refuse strengthening invalid record, new entry log is a directory
+PASS refuse strengthening invalid record, new entry command placeholder
+PASS refuse replacing string record with unbound entry
+PASS accept replacing string record with bound entry (repair)
+PROBE PASS 0 failures

@@ -1,0 +1,6 @@
+source jobs 1457
+statuses {'done': 1133, 'superseded': 223, 'held': 56, 'waiting_blender_admission': 1, 'scheduled': 39, 'running': 5}
+workers 1234 {'done': 1229, 'running': 5}
+dead_worker_jobs 0 []
+count_lines 0 []
+dead_lines 0

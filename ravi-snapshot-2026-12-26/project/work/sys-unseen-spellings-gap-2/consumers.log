@@ -1,0 +1,29 @@
+== test_review_spelling_evidence.py
+rc=0
+catalogue mutants: 112 survivors allowed by name: 21
+ALL PASS test_review_spelling_evidence
+== test_code_done_evidence.py
+rc=0
+PASS live register validates
+FAILURES: none
+== test_code_done_review_entry.py
+rc=0
+
+ALL PASS
+== test_verdict_per_job.py
+rc=0
+PASS reviewed_by={'id': 'R'} refused by name
+ALL PASS
+== test_verdict_rereview.py
+rc=0
+PASS a review revising its own verdict updates its copy
+ALL PASS
+== test_archive_report.py
+rc=0
+catalogue mutants: 65
+FAILURES: none
+== kit/test_ci_tiers.py
+rc=0
+PASS T16 selftest_draft runs the probe from draft/, no ops/scratch dependency
+PASS T16 draft/probe_rev_draft_preset3.py exists
+ALL PASS

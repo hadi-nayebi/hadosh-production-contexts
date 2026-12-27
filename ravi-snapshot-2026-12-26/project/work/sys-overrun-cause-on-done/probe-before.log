@@ -1,0 +1,47 @@
+jobsdb_under_test /home/hatch/workspace/projects/section-zero-blender/work/sys-overrun-cause-on-done/pre/jobsdb.py
+FAIL overrun no cause from code-done refuses naming excess  
+FAIL overrun no cause from running refuses naming excess  
+FAIL overrun no cause from scheduled refuses naming excess  
+FAIL overrun no cause from held refuses naming excess  
+FAIL overrun no cause from waiting_blender_admission refuses naming excess  
+FAIL overrun no cause from superseded refuses naming excess  
+FAIL new done overrun no cause refuses  
+FAIL overrun cause short 11 refuses  
+FAIL overrun cause padded short refuses  
+FAIL overrun cause empty refuses  
+FAIL overrun cause none refuses  
+FAIL overrun cause int refuses  
+FAIL overrun cause bool refuses  
+FAIL overrun cause list refuses  
+FAIL overrun cause dict refuses  
+PASS overrun with measured cause passes
+PASS cause exactly 12 stripped chars passes
+PASS actual exactly est passes without cause
+PASS in-estimate passes without cause
+FAIL one second over est refuses without cause  
+FAIL est missing entering done refuses naming est_min  
+FAIL est string entering done refuses naming est_min  
+FAIL est bool entering done refuses naming est_min  
+FAIL est zero entering done refuses naming est_min  
+FAIL est negative entering done refuses naming est_min  
+FAIL est nan entering done refuses naming est_min  
+FAIL est inf entering done refuses naming est_min  
+PASS started missing entering done refuses naming started
+PASS started garbage entering done refuses naming started
+PASS finished garbage entering done refuses naming finished
+FAIL legacy started/finished overrun refuses  
+FAIL epoch start/finish overrun refuses  
+FAIL auto-stamped finish overrun refuses without cause  
+PASS auto-stamped finish overrun with cause passes stamped
+PASS legacy done overrun unrelated edit passes
+FAIL done overrun cause removal refuses  
+FAIL done finish moved into overrun without cause refuses  
+PASS done overrun to superseded passes (history)
+PASS running to superseded passes without cause
+PASS registering scheduled overrun-shaped passes
+PASS registering held overrun-shaped passes
+PASS registering running overrun-shaped passes
+PASS registering code-done overrun-shaped passes
+PASS registering waiting_blender_admission overrun-shaped passes
+PASS registering superseded overrun-shaped passes
+probe_failures 28 ['overrun no cause from code-done refuses naming excess', 'overrun no cause from running refuses naming excess', 'overrun no cause from scheduled refuses naming excess', 'overrun no cause from held refuses naming excess', 'overrun no cause from waiting_blender_admission refuses naming excess', 'overrun no cause from superseded refuses naming excess', 'new done overrun no cause refuses', 'overrun cause short 11 refuses', 'overrun cause padded short refuses', 'overrun cause empty refuses', 'overrun cause none refuses', 'overrun cause int refuses', 'overrun cause bool refuses', 'overrun cause list refuses', 'overrun cause dict refuses', 'one second over est refuses without cause', 'est missing entering done refuses naming est_min', 'est string entering done refuses naming est_min', 'est bool entering done refuses naming est_min', 'est zero entering done refuses naming est_min', 'est negative entering done refuses naming est_min', 'est nan entering done refuses naming est_min', 'est inf entering done refuses naming est_min', 'legacy started/finished overrun refuses', 'epoch start/finish overrun refuses', 'auto-stamped finish overrun refuses without cause', 'done overrun cause removal refuses', 'done finish moved into overrun without cause refuses']

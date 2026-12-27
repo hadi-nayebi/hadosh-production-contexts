@@ -1,0 +1,17 @@
+PASS audit/review-only named, not improving: video_flat_2 ['audit/review-only window: 54 video jobs done, 0 video builds (research 27, review 27, other 0)']
+PASS build-bearing window improving unchanged: improving []
+PASS 1 build boundary improving: improving []
+PASS empty window not audit-only: ['video jobs/hour not >10% up and lead time not >10% down', 'video jobs/hour fell 10->0 (-100%)']
+PASS other-only no-build named: video_flat_2 ['no-build window: 54 video jobs done, 0 video builds (research 0, review 0, other 54)']
+PASS hostile build str fails closed: video_flat_2 ['video_build_done']
+PASS hostile build bool fails closed: video_flat_2 ['video_build_done']
+PASS hostile build NaN fails closed: video_flat_2 ['video_build_done']
+PASS hostile build>done fails closed: video_flat_2 ['video_build_done']
+PASS hostile split sum!=done fails closed: video_flat_2 ['video_build_done']
+PASS hostile split not dict fails closed: video_flat_2 ['video_build_done']
+PASS hostile split missing key fails closed: video_flat_2 ['video_build_done']
+PASS hostile split extra key fails closed: video_flat_2 ['video_build_done']
+PASS hostile build huge fails closed: video_flat_2 ['video_build_done']
+PASS compute split sums, unseen in other: 12 {'build': 1, 'research': 1, 'review': 1, 'other': 9} 0.5
+PASS line carries split: Throughput (?-21:00): 54 video jobs done (26.98/h; build 0 (0.0/h), research 27, review 27, other 0), lead time median 6.2 min, fix turnaround - min; focus→rend
+probe ALL PASS

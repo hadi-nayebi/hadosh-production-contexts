@@ -1,0 +1,7 @@
+PASS A code-done-only no count line []
+PASS B finished-worker jobs not counted running []
+PASS B dead-worker lines name the 4 dead=4
+PASS C truly running no live worker flags [{'sev': 2, 'problem': 'Register says 3 jobs running but only 0 workers run.', 'change': "DO NOW: Ravi set each job's status in jobs.json from its worker's real state. Done when running jobs match running workers."}]
+PASS D reference clean []
+PASS E hostile no crash, no count line []
+probe: 6 passed, 0 failed

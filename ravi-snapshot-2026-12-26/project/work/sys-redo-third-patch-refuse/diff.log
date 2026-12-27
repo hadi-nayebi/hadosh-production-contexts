@@ -1,0 +1,322 @@
+--- /home/hatch/workspace/projects/section-zero-blender/work/sys-redo-third-patch-refuse/pre/redo_chain.py	2026-12-26 16:03:38.651407376 +0000
++++ /home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/redo_chain.py	2026-12-26 16:05:58.846002583 +0000
+@@ -1,11 +1,18 @@
+-"""Redo-chain cap (SYS-REDO-CHAIN-CAP, process review Dec 25 2026 05:39).
++"""Redo-chain cap (SYS-REDO-CHAIN-CAP, process review Dec 25 2026 05:39;
++tightened SYS-REDO-THIRD-PATCH-REFUSE, process review Dec 26 2026 09:41).
+ 
+ Evidence: WIP-STAGES-LIVE reached round 6 (5 shortcut verdicts) and
+ U2-DUMP-ACCEPT round 5 in one window; rework 31, video jobs/hour fell
+ 10.5 -> 7.64. The entry gate (SYS-REWORK-GATE) did not stop chains once
+-running. Rule: the third shortcut verdict on one job-id base stops the
+-chain; the claim enumeration is re-scoped and Ravi decides before any
+-further redo launches. One predicate, two enforcement points (the
++running. Change 4 (Hadi's yes Dec 25 18:32): after TWO rejected rounds
++on one base Ravi redesigns the job to remove the cause, never a third
++patch round. The old cap waited for a third shortcut verdict, so the
++third patch itself registered and launched freely (Dec 26 window:
++SYS-RULE1-GAP-REFIRE-3 and U4-STORY-ORDER-AUDIT-3, each after two
++shortcuts, no decision recorded). Rule now: a chain carrying >= CAP
++(2) shortcut verdicts refuses registering or launching any further
++entry unless THAT ENTRY carries a recorded rescope/redesign decision
++naming the removed cause. One predicate, two enforcement points (the
+ REV-SYS-REWORK-GATE lesson): drift_check.r_redo_chain flags a capped
+ chain, jobsdb.update refuses registering any new job into one (any
+ round spelling the grouping recognises, -1 and the bare base included)
+@@ -58,15 +65,23 @@
+ - Shortcut verdict: method_verdict bucketing exactly as jobsdb._bucket
+   (mixed first, then right, then shortcut/wrong). A "mixed: ..." summary
+   is not a shortcut verdict on that job; per-job verdicts are the record.
+-- Capped: >= CAP (3) shortcut verdicts in the chain, no re-scope note,
+-  and the highest round is not right-way (a right-way highest round
+-  closes the chain; registering a new round after that reopens it and
+-  the cap applies again).
+-- Re-scope note: `rescope_decision` on any job in the chain (including
+-  the new redo itself, recorded in the same register edit): a string of
+-  >= 12 characters, or a dict whose `decision` or `text` is one (either
+-  field valid is enough). It records the re-scoped claim enumeration
+-  and Ravi's decision.
++- Capped (drift): >= CAP (2) shortcut verdicts in the chain, no valid
++  decision on the LATEST round, and the highest round is not right-way
++  (a right-way highest round closes the chain; registering a new round
++  after that reopens it and the cap applies again). A decision on an
++  older round is stale for the next round: it announced that round,
++  not a further patch.
++- Decision record: `rescope_decision` or `redesign_decision` carried
++  by the entry being registered/launched itself (recorded in the same
++  register edit): a string of >= 12 characters, or a dict whose
++  `decision`, `text` or `removed_cause` is one (either field valid is
++  enough). It names the removed cause and Ravi's redesign decision.
++  A decision only on an older round, a `redesign_of` pointer, a
++  `rescope_note`/`proposed_rescope`/`rescope_needed` marker, or an
++  empty/short/non-string value is not a decision for this entry:
++  copy the decision onto the entry. Each further round after two
++  rejections carries its own decision; one decision never licences
++  two patch rounds.
+ Out of scope: judging whether a redo is substantively needed (Ravi
+ decides on the order), chains with no verdicts recorded, held
+ future-unit redo jobs registered in bulk, and renaming a chain to a new
+@@ -74,7 +89,7 @@
+ """
+ import re
+ 
+-CAP = 3
++CAP = 2
+ _SUFFIX = re.compile(r"^(.+)-([0-9]+)$")
+ 
+ 
+@@ -104,10 +119,19 @@
+ def _note_ok(v):
+     if isinstance(v, dict):
+         return any(isinstance(v.get(k), str) and len(v[k].strip()) >= 12
+-                   for k in ("decision", "text"))
++                   for k in ("decision", "text", "removed_cause"))
+     return isinstance(v, str) and len(v.strip()) >= 12
+ 
+ 
++def decision_ok(j):
++    """The entry itself carries a recorded rescope/redesign decision
++    naming the removed cause (rescope_decision or redesign_decision,
++    _note_ok shape). Pointers/markers (redesign_of, rescope_note,
++    proposed_rescope, rescope_needed) are not decisions."""
++    return isinstance(j, dict) and any(
++        _note_ok(j.get(k)) for k in ("rescope_decision", "redesign_decision"))
++
++
+ def _review_targets(j):
+     """Reviewed job ids exactly as jobsdb._copy_review_verdicts would
+     read them, or None when the field is malformed for exemption.
+@@ -191,12 +215,14 @@
+     """One chain's cap state: shortcut count/ids, note, closure, capped."""
+     shortcuts = [j["id"] for j in items
+                  if verdict_bucket(j.get("method_verdict")) == "shortcut"]
+-    note = any(_note_ok(j.get("rescope_decision")) for j in items)
++    note = any(decision_ok(j) for j in items)
+     latest = items[-1] if items else None
++    latest_note = bool(latest) and decision_ok(latest)
+     closed = bool(latest) and verdict_bucket(latest.get("method_verdict")) == "right"
+     return {"shortcuts": shortcuts, "n_shortcut": len(shortcuts), "note": note,
++            "latest_note": latest_note,
+             "latest": latest, "closed": closed,
+-            "capped": len(shortcuts) >= CAP and not note and not closed}
++            "capped": len(shortcuts) >= CAP and not latest_note and not closed}
+ 
+ 
+ def capped_chains(jobs):
+@@ -205,24 +231,37 @@
+             if (st := chain_state(items))["capped"]}
+ 
+ 
++def _entry_problem(j, base, shortcut_ids, verb):
++    return (
++        f"{j['id']}: {verb} into redo chain {base} already carrying "
++        f"{len(shortcut_ids)} shortcut verdicts ({', '.join(shortcut_ids)}); "
++        f"two rejected rounds stop the chain and a third patch round is "
++        f"never registered/launched (change 4). Carry rescope_decision or "
++        f"redesign_decision naming the removed cause (>= 12 chars) on "
++        f"{j['id']} itself in the same register edit -- a decision on an "
++        f"older round does not licence this entry "
++        f"(SYS-REDO-THIRD-PATCH-REFUSE)")
++
++
+ def new_redo_problems(before_jobs, after_jobs):
+     """Registration guard for jobsdb.update: a NEW non-exempt job (id
+-    absent before) joining a chain already carrying >= CAP shortcut
+-    verdicts is refused until a rescope_decision note exists on the
+-    chain in the after state. Refusal follows the chains() grouping at
+-    ANY round (REV-SYS-REDO-CHAIN-CAP defect 1): X-1 and the bare base
+-    X join chain X exactly as X-4 does, so neither spelling enters a
+-    capped chain. Shortcut verdicts are counted in the after state
+-    excluding the new job itself, so a verdict and its redo registered
+-    in one edit cannot slip past; a chain closed right-way still
+-    refuses a new round without a note (registering reopens it).
+-    A review of another job (is_review_of_other) is never refused:
+-    reviewing a redo that already exists is not launching one, and a
+-    redo+review registered in one edit is refused on the redo alone.
+-    A review-typed self-redo (no other-base `reviews`) IS refused
+-    like any build. Updates to existing jobs
+-    are never refused here (history; launch_problems guards the
+-    transition into running/code-done from any other status)."""
++    absent before) joining a chain already carrying >= CAP (2) shortcut
++    verdicts is refused unless the entry itself carries a valid
++    rescope/redesign decision (decision_ok). Refusal follows the
++    chains() grouping at ANY round (REV-SYS-REDO-CHAIN-CAP defect 1):
++    X-1 and the bare base X join chain X exactly as X-3 does, so no
++    spelling enters a stopped chain as a third patch. Shortcut
++    verdicts are counted in the after state excluding the new job
++    itself, so a verdict and its redo registered in one edit cannot
++    slip past; a chain closed right-way still refuses a new round
++    without a decision on the entry (registering reopens it). A review
++    of another job (is_review_of_other) is never refused: reviewing a
++    redo that already exists is not launching one, and a redo+review
++    registered in one edit is refused on the redo alone. A review-typed
++    self-redo (no other-base `reviews`) IS refused like any build.
++    Updates to existing jobs are never refused here (history;
++    launch_problems guards the transition into running/code-done from
++    any other status)."""
+     before_ids = {j.get("id") for j in before_jobs or [] if isinstance(j, dict)}
+     after = [j for j in after_jobs or [] if isinstance(j, dict) and j.get("id")]
+     grouped = chains(after)
+@@ -234,36 +273,29 @@
+         items = [x for x in grouped.get(base, []) if x["id"] != j["id"]]
+         if not items:
+             continue
+-        # note may sit on any chain job, the new redo itself included
+-        note = _note_ok(j.get("rescope_decision")) or \
+-            any(_note_ok(x.get("rescope_decision")) for x in items)
+         shortcut_ids = [x["id"] for x in items
+                         if verdict_bucket(x.get("method_verdict")) == "shortcut"]
+-        if len(shortcut_ids) >= CAP and not note:
+-            problems.append(
+-                f"{j['id']}: redo chain {base} already has {len(shortcut_ids)} shortcut "
+-                f"verdicts ({', '.join(shortcut_ids)}); the third shortcut stops the chain. "
+-                f"Write rescope_decision (re-scoped claim enumeration + Ravi's decision, "
+-                f">= 12 chars) on a {base} chain job in the same register edit before "
+-                f"registering a further redo (SYS-REDO-CHAIN-CAP)")
++        if len(shortcut_ids) >= CAP and not decision_ok(j):
++            problems.append(_entry_problem(j, base, shortcut_ids, "registering"))
+     return problems
+ 
+ 
+ def launch_problems(before_jobs, after_jobs):
+     """Launch guard for jobsdb.update (REV-SYS-REDO-CHAIN-CAP defect 3,
+-    completed by REV-SYS-REDO-CHAIN-CAP-2): a pre-registered redo must
+-    not launch past the cap either. A non-exempt job moving into
+-    running/code-done from ANY previous status other than
+-    running/code-done — scheduled, held, waiting_blender_admission
+-    (the admission launch itself; scheduled -> waiting -> running must
+-    not evade in two steps), done and superseded (a relaunch) — while
+-    its chain is capped in the after state (>= CAP shortcuts, no note,
+-    not closed right-way — the same capped predicate drift flags, so a
+-    third verdict landing in the same edit as the launch cannot slip
+-    past) is refused until a rescope_decision note exists on the chain.
+-    Only that transition is guarded: an already-running/code-done job
+-    is history and never refused, so validate() stays history-safe and
+-    no register write is bricked by a chain that capped mid-flight."""
++    completed by REV-SYS-REDO-CHAIN-CAP-2; threshold/decision tightened
++    SYS-REDO-THIRD-PATCH-REFUSE): a pre-registered third patch must not
++    launch either. A non-exempt job moving into running/code-done from
++    ANY previous status other than running/code-done — scheduled, held,
++    waiting_blender_admission (the admission launch itself; scheduled
++    -> waiting -> running must not evade in two steps), done and
++    superseded (a relaunch) — while the rest of its chain carries
++    >= CAP (2) shortcut verdicts in the after state (so a second
++    verdict landing in the same edit as the launch cannot slip past)
++    is refused unless the launching entry itself carries a valid
++    rescope/redesign decision. Only that transition is guarded: an
++    already-running/code-done job is history and never refused, so
++    validate() stays history-safe and no register write is bricked by
++    a chain that stopped mid-flight."""
+     before = {j["id"]: j for j in before_jobs or []
+               if isinstance(j, dict) and j.get("id")}
+     after = [j for j in after_jobs or [] if isinstance(j, dict) and j.get("id")]
+@@ -278,14 +310,11 @@
+         if j.get("status") not in ("running", "code-done"):
+             continue
+         base, _rnd = split_id(j["id"])
+-        items = grouped.get(base, [])
+-        st = chain_state(items)
+-        if st["capped"]:
+-            problems.append(
+-                f"{j['id']}: launching ({prev.get('status')} -> {j.get('status')}) "
+-                f"into redo chain {base} with {st['n_shortcut']} shortcut verdicts "
+-                f"({', '.join(st['shortcuts'])}); the third shortcut stops the chain. "
+-                f"Write rescope_decision (re-scoped claim enumeration + Ravi's decision, "
+-                f">= 12 chars) on a {base} chain job in the same register edit before "
+-                f"launching a further redo (SYS-REDO-CHAIN-CAP)")
++        shortcut_ids = [x["id"] for x in grouped.get(base, [])
++                        if x["id"] != j["id"]
++                        and verdict_bucket(x.get("method_verdict")) == "shortcut"]
++        if len(shortcut_ids) >= CAP and not decision_ok(j):
++            problems.append(_entry_problem(
++                j, base, shortcut_ids,
++                f"launching ({prev.get('status')} -> {j.get('status')})"))
+     return problems
+--- /home/hatch/workspace/projects/section-zero-blender/work/sys-redo-third-patch-refuse/pre/drift_check.py	2026-12-26 16:03:38.651520356 +0000
++++ /home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/drift_check.py	2026-12-26 16:10:45.375102594 +0000
+@@ -1206,12 +1206,13 @@
+ 
+ 
+ def r_redo_chain(ctx):
+-    """SYS-REDO-CHAIN-CAP (process review Dec 25 05:39): the third shortcut
+-    verdict on one job-id base stops the chain for a re-scope of the claim
+-    enumeration and Ravi's decision before any further redo launches
+-    (WIP-STAGES-LIVE reached 6, U2-DUMP-ACCEPT 5). Predicate and boundary
+-    in redo_chain.py, shared with the jobsdb registration guard; chains
+-    closed right-way and chains of 1-2 shortcuts never fire."""
++    """SYS-REDO-CHAIN-CAP (process review Dec 25 05:39), tightened
++    SYS-REDO-THIRD-PATCH-REFUSE (Dec 26 09:41): change 4 -- two rejected
++    rounds on one job-id base stop the chain; Ravi redesigns to remove
++    the cause, never a third patch round, and the next entry itself
++    carries the rescope/redesign decision. Predicate and boundary in
++    redo_chain.py, shared with the jobsdb registration/launch guard;
++    chains closed right-way and chains under two shortcuts never fire."""
+     import redo_chain
+     out = []
+     for base, st in sorted(redo_chain.capped_chains(ctx["reg"].get("jobs", [])).items()):
+@@ -1219,13 +1220,15 @@
+         out.append(finding(
+             "REDOCHAIN",
+             f"{base} chain has {st['n_shortcut']} shortcut verdicts "
+-            f"({', '.join(st['shortcuts'])}), no rescope_decision; "
+-            f"latest {latest['id']} is {latest.get('status')}",
+-            f"DO NOW: Ravi stop the {base} redo chain (hold any scheduled or running "
+-            f"redo past the third shortcut) and write rescope_decision on a {base} "
+-            f"chain job through jobsdb, re-scoping the claim enumeration with Ravi's "
+-            f"decision, before launching any further redo. Done when rescope_decision "
+-            f"is recorded on the {base} chain and drift shows no REDOCHAIN {base}.",
++            f"({', '.join(st['shortcuts'])}), no rescope/redesign decision "
++            f"on latest {latest['id']} ({latest.get('status')})",
++            f"DO NOW: Ravi stop the {base} redo chain -- no third patch round; "
++            f"redesign to remove the cause and carry rescope_decision or "
++            f"redesign_decision naming the removed cause on the next {base} "
++            f"entry itself through jobsdb before registering or launching it "
++            f"(or record the closure decision on {latest['id']} if the chain "
++            f"is abandoned). Done when the decision is recorded on that entry "
++            f"(or the chain closes right-way) and drift shows no REDOCHAIN {base}.",
+             subject=base))
+     return out
+ 
+--- /home/hatch/workspace/projects/section-zero-blender/work/sys-redo-third-patch-refuse/pre/test_drift.py	2026-12-26 16:03:38.651572814 +0000
++++ /home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/test_drift.py	2026-12-26 16:09:39.537231523 +0000
+@@ -108,14 +108,13 @@
+                    job("U1-V9", kind="video", status="scheduled",
+                        claim_proof={"scope": "single", "boundary":
+                            "One named Unit 1 fix only. Out of scope: all else."})])),
+-    # SYS-REDO-CHAIN-CAP: 2 shortcuts never fire; the 3rd stops the chain
++    # SYS-REDO-THIRD-PATCH-REFUSE (change 4): 1 shortcut never fires;
++    # two rejected rounds stop the chain before a third patch round
+     "r_redo_chain": (ctx([job("U1-CHAIN", status="superseded", method_verdict="shortcut"),
+-                          job("U1-CHAIN-2", status="superseded", method_verdict="shortcut (superseded)"),
+-                          job("U1-CHAIN-3", status="scheduled")]),
++                          job("U1-CHAIN-2", status="scheduled")]),
+                      ctx([job("U1-CHAIN", status="superseded", method_verdict="shortcut"),
+-                          job("U1-CHAIN-2", status="superseded", method_verdict="shortcut"),
+-                          job("U1-CHAIN-3", status="superseded", method_verdict="shortcut"),
+-                          job("U1-CHAIN-4", status="scheduled")])),
++                          job("U1-CHAIN-2", status="superseded", method_verdict="shortcut (superseded)"),
++                          job("U1-CHAIN-3", status="scheduled")])),
+     # SYS-FOCUS-ADVANCE: live shape after the 05:43 fix is silent; the 05:39
+     # stale shape (focus U1 locked 05:16, RENDER-S1 done named running) fires once
+     "r_focus_advance": (ctx(reg={"focus": {"unit": "U2", "allowed_units": ["U2", "U3"]},
+--- /home/hatch/workspace/projects/section-zero-blender/work/sys-redo-third-patch-refuse/pre/test_roles_fix.py	2026-12-26 16:10:00.580256691 +0000
++++ /home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/roles/test_roles_fix.py	2026-12-26 16:10:45.376061736 +0000
+@@ -872,7 +872,7 @@
+     'DO NOW: Ravi start no new render until memory drops. Done when memory is under 90%.': 'launch-nothing',
+     'DO NOW: Ravi stop launching new jobs and finish open ones. Done when open in-focus jobs are {} or fewer.': 'launch-nothing',
+     'DO NOW: Ravi stop {} or set it held with its reason. Done when no running job is outside the focus.': 'launch-nothing',
+-    'DO NOW: Ravi stop the {} redo chain (hold any scheduled or running redo past the third shortcut) and write rescope_decision on a {} chain job through jobsdb, re-scoping the claim enumeration with Ravi\'s decision, before launching any further redo. Done when rescope_decision is recorded on the {} chain and drift shows no REDOCHAIN {}.': 'launch-nothing',
++    'DO NOW: Ravi stop the {} redo chain -- no third patch round; redesign to remove the cause and carry rescope_decision or redesign_decision naming the removed cause on the next {} entry itself through jobsdb before registering or launching it (or record the closure decision on {} if the chain is abandoned). Done when the decision is recorded on that entry (or the chain closes right-way) and drift shows no REDOCHAIN {}.': 'launch-nothing',
+     # slot-admission
+     "DO NOW: Ravi admit the render; check-code redos run alongside. Done when the render's blender process is running.": 'slot-admission',
+     'DO NOW: Ravi admit the next proven Blender session or render on the focus unit ({}). Done when a blender process is running.': 'slot-admission',
+--- /home/hatch/workspace/projects/section-zero-blender/work/sys-redo-third-patch-refuse/pre/worker_ops-SKILL.md	2026-12-26 16:12:55.079181895 +0000
++++ /home/hatch/workspace/custom-skills/worker_ops/SKILL.md	2026-12-26 16:12:55.157464698 +0000
+@@ -22,6 +22,7 @@
+ - (process review Dec 26, 2026 05:44) Entering done auto-stamps or refuses without a valid finished_at in jobsdb (SYS-FINISHED-AT-ON-DONE): 20/50 done jobs started 03:39-05:39 had none, so throughput counted reviews and missed DAILY-U3-C4/C5 builds. Held refuses without a hold reason naming the live blocker (SYS-DEAD-WORKER-HELD-STATE; U3-GEN-C6 held reasonless from 04:46). Read every throughput verdict beside the dailies cadence.
+ - (SYS-DEAD-WORKER-HELD-STATE, Dec 26, 2026) Held refuses at the jobsdb write edge without one hold reason naming the live blocker (text, >=12 stripped chars, hold/held_reason not disagreeing; focus.hold_reason_problems), and a running job whose worker is finished in workers.json is named by drift r_dead_worker and dashboard.jobs_diag in the same run (focus.dead_worker_jobs; absent worker = no evidence, ravi-slot judged by its process). A count mismatch alone names nobody.
+ - (SYS-HADI-WAIT-CORRECTIVE-UNBLOCK, Dec 26 2026) A corrective job for a waiting-on-Hadi finding declares corrects_finding {rule, waiting_on_job} and never depends, directly or transitively, on that waiting job: SYS-DAILIES-HADI-WAIT and SYS-STALEHOLD-HADI-WAIT both depended on LOCK-U3, so the fix waited for the lock causing DAILIES/STALEHOLD and both findings repeated every dashboard. jobsdb refuses that shape by name at the write edge; film/between-units jobs without the declaration keep their lock dependency.
++- (SYS-REDO-THIRD-PATCH-REFUSE, Dec 26 2026) Change 4 is enforced at the register edge, not by counting to a third shortcut: after two rejected rounds on one base, jobsdb refuses registering or launching any further entry unless that entry itself carries rescope_decision or redesign_decision naming the removed cause (redo_chain.CAP=2, decision_ok); a decision on an older round, a redesign_of pointer or a rescope_note marker does not licence the next patch, and each further round carries its own decision. Drift REDOCHAIN flags the stopped chain on the same predicate.
+ - (SYS-UNDER-REVIEW-CAP, Dec 26, 2026) Under-review has NO cap until Hadi decides whether it counts toward the review cap, total WIP, or its own cap (focus.UNDER_REVIEW_CAP=None, UNDER_REVIEW_DECISION names it): counting/reporting only via focus.wip_stage_report (counts, review_column=awaiting+under, total_started, caps), strip always shows "Under review N (no cap set)", drift/diag note only above the awaiting cap as a named reference, never an order or launch gate. Inventing a cap from the reference number is deciding for Hadi.
+ - (SYS-AUDITOR-WIP-UNDER-REVIEW, Dec 26, 2026) Awaiting review means code-done with NO running review covering it; code-done under a running review is its own stage (focus.wip_stages under_review, shown separately on the strip and in the WIP finding). Counting covered builds as awaiting ordered reviews that were already running (Dec 25 20:48: 5 listed, 4 covered). Coverage reads the running review's declared reviews/review_of ids (list or comma string), REV-<base> only when nothing is declared; scheduled/done reviews and malformed declarations cover nothing.
+ 

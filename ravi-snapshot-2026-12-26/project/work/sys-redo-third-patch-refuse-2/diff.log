@@ -1,0 +1,214 @@
+--- /home/hatch/workspace/projects/section-zero-blender/work/sys-redo-third-patch-refuse-2/pre/redo_chain.py	2026-12-26 16:24:34.528575696 +0000
++++ redo_chain.py	2026-12-26 16:25:50.434061557 +0000
+@@ -66,11 +66,29 @@
+   (mixed first, then right, then shortcut/wrong). A "mixed: ..." summary
+   is not a shortcut verdict on that job; per-job verdicts are the record.
+ - Capped (drift): >= CAP (2) shortcut verdicts in the chain, no valid
+-  decision on the LATEST round, and the highest round is not right-way
+-  (a right-way highest round closes the chain; registering a new round
+-  after that reopens it and the cap applies again). A decision on an
+-  older round is stale for the next round: it announced that round,
+-  not a further patch.
++  decision on the LATEST round, and the chain is not closed. Closure
++  is read from the whole register, not the numeric chain alone
++  (SYS-REDO-THIRD-PATCH-REFUSE-2, REV-SYS-REDO-THIRD-PATCH-REFUSE:
++  three of six live findings at 11:16 Dec 26 were false alarms on
++  closed history): (a) the highest round is right-way; (b) the latest
++  round is superseded and its `superseded_by` successor exists, is
++  done right-way, is not a review of another job and is not a numeric
++  round of the same base -- a same-family non-numeric redesign suffix
++  (X-REDESIGN) and a new base carrying a `redesign_of` back-pointer
++  both close this way, the structured superseded_by link is the
++  evidence, redesign_of alone never closes; (c) a valid decision is
++  recorded somewhere on the chain and the latest round is superseded
++  by a named existing successor (the decision announced that round
++  before this rule existed; the successor's own verdict is its own
++  chain's business). A decision on an older round with the latest
++  round not superseded is stale for the next round: it announced that
++  round, not a further patch. Dangling/non-string superseded_by, a
++  successor not done or not right-way (without (c)), and a latest
++  round merely held/done with superseded_by set never close: fail
++  closed. Closure is a drift reading only -- it never licences a new
++  patch: registering or launching any further entry into a chain
++  carrying >= CAP shortcuts still refuses unless that entry itself
++  carries a decision, closed chain or not (registering reopens it).
+ - Decision record: `rescope_decision` or `redesign_decision` carried
+   by the entry being registered/launched itself (recorded in the same
+   register edit): a string of >= 12 characters, or a dict whose
+@@ -211,24 +229,66 @@
+     return out
+ 
+ 
+-def chain_state(items):
+-    """One chain's cap state: shortcut count/ids, note, closure, capped."""
++def _closure(items, jobs):
++    """Closure evidence for one chain, read from the whole register
++    (definition in the module docstring): 'latest-right-way',
++    'successor-right-way:<id>', 'decision+superseded:<id>', or None.
++    Without the register (`jobs=None`) only the latest round's own
++    right-way verdict is provable. Fail closed on every malformed
++    shape: closure silences a binding drift order, so it is proven,
++    never assumed."""
++    if not items:
++        return None
++    latest = items[-1]
++    if verdict_bucket(latest.get("method_verdict")) == "right":
++        return "latest-right-way"
++    if latest.get("status") != "superseded" or not jobs:
++        return None
++    sup = latest.get("superseded_by")
++    if not isinstance(sup, str) or not sup or sup == latest.get("id"):
++        return None
++    by_id = {j["id"]: j for j in jobs
++             if isinstance(j, dict) and j.get("id")}
++    successor = by_id.get(sup)
++    if successor is None:
++        return None
++    base, _ = split_id(latest["id"])
++    if (successor.get("status") == "done"
++            and verdict_bucket(successor.get("method_verdict")) == "right"
++            and split_id(sup)[0] != base
++            and not is_review_of_other(successor, jobs)):
++        return f"successor-right-way:{sup}"
++    if any(decision_ok(j) for j in items):
++        return f"decision+superseded:{sup}"
++    return None
++
++
++def chain_state(items, jobs=None):
++    """One chain's cap state: shortcut count/ids, note, closure, capped.
++    `jobs` is the whole register, threaded in so closure evidence
++    outside the numeric chain (superseded_by successor) is read;
++    capped_chains always passes it."""
+     shortcuts = [j["id"] for j in items
+                  if verdict_bucket(j.get("method_verdict")) == "shortcut"]
+     note = any(decision_ok(j) for j in items)
+     latest = items[-1] if items else None
+     latest_note = bool(latest) and decision_ok(latest)
+-    closed = bool(latest) and verdict_bucket(latest.get("method_verdict")) == "right"
++    closure = _closure(items, jobs)
+     return {"shortcuts": shortcuts, "n_shortcut": len(shortcuts), "note": note,
+             "latest_note": latest_note,
+-            "latest": latest, "closed": closed,
+-            "capped": len(shortcuts) >= CAP and not latest_note and not closed}
++            "latest": latest, "closed": closure is not None,
++            "closure": closure,
++            "capped": len(shortcuts) >= CAP and not latest_note
++            and closure is None}
+ 
+ 
+ def capped_chains(jobs):
+-    """{base: chain_state} for every capped chain in a job list."""
++    """{base: chain_state} for every capped chain in a job list.
++    Drift reading only: the registration/launch guards below count
++    shortcuts directly and never consult closure, so a closed chain
++    still refuses a new entry without its own decision."""
+     return {base: st for base, items in chains(jobs).items()
+-            if (st := chain_state(items))["capped"]}
++            if (st := chain_state(items, jobs))["capped"]}
+ 
+ 
+ def _entry_problem(j, base, shortcut_ids, verb):
+--- /home/hatch/workspace/projects/section-zero-blender/work/sys-redo-third-patch-refuse-2/pre/drift_check.py	2026-12-26 16:24:34.528658901 +0000
++++ drift_check.py	2026-12-26 16:25:56.828061556 +0000
+@@ -1212,7 +1212,10 @@
+     the cause, never a third patch round, and the next entry itself
+     carries the rescope/redesign decision. Predicate and boundary in
+     redo_chain.py, shared with the jobsdb registration/launch guard;
+-    chains closed right-way and chains under two shortcuts never fire."""
++    chains under two shortcuts never fire, and neither do chains closed
++    in the register (latest right-way, superseded_by a done right-way
++    successor incl. -REDESIGN/new-base redesign, or a recorded decision
++    with the latest round superseded; SYS-REDO-THIRD-PATCH-REFUSE-2)."""
+     import redo_chain
+     out = []
+     for base, st in sorted(redo_chain.capped_chains(ctx["reg"].get("jobs", [])).items()):
+--- /home/hatch/workspace/projects/section-zero-blender/work/sys-redo-third-patch-refuse-2/pre/test_redo_chain.py	2026-12-26 16:24:34.528771129 +0000
++++ test_redo_chain.py	2026-12-26 16:26:22.092061551 +0000
+@@ -121,6 +121,77 @@
+ chk(drift(chain(verdicts=["shortcut"] * 2 + [None])) != [],
+     "2 shortcuts + unreviewed round 3 already registered: still fires")
+ 
++# --- closure outside the numeric chain (SYS-REDO-THIRD-PATCH-REFUSE-2,
++# REV-SYS-REDO-THIRD-PATCH-REFUSE plants P1-P4): drift reads
++# superseded_by successor state and recorded-decision-plus-superseded
++# as closed; the register/launch guard never consults closure ---
++def _j(i, **kw):
++    d = {"id": i, "status": "superseded", "type": "build"}
++    d.update(kw)
++    return d
++_p1 = [_j("X", method_verdict="shortcut"),
++       _j("X-2", method_verdict="shortcut", superseded_by="X-REDESIGN"),
++       _j("X-REDESIGN", status="done", method_verdict="right way")]
++_p2 = [_j("X", method_verdict="shortcut"),
++       _j("X-2", method_verdict="shortcut", superseded_by="Y"),
++       _j("Y", status="done", method_verdict="right way",
++          redesign_of="X (2 rejected rounds; change 4)")]
++_p3 = [_j("X", method_verdict="shortcut"),
++       _j("X-2", method_verdict="shortcut", rescope_decision=NOTE),
++       _j("X-3", superseded_by="Y"),
++       _j("Y", status="done", method_verdict="shortcut")]
++_p4 = [_j("X", method_verdict="shortcut"), _j("X-2", method_verdict="shortcut"),
++       _j("X-3", status="held")]
++for _label, _reg in [("P1 -REDESIGN successor done right way", _p1),
++                     ("P2 new-base redesign successor done right way", _p2),
++                     ("P3 decision on older round, latest superseded", _p3)]:
++    chk(not R.capped_chains(_reg) and drift(_reg) == [],
++        f"closure {_label}: not capped, no drift finding")
++chk(bool(R.capped_chains(_p4)) and drift(_p4) != [],
++    "closure P4 held round 3, no decision: still capped, drift fires")
++for _label, _reg, _entry in [("P1", _p1, "X-3"), ("P2", _p2, "X-3"),
++                             ("P3", _p3, "X-4")]:
++    chk(bool(R.new_redo_problems(_reg, _reg + [_j(_entry, status="scheduled")])),
++        f"closure {_label} does not licence registering {_entry} without decision")
++    chk(not R.new_redo_problems(
++        _reg, _reg + [_j(_entry, status="scheduled", rescope_decision=NOTE)]),
++        f"closure {_label}: entry with its own decision allowed")
++for _label, _reg in [
++        ("successor dangling", [_j("X", method_verdict="shortcut"),
++         _j("X-2", method_verdict="shortcut", superseded_by="NOPE")]),
++        ("successor not done", [_j("X", method_verdict="shortcut"),
++         _j("X-2", method_verdict="shortcut", superseded_by="Y"),
++         _j("Y", status="running", method_verdict="right way")]),
++        ("successor done shortcut, no decision",
++         [_j("X", method_verdict="shortcut"),
++          _j("X-2", method_verdict="shortcut", superseded_by="Y"),
++          _j("Y", status="done", method_verdict="shortcut")]),
++        ("superseded_by list", [_j("X", method_verdict="shortcut"),
++         _j("X-2", method_verdict="shortcut", superseded_by=["Y"]),
++         _j("Y", status="done", method_verdict="right way")]),
++        ("latest held with superseded_by", [_j("X", method_verdict="shortcut"),
++         _j("X-2", status="held", method_verdict="shortcut",
++            superseded_by="Y"),
++         _j("Y", status="done", method_verdict="right way")]),
++        ("successor same numeric base",
++         [_j("X", status="done", method_verdict="right way"),
++          _j("X-2", method_verdict="shortcut"),
++          _j("X-3", method_verdict="shortcut", superseded_by="X")]),
++        ("successor review-of-other", [_j("X", method_verdict="shortcut"),
++         _j("X-2", method_verdict="shortcut", superseded_by="REV-X-2"),
++         _j("REV-X-2", status="done", type="review",
++            method_verdict="right way", reviews=["X-2"])]),
++        ("decision older, superseded_by dangling",
++         [_j("X", method_verdict="shortcut"),
++          _j("X-2", method_verdict="shortcut", rescope_decision=NOTE),
++          _j("X-3", superseded_by="NOPE")]),
++        ("redesign_of alone, no superseded_by",
++         [_j("X", method_verdict="shortcut"), _j("X-2", method_verdict="shortcut"),
++          _j("Y", status="done", method_verdict="right way",
++             redesign_of="X")])]:
++    chk(bool(R.capped_chains(_reg)),
++        f"closure hostile {_label}: still capped (fail closed)")
++
+ # --- a review OF another job never counts (copied verdicts would
+ # double-count); a review-typed job redoing itself counts in full ---
+ reviews = [{"id": f"REV-X{'' if i == 1 else f'-{i}'}", "type": "review",
+@@ -775,7 +846,7 @@
+     f"live register ({len(live['jobs'])} jobs): drift REDOCHAIN subjects == capped bases "
+     f"{sorted(live_capped)}")
+ for base, items in R.chains(live["jobs"]).items():
+-    st = R.chain_state(items)
++    st = R.chain_state(items, live["jobs"])
+     if st["n_shortcut"] >= 2:
+         chk(st["capped"] or st["closed"] or bool(st.get("note")),
+             f"live chain {base}: {st['n_shortcut']} shortcuts, capped or closed right-way or re-scoped by Ravi (history)")

@@ -1,0 +1,20 @@
+== test_dailies_trigger.py
+rc=0
+PASS OPS-DAILIES-0910 status running -> preview job OPS-DAILIES-0910
+PASS OPS-DAILIES-0910 status scheduled -> preview job OPS-DAILIES-0910
+350/350 ALL PASS
+== test_auditor_dailies_rule.py
+rc=0
+PASS promise status open past due: PROMISE still fires
+
+58/58 PASS
+== test_daily_feeds_constraint.py
+rc=0
+live feeding members: ['DAILY-U3-C6']
+3678 checks
+ALL PASS
+== test_focus.py
+rc=0
+PASS method orders filtered to focus
+PASS no review order for held-unit build FA-J12
+ALL PASS

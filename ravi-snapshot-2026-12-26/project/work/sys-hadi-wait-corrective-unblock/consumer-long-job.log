@@ -1,0 +1,193 @@
+PASS register scheduled est=missing just=none -> refuse
+PASS register scheduled est=missing just=long_reason -> refuse
+PASS register scheduled est=missing just=empty long_reason -> refuse
+PASS register scheduled est=missing just=split_into -> refuse
+PASS register scheduled est=missing just=empty split_into -> refuse
+PASS register scheduled est=10 just=none -> accept
+PASS register scheduled est=10 just=long_reason -> accept
+PASS register scheduled est=10 just=empty long_reason -> accept
+PASS register scheduled est=10 just=split_into -> accept
+PASS register scheduled est=10 just=empty split_into -> accept
+PASS register scheduled est=25 just=none -> accept
+PASS register scheduled est=25 just=long_reason -> accept
+PASS register scheduled est=25 just=empty long_reason -> accept
+PASS register scheduled est=25 just=split_into -> accept
+PASS register scheduled est=25 just=empty split_into -> accept
+PASS register scheduled est=26 just=none -> refuse
+PASS register scheduled est=26 just=long_reason -> accept
+PASS register scheduled est=26 just=empty long_reason -> refuse
+PASS register scheduled est=26 just=split_into -> accept
+PASS register scheduled est=26 just=empty split_into -> refuse
+PASS register scheduled est=60 just=none -> refuse
+PASS register scheduled est=60 just=long_reason -> accept
+PASS register scheduled est=60 just=empty long_reason -> refuse
+PASS register scheduled est=60 just=split_into -> accept
+PASS register scheduled est=60 just=empty split_into -> refuse
+PASS register scheduled est=string just=none -> refuse
+PASS register scheduled est=string just=long_reason -> refuse
+PASS register scheduled est=string just=empty long_reason -> refuse
+PASS register scheduled est=string just=split_into -> refuse
+PASS register scheduled est=string just=empty split_into -> refuse
+PASS register running est=missing just=none -> refuse
+PASS register running est=missing just=long_reason -> refuse
+PASS register running est=missing just=empty long_reason -> refuse
+PASS register running est=missing just=split_into -> refuse
+PASS register running est=missing just=empty split_into -> refuse
+PASS register running est=10 just=none -> accept
+PASS register running est=10 just=long_reason -> accept
+PASS register running est=10 just=empty long_reason -> accept
+PASS register running est=10 just=split_into -> accept
+PASS register running est=10 just=empty split_into -> accept
+PASS register running est=25 just=none -> accept
+PASS register running est=25 just=long_reason -> accept
+PASS register running est=25 just=empty long_reason -> accept
+PASS register running est=25 just=split_into -> accept
+PASS register running est=25 just=empty split_into -> accept
+PASS register running est=26 just=none -> refuse
+PASS register running est=26 just=long_reason -> accept
+PASS register running est=26 just=empty long_reason -> refuse
+PASS register running est=26 just=split_into -> accept
+PASS register running est=26 just=empty split_into -> refuse
+PASS register running est=60 just=none -> refuse
+PASS register running est=60 just=long_reason -> accept
+PASS register running est=60 just=empty long_reason -> refuse
+PASS register running est=60 just=split_into -> accept
+PASS register running est=60 just=empty split_into -> refuse
+PASS register running est=string just=none -> refuse
+PASS register running est=string just=long_reason -> refuse
+PASS register running est=string just=empty long_reason -> refuse
+PASS register running est=string just=split_into -> refuse
+PASS register running est=string just=empty split_into -> refuse
+PASS register held est=missing just=none -> refuse
+PASS register held est=missing just=long_reason -> refuse
+PASS register held est=missing just=empty long_reason -> refuse
+PASS register held est=missing just=split_into -> refuse
+PASS register held est=missing just=empty split_into -> refuse
+FAIL register held est=10 just=none -> accept  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+FAIL register held est=10 just=long_reason -> accept  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+FAIL register held est=10 just=empty long_reason -> accept  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+FAIL register held est=10 just=split_into -> accept  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+FAIL register held est=10 just=empty split_into -> accept  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+FAIL register held est=25 just=none -> accept  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+FAIL register held est=25 just=long_reason -> accept  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+FAIL register held est=25 just=empty long_reason -> accept  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+FAIL register held est=25 just=split_into -> accept  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+FAIL register held est=25 just=empty split_into -> accept  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+PASS register held est=26 just=none -> refuse
+FAIL register held est=26 just=long_reason -> accept  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+PASS register held est=26 just=empty long_reason -> refuse
+FAIL register held est=26 just=split_into -> accept  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+PASS register held est=26 just=empty split_into -> refuse
+PASS register held est=60 just=none -> refuse
+FAIL register held est=60 just=long_reason -> accept  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+PASS register held est=60 just=empty long_reason -> refuse
+FAIL register held est=60 just=split_into -> accept  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+PASS register held est=60 just=empty split_into -> refuse
+PASS register held est=string just=none -> refuse
+PASS register held est=string just=long_reason -> refuse
+PASS register held est=string just=empty long_reason -> refuse
+PASS register held est=string just=split_into -> refuse
+PASS register held est=string just=empty split_into -> refuse
+FAIL register done est=missing just=none -> accept  prose count evidence gate: PROBE-1: entering done without prose_count_evidence; record prose_count_evidence={"files": [{"path": "work/<job>/README.md", "cwd": "
+FAIL register done est=missing just=long_reason -> accept  prose count evidence gate: PROBE-1: entering done without prose_count_evidence; record prose_count_evidence={"files": [{"path": "work/<job>/README.md", "cwd": "
+FAIL register done est=missing just=empty long_reason -> accept  prose count evidence gate: PROBE-1: entering done without prose_count_evidence; record prose_count_evidence={"files": [{"path": "work/<job>/README.md", "cwd": "
+FAIL register done est=missing just=split_into -> accept  prose count evidence gate: PROBE-1: entering done without prose_count_evidence; record prose_count_evidence={"files": [{"path": "work/<job>/README.md", "cwd": "
+FAIL register done est=missing just=empty split_into -> accept  prose count evidence gate: PROBE-1: entering done without prose_count_evidence; record prose_count_evidence={"files": [{"path": "work/<job>/README.md", "cwd": "
+FAIL register done est=10 just=none -> accept  prose count evidence gate: PROBE-1: entering done without prose_count_evidence; record prose_count_evidence={"files": [{"path": "work/<job>/README.md", "cwd": "
+FAIL register done est=10 just=long_reason -> accept  prose count evidence gate: PROBE-1: entering done without prose_count_evidence; record prose_count_evidence={"files": [{"path": "work/<job>/README.md", "cwd": "
+FAIL register done est=10 just=empty long_reason -> accept  prose count evidence gate: PROBE-1: entering done without prose_count_evidence; record prose_count_evidence={"files": [{"path": "work/<job>/README.md", "cwd": "
+FAIL register done est=10 just=split_into -> accept  prose count evidence gate: PROBE-1: entering done without prose_count_evidence; record prose_count_evidence={"files": [{"path": "work/<job>/README.md", "cwd": "
+FAIL register done est=10 just=empty split_into -> accept  prose count evidence gate: PROBE-1: entering done without prose_count_evidence; record prose_count_evidence={"files": [{"path": "work/<job>/README.md", "cwd": "
+FAIL register done est=25 just=none -> accept  prose count evidence gate: PROBE-1: entering done without prose_count_evidence; record prose_count_evidence={"files": [{"path": "work/<job>/README.md", "cwd": "
+FAIL register done est=25 just=long_reason -> accept  prose count evidence gate: PROBE-1: entering done without prose_count_evidence; record prose_count_evidence={"files": [{"path": "work/<job>/README.md", "cwd": "
+FAIL register done est=25 just=empty long_reason -> accept  prose count evidence gate: PROBE-1: entering done without prose_count_evidence; record prose_count_evidence={"files": [{"path": "work/<job>/README.md", "cwd": "
+FAIL register done est=25 just=split_into -> accept  prose count evidence gate: PROBE-1: entering done without prose_count_evidence; record prose_count_evidence={"files": [{"path": "work/<job>/README.md", "cwd": "
+FAIL register done est=25 just=empty split_into -> accept  prose count evidence gate: PROBE-1: entering done without prose_count_evidence; record prose_count_evidence={"files": [{"path": "work/<job>/README.md", "cwd": "
+FAIL register done est=26 just=none -> accept  prose count evidence gate: PROBE-1: entering done without prose_count_evidence; record prose_count_evidence={"files": [{"path": "work/<job>/README.md", "cwd": "
+FAIL register done est=26 just=long_reason -> accept  prose count evidence gate: PROBE-1: entering done without prose_count_evidence; record prose_count_evidence={"files": [{"path": "work/<job>/README.md", "cwd": "
+FAIL register done est=26 just=empty long_reason -> accept  prose count evidence gate: PROBE-1: entering done without prose_count_evidence; record prose_count_evidence={"files": [{"path": "work/<job>/README.md", "cwd": "
+FAIL register done est=26 just=split_into -> accept  prose count evidence gate: PROBE-1: entering done without prose_count_evidence; record prose_count_evidence={"files": [{"path": "work/<job>/README.md", "cwd": "
+FAIL register done est=26 just=empty split_into -> accept  prose count evidence gate: PROBE-1: entering done without prose_count_evidence; record prose_count_evidence={"files": [{"path": "work/<job>/README.md", "cwd": "
+FAIL register done est=60 just=none -> accept  prose count evidence gate: PROBE-1: entering done without prose_count_evidence; record prose_count_evidence={"files": [{"path": "work/<job>/README.md", "cwd": "
+FAIL register done est=60 just=long_reason -> accept  prose count evidence gate: PROBE-1: entering done without prose_count_evidence; record prose_count_evidence={"files": [{"path": "work/<job>/README.md", "cwd": "
+FAIL register done est=60 just=empty long_reason -> accept  prose count evidence gate: PROBE-1: entering done without prose_count_evidence; record prose_count_evidence={"files": [{"path": "work/<job>/README.md", "cwd": "
+FAIL register done est=60 just=split_into -> accept  prose count evidence gate: PROBE-1: entering done without prose_count_evidence; record prose_count_evidence={"files": [{"path": "work/<job>/README.md", "cwd": "
+FAIL register done est=60 just=empty split_into -> accept  prose count evidence gate: PROBE-1: entering done without prose_count_evidence; record prose_count_evidence={"files": [{"path": "work/<job>/README.md", "cwd": "
+FAIL register done est=string just=none -> accept  prose count evidence gate: PROBE-1: entering done without prose_count_evidence; record prose_count_evidence={"files": [{"path": "work/<job>/README.md", "cwd": "
+FAIL register done est=string just=long_reason -> accept  prose count evidence gate: PROBE-1: entering done without prose_count_evidence; record prose_count_evidence={"files": [{"path": "work/<job>/README.md", "cwd": "
+FAIL register done est=string just=empty long_reason -> accept  prose count evidence gate: PROBE-1: entering done without prose_count_evidence; record prose_count_evidence={"files": [{"path": "work/<job>/README.md", "cwd": "
+FAIL register done est=string just=split_into -> accept  prose count evidence gate: PROBE-1: entering done without prose_count_evidence; record prose_count_evidence={"files": [{"path": "work/<job>/README.md", "cwd": "
+FAIL register done est=string just=empty split_into -> accept  prose count evidence gate: PROBE-1: entering done without prose_count_evidence; record prose_count_evidence={"files": [{"path": "work/<job>/README.md", "cwd": "
+PASS register superseded est=missing just=none -> accept
+PASS register superseded est=missing just=long_reason -> accept
+PASS register superseded est=missing just=empty long_reason -> accept
+PASS register superseded est=missing just=split_into -> accept
+PASS register superseded est=missing just=empty split_into -> accept
+PASS register superseded est=10 just=none -> accept
+PASS register superseded est=10 just=long_reason -> accept
+PASS register superseded est=10 just=empty long_reason -> accept
+PASS register superseded est=10 just=split_into -> accept
+PASS register superseded est=10 just=empty split_into -> accept
+PASS register superseded est=25 just=none -> accept
+PASS register superseded est=25 just=long_reason -> accept
+PASS register superseded est=25 just=empty long_reason -> accept
+PASS register superseded est=25 just=split_into -> accept
+PASS register superseded est=25 just=empty split_into -> accept
+PASS register superseded est=26 just=none -> accept
+PASS register superseded est=26 just=long_reason -> accept
+PASS register superseded est=26 just=empty long_reason -> accept
+PASS register superseded est=26 just=split_into -> accept
+PASS register superseded est=26 just=empty split_into -> accept
+PASS register superseded est=60 just=none -> accept
+PASS register superseded est=60 just=long_reason -> accept
+PASS register superseded est=60 just=empty long_reason -> accept
+PASS register superseded est=60 just=split_into -> accept
+PASS register superseded est=60 just=empty split_into -> accept
+PASS register superseded est=string just=none -> accept
+PASS register superseded est=string just=long_reason -> accept
+PASS register superseded est=string just=empty long_reason -> accept
+PASS register superseded est=string just=split_into -> accept
+PASS register superseded est=string just=empty split_into -> accept
+enumeration cells: 150
+PASS grandfathered unrelated edit passes
+PASS grandfathered launch to running refuses
+PASS grandfathered to waiting_blender_admission refuses
+FAIL grandfathered park to held passes  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+PASS grandfathered est raise refuses
+PASS grandfathered est lower (still long) passes
+PASS grandfathered est to string refuses
+PASS grandfathered adding long_reason passes
+FAIL grandfathered close to done passes  prose count evidence gate: PROBE-1: entering done without prose_count_evidence; record prose_count_evidence={"files": [{"path": "work/<job>/README.md", "cwd": "PROJ", "logs": ["work/<job>/run.log"], "
+PASS held grandfathered release to scheduled refuses
+PASS done long history relaunch refuses
+PASS justified removing long_reason refuses
+PASS justified emptying long_reason refuses
+PASS est 15 raised to 60 unjustified refuses
+PASS est 25 raised to 26 unjustified refuses
+PASS est 25.5 registering unjustified refuses
+PASS deleting a split child refuses
+PASS split_into naming missing child refuses
+PASS hostile long_reason int refuses by name
+PASS hostile long_reason list refuses by name
+PASS hostile long_reason 11 chars refuses by name
+PASS hostile split_into string refuses by name
+PASS hostile split_into dict refuses by name
+PASS hostile split_into int entry refuses by name
+PASS hostile split_into empty entry refuses by name
+PASS hostile split_into dupes refuses by name
+PASS hostile split_into self refuses by name
+PASS hostile est bool refuses by name
+PASS hostile est NaN refuses by name
+PASS hostile est inf refuses by name
+PASS hostile est zero refuses by name
+PASS hostile est negative refuses by name
+PASS hostile est huge int unjustified refuses by name
+PASS huge int with long_reason accepts (no crash)
+PASS check names scheduled/running offenders only
+PASS live issues == independent recount
+live named: ['KIT-PREFLIGHT-ARROW-GRAPH', 'SYS-DAILY-PICTURES-FROM-REGISTER']
+PASS live register validates (history-safe)
+catalogue: {'missing_vs_empty': 20, 'declared_evidence_skipped': 0, 'duplicate_keep_last': 0, 'bool_fraction_as_int': 2, 'nonfinite_value': 3, 'one_side_only': 2, 'proof_not_content_bound': 5, 'enum_and_spelling': 18, 'set_equality_both_ways': 8, 'identity_swap_count_preserving': 2, 'boundary_and_span': 0, 'malformed_mixed_entries': 4, 'timestamp_value': 0, 'matrix_improper': 0, 'tolerance_perturbation': 2, 'wrong_container': 0, 'extent_vs_origin': 0}
+PASS known-bad catalogue assert_all_fail
+
+FAILURES: register held est=10 just=none -> accept, register held est=10 just=long_reason -> accept, register held est=10 just=empty long_reason -> accept, register held est=10 just=split_into -> accept, register held est=10 just=empty split_into -> accept, register held est=25 just=none -> accept, register held est=25 just=long_reason -> accept, register held est=25 just=empty long_reason -> accept, register held est=25 just=split_into -> accept, register held est=25 just=empty split_into -> accept, register held est=26 just=long_reason -> accept, register held est=26 just=split_into -> accept, register held est=60 just=long_reason -> accept, register held est=60 just=split_into -> accept, register done est=missing just=none -> accept, register done est=missing just=long_reason -> accept, register done est=missing just=empty long_reason -> accept, register done est=missing just=split_into -> accept, register done est=missing just=empty split_into -> accept, register done est=10 just=none -> accept, register done est=10 just=long_reason -> accept, register done est=10 just=empty long_reason -> accept, register done est=10 just=split_into -> accept, register done est=10 just=empty split_into -> accept, register done est=25 just=none -> accept, register done est=25 just=long_reason -> accept, register done est=25 just=empty long_reason -> accept, register done est=25 just=split_into -> accept, register done est=25 just=empty split_into -> accept, register done est=26 just=none -> accept, register done est=26 just=long_reason -> accept, register done est=26 just=empty long_reason -> accept, register done est=26 just=split_into -> accept, register done est=26 just=empty split_into -> accept, register done est=60 just=none -> accept, register done est=60 just=long_reason -> accept, register done est=60 just=empty long_reason -> accept, register done est=60 just=split_into -> accept, register done est=60 just=empty split_into -> accept, register done est=string just=none -> accept, register done est=string just=long_reason -> accept, register done est=string just=empty long_reason -> accept, register done est=string just=split_into -> accept, register done est=string just=empty split_into -> accept, grandfathered park to held passes, grandfathered close to done passes

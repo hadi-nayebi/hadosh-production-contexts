@@ -1,0 +1,60 @@
+PASS extract 'half 32/35 done'
+PASS extract 'still 1280X720 vol 1280x720x30 size 1280x720px'
+PASS extract 'aspect 16:9 time 06:27 date 2026-12-26 version 4.3.2'
+PASS extract 'gap +21.2px sign -5 rows 1_479 total 1,479 dot .74 hex 0x1F'
+PASS extract 'count42 total27/0 arrows19 PASS1130 total-42 total_42'
+PASS extract 'pair 19B+5C sum 63+67 n=124 objects=1376 plus 2+ ordinal 3rd'
+PASS extract 'frame f490 card C1 gate G11 rc0 mp4 unit3 python3.11 float64 sha256'
+PASS extract 'hash 9e23b4b5 trunc e6ecc3aa...4901 job U3-GEN-C6 LIVE-5 range c01-c06 frames f1305-1318 list C1/C2/C3 hashes b31cc73c/e3131006 path draft/u3/compare.json file u3_props.blend test test_rules_0155 look L5_look script script_sha256'
+PASS extract 'short hex abc123 binds'
+PASS extract 'no digits here'
+PASS extract wrong-type NoneType no crash
+PASS extract wrong-type int no crash
+PASS extract wrong-type list no crash
+PASS extract wrong-type dict no crash
+PASS extract wrong-type bool no crash
+PASS refuse fragment-bound 'still 1280X720'
+PASS refuse fragment-bound 'vol 1280x720x30'
+PASS refuse fragment-bound 'half 1/2 done'
+PASS refuse fragment-bound 'aspect 16:9'
+PASS refuse fragment-bound 'counts 32/35'
+PASS refuse fragment-bound 'tail 842f/2'
+PASS refuse fragment-bound 'at 06:27'
+PASS refuse fragment-bound 'gap +21.2px'
+PASS refuse fragment-bound 'sign -5'
+PASS refuse fragment-bound 'rows 1_479'
+PASS refuse fragment-bound 'total 1,479'
+PASS refuse fragment-bound 'dot .74'
+PASS refuse fragment-bound 'hex 0x1F'
+PASS refuse fragment-bound 'version 4.3.2'
+PASS refuse fragment-bound 'date 2026-12-26'
+PASS refuse fragment-bound 'count42'
+PASS refuse fragment-bound 'total27/0'
+PASS refuse fragment-bound 'arrows19'
+PASS refuse fragment-bound 'PASS1130'
+PASS refuse fragment-bound 'total-42'
+PASS refuse fragment-bound 'total_42'
+PASS refuse fragment-bound 'pair 19B+5C'
+PASS refuse fragment-bound 'sum 63+67'
+PASS refuse fragment-bound 'n=124'
+PASS refuse fragment-bound 'objects=1376'
+PASS refuse fragment-bound 'plus 2+'
+PASS refuse fragment-bound 'ordinal 3rd'
+PASS refuse fragment-bound 'short abc123'
+PASS honest printed-whole forms pass
+PASS exempt named tokens pass empty log
+PASS boundary 'counts 32' want False
+PASS boundary 'counts 35' want False
+PASS boundary 'height 720' want False
+PASS boundary 'pct 40' want False
+PASS boundary 'sign 11' want False
+PASS boundary 'dot 74' want False
+PASS boundary 'comma 479' want False
+PASS boundary 'frac 32/35' want True
+PASS boundary 'rate 0.74s/f' want True
+PASS boundary 'gap -24.6px' want True
+PASS boundary 'n 5' want True
+PASS boundary 'approx 7' want True
+PASS silent-PASS hostile on invalid record refuses
+PASS unbound fraction derived on invalid record refuses
+PROBE PASS 0 failures []

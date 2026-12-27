@@ -1,0 +1,49 @@
+source_jobs 1468
+status_counts {'code-done': 2, 'done': 1145, 'held': 56, 'running': 4, 'scheduled': 37, 'superseded': 223, 'waiting_blender_admission': 1}
+judged_done_measurable 810
+named_unjudged 658
+judged_plus_named 1468
+unjudged done est_min unreadable 4
+unjudged done finish unreadable 128
+unjudged done finish<=start 14
+unjudged done start unreadable 189
+unjudged status code-done 2
+unjudged status held 56
+unjudged status running 4
+unjudged status scheduled 37
+unjudged status superseded 223
+unjudged status waiting_blender_admission 1
+done_shape ('cause', 'NoneType', 'absent-or-short') 1110
+done_shape ('cause', 'str', 'ok') 35
+done_shape ('est', 'NoneType', 'unreadable') 2
+done_shape ('est', 'int', 'readable') 1141
+done_shape ('est', 'int', 'unreadable') 2
+done_shape ('finish', 'readable') 894
+done_shape ('finish', 'unreadable') 251
+done_shape ('start', 'readable') 953
+done_shape ('start', 'unreadable') 192
+done_overrun 157
+done_overrun_with_cause 22
+done_overrun_without_cause 135
+done_overrun_excess_min 1687.3
+done_in_estimate 653
+window_done_measurable 83
+window_overrun 16
+window_overrun_excess_min 89.8
+window_overrun_with_cause 0
+window_overrun_job SYS-STALEHOLD-HADI-WAIT system actual 23.3 est 10 excess 13.3 cause_ok False
+window_overrun_job SYS-HADI-WAIT-CORRECTIVE-UNBLOCK system actual 22.3 est 10 excess 12.3 cause_ok False
+window_overrun_job SYS-UNSEEN-SPELLINGS-GAP-2 system actual 26.1 est 15 excess 11.1 cause_ok False
+window_overrun_job SYS-PROSE-COUNT-DRIFT-2 system actual 18.7 est 10 excess 8.7 cause_ok False
+window_overrun_job U4-PAUSE-RETIME-AUDIT-2 video actual 18.7 est 10 excess 8.7 cause_ok False
+window_overrun_job SYS-VOICE-CATCHUP-NOTE system actual 17.7 est 10 excess 7.7 cause_ok False
+window_overrun_job SYS-REDO-THIRD-PATCH-REFUSE system actual 21.4 est 15 excess 6.4 cause_ok False
+window_overrun_job SYS-CENSUS-NEARMISS-UNNAMED system actual 20.8 est 15 excess 5.8 cause_ok False
+window_overrun_job U4-NAMING-EMPHASIS-AUDIT-2 video actual 14.2 est 10 excess 4.2 cause_ok False
+window_overrun_job U4-PAUSE-RETIME-AUDIT video actual 18.0 est 15 excess 3.0 cause_ok False
+window_overrun_job U4-TEXT-CARD-ORIENTATION-AUDIT video actual 17.4 est 15 excess 2.4 cause_ok False
+window_overrun_job U4-DASHED-LINE-AUDIT video actual 17.2 est 15 excess 2.2 cause_ok False
+window_overrun_job U4-ARROW-STANDARD-AUDIT video actual 16.8 est 15 excess 1.8 cause_ok False
+window_overrun_job U4-MATERIAL-LOOK-AUDIT video actual 16.1 est 15 excess 1.1 cause_ok False
+window_overrun_job U4-BOAT-COLOUR-AUDIT video actual 15.7 est 15 excess 0.7 cause_ok False
+window_overrun_job REV-U4-MATERIAL-LOOK-AUDIT video actual 6.5 est 6 excess 0.5 cause_ok False

@@ -1,0 +1,12 @@
+source jobs 1462 video-kind 827
+video type 'build' 411
+video type 'ops' 7
+video type 'publish' 5
+video type 'research' 89
+video type 'research+build' 1
+video type 'review' 314
+window video_done 54
+window type 'research' 27
+window type 'review' 27
+replay video_done 54 video_per_h 26.98 by_type {'build': 0, 'research': 27, 'review': 27, 'other': 0} build_done 0 build_per_h 0.0
+replay verdict video_flat_2 reasons ['audit/review-only window: 54 video jobs done, 0 video builds (research 27, review 27, other 0)']

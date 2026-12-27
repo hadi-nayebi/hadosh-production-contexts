@@ -1,0 +1,60 @@
+FAIL extract 'half 32/35 done'  got ['32', '35'] want ['32/35']
+FAIL extract 'still 1280X720 vol 1280x720x30 size 1280x720px'  got ['1280x720px'] want ['1280X720', '1280x720x30', '1280x720px']
+FAIL extract 'aspect 16:9 time 06:27 date 2026-12-26 version 4.3.2'  got ['16', '9', '06', '27', '2026', '12', '26', '4.3'] want ['16:9', '06:27', '2026-12-26', '4.3.2']
+FAIL extract 'gap +21.2px sign -5 rows 1_479 total 1,479 dot .74 hex 0x1F'  got ['21.2px', '5', '1', '479', '0x1F'] want ['+21.2px', '-5', '1_479', '1,479', '.74', '0x1F']
+FAIL extract 'count42 total27/0 arrows19 PASS1130 total-42 total_42'  got ['0', '42'] want ['count42', 'total27/0', 'arrows19', 'PASS1130', 'total-42', 'total_42']
+FAIL extract 'pair 19B+5C sum 63+67 n=124 objects=1376 plus 2+ ordinal 3rd'  got ['19B', '5C', '63', '67', '124', '1376', '2', '3rd'] want ['19B+5C', '63+67', 'n=124', 'objects=1376', '2+', '3rd']
+PASS extract 'frame f490 card C1 gate G11 rc0 mp4 unit3 python3.11 float64 sha256'
+FAIL extract 'hash 9e23b4b5 trunc e6ecc3aa...4901 job U3-GEN-C6 LIVE-5 range c01-c06 frames f1305-1318 list C1/C2/C3 hashes b31cc73c/e3131006 path draft/u3/compare.json file u3_props.blend test test_rules_0155 look L5_look script script_sha256'  got ['5', '1318'] want []
+FAIL extract 'short hex abc123 binds'  got [] want ['abc123']
+PASS extract 'no digits here'
+FAIL extract wrong-type NoneType no crash  CRASH expected string or bytes-like object, got 'NoneType'
+FAIL extract wrong-type int no crash  CRASH expected string or bytes-like object, got 'int'
+FAIL extract wrong-type list no crash  CRASH expected string or bytes-like object, got 'list'
+FAIL extract wrong-type dict no crash  CRASH expected string or bytes-like object, got 'dict'
+FAIL extract wrong-type bool no crash  CRASH expected string or bytes-like object, got 'bool'
+FAIL refuse fragment-bound 'still 1280X720'  ok=True 
+FAIL refuse fragment-bound 'vol 1280x720x30'  ok=True 
+FAIL refuse fragment-bound 'half 1/2 done'  ok=True 
+FAIL refuse fragment-bound 'aspect 16:9'  ok=True 
+FAIL refuse fragment-bound 'counts 32/35'  ok=True 
+FAIL refuse fragment-bound 'tail 842f/2'  ok=True 
+FAIL refuse fragment-bound 'at 06:27'  ok=True 
+FAIL refuse fragment-bound 'gap +21.2px'  ok=True 
+FAIL refuse fragment-bound 'sign -5'  ok=True 
+FAIL refuse fragment-bound 'rows 1_479'  ok=True 
+PASS refuse fragment-bound 'total 1,479'
+FAIL refuse fragment-bound 'dot .74'  ok=True 
+PASS refuse fragment-bound 'hex 0x1F'
+PASS refuse fragment-bound 'version 4.3.2'
+FAIL refuse fragment-bound 'date 2026-12-26'  ok=True 
+FAIL refuse fragment-bound 'count42'  ok=True 
+FAIL refuse fragment-bound 'total27/0'  ok=True 
+FAIL refuse fragment-bound 'arrows19'  ok=True 
+FAIL refuse fragment-bound 'PASS1130'  ok=True 
+FAIL refuse fragment-bound 'total-42'  ok=True 
+FAIL refuse fragment-bound 'total_42'  ok=True 
+PASS refuse fragment-bound 'pair 19B+5C'
+FAIL refuse fragment-bound 'sum 63+67'  ok=True 
+FAIL refuse fragment-bound 'n=124'  ok=True 
+FAIL refuse fragment-bound 'objects=1376'  ok=True 
+FAIL refuse fragment-bound 'plus 2+'  ok=True 
+PASS refuse fragment-bound 'ordinal 3rd'
+FAIL refuse fragment-bound 'short abc123'  ok=True 
+PASS honest printed-whole forms pass
+FAIL exempt named tokens pass empty log  ok=False code-done evidence gate: PROBE: cannot enter code-done without valid code-done evidence: code_done.derived[0] claim numbers ['5', '1318'] not printed in '/tmp/tmprjk1qa5t/empty.log': a count 
+FAIL boundary 'counts 32' want False  ok=True 
+FAIL boundary 'counts 35' want False  ok=True 
+PASS boundary 'height 720' want False
+FAIL boundary 'pct 40' want False  ok=True 
+FAIL boundary 'sign 11' want False  ok=True 
+PASS boundary 'dot 74' want False
+FAIL boundary 'comma 479' want False  ok=True 
+PASS boundary 'frac 32/35' want True
+PASS boundary 'rate 0.74s/f' want True
+PASS boundary 'gap -24.6px' want True
+PASS boundary 'n 5' want True
+PASS boundary 'approx 7' want True
+PASS silent-PASS hostile on invalid record refuses
+FAIL unbound fraction derived on invalid record refuses  ok=True 
+PROBE FAIL 43 failures ["extract 'half 32/35 done'", "extract 'still 1280X720 vol 1280x720x30 size 1280x720px'", "extract 'aspect 16:9 time 06:27 date 2026-12-26 version 4.3.2'", "extract 'gap +21.2px sign -5 rows 1_479 total 1,479 dot .74 hex 0x1F'", "extract 'count42 total27/0 arrows19 PASS1130 total-42 total_42'", "extract 'pair 19B+5C sum 63+67 n=124 objects=1376 plus 2+ ordinal 3rd'", "extract 'hash 9e23b4b5 trunc e6ecc3aa...4901 job U3-GEN-C6 LIVE-5 range c01-c06 frames f1305-1318 list C1/C2/C3 hashes b31cc73c/e3131006 path draft/u3/compare.json file u3_props.blend test test_rules_0155 look L5_look script script_sha256'", "extract 'short hex abc123 binds'", 'extract wrong-type NoneType no crash', 'extract wrong-type int no crash', 'extract wrong-type list no crash', 'extract wrong-type dict no crash', 'extract wrong-type bool no crash', "refuse fragment-bound 'still 1280X720'", "refuse fragment-bound 'vol 1280x720x30'", "refuse fragment-bound 'half 1/2 done'", "refuse fragment-bound 'aspect 16:9'", "refuse fragment-bound 'counts 32/35'", "refuse fragment-bound 'tail 842f/2'", "refuse fragment-bound 'at 06:27'", "refuse fragment-bound 'gap +21.2px'", "refuse fragment-bound 'sign -5'", "refuse fragment-bound 'rows 1_479'", "refuse fragment-bound 'dot .74'", "refuse fragment-bound 'date 2026-12-26'", "refuse fragment-bound 'count42'", "refuse fragment-bound 'total27/0'", "refuse fragment-bound 'arrows19'", "refuse fragment-bound 'PASS1130'", "refuse fragment-bound 'total-42'", "refuse fragment-bound 'total_42'", "refuse fragment-bound 'sum 63+67'", "refuse fragment-bound 'n=124'", "refuse fragment-bound 'objects=1376'", "refuse fragment-bound 'plus 2+'", "refuse fragment-bound 'short abc123'", 'exempt named tokens pass empty log', "boundary 'counts 32' want False", "boundary 'counts 35' want False", "boundary 'pct 40' want False", "boundary 'sign 11' want False", "boundary 'comma 479' want False", 'unbound fraction derived on invalid record refuses']

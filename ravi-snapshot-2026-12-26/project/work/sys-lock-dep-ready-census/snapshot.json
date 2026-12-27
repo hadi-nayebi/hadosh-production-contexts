@@ -1,0 +1,320 @@
+{
+ "t": "2026-12-26T13:45:36-05:00",
+ "scheduled": [
+  {
+   "id": "REV-U2-FINAL",
+   "kind": "video",
+   "type": "review",
+   "depends_on": [
+    "RENDER-U2"
+   ]
+  },
+  {
+   "id": "REV-RQ-FLAMENCO-TRIAL-3",
+   "kind": "system",
+   "type": "review",
+   "depends_on": [
+    "RQ-FLAMENCO-TRIAL-3"
+   ]
+  },
+  {
+   "id": "U4-GEN-INPUTS",
+   "kind": "video",
+   "type": "research",
+   "depends_on": [
+    "LOCK-U3",
+    "U4-STORY-ORDER-AUDIT",
+    "U4-STORY-ORDER-AUDIT-2",
+    "U4-STORY-ORDER-AUDIT-3",
+    "U4-CARD-CLEARANCE-AUDIT",
+    "U4-CAMERA-FRAMING-AUDIT",
+    "U4-GRID-ARROW-WORLD-AUDIT",
+    "U4-LABEL-STANDARD-AUDIT",
+    "U4-PAUSE-RETIME-AUDIT",
+    "U4-NAMING-EMPHASIS-AUDIT",
+    "U4-BOAT-COLOUR-AUDIT",
+    "U4-PAUSE-RETIME-AUDIT-2",
+    "U4-NAMING-EMPHASIS-AUDIT-2",
+    "U4-MUSIC-AUDIT",
+    "U4-SIGN-PRESENCE-AUDIT",
+    "U4-DASHED-LINE-AUDIT",
+    "U4-ARROW-STANDARD-AUDIT",
+    "U4-MOTION-GRAMMAR-AUDIT",
+    "U4-EXIT-AUDIT",
+    "U4-ARROW-STANDARD-AUDIT-2",
+    "U4-WORKSHOP-LOOK-AUDIT",
+    "U4-EXIT-AUDIT-2",
+    "U4-VOICE-PLACEMENT-AUDIT",
+    "U4-ORIGIN-GRID-PULSE-AUDIT",
+    "U4-FONT-AUDIT",
+    "U4-RENDER-SETTINGS-AUDIT",
+    "U4-OCCLUSION-AUDIT",
+    "U4-TEXT-CARD-ORIENTATION-AUDIT",
+    "U4-MATERIAL-LOOK-AUDIT",
+    "U4-LIGHTING-SHADOW-AUDIT",
+    "U4-AUDIO-LEVELS-AUDIT",
+    "U4-SCENE-SCALE-AUDIT",
+    "U4-TRANSCRIPT-WORDING-AUDIT",
+    "U4-TEXT-SPELLING-AUDIT",
+    "U4-CAMERA-MOTION-AUDIT",
+    "U4-CONTINUITY-AUDIT",
+    "U4-ANIMATION-CHANNEL-AUDIT",
+    "U4-PARENT-STRUCTURE-AUDIT",
+    "U4-DRAWN-INVENTORY-AUDIT",
+    "U4-BEAT-TIMING-AUDIT",
+    "U4-CONSTRAINT-AUDIT",
+    "U4-COLLECTION-VISIBILITY-AUDIT",
+    "U4-MODIFIER-STACK-AUDIT",
+    "U4-DATABLOCK-AUDIT",
+    "U4-DRIVER-AUDIT",
+    "U4-SEQUENCER-AUDIT",
+    "U4-WORLD-AUDIT",
+    "U4-COMPOSITOR-AUDIT",
+    "U4-MESH-INTEGRITY-AUDIT",
+    "U4-IMAGE-TEXTURE-AUDIT",
+    "U4-CURVE-INTEGRITY-AUDIT",
+    "U4-SHAPEKEY-AUDIT",
+    "U4-CAMERA-DATA-AUDIT",
+    "U4-VIEWLAYER-AUDIT",
+    "U4-SCENE-DATA-AUDIT",
+    "U4-CUSTOM-PROPS-AUDIT",
+    "U4-VIEWLAYER-AUDIT-2",
+    "U4-VERTEX-GROUP-AUDIT",
+    "U4-UV-AUDIT",
+    "U4-PARTICLE-AUDIT",
+    "U4-COLOR-ATTRIBUTE-AUDIT",
+    "U4-PHYSICS-AUDIT",
+    "U4-GREASE-PENCIL-AUDIT",
+    "U4-SPEAKER-SOUND-AUDIT",
+    "U4-VOLUME-AUDIT",
+    "U4-ARMATURE-LATTICE-AUDIT",
+    "U4-TEXT-SCRIPT-AUDIT",
+    "U4-NODE-GROUP-AUDIT",
+    "U4-ARMATURE-LATTICE-AUDIT-2",
+    "U4-PALETTE-BRUSH-AUDIT",
+    "U4-MASK-TRACKING-AUDIT",
+    "U4-WORKSPACE-SCREEN-AUDIT",
+    "U4-WORKSPACE-SCREEN-AUDIT-2"
+   ]
+  },
+  {
+   "id": "KIT-PREFLIGHT-ARROW-GRAPH",
+   "kind": "system",
+   "type": "build",
+   "depends_on": [
+    "KIT-PREFLIGHT-GRID-ASSET-ENUM",
+    "KIT-PREFLIGHT-ORIGIN-GRID-ENUM",
+    "KIT-PREFLIGHT-ARROWS-LABELS-ENUM",
+    "KIT-PREFLIGHT-LEADER-WORLD-ENUM",
+    "KIT-PREFLIGHT-GRAPH-TAIL-ENUM",
+    "KIT-PREFLIGHT-PROBES-ROWS"
+   ]
+  },
+  {
+   "id": "SYS-DAILY-PICTURES-FROM-REGISTER",
+   "kind": "system",
+   "type": "build",
+   "depends_on": [
+    "LOCK-U3"
+   ]
+  },
+  {
+   "id": "SYS-VERDICT-TEST-FIXTURE",
+   "kind": null,
+   "type": "build",
+   "depends_on": []
+  },
+  {
+   "id": "SYS-DASH-CNT-TXT-STATUSES",
+   "kind": "system",
+   "type": "build",
+   "depends_on": [
+    "LOCK-U3"
+   ]
+  },
+  {
+   "id": "U3-GATE-MSG-TRUNCATION-REST",
+   "kind": "video",
+   "type": "build",
+   "depends_on": [
+    "LOCK-U3"
+   ]
+  },
+  {
+   "id": "KIT-HIDE-PARTITION-ARROW-ROWS",
+   "kind": "system",
+   "type": "build",
+   "depends_on": [
+    "LOCK-U3"
+   ]
+  },
+  {
+   "id": "KIT-REMAP-EVAL-DOMAIN",
+   "kind": "system",
+   "type": "build",
+   "depends_on": [
+    "LOCK-U3"
+   ]
+  },
+  {
+   "id": "KIT-PREFLIGHT-MAIN-CALLS-HARDEN",
+   "kind": "system",
+   "type": "build",
+   "depends_on": [
+    "LOCK-U3"
+   ]
+  },
+  {
+   "id": "U3-SKELETON-LEADER-END-SHAPE",
+   "kind": "video",
+   "type": "build",
+   "depends_on": [
+    "LOCK-U3"
+   ]
+  },
+  {
+   "id": "KIT-ARROW-LAYER-FALSY-CONTAINERS",
+   "kind": "system",
+   "type": "build",
+   "depends_on": [
+    "LOCK-U3"
+   ]
+  },
+  {
+   "id": "KIT-ARROW-CHILD-TYPE-NAMES",
+   "kind": "system",
+   "type": "build",
+   "depends_on": [
+    "LOCK-U3"
+   ]
+  },
+  {
+   "id": "SYS-HOLD-REASON-SPELLING",
+   "kind": "system",
+   "type": "build",
+   "depends_on": [
+    "LOCK-U3"
+   ]
+  },
+  {
+   "id": "SYS-CLAIM-DIMS-POINTER-STEM",
+   "kind": "system",
+   "type": "build",
+   "depends_on": [
+    "LOCK-U3"
+   ]
+  },
+  {
+   "id": "SYS-REVIEW-CLOSES-WITH-VERDICT",
+   "kind": "system",
+   "type": "build",
+   "depends_on": [
+    "LOCK-U3"
+   ]
+  },
+  {
+   "id": "SYS-HOLD-FIXTURE-TESTS",
+   "kind": "system",
+   "type": "build",
+   "depends_on": [
+    "LOCK-U3"
+   ]
+  },
+  {
+   "id": "U3-SKELETON-LIVE-CONSUMER-SHAPE",
+   "kind": "video",
+   "type": "build",
+   "depends_on": [
+    "LOCK-U3"
+   ]
+  },
+  {
+   "id": "U3-CATALOGUE-U3-OOM",
+   "kind": "video",
+   "type": "build",
+   "depends_on": [
+    "LOCK-U3"
+   ]
+  },
+  {
+   "id": "SYS-ARCHIVE-BASELINE-FUTURE-T",
+   "kind": "system",
+   "type": "build",
+   "depends_on": [
+    "LOCK-U3"
+   ]
+  },
+  {
+   "id": "U2-CAM-RIG-PROOF-REFRESH",
+   "kind": "system",
+   "type": "build",
+   "depends_on": [
+    "LOCK-U3"
+   ]
+  },
+  {
+   "id": "OPS-CI-REPORT-RUN",
+   "kind": "system",
+   "type": "ops",
+   "depends_on": [
+    "LOCK-U3"
+   ]
+  },
+  {
+   "id": "SYS-CODEDONE-ADD-RECORD-BIND",
+   "kind": "system",
+   "type": "build",
+   "depends_on": [
+    "LOCK-U3"
+   ]
+  },
+  {
+   "id": "KIT-PREFLIGHT-GRID-ASSET-ENUM",
+   "kind": "system",
+   "type": "build",
+   "depends_on": [
+    "LOCK-U3"
+   ]
+  },
+  {
+   "id": "KIT-PREFLIGHT-ORIGIN-GRID-ENUM",
+   "kind": "system",
+   "type": "build",
+   "depends_on": [
+    "KIT-PREFLIGHT-GRID-ASSET-ENUM"
+   ]
+  },
+  {
+   "id": "KIT-PREFLIGHT-ARROWS-LABELS-ENUM",
+   "kind": "system",
+   "type": "build",
+   "depends_on": [
+    "KIT-PREFLIGHT-ORIGIN-GRID-ENUM"
+   ]
+  },
+  {
+   "id": "KIT-PREFLIGHT-LEADER-WORLD-ENUM",
+   "kind": "system",
+   "type": "build",
+   "depends_on": [
+    "KIT-PREFLIGHT-ARROWS-LABELS-ENUM"
+   ]
+  },
+  {
+   "id": "KIT-PREFLIGHT-GRAPH-TAIL-ENUM",
+   "kind": "system",
+   "type": "build",
+   "depends_on": [
+    "KIT-PREFLIGHT-LEADER-WORLD-ENUM"
+   ]
+  },
+  {
+   "id": "KIT-PREFLIGHT-PROBES-ROWS",
+   "kind": "system",
+   "type": "build",
+   "depends_on": [
+    "KIT-PREFLIGHT-GRAPH-TAIL-ENUM"
+   ]
+  }
+ ]
+}

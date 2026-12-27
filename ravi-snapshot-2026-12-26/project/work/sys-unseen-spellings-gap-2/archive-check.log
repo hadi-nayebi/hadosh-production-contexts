@@ -1,0 +1,11 @@
+archive items 213 · without valid disposition 0 [] · resolved by done owner job 32
+dead disposition targets 0
+SKILL GAP: new: prose count drift seen 6 times (dropped 6) -> fix at source (brief/skill/tool)
+SKILL GAP: new: census near-miss objects unnamed seen 3 times (lesson 3) -> fix at source (brief/skill/tool)
+GAP BASELINE: worker_build: fail closed by name total 22, 2 since source fix SYS-ARCHIVE-GAP-SOURCE-DEC26 2026-12-26T06:30:12-05:00 (gap re-fires at 3) (spellings merged: ['worker_build fail-closed by name', 'worker_build: fail closed by name'])
+GAP BASELINE: checked copy vs live source total 3, 0 since source fix SYS-ARCHIVE-GAP-BASELINE-DEC26B 2026-12-26T08:06:28-05:00 (gap re-fires at 3)
+GAP BASELINE: named limit accepted total 27, 0 since source fix SYS-ARCHIVE-GAP-SOURCE-DEC26 2026-12-26T06:30:12-05:00 (gap re-fires at 3)
+GAP BASELINE: worker_build rule 1 total 15, 0 since source fix SYS-RULE1-GAP-REFIRE-4 2026-12-26T09:19:52-05:00 (gap re-fires at 3)
+GAP BASELINE: worker_review critical: boundary value total 3, 0 since source fix SYS-ARCHIVE-GAP-BASELINE-DEC26B 2026-12-26T08:06:28-05:00 (gap re-fires at 3)
+GAP BASELINE: worker_review critical: unseen spellings total 10, 0 since source fix SYS-UNSEEN-SPELLINGS-GAP-2 2026-12-26T09:36:27-05:00 (gap re-fires at 3)
+escapes 2

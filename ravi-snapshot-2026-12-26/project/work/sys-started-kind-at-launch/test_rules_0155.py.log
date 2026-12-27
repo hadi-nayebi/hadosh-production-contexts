@@ -1,0 +1,60 @@
+PASS estimate_min migrates to est_min on write
+PASS existing est_min wins; legacy key dropped
+PASS validate rejects estimate_min
+PASS review verdict copied onto the reviewed job in the same write
+PASS a verdict from a different review is never overwritten
+PASS reviews given as a string also copies
+PASS WIP cap is 6, one source (focus.py) used by constraint_panel
+PASS 3 independent in-focus jobs, 1 worker: minimum applies, launch 2
+PASS 1 ready job: minimum does not apply, still launched as free capacity
+PASS 3 workers running: nothing ordered
+PASS 6 in-focus jobs running (cap): nothing ordered even under 3 workers
+PASS constraint-feeding job goes first
+PASS feeds_constraint follows the render's dependency chain
+PASS never out-of-focus or held work to reach three
+PASS jobs_diag: 2 launches (to reach 3), render-feeding U1-D first, no out-of-focus
+PASS vocab: live type 'build' accepted
+PASS vocab: live type 'ops' accepted
+PASS vocab: live type 'research' accepted
+PASS vocab: live type 'publish' accepted
+PASS vocab: live type 'review' accepted
+PASS vocab: live type 'research+build' accepted
+PASS vocab: live admission_role 'render' accepted
+PASS vocab: live admission_role 'film_gate' accepted
+PASS vocab: absent type and absent admission_role accepted
+PASS vocab: type 'draft' refused by name ("job VOCAB-X: type 'draft' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')")
+PASS vocab: type 'test' refused by name ("job VOCAB-X: type 'test' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')")
+PASS vocab: type 'banana' refused by name ("job VOCAB-X: type 'banana' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')")
+PASS vocab: type 'preview' refused by name ("job VOCAB-X: type 'preview' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')")
+PASS vocab: type 'BUILD' refused by name ("job VOCAB-X: type 'BUILD' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')")
+PASS vocab: type 'Build' refused by name ("job VOCAB-X: type 'Build' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')")
+PASS vocab: type ' build' refused by name ("job VOCAB-X: type ' build' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')")
+PASS vocab: type 'build ' refused by name ("job VOCAB-X: type 'build ' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')")
+PASS vocab: type 'build+review' refused by name ("job VOCAB-X: type 'build+review' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')")
+PASS vocab: type 'research + build' refused by name ("job VOCAB-X: type 'research + build' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')")
+PASS vocab: type 'research/build' refused by name ("job VOCAB-X: type 'research/build' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')")
+PASS vocab: type '' refused by name ("job VOCAB-X: type '' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')")
+PASS vocab: type None refused by name ("job VOCAB-X: type None not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')")
+PASS vocab: type 7 refused by name ("job VOCAB-X: type 7 not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')")
+PASS vocab: type True refused by name ("job VOCAB-X: type True not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')")
+PASS vocab: type ['build'] refused by name ("job VOCAB-X: type ['build'] not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')")
+PASS vocab: type ['ops', 'banana'] refused by name ("job VOCAB-X: type ['ops', 'banana'] not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')")
+PASS vocab: type {'t': 'build'} refused by name ("job VOCAB-X: type {'t': 'build'} not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')")
+PASS vocab: admission_role 'film-gate' refused by name ("job VOCAB-X: admission_role 'film-gate' not in ('render', 'film_gate')")
+PASS vocab: admission_role 'film_gate_maybe' refused by name ("job VOCAB-X: admission_role 'film_gate_maybe' not in ('render', 'film_gate')")
+PASS vocab: admission_role 'film' refused by name ("job VOCAB-X: admission_role 'film' not in ('render', 'film_gate')")
+PASS vocab: admission_role 'FILM_GATE' refused by name ("job VOCAB-X: admission_role 'FILM_GATE' not in ('render', 'film_gate')")
+PASS vocab: admission_role ' film_gate ' refused by name ("job VOCAB-X: admission_role ' film_gate ' not in ('render', 'film_gate')")
+PASS vocab: admission_role 'Film_Gate' refused by name ("job VOCAB-X: admission_role 'Film_Gate' not in ('render', 'film_gate')")
+PASS vocab: admission_role 'render ' refused by name ("job VOCAB-X: admission_role 'render ' not in ('render', 'film_gate')")
+PASS vocab: admission_role 'Render' refused by name ("job VOCAB-X: admission_role 'Render' not in ('render', 'film_gate')")
+PASS vocab: admission_role 'render-later' refused by name ("job VOCAB-X: admission_role 'render-later' not in ('render', 'film_gate')")
+PASS vocab: admission_role 'prerender' refused by name ("job VOCAB-X: admission_role 'prerender' not in ('render', 'film_gate')")
+PASS vocab: admission_role 'banana' refused by name ("job VOCAB-X: admission_role 'banana' not in ('render', 'film_gate')")
+PASS vocab: admission_role '' refused by name ("job VOCAB-X: admission_role '' not in ('render', 'film_gate')")
+PASS vocab: admission_role None refused by name ("job VOCAB-X: admission_role None not in ('render', 'film_gate')")
+PASS vocab: admission_role 3 refused by name ("job VOCAB-X: admission_role 3 not in ('render', 'film_gate')")
+PASS vocab: admission_role True refused by name ("job VOCAB-X: admission_role True not in ('render', 'film_gate')")
+PASS vocab: admission_role ['render'] refused by name ("job VOCAB-X: admission_role ['render'] not in ('render', 'film_gate')")
+PASS vocab: live register (1211 jobs) validates
+ALL PASS

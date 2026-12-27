@@ -1,0 +1,123 @@
+PASS new started + finished ISO after accepts
+PASS new started + finished epoch after accepts
+PASS new started + finished ISO equal accepts
+PASS new started + finished epoch equal accepts
+PASS new started + finished ISO before refuses
+PASS   refusal names job+field (started/finished)
+PASS new started + finished epoch before refuses
+PASS   refusal names job+field (started/finished)
+PASS new started + finished_at ISO after accepts
+PASS new started + finished_at epoch after accepts
+PASS new started + finished_at ISO equal accepts
+PASS new started + finished_at epoch equal accepts
+PASS new started + finished_at ISO before refuses
+PASS   refusal names job+field (started/finished_at)
+PASS new started + finished_at epoch before refuses
+PASS   refusal names job+field (started/finished_at)
+PASS new started_at + finished ISO after accepts
+PASS new started_at + finished epoch after accepts
+PASS new started_at + finished ISO equal accepts
+PASS new started_at + finished epoch equal accepts
+PASS new started_at + finished ISO before refuses
+PASS   refusal names job+field (started_at/finished)
+PASS new started_at + finished epoch before refuses
+PASS   refusal names job+field (started_at/finished)
+PASS new started_at + finished_at ISO after accepts
+PASS new started_at + finished_at epoch after accepts
+PASS new started_at + finished_at ISO equal accepts
+PASS new started_at + finished_at epoch equal accepts
+PASS new started_at + finished_at ISO before refuses
+PASS   refusal names job+field (started_at/finished_at)
+PASS new started_at + finished_at epoch before refuses
+PASS   refusal names job+field (started_at/finished_at)
+PASS new started epoch + finished ISO after accepts
+PASS new started epoch + finished epoch after accepts
+PASS new started epoch + finished ISO equal accepts
+PASS new started epoch + finished epoch equal accepts
+PASS new started epoch + finished ISO before refuses
+PASS   refusal names job+field (started epoch/finished)
+PASS new started epoch + finished epoch before refuses
+PASS   refusal names job+field (started epoch/finished)
+PASS new started epoch + finished_at ISO after accepts
+PASS new started epoch + finished_at epoch after accepts
+PASS new started epoch + finished_at ISO equal accepts
+PASS new started epoch + finished_at epoch equal accepts
+PASS new started epoch + finished_at ISO before refuses
+PASS   refusal names job+field (started epoch/finished_at)
+PASS new started epoch + finished_at epoch before refuses
+PASS   refusal names job+field (started epoch/finished_at)
+PASS new started_at epoch + finished ISO after accepts
+PASS new started_at epoch + finished epoch after accepts
+PASS new started_at epoch + finished ISO equal accepts
+PASS new started_at epoch + finished epoch equal accepts
+PASS new started_at epoch + finished ISO before refuses
+PASS   refusal names job+field (started_at epoch/finished)
+PASS new started_at epoch + finished epoch before refuses
+PASS   refusal names job+field (started_at epoch/finished)
+PASS new started_at epoch + finished_at ISO after accepts
+PASS new started_at epoch + finished_at epoch after accepts
+PASS new started_at epoch + finished_at ISO equal accepts
+PASS new started_at epoch + finished_at epoch equal accepts
+PASS new started_at epoch + finished_at ISO before refuses
+PASS   refusal names job+field (started_at epoch/finished_at)
+PASS new started_at epoch + finished_at epoch before refuses
+PASS   refusal names job+field (started_at epoch/finished_at)
+PASS new job start both agree ISO accepts
+PASS new job start both agree epoch/ISO accepts
+PASS new job start both agree UTC respell accepts
+PASS new job start both disagree refuses
+PASS new job finish both agree accepts
+PASS new job finish both disagree refuses
+PASS new job garbage started refuses
+PASS new job garbage finished refuses
+PASS new job bool started_at refuses
+PASS new job nan finished_at refuses
+PASS new job empty legacy + valid canon accepts
+PASS new job valid legacy + empty canon accepts
+PASS new job no stamps accepts
+PASS new job start only accepts
+PASS new job finish only accepts
+PASS new job closed_at only, after start accepts
+PASS new job closed_at only, before start refuses
+PASS new job closed_at beside ordered finished_at accepts
+PASS new job 0 finished_at falls through to finished accepts
+PASS new job epoch-string finish after start accepts
+PASS new job epoch-string finish before start refuses
+PASS new job UTC-suffix finish after start accepts
+PASS normalize migrates started/finished to _at
+PASS normalize migrates epoch legacy spellings
+PASS normalize drops agreeing legacy spellings
+PASS normalize leaves disagreeing pair untouched
+PASS normalize leaves garbage legacy untouched
+PASS normalize migrates negative pair at same instants (still named)
+PASS history negative, unrelated edit accepts
+PASS history negative, spelling migration accepts (same instants)
+PASS history negative corrected accepts
+PASS history negative changed to still-negative refuses
+PASS history negative cleared finish accepts
+PASS history disagree, unrelated edit accepts
+PASS history disagree resolved to one spelling accepts
+PASS adding disagreeing legacy to history refuses
+PASS moving start past existing finish refuses
+PASS check names negative + disagreeing history, silent on clean
+PASS update() stores new legacy spellings as _at only
+PASS update() refuses new finished-before-started by name
+PASS update() refuses new disagreeing spellings by name
+PASS update() allows unrelated edit on history negative pair
+PASS refused writes left no trace
+live register: 1211 jobs, 8 pre-existing order/spelling problem(s):
+  RENDER-S1: finish spellings disagree (finished='2026-12-25T04:29:00-05:00', finished_at='2026-12-25T04:26:00-05:00'); consumers read different instants
+  KIT-CI-GREEN: start spellings disagree (started='2026-12-25T06:20:27-05:00', started_at='2026-12-25T07:46:40-05:00'); consumers read different instants
+  KIT-CI-GREEN: finish spellings disagree (finished='2026-12-25T06:23:23-05:00', finished_at='2026-12-25T07:53:04-05:00'); consumers read different instants
+  REV-U3-KIT-STAGING-8: finished_at='2026-12-25T17:20:44-05:00' is 0.3 min before the start (started_at='2026-12-25T17:21:00-05:00'); negative duration
+  REV-U3-CHUNK-STILLS-2: finished_at='2026-12-25T17:22:00-05:00' is 3.0 min before the start (started_at='2026-12-25T17:25:00-05:00'); negative duration
+  SYS-DASH-DEBT-UNION: finished_at='2026-12-25T18:15:07-05:00' is 0.9 min before the start (started_at='2026-12-25T18:16:00-05:00'); negative duration
+  REV-U3-EXIT-PHRASE-CHECK: finished_at='2026-12-25T18:37:29-05:00' is 0.5 min before the start (started_at='2026-12-25T18:38:00-05:00'); negative duration
+  REV-SYS-DASH-DEBT-UNION: finished_at='2026-12-25T18:37:34-05:00' is 0.4 min before the start (started_at='2026-12-25T18:38:00-05:00'); negative duration
+PASS unrelated write on live-register copy passes
+PASS live copy: every start/finish instant preserved
+live copy: legacy spellings left after one write: [('RENDER-S1', 'finished'), ('KIT-CI-GREEN', 'started'), ('KIT-CI-GREEN', 'finished')]
+PASS live copy: only disagreeing/garbage legacy spellings remain
+PASS live copy: bad pairs still named, none hidden by migration
+
+ALL PASS

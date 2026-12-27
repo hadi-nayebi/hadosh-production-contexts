@@ -1,0 +1,26 @@
+PASS refuse unbound unit-suffix claim 'wall 775.7s'
+PASS refuse unbound unit-suffix claim 'chunk 842f'
+PASS refuse unbound unit-suffix claim 'joined 180.2s'
+PASS refuse unbound unit-suffix claim 'timeout 2x measured'
+PASS refuse unbound unit-suffix claim 'worst -24.6px'
+PASS refuse unbound unit-suffix claim 'draft step3 40% samples1 problems 0'
+PASS refuse decimal-unit fragment-bound claim 'wall 775.7s'
+PASS refuse decimal-unit fragment-bound claim 'joined 180.2s'
+PASS refuse decimal-unit fragment-bound claim 'worst -24.6px'
+PASS refuse e-notation fragment-bound claim 'bound 2e-6 exact'
+PASS refuse e-notation fragment-bound claim 'sampled max 5.83e-05'
+PASS accept e-notation printed in log
+PASS accept unit-suffix printed in log
+PASS refuse strengthening invalid record, new entry log missing
+PASS refuse strengthening valid record, new entry log missing
+PASS refuse duplicate-shape unbound new entry
+INFO add-record-to-code-done-no-record ok=True 
+PASS refuse claim int by name, no crash
+PASS refuse claim list by name, no crash
+PASS refuse log list by name, no crash
+PASS refuse log int by name, no crash
+INFO no-live-shape claim '.74 s/frame' ok=True
+INFO no-live-shape claim 'six known-bad refused' ok=True
+INFO no-live-shape claim '-5 problems' ok=True
+INFO no-live-shape claim '1_479 rows' ok=True
+PLANTS PASS 0 failures

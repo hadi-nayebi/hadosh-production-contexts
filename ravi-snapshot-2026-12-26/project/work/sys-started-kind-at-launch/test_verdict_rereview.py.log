@@ -1,0 +1,20 @@
+cpulock: normal waited 34.1s
+PASS R1 verdict copied
+PASS later re-review supersedes earlier copied verdict (per-job)
+PASS later re-review supersedes earlier copied verdict (single)
+PASS timeless re-review supersedes (probe_rereview.py)
+PASS order is by review finished time, not register position
+PASS older review never overwrites a later review's copy
+PASS hand edit disagreeing with latest review: write refused
+PASS refused write left the register unchanged
+PASS hand edit agreeing with latest review: write allowed, text never overwritten
+PASS legacy verdict disagreeing with latest review: write refused, not silent
+PASS legacy verdict itself never overwritten
+PASS _bucket tests the mixed prefix before shortcut/right words
+PASS mixed summary with counts allowed; per-job verdicts copied
+PASS single right-way review over superseded shortcut jobs is reported (REV-ROLES-FIX case)
+PASS unresolved mismatch refuses the write
+PASS per-job verdicts on the later review resolve it; history verdicts unchanged
+PASS verdict-less later review disturbs nothing
+PASS a review revising its own verdict updates its copy
+ALL PASS

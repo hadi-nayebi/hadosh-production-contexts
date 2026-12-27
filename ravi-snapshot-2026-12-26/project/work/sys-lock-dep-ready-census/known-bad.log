@@ -1,0 +1,4 @@
+KNOWN-BAD missing dependent: FAIL named: MISSING-CLASS U4-GEN-INPUTS: live LOCK-U3 dependent not in census
+KNOWN-BAD real-input removal: FAIL named: REAL-INPUT-REMOVAL U4-GEN-INPUTS: real-input job in removal set
+KNOWN-BAD ghost dependent: FAIL named: NOT-A-DEPENDENT GHOST-JOB: in census, not a snapshot dependent
+KNOWN-BAD PASS

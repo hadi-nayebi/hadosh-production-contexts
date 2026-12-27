@@ -1,0 +1,9 @@
+scheduled 30 direct-dependents 21 transitive 6
+count freeze-only keep-gates: 15
+count freeze-only keep-hadi-timing: 1
+count freeze-only remove: 4
+count real-input keep: 1
+removed: OPS-CI-REPORT-RUN, SYS-ARCHIVE-BASELINE-FUTURE-T, SYS-DASH-CNT-TXT-STATUSES, SYS-HOLD-FIXTURE-TESTS
+ready scheduled live: OPS-CI-REPORT-RUN, REV-U2-FINAL, SYS-ARCHIVE-BASELINE-FUTURE-T, SYS-DASH-CNT-TXT-STATUSES, SYS-HOLD-FIXTURE-TESTS, SYS-VERDICT-TEST-FIXTURE
+census md: /home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/lock-dep-census-20261226.md
+CENSUS PASS source 21 judged 21 named_unjudged 0 difference 0

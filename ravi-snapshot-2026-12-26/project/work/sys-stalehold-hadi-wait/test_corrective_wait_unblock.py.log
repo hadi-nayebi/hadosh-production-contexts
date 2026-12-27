@@ -1,0 +1,55 @@
+PASS register target=waiting lock purpose=corrective dep=target -> refuse
+PASS register target=waiting lock purpose=corrective dep=none -> accept
+PASS register target=waiting lock purpose=film dep=target -> accept
+PASS register target=waiting lock purpose=film dep=none -> accept
+PASS register target=waiting lock purpose=unrelated dep=target -> accept
+PASS register target=waiting lock purpose=unrelated dep=none -> accept
+PASS register target=other held purpose=corrective dep=target -> refuse
+PASS register target=other held purpose=corrective dep=none -> refuse
+PASS register target=other held purpose=film dep=target -> accept
+PASS register target=other held purpose=film dep=none -> accept
+PASS register target=other held purpose=unrelated dep=target -> accept
+PASS register target=other held purpose=unrelated dep=none -> accept
+PASS register target=done purpose=corrective dep=target -> accept
+PASS register target=done purpose=corrective dep=none -> accept
+PASS register target=done purpose=film dep=target -> accept
+PASS register target=done purpose=film dep=none -> accept
+PASS register target=done purpose=unrelated dep=target -> accept
+PASS register target=done purpose=unrelated dep=none -> accept
+enumeration cells: 18
+PASS transitive via MID refuses
+PASS transitive two hops refuses
+PASS cycle not reaching lock accepts
+PASS legacy depends field reaching lock refuses
+PASS depends_on empty overrides legacy depends (focus read) accepts
+PASS unknown dependency in closure refuses
+PASS malformed intermediate depends_on refuses
+PASS superseded target refuses
+PASS waiting_on truthy non-hadi still waiting, dep refuses
+PASS waiting_on empty is not waiting, declaration refuses
+PASS done corrective history depending on lock accepts
+PASS grandfathered unrelated edit passes
+PASS grandfathered launch to running refuses
+PASS grandfathered park to held passes
+PASS grandfathered fix (drop dependency) passes
+PASS grandfathered close to done passes
+PASS edit adding lock dependency refuses
+PASS edit removing declaration while clear passes
+PASS intermediate edit reaching lock refuses
+PASS weakening: remove declaration, keep dependency, refuses
+PASS weakening: retarget declaration + depend on old lock refuses
+PASS repair: retarget declaration, closure clear, passes
+PASS lock finishing in same edit accepts corrective dependency
+PASS check names grandfathered offender
+PASS check silent on clean register
+live held waiting-on-Hadi locks: ['LOCK-U3']
+live corrective jobs: [('SYS-STALEHOLD-HADI-WAIT', {'rule': 'STALEHOLD', 'waiting_on_job': 'LOCK-U3'}, []), ('SYS-DAILIES-HADI-WAIT', {'rule': 'DAILIES', 'waiting_on_job': 'LOCK-U3'}, [])]
+live LOCK-U3 open dependents: 19; corrective dependents: 0
+PASS live no corrective job depends on LOCK-U3
+PASS live both corrective jobs unblocked
+PASS live corrective_wait_issues empty
+catalogue: {'missing_vs_empty': 29, 'declared_evidence_skipped': 0, 'duplicate_keep_last': 0, 'bool_fraction_as_int': 0, 'nonfinite_value': 0, 'one_side_only': 0, 'proof_not_content_bound': 4, 'enum_and_spelling': 21, 'set_equality_both_ways': 9, 'identity_swap_count_preserving': 0, 'boundary_and_span': 0, 'malformed_mixed_entries': 0, 'timestamp_value': 0, 'matrix_improper': 0, 'tolerance_perturbation': 0, 'wrong_container': 0, 'extent_vs_origin': 0}
+PASS known-bad catalogue assert_all_fail
+checks pass: 47 fail: 0
+
+ALL PASS

@@ -1,0 +1,12 @@
+source jobs 1462 video-kind 827
+video type 'build' 411
+video type 'ops' 7
+video type 'publish' 5
+video type 'research' 89
+video type 'research+build' 1
+video type 'review' 314
+window video_done 54
+window type 'research' 27
+window type 'review' 27
+replay video_done 54 video_per_h 26.98 by_type None build_done None build_per_h None
+replay verdict improving reasons []

@@ -1,0 +1,17 @@
+FAIL refuse unbound dimension claim 'still 1280x720'  ok=True 
+PASS accept dimension printed in log
+FAIL refuse slash-unit fragment-bound claim '0.74s/f'  ok=True 
+PASS accept slash-unit printed in log
+PASS refuse fragment-bound claim 'bound 2E-6 exact'
+PASS refuse fragment-bound claim 'sampled 1e+5 rows'
+PASS refuse fragment-bound claim 'draft 30fps'
+PASS refuse fragment-bound claim 'wall 775.7S'
+FAIL refuse strengthening silent-PASS hostile entry  ok=True 
+FAIL refuse strengthening wrong-shape hostile entry  ok=True 
+PASS refuse strengthening new entry log is directory
+PASS accept bound repair entry on invalid record
+INFO fragment claim 'Blender 4.3.2' over 'Blender 4.3' ok=True
+INFO fragment claim 'count 1,479 rows' over 'rows 1 cols 479' ok=True
+INFO fragment claim 'archive rows at 06:27' over 'hour 06 min 27' ok=True
+INFO fragment claim 'gap +21.2px' over 'gap 21.2px' ok=True
+PLANTS FAIL 4 failures

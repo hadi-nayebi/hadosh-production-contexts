@@ -1,0 +1,116 @@
+cpulock: normal waited 79.3s
+PASS enter done from None finished_at=present accepts
+PASS   recorded stamp untouched (None)
+PASS enter done from None finished_at=missing refuses
+PASS   refusal names job+field (None/missing)
+PASS enter done from None finished_at=garbage refuses
+PASS   refusal names job+field (None/garbage)
+PASS enter done from None finished_at=future refuses
+PASS   refusal names job+field (None/future)
+PASS enter done from scheduled finished_at=present accepts
+PASS   recorded stamp untouched (scheduled)
+PASS enter done from scheduled finished_at=missing accepts
+PASS   auto-stamped + named (scheduled)
+PASS enter done from scheduled finished_at=garbage refuses
+PASS   refusal names job+field (scheduled/garbage)
+PASS enter done from scheduled finished_at=future refuses
+PASS   refusal names job+field (scheduled/future)
+PASS enter done from held finished_at=present accepts
+PASS   recorded stamp untouched (held)
+PASS enter done from held finished_at=missing accepts
+PASS   auto-stamped + named (held)
+PASS enter done from held finished_at=garbage refuses
+PASS   refusal names job+field (held/garbage)
+PASS enter done from held finished_at=future refuses
+PASS   refusal names job+field (held/future)
+PASS enter done from running finished_at=present accepts
+PASS   recorded stamp untouched (running)
+PASS enter done from running finished_at=missing accepts
+PASS   auto-stamped + named (running)
+PASS enter done from running finished_at=garbage refuses
+PASS   refusal names job+field (running/garbage)
+PASS enter done from running finished_at=future refuses
+PASS   refusal names job+field (running/future)
+PASS enter done from code-done finished_at=present accepts
+PASS   recorded stamp untouched (code-done)
+PASS enter done from code-done finished_at=missing accepts
+PASS   auto-stamped + named (code-done)
+PASS enter done from code-done finished_at=garbage refuses
+PASS   refusal names job+field (code-done/garbage)
+PASS enter done from code-done finished_at=future refuses
+PASS   refusal names job+field (code-done/future)
+PASS enter done from superseded finished_at=present accepts
+PASS   recorded stamp untouched (superseded)
+PASS enter done from superseded finished_at=missing accepts
+PASS   auto-stamped + named (superseded)
+PASS enter done from superseded finished_at=garbage refuses
+PASS   refusal names job+field (superseded/garbage)
+PASS enter done from superseded finished_at=future refuses
+PASS   refusal names job+field (superseded/future)
+PASS enter done from waiting_blender_admission finished_at=present accepts
+PASS   recorded stamp untouched (waiting_blender_admission)
+PASS enter done from waiting_blender_admission finished_at=missing accepts
+PASS   auto-stamped + named (waiting_blender_admission)
+PASS enter done from waiting_blender_admission finished_at=garbage refuses
+PASS   refusal names job+field (waiting_blender_admission/garbage)
+PASS enter done from waiting_blender_admission finished_at=future refuses
+PASS   refusal names job+field (waiting_blender_admission/future)
+PASS enter scheduled without finished_at accepts, no stamp
+PASS enter held without finished_at accepts, no stamp
+PASS enter running without finished_at accepts, no stamp
+PASS enter code-done without finished_at accepts, no stamp
+PASS enter superseded without finished_at accepts, no stamp
+PASS enter waiting_blender_admission without finished_at accepts, no stamp
+PASS shape legacy finished spelling accepts, finish readable
+PASS shape agreeing spellings accepts, finish readable
+PASS shape closed_at only stamps finished_at from closed_at named
+PASS shape closed_at epoch stamps finished_at from closed_at named
+PASS shape epoch number accepts, finish readable
+PASS shape epoch string accepts, finish readable
+PASS shape within-skew future accepts, finish readable
+PASS shape empty string auto-stamps named
+PASS shape None auto-stamps named
+PASS shape zero auto-stamps named
+PASS shape False refuses by name
+PASS shape bool True refuses by name
+PASS shape list refuses by name
+PASS shape dict refuses by name
+PASS shape NaN refuses by name
+PASS shape inf refuses by name
+PASS shape negative refuses by name
+PASS shape pre-2000 refuses by name
+PASS shape huge int refuses by name
+PASS shape huge closed_at refuses by name
+PASS shape garbage closed_at refuses by name
+PASS shape garbage finished beside valid finished_at refuses by name
+PASS shape garbage finished_at beside valid finished refuses by name
+PASS shape disagreeing spellings refuses by name
+PASS shape valid finished_at beside garbage closed_at accepts, finish readable
+PASS weakening delete finished_at refuses by name
+PASS weakening garbage finished_at refuses by name
+PASS weakening future finished_at refuses by name
+PASS weakening empty finished_at refuses by name
+PASS done valid unrelated edit accepts
+PASS done valid hand correction to another valid stamp accepts
+PASS auto-stamp hand-moved under its marker refuses by name
+PASS auto-stamp corrected with source updated accepts
+PASS auto-stamp corrected with source removed accepts
+PASS delete+re-add done without stamp in one edit refuses
+PASS legacy done without finished_at unrelated edit accepts, unstamped
+PASS legacy done gaining a valid finished_at accepts
+PASS issues names A absent, B garbage, E closed-only; not C/D
+PASS live issues == independent recount
+live done without valid finished_at: 253 of 946 done
+PASS live register validates
+catalogue: {'missing_vs_empty': 10, 'declared_evidence_skipped': 0, 'duplicate_keep_last': 0, 'bool_fraction_as_int': 0, 'nonfinite_value': 0, 'one_side_only': 0, 'proof_not_content_bound': 2, 'enum_and_spelling': 10, 'set_equality_both_ways': 3, 'identity_swap_count_preserving': 0, 'boundary_and_span': 0, 'malformed_mixed_entries': 0, 'timestamp_value': 6, 'matrix_improper': 0, 'tolerance_perturbation': 0, 'wrong_container': 0, 'extent_vs_origin': 0}
+PASS known-bad catalogue assert_all_fail
+
+ALL PASS
+probe_rc=0
+verdict_per_job rc=1 FAILED 3
+FAIL new verdict with closed_at='2026-12-25T06:10:00-05:00' accepted  finished-at gate: R: cannot enter done without a valid finished_at (closed_at='2026-12-25T06:10:00-05:00' only); stamp finished_at (America/New_York ISO, the actual finish time) in the same edit (an existing job transitioning to done may instead leave every finish field absent: the transition auto-stamps it and names the stamp in finished_at_source) -- throughput windows done jobs by exactly this field
+FAIL precedence/shape: valid finished_at + garbage finished -> accepted  future timestamp: R: finished='soon' is not a timestamp (unparseable timestamp); refusing to set it
+FAIL precedence/shape: False finished_at + valid finished -> accepted  future timestamp: R: finished_at=False is not a timestamp (boolean is not a timestamp); refusing to set it
+FAILED 3
+check rc=0 jobsdb: OK 1273 jobs, 123 requests
+253

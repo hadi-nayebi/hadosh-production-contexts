@@ -1,0 +1,32 @@
+PASS 20-min-old auditor result recomputed, not shown (03:09 known-bad)
+PASS result exactly DRIFT_FRESH_S old recomputed
+PASS young auditor result used as-is, no recompute
+PASS mtime ignored: fresh content with future mtime used
+PASS probe 1: content t 1 h old, mtime 30 s -> recomputed
+PASS probe 3: content t 1 h in the future -> recomputed
+PASS content t exactly DRIFT_FRESH_S old -> recomputed
+PASS content t 1 s inside bound, old mtime -> auditor
+PASS probe 2: wrong shape {} -> recomputed, panels draw
+PASS probe 2: wrong shape [] -> recomputed, panels draw
+PASS probe 2: wrong shape {"findings": "nope"} -> recomputed, panels draw
+PASS probe 2: wrong shape {"findings": [{"rule": "WIP"}]} -> recomputed, panels draw
+PASS probe 2: wrong shape {"t": "soon", "rules": 16, "rules_clean" -> recomputed, panels draw
+PASS probe 2: wrong shape {"t": 1800000000.0, "rules": true, "rule -> recomputed, panels draw
+PASS probe 2: wrong shape {"rules": 16, "rules_clean": 15, "findin -> recomputed, panels draw
+PASS probe 2: wrong shape {"t": 1800000000.0, "rules": 16, "rules_ -> recomputed, panels draw
+PASS live auditor result shape accepted
+PASS write_result replaces the file (new inode), content complete
+PASS write_result leaves no temp files
+PASS auditor and drift_check main write drift.json only via write_result
+PASS freshness window is half the auditor interval
+PASS missing auditor file recomputed
+PASS corrupt auditor file recomputed
+PASS stale path leaves auditor file untouched
+PASS fresh path leaves auditor file untouched
+PASS Problem panel and strip show the same finding
+PASS neither panel shows the mid-draw write
+PASS strip head counts the same findings as the panel
+PASS exactly one drift.json path in dashboard.py (in load_drift)
+PASS no write-back of the drift result
+
+30/30 PASS

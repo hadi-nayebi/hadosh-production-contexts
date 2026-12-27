@@ -1,0 +1,23 @@
+FAIL own review, lag 20m: counted 30.0, none excluded (got 30.0, n=1, excl=None)
+FAIL own review, lag exactly 24h: counted (got n=1, excl=None)
+FAIL own review, lag 24h+1s: excluded+named (got n=1, excl=None)
+FAIL legacy reviewer, lag 8h50m: excluded+named (got n=1 med=540.0, excl=None)
+FAIL legacy reviewer, lag >24h: excluded+named (got excl=None)
+FAIL legacy marker rev-legacy-x []: excluded+named (got n=1, excl=None)
+FAIL legacy marker REV-BATCH ['method_verdict']: excluded+named (got n=1, excl=None)
+FAIL legacy marker REV-BATCH ['review_verdicts']: excluded+named (got n=1, excl=None)
+FAIL missing reviewer: excluded+named (got n=0, excl=None)
+FAIL no reviewed_by: excluded+named (got excl=None)
+FAIL real fix + RD-AUDIO shape: med 30.0 n=1, RD excluded (got med=282.8 n=2 excl=None)
+FAIL verdict before start: excluded+named (got med=-60.0, excl=None)
+FAIL hostile reviewed_by=['REV-OWN']: excluded+named, no crash (got n=0, excl=None)
+FAIL hostile reviewed_by={'id': 'REV-OWN'}: excluded+named, no crash (got n=0, excl=None)
+FAIL hostile reviewed_by=42: excluded+named, no crash (got n=0, excl=None)
+FAIL hostile reviewed_by=True: excluded+named, no crash (got n=0, excl=None)
+FAIL hostile reviewed_by='': excluded+named, no crash (got n=0, excl=None)
+FAIL wrong-shape reviewer verdict fields: own review still counted (got n=1, excl=None)
+FAIL shortcut fix: not counted, not excluded-named (got excl=None)
+FAIL verdict outside window: not counted, not excluded-named (got excl=None)
+live 05:39-07:39 Dec 26: fix_turn_med_min=535.6 fix_n=1 fix_turn_excluded=None
+FAIL live RD-AUDIO excluded+named, 535.6 gone from the median
+PROBE FAIL

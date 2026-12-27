@@ -1,0 +1,9 @@
+scheduled -> running, no started_at, no kind: ACCEPTED
+running -> code-done, no started_at, no kind: ACCEPTED
+code-done -> done, no started_at, no kind: ACCEPTED
+scheduled -> done, no started_at, no kind: ACCEPTED
+scheduled -> running, garbage kind: ACCEPTED
+scheduled -> running, garbage started_at: ACCEPTED
+live running: 5 jobs, 5 no started_at, 3 no kind
+live code-done: 1 jobs, 1 no started_at, 1 no kind
+live done: 881 jobs, 191 no started_at, 375 no kind

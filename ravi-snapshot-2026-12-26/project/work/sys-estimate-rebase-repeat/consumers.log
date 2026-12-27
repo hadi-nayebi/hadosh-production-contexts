@@ -1,0 +1,9 @@
+cpulock waited 356.7s (holder U3-INTENDED-DIFF-FIELDS probe)
+test_estimate_rebase.py rc=0 ALL PASS
+test_long_job_split.py rc=1 (pre-existing: identical failures on pre/jobsdb.py, hold fixture 'probe hold' under 12 chars)
+test_code_done_review_entry.py rc=0 ALL PASS
+test_finished_at_on_done.py rc=0 ALL PASS
+test_started_kind_gate.py rc=1 (pre-existing: identical failures on pre/jobsdb.py, same hold fixture)
+test_redo_chain.py rc=0 ALL PASS
+jobsdb check: OK (1303 jobs at that run), no estimate-rebase naming line (0 live stale)
+kit/test_ci_tiers.py rc=0 ALL PASS (direct, nice 15, 22s)

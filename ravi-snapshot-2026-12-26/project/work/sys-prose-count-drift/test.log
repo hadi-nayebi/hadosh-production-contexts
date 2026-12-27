@@ -1,0 +1,102 @@
+PASS enum build scheduled->code-done ev=bound
+PASS enum build scheduled->code-done ev=none
+PASS enum build scheduled->code-done ev=absent
+PASS enum build scheduled->code-done ev=unbound
+PASS enum build running->code-done ev=bound
+PASS enum build running->code-done ev=none
+PASS enum build running->code-done ev=absent
+PASS enum build running->code-done ev=unbound
+PASS enum build held->code-done ev=bound
+PASS enum build held->code-done ev=none
+PASS enum build held->code-done ev=absent
+PASS enum build held->code-done ev=unbound
+PASS enum build scheduled->done ev=bound
+PASS enum build scheduled->done ev=none
+PASS enum build scheduled->done ev=absent
+PASS enum build scheduled->done ev=unbound
+PASS enum build running->done ev=bound
+PASS enum build running->done ev=none
+PASS enum build running->done ev=absent
+PASS enum build running->done ev=unbound
+PASS enum research scheduled->code-done ev=bound
+PASS enum research scheduled->code-done ev=none
+PASS enum research scheduled->code-done ev=absent
+PASS enum research scheduled->code-done ev=unbound
+PASS enum research running->code-done ev=bound
+PASS enum research running->code-done ev=none
+PASS enum research running->code-done ev=absent
+PASS enum research running->code-done ev=unbound
+PASS enum research held->code-done ev=bound
+PASS enum research held->code-done ev=none
+PASS enum research held->code-done ev=absent
+PASS enum research held->code-done ev=unbound
+PASS enum research scheduled->done ev=bound
+PASS enum research scheduled->done ev=none
+PASS enum research scheduled->done ev=absent
+PASS enum research scheduled->done ev=unbound
+PASS enum research running->done ev=bound
+PASS enum research running->done ev=none
+PASS enum research running->done ev=absent
+PASS enum research running->done ev=unbound
+PASS enum research+build scheduled->code-done ev=bound
+PASS enum research+build scheduled->code-done ev=none
+PASS enum research+build scheduled->code-done ev=absent
+PASS enum research+build scheduled->code-done ev=unbound
+PASS enum research+build running->code-done ev=bound
+PASS enum research+build running->code-done ev=none
+PASS enum research+build running->code-done ev=absent
+PASS enum research+build running->code-done ev=unbound
+PASS enum research+build held->code-done ev=bound
+PASS enum research+build held->code-done ev=none
+PASS enum research+build held->code-done ev=absent
+PASS enum research+build held->code-done ev=unbound
+PASS enum research+build scheduled->done ev=bound
+PASS enum research+build scheduled->done ev=none
+PASS enum research+build scheduled->done ev=absent
+PASS enum research+build scheduled->done ev=unbound
+PASS enum research+build running->done ev=bound
+PASS enum research+build running->done ev=none
+PASS enum research+build running->done ev=absent
+PASS enum research+build running->done ev=unbound
+PASS enum born code-done ev=bound
+PASS enum born code-done ev=none
+PASS enum born code-done ev=absent
+PASS enum born code-done ev=unbound
+PASS enum born done ev=bound
+PASS enum born done ev=none
+PASS enum born done ev=absent
+PASS enum born done ev=unbound
+enumeration cells 68
+PASS code-done->done no record -> accept (history)
+PASS done history unrelated edit -> accept
+PASS ops entering code-done -> accept
+PASS re-type build->ops entering absent -> refuse
+PASS re-type research->ops entering done absent -> refuse
+PASS valid record removed -> refuse
+PASS valid record invalidated -> refuse
+PASS valid record replaced by valid none -> accept
+PASS invalid history unrelated edit -> accept
+PASS record string
+PASS record list
+PASS record falsy dict fields
+PASS files empty list
+PASS files falsy 0
+PASS claim word
+PASS claim none + files
+PASS claim none no reason
+PASS file entry string
+PASS file missing path
+PASS file bad cwd
+PASS file missing on disk
+PASS logs empty
+PASS logs falsy string
+PASS log missing on disk
+PASS exempt missing
+PASS exempt entry string
+PASS exempt unhashable token
+PASS exempt duplicate
+PASS exempt stale identifier
+PASS bound record valid (unseen spellings bind whole, identifiers exempt by grammar)
+PASS none record valid
+catalogue mutants: 94 survivors allowed by name: 8
+ALL PASS test_prose_count_evidence

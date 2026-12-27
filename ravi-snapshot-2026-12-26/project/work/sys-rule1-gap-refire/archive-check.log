@@ -1,0 +1,9 @@
+archive items 186 · without valid disposition 0 [] · resolved by done owner job 28
+dead disposition targets 0
+SKILL GAP: worker_review critical: unseen spellings seen 3 times (dropped 2/job 1) -> fix at source (brief/skill/tool)
+GAP BASELINE: worker_build: fail closed by name total 21, 1 since source fix SYS-ARCHIVE-GAP-SOURCE-DEC26 2026-12-26T06:30:12-05:00 (gap re-fires at 3) (spellings merged: ['worker_build fail-closed by name', 'worker_build: fail closed by name'])
+GAP BASELINE: checked copy vs live source total 3, 0 since source fix SYS-ARCHIVE-GAP-BASELINE-DEC26B 2026-12-26T08:06:28-05:00 (gap re-fires at 3)
+GAP BASELINE: named limit accepted total 27, 0 since source fix SYS-ARCHIVE-GAP-SOURCE-DEC26 2026-12-26T06:30:12-05:00 (gap re-fires at 3)
+GAP BASELINE: worker_build rule 1 total 12, 0 since source fix SYS-RULE1-GAP-REFIRE 2026-12-26T08:40:24-05:00 (gap re-fires at 3)
+GAP BASELINE: worker_review critical: boundary value total 3, 0 since source fix SYS-ARCHIVE-GAP-BASELINE-DEC26B 2026-12-26T08:06:28-05:00 (gap re-fires at 3)
+escapes 2

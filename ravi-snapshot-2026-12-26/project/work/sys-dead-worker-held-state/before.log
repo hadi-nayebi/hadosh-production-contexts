@@ -1,0 +1,11 @@
+held no reason refused: job X-A: held without a hold reason
+held whitespace ACCEPTED
+held 1 char ACCEPTED
+held list ACCEPTED
+held number ACCEPTED
+held bool ACCEPTED
+held two disagreeing ACCEPTED
+held good ACCEPTED
+r_hygiene ['U3-GEN-C6: running job without complete claim_proof (no claim_proof)', 'U3-GEN-C6: no skills']
+r_vocab []
+dashboard jobs_diag: []

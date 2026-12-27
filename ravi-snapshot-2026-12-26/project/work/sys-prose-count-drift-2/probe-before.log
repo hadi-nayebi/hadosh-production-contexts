@@ -1,0 +1,19 @@
+FAIL self-log same spelling -> ACCEPTED
+FAIL self-log ./ spelling -> ACCEPTED
+FAIL self-log ../ spelling -> ACCEPTED
+FAIL self-log absolute spelling -> ACCEPTED
+FAIL self-log symlink -> ACCEPTED
+FAIL self-log hardlink -> ACCEPTED
+FAIL other declared prose as log -> ACCEPTED
+FAIL self-log beside a real log -> ACCEPTED
+FAIL files->none after entry -> ACCEPTED
+FAIL files->none on entering edit -> ACCEPTED
+FAIL files->none while running -> ACCEPTED
+FAIL files->none entering done skipping code-done -> ACCEPTED
+FAIL files drops a declared prose entry -> ACCEPTED
+PASS bound files control -> ACCEPTED
+PASS none->files strengthening -> ACCEPTED
+PASS files->files adding an entry -> ACCEPTED
+PASS none->none new reason -> ACCEPTED
+PASS files record unchanged unrelated edit -> ACCEPTED
+PROBE PASS 5 FAIL 13
