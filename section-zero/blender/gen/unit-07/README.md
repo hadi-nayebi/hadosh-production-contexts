@@ -61,15 +61,18 @@ bash blenderjob "$scene" -P test_edit07.py
 
 The last command changes a label in memory, renders before, during and after its appearance, restores the text and checks the pixels. The geometry audit evaluates every frame. It rejects a copy that loses its bearing, shrinks on screen or misses its destination.
 
-The optional lossless pose archive lets you render only a changed span. Extract its MKV and JSON together into `checks`. From `filmwork`, restore into an empty directory and replace the affected frames.
+The source ZIP includes the encoded picture and the RGB checksums of the 2,310 original poses. Build a local frame cache once, then use it to replace only the affected span. The first two commands create the cache. Run the last three commands after an edit. The example covers the first cabin label.
 
 ```bash
-python cache07.py restore ../checks/Unit-07-R1-poses.mkv work
+python review07.py render --frames work
+python cache07.py pack ../checks/local-poses.mkv work
 python review07.py render --frames work --start 250 --end 500
 python review07.py encode --frames work --out revised-picture.mp4
 python join67.py solo revised-picture.mp4 ../audio-work/Unit-07.m4a --frames 2620 -o revised.mp4
 ```
 
-Without the cache, run `python review07.py render --frames work` before encoding. The review uses 2,310 Cycles renders at 960 × 540, delivered at 1280 × 720. Frames 1–877 use four samples and the remainder use three. The opening glint and material reading beat have fewer samples in time. The question holds frame 355 through 464. Every frame from 707 onward has its own render. Use `--dense` for both render and encode to render every frame separately. Set `SIZE=100` for native 720p renders. For audio edits see `audio-work/README.md`. Rebuild the scene after mixing to update the packed track.
+To restore a local cache to a new empty folder, run `python cache07.py restore ../checks/local-poses.mkv recovered`. The pack and restore commands compare every decoded frame with its RGB checksum. The distributed review hashes are in `checks/rendered-poses.json`.
 
-The checks cover incoming transforms, all seven transfers, visible type, the reversible edit, movie integrity and the join. Nine reference frames matched pixel for pixel after a fresh build in a different folder. Repeat these checks after changes.
+The review uses 2,310 Cycles renders at 960 × 540, delivered at 1280 × 720. Frames 1–877 use four samples and the remainder use three. The opening glint and material reading beat have fewer samples in time. The question holds frame 355 through 464. Every frame from 707 onward has its own render. Use `--dense` for both render and encode to render every frame separately. Set `SIZE=100` for native 720p renders. For audio edits see `audio-work/README.md`. Rebuild the scene after mixing to update the packed track.
+
+The checks cover incoming transforms, all seven transfers, visible type, the reversible edit, movie integrity and the join. Nine reference frames matched pixel for pixel after a fresh build in a different folder. An isolated dark grid at frame 220 was corrected by rendering that frame again. Playback verification now rejects a one-frame flash even when every packet is present. Repeat the checks after edits.

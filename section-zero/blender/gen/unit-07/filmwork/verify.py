@@ -103,7 +103,7 @@ def motion(path, n):
     frames, changes = {}, []
     quiet = longest = 0
     quiet_end = 1
-    last = None
+    last = previous = None
     with subprocess.Popen(FF + ["-i", path] + PHONE + ["-"], stdout=subprocess.PIPE) as proc:
         for i in range(n):
             frame = proc.stdout.read(W * H)
@@ -117,7 +117,12 @@ def motion(path, n):
                 quiet = quiet + 1 if delta < 0.10 else 0
                 if quiet > longest:
                     longest, quiet_end = quiet, i + 1
-            last = sample
+                # A missing grid layer briefly turned black in a single render.
+                # Reject two large changes that return to almost the same picture.
+                if previous is not None and delta>1.5 and changes[-2][0]>1.5:
+                    bridge = sum(abs(a-b) for a,b in zip(sample, previous)) / len(sample)
+                    check(bridge > .25 * min(delta,changes[-2][0]), f"Isolated flash at frame {i}")
+            previous, last = last, sample
         extra = proc.stdout.read()
         check(proc.wait() == 0 and not extra, "Video decode failed or contains extra frames")
     # Request just before the target timestamp to avoid rounding up a frame.
