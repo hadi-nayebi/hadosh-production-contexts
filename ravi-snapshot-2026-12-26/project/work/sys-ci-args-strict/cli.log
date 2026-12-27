@@ -1,0 +1,18 @@
+Usage
+  python3 kit/ci.py [--suite kit,ops] [--tier film|report] [--serial|--parallel]
+  python3 kit/ci.py --list          list checks
+  python3 kit/ci.py --require       exit 0 only if ci-last.json kit suite is PASS and fresh
+  python3 kit/ci.py --help          this text
+Unknown options are refused by name (exit 2); no run starts.
+help rc=0
+CI REFUSED: unknown argument '--teir'
+Usage
+  python3 kit/ci.py [--suite kit,ops] [--tier film|report] [--serial|--parallel]
+  python3 kit/ci.py --list          list checks
+  python3 kit/ci.py --require       exit 0 only if ci-last.json kit suite is PASS and fresh
+  python3 kit/ci.py --help          this text
+Unknown options are refused by name (exit 2); no run starts.
+teir rc=2
+kit build-checks /usr/bin/python3 kit/selftest_checks.py
+kit builder-verify /usr/bin/python3 kit/selftest_builder_verify.py
+require rc=124

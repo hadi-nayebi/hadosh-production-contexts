@@ -1,0 +1,53 @@
+kit+draft scripts: wrapper mentions 2, library acquire calls 2, raw flock cpu.lock 1
+  raw flock in projects/section-zero-blender/kit/ci.py
+ops code: wrapper mentions 7, library acquire calls 0, raw flock cpu.lock 10
+  raw flock in goals/section-zero-blender-film/hidden_files/ops/CPULOCK-SCOPE.md
+  raw flock in goals/section-zero-blender-film/hidden_files/ops/SKILLS-RIGHT-WAY-AUDIT.md
+  raw flock in goals/section-zero-blender-film/hidden_files/ops/lessons.md
+  raw flock in goals/section-zero-blender-film/hidden_files/ops/roles/process-reviewer.md
+cron bodies: wrapper mentions 1, library acquire calls 0, raw flock cpu.lock 2
+  raw flock in goals/section-zero-blender-film/crons/hourly/section-zero-process-reviewer__interval@2h.md
+  raw flock in goals/section-zero-blender-film/crons/minutely/section-zero-request-clerk__interval@15m.md
+skills: wrapper mentions 7, library acquire calls 0, raw flock cpu.lock 4
+  raw flock in custom-skills/worker_build/SKILL.md
+  raw flock in custom-skills/worker_ops/SKILL.md
+register jobs whose overrun_cause names cpulock/cpu.lock/queue: 39
+  FA-J3 est 5
+  FA-J12 est 5
+  FA-J15 est 5
+  U5-APPLY est 25
+  U34-APPLY2 est 15
+  KIT-GRID est 20
+  GATE-EVAL est 5
+  SYS-CI-RUNNER est 12
+  CI-GREEN-POSTRENDER est 8
+  REV-RD-SET-U2 est 6
+  U3-DUMP est 15
+  U3-KIT-STAGING-4 est 15
+  SYS-THROUGHPUT-VERDICT-HONEST est 20
+  CHUNK-MAP-2 est 10
+  DRAFT-PRESET-3 est 20
+  DRAFT-PRESET-4 est 20
+  U3-DUMP-EXTRAS-2 est 15
+  U3-SCREEN-FLOORS est 12
+  U3-CAM-RIG est 15
+  OPS-CI-FILM-RUN est 10
+  U3-SPEC-FILL est 30
+  SYS-REGISTER-CLAIMPROOF-AT-ENTRY est 12
+  U3-HUB-HEIGHT-2 est 12
+  U3-PREFLIGHT-SELFTEST-FAIL est 12
+  U3-SPEC-FILL-2 est 15
+  U3-BEAD-ON-ARROW est 15
+  DOC-CHATGPT-HANDOFF est 45
+  KIT-BUILD-NO-CI-GATE-4 est 25
+  KIT-SELFTEST-INFO-STANDIN est 10
+  SYS-CI-UNTIERED-OPS-TESTS est 10
+  U3-COMPARE-HARDEN est 15
+  U3-REPIN-C01-C02 est 6
+  U3-CARD-CLEARANCE-C5C6 est 8
+  DAILY-U3-C5 est 10
+  REV-SYS-CLERK-FULL-BODIES est 6
+  REV-SYS-CI-UNTIERED-OPS-TESTS est 6
+  U3-INTENDED-DIFF-FIELDS est 10
+  U3-REBIND-C01-BEAD est 15
+  U3-COMPARE-HARDEN-2 est 12

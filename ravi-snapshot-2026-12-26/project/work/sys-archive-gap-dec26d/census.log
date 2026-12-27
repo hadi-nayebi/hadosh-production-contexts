@@ -1,0 +1,22 @@
+archive items 431
+baseline problems before 0
+key 'audit judge printed dimension never judged' total 25 split lesson 25
+key 'audit named limit unrecorded struct fields unnamed' total 7 split lesson 7
+key 'audit named limit unrecorded fields unnamed' total 6 split lesson 6
+key 'worker research census unseen spelling outside claimed set' total 11 split lesson 11 since SYS-ARCHIVE-GAP-BASELINE-DEC26C 5 (count_at_fix 6)
+key 'audit judge identity dimensions unjudged' total 4 split lesson 4
+key 'audit judge identity dimensions printed never judged' total 3 split lesson 3
+key 'audit judge missing key defaults clean' total 3 split lesson 3
+key 'census near miss objects unnamed' total 15 split dropped 1/lesson 14 since SYS-ARCHIVE-GAP-BASELINE-DEC26C 3 (count_at_fix 12)
+key 'worker research census judge states unjudged dimensions' total 3 split lesson 3
+firing gap keys 10
+firing 25 audit judge: printed dimension never judged
+firing 7 audit named limit: unrecorded struct fields unnamed
+firing 6 audit named limit: unrecorded fields unnamed
+firing 5 worker_research census: unseen spelling outside claimed set
+firing 4 audit judge: identity dimensions unjudged
+firing 3 audit judge: identity dimensions printed never judged
+firing 3 audit judge: missing key defaults clean
+firing 3 census near-miss objects unnamed
+firing 3 skills table: new line unjudged after sweep
+firing 3 worker_research census: judge states unjudged dimensions

@@ -1,0 +1,92 @@
+cpulock: normal waited 23.1s
+PASS T1 check names unique
+PASS T1 every CHECKS entry tiered exactly
+PASS T1 no TIERS key without a CHECKS entry
+PASS T2 report FAIL does not refuse, is listed
+PASS T3 film FAIL refuses by name
+PASS T3 film check not run refuses
+PASS T3 film verdict None refuses
+PASS T3 film verdict 'pass' refuses
+PASS T3 film verdict 'TIMEOUT' refuses
+PASS T3 film verdict '' refuses
+PASS T3 no per-check results refuses
+PASS T4 tier missing = film, FAIL refuses
+PASS T4 tier 'Report' = film, FAIL refuses
+PASS T4 tier 'report ' = film, FAIL refuses
+PASS T4 tier None = film, FAIL refuses
+PASS T4 unknown check name is film on live TIERS
+PASS T5 kit/*.py vouched by film gate
+PASS T5 report-only ops scripts not in film keys
+PASS T5 report-only kit script (staging-imports) not in film keys
+PASS T9 every kit/*.py module in film keys (74)
+PASS T9 report-only set holds only test/check entry scripts, no kit module: ['kit/test_drawn_opacity.py', 'kit/test_staging_imports.py']
+PASS T9 kit/arrow_seat in film keys
+PASS T9 kit/leader_rig in film keys
+PASS T9 kit/world_sizing in film keys
+PASS T9 kit/arrow_pair in film keys
+PASS T9 kit/catalogue_allow in film keys
+PASS T9 P4: kit/arrow_seat edited after a green run refuses
+PASS T9 report importer never removes a kit module; its own script leaves
+PASS T9 same script tiered film is vouched
+PASS T10 arrow-logic and draft-selftest are film
+PASS T10 staging-imports is report
+PASS T10 P5: arrow-logic FAIL refuses by name
+PASS T10 retired mixed check arrow-staging gone from CHECKS
+PASS T11 P1 duplicate build-checks rows FAIL/PASS refuse
+PASS T11 P1 duplicate build-checks rows PASS/FAIL refuse
+PASS T11 P1 duplicate build-checks rows PASS/PASS refuse
+PASS T11 duplicate report-check row refuses (corrupt record)
+PASS T12 untiered draft/ test file found by discovery
+FAIL T12 live discovery clean: ['test file not in CHECKS or EXCLUDED: ops/test_auditor_dailies_rule.py', 'test file not in CHECKS or EXCLUDED: ops/test_blender_detect.py', 'test file not in CHECKS or EXCLUDED: ops/test_code_done_evidence.py']
+PASS T5 film check script in film keys
+PASS T5 changed report-only file does not refuse
+PASS T5 changed film file refuses
+PASS T5 vanished film file refuses
+PASS T5 film file changed during run refuses
+PASS T5 report file changed during run does not refuse
+PASS T6 report-only run keeps film record
+PASS T6 a run with film checks replaces the record
+PASS T7 discovery problem refuses
+PASS T8 CI-TIERS.md table equals TIERS (62 rows)
+PASS T13 draft/render_chunk.sh enumerated and in film keys
+PASS T13 draft/CHUNKS.json enumerated and in film keys
+PASS T13 draft/u3/chunks.json enumerated and in film keys
+PASS T13 unit1-build spec JSON enumerated (13 files)
+PASS T13 unit2-build spec JSON enumerated (15 files)
+PASS T13 unit3-build spec JSON enumerated (18 files)
+PASS T13 every enumerated input matches the key predicate
+PASS T13 non-input key 'draft/u3/c01/chunks.json' does not match
+PASS T13 non-input key 'unit3-build/spec/sub/x.json' does not match
+PASS T13 non-input key 'draft/ux/chunks.json' does not match
+PASS T13 non-input key 'unit3-build/look.json' does not match
+PASS T13 non-input key 'kit/ci.py' does not match
+PASS T13 non-input key 'draft/render_chunk.sh.bak' does not match
+PASS T13 non-input key None does not match
+PASS T13 non-input key 42 does not match
+PASS T13 freshness_hashes records a real hash for every non-Python film input (49)
+PASS T13 planted tree enumerates exactly the film inputs: ['draft/CHUNKS.json', 'draft/render_chunk.sh', 'draft/u9/chunks.json', 'unit9-build/spec/anim.json', 'unit9-build/spec/look.json']
+PASS T13 deleted fixed input stays a key (hashes MISSING, refuses)
+PASS T13 draft/render_chunk.sh edited after green refuses by name
+PASS T13 draft/render_chunk.sh deleted after green refuses by name
+PASS T13 draft/CHUNKS.json edited after green refuses by name
+PASS T13 draft/CHUNKS.json deleted after green refuses by name
+PASS T13 draft/u3/chunks.json edited after green refuses by name
+PASS T13 draft/u3/chunks.json deleted after green refuses by name
+PASS T13 unit3-build/spec/CONSUMED-PINS.json edited after green refuses by name
+PASS T13 unit3-build/spec/CONSUMED-PINS.json deleted after green refuses by name
+PASS T13 spec JSON added after green refuses by name
+PASS T13 hashing record with marker admits unchanged
+PASS T13 hashing record stripped of non-Python keys refuses (marker remains): film code changed since last CI PASS (SHA-256): draft/CHUNKS.json, draft/render_chunk.sh, 
+PASS T13 enumerated input set changed refuses via marker
+PASS T13 freshness_hashes records the marker
+PASS T13 pre-hashing record admits, names inputs unvouched: film checks PASS, fresh; 49 non-Python film input(s) unvouched (record predates SYS-CI-FILM-INPUTS hashing) - rerun python3 kit/ci.py --tier film to vouch
+PASS T14 arrow-logic timeout 600 s = ~2x measured 304 s (register: 600 s)
+PASS T15 result row 'arrow-logic ' trailing space refuses by name: ci-last.json has result rows for unknown checks: 'arrow-logic ' - rerun python3 kit/ci.py 
+PASS T15 result row unknown name refuses by name: ci-last.json has result rows for unknown checks: 'no-such-check' - rerun python3 kit/ci.py
+PASS T15 result row name None refuses by name: ci-last.json has result rows for unknown checks: {'name': None, 'verdict': 'PASS'} - rerun
+PASS T15 result row name int refuses by name: ci-last.json has result rows for unknown checks: {'name': 42, 'verdict': 'PASS'} - rerun p
+PASS T15 result row name missing refuses by name: ci-last.json has result rows for unknown checks: {'verdict': 'PASS'} - rerun python3 kit/c
+PASS T15 result row row not a dict refuses by name: ci-last.json has result rows for unknown checks: 'arrow-logic PASS' - rerun python3 kit/ci
+PASS T16 selftest_draft runs the probe from draft/, no ops/scratch dependency
+PASS T16 draft/probe_rev_draft_preset3.py exists
+FAILED 1: T12 live discovery clean: ['test file not in CHECKS or EXCLUDED: ops/test_auditor_dailies_rule.py', 'test file not in CHECKS or EXCLUDED: ops/test_blender_detect.py', 'test file not in CHECKS or EXCLUDED: ops/test_code_done_evidence.py']

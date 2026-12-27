@@ -1,0 +1,23 @@
+FAIL A copied record + own bound entries + code-done (got refuse, want accept)  code-done evidence gate: PROBE-BUILD: cannot enter code-done without valid code-done evidence: code_done.derived[0] claim numbers ['13'] not printed in '/tmp/tmpbftbmdaq/bind.log': a count nobody printed cannot be quoted -- store the command that prints it (and quote the printed form), or move the n
+PASS B1 copied record + append own bound entry while held (got accept, want accept)
+FAIL B2 then code-done unchanged (got refuse, want accept)  code-done evidence gate: PROBE-BUILD: cannot enter code-done without valid code-done evidence: code_done.derived[0] claim numbers ['13'] not printed in '/tmp/tmpbftbmdaq/bind.log': a count nobody printed cannot be quoted -- store the command that prints it (and quote the printed form), or move the n
+FAIL C new scheduled job with copied unbound record (got accept, want refuse)  
+FAIL D first record added unbound while running (got accept, want refuse)  
+PASS E new scheduled job with bound record (got accept, want accept)
+PASS F bound first record, then code-done (got accept, want accept)
+PASS G unbound record + code-done same edit (got refuse, want refuse)
+PASS H unbound new entry + code-done same edit (got refuse, want refuse)
+PASS I copied record, code-done, zero new entries (got refuse, want refuse)
+FAIL J first record is a string (got accept, want refuse)  
+FAIL K first record silent-PASS hostile (got accept, want refuse)  
+FAIL L first record derived empty, no reason (got accept, want refuse)  
+FAIL M new held job, silent-hostile record (got accept, want refuse)  
+FAIL N copied record + own hostile only + code-done (got refuse, want accept)  code-done evidence gate: PROBE-BUILD: cannot enter code-done without valid code-done evidence: code_done.derived[0] claim numbers ['13'] not printed in '/tmp/tmpbftbmdaq/bind.log': a count nobody printed cannot be quoted -- store the command that prints it (and quote the printed form), or move the n
+PASS O copied entry removed + code-done (got refuse, want refuse)
+PASS P research job first record unbound (build-only gate) (got accept, want accept)
+PASS Q legacy code-done, no record, closes (got accept, want accept)
+PASS R bound recorded record, code-done unchanged (got accept, want accept)
+FAIL S live U3-COMPARE-HARDEN-2 + own entries, no gate problems (got refuse, want accept)  U3-COMPARE-HARDEN-2: cannot enter code-done without valid code-done evidence: code_done.derived[0] claim numbers ['13'] not printed in 'work/u3-compare-harden/probes-after.log': a count nobody printed cannot be quoted -- store the command that prints it (and quote the printed form), or move the numb
+PASS T live pure copy, code-done, zero new entries (got accept, want accept)
+FAIL U live copied record + own hostile recorded earlier, code-done (got refuse, want accept)  U3-COMPARE-HARDEN-2: cannot enter code-done without valid code-done evidence: code_done.derived[0] claim numbers ['13'] not printed in 'work/u3-compare-harden/probes-after.log': a count nobody printed cannot be quoted -- store the command that prints it (and quote the printed form), or move the numb
+FAILURES: ['A copied record + own bound entries + code-done', 'B2 then code-done unchanged', 'C new scheduled job with copied unbound record', 'D first record added unbound while running', 'J first record is a string', 'K first record silent-PASS hostile', 'L first record derived empty, no reason', 'M new held job, silent-hostile record', 'N copied record + own hostile only + code-done', 'S live U3-COMPARE-HARDEN-2 + own entries, no gate problems', 'U live copied record + own hostile recorded earlier, code-done']

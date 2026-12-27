@@ -1,0 +1,20 @@
+FAIL live shape: awaiting == [B4] only  {'in_progress': ['REV-BUNDLE', 'REV-B3'], 'awaiting_review': ['B0', 'B1', 'B2', 'B3', 'B4'], 'waiting_blender': [], 'oldest_waiting_min': None}
+FAIL live shape: under_review == B0..B3  {'in_progress': ['REV-BUNDLE', 'REV-B3'], 'awaiting_review': ['B0', 'B1', 'B2', 'B3', 'B4'], 'waiting_blender': [], 'oldest_waiting_min': None}
+FAIL awaiting_review_count == 1  
+FAIL no WIP awaiting finding at 1 awaiting + 4 under review  [{'rule': 'WIP', 'severity': 'drift', 'evidence': '5 awaiting review > 3: B0, B1, B2, B3, B4', 'order': 'DO NOW: Ravi launch reviews for the code-done jobs (B0, B1, B2, B3, B4) before any new build. Done when awaiting review is at or under 3.', 'subject': 'awaiting_review'}]
+FAIL strip stages: review 1, under_review 4 shown separately  {'in_progress': 2, 'in_progress_cap': 6, 'review': 5, 'review_cap': 3, 'review_ids': ['B0', 'B1', 'B2', 'B3', 'B4'], 'blender': 0}
+FAIL 4 awaiting + 2 under review fires once, names both counts  [{'rule': 'WIP', 'severity': 'drift', 'evidence': '6 awaiting review > 3: C0, C1, C2, C3, C4, C5', 'order': 'DO NOW: Ravi launch reviews for the code-done jobs (C0, C1, C2, C3, C4, C5) before any new build. Done when awaiting review is at or under 3.', 'subject': 'awaiting_review'}]
+FAIL comma-string reviews covers  {'in_progress': ['REV-D'], 'awaiting_review': ['D0', 'D1'], 'waiting_blender': [], 'oldest_waiting_min': None}
+FAIL review_of string covers  {'in_progress': ['REV-D'], 'awaiting_review': ['D0', 'D1'], 'waiting_blender': [], 'oldest_waiting_min': None}
+FAIL REV- prefix, no field covers  {'in_progress': ['REV-D0'], 'awaiting_review': ['D0', 'D1'], 'waiting_blender': [], 'oldest_waiting_min': None}
+PASS scheduled review does not cover
+PASS done review does not cover
+PASS code-done review does not cover
+PASS running build naming reviews does not cover
+PASS reviews=42 does not cover
+PASS reviews=[42,None] does not cover
+PASS reviews={'E0':1} does not cover
+PASS review of other does not cover
+PASS type review, no target, no REV- id does not cover
+FAIL enumeration awaiting x under 0..5: counts exact, fires iff awaiting>cap  [(0, 1, {'in_progress': ['REV-U'], 'awaiting_review': ['U0'], 'waiting_blender': [], 'oldest_waiting_min': None}, False), (0, 2, {'in_progress': ['REV-U'], 'awaiting_review': ['U0', 'U1'], 'waiting_blender': [], 'oldest_waiting_min': None}, False), (0, 3, {'in_progress': ['REV-U'], 'awaiting_review': ['U0', 'U1', 'U2'], 'waiting_blender': [], 'oldest_waiting_min': None}, False)]
+FAILURES ['live shape: awaiting == [B4] only', 'live shape: under_review == B0..B3', 'awaiting_review_count == 1', 'no WIP awaiting finding at 1 awaiting + 4 under review', 'strip stages: review 1, under_review 4 shown separately', '4 awaiting + 2 under review fires once, names both counts', 'comma-string reviews covers', 'review_of string covers', 'REV- prefix, no field covers', 'enumeration awaiting x under 0..5: counts exact, fires iff awaiting>cap']

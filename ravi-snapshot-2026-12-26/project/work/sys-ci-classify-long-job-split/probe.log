@@ -1,0 +1,16 @@
+cpulock: normal waited 8.3s
+PASS exactly one CHECKS entry named long-job-split
+PASS suite is ops
+PASS cwd is OPS
+PASS argv script exists at cwd
+PASS argv is test_long_job_split.py
+PASS timeout positive int
+PASS tier is report
+PASS tier_of says report
+PASS not a film check
+PASS CHECKS names == TIERS keys
+PASS no duplicate CHECKS names
+PASS file not in EXCLUDED
+PASS live discovery clean
+PASS removing entry makes discovery name ops/test_long_job_split.py
+ALL PASS

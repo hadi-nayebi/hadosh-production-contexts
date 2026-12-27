@@ -1,0 +1,15 @@
+archive rows 326
+audit judge nan measured value passes: total 8 dispositions {'lesson': 8} spellings {'audit judge: NaN measured value passes': 8}
+census near miss objects unnamed: total 12 dispositions {'dropped': 1, 'lesson': 11} spellings {'new: census near-miss objects unnamed': 4, 'census near-miss objects unnamed': 8}
+worker research census unseen spelling outside claimed set: total 6 dispositions {'lesson': 6} spellings {'worker_research census: unseen spelling outside claimed set': 6}
+worker review critical unseen spellings: total 17 dispositions {'dropped': 8, 'job': 3, 'lesson': 6} spellings {'worker_review critical: unseen spellings': 17}
+  baseline t 2026-12-26T09:36:27-05:00 count_at_fix 10 census 10 since 7 fix_job SYS-UNSEEN-SPELLINGS-GAP-2 status done
+  source marker 'never prefix' in ~/workspace/custom-skills/worker_review/SKILL.md lines []
+baseline keys 8 ['checked copy vs live source', 'named limit accepted', 'new census near miss objects unnamed', 'new prose count drift', 'worker build fail closed by name', 'worker build rule 1', 'worker review critical boundary value', 'worker review critical unseen spellings']
+CENSUS FAIL
+ - audit judge nan measured value passes: no baseline
+ - census near miss objects unnamed: no baseline
+ - worker research census unseen spelling outside claimed set: no baseline
+ - worker review critical unseen spellings: source marker 'never prefix' not in top of ~/workspace/custom-skills/worker_review/SKILL.md []
+ - baseline key 'new prose count drift' not canonical (variant not merged)
+ - baseline key 'new census near miss objects unnamed' not canonical (variant not merged)

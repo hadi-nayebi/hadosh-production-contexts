@@ -1,0 +1,27 @@
+cpulock: normal waited 124.1s
+PASS live shape: awaiting == [B4] only
+PASS live shape: under_review == B0..B3
+PASS awaiting_review_count == 1
+PASS no WIP awaiting finding at 1 awaiting + 4 under review
+PASS strip stages: review 1, under_review 4 shown separately
+PASS 4 awaiting + 2 under review fires once, names both counts
+PASS comma-string reviews covers
+PASS review_of string covers
+PASS REV- prefix, no field covers
+PASS scheduled review does not cover
+PASS done review does not cover
+PASS code-done review does not cover
+PASS running build naming reviews does not cover
+PASS reviews=42 does not cover
+PASS reviews=[42,None] does not cover
+PASS reviews={'E0':1} does not cover
+PASS review of other does not cover
+PASS type review, no target, no REV- id does not cover
+PASS enumeration awaiting x under 0..5: counts exact, fires iff awaiting>cap
+PASS hostile reg None refused by name
+PASS hostile reg list refused by name
+PASS hostile jobs missing refused by name
+PASS hostile jobs dict refused by name
+PASS hostile entry 42 refused by name
+PASS hostile entry None refused by name
+ALL PASS

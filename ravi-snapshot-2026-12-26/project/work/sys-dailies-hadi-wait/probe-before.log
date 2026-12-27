@@ -1,0 +1,14 @@
+FAIL reference waiting-on-Hadi: note, no DO NOW order  [{'rule': 'DAILIES', 'severity': 'drift', 'evidence': 'last watchable thing 238 min ago; no live preview/daily job in the register', 'order': 'DO NOW: Ravi send Hadi a preview of the latest changed stretch and log it in dailies.json. Done when the newest dailies entry is under 60 min old.', 'subject': ''}]
+FAIL reference preview_state waiting_hadi names LOCK-U3  {'job': None, 'state': 'absent', 'eta': None, 'evidence': 'no live preview/daily job in the register', 'order': 'DO NOW: Ravi send Hadi a preview of the latest changed stretch and log it in dailies.json. Done when the newest dailies entry is under 60 min old.'}
+PASS known-bad ready undelivered daily: binding order fires
+PASS known-bad open draft render: binding order fires
+PASS waiting_on prose: binding order fires
+PASS waiting_on empty delivered: binding order fires
+PASS waiting_on future since: binding order fires
+PASS waiting_on delivered not a delivery job: binding order fires
+PASS waiting_on delivered missing job: binding order fires
+PASS lock dependency unfinished: binding order fires
+PASS no waiting_on: binding order fires
+PASS fresh daily: no finding
+
+10 passed, 2 failed

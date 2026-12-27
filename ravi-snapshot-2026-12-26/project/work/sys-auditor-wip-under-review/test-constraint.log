@@ -1,0 +1,23 @@
+PASS placeholder not counted
+PASS rate from mtimes
+PASS finish = last done frame + rate x remaining
+PASS WIP counts started in-focus only (running + code-done; scheduled is Ready, not WIP)
+PASS Ready counted apart
+PASS busy % uses last hour + live sample
+PASS headline: units locked of 14 + next to watch
+PASS line 2 names constraint BUSY
+PASS render line labels ESTIMATE
+PASS WIP cap on its own line, Ready shown (stage limits off)
+PASS WIP stages on their own line vs caps, Ready shown (stage limits on)
+PASS dailies line
+PASS headline reads deliverables
+PASS healthy: no orders
+PASS idle constraint -> sev 3 order
+PASS idle shows IDLE
+PASS stale dailies -> order
+PASS no dailies at all -> order
+PASS known-bad guarded: 9 scheduled (backlog) is not over the WIP cap
+PASS WIP over cap -> order
+PASS not working -> no idle/dailies orders
+PASS every order uses DO NOW
+22/22 ALL PASS

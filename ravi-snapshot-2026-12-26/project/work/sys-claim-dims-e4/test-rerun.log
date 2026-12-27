@@ -1,0 +1,6 @@
+E2 cells 28 items 17
+E1 cells 210
+E5 rollout list: [('SYS-FAKE-BPY-TABLE-DUMP', 'held', 'needs manifest before launch'), ('SYS-DAILIES-SHAPE', 'held', 'needs manifest before launch')]
+E6 mutants 1536, allowed survivors 152, not-applicable shapes ['bool_fraction_as_int', 'boundary_and_span', 'declared_evidence_skipped', 'extent_vs_origin', 'matrix_improper', 'nonfinite_value', 'timestamp_value', 'tolerance_perturbation']
+PASS 409 FAIL 0
+ALL PASS

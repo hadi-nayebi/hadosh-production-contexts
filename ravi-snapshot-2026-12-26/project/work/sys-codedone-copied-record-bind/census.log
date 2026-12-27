@@ -1,0 +1,11 @@
+jobs total 1348
+code_done carried: ('build', 'done') 97
+code_done carried: ('research', 'done') 9
+code_done carried: ('ops', 'done') 3
+code_done carried: ('build', 'superseded') 1
+code_done carried: ('build', 'held') 1
+code_done value shapes: {'str': 4, 'dict': 107}
+open build with record: U3-HUB-HEIGHT superseded redo_of None derived - hostile - bind problems 1
+open build with record: U3-COMPARE-HARDEN-2 held redo_of U3-COMPARE-HARDEN derived 4 hostile 7 bind problems 4
+open non-build with record: []
+U3-COMPARE-HARDEN-2 record identical to round 1: True

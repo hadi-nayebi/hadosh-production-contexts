@@ -1,0 +1,13 @@
+source jobs 1434
+judged 1
+named unjudged 1433
+waiting_on carriers 1 well-formed ['LOCK-U3']
+live preview jobs 0 []
+open constraint seeds 0 []
+hadi_wait_state {'job': 'LOCK-U3', 'since': '2026-12-26T07:33:00-05:00', 'delivered': ['DAILY-U3-C1', 'DAILY-U3-C2', 'DAILY-U3-C3', 'DAILY-U3-C4', 'DAILY-U3-C5', 'DAILY-U3-C6', 'DAILY-U3-C6-CHUNK']}
+preview_state state waiting_hadi job LOCK-U3
+preview_state evidence waiting on Hadi since 2026-12-26T07:33:00-05:00: LOCK-U3 held, its dependencies all done, delivered DAILY-U3-C1, DAILY-U3-C2, DAILY-U3-C3, DAILY-U3-C4, DAILY-U3-C5, DAILY-U3-C6, DAILY-U3-C6-CHUNK; no live preview/daily or open render job, nothing new to send
+preview_state order No action required: waiting on Hadi's watch (LOCK-U3); everything changed is already delivered and resending unchanged film would be a fake preview. DAILIES orders again when a new preview/daily or render job opens.
+live DAILIES findings 1
+DAILIES severity note evidence last watchable thing 242 min ago; waiting on Hadi since 2026-12-26T07:33:00-05:00: LOCK-U3 held, its dependencies all done, delivered DAILY-U3-C1, DAILY-U3-C2, DAILY-U3-C3, DAILY-U3-C4, DAILY-U3-C5, DAILY-U3-C6, DAILY-U3-C6-CHUNK; no live preview/daily or open render job, nothing new to send
+DAILIES order No action required: waiting on Hadi's watch (LOCK-U3); everything changed is already delivered and resending unchanged film would be a fake preview. DAILIES orders again when a new preview/daily or render job opens.

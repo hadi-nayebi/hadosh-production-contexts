@@ -1,0 +1,9 @@
+FAIL keyword universe 139+24 of 1356 drawn: accepted
+FAIL absent record entering code-done: accepted
+FAIL absent record entering done (skip): accepted
+PASS full universe 66+158 of 224: accepted
+PASS claim none with reason: accepted
+FAIL live U4-CARD-CLEARANCE-AUDIT no record: accepted
+FAIL live U4-GRID-ARROW-WORLD-AUDIT no record: accepted
+FAIL live U4-NAMING-EMPHASIS-AUDIT-2 no record: accepted
+PROBE FAIL 2 FAIL 6

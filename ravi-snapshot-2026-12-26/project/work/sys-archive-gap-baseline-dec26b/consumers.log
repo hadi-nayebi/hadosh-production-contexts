@@ -1,0 +1,23 @@
+archive_report: unknown arguments ['--bogus']; usage: archive_report.py [--check]
+PASS no baseline: 3 rows is a gap
+PASS baseline: 0 since fix, total printed, no gap
+PASS baseline: 2 since fix still no gap
+PASS baseline: 3 since fix re-fires gap with split
+PASS unbaselined key keeps all-time gap
+PASS census mismatch named, default rc0
+PASS census mismatch --check rc1
+PASS malformed baseline refused by name: container list
+PASS malformed baseline refused by name: entry list
+PASS malformed baseline refused by name: bool count
+PASS malformed baseline refused by name: garbage t
+PASS malformed baseline refused by name: naive t
+PASS malformed baseline refused by name: empty evidence
+PASS malformed baseline refused by name: missing fix_job
+PASS malformed baseline refused by name: non-canonical key
+PASS malformed baseline refused by name: fix_job not in register
+PASS malformed baseline refused by name: unreadable json
+PASS dead target still fails check
+PASS unknown argv rc2
+PASS known-bad catalogue
+catalogue mutants: 65
+FAILURES: none

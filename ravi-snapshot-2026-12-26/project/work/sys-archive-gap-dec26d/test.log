@@ -1,0 +1,64 @@
+PASS scheduled->code-done all judged accepted
+PASS scheduled->code-done unjudged named accepted
+PASS scheduled->code-done neither-list refused by name
+PASS scheduled->code-done absent refused
+PASS running->code-done all judged accepted
+PASS running->code-done unjudged named accepted
+PASS running->code-done neither-list refused by name
+PASS running->code-done absent refused
+PASS held->code-done all judged accepted
+PASS held->code-done unjudged named accepted
+PASS held->code-done neither-list refused by name
+PASS held->code-done absent refused
+PASS running->done skip without record refused
+PASS running->done skip with record accepted
+PASS code-done->done history without record passes
+PASS done unrelated edit without record passes
+PASS new born code-done without record refused
+PASS new born scheduled without record passes (registration open)
+PASS re-type research->ops entering still refused
+PASS re-kind video->system entering still refused
+PASS system audit entering code-done unaffected
+PASS video build audit entering code-done unaffected
+PASS video research non-audit entering code-done unaffected
+PASS video review audit entering code-done unaffected
+PASS lowercase audit id in scope
+PASS record refused: empty printed
+PASS record refused: empty judged
+PASS record refused: record not object
+PASS record refused: record falsy
+PASS record refused: printed string-as-list
+PASS record refused: judged string-as-list
+PASS record refused: unjudged not list
+PASS record refused: padded printed name
+PASS record refused: duplicate printed name
+PASS record refused: case-variant judged name
+PASS record refused: unhashable printed entry
+PASS record refused: bool printed entry
+PASS record refused: unknown record field
+PASS record refused: judged outside printed
+PASS record refused: unjudged outside printed
+PASS record refused: dimension in both lists
+PASS record refused: unjudged short reason
+PASS record refused: unjudged padded consumer
+PASS record refused: unjudged missing consumer
+PASS record refused: unjudged entry not object
+PASS record refused: unjudged unknown field
+PASS record refused: duplicate unjudged dimension
+PASS record accepted: all judged
+PASS record accepted: unjudged named
+PASS code_done.judged_dimensions accepted
+PASS code_done.judged_dimensions neither-list refused
+PASS both locations: invalid one refused
+PASS first record invalid on scheduled refused
+PASS first record valid on scheduled accepted
+PASS recorded record removed refused
+PASS recorded record invalidated refused
+PASS recorded printed shrink refused
+PASS judged -> unjudged demotion refused
+PASS unjudged -> judged strengthening accepted
+PASS invalid history untouched passes
+PASS invalid history repaired passes
+PASS live register history passes unrelated edit
+catalogue mutants: 109 survivors allowed by name: 7
+ALL PASS test_judged_dimensions

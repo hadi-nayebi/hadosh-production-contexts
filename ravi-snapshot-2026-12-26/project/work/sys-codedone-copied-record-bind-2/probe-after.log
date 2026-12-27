@@ -1,0 +1,17 @@
+PASS plant1 bound pure copy zero new got=refuse want=refuse
+PASS plant2 unbound copy + duplicate copied hostile got=refuse want=refuse
+PASS plant3 unbound copy + third-job hostile got=refuse want=refuse
+PASS bound copy + duplicate copied derived got=refuse want=refuse
+PASS bound copy + third-job bound derived got=refuse want=refuse
+PASS bound pure copy + source deleted same edit got=refuse want=refuse
+PASS two jobs append identical new hostile one edit got=refuse want=refuse
+PASS control unbound pure copy got=refuse want=refuse
+PASS control own hostile same edit got=accept want=accept
+PASS control new scheduled unbound copy got=refuse want=refuse
+PASS bound copy + own hostile same edit got=accept want=accept
+PASS own hostile recorded earlier got=accept want=accept
+PASS duplicate of own recorded entry (original meets floor) got=accept want=accept
+PASS own bound derived same edit got=accept want=accept
+PASS register-only reasons, no entries got=accept want=accept
+PASS derived_none + copied hostile only got=refuse want=refuse
+FAILURES: none

@@ -1,0 +1,18 @@
+cpulock: normal waited 12.9s
+bool_fraction_as_int mutants 0 survived [] crashed {} na True
+boundary_and_span mutants 0 survived [] crashed {} na True
+declared_evidence_skipped mutants 0 survived [] crashed {} na True
+duplicate_keep_last mutants 6 survived [] crashed {} na False
+enum_and_spelling mutants 52 survived ["suites.kit string -> 'FOO'", "suites.kit string -> ' PASS '", "suites.kit string -> 'PASS+x'", "kit.verdict string -> 'FOO'", "kit.verdict string -> ' PASS '", "kit.verdict string -> 'PASS+x'", "kit.results.2.verdict string -> 'FOO'", "kit.results.2.verdict string -> ' PASS '", "kit.results.2.verdict string -> 'PASS+x'", 'suites key renamed (typo)', 'suites.kit key renamed (typo)', 'kit.verdict key renamed (typo)', "kit.kit_sha256.'draft/CHUNKS.json' key renamed (typo)", 'kit.results.2.verdict key renamed (typo)'] crashed {} na False
+extent_vs_origin mutants 0 survived [] crashed {} na True
+identity_swap_count_preserving mutants 6 survived ['kit.results entries 0/1 swapped', 'kit.results entries 0/2 swapped', 'kit.results entries 1/2 swapped'] crashed {} na False
+malformed_mixed_entries mutants 2 survived [] crashed {} na False
+matrix_improper mutants 0 survived [] crashed {} na True
+missing_vs_empty mutants 69 survived ['suites deleted', 'suites set None', 'suites set []', 'suites set {}', "suites set ''", 'suites.kit set None', 'suites.kit set []', 'suites.kit set {}', "suites.kit set ''", 'kit.verdict deleted', 'kit.verdict set None', 'kit.verdict set []', 'kit.verdict set {}', "kit.verdict set ''", "kit.kit_sha256.'draft/CHUNKS.json' deleted", 'kit.results.2.verdict deleted', 'kit.results.2.verdict set None', 'kit.results.2.verdict set []', 'kit.results.2.verdict set {}', "kit.results.2.verdict set ''"] crashed {} na False
+nonfinite_value mutants 0 survived [] crashed {} na True
+one_side_only mutants 0 survived [] crashed {} na True
+proof_not_content_bound mutants 6 survived ['suites.kit data mutated, proof untouched'] crashed {} na False
+set_equality_both_ways mutants 25 survived ['<root> extra entry invented', 'suites container/entry deleted', 'suites extra entry invented', 'suites.kit container/entry deleted', 'kit extra entry invented', 'kit.verdict container/entry deleted', 'kit.kit_sha256 extra entry invented', "kit.kit_sha256.'draft/CHUNKS.json' container/entry deleted", 'kit.results entry 2 dropped', 'kit.results.0 extra entry invented', 'kit.results.1 extra entry invented', 'kit.results.2 extra entry invented', 'kit.results.2.verdict container/entry deleted'] crashed {} na False
+timestamp_value mutants 0 survived [] crashed {} na True
+tolerance_perturbation mutants 0 survived [] crashed {} na True
+wrong_container mutants 0 survived [] crashed {} na True

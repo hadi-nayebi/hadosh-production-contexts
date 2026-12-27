@@ -1,0 +1,7 @@
+E2 cells 28 items 17
+E1 cells 210
+FAIL E4 DRAFT-POLICY-3 H1: missed skills forced (prefix auto-derived from the edited skill) ["G2 points for 'DO NOW:' differ from grep: missing ['workspace/custom-skills/worker_ops/SKILL.md', 'workspace/goals/section-zero-blender-film/hidden_files/ops/REV-DASH-V2.md', 'workspace/goals/section-zero-blender-film/hidden_files/ops/REV-ROLES-FIX.md', 'workspace/goals/section-zero-blender-film/h
+E5 rollout list: [('SYS-FAKE-BPY-TABLE-DUMP', 'held', 'needs manifest before launch'), ('SYS-DAILIES-SHAPE', 'held', 'needs manifest before launch')]
+E6 mutants 1536, allowed survivors 152, not-applicable shapes ['bool_fraction_as_int', 'boundary_and_span', 'declared_evidence_skipped', 'extent_vs_origin', 'matrix_improper', 'nonfinite_value', 'timestamp_value', 'tolerance_perturbation']
+PASS 408 FAIL 1
+FAILURES: ['E4 DRAFT-POLICY-3 H1: missed skills forced (prefix auto-derived from the edited skill)']

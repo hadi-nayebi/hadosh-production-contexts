@@ -1,0 +1,359 @@
+=== test_started_kind_gate against pre/jobsdb.py
+PASS enter scheduled started=present kind=video accepts
+PASS enter scheduled started=present kind=system accepts
+PASS enter scheduled started=present kind=missing accepts
+PASS enter scheduled started=present kind=garbage refuses
+PASS enter scheduled started=missing kind=video accepts
+PASS enter scheduled started=missing kind=system accepts
+PASS enter scheduled started=missing kind=missing accepts
+PASS enter scheduled started=missing kind=garbage refuses
+PASS enter scheduled started=garbage kind=video accepts
+PASS enter scheduled started=garbage kind=system accepts
+PASS enter scheduled started=garbage kind=missing accepts
+PASS enter scheduled started=garbage kind=garbage refuses
+FAIL enter held started=present kind=video accepts  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+FAIL enter held started=present kind=system accepts  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+FAIL enter held started=present kind=missing accepts  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+PASS enter held started=present kind=garbage refuses
+FAIL enter held started=missing kind=video accepts  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+FAIL enter held started=missing kind=system accepts  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+FAIL enter held started=missing kind=missing accepts  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+PASS enter held started=missing kind=garbage refuses
+FAIL enter held started=garbage kind=video accepts  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+FAIL enter held started=garbage kind=system accepts  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+FAIL enter held started=garbage kind=missing accepts  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+PASS enter held started=garbage kind=garbage refuses
+PASS enter running started=present kind=video accepts
+PASS enter running started=present kind=system accepts
+PASS enter running started=present kind=missing refuses
+PASS   refusal names job+field (running/present/missing)
+PASS enter running started=present kind=garbage refuses
+PASS   refusal names job+field (running/present/garbage)
+PASS enter running started=missing kind=video refuses
+PASS   refusal names job+field (running/missing/video)
+PASS enter running started=missing kind=system refuses
+PASS   refusal names job+field (running/missing/system)
+PASS enter running started=missing kind=missing refuses
+PASS   refusal names job+field (running/missing/missing)
+PASS enter running started=missing kind=garbage refuses
+PASS   refusal names job+field (running/missing/garbage)
+PASS enter running started=garbage kind=video refuses
+PASS   refusal names job+field (running/garbage/video)
+PASS enter running started=garbage kind=system refuses
+PASS   refusal names job+field (running/garbage/system)
+PASS enter running started=garbage kind=missing refuses
+PASS   refusal names job+field (running/garbage/missing)
+PASS enter running started=garbage kind=garbage refuses
+PASS   refusal names job+field (running/garbage/garbage)
+PASS enter code-done started=present kind=video accepts
+PASS enter code-done started=present kind=system accepts
+PASS enter code-done started=present kind=missing refuses
+PASS   refusal names job+field (code-done/present/missing)
+PASS enter code-done started=present kind=garbage refuses
+PASS   refusal names job+field (code-done/present/garbage)
+PASS enter code-done started=missing kind=video refuses
+PASS   refusal names job+field (code-done/missing/video)
+PASS enter code-done started=missing kind=system refuses
+PASS   refusal names job+field (code-done/missing/system)
+PASS enter code-done started=missing kind=missing refuses
+PASS   refusal names job+field (code-done/missing/missing)
+PASS enter code-done started=missing kind=garbage refuses
+PASS   refusal names job+field (code-done/missing/garbage)
+PASS enter code-done started=garbage kind=video refuses
+PASS   refusal names job+field (code-done/garbage/video)
+PASS enter code-done started=garbage kind=system refuses
+PASS   refusal names job+field (code-done/garbage/system)
+PASS enter code-done started=garbage kind=missing refuses
+PASS   refusal names job+field (code-done/garbage/missing)
+PASS enter code-done started=garbage kind=garbage refuses
+PASS   refusal names job+field (code-done/garbage/garbage)
+PASS enter done started=present kind=video accepts
+PASS enter done started=present kind=system accepts
+PASS enter done started=present kind=missing refuses
+PASS   refusal names job+field (done/present/missing)
+PASS enter done started=present kind=garbage refuses
+PASS   refusal names job+field (done/present/garbage)
+PASS enter done started=missing kind=video refuses
+PASS   refusal names job+field (done/missing/video)
+PASS enter done started=missing kind=system refuses
+PASS   refusal names job+field (done/missing/system)
+PASS enter done started=missing kind=missing refuses
+PASS   refusal names job+field (done/missing/missing)
+PASS enter done started=missing kind=garbage refuses
+PASS   refusal names job+field (done/missing/garbage)
+PASS enter done started=garbage kind=video refuses
+PASS   refusal names job+field (done/garbage/video)
+PASS enter done started=garbage kind=system refuses
+PASS   refusal names job+field (done/garbage/system)
+PASS enter done started=garbage kind=missing refuses
+PASS   refusal names job+field (done/garbage/missing)
+PASS enter done started=garbage kind=garbage refuses
+PASS   refusal names job+field (done/garbage/garbage)
+PASS enter superseded started=present kind=video accepts
+PASS enter superseded started=present kind=system accepts
+PASS enter superseded started=present kind=missing accepts
+PASS enter superseded started=present kind=garbage refuses
+PASS enter superseded started=missing kind=video accepts
+PASS enter superseded started=missing kind=system accepts
+PASS enter superseded started=missing kind=missing accepts
+PASS enter superseded started=missing kind=garbage refuses
+PASS enter superseded started=garbage kind=video accepts
+PASS enter superseded started=garbage kind=system accepts
+PASS enter superseded started=garbage kind=missing accepts
+PASS enter superseded started=garbage kind=garbage refuses
+PASS enter waiting_blender_admission started=present kind=video accepts
+PASS enter waiting_blender_admission started=present kind=system accepts
+PASS enter waiting_blender_admission started=present kind=missing accepts
+PASS enter waiting_blender_admission started=present kind=garbage refuses
+PASS enter waiting_blender_admission started=missing kind=video accepts
+PASS enter waiting_blender_admission started=missing kind=system accepts
+PASS enter waiting_blender_admission started=missing kind=missing accepts
+PASS enter waiting_blender_admission started=missing kind=garbage refuses
+PASS enter waiting_blender_admission started=garbage kind=video accepts
+PASS enter waiting_blender_admission started=garbage kind=system accepts
+PASS enter waiting_blender_admission started=garbage kind=missing accepts
+PASS enter waiting_blender_admission started=garbage kind=garbage refuses
+PASS new scheduled [] accepts
+FAIL new held [] accepts  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+PASS new running [] refuses
+PASS new code-done [] refuses
+PASS new done [] refuses
+PASS new running ['kind', 'started_at'] accepts
+FAIL new done ['kind', 'started_at'] accepts  finished-at gate: PROBE-1: cannot enter done without a valid finished_at (no finished_at/finished/closed_at); stamp finished_at (America/New_York ISO, the actual finish time) in the same edit (an existing job transitioning to done may instead leave every finish field absent: the transition auto-stamps it and names the stamp in finished_at_source) -- throughput windows done jobs by exactly this field
+PASS new scheduled ['kind'] refuses
+PASS new scheduled ['started_at'] refuses
+PASS new superseded [] accepts
+PASS legacy started spelling only accepts (canonicalised)
+PASS garbage started_at beside valid started refuses (first truthy wins)
+PASS valid started_at beside garbage started accepts (consumer reads it)
+PASS started_at epoch float accepts
+PASS started_at epoch string accepts
+PASS started_at ISO Z accepts
+PASS started_at bool refuses by name
+PASS started_at zero refuses by name
+PASS started_at negative refuses by name
+PASS started_at nan refuses by name
+PASS started_at inf refuses by name
+PASS started_at huge int refuses by name
+PASS started_at list refuses by name
+PASS started_at dict refuses by name
+PASS started_at empty refuses by name
+PASS started_at none refuses by name
+PASS started_at pre-2000 refuses by name
+PASS started_at far future refuses by name
+PASS kind Video refuses by name
+PASS kind VIDEO refuses by name
+PASS kind padded refuses by name
+PASS kind list refuses by name
+PASS kind dict refuses by name
+PASS kind bool refuses by name
+PASS kind none refuses by name
+PASS kind int refuses by name
+PASS weakening delete started_at refuses by name
+PASS weakening started_at -> None refuses by name
+PASS weakening started_at -> garbage refuses by name
+PASS weakening delete kind refuses by name
+PASS weakening kind -> garbage refuses by name
+PASS unrelated edit on stamped running job accepts
+PASS correcting started_at/kind to other valid values accepts
+PASS unrelated edit on legacy unstamped code-done accepts
+PASS legacy code-done stamps in the closing edit and accepts
+PASS unrelated edit on legacy unstamped done accepts
+PASS relaunching legacy unstamped done refuses until stamped
+PASS issues names A started+kind, B kind only, not C/D
+test_started_kind_gate raised FileNotFoundError [Errno 2] No such file or directory: '/home/hatch/workspace/projects/section-zero-blender/work/sys-codedone-copied-record-bind/pre/jobs.json'
+=== test_long_job_split against pre/jobsdb.py
+PASS register scheduled est=missing just=none -> refuse
+PASS register scheduled est=missing just=long_reason -> refuse
+PASS register scheduled est=missing just=empty long_reason -> refuse
+PASS register scheduled est=missing just=split_into -> refuse
+PASS register scheduled est=missing just=empty split_into -> refuse
+PASS register scheduled est=10 just=none -> accept
+PASS register scheduled est=10 just=long_reason -> accept
+PASS register scheduled est=10 just=empty long_reason -> accept
+PASS register scheduled est=10 just=split_into -> accept
+PASS register scheduled est=10 just=empty split_into -> accept
+PASS register scheduled est=25 just=none -> accept
+PASS register scheduled est=25 just=long_reason -> accept
+PASS register scheduled est=25 just=empty long_reason -> accept
+PASS register scheduled est=25 just=split_into -> accept
+PASS register scheduled est=25 just=empty split_into -> accept
+PASS register scheduled est=26 just=none -> refuse
+PASS register scheduled est=26 just=long_reason -> accept
+PASS register scheduled est=26 just=empty long_reason -> refuse
+PASS register scheduled est=26 just=split_into -> accept
+PASS register scheduled est=26 just=empty split_into -> refuse
+PASS register scheduled est=60 just=none -> refuse
+PASS register scheduled est=60 just=long_reason -> accept
+PASS register scheduled est=60 just=empty long_reason -> refuse
+PASS register scheduled est=60 just=split_into -> accept
+PASS register scheduled est=60 just=empty split_into -> refuse
+PASS register scheduled est=string just=none -> refuse
+PASS register scheduled est=string just=long_reason -> refuse
+PASS register scheduled est=string just=empty long_reason -> refuse
+PASS register scheduled est=string just=split_into -> refuse
+PASS register scheduled est=string just=empty split_into -> refuse
+PASS register running est=missing just=none -> refuse
+PASS register running est=missing just=long_reason -> refuse
+PASS register running est=missing just=empty long_reason -> refuse
+PASS register running est=missing just=split_into -> refuse
+PASS register running est=missing just=empty split_into -> refuse
+PASS register running est=10 just=none -> accept
+PASS register running est=10 just=long_reason -> accept
+PASS register running est=10 just=empty long_reason -> accept
+PASS register running est=10 just=split_into -> accept
+PASS register running est=10 just=empty split_into -> accept
+PASS register running est=25 just=none -> accept
+PASS register running est=25 just=long_reason -> accept
+PASS register running est=25 just=empty long_reason -> accept
+PASS register running est=25 just=split_into -> accept
+PASS register running est=25 just=empty split_into -> accept
+PASS register running est=26 just=none -> refuse
+PASS register running est=26 just=long_reason -> accept
+PASS register running est=26 just=empty long_reason -> refuse
+PASS register running est=26 just=split_into -> accept
+PASS register running est=26 just=empty split_into -> refuse
+PASS register running est=60 just=none -> refuse
+PASS register running est=60 just=long_reason -> accept
+PASS register running est=60 just=empty long_reason -> refuse
+PASS register running est=60 just=split_into -> accept
+PASS register running est=60 just=empty split_into -> refuse
+PASS register running est=string just=none -> refuse
+PASS register running est=string just=long_reason -> refuse
+PASS register running est=string just=empty long_reason -> refuse
+PASS register running est=string just=split_into -> refuse
+PASS register running est=string just=empty split_into -> refuse
+PASS register held est=missing just=none -> refuse
+PASS register held est=missing just=long_reason -> refuse
+PASS register held est=missing just=empty long_reason -> refuse
+PASS register held est=missing just=split_into -> refuse
+PASS register held est=missing just=empty split_into -> refuse
+FAIL register held est=10 just=none -> accept  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+FAIL register held est=10 just=long_reason -> accept  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+FAIL register held est=10 just=empty long_reason -> accept  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+FAIL register held est=10 just=split_into -> accept  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+FAIL register held est=10 just=empty split_into -> accept  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+FAIL register held est=25 just=none -> accept  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+FAIL register held est=25 just=long_reason -> accept  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+FAIL register held est=25 just=empty long_reason -> accept  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+FAIL register held est=25 just=split_into -> accept  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+FAIL register held est=25 just=empty split_into -> accept  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+PASS register held est=26 just=none -> refuse
+FAIL register held est=26 just=long_reason -> accept  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+PASS register held est=26 just=empty long_reason -> refuse
+FAIL register held est=26 just=split_into -> accept  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+PASS register held est=26 just=empty split_into -> refuse
+PASS register held est=60 just=none -> refuse
+FAIL register held est=60 just=long_reason -> accept  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+PASS register held est=60 just=empty long_reason -> refuse
+FAIL register held est=60 just=split_into -> accept  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+PASS register held est=60 just=empty split_into -> refuse
+PASS register held est=string just=none -> refuse
+PASS register held est=string just=long_reason -> refuse
+PASS register held est=string just=empty long_reason -> refuse
+PASS register held est=string just=split_into -> refuse
+PASS register held est=string just=empty split_into -> refuse
+FAIL register done est=missing just=none -> accept  finished-at gate: PROBE-1: cannot enter done without a valid finished_at (no finished_at/finished/closed_at); stamp finished_at (America/New_York ISO, the actua
+FAIL register done est=missing just=long_reason -> accept  finished-at gate: PROBE-1: cannot enter done without a valid finished_at (no finished_at/finished/closed_at); stamp finished_at (America/New_York ISO, the actua
+FAIL register done est=missing just=empty long_reason -> accept  finished-at gate: PROBE-1: cannot enter done without a valid finished_at (no finished_at/finished/closed_at); stamp finished_at (America/New_York ISO, the actua
+FAIL register done est=missing just=split_into -> accept  finished-at gate: PROBE-1: cannot enter done without a valid finished_at (no finished_at/finished/closed_at); stamp finished_at (America/New_York ISO, the actua
+FAIL register done est=missing just=empty split_into -> accept  finished-at gate: PROBE-1: cannot enter done without a valid finished_at (no finished_at/finished/closed_at); stamp finished_at (America/New_York ISO, the actua
+FAIL register done est=10 just=none -> accept  finished-at gate: PROBE-1: cannot enter done without a valid finished_at (no finished_at/finished/closed_at); stamp finished_at (America/New_York ISO, the actua
+FAIL register done est=10 just=long_reason -> accept  finished-at gate: PROBE-1: cannot enter done without a valid finished_at (no finished_at/finished/closed_at); stamp finished_at (America/New_York ISO, the actua
+FAIL register done est=10 just=empty long_reason -> accept  finished-at gate: PROBE-1: cannot enter done without a valid finished_at (no finished_at/finished/closed_at); stamp finished_at (America/New_York ISO, the actua
+FAIL register done est=10 just=split_into -> accept  finished-at gate: PROBE-1: cannot enter done without a valid finished_at (no finished_at/finished/closed_at); stamp finished_at (America/New_York ISO, the actua
+FAIL register done est=10 just=empty split_into -> accept  finished-at gate: PROBE-1: cannot enter done without a valid finished_at (no finished_at/finished/closed_at); stamp finished_at (America/New_York ISO, the actua
+FAIL register done est=25 just=none -> accept  finished-at gate: PROBE-1: cannot enter done without a valid finished_at (no finished_at/finished/closed_at); stamp finished_at (America/New_York ISO, the actua
+FAIL register done est=25 just=long_reason -> accept  finished-at gate: PROBE-1: cannot enter done without a valid finished_at (no finished_at/finished/closed_at); stamp finished_at (America/New_York ISO, the actua
+FAIL register done est=25 just=empty long_reason -> accept  finished-at gate: PROBE-1: cannot enter done without a valid finished_at (no finished_at/finished/closed_at); stamp finished_at (America/New_York ISO, the actua
+FAIL register done est=25 just=split_into -> accept  finished-at gate: PROBE-1: cannot enter done without a valid finished_at (no finished_at/finished/closed_at); stamp finished_at (America/New_York ISO, the actua
+FAIL register done est=25 just=empty split_into -> accept  finished-at gate: PROBE-1: cannot enter done without a valid finished_at (no finished_at/finished/closed_at); stamp finished_at (America/New_York ISO, the actua
+FAIL register done est=26 just=none -> accept  finished-at gate: PROBE-1: cannot enter done without a valid finished_at (no finished_at/finished/closed_at); stamp finished_at (America/New_York ISO, the actua
+FAIL register done est=26 just=long_reason -> accept  finished-at gate: PROBE-1: cannot enter done without a valid finished_at (no finished_at/finished/closed_at); stamp finished_at (America/New_York ISO, the actua
+FAIL register done est=26 just=empty long_reason -> accept  finished-at gate: PROBE-1: cannot enter done without a valid finished_at (no finished_at/finished/closed_at); stamp finished_at (America/New_York ISO, the actua
+FAIL register done est=26 just=split_into -> accept  finished-at gate: PROBE-1: cannot enter done without a valid finished_at (no finished_at/finished/closed_at); stamp finished_at (America/New_York ISO, the actua
+FAIL register done est=26 just=empty split_into -> accept  finished-at gate: PROBE-1: cannot enter done without a valid finished_at (no finished_at/finished/closed_at); stamp finished_at (America/New_York ISO, the actua
+FAIL register done est=60 just=none -> accept  finished-at gate: PROBE-1: cannot enter done without a valid finished_at (no finished_at/finished/closed_at); stamp finished_at (America/New_York ISO, the actua
+FAIL register done est=60 just=long_reason -> accept  finished-at gate: PROBE-1: cannot enter done without a valid finished_at (no finished_at/finished/closed_at); stamp finished_at (America/New_York ISO, the actua
+FAIL register done est=60 just=empty long_reason -> accept  finished-at gate: PROBE-1: cannot enter done without a valid finished_at (no finished_at/finished/closed_at); stamp finished_at (America/New_York ISO, the actua
+FAIL register done est=60 just=split_into -> accept  finished-at gate: PROBE-1: cannot enter done without a valid finished_at (no finished_at/finished/closed_at); stamp finished_at (America/New_York ISO, the actua
+FAIL register done est=60 just=empty split_into -> accept  finished-at gate: PROBE-1: cannot enter done without a valid finished_at (no finished_at/finished/closed_at); stamp finished_at (America/New_York ISO, the actua
+FAIL register done est=string just=none -> accept  finished-at gate: PROBE-1: cannot enter done without a valid finished_at (no finished_at/finished/closed_at); stamp finished_at (America/New_York ISO, the actua
+FAIL register done est=string just=long_reason -> accept  finished-at gate: PROBE-1: cannot enter done without a valid finished_at (no finished_at/finished/closed_at); stamp finished_at (America/New_York ISO, the actua
+FAIL register done est=string just=empty long_reason -> accept  finished-at gate: PROBE-1: cannot enter done without a valid finished_at (no finished_at/finished/closed_at); stamp finished_at (America/New_York ISO, the actua
+FAIL register done est=string just=split_into -> accept  finished-at gate: PROBE-1: cannot enter done without a valid finished_at (no finished_at/finished/closed_at); stamp finished_at (America/New_York ISO, the actua
+FAIL register done est=string just=empty split_into -> accept  finished-at gate: PROBE-1: cannot enter done without a valid finished_at (no finished_at/finished/closed_at); stamp finished_at (America/New_York ISO, the actua
+PASS register superseded est=missing just=none -> accept
+PASS register superseded est=missing just=long_reason -> accept
+PASS register superseded est=missing just=empty long_reason -> accept
+PASS register superseded est=missing just=split_into -> accept
+PASS register superseded est=missing just=empty split_into -> accept
+PASS register superseded est=10 just=none -> accept
+PASS register superseded est=10 just=long_reason -> accept
+PASS register superseded est=10 just=empty long_reason -> accept
+PASS register superseded est=10 just=split_into -> accept
+PASS register superseded est=10 just=empty split_into -> accept
+PASS register superseded est=25 just=none -> accept
+PASS register superseded est=25 just=long_reason -> accept
+PASS register superseded est=25 just=empty long_reason -> accept
+PASS register superseded est=25 just=split_into -> accept
+PASS register superseded est=25 just=empty split_into -> accept
+PASS register superseded est=26 just=none -> accept
+PASS register superseded est=26 just=long_reason -> accept
+PASS register superseded est=26 just=empty long_reason -> accept
+PASS register superseded est=26 just=split_into -> accept
+PASS register superseded est=26 just=empty split_into -> accept
+PASS register superseded est=60 just=none -> accept
+PASS register superseded est=60 just=long_reason -> accept
+PASS register superseded est=60 just=empty long_reason -> accept
+PASS register superseded est=60 just=split_into -> accept
+PASS register superseded est=60 just=empty split_into -> accept
+PASS register superseded est=string just=none -> accept
+PASS register superseded est=string just=long_reason -> accept
+PASS register superseded est=string just=empty long_reason -> accept
+PASS register superseded est=string just=split_into -> accept
+PASS register superseded est=string just=empty split_into -> accept
+enumeration cells: 150
+PASS grandfathered unrelated edit passes
+PASS grandfathered launch to running refuses
+PASS grandfathered to waiting_blender_admission refuses
+FAIL grandfathered park to held passes  job PROBE-1: held hold 'probe hold' does not name the live blocker (under 12 characters)
+PASS grandfathered est raise refuses
+PASS grandfathered est lower (still long) passes
+PASS grandfathered est to string refuses
+PASS grandfathered adding long_reason passes
+PASS grandfathered close to done passes
+PASS held grandfathered release to scheduled refuses
+PASS done long history relaunch refuses
+PASS justified removing long_reason refuses
+PASS justified emptying long_reason refuses
+PASS est 15 raised to 60 unjustified refuses
+PASS est 25 raised to 26 unjustified refuses
+PASS est 25.5 registering unjustified refuses
+PASS deleting a split child refuses
+PASS split_into naming missing child refuses
+PASS hostile long_reason int refuses by name
+PASS hostile long_reason list refuses by name
+PASS hostile long_reason 11 chars refuses by name
+PASS hostile split_into string refuses by name
+PASS hostile split_into dict refuses by name
+PASS hostile split_into int entry refuses by name
+PASS hostile split_into empty entry refuses by name
+PASS hostile split_into dupes refuses by name
+PASS hostile split_into self refuses by name
+PASS hostile est bool refuses by name
+PASS hostile est NaN refuses by name
+PASS hostile est inf refuses by name
+PASS hostile est zero refuses by name
+PASS hostile est negative refuses by name
+PASS hostile est huge int unjustified refuses by name
+PASS huge int with long_reason accepts (no crash)
+PASS check names scheduled/running offenders only
+test_long_job_split raised FileNotFoundError [Errno 2] No such file or directory: '/home/hatch/workspace/projects/section-zero-blender/work/sys-codedone-copied-record-bind/pre/jobs.json'
+=== test_rules_0155 against pre/jobsdb.py
+PASS estimate_min migrates to est_min on write
+PASS existing est_min wins; legacy key dropped
+PASS validate rejects estimate_min
+PASS review verdict copied onto the reviewed job in the same write
+PASS a verdict from a different review is never overwritten
+test_rules_0155 raised ValueError long-job split-reason gate: cannot register: B4: est_min None is not a positive finite number, so the atomic-job rule cannot tell whether it splits; set est_min from the brief

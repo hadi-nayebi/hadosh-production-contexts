@@ -1,0 +1,8 @@
+PASS audit no film_use -> running accepted=False want=False
+PASS audit no film_use -> code-done accepted=False want=False
+PASS audit valid film_use -> running accepted=True want=True
+PASS audit valid film_use -> code-done accepted=True want=True
+PASS non-audit research no film_use -> running accepted=True want=True
+PASS system audit no film_use -> running accepted=True want=True
+PASS audit no film_use stays scheduled (registration open) accepted=True want=True
+PROBE PASS cases=7 fails=0

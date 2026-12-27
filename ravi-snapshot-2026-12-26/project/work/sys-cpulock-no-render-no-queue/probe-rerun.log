@@ -1,0 +1,14 @@
+cpulock: normal waited 1.1s
+cpulock: normal waited 1.2s
+blender render -a
+PASS no render: step runs beside sibling holder, no queue (rc 0, 0.05s)
+PASS no render: two sibling steps overlap (1.07s for two 1s sleeps)
+PASS render forced: step queues behind holder, -w honoured (rc 125, 0.55s)
+PASS SZ_CPULOCK_RENDER=yes refused by name (rc 2)
+PASS planted blender -a is a render process ([(157706, '/tmp/cpulock-probe-l8m1oao8/blender')])
+PASS planted render running: wrapper queues (rc 125)
+PASS planted render: critical beats queued normals (order ['C', 'n', 'n'])
+PASS shell naming blender/render/-a is not a render process
+PASS mention only, no real render: wrapper does not queue (rc 0)
+PASS blender --python dump.py (no render flags) is not a render
+probe: 10 passed, 0 failed

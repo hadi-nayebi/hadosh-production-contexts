@@ -1,0 +1,9 @@
+ACCEPTED build -> code-done, no review at all
+ACCEPTED research -> code-done, no review at all
+ACCEPTED build -> code-done, review names a different job
+ACCEPTED build -> code-done, reviews is a string naming it
+ACCEPTED build -> code-done, malformed reviews entry beside it
+ACCEPTED REFERENCE build -> code-done, same-batch scheduled review lists it
+ACCEPTED REFERENCE review job -> code-done, no own review
+ACCEPTED REFERENCE ops job -> code-done, no own review
+check naming for uncovered code-done: None

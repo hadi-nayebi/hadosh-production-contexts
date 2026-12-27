@@ -1,0 +1,14 @@
+archive items 154 · without valid disposition 0 [] · resolved by done owner job 22
+dead disposition targets 0
+SKILL GAP: named limit accepted seen 27 times -> fix at source (brief/skill/tool)
+SKILL GAP: worker_build: fail closed by name seen 20 times (spellings merged: ['worker_build fail-closed by name', 'worker_build: fail closed by name']) -> fix at source (brief/skill/tool)
+SKILL GAP: worker_build rule 1 seen 7 times -> fix at source (brief/skill/tool)
+SKILL GAP: worker_review critical: boundary value seen 3 times -> fix at source (brief/skill/tool)
+SKILL GAP: checked copy vs live source seen 3 times -> fix at source (brief/skill/tool)
+escapes 2
+
+named limit accepted total 27 disp {'dropped': 27} after 2026-12-26T02:31 code_done gate 22
+ t shapes Counter({'str': 22, 'NoneType': 5})
+worker build fail closed by name total 20 disp {'lesson': 1, 'job': 6, 'dropped': 13} after 2026-12-26T02:31 code_done gate 9
+ t shapes Counter({'str': 17, 'NoneType': 3})
+dead target row121 resolved: [{'by': 'U3-CHECK-SKELETON-LIVE', 't': '2026-12-26T05:47:00-05:00', 'evidence': 'REV-U4-ASSEMBLY-DRYRUN-PLAN verified: optional-None hunk present unit3-build/spec/check_skeleton.py:327-328, chunk copies retired (0 spec-chunk-*/check_skeleton.py), owner review right way 05:38 EST'}]

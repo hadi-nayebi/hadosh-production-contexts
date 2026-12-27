@@ -1,0 +1,6 @@
+FAIL no judged_dimensions record at all: accepted (accepted)
+FAIL printed dimension neither judged nor named: accepted (accepted)
+FAIL empty judged list: accepted (accepted)
+PASS all printed judged: accepted (accepted)
+PASS unjudged named with reason and consumer: accepted (accepted)
+PROBE FAIL ['no judged_dimensions record at all', 'printed dimension neither judged nor named', 'empty judged list']

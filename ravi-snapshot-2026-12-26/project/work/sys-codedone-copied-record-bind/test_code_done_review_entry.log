@@ -1,0 +1,335 @@
+PASS enum build scheduled->code-done cov=scheduled review -> accept
+PASS enum build running->code-done cov=scheduled review -> accept
+PASS enum build held->code-done cov=scheduled review -> accept
+PASS enum build waiting_blender_admission->code-done cov=scheduled review -> accept
+PASS enum build done->code-done cov=scheduled review -> accept
+PASS enum build superseded->code-done cov=scheduled review -> accept
+PASS enum build new->code-done cov=scheduled review -> accept
+PASS enum build already code-done->code-done cov=scheduled review -> accept
+PASS enum build scheduled->code-done cov=running review -> accept
+PASS enum build running->code-done cov=running review -> accept
+PASS enum build held->code-done cov=running review -> accept
+PASS enum build waiting_blender_admission->code-done cov=running review -> accept
+PASS enum build done->code-done cov=running review -> accept
+PASS enum build superseded->code-done cov=running review -> accept
+PASS enum build new->code-done cov=running review -> accept
+PASS enum build already code-done->code-done cov=running review -> accept
+PASS enum build scheduled->code-done cov=done review -> refuse
+PASS enum build running->code-done cov=done review -> refuse
+PASS enum build held->code-done cov=done review -> refuse
+PASS enum build waiting_blender_admission->code-done cov=done review -> refuse
+PASS enum build done->code-done cov=done review -> refuse
+PASS enum build superseded->code-done cov=done review -> refuse
+PASS enum build new->code-done cov=done review -> refuse
+PASS enum build already code-done->code-done cov=done review -> accept
+PASS enum build scheduled->code-done cov=verdict recorded -> accept
+PASS enum build running->code-done cov=verdict recorded -> accept
+PASS enum build held->code-done cov=verdict recorded -> accept
+PASS enum build waiting_blender_admission->code-done cov=verdict recorded -> accept
+PASS enum build done->code-done cov=verdict recorded -> accept
+PASS enum build superseded->code-done cov=verdict recorded -> accept
+PASS enum build new->code-done cov=verdict recorded -> accept
+PASS enum build already code-done->code-done cov=verdict recorded -> accept
+PASS enum build scheduled->code-done cov=none -> refuse
+PASS enum build running->code-done cov=none -> refuse
+PASS enum build held->code-done cov=none -> refuse
+PASS enum build waiting_blender_admission->code-done cov=none -> refuse
+PASS enum build done->code-done cov=none -> refuse
+PASS enum build superseded->code-done cov=none -> refuse
+PASS enum build new->code-done cov=none -> refuse
+PASS enum build already code-done->code-done cov=none -> accept
+PASS enum build scheduled->code-done cov=wrong target -> refuse
+PASS enum build running->code-done cov=wrong target -> refuse
+PASS enum build held->code-done cov=wrong target -> refuse
+PASS enum build waiting_blender_admission->code-done cov=wrong target -> refuse
+PASS enum build done->code-done cov=wrong target -> refuse
+PASS enum build superseded->code-done cov=wrong target -> refuse
+PASS enum build new->code-done cov=wrong target -> refuse
+PASS enum build already code-done->code-done cov=wrong target -> accept
+PASS enum build scheduled->code-done cov=malformed reviews -> refuse
+PASS enum build running->code-done cov=malformed reviews -> refuse
+PASS enum build held->code-done cov=malformed reviews -> refuse
+PASS enum build waiting_blender_admission->code-done cov=malformed reviews -> refuse
+PASS enum build done->code-done cov=malformed reviews -> refuse
+PASS enum build superseded->code-done cov=malformed reviews -> refuse
+PASS enum build new->code-done cov=malformed reviews -> refuse
+PASS enum build already code-done->code-done cov=malformed reviews -> accept
+PASS enum research scheduled->code-done cov=scheduled review -> accept
+PASS enum research running->code-done cov=scheduled review -> accept
+PASS enum research held->code-done cov=scheduled review -> accept
+PASS enum research waiting_blender_admission->code-done cov=scheduled review -> accept
+PASS enum research done->code-done cov=scheduled review -> accept
+PASS enum research superseded->code-done cov=scheduled review -> accept
+PASS enum research new->code-done cov=scheduled review -> accept
+PASS enum research already code-done->code-done cov=scheduled review -> accept
+PASS enum research scheduled->code-done cov=running review -> accept
+PASS enum research running->code-done cov=running review -> accept
+PASS enum research held->code-done cov=running review -> accept
+PASS enum research waiting_blender_admission->code-done cov=running review -> accept
+PASS enum research done->code-done cov=running review -> accept
+PASS enum research superseded->code-done cov=running review -> accept
+PASS enum research new->code-done cov=running review -> accept
+PASS enum research already code-done->code-done cov=running review -> accept
+PASS enum research scheduled->code-done cov=done review -> refuse
+PASS enum research running->code-done cov=done review -> refuse
+PASS enum research held->code-done cov=done review -> refuse
+PASS enum research waiting_blender_admission->code-done cov=done review -> refuse
+PASS enum research done->code-done cov=done review -> refuse
+PASS enum research superseded->code-done cov=done review -> refuse
+PASS enum research new->code-done cov=done review -> refuse
+PASS enum research already code-done->code-done cov=done review -> accept
+PASS enum research scheduled->code-done cov=verdict recorded -> accept
+PASS enum research running->code-done cov=verdict recorded -> accept
+PASS enum research held->code-done cov=verdict recorded -> accept
+PASS enum research waiting_blender_admission->code-done cov=verdict recorded -> accept
+PASS enum research done->code-done cov=verdict recorded -> accept
+PASS enum research superseded->code-done cov=verdict recorded -> accept
+PASS enum research new->code-done cov=verdict recorded -> accept
+PASS enum research already code-done->code-done cov=verdict recorded -> accept
+PASS enum research scheduled->code-done cov=none -> refuse
+PASS enum research running->code-done cov=none -> refuse
+PASS enum research held->code-done cov=none -> refuse
+PASS enum research waiting_blender_admission->code-done cov=none -> refuse
+PASS enum research done->code-done cov=none -> refuse
+PASS enum research superseded->code-done cov=none -> refuse
+PASS enum research new->code-done cov=none -> refuse
+PASS enum research already code-done->code-done cov=none -> accept
+PASS enum research scheduled->code-done cov=wrong target -> refuse
+PASS enum research running->code-done cov=wrong target -> refuse
+PASS enum research held->code-done cov=wrong target -> refuse
+PASS enum research waiting_blender_admission->code-done cov=wrong target -> refuse
+PASS enum research done->code-done cov=wrong target -> refuse
+PASS enum research superseded->code-done cov=wrong target -> refuse
+PASS enum research new->code-done cov=wrong target -> refuse
+PASS enum research already code-done->code-done cov=wrong target -> accept
+PASS enum research scheduled->code-done cov=malformed reviews -> refuse
+PASS enum research running->code-done cov=malformed reviews -> refuse
+PASS enum research held->code-done cov=malformed reviews -> refuse
+PASS enum research waiting_blender_admission->code-done cov=malformed reviews -> refuse
+PASS enum research done->code-done cov=malformed reviews -> refuse
+PASS enum research superseded->code-done cov=malformed reviews -> refuse
+PASS enum research new->code-done cov=malformed reviews -> refuse
+PASS enum research already code-done->code-done cov=malformed reviews -> accept
+PASS enum review scheduled->code-done cov=scheduled review -> accept
+PASS enum review running->code-done cov=scheduled review -> accept
+PASS enum review held->code-done cov=scheduled review -> accept
+PASS enum review waiting_blender_admission->code-done cov=scheduled review -> accept
+PASS enum review done->code-done cov=scheduled review -> accept
+PASS enum review superseded->code-done cov=scheduled review -> accept
+PASS enum review new->code-done cov=scheduled review -> accept
+PASS enum review already code-done->code-done cov=scheduled review -> accept
+PASS enum review scheduled->code-done cov=running review -> accept
+PASS enum review running->code-done cov=running review -> accept
+PASS enum review held->code-done cov=running review -> accept
+PASS enum review waiting_blender_admission->code-done cov=running review -> accept
+PASS enum review done->code-done cov=running review -> accept
+PASS enum review superseded->code-done cov=running review -> accept
+PASS enum review new->code-done cov=running review -> accept
+PASS enum review already code-done->code-done cov=running review -> accept
+PASS enum review scheduled->code-done cov=done review -> accept
+PASS enum review running->code-done cov=done review -> accept
+PASS enum review held->code-done cov=done review -> accept
+PASS enum review waiting_blender_admission->code-done cov=done review -> accept
+PASS enum review done->code-done cov=done review -> accept
+PASS enum review superseded->code-done cov=done review -> accept
+PASS enum review new->code-done cov=done review -> accept
+PASS enum review already code-done->code-done cov=done review -> accept
+PASS enum review scheduled->code-done cov=verdict recorded -> accept
+PASS enum review running->code-done cov=verdict recorded -> accept
+PASS enum review held->code-done cov=verdict recorded -> accept
+PASS enum review waiting_blender_admission->code-done cov=verdict recorded -> accept
+PASS enum review done->code-done cov=verdict recorded -> accept
+PASS enum review superseded->code-done cov=verdict recorded -> accept
+PASS enum review new->code-done cov=verdict recorded -> accept
+PASS enum review already code-done->code-done cov=verdict recorded -> accept
+PASS enum review scheduled->code-done cov=none -> accept
+PASS enum review running->code-done cov=none -> accept
+PASS enum review held->code-done cov=none -> accept
+PASS enum review waiting_blender_admission->code-done cov=none -> accept
+PASS enum review done->code-done cov=none -> accept
+PASS enum review superseded->code-done cov=none -> accept
+PASS enum review new->code-done cov=none -> accept
+PASS enum review already code-done->code-done cov=none -> accept
+PASS enum review scheduled->code-done cov=wrong target -> accept
+PASS enum review running->code-done cov=wrong target -> accept
+PASS enum review held->code-done cov=wrong target -> accept
+PASS enum review waiting_blender_admission->code-done cov=wrong target -> accept
+PASS enum review done->code-done cov=wrong target -> accept
+PASS enum review superseded->code-done cov=wrong target -> accept
+PASS enum review new->code-done cov=wrong target -> accept
+PASS enum review already code-done->code-done cov=wrong target -> accept
+PASS enum review scheduled->code-done cov=malformed reviews -> accept
+PASS enum review running->code-done cov=malformed reviews -> accept
+PASS enum review held->code-done cov=malformed reviews -> accept
+PASS enum review waiting_blender_admission->code-done cov=malformed reviews -> accept
+PASS enum review done->code-done cov=malformed reviews -> accept
+PASS enum review superseded->code-done cov=malformed reviews -> accept
+PASS enum review new->code-done cov=malformed reviews -> accept
+PASS enum review already code-done->code-done cov=malformed reviews -> accept
+PASS enum ops scheduled->code-done cov=scheduled review -> accept
+PASS enum ops running->code-done cov=scheduled review -> accept
+PASS enum ops held->code-done cov=scheduled review -> accept
+PASS enum ops waiting_blender_admission->code-done cov=scheduled review -> accept
+PASS enum ops done->code-done cov=scheduled review -> accept
+PASS enum ops superseded->code-done cov=scheduled review -> accept
+PASS enum ops new->code-done cov=scheduled review -> accept
+PASS enum ops already code-done->code-done cov=scheduled review -> accept
+PASS enum ops scheduled->code-done cov=running review -> accept
+PASS enum ops running->code-done cov=running review -> accept
+PASS enum ops held->code-done cov=running review -> accept
+PASS enum ops waiting_blender_admission->code-done cov=running review -> accept
+PASS enum ops done->code-done cov=running review -> accept
+PASS enum ops superseded->code-done cov=running review -> accept
+PASS enum ops new->code-done cov=running review -> accept
+PASS enum ops already code-done->code-done cov=running review -> accept
+PASS enum ops scheduled->code-done cov=done review -> accept
+PASS enum ops running->code-done cov=done review -> accept
+PASS enum ops held->code-done cov=done review -> accept
+PASS enum ops waiting_blender_admission->code-done cov=done review -> accept
+PASS enum ops done->code-done cov=done review -> accept
+PASS enum ops superseded->code-done cov=done review -> accept
+PASS enum ops new->code-done cov=done review -> accept
+PASS enum ops already code-done->code-done cov=done review -> accept
+PASS enum ops scheduled->code-done cov=verdict recorded -> accept
+PASS enum ops running->code-done cov=verdict recorded -> accept
+PASS enum ops held->code-done cov=verdict recorded -> accept
+PASS enum ops waiting_blender_admission->code-done cov=verdict recorded -> accept
+PASS enum ops done->code-done cov=verdict recorded -> accept
+PASS enum ops superseded->code-done cov=verdict recorded -> accept
+PASS enum ops new->code-done cov=verdict recorded -> accept
+PASS enum ops already code-done->code-done cov=verdict recorded -> accept
+PASS enum ops scheduled->code-done cov=none -> accept
+PASS enum ops running->code-done cov=none -> accept
+PASS enum ops held->code-done cov=none -> accept
+PASS enum ops waiting_blender_admission->code-done cov=none -> accept
+PASS enum ops done->code-done cov=none -> accept
+PASS enum ops superseded->code-done cov=none -> accept
+PASS enum ops new->code-done cov=none -> accept
+PASS enum ops already code-done->code-done cov=none -> accept
+PASS enum ops scheduled->code-done cov=wrong target -> accept
+PASS enum ops running->code-done cov=wrong target -> accept
+PASS enum ops held->code-done cov=wrong target -> accept
+PASS enum ops waiting_blender_admission->code-done cov=wrong target -> accept
+PASS enum ops done->code-done cov=wrong target -> accept
+PASS enum ops superseded->code-done cov=wrong target -> accept
+PASS enum ops new->code-done cov=wrong target -> accept
+PASS enum ops already code-done->code-done cov=wrong target -> accept
+PASS enum ops scheduled->code-done cov=malformed reviews -> accept
+PASS enum ops running->code-done cov=malformed reviews -> accept
+PASS enum ops held->code-done cov=malformed reviews -> accept
+PASS enum ops waiting_blender_admission->code-done cov=malformed reviews -> accept
+PASS enum ops done->code-done cov=malformed reviews -> accept
+PASS enum ops superseded->code-done cov=malformed reviews -> accept
+PASS enum ops new->code-done cov=malformed reviews -> accept
+PASS enum ops already code-done->code-done cov=malformed reviews -> accept
+PASS enum research+build scheduled->code-done cov=scheduled review -> accept
+PASS enum research+build running->code-done cov=scheduled review -> accept
+PASS enum research+build held->code-done cov=scheduled review -> accept
+PASS enum research+build waiting_blender_admission->code-done cov=scheduled review -> accept
+PASS enum research+build done->code-done cov=scheduled review -> accept
+PASS enum research+build superseded->code-done cov=scheduled review -> accept
+PASS enum research+build new->code-done cov=scheduled review -> accept
+PASS enum research+build already code-done->code-done cov=scheduled review -> accept
+PASS enum research+build scheduled->code-done cov=running review -> accept
+PASS enum research+build running->code-done cov=running review -> accept
+PASS enum research+build held->code-done cov=running review -> accept
+PASS enum research+build waiting_blender_admission->code-done cov=running review -> accept
+PASS enum research+build done->code-done cov=running review -> accept
+PASS enum research+build superseded->code-done cov=running review -> accept
+PASS enum research+build new->code-done cov=running review -> accept
+PASS enum research+build already code-done->code-done cov=running review -> accept
+PASS enum research+build scheduled->code-done cov=done review -> refuse
+PASS enum research+build running->code-done cov=done review -> refuse
+PASS enum research+build held->code-done cov=done review -> refuse
+PASS enum research+build waiting_blender_admission->code-done cov=done review -> refuse
+PASS enum research+build done->code-done cov=done review -> refuse
+PASS enum research+build superseded->code-done cov=done review -> refuse
+PASS enum research+build new->code-done cov=done review -> refuse
+PASS enum research+build already code-done->code-done cov=done review -> accept
+PASS enum research+build scheduled->code-done cov=verdict recorded -> accept
+PASS enum research+build running->code-done cov=verdict recorded -> accept
+PASS enum research+build held->code-done cov=verdict recorded -> accept
+PASS enum research+build waiting_blender_admission->code-done cov=verdict recorded -> accept
+PASS enum research+build done->code-done cov=verdict recorded -> accept
+PASS enum research+build superseded->code-done cov=verdict recorded -> accept
+PASS enum research+build new->code-done cov=verdict recorded -> accept
+PASS enum research+build already code-done->code-done cov=verdict recorded -> accept
+PASS enum research+build scheduled->code-done cov=none -> refuse
+PASS enum research+build running->code-done cov=none -> refuse
+PASS enum research+build held->code-done cov=none -> refuse
+PASS enum research+build waiting_blender_admission->code-done cov=none -> refuse
+PASS enum research+build done->code-done cov=none -> refuse
+PASS enum research+build superseded->code-done cov=none -> refuse
+PASS enum research+build new->code-done cov=none -> refuse
+PASS enum research+build already code-done->code-done cov=none -> accept
+PASS enum research+build scheduled->code-done cov=wrong target -> refuse
+PASS enum research+build running->code-done cov=wrong target -> refuse
+PASS enum research+build held->code-done cov=wrong target -> refuse
+PASS enum research+build waiting_blender_admission->code-done cov=wrong target -> refuse
+PASS enum research+build done->code-done cov=wrong target -> refuse
+PASS enum research+build superseded->code-done cov=wrong target -> refuse
+PASS enum research+build new->code-done cov=wrong target -> refuse
+PASS enum research+build already code-done->code-done cov=wrong target -> accept
+PASS enum research+build scheduled->code-done cov=malformed reviews -> refuse
+PASS enum research+build running->code-done cov=malformed reviews -> refuse
+PASS enum research+build held->code-done cov=malformed reviews -> refuse
+PASS enum research+build waiting_blender_admission->code-done cov=malformed reviews -> refuse
+PASS enum research+build done->code-done cov=malformed reviews -> refuse
+PASS enum research+build superseded->code-done cov=malformed reviews -> refuse
+PASS enum research+build new->code-done cov=malformed reviews -> refuse
+PASS enum research+build already code-done->code-done cov=malformed reviews -> accept
+enumeration cells: 280
+PASS same-batch scheduled review in update passes
+PASS same-batch scheduled review in add-json passes
+PASS add-json code-done without review refuses
+PASS near miss reviews string refuses by name
+PASS near miss reviews comma-string refuses by name
+PASS near miss padded entry refuses by name
+PASS near miss empty entry beside refuses by name
+PASS near miss None entry beside refuses by name
+PASS near miss review_of only refuses by name
+PASS near miss REV- id, no reviews refuses by name
+PASS near miss held review refuses by name
+PASS near miss superseded review refuses by name
+PASS near miss non-review listing refuses by name
+PASS near miss reviews dict refuses by name
+PASS near miss reviews empty list refuses by name
+PASS near miss reviews missing refuses by name
+PASS verdict empty does not cover
+PASS verdict blank does not cover
+PASS verdict None does not cover
+PASS verdict int does not cover
+PASS verdict list does not cover
+PASS recorded shortcut verdict covers (review happened)
+PASS re-type build->ops entering code-done refuses
+PASS re-type ops->build while code-done uncovered refuses
+PASS re-type build->ops while code-done covered passes
+PASS weakening: delete the review refuses
+PASS weakening: review finishes without verdict refuses
+PASS weakening: review superseded refuses
+PASS weakening: review held refuses
+PASS weakening: name dropped from reviews refuses
+PASS weakening: reviews string-ified refuses
+PASS weakening: malformed entry added refuses
+PASS weakening: re-type target + delete review refuses
+PASS weakening replaced by new scheduled review passes
+PASS review finishes with verdict passes (verdict covers)
+PASS review scheduled->running passes
+PASS covered code-done closes to done passes
+PASS verdict-covered code-done unrelated edit passes
+PASS deleting covered code-done job refuses
+PASS deleting legacy uncovered code-done job refuses
+PASS duplicate job id refuses by name
+PASS non-object job entry refuses by name
+PASS unhashable job id refuses by name, never crashes
+PASS legacy uncovered code-done unrelated edit passes
+PASS legacy uncovered code-done back to running passes
+PASS check names uncovered code-done build/research only
+PASS check names the string-reviews near miss
+PASS live issues == independent recount
+live named: []
+PASS live register validates (history-safe)
+catalogue: {'missing_vs_empty': 40, 'declared_evidence_skipped': 0, 'duplicate_keep_last': 4, 'bool_fraction_as_int': 0, 'nonfinite_value': 0, 'one_side_only': 2, 'proof_not_content_bound': 7, 'enum_and_spelling': 36, 'set_equality_both_ways': 16, 'identity_swap_count_preserving': 3, 'boundary_and_span': 0, 'malformed_mixed_entries': 5, 'timestamp_value': 0, 'matrix_improper': 0, 'tolerance_perturbation': 0, 'wrong_container': 0, 'extent_vs_origin': 0}
+PASS known-bad catalogue assert_all_fail
+
+ALL PASS

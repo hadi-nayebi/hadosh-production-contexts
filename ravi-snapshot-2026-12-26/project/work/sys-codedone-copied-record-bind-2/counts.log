@@ -1,0 +1,5 @@
+probe-before.log PASS 8 FAIL 8
+probe-after.log PASS 16 FAIL 0
+plants-before.log PASS 5 FAIL 3
+plants-after.log PASS 8 FAIL 0
+test-evidence.log PASS 145 FAIL 0

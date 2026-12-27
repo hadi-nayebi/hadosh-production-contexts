@@ -1,0 +1,6 @@
+PASS no judged_dimensions record at all: refused (judged dimensions gate: U9-PROBE-AUDIT: entering code-done without judged_dimensions; record judged_dimensions={"printed": ["<every dimension judge() prints>"],)
+PASS printed dimension neither judged nor named: refused (judged dimensions gate: U9-PROBE-AUDIT: judged_dimensions: judged_dimensions printed dimension 'users' is neither judged nor named unjudged with a reason and co)
+PASS empty judged list: refused (judged dimensions gate: U9-PROBE-AUDIT: judged_dimensions: judged_dimensions.judged is empty; an audit that judges no printed dimension is not code-done)
+PASS all printed judged: accepted (accepted)
+PASS unjudged named with reason and consumer: accepted (accepted)
+PROBE PASS

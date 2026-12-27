@@ -1,0 +1,79 @@
+PASS running shape valid GEN research consumer
+PASS running shape absent
+PASS running shape absent refused by name
+PASS running shape none
+PASS running shape none refused by name
+PASS running shape string
+PASS running shape string refused by name
+PASS running shape list
+PASS running shape list refused by name
+PASS running shape empty object
+PASS running shape empty object refused by name
+PASS running shape unknown field
+PASS running shape unknown field refused by name
+PASS running shape consumer short
+PASS running shape consumer short refused by name
+PASS running shape consumer exactly 11
+PASS running shape consumer exactly 11 refused by name
+PASS running shape consumer padded
+PASS running shape consumer padded refused by name
+PASS running shape consumer nonexistent
+PASS running shape consumer nonexistent refused by name
+PASS running shape consumer self
+PASS running shape consumer self refused by name
+PASS running shape consumer bool
+PASS running shape consumer bool refused by name
+PASS running shape consumer list unhashable
+PASS running shape consumer list unhashable refused by name
+PASS running shape element short
+PASS running shape element short refused by name
+PASS running shape element exactly 11
+PASS running shape element exactly 11 refused by name
+PASS running shape element exactly 12
+PASS running shape element padded short
+PASS running shape element padded short refused by name
+PASS running shape element int
+PASS running shape element int refused by name
+PASS running shape element missing
+PASS running shape element missing refused by name
+PASS consumer build consumer
+PASS consumer publish consumer
+PASS consumer done consumer
+PASS consumer superseded consumer
+PASS consumer review consumer
+PASS consumer audit consumer
+PASS consumer research non-GEN consumer
+PASS consumer ops consumer
+PASS absent film_use scheduled -> running refuses
+PASS valid film_use scheduled -> running passes
+PASS absent film_use held -> running refuses
+PASS valid film_use held -> running passes
+PASS absent film_use waiting_blender_admission -> running refuses
+PASS valid film_use waiting_blender_admission -> running passes
+PASS absent film_use code-done -> running refuses
+PASS valid film_use code-done -> running passes
+PASS absent film_use done -> running refuses
+PASS valid film_use done -> running passes
+PASS absent film_use superseded -> running refuses
+PASS valid film_use superseded -> running passes
+PASS new audit directly running without film_use refuses
+PASS new audit directly running with film_use passes
+PASS absent film_use scheduled -> code-done
+PASS valid film_use scheduled -> code-done
+PASS weakening valid film_use while running refuses
+PASS grandfathered running audit unrelated edit passes
+PASS edited into audit class while running refuses
+PASS consumer deleted in same edit refuses
+PASS consumer finished in same edit refuses
+PASS non-audit research without film_use passes
+PASS system audit without film_use passes
+PASS video build audit without film_use passes
+PASS video review audit without film_use passes
+PASS scheduled registration without film_use stays open
+PASS done audit history unrelated edit passes
+LIVE video research AUDIT total=73 by_status={'done': 73} film_use_present=0 issues=0
+PASS live census recount matches gate census
+PASS no live running/code-done audit lacks film_use
+CATALOGUE shapes=17 surviving={'proof_not_content_bound': ['element data mutated, proof untouched'], 'enum_and_spelling': ["element string -> 'UNIT 4 GEN SPEC FILL FOR THE WORKSPACE FIELDS'", "element string -> ' Unit 4 GEN spec fill for the workspace fields '", "element string -> 'Unit 4 GEN spec fill for the workspace fields+x'"]}
+PASS known-bad catalogue: every mutant killed or named
+ALL PASS fails=0

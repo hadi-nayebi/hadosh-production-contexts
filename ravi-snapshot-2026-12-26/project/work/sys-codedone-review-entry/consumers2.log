@@ -1,0 +1,4 @@
+cpulock: normal waited 18.3s
+test_started_kind_gate.py rc=0 passes=165 ALL PASS
+test_code_done_review_entry.py rc=0 passes=330 ALL PASS
+test_code_done_evidence.py rc=0 passes=80 FAILURES: none

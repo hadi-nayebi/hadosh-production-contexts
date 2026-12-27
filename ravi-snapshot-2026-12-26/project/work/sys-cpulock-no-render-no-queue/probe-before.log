@@ -1,0 +1,14 @@
+cpulock: normal waited 2.4s
+cpulock: normal waited 3.4s
+FAIL no render: step runs beside sibling holder, no queue (rc 125, 0.55s)
+FAIL no render: two sibling steps overlap (4.48s for two 1s sleeps)
+PASS render forced: step queues behind holder, -w honoured (rc 125, 0.56s)
+FAIL SZ_CPULOCK_RENDER=yes refused by name (rc 0)
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/work/sys-cpulock-no-render-no-queue/probe.py", line 146, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/work/sys-cpulock-no-render-no-queue/probe.py", line 91, in main
+    found = cpulock.render_processes(pids=[plant.pid])
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'cpulock' has no attribute 'render_processes'

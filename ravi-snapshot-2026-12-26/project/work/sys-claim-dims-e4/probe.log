@@ -1,0 +1,23 @@
+census section_zero_standards label: True stem: True
+census worker_ops label: False stem: True
+census worker_build label: False stem: True
+census section_zero_unit_upgrade label: False stem: True
+census worker_ops auto-derived labels: ['DO NOW:', 'MONITOR HEALTH:', 'WAITING ON HADI:']
+PASS worker_ops carries no RENDER POLICY: label (consolidated home) ['DO NOW:', 'MONITOR HEALTH:', 'WAITING ON HADI:']
+old problem: G2 points for 'DO NOW:' differ from grep: missing ['workspace/custom-skills/worker_ops/SKILL.md', 'workspace/goals/section-zero-blender-film/hidden_files/ops/REV-DASH-V2.md', 'workspace/goals/section-
+old problem: G2 points for 'MONITOR HEALTH:' differ from grep: missing ['workspace/custom-skills/worker_ops/SKILL.md', 'workspace/goals/section-zero-blender-film/hidden_files/ops/SKILLS-RIGHT-WAY-AUDIT.md', 'works
+old problem: G2 points for 'WAITING ON HADI:' differ from grep: missing ['workspace/custom-skills/worker_ops/SKILL.md', 'workspace/goals/section-zero-blender-film/hidden_files/ops/REV-ROLES-FIX.md', 'workspace/goa
+old problem: points key 'RENDER POLICY:' is not a derived or declared edit prefix
+PASS old manifest: no problem forces worker_build+unit_upgrade ["G2 points for 'DO NOW:' differ from grep: missing ['workspace/custom-skills/worker_ops/SKILL.md', 'workspace/goals/section-zero-blender-film/hidden_files/ops/REV-DASH-V2.md', 'workspace/goals/section-zero-blender-film/hidden_files/ops/REV
+PASS old manifest: points key orphaned by name ["G2 points for 'DO NOW:' differ from grep: missing ['workspace/custom-skills/worker_ops/SKILL.md', 'workspace/goals/section-zero-blender-film/hidden_files/ops/REV-DASH-V2.md', 'workspace/goals/section-zero-blender-film/hidden_files/ops/REV
+PASS old manifest: DO NOW: auto-derived and differs from grep ["G2 points for 'DO NOW:' differ from grep: missing ['workspace/custom-skills/worker_ops/SKILL.md', 'workspace/goals/section-zero-blender-film/hidden_files/ops/REV-DASH-V2.md', 'workspace/goals/section-zero-blender-film/hidden_files/ops/REV
+new problem: G2 points for 'DO NOW:' differ from grep: missing ['workspace/custom-skills/worker_ops/SKILL.md', 'workspace/goals/section-zero-blender-film/hidden_files/ops/REV-DASH-V2.md', 'workspace/goals/section-
+new problem: G2 points for 'MONITOR HEALTH:' differ from grep: missing ['workspace/custom-skills/worker_ops/SKILL.md', 'workspace/goals/section-zero-blender-film/hidden_files/ops/SKILLS-RIGHT-WAY-AUDIT.md', 'works
+new problem: G2 points for 'WAITING ON HADI:' differ from grep: missing ['workspace/custom-skills/worker_ops/SKILL.md', 'workspace/goals/section-zero-blender-film/hidden_files/ops/REV-ROLES-FIX.md', 'workspace/goa
+new problem: G2 points for 'RENDER POLICY' differ from grep: missing ['workspace/custom-skills/blender_film_atomic_changes/SKILL.md', 'workspace/custom-skills/section_zero_unit_upgrade/SKILL.md', 'workspace/custom
+PASS new manifest: missed pointer skills forced by name ["G2 points for 'DO NOW:' differ from grep: missing ['workspace/custom-skills/worker_ops/SKILL.md', 'workspace/goals/section-zero-blender-film/hidden_files/ops/REV-DASH-V2.md', 'workspace/goals/section-zero-blender-film/hidden_files/ops/REV
+census RENDER POLICY grep hits: 29
+PASS complete points list: no RENDER POLICY differ problem ["G2 points for 'DO NOW:' differ from grep: missing ['workspace/custom-skills/worker_ops/SKILL.md', 'workspace/goals/section-zero-blender-film/hidden_files/ops/REV-DASH-V2.md', 'workspace/goals/section-zero-blender-film/hidden_files/ops/REV
+PASS absent declared prefix refused by name ["G2 points for 'DO NOW:' differ from grep: missing ['workspace/custom-skills/worker_ops/SKILL.md', 'workspace/goals/section-zero-blender-film/hidden_files/ops/REV-DASH-V2.md', 'workspace/goals/section-zero-blender-film/hidden_files/ops/REV
+PASS too-short declared prefix refused by name ["G2 points for 'DO NOW:' differ from grep: missing ['workspace/custom-skills/worker_ops/SKILL.md', 'workspace/goals/section-zero-blender-film/hidden_files/ops/REV-DASH-V2.md', 'workspace/goals/section-zero-blender-film/hidden_files/ops/REV
+ALL PASS

@@ -1,0 +1,7994 @@
+{
+ "_status": "filled U3-SPEC-FILL Dec 25 2026 from accepted v6 dump (check_dump PASS, 4084 frames); owned TODO rows name their job",
+ "job": "U3-SPEC",
+ "method": "Absent = keyed Constant hide_render (asset_place.add_presence), never scale ~0 (1e-4/1e-5)",
+ "builder_call": "kit.asset_place.add_presence(obj, runs)  # CONSTANT hide_render keys",
+ "objects": {
+  "01 | enamel": {
+   "runs": [
+    [
+     2951,
+     2970
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "03.03   /   Place the boats • origin": {
+   "runs": [
+    [
+     195,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "[8] | enamel": {
+   "runs": [
+    [
+     1,
+     16
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Accent | canoe": {
+   "runs": [
+    [
+     1918,
+     1968
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Accent | galleon": {
+   "runs": [
+    [
+     751,
+     791
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Accent | galleon.001": {
+   "runs": [
+    [
+     1226,
+     1289
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Accent | kayak": {
+   "runs": [
+    [
+     1918,
+     1968
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Accent | runabout": {
+   "runs": [
+    [
+     1254,
+     1289
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Accent | yacht": {
+   "runs": [
+    [
+     782,
+     814
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Accent | yacht.001": {
+   "runs": [
+    [
+     979,
+     1012
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Accent | yacht.002": {
+   "runs": [
+    [
+     1221,
+     1289
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Accent | yacht.003": {
+   "runs": [
+    [
+     1979,
+     2148
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Arrowhead": {
+   "runs": [
+    [
+     451,
+     555
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Arrowhead.001": {
+   "runs": [
+    [
+     573,
+     641
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Arrowhead.002": {
+   "runs": [
+    [
+     1376,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Arrowhead.003": {
+   "runs": [
+    [
+     1394,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Arrowhead.004": {
+   "runs": [
+    [
+     1412,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Arrowhead.005": {
+   "runs": [
+    [
+     1890,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Arrowhead.006": {
+   "runs": [
+    [
+     1899,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Arrowhead.007": {
+   "runs": [
+    [
+     2500,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Arrowhead.008": {
+   "runs": [
+    [
+     2510,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Arrowhead.009": {
+   "runs": [
+    [
+     2520,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Arrowhead.010": {
+   "runs": [
+    [
+     2530,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Arrowhead.011": {
+   "runs": [
+    [
+     2540,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Arrowhead.012": {
+   "runs": [
+    [
+     2550,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Arrowhead.013": {
+   "runs": [
+    [
+     2560,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "B016 | Walnut cover": {
+   "runs": [
+    [
+     1,
+     112
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "B017 | Era ticket": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "B017 | Era ticket.001": {
+   "runs": [
+    [
+     351,
+     593
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B019 | Order key 1": {
+   "runs": [
+    [
+     1,
+     103
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "B019 | Order key 2": {
+   "runs": [
+    [
+     1,
+     103
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "B019 | Order key 3": {
+   "runs": [
+    [
+     1,
+     103
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "B019 | Order register": {
+   "runs": [
+    [
+     1,
+     103
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "B019 | Read 1": {
+   "runs": [
+    [
+     1,
+     103
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "B019 | Read 2": {
+   "runs": [
+    [
+     1,
+     103
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "B019 | Read 3": {
+   "runs": [
+    [
+     1,
+     103
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "B020 | Era bookmark": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "B020 | Keep size": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "B020 | Other words": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "B021 | Comma": {
+   "runs": [
+    [
+     27,
+     191
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "B021 | Enamel": {
+   "runs": [
+    [
+     17,
+     191
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "B021 | first coordinate": {
+   "runs": [
+    [
+     1,
+     16
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "B021 | Galleon pair": {
+   "runs": [
+    [
+     17,
+     191
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "B021 | New slot": {
+   "runs": [
+    [
+     33,
+     191
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "B021 | Shelf canoe": {
+   "runs": [
+    [
+     126,
+     194
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "B021 | Shelf canoe.001": {
+   "runs": [
+    [
+     195,
+     216
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B021 | Shelf galleon": {
+   "runs": [
+    [
+     126,
+     194
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "B021 | Shelf galleon.001": {
+   "runs": [
+    [
+     195,
+     195
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B021 | Shelf yacht": {
+   "runs": [
+    [
+     126,
+     194
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "B021 | Shelf yacht.001": {
+   "runs": [
+    [
+     195,
+     222
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B022 | Boat canoe": {
+   "runs": [
+    [
+     126,
+     194
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "B022 | Boat canoe.001": {
+   "runs": [
+    [
+     195,
+     216
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B022 | Boat galleon": {
+   "runs": [
+    [
+     126,
+     194
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "B022 | Boat galleon.001": {
+   "runs": [
+    [
+     195,
+     195
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B022 | Boat galleon.002": {
+   "runs": [
+    [
+     196,
+     2459
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B022 | Boat runabout": {
+   "runs": [
+    [
+     875,
+     2459
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B022 | Boat yacht": {
+   "runs": [
+    [
+     126,
+     194
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "B022 | Boat yacht.001": {
+   "runs": [
+    [
+     195,
+     222
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B022 | Boat yacht.002": {
+   "runs": [
+    [
+     662,
+     2459
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B022 | Label galleon": {
+   "runs": [
+    [
+     203,
+     2469
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B022 | Label runabout": {
+   "runs": [
+    [
+     874,
+     2469
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B022 | Label yacht": {
+   "runs": [
+    [
+     668,
+     2469
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B022 | Larger boats": {
+   "runs": [
+    [
+     245,
+     342
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B022 | Pin canoe": {
+   "runs": [
+    [
+     126,
+     194
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "B022 | Pin canoe.001": {
+   "runs": [
+    [
+     195,
+     216
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B022 | Pin canoe.002": {
+   "runs": [
+    [
+     1681,
+     2489
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "B022 | Pin galleon": {
+   "runs": [
+    [
+     126,
+     194
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "B022 | Pin galleon.001": {
+   "runs": [
+    [
+     195,
+     195
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B022 | Pin galleon.002": {
+   "runs": [
+    [
+     196,
+     2489
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B022 | Pin kayak": {
+   "runs": [
+    [
+     1705,
+     2489
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "B022 | Pin runabout": {
+   "runs": [
+    [
+     875,
+     2489
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B022 | Pin yacht": {
+   "runs": [
+    [
+     126,
+     194
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "B022 | Pin yacht.001": {
+   "runs": [
+    [
+     195,
+     222
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B022 | Pin yacht.002": {
+   "runs": [
+    [
+     662,
+     2489
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B022 | Same width": {
+   "runs": [
+    [
+     356,
+     674
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B022 | Same width.001": {
+   "runs": [
+    [
+     356,
+     674
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B022 | Selected position": {
+   "runs": [
+    [
+     270,
+     349
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B022 | Stud": {
+   "runs": [
+    [
+     130,
+     194
+    ]
+   ],
+   "group": "u3_props:B021 | hull"
+  },
+  "B022 | Stud.001": {
+   "runs": [
+    [
+     130,
+     194
+    ]
+   ],
+   "group": "u3_props:B021 | hull"
+  },
+  "B022 | Stud.002": {
+   "runs": [
+    [
+     130,
+     194
+    ]
+   ],
+   "group": "u3_props:B021 | hull"
+  },
+  "B022 | Stud.003": {
+   "runs": [
+    [
+     195,
+     216
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B022 | Stud.004": {
+   "runs": [
+    [
+     195,
+     222
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B022 | Stud.005": {
+   "runs": [
+    [
+     195,
+     195
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B022 | Stud.006": {
+   "runs": [
+    [
+     196,
+     2459
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B022 | Stud.007": {
+   "runs": [
+    [
+     662,
+     2459
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B022 | Stud.008": {
+   "runs": [
+    [
+     875,
+     2459
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B023 | Earlier": {
+   "runs": [
+    [
+     450,
+     572
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B023 | Read history": {
+   "runs": [
+    [
+     451,
+     555
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B023 | Read history.001": {
+   "runs": [
+    [
+     573,
+     641
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B023 | Recent": {
+   "runs": [
+    [
+     572,
+     658
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B023 | Wash": {
+   "runs": [
+    [
+     450,
+     572
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B023 | Wash.001": {
+   "runs": [
+    [
+     572,
+     658
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B024 | Match": {
+   "runs": [
+    [
+     750,
+     1243
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B024 | Match.001": {
+   "runs": [
+    [
+     750,
+     1243
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B024 | Match.002": {
+   "runs": [
+    [
+     750,
+     1243
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B024 | Match.003": {
+   "runs": [
+    [
+     750,
+     1243
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B024 | Match.004": {
+   "runs": [
+    [
+     750,
+     1243
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B024 | Match.005": {
+   "runs": [
+    [
+     750,
+     1243
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B024 | Match.006": {
+   "runs": [
+    [
+     750,
+     1243
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B024 | Match.007": {
+   "runs": [
+    [
+     750,
+     1243
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B024 | Match.008": {
+   "runs": [
+    [
+     750,
+     1243
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B024 | Match.009": {
+   "runs": [
+    [
+     750,
+     1243
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B024 | Match.010": {
+   "runs": [
+    [
+     750,
+     1243
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B024 | Match.011": {
+   "runs": [
+    [
+     750,
+     1243
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B024 | Shared size": {
+   "runs": [
+    [
+     750,
+     1243
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B025 | Match": {
+   "runs": [
+    [
+     964,
+     1271
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B025 | Match.001": {
+   "runs": [
+    [
+     964,
+     1271
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B025 | Match.002": {
+   "runs": [
+    [
+     964,
+     1271
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B025 | Match.003": {
+   "runs": [
+    [
+     964,
+     1271
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B025 | Match.004": {
+   "runs": [
+    [
+     964,
+     1271
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B025 | Match.005": {
+   "runs": [
+    [
+     964,
+     1271
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B025 | Match.006": {
+   "runs": [
+    [
+     964,
+     1271
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B025 | Match.007": {
+   "runs": [
+    [
+     964,
+     1271
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B025 | Match.008": {
+   "runs": [
+    [
+     964,
+     1271
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B025 | Match.009": {
+   "runs": [
+    [
+     964,
+     1271
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B025 | Match.010": {
+   "runs": [
+    [
+     964,
+     1271
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B025 | Match.011": {
+   "runs": [
+    [
+     964,
+     1271
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B025 | Match.012": {
+   "runs": [
+    [
+     964,
+     1271
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B025 | Match.013": {
+   "runs": [
+    [
+     964,
+     1271
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B025 | Match.014": {
+   "runs": [
+    [
+     964,
+     1271
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B025 | Match.015": {
+   "runs": [
+    [
+     964,
+     1271
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B025 | Match.016": {
+   "runs": [
+    [
+     964,
+     1271
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B025 | Match.017": {
+   "runs": [
+    [
+     964,
+     1271
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B025 | Match.018": {
+   "runs": [
+    [
+     964,
+     1271
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B025 | Match.019": {
+   "runs": [
+    [
+     964,
+     1271
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B025 | Match.020": {
+   "runs": [
+    [
+     964,
+     1271
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B025 | Match.021": {
+   "runs": [
+    [
+     964,
+     1271
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B025 | Match.022": {
+   "runs": [
+    [
+     964,
+     1271
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B025 | Match.023": {
+   "runs": [
+    [
+     964,
+     1271
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B025 | Same era": {
+   "runs": [
+    [
+     964,
+     1271
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B026 | Equal History": {
+   "runs": [
+    [
+     1246,
+     1301
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B026 | Equal Size": {
+   "runs": [
+    [
+     1218,
+     1301
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B026 | Shorter projection": {
+   "runs": [
+    [
+     1106,
+     1189
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B026 | Size alone": {
+   "runs": [
+    [
+     1097,
+     1187
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "B027 | Compass cap": {
+   "runs": [
+    [
+     1345,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "B028 | Boat canoe": {
+   "runs": [
+    [
+     1683,
+     2477
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "B028 | Boat kayak": {
+   "runs": [
+    [
+     1707,
+     2477
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "B033": {
+   "runs": [
+    [
+     2951,
+     2970
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "B033 | Photograph": {
+   "runs": [
+    [
+     2977,
+     3046
+    ]
+   ],
+   "group": "u3_props:Scene Collection"
+  },
+  "B034 | houseboat": {
+   "runs": [
+    [
+     3246,
+     3643
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "B034 | speedboat": {
+   "runs": [
+    [
+     3274,
+     3643
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "B035 | Copper line": {
+   "runs": [
+    [
+     2570,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "B035 | Speedboat coordinates": {
+   "runs": [
+    [
+     3656,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "B035 | Tether": {
+   "runs": [
+    [
+     2570,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Bookmark | stitch": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Bookmark | stitch.001": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Bookmark | tail": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Canoe | Cut board": {
+   "runs": [
+    [
+     1,
+     146
+    ]
+   ],
+   "group": "u3_props:B021 | paper"
+  },
+  "CANOE | enamel": {
+   "runs": [
+    [
+     1681,
+     2487
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Canoe | Painted cedar and thwarts": {
+   "runs": [
+    [
+     1,
+     146
+    ]
+   ],
+   "group": "u3_props:B021 | paper"
+  },
+  "Caption | canoe": {
+   "runs": [
+    [
+     1681,
+     2487
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Caption | galleon": {
+   "runs": [
+    [
+     203,
+     2469
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Caption | kayak": {
+   "runs": [
+    [
+     1701,
+     2487
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Caption | runabout": {
+   "runs": [
+    [
+     874,
+     2469
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Caption | yacht": {
+   "runs": [
+    [
+     668,
+     2469
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Clay | canoe": {
+   "runs": [
+    [
+     1,
+     87
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Clay | galleon": {
+   "runs": [
+    [
+     1,
+     93
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Clay | yacht": {
+   "runs": [
+    [
+     1,
+     91
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Clip | brass": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Clip | brass.001": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Clip | brass.002": {
+   "runs": [
+    [
+     351,
+     593
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Clip | brass.003": {
+   "runs": [
+    [
+     351,
+     593
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Common scale": {
+   "runs": [
+    [
+     1097,
+     1187
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Compass | rolled pin": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Compass | rolled pin.001": {
+   "runs": [
+    [
+     351,
+     593
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Coordinates | 2": {
+   "runs": [
+    [
+     3656,
+     3765
+    ],
+    [
+     3833,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Coordinates | 4": {
+   "runs": [
+    [
+     3766,
+     3832
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Coordinates | 6": {
+   "runs": [
+    [
+     3656,
+     3725
+    ],
+    [
+     3833,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Coordinates | 7": {
+   "runs": [
+    [
+     3726,
+     3832
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Coordinates | ink": {
+   "runs": [
+    [
+     3656,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "EARLIER | enamel": {
+   "runs": [
+    [
+     452,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Era | compass": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Era | compass.001": {
+   "runs": [
+    [
+     351,
+     593
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Era | concertina": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Era | concertina.001": {
+   "runs": [
+    [
+     351,
+     593
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Era | deckled edge": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Era | deckled edge.001": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Era | deckled edge.002": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Era | deckled edge.003": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Era | deckled edge.004": {
+   "runs": [
+    [
+     351,
+     593
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Era | deckled edge.005": {
+   "runs": [
+    [
+     351,
+     593
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Era | deckled edge.006": {
+   "runs": [
+    [
+     351,
+     593
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Era | deckled edge.007": {
+   "runs": [
+    [
+     351,
+     593
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Face | canoe": {
+   "runs": [
+    [
+     1,
+     87
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Face | galleon": {
+   "runs": [
+    [
+     1,
+     93
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Face | yacht": {
+   "runs": [
+    [
+     1,
+     91
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Flash": {
+   "runs": [
+    [
+     2965,
+     2976
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Fleet | Canoe": {
+   "runs": [
+    [
+     126,
+     194
+    ]
+   ],
+   "group": "u3_props:B021 | hull"
+  },
+  "Fleet | Canoe.001": {
+   "runs": [
+    [
+     195,
+     216
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Fleet | Canoe.002": {
+   "runs": [
+    [
+     1683,
+     2477
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Fleet | Galleon": {
+   "runs": [
+    [
+     126,
+     194
+    ]
+   ],
+   "group": "u3_props:B021 | hull"
+  },
+  "Fleet | Galleon.001": {
+   "runs": [
+    [
+     195,
+     195
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Fleet | Galleon.002": {
+   "runs": [
+    [
+     196,
+     2459
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Fleet | Houseboat": {
+   "runs": [
+    [
+     3246,
+     3643
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Fleet | Kayak": {
+   "runs": [
+    [
+     1707,
+     2477
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Fleet | Runabout": {
+   "runs": [
+    [
+     875,
+     2459
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Fleet | Speedboat": {
+   "runs": [
+    [
+     3274,
+     3643
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Fleet | Yacht": {
+   "runs": [
+    [
+     126,
+     194
+    ]
+   ],
+   "group": "u3_props:B021 | hull"
+  },
+  "Fleet | Yacht.001": {
+   "runs": [
+    [
+     195,
+     222
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Fleet | Yacht.002": {
+   "runs": [
+    [
+     662,
+     2459
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Focus ring": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Focus ring.001": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Focus ring.002": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Focus ring.003": {
+   "runs": [
+    [
+     351,
+     593
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Focus ring.004": {
+   "runs": [
+    [
+     270,
+     349
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Focus ring.005": {
+   "runs": [
+    [
+     751,
+     791
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Focus ring.006": {
+   "runs": [
+    [
+     782,
+     814
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Focus ring.007": {
+   "runs": [
+    [
+     979,
+     1012
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Focus ring.008": {
+   "runs": [
+    [
+     1226,
+     1289
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Focus ring.009": {
+   "runs": [
+    [
+     1254,
+     1289
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Focus ring.010": {
+   "runs": [
+    [
+     1221,
+     1289
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Focus ring.011": {
+   "runs": [
+    [
+     1918,
+     1968
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Focus ring.012": {
+   "runs": [
+    [
+     1918,
+     1968
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Focus ring.013": {
+   "runs": [
+    [
+     1979,
+     2148
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Folio | key": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Folio | oak": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Galleon | Cut board": {
+   "runs": [
+    [
+     1,
+     146
+    ]
+   ],
+   "group": "u3_props:B021 | paper"
+  },
+  "GALLEON | enamel": {
+   "runs": [
+    [
+     203,
+     2469
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Galleon | Ocean enamel and brass gunports": {
+   "runs": [
+    [
+     1,
+     146
+    ]
+   ],
+   "group": "u3_props:B021 | paper"
+  },
+  "Galleon | Rigging and square sails": {
+   "runs": [
+    [
+     1,
+     146
+    ]
+   ],
+   "group": "u3_props:B021 | paper"
+  },
+  "Glaze | canoe": {
+   "runs": [
+    [
+     2489,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Glaze | carrack": {
+   "runs": [
+    [
+     2533,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Glaze | coracle": {
+   "runs": [
+    [
+     2503,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Glaze | galleon": {
+   "runs": [
+    [
+     2471,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Glaze | houseboat": {
+   "runs": [
+    [
+     2553,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Glaze | hovercraft": {
+   "runs": [
+    [
+     2543,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Glaze | kayak": {
+   "runs": [
+    [
+     2489,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Glaze | longship": {
+   "runs": [
+    [
+     2513,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Glaze | runabout": {
+   "runs": [
+    [
+     2471,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Glaze | speedboat": {
+   "runs": [
+    [
+     2563,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Glaze | trireme": {
+   "runs": [
+    [
+     2523,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Glaze | yacht": {
+   "runs": [
+    [
+     2471,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Grid • divisions": {
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Head | canoe": {
+   "runs": [
+    [
+     1890,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Head | carrack": {
+   "runs": [
+    [
+     2530,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Head | coracle": {
+   "runs": [
+    [
+     2500,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Head | galleon": {
+   "runs": [
+    [
+     1376,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Head | houseboat": {
+   "runs": [
+    [
+     2550,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Head | hovercraft": {
+   "runs": [
+    [
+     2540,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Head | kayak": {
+   "runs": [
+    [
+     1899,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Head | longship": {
+   "runs": [
+    [
+     2510,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Head | runabout": {
+   "runs": [
+    [
+     1412,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Head | speedboat": {
+   "runs": [
+    [
+     2560,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Head | trireme": {
+   "runs": [
+    [
+     2520,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Head | yacht": {
+   "runs": [
+    [
+     1394,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "History axis": {
+   "runs": [
+    [
+     108,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "History column": {
+   "runs": [
+    [
+     356,
+     674
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "History column.001": {
+   "runs": [
+    [
+     356,
+     674
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "History column.002": {
+   "runs": [
+    [
+     356,
+     674
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "History column.003": {
+   "runs": [
+    [
+     356,
+     674
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "History column.004": {
+   "runs": [
+    [
+     356,
+     674
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "History column.005": {
+   "runs": [
+    [
+     356,
+     674
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "History column.006": {
+   "runs": [
+    [
+     356,
+     674
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "History column.007": {
+   "runs": [
+    [
+     356,
+     674
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "History column.008": {
+   "runs": [
+    [
+     356,
+     674
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "History column.009": {
+   "runs": [
+    [
+     356,
+     674
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "History column.010": {
+   "runs": [
+    [
+     356,
+     674
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "History column.011": {
+   "runs": [
+    [
+     356,
+     674
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "History column.012": {
+   "runs": [
+    [
+     356,
+     674
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "History column.013": {
+   "runs": [
+    [
+     356,
+     674
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "History column.014": {
+   "runs": [
+    [
+     356,
+     674
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "History column.015": {
+   "runs": [
+    [
+     356,
+     674
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "History cue": {
+   "runs": [
+    [
+     451,
+     555
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "History cue.001": {
+   "runs": [
+    [
+     573,
+     641
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "History division": {
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "History division.001": {
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "History division.002": {
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "History division.003": {
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "History division.004": {
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "History division.005": {
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "History division.006": {
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "History division.007": {
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "History division.008": {
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "History division.009": {
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Ink | ,": {
+   "runs": [
+    [
+     27,
+     191
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Ink | ,.001": {
+   "runs": [
+    [
+     3656,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Ink | 01": {
+   "runs": [
+    [
+     2951,
+     2970
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Ink | 2": {
+   "runs": [
+    [
+     3656,
+     3765
+    ],
+    [
+     3833,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Ink | 4": {
+   "runs": [
+    [
+     3766,
+     3832
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Ink | 6": {
+   "runs": [
+    [
+     3656,
+     3725
+    ],
+    [
+     3833,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Ink | 7": {
+   "runs": [
+    [
+     3726,
+     3832
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Ink | 8": {
+   "runs": [
+    [
+     17,
+     191
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Ink | [": {
+   "runs": [
+    [
+     17,
+     191
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Ink | [.001": {
+   "runs": [
+    [
+     3656,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Ink | [8]": {
+   "runs": [
+    [
+     1,
+     16
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Ink | ]": {
+   "runs": [
+    [
+     17,
+     191
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Ink | ].001": {
+   "runs": [
+    [
+     3656,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Ink | c. 1600": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Ink | c. 1600.001": {
+   "runs": [
+    [
+     351,
+     593
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Ink | canoe": {
+   "runs": [
+    [
+     1,
+     87
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Ink | CANOE": {
+   "runs": [
+    [
+     1681,
+     2487
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Ink | CANOE.001": {
+   "runs": [
+    [
+     2489,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Ink | CARRACK": {
+   "runs": [
+    [
+     2533,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Ink | CORACLE": {
+   "runs": [
+    [
+     2503,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Ink | EARLIER": {
+   "runs": [
+    [
+     452,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Ink | galleon": {
+   "runs": [
+    [
+     1,
+     93
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Ink | GALLEON": {
+   "runs": [
+    [
+     203,
+     2469
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Ink | GALLEON.001": {
+   "runs": [
+    [
+     2471,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Ink | HOUSEBOAT": {
+   "runs": [
+    [
+     2553,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Ink | HOVERCRAFT": {
+   "runs": [
+    [
+     2543,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Ink | KAYAK": {
+   "runs": [
+    [
+     1701,
+     2487
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Ink | KAYAK.001": {
+   "runs": [
+    [
+     2489,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Ink | LONGSHIP": {
+   "runs": [
+    [
+     2513,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Ink | RECENT": {
+   "runs": [
+    [
+     567,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Ink | RUNABOUT": {
+   "runs": [
+    [
+     874,
+     2469
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Ink | RUNABOUT.001": {
+   "runs": [
+    [
+     2471,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Ink | SIZE": {
+   "runs": [
+    [
+     114,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Ink | smaller": {
+   "runs": [
+    [
+     114,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Ink | SPEEDBOAT": {
+   "runs": [
+    [
+     2563,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Ink | TRIREME": {
+   "runs": [
+    [
+     2523,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Ink | yacht": {
+   "runs": [
+    [
+     1,
+     91
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Ink | YACHT": {
+   "runs": [
+    [
+     668,
+     2469
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Ink | YACHT.001": {
+   "runs": [
+    [
+     2471,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Ink | −5": {
+   "runs": [
+    [
+     33,
+     191
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Ivory glaze | canoe": {
+   "runs": [
+    [
+     1,
+     87
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Ivory glaze | galleon": {
+   "runs": [
+    [
+     1,
+     93
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Ivory glaze | yacht": {
+   "runs": [
+    [
+     1,
+     91
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "KAYAK | enamel": {
+   "runs": [
+    [
+     1701,
+     2487
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Keeper | hasp": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Keeper | hasp.001": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Keeper | yoke": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Keeper | yoke.001": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Key | stem": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Key | stem.001": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Key | tooth": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Key | tooth.001": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Key | tooth.002": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Key | tooth.003": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Key | tooth.004": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Key | tooth.005": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Leader thread | carrack": {
+   "runs": [
+    [
+     2541,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Leader thread | houseboat": {
+   "runs": [
+    [
+     2561,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Leader | carrack": {
+   "runs": [
+    [
+     2541,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Leader | galleon": {
+   "runs": [
+    [
+     203,
+     2469
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Leader | houseboat": {
+   "runs": [
+    [
+     2561,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Leaf | central vein": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Leaf | tip": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Length | canoe": {
+   "runs": [
+    [
+     1890,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Length | carrack": {
+   "runs": [
+    [
+     2530,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Length | coracle": {
+   "runs": [
+    [
+     2500,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Length | galleon": {
+   "runs": [
+    [
+     1376,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Length | houseboat": {
+   "runs": [
+    [
+     2550,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Length | hovercraft": {
+   "runs": [
+    [
+     2540,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Length | kayak": {
+   "runs": [
+    [
+     1899,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Length | longship": {
+   "runs": [
+    [
+     2510,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Length | runabout": {
+   "runs": [
+    [
+     1412,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Length | speedboat": {
+   "runs": [
+    [
+     2560,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Length | trireme": {
+   "runs": [
+    [
+     2520,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Length | yacht": {
+   "runs": [
+    [
+     1394,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Letterpress | die": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Letterpress | die.001": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Letterpress | paper": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Letterpress | paper.001": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Letterpress | paper.002": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Letterpress | paper.003": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Letterpress | paper.004": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Letterpress | paper.005": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Letterpress | paper.006": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Letterpress | paper.007": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Major axis": {
+   "runs": [
+    [
+     99,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Major axis.001": {
+   "runs": [
+    [
+     108,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Map pin | canoe": {
+   "runs": [
+    [
+     2478,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Map pin | carrack": {
+   "runs": [
+    [
+     2537,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Map pin | coracle": {
+   "runs": [
+    [
+     2507,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Map pin | galleon": {
+   "runs": [
+    [
+     2478,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Map pin | houseboat": {
+   "runs": [
+    [
+     2557,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Map pin | hovercraft": {
+   "runs": [
+    [
+     2547,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Map pin | kayak": {
+   "runs": [
+    [
+     2478,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Map pin | longship": {
+   "runs": [
+    [
+     2517,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Map pin | runabout": {
+   "runs": [
+    [
+     2478,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Map pin | speedboat": {
+   "runs": [
+    [
+     2567,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Map pin | trireme": {
+   "runs": [
+    [
+     2527,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Map pin | yacht": {
+   "runs": [
+    [
+     2478,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Model | canoe": {
+   "runs": [
+    [
+     126,
+     194
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Model | canoe.001": {
+   "runs": [
+    [
+     195,
+     216
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Model | canoe.002": {
+   "runs": [
+    [
+     1683,
+     2477
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Model | galleon": {
+   "runs": [
+    [
+     126,
+     194
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Model | galleon.001": {
+   "runs": [
+    [
+     195,
+     195
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Model | galleon.002": {
+   "runs": [
+    [
+     196,
+     2459
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Model | kayak": {
+   "runs": [
+    [
+     1707,
+     2477
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Model | runabout": {
+   "runs": [
+    [
+     875,
+     2459
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Model | yacht": {
+   "runs": [
+    [
+     126,
+     194
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Model | yacht.001": {
+   "runs": [
+    [
+     195,
+     222
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Model | yacht.002": {
+   "runs": [
+    [
+     662,
+     2459
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Number | Enamel": {
+   "runs": [
+    [
+     17,
+     191
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Oak | lobe": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Oak | lobe.001": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Oak | lobe.002": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Oak | lobe.003": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Oak | lobe.004": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Oak | lobe.005": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Oak | lobe.006": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Oak | lobe.007": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Oak | lobe.008": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Oak | lobe.009": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Ordinal | canoe plaque": {
+   "runs": [
+    [
+     1,
+     87
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Ordinal | galleon plaque": {
+   "runs": [
+    [
+     1,
+     93
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Ordinal | yacht plaque": {
+   "runs": [
+    [
+     1,
+     91
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Ordinate": {
+   "runs": [
+    [
+     1106,
+     1189
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Ordinate.001": {
+   "runs": [
+    [
+     1106,
+     1189
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Ordinate.002": {
+   "runs": [
+    [
+     1106,
+     1189
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Ordinate.003": {
+   "runs": [
+    [
+     1106,
+     1189
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Ordinate.004": {
+   "runs": [
+    [
+     1106,
+     1189
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Ordinate.005": {
+   "runs": [
+    [
+     1106,
+     1189
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Origin": {
+   "runs": [
+    [
+     131,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Photo | Full frame": {
+   "runs": [
+    [
+     2977,
+     3046
+    ]
+   ],
+   "group": "u3_props:Scene Collection"
+  },
+  "Photo | paper": {
+   "runs": [
+    [
+     2977,
+     3046
+    ]
+   ],
+   "group": "u3_props:Scene Collection"
+  },
+  "Photo | rim": {
+   "runs": [
+    [
+     2977,
+     3046
+    ]
+   ],
+   "group": "u3_props:Scene Collection"
+  },
+  "PillRim | canoe": {
+   "runs": [
+    [
+     1681,
+     2487
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "PillRim | galleon": {
+   "runs": [
+    [
+     203,
+     2469
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "PillRim | kayak": {
+   "runs": [
+    [
+     1701,
+     2487
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "PillRim | runabout": {
+   "runs": [
+    [
+     874,
+     2469
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "PillRim | yacht": {
+   "runs": [
+    [
+     668,
+     2469
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Porcelain pin": {
+   "runs": [
+    [
+     1,
+     112
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Porcelain pin.001": {
+   "runs": [
+    [
+     1,
+     112
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Porcelain pin.002": {
+   "runs": [
+    [
+     1,
+     112
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Porcelain pin.003": {
+   "runs": [
+    [
+     1,
+     112
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Porcelain pin.004": {
+   "runs": [
+    [
+     1,
+     112
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Porcelain pin.005": {
+   "runs": [
+    [
+     1,
+     112
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Porcelain pin.018": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Porcelain pin.019": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Porcelain pin.020": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Porcelain pin.021": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Porcelain pin.022": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Porcelain pin.023": {
+   "runs": [
+    [
+     130,
+     194
+    ]
+   ],
+   "group": "u3_props:B021 | hull"
+  },
+  "Porcelain pin.024": {
+   "runs": [
+    [
+     130,
+     194
+    ]
+   ],
+   "group": "u3_props:B021 | hull"
+  },
+  "Porcelain pin.025": {
+   "runs": [
+    [
+     130,
+     194
+    ]
+   ],
+   "group": "u3_props:B021 | hull"
+  },
+  "Porcelain pin.026": {
+   "runs": [
+    [
+     130,
+     194
+    ]
+   ],
+   "group": "u3_props:B021 | hull"
+  },
+  "Porcelain pin.027": {
+   "runs": [
+    [
+     130,
+     194
+    ]
+   ],
+   "group": "u3_props:B021 | hull"
+  },
+  "Porcelain pin.028": {
+   "runs": [
+    [
+     130,
+     194
+    ]
+   ],
+   "group": "u3_props:B021 | hull"
+  },
+  "Porcelain pin.029": {
+   "runs": [
+    [
+     130,
+     194
+    ]
+   ],
+   "group": "u3_props:B021 | hull"
+  },
+  "Porcelain pin.030": {
+   "runs": [
+    [
+     130,
+     194
+    ]
+   ],
+   "group": "u3_props:B021 | hull"
+  },
+  "Porcelain pin.031": {
+   "runs": [
+    [
+     130,
+     194
+    ]
+   ],
+   "group": "u3_props:B021 | hull"
+  },
+  "Porcelain pin.032": {
+   "runs": [
+    [
+     131,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Porcelain pin.033": {
+   "runs": [
+    [
+     131,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Porcelain pin.034": {
+   "runs": [
+    [
+     195,
+     216
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Porcelain pin.035": {
+   "runs": [
+    [
+     195,
+     216
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Porcelain pin.036": {
+   "runs": [
+    [
+     195,
+     216
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Porcelain pin.037": {
+   "runs": [
+    [
+     195,
+     222
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Porcelain pin.038": {
+   "runs": [
+    [
+     195,
+     222
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Porcelain pin.039": {
+   "runs": [
+    [
+     195,
+     222
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Porcelain pin.040": {
+   "runs": [
+    [
+     195,
+     195
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Porcelain pin.041": {
+   "runs": [
+    [
+     195,
+     195
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Porcelain pin.042": {
+   "runs": [
+    [
+     195,
+     195
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Porcelain pin.043": {
+   "runs": [
+    [
+     196,
+     2489
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Porcelain pin.044": {
+   "runs": [
+    [
+     196,
+     2489
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Porcelain pin.045": {
+   "runs": [
+    [
+     196,
+     2459
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Porcelain pin.046": {
+   "runs": [
+    [
+     662,
+     2489
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Porcelain pin.047": {
+   "runs": [
+    [
+     662,
+     2489
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Porcelain pin.048": {
+   "runs": [
+    [
+     662,
+     2459
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Porcelain pin.049": {
+   "runs": [
+    [
+     875,
+     2489
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Porcelain pin.050": {
+   "runs": [
+    [
+     875,
+     2489
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Porcelain pin.051": {
+   "runs": [
+    [
+     875,
+     2459
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Porcelain pin.052": {
+   "runs": [
+    [
+     351,
+     593
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Porcelain pin.053": {
+   "runs": [
+    [
+     351,
+     593
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Porcelain pin.054": {
+   "runs": [
+    [
+     351,
+     593
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Porcelain pin.055": {
+   "runs": [
+    [
+     1097,
+     1187
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Porcelain pin.056": {
+   "runs": [
+    [
+     1097,
+     1187
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Porcelain pin.057": {
+   "runs": [
+    [
+     1097,
+     1187
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Porcelain pin.058": {
+   "runs": [
+    [
+     1097,
+     1187
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Porcelain pin.059": {
+   "runs": [
+    [
+     1345,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Porcelain pin.060": {
+   "runs": [
+    [
+     1345,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Porcelain pin.061": {
+   "runs": [
+    [
+     1345,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Porcelain pin.062": {
+   "runs": [
+    [
+     1681,
+     2489
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Porcelain pin.063": {
+   "runs": [
+    [
+     1681,
+     2489
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Porcelain pin.064": {
+   "runs": [
+    [
+     1683,
+     2477
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Porcelain pin.065": {
+   "runs": [
+    [
+     1705,
+     2489
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Porcelain pin.066": {
+   "runs": [
+    [
+     1705,
+     2489
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Porcelain pin.067": {
+   "runs": [
+    [
+     1707,
+     2477
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Porcelain pin.068": {
+   "runs": [
+    [
+     2478,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Porcelain pin.069": {
+   "runs": [
+    [
+     2478,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Porcelain pin.070": {
+   "runs": [
+    [
+     2478,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Porcelain pin.071": {
+   "runs": [
+    [
+     2478,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Porcelain pin.072": {
+   "runs": [
+    [
+     2478,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Porcelain pin.073": {
+   "runs": [
+    [
+     2478,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Porcelain pin.074": {
+   "runs": [
+    [
+     2478,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Porcelain pin.075": {
+   "runs": [
+    [
+     2478,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Porcelain pin.076": {
+   "runs": [
+    [
+     2478,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Porcelain pin.077": {
+   "runs": [
+    [
+     2478,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Porcelain pin.078": {
+   "runs": [
+    [
+     2507,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Porcelain pin.079": {
+   "runs": [
+    [
+     2507,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Porcelain pin.080": {
+   "runs": [
+    [
+     2517,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Porcelain pin.081": {
+   "runs": [
+    [
+     2517,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Porcelain pin.082": {
+   "runs": [
+    [
+     2527,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Porcelain pin.083": {
+   "runs": [
+    [
+     2527,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Porcelain pin.084": {
+   "runs": [
+    [
+     2537,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Porcelain pin.085": {
+   "runs": [
+    [
+     2537,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Porcelain pin.086": {
+   "runs": [
+    [
+     2547,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Porcelain pin.087": {
+   "runs": [
+    [
+     2547,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Porcelain pin.088": {
+   "runs": [
+    [
+     2557,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Porcelain pin.089": {
+   "runs": [
+    [
+     2557,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Porcelain pin.090": {
+   "runs": [
+    [
+     2567,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Porcelain pin.091": {
+   "runs": [
+    [
+     2567,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | canoe": {
+   "runs": [
+    [
+     1731,
+     1799
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | canoe.001": {
+   "runs": [
+    [
+     1761,
+     1804
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | canoe.002": {
+   "runs": [
+    [
+     2419,
+     2479
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | canoe.003": {
+   "runs": [
+    [
+     2440,
+     2482
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | History": {
+   "runs": [
+    [
+     1246,
+     1301
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Projection | houseboat": {
+   "runs": [
+    [
+     3463,
+     3532
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | kayak": {
+   "runs": [
+    [
+     1731,
+     1799
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | kayak.001": {
+   "runs": [
+    [
+     1761,
+     1804
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | kayak.002": {
+   "runs": [
+    [
+     2419,
+     2479
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | kayak.003": {
+   "runs": [
+    [
+     2440,
+     2482
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark": {
+   "runs": [
+    [
+     1731,
+     1799
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.001": {
+   "runs": [
+    [
+     1731,
+     1799
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.002": {
+   "runs": [
+    [
+     1731,
+     1799
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.003": {
+   "runs": [
+    [
+     1731,
+     1799
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.004": {
+   "runs": [
+    [
+     1731,
+     1799
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.005": {
+   "runs": [
+    [
+     1731,
+     1799
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.006": {
+   "runs": [
+    [
+     1731,
+     1799
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.007": {
+   "runs": [
+    [
+     1761,
+     1804
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.008": {
+   "runs": [
+    [
+     1761,
+     1804
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.009": {
+   "runs": [
+    [
+     1761,
+     1804
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.010": {
+   "runs": [
+    [
+     1761,
+     1804
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.011": {
+   "runs": [
+    [
+     1761,
+     1804
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.012": {
+   "runs": [
+    [
+     1761,
+     1804
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.013": {
+   "runs": [
+    [
+     1761,
+     1804
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.014": {
+   "runs": [
+    [
+     1761,
+     1804
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.015": {
+   "runs": [
+    [
+     1761,
+     1804
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.016": {
+   "runs": [
+    [
+     1761,
+     1804
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.017": {
+   "runs": [
+    [
+     2419,
+     2479
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.018": {
+   "runs": [
+    [
+     2419,
+     2479
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.019": {
+   "runs": [
+    [
+     2419,
+     2479
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.020": {
+   "runs": [
+    [
+     2419,
+     2479
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.021": {
+   "runs": [
+    [
+     2419,
+     2479
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.022": {
+   "runs": [
+    [
+     2419,
+     2479
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.023": {
+   "runs": [
+    [
+     2419,
+     2479
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.024": {
+   "runs": [
+    [
+     2440,
+     2482
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.025": {
+   "runs": [
+    [
+     2440,
+     2482
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.026": {
+   "runs": [
+    [
+     2440,
+     2482
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.027": {
+   "runs": [
+    [
+     2440,
+     2482
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.028": {
+   "runs": [
+    [
+     2440,
+     2482
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.029": {
+   "runs": [
+    [
+     2440,
+     2482
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.030": {
+   "runs": [
+    [
+     2440,
+     2482
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.031": {
+   "runs": [
+    [
+     2440,
+     2482
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.032": {
+   "runs": [
+    [
+     2440,
+     2482
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.033": {
+   "runs": [
+    [
+     2440,
+     2482
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.034": {
+   "runs": [
+    [
+     1731,
+     1799
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.035": {
+   "runs": [
+    [
+     1731,
+     1799
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.036": {
+   "runs": [
+    [
+     1731,
+     1799
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.037": {
+   "runs": [
+    [
+     1731,
+     1799
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.038": {
+   "runs": [
+    [
+     1731,
+     1799
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.039": {
+   "runs": [
+    [
+     1731,
+     1799
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.040": {
+   "runs": [
+    [
+     1731,
+     1799
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.041": {
+   "runs": [
+    [
+     1731,
+     1799
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.042": {
+   "runs": [
+    [
+     1761,
+     1804
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.043": {
+   "runs": [
+    [
+     1761,
+     1804
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.044": {
+   "runs": [
+    [
+     1761,
+     1804
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.045": {
+   "runs": [
+    [
+     1761,
+     1804
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.046": {
+   "runs": [
+    [
+     1761,
+     1804
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.047": {
+   "runs": [
+    [
+     1761,
+     1804
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.048": {
+   "runs": [
+    [
+     1761,
+     1804
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.049": {
+   "runs": [
+    [
+     1761,
+     1804
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.050": {
+   "runs": [
+    [
+     1761,
+     1804
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.051": {
+   "runs": [
+    [
+     2419,
+     2479
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.052": {
+   "runs": [
+    [
+     2419,
+     2479
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.053": {
+   "runs": [
+    [
+     2419,
+     2479
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.054": {
+   "runs": [
+    [
+     2419,
+     2479
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.055": {
+   "runs": [
+    [
+     2419,
+     2479
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.056": {
+   "runs": [
+    [
+     2419,
+     2479
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.057": {
+   "runs": [
+    [
+     2419,
+     2479
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.058": {
+   "runs": [
+    [
+     2419,
+     2479
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.059": {
+   "runs": [
+    [
+     2440,
+     2482
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.060": {
+   "runs": [
+    [
+     2440,
+     2482
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.061": {
+   "runs": [
+    [
+     2440,
+     2482
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.062": {
+   "runs": [
+    [
+     2440,
+     2482
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.063": {
+   "runs": [
+    [
+     2440,
+     2482
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.064": {
+   "runs": [
+    [
+     2440,
+     2482
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.065": {
+   "runs": [
+    [
+     2440,
+     2482
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.066": {
+   "runs": [
+    [
+     2440,
+     2482
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.067": {
+   "runs": [
+    [
+     2440,
+     2482
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.068": {
+   "runs": [
+    [
+     2000,
+     2085
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.069": {
+   "runs": [
+    [
+     2000,
+     2085
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.070": {
+   "runs": [
+    [
+     2000,
+     2085
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.071": {
+   "runs": [
+    [
+     2000,
+     2085
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.072": {
+   "runs": [
+    [
+     2000,
+     2085
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.073": {
+   "runs": [
+    [
+     2000,
+     2085
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.074": {
+   "runs": [
+    [
+     2000,
+     2085
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.075": {
+   "runs": [
+    [
+     2038,
+     2099
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.076": {
+   "runs": [
+    [
+     2038,
+     2099
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.077": {
+   "runs": [
+    [
+     2038,
+     2099
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.078": {
+   "runs": [
+    [
+     2038,
+     2099
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.079": {
+   "runs": [
+    [
+     2038,
+     2099
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.080": {
+   "runs": [
+    [
+     2038,
+     2099
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.081": {
+   "runs": [
+    [
+     2038,
+     2099
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.082": {
+   "runs": [
+    [
+     2038,
+     2099
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.083": {
+   "runs": [
+    [
+     2038,
+     2099
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.084": {
+   "runs": [
+    [
+     2038,
+     2099
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.085": {
+   "runs": [
+    [
+     2038,
+     2099
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.086": {
+   "runs": [
+    [
+     2038,
+     2099
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.087": {
+   "runs": [
+    [
+     2038,
+     2099
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.088": {
+   "runs": [
+    [
+     2038,
+     2099
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.089": {
+   "runs": [
+    [
+     2238,
+     2287
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.090": {
+   "runs": [
+    [
+     2238,
+     2287
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.091": {
+   "runs": [
+    [
+     2238,
+     2287
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.092": {
+   "runs": [
+    [
+     2238,
+     2287
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.093": {
+   "runs": [
+    [
+     2238,
+     2287
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.094": {
+   "runs": [
+    [
+     2238,
+     2287
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.095": {
+   "runs": [
+    [
+     2238,
+     2287
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.096": {
+   "runs": [
+    [
+     2206,
+     2287
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.097": {
+   "runs": [
+    [
+     2206,
+     2287
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.098": {
+   "runs": [
+    [
+     2206,
+     2287
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.099": {
+   "runs": [
+    [
+     2206,
+     2287
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.100": {
+   "runs": [
+    [
+     2206,
+     2287
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.101": {
+   "runs": [
+    [
+     2206,
+     2287
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.102": {
+   "runs": [
+    [
+     2206,
+     2287
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.103": {
+   "runs": [
+    [
+     3463,
+     3532
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.104": {
+   "runs": [
+    [
+     3463,
+     3532
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.105": {
+   "runs": [
+    [
+     3463,
+     3532
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.106": {
+   "runs": [
+    [
+     3463,
+     3532
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.107": {
+   "runs": [
+    [
+     3463,
+     3532
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.108": {
+   "runs": [
+    [
+     3463,
+     3532
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.109": {
+   "runs": [
+    [
+     3463,
+     3532
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.110": {
+   "runs": [
+    [
+     3463,
+     3532
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.111": {
+   "runs": [
+    [
+     3463,
+     3532
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.112": {
+   "runs": [
+    [
+     3463,
+     3532
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.113": {
+   "runs": [
+    [
+     3463,
+     3532
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.114": {
+   "runs": [
+    [
+     3463,
+     3532
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.115": {
+   "runs": [
+    [
+     3463,
+     3532
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.116": {
+   "runs": [
+    [
+     3463,
+     3532
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.117": {
+   "runs": [
+    [
+     3463,
+     3532
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.118": {
+   "runs": [
+    [
+     3463,
+     3532
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | mark.119": {
+   "runs": [
+    [
+     3463,
+     3532
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | runabout": {
+   "runs": [
+    [
+     2238,
+     2287
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | Size": {
+   "runs": [
+    [
+     1218,
+     1301
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Projection | speedboat": {
+   "runs": [
+    [
+     3463,
+     3532
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | yacht": {
+   "runs": [
+    [
+     2000,
+     2085
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | yacht.001": {
+   "runs": [
+    [
+     2038,
+     2099
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Projection | yacht.002": {
+   "runs": [
+    [
+     2206,
+     2287
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Rank | print canoe": {
+   "runs": [
+    [
+     1,
+     146
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Rank | print galleon": {
+   "runs": [
+    [
+     1,
+     146
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Rank | print yacht": {
+   "runs": [
+    [
+     1,
+     146
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "RECENT | enamel": {
+   "runs": [
+    [
+     566,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Register | active": {
+   "runs": [
+    [
+     1,
+     103
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Register | active.001": {
+   "runs": [
+    [
+     1,
+     103
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Register | active.002": {
+   "runs": [
+    [
+     1,
+     103
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Register | brass rim": {
+   "runs": [
+    [
+     1,
+     103
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Register | brass rim.001": {
+   "runs": [
+    [
+     1,
+     103
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Register | brass rim.002": {
+   "runs": [
+    [
+     1,
+     103
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Register | bronze bed": {
+   "runs": [
+    [
+     1,
+     103
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Register | bronze bed.001": {
+   "runs": [
+    [
+     1,
+     103
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Register | bronze bed.002": {
+   "runs": [
+    [
+     1,
+     103
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Register | ivory stop": {
+   "runs": [
+    [
+     1,
+     103
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Register | ivory stop.001": {
+   "runs": [
+    [
+     1,
+     103
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Register | ivory stop.002": {
+   "runs": [
+    [
+     1,
+     103
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Register | size": {
+   "runs": [
+    [
+     1,
+     103
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Register | size.001": {
+   "runs": [
+    [
+     1,
+     103
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Register | size.002": {
+   "runs": [
+    [
+     1,
+     103
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Register | size.003": {
+   "runs": [
+    [
+     1,
+     103
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Register | size.004": {
+   "runs": [
+    [
+     1,
+     103
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Register | size.005": {
+   "runs": [
+    [
+     1,
+     103
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Register | size.006": {
+   "runs": [
+    [
+     1,
+     103
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Register | size.007": {
+   "runs": [
+    [
+     1,
+     103
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Register | size.008": {
+   "runs": [
+    [
+     1,
+     103
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Rim | canoe": {
+   "runs": [
+    [
+     2489,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Rim | carrack": {
+   "runs": [
+    [
+     2533,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Rim | coracle": {
+   "runs": [
+    [
+     2503,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Rim | galleon": {
+   "runs": [
+    [
+     2471,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Rim | houseboat": {
+   "runs": [
+    [
+     2553,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Rim | hovercraft": {
+   "runs": [
+    [
+     2543,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Rim | kayak": {
+   "runs": [
+    [
+     2489,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Rim | longship": {
+   "runs": [
+    [
+     2513,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Rim | runabout": {
+   "runs": [
+    [
+     2471,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Rim | speedboat": {
+   "runs": [
+    [
+     2563,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Rim | trireme": {
+   "runs": [
+    [
+     2523,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Rim | yacht": {
+   "runs": [
+    [
+     2471,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Rose | point": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Rose | point.001": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Rose | point.002": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Rose | point.003": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Rose | point.004": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Rose | point.005": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Rose | point.006": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Rose | point.007": {
+   "runs": [
+    [
+     1,
+     88
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Rose | point.008": {
+   "runs": [
+    [
+     351,
+     593
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Rose | point.009": {
+   "runs": [
+    [
+     351,
+     593
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Rose | point.010": {
+   "runs": [
+    [
+     351,
+     593
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Rose | point.011": {
+   "runs": [
+    [
+     351,
+     593
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Rose | point.012": {
+   "runs": [
+    [
+     351,
+     593
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Rose | point.013": {
+   "runs": [
+    [
+     351,
+     593
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Rose | point.014": {
+   "runs": [
+    [
+     351,
+     593
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Rose | point.015": {
+   "runs": [
+    [
+     351,
+     593
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "RUNABOUT | enamel": {
+   "runs": [
+    [
+     874,
+     2469
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Scale notch": {
+   "runs": [
+    [
+     99,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Scale notch.001": {
+   "runs": [
+    [
+     99,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Scale notch.002": {
+   "runs": [
+    [
+     99,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Scale notch.003": {
+   "runs": [
+    [
+     99,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Scale notch.004": {
+   "runs": [
+    [
+     99,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Scale notch.005": {
+   "runs": [
+    [
+     99,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Scale notch.006": {
+   "runs": [
+    [
+     99,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Scale notch.007": {
+   "runs": [
+    [
+     99,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Screw | slot": {
+   "runs": [
+    [
+     1,
+     112
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Screw | slot.001": {
+   "runs": [
+    [
+     1,
+     112
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Shaft | canoe": {
+   "runs": [
+    [
+     1890,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Shaft | carrack": {
+   "runs": [
+    [
+     2530,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Shaft | coracle": {
+   "runs": [
+    [
+     2500,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Shaft | galleon": {
+   "runs": [
+    [
+     1376,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Shaft | houseboat": {
+   "runs": [
+    [
+     2550,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Shaft | hovercraft": {
+   "runs": [
+    [
+     2540,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Shaft | kayak": {
+   "runs": [
+    [
+     1899,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Shaft | longship": {
+   "runs": [
+    [
+     2510,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Shaft | runabout": {
+   "runs": [
+    [
+     1412,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Shaft | speedboat": {
+   "runs": [
+    [
+     2560,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Shaft | trireme": {
+   "runs": [
+    [
+     2520,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Shaft | yacht": {
+   "runs": [
+    [
+     1394,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Shimmer bead | speedboat | core": {
+   "runs": [
+    [
+     3926,
+     3938
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Shimmer bead | speedboat | rim": {
+   "runs": [
+    [
+     3926,
+     3938
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Shutter blade": {
+   "runs": [
+    [
+     2965,
+     2976
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Shutter blade.001": {
+   "runs": [
+    [
+     2965,
+     2976
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Size axis": {
+   "runs": [
+    [
+     99,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Size division": {
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Size division.001": {
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Size division.002": {
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Size division.003": {
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Size division.004": {
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Size division.005": {
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Size division.006": {
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Size division.007": {
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Size division.008": {
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Size division.009": {
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Size division.010": {
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Size division.011": {
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Size division.012": {
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Size division.013": {
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Size division.014": {
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Size division.015": {
+   "runs": [
+    [
+     98,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Size inlay": {
+   "runs": [
+    [
+     245,
+     342
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "SIZE | enamel": {
+   "runs": [
+    [
+     114,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Sticker | canoe": {
+   "runs": [
+    [
+     1,
+     146
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Sticker | galleon": {
+   "runs": [
+    [
+     1,
+     146
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Sticker | yacht": {
+   "runs": [
+    [
+     1,
+     146
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Strut | canoe": {
+   "runs": [
+    [
+     1683,
+     2477
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Strut | kayak": {
+   "runs": [
+    [
+     1707,
+     2477
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Tag | 01": {
+   "runs": [
+    [
+     2951,
+     2970
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Tag | CANOE": {
+   "runs": [
+    [
+     1681,
+     2487
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Tag | EARLIER": {
+   "runs": [
+    [
+     452,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Tag | GALLEON": {
+   "runs": [
+    [
+     203,
+     2469
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Tag | KAYAK": {
+   "runs": [
+    [
+     1701,
+     2487
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Tag | RECENT": {
+   "runs": [
+    [
+     566,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Tag | RUNABOUT": {
+   "runs": [
+    [
+     874,
+     2469
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Tag | SIZE": {
+   "runs": [
+    [
+     114,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Tag | YACHT": {
+   "runs": [
+    [
+     668,
+     2469
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Time notch": {
+   "runs": [
+    [
+     108,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Time notch.001": {
+   "runs": [
+    [
+     108,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Time notch.002": {
+   "runs": [
+    [
+     108,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Time notch.003": {
+   "runs": [
+    [
+     108,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Time notch.004": {
+   "runs": [
+    [
+     108,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Time notch.005": {
+   "runs": [
+    [
+     108,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Time notch.006": {
+   "runs": [
+    [
+     108,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Time notch.007": {
+   "runs": [
+    [
+     108,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.02   /   Size and history"
+  },
+  "Vector | canoe": {
+   "runs": [
+    [
+     1890,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Vector | carrack": {
+   "runs": [
+    [
+     2530,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Vector | coracle": {
+   "runs": [
+    [
+     2500,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Vector | galleon": {
+   "runs": [
+    [
+     1376,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Vector | houseboat": {
+   "runs": [
+    [
+     2550,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Vector | hovercraft": {
+   "runs": [
+    [
+     2540,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Vector | kayak": {
+   "runs": [
+    [
+     1899,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Vector | longship": {
+   "runs": [
+    [
+     2510,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Vector | runabout": {
+   "runs": [
+    [
+     1412,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Vector | speedboat": {
+   "runs": [
+    [
+     2560,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Vector | trireme": {
+   "runs": [
+    [
+     2520,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Vector | yacht": {
+   "runs": [
+    [
+     1394,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Veneer | flame": {
+   "runs": [
+    [
+     1,
+     112
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Veneer | flame.001": {
+   "runs": [
+    [
+     1,
+     112
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Veneer | flame.002": {
+   "runs": [
+    [
+     1,
+     112
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Veneer | flame.003": {
+   "runs": [
+    [
+     1,
+     112
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Veneer | flame.004": {
+   "runs": [
+    [
+     1,
+     112
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Veneer | flame.005": {
+   "runs": [
+    [
+     1,
+     112
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Veneer | flame.006": {
+   "runs": [
+    [
+     1,
+     112
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Veneer | flame.007": {
+   "runs": [
+    [
+     1,
+     112
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Veneer | flame.008": {
+   "runs": [
+    [
+     1,
+     112
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Veneer | flame.009": {
+   "runs": [
+    [
+     1,
+     112
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Veneer | flame.010": {
+   "runs": [
+    [
+     1,
+     112
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Veneer | flame.011": {
+   "runs": [
+    [
+     1,
+     112
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Viewfinder corner": {
+   "runs": [
+    [
+     2951,
+     2970
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Viewfinder corner.001": {
+   "runs": [
+    [
+     2951,
+     2970
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Viewfinder corner.002": {
+   "runs": [
+    [
+     2951,
+     2970
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Viewfinder corner.003": {
+   "runs": [
+    [
+     2951,
+     2970
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Walnut | honey face": {
+   "runs": [
+    [
+     1,
+     112
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Walnut | inset rail": {
+   "runs": [
+    [
+     1,
+     112
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Walnut | inset rail.001": {
+   "runs": [
+    [
+     1,
+     112
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Walnut | inset rail.002": {
+   "runs": [
+    [
+     1,
+     112
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Walnut | inset rail.003": {
+   "runs": [
+    [
+     1,
+     112
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Walnut | return": {
+   "runs": [
+    [
+     1,
+     112
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Walnut | roll": {
+   "runs": [
+    [
+     1,
+     112
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Walnut | stringing": {
+   "runs": [
+    [
+     1,
+     112
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Walnut | stringing.001": {
+   "runs": [
+    [
+     1,
+     112
+    ]
+   ],
+   "group": "u3_props:03.01   /   Inherited size register"
+  },
+  "Word | canoe": {
+   "runs": [
+    [
+     2489,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Word | carrack": {
+   "runs": [
+    [
+     2533,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Word | coracle": {
+   "runs": [
+    [
+     2503,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Word | galleon": {
+   "runs": [
+    [
+     2471,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Word | houseboat": {
+   "runs": [
+    [
+     2553,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Word | hovercraft": {
+   "runs": [
+    [
+     2543,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Word | kayak": {
+   "runs": [
+    [
+     2489,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Word | longship": {
+   "runs": [
+    [
+     2513,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Word | runabout": {
+   "runs": [
+    [
+     2471,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Word | speedboat": {
+   "runs": [
+    [
+     2563,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Word | trireme": {
+   "runs": [
+    [
+     2523,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Word | yacht": {
+   "runs": [
+    [
+     2471,
+     4084
+    ]
+   ],
+   "group": "u3_props:03.04   /   Direction and comparison"
+  },
+  "Yacht | Cut board": {
+   "runs": [
+    [
+     1,
+     146
+    ]
+   ],
+   "group": "u3_props:B021 | paper"
+  },
+  "YACHT | enamel": {
+   "runs": [
+    [
+     668,
+     2469
+    ]
+   ],
+   "group": "u3_props:03.03   /   Place the boats"
+  },
+  "Yacht | Porcelain decks and glazing": {
+   "runs": [
+    [
+     1,
+     146
+    ]
+   ],
+   "group": "u3_props:B021 | paper"
+  }
+ },
+ "always_visible": [
+  "03.01   /   Inherited size register • origin",
+  "03.02   /   Size and history • origin",
+  "03.04   /   Direction and comparison • origin",
+  "Atelier • room",
+  "B001 | LLM",
+  "B003 | Curl",
+  "B007 | Amber spill",
+  "B007 | Google",
+  "B008 | closing hinge",
+  "B008 | Tray • drop",
+  "B008 | Tray • fluted stoneware",
+  "Back bench | edge",
+  "Back bench | maple",
+  "Back bench | shadow",
+  "Bench drawer",
+  "Bench drawer.001",
+  "Bench drawer.002",
+  "Bench leg",
+  "Bench leg.001",
+  "Bench leg.002",
+  "Bench leg.003",
+  "Bench stretcher",
+  "Binding | silk bookmark",
+  "Binding | spine",
+  "Bookcase nosing",
+  "Bookcase nosing.001",
+  "Bookcase nosing.002",
+  "Bookcase side",
+  "Bookcase side.001",
+  "Bookcase side.002",
+  "Brush 0",
+  "Brush 1",
+  "Brush 2",
+  "Brush 3",
+  "Brush 4",
+  "Brush 5",
+  "Brush 6",
+  "Brush 7",
+  "Brush 8",
+  "Brush pot",
+  "Brush • bristles",
+  "Brush • bristles.001",
+  "Brush • bristles.002",
+  "Brush • bristles.003",
+  "Brush • bristles.004",
+  "Brush • bristles.005",
+  "Brush • bristles.006",
+  "Brush • bristles.007",
+  "Brush • bristles.008",
+  "Brush • ferrule",
+  "Brush • ferrule.001",
+  "Brush • ferrule.002",
+  "Brush • ferrule.003",
+  "Brush • ferrule.004",
+  "Brush • ferrule.005",
+  "Brush • ferrule.006",
+  "Brush • ferrule.007",
+  "Brush • ferrule.008",
+  "Brush • handle",
+  "Brush • handle.001",
+  "Brush • handle.002",
+  "Brush • handle.003",
+  "Brush • handle.004",
+  "Brush • handle.005",
+  "Brush • handle.006",
+  "Brush • handle.007",
+  "Brush • handle.008",
+  "Camera | Wide → Tray",
+  "Cherry | apron",
+  "Cherry | brass inlay",
+  "Cherry | hardwood bench surface",
+  "Cover | Dictionary",
+  "Cover | English",
+  "Cover | fleuron",
+  "Cover | fleuron.001",
+  "Cover | fleuron.002",
+  "Cover | fleuron.003",
+  "Cover | gilt edge",
+  "Cover | gilt edge.001",
+  "Cover | gilt edge.002",
+  "Cover | gilt edge.003",
+  "Cover | gilt upright",
+  "Cover | gilt upright.001",
+  "Cover | gilt upright.002",
+  "Cover | gilt upright.003",
+  "Cover | ornament",
+  "Cover | ornament.001",
+  "CRT | air intake",
+  "CRT | air intake.001",
+  "CRT | air intake.002",
+  "CRT | air intake.003",
+  "CRT | air intake.004",
+  "CRT | air intake.005",
+  "CRT | air intake.006",
+  "CRT | air intake.007",
+  "CRT | air intake.008",
+  "CRT | air intake.009",
+  "CRT | bevel lip",
+  "CRT | cream housing",
+  "CRT | dial 1 trim 0",
+  "CRT | dial 1 trim 1",
+  "CRT | dial 1 trim 2",
+  "CRT | dial 1 trim 3",
+  "CRT | dial 2 trim 0",
+  "CRT | dial 2 trim 1",
+  "CRT | dial 2 trim 2",
+  "CRT | dial 2 trim 3",
+  "CRT | dial index",
+  "CRT | dial index.001",
+  "CRT | face gasket",
+  "CRT | glass",
+  "CRT | grille 01",
+  "CRT | grille 02",
+  "CRT | grille 03",
+  "CRT | grille 04",
+  "CRT | grille 05",
+  "CRT | grille 06",
+  "CRT | non-slip foot",
+  "CRT | non-slip foot.001",
+  "CRT | non-slip foot.002",
+  "CRT | non-slip foot.003",
+  "CRT | pilot bezel",
+  "CRT | pilot light",
+  "CRT | pitched enclosure",
+  "CRT | plinth",
+  "CRT | plinth trim",
+  "CRT | power recess",
+  "CRT | power switch",
+  "CRT | screen surround",
+  "CRT | shadow recess",
+  "CRT | shell gasket",
+  "CRT | strip",
+  "CRT | swivel mount",
+  "CRT | tapered rear hood",
+  "CRT | turntable",
+  "Cupboard interior",
+  "Dictionary | Left board",
+  "Dictionary | Left endpaper",
+  "Dictionary | Left signatures",
+  "Dictionary | Left typeset leaf",
+  "Dictionary | lift or move this root",
+  "Dictionary | recto",
+  "Dictionary | Right board",
+  "Dictionary | Right endpaper",
+  "Dictionary | Right signatures",
+  "Dictionary | Right typeset leaf",
+  "Drawer face",
+  "Drawer face.001",
+  "Drawer face.002",
+  "Drawer knob",
+  "Drawer knob.001",
+  "Drawer knob.002",
+  "Drawer knob.003",
+  "Drawer knob.004",
+  "Drawer knob.005",
+  "Drawer knob.006",
+  "Drawer knob.007",
+  "Drawer knob.008",
+  "Drawer knob.009",
+  "Drawer knob.010",
+  "Drawer knob.011",
+  "Drawer knob.012",
+  "Drawer knob.013",
+  "Drawer knob.014",
+  "Ferrule",
+  "Ferrule.001",
+  "Ferrule.002",
+  "Ferrule.003",
+  "Ferrule.004",
+  "Ferrule.005",
+  "Ferrule.006",
+  "Ferrule.007",
+  "Ferrule.008",
+  "Field guide",
+  "Field guide.001",
+  "Field guide.002",
+  "Field guide.003",
+  "Field guide.004",
+  "Fitted planks",
+  "Fitted planks.001",
+  "Fitted planks.002",
+  "Fitted planks.003",
+  "Fitted planks.004",
+  "Foot ring",
+  "Foot ring.001",
+  "Foot ring.002",
+  "From words to numbers",
+  "Garden light",
+  "Garden · sunlit canopy",
+  "Garden · sunlit canopy.001",
+  "Garden · sunlit canopy.002",
+  "Garden · sunlit canopy.003",
+  "Garden · sunlit canopy.004",
+  "Garden · sunlit canopy.005",
+  "Garden · sunlit canopy.006",
+  "Garden · sunlit canopy.007",
+  "Garden · sunlit canopy.008",
+  "Garden · sunlit canopy.009",
+  "Garden · sunlit canopy.010",
+  "Garden · sunlit canopy.011",
+  "Garden · sunlit canopy.012",
+  "Garden · sunlit canopy.013",
+  "Garden · sunlit canopy.014",
+  "Garden · sunlit canopy.015",
+  "Garden · sunlit canopy.016",
+  "Garden · sunlit canopy.017",
+  "Garden · sunlit canopy.018",
+  "Garden · sunlit canopy.019",
+  "Garden · sunlit canopy.020",
+  "Garden · sunlit canopy.021",
+  "Garden · sunlit canopy.022",
+  "Garden · sunlit canopy.023",
+  "Garden · sunlit canopy.024",
+  "Garden · sunlit canopy.025",
+  "Garden · sunlit canopy.026",
+  "Garden · sunlit canopy.027",
+  "Garden · sunlit canopy.028",
+  "Garden · sunlit canopy.029",
+  "Garden · sunlit canopy.030",
+  "Garden · sunlit canopy.031",
+  "Garden · sunlit canopy.032",
+  "Garden · sunlit canopy.033",
+  "Garden · sunlit canopy.034",
+  "Garden · sunlit canopy.035",
+  "Garden · sunlit canopy.036",
+  "Garden · sunlit canopy.037",
+  "Garden · sunlit canopy.038",
+  "Garden · sunlit canopy.039",
+  "Garden · sunlit canopy.040",
+  "Garden · sunlit canopy.041",
+  "Garden · sunlit canopy.042",
+  "Garden · sunlit canopy.043",
+  "Garden · sunlit canopy.044",
+  "Garden · sunlit canopy.045",
+  "Garden · sunlit canopy.046",
+  "Garden · sunlit canopy.047",
+  "Garden · sunlit canopy.048",
+  "Garden · sunlit canopy.049",
+  "Garden · sunlit canopy.050",
+  "Garden · sunlit canopy.051",
+  "Garden · sunlit canopy.052",
+  "Garden · sunlit canopy.053",
+  "Garden · sunlit canopy.054",
+  "Garden · sunlit canopy.055",
+  "Garden · sunlit canopy.056",
+  "Garden · sunlit canopy.057",
+  "Garden · sunlit canopy.058",
+  "Garden · sunlit canopy.059",
+  "Garden · sunlit canopy.060",
+  "Garden · sunlit canopy.061",
+  "Garden · sunlit canopy.062",
+  "Garden · sunlit canopy.063",
+  "Garden · sunlit canopy.064",
+  "Garden · sunlit canopy.065",
+  "Garden · sunlit canopy.066",
+  "Garden · sunlit canopy.067",
+  "Garden · sunlit canopy.068",
+  "Garden · sunlit canopy.069",
+  "Garden · sunlit canopy.070",
+  "Garden · sunlit canopy.071",
+  "Garden · sunlit canopy.072",
+  "Garden · sunlit canopy.073",
+  "Garden · sunlit canopy.074",
+  "Garden · sunlit canopy.075",
+  "Garden · sunlit canopy.076",
+  "Garden · sunlit canopy.077",
+  "Garden · sunlit canopy.078",
+  "Garden · sunlit canopy.079",
+  "Garden · sunlit canopy.080",
+  "Glazed belly",
+  "Glazed foot",
+  "Glazed lip",
+  "Glazed lip.001",
+  "Glazed lip.002",
+  "Grid • size and history",
+  "Handle",
+  "Handle.001",
+  "Handle.002",
+  "Handle.003",
+  "Handle.004",
+  "Handle.005",
+  "Handle.006",
+  "Handle.007",
+  "Handle.008",
+  "Hanging ivy",
+  "Hanging ivy.001",
+  "Hanging ivy.002",
+  "Hanging ivy.003",
+  "Hanging ivy.004",
+  "Hanging ivy.005",
+  "Hanging ivy.006",
+  "Hanging ivy.007",
+  "Hanging ivy.008",
+  "Hanging ivy.009",
+  "Hanging ivy.010",
+  "Hanging ivy.011",
+  "Hanging ivy.012",
+  "Hanging ivy.013",
+  "Hanging ivy.014",
+  "Hanging ivy.015",
+  "Hanging ivy.016",
+  "Hanging ivy.017",
+  "Hanging ivy.018",
+  "Hanging ivy.019",
+  "Hanging ivy.020",
+  "Hanging ivy.021",
+  "Hanging ivy.022",
+  "Hanging ivy.023",
+  "Ink dish",
+  "Ink dish | inside",
+  "Interior",
+  "Ivy runners",
+  "Ivy runners.001",
+  "Ivy runners.002",
+  "Key | '",
+  "Key | ,",
+  "Key | -",
+  "Key | .",
+  "Key | /",
+  "Key | 0",
+  "Key | 1",
+  "Key | 2",
+  "Key | 3",
+  "Key | 4",
+  "Key | 5",
+  "Key | 6",
+  "Key | 7",
+  "Key | 8",
+  "Key | 9",
+  "Key | ;",
+  "Key | =",
+  "Key | [",
+  "Key | ]",
+  "Key | A",
+  "Key | Alt",
+  "Key | Alt.001",
+  "Key | B",
+  "Key | Back",
+  "Key | C",
+  "Key | Ctrl",
+  "Key | Ctrl.001",
+  "Key | D",
+  "Key | Del",
+  "Key | E",
+  "Key | Enter",
+  "Key | ESC",
+  "Key | F",
+  "Key | Fn",
+  "Key | G",
+  "Key | H",
+  "Key | I",
+  "Key | J",
+  "Key | K",
+  "Key | L",
+  "Key | Lock",
+  "Key | M",
+  "Key | N",
+  "Key | O",
+  "Key | P",
+  "Key | Q",
+  "Key | R",
+  "Key | S",
+  "Key | Shift",
+  "Key | Shift.001",
+  "Key | Space",
+  "Key | T",
+  "Key | Tab",
+  "Key | U",
+  "Key | V",
+  "Key | W",
+  "Key | X",
+  "Key | Y",
+  "Key | Z",
+  "Keyboard | assembly",
+  "Keyboard | cord",
+  "Keyboard | num lock",
+  "Keyboard | outer casing",
+  "Keyboard | status",
+  "Keyboard | switch well",
+  "Keypad | +",
+  "Keypad | .",
+  "Keypad | 0",
+  "Keypad | 1",
+  "Keypad | 2",
+  "Keypad | 3",
+  "Keypad | 4",
+  "Keypad | 5",
+  "Keypad | 6",
+  "Keypad | 7",
+  "Keypad | 8",
+  "Keypad | 9",
+  "Language | glow on bezel",
+  "Leaf",
+  "Leaf.001",
+  "Leaf.002",
+  "Leaf.003",
+  "Leaf.004",
+  "Leaf.005",
+  "Leaf.006",
+  "Leaf.007",
+  "Leaf.008",
+  "Leaf.009",
+  "Leaf.010",
+  "Leaf.011",
+  "Leaf.012",
+  "Leaf.013",
+  "Leaf.014",
+  "Leaf.015",
+  "Leaf.016",
+  "Leaf.017",
+  "Leaf.018",
+  "Leaf.019",
+  "Leaf.020",
+  "Leaf.021",
+  "Leaf.022",
+  "Leaf.023",
+  "Leaf.024",
+  "Leaf.025",
+  "Leaf.026",
+  "Leaf.027",
+  "Leaf.028",
+  "Leaf.029",
+  "Leaf.030",
+  "Leaf.031",
+  "Leaf.032",
+  "Leaf.033",
+  "Leaf.034",
+  "Leaf.035",
+  "Leaf.036",
+  "Leaf.037",
+  "Macro key | F01",
+  "Macro key | F02",
+  "Macro key | F03",
+  "Macro key | F04",
+  "Macro key | F05",
+  "Macro key | F06",
+  "Macro key | F07",
+  "Macro key | F08",
+  "Macro key | F09",
+  "Macro key | F10",
+  "Materials cabinet",
+  "Mortise | endcap",
+  "Mortise | endcap.001",
+  "Mortise | endcap.002",
+  "Mortise | endcap.003",
+  "Mortise | plug",
+  "Mortise | plug.001",
+  "Mortise | plug.002",
+  "Mortise | plug.003",
+  "Oiled floorboard",
+  "Oiled floorboard.001",
+  "Oiled floorboard.002",
+  "Oiled floorboard.003",
+  "Oiled floorboard.004",
+  "Oiled floorboard.005",
+  "Oiled floorboard.006",
+  "Oiled floorboard.007",
+  "Oiled floorboard.008",
+  "Oiled floorboard.009",
+  "Oiled floorboard.010",
+  "Oiled floorboard.011",
+  "Oiled floorboard.012",
+  "Oiled floorboard.013",
+  "Oiled floorboard.014",
+  "Oiled floorboard.015",
+  "Oiled floorboard.016",
+  "Oiled floorboard.017",
+  "Oiled floorboard.018",
+  "Oiled floorboard.019",
+  "Painted wall",
+  "Panel bead",
+  "Panel bead.001",
+  "Panel rail",
+  "Panel rail.001",
+  "Porcelain lid",
+  "Porcelain lid.001",
+  "Porcelain lid.002",
+  "Porcelain lid.003",
+  "Porcelain lid.004",
+  "Porcelain lid.005",
+  "Porcelain lid.006",
+  "Porcelain lid.007",
+  "Porcelain lid.008",
+  "Porcelain lid.009",
+  "Print | 0",
+  "Print | 1",
+  "Print | 2",
+  "Print | 3",
+  "Print | 4",
+  "Print | 5",
+  "Print | 6",
+  "Print | 7",
+  "Print | 8",
+  "Print | 9",
+  "Print | A",
+  "Print | B",
+  "Print | C",
+  "Print | D",
+  "Print | E",
+  "Print | F",
+  "Print | G",
+  "Print | H",
+  "Print | I",
+  "Print | J",
+  "Print | K",
+  "Print | L",
+  "Print | M",
+  "Print | N",
+  "Print | O",
+  "Print | P",
+  "Print | Q",
+  "Print | R",
+  "Print | S",
+  "Print | T",
+  "Print | U",
+  "Print | V",
+  "Print | W",
+  "Print | X",
+  "Print | Y",
+  "Print | Z",
+  "Raised band",
+  "Raised band.001",
+  "Raised band.002",
+  "Raised band.003",
+  "Raised band.004",
+  "Raised band.005",
+  "Raised band.006",
+  "Raised band.007",
+  "Raised band.008",
+  "Raised band.009",
+  "Raised band.010",
+  "Raised band.011",
+  "Raised band.012",
+  "Raised band.013",
+  "Raised band.014",
+  "Rank | canoe",
+  "Rank | galleon",
+  "Rank | yacht",
+  "Recess",
+  "Recessed grip",
+  "Recessed grip.001",
+  "Recessed grip.002",
+  "Rim",
+  "Rim | slip",
+  "Sable",
+  "Sable.001",
+  "Sable.002",
+  "Sable.003",
+  "Sable.004",
+  "Sable.005",
+  "Sable.006",
+  "Sable.007",
+  "Sable.008",
+  "Sash",
+  "Sash glint",
+  "Sash glint.001",
+  "Sash glint.002",
+  "Sash glint.003",
+  "Sash glint.004",
+  "Sash glint.005",
+  "Sash glint.006",
+  "Sash.001",
+  "Sash.002",
+  "Sash.003",
+  "Sash.004",
+  "Sash.005",
+  "Sash.006",
+  "Seat detail",
+  "Seat detail.001",
+  "Seat insert",
+  "Seat insert.001",
+  "Shelf lip",
+  "Shelf lip.001",
+  "Shelf lip.002",
+  "Shelf lip.003",
+  "Side wall",
+  "Side wall.001",
+  "Sill bead",
+  "Sketchbook",
+  "Sketchbook.001",
+  "Sketchbook.002",
+  "Sketchbook.003",
+  "Skirting",
+  "Slipware band",
+  "Slipware band.001",
+  "Slipware band.002",
+  "Slipware band.003",
+  "Slipware band.004",
+  "Slipware band.005",
+  "Spine | raised band",
+  "Spine | raised band.001",
+  "Spine | raised band.002",
+  "Spine | raised band.003",
+  "Spine | raised band.004",
+  "Spine | raised band.005",
+  "Spine | rounded leather",
+  "Stool rim",
+  "Stool rim.001",
+  "Stool rim.002",
+  "Stool seat",
+  "Stool seat.001",
+  "Stool seat.002",
+  "Storage drawer",
+  "Storage drawer.001",
+  "Storage drawer.002",
+  "Storage drawer.003",
+  "Storage drawer.004",
+  "Storage drawer.005",
+  "Storage drawer.006",
+  "Storage drawer.007",
+  "Storage drawer.008",
+  "Storage drawer.009",
+  "Storage drawer.010",
+  "Storage drawer.011",
+  "Storage drawer.012",
+  "Storage drawer.013",
+  "Storage drawer.014",
+  "Turned legs",
+  "Turned legs.001",
+  "Turned legs.002",
+  "Turned legs.003",
+  "Turned legs.004",
+  "Turned legs.005",
+  "Turned legs.006",
+  "Turned legs.007",
+  "Turned legs.008",
+  "Turned legs.009",
+  "Turned legs.010",
+  "Turned legs.011",
+  "Vertical stile",
+  "Vertical stile.001",
+  "Vertical stile.002",
+  "Vertical stile.003",
+  "Wall batten",
+  "Wall batten.001",
+  "Wall batten.002",
+  "Wall batten.003",
+  "Wall trim",
+  "Wall trim.001",
+  "Wall trim.002",
+  "Wall trim.003",
+  "Walnut shelf",
+  "Walnut shelf.001",
+  "Walnut shelf.002",
+  "Walnut shelf.003",
+  "Wheel-thrown pottery",
+  "Wheel-thrown pottery.001",
+  "Wheel-thrown pottery.002",
+  "Wheel-thrown pottery.003",
+  "Wheel-thrown pottery.004",
+  "Wheel-thrown pottery.005",
+  "Wheel-thrown pottery.006",
+  "Wheel-thrown pottery.007",
+  "Wheel-thrown pottery.008",
+  "Wheel-thrown pottery.009",
+  "Wheel-thrown pottery.010",
+  "Wheel-thrown pottery.011",
+  "Wheel-thrown pottery.012",
+  "Wheel-thrown pottery.013",
+  "Wheel-thrown pottery.014",
+  "Wheel-thrown pottery.015",
+  "Wheel-thrown pottery.016",
+  "Wheel-thrown pottery.017",
+  "Wheel-thrown pottery.018",
+  "Wheel-thrown pottery.019",
+  "Wheel-thrown pottery.020",
+  "Wheel-thrown pottery.021",
+  "Window apron",
+  "Window bevel",
+  "Window bevel.001",
+  "Window casing",
+  "Window casing.001",
+  "Window stool",
+  "Window wash",
+  "Workshop | CRT terminal and keyboard"
+ ],
+ "always_hidden": [
+  "B002 | turning leaf 1",
+  "B002 | turning leaf 2",
+  "B002 | turning leaf 3",
+  "B016 | arrowhead",
+  "B016 | arrowhead.001",
+  "B016 | arrowhead.002",
+  "B016 | Growing head",
+  "B016 | Right means larger",
+  "B016 | Rising length",
+  "B016 | shaft",
+  "B016 | shaft.001",
+  "B016 | Stop 1",
+  "B016 | Stop 2",
+  "B016 | Stop 3",
+  "B017 | Direction left",
+  "B017 | Direction right",
+  "B017 | Follow the groove",
+  "B017 | Glint",
+  "B017 | Glint.001",
+  "B017 | Glint.002",
+  "B018 | Carriage jaw",
+  "B018 | Witness 1",
+  "B018 | Witness 2",
+  "B019 | Brass reader",
+  "Carriage | jaw",
+  "Carriage | light",
+  "Carriage | shoulder",
+  "Carriage | stem",
+  "Carriage | stem inset",
+  "Carriage | wing",
+  "Carriage | wing.001",
+  "Carriage | wing.002",
+  "Carriage | wing.003",
+  "Carriage | wing.004",
+  "Carriage | wing.005",
+  "Index | lap",
+  "Index | lap.001",
+  "Index | lap.002",
+  "Index | rim",
+  "Index | rim.001",
+  "Index | rim.002",
+  "Index | sheen",
+  "Index | sheen.001",
+  "Index | sheen.002",
+  "Porcelain pin.006",
+  "Porcelain pin.007",
+  "Porcelain pin.008",
+  "Porcelain pin.009",
+  "Porcelain pin.010",
+  "Porcelain pin.011",
+  "Porcelain pin.012",
+  "Porcelain pin.013",
+  "Porcelain pin.014",
+  "Porcelain pin.015",
+  "Porcelain pin.016",
+  "Porcelain pin.017",
+  "Reader | lip",
+  "Reader | lip.001",
+  "Reader | lip.002",
+  "Reader | lip.003",
+  "Reader | needle",
+  "Reader | needle.001",
+  "Reader | rail",
+  "Reader | rail.001",
+  "Reader | side",
+  "Reader | side.001",
+  "Witness | impression",
+  "Witness | impression.001",
+  "Witness | impression.002",
+  "Witness | impression.003",
+  "Witness | impression.004",
+  "Witness | impression.005"
+ ],
+ "intended_diff_frames": "TODO_DUMP:roundtrip"
+}

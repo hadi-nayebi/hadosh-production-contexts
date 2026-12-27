@@ -1,0 +1,16 @@
+cpulock: normal waited 1.4s
+== test_code_done_evidence.py
+test_code_done_evidence.py rc=0 FAILURES: none
+== test_long_job_split.py
+test_long_job_split.py rc=0 ALL PASS
+== test_started_kind_gate.py
+test_started_kind_gate.py rc=1 FAILURES: enter code-done started=present kind=video accepts, enter code-done started=present kind=system accepts,   refusal names job+field (code-done/present/missing),   refusal names job+field (code-done/present/garbage),   refusal names job+field (code-done/missing/video),   refusal names job+field (code-done/missing/system),   refusal names job+field (code-done/missing/missing),   refusal names job+field (code-done/missing/garbage),   refusal names job+field (code-done/garbage/video),   refusal names job+field (code-done/garbage/system),   refusal names job+field (code-done/garbage/missing),   refusal names job+field (code-done/garbage/garbage)
+== test_rework_gate.py
+test_rework_gate.py rc=0 ALL PASS
+== test_verdict_per_job.py
+test_verdict_per_job.py rc=1 FAILED 2
+== test_verdict_rereview.py
+test_verdict_rereview.py rc=0 ALL PASS
+== test_redo_chain.py
+test_redo_chain.py rc=1 FAIL
+kit/test_ci_tiers.py rc=0 ALL PASS

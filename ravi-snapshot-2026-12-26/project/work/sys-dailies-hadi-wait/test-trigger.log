@@ -1,0 +1,351 @@
+PASS dailies absent age<60 silent
+PASS dailies absent age>=60: no preview job named, generic order
+PASS dailies prose age<60 silent
+PASS dailies prose age>=60: unmachine-readable flagged by name
+PASS dailies malformed age<60 silent
+PASS dailies malformed age>=60: unmachine-readable flagged by name
+PASS dailies unmet age<60 silent
+PASS dailies unmet age>=60: note names job+trigger+ETA, no launch order
+PASS dailies met age<60 silent
+PASS dailies met age>=60: binding send order, trigger named
+PASS met trigger reads ready though RENDER-U2 still runs (pass B)
+PASS met trigger passes gated_ready (claim_proof complete)
+PASS unmet trigger not ready
+PASS prose-only hold not ready
+PASS scheduled + unmet trigger not ready
+PASS scheduled + met trigger ready
+PASS met trigger out of focus not ready
+PASS met trigger, other dependency unfinished, not ready
+PASS no render evidence: pass trigger unmet, never guessed
+PASS dashboard launch order fires the cycle the trigger is met
+PASS dashboard: no launch order while trigger unmet
+PASS job_running x scheduled
+PASS job_running x held
+PASS job_running x running
+PASS job_running x code-done
+PASS job_running x done
+PASS job_running x superseded
+PASS job_running x waiting_blender_admission
+PASS job_code_done x scheduled
+PASS job_code_done x held
+PASS job_code_done x running
+PASS job_code_done x code-done
+PASS job_code_done x done
+PASS job_code_done x superseded
+PASS job_code_done x waiting_blender_admission
+PASS job_done x scheduled
+PASS job_done x held
+PASS job_done x running
+PASS job_done x code-done
+PASS job_done x done
+PASS job_done x superseded
+PASS job_done x waiting_blender_admission
+PASS pass A boundary 1373/1374 unmet
+PASS even frames never complete pass A
+PASS pass B complete on even parity
+PASS render_complete needs every frame (both parities, identity not done count)
+PASS render dict naming another job proves nothing
+PASS target done completes pass A without parity evidence
+PASS ETA = last frame + rate x odd frames left
+PASS parity_counts distinct odd
+PASS parity_counts duplicate + out-of-range odd count once/never
+PASS parity_counts duplicate/zero/negative/over even
+PASS parity_counts full set
+PASS parity_counts pass A complete despite duplicate/stale extras
+PASS parity_counts bool/fraction/nonfinite/str/None frame numbers count nothing
+PASS parity_counts inf total counts nothing
+PASS parity_counts nan total counts nothing
+PASS parity_counts bool total counts nothing
+PASS parity_counts zero total counts nothing
+PASS parity_counts no frame numbers
+PASS parity_counts odd total pass sizes
+PASS parity_counts huge-int frame number counts nothing, no crash
+PASS parity_counts huge negative frame number counts nothing
+PASS parity_counts huge float frame number counts nothing
+PASS parity_counts huge-int total counts nothing, no crash
+PASS parity_counts huge negative total counts nothing
+PASS parity_counts huge float total counts nothing
+PASS parity_counts total past MAX_TOTAL counts nothing
+PASS render job None: parity unproven, unmet, no ETA, named
+PASS render job other: parity unproven, unmet, no ETA, named
+PASS render job empty: parity unproven, unmet, no ETA, named
+PASS render job bool: parity unproven, unmet, no ETA, named
+PASS render job number: parity unproven, unmet, no ETA, named
+PASS render job missing: parity unproven
+PASS numeric total=inf x pass_a_complete: fail closed, no crash
+PASS numeric total=inf x pass_b_complete: fail closed, no crash
+PASS numeric total=inf x render_complete: fail closed, no crash
+PASS numeric total=-inf x pass_a_complete: fail closed, no crash
+PASS numeric total=-inf x pass_b_complete: fail closed, no crash
+PASS numeric total=-inf x render_complete: fail closed, no crash
+PASS numeric total=nan x pass_a_complete: fail closed, no crash
+PASS numeric total=nan x pass_b_complete: fail closed, no crash
+PASS numeric total=nan x render_complete: fail closed, no crash
+PASS numeric total=True x pass_a_complete: fail closed, no crash
+PASS numeric total=True x pass_b_complete: fail closed, no crash
+PASS numeric total=True x render_complete: fail closed, no crash
+PASS numeric total=False x pass_a_complete: fail closed, no crash
+PASS numeric total=False x pass_b_complete: fail closed, no crash
+PASS numeric total=False x render_complete: fail closed, no crash
+PASS numeric total=1.5 x pass_a_complete: fail closed, no crash
+PASS numeric total=1.5 x pass_b_complete: fail closed, no crash
+PASS numeric total=1.5 x render_complete: fail closed, no crash
+PASS numeric total=-1 x pass_a_complete: fail closed, no crash
+PASS numeric total=-1 x pass_b_complete: fail closed, no crash
+PASS numeric total=-1 x render_complete: fail closed, no crash
+PASS numeric total='2748' x pass_a_complete: fail closed, no crash
+PASS numeric total='2748' x pass_b_complete: fail closed, no crash
+PASS numeric total='2748' x render_complete: fail closed, no crash
+PASS numeric total=None x pass_a_complete: fail closed, no crash
+PASS numeric total=None x pass_b_complete: fail closed, no crash
+PASS numeric total=None x render_complete: fail closed, no crash
+PASS numeric total=huge-int x pass_a_complete: fail closed, no crash
+PASS numeric total=huge-int x pass_b_complete: fail closed, no crash
+PASS numeric total=huge-int x render_complete: fail closed, no crash
+PASS numeric total=huge-int x pass_a_complete: fail closed, no crash
+PASS numeric total=huge-int x pass_b_complete: fail closed, no crash
+PASS numeric total=huge-int x render_complete: fail closed, no crash
+PASS numeric odd_done=inf x pass_a_complete: fail closed, no crash
+PASS numeric odd_done=inf x pass_b_complete: fail closed, no crash
+PASS numeric odd_done=inf x render_complete: fail closed, no crash
+PASS numeric odd_done=-inf x pass_a_complete: fail closed, no crash
+PASS numeric odd_done=-inf x pass_b_complete: fail closed, no crash
+PASS numeric odd_done=-inf x render_complete: fail closed, no crash
+PASS numeric odd_done=nan x pass_a_complete: fail closed, no crash
+PASS numeric odd_done=nan x pass_b_complete: fail closed, no crash
+PASS numeric odd_done=nan x render_complete: fail closed, no crash
+PASS numeric odd_done=True x pass_a_complete: fail closed, no crash
+PASS numeric odd_done=True x pass_b_complete: fail closed, no crash
+PASS numeric odd_done=True x render_complete: fail closed, no crash
+PASS numeric odd_done=False x pass_a_complete: fail closed, no crash
+PASS numeric odd_done=False x pass_b_complete: fail closed, no crash
+PASS numeric odd_done=False x render_complete: fail closed, no crash
+PASS numeric odd_done=1.5 x pass_a_complete: fail closed, no crash
+PASS numeric odd_done=1.5 x pass_b_complete: fail closed, no crash
+PASS numeric odd_done=1.5 x render_complete: fail closed, no crash
+PASS numeric odd_done=-1 x pass_a_complete: fail closed, no crash
+PASS numeric odd_done=-1 x pass_b_complete: fail closed, no crash
+PASS numeric odd_done=-1 x render_complete: fail closed, no crash
+PASS numeric odd_done='2748' x pass_a_complete: fail closed, no crash
+PASS numeric odd_done='2748' x pass_b_complete: fail closed, no crash
+PASS numeric odd_done='2748' x render_complete: fail closed, no crash
+PASS numeric odd_done=None x pass_a_complete: fail closed, no crash
+PASS numeric odd_done=None x pass_b_complete: fail closed, no crash
+PASS numeric odd_done=None x render_complete: fail closed, no crash
+PASS numeric odd_done=huge-int x pass_a_complete: fail closed, no crash
+PASS numeric odd_done=huge-int x pass_b_complete: fail closed, no crash
+PASS numeric odd_done=huge-int x render_complete: fail closed, no crash
+PASS numeric odd_done=huge-int x pass_a_complete: fail closed, no crash
+PASS numeric odd_done=huge-int x pass_b_complete: fail closed, no crash
+PASS numeric odd_done=huge-int x render_complete: fail closed, no crash
+PASS numeric even_done=inf x pass_a_complete: fail closed, no crash
+PASS numeric even_done=inf x pass_b_complete: fail closed, no crash
+PASS numeric even_done=inf x render_complete: fail closed, no crash
+PASS numeric even_done=-inf x pass_a_complete: fail closed, no crash
+PASS numeric even_done=-inf x pass_b_complete: fail closed, no crash
+PASS numeric even_done=-inf x render_complete: fail closed, no crash
+PASS numeric even_done=nan x pass_a_complete: fail closed, no crash
+PASS numeric even_done=nan x pass_b_complete: fail closed, no crash
+PASS numeric even_done=nan x render_complete: fail closed, no crash
+PASS numeric even_done=True x pass_a_complete: fail closed, no crash
+PASS numeric even_done=True x pass_b_complete: fail closed, no crash
+PASS numeric even_done=True x render_complete: fail closed, no crash
+PASS numeric even_done=False x pass_a_complete: fail closed, no crash
+PASS numeric even_done=False x pass_b_complete: fail closed, no crash
+PASS numeric even_done=False x render_complete: fail closed, no crash
+PASS numeric even_done=1.5 x pass_a_complete: fail closed, no crash
+PASS numeric even_done=1.5 x pass_b_complete: fail closed, no crash
+PASS numeric even_done=1.5 x render_complete: fail closed, no crash
+PASS numeric even_done=-1 x pass_a_complete: fail closed, no crash
+PASS numeric even_done=-1 x pass_b_complete: fail closed, no crash
+PASS numeric even_done=-1 x render_complete: fail closed, no crash
+PASS numeric even_done='2748' x pass_a_complete: fail closed, no crash
+PASS numeric even_done='2748' x pass_b_complete: fail closed, no crash
+PASS numeric even_done='2748' x render_complete: fail closed, no crash
+PASS numeric even_done=None x pass_a_complete: fail closed, no crash
+PASS numeric even_done=None x pass_b_complete: fail closed, no crash
+PASS numeric even_done=None x render_complete: fail closed, no crash
+PASS numeric even_done=huge-int x pass_a_complete: fail closed, no crash
+PASS numeric even_done=huge-int x pass_b_complete: fail closed, no crash
+PASS numeric even_done=huge-int x render_complete: fail closed, no crash
+PASS numeric even_done=huge-int x pass_a_complete: fail closed, no crash
+PASS numeric even_done=huge-int x pass_b_complete: fail closed, no crash
+PASS numeric even_done=huge-int x render_complete: fail closed, no crash
+PASS numeric done=inf x pass_a_complete: fail closed, no crash
+PASS numeric done=inf x pass_b_complete: fail closed, no crash
+PASS numeric done=inf x render_complete: fail closed, no crash
+PASS numeric done=-inf x pass_a_complete: fail closed, no crash
+PASS numeric done=-inf x pass_b_complete: fail closed, no crash
+PASS numeric done=-inf x render_complete: fail closed, no crash
+PASS numeric done=nan x pass_a_complete: fail closed, no crash
+PASS numeric done=nan x pass_b_complete: fail closed, no crash
+PASS numeric done=nan x render_complete: fail closed, no crash
+PASS numeric done=True x pass_a_complete: fail closed, no crash
+PASS numeric done=True x pass_b_complete: fail closed, no crash
+PASS numeric done=True x render_complete: fail closed, no crash
+PASS numeric done=False x pass_a_complete: fail closed, no crash
+PASS numeric done=False x pass_b_complete: fail closed, no crash
+PASS numeric done=False x render_complete: fail closed, no crash
+PASS numeric done=1.5 x pass_a_complete: fail closed, no crash
+PASS numeric done=1.5 x pass_b_complete: fail closed, no crash
+PASS numeric done=1.5 x render_complete: fail closed, no crash
+PASS numeric done=-1 x pass_a_complete: fail closed, no crash
+PASS numeric done=-1 x pass_b_complete: fail closed, no crash
+PASS numeric done=-1 x render_complete: fail closed, no crash
+PASS numeric done='2748' x pass_a_complete: fail closed, no crash
+PASS numeric done='2748' x pass_b_complete: fail closed, no crash
+PASS numeric done='2748' x render_complete: fail closed, no crash
+PASS numeric done=None x pass_a_complete: fail closed, no crash
+PASS numeric done=None x pass_b_complete: fail closed, no crash
+PASS numeric done=None x render_complete: fail closed, no crash
+PASS numeric done=huge-int x pass_a_complete: fail closed, no crash
+PASS numeric done=huge-int x pass_b_complete: fail closed, no crash
+PASS numeric done=huge-int x render_complete: fail closed, no crash
+PASS numeric done=huge-int x pass_a_complete: fail closed, no crash
+PASS numeric done=huge-int x pass_b_complete: fail closed, no crash
+PASS numeric done=huge-int x render_complete: fail closed, no crash
+PASS numeric s_per_frame=inf x pass_a_complete: fail closed, no crash
+PASS numeric s_per_frame=inf x pass_b_complete: fail closed, no crash
+PASS numeric s_per_frame=inf x render_complete: fail closed, no crash
+PASS numeric s_per_frame=-inf x pass_a_complete: fail closed, no crash
+PASS numeric s_per_frame=-inf x pass_b_complete: fail closed, no crash
+PASS numeric s_per_frame=-inf x render_complete: fail closed, no crash
+PASS numeric s_per_frame=nan x pass_a_complete: fail closed, no crash
+PASS numeric s_per_frame=nan x pass_b_complete: fail closed, no crash
+PASS numeric s_per_frame=nan x render_complete: fail closed, no crash
+PASS numeric s_per_frame=True x pass_a_complete: fail closed, no crash
+PASS numeric s_per_frame=True x pass_b_complete: fail closed, no crash
+PASS numeric s_per_frame=True x render_complete: fail closed, no crash
+PASS numeric s_per_frame=False x pass_a_complete: fail closed, no crash
+PASS numeric s_per_frame=False x pass_b_complete: fail closed, no crash
+PASS numeric s_per_frame=False x render_complete: fail closed, no crash
+PASS numeric s_per_frame=1.5 x pass_a_complete: fail closed, no crash
+PASS numeric s_per_frame=1.5 x pass_b_complete: fail closed, no crash
+PASS numeric s_per_frame=1.5 x render_complete: fail closed, no crash
+PASS numeric s_per_frame=-1 x pass_a_complete: fail closed, no crash
+PASS numeric s_per_frame=-1 x pass_b_complete: fail closed, no crash
+PASS numeric s_per_frame=-1 x render_complete: fail closed, no crash
+PASS numeric s_per_frame='2748' x pass_a_complete: fail closed, no crash
+PASS numeric s_per_frame='2748' x pass_b_complete: fail closed, no crash
+PASS numeric s_per_frame='2748' x render_complete: fail closed, no crash
+PASS numeric s_per_frame=None x pass_a_complete: fail closed, no crash
+PASS numeric s_per_frame=None x pass_b_complete: fail closed, no crash
+PASS numeric s_per_frame=None x render_complete: fail closed, no crash
+PASS numeric s_per_frame=huge-int x pass_a_complete: fail closed, no crash
+PASS numeric s_per_frame=huge-int x pass_b_complete: fail closed, no crash
+PASS numeric s_per_frame=huge-int x render_complete: fail closed, no crash
+PASS numeric s_per_frame=huge-int x pass_a_complete: fail closed, no crash
+PASS numeric s_per_frame=huge-int x pass_b_complete: fail closed, no crash
+PASS numeric s_per_frame=huge-int x render_complete: fail closed, no crash
+PASS numeric last_frame_t=inf x pass_a_complete: fail closed, no crash
+PASS numeric last_frame_t=inf x pass_b_complete: fail closed, no crash
+PASS numeric last_frame_t=inf x render_complete: fail closed, no crash
+PASS numeric last_frame_t=-inf x pass_a_complete: fail closed, no crash
+PASS numeric last_frame_t=-inf x pass_b_complete: fail closed, no crash
+PASS numeric last_frame_t=-inf x render_complete: fail closed, no crash
+PASS numeric last_frame_t=nan x pass_a_complete: fail closed, no crash
+PASS numeric last_frame_t=nan x pass_b_complete: fail closed, no crash
+PASS numeric last_frame_t=nan x render_complete: fail closed, no crash
+PASS numeric last_frame_t=True x pass_a_complete: fail closed, no crash
+PASS numeric last_frame_t=True x pass_b_complete: fail closed, no crash
+PASS numeric last_frame_t=True x render_complete: fail closed, no crash
+PASS numeric last_frame_t=False x pass_a_complete: fail closed, no crash
+PASS numeric last_frame_t=False x pass_b_complete: fail closed, no crash
+PASS numeric last_frame_t=False x render_complete: fail closed, no crash
+PASS numeric last_frame_t=1.5 x pass_a_complete: fail closed, no crash
+PASS numeric last_frame_t=1.5 x pass_b_complete: fail closed, no crash
+PASS numeric last_frame_t=1.5 x render_complete: fail closed, no crash
+PASS numeric last_frame_t=-1 x pass_a_complete: fail closed, no crash
+PASS numeric last_frame_t=-1 x pass_b_complete: fail closed, no crash
+PASS numeric last_frame_t=-1 x render_complete: fail closed, no crash
+PASS numeric last_frame_t='2748' x pass_a_complete: fail closed, no crash
+PASS numeric last_frame_t='2748' x pass_b_complete: fail closed, no crash
+PASS numeric last_frame_t='2748' x render_complete: fail closed, no crash
+PASS numeric last_frame_t=None x pass_a_complete: fail closed, no crash
+PASS numeric last_frame_t=None x pass_b_complete: fail closed, no crash
+PASS numeric last_frame_t=None x render_complete: fail closed, no crash
+PASS numeric last_frame_t=huge-int x pass_a_complete: fail closed, no crash
+PASS numeric last_frame_t=huge-int x pass_b_complete: fail closed, no crash
+PASS numeric last_frame_t=huge-int x render_complete: fail closed, no crash
+PASS numeric last_frame_t=huge-int x pass_a_complete: fail closed, no crash
+PASS numeric last_frame_t=huge-int x pass_b_complete: fail closed, no crash
+PASS numeric last_frame_t=huge-int x render_complete: fail closed, no crash
+PASS over-range odd_done=1375 unmet (pass_a_complete)
+PASS over-range odd_done=2000 unmet (pass_a_complete)
+PASS over-range even_done=1375 unmet (render_complete)
+PASS over-range done=2749 unmet (render_complete)
+PASS rate inf/nan unmet preview_state: ETA unknown, no crash
+PASS preview-mentioning held job with trigger does not shadow marked delivery job
+PASS unmarked preview-mentioning job alone: no preview job
+PASS preview_delivery=1 is not the marker
+PASS preview_delivery=string is not the marker
+PASS preview_delivery=None is not the marker
+PASS marked job selected even when task never mentions preview
+PASS marked done job not live; marked held wins over marked scheduled
+PASS stats_from_mtimes huge/str total: no crash, no finish
+PASS wrong-total evidence unmet by name, no ETA (pass_a_complete)
+PASS render_total missing unmet by name (pass_a_complete)
+PASS render_total bool unmet by name (pass_a_complete)
+PASS render_total fraction unmet by name (pass_a_complete)
+PASS render_total huge-int unmet by name (pass_a_complete)
+PASS render_total str unmet by name (pass_a_complete)
+PASS render_total off-by-one unmet by name (pass_a_complete)
+PASS render_total zero unmet by name (pass_a_complete)
+PASS render_total negative unmet by name (pass_a_complete)
+PASS wrong-total evidence unmet by name, no ETA (pass_b_complete)
+PASS render_total missing unmet by name (pass_b_complete)
+PASS render_total bool unmet by name (pass_b_complete)
+PASS render_total fraction unmet by name (pass_b_complete)
+PASS render_total huge-int unmet by name (pass_b_complete)
+PASS render_total str unmet by name (pass_b_complete)
+PASS render_total off-by-one unmet by name (pass_b_complete)
+PASS render_total zero unmet by name (pass_b_complete)
+PASS render_total negative unmet by name (pass_b_complete)
+PASS wrong-total evidence unmet by name, no ETA (render_complete)
+PASS render_total missing unmet by name (render_complete)
+PASS render_total bool unmet by name (render_complete)
+PASS render_total fraction unmet by name (render_complete)
+PASS render_total huge-int unmet by name (render_complete)
+PASS render_total str unmet by name (render_complete)
+PASS render_total off-by-one unmet by name (render_complete)
+PASS render_total zero unmet by name (render_complete)
+PASS render_total negative unmet by name (render_complete)
+PASS preview markers running vs held: running wins
+PASS preview markers held vs running: running wins
+PASS preview markers code-done vs held: code-done wins
+PASS preview markers running vs code-done: running wins
+PASS preview markers held vs scheduled: held wins
+PASS preview markers scheduled vs waiting_blender_admission: scheduled wins
+PASS malformed trigger 'pass_a_complete' unmet + named
+PASS jobsdb refuses malformed trigger 'pass_a_complete'
+PASS malformed trigger {'job': 'RENDER-U2'} unmet + named
+PASS jobsdb refuses malformed trigger {'job': 'RENDER-U2'}
+PASS malformed trigger {'condition': 'job_done'} unmet + named
+PASS jobsdb refuses malformed trigger {'condition': 'job_done'}
+PASS malformed trigger {'job': 'RENDER-U2', 'condition': 'PASS_A_COMPLETE'} unmet + named
+PASS jobsdb refuses malformed trigger {'job': 'RENDER-U2', 'condition': 'PASS_A_COMPLETE'}
+PASS malformed trigger {'job': 'RENDER-U2', 'condition': 'job_done', 'eta': '17:00'} unmet + named
+PASS jobsdb refuses malformed trigger {'job': 'RENDER-U2', 'condition': 'job_done', 'eta': '17:00'}
+PASS malformed trigger {'job': 'NOPE', 'condition': 'job_done'} unmet + named
+PASS jobsdb refuses malformed trigger {'job': 'NOPE', 'condition': 'job_done'}
+PASS malformed trigger {'job': 'OPS-DAILIES-0910', 'condition': 'job_done'} unmet + named
+PASS jobsdb refuses malformed trigger {'job': 'OPS-DAILIES-0910', 'condition': 'job_done'}
+PASS malformed trigger {'job': ' RENDER-U2 ', 'condition': 'job_done'} unmet + named
+PASS jobsdb refuses malformed trigger {'job': ' RENDER-U2 ', 'condition': 'job_done'}
+PASS malformed trigger {'job': True, 'condition': 'job_done'} unmet + named
+PASS jobsdb refuses malformed trigger {'job': True, 'condition': 'job_done'}
+PASS malformed trigger {'job': 'RENDER-U2', 'condition': None} unmet + named
+PASS jobsdb refuses malformed trigger {'job': 'RENDER-U2', 'condition': None}
+PASS jobsdb accepts structured trigger
+PASS constraint diag unmet: names job+ETA, no DO NOW
+PASS constraint Ready counts met trigger only
+PASS known-bad catalogue: 25 mutants killed, 13 shapes not applicable named
+PASS known-bad catalogue render dict: 98 mutants killed, 10 shapes not applicable named
+PASS live OPS-DAILIES-0910 carries structured pass-A trigger + marker
+PASS live preview_state names the live marked job (None)
+PASS OPS-DAILIES-0910 status done -> preview job None
+PASS OPS-DAILIES-0910 status superseded -> preview job None
+PASS OPS-DAILIES-0910 status held -> preview job OPS-DAILIES-0910
+PASS OPS-DAILIES-0910 status running -> preview job OPS-DAILIES-0910
+PASS OPS-DAILIES-0910 status scheduled -> preview job OPS-DAILIES-0910
+350/350 ALL PASS

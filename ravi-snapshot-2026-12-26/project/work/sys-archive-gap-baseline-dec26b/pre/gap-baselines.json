@@ -1,0 +1,14 @@
+{
+ "named limit accepted": {
+  "t": "2026-12-26T06:30:12-05:00",
+  "count_at_fix": 27,
+  "fix_job": "SYS-ARCHIVE-GAP-SOURCE-DEC26",
+  "evidence": "worker_build rule 12 named-limit form (limit+consumer/census+a/b/c absent) and worker_review step 6: a builder-named limit accepted on that evidence is recorded in job evidence, not archived again; repeat_key names the specific rule, never the outcome bucket"
+ },
+ "worker build fail closed by name": {
+  "t": "2026-12-26T06:30:12-05:00",
+  "count_at_fix": 20,
+  "fix_job": "SYS-ARCHIVE-GAP-SOURCE-DEC26",
+  "evidence": "jobsdb code_done hostile gate (SYS-ARCHIVE-SKILL-GAP-SOURCE-2) plus worker_build self-probe shapes added here: falsy wrong-shape container, unhashable key/id, CLI missing/empty/malformed input, padded/duplicate entries; repeat_key names the shape class"
+ }
+}

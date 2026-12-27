@@ -1,0 +1,12 @@
+test_dash_panels_agree rc=0 0.0s ALL PASS
+test_future_timestamp_gate rc=0 0.0s ALL PASS
+test_timestamp_order_gate rc=0 0.0s ALL PASS
+test_auditor_dailies_rule rc=0 0.0s 58/58 PASS
+test_blender_detect rc=0 0.0s ALL PASS
+test_chat_scan rc=0 0.0s 28 PASS, 0 FAIL []
+test_code_done_evidence rc=0 0.0s FAILURES: none
+test_daily_feeds_constraint rc=0 0.0s ALL PASS
+test_skills_panel_match rc=0 0.0s FAILURES: none
+test_started_kind_gate rc=0 0.0s ALL PASS
+roles/test_wrangler_draft rc=0 0.0s FAILURES none
+skills-audit/round2/test_table_r2 rc=0 0.0s ALL PASS

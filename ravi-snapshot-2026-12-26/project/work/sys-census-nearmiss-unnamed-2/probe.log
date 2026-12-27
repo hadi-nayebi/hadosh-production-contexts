@@ -1,0 +1,53 @@
+PASS shrink source_count 224->66 refused
+PASS shrink judged_count 66->10 (named grows) refused
+PASS shrink named_unjudged 158->124 (judged grows) refused
+PASS invalidate in place (residue) refused
+PASS unjudged_reasons dropped refused
+PASS unjudged_reasons replaced refused
+PASS count turned float refused
+PASS cwd turned bogus refused
+PASS first-record invalid on scheduled job refused
+PASS first-record valid on scheduled job accepted
+PASS first-record invalid on running job refused
+PASS first-record valid on running job accepted
+PASS first-record invalid on code-done job refused
+PASS first-record valid on code-done job accepted
+PASS first-record invalid on done job refused
+PASS first-record valid on done job accepted
+PASS new born scheduled invalid record refused
+PASS new born scheduled valid record accepted
+PASS new born scheduled claim none accepted
+PASS first-record claim none without reason refused
+PASS unchanged valid record accepted
+PASS source/judged/named all grow accepted
+PASS reason added accepted
+PASS none->censuses strengthening accepted
+PASS none->invalid censuses refused
+PASS invalid history untouched passes
+PASS history no record unrelated edit passes
+live censuses records: 8
+PASS live SYS-PROSE-COUNT-DRIFT-3 unchanged accepted
+PASS live SYS-PROSE-COUNT-DRIFT-3 shrink refused
+PASS live SYS-PROSE-COUNT-DRIFT-3 first-record residue refused
+PASS live U4-SIGN-PRESENCE-AUDIT unchanged accepted
+PASS live U4-SIGN-PRESENCE-AUDIT shrink refused
+PASS live U4-SIGN-PRESENCE-AUDIT first-record residue refused
+PASS live U4-DASHED-LINE-AUDIT unchanged accepted
+PASS live U4-DASHED-LINE-AUDIT shrink refused
+PASS live U4-DASHED-LINE-AUDIT first-record residue refused
+PASS live U4-ARROW-STANDARD-AUDIT unchanged accepted
+PASS live U4-ARROW-STANDARD-AUDIT shrink refused
+PASS live U4-ARROW-STANDARD-AUDIT first-record residue refused
+PASS live U4-MOTION-GRAMMAR-AUDIT unchanged accepted
+PASS live U4-MOTION-GRAMMAR-AUDIT shrink refused
+PASS live U4-MOTION-GRAMMAR-AUDIT first-record residue refused
+PASS live U4-EXIT-AUDIT unchanged accepted
+PASS live U4-EXIT-AUDIT shrink refused
+PASS live U4-EXIT-AUDIT first-record residue refused
+PASS live U4-WORKSHOP-LOOK-AUDIT unchanged accepted
+PASS live U4-WORKSHOP-LOOK-AUDIT shrink refused
+PASS live U4-WORKSHOP-LOOK-AUDIT first-record residue refused
+PASS live U4-ARROW-STANDARD-AUDIT-2 unchanged accepted
+PASS live U4-ARROW-STANDARD-AUDIT-2 shrink refused
+PASS live U4-ARROW-STANDARD-AUDIT-2 first-record residue refused
+PROBE PASS 50 FAIL 0

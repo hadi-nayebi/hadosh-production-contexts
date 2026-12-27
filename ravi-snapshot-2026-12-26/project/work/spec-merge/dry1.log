@@ -1,0 +1,17 @@
+DRYRUN chunk 1-842: 18 rows skipped (not drawn in range), scoped spec /home/hatch/workspace/projects/section-zero-blender/work/spec-merge/u3/spec-chunk-0001-0842
+DRYRUN /home/hatch/workspace/projects/section-zero-blender/work/spec-merge/u3/spec-chunk-0001-0842: FAIL
+  L0_render      ok
+  L1_sets        ok
+  L2_assets      ok
+  L3_desk_words  ok
+  L4_anim        ASSERT: no single editable object 'History vector | B023 RECENT' (0): []  [dryrun_build.py:1572 <lambda> <- build_unit.py:265 L4_anim <- build_unit.py:79 local_obj]
+  L4b_hide       ASSERT (cascade): no single editable object 'Arrowhead | B023 EARLIER' (0): []  [build_unit.py:338 L4b_hide <- build_unit.py:313 hide_carrier <- build_unit.py:79 local_obj]
+  L5_look        ASSERT (cascade): Map | speedboat | line | sheen head  [dryrun_build.py:1549 run_layer <- dryrun_build.py:1575 <lambda> <- build_unit.py:497 L5_look]
+  L5b_fades      ok
+  L6_camera      ok
+  L6b_rigs       ok
+  L7_sound       ok
+  spec paths dereferenced: 913
+  census assets     unit3-build/assets/u3_props.blend objects=778 materials=282 collections=11
+  census dictionary kit/assets/dictionary.blend objects=40 materials=15 collections=1
+  census sets       kit/workshop_set.blend objects=639 materials=70 collections=11

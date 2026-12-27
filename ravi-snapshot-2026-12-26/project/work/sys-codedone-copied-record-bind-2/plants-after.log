@@ -1,0 +1,10 @@
+PASS bound pure copy zero new got=refuse want=refuse
+PASS unbound copy + duplicate copied hostile got=refuse want=refuse
+PASS unbound copy + third-job hostile got=refuse want=refuse
+PASS control unbound pure copy got=refuse want=refuse
+PASS control own hostile got=accept want=accept
+PASS control new scheduled unbound copy got=refuse want=refuse
+PASS code_done None then unbound record got=refuse want=refuse
+PASS code_done string then unbound record got=refuse want=refuse
+CENSUS identical-record groups 1 [['U3-COMPARE-HARDEN', 'U3-COMPARE-HARDEN-2']]
+FAILURES: none

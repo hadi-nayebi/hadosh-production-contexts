@@ -1,0 +1,50 @@
+{
+ "named limit accepted": {
+  "t": "2026-12-26T06:30:12-05:00",
+  "count_at_fix": 27,
+  "fix_job": "SYS-ARCHIVE-GAP-SOURCE-DEC26",
+  "evidence": "worker_build rule 12 named-limit form (limit+consumer/census+a/b/c absent) and worker_review step 6: a builder-named limit accepted on that evidence is recorded in job evidence, not archived again; repeat_key names the specific rule, never the outcome bucket"
+ },
+ "worker build fail closed by name": {
+  "t": "2026-12-26T06:30:12-05:00",
+  "count_at_fix": 20,
+  "fix_job": "SYS-ARCHIVE-GAP-SOURCE-DEC26",
+  "evidence": "jobsdb code_done hostile gate (SYS-ARCHIVE-SKILL-GAP-SOURCE-2) plus worker_build self-probe shapes added here: falsy wrong-shape container, unhashable key/id, CLI missing/empty/malformed input, padded/duplicate entries; repeat_key names the shape class"
+ },
+ "worker build rule 1": {
+  "t": "2026-12-26T09:19:52-05:00",
+  "count_at_fix": 15,
+  "fix_job": "SYS-RULE1-GAP-REFIRE-4",
+  "evidence": "jobsdb code-done gate grammar inverted (Ravi rescope after three shape-enumeration shortcuts): every maximal digit-bearing token in a derived claim binds whole as printed in its log, exemptions only named hashes/identifiers/paths each proven against the live claim census (every digit token classified bound or exempt-by-name, residual 0, work/sys-rule1-gap-refire-4/census.py); fraction 32/35, ratio, dimension, count-joined words (count42, PASS1130, total27/0, n=124) bind whole, never fragments; known-bad reviewer plants rounds 1-3 plus builder probe FAIL before, PASS after; worker_build code-done gate section states the inverted rule where builders read it"
+ },
+ "checked copy vs live source": {
+  "t": "2026-12-26T08:06:28-05:00",
+  "count_at_fix": 3,
+  "fix_job": "SYS-ARCHIVE-GAP-BASELINE-DEC26B",
+  "evidence": "worker_build rule 8: a check reading a copy proves nothing about the live source; read live where a script can reach it, else copy carries must-match note naming live source and review diffs live vs copy verbatim; reconciling copies preserves single-copy hunks or fails loudly"
+ },
+ "worker review critical boundary value": {
+  "t": "2026-12-26T08:06:28-05:00",
+  "count_at_fix": 3,
+  "fix_job": "SYS-ARCHIVE-GAP-BASELINE-DEC26B",
+  "evidence": "worker_build rule 4: every limit/threshold/class boundary probed at the boundary value, one step inside and outside (float neighbours), plus no-previous case; direction stated, only-strictens/reports is archive with live census, loosens/hides/passes is must-fix"
+ },
+ "worker review critical unseen spellings": {
+  "t": "2026-12-26T09:36:27-05:00",
+  "count_at_fix": 10,
+  "fix_job": "SYS-UNSEEN-SPELLINGS-GAP-2",
+  "evidence": "structural gate in jobsdb.py (round 1 skill-line procedure re-fired at 3 since 08:52:19 baseline, archive rows 201/202/205): every review close and verdict write must carry spelling_shape_evidence -- claimed enumeration with live census (command+cwd+count_outside printed in log) and unseen plant (spelling+outcome vocabulary+result), or claim none with reason; absent/malformed refused by name at the register write edge, valid record monotonic, re-type evasion covered; worker_review critical list names the structured field; known-bad replay of the 3 live rows' closes FAIL before, PASS after (work/sys-unseen-spellings-gap-2/probe.py)"
+ },
+ "new prose count drift": {
+  "t": "2026-12-26T09:44:15-05:00",
+  "count_at_fix": 7,
+  "fix_job": "SYS-PROSE-COUNT-DRIFT",
+  "evidence": "structural gate in jobsdb.py prose_count_problems: build/research entering code-done (or done skipping it) records prose_count_evidence -- claim none with reason, or evidence prose files whose every digit-bearing token (code_done grammar) is printed whole in a stored log or exempted by name with reason; unbound/stale/duplicate/reasonless refuse by name, valid record monotonic, re-type covered; known-bad live rows 1/148 replayed FAIL before PASS after (work/sys-prose-count-drift/probe.py); worker_build/worker_research skill lines name the record; new test classified report tier same job"
+ },
+ "new census near miss objects unnamed": {
+  "t": "2026-12-26T10:18:22-05:00",
+  "count_at_fix": 4,
+  "fix_job": "SYS-CENSUS-NEARMISS-UNNAMED",
+  "evidence": "structural gate in jobsdb.py census_problems (skill line alone re-fired at 3, archive rows 203/210/211/230): every build/research job entering code-done (or done skipping it) records census_evidence -- claim none with reason, or each census naming its full source (every drawn object in the dump; keyword sets only classify) with source_count = judged_count + named_unjudged_count, unjudged reasons, counts printed whole in stored log; keyword universe 139+24 of 1356 drawn and the three live rows' closes refuse by name, full universe 66+158 of 224 passes (work/sys-census-nearmiss-unnamed/probe.py); recorded censuses record monotonic in recorded shape; worker_research census line and worker_build code-done gate section name the record; new test classified report tier same job"
+ }
+}

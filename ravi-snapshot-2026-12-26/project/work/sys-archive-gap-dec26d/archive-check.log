@@ -1,0 +1,23 @@
+archive items 431 · without valid disposition 0 [] · resolved by done owner job 33
+dead disposition targets 1
+DEAD TARGET: line 427: job target SKILLS-UNJUDGED-LINES-1339 is done but no resolution record (unverified: nobody checked it handled this item) -> re-disposition (lesson/job/dropped with a live target, or resolved record with evidence)
+SKILL GAP: skills table: new line unjudged after sweep seen 3 times (dropped 2/job 1) -> fix at source (brief/skill/tool)
+GAP BASELINE: worker_build: fail closed by name total 22, 2 since source fix SYS-ARCHIVE-GAP-SOURCE-DEC26 2026-12-26T06:30:12-05:00 (gap re-fires at 3) (spellings merged: ['worker_build fail-closed by name', 'worker_build: fail closed by name'])
+GAP BASELINE: checked copy vs live source total 4, 1 since source fix SYS-ARCHIVE-GAP-BASELINE-DEC26B 2026-12-26T08:06:28-05:00 (gap re-fires at 3)
+GAP BASELINE: new: prose count drift total 8, 1 since source fix SYS-PROSE-COUNT-DRIFT 2026-12-26T09:44:15-05:00 (gap re-fires at 3)
+GAP BASELINE: audit judge: NaN measured value passes total 8, 0 since source fix SYS-ARCHIVE-GAP-BASELINE-DEC26C 2026-12-26T12:06:05-05:00 (gap re-fires at 3)
+GAP BASELINE: audit judge: identity dimensions printed never judged total 3, 0 since source fix SYS-ARCHIVE-GAP-DEC26D 2026-12-26T13:51:06-05:00 (gap re-fires at 3)
+GAP BASELINE: audit judge: identity dimensions unjudged total 4, 0 since source fix SYS-ARCHIVE-GAP-DEC26D 2026-12-26T13:51:06-05:00 (gap re-fires at 3)
+GAP BASELINE: audit judge: missing key defaults clean total 3, 0 since source fix SYS-ARCHIVE-GAP-DEC26D 2026-12-26T13:51:06-05:00 (gap re-fires at 3)
+GAP BASELINE: audit judge: printed dimension never judged total 25, 0 since source fix SYS-ARCHIVE-GAP-DEC26D 2026-12-26T13:51:06-05:00 (gap re-fires at 3)
+GAP BASELINE: audit named limit: unrecorded fields unnamed total 6, 0 since source fix SYS-ARCHIVE-GAP-DEC26D 2026-12-26T13:51:06-05:00 (gap re-fires at 3)
+GAP BASELINE: audit named limit: unrecorded struct fields unnamed total 7, 0 since source fix SYS-ARCHIVE-GAP-DEC26D 2026-12-26T13:51:06-05:00 (gap re-fires at 3)
+GAP BASELINE: census near-miss objects unnamed total 15, 0 since source fix SYS-ARCHIVE-GAP-DEC26D 2026-12-26T13:51:06-05:00 (gap re-fires at 3) (spellings merged: ['census near-miss objects unnamed', 'new: census near-miss objects unnamed'])
+GAP BASELINE: named limit accepted total 27, 0 since source fix SYS-ARCHIVE-GAP-SOURCE-DEC26 2026-12-26T06:30:12-05:00 (gap re-fires at 3)
+GAP BASELINE: worker_build rule 1 total 15, 0 since source fix SYS-RULE1-GAP-REFIRE-4 2026-12-26T09:19:52-05:00 (gap re-fires at 3)
+GAP BASELINE: worker_research census: judge states unjudged dimensions total 3, 0 since source fix SYS-ARCHIVE-GAP-DEC26D 2026-12-26T13:51:06-05:00 (gap re-fires at 3)
+GAP BASELINE: worker_research census: unseen spelling outside claimed set total 11, 0 since source fix SYS-ARCHIVE-GAP-DEC26D 2026-12-26T13:51:06-05:00 (gap re-fires at 3)
+GAP BASELINE: worker_review critical: boundary value total 3, 0 since source fix SYS-ARCHIVE-GAP-BASELINE-DEC26B 2026-12-26T08:06:28-05:00 (gap re-fires at 3)
+GAP BASELINE: worker_review critical: unseen spellings total 17, 0 since source fix SYS-ARCHIVE-GAP-BASELINE-DEC26C 2026-12-26T12:06:05-05:00 (gap re-fires at 3)
+escapes 2
+CHECK FAIL: 0 without valid disposition, 1 dead targets, 0 baseline problems

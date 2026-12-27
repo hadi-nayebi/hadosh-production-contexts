@@ -1,0 +1,11 @@
+PASS removing baseline re-fires one merged gap seen 12
+PASS merged baseline bound: total 12, 0 since, rc 0
+PASS 3 variant rows after fix re-fire the one gap
+PASS count_at_fix off by one named, rc 1
+PASS baseline with no fix_job named, rc 1
+PASS baseline with fix_job not in register named, rc 1
+PASS baseline with empty evidence (no census reason) named, rc 1
+PASS baseline with bool count named, rc 1
+PASS baseline key carrying new prefix named non-canonical, rc 1
+PASS canon idempotent; lone new and empty stay named shapes
+PROBE PASS 10/10

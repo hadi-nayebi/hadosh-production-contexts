@@ -1,0 +1,12 @@
+PASS estimate_min migrates to est_min on write
+PASS existing est_min wins; legacy key dropped
+PASS validate rejects estimate_min
+PASS review verdict copied onto the reviewed job in the same write
+PASS a verdict from a different review is never overwritten
+Traceback (most recent call last):
+  File "/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/test_rules_0155.py", line 53, in <module>
+    d = jobsdb.update(str_reviews, path=p)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/jobsdb.py", line 2330, in update
+    raise ValueError("long-job split-reason gate: "
+ValueError: long-job split-reason gate: cannot register: B4: est_min None is not a positive finite number, so the atomic-job rule cannot tell whether it splits; set est_min from the brief

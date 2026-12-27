@@ -1,0 +1,16 @@
+archive rows 326
+audit judge nan measured value passes: total 8 dispositions {'lesson': 8} spellings {'audit judge: NaN measured value passes': 8}
+  baseline t 2026-12-26T12:06:05-05:00 count_at_fix 8 census 8 since 0 fix_job SYS-ARCHIVE-GAP-BASELINE-DEC26C status running
+  source marker 'NONFINITE' in ~/workspace/custom-skills/worker_research/SKILL.md lines [19]
+census near miss objects unnamed: total 12 dispositions {'dropped': 1, 'lesson': 11} spellings {'new: census near-miss objects unnamed': 4, 'census near-miss objects unnamed': 8}
+  baseline t 2026-12-26T12:06:05-05:00 count_at_fix 12 census 12 since 0 fix_job SYS-ARCHIVE-GAP-BASELINE-DEC26C status running
+  source marker 'count_outside' in ~/workspace/custom-skills/worker_research/SKILL.md lines [19, 41, 50]
+worker research census unseen spelling outside claimed set: total 6 dispositions {'lesson': 6} spellings {'worker_research census: unseen spelling outside claimed set': 6}
+  baseline t 2026-12-26T12:06:05-05:00 count_at_fix 6 census 6 since 0 fix_job SYS-ARCHIVE-GAP-BASELINE-DEC26C status running
+  source marker 'unseen-spelling plant' in ~/workspace/custom-skills/worker_research/SKILL.md lines [19]
+worker review critical unseen spellings: total 17 dispositions {'dropped': 8, 'job': 3, 'lesson': 6} spellings {'worker_review critical: unseen spellings': 17}
+  baseline t 2026-12-26T12:06:05-05:00 count_at_fix 17 census 17 since 0 fix_job SYS-ARCHIVE-GAP-BASELINE-DEC26C status running
+  source marker 'never prefix' in ~/workspace/custom-skills/worker_review/SKILL.md lines [18]
+judged rows 43 other rows 283
+baseline keys 10 ['audit judge nan measured value passes', 'census near miss objects unnamed', 'checked copy vs live source', 'named limit accepted', 'prose count drift', 'worker build fail closed by name', 'worker build rule 1', 'worker research census unseen spelling outside claimed set', 'worker review critical boundary value', 'worker review critical unseen spellings']
+CENSUS PASS: 4 keys x {merged census, baseline bound, source line at skill top}

@@ -1,0 +1,95 @@
+--help                                 rc=0 run=True FAIL
+   want rc=0 run=False text~'Usage'; got text: CI PASS 0/0 wall 0.0s
+GATE OK (film tier): stub
+
+-h                                     rc=0 run=True FAIL
+   want rc=0 run=False text~'Usage'; got text: CI PASS 0/0 wall 0.0s
+GATE OK (film tier): stub
+
+--teir film                            rc=0 run=True FAIL
+   want rc=2 run=False text~'--teir'; got text: CI PASS 0/0 wall 0.0s
+GATE OK (film tier): stub
+
+--require-x                            rc=0 run=True FAIL
+   want rc=2 run=False text~'--require-x'; got text: CI PASS 0/0 wall 0.0s
+GATE OK (film tier): stub
+
+--bogus                                rc=0 run=True FAIL
+   want rc=2 run=False text~'--bogus'; got text: CI PASS 0/0 wall 0.0s
+GATE OK (film tier): stub
+
+positional                             rc=0 run=True FAIL
+   want rc=2 run=False text~'positional'; got text: CI PASS 0/0 wall 0.0s
+GATE OK (film tier): stub
+
+-x                                     rc=0 run=True FAIL
+   want rc=2 run=False text~'-x'; got text: CI PASS 0/0 wall 0.0s
+GATE OK (film tier): stub
+
+--                                     rc=0 run=True FAIL
+   want rc=2 run=False text~'--'; got text: CI PASS 0/0 wall 0.0s
+GATE OK (film tier): stub
+
+--suite                                rc='CRASH IndexError: list index out of range' run=False FAIL
+   want rc=2 run=False text~'--suite'; got text: 
+--tier                                 rc='CRASH IndexError: list index out of range' run=False FAIL
+   want rc=2 run=False text~'--tier'; got text: 
+--suite --tier film                    rc=0 run=True FAIL
+   want rc=2 run=False text~'--suite'; got text: CI PASS 0/0 wall 0.0s
+GATE OK (film tier): stub
+
+--suite=                               rc=0 run=True FAIL
+   want rc=2 run=False text~'--suite'; got text: CI PASS 0/0 wall 0.0s
+GATE OK (film tier): stub
+
+--suite bogus                          rc=0 run=True FAIL
+   want rc=2 run=False text~'bogus'; got text: CI PASS 0/0 wall 0.0s
+GATE OK (film tier): stub
+
+--suite kit,bogus                      rc=0 run=True FAIL
+   want rc=2 run=False text~'bogus'; got text: CI PASS 0/0 wall 0.0s
+GATE OK (film tier): stub
+
+--tier bogus                           rc=1 run=False FAIL
+   want rc=2 run=False text~'bogus'; got text: CI REFUSED: no checks in tier 'bogus'
+
+--serial --parallel                    rc=0 run=True FAIL
+   want rc=2 run=False text~'--parallel'; got text: CI PASS 0/0 wall 0.0s
+GATE OK (film tier): stub
+
+--suite kit --suite ops                rc=0 run=True FAIL
+   want rc=2 run=False text~'--suite'; got text: CI PASS 0/0 wall 0.0s
+GATE OK (film tier): stub
+
+--list --require                       rc=0 run=False FAIL
+   want rc=2 run=False text~'--require'; got text: kit build-checks /usr/bin/python3 kit/selftest_checks.py
+kit builder-verify /usr/bin/python3 kit/selftest_builder_verify.py
+kit builder-dryrun /usr/bin/python3 kit/dryrun_build.py --ci
+kit builder-preflight /usr/bin/python3 kit/preflight_build.py --ci
+kit encode-splice /usr/bin/python3 kit/selftest_
+--require --serial                     rc=0 run=False FAIL
+   want rc=2 run=False text~'--serial'; got text: CI GATE OK: stub
+
+--list --bogus                         rc=0 run=False FAIL
+   want rc=2 run=False text~'--bogus'; got text: kit build-checks /usr/bin/python3 kit/selftest_checks.py
+kit builder-verify /usr/bin/python3 kit/selftest_builder_verify.py
+kit builder-dryrun /usr/bin/python3 kit/dryrun_build.py --ci
+kit builder-preflight /usr/bin/python3 kit/preflight_build.py --ci
+kit encode-splice /usr/bin/python3 kit/selftest_
+--help --bogus                         rc=0 run=True FAIL
+   want rc=0 run=False text~'Usage'; got text: CI PASS 0/0 wall 0.0s
+GATE OK (film tier): stub
+
+--bogus --help                         rc=0 run=True FAIL
+   want rc=2 run=False text~'--bogus'; got text: CI PASS 0/0 wall 0.0s
+GATE OK (film tier): stub
+
+(none)                                 rc=0 run=True ok
+--suite kit                            rc=0 run=True ok
+--suite=kit,ops                        rc=0 run=True ok
+--tier film                            rc=0 run=True ok
+--tier=report --serial                 rc=0 run=True ok
+--parallel                             rc=0 run=True ok
+--list                                 rc=0 run=False ok
+--require                              rc=0 run=False ok
+FAILURES: [['--help'], ['-h'], ['--teir', 'film'], ['--require-x'], ['--bogus'], ['positional'], ['-x'], ['--'], ['--suite'], ['--tier'], ['--suite', '--tier', 'film'], ['--suite='], ['--suite', 'bogus'], ['--suite', 'kit,bogus'], ['--tier', 'bogus'], ['--serial', '--parallel'], ['--suite', 'kit', '--suite', 'ops'], ['--list', '--require'], ['--require', '--serial'], ['--list', '--bogus'], ['--help', '--bogus'], ['--bogus', '--help']]

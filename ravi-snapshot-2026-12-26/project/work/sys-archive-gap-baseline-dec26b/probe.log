@@ -1,0 +1,9 @@
+PASS baseline removed re-fires gap: worker build rule 1
+PASS count_at_fix off by one refused by name: worker build rule 1
+PASS baseline removed re-fires gap: checked copy vs live source
+PASS count_at_fix off by one refused by name: checked copy vs live source
+PASS baseline removed re-fires gap: worker review critical boundary value
+PASS count_at_fix off by one refused by name: worker review critical boundary value
+PASS non-object baseline entry refused by name
+PASS 3 rows after fix re-fire gap
+PROBE PASS
