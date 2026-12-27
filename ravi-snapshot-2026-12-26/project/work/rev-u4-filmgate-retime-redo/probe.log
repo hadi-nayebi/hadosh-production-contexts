@@ -1,0 +1,38 @@
+copy tree /tmp/rev-retime-redo-h9_ql_km/proj inodes differ OK
+PASS good pinned hash-bound records RETIME RECORD u4 c01: a931164a2638 -> 0511fb135b87, 1962 -> 1950 frames, written /tmp/rev-retime-redo-h9_ql_km/proj/draft/u4/c01/retime.json
+PASS record hashes/pauses exact 
+PASS out replaced by unretimed bytes rc=2 wrote=False RETIME RECORD REFUSED u4 c01: output /tmp/rev-retime-redo-h9_ql_km/proj/retimed.blend sha256 a931164a2638dbd1808fdffeda0a860920d36434f3ea6159816eda4ccc4fdccd !=
+PASS out edited (1 byte appended) rc=2 wrote=False RETIME RECORD REFUSED u4 c01: output /tmp/rev-retime-redo-h9_ql_km/proj/retimed.blend sha256 1164f939d6e5afc2627b386a377e6674d5b5a5da9e0b86bc97b3ead2abef3b3d !=
+PASS src replaced, old mtime restored rc=2 wrote=False RETIME RECORD REFUSED u4 c01: source /tmp/rev-retime-redo-h9_ql_km/proj/gen.blend sha256 1242891efaa990f53159a73dc5ee1772031bad463df93cdbc0a091f07b0a3f2f != ret
+PASS report dst_sha256 tampered RETIME RECORD REFUSED u4 c01: output /tmp/rev-retime-redo-h9_ql_km/proj/retimed.blend sha256 0511fb135b871f3ff5452d0367e75920ff7ebb991ee6285fd1f5c5cce4c59fa9 !=
+PASS report src_sha256 uppercase (unseen spelling) RETIME RECORD REFUSED u4 c01: retime report src_sha256 'A931164A2638DBD1808FDFFEDA0A860920D36434F3EA6159816EDA4CCC4FDCCD' is not a SHA-256 (report predates hash
+PASS missing src_sha256 binding rc=2 wrote=False RETIME RECORD REFUSED u4 c01: retime report src_sha256 None is not a SHA-256 (report predates hash-bound provenance): re-run kit/retime_scene.py
+PASS missing dst_sha256 binding rc=2 wrote=False RETIME RECORD REFUSED u4 c01: retime report dst_sha256 None is not a SHA-256 (report predates hash-bound provenance): re-run kit/retime_scene.py
+PASS short dst_sha256 rc=2 wrote=False RETIME RECORD REFUSED u4 c01: retime report dst_sha256 'abc123' is not a SHA-256 (report predates hash-bound provenance): re-run kit/retime_scene.py
+PASS non-string dst_sha256 rc=2 wrote=False RETIME RECORD REFUSED u4 c01: retime report dst_sha256 12345 is not a SHA-256 (report predates hash-bound provenance): re-run kit/retime_scene.py
+PASS failure report (curve_mismatches>0, no dst hash) rc=2 wrote=False RETIME RECORD REFUSED u4 c01: retime report curve_mismatches 3 is not the integer 0
+PASS wrong-total pauses [[119,-9]] vs pin (expect matches its own total) rc=2 wrote=False RETIME RECORD REFUSED u4 c01: retime report pauses [[119, -9]] != --pauses [[119, -9], [1290, -3]] (not the intended edit list)
+PASS same-total [[119,-12]] rc=2 wrote=False RETIME RECORD REFUSED u4 c01: retime report pauses [[119, -12]] != --pauses [[119, -9], [1290, -3]] (not the intended edit list)
+PASS same-total [[500,-9],[1290,-3]] rc=2 wrote=False RETIME RECORD REFUSED u4 c01: retime report pauses [[500, -9], [1290, -3]] != --pauses [[119, -9], [1290, -3]] (not the intended edit list)
+PASS same-total duplicate [[119,-9],[119,-3]] (unseen) rc=2 wrote=False RETIME RECORD REFUSED u4 c01: retime report pauses [[119, -9], [119, -3]] != --pauses [[119, -9], [1290, -3]] (not the intended edit list)
+PASS reordered pin [[1290,-3],[119,-9]] rc=2 wrote=False RETIME RECORD REFUSED u4 c01: retime report pauses [[119, -9], [1290, -3]] != --pauses [[1290, -3], [119, -9]] (not the intended edit list)
+PASS malformed --pauses not json rc=2 wrote=False RETIME RECORD REFUSED u4 c01: --pauses 'not json' is not JSON [[frame, delta], ...]
+PASS malformed --pauses [[119.0,-9],[1290,-3]] rc=2 wrote=False RETIME RECORD REFUSED u4 c01: --pauses '[[119.0,-9],[1290,-3]]' is not a non-empty [[frame, delta], ...] list of integers
+PASS malformed --pauses [[true,-9],[1290,-3]] rc=2 wrote=False RETIME RECORD REFUSED u4 c01: --pauses '[[true,-9],[1290,-3]]' is not a non-empty [[frame, delta], ...] list of integers
+PASS malformed --pauses [] rc=2 wrote=False RETIME RECORD REFUSED u4 c01: --pauses '[]' is not a non-empty [[frame, delta], ...] list of integers
+PASS malformed --pauses [[119]] rc=2 wrote=False RETIME RECORD REFUSED u4 c01: --pauses '[[119]]' is not a non-empty [[frame, delta], ...] list of integers
+PASS malformed --pauses {"119":-9} rc=2 wrote=False RETIME RECORD REFUSED u4 c01: --pauses '{"119":-9}' is not a non-empty [[frame, delta], ...] list of integers
+PASS malformed --pauses [[119,-9,0],[1290,-3]] rc=2 wrote=False RETIME RECORD REFUSED u4 c01: --pauses '[[119,-9,0],[1290,-3]]' is not a non-empty [[frame, delta], ...] list of integers
+PASS malformed --pauses [[119,"-9"],[1290,-3]] rc=2 wrote=False RETIME RECORD REFUSED u4 c01: --pauses '[[119,"-9"],[1290,-3]]' is not a non-empty [[frame, delta], ...] list of integers
+PASS malformed --pauses null rc=2 wrote=False RETIME RECORD REFUSED u4 c01: --pauses 'null' is not a non-empty [[frame, delta], ...] list of integers
+PASS malformed --pauses [[119,-9],1290] rc=2 wrote=False RETIME RECORD REFUSED u4 c01: --pauses '[[119,-9],1290]' is not a non-empty [[frame, delta], ...] list of integers
+PASS wrong --expect rc=2 wrote=False RETIME RECORD REFUSED u4 c01: retime report new_frames 1950 != --expect 1949
+PASS report names another src rc=2 wrote=False RETIME RECORD REFUSED u4 c01: retime report names src '/elsewhere.blend' dst '/tmp/rev-retime-redo-h9_ql_km/proj/retimed.blend', not /tmp/rev-retime-redo-h9_ql_
+PASS orig-from-plan property rc=2 wrote=False RETIME RECORD REFUSED u4 c01: retime report scene property {'orig_frames': 1962} is not the keyed map (orig_frames 1962, pauses [[119, -9], [1290, -3]])
+PASS retime_scene: src hash < make_local < save < dst hash < report write {'src_sha256=sha256_file(src)': 4735, 'make_local': 5016, 'save_as_mainfile': 11002, "rep['dst_sha256'] = sha256_file(dst)": 11058}
+PASS retime_scene: failure report written in bad branch, dst hash only after save 
+PASS sha256_file == hashlib on saved bytes 
+live record draft/u4/c01/retime.json pauses_shape True hash_shape True hashes_match_files True
+census live retime records 1 count_outside 0
+PASS census: every live record inside claimed shapes, hashes match files 
+PROBE RESULT ALL PASS

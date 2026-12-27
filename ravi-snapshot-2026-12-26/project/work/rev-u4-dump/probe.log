@@ -1,0 +1,6 @@
+scene keys ['anim', 'camera', 'compositor', 'compositor_nodes', 'custom_props', 'cycles', 'engine', 'exposure', 'film_transparent', 'fps', 'gamma', 'handlers', 'look', 'markers', 'motion_blur', 'name', 'res', 'view_layers', 'view_transform', 'world']
+anim null
+compositor_nodes {"types": ["CompositorNodeComposite", "CompositorNodeMixRGB", "CompositorNodeRLayers"], "images": [], "groups": [], "anim": {"action": "Compositing NodetreeAction", "action_lib": "local", "fcurves": []}}
+header unreadable {'B001 | LLM#2|body_hash': "KeyError@f1865: 'B001 | LLM#2'", 'B007 | Google#2|body_hash': "KeyError@f1865: 'B007 | Google#2'", 'Echo | opening#2|bevel_start': "KeyError@f1865: 'Echo | opening#2'", 'Echo | opening#2|bevel_end': "KeyError@f1865: 'Echo | opening#2'", 'Echo | fork#2|bevel_start': "KeyError@f1865: 'Echo | fork#2'", 'Echo | fork#2|bevel_end': "KeyError@f1865: 'Echo | fork#2'", 'Echo | fork.001#2|bevel_start': "KeyError@f1865: 'Echo | fork.001#2'", 'Echo | fork.001#2|bevel_end': "KeyError@f1865: 'Echo | fork.001#2'", 'Echo | junction#2|bevel_start': "KeyError@f1865: 'Echo | junction#2'", 'Echo | junction#2|bevel_end': "KeyError@f1865: 'Echo | junction#2'"}
+not_evaluated sample ['Clear plate | Filament | canoe', 'Clear plate | Filament | carrack', 'Clear plate | Filament | coracle'] 45
+files_sha256 present True

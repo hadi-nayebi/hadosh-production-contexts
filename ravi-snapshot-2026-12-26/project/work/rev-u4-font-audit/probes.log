@@ -1,0 +1,102 @@
+kit FONTS {'axis': 'Oswald_700Bold', 'boat_tag': 'Oswald_700Bold', 'word': 'Lora_700Bold', 'readout': 'DMMono_400Regular', 'title': 'Fraunces_700Bold', 'title_caps': 'Oswald_700Bold'}
+kit LABEL_ROLES {'axis': 'Oswald_700Bold', 'focus_boat': 'Lora_700Bold', 'context_boat': 'Lora_700Bold'}
+csv rows 193 unique objects 193
+title bodies Counter({('NUMBERS', 'Oswald Bold', 'PASS'): 6, ('ENGLISH', 'Lora Bold', 'FAIL'): 6, ('WORDS', 'Fraunces Bold', 'PASS'): 4, ('1, 2, 3…', 'Fraunces Bold', 'PASS'): 4})
+terminal rows [('B001 | LLM', 'LLM', 'DM Mono Regular', 'PASS', 'f1-1864'), ('B007 | Google', 'Google', 'DM Mono Regular', 'PASS', 'f1-1864'), ('B001 | LLM#2', 'LLM', 'DM Mono Regular', 'PASS', 'f1-1864'), ('B007 | Google#2', 'Google', 'DM Mono Regular', 'PASS', 'f1-1864')]
+sign rows [('B007 | LANGUAGE MODELS', 'LANGUAGE MODELS', 'Oswald Bold', 'PASS'), ('B007 | LANGUAGE MODELS#2', 'LANGUAGE MODELS', 'Oswald Bold', 'PASS')]
+lib values Counter({'local': 193})
+packed Counter({('Bfont Regular', 'False'): 76, ('Lora Bold', 'True'): 43, ('DM Mono Regular', 'True'): 40, ('Oswald Bold', 'True'): 26, ('Fraunces Bold', 'True'): 8})
+PLANT title lowercase body 'B001 | Words | enamel' 'words' Fraunces Bold -> title PASS []
+PLANT title mixed body 'B001 | Words | enamel' 'Words' Fraunces Bold -> title PASS []
+PLANT terminal lowercase body 'B001 | LLM' 'llm' DM Mono Regular -> terminal PASS []
+PLANT terminal wrong body 'B007 | Google' 'goggle' DM Mono Regular -> terminal PASS []
+PLANT sign lowercase 'B007 | LANGUAGE MODELS' 'language models' Oswald Bold -> sign FAIL ["body not CAPITALS: 'language models'"]
+PLANT prop cover variant 'Cover | English.001' 'ENGLISH' Bfont Regular -> near-miss NEAR-MISS []
+PLANT prop two-word print 'Print | A B' 'A B' Bfont Regular -> near-miss NEAR-MISS []
+PLANT glyph synonym 'Glyph | canoe' 'canoe' Lora Bold -> near-miss NEAR-MISS []
+PLANT caption synonym 'Caption | SPEED' 'SPEED' Oswald Bold -> near-miss NEAR-MISS []
+PLANT boat joined 'Ink | speedboat' 'speedboat' Lora Bold -> boat PASS []
+PLANT boat caps name lower body 'Ink | SPEEDBOAT' 'speedboat' Lora Bold -> boat PASS []
+PLANT axis body mismatch 'Ink | SPEED' 'HISTORY' Oswald Bold -> near-miss NEAR-MISS []
+PLANT readout dot 'Ink | .' '.' DM Mono Regular -> near-miss NEAR-MISS []
+PLANT readout letters 'Ink | abc' 'abc' DM Mono Regular -> near-miss NEAR-MISS []
+PLANT title B004 'B004 | English | enamel' 'ENGLISH' Lora Bold -> near-miss NEAR-MISS []
+PLANT prop kit font 'Print | A' 'A' Lora Bold -> prop PROP []
+PLANT near-miss missing font 'Label | canoe' 'canoe' None -> near-miss FAIL-MISSING-FONT ['font None not a datablock']
+PLANT empty body boat 'Ink | CANOE' '' Lora Bold -> near-miss NEAR-MISS []
+keys 1516 unique 1516
+synonym non-FONT outside texty count_outside 30
+ OUTSIDE MESH Cherry | brass inlay
+ OUTSIDE EMPTY Dictionary | lift or move this root
+ OUTSIDE EMPTY Dictionary | recto
+ OUTSIDE MESH Dictionary | Left board
+ OUTSIDE MESH Dictionary | Left endpaper
+ OUTSIDE MESH Dictionary | Left typeset leaf
+ OUTSIDE MESH Dictionary | Left signatures
+ OUTSIDE MESH Dictionary | Right board
+ OUTSIDE MESH Dictionary | Right endpaper
+ OUTSIDE MESH Dictionary | Right typeset leaf
+ OUTSIDE MESH Dictionary | Right signatures
+ OUTSIDE EMPTY Workshop | CRT terminal and keyboard
+ OUTSIDE EMPTY Keyboard | assembly
+ OUTSIDE MESH Keyboard | outer casing
+ OUTSIDE MESH Keyboard | switch well
+ OUTSIDE CURVE Keyboard | cord
+ OUTSIDE MESH Keyboard | num lock
+ OUTSIDE MESH Keyboard | status
+ OUTSIDE MESH Models | brass pin
+ OUTSIDE MESH Models | brass pin.001
+ OUTSIDE MESH Brass ferrule
+ OUTSIDE MESH SIZE | enamel
+ OUTSIDE MESH EARLIER | enamel
+ OUTSIDE MESH RECENT | enamel
+ OUTSIDE MESH B037 | Brass stud
+ OUTSIDE EMPTY B036 | Speed heading
+ OUTSIDE MESH B036 | Brass keyline
+ OUTSIDE MESH SPEED | enamel
+ OUTSIDE MESH 02 | enamel
+ OUTSIDE CURVE Keyboard | cord#2
+texty near-miss 32
+ TEXTY MESH Ink dish
+ TEXTY MESH Ink dish | inside
+ TEXTY MESH Cover | gilt upright
+ TEXTY MESH Cover | gilt edge
+ TEXTY MESH Cover | gilt upright.001
+ TEXTY MESH Cover | gilt edge.001
+ TEXTY MESH Cover | gilt upright.002
+ TEXTY MESH Cover | gilt edge.002
+ TEXTY MESH Cover | gilt upright.003
+ TEXTY MESH Cover | gilt edge.003
+ TEXTY MESH Cover | ornament
+ TEXTY MESH Cover | fleuron
+ TEXTY MESH Cover | fleuron.001
+ TEXTY MESH Cover | ornament.001
+ TEXTY MESH Cover | fleuron.002
+ TEXTY MESH Cover | fleuron.003
+ TEXTY EMPTY Word | galleon
+ TEXTY EMPTY Word | yacht
+ TEXTY EMPTY Word | runabout
+ TEXTY EMPTY Word | canoe
+ TEXTY EMPTY Word | kayak
+ TEXTY EMPTY Word | coracle
+ TEXTY EMPTY Word | longship
+ TEXTY EMPTY Word | trireme
+ TEXTY EMPTY Word | carrack
+ TEXTY EMPTY Word | hovercraft
+ TEXTY EMPTY Word | houseboat
+ TEXTY EMPTY Word | speedboat
+ TEXTY MESH Coordinates | ink
+ TEXTY EMPTY Word | cutter
+ TEXTY MESH Coordinates | ink.001
+ TEXTY MESH Coordinate ink
+source FONT 102 unique names 102 unique text data 91
+text data with >1 regular font 0
+unique text data per regular font Counter({'Bfont Regular': 38, 'DM Mono Regular': 20, 'Lora Bold': 16, 'Oswald Bold': 13, 'Fraunces Bold': 4})
+datablock users {'Bfont Regular': 311, 'DM Mono Regular': 20, 'Fraunces Bold': 4, 'Lora Bold': 16, 'Oswald Bold': 13}
+font_path vs datablock path mismatches 0
+lib on source FONT Counter({'local': 102})
+FONT mw nonfinite count 2352
+NONFINITE B001 | LLM#2 frames 98 pres>0&bad 98 pres>0 1962
+NONFINITE B007 | Google#2 frames 98 pres>0&bad 98 pres>0 1962
+NONFINITE-RANGE B001 | LLM#2 f1865-1962 98
+NONFINITE-RANGE B007 | Google#2 f1865-1962 98

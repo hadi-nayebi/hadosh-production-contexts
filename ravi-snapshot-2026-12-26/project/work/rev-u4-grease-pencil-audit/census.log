@@ -1,0 +1,17 @@
+u4 objects 1376 kinds CAMERA 1 CURVE 49 EMPTY 201 FONT 102 LIGHT 1 MESH 1022 count_outside 0
+u4 grease_pencil_objects 0 legacy_gpencil 0 materials 224 modifiers BEVEL 253 WEIGHTED_NORMAL 253 grease_pencil_modifiers 0
+reference_u3 objects 1631 kinds CAMERA 1 CURVE 49 EMPTY 271 FONT 91 LIGHT 1 MESH 1218 count_outside 0
+reference_u3 grease_pencil_objects 0 legacy_gpencil 0 materials 377 modifiers BEVEL 253 WEIGHTED_NORMAL 253 grease_pencil_modifiers 0
+text_census dump-v3 {'stroke': 2}
+text_census geom-v3 {'stroke': 1}
+text_census sdna-v3 {'stroke': 2}
+text_census extras-v3 none
+extractor grease 0 gpencil 0 GREASEPENCIL 1
+plant padded blend class GREASEPENCIL verdict UNKNOWN-BLEND
+plant tuple blend class GREASEPENCIL verdict UNKNOWN-BLEND
+plant case-variant layer sibling class GREASEPENCIL verdict PASS
+plant siblings omitted duplicate class GREASEPENCIL verdict PASS
+plant datablock on mesh class MESH verdict PASS
+plant blank owner class GREASEPENCIL verdict PASS
+plant padded material class GREASEPENCIL verdict NONFINITE
+plant huge frame in range class GREASEPENCIL verdict PASS

@@ -1,0 +1,5 @@
+plant pos-nan-mid verdict SHRINK duration 15 travel 0.0
+plant alpha-nan verdict NONFINITE
+plant basis-inf verdict NONFINITE
+clusters as-built [('arrow', 1325, 1387, {'pop': 1, 'shrink': 3}), ('grid', 527, 617, {'shrink': 43, 'pop': 46}), ('grid', 1801, 1801, {'pop': 36, 'shrink': 2}), ('label', 8, 36, {'pop': 10, 'shrink': 28})]
+clusters retyped [('arrow', 1325, 1387, {'pop': 1, 'shrink': 3}), ('arrow', 1816, 1902, {'shrink': 3, 'pop': 4}), ('grid', 527, 617, {'shrink': 43, 'pop': 46}), ('grid', 1801, 1801, {'pop': 36, 'shrink': 2}), ('label', 8, 36, {'pop': 10, 'shrink': 28})]

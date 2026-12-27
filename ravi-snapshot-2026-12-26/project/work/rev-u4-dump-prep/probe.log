@@ -1,0 +1,9 @@
+PASS plant wrong-sha: script hash gate would refuse 
+PASS plant wrong-sha: bash gate exits refused rc=3
+PASS plant save call: regex catches 
+PASS honest script: no save call 
+PASS plant timeout-at-estimate: 2x check fails [120, 560]
+PASS plant missing ref: gate refuses 
+PASS no dump dir (Blender never ran) 
+PASS proof dir empty 
+FAILURES none

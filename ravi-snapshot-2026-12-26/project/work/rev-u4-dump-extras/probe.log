@@ -1,0 +1,23 @@
+cpulock: normal waited 25.3s
+PASS no-nan-token-sdna-v3 
+PASS no-nan-token-geom-v3 
+PASS no-nan-token-extras-v3 
+PASS no-nan-token-deps-v3 
+PASS no-nan-token-extras2-agree 
+PASS reference-sha e6ecc3aafe98557c
+PASS extras-all-finite 
+PASS extras-counts 
+PASS extras-key-frames-in-range n=5345 1-1962
+PASS unreadable-not-in-extras set()
+PASS unreadable-channels-absent 
+PASS tray-unique-mesh [('B008 | Tray • drop', 'EMPTY'), ('B008 | Tray • fluted stoneware', 'MESH'), ('Camera | Wide → Tray', 'CAMERA')]
+PASS surface-shape 
+PASS geom-missing-object rc=1 EXTRAS2 FAIL object sets differ: sdna-only ['Direction | head'], geom-only []
+PASS sdna-surface-tri rc=1 EXTRAS2 FAIL sdna.surfaces[B008 | Tray • fluted stoneware].tris: degenerate or duplicate triangle
+PASS sdna-scene-fps rc=1 EXTRAS2 FAIL scene.fps: sdna 24 vs geom 30
+PASS geom-mesh-totvert-archive-hole rc=0 (known hole, archive)
+PASS live-totvert-mesh-agree 1022 meshes
+PASS dumpbuild-minus-one rc=1 EXTRAS2 FAIL dump_build object set != SDNA (sdna-only ['02 | enamel'], dump-only [])
+PASS sdna-objects-list rc=1 EXTRAS2 FAIL sdna.objects: must be an object
+PASS geom-null rc=1 EXTRAS2 FAIL geom: not an object (NoneType)
+PROBE ALL PASS

@@ -1,0 +1,91 @@
+census: 139 classified {'origin': 4, 'grid': 70, 'axis': 6, 'arrow': 42, 'leader': 17}, 24 near-miss named
+  near-miss B046 | FOURTH underline (EMPTY, drawn 183 frames): story line/tick, not grid or arrow
+  near-miss Models | fine keyline (MESH, drawn 0 frames): story line/tick, not grid or arrow
+  near-miss Direction | head (MESH, drawn 0 frames): card head point, not an arrowhead
+  near-miss Head | galleon (EMPTY, drawn 1962 frames): card head point, not an arrowhead
+  near-miss Head | yacht (EMPTY, drawn 1962 frames): card head point, not an arrowhead
+  near-miss Head | runabout (EMPTY, drawn 1962 frames): card head point, not an arrowhead
+  near-miss Head | canoe (EMPTY, drawn 1962 frames): card head point, not an arrowhead
+  near-miss Head | kayak (EMPTY, drawn 1962 frames): card head point, not an arrowhead
+  near-miss Head | coracle (EMPTY, drawn 1962 frames): card head point, not an arrowhead
+  near-miss Head | longship (EMPTY, drawn 1962 frames): card head point, not an arrowhead
+  near-miss Head | trireme (EMPTY, drawn 1962 frames): card head point, not an arrowhead
+  near-miss Head | carrack (EMPTY, drawn 1962 frames): card head point, not an arrowhead
+  near-miss Head | hovercraft (EMPTY, drawn 1962 frames): card head point, not an arrowhead
+  near-miss Head | houseboat (EMPTY, drawn 1962 frames): card head point, not an arrowhead
+  near-miss Head | speedboat (EMPTY, drawn 1962 frames): card head point, not an arrowhead
+  near-miss B035 | Copper line (MESH, drawn 46 frames): story line/tick, not grid or arrow
+  near-miss B036 | Speed heading (EMPTY, drawn 431 frames): axis heading label, judged by label checks
+  near-miss B036 | Brass keyline (MESH, drawn 431 frames): story line/tick, not grid or arrow
+  near-miss Corner | Receding tick (MESH, drawn 72 frames): story line/tick, not grid or arrow
+  near-miss Corner | Receding tick.001 (MESH, drawn 72 frames): story line/tick, not grid or arrow
+  near-miss Corner | Receding tick.002 (MESH, drawn 72 frames): story line/tick, not grid or arrow
+  near-miss Head | cutter (EMPTY, drawn 1397 frames): card head point, not an arrowhead
+  near-miss B038 | Plumb line (EMPTY, drawn 400 frames): story line/tick, not grid or arrow
+  near-miss Clear plate | Leader thread | carrack (MESH, drawn 0 frames): clear plate, never drawn
+csv: work/rev-u4-grid-arrow-world-audit/objects-rerun.csv (139 rows)
+JUMP FLAG Size division 0.165332 u/f^2 at f89
+JUMP FLAG Size division.001 0.144665 u/f^2 at f89
+JUMP FLAG Size division.002 0.123999 u/f^2 at f89
+JUMP FLAG Size division.003 0.103332 u/f^2 at f89
+JUMP FLAG Size division.004 0.082666 u/f^2 at f89
+JUMP FLAG Size division.005 0.061999 u/f^2 at f89
+JUMP FLAG Size division.006 0.041333 u/f^2 at f89
+JUMP FLAG Size division.007 0.020666 u/f^2 at f89
+JUMP FLAG Size division.008 0.020666 u/f^2 at f89
+JUMP FLAG Size division.009 0.041333 u/f^2 at f89
+JUMP FLAG Size division.010 0.062000 u/f^2 at f89
+JUMP FLAG Size division.011 0.082666 u/f^2 at f89
+JUMP FLAG Size division.012 0.103332 u/f^2 at f89
+JUMP FLAG Size division.013 0.123999 u/f^2 at f89
+JUMP FLAG Size division.014 0.144665 u/f^2 at f89
+JUMP FLAG Size division.015 0.165332 u/f^2 at f89
+JUMP FLAG Arrowhead.013 0.010514 u/f^2 at f215
+JUMP FLAG Arrowhead 0.015291 u/f^2 at f86
+JUMP FLAG Arrowhead.001 0.048876 u/f^2 at f1376
+JUMP FLAG Arrowhead.014 0.035347 u/f^2 at f1503
+worst slant 0.0000 deg (Spindle | inlay); worst jump 0.165332 u/f^2 (Size division.015 f89)
+hub: Vector origins XY spread max 0.000000 u; hub xyz f1 [ 0.1   -0.58   0.124] f500 [ 0.1   -0.58   1.384] f1962 [ 0.1   -0.58   1.384]
+hub ref Grid • size and history      drawn f1-93 XY max 0.000000 settled(last100) 0.000000 at f1, Z offset -0.0380..-0.0340 ok
+hub ref Grid • divisions             drawn f1-93 XY max 0.000000 settled(last100) 0.000000 at f1, Z offset -0.0380..-0.0340 ok
+hub ref Major axis                   drawn f1-93 XY max 0.000000 settled(last100) 0.000000 at f1, Z offset -0.0340..-0.0267 ok
+hub ref Major axis.001               drawn f1-93 XY max 0.000000 settled(last100) 0.000000 at f1, Z offset -0.0340..-0.0267 ok
+hub ref Size axis                    drawn f1-93 XY max 0.000000 settled(last100) 0.000000 at f1, Z offset -0.0340..-0.0306 ok
+hub ref History axis                 drawn f1-93 XY max 0.000000 settled(last100) 0.000000 at f1, Z offset -0.0340..-0.0306 ok
+hub ref B037 | Pivot                 drawn f79-1801 XY max 0.000000 settled(last100) 0.000000 at f79, Z offset -0.0010..0.0010 ok
+hub ref Principal measure            drawn f76-1801 XY max 0.000000 settled(last100) 0.000000 at f76, Z offset -0.0010..0.0010 ok
+hub ref Principal measure.001        drawn f76-1801 XY max 0.000000 settled(last100) 0.000000 at f76, Z offset -0.0010..0.0010 ok
+hub ref Spindle | inlay              drawn f58-1325 XY max 0.000000 settled(last100) 0.000000 at f58, Z offset -0.0920..1.1720 ok
+hub ref B036 | Speed axis            drawn f58-1325 XY max 0.000000 settled(last100) 0.000000 at f58, Z offset -1.2820..-0.0180 ok
+hub ref Origin                       drawn f1-93 XY max 0.000000 settled(last100) 0.000000 at f1, Z offset -0.0339..0.0112 ok
+Size division x16: widest offsets -1.4880..1.4880, spacing 0.1860..0.3720, cross-axis |offset| max 0.000000
+History division x10: widest offsets -0.8450..0.8450, spacing 0.1690..0.3380, cross-axis |offset| max 0.000000
+B037 | Parallel to size x14: widest offsets -2.0510..2.0510, spacing 0.2930..0.5860, cross-axis |offset| max 0.000000
+B037 | Parallel to history x22: widest offsets -3.0690..3.0690, spacing 0.2790..0.5580, cross-axis |offset| max 0.000000
+shared grid: |basis| deviation max 0.000000 at f542, plane origin Z spread max 0.0340 at f77 (vertical rods excluded)
+arrow Shaft | galleon        shaft-line-to-hub max 0.000000 u at f602, settled 0.000000; head Arrowhead.002 perp-to-shaft-line max 0.000000 u
+arrow Shaft | yacht          shaft-line-to-hub max 0.000000 u at f584, settled 0.000000; head Arrowhead.003 perp-to-shaft-line max 0.000000 u
+arrow Shaft | runabout       shaft-line-to-hub max 0.000000 u at f541, settled 0.000000; head Arrowhead.004 perp-to-shaft-line max 0.000000 u
+arrow Shaft | canoe          shaft-line-to-hub max 0.000000 u at f563, settled 0.000000; head Arrowhead.005 perp-to-shaft-line max 0.000000 u
+arrow Shaft | kayak          shaft-line-to-hub max 0.000000 u at f587, settled 0.000000; head Arrowhead.006 perp-to-shaft-line max 0.000000 u
+arrow Shaft | coracle        shaft-line-to-hub max 0.000000 u at f561, settled 0.000000; head Arrowhead.007 perp-to-shaft-line max 0.000000 u
+arrow Shaft | longship       shaft-line-to-hub max 0.000000 u at f565, settled 0.000000; head Arrowhead.008 perp-to-shaft-line max 0.000000 u
+arrow Shaft | trireme        shaft-line-to-hub max 0.000000 u at f601, settled 0.000000; head Arrowhead.009 perp-to-shaft-line max 0.000000 u
+arrow Shaft | carrack        shaft-line-to-hub max 0.000000 u at f595, settled 0.000000; head Arrowhead.010 perp-to-shaft-line max 0.000000 u
+arrow Shaft | hovercraft     shaft-line-to-hub max 0.000000 u at f612, settled 0.000000; head Arrowhead.011 perp-to-shaft-line max 0.000000 u
+arrow Shaft | houseboat      shaft-line-to-hub max 0.000000 u at f297, settled 0.000000; head Arrowhead.012 perp-to-shaft-line max 0.000000 u
+arrow Shaft | speedboat      shaft-line-to-hub max 0.000000 u at f547, settled 0.000000; head Arrowhead.013 perp-to-shaft-line max 0.000000 u
+arrow Shaft | cutter         shaft-line-to-hub max 0.000000 u at f598, settled 0.000000; head Arrowhead.015 perp-to-shaft-line max 0.000000 u
+vector Vector | galleon       elevation max 12.592 deg at f602, settled 12.592
+vector Vector | yacht         elevation max 7.097 deg at f607, settled 7.097
+vector Vector | runabout      elevation max 16.763 deg at f572, settled 16.763
+vector Vector | canoe         elevation max 13.264 deg at f582, settled 13.264
+vector Vector | kayak         elevation max 26.686 deg at f587, settled 26.686
+vector Vector | coracle       elevation max 11.693 deg at f577, settled 11.693
+vector Vector | longship      elevation max 50.993 deg at f592, settled 50.993
+vector Vector | trireme       elevation max 22.413 deg at f617, settled 22.413
+vector Vector | carrack       elevation max 34.433 deg at f597, settled 34.433
+vector Vector | hovercraft    elevation max 5.069 deg at f612, settled 5.069
+vector Vector | houseboat     elevation max 37.095 deg at f302, settled 37.095
+vector Vector | speedboat     elevation max 51.504 deg at f378, settled 51.504
+vector Vector | cutter        elevation max 35.737 deg at f622, settled 35.737

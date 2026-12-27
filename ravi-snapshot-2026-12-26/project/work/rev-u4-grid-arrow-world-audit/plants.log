@@ -1,0 +1,141 @@
+Size division#2              -> REFUSED REFUSED by name: unclassified grid/arrow/axis object 'Size division#2'
+arrowhead.016                -> REFUSED REFUSED by name: unclassified grid/arrow/axis object 'arrowhead.016'
+Grid•size                    -> REFUSED REFUSED by name: unclassified grid/arrow/axis object 'Grid•size'
+Major axis.002               -> classified [('grid', 'Major axis.002')] near []
+Grid • speed#2               -> classified [('grid', 'Grid • speed#2')] near []
+Vector | newboat             -> classified [('arrow', 'Vector | newboat')] near []
+Shaft | newboat              -> classified [('arrow', 'Shaft | newboat')] near []
+B037 | Parallel to depth     -> REFUSED REFUSED by name: unclassified grid/arrow/axis object 'B037 | Parallel to depth'
+Speed division               -> REFUSED REFUSED by name: unclassified grid/arrow/axis object 'Speed division'
+Origin grid | Grid • x       -> REFUSED REFUSED by name: unclassified grid/arrow/axis object 'Origin grid | Grid • x'
+Leader | newboat#2           -> classified [('leader', 'Leader | newboat#2')] near []
+Head | newboat#2             -> classified [] near [('Head | newboat#2', 'card head point, not an arrowhead')]
+Scale notch                  -> classified [] near []
+Focus ring                   -> classified [] near []
+B037 | Fulcrum               -> classified [] near []
+Trial | Segment              -> classified [] near []
+pres>0 excluded: Grid • size and history      pres 1962 nonfinite 0 tiny-basis 1869
+pres>0 excluded: Grid • divisions             pres 1962 nonfinite 0 tiny-basis 1869
+pres>0 excluded: Size division                pres 1962 nonfinite 0 tiny-basis 1869
+pres>0 excluded: Size division.001            pres 1962 nonfinite 0 tiny-basis 1869
+pres>0 excluded: Size division.002            pres 1962 nonfinite 0 tiny-basis 1869
+pres>0 excluded: Size division.003            pres 1962 nonfinite 0 tiny-basis 1869
+pres>0 excluded: Size division.004            pres 1962 nonfinite 0 tiny-basis 1869
+pres>0 excluded: Size division.005            pres 1962 nonfinite 0 tiny-basis 1869
+pres>0 excluded: Size division.006            pres 1962 nonfinite 0 tiny-basis 1869
+pres>0 excluded: Size division.007            pres 1962 nonfinite 0 tiny-basis 1869
+pres>0 excluded: Size division.008            pres 1962 nonfinite 0 tiny-basis 1869
+pres>0 excluded: Size division.009            pres 1962 nonfinite 0 tiny-basis 1869
+pres>0 excluded: Size division.010            pres 1962 nonfinite 0 tiny-basis 1869
+pres>0 excluded: Size division.011            pres 1962 nonfinite 0 tiny-basis 1869
+pres>0 excluded: Size division.012            pres 1962 nonfinite 0 tiny-basis 1869
+pres>0 excluded: Size division.013            pres 1962 nonfinite 0 tiny-basis 1869
+pres>0 excluded: Size division.014            pres 1962 nonfinite 0 tiny-basis 1869
+pres>0 excluded: Size division.015            pres 1962 nonfinite 0 tiny-basis 1869
+pres>0 excluded: History division             pres 1962 nonfinite 0 tiny-basis 1869
+pres>0 excluded: History division.001         pres 1962 nonfinite 0 tiny-basis 1869
+pres>0 excluded: History division.002         pres 1962 nonfinite 0 tiny-basis 1869
+pres>0 excluded: History division.003         pres 1962 nonfinite 0 tiny-basis 1869
+pres>0 excluded: History division.004         pres 1962 nonfinite 0 tiny-basis 1869
+pres>0 excluded: History division.005         pres 1962 nonfinite 0 tiny-basis 1869
+pres>0 excluded: History division.006         pres 1962 nonfinite 0 tiny-basis 1869
+pres>0 excluded: History division.007         pres 1962 nonfinite 0 tiny-basis 1869
+pres>0 excluded: History division.008         pres 1962 nonfinite 0 tiny-basis 1869
+pres>0 excluded: History division.009         pres 1962 nonfinite 0 tiny-basis 1869
+pres>0 excluded: Size axis                    pres 1962 nonfinite 0 tiny-basis 1869
+pres>0 excluded: History axis                 pres 1962 nonfinite 0 tiny-basis 1869
+pres>0 excluded: Major axis                   pres 1962 nonfinite 0 tiny-basis 1869
+pres>0 excluded: Major axis.001               pres 1962 nonfinite 0 tiny-basis 1869
+pres>0 excluded: Origin                       pres 1962 nonfinite 0 tiny-basis 1869
+pres>0 excluded: Leader | carrack             pres 1962 nonfinite 0 tiny-basis 1946
+pres>0 excluded: Leader | houseboat           pres 1962 nonfinite 0 tiny-basis 1916
+pres>0 excluded: Leader thread | houseboat    pres 1962 nonfinite 0 tiny-basis 1916
+pres>0 excluded: B037 | Parallel to size      pres 1962 nonfinite 0 tiny-basis 237
+pres>0 excluded: B037 | Parallel to size.001  pres 1962 nonfinite 0 tiny-basis 237
+pres>0 excluded: B037 | Parallel to size.002  pres 1962 nonfinite 0 tiny-basis 240
+pres>0 excluded: B037 | Parallel to size.003  pres 1962 nonfinite 0 tiny-basis 240
+pres>0 excluded: B037 | Parallel to size.004  pres 1962 nonfinite 0 tiny-basis 242
+pres>0 excluded: B037 | Parallel to size.005  pres 1962 nonfinite 0 tiny-basis 242
+pres>0 excluded: B037 | Parallel to size.006  pres 1962 nonfinite 0 tiny-basis 244
+pres>0 excluded: B037 | Parallel to size.007  pres 1962 nonfinite 0 tiny-basis 244
+pres>0 excluded: B037 | Parallel to size.008  pres 1962 nonfinite 0 tiny-basis 247
+pres>0 excluded: B037 | Parallel to size.009  pres 1962 nonfinite 0 tiny-basis 247
+pres>0 excluded: B037 | Parallel to size.010  pres 1962 nonfinite 0 tiny-basis 249
+pres>0 excluded: B037 | Parallel to size.011  pres 1962 nonfinite 0 tiny-basis 249
+pres>0 excluded: B037 | Parallel to size.012  pres 1962 nonfinite 0 tiny-basis 251
+pres>0 excluded: B037 | Parallel to size.013  pres 1962 nonfinite 0 tiny-basis 251
+pres>0 excluded: B037 | Parallel to history   pres 1962 nonfinite 0 tiny-basis 237
+pres>0 excluded: B037 | Parallel to history.001 pres 1962 nonfinite 0 tiny-basis 237
+pres>0 excluded: B037 | Parallel to history.002 pres 1962 nonfinite 0 tiny-basis 239
+pres>0 excluded: B037 | Parallel to history.003 pres 1962 nonfinite 0 tiny-basis 239
+pres>0 excluded: B037 | Parallel to history.004 pres 1962 nonfinite 0 tiny-basis 242
+pres>0 excluded: B037 | Parallel to history.005 pres 1962 nonfinite 0 tiny-basis 242
+pres>0 excluded: B037 | Parallel to history.006 pres 1962 nonfinite 0 tiny-basis 244
+pres>0 excluded: B037 | Parallel to history.007 pres 1962 nonfinite 0 tiny-basis 244
+pres>0 excluded: B037 | Parallel to history.008 pres 1962 nonfinite 0 tiny-basis 246
+pres>0 excluded: B037 | Parallel to history.009 pres 1962 nonfinite 0 tiny-basis 246
+pres>0 excluded: B037 | Parallel to history.010 pres 1962 nonfinite 0 tiny-basis 248
+pres>0 excluded: B037 | Parallel to history.011 pres 1962 nonfinite 0 tiny-basis 248
+pres>0 excluded: B037 | Parallel to history.012 pres 1962 nonfinite 0 tiny-basis 251
+pres>0 excluded: B037 | Parallel to history.013 pres 1962 nonfinite 0 tiny-basis 251
+pres>0 excluded: B037 | Parallel to history.014 pres 1962 nonfinite 0 tiny-basis 253
+pres>0 excluded: B037 | Parallel to history.015 pres 1962 nonfinite 0 tiny-basis 253
+pres>0 excluded: B037 | Parallel to history.016 pres 1962 nonfinite 0 tiny-basis 255
+pres>0 excluded: B037 | Parallel to history.017 pres 1962 nonfinite 0 tiny-basis 255
+pres>0 excluded: B037 | Parallel to history.018 pres 1962 nonfinite 0 tiny-basis 257
+pres>0 excluded: B037 | Parallel to history.019 pres 1962 nonfinite 0 tiny-basis 257
+pres>0 excluded: B037 | Parallel to history.020 pres 1962 nonfinite 0 tiny-basis 260
+pres>0 excluded: B037 | Parallel to history.021 pres 1962 nonfinite 0 tiny-basis 260
+pres>0 excluded: B037 | Pivot                 pres 1962 nonfinite 0 tiny-basis 239
+pres>0 excluded: B036 | Speed axis            pres 1962 nonfinite 0 tiny-basis 694
+pres>0 excluded: Spindle | inlay              pres 1962 nonfinite 0 tiny-basis 694
+pres>0 excluded: Arrowhead                    pres 1962 nonfinite 0 tiny-basis 1505
+pres>0 excluded: Principal measure            pres 1962 nonfinite 0 tiny-basis 236
+pres>0 excluded: Principal measure.001        pres 1962 nonfinite 0 tiny-basis 236
+pres>0 excluded: Arrowhead.001                pres 1962 nonfinite 0 tiny-basis 1921
+pres>0 excluded: Arrowhead.014                pres 1962 nonfinite 0 tiny-basis 1894
+pres>0 excluded: B039 | Fine leader galleon   pres 1962 nonfinite 0 tiny-basis 603
+pres>0 excluded: B039 | Fine leader yacht     pres 1962 nonfinite 0 tiny-basis 603
+pres>0 excluded: B039 | Fine leader runabout  pres 1962 nonfinite 0 tiny-basis 573
+pres>0 excluded: B039 | Fine leader canoe     pres 1962 nonfinite 0 tiny-basis 573
+pres>0 excluded: B039 | Fine leader kayak     pres 1962 nonfinite 0 tiny-basis 588
+pres>0 excluded: B039 | Fine leader speedboat pres 1962 nonfinite 0 tiny-basis 607
+pres>0 excluded: B039 | Fine leader houseboat pres 1962 nonfinite 0 tiny-basis 607
+pres>0 excluded: B039 | Fine leader coracle   pres 1962 nonfinite 0 tiny-basis 573
+pres>0 excluded: B039 | Fine leader longship  pres 1962 nonfinite 0 tiny-basis 588
+pres>0 excluded: B039 | Fine leader trireme   pres 1962 nonfinite 0 tiny-basis 618
+pres>0 excluded: B039 | Fine leader carrack   pres 1962 nonfinite 0 tiny-basis 588
+pres>0 excluded: B039 | Fine leader hovercraft pres 1962 nonfinite 0 tiny-basis 603
+pres>0 excluded: Vector | cutter              pres 1962 nonfinite 0 tiny-basis 565
+pres>0 excluded: Shaft | cutter               pres 1962 nonfinite 0 tiny-basis 565
+pres>0 excluded: Arrowhead.015                pres 1962 nonfinite 0 tiny-basis 565
+pres>0 excluded: B039 | Fine leader cutter    pres 1962 nonfinite 0 tiny-basis 618
+pres>0 excluded: Size | Arrow                 pres 1962 nonfinite 0 tiny-basis 1472
+pres>0 excluded: History | Arrow              pres 1962 nonfinite 0 tiny-basis 1538
+pres>0 excluded: Speed | Arrow                pres 1962 nonfinite 0 tiny-basis 1588
+census objects with pres>0 nonfinite/tiny frames: 99
+dump keys with any non-finite matrix: 6 ['B001 | LLM#2', 'B007 | Google#2', 'Echo | opening#2', 'Echo | fork#2', 'Echo | fork.001#2', 'Echo | junction#2']
+Vector | galleon       localX z min 0.0000 max 0.2180 settled 0.2180
+Vector | yacht         localX z min 0.0000 max 0.1235 settled 0.1235
+Vector | runabout      localX z min -0.2884 max 0.0000 settled -0.2884
+Vector | canoe         localX z min 0.0000 max 0.2294 settled 0.2294
+Vector | kayak         localX z min 0.0000 max 0.4491 settled 0.4491
+Vector | coracle       localX z min -0.2027 max 0.0000 settled -0.2027
+Vector | longship      localX z min 0.0000 max 0.7771 settled 0.7771
+Vector | trireme       localX z min -0.3813 max 0.0000 settled -0.3813
+Vector | carrack       localX z min 0.0000 max 0.5654 settled 0.5654
+Vector | hovercraft    localX z min -0.0884 max 0.0000 settled -0.0884
+Vector | houseboat     localX z min -0.6031 max 0.0000 settled -0.6031
+Vector | speedboat     localX z min -0.0000 max 0.7827 settled 0.7827
+Vector | cutter        localX z min -0.5841 max 0.0000 settled -0.5841
+Arrowhead      drawn f58-514 x 0.1000..0.1000 y -0.5800..-0.5800 z 0.1044..2.4720
+Arrowhead.001  drawn f1347-1387 x 0.1162..1.7270 y -0.5800..-0.5800 z 1.3840..1.3840
+Arrowhead.014  drawn f1453-1520 x 0.1000..0.1000 y -0.5800..-0.5800 z 1.3926..2.2500
+omitted Scale notch                  slant 0.0000 org x -1.3880..-0.0102 y -0.5800..-0.5800
+omitted B037 | Fulcrum               slant 0.0000 org x 0.1000..0.1000 y -0.5800..-0.5800
+omitted B037 | Size                  slant 0.0000 org x 0.1000..0.1000 y -0.5800..-0.5800
+omitted B037 | History               slant 0.0000 org x 0.1000..0.1000 y -0.5800..-0.5800
+omitted B037 | Suspended XY          slant 0.0000 org x 0.1000..0.1000 y -0.5800..-0.5800
+omitted B037 | The speed reference   slant 0.0000 org x 0.1000..0.1000 y -0.5800..-0.5800
+omitted Focus ring                   slant 0.0000 org x 0.1000..0.1000 y -0.5800..-0.5800
+omitted Focus ring.002               slant 0.0000 org x 0.4627..0.4627 y -1.3092..-1.3092

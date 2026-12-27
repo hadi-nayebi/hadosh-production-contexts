@@ -1,0 +1,77 @@
+keys 1516 unique 1516 duplicate names 0
+exits.csv rows 508 unique names 500
+alpha_end min 1.0
+duration max 523 over90 15
+brute mixed windows (type, anchor last): [('arrow', 1325), ('grid', 527), ('grid', 1801), ('label', 8)]
+brute mixed types ['arrow', 'grid', 'label']
+synonym keys typed other/near-miss count_outside 55
+  outside near-miss Wall trim
+  outside near-miss Wall trim.001
+  outside near-miss Wall trim.002
+  outside near-miss Wall trim.003
+  outside near-miss Stool rim
+  outside near-miss Stool rim.001
+  outside near-miss Stool rim.002
+  outside near-miss Glazed lip
+  outside near-miss Glazed lip.001
+  outside near-miss Glazed lip.002
+  outside near-miss Glazed belly
+  outside near-miss Glazed foot
+  outside near-miss Rim
+  outside near-miss Ink dish
+  outside near-miss Ink dish | inside
+  outside near-miss CRT | plinth trim
+  outside near-miss CRT | dial 1 trim 0
+  outside near-miss CRT | dial 1 trim 1
+  outside near-miss CRT | dial 1 trim 2
+  outside near-miss CRT | dial 1 trim 3
+  outside near-miss CRT | dial 2 trim 0
+  outside near-miss CRT | dial 2 trim 1
+  outside near-miss CRT | dial 2 trim 2
+  outside near-miss CRT | dial 2 trim 3
+  outside near-miss Models | panel
+  outside near-miss Models | body
+  outside near-miss Models | fine keyline
+  outside near-miss Models | inset
+  outside near-miss Models | base
+  outside near-miss Models | brass pin
+  outside near-miss Models | base.001
+  outside near-miss Models | brass pin.001
+  outside other B004 | Prompt card
+  outside other B008 | Tray • drop
+  outside other B035 | Tether
+  outside near-miss Coordinates | ink
+  outside near-miss B039 | Fine leader galleon
+  outside near-miss B039 | Fine leader yacht
+  outside near-miss B039 | Fine leader runabout
+  outside near-miss B039 | Fine leader canoe
+  outside near-miss B039 | Fine leader kayak
+  outside near-miss B039 | Fine leader speedboat
+  outside near-miss B039 | Fine leader houseboat
+  outside near-miss B039 | Fine leader coracle
+  outside near-miss B039 | Fine leader longship
+  outside near-miss B039 | Fine leader trireme
+  outside near-miss B039 | Fine leader carrack
+  outside near-miss B039 | Fine leader hovercraft
+  outside near-miss B039 | Fine leader cutter
+  outside near-miss Coordinates | ink.001
+  outside near-miss Coordinate register
+  outside near-miss Coordinate ink
+  outside other Size | Arrow
+  outside other History | Arrow
+  outside other Speed | Arrow
+outside with exit events 8
+plant Speed axis.001 -> other
+plant Drop_warm_core -> other
+plant Leader_threads | canoe -> near-miss
+plant Vector|canoe -> near-miss
+plant Arrowheads | canoe -> near-miss
+plant B045 | Highlight.003 -> arrow
+plant Highlight | history -> arrow
+plant Major axes -> other
+plant Grid line | size -> grid
+plant Ink|word -> near-miss
+plant Fleet|Houseboat -> near-miss
+plant speed-axis -> other
+plant SIZE AXIS -> arrow
+onsets B036 B044 B045 1 1173 1324

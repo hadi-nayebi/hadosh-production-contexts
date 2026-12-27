@@ -1,0 +1,52 @@
+csv rows 508
+alpha_end min 1.0000  events alpha_end<0.9: 0  <0.99: 0
+duration max 89 at-cap89 15 over30 64
+ cap89 Ink | 0 label span 215 exit_start 145 last 234 PARTIAL-SHRINK ratio 0.8983909694234881
+ cap89 Ink | 0#2 label span 215 exit_start 145 last 234 PARTIAL-SHRINK ratio 0.8983909694234881
+ cap89 Third slot | 0 other span 215 exit_start 145 last 234 PARTIAL-SHRINK ratio 0.8983910177483784
+ cap89 B044 | Home other span 641 exit_start 1727 last 1816 SHRINK ratio 0.010202527046203613
+ cap89 Fleet | Houseboat.001 boat-shape span 641 exit_start 1727 last 1816 SHRINK ratio 0.010202527177400802
+ cap89 Home | Cabin window other span 604 exit_start 1727 last 1816 SHRINK-TRAVEL ratio 0.010202527177400802
+ cap89 Home | Cabin window.001 other span 601 exit_start 1727 last 1816 SHRINK-TRAVEL ratio 0.010202527177400802
+ cap89 Home | Lamp other span 604 exit_start 1727 last 1816 SHRINK-TRAVEL ratio 0.010202527177400802
+ cap89 Home | Lamp.001 other span 604 exit_start 1727 last 1816 SHRINK-TRAVEL ratio 0.010202527177400802
+ cap89 Home | Lamp.002 other span 601 exit_start 1727 last 1816 SHRINK-TRAVEL ratio 0.010202527177400802
+ cap89 Home | Lamp.003 other span 601 exit_start 1727 last 1816 SHRINK-TRAVEL ratio 0.010202527177400802
+ cap89 Home | Reflector other span 604 exit_start 1727 last 1816 SHRINK-TRAVEL ratio 0.010202527177400802
+ cap89 Home | Reflector.001 other span 604 exit_start 1727 last 1816 SHRINK-TRAVEL ratio 0.010202527177400802
+ cap89 Home | Reflector.002 other span 601 exit_start 1727 last 1816 SHRINK-TRAVEL ratio 0.010202527177400802
+ cap89 Home | Reflector.003 other span 601 exit_start 1727 last 1816 SHRINK-TRAVEL ratio 0.010202527177400802
+brute mixed windows arrow uncovered-anchor windows [] count 0
+brute mixed windows boat-shape uncovered-anchor windows [] count 0
+brute mixed windows card uncovered-anchor windows [] count 0
+brute mixed windows grid uncovered-anchor windows [] count 0
+brute mixed windows label uncovered-anchor windows [] count 0
+brute mixed windows leader uncovered-anchor windows [] count 0
+brute mixed windows register uncovered-anchor windows [] count 0
+other-family mixed 'B035' n 3 {'pop': 1, 'shrink': 2} lasts [8, 46, 46]
+other-family mixed 'B037' n 11 {'pop': 4, 'shrink': 7} lasts [207, 207, 515, 515, 527, 527, 1801, 1801, 1801, 1801, 1801]
+other-family mixed 'B045' n 16 {'shrink': 13, 'pop': 3} lasts [1385, 1387, 1387, 1438, 1438, 1438, 1500, 1520, 1520, 1816, 1816, 1816]
+other-family mixed 'B046' n 5 {'shrink': 2, 'pop': 3} lasts [1602, 1816, 1902, 1902, 1902]
+other-family mixed 'Coordinates' n 4 {'pop': 3, 'shrink': 1} lasts [8, 8, 8, 527]
+other-family mixed 'Tag' n 5 {'shrink': 4, 'pop': 1} lasts [36, 36, 36, 514, 701]
+other-family mixed 'Third slot' n 4 {'shrink': 3, 'slide': 1} lasts [234, 371, 527, 527]
+other families total 104 events 209
+plant name Leader_threads | canoe   type near-miss
+plant name Vector|canoe             type near-miss
+plant name Arrowheads | canoe       type near-miss
+plant name Grid | lines             type grid
+plant name Parallel-lines | size    type near-miss
+plant name INK|WORD                 type near-miss
+plant name Fleet|canoe              type near-miss
+plant name Clear plates | canoe     type near-miss
+plant name B045 | Highlight.001     type other
+plant name Highlight | history      type arrow
+plant name Axis | speed             type other
+plant name Speed axis               type other
+plant name Drop-dash | canoe        type other
+plant name Register.001 | size      type register
+plant name Readouts | size          type other
+judge NaN ratio POP-OUT
+judge NaN travel POP-OUT
+plant pos-nan verdict POP-OUT travel nan
+plant shrink+fade verdict SHRINK alpha_end 0.062

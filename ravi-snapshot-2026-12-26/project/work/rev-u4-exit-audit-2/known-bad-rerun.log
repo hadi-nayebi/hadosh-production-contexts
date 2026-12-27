@@ -1,0 +1,20 @@
+plant shrink   type label verdict SHRINK duration 15
+plant fade     type label verdict FADE duration 15
+plant pop      type label verdict POP-OUT duration 0
+plant slide    type label verdict SLIDE-OUT duration 16
+plant nan      type label verdict NONFINITE duration None
+plant name INK | WORD         type label
+plant name Vector | canoe     type arrow
+plant name ink|word.001#2     type near-miss
+plant name Fleet | Speedboats type boat-shape
+plant name speed_boat hull    type other
+plant same-type shrink+fade nearby clusters [('label', 60, 70, {'shrink': 1, 'fade': 1})]
+plant beat-overrun exit_start 45 last 60 over 1 clear 0
+plant long-shrink  verdict SHRINK exit_start 181 last 300 duration 119 over 1
+plant long-slide   verdict SLIDE-OUT exit_start 179 last 300 duration 121 over 1
+long plants exceed 90 frames uncapped
+plant judge-nan verdict NONFINITE
+reference unit3 c01 keys 1582 events 305 verdicts {'PARTIAL-SHRINK': 2, 'POP-OUT': 46, 'SHORT': 9, 'SHRINK': 71, 'SHRINK-TRAVEL': 119, 'SLIDE-OUT': 58}
+reference types {'arrow': 2, 'boat-shape': 12, 'label': 22, 'near-miss': 6, 'other': 242, 'register': 21}
+reference mixed-nearby clusters 2 [('boat-shape', 194, 222, {'pop': 6, 'shrink': 4}), ('label', 16, 93, {'pop': 2, 'shrink': 8})]
+KNOWN-BAD PASS

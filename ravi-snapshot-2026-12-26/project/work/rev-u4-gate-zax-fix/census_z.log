@@ -1,0 +1,4 @@
+OUTSIDE            'Arrowhead'                              MESH   parent='B036 | Speed axis'
+non-render (EMPTY) 'B036 | Speed axis'                      EMPTY  parent='B037 | The speed reference'
+story              'Spindle | inlay'                        MESH   parent='B036 | Speed axis'
+census objects 3; outside the gate's Z sets: count_outside 1 ['Arrowhead']

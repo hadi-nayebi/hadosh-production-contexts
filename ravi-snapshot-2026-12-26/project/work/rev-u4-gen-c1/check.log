@@ -1,0 +1,187 @@
+B023 10
+  History vector | B023 EARLIER never
+  History length | B023 EARLIER never
+  History head | B023 EARLIER never
+  Rod | B023 EARLIER never
+  Arrowhead | B023 EARLIER never
+  History vector | B023 RECENT never
+  History length | B023 RECENT never
+  History head | B023 RECENT never
+  Rod | B023 RECENT never
+  Arrowhead | B023 RECENT never
+Leader 45
+  Tether.A | Leader thread | houseboat 1-680
+  Tether.B | Leader thread | houseboat 1-680
+  Leader thread | houseboat 1-17
+  Tether.A | Leader thread | carrack 1-680
+  Tether.B | Leader thread | carrack 1-680
+  Leader thread | carrack 1-17
+  Tether.A | B039 | Fine leader galleon 1-680
+  Tether.B | B039 | Fine leader galleon 1-680
+  B039 | Fine leader galleon 604-680
+  Tether.A | B039 | Fine leader yacht 1-680
+  Tether.B | B039 | Fine leader yacht 1-680
+  B039 | Fine leader yacht 604-680
+  Tether.A | B039 | Fine leader runabout 1-680
+  Tether.B | B039 | Fine leader runabout 1-680
+  B039 | Fine leader runabout 574-680
+  Tether.A | B039 | Fine leader canoe 1-680
+  Tether.B | B039 | Fine leader canoe 1-680
+  B039 | Fine leader canoe 574-680
+  Tether.A | B039 | Fine leader kayak 1-680
+  Tether.B | B039 | Fine leader kayak 1-680
+  B039 | Fine leader kayak 589-680
+  Tether.A | B039 | Fine leader coracle 1-680
+  Tether.B | B039 | Fine leader coracle 1-680
+  B039 | Fine leader coracle 574-680
+  Tether.A | B039 | Fine leader longship 1-680
+Copper 4
+  Corner | Copper rivet never
+  Tether.A | B035 | Copper line 1-680
+  Tether.B | B035 | Copper line 1-680
+  B035 | Copper line 1-17
+Focus ring 8
+  Focus ring 182-235
+  Focus ring.001 440-492
+  Focus ring.002 165-526
+  Focus ring.003 165-526
+  Focus ring#2 182-235
+  Focus ring.001#2 440-492
+  Focus ring.002#2 165-526
+  Focus ring.003#2 165-526
+Spindle 1
+  Spindle | inlay 58-680
+SPEED 37
+  B035 | Speedboat coordinates 1-8
+  Glaze | speedboat 1-680
+  Ink | SPEEDBOAT 1-680
+  Map pin | speedboat 1-680
+  Rim | speedboat 1-680
+  Word | speedboat 1-680
+  04.01    /   Size, history and speed • origin 1-680
+  B036 | Speed axis 58-680
+  B036 | Speed heading 84-514
+  B036 | Speed study 1-680
+  B036 | Speedboat coordinates 9-527
+  B037 | Lift speedboat 207-527
+  B037 | The speed reference 1-680
+  B045 | SPEED never
+  B045 | Speed never
+  B045 | speed never
+  Fleet | Speedboat 207-527
+  Indicator | SPEED never
+  Ink | SPEED 84-514
+  Ink | SPEED.001 never
+  Model | speedboat 207-527
+  SPEED | enamel 84-514
+  Speed | Arrow never
+  Speed | Rail never
+  Speed | Starting mark never
+Sign 3
+  Set rest | Back bench sign 1-680
+  Dictionary | Right signatures 1-680
+  Dictionary | Left signatures 1-680
+LANGUAGE 3
+  Language | glow on bezel 1-680
+  B007 | LANGUAGE MODELS 1-680
+  B007 | LANGUAGE MODELS#2 1-680
+Tablet 0
+tablet 0
+CRT 49
+  Workshop | CRT terminal and keyboard 1-680
+  CRT | non-slip foot 1-680
+  CRT | non-slip foot.001 1-680
+  CRT | non-slip foot.002 1-680
+  CRT | non-slip foot.003 1-680
+  CRT | plinth 1-680
+  CRT | plinth trim 1-680
+  CRT | swivel mount 1-680
+  CRT | turntable 1-680
+  CRT | pitched enclosure 1-680
+  CRT | tapered rear hood 1-680
+  CRT | shell gasket 1-680
+  CRT | cream housing 1-680
+  CRT | shadow recess 1-680
+  CRT | bevel lip 1-680
+  CRT | screen surround 1-680
+  CRT | face gasket 1-680
+  CRT | glass 1-680
+  CRT | grille 01 1-680
+  CRT | grille 02 1-680
+  CRT | grille 03 1-680
+  CRT | grille 04 1-680
+  CRT | grille 05 1-680
+  CRT | grille 06 1-680
+  CRT | strip 1-680
+Speed grid 0
+Origin grid 1
+  Origin grid | Grid • size and history 1-680
+Right angle 11
+  B046 | Right angle witness never
+  B047 | Right angle 1-680
+  B047 | Right angle.001 never
+  Right angle 1-680
+  Right angle.001 1-680
+  Right angle.002 never
+  Right angle.003 never
+  Right angle#2 1-680
+  Right angle.001#2 1-680
+  Right angle.002#2 never
+  Right angle.003#2 never
+sign-like ['Language | glow on bezel', 'Set rest | Back bench sign', 'Dictionary | Right signatures', 'Dictionary | Left signatures', 'B007 | LANGUAGE MODELS', 'B007 | LANGUAGE MODELS#2']
+
+GROWTH Rim/Word entrances (scale 0.1->0.95, apex z frame vs full frame)
+Rim | slip start1 s0=1.000 full_f1 apexz_f1 zrange=0.000 bounce_min_after_full=1.000 smax=1.000
+Rim | houseboat start1 s0=0.850 full_f16 apexz_f40 zrange=0.082 bounce_min_after_full=0.935 smax=1.000
+Rim | speedboat start1 s0=0.841 full_f21 apexz_f40 zrange=0.185 bounce_min_after_full=0.911 smax=0.989
+Word | canoe start1 s0=0.945 full_f1 apexz_f21 zrange=1.773 bounce_min_after_full=0.000 smax=0.945
+Word | canoe start574 s0=0.023 full_f586 apexz_f574 zrange=0.000 bounce_min_after_full=0.742 smax=0.774
+Word | carrack start1 s0=0.995 full_f1 apexz_f21 zrange=2.107 bounce_min_after_full=0.000 smax=0.995
+Word | carrack start589 s0=0.023 full_f601 apexz_f589 zrange=0.000 bounce_min_after_full=0.742 smax=0.774
+Word | coracle start1 s0=0.923 full_f1 apexz_f21 zrange=1.336 bounce_min_after_full=0.000 smax=0.923
+Word | coracle start574 s0=0.023 full_f586 apexz_f574 zrange=0.000 bounce_min_after_full=0.742 smax=0.774
+Word | galleon start1 s0=0.970 full_f1 apexz_f21 zrange=1.793 bounce_min_after_full=0.000 smax=0.970
+Word | galleon start604 s0=0.023 full_f616 apexz_f604 zrange=0.000 bounce_min_after_full=0.742 smax=0.774
+Word | houseboat start1 s0=0.850 full_f16 apexz_f40 zrange=0.082 bounce_min_after_full=0.935 smax=1.000
+Word | hovercraft start1 s0=0.821 full_f1 apexz_f21 zrange=1.264 bounce_min_after_full=0.000 smax=0.821
+Word | hovercraft start604 s0=0.023 full_f616 apexz_f604 zrange=0.000 bounce_min_after_full=0.742 smax=0.774
+Word | kayak start1 s0=0.969 full_f1 apexz_f21 zrange=2.012 bounce_min_after_full=0.000 smax=0.969
+Word | kayak start589 s0=0.023 full_f601 apexz_f589 zrange=0.000 bounce_min_after_full=0.742 smax=0.774
+Word | longship start1 s0=0.990 full_f1 apexz_f21 zrange=2.292 bounce_min_after_full=0.000 smax=0.990
+Word | longship start589 s0=0.023 full_f601 apexz_f589 zrange=0.000 bounce_min_after_full=0.742 smax=0.774
+Word | runabout start1 s0=0.847 full_f1 apexz_f21 zrange=1.064 bounce_min_after_full=0.000 smax=0.847
+Word | runabout start574 s0=0.023 full_f586 apexz_f574 zrange=0.000 bounce_min_after_full=0.742 smax=0.774
+Word | speedboat start1 s0=0.841 full_f21 apexz_f40 zrange=0.186 bounce_min_after_full=0.911 smax=0.989
+Word | trireme start1 s0=0.995 full_f1 apexz_f21 zrange=1.171 bounce_min_after_full=0.000 smax=0.995
+Word | trireme start619 s0=0.023 full_f631 apexz_f619 zrange=0.000 bounce_min_after_full=0.742 smax=0.774
+Word | yacht start1 s0=0.882 full_f1 apexz_f21 zrange=1.545 bounce_min_after_full=0.000 smax=0.882
+Word | yacht start604 s0=0.023 full_f616 apexz_f604 zrange=0.000 bounce_min_after_full=0.742 smax=0.774
+Word | cutter start619 s0=0.023 full_f631 apexz_f619 zrange=0.000 bounce_min_after_full=0.742 smax=0.774
+Rim | canoe start1 s0=0.945 full_f1 apexz_f21 zrange=1.769 bounce_min_after_full=0.000 smax=0.945
+Rim | canoe start574 s0=0.023 full_f586 apexz_f588 zrange=0.000 bounce_min_after_full=0.742 smax=0.774
+Rim | carrack start1 s0=0.995 full_f1 apexz_f21 zrange=2.103 bounce_min_after_full=0.000 smax=0.995
+Rim | carrack start589 s0=0.023 full_f601 apexz_f603 zrange=0.000 bounce_min_after_full=0.742 smax=0.774
+Rim | coracle start1 s0=0.923 full_f1 apexz_f21 zrange=1.333 bounce_min_after_full=0.000 smax=0.923
+Rim | coracle start574 s0=0.023 full_f586 apexz_f588 zrange=0.000 bounce_min_after_full=0.742 smax=0.774
+Rim | cutter start619 s0=0.023 full_f631 apexz_f633 zrange=0.000 bounce_min_after_full=0.742 smax=0.774
+Rim | galleon start1 s0=0.970 full_f1 apexz_f21 zrange=1.790 bounce_min_after_full=0.000 smax=0.970
+Rim | galleon start604 s0=0.023 full_f616 apexz_f618 zrange=0.000 bounce_min_after_full=0.742 smax=0.774
+Rim | hovercraft start1 s0=0.821 full_f1 apexz_f21 zrange=1.261 bounce_min_after_full=0.000 smax=0.821
+Rim | hovercraft start604 s0=0.023 full_f616 apexz_f618 zrange=0.000 bounce_min_after_full=0.742 smax=0.774
+Rim | kayak start1 s0=0.969 full_f1 apexz_f21 zrange=2.008 bounce_min_after_full=0.000 smax=0.969
+Rim | kayak start589 s0=0.023 full_f601 apexz_f603 zrange=0.000 bounce_min_after_full=0.742 smax=0.774
+Rim | longship start1 s0=0.990 full_f1 apexz_f21 zrange=2.289 bounce_min_after_full=0.000 smax=0.990
+Rim | longship start589 s0=0.023 full_f601 apexz_f603 zrange=0.000 bounce_min_after_full=0.742 smax=0.774
+Rim | runabout start1 s0=0.847 full_f1 apexz_f21 zrange=1.061 bounce_min_after_full=0.000 smax=0.847
+Rim | runabout start574 s0=0.023 full_f586 apexz_f588 zrange=0.000 bounce_min_after_full=0.742 smax=0.774
+Rim | trireme start1 s0=0.995 full_f1 apexz_f21 zrange=1.168 bounce_min_after_full=0.000 smax=0.995
+Rim | trireme start619 s0=0.023 full_f631 apexz_f633 zrange=0.000 bounce_min_after_full=0.742 smax=0.774
+Rim | yacht start1 s0=0.882 full_f1 apexz_f21 zrange=1.541 bounce_min_after_full=0.000 smax=0.882
+Rim | yacht start604 s0=0.023 full_f616 apexz_f618 zrange=0.000 bounce_min_after_full=0.742 smax=0.774
+
+HEADS
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/work/rev-u4-gen-c1/check.py", line 43, in <module>
+    s=scale(n); print(n,ranges(n),"scale_med_drawn",np.round(np.median(s[pres[:680,idx[n]]>0],axis=0),4) if (pres[:680,idx[n]]>0).any() else None)
+                                                                       ~^^^^^^^^^^^^^^^^^^^^^
+IndexError: boolean index did not match indexed array along dimension 0; dimension is 710 but corresponding boolean dimension is 680

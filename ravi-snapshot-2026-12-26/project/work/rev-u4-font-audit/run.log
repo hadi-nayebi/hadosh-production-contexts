@@ -1,0 +1,24 @@
+census keys 1516 judged FONT rows 193 named unjudged non-FONT 1323 sum check 1516
+texty non-FONT near-miss named 32 {'MESH': 19, 'EMPTY': 13}
+classes {'prop': 76, 'terminal': 4, 'sign': 2, 'title': 20, 'axis': 16, 'boat': 37, 'readout': 38}
+verdicts {'PROP-BUILTIN': 76, 'PASS': 109, 'FAIL': 8}
+near-miss rows 0
+fonts eval keys {'Bfont Regular': 76, 'DM Mono Regular': 40, 'Oswald Bold': 26, 'Fraunces Bold': 8, 'Lora Bold': 43}
+source FONT objects 102 {'DM Mono Regular': 20, 'Oswald Bold': 13, 'Fraunces Bold': 4, 'Lora Bold': 27, 'Bfont Regular': 38}
+unique text datablocks 91 extra slots x3 273 plus Bfont regular objects 38 sum 311
+libraries []
+datablock Bfont Regular path <builtin> packed False users 311
+datablock DM Mono Regular path //../unit-01/fonts/DMMono_400Regular.ttf packed True users 20
+datablock Fraunces Bold path //../unit-01/fonts/Fraunces_700Bold.ttf packed True users 4
+datablock Lora Bold path //../unit-01/fonts/Lora_700Bold.ttf packed True users 16
+datablock Oswald Bold path //../unit-01/fonts/Oswald_700Bold.ttf packed True users 13
+never-drawn FONT rows 33 {'sign': 2, 'title': 20, 'boat': 11}
+FAIL B002 | English | sides 'ENGLISH' Lora Bold never title font Lora Bold not in ['Fraunces Bold', 'Oswald Bold']
+FAIL B002 | English | brass lip 'ENGLISH' Lora Bold never title font Lora Bold not in ['Fraunces Bold', 'Oswald Bold']
+FAIL B002 | English | enamel 'ENGLISH' Lora Bold never title font Lora Bold not in ['Fraunces Bold', 'Oswald Bold']
+FAIL Ink | ? '?' Oswald Bold f1594-1902 font Oswald Bold != DM Mono Regular
+FAIL B002 | English | sides#2 'ENGLISH' Lora Bold never title font Lora Bold not in ['Fraunces Bold', 'Oswald Bold']
+FAIL B002 | English | brass lip#2 'ENGLISH' Lora Bold never title font Lora Bold not in ['Fraunces Bold', 'Oswald Bold']
+FAIL B002 | English | enamel#2 'ENGLISH' Lora Bold never title font Lora Bold not in ['Fraunces Bold', 'Oswald Bold']
+FAIL Ink | ?#2 '?' Oswald Bold f1594-1902 font Oswald Bold != DM Mono Regular
+prop rows 76 {'Bfont Regular': 76} drawn 76

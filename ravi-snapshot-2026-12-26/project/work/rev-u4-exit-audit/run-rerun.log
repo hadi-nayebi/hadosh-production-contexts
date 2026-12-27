@@ -1,0 +1,46 @@
+census keys 1516 judged-objects 500 never-drawn 160 drawn-to-end-no-exit 856 sum 1516
+named-unjudged 1016
+events 508 verdicts {'PARTIAL-SHRINK': 3, 'POP-OUT': 194, 'SHRINK': 159, 'SHRINK-TRAVEL': 149, 'SLIDE-OUT': 3}
+types {'arrow': 13, 'boat-shape': 6, 'card': 23, 'grid': 173, 'label': 78, 'leader': 4, 'near-miss': 4, 'other': 205, 'register': 2}
+type arrow      events 13 modes {'POP-OUT': 5, 'SHRINK': 6, 'SHRINK-TRAVEL': 2}
+type boat-shape events 6 modes {'SHRINK': 4, 'SHRINK-TRAVEL': 2}
+type card       events 23 modes {'SHRINK': 23}
+type grid       events 173 modes {'POP-OUT': 98, 'SHRINK': 9, 'SHRINK-TRAVEL': 66}
+type label      events 78 modes {'PARTIAL-SHRINK': 2, 'POP-OUT': 30, 'SHRINK': 32, 'SHRINK-TRAVEL': 12, 'SLIDE-OUT': 2}
+type leader     events 4 modes {'SHRINK': 2, 'SHRINK-TRAVEL': 2}
+type near-miss  events 4 modes {'POP-OUT': 3, 'SHRINK-TRAVEL': 1}
+type other      events 205 modes {'PARTIAL-SHRINK': 1, 'POP-OUT': 56, 'SHRINK': 83, 'SHRINK-TRAVEL': 64, 'SLIDE-OUT': 1}
+type register   events 2 modes {'POP-OUT': 2}
+duration median 13.0 max 89 over-30 64
+mixed-nearby clusters 4
+  MIXED arrow f1325-1387 {'pop': 1, 'shrink': 2}
+  MIXED grid f527-617 {'shrink': 43, 'pop': 46}
+  MIXED grid f1801-1801 {'pop': 36, 'shrink': 2}
+  MIXED label f8-36 {'pop': 10, 'shrink': 28}
+beat-overrun exits 0
+POP-OUT 194 last-frames [(8, 14), (207, 4), (515, 4), (587, 6), (592, 4), (597, 4), (602, 8), (607, 15), (612, 11), (617, 5), (622, 3), (627, 3)]
+  B046 | FOURTH underline type other last f1902 ratio 1.000 alpha 1.000 duration 0 travel 0.000
+  Indicator | FOURTH type arrow last f1902 ratio 1.000 alpha 1.000 duration 0 travel 0.000
+  CRT | tapered rear hood type other last f1949 ratio 1.000 alpha 1.000 duration 0 travel 0.000
+  CRT | shell gasket type other last f1949 ratio 1.000 alpha 1.000 duration 0 travel 0.000
+  CRT | cream housing type other last f1949 ratio 1.000 alpha 1.000 duration 0 travel 0.000
+  CRT | shadow recess type other last f1949 ratio 1.000 alpha 1.000 duration 0 travel 0.000
+  CRT | bevel lip type other last f1949 ratio 1.000 alpha 1.000 duration 0 travel 0.000
+  CRT | screen surround type other last f1949 ratio 1.000 alpha 1.000 duration 0 travel 0.000
+  CRT | face gasket type other last f1949 ratio 1.000 alpha 1.000 duration 0 travel 0.000
+  CRT | glass type other last f1949 ratio 1.000 alpha 1.000 duration 0 travel 0.000
+  B001 | LLM type label last f1864 ratio 1.000 alpha 1.000 duration 0 travel 0.000
+  B007 | Google type label last f1864 ratio 1.000 alpha 1.000 duration 0 travel 0.000
+  B035 | Speedboat coordinates type other last f8 ratio 1.000 alpha 1.000 duration 0 travel 0.000
+  Coordinates | ink type near-miss last f8 ratio 1.000 alpha 1.000 duration 0 travel 0.000
+SLIDE-OUT 3 last-frames [(371, 3)]
+  Third slot | 3 type other last f371 ratio 1.000 alpha 1.000 duration 32 travel 0.233
+  Ink | 3 type label last f371 ratio 1.000 alpha 1.000 duration 32 travel 0.233
+  Ink | 3#2 type label last f371 ratio 1.000 alpha 1.000 duration 32 travel 0.233
+PARTIAL-SHRINK 3 last-frames [(234, 3)]
+  Third slot | 0 type other last f234 ratio 0.898 alpha 1.000 duration 89 travel 1.702
+  Ink | 0 type label last f234 ratio 0.898 alpha 1.000 duration 89 travel 1.702
+  Ink | 0#2 type label last f234 ratio 0.898 alpha 1.000 duration 89 travel 1.702
+PARTIAL-FADE 0 last-frames []
+FADE 0 last-frames []
+exits.csv rows 508

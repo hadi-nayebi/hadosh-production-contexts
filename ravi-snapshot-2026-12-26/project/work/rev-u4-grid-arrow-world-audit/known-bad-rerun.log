@@ -1,0 +1,9 @@
+plant slant: 2.0000 deg (flag > 0.5) FLAGGED
+plant hub offset: 0.0500 u (flag > 0.005) FLAGGED
+plant jump: max 2nd diff 0.1000 u at f6 (flag > 0.01) FLAGGED
+smooth lift: max 2nd diff 0.000724 u clear
+U3 C1 grid vs Size axis: settled hub XY max 0.000000 u, entry max 0.0691 u, slant max 0.0000 deg
+U3 C1 grid vs History axis: settled hub XY max 0.000000 u, entry max 0.0000 u, slant max 0.0000 deg
+U3 C1 grid vs Origin: settled hub XY max 0.000000 u, entry max 0.0000 u, slant max 0.0000 deg
+U3 C1 grid: slant max 0.0000 deg, jump max 0.000000 u, settled hub XY 0.000000 u
+KNOWN-BAD PASS
