@@ -245,7 +245,7 @@ def check_frame(grids, frame, tol=1e-5):
     for grid in grids:
         hub = grid.parent
         size = grid["world_size"]
-        basis = hub.matrix_world if hub.get("planar_house_map") else Matrix.Translation(hub.matrix_world.translation)
+        basis = hub.matrix_world if (hub.get("planar_house_map") or hub.get("stabilized_common_grid")) else Matrix.Translation(hub.matrix_world.translation)
         wanted = basis @ Matrix.Scale(size, 4)
         err = max(abs(grid.matrix_world[i][j] - wanted[i][j]) for i in range(4) for j in range(4))
         assert err < tol, (frame, grid.name, "hub or axis drift", err)

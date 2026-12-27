@@ -24,7 +24,34 @@ tail.parent=local
 tail.location=(0,0,0)
 transfer=[(1,0),(1262,0)]+[(f,view.path(f))for f in range(1263,1339)]+[(end,dist)]
 vec(tail,'location',[(f,-d4*r) for f,r in transfer],'LINEAR')
-shared=stage.origin_grid(far,1371,2079)
+# Keep the common reference level during the final approach. Only the diagram
+# guide follows the lens. All arrows and both centers remain in world space.
+guide=empty('Hub | common guide')
+guide.parent=far
+guide.rotation_mode='QUATERNION'
+guide['stabilized_common_grid']=True
+sc.frame_set(1)
+sc.view_layers[0].update()
+shared=G.occurrence(sc,guide,stage.record['grid_scale']*dist,spec['common_grid'])
+
+# Dim the dashed ruler as we leave the comparison, before sighting along house.
+rulers=[o for o in sc.objects if o.name.startswith(shared.name+' | ') and 'z_weight' in o]
+assert len(rulers)==2
+for ruler in rulers:
+ ruler.keyframe_insert(data_path='["z_weight"]',frame=2065)
+ ruler['z_weight']=0.
+ ruler.keyframe_insert(data_path='["z_weight"]',frame=2135)
+reference=view.camera_pose(2065)[1].inverted()
+_,d0,k0,_,_=view.shot(2065)
+tilt=[];sizes=[]
+for f in range(2065,2253):
+ _,d,k,_,_=view.shot(f)
+ q=view.camera_pose(f)[1]@reference
+ if tilt and q.dot(tilt[-1][1])<0:q.negate()
+ tilt.append((f,q))
+ sizes.append((f,(d*k0/(d0*k),)*3))
+vec(guide,'rotation_quaternion',tilt,'LINEAR')
+vec(guide,'scale',sizes,'LINEAR')
 
 # The local boat map ends before the move into the tiny step. Only its grid spans the incoming cut.
 ga,gd=G._kit()
@@ -68,21 +95,21 @@ for j,k in enumerate(names):
   op.extend([(cue-19,op[-1][1]),(cue,emphasis)])
  # Retain every comparison arrow as the tail moves to the distant origin.
  bright=k=='houseboat'
- op.extend([(1335,1 if bright else .68),(1460,1 if bright else .73),(1640,1 if bright else .73),(1870,.84 if bright else .60),(2050,.75 if bright else .54),(2110,0)])
+ op.extend([(1335,1 if bright else .68),(1460,1 if bright else .53),(1640,1 if bright else .53),(1870,.90 if bright else .46),(2050,.85 if bright else .42),(2110,0)])
  last=2109
  # A constant projected neck until the long axial sightline has opened up.
- widths=[(1,.00034),(77,.00039),(660,.00039),(912,.00040),(1270,.00040),(1338,.00039),(1470,.00048 if bright else .00038),(1630,.00048 if bright else .00038)]
+ widths=[(1,.00034),(77,.00039),(660,.00039),(912,.00040),(1270,.00040),(1338,.00039),(1470,.00140 if bright else .00090),(1630,.00140 if bright else .00090)]
  heads=[(f,r*3.65,r*10) for f,r in widths if f<1262]
  for f in range(1262,1893,3):
   n,d,zoom,screen,target=view.shot(f);eye=target+d*n
   startpt=view.tail(f);u=finish-eye;v=startpt-eye
   zp=-u.dot(n);zq=-v.dot(n)
   distpx=zoom*(u/zp-v/zq).length
-  dx=min(.26*distpx,14.0 if bright else 11.2)
+  dx=min(.26*distpx,(11.0 if bright else 9.0) if f>=1468 else (14.0 if bright else 11.2))
   fraction=dx*zp/max(.00001,zq*(distpx-dx)+zp*dx)
   neck=zp+(zq-zp)*fraction
   taper=smooth((f-1338)/132)
-  radius=min(.014,(5.6 if bright else 4.25)*neck/zoom)
+  radius=min(.014,(4.6 if bright else 3.4)*neck/zoom)
   length=min(.105,(finish-startpt).length*fraction)
   heads.append((f,radius,length))
   if f>1630:widths.append((f,(1.37 if bright else .96)*zp/zoom))
@@ -97,12 +124,12 @@ for j,k in enumerate(names):
    keys(o,'color',idx,[(1,rgba[idx]),(672,rgba[idx]),(863,v)]+beats)
 # Restore the mean as a point on the opening frame. During the side view it reaches the real local hub.
 ms,mh=addshaft('Mean • shaft','Mean • head',far,local,dawn,
- [(1,.00035),(1340,.00042),(1470,.00074),(1630,.00074),(1760,.00165),(1892,.0027)],
- [(1,.0009,.003),(1350,.001,.006),(1470,.0027,.0085),(1630,.0027,.0085),(1760,.0065,.018),(1892,.012,.032)],
+ [(1,.00035),(1340,.00042),(1470,.00245),(1630,.00245),(1760,.0027),(1892,.0034)],
+ [(1,.0009,.003),(1350,.001,.006),(1470,.007,.018),(1630,.007,.018),(1760,.008,.021),(1892,.009,.025)],
  [(1,1),(25,1),(50,0),(1340,0),(1410,1),(1630,1),(2020,1),(2108,0)],[(1,49),(1341,2107)])
 mh.color=(1,.68,.12,1)
 hearth=solid(ob('Distant | hearth'),dawn);hearth.parent=local
-size(hearth,[(1,.00035),(30,.0007),(680,.00092),(1260,.0009),(1465,.00151),(1630,.00151),(1824,.0058),(1890,.007)])
+size(hearth,[(1,.00035),(30,.0007),(680,.00092),(1260,.0009),(1465,.0042),(1630,.0042),(1824,.005),(1890,.0054)])
 show(hearth,[(1,0),(18,1),(2050,1),(2108,0)],[(2,2107)])
 # Compare the original step with a translated, growing copy of the same vector.
 start=empty('Tail | copy');endcopy=empty('Tip | copy');endcopy.parent=start
@@ -111,12 +138,12 @@ vec(endcopy,'location',[(f,H*(step+(dist-step)*x/dist))for f,x,y,r in spec['copy
 # Tip | houseboat is the only endpoint. The difference starts at the tip of boatness.
 original=tips['houseboat']
 so,ho=addshaft('Step • original • shaft','Step • original • head',local,original,linen,
- [(1430,.0007),(1630,.00072),(1760,.0013),(1892,.0021)],
- [(1430,.00212,.0048),(1630,.00214,.0057),(1760,.0041,.008),(1892,.005,.010)],
+ [(1430,.0015),(1470,.00235),(1630,.00235),(1760,.0028),(1892,.0031)],
+ [(1430,.0045,.008),(1470,.0057,.010),(1630,.0057,.010),(1760,.00675,.011),(1892,.0074,.012)],
  [(1420,0),(1468,1),(1760,1),(1845,.86),(1995,.85),(2070,0)],[(1421,2069)])
 hs,hh=addshaft('House mean • shaft','House mean • head',start,endcopy,dawn,
- [(1630,.00072),(1700,.00112),(1750,.00187),(1824,.0025),(1892,.00265),(2066,.00265),(2140,.0016),(2200,.00082),(2346,.00034)],
- [(1630,.0021,.0057),(1690,.0039,.012),(1750,.0065,.020),(1824,.011,.031),(1892,.012,.032),(2066,.012,.032),(2140,.005,.015),(2200,.0018,.006),(2346,.00096,.003)],
+ [(1630,.00235),(1700,.00245),(1750,.00285),(1824,.0034),(1892,.0039),(2066,.0039),(2140,.0016),(2200,.00082),(2346,.00034)],
+ [(1630,.0057,.010),(1690,.008,.018),(1750,.01,.022),(1824,.012,.031),(1892,.014,.034),(2066,.014,.034),(2140,.005,.015),(2200,.0018,.006),(2346,.00096,.003)],
  [(1630,0),(1643,1),(2145,1),(2205,.79),(2264,1),(2346,1)],[(1631,2346)])
 # Shells follow the head itself, including a change of angle or scale during the accent.
 def breathe(hd,label,peaks,col):
@@ -142,7 +169,7 @@ for f in shot_frames:
   n,d,k,offset,aim=view.shot(f)
   sizes.append((f,7.9*(d-n.dot(FAR-aim))/k))
 size(destination,sizes)
-show(destination,[(1338,0),(1388,1),(2055,1),(2105,0)],[(1339,2104)])
+show(destination,[(1338,0),(1388,1),(2080,1),(2185,0)],[(1339,2184)])
 for name in ['Registration 0']:
  bpy.data.objects.remove(ob(name),do_unlink=True)
 print('BOATS READY',flush=True)

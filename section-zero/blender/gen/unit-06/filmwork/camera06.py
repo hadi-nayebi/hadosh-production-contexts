@@ -22,30 +22,41 @@ def path(f):
 def tail(f):return O-D*path(f)
 def qcam(n):return n.to_track_quat('Z','Y')
 def step(f):return smooth((f-1630)/262)
+# Keep the approved map basis and the original final push along the house direction.
+a0,e0,r0,w0=C['landing_reference']
+B0=orbit(a0,e0,1)
+landing=B0.rotation_difference(H)@qcam(B0)
+arrive=A.rotation_difference(H)@qcam(A)
+turn=arrive.inverted()@landing
+if turn.w<0:turn.negate()
 def closing(t):
- # Parallel transport prevents an unintended roll as the camera passes near the pole.
- return Quaternion().slerp(A.rotation_difference(H),t)@qcam(A)
+ # Parallel transport, eased to the locked map basis as the grids trade places.
+ if t>=1:return landing.copy()
+ return Quaternion().slerp(A.rotation_difference(H),t)@qcam(A)@Quaternion().slerp(turn,smooth(t))
+def framing(n,d,w):
+ return w*(d-Z*n.dot(D))/(Z*uv(n,D).length)
 def shot(f):
  if f<=1338:
   t=smooth((f-1)/73);d=(Matrix(E['camera']).translation-O).length
   return D,d+(D0-d)*t,K,V((640,360)).lerp(orig,t),O
- if f<=1630:
+ if f<=1470:
+  # Open the two projected centers at an eased rate, avoiding a magnified fan.
   u=ease((f-1338)/132)
-  n=D.slerp(N,u)
-  return n,D0+(C['close_distance']-D0)*u,K,orig.lerp(close,u),O
+  end=C['close_width']/(Z*uv(N,D).length)
+  scale=(K/D0)*(end*D0/K)**u
+  phi=math.asin(min(1.,u*C['close_width']/(Z*scale)))
+  n=D.slerp(N,phi/D.angle(N))
+  r=D0*((C['close_distance']-Z*N.dot(D))/D0)**u
+  return n,r+Z*n.dot(D),scale*r,orig.lerp(close,u),FAR
  if f<=2065:
-  q=step(f);a=C['close_azimuth']*(1-q)+C['comparison_azimuth']*q
+  # The house step and the copy stay in the same camera throughout the comparison.
+  q=step(f)
+  a=C['close_azimuth']*(1-q)+C['comparison_azimuth']*q
   e=C['close_elevation']*(1-q)+C['comparison_elevation']*q
   n=orbit(a,e,1)
-  # The moving camera target and the base of the growing copy travel together.
-  z=q*Z;v=D.dot(n)
   d=C['close_distance']*(C['comparison_lens_distance']/C['close_distance'])**q
-  old=uv(N,D)*K*Z/(C['close_distance']+N.dot(D)*Z)
-  desired=old.length*(1-q)+C['comparison_width']*q
-  k=desired*(d-z*v)*(d+(Z-z)*v)/(uv(n,D).length*d*Z)
-  first=close+V((-old.x,old.y))
-  F=first.lerp(common,q);disp=uv(n,D)*k*(Z-z)/(d+(Z-z)*v)
-  return n,d,k,F+V((disp.x,-disp.y)),O-D*z
+  w=C['close_width']*(1-q)+C['comparison_width']*q
+  return n,d,framing(n,d,w),close.lerp(common,q),FAR
  _,d0,k0,p0,_=shot(2065)
  u=smooth((f-2065)/187)
  theta=A.angle(H)
@@ -57,8 +68,12 @@ def shot(f):
  q=smooth((f-2140)/206)
  scale=(scale0 if u<.00001 else scale0*math.sin(theta)*(1-u)/math.sin(theta*(1-u))) if u<.999999 else scale0*math.sin(theta)/theta
  scale*=1+21*q
+ # Match the exit scale and motion inherited from the previous cut.
+ locked=framing(B0,r0,w0)/(r0-Z*B0.dot(H))*math.sin(B0.angle(H))/B0.angle(H)
+ target=locked*(1+21*q)
+ scale+=(target-scale)*smooth((f-2165)/87)
  if f>=2252:
-  scale=scale0*math.sin(theta)/theta*(1+21*q)
+  scale=target
   scale=scale*(1-smooth((f-2252)/94))+K/C['landing_distance']*smooth((f-2252)/94)
  k=k0*(1-u)+K*u
  d=Z*n.dot(H)+k/scale
@@ -73,7 +88,7 @@ def camera_pose(f):
  n,r,k,p,t=shot(f)
  return t+n*r,(qcam(n) if f<=2065 else closing(arrival(f)))
 def install(cam):
- frames=sorted(set([1,74,1338,1470,1630,1892,2065,2252,2346]+list(range(1,75,3))+list(range(1338,1471,2))+list(range(1630,1892,2))+list(range(2065,2347,2))))
+ frames=sorted(set([1,74,1338,1470,1630,1892,2065,2252,2346]+list(range(1,75,3))+list(range(1338,1471,2))+list(range(1630,1892,2))+list(range(2065,2347))))
  solid(cam,(1,1,1,1));sc.camera=cam;cam.data.clip_start=.0001;cam.data.clip_end=65;cam.data.dof.use_dof=False
  pts=[];rot=[];lens=[];dx=[];dy=[]
  for f in frames:

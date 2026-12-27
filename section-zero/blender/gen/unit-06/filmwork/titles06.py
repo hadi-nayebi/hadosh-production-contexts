@@ -79,12 +79,12 @@ def install(tips,local,far,mean,house):
  for k,x,y,size,a in [('carrack',174,330,180,1084),('kayak',179,590,189,1140),('cutter',1080,549,133,1176),('houseboat',1077,355,158,1301),('liner',1064,109,173,1241)]:
   drawing(k,1230,(x,y,.137),size,a,1325,1300)
  tag('Voyage',1063,180,20,tea,1241,1325)
- drawing('houseboat',1530,(1100,371,.203),190,1463,1635,335,.105)
+ drawing('houseboat',1530,(1115,365,.253),174,1463,1635,335,.105)
  for k in ['houseboat','cutter','liner','kayak','carrack']:
   for part in ('detail','line','gold','rim'):
    bpy.data.objects.remove(ob(k+' | '+part),do_unlink=True)
- tag('Destination',1090,133,23,tea,1360,1640,track=[(1343,1011,274),(1470,1087,143),(1640,1087,143)],leader=tips['houseboat'],side=-1)
- tag('Boatness',620,168,29,gold,1458,2060,track=[(1441,493,92),(1630,493,92),(1725,745,78),(1758,812,93),(1892,757,150),(2060,757,150)],leader=local,side=1)
- tag('Common origin',246,644,24,ivory,1460,2050,track=[(1443,236,638),(1630,236,638),(1892,390,654),(2050,390,654)])
- tag('House',200,115,38,gold,1931,2075,leader=house,side=1)
+ tag('Destination',1090,133,23,tea,1360,1640,track=[(1343,1011,274),(1470,1087,97),(1640,1087,97)],leader=tips['houseboat'],side=-1)
+ tag('Boatness',620,168,29,gold,1458,2060,track=[(1441,1060,255),(1630,1060,255),(1745,1006,388),(1892,1032,515),(2060,1032,515)],leader=local,side=-1)
+ tag('Common origin',246,644,24,ivory,1460,2050,track=[(1443,251,655),(1630,251,655),(1892,389,675),(2050,389,675)])
+ tag('House',359,96,38,gold,1931,2075,leader=house,side=1)
  sc.frame_set(1)

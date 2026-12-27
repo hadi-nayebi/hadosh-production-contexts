@@ -680,10 +680,10 @@
   "house_grid": {
     "name": "Floor area and age",
     "window": [
-      2205,
+      2194,
       2346
     ],
-    "open": 48,
+    "open": 59,
     "level": 0.91,
     "z_axis": false,
     "reason": "Floor area to the right, age upward. No third axis until the next unit."
@@ -696,5 +696,17 @@
   "follow": [
     1338,
     1470
-  ]
+  ],
+  "common_grid": {
+    "window": [
+      1383,
+      2251
+    ],
+    "open": 49,
+    "exit": 186,
+    "min_visible_alpha": 0.029,
+    "z_axis": true,
+    "name": "common part",
+    "reason": "Keep the global reference until the two-dimensional house map takes over."
+  }
 }

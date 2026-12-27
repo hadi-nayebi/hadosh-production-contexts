@@ -22,6 +22,9 @@ class Audit:
                            key=lambda o:int(o.name.split()[3]))
             self.reels.append((self.o[prefix+'reel'], words))
         assert len(grids)==3 and len(entrance['grids'])==1
+        self.guide=next(g for g in grids if g.parent.get('stabilized_common_grid'))
+        assert self.guide.parent.parent==self.o['Hub | common']
+        assert entrance['frame']==3156
         self.grid = next(g for g in grids if g.parent==self.o['Hub | local'])
         self.house_grid=next(g for g in grids if g.parent==self.o['Hub | house map'])
         assert self.house_grid.parent['planar_house_map'] and not spec['house_grid']['z_axis']
@@ -115,7 +118,25 @@ class Audit:
                 if f>=1338:
                     self.check('all tails at common origin',(line.matrix_world.translation-self.F).length,f,1e-5)
                     self.check('fleet angle degrees',math.degrees((tip-self.F).angle(self.D)),f,5.)
+        guide=self.guide
+        self.check('common guide anchored',(guide.matrix_world.translation-self.F).length,f,1.e-5)
+        if f<=2065:
+            self.check('guide in world XY',max(abs(guide.parent.matrix_world[i][j]-(i==j)) for i in range(3) for j in range(3)),f,1.e-5)
+        if 2065<=f<=guide['window'][1]:
+            cam=self.sc.camera
+            local=cam.matrix_world.inverted()@guide.matrix_world
+            R=local.to_3x3().normalized()
+            extent=cam.data.lens*local.col[0].xyz.length/(-local.translation.z)
+            if f==2065:self.reference=R,extent
+            ref,start=self.reference
+            self.check('stable grid orientation',max(abs(R[i][j]-ref[i][j]) for i in range(3) for j in range(3)),f,.0002)
+            self.check('stable grid size',abs(extent/start-1),f,.0005)
         if 2065<=f<=2252:
+            a=0 if guide.hide_render else guide['grid_alpha']
+            b=0 if self.house_grid.hide_render else self.house_grid['grid_alpha']
+            self.check('grid gap',int(a+b<.025),f,0)
+            if f in (2065,2071,2141,2196,2216,2236,2252):
+                self.data.setdefault('grid_alpha',{})[f]=[a,b]
             sep=(self.projected(self.point('Tip | copy'))-self.projected(self.F)).length
             if self.radius is not None:
                 self.check('house approach reversal',max(0.,sep-self.radius),f,.2)
@@ -131,8 +152,15 @@ class Audit:
             self.arrow('Step • original',self.O,original,f)
         if 1470<=f<=1630:
             delta=self.projected(original)-self.projected(self.O)
-            self.check('legible difference',max(0.,85-delta.length),f,0)
+            self.check('legible difference',max(0.,30-delta.length),f,0)
             self.data['houseboat_step_pixels']=delta.length
+        if 1470<=f<=2065:
+            rays=[self.projected(self.point('Tip | '+key))-self.projected(self.F) for key in self.s['fleet']]
+            angles=[math.degrees(math.atan2(-v.y,v.x)) for v in rays]
+            spread=max(angles)-min(angles)
+            self.check('fleet fan degrees',spread,f,10.)
+            self.check('collapsed fleet',max(0.,5.-spread),f,0.)
+            if f in (1561,1816,1961):self.data.setdefault('fan_degrees',{})[f]=spread
         if 1412<=f<=2045:
             point=self.o['Destination | common']
             self.check('actual common marker',(point.matrix_world.translation-self.F).length,f,1e-5)
@@ -151,6 +179,15 @@ class Audit:
                 self.check('common origin text',int(self.o['Common origin'].hide_render),f,0)
         if f in (1716,1754,1826,1892):
             self.data.setdefault('return_progress',{})[f]=(tail-self.O).length/self.s['distance']
+        if 1630<=f<=2065:
+            a,b,c,d=[self.projected(v) for v in (self.O,original,tail,tip)]
+            self.check('original vs copy degrees',math.degrees((b-a).angle(d-c)),f,1.5)
+            self.check('visible original',max(0.,21.-(b-a).length),f,0.)
+            if f>=1892:
+                axis=self.projected(self.F+V((0,0,.15)))-self.projected(self.F)
+                z_gap=math.degrees(axis.angle(d-c))
+                self.check('house clear of vertical',max(0.,12.-z_gap),f,0.)
+                self.data['axis_gap_degrees']=z_gap
         if 1766<=f<=1834:
             # Identical world angles can look unrelated in perspective. Check what lands on screen.
             cam = self.sc.camera
@@ -160,7 +197,7 @@ class Audit:
                 assert q.z<0
                 return V((640-1280*cam.data.shift_x,360-1280*cam.data.shift_y))+q.xy*(-1280*cam.data.lens/(cam.data.sensor_width*q.z))
             a,b,c,d = [screen(t) for t in (self.O,original,tail,tip)]
-            self.check('screen angle degrees',math.degrees((b-a).angle(d-c)),f,9.)
+            self.check('screen angle degrees',math.degrees((b-a).angle(d-c)),f,1.5)
             self.check('step too short',max(0.,12-(b-a).length),f,0.)
             self.check('copy too short',max(0.,190-(d-c).length),f,0.)
             for p in (a,b,c,d):

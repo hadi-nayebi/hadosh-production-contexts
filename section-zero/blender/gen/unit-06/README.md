@@ -1,6 +1,12 @@
-# Direction · A different three · Unit 6 R3
+# Direction · A different three · Unit 6 R4
 
 Unit 6 opens on the local boat map. Three rotating selectors change the displayed dimensions one at a time. The boats regroup by use. One move takes the viewer to the small step at the tip of boatness. A copy grows as it travels to the common origin. The last view looks along the house direction at twelve homes in a flat plane. Floor area increases to the right. Age increases upward. The third dimension stays hidden.
+
+## The return to the common origin
+
+The departure from the boat map uses an 18° view and a longer lens. At 52 seconds all thirteen directions span about 8.35° on screen. The original step from boatness to houseboat is about 32 pixels long at 720p. Its growing copy follows the boat mean back while staying within 1° of the original step on screen. The view settles at 35° for the comparison. The house direction sits 12.9° to the right of the dashed vertical.
+
+At frame 2065 the camera begins to look along the house direction. The guide stays anchored to the common origin. Its orientation and apparent size are held steady relative to the lens as the guide fades. Only this grid has a stabilizer. Both concept arrows retain their world directions. The dashed ruler fades first. The new two-dimensional grid starts opening at frame 2194 while the old grid is still visible. The house map takes over by the time the origins coincide.
 
 ## Open the scene
 
@@ -13,7 +19,7 @@ The timeline markers identify the major cues. Changes made directly in Blender c
 - `properties06.py` applies a piecewise logarithmic scale to each column, then subtracts the fleet mean. This compresses the spread between a paddle boat and a cargo ship while preserving the rank of each property. Use determines color. Only the three measurements determine each tip. Change the examples in the table and run `python3 filmwork/refresh06.py --write` to update the expected tip positions and house ray in `map.json` before rebuilding. The audit checks the result and the framing.
 - `unit6-build/spec/map.json` sets the reel timing, labels, colors and local grid windows. Price, capacity and time aboard land on X, Y and Z respectively. The camera stays fixed as each reel changes one coordinate.
 - `unit6-build/spec/camera.json` controls the optical axis and framing. All thirteen tips stay in place after regrouping. The camera looks along the boat mean during the transfer of the tails to the common origin. It turns away to reveal the bundle, the mean and the difference between the mean and the houseboat.
-- `build06.py` uses the houseboat tip minus the boat mean for the house direction. A copy travels down the boat mean while growing to a radius of 1.023. Both concept arrows occupy the shared scene. The largest angle between a settled boat example and the boat mean is under 4° in world space. The **house concept** and boatness are about 57° apart in the comparison shot.
+- `build06.py` uses the houseboat tip minus the boat mean for the house direction. A copy travels down the boat mean while growing to a radius of 1.023. Both concept arrows occupy the shared scene. The largest angle between a settled boat example and the boat mean is under 4° in world space. The **house concept** and boatness are about 58° apart in the comparison shot.
 - `drums06.py` builds the three rotating selectors. `titles06.py` places the labels, leaders and wire boats. `homes06.py` builds the final two-axis plane at the average tip. `home_spread` contains twelve pairs of floor-area and age offsets. Keep their mean at zero and the first and third examples close. Their materials can differ in the next lesson.
 - The linked boat grid uses the scene XY basis. The final grid uses the house map’s own local XY basis. Its normal follows the house mean, so the final camera sees the plane squarely. The grid and tips share the same center and no Z axis appears.
 
@@ -35,11 +41,14 @@ python3 filmwork/refresh06.py
 bash filmwork/blenderjob -P build06.py
 bash filmwork/blenderjob unit6-build/Picture-06-GEN.blend -P audit.py
 bash filmwork/blenderjob unit6-build/Picture-06-GEN.blend -P continuity06.py
-bash filmwork/render_chunks.sh 6
+python3 filmwork/restore06.py
+bash filmwork/render_chunks.sh 6 1341 2346
 python3 filmwork/encode_draft.py 6 2346 5
 python3 audio-work/mux.py solo --unit 6 -o Unit-06-review.mp4 filmwork/export/Picture-06.mp4
 python3 filmwork/verify.py --frames 2346 --film Unit-06-review.mp4 --picture filmwork/export/Picture-06.mp4 --mix audio-work/Unit-06.m4a
 ```
+
+The lossless RGB file `filmwork/sources/boat-view-R3.mkv` preserves the first 268 Cycles poses through frame 1340. The restore script checks every RGB pixel. Skip the restore step on a resumed render. To edit that part, skip restoration and run `bash filmwork/render_chunks.sh 6` in a fresh render folder. A fresh render can have small differences in line widths around the transition to the revised arrows.
 
 The renderer resumes an interrupted build using the same scene hash. Use an empty render directory for a changed source. There are 470 four-sample Cycles pictures at 960 × 540. The encoder holds them at six poses per second on a 30 fps timeline, trims the last hold and exports a 1280 × 720 review. Full production frames must be rendered separately after review.
 

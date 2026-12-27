@@ -37,7 +37,7 @@ avg=sum((Vector(t) for t in samples.values()),Vector())/13
 assert (avg-point('Hub | local')).length<1e-5
 shared=dict(frame=sc.frame_current,origin=list(o),radius=radius,active=rays,
             reserved=[k for k in hub['slots'] if k not in rays],
-            camera=camera(),grid=grid('Hub | common'),boat_examples=samples)
+            camera=camera(),grid=grid('Hub | common guide'),boat_examples=samples)
 sc.frame_set(sc.frame_end)
 plane=sc.objects['Hub | house map'].matrix_world.copy()
 assert (plane.translation-Vector(rays['house']['tip'])).length<1.e-5
