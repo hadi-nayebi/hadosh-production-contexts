@@ -49,7 +49,7 @@ def main():
                                        '-threads','4','-pix_fmt','rgb24',str(path)], check=True)
             original = digest(seq)
             assert len(original)==len(numbers) and digest(mv)==original
-            data = dict(frames=3340,fps=30,width=1280,height=720,
+            data = dict(frames=3160,fps=30,width=1280,height=720,
                         rgb24_sha256={str(k):v for k,v in zip(numbers,original)})
             manifest.write_text(json.dumps(data,indent=1)+'\n')
     else:

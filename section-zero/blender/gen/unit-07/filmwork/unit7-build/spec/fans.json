@@ -1,10 +1,10 @@
 {
- "description": "Measure visible positions at the defense reveal. Keep the word anchors fixed. Readability never overrides a coordinate.",
- "measure_at": 1740,
+ "description": "Measure visible positions at the wood reveal. Keep the word anchors fixed. Readability never overrides a coordinate.",
+ "measure_at": 1281,
  "coordinates": [
   "era",
   "size",
-  "defense"
+  "wood"
  ],
  "bounds": {
   "min_gap": 35,

@@ -25,7 +25,7 @@ def run(paths,report,record=False):
     check(bool(requested),'No frames')
     if record:
         check(not report.exists(),'A reference is already present')
-        check(requested==frames()==list(range(1,3341)),'Wrong production frame numbers')
+        check(requested==frames()==list(range(1,3161)),'Wrong production frame numbers')
     with tempfile.TemporaryDirectory() as temp:
         temp=Path(temp)
         for j,i in enumerate(requested,1):

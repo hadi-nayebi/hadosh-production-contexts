@@ -1,4 +1,4 @@
-"""Three small open arcs track the settled families as the camera orbits."""
+"""Four small open arcs track the settled families as the camera orbits."""
 def bracket(title,items,a,b):
  # Open arc in a plane through the hub. Its radius keeps it inside
  # the visible tips at this lens. No line from a word to an object.

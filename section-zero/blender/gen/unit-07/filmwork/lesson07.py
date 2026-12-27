@@ -21,8 +21,8 @@ source = spec/'homes.json'
 source_data = source.read_bytes()
 audio = P.parent/'audio-work'
 cues = json.loads((audio/'cues07.json').read_text())
-assert scene.get('unit_revision') == 'R5' and scene.render.fps == cues['fps'] == 30
-assert scene.frame_end == cues['frames'] == 3340
+assert scene.get('unit_revision') == 'R6' and scene.render.fps == cues['fps'] == 30
+assert scene.frame_end == cues['frames'] == read('revision')['frames']
 strip, = scene.sequence_editor.sequences
 assert hashlib.sha256(strip.sound.packed_file.data).hexdigest() == cues['sha256']
 assert hashlib.sha256((audio/'Unit-07.wav').read_bytes()).hexdigest() == cues['sha256']
@@ -31,10 +31,9 @@ assert {b['id']:b['start_frame'] for b in cues['beats']} == {m.name:m.frame for 
 table, means, expect, inverse = measured_table()
 rows, fields = table['rows'], table['axes']
 index = {r['word']:i for i,r in enumerate(rows)}
-assert read('revision')['compare'] == [0,2]
-assert [rows[i]['word'] for i in (0,2,4)] == ['castle','palace','fortress']
-assert [[rows[i][k] for k in fields] for i in (0,2)] == [[3.75,8,9],[3.75,8,3]]
-assert rows[4]['defense'] == 10 and all(r['defense']<10 for i,r in enumerate(rows) if i!=4)
+low,high = index['high-rise'],index['cabin']
+assert [rows[i]['wood'] for i in (low,high)] == [1,9]
+assert [r['word'] for r in rows] == [r['word'] for r in read('entrance')['next_entrance']['homes']]
 assert rows[index['cave']]['era'] == 0 and rows[index['high-rise']]['era'] == 10
 assert rows[index['hut']]['size'] < means[1] < rows[index['mansion']]['size']
 rays = [Ray(f'House {i:02}') for i in range(12)]
@@ -92,74 +91,59 @@ def check_rule(i,axis):
     visible(f'Seat read {i}',.35)
 
 
-# Read the same words in the narration, the seat captions, and the re-used drawings.
-for key,word,offset,tag,body in [
-    ('B065.1','canoe',4,'echo canoe','canoe'),('B065.1','kayak',5,'echo kayak','kayak'),
-    ('B065.1','boatness',1,'keyidea mean','boatness'),('B065.2','houseboat',6,'echo compound','houseboat'),
-    ('B065.2','houseness',7,'keyidea neighborhood','houseness'),
-    ('B066','cabin',9,'echo neighbor cabin','cabin'),('B066','cottage',11,'echo neighbor cottage','cottage'),
-    ('B066','mansion',9,'echo neighbor mansion','mansion'),('B066.1','cave',13,'echo neighbor cave','cave'),
-    ('B067','big',12,'Size','SIZE'),('B067','era',10,'Era','ERA'),
-    ('B067.1','cave',5,'word cave','cave'),('B067.1','high-rise',6,'word high-rise','high-rise'),
-    ('B068','castle',7,'word compare castle','castle'),('B068','palace',9,'word compare palace','palace'),
-    ('B068','size',12,'cue same size','same size'),('B068','century',10,'cue same era','same century'),
-    ('B068.2','castle',1,'word compare castle','castle'),
-    ('B068.2','defense',0,'Third axis','DEFENSE'),('B071','houseness',2,'keyidea shared again','houseness'),
-    ('B070','built',0,'reading material question','MATERIAL'),
-    ('B076','wood',8,'local wood','wood'),('B076','stone',7,'local stone','stone'),
-    ('B076','brick',8,'local brick','brick')]:
-    scene.frame_set(when(key,word)+offset)
-    label(tag,body)
+# Follow the words in the original map. A label must appear over its own
+# drawing, on the spoken word, not on an inserted distant-origin miniature.
+cue_frames = {beat['id']:beat['start_frame'] for beat in cues['beats']}
+def listen(key,word,tag,body,limit=12):
+    at=when(key,word)
+    for f in range(at,at+limit+1):
+        scene.frame_set(f)
+        o=objects['Type | '+tag]
+        if not o.hide_render and o.color[3]>.45:
+            label(tag,body)
+            return
+    raise AssertionError((key,word,at,tag,'missing speech accent'))
 
-scene.frame_set(when('B066.2','homes'))
-for stroke in ('rim','line','detail','gold'):
-    assert visible('Recall cave | '+stroke,.7).data == objects['Home 01 | '+stroke].data
-scene.frame_set(when('B067','picture')+10)
-labels = []
-for i,r in enumerate(rows):
-    tag = 'word '+r['word']
-    caption = label(tag,r['word'],.85)
-    left,right,top,bottom = bounds(visible(f'Home {i:02} | rim',.36))
-    assert left<caption.x<right and bottom+8<caption.y<bottom+38,(r,caption,left,right,bottom)
-    labels.append(bounds(objects['Type | '+tag]))
+for word in ('cabin','cottage','mansion'):
+    listen('B066',word,'word '+word,word)
+listen('B066.1','cave','word cave','cave')
+listen('B067','size','Size','SIZE')
+listen('B067.2','era','Era','ERA')
+listen('B067.1','cave','word cave','cave')
+listen('B067.1','high-rise','word high-rise','high-rise')
+listen('B068.2','wood','Third axis','WOOD')
+for key in ('cabin','high-rise'):
+    score = rows[index[key]]['wood']
+    listen('B068.3',key,'association score '+key,key+' '+str(score),18)
+# At the same time the viewer can compare all twelve labels in context.
+fonts=[o for o in objects if o.type=='FONT']
+def card(i):
+    word=rows[i]['word']
+    caption = label('word '+word,word,.65)
+    left,right,top,bottom = bounds(visible(f'Home {i:02} | rim',.15))
+    assert left<caption.x<right and bottom+7<caption.y<bottom+40,(i,word,caption,left,right,bottom)
+    return bounds(objects['Type | word '+word])
+
+scene.frame_set(round(17.02*30)+1)
+labels = [card(i) for i in range(12)]
 assert min(clearance(a,b) for a,b in itertools.combinations(labels,2)) > 6
 assert label('cue smaller','small').y > label('cue larger','large').y + 400
 check_rule(index['hut'],0)
 check_rule(index['mansion'],0)
-scene.frame_set(when('B067.1','today')+5)
+scene.frame_set(round(24.69*30)+1)
 assert label('cue earlier','long ago').x+550 < label('cue later','today').x
 check_rule(index['cave'],1)
 check_rule(index['high-rise'],1)
-scene.frame_set(when('B068','their'))
+scene.frame_set(when('B068','cabin'))
 assert label('Era','ERA').x > 1100 and label('Size','SIZE').y < 75
-readings = []
-for i,axis,tag,body in [(0,0,'cue same size','same size'),(2,1,'cue same era','same century')]:
-    check_rule(i,axis)
-    w = rows[i]['word']
-    visible(f'Home {i:02} | rim',.8)
-    guide('Term to tip '+w,'Above shared tip '+w,f'Tip | Home {i:02}',.7)
-    label('word compare '+w,w)
-    label(tag,body)
-    readings.append(bounds(objects['Type | '+tag]))
-icons = [bounds(visible(f'Home {i:02} | rim',.1)) for i in range(12)]
-roof_gap = min(clearance(a,b) for a in readings for b in icons)
-assert roof_gap>6, ('measurement overlaps drawing',roof_gap)
-scene.frame_set(when('B068','meet'))
-visible('Two words one point',.5)
-assert (loc('Two words one point')-rays[0].tip()).length < 2e-6
-scene.frame_set(when('B068.2','third'))
-for i in (0,2):
-    w = rows[i]['word']
-    label('association preparing '+w,w)
-
-# In the tilted view, all three readouts refer to measured, visible cone
-# tips. The numbered 0–10 scale has 11 physical ticks in the same basis.
-scene.frame_set(when('B068.3','fortress')+7)
-for tag,body in [('Era','ERA'),('Size','SIZE'),('Third axis','DEFENSE')]:
+visible(f'Home {high:02} | rim',.65)
+# The material scale must correspond to real, centered cone heights.
+scene.frame_set(read('fans')['measure_at'])
+for tag,body in [('Era','ERA'),('Size','SIZE'),('Third axis','WOOD')]:
     label(tag,body,.7)
 origin = loc('Hub | house map')
 for sign in (-1,1):
-    guide('Defense stem '+str(sign),'Hub | house map','Defense axis '+str(sign),.65)
+    guide('Wood stem '+str(sign),'Hub | house map','Wood axis '+str(sign),.65)
 levels = []
 for score in range(11):
     tick = visible('Level '+str(score),.5)
@@ -170,32 +154,29 @@ for score in range(11):
     assert ((inverse @ center)-target).length < 2e-6
     levels.append(xy(center))
     if score in (0,10):
-        assert (center-loc('Defense axis '+str(-1 if score==0 else 1))).length < 2e-6
+        assert (center-loc('Wood axis '+str(-1 if score==0 else 1))).length < 2e-6
     if score%5 == 0:
         assert (label('level '+str(score),str(score))-xy(center)).length < 50
 assert all(a.y>b.y+12 for a,b in zip(levels,levels[1:]))
 endpoints = [xy(ray.tip()) for ray in rays]
 for i,r in enumerate(rows):
     fixed = f'Footprint | Home {i:02}'
-    guide(f'Defense displacement Home {i:02}',fixed,f'Tip | Home {i:02}',.18)
+    guide(f'Wood displacement Home {i:02}',fixed,f'Tip | Home {i:02}',.18)
     assert ((inverse @ loc(fixed))-V((*expect[i].xy,0.))).length<2e-6
-    if i in (0,2,4):
+    if i in (low,high):
         w = r['word']
-        center = label('association score '+w,w+' '+str(r['defense']),.8)
-        assert (center-endpoints[i]).length < 130
-        assert (center-endpoints[i]).length < min((center-q).length for j,q in enumerate(endpoints) if i!=j)
-assert endpoints[0].y+150<endpoints[2].y
+        center = label('association score '+w,w+' '+str(r['wood']),.55)
+        assert (center-endpoints[i]).length < 150,(w,center,endpoints[i])
+        lift_px=xy(loc(fixed)).y-endpoints[i].y
+        assert (lift_px>25 if i==high else lift_px< -25),(i,lift_px)
 spacing = min((p-q).length for p,q in itertools.combinations(endpoints,2))
-assert spacing>15
-
+assert spacing>=read('fans')['bounds']['min_gap']
 # The three construction associations are illustrative. At each spoken example
 # the same four source strokes must be used. Check both the moving artwork and
 # the lettering, including the raised ascender in 'townhouse'.
 links = read('map')['word_links']
 assert links=={'wood':'cabin','stone':'castle','brick':'townhouse'}
-fonts = [o for o in objects if o.type=='FONT']
-cue_frames = {beat['id']:beat['start_frame'] for beat in cues['beats']}
-assert [cue_frames[k] for k in ('B070','B076','B071','B071.1','B073')] == [1800,1936,2100,2225,2375]
+assert 'B071.1' in cue_frames and cue_frames['B070']<cue_frames['B076']<cue_frames['B071']
 art_gap = text_gap = 1280.
 all_cards, material_readings = [], []
 for f in range(cue_frames['B070'],cue_frames['B071']):
@@ -211,8 +192,10 @@ for f in range(cue_frames['B070'],cue_frames['B071']):
         if tag not in names:
             continue
         current.append(key)
-        if f==when('B076',word)+10:
+        if objects[tag].color[3]>=.65:
             label('association '+key,word)
+        if ('Type | local '+key) in names and objects['Type | local '+key].color[3]>=.65:
+            label('local '+key,key)
         for stroke in ('rim','line','detail','gold'):
             part = f'Home {index[word]:02} | {stroke}'
             artwork = visible('Associated | '+part,.1)
@@ -229,7 +212,8 @@ for f in range(cue_frames['B070'],cue_frames['B071']):
     if all('Type | local '+k in names for k in links):
         material_readings.append(f)
 assert len(all_cards)>=40 and all('association '+k in observed for k in links), all_cards
-assert len(material_readings)>=20 and all_cards[-1]>=when('B076','brick')+15
+assert len(material_readings)>=20 and all_cards[-1]>=cue_frames['B071']-2
+assert all('local '+k in observed for k in links)
 assert set(material_readings).issubset(all_cards)
 # The same names return on the smaller steps and the moving copies. At
 # each utterance require a readable tag attached to the global diagram.
@@ -248,25 +232,22 @@ for key in links:
     assert key in step_frames,(key,utterance,'missing copy label')
 
 
-# Inspect every actual cone center from the paired landing through the final
-# defense example, including the dimmed interval behind the opening recall.
+# Inspect all twelve actual cone centers at every frame from the inherited
+# landing until the material regrouping. No masked crossing is permitted.
 scene.frame_set(1)
 start = camera.matrix_world.copy()
 initial = [xy(ray.tip()) for ray in rays]
 last = cue_frames['B070']-1
-assert last == 1799
-# The camera is keyed on alternating design frames. The last completely
-# stationary key is one two-frame interval before the interpolated turn.
-hold_until = math.floor(frame(15.26))-2
+hold_until = math.floor(frame(15.26))
 flat_until = math.floor(frame(22.87))
 settled = math.ceil(frame(25.26))
-assert when('B068.2','castle') < hold_until < when('B068.2',"let's")
-assert when('B068.2','defense') < flat_until < when('B068.3','stronger')
-assert abs(settled-when('B068.3','higher')) < 12
+assert cue_frames['B068.1']<=hold_until<cue_frames['B068.2']
+assert cue_frames['B068.2']<flat_until<settled<last
+assert abs(when('B068.3','cabin')-settled)<40
 motion = xy_error = z_error = matrix_error = prev = mean_error = 0.
 min_step = 1.
 lift, separation, reading_frames = [], [], []
-score_gap = plot_gap = 1280.
+score_gap = plot_gap = tick_gap = 1280.
 art = [o for o in objects if o.type=='CURVE' and o.name.startswith('Home ') and 'headword' in o]
 assert len(art)==48
 # Throughout the flat reading the camera is stationary. Use the exact
@@ -286,7 +267,7 @@ for f in range(1,last+1):
     points = [inverse@v for v in real]
     mean_error = max(mean_error,(average(real)-origin).length)
     xy_error = max(xy_error,max((p.xy-e.xy).length for p,e in zip(points,expect)))
-    frac = points[0].z/expect[0].z
+    frac = points[high].z/expect[high].z
     z_error = max(z_error,max(abs(p.z-e.z*frac) for p,e in zip(points,expect)))
     min_step = min(min_step,frac-prev)
     prev = frac
@@ -300,7 +281,7 @@ for f in range(1,last+1):
     if f <= hold_until:
         motion = max(motion,max((p-q).length for p,q in zip(projected,initial)))
         matrix_error = max(matrix_error,max(abs(u-v) for a,b in zip(camera.matrix_world,start) for u,v in zip(a,b)))
-    if 897 <= f <= hold_until:
+    if f <= hold_until:
         names = [(o.name,flat_bounds(o)) for o in fonts if not o.hide_render and o.color[3]>.25]
         icons = [(o.name,flat_bounds(o)) for o in art if not o.hide_render and o.color[3]>.1]
         for n,a in names:
@@ -308,47 +289,65 @@ for f in range(1,last+1):
                 gap = clearance(a,b)
                 assert gap>6,(f,n,k,'word overlaps artwork',gap)
                 plot_gap = min(plot_gap,gap)
-    if f >= 930:
-        for ray in rays:
-            visible(ray.head.name,.19)
-            visible(ray.shaft.name,.19)
-        assert all(10<x<1270 and 10<y<710 for x,y in projected),(f,projected)
-        separation.append((f,(projected[2]-projected[0]).length))
-    if when('B068','their') <= f <= last-7:
+    for ray in rays:
+        visible(ray.head.name,.15)
+        visible(ray.shaft.name,.15)
+    assert all(10<x<1270 and 10<y<710 for x,y in projected),(f,projected)
+    separation.append((f,(projected[low]-projected[high]).length))
+    if cue_frames['B067.1'] <= f <= last-7:
         for axis in ('Size','Era'):
             visible('Type | '+axis,.5)
     elif f==last:
-        # All defense guides and labels leave before the material question.
+        # The labels clear before the change of comparison.
         assert all(o.hide_render or o.color[3]<.01 for o in fonts)
+    if f == flat_until:
+        # This oblique camera is fixed through the comparison.
+        projection = camera.calc_matrix_camera(bpy.context.evaluated_depsgraph_get(),x=1280,y=720) @ camera.matrix_world.inverted()
     if flat_until <= f:
+        # The 5 on the right of this scale obscured an arrowhead in an
+        # earlier cut. Test the full bounds, including the cone rims.
+        arrow_boxes = [flat_bounds(ray.head) for ray in rays]
+        for j in (0,5,10):
+            tag = objects['Type | level '+str(j)]
+            if tag.hide_render or tag.color[3]<.25:
+                continue
+            box = flat_bounds(tag)
+            gap = min(clearance(box,other) for other in arrow_boxes)
+            tick_gap=min(gap,tick_gap)
+            assert gap>6,(f,tag.name,'numeral touches a cone',gap)
         names = {o.name:bounds(o) for o in fonts if not o.hide_render and o.color[3]>=.25}
         for tag in [n for n in names if n.startswith('Type | association score ')]:
             for other in names.keys()-{tag}:
                 gap = clearance(names[tag],names[other])
-                assert gap>5,(f,tag,other,'defense label overlap',gap)
+                assert gap>5,(f,tag,other,'wood label overlap',gap)
                 score_gap = min(score_gap,gap)
-        if all('Type | association score '+w in names for w in ('castle','palace')):
+        if all('Type | association score '+w in names for w in ('cabin','high-rise')):
             reading_frames.append(f)
-assert len(reading_frames)>=96
+assert len(reading_frames)>=36,reading_frames
 assert max(xy_error,z_error,mean_error)<3e-6 and min_step>-.0001
 assert motion<.15 and matrix_error<2e-6,(motion,matrix_error)
-assert max(v for f,v in separation if f<=flat_until)<.1
+assert max(v for f,v in separation if f<=hold_until)-min(v for f,v in separation if f<=hold_until)<.1
+# Keep both ends of the spoken comparison apart and in a legible high/low order.
 assert min(v for f,v in separation if f>=settled)>150
-assert lift[0]<=when('B068.3','stronger')<lift[-1]
-assert abs(lift[-1]-when('B068.3','higher'))<16
+assert endpoints[high].y+52<endpoints[low].y
+
+assert lift[0]<when('B068.3','cabin')<lift[-1]+12
+assert lift[-1]<when('B068.3','lower')
+assert len(lift)>=45 and lift==list(range(lift[0],lift[-1]+1))
 assert source_data==source.read_bytes()
 out = dict(frames_checked=[1,last], house_count=len(rows), cone_positions=last*len(rows),
-           mean=means, example_units=fields, paired_words=['castle','palace'],
-           paired_values=[[r[k] for k in fields] for r in (rows[0],rows[2])],
+           mean=means, example_units=fields, paired_words=['cabin','high-rise'],
+           paired_values=[[r[k] for k in fields] for r in (rows[high],rows[low])],
            camera_hold_test_through_frame=hold_until, max_pre_tilt_screen_shift_px=motion,
            max_pre_tilt_camera_matrix_change=matrix_error, max_local_xy_error=xy_error,
-           max_local_defense_error=z_error, max_mean_error=mean_error,
+           max_local_wood_error=z_error, max_mean_error=mean_error,
            smallest_fraction_step=min_step, lift_frames=[lift[0],lift[-1]],
-           pair_apart_px=round((endpoints[2]-endpoints[0]).length,2),
+           pair_apart_px=round((endpoints[low]-endpoints[high]).length,2),
            min_endpoint_spacing_px_at_height=round(spacing,2),
-           measurement_clearance_px=round(roof_gap,2), min_drawing_label_clearance_px=round(plot_gap,2),
-           defense_pair_labels=[reading_frames[0],reading_frames[-1]],
+           min_drawing_label_clearance_px=round(plot_gap,2),
+           wood_pair_labels=[reading_frames[0],reading_frames[-1]],
            min_score_label_clearance_px=round(score_gap,2),
+           min_scale_cone_clearance_px=round(tick_gap,2),
            material_drawings_together=[all_cards[0],all_cards[-1]],
            material_labels_together=[material_readings[0],material_readings[-1]],
            material_steps=step_frames,

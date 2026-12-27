@@ -20,9 +20,9 @@ FPS=30
 BLENDER=[os.environ.get('BLENDER','blender'),'-b','--factory-startup','--disable-autoexec','--python-exit-code','1','-t','2']
 # The local comparison must finish before the camera leaves the neighborhood.
 UNIT7_BEATS=(
-    'B065.1','B065.2','B066','B066.1','B066.2','B067','B067.1',
+    'B066','B066.1','B066.2','B067','B067.2','B067.1',
     'B068','B068.1','B068.2','B068.3','B070','B076','B071','B071.1',
-    'B073','B074','B078','B081','B081.1','B082','B079',
+    'B073','B074','B078','B078.1','B081','B081.1','B081.2','B081.3','B082','B079',
 )
 def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -39,7 +39,7 @@ def checked_paths(u6,u7,output,building):
     # R8 uses the twelve new word drawings. The two new scenes, the
     # entrance data and both audio sources have their own immutable pins.
     pins=json.loads(PINS.read_text())
-    assert (pins['unit6_revision'],pins['unit7_revision'])==('R8','R5')
+    assert (pins['unit6_revision'],pins['unit7_revision'])==('R8','R6')
     for label,root in [('six',u6),('seven',u7)]:
         for path,digest in pins[label].items():
             assert sha(root/path)==digest, f'Unexpected {label} source {path}'
@@ -59,8 +59,14 @@ def checked_paths(u6,u7,output,building):
     homes=entrance['next_entrance']['homes']
     words=json.loads((spec/'homes.json').read_text())
     source=json.loads((f6/'unit6-build/spec/house-examples.json').read_text())
-    assert source['rows']==words['rows'] and source['axes']==words['axes']==['era','size','defense']
-    assert len(homes)==len(words['rows'])==12
+    assert source['axes'][:2]==words['axes'][:2]==['era','size']
+    assert words['axes'][2:]==['wood']
+    assert len(homes)==len(words['rows'])==len(source['rows'])==12
+    # The former third axis was never displayed in Unit 6. Compare exactly
+    # the data on the incoming plane and check the new choice independently.
+    assert all(all(a[k]==b[k] for k in ('word','era','size'))
+               for a,b in zip(source['rows'],words['rows']))
+    assert all(0 <= row['wood'] <= 10 for row in words['rows'])
     assert len({h['word'] for h in homes})==len(homes)
     for i,(drawing,row) in enumerate(zip(homes,words['rows'])):
         assert drawing['word']==row['word'] and drawing['id']=='Home %02d'%i
@@ -69,7 +75,7 @@ def checked_paths(u6,u7,output,building):
             assert abs(drawing['xy'][j]-local)<1e-8,(key,drawing['word'])
     assert homes[0]['word']=='castle' and homes[2]['word']=='palace'
     assert homes[0]['xy']==homes[2]['xy']
-    assert words['rows'][0]['defense']>words['rows'][2]['defense']
+    assert len({row['wood'] for row in words['rows']})>1
     assert sha(f6/'sources/dwellings05.blend')==sha(f7/'sources/dwellings05.blend')
     assert sha(f6/'dwellings05.py')==sha(f7/'dwellings05.py')
     scene=json.loads((spec/'map.json').read_text())
@@ -96,7 +102,7 @@ def rel(a,b):
     return '//'+Path(os.path.relpath(a,b)).as_posix()
 def unit7_track(scene,root):
     """A pickup can change the recording without moving a single cue."""
-    assert scene['unit_revision']=='R5'
+    assert scene['unit_revision']=='R6'
     track=json.loads((root/'audio-work/cues07.json').read_text())
     snd,=[s for s in scene.sequence_editor.sequences if s.type=='SOUND']
     assert (snd.frame_final_start,snd.frame_final_duration,snd.mute,snd.volume)==(1,track['frames'],False,1.)
@@ -205,6 +211,59 @@ def inspect_words(part,anchor,bank,lines):
     return hashlib.sha256(''.join(checks).encode()).hexdigest()
 
 
+def inspect_opening(part,graph,anchor,track):
+    """Checking only the two frames at the cut misses a camera reset just after it."""
+    import numpy as np
+    cues={cue['id']:cue for cue in track['beats']}
+    stop=1+int((cues['B068.1']['start_sample']+RATE//2)//SPF)
+    assert stop==974 and cues['B066']['start_frame']==16
+    cam=anchor['camera']
+    world=np.array(cam['world'])
+    lens=np.array([cam['lens'],cam['sensor_width'],*cam['shift']])
+    plane=np.array(anchor['world'])
+    registered=np.array(anchor['grid']['world'])
+    landing_grid=part.objects[anchor['grid']['name']]
+    hub=part.objects['Hub | house map']
+    drawings=[part.objects[h['id']+' | line'] for h in anchor['homes']]
+    centers=np.array([h['tip'] for h in anchor['homes']])
+    tips=[part.objects['Tip | '+h['id']] for h in anchor['homes']]
+    heads=[part.objects['House %02d • head'%i] for i in range(len(tips))]
+    labels=[ob for ob in part.objects if ob.type=='FONT' and
+            ob.data.body.lower() in ('boatness','houseboat','houseness','canoe','kayak','cutter')]
+    worst={k:0.0 for k in ('camera','lens','map','grid','tips')}
+    fewest=len(drawings)
+    weakest=1.
+    for i in range(1,stop+1):
+        part.frame_set(i)
+        obj=part.camera.evaluated_get(graph)
+        grid=landing_grid.evaluated_get(graph)
+        at=np.array([obj.data.lens,obj.data.sensor_width,obj.data.shift_x,obj.data.shift_y])
+        current={'camera':np.array(obj.matrix_world)-world,'lens':at-lens,
+                 'grid':np.array(grid.matrix_world)-registered,
+                 'tips':np.array([t.evaluated_get(graph).matrix_world.translation for t in tips])-centers,
+                 'map':np.array(hub.evaluated_get(graph).matrix_world)-plane}
+        for k,v in current.items():
+            err=float(np.max(np.abs(v)))
+            assert err<2e-6,('Incoming map moved before the tilt',k,i,err)
+            worst[k]=max(worst[k],err)
+        assert not grid.hide_render
+        weakest=min(weakest,float(grid['grid_alpha']))
+        assert weakest>.05,('Grid vanished during the opening',i)
+        visible=[q.evaluated_get(graph) for q in drawings]
+        fewest=min(fewest,sum(not q.hide_render and q.color[3]>.05 for q in visible))
+        assert fewest==12,('Opening pictures disappeared',i)
+        for head in heads:
+            q=head.evaluated_get(graph)
+            assert not q.hide_render and q.color[3]>.05, ('Arrow vanished',i,q.name)
+        for label in labels:
+            q=label.evaluated_get(graph)
+            assert q.hide_render or q.color[3]<.05,('Replayed the prior directions',i,q.name)
+    part.frame_set(1)
+    return dict(verified_frames=[1,stop],max_abs_error=worst,min_grid_alpha=weakest,
+                opening_illustrations_through=stop,min_visible_drawings=fewest,
+                checked_arrow_heads=len(heads)*stop)
+
+
 def inspect(output,folder):
     import bpy
     import numpy as np
@@ -283,6 +342,8 @@ def inspect(output,folder):
                    tips=[list(world('Tip | Home %02d'%i).translation) for i in range(12)],
                    homes=[np.array(world('Home %02d | building'%i)) for i in range(12)])
             print('EVAL',unit,frame,d['cam'][0],d['tips'][0])
+            if unit==7:
+                opening=inspect_opening(part,graph,anchor,track)
         snaps.append(d)
     bpy.context.window.scene=sc
     c=anchor['camera']
@@ -320,7 +381,7 @@ def inspect(output,folder):
                 sources=[dict(unit=i,hash=sc[f'source_{i:02d}_hash'],start=s.frame_final_start,end=s.frame_final_end-1)
                          for i,s in zip([6,7],strips)],relative_libraries=libraries,
                 sha256_pcm=hashlib.sha256(pcm).hexdigest(),max_error_s16=error,silent_padding_in_test_only=pad,
-                join_abs_max=deltas,sha256_blend=sha(output),
+                join_abs_max=deltas,sha256_blend=sha(output),opening=opening,
                 word_order=[h['word'] for h in anchor['homes']],drawing_bank_sha256=bank,cue_frames=word_cues,
                 checked_curves_per_unit=len(geometry),word_geometry_sha256=fingerprints[0],
                 packed_unit7_wav_sha256=track['sha256'],

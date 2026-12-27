@@ -7,15 +7,16 @@ b0=V(hub['active']['boat']['tip']);bo=point('Tip | boat',b0)
 boats={k:V(p)-b0 for k,p in hub['boat_examples'].items()}
 dev={**ideas,'house':boats['houseboat'],'patrol':boats['cutter'],'sport':avg([boats[n] for n in spec['groups']['sport']]),'transport':boats['carrack']}
 directions={k:v.normalized()for k,v in dev.items()};directions['boat']=(b0-base).normalized()
-# These are two posed comparisons, after all measured copies have landed.
-# A common 3D basis keeps the bearing of each posed neighborhood legible.
+# Every family uses the same coordinate frame. All thirteen directions have a
+# source, then a group, then an inherited bearing at the Unit 8 entrance.
 stand=QA.slerp(QB,K['group_turn'])
-for k,(theta,z) in K['group_poses'].items():
- t=radians(theta)
- K['regroup'][k]=stand@V((cos(t),sin(t),z)).normalized()
-K['regroup']['brick']=directions['house'].slerp(directions['boat'],.5)
-directions.update({k:V(K['regroup'][k]) for k in ('size','age','speed')})
-directions.update({k:V(K['final_rays'][k]) for k in ['water','glass']})
+def orientation(theta,z):
+ a=radians(theta)
+ return stand@V((cos(a),sin(a),z)).normalized()
+order=K['families']
+targets={k:orientation(*a) for g in order.values() for k,a in g['rays'].items()}
+directions.update({k:orientation(*v) for k,v in K['initial'].items()})
+assert set(directions)==set(targets)==set(K['final_rays'])|{'boat','house'} and len(directions)==13
 assert (directions['house']-N).length<1.e-5
 def factor(t,a,b):
  # Land both boundaries on exact frames before interpolating.
@@ -28,38 +29,26 @@ def motion(o,data):
  path(o,'location',data,'LINEAR')
 def blend(v,w,g):
  return v.slerp(w,max(0,min(1,g))).normalized()
-# The first grouping answers the question about building materials.
-# Brick then leaves its two neighbors to join other things people make.
-cuts={'wood':(68.28,69.96),'stone':(68.46,70.81),'brick':(68.27,69.99),
-      'size':(66.35,68.23),'age':(66.56,68.46),'speed':(66.8,68.68),
-      'patrol':(75.37,77.01),'sport':(75.7,77.75),'transport':(76.43,78.27)}
-grow={'size':80.04,'age':80.22,'speed':80.41,'glass':79.84,'water':80.22}
-first_brick=blend(V(K['regroup']['wood']),V(K['regroup']['stone']),.5)
-def arc_to(k,v,d,u,t):
- # Carry the arrow around the hub in depth, leaving its length unchanged.
- w=blend(v,d,u)
- if 0<u<1 and k in ('stone','transport','sport'):
-  q=samples[idx(t)][1]
-  guide={'stone':(.0,.69,0.),'transport':(.03,-.42,0.),'sport':(.52,-.09,0.),'speed':(.42,-.03,0.)}[k]
-  w=(w+(q@V(guide))*(sin(pi*u)**1.4)).normalized()
- return w
+# Speak and finish one family at a time. The second angle of the comparison
+# follows the shortest visible route without swinging behind the viewer.
+cuts={k:(ts(g['start']+j*.10),ts(g['settle']-.088*(len(g['rays'])-1-j))) for g in order.values() for j,k in enumerate(g['rays'])}
+grow={k:ts(a) for k,a in [('size',71.54),('age',72.13),('speed',72.81),('water',76.42),('glass',78.26)]}
+def swing(v,w,u):
+ if u<=0:return v
+ if u>=1:return w
+ a,b=stand.inverted()@v,stand.inverted()@w
+ phi=math.atan2(a.y,a.x)
+ angle=phi+u*math.remainder(math.atan2(b.y,b.x)-phi,2*pi)
+ z=interp(a.z,b.z,u)
+ radius=math.sqrt(max(0.,1-z*z))
+ return stand@V((cos(angle)*radius,sin(angle)*radius,z))
 def heading(k,t):
- v=directions[k]
- if k in ('water','glass'):
-  return blend(V(K['regroup'][k]),v,ease(t,80,85.83))
- if k in cuts:
-  a,b=cuts[k]
-  target=V(K['regroup'][k])
-  v=arc_to(k,v,first_brick if k=='brick' else target,ease(t,a,b),t)
-  if k=='brick' and t>71.87:
-   # A continuous swing via the upper half of the diagram.
-   g=ease(t,71.87,73.98)
-   if g<1:
-    control=samples[idx(t)][1]@V((-.06,.97,.23)).normalized()
-    v=blend(blend(v,control,g),blend(control,target,g),g)
-   else:v=target
-  v=blend(v,V(K['final_rays'][k]),ease(t,79.93,85.83))
- return v
+ a,b=cuts[k]
+ v=swing(directions[k],targets[k],factor(t,a,b))
+ if t<=79.93:return v
+ dest=directions[k] if k in ('boat','house') else V(K['final_rays'][k])
+ if t>=85.83:return dest
+ return swing(v,dest,ease(shot_frame(t*30+1),shot_frame(79.93*30+1),shot_frame(85.83*30+1)))
 def origin(k):return house if k in ideas else b0
 def place(k,t):
  a,b=K['copy_times'][k]
@@ -80,8 +69,9 @@ def shortstep(k,t):
  if k in ideas:return interp(dev[k].length,{'wood':.243,'brick':.299,'stone':.288}[k],ease(t,34.46,38.69))
  return interp(dev[k].length,.279,ease(t,45.03,46.98))
 def full(k,t):
- if k=='boat':return b0
- if k=='house':return house
+ if k in ('boat','house'):
+  if t<=cuts[k][0] or t>=85.83:return b0 if k=='boat' else house
+  return base+heading(k,t)*R
  if k in grow:
   a=grow[k];length=R*(.006+.994*ease(t,a-.087,a+.77))
   return base+heading(k,t)*length
@@ -94,7 +84,7 @@ def focuslight(tip,k,a,b=.94):
  dot('Focus | '+k+' '+str(a),tip,palette[k],[(a-.28,.005),(a,.045),(a+b*.56,.022),(a+b,.008)],[(a-.28,0),(a,.27),(a+b,0)])
 # Alias the inherited fixed tips. Depth is physical perspective, including arrow thickness.
 main={'boat':bo,'house':plane};arrows={}
-arrows['house']=arrow('House mean',far,plane,gold,[(0,.00034,.00096,.003),(29.25,.00034,.00096,.003),(31,.00066,.0021,.007),(33,.0026,.009,.033),(36,.0052,.022,.067),(39,.0065,.028,.086),(48,.0077,.033,.098),(55,.0082,.036,.106),(60,.0094,.036,.103)],[(0,1),(D5(1.32),0),(7.55,0),(29.44,0),(31.25,1),(87.4,1)])
+arrows['house']=arrow('House mean',far,plane,gold,[(0,.00034,.00096,.003),(29.25,.00034,.00096,.003),(31,.00066,.0021,.007),(33,.0026,.009,.033),(36,.0052,.022,.067),(39,.0065,.028,.086),(48,.0077,.033,.098),(55,.0082,.036,.106),(60,.0094,.036,.103)],[(0,1),(D6(2.38),0),(7.55,0),(29.44,0),(31.25,1),(87.4,1)])
 arrows['boat']=arrow('Boats',far,bo,milk,[(34,.0048,.018,.065),(39,.0063,.027,.084),(45,.0077,.032,.091),(55,.0082,.036,.106),(60,.0094,.036,.103)],[(43.68,0),(44.45,.27),(45.88,1),(47,1),(87.4,1)])
 # The lit point is shared by every vector.
 dot('One common origin',far,ink,[(34,.012),(38,.021),(45,.024),(54.82,.024),(55.72,.034),(57.51,.024),(87.4,.024)],[(34.2,0),(35.24,1),(87.4,1)])
@@ -104,7 +94,7 @@ for j in range(5):
 spark=point('Follow | house',house)
 motion(spark,[(t,house.lerp(base,ease(t,32.96,35.36)))for t in sample(32.96,35.36)])
 dot('Return glint',spark,ink,[(32.95,.0043),(35.37,.013)],[(32.92,0),(33.17,.95),(35.36,1),(35.57,0)])
-label('keyidea shared again','houseness',lambda t:loc2('house',t,-207,-18),29,gold,31.56,36.52,'Lora',.55,.43)
+label('keyidea shared again','houseness',lambda t:loc2('house',t,-250,-18),29,gold,31.56,36.52,'Lora',.55,.43)
 flash('House and boat | shared',far,ink,.020,35.49,.80)
 
 # A complete local displacement persists while its second instance travels.
@@ -121,7 +111,7 @@ def projection(k,a,b):
  def p(t):
   if k=='house':return place(k,t)+N*interp(shortstep(k,a),R,factor(t,a,b))
   return full(k,t)
- motion(tip,[(t,p(t))for t in sample(a,b,1)]+([]if k=='house'else [(t,p(t))for t in sample(cuts[k][0]-.1,86)]))
+ motion(tip,[(t,p(t))for t in sample(a,b,1)]+([]if k=='house'else [(t,p(t))for t in sample(cuts[k][0]-.1,86,1)]))
  dim=[(a,.0066,.020,.056),(b,.0094,.036,.103)]
  windows=[(a-.035,0),(a+.15,1),(b,.99),(b+.34,0)] if k=='house' else [(a-.035,0),(a+.15,1),(87.4,1)]
  pair=arrow('Copy • '+k,tail,tip,col,dim,windows)
@@ -164,9 +154,9 @@ for n,v in boats.items():
  arrow('Fleet • '+n,bo,p,cc,[(45.05,.0011,.003,.006),(46.64,.0033,.011,.029),(54.26,.0033,.011,.029),(54.85,.001,.003,.005)],[(45.05,0),(46.44,.72),(53.67,.66),(54.82,0)])
 tag('boat',-170,-14,46.42,49.4,'boatness')
 
-tag('patrol',-18,44,51.62,59.34)
-tag('sport',74,0,53.12,59.33)
-tag('transport',-121,-9,53.86,59.33)
+tag('patrol',-18,44,51.62,55.50)
+tag('sport',74,0,53.12,55.50)
+tag('transport',-121,-9,53.86,55.50)
 # Bring forward the original wire drawings on their respective cue.
 def cameo(n,center,a,b,width,col):
  parts=[ob(n+' | '+p)for p in ('rim','line','gold','detail')]
@@ -190,12 +180,16 @@ cameo('cutter',(1036,171),48.50,51.92,276,(.5,.81,1))
 # Allow the last cue to settle before growing size, age, and speed.
 for k in ('boat','house','wood','brick','stone','patrol','sport','transport'):
  levels=[(44.3,1),(45.72,.32),(53.92,.32),(54.72,.60)] if k in ideas else [(54,1)]
- levels.extend([(55.37,.55 if k in ('house','boat') else 1),(59.24,.55 if k in ('house','boat') else 1),(62.33,.34),(65.92,.38)])
+ levels.extend([(55.37,.89),(55.71,.62),(64.5,.52)])
  for z in arrows[k]:z['attention']=json.dumps(levels)
+# Start the original boat and house tips on the same orbit as the other eleven.
+# The flat grid and the initial drawings have already cleared.
+for k in ('boat','house'):
+ motion(main[k],[(t,full(k,t))for t in sample(cuts[k][0]-.2,86.1,1)])
 for k,a in grow.items():
  p=point('Tip | '+k,base)
  motion(p,[(t,full(k,t))for t in sample(a-.09,86,1)])
  vis=1 if k in cuts else .52
- pair=arrow('Concept • '+k,far,p,palette[k],[(a-.09,.0001,.00018,.001),(a+.19,.0038,.014,.042),(a+.77,.0094,.036,.103)],[(a-.1,0),(a+.17,vis),(87.4,vis)])
+ pair=arrow('Concept • '+k,far,p,palette[k],[(a-.09,.0001,.00018,.001),(a+.19,.0038,.014,.042),(a+.77,.0094,.036,.103)],[(a-.1,0),(a+.17,vis),(80.,vis),(85.25,.52 if k in ('glass','water') else vis),(87.4,.52 if k in ('glass','water') else vis)])
  main[k]=p;arrows[k]=pair
 exec((P/'families07.py').read_text())

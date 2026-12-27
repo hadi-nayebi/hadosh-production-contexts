@@ -21,7 +21,7 @@ def bend(n,head,straight,mount,g,ds):
   keys(straight,prop,0,[(0,1),(1,0),(F(29.8),1)],'CONSTANT')
  values(data,'bevel_depth',0,[(t,d)for t,d,r,l in ds])
  # Save the early tangent key times before the shot clock is applied.
- early=[(1,base)]+[(f,animated_xyz(tail,'location',f))for f in range(F(7.0),F(7.7)+1)]+[(F(29.70),house),(F(29.7667),house)]
+ early=[(1,base)]+[(f,animated_xyz(tail,'location',f))for f in range(F(.19),F(1.38)+1)]+[(F(29.70),house),(F(29.7667),house)]
  turns.append((head,mount,tangent,data,early))
 def solve_turn(head,mount,tangent,data,early):
  # After editing the voice timing, solve the Bézier against the retimed

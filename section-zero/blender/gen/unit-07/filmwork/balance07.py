@@ -1,4 +1,4 @@
-"""Measure the rendered arrowheads, the three axes and the tilt in Direction 07 R5.
+"""Measure the rendered arrowheads, the three axes and the tilt in Direction 07 R6.
 
 Open Picture-07-GEN.blend before -P. The optional -- output.json redirects
 the report. Geometry readers below are shared by lesson07 and audit07.
@@ -111,7 +111,7 @@ class Ray:
 def measured_table():
     table = read('homes')
     fields, rows = table['axes'], table['rows']
-    assert fields == ['era', 'size', 'defense'] == read('fans')['coordinates']
+    assert fields == ['era', 'size', 'wood'] == read('fans')['coordinates']
     assert len(rows) == 12 and len(set(r['word'] for r in rows)) == 12
     assert all(0 <= r[k] <= 10 for k in fields for r in rows)
     assert len(table['scale']) == 3 and all(u > 0 for u in table['scale'])
@@ -143,19 +143,20 @@ def check_tilt():
     steps = [turn(a,b) for a,b in zip(poses, poses[1:])]
     accel = max(abs(a-b) for a,b in zip(steps, steps[1:]))
     assert max(steps) < .92 and accel < .1, (max(steps), accel)
-    assert 57 < turn(poses[0],poses[-1]) < 62
+    total = turn(poses[0],poses[-1])
+    assert 63.5 < total < 65.5, total
     assert steps[0] < .001 and steps[-1] < .001
-    return dict(tilt_window=[start,stop], peak_tilt_deg_per_frame=max(steps), peak_tilt_acceleration=accel)
+    return dict(tilt_window=[start,stop], total_tilt_deg=total, peak_tilt_deg_per_frame=max(steps), peak_tilt_acceleration=accel)
 
 
 def main():
-    assert scene.get('unit_revision') == 'R5'
-    assert scene.frame_end == read('revision')['frames'] == 3340
-    assert read('map')['cues']['B070'] == 59.97
+    assert scene.get('unit_revision') == 'R6'
+    assert scene.frame_end == read('revision')['frames'] == read('map')['frames']
+    wood_end = round(read('map')['cues']['B070']*30)
     table, means, ideal, inv = measured_table()
     config = read('fans')
     rows = table['rows']
-    assert frame(25.26) < config['measure_at'] < 1800
+    assert frame(25.26) < config['measure_at'] < wood_end
     assert not any(o.name.startswith('Bundle |') for o in objects)
     rays = [Ray(f'House {i:02}') for i in range(12)]
     scene.frame_set(1)
@@ -163,7 +164,7 @@ def main():
     for i, ray in enumerate(rays):
         a,b = ray.sample(.7)
         assert (b-loc(f'Tip | Home {i:02}')).length < 1e-7
-        assert (a-loc('Hub | common')).length < 2e-6
+        assert (projected(a)-projected(loc('Hub | house map'))).length < .05
         # Keys for the later recoloring must not tint earlier frames.
         source = objects[f'Home {i:02} | rim']
         for piece in (ray.head,ray.shaft):
@@ -194,19 +195,19 @@ def main():
     radii = [(a-center).length for a in points]
     span = [max(a[j] for a in points)-min(a[j] for a in points) for j in (0,1)]
     bounds = config['bounds']
-    assert near >= bounds['min_gap'] and min(radii) > bounds['min_radius']
+    assert near >= max(35,bounds['min_gap']) and min(radii) > bounds['min_radius'], (near,i,j,min(radii))
     assert all(v > lo for v,lo in zip(span, bounds['min_span'], strict=True))
-    assert average(local).length < 2e-6 and len(set(r['defense'] for r in rows)) > 3
-    # A shared defense score does not imply a shared word, hue or location.
+    assert average(local).length < 2e-6 and len(set(r['wood'] for r in rows)) > 3
+    # Equal wood associations must give the same relative height.
     shared = {}
     for i0, r in enumerate(rows):
-        at = shared.setdefault(r['defense'], [])
+        at = shared.setdefault(r['wood'], [])
         for j0 in at:
             assert (local[i0].xy-local[j0].xy).length > .001
             assert abs(local[i0].z-local[j0].z) < 2e-6
         at.append(i0)
-    assert max(map(len,shared.values())) >= 5
-    out = dict(frame=config['measure_at'], before_materials=True, nearest_px=near, nearest_indices=[i,j],
+    assert len({tuple(p) for p in local}) == 12
+    out = dict(frame=config['measure_at'], before_regrouping=True, nearest_px=near, nearest_indices=[i,j],
                min_radius_px=min(radii), span_px=span, colors_per_word=colors, arrows=fields,
                shared_levels={k:[rows[i]['word'] for i in v] for k,v in shared.items() if len(v)>1},
                **check_tilt())

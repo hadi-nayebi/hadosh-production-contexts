@@ -1,51 +1,47 @@
-"""Two different questions about brick, followed by the three human actions."""
+"""Four families in A5 narration order, anchored to the thirteen live word tips."""
 exec((P/'accents07.py').read_text())
-# Inside the tips, a fine partial arc makes membership visible without moving the names.
-for text,items,a,b,xy,enter,leave in [
- ('build with',['wood','brick','stone'],69.83,72.27,(1026,217),69.84,72.08),
- ('we make',['boat','brick','house'],73.46,75.94,(197,197),72.74,76.3),
- ('we do',['patrol','sport','transport'],77.87,80.30,(307,553),76.73,80.32)]:
- bracket(text,items,a,b)
- label('ask '+text,{'build with':'What can we build with?', 'we make':'What do we make?', 'we do':'What do we do?'}[text],(264 if text=="we make" else 640,48),30,ink,{'build with':69.13,'we make':72.22,'we do':76.57}[text],leave,'Lora',.25,.24)
-def on_rim(t):
- x,y=loc2('brick',t,0,0)
- a=math.atan2(360-y,x-640)
- rx=math.cos(a);ry=math.sin(a)
- return 640+355*rx,360-309*ry
-label('brick changes family','brick',on_rim,29,mix(palette['brick'],milk,.4),63.9,75.69,enter=.39,leave=.42)
-focuslight(main['brick'],'brick',65.22,3.0)
-aura('Same brick',main['brick'],palette['brick'],.077,64.0,75.73,.87)
-for k,dx,dy,a,b,at in [
- ('wood',79,8,69.96,71.73,70.18),
- ('stone',92,-6,70.65,71.73,70.77),
- ('house',-88,7,74.14,75.92,74.38),
- ('boat',-68,-29,74.64,75.94,74.96),
- ('patrol',-85,7,77.01,80.19,77.25),
- ('sport',0,42,77.82,80.18,78.14),
- ('transport',127,13,78.37,80.22,78.76)]:
- tag(k,dx,dy,a,b,'boats' if k=='boat' else k,h=26)
- focuslight(main[k],k,at,.84)
-# Direct attention to the active question and let the prior group recede.
+def movie_name(k):return 'boats' if k=='boat' else k
+def delivery(k,dx,dy,on,off):
+ tag(k,dx,dy,ts(on),ts(off),movie_name(k),title='intro '+k)
+ focuslight(main[k],k,ts(on+.035),ts(on+1.04)-ts(on))
+for args in [('size',60,0,72.20,76.28),('age',62,11,72.76,76.26),('speed',2,40,73.35,76.31),
+             ('water',-86,-4,77.04,80.72),('glass',63,-12,78.94,80.75)]:
+ delivery(*args)
+# The names appear as their bearings settle. A fine open arc and a heading
+# identify the relationship, leaving the earlier relationships readable.
+titles={'nature':(217,74),'make':(1063,74),'describe':(1063,646),'do':(217,646)}
+offsets={'stone':(-66,-24),'wood':(-79,-10),'water':(-85,-2),
+         'boat':(47,-40),'house':(80,-10),'brick':(75,-3),'glass':(78,2),
+         'size':(69,1),'age':(66,11),'speed':(82,25),
+         'transport':(-128,1),'sport':(-75,13),'patrol':(-74,26)}
+for name,g in order.items():
+ items=list(g['rays'])
+ arrival=g['settle']
+ bracket(name,items,ts(arrival-.04),ts(100.08))
+ tag6('group '+name,g['title'],titles[name],ink,arrival+.18,100.22,'Oswald',31,.46,.46)
+ for i,k in enumerate(items):
+  a=arrival-.12+.105*i
+  tag(k,*offsets[k],ts(a),ts(100.24),movie_name(k),title='family '+k)
+  focuslight(main[k],k,ts(a),ts(a+.80)-ts(a))
 for k,ar in arrows.items():
  c=palette[k]
- blendseq=json.loads(ar[0].get("attention","[]"))+[(66.72,1 if k in ('brick',) else .36)]
- for group0,a,b in [
-   (('brick',),67.5,68.34),
-   (('wood','stone','brick'),69.32,71.52),
-   (('brick',),72.22,72.54),
-   (('boat','house','brick'),73.43,75.54),
-   (('patrol','sport','transport'),76.54,79.09)]:
-  v=1 if k in group0 else (.22 if k not in ['water','glass'] else .10)
-  blendseq.extend([(a,v),(b,v)])
- blendseq.extend([(79.96,.87 if k not in ('water','glass') else .49),(80.87,1),(87.33,1)])
- for z in ar:tint(z,[(t,tuple(v*x for x in c)) for t,v in blendseq])
+ seq=json.loads(ar[0].get('attention','[]')) if k not in grow else [(grow[k],1),(grow[k]+.9,.95),(min(64.72,grow[k]+2.1),.66)]
+ done=set()
+ for name,g in order.items():
+  a=g['start'];b=g['settle']
+  selected=k in g['rays']
+  before=.70 if k in done else .42
+  seq.extend([(ts(a-.50),before),(ts(a+.27),1 if selected else .67 if k in done else .26),(ts(b+.48),1 if selected else .67 if k in done else .26)])
+  done.update(g['rays'])
+ seq.extend([(ts(97.95),1),(ts(99.92),1),(87.33,1)])
+ for z in ar:tint(z,[(t,tuple(v*x for x in c)) for t,v in seq])
 # Give the outer rays a subtle depth cue. The sphere itself belongs to the next scene.
 rng=Random(7724);seeds=[]
 order=[2,13,9,8,3,24,6,18,15,1,4,14,22,7,11,10,5,12,16,26,19,0,21,17,23,27,20,25]
 assert sorted(order)==list(range(28))
 for i in range(28):
  v=V((rng.gauss(0,1),rng.gauss(0,1),rng.gauss(0,1))).normalized()
- col=palette[list(main)[i%13]]
+ col=palette[(list(main)[:11]+['glass','water'])[i%13]]
  # Visible launches grow a little closer together, through the last frame.
  rank=order.index(i)/27
  startat=82.89+3.49*(1-(1-rank)**1.22)
@@ -63,8 +59,7 @@ for i in range(28):
 # The final frame and camera hold for Unit 8. Extra names enter only after narration.
 finalLabel={'house':(-74,14),'boat':(-74,-6),'wood':(69,7),'brick':(-69,10),'stone':(30,-43),'size':(-46,-17),'age':(53,0),'patrol':(13,29),'sport':(71,0),'speed':(66,-11),'transport':(101,6)}
 for i,(k,(x,y))in enumerate(finalLabel.items()):
- a=81.62 if k in ['size','boat','house','wood','transport','patrol']else 84.94+.153*i
- if k=='wood':a=82.96
+ a=84.86+.145*i
  def shown(t):
   u,v=loc2(k,t,x,y)
   return u,max(42,min(674,v))

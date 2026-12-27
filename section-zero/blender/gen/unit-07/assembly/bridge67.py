@@ -13,11 +13,11 @@ CUT = N6 * SPF
 LEAD, ATTACK, BLEND, TAIL = 60000, 36000, 12480, 23520
 PIVOT = 2312225  # sample in the local music07 excerpt aligned to the picture cut
 SIX_HASH = '7e9cb392148339d567b606df6e6e78519398fa54a7730192769ffb7008ffbadb'
-MUSIC_HASH = 'e740830d30408b514bacd6200acb04a69542029b454278e7ea3f9fcb4dbd4a6a'
-# The longer score must start at precisely the same sample as the earlier cut.
-PRIOR_PREFIX_FRAMES = 4864000
-PRIOR_PREFIX_HASH = '1921d9f4b891928f0ccde2ce7e9f5f18fe0a35ca0a8390e0efa8e5082953381c'
-N7 = 3340
+MUSIC_HASH = json.loads(Path(__file__).with_name('pins67.json').read_text())['seven']['audio-work/music07.flac']
+# Verify the whole shortened passage against the stock used for R5.
+PRIOR_PREFIX_FRAMES = 5056000
+PRIOR_PREFIX_HASH = 'a0d336f307a4cbd4fe8e7d05eec10c4be6bc4e7c579a2ca580c622df59fc6df5'
+N7 = 3160
 # Relative to the incoming cue's nominal level. The swell fills the natural pause.
 GAIN = [(-1.25,-7),(-.82,-6),(-.48,-1),(0,1),(.26,2),(.49,0)]
 
@@ -70,11 +70,11 @@ def raw_sound(six,seven,n7,report=None):
     folder=Path(seven)/'audio-work'
     b=folder/'Unit-07.wav'
     pins=json.loads(Path(__file__).with_name('pins67.json').read_text())
-    require(n7==N7 and pins['unit7_revision']=='R5' and pins['unit6_revision']=='R8',
+    require(n7==N7 and pins['unit7_revision']=='R6' and pins['unit6_revision']=='R8',
             'Check the paired revision and Unit 7 clock')
     for name in ('Unit-07.wav','speech.json','music07.flac'):
         require(sha((folder/name).read_bytes())==pins['seven']['audio-work/'+name],
-                f'Expected the R5 input {name}')
+                f'Expected the R6 input {name}')
     cfg=json.loads((folder/'speech.json').read_text())
     music=cfg['music']
     score=folder/music['path']

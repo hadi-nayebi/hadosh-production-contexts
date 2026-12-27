@@ -8,7 +8,7 @@ import concept_space as stage
 from clock07 import retime, shot_frame
 assert unit==7 and sc.frame_end==end
 revision=B.spec(str(S),"revision")
-assert end==revision["frames"]==3340
+assert end==revision["frames"]==3160
 end=2620  # R1 choreography clock until all picture keys have been generated
 E=B.spec(str(S),'entrance'); start=E['next_entrance']; hub=E['shared_scene']
 pin=B.spec(str(S),'pins')
@@ -29,7 +29,7 @@ plane=empty('Hub | house map',house);plane.rotation_mode='QUATERNION';plane['pla
 cam=solid(ob('Camera • continuous'),(1,1,1,1));sc.camera=cam;cam.data.animation_data_clear()
 cam.data.sensor_width=36;cam.data.lens=35;cam.data.shift_x=0;cam.data.shift_y=0;cam.data.clip_start=.0005;cam.data.clip_end=80;cam.data.dof.use_dof=False
 sc.frame_set(1);sc.view_layers[0].update()
-# The plane is perpendicular to house. Keep the linked R6 grid fixed on that basis.
+# The plane is perpendicular to house. Keep the linked R8 grid fixed on that basis.
 grid=G.occurrence(sc,plane,start['grid']['size'],dict(name="Era and size",window=[-152,952],open=59,exit=55,level=.91,z_axis=False,reason="Carry the full R8 exit into the word association example."))
 plane.rotation_quaternion=Q
 F=lambda t:max(1,round(t*30)+1)
@@ -76,7 +76,7 @@ def initial(t):
  # Hold the inherited projection through the whole question. Then gently
  # hinge the plane to make room for the third dimension.
  turn=hinge(t)
- q=Q@rot('Z',-13*turn)@rot('X',58*turn)
+ q=Q@rot('Z',-19*turn)@rot('X',62*turn)
  dist=interp((cam0-house).length,.202,turn)
  return (cam0 if t<15.26 else house+q@V((0,0,dist))),q,35.,(0.,0.)
 exec((P/'orbit07.py').read_text())
@@ -84,7 +84,8 @@ samples={f:pose(time(f)) for f in range(1,end+1)}
 def screen(p,t):
  e,q,l,(u,v)=samples[min(end,F(t))];x,y,z=q.inverted()@(p-e)
  return (640-u*1280-x*1280*l/(36*z),360+v*1280+y*1280*l/(36*z))
-source=list(range(1,end+1,2))+[end]
+samples[458.8]=samples[1]
+source=sorted(set(range(1,end+1,2))|{458.8,end})
 for f1,f2 in zip(range(1,end),range(2,end+1)):
  if samples[f1][1].dot(samples[f2][1])<0:samples[f2][1].negate()
 vec(cam,'location',[(f,samples[f][0])for f in source],'LINEAR')
@@ -113,7 +114,8 @@ def label(name,text,pos,height,col,a,b,font='Lora',enter=.38,leave=.33):
  if name.startswith('association '):family_scale=46
  if name.startswith('ask '):family_scale=51
  if name.startswith('level '):family_scale=37
- if name.startswith('echo '):family_scale=53
+ if name.startswith('family '):family_scale=46
+ if name.startswith('intro '):family_scale=43
  if name.startswith('keyidea '):family_scale=63
  if family_scale:height=family_scale*h
  center=sum(bb,V())/8;o.location=-center*(height/h);o.scale=(height/h,)*3
@@ -145,7 +147,7 @@ for task in turns:solve_turn(*task)
 sc.timeline_markers.clear()
 for cue,sec in spec['cues'].items():sc.timeline_markers.new(cue,frame=round(sec*48000)//1600+1)
 end=sc.frame_end
-sc["unit_revision"]="R5"
+sc["unit_revision"]="R6"
 sc["cue_clock"]=json.dumps(revision["design_seconds"])
 track=sc.sequence_editor_create().sequences.new_sound("07 • Stereo",str(P.parent/"audio-work"/"Unit-07.wav"),1,1)
 assert track.frame_final_duration==end
@@ -157,6 +159,6 @@ for k,ar in arrows.items():
 for a in bpy.data.sounds:
  if not a.packed_file:a.pack()
 sc["grid_done"]=round(shot_frame(1189))
-sc['active_scene']='house words · era · size · defense · concept space'
+sc['active_scene']='house words · era · size · wood · concept space'
 (D/'type.json').write_text(json.dumps(tags,indent=1))
 save()

@@ -1,8 +1,8 @@
-"""Continuity, true direction averages and all seven transfers in the R5 scene.
+"""The inherited map, its first continuous view, and the six transfers in R6.
 
 Run with Blender after opening the generated picture. Optional -- output.json.
-The opening miniature is compared after one rigid transformation. In the wide
-view, positions and bearings are checked directly in inherited world space.
+The opening checks apply to every frame through the start of the dimensional
+reveal. The map cannot disappear for a recap after matching the first frame.
 """
 import bpy
 import hashlib
@@ -40,11 +40,6 @@ def subframe(t):
     s.frame_set(math.floor(t), subframe=t-math.floor(t))
 
 
-def sides(rays):
-    """Distances to the center, then all pairwise distances, in the same order."""
-    return [v.length for v in rays] + [(u-v).length for u,v in itertools.combinations(rays,2)]
-
-
 e = read('entrance')
 start, shared = e['next_entrance'], e['shared_scene']
 orbit, cfg, pin = read('orbit'), read('map'), read('pins')
@@ -55,8 +50,8 @@ radius = shared['radius']
 boats = {k:V(v) for k,v in shared['boat_examples'].items()}
 homes, means, xyz, inv = measured_table()
 heads = [Ray(f'House {i:02}') for i in range(12)]
-assert s.get('unit_revision') == 'R5' and s.render.fps == 30 and s.render.fps_base == 1
-assert s.frame_end == cfg['frames'] == read('revision')['frames'] == 3340 and s.frame_start == 1
+assert s.get('unit_revision') == 'R6' and s.render.fps == 30 and s.render.fps_base == 1
+assert s.frame_end == cfg['frames'] == read('revision')['frames']==3160 and s.frame_start == 1
 assert (s.render.resolution_x,s.render.resolution_y,s.render.resolution_percentage) == (1280,720,100)
 assert not [o.name for o in ob if o.is_missing or 'Leader |' in o.name or
             o.name.startswith(('Home pin ','Home tie ','Bundle |','Price ruler '))]
@@ -96,116 +91,52 @@ compare((B-O).length,radius)
 compare((H-O).length,radius)
 assert angle(boats['houseboat']-B,H-O) < .001
 
-# First transfer. The 13 tips are opened equally about their mean. Check
-# individual distances and all 78 pairs against the incoming fleet.
-fleet = {k:Ray('Recall '+k) for k in boats}
-mean_ray = Ray('Recall mean')
-step_ray = Ray('Recall local step')
-copy = Ray('Recall houseness')
-s.frame_set(198)
-hub, mu = mean_ray.sample(.8)
-compare(hub,loc('Recall | shared origin'))
-mini = {}
-for k,ray in fleet.items():
-    a,b = ray.sample(.25)
-    compare(a,hub)
-    mini[k] = b
-mean_err = compare(average(list(mini.values())),mu)
-shrink = (mu-hub).length/radius
-magnify = (mini['houseboat']-mu).length / ((boats['houseboat']-B).length * shrink)
-assert .10 < shrink < .16 and 4 < magnify < 7
-shape_error = compare(sides([v-mu for v in mini.values()]),
-                      [d*shrink*magnify for d in sides([v-B for v in boats.values()])], 4e-6)
-s.frame_set(274)
-a,b = step_ray.sample(.8)
-compare(a,mu)
-compare(b,mini['houseboat'])
-step = b-a
-compare(loc('Recall | copied tail'),mu)
-compare(loc('Recall | houseness'),b)
-s.frame_set(405)
-a,b = copy.sample(.9)
-compare(a,hub)
-compare((b-a).length,(mu-hub).length)
-assert abs(angle(b-a,mu-hub)-angle(H-O,B-O)) < .002
-assert angle(b-a,step) < .003
-# Include the held frames on both sides. World-space and pixel lengths
-# must grow, while the copied tail slides directly to the lit origin.
-rows = []
-for f in range(292,411):
-    s.frame_set(f)
-    a,b = loc('Recall | copied tail'),loc('Recall | houseness')
-    if 303 <= f <= 410:
-        root,tip = copy.sample(.2)
-        compare(a,root)
-        compare(b,tip)
-    compare(step_ray.sample(.6)[0],mu)
-    compare(step_ray.tip(),mini['houseboat'])
-    assert ((a-hub).cross(mu-hub)).length/(mu-hub).length < 2e-6
-    rows.append((f,(b-a).length,angle(b-a,step),(xy(b)-xy(a)).length,(a-hub).length))
-assert rows[0][4] > .12 and rows[-1][4] < 2e-6
-assert max(r[2] for r in rows) < .004
-assert all(v[1]>=u[1]-2e-6 and v[4]<=u[4]+2e-6 and v[3]>=u[3]-.01 for u,v in zip(rows,rows[1:]))
-recall = dict(words=list(boats),mean_error=mean_err,distance_error=shape_error,
-              miniature_scale=shrink,spread_factor=magnify,
-              direction_error_deg=max(r[2] for r in rows),from_px=rows[0][3],to_px=rows[-1][3],
-              landing_error=rows[-1][4])
-
-# Measure the four directions relative to the same physical tail. Compare
-# their 3D angles and mutual spacing to the true pre-lift coordinates.
+# All four neighbors belong to the existing map, including cave. Inspect
+# their positions from the real distant origin without moving the camera.
 ix = {r['word']:i for i,r in enumerate(homes['rows'])}
-neighbors = {k:Ray('Word ray | '+k) for k in ('cabin','cottage','mansion','cave')}
-source = {k:V(start['homes'][ix[k]]['tip'])-O for k in neighbors}
-angles = {k:angle(v,H-O) for k,v in source.items()}
+angles = {k:angle(heads[ix[k]].tip()-O,H-O) for k in ('cabin','cottage','mansion','cave')}
 assert min(abs(a-b) for a,b in itertools.combinations(angles.values(),2)) > .05
-assert angles['cave'] > max(v for k,v in angles.items() if k!='cave') + 1
-s.frame_set(744)
-h0,h1 = copy.sample(.8)
-paths = []
-observed = {}
-for k,ray in neighbors.items():
-    a,b = ray.sample(.75)
-    compare(a,h0)
-    observed[k] = angle(b-a,h1-h0)
-    paths.append(b-a)
-    assert abs(observed[k]-angles[k]) < .001
-    visible('Type | echo neighbor '+k,.8)
-compare(sides(paths),[v*shrink for v in sides(list(source.values()))],4e-6)
-# Every moving neighbor uses the same tail. At the change of scale
-# the four projected points must coincide with the large, inherited map.
-overlap = {k:[] for k in neighbors}
-for f in range(540,935):
-    s.frame_set(f)
-    a,b = copy.root(),copy.tip()
-    if not copy.head.hide_render and copy.head.color[3]>.001:
-        compare(a,loc('Recall | shared origin'))
-    for k,ray in neighbors.items():
-        target = heads[ix[k]]
-        old = 0. if ray.head.hide_render else ray.head.color[3]
-        new = 0. if target.head.hide_render else target.head.color[3]
-        if f>=700:
-            assert max(old,new)>.33, (f,k,'handover gap')
-        if old <= 0:
-            continue
-        u,v = ray.sample(0.)
-        compare(u,a)
-        if f>=700:
-            assert abs(angle(v-u,b-a)-angles[k]) < .003,(f,k)
-        if new > 0.:
-            # Any visible double exposure must share both projected ends.
-            root_gap = (xy(u)-xy(target.root())).length
-            tip_gap = (xy(v)-xy(target.tip())).length
-            assert max(root_gap,tip_gap)<.1, (k,f,tip_gap,root_gap)
-            overlap[k].append((f,tip_gap,root_gap))
-assert min(len(values) for values in overlap.values())>=8
-s.frame_set(923)
-assert (xy(copy.tip())-xy(H)).length < .1
-recall.update(neighbor_angles_deg=observed,expected_angles_deg=angles,
-              shared_frames={k:[v[0][0],v[-1][0]] for k,v in overlap.items()},
-              return_error_px=max(q[1] for v in overlap.values() for q in v),
-              return_origin_error_px=max(q[2] for v in overlap.values() for q in v))
+assert angles['cave']>max(v for k,v in angles.items() if k!='cave')+1
+assert not any(obj.name.startswith(('Recall ', 'Word ray | ', 'Type | echo neighbor ')) for obj in ob)
+assert (average([ray.tip() for ray in heads])-H).length<2e-6
+assert pin['unit6']=='R8' and start['frame']==pin['entrance']==2346
+hub_px=xy(H)
+tail_distances=[]
+start_px=[xy(ray.tip()) for ray in heads]
+mount_pos=[loc(h['id']+' | building') for h in start['homes']]
+hold=math.floor(frame(15.26))
+hold_peak=dict(camera=0.,plane=0.,grid=0.,drawing_center=0.,tip_px=0.,tail_px=0.)
+def check_opening(f):
+    camera_error=max(
+        compare(camera.matrix_world,start['camera']['world']),
+        compare(camera.data.lens,start['camera']['lens']),
+        compare((camera.data.shift_x,camera.data.shift_y),start['camera']['shift']),
+        compare(camera.data.sensor_width,start['camera']['sensor_width']))
+    hold_peak['camera']=max(hold_peak['camera'],camera_error)
+    hold_peak['plane']=max(hold_peak['plane'],compare(ob['Hub | house map'].matrix_world,start['world']))
+    hold_peak['grid']=max(hold_peak['grid'],compare(ob[start['grid']['name']].matrix_world,start['grid']['world']))
+    tail=loc('House spread | tail')
+    tail_distances.append((tail-H).length)
+    assert (tail-H).cross(O-H).length<2e-6,(f,'tail leaves the map axis',tail)
+    if f==1:compare(tail,O)
+    if f>=80:compare(tail,H)
+    for i,h in enumerate(start['homes']):
+        label=h['id']+' | building'
+        hold_peak['drawing_center']=max(hold_peak['drawing_center'],compare(loc(label),mount_pos[i]))
+        visible(h['id']+' | rim',.10)
+        a,b=heads[i].sample(.15)
+        compare(b,h['tip'])
+        compare(a,tail)
+        hold_peak['tip_px']=max(hold_peak['tip_px'],compare(xy(b),start_px[i],.05))
+        hold_peak['tail_px']=max(hold_peak['tail_px'],compare(xy(a),hub_px,.05))
+    # A single camera cannot be used to conceal a cut to an unrelated graphic.
+    boat = ob['Boats • head']
+    assert boat.hide_render or boat.color[3]<.001,(f,'premature boat')
+    if not ob['House mean • head'].hide_render and ob['House mean • head'].color[3]>.001:
+        compare(xy(loc('House mean • head')),hub_px,.05)
+grid.exclude=False
 
-# The remaining six copies travel at full scale. Their stationary sources
+# The six copies travel at full scale. Their stationary sources
 # are kept throughout the transfer. Material associations are separate
 # from the scores that put each dwelling on the plot.
 links = cfg['word_links']
@@ -216,7 +147,7 @@ step_vectors.update(patrol=boats['cutter']-B,transport=boats['carrack']-B,
                     sport=average([boats[n]-B for n in cfg['groups']['sport']]))
 times = {k:tuple(frame(v) for v in t) for k,t in orbit['copy_times'].items() if k!='house'}
 assert set(times)==set(step_vectors)
-assert 'Copy • house • head' not in ob  # The first copy already happened in the miniature.
+assert 'Copy • house • head' not in ob  # That step belongs to the end of Unit 6.
 rays = {k:(Ray('Local • '+k),Ray('Copy • '+k)) for k in times}
 measure = {k:[] for k in times}
 for k,(first,last) in times.items():
@@ -229,12 +160,19 @@ for k,(first,last) in times.items():
     compare(loc('Travel | '+k),O)
     compare(loc('Carried tip | '+k),O+step_vectors[k].normalized()*radius,1e-5)
 
-# Only the first question is a plot of era, size and defense. The next
+# Only the first question is a plot of era, size and wood association. The next
 # question reuses these meshes for a separate material comparison.
-defense_end = round(cfg['cues']['B070']*s.render.fps)
-assert defense_end == 1799
+wood_end = round(cfg['cues']['B070']*s.render.fps)
+measure_frame=read('fans')['measure_at']
+assert hold < measure_frame < wood_end
 assert cfg['cues']['B070'] < cfg['cues']['B076'] < cfg['cues']['B071'] < cfg['cues']['B071.1'] < cfg['cues']['B073']
 peakxy = peakmean = diam = 0.
+# During the last regrouping the visible boat and house bearings swing
+# around their shared origin, then return to their registered bearings.
+# Neither local origin can move until the boats and houses group is due.
+turn_first = math.floor(orbit['families']['make']['start']*s.render.fps)+1
+turn_last = s.frame_end-35
+turn_lengths = dict(boat=0.,house=0.)
 gaps = []
 previous = None
 for f in range(1,s.frame_end+1):
@@ -244,9 +182,17 @@ for f in range(1,s.frame_end+1):
         gaps.append((f,(previous-p).length))
     previous = p
     compare(loc('Hub | common'),O)
-    compare(loc('Hub | house map'),H)
-    compare(loc('Tip | boat'),B)
-    if f <= defense_end:
+    if f<=turn_first or f>=turn_last:
+        compare(loc('Hub | house map'),H)
+        compare(loc('Tip | boat'),B)
+    else:
+        for key,name,initial in [('house','Hub | house map',H),('boat','Tip | boat',B)]:
+            current = loc(name)
+            compare((current-O).length,radius,.004)
+            turn_lengths[key] = max(turn_lengths[key],(current-initial).length)
+    if f<=hold:check_opening(f)
+    if f==hold+1:grid.exclude=was_excluded
+    if f <= wood_end:
         tips = [ray.tip() for ray in heads]
         peakmean = max(peakmean,(average(tips)-H).length)
         for i,point in enumerate(tips):
@@ -256,8 +202,8 @@ for f in range(1,s.frame_end+1):
                 compare(local.z,0.)
             if f>=frame(25.26):
                 compare(local.z,xyz[i].z)
-        if f==1740:
-            diam = (xy(tips[0])-xy(tips[2])).length
+        if f==measure_frame:
+            diam = (xy(tips[ix['cabin']])-xy(tips[ix['high-rise']])).length
     for k,(first,last) in times.items():
         if f==math.ceil(last):
             compare(loc('Travel | '+k),O)
@@ -278,6 +224,8 @@ for f in range(1,s.frame_end+1):
         assert bearing.dot(source_direction)>.999999,(k,f)
         measure[k].append((f,(b-a).length,bearing.cross(source_direction).length,
                            (xy(b)-xy(a)).length,(a-O).length))
+assert all(a+2e-6>=b for a,b in zip(tail_distances,tail_distances[1:]))
+assert min(turn_lengths.values())>.5,turn_lengths
 assert peakxy < 2e-6 and peakmean < 2e-6 and diam > 150, (peakxy,peakmean,diam)
 stats = {}
 for k,rows in measure.items():
@@ -289,9 +237,9 @@ for k,rows in measure.items():
     stats[k] = dict(frames=[rows[0][0],rows[-1][0]], max_direction_cross=cross,
                     from_px=rows[0][3],to_px=rows[-1][3],max_px=max(r[3] for r in rows),
                     min_step_px=min(steps),max_step_px=max(steps))
-out = dict(frames=s.frame_end,samples=s.frame_end*1600,defense_window=[1,defense_end],
+out = dict(frames=s.frame_end,samples=s.frame_end*1600,wood_window=[1,wood_end],
            linked=[lib.filepath for lib in bpy.data.libraries],incoming=incoming,
            max_xy=peakxy,max_mean_error=peakmean,pair_apart_px=diam,
-           recall=recall,transfers=stats,largest_camera_steps=sorted(gaps,key=lambda x:-x[1])[:5])
+           regroup_excursion=turn_lengths,opening=dict(through=hold,frames=hold,tail_landed=next(i for i,d in enumerate(tail_distances,1) if d<2.e-6),neighbor_angles_deg=angles,maximum_error=hold_peak),transfers=stats,largest_camera_steps=sorted(gaps,key=lambda x:-x[1])[:5])
 write_report('audit',out)
-print('AUDIT',incoming,peakxy,peakmean,diam,recall,flush=True)
+print('AUDIT',incoming,peakxy,peakmean,diam,hold_peak,flush=True)
