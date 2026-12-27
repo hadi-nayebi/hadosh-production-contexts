@@ -49,3 +49,14 @@ Picture settings use design seconds. `guide.json` holds the design anchors and `
 
 The entrance uses the evaluated Unit 7 B079 camera, concepts, labels, origin glow and 28 faint rays. The export supplies the evaluated final camera, both origins, thirteen concepts, mean direction, neighboring directions and boat identity for B083. A standalone check cannot certify a joined film.
 
+## Pairing the review cuts
+
+Use [the Unit 7 R2 export](https://github.com/hadi-nayebi/hadosh-production-contexts/blob/4bd128e58abddefb45c5db1a1868ed693168b1c2/section-zero/blender/gen/unit-07/filmwork/unit7-build/continuity.json) as the argument to `seam.py` on both scenes. The standalone archive retains the earlier Unit 7 R1 reference. The final geometry agrees across both versions. The R2 cut arrives 60 frames earlier, with the final ray completing its launch on frame 2,560. Its bearing must stay fixed through that approach. The check requires the final position, thickness and opacity at the cut.
+
+For the R2 pairing, use the original PCM mix from each unit, including the packed stereo mix from the Unit 7 scene. Use a new destination.
+
+```sh
+python3 pair08.py Unit07.mp4 Unit07.wav Unit08.mp4 Unit08.wav Pair.mp4
+```
+
+Unit 8 starts at picture 2,561 and zero-based stereo sample 4,096,000. The complete pair contains 5,323 pictures. The assembler compares every decoded picture to its source, then reports the frame count and hashes.
