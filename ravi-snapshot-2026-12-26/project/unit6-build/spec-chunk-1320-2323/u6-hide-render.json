@@ -1,0 +1,2249 @@
+{
+ "_status": "spec fill Dec 26 2026 from accepted v5g dump (2346f -> GEN 2323f, scope GEN 1-2323); owned TODO rows name their job",
+ "job": "U6-SPEC-FILL",
+ "method": "Absent = keyed Constant hide_render (MF14 alpha-0 hiding), never scale ~0",
+ "builder_call": "kit.asset_place.add_presence(obj, runs)",
+ "objects": {
+  "Average glint": {
+   "runs": [
+    [
+     2234,
+     2323
+    ]
+   ],
+   "group": "u6_props:Average glint"
+  },
+  "Average glint • core": {
+   "runs": [
+    [
+     2234,
+     2323
+    ]
+   ],
+   "group": "u6_props:Average glint"
+  },
+  "Boatness": {
+   "runs": [
+    [
+     1392,
+     2082
+    ]
+   ],
+   "group": "u6_props:Boatness"
+  },
+  "Boatness end": {
+   "runs": [
+    [
+     1363,
+     2100
+    ]
+   ],
+   "group": "u6_props:Boatness end"
+  },
+  "Boatness end • core": {
+   "runs": [
+    [
+     1363,
+     2100
+    ]
+   ],
+   "group": "u6_props:Boatness end"
+  },
+  "Common origin": {
+   "runs": [
+    [
+     1785,
+     1858
+    ]
+   ],
+   "group": "u6_props:Common origin"
+  },
+  "Destination": {
+   "runs": [
+    [
+     1360,
+     2057
+    ]
+   ],
+   "group": "u6_props:Destination"
+  },
+  "Distant | hearth": {
+   "runs": [
+    [
+     1,
+     1369
+    ],
+    [
+     1600,
+     2100
+    ]
+   ],
+   "group": "u6_props:Distant"
+  },
+  "Distant | hearth | heart": {
+   "runs": [
+    [
+     1,
+     1369
+    ],
+    [
+     1600,
+     2100
+    ]
+   ],
+   "group": "u6_props:Distant"
+  },
+  "Drum 1 (-1, 0)": {
+   "runs": [
+    [
+     102,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 1 (-1, 1)": {
+   "runs": [
+    [
+     103,
+     1354
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 1 (1, 0)": {
+   "runs": [
+    [
+     102,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 1 (1, 1)": {
+   "runs": [
+    [
+     103,
+     1354
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 1 engraved 00 size": {
+   "runs": [
+    [
+     102,
+     723
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 1 engraved 01 mass": {
+   "runs": [
+    [
+     700,
+     723
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 1 engraved 02 width": {
+   "runs": [],
+   "group": "u6_props:Drum"
+  },
+  "Drum 1 engraved 03 length": {
+   "runs": [],
+   "group": "u6_props:Drum"
+  },
+  "Drum 1 engraved 04 crew": {
+   "runs": [
+    [
+     724,
+     727
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 1 engraved 05 draft": {
+   "runs": [
+    [
+     724,
+     737
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 1 engraved 06 range": {
+   "runs": [
+    [
+     727,
+     761
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 1 engraved 07 price": {
+   "runs": [
+    [
+     736,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 1 glaze -1": {
+   "runs": [
+    [
+     102,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 1 glaze -2": {
+   "runs": [
+    [
+     102,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 1 glaze -3": {
+   "runs": [
+    [
+     102,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 1 glaze -4": {
+   "runs": [
+    [
+     102,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 1 glaze -5": {
+   "runs": [
+    [
+     102,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 1 glaze -6": {
+   "runs": [
+    [
+     102,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 1 glaze -7": {
+   "runs": [
+    [
+     102,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 1 glaze 0": {
+   "runs": [
+    [
+     102,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 1 glaze 1": {
+   "runs": [
+    [
+     102,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 1 glaze 2": {
+   "runs": [
+    [
+     102,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 1 glaze 3": {
+   "runs": [
+    [
+     102,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 1 glaze 4": {
+   "runs": [
+    [
+     102,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 1 glaze 5": {
+   "runs": [
+    [
+     102,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 1 glaze 6": {
+   "runs": [
+    [
+     102,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 1 glaze 7": {
+   "runs": [
+    [
+     102,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 1 housing": {
+   "runs": [
+    [
+     102,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 1 lamp-1": {
+   "runs": [
+    [
+     102,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 1 lamp1": {
+   "runs": [
+    [
+     102,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 1 rim": {
+   "runs": [
+    [
+     102,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 1 well": {
+   "runs": [
+    [
+     102,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 2 (-1, 0)": {
+   "runs": [
+    [
+     121,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 2 (-1, 1)": {
+   "runs": [
+    [
+     121,
+     1354
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 2 (1, 0)": {
+   "runs": [
+    [
+     121,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 2 (1, 1)": {
+   "runs": [
+    [
+     121,
+     1354
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 2 engraved 00 age": {
+   "runs": [
+    [
+     121,
+     723
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 2 engraved 01 range": {
+   "runs": [
+    [
+     700,
+     723
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 2 engraved 02 fuel": {
+   "runs": [
+    [
+     724,
+     726
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 2 engraved 03 depth": {
+   "runs": [
+    [
+     724,
+     735
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 2 engraved 04 crew": {
+   "runs": [
+    [
+     726,
+     743
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 2 engraved 05 width": {
+   "runs": [
+    [
+     735,
+     751
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 2 engraved 06 draft": {
+   "runs": [
+    [
+     743,
+     760
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 2 engraved 07 weight": {
+   "runs": [
+    [
+     751,
+     770
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 2 engraved 08 length": {
+   "runs": [
+    [
+     760,
+     784
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 2 engraved 09 volume": {
+   "runs": [
+    [
+     769,
+     814
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 2 engraved 10 capacity": {
+   "runs": [
+    [
+     782,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 2 glaze -1": {
+   "runs": [
+    [
+     121,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 2 glaze -2": {
+   "runs": [
+    [
+     121,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 2 glaze -3": {
+   "runs": [
+    [
+     121,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 2 glaze -4": {
+   "runs": [
+    [
+     121,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 2 glaze -5": {
+   "runs": [
+    [
+     121,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 2 glaze -6": {
+   "runs": [
+    [
+     121,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 2 glaze -7": {
+   "runs": [
+    [
+     121,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 2 glaze 0": {
+   "runs": [
+    [
+     121,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 2 glaze 1": {
+   "runs": [
+    [
+     121,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 2 glaze 2": {
+   "runs": [
+    [
+     121,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 2 glaze 3": {
+   "runs": [
+    [
+     121,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 2 glaze 4": {
+   "runs": [
+    [
+     121,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 2 glaze 5": {
+   "runs": [
+    [
+     121,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 2 glaze 6": {
+   "runs": [
+    [
+     121,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 2 glaze 7": {
+   "runs": [
+    [
+     121,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 2 housing": {
+   "runs": [
+    [
+     121,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 2 lamp-1": {
+   "runs": [
+    [
+     121,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 2 lamp1": {
+   "runs": [
+    [
+     121,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 2 rim": {
+   "runs": [
+    [
+     121,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 2 well": {
+   "runs": [
+    [
+     121,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 (-1, 0)": {
+   "runs": [
+    [
+     141,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 (-1, 1)": {
+   "runs": [
+    [
+     142,
+     1354
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 (1, 0)": {
+   "runs": [
+    [
+     141,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 (1, 1)": {
+   "runs": [
+    [
+     142,
+     1354
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 engraved 00 speed": {
+   "runs": [
+    [
+     141,
+     723
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 engraved 01 crew": {
+   "runs": [
+    [
+     700,
+     726
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 engraved 02 length": {
+   "runs": [
+    [
+     724,
+     737
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 engraved 03 mass": {
+   "runs": [
+    [
+     725,
+     747
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 engraved 04 range": {
+   "runs": [
+    [
+     736,
+     756
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 engraved 05 power": {
+   "runs": [
+    [
+     746,
+     764
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 engraved 06 draft": {
+   "runs": [
+    [
+     755,
+     772
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 engraved 07 fuel": {
+   "runs": [
+    [
+     764,
+     781
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 engraved 08 depth": {
+   "runs": [
+    [
+     772,
+     790
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 engraved 09 width": {
+   "runs": [
+    [
+     780,
+     800
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 engraved 10 crew": {
+   "runs": [
+    [
+     789,
+     811
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 engraved 11 range": {
+   "runs": [
+    [
+     799,
+     828
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 engraved 12 power": {
+   "runs": [
+    [
+     810,
+     862
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 engraved 13 time aboard": {
+   "runs": [
+    [
+     826,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 glaze -1": {
+   "runs": [
+    [
+     141,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 glaze -2": {
+   "runs": [
+    [
+     141,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 glaze -3": {
+   "runs": [
+    [
+     141,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 glaze -4": {
+   "runs": [
+    [
+     141,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 glaze -5": {
+   "runs": [
+    [
+     141,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 glaze -6": {
+   "runs": [
+    [
+     141,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 glaze -7": {
+   "runs": [
+    [
+     141,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 glaze 0": {
+   "runs": [
+    [
+     141,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 glaze 1": {
+   "runs": [
+    [
+     141,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 glaze 2": {
+   "runs": [
+    [
+     141,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 glaze 3": {
+   "runs": [
+    [
+     141,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 glaze 4": {
+   "runs": [
+    [
+     141,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 glaze 5": {
+   "runs": [
+    [
+     141,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 glaze 6": {
+   "runs": [
+    [
+     141,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 glaze 7": {
+   "runs": [
+    [
+     141,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 housing": {
+   "runs": [
+    [
+     141,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 lamp-1": {
+   "runs": [
+    [
+     141,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 lamp1": {
+   "runs": [
+    [
+     141,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 rim": {
+   "runs": [
+    [
+     141,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Drum 3 well": {
+   "runs": [
+    [
+     141,
+     1355
+    ]
+   ],
+   "group": "u6_props:Drum"
+  },
+  "Follow cutter": {
+   "runs": [
+    [
+     665,
+     1357
+    ]
+   ],
+   "group": "u6_props:Follow cutter"
+  },
+  "Follow houseboat": {
+   "runs": [
+    [
+     665,
+     1368
+    ]
+   ],
+   "group": "u6_props:Follow houseboat"
+  },
+  "Home 00 | detail": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 00 | gold": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 00 | line": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 00 | rim": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 01 | detail": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 01 | gold": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 01 | line": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 01 | rim": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 02 | detail": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 02 | gold": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 02 | line": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 02 | rim": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 03 | detail": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 03 | gold": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 03 | line": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 03 | rim": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 04 | detail": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 04 | gold": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 04 | line": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 04 | rim": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 05 | detail": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 05 | gold": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 05 | line": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 05 | rim": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 06 | detail": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 06 | gold": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 06 | line": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 06 | rim": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 07 | detail": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 07 | gold": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 07 | line": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 07 | rim": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 08 | detail": {
+   "runs": [
+    [
+     2143,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 08 | gold": {
+   "runs": [
+    [
+     2143,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 08 | line": {
+   "runs": [
+    [
+     2143,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 08 | rim": {
+   "runs": [
+    [
+     2143,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 09 | detail": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 09 | gold": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 09 | line": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 09 | rim": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 10 | detail": {
+   "runs": [
+    [
+     2143,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 10 | gold": {
+   "runs": [
+    [
+     2143,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 10 | line": {
+   "runs": [
+    [
+     2143,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 10 | rim": {
+   "runs": [
+    [
+     2143,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 11 | detail": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 11 | gold": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 11 | line": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home 11 | rim": {
+   "runs": [
+    [
+     2144,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home"
+  },
+  "Home pin 00": {
+   "runs": [
+    [
+     1892,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home pin"
+  },
+  "Home pin 00 • core": {
+   "runs": [
+    [
+     1892,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home pin"
+  },
+  "Home pin 01": {
+   "runs": [
+    [
+     1892,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home pin"
+  },
+  "Home pin 01 • core": {
+   "runs": [
+    [
+     1892,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home pin"
+  },
+  "Home pin 02": {
+   "runs": [
+    [
+     1892,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home pin"
+  },
+  "Home pin 02 • core": {
+   "runs": [
+    [
+     1892,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home pin"
+  },
+  "Home pin 03": {
+   "runs": [
+    [
+     1892,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home pin"
+  },
+  "Home pin 03 • core": {
+   "runs": [
+    [
+     1892,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home pin"
+  },
+  "Home pin 04": {
+   "runs": [
+    [
+     1892,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home pin"
+  },
+  "Home pin 04 • core": {
+   "runs": [
+    [
+     1892,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home pin"
+  },
+  "Home pin 05": {
+   "runs": [
+    [
+     1892,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home pin"
+  },
+  "Home pin 05 • core": {
+   "runs": [
+    [
+     1892,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home pin"
+  },
+  "Home pin 06": {
+   "runs": [
+    [
+     1892,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home pin"
+  },
+  "Home pin 06 • core": {
+   "runs": [
+    [
+     1892,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home pin"
+  },
+  "Home pin 07": {
+   "runs": [
+    [
+     1892,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home pin"
+  },
+  "Home pin 07 • core": {
+   "runs": [
+    [
+     1892,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home pin"
+  },
+  "Home pin 08": {
+   "runs": [
+    [
+     1892,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home pin"
+  },
+  "Home pin 08 • core": {
+   "runs": [
+    [
+     1892,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home pin"
+  },
+  "Home pin 09": {
+   "runs": [
+    [
+     1892,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home pin"
+  },
+  "Home pin 09 • core": {
+   "runs": [
+    [
+     1892,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home pin"
+  },
+  "Home pin 10": {
+   "runs": [
+    [
+     1892,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home pin"
+  },
+  "Home pin 10 • core": {
+   "runs": [
+    [
+     1892,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home pin"
+  },
+  "Home pin 11": {
+   "runs": [
+    [
+     1892,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home pin"
+  },
+  "Home pin 11 • core": {
+   "runs": [
+    [
+     1892,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home pin"
+  },
+  "Home tie 00": {
+   "runs": [
+    [
+     2219,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home tie"
+  },
+  "Home tie 01": {
+   "runs": [
+    [
+     2219,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home tie"
+  },
+  "Home tie 02": {
+   "runs": [
+    [
+     2219,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home tie"
+  },
+  "Home tie 03": {
+   "runs": [
+    [
+     2219,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home tie"
+  },
+  "Home tie 04": {
+   "runs": [
+    [
+     2219,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home tie"
+  },
+  "Home tie 05": {
+   "runs": [
+    [
+     2219,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home tie"
+  },
+  "Home tie 06": {
+   "runs": [
+    [
+     2219,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home tie"
+  },
+  "Home tie 07": {
+   "runs": [
+    [
+     2219,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home tie"
+  },
+  "Home tie 08": {
+   "runs": [
+    [
+     2219,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home tie"
+  },
+  "Home tie 09": {
+   "runs": [
+    [
+     2219,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home tie"
+  },
+  "Home tie 10": {
+   "runs": [
+    [
+     2219,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home tie"
+  },
+  "Home tie 11": {
+   "runs": [
+    [
+     2219,
+     2323
+    ]
+   ],
+   "group": "u6_props:Home tie"
+  },
+  "House": {
+   "runs": [
+    [
+     1884,
+     2075
+    ]
+   ],
+   "group": "u6_props:House"
+  },
+  "House mean point": {
+   "runs": [
+    [
+     1892,
+     2323
+    ]
+   ],
+   "group": "u6_props:House mean point"
+  },
+  "House mean point • core": {
+   "runs": [
+    [
+     1892,
+     2323
+    ]
+   ],
+   "group": "u6_props:House mean point"
+  },
+  "ID cutter": {
+   "runs": [
+    [
+     82,
+     468
+    ]
+   ],
+   "group": "u6_props:ID cutter"
+  },
+  "ID houseboat": {
+   "runs": [
+    [
+     63,
+     468
+    ]
+   ],
+   "group": "u6_props:ID houseboat"
+  },
+  "Joint": {
+   "runs": [
+    [
+     1418,
+     2076
+    ]
+   ],
+   "group": "u6_props:Joint"
+  },
+  "Joint • core": {
+   "runs": [
+    [
+     1418,
+     2076
+    ]
+   ],
+   "group": "u6_props:Joint"
+  },
+  "Registration 0": {
+   "runs": [
+    [
+     1442,
+     2076
+    ]
+   ],
+   "group": "u6_props:Registration"
+  },
+  "Registration 1": {
+   "runs": [
+    [
+     1442,
+     2076
+    ]
+   ],
+   "group": "u6_props:Registration"
+  },
+  "Registration 2": {
+   "runs": [
+    [
+     1442,
+     2076
+    ]
+   ],
+   "group": "u6_props:Registration"
+  },
+  "Role cutter": {
+   "runs": [
+    [
+     279,
+     430
+    ]
+   ],
+   "group": "u6_props:Role cutter"
+  },
+  "Role houseboat": {
+   "runs": [
+    [
+     234,
+     430
+    ]
+   ],
+   "group": "u6_props:Role houseboat"
+  },
+  "Source": {
+   "runs": [
+    [
+     1775,
+     1858
+    ]
+   ],
+   "group": "u6_props:Source"
+  },
+  "Travel pin": {
+   "runs": [
+    [
+     1602,
+     1785
+    ]
+   ],
+   "group": "u6_props:Travel pin"
+  },
+  "Travel pin • core": {
+   "runs": [
+    [
+     1602,
+     1785
+    ]
+   ],
+   "group": "u6_props:Travel pin"
+  },
+  "Traveller 0": {
+   "runs": [
+    [
+     1602,
+     1747
+    ]
+   ],
+   "group": "u6_props:Traveller"
+  },
+  "Traveller 1": {
+   "runs": [
+    [
+     1602,
+     1747
+    ]
+   ],
+   "group": "u6_props:Traveller"
+  },
+  "Traveller 2": {
+   "runs": [
+    [
+     1602,
+     1747
+    ]
+   ],
+   "group": "u6_props:Traveller"
+  },
+  "Use 0": {
+   "runs": [
+    [
+     1076,
+     1351
+    ]
+   ],
+   "group": "u6_props:Use"
+  },
+  "Use 1": {
+   "runs": [
+    [
+     1138,
+     1351
+    ]
+   ],
+   "group": "u6_props:Use"
+  },
+  "Use 2": {
+   "runs": [
+    [
+     1159,
+     1351
+    ]
+   ],
+   "group": "u6_props:Use"
+  },
+  "Use 3": {
+   "runs": [
+    [
+     1294,
+     1351
+    ]
+   ],
+   "group": "u6_props:Use"
+  },
+  "Voyage": {
+   "runs": [
+    [
+     1205,
+     1352
+    ]
+   ],
+   "group": "u6_props:Voyage"
+  },
+  "carrack | detail": {
+   "runs": [
+    [
+     1053,
+     1350
+    ]
+   ],
+   "group": "u6_props:carrack"
+  },
+  "carrack | gold": {
+   "runs": [
+    [
+     1053,
+     1350
+    ]
+   ],
+   "group": "u6_props:carrack"
+  },
+  "carrack | line": {
+   "runs": [
+    [
+     1053,
+     1350
+    ]
+   ],
+   "group": "u6_props:carrack"
+  },
+  "carrack | rim": {
+   "runs": [
+    [
+     1053,
+     1350
+    ]
+   ],
+   "group": "u6_props:carrack"
+  },
+  "cutter | detail": {
+   "runs": [
+    [
+     90,
+     455
+    ],
+    [
+     1152,
+     1350
+    ]
+   ],
+   "group": "u6_props:cutter"
+  },
+  "cutter | gold": {
+   "runs": [
+    [
+     90,
+     455
+    ],
+    [
+     1152,
+     1350
+    ]
+   ],
+   "group": "u6_props:cutter"
+  },
+  "cutter | line": {
+   "runs": [
+    [
+     90,
+     455
+    ],
+    [
+     1152,
+     1350
+    ]
+   ],
+   "group": "u6_props:cutter"
+  },
+  "cutter | rim": {
+   "runs": [
+    [
+     90,
+     455
+    ],
+    [
+     1152,
+     1350
+    ]
+   ],
+   "group": "u6_props:cutter"
+  },
+  "houseboat | detail": {
+   "runs": [
+    [
+     72,
+     455
+    ],
+    [
+     1231,
+     1364
+    ],
+    [
+     1392,
+     2064
+    ]
+   ],
+   "group": "u6_props:houseboat"
+  },
+  "houseboat | gold": {
+   "runs": [
+    [
+     72,
+     455
+    ],
+    [
+     1231,
+     1364
+    ],
+    [
+     1392,
+     2064
+    ]
+   ],
+   "group": "u6_props:houseboat"
+  },
+  "houseboat | line": {
+   "runs": [
+    [
+     72,
+     455
+    ],
+    [
+     1231,
+     1364
+    ],
+    [
+     1392,
+     2064
+    ]
+   ],
+   "group": "u6_props:houseboat"
+  },
+  "houseboat | rim": {
+   "runs": [
+    [
+     72,
+     455
+    ],
+    [
+     1231,
+     1364
+    ],
+    [
+     1392,
+     2064
+    ]
+   ],
+   "group": "u6_props:houseboat"
+  },
+  "kayak | detail": {
+   "runs": [
+    [
+     1119,
+     1350
+    ]
+   ],
+   "group": "u6_props:kayak"
+  },
+  "kayak | gold": {
+   "runs": [
+    [
+     1119,
+     1350
+    ]
+   ],
+   "group": "u6_props:kayak"
+  },
+  "kayak | line": {
+   "runs": [
+    [
+     1119,
+     1350
+    ]
+   ],
+   "group": "u6_props:kayak"
+  },
+  "kayak | rim": {
+   "runs": [
+    [
+     1119,
+     1350
+    ]
+   ],
+   "group": "u6_props:kayak"
+  },
+  "liner | detail": {
+   "runs": [
+    [
+     1205,
+     1352
+    ]
+   ],
+   "group": "u6_props:liner"
+  },
+  "liner | gold": {
+   "runs": [
+    [
+     1205,
+     1352
+    ]
+   ],
+   "group": "u6_props:liner"
+  },
+  "liner | line": {
+   "runs": [
+    [
+     1205,
+     1352
+    ]
+   ],
+   "group": "u6_props:liner"
+  },
+  "liner | rim": {
+   "runs": [
+    [
+     1205,
+     1352
+    ]
+   ],
+   "group": "u6_props:liner"
+  }
+ },
+ "always_visible": [],
+ "intended_diff_frames": [],
+ "never_drawn_gen": [
+  "Drum 1 engraved 02 width",
+  "Drum 1 engraved 03 length"
+ ],
+ "always_hidden": [],
+ "never_drawn_why": "drawn only inside an MF7 cut (Drum 1 engraved 02/03, v5g f~694-713 in cut f696-726); GEN never draws them, declared always-hidden so the library census stays exact at 243"
+}
