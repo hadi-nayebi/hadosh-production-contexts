@@ -18,7 +18,7 @@ Choose a fresh output name for each build. The script saves the paired file, reo
 
 ## Inspect the transition
 
-Open the paired file and switch to the Video Editing workspace if needed. Unit 6 occupies frames 1 through 2,346. Unit 7 starts at frame 2,347, exactly 78.2 seconds into the review. For R2, frame 4,906 is the final picture. The two colored strips sit on channel 2. The packed soundtrack sits on channel 1. Camera scenes can render slowly during interactive playback. Use the paired review movie for real-time viewing.
+Open the paired file and switch to the Video Editing workspace if needed. Unit 6 occupies frames 1 through 2,346. Unit 7 starts at frame 2,347, exactly 78.2 seconds into the review. For R3, frame 4,906 is the final picture. The two colored strips sit on channel 2. The packed soundtrack sits on channel 1. Camera scenes can render slowly during interactive playback. Use the paired review movie for real-time viewing.
 
 All scene paths are relative to the paired file. To make a new revision, work in copies of the unit folders, rebuild the changed standalone scene or mix and build a fresh pair. The checks detect changes to linked scene hashes and to the packed soundtrack. Moving the paired file alone will break the links.
 
@@ -26,4 +26,4 @@ All scene paths are relative to the paired file. To make a new revision, work in
 
 The script checks the Unit 6 R6 picture and AAC identities, pinned shared assets, both scene ranges, the relative links and the twelve house transforms at the cut. It compares the camera, lens, grid, map, tips and drawings with the Unit 6 exit record. With `--render-join`, it renders both boundary pictures on the paired timeline and opens each original independently for the corresponding control render. It compares RGB values at 1280 × 720 with dither disabled for this test.
 
-The first 3,753,600 stereo sample frames are decoded from the approved Unit 6 AAC mix. Unit 7 follows immediately with the supplied 48 kHz stereo WAV. R2 contributes 4,096,000 stereo sample frames. Verification compares the entire 7,849,600-frame packed mix and a fresh Blender PCM mixdown against the input audio. Blender can append a silent block to its temporary test export. The check measures that block separately and excludes it from the review.
+The first 3,753,600 stereo sample frames are decoded from the approved Unit 6 AAC mix. Unit 7 follows immediately with the supplied 48 kHz stereo WAV. R3 contributes 4,096,000 stereo sample frames. Verification compares the entire 7,849,600-frame packed mix and a fresh Blender PCM mixdown against the input audio. Blender can append a silent block to its temporary test export. The check measures that block separately and excludes it from the review.

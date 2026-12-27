@@ -10,16 +10,16 @@ for j,k in enumerate(['wood','brick','stone']):
 assert sum(centers.values(),V()).length<.000002
 exec((P/'bend07.py').read_text())
 for i,item in enumerate(start['homes']):
- n=item['id'];g=member[i];focus=i in (0,2);at={0:8.56,2:9.59}.get(i,8.63)
+ n=item['id'];g=member[i];focus=i in (0,2);at={0:8.39,2:9.17}.get(i,8.63)
  tip=tips[i]=point('Tip | '+n,V(item['tip']));p=V(item['tip']);delta=N*spec['height']*{'wood':-1,'brick':0,'stone':1}[g]
  off=.0 if focus else .13+.052*(spec["materials"][g].index(i)-1)
  path(tip,'location',[(0,p),(23.69+off,p),(25.26+off,p+delta)])
  parts=[ob(n+' | '+k) for k in ['rim','line','detail','gold']]
- c=homecolors[parts[0].name];tc={'wood':18.5,'brick':18.96,'stone':19.47}[g]
+ c=homecolors[parts[0].name];tc=fan['spoken_names'][g]
  ds=[(0,.000275,.00104,.003),(14,.000275,.00104,.003),(18,.00034,.00142,.0048),(25.55,.00034,.00142,.0048),(28,.00031,.00122,.0039),(32,.00045,.0018,.005),(36,.002,.005,.013)]
  display=point('Bundle | '+n,p)
- path(display,'location',[(0,p),(23.69+off,p),(25.26+off,p+delta),(25.86,p+delta),(28.52,gather(p+delta,g))])
- ar=arrow(n,tail,display,c,ds,[(0,.8),(8,.8),(at,.98 if focus else .022),(15.94,.98 if focus else .022),(17.9,.6),(tc-.22,.6),(tc+.17,.94),(30,.94),(33,.69),(36.35,.28),(38.5,0)],'House %02d'%i)
+ display_path(display,i,p,delta,off)
+ ar=arrow(n,tail,display,c,ds,[(0,.8),(8,.8),(at,.98 if focus else .022),(15.94,.98 if focus else .022),(16.92,.6),(tc-.22,.6),(tc+.17,.94),(30,.94),(33,.69),(36.35,.28),(38.5,0)],'House %02d'%i)
  for o in ar:tint(o,[(0,c),(tc-.24,c),(tc+.16,palette[g])])
  bend(n,*ar,display,g,ds)
  mount=point(n+' | building',V());mount.parent=tip;mat=Matrix(item['drawing']);mount.location=mat.translation-p;mount.rotation_mode='QUATERNION';mount.rotation_quaternion=mat.to_quaternion()
@@ -39,8 +39,8 @@ def named(i,title,name,dy,c,a):
  def near(t):
   x,y=screen(p,t);return (x,max(64,y+dy))
  label(title,name,near,32,c,a,15.82,enter=.4)
-named(0,'Cabin','timber cabin',74,(.60,1,.87),8.96)
-named(2,'Cottage','stone cottage',-174,(1,.75,.82),10.08)
+named(0,'Cabin','timber cabin',74,(.60,1,.87),8.72)
+named(2,'Cottage','stone cottage',-174,(1,.75,.82),9.56)
 for suffix,caption,pos,axis,at,dist in [('Area','FLOOR AREA',(1186,326),X,5.81,.080),('Age','AGE',(704,59),Y,6.98,.046)]:
  label(suffix,caption,pos,24,(.74,.98,.94),at,7.61,'Oswald')
  d=point('Read | '+suffix,house)
@@ -49,7 +49,7 @@ for suffix,caption,pos,axis,at,dist in [('Area','FLOOR AREA',(1186,326),X,5.81,.
 # Dashed axis appears only on the spoken third number.
 for sign in (-1,1):
  z=point('Material axis '+str(sign),house)
- path(z,'location',[(16.48,house+N*.00002*sign),(17.9,house+N*sign*.042)])
- G._line('Material ruler '+str(sign),plane,z,sc,group('03 • Coordinate guide'),(15,10,1),G._axis_material(),(.88,.89,.72),[(F(16.4),0),(F(17.42),.85),(F(29.4),.72),(F(30.85),0)],pixels=1.65)
-label('Third number',"WHAT IT’S BUILT FROM",(640,61),23,ink,17.87,22.72,'Oswald')
+ path(z,'location',[(15.98,house+N*.00002*sign),(17.38,house+N*sign*.042)])
+ G._line('Material ruler '+str(sign),plane,z,sc,group('03 • Coordinate guide'),(15,10,1),G._axis_material(),(.88,.89,.72),[(F(15.94),0),(F(17.12),.85),(F(29.4),.72),(F(30.85),0)],pixels=1.65)
+label('Third number','MATERIAL',(640,61),24,ink,16.93,22.82,'Oswald')
 exec((P/'localtags.py').read_text())

@@ -1,9 +1,40 @@
-"""Move the four display tips of each material into a tight fan about their
-measured group mean. Use a single physical curve for the returning shaft.
-Individual coordinates for age and area stay inspectable on the Tip objects.
+"""A layout for reading twelve tips, followed by the single bend toward house.
+The local grid basis and the measured Tip objects are inherited from Unit 6.
+Bundle objects are movable marks in the diagram, all on their material planes.
 """
-def gather(p,g):
- return house+(centers[g].lerp(p-house,dict(wood=.168,brick=.158,stone=.138)[g]))*dict(wood=1.16,stone=1.14,brick=1.88)[g]
+fan=B.spec(str(S),'fans')
+slots={}
+for g,order in fan['order'].items():
+ assert set(order)==set(spec['materials'][g]) and len(order)==4
+ for i in order:
+  x,y=fan['local_xy'][i]
+  slots[i]=house+X*x+Y*y+N*(spec['height']*fan['levels'][g])
+assert len(slots)==12 and (sum(slots.values(),V())/12-house).length<.000002
+
+def gather(i,p,t):
+ # In-plane counter-motions route brick around the crossing from wood.
+ # Balanced pairs preserve the mean and never change the material height.
+ u=ease(t,fan['gather_start'],fan['gather_end'])
+ side={3:-1,4:-1,7:1,9:1}.get(i,0)
+ across=(X*.5+Y*math.sqrt(.75))*fan['turn_clearance']*side
+ shown=p.lerp(slots[i],u)+across*(4*u*(1-u))
+ # Once the camera leaves, show the measured bearings for the small steps.
+ # Keep the original grouping's exact centroid and retain individual offsets.
+ target=house+centers[member[i]]
+ back=target.lerp(p,.14)
+ return shown.lerp(back,ease(t,fan['return_start'],fan['return_end']))
+
+def display_path(o,i,p,d,offset):
+ a,b=23.69+offset,25.26+offset
+ # Sample locally. Holding at the end of the split keeps the diagram still
+ # long enough for the audience to read all three groups before pullback.
+ times=range(F(23.58),F(fan['return_end'])+1)
+ points=[(0,p)]
+ for f in times:
+  t=time(f)
+  v=p+d*ease(t,a,b)
+  points.append((t,gather(i,v,t) if t>=fan['gather_start'] else v))
+ path(o,'location',points,'LINEAR')
 def animated_xyz(o,k,f):
  return V([curve(o,k,j).evaluate(f) for j in range(3)])
 def bend(n,head,straight,mount,g,ds):

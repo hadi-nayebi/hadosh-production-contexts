@@ -67,10 +67,10 @@ def dot(n,source,col,scales,vis):
 def rot(ax,d):return Matrix.Rotation(radians(d),3,ax).to_quaternion()
 cam0=V([row[3] for row in start['camera']['world'][:3]])
 def initial(t):
- turn=ease(t,15.25,18.65);low=ease(t,25.23,28.52)
+ turn=ease(t,15.03,17.58);low=ease(t,25.23,28.52)
  q=Q@rot('Z',-36*turn+6*low)@rot('X',55*turn+2*low)
  light=ease(t,.6,5.56)*(1-ease(t,7.75,11.35))
- focus=ease(t,7.6,11.24)*(1-ease(t,15.22,18.46))
+ focus=ease(t,7.6,11.24)*(1-ease(t,15.02,17.54))
  initial_distance=(cam0-house).length
  dist=interp(initial_distance,.219,turn)+.003*low
  ratio=1-1/revision["inset_zoom"]+.019*ease(t,10.48,15.25)
@@ -121,7 +121,7 @@ exec((P/'concepts07.py').read_text())
 ga,gd=G._kit();ga.setup_layers(sc)
 retime(bpy.data.actions)
 end=sc.frame_end
-sc["unit_revision"]="R2"
+sc["unit_revision"]="R3"
 sc["cue_clock"]=json.dumps(revision["design_seconds"])
 track=sc.sequence_editor_create().sequences.new_sound("07 • Stereo",str(P.parent/"audio-work"/"Unit-07.wav"),1,1)
 assert track.frame_final_duration==end

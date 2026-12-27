@@ -54,7 +54,7 @@ for f in range(1,s.frame_end+1):
    for k,h in zip(['wood','brick','stone'],[-z,0,z]):
     for i in M['materials'][k]:compare((inv@tips[i]).z,h)
    diam=(project2(tips[0])-project2(tips[2])).length
-  if f<frame(16.4):assert ob['Material ruler 1'].hide_render
+  if f<frame(15.94):assert ob['Material ruler 1'].hide_render
  for k,(a,b)in C['copy_times'].items():
   if frame(a)<=f<=frame(b):
    root=loc('Travel | '+k);v=loc('Carried tip | '+k);local=loc('Tip | small '+k)
