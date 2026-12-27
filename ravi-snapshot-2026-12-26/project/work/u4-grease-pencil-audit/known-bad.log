@@ -1,0 +1,42 @@
+plant clean layer frame class GREASEPENCIL verdict PASS want PASS ok 1
+plant opacity zero class GREASEPENCIL verdict PASS want PASS ok 1
+plant frame at doc floor class GREASEPENCIL verdict PASS want PASS ok 1
+plant no data mesh class MESH verdict PASS-NONE want PASS-NONE ok 1
+plant no data empty class EMPTY verdict PASS-NONE want PASS-NONE ok 1
+plant no data camera class CAMERA verdict PASS-NONE want PASS-NONE ok 1
+plant gp object datablock unnamed class GREASEPENCIL verdict UNRECORDED want UNRECORDED ok 1
+plant duplicate layer class GREASEPENCIL verdict NONFINITE want NONFINITE ok 1
+plant blank layer class GREASEPENCIL verdict NONFINITE want NONFINITE ok 1
+plant whitespace layer class GREASEPENCIL verdict NONFINITE want NONFINITE ok 1
+plant padded layer class GREASEPENCIL verdict NONFINITE want NONFINITE ok 1
+plant blank datablock class GREASEPENCIL verdict NONFINITE want NONFINITE ok 1
+plant duplicate frame class GREASEPENCIL verdict NONFINITE want NONFINITE ok 1
+plant nan frame class GREASEPENCIL verdict NONFINITE want NONFINITE ok 1
+plant inf frame class GREASEPENCIL verdict NONFINITE want NONFINITE ok 1
+plant bool frame class GREASEPENCIL verdict NONFINITE want NONFINITE ok 1
+plant fractional frame class GREASEPENCIL verdict NONFINITE want NONFINITE ok 1
+plant string frame class GREASEPENCIL verdict NONFINITE want NONFINITE ok 1
+plant nan opacity class GREASEPENCIL verdict NONFINITE want NONFINITE ok 1
+plant inf opacity class GREASEPENCIL verdict NONFINITE want NONFINITE ok 1
+plant bool opacity class GREASEPENCIL verdict NONFINITE want NONFINITE ok 1
+plant string opacity class GREASEPENCIL verdict NONFINITE want NONFINITE ok 1
+plant blank material class GREASEPENCIL verdict NONFINITE want NONFINITE ok 1
+plant none material class GREASEPENCIL verdict NONFINITE want NONFINITE ok 1
+plant list material class GREASEPENCIL verdict NONFINITE want NONFINITE ok 1
+plant hide int class GREASEPENCIL verdict NONFINITE want NONFINITE ok 1
+plant hide string class GREASEPENCIL verdict NONFINITE want NONFINITE ok 1
+plant lowercase blend class GREASEPENCIL verdict UNKNOWN-BLEND want UNKNOWN-BLEND ok 1
+plant plural blend class GREASEPENCIL verdict UNKNOWN-BLEND want UNKNOWN-BLEND ok 1
+plant joined blend class GREASEPENCIL verdict UNKNOWN-BLEND want UNKNOWN-BLEND ok 1
+plant list blend class GREASEPENCIL verdict UNKNOWN-BLEND want UNKNOWN-BLEND ok 1
+plant frame past doc ceiling class GREASEPENCIL verdict FAIL-RANGE want FAIL-RANGE ok 1
+plant frame below doc floor class GREASEPENCIL verdict FAIL-RANGE want FAIL-RANGE ok 1
+plant opacity above one class GREASEPENCIL verdict FAIL-RANGE want FAIL-RANGE ok 1
+plant opacity below zero class GREASEPENCIL verdict FAIL-RANGE want FAIL-RANGE ok 1
+plant legacy gpencil kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant plural owner kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant lowercase owner kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant joined owner kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant unhashable owner kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant absent on unknown kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+KNOWN-BAD PASS plants 41 bad 0

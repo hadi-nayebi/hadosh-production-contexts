@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/work/u4-gen-inputs/validate_decisions.py", line 27, in <module>
+    doc = json.load(open(sys.argv[1]))
+                    ^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'work/u4-gen-inputs-2/nonexistent.json'

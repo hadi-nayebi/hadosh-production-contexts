@@ -1,0 +1,9 @@
+copy_diff_items [('houseboat', {'shaft': 'Map | houseboat | line', 'head': 'Map | houseboat | line'}, {'shaft': 'Map | houseboat | line | glow C6', 'head': 'Map | houseboat | line | glow C6'})]
+filled_unbuilt_materials {}
+filled_scoped_look_params 553 houseboat_glow_params 6
+known_bad_unfilled_unbuilt {'Map | houseboat | line | glow C6': 'material owner with no user in the chunk (no layout/arrow/leader user)'} scoped_look 547 glow 0
+known_bad_unfilled CAUGHT
+known_bad_shaft_only CAUGHT (head)
+known_bad_head_only CAUGHT (shaft)
+live_unchanged True {'arrows.json': 'e5dcc6e02cf2de38ad2045ff6e46252c8993daf1b43a3f4579528e3bb5bffe0c', 'look.json': 'c6a5155ef99cb8505e76d5d8458dca13cb28fdb6b980791c88f996a920b8c80b'}
+FILL_PROOF PASS

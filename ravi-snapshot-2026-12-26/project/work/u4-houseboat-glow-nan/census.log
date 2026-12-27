@@ -1,0 +1,56 @@
+unit4-build/dump-gen-c02 gen frames [651, 1328] channels 936 look_channels 566
+ look_nan_or_inf_channels 6
+   look|Map | houseboat | line | glow C6|Body|0|0 (678, 0)
+   look|Map | houseboat | line | glow C6|Body|0|1 (678, 0)
+   look|Map | houseboat | line | glow C6|Body|0|2 (678, 0)
+   look|Map | houseboat | line | glow C6|Bounce|0|0 (678, 0)
+   look|Map | houseboat | line | glow C6|Bounce|0|1 (678, 0)
+   look|Map | houseboat | line | glow C6|Bounce|0|2 (678, 0)
+ all_channels_all_nan 6 partial_nan 0
+unit4-build/dump-gen-c02 v3 frames [1, 1962] channels 1016 look_channels 537
+ look_nan_or_inf_channels 0
+ all_channels_all_nan 0 partial_nan 10
+   partial B001 | LLM#2|body_hash 98
+   partial B007 | Google#2|body_hash 98
+   partial Echo | opening#2|bevel_start 98
+   partial Echo | opening#2|bevel_end 98
+   partial Echo | fork#2|bevel_start 98
+   partial Echo | fork#2|bevel_end 98
+   partial Echo | fork.001#2|bevel_start 98
+   partial Echo | fork.001#2|bevel_end 98
+   partial Echo | junction#2|bevel_start 98
+   partial Echo | junction#2|bevel_end 98
+unit4-build/dump-gen-c01 gen frames [1, 710] channels 939 look_channels 569
+ look_nan_or_inf_channels 6
+   look|Map | houseboat | line | glow C6|Body|0|0 (710, 0)
+   look|Map | houseboat | line | glow C6|Body|0|1 (710, 0)
+   look|Map | houseboat | line | glow C6|Body|0|2 (710, 0)
+   look|Map | houseboat | line | glow C6|Bounce|0|0 (710, 0)
+   look|Map | houseboat | line | glow C6|Bounce|0|1 (710, 0)
+   look|Map | houseboat | line | glow C6|Bounce|0|2 (710, 0)
+ all_channels_all_nan 6 partial_nan 0
+unit4-build/dump-gen-c01 v3 frames [1, 1962] channels 1016 look_channels 537
+ look_nan_or_inf_channels 0
+ all_channels_all_nan 0 partial_nan 10
+   partial B001 | LLM#2|body_hash 98
+   partial B007 | Google#2|body_hash 98
+   partial Echo | opening#2|bevel_start 98
+   partial Echo | opening#2|bevel_end 98
+   partial Echo | fork#2|bevel_start 98
+   partial Echo | fork#2|bevel_end 98
+   partial Echo | fork.001#2|bevel_start 98
+   partial Echo | fork.001#2|bevel_end 98
+   partial Echo | junction#2|bevel_start 98
+   partial Echo | junction#2|bevel_end 98
+spec_params 553 replaced_by Counter({'None': 553})
+spec_unique_props 553 dup_props []
+spec_nonfinite_key_values 0 []
+dump_look 566 spec_names 553
+in_dump_not_spec ['look|obj-prop|B039 | Fine leader canoe|["sz_fade"]|0', 'look|obj-prop|B039 | Fine leader carrack|["sz_fade"]|0', 'look|obj-prop|B039 | Fine leader coracle|["sz_fade"]|0', 'look|obj-prop|B039 | Fine leader cutter|["sz_fade"]|0', 'look|obj-prop|B039 | Fine leader galleon|["sz_fade"]|0', 'look|obj-prop|B039 | Fine leader houseboat|["sz_fade"]|0', 'look|obj-prop|B039 | Fine leader hovercraft|["sz_fade"]|0', 'look|obj-prop|B039 | Fine leader kayak|["sz_fade"]|0', 'look|obj-prop|B039 | Fine leader longship|["sz_fade"]|0', 'look|obj-prop|B039 | Fine leader runabout|["sz_fade"]|0', 'look|obj-prop|B039 | Fine leader speedboat|["sz_fade"]|0', 'look|obj-prop|B039 | Fine leader trireme|["sz_fade"]|0', 'look|obj-prop|B039 | Fine leader yacht|["sz_fade"]|0']
+in_spec_not_dump []
+dump_look_dupes []
+Map | houseboat | line nodes["Body"].inputs[0].default_value [(1080.0, 0.2346)]
+Map | houseboat | line nodes["Bounce"].inputs[0].default_value [(1080.0, 0.2346)]
+Map | houseboat | line | glow C6 nodes["Body"].inputs[0].default_value [(1080.0, 0.2346)]
+Map | houseboat | line | glow C6 nodes["Bounce"].inputs[0].default_value [(1059.0, 0.2346), (1060.0, 0.2346), (1061.0, 0.6668), (1062.0, 1.6177), (1063.0, 2.5686), (1064.0, 3.0008), (1065.0, 3.0008), (1066.0, 3.0008), (1067.0, 2.7959), (1068.0, 2.2836), (1069.0, 1.6177), (1070.0, 0.9517), (1071.0, 0.4395), (1072.0, 0.2346), (1073.0, 0.2346), (1080.0, 0.2346)]
+sz_fade_channels 13

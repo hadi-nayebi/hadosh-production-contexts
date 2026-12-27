@@ -1,0 +1,18 @@
+u4 owner_kinds CAMERA 1 CURVE 49 EMPTY 201 FONT 102 LIGHT 1 MESH 1022 count_outside 0
+u4 field_synonyms claimed_grease_pencils 0 claimed_grease_pencil 0 count_outside 0 
+u4 top_level_keys 16 actions blender collections counts file fonts frames images libraries materials node_groups objects scene sequencer texts world
+u4 counts_keys 13 actions cameras collections curves fonts images libraries lights materials meshes node_groups objects texts
+u4 source 1376 judged 1376 named_unjudged 0 difference 0
+u4 verdicts PASS-NONE 1376
+u4 grease_pencil_objects 0 datablocks_recorded 0 materials 224
+u4 modifiers BEVEL 253 WEIGHTED_NORMAL 253 grease_pencil_modifiers 0 objects_with_modifiers 253
+u4 extractor_grease_reads 0 extractor_gpencil_reads 0 extractor_GREASEPENCIL_reads 1
+reference_u3_source owner_kinds CAMERA 1 CURVE 49 EMPTY 271 FONT 91 LIGHT 1 MESH 1218 count_outside 0
+reference_u3_source field_synonyms claimed_grease_pencils 0 claimed_grease_pencil 0 count_outside 0 
+reference_u3_source top_level_keys 16 actions blender collections counts file fonts frames images libraries materials node_groups objects scene sequencer texts world
+reference_u3_source counts_keys 13 actions cameras collections curves fonts images libraries lights materials meshes node_groups objects texts
+reference_u3_source source 1631 judged 1631 named_unjudged 0 difference 0
+reference_u3_source verdicts PASS-NONE 1631
+reference_u3_source grease_pencil_objects 0 datablocks_recorded 0 materials 377
+reference_u3_source modifiers BEVEL 253 WEIGHTED_NORMAL 253 grease_pencil_modifiers 0 objects_with_modifiers 253
+grease_pencil_csv_rows 1376

@@ -1,0 +1,158 @@
+{
+ "jobs": [
+  {
+   "id": "U4-GEN-INPUTS-2",
+   "status": "code-done",
+   "code_done_at": "2026-12-26T14:12:33-05:00",
+   "outputs": [
+    "unit4-build/GEN-INPUTS-DECISIONS.md",
+    "unit4-build/gen-inputs-decisions.json",
+    "unit4-build/assets/groups.json",
+    "work/u4-gen-inputs-2/README.md",
+    "work/u4-gen-inputs-2/cut_jump.py",
+    "work/u4-gen-inputs-2/movers.py",
+    "work/u4-gen-inputs-2/measure_pause.py",
+    "work/u4-gen-inputs-2/retime_plan.py",
+    "work/u4-gen-inputs-2/retime_plan.log"
+   ],
+   "notes": "GEN edit list [[119,-9],[1290,-3]] (new 1962-basis only); unit 1950 f; chunks retimed C1 1-671 C2 672-1286 C3 1287-1950. PA-1 window not strictly still in v3 (min jump 1.06 px / 1% scale at P=119); GEN dump re-proves or re-picks P. PA-3 measured 1.70 s -> -3 f at 1290 (strictly still). Z = B036 | Speed axis, kit z_axis false.",
+   "code_done": {
+    "derived": [
+     {
+      "claim": "validator items 116 C1 84 C2 14 C3 18 taste 4 PASS problems 0",
+      "source": "unit4-build/gen-inputs-decisions.json items",
+      "basis": "all 116 decision rows",
+      "cwd": "PROJ",
+      "command": "python3 work/u4-gen-inputs/validate_decisions.py unit4-build/gen-inputs-decisions.json",
+      "log": "/home/hatch/workspace/projects/section-zero-blender/work/u4-gen-inputs-2/validate.log"
+     },
+     {
+      "claim": "gap 1.70 s at -38 dBFS (offset 42.47 s, onset 44.17 s); gap 1.59 s at -40 dBFS",
+      "source": "unit4-ravi-v2/work/audio/u4-v2-voice.wav 10 ms RMS windows",
+      "basis": "PA-3 pause B044 to B045, silence gap containing 43.3 s; the -40 dBFS offset sits on an isolated click",
+      "cwd": "PROJ",
+      "command": "python3 work/u4-gen-inputs-2/measure_pause.py 43.3",
+      "log": "/home/hatch/workspace/projects/section-zero-blender/work/u4-gen-inputs-2/pa3-measure.log"
+     },
+     {
+      "claim": "PA-1 P=119 drop 120-128: nongrid max_px 1.06, cam 0, flips 0",
+      "source": "unit4-build/dump v3.mw/col/pres.f32 kept frames 119 and 129",
+      "basis": "candidate P 96-133, visible objects, speed-grid members apart",
+      "cwd": "PROJ",
+      "command": "python3 work/u4-gen-inputs-2/cut_jump.py 96 133",
+      "log": "/home/hatch/workspace/projects/section-zero-blender/work/u4-gen-inputs-2/cut_jump.log"
+     },
+     {
+      "claim": "PA-3 P=1290 drop 1291-1293: nongrid max_px 0.00, f1291-f1294 movers 0",
+      "source": "unit4-build/dump v3",
+      "basis": "candidate P 1277-1321 n=3",
+      "cwd": "PROJ",
+      "command": "python3 work/u4-gen-inputs-2/cut_jump.py 1277 1321 --n 3",
+      "log": "/home/hatch/workspace/projects/section-zero-blender/work/u4-gen-inputs-2/cut_jump-pa3.log"
+     },
+     {
+      "claim": "rev census count_outside 0",
+      "source": "unit4-build/gen-inputs-decisions.json apply fields",
+      "basis": "rows naming a retime/edit list",
+      "cwd": "PROJ",
+      "command": "python3 work/rev-u4-gen-inputs/census.py",
+      "log": "/home/hatch/workspace/projects/section-zero-blender/work/u4-gen-inputs-2/rev-census-after.log"
+     }
+    ],
+    "hostile": [
+     {
+      "shape": "planted 0.05 u move on visible non-grid object inside the cut",
+      "result": "refused by name: planted move on Porcelain pin.089 reported as the non-grid jump (max_px 10.96, P=115..124) in cut_jump-known-bad.log"
+     },
+     {
+      "shape": "malformed decisions file (missing decision, taste without question, duplicate id)",
+      "result": "refused by name: REFUSED SO-1 missing-decision / SO-5 taste-without-question / SO-6 duplicate-id (hostile-bad.log)"
+     },
+     {
+      "shape": "missing input",
+      "result": "refused by name: FileNotFoundError nonexistent.json (hostile-missing.log)"
+     }
+    ]
+   },
+   "prose_count_evidence": {
+    "files": [
+     {
+      "path": "work/u4-gen-inputs-2/README.md",
+      "cwd": "PROJ",
+      "logs": [
+       "work/u4-gen-inputs-2/retime_plan.log",
+       "work/u4-gen-inputs-2/retime_plan-known-bad.log",
+       "work/u4-gen-inputs-2/cut_jump.log",
+       "work/u4-gen-inputs-2/cut_jump-known-bad.log",
+       "work/u4-gen-inputs-2/cut_jump-pa3.log",
+       "work/u4-gen-inputs-2/pa1-movers.log",
+       "work/u4-gen-inputs-2/pa3-still.log",
+       "work/u4-gen-inputs-2/pa1-measure.log",
+       "work/u4-gen-inputs-2/pa3-measure.log",
+       "work/u4-gen-inputs-2/validate.log",
+       "work/u4-gen-inputs-2/rev-census-after.log"
+      ],
+      "exempt": [
+       {
+        "token": "P=115..124",
+        "reason": "range of candidate cut points covered by the planted-move run (log prints each P=115..P=124 line)"
+       },
+       {
+        "token": "1.60",
+        "reason": "target pause length: researched 1.6 s rhetorical-question bound (section_zero_standards), not a measurement"
+       },
+       {
+        "token": "43.3",
+        "reason": "command argument (probe time inside the B044->B045 silence), not a derived count"
+       }
+      ]
+     }
+    ]
+   },
+   "census_evidence": {
+    "censuses": [
+     {
+      "source": "every decision row in unit4-build/gen-inputs-decisions.json (items)",
+      "source_count": 116,
+      "judged_count": 116,
+      "named_unjudged_count": 0,
+      "unjudged_reasons": [],
+      "command": "python3 work/u4-gen-inputs/validate_decisions.py unit4-build/gen-inputs-decisions.json",
+      "cwd": "PROJ",
+      "log": "work/u4-gen-inputs-2/validate.log"
+     }
+    ]
+   }
+  },
+  {
+   "id": "REV-U4-GEN-INPUTS-2",
+   "kind": "video",
+   "type": "review",
+   "unit": "U4",
+   "request": "H148",
+   "title": "Review U4-GEN-INPUTS-2 redo (PA-1/PA-3/U4-47/MU/Z-AXIS rows)",
+   "status": "scheduled",
+   "est_min": 6,
+   "created": "2026-12-26T14:12:33-05:00",
+   "depends_on": [
+    "U4-GEN-INPUTS-2"
+   ],
+   "reviews": [
+    "U4-GEN-INPUTS-2"
+   ],
+   "skills": [
+    "~/workspace/custom-skills/worker_review/SKILL.md",
+    "~/workspace/custom-skills/section_zero_standards/SKILL.md",
+    "~/workspace/custom-skills/section_zero_unit_upgrade/SKILL.md"
+   ],
+   "task": "Fresh review of U4-GEN-INPUTS-2 (work/u4-gen-inputs-2/README.md) against REV-U4-GEN-INPUTS must-fix 1 and 2 and coordinator Z decision 14:05: PA-1 route executable (no scene_props; compare on 1962; retime copy; voice/bed/sound.json; chunk ranges), P=119 choice and its honest stillness limit (re-run cut_jump.py/movers.py on v3), PA-3 1.70 s measurement (measure_pause.py, click at 42.57 s) and P=1290 window, U4-47 no-edit, edit list new-basis only, Z-AXIS row + groups.json notes[0]. Must-fix vs archive. Read-only.",
+   "claim_proof": {
+    "scope": "single",
+    "boundary": "rows PA-1, PA-3, MU, U4-47, Z-AXIS in unit4-build/gen-inputs-decisions.json + groups.json notes[0]; out of scope: other 111 rows, spec fill, Blender",
+    "reference": "REV-U4-GEN-INPUTS README must-fix 1/2; v3 dump; u4-v2-voice.wav; kit/retime_scene.py order_from_pauses",
+    "known_bad": "before/ copies of the pre-redo rows (scene_props retime, f1685 +28 in edit list, ~f1274) must be refused; cut_jump.py --plant must be caught",
+    "live_shape": "items 116, validator PASS, edit list [[119,-9],[1290,-3]], unit 1950 f"
+   }
+  }
+ ]
+}

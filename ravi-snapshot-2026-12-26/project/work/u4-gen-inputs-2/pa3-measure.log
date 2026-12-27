@@ -1,0 +1,11 @@
+sr 48000 ch 2 samples 3139200 = 65.400 s = 1962.0 frames; peak -2.21 dBFS; floor (p5 of windows) -240.0 dBFS
+ -55 dBFS: offset 42.59 s (f1277.7)  onset 44.17 s (f1325.1)  gap 1.58 s
+ -50 dBFS: offset 42.58 s (f1277.4)  onset 44.17 s (f1325.1)  gap 1.59 s
+ -45 dBFS: offset 42.58 s (f1277.4)  onset 44.17 s (f1325.1)  gap 1.59 s
+ -40 dBFS: offset 42.58 s (f1277.4)  onset 44.17 s (f1325.1)  gap 1.59 s
+ -38 dBFS: offset 42.47 s (f1274.1)  onset 44.17 s (f1325.1)  gap 1.70 s
+ -35 dBFS: offset 42.46 s (f1273.8)  onset 44.17 s (f1325.1)  gap 1.71 s
+ -30 dBFS: offset 42.46 s (f1273.8)  onset 44.18 s (f1325.4)  gap 1.72 s
+sr 48000 ch 2 samples 3139200 = 65.400 s = 1962.0 frames; peak -2.21 dBFS; floor (p5 of windows) -240.0 dBFS
+samples 2064000-2068800 (43.000-43.100 s): max |x| -240.0 dBFS, rms -240.0 dBFS
+nearest speech window > -40 dBFS: ends 42.580 s, starts 44.170 s; margins 0.420 s / 1.070 s
