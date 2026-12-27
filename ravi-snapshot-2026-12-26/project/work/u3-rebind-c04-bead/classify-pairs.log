@@ -1,0 +1,29 @@
+cpulock: normal waited 24.0s
+gate structured pairs: failing 19 flagged 5
+covers 12 points 24 pairs judged 276
+B Rim | houseboat vs Head | coracle overlap [2565] speeds ['70.5'] settled-late 186.1
+B Rim | houseboat vs Map pin | canoe overlap [2564] speeds ['66.2'] settled-late 256.4
+B Rim | houseboat vs Map pin | coracle overlap [2565] speeds ['70.5'] settled-late 205.3
+B Rim | houseboat vs Map pin | kayak overlap [2564] speeds ['66.2'] settled-late 276.2
+B Rim | hovercraft vs Head | hovercraft overlap [2557] speeds ['82.8'] settled-late 118.7
+B Rim | hovercraft vs Head | kayak overlap [2552] speeds ['86.3'] settled-late 528.3
+B Rim | hovercraft vs Head | longship overlap [2552] speeds ['86.3'] settled-late 483.5
+B Rim | hovercraft vs Head | yacht overlap [2556] speeds ['88.2'] settled-late 143.8
+B Rim | hovercraft vs Map pin | canoe overlap [2552] speeds ['86.3'] settled-late 570.7
+B Rim | hovercraft vs Map pin | kayak overlap [2552] speeds ['86.3'] settled-late 569.4
+B Rim | hovercraft vs Map pin | longship overlap [2551, 2552] speeds ['79.5', '86.3'] settled-late 526.0
+B Rim | speedboat vs Head | hovercraft overlap [2578] speeds ['70.6'] settled-late 52.0
+B Rim | speedboat vs Head | longship overlap [2573] speeds ['73.5'] settled-late 354.6
+B Rim | speedboat vs Head | speedboat overlap [2577] speeds ['74.8'] settled-late 95.7
+B Rim | speedboat vs Head | trireme overlap [2573] speeds ['73.5'] settled-late 314.5
+B Rim | speedboat vs Head | yacht overlap [2577] speeds ['74.8'] settled-late 78.4
+B Rim | speedboat vs Map pin | hovercraft overlap [2583, 2584] speeds ['2.7', '0.0'] settled-late 21.2
+B Rim | speedboat vs Map pin | kayak overlap [2573] speeds ['73.5'] settled-late 433.0
+B Rim | speedboat vs Map pin | longship overlap [2572, 2573] speeds ['68.1', '73.5'] settled-late 397.8
+C Rim | houseboat vs Head | canoe worst moving 1.2 f2564
+C Rim | hovercraft vs Head | trireme worst moving 0.7 f2552
+C Rim | hovercraft vs Map pin | yacht worst moving 1.2 f2557
+C Rim | speedboat vs Head | houseboat worst moving 7.4 f2577
+C Rim | speedboat vs Head | kayak worst moving 5.6 f2573
+pairs: 19 class B + 5 class C, class A 0, class D 0
+wrote /home/hatch/workspace/projects/section-zero-blender/work/u3-rebind-c04-bead/pairs.json

@@ -1,0 +1,45 @@
+pin keys ['args', 'dump_dir', 'gen_label', 'inputs_sha256', 'note', 'pinned_at', 'pinned_by', 'proof_job', 'ref_files_sha256', 'ref_label', 'ref_source_sha256', 'script', 'script_sha256', 'unit']
+pin script stale: True unit3-build/compare_gen_u3.py
+{
+ "args": [
+  "{dump_dir}",
+  "--gen",
+  "{gen}",
+  "--ref",
+  "{ref}",
+  "--out",
+  "{out}"
+ ],
+ "dump_dir": "unit3-build/dump-gen-c03",
+ "gen_label": "gen",
+ "inputs_sha256": {
+  "unit3-build/spec/arrows.json": "85aea458ce4e48c90a0e4489f8081ad6923dba4197af58d6a641ae308cd3f977",
+  "unit3-build/spec/boats_map.json": "909664eff141c2d1f286f49f72994f6fc6fc393de251c29b15fc053f531a2135",
+  "unit3-build/spec/intended-differences.json": "ac13f071d3e995396c516cd4e848ab14ce56b4288594b6136643f4f3c2a7fbd2",
+  "unit3-build/spec/leaders.json": "8722c664ea1747411a5004095a498d24e1248febab332ed12f1a1a8857dce878",
+  "unit3-build/spec/sets.json": "9b1c11a79ab4cbdb9b19872f67b807794229d0b8ffe5962a8f7c66d9d3dbc715"
+ },
+ "note": "boat shaft/head axis judged vs v6 axis (heading episodes); re-pin after compare edit",
+ "pinned_at": "2026-12-26T04:18:55-05:00",
+ "pinned_by": "U3-COMPARE-EPISODE-AXIS",
+ "proof_job": "U3-COMPARE",
+ "ref_label": "v6",
+ "ref_source_sha256": "a61a5be80de42cdcf7fe87afacce37402bce094fe0b8551ccb2f9c2fd44a3c7a",
+ "script": "unit3-build/compare_gen_u3.py",
+ "script_sha256": "daad52b48402e43628ec51ccfbc392a384f76c85e896e2c8d9ee39c3a5672db7",
+ "unit": "u3"
+}
+manifest blend 1549bdb509424a9d3c3c83d42fa2540dcaa8ba4c384ce04da238ad274dcb7563 live 1549bdb509424a9d3c3c83d42fa2540dcaa8ba4c384ce04da238ad274dcb7563
+dump-gen-c03 files ['v6.ch.f32', 'v6.col.f32', 'v6.json', 'v6.mw.f32', 'v6.pres.u8', 'gen.mw.f32', 'gen.col.f32', 'gen.pres.u8', 'gen.ch.f32', 'gen.json']
+v6.json {'frames': [1, 4084], 'sha256_before': 'a61a5be80de42cdcf7fe87afacce37402bce094fe0b8551ccb2f9c2fd44a3c7a', 'sha256_after': 'a61a5be80de42cdcf7fe87afacce37402bce094fe0b8551ccb2f9c2fd44a3c7a', 'label': 'v6'}
+gen.json {'frames': [1273, 2218], 'sha256_before': '1549bdb509424a9d3c3c83d42fa2540dcaa8ba4c384ce04da238ad274dcb7563', 'sha256_after': '1549bdb509424a9d3c3c83d42fa2540dcaa8ba4c384ce04da238ad274dcb7563', 'label': 'gen'}
+manifest keys ['blend', 'blend_sha256', 'chunk', 'end', 'inputs', 'percent', 'samples', 'start', 'step', 'unit']
+/blend_sha256 1549bdb50942
+/inputs[0]/sha256 b15d944b81b7
+/inputs[1]/sha256 dd98dc889759
+/inputs[2]/sha256 fb2937dfceec
+/inputs[3]/sha256 d778f7bafb9c
+/inputs[4]/sha256 9ff17a118c6b
+/inputs[5]/sha256 ec7ac065122f
+/inputs[6]/sha256 22a5d50d61e9
+live u3_props a81f68daadf0149db63a35d8d5da164a35b4e8a78d2ede2d91b76eadf2f77842
