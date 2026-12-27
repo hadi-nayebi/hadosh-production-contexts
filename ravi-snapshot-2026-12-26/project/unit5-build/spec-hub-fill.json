@@ -1,0 +1,19 @@
+{
+ "job": "U5-SPEC-EXTRACT",
+ "hubs": {
+  "Hub | local": [
+   3.792702221,
+   2.224240564,
+   1.026971817
+  ],
+  "Hub | distant": [
+   4.383331547,
+   2.81486989,
+   0.436342491
+  ]
+ },
+ "why": {
+  "Hub | local": "O = least-squares meeting point of the three v7 axis rod lines (line error 1.67e-08), fixed by the F1 rotation about O",
+  "Hub | distant": "F3 equal-angle: FAR = O - 1.023 * d4, d4 = (-1,-1,1)/sqrt3 in the film frame (FINDINGS F3)"
+ }
+}

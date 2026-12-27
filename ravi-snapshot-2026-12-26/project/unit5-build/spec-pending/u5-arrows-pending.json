@@ -1,0 +1,66 @@
+{
+ "_status": "FILLED U5-ARCS-DASHES Dec 26 2026 into spec/arrows.json (arcs/dashes/glow_runs/mean_arrow/axis_dashes) by unit5-build/extract_arcs_u5.py; this file stays as the declaration record, NOT LOADED by build_unit",
+ "layer": "arrows",
+ "kit": "kit/arrow_layer.py (arcs/dashes: U5-ARCS-DASHES)",
+ "arcs": "built: spec/arrows.json arcs.items (13 quadratic-Bezier GN curves FAR->control->tip, bend GEN 1816-1840)",
+ "dashes": {
+  "straight": {
+   "frames": [
+    1715,
+    1942
+   ],
+   "sets": [
+    "FAR -> tip | canoe",
+    "FAR -> tip | carrack",
+    "FAR -> tip | coracle",
+    "FAR -> tip | cutter",
+    "FAR -> tip | galleon",
+    "FAR -> tip | houseboat",
+    "FAR -> tip | hovercraft",
+    "FAR -> tip | kayak",
+    "FAR -> tip | longship",
+    "FAR -> tip | runabout",
+    "FAR -> tip | speedboat",
+    "FAR -> tip | trireme",
+    "FAR -> tip | yacht"
+   ],
+   "method": "FA-J32 GN screen-constant dashes"
+  },
+  "landed_axes": {
+   "frames": [
+    3219,
+    3380
+   ],
+   "half_axes": 6,
+   "length": "1.5 x L",
+   "px": [
+    20,
+    16
+   ]
+  },
+  "glow_runs": {
+   "objects": [
+    "Glow run | canoe",
+    "Glow run | carrack",
+    "Glow run | coracle",
+    "Glow run | cutter",
+    "Glow run | galleon",
+    "Glow run | houseboat",
+    "Glow run | hovercraft",
+    "Glow run | kayak",
+    "Glow run | longship",
+    "Glow run | runabout",
+    "Glow run | speedboat",
+    "Glow run | trireme",
+    "Glow run | yacht"
+   ],
+   "how": "kept, re-keyed onto FAR -> tip (not dashes)"
+  },
+  "owner": "built: spec/arrows.json dashes + axis_dashes (FA-J32 GN screen-constant, kit/arrow_layer.py)"
+ },
+ "known_bad": [
+  "a tail off its hub by more than 1e-4 u",
+  "a Z spindle drawn before GEN 393",
+  "a dash set with screen dash length varying"
+ ]
+}

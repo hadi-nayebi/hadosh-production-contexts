@@ -1,0 +1,107 @@
+{
+ "_status": "filled U5-SPEC-EXTRACT Dec 26 2026 from accepted v7 dump (CHECK_DUMP v7 PASS, 3236 f -> GEN 3380 f); owned TODO rows name their job",
+ "_source": "U5-AUDIO Dec 26 2026: written by unit5-build/build_u5_audio.py (proof unit5-build/proof/u5-audio.json, verdict PASS)",
+ "layer": 7,
+ "strips": [],
+ "mix": {
+  "built_by": "unit5-build/build_u5_audio.py",
+  "frames": 3380,
+  "samples": 5408000,
+  "voice": "/home/hatch/workspace/projects/section-zero-blender/unit5-build/audio/u5-gen-voice.wav",
+  "voice_sha256": "a10024e06300a7940ef56736a28563e01a8879cdfa7c462f908fd2f6537b489b",
+  "voice_source": "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/work/audio/u5-v7A-voice.wav (v7A, 3236 f) + 17 room-tone inserts from work/u5-gen-inputs/retime.json",
+  "line_take": "A",
+  "line_take_flag": "HADI'S CALL: the added line in B053.1 is take A (build-recommended: 'That way, every arrow carries the long part they all have in common.'); B/C remain his pick after watching (U5-ABC-REBUILD).",
+  "score": "/home/hatch/workspace/projects/section-zero-blender/unit5-build/audio/u5-gen-music-bed.wav",
+  "score_sha256": "4608e622eaf2edf78954fa221af9379fdbdfabfd61ddb045a3ce5069558b8876",
+  "score_offset": 0,
+  "gain": 1.0,
+  "end_fade": "none (bed is exactly unit length)",
+  "music_run": {
+   "recording": "clean-music/src/workshop-score.f32.wav",
+   "in_sample": 2849864,
+   "out_sample": 8257864,
+   "end_extension_samples": 230400,
+   "restart_xfade_from_sample": 11694735,
+   "restart_xfade_from": "Unit 4 run end, unit4-build/audio/u4-gen-retimed.json"
+  },
+  "pauses": [],
+  "pauses_note": "empty on purpose: the voice and envelope are already retimed by the 17 inserts; a pause map here would retime them twice",
+  "retime_edits_applied": [
+   [
+    60,
+    31
+   ],
+   [
+    407,
+    5
+   ],
+   [
+    539,
+    2
+   ],
+   [
+    620,
+    12
+   ],
+   [
+    941,
+    1
+   ],
+   [
+    1007,
+    9
+   ],
+   [
+    1286,
+    6
+   ],
+   [
+    1530,
+    5
+   ],
+   [
+    2420,
+    10
+   ],
+   [
+    2531,
+    8
+   ],
+   [
+    2579,
+    5
+   ],
+   [
+    2614,
+    9
+   ],
+   [
+    2686,
+    2
+   ],
+   [
+    2742,
+    11
+   ],
+   [
+    2792,
+    9
+   ],
+   [
+    2834,
+    12
+   ],
+   [
+    2920,
+    7
+   ]
+  ],
+  "shutter": [],
+  "effects_note": "none in Unit 5 (no photo is taken on screen); effects would be their own strips, never in the bed",
+  "mix_wav": "/home/hatch/workspace/projects/section-zero-blender/unit5-build/audio/u5-gen.wav",
+  "mix_sha256": "a58256758a253d5e2b9019f7eabdf9c50ced9ac45789af96997e50795aa4a9aa",
+  "proof": "unit5-build/proof/u5-audio.json",
+  "next_unit_in_sample": 8257864
+ }
+}

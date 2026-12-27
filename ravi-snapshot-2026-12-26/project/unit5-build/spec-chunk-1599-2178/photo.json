@@ -1,0 +1,64 @@
+{
+ "_status": "filled U5-PHOTO-REEXPOSE Dec 26 2026 (was: filled U5-SPEC-EXTRACT Dec 26 2026 from accepted v7 dump (CHECK_DUMP v7 PASS, 3236 f -> GEN 3380 f); owned TODO rows name their job)",
+ "apply": "each prints[] entry minus name/gen_frames is one kit/photo_apply.py spec (validate_spec passes); source_blend binds the exposure manifest to the unit blend it was shot from (Hadi 18:28 Dec 26: photo missing in Unit 5 - prints were never applied); as-is builds apply via work/u4-asis/build_asis.py after save",
+ "prints": [
+  {
+   "name": "Memory 01 (B033 print)",
+   "_note": "Memory 01 (B033 print) = the Unit 3 GEN re-exposure (U3-PHOTO-REEXPOSE-2, reviewed right way; Unit 3 locked 15:21 Dec 26 2026). Same picture Unit 3 shows.",
+   "material": "Print / B033-exposure.png",
+   "surfaces": [
+    "Memory 01 • the tray"
+   ],
+   "capture_frame": 2966,
+   "capture_source": "Unit 3 GEN unit3-build/Picture-03-GEN-c05.blend, derive_capture_frame on v6 shutter motion (manifest work/u3-photo-reexpose/manifest.json)",
+   "exposure_dir": "work/u3-photo-reexpose",
+   "manifest": "manifest.json",
+   "images": {
+    "draft": "B033-exposure-draft.png",
+    "final": "B033-exposure-final.png"
+   },
+   "resolutions": {
+    "draft": [
+     512,
+     288
+    ],
+    "final": [
+     1280,
+     720
+    ]
+   },
+   "source_blend": "unit3-build/Picture-03-GEN-c05.blend"
+  },
+  {
+   "name": "Memory 02 (B040 print)",
+   "gen_frames": [
+    574,
+    756
+   ],
+   "_note": "Memory 02 (B040 print) = re-exposed from Unit 4 GEN C1 build (U5-PHOTO-REEXPOSE, Dec 26 2026); LANGUAGE MODELS sign visible (289/303 sign vertices unoccluded, 8/8 bbox corners in frame). Unit 4 capture frame 697 on the 1962-frame build = 688 on the retimed 1950-frame Unit 4. Re-expose again if the Unit 4 picture at that instant changes before lock.",
+   "material": "Print / B040-exposure.png",
+   "surfaces": [
+    "Memory 02 • speed"
+   ],
+   "capture_frame": 697,
+   "capture_source": "Unit 4 GEN unit4-build/Picture-04-GEN-c01.blend sha eb1a4de36cb5, derive_capture_frame on its own evaluated dump unit4-build/dump-gen-c01/gen (manifest work/u5-photo-reexpose/manifest-B040.json)",
+   "exposure_dir": "work/u5-photo-reexpose",
+   "manifest": "manifest-B040.json",
+   "images": {
+    "draft": "B040-exposure-draft.png",
+    "final": "B040-exposure-final.png"
+   },
+   "resolutions": {
+    "draft": [
+     512,
+     288
+    ],
+    "final": [
+     1280,
+     720
+    ]
+   },
+   "source_blend": "unit4-build/Picture-04-GEN-c01.blend"
+  }
+ ]
+}

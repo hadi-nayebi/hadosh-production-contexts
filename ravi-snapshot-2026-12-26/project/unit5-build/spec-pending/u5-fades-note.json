@@ -1,0 +1,10 @@
+{
+ "_status": "NOT LOADED by build_unit: filled U5-SPEC-EXTRACT Dec 26 2026 from accepted v7 dump (CHECK_DUMP v7 PASS, 3236 f -> GEN 3380 f); owned TODO rows name their job",
+ "no_gen_fade": [
+  {
+   "what": "photo / overlay fades (F13)",
+   "objects": [],
+   "reason": "carried by object-colour alpha keys in anim.json (Object Info alpha -> transparency mix), the v7 method, one material route"
+  }
+ ]
+}

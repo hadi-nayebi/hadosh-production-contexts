@@ -1,0 +1,78 @@
+{
+ "_status": "filled U5-SPEC-EXTRACT Dec 26 2026 from accepted v7 dump (CHECK_DUMP v7 PASS, 3236 f -> GEN 3380 f); owned TODO rows name their job",
+ "order": [
+  "render",
+  "sets",
+  "assets",
+  "arrows",
+  "layout",
+  "anim",
+  "look",
+  "camera",
+  "sound",
+  "u5-hide-render",
+  "photo",
+  "intended-differences"
+ ],
+ "reference": {
+  "blend": "unit5-build/ref/u5-v7-build-ref.blend",
+  "sha256": "a7a5befe96f026cbc679d2b15d8162eaad75a566bf7f56b7c10139fecc625a7b",
+  "watched": "unit5-ravi-v2/project/Direction-05-Ravi-v7-land.blend"
+ },
+ "inputs": {
+  "unit5-build/dump/dump-v7.json": "79a5547d17e71a056f20c177e02002480ad42c44bf5860ea122d8a8859b157c3",
+  "unit5-build/dump/v7.json": "5bd65461a45bb3f8c3b3523b208c1d8c1a4cc1a2e815a5ad7c48a3c3be06aa31",
+  "unit5-build/dump/v7.mw.f32": "b9bdeeb464bcaa9357c964149c66b80c015097e6a623e45835234b5ecfd4fa1e",
+  "unit5-build/dump/v7.col.f32": "040535b4a41553d5262e73e0b23a70a5120b5c116c4418da4ac9847ef2fb243d",
+  "unit5-build/dump/v7.pres.u8": "fe3b2ef133fe48717839e3842f4c6467982d1f6a48283c4352f7347f50ae6696",
+  "work/u5-gen-inputs/retime.json": "471223b70f7249d69e62068e0798bc5b84ee21622713b397e6e914a883219417",
+  "work/u5-gen-inputs/chunks-gen.json": "e17ff4b20963f345d0ee03510dad0b60e54c5f5707b6429e61a722ebb8268774",
+  "unit5-build/audio/sound.json": "8c802dc87d811389ac660b2de6a003cf635f0f09b3bc99f15c15b717b621701d",
+  "unit5-build/build-objects.json": "46c12cb2abd4d978d97fcfcdf238c4dff4904b50873f9152799501aa17bbb3d7"
+ },
+ "gen_frames": 3380,
+ "chunks": [
+  {
+   "chunk": "U5-C1",
+   "frames": [
+    1,
+    576
+   ]
+  },
+  {
+   "chunk": "U5-C2",
+   "frames": [
+    577,
+    1114
+   ]
+  },
+  {
+   "chunk": "U5-C3",
+   "frames": [
+    1115,
+    1598
+   ]
+  },
+  {
+   "chunk": "U5-C4",
+   "frames": [
+    1599,
+    2178
+   ]
+  },
+  {
+   "chunk": "U5-C5",
+   "frames": [
+    2179,
+    2616
+   ]
+  },
+  {
+   "chunk": "U5-C6",
+   "frames": [
+    2617,
+    3380
+   ]
+  }
+ ]
+}

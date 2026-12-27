@@ -1,0 +1,1491 @@
+{
+ "_status": "filled U5-SPEC-EXTRACT Dec 26 2026 from accepted v7 dump (CHECK_DUMP v7 PASS, 3236 f -> GEN 3380 f); owned TODO rows name their job H215 restore Dec 26 2026: Memory print planes (scale<1e-3) re-derived, see work/u5-photo-fix/restore_memory.py.",
+ "job": "U5-SPEC-EXTRACT",
+ "method": "Absent = keyed Constant hide_render (asset_place.add_presence), never scale ~0",
+ "builder_call": "kit.asset_place.add_presence(obj, runs)  # CONSTANT hide_render keys",
+ "objects": {
+  "Amber • CRT phosphor": {
+   "runs": [
+    [
+     1,
+     24
+    ]
+   ],
+   "group": "u5_props:Amber"
+  },
+  "Axis history + 0": {
+   "runs": [
+    [
+     765,
+     1024
+    ]
+   ],
+   "group": "u5_props:Axis history"
+  },
+  "Axis history + 1": {
+   "runs": [
+    [
+     768,
+     1024
+    ]
+   ],
+   "group": "u5_props:Axis history"
+  },
+  "Axis history + 2": {
+   "runs": [
+    [
+     770,
+     1024
+    ]
+   ],
+   "group": "u5_props:Axis history"
+  },
+  "Axis history + 3": {
+   "runs": [
+    [
+     771,
+     1024
+    ]
+   ],
+   "group": "u5_props:Axis history"
+  },
+  "Axis history + 4": {
+   "runs": [
+    [
+     773,
+     1024
+    ]
+   ],
+   "group": "u5_props:Axis history"
+  },
+  "Axis history + 5": {
+   "runs": [
+    [
+     775,
+     1024
+    ]
+   ],
+   "group": "u5_props:Axis history"
+  },
+  "Axis history + 6": {
+   "runs": [
+    [
+     776,
+     1024
+    ]
+   ],
+   "group": "u5_props:Axis history"
+  },
+  "Axis history + 7": {
+   "runs": [
+    [
+     778,
+     1024
+    ]
+   ],
+   "group": "u5_props:Axis history"
+  },
+  "Axis history + 8": {
+   "runs": [
+    [
+     780,
+     1024
+    ]
+   ],
+   "group": "u5_props:Axis history"
+  },
+  "Axis history + 9": {
+   "runs": [
+    [
+     783,
+     1024
+    ]
+   ],
+   "group": "u5_props:Axis history"
+  },
+  "Axis history − 0": {
+   "runs": [
+    [
+     765,
+     1023
+    ]
+   ],
+   "group": "u5_props:Axis history"
+  },
+  "Axis history − 1": {
+   "runs": [
+    [
+     768,
+     1023
+    ]
+   ],
+   "group": "u5_props:Axis history"
+  },
+  "Axis history − 2": {
+   "runs": [
+    [
+     770,
+     1023
+    ]
+   ],
+   "group": "u5_props:Axis history"
+  },
+  "Axis history − 3": {
+   "runs": [
+    [
+     772,
+     1023
+    ]
+   ],
+   "group": "u5_props:Axis history"
+  },
+  "Axis history − 4": {
+   "runs": [
+    [
+     773,
+     1023
+    ]
+   ],
+   "group": "u5_props:Axis history"
+  },
+  "Axis history − 5": {
+   "runs": [
+    [
+     775,
+     1023
+    ]
+   ],
+   "group": "u5_props:Axis history"
+  },
+  "Axis history − 6": {
+   "runs": [
+    [
+     776,
+     1023
+    ]
+   ],
+   "group": "u5_props:Axis history"
+  },
+  "Axis history − 7": {
+   "runs": [
+    [
+     778,
+     1023
+    ]
+   ],
+   "group": "u5_props:Axis history"
+  },
+  "Axis history − 8": {
+   "runs": [
+    [
+     780,
+     1023
+    ]
+   ],
+   "group": "u5_props:Axis history"
+  },
+  "Axis history − 9": {
+   "runs": [
+    [
+     783,
+     1023
+    ]
+   ],
+   "group": "u5_props:Axis history"
+  },
+  "Axis pill history": {
+   "runs": [
+    [
+     777,
+     912
+    ]
+   ],
+   "group": "u5_props:Axis pill history"
+  },
+  "Axis pill size": {
+   "runs": [
+    [
+     767,
+     912
+    ]
+   ],
+   "group": "u5_props:Axis pill size"
+  },
+  "Axis pill speed": {
+   "runs": [
+    [
+     412,
+     577
+    ],
+    [
+     772,
+     912
+    ]
+   ],
+   "group": "u5_props:Axis pill speed"
+  },
+  "Axis size + 0": {
+   "runs": [
+    [
+     754,
+     1024
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis size + 1": {
+   "runs": [
+    [
+     756,
+     1024
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis size + 10": {
+   "runs": [
+    [
+     765,
+     1024
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis size + 11": {
+   "runs": [
+    [
+     766,
+     1024
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis size + 12": {
+   "runs": [
+    [
+     767,
+     1024
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis size + 13": {
+   "runs": [
+    [
+     768,
+     1024
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis size + 14": {
+   "runs": [
+    [
+     769,
+     1024
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis size + 15": {
+   "runs": [
+    [
+     770,
+     1024
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis size + 16": {
+   "runs": [
+    [
+     772,
+     1024
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis size + 17": {
+   "runs": [
+    [
+     774,
+     1024
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis size + 2": {
+   "runs": [
+    [
+     757,
+     1024
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis size + 3": {
+   "runs": [
+    [
+     759,
+     1024
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis size + 4": {
+   "runs": [
+    [
+     760,
+     1024
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis size + 5": {
+   "runs": [
+    [
+     761,
+     1024
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis size + 6": {
+   "runs": [
+    [
+     762,
+     1024
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis size + 7": {
+   "runs": [
+    [
+     763,
+     1024
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis size + 8": {
+   "runs": [
+    [
+     763,
+     1024
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis size + 9": {
+   "runs": [
+    [
+     764,
+     1024
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis size − 0": {
+   "runs": [
+    [
+     754,
+     1023
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis size − 1": {
+   "runs": [
+    [
+     756,
+     1023
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis size − 10": {
+   "runs": [
+    [
+     765,
+     1023
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis size − 11": {
+   "runs": [
+    [
+     766,
+     1023
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis size − 12": {
+   "runs": [
+    [
+     767,
+     1023
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis size − 13": {
+   "runs": [
+    [
+     768,
+     1023
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis size − 14": {
+   "runs": [
+    [
+     769,
+     1023
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis size − 15": {
+   "runs": [
+    [
+     770,
+     1023
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis size − 16": {
+   "runs": [
+    [
+     772,
+     1023
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis size − 17": {
+   "runs": [
+    [
+     774,
+     1023
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis size − 2": {
+   "runs": [
+    [
+     758,
+     1023
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis size − 3": {
+   "runs": [
+    [
+     759,
+     1023
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis size − 4": {
+   "runs": [
+    [
+     760,
+     1023
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis size − 5": {
+   "runs": [
+    [
+     761,
+     1023
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis size − 6": {
+   "runs": [
+    [
+     762,
+     1023
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis size − 7": {
+   "runs": [
+    [
+     763,
+     1023
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis size − 8": {
+   "runs": [
+    [
+     764,
+     1023
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis size − 9": {
+   "runs": [
+    [
+     764,
+     1023
+    ]
+   ],
+   "group": "u5_props:Axis size"
+  },
+  "Axis speed + 0": {
+   "runs": [
+    [
+     393,
+     572
+    ],
+    [
+     755,
+     1019
+    ]
+   ],
+   "group": "u5_props:Axis speed"
+  },
+  "Axis speed + 1": {
+   "runs": [
+    [
+     396,
+     572
+    ],
+    [
+     757,
+     1019
+    ]
+   ],
+   "group": "u5_props:Axis speed"
+  },
+  "Axis speed + 10": {
+   "runs": [
+    [
+     410,
+     572
+    ],
+    [
+     769,
+     1019
+    ]
+   ],
+   "group": "u5_props:Axis speed"
+  },
+  "Axis speed + 11": {
+   "runs": [
+    [
+     412,
+     572
+    ],
+    [
+     771,
+     1019
+    ]
+   ],
+   "group": "u5_props:Axis speed"
+  },
+  "Axis speed + 12": {
+   "runs": [
+    [
+     414,
+     572
+    ],
+    [
+     773,
+     1019
+    ]
+   ],
+   "group": "u5_props:Axis speed"
+  },
+  "Axis speed + 2": {
+   "runs": [
+    [
+     398,
+     572
+    ],
+    [
+     759,
+     1019
+    ]
+   ],
+   "group": "u5_props:Axis speed"
+  },
+  "Axis speed + 3": {
+   "runs": [
+    [
+     399,
+     572
+    ],
+    [
+     760,
+     1019
+    ]
+   ],
+   "group": "u5_props:Axis speed"
+  },
+  "Axis speed + 4": {
+   "runs": [
+    [
+     401,
+     572
+    ],
+    [
+     762,
+     1019
+    ]
+   ],
+   "group": "u5_props:Axis speed"
+  },
+  "Axis speed + 5": {
+   "runs": [
+    [
+     402,
+     572
+    ],
+    [
+     763,
+     1019
+    ]
+   ],
+   "group": "u5_props:Axis speed"
+  },
+  "Axis speed + 6": {
+   "runs": [
+    [
+     404,
+     572
+    ],
+    [
+     764,
+     1019
+    ]
+   ],
+   "group": "u5_props:Axis speed"
+  },
+  "Axis speed + 7": {
+   "runs": [
+    [
+     405,
+     572
+    ],
+    [
+     765,
+     1019
+    ]
+   ],
+   "group": "u5_props:Axis speed"
+  },
+  "Axis speed + 8": {
+   "runs": [
+    [
+     407,
+     572
+    ],
+    [
+     767,
+     1019
+    ]
+   ],
+   "group": "u5_props:Axis speed"
+  },
+  "Axis speed + 9": {
+   "runs": [
+    [
+     408,
+     572
+    ],
+    [
+     768,
+     1019
+    ]
+   ],
+   "group": "u5_props:Axis speed"
+  },
+  "Axis speed − 0": {
+   "runs": [
+    [
+     394,
+     572
+    ],
+    [
+     755,
+     1018
+    ]
+   ],
+   "group": "u5_props:Axis speed"
+  },
+  "Axis speed − 1": {
+   "runs": [
+    [
+     396,
+     572
+    ],
+    [
+     757,
+     1018
+    ]
+   ],
+   "group": "u5_props:Axis speed"
+  },
+  "Axis speed − 10": {
+   "runs": [
+    [
+     410,
+     572
+    ],
+    [
+     769,
+     1018
+    ]
+   ],
+   "group": "u5_props:Axis speed"
+  },
+  "Axis speed − 11": {
+   "runs": [
+    [
+     412,
+     572
+    ],
+    [
+     771,
+     1018
+    ]
+   ],
+   "group": "u5_props:Axis speed"
+  },
+  "Axis speed − 12": {
+   "runs": [
+    [
+     414,
+     572
+    ],
+    [
+     774,
+     1018
+    ]
+   ],
+   "group": "u5_props:Axis speed"
+  },
+  "Axis speed − 2": {
+   "runs": [
+    [
+     398,
+     572
+    ],
+    [
+     759,
+     1018
+    ]
+   ],
+   "group": "u5_props:Axis speed"
+  },
+  "Axis speed − 3": {
+   "runs": [
+    [
+     399,
+     572
+    ],
+    [
+     760,
+     1018
+    ]
+   ],
+   "group": "u5_props:Axis speed"
+  },
+  "Axis speed − 4": {
+   "runs": [
+    [
+     401,
+     572
+    ],
+    [
+     762,
+     1018
+    ]
+   ],
+   "group": "u5_props:Axis speed"
+  },
+  "Axis speed − 5": {
+   "runs": [
+    [
+     402,
+     572
+    ],
+    [
+     763,
+     1018
+    ]
+   ],
+   "group": "u5_props:Axis speed"
+  },
+  "Axis speed − 6": {
+   "runs": [
+    [
+     404,
+     572
+    ],
+    [
+     764,
+     1018
+    ]
+   ],
+   "group": "u5_props:Axis speed"
+  },
+  "Axis speed − 7": {
+   "runs": [
+    [
+     405,
+     572
+    ],
+    [
+     765,
+     1018
+    ]
+   ],
+   "group": "u5_props:Axis speed"
+  },
+  "Axis speed − 8": {
+   "runs": [
+    [
+     407,
+     572
+    ],
+    [
+     767,
+     1018
+    ]
+   ],
+   "group": "u5_props:Axis speed"
+  },
+  "Axis speed − 9": {
+   "runs": [
+    [
+     408,
+     572
+    ],
+    [
+     768,
+     1018
+    ]
+   ],
+   "group": "u5_props:Axis speed"
+  },
+  "Axis word history": {
+   "runs": [
+    [
+     777,
+     912
+    ]
+   ],
+   "group": "u5_props:Axis word history"
+  },
+  "Axis word size": {
+   "runs": [
+    [
+     767,
+     912
+    ]
+   ],
+   "group": "u5_props:Axis word size"
+  },
+  "Axis word speed": {
+   "runs": [
+    [
+     412,
+     577
+    ],
+    [
+     772,
+     912
+    ]
+   ],
+   "group": "u5_props:Axis word speed"
+  },
+  "Distant | hearth": {
+   "runs": [
+    [
+     217,
+     3380
+    ]
+   ],
+   "group": "u5_props:Distant"
+  },
+  "Distant | hearth | heart": {
+   "runs": [
+    [
+     1043,
+     3380
+    ]
+   ],
+   "group": "u5_props:Distant"
+  },
+  "Ending | ness": {
+   "runs": [
+    [
+     2732,
+     2929
+    ]
+   ],
+   "group": "u5_props:Ending"
+  },
+  "Lift | houseboat": {
+   "runs": [
+    [
+     525,
+     579
+    ]
+   ],
+   "group": "u5_props:Lift"
+  },
+  "Lift | speedboat": {
+   "runs": [
+    [
+     477,
+     579
+    ]
+   ],
+   "group": "u5_props:Lift"
+  },
+  "Light on common 0": {
+   "runs": [
+    [
+     1920,
+     1954
+    ]
+   ],
+   "group": "u5_props:Light on common"
+  },
+  "Light on common 1": {
+   "runs": [
+    [
+     1919,
+     1968
+    ]
+   ],
+   "group": "u5_props:Light on common"
+  },
+  "Light on common 10": {
+   "runs": [
+    [
+     1906,
+     1938
+    ]
+   ],
+   "group": "u5_props:Light on common"
+  },
+  "Light on common 11": {
+   "runs": [
+    [
+     1902,
+     1937
+    ]
+   ],
+   "group": "u5_props:Light on common"
+  },
+  "Light on common 12": {
+   "runs": [
+    [
+     1903,
+     1936
+    ]
+   ],
+   "group": "u5_props:Light on common"
+  },
+  "Light on common 13": {
+   "runs": [
+    [
+     1913,
+     1934
+    ]
+   ],
+   "group": "u5_props:Light on common"
+  },
+  "Light on common 2": {
+   "runs": [
+    [
+     1918,
+     1969
+    ]
+   ],
+   "group": "u5_props:Light on common"
+  },
+  "Light on common 3": {
+   "runs": [
+    [
+     1917,
+     1970
+    ]
+   ],
+   "group": "u5_props:Light on common"
+  },
+  "Light on common 4": {
+   "runs": [
+    [
+     1915,
+     1970
+    ]
+   ],
+   "group": "u5_props:Light on common"
+  },
+  "Light on common 5": {
+   "runs": [
+    [
+     1914,
+     1952
+    ]
+   ],
+   "group": "u5_props:Light on common"
+  },
+  "Light on common 6": {
+   "runs": [
+    [
+     1913,
+     1948
+    ]
+   ],
+   "group": "u5_props:Light on common"
+  },
+  "Light on common 7": {
+   "runs": [
+    [
+     1912,
+     1945
+    ]
+   ],
+   "group": "u5_props:Light on common"
+  },
+  "Light on common 8": {
+   "runs": [
+    [
+     1910,
+     1942
+    ]
+   ],
+   "group": "u5_props:Light on common"
+  },
+  "Light on common 9": {
+   "runs": [
+    [
+     1908,
+     1940
+    ]
+   ],
+   "group": "u5_props:Light on common"
+  },
+  "Light on mean 0": {
+   "runs": [
+    [
+     2567,
+     2603
+    ]
+   ],
+   "group": "u5_props:Light on mean"
+  },
+  "Light on mean 1": {
+   "runs": [
+    [
+     2566,
+     2610
+    ]
+   ],
+   "group": "u5_props:Light on mean"
+  },
+  "Light on mean 10": {
+   "runs": [
+    [
+     2549,
+     2590
+    ]
+   ],
+   "group": "u5_props:Light on mean"
+  },
+  "Light on mean 11": {
+   "runs": [
+    [
+     2545,
+     2589
+    ]
+   ],
+   "group": "u5_props:Light on mean"
+  },
+  "Light on mean 12": {
+   "runs": [
+    [
+     2544,
+     2587
+    ]
+   ],
+   "group": "u5_props:Light on mean"
+  },
+  "Light on mean 13": {
+   "runs": [
+    [
+     2551,
+     2586
+    ]
+   ],
+   "group": "u5_props:Light on mean"
+  },
+  "Light on mean 2": {
+   "runs": [
+    [
+     2565,
+     2606
+    ]
+   ],
+   "group": "u5_props:Light on mean"
+  },
+  "Light on mean 3": {
+   "runs": [
+    [
+     2563,
+     2603
+    ]
+   ],
+   "group": "u5_props:Light on mean"
+  },
+  "Light on mean 4": {
+   "runs": [
+    [
+     2562,
+     2601
+    ]
+   ],
+   "group": "u5_props:Light on mean"
+  },
+  "Light on mean 5": {
+   "runs": [
+    [
+     2560,
+     2598
+    ]
+   ],
+   "group": "u5_props:Light on mean"
+  },
+  "Light on mean 6": {
+   "runs": [
+    [
+     2558,
+     2597
+    ]
+   ],
+   "group": "u5_props:Light on mean"
+  },
+  "Light on mean 7": {
+   "runs": [
+    [
+     2556,
+     2595
+    ]
+   ],
+   "group": "u5_props:Light on mean"
+  },
+  "Light on mean 8": {
+   "runs": [
+    [
+     2554,
+     2593
+    ]
+   ],
+   "group": "u5_props:Light on mean"
+  },
+  "Light on mean 9": {
+   "runs": [
+    [
+     2552,
+     2592
+    ]
+   ],
+   "group": "u5_props:Light on mean"
+  },
+  "Memory 01 • the tray": {
+   "runs": [
+    [
+     11,
+     330
+    ]
+   ],
+   "group": "u5_props:Memory"
+  },
+  "Memory 01 • the tray / acetate": {
+   "runs": [
+    [
+     56,
+     320
+    ]
+   ],
+   "group": "u5_props:Memory"
+  },
+  "Memory 01 • the tray / copper": {
+   "runs": [
+    [
+     57,
+     318
+    ]
+   ],
+   "group": "u5_props:Memory"
+  },
+  "Memory 01 • the tray / cuts": {
+   "runs": [
+    [
+     57,
+     319
+    ]
+   ],
+   "group": "u5_props:Memory"
+  },
+  "Memory 01 • the tray / edge": {
+   "runs": [
+    [
+     57,
+     319
+    ]
+   ],
+   "group": "u5_props:Memory"
+  },
+  "Memory 01 • the tray / rebate": {
+   "runs": [
+    [
+     58,
+     318
+    ]
+   ],
+   "group": "u5_props:Memory"
+  },
+  "Memory 02 • speed": {
+   "runs": [
+    [
+     578,
+     754
+    ]
+   ],
+   "group": "u5_props:Memory"
+  },
+  "Memory 02 • speed / acetate": {
+   "runs": [
+    [
+     578,
+     754
+    ]
+   ],
+   "group": "u5_props:Memory"
+  },
+  "Memory 02 • speed / copper": {
+   "runs": [
+    [
+     578,
+     754
+    ]
+   ],
+   "group": "u5_props:Memory"
+  },
+  "Memory 02 • speed / cuts": {
+   "runs": [
+    [
+     578,
+     754
+    ]
+   ],
+   "group": "u5_props:Memory"
+  },
+  "Memory 02 • speed / edge": {
+   "runs": [
+    [
+     578,
+     754
+    ]
+   ],
+   "group": "u5_props:Memory"
+  },
+  "Memory 02 • speed / rebate": {
+   "runs": [
+    [
+     578,
+     754
+    ]
+   ],
+   "group": "u5_props:Memory"
+  },
+  "Name • boatness": {
+   "runs": [
+    [
+     2667,
+     3115
+    ]
+   ],
+   "group": "u5_props:Name"
+  },
+  "Print accent 00": {
+   "runs": [
+    [
+     160,
+     194
+    ]
+   ],
+   "group": "u5_props:Print accent"
+  },
+  "Print accent 10": {
+   "runs": [
+    [
+     187,
+     227
+    ]
+   ],
+   "group": "u5_props:Print accent"
+  },
+  "Print accent 11": {
+   "runs": [
+    [
+     187,
+     227
+    ]
+   ],
+   "group": "u5_props:Print accent"
+  },
+  "Print example cutter": {
+   "runs": [
+    [
+     701,
+     744
+    ]
+   ],
+   "group": "u5_props:Print example cutter"
+  },
+  "Print example galleon": {
+   "runs": [
+    [
+     680,
+     717
+    ]
+   ],
+   "group": "u5_props:Print example galleon"
+  },
+  "Print example runabout": {
+   "runs": [
+    [
+     653,
+     697
+    ]
+   ],
+   "group": "u5_props:Print example runabout"
+  },
+  "Print example speedboat": {
+   "runs": [
+    [
+     701,
+     744
+    ]
+   ],
+   "group": "u5_props:Print example speedboat"
+  },
+  "Print example yacht": {
+   "runs": [
+    [
+     653,
+     717
+    ]
+   ],
+   "group": "u5_props:Print example yacht"
+  },
+  "Projection | houseboat": {
+   "runs": [
+    [
+     521,
+     579
+    ]
+   ],
+   "group": "u5_props:Projection"
+  },
+  "Projection | speedboat": {
+   "runs": [
+    [
+     473,
+     579
+    ]
+   ],
+   "group": "u5_props:Projection"
+  },
+  "Root | boat": {
+   "runs": [
+    [
+     2919,
+     2993
+    ]
+   ],
+   "group": "u5_props:Root"
+  },
+  "Root | dark": {
+   "runs": [
+    [
+     2834,
+     2986
+    ]
+   ],
+   "group": "u5_props:Root"
+  },
+  "Root | kind": {
+   "runs": [
+    [
+     2779,
+     2986
+    ]
+   ],
+   "group": "u5_props:Root"
+  },
+  "Suffix | dark": {
+   "runs": [
+    [
+     2869,
+     2986
+    ]
+   ],
+   "group": "u5_props:Suffix"
+  },
+  "Suffix | kind": {
+   "runs": [
+    [
+     2809,
+     2986
+    ]
+   ],
+   "group": "u5_props:Suffix"
+  },
+  "Tag | houseboat • lettering": {
+   "runs": [
+    [
+     494,
+     577
+    ]
+   ],
+   "group": "u5_props:Tag"
+  },
+  "Tag | speedboat • lettering": {
+   "runs": [
+    [
+     445,
+     577
+    ]
+   ],
+   "group": "u5_props:Tag"
+  }
+ },
+ "always_visible": [],
+ "always_hidden": [],
+ "intended_diff_frames": []
+}
