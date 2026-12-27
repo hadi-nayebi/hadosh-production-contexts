@@ -1,0 +1,38 @@
+diff -r work/kit-multi-hub/baseline/frozen-before/u3-full.json work/kit-sets-optional/frozen-after/u3-full.json
+2510c2510
+<      "build_unit.py:309 L4_anim",
+---
+>      "build_unit.py:349 L4_anim",
+2520,2521c2520,2521
+<      "build_unit.py:382 L4b_hide",
+<      "build_unit.py:357 hide_carrier",
+---
+>      "build_unit.py:422 L4b_hide",
+>      "build_unit.py:397 hide_carrier",
+2533c2533
+<      "build_unit.py:541 L5_look"
+---
+>      "build_unit.py:581 L5_look"
+diff -r work/kit-multi-hub/baseline/frozen-before/u4-full.json work/kit-sets-optional/frozen-after/u4-full.json
+1775c1775
+<      "build_unit.py:309 L4_anim",
+---
+>      "build_unit.py:349 L4_anim",
+1785,1786c1785,1786
+<      "build_unit.py:382 L4b_hide",
+<      "build_unit.py:357 hide_carrier",
+---
+>      "build_unit.py:422 L4b_hide",
+>      "build_unit.py:397 hide_carrier",
+1798c1798
+<      "build_unit.py:541 L5_look"
+---
+>      "build_unit.py:581 L5_look"
+1809c1809
+<      "build_unit.py:579 L5b_fades"
+---
+>      "build_unit.py:619 L5b_fades"
+1820c1820
+<      "build_unit.py:643 L6_camera",
+---
+>      "build_unit.py:683 L6_camera",

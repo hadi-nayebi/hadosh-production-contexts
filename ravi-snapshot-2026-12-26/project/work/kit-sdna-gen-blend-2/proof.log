@@ -1,0 +1,20 @@
+cpulock: normal waited 137.1s
+gate-cardrange rc=1 private_tmp_bytes_before=0 after=0 entries_left=0 new_/tmp_prefix_entries=0
+G11 FAIL card clearance: 12 covers x 24 points, 276 pairs judged; FAIL Rim | hovercraft vs Head | kayak moving overlap -13.9 px at f2552; Rim | hovercraft vs Map pin | canoe moving overlap -3.0 px at 
+FLAG G11 Rim | hovercraft vs Head | yacht 0.0 px at f2556 while moving
+FLAG G11 Rim | hovercraft vs Head | canoe 5.7 px at f2552 while moving
+FLAG G11 Rim | hovercraft vs Map pin | yacht 1.2 px at f2557 while moving
+FLAG G11 Rim | speedboat vs Head | yacht 5.7 px at f2578 while moving
+FLAG G11 Rim | speedboat vs Head | trireme 1.3 px at f2573 while moving
+OVERALL FAIL
+gate-refusal rc=1 private_tmp_bytes_before=0 after=0 entries_left=0 new_/tmp_prefix_entries=0
+G8 PASS Grid • divisions upright on 760 drawn frames: worst signed axis error 0.0000 deg (limit 0.1), min det 1.000, worst XY scale ratio 1.0000
+G11 FAIL card clearance: 12 covers x 24 points, 276 pairs judged; FAIL Rim | hovercraft vs Head | kayak moving overlap -13.9 px at f2552; Rim | hovercraft vs Map pin | canoe moving overlap -3.0 px at f2552; Rim | hovercraft vs Map pin | kay
+FLAG G11 Rim | hovercraft vs Head | yacht 0.0 px at f2556 while moving
+FLAG G11 Rim | hovercraft vs Head | canoe 5.7 px at f2552 while moving
+sdna-selftest rc=0 private_tmp_bytes_before=0 after=0 entries_left=0 new_/tmp_prefix_entries=0
+objects: {'GEN c01': 835, 'u3_props': 778, 'v6': 1626}
+SELFTEST PASS (0 failures)
+gate-selftest rc=0 private_tmp_bytes_before=0 after=0 entries_left=0 new_/tmp_prefix_entries=0
+SELFTEST PASS (39/39)
+tmpfs          536870912 68530176 468340736  13% /tmp

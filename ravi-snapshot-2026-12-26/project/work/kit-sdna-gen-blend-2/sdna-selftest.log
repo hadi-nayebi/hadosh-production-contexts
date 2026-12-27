@@ -1,0 +1,42 @@
+PASS GEN c01 parses, objects read -- 835
+PASS GEN c01 SDNA structs read -- 936
+PASS u3_props parses, objects read -- 778
+PASS u3_props SDNA structs read -- 936
+PASS v6 parses, objects read -- 1626
+PASS v6 SDNA structs read -- 936
+PASS G11 bboxes for all 12 Rim cards -- ['Rim | canoe', 'Rim | carrack', 'Rim | coracle', 'Rim | galleon', 'Rim | houseboat', 'Rim | hovercraft', 'Rim | kayak', 'Rim | longship', 'Rim | runabout', 'Rim | speedboat', 'Rim | trireme', 'Rim | yacht']
+PASS Rim | canoe bbox has extent -- ([-0.2956220805644989, -0.09773074090480804, -0.005499999970197678], [0.2956220805644989, 0.09773074090480804, 0.005499999970197678])
+PASS Rim | carrack bbox has extent -- ([-0.36711281538009644, -0.1028747484087944, -0.005499999970197678], [0.36711281538009644, 0.1028747484087944, 0.005499999970197678])
+PASS Rim | coracle bbox has extent -- ([-0.32904788851737976, -0.09542564302682877, -0.005499999970197678], [0.32904788851737976, 0.09542564302682877, 0.005499999970197678])
+PASS Rim | galleon bbox has extent -- ([-0.34586822986602783, -0.1003035455942154, -0.005499999970197678], [0.34586822986602783, 0.1003035455942154, 0.005499999970197678])
+PASS Rim | houseboat bbox has extent -- ([-0.38591617345809937, -0.08784410357475281, -0.005499999970197678], [0.38591617345809937, 0.08784410357475281, 0.005499999970197678])
+PASS Rim | hovercraft bbox has extent -- ([-0.3805266320705414, -0.08487685769796371, -0.005499999970197678], [0.3805266320705414, 0.08487685769796371, 0.005499999970197678])
+PASS Rim | kayak bbox has extent -- ([-0.3045487701892853, -0.10016511380672455, -0.005499999970197678], [0.3045487701892853, 0.10016511380672455, 0.005499999970197678])
+PASS Rim | longship bbox has extent -- ([-0.3953211009502411, -0.10232557356357574, -0.005499999970197678], [0.3953211009502411, 0.10232557356357574, 0.005499999970197678])
+PASS Rim | runabout bbox has extent -- ([-0.35757943987846375, -0.0875454992055893, -0.005499999970197678], [0.35757943987846375, 0.0875454992055893, 0.005499999970197678])
+PASS Rim | speedboat bbox has extent -- ([-0.3768571615219116, -0.0869164764881134, -0.005499999970197678], [0.3768571615219116, 0.0869164764881134, 0.005499999970197678])
+PASS Rim | trireme bbox has extent -- ([-0.3712840676307678, -0.10289930552244186, -0.005499999970197678], [0.3712840676307678, 0.10289930552244186, 0.005499999970197678])
+PASS Rim | yacht bbox has extent -- ([-0.2704634666442871, -0.0911601185798645, -0.005499999970197678], [0.2704634666442871, 0.0911601185798645, 0.005499999970197678])
+PASS Rim | canoe bbox equals accepted v6 extract
+PASS Rim | carrack bbox equals accepted v6 extract
+PASS Rim | coracle bbox equals accepted v6 extract
+PASS Rim | galleon bbox equals accepted v6 extract
+PASS Rim | houseboat bbox equals accepted v6 extract
+PASS Rim | hovercraft bbox equals accepted v6 extract
+PASS Rim | kayak bbox equals accepted v6 extract
+PASS Rim | longship bbox equals accepted v6 extract
+PASS Rim | runabout bbox equals accepted v6 extract
+PASS Rim | speedboat bbox equals accepted v6 extract
+PASS Rim | trireme bbox equals accepted v6 extract
+PASS Rim | yacht bbox equals accepted v6 extract
+PASS screen-floors geom from u3_props -- 56
+PASS truncated raw blend refused by name -- /tmp/sdna2-proof-sdna-selftest-u9av/sdna-bad-6c0_84rq/trunc.blend: corrupt block b'DATA' at offset 8644214 (len 368, count 1, file 8644581 bytes)
+PASS header-only blend refused by name -- /tmp/sdna2-proof-sdna-selftest-u9av/sdna-bad-6c0_84rq/head.blend: truncated at offset 12: no ENDB block
+PASS garbage file refused by name -- /tmp/sdna2-proof-sdna-selftest-u9av/sdna-bad-6c0_84rq/junk.blend: not an uncompressed .blend (zstd? decompress first)
+PASS corrupt SDNA tag refused by name -- /tmp/sdna2-proof-sdna-selftest-u9av/sdna-bad-6c0_84rq/corrupt.blend: malformed SDNA (NAME count 1482184792)
+PASS corrupt TYPE tag refused by name -- /tmp/sdna2-proof-sdna-selftest-u9av/sdna-bad-6c0_84rq/corrupt2.blend: malformed SDNA (expected TYPE tag at DNA offset 66724, found b'TYPF')
+PASS truncated zstd blend refused by name -- /tmp/sdna2-proof-sdna-selftest-u9av/sdna-bad-6c0_84rq/truncz.blend: zstd decompress failed (truncated or corrupt?): c0_84rq/truncz.blend : Read error (39) : premature end
+PASS missing object geometry refused by name -- object 'Rim | no-such-boat' not in /home/hatch/workspace/projects/section-zero-blender/unit3-build/assets/u3_props.blend
+PASS gate: no geometry anywhere refused by name -- no geometry for ['Rim | no-such-boat'] in ['/home/hatch/workspace/projects/section-zero-blender/unit3-build/assets/u3_props.blend']
+objects: {'GEN c01': 835, 'u3_props': 778, 'v6': 1626}
+SELFTEST PASS (0 failures)

@@ -1,0 +1,51 @@
+live enum problems 253
+module arrow_layer.py 7
+module arrow_seat.py 6
+module arrows.py 29
+module blend_census.py 2
+module build_unit.py 2
+module chunk_scope.py 2
+module ci.py 2
+module cpulock.py 3
+module film_frame.py 4
+module grid_asset.py 70
+module labels.py 26
+module leader_rig.py 18
+module origin_grid.py 69
+module world_sizing.py 13
+live modules 14
+probes missing 3 ['L2c_arrows', 'L6c_grid', 'L6d_camera_children']
+problems assigned 253
+sub-jobs 6
+sub-job KIT-PREFLIGHT-GRID-ASSET-ENUM est 20 modules 1 problems 70
+sub-job KIT-PREFLIGHT-ORIGIN-GRID-ENUM est 20 modules 1 problems 69
+sub-job KIT-PREFLIGHT-ARROWS-LABELS-ENUM est 20 modules 3 problems 61
+sub-job KIT-PREFLIGHT-LEADER-WORLD-ENUM est 15 modules 3 problems 35
+sub-job KIT-PREFLIGHT-GRAPH-TAIL-ENUM est 15 modules 6 problems 18
+sub-job KIT-PREFLIGHT-PROBES-ROWS est 15 modules 0 problems 0
+remainder KIT-PREFLIGHT-ARROW-GRAPH est 15
+owned FAIL cases 4
+owned case unit1-live-spec-global-problems owners 6 ['KIT-PREFLIGHT-GRID-ASSET-ENUM', 'KIT-PREFLIGHT-ORIGIN-GRID-ENUM', 'KIT-PREFLIGHT-ARROWS-LABELS-ENUM', 'KIT-PREFLIGHT-LEADER-WORLD-ENUM', 'KIT-PREFLIGHT-GRAPH-TAIL-ENUM', 'KIT-PREFLIGHT-PROBES-ROWS']
+owned case unit2-live-spec-global-problems owners 6 ['KIT-PREFLIGHT-GRID-ASSET-ENUM', 'KIT-PREFLIGHT-ORIGIN-GRID-ENUM', 'KIT-PREFLIGHT-ARROWS-LABELS-ENUM', 'KIT-PREFLIGHT-LEADER-WORLD-ENUM', 'KIT-PREFLIGHT-GRAPH-TAIL-ENUM', 'KIT-PREFLIGHT-PROBES-ROWS']
+owned case enum-consumption-problems owners 5 ['KIT-PREFLIGHT-GRID-ASSET-ENUM', 'KIT-PREFLIGHT-ORIGIN-GRID-ENUM', 'KIT-PREFLIGHT-ARROWS-LABELS-ENUM', 'KIT-PREFLIGHT-LEADER-WORLD-ENUM', 'KIT-PREFLIGHT-GRAPH-TAIL-ENUM']
+owned case layer-enumeration-selftest-count owners 1 ['KIT-PREFLIGHT-PROBES-ROWS']
+owned cases assigned 4
+live layers 15 layer problems 0
+live FAILURE_MODES rows 15 live PROBES rows 12
+selftest hard-coded layer count 12
+original est 60
+plan check PASS
+known-bad over-atomic sub-job refused ['KIT-PREFLIGHT-GRID-ASSET-ENUM est_min 45 over atomic max 25 without named steps']
+known-bad unassigned module refused ['module grid_asset.py with live problems unassigned']
+known-bad module assigned twice refused ['module grid_asset.py assigned twice (KIT-PREFLIGHT-GRID-ASSET-ENUM, KIT-PREFLIGHT-ORIGIN-GRID-ENUM)']
+known-bad missing claim_proof boundary refused ['KIT-PREFLIGHT-ARROWS-LABELS-ENUM claim_proof missing boundary', 'KIT-PREFLIGHT-ARROWS-LABELS-ENUM claim_proof boundary states no out of scope']
+known-bad missing PROBES row refused ["PROBES rows assigned ['L2c_arrows'] != live missing ['L2c_arrows', 'L6c_grid', 'L6d_camera_children']"]
+known-bad remainder missing a dependency refused ['remainder does not depend on every sub-job']
+known-bad bool est_min refused ['KIT-PREFLIGHT-GRID-ASSET-ENUM est_min True over atomic max 25 without named steps']
+known-bad negative est_min refused ['KIT-PREFLIGHT-GRID-ASSET-ENUM est_min -5 over atomic max 25 without named steps']
+known-bad non-string boundary refused ['KIT-PREFLIGHT-GRID-ASSET-ENUM claim_proof boundary states no out of scope']
+known-bad layer case unassigned refused ['owned FAIL case layer-enumeration-selftest-count unassigned: no owning sub-job']
+known-bad layer case dropped from census refused ['owned FAIL case layer-enumeration-selftest-count unassigned: missing from the plan census']
+known-bad layer case owner outside plan refused ["owned FAIL case layer-enumeration-selftest-count owner 'NO-SUCH-JOB' is not a sub-job in the plan"]
+known-bad owned case named twice refused ['owned FAIL case named twice']
+overall PASS

@@ -1,0 +1,17 @@
+cpulock: critical waited 8.9s
+live chunk_scope calls: ['chunk_scope.default_dump', 'chunk_scope.parse_range', 'chunk_scope.scope_spec']
+allowed chunk_scope entries: ['chunk_scope.default_dump', 'chunk_scope.parse_range', 'chunk_scope.scope_spec']
+PASS allowed == live calls (both ways) :: (['chunk_scope.default_dump', 'chunk_scope.parse_range', 'chunk_scope.scope_spec'], ['chunk_scope.default_dump', 'chunk_scope.parse_range', 'chunk_scope.scope_spec'])
+PASS chunk_scope.default_dump defined in chunk_scope.py
+PASS chunk_scope.parse_range defined in chunk_scope.py
+PASS chunk_scope.scope_spec defined in chunk_scope.py
+layers: ['L0_render', 'L1_sets', 'L2_assets', 'L3_desk_words', 'L2c_arrows', 'L4_anim', 'L4b_hide', 'L5_look', 'L5b_fades', 'L6_camera', 'L6b_rigs', 'L6d_camera_children', 'L6c_grid', 'L7_sound', 'verify']
+layer_enumeration problems: []
+PASS no chunk_scope problem on live build_unit.py
+PASS layer_enumeration clean on live files
+removal-mutant problems: ['build_unit.main() attribute call chunk_scope.parse_range() is unclassified dispatch (name it in MAIN_ATTRIBUTE_CALLS if it is not a layer)', 'build_unit.main() attribute call chunk_scope.scope_spec() is unclassified dispatch (name it in MAIN_ATTRIBUTE_CALLS if it is not a layer)', 'build_unit.main() attribute call chunk_scope.default_dump() is unclassified dispatch (name it in MAIN_ATTRIBUTE_CALLS if it is not a layer)']
+PASS removing entries refuses every call by name :: ['chunk_scope.default_dump', 'chunk_scope.parse_range', 'chunk_scope.scope_spec']
+unknown-call problems: ['build_unit.main() attribute call chunk_scope.bogus_xyz() is unclassified dispatch (name it in MAIN_ATTRIBUTE_CALLS if it is not a layer)']
+PASS unknown chunk_scope.bogus_xyz refuses by name :: ['build_unit.main() attribute call chunk_scope.bogus_xyz() is unclassified dispatch (name it in MAIN_ATTRIBUTE_CALLS if it is not a layer)']
+PASS unknown layers.L8_new refuses by name :: ['build_unit.main() attribute call layers.L8_new() is unclassified dispatch (name it in MAIN_ATTRIBUTE_CALLS if it is not a layer)']
+ALL PASS

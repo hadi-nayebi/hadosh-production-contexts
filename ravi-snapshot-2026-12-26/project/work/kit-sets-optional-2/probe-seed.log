@@ -1,0 +1,5 @@
+PASS library true sets.library must be an object {path, collection} or null: True
+PASS rigged string sets.groups.rigged_assets missing or not an object: 'x'
+PASS rigged list sets.groups.rigged_assets missing or not an object: []
+PASS movers list sets.groups.rigid_movers missing or not an object: []
+FAILS []

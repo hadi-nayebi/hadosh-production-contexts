@@ -1,0 +1,137 @@
+{
+ "_status": "filled U4-SPEC-FILL Dec 26 2026 from accepted v3 dump (check_dump PASS, 1962 frames); owned TODO rows name their job",
+ "layer": 0,
+ "preset": "kit/render_preset.PRESET (Cycles, 3 samples, filter 1.5 Blackman-Harris)",
+ "name": "04 • A third number",
+ "frame_start": 1,
+ "frame_end": 1962,
+ "fps": 30,
+ "resolution": [
+  1280,
+  720
+ ],
+ "percent": 100,
+ "view_transform": "Standard",
+ "look": "None",
+ "exposure": 0.0,
+ "gamma": 1.0,
+ "film_transparent": false,
+ "motion_blur": false,
+ "compositor": false,
+ "view_layers": [
+  "ViewLayer"
+ ],
+ "v3_view_layers": [
+  [
+   "ViewLayer",
+   true
+  ],
+  [
+   "Under the prints",
+   true
+  ]
+ ],
+ "v3_compositor": true,
+ "camera": "Camera | Wide → Tray",
+ "world": {
+  "name": "Atelier",
+  "color": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "use_nodes": false
+ },
+ "markers": [
+  [
+   "B036",
+   1,
+   null
+  ],
+  [
+   "B037",
+   141,
+   null
+  ],
+  [
+   "B038",
+   333,
+   null
+  ],
+  [
+   "B039",
+   518,
+   null
+  ],
+  [
+   "B040",
+   669,
+   null
+  ],
+  [
+   "B041",
+   776,
+   null
+  ],
+  [
+   "B042",
+   899,
+   null
+  ],
+  [
+   "B043",
+   982,
+   null
+  ],
+  [
+   "B044",
+   1146,
+   null
+  ],
+  [
+   "B045",
+   1326,
+   null
+  ],
+  [
+   "B046",
+   1522,
+   null
+  ],
+  [
+   "B047",
+   1627,
+   null
+  ],
+  [
+   "B048",
+   1842,
+   null
+  ]
+ ],
+ "v3_cycles": {
+  "samples": 3,
+  "adaptive": false,
+  "denoise": false,
+  "max_bounces": 0,
+  "transparent": 5,
+  "device": "CPU",
+  "persistent": true,
+  "filter": 1.5,
+  "light_tree": false
+ },
+ "scene_props": {
+  "lead_frames": 26,
+  "unit": 4,
+  "preceding frames": 8188
+ },
+ "intended": "renderer: v3 two-view-layer compositor (Mix Fac constant 0) -> one view layer full Cycles kit preset (one production method film-wide)",
+ "scene_fields": {
+  "unit_system": "METRIC",
+  "scale_length": 1.0,
+  "light_tree": false,
+  "use_sequencer": false,
+  "simplify": false,
+  "how": "declared (RS-3, SC-1, DB-DATA); kit/render_preset + new-scene defaults apply them; film-wide preset key is a between-units job"
+ }
+}

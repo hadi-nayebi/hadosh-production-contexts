@@ -1,0 +1,20 @@
+PASS live U5 sets is null+reason, movers/rigged empty 
+PASS U5 shape passes _probe_L1 
+PASS U5 shape: no sets_collection / sets-census problem 
+PASS preflight refuses null no reason 
+PASS builder_resolution refuses null no reason 
+PASS preflight refuses null blank reason 
+PASS builder_resolution refuses null blank reason 
+PASS preflight refuses null + movers 
+PASS builder_resolution refuses null + movers 
+PASS preflight refuses library true 
+PASS builder_resolution refuses library true 
+PASS preflight refuses library missing 
+PASS builder_resolution refuses library missing 
+PASS preflight refuses declared missing file 
+PASS builder_resolution refuses declared missing file 
+PASS U1 declared set: no library problem 
+PASS U2 declared set: no library problem 
+PASS U3 declared set: no library problem 
+PASS U4 declared set: no library problem 
+FAILS []

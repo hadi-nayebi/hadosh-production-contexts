@@ -1,0 +1,6 @@
+cpulock: normal waited 19.7s
+PASS success: GEN+props bboxes: scratch used=True (['Picture-03-GEN-c01.blend.raw']) removed=True err=None
+PASS error: missing object (GateError after decompress): scratch used=True (['u3_props.blend.raw']) removed=True err=GateError
+PASS error: truncated zstd (ExtractError): scratch used=True (['u3_props_half.blend.raw']) removed=True err=ExtractError
+PASS gate run(): truncated library refused cannot-judge, scratch removed=True: geometry reader cannot parse ['/tmp/sdna2-proof-probe-5ol7/sdna2-probe-tud7cpbp/u3_props_half.blend'] (/tmp/sdna2-proof-probe-5ol7/sdna2-probe-tud7cpbp/u3_props
+PROBE PASS (0 failures)

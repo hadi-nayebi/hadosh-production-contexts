@@ -1,0 +1,62 @@
+camera_object='Camera | Wide → Tray' layout children=['B033', 'Flash'] census_problems=[]
+without camera_object: problems=2 counts={'placement': 1443}
+  base-problem placement 'B033' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+  base-problem placement 'Flash' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+CASE live, camera named from camera.json            ok problems=0 counts={'placement': 1443, 'camera_parent_exception': 2}
+live placement problems total=0
+CASE live, camera_object=None (no exception)        ok problems=2 counts={'placement': 1443}
+    placement 'B033' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+    placement 'Flash' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+CASE live, wrong camera name                        ok problems=3 counts={'placement': 1443}
+    placement 'B033' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+    placement 'Flash' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+CASE camera_object malformed ''                     ok problems=3 counts={'placement': 1443}
+    placement 'B033' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+    placement 'Flash' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+CASE camera_object malformed 42                     ok problems=3 counts={'placement': 1443}
+    placement 'B033' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+    placement 'Flash' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+CASE camera_object malformed ['x']                  ok problems=3 counts={'placement': 1443}
+    placement 'B033' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+    placement 'Flash' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+CASE camera_object malformed {'x': 1}               ok problems=3 counts={'placement': 1443}
+    placement 'B033' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+    placement 'Flash' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+CASE camera_object malformed True                   ok problems=3 counts={'placement': 1443}
+    placement 'B033' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+    placement 'Flash' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+CASE census None, layout parent '01 | enamel'       ok problems=2 counts={'placement': 1443}
+    placement 'B033' census parent None != layout parent '01 | enamel' (assets library)
+    placement 'Flash' census parent None != layout parent '01 | enamel' (assets library)
+CASE census parent '01 | enamel', layout parent camera ok problems=2 counts={'placement': 1443}
+    placement 'B033' census parent '01 | enamel' != layout parent 'Camera | Wide → Tray' (assets library)
+    placement 'Flash' census parent '01 | enamel' != layout parent 'Camera | Wide → Tray' (assets library)
+CASE census parent camera, layout parent other      ok problems=2 counts={'placement': 1443}
+    placement 'B033' census parent 'Camera | Wide → Tray' != layout parent '01 | enamel' (assets library)
+    placement 'Flash' census parent 'Camera | Wide → Tray' != layout parent '01 | enamel' (assets library)
+CASE exception entry with parent_library set        ok problems=2 counts={'placement': 1443}
+    placement 'B033' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+    placement 'Flash' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+CASE camera_object names non-camera '01 | enamel'   ok problems=3 counts={'placement': 1443}
+    placement 'B033' census parent None != layout parent '01 | enamel' (assets library)
+    placement 'Flash' census parent None != layout parent '01 | enamel' (assets library)
+CASE camera layout entry ['x']                      ERROR 'list' object has no attribute 'get'
+CASE camera entry ['x'] FAIL no camera_object problem named
+CASE camera layout entry 0                          ok problems=4 counts={'placement': 1443}
+    placement 'B033' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+    placement 'Flash' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+CASE camera layout entry ''                         ok problems=4 counts={'placement': 1443}
+    placement 'B033' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+    placement 'Flash' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+CASE camera layout entry False                      ok problems=4 counts={'placement': 1443}
+    placement 'B033' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+    placement 'Flash' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+CASE camera layout entry None                       ok problems=4 counts={'placement': 1443}
+    placement 'B033' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+    placement 'Flash' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+CASE camera layout entry 'unit_camera'              ERROR 'str' object has no attribute 'get'
+CASE camera entry 'unit_camera' FAIL no camera_object problem named
+CASE camera layout entry 42                         ERROR 'int' object has no attribute 'get'
+CASE camera entry 42 FAIL no camera_object problem named
+CASE parent layout entry [x], child '01 | enamel'   ERROR 'list' object has no attribute 'get'
+PROBE FAIL ["camera layout entry ['x']", "camera entry ['x']", "camera layout entry 'unit_camera'", "camera entry 'unit_camera'", 'camera layout entry 42', 'camera entry 42', "parent layout entry [x], child '01 | enamel'"]

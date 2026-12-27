@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+  File "/home/hatch/workspace/projects/section-zero-blender/unit3-build/sdna_u3.py", line 57, in open_blend
+    return Blend(tmp)
+           ^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/unit2-build/blendread.py", line 25, in __init__
+    if code == b'DNA1': self._dna(off + hs)
+                        ^^^^^^^^^^^^^^^^^^^
+AssertionError: b'TYPE'
+unit3-build/Picture-03-GEN-c01.blend b'(\xb5/\xfd`\xd4\x03\x85\x04\x00\xd4\x06'
+  OK objects 835 blocks 29461 types 1076
+unit3-build/assets/u3_props.blend b'(\xb5/\xfd`\xd4\x03\x8d\x04\x00\xf4\x06'
+unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v6.blend b'BLENDER-v403'
+  OK objects 1626 blocks 56445 types 1076

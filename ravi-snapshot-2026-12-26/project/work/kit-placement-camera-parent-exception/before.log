@@ -1,0 +1,19 @@
+camera_object='Camera | Wide → Tray' layout children=['B033', 'Flash'] census_problems=[]
+without camera_object: problems=2 counts={'placement': 1443}
+  base-problem placement 'B033' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+  base-problem placement 'Flash' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+CASE live, camera named from camera.json            ERROR placement_problems() got an unexpected keyword argument 'camera_object'
+live placement problems total=0
+CASE live, camera_object=None (no exception)        ERROR placement_problems() got an unexpected keyword argument 'camera_object'
+CASE live, wrong camera name                        ERROR placement_problems() got an unexpected keyword argument 'camera_object'
+CASE camera_object malformed ''                     ERROR placement_problems() got an unexpected keyword argument 'camera_object'
+CASE camera_object malformed 42                     ERROR placement_problems() got an unexpected keyword argument 'camera_object'
+CASE camera_object malformed ['x']                  ERROR placement_problems() got an unexpected keyword argument 'camera_object'
+CASE camera_object malformed {'x': 1}               ERROR placement_problems() got an unexpected keyword argument 'camera_object'
+CASE camera_object malformed True                   ERROR placement_problems() got an unexpected keyword argument 'camera_object'
+CASE census None, layout parent '01 | enamel'       ERROR placement_problems() got an unexpected keyword argument 'camera_object'
+CASE census parent '01 | enamel', layout parent camera ERROR placement_problems() got an unexpected keyword argument 'camera_object'
+CASE census parent camera, layout parent other      ERROR placement_problems() got an unexpected keyword argument 'camera_object'
+CASE exception entry with parent_library set        ERROR placement_problems() got an unexpected keyword argument 'camera_object'
+CASE camera_object names non-camera '01 | enamel'   ERROR placement_problems() got an unexpected keyword argument 'camera_object'
+PROBE FAIL ['live, camera named from camera.json', 'live, camera_object=None (no exception)', 'live, wrong camera name', "camera_object malformed ''", 'camera_object malformed 42', "camera_object malformed ['x']", "camera_object malformed {'x': 1}", 'camera_object malformed True', "census None, layout parent '01 | enamel'", "census parent '01 | enamel', layout parent camera", 'census parent camera, layout parent other', 'exception entry with parent_library set', "camera_object names non-camera '01 | enamel'"]
