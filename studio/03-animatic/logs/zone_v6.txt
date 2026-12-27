@@ -1,0 +1,7 @@
+Animatic v6: the clear-zone patch check (zonekit.patch_free) and ring contrast on every logged frame of the
+hero line, "hamburger" at rest and "river". A patch: mean_ratio < 0.97 (darker round the text), tex_ratio < 0.8
+(smoothed), rain_ratio < 0.7 ("river" after "turn": a rain-free column).
+
+hero line: 57 frames 1.6-7.2 s; ring 4.590-6.230:1; mean_ratio 0.980-1.079; tex_ratio 1.000-3.322; rain_ratio n/a; patch in 0 frames
+hamburger at rest: 8 frames 7.3-8.0 s; ring 5.010-5.060:1; mean_ratio 1.001-1.004; tex_ratio 0.540-1.333; rain_ratio n/a; patch in 7 frames (7.4, 7.5, 7.6, 7.7, 7.8, 7.9, 8.0)
+river: 57 frames 139.7-145.3 s; ring 4.630-5.640:1; mean_ratio 0.980-1.338; tex_ratio 0.538-1.442; rain_ratio 0.000-1.635; patch in 13 frames (139.7, 139.8, 139.9, 140.0, 140.1, 140.2, 140.3, 140.4, 140.5, 140.6, 140.7, 140.8)

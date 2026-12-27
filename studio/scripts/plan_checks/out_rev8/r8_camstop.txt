@@ -23,7 +23,7 @@ rule: image speed (median screen motion of the surfaces in view, 1080p) never un
   C3: line 8 (the truck turns, the tilt ends)    0:23.60-0:27.00: slowest   33.2 px/s at 0:25.13; stops none; largest one-frame change 7 px/s
   C6-C7: the handover and the yaw                0:59.20-1:01.20: slowest   17.8 px/s at 0:59.90; stops none; largest one-frame change 11 px/s
   C8-C9: the region view (the pitch lifts and turns down) 1:10.00-1:17.00: slowest  112.4 px/s at 1:15.13; stops none; largest one-frame change 5005 px/s
-  C9-C10: the top of the climb                   1:17.00-1:19.20: slowest   27.3 px/s at 1:17.97; stops none; largest one-frame change 63 px/s
+  C9-C10: the top of the climb                   1:17.00-1:19.20: slowest   27.3 px/s at 1:17.97; stops none; largest one-frame change 33 px/s
   C11-C12: leaving the board                     1:50.20-1:57.20: slowest   42.1 px/s at 1:54.30; stops none; largest one-frame change 78 px/s
   C13-C14: the vantage, the swell, the descent   2:05.40-2:08.20: slowest   22.4 px/s at 2:05.87; stops none; largest one-frame change 76 px/s
   C14-C15: the closing rooms                     2:13.80-2:21.00: slowest   28.8 px/s at 2:19.67; stops none; largest one-frame change 857 px/s
@@ -47,7 +47,7 @@ rule: image speed (median screen motion of the surfaces in view, 1080p) never un
   R8-C6: the tilt down 0 -> -11.5 deg over 0:53.40-0:58.50 (was 0:53.9-0:58.5): peak 4.23 deg/s; -0.16 deg at 0:54.0 (rev 7 -0.00), -4.74 at 0:55.71 (rev 7 -3.52); the camera 6 m farther out over 0:53.95-0:55.4 (r8_roofs), taken off the retreat
   R8-C9: pitch -25 (held to 1:10.0) -> -20 (1:11.8) -> -31.0 (1:17.6, -0.90 deg/s) -> -42 (1:22.6); at 1:16.0 -28.54 (rev 7 -30.0), 1:18.3 -31.81, 1:19.36 -34.51 (rev 7 -30.6), 1:21.3 -40.93; peak rate 5.21 deg/s (cap 10)
          1:17.60: 25.3 km, the limb +466 px from centre (frame edge 540)
-         1:18.30: 25.0 km, the limb +484 px from centre (frame edge 540)
+         1:18.30: 25.1 km, the limb +483 px from centre (frame edge 540)
          1:19.00: 20.4 km, the limb +528 px from centre (frame edge 540)
   R8-C12: back-out east from 1:50.60 (-702.80 m; the window's inner face -700.3 at 1:53.50, its outer face at 1:54.10); speed 1:51.0 0.39, 1:51.5 1.10, 1:52.3 1.35, 1:53.3 0.50, 1:53.7 0.50, 1:54.5 0.64, 1:55.5 1.44, 1:56.8 2.32 m/s; joins revision 7 at 1:56.84 (2.68 m/s)
          through the reveal (sides 0.5 m from the axis): 0.50 m/s at most, 1.00/s against them (tracking cap 1.4)
@@ -56,3 +56,34 @@ rule: image speed (median screen motion of the surfaces in view, 1080p) never un
   R8-C14: the push 11.0 m (2:14.4) -> 9.5 (2:16.26) -> 8.0 (2:18.6) -> 7.55 (2:19.66) -> 7.40 (2:20.9); speed 0.47 / 0.69 / 0.55 / 0.30 m/s; the truck south over 2:15.60-2:18.40
          the message: em 90 px at 9.5 m, 107 at 8.0 m, 113 at 2:19.66 (its line "Meet me by the river" about 9.4 em: 1066 px wide, title-safe 1,728)
          C15 pre-lift rise eased in from 2:18.0 (0.25 m/s by 2:19.0): z 22.020 m at 2:18.5, 22.290 at "turn"
+
+4. Revision 8.1: campath.cam_at (the seams, the C9 turn's acceleration and the C14 re-timings in the plan)
+  windows: 0:34.50-0:35.10 seam; 0:42.40-0:43.80 seam; 1:18.00-1:18.60 seam; 1:24.95-1:25.50 seam; 2:00.10-2:00.70 seam; 2:02.96-2:03.29 seam; 2:03.62-2:04.30 seam; 2:05.22-2:05.90 seam; 2:10.20-2:10.80 seam; 2:10.60-2:13.20 re-timing; 2:13.20-2:15.00 re-timing; 1:10.00-1:17.60 C9 turn (A_TURN_C9)
+  outside the windows campath.cam_at equals the revision 8 re-keys: largest position difference 0.000 m (at 0:00.00), largest angle or focal difference 0.000 (at 0:00.00)
+  the camera-stop rule on campath.cam_at:
+  C1: the opening and the turn into the crane    0:00.00-0:03.20: slowest   13.6 px/s at 0:01.17; stops none; largest one-frame change 1525 px/s
+  C2-C3: line 5 (sink, held film, swell, truck)  0:12.00-0:17.60: slowest   19.2 px/s at 0:13.70; stops none; largest one-frame change 66 px/s
+  C3: line 8 (the truck turns, the tilt ends)    0:23.60-0:27.00: slowest   33.2 px/s at 0:25.13; stops none; largest one-frame change 7 px/s
+  C6-C7: the handover and the yaw                0:59.20-1:01.20: slowest   17.8 px/s at 0:59.90; stops none; largest one-frame change 11 px/s
+  C8-C9: the region view (the pitch lifts and turns down) 1:10.00-1:17.00: slowest  111.1 px/s at 1:17.00; stops none; largest one-frame change 5005 px/s
+  C9-C10: the top of the climb                   1:17.00-1:19.20: slowest   27.3 px/s at 1:17.97; stops none; largest one-frame change 33 px/s
+  C11-C12: leaving the board                     1:50.20-1:57.20: slowest   42.1 px/s at 1:54.30; stops none; largest one-frame change 78 px/s
+  C13-C14: the vantage, the swell, the descent   2:05.40-2:08.20: slowest   22.3 px/s at 2:05.80; stops none; largest one-frame change 29 px/s
+  C14-C15: the closing rooms                     2:13.80-2:21.00: slowest   28.8 px/s at 2:19.67; stops none; largest one-frame change 857 px/s
+  C4: the landing at her window (roof clearance) 0:39.60-0:43.80: slowest  156.1 px/s at 0:43.73; stops none; largest one-frame change 803 px/s
+  C6: the rise off her floor (roof clearance)    0:52.60-0:56.00: slowest   32.2 px/s at 0:54.03; stops none; largest one-frame change 874 px/s
+  seam 0:34.50-0:35.10                           0:34.20-0:35.40: slowest   70.8 px/s at 0:35.30; stops none; largest one-frame change 3 px/s
+  seam 0:42.40-0:43.80                           0:42.10-0:44.10: slowest  156.1 px/s at 0:43.73; stops none; largest one-frame change 106 px/s
+  seam 1:18.00-1:18.60                           1:17.70-1:18.90: slowest   27.3 px/s at 1:17.97; stops none; largest one-frame change 31 px/s
+  seam 1:24.95-1:25.50                           1:24.65-1:25.80: slowest  262.6 px/s at 1:24.65; stops none; largest one-frame change 66 px/s
+  seam 2:00.10-2:00.70                           1:59.80-2:01.00: slowest  303.6 px/s at 2:01.00; stops none; largest one-frame change 244 px/s
+  seam 2:02.96-2:03.29                           2:02.66-2:03.59: slowest  283.6 px/s at 2:02.66; stops none; largest one-frame change 156 px/s
+  seam 2:03.62-2:04.30                           2:03.32-2:04.60: slowest  191.8 px/s at 2:04.59; stops none; largest one-frame change 49 px/s
+  seam 2:05.22-2:05.90                           2:04.92-2:06.20: slowest   22.4 px/s at 2:05.79; stops none; largest one-frame change 77 px/s
+  seam 2:10.20-2:10.80                           2:09.90-2:11.10: slowest  176.7 px/s at 2:10.07; stops none; largest one-frame change 38 px/s
+  re-timing 2:10.60-2:13.20                      2:10.30-2:13.50: slowest  191.3 px/s at 2:13.43; stops none; largest one-frame change 86 px/s
+  re-timing 2:13.20-2:15.00                      2:12.90-2:15.30: slowest   32.2 px/s at 2:14.63; stops none; largest one-frame change 682 px/s
+  C9 turn (A_TURN_C9) 1:10.00-1:17.60            1:09.70-1:17.90: slowest   27.8 px/s at 1:17.90; stops none; largest one-frame change 5005 px/s
+  re-timing 2:10.60-2:13.20 (D 0.12 s): the camera runs 0.841 to 1.159 x its revision 8 speed
+  re-timing 2:13.20-2:15.00 (D 0.06 s): the camera runs 0.886 to 1.114 x its revision 8 speed
+  windows with a stop: 0

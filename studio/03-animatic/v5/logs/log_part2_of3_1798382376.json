@@ -1,0 +1,317 @@
+[
+{
+"frame": 2832,
+"t": 94.4,
+"board": "L29a",
+"sec": 4.47,
+"ok": true,
+"measures": [],
+"notes": []
+},
+{
+"frame": 2958,
+"t": 98.6,
+"board": "L30",
+"sec": 3.51,
+"ok": true,
+"measures": [
+{
+"name": "board: English (recognition)",
+"em": 69.9,
+"width": 817,
+"dist": 5.46,
+"box": [
+425.0,
+333.0,
+1243.0,
+423.9
+]
+},
+{
+"name": "board: German (recognition)",
+"em": 69.6,
+"width": 1038,
+"dist": 5.48,
+"box": [
+521.4,
+504.4,
+1560.5,
+594.8
+]
+},
+{
+"name": "board: French (recognition)",
+"em": 69.2,
+"width": 1065,
+"dist": 5.49,
+"box": [
+522.6,
+674.9,
+1588.4,
+764.9
+]
+},
+{
+"name": "board: next-word sentence",
+"em": 68.9,
+"width": 862,
+"dist": 5.5,
+"box": [
+523.6,
+838.3,
+1386.1,
+927.9
+]
+}
+],
+"notes": []
+},
+{
+"frame": 3075,
+"t": 102.5,
+"board": "L31b",
+"sec": 3.65,
+"ok": true,
+"measures": [],
+"notes": []
+},
+{
+"frame": 3201,
+"t": 106.7,
+"board": "L32",
+"sec": 3.38,
+"ok": true,
+"measures": [
+{
+"name": "board: callout sentence",
+"em": 69.7,
+"width": 109,
+"dist": 5.47,
+"box": [
+655.1,
+463.2,
+764.5,
+553.8
+]
+}
+],
+"notes": []
+},
+{
+"frame": 3318,
+"t": 110.6,
+"board": "L32",
+"sec": 3.31,
+"ok": true,
+"measures": [
+{
+"name": "board: callout sentence",
+"em": 69.7,
+"width": 109,
+"dist": 5.47,
+"box": [
+442.1,
+463.2,
+551.8,
+553.8
+]
+},
+{
+"name": "board: callout \"cup\"",
+"em": 69.7,
+"width": 114,
+"dist": 5.47,
+"box": [
+1351.9,
+460.1,
+1466.7,
+550.6
+]
+}
+],
+"notes": []
+},
+{
+"frame": 3444,
+"t": 114.8,
+"board": "L33b",
+"sec": 5.55,
+"ok": true,
+"measures": [
+{
+"name": "board: callout sentence",
+"em": 43.4,
+"width": 68,
+"dist": 8.73,
+"box": [
+616.7,
+364.6,
+685.0,
+421.0
+]
+},
+{
+"name": "board: callout \"cup\"",
+"em": 43.4,
+"width": 71,
+"dist": 8.73,
+"box": [
+1182.9,
+362.6,
+1254.2,
+419.0
+]
+}
+],
+"notes": []
+},
+{
+"frame": 3561,
+"t": 118.7,
+"board": "L34c",
+"sec": 5.21,
+"ok": true,
+"measures": [],
+"notes": []
+},
+{
+"frame": 3687,
+"t": 122.9,
+"board": "L35b",
+"sec": 5.89,
+"ok": true,
+"measures": [],
+"notes": [
+"rain threads drawn: 0 (brightness 1.00)"
+]
+},
+{
+"frame": 3804,
+"t": 126.8,
+"board": "L36b",
+"sec": 6.99,
+"ok": true,
+"measures": [],
+"notes": [
+"rain threads drawn: 0 (brightness 1.00)"
+]
+},
+{
+"frame": 3912,
+"t": 130.4,
+"board": "L37",
+"sec": 12.37,
+"ok": true,
+"measures": [],
+"notes": [
+"rain threads drawn: 205 (brightness 1.00)"
+]
+},
+{
+"frame": 3993,
+"t": 133.1,
+"board": "L37",
+"sec": 10.18,
+"ok": true,
+"measures": [],
+"notes": [
+"rain threads drawn: 452 (brightness 1.00)"
+]
+},
+{
+"frame": 4074,
+"t": 135.8,
+"board": "L38",
+"sec": 11.84,
+"ok": true,
+"measures": [
+{
+"name": "son's reply (recognition)",
+"em": 87.5,
+"width": 256,
+"dist": 9.78,
+"box": [
+1452.3,
+349.9,
+1708.4,
+463.7
+]
+}
+],
+"notes": [
+"rain threads drawn: 444 (brightness 1.00)"
+]
+},
+{
+"frame": 4155,
+"t": 138.5,
+"board": "L39",
+"sec": 10.89,
+"ok": true,
+"measures": [
+{
+"name": "message",
+"em": 110.3,
+"width": 1094,
+"dist": 7.76,
+"box": [
+567.7,
+407.1,
+1662.1,
+550.5
+]
+}
+],
+"notes": [
+"rain threads drawn: 443 (brightness 1.00)"
+]
+},
+{
+"frame": 4236,
+"t": 141.2,
+"board": "L40c",
+"sec": 11.47,
+"ok": true,
+"measures": [
+{
+"name": "river",
+"em": 91.6,
+"width": 211,
+"dist": 10.61,
+"box": [
+916.6,
+206.9,
+1128.0,
+326.0
+]
+}
+],
+"notes": [
+"rain threads drawn: 467 (brightness 1.00)"
+]
+},
+{
+"frame": 4317,
+"t": 143.9,
+"board": "L40b",
+"sec": 12.52,
+"ok": true,
+"measures": [
+{
+"name": "river",
+"em": 89.4,
+"width": 206,
+"dist": 86.35,
+"box": [
+856.9,
+214.9,
+1063.1,
+331.2
+]
+}
+],
+"notes": [
+"rain threads drawn: 258 (brightness 1.00)"
+]
+}
+]

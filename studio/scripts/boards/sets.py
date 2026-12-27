@@ -494,6 +494,62 @@ ARC_WORDS = ['She', 'poured', 'coffee', 'into', 'her']
 ARC_W = {'She': 6, 'poured': 15, 'coffee': 17, 'into': 6, 'her': 10}     # px; the thinnest 6 px (R4-18)
 
 
+ERASE = (101.25, 101.56, 102.85, 103.15)     # revision 8.1 (R81-6): the pad enters, touches, lifts, has left the frame
+
+
+def eraser_path():
+    """the eraser's one path on the board (y along the board from its south end, z up from the floor), as a function of
+    arc length: in from under the south end, three passes (z 1.42, 1.05, 0.68) joined by half-turns at the ends, out
+    down past the north end. Returns (path(s) -> (y, z), s where it touches, s where it lifts, total length)"""
+    a0, a1 = 0.22, 2.16
+    segs = []
+    def add_line(p, q, n=24):
+        segs.extend([(p[0]+(q[0]-p[0])*k/n, p[1]+(q[1]-p[1])*k/n) for k in range(n)])
+    def add_turn(c, r, up_to_down, side, n=14):
+        for k in range(n):
+            q = math.pi/2-math.pi*k/n
+            segs.append((c[0]+side*r*math.cos(q), c[1]+r*math.sin(q)))
+    add_line((a0-0.35, -0.10), (a0, 1.42), 18)
+    i_on = len(segs)
+    add_line((a0, 1.42), (a1, 1.42)); add_turn((a1, 1.235), 0.185, True, 1)
+    add_line((a1, 1.05), (a0, 1.05)); add_turn((a0, 0.865), 0.185, True, -1)
+    add_line((a0, 0.68), (a1, 0.68))
+    i_off = len(segs)
+    add_line((a1, 0.68), (a1+0.45, -0.15), 18)
+    segs.append((a1+0.45, -0.15))
+    P_ = np.array(segs)
+    sl = np.r_[0.0, np.cumsum(np.linalg.norm(np.diff(P_, axis=0), axis=1))]
+    path = lambda s_: (float(np.interp(s_, sl, P_[:, 0])), float(np.interp(s_, sl, P_[:, 1])))
+    return path, float(sl[i_on]), float(sl[i_off]), float(sl[-1])
+
+
+def eraser_s(t, Ltot):
+    """arc length along the path at time t: the approach eased in from rest, the wipe at a steady speed (about 5 m/s),
+    the exit eased out to rest past the frame's edge; speed continuous at the touch and the lift (no stop)"""
+    path, s_on, s_off, _ = eraser_path()
+    t0, t1, t2, t3 = ERASE
+    v = (s_off-s_on)/(t2-t1)
+    if t <= t0:
+        return 0.0
+    if t < t1:
+        return _ease_in((t-t0)/(t1-t0), s_on, v*(t1-t0))
+    if t < t2:
+        return s_on+v*(t-t1)
+    if t < t3:
+        return s_off+_ease_out((t-t2)/(t3-t2), Ltot-s_off, v*(t3-t2))
+    return Ltot
+
+
+def _ease_in(u, D, V):
+    """from rest at u = 0 to distance D at u = 1 with slope V there: s = A u^2 + B u^3"""
+    return (3*D-V)*u*u+(V-2*D)*u*u*u
+
+
+def _ease_out(u, D, V):
+    """from slope V at u = 0 to distance D at rest at u = 1: s = V u + A u^2 + B u^3"""
+    return V*u+(3*D-2*V)*u*u+(V-2*D)*u*u*u
+
+
 def board_drawings(stage):
     """returns a board(cv, cam, x) callback. stage: what is drawn yet, with timed values:
     trans, next (bool); cup1 0-1 (the bead settling into the blank and opening into "cup");
@@ -518,46 +574,48 @@ def board_drawings(stage):
             pts = [(x, ys+a0+Lg*s_, fl+up+0.025*math.sin(6*s_+k)) for s_ in np.linspace(0, 1, 6)]
             cv.line(pts, col, w=10+18*hsh(k, 5), depth=D(a0, up)+0.002, alpha=0.7)
 
-        er = stage.get('erase', (0.0, 0.0, 0.0))
+        # revision 8.1 (R81-6, V5-10): one eraser, one continuous path: it comes up into frame from under the board's south
+        # end (1:41.25), wipes three passes 0.40 m tall in one zigzag, north, south and north again (1:41.56-1:42.85, from
+        # "language." on, after the voice has said "a way into the patterns of language"; wiping under those words read as
+        # erasing language itself), and leaves the frame down past the north end by 1:43.15. Its smear stays where it has
+        # passed and lies over the writing (the writing shows through it at about 8 %: ghosting); nothing is erased that
+        # the pad hasn't passed and nothing switches. (Revision 8's three strokes switched each sentence to ghosting when
+        # its stroke ended, wherever the pad was, and the pad popped in and out at each stroke.)
+        et = stage.get('erase_t', None)
+        er_on = et is not None and et > ERASE[1]
+        if et is not None and ERASE[0] <= et:
+            _bl = 0.45+F['hand'].width('She poured coffee into her ', L)
+            dmin = min(D(a_+0.7, up_) for (a_, up_) in ((0.30, 1.43), (0.45, 1.16), (0.45, 0.89), (0.45, 0.63), (_bl+0.71, 0.635),
+                                                       (0.4, 1.3), (0.4, 1.1)))
+            path, s_on, s_off, Ltot = eraser_path()
+            sc = eraser_s(et, Ltot)
+            pt = lambda s_: path(min(max(s_, 0.0), Ltot))
+            if sc > s_on:
+                sm = np.linspace(s_on, min(sc, s_off), max(2, int((min(sc, s_off)-s_on)/0.03)))
+                pts = [(x, ys+pt(q)[0], fl+pt(q)[1]) for q in sm]
+                pc = cam.to_cam(np.array([x, ys+1.2, fl+1.05]))
+                for j_, (wf, al) in enumerate(((1.08, 0.5), (1.0, 0.8), (0.9, 0.92))):
+                    wpx = 0.40*wf*cam.fpx/max(pc[2], 0.1)
+                    cv.line(pts, '#EEECE6', w=wpx, alpha=al, depth=dmin-0.002-0.00001*j_)
+            if sc < Ltot:                          # the felt pad, 0.12 x 0.40 m, wherever it is on its path
+                py, pz = pt(sc)
+                cv.poly([(x, ys+py+dy, fl+pz+dz) for (dy, dz) in ((-0.06, -0.20), (0.06, -0.20), (0.06, 0.20), (-0.06, 0.20))],
+                        fill='#4E5A6A', line=P['outline'], w=2, depth=dmin-0.003)
 
         def T(s, a, up, col=ink, measure=None, k=None):
-            al = 1.0
-            if k is not None and er[0] > 1e-3:
+            if k is not None and er_on:
                 measure = None                     # being erased: no longer read
-                if er[k] >= 0.999:
-                    al = 0.09                      # erased: ghosting only
-            cv.text(s, F['hand'], np.array([x, ys+a, fl+up]), u, v, L, col, align='left', depth=D(a+0.7, up)-0.001, measure=measure,
-                    alpha=al)
-        # revision 8 (R8-14): after "cup" three overlapping eraser strokes, south to north, each a soft smear 0.35 m tall,
-        # wipe the three translations and line 30's sentence into ghosting (the writing left at 6-10 % luminance)
-        _bl = 0.45+F['hand'].width('She poured coffee into her ', L)
-        dmin = min(D(a_+0.7, up_) for (a_, up_) in ((0.30, 1.43), (0.45, 1.16), (0.45, 0.89), (0.45, 0.63), (_bl+0.71, 0.635),
-                                                   (0.4, 1.3), (0.4, 1.1)))
-        for k, (e_, zc) in enumerate(zip(er, (1.40, 1.10, 0.78))):
-            if e_ <= 1e-3:
-                continue
-            a0, a1 = 0.22, 2.16
-            head = a0+(a1-a0)*e_
-            for j, (wf, al) in enumerate(((1.1, 0.5), (1.0, 0.8), (0.85, 0.92))):
-                pts = [(x, ys+a0+(head-a0)*s_, fl+zc+0.02*math.sin(9*s_+k)) for s_ in np.linspace(0, 1, 16)]
-                pc = cam.to_cam(np.array([x, ys+(a0+head)/2, fl+zc]))
-                wpx = 0.35*wf*cam.fpx/max(pc[2], 0.1)
-                cv.line(pts, '#EEECE6', w=wpx, alpha=al, depth=dmin-0.002-0.00001*(k*3+j))
-            if e_ < 1.0:                           # the eraser's felt pad at the stroke's head
-                cv.poly([(x, ys+head+dy, fl+zc+dz) for (dy, dz) in ((-0.07, -0.16), (0.07, -0.16), (0.07, 0.16), (-0.07, 0.16))],
-                        fill='#4E5A6A', line=P['outline'], w=2, depth=dmin-0.003)
+            cv.text(s, F['hand'], np.array([x, ys+a, fl+up]), u, v, L, col, align='left', depth=D(a+0.7, up)-0.001, measure=measure)
         if stage.get('trans'):
             T('The cat sat on the mat.', 0.30, 1.43, measure='board: English (recognition)', k=0)
             T('Die Katze saß auf der Matte.', 0.45, 1.16, measure='board: German (recognition)', k=1)
             T('Le chat était assis sur le tapis.', 0.45, 0.89, measure='board: French (recognition)', k=1)
-            la_ = 0.09 if er[1] >= 0.999 else 1.0
-            cv.line([(x, ys+0.36, fl+1.40), (x, ys+0.37, fl+1.24), (x, ys+0.44, fl+1.22)], ink, w=4, depth=D(0.4, 1.3), alpha=la_)
-            cv.line([(x, ys+0.33, fl+1.40), (x, ys+0.34, fl+0.97), (x, ys+0.44, fl+0.95)], ink, w=4, depth=D(0.4, 1.1), alpha=la_)
+            cv.line([(x, ys+0.36, fl+1.40), (x, ys+0.37, fl+1.24), (x, ys+0.44, fl+1.22)], ink, w=4, depth=D(0.4, 1.3))
+            cv.line([(x, ys+0.33, fl+1.40), (x, ys+0.34, fl+0.97), (x, ys+0.44, fl+0.95)], ink, w=4, depth=D(0.4, 1.1))
         if stage.get('next'):
             T('She poured coffee into her', 0.45, 0.63, measure='board: next-word sentence', k=2)
             blank0 = 0.45+F['hand'].width('She poured coffee into her ', L)
-            cv.line([(x, ys+blank0, fl+0.62), (x, ys+blank0+0.24, fl+0.62)], ink, w=4, depth=D(1.8, 0.62),
-                    alpha=0.09 if er[2] >= 0.999 else 1.0)
+            cv.line([(x, ys+blank0, fl+0.62), (x, ys+blank0+0.24, fl+0.62)], ink, w=4, depth=D(1.8, 0.62))
             c1 = stage.get('cup1', 0.0)
             if 0 < c1 < 0.55:          # a single honey bead settling into the blank
                 zb = 0.66+0.35*(1-c1/0.55)**2

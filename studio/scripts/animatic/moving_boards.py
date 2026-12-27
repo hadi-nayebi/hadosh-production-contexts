@@ -73,7 +73,7 @@ SWITCH_AT = {          # revision 7
     'L29c': 95.20,
     'L29b': 96.40,    # the board at recognition size
     'L27c': 88.00,    # revision 8: the room through the opening
-    'L30c': 100.70,   # revision 8: the erasure
+    'L30c': 101.56,   # revision 8.1: the erasure, from "language." (R81-6)
     'L30b': 99.13,    # "cup" on "next word"
     'L31c': 103.95,   # the stacks on "a new architecture"
     'L31': 104.79,    # the glint on "around attention"

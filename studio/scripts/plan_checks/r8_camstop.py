@@ -160,7 +160,7 @@ def report(name, camf, t0, t1):
     return ts, v, st
 
 # ---------------------------------------------------------------- revision 8 camera re-keys
-rev7 = CP.cam_at
+rev7 = CP.cam_at7          # (revision 8.1: campath.cam_at is now revision 8.1's camera; revision 7's is cam_at7)
 
 # R8-C1: the push already moving at frame 0. Revision 7's push (0.27 m/s) reverses into the crane's eastward follow
 # at about 0:01.3. Revision 8 starts the camera 0.30 m further east with an extra westward glide that fades by 0:01.6
@@ -462,8 +462,44 @@ def main():
     say(f'         the message: em {em(9.5):.0f} px at 9.5 m, {em(8.0):.0f} at 8.0 m, {em(push8(139.66)):.0f} at 2:19.66 '
         f'(its line "Meet me by the river" about 9.4 em: {9.4*em(push8(139.66)):.0f} px wide, title-safe 1,728)')
     say(f'         C15 pre-lift rise eased in from 2:18.0 (0.25 m/s by 2:19.0): z {zpre8(138.5):.3f} m at 2:18.5, {zpre8(139.66):.3f} at "turn"')
+    part4()
     with open(OUT, 'w') as fh:
         fh.write('\n'.join(LOG)+'\n')
+
+
+def part4():
+    """revision 8.1 (R81-10): the camera the animatic draws, campath.cam_at = the revision 8 re-keys (cam8 here) with the
+    editor's seams (SEAMS8), the C9 turn's acceleration (A_TURN_C9) and C14's two re-timings (WARPS81) taken into the plan"""
+    say('\n4. Revision 8.1: campath.cam_at (the seams, the C9 turn\'s acceleration and the C14 re-timings in the plan)')
+    win = [(a, b, 'seam') for (a, b) in CP.SEAMS8]+[(a, b, 're-timing') for (a, b, _) in CP.WARPS81]+[(70.0, 77.6, 'C9 turn (A_TURN_C9)')]
+    say('  windows: '+'; '.join(f'{mmss(a)}-{mmss(b)} {k}' for a, b, k in win))
+    worst = (0.0, 0.0)
+    worst_ang = (0.0, 0.0)
+    for k in range(0, 4362):
+        t = k/30
+        if any(a-1e-9 <= t <= b+1e-9 for a, b, _ in win):
+            continue
+        o1, p1, y1, f1 = CP.cam_at(t)
+        o0, p0, y0, f0 = cam8(t)
+        dp = float(np.linalg.norm(np.asarray(o1)-np.asarray(o0)))
+        da = max(abs(p1-p0), abs(y1-y0), abs(f1-f0))
+        if dp > worst[0]:
+            worst = (dp, t)
+        if da > worst_ang[0]:
+            worst_ang = (da, t)
+    say(f'  outside the windows campath.cam_at equals the revision 8 re-keys: largest position difference {worst[0]:.3f} m '
+        f'(at {mmss(worst[1])}), largest angle or focal difference {worst_ang[0]:.3f} (at {mmss(worst_ang[1])})')
+    say('  the camera-stop rule on campath.cam_at:')
+    allw = list(WINDOWS)+[(f'{k} {mmss(a)}-{mmss(b)}', max(0.0, a-0.3), b+0.3) for a, b, k in win]
+    bad = 0
+    for name, a, b in allw:
+        r = report(name, CP.cam_at, a, b)
+        if r[2]:
+            bad += 1
+    for (a, b, D) in CP.WARPS81:
+        sp = [(CP.warp81(t+0.005)-CP.warp81(t-0.005))/0.01 for t in np.arange(a+0.01, b-0.01, 0.01)]
+        say(f'  re-timing {mmss(a)}-{mmss(b)} (D {D} s): the camera runs {min(sp):.3f} to {max(sp):.3f} x its revision 8 speed')
+    say(f'  windows with a stop: {bad}')
 
 if __name__ == '__main__':
     main()

@@ -1,0 +1,27 @@
+G8 camera-stop test: /home/claude/q4/wt/studio/03-animatic/animatic.mp4
+1454 drawings at 10.00 per second (every 3 film frames, offset 0); fade from 2:23.5
+rule: no stretch of 0.3 s or more under 10 px/s (fade excepted); no one-drawing start from under 10 to over 30 px/s
+image speed: median 159 px/s; drawings under 10 px/s: 8 of 1453
+
+STOPS (0):
+
+Not counted (a fast sweep: the camera fit follows far, slow features while a near surface sweeps; whole-frame step 4 or more) (0):
+
+UNEASED STARTS (0):
+
+ONE-DRAWING LURCHES (listed, judge by eye) (13):
+  0:01.8: 233 -> 606 px/s
+  0:07.0: 62 -> 225 px/s
+  0:10.2: 105 -> 545 px/s
+  0:12.4: 134 -> 523 px/s
+  0:42.0: 196 -> 1103 px/s
+  1:14.4: 15 -> 245 px/s
+  1:57.3: 65 -> 260 px/s
+  2:02.8: 106 -> 418 px/s
+  2:11.0: 122 -> 363 px/s
+  2:13.7: 150 -> 1462 px/s
+  2:19.7: 49 -> 221 px/s
+  2:19.8: 221 -> 849 px/s
+  2:20.2: 84 -> 505 px/s
+
+G8 PASS

@@ -114,7 +114,7 @@ def grid_stillness():
         med = float(np.median(np.r_[step[lo:i], step[i+1:hi]])) if hi-lo > 1 else 0.0
         if step[i] > 6 and step[i] > 2.5*max(med, 0.5) and share[i] > 0.30 and ts[i] < 144.3:
             jumps.append((round(float(ts[i]), 2), round(float(step[i]), 1), round(float(med), 1), round(float(share[i])*100)))
-    np.savez(os.path.join(D, 'logs', 'grid_v5.npz'), R=R)
+    np.savez(os.path.join(D, 'logs', 'grid_v6.npz'), R=R)
     per_line = []
     for (n, s_, e, txt) in v8_times.lines():
         m = (R[:, 0] >= s_-0.3) & (R[:, 0] <= e+0.3)
@@ -152,7 +152,7 @@ def load_logs(kind='measures'):
     rows (the same world, measured with the final measuring code), falling back to the frame logs"""
     rows = []
     if kind == 'measures':
-        for p in glob.glob(os.path.join(D, 'logs', 'measures_v5_*.json')):
+        for p in glob.glob(os.path.join(D, 'logs', 'measures_v6_*.json')):
             rows += json.load(open(p))
     if not rows:
         last = {}

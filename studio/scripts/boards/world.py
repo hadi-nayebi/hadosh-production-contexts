@@ -459,6 +459,36 @@ def _gaps():
 GAPS = _gaps()
 from shapely.ops import unary_union as _uu   # noqa: E402
 GAPS_U = _uu(GAPS)
+
+
+def _gaps_top():
+    """revision 8.1 (R81-4, V5-04, story lines 23-24): the hill gaps as the region view draws them from above the deck
+    (above_deck only; 1:10.4-1:16): each the gap stretched 1.5-1.6 x east-west (along the line of sight) and 1.35 x
+    north-south, with two smaller lobes on its flanks, so seen from 3-12 km at 20-30 deg down it is a broad irregular
+    opening (about 1 : 1 on screen), not a thin lens (the round gaps foreshortened to 3 : 1 lenses read as boats or
+    canoes; stretched 2.5 x they read as long slashes);
+    its east end stays where the gap's was. The under-deck shots keep GAPS"""
+    out = []
+    for gi, g in enumerate(GAPS):
+        b = g.bounds
+        cx, cy = g.centroid.x, g.centroid.y
+        rx, ry = (b[2]-b[0])/2, (b[3]-b[1])/2
+        sx = (1.5, 1.6, 1.5)[gi]
+        rx2 = rx*sx
+        ry = ry*1.35
+        cx2 = cx-(rx2-rx)*0.8
+        main = SPoly([(cx2+rx2*math.cos(a)*(1+0.10*math.sin(3*a+gi)+0.06*math.sin(5*a+2*gi)),
+                       cy+ry*math.sin(a)*(1+0.12*math.cos(2*a+gi)+0.05*math.sin(4*a))) for a in np.linspace(0, 2*math.pi, 64)[:-1]])
+        lobes = []
+        for k, (fx, fy, fr) in enumerate(((-0.45, 0.75, 0.55), (0.25, -0.8, 0.45))):
+            lx, ly, lr = cx2+fx*rx2, cy+fy*ry, fr*ry
+            lobes.append(SPoly([(lx+lr*1.6*math.cos(a)*(1+0.1*math.sin(3*a+k)), ly+lr*math.sin(a)) for a in np.linspace(0, 2*math.pi, 32)[:-1]]))
+        out.append(_uu([main]+lobes).buffer(120, 8).buffer(-120, 8).simplify(15))
+    return out
+
+
+GAPS_TOP = _gaps_top()
+GAPS_TOP_U = _uu(GAPS_TOP)
 VILLAGE = (-4600.0, 1500.0)
 T_BREAK_OPEN, T_BREAK_CLOSE = 47.0, 83.1
 
@@ -483,6 +513,13 @@ def underside_col(d, dim=0.0, cliff=False, glow=0.0):
         c = mix_hex(c, P['deck_pocket'], glow)
     c = haze(c, d, 14000.0, to=P['deck_base_hz'])
     return mix_hex(c, P['haze'], dim) if dim else c
+
+
+# revision 8.1 (R81-1, V5-01): the lobes' lit bellies at half their revision 6 strength (0.32 -> 0.16), everywhere, so
+# the underside's brightest texture behind cream text stays under the 4.5:1 limit by itself; the relief (the creases)
+# is unchanged. This, the text's light cream (timeline.CREAM_LIGHT) and the soft closing rain replace revision 8's clear
+# zone, which held the lobes flat and dark in an ellipse round each text (read as a disc, a spotlight or a banner)
+BELLY_A = 0.16
 
 
 def lod_cells(cam, x0, x1, y0, y1, z, cell, k=0.12, maxd=60000.0, root=8000.0):
@@ -577,7 +614,7 @@ def underside(cv, cam, brk=None, base=BASE, cell=150.0, maxd=60000.0, avoid=None
                 cv.poly(cres, fill=dk, alpha=0.7, depth=2e9+d-1, layer=1)
                 # revision 6 (R6-22): each lobe's lit belly, a soft lighter pocket beside its crease
                 belly = [(ox+rr*0.55*math.cos(q)+rr*0.25, oy+rr*0.5*math.sin(q), base-0.5) for q in np.linspace(0, 2*math.pi, 12)]
-                cv.poly(belly, fill=mix_hex(col, P['deck_pocket'], 0.45), alpha=0.32, depth=2e9+d-1.5, layer=1)
+                cv.poly(belly, fill=mix_hex(col, P['deck_pocket'], 0.45), alpha=BELLY_A, depth=2e9+d-1.5, layer=1)
         if wisps and d < 3500 and hsh(int(xa), int(ya), 150) > 0.55 and len(polys) == 1:
             wz = base-12-25*hsh(int(xa), int(ya), 151)
             wy = (ya+yb)/2; wx = xa+size*hsh(int(xa), int(ya), 152)
@@ -723,6 +760,18 @@ def deck_top_surface(cv, cam, top, brk=None, cell=300.0, maxd=60000.0, haze_D=30
         if fill:
             for pg in polys:
                 cv.poly([(a, b, top) for (a, b) in pg], fill=col, alpha=alpha, depth=-1e6+d, layer=5)
+            # revision 8.1 (R81-4, V5-04): the thin deck has no hill gaps (a 2.4 m film carries no 1-2 km holes; they read as
+            # dark puddles on the 2024 film): the film closes over them, and they open only as the deck thickens past
+            # about 60-320 m in the swell (one ease), never in one drawing
+            gk = 1.0-min(max((top-BASE-60.0)/260.0, 0.0), 1.0)
+            if gk > 0.005 and xa < -3500 and GAPS_U.intersects(SBox(xa, ya, xb, yb)):
+                bx = SBox(xa, ya, xb, yb)
+                for gg in GAPS:
+                    hole = gg.intersection(bx)
+                    for hp in getattr(hole, 'geoms', [hole]):
+                        if hp.is_empty or not hasattr(hp, 'exterior'):
+                            continue
+                        cv.poly([(a, b, top) for (a, b) in list(hp.exterior.coords)[:-1]], fill=col, alpha=alpha*gk, depth=-1e6+d-0.5, layer=5)
         size = xb-xa
         if not polys:
             continue
@@ -773,12 +822,14 @@ def _split_holes(pg, depth=0):
     return out
 
 
-def _soft_walls(cv, cam, pts, thick, wout, base, top, alpha):
+def _soft_walls(cv, cam, pts, thick, wout, base, top, alpha, f_low=0.0):
     """revision 8 (R8-8): the forming valley's walls as three translucent bands, each one screen-space surface with one
-    fill id (no seams between strips or segments, so never a mesh), shaded cloud darkening upward from warm feet"""
+    fill id (no seams between strips or segments, so never a mesh), shaded cloud darkening upward from warm feet.
+    revision 8.1 (R81-2): drawn only from f_low (valley_low) up, with a feathered lower edge"""
     from shapely.geometry import Polygon
     from shapely.ops import unary_union
-    bands = [(0.0, 1.0)]                 # one surface, one fill id: no seam anywhere
+    fe = min(0.12, 1.0-f_low)
+    bands = [(f_low+fe, 1.0)] if f_low <= 0.0 else [(f_low+fe, 1.0), (f_low+fe*0.5, f_low+fe), (f_low, f_low+fe*0.5)]
     for bi, (f0, f1) in enumerate(bands):
         quads = []
         for i in range(len(pts)-1):
@@ -798,14 +849,96 @@ def _soft_walls(cv, cam, pts, thick, wout, base, top, alpha):
         col = mix_hex(face_col(0.3+0.7*(f0+f1)/2), '#7A5A3C', 0.2+0.3*(f0+f1)/2)
         d = float(np.linalg.norm(np.array([300.0, 0.0, (base+top)/2])-cam.pos))
         fid = cv.fid; cv.fid += 1
+        ba = alpha*(1.0, 0.55, 0.25)[bi]
         for pg in getattr(u, 'geoms', [u]):
             if pg.is_empty or not hasattr(pg, 'exterior'):
                 continue
             for piece in _split_holes(pg):
-                cv.spoly(list(piece.exterior.coords)[:-1], fill=col, alpha=alpha, layer=5, depth=d+300-bi*0.01, fid=fid)
+                cv.spoly(list(piece.exterior.coords)[:-1], fill=col, alpha=ba, layer=5, depth=d+300-bi*0.01, fid=fid)
 
 
-def break_walls(cv, cam, top, brk, base=BASE, alpha=1.0, valley=False):
+def valley_low(cam, pts, thick, wout, base=BASE):
+    """revision 8.1 (R81-2, V5-02): the lowest fraction of the forming valley's wall height whose ring, seen from the
+    camera, is wider than the frame (it contains both of the frame's bottom corners, or passes behind the camera), so
+    the valley's visible lower edge always crosses the frame from side to side and is never a closed ring (a porthole or
+    a crater). None while even the rim is narrower than the frame (1:21.0-1:21.45). Found by bisection; the camera only
+    descends here, so it falls continuously: 0.94 at 1:21.5, 0.56 at 1:21.8, 0.30 at 1:22.2, 0 from 1:22.6"""
+    from shapely.geometry import Polygon
+
+    def wide(fz):
+        q = []
+        for a in pts[:-1]:
+            a = np.array(a)
+            c = cam.px(np.r_[a+_out_dir(a)*wout*fz, base+thick*fz])
+            if c[2] <= 1.0:
+                return True
+            q.append((float(c[0]), float(c[1])))
+        pg = Polygon(q).buffer(0)
+        return pg.contains(SPoint(-40.0, 1120.0)) and pg.contains(SPoint(1960.0, 1120.0))
+    if not wide(1.0):
+        return None
+    if wide(0.0):
+        return 0.0
+    lo, hi = 0.0, 1.0
+    for _ in range(18):
+        m = 0.5*(lo+hi)
+        if wide(m):
+            hi = m
+        else:
+            lo = m
+    return hi
+
+
+def valley_puffs(cv, cam, pts, thick, wout, base, top, alpha, f_low=0.0):
+    """revision 8.1 (R81-2, V5-02, story line 25): the valley's walls are cloud condensing in place: soft puffs on a
+    fixed grid over the sloping walls (every ~110 m along the rim, five rows up the slope), each a rounded billow seen
+    face-on with a lit cap, coloured by its height on the slope (honey-lit by the town at the feet, shaded in the middle,
+    sky-lit near the top), each fading in on its own clock as the cover builds (alpha), so the walls form as a gathering of
+    cloud with gaps between, never as a flat crust with a hole; the lowest row hangs over the foot (a soft lobed edge)"""
+    if alpha <= 0.01 or cam.pos[2] <= base:
+        return
+    u = cam.right
+    v = np.cross(cam.fwd, u)
+    v = -v if v[2] < 0 else v
+    rows = ((0.02, '#E9B56A', 0.75), (0.2, '#C99A62', 0.7), (0.42, '#A9825E', 0.65), (0.64, '#B39376', 0.6), (0.86, '#D6BFA4', 0.6))
+    for i in range(len(pts)-1):
+        a, b = np.array(pts[i]), np.array(pts[i+1])
+        na, nb = _out_dir(a), _out_dir(b)
+        L = float(np.linalg.norm(b-a))
+        n_in = -(na+nb)/np.linalg.norm(na+nb)
+        normal = np.r_[n_in*math.cos(SLOPE), math.sin(SLOPE)]
+        mid = np.r_[(a+b)/2-n_in*wout/2, (base+top)/2]
+        if float(np.dot(cam.pos-mid, normal)) <= 0:          # (a wall facing away is not seen, as break_walls)
+            continue
+        nj = max(1, int(L//110))
+        for j in range(nj):
+            for ri, (fz0, col, a0) in enumerate(rows):
+                h = hsh(int(a[0])+j, int(a[1])+ri, 701)
+                s0 = (j+0.2+0.6*hsh(int(a[0]), j*7+ri, 702))/nj
+                fz = min(0.98, fz0+0.14*hsh(int(a[1]), j*5+ri, 703))
+                fl = min(max((fz-f_low)/0.4, 0.0), 1.0)           # (revision 8.1: none under the visible lower edge; fading in
+                fl = fl*fl*(3-2*fl)                               # over 0.4 of the wall, 3-4 drawings, as the edge descends)
+                if fl <= 0.0:
+                    continue
+                m2 = a+(b-a)*s0+(na+(nb-na)*s0)*wout*fz
+                p = np.r_[m2, base+thick*fz]
+                cc = cam.to_cam(p)
+                if cc[2] < 50:
+                    continue
+                k = min(max((alpha*1.6-0.6*h)/0.4, 0.0), 1.0)
+                k = k*k*(3-2*k)*fl
+                if k <= 0.01:
+                    continue
+                d = float(np.linalg.norm(cc))
+                r = (55.0+60.0*hsh(j, int(a[0])+ri, 704))*(0.7+0.3*k)
+                blob = [p+u*r*1.25*math.cos(q)*(1+0.12*math.sin(3*q+j))+v*r*0.85*math.sin(q)*(1+0.1*math.cos(2*q+ri))
+                        for q in np.linspace(0, 2*math.pi, 14)[:-1]]
+                cv.poly(blob, fill=haze(col, d, 9000), alpha=a0*k, depth=d+299.0-ri*0.01, layer=5)
+                cap = [p+v*r*0.25+u*r*0.8*math.cos(q)+v*r*0.45*math.sin(q) for q in np.linspace(0, math.pi, 9)]
+                cv.poly(cap, fill=haze(mix_hex(col, '#FFF1D6', 0.45), d, 9000), alpha=0.45*a0*k, depth=d+298.9-ri*0.01, layer=5)
+
+
+def break_walls(cv, cam, top, brk, base=BASE, alpha=1.0, valley=False, puff_k=1.0):
     """the break's soft, honey-lit walls, sloping outward 35 deg from vertical (revision 7, R7-6) under an irregular
     rim of cumulus heads, so from above it reads as a soft valley in the cloud, never a well"""
     if brk is None or top-base < 3:
@@ -825,9 +958,21 @@ def break_walls(cv, cam, top, brk, base=BASE, alpha=1.0, valley=False):
         ui = min(max((top+400.0-cam.pos[2])/800.0, 0.0), 1.0)      # (+- 400 m: G2 measured 64-75 % of pixels per step at +- 200 m)
         ki = ui*ui*(3-2*ui)
     wall_fid = [None]
-    soft = valley and alpha < 0.999
+    # revision 8.1 (R81-2, V5-02): the valley is always drawn as forming cloud (a veil and its puffs, valley_puffs), formed
+    # or not, so nothing switches when it completes; read as a crater or a hole in a crust when it was one flat band
+    soft = valley
+    foot_k = 1.0
     if soft:
-        _soft_walls(cv, cam, pts, thick, wout, base, top, alpha)
+        # revision 8.1 (R81-2): the walls are drawn only from valley_low up (the cloud condenses from the deck top down,
+        # its lower edge always wider than the frame); while even the rim is narrower than the frame, none
+        f_low = valley_low(cam, pts, thick, wout, base)
+        if f_low is None:
+            return
+        _soft_walls(cv, cam, pts, thick, wout, base, top, 0.45*alpha, f_low=f_low)
+        valley_puffs(cv, cam, pts, thick, wout, base, top, alpha*puff_k, f_low=f_low)
+        # (no foot lobes on the forming valley: above the foot they drew a closed honey arc round the floor, and from
+        # inside it, with the walls faint, a lone honey ribbon across the city, 1:23.0-1:23.7)
+        foot_k = 0.0
     for i in range(len(pts)-1):
         a, b = np.array(pts[i]), np.array(pts[i+1])
         na, nb = _out_dir(a), _out_dir(b)
@@ -867,7 +1012,7 @@ def break_walls(cv, cam, top, brk, base=BASE, alpha=1.0, valley=False):
         L = float(np.linalg.norm(b-a))
         tdir = (b-a)/max(L, 1e-6)
         # cumulus domes lit on the slope, and an irregular rim of heads along the top edge
-        nj = max(1, int(L//40))
+        nj = max(1, int(L//40)) if not valley else 0      # (revision 8.1: no pale domes on the valley's walls: "petals")
         for j in range(2*nj):
             if hsh(int(a[0]), j, 191) < 0.25:
                 continue
@@ -896,8 +1041,8 @@ def break_walls(cv, cam, top, brk, base=BASE, alpha=1.0, valley=False):
             m2 = a+(b-a)*((j+0.5)/max(1, int(L//35)))
             r = 14.0+12.0*hsh(int(m2[0]), j, 194)
             lobe = [(m2[0]+tdir[0]*r*1.4*math.cos(q), m2[1]+tdir[1]*r*1.4*math.cos(q), base-r*0.8*math.sin(q)) for q in np.linspace(0, math.pi, 9)]
-            cv.poly(lobe, fill=haze(mix_hex(face_col(0.02), '#4E3828', 0.6*ki), d, 9000), alpha=0.9*alpha**3,
-                    depth=d+300.2, layer=5)
+            lc = mix_hex(face_col(0.02), '#4E3828', 0.6*ki) if not valley else mix_hex(P['deck_glow'], P['honey'], 0.4)
+            cv.poly(lobe, fill=haze(lc, d, 9000), alpha=(0.9 if not valley else 0.45)*alpha**3*foot_k, depth=d+300.2, layer=5)
 
 
 def draw_deck(cv, cam, top=TOP, brk=None, base=BASE, cell=150.0, maxd=60000.0, avoid=None, cleared=None, glint=None, top_fill=True,
@@ -932,11 +1077,14 @@ def village_lights(cv, cam):
 
 
 def gap_rims(cv, cam, top, fade=None):
-    """from above, the gaps are soft openings (revision 8, R8-13): a feathered rim of lit cumulus outside, and inside it
-    the opening's shaded cloud wall, darker toward the floor, never a cut or a striped oval; fade(x) for the tide"""
+    """from above, the gaps are soft openings in the cloud (revision 8.1, R81-4, V5-04; was revision 8's lit rim line and
+    three dark inset wall bands, read as boats, canoes or drilled pits): the edge is a ring of small cumulus heads, lit
+    on top, leaning over the opening (overlapping, irregular, never a line); under them the wall falls away in soft shade
+    (feathered strokes inside the edge, darkest at the heads' feet, none with an edge of its own); the floor is lit land
+    (timeline.gap_floors). fade(x) for the tide"""
     if cam.pos[2] <= top:
         return
-    for g in GAPS:
+    for gi, g in enumerate(GAPS_TOP):
         c = g.centroid
         fa = 1.0 if fade is None else fade(c.x)
         if fa <= 0.02:
@@ -946,18 +1094,43 @@ def gap_rims(cv, cam, top, fade=None):
             continue
         d = float(np.linalg.norm(cc))
         ppm = cam.fpx/cc[2]
-        col = haze(mix_hex('#F6DDB0', P['deck_glow'], 0.25), d, 30000)
-        ring = [(px_, py_, top+1) for (px_, py_) in list(g.exterior.coords)]
-        # the shaded wall: bands inside the edge, each lower and darker (the opening's far wall faces the camera)
-        for k, (inset, a, colw) in enumerate(((70.0, 0.45, '#7A5A3E'), (150.0, 0.35, '#6A4E38'), (230.0, 0.25, '#5A4232'))):
-            gi = g.buffer(-inset)
-            if gi.is_empty or not hasattr(gi, 'exterior'):
+        lit = haze('#EED5A6', d, 30000)
+        tone = haze('#C8A574', d, 30000)
+        shade = haze('#8E6E50', d, 30000)
+        # the wall: feathered shade inside the edge (three soft strokes, widest faintest), on the cloud's own colour
+        for k, (wm, a) in enumerate(((200.0, 0.06), (100.0, 0.07))):          # (session 2: fainter; they drew terraces)
+            gi_ = g.buffer(-wm*0.55)
+            if gi_.is_empty or not hasattr(gi_, 'exterior'):
                 continue
-            z = top-120.0*(k+1)
-            cv.line([(px_, py_, z) for (px_, py_) in list(gi.exterior.coords)], haze(colw, d, 30000), w=max(2.0, min(80.0, 160.0*ppm)),
+            cv.line([(px_, py_, top-60.0*(k+1)) for (px_, py_) in list(gi_.exterior.coords)], shade, w=max(2.0, min(80.0, wm*ppm)),
                     alpha=a*fa, depth=-1e6-58+d*1e-4+k*1e-6, layer=5)
-        for k, (wm, a) in enumerate(((120.0, 0.25), (60.0, 0.45), (25.0, 0.6))):
-            cv.line(ring, col, w=max(2.0, min(50.0, wm*ppm)), alpha=a*fa, depth=-1e6-60+d*1e-4-k*1e-6, layer=5)
+        # the heads: along the edge every 90-150 m, radius 45-110 m, centred 0-40 m inside the edge (leaning over it)
+        ring = g.exterior
+        L = ring.length
+        sd = 0.0
+        k = 0
+        while sd < L:
+            p0 = ring.interpolate(sd); p1 = ring.interpolate(min(sd+5.0, L))
+            tx, ty = p1.x-p0.x, p1.y-p0.y
+            n = math.hypot(tx, ty) or 1.0
+            nx, ny = ty/n, -tx/n                              # outward normal of a counter-clockwise ring
+            if not g.contains(SPoint(p0.x-nx*10, p0.y-ny*10)):
+                nx, ny = -nx, -ny
+            r = 120.0+140.0*hsh(gi, k, 640)
+            off = 30.0+60.0*hsh(gi, k, 641)
+            hx, hy = p0.x-nx*off, p0.y-ny*off
+            blob = [(hx+r*math.cos(q)*(1+0.15*math.sin(3*q+k)), hy+r*0.85*math.sin(q)*(1+0.12*math.cos(2*q+gi)), top+8.0+10*hsh(gi, k, 642))
+                    for q in np.linspace(0, 2*math.pi, 14)[:-1]]
+            # its shaded underside first (offset toward the opening), then its lit top
+            und = [(x_-nx*0.35*r, y_-ny*0.35*r, z_-4) for (x_, y_, z_) in blob]
+            # (revision 8.1, session 2: fainter, so the heads read as the cloud's own edge, never a pale gunwale round a
+            # dark hull)
+            cv.poly(und, fill=shade, alpha=0.16*fa, depth=-1e6-61+d*1e-4-k*1e-7, layer=5)
+            cv.poly(blob, fill=tone, alpha=0.16*fa, depth=-1e6-62+d*1e-4-k*1e-7, layer=5)
+            top_ = [(hx+(x_-hx)*0.55+nx*0.15*r, hy+(y_-hy)*0.55+ny*0.15*r, z_+2) for (x_, y_, z_) in blob]
+            cv.poly(top_, fill=lit, alpha=0.12*fa, depth=-1e6-63+d*1e-4-k*1e-7, layer=5)
+            sd += 160.0+100.0*hsh(gi, k, 643)
+            k += 1
 
 
 def gap_veils(cv, cam, base=BASE):
@@ -1215,7 +1388,7 @@ def thread_reads(cam, x, y, h, ztop=BASE, brk=None, front=None):
 
 def draw_rain(cv, cam, select, t=0.0, maxd=7000, age=99.0, every=1, region=None, brk=None,
               near_min=20.0, spacing=16.0, curtain=True, pockets=True, ztop=BASE, avoid=None, stats=None,
-              bright=1.0, back=False, keep=None, order=None, front=None):
+              bright=1.0, back=False, keep=None, order=None, front=None, thin=1.0, dof=(1.0, 1.0)):
     """rev 4 rain (R4-11): every active shaft is a faint thread from the deck base to its roof
     with its beads sliding down it; threads stand >= `spacing` px apart at the base line on
     screen (nearest kept first); beyond 2.5 km the rain is a soft striated curtain card."""
@@ -1301,28 +1474,43 @@ def draw_rain(cv, cam, select, t=0.0, maxd=7000, age=99.0, every=1, region=None,
         if clash:
             continue
         grid.setdefault((gx, gy), []).append(key)
+        # revision 8.1 (R81-1): the closing shot thins the whole rain by a fixed hash per thread, each thread fading over
+        # its own 15 % of the range (so no thread pops and the kept ones never move)
+        vis = 1.0
+        if thin < 0.999:
+            vis = min(max((thin-hsh(int(x), int(y), 97))/0.15+1.0, 0.0), 1.0) if thin > 0 else 0.0
+            if vis <= 0.0:
+                continue
+        n0_ = len(cv.items)
         # the thin thread stays whole behind the text (cutting it leaves a hole that reads as a
         # label shape); only its beads, the busy marks, leave the clearing
-        thread(cv, cam, x, y, ztop, zlow, alpha=bright*(0.3 if dh < 600 else 0.3-0.23*min(1, (dh-600)/1400)))
+        thread(cv, cam, x, y, ztop, zlow, alpha=dof[0]*bright*(0.3 if dh < 600 else 0.3-0.23*min(1, (dh-600)/1400)))
         cut = None if len(segs) == 1 and segs[0] == (h, ztop) else (
             (segs[0][1] if segs[0][0] == h else h), (segs[-1][0] if segs[-1][1] == ztop else ztop))
         far_k = 1.0-0.8*min(1.0, max(dh-600.0, 0.0)/1400.0)
         if zlow > h+0.01:
             cut = (h-1.0, zlow+3.0)
             # the retreating tip carries its last bead, drawn 1.5 x brighter: the brightest moving point of its thread
-            draw_bead(cv, cam, (x, y, zlow), bead_d(zlow)*1.5, layer=5, fade=False, alpha=min(1.0, 1.5*far_k))
+            draw_bead(cv, cam, (x, y, zlow), bead_d(zlow)*1.5, layer=5, fade=False, alpha=dof[1]*min(1.0, 1.5*far_k))   # (8.1: out of focus too)
         if back and isinstance(keep, dict):
             # (revision 7: the beads reverse without a jump: at the turn their phase equals the forward phase)
             phs = t-ph-2.0*keep['t0']
         else:
             phs = ph+t
-        shaft_beads(cv, cam, x, y, h, phs, ztop=ztop, age=age, every=every, alpha=min(1.0, bright*1.2)*far_k, back=back, cut=cut)
+        shaft_beads(cv, cam, x, y, h, phs, ztop=ztop, age=age, every=every, alpha=dof[1]*min(1.0, bright*1.2)*far_k, back=back, cut=cut)
+        if vis < 0.999:
+            for it in cv.items[n0_:]:
+                it['alpha'] *= vis
         if pockets and dh < 1800 and ztop == BASE:
             deck_pocket(cv, cam, x, y, 22.0, 0.7)
         n += 1
     if stats is not None:
         stats['threads'] = n
     # the far rain: a soft, vertically striated curtain card under the base
+    # revision 8.1 (R81-4, V5-22): only seen from under the base (from above the deck it showed through the translucent
+    # region glow as straight full-height lines over the map)
+    if cam.pos[2] >= ztop:
+        far = {}
     for (kx, ky), h in far.items():
         c = np.array([(kx+0.5)*220, (ky+0.5)*220, (h+ztop)/2])
         cc = cam.to_cam(c)

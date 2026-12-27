@@ -76,6 +76,12 @@ def city_k(cam, t):
     and ground tiles); below 1.7 km it is the city; between, one fade (1:10.6-1:11.7 up, 1:21.4-1:22.4 down)"""
     if not (66.0 <= t < 84.0):
         return 1.0
+    if t >= 78.0:
+        # revision 8.1 (session 2, G2 on v6: 67 % of pixels changed in one drawing at 1:21.8): on the way down the
+        # handover runs by the clock over 1:21.0-1:22.8 (1.8 s, at most 0.10 a drawing), not by height over 2.4-1.7 km
+        # (0.19 a drawing): with the valley's opening now wider than the frame the city fills the frame while it hands
+        # over, where v5's crust had hidden most of it
+        return S5((t-81.0)/1.8)
     return S5((2400.0-cam.pos[2])/700.0)
 
 
@@ -239,9 +245,29 @@ def _zone_shape(box, e):
     return _Pg([(cx+rx*math.cos(q), cy+ry*math.sin(q)) for q in np.linspace(0, 2*math.pi, 72, endpoint=False)])
 
 
+ZONE_DISC = False              # revision 8.1 (R81-1): the disc is gone (it read as a dark patch, V5-01); see Wd.BELLY_A
+# revision 8.1 (R81-1): the words set against the underside (the hero line and its pieces, "river" once lifted) are light
+# cream, the same hue 10 % lighter (luminance 0.88 against cream's 0.80): 4.5:1 against a ring at 0.156 rather than 0.138
+CREAM_LIGHT = '#FAF0DA'
+RAIN_CULL = False             # revision 8.1 (R81-1): rain passes behind "river" (a culled column read as a banner, V5-01)
+
+
+CLOSE_THREAD, CLOSE_BEAD, CLOSE_THIN = 0.2, 0.25, 0.6    # (session 2: beads 0.55 -> 0.25: at 2:21.1 the beads set the ring, 4.39:1)
+
+
+def closing_rain(t):
+    """revision 8.1 (R81-1, V5-01): from "turn" the lens pulls focus to "river" (18 m) and the rain behind it, 0.1-7 km
+    away, goes out of focus, the whole frame alike, over the word's lift (2:19.26-2:20.46): a thin thread spread by the
+    blur keeps 20 % of its brightness, a bead (a point, which blurs into a soft disc) 25 %; the rain also eases to 60 %
+    of its threads (each thread fading on its own hash over its own share of the ramp). Nothing is culled round the
+    word: no column, no zone. Returns (thread factor, bead factor, kept fraction)"""
+    u = _sm(rmp(t, T_TURN-0.4, T_TURN+0.8))
+    return 1.0-(1.0-CLOSE_THREAD)*u, 1.0-(1.0-CLOSE_BEAD)*u, 1.0-(1.0-CLOSE_THIN)*u
+
+
 def clear_zone_dark(cv, cam, box, em):
-    """darken the underside (and only the underside) inside a text's clear zone; box = glyph box + 1 em (screen px)"""
-    if box is None or cam.pos[2] >= Wd.BASE:
+    """revision 8 (superseded by 8.1): darken the underside inside a text's clear zone; box = glyph box + 1 em (screen px)"""
+    if box is None or cam.pos[2] >= Wd.BASE or not ZONE_DISC:
         return
     geom = SBox(Wd.DECK_X[0], Wd.DECK_Y[0], Wd.FACE, Wd.DECK_Y[1])
     rings = _screen_rings(cam, geom, Wd.BASE)
@@ -428,6 +454,7 @@ def sheets(cv, cam, t):
 # ================================================================== Act 1: the hero line (R5-3, R5-4)
 HERO = 'hamburger near me?'
 T_ENTER = 0.55                  # she presses Enter; the line lifts off her screen over 0.45 s, out by K1 (1.0)
+HERO_LIFT_END = 1.55            # revision 8.1 (R81-5): the lift runs 1.0 s, growing geometrically (V5-05)
 T_WORD, T_PIECE = 7.283, 8.067
 TOKS = [('ham', 0, 3), ('bur', 3, 6), ('ger', 6, 9), ('near', 10, 14), ('me', 15, 17), ('?', 17, 18)]
 
@@ -465,21 +492,27 @@ def hero_line(cv, cam, t):
         z2 = zc-lh/2*(1-uv)                            # ... then up beside it
         lift = 1.0
         o = np.array([x0, 0.0, 0.0])
-        if t < 1.1:                                    # lifting off the laptop into the opening (R2-23)
-            lift = sig((t-T_ENTER)/0.45)
+        al = 1.0
+        if t < HERO_LIFT_END:                          # lifting off the laptop into the opening (R2-23)
+            # revision 8.1 (R81-5, V5-05): it lifts over 1.0 s (0:00.55-0:01.55), growing geometrically from 0.25 of its
+            # window size (at most 1.23 x per drawing; it grew 2.0 x in one drawing at 0:00.8) and fading in over its
+            # first 0.25 s off the screen, so it never pops
+            lift = _sm(rmp(t, T_ENTER, HERO_LIFT_END))
             src = np.array([XW-1.5, 0.45, 20.95])
             o = src+(np.array([x0, 0.0, 0.0])-src)*lift
             o[2] = 0.0
-        s_ = 0.15+0.85*lift
+            al = rmp(t, T_ENTER, T_ENTER+0.25)
+        s_ = 0.25**(1.0-lift)
         for (txt, a, z, m) in (('hamburger', a1, z1, 'hero line'), ('near me?', a2, z2, None)):
-            zz = (20.95+(z-20.95)*lift) if t < 1.1 else z
+            zz = (20.95+(z-20.95)*lift) if t < HERO_LIFT_END else z
             yy = o[1]+a*s_
-            cv.text(txt, f, np.array([o[0], yy, zz]), U, V, lh*s_, P['cream'], valign='center', align='left',
-                    depth=float(np.linalg.norm(np.array([o[0], yy, zz])-cam.pos))-0.5, measure=m if lift >= 0.999 else None)
+            cv.text(txt, f, np.array([o[0], yy, zz]), U, V, lh*s_, CREAM_LIGHT, valign='center', align='left',
+                    depth=float(np.linalg.norm(np.array([o[0], yy, zz])-cam.pos))-0.5, measure=m if lift >= 0.999 else None,
+                    alpha=al)
         return
     if t < T_WORD:
         o = np.array([x0, 0.0, min(h, 600.0-0.55*h/LAW)])     # it eases to rest against the base, never into it
-        cv.text(HERO, f, o, U, V, lh, P['cream'], valign='center', measure='hero line')
+        cv.text(HERO, f, o, U, V, lh, CREAM_LIGHT, valign='center', measure='hero line')
         return
     # at rest against the base (600 m): the line's top touches the base
     lh = 600.0/LAW
@@ -533,13 +566,13 @@ def hero_line(cv, cam, t):
         # animatic v5: "near", "me" and "?" hand over to their capsules over 0.3 s, in place, as "hamburger" does
         for i, (s_, a, b) in enumerate(TOKS):
             if i >= 3:
-                cv.text(s_, f, np.array([xr, xs[a], zc-lh*0.28]), U, V, lh, P['cream'], align='left',
+                cv.text(s_, f, np.array([xr, xs[a], zc-lh*0.28]), U, V, lh, CREAM_LIGHT, align='left',
                         alpha=1.0-rmp(t, T_WORD, T_WORD+0.3))
     if t < T_PIECE+0.3:
         # "hamburger" still one word at rest, in place (eased left as near, me, ? open their gaps); on "piece" it hands
         # over to its three capsules over 0.3 s (animatic v5; was 0.2 s)
         o = np.array([xr, xs[0]+shift, zc-lh*0.28])
-        cv.text('hamburger', f, o, U, V, lh, P['cream'], align='left', measure='hamburger at rest' if t < T_PIECE else None,
+        cv.text('hamburger', f, o, U, V, lh, CREAM_LIGHT, align='left', measure='hamburger at rest' if t < T_PIECE else None,
                 alpha=1.0-rmp(t, T_PIECE, T_PIECE+0.3))
 
 
@@ -623,7 +656,10 @@ def answer(cv, cam, t, spec):
     form = rmp(t, tf, tf+0.3)
     col = mix_hex(P['honey'], P['cream'], form)
     if t <= te:
-        window_text(cv, cam, lines, yc, col, scale=0.6+0.4*sig(form), measure=(name if tr <= t <= te else None))
+        # revision 8.1 (R81-5, V5-23): it forms geometrically from 0.7 of its size, fading in over its first 0.15 s as the
+        # beads go (it grew 1.3-1.5 x in one drawing from 0.6), at most 1.2 x per drawing, still whole at the same time
+        window_text(cv, cam, lines, yc, col, scale=0.7**(1.0-_sm(form)), measure=(name if tr <= t <= te else None),
+                    alpha=rmp(form, 0.0, 0.5))
         return
     u = _sm((t-te)/(ts-te))
     dev = np.array(LAPTOP.get(yc, (XW-1.5, yc, 21.0)))
@@ -907,7 +943,7 @@ def words_state(t):
 
 # ================================================================== region and planet (C8-C10; R5-14, R5-15)
 import scenes as Sc            # noqa: E402  (sph, the region's towns, their lights and routes)
-from shapely.geometry import Point as SPt, box as SBox, MultiPolygon  # noqa: E402
+from shapely.geometry import Point as SPt, box as SBox, MultiPolygon, LineString  # noqa: E402
 from shapely.ops import unary_union  # noqa: E402
 from shapely.prepared import prep  # noqa: E402
 
@@ -932,7 +968,16 @@ def _cover():
         r = 6000.0+rk*2600.0
         blobs.append(SPt(x, y).buffer(r, 10))
     u = unary_union(blobs).buffer(4000, 6).buffer(-3000, 6)
-    return u.intersection(LAND).simplify(800)
+    # revision 8.1 (R81-4, V5-04): closed over 16 km (the pockets of empty land between towns read as hard dark polygons,
+    # oil slicks or lakes in the region view) and simplified at 120 m, not 800 m (800 m cut the coast into straight
+    # steps 2-5 km long)
+    u = u.buffer(8000, 8).buffer(-8000, 8)
+    u = u.intersection(LAND).simplify(120)
+    # and no hole in it within 120 km of this coast (the one 26 km across at x -56 km was the "dark polygon" of 1:13.8)
+    parts = []
+    for p_ in getattr(u, 'geoms', [u]):
+        parts.append(SPoly(p_.exterior.coords, [h.coords for h in p_.interiors if SPoly(h.coords).centroid.x < -120000.0]))
+    return unary_union(parts)
 
 
 COVER_ALL = _cover()
@@ -946,12 +991,16 @@ def _deck_region():
     # revision 8 (R8-13): it ends 500 m off the natural coast (a lobed cloud edge), never a straight line over the sea
     lim = SPoly(west+[(Wd.FACE, 60000.0), (Wd.FACE, -60000.0)]).buffer(0)
     lim = lim.intersection(LAND.buffer(500.0, 8))
-    core = SBox(-9000.0, -22000.0, Wd.FACE, 22000.0)
-    g = COVER_ALL.union(core).intersection(lim).buffer(-800, 8).buffer(800, 8)
-    return g.intersection(SBox(-40000, -60000, Wd.FACE, 60000)).simplify(150)
+    # revision 8.1 (R81-4, V5-04): the core's west edge is lobed (a straight edge at x -9 km showed as a hard dark polygon
+    # in the region view), and the region is closed over 3 km so no uncovered pocket of land is left inside it
+    ys2 = np.linspace(-22000, 22000, 89)
+    core = SPoly([(-9000.0+1600*math.sin(y/4100.0)+700*math.sin(y/1700.0+2.0), y) for y in ys2]+[(Wd.FACE, 22000.0), (Wd.FACE, -22000.0)]).buffer(0)
+    g = COVER_ALL.union(core).buffer(3000, 12).buffer(-3000, 12).intersection(lim).buffer(-800, 8).buffer(800, 8)
+    return g.intersection(SBox(-40000, -60000, Wd.FACE, 60000)).simplify(60)
 
 
 DECK_REGION = _deck_region()
+COVER_UNION = COVER_ALL.union(DECK_REGION)          # revision 8.1: the glow's feather runs only along its outer edges
 COVER = COVER_ALL.difference(DECK_REGION)
 COVER_P = prep(COVER)
 DECK_TOP_COL = mix_hex(P['deck_lit'], P['deck_glow'], 0.35)
@@ -1173,56 +1222,85 @@ GAP_FLOORS = _gap_floors()
 
 
 def gap_floors(cv, cam, t, fade=None):
-    """revision 7/8 (R7-9, R8-13): the hill gaps open onto lit ground: dark hills with soft relief (never stripes), road
-    lamps and hamlets on the ground seen through them (the gaps' shaded walls and lit rims are Wd.gap_rims); fade(x) is the
-    tide's cover at x"""
+    """revision 8.1 (R81-4, V5-04, story lines 23-24): through each hill gap the land below, seen down through the cloud
+    as a lit town would be: the opening is painted with the night ground (opaque, so the region glow needs no hole
+    there; its holes were split along full-height screen lines that showed as seams, V5-22), and on it, fixed on the
+    ground and drawn where the opening shows them (vis, with the parallax of the 1,400 m deck top), soft relief, a
+    river winding across, two roads with lamps every 240 m, and towns and hamlets on a 1.2 km grid, in cream and electric
+    blue-white points (core 6-7 px); the cloud's walls and heads are Wd.gap_rims, drawn over it. fade(x) is the tide's
+    cover at x (the painted opening fades with it, showing the real land)"""
     if cam.pos[2] < 1400:
         return
     o = cam.pos
-    for gi, fl in enumerate(GAP_FLOORS):
-        fa = 1.0 if fade is None else fade(Wd.GAPS[gi].centroid.x)
+    top = 1400.0
+    DZ = -1e6-30.0
+    for gi, g_ in enumerate(Wd.GAPS_TOP):
+        fa = 1.0 if fade is None else fade(g_.centroid.x)
         if fa <= 0.02:
             continue
-        kk = o[2]/max(o[2]-1400.0, 1.0)
-        vis = SPoly([(o[0]+(x-o[0])*kk, o[1]+(y-o[1])*kk) for (x, y) in list(Wd.GAPS[gi].exterior.coords)[:-1]]).buffer(-40.0)
-        visp = prep(vis)
-        c = fl.centroid
-        cc = cam.to_cam(np.array([c.x, c.y, 0.0]))
+        cc = cam.to_cam(np.array([g_.centroid.x, g_.centroid.y, top]))
         if cc[2] < 200:
             continue
         d = float(np.linalg.norm(cc))
-        b0 = fl.bounds
-        floor = vis.intersection(fl)
-        for pg in getattr(floor, 'geoms', [floor]):
-            if pg.is_empty or not hasattr(pg, 'exterior'):
-                continue
-            cv.poly([(px_, py_, 20.0) for (px_, py_) in list(pg.exterior.coords)[:-1]], fill='#2E2A27', alpha=0.9*fa, depth=d+6, layer=5)
-        for k in range(5):                                  # soft relief: a few rounded hill shadows and lit slopes
-            hx = b0[0]+(b0[2]-b0[0])*Wd.hsh(gi, k, 635); hy = b0[1]+(b0[3]-b0[1])*Wd.hsh(gi, k, 636)
-            rr = 180.0+220.0*Wd.hsh(gi, k, 637)
-            blob = SPoly([(hx+rr*1.5*math.cos(q)*(1+0.2*math.sin(3*q+k)), hy+rr*math.sin(q)) for q in np.linspace(0, 2*math.pi, 16)]).intersection(vis)
-            for pg in getattr(blob, 'geoms', [blob]):
-                if pg.is_empty or not hasattr(pg, 'exterior'):
+        ppm = cam.fpx/cc[2]
+        kk = o[2]/max(o[2]-top, 1.0)
+        vis = SPoly([(o[0]+(x-o[0])*kk, o[1]+(y-o[1])*kk) for (x, y) in list(g_.exterior.coords)[:-1]])
+        visp = prep(vis)
+        # (revision 8.1, session 2: the opening's floor feathered over its outer 300 m, three nested fills, so its edge
+        # is the cloud thinning, never a hard dark outline; the night ground's colour, as the land past the cover)
+        for kf, (ins, af_) in enumerate(((0.0, 0.2), (60.0, 0.22), (130.0, 0.25), (210.0, 0.3), (300.0, 0.4), (400.0, 0.5))):
+            gf = g_.buffer(-ins, 6) if ins else g_
+            for pg_ in getattr(gf, 'geoms', [gf]):
+                if pg_.is_empty or not hasattr(pg_, 'exterior'):
                     continue
-                cv.poly([(px_, py_, 22.0) for (px_, py_) in list(pg.exterior.coords)[:-1]], fill='#45403A' if k % 2 else '#24211F',
-                        alpha=0.55*fa, depth=d+5, layer=5)
-        L = b0[2]-b0[0]
-        for r_ in range(2):                                # two roads with their lamps
-            for j in range(90):
-                s_ = j/89
-                x = b0[0]+L*s_; y = c.y+(r_-0.5)*0.45*(b0[3]-b0[1])+220*math.sin(2.6*s_+gi+r_)
+                cv.poly([(x, y, top-1.0) for (x, y) in list(pg_.exterior.coords)[:-1]], fill='#3A3530', alpha=af_*fa,
+                        depth=DZ+0.001*(6-kf), layer=5)
+        gx0, gy0, gx1, gy1 = g_.bounds
+        X0, X1, Y0, Y1 = gx0-12000.0, gx1+800.0, gy0-2500.0, gy1+2500.0
+        cyc = 0.5*(gy0+gy1)
+        for ix in range(int(X0//900), int(X1//900)+1):      # soft relief: rounded hill shadows and lit slopes, fixed
+            for iy in range(int(Y0//900), int(Y1//900)+1):
+                hx = (ix+Wd.hsh(ix, iy, 635))*900.0; hy = (iy+Wd.hsh(ix, iy, 636))*900.0
+                rr = 180.0+220.0*Wd.hsh(ix, iy, 637)
+                if not vis.buffer(rr*1.6).contains(SPt(hx, hy)):
+                    continue
+                blob = SPoly([(hx+rr*1.5*math.cos(q)*(1+0.2*math.sin(3*q+ix)), hy+rr*math.sin(q)) for q in np.linspace(0, 2*math.pi, 16)]).intersection(vis)
+                for pg in getattr(blob, 'geoms', [blob]):
+                    if pg.is_empty or not hasattr(pg, 'exterior'):
+                        continue
+                    cv.poly([(px_, py_, 22.0) for (px_, py_) in list(pg.exterior.coords)[:-1]], fill='#46413B' if (ix+iy) % 2 else '#26231F',
+                            alpha=0.5*fa, depth=DZ-1.0, layer=5)
+        rv = [(x_, cyc+0.25*(gy1-gy0)*math.sin(x_/1700.0+gi)+0.1*(gy1-gy0)*math.sin(x_/530.0)) for x_ in np.linspace(X0, X1, 120)]
+        rvg = vis.intersection(LineString(rv))
+        for ln_ in getattr(rvg, 'geoms', [rvg]):
+            if ln_.is_empty or not hasattr(ln_, 'coords'):
+                continue
+            cv.line([(px_, py_, 12.0) for (px_, py_) in ln_.coords], mix_hex(P['river_hi'], P['electric'], 0.25), w=max(4.0, 30.0*ppm),
+                    alpha=0.8*fa, depth=DZ-2.0, layer=5)
+        for r_ in range(0):                                # (session 2: no roads; their lamps in a line read as a hull's seam)
+            for x in np.arange(X0, X1, 240.0):
+                y = cyc+(r_-0.5)*0.7*(gy1-gy0)+260*math.sin(x/2300.0+gi+2*r_)
                 if not visp.contains(SPt(x, y)):
                     continue
                 p = np.array([x, y, 8.0])
-                cv.dot(p, P['win_lit'], 13.0, depth=d-2.9, layer=5, alpha=0.35*fa)
-                cv.dot(p, mix_hex(P['win_lit'], P['warm_white'], 0.5), 6.0, depth=d-3, layer=5, alpha=fa)
-        for h_ in range(8):                                # hamlets
-            hx = b0[0]+L*(0.2+0.6*Wd.hsh(gi, h_, 633)); hy = b0[1]+(b0[3]-b0[1])*(0.2+0.6*Wd.hsh(gi, h_, 634))
-            for j in range(30):
-                x = hx+300*(Wd.hsh(gi, h_*20+j, 631)-0.5); y = hy+240*(Wd.hsh(gi, h_*20+j, 632)-0.5)
-                if visp.contains(SPt(x, y)):
-                    cv.dot(np.array([x, y, 6.0]), P['win_lit'], 10.0, depth=d-3.05, layer=5, alpha=0.3*fa)
-                    cv.dot(np.array([x, y, 6.0]), mix_hex(P['win_lit'], P['warm_white'], 0.6), 4.5, depth=d-3.1, layer=5, alpha=fa)
+                cv.dot(p, P['win_lit'], 14.0, depth=DZ-3.0, layer=5, alpha=0.15*fa)
+                cv.dot(p, mix_hex(P['win_lit'], P['warm_white'], 0.5), 6.0, depth=DZ-3.1, layer=5, alpha=fa)
+        for ix in range(int(X0//1200), int(X1//1200)+1):   # towns and hamlets on a fixed 1.2 km grid
+            for iy in range(int(Y0//1200), int(Y1//1200)+1):
+                hx = (ix+0.2+0.6*Wd.hsh(ix, iy, 633+gi))*1200.0; hy = (iy+0.2+0.6*Wd.hsh(ix, iy, 634+gi))*1200.0
+                big = Wd.hsh(ix, iy, 635+gi) > 0.6
+                if not vis.buffer(500.0).contains(SPt(hx, hy)):
+                    continue
+                nn, sx, sy = (30, 560.0, 440.0) if big else (12, 240.0, 200.0)
+                for j in range(nn):
+                    x = hx+sx*(Wd.hsh(ix*97+j, iy, 631)-0.5)*2*abs(Wd.hsh(ix, iy*89+j, 638)); y = hy+sy*(Wd.hsh(ix, iy*97+j, 632)-0.5)*2
+                    if visp.contains(SPt(x, y)):
+                        elec = Wd.hsh(ix*31+j, iy, 639) < 0.45
+                        cc_ = P['electric'] if elec else mix_hex(P['win_lit'], P['warm_white'], 0.6)
+                        # (session 2: smaller points, 4-5 px with a 10 px glow: at 7 px with a 16 px glow a town
+                        # merged into one white patch, read as foam or snow)
+                        cv.dot(np.array([x, y, 6.0]), cc_, 10.0, depth=DZ-3.2, layer=5, alpha=0.10*fa)
+                        cv.dot(np.array([x, y, 6.0]), cc_, 5.0 if big else 4.0, depth=DZ-3.3, layer=5, alpha=fa)
 
 
 def haze(col, d, D):
@@ -1303,13 +1381,45 @@ def draw_cover(cv, cam, geom, col, alpha, alt=1400.0, depth=1e10, layer=1):
 
 
 def _no_holes(pg, depth=0):
-    """split a polygon with holes into pieces without (GP mis-fills a large polygon with a hole)"""
+    """split a polygon with holes into pieces without (GP mis-fills a large polygon with a hole).
+    revision 8.1 (R81-4, V5-22): a hole is opened by a 0.25 px slit from it to the nearer of the polygon's top and bottom
+    edges, not by cutting the whole polygon along a full-height line (the two pieces' shared edge showed as a seam from
+    the frame's top to its bottom, read as guide lines over the region map)"""
     from shapely.geometry import LineString, Polygon
     from shapely.ops import split
     if not pg.interiors or depth > 12:
         return [pg]
-    cx = pg.interiors[0].centroid.x
+    hole = Polygon(pg.interiors[0])
+    cx = hole.centroid.x
     b = pg.bounds
+    # (revision 8.1, session 2: the slit runs the shortest way out of the polygon, of 16 directions, so its seam is as
+    # short as it can be; up or down only, it ran the frame's height from the break hole, a faint line at mid-frame)
+    c0 = hole.centroid
+    ext = LineString(list(pg.exterior.coords))
+    R = 4.0*max(b[2]-b[0], b[3]-b[1])+100.0
+    best = None
+    for k in range(16):
+        q = 2*math.pi*k/16
+        ray = LineString([(c0.x, c0.y), (c0.x+R*math.cos(q), c0.y+R*math.sin(q))])
+        ip = ray.intersection(ext)
+        if ip.is_empty:
+            continue
+        dist = min(c0.distance(g_) for g_ in getattr(ip, 'geoms', [ip]))
+        if best is None or dist < best[0]:
+            best = (dist, q)
+    q = best[1] if best else -math.pi/2
+    L_ = (best[0] if best else R)+10.0
+    ux, uy = math.cos(q), math.sin(q)
+    nx_, ny_ = -uy*0.125, ux*0.125
+    ex, ey = c0.x+ux*L_, c0.y+uy*L_
+    slit = Polygon([(c0.x+nx_, c0.y+ny_), (ex+nx_, ey+ny_), (ex-nx_, ey-ny_), (c0.x-nx_, c0.y-ny_)])
+    opened = pg.difference(slit)
+    gs_ = [g for g in getattr(opened, 'geoms', [opened]) if isinstance(g, Polygon) and g.area > 1.0]
+    if gs_ and sum(len(g.interiors) for g in gs_) < len(pg.interiors):
+        out = []
+        for g in gs_:
+            out += _no_holes(g, depth+1)
+        return out
     parts = split(pg, LineString([(cx, b[1]-10), (cx, b[3]+10)]))
     out = []
     for g in getattr(parts, 'geoms', [parts]):
@@ -1563,13 +1673,21 @@ def above_deck(cv, cam, t, top):
     brk = break_at(t)
     btop = Wd.break_top_poly(top) if brk is not None else None
     g = DECK_REGION.difference(btop) if btop is not None else DECK_REGION
-    g = g.difference(Wd.GAPS_U)
+    g = g.difference(Wd.GAPS_TOP_U)            # (revision 8.1: the region view's openings)
 
-    def tided(geom, col_full, alt, a0=1.0):
+    def tided(geom, col_full, alt, a0=1.0, holes=None):
         """the cover east of the tide's front, its soft edge in eight steps; a translucent glow (a0) through which the
         land and its towns' lights read"""
+        # revision 8.1 (R81-4, V5-04): the glow thins over its last 1.8 km toward every edge (four nested covers 600 m
+        # apart), so an uncovered stretch of empty land reads as the cloud thinning, never as a hard dark polygon
+        NF = 4
+        af = 1.0-(1.0-a0)**(1.0/NF)
+        geoms = [geom]+[COVER_UNION.buffer(-600.0*k, 6).intersection(geom) for k in range(1, NF)]
+        if holes is not None:          # (the gaps and the break keep their own soft edges: no feather round them)
+            geoms = [gk.difference(holes) for gk in geoms]
         if t < TIDE[0]:
-            draw_cover(cv, cam, geom, col_full(1.0), a0, alt=alt, depth=-1e6, layer=5)
+            for k, gk in enumerate(geoms):
+                draw_cover(cv, cam, gk, col_full(1.0), af, alt=alt, depth=-1e6+0.0001*k, layer=5)
             return
         if edge is None:
             return
@@ -1585,16 +1703,20 @@ def above_deck(cv, cam, t, top):
         # edge (adjacent ones drew a line at every step)
         NB = 12
         aj = 1.0-(1.0-a0)**(1.0/NB)
+        aj = 1.0-(1.0-a0)**(1.0/(NB*NF))
         for j in range(NB):
             xa = xf+(xn-xf)*(j+0.5)/NB
-            draw_cover(cv, cam, geom.intersection(strip(xa, 1e7)), col_full(1.0), aj, alt=alt, depth=-1e6+0.001*(NB-j), layer=5)
+            st_ = strip(xa, 1e7)
+            for k, gk in enumerate(geoms):
+                draw_cover(cv, cam, gk.intersection(st_), col_full(1.0), aj, alt=alt, depth=-1e6+0.001*(NB-j)+0.0001*k, layer=5)
 
     if t < TIDE[1]:
         # revision 8 (R8-13): at region scale the deck top is a translucent honey glow (0.45) over the land, through which
         # its relief, rivers, roads, coast and towns' lights read; billowed cloud only near the camera (draw_deck's lumps)
         tided(COVER, lambda a: REGION_GLOW, top, 0.42)
-        tided(g, lambda a: REGION_GLOW, top, 0.45)
+        tided(DECK_REGION, lambda a: REGION_GLOW, top, 0.45, holes=btop)
         deck_light_pattern(cv, cam, t, top, 1.0, brk, edge=(edge if t >= TIDE[0] else None))
+        region_billows(cv, cam, t, top, btop, fade=(None if t < TIDE[0] else (lambda x: cover_at(x, t, edge))))
         if cam.pos[2] < 14000:
             ga = 1.0 if t < TIDE[0] else None
             Wd.gap_rims(cv, cam, top, fade=(None if ga else (lambda x: cover_at(x, t, edge))))
@@ -1602,10 +1724,78 @@ def above_deck(cv, cam, t, top):
     elif t >= 79.36:
         cov = honey_cover(t)
         if cov > 0.005:
-            draw_cover(cv, cam, honey_glow(t).intersection(g), mix_hex('#D9A65A', P['honey'], 0.3), cov, alt=top, depth=-1e6, layer=5)
+            # revision 8.1 (R81-2, V5-02): the returning cover thins over its last 750 m toward the valley's rim (four
+            # nested covers 250 m apart), so the rim never shows as the hard edge of a hole in the cover while the
+            # valley's walls are still forming (1:21.0-1:21.8 it drew a porthole as large as the frame)
+            hg = honey_glow(t).intersection(g)
+            if btop is not None:
+                af = 1.0-(1.0-cov)**0.25
+                for k in range(4):
+                    gk = hg.difference(btop.buffer(250.0*k, 8)) if k else hg
+                    draw_cover(cv, cam, gk, mix_hex('#D9A65A', P['honey'], 0.3), af, alt=top, depth=-1e6+0.0001*k, layer=5)
+            else:
+                draw_cover(cv, cam, hg, mix_hex('#D9A65A', P['honey'], 0.3), cov, alt=top, depth=-1e6, layer=5)
             deck_light_pattern(cv, cam, t, top, cov/0.6, brk)
-    Wd.village_lights(cv, cam)
+    # (revision 8.1: the hill village is now one of the towns gap_floors draws through the opening; Wd.village_lights drew
+    # its points unclipped over the cloud, a white blob on the deck top and in the gap, R81-4)
     region_lights(cv, cam, t, g_e, honey_strength(t))
+
+
+DECK_REGION_P = prep(DECK_REGION)
+GAPS_PAD = prep(Wd.GAPS_TOP_U.buffer(180.0))
+
+
+def region_billows(cv, cam, t, top, btop=None, fade=None):
+    """revision 8.1 (R81-4, V5-04; story lines 23-24: the deck top read as a sand plain): at region scale the deck top
+    reads as cloud seen from above, a field of soft cumulus heads, each a brighter rounded top with its shadowed trough
+    on its east side (the low sun is in the west), on fixed world grids of 500, 1,000, 2,000 and 4,000 m cells, each grid
+    cross-faded in and out by distance (a head is about 0.06-0.12 of its distance across), so no head pops as the
+    camera climbs; faint (0.10-0.16), so the land and its lights still read through the glow; none in the gaps or the
+    break, none past this coast's deck; fade(x) is the tide's cover"""
+    if cam.pos[2] < top+300.0:
+        return
+    fp = footprint(cam, top, grow=1.15)
+    if fp is None:
+        return
+    fpp = prep(fp)
+    bp = prep(btop.buffer(200.0)) if btop is not None else None
+    lit = mix_hex(REGION_GLOW, '#FFF1D6', 0.55)
+    trough = '#9C7650'
+    o = cam.pos
+    x0, y0, x1, y1 = fp.bounds
+    for si, s_ in enumerate((500.0, 1000.0, 2000.0, 4000.0)):
+        dlo, dhi = s_/0.14, s_/0.05
+        for ix in range(int(math.floor(max(x0, DECK_REGION.bounds[0])/s_)), int(math.ceil(min(x1, DECK_REGION.bounds[2])/s_))):
+            for iy in range(int(math.floor(y0/s_)), int(math.ceil(y1/s_))):
+              for kq in range(2):
+                h1 = Wd.hsh(ix*3+kq, iy, 660+si)
+                if kq == 1 and h1 < 0.4:
+                    continue
+                cx = (ix+0.1+0.8*Wd.hsh(ix*3+kq, iy, 664+si))*s_; cy = (iy+0.1+0.8*Wd.hsh(ix*3+kq, iy, 668+si))*s_
+                d = math.sqrt((cx-o[0])**2+(cy-o[1])**2+(top-o[2])**2)
+                if d < dlo*0.7 or d > dhi*1.3:
+                    continue
+                w = min(1.0, max(0.0, (d-dlo*0.7)/(0.6*dlo)))*min(1.0, max(0.0, (dhi*1.3-d)/(0.6*dhi)))
+                w *= min(1.0, max(0.0, (60000.0-d)/25000.0))
+                if w <= 0.02:
+                    continue
+                pt = SPt(cx, cy)
+                if not fpp.contains(pt) or not DECK_REGION_P.contains(pt) or GAPS_PAD.contains(pt) or (bp is not None and bp.contains(pt)):
+                    continue
+                fa = 1.0 if fade is None else fade(cx)
+                if fa <= 0.02:
+                    continue
+                r = s_*(0.16+0.30*h1)
+                k = ix*7+iy+kq*13
+                pts = [(cx+r*math.cos(q)*(1+0.14*math.sin(3*q+k)), cy+r*0.8*math.sin(q)*(1+0.12*math.cos(2*q+k))) for q in np.linspace(0, 2*math.pi, 12)[:-1]]
+                # (session 2: a deeper trough and a smaller, brighter lit cap toward the low western sun, so each reads as a
+                # rounded head with a shadow, not a flat pale spot on sand)
+                cv.poly([(x_+0.40*r, y_, top+3) for (x_, y_) in pts], fill=haze(trough, d, 40000), alpha=0.20*w*fa,
+                        depth=-1e6-40+d*1e-5+si*1e-7, layer=5)
+                cv.poly([(cx+(x_-cx)*0.85-0.08*r, cy+(y_-cy)*0.85, top+4) for (x_, y_) in pts], fill=haze(REGION_GLOW, d, 40000),
+                        alpha=0.16*w*fa, depth=-1e6-41+d*1e-5+si*1e-7, layer=5)
+                cv.poly([(cx+(x_-cx)*0.55-0.22*r, cy+(y_-cy)*0.55, top+5) for (x_, y_) in pts], fill=haze(lit, d, 40000),
+                        alpha=0.22*w*fa, depth=-1e6-42+d*1e-5+si*1e-7, layer=5)
 
 
 def honey_glow(t):
@@ -1701,15 +1891,17 @@ def stream_paths():
 def room_streams():
     """revision 8 (R8-12): inside the 2017 room, two broad streams of lines of text, one from each east window, arcing over
     the reading table 1.1-1.6 m above the floor and down into the bottom layers of the two stacks (0.62-0.80 m up on the
-    board), where each line shrinks into its layer; 14 lanes a stream, side by side"""
+    board), where each line shrinks into its layer; 10 lanes a stream, side by side (revision 8.1; was 14)"""
     out = []
     for si, (win, tg) in enumerate(((WIN_S, STREAM_TGT[0]), (WIN_N, STREAM_TGT[1]))):
-        for k in range(14):
-            fy = (k-6.5)/6.5
+        for k in range(10):                     # (revision 8.1, R81-7: 10 lanes a stream, was 14)
+            fy = (k-4.5)/4.5
             p0 = np.array(win)+np.array([-0.4, 0.42*fy, -0.45+0.2*Wd.hsh(si, k, 521)])
-            hz = 7.0+1.05+0.2*Wd.hsh(si, k, 522)            # low arcs: from the lens they fall on the stacks' bottom layers
+            # (revision 8.1, R81-7, V5-06: the lanes' arcs spread over 0.45 m of height, alternate lanes high and low, so
+            # side-by-side words don't overlap where the lanes come together)
+            hz = 7.0+1.0+0.45*((k*3) % 10)/9.0+0.05*Wd.hsh(si, k, 522)
             mid = np.array([-704.0, (p0[1]+tg[1])/2+0.25*fy, hz+0.12])
-            end = np.array([tg[0]+0.06, tg[1]+0.10*fy, 7.0+0.64+0.14*(k % 4)/3])
+            end = np.array([tg[0]+0.06, tg[1]+0.22*fy, 7.0+0.62+0.18*((k*3) % 7)/6])    # (8.1: spread over the layers)
             out.append(np.array(_bez(p0, mid, end, 30)))
     return out
 
@@ -1764,15 +1956,19 @@ def stream(cv, cam, t):
             a_thin = min(max((thin-Wd.hsh(i, k, 526))/0.1+1.0, 0.0), 1.0) if thin < 1.0 else 1.0
             if a_thin <= 0.01:
                 continue
-            u = ((k+0.5)/n+0.3*Wd.hsh(i, k, 523)/n+t/ROOM_T) % 1.0
+            # revision 8.1 (R81-7, V5-06): each lane runs a golden-ratio share of a spacing out of phase with its neighbour
+            # (all lanes ran in step, so the words marched side by side in rows and piled where the lanes converged)
+            u = ((k+0.5)/n+((i*0.618) % 1.0)/n+0.15*Wd.hsh(i, k, 523)/n+t/ROOM_T) % 1.0
             if t-T1 < u*ROOM_T:
                 continue
             m = u*(len(pts)-1); a = int(min(m, len(pts)-2)); f = m-a
             p = pts[a]*(1-f)+pts[a+1]*f
             c = cam.to_cam(p)
-            if c[2] <= 1.3:                                  # a line brushing past the lens is out of focus: not drawn
+            if c[2] <= 1.8:                                  # a line brushing past the lens is out of focus: not drawn
                 continue
-            sh = 1.0-rmp(u, 0.85, 1.0)                       # each line shrinks into its layer
+            # each line shrinks into its layer (revision 8.1, R81-7: from 0.55 of its path, geometrically to 0.15 and fading
+            # over its last 25 %, so the lines meeting at the stacks are small and faint, never a heap of large words)
+            sh = 0.15**_sm(rmp(u, 0.55, 1.0))
             lh = 0.045*1.28*sh
             px = lh*cam.fpx/c[2]
             if px < 2.0:
@@ -1781,7 +1977,7 @@ def stream(cv, cam, t):
             wd = ROOM_WORDS[(i*7+k*3+int(Wd.hsh(i, k, 524)*5)) % len(ROOM_WORDS)]
             # animatic v5 (G9 1:53-1:56): one fade for every cull (the lens, the size, the thinning) and a cross-fade
             # from the word-shape to the real words over em 12-16 px (it switched at 14 px in one drawing)
-            af = min(1.0, u*8, max(c[2]-1.3, 0.0)/0.5, (px-2.0)/1.5)*a_thin
+            af = min(1.0, u*8, max(c[2]-1.8, 0.0)/0.6, (px-2.0)/1.5)*a_thin*(1.0-rmp(u, 0.75, 1.0))   # (8.1: near cull 1.8-2.4 m)
             wt_ = min(max((px/1.28-12.0)/4.0, 0.0), 1.0)
             wt_ = wt_*wt_*(3-2*wt_)
             if wt_ > 0.005:
@@ -1883,24 +2079,32 @@ def draw_seed(cv, cam, t):
         return
     s = seed_state(t)
     H, cx, cy, W, Hh = s
-    grow = sig(rmp(t, T_SEED, T_SEED+0.7))
-    fade = 1.0-rmp(t, SWELL2[0], SWELL2[0]+0.7)
-    W *= 0.35+0.65*grow; Hh *= 0.35+0.65*grow
+    # revision 8.1 (R81-3, V5-13): it is seen being born: it gathers from the motes over 2.2 s (1:58.8-2:01.0), first a
+    # faint wisp, its width growing geometrically from 0.15 of its own and its body filling in, so it enters the frame
+    # (about 1:59.0) still small and forming and widens in frame, never arriving whole
+    # (session 2: the gathering starts as the motes arrive, 0.4 s after the first, so it enters the frame at 1:59.0 as a
+    # faint wisp at 0.18 of its width and forms and widens in frame to 2:01.0; at most 1.14 x per drawing)
+    grow = _sm(rmp(t, T_SEED+0.4, T_SEED+2.6))
+    form = _sm(rmp(t, T_SEED+0.5, T_SEED+2.2))
+    fade = (1.0-rmp(t, SWELL2[0], SWELL2[0]+0.7))
+    W *= 0.15**(1.0-grow); Hh *= 0.15**(1.0-grow)*(0.6+0.4*form)
     c = np.array([cx, cy, H])
     d = float(np.linalg.norm(c-cam.pos))
     uvec, v = cam.right, np.array([0, 0, 1.0])
     top, heads = _seed_outline(W, Hh)
     body = [c+uvec*x+v*z for (x, z) in top]+[c+uvec*(W*0.5), c-uvec*(W*0.5)]
     halo = [c+uvec*x*1.05+v*(z*1.08+0.02*Hh) for (x, z) in top]+[c+uvec*(W*0.53)-v*0.03*Hh, c-uvec*(W*0.53)-v*0.03*Hh]
-    cv.poly(halo, fill=P['deck_glow'], alpha=0.35*fade, depth=d+0.02, layer=5)          # the soft edge
-    cv.poly(body, fill=P['deck_glow'], alpha=0.95*fade, depth=d, layer=5)
+    cv.poly(halo, fill=P['deck_glow'], alpha=0.35*fade*(0.4+0.6*form), depth=d+0.02, layer=5)          # the soft edge
+    cv.poly(body, fill=P['deck_glow'], alpha=0.95*fade*form, depth=d, layer=5)
     lit = [c+uvec*x+v*z for (x, z) in top]+[c+uvec*x+v*max(z-0.28*Hh, 0.12*Hh) for (x, z) in top[::-1]]
-    cv.poly(lit, fill='#EBD0B0', alpha=0.8*fade, depth=d-0.01, layer=5)                  # dusk light on the heads
+    cv.poly(lit, fill='#EBD0B0', alpha=0.8*fade*form, depth=d-0.01, layer=5)                  # dusk light on the heads
     for (hx, q, a_) in heads:                                                            # a soft crease under each head
         cr = [c+uvec*(W*(hx+q*0.8*math.cos(a2)))+v*(Hh*a_*0.45+Hh*0.05*math.sin(a2)) for a2 in np.linspace(math.pi*1.1, math.pi*1.9, 8)]
-        cv.line(cr, '#B07A3A', w=3.0, alpha=0.35*fade, depth=d-0.015, layer=5)
+        cv.line(cr, '#B07A3A', w=3.0, alpha=0.35*fade*form, depth=d-0.015, layer=5)
     base = [c+uvec*(W*0.46*math.cos(q))+v*(Hh*0.07*math.sin(q)+Hh*0.06) for q in np.linspace(0, 2*math.pi, 28)]
-    cv.poly(base, fill=P['honey'], alpha=0.55*fade, depth=d-0.02, layer=5)               # honey light in its flat belly
+    # (revision 8.1, session 2: the flat honey belly goes as the film takes over as its base, 2:02.8-2:03.3: under the
+    # head it drew the saucer's disc)
+    cv.poly(base, fill=P['honey'], alpha=0.55*fade*(0.3+0.7*form)*(1.0-rmp(t, A8.FILM0, A8.FILM0+0.5)), depth=d-0.02, layer=5)
 
 
 def first_drop(cv, cam, t):
@@ -1921,6 +2125,17 @@ def _lobe(s_, k=0):
     return 0.5+0.3*math.sin(s_/55.0+1.3*math.sin(s_/130.0)+k)+0.2*math.sin(s_/23.0+2*k)
 
 
+def _film_shape(q, t):
+    """revision 8.1 (R81-3, V5-03): while the film is small and seen from below its outline is a ragged cloud sheet, not
+    a disc: its radius falls to 0.66-0.86 of the disc's in uneven lobes away from due east (the coast side keeps the
+    plan's radius, so the film still reaches the cliff line at 2:05.3); the raggedness eases out over 2:04.0-2:05.0, as
+    the film becomes the plan's arc front seen from above"""
+    a = 1.0-_sm(rmp(t, 124.0, 125.0))
+    if a <= 0.0:
+        return 1.0
+    return 1.0-a*(0.10*(1-math.cos(2*q+0.0))+0.07*(1-math.cos(3*q))+0.05*(1-math.cos(5*q)))
+
+
 def film_disc(t, inset=0.0, z=FILM):
     """the film's outline: a disc round the seed's centre with a lobed edge (cumulus heads every 60-150 m), clipped at the
     cliff line; a shapely polygon in world xy"""
@@ -1930,7 +2145,9 @@ def film_disc(t, inset=0.0, z=FILM):
     n = int(min(720, max(72, 2*math.pi*r/40.0)))
     pts = []
     for q in np.linspace(0, 2*math.pi, n, endpoint=False):
-        rr = r-inset+18.0*_lobe(r*q)
+        rr = r*_film_shape(q, t)-inset+18.0*_lobe(r*q)
+        if rr <= 5.0:
+            rr = 5.0
         pts.append((FILM_XC+rr*math.cos(q), FILM_YC+rr*math.sin(q)))
     return SPoly(pts).buffer(0).intersection(SBox(-1e6, -1e6, Wd.FACE, 1e6))
 
@@ -1943,7 +2160,7 @@ def _film_front_pts(cam, t, near=6000.0):
         return out
     n = int(min(1440, max(72, 2*math.pi*r/45.0)))
     for q in np.linspace(0, 2*math.pi, n, endpoint=False):
-        rr = r+18.0*_lobe(r*q)
+        rr = r*_film_shape(q, t)+18.0*_lobe(r*q)
         p = np.array([FILM_XC+rr*math.cos(q), FILM_YC+rr*math.sin(q), FILM])
         if p[0] > Wd.FACE:
             continue
@@ -1965,12 +2182,15 @@ def film_sheet(cv, cam, t, below, z=None):
     r = film_r(t)
     zz = (FILM-2.4 if below else FILM) if z is None else z
     if below:
-        insets = [0.0, 0.07, 0.16, 0.28, 0.45]
+        # revision 8.1 (R81-3, V5-03): seven nested layers, the outermost at 0.03, so the sheet's outline is a haze thinning
+        # to nothing, never a drawn ellipse (with the ragged outline of _film_shape)
+        insets = [0.0, 0.08, 0.17, 0.27, 0.38, 0.50, 0.63]
+        alphas = [0.0, 0.0, 0.02, 0.04, 0.06, 0.07, 0.08]       # (session 2: fainter; the puffs carry the film, film_puffs)
         for k, f_ in enumerate(insets):
             g = film_disc(t, f_*r)
             if g is None or g.is_empty:
                 continue
-            draw_cover(cv, cam, g, '#D7A158', 0.13 if k else 0.09, alt=zz, depth=-2e5-k*0.01, layer=5)
+            draw_cover(cv, cam, g, '#D7A158', alphas[k], alt=zz, depth=-2e5-k*0.01, layer=5)
     else:
         for k, f_ in enumerate((0.0, 0.03, 0.08)):
             g = film_disc(t, f_*r)
@@ -2015,10 +2235,66 @@ def film_sheet(cv, cam, t, below, z=None):
                 run.append(q)
 
 
+def film_puffs(cv, cam, t, zz):
+    """revision 8.1 (R81-3, V5-03; session 2): seen from below, the spreading film is a field of soft cloud puffs at its
+    height, each a billboard 70-150 m wide and 25-55 m tall (a small cumulus head with a honey-lit belly), on a fixed
+    110 m world grid inside the film's ragged outline; each grows in over 0.5 s after the film's edge has passed it and
+    is fainter toward the edge, so the film reads edge-on as a gathering layer of small clouds, never a flat ellipse
+    with a dome on it (a saucer or a ringed planet)"""
+    r = film_r(t)
+    if r is None or r < 20.0:
+        return
+    G = 110.0
+    u = cam.right
+    up = np.array([0.0, 0.0, 1.0])
+    n = int(r//G)+2
+    ix0, iy0 = int(FILM_XC//G), int(FILM_YC//G)
+    for ix in range(ix0-n, ix0+n+1):
+        for iy in range(iy0-n, iy0+n+1):
+            px_ = (ix+0.15+0.7*Wd.hsh(ix, iy, 801))*G
+            py_ = (iy+0.15+0.7*Wd.hsh(ix, iy, 802))*G
+            if px_ > Wd.FACE:
+                continue
+            dx, dy = px_-FILM_XC, py_-FILM_YC
+            dist = math.hypot(dx, dy)
+            q = math.atan2(dy, dx)
+            redge = r*_film_shape(q, t)
+            if dist >= redge:
+                continue
+            # the age since the edge passed: the edge's radius was `dist` at t_pass (bisection on film_r)
+            lo, hi = A8.FILM0, t
+            for _ in range(12):
+                m = 0.5*(lo+hi)
+                rm = film_r(m) or 0.0
+                if rm*_film_shape(q, m) >= dist:
+                    hi = m
+                else:
+                    lo = m
+            age = t-hi
+            k = _sm(min(age/0.5, 1.0))*min(1.0, (redge-dist)/140.0)*(0.55+0.45*Wd.hsh(ix, iy, 803))
+            if k <= 0.02:
+                continue
+            p = np.array([px_, py_, zz-6.0+10.0*Wd.hsh(ix, iy, 804)])
+            cc = cam.to_cam(p)
+            if cc[2] < 30.0:
+                continue
+            d = float(np.linalg.norm(cc))
+            w = (70.0+80.0*Wd.hsh(ix, iy, 805))*(0.6+0.4*k)
+            hh = (25.0+30.0*Wd.hsh(ix, iy, 806))*(0.6+0.4*k)
+            head = [p+u*w/2*math.cos(a)*(1+0.12*math.sin(3*a+ix))+up*hh*math.sin(a)*(1+0.1*math.cos(2*a+iy))
+                    for a in np.linspace(0, math.pi, 10)]
+            belly = [p+u*w/2*math.cos(a)-up*hh*0.25*math.sin(a) for a in np.linspace(0, math.pi, 8)]
+            cv.poly(head+belly[::-1][1:-1], fill='#E2B47A', alpha=0.42*k, depth=d, layer=5)
+            cv.poly([p+u*w*0.3*math.cos(a)+up*(hh*0.35+hh*0.4*math.sin(a)) for a in np.linspace(0, math.pi, 8)],
+                    fill='#F1D6AE', alpha=0.3*k, depth=d-0.1, layer=5)
+            cv.poly(belly, fill='#C98D48', alpha=0.3*k, depth=d-0.05, layer=5)
+
+
 def film_from_below(cv, cam, t):
     """revision 8 (R8-7): while the camera is under the film's height (2:02.8-2:04.64) the spreading film is a lit ceiling
-    forming over the roofs"""
+    forming over the roofs; revision 8.1 (R81-3): a field of soft puffs over a faint translucent haze"""
     film_sheet(cv, cam, t, below=True)
+    film_puffs(cv, cam, t, FILM-2.4)
 
 
 def film_from_above(cv, cam, t):
@@ -2050,22 +2326,31 @@ def act4_rooms(t):
         # animatic v5 (G9 2:16.6: it shrank 2 x in one drawing and vanished at 0.2 scale; it also arrived at 0.2 scale):
         # it grows over 0.64 s and shrinks over 0.8 s geometrically between 0.4 and 1 (never 1.25 x in a drawing),
         # fading in and out at the small end; still held 1.2 s whole
-        if not (134.81 <= t < 137.45):
+        if not (134.81 <= t < 137.05):
             return
+        # (revision 8.1, session 2: grown over 0.64 s as before (at most 1.23 x per drawing), held 1.2 s, absorbed in place
+        # over 2:16.65-2:17.05, set at y 3.80, so it has gone before the truck south brings the window's edge to
+        # title-safe; it moved right toward the phone as it shrank and was cut at 2:17.0)
         grow = _sm(rmp(t, 134.81, 135.45))
-        back = _sm(rmp(t, 136.65, 137.45))
+        back = _sm(rmp(t, 136.65, 137.05))
         ph = np.array([XW-0.05, 4.5+0.95+0.12, 20.95+0.75])
-        home = np.array([XW+0.1, 4.95, 22.35])
-        k = grow*(1.0-back)
+        # revision 8.1 (R81-5, V5-08): it rises to the window's south half (y 4.25, was 4.95), so the truck south can't carry
+        # its right edge past title-safe (1,824 px) before it has shrunk onto the phone
+        home = np.array([XW+0.1, 3.80, 22.35])
+        k = grow
         c = ph+(home-ph)*k
         lh = LH22*0.4**(1.0-k)
         al_ = rmp(k, 0.0, 0.4)
+        if back > 0.0:          # (session 2: it is absorbed in place over 0.4 s, shrinking to 0.6 (at most 1.21 x per drawing),
+            c = home+(ph-home)*0.2*back          # toward the phone only a fifth of the way; shrinking onto the phone carried
+            lh = LH22*0.6**back                  # it into the frame's edge as the truck south began)
+            al_ = 1.0-back
         lines = ('Bus 12', 'at 7:40.')
         for i, ln in enumerate(lines):
             z = c[2]+lh*(0.5-i)-0.3*lh
             o = np.array([c[0], c[1], z])
             cv.text(ln, F['lora'], o, U, V, lh, P['cream'], depth=float(np.linalg.norm(o-cam.pos))-0.5,
-                    measure='son\'s reply (recognition)' if (i == 0 and k >= 0.999) else None, alpha=al_)
+                    measure='son\'s reply (recognition)' if (i == 0 and k >= 0.999 and back <= 0.0) else None, alpha=al_)
     return rooms, poses, warm, {4.5: reply}
 
 
@@ -2084,25 +2369,30 @@ def message(cv, cam, t):
         return
     f = F['lora']
     lh = LH22
-    lift = sig(rmp(t, T_MSG, T_MSG+0.35))
-    back = sig(rmp(t, T_TURN, T_TURN+0.8))      # revision 8 (R8-3): settles back onto her screen over 0.8 s, never collapsing
+    # revision 8.1 (R81-5, V5-05, V5-07): it lifts over 1.0 s growing geometrically from 0.25 (at most 1.23 x per drawing;
+    # it grew 2.3 x in one drawing at 2:17.1), fading in over its first 0.25 s; on "turn" the rest settles back onto her
+    # screen over the full 0.8 s, shrinking geometrically to 0.3 (at most 1.25 x per drawing; it fell 1.68 x per drawing
+    # and 5.5 x in 0.4 s) and absorbed into the screen over the last 40 % of the settle, never collapsing
+    lift = _sm(rmp(t, T_MSG, T_MSG+1.0))
+    back = _sm(rmp(t, T_TURN, T_TURN+0.8))
     dev = np.array(LAPTOP[0.0])
     home = np.array([XW+0.3, msg_y(), 22.0])
     c = dev+(home-dev)*lift
     if back > 0:
         c = home+(dev-home)*back
-    s_ = (0.15+0.85*lift)*(1-0.85*back)
+    s_ = 0.25**(1.0-lift)*0.3**back
+    al = rmp(t, T_MSG, T_MSG+0.25)*(1.0-rmp(back, 0.6, 1.0))
     W1 = f.width(MSG[0], lh)
     for i, ln in enumerate(MSG):
         z = c[2]+lh*s_*(0.5-i)-0.3*lh*s_
         if i == 0 and t >= T_TURN:
             ln = 'Meet me by the'
             o = np.array([c[0], c[1]-W1*s_/2, z])
-            cv.text(ln, f, o, U, V, lh*s_, P['cream'], align='left', depth=float(np.linalg.norm(o-cam.pos))-0.5)
+            cv.text(ln, f, o, U, V, lh*s_, P['cream'], align='left', depth=float(np.linalg.norm(o-cam.pos))-0.5, alpha=al)
             continue
         o = np.array([c[0], c[1], z])
         cv.text(ln, f, o, U, V, lh*s_, P['cream'], depth=float(np.linalg.norm(o-cam.pos))-0.5,
-                measure='message' if (i == 0 and lift >= 0.999 and back < 1e-3) else None)
+                measure='message' if (i == 0 and lift >= 0.999 and back < 1e-3) else None, alpha=al)
 
 
 def river_word(cv, cam, t):
@@ -2119,7 +2409,8 @@ def river_word(cv, cam, t):
     lh = h/LAW
     sy = sig(rmp(t, T_TURN+0.4, T_TURN+2.4))          # it drifts toward the frame centre only once it is above the roof
     o = np.array([XW+0.3, y0*(1-sy), h+(z0-22.0)*(1-s)])
-    cv.text('river', f, o, U, V, lh, P['cream'], valign='center', depth=float(np.linalg.norm(o-cam.pos))-0.5, measure='river')
+    cv.text('river', f, o, U, V, lh, mix_hex(P['cream'], CREAM_LIGHT, s), valign='center', depth=float(np.linalg.norm(o-cam.pos))-0.5,
+            measure='river')
     return river_box(cam, t)
 
 
@@ -2151,7 +2442,7 @@ def board_stage(t):
     """the board in time (revision 6, R6-14): line 31's motif drawn first (1:42.50-1:43.40), the stacks drawn
     round it from "a new architecture" (1:43.95-1:44.80), every fan glinting on "around attention" (1:44.79)"""
     return dict(trans=True, next=True, callout=rmp(t, 105.2, 105.9),
-                erase=(sig(rmp(t, 100.7, 101.3)), sig(rmp(t, 101.2, 101.8)), sig(rmp(t, 101.8, 102.4))),
+                erase_t=t,                     # revision 8.1 (R81-6): the eraser's one path, St.ERASE (1:41.25-1:43.15)
                 motif=rmp(t, 102.50, 103.40),
                 diagram=rmp(t, 103.95, 104.80),
                 cup1=rmp(t, 99.13, 99.6),
@@ -2201,19 +2492,24 @@ def outdoor(cv, cam, t, notes=True):
         Wd.sky(cv, cam)
     if not tight:
         lc = mix_hex(P['land_far'], '#3D3833', alt_k(cam)) if (z > 4000 and 72.0 <= t < 81.5) else None
-        faded(cv, kc, Wd.ground, cv, cam, haze_D=6000 if z < 2000 else 15000, hills=(z < 1400), land_col=lc, sea=(lc is None))
+        # (revision 8.1, session 2: the haze distance and the city's draw distance blend with the height over 1.7-2.3 km;
+        # they switched at 2 km, a whole-frame step of 58-67 % of pixels at 1:21.9 once the valley no longer hid the city)
+        hz_ = 6000.0+9000.0*rmp(z, 1700.0, 2300.0)
+        faded(cv, kc, Wd.ground, cv, cam, haze_D=hz_, hills=(z < 1400), land_col=lc, sea=(lc is None))
     old_near = math.hypot(cam.pos[0]+700, cam.pos[1]-80) < 3000 and t > 80
     bnear = block_near(cam) and (t < 62 or t > 127)
     skip = (lambda bl: bl.i == -1 or bl.i == -3) if (bnear or old_near) else None
     tint = Wd.window_tint(t) if 60.9 <= t < 67.5 else (old_town_tint(t) if 79.0 <= t < 85.2 else None)
     if not tight:
-        faded(cv, kc, Wd.draw_city, cv, cam, maxd=9000 if z < 2000 else 14000, windows=True, warm=warm_state(t), skip=skip,
-              haze_D=6000 if z < 2000 else 15000, tint=tint)
+        faded(cv, kc, Wd.draw_city, cv, cam, maxd=9000.0+5000.0*rmp(z, 1700.0, 2300.0), windows=True, warm=warm_state(t), skip=skip,
+              haze_D=6000.0+9000.0*rmp(z, 1700.0, 2300.0), tint=tint)
         faded(cv, kc, Wd.draw_station, cv, cam, t)
         if 60.5 <= t < 70.0:
             faded(cv, kc, Wd.draw_grid, cv, cam, t, pulses=(Wd.T_ELECTRON <= t < Wd.T_TOKEN+0.3))
         elif 80.0 <= t < 85.2 and z < 2600:
-            faded(cv, kc, Wd.draw_grid, cv, cam, 999.0, pulses=False)        # the old town's electric street lights (line 25)
+            # (revision 8.1, R81-9, V5-11: they fade over 1:24.6-1:25.2 as the rewind thins the town to 2017; they vanished
+            # in one drawing at 1:25.2)
+            faded(cv, kc*(1.0-_sm(rmp(t, 84.6, 85.2))), Wd.draw_grid, cv, cam, 999.0, pulses=False)
     if deck_present(t) and not (TIDE[0] <= t < 79.36):     # (from the tide to "cognitive" the honey layer is gone)
         if T_SEED600 <= t < T_FILM_COAST:
             if z > 603:
@@ -2227,7 +2523,7 @@ def outdoor(cv, cam, t, notes=True):
                 gr = honey_cover(t)/0.6
                 if gr > 0.01:
                     # the walls condense in place at their full height (alpha), opaque once formed
-                    Wd.break_walls(cv, cam, top, brk, alpha=gr, valley=True)
+                    Wd.break_walls(cv, cam, top, brk, alpha=gr, valley=True, puff_k=1.0-_sm(rmp(t, 83.1, 83.6)))   # (8.1: the puffs fade before the handover to draw_deck at 1:23.6)
             else:
                 fyl = None
                 if T_FILM_COAST <= t < SWELL2[1]:         # revision 8: the face only where the film has reached the coast
@@ -2259,7 +2555,10 @@ def outdoor(cv, cam, t, notes=True):
         if T_SEED600 <= t < SWELL2[1]:
             region = (lambda x, y: in_film(x, y, t, 150.0))          # words rise only into the film overhead
         tw = T_POWER_END-0.5*(t-T_POWER_END) if back else t          # the rewind plays at half speed
-        faded(cv, kc, Wd.draw_rising_words, cv, cam, density=dens, maxd=5000, t=tw, back=back, region=region,
+        # (revision 8.1, session 2: from "turn" the rising words behind "river" go out of focus with the rain, to the
+        # beads' 25 %; their points set the ring round "river" at 2:21.1, 4.39:1)
+        kw_ = kc*(closing_rain(t)[1] if (t >= T_TURN-0.4 and not RAIN_CULL) else 1.0)
+        faded(cv, kw_, Wd.draw_rising_words, cv, cam, density=dens, maxd=5000, t=tw, back=back, region=region,
               clear=(hero_box(cam, t) if t < 10 else river_box(cam, t)))
     avoid = None
     if bnear:
@@ -2273,6 +2572,8 @@ def outdoor(cv, cam, t, notes=True):
             St.opening_block(cv, cam, rooms=rooms, warm=warm, poses=poses, extras=ex)
             message(cv, cam, t)
             avoid = river_word(cv, cam, t)
+            if not RAIN_CULL:
+                avoid = None
     if old_near:
         St.office_exterior(cv, cam, windows_warm=0.5+0.5*rmp(t, 112.3, 113.3), board=St.board_drawings(board_stage(t)))
     st = rain_state(t)
@@ -2283,8 +2584,12 @@ def outdoor(cv, cam, t, notes=True):
         front = None
         # revision 8 (R8-8): from the tide until the cloud has formed again there is no rain (no cloud to rain from)
         ra = kc*(min(1.0, honey_cover(t)/0.6) if TIDE[0] <= t < T_POWER_END else 1.0)
+        thin, dof = 1.0, (1.0, 1.0)
+        if t >= T_TURN-0.4 and not RAIN_CULL:
+            tk, bk_, thin = closing_rain(t)
+            dof = (tk, bk_)
         faded(cv, ra, Wd.draw_rain, cv, cam, sel, t=tr, maxd=7000, age=age, every=every, brk=brk, stats=stats, avoid=avoid,
-              bright=bright, back=bk, keep=keep, spacing=(22.0 if z > 150 else 16.0), front=front)
+              bright=bright, back=bk, keep=keep, spacing=(22.0 if z > 150 else 16.0), front=front, thin=thin, dof=dof)
         if notes:
             cv.notes.append(f"rain threads drawn: {stats.get('threads', 0)} (brightness {bright:.2f})")
     ring_wave(cv, cam, t)
@@ -2327,7 +2632,9 @@ def word_pockets(cv, cam, t):
         if cc[2] < 50 or cc[2] > 6000 or abs(cc[0]/cc[2]*cam.fpx) > 1100 or abs(cc[1]/cc[2]*cam.fpx) > 650:
             continue
         ph = 0.5+0.5*math.sin(2.2*t+6.28*Wd.hsh(i, j, 233))
-        Wd.deck_pocket(cv, cam, x, y, 38.0+30*Wd.hsh(i, j, 234), strength=k*(1.2+1.6*ph))
+        # (revision 8.1, session 2: half as strong (1.2-2.8 -> 0.7-1.4): with no clear zone a pulsing pocket behind "me?"
+        # lifted the ring to 4.08:1 at 0:06.3-0:06.4)
+        Wd.deck_pocket(cv, cam, x, y, 38.0+30*Wd.hsh(i, j, 234), strength=k*(0.7+0.7*ph))
 
 
 def film_glint(cam, t):

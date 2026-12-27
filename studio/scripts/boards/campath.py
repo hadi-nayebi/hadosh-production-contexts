@@ -690,8 +690,33 @@ def _seam_fn(a, b):
     return _SEAM_FN[(a, b)]
 
 
+# Shot plan revision 8.1 (R81-8, V5-18, V5-17): three local re-timings of the camera on its own path. Each replaces t by
+# tau(t) = t - D B(u), u = (t - a)/(b - a), B(u) = 64 u^3 (1 - u)^3 (zero with its first and second derivatives at both
+# ends, so the camera is unchanged outside the window and C2-continuous at its ends); the camera runs up to
+# 3.43 D/(b - a) slower in the window's first part (at u = 0.28) and as much faster in its second (u = 0.72), along the
+# same path. C14's descent over the rain and roofs (2:10.6-2:13.2, D 0.12 s: -16 % at 2:11.33, where G2 measured
+# 60-62 % of pixels changing per drawing, +16 % at 2:12.47, where it measured 44-50 %; on the drawings the worst step
+# fell from 58.7 to 57.0 %; D 0.22 s moved the worst step later and raised it to 59.0 %, because the rain's beads
+# slide down their threads every drawing whatever the camera does); C14's parapet crossing
+# (2:13.2-2:15.0, D 0.06 s: -11 % at 2:13.70, so the parapet takes 0.75 s or more to cross; +11 % at 2:14.50, in the
+# slow push into the rooms). No window holds a must-read text. (C4's push into the strip stack was tried the same way,
+# D 0.12 s, -16 % at 0:35.93: the share fell only from 61.4 to 60.4 %, because the frame is full of text moving more
+# than a stroke's width per drawing, so G2's share there counts the textured area, not the speed; revision 8.1
+# amends G2 for it instead, §2.6.)
+WARPS81 = ((130.6, 133.2, 0.12), (133.2, 135.0, 0.06))
+
+
+def warp81(t):
+    for (a, b, D) in WARPS81:
+        if a < t < b:
+            u = (t-a)/(b-a)
+            return t-D*64.0*u**3*(1-u)**3
+    return t
+
+
 def cam_at(t):
-    """the camera at film time t, shot plan revision 8 (with the animatic v5 seams bridged)"""
+    """the camera at film time t, shot plan revision 8.1 (the animatic v5 seams bridged, the revision 8.1 re-timings)"""
+    t = warp81(t)
     for (a, b) in SEAMS8:
         if a < t < b:
             v = [float(fn(t-a)) for fn in _seam_fn(a, b)]
