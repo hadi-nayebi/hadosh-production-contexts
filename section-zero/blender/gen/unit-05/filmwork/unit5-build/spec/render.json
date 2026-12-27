@@ -1,0 +1,68 @@
+{
+  "name": "05 • A shared direction",
+  "frame_start": 1,
+  "frame_end": 3156,
+  "look": "None",
+  "exposure": 0,
+  "gamma": 1,
+  "film_transparent": false,
+  "world": {
+    "name": "Interior • midnight",
+    "color": [
+      0.003,
+      0.013,
+      0.023
+    ]
+  },
+  "scene_props": {},
+  "markers": [
+    [
+      "Entrance",
+      1
+    ],
+    [
+      "Tray",
+      22
+    ],
+    [
+      "Lower to plane",
+      220
+    ],
+    [
+      "Speed axis",
+      270
+    ],
+    [
+      "Speed",
+      336
+    ],
+    [
+      "Second print",
+      458
+    ],
+    [
+      "Fourth direction",
+      750
+    ],
+    [
+      "Origin",
+      1213
+    ],
+    [
+      "Bend",
+      1662
+    ],
+    [
+      "Mean",
+      2288
+    ],
+    [
+      "Boatness",
+      2508
+    ],
+    [
+      "Look back",
+      2892
+    ]
+  ]
+}
