@@ -1,0 +1,104 @@
+hub [0.1, -0.58, 0.1442] boats 13
+plan galleon length 1.3549 head_len 0.1530 overlap None
+plan yacht length 1.3387 head_len 0.1530 overlap None
+plan runabout length 1.1772 head_len 0.1530 overlap None
+plan canoe length 0.9190 head_len 0.1264 overlap {'factor': 0.826, 'mode': 'shrink', 'source': 'world_overlap', 'timing': 'static'}
+plan kayak length 0.9190 head_len 0.1264 overlap {'factor': 0.826, 'mode': 'shrink', 'source': 'world_overlap', 'timing': 'static'}
+plan coracle length 0.9672 head_len 0.1530 overlap None
+plan longship length 0.7797 head_len 0.1530 overlap None
+plan trireme length 0.8182 head_len 0.1530 overlap None
+plan carrack length 1.0263 head_len 0.1530 overlap None
+plan hovercraft length 1.3390 head_len 0.1530 overlap None
+plan houseboat length 0.7090 head_len 0.0959 overlap {'factor': 0.627, 'mode': 'shrink', 'source': 'world_overlap', 'timing': 'static'}
+plan speedboat length 0.7090 head_len 0.0959 overlap {'factor': 0.627, 'mode': 'shrink', 'source': 'world_overlap', 'timing': 'static'}
+plan cutter length 0.7090 head_len 0.0959 overlap {'factor': 0.627, 'mode': 'shrink', 'source': 'world_overlap', 'timing': 'static'}
+head_z galleon keys 17 fit_max_err 0.008656 z_f613 1.686
+head_z yacht keys 16 fit_max_err 0.008656 z_f613 1.550
+head_z runabout keys 17 fit_max_err 0.009828 z_f613 1.030
+head_z canoe keys 16 fit_max_err 0.008656 z_f613 1.618
+head_z kayak keys 18 fit_max_err 0.008656 z_f613 1.901
+head_z coracle keys 16 fit_max_err 0.008656 z_f613 1.184
+head_z longship keys 19 fit_max_err 0.009119 z_f613 2.384
+head_z trireme keys 17 fit_max_err 0.009338 z_f613 1.060
+head_z carrack keys 18 fit_max_err 0.009760 z_f613 2.096
+head_z hovercraft keys 16 fit_max_err 0.008656 z_f613 1.270
+head_z houseboat keys 19 fit_max_err 0.008656 z_f613 0.822
+head_z speedboat keys 22 fit_max_err 0.009530 z_f613 2.331
+head_z cutter keys 19 fit_max_err 0.008656 z_f613 0.959
+head_z fit max err overall 0.009828
+q ranges {'galleon': (0.9744, 1.0), 'yacht': (0.9918, 1.0), 'runabout': (0.9544, 1.0), 'canoe': (0.971, 1.0), 'kayak': (0.8851, 1.0), 'coracle': (0.9773, 1.0), 'longship': (0.6033, 1.0), 'trireme': (0.9168, 1.0), 'carrack': (0.8122, 1.0), 'hovercraft': (0.9958, 1.0), 'houseboat': (0.778, 1.0), 'speedboat': (0.5942, 1.0), 'cutter': (0.7931, 1.0)}
+GEN head XY perp max 0.000000 u (formula XY == GEN XY)
+design H XY vs GEN head XY max diff 0.000000 u
+settled f613 houseboat H [ 0.32  -1.152  0.822] head_len 0.0959 tip_z 0.893 = head_z 0.822 + head_len*u_z 0.071
+settled f613 speedboat H [ 0.397 -1.116  2.331] head_len 0.0959 tip_z 2.424 = head_z 2.331 + head_len*u_z 0.092
+settled f613 longship H [-0.18  -0.019  2.384] head_len 0.1530 tip_z 2.532 = head_z 2.384 + head_len*u_z 0.147
+search houseboat step 0.02 best |off| 0.020 off (0.000,-0.020) settled 11.3 moving 32.7 margin 11.0
+search houseboat step 0.005 best |off| 0.015 off (0.000,-0.015) settled 10.6 moving 32.8 margin 11.8
+search houseboat step 0.001 best |off| 0.011 off (0.000,-0.011) settled 10.0 moving 32.8 margin 12.4
+search speedboat step 0.02 best |off| 0.242 off (0.220,-0.100) settled 12.9 moving 10.8 margin 73.6
+search speedboat step 0.005 best |off| 0.233 off (0.210,-0.100) settled 10.2 moving 10.0 margin 73.6
+search speedboat step 0.001 best |off| 0.231 off (0.211,-0.093) settled 10.0 moving 8.9 margin 74.7
+offsets {'houseboat': (0.0, -0.011), 'speedboat': (0.211, -0.093)}
+offsets == stored offsets.json (fill basis unchanged)
+DESIGN replica galleon worst settled 42.1 moving 999.0 margin 174.6
+DESIGN replica yacht worst settled 41.0 moving 999.0 margin 176.4
+DESIGN replica runabout worst settled 68.3 moving 999.0 margin 158.3
+DESIGN replica canoe worst settled 38.5 moving 999.0 margin 236.8
+DESIGN replica kayak worst settled 16.0 moving 999.0 margin 181.3
+DESIGN replica coracle worst settled 45.1 moving 999.0 margin 230.0
+DESIGN replica longship worst settled 17.7 moving 999.0 margin 115.2
+DESIGN replica trireme worst settled 14.7 moving 999.0 margin 115.0
+DESIGN replica carrack worst settled 74.7 moving 999.0 margin 115.5
+DESIGN replica hovercraft worst settled 51.1 moving 999.0 margin 73.3
+DESIGN replica houseboat worst settled 10.0 moving 32.8 margin 12.4
+DESIGN replica speedboat worst settled 10.0 moving 8.9 margin 74.7
+DESIGN replica cutter worst settled 54.9 moving 999.0 margin 198.2
+DESIGN worst pairs all cards [(8.9, 'speedboat', 'Map pin | hovercraft', 'moving', 55), (10.0, 'houseboat', 'Head | houseboat', 'settled', 128), (10.0, 'speedboat', 'Map pin | yacht', 'settled', 215), (10.0, 'speedboat', 'Map pin | yacht', 'moving', 217), (12.2, 'houseboat', 'Head | cutter', 'settled', 128), (14.7, 'trireme', 'Map pin | hovercraft', 'settled', 633)]
+DESIGN worst settled 10.0 worst moving 8.9
+BASELINE G11 FAIL card clearance: 13 covers x 26 points, 325 pairs judged; FAIL 12 failing pairs: Rim | houseboat vs Head | galleon settled -16.4 px at f581, moving overlap -20.9 px at f293; Rim | houseboat vs Head | canoe moving overlap -17.2 px at f161; Rim | houseboat vs Head | kayak moving overlap -19.0 px at f162; Rim | houseboat vs Head | longship moving overlap -19.8 px at f161; Rim | houseboat vs Head | trireme settled -21.7 px at f613, moving overlap -4.3 px at f165; Rim | houseboat vs Head | carrack settled -21.6 px at f602, moving overlap -13.4 px at f292; Rim | houseboat vs Head | houseboat moving overlap -10.4 px at f154; Rim | houseboat vs Head | speedboat moving overlap -9.9 px at f154; Rim | speedboat vs Map pin | galleon settled -1.8 px at f215, moving overlap -2.3 px at f221; Rim | speedboat vs Map pin | houseboat settled 4.1 px at f25; Rim | speedboat vs Map pin | hovercraft settled 1.3 px at f190, moving overlap -13.1 px at f58; Rim | speedboat vs Map pin | yacht settled -4.7 px at f187, moving overlap -8.7 px at f154; moving-clearance flags 1: Rim | houseboat vs Head | cutter 3.6 px at f154 while moving
+BASELINE failing 12 flagged 1
+    Rim | houseboat vs Head | galleon {'gap_px': -16.438, 'frame': 581} {'gap_px': -20.903, 'frame': 293}
+    Rim | houseboat vs Head | canoe {'gap_px': 63.426, 'frame': 148} {'gap_px': -17.206, 'frame': 161}
+    Rim | houseboat vs Head | kayak {'gap_px': 65.943, 'frame': 148} {'gap_px': -18.976, 'frame': 162}
+    Rim | houseboat vs Head | longship {'gap_px': 39.142, 'frame': 613} {'gap_px': -19.783, 'frame': 161}
+    Rim | houseboat vs Head | trireme {'gap_px': -21.652, 'frame': 613} {'gap_px': -4.31, 'frame': 165}
+    Rim | houseboat vs Head | carrack {'gap_px': -21.582, 'frame': 602} {'gap_px': -13.45, 'frame': 292}
+    Rim | houseboat vs Head | houseboat {'gap_px': 9.623, 'frame': 148} {'gap_px': -10.361, 'frame': 154}
+    Rim | houseboat vs Head | speedboat {'gap_px': 18.653, 'frame': 148} {'gap_px': -9.93, 'frame': 154}
+    Rim | speedboat vs Map pin | galleon {'gap_px': -1.811, 'frame': 215} {'gap_px': -2.293, 'frame': 221}
+    Rim | speedboat vs Map pin | houseboat {'gap_px': 4.088, 'frame': 25} {'gap_px': 5.573, 'frame': 24}
+    Rim | speedboat vs Map pin | hovercraft {'gap_px': 1.259, 'frame': 190} {'gap_px': -13.134, 'frame': 58}
+    Rim | speedboat vs Map pin | yacht {'gap_px': -4.713, 'frame': 187} {'gap_px': -8.706, 'frame': 154}
+DESIGN G11 PASS card clearance: 13 covers x 26 points, 325 pairs judged; clear
+DESIGN failing 0 flagged 0
+census changed objects ['Glaze | houseboat', 'Glaze | speedboat', 'Head | canoe', 'Head | carrack', 'Head | coracle', 'Head | cutter', 'Head | galleon', 'Head | houseboat', 'Head | hovercraft', 'Head | kayak', 'Head | longship', 'Head | runabout', 'Head | speedboat', 'Head | trireme', 'Head | yacht', 'Rim | houseboat', 'Rim | speedboat', 'Word | houseboat', 'Word | speedboat']
+census changed count 19
+KNOWN-BAD rise-only G11 FAIL card clearance: 13 covers x 26 points, 325 pairs judged; FAIL 5 failing pairs: Rim | speedboat vs Map pin | galleon settled -1.8 px at f215, moving overlap -2.3 px at f221; Rim | speedboat vs Map pin | houseboat settled 4.1 px at f25; Rim | speedboat vs Map pin | hovercraft settled 1.3 px at f190, moving overlap -13.1 px at f58; Rim | speedboat vs Map pin | yacht settled -4.7 px at f187, moving overlap -8.7 px at f154; Rim | speedboat vs Head | yacht settled 2.8 px at f215
+KNOWN-BAD rise-only failing 5 flagged 0
+    Rim | speedboat vs Map pin | galleon {'gap_px': -1.811, 'frame': 215} {'gap_px': -2.293, 'frame': 221}
+    Rim | speedboat vs Map pin | houseboat {'gap_px': 4.088, 'frame': 25} {'gap_px': 5.573, 'frame': 24}
+    Rim | speedboat vs Map pin | hovercraft {'gap_px': 1.259, 'frame': 190} {'gap_px': -13.134, 'frame': 58}
+    Rim | speedboat vs Map pin | yacht {'gap_px': -4.713, 'frame': 187} {'gap_px': -8.706, 'frame': 154}
+    Rim | speedboat vs Head | yacht {'gap_px': 2.777, 'frame': 215} {'gap_px': 2.777, 'frame': 217}
+KNOWN-BAD offset-only-tray G11 FAIL card clearance: 13 covers x 26 points, 325 pairs judged; FAIL 8 failing pairs: Rim | houseboat vs Head | galleon settled -15.8 px at f582, moving overlap -19.9 px at f293; Rim | houseboat vs Head | canoe moving overlap -17.7 px at f162; Rim | houseboat vs Head | kayak moving overlap -20.3 px at f162; Rim | houseboat vs Head | longship moving overlap -21.0 px at f161; Rim | houseboat vs Head | trireme settled -21.3 px at f606, moving overlap -4.5 px at f165; Rim | houseboat vs Head | carrack settled -21.7 px at f607, moving overlap -13.2 px at f292; Rim | houseboat vs Head | houseboat moving overlap -10.5 px at f154; Rim | houseboat vs Head | speedboat moving overlap -10.1 px at f154; moving-clearance flags 1: Rim | houseboat vs Head | cutter 3.5 px at f154 while moving
+KNOWN-BAD offset-only-tray failing 8 flagged 1
+    Rim | houseboat vs Head | galleon {'gap_px': -15.82, 'frame': 582} {'gap_px': -19.851, 'frame': 293}
+    Rim | houseboat vs Head | canoe {'gap_px': 64.934, 'frame': 148} {'gap_px': -17.665, 'frame': 162}
+    Rim | houseboat vs Head | kayak {'gap_px': 67.451, 'frame': 148} {'gap_px': -20.33, 'frame': 162}
+    Rim | houseboat vs Head | longship {'gap_px': 39.117, 'frame': 613} {'gap_px': -20.958, 'frame': 161}
+    Rim | houseboat vs Head | trireme {'gap_px': -21.283, 'frame': 606} {'gap_px': -4.463, 'frame': 165}
+    Rim | houseboat vs Head | carrack {'gap_px': -21.685, 'frame': 607} {'gap_px': -13.178, 'frame': 292}
+    Rim | houseboat vs Head | houseboat {'gap_px': 11.131, 'frame': 148} {'gap_px': -10.514, 'frame': 154}
+    Rim | houseboat vs Head | speedboat {'gap_px': 20.161, 'frame': 148} {'gap_px': -10.083, 'frame': 154}
+KNOWN-BAD half-offset G11 FAIL card clearance: 13 covers x 26 points, 325 pairs judged; FAIL 2 failing pairs: Rim | speedboat vs Map pin | hovercraft settled 5.6 px at f190, moving overlap -1.2 px at f56; Rim | speedboat vs Map pin | yacht settled -6.7 px at f187, moving overlap -12.4 px at f153
+KNOWN-BAD half-offset failing 2 flagged 0
+    Rim | speedboat vs Map pin | hovercraft {'gap_px': 5.55, 'frame': 190} {'gap_px': -1.157, 'frame': 56}
+    Rim | speedboat vs Map pin | yacht {'gap_px': -6.713, 'frame': 187} {'gap_px': -12.396, 'frame': 153}
+KNOWN-BAD old-declared-tilt G11 FAIL card clearance: 13 covers x 26 points, 325 pairs judged; FAIL 5 failing pairs: Rim | houseboat vs Head | longship settled -17.5 px at f187, moving overlap -20.2 px at f183; Rim | houseboat vs Head | houseboat settled -10.7 px at f207, moving overlap -16.7 px at f235; Rim | houseboat vs Head | speedboat moving overlap -20.9 px at f223; Rim | houseboat vs Head | cutter settled 4.8 px at f207, moving overlap -11.7 px at f213; Rim | trireme vs Head | hovercraft settled -5.6 px at f633
+KNOWN-BAD old-declared-tilt failing 5 flagged 0
+    Rim | houseboat vs Head | longship {'gap_px': -17.514, 'frame': 187} {'gap_px': -20.172, 'frame': 183}
+    Rim | houseboat vs Head | houseboat {'gap_px': -10.671, 'frame': 207} {'gap_px': -16.744, 'frame': 235}
+    Rim | houseboat vs Head | speedboat {'gap_px': 10.871, 'frame': 187} {'gap_px': -20.933, 'frame': 223}
+    Rim | houseboat vs Head | cutter {'gap_px': 4.814, 'frame': 207} {'gap_px': -11.664, 'frame': 213}
+    Rim | trireme vs Head | hovercraft {'gap_px': -5.564, 'frame': 633} None
+PROVE OK offsets {'houseboat': (0.0, -0.011), 'speedboat': (0.211, -0.093)} worst settled 10.0 worst moving 8.9

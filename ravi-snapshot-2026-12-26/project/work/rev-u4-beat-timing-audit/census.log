@@ -1,0 +1,41 @@
+beats rows 13 Counter({'PASS': 13}) allotted sum 1962 speech sum 1484.1 pause sum 477.9 words sum 180 onset_off 2.1 11.4 end_margin 22.5 51.4
+events rows 956 Counter({'exit': 508, 'entrance': 446, 'camera-segment': 2}) Counter({'speech': 631, 'pause': 325}) outside 0
+named rows 11 Counter({'LANDS-BEFORE-WORD': 7, 'LANDS-ON-WORD': 3, 'LATE-FINISH': 1})
+ named B036 | Speed axis B036 pointing first 58 settle 58 onset 58 end 67 LANDS-ON-WORD
+ named B037 | Parallel to size B037 grid first 77 settle 77 onset 157 end 164 LANDS-BEFORE-WORD
+ named B037 | Lift houseboat B037 houseboat first 270 settle 284 onset 277 end 294 LANDS-ON-WORD
+ named Photo | rim B040 picture first 708 settle 718 onset 708 end 717 LATE-FINISH
+ named Fleet | Cutter B043 cutter first 983 settle 991 onset 991 end 1000 LANDS-ON-WORD
+ named B045 | Highlight B045 size first 1347 settle 1361 onset 1363 end 1371 LANDS-BEFORE-WORD
+ named B045 | Highlight.001 B045 history first 1404 settle 1418 onset 1420 end 1443 LANDS-BEFORE-WORD
+ named B045 | Highlight.002 B045 speed first 1453 settle 1467 onset 1469 end 1477 LANDS-BEFORE-WORD
+ named B046 | FOURTH underline B046 fourth first 1531 settle 1537 onset 1599 end 1606 LANDS-BEFORE-WORD
+ named Trial | Segment.006 B047 arrow first 1643 settle 1655 onset 1657 end 1666 LANDS-BEFORE-WORD
+ named B048 | Phosphor B048 computer first 1865 settle 1865 onset 1877 end 1902 LANDS-BEFORE-WORD
+takes ids ['B036', 'B037', 'B038', 'B039', 'B040', 'B041', 'B042', 'B043', 'B044', 'B045', 'B046', 'B047', 'B048'] == EXPECTED True
+u4 cue rows 13 u4 word cues distinct 13 beat ids outside claimed set count_outside 0 []
+dup rows [('3', 'B035.1'), ('3', 'B036')]
+wordpos B036 pointing next ('B036', 'straight')
+wordpos B037 grid next ('B037', 'mark')
+wordpos B037 houseboat next ('B037', 'points')
+wordpos B040 picture next ('B040', 'of')
+wordpos B043 cutter next ('B043', 'patrols')
+wordpos B045 size next ('B045', 'changes.')
+wordpos B045 history next ('B045', 'Lift')
+wordpos B045 speed next ('B045', 'changes.')
+wordpos B046 fourth next ('B046', 'number.')
+wordpos B047 arrow next ('B047', 'go?')
+wordpos B048 computer next ('B048', 'and')
+dump keys 1516 drawn f1 968 drawn last 906 entrances+drawn-f1 vs distinct drawn-ever 1356
+plant judge_beat string onset RAISES TypeError must be real number, not str
+plant judge_named string settle RAISES TypeError must be real number, not str
+plant judge_named settle==word_end LANDS-ON-WORD
+plant judge_named settle==word_onset LANDS-ON-WORD
+plant judge_beat onset 0 margin 0 PASS
+plant judge_beat words 0.5 PASS
+plant classify B36 other
+plant classify B049 near-miss
+plant classify entrances near-miss
+plant classify cut other
+plant classify Entrance capital near-miss
+plant classify B040.1 near-miss

@@ -1,0 +1,115 @@
+materials 224 rows 224 difference 0
+categories {'other': 158, 'fleet-model': 12, 'boat-map': 54}
+verdicts {'OTHER': 158, 'NAMED': 12, 'PASS': 54}
+boat-object materials 66
+BOAT-MAP Map | canoe | edge PASS context=1962 #857D70=1962 drawn f1-16,f574-1962 
+BOAT-MAP Map | canoe | ink PASS ink=1962 #231A12=1962 drawn f1-16,f574-1962 
+BOAT-MAP Map | canoe | line PASS context=1962 #857D70=1962 drawn f1-1962 
+BOAT-MAP Map | canoe | tablet PASS card-dimmed=1602;card-full=360 #D0C4AB=1026;#C3B8A0=418;#F5E7C9=360;#F4E6C8=8 drawn f1-16,f574-1962 
+BOAT-MAP Map | carrack | edge PASS context=1962 #857D70=1962 drawn f1-16,f589-1962 
+BOAT-MAP Map | carrack | ink PASS ink=1962 #231A12=1962 drawn f1-16,f589-1962 
+BOAT-MAP Map | carrack | line PASS context=1962 #857D70=1962 drawn f1-1962 
+BOAT-MAP Map | carrack | tablet PASS card-dimmed=1602;card-full=360 #D0C4AB=1026;#C3B8A0=418;#F5E7C9=360;#F4E6C8=8 drawn f1-16,f589-1962 
+BOAT-MAP Map | coracle | edge PASS context=1962 #857D70=1962 drawn f1-16,f574-1962 
+BOAT-MAP Map | coracle | ink PASS ink=1962 #231A12=1962 drawn f1-16,f574-1962 
+BOAT-MAP Map | coracle | line PASS context=1962 #857D70=1962 drawn f1-1962 
+BOAT-MAP Map | coracle | tablet PASS card-dimmed=1602;card-full=360 #D0C4AB=1026;#C3B8A0=418;#F5E7C9=360;#F4E6C8=8 drawn f1-16,f574-1962 
+BOAT-MAP Map | cutter | edge PASS context=903;focus=1025;transition=34 #B16D19=1025;#857D70=903;#867D6F=1;#877D6E=1 drawn f619-1962 
+BOAT-MAP Map | cutter | ink PASS ink=1962 #231A12=1962 drawn f619-1962 
+BOAT-MAP Map | cutter | line PASS context=903;focus=1025;transition=34 #B16D19=1025;#857D70=903;#867D6F=1;#877D6E=1 drawn f590-1962 
+BOAT-MAP Map | cutter | line | glow C6 PASS context=903;focus=1025;transition=34 #B16D19=1025;#857D70=903;#867D6F=1;#877D6E=1 drawn f566-1962 Bounce brighter than Body on 11 frames f1061-1071 (glow pulse, named)
+BOAT-MAP Map | cutter | tablet PASS card-dimmed=563;card-full=1399 #F5E7C9=1399;#C3B8A0=418;#F3E5C7=22;#C4B8A0=4 drawn f619-1962 
+BOAT-MAP Map | galleon | edge PASS context=1962 #857D70=1962 drawn f1-16,f604-1962 
+BOAT-MAP Map | galleon | ink PASS ink=1962 #231A12=1962 drawn f1-16,f604-1962 
+BOAT-MAP Map | galleon | line PASS context=1962 #857D70=1962 drawn f1-1962 
+BOAT-MAP Map | galleon | tablet PASS card-dimmed=1602;card-full=360 #D0C4AB=1026;#C3B8A0=418;#F5E7C9=360;#F4E6C8=8 drawn f1-16,f604-1962 
+BOAT-MAP Map | houseboat | edge PASS context=382;focus=1546;transition=34 #B16D19=1546;#857D70=382;#867D6F=1;#877D6E=1 drawn f1-1962 
+BOAT-MAP Map | houseboat | ink PASS ink=1962 #231A12=1962 drawn f1-1962 
+BOAT-MAP Map | houseboat | line PASS context=340;focus=1537;transition=85 #B16D19=1537;#857D70=340;#867D6F=3;#B16D1A=2 drawn f1-1962 
+BOAT-MAP Map | houseboat | line | glow C6 PASS context=340;focus=1537;transition=85 #B16D19=1537;#857D70=340;#867D6F=3;#B16D1A=2 drawn f1-1962 Bounce brighter than Body on 11 frames f1061-1071 (glow pulse, named)
+BOAT-MAP Map | houseboat | tablet PASS card-full=1962 #F5E7C9=1962 drawn f1-1962 
+BOAT-MAP Map | hovercraft | edge PASS context=1962 #857D70=1962 drawn f1-16,f604-1962 
+BOAT-MAP Map | hovercraft | ink PASS ink=1962 #231A12=1962 drawn f1-16,f604-1962 
+BOAT-MAP Map | hovercraft | line PASS context=1962 #857D70=1962 drawn f1-1962 
+BOAT-MAP Map | hovercraft | tablet PASS card-dimmed=1602;card-full=360 #D0C4AB=1026;#C3B8A0=418;#F5E7C9=360;#F4E6C8=8 drawn f1-16,f604-1962 
+BOAT-MAP Map | kayak | edge PASS context=1962 #857D70=1962 drawn f1-16,f589-1962 
+BOAT-MAP Map | kayak | ink PASS ink=1962 #231A12=1962 drawn f1-16,f589-1962 
+BOAT-MAP Map | kayak | line PASS context=1962 #857D70=1962 drawn f1-1962 
+BOAT-MAP Map | kayak | tablet PASS card-dimmed=1602;card-full=360 #D0C4AB=1026;#C3B8A0=418;#F5E7C9=360;#F4E6C8=8 drawn f1-16,f589-1962 
+BOAT-MAP Map | longship | edge PASS context=1962 #857D70=1962 drawn f1-16,f589-1962 
+BOAT-MAP Map | longship | ink PASS ink=1962 #231A12=1962 drawn f1-16,f589-1962 
+BOAT-MAP Map | longship | line PASS context=1962 #857D70=1962 drawn f1-1962 
+BOAT-MAP Map | longship | tablet PASS card-dimmed=1602;card-full=360 #D0C4AB=1026;#C3B8A0=418;#F5E7C9=360;#F4E6C8=8 drawn f1-16,f589-1962 
+BOAT-MAP Map | runabout | edge PASS context=1962 #857D70=1962 drawn f1-16,f574-1962 
+BOAT-MAP Map | runabout | ink PASS ink=1962 #231A12=1962 drawn f1-16,f574-1962 
+BOAT-MAP Map | runabout | line PASS context=1962 #857D70=1962 drawn f1-1962 
+BOAT-MAP Map | runabout | tablet PASS card-dimmed=1602;card-full=360 #D0C4AB=1026;#C3B8A0=418;#F5E7C9=360;#F4E6C8=8 drawn f1-16,f574-1962 
+BOAT-MAP Map | speedboat | edge PASS context=1441;focus=521 #857D70=1441;#B16D19=521 drawn f1-1962 
+BOAT-MAP Map | speedboat | ink PASS ink=1962 #231A12=1962 drawn f1-1962 
+BOAT-MAP Map | speedboat | line PASS context=1399;focus=512;transition=51 #857D70=1399;#B16D19=512;#867D6F=2;#B16D1A=1 drawn f1-1962 
+BOAT-MAP Map | speedboat | tablet PASS card-dimmed=1059;card-full=903 #D0C4AB=1025;#F5E7C9=903;#F4E6C8=2;#D2C6AC=2 drawn f1-1962 
+BOAT-MAP Map | trireme | edge PASS context=1962 #857D70=1962 drawn f1-16,f619-1962 
+BOAT-MAP Map | trireme | ink PASS ink=1962 #231A12=1962 drawn f1-16,f619-1962 
+BOAT-MAP Map | trireme | line PASS context=1962 #857D70=1962 drawn f1-1962 
+BOAT-MAP Map | trireme | tablet PASS card-dimmed=1602;card-full=360 #D0C4AB=1026;#C3B8A0=418;#F5E7C9=360;#F4E6C8=8 drawn f1-16,f619-1962 
+BOAT-MAP Map | yacht | edge PASS context=1962 #857D70=1962 drawn f1-16,f604-1962 
+BOAT-MAP Map | yacht | ink PASS ink=1962 #231A12=1962 drawn f1-16,f604-1962 
+BOAT-MAP Map | yacht | line PASS context=1962 #857D70=1962 drawn f1-1962 
+BOAT-MAP Map | yacht | tablet PASS card-dimmed=1602;card-full=360 #D0C4AB=1026;#C3B8A0=418;#F5E7C9=360;#F4E6C8=8 drawn f1-16,f604-1962 
+FLEET Fleet • #107377 #107377 dE-size=10.6;dE-speed=74.2;dE-time=34.1 users Fleet | Houseboat;Fleet | Houseboat.001 drawn f270-527,f1176-1816
+FLEET Fleet • #152D44 #152D44 dE-size=27.9;dE-speed=49.6;dE-time=6.6 users Fleet | Cutter;Fleet | Speedboat drawn f207-527,f983-1289
+FLEET Fleet • #20556A #20556A dE-size=14.9;dE-speed=56.8;dE-time=19.1 users Fleet | Cutter;Fleet | Houseboat;Fleet | Houseboat.001;Fleet | Speedboat drawn f207-527,f983-1816
+FLEET Fleet • #4A2830 #4A2830 dE-size=41.9;dE-speed=50.8;dE-time=25.7 users Fleet | Houseboat;Fleet | Houseboat.001 drawn f270-527,f1176-1816
+FLEET Fleet • #7D3823 #7D3823 dE-size=60.9;dE-speed=71.0;dE-time=53.3 users Fleet | Houseboat;Fleet | Houseboat.001 drawn f270-527,f1176-1816
+FLEET Fleet • #A5342E #A5342E dE-size=77.5;dE-speed=73.7;dE-time=69.1 users Fleet | Cutter drawn f983-1289
+FLEET Fleet • #CC5133 #CC5133 dE-size=86.5;dE-speed=87.9;dE-time=81.9 users Fleet | Houseboat;Fleet | Houseboat.001;Fleet | Speedboat drawn f207-527,f1176-1816
+FLEET Fleet • #CC8142 #CC8142 dE-size=74.5;dE-speed=95.4;dE-time=77.4 users Fleet | Speedboat drawn f207-527
+FLEET Fleet • #E6A74D #E6A74D dE-size=81.7;dE-speed=109.9;dE-time=89.0 users Fleet | Cutter;Fleet | Houseboat;Fleet | Houseboat.001 drawn f270-527,f983-1816
+FLEET Fleet • #F7CD6A #F7CD6A dE-size=83.6;dE-speed=117.7;dE-time=94.9 users Fleet | Houseboat;Fleet | Houseboat.001 drawn f270-527,f1176-1816
+FLEET Fleet • #FFF0C4 #FFF0C4 dE-size=71.4;dE-speed=102.7;dE-time=86.1 users Fleet | Cutter;Fleet | Houseboat;Fleet | Houseboat.001;Fleet | Speedboat drawn f207-527,f983-1816
+FLEET Fleet • #FFF9E6 #FFF9E6 dE-size=69.6;dE-speed=96.6;dE-time=84.5 users Fleet | Cutter;Fleet | Speedboat drawn f207-527,f983-1289
+EDGE canoe focus never context f1-1962 transition never
+EDGE carrack focus never context f1-1962 transition never
+EDGE coracle focus never context f1-1962 transition never
+EDGE cutter focus f938-1962 context f1-903 transition f904-937
+EDGE galleon focus never context f1-1962 transition never
+EDGE houseboat focus f1-521,f938-1962 context f522-903 transition f904-937
+EDGE hovercraft focus never context f1-1962 transition never
+EDGE kayak focus never context f1-1962 transition never
+EDGE longship focus never context f1-1962 transition never
+EDGE runabout focus never context f1-1962 transition never
+EDGE speedboat focus f1-521 context f522-1962 transition never
+EDGE trireme focus never context f1-1962 transition never
+EDGE yacht focus never context f1-1962 transition never
+TABLET canoe full-cream f1-20,f564-903 edge-focus never cream-not-focus 360 focus-not-cream 0
+TABLET carrack full-cream f1-20,f564-903 edge-focus never cream-not-focus 360 focus-not-cream 0
+TABLET coracle full-cream f1-20,f564-903 edge-focus never cream-not-focus 360 focus-not-cream 0
+TABLET cutter full-cream f564-1962 edge-focus f938-1962 cream-not-focus 374 focus-not-cream 0
+TABLET galleon full-cream f1-20,f564-903 edge-focus never cream-not-focus 360 focus-not-cream 0
+TABLET houseboat full-cream f1-1962 edge-focus f1-521,f938-1962 cream-not-focus 416 focus-not-cream 0
+TABLET hovercraft full-cream f1-20,f564-903 edge-focus never cream-not-focus 360 focus-not-cream 0
+TABLET kayak full-cream f1-20,f564-903 edge-focus never cream-not-focus 360 focus-not-cream 0
+TABLET longship full-cream f1-20,f564-903 edge-focus never cream-not-focus 360 focus-not-cream 0
+TABLET runabout full-cream f1-20,f564-903 edge-focus never cream-not-focus 360 focus-not-cream 0
+TABLET speedboat full-cream f1-903 edge-focus f1-521 cream-not-focus 382 focus-not-cream 0
+TABLET trireme full-cream f1-20,f564-903 edge-focus never cream-not-focus 360 focus-not-cream 0
+TABLET yacht full-cream f1-20,f564-903 edge-focus never cream-not-focus 360 focus-not-cream 0
+BEAT B036 f1-142 discussed none focus-majority houseboat,speedboat focus-frac houseboat=1.0;speedboat=1.0 FAIL background in focus colour: houseboat,speedboat
+BEAT B037 f143-337 discussed speedboat,houseboat focus-majority houseboat,speedboat focus-frac houseboat=1.0;speedboat=1.0 PASS 
+BEAT B038 f338-534 discussed speedboat focus-majority houseboat,speedboat focus-frac houseboat=0.934;speedboat=0.934 FAIL background in focus colour: houseboat
+BEAT B039 f535-691 discussed ALL focus-majority none focus-frac none NAMED every vessel discussed; focus set none
+BEAT B040 f692-774 discussed none focus-majority none focus-frac none PASS 
+BEAT B041 f775-898 discussed QUESTION focus-majority none focus-frac none NAMED question beat, pair revealed next beat; focus set none
+BEAT B042 f899-979 discussed houseboat,cutter focus-majority cutter,houseboat focus-frac cutter=0.519;houseboat=0.519 PASS 
+BEAT B043 f980-1172 discussed cutter,houseboat focus-majority cutter,houseboat focus-frac cutter=1.0;houseboat=1.0 PASS 
+BEAT B044 f1173-1323 discussed houseboat focus-majority cutter,houseboat focus-frac cutter=1.0;houseboat=1.0 FAIL background in focus colour: cutter
+BEAT B045 f1324-1520 discussed houseboat focus-majority cutter,houseboat focus-frac cutter=1.0;houseboat=1.0 FAIL background in focus colour: cutter
+BEAT B046 f1521-1638 discussed houseboat focus-majority cutter,houseboat focus-frac cutter=1.0;houseboat=1.0 FAIL background in focus colour: cutter
+BEAT B047 f1639-1846 discussed houseboat focus-majority cutter,houseboat focus-frac cutter=1.0;houseboat=1.0 FAIL background in focus colour: cutter
+BEAT B048 f1847-1962 discussed none focus-majority cutter,houseboat focus-frac cutter=1.0;houseboat=1.0 FAIL background in focus colour: cutter,houseboat
+beat verdicts {'FAIL': 7, 'PASS': 4, 'NAMED': 2}
+beats rows 13 dE role separation floor 17 (kit selftest)
+U3-REFERENCE canoe edge ('#857D70', 842) frames 842
+U3-REFERENCE canoe ink ('#231A12', 842) frames 842
+U3-REFERENCE canoe tablet ('#F5E7C9', 842) frames 842
+csv work/rev-u4-boat-colour-audit/materials.csv work/rev-u4-boat-colour-audit/beats.csv

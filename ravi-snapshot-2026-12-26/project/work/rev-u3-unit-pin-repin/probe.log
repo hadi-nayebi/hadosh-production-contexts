@@ -1,0 +1,9 @@
+PASS honest pin admitted -> None
+PASS stale intended hash -> compare input unit3-build/spec/intended-differences.json edited since it was pinned (sha256 ac13f071d3e9.. != pin f2a4c5
+PASS tampered arrows hash -> compare input unit3-build/spec/arrows.json edited since it was pinned (sha256 85aea458ce4e.. != pin 000000000000..): nev
+FAIL input entry deleted -> None
+PASS inputs as list -> inputs_sha256 missing: the pin must list every file the compare reads (draft/pin_compare.py traces it)
+PASS input hash int -> inputs_sha256 entry 'unit3-build/spec/sets.json' -> 123 is not a project-relative path with a 64-hex SHA-256
+PASS input path traversal -> inputs_sha256 entry '../outside.json' -> 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' is not a pro
+PASS extra invented input -> compare input unit3-build/spec/nope.json missing since (pinned input)
+FAILURES ['input entry deleted']

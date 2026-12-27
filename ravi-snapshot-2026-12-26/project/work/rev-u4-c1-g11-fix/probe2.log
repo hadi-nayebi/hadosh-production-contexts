@@ -1,0 +1,22 @@
+cpulock: normal waited 222.3s
+houseboat rect f613 [629.4 539.8 818.5 583.2] width 189.1
+tray head row f613 x 451.7-865.0 y 561.5-639.4 n=13
+houseboat rect f148 [502.9 636.6 685.7 678.7] f180 [502.9 448.3 685.7 490.1]
+tray constant-offset search houseboat best score -16.60 off (0.00,0.52) settled -7.93 moving -16.60
+design worst settled [(10.0, 'houseboat', 'Head | houseboat', 97), (10.0, 'speedboat', 'Map pin | yacht', 215), (12.2, 'houseboat', 'Head | cutter', 97), (14.7, 'trireme', 'Map pin | hovercraft', 633), (16.0, 'kayak', 'Map pin | canoe', 1)]
+design worst moving [(8.9, 'speedboat', 'Map pin | hovercraft', 55), (10.0, 'speedboat', 'Map pin | yacht', 217), (32.8, 'houseboat', 'Map pin | speedboat', 150), (37.6, 'speedboat', 'Head | hovercraft', 53), (44.4, 'houseboat', 'Map pin | hovercraft', 248)]
+C2C3 worst galleon -125.4 Head | speedboat moving f1916 drawn frames 1238
+C2C3 worst yacht -97.2 Head | coracle moving f1917 drawn frames 1239
+C2C3 worst runabout 93.2 Head | runabout settled f681 drawn frames 1233
+C2C3 worst canoe 85.2 Map pin | kayak settled f681 drawn frames 1234
+C2C3 worst kayak 64.4 Head | kayak settled f681 drawn frames 1234
+C2C3 worst coracle 45.1 Map pin | runabout settled f681 drawn frames 1234
+C2C3 worst longship 17.7 Head | longship settled f681 drawn frames 1235
+C2C3 worst trireme -80.9 Map pin | runabout moving f1910 drawn frames 1237
+C2C3 worst carrack -43.0 Head | speedboat moving f1902 drawn frames 1238
+C2C3 worst hovercraft -325.0 Map pin | cutter moving f1916 drawn frames 1238
+C2C3 worst houseboat 28.4 Map pin | cutter settled f681 drawn frames 1236
+C2C3 worst speedboat 35.0 Head | speedboat moving f1884 drawn frames 1237
+C2C3 worst cutter -51.1 Map pin | houseboat moving f1897 drawn frames 1237
+C2C3 all-cards worst [(-325.0, 'hovercraft', 'Map pin | cutter', 'moving', 1916), (-314.2, 'hovercraft', 'Map pin | houseboat', 'moving', 1917), (-284.3, 'hovercraft', 'Map pin | runabout', 'moving', 1916), (-255.9, 'hovercraft', 'Head | houseboat', 'moving', 1915), (-207.6, 'hovercraft', 'Head | cutter', 'moving', 1915), (-164.3, 'hovercraft', 'Head | runabout', 'moving', 1915)]
+PROBE2 DONE

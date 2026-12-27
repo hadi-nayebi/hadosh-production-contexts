@@ -1,0 +1,16 @@
+cpulock: normal waited 141.4s
+PASS unit pin reads valid dff0dd4e022b
+PASS pinned_by U3-UNIT-PIN-REPIN
+PASS intended-differences pin == live ac13f071d3e9
+PASS inputs_problem none None
+PASS script pin == live e60ccf727541
+PASS stale intended hash refused by name compare input unit3-build/spec/intended-differences.json edited since it was pinned (sha256 ac13f071
+PASS non-hash input refused by name inputs_sha256 entry 'unit3-build/spec/intended-differences.json' -> 'not-a-hash' is not a project-re
+PASS unit pin == c01 pin modulo note/at/by
+PASS chunk pin c01 reads valid U3-REPIN-C01-C02
+PASS chunk pin c02 reads valid U3-REPIN-C01-C02
+PASS chunk pin c03 reads valid U3-REPIN-C01-C02
+PASS chunk pin c04 reads valid U3-GEN-C4
+PASS chunk pin c05 reads valid U3-GEN-C5
+PASS only unit pin changed ['draft/u3/compare.json']
+ALL OK

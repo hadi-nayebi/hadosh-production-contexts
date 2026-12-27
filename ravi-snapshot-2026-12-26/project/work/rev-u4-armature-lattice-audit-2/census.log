@@ -1,0 +1,22 @@
+element_types ['BALL', 'CAPSULE', 'CUBE', 'ELLIPSOID', 'PLANE'] count 5
+tube_in_set False
+doc_type BALL META PASS
+doc_type CAPSULE META PASS
+doc_type PLANE META PASS
+doc_type ELLIPSOID META PASS
+doc_type CUBE META PASS
+plant unseen padded tube ' TUBE' META UNKNOWN-TYPE
+plant unseen tuple ball ('BALL',) META UNKNOWN-TYPE
+plant unseen mixed case cube 'Cube' META UNKNOWN-TYPE
+plant unseen trailing ellipsoid 'ELLIPSOID ' META UNKNOWN-TYPE
+plant unseen joined capsule 'CAPSULEBALL' META UNKNOWN-TYPE
+u4 objects 1376 kinds {'CAMERA': 1, 'CURVE': 49, 'EMPTY': 201, 'FONT': 102, 'LIGHT': 1, 'MESH': 1022} count_outside 0
+u4 armature_objects 0 lattice_objects 0 meta_objects 0 duplicate_names 0
+u4 modifiers {'BEVEL': 253, 'WEIGHTED_NORMAL': 253} parent_types {'OBJECT': 1376}
+u4 source 1376 judged 1376 named_unjudged 0 difference 0 verdicts {'PASS-NONE': 1376}
+u3 objects 1631 kinds {'CAMERA': 1, 'CURVE': 49, 'EMPTY': 271, 'FONT': 91, 'LIGHT': 1, 'MESH': 1218} count_outside 0
+u3 armature_objects 0 lattice_objects 0 meta_objects 0 duplicate_names 0
+u3 modifiers {'BEVEL': 253, 'WEIGHTED_NORMAL': 253} parent_types {'OBJECT': 1631}
+u3 source 1631 judged 1631 named_unjudged 0 difference 0 verdicts {'PASS-NONE': 1631}
+u4 element_spelling_hits {} count_outside 0
+census source 1376 judged 1376 named_unjudged 0 difference 0

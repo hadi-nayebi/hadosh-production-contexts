@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/work/u4-c1-g11-fix-redo/check_c2c3.py", line 15, in <module>
+    _, arrows, items, bmap, plans = GEO.plan()
+                                    ^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/work/u4-c1-g11-fix-redo/geometry.py", line 65, in plan
+    plans = {p["id"]: p for p in AL.plan_arrows(arrows, boats_map, cfg["hub"])}
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/arrow_layer.py", line 1319, in plan_arrows
+    p = _plan_entry(e, 'map_arrows.items[%d]' % i, owners)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/arrow_layer.py", line 180, in _plan_entry
+    raise LayerError('%s: %s' % (where, '; '.join(bad)))
+arrow_layer.LayerError: map_arrows.items[0]: galleon: spec entry galleon: unknown arrow spec keys 'head_z' (allowed clearance, head, id, length, material, overlap, shaft_d, sizing, surface_z)

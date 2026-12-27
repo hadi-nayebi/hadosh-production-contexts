@@ -1,0 +1,17 @@
+PASS tiles 1-1962
+PASS gap mutant detected
+PASS overlap mutant detected
+PASS draft counts 227/207/222=656
+PASS off-grid first frames 681,1299
+PASS beats B036-B048 contiguous
+PASS boundaries before voice onset
+PASS chunk band 15-30s
+PASS Z words at C1 start
+unreadable: {"B001 | LLM#2|body_hash": "KeyError@f1865: 'B001 | LLM#2'", "B007 | Google#2|body_hash": "KeyError@f1865: 'B007 | Google#2'", "Echo | opening#2|bevel_start": "KeyError@f1865: 'Echo | opening#2'", "Echo | opening#2|bevel_end": "KeyError@f1865: 'Echo | opening#2'", "Echo | fork#2|bevel_start": "KeyError@f1865: 'Echo | fork#2'", "Echo | fork#2|bevel_end": "KeyError@f1865: 'Echo | fork#2'", "Echo | fork.001#2|bevel_start": "KeyError@f1865: 'Echo | fork.001#2'", "Echo | fork.001#2|bevel_end": "KeyError@f1865: 'Echo | fork.001#2'", "Echo | junction#2|bevel_start": "KeyError@f1865: 'Echo | junction#
+PASS unreadable count 10
+PASS dump 1962/1376/1516/1016
+PASS wav samples
+PASS spec/draft-u4 absent
+PASS dictionary present in U4 (rig layer may be read)
+PASS fleet shapes present
+ALL PASS 15 / 15

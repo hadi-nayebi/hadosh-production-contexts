@@ -1,0 +1,14 @@
+{"runs": [[221, 274]], "group": "u4_props:04.01    /   Size, history and speed"}
+pre objects with runs [[221, 274]] ['B037 | Radial light', 'B037 | Radial light edge', 'Focus ring']
+   live runs: {'B037 | Radial light': [[182, 235]], 'B037 | Radial light edge': [[182, 235]], 'Focus ring': [[221, 274]]}
+pre objects with runs [[463, 515]] ['B037 | Radial light edge.001', 'B037 | Radial light.001', 'Focus ring.001']
+   live runs: {'B037 | Radial light edge.001': [[440, 492]], 'B037 | Radial light.001': [[440, 492]], 'Focus ring.001': [[463, 515]]}
+Focus ring anim []
+Focus ring.001 anim []
+{'Focus ring': 'B037 | Radial light edge', 'Focus ring.001': 'B037 | Radial light edge.001'}
+v3 dump B037 | Radial light drawn (154, 206) max-scale frame 207
+v3 dump B037 | Radial light edge drawn (154, 206) max-scale frame 207
+v3 dump Focus ring drawn (154, 206) max-scale frame 207
+v3 dump B037 | Radial light.001 drawn (463, 514) max-scale frame 515
+v3 dump Focus ring.001 drawn (463, 514) max-scale frame 515
+['Focus ring|bevel_start', 'Focus ring|bevel_end', 'Focus ring.001|bevel_start', 'Focus ring.001|bevel_end', 'Focus ring.002|bevel_start', 'Focus ring.002|bevel_end', 'Focus ring.003|bevel_start', 'Focus ring.003|bevel_end', 'Focus ring#2|bevel_start', 'Focus ring#2|bevel_end']

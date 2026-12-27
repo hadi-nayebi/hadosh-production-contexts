@@ -1,0 +1,16 @@
+planted discussed boat in SIZE teal (axis colour): FAIL (want FAIL)
+planted discussed boat in SPEED violet: FAIL (want FAIL)
+planted boat edge in per-boat colour canoe #00615D: FAIL (want FAIL)
+case variant MAP | CANOE | EDGE classified boat-map: boat-map (want boat-map)
+extra member Map | canoe | hull refused: refused (want refused)
+boat-object material not boat-classified refused: refused (want refused)
+planted discussed speedboat left in context: FAIL (want FAIL)
+planted background yacht in focus colour: FAIL (want FAIL)
+reference discussed pair both focus: PASS (want PASS)
+reference focus edge honey: PASS (want PASS)
+reference context edge grey: PASS (want PASS)
+reference ink: PASS (want PASS)
+reference tablet card cream: PASS (want PASS)
+planted tablet in focus honey (role clash): FAIL (want FAIL)
+focus #B16D19 context #857D70 ink #231A12 card #F5E7C9 reserved {'size': '#00595B', 'time': '#132B39', 'speed': '#5B2A86'}
+KNOWN-BAD PASS

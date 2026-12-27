@@ -1,0 +1,23 @@
+census 26 {'do-not-use': 17, 'ref-join-music': 1, 'gen-music': 1, 'join-music': 1, 'ref-music-copy': 1, 'ref-mix': 1, 'other': 2, 'gen-effects': 1, 'gen-voice': 1}
+nonwav_audio_outside_universe 0 []
+synonym count_outside 0 []
+plant classify 'unit4-ravi-v2/work/audio/u4-narration.wav' other
+plant classify 'unit4-ravi-v2/work/audio/u4-dialogue.wav' other
+plant classify 'clean-music/units/u4-soundtrack.wav' other
+plant classify 'unit4-ravi-v2/work/audio/u4-sfx.wav' other
+plant classify 'unit4-ravi-v2/work/audio/u4-v2-voice.wav ' do-not-use
+plant classify 'unit4-ravi-v2/work/audio/./u4-v2-voice.wav' do-not-use
+ref_music_copy_md5 810e7cfecc4c85fd70f700f10edbc483
+ref_bed_md5 810e7cfecc4c85fd70f700f10edbc483
+judged ref-join-music clean-music/units/u3-clean-bed.wav sr 48000 shape (6534400, 2) int32
+judged gen-music clean-music/units/u4-clean-bed.wav sr 48000 shape (3139200, 2) int32
+judged join-music clean-music/units/u5-clean-bed.wav sr 48000 shape (4952000, 2) int32
+judged ref-music-copy unit3-build/audio/u3-gen-music-bed.wav sr 48000 shape (6534400, 2) int32
+judged ref-mix unit3-build/audio/u3-gen.wav sr 48000 shape (6534400, 2) int32
+judged gen-effects unit4-ravi-v2/work/audio/u4-v2-effects.wav sr 48000 shape (3139200, 2) int32
+judged gen-voice unit4-ravi-v2/work/audio/u4-v2-voice.wav sr 48000 shape (3139200, 2) int32
+plant judge empty peak 0.0 rms_db -999.0 verdict PASS
+plant judge silent peak 0.0 rms_db -999.0 verdict PASS
+plant judge inf peak inf rms_db inf verdict NONFINITE
+plant judge one-channel-hot peak 0.99 rms_db -3.0975960646888128 verdict NO-HEADROOM
+plant silent-bed ratio_db 989.9691001300806 PASS

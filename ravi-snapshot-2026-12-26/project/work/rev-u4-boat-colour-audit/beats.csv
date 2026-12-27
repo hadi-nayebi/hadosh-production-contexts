@@ -1,0 +1,14 @@
+beat,frames,discussed,basis,focus_majority,focus_frac,verdict,reasons
+B036,f1-142,none,"third number, pointing straight up","houseboat,speedboat",houseboat=1.0;speedboat=1.0,FAIL,"background in focus colour: houseboat,speedboat"
+B037,f143-337,"speedboat,houseboat",The speedboat points above it. The slower houseboat points below,"houseboat,speedboat",houseboat=1.0;speedboat=1.0,PASS,
+B038,f338-534,speedboat,Watch the speedboat rise,"houseboat,speedboat",houseboat=0.934;speedboat=0.934,FAIL,background in focus colour: houseboat
+B039,f535-691,ALL,gave every vessel a number for speed?,none,,NAMED,every vessel discussed; focus set none
+B040,f692-774,none,keep a picture of this pattern,none,,PASS,
+B041,f775-898,QUESTION,Which two arrows still point almost the same way?,none,,NAMED,"question beat, pair revealed next beat; focus set none"
+B042,f899-979,"houseboat,cutter",Look at the houseboat and the cutter,"cutter,houseboat",cutter=0.519;houseboat=0.519,PASS,
+B043,f980-1172,"cutter,houseboat",This cutter patrols the coast ... close to the houseboat,"cutter,houseboat",cutter=1.0;houseboat=1.0,PASS,
+B044,f1173-1323,houseboat,the houseboat was designed to be a home,"cutter,houseboat",cutter=1.0;houseboat=1.0,FAIL,background in focus colour: cutter
+B045,f1324-1520,houseboat,Move it this way (the houseboat),"cutter,houseboat",cutter=1.0;houseboat=1.0,FAIL,background in focus colour: cutter
+B046,f1521-1638,houseboat,purpose a direction of its own (the houseboat),"cutter,houseboat",cutter=1.0;houseboat=1.0,FAIL,background in focus colour: cutter
+B047,f1639-1846,houseboat,Where could its arrow go? (the houseboat),"cutter,houseboat",cutter=1.0;houseboat=1.0,FAIL,background in focus colour: cutter
+B048,f1847-1962,none,step inside the computer,"cutter,houseboat",cutter=1.0;houseboat=1.0,FAIL,"background in focus colour: cutter,houseboat"

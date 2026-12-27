@@ -1,0 +1,17 @@
+u4 objects 1376 kinds {'CAMERA': 1, 'CURVE': 49, 'EMPTY': 201, 'FONT': 102, 'LIGHT': 1, 'MESH': 1022} count_outside 0 armature 0 lattice 0 meta 0 mods {'BEVEL': 253, 'WEIGHTED_NORMAL': 253} parents {'OBJECT': 1376} dup_names 0
+u3 objects 1631 kinds {'CAMERA': 1, 'CURVE': 49, 'EMPTY': 271, 'FONT': 91, 'LIGHT': 1, 'MESH': 1218} count_outside 0 armature 0 lattice 0 meta 0 mods {'BEVEL': 253, 'WEIGHTED_NORMAL': 253} parents {'OBJECT': 1631} dup_names 0
+synonym_hits {'rig': 284}
+extractor {'armature': 0, 'bone': 0, 'lattice': 0, 'metaball': 0, 'ARMATURE': 0, 'LATTICE': 0, 'META': 0}
+plant legacy TUBE element (not in 4.3 Metaelem items) class META verdict PASS
+plant padded pose class ARMATURE verdict UNKNOWN-POSE
+plant tuple interp class LATTICE verdict UNKNOWN-INTERP
+plant points 65 above doc max class LATTICE verdict PASS
+plant points 1 doc-legal class LATTICE verdict FAIL-RANGE
+plant huge stiffness class META verdict PASS
+plant huge length class ARMATURE verdict PASS
+plant blank owner class ARMATURE verdict PASS
+plant duplicate siblings omitted class ARMATURE verdict PASS
+plant case-variant sibling class ARMATURE verdict PASS
+plant datablock on EMPTY class EMPTY verdict NONFINITE
+plant padded element type class META verdict UNKNOWN-TYPE
+source 1376 judged 1376 named_unjudged 0 difference 0

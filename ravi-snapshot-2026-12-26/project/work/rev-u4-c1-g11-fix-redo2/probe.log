@@ -1,0 +1,20 @@
+census bare 'Arrowhead' owner channels 5 (history-axis object, not a boat rig)
+census rig channels 65 boats 13 count_outside 0
+census head_z items 13 schema_outside 0
+PLANT interp 'Linear' case: refused ValueError: head_z.interpolation 'Linear' != 'linear'
+PLANT z as string: refused ValueError: head_z.keys[0]: z must be a finite number, got '0.124'
+PLANT frame bool True: refused ValueError: head_z.keys[0]: frame must be a JSON integer >= 1 (float/bool refused), got True
+PLANT keys as dict: refused ValueError: head_z.keys: must be a non-empty list of [frame, z], got {'1': 0.124}
+PLANT z NaN: refused ValueError: head_z.keys[0]: z must be a finite number, got nan
+PLANT last key 1961 < span end: refused ValueError: head_z: keys [1, 1961] do not cover builder span [1, 1962] (no silent extrapolation)
+PLANT path 'Location' case: refused ValueError: houseboat: anim channel Head | houseboat Location[0] refused on a head_z arrow (only q-source pair i
+PLANT Shaft color[3] anim: refused ValueError: houseboat: anim channel Shaft | houseboat color[3] refused on a head_z arrow (only q-source pair inp
+PLANT root rotation_quaternion anim: refused ValueError: houseboat: anim channel Vector | houseboat rotation_quaternion[0] refused on a head_z arrow (only q-
+PLANT q source static (no keys): refused ValueError: houseboat Head location[0]: must be a keyed channel with non-empty keys, got None
+PLANT owner 'Head|houseboat' no spaces (extra): ACCEPTED -> {'rig_channels': 5, 'input_only': 2, 'scale_sources': 1, 'static_rest': 2}
+PLANT static-rest index bool True for 1: ACCEPTED -> {'rig_channels': 5, 'input_only': 2, 'scale_sources': 1, 'static_rest': 2}
+PLANT duplicate q index float 0.0: refused ValueError: houseboat: duplicate anim channel Head | houseboat location[0.0]
+PLANT static-rest keys=[] + value: ACCEPTED -> {'rig_channels': 5, 'input_only': 2, 'scale_sources': 1, 'static_rest': 2}
+PLANT s_root static -1 uniform: refused ValueError: Vector | houseboat: scale [-1.0, -1.0, -1.0] at f1 not uniform finite > 0 (s_root/head_scale is one 
+PLANT q keys h1/h2 AUTO: ACCEPTED -> {'rig_channels': 5, 'input_only': 2, 'scale_sources': 1, 'static_rest': 2}
+PROBE DONE

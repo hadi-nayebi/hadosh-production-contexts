@@ -1,0 +1,20 @@
+dump 1376 census 1376 names equal True
+{'u4_props': 459, 'excluded': 141, 'static_set': 636, 'deleted': 100, 'rigged_assets': 39, 'unit_camera': 1}
+dump linked objs 0 static_set 636 static_set==linked False linked libs Counter()
+groups members 459 == census kept True root {'collection': 'U4 | props', 'groups': ['u4_props:03.02   /   Size and history', 'u4_props:03.04   /   Direction and comparison', 'u4_props:04.01    /   Size, history and speed', 'u4_props:05  •  Terminal & keyboard', 'u4_props:B048  •  Inside the computer', 'u4_props:Printed surfaces', 'u4_props:Scene Collection'], 'how': 'one override hierarchy at the asset root collection (Unit 2 U2-BUILDER-DUP-OWNER precedent)'}
+kept never visible [] 0
+deleted visible>0: 0 []
+excluded visible>0: 129 [('Arrowhead.002', 1962), ('Arrowhead.003', 1962), ('Arrowhead.004', 1962), ('Arrowhead.005', 1962), ('Arrowhead.006', 1962), ('Arrowhead.007', 1962), ('Arrowhead.008', 1962), ('Arrowhead.009', 1962), ('Arrowhead.010', 1962), ('Arrowhead.011', 1962), ('Arrowhead.012', 1962), ('Arrowhead.013', 1962), ('Arrowhead.015', 1397), ('B035 | Copper line', 46), ('B035 | Tether', 46), ('B039 | Fine leader canoe', 1389), ('B039 | Fine leader carrack', 1374), ('B039 | Fine leader coracle', 1389), ('B039 | Fine leader cutter', 1344), ('B039 | Fine leader galleon', 1359), ('B039 | Fine leader houseboat', 1355), ('B039 | Fine leader hovercraft', 1359), ('B039 | Fine leader kayak', 1374), ('B039 | Fine leader longship', 1374), ('B039 | Fine leader runabout', 1389), ('B039 | Fine leader speedboat', 1355), ('B039 | Fine leader trireme', 1344), ('B039 | Fine leader yacht', 1359), ('Filament | canoe', 1389), ('Filament | carrack', 1374), ('Filament | coracle', 1389), ('Filament | cutter', 1344), ('Filament | galleon', 1359), ('Filament | houseboat', 1355), ('Filament | hovercraft', 1359), ('Filament | kayak', 1374), ('Filament | longship', 1374), ('Filament | runabout', 1389), ('Filament | speedboat', 1355), ('Filament | trireme', 1344)]
+unit_camera visible>0: 1 [('Camera | Wide → Tray', 1962)]
+rigged_assets visible>0: 36 [('B008 | closing hinge', 1962), ('Binding | silk bookmark', 1962), ('Binding | spine', 1962), ('Cover | Dictionary', 1962), ('Cover | English', 1962), ('Cover | fleuron', 1962), ('Cover | fleuron.001', 1962), ('Cover | fleuron.002', 1962), ('Cover | fleuron.003', 1962), ('Cover | gilt edge', 1962), ('Cover | gilt edge.001', 1962), ('Cover | gilt edge.002', 1962), ('Cover | gilt edge.003', 1962), ('Cover | gilt upright', 1962), ('Cover | gilt upright.001', 1962), ('Cover | gilt upright.002', 1962), ('Cover | gilt upright.003', 1962), ('Cover | ornament', 1962), ('Cover | ornament.001', 1962), ('Dictionary | Left board', 1962), ('Dictionary | Left endpaper', 1962), ('Dictionary | Left signatures', 1962), ('Dictionary | Left typeset leaf', 1962), ('Dictionary | Right board', 1962), ('Dictionary | Right endpaper', 1962), ('Dictionary | Right signatures', 1962), ('Dictionary | Right typeset leaf', 1962), ('Dictionary | lift or move this root', 1962), ('Dictionary | recto', 1962), ('Spine | raised band', 1962), ('Spine | raised band.001', 1962), ('Spine | raised band.002', 1962), ('Spine | raised band.003', 1962), ('Spine | raised band.004', 1962), ('Spine | raised band.005', 1962), ('Spine | rounded leather', 1962)]
+kept matching kit/axis pattern 10
+   Arrowhead | B036 | Speed axis | 58 457
+   Arrowhead.001 | B045 | size | 1347 41
+   Arrowhead.014 | B045 | speed | 1453 68
+   B036 | Speed axis | B037 | The speed reference | 58 1268
+   History axis | Grid • size and history | 1 93
+   History | Arrow | B045 | History | 1393 424
+   Size axis | Grid • size and history | 1 93
+   Size | Arrow | B045 | Size | 1327 490
+   Speed | Arrow | B045 | Speed | 1443 374
+   Spindle | inlay | B036 | Speed axis | 58 1268

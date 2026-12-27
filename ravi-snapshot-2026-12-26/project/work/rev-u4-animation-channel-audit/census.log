@@ -1,0 +1,23 @@
+whole-json anim dicts 427 fcurves total 1659
+builder anim_blocks 427 fcurves 1659
+distinct paths 14 count_outside PATH_OK 0 []
+interp values {'BEZIER': 1011, 'LINEAR': 414, 'CONSTANT': 343} outside INTERP_OK 0
+mods {}
+alpha-word/color paths []
+csv rows 1659 verdicts Counter({'PASS': 554, 'CONSTANT-KEYED': 546, 'BEZIER-SCALE-ALPHA': 426, 'ORPHAN-NEVER-DRAWN': 133})
+dof rows [('Camera | Wide → Tray', 'dof.aperture_fstop', '1962', 'PASS'), ('Camera | Wide → Tray', 'dof.focus_distance', '1962', 'PASS')]
+near-miss rows 0
+eval rows 1016 kinds Counter({'look': 537, 'body_hash': 193, 'bevel_start': 98, 'bevel_end': 98, 'geo': 49, 'shape-key': 31, 'camera': 6, 'light': 4}) verdicts Counter({'PASS': 1006, 'UNREADABLE-NAMED': 10})
+plant capital Scale path cls near-miss verdict NEAR-MISS flags []
+plant trailing-space location cls near-miss verdict NEAR-MISS flags []
+plant object color alpha bezier cls near-miss verdict NEAR-MISS flags []
+plant delta_rotation_euler cls near-miss verdict NEAR-MISS flags []
+plant hide_select bezier cls near-miss verdict NEAR-MISS flags []
+plant single-quote node path cls near-miss verdict BEZIER-SCALE-ALPHA flags ['BEZIER-SCALE-ALPHA']
+plant inputs[1] alpha idx3 cls material verdict BEZIER-SCALE-ALPHA flags ['BEZIER-SCALE-ALPHA']
+plant intervals string entry cls object RAISES TypeError '<=' not supported between instances of 'int' and 'str'
+plant intervals not list cls object RAISES ValueError not enough values to unpack (expected 2, got 1)
+plant span bool cls object verdict FAIL-SPAN flags ['FAIL-SPAN']
+plant nkeys bool cls object verdict PASS flags []
+plant interp lowercase bezier cls object verdict FAIL-INTERP flags ['FAIL-INTERP']
+plant vmin>vmax inverted cls object verdict PASS flags []

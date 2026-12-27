@@ -1,0 +1,12 @@
+missing-file           rc=2 want=2 OK
+empty-file             rc=2 want=2 OK | INPUT ERROR: malformed JSON /home/hatch/workspace/projects/section-zero-blender/work/u4-c1-rows-b/probes/empty
+empty-entries          rc=2 want=2 OK | INPUT ERROR: spec model disagrees with the dump (9.99e-01): the fill route cannot be judged
+bad-op                 rc=2 want=2 OK | INPUT ERROR: spec model disagrees with the dump (9.99e-01): the fill route cannot be judged
+identity-mismatch      rc=2 want=2 OK | INPUT ERROR: spec model disagrees with the dump (9.99e-01): the fill route cannot be judged
+drop-MG-3              rc=2 want=1 WRONG | INPUT ERROR: spec model disagrees with the dump (9.99e-01): the fill route cannot be judged
+drop-AR-4              rc=2 want=1 WRONG | INPUT ERROR: spec model disagrees with the dump (9.99e-01): the fill route cannot be judged
+drop-CC-1_RD-J28_REFV5-2 rc=2 want=1 WRONG | INPUT ERROR: spec model disagrees with the dump (9.99e-01): the fill route cannot be judged
+drop-RD-J28            rc=2 want=1 WRONG | INPUT ERROR: spec model disagrees with the dump (9.99e-01): the fill route cannot be judged
+drop-SO-5              rc=2 want=1 WRONG | INPUT ERROR: spec model disagrees with the dump (9.99e-01): the fill route cannot be judged
+PROBE FAILURE
+probe_rc=1

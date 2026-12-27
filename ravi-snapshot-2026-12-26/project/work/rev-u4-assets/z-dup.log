@@ -1,0 +1,145 @@
+'03.02   /   Size and history • origin'       EMPTY  grp=u4_props:03.02   /   Size and history    parent=None vis=1962 first=1
+'03.04   /   Direction and comparison • origin' EMPTY  grp=u4_props:03.04   /   Direction and compa parent=None vis=1962 first=1
+'04 | Purpose study'                          EMPTY  grp=u4_props:04.01    /   Size, history and  parent='04.01    /   Size, history and speed • origin' vis=1962 first=1
+'04.01    /   Size, history and speed • origin' EMPTY  grp=u4_props:04.01    /   Size, history and  parent=None vis=1962 first=1
+'Arrowhead'                                   MESH   grp=u4_props:04.01    /   Size, history and  parent='B036 | Speed axis' vis=457 first=58
+'Arrowhead.001'                               MESH   grp=u4_props:04.01    /   Size, history and  parent='B045 | size' vis=41 first=1347
+'Arrowhead.014'                               MESH   grp=u4_props:04.01    /   Size, history and  parent='B045 | speed' vis=68 first=1453
+'B008 | Tray • drop'                          EMPTY  grp=static_set                               parent=None vis=1962 first=1
+'B008 | Tray • fluted stoneware'              MESH   grp=static_set                               parent='B008 | Tray • drop' vis=1962 first=1
+'B027 | Compass cap'                          EMPTY  grp=u4_props:03.04   /   Direction and compa parent='03.04   /   Direction and comparison • origin' vis=91 first=1
+'B036 | Brass keyline'                        MESH   grp=u4_props:04.01    /   Size, history and  parent='B036 | Speed heading' vis=431 first=84
+'B036 | Speed axis'                           EMPTY  grp=u4_props:04.01    /   Size, history and  parent='B037 | The speed reference' vis=1268 first=58
+'B036 | Speed heading'                        EMPTY  grp=u4_props:04.01    /   Size, history and  parent='B037 | The speed reference' vis=431 first=84
+'B036 | Speed study'                          EMPTY  grp=u4_props:04.01    /   Size, history and  parent='04.01    /   Size, history and speed • origin' vis=1962 first=1
+'B037 | Brass stud'                           MESH   grp=u4_props:04.01    /   Size, history and  parent='B037 | Fulcrum' vis=1723 first=79
+'B037 | Fulcrum'                              EMPTY  grp=u4_props:04.01    /   Size, history and  parent='B037 | Suspended XY' vis=1723 first=79
+'B037 | History'                              EMPTY  grp=u4_props:04.01    /   Size, history and  parent='B037 | Suspended XY' vis=1726 first=76
+'B037 | Pivot'                                MESH   grp=u4_props:04.01    /   Size, history and  parent='B037 | Fulcrum' vis=1723 first=79
+'B037 | Radial light'                         MESH   grp=u4_props:04.01    /   Size, history and  parent='B037 | Suspended XY' vis=54 first=154
+'B037 | Radial light edge'                    EMPTY  grp=u4_props:04.01    /   Size, history and  parent='B037 | Suspended XY' vis=54 first=154
+'B037 | Radial light edge.001'                EMPTY  grp=u4_props:04.01    /   Size, history and  parent='B037 | Suspended XY' vis=53 first=463
+'B037 | Radial light.001'                     MESH   grp=u4_props:04.01    /   Size, history and  parent='B037 | Suspended XY' vis=53 first=463
+'B037 | Size'                                 EMPTY  grp=u4_props:04.01    /   Size, history and  parent='B037 | Suspended XY' vis=1726 first=76
+'B037 | Suspended XY'                         EMPTY  grp=u4_props:04.01    /   Size, history and  parent='B037 | The speed reference' vis=1962 first=1
+'B037 | The speed reference'                  EMPTY  grp=u4_props:04.01    /   Size, history and  parent='04.01    /   Size, history and speed • origin' vis=1962 first=1
+'B045 | Highlight'                            MESH   grp=u4_props:04.01    /   Size, history and  parent='B045 | size' vis=41 first=1347
+'B045 | Highlight.001'                        MESH   grp=u4_props:04.01    /   Size, history and  parent='B045 | history' vis=35 first=1404
+'B045 | Highlight.002'                        MESH   grp=u4_props:04.01    /   Size, history and  parent='B045 | speed' vis=68 first=1453
+'B045 | history'                              EMPTY  grp=u4_props:04.01    /   Size, history and  parent='B037 | Suspended XY' vis=35 first=1404
+'B045 | size'                                 EMPTY  grp=u4_props:04.01    /   Size, history and  parent='B037 | Suspended XY' vis=41 first=1347
+'B045 | speed'                                EMPTY  grp=u4_props:04.01    /   Size, history and  parent='B037 | Suspended XY' vis=68 first=1453
+'B047 | Corner extension'                     EMPTY  grp=u4_props:04.01    /   Size, history and  parent='B037 | Suspended XY' vis=72 first=1745
+'B047 | Right angle'                          EMPTY  grp=u4_props:04.01    /   Size, history and  parent='B037 | Suspended XY' vis=50 first=172
+'B047 | Right angle.001'                      EMPTY  grp=u4_props:04.01    /   Size, history and  parent='B037 | Suspended XY' vis=68 first=1748
+'Corner extension'                            MESH   grp=u4_props:04.01    /   Size, history and  parent='B047 | Corner extension' vis=72 first=1745
+'Corner extension.001'                        MESH   grp=u4_props:04.01    /   Size, history and  parent='B047 | Corner extension' vis=72 first=1745
+'Corner | History'                            MESH   grp=u4_props:04.01    /   Size, history and  parent='B047 | Corner extension' vis=72 first=1745
+'Corner | Receding tick'                      MESH   grp=u4_props:04.01    /   Size, history and  parent='B047 | Corner extension' vis=72 first=1745
+'Corner | Receding tick.001'                  MESH   grp=u4_props:04.01    /   Size, history and  parent='B047 | Corner extension' vis=72 first=1745
+'Corner | Receding tick.002'                  MESH   grp=u4_props:04.01    /   Size, history and  parent='B047 | Corner extension' vis=72 first=1745
+'EARLIER | enamel'                            MESH   grp=u4_props:03.02   /   Size and history    parent='Tag | EARLIER' vis=36 first=1
+'Focus ring'                                  CURVE  grp=u4_props:04.01    /   Size, history and  parent='B037 | Radial light edge' vis=54 first=154
+'Focus ring.001'                              CURVE  grp=u4_props:04.01    /   Size, history and  parent='B037 | Radial light edge.001' vis=53 first=463
+'Grid • divisions'                            EMPTY  grp=excluded:kit_built                       parent='Grid • size and history' vis=93 first=1
+'Grid • size and history'                     EMPTY  grp=excluded:kit_built                       parent='03.02   /   Size and history • origin' vis=93 first=1
+'History axis'                                EMPTY  grp=u4_props:03.02   /   Size and history    parent='Grid • size and history' vis=93 first=1
+'History division'                            MESH   grp=excluded:kit_built                       parent='Grid • divisions' vis=93 first=1
+'History division.001'                        MESH   grp=excluded:kit_built                       parent='Grid • divisions' vis=93 first=1
+'History division.002'                        MESH   grp=excluded:kit_built                       parent='Grid • divisions' vis=93 first=1
+'History division.003'                        MESH   grp=excluded:kit_built                       parent='Grid • divisions' vis=93 first=1
+'History division.004'                        MESH   grp=excluded:kit_built                       parent='Grid • divisions' vis=93 first=1
+'History division.005'                        MESH   grp=excluded:kit_built                       parent='Grid • divisions' vis=93 first=1
+'History division.006'                        MESH   grp=excluded:kit_built                       parent='Grid • divisions' vis=93 first=1
+'History division.007'                        MESH   grp=excluded:kit_built                       parent='Grid • divisions' vis=93 first=1
+'History division.008'                        MESH   grp=excluded:kit_built                       parent='Grid • divisions' vis=93 first=1
+'History division.009'                        MESH   grp=excluded:kit_built                       parent='Grid • divisions' vis=93 first=1
+'History | Depth cue'                         MESH   grp=u4_props:04.01    /   Size, history and  parent='B045 | history' vis=35 first=1404
+'History | Depth cue.001'                     MESH   grp=u4_props:04.01    /   Size, history and  parent='B045 | history' vis=35 first=1404
+'History | Depth cue.002'                     MESH   grp=u4_props:04.01    /   Size, history and  parent='B045 | history' vis=35 first=1404
+'Ink | EARLIER'                               FONT   grp=u4_props:03.02   /   Size and history    parent='Tag | EARLIER' vis=36 first=1
+'Ink | RECENT'                                FONT   grp=u4_props:03.02   /   Size and history    parent='Tag | RECENT' vis=36 first=1
+'Ink | SIZE'                                  FONT   grp=u4_props:03.02   /   Size and history    parent='Tag | SIZE' vis=36 first=1
+'Ink | smaller'                               FONT   grp=u4_props:03.02   /   Size and history    parent='Size axis' vis=32 first=1
+'Ink | SPEED'                                 FONT   grp=u4_props:04.01    /   Size, history and  parent='Tag | SPEED' vis=431 first=84
+'Length | canoe'                              EMPTY  grp=excluded:kit_built                       parent='Vector | canoe' vis=1962 first=1
+'Length | carrack'                            EMPTY  grp=excluded:kit_built                       parent='Vector | carrack' vis=1962 first=1
+'Length | coracle'                            EMPTY  grp=excluded:kit_built                       parent='Vector | coracle' vis=1962 first=1
+'Length | cutter'                             EMPTY  grp=excluded:kit_built                       parent='Vector | cutter' vis=1397 first=566
+'Length | galleon'                            EMPTY  grp=excluded:kit_built                       parent='Vector | galleon' vis=1962 first=1
+'Length | houseboat'                          EMPTY  grp=excluded:kit_built                       parent='Vector | houseboat' vis=1962 first=1
+'Length | hovercraft'                         EMPTY  grp=excluded:kit_built                       parent='Vector | hovercraft' vis=1962 first=1
+'Length | kayak'                              EMPTY  grp=excluded:kit_built                       parent='Vector | kayak' vis=1962 first=1
+'Length | longship'                           EMPTY  grp=excluded:kit_built                       parent='Vector | longship' vis=1962 first=1
+'Length | runabout'                           EMPTY  grp=excluded:kit_built                       parent='Vector | runabout' vis=1962 first=1
+'Length | speedboat'                          EMPTY  grp=excluded:kit_built                       parent='Vector | speedboat' vis=1962 first=1
+'Length | trireme'                            EMPTY  grp=excluded:kit_built                       parent='Vector | trireme' vis=1962 first=1
+'Length | yacht'                              EMPTY  grp=excluded:kit_built                       parent='Vector | yacht' vis=1962 first=1
+'Major axis'                                  MESH   grp=excluded:kit_built                       parent='Size axis' vis=93 first=1
+'Major axis.001'                              MESH   grp=excluded:kit_built                       parent='History axis' vis=93 first=1
+'Origin'                                      EMPTY  grp=u4_props:03.02   /   Size and history    parent='Grid • size and history' vis=93 first=1
+'Porcelain pin.032'                           MESH   grp=excluded:kit_built                       parent='Origin' vis=93 first=1
+'Porcelain pin.033'                           MESH   grp=excluded:kit_built                       parent='Origin' vis=93 first=1
+'Porcelain pin.059'                           MESH   grp=u4_props:03.04   /   Direction and compa parent='B027 | Compass cap' vis=91 first=1
+'Porcelain pin.060'                           MESH   grp=u4_props:03.04   /   Direction and compa parent='B027 | Compass cap' vis=91 first=1
+'Porcelain pin.061'                           MESH   grp=u4_props:03.04   /   Direction and compa parent='B027 | Compass cap' vis=91 first=1
+'Principal measure'                           MESH   grp=u4_props:04.01    /   Size, history and  parent='B037 | Size' vis=1726 first=76
+'Principal measure.001'                       MESH   grp=u4_props:04.01    /   Size, history and  parent='B037 | History' vis=1726 first=76
+'RECENT | enamel'                             MESH   grp=u4_props:03.02   /   Size and history    parent='Tag | RECENT' vis=36 first=1
+'Right angle'                                 CURVE  grp=u4_props:04.01    /   Size, history and  parent='B047 | Right angle' vis=50 first=172
+'Right angle.001'                             CURVE  grp=u4_props:04.01    /   Size, history and  parent='B047 | Right angle' vis=50 first=172
+'Right angle.002'                             CURVE  grp=u4_props:04.01    /   Size, history and  parent='B047 | Right angle.001' vis=68 first=1748
+'Right angle.003'                             CURVE  grp=u4_props:04.01    /   Size, history and  parent='B047 | Right angle.001' vis=68 first=1748
+'Scale notch'                                 MESH   grp=u4_props:03.02   /   Size and history    parent='Size axis' vis=93 first=1
+'Scale notch.001'                             MESH   grp=u4_props:03.02   /   Size and history    parent='Size axis' vis=93 first=1
+'Scale notch.002'                             MESH   grp=u4_props:03.02   /   Size and history    parent='Size axis' vis=93 first=1
+'Scale notch.003'                             MESH   grp=u4_props:03.02   /   Size and history    parent='Size axis' vis=93 first=1
+'Scale notch.004'                             MESH   grp=u4_props:03.02   /   Size and history    parent='Size axis' vis=93 first=1
+'Scale notch.005'                             MESH   grp=u4_props:03.02   /   Size and history    parent='Size axis' vis=93 first=1
+'Scale notch.006'                             MESH   grp=u4_props:03.02   /   Size and history    parent='Size axis' vis=93 first=1
+'Scale notch.007'                             MESH   grp=u4_props:03.02   /   Size and history    parent='Size axis' vis=93 first=1
+'Size axis'                                   EMPTY  grp=u4_props:03.02   /   Size and history    parent='Grid • size and history' vis=93 first=1
+'Size division'                               MESH   grp=excluded:kit_built                       parent='Grid • divisions' vis=93 first=1
+'Size division.001'                           MESH   grp=excluded:kit_built                       parent='Grid • divisions' vis=93 first=1
+'Size division.002'                           MESH   grp=excluded:kit_built                       parent='Grid • divisions' vis=93 first=1
+'Size division.003'                           MESH   grp=excluded:kit_built                       parent='Grid • divisions' vis=93 first=1
+'Size division.004'                           MESH   grp=excluded:kit_built                       parent='Grid • divisions' vis=93 first=1
+'Size division.005'                           MESH   grp=excluded:kit_built                       parent='Grid • divisions' vis=93 first=1
+'Size division.006'                           MESH   grp=excluded:kit_built                       parent='Grid • divisions' vis=93 first=1
+'Size division.007'                           MESH   grp=excluded:kit_built                       parent='Grid • divisions' vis=93 first=1
+'Size division.008'                           MESH   grp=excluded:kit_built                       parent='Grid • divisions' vis=93 first=1
+'Size division.009'                           MESH   grp=excluded:kit_built                       parent='Grid • divisions' vis=93 first=1
+'Size division.010'                           MESH   grp=excluded:kit_built                       parent='Grid • divisions' vis=93 first=1
+'Size division.011'                           MESH   grp=excluded:kit_built                       parent='Grid • divisions' vis=93 first=1
+'Size division.012'                           MESH   grp=excluded:kit_built                       parent='Grid • divisions' vis=93 first=1
+'Size division.013'                           MESH   grp=excluded:kit_built                       parent='Grid • divisions' vis=93 first=1
+'Size division.014'                           MESH   grp=excluded:kit_built                       parent='Grid • divisions' vis=93 first=1
+'Size division.015'                           MESH   grp=excluded:kit_built                       parent='Grid • divisions' vis=93 first=1
+'SIZE | enamel'                               MESH   grp=u4_props:03.02   /   Size and history    parent='Tag | SIZE' vis=36 first=1
+'SPEED | enamel'                              MESH   grp=u4_props:04.01    /   Size, history and  parent='Tag | SPEED' vis=431 first=84
+'Spindle | inlay'                             MESH   grp=u4_props:04.01    /   Size, history and  parent='B036 | Speed axis' vis=1268 first=58
+'Tag | EARLIER'                               EMPTY  grp=u4_props:03.02   /   Size and history    parent='History axis' vis=36 first=1
+'Tag | RECENT'                                EMPTY  grp=u4_props:03.02   /   Size and history    parent='History axis' vis=36 first=1
+'Tag | SIZE'                                  EMPTY  grp=u4_props:03.02   /   Size and history    parent='Size axis' vis=36 first=1
+'Tag | SPEED'                                 EMPTY  grp=u4_props:04.01    /   Size, history and  parent='B036 | Speed heading' vis=431 first=84
+'Time notch'                                  MESH   grp=u4_props:03.02   /   Size and history    parent='History axis' vis=93 first=1
+'Time notch.001'                              MESH   grp=u4_props:03.02   /   Size and history    parent='History axis' vis=93 first=1
+'Time notch.002'                              MESH   grp=u4_props:03.02   /   Size and history    parent='History axis' vis=93 first=1
+'Time notch.003'                              MESH   grp=u4_props:03.02   /   Size and history    parent='History axis' vis=93 first=1
+'Time notch.004'                              MESH   grp=u4_props:03.02   /   Size and history    parent='History axis' vis=93 first=1
+'Time notch.005'                              MESH   grp=u4_props:03.02   /   Size and history    parent='History axis' vis=93 first=1
+'Time notch.006'                              MESH   grp=u4_props:03.02   /   Size and history    parent='History axis' vis=93 first=1
+'Time notch.007'                              MESH   grp=u4_props:03.02   /   Size and history    parent='History axis' vis=93 first=1
+'Vector | canoe'                              EMPTY  grp=excluded:kit_built                       parent='03.04   /   Direction and comparison • origin' vis=1962 first=1
+'Vector | carrack'                            EMPTY  grp=excluded:kit_built                       parent='03.04   /   Direction and comparison • origin' vis=1962 first=1
+'Vector | coracle'                            EMPTY  grp=excluded:kit_built                       parent='03.04   /   Direction and comparison • origin' vis=1962 first=1
+'Vector | cutter'                             EMPTY  grp=excluded:kit_built                       parent='04.01    /   Size, history and speed • origin' vis=1397 first=566
+'Vector | galleon'                            EMPTY  grp=excluded:kit_built                       parent='03.04   /   Direction and comparison • origin' vis=1962 first=1
+'Vector | houseboat'                          EMPTY  grp=excluded:kit_built                       parent='03.04   /   Direction and comparison • origin' vis=1962 first=1
+'Vector | hovercraft'                         EMPTY  grp=excluded:kit_built                       parent='03.04   /   Direction and comparison • origin' vis=1962 first=1
+'Vector | kayak'                              EMPTY  grp=excluded:kit_built                       parent='03.04   /   Direction and comparison • origin' vis=1962 first=1
+'Vector | longship'                           EMPTY  grp=excluded:kit_built                       parent='03.04   /   Direction and comparison • origin' vis=1962 first=1
+'Vector | runabout'                           EMPTY  grp=excluded:kit_built                       parent='03.04   /   Direction and comparison • origin' vis=1962 first=1
+'Vector | speedboat'                          EMPTY  grp=excluded:kit_built                       parent='03.04   /   Direction and comparison • origin' vis=1962 first=1
+'Vector | trireme'                            EMPTY  grp=excluded:kit_built                       parent='03.04   /   Direction and comparison • origin' vis=1962 first=1
+'Vector | yacht'                              EMPTY  grp=excluded:kit_built                       parent='03.04   /   Direction and comparison • origin' vis=1962 first=1

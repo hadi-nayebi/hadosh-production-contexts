@@ -1,0 +1,64 @@
+materials 224 objects 1376
+boat-word objects 275 boat-object materials 66
+map/fleet/boat-token materials outside anchored patterns count_outside 27
+ OUTSIDE Cue | SPEED users ['Indicator | SPEED']
+ OUTSIDE Speed grid | Grid users ['B037 | Parallel to size', 'B037 | Parallel to size.001']
+ OUTSIDE Speed grid | Grid.001 users ['B037 | Parallel to size.002', 'B037 | Parallel to size.003']
+ OUTSIDE Speed grid | Grid.002 users ['B037 | Parallel to size.004', 'B037 | Parallel to size.005']
+ OUTSIDE Speed grid | Grid.003 users ['B037 | Parallel to size.006', 'B037 | Parallel to size.007']
+ OUTSIDE Speed grid | Grid.004 users ['B037 | Parallel to size.008', 'B037 | Parallel to size.009']
+ OUTSIDE Speed grid | Grid.005 users ['B037 | Parallel to size.010', 'B037 | Parallel to size.011']
+ OUTSIDE Speed grid | Grid.006 users ['B037 | Parallel to size.012', 'B037 | Parallel to size.013']
+ OUTSIDE Speed grid | Grid.007 users ['B037 | Parallel to history', 'B037 | Parallel to history.001']
+ OUTSIDE Speed grid | Grid.008 users ['B037 | Parallel to history.002', 'B037 | Parallel to history.003']
+ OUTSIDE Speed grid | Grid.009 users ['B037 | Parallel to history.004', 'B037 | Parallel to history.005']
+ OUTSIDE Speed grid | Grid.010 users ['B037 | Parallel to history.006', 'B037 | Parallel to history.007']
+ OUTSIDE Speed grid | Grid.011 users ['B037 | Parallel to history.008', 'B037 | Parallel to history.009']
+ OUTSIDE Speed grid | Grid.012 users ['B037 | Parallel to history.010', 'B037 | Parallel to history.011']
+ OUTSIDE Speed grid | Grid.013 users ['B037 | Parallel to history.012', 'B037 | Parallel to history.013']
+ OUTSIDE Speed grid | Grid.014 users ['B037 | Parallel to history.014', 'B037 | Parallel to history.015']
+ OUTSIDE Speed grid | Grid.015 users ['B037 | Parallel to history.016', 'B037 | Parallel to history.017']
+ OUTSIDE Speed grid | Grid.016 users ['B037 | Parallel to history.018', 'B037 | Parallel to history.019']
+ OUTSIDE Speed grid | Grid.017 users ['B037 | Parallel to history.020', 'B037 | Parallel to history.021']
+ OUTSIDE Speed grid | History axis users ['Principal measure.001']
+ OUTSIDE Speed grid | Passing light 153 users ['B037 | Radial light', 'Focus ring']
+ OUTSIDE Speed grid | Passing light 452 users ['B037 | Radial light.001', 'Focus ring.001']
+ OUTSIDE Speed grid | Principal axes users ['Principal measure']
+ OUTSIDE Speed grid | Spindle users ['Arrowhead', 'Spindle | inlay']
+ OUTSIDE Speed grid | history users ['B045 | Highlight.001', 'History | Depth cue', 'History | Depth cue.001', 'History | Depth cue.002']
+ OUTSIDE Speed grid | size users ['Arrowhead.001', 'B045 | Highlight']
+ OUTSIDE Speed grid | speed users ['Arrowhead.014', 'B045 | Highlight.002']
+plural boat 0 []
+.001 suffix 17 ['Speed grid | Grid.001', 'Speed grid | Grid.002', 'Speed grid | Grid.003', 'Speed grid | Grid.004', 'Speed grid | Grid.005', 'Speed grid | Grid.006']
+#2 suffix 2 ['Fleet • #107377', 'Inlay | #006858']
+underscore boat 0 []
+FLEET Fleet • #107377 body_channel False users ['Fleet | Houseboat', 'Fleet | Houseboat.001']
+FLEET Fleet • #152D44 body_channel False users ['Fleet | Cutter', 'Fleet | Speedboat']
+FLEET Fleet • #20556A body_channel False users ['Fleet | Cutter', 'Fleet | Houseboat', 'Fleet | Houseboat.001', 'Fleet | Speedboat']
+FLEET Fleet • #4A2830 body_channel False users ['Fleet | Houseboat', 'Fleet | Houseboat.001']
+FLEET Fleet • #7D3823 body_channel False users ['Fleet | Houseboat', 'Fleet | Houseboat.001']
+FLEET Fleet • #A5342E body_channel False users ['Fleet | Cutter']
+FLEET Fleet • #CC5133 body_channel False users ['Fleet | Houseboat', 'Fleet | Houseboat.001', 'Fleet | Speedboat']
+FLEET Fleet • #CC8142 body_channel False users ['Fleet | Speedboat']
+FLEET Fleet • #E6A74D body_channel False users ['Fleet | Cutter', 'Fleet | Houseboat', 'Fleet | Houseboat.001']
+FLEET Fleet • #F7CD6A body_channel False users ['Fleet | Houseboat', 'Fleet | Houseboat.001']
+FLEET Fleet • #FFF0C4 body_channel False users ['Fleet | Cutter', 'Fleet | Houseboat', 'Fleet | Houseboat.001', 'Fleet | Speedboat']
+FLEET Fleet • #FFF9E6 body_channel False users ['Fleet | Cutter', 'Fleet | Speedboat']
+TABLETROW Map | canoe | tablet card-dimmed=1602;card-full=360 #D0C4AB=1026;#C3B8A0=418;#F5E7C9=360;#F4E6C8=8 drawn f1-16,f574-1962
+TABLETROW Map | carrack | tablet card-dimmed=1602;card-full=360 #D0C4AB=1026;#C3B8A0=418;#F5E7C9=360;#F4E6C8=8 drawn f1-16,f589-1962
+TABLETROW Map | coracle | tablet card-dimmed=1602;card-full=360 #D0C4AB=1026;#C3B8A0=418;#F5E7C9=360;#F4E6C8=8 drawn f1-16,f574-1962
+TABLETROW Map | cutter | tablet card-dimmed=563;card-full=1399 #F5E7C9=1399;#C3B8A0=418;#F3E5C7=22;#C4B8A0=4 drawn f619-1962
+TABLETROW Map | galleon | tablet card-dimmed=1602;card-full=360 #D0C4AB=1026;#C3B8A0=418;#F5E7C9=360;#F4E6C8=8 drawn f1-16,f604-1962
+TABLETROW Map | houseboat | tablet card-full=1962 #F5E7C9=1962 drawn f1-1962
+TABLETROW Map | hovercraft | tablet card-dimmed=1602;card-full=360 #D0C4AB=1026;#C3B8A0=418;#F5E7C9=360;#F4E6C8=8 drawn f1-16,f604-1962
+TABLETROW Map | kayak | tablet card-dimmed=1602;card-full=360 #D0C4AB=1026;#C3B8A0=418;#F5E7C9=360;#F4E6C8=8 drawn f1-16,f589-1962
+TABLETROW Map | longship | tablet card-dimmed=1602;card-full=360 #D0C4AB=1026;#C3B8A0=418;#F5E7C9=360;#F4E6C8=8 drawn f1-16,f589-1962
+TABLETROW Map | runabout | tablet card-dimmed=1602;card-full=360 #D0C4AB=1026;#C3B8A0=418;#F5E7C9=360;#F4E6C8=8 drawn f1-16,f574-1962
+TABLETROW Map | speedboat | tablet card-dimmed=1059;card-full=903 #D0C4AB=1025;#F5E7C9=903;#F4E6C8=2;#D2C6AC=2 drawn f1-1962
+TABLETROW Map | trireme | tablet card-dimmed=1602;card-full=360 #D0C4AB=1026;#C3B8A0=418;#F5E7C9=360;#F4E6C8=8 drawn f1-16,f619-1962
+TABLETROW Map | yacht | tablet card-dimmed=1602;card-full=360 #D0C4AB=1026;#C3B8A0=418;#F5E7C9=360;#F4E6C8=8 drawn f1-16,f604-1962
+EDGE Map | cutter | edge context=903;focus=1025;transition=34 drawn f619-1962
+EDGE Map | houseboat | edge context=382;focus=1546;transition=34 drawn f1-1962
+EDGE Map | speedboat | edge context=1441;focus=521 drawn f1-1962
+GLOW Map | cutter | line | glow C6 context=903;focus=1025;transition=34 #B16D19=1025;#857D70=903;#867D6F=1;#877D6E=1 Bounce brighter than Body on 11 frames f1061-1071 (glow pulse, named)
+GLOW Map | houseboat | line | glow C6 context=340;focus=1537;transition=85 #B16D19=1537;#857D70=340;#867D6F=3;#B16D1A=2 Bounce brighter than Body on 11 frames f1061-1071 (glow pulse, named)

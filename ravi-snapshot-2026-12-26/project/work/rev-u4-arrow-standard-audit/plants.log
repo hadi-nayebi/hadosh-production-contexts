@@ -1,0 +1,29 @@
+keys 1516 broad 84
+synonym_outside_broad 5 ['Indicator | FOURTH', 'B004 | Pencil • tip drives the stroke', 'Indicator | SIZE', 'Indicator | HISTORY', 'Indicator | SPEED']
+heads 19 paired_heads 19 unpaired_heads []
+shafts 20 paired_shafts 19 unpaired_shafts ['B045 | Highlight.001']
+unpaired shaft detail B045 | Highlight.001 MESH parent B045 | history dims [0.024000000208616257, 0.024000000208616257, 1.902999997138977]
+ drawn frames 1962 basis max 1.0000000000000075
+plant classify 'Arrowhead.099' -> head
+plant classify 'Arrowhead_001' -> None
+plant classify 'arrowhead' -> None
+plant classify 'Arrowhead | canoe' -> None
+plant classify 'Shaft|canoe' -> None
+plant classify 'Shaft  |  canoe' -> None
+plant classify 'Size|Arrow' -> None
+plant classify 'SIZE | Arrow' -> None
+plant classify 'Vector | canoe.001' -> None
+plant classify 'Head | canoes' -> None
+plant classify 'B045 | Highlight.003' -> shaft
+plant classify 'Spindle | inlay.001' -> None
+plant classify 'Major axis.002' -> near-miss
+plant classify 'Panel rails' -> None
+plant classify 'Direction | head.001' -> None
+plant Arrowhead.099 in pairs: False
+plant needle head base 0.01: PASS
+plant huge base 0.30: PASS
+plant inf shaft: REFUSE-NONFINITE
+plant zero shaft: REFUSE-NONFINITE
+shape [0.06, 0.124, 0.154] FLAT
+shape [0.009, 0.018, 1.0] FLAT
+shape [0.018, 0.018, 0.018] ROUND

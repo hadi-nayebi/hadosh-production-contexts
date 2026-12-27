@@ -1,0 +1,56 @@
+census fill owners 4 outside layout 0 []
+replace_channel selects with no v3 channel (append): 4 [{'owner': 'Spindle | inlay', 'path': 'scale', 'index': 2}, {'owner': 'Spindle | inlay', 'path': 'location', 'index': 2}, {'owner': 'Arrowhead', 'path': 'location', 'index': 2}, {'owner': 'Arrowhead', 'path': 'delta_location', 'index': 2}]
+SO-5 ids outside leaders.json: [] items without fill: []
+  SO-5 B035 | Copper line {'exit': {'frame': 3, 'frames': 14, 'mode': 'fade'}}
+  SO-5 Leader thread | houseboat {'exit': {'frame': 3, 'frames': 14, 'mode': 'fade'}}
+  SO-5 Leader thread | carrack {'exit': {'frame': 3, 'frames': 14, 'mode': 'fade'}}
+agreement spec-v3 vs dump f1-700 max|dM| 3.42e-07
+Word | speedboat   v3   2nd diff f13-60 0.0631@f17  f2-699 0.0631@f17
+Word | speedboat   fill 2nd diff f13-60 0.0076@f24  f2-699 0.0109@f136
+   pos |fill-v3| max 0.2788 @f95; frames differing >1e-4: 430 (first [14] last [539]); scale |d| max 7.92e-02
+   f12 v3 [1.033, -1.5062, 0.143] fill [1.033, -1.5062, 0.143]
+   f13 v3 [1.033, -1.5062, 0.143] fill [1.033, -1.5062, 0.143]
+   f25 v3 [0.814, -1.5041, 0.1674] fill [0.814, -1.5041, 0.1672]
+   f26 v3 [0.8195, -1.512, 0.1742] fill [0.8162, -1.5068, 0.1722]
+   f60 v3 [1.4864, -2.0022, 0.5662] fill [1.4823, -1.9962, 0.5655]
+   f680 v3 [0.7288, -2.0887, 2.4717] fill [0.7288, -2.0887, 2.4717]
+Rim | speedboat    v3   2nd diff f13-60 0.0631@f17  f2-699 0.0631@f17
+Rim | speedboat    fill 2nd diff f13-60 0.0076@f24  f2-699 0.0109@f136
+   pos |fill-v3| max 0.2788 @f95; frames differing >1e-4: 430 (first [14] last [539]); scale |d| max 7.92e-02
+   f12 v3 [1.033, -1.5077, 0.146] fill [1.033, -1.5077, 0.146]
+   f13 v3 [1.033, -1.5077, 0.146] fill [1.033, -1.5077, 0.146]
+   f25 v3 [0.814, -1.5062, 0.1707] fill [0.814, -1.5062, 0.1706]
+   f26 v3 [0.8195, -1.5141, 0.1775] fill [0.8162, -1.5089, 0.1756]
+   f60 v3 [1.4864, -2.0052, 0.5676] fill [1.4823, -1.9993, 0.5669]
+   f680 v3 [0.7288, -2.0917, 2.4721] fill [0.7288, -2.0917, 2.4721]
+Glaze | speedboat  v3   2nd diff f13-60 0.0630@f17  f2-699 0.0630@f17
+Glaze | speedboat  fill 2nd diff f13-60 0.0076@f24  f2-699 0.0109@f136
+   pos |fill-v3| max 0.2788 @f95; frames differing >1e-4: 430 (first [14] last [539]); scale |d| max 7.92e-02
+   f12 v3 [1.033, -1.5115, 0.1535] fill [1.033, -1.5115, 0.1535]
+   f13 v3 [1.033, -1.5115, 0.1535] fill [1.033, -1.5115, 0.1535]
+   f25 v3 [0.814, -1.5114, 0.1791] fill [0.814, -1.5114, 0.179]
+   f26 v3 [0.8195, -1.5195, 0.1858] fill [0.8162, -1.5142, 0.1839]
+   f60 v3 [1.4864, -2.0128, 0.571] fill [1.4823, -2.0069, 0.5704]
+   f680 v3 [0.7288, -2.0994, 2.4732] fill [0.7288, -2.0994, 2.4732]
+RD-J28 delta[0] frames 22-542 v3 peak 0.4116 fill peak 0.4116 max|d| 0.2788 @f95; fill keys [(47.0, 0.0), (64.0, 0.4116), (240.0, 0.0), (331.0, 0.0), (506.0, -0.0451), (540.0, 0.0)]
+RD-J28 delta[1] frames 22-542 v3 peak 0.0421 fill peak 0.0421 max|d| 0.0085 @f69; fill keys [(24.0, 0.0), (42.0, 0.0421), (94.0, 0.0), (129.0, 0.0), (217.0, -0.0084), (239.0, 0.0), (503.0, 0.0), (521.0, 0.0063), (540.0, 0.0)]
+RD-J28 delta[2] frames 22-542 v3 peak 0.0596 fill peak 0.0596 max|d| 0.0472 @f153; fill keys [(24.0, 0.0), (64.0, 0.055), (96.0, 0.0), (128.0, 0.0), (217.0, -0.0596), (240.0, 0.0), (502.0, 0.0), (521.0, 0.0447), (540.0, 0.0)]
+axis f57 spindle bottom-hub 0.00000 top 0.1020 headbase-top -0.00000 tip 0.1020 head scale [0.0, 0.0, 0.0] root scale [0.0, 0.0, 0.0] pres sp/hd 1/1
+axis f58 spindle bottom-hub 0.00000 top 0.1091 headbase-top -0.00017 tip 0.1136 head scale [0.0212, 0.0212, 0.0212] root scale [1.0, 1.0, 1.0] pres sp/hd 1/1
+axis f60 spindle bottom-hub 0.00000 top 0.1414 headbase-top -0.00091 tip 0.1745 head scale [0.1575, 0.1575, 0.1575] root scale [1.0, 1.0, 1.0] pres sp/hd 1/1
+axis f65 spindle bottom-hub 0.00000 top 0.4572 headbase-top -0.00821 tip 0.6019 head scale [0.7083, 0.7083, 0.7083] root scale [1.0, 1.0, 1.0] pres sp/hd 1/1
+axis f70 spindle bottom-hub 0.00000 top 0.9918 headbase-top -0.02056 tip 1.1242 head scale [0.7083, 0.7083, 0.7083] root scale [1.0, 1.0, 1.0] pres sp/hd 1/1
+axis f87 spindle bottom-hub 0.00000 top 2.4820 headbase-top -0.05500 tip 2.5800 head scale [0.7083, 0.7083, 0.7083] root scale [1.0, 1.0, 1.0] pres sp/hd 1/1
+axis f100 spindle bottom-hub 0.00000 top 2.4820 headbase-top -0.05500 tip 2.5800 head scale [0.7083, 0.7083, 0.7083] root scale [1.0, 1.0, 1.0] pres sp/hd 1/1
+axis f500 spindle bottom-hub 0.00000 top 2.4820 headbase-top -0.05500 tip 2.5800 head scale [0.6473, 0.6473, 0.7083] root scale [0.9139, 0.9139, 1.0] pres sp/hd 1/1
+axis f508 spindle bottom-hub 0.00000 top 2.4820 headbase-top -0.01675 tip 2.5418 head scale [0.2748, 0.2748, 0.3542] root scale [0.7759, 0.7759, 1.0] pres sp/hd 1/1
+axis f515 spindle bottom-hub 0.00000 top 2.4820 headbase-top 0.02150 tip 2.5035 head scale [0.0, 0.0, 0.0] root scale [0.6343, 0.6343, 1.0] pres sp/hd 1/1
+axis f516 spindle bottom-hub 0.00000 top 2.4820 headbase-top 0.02150 tip 2.5035 head scale [0.0, 0.0, 0.0] root scale [0.6139, 0.6139, 1.0] pres sp/hd 1/1
+axis f538 spindle bottom-hub 0.00000 top 2.4820 headbase-top 0.02150 tip 2.5035 head scale [0.0, 0.0, 0.0] root scale [0.33, 0.33, 1.0] pres sp/hd 1/1
+axis f1313 spindle bottom-hub 0.00000 top 2.4820 headbase-top 0.02150 tip 2.5035 head scale [0.0, 0.0, 0.0] root scale [0.33, 0.33, 1.0] pres sp/hd 1/1
+axis f1320 spindle bottom-hub 0.00000 top 2.4820 headbase-top 0.02150 tip 2.5035 head scale [0.0, 0.0, 0.0] root scale [0.1298, 0.1298, 1.0] pres sp/hd 1/1
+axis f1326 spindle bottom-hub 0.00000 top 0.1020 headbase-top 0.00000 tip 0.1020 head scale [0.0, 0.0, 0.0] root scale [0.0, 0.0, 0.0] pres sp/hd 1/1
+axis seat faults f58-500 (bottom off hub / head base off top / squashed): 91 [(61, 0.0, -0.0018, [0.2917, 0.2917, 0.2917]), (62, 0.0, -0.00301, [0.4379, 0.4379, 0.4379]), (63, 0.0, -0.00449, [0.5721, 0.5721, 0.5721]), (64, 0.0, -0.00624, [0.6703, 0.6703, 0.6703]), (65, 0.0, -0.00821, [0.7083, 0.7083, 0.7083]), (66, 0.0, -0.01038, [0.7083, 0.7083, 0.7083])]
+dump pres Spindle f40-60: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+dump pres Arrowhead f40-60: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+rc=0

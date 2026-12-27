@@ -1,0 +1,58 @@
+== 1. row checks
+LIVE merged  OG-4  PASS  
+LIVE merged  OG-6  PASS  worst graphics-safe margin 0.21 px (B037 | Parallel to history v3 pose f106), 0 end-samples outside
+LIVE merged  NE-7  PASS  
+LIVE merged  BC-1  PASS  
+LIVE merged  BC-2  PASS  
+LIVE merged  NE-2  PASS  pin z static 0.0350; world z range over f1-680 0.00e+00 (parent from dump); Unit 3 GEN z 0.03500000014901161; layout z 0.0350
+PRE-merge    OG-4  FAIL  Speed grid | Passing light 153 peak f228, word f185 (+4 = f189); Speed grid | Passing light 452 peak f470, word f443 (+4 = f447)
+PRE-merge    OG-6  FAIL  worst graphics-safe margin -408.08 px (B037 | Parallel to size.012 v3 pose f190), 18121 end-samples outside
+PRE-merge    NE-7  FAIL  speedboat already F one frame before its word f216; houseboat already F one frame before its word f277
+PRE-merge    BC-1  FAIL  speedboat edge f21-215 want C, wrong on 195 frames (first f21); speedboat edge f236-535 want F, wrong on 14 frames (first f522); speedboat line f21-215 want C, wrong on 195 frames (first f21); speedboat line f236-535 wan
+PRE-merge    BC-2  FAIL  canoe tablet vs focus mismatch on 242 frames (first f22); carrack tablet vs focus mismatch on 242 frames (first f22); coracle tablet vs focus mismatch on 242 frames (first f22); cutter tablet vs focus mismatch on 242 fra
+PRE-merge    NE-2  FAIL  pin has z keys (local 0.031..2.319); v3 evaluated world z 0.115..2.403 over f1-680
+PRE+fill     {'OG-4': True, 'OG-6': True, 'NE-7': True, 'BC-1': True, 'BC-2': True, 'NE-2': True}
+== 2. merge faithfulness (fill row == live)
+MERGE rows 510 mismatched 0
+== 3. undeclared changes vs pre-merge (replace_keys rows)
+POST-C1 key lists changed: 0 ; C1 key lists changed: 126
+  C1 changed by row Counter({'BC-2': 78, 'BC-1': 30, 'OG-4': 18})
+== 3b. handle shape at the C1/C2 seam (key at <=680 and first key >680): flat handles?
+{'C1 end -> next key differs (ramp starts at f680)': 78}
+== 4. OG-6 neighbours
+  unscaled member Arrowhead.001 parent B045 | size | 680 C1 frames present (f1-f680)
+  unscaled member Arrowhead.014 parent B045 | speed | 680 C1 frames present (f1-f680)
+  unscaled member B037 | Brass stud parent B037 | Fulcrum | 680 C1 frames present (f1-f680)
+  unscaled member B037 | Fulcrum parent B037 | Suspended XY | 680 C1 frames present (f1-f680)
+  unscaled member B037 | History parent B037 | Suspended XY | 680 C1 frames present (f1-f680)
+  unscaled member B037 | Pivot parent B037 | Fulcrum | 680 C1 frames present (f1-f680)
+  unscaled member B037 | Radial light parent B037 | Suspended XY | 680 C1 frames present (f1-f680)
+  unscaled member B037 | Radial light edge parent B037 | Suspended XY | 680 C1 frames present (f1-f680)
+  unscaled member B037 | Radial light edge.001 parent B037 | Suspended XY | 680 C1 frames present (f1-f680)
+  unscaled member B037 | Radial light.001 parent B037 | Suspended XY | 680 C1 frames present (f1-f680)
+  unscaled member B037 | Size parent B037 | Suspended XY | 680 C1 frames present (f1-f680)
+  unscaled member B045 | Highlight parent B045 | size | 680 C1 frames present (f1-f680)
+  unscaled member B045 | Highlight.001 parent B045 | history | 680 C1 frames present (f1-f680)
+  unscaled member B045 | Highlight.002 parent B045 | speed | 680 C1 frames present (f1-f680)
+  unscaled member B045 | history parent B037 | Suspended XY | 680 C1 frames present (f1-f680)
+  unscaled member B045 | size parent B037 | Suspended XY | 680 C1 frames present (f1-f680)
+  unscaled member B045 | speed parent B037 | Suspended XY | 680 C1 frames present (f1-f680)
+  unscaled member B047 | Corner extension parent B037 | Suspended XY | 680 C1 frames present (f1-f680)
+  unscaled member B047 | Right angle.001 parent B037 | Suspended XY | 680 C1 frames present (f1-f680)
+  unscaled member Corner extension parent B047 | Corner extension | 680 C1 frames present (f1-f680)
+  unscaled member Corner extension.001 parent B047 | Corner extension | 680 C1 frames present (f1-f680)
+  unscaled member Corner | History parent B047 | Corner extension | 680 C1 frames present (f1-f680)
+  unscaled member Corner | Receding tick parent B047 | Corner extension | 680 C1 frames present (f1-f680)
+  unscaled member Corner | Receding tick.001 parent B047 | Corner extension | 680 C1 frames present (f1-f680)
+  unscaled member Corner | Receding tick.002 parent B047 | Corner extension | 680 C1 frames present (f1-f680)
+  unscaled member Focus ring parent B037 | Radial light edge | 680 C1 frames present (f1-f680)
+  unscaled member Focus ring.001 parent B037 | Radial light edge.001 | 680 C1 frames present (f1-f680)
+  unscaled member History | Depth cue parent B045 | history | 680 C1 frames present (f1-f680)
+  unscaled member History | Depth cue.001 parent B045 | history | 680 C1 frames present (f1-f680)
+  unscaled member History | Depth cue.002 parent B045 | history | 680 C1 frames present (f1-f680)
+  unscaled member Right angle.002 parent B047 | Right angle.001 | 680 C1 frames present (f1-f680)
+  unscaled member Right angle.003 parent B047 | Right angle.001 | 680 C1 frames present (f1-f680)
+  scaled 38
+== 5. NE-2 pin children
+  child Porcelain pin.090
+  child Porcelain pin.091

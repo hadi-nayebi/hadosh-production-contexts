@@ -1,0 +1,53 @@
+plant clean bone class ARMATURE verdict PASS want PASS ok 1
+plant rest pose class ARMATURE verdict PASS want PASS ok 1
+plant clean lattice class LATTICE verdict PASS want PASS ok 1
+plant bspline lattice class LATTICE verdict PASS want PASS ok 1
+plant clean element class META verdict PASS want PASS ok 1
+plant capsule element class META verdict PASS want PASS ok 1
+plant no data mesh class MESH verdict PASS-NONE want PASS-NONE ok 1
+plant no data empty class EMPTY verdict PASS-NONE want PASS-NONE ok 1
+plant datablock on mesh class MESH verdict NONFINITE want NONFINITE ok 1
+plant armature unnamed class ARMATURE verdict UNRECORDED want UNRECORDED ok 1
+plant lattice unnamed class LATTICE verdict UNRECORDED want UNRECORDED ok 1
+plant meta unnamed class META verdict UNRECORDED want UNRECORDED ok 1
+plant duplicate bone class ARMATURE verdict NONFINITE want NONFINITE ok 1
+plant blank bone class ARMATURE verdict NONFINITE want NONFINITE ok 1
+plant whitespace bone class ARMATURE verdict NONFINITE want NONFINITE ok 1
+plant padded bone class ARMATURE verdict NONFINITE want NONFINITE ok 1
+plant blank datablock class ARMATURE verdict NONFINITE want NONFINITE ok 1
+plant nan length class ARMATURE verdict NONFINITE want NONFINITE ok 1
+plant inf length class ARMATURE verdict NONFINITE want NONFINITE ok 1
+plant bool length class ARMATURE verdict NONFINITE want NONFINITE ok 1
+plant string length class ARMATURE verdict NONFINITE want NONFINITE ok 1
+plant use_deform int class ARMATURE verdict NONFINITE want NONFINITE ok 1
+plant lowercase pose class ARMATURE verdict UNKNOWN-POSE want UNKNOWN-POSE ok 1
+plant plural pose class ARMATURE verdict UNKNOWN-POSE want UNKNOWN-POSE ok 1
+plant list pose class ARMATURE verdict UNKNOWN-POSE want UNKNOWN-POSE ok 1
+plant zero length class ARMATURE verdict FAIL-RANGE want FAIL-RANGE ok 1
+plant negative length class ARMATURE verdict FAIL-RANGE want FAIL-RANGE ok 1
+plant bool points class LATTICE verdict NONFINITE want NONFINITE ok 1
+plant fractional points class LATTICE verdict NONFINITE want NONFINITE ok 1
+plant string points class LATTICE verdict NONFINITE want NONFINITE ok 1
+plant lowercase interp class LATTICE verdict UNKNOWN-INTERP want UNKNOWN-INTERP ok 1
+plant joined interp class LATTICE verdict UNKNOWN-INTERP want UNKNOWN-INTERP ok 1
+plant list interp class LATTICE verdict UNKNOWN-INTERP want UNKNOWN-INTERP ok 1
+plant points below cage minimum class LATTICE verdict FAIL-RANGE want FAIL-RANGE ok 1
+plant nan radius class META verdict NONFINITE want NONFINITE ok 1
+plant inf stiffness class META verdict NONFINITE want NONFINITE ok 1
+plant bool threshold class META verdict NONFINITE want NONFINITE ok 1
+plant string resolution class META verdict NONFINITE want NONFINITE ok 1
+plant lowercase element type class META verdict UNKNOWN-TYPE want UNKNOWN-TYPE ok 1
+plant legacy elipsoid spelling class META verdict UNKNOWN-TYPE want UNKNOWN-TYPE ok 1
+plant plural element type class META verdict UNKNOWN-TYPE want UNKNOWN-TYPE ok 1
+plant list element type class META verdict UNKNOWN-TYPE want UNKNOWN-TYPE ok 1
+plant zero radius class META verdict FAIL-RANGE want FAIL-RANGE ok 1
+plant negative stiffness class META verdict FAIL-RANGE want FAIL-RANGE ok 1
+plant zero threshold class META verdict FAIL-RANGE want FAIL-RANGE ok 1
+plant negative resolution class META verdict FAIL-RANGE want FAIL-RANGE ok 1
+plant legacy hair kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant plural owner kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant lowercase owner kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant joined owner kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant unhashable owner kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant absent on unknown kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+KNOWN-BAD PASS plants 52 bad 0

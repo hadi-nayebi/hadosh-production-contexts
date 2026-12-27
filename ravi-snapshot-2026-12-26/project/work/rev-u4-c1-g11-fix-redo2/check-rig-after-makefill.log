@@ -1,0 +1,32 @@
+builder span (1, 1962)
+fill geometry == geometry.DEFINITION verbatim
+rig galleon head_z keys 17 q vs GEN max diff 7.43e-08 pair max err 2.22e-16 builder keys 126 built Head max err 1.01e-05 u at f185
+rig yacht head_z keys 16 q vs GEN max diff 8.78e-08 pair max err 2.22e-16 builder keys 127 built Head max err 1.01e-05 u at f185
+rig runabout head_z keys 17 q vs GEN max diff 6.28e-08 pair max err 2.22e-16 builder keys 128 built Head max err 1.04e-05 u at f185
+rig canoe head_z keys 16 q vs GEN max diff 8.12e-08 pair max err 1.11e-16 builder keys 127 built Head max err 1.01e-05 u at f185
+rig kayak head_z keys 18 q vs GEN max diff 4.71e-08 pair max err 1.11e-16 builder keys 127 built Head max err 2.66e-05 u at f183
+rig coracle head_z keys 16 q vs GEN max diff 4.17e-08 pair max err 1.11e-16 builder keys 128 built Head max err 1.02e-05 u at f185
+rig longship head_z keys 19 q vs GEN max diff 6.65e-08 pair max err 2.22e-16 builder keys 127 built Head max err 1.89e-05 u at f129
+rig trireme head_z keys 17 q vs GEN max diff 1.2e-07 pair max err 2.22e-16 builder keys 127 built Head max err 1.17e-05 u at f129
+rig carrack head_z keys 18 q vs GEN max diff 9.05e-08 pair max err 1.11e-16 builder keys 126 built Head max err 2.66e-05 u at f183
+rig hovercraft head_z keys 16 q vs GEN max diff 8.51e-08 pair max err 2.22e-16 builder keys 127 built Head max err 1.01e-05 u at f185
+rig houseboat head_z keys 19 q vs GEN max diff 1.79e-07 pair max err 1.11e-16 builder keys 166 built Head max err 1.87e-05 u at f269
+rig speedboat head_z keys 22 q vs GEN max diff 1.58e-07 pair max err 1.11e-16 builder keys 156 built Head max err 4.18e-05 u at f216
+rig cutter head_z keys 19 q vs GEN max diff 1.44e-07 pair max err 1.11e-16 builder keys 126 built Head max err 1.47e-05 u at f129
+rig census per boat: rig_channels 5 input_only 2 scale_sources 1 static_rest 2 (s_root absent = 1, head_scale static x = 1)
+built Head max err overall 4.18e-05 u (speedboat) tol 5e-05
+leader roll B035 | Copper line start f613 [ 0.407966 -1.131522  2.448919] 90deg roll would move 0.0198 u
+leader roll Leader thread | houseboat start f613 [ 0.339329 -1.203474  0.901814] 90deg roll would move 0.0184 u
+leader roll Leader thread | carrack start f613 [0.776753 0.043408 2.17997 ] 90deg roll would move 0.0184 u
+KNOWN-BAD refused by name: head_z extra subkey source - head_z: subkeys ['interpolation', 'keys', 'source'] != exactly ['interpolation', 'keys'] (provenance belongs i
+KNOWN-BAD refused by name: head_z float frame - head_z.keys[0]: frame must be a JSON integer >= 1 (float/bool refused), got 1.0
+KNOWN-BAD refused by name: head_z non-linear - head_z.interpolation 'bezier' != 'linear'
+KNOWN-BAD refused by name: head_z uncovered span - head_z: keys [1, 302] do not cover builder span [1, 1962] (no silent extrapolation)
+KNOWN-BAD refused by name: head_z duplicate frame - head_z: key frames must strictly increase (1 then 1)
+KNOWN-BAD refused by name: missing q source - houseboat: missing q source Head location[0] channel Head | houseboat location[0] (head_z q is read from it; a
+KNOWN-BAD refused by name: Length != Head evaluated - houseboat: Length scale[0] != Head location[0] evaluated (max diff 0.01 u > 1e-06; head off the shaft end)
+KNOWN-BAD refused by name: root rotation_euler anim - houseboat: anim channel Vector | houseboat rotation_euler[2] refused on a head_z arrow (only q-source pair inp
+KNOWN-BAD refused by name: non-uniform root scale - Vector | houseboat: scale [0.5, 1.0, 1.0] at f1 not uniform finite > 0 (s_root/head_scale is one scalar)
+KNOWN-BAD refused by name: zero head_scale - Head | houseboat: scale [0.0, 0.0, 0.0] at f1 not uniform finite > 0 (s_root/head_scale is one scalar)
+KNOWN-BAD refused by name: duplicate/keyed Head location[1] - houseboat: duplicate anim channel Head | houseboat location[1]
+RIG OK

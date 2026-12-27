@@ -1,0 +1,105 @@
+cpulock: normal waited 347.6s
+entries 19 Counter({'set_arrows_item_field': 13, 'replace_channel': 4, 'set_layout_loc_xy': 2}) Counter({'G11-RISE': 13, 'CC-2': 3, 'CC-1': 3})
+tip_z boats ['canoe', 'carrack', 'coracle', 'cutter', 'galleon', 'houseboat', 'hovercraft', 'kayak', 'longship', 'runabout', 'speedboat', 'trireme', 'yacht'] == cfg boats: True
+fit max err 0.009828 runabout @f543 keys 17 z_f1 0.124 z_f613 1.030 z_max 1.384
+fit max err 0.009760 carrack @f585 keys 18 z_f1 0.124 z_f613 2.096 z_max 2.096
+fit max err 0.009530 speedboat @f213 keys 22 z_f1 0.124 z_f613 2.333 z_max 2.333
+fit max err 0.009338 trireme @f588 keys 17 z_f1 0.124 z_f613 1.060 z_max 1.384
+fit all <=0.01: True
+GEN head z unique C1 (all boats): [0.14419999718666077]
+f613 head XY GEN houseboat [ 0.32  -1.152] v3 [ 0.342 -1.283] v3 z 0.822
+f613 head XY GEN speedboat [ 0.397 -1.116] v3 [ 0.436 -1.256] v3 z 2.333
+f613 head XY GEN longship [-0.18  -0.019] v3 [-0.262  0.145] v3 z 2.384
+pin z GEN houseboat f1 0.119 f613 0.759 min 0.115 max 1.379
+pin z v3 houseboat f1 0.119 f613 0.759 min 0.115 max 1.379
+pin z GEN speedboat f1 0.119 f613 0.119 min 0.119 max 0.119
+pin z v3 speedboat f1 0.119 f613 2.403 min 0.115 max 2.403
+Word chan houseboat 0 1 keys 157 last frame 613.0
+Word chan houseboat 1 1 keys 157 last frame 613.0
+Word chan houseboat 2 1 keys 157 last frame 613.0
+Word parent houseboat 03.04   /   Direction and comparison • origin loc [0.10000000149011612, -0.5799999833106995, 0.08399999886751175] scale [1.0, 1.0, 1.0] rot None parent-of-parent None
+ Rim/Glaze parents Word | houseboat Word | houseboat
+Word chan speedboat 0 1 keys 127 last frame 613.0
+Word chan speedboat 1 1 keys 127 last frame 613.0
+Word chan speedboat 2 1 keys 127 last frame 613.0
+Word parent speedboat 03.04   /   Direction and comparison • origin loc [0.10000000149011612, -0.5799999833106995, 0.08399999886751175] scale [1.0, 1.0, 1.0] rot None parent-of-parent None
+ Rim/Glaze parents Word | speedboat Word | speedboat
+fill chan houseboat 0 was_sha matches live: True value deltas {0.0} frame deltas {0.0} offset 0.0
+fill chan houseboat 1 was_sha matches live: True value deltas {-0.011} frame deltas {0.0} offset -0.011
+fill layout Word | houseboat was==live: True delta [0.0, -0.011, 0.0]
+fill chan speedboat 0 was_sha matches live: True value deltas {0.211} frame deltas {0.0} offset 0.211
+fill chan speedboat 1 was_sha matches live: True value deltas {-0.093} frame deltas {0.0} offset -0.093
+fill layout Word | speedboat was==live: True delta [0.211, -0.093, 0.0]
+anim channels Word |  count 96 max last-key frame 633.0
+anim channels Head |  count 13 max last-key frame 626.0
+anim channels Map pin |  count 28 max last-key frame 626.0
+spec-copy census total 1264 {'OTHER DECISIONS-APPLIED.json:RS-1-DOF': 1, 'anim fix/source': 8, 'anim key value': 1233, 'arrows tip_z': 13, 'OTHER camera.json:data.dof': 1, 'OTHER camera.json:dof_settings': 1, 'OTHER intended-differences.json:differences[17].known_bad': 1, 'OTHER intended-differences.json:differences[17].proof': 1, 'OTHER intended-differences.json:differences[17].status': 1, 'OTHER intended-differences.json:differences[17].what': 1, 'layout loc': 3}
+anim channels touched [(461, 'Word | houseboat', 'location', 0), (462, 'Word | houseboat', 'location', 1), (521, 'Word | speedboat', 'location', 0), (522, 'Word | speedboat', 'location', 1)]
+arrows items touched ['galleon', 'yacht', 'runabout', 'canoe', 'kayak', 'coracle', 'longship', 'trireme', 'carrack', 'hovercraft', 'houseboat', 'speedboat', 'cutter']
+live spec drift vs sha-before: ['DECISIONS-APPLIED.json', 'camera.json', 'intended-differences.json']
+BASELINE G11 FAIL failing 12 flagged 1
+    Rim | houseboat vs Head | galleon {'gap_px': -16.438, 'frame': 581} {'gap_px': -20.903, 'frame': 293}
+    Rim | houseboat vs Head | canoe {'gap_px': 63.426, 'frame': 148} {'gap_px': -17.206, 'frame': 161}
+    Rim | houseboat vs Head | kayak {'gap_px': 65.943, 'frame': 148} {'gap_px': -18.976, 'frame': 162}
+    Rim | houseboat vs Head | longship {'gap_px': 39.142, 'frame': 613} {'gap_px': -19.783, 'frame': 161}
+    Rim | houseboat vs Head | trireme {'gap_px': -21.652, 'frame': 613} {'gap_px': -4.31, 'frame': 165}
+    Rim | houseboat vs Head | carrack {'gap_px': -21.582, 'frame': 602} {'gap_px': -13.45, 'frame': 292}
+    Rim | houseboat vs Head | houseboat {'gap_px': 9.623, 'frame': 148} {'gap_px': -10.361, 'frame': 154}
+    Rim | houseboat vs Head | speedboat {'gap_px': 18.653, 'frame': 148} {'gap_px': -9.93, 'frame': 154}
+    Rim | speedboat vs Map pin | galleon {'gap_px': -1.811, 'frame': 215} {'gap_px': -2.293, 'frame': 221}
+    Rim | speedboat vs Map pin | houseboat {'gap_px': 4.088, 'frame': 25} {'gap_px': 5.573, 'frame': 24}
+    Rim | speedboat vs Map pin | hovercraft {'gap_px': 1.259, 'frame': 190} {'gap_px': -13.134, 'frame': 58}
+    Rim | speedboat vs Map pin | yacht {'gap_px': -4.713, 'frame': 187} {'gap_px': -8.706, 'frame': 154}
+    flag {'card': 'Rim | houseboat', 'point': 'Head | cutter', 'gap_px': 3.607, 'frame': 154}
+DESIGN exact-v3-z + offsets G11 PASS failing 0 flagged 0
+DESIGN fitted-z as head z + offsets G11 PASS failing 0 flagged 0
+KNOWN-BAD rise-only G11 FAIL failing 5 flagged 0
+    Rim | speedboat vs Map pin | galleon {'gap_px': -1.811, 'frame': 215} {'gap_px': -2.293, 'frame': 221}
+    Rim | speedboat vs Map pin | houseboat {'gap_px': 4.088, 'frame': 25} {'gap_px': 5.573, 'frame': 24}
+    Rim | speedboat vs Map pin | hovercraft {'gap_px': 1.259, 'frame': 190} {'gap_px': -13.134, 'frame': 58}
+    Rim | speedboat vs Map pin | yacht {'gap_px': -4.713, 'frame': 187} {'gap_px': -8.706, 'frame': 154}
+    Rim | speedboat vs Head | yacht {'gap_px': 2.777, 'frame': 215} {'gap_px': 2.777, 'frame': 217}
+KNOWN-BAD offset-only tray G11 FAIL failing 8 flagged 1
+    Rim | houseboat vs Head | galleon {'gap_px': -15.82, 'frame': 582} {'gap_px': -19.851, 'frame': 293}
+    Rim | houseboat vs Head | canoe {'gap_px': 64.934, 'frame': 148} {'gap_px': -17.665, 'frame': 162}
+    Rim | houseboat vs Head | kayak {'gap_px': 67.451, 'frame': 148} {'gap_px': -20.33, 'frame': 162}
+    Rim | houseboat vs Head | longship {'gap_px': 39.117, 'frame': 613} {'gap_px': -20.958, 'frame': 161}
+    Rim | houseboat vs Head | trireme {'gap_px': -21.283, 'frame': 606} {'gap_px': -4.463, 'frame': 165}
+    Rim | houseboat vs Head | carrack {'gap_px': -21.685, 'frame': 607} {'gap_px': -13.178, 'frame': 292}
+    Rim | houseboat vs Head | houseboat {'gap_px': 11.131, 'frame': 148} {'gap_px': -10.514, 'frame': 154}
+    Rim | houseboat vs Head | speedboat {'gap_px': 20.161, 'frame': 148} {'gap_px': -10.083, 'frame': 154}
+    flag {'card': 'Rim | houseboat', 'point': 'Head | cutter', 'gap_px': 3.454, 'frame': 154}
+KNOWN-BAD half offset G11 FAIL failing 2 flagged 0
+    Rim | speedboat vs Map pin | hovercraft {'gap_px': 5.55, 'frame': 190} {'gap_px': -1.157, 'frame': 56}
+    Rim | speedboat vs Map pin | yacht {'gap_px': -6.713, 'frame': 187} {'gap_px': -12.396, 'frame': 153}
+sets grid origin candidates: {"_status": "filled U4-SPEC-FILL Dec 26 2026 from accepted v3 dump (check_dump PASS, 1962 frames); owned TODO rows name their job", "job": "U4-ASSETS", "library": {"collection": "Workshop set", "path": "kit/workshop_set.blend", "how": "link, never append; no override. LANGUAGE MODELS sign permanent from the linked set (Hadi: never disappears); verify sign visible in every workshop frame", "never_o
+Vector f613 pos sample {'houseboat': [0.10000000149011612, -0.5799999833106995, 0.14419999718666077], 'speedboat': [0.10000000149011612, -0.5799999833106995, 0.14419999718666077]}
+kit-geom f613 houseboat head_len 0.0959 q 1.000 head_z 0.756 v3_head_z 0.822 headXY shift vs GEN 0.0266 u
+kit-geom f613 speedboat head_len 0.0959 q 1.000 head_z 2.240 v3_head_z 2.333 headXY shift vs GEN 0.0663 u
+kit-geom f613 longship head_len 0.1530 q 1.000 head_z 2.240 v3_head_z 2.384 headXY shift vs GEN 0.1027 u
+kit-geom f613 galleon head_len 0.1530 q 1.000 head_z 1.571 v3_head_z 1.686 headXY shift vs GEN 0.0520 u
+DECLARED-KIT-GEOM fitted tip_z + offsets G11 FAIL failing 5 flagged 0
+    Rim | houseboat vs Head | longship {'gap_px': -17.514, 'frame': 187} {'gap_px': -20.172, 'frame': 183}
+    Rim | houseboat vs Head | houseboat {'gap_px': -10.671, 'frame': 207} {'gap_px': -16.744, 'frame': 235}
+    Rim | houseboat vs Head | speedboat {'gap_px': 10.871, 'frame': 187} {'gap_px': -20.933, 'frame': 223}
+    Rim | houseboat vs Head | cutter {'gap_px': 4.814, 'frame': 207} {'gap_px': -11.664, 'frame': 213}
+    Rim | trireme vs Head | hovercraft {'gap_px': -5.564, 'frame': 633} None
+corrected tip_z f613 galleon 1.805 (fill 1.686)
+corrected tip_z f613 yacht 1.665 (fill 1.550)
+corrected tip_z f613 runabout 1.128 (fill 1.030)
+corrected tip_z f613 canoe 1.727 (fill 1.618)
+corrected tip_z f613 kayak 2.014 (fill 1.901)
+corrected tip_z f613 coracle 1.302 (fill 1.184)
+corrected tip_z f613 longship 2.530 (fill 2.384)
+corrected tip_z f613 trireme 1.180 (fill 1.060)
+corrected tip_z f613 carrack 2.233 (fill 2.096)
+corrected tip_z f613 hovercraft 1.374 (fill 1.270)
+corrected tip_z f613 houseboat 0.891 (fill 0.822)
+corrected tip_z f613 speedboat 2.423 (fill 2.331)
+corrected tip_z f613 cutter 1.035 (fill 0.959)
+KIT-GEOM corrected tip_z + offsets G11 FAIL failing 4 flagged 0
+    Rim | houseboat vs Head | longship {'gap_px': -11.26, 'frame': 190} {'gap_px': -11.225, 'frame': 208}
+    Rim | houseboat vs Head | houseboat {'gap_px': -3.799, 'frame': 188} {'gap_px': -3.319, 'frame': 238}
+    Rim | houseboat vs Head | speedboat {'gap_px': 0.949, 'frame': 187} {'gap_px': -18.851, 'frame': 221}
+    Rim | houseboat vs Head | cutter {'gap_px': 5.495, 'frame': 207} {'gap_px': 2.023, 'frame': 210}
+PROBE DONE

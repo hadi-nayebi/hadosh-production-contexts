@@ -1,0 +1,73 @@
+fill entries 18 [('replace_channel', {'owner': 'Word | houseboat', 'path': 'location', 'index': 1}), ('set_layout_loc_xy', {'object': 'Word | houseboat'}), ('replace_channel', {'owner': 'Word | speedboat', 'path': 'location', 'index': 0}), ('replace_channel', {'owner': 'Word | speedboat', 'path': 'location', 'index': 1}), ('set_layout_loc_xy', {'object': 'Word | speedboat'})]
+head_z entries 13 value subkeys ['fit_max_err_u', 'fit_tol_u', 'interpolation', 'keys', 'settled_head_z_f613', 'source']
+head_z key frame types {'float'} frames integral True strictly inc True interp {'linear'}
+fill head_z fit_max_err_u exact for 13 boats; max 0.009828
+q from anim HeadLocX vs GEN radial q: max diff 1.793e-07
+anim census Vector |  {} n 0
+anim census Head |  {('location', 0): 13} n 13
+anim census Length |  {('scale', 0): 13} n 13
+anim census Arrowhead |  {} n 0
+Length scale x == Head location x on f1-1962 all boats (linear eval; Length BEZIER keys same value)
+q f681-1962 == 1 all boats: False
+BASELINE G11 FAIL failing 12 flagged 1
+    Rim | houseboat vs Head | galleon {'gap_px': -16.438, 'frame': 581} {'gap_px': -20.903, 'frame': 293}
+    Rim | houseboat vs Head | canoe {'gap_px': 63.426, 'frame': 148} {'gap_px': -17.206, 'frame': 161}
+    Rim | houseboat vs Head | kayak {'gap_px': 65.943, 'frame': 148} {'gap_px': -18.976, 'frame': 162}
+    Rim | houseboat vs Head | longship {'gap_px': 39.142, 'frame': 613} {'gap_px': -19.783, 'frame': 161}
+    Rim | houseboat vs Head | trireme {'gap_px': -21.652, 'frame': 613} {'gap_px': -4.31, 'frame': 165}
+    Rim | houseboat vs Head | carrack {'gap_px': -21.582, 'frame': 602} {'gap_px': -13.45, 'frame': 292}
+    Rim | houseboat vs Head | houseboat {'gap_px': 9.623, 'frame': 148} {'gap_px': -10.361, 'frame': 154}
+    Rim | houseboat vs Head | speedboat {'gap_px': 18.653, 'frame': 148} {'gap_px': -9.93, 'frame': 154}
+    Rim | speedboat vs Map pin | galleon {'gap_px': -1.811, 'frame': 215} {'gap_px': -2.293, 'frame': 221}
+    Rim | speedboat vs Map pin | houseboat {'gap_px': 4.088, 'frame': 25} {'gap_px': 5.573, 'frame': 24}
+    Rim | speedboat vs Map pin | hovercraft {'gap_px': 1.259, 'frame': 190} {'gap_px': -13.134, 'frame': 58}
+    Rim | speedboat vs Map pin | yacht {'gap_px': -4.713, 'frame': 187} {'gap_px': -8.706, 'frame': 154}
+DESIGN-from-fill G11 PASS failing 0 flagged 0
+KB rise-only G11 FAIL failing 5 flagged 0
+    Rim | speedboat vs Map pin | galleon {'gap_px': -1.811, 'frame': 215} {'gap_px': -2.293, 'frame': 221}
+    Rim | speedboat vs Map pin | houseboat {'gap_px': 4.088, 'frame': 25} {'gap_px': 5.573, 'frame': 24}
+    Rim | speedboat vs Map pin | hovercraft {'gap_px': 1.259, 'frame': 190} {'gap_px': -13.134, 'frame': 58}
+    Rim | speedboat vs Map pin | yacht {'gap_px': -4.713, 'frame': 187} {'gap_px': -8.706, 'frame': 154}
+    Rim | speedboat vs Head | yacht {'gap_px': 2.777, 'frame': 215} {'gap_px': 2.777, 'frame': 217}
+KB offset-only-tray G11 FAIL failing 8 flagged 1
+    Rim | houseboat vs Head | galleon {'gap_px': -15.82, 'frame': 582} {'gap_px': -19.851, 'frame': 293}
+    Rim | houseboat vs Head | canoe {'gap_px': 64.934, 'frame': 148} {'gap_px': -17.665, 'frame': 162}
+    Rim | houseboat vs Head | kayak {'gap_px': 67.451, 'frame': 148} {'gap_px': -20.33, 'frame': 162}
+    Rim | houseboat vs Head | longship {'gap_px': 39.117, 'frame': 613} {'gap_px': -20.958, 'frame': 161}
+    Rim | houseboat vs Head | trireme {'gap_px': -21.283, 'frame': 606} {'gap_px': -4.463, 'frame': 165}
+    Rim | houseboat vs Head | carrack {'gap_px': -21.685, 'frame': 607} {'gap_px': -13.178, 'frame': 292}
+    Rim | houseboat vs Head | houseboat {'gap_px': 11.131, 'frame': 148} {'gap_px': -10.514, 'frame': 154}
+    Rim | houseboat vs Head | speedboat {'gap_px': 20.161, 'frame': 148} {'gap_px': -10.083, 'frame': 154}
+KB half-offset G11 FAIL failing 2 flagged 0
+    Rim | speedboat vs Map pin | hovercraft {'gap_px': 5.55, 'frame': 190} {'gap_px': -1.157, 'frame': 56}
+    Rim | speedboat vs Map pin | yacht {'gap_px': -6.713, 'frame': 187} {'gap_px': -12.396, 'frame': 153}
+KB old-declared-tilt G11 FAIL failing 5 flagged 0
+    Rim | houseboat vs Head | longship {'gap_px': -17.514, 'frame': 187} {'gap_px': -20.172, 'frame': 183}
+    Rim | houseboat vs Head | houseboat {'gap_px': -10.671, 'frame': 207} {'gap_px': -16.744, 'frame': 235}
+    Rim | houseboat vs Head | speedboat {'gap_px': 10.871, 'frame': 187} {'gap_px': -20.933, 'frame': 223}
+    Rim | houseboat vs Head | cutter {'gap_px': 4.814, 'frame': 207} {'gap_px': -11.664, 'frame': 213}
+    Rim | trireme vs Head | hovercraft {'gap_px': -5.564, 'frame': 633} None
+census changed paths 1255
+replace_channel was_sha256 exact, channels [462, 521, 522]
+census count_outside declared entries 0 []
+unseen plant flagged: ['arrows.json:map_arrows.items[0].tip_z', 'anim.json:channels[0].keys[0].co[1]']
+card channel deltas exact offsets, frames unchanged; no Word z channel entry: True
+live spec drift vs basis NOW: []
+live head_z present: False
+rig sim galleon keys 126 max built-H err 1.01e-05
+rig sim yacht keys 127 max built-H err 1.01e-05
+rig sim runabout keys 128 max built-H err 1.04e-05
+rig sim canoe keys 127 max built-H err 1.01e-05
+rig sim kayak keys 127 max built-H err 2.66e-05
+rig sim coracle keys 128 max built-H err 1.02e-05
+rig sim longship keys 127 max built-H err 1.89e-05
+rig sim trireme keys 127 max built-H err 1.17e-05
+rig sim carrack keys 126 max built-H err 2.66e-05
+rig sim hovercraft keys 127 max built-H err 1.01e-05
+rig sim houseboat keys 166 max built-H err 1.87e-05
+rig sim speedboat keys 156 max built-H err 4.18e-05
+rig sim cutter keys 126 max built-H err 1.47e-05
+leader B035 | Copper line local [ 0.11840199 -0.00521091  0.01299998] f613 aim point [ 0.408  -1.1315  2.4489] roll90 point [ 0.3997 -1.1492  2.4457] diff 0.0198 u
+leader Leader thread | houseboat local [9.5999946e-02 2.0000000e-09 1.3000008e-02] f613 aim point [ 0.3393 -1.2035  0.9018] roll90 point [ 0.3306 -1.2171  0.8931] diff 0.0184 u
+leader Leader thread | carrack local [9.5999988e-02 7.6000000e-08 1.3000005e-02] f613 aim point [0.7768 0.0434 2.18  ] roll90 point [0.7655 0.0309 2.1874] diff 0.0184 u
+PROBE OK

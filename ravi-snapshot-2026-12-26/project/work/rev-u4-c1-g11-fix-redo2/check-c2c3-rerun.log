@@ -1,0 +1,9 @@
+anim channels Word |  count 96 max last-key frame 633.0
+anim channels Head |  count 13 max last-key frame 626.0
+anim channels Map pin |  count 28 max last-key frame 626.0
+C2C3 head origin f681 houseboat [ 0.32  -1.152  0.822] speedboat [ 0.397 -1.116  2.331]
+houseboat card drawn C2C3 frames 1282 of 1282
+houseboat worst C2C3 pairs [(28.4, 'Map pin | cutter', 'settled', 681), (29.1, 'Map pin | cutter', 'moving', 1857), (36.1, 'Map pin | speedboat', 'moving', 1893), (43.9, 'Head | houseboat', 'settled', 681), (44.8, 'Head | houseboat', 'moving', 1857)]
+speedboat card drawn C2C3 frames 1282 of 1282
+speedboat worst C2C3 pairs [(35.0, 'Head | speedboat', 'moving', 1884), (41.0, 'Map pin | longship', 'moving', 1893), (52.7, 'Head | longship', 'moving', 1892), (57.7, 'Map pin | carrack', 'settled', 681), (59.2, 'Map pin | carrack', 'moving', 1857)]
+C2C3 OK

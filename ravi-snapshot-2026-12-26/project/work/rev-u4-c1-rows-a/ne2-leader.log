@@ -1,0 +1,7 @@
+v3 pin world xyz f1 [ 0.463 -1.309  0.119]
+v3 pin world xyz f129 [ 0.463 -1.309  0.117]
+v3 pin world xyz f200 [ 0.463 -1.309  1.379]
+v3 pin world xyz f400 [ 0.463 -1.309  2.403]
+v3 pin world xyz f608 [ 0.463 -1.309  2.403]
+v3 pin world xyz f680 [ 0.463 -1.309  2.403]
+new pin world z (static) = parent@z0.035 -> see check NE-2 range 0; f1 world z 0.119

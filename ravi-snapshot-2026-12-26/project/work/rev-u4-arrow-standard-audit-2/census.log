@@ -1,0 +1,61 @@
+keys 1516 broad 90 unclassified_broad []
+synonym_outside_broad [] count_outside 0
+plant 'Arrowhead.001 ' classify None completeness []
+plant 'Arrowhead..001' classify None completeness []
+plant 'B045 | Highlight.01x' classify None completeness []
+plant 'Shaft | Canoe' classify None completeness []
+plant 'Size | arrow' classify None completeness []
+plant 'Cone | canoe' classify None completeness []
+plant 'Pointer | canoe' classify None completeness []
+plant 'Arrowhead.0999' classify head completeness ['classified head Arrowhead.0999 neither paired nor named-unpaired']
+plant 'B045 | Highlight.099' classify shaft completeness ['classified shaft B045 | Highlight.099 neither paired nor named-unpaired']
+plant 'Indicator | size' classify None completeness []
+plant 'Major axes' classify None completeness []
+plant 'Panel rails' classify None completeness []
+judge ratio at 7.65 PASS
+judge ratio under FAIL-SMALL-HEAD
+judge base/len at 0.72 PASS
+judge base/len under FAIL-NARROW-BASE
+judge inf shaft REFUSE-NONFINITE
+judge zero base REFUSE-NONFINITE
+shape inf dims NONFINITE
+shape neg dims FLAT
+named_unpaired rig ['named-unpaired Vector | canoe classified rig, want head/shaft']
+paired_and_named ['member Arrowhead both paired and named-unpaired']
+pair_member_missing ['pair x member Shaft | canoe classified None, want shaft']
+'Arrowhead.001 ' broad True classify None
+'Shaft | Canoe' broad True classify None
+'Size | arrow' broad True classify None
+'Cone | canoe' broad False classify None
+'Pointer | canoe' broad False classify None
+'Indicator | size' broad True classify None
+'Major axes' broad False classify None
+'Panel rails' broad True classify None
+Arrowhead.001 parent B045 | size type MESH
+Arrowhead.014 parent B045 | speed type MESH
+B045 | Highlight parent B045 | size type MESH
+B045 | Highlight.001 parent B045 | history type MESH
+B045 | Highlight.002 parent B045 | speed type MESH
+B045 | History parent B045 | Shared corner type EMPTY
+B045 | Size parent B045 | Shared corner type EMPTY
+B045 | Speed parent B045 | Shared corner type EMPTY
+B046 | Right angle witness parent B045 | Shared corner type EMPTY
+B047 | Trial direction parent B045 | Shared corner type EMPTY
+Coordinate register parent B045 | Three independent values type EMPTY
+Corner | Copper rivet parent B045 | Shared corner type MESH
+History | Arrow parent B045 | History type MESH
+History | Depth cue parent B045 | history type MESH
+History | Depth cue.001 parent B045 | history type MESH
+History | Depth cue.002 parent B045 | history type MESH
+History | Depth notch parent B045 | History type MESH
+History | Depth notch.001 parent B045 | History type MESH
+History | Depth notch.002 parent B045 | History type MESH
+History | Rail parent B045 | History type MESH
+Indicator | HISTORY parent B045 | HISTORY type MESH
+Indicator | SIZE parent B045 | SIZE type MESH
+Indicator | SPEED parent B045 | SPEED type MESH
+Size | Arrow parent B045 | Size type MESH
+Size | Rail parent B045 | Size type MESH
+Speed | Arrow parent B045 | Speed type MESH
+Speed | Rail parent B045 | Speed type MESH
+Speed | Starting mark parent B045 | Speed type MESH

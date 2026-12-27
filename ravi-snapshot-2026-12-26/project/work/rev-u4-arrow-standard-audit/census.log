@@ -1,0 +1,41 @@
+B045 | Highlight MESH parent B045 | size dims [0.024000000208616257, 0.024000000208616257, 1.5399999618530273] pres_frames 1962 basis>0.01 frames 40 span (1348, 1387) basis_max 1.0
+B045 | Highlight.001 MESH parent B045 | history dims [0.024000000208616257, 0.024000000208616257, 1.902999997138977] pres_frames 1962 basis>0.01 frames 34 span (1405, 1438) basis_max 1.0
+B045 | Highlight.002 MESH parent B045 | speed dims [0.024000000208616257, 0.024000000208616257, 0.8659999966621399] pres_frames 1962 basis>0.01 frames 67 span (1454, 1520) basis_max 1.0
+Arrowhead.001 MESH parent B045 | size dims [0.13199999928474426, 0.13199999928474426, 0.17399999499320984] pres_frames 1962 basis>0.01 frames 40 span (1348, 1387) basis_max 1.0
+Arrowhead.014 MESH parent B045 | speed dims [0.13199999928474426, 0.13199999928474426, 0.17399999499320984] pres_frames 1962 basis>0.01 frames 67 span (1454, 1520) basis_max 1.0
+Indicator | SIZE MESH parent B045 | SIZE dims [0.026000000536441803, 0.026000000536441803, 0.39559999108314514] pres_frames 1962 basis>0.01 frames 158 span (1356, 1902) basis_max 0.653
+Indicator | HISTORY MESH parent B045 | HISTORY dims [0.026000000536441803, 0.026000000536441803, 0.6311200261116028] pres_frames 1962 basis>0.01 frames 148 span (1413, 1902) basis_max 0.653
+Indicator | SPEED MESH parent B045 | SPEED dims [0.026000000536441803, 0.026000000536441803, 0.3596400022506714] pres_frames 1962 basis>0.01 frames 154 span (1462, 1902) basis_max 0.653
+Indicator | FOURTH MESH parent B046 | FOURTH underline dims [0.026000000536441803, 0.026000000536441803, 0.3596400022506714] pres_frames 1962 basis>0.01 frames 183 span (1531, 1902) basis_max 0.653
+consumer arrow segment at 12269
+oves, rebuild one screen-constant dashed object, not baked segments. Curve strokes 48 never drawn at scale named; near-miss line-like 180 named furniture/shaft/indicator. Consumer requirement from U4-ARROW-STANDARD-AUDIT (Dec 26, evidence work/u4-arrow-standard-audit/README.md + pairs.csv 19 pairs PASS 15 FAIL-SMALL-HEAD 4, census.csv 84 rows difference 0, known-bad old small head 0.077/0.018 and flat head/shaft flagged through same code path): every pair ROUND/ROUND, no flat arrow in computer space; boat arrows PASS local head 0.154 base 0.124 shaft 0.018 ratio 8.56. Decide before spec fill: (1) register size/speed heads ratio 6.40 below kit line 7.65 while history 8.27: rebuild trio at kit proportion 8.5x base 0.80x or declare; (2) B045 size/speed head 0.174 vs highlight rod 0.024 ratio 7.25: enlarge head, thin highlight, or declare highlight not the shaft; (3) focus world ratio cutter med 3.30 houseboat med 3.91 (shaft thickened, head shrunk): focus emphasis keeps head proportion in world or declare; (4) speed axis ratio 12.00 oversize: normalise or leave readable; (5) Direction head flat never drawn: do not carry into GEN. Consumer requirement from U4-MOTION-GRAMMAR-AUDIT (Dec 26, evidence work/u4-motion-grammar-audit/README.md + entrances.csv 446 rows, known-bad slide/pop/grow-straight-no-bounce/grow-arc-bounce/NaN plants flagged and locked Unit 3 reference through same code path): census keys 1516 judged-objects 438 never-drawn 160 from-f1-no-entrance 918; events 446 GROW-ARC 142 GROW-IN-PLACE 202 PARTIAL-GROW 47 POP-IN-PLACE 40 POP-SLIDE 15 GROW-SLIDE 0; grow bounce-flagged 161 of 344, frames-to-full median 13.0 max 39. Decide before spec fill: (1) growth lags flight, apex-ratio median 0.224 vs locked Unit 3 0.844 - land full-size-at-apex or declare landing-full;
+all B045-parented:
+  Arrowhead.001 MESH parent B045 | size
+  Arrowhead.014 MESH parent B045 | speed
+  B045 | Highlight MESH parent B045 | size
+  B045 | Highlight.001 MESH parent B045 | history
+  B045 | Highlight.002 MESH parent B045 | speed
+  B045 | History EMPTY parent B045 | Shared corner
+  B045 | Size EMPTY parent B045 | Shared corner
+  B045 | Speed EMPTY parent B045 | Shared corner
+  B046 | Right angle witness EMPTY parent B045 | Shared corner
+  B047 | Trial direction EMPTY parent B045 | Shared corner
+  Coordinate register EMPTY parent B045 | Three independent values
+  Corner | Copper rivet MESH parent B045 | Shared corner
+  History | Arrow MESH parent B045 | History
+  History | Depth cue MESH parent B045 | history
+  History | Depth cue.001 MESH parent B045 | history
+  History | Depth cue.002 MESH parent B045 | history
+  History | Depth notch MESH parent B045 | History
+  History | Depth notch.001 MESH parent B045 | History
+  History | Depth notch.002 MESH parent B045 | History
+  History | Rail MESH parent B045 | History
+  Indicator | HISTORY MESH parent B045 | HISTORY
+  Indicator | SIZE MESH parent B045 | SIZE
+  Indicator | SPEED MESH parent B045 | SPEED
+  Size | Arrow MESH parent B045 | Size
+  Size | Rail MESH parent B045 | Size
+  Speed | Arrow MESH parent B045 | Speed
+  Speed | Rail MESH parent B045 | Speed
+  Speed | Starting mark MESH parent B045 | Speed
+kit arrows proportion check:

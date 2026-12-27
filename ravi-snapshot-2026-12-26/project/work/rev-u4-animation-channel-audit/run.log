@@ -1,0 +1,24 @@
+anim blocks 427 by kind {'object': 344, 'data': 1, 'material': 81, 'scene': 1}
+census fcurves 1659 judged 1659 named unjudged 0 sum check 1659
+classes {'object': 446, 'rig': 674, 'data': 2, 'material': 537}
+verdicts {'BEZIER-SCALE-ALPHA': 426, 'PASS': 554, 'ORPHAN-NEVER-DRAWN': 133, 'CONSTANT-KEYED': 546}
+flags {'BEZIER-SCALE-ALPHA': 426, 'ORPHAN-NEVER-DRAWN': 133, 'CONSTANT-KEYED': 546}
+paths {'scale': 486, 'delta_scale': 27, 'visible_shadow': 102, 'hide_render': 107, 'hide_viewport': 62, 'location': 201, 'rotation_euler': 129, 'dof.aperture_fstop': 1, 'dof.focus_distance': 1, 'delta_location': 6, 'nodes["Mix (Legacy)"].inputs[0].default_value': 1, 'nodes["Body"].inputs[0].default_value': 216, 'nodes["Bounce"].inputs[0].default_value': 216, 'nodes["Glow"].inputs[0].default_value': 104}
+interp {('BEZIER',): 908, ('LINEAR',): 311, ('CONSTANT',): 337, ('BEZIER', 'LINEAR'): 97, ('BEZIER', 'CONSTANT', 'LINEAR'): 6}
+keys total 47668 span min 1 span max 1962 unit frames [1, 1962]
+constant-keyed by path {'rotation_euler': 84, 'location': 105, 'scale': 17, 'delta_location': 2, 'nodes["Body"].inputs[0].default_value': 156, 'nodes["Bounce"].inputs[0].default_value': 156, 'nodes["Glow"].inputs[0].default_value': 26}
+constant-keyed keys total 18812
+constant alpha-component fcurves 134
+orphan never-drawn owners 50 by owner type {'MESH': 92, 'FONT': 33, 'CURVE': 8}
+orphan owner names ['B006 | next step', 'Clear plate | Filament | canoe', 'Clear plate | Filament | carrack', 'Clear plate | Filament | coracle', 'Clear plate | Filament | cutter', 'Clear plate | Filament | galleon', 'Clear plate | Filament | hovercraft', 'Clear plate | Filament | kayak', 'Clear plate | Filament | longship', 'Clear plate | Filament | runabout', 'Clear plate | Filament | trireme', 'Clear plate | Filament | yacht', 'Clear plate | Glaze | canoe', 'Clear plate | Glaze | carrack', 'Clear plate | Glaze | coracle', 'Clear plate | Glaze | cutter', 'Clear plate | Glaze | galleon', 'Clear plate | Glaze | hovercraft', 'Clear plate | Glaze | kayak', 'Clear plate | Glaze | longship', 'Clear plate | Glaze | runabout', 'Clear plate | Glaze | trireme', 'Clear plate | Glaze | yacht', 'Clear plate | Ink | CANOE.001', 'Clear plate | Ink | CARRACK', 'Clear plate | Ink | CORACLE', 'Clear plate | Ink | CUTTER', 'Clear plate | Ink | GALLEON.001', 'Clear plate | Ink | HOVERCRAFT', 'Clear plate | Ink | KAYAK.001', 'Clear plate | Ink | LONGSHIP', 'Clear plate | Ink | RUNABOUT.001', 'Clear plate | Ink | TRIREME', 'Clear plate | Ink | YACHT.001', 'Clear plate | Leader thread | carrack', 'Clear plate | Rim | canoe', 'Clear plate | Rim | carrack', 'Clear plate | Rim | coracle', 'Clear plate | Rim | cutter', 'Clear plate | Rim | galleon', 'Clear plate | Rim | hovercraft', 'Clear plate | Rim | kayak', 'Clear plate | Rim | longship', 'Clear plate | Rim | runabout', 'Clear plate | Rim | trireme', 'Clear plate | Rim | yacht', 'Echo | fork', 'Echo | fork.001', 'Echo | junction', 'Echo | opening']
+bezier scale/alpha by path {'scale': 426}
+census actions 427 referenced once 427 unreferenced 0 missing 0 zero-fcurve actions 1
+census evaluated channels 1016 judged 1006 named unjudged unreadable 10 sum check 1016
+evaluated kinds {'light': 4, 'bevel_start': 98, 'bevel_end': 98, 'shape-key': 31, 'geo': 49, 'body_hash': 193, 'camera': 6, 'look': 537}
+evaluated verdicts {'PASS': 1006, 'UNREADABLE-NAMED': 10}
+evaluated constant channels 807
+unreadable channel names ['B001 | LLM#2|body_hash', 'B007 | Google#2|body_hash', 'Echo | fork#2|bevel_end', 'Echo | fork#2|bevel_start', 'Echo | fork.001#2|bevel_end', 'Echo | fork.001#2|bevel_start', 'Echo | junction#2|bevel_end', 'Echo | junction#2|bevel_start', 'Echo | opening#2|bevel_end', 'Echo | opening#2|bevel_start']
+drawn negative-determinant frames 0 keys 0 []
+drawn nonfinite world-matrix cells 5292
+object-colour alpha min 1.0 max 1.0 outside range 0 nonfinite 588
+csv rows 1659 evaluated csv rows 1016

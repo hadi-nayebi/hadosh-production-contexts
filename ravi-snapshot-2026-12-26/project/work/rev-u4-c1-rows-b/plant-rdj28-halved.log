@@ -1,0 +1,16 @@
+model_agreement spec-vs-v3 max|dM| f1-120 1.68e-07
+v3-dump MG-3 FAIL f58 head squashed scale [1.0, 1.0, 0.001]; f59 head squashed scale [1.0, 1.0, 0.0073]; f60 head squashed scale [1.0, 1.0, 0.0197] (+26)
+v3-dump AR-4 FAIL head/shaft 12.000 != kit 8.5
+v3-dump CC-1/REFV5-2 FAIL second diff 0.0631 @f17 > 0.02
+v3-dump AR-4 head/shaft 12.000 tip_z 2.58000; REFV5-2 worst 0.0631 @f17
+fill MG-3 PASS 
+fill AR-4 PASS 
+fill CC-1/REFV5-2 PASS 
+fill AR-4 head/shaft 8.500 tip_z 2.58000; REFV5-2 worst 0.0076 @f24
+AR-4 tip fixed |d| 8.0e-08 PASS
+v3-spec RD-J28 FAIL delta_location[0] 216 keys for 2 bump(s); delta_location[1] 216 keys for 3 bump(s); delta_location[2] 216 keys for 3 bump(s)
+fill RD-J28 PASS 
+v3-spec SO-5 FAIL B035 | Copper line no exit (drawn to the end); Leader thread | houseboat no exit (drawn to the end); Leader thread | carrack no exit (drawn to the end)
+fill SO-5 PASS 
+ALL EXPECTED
+rc=0

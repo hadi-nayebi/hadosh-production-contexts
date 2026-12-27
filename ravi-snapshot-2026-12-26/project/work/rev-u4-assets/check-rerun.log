@@ -1,0 +1,20 @@
+U4-ASSETS CHECK PASS kept 459 excluded 141 library local objects 459 materials 129 collections 10 libraries ['workshop_set.blend'] set-parented 6 arrow materials preflight 15
+  known-bad caught: v3 arrowhead carried in -> kit-built v3 object in library: 'Arrowhead.005' (GEN builds it; arrow_layer refuses it carried in)
+  known-bad caught: v3 boat shaft carried in -> kit-built v3 object in library: 'Shaft | cutter' (GEN builds it; arrow_layer refuses it carried in)
+  known-bad caught: v3 grid carried in -> kit-built v3 object in library: 'Grid • divisions' (GEN builds it; arrow_layer refuses it carried in)
+  known-bad caught: v3 leader carried in -> kit-built v3 object in library: 'B039 | Fine leader canoe' (GEN builds it; arrow_layer refuses it carried in)
+  known-bad caught: sign copied locally -> linked-set object copied locally: 'B007 | LANGUAGE MODELS' (set is linked, never copied)
+  known-bad caught: kept prop dropped -> kept prop missing from library: '02 | enamel'
+  known-bad caught: kept prop duplicated -> object '02 | enamel' in library 2 times
+  known-bad caught: root collection dropped -> collection 'U4 | props' count 0 != 1
+  known-bad caught: member in wrong collection -> collection 'U4 | Printed surfaces' members differ from groups.json
+  known-bad caught: set parent lost -> set-parented prop 'B001 | LLM' lost its linked-set parent: None
+  known-bad caught: font path dangling -> font 'Fake' filepath '//nope.ttf' does not resolve from library
+  known-bad caught: extra library linked -> linked libraries ['workshop_set.blend', 'other.blend'] != [workshop_set.blend]
+  known-bad caught: materials emptied -> no materials in library (empty evidence)
+  known-bad caught: arrow material renamed -> arrow/leader material 'Map | canoe | line' in library 0 times != 1
+  known-bad caught: arrow material duplicated -> arrow/leader material 'Map | yacht | line' in library 2 times != 1
+
+real	0m1.473s
+user	0m0.411s
+sys	0m0.058s

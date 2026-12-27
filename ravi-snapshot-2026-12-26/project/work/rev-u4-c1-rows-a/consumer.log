@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/work/u4-c1-rows-a/consumer_proof.py", line 12, in <module>
+    ops = M.apply_rows_a(spec, fill, {})
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/unit4-build/merge_spec_u4.py", line 487, in apply_rows_a
+    lst = spec[tgt][e['list']]; i = _one(lst, e['match'], w)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/unit4-build/merge_spec_u4.py", line 469, in _absent
+    
+AssertionError: BC-1 add_param: entry already exists in look.json[params] {'owner': 'Map | speedboat | line | sheen shaft 01', 'path': 'nodes["Body"].inputs[0].default_value', 'index': 0}
+rc=1
