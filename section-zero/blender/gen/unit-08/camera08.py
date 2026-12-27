@@ -178,6 +178,7 @@ def audit():
     result['mean_tip_scale_stops']=stats(rows,['tips_zoom_stops_s'])
     reveal_time=next(c['start'] for c in toc['cues'] if c['id']=='B082.6')
     result['offscreen_hub_from_perspective']=runs(r['f'] for r in rows if r['s']>=reveal_time and 'hub_x' not in r)
+    result['origin_margin_px']=stats([r for r in rows if r['s']>=reveal_time],['hub_x'])
     args.output.write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n')
     print('CAMERA08',begin,end,'peak deg/s',result['overall']['turn_deg_s'])
 if __name__=='__main__':audit()

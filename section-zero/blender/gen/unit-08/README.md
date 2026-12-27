@@ -8,6 +8,8 @@ The linked concept scene supplies 13 stable directions. The entrance takes its e
 
 Select **ATLAS • Concept sphere**. The mode markers locate the change from bearings to points, surface, print, local directions and depth. The contour field controls color and ink on a constant-radius surface. Lora, Fraunces and Oswald distinguish the primary words and their neighbors. Each lift and its ground print share the same angular address. The paired tips use one three-dimensional displacement per family. The larger comparison arrow scales that step uniformly. This geometry illustrates the lesson.
 
+A two-key lift also drives the first leg of each name. The label check protects the gap to its moving glow and keeps the plurality label clear of the left example. The extra camera depth keys in `tail_clearance_frame_depth` are local frames and sphere radii. They keep the shared tail in view.
+
 When the camera withdraws, the thirteen tips stay registered while the tails move. The side magnifier uses the actual frame. The camera then travels from side-on to an oblique view so the growing gold arrow remains visible. The grid is anchored to the shared tail. The last shot names only English and the common origin. The English tip is the centroid of the 13 concept tips.
 
 | Change | Source |

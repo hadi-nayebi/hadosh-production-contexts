@@ -76,6 +76,19 @@ def flower(s):
    # The type rides the copy and the leading spoke. The printed site,
    # moving name, and lifted tip have one uninterrupted spatial lineage.
    keys(mark,'location',[(at(t),k),(at(lifted),stem),(at(opened),a)])
+   # The third key of the traveling name changes the auto handles of
+   # its first leg. Copy that leg exactly from the two-key hub track.
+   # Let the word leave the point only when its own spoke opens.
+   for fc in mark.animation_data.action.fcurves:
+    ref=hub.animation_data.action.fcurves.find('location',index=fc.array_index)
+    a0,a1=fc.keyframe_points[:2]
+    a0.handle_right_type=a1.handle_left_type=a1.handle_right_type='FREE'
+    a0.handle_right=ref.keyframe_points[0].handle_right
+    a1.handle_left=ref.keyframe_points[1].handle_left
+    a1.handle_right.y=a1.co.y
+   # Keep the moving name clear of its own halo. Return to the normal
+   # offset during the opening, before comparing the two upper tips.
+   mark['clear_lift']=(at(lifted),at(opened),0 if cg else -24,9 if cg else 0)
   if cg:
    for ta,val in [(at(leave+.11),38.),(at(58.23),34.5)]:
     mark["pixel_size"]=val;mark.keyframe_insert(data_path='["pixel_size"]',frame=at(ta))
@@ -98,7 +111,7 @@ def comparisons():
   pair=arrow('Common step | '+fam,g,par,-v*.5,v*.5,col,.00132,.0145,.00507)
   draw(pair,at(t),at(t+1.01))
   for q in pair:window(q,[(t,t+.22,stop-.48,stop,1.)])
-  title('Summary '+fam,fam,par,zero,at(hit-.31),at(hit+.05),at(stop-.42),at(stop),((0,34) if fam=='gender' else (-101,18)),g,lit(col,.27),px=40)
+  title('Summary '+fam,fam,par,zero,at(hit-.31),at(hit+.05),at(stop-.42),at(stop),((0,34) if fam=='gender' else (-64,36)),g,lit(col,.27),px=40)
 def lesson():
  for s in spec['sites']:flower(s)
  comparisons()

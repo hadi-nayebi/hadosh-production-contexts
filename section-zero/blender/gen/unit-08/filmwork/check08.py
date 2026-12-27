@@ -211,6 +211,22 @@ def card_rectangles(scene, camera, dg, cards, frame, findings):
         if x1<=0 or y1<=0 or x0>=width or y0>=height or y1-y0<8:
             continue
         label = card.name.split(' | ',1)[-1]
+        # A type-to-type check alone misses the moment when a halo
+        # crosses the word as the origin rises. Measure it in the film gate.
+        if label in ('man','brother','king','boat','house','Summary plurality'):
+            target='Raised hub | '+('boat' if label=='Summary plurality' else label)
+            point=scene.objects[target].evaluated_get(dg).matrix_world.translation
+            if label=='Summary plurality':
+                # Keep the summary distinct from the left example's endpoint.
+                obj=scene.objects['Tag | boats'].evaluated_get(dg)
+                point=obj.matrix_world.translation
+            pos=projection @ point.to_4d()
+            if pos.w>0.0:
+                px=width*(.5+.5*pos.x/pos.w)
+                py=height*(.5+.5*pos.y/pos.w)
+                gap=math.hypot(max(x0-px,px-x1,0),max(y0-py,py-y1,0))
+                if gap < (34 if label=='Summary plurality' else 19):
+                    flag('anchor clearance '+label)
         if x0 < -1 or y0 < -1 or x1 > width+1 or y1 > height+1:
             flag('edge '+label)
         for tag, left, bottom, right, top in seen:

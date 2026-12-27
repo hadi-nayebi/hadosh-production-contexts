@@ -29,6 +29,7 @@ def review():
  for family,minimum in [('plurality',.75),('gender',1.0)]:
   check(camera['comparison_labels'][family]['solid_hold_s']>=minimum,'Short full-opacity hold '+family)
  check(camera['beats']['B082.7']['stats']['tips_px_f']['max']<6,'Unstable tips during gold reveal')
+ check(not camera['offscreen_hub_from_perspective'] and camera['origin_margin_px']['hub_x']['min']>=40,'Distant origin leaves the safe area')
  check(set(s['languages'])=={'English'} and set(s['labels'])=={'English','common origin'},'Keep other languages for B083 onward')
  check(s['transfer']['id']=='boat' and len(s['active'])==13 and s['camera']['hold_frames']>=30,'B083 reference lost')
  check(s['grid']['grid_reveal']>.999 and math.dist(s['distant_origin'],s['grid']['origin'])<.0001,'Unregistered grid')

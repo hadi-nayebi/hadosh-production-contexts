@@ -49,6 +49,9 @@ def approach(fo):
  # Travel the long arc around the same tip cluster, prescribing its place
  # in the film gate. One focus rail drives translation, aim and magnification.
  a,d,x,y,b=pchip(reveal,fo)
+ # Increase the distance while the side view opens, preserving the tip
+ # centroid in the gate. Let the tail ease against an inset margin.
+ d+=pchip(rail['tail_clearance_frame_depth'],fo)[0]
  start,end,around=rail['language_basis_turn']
  cone=around*ramp((fo-1)/30,start,end)
  Q=A@rot('Z',radians(cone))@rot('Y',radians(a))@rot('Z',radians(b))
@@ -131,6 +134,12 @@ def fit_cards():
    t.location.x-=(max(xs)+min(xs))*.5*fac
    t.location.y-=(max(ys)+min(ys))*.5*fac
    t['measured_em_height']=height
+   parent=t.parent.parent
+   if 'clear_lift' in parent:
+    start,stop,dx,dy=parent['clear_lift']
+    rest=t.location.copy()
+    delta=V((dx,dy,0))/parent['pixel_size']
+    keys(t,'location',[(start,rest+delta),(stop,rest)])
 
 def canoe():
  g='04 • One number'

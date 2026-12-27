@@ -31,8 +31,8 @@ def landmarks(tail):
  sc.frame_set(1)
 def inherit():
  tail=obj('Origin | apparent to distant',None,H,root)
- # Camera and line growth leave the local hub together. At the off-axis
- # close view the actual tail has passed the left edge of frame.
+ # Leave the local hub together. The camera depth rail keeps the
+ # distant tail on screen through the entire side reveal.
  props(root,'Depth',[(at(t),d) for t,d in [(0,0),(78.15,0),(78.72,.044),(79.50,.36),(80.25,.71),(81.86,1)]])
  for i,x in enumerate(far):drv(tail,'location',root,'Depth',i,'u*'+str(x))
  handoff(g)
