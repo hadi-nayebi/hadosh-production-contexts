@@ -1,0 +1,131 @@
+{
+ "first_hero": 1.0,
+ "ring": {
+  "Spanish (recognition)": {
+   "min": 5.29,
+   "at": 50.0,
+   "median": 5.31,
+   "under45": 0,
+   "n": 6
+  },
+  "board: \"cup\"": {
+   "min": 4.55,
+   "at": 100.5,
+   "median": 5.24,
+   "under45": 0,
+   "n": 74
+  },
+  "board: English (recognition)": {
+   "min": 2.59,
+   "at": 104.7,
+   "median": 6.94,
+   "under45": 4,
+   "n": 79
+  },
+  "board: French (recognition)": {
+   "min": 3.85,
+   "at": 106.9,
+   "median": 6.75,
+   "under45": 6,
+   "n": 107
+  },
+  "board: German (recognition)": {
+   "min": 6.31,
+   "at": 104.4,
+   "median": 7.97,
+   "under45": 0,
+   "n": 102
+  },
+  "board: callout \"cup\"": {
+   "min": 3.39,
+   "at": 109.9,
+   "median": 5.47,
+   "under45": 2,
+   "n": 23
+  },
+  "board: callout sentence": {
+   "min": 4.47,
+   "at": 112.1,
+   "median": 4.68,
+   "under45": 1,
+   "n": 63
+  },
+  "board: next-word sentence": {
+   "min": 3.67,
+   "at": 104.9,
+   "median": 7.12,
+   "under45": 5,
+   "n": 86
+  },
+  "hamburger at rest": {
+   "min": 4.88,
+   "at": 7.8,
+   "median": 4.94,
+   "under45": 0,
+   "n": 8
+  },
+  "her answer": {
+   "min": 5.04,
+   "at": 44.9,
+   "median": 5.05,
+   "under45": 0,
+   "n": 16
+  },
+  "hero line": {
+   "min": 4.88,
+   "at": 7.1,
+   "median": 6.13,
+   "under45": 0,
+   "n": 63
+  },
+  "message": {
+   "min": 5.09,
+   "at": 139.6,
+   "median": 5.22,
+   "under45": 0,
+   "n": 24
+  },
+  "paper title": {
+   "min": 14.32,
+   "at": 90.8,
+   "median": 14.39,
+   "under45": 0,
+   "n": 13
+  },
+  "river": {
+   "min": 5.88,
+   "at": 143.5,
+   "median": 6.12,
+   "under45": 0,
+   "n": 57
+  },
+  "room 2 answer": {
+   "min": 5.0,
+   "at": 47.2,
+   "median": 5.01,
+   "under45": 0,
+   "n": 12
+  },
+  "room 3 summary": {
+   "min": 5.05,
+   "at": 49.4,
+   "median": 5.06,
+   "under45": 0,
+   "n": 15
+  },
+  "room 4 English": {
+   "min": 5.28,
+   "at": 52.0,
+   "median": 5.3,
+   "under45": 0,
+   "n": 12
+  },
+  "strip (recognition)": {
+   "min": 2.98,
+   "at": 28.1,
+   "median": 8.41,
+   "under45": 63,
+   "n": 160
+  }
+ }
+}

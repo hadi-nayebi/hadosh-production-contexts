@@ -107,9 +107,9 @@ def window_room(cv, cam, yc, who='woman', warm=0.0, pose=None, smile=False, laye
     elif who == 'family':
         # revision 6 (R6-17): the woman of line 15 (left), her husband, their son (right); pose = (hers, his)
         mom, son = pose if isinstance(pose, tuple) else ('type', 'type')
-        person(cv, who_x-0.9, yc-0.75, fl+0.45, shirt='#9B6E62', pose=mom, depth=d0+2.2, layer=layer, hair='#2A2220')
-        person(cv, who_x-0.7, yc+0.15, fl+0.45, scale=1.05, shirt=P['warm_cloth'], pose='type', depth=d0+2.1, layer=layer)
-        person(cv, who_x-0.9, yc+0.95, fl+0.45, scale=0.8, shirt=P['sage_cloth'], pose=son, depth=d0+2.25, layer=layer, hair='#6A4B3A')
+        person(cv, who_x-0.7, yc-0.8, fl+0.45, scale=1.32, shirt='#9B6E62', pose=mom, depth=d0+2.2, layer=layer, hair='#2A2220')
+        person(cv, who_x-0.5, yc+0.12, fl+0.45, scale=1.38, shirt=P['warm_cloth'], pose='type', depth=d0+2.1, layer=layer)
+        person(cv, who_x-0.7, yc+0.98, fl+0.45, scale=1.1, shirt=P['sage_cloth'], pose=son, depth=d0+2.25, layer=layer, hair='#6A4B3A')
     # desk / table
     cv.poly([(who_x, yc-1.1, deskz), (who_x, yc+1.2, deskz), (who_x, yc+1.2, deskz-0.06), (who_x, yc-1.1, deskz-0.06)],
             fill=P['desk'], line=P['outline'], w=2, depth=d0+1.6, layer=layer)
@@ -316,7 +316,8 @@ def office_interior(cv, cam, board=None, paper=True, lamp=True, shelf=True, laye
             cv.line([(xx, ty0+0.02, tz+0.001), (xx+0.02*math.sin(k_), ty1-0.02, tz+0.001)], mix_hex('#6A5444', '#3E2F25', 0.25+0.2*hsh(k_, 4)),
                     w=1.5, depth=dt_+0.29, layer=layer)
         cv.poly([(tx0, ty0, tz), (tx1, ty0, tz), (tx1, ty0, tz-0.05), (tx0, ty0, tz-0.05)], fill='#4E3E33', depth=dt_+0.31, layer=layer)
-        books = [(-700.94, 80.02, 0.0), (-701.30, 79.72, 0.05), (-701.33, 80.32, -0.05), (-700.98, 79.50, 0.10), (-701.62, 79.95, -0.05), (-701.55, 80.62, 0.12), (-700.82, 80.82, -0.1),
+        hero_dictionary(cv, cam, layer)
+        books = [(-701.62, 79.95, -0.05), (-701.55, 80.62, 0.12), (-700.82, 80.82, -0.1), (-700.98, 79.42, 0.10),
                  (-702.45, 79.75, 0.1), (-703.2, 80.45, -0.15), (-703.95, 79.7, 0.05), (-704.8, 80.35, 0.08),
                  (-705.6, 79.65, -0.06)]            # (nothing on the table's last 2.3 m: the board's lowest line stays clear)
         for (bx, by, ang) in books:
@@ -331,6 +332,11 @@ def office_interior(cv, cam, board=None, paper=True, lamp=True, shelf=True, laye
                         y0_ = by+sgn*(0.02+col_*0.095); y1_ = y0_+sgn*0.08*(0.7+0.3*hsh(r, col_, 9))
                         cv.line([(xx, y0_, tz+0.036), (xx, y1_, tz+0.036)], '#8E877A', w=1.2, depth=D(bx, by, tz)-0.012, layer=layer)
             cv.line([(bx, by, tz+0.04), (bx-ch, by, tz+0.04)], '#5A3A2E', w=3, depth=D(bx, by, tz)-0.013, layer=layer)
+            for sgn in (-1, 1):                          # thumb-index tabs cut into each fore-edge (texture)
+                for j in range(6):
+                    xx = bx-0.03-j*(ch-0.06)/5
+                    yy = by+sgn*(cw-0.004)
+                    cv.line([(xx, yy, tz+0.037), (xx-0.018, yy, tz+0.037)], '#4A3A30', w=3, depth=D(bx, by, tz)-0.014, layer=layer)
         stacks = ((-701.78, 79.42), (-701.85, 80.30), (-702.2, 80.6), (-703.6, 79.55), (-704.4, 80.7), (-705.2, 79.45))
         for k, (sxk, syk) in enumerate(stacks):
             for j in range(2+k % 3):                     # stacks of closed dictionaries
@@ -355,6 +361,62 @@ def office_interior(cv, cam, board=None, paper=True, lamp=True, shelf=True, laye
         dl = D(lx, ly, dz+0.3)
         cv.line([(lx, ly, dz), (lx, ly, dz+0.4), (lx-0.1, ly-0.05, dz+0.5)], P['lamp'], w=6, depth=dl, layer=layer)
         cv.poly([(lx-0.05, ly-0.12, dz+0.52), (lx-0.05, ly+0.02, dz+0.52), (lx-0.15, ly+0.0, dz+0.42), (lx-0.15, ly-0.1, dz+0.42)], fill=P['lamp'], line=P['outline'], w=2, depth=dl-0.01, layer=layer)
+
+
+DICT_C = [('cab', 'такси'), ('cabbage', 'капуста'), ('cable', 'кабель'), ('cafe', 'кафе'), ('cage', 'клетка'), ('cake', 'торт'),
+          ('calendar', 'календарь'), ('call', 'звонок'), ('calm', 'тихий'), ('camera', 'камера'), ('camp', 'лагерь'),
+          ('canal', 'канал'), ('candle', 'свеча'), ('cap', 'кепка'), ('capital', 'столица'), ('captain', 'капитан'),
+          ('car', 'машина'), ('card', 'открытка'), ('care', 'забота'), ('carpet', 'ковёр'), ('carrot', 'морковь'),
+          ('carry', 'нести'), ('case', 'случай'), ('cash', 'наличные'), ('castle', 'замок'), ('cat', 'кошка'),
+          ('catch', 'ловить'), ('cause', 'причина'), ('ceiling', 'потолок'), ('cell', 'клетка'), ('centre', 'центр'),
+          ('century', 'век')]
+_DF = {}
+
+
+def _dfont(name):
+    from shaped import ShapedFont
+    if name not in _DF:
+        _DF[name] = ShapedFont(name)
+    return _DF[name]
+
+
+def hero_dictionary(cv, cam, layer=5):
+    """revision 7 (R7-3): the open English-Russian dictionary beside the paper, drawn so it reads as a dictionary at a
+    glance: thumb-index tabs in its fore-edges (the C tab cut deepest), a running head "C", two columns of entries on
+    each page, each a bold headword and its translation in Cyrillic, so two scripts alternate line by line (texture,
+    nothing to be read; "cat" is among them, as on the board)"""
+    tz = O['desk']
+    bx, by = -700.965, 80.0             # the spine's east end; the book lies west of the title page
+    ch, cw = 0.27, 0.185
+    u = np.array([0, 1.0, 0]); v = np.array([-1.0, 0, 0])
+    d0 = float(np.linalg.norm(np.array([bx-ch/2, by, tz])-cam.pos))
+    for sgn in (-1, 1):
+        pg = [(bx, by, tz+0.035), (bx, by+sgn*cw, tz+0.028), (bx-ch, by+sgn*cw, tz+0.028), (bx-ch, by, tz+0.035)]
+        cv.poly(pg, fill='#EEE7D6', line='#9C9484', w=1.5, depth=d0+0.02, layer=layer)
+        # the page block's edge and its thumb-index tabs (A-Z, a dark notch each, stepping down the fore-edge)
+        cv.poly([(bx, by+sgn*cw, tz+0.028), (bx-ch, by+sgn*cw, tz+0.028), (bx-ch, by+sgn*(cw+0.006), tz+0.012), (bx, by+sgn*(cw+0.006), tz+0.012)],
+                fill='#D8D0BE', depth=d0+0.019, layer=layer)
+        for j in range(13):
+            xx = bx-0.012-j*(ch-0.024)/12
+            deep = 0.012 if j == 2 else 0.006
+            cv.poly([(xx, by+sgn*(cw+0.006), tz+0.013), (xx-0.014, by+sgn*(cw+0.006), tz+0.013),
+                     (xx-0.014, by+sgn*(cw-deep), tz+0.029), (xx, by+sgn*(cw-deep), tz+0.029)],
+                    fill='#3E3028' if j == 2 else '#6A5A4A', depth=d0+0.018-j*1e-5, layer=layer)
+    cv.line([(bx, by, tz+0.036), (bx-ch, by, tz+0.036)], '#5A3A2E', w=3, depth=d0+0.017, layer=layer)
+    bold = _dfont('/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf')
+    reg = _dfont('/usr/share/fonts/truetype/freefont/FreeSerif.ttf')
+    em = 0.0085
+    for side in (0, 1):
+        y0 = by-cw+0.012 if side == 0 else by+0.014
+        head = np.array([bx-0.020, y0+0.075, tz+0.0352])
+        bold.draw(cv, 'C', head, u, v, 0.013, '#2A221C', depth=d0+0.01, layer=layer)
+        for col in (0, 1):
+            for r in range(8):
+                k = side*16+col*8+r
+                hw, tr = DICT_C[k]
+                o = np.array([bx-0.040-r*0.027, y0+col*0.086, tz+0.0352])
+                bold.draw(cv, hw, o, u, v, em, '#2A221C', depth=d0+0.009, layer=layer)
+                reg.draw(cv, tr, o+v*(-0.0115), u, v, em*0.95, '#4A4038', depth=d0+0.009, layer=layer)
 
 
 def page(cv, cam, title=True):
@@ -413,10 +475,15 @@ def board_drawings(stage):
         D = lambda a, up: float(np.linalg.norm(np.array([x, ys+a, fl+up])-cam.pos))
         ink = P['ink']
         L = EM_BOARD*F['hand'].line_em
-        for k in range(11):                                 # ghosting of older erased writing
-            a0 = 0.25+0.42*k
-            up = 0.62+0.11*(k % 8)
-            cv.line([(x, ys+a0, fl+up), (x, ys+a0+0.3+0.2*hsh(k, 1), fl+up+0.03*hsh(k, 2))], '#E5E3DE', w=7, depth=D(a0, up)+0.002)
+        # revision 7 (R7-20): ghosting of older erased writing over the whole board (6-10 % luminance at 40-120 px), so
+        # the camera's drift registers on the board's surface
+        for k in range(64):
+            a0 = 0.15+4.5*hsh(k, 1)
+            up = 0.60+1.35*hsh(k, 3)
+            Lg = 0.18+0.45*hsh(k, 4)
+            col = '#E9E7E1' if k % 3 else '#E5E2DB'
+            pts = [(x, ys+a0+Lg*s_, fl+up+0.025*math.sin(6*s_+k)) for s_ in np.linspace(0, 1, 6)]
+            cv.line(pts, col, w=10+18*hsh(k, 5), depth=D(a0, up)+0.002, alpha=0.7)
 
         def T(s, a, up, col=ink, measure=None):
             cv.text(s, F['hand'], np.array([x, ys+a, fl+up]), u, v, L, col, align='left', depth=D(a+0.7, up)-0.001, measure=measure)
@@ -450,20 +517,26 @@ def board_drawings(stage):
                 for k_ in range(7):
                     sm = [(x, ys+2.20+0.12*k_+0.05*math.sin(q+k_), fl+0.70+0.86*(q/math.pi)) for q in np.linspace(0, math.pi, 8)]
                     cv.line(sm, '#E8E6E0', w=16, alpha=0.6, depth=D(2.6, 1.1)+0.003)
-            mc, mz0, mz1 = 2.62, 0.86, 1.30
-            dots = [mc-0.13+0.065*j for j in range(5)]
+            # revision 7 (R7-15): one look for attention: a row of five dots (words) with honey arcs rising from each of
+            # the first four into the fifth, above the row: thick from two, medium from one, thin from one (8 and 6 px)
+            mc, mz0 = 2.62, 0.92
+            dots = [mc-0.12+0.06*j for j in range(5)]
+            AW = (8, 6, 8, 7)
             for j, dx_ in enumerate(dots):
                 a_ = min(max(motif*6-j*0.5, 0.0), 1.0)
                 if a_ <= 0:
                     continue
-                cv.dot(np.array([x, ys+dx_, fl+mz0]), ARC, 12.0, depth=D(dx_, mz0)-0.0006)
-                ss = np.linspace(0, a_, max(3, int(14*a_)+1))
-                arc = [(x, ys+dx_+(mc-dx_)*s_, fl+mz0+(mz1-mz0)*s_+0.06*math.sin(math.pi*s_)*(1 if dx_ < mc else -1)*0) for s_ in ss]
-                arc = [(x, ys+dx_+(mc-dx_)*math.sin(s_*math.pi/2), fl+mz0+(mz1-mz0)*(1-math.cos(s_*math.pi/2))) for s_ in ss]
                 g_ = glint > 0
-                cv.line(arc, ARC if not g_ else mix_hex(ARC, P['honey'], 0.8), w=8 if not g_ else 11, depth=D(mc, 1.1)-0.0007)
-            if motif >= 0.99:
-                cv.dot(np.array([x, ys+mc, fl+mz1]), ARC if glint <= 0 else P['honey'], 16.0 if glint <= 0 else 22.0, depth=D(mc, mz1)-0.0008)
+                big = j == 4
+                cv.dot(np.array([x, ys+dx_, fl+mz0]), ARC if not (g_ and big) else P['honey'], (16.0 if big else 12.0)*(1.25 if g_ else 1.0),
+                       depth=D(dx_, mz0)-0.0006)
+                if j == 4:
+                    continue
+                ss = np.linspace(0, a_, max(3, int(14*a_)+1))
+                tgt = dots[4]
+                hgt = 0.06+0.16*(tgt-dx_)/0.24
+                arc = [(x, ys+dx_+(tgt-dx_)*s_, fl+mz0+0.02+hgt*math.sin(math.pi*s_)) for s_ in ss]
+                cv.line(arc, ARC if not g_ else mix_hex(ARC, P['honey'], 0.8), w=AW[j]*(1.35 if g_ else 1.0), depth=D(mc, 1.1)-0.0007)
             n_draw = dg*13.0                       # 12 layer-pairs bottom to top, then the dashed link
             for si, a0 in enumerate((2.20, 2.78)):
                 for k in range(6):
@@ -480,10 +553,14 @@ def board_drawings(stage):
                         cv.poly(box[:4], fill='#F3CF8E', depth=D(a0, z0)+0.0002)
                     cv.line(box[:m_], ink, w=4, depth=D(a0, z0))
                     if f_ >= 0.99:
-                        for j in range(3):
-                            cx_ = a0+0.065+j*0.065
-                            arc = [(x, ys+cx_+0.045*math.cos(tq), fl+z0+0.03+0.065*math.sin(tq)) for tq in np.linspace(0, math.pi, 8)]
-                            cv.line(arc, mix_hex(col, P['honey'], 0.6) if glinted else col, w=3 if not glinted else 4.5, depth=D(cx_, z0)-0.0005)
+                        # each layer carries the same small row-and-arcs (revision 7, R7-15)
+                        cl = mix_hex(col, P['honey'], 0.6) if glinted else col
+                        dts = [a0+0.035+0.0475*j for j in range(5)]
+                        for j in range(5):
+                            cv.dot(np.array([x, ys+dts[j], fl+z0+0.03]), cl, 4.0 if j < 4 else 5.5, depth=D(dts[j], z0)-0.0004)
+                        for j in range(4):
+                            arc = [(x, ys+dts[j]+(dts[4]-dts[j])*s_, fl+z0+0.035+(0.025+0.04*(dts[4]-dts[j])/0.19)*math.sin(math.pi*s_)) for s_ in np.linspace(0, 1, 8)]
+                            cv.line(arc, cl, w=(3 if not glinted else 4.5), depth=D(dts[j], z0)-0.0005)
             if n_draw >= 12.0:
                 for k in range(6):
                     z0 = 0.62+k*0.155+0.065
@@ -546,7 +623,7 @@ def window_2017_close(cv, cam, warm=0.5, yc=80.0, stage=None):
     tint = [(x-0.31, y_a, z_a), (x-0.31, y_b, z_a), (x-0.31, y_b, z_b), (x-0.31, y_a, z_b)]
     # animatic v3: the honey tint on the glass grows in as the camera leaves the glass plane (over 0.6 m), so
     # stepping out of the office never lays a full-frame tint in one frame (it did at 1:53.65)
-    k_out = min(max((cam.pos[0]-(x-0.31))/0.6, 0.0), 1.0)
+    k_out = min(max((cam.pos[0]-(x-0.31))/1.8, 0.0), 1.0)
     k_out = k_out*k_out*(3-2*k_out)
     cv.poly(tint, fill=P['honey'], alpha=(0.12+0.15*warm)*k_out, depth=d0+0.25, layer=5)
     # animatic v3: from the distance where the outdoor view hands over to this one (about 6.4 m, the descent at

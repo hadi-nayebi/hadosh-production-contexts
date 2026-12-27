@@ -1,7 +1,7 @@
 """Builds studio/03-animatic/animatic.blend (Video Sequencer) from the moving-board frames
 and the v8 voice, and renders animatic.mp4.
 
-Picture (v2, v3): one image strip per board, alternating channels 1 and 2; each film frame (30 fps)
+Picture (v2-v4): one image strip per board, alternating channels 1 and 2; each film frame (30 fps)
 shows the moving-board frame of its 10 fps grid (held 3 frames). Every frame is a still of the
 one world (timeline.world_at) at its own time along the one camera, so a board change is a
 straight cut between two frames 0.1 s apart of the same picture; no dissolves are needed. Fade to black 2:24.4-2:25.4 (channel 6). Voice (channel 8) at film 1.600 s = frame 48.

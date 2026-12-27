@@ -1,0 +1,659 @@
+00:04.071  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).
+EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).
+EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).
+00:07.247  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01419.jpg'
+[2] 1/327 f1419 t=47.30 L16 4.2s
+00:11.455  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01431.jpg'
+[2] 2/327 f1431 t=47.70 L16 4.2s
+00:15.805  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01443.jpg'
+[2] 3/327 f1443 t=48.10 L16 4.3s
+00:20.182  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01452.jpg'
+[2] 4/327 f1452 t=48.40 L16 4.4s
+00:24.320  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01461.jpg'
+[2] 5/327 f1461 t=48.70 L16 4.1s
+00:28.761  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01470.jpg'
+[2] 6/327 f1470 t=49.00 L16 4.4s
+00:33.126  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01479.jpg'
+[2] 7/327 f1479 t=49.30 L16 4.4s
+00:37.903  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01488.jpg'
+[2] 8/327 f1488 t=49.60 L17a 4.8s
+00:42.413  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01497.jpg'
+[2] 9/327 f1497 t=49.90 L17a 4.5s
+00:47.155  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01506.jpg'
+[2] 10/327 f1506 t=50.20 L17a 4.7s
+00:51.561  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01515.jpg'
+[2] 11/327 f1515 t=50.50 L17a 4.4s
+00:56.154  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01524.jpg'
+[2] 12/327 f1524 t=50.80 L17a 4.6s
+01:00.696  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01533.jpg'
+[2] 13/327 f1533 t=51.10 L17c 4.5s
+01:05.282  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01542.jpg'
+[2] 14/327 f1542 t=51.40 L17c 4.6s
+01:09.741  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01551.jpg'
+[2] 15/327 f1551 t=51.70 L17b 4.4s
+01:13.894  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01560.jpg'
+[2] 16/327 f1560 t=52.00 L17b 4.1s
+01:17.951  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01569.jpg'
+[2] 17/327 f1569 t=52.30 L18 4.1s
+01:26.979  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01578.jpg'
+[2] 18/327 f1578 t=52.60 L18 9.3s
+01:36.115  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01587.jpg'
+[2] 19/327 f1587 t=52.90 L18 9.1s
+01:44.372  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01596.jpg'
+[2] 20/327 f1596 t=53.20 L18 8.3s
+01:52.687  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01605.jpg'
+[2] 21/327 f1605 t=53.50 L19 8.3s
+02:01.396  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01614.jpg'
+[2] 22/327 f1614 t=53.80 L19 8.7s
+02:10.010  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01623.jpg'
+[2] 23/327 f1623 t=54.10 L19 8.6s
+02:18.100  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01632.jpg'
+[2] 24/327 f1632 t=54.40 L19 8.1s
+02:26.095  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01641.jpg'
+[2] 25/327 f1641 t=54.70 L19 8.0s
+02:34.241  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01650.jpg'
+[2] 26/327 f1650 t=55.00 L19b 8.1s
+02:42.869  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01659.jpg'
+[2] 27/327 f1659 t=55.30 L19b 8.7s
+02:51.203  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01668.jpg'
+[2] 28/327 f1668 t=55.60 L19b 8.3s
+02:59.154  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01677.jpg'
+[2] 29/327 f1677 t=55.90 L19b 7.8s
+03:06.734  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01686.jpg'
+[2] 30/327 f1686 t=56.20 L20 7.6s
+03:14.700  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01695.jpg'
+[2] 31/327 f1695 t=56.50 L20 8.0s
+03:22.469  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01704.jpg'
+[2] 32/327 f1704 t=56.80 L20 7.8s
+03:30.100  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01713.jpg'
+[2] 33/327 f1713 t=57.10 L20 7.8s
+03:38.182  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01722.jpg'
+[2] 34/327 f1722 t=57.40 L20 7.9s
+03:45.438  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01731.jpg'
+[2] 35/327 f1731 t=57.70 L20 7.3s
+03:53.542  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01740.jpg'
+[2] 36/327 f1740 t=58.00 L20 8.1s
+04:01.558  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01749.jpg'
+[2] 37/327 f1749 t=58.30 L20 8.0s
+04:09.618  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01758.jpg'
+[2] 38/327 f1758 t=58.60 L20 8.1s
+04:18.010  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01767.jpg'
+[2] 39/327 f1767 t=58.90 L20 8.3s
+04:26.462  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01776.jpg'
+[2] 40/327 f1776 t=59.20 L20 8.5s
+04:34.916  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01785.jpg'
+[2] 41/327 f1785 t=59.50 L21 8.5s
+04:43.281  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01794.jpg'
+[2] 42/327 f1794 t=59.80 L21 8.4s
+04:51.706  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01803.jpg'
+[2] 43/327 f1803 t=60.10 L21 8.4s
+05:00.028  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01812.jpg'
+[2] 44/327 f1812 t=60.40 L21 8.3s
+05:07.204  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01821.jpg'
+[2] 45/327 f1821 t=60.70 L21 7.3s
+05:16.090  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01830.jpg'
+[2] 46/327 f1830 t=61.00 L21 8.9s
+05:23.877  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01839.jpg'
+[2] 47/327 f1839 t=61.30 L22d 7.8s
+05:31.676  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01848.jpg'
+[2] 48/327 f1848 t=61.60 L22d 7.9s
+05:39.528  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01857.jpg'
+[2] 49/327 f1857 t=61.90 L22a 7.9s
+05:47.721  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01866.jpg'
+[2] 50/327 f1866 t=62.20 L22a 8.2s
+05:56.210  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01875.jpg'
+[2] 51/327 f1875 t=62.50 L22a 8.6s
+06:05.111  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01884.jpg'
+[2] 52/327 f1884 t=62.80 L22a 9.0s
+06:14.328  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01893.jpg'
+[2] 53/327 f1893 t=63.10 L22a 9.1s
+06:23.512  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01902.jpg'
+[2] 54/327 f1902 t=63.40 L22a 9.2s
+06:32.868  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01911.jpg'
+[2] 55/327 f1911 t=63.70 L22b 9.2s
+06:42.304  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01920.jpg'
+[2] 56/327 f1920 t=64.00 L22b 9.4s
+06:51.517  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01929.jpg'
+[2] 57/327 f1929 t=64.30 L22b 9.1s
+07:00.436  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01938.jpg'
+[2] 58/327 f1938 t=64.60 L22c 8.9s
+07:09.913  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01947.jpg'
+[2] 59/327 f1947 t=64.90 L22c 9.6s
+07:19.309  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01956.jpg'
+[2] 60/327 f1956 t=65.20 L22c 9.5s
+07:28.756  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01965.jpg'
+[2] 61/327 f1965 t=65.50 L22c 9.5s
+07:37.814  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01974.jpg'
+[2] 62/327 f1974 t=65.80 L22c 8.9s
+07:47.002  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01983.jpg'
+[2] 63/327 f1983 t=66.10 L22c 9.0s
+07:55.457  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_01992.jpg'
+[2] 64/327 f1992 t=66.40 L22c 8.4s
+08:03.838  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02001.jpg'
+[2] 65/327 f2001 t=66.70 L22c 8.3s
+08:11.928  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02010.jpg'
+[2] 66/327 f2010 t=67.00 L22c 8.1s
+08:19.819  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02019.jpg'
+[2] 67/327 f2019 t=67.30 L22c 7.9s
+08:27.078  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02028.jpg'
+[2] 68/327 f2028 t=67.60 L23a 7.3s
+08:32.871  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02037.jpg'
+[2] 69/327 f2037 t=67.90 L23a 5.6s
+08:38.886  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02046.jpg'
+[2] 70/327 f2046 t=68.20 L23a 6.0s
+08:44.850  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02055.jpg'
+[2] 71/327 f2055 t=68.50 L23a 6.0s
+08:50.868  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02064.jpg'
+[2] 72/327 f2064 t=68.80 L23a 6.0s
+08:56.801  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02073.jpg'
+[2] 73/327 f2073 t=69.10 L23a 5.9s
+09:02.949  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02082.jpg'
+[2] 74/327 f2082 t=69.40 L23a 6.2s
+09:08.990  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02091.jpg'
+[2] 75/327 f2091 t=69.70 L23a 6.0s
+09:14.789  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02100.jpg'
+[2] 76/327 f2100 t=70.00 L23a 5.8s
+09:22.351  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02109.jpg'
+[2] 77/327 f2109 t=70.30 L23b 7.5s
+09:29.548  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02118.jpg'
+[2] 78/327 f2118 t=70.60 L23b 7.2s
+09:36.475  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02127.jpg'
+[2] 79/327 f2127 t=70.90 L23b 6.9s
+09:42.913  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02136.jpg'
+[2] 80/327 f2136 t=71.20 L23b 6.4s
+09:48.870  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02145.jpg'
+[2] 81/327 f2145 t=71.50 L23b 6.0s
+09:54.505  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02154.jpg'
+[2] 82/327 f2154 t=71.80 L23b 5.6s
+10:00.014  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02163.jpg'
+[2] 83/327 f2163 t=72.10 L23b 5.5s
+10:04.992  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02172.jpg'
+[2] 84/327 f2172 t=72.40 L23b 5.0s
+10:09.903  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02181.jpg'
+[2] 85/327 f2181 t=72.70 L23b 4.9s
+10:14.844  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02190.jpg'
+[2] 86/327 f2190 t=73.00 L24 4.9s
+10:19.851  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02199.jpg'
+[2] 87/327 f2199 t=73.30 L24 5.0s
+10:24.124  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02208.jpg'
+[2] 88/327 f2208 t=73.60 L24 4.3s
+10:27.947  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02217.jpg'
+[2] 89/327 f2217 t=73.90 L24 3.8s
+10:31.467  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02226.jpg'
+[2] 90/327 f2226 t=74.20 L25a 3.5s
+10:34.606  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02235.jpg'
+[2] 91/327 f2235 t=74.50 L25a 3.1s
+10:37.231  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02244.jpg'
+[2] 92/327 f2244 t=74.80 L25a 2.6s
+10:39.971  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02253.jpg'
+[2] 93/327 f2253 t=75.10 L25a 2.7s
+10:42.609  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02262.jpg'
+[2] 94/327 f2262 t=75.40 L25f 2.6s
+10:45.243  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02271.jpg'
+[2] 95/327 f2271 t=75.70 L25f 2.6s
+10:47.799  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02280.jpg'
+[2] 96/327 f2280 t=76.00 L25b 2.6s
+10:50.431  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02289.jpg'
+[2] 97/327 f2289 t=76.30 L25b 2.6s
+10:53.237  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02298.jpg'
+[2] 98/327 f2298 t=76.60 L25b 2.8s
+10:56.217  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02307.jpg'
+[2] 99/327 f2307 t=76.90 L25b 3.0s
+10:59.319  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02316.jpg'
+[2] 100/327 f2316 t=77.20 L25b 3.1s
+11:02.666  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02325.jpg'
+[2] 101/327 f2325 t=77.50 L25h 3.3s
+11:06.111  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02334.jpg'
+[2] 102/327 f2334 t=77.80 L25h 3.4s
+11:09.707  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02343.jpg'
+[2] 103/327 f2343 t=78.10 L25h 3.6s
+11:13.462  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02352.jpg'
+[2] 104/327 f2352 t=78.40 L25h 3.8s
+11:17.128  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02361.jpg'
+[2] 105/327 f2361 t=78.70 L25h 3.6s
+11:20.984  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02370.jpg'
+[2] 106/327 f2370 t=79.00 L25h 3.9s
+11:24.649  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02379.jpg'
+[2] 107/327 f2379 t=79.30 L25h 3.7s
+11:28.380  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02388.jpg'
+[2] 108/327 f2388 t=79.60 L25d 3.7s
+11:32.388  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02397.jpg'
+[2] 109/327 f2397 t=79.90 L25d 4.0s
+11:38.710  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02406.jpg'
+[2] 110/327 f2406 t=80.20 L25d 6.4s
+11:45.130  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02415.jpg'
+[2] 111/327 f2415 t=80.50 L25d 6.4s
+11:51.373  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02424.jpg'
+[2] 112/327 f2424 t=80.80 L25d 6.2s
+11:57.113  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02433.jpg'
+[2] 113/327 f2433 t=81.10 L25g 5.7s
+12:02.982  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02442.jpg'
+[2] 114/327 f2442 t=81.40 L25g 5.8s
+12:09.525  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02451.jpg'
+[2] 115/327 f2451 t=81.70 L25g 6.5s
+12:15.706  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02460.jpg'
+[2] 116/327 f2460 t=82.00 L25c 6.3s
+12:22.179  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02469.jpg'
+[2] 117/327 f2469 t=82.30 L25c 6.6s
+12:29.461  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02478.jpg'
+[2] 118/327 f2478 t=82.60 L25c 7.3s
+12:37.600  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02487.jpg'
+[2] 119/327 f2487 t=82.90 L25e 8.1s
+12:44.868  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02496.jpg'
+[2] 120/327 f2496 t=83.20 L25e 7.2s
+12:52.380  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02505.jpg'
+[2] 121/327 f2505 t=83.50 L25e 7.5s
+12:58.635  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02514.jpg'
+[2] 122/327 f2514 t=83.80 L26a 6.2s
+13:04.189  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02523.jpg'
+[2] 123/327 f2523 t=84.10 L26c 5.6s
+13:09.904  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02532.jpg'
+[2] 124/327 f2532 t=84.40 L26c 5.7s
+13:15.598  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02541.jpg'
+[2] 125/327 f2541 t=84.70 L26c 5.6s
+13:20.736  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02550.jpg'
+[2] 126/327 f2550 t=85.00 L26 5.1s
+13:25.465  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02559.jpg'
+[2] 127/327 f2559 t=85.30 L26b 4.7s
+13:29.685  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02568.jpg'
+[2] 128/327 f2568 t=85.60 L26b 4.2s
+13:33.611  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02577.jpg'
+[2] 129/327 f2577 t=85.90 L26b 3.9s
+13:37.437  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02586.jpg'
+[2] 130/327 f2586 t=86.20 L27a 3.8s
+13:41.038  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02595.jpg'
+[2] 131/327 f2595 t=86.50 L27a 3.6s
+13:44.548  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02604.jpg'
+[2] 132/327 f2604 t=86.80 L27a 3.5s
+13:48.098  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02613.jpg'
+[2] 133/327 f2613 t=87.10 L27a 3.6s
+13:51.702  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02622.jpg'
+[2] 134/327 f2622 t=87.40 L27a 3.6s
+13:55.291  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02631.jpg'
+[2] 135/327 f2631 t=87.70 L27a 3.6s
+13:58.883  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02640.jpg'
+[2] 136/327 f2640 t=88.00 L27b 3.6s
+14:02.705  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02649.jpg'
+[2] 137/327 f2649 t=88.30 L27b 3.8s
+14:06.204  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02658.jpg'
+[2] 138/327 f2658 t=88.60 L27b 3.5s
+14:09.736  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02667.jpg'
+[2] 139/327 f2667 t=88.90 L27b 3.5s
+14:13.036  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02676.jpg'
+[2] 140/327 f2676 t=89.20 L28 3.3s
+14:16.481  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02685.jpg'
+[2] 141/327 f2685 t=89.50 L28 3.4s
+14:19.752  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02694.jpg'
+[2] 142/327 f2694 t=89.80 L28 3.3s
+14:22.897  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02703.jpg'
+[2] 143/327 f2703 t=90.10 L28 3.1s
+14:25.925  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02712.jpg'
+[2] 144/327 f2712 t=90.40 L28 3.0s
+14:29.067  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02721.jpg'
+[2] 145/327 f2721 t=90.70 L28 3.1s
+14:32.521  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02730.jpg'
+[2] 146/327 f2730 t=91.00 L28 3.5s
+14:35.849  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02739.jpg'
+[2] 147/327 f2739 t=91.30 L29d 3.3s
+14:39.291  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02748.jpg'
+[2] 148/327 f2748 t=91.60 L29d 3.4s
+14:42.261  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02757.jpg'
+[2] 149/327 f2757 t=91.90 L29d 3.0s
+14:45.147  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02766.jpg'
+[2] 150/327 f2766 t=92.20 L29d 2.9s
+14:48.463  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02775.jpg'
+[2] 151/327 f2775 t=92.50 L29d 3.3s
+14:51.752  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02784.jpg'
+[2] 152/327 f2784 t=92.80 L29d 3.3s
+14:55.301  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02793.jpg'
+[2] 153/327 f2793 t=93.10 L29e 3.6s
+14:58.575  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02802.jpg'
+[2] 154/327 f2802 t=93.40 L29e 3.3s
+15:01.787  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02811.jpg'
+[2] 155/327 f2811 t=93.70 L29e 3.2s
+15:05.056  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02820.jpg'
+[2] 156/327 f2820 t=94.00 L29a 3.3s
+15:08.375  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02829.jpg'
+[2] 157/327 f2829 t=94.30 L29a 3.3s
+15:11.890  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02838.jpg'
+[2] 158/327 f2838 t=94.60 L29a 3.5s
+15:15.587  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02847.jpg'
+[2] 159/327 f2847 t=94.90 L29a 3.7s
+15:19.159  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02856.jpg'
+[2] 160/327 f2856 t=95.20 L29c 3.6s
+15:22.275  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02865.jpg'
+[2] 161/327 f2865 t=95.50 L29c 3.1s
+15:25.542  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02874.jpg'
+[2] 162/327 f2874 t=95.80 L29c 3.3s
+15:28.516  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02883.jpg'
+[2] 163/327 f2883 t=96.10 L29c 3.0s
+15:31.515  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02892.jpg'
+[2] 164/327 f2892 t=96.40 L29b 3.0s
+15:34.602  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02901.jpg'
+[2] 165/327 f2901 t=96.70 L29b 3.1s
+15:37.561  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02910.jpg'
+[2] 166/327 f2910 t=97.00 L29b 3.0s
+15:40.427  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02919.jpg'
+[2] 167/327 f2919 t=97.30 L29b 2.9s
+15:43.392  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02928.jpg'
+[2] 168/327 f2928 t=97.60 L29b 3.0s
+15:46.418  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02937.jpg'
+[2] 169/327 f2937 t=97.90 L30 3.0s
+15:49.876  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02946.jpg'
+[2] 170/327 f2946 t=98.20 L30 3.5s
+15:52.781  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02955.jpg'
+[2] 171/327 f2955 t=98.50 L30 2.9s
+15:55.749  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02964.jpg'
+[2] 172/327 f2964 t=98.80 L30 3.0s
+15:58.870  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02973.jpg'
+[2] 173/327 f2973 t=99.10 L30 3.1s
+16:02.011  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02982.jpg'
+[2] 174/327 f2982 t=99.40 L30b 3.1s
+16:05.112  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_02991.jpg'
+[2] 175/327 f2991 t=99.70 L30b 3.1s
+16:08.093  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03000.jpg'
+[2] 176/327 f3000 t=100.00 L30b 3.0s
+16:10.929  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03009.jpg'
+[2] 177/327 f3009 t=100.30 L30b 2.8s
+16:13.884  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03018.jpg'
+[2] 178/327 f3018 t=100.60 L30b 3.0s
+16:16.651  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03027.jpg'
+[2] 179/327 f3027 t=100.90 L30b 2.8s
+16:19.566  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03036.jpg'
+[2] 180/327 f3036 t=101.20 L30b 2.9s
+16:22.619  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03045.jpg'
+[2] 181/327 f3045 t=101.50 L30b 3.0s
+16:25.658  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03054.jpg'
+[2] 182/327 f3054 t=101.80 L30b 3.0s
+16:28.703  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03063.jpg'
+[2] 183/327 f3063 t=102.10 L30b 3.0s
+16:31.925  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03072.jpg'
+[2] 184/327 f3072 t=102.40 L31b 3.2s
+16:35.047  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03081.jpg'
+[2] 185/327 f3081 t=102.70 L31b 3.1s
+16:38.143  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03090.jpg'
+[2] 186/327 f3090 t=103.00 L31b 3.1s
+16:41.163  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03099.jpg'
+[2] 187/327 f3099 t=103.30 L31b 3.0s
+16:43.831  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03108.jpg'
+[2] 188/327 f3108 t=103.60 L31b 2.7s
+16:46.827  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03117.jpg'
+[2] 189/327 f3117 t=103.90 L31b 3.0s
+16:49.954  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03126.jpg'
+[2] 190/327 f3126 t=104.20 L31c 3.1s
+16:52.735  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03135.jpg'
+[2] 191/327 f3135 t=104.50 L31c 2.8s
+16:55.404  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03144.jpg'
+[2] 192/327 f3144 t=104.80 L31 2.7s
+16:58.095  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03153.jpg'
+[2] 193/327 f3153 t=105.10 L31 2.7s
+17:00.903  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03162.jpg'
+[2] 194/327 f3162 t=105.40 L31 2.8s
+17:03.815  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03171.jpg'
+[2] 195/327 f3171 t=105.70 L31 2.9s
+17:06.819  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03180.jpg'
+[2] 196/327 f3180 t=106.00 L32 3.0s
+17:09.728  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03189.jpg'
+[2] 197/327 f3189 t=106.30 L32 2.9s
+17:12.597  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03198.jpg'
+[2] 198/327 f3198 t=106.60 L32 2.9s
+17:15.429  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03207.jpg'
+[2] 199/327 f3207 t=106.90 L32 2.8s
+17:18.393  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03216.jpg'
+[2] 200/327 f3216 t=107.20 L32 3.0s
+17:21.241  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03225.jpg'
+[2] 201/327 f3225 t=107.50 L32 2.8s
+17:23.978  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03234.jpg'
+[2] 202/327 f3234 t=107.80 L32 2.7s
+17:27.039  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03243.jpg'
+[2] 203/327 f3243 t=108.10 L32 3.1s
+17:29.645  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03252.jpg'
+[2] 204/327 f3252 t=108.40 L32 2.6s
+17:32.364  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03261.jpg'
+[2] 205/327 f3261 t=108.70 L32 2.7s
+17:35.266  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03270.jpg'
+[2] 206/327 f3270 t=109.00 L32 2.9s
+17:37.843  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03279.jpg'
+[2] 207/327 f3279 t=109.30 L32 2.6s
+17:40.432  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03288.jpg'
+[2] 208/327 f3288 t=109.60 L32 2.6s
+17:43.337  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03297.jpg'
+[2] 209/327 f3297 t=109.90 L32 2.9s
+17:46.346  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03306.jpg'
+[2] 210/327 f3306 t=110.20 L32 3.0s
+17:49.123  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03315.jpg'
+[2] 211/327 f3315 t=110.50 L32 2.8s
+17:51.902  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03324.jpg'
+[2] 212/327 f3324 t=110.80 L32 2.8s
+17:54.832  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03333.jpg'
+[2] 213/327 f3333 t=111.10 L32 2.9s
+17:58.183  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03342.jpg'
+[2] 214/327 f3342 t=111.40 L33a 3.3s
+18:01.500  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03351.jpg'
+[2] 215/327 f3351 t=111.70 L33a 3.3s
+18:04.618  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03360.jpg'
+[2] 216/327 f3360 t=112.00 L33a 3.1s
+18:07.954  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03369.jpg'
+[2] 217/327 f3369 t=112.30 L33a 3.3s
+18:11.227  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03378.jpg'
+[2] 218/327 f3378 t=112.60 L33a 3.3s
+18:14.132  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03387.jpg'
+[2] 219/327 f3387 t=112.90 L33a 2.9s
+18:17.325  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03396.jpg'
+[2] 220/327 f3396 t=113.20 L33a 3.2s
+18:20.457  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03405.jpg'
+[2] 221/327 f3405 t=113.50 L33b 3.1s
+18:23.782  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03414.jpg'
+[2] 222/327 f3414 t=113.80 L33b 3.3s
+18:26.986  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03423.jpg'
+[2] 223/327 f3423 t=114.10 L33b 3.2s
+18:30.311  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03432.jpg'
+[2] 224/327 f3432 t=114.40 L33b 3.3s
+18:33.600  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03441.jpg'
+[2] 225/327 f3441 t=114.70 L33b 3.3s
+18:36.779  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03450.jpg'
+[2] 226/327 f3450 t=115.00 L33b 3.2s
+18:40.015  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03459.jpg'
+[2] 227/327 f3459 t=115.30 L33b 3.2s
+18:43.603  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03468.jpg'
+[2] 228/327 f3468 t=115.60 L33b 3.6s
+18:46.976  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03477.jpg'
+[2] 229/327 f3477 t=115.90 L33b 3.4s
+18:50.159  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03486.jpg'
+[2] 230/327 f3486 t=116.20 L33b 3.2s
+18:53.377  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03495.jpg'
+[2] 231/327 f3495 t=116.50 L33b 3.2s
+18:56.739  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03504.jpg'
+[2] 232/327 f3504 t=116.80 L34 3.4s
+19:00.463  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03513.jpg'
+[2] 233/327 f3513 t=117.10 L34 3.7s
+19:04.450  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03522.jpg'
+[2] 234/327 f3522 t=117.40 L34 4.0s
+19:08.592  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03531.jpg'
+[2] 235/327 f3531 t=117.70 L34 4.1s
+19:12.478  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03540.jpg'
+[2] 236/327 f3540 t=118.00 L34c 3.9s
+19:16.686  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03549.jpg'
+[2] 237/327 f3549 t=118.30 L34c 4.2s
+19:21.072  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03558.jpg'
+[2] 238/327 f3558 t=118.60 L34c 4.4s
+19:24.985  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03567.jpg'
+[2] 239/327 f3567 t=118.90 L34c 3.9s
+19:29.094  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03576.jpg'
+[2] 240/327 f3576 t=119.20 L34b 4.1s
+19:33.239  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03585.jpg'
+[2] 241/327 f3585 t=119.50 L34b 4.1s
+19:37.266  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03594.jpg'
+[2] 242/327 f3594 t=119.80 L34b 4.0s
+19:41.439  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03603.jpg'
+[2] 243/327 f3603 t=120.10 L34b 4.2s
+19:45.634  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03612.jpg'
+[2] 244/327 f3612 t=120.40 L34d 4.2s
+19:49.576  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03621.jpg'
+[2] 245/327 f3621 t=120.70 L34d 4.0s
+19:53.899  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03630.jpg'
+[2] 246/327 f3630 t=121.00 L34d 4.3s
+19:57.947  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03639.jpg'
+[2] 247/327 f3639 t=121.30 L34d 4.0s
+20:02.068  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03648.jpg'
+[2] 248/327 f3648 t=121.60 L34d 4.1s
+20:06.792  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03657.jpg'
+[2] 249/327 f3657 t=121.90 L35 4.7s
+20:10.770  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03666.jpg'
+[2] 250/327 f3666 t=122.20 L35 4.0s
+20:15.245  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03675.jpg'
+[2] 251/327 f3675 t=122.50 L35 4.5s
+20:24.436  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03684.jpg'
+[2] 252/327 f3684 t=122.80 L35b 9.6s
+20:35.214  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03693.jpg'
+[2] 253/327 f3693 t=123.10 L35b 10.8s
+20:46.304  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03702.jpg'
+[2] 254/327 f3702 t=123.40 L35c 11.2s
+20:56.569  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03711.jpg'
+[2] 255/327 f3711 t=123.70 L35c 10.2s
+21:06.285  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03720.jpg'
+[2] 256/327 f3720 t=124.00 L35c 9.7s
+21:16.355  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03729.jpg'
+[2] 257/327 f3729 t=124.30 L35c 10.2s
+21:25.509  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03738.jpg'
+[2] 258/327 f3738 t=124.60 L36c 8.9s
+21:32.100  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03747.jpg'
+[2] 259/327 f3747 t=124.90 L36c 6.4s
+21:37.786  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03756.jpg'
+[2] 260/327 f3756 t=125.20 L36 5.7s
+21:44.085  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03765.jpg'
+[2] 261/327 f3765 t=125.50 L36b 6.3s
+21:50.583  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03774.jpg'
+[2] 262/327 f3774 t=125.80 L36b 6.5s
+21:56.887  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03783.jpg'
+[2] 263/327 f3783 t=126.10 L36b 6.4s
+22:03.163  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03792.jpg'
+[2] 264/327 f3792 t=126.40 L36b 6.2s
+22:08.933  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03801.jpg'
+[2] 265/327 f3801 t=126.70 L36b 5.7s
+22:14.756  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03810.jpg'
+[2] 266/327 f3810 t=127.00 L36b 5.8s
+22:20.096  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03819.jpg'
+[2] 267/327 f3819 t=127.30 L36b 5.4s
+22:25.678  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03828.jpg'
+[2] 268/327 f3828 t=127.60 L36b 5.7s
+22:31.000  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03837.jpg'
+[2] 269/327 f3837 t=127.90 L36b 5.2s
+22:36.462  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03846.jpg'
+[2] 270/327 f3846 t=128.20 L36b 5.5s
+22:41.864  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03855.jpg'
+[2] 271/327 f3855 t=128.50 L37 5.4s
+22:47.667  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03864.jpg'
+[2] 272/327 f3864 t=128.80 L37 5.9s
+22:53.415  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03873.jpg'
+[2] 273/327 f3873 t=129.10 L37 5.7s
+23:02.655  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03882.jpg'
+[2] 274/327 f3882 t=129.40 L37 9.6s
+23:12.891  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03891.jpg'
+[2] 275/327 f3891 t=129.70 L37 10.2s
+23:22.316  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03900.jpg'
+[2] 276/327 f3900 t=130.00 L37 9.4s
+23:31.095  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03909.jpg'
+[2] 277/327 f3909 t=130.30 L37 8.7s
+23:40.161  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03918.jpg'
+[2] 278/327 f3918 t=130.60 L37 9.0s
+23:49.396  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03927.jpg'
+[2] 279/327 f3927 t=130.90 L37 9.3s
+23:59.116  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03936.jpg'
+[2] 280/327 f3936 t=131.20 L37 9.6s
+24:08.808  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03945.jpg'
+[2] 281/327 f3945 t=131.50 L37 9.6s
+24:19.212  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03954.jpg'
+[2] 282/327 f3954 t=131.80 L37 10.5s
+24:28.424  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03963.jpg'
+[2] 283/327 f3963 t=132.10 L37 9.2s
+24:37.289  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03972.jpg'
+[2] 284/327 f3972 t=132.40 L37 8.8s
+24:46.384  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03981.jpg'
+[2] 285/327 f3981 t=132.70 L37 9.1s
+24:55.392  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03990.jpg'
+[2] 286/327 f3990 t=133.00 L37 9.1s
+25:05.504  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_03999.jpg'
+[2] 287/327 f3999 t=133.30 L37 10.0s
+25:14.725  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04008.jpg'
+[2] 288/327 f4008 t=133.60 L37 9.2s
+25:23.613  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04017.jpg'
+[2] 289/327 f4017 t=133.90 L37 9.1s
+25:33.084  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04026.jpg'
+[2] 290/327 f4026 t=134.20 L37 9.4s
+25:42.767  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04035.jpg'
+[2] 291/327 f4035 t=134.50 L38b 9.6s
+25:51.999  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04044.jpg'
+[2] 292/327 f4044 t=134.80 L38b 9.3s
+26:01.737  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04053.jpg'
+[2] 293/327 f4053 t=135.10 L38b 9.8s
+26:11.455  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04062.jpg'
+[2] 294/327 f4062 t=135.40 L38b 9.6s
+26:21.062  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04071.jpg'
+[2] 295/327 f4071 t=135.70 L38b 9.7s
+26:30.393  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04080.jpg'
+[2] 296/327 f4080 t=136.00 L38 9.3s
+26:39.655  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04089.jpg'
+[2] 297/327 f4089 t=136.30 L38 9.3s
+26:50.855  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04098.jpg'
+[2] 298/327 f4098 t=136.60 L39 11.3s
+27:00.459  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04107.jpg'
+[2] 299/327 f4107 t=136.90 L39 9.6s
+27:10.094  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04116.jpg'
+[2] 300/327 f4116 t=137.20 L39 9.5s
+27:19.511  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04125.jpg'
+[2] 301/327 f4125 t=137.50 L39 9.4s
+27:28.879  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04134.jpg'
+[2] 302/327 f4134 t=137.80 L39 9.4s
+27:39.688  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04143.jpg'
+[2] 303/327 f4143 t=138.10 L39 10.9s
+27:50.360  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04152.jpg'
+[2] 304/327 f4152 t=138.40 L39 10.6s
+28:01.823  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04161.jpg'
+[2] 305/327 f4161 t=138.70 L40a 11.5s
+28:11.295  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04170.jpg'
+[2] 306/327 f4170 t=139.00 L40a 9.7s
+28:21.356  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04179.jpg'
+[2] 307/327 f4179 t=139.30 L40a 9.9s
+28:31.082  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04188.jpg'
+[2] 308/327 f4188 t=139.60 L40a 9.7s
+28:41.276  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04197.jpg'
+[2] 309/327 f4197 t=139.90 L40a 10.1s
+28:50.980  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04206.jpg'
+[2] 310/327 f4206 t=140.20 L40a 9.7s
+29:01.564  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04215.jpg'
+[2] 311/327 f4215 t=140.50 L40a 10.5s
+29:11.762  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04224.jpg'
+[2] 312/327 f4224 t=140.80 L40c 10.3s
+29:21.914  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04233.jpg'
+[2] 313/327 f4233 t=141.10 L40c 10.1s
+29:32.470  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04242.jpg'
+[2] 314/327 f4242 t=141.40 L40c 10.6s
+29:42.617  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04251.jpg'
+[2] 315/327 f4251 t=141.70 L40c 10.2s
+29:52.673  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04260.jpg'
+[2] 316/327 f4260 t=142.00 L40c 10.0s
+30:03.508  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04269.jpg'
+[2] 317/327 f4269 t=142.30 L40b 10.8s
+30:13.745  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04278.jpg'
+[2] 318/327 f4278 t=142.60 L40b 10.2s
+30:24.084  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04287.jpg'
+[2] 319/327 f4287 t=142.90 L40b 10.5s
+30:36.841  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04296.jpg'
+[2] 320/327 f4296 t=143.20 L40b 12.6s
+30:48.128  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04305.jpg'
+[2] 321/327 f4305 t=143.50 L40b 11.3s
+30:57.700  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04314.jpg'
+[2] 322/327 f4314 t=143.80 L40b 9.5s
+31:07.004  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04323.jpg'
+[2] 323/327 f4323 t=144.10 L40b 9.3s
+31:16.544  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04332.jpg'
+[2] 324/327 f4332 t=144.40 L40b 9.5s
+31:25.325  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04341.jpg'
+[2] 325/327 f4341 t=144.70 L40b 8.8s
+31:32.249  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04350.jpg'
+[2] 326/327 f4350 t=145.00 L40b 6.9s
+31:39.161  render           | Saved: '/home/claude/q4/wt/studio/03-animatic/frames/f_04359.jpg'
+[2] 327/327 f4359 t=145.30 L40b 6.9s
+part 2: 327 frames in 1896 s

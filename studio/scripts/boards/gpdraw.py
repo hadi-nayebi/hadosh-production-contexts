@@ -407,9 +407,13 @@ class Canvas:
 
     # ---- text
     def text(self, s, font, origin, u, v, line_h, col, align='center', layer=5, depth=None,
-             alpha=1.0, valign='baseline', measure=None, lead=1.0):
+             alpha=1.0, valign='baseline', measure=None, lead=1.0, halo=None):
         """text on the plane (origin, u right, v up); line_h is the font's line height in
-        metres. Multiple lines with '\\n'. Returns the text's (width, height) in metres."""
+        metres. Multiple lines with '\\n'. Returns the text's (width, height) in metres.
+        halo=(colour, alpha): a soft dark glow hugging the glyphs (animatic v4: legibility of light words over
+        the cloud's textured underside), drawn as copies of the glyphs behind them, offset round three rings
+        of 0.05, 0.10 and 0.16 em, sixteen directions each, alpha falling outward; it reaches the 9 px ring
+        that the contrast measure reads round the glyphs at em 60-90 px"""
         origin, u, v = np.asarray(origin, float), np.asarray(u, float), np.asarray(v, float)
         u = u/np.linalg.norm(u); v = v/np.linalg.norm(v)
         em = line_h/font.line_em
@@ -424,18 +428,28 @@ class Canvas:
             y0 = 0.0
         if depth is None:
             depth = float(np.linalg.norm(self.cam.to_cam(origin)))
-        for li, l in enumerate(lines):
-            wl = font.width(l, line_h)
-            x = {'center': -wl/2, 'left': 0.0, 'right': -wl}[align]
-            y = y0-li*line_h*lead
-            for ch in l:
-                adv, groups = font.glyph_groups(ch)
-                for grp in groups:
-                    fid = self.fid; self.fid += 1
-                    for c in grp:
-                        P = origin[None, :]+np.outer(x+c[:, 0]*em, u)+np.outer(y+c[:, 1]*em, v)
-                        self.poly(P, fill=col, alpha=alpha, layer=layer, depth=depth, fid=fid)
-                x += adv*em
+        rings = [(0.0, 0.0, col, alpha, depth)]
+        if halo:
+            hc, ha = halo
+            rings = []
+            for (r, a_, dd) in ((0.16, 0.16, 0.012), (0.10, 0.22, 0.011), (0.05, 0.30, 0.010)):
+                for k in range(16):
+                    th = 2*math.pi*(k+0.5*(r == 0.10))/16
+                    rings.append((r*math.cos(th), r*math.sin(th), hc, ha*a_*0.75*alpha, depth+dd))
+            rings.append((0.0, 0.0, col, alpha, depth))
+        for (ox, oy, cc, aa, dp) in rings:
+            for li, l in enumerate(lines):
+                wl = font.width(l, line_h)
+                x = {'center': -wl/2, 'left': 0.0, 'right': -wl}[align]
+                y = y0-li*line_h*lead
+                for ch in l:
+                    adv, groups = font.glyph_groups(ch)
+                    for grp in groups:
+                        fid = self.fid; self.fid += 1
+                        for c in grp:
+                            P = origin[None, :]+np.outer(x+ox*em+c[:, 0]*em, u)+np.outer(y+oy*em+c[:, 1]*em, v)
+                            self.poly(P, fill=cc, alpha=aa, layer=layer, depth=dp, fid=fid)
+                    x += adv*em
         if measure:
             # measured from the text's left end on its first baseline, whatever the alignment
             x0 = {'center': -wmax/2, 'left': 0.0, 'right': -wmax}[align]

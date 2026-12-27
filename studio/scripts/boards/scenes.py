@@ -353,6 +353,13 @@ def towns_region():
         T.append((Wd.shore_x(y)-700-600*Wd.hsh(k, 104), y, 1.0+1.5*Wd.hsh(k, 105), 'town'))
     for y in (-6000, -3500, 3000, 4200):
         T.append((Wd.shore_x(y)-600, y, 1.2, 'town'))
+    # revision 7 (R7-9): the bay's south shore (the coast bent 25 deg north of west, y 6-30 km), a town every 3-5 km
+    s = 2000.0
+    k = 0
+    while s < 56000.0:
+        y = 6000.0+s*math.sin(math.radians(25))
+        T.append((Wd.shore_x(y)-500-400*Wd.hsh(k, 106), y-300, 0.8+1.0*Wd.hsh(k, 107), 'town'))
+        s += 3000.0+2000.0*Wd.hsh(k, 108); k += 1
     return T
 
 

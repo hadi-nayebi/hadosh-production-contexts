@@ -1,8 +1,8 @@
 """Builds studio/02-boards/boards.blend (one scene per board) and renders the boards.
 
-Run:  python3.13 make_boards.py [key|lines|all] [--only K01,L03b] [--no-render]
+Run:  python3.13 make_boards.py [key|lines|all] [--only K01,L03b] [--no-render] [--update-blend]
 Key frames (§6 K1-K13) render to 02-boards/key/K01.jpg ...; line boards to
-02-boards/boards/L01.jpg ... (JPEG, quality 90; shot plan revision 6) Every board's camera is the plan's camera at that time
+02-boards/boards/L01.jpg ... (JPEG, quality 90; shot plan revision 7) Every board's camera is the plan's camera at that time
 (campath.py); the world is the plan's geometry (world.py, sets.py).
 """
 import math
@@ -50,21 +50,21 @@ KEYS = [
     B('K03', '5', 15.8, 'The wall grows: the 2024 film swells to today, seen side-on', ['back'], 'K',
       'C3: side-on, 1,106 m off the cliff, 1,000 m up, 24 mm; one quintic swell 0:14.21-0:16.71', near=1.0),
     B('K04', '10', 34.0, 'Ten copies of everything people wrote', ['left'], 'K',
-      'C3: drifting back south; the copy front rests at 10.67 rows at 0:34.9; the novel line, recipe, code', near=1.0),
+      'C3: drifting back south (the truck ends at 0:38.6, rev 7); the copy front rests at 10.67 rows at 0:34.9', near=1.0),
     B('K05', '13', 41.3, 'The rain begins: the first threads land on her block and the new town', ['down', 'tilt_down'], 'K',
-      'C4 leg 2: down beside the first rain to her window (tracking class); zoom 24 -> 45 mm rides the descent', near=1.0),
+      'C4 leg 2 (rev 7: C4 from 0:34.8): down beside the first rain to her window; zoom 24 -> 45 mm rides the descent', near=1.0),
     B('K06', '14', 45.25, 'Her search comes back: "Quay Diner / 400 m" in her window', ['right'], 'K',
-      'C5: truck north along her block\'s top floor, 13.5 m out, 45 mm; every read under 300 px/s', near=0.2),
-    B('K07', '20', 58.7, 'One flow to the hills: rain on every roof, the sweep of answers just done', ['up', 'back'], 'K',
+      'C5 (rev 7 keys): her answer read; next door the rings of her neighbour\'s voice are rising from 0:44.85', near=0.2),
+    B('K07', '20', 58.7, 'One flow to the hills: rain on every roof, the answered windows settling', ['up', 'back'], 'K',
       'C6: governed rise and retreat over the quay (227 m), 45 mm, yaw 0; no plant in frame', near=1.0),
     B('K08', '22', 64.1, 'Two utilities: the plant\'s current lit the blocks; the rain warms them', ['push', 'yaw_south'], 'K',
-      'C7: glide west-south-west, yawed 18.9 deg toward the plant (296 px tall); rain dimmed to 25 %', near=1.0),
+      'C7 (rev 7): 330 m up, yawed 18.9 deg; the stacks and the low plume below eye level, under the base line', near=1.0),
     B('K09', '25', 77.6, 'The first revolution, from the edge of space: Earth at night', ['back', 'up'], 'K',
-      'C9 at the top of the climb (25.3 km, 1:17.6); the blue nearly grown; no honey yet', near=50.0),
+      'C9 at the top of the climb (25.3 km, 18 mm, -30 deg): land with relief, rivers, the lit coast; no honey yet', near=50.0),
     B('K10', '28', 91.0, 'The paper: Attention Is All You Need', [], 'K',
-      'C10 ends 0.52 m from the title, 150 mm, looking 45 deg down; settles at 5 mm/s', near=0.004),
+      'C10-C11 (rev 7): 0.47 m from the title, 150 mm, the push never stopping; the tilt and the widening begin', near=0.004),
     B('K11', '32', 110.4, 'Attention on the board: the arcs drawn, "cup" landed', ['right'], 'K',
-      'C11: drift north along the board, 5.5 m out, 65 mm', near=0.05),
+      'C11: drift north along the board, 5.5 m out, 1.50 m up, 65 mm, -3 deg (rev 7)', near=0.05),
     B('K12', '36', 126.8, 'The newborn cloud swells into the wall again, side-on', ['back'], 'K',
       'C13 at line 5\'s vantage (1,076 m off the cliff, 1,000 m up): K03\'s frame again', near=1.0),
     B('K13', '40', 143.0, 'The last word rises over the river', ['up'], 'K',
@@ -79,7 +79,15 @@ def main():
     if '--only' in args:
         only = set(args[args.index('--only')+1].split(','))
     render = '--no-render' not in args
-    bpy.ops.wm.read_factory_settings(use_empty=True)
+    upd = '--update-blend' in args and only
+    if upd:
+        # replace the named boards' scenes in the existing boards.blend (a partial rebuild that keeps one .blend)
+        bpy.ops.wm.open_mainfile(filepath=os.path.join(OUT, 'boards.blend'))
+        for sc in list(bpy.data.scenes):
+            if sc.name in only and len(bpy.data.scenes) > 1:
+                bpy.data.scenes.remove(sc)
+    else:
+        bpy.ops.wm.read_factory_settings(use_empty=True)
     boards = []
     if which in ('key', 'all'):
         boards += [(b, os.path.join(OUT, 'key')) for b in KEYS]
@@ -102,7 +110,7 @@ def main():
     for sc in list(bpy.data.scenes):
         if sc.name == 'Scene' and len(bpy.data.scenes) > 1:
             bpy.data.scenes.remove(sc)
-    if which == 'all' and not only:
+    if (which == 'all' and not only) or upd:
         bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, 'boards.blend'), compress=True)
     name = f'render-log-{which}.json' if not only else 'render-log-partial.json'
     with open(os.path.join(OUT, name), 'w') as fh:

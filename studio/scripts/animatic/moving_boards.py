@@ -1,4 +1,4 @@
-"""Moving boards for the Quadrillion animatic v3 (shot plan revision 6).
+"""Moving boards for the Quadrillion animatic v4 (shot plan revision 7).
 
 Every film time t on the 10 fps grid is drawn by timeline.world_at(t), the one world in time
 that every board is a still of, through the plan's camera at t (campath.cam_at). So the camera
@@ -28,7 +28,7 @@ FPS = 30
 LEAD = 0.20          # a line's picture arrives this far before its first word (at most half the gap)
 
 # board changes inside a line, on the plan's events (film clock)
-SWITCH_AT = {          # revision 6
+SWITCH_AT = {          # revision 7
     'L01b': 2.30,     # near me? rises beside hamburger
     'L03a': 7.28,     # the line rests and splits on "word"
     'L03b': 8.07,     # "hamburger" cracks on "piece"
@@ -37,13 +37,15 @@ SWITCH_AT = {          # revision 6
     'L05c': 13.70,    # the 2024 film, a bright sheet
     'L05b': 14.21,    # it swells on "grew"
     'L07': 22.50,     # the truck brings the headline and the forum post
-    'L08c': 25.30,    # the glint crosses centre on "tenth"
+    'L08c': 25.05,    # the glint starts (revision 7: the whole wall in frame from 0:24.86)
+    'L08d': 25.35,    # on "tenth"
     'L08b': 25.90,    # the band of light starts to climb
     'L09b': 28.11,    # the copy lifts on "again"
     'L10b': 33.23,    # row 10 complete
+    'L10c': 34.80,    # C4 begins while the truck still moves (revision 7)
     'L14a': 42.70,    # her answer's beads leave the base
     'L14b': 44.20,    # her answer readable
-    'L15': 45.58, 'L16': 47.15, 'L17a': 49.36,
+    'L15b': 45.58, 'L15': 46.30, 'L16': 46.90, 'L17a': 49.36,
     'L17c': 50.93,    # his beads on "are read"
     'L17b': 51.45,    # the English forms inside "another"
     'L19b': 55.00,
@@ -51,17 +53,21 @@ SWITCH_AT = {          # revision 6
     'L22b': 63.70,
     'L22c': 64.51,    # "the token stream"
     'L23b': 70.05,    # above the deck top
+    'L25f': 75.35,    # the tide drawing back
     'L25b': 75.85,    # "multiplied"
+    'L25h': 77.40,
     'L25d': 79.36,    # "cognitive"
-    'L25c': 81.00,
+    'L25g': 80.90,
+    'L25c': 81.90,
     'L25e': 82.79,    # "cognitive power"
     'L26a': 83.61,    # the rewind starts after "power"
     'L26c': 84.00,
     'L26': 84.75,     # the film clears
     'L26b': 85.20,    # the one thread left
-    'L29a': 93.00,
-    'L29c': 94.30,
-    'L29b': 95.40,    # the board enters on "language"
+    'L29e': 93.00,
+    'L29a': 93.90,
+    'L29c': 95.20,
+    'L29b': 96.40,    # the board at recognition size
     'L30b': 99.13,    # "cup" on "next word"
     'L31c': 103.95,   # the stacks on "a new architecture"
     'L31': 104.79,    # the glint on "around attention"
@@ -69,6 +75,9 @@ SWITCH_AT = {          # revision 6
     'L34c': 117.90,
     'L34b': 119.00,
     'L35b': 122.80,   # the sheet spreads east
+    'L35c': 123.25,
+    'L36c': 124.45,
+    'L36': 125.05,
     'L36b': 125.30,   # the swell
     'L38': 135.77,    # "live through it"
     'L40c': 140.80,

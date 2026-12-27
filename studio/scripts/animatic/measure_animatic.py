@@ -1,4 +1,4 @@
-"""Measured checks for the animatic v3 (run after build_animatic.py --render).
+"""Measured checks for the animatic v4 (run after build_animatic.py --render).
 
 python3 measure_animatic.py            -> prints every check and writes 03-animatic/measurements.json
 
@@ -114,7 +114,7 @@ def grid_stillness():
         med = float(np.median(np.r_[step[lo:i], step[i+1:hi]])) if hi-lo > 1 else 0.0
         if step[i] > 6 and step[i] > 2.5*max(med, 0.5) and share[i] > 0.30 and ts[i] < 144.3:
             jumps.append((round(float(ts[i]), 2), round(float(step[i]), 1), round(float(med), 1), round(float(share[i])*100)))
-    np.savez(os.path.join(D, 'logs', 'grid_v3.npz'), R=R)
+    np.savez(os.path.join(D, 'logs', 'grid_v4.npz'), R=R)
     per_line = []
     for (n, s_, e, txt) in v8_times.lines():
         m = (R[:, 0] >= s_-0.3) & (R[:, 0] <= e+0.3)
@@ -152,11 +152,15 @@ def load_logs(kind='measures'):
     rows (the same world, measured with the final measuring code), falling back to the frame logs"""
     rows = []
     if kind == 'measures':
-        for p in glob.glob(os.path.join(D, 'logs', 'measures_v3_*.json')):
+        for p in glob.glob(os.path.join(D, 'logs', 'measures_v4_*.json')):
             rows += json.load(open(p))
     if not rows:
-        for p in glob.glob(os.path.join(FR, 'log_part*_of4_*.json')):
-            rows += json.load(open(p))
+        last = {}
+        for p in sorted(glob.glob(os.path.join(FR, 'log_part*_of*_*.jsonl')), key=os.path.getmtime):
+            for ln in open(p):
+                r = json.loads(ln)
+                last[r['frame']] = r                       # the frame's latest drawing
+        rows = list(last.values())
     rows.sort(key=lambda r: r['t'])
     return rows
 
@@ -233,7 +237,7 @@ def otsu_ratio(Y):
 
 
 def contrast(rows):
-    want = ['hero line', 'hamburger', 'strip', 'her answer', 'room ', 'Spanish', 'paper title', 'board:', 'message', 'river']
+    want = ['hero line', 'hamburger', 'strip', 'her answer', 'room ', 'Spanish', 'paper title', 'board:', 'message', 'river']   # every must-read text, its whole read
     out = {}
     for r in rows:
         p = os.path.join(FR, f"f_{r['frame']:05d}.jpg")

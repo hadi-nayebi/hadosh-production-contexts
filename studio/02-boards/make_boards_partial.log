@@ -1,0 +1,21 @@
+00:02.773  blend            | Read blend: "/home/claude/q4/wt/studio/02-boards/boards.blend"
+00:20.629  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).
+EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).
+EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).
+00:26.514  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L25d.jpg'
+L25d: build 8.1 s, render 5.9 s, 35648 strokes
+    rain threads drawn: 0 (brightness 1.00)
+00:37.690  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L35b.jpg'
+L35b: build 6.7 s, render 4.4 s, 11136 strokes
+    rain threads drawn: 8 (brightness 1.00)
+00:51.901  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L35c.jpg'
+L35c: build 9.2 s, render 5.0 s, 14196 strokes
+    rain threads drawn: 25 (brightness 1.00)
+01:04.097  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L36c.jpg'
+L36c: build 7.6 s, render 4.6 s, 11650 strokes
+    rain threads drawn: 14 (brightness 1.00)
+01:17.539  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L36.jpg'
+L36: build 8.6 s, render 4.8 s, 12211 strokes
+    rain threads drawn: 9 (brightness 1.00)
+Info: Saved as "boards.blend"
