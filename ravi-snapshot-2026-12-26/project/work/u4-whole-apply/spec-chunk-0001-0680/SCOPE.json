@@ -1,0 +1,92 @@
+{
+ "range": [
+  1,
+  680
+ ],
+ "kept_map_arrows": [
+  "galleon",
+  "yacht",
+  "runabout",
+  "canoe",
+  "kayak",
+  "coracle",
+  "longship",
+  "trireme",
+  "carrack",
+  "hovercraft",
+  "houseboat",
+  "speedboat",
+  "cutter"
+ ],
+ "skipped": [],
+ "unbuilt": {},
+ "unbuilt_materials": {},
+ "owned_rows_dropped": [],
+ "owned_rows_by_file": {},
+ "post_build_rows": [
+  {
+   "row": "camera.proof.worst_px",
+   "why": "roundtrip writes it after the build (worst projected camera error)"
+  },
+  {
+   "row": "u4-hide-render.intended_diff_frames",
+   "why": "roundtrip writes it after the build (compare output)"
+  }
+ ],
+ "proof": "walk of every scoped file: 0 strings name an unbuilt object",
+ "spec_dir": "/home/hatch/workspace/projects/section-zero-blender/work/u4-whole-apply/spec-copy",
+ "inputs": {
+  "INDEX.json": "9141c6cbc8f92ffbc96cd8f316573a9ad1da38dfca708e6953b8794684a33527",
+  "anim.json": "2096569a25165222573d402ec26a7f524fffdc51ef3c683ca0ed85b75bfeaddd",
+  "arrows.json": "06538edc996aa447733175b7323f7fc90b4250352a18003d9b3ff375ae753c93",
+  "assets.json": "be4e46d93648cf076247574f86404813624c6e3aa3fb0edd73f684bee4d576c9",
+  "boats_map.json": "f553cd8433ea0a7bcdec7ed933de2bb618cb8b3e0c7c81af1b0af62d1c81b7e6",
+  "camera.json": "60d31b11aebdd1c741c10c738023a87438b01466e5632a3f5c5add81e3e6df61",
+  "dictionary_rig.json": "bd5bdb9fc6238df00c681d23ab087f3b1e41601f60122b16a19de7b6a38f5ed6",
+  "fades.json": "43d1a5348e782ac18b45b0f6e4a04c9ed56991e160681ad6ebf164b8394fbfa2",
+  "intended-differences.json": "c389278e084a07dbf34878c8efc10d89e37f843c2060819e7112b1735a2bb63c",
+  "layout.json": "305e1cdabe47e9806ec11abbc7f029be4f4e790cca60883ee7ada80bd6bb7643",
+  "leaders.json": "44e004adbec2be58be902b78d093d6779f7db3c623add4487c13202d51504619",
+  "look.json": "b318860ef1565044300caee673444ba39ee674eafb028ff1ef3b20d6189d251e",
+  "photo.json": "d3fdb55f046403a1aff3e3e3f6120910283d403e227da6b640db88e36f9812db",
+  "render.json": "afa80fa87c284d8518e03993eeaca849dff8acad1a3e11c8ed93fd4816b9b99d",
+  "sets.json": "3252cd4d11a0d8b9c1026723698c7728d916ed9d458615757fbaaba6aedcdd08",
+  "sound.json": "ea163011df275e4b1a9e1428feaeb9458e63e81783b4964593651d65d0063721",
+  "u4-hide-render.json": "31f4e788e3e1ae8f28cef4344d923b5b45049702e4ecf599924404f0592d1194"
+ },
+ "scoped_inputs": {
+  "INDEX.json": "9141c6cbc8f92ffbc96cd8f316573a9ad1da38dfca708e6953b8794684a33527",
+  "anim.json": "2096569a25165222573d402ec26a7f524fffdc51ef3c683ca0ed85b75bfeaddd",
+  "arrows.json": "06538edc996aa447733175b7323f7fc90b4250352a18003d9b3ff375ae753c93",
+  "assets.json": "be4e46d93648cf076247574f86404813624c6e3aa3fb0edd73f684bee4d576c9",
+  "boats_map.json": "f553cd8433ea0a7bcdec7ed933de2bb618cb8b3e0c7c81af1b0af62d1c81b7e6",
+  "camera.json": "60d31b11aebdd1c741c10c738023a87438b01466e5632a3f5c5add81e3e6df61",
+  "dictionary_rig.json": "bd5bdb9fc6238df00c681d23ab087f3b1e41601f60122b16a19de7b6a38f5ed6",
+  "fades.json": "43d1a5348e782ac18b45b0f6e4a04c9ed56991e160681ad6ebf164b8394fbfa2",
+  "intended-differences.json": "c389278e084a07dbf34878c8efc10d89e37f843c2060819e7112b1735a2bb63c",
+  "layout.json": "305e1cdabe47e9806ec11abbc7f029be4f4e790cca60883ee7ada80bd6bb7643",
+  "leaders.json": "44e004adbec2be58be902b78d093d6779f7db3c623add4487c13202d51504619",
+  "look.json": "b318860ef1565044300caee673444ba39ee674eafb028ff1ef3b20d6189d251e",
+  "photo.json": "d3fdb55f046403a1aff3e3e3f6120910283d403e227da6b640db88e36f9812db",
+  "render.json": "afa80fa87c284d8518e03993eeaca849dff8acad1a3e11c8ed93fd4816b9b99d",
+  "sets.json": "3252cd4d11a0d8b9c1026723698c7728d916ed9d458615757fbaaba6aedcdd08",
+  "sound.json": "ea163011df275e4b1a9e1428feaeb9458e63e81783b4964593651d65d0063721",
+  "u4-hide-render.json": "31f4e788e3e1ae8f28cef4344d923b5b45049702e4ecf599924404f0592d1194"
+ },
+ "dump": {
+  "dir": "/home/hatch/workspace/projects/section-zero-blender/work/u4-whole-apply/dump",
+  "label": "v3",
+  "source": "/home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v3.blend",
+  "sha256": "e6ecc3aafe98557c0d0aa69472a14cc98b487729cd687cd3354fb0f38dc24901",
+  "rule": "present & finite & max world column length > 0.001",
+  "pres_sha256": "7e4ea67184e1c7444a1b18fddd3cf72e96e8cadfdfe282a62d50fd01a1b4cab5",
+  "late_unknown": {
+   "B001 | LLM#2": 1865,
+   "B007 | Google#2": 1865,
+   "Echo | opening#2": 1865,
+   "Echo | fork#2": 1865,
+   "Echo | fork.001#2": 1865,
+   "Echo | junction#2": 1865
+  }
+ }
+}
