@@ -1,0 +1,35 @@
+settled tip z per boat (v3 f613): {'galleon': 1.686, 'yacht': 1.55, 'runabout': 1.03, 'canoe': 1.618, 'kayak': 1.901, 'coracle': 1.184, 'longship': 2.384, 'trireme': 1.06, 'carrack': 2.096, 'hovercraft': 1.27, 'houseboat': 0.822, 'speedboat': 2.333, 'cutter': 0.956}
+BASE houseboat: worst settled -21.7 moving -20.9 margin 14.0
+BASE speedboat: worst settled -4.7 moving -13.1 margin 87.3
+BASE gate G11 FAIL card clearance: 13 covers x 26 points, 325 pairs judged; FAIL 12 failing pairs: Rim | houseboat vs Head | galleon settled -16.4 px at f581, moving overlap -20.9 px at f293; Rim | houseboat vs Head | canoe moving overlap -17.2 px at f161; Rim | houseboat vs Head | kayak moving overlap -19.0 px at f162; Rim | houseboat vs Head | longship moving overlap -19.8 px at f161; Rim | houseboat vs Head | trireme settled -21.7 px at f613, moving overlap -4.3 px at f165; Rim | houseboat vs Head | carrack settled -21.6 px at f602, moving overlap -13.4 px at f292; Rim | houseboat vs Head | houseboat moving overlap -10.4 px at f154; Rim | houseboat vs Head | speedboat moving overlap -9.9 px at f154; Rim | speedboat vs Map pin | galleon settled -1.8 px at f215, moving overlap -2.3 px at f221; Rim | speedboat vs Map pin | houseboat settled 4.1 px at f25; Rim | speedboat vs Map pin | hovercraft settled 1.3 px at f190, moving overlap -13.1 px at f58; Rim | speedboat vs Map pin | yacht settled -4.7 px at f187, moving overlap -8.7 px at f154; moving-clearance flags 1: Rim | houseboat vs Head | cutter 3.6 px at f154 while moving
+search houseboat step 0.02: |off| 0.020 off (0.000,-0.020) settled 11.3 moving 32.7 margin 11.0
+search houseboat step 0.005: |off| 0.015 off (0.000,-0.015) settled 10.6 moving 32.8 margin 11.8
+search houseboat step 0.001: |off| 0.011 off (0.000,-0.011) settled 10.0 moving 32.8 margin 12.4
+search speedboat step 0.02: |off| 0.242 off (0.220,-0.100) settled 12.9 moving 10.8 margin 73.6
+search speedboat step 0.005: |off| 0.233 off (0.210,-0.100) settled 10.2 moving 10.0 margin 73.6
+search speedboat step 0.001: |off| 0.231 off (0.211,-0.093) settled 10.0 moving 8.9 margin 74.7
+offsets {'houseboat': (0.0, -0.011), 'speedboat': (0.211, -0.093)}
+card | point | settled before -> after | moving before -> after
+DESIGN houseboat: worst settled 10.0 moving 32.8 margin 12.4
+houseboat | Head | canoe | 63.4@f148 -> 64.4@f97 | -17.2@f161 -> 79.8@f208
+houseboat | Head | carrack | -21.6@f602 -> 81.7@f250 | -13.4@f292 -> 81.7@f219
+houseboat | Head | galleon | -16.4@f581 -> 82.6@f250 | -20.9@f293 -> 82.6@f234
+houseboat | Head | houseboat | 9.6@f148 -> 10.0@f97 | -10.4@f154 -> 56.3@f208
+houseboat | Head | kayak | 65.9@f148 -> 67.0@f97 | -19.0@f162 -> 80.9@f208
+houseboat | Head | longship | 39.1@f613 -> 61.1@f97 | -19.8@f161 -> 78.4@f208
+houseboat | Head | speedboat | 18.7@f148 -> 19.2@f97 | -9.9@f154 -> 60.2@f208
+houseboat | Head | trireme | -21.7@f613 -> 73.7@f97 | -4.3@f165 -> 83.8@f208
+DESIGN speedboat: worst settled 10.0 moving 8.9 margin 74.7
+speedboat | Map pin | galleon | -1.8@f215 -> 60.1@f215 | -2.3@f221 -> 59.1@f223
+speedboat | Map pin | houseboat | 4.1@f25 -> 59.8@f25 | 5.6@f24 -> 61.5@f24
+speedboat | Map pin | hovercraft | 1.3@f190 -> 26.2@f26 | -13.1@f58 -> 8.9@f55
+speedboat | Map pin | yacht | -4.7@f187 -> 10.0@f215 | -8.7@f154 -> 10.0@f217
+failing pairs tabled 12
+DESIGN gate G11 PASS card clearance: 13 covers x 26 points, 325 pairs judged; clear
+DESIGN flags []
+census changed objects ['Glaze | houseboat', 'Glaze | speedboat', 'Head | canoe', 'Head | carrack', 'Head | coracle', 'Head | cutter', 'Head | galleon', 'Head | houseboat', 'Head | hovercraft', 'Head | kayak', 'Head | longship', 'Head | runabout', 'Head | speedboat', 'Head | trireme', 'Head | yacht', 'Rim | houseboat', 'Rim | speedboat', 'Word | houseboat', 'Word | speedboat']
+census changed count 19
+KNOWN-BAD rise-no-card-offset: G11 FAIL failing 5: ['Rim | speedboat vs Map pin | galleon', 'Rim | speedboat vs Map pin | houseboat', 'Rim | speedboat vs Map pin | hovercraft', 'Rim | speedboat vs Map pin | yacht', 'Rim | speedboat vs Head | yacht']
+KNOWN-BAD card-offset-no-rise: G11 FAIL failing 8: ['Rim | houseboat vs Head | galleon', 'Rim | houseboat vs Head | canoe', 'Rim | houseboat vs Head | kayak', 'Rim | houseboat vs Head | longship', 'Rim | houseboat vs Head | trireme', 'Rim | houseboat vs Head | carrack', 'Rim | houseboat vs Head | houseboat', 'Rim | houseboat vs Head | speedboat']
+KNOWN-BAD half-card-offset: G11 FAIL failing 2: ['Rim | speedboat vs Map pin | hovercraft', 'Rim | speedboat vs Map pin | yacht']
+PROVE OK offsets {'houseboat': (0.0, -0.011), 'speedboat': (0.211, -0.093)}
