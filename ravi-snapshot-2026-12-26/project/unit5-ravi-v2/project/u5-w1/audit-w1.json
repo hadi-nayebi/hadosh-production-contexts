@@ -1,0 +1,386 @@
+{
+ "frames": [
+  1,
+  3236
+ ],
+ "checks": [
+  {
+   "code": "G1",
+   "ok": true,
+   "msg": "Origin grid f186-334 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 4.10e-09"
+  },
+  {
+   "code": "G2",
+   "ok": true,
+   "msg": "Origin grid f186-334 axes 90 deg: worst 0.000 deg off"
+  },
+  {
+   "code": "G3",
+   "ok": true,
+   "msg": "Origin grid f186-334 centre to O: 4.59e-10 u, 0.00 px max"
+  },
+  {
+   "code": "G6",
+   "ok": true,
+   "msg": "Origin grid f186-334 grid-caused step max 0.000 px, 0.0000 deg at f330"
+  },
+  {
+   "code": "G1",
+   "ok": true,
+   "msg": "Origin grid f748-880 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 4.10e-09"
+  },
+  {
+   "code": "G2",
+   "ok": true,
+   "msg": "Origin grid f748-880 axes 90 deg: worst 0.000 deg off"
+  },
+  {
+   "code": "G3",
+   "ok": true,
+   "msg": "Origin grid f748-880 centre to O: 4.59e-10 u, 0.00 px max"
+  },
+  {
+   "code": "G6",
+   "ok": true,
+   "msg": "Origin grid f748-880 grid-caused step max 0.000 px, 0.0000 deg at f759"
+  },
+  {
+   "code": "G1",
+   "ok": true,
+   "msg": "Origin grid f1744-2019 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 1.55e-09"
+  },
+  {
+   "code": "G2",
+   "ok": true,
+   "msg": "Origin grid f1744-2019 axes 90 deg: worst 0.000 deg off"
+  },
+  {
+   "code": "G3",
+   "ok": true,
+   "msg": "Origin grid f1744-2019 centre to O: 4.59e-10 u, 0.00 px max"
+  },
+  {
+   "code": "G6",
+   "ok": true,
+   "msg": "Origin grid f1744-2019 grid-caused step max 0.000 px, 0.0000 deg at f1762"
+  },
+  {
+   "code": "G1",
+   "ok": true,
+   "msg": "Origin grid f3075-3236 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 4.10e-09"
+  },
+  {
+   "code": "G2",
+   "ok": true,
+   "msg": "Origin grid f3075-3236 axes 90 deg: worst 0.000 deg off"
+  },
+  {
+   "code": "G3",
+   "ok": true,
+   "msg": "Origin grid f3075-3236 centre to O: 4.59e-10 u, 0.00 px max"
+  },
+  {
+   "code": "G6",
+   "ok": true,
+   "msg": "Origin grid f3075-3236 grid-caused step max 0.000 px, 0.0000 deg at f3086"
+  },
+  {
+   "code": "G1",
+   "ok": true,
+   "msg": "Common grid f1354-1651 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 2.51e-08"
+  },
+  {
+   "code": "G2",
+   "ok": true,
+   "msg": "Common grid f1354-1651 axes 90 deg: worst 0.000 deg off"
+  },
+  {
+   "code": "G4",
+   "ok": true,
+   "msg": "Common grid f1354-1651 on-screen: AX0 total 0.00 range 0.00 maxstep 0.000@f1375 visible-span 4.83; AX1 total 0.00 range 0.00 maxstep 0.000@f1369 visible-span 4.19; edge-on min 58.0@f1651"
+  },
+  {
+   "code": "G6",
+   "ok": true,
+   "msg": "Common grid f1354-1651 grid-caused step max 0.000 px, 0.0000 deg at f1369"
+  },
+  {
+   "code": "G1",
+   "ok": true,
+   "msg": "Common grid f1980-2225 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 2.51e-08"
+  },
+  {
+   "code": "G2",
+   "ok": true,
+   "msg": "Common grid f1980-2225 axes 90 deg: worst 0.000 deg off"
+  },
+  {
+   "code": "G4",
+   "ok": true,
+   "msg": "Common grid f1980-2225 on-screen: AX0 total 0.00 range 0.00 maxstep 0.000@f2001 visible-span 4.97; AX1 total 0.00 range 0.00 maxstep 0.000@f1995 visible-span 4.28; edge-on min 17.6@f1980"
+  },
+  {
+   "code": "G6",
+   "ok": true,
+   "msg": "Common grid f1980-2225 grid-caused step max 0.000 px, 0.0000 deg at f1995"
+  },
+  {
+   "code": "G1",
+   "ok": true,
+   "msg": "Common grid f2972-3123 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 2.51e-08"
+  },
+  {
+   "code": "G2",
+   "ok": true,
+   "msg": "Common grid f2972-3123 axes 90 deg: worst 0.000 deg off"
+  },
+  {
+   "code": "G4",
+   "ok": true,
+   "msg": "Common grid f2972-3123 on-screen: AX0 total 5.73 range 5.73 maxstep 0.330@f3123 visible-span 4.92; AX1 total 4.57 range 4.57 maxstep 0.242@f3123 visible-span 4.30; edge-on min 17.8@f3123"
+  },
+  {
+   "code": "G6",
+   "ok": true,
+   "msg": "Common grid f2972-3123 grid-caused step max 0.000 px, 0.0000 deg at f2987"
+  },
+  {
+   "code": "G5",
+   "ok": true,
+   "msg": "grids together on 89 frames: worst axis mismatch 0.000 deg at f1987 Origin grid f1744-2019 vs Common grid f1980-2225"
+  }
+ ],
+ "events": [
+  {
+   "name": "Origin grid f186-334",
+   "prefix": "Origin grid",
+   "role": "local",
+   "frames": [
+    186,
+    334
+   ],
+   "origin": [
+    3.7927021980285645,
+    2.22424054145813,
+    1.0269718170166016
+   ],
+   "L": 0.0404384487838788,
+   "edge_on_min": 15.08,
+   "edge_on_min_f": 334,
+   "ref": "O"
+  },
+  {
+   "name": "Origin grid f748-880",
+   "prefix": "Origin grid",
+   "role": "local",
+   "frames": [
+    748,
+    880
+   ],
+   "origin": [
+    3.7927021980285645,
+    2.22424054145813,
+    1.0269718170166016
+   ],
+   "L": 0.0404384487838788,
+   "edge_on_min": 15.17,
+   "edge_on_min_f": 748,
+   "ref": "O"
+  },
+  {
+   "name": "Origin grid f1744-2019",
+   "prefix": "Origin grid",
+   "role": "local",
+   "frames": [
+    1744,
+    2019
+   ],
+   "origin": [
+    3.7927021980285645,
+    2.22424054145813,
+    1.0269718170166016
+   ],
+   "L": 0.017186246112485874,
+   "edge_on_min": 70.66,
+   "edge_on_min_f": 2019,
+   "ref": "O"
+  },
+  {
+   "name": "Origin grid f3075-3236",
+   "prefix": "Origin grid",
+   "role": "local",
+   "frames": [
+    3075,
+    3236
+   ],
+   "origin": [
+    3.7927021980285645,
+    2.22424054145813,
+    1.0269718170166016
+   ],
+   "L": 0.0404384487838788,
+   "edge_on_min": 9.54,
+   "edge_on_min_f": 3236,
+   "ref": "O"
+  },
+  {
+   "name": "Common grid f1354-1651",
+   "prefix": "Common grid",
+   "role": "distant",
+   "frames": [
+    1354,
+    1651
+   ],
+   "origin": [
+    3.9355292320251465,
+    2.8961894512176514,
+    1.785004734992981
+   ],
+   "L": 0.30690030948538655,
+   "edge_on_min": 58.05,
+   "edge_on_min_f": 1651,
+   "AX0": {
+    "total": 0.0,
+    "range": 0.0,
+    "maxstep": 0.0,
+    "maxstep_f": 1375,
+    "visible_span": 4.833
+   },
+   "AX1": {
+    "total": 0.0,
+    "range": 0.0,
+    "maxstep": 0.0,
+    "maxstep_f": 1369,
+    "visible_span": 4.189
+   }
+  },
+  {
+   "name": "Common grid f1980-2225",
+   "prefix": "Common grid",
+   "role": "distant",
+   "frames": [
+    1980,
+    2225
+   ],
+   "origin": [
+    3.9355292320251465,
+    2.8961894512176514,
+    1.785004734992981
+   ],
+   "L": 0.30690030948538655,
+   "edge_on_min": 17.61,
+   "edge_on_min_f": 1980,
+   "AX0": {
+    "total": 0.0,
+    "range": 0.0,
+    "maxstep": 0.0,
+    "maxstep_f": 2001,
+    "visible_span": 4.968
+   },
+   "AX1": {
+    "total": 0.0,
+    "range": 0.0,
+    "maxstep": 0.0,
+    "maxstep_f": 1995,
+    "visible_span": 4.275
+   }
+  },
+  {
+   "name": "Common grid f2972-3123",
+   "prefix": "Common grid",
+   "role": "distant",
+   "frames": [
+    2972,
+    3123
+   ],
+   "origin": [
+    3.9355292320251465,
+    2.8961894512176514,
+    1.785004734992981
+   ],
+   "L": 0.30690030948538655,
+   "edge_on_min": 17.83,
+   "edge_on_min_f": 3123,
+   "AX0": {
+    "total": 5.731,
+    "range": 5.731,
+    "maxstep": 0.33,
+    "maxstep_f": 3123,
+    "visible_span": 4.922
+   },
+   "AX1": {
+    "total": 4.57,
+    "range": 4.57,
+    "maxstep": 0.242,
+    "maxstep_f": 3123,
+    "visible_span": 4.298
+   }
+  }
+ ],
+ "world": [
+  {
+   "name": "Axis pill history",
+   "text": true,
+   "moving_pairs": 24,
+   "pinned_pairs": 0,
+   "billboard_pairs": 24,
+   "verdict": "OK-text (faces camera)"
+  },
+  {
+   "name": "Axis pill size",
+   "text": true,
+   "moving_pairs": 27,
+   "pinned_pairs": 0,
+   "billboard_pairs": 27,
+   "verdict": "OK-text (faces camera)"
+  },
+  {
+   "name": "Axis pill speed",
+   "text": true,
+   "moving_pairs": 26,
+   "pinned_pairs": 0,
+   "billboard_pairs": 26,
+   "verdict": "OK-text (faces camera)"
+  },
+  {
+   "name": "Axis word history",
+   "text": true,
+   "moving_pairs": 24,
+   "pinned_pairs": 0,
+   "billboard_pairs": 24,
+   "verdict": "OK-text (faces camera)"
+  },
+  {
+   "name": "Axis word size",
+   "text": true,
+   "moving_pairs": 27,
+   "pinned_pairs": 0,
+   "billboard_pairs": 27,
+   "verdict": "OK-text (faces camera)"
+  },
+  {
+   "name": "Axis word speed",
+   "text": true,
+   "moving_pairs": 26,
+   "pinned_pairs": 0,
+   "billboard_pairs": 26,
+   "verdict": "OK-text (faces camera)"
+  }
+ ],
+ "flags": [],
+ "result": "PASS",
+ "failed": [],
+ "options": {
+  "preset": "u5",
+  "refs": {
+   "O": [
+    3.792702198,
+    2.224240541,
+    1.026971817
+   ]
+  },
+  "free": [],
+  "eval": "fcurve",
+  "source": "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/project/Direction-05-Ravi-v7-w1.blend"
+ }
+}

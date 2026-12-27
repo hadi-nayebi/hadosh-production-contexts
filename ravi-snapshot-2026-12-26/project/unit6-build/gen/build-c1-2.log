@@ -1,0 +1,45 @@
+stage lock_wait_start 2026-12-26T20:51:18+00:00
+stage lock_acquired 2026-12-26T20:51:18+00:00
+BUILD CHUNK SCOPE 1 702 skipped 0 rows; scoped spec /home/hatch/workspace/projects/section-zero-blender/unit6-build/spec-chunk-0001-0702
+CI REPORT (does not block): 56 report-tier check(s) not PASS: archive-report, audit-admission-film-use, auditor-dailies-rule, blender-detect, census-evidence, chat-scan, chunk-stills, claim-dims, code-done-evidence, code-done-review-entry, constraint, corrective-wait-unblock, dailies-trigger, daily-feeds-constraint, dash-panels-agree, dash-problem-stale, dashboard-atomic-png, dead-worker-held-state, debt-duplicate, drawn-opacity, drift, estimate-rebase, finished-at-on-done, focus, future-timestamp-gate, hadi-wait-blocker, headline-watchable, judged-dimensions, known-bad-shapes, lanes, long-job-split, look-census, method-panel, overrun-cause-on-done, prose-count-evidence, ready-count, redo-chain, render-policy, review-spelling-evidence, rework-gate, roles, roles-fix, rules-0155, skill-render-policy, skills-panel-match, skills-table-r2, staging-imports, started-kind-gate, strip-counter, throughput, throughput-first-round, timestamp-order-gate, under-review-cap, verdict-per-job, verdict-rereview, wrangler-draft - file a job
+BUILD CI (information only, does not block) False film check not PASS: builder-preflight FAIL, qa-join-music NOT RUN, u2-cam-rig FAIL, arrow-logic FAIL
+BUILD SELFTEST checks (information only, does not block) FAIL 24/26 ['camera rig vs spec rail/channels', 'owner resolution: every anim owner in an animated group = one editable object, every builder-resolved name = one ID in its library census']
+BUILD L0 render ok 1 2323
+BUILD L1 sets: no set library declared (MF16: Unit 6 is all computer space, no workshop set, NO LANGUAGE MODELS sign)
+BUILD L1 sets ok: static None movers [] rigged False
+BUILD L2 assets ok 15 groups; procedural 0 ; animated root U6 | props
+BUILD L3 desk words omitted by spec decision
+BUILD L2c arrow materials: declared 0 already in shot 0 linked 0
+BUILD L2c arrows ok: hubs {'Hub | local': [3.935529232, 2.896189451, 1.785004735]} arrows 0 leaders 0
+BUILD L4 static values proven in their libraries (not editable in the shot): 0
+BUILD L4 anim ok 541 channels
+BUILD L4b hide ok: keyed 136 carriers; driven in asset 0 ; dropped (replaced) 0
+BUILD L5 look ok 0 params (keys on view-layer props read by Attribute nodes)
+BUILD L6 camera rig ok
+BUILD L6b rigs ok []
+BUILD L6d camera children ok [] arrow children []
+BUILD L6c grid ok: Origin grid | Grid • local 1 on Hub | local [1-1916] z_axis True
+BUILD L7 sound ok 0 strips
+BUILD VERIFY camera rig max pos err 1.02e-06 max rot err 1.82e-06 rad
+BUILD VERIFY composition bad 0 missing 0 [] []
+BUILD VERIFY pencil: no pencil rig declared in spec, skipped
+BUILD VERIFY dash: no ink-dash entry declared in spec, skipped
+BUILD VERIFY hide_render bad 0 [] listing {1: 136, 581: 61, 1162: 44, 1743: 138, 2323: 138}
+BUILD VERIFY fades: no fades layer, skipped
+BUILD VERIFY arrows layer: 0 arrows at f2323, problems 1 ['arrows: no built objects (empty evidence)']
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/build_unit.py", line 1021, in <module>
+    main()
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/build_unit.py", line 1009, in main
+    v['arrows_layer'] = AL.verify_layer(bpy, sc, ap, log)   # KIT-WIRE-ARROW-LAYER
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/arrow_layer.py", line 1929, in verify_layer
+    assert not bad, ('arrows layer differs from plan', bad)
+           ^^^^^^^
+AssertionError: ('arrows layer differs from plan', ['arrows: no built objects (empty evidence)'])
+
+Error: script failed, file: 'kit/build_unit.py', exiting.
+
+Blender quit
+stage build_rc=1 2026-12-26T20:53:13+00:00

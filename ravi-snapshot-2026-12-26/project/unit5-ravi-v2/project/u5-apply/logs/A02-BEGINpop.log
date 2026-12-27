@@ -1,0 +1,9 @@
+SLOT_ACQUIRED 2026-12-24 21:20:21 queue_s=0.0
+A02 REPORT {"frames_rekeyed": 168, "span": [1743, 2084], "skipped_old_hidden": 206, "skipped_frames": [1552, 1553, 1554, 1555, 1556, 1557, 1558, 1559, 1560, 1561, 1562, 1563, 1564, 1565, 1566, 1567, 1568, 1569, 1570, 1571], "spans_v7": {"in": [1743, 1784], "out": [1959, 2084]}, "old_vs_new_u_max": 0.7897452722464928, "old_vs_new_u_mean": 0.20876722028068612, "FAR_O_length": 1.0229999201917082, "worst_common_end_err": 4.915124923727108e-07, "worst_head_deg": 0.0, "J_camrel_spread": 1.0127439498901367, "clock_note": "joint clock = default map (arcs/heads); Common run + hearth share it since A00c; residual prefix gap f1593-1742 = 0.00 old frames"}
+Info: Saved "s2-A02.blend"
+A02 SAVED unit5-ravi-v2/project/u5-apply/s2-A02.blend
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/project/u5-apply/s1-A01.blend"
+
+Blender quit
+WORK_S 41.3 rc=0

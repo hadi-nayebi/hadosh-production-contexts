@@ -1,0 +1,289 @@
+SCENE frames 1 3236 objects 22528 cam Camera • continuous
+'Axis pill size' type=MESH parent=None body='' vis=[(716, 864)] maskvis=[(717, 858)]
+   f720 loc=[3.7725, 2.073, 0.8633] scale=[0.00025, 0.00025, 0.00025] alpha=0.714
+   f748 loc=[3.8029, 2.0644, 0.8959] scale=[0.00024, 0.00024, 0.00024] alpha=1.000
+   f800 loc=[3.8335, 2.0659, 0.9425] scale=[0.00024, 0.00024, 0.00024] alpha=1.000
+   f862 loc=[3.8316, 2.0671, 0.9404] scale=[0.00024, 0.00024, 0.00024] alpha=0.018
+'Axis pill speed' type=MESH parent=None body='' vis=[(380, 540), (722, 864)] maskvis=[(381, 538), (722, 858)]
+   f748 loc=[3.7933, 2.0612, 0.8993] scale=[0.00038, 0.00038, 0.00038] alpha=1.000
+   f800 loc=[3.8226, 2.0619, 0.9455] scale=[0.00038, 0.00038, 0.00038] alpha=1.000
+   f862 loc=[3.8208, 2.0632, 0.9435] scale=[0.00038, 0.00038, 0.00038] alpha=0.018
+'Axis size + 5' type=MESH parent=None body='' vis=[(710, 975)] maskvis=[(710, 967)]
+   f720 loc=[3.8107, 2.2204, 1.027] scale=[0.0002, 0.0002, 0.00216] alpha=0.854
+   f748 loc=[3.8107, 2.2204, 1.027] scale=[0.00017, 0.00017, 0.00216] alpha=0.950
+   f800 loc=[3.8107, 2.2204, 1.027] scale=[0.00015, 0.00015, 0.00216] alpha=0.950
+   f862 loc=[3.8108, 2.2203, 1.0271] scale=[0.00015, 0.00015, 0.00216] alpha=0.513
+   f880 loc=[3.8111, 2.2199, 1.0274] scale=[0.00015, 0.00015, 0.00216] alpha=0.503
+   f920 loc=[3.8123, 2.2184, 1.0286] scale=[0.00014, 0.00014, 0.00216] alpha=0.503
+   f967 loc=[3.8136, 2.2169, 1.0299] scale=[0.00014, 0.00014, 0.00216] alpha=0.066
+'Axis size + 6' type=MESH parent=None body='' vis=[(711, 975)] maskvis=[(711, 967)]
+   f720 loc=[3.8141, 2.2197, 1.027] scale=[0.0002, 0.0002, 0.00216] alpha=0.854
+   f748 loc=[3.8141, 2.2197, 1.027] scale=[0.00016, 0.00016, 0.00216] alpha=0.950
+   f800 loc=[3.8141, 2.2197, 1.027] scale=[0.00015, 0.00015, 0.00216] alpha=0.950
+   f862 loc=[3.8142, 2.2195, 1.0271] scale=[0.00015, 0.00015, 0.00216] alpha=0.513
+   f880 loc=[3.8145, 2.2191, 1.0274] scale=[0.00014, 0.00014, 0.00216] alpha=0.503
+   f920 loc=[3.8157, 2.2177, 1.0286] scale=[0.00014, 0.00014, 0.00216] alpha=0.503
+   f967 loc=[3.817, 2.2161, 1.0299] scale=[0.00014, 0.00014, 0.00216] alpha=0.066
+'Axis size + 7' type=MESH parent=None body='' vis=[(712, 975)] maskvis=[(712, 967)]
+   f720 loc=[3.8175, 2.219, 1.027] scale=[0.0002, 0.0002, 0.00216] alpha=0.854
+   f748 loc=[3.8175, 2.219, 1.027] scale=[0.00016, 0.00016, 0.00216] alpha=0.950
+   f800 loc=[3.8175, 2.219, 1.027] scale=[0.00014, 0.00014, 0.00216] alpha=0.950
+   f862 loc=[3.8176, 2.2188, 1.0271] scale=[0.00014, 0.00014, 0.00216] alpha=0.513
+   f880 loc=[3.8179, 2.2184, 1.0274] scale=[0.00014, 0.00014, 0.00216] alpha=0.503
+   f920 loc=[3.8191, 2.217, 1.0286] scale=[0.00014, 0.00014, 0.00216] alpha=0.503
+   f967 loc=[3.8204, 2.2154, 1.0299] scale=[0.00014, 0.00014, 0.00216] alpha=0.066
+'Axis size + 8' type=MESH parent=None body='' vis=[(713, 975)] maskvis=[(713, 967)]
+   f720 loc=[3.8209, 2.2183, 1.027] scale=[0.0002, 0.0002, 0.00216] alpha=0.854
+   f748 loc=[3.8209, 2.2183, 1.027] scale=[0.00016, 0.00016, 0.00216] alpha=0.950
+   f800 loc=[3.8209, 2.2183, 1.027] scale=[0.00014, 0.00014, 0.00216] alpha=0.950
+   f862 loc=[3.821, 2.2181, 1.0271] scale=[0.00014, 0.00014, 0.00216] alpha=0.513
+   f880 loc=[3.8213, 2.2177, 1.0274] scale=[0.00014, 0.00014, 0.00216] alpha=0.503
+   f920 loc=[3.8226, 2.2162, 1.0286] scale=[0.00014, 0.00014, 0.00216] alpha=0.503
+   f967 loc=[3.8239, 2.2147, 1.0299] scale=[0.00014, 0.00014, 0.00216] alpha=0.066
+'Axis size + 9' type=MESH parent=None body='' vis=[(714, 975)] maskvis=[(714, 967)]
+   f720 loc=[3.8243, 2.2175, 1.027] scale=[0.0002, 0.0002, 0.00216] alpha=0.854
+   f748 loc=[3.8243, 2.2175, 1.027] scale=[0.00016, 0.00016, 0.00216] alpha=0.950
+   f800 loc=[3.8243, 2.2175, 1.027] scale=[0.00014, 0.00014, 0.00216] alpha=0.950
+   f862 loc=[3.8244, 2.2174, 1.0271] scale=[0.00014, 0.00014, 0.00216] alpha=0.513
+   f880 loc=[3.8248, 2.217, 1.0274] scale=[0.00014, 0.00014, 0.00216] alpha=0.503
+   f920 loc=[3.826, 2.2155, 1.0286] scale=[0.00014, 0.00014, 0.00216] alpha=0.503
+   f967 loc=[3.8273, 2.214, 1.0299] scale=[0.00014, 0.00014, 0.00216] alpha=0.066
+'Axis size + 10' type=MESH parent=None body='' vis=[(715, 975)] maskvis=[(715, 967)]
+   f720 loc=[3.8277, 2.2168, 1.027] scale=[0.0002, 0.0002, 0.00216] alpha=0.854
+   f748 loc=[3.8277, 2.2168, 1.027] scale=[0.00016, 0.00016, 0.00216] alpha=0.950
+   f800 loc=[3.8277, 2.2168, 1.027] scale=[0.00014, 0.00014, 0.00216] alpha=0.950
+   f862 loc=[3.8278, 2.2167, 1.0271] scale=[0.00014, 0.00014, 0.00216] alpha=0.513
+   f880 loc=[3.8282, 2.2162, 1.0274] scale=[0.00014, 0.00014, 0.00216] alpha=0.503
+   f920 loc=[3.8294, 2.2148, 1.0286] scale=[0.00014, 0.00014, 0.00216] alpha=0.503
+   f967 loc=[3.8307, 2.2132, 1.0299] scale=[0.00014, 0.00014, 0.00216] alpha=0.066
+'Axis size + 11' type=MESH parent=None body='' vis=[(716, 975)] maskvis=[(716, 967)]
+   f720 loc=[3.8311, 2.2161, 1.027] scale=[0.0002, 0.0002, 0.00216] alpha=0.854
+   f748 loc=[3.8311, 2.2161, 1.027] scale=[0.00016, 0.00016, 0.00216] alpha=0.950
+   f800 loc=[3.8311, 2.2161, 1.027] scale=[0.00014, 0.00014, 0.00216] alpha=0.950
+   f862 loc=[3.8312, 2.2159, 1.0271] scale=[0.00014, 0.00014, 0.00216] alpha=0.513
+   f880 loc=[3.8316, 2.2155, 1.0274] scale=[0.00014, 0.00014, 0.00216] alpha=0.503
+   f920 loc=[3.8328, 2.2141, 1.0286] scale=[0.00014, 0.00014, 0.00216] alpha=0.503
+   f967 loc=[3.8341, 2.2125, 1.0299] scale=[0.00014, 0.00014, 0.00216] alpha=0.066
+'Axis size + 12' type=MESH parent=None body='' vis=[(717, 975)] maskvis=[(717, 967)]
+   f720 loc=[3.8345, 2.2154, 1.027] scale=[0.0002, 0.0002, 0.00216] alpha=0.854
+   f748 loc=[3.8345, 2.2154, 1.027] scale=[0.00016, 0.00016, 0.00216] alpha=0.950
+   f800 loc=[3.8345, 2.2154, 1.027] scale=[0.00014, 0.00014, 0.00216] alpha=0.950
+   f862 loc=[3.8346, 2.2152, 1.0271] scale=[0.00014, 0.00014, 0.00216] alpha=0.513
+   f880 loc=[3.835, 2.2148, 1.0274] scale=[0.00014, 0.00014, 0.00216] alpha=0.503
+   f920 loc=[3.8362, 2.2133, 1.0286] scale=[0.00014, 0.00014, 0.00216] alpha=0.503
+   f967 loc=[3.8375, 2.2118, 1.0299] scale=[0.00014, 0.00014, 0.00216] alpha=0.066
+'Axis size + 13' type=MESH parent=None body='' vis=[(718, 975)] maskvis=[(718, 967)]
+   f720 loc=[3.8379, 2.2146, 1.027] scale=[0.0002, 0.0002, 0.00216] alpha=0.854
+   f748 loc=[3.8379, 2.2146, 1.027] scale=[0.00016, 0.00016, 0.00216] alpha=0.950
+   f800 loc=[3.8379, 2.2146, 1.027] scale=[0.00014, 0.00014, 0.00216] alpha=0.950
+   f862 loc=[3.838, 2.2145, 1.0271] scale=[0.00014, 0.00014, 0.00216] alpha=0.513
+   f880 loc=[3.8384, 2.2141, 1.0274] scale=[0.00014, 0.00014, 0.00216] alpha=0.503
+   f920 loc=[3.8396, 2.2126, 1.0286] scale=[0.00014, 0.00014, 0.00216] alpha=0.503
+   f967 loc=[3.8409, 2.2111, 1.0299] scale=[0.00014, 0.00014, 0.00216] alpha=0.066
+'Axis speed + 6' type=MESH parent=None body='' vis=[(377, 540), (719, 975)] maskvis=[(377, 538), (719, 967)]
+   f720 loc=[3.7891, 2.2072, 1.0388] scale=[0.00019, 0.00019, 0.00208] alpha=0.596
+   f748 loc=[3.7891, 2.2072, 1.0388] scale=[0.00016, 0.00016, 0.00208] alpha=0.950
+   f800 loc=[3.7891, 2.2072, 1.0388] scale=[0.00014, 0.00014, 0.00208] alpha=0.950
+   f862 loc=[3.7892, 2.207, 1.039] scale=[0.00014, 0.00014, 0.00208] alpha=0.513
+   f880 loc=[3.7895, 2.2066, 1.0393] scale=[0.00014, 0.00014, 0.00208] alpha=0.503
+   f920 loc=[3.7907, 2.2051, 1.0405] scale=[0.00014, 0.00014, 0.00208] alpha=0.503
+   f967 loc=[3.792, 2.2036, 1.0417] scale=[0.00014, 0.00014, 0.00208] alpha=0.066
+'Axis speed + 7' type=MESH parent=None body='' vis=[(379, 540), (720, 975)] maskvis=[(379, 538), (720, 967)]
+   f720 loc=[3.7885, 2.2044, 1.0407] scale=[0.00019, 0.00019, 0.00154] alpha=0.596
+   f748 loc=[3.7885, 2.2044, 1.0407] scale=[0.00016, 0.00016, 0.00208] alpha=0.950
+   f800 loc=[3.7885, 2.2044, 1.0407] scale=[0.00014, 0.00014, 0.00208] alpha=0.950
+   f862 loc=[3.7886, 2.2043, 1.0408] scale=[0.00014, 0.00014, 0.00208] alpha=0.513
+   f880 loc=[3.789, 2.2039, 1.0412] scale=[0.00014, 0.00014, 0.00208] alpha=0.503
+   f920 loc=[3.7902, 2.2024, 1.0424] scale=[0.00014, 0.00014, 0.00208] alpha=0.503
+   f967 loc=[3.7915, 2.2009, 1.0436] scale=[0.00014, 0.00014, 0.00208] alpha=0.066
+'Axis speed + 8' type=MESH parent=None body='' vis=[(380, 540), (721, 975)] maskvis=[(380, 538), (721, 967)]
+   f748 loc=[3.7879, 2.2017, 1.0426] scale=[0.00016, 0.00016, 0.00208] alpha=0.950
+   f800 loc=[3.7879, 2.2017, 1.0426] scale=[0.00014, 0.00014, 0.00208] alpha=0.950
+   f862 loc=[3.788, 2.2016, 1.0427] scale=[0.00014, 0.00014, 0.00208] alpha=0.513
+   f880 loc=[3.7884, 2.2011, 1.0431] scale=[0.00014, 0.00014, 0.00208] alpha=0.503
+   f920 loc=[3.7896, 2.1997, 1.0442] scale=[0.00014, 0.00014, 0.00208] alpha=0.503
+   f967 loc=[3.7909, 2.1981, 1.0455] scale=[0.00014, 0.00014, 0.00208] alpha=0.066
+'Axis speed + 9' type=MESH parent=None body='' vis=[(382, 540), (723, 975)] maskvis=[(382, 538), (723, 967)]
+   f748 loc=[3.7873, 2.199, 1.0445] scale=[0.00016, 0.00016, 0.00208] alpha=0.950
+   f800 loc=[3.7873, 2.199, 1.0445] scale=[0.00014, 0.00014, 0.00208] alpha=0.950
+   f862 loc=[3.7875, 2.1988, 1.0446] scale=[0.00014, 0.00014, 0.00208] alpha=0.513
+   f880 loc=[3.7878, 2.1984, 1.045] scale=[0.00014, 0.00014, 0.00208] alpha=0.503
+   f920 loc=[3.789, 2.197, 1.0461] scale=[0.00014, 0.00014, 0.00208] alpha=0.503
+   f967 loc=[3.7903, 2.1954, 1.0474] scale=[0.00014, 0.00014, 0.00208] alpha=0.066
+'Axis speed + 10' type=MESH parent=None body='' vis=[(383, 540), (724, 975)] maskvis=[(383, 538), (724, 967)]
+   f748 loc=[3.7868, 2.1963, 1.0464] scale=[0.00016, 0.00016, 0.00208] alpha=0.950
+   f800 loc=[3.7868, 2.1963, 1.0464] scale=[0.00014, 0.00014, 0.00208] alpha=0.950
+   f862 loc=[3.7869, 2.1961, 1.0465] scale=[0.00014, 0.00014, 0.00208] alpha=0.513
+   f880 loc=[3.7872, 2.1957, 1.0469] scale=[0.00014, 0.00014, 0.00208] alpha=0.503
+   f920 loc=[3.7884, 2.1943, 1.048] scale=[0.00014, 0.00014, 0.00208] alpha=0.503
+   f967 loc=[3.7897, 2.1927, 1.0493] scale=[0.00014, 0.00014, 0.00208] alpha=0.066
+'Axis speed + 11' type=MESH parent=None body='' vis=[(385, 540), (726, 975)] maskvis=[(385, 538), (726, 967)]
+   f748 loc=[3.7862, 2.1936, 1.0483] scale=[0.00016, 0.00016, 0.00208] alpha=0.950
+   f800 loc=[3.7862, 2.1936, 1.0483] scale=[0.00014, 0.00014, 0.00208] alpha=0.950
+   f862 loc=[3.7863, 2.1934, 1.0484] scale=[0.00014, 0.00014, 0.00208] alpha=0.513
+   f880 loc=[3.7867, 2.193, 1.0487] scale=[0.00014, 0.00014, 0.00208] alpha=0.503
+   f920 loc=[3.7879, 2.1915, 1.0499] scale=[0.00014, 0.00014, 0.00208] alpha=0.503
+   f967 loc=[3.7892, 2.19, 1.0512] scale=[0.00014, 0.00014, 0.00208] alpha=0.066
+'Axis speed + 12' type=MESH parent=None body='' vis=[(387, 540), (728, 975)] maskvis=[(387, 538), (728, 967)]
+   f748 loc=[3.7856, 2.1908, 1.0502] scale=[0.00016, 0.00016, 0.00208] alpha=0.950
+   f800 loc=[3.7856, 2.1908, 1.0502] scale=[0.00014, 0.00014, 0.00208] alpha=0.950
+   f862 loc=[3.7857, 2.1907, 1.0503] scale=[0.00014, 0.00014, 0.00208] alpha=0.513
+   f880 loc=[3.7861, 2.1903, 1.0506] scale=[0.00014, 0.00014, 0.00208] alpha=0.503
+   f920 loc=[3.7873, 2.1888, 1.0518] scale=[0.00014, 0.00014, 0.00208] alpha=0.503
+   f967 loc=[3.7886, 2.1873, 1.0531] scale=[0.00014, 0.00014, 0.00208] alpha=0.066
+--- axis-related objects ---
+'Axis pill speed' MESH parent None
+'Axis pill size' MESH parent None
+'Axis pill history' MESH parent None
+'Datum X0' MESH parent None
+'Datum Y0' MESH parent None
+'Datum X-6' MESH parent None
+'Datum Y-6' MESH parent None
+'Datum X-5' MESH parent None
+'Datum Y-5' MESH parent None
+'Datum X-4' MESH parent None
+'Datum Y-4' MESH parent None
+'Datum X-3' MESH parent None
+'Datum Y-3' MESH parent None
+'Datum X-2' MESH parent None
+'Datum Y-2' MESH parent None
+'Datum X-1' MESH parent None
+'Datum Y-1' MESH parent None
+'Datum X1' MESH parent None
+'Datum Y1' MESH parent None
+'Datum X2' MESH parent None
+'Datum Y2' MESH parent None
+'Datum X3' MESH parent None
+'Datum Y3' MESH parent None
+'Datum X4' MESH parent None
+'Datum Y4' MESH parent None
+'Datum X5' MESH parent None
+'Datum Y5' MESH parent None
+'Datum X6' MESH parent None
+'Datum Y6' MESH parent None
+'Axis speed + 0' MESH parent None
+'Axis speed − 0' MESH parent None
+'Axis speed + 1' MESH parent None
+'Axis speed − 1' MESH parent None
+'Axis speed + 2' MESH parent None
+'Axis speed − 2' MESH parent None
+'Axis speed + 3' MESH parent None
+'Axis speed − 3' MESH parent None
+'Axis speed + 4' MESH parent None
+'Axis speed − 4' MESH parent None
+'Axis speed + 5' MESH parent None
+'Axis speed − 5' MESH parent None
+'Axis speed + 6' MESH parent None
+'Axis speed − 6' MESH parent None
+'Axis speed + 7' MESH parent None
+'Axis speed − 7' MESH parent None
+'Axis speed + 8' MESH parent None
+'Axis speed − 8' MESH parent None
+'Axis word speed' FONT parent None
+'Axis speed + 9' MESH parent None
+'Axis speed − 9' MESH parent None
+'Axis speed + 10' MESH parent None
+'Axis speed − 10' MESH parent None
+'Axis speed + 11' MESH parent None
+'Axis speed − 11' MESH parent None
+'Axis speed + 12' MESH parent None
+'Axis speed − 12' MESH parent None
+'Axis size + 0' MESH parent None
+'Axis size − 0' MESH parent None
+'Axis size + 1' MESH parent None
+'Axis size − 1' MESH parent None
+'Axis size + 2' MESH parent None
+'Axis size − 2' MESH parent None
+'Axis size + 3' MESH parent None
+'Axis size − 3' MESH parent None
+'Axis size + 4' MESH parent None
+'Axis size − 4' MESH parent None
+'Axis size + 5' MESH parent None
+'Axis size − 5' MESH parent None
+'Axis size + 6' MESH parent None
+'Axis size − 6' MESH parent None
+'Axis size + 7' MESH parent None
+'Axis size − 7' MESH parent None
+'Axis size + 8' MESH parent None
+'Axis size − 8' MESH parent None
+'Axis size + 9' MESH parent None
+'Axis size − 9' MESH parent None
+'Axis history + 0' MESH parent None
+'Axis history − 0' MESH parent None
+'Axis size + 10' MESH parent None
+'Axis size − 10' MESH parent None
+'Axis size + 11' MESH parent None
+'Axis size − 11' MESH parent None
+'Axis word size' FONT parent None
+'Axis size + 12' MESH parent None
+'Axis size − 12' MESH parent None
+'Axis history + 1' MESH parent None
+'Axis history − 1' MESH parent None
+'Axis size + 13' MESH parent None
+'Axis size − 13' MESH parent None
+'Axis size + 14' MESH parent None
+'Axis size − 14' MESH parent None
+'Axis history + 2' MESH parent None
+'Axis history − 2' MESH parent None
+'Axis size + 15' MESH parent None
+'Axis size − 15' MESH parent None
+'Axis size + 16' MESH parent None
+'Axis size − 16' MESH parent None
+'Axis history + 3' MESH parent None
+'Axis history − 3' MESH parent None
+'Axis size + 17' MESH parent None
+'Axis size − 17' MESH parent None
+'Axis history + 4' MESH parent None
+'Axis history − 4' MESH parent None
+'Axis history + 5' MESH parent None
+'Axis history − 5' MESH parent None
+'Axis history + 6' MESH parent None
+'Axis history − 6' MESH parent None
+'Axis word history' FONT parent None
+'Axis history + 7' MESH parent None
+'Axis history − 7' MESH parent None
+'Axis history + 8' MESH parent None
+'Axis history − 8' MESH parent None
+'Axis history + 9' MESH parent None
+'Axis history − 9' MESH parent None
+Axis size + 0 vis [(703, 975)]
+   f748 loc=[3.7937, 2.224, 1.027] scale=[0.00017, 0.00017, 0.00216] alpha=0.950
+   f800 loc=[3.7937, 2.224, 1.027] scale=[0.00015, 0.00015, 0.00216] alpha=0.950
+   f862 loc=[3.7938, 2.2239, 1.0271] scale=[0.00015, 0.00015, 0.00216] alpha=0.513
+   f920 loc=[3.7953, 2.222, 1.0286] scale=[0.00014, 0.00014, 0.00216] alpha=0.503
+Axis size + 1 vis [(706, 975)]
+   f748 loc=[3.7971, 2.2233, 1.027] scale=[0.00017, 0.00017, 0.00216] alpha=0.950
+   f800 loc=[3.7971, 2.2233, 1.027] scale=[0.00015, 0.00015, 0.00216] alpha=0.950
+   f862 loc=[3.7972, 2.2232, 1.0271] scale=[0.00015, 0.00015, 0.00216] alpha=0.513
+   f920 loc=[3.7987, 2.2213, 1.0286] scale=[0.00014, 0.00014, 0.00216] alpha=0.503
+Axis speed + 0 vis [(366, 540), (709, 975)]
+   f748 loc=[3.7925, 2.2235, 1.0275] scale=[0.00017, 0.00017, 0.00208] alpha=0.950
+   f800 loc=[3.7925, 2.2235, 1.0275] scale=[0.00015, 0.00015, 0.00208] alpha=0.950
+   f862 loc=[3.7927, 2.2233, 1.0276] scale=[0.00015, 0.00015, 0.00208] alpha=0.513
+   f920 loc=[3.7942, 2.2215, 1.0291] scale=[0.00014, 0.00014, 0.00208] alpha=0.503
+Axis speed + 1 vis [(369, 540), (712, 975)]
+   f748 loc=[3.792, 2.2208, 1.0294] scale=[0.00017, 0.00017, 0.00208] alpha=0.950
+   f800 loc=[3.792, 2.2208, 1.0294] scale=[0.00015, 0.00015, 0.00208] alpha=0.950
+   f862 loc=[3.7921, 2.2206, 1.0295] scale=[0.00015, 0.00015, 0.00208] alpha=0.513
+   f920 loc=[3.7936, 2.2187, 1.031] scale=[0.00014, 0.00014, 0.00208] alpha=0.503
+Axis word size vis [(716, 864)]
+   f748 loc=[3.8634, 2.211, 1.0308] scale=[0.00473, 0.00473, 0.00473] alpha=1.000
+   f800 loc=[3.8634, 2.211, 1.0308] scale=[0.00473, 0.00473, 0.00473] alpha=1.000
+   f862 loc=[3.8635, 2.2109, 1.0309] scale=[0.00473, 0.00473, 0.00473] alpha=0.018
+   f920 loc=[3.8312, 2.0674, 0.94] scale=[0.0, 0.0, 0.0] alpha=0.000
+Axis word speed vis [(380, 540), (722, 864)]
+   f748 loc=[3.783, 2.1859, 1.0562] scale=[0.00487, 0.00487, 0.00487] alpha=1.000
+   f800 loc=[3.783, 2.1859, 1.0562] scale=[0.00487, 0.00487, 0.00487] alpha=1.000
+   f862 loc=[3.7831, 2.1857, 1.0563] scale=[0.00487, 0.00487, 0.00487] alpha=0.018
+   f920 loc=[3.8204, 2.0635, 0.943] scale=[0.0, 0.0, 0.0] alpha=0.000
+CAM f700-1000 move_from_start_max=0.1140 pos_a=[3.7576, 2.0592, 0.8408] pos_b=[3.7693, 2.0918, 0.8864]
+CAM f748-862 move_from_start_max=0.0606 pos_a=[3.7947, 2.0454, 0.8784] pos_b=[3.8266, 2.0443, 0.9261]
+CAM f871-967 move_from_start_max=0.0741 pos_a=[3.824, 2.0461, 0.9234] pos_b=[3.7736, 2.0875, 0.8881]
+CAM f2972-3236 move_from_start_max=1.3793 pos_a=[3.4665, 1.7535, 2.1889] pos_b=[3.7693, 2.0918, 0.8864]
+CAM3150 loc [3.7242031, 2.071075, 1.102932] quat [0.5626991, 0.5663781, 0.177804, -0.5753011]
+JSON type <class 'dict'> ['job', 'frames', 'timing_total', 'O', 'FAR']
+"{'job': 'J57b', 'frames': [2972, 3236], 'timing_total': 3236, 'O': [3.792702198, 2.224240541, 1.026971817], 'FAR': [3.935529348307301, 2.896189422160515, 1.7850049115289601], 'AX': [[0.9781475962460559, -0.20791170616721327, 3.6557568916517624e-09], [0.11681620681893307, 0.5495770337255822, 0.8272357323396132], [-0.17199200898512024, -0.8091586411696863, 0.5618549131070977]], 'keys': {'hold': [2972, 2984], 'slide': [2984, 3075], 'slow_turn': [3075, 3123], 'turn': [3123, 3236]}, 'path': {'2972':
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/project/Direction-05-Ravi-v7-final.blend"
+
+Blender quit

@@ -1,0 +1,135 @@
+{
+ "mode": "baked",
+ "src": "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/project/s4b.blend",
+ "upgraded": [
+  [
+   "Mean",
+   {
+    "frames": 853,
+    "k_min": 0.9875215638518174,
+    "k_max": 1.0346638154362546
+   }
+  ],
+  [
+   "canoe",
+   {
+    "frames": 2911,
+    "k_min": 0.9037354603732327,
+    "k_max": 1.0922023987015235
+   }
+  ],
+  [
+   "carrack",
+   {
+    "frames": 2897,
+    "k_min": 0.9131005079953314,
+    "k_max": 1.1174154716070044
+   }
+  ],
+  [
+   "coracle",
+   {
+    "frames": 2907,
+    "k_min": 0.919652797528271,
+    "k_max": 1.0344422056708933
+   }
+  ],
+  [
+   "cutter",
+   {
+    "frames": 2608,
+    "k_min": 0.8754618904442018,
+    "k_max": 1.1675549943811523
+   }
+  ],
+  [
+   "galleon",
+   {
+    "frames": 2903,
+    "k_min": 0.9064138757373564,
+    "k_max": 1.0120054615984144
+   }
+  ],
+  [
+   "houseboat",
+   {
+    "frames": 2899,
+    "k_min": 0.8740755868539232,
+    "k_max": 1.1725960156274642
+   }
+  ],
+  [
+   "hovercraft",
+   {
+    "frames": 2901,
+    "k_min": 0.9134324467436172,
+    "k_max": 1.218235772874633
+   }
+  ],
+  [
+   "kayak",
+   {
+    "frames": 2909,
+    "k_min": 0.9060808176479717,
+    "k_max": 1.1578602778078286
+   }
+  ],
+  [
+   "longship",
+   {
+    "frames": 2908,
+    "k_min": 0.9375381625598479,
+    "k_max": 1.2631114959663572
+   }
+  ],
+  [
+   "runabout",
+   {
+    "frames": 2906,
+    "k_min": 0.958178921313619,
+    "k_max": 1.1311169029222912
+   }
+  ],
+  [
+   "speedboat",
+   {
+    "frames": 2904,
+    "k_min": 1.0198633491764162,
+    "k_max": 1.247718084237187
+   }
+  ],
+  [
+   "trireme",
+   {
+    "frames": 2895,
+    "k_min": 0.8946994325195732,
+    "k_max": 0.9902944131835411
+   }
+  ],
+  [
+   "yacht",
+   {
+    "frames": 2902,
+    "k_min": 0.9560568737011582,
+    "k_max": 1.2025241870741097
+   }
+  ]
+ ],
+ "skipped": [],
+ "separated": {
+  "boats": {
+   "Head | canoe": 277,
+   "Head | carrack": 156,
+   "Head | coracle": 254,
+   "Head | cutter": 582,
+   "Head | galleon": 632,
+   "Head | houseboat": 900,
+   "Head | hovercraft": 173,
+   "Head | kayak": 869,
+   "Head | speedboat": 123,
+   "Head | trireme": 126,
+   "Head | yacht": 537
+  },
+  "mean": {}
+ }
+}

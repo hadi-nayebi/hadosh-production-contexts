@@ -1,0 +1,53 @@
+9a607a80c86ff9dd0c1cb03eacb0d2cb534e106aba83726fd71e528aef53a382  unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5g-baked.blend
+== 20:06:08 1 extract build items + camera
+U6EXTRACT objects 501 extra deps [] 0
+Info: Saved "u6-v5g-build-ref.blend"
+U6EXTRACT SAVED /home/hatch/workspace/projects/section-zero-blender/unit6-build/ref/u6-v5g-build-ref.blend camera Camera • continuous worlds ['Interior • midnight'] collections 10 actions 501 materials 1
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+
+Blender quit
+rc=0
+ba0ea40b57107945fb393d0e44c7dd88a253a76d6b8dc5490d1daff7dd7d0652  unit6-build/ref/u6-v5g-build-ref.blend
+9a607a80c86ff9dd0c1cb03eacb0d2cb534e106aba83726fd71e528aef53a382  unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5g-baked.blend
+== 20:06:32 2 build-method dump
+INV DUMP OK {'objects': 501, 'meshes': 42, 'curves': 113, 'materials': 1, 'images': 0, 'actions': 501, 'node_groups': 0, 'collections': 10, 'lights': 0, 'cameras': 1, 'fonts': 3, 'libraries': 0, 'texts': 0}
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit6-build/ref/u6-v5g-build-ref.blend"
+
+Blender quit
+rc=0
+== 20:07:28 3 evaluated dump 1-2346
+EVALDUMP START v5g /home/hatch/workspace/projects/section-zero-blender/unit6-build/ref/u6-v5g-build-ref.blend keys 617 channels 374 frames 1-2346
+EVALDUMP v5g f100 (100/2346) 13.3s 0.133 s/f
+EVALDUMP v5g f200 (200/2346) 23.8s 0.119 s/f
+EVALDUMP v5g f300 (300/2346) 34.1s 0.114 s/f
+EVALDUMP v5g f400 (400/2346) 44.8s 0.112 s/f
+EVALDUMP v5g f500 (500/2346) 56.3s 0.113 s/f
+EVALDUMP v5g f600 (600/2346) 66.4s 0.111 s/f
+EVALDUMP v5g f700 (700/2346) 76.6s 0.109 s/f
+EVALDUMP v5g f800 (800/2346) 85.8s 0.107 s/f
+EVALDUMP v5g f900 (900/2346) 96.1s 0.107 s/f
+EVALDUMP v5g f1000 (1000/2346) 106.7s 0.107 s/f
+EVALDUMP v5g f1100 (1100/2346) 117.0s 0.106 s/f
+EVALDUMP v5g f1200 (1200/2346) 127.0s 0.106 s/f
+EVALDUMP v5g f1300 (1300/2346) 137.0s 0.105 s/f
+EVALDUMP v5g f1400 (1400/2346) 147.8s 0.106 s/f
+EVALDUMP v5g f1500 (1500/2346) 157.8s 0.105 s/f
+EVALDUMP v5g f1600 (1600/2346) 168.3s 0.105 s/f
+EVALDUMP v5g f1700 (1700/2346) 178.5s 0.105 s/f
+EVALDUMP v5g f1800 (1800/2346) 187.2s 0.104 s/f
+EVALDUMP v5g f1900 (1900/2346) 196.2s 0.103 s/f
+EVALDUMP v5g f2000 (2000/2346) 205.2s 0.103 s/f
+EVALDUMP v5g f2100 (2100/2346) 217.9s 0.104 s/f
+EVALDUMP v5g f2200 (2200/2346) 230.3s 0.105 s/f
+EVALDUMP v5g f2300 (2300/2346) 239.3s 0.104 s/f
+EVALDUMP v5g f2346 (2346/2346) 244.0s 0.104 s/f
+EVALDUMP OK v5g keys 617 channels 374 not_evaluated 0 late 0 unreadable 0 bytes 97595946 seconds 248.1
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit6-build/ref/u6-v5g-build-ref.blend"
+
+Blender quit
+rc=0
+ba0ea40b57107945fb393d0e44c7dd88a253a76d6b8dc5490d1daff7dd7d0652  unit6-build/ref/u6-v5g-build-ref.blend
+9a607a80c86ff9dd0c1cb03eacb0d2cb534e106aba83726fd71e528aef53a382  unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5g-baked.blend
+== 20:12:00 DONE

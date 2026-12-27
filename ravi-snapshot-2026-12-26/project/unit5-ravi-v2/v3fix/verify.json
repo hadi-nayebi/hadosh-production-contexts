@@ -1,0 +1,32 @@
+{
+ "video": {
+  "width": 1280,
+  "height": 720,
+  "r_frame_rate": "30/1",
+  "duration": "103.166667",
+  "nb_read_frames": "3095"
+ },
+ "audio_hash_v2": "SHA256=344fb025ebd7160f711dc0b354e0c577e10825b1bd113cb08461acb4eeb67644",
+ "audio_hash_v3": "SHA256=344fb025ebd7160f711dc0b354e0c577e10825b1bd113cb08461acb4eeb67644",
+ "audio_identical": true,
+ "diff_frames": 3095,
+ "diff_outside_409_539": {
+  "max": 0.5242,
+  "mean": 0.1137
+ },
+ "diff_inside_409_539": {
+  "max": 0.536,
+  "mean": 0.395
+ },
+ "diff_seams": {
+  "407": 0.0342,
+  "408": 0.0365,
+  "409": 0.0407,
+  "410": 0.0554,
+  "538": 0.1402,
+  "539": 0.2003,
+  "540": 0.1612,
+  "541": 0.1517
+ },
+ "diff_argmax_frame": 500
+}

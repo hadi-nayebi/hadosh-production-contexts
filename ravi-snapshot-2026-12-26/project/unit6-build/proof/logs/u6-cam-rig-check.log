@@ -1,0 +1,14 @@
+angle_before_deg 0.0001
+angle_after_deg 25.0
+worst_projected_err_px 0.0416
+worst_frame 780
+hold_camera_drift_world 0.0
+subject_points 102
+dolly_keys 16
+PASS
+plant on-axis fails: ['MF9 angle off mean axis 0.0001 deg < 25']
+plant dolly-creep fails: ['worst projected error 165.1880 px at f787 > 0.05', 'hold drift 9.370e-05 world (camera moves in a hold)']
+plant dolly-late fails: ['worst projected error 25.4235 px at f786 > 0.05']
+plant sparse-gap fails: ["sparse_keys validate aim_remap_keys: AssertionError(('key x gap <= 0.01: Blender insert/update merges keys this close; scale the domain', 'aim_remap_keys', 1, 0.0, 0.005))"]
+plant TODO rig fails: ["camera.rig missing or not an object: 'TODO_DUMP:rig'"]
+plants PASS

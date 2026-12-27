@@ -1,0 +1,125 @@
+{
+ "file": "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/project/Direction-05-Ravi-v4.blend",
+ "counts_before": {
+  "objects": 741,
+  "grid_objects": 0,
+  "fcurves": 9619,
+  "grid_fcurves": 0,
+  "drivers": 0,
+  "handlers": 0
+ },
+ "specs": [
+  {
+   "name": "U5 A1",
+   "appear": 303,
+   "word": 482,
+   "peak": 486,
+   "ring": [
+    478,
+    532
+   ],
+   "exit0": 495,
+   "leave": 537,
+   "L": 0.04043815456941037
+  },
+  {
+   "name": "U5 A2",
+   "appear": 694,
+   "word": 713,
+   "peak": 717,
+   "ring": [
+    709,
+    763
+   ],
+   "exit0": 838,
+   "leave": 880,
+   "L": 0.04043815456941037
+  },
+  {
+   "name": "U5 B",
+   "appear": 1648,
+   "word": 1676,
+   "peak": 1680,
+   "ring": [
+    1672,
+    1726
+   ],
+   "exit0": 1684,
+   "leave": 1726,
+   "L": 0.04043815456941037
+  },
+  {
+   "name": "U5 C",
+   "appear": 2895,
+   "word": 2923,
+   "peak": 2927,
+   "ring": [
+    2919,
+    2973
+   ],
+   "exit0": 2948,
+   "leave": 2990,
+   "L": 0.15467594122799466
+  }
+ ],
+ "datum_objects": 26,
+ "datum_hide_render_animated": [],
+ "bake_report": [
+  {
+   "name": "U5 A1",
+   "appear": 303,
+   "peak": 486,
+   "leave": 537,
+   "edge_on_min": 7.999976868319392,
+   "masked": 188315,
+   "floor_min": 0.02408767649158313
+  },
+  {
+   "name": "U5 A2",
+   "appear": 694,
+   "peak": 717,
+   "leave": 880,
+   "edge_on_min": 7.999976868319392,
+   "masked": 113504,
+   "floor_min": 0.2860932437440677
+  },
+  {
+   "name": "U5 B",
+   "appear": 1648,
+   "peak": 1680,
+   "leave": 1726,
+   "edge_on_min": 71.48572787248492,
+   "masked": 8368,
+   "floor_min": 0.4151919680655002
+  },
+  {
+   "name": "U5 C",
+   "appear": 2895,
+   "peak": 2927,
+   "leave": 2990,
+   "edge_on_min": 8.247573246322123,
+   "masked": 0,
+   "floor_min": 0.2792514594584703
+  }
+ ],
+ "existing_curves": 9619,
+ "existing_curves_key_times_changed": [],
+ "counts_after": {
+  "objects": 11507,
+  "grid_objects": 10766,
+  "fcurves": 53388,
+  "grid_fcurves": 43769,
+  "drivers": 0,
+  "handlers": 0
+ },
+ "counts_after_purge": {
+  "objects": 11507,
+  "grid_objects": 10766,
+  "fcurves": 53388,
+  "grid_fcurves": 43769,
+  "drivers": 0,
+  "handlers": 0
+ },
+ "saved": "unit5-ravi-v2/project/Direction-05-Ravi-v5.blend",
+ "size_bytes": 42834588
+}

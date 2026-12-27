@@ -1,0 +1,440 @@
+{
+ "job": "U6-PROPS-LIB-2",
+ "source": "/home/hatch/workspace/projects/section-zero-blender/unit6-build/ref/u6-v5g-build-ref.blend",
+ "source_sha256": "ba0ea40b57107945fb393d0e44c7dd88a253a76d6b8dc5490d1daff7dd7d0652",
+ "source_sha256_after": "ba0ea40b57107945fb393d0e44c7dd88a253a76d6b8dc5490d1daff7dd7d0652",
+ "output": "/home/hatch/workspace/projects/section-zero-blender/unit6-build/assets/u6_props.blend",
+ "output_sha256": "8ff514abf146e6140616de94ce81ff473154a68cf5be2323fa2e1811d0f03e30",
+ "kept": 243,
+ "collections": {
+  "u6_props:Average glint": {
+   "collection": "U6 | Average glint",
+   "kept": 2
+  },
+  "u6_props:Boatness": {
+   "collection": "U6 | Boatness",
+   "kept": 1
+  },
+  "u6_props:Boatness end": {
+   "collection": "U6 | Boatness end",
+   "kept": 2
+  },
+  "u6_props:Common origin": {
+   "collection": "U6 | Common origin",
+   "kept": 1
+  },
+  "u6_props:Destination": {
+   "collection": "U6 | Destination",
+   "kept": 1
+  },
+  "u6_props:Distant": {
+   "collection": "U6 | Distant",
+   "kept": 2
+  },
+  "u6_props:Drum": {
+   "collection": "U6 | Drum",
+   "kept": 105
+  },
+  "u6_props:Follow cutter": {
+   "collection": "U6 | Follow cutter",
+   "kept": 1
+  },
+  "u6_props:Follow houseboat": {
+   "collection": "U6 | Follow houseboat",
+   "kept": 1
+  },
+  "u6_props:Home": {
+   "collection": "U6 | Home",
+   "kept": 48
+  },
+  "u6_props:Home pin": {
+   "collection": "U6 | Home pin",
+   "kept": 24
+  },
+  "u6_props:Home tie": {
+   "collection": "U6 | Home tie",
+   "kept": 12
+  },
+  "u6_props:House": {
+   "collection": "U6 | House",
+   "kept": 1
+  },
+  "u6_props:House mean point": {
+   "collection": "U6 | House mean point",
+   "kept": 2
+  },
+  "u6_props:ID cutter": {
+   "collection": "U6 | ID cutter",
+   "kept": 1
+  },
+  "u6_props:ID houseboat": {
+   "collection": "U6 | ID houseboat",
+   "kept": 1
+  },
+  "u6_props:Joint": {
+   "collection": "U6 | Joint",
+   "kept": 2
+  },
+  "u6_props:Registration": {
+   "collection": "U6 | Registration",
+   "kept": 3
+  },
+  "u6_props:Role cutter": {
+   "collection": "U6 | Role cutter",
+   "kept": 1
+  },
+  "u6_props:Role houseboat": {
+   "collection": "U6 | Role houseboat",
+   "kept": 1
+  },
+  "u6_props:Source": {
+   "collection": "U6 | Source",
+   "kept": 1
+  },
+  "u6_props:Travel pin": {
+   "collection": "U6 | Travel pin",
+   "kept": 2
+  },
+  "u6_props:Traveller": {
+   "collection": "U6 | Traveller",
+   "kept": 3
+  },
+  "u6_props:Use": {
+   "collection": "U6 | Use",
+   "kept": 4
+  },
+  "u6_props:Voyage": {
+   "collection": "U6 | Voyage",
+   "kept": 1
+  },
+  "u6_props:carrack": {
+   "collection": "U6 | carrack",
+   "kept": 4
+  },
+  "u6_props:cutter": {
+   "collection": "U6 | cutter",
+   "kept": 4
+  },
+  "u6_props:houseboat": {
+   "collection": "U6 | houseboat",
+   "kept": 4
+  },
+  "u6_props:kayak": {
+   "collection": "U6 | kayak",
+   "kept": 4
+  },
+  "u6_props:liner": {
+   "collection": "U6 | liner",
+   "kept": 4
+  }
+ },
+ "animated_root": {
+  "collection": "U6 | props",
+  "groups": [
+   "u6_props:Average glint",
+   "u6_props:Boatness",
+   "u6_props:Boatness end",
+   "u6_props:Common origin",
+   "u6_props:Destination",
+   "u6_props:Distant",
+   "u6_props:Drum",
+   "u6_props:Follow cutter",
+   "u6_props:Follow houseboat",
+   "u6_props:Home",
+   "u6_props:Home pin",
+   "u6_props:Home tie",
+   "u6_props:House",
+   "u6_props:House mean point",
+   "u6_props:ID cutter",
+   "u6_props:ID houseboat",
+   "u6_props:Joint",
+   "u6_props:Registration",
+   "u6_props:Role cutter",
+   "u6_props:Role houseboat",
+   "u6_props:Source",
+   "u6_props:Travel pin",
+   "u6_props:Traveller",
+   "u6_props:Use",
+   "u6_props:Voyage",
+   "u6_props:carrack",
+   "u6_props:cutter",
+   "u6_props:houseboat",
+   "u6_props:kayak",
+   "u6_props:liner"
+  ],
+  "objects": 243
+ },
+ "parents_before": {},
+ "stripped_animdata": 501,
+ "rest_fcurves_set": 0,
+ "constraints_removed": {},
+ "modifiers_kept": {},
+ "fonts": [
+  [
+   "Bfont Regular",
+   "<builtin>",
+   "builtin"
+  ],
+  [
+   "Caveat Bold",
+   "//../../unit6-ravi-v2/work/project/unit-05/assets/fonts/caveat/Caveat_700Bold.ttf",
+   "packed"
+  ],
+  [
+   "Workshop Serif Bold",
+   "//../../unit6-ravi-v2/work/project/unit-05/assets/fonts/fraunces/WorkshopSerif-Bold.ttf",
+   "packed"
+  ]
+ ],
+ "fonts_copied": [],
+ "images": [],
+ "labels": [
+  {
+   "object": "Boatness",
+   "body": "boatness",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Common origin",
+   "body": "common origin",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Destination",
+   "body": "houseboat",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Drum 1 engraved 00 size",
+   "body": "SIZE",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Drum 1 engraved 01 mass",
+   "body": "MASS",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Drum 1 engraved 02 width",
+   "body": "WIDTH",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Drum 1 engraved 03 length",
+   "body": "LENGTH",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Drum 1 engraved 04 crew",
+   "body": "CREW",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Drum 1 engraved 05 draft",
+   "body": "DRAFT",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Drum 1 engraved 06 range",
+   "body": "RANGE",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Drum 1 engraved 07 price",
+   "body": "PRICE",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Drum 2 engraved 00 age",
+   "body": "AGE",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Drum 2 engraved 01 range",
+   "body": "RANGE",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Drum 2 engraved 02 fuel",
+   "body": "FUEL",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Drum 2 engraved 03 depth",
+   "body": "DEPTH",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Drum 2 engraved 04 crew",
+   "body": "CREW",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Drum 2 engraved 05 width",
+   "body": "WIDTH",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Drum 2 engraved 06 draft",
+   "body": "DRAFT",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Drum 2 engraved 07 weight",
+   "body": "WEIGHT",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Drum 2 engraved 08 length",
+   "body": "LENGTH",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Drum 2 engraved 09 volume",
+   "body": "VOLUME",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Drum 2 engraved 10 capacity",
+   "body": "CAPACITY",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Drum 3 engraved 00 speed",
+   "body": "SPEED",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Drum 3 engraved 01 crew",
+   "body": "CREW",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Drum 3 engraved 02 length",
+   "body": "LENGTH",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Drum 3 engraved 03 mass",
+   "body": "MASS",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Drum 3 engraved 04 range",
+   "body": "RANGE",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Drum 3 engraved 05 power",
+   "body": "POWER",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Drum 3 engraved 06 draft",
+   "body": "DRAFT",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Drum 3 engraved 07 fuel",
+   "body": "FUEL",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Drum 3 engraved 08 depth",
+   "body": "DEPTH",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Drum 3 engraved 09 width",
+   "body": "WIDTH",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Drum 3 engraved 10 crew",
+   "body": "CREW",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Drum 3 engraved 11 range",
+   "body": "RANGE",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Drum 3 engraved 12 power",
+   "body": "POWER",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Drum 3 engraved 13 time aboard",
+   "body": "TIME ABOARD",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Follow cutter",
+   "body": "cutter",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Follow houseboat",
+   "body": "houseboat",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "House",
+   "body": "house",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "ID cutter",
+   "body": "cutter",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "ID houseboat",
+   "body": "houseboat",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Role cutter",
+   "body": "patrol",
+   "font": "Caveat Bold"
+  },
+  {
+   "object": "Role houseboat",
+   "body": "a home",
+   "font": "Caveat Bold"
+  },
+  {
+   "object": "Use 0",
+   "body": "transport",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Use 1",
+   "body": "sport",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Use 2",
+   "body": "patrol",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Use 3",
+   "body": "staying aboard",
+   "font": "Workshop Serif Bold"
+  },
+  {
+   "object": "Voyage",
+   "body": "cruise ship",
+   "font": "Workshop Serif Bold"
+  }
+ ],
+ "excluded_materials": [
+  "Glass • object emission"
+ ],
+ "excluded_only_fake_user": [],
+ "actions_left": [],
+ "libraries_left": [],
+ "scope": "spec/assets.json declared 243 (30 groups, full scope GEN 1-2323)"
+}

@@ -1,0 +1,44 @@
+{
+ "A": {
+  "frames": 3236,
+  "diff_outside": 0,
+  "audio_identical": true,
+  "picture_md5": "07b86aa49f0b25db3f66f980200e11af",
+  "loudness": [
+   "Input Integrated:    -14.7 LUFS",
+   "Input True Peak:      -1.9 dBTP"
+  ]
+ },
+ "B": {
+  "frames": 3236,
+  "diff_outside": 0,
+  "audio_identical": true,
+  "picture_md5": "07b86aa49f0b25db3f66f980200e11af",
+  "loudness": [
+   "Input Integrated:    -14.7 LUFS",
+   "Input True Peak:      -1.9 dBTP"
+  ]
+ },
+ "C": {
+  "frames": 3236,
+  "diff_outside": 0,
+  "audio_identical": true,
+  "picture_md5": "07b86aa49f0b25db3f66f980200e11af",
+  "loudness": [
+   "Input Integrated:    -14.7 LUFS",
+   "Input True Peak:      -1.9 dBTP"
+  ]
+ },
+ "join_old": {
+  "mean_luma_a": 28.81,
+  "mean_luma_b": 24.25,
+  "mean_absdiff": 5.234,
+  "pct_gt10": 7.425
+ },
+ "join_new": {
+  "mean_luma_a": 26.76,
+  "mean_luma_b": 24.25,
+  "mean_absdiff": 3.25,
+  "pct_gt10": 6.052
+ }
+}

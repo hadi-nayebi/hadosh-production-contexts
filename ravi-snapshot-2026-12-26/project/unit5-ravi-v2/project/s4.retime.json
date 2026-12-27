@@ -1,0 +1,89 @@
+{
+ "src": "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/project/s3.blend",
+ "dst": "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/project/s4.blend",
+ "scene": "05  \u2022  Inside the computer",
+ "pauses": [
+  [
+   2842,
+   10
+  ]
+ ],
+ "old_frames": 3085,
+ "new_frames": 3095,
+ "actions_made_local": 0,
+ "curves": 9473,
+ "fractional_keys": 0,
+ "segments_baked": 0,
+ "keys_moved": 81841,
+ "keys_removed_in_dropped_frames": 0,
+ "markers": [
+  [
+   "B049",
+   1,
+   1
+  ],
+  [
+   "B049.1",
+   268,
+   268
+  ],
+  [
+   "B050",
+   343,
+   343
+  ],
+  [
+   "B051",
+   542,
+   542
+  ],
+  [
+   "B052",
+   803,
+   803
+  ],
+  [
+   "B052.1",
+   1060,
+   1060
+  ],
+  [
+   "B053",
+   1372,
+   1372
+  ],
+  [
+   "B053.1",
+   1468,
+   1468
+  ],
+  [
+   "B054",
+   1988,
+   1988
+  ],
+  [
+   "B055",
+   2229,
+   2229
+  ],
+  [
+   "B056",
+   2833,
+   2833
+  ]
+ ],
+ "retime_property": {
+  "orig_frames": 3085,
+  "pauses": [
+   [
+    2842,
+    10
+   ]
+  ]
+ },
+ "max_rel_error": 0.0,
+ "curve_mismatches": 0,
+ "mismatch_examples": [],
+ "seconds": 61.1
+}

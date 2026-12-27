@@ -1,0 +1,13 @@
+BAKE_TIMEOUT_S 3278 (frames 1150 x 1.90 s/frame x 1.5)
+B040 SWAPPED (J44) B040-exposure.png ca8f69bee5514121 [1280, 720]
+U5 WINDOWS (A00r) {"path": "/home/hatch/workspace/projects/section-zero-blender/origin-grid/stability/u5-windows-v7fixed.json", "B_ARRIVE": 1785, "C1": {"appear": 1354, "exit0": 1613, "leave": 1651, "exit_thin": 16, "exit_retract": 22}, "C2": {"appear": 1980, "leave": 2225, "words": ["We'll", "pointed"]}, "DASH_IN": [1644, 1701], "DASH_OUT": [1820, 1871]}
+B ORIGIN = O (J64) [3.7927021980285645, 2.22424054145813, 1.0269718170166016]
+GRID STABILITY OK (J57) {"frames_checked": 1511, "worst_orth_dev_deg": 4.5890333524312155e-06, "worst_common_vs_local_deg": 0.013988227454926254, "worst_local_centre_to_O": 0.0, "common_origin": [3.9355292320251465, 2.8961894512176514, 1.785004734992981], "local_origin": [3.7927021980285645, 2.22424054145813, 1.0269718170166016]}
+A12 EDGE-ON OK {"U5 A1": {"appear": 186, "exit0": 287, "leave": 334, "edge_min_deg": 15.08, "at": 334}, "U5 A2": {"appear": 748, "exit0": 838, "leave": 880, "edge_min_deg": 15.17, "at": 748}}
+G5 CAMERA OK {"path": "/home/hatch/workspace/projects/section-zero-blender/origin-grid/stability/camera-lookback-v7fixed.json", "keys_removed": 1071, "keyed": [2973, 3235], "worst_pos": 6.419616707723741e-07, "worst_deg": 0.0}
+LANDED AXES (G7a) 60 radius 0.000121 world worst rod err 3.37e-07
+[origin_grid rects] cache on: 15 label, 29 head, 35 shaft candidates of 11567 scene objects (index 0.01 s)
+[origin_grid fast] Origin grid f235  50/720 frames (50 computed, 0 held)  17 s  0.35 s/computed frame
+[origin_grid fast] Origin grid f285  100/720 frames (78 computed, 22 held)  31 s  0.40 s/computed frame
+[origin_grid fast] Origin grid f748  150/720 frames (128 computed, 22 held)  53 s  0.42 s/computed frame
+[origin_grid fast] Origin grid f798  200/720 frames (178 computed, 22 held)  99 s  0.56 s/computed frame

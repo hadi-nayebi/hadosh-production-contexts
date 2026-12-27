@@ -1,0 +1,579 @@
+{
+ "bake_timeout": {
+  "frames": 1150,
+  "s_per_frame": 1.9,
+  "timeout_s": 3277.5
+ },
+ "b040_print": {
+  "png": "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/photos/B040-exposure-v5.png",
+  "sha256": "ca8f69bee5514121728b5e5f1d4bb84970ffb4320624d750ba1114dc28350606",
+  "size": [
+   1280,
+   720
+  ]
+ },
+ "u5_windows": {
+  "path": "/home/hatch/workspace/projects/section-zero-blender/origin-grid/stability/u5-windows-v7fixed.json",
+  "B_ARRIVE": 1785,
+  "C1": {
+   "appear": 1354,
+   "exit0": 1613,
+   "leave": 1651,
+   "exit_thin": 16,
+   "exit_retract": 22
+  },
+  "C2": {
+   "appear": 1980,
+   "leave": 2225,
+   "words": [
+    "We'll",
+    "pointed"
+   ]
+  },
+  "DASH_IN": [
+   1644,
+   1701
+  ],
+  "DASH_OUT": [
+   1820,
+   1871
+  ]
+ },
+ "L": 0.04043815456941037,
+ "O": [
+  3.7927021980285645,
+  2.22424054145813,
+  1.0269718170166016
+ ],
+ "FAR": [
+  3.9355292320251465,
+  2.8961894512176514,
+  1.785004734992981
+ ],
+ "b_origin": {
+  "frame": 1744,
+  "origin": [
+   3.7927021980285645,
+   2.22424054145813,
+   1.0269718170166016
+  ],
+  "source": "O (J64, world point)"
+ },
+ "landed_frame": {
+  "origin": [
+   3.7927021980285645,
+   2.22424054145813,
+   1.0269718170166016
+  ],
+  "L": 0.04043815456941037,
+  "floor": 0.108
+ },
+ "anchor_words": {
+  "or_": {
+   "w": "or",
+   "f0": 1584,
+   "f1": 1745
+  },
+  "local": {
+   "w": "local",
+   "f0": 1769,
+   "f1": 1774
+  },
+  "three": {
+   "w": "three.",
+   "f0": 1952,
+   "f1": 1960
+  },
+  "need": {
+   "w": "need",
+   "f0": 2080,
+   "f1": 2084
+  },
+  "way": {
+   "w": "way.",
+   "f0": 2246,
+   "f1": 2254
+  },
+  "back": {
+   "w": "back",
+   "f0": 2993,
+   "f1": 2999
+  }
+ },
+ "specs": [
+  {
+   "name": "U5 A1",
+   "role": "local",
+   "appear": 186,
+   "full": 222,
+   "exit0": 287,
+   "leave": 334,
+   "pulses": [],
+   "L": 0.04043815456941037,
+   "origin": [
+    3.7927021980285645,
+    2.22424054145813,
+    1.0269718170166016
+   ],
+   "notes": [
+    "U5 A1: full at ~f222, held 65 f (2.2 s), no pulse"
+   ]
+  },
+  {
+   "name": "U5 A2",
+   "role": "local",
+   "appear": 748,
+   "full": 784,
+   "exit0": 838,
+   "leave": 880,
+   "pulses": [],
+   "L": 0.04043815456941037,
+   "origin": [
+    3.7927021980285645,
+    2.22424054145813,
+    1.0269718170166016
+   ],
+   "notes": [
+    "U5 A2: full at ~f784, held 54 f (1.8 s), no pulse",
+    "U5 A2: advisory only: held 54 f is below the overridable default min_hold 60 f; declared timing kept"
+   ]
+  },
+  {
+   "name": "U5 B local bend",
+   "role": "local",
+   "appear": 1744,
+   "full": 1780,
+   "exit0": 1977,
+   "leave": 2019,
+   "pulses": [
+    1769
+   ],
+   "L": 0.017186215691999407,
+   "origin": [
+    3.7927021980285645,
+    2.22424054145813,
+    1.0269718170166016
+   ],
+   "notes": [
+    "U5 B local bend: full at ~f1780, held 197 f (6.6 s), word f1769"
+   ]
+  },
+  {
+   "name": "U5 landed map",
+   "role": "local",
+   "appear": 3075,
+   "full": 3111,
+   "exit0": 3289,
+   "leave": 3331,
+   "pulses": [],
+   "L": 0.04043815456941037,
+   "origin": [
+    3.7927021980285645,
+    2.22424054145813,
+    1.0269718170166016
+   ],
+   "notes": [
+    "U5 landed map: full at ~f3111, held 178 f (5.9 s), no pulse"
+   ]
+  },
+  {
+   "name": "U5 C1 common",
+   "role": "common",
+   "appear": 1354,
+   "full": 1390,
+   "exit0": 1613,
+   "leave": 1651,
+   "pulses": [],
+   "L": 0.30689997605751246,
+   "origin": [
+    3.9355292320251465,
+    2.8961894512176514,
+    1.785004734992981
+   ],
+   "notes": [
+    "U5 C1 common: full at ~f1390, held 223 f (7.4 s), no pulse"
+   ]
+  },
+  {
+   "name": "U5 C2 common",
+   "role": "common",
+   "appear": 1980,
+   "full": 2016,
+   "exit0": 2183,
+   "leave": 2225,
+   "pulses": [],
+   "L": 0.30689997605751246,
+   "origin": [
+    3.9355292320251465,
+    2.8961894512176514,
+    1.785004734992981
+   ],
+   "notes": [
+    "U5 C2 common: full at ~f2016, held 167 f (5.6 s), no pulse"
+   ]
+  },
+  {
+   "name": "U5 C3 common",
+   "role": "common",
+   "appear": 2972,
+   "full": 3008,
+   "exit0": 3069,
+   "leave": 3123,
+   "pulses": [],
+   "L": 0.30689997605751246,
+   "origin": [
+    3.9355292320251465,
+    2.8961894512176514,
+    1.785004734992981
+   ],
+   "notes": [
+    "U5 C3 common: full at ~f3008, held 61 f (2.0 s), no pulse"
+   ]
+  }
+ ],
+ "grid_stability": {
+  "frames_checked": 1511,
+  "worst_orth_dev_deg": 4.5890333524312155e-06,
+  "worst_common_vs_local_deg": 0.013988227454926254,
+  "worst_local_centre_to_O": 0.0,
+  "common_origin": [
+   3.9355292320251465,
+   2.8961894512176514,
+   1.785004734992981
+  ],
+  "local_origin": [
+   3.7927021980285645,
+   2.22424054145813,
+   1.0269718170166016
+  ]
+ },
+ "a12_edge_on": {
+  "U5 A1": {
+   "appear": 186,
+   "exit0": 287,
+   "leave": 334,
+   "edge_min_deg": 15.08,
+   "at": 334
+  },
+  "U5 A2": {
+   "appear": 748,
+   "exit0": 838,
+   "leave": 880,
+   "edge_min_deg": 15.17,
+   "at": 748
+  }
+ },
+ "g5_camera": {
+  "path": "/home/hatch/workspace/projects/section-zero-blender/origin-grid/stability/camera-lookback-v7fixed.json",
+  "keys_removed": 1071,
+  "keyed": [
+   2973,
+   3235
+  ],
+  "worst_pos": 6.419616707723741e-07,
+  "worst_deg": 0.0
+ },
+ "landed_axes": {
+  "count": 60,
+  "per_axis": 20,
+  "span_L": 1.5,
+  "duty": 0.55,
+  "alpha": 0.9,
+  "fade": [
+   3075,
+   3136
+  ],
+  "radius_world": 0.00012131446370823111,
+  "radius_L": 0.003,
+  "worst_rod_err": 3.371747880871523e-07,
+  "worst_dir_deg": 1.1682040138981644e-05,
+  "mapping": "Landed axis j i -> g.AX[j] = Unit 6 Axis j i",
+  "colour_flag": "U5 per-axis colours vs U6 single colour (not changed)",
+  "templates": {
+   "Axis size + 0": {
+    "alpha": 0.949999988079071,
+    "frame": 751
+   },
+   "Axis history + 0": {
+    "alpha": 0.949999988079071,
+    "frame": 751
+   },
+   "Axis speed + 0": {
+    "alpha": 0.949999988079071,
+    "frame": 391
+   }
+  }
+ },
+ "bake_report": [
+  {
+   "name": "U5 A1",
+   "appear": 186,
+   "peak": null,
+   "leave": 334,
+   "edge_on_min": 15.075822101958147,
+   "masked": 42182,
+   "floor_min": 0.01162823087437298,
+   "cap": "event",
+   "role": "local",
+   "fast": true,
+   "event_floor": 0.0368305500002736,
+   "event_floor_frames": [
+    222,
+    287
+   ],
+   "frames_floor_below_event": 20,
+   "bake_frames": [
+    186,
+    334
+   ],
+   "frames_computed": 127,
+   "frames_held": 22
+  },
+  {
+   "name": "U5 A2",
+   "appear": 748,
+   "peak": null,
+   "leave": 880,
+   "edge_on_min": 15.172238439903598,
+   "masked": 88611,
+   "floor_min": 0.49073404955863953,
+   "cap": "event",
+   "role": "local",
+   "fast": true,
+   "event_floor": 0.49073404955863953,
+   "event_floor_frames": [
+    784,
+    838
+   ],
+   "frames_floor_below_event": 0,
+   "bake_frames": [
+    748,
+    880
+   ],
+   "frames_computed": 103,
+   "frames_held": 30
+  },
+  {
+   "name": "U5 B local bend",
+   "appear": 1744,
+   "peak": 1785,
+   "leave": 2019,
+   "edge_on_min": 70.65591708419484,
+   "masked": 368282,
+   "floor_min": 0.2221057097107172,
+   "cap": "event",
+   "role": "local",
+   "fast": true,
+   "event_floor": 0.2221057097107172,
+   "event_floor_frames": [
+    1780,
+    1977
+   ],
+   "frames_floor_below_event": 0,
+   "bake_frames": [
+    1744,
+    2019
+   ],
+   "frames_computed": 215,
+   "frames_held": 61
+  },
+  {
+   "name": "U5 landed map",
+   "appear": 3075,
+   "peak": null,
+   "leave": 3331,
+   "edge_on_min": 9.536338839818345,
+   "masked": 246543,
+   "floor_min": 0.108,
+   "cap": "frame",
+   "role": "local",
+   "fast": true,
+   "bake_frames": [
+    3075,
+    3236
+   ],
+   "frames_computed": 162,
+   "frames_held": 0,
+   "key_write_s": 86.89,
+   "rect_timing": {
+    "seconds": {
+     "floor": 5.25,
+     "label": 5.86,
+     "head": 0.23
+    },
+    "calls": {
+     "floor": 720,
+     "label": 720,
+     "head": 720
+    },
+    "cache_hits": {
+     "floor": 109
+    },
+    "frame_work_s": 162.2,
+    "computed": 607
+   }
+  },
+  {
+   "name": "U5 C1 common",
+   "appear": 1354,
+   "peak": null,
+   "leave": 1651,
+   "edge_on_min": 58.04971181723662,
+   "masked": 0,
+   "floor_min": 0.3876799078941345,
+   "cap": "event",
+   "role": "common",
+   "fast": true,
+   "event_floor": 0.3876799078941345,
+   "event_floor_frames": [
+    1390,
+    1613
+   ],
+   "frames_floor_below_event": 0,
+   "bake_frames": [
+    1354,
+    1651
+   ],
+   "frames_computed": 161,
+   "frames_held": 137
+  },
+  {
+   "name": "U5 C2 common",
+   "appear": 1980,
+   "peak": null,
+   "leave": 2225,
+   "edge_on_min": 17.60854932968497,
+   "masked": 0,
+   "floor_min": 0.19278315804600715,
+   "cap": "event",
+   "role": "common",
+   "fast": true,
+   "event_floor": 0.19278315804600715,
+   "event_floor_frames": [
+    2016,
+    2183
+   ],
+   "frames_floor_below_event": 0,
+   "bake_frames": [
+    1980,
+    2225
+   ],
+   "frames_computed": 171,
+   "frames_held": 75
+  },
+  {
+   "name": "U5 C3 common",
+   "appear": 2972,
+   "peak": null,
+   "leave": 3123,
+   "edge_on_min": 17.831910194644028,
+   "masked": 0,
+   "floor_min": 0.2208303182810545,
+   "cap": "event",
+   "role": "common",
+   "fast": true,
+   "event_floor": 0.2418828605592251,
+   "event_floor_frames": [
+    3008,
+    3069
+   ],
+   "frames_floor_below_event": 36,
+   "bake_frames": [
+    2972,
+    3123
+   ],
+   "frames_computed": 152,
+   "frames_held": 0,
+   "key_write_s": 79.96,
+   "rect_timing": {
+    "seconds": {
+     "floor": 20.54,
+     "label": 34.93,
+     "head": 0.27
+    },
+    "calls": {
+     "floor": 696,
+     "label": 696,
+     "head": 696
+    },
+    "cache_hits": {
+     "floor": 155
+    },
+    "frame_work_s": 127.95,
+    "computed": 484
+   }
+  }
+ ],
+ "shaft_rev": [
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false
+ ],
+ "shaft_material_nodes": [
+  "ShaderNodeOutputMaterial:Material Output",
+  "ShaderNodeObjectInfo:Object Info",
+  "ShaderNodeEmission:Emission",
+  "ShaderNodeBsdfTransparent:Transparent BSDF",
+  "ShaderNodeMixShader:Mix Shader"
+ ],
+ "shaft_material_blend": "DITHERED",
+ "shaft_len_world": [
+  0.9995,
+  0.995,
+  1.0072,
+  1.0359,
+  0.9949,
+  1.0401,
+  1.0388,
+  0.9967,
+  0.9943,
+  1.0291,
+  1.0457,
+  0.9883,
+  1.0352
+ ],
+ "dashes": {
+  "count": 182,
+  "per_line": 14,
+  "duty": 0.55,
+  "fade_in": [
+   1644,
+   1701
+  ],
+  "fade_out": [
+   1820,
+   1871
+  ]
+ },
+ "glow": {
+  "count": 13,
+  "frames": [
+   1541,
+   1584
+  ],
+  "words": [
+   {
+    "w": "straight",
+    "f0": 1541,
+    "f1": 1548
+   },
+   {
+    "w": "origin",
+    "f0": 1575,
+    "f1": 1584
+   }
+  ]
+ },
+ "secs": 791.2,
+ "saved": "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/project/Direction-05-Ravi-v7-final.blend"
+}

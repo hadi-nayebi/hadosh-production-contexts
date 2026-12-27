@@ -1,0 +1,10 @@
+SLOT_ACQUIRED 2026-12-24 21:25:15 queue_s=6.7
+CALIBRATE {'bend_visible': [1743, 2084], 'bend_in_t': 54.86666666666667, 'bend_out_t': 65.4, 'runs': [(1743, 2084)]}
+A03 REPORT {"Distant | hearth": {"frames": [992, 3236, 2245], "world_radius_base": 0.00928146167368607, "old_px_base_median": 9.709951256619409, "old_px_base_range": [-486.532862077345, 1277.1639248352794], "new_px_base_range": [8.185251597039684, 67.24089425486672], "joint_depth_median": 1.189528465270996, "frames_at_FAR": 1903, "frames_at_O": 174, "camrel_spread": 1.2393323183059692}, "Distant | hearth | heart": {"frames": [992, 3236, 2245], "world_radius_base": 0.004886702016120966, "old_px_base_median": 5.112302356069964, "old_px_base_range": [-237.7572257090207, 853.114704632808], "new_px_base_range": [4.309545940927847, 35.40242098425194], "joint_depth_median": 1.189528465270996, "frames_at_FAR": 1903, "frames_at_O": 174, "camrel_spread": 1.2393323183059692}}
+Info: Saved "s3-A03.blend"
+A03 SAVED unit5-ravi-v2/project/u5-apply/s3-A03.blend
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/project/u5-apply/s2-A02.blend"
+
+Blender quit
+WORK_S 109.7 rc=0

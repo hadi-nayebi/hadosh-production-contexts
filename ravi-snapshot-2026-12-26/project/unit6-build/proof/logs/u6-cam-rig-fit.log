@@ -1,0 +1,11 @@
+option reference {'bbox': [190.3, 1165.9, 39.2, 651.1], 'out': 0, 'total': 119243, 'min_margin_px': 39.2}
+option pitch-25_k1.0_recommended {'bbox': [163.9, 1155.6, 91.9, 661.5], 'out': 0, 'total': 119243, 'min_margin_px': 58.5}
+option pitch+25_k1.0 {'bbox': [162.7, 1201.1, -94.6, 593.1], 'out': 11461, 'total': 119243, 'min_margin_px': -94.6}
+option side+25_k1.0 {'bbox': [35.8, 1203.7, -46.4, 672.7], 'out': 5961, 'total': 119243, 'min_margin_px': -46.4}
+option side-25_k1.0 {'bbox': [114.4, 1244.3, -45.1, 769.9], 'out': 6537, 'total': 119243, 'min_margin_px': -49.9}
+merged rig into unit6-build/spec/camera.json
+start [3.759448, 2.043935, 0.955969] end [3.769269, 2.091469, 0.976143]
+angle before/after deg 0.0001 25.0
+dolly keys [(1.0, 0.0), (758.0, 0.0), (759.0, 0.0), (760.0, 0.0068), (763.0, 0.063), (764.0, 0.0938), (766.0, 0.1698), (769.0, 0.3077), (772.0, 0.4652), (776.0, 0.6762), (779.0, 0.8182), (782.0, 0.9268), (784.0, 0.9756), (786.0, 0.9986), (787.0, 1.0), (1319.0, 1.0)]
+dolly fit worst t err 0.00018850425916672187
+fleet head angle after deg min 13.71 max 36.07 hub_px_after [640.0, -118.7]

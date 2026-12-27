@@ -1,0 +1,12 @@
+final camera vs look-back path f2972-3236: max pos 7.92e-07 u, max orient 7.73e-02 deg
+final camera vs fixed-base camera f1-2971: max matrix diff 0.00e+00 (must be ~0: unchanged before the look-back)
+
+FINAL scene camera, distant grid visible (C3)  f2972-3123
+  AX0 vanish 89.8->84.0 total 5.73 range 5.73 maxstep 0.330 | visible lines n=215 range 4.92 (82.5..87.4)
+  AX1 vanish 177.9->173.3 total 4.57 range 4.57 maxstep 0.242 | visible lines n=348 range 4.30 (175.9..180.2)
+  edge-on min 17.8 at f3123, start 71.5 end 17.8
+  origin px start [ 95. 412.] end [-3894.    92.] view-depth 1.19->0.27 (distance 1.30->1.04 u, off-axis 23.7->74.7 deg)
+  LIMITS: PASS
+  C3 min edge-on on final camera: 17.83 deg (limit >=15)
+  landing f3236 vs Unit 6 start pose: 0.00e+00 u
+FINAL CAMERA: FAIL

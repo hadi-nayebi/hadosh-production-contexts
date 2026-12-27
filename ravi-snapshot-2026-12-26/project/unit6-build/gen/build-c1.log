@@ -1,0 +1,57 @@
+stage lock_wait_start 2026-12-26T20:48:06+00:00
+stage lock_acquired 2026-12-26T20:48:06+00:00
+BUILD CHUNK SCOPE 1 702 skipped 0 rows; scoped spec /home/hatch/workspace/projects/section-zero-blender/unit6-build/spec-chunk-0001-0702
+CI REPORT (does not block): 56 report-tier check(s) not PASS: archive-report, audit-admission-film-use, auditor-dailies-rule, blender-detect, census-evidence, chat-scan, chunk-stills, claim-dims, code-done-evidence, code-done-review-entry, constraint, corrective-wait-unblock, dailies-trigger, daily-feeds-constraint, dash-panels-agree, dash-problem-stale, dashboard-atomic-png, dead-worker-held-state, debt-duplicate, drawn-opacity, drift, estimate-rebase, finished-at-on-done, focus, future-timestamp-gate, hadi-wait-blocker, headline-watchable, judged-dimensions, known-bad-shapes, lanes, long-job-split, look-census, method-panel, overrun-cause-on-done, prose-count-evidence, ready-count, redo-chain, render-policy, review-spelling-evidence, rework-gate, roles, roles-fix, rules-0155, skill-render-policy, skills-panel-match, skills-table-r2, staging-imports, started-kind-gate, strip-counter, throughput, throughput-first-round, timestamp-order-gate, under-review-cap, verdict-per-job, verdict-rereview, wrangler-draft - file a job
+BUILD CI (information only, does not block) False film check not PASS: builder-preflight FAIL, qa-join-music NOT RUN, u2-cam-rig FAIL, arrow-logic FAIL
+BUILD SELFTEST checks (information only, does not block) FAIL 23/26 ['composition (proof frames vs spec completeness)', 'camera rig vs spec rail/channels', 'owner resolution: every anim owner in an animated group = one editable object, every builder-resolved name = one ID in its library census']
+BUILD L0 render ok 1 2323
+BUILD L1 sets: no set library declared (MF16: Unit 6 is all computer space, no workshop set, NO LANGUAGE MODELS sign)
+BUILD L1 sets ok: static None movers [] rigged False
+BUILD L2 assets ok 15 groups; procedural 0 ; animated root U6 | props
+BUILD L3 desk words omitted by spec decision
+BUILD L2c arrow materials: declared 0 already in shot 0 linked 0
+BUILD L2c arrows ok: hubs {'Hub | local': [3.935529232, 2.896189451, 1.785004735]} arrows 0 leaders 0
+BUILD L4 static values proven in their libraries (not editable in the shot): 0
+BUILD L4 anim ok 541 channels
+BUILD L4b hide ok: keyed 136 carriers; driven in asset 0 ; dropped (replaced) 0
+BUILD L5 look ok 0 params (keys on view-layer props read by Attribute nodes)
+BUILD L6 camera rig ok
+BUILD L6b rigs ok []
+BUILD L6d camera children ok [] arrow children []
+BUILD L6c grid ok: Origin grid | Grid • local 1 on Hub | local [1-1916] z_axis True
+BUILD L7 sound ok 0 strips
+BUILD VERIFY camera rig max pos err 1.02e-06 max rot err 1.82e-06 rad
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/build_unit.py", line 1021, in <module>
+    main()
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/build_unit.py", line 1008, in main
+    v = verify(sc, d, cam, hp, fd)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/build_unit.py", line 764, in verify
+    W = X.composition_targets(lay, a, f, names)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/check_expect.py", line 1428, in composition_targets
+    return E.composition_expected(layout, anim, f, names)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/spec_eval.py", line 223, in composition_expected
+    W = world_matrices(layout, anim, f, names)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/spec_eval.py", line 194, in world_matrices
+    return {n: mw(n) for n in (names or layout['objects'])}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/spec_eval.py", line 194, in <dictcomp>
+    return {n: mw(n) for n in (names or layout['objects'])}
+               ^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/spec_eval.py", line 192, in mw
+    memo[n] = pm @ object_basis(o, by.get(n, []), st.get(n, []), f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/spec_eval.py", line 136, in object_basis
+    v = dict(location=list(layout_obj['loc']), rotation_euler=list(layout_obj['rot_euler']), scale=list(layout_obj['scale']),
+                                                                   ~~~~~~~~~~^^^^^^^^^^^^^
+KeyError: 'rot_euler'
+
+Error: script failed, file: 'kit/build_unit.py', exiting.
+
+Blender quit
+stage build_rc=1 2026-12-26T20:50:14+00:00

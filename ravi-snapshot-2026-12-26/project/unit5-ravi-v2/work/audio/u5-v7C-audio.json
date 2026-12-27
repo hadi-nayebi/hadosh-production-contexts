@@ -1,0 +1,24 @@
+{
+ "choice": "C",
+ "frames": 3236,
+ "seconds": 107.86666666666666,
+ "line_speech_frames": 95.7,
+ "gap_each_side_s": 0.888,
+ "u6_inpoint_shift_s": 4.7,
+ "u6_music_end_s": 245.44,
+ "margin_to_250s": 4.56,
+ "margin_to_recording_end_s": 16.59,
+ "FLAG": "g3_build_u5v7.py still mentions the superseded long timing; picture must be 3236 f (J50)",
+ "FLAG_C": "word flag \"buries with sets\" in every take; listening check / reword before shipping",
+ "line_lufs": -13.7,
+ "line_true_peak": -2.4,
+ "outputs": {
+  "voice": "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/work/audio/u5-v7C-voice.wav",
+  "bed": "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/work/audio/u5-v7C-bed.wav",
+  "mix": "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/work/audio/u5-v7C-mix.wav"
+ },
+ "mix_lufs_tp": [
+  -14.7,
+  -1.9
+ ]
+}
