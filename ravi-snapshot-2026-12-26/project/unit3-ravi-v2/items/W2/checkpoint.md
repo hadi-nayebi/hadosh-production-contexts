@@ -1,0 +1,10 @@
+- 09:36:36 start: brief read
+- 09:38:13 inspected: Generated.X runs ACROSS shaft (0.018 thick); local Z (Generated.Z) runs origin(0)->tip(1); arrowhead Z 0..0.077 base->tip; arrow static 3940-3992; Bounce colour (0.503,0.063,0.014)
+- 09:38:19 edit saved opening/Picture-03-W2.blend
+- 09:38:40 edit re-saved (head k=0.07 so head goes dark after sweep)
+- 09:39:14 verify ALL PASS (verify.txt); rendering 3960-3992
+- 09:39:46 render done seg.mp4 (queue 2.0 s, render 17.6 s); rendering v1 reference same range for diff
+- 09:40:44 CORRECTION received: no renders. Note: earlier seg vs v1ref diff = 0 px change in 3960-3992 -> diagnosing
+- 09:41:32 ROOT CAUSE: Unit 3 renders via opening/fast (CPU pass) which reads only flat Body/Bounce colour + Bounce strength default per material; Generated-coord node band is ignored (render diff = 0). Switching to sliced shaft: 24 length slices, each own material copy with keyed Bounce strength from the same band formula
+- 09:42:24 apply.py written, applied to fresh copy (2nd run = no-op)
+- 09:43:30 verify ALL PASS; touches.json/times.json written

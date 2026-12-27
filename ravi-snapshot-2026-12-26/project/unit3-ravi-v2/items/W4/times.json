@@ -1,0 +1,2 @@
+{"start":"2026-12-23T09:36:32+00:00","edit_s":303,"verify_s":41,"total_s":362,
+ "note":"edit_s includes a first attempt (extra Emission node, the brief's recommended approach) that I rendered before Hadi's 04:39 no-render correction: QUEUE_WAIT_S 10.1, RENDER_S 44.4, frames 2903-2931; it came out identical to v1 because Unit 3 renders through opening/fast, which only reads nodes Glow/Body/Bounce. Rebuilt with W3's Bounce-fold mechanism; final apply/verify is code-only."}

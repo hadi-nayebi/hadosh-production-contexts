@@ -1,0 +1,12 @@
+{
+ "worker":"W5",
+ "change":"Photo moment (viewfinder, 01 counter, flash, shutter blades, photograph ON) shifted +14 frames so the blades close / flash peaks on 'keep' (orig frame 2990)",
+ "objects":["B033","Tag | 01","01 | enamel","Ink | 01","Viewfinder corner","Viewfinder corner.001","Viewfinder corner.002","Viewfinder corner.003","Flash","Shutter blade","Shutter blade.001","B033 | Photograph","Photo | Full frame","Photo | paper","Photo | rim"],
+ "objects_keyed":["B033","Flash","Shutter blade","Shutter blade.001","B033 | Photograph"],
+ "actions":["B033Action","FlashAction","Shutter bladeAction","Shutter blade.001Action","B033 | PhotographAction"],
+ "materials":["B033 | Photograph (custom prop capture_frame 2972->2986 only; texture unchanged)"],
+ "frames_changed_original":[2957,3007],
+ "frames_to_render_original":[2956,3008],
+ "delta_frames":14,
+ "sound":"shutter must move +14 frames (+22400 samples) - see report.md; it is baked into u3-score.wav"
+}

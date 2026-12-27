@@ -1,0 +1,7 @@
+# W4 — canoe + hovercraft arrowheads glow together on "both" (orig frame 2913)
+- Mechanism (identical to W3): each arrowhead (Arrowhead.005 canoe, Arrowhead.011 hovercraft; heads only) gets its own copy of `Map | <boat> | line` + its own copied node-tree action. Extra emission s(f)·amber (0.922, 0.521, 0.125) is folded into the Bounce colour: Bounce = line(f) + s(f)/0.36·amber, strength stays 0.36. Works in Cycles and in the opening/fast raster (which ignores any extra nodes).
+- Envelope s: 0 @2907 → 1.0 @2913 → 1.0 @2919 → 0 @2927 (Unit 2 warm-focus, Bezier auto-clamped, baked per frame). Peak 1.0 = W3's value.
+- The teal→neutral ramp starts at 2923 inside the glow tail, so line(f) is read per frame from the original curve and baked 2906..2943 (ramp end key 2944 left alone): ramp unchanged at every frame except for the added amber.
+- Verify (code only, verify_result.json): 0 existing fcurves changed; only 2 slot changes; shafts and pins evaluate identically 2880–2970; Body and Bounce strength identical; added emission pure amber (channel spread 0); nonzero 2908–2926; max 1.0 min 0; no overshoot, no blink; frames 2928–2970 identical to v1.
+- Apply run twice on a fresh copy → same result (idempotent).
+- Issue found: the brief's "extra Emission node" doesn't render in Unit 3 (fast raster). My pre-correction render of it (seg_attempt1_extra_node_invisible.mp4) matched v1. No before/after PNGs: no render per the correction.

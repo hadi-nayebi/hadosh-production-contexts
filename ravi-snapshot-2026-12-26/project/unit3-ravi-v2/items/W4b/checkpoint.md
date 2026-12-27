@@ -1,0 +1,2 @@
+- 09:46:32 apply.py written
+- 09:47:54 applied on fresh v1 copy; check.py + W4/verify.py diff pass; idempotent; touches/times/report written. DONE

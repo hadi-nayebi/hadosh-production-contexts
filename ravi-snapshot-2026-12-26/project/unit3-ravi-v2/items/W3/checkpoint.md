@@ -1,0 +1,9 @@
+- 2026-12-23T09:36:35+00:00 start
+- 2026-12-23T09:37:01+00:00 blend saved (peak 1.2)
+- 2026-12-23T09:37:13+00:00 blend re-saved with peak 1.0; glow_params.json written
+- 2026-12-23T09:37:24+00:00 verify pass (slots, links, original material untouched, 0 existing fcurves changed, no overshoot/blink)
+- 2026-12-23T09:37:29+00:00 render queued 1508-1536
+- 2026-12-23T09:39:47+00:00 ISSUE: first render identical to v1 — Unit 3 renders via opening/fast (tabletop raster), which reads only nodes named Glow/Body/Bounce; an extra Emission node is invisible to it. Rebuilding glow through the Bounce node of the material copy.
+- 2026-12-23T09:40:49+00:00 apply.py + glow_params.json (mechanism note for W4) written
+- 2026-12-23T09:41:22+00:00 verify done
+- 2026-12-23T09:41:49+00:00 done: touches.json, times.json, report.md

@@ -1,0 +1,5 @@
+- 09:46:29 start: read W2 apply/report/verify + consistency F1
+- 09:47:40 probed v1: source material colour keys end at 3311 (constant), no strength curve; fast renderer emission = strength * Bounce colour
+- 09:48:20 apply.py v1 crashed (bus error: keyframe refs stale after inserts) - fixed by setting interpolation after inserting
+- 09:49:02 apply on fresh copy Picture-03-W2b.blend OK; 2nd run no-op
+- 09:50:04 verify ALL PASS (verify.txt); touches/times/report written. No render.

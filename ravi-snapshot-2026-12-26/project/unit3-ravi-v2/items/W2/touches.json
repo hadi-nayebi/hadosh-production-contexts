@@ -1,0 +1,27 @@
+{
+ "objects": [
+  "Shaft | speedboat",
+  "Arrowhead.013"
+ ],
+ "meshes_edited": [
+  "Shaft | speedboat (mesh data: sliced into 24 length rings, 32->400 verts, shape unchanged)"
+ ],
+ "materials_added": [
+  "Map | speedboat | line | glint shaft 01..24",
+  "Map | speedboat | line | glint head"
+ ],
+ "materials_untouched_note": "Map | speedboat | line stays on Porcelain pin.090 and B035 | Copper line",
+ "actions_added": [
+  "<each new material> | action (copy of NodetreeAction.044 colour keys + Bounce strength keys)"
+ ],
+ "frames_changed": [
+  3967,
+  3985
+ ],
+ "frame_range_to_render": [
+  3960,
+  3992
+ ],
+ "frame_numbering": "original Unit 3 (Cut 13)",
+ "renderer_note": "fast tabletop pass: must rebuild Renderer after apply (mesh + slot change); film.py builds it fresh each run"
+}

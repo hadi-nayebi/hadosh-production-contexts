@@ -1,0 +1,363 @@
+{
+ "existing_fcurves_changed": 0,
+ "new_action_curves": [
+  "Shader NodetreeAction | canoe head honey W4b",
+  "Shader NodetreeAction | hovercraft head honey W4b"
+ ],
+ "new_fcurve_count": 16,
+ "slot_changes": {
+  "Arrowhead.005": [
+   [
+    "Map | canoe | line"
+   ],
+   [
+    "Map | canoe | head honey W4b"
+   ]
+  ],
+  "Arrowhead.011": [
+   [
+    "Map | hovercraft | line"
+   ],
+   [
+    "Map | hovercraft | head honey W4b"
+   ]
+  ]
+ },
+ "eval_maxdiff_2880_2970": {
+  "Arrowhead.005": 0.7912979125976562,
+  "Arrowhead.011": 0.7912979125976562,
+  "Shaft | canoe": 0.0,
+  "Shaft | hovercraft": 0.0,
+  "Porcelain pin.074": 0.0,
+  "Porcelain pin.086": 0.0
+ },
+ "strength_maxdiff": 0.0,
+ "head_changed_frames": {
+  "Arrowhead.005": [
+   2914,
+   2943,
+   30
+  ],
+  "Arrowhead.011": [
+   2914,
+   2943,
+   30
+  ]
+ },
+ "n_mats": [
+  347,
+  349
+ ],
+ "n_actions": [
+  294,
+  296
+ ],
+ "idempotent": true,
+ "in_blend_check": {
+  "Arrowhead.005": {
+   "material": "Map | canoe | head honey W4b",
+   "action": "Shader NodetreeAction | canoe head honey W4b",
+   "slots": [
+    "Map | canoe | head honey W4b"
+   ],
+   "outside_2913_2944_maxdiff": 0,
+   "changed_whole_frames": [
+    2914,
+    2943,
+    30
+   ],
+   "values": {
+    "2912": {
+     "body": [
+      0.0,
+      0.13287,
+      0.09306
+     ],
+     "fast_fill": [
+      0.0,
+      0.0478,
+      0.0335
+     ],
+     "fast_direct": [
+      0.0,
+      0.1129,
+      0.0697
+     ]
+    },
+    "2913": {
+     "body": [
+      0.0,
+      0.13287,
+      0.09306
+     ],
+     "fast_fill": [
+      0.0,
+      0.0478,
+      0.0335
+     ],
+     "fast_direct": [
+      0.0,
+      0.1129,
+      0.0697
+     ]
+    },
+    "2918": {
+     "body": [
+      0.39565,
+      0.23979,
+      0.06563
+     ],
+     "fast_fill": [
+      0.1424,
+      0.0863,
+      0.0236
+     ],
+     "fast_direct": [
+      0.3614,
+      0.2037,
+      0.0492
+     ]
+    },
+    "2923": {
+     "body": [
+      0.7913,
+      0.3467,
+      0.0382
+     ],
+     "fast_fill": [
+      0.2849,
+      0.1248,
+      0.0138
+     ],
+     "fast_direct": [
+      0.7229,
+      0.2946,
+      0.0286
+     ]
+    },
+    "2933": {
+     "body": [
+      0.45398,
+      0.20226,
+      0.02753
+     ],
+     "fast_fill": [
+      0.1634,
+      0.0728,
+      0.0099
+     ],
+     "fast_direct": [
+      0.4147,
+      0.1719,
+      0.0206
+     ]
+    },
+    "2943": {
+     "body": [
+      0.06959,
+      0.03765,
+      0.01536
+     ],
+     "fast_fill": [
+      0.0251,
+      0.0136,
+      0.0055
+     ],
+     "fast_direct": [
+      0.0636,
+      0.032,
+      0.0115
+     ]
+    },
+    "2944": {
+     "body": [
+      0.0648,
+      0.0356,
+      0.01521
+     ],
+     "fast_fill": [
+      0.0233,
+      0.0128,
+      0.0055
+     ],
+     "fast_direct": [
+      0.0592,
+      0.0303,
+      0.0114
+     ]
+    },
+    "2945": {
+     "body": [
+      0.0648,
+      0.0356,
+      0.01521
+     ],
+     "fast_fill": [
+      0.0233,
+      0.0128,
+      0.0055
+     ],
+     "fast_direct": [
+      0.0592,
+      0.0303,
+      0.0114
+     ]
+    }
+   },
+   "monotonic_no_overshoot": true
+  },
+  "Arrowhead.011": {
+   "material": "Map | hovercraft | head honey W4b",
+   "action": "Shader NodetreeAction | hovercraft head honey W4b",
+   "slots": [
+    "Map | hovercraft | head honey W4b"
+   ],
+   "outside_2913_2944_maxdiff": 0,
+   "changed_whole_frames": [
+    2914,
+    2943,
+    30
+   ],
+   "values": {
+    "2912": {
+     "body": [
+      0.0,
+      0.13287,
+      0.09306
+     ],
+     "fast_fill": [
+      0.0,
+      0.0478,
+      0.0335
+     ],
+     "fast_direct": [
+      0.0,
+      0.1129,
+      0.0697
+     ]
+    },
+    "2913": {
+     "body": [
+      0.0,
+      0.13287,
+      0.09306
+     ],
+     "fast_fill": [
+      0.0,
+      0.0478,
+      0.0335
+     ],
+     "fast_direct": [
+      0.0,
+      0.1129,
+      0.0697
+     ]
+    },
+    "2918": {
+     "body": [
+      0.39565,
+      0.23979,
+      0.06563
+     ],
+     "fast_fill": [
+      0.1424,
+      0.0863,
+      0.0236
+     ],
+     "fast_direct": [
+      0.3614,
+      0.2037,
+      0.0492
+     ]
+    },
+    "2923": {
+     "body": [
+      0.7913,
+      0.3467,
+      0.0382
+     ],
+     "fast_fill": [
+      0.2849,
+      0.1248,
+      0.0138
+     ],
+     "fast_direct": [
+      0.7229,
+      0.2946,
+      0.0286
+     ]
+    },
+    "2933": {
+     "body": [
+      0.45398,
+      0.20226,
+      0.02753
+     ],
+     "fast_fill": [
+      0.1634,
+      0.0728,
+      0.0099
+     ],
+     "fast_direct": [
+      0.4147,
+      0.1719,
+      0.0206
+     ]
+    },
+    "2943": {
+     "body": [
+      0.06959,
+      0.03765,
+      0.01536
+     ],
+     "fast_fill": [
+      0.0251,
+      0.0136,
+      0.0055
+     ],
+     "fast_direct": [
+      0.0636,
+      0.032,
+      0.0115
+     ]
+    },
+    "2944": {
+     "body": [
+      0.0648,
+      0.0356,
+      0.01521
+     ],
+     "fast_fill": [
+      0.0233,
+      0.0128,
+      0.0055
+     ],
+     "fast_direct": [
+      0.0592,
+      0.0303,
+      0.0114
+     ]
+    },
+    "2945": {
+     "body": [
+      0.0648,
+      0.0356,
+      0.01521
+     ],
+     "fast_fill": [
+      0.0233,
+      0.0128,
+      0.0055
+     ],
+     "fast_direct": [
+      0.0592,
+      0.0303,
+      0.0114
+     ]
+    }
+   },
+   "monotonic_no_overshoot": true
+  },
+  "heads_match_2900_2960_maxdiff": 0.0
+ }
+}

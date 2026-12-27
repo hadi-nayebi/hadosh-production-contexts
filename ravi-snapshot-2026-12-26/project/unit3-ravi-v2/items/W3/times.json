@@ -1,0 +1,7 @@
+{
+ "start": "2026-12-23T04:36:35-05:00",
+ "edit_s": 254,
+ "verify_s": 47,
+ "total_s": 345,
+ "notes": "edit_s includes a wasted first attempt (extra Emission node, invisible to the fast tabletop renderer; one 18.1 s render + 12.0 s v1 reference render through the lock, queue 0 s, before Hadi's 04:39 no-render correction). Final edit+verify in code only."
+}

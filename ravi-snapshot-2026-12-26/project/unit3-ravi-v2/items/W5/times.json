@@ -1,0 +1,6 @@
+{"worker":"W5","start":"2026-12-23T04:36:32-05:00",
+ "edit_s":264, "edit_note":"start -> apply.py-built Picture-03-W5.blend saved (04:40:56). First manual edit was saved ~04:38; time includes the shutter-sound research interleaved and the rewrite as apply.py after the 04:39 correction",
+ "verify_s":38, "verify_note":"fcurve diff (15/1614 changed, all on W5 objects), per-frame curve scan 2950-3070 (exact +14, no overshoot/blink, photo hold 3008-3055), static-scene check 2944-3000 (0 other animated channels), idempotency rerun (D=0, identical)",
+ "total_s":343,
+ "render":"none per correction; a 2950-3010 test render had already finished before the correction arrived (queue 42.6 s, render 27.6 s) - items/W5/seg.mp4, used only for before/after PNG evidence",
+ "before_png":"before.png (v1 movie frame 2956 = orig 2976, flash peak)", "after_png":"after.png (W5 frame 2990, flash peak; mean luma 250 both)"}

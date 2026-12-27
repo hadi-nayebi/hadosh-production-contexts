@@ -1,0 +1,6 @@
+{"peak_strength": 1.0,
+ "color": [0.922, 0.521, 0.125],
+ "envelope": {"P-6": 0.0, "P": 1.0, "P+6": 1.0, "P+14": 0.0},
+ "interpolation": "Bezier, AUTO_CLAMPED handles (sampled per frame)",
+ "IMPORTANT_mechanism": "Unit 3 renders through opening/fast (tabletop raster), which reads ONLY nodes named Glow/Body/Bounce. An extra Emission node is invisible to it (W3 tested: render identical to v1). Fold the glow into the Bounce node of a material copy (own copied node-tree action): Bounce.color(f) = line + s(f)/0.36*amber, Bounce strength stays 0.36, keys baked at every frame P-7..P+15 with LINEAR interpolation. Emitted = 0.36*line + s(f)*amber in both Cycles and fast. See items/W3/apply.py.",
+ "why_1.0": "Scene view transform Standard; amber at strength 1.0 adds ~0.92 linear red = on-screen ~#F6BF63 (Unit 2 warm focus) without clipping; 1.2 clips red."}

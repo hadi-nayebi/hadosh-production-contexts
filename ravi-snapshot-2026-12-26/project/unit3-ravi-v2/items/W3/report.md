@@ -1,0 +1,6 @@
+# W3 — galleon arrow glow on "direction." (Unit 3, original frame 1518)
+- Objects: Shaft | galleon + Arrowhead.002 (pin untouched) → new material copy `Map | galleon | line | glow W3` with its own action `Shader NodetreeAction | galleon glow W3`.
+- Glow: warm amber (0.922, 0.521, 0.125), strength 0 @1512 → **1.0** @1518 → 1.0 @1524 → 0 @1532 (Bezier auto-clamped, Unit 2 envelope). Peak 1.0 = on-screen ≈ #F6BF63 under the Standard view, no clipping.
+- Mechanism: Unit 3 renders via opening/fast, which reads only nodes Glow/Body/Bounce. A first attempt with an extra Emission node rendered identical to v1, so the glow is folded into the Bounce emission: Bounce.color = line + s/0.36·amber (strength stays 0.36), baked per frame 1511–1533, linear. Same result in Cycles and the fast pass.
+- Verify (code): apply.py run twice on a fresh v1 copy → identical (idempotent); 0 existing fcurves changed; only 2 slot changes, 1 new material, 1 new action, no object changes; fast-pass emission per frame rises monotonic 1513–1518, holds 1.0 to 1524, falls monotonic to 0 at 1532, no overshoot/blink; pin fill unchanged; both objects visible 1512–1532.
+- Deliverables: apply.py, touches.json, glow_params.json, times.json. Test copy: work/project/opening/Picture-03-W3.blend.

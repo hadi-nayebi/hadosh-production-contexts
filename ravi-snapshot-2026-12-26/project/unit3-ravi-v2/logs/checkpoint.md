@@ -1,0 +1,24 @@
+- start 09:31 UTC. project tree copied from v1.
+- 09:32 Block A: label24.blend made (delta_scale x1.5 on 24 label roots); rendering 4 test frames x2
+- 09:35 UTC CHECKPOINT before restructure (Hadi 04:35: one worker per item).
+  W1 label test: label24.blend built (scripts/label24.py, delta_scale x1.5 on 24 label roots: Tag|*, Word|*, Ink|smaller, B035 Speedboat coordinates, B021 Galleon pair/first coordinate). 8 test frames rendered (frames 300,1100,2700,3730; v1 vs l24) in label-test/raw/, 10-13 s each. Side-by-side next.
+  Findings for W2-W5 (original Unit 3 frame numbers; v1 pauses applied at assembly):
+   - words: direction. F1518, both F2913 ("Yet both are boats"), keep F2990, perpendicular F3976.
+   - arrows: Vector|X > Length|X > Shaft|X (mesh) and Head|X > Arrowhead.NNN; material 'Map | X | line' (Body diffuse + Bounce emission 0.36 + Add) shared by shaft, arrowhead, pin. Colour changes in Unit 3 = keyed Body+Bounce colour ramps ~20 f.
+   - Unit 1 shimmer precedent: material 'B007 | Numeral glint' = emission strength via MapRange(|GeneratedX - c|, 0..0.143 -> 1.48..0.36), c keyed -0.22 -> 1.22 over 20 f (919-939), Bezier.
+   - Unit 1 glow precedent: emission strength pulse (CRT Phosphor 1.22->2.8->1.22 over ~19 f). Unit 2 'warm focus' highlight: empty scale 0/6/12/20 f envelope (465,471,477,485) with child 'Warm reflection' amber #F6BF63 (0.922,0.521,0.125).
+   - ITEM 4 FINDING: at F2913 canoe AND hovercraft arrows are ALREADY the same teal (0,0.133,0.093) (highlight 2752-2780); v1 taste text was wrong. A colour change would show nothing. Proposed: joint glow pulse on both arrowheads on "both" (same glow as W3) and flag to Hadi.
+   - Photo: viewfinder B033 scale 2957-2971 off 2976; Flash 2970-2983; Shutter blade(.001) loc 2972-2981; Photograph on 2983-2994 (off 3055-3066). No shutter-sound strip found in u3-strips.json (takes only) — W5 must find where the shutter sound lives (Cut 16 mix vs v1 wav) and whether v1 lost it.
+- W1 done 09:37 UTC: label-test/side-by-side-{300,1100,2700,3730}.png, phone-*.png, all-side-by-side.png, SUMMARY.md. W2-W5 spawned 09:37 UTC with items/BRIEF.md + scripts/render_lock.sh.
+- 09:40 UTC Hadi correction: one combined render; workers deliver apply.py + touches.json, code-verify only.
+- 09:43 UTC W1 redo per Hadi 04:41: ONE frame (orig 2700), mixed sizes, 1 Blender save + 1 frame render 22 s total. label-test/mixed/label-16-vs-24-one-frame.png. W3 done (edit 254 s, verify 47 s; found extra nodes invisible in fast renderer -> Bounce keyed).
+- 09:45 UTC W1 three-style frame (Hadi 04:44 + audit F6): label-test/three/label-three-styles-one-frame.png, 21 s incl 1-frame render. Lora plaques not resized (speedboat text overruns plaque) - noted. Audit fix list read; W4b (F3 honey ramp) + W5b (F5 audio duck+shutter, kit audio ext) spawned 09:46 UTC. W3 merged copy retimed to F2 12-frame envelope (P-4/P/P+2/P+8) in scripts/merge/W3_apply.py (coordinator edit ~1 min). W5 needs F4 re-check (exposure.py/verify_print.py).
+- 09:46 UTC W2 done (edit 353 s, verify 53 s; 24-ring per-ring Bounce strength sweep, arrow orange, 20 f). Doesn't match audit F1 (cream #FFD694, ~15 f) -> W2b spawned to adapt. Waiting: W2b, W4b, W5b. Then merge W2b+W3(merge copy)+W4b+W5 into Picture-03-Ravi-v2.blend, one batch render.
+- 09:48 UTC W4b done (edit 117 s, verify 53 s). Merged W3(F2 12f)+W4b+W5 into work/project/opening/Picture-03-Ravi-v2-partial.blend in 5+2 s; checked flash keys 2984/85/96/97, W3 envelope 1514-1526. verify_print.py hardcodes 2972/3012/frame+83 (=3069 would be after photo off at 3055) -> F7b check done from batch render pixels instead. Waiting W2b, W5b.
+- 09:49 UTC W5b done (edit 122 s, verify 59 s): kit/audio.py gain_env+effects+envelope proof; work/audio/u3-v2.wav. Old kit audio.py backed up to kit-backup/. Waiting W2b only.
+- 09:50 UTC Hadi 04:50 REJECTED F5 envelope duck. u3-v2.wav renamed REJECTED-envelope-*. Kit gain_env/effects left in kit unused for Unit 3. Audio waits on clean-music/FOUND.md.
+- 09:51 UTC W2b done (edit 153 s, verify 62 s). Merged W2b -> Picture-03-Ravi-v2.blend (5 s). Batch render started: s1 1508-1536, s2 2905-3012 (W4b+W5 joined), s3 3958-3994. Estimate ~3 min (≈1.2 s/f tabletop held), 2x cap 6 min.
+- 09:53 UTC batch render DONE: s1 29 s (29 f), s2 37 s (108 f), s3 18 s (37 f) = 84 s for 174 frames. clean-music/FOUND.md absent.
+- 09:58 UTC seg_check done (17 s): changes exactly in W3 1515-1525, W4b 2914-2943, W5 flash 2987-2993 (old 2973-2979 gone)+photo 2994-3007, W2b 3971-3982; elsewhere noise floor 0.69 mean/<=11 px. Assembling picture-only (audio waits on clean music).
+- 10:02 UTC strips + changes log written
+- 10:03 UTC picture-only assembled 262 s (21.5 MB, 4084 f); QA-picture 30 s. Audio blocked on clean music (clean-music/FOUND.md absent). Doc append deferred until audio.

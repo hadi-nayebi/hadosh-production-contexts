@@ -1,0 +1,14 @@
+{
+ "objects": ["Shaft | speedboat", "Arrowhead.013"],
+ "meshes_edited": ["Shaft | speedboat (mesh data: cut into 24 length rings, shape unchanged)"],
+ "materials_added": ["Map | speedboat | line | sheen shaft 01..24", "Map | speedboat | line | sheen head"],
+ "materials_untouched_note": "Map | speedboat | line stays on Porcelain pin.090 and B035 | Copper line; Head | speedboat untouched",
+ "actions_added": ["<each new material> | action (copy of original colour keys + Bounce colour R,G,B and Bounce strength keys 3965..3987, LINEAR)"],
+ "keyed_window": [3965, 3987],
+ "frames_changed": [3970, 3982],
+ "frame_range_to_render": [3962, 3990],
+ "frame_numbering": "original Unit 3 (Cut 13)",
+ "colour": "CREAM #FFD694 -> linear (1.0, 0.6724, 0.2961)",
+ "renderer_note": "opening/fast: rebuild Renderer after apply (mesh + slot change); film.py builds it fresh each run",
+ "replaces": "W2 (orange glint). Do not apply both; apply.py asserts W2 is absent."
+}
