@@ -1,0 +1,366 @@
+ADDED /scene/compositor_nodes/detail
+CHANGED /scene/custom_props/cycles '<bpy id prop: owner="SC04 • A third number", name="cycles", address=0x7fc549a48 '<bpy id prop: owner="SC04 • A third number", name="cycles", address=0x7f3bf34d5
+ADDED /scene/render_post
+ADDED /scene/view_layer_collections
+scene render_post {'use_compositing': True, 'use_sequencer': False, 'use_single_layer': False}
+vlc ViewLayer excluded [['Scene Collection/Dissolve | linked surfaces', True, False]]
+vlc Under excluded [['Scene Collection/Printed surfaces', True, False]]
+{
+ "nodes": [
+  {
+   "name": "Render Layers",
+   "type": "CompositorNodeRLayers",
+   "mute": false,
+   "blend_type": null,
+   "use_alpha": null,
+   "use_clamp": null,
+   "layer": "ViewLayer",
+   "scene": "04 \u2022 A third number",
+   "inputs": [],
+   "outputs": [
+    [
+     "Image",
+     "RGBA"
+    ],
+    [
+     "Alpha",
+     "VALUE"
+    ],
+    [
+     "Depth",
+     "VALUE"
+    ],
+    [
+     "Normal",
+     "VECTOR"
+    ],
+    [
+     "UV",
+     "VECTOR"
+    ],
+    [
+     "Vector",
+     "VECTOR"
+    ],
+    [
+     "Position",
+     "VECTOR"
+    ],
+    [
+     "Deprecated",
+     "RGBA"
+    ],
+    [
+     "Deprecated",
+     "RGBA"
+    ],
+    [
+     "Shadow",
+     "RGBA"
+    ],
+    [
+     "AO",
+     "RGBA"
+    ],
+    [
+     "Deprecated",
+     "RGBA"
+    ],
+    [
+     "Deprecated",
+     "RGBA"
+    ],
+    [
+     "Deprecated",
+     "RGBA"
+    ],
+    [
+     "IndexOB",
+     "VALUE"
+    ],
+    [
+     "IndexMA",
+     "VALUE"
+    ],
+    [
+     "Mist",
+     "VALUE"
+    ],
+    [
+     "Emit",
+     "RGBA"
+    ],
+    [
+     "Env",
+     "RGBA"
+    ],
+    [
+     "DiffDir",
+     "RGBA"
+    ],
+    [
+     "DiffInd",
+     "RGBA"
+    ],
+    [
+     "DiffCol",
+     "RGBA"
+    ],
+    [
+     "GlossDir",
+     "RGBA"
+    ],
+    [
+     "GlossInd",
+     "RGBA"
+    ],
+    [
+     "GlossCol",
+     "RGBA"
+    ],
+    [
+     "TransDir",
+     "RGBA"
+    ],
+    [
+     "TransInd",
+     "RGBA"
+    ],
+    [
+     "TransCol",
+     "RGBA"
+    ],
+    [
+     "SubsurfaceDir",
+     "RGBA"
+    ],
+    [
+     "SubsurfaceInd",
+     "RGBA"
+    ],
+    [
+     "SubsurfaceCol",
+     "RGBA"
+    ]
+   ]
+  },
+  {
+   "name": "Render Layers.001",
+   "type": "CompositorNodeRLayers",
+   "mute": false,
+   "blend_type": null,
+   "use_alpha": null,
+   "use_clamp": null,
+   "layer": "Under the prints",
+   "scene": "04 \u2022 A third number",
+   "inputs": [],
+   "outputs": [
+    [
+     "Image",
+     "RGBA"
+    ],
+    [
+     "Alpha",
+     "VALUE"
+    ],
+    [
+     "Depth",
+     "VALUE"
+    ],
+    [
+     "Normal",
+     "VECTOR"
+    ],
+    [
+     "UV",
+     "VECTOR"
+    ],
+    [
+     "Vector",
+     "VECTOR"
+    ],
+    [
+     "Position",
+     "VECTOR"
+    ],
+    [
+     "Deprecated",
+     "RGBA"
+    ],
+    [
+     "Deprecated",
+     "RGBA"
+    ],
+    [
+     "Shadow",
+     "RGBA"
+    ],
+    [
+     "AO",
+     "RGBA"
+    ],
+    [
+     "Deprecated",
+     "RGBA"
+    ],
+    [
+     "Deprecated",
+     "RGBA"
+    ],
+    [
+     "Deprecated",
+     "RGBA"
+    ],
+    [
+     "IndexOB",
+     "VALUE"
+    ],
+    [
+     "IndexMA",
+     "VALUE"
+    ],
+    [
+     "Mist",
+     "VALUE"
+    ],
+    [
+     "Emit",
+     "RGBA"
+    ],
+    [
+     "Env",
+     "RGBA"
+    ],
+    [
+     "DiffDir",
+     "RGBA"
+    ],
+    [
+     "DiffInd",
+     "RGBA"
+    ],
+    [
+     "DiffCol",
+     "RGBA"
+    ],
+    [
+     "GlossDir",
+     "RGBA"
+    ],
+    [
+     "GlossInd",
+     "RGBA"
+    ],
+    [
+     "GlossCol",
+     "RGBA"
+    ],
+    [
+     "TransDir",
+     "RGBA"
+    ],
+    [
+     "TransInd",
+     "RGBA"
+    ],
+    [
+     "TransCol",
+     "RGBA"
+    ],
+    [
+     "SubsurfaceDir",
+     "RGBA"
+    ],
+    [
+     "SubsurfaceInd",
+     "RGBA"
+    ],
+    [
+     "SubsurfaceCol",
+     "RGBA"
+    ]
+   ]
+  },
+  {
+   "name": "Mix",
+   "type": "CompositorNodeMixRGB",
+   "mute": false,
+   "blend_type": "MIX",
+   "use_alpha": false,
+   "use_clamp": false,
+   "layer": null,
+   "scene": null,
+   "inputs": [
+    [
+     "Fac",
+     "VALUE",
+     false,
+     0.0
+    ],
+    [
+     "Image",
+     "RGBA",
+     true,
+     null
+    ],
+    [
+     "Image",
+     "RGBA",
+     true,
+     null
+    ]
+   ],
+   "outputs": [
+    [
+     "Image",
+     "RGBA"
+    ]
+   ]
+  },
+  {
+   "name": "Composite",
+   "type": "CompositorNodeComposite",
+   "mute": false,
+   "blend_type": null,
+   "use_alpha": true,
+   "use_clamp": null,
+   "layer": null,
+   "scene": null,
+   "inputs": [
+    [
+     "Image",
+     "RGBA",
+     true,
+     null
+    ],
+    [
+     "Alpha",
+     "VALUE",
+     false,
+     1.0
+    ]
+   ],
+   "outputs": []
+  }
+ ],
+ "links": [
+  [
+   "Render Layers",
+   0,
+   "Mix",
+   1
+  ],
+  [
+   "Render Layers.001",
+   0,
+   "Mix",
+   2
+  ],
+  [
+   "Mix",
+   0,
+   "Composite",
+   0
+  ]
+ ]
+}

@@ -1,0 +1,9 @@
+cpulock: normal waited 61.8s
+BOUNDARY keyed-fac: uncovered layer 'Under the prints' on Fac change intervals [[50, 59], [84, 93], [117, 126], [419, 455], [716, 727], [751, 762], [817, 828], [1082, 1108], [1273, 1305], [1409, 1444], [1453, 1468], [1516, 1527], [1538, 1549], [1560, 1571], [1679, 1696], [1727, 1752], [2250, 2262], [2440, 2457]] (326 frames), unreadable 0 -> fix1-acceptance.json
+CHECK_DUMP fix1 PASS
+U2_rc=0
+CHECK_DUMP v6 PASS
+U3_rc=0
+BOUNDARY constant-fac-0: uncovered layer None on Fac change intervals [] (0 frames), unreadable 10 -> v3-acceptance.json
+CHECK_DUMP v3 PASS
+U4_final_rc=0

@@ -1,0 +1,5 @@
+PASS known-bad fails: acceptance JSON missing the Fac-link item 9
+CHECK_DUMP SELFTEST PASS 94/94
+0
+BOUNDARY constant-fac-0: uncovered layer None on Fac change intervals [] (0 frames), unreadable 10 -> v3-acceptance.json
+CHECK_DUMP v3 PASS
