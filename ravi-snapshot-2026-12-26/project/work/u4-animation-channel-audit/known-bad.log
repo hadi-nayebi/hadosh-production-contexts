@@ -1,0 +1,24 @@
+PASS reference scale bezier named: class object verdict BEZIER-SCALE-ALPHA flags ['BEZIER-SCALE-ALPHA'] want object/BEZIER-SCALE-ALPHA
+PASS reference location pass: class object verdict PASS flags [] want object/PASS
+PASS reference rig pass: class rig verdict PASS flags [] want rig/PASS
+PASS reference hide constant pass: class object verdict PASS flags [] want object/PASS
+PASS planted NaN key: class object verdict NONFINITE flags ['NONFINITE', 'BEZIER-SCALE-ALPHA'] want object/NONFINITE
+PASS planted inf key: class object verdict NONFINITE flags ['NONFINITE', 'BEZIER-SCALE-ALPHA'] want object/NONFINITE
+PASS planted string value: class object verdict NONFINITE flags ['NONFINITE', 'BEZIER-SCALE-ALPHA'] want object/NONFINITE
+PASS planted bool value: class object verdict NONFINITE flags ['NONFINITE', 'BEZIER-SCALE-ALPHA'] want object/NONFINITE
+PASS planted orphan never-drawn: class object verdict ORPHAN-NEVER-DRAWN flags ['ORPHAN-NEVER-DRAWN'] want object/ORPHAN-NEVER-DRAWN
+PASS planted constant-keyed: class object verdict CONSTANT-KEYED flags ['CONSTANT-KEYED'] want object/CONSTANT-KEYED
+PASS planted bezier alpha: class material verdict BEZIER-SCALE-ALPHA flags ['BEZIER-SCALE-ALPHA'] want material/BEZIER-SCALE-ALPHA
+PASS planted span out of range: class object verdict FAIL-SPAN flags ['FAIL-SPAN', 'BEZIER-SCALE-ALPHA'] want object/FAIL-SPAN
+PASS planted unknown interp: class object verdict FAIL-INTERP flags ['FAIL-INTERP'] want object/FAIL-INTERP
+PASS planted empty interp: class object verdict FAIL-INTERP flags ['FAIL-INTERP'] want object/FAIL-INTERP
+PASS planted hide bezier: class object verdict FAIL-INTERP flags ['FAIL-INTERP'] want object/FAIL-INTERP
+PASS planted modifier undeclared: class object verdict FAIL-INTERP flags ['FAIL-INTERP', 'BEZIER-SCALE-ALPHA'] want object/FAIL-INTERP
+PASS planted synonym path: class near-miss verdict NEAR-MISS flags [] want near-miss/NEAR-MISS
+PASS planted synonym alpha path: class near-miss verdict BEZIER-SCALE-ALPHA flags ['BEZIER-SCALE-ALPHA'] want near-miss/BEZIER-SCALE-ALPHA
+PASS extra member judged: class object verdict PASS flags [] want object/PASS
+reference locked Unit 3 GEN evaluated channels 1238 finite 1045 nonfinite named 193 unreadable 0 frames 842
+reference Unit 3 source fcurves 1869 verdicts {'BEZIER-SCALE-ALPHA': 491, 'CONSTANT-KEYED': 643, 'PASS': 735}
+reference Unit 3 hard failures 0
+known-bad plants 19 failures 0
+KNOWN-BAD PASS

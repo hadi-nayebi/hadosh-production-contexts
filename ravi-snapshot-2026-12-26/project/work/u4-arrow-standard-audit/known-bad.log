@@ -1,0 +1,15 @@
+known-bad planted old small head             -> FAIL-SMALL-HEAD    want FAIL-SMALL-HEAD
+known-bad planted flat head                  -> FAIL-FLAT-IN-3D    want FAIL-FLAT-IN-3D
+known-bad planted flat shaft                 -> FAIL-FLAT-IN-3D    want FAIL-FLAT-IN-3D
+known-bad planted NaN head                   -> REFUSE-NONFINITE   want REFUSE-NONFINITE
+known-bad kit reference 0.154/0.124/0.018    -> PASS               want PASS
+known-bad shape flat dims                  -> FLAT               want FLAT
+known-bad shape cone dims                  -> ROUND              want ROUND
+known-bad shape NaN dims                   -> NONFINITE          want NONFINITE
+known-bad classify Arrowhead#2              -> None (refused by name if None)
+known-bad classify arrow_head               -> None (refused by name if None)
+known-bad classify Vector | speedboats      -> None (refused by name if None)
+known-bad classify Shaft | speed_boat       -> None (refused by name if None)
+known-bad classify ARROWHEAD                -> None (refused by name if None)
+known-bad classify Head | canoe#2           -> None (refused by name if None)
+KNOWN-BAD PASS

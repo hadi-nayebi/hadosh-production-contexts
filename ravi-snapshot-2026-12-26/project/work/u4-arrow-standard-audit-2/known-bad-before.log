@@ -1,0 +1,9 @@
+OLD heads 19 paired 19 unpaired []
+OLD shafts 20 paired 19 unpaired ['B045 | Highlight.001']
+OLD plant Arrowhead.099 classify head in pairs False -> silently dropped, no refusal
+OLD plant B045 | Highlight.003 classify shaft in pairs False -> silently dropped, no refusal
+OLD needle head base 0.01 judge PASS
+history rod parent B045 | history dims [0.024000000208616257, 0.024000000208616257, 1.902999997138977]
+history rod present frames 1962 grown frames 21 grown span f1412-f1432
+B045 | Highlight parent B045 | size grown span f1355-f1381 n=27
+B045 | Highlight.002 parent B045 | speed grown span f1461-f1497 n=37

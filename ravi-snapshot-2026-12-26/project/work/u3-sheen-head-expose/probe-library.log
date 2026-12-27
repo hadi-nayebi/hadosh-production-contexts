@@ -1,0 +1,7 @@
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit3-build/assets/u3_props.blend"
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/kit/workshop_set.blend', '/home/hatch/workspace/projects/section-zero-blender/kit/workshop_set.blend', parent '<direct>'
+PROBE {"material": "Map | speedboat | line | sheen head", "hits": 1, "fake_user": true, "Body": {"linked": true, "default": [0.2345505803823471, 0.20507873594760895, 0.16202937066555023, 1.0], "from_node": ["Look colour | Body|0", "ShaderNodeCombineColor"], "components": [{"rest": 0.2345505803823471, "attr": "look|Map | speedboat | line | sheen head|Body|0|0", "attr_type": "VIEW_LAYER"}, {"rest": 0.20507873594760895, "attr": "look|Map | speedboat | line | sheen head|Body|0|1", "attr_type": "VIEW_LAYER"}, {"rest": 0.16202937066555023, "attr": "look|Map | speedboat | line | sheen head|Body|0|2", "attr_type": "VIEW_LAYER"}]}, "Bounce": {"linked": true, "default": [0.2345505803823471, 0.20507873594760895, 0.16202937066555023, 1.0], "from_node": ["Look colour | Bounce|0", "ShaderNodeCombineColor"], "components": [{"rest": 0.2345505803823471, "attr": "look|Map | speedboat | line | sheen head|Bounce|0|0", "attr_type": "VIEW_LAYER"}, {"rest": 0.20507873594760895, "attr": "look|Map | speedboat | line | sheen head|Bounce|0|1", "attr_type": "VIEW_LAYER"}, {"rest": 0.16202937066555023, "attr": "look|Map | speedboat | line | sheen head|Bounce|0|2", "attr_type": "VIEW_LAYER"}]}}
+PROBE DONE (no save)
+
+Blender quit

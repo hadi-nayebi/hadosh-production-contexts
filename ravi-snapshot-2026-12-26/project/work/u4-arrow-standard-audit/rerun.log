@@ -1,0 +1,24 @@
+census keys 1516 broad 84 rows 84 difference 0
+census classes {'head': 19, 'near-miss': 6, 'rig': 39, 'shaft': 20}
+census judged 78 named_unjudged 6
+B045 size highlight      head 0.174 base 0.132 shaft 0.024 ratio 7.25 base/len 0.76 ROUND/ROUND world med 4.04 min 3.84 max 7.25 FAIL-SMALL-HEAD
+B045 speed highlight     head 0.174 base 0.132 shaft 0.024 ratio 7.25 base/len 0.76 ROUND/ROUND world med 7.25 min 7.25 max 7.25 FAIL-SMALL-HEAD
+boat canoe               head 0.154 base 0.124 shaft 0.018 ratio 8.56 base/len 0.81 ROUND/ROUND world med 12.29 min 4.65 max 12.29 PASS
+boat carrack             head 0.154 base 0.124 shaft 0.018 ratio 8.56 base/len 0.81 ROUND/ROUND world med 12.11 min 8.56 max 12.11 PASS
+boat coracle             head 0.154 base 0.124 shaft 0.018 ratio 8.56 base/len 0.81 ROUND/ROUND world med 10.94 min 8.56 max 10.94 PASS
+boat cutter              head 0.154 base 0.124 shaft 0.018 ratio 8.56 base/len 0.81 ROUND/ROUND world med 3.30 min 3.30 max 6.35 PASS
+boat galleon             head 0.154 base 0.124 shaft 0.018 ratio 8.56 base/len 0.81 ROUND/ROUND world med 11.75 min 8.56 max 11.75 PASS
+boat houseboat           head 0.154 base 0.124 shaft 0.018 ratio 8.56 base/len 0.81 ROUND/ROUND world med 3.91 min 3.30 max 8.56 PASS
+boat hovercraft          head 0.154 base 0.124 shaft 0.018 ratio 8.56 base/len 0.81 ROUND/ROUND world med 8.17 min 4.71 max 8.56 PASS
+boat kayak               head 0.154 base 0.124 shaft 0.018 ratio 8.56 base/len 0.81 ROUND/ROUND world med 12.43 min 4.65 max 12.43 PASS
+boat longship            head 0.154 base 0.124 shaft 0.018 ratio 8.56 base/len 0.81 ROUND/ROUND world med 12.02 min 8.56 max 12.02 PASS
+boat runabout            head 0.154 base 0.124 shaft 0.018 ratio 8.56 base/len 0.81 ROUND/ROUND world med 8.59 min 7.21 max 8.59 PASS
+boat speedboat           head 0.154 base 0.124 shaft 0.018 ratio 8.56 base/len 0.81 ROUND/ROUND world med 7.81 min 5.21 max 8.56 PASS
+boat trireme             head 0.154 base 0.124 shaft 0.018 ratio 8.56 base/len 0.81 ROUND/ROUND world med 13.37 min 7.60 max 13.37 PASS
+boat yacht               head 0.154 base 0.124 shaft 0.018 ratio 8.56 base/len 0.81 ROUND/ROUND world med 8.52 min 4.95 max 8.56 PASS
+register history         head 0.124 base 0.116 shaft 0.015 ratio 8.27 base/len 0.94 ROUND/ROUND world med 8.27 min 8.27 max 8.27 PASS
+register size            head 0.096 base 0.072 shaft 0.015 ratio 6.40 base/len 0.75 ROUND/ROUND world med 6.40 min 6.40 max 6.40 FAIL-SMALL-HEAD
+register speed           head 0.096 base 0.072 shaft 0.015 ratio 6.40 base/len 0.75 ROUND/ROUND world med 6.40 min 6.40 max 6.40 FAIL-SMALL-HEAD
+speed axis               head 0.216 base 0.172 shaft 0.018 ratio 12.00 base/len 0.80 ROUND/ROUND world med 12.00 min 0.01 max 13.38 PASS
+pairs 19 verdicts {'FAIL-SMALL-HEAD': 4, 'PASS': 15}
+ratio_min 7.65 base_per_len 0.80

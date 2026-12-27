@@ -1,0 +1,5 @@
+cpulock: normal waited 525.9s
+honest prepared PASS {0: ('look|M|Body|0|0', 0.25), 1: ('look|M|Body|0|1', 0.25), 2: ('look|M|Body|0|2', 0.25)}
+known-bad scalar FAILs by name: ('colour look input exposed as one scalar, not per component', 'M', 'Body', 0, [0, 1, 2])
+known-bad wrong-prop FAILs by name: ('exposed look prop differs from spec', 'M', 'Body', 0, 0, 'look|M|Body|0|1')
+ALL PASS

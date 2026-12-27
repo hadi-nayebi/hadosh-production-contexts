@@ -1,0 +1,23 @@
+known-bad planted old small head             -> FAIL-SMALL-HEAD    want FAIL-SMALL-HEAD
+known-bad planted flat head                  -> FAIL-FLAT-IN-3D    want FAIL-FLAT-IN-3D
+known-bad planted flat shaft                 -> FAIL-FLAT-IN-3D    want FAIL-FLAT-IN-3D
+known-bad planted NaN head                   -> REFUSE-NONFINITE   want REFUSE-NONFINITE
+known-bad planted needle head base 0.01      -> FAIL-NARROW-BASE   want FAIL-NARROW-BASE
+known-bad kit reference 0.154/0.124/0.018    -> PASS               want PASS
+known-bad shape flat dims                  -> FLAT               want FLAT
+known-bad shape cone dims                  -> ROUND              want ROUND
+known-bad shape NaN dims                   -> NONFINITE          want NONFINITE
+known-bad classify Arrowhead#2              -> None (refused by name if None)
+known-bad classify arrow_head               -> None (refused by name if None)
+known-bad classify Vector | speedboats      -> None (refused by name if None)
+known-bad classify Shaft | speed_boat       -> None (refused by name if None)
+known-bad classify ARROWHEAD                -> None (refused by name if None)
+known-bad classify Head | canoe#2           -> None (refused by name if None)
+known-bad completeness clean set -> problems []
+known-bad extra member Arrowhead.099            classify head -> refused by name True (['classified head Arrowhead.099 neither paired nor named-unpaired'])
+known-bad extra member Arrowhead.099            named-unpaired -> problems []
+known-bad extra member B045 | Highlight.003     classify shaft -> refused by name True (['classified shaft B045 | Highlight.003 neither paired nor named-unpaired'])
+known-bad extra member B045 | Highlight.003     named-unpaired -> problems []
+known-bad duplicate pairing -> problems ['member Arrowhead.001 paired twice (B045 size highlight, B045 size highlight)', 'member B045 | Highlight paired twice (B045 size highlight, B045 size highlight)']
+known-bad swapped head/shaft -> problems ['pair plant member Size | Rail classified shaft, want head', 'pair plant member Size | Arrow classified head, want shaft', 'classified head Arrowhead neither paired nor named-unpaired', 'classified head Arrowhead.001 neither paired nor named-unpaired', 'classified head Arrowhead.014 neither paired nor named-unpaired', 'classified shaft B045 | Highlight neither paired nor named-unpaired', 'classified shaft B045 | Highlight.002 neither paired nor named-unpaired', 'classified head History | Arrow neither paired nor named-unpaired', 'classified shaft History | Rail neither paired nor named-unpaired', 'classified head Speed | Arrow neither paired nor named-unpaired', 'classified shaft Speed | Rail neither paired nor named-unpaired', 'classified shaft Spindle | inlay neither paired nor named-unpaired']
+KNOWN-BAD PASS
