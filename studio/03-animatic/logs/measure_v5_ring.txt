@@ -1,0 +1,21 @@
+4. contrast against the ring round the glyphs (95th percentile toward the text):
+  hero line first logged at 0:01.0
+  Spanish (recognition)          min 5.29:1 at 0:50.0, median 5.31:1, frames under 4.5: 0 of 4
+  board: "cup"                   min 5.76:1 at 1:40.3, median 5.88:1, frames under 4.5: 0 of 12
+  board: English (recognition)   min 6.81:1 at 1:36.9, median 7.41:1, frames under 4.5: 0 of 39
+  board: French (recognition)    min 6.50:1 at 1:36.9, median 7.26:1, frames under 4.5: 0 of 39
+  board: German (recognition)    min 7.71:1 at 1:40.3, median 8.63:1, frames under 4.5: 0 of 39
+  board: callout "cup"           min 7.07:1 at 1:51.6, median 7.12:1, frames under 4.5: 0 of 16
+  board: callout sentence        min 5.70:1 at 1:51.4, median 6.27:1, frames under 4.5: 0 of 58
+  board: next-word sentence      min 7.08:1 at 1:39.6, median 7.72:1, frames under 4.5: 0 of 38
+  hamburger at rest              min 4.84:1 at 0:08.0, median 4.85:1, frames under 4.5: 0 of 8
+  her answer                     min 5.04:1 at 0:44.9, median 5.05:1, frames under 4.5: 0 of 16
+  hero line                      min 4.84:1 at 0:07.0, median 4.87:1, frames under 4.5: 0 of 63
+  message                        min 5.07:1 at 2:19.6, median 5.20:1, frames under 4.5: 0 of 24
+  paper title                    min 14.32:1 at 1:30.8, median 14.39:1, frames under 4.5: 0 of 13
+  river                          min 4.58:1 at 2:22.5, median 4.64:1, frames under 4.5: 0 of 57
+  room 2 answer                  min 5.00:1 at 0:47.2, median 5.01:1, frames under 4.5: 0 of 12
+  room 3 summary                 min 5.05:1 at 0:49.4, median 5.06:1, frames under 4.5: 0 of 15
+  room 4 English                 min 5.28:1 at 0:52.0, median 5.30:1, frames under 4.5: 0 of 12
+  son's reply (recognition)      min 5.53:1 at 2:16.4, median 5.57:1, frames under 4.5: 0 of 12
+  strip (recognition)            min 7.16:1 at 0:26.8, median 8.54:1, frames under 4.5: 0 of 167

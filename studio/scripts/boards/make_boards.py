@@ -2,7 +2,7 @@
 
 Run:  python3.13 make_boards.py [key|lines|all] [--only K01,L03b] [--no-render] [--update-blend]
 Key frames (§6 K1-K13) render to 02-boards/key/K01.jpg ...; line boards to
-02-boards/boards/L01.jpg ... (JPEG, quality 90; shot plan revision 7) Every board's camera is the plan's camera at that time
+02-boards/boards/L01.jpg ... (JPEG, quality 90; shot plan revision 8) Every board's camera is the plan's camera at that time
 (campath.py); the world is the plan's geometry (world.py, sets.py).
 """
 import math
@@ -46,29 +46,29 @@ KEYS = [
     B('K01', 'pre', 1.0, 'The first window: her line lifts off the screen, at window scale', ['push'], 'K',
       'C1: slow push toward her window (8.3 m out, 22 m up), blending into the crane up by 0:02.4', near=0.5),
     B('K02', '3', 8.4, 'The word becomes tokens at the deck base', ['up'], 'K',
-      'C1 end: the six beads hang 1.2 s touching the shaded underside, then shorten up into it', near=1.0),
+      'C1 end: the beads hang touching the underside, then flatten into glints over 0.4 s; no halo, the clear zone darkened (rev 8)', near=1.0),
     B('K03', '5', 15.8, 'The wall grows: the 2024 film swells to today, seen side-on', ['back'], 'K',
-      'C3: side-on, 1,106 m off the cliff, 1,000 m up, 24 mm; one quintic swell 0:14.21-0:16.71', near=1.0),
+      'C3 (rev 8): side-on, mid-truck north (36 m/s), 1,000 m up, 24 mm; one quintic swell 0:14.21-0:16.71', near=1.0),
     B('K04', '10', 34.0, 'Ten copies of everything people wrote', ['left'], 'K',
-      'C3: drifting back south (the truck ends at 0:38.6, rev 7); the copy front rests at 10.67 rows at 0:34.9', near=1.0),
+      "C3: drifting back south; the copy front at 10.67 rows; the strip's row 170 m further north (rev 8)", near=1.0),
     B('K05', '13', 41.3, 'The rain begins: the first threads land on her block and the new town', ['down', 'tilt_down'], 'K',
-      'C4 leg 2 (rev 7: C4 from 0:34.8): down beside the first rain to her window; zoom 24 -> 45 mm rides the descent', near=1.0),
+      'C4 leg 2 (rev 8): 10 m farther out over the parapet, then pushed back in; zoom 24 -> 45 mm', near=1.0),
     B('K06', '14', 45.25, 'Her search comes back: "Quay Diner / 400 m" in her window', ['right'], 'K',
       'C5 (rev 7 keys): her answer read; next door the rings of her neighbour\'s voice are rising from 0:44.85', near=0.2),
     B('K07', '20', 58.7, 'One flow to the hills: rain on every roof, the answered windows settling', ['up', 'back'], 'K',
-      'C6: governed rise and retreat over the quay (227 m), 45 mm, yaw 0; no plant in frame', near=1.0),
+      'C6: governed rise and retreat over the quay, 45 mm; rising words as word-shapes (rev 8)', near=1.0),
     B('K08', '22', 64.1, 'Two utilities: the plant\'s current lit the blocks; the rain warms them', ['push', 'yaw_south'], 'K',
-      'C7 (rev 7): 330 m up, yawed 18.9 deg; the stacks and the low plume below eye level, under the base line', near=1.0),
+      'C7 (rev 8): 330 m up, yawed 18.9 deg (yaw from 0:59.7); the stacks and low plume below eye level', near=1.0),
     B('K09', '25', 77.6, 'The first revolution, from the edge of space: Earth at night', ['back', 'up'], 'K',
-      'C9 at the top of the climb (25.3 km, 18 mm, -30 deg): land with relief, rivers, the lit coast; no honey yet', near=50.0),
+      'C9 (rev 8): 25.3 km, 18 mm, -31 deg and still turning; land with relief, rivers, a natural coast', near=50.0),
     B('K10', '28', 91.0, 'The paper: Attention Is All You Need', [], 'K',
       'C10-C11 (rev 7): 0.47 m from the title, 150 mm, the push never stopping; the tilt and the widening begin', near=0.004),
     B('K11', '32', 110.4, 'Attention on the board: the arcs drawn, "cup" landed', ['right'], 'K',
       'C11: drift north along the board, 5.5 m out, 1.50 m up, 65 mm, -3 deg (rev 7)', near=0.05),
     B('K12', '36', 126.8, 'The newborn cloud swells into the wall again, side-on', ['back'], 'K',
-      'C13 at line 5\'s vantage (1,076 m off the cliff, 1,000 m up): K03\'s frame again', near=1.0),
+      "C13 (rev 8): line 5's vantage, mid-truck north (36 m/s) through the swell: K03's frame again", near=1.0),
     B('K13', '40', 143.0, 'The last word rises over the river', ['up'], 'K',
-      'C15: "river" on C1\'s own curve, 121 m up; the camera east of it at 8/22 of its height, pitch 0', near=0.5),
+      'C15: "river" on C1\'s own curve, 121 m up; no halo, the underside darkened in its clear zone (rev 8)', near=0.5),
 ]
 
 

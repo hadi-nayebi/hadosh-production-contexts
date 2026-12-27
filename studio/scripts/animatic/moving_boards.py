@@ -1,4 +1,4 @@
-"""Moving boards for the Quadrillion animatic v4 (shot plan revision 7).
+"""Moving boards for the Quadrillion animatic v5 (shot plan revision 8).
 
 Every film time t on the 10 fps grid is drawn by timeline.world_at(t), the one world in time
 that every board is a still of, through the plan's camera at t (campath.cam_at). So the camera
@@ -7,6 +7,7 @@ only a change of which board's line is being spoken (the schedule below, timed t
 events), never a change of drawing, so no dissolve is needed and none hides anything.
 
 Run:  python3.13 moving_boards.py --fps 10 --part 0 --of 4 [--t0 0 --t1 146]
+      python3.13 moving_boards.py --part 0 --of 3 --ranges 17.35-40,42.45-43.75   (redraw only those times)
       python3.13 moving_boards.py --schedule
 Frames go to studio/03-animatic/frames/f_XXXXX.jpg (film frame numbers at 30 fps); each frame's
 measured text (em, box) goes into the part's log.
@@ -35,6 +36,7 @@ SWITCH_AT = {          # revision 7
     'L05a': 12.50,    # the sink starts after line 4
     'L05d': 13.00,    # the top passes eye level
     'L05c': 13.70,    # the 2024 film, a bright sheet
+    'L05e': 13.90,    # revision 8: the held film under the truck (G8 check board)
     'L05b': 14.21,    # it swells on "grew"
     'L07': 22.50,     # the truck brings the headline and the forum post
     'L08c': 25.05,    # the glint starts (revision 7: the whole wall in frame from 0:24.86)
@@ -57,7 +59,9 @@ SWITCH_AT = {          # revision 7
     'L25b': 75.85,    # "multiplied"
     'L25h': 77.40,
     'L25d': 79.36,    # "cognitive"
+    'L25i': 80.30,    # revision 8: honey in the lights, no cloud yet
     'L25g': 80.90,
+    'L25j': 81.55,    # revision 8: the cloud forming in place
     'L25c': 81.90,
     'L25e': 82.79,    # "cognitive power"
     'L26a': 83.61,    # the rewind starts after "power"
@@ -68,16 +72,21 @@ SWITCH_AT = {          # revision 7
     'L29a': 93.90,
     'L29c': 95.20,
     'L29b': 96.40,    # the board at recognition size
+    'L27c': 88.00,    # revision 8: the room through the opening
+    'L30c': 100.70,   # revision 8: the erasure
     'L30b': 99.13,    # "cup" on "next word"
     'L31c': 103.95,   # the stacks on "a new architecture"
     'L31': 104.79,    # the glint on "around attention"
-    'L33b': 113.50,   # into the reveal
+    'L33c': 113.55,   # revision 8: the pass through the reveal (G8 check board)
+    'L33b': 114.10,   # out of the reveal
     'L34c': 117.90,
     'L34b': 119.00,
     'L35b': 122.80,   # the sheet spreads east
-    'L35c': 123.25,
+    'L35d': 123.10,   # revision 8: the disc from below
+    'L35c': 123.45,
     'L36c': 124.45,
-    'L36': 125.05,
+    'L36d': 124.95,   # revision 8: the arc arriving at the coast
+    'L36': 125.12,
     'L36b': 125.30,   # the swell
     'L38': 135.77,    # "live through it"
     'L40c': 140.80,
@@ -166,6 +175,8 @@ def main():
     ap.add_argument('--t1', type=float, default=999.0)
     ap.add_argument('--schedule', action='store_true')
     ap.add_argument('--redo', action='store_true')
+    ap.add_argument('--ranges', default='', help='redraw only these film-time ranges, e.g. "17.35-40,42.45-43.75" '
+                    '(implies --redo inside them; animatic v5 redraws)')
     a = ap.parse_args()
     import bpy
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -177,7 +188,10 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     step = FPS//a.fps
     J = [(fr, fr/FPS) for fr in range(0, FILM_FRAMES, step) if a.t0 <= fr/FPS < a.t1]
-    if not a.redo:      # share out only the frames still to draw, so a resumed run stays balanced
+    if a.ranges:
+        R = [tuple(float(v) for v in r.split('-')) for r in a.ranges.split(',')]
+        J = [(fr, t) for (fr, t) in J if any(r0 <= t < r1 for (r0, r1) in R)]
+    elif not a.redo:      # share out only the frames still to draw, so a resumed run stays balanced
         J = [(fr, t) for (fr, t) in J if not os.path.exists(os.path.join(OUT, f'f_{fr:05d}.jpg'))]
     J = J[a.part::a.of]
     log, T = [], time.time()

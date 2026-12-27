@@ -194,7 +194,7 @@ def c11(t):
     """revision 7 (r7_c11): one continuous move from the title to the board, never stopping; x and z from the title
     (the camera's own line of sight backing up, the rise, the glide), the board drift north from rev 6 (r5_c11.p11)"""
     c = C11R.cam(min(t, 98.4))
-    y = 79.0+(R11.p11(t) if t >= R11.T11[0] else R11.X11[0])
+    y = 79.0+board_drift8(t)
     return np.array([XT+float(c[0]), y, ZT+float(c[1])]), C11R.pitch(min(t, 98.4)), 0.0, float(C11R.focal(t))
 
 
@@ -303,7 +303,8 @@ def c15(t):
     return np.array([XW_+8/22*h, 0.0, z]), 0.0, 0.0, float(f)
 
 
-def cam_at(t):
+def cam_at7(t):
+    """revision 7's camera (with revision 8's board drift, board_drift8, inside C11); revision 8 re-keys it in cam_at"""
     if t < 13.1:
         return np.array([P12.camx(t), 0.0, P12.camz(t)]), P12.pitch(t), 0.0, P12.fcl(t)
     if t < T4:
@@ -337,6 +338,365 @@ def segment(t):
         if t < t1:
             return name
     return 'C15'
+
+
+# ======================================================================== revision 8 (shot plan R8-1..R8-6, R8-13,
+# R8-14, R8-18; plan_checks r8_camstop.py, r8_c8_c10.py, r8_roofs.py, r8_board.py, Appendix E). The re-keys below are
+# copied from those check scripts as they stand and laid over revision 7's camera (cam_at7), so the boards and the
+# animatic draw exactly the camera the plan measured.
+
+# R8-14: the board drift north, re-keyed (r8_board.K: time, metres from the south wall, m/s)
+_BK = [(96.4, 1.00, 0.0), (97.0, 1.01, 0.03), (98.1, 1.10, 0.08), (100.6, 1.40, 0.15), (102.4, 1.66, 0.22), (103.6, 2.15, 0.55),
+       (105.0, 2.95, 0.55), (106.1, 3.45, 0.30), (109.0, 3.80, 0.10), (110.4, 3.93, 0.08), (111.5, 4.00, 0.0)]
+_BS = [herm5(_BK[i][1], _BK[i][2], 0.0, _BK[i+1][1], _BK[i+1][2], 0.0, _BK[i+1][0]-_BK[i][0]) for i in range(len(_BK)-1)]
+
+
+def board_drift8(t, d=0):
+    if t < _BK[0][0]:
+        return 1.0 if d == 0 else 0.0
+    i = min(max([j for j in range(len(_BK)-1) if _BK[j][0] <= t] or [0]), len(_BS)-1)
+    return float(_BS[i](min(t, _BK[-1][0])-_BK[i][0], d))
+
+
+# R8-6 C1: the push already moving at frame 0; the pitch-up from 0:02.0
+A1_8, T1_8, P1_START8 = 0.30, 1.6, 2.0
+
+
+def _c1_8(t):
+    o, p, y, f = cam_at7(t)
+    o = np.array(o, float)
+    if t < T1_8:
+        o[0] += A1_8*(1-t/T1_8)**3
+    if P1_START8 <= t <= 7.3:
+        p = float(ease(t, P1_START8, 7.3, 0.0, 25.0))
+    elif t < P1_START8:
+        p = 0.0
+    return o, p, y, f
+
+
+# R8-4 / R8-5 C2-C3: the truck north from 0:12.2 through line 5, turning at 1,050 m at 0:23.9, joining rev 7 at 0:30.0
+Y_TURN8, T_TURN8, V5_8 = 1050.0, 23.9, 36.0
+STRIP_SHIFT8 = 170.0
+TA0_8, TA1_8 = 12.2, 13.2
+
+
+def _vramp8(t):
+    return V5_8*S((t-TA0_8)/(TA1_8-TA0_8))
+
+
+_tt8 = np.linspace(TA0_8, TA1_8, 401)
+_yA1_8 = float(np.trapezoid([_vramp8(x) for x in _tt8], _tt8))
+_Y169_8 = _yA1_8+V5_8*(16.9-TA1_8)
+A_TURN8 = -24.0
+_north8 = herm5(_Y169_8, V5_8, 0.0, Y_TURN8, 0.0, A_TURN8, T_TURN8-16.9)
+
+
+def _v7y(t, h=1e-3):
+    return (truck_y(t+h)-truck_y(t-h))/(2*h)
+
+
+def _a7y(t, h=1e-2):
+    return (truck_y(t+h)-2*truck_y(t)+truck_y(t-h))/(h*h)
+
+
+T_JOIN8 = 30.0
+_south8 = herm5(Y_TURN8, 0.0, A_TURN8, truck_y(T_JOIN8), _v7y(T_JOIN8), _a7y(T_JOIN8), T_JOIN8-T_TURN8)
+
+
+def truck8(t):
+    if t < TA0_8:
+        return 0.0
+    if t < TA1_8:
+        tt = np.linspace(TA0_8, t, 101)
+        return float(np.trapezoid([_vramp8(x) for x in tt], tt))
+    if t < 16.9:
+        return _yA1_8+V5_8*(t-TA1_8)
+    if t < T_TURN8:
+        return float(_north8(t-16.9))
+    if t < T_JOIN8:
+        return float(_south8(t-T_TURN8))
+    return float(truck_y(t))
+
+
+PITCH_END8 = 0.6
+
+
+def _c3_8(t):
+    o, p, y, f = cam_at7(t)
+    o = np.array(o, float)
+    if 12.0 <= t < 38.6:
+        o[1] += truck8(t)-truck_y(t)
+    if UP7[0] <= t < 34.8:
+        p = p+PITCH_END8*S((t-UP7[0])/(UP7[1]-UP7[0]))
+    return o, p, y, f
+
+
+# R8-6 C7: the yaw toward the plant from 0:59.7
+YAW8 = (59.7, 64.5, 19.0)
+
+
+def yaw8(t):
+    a, b, Y = YAW8
+    if t < a:
+        return 0.0
+    if t < b:
+        return float(ease(t, a, b, 0.0, Y))
+    if t < 66.6:
+        return Y
+    return float(C6R.yaw_r6(t)) if t < 71.2 else 0.0
+
+
+def _c7_8(t):
+    o, p, y, f = cam_at7(t)
+    if 59.0 <= t < 66.6:
+        y = yaw8(t)
+    return o, p, y, f
+
+
+# R8-13 / R8-6 C8-C10: one pitch curve from the break to the 2017 window; the second widening sooner (r8_c8_c10)
+# animatic v5 (G8 on v5: a stop at 1:13.2-1:13.4, 8.8 px/s): the turn at 1:11.8 now carries -4 deg/s^2, so the pitch
+# down builds sooner and the far lights' motion reverses (down with the zoom and the climb, up with the pitch) in one
+# drawing instead of three; the keys (-25, -20 at 1:11.8, -31 at 1:17.6) are kept. On a test render G8's slowest
+# step there rose from 8 to 26 px/s.
+A_TURN_C9 = -4.0
+_pa8 = herm5(-25.0, 0.0, 0.0, -20.0, 0.0, A_TURN_C9, 71.8-70.0)
+_pb8 = herm5(-20.0, 0.0, A_TURN_C9, -31.0, -0.9, 0.0, 77.6-71.8)
+_pc8 = herm5(-31.0, -0.9, 0.0, -42.0, 0.0, 0.0, 82.6-77.6)
+
+
+def pitch8_c9(t):
+    if t < 70.0:
+        return None
+    if t < 71.8:
+        return float(_pa8(t-70.0))
+    if t < 77.6:
+        return float(_pb8(t-71.8))
+    if t < 82.6:
+        return float(_pc8(t-77.6))
+    return None
+
+
+def focal8_c9(t):
+    if 71.6 <= t < 73.3:
+        return float(log_ease(t, 71.6, 73.3, 24.0, 18.0))
+    if 73.3 <= t < 80.2:
+        return 18.0
+    return None
+
+
+def _c9_8(t):
+    o, p, y, f = cam_at7(t)
+    q = pitch8_c9(t); g = focal8_c9(t)
+    return o, (p if q is None else q), y, (f if g is None else g)
+
+
+# R8-2 C11-C12: the back-out from the board, one continuous move
+XIN8, XOUT8 = -700.3, -700.0
+T_B0, T_B1, T_B2, T_B3 = 110.6, 113.3, 114.3, 116.84
+_x7_116 = float(cam_at7(T_B3)[0][0])
+_v7_116 = (float(cam_at7(T_B3+0.02)[0][0])-float(cam_at7(T_B3-0.02)[0][0]))/0.04
+_a7_116 = (float(cam_at7(T_B3+0.05)[0][0])-2*_x7_116+float(cam_at7(T_B3-0.05)[0][0]))/0.0025
+_b1_8 = herm5(X12_IN, 0.0, 0.30, XIN8-0.10, 0.50, 0.0, T_B1-T_B0)
+_b2_8 = herm5(XIN8-0.10, 0.50, 0.0, XOUT8+0.10, 0.50, 0.0, T_B2-T_B1)
+_b3_8 = herm5(XOUT8+0.10, 0.50, 0.0, _x7_116, _v7_116, _a7_116, T_B3-T_B2)
+
+
+def x8_c12(t):
+    if t < T_B0:
+        return None
+    if t < T_B1:
+        return float(_b1_8(t-T_B0))
+    if t < T_B2:
+        return float(_b2_8(t-T_B1))
+    if t < T_B3:
+        return float(_b3_8(t-T_B2))
+    return None
+
+
+def _c12_8(t):
+    o, p, y, f = cam_at7(t)
+    o = np.array(o, float)
+    x = x8_c12(t)
+    if x is not None:
+        o[0] = x
+        p = float(ease(min(t, 114.3), T_B0, 114.3, -3.0, -4.0)) if t < 114.5 else p
+        f = 65.0 if t < 114.5 else f
+    return o, p, y, f
+
+
+# R8-6 C13-C14: a truck north at the vantage through the swell, turned south by C14's descent
+TV0_8, TV1_8, TV2_8 = 125.0, 125.8, 127.0
+
+
+def _vv8(t):
+    return V5_8*S((t-TV0_8)/(TV1_8-TV0_8))
+
+
+def e13_8(t):
+    if t < TV0_8:
+        return 0.0
+    tt = np.linspace(TV0_8, min(t, TV2_8), 121)
+    return float(np.trapezoid([_vv8(x) for x in tt], tt))
+
+
+_E127 = e13_8(TV2_8)
+_y13_127 = float(cam_at7(127.0)[0][1])
+_y14_8 = herm5(_y13_127+_E127, V5_8, 0.0, 2.25, 0.0, 0.0, 134.4-127.0)
+
+
+def _c14a_8(t):
+    o, p, y, f = cam_at7(t)
+    o = np.array(o, float)
+    if TV0_8 <= t < 127.0:
+        o[1] += e13_8(t)
+    elif 127.0 <= t < 134.4:
+        o[1] = float(_y14_8(t-127.0))
+    return o, p, y, f
+
+
+# R8-3 C14-C15: the push never stops; the truck south rides inside it; C15's pre-lift rise eased in
+_q1_8 = herm5(11.0, -0.45, 0.0, 9.5, -0.75, 0.0, 136.26-134.4)
+_q2_8 = herm5(9.5, -0.75, 0.0, 8.0, -0.55, 0.0, 138.6-136.26)
+_q3_8 = herm5(8.0, -0.55, 0.0, 7.55, -0.30, 0.0, 139.66-138.6)
+_q4_8 = herm5(7.55, -0.30, 0.0, 7.40, 0.0, 0.0, 140.9-139.66)
+
+
+def push8(t):
+    if t < 136.26:
+        return float(_q1_8(t-134.4))
+    if t < 138.6:
+        return float(_q2_8(t-136.26))
+    if t < 139.66:
+        return float(_q3_8(t-138.6))
+    return float(_q4_8(min(t, 140.9)-139.66))
+
+
+TR8 = (135.6, 138.4)
+_tz = np.linspace(138, 139, 51)
+_ZPRE139 = 22.0+float(np.trapezoid(0.25*S((_tz-138.0)/1.0), _tz))
+
+
+def zpre8(t):
+    if t < 138.0:
+        return 22.0
+    if t < 139.0:
+        tt = np.linspace(138.0, t, 51)
+        return 22.0+float(np.trapezoid(0.25*S((tt-138.0)/1.0), tt))
+    return _ZPRE139+0.25*(t-139.0)
+
+
+def push_y8(t):
+    return float(ease(t, TR8[0], TR8[1], 2.25, 0.0))
+
+
+def _c14b_8(t):
+    if t < 134.4:
+        return _c14a_8(t)
+    if t < LIFT:
+        return np.array([XW_+push8(t), push_y8(t), zpre8(t)]), 0.0, 0.0, 42.0
+    o, p, y, f = cam_at7(t)
+    o = np.array(o, float)
+    h = river_word_h(t)
+    s = S(min((t-LIFT)/0.6, 1.0))
+    z_pre = zpre8(LIFT)
+    o[2] = h*(1-0.0507*s)+(z_pre-22.0)*(1-s)
+    o[0] = XW_+push8(t)*(1-s)+(8/22*h)*s if t < LIFT+0.6 else o[0]
+    return o, p, y, f
+
+
+# R8-18: the roof crossings slowed by clearance (r8_roofs.R8: bump keys and metres east)
+ROOF8 = [((39.9, 41.0, 41.7, 43.4), 10.0), ((52.95, 53.95, 55.4, 59.8), 6.0), ((131.6, 132.9, 133.4, 134.6), 5.0)]
+
+
+def _bump8(t, a, b, c, d, D):
+    if t < a or t > d:
+        return 0.0
+    if t < b:
+        return D*S((t-a)/(b-a))
+    if t < c:
+        return D
+    return D*(1-S((t-c)/(d-c)))
+
+
+def roof_bump8(t):
+    for keys, D in ROOF8:
+        if keys[0] <= t <= keys[3]:
+            return _bump8(t, *keys, D)
+    return 0.0
+
+
+C6P8 = (53.4, 58.5)
+
+
+def _c6_8(t):
+    o, p, y, f = cam_at7(t)
+    return o, (float(ease(t, C6P8[0], C6P8[1], 0.0, -11.5)) if t < C6P8[1] else p), y, f
+
+
+def _cam8(t):
+    if 52.5 <= t < 59.0:
+        return _c6_8(t)
+    if t < 9.0:
+        return _c1_8(t)
+    if t < 43.4:
+        return _c3_8(t)
+    if 59.0 <= t < 66.6:
+        return _c7_8(t)
+    if 70.0 <= t < 82.6:
+        return _c9_8(t)
+    if 110.6 <= t < 116.84:
+        return _c12_8(t)
+    if 125.0 <= t < 145.4:
+        return _c14b_8(t)
+    return cam_at7(t)
+
+
+def _cam_raw8(t):
+    o, p, y, f = _cam8(t)
+    b = roof_bump8(t)
+    if b:
+        o = np.array(o, float); o[0] += b
+    return np.array(o, float), float(p), float(y), float(f)
+
+
+# Animatic v5 (editor): the seams. A scan of revision 8's camera at 30 fps found places where one segment hands over to
+# the next with a jump in position or angle, or a step in velocity: the pitch steps 0.6 deg at 0:34.8 (C3 -> C4: the
+# tilt's new 0.6 deg end was not carried into C4), x steps 1.37 m at 0:43.4 (C4's table ends short of C5's distance),
+# x and z halt from 870 m/s at 1:18.3 (C9 -> C10) with a 140 m step in y (bridged over 1:18.0-1:18.6, where x turns
+# west and the bridge stays one descent), z steps 9.4 m at 2:00.4 (C12 -> C13),
+# x's speed steps at 2:03.0, 2:03.9 and 2:05.5 (C13's table: 1,190 -> 850, 1,350 -> 560 and 770 -> 28 m/s in one or two
+# frames), z's at 2:10.4-2:10.5, and the zoom starts at 15 mm/s in one frame at 1:25.0. Each is bridged by one
+# quintic Hermite per channel (position, pitch, yaw, focal) between the camera just outside the window, matching
+# position, velocity and acceleration at both ends, so the camera is unchanged outside the windows and C2-continuous
+# through them. No window holds a board's time, so every board keeps its camera.
+SEAMS8 = ((34.50, 35.10), (42.40, 43.80), (78.00, 78.60), (84.95, 85.50), (120.10, 120.70), (122.96, 123.29),
+          (123.62, 124.30), (125.22, 125.90), (130.20, 130.80))
+_SEAM_FN = {}
+
+
+def _vec8(t):
+    o, p, y, f = _cam_raw8(t)
+    return np.array([o[0], o[1], o[2], p, y, f], float)
+
+
+def _seam_fn(a, b):
+    if (a, b) not in _SEAM_FN:
+        h = 1/60.0
+        A0, A1, A2 = _vec8(a), _vec8(a-h), _vec8(a-2*h)          # one-sided differences, away from the seam
+        B0, B1, B2 = _vec8(b), _vec8(b+h), _vec8(b+2*h)
+        va, aa = (A0-A1)/h, (A0-2*A1+A2)/(h*h)
+        vb, ab = (B1-B0)/h, (B2-2*B1+B0)/(h*h)
+        _SEAM_FN[(a, b)] = [herm5(A0[k], va[k], aa[k], B0[k], vb[k], ab[k], b-a) for k in range(6)]
+    return _SEAM_FN[(a, b)]
+
+
+def cam_at(t):
+    """the camera at film time t, shot plan revision 8 (with the animatic v5 seams bridged)"""
+    for (a, b) in SEAMS8:
+        if a < t < b:
+            v = [float(fn(t-a)) for fn in _seam_fn(a, b)]
+            return np.array(v[:3], float), v[3], v[4], v[5]
+    return _cam_raw8(t)
 
 
 if __name__ == '__main__':

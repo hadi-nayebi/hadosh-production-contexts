@@ -1,0 +1,131 @@
+[
+{
+"frame": 591,
+"t": 19.7,
+"board": "L07b",
+"sec": 5.77,
+"ok": true,
+"measures": [],
+"notes": []
+},
+{
+"frame": 600,
+"t": 20.0,
+"board": "L07b",
+"sec": 5.59,
+"ok": true,
+"measures": [],
+"notes": []
+},
+{
+"frame": 609,
+"t": 20.3,
+"board": "L07b",
+"sec": 5.65,
+"ok": true,
+"measures": [],
+"notes": []
+},
+{
+"frame": 618,
+"t": 20.6,
+"board": "L07b",
+"sec": 5.52,
+"ok": true,
+"measures": [],
+"notes": []
+},
+{
+"frame": 627,
+"t": 20.9,
+"board": "L07b",
+"sec": 5.61,
+"ok": true,
+"measures": [],
+"notes": []
+},
+{
+"frame": 636,
+"t": 21.2,
+"board": "L07b",
+"sec": 5.5,
+"ok": true,
+"measures": [],
+"notes": []
+},
+{
+"frame": 645,
+"t": 21.5,
+"board": "L07b",
+"sec": 5.64,
+"ok": true,
+"measures": [],
+"notes": []
+},
+{
+"frame": 654,
+"t": 21.8,
+"board": "L07b",
+"sec": 5.68,
+"ok": true,
+"measures": [
+{
+"name": "strip (recognition)",
+"em": 65.9,
+"width": 110,
+"dist": 1151.23,
+"box": [
+499.1,
+450.8,
+616.5,
+535.8
+]
+}
+],
+"notes": []
+},
+{
+"frame": 663,
+"t": 22.1,
+"board": "L07b",
+"sec": 5.7,
+"ok": true,
+"measures": [
+{
+"name": "strip (recognition)",
+"em": 66.0,
+"width": 110,
+"dist": 1152.05,
+"box": [
+435.8,
+453.1,
+554.2,
+538.0
+]
+}
+],
+"notes": []
+},
+{
+"frame": 672,
+"t": 22.4,
+"board": "L07b",
+"sec": 5.78,
+"ok": true,
+"measures": [
+{
+"name": "strip (recognition)",
+"em": 65.6,
+"width": 280,
+"dist": 1153.64,
+"box": [
+538.9,
+467.6,
+824.5,
+552.3
+]
+}
+],
+"notes": []
+}
+]

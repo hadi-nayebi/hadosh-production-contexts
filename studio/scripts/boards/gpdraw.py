@@ -340,6 +340,45 @@ class Canvas:
         hw, hh = W/2+slack, H/2+slack
         return not (np.all(x < -hw) or np.all(x > hw) or np.all(y < -hh) or np.all(y > hh))
 
+    def clip_since(self, n0, region, depth_add=0.0):
+        """revision 8 (R8-10): clip every item pushed since index n0 to a screen-space region (a shapely geometry in
+        frame px), so a room can be drawn through a window opening; items are rebuilt on their rays at their mean depth"""
+        from shapely.geometry import Polygon as _P, LineString as _L
+        f = self.cam.fpx
+        keep = self.items[:n0]
+        for it in self.items[n0:]:
+            C = it['C']
+            z = C[:, 2]
+            if np.any(z <= 1e-6):
+                continue
+            xs = 960+C[:, 0]/z*f; ys = 540-C[:, 1]/z*f
+            zm = float(np.mean(z))
+            if it['kind'] == 'fill':
+                try:
+                    g = _P(list(zip(xs, ys))).buffer(0).intersection(region)
+                except Exception:
+                    continue
+                geoms = [g] if g.geom_type == 'Polygon' else [q for q in getattr(g, 'geoms', []) if q.geom_type == 'Polygon']
+                for q in geoms:
+                    if q.is_empty or q.area < 0.05:
+                        continue
+                    pts = np.array(q.exterior.coords[:-1])
+                    Cn = np.stack([(pts[:, 0]-960)/f*zm, (540-pts[:, 1])/f*zm, np.full(len(pts), zm)], axis=-1)
+                    keep.append(dict(it, C=Cn, depth=it['depth']+depth_add))
+            else:
+                try:
+                    g = _L(list(zip(xs, ys))).intersection(region)
+                except Exception:
+                    continue
+                geoms = [g] if g.geom_type == 'LineString' else [q for q in getattr(g, 'geoms', []) if q.geom_type == 'LineString']
+                for q in geoms:
+                    if q.is_empty or len(q.coords) < 2:
+                        continue
+                    pts = np.array(q.coords)
+                    Cn = np.stack([(pts[:, 0]-960)/f*zm, (540-pts[:, 1])/f*zm, np.full(len(pts), zm)], axis=-1)
+                    keep.append(dict(it, C=Cn, depth=it['depth']+depth_add))
+        self.items = keep
+
     def _push(self, kind, C, col, w, alpha, layer, depth, fid=None, soft=0.0):
         if depth is None:
             depth = float(np.mean(np.linalg.norm(C, axis=1)))
@@ -525,6 +564,7 @@ class Canvas:
             if it['kind'] == 'fill':
                 rad[k:k+n] = C[:, 2]*0.5/cam.fpx
                 cyc[i] = True; mi[i] = mat(it['col'], True); fid[i] = it['fid']; fop[i] = it['alpha']
+                opa[k:k+n] = it['alpha']          # revision 8: a translucent fill's edge is as translucent as its fill
             else:
                 rad[k:k+n] = C[:, 2]*0.5*it['w']/cam.fpx
                 opa[k:k+n] = it['alpha']; mi[i] = mat(it['col'], False); fid[i] = 0

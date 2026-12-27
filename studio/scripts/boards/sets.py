@@ -6,6 +6,9 @@ from world import P, hsh, haze, XW, OFFICE, BLOCK, draw_bead
 from gpdraw import mix_hex
 
 ARC = '#B9772A'        # the attention arcs on the board (rev 4, R4-18: 3.21:1 on #F2F0EA)
+# animatic v5: honey for words written on the board, deep enough for 4.5:1 on the whiteboard at every size (honey_deep
+# measured 4.38-4.7:1 round the glyphs; this is honey_deep 60 % with the ink, luminance 0.078: about 6:1)
+TXT_HONEY = '#6A481B'
 EAST = np.array([1.0, 0, 0]); NORTH = np.array([0, 1.0, 0]); UP = np.array([0, 0, 1.0])
 
 
@@ -206,14 +209,16 @@ def opening_block(cv, cam, rooms=None, warm=None, poses=None, extras=None, layer
             if abs(zz-cam.pos[2]) > 9:
                 continue
             r_ = 0.5+0.9*hsh(k, 63)
+            # revision 8 (R8-19, V4-23): the weathered patches stay on the stone, never over the parapet or a block's edge
+            yy = min(max(yy, y0+r_*1.4+0.1), y1-r_*1.4-0.1); zz = min(max(zz, r_*0.8+0.1), H-r_*0.8-0.15)
             patch = [(x+0.012, yy+r_*1.4*math.cos(q), zz+r_*0.8*math.sin(q)) for q in np.linspace(0, 2*math.pi, 12)]
-            cv.poly(patch, fill=mix_hex(SHADE_STONE, '#FFFFFF' if hsh(k, 64) > 0.5 else '#000000', 0.045), alpha=0.8, depth=d+19.97, layer=layer)
+            cv.poly(patch, fill=mix_hex(SHADE_STONE, '#FFFFFF' if hsh(k, 64) > 0.5 else '#000000', 0.045), alpha=0.6, depth=d+19.97, layer=layer)
     for z in (4.0, 8.0, 12.0, 16.0, 20.0):
         cv.line([(x+0.02, y0, z-0.15), (x+0.02, y1, z-0.15)], mix_hex(SHADE_STONE, '#000000', 0.15), w=2, depth=d+19.9, layer=layer)
-    cv.line([(x+0.25, y0, H), (x+0.25, y1, H)], P['outline'], w=4, depth=d+19, layer=layer)
+    cv.line([(x+0.25, y0, H), (x+0.25, y1, H)], mix_hex(SHADE_STONE, P['outline'], 0.45), w=3, depth=d+19, layer=layer)   # a soft parapet (R8-18)
     for f, z0 in enumerate((0.9, 4.9, 8.9, 12.9, 16.9)):
         for k, (yc, _) in enumerate(TOP_ROOMS):
-            lit = hsh(k+3, f, 3) < 0.5
+            lit = hsh(k+3, f, 3) < 0.5 and yc != 0.0       # revision 8 (R8-18): her column stays dark below her window
             col = P['win_lit'] if lit else P['win_dark']
             if lit and f == 4 and warm.get('lower'):
                 col = mix_hex(col, P['win_warm'], warm['lower'])
@@ -243,7 +248,7 @@ NEIGHBOUR_WINDOWS = tuple((55.9+1.6*k, zc) for zc in (5.2, 8.6) for k in range(9
     tuple((94.3+1.6*k, zc) for zc in (5.2, 8.6) for k in range(9))
 
 
-def office_exterior(cv, cam, windows_warm=0.0, h=11.5, layer=5):
+def office_exterior(cv, cam, windows_warm=0.0, h=11.5, layer=5, board=None):
     """the three-storey brick office: east face at x -700 (y 74-89 here), two second-floor
     casement windows with leaves opened flat against the brick"""
     x = O['xo']
@@ -262,6 +267,31 @@ def office_exterior(cv, cam, windows_warm=0.0, h=11.5, layer=5):
             if na < wy < nb:
                 rect_x(cv, x+0.45, wy-0.55, wy+0.55, zc-0.7, zc+0.7, mix_hex(P['win_lit'], P['win_warm'], 0.4), depth=dn+3.0, layer=layer)
     facade(cv, cam, x, y0, y1, h, P['brick'], floors_h=3.5, skip=[(79.0, 85.0, 7.6, 9.6)], depth=d+3, seed=21, lit_frac=0.3)
+    # revision 8 (R8-10, R8-15): the brick round the two openings inside the facade's skipped panel, and the room drawn
+    # through each opening at every distance (the lamp's pool, the desk, the paper, the dictionaries, the board), never a
+    # flat fill, so the room grows in the opening as the camera comes in and stays the room as it backs out
+    for (a_, b_, c0, c1) in ((79.0, 79.5, 7.6, 9.6), (80.5, 82.5, 7.6, 9.6), (83.5, 85.0, 7.6, 9.6),
+                             (79.5, 80.5, 7.6, 7.9), (79.5, 80.5, 9.2, 9.6), (82.5, 83.5, 7.6, 7.9), (82.5, 83.5, 9.2, 9.6)):
+        rect_x(cv, x, a_, b_, c0, c1, P['brick'], depth=d+2.99, layer=layer)
+    from shapely.geometry import Polygon as _SP
+    from shapely.ops import unary_union as _UU
+    ops = []
+    for yc in (80.0, 83.0):
+        q = cam.px(np.array([(x-0.3, yc-0.5, 7.9), (x-0.3, yc+0.5, 7.9), (x-0.3, yc+0.5, 9.2), (x-0.3, yc-0.5, 9.2)]))
+        if np.all(q[2] > 0.05):
+            pg = _SP(list(zip(q[0], q[1])))
+            if pg.area > 6.0:
+                ops.append(pg)
+    if ops:
+        reg = _UU(ops)
+        n0 = len(cv.items)
+        nm = len(cv.measures)
+        office_interior(cv, cam, board=board, paper=True)
+        del cv.measures[nm:]                 # (the room's texts seen small through the window are not being read)
+        cv.clip_since(n0, reg, depth_add=0.0)
+        dwin = float(np.linalg.norm(np.array([x-0.3, 81.5, 8.55])-cam.pos))
+        for it in cv.items[n0:]:             # the room sits just behind the opening, in its own order
+            it['depth'] = dwin+0.3+it['depth']*1e-4
     cv.line([(x+0.2, y0, h), (x+0.2, y1, h)], P['outline'], w=3, depth=d+2.9, layer=layer)
     if d < 40:
         # brick courses, close up (every 0.3 m, a quiet darker line)
@@ -270,8 +300,11 @@ def office_exterior(cv, cam, windows_warm=0.0, h=11.5, layer=5):
     for yc in (80.0, 83.0):
         y_a, y_b = yc-0.5, yc+0.5
         dw = float(np.linalg.norm(np.array([x, yc, 8.55])-cam.pos))
-        glow = mix_hex(P['win_lit'], P['honey'], windows_warm)
-        rect_x(cv, x-0.3, y_a, y_b, 7.9, 9.2, glow, depth=dw+0.3, layer=layer)
+        if ops:              # the glass's honey tint, as window_2017_close draws it (no change at the hand-over)
+            cv.poly([(x-0.31, y_a, 7.9), (x-0.31, y_b, 7.9), (x-0.31, y_b, 9.2), (x-0.31, y_a, 9.2)], fill=P['honey'],
+                    alpha=0.12+0.15*windows_warm, depth=dw+0.25, layer=layer)
+        if not ops:          # too small to show the room: the window's light
+            rect_x(cv, x-0.3, y_a, y_b, 7.9, 9.2, mix_hex(P['win_lit'], P['honey'], windows_warm), depth=dw+0.3, layer=layer)
         # reveal
         cv.poly([(x, y_a, 7.9), (x-0.3, y_a, 7.9), (x-0.3, y_a, 9.2), (x, y_a, 9.2)], fill=P['brick_dark'], depth=dw+0.2, layer=layer)
         cv.poly([(x, y_b, 7.9), (x-0.3, y_b, 7.9), (x-0.3, y_b, 9.2), (x, y_b, 9.2)], fill=P['brick_dark'], depth=dw+0.2, layer=layer)
@@ -485,25 +518,53 @@ def board_drawings(stage):
             pts = [(x, ys+a0+Lg*s_, fl+up+0.025*math.sin(6*s_+k)) for s_ in np.linspace(0, 1, 6)]
             cv.line(pts, col, w=10+18*hsh(k, 5), depth=D(a0, up)+0.002, alpha=0.7)
 
-        def T(s, a, up, col=ink, measure=None):
-            cv.text(s, F['hand'], np.array([x, ys+a, fl+up]), u, v, L, col, align='left', depth=D(a+0.7, up)-0.001, measure=measure)
+        er = stage.get('erase', (0.0, 0.0, 0.0))
+
+        def T(s, a, up, col=ink, measure=None, k=None):
+            al = 1.0
+            if k is not None and er[0] > 1e-3:
+                measure = None                     # being erased: no longer read
+                if er[k] >= 0.999:
+                    al = 0.09                      # erased: ghosting only
+            cv.text(s, F['hand'], np.array([x, ys+a, fl+up]), u, v, L, col, align='left', depth=D(a+0.7, up)-0.001, measure=measure,
+                    alpha=al)
+        # revision 8 (R8-14): after "cup" three overlapping eraser strokes, south to north, each a soft smear 0.35 m tall,
+        # wipe the three translations and line 30's sentence into ghosting (the writing left at 6-10 % luminance)
+        _bl = 0.45+F['hand'].width('She poured coffee into her ', L)
+        dmin = min(D(a_+0.7, up_) for (a_, up_) in ((0.30, 1.43), (0.45, 1.16), (0.45, 0.89), (0.45, 0.63), (_bl+0.71, 0.635),
+                                                   (0.4, 1.3), (0.4, 1.1)))
+        for k, (e_, zc) in enumerate(zip(er, (1.40, 1.10, 0.78))):
+            if e_ <= 1e-3:
+                continue
+            a0, a1 = 0.22, 2.16
+            head = a0+(a1-a0)*e_
+            for j, (wf, al) in enumerate(((1.1, 0.5), (1.0, 0.8), (0.85, 0.92))):
+                pts = [(x, ys+a0+(head-a0)*s_, fl+zc+0.02*math.sin(9*s_+k)) for s_ in np.linspace(0, 1, 16)]
+                pc = cam.to_cam(np.array([x, ys+(a0+head)/2, fl+zc]))
+                wpx = 0.35*wf*cam.fpx/max(pc[2], 0.1)
+                cv.line(pts, '#EEECE6', w=wpx, alpha=al, depth=dmin-0.002-0.00001*(k*3+j))
+            if e_ < 1.0:                           # the eraser's felt pad at the stroke's head
+                cv.poly([(x, ys+head+dy, fl+zc+dz) for (dy, dz) in ((-0.07, -0.16), (0.07, -0.16), (0.07, 0.16), (-0.07, 0.16))],
+                        fill='#4E5A6A', line=P['outline'], w=2, depth=dmin-0.003)
         if stage.get('trans'):
-            T('The cat sat on the mat.', 0.30, 1.43, measure='board: English (recognition)')
-            T('Die Katze saß auf der Matte.', 0.45, 1.16, measure='board: German (recognition)')
-            T('Le chat était assis sur le tapis.', 0.45, 0.89, measure='board: French (recognition)')
-            cv.line([(x, ys+0.36, fl+1.40), (x, ys+0.37, fl+1.24), (x, ys+0.44, fl+1.22)], ink, w=4, depth=D(0.4, 1.3))
-            cv.line([(x, ys+0.33, fl+1.40), (x, ys+0.34, fl+0.97), (x, ys+0.44, fl+0.95)], ink, w=4, depth=D(0.4, 1.1))
+            T('The cat sat on the mat.', 0.30, 1.43, measure='board: English (recognition)', k=0)
+            T('Die Katze saß auf der Matte.', 0.45, 1.16, measure='board: German (recognition)', k=1)
+            T('Le chat était assis sur le tapis.', 0.45, 0.89, measure='board: French (recognition)', k=1)
+            la_ = 0.09 if er[1] >= 0.999 else 1.0
+            cv.line([(x, ys+0.36, fl+1.40), (x, ys+0.37, fl+1.24), (x, ys+0.44, fl+1.22)], ink, w=4, depth=D(0.4, 1.3), alpha=la_)
+            cv.line([(x, ys+0.33, fl+1.40), (x, ys+0.34, fl+0.97), (x, ys+0.44, fl+0.95)], ink, w=4, depth=D(0.4, 1.1), alpha=la_)
         if stage.get('next'):
-            T('She poured coffee into her', 0.45, 0.63, measure='board: next-word sentence')
+            T('She poured coffee into her', 0.45, 0.63, measure='board: next-word sentence', k=2)
             blank0 = 0.45+F['hand'].width('She poured coffee into her ', L)
-            cv.line([(x, ys+blank0, fl+0.62), (x, ys+blank0+0.24, fl+0.62)], ink, w=4, depth=D(1.8, 0.62))
+            cv.line([(x, ys+blank0, fl+0.62), (x, ys+blank0+0.24, fl+0.62)], ink, w=4, depth=D(1.8, 0.62),
+                    alpha=0.09 if er[2] >= 0.999 else 1.0)
             c1 = stage.get('cup1', 0.0)
             if 0 < c1 < 0.55:          # a single honey bead settling into the blank
                 zb = 0.66+0.35*(1-c1/0.55)**2
                 draw_bead(cv, cam, (x+0.01, ys+blank0+0.12, fl+zb), 0.06, depth=D(blank0, zb)-0.003)
             elif c1 >= 0.55:           # ... and opening into "cup" in deep honey
                 a_ = min(1.0, (c1-0.55)/0.45)
-                T('cup', blank0+0.01, 0.635, col=mix_hex(P['honey'], P['honey_deep'], a_), measure='board: "cup"' if a_ >= 0.999 else None)
+                T('cup', blank0+0.01, 0.635, col=mix_hex(P['honey'], TXT_HONEY, a_), measure='board: "cup"' if a_ >= 0.999 else None, k=2)
         dg = stage.get('diagram', 1.0)
         if True:
             dg = 1.0 if dg is True else float(dg)
@@ -526,9 +587,9 @@ def board_drawings(stage):
                 a_ = min(max(motif*6-j*0.5, 0.0), 1.0)
                 if a_ <= 0:
                     continue
-                g_ = glint > 0
+                g_ = min(max(float(glint), 0.0), 1.0)     # animatic v5: the glint is a level (0-1), eased in and out
                 big = j == 4
-                cv.dot(np.array([x, ys+dx_, fl+mz0]), ARC if not (g_ and big) else P['honey'], (16.0 if big else 12.0)*(1.25 if g_ else 1.0),
+                cv.dot(np.array([x, ys+dx_, fl+mz0]), mix_hex(ARC, P['honey'], g_ if big else 0.0), (16.0 if big else 12.0)*(1.0+0.25*g_),
                        depth=D(dx_, mz0)-0.0006)
                 if j == 4:
                     continue
@@ -536,7 +597,7 @@ def board_drawings(stage):
                 tgt = dots[4]
                 hgt = 0.06+0.16*(tgt-dx_)/0.24
                 arc = [(x, ys+dx_+(tgt-dx_)*s_, fl+mz0+0.02+hgt*math.sin(math.pi*s_)) for s_ in ss]
-                cv.line(arc, ARC if not g_ else mix_hex(ARC, P['honey'], 0.8), w=AW[j]*(1.35 if g_ else 1.0), depth=D(mc, 1.1)-0.0007)
+                cv.line(arc, mix_hex(ARC, P['honey'], 0.8*g_), w=AW[j]*(1.0+0.35*g_), depth=D(mc, 1.1)-0.0007)
             n_draw = dg*13.0                       # 12 layer-pairs bottom to top, then the dashed link
             for si, a0 in enumerate((2.20, 2.78)):
                 for k in range(6):
@@ -544,23 +605,24 @@ def board_drawings(stage):
                     if f_ <= 0:
                         continue
                     z0 = 0.62+k*0.155
-                    lit = alive*6.0 > k
-                    glinted = glint > 0
-                    col = ARC if (glinted or lit) else ink
+                    lw = min(max((alive*6.0-k)/2.0, 0.0), 1.0)      # animatic v5: each layer lights over 0.33 s
+                    lit = lw > 0.0
+                    gl = min(max(float(glint), 0.0), 1.0)
+                    col = mix_hex(ink, ARC, max(gl, lw))
                     box = [(x, ys+a0, fl+z0), (x, ys+a0+0.26, fl+z0), (x, ys+a0+0.26, fl+z0+0.13), (x, ys+a0, fl+z0+0.13), (x, ys+a0, fl+z0)]
                     m_ = max(2, int(len(box)*f_+0.999))
                     if lit:
-                        cv.poly(box[:4], fill='#F3CF8E', depth=D(a0, z0)+0.0002)
+                        cv.poly(box[:4], fill='#F3CF8E', depth=D(a0, z0)+0.0002, alpha=lw)
                     cv.line(box[:m_], ink, w=4, depth=D(a0, z0))
                     if f_ >= 0.99:
                         # each layer carries the same small row-and-arcs (revision 7, R7-15)
-                        cl = mix_hex(col, P['honey'], 0.6) if glinted else col
+                        cl = mix_hex(col, P['honey'], 0.6*gl)
                         dts = [a0+0.035+0.0475*j for j in range(5)]
                         for j in range(5):
                             cv.dot(np.array([x, ys+dts[j], fl+z0+0.03]), cl, 4.0 if j < 4 else 5.5, depth=D(dts[j], z0)-0.0004)
                         for j in range(4):
                             arc = [(x, ys+dts[j]+(dts[4]-dts[j])*s_, fl+z0+0.035+(0.025+0.04*(dts[4]-dts[j])/0.19)*math.sin(math.pi*s_)) for s_ in np.linspace(0, 1, 8)]
-                            cv.line(arc, cl, w=(3 if not glinted else 4.5), depth=D(dts[j], z0)-0.0005)
+                            cv.line(arc, cl, w=3.0+1.5*gl, depth=D(dts[j], z0)-0.0005)
             if n_draw >= 12.0:
                 for k in range(6):
                     z0 = 0.62+k*0.155+0.065
@@ -591,7 +653,7 @@ def board_drawings(stage):
             for i, wd in enumerate(ARC_WORDS):
                 wl = F['hand'].width(wd, L)
                 if nw > i:
-                    T(wd, a, 1.225, col=P['honey_deep'] if arcs[i] > 0 else ink,
+                    T(wd, a, 1.225, col=mix_hex(ink, TXT_HONEY, min(1.0, arcs[i]/0.5)),
                       measure='board: callout sentence' if (i == 0 and co >= 0.999) else None)
                 a += wl+F['hand'].width(' ', L)
             if nw > 5:
@@ -609,7 +671,7 @@ def board_drawings(stage):
                 a += wl+F['hand'].width(' ', L)
             c2 = stage.get('cup2', 0.0)
             if c2 > 0:
-                T('cup', b0+0.01, 1.23, col=mix_hex(P['honey'], P['honey_deep'], min(1.0, c2)), measure='board: callout "cup"')
+                T('cup', b0+0.01, 1.23, col=mix_hex(P['honey'], TXT_HONEY, min(1.0, c2)), measure='board: callout "cup"' if c2 >= 0.999 else None)
     return B
 
 
@@ -629,8 +691,7 @@ def window_2017_close(cv, cam, warm=0.5, yc=80.0, stage=None):
     # animatic v3: from the distance where the outdoor view hands over to this one (about 6.4 m, the descent at
     # 1:28.45) the window is still the exterior's lit glow, which clears to the room over the next 4 m (to 1:29.1), so the
     # hand-over is not a one-frame jump from glow to room
-    veil = min(max((d0-2.2)/4.3, 0.0), 1.0)
-    veil = veil*veil*(3-2*veil)
+    veil = 0.0          # revision 8 (R8-10): the room is drawn through the opening at every distance; nothing cross-fades
     if veil > 0.0:
         rect_x(cv, x-0.3, y_a, y_b, z_a, z_b, mix_hex(P['win_lit'], P['honey'], warm), depth=d0+0.24, layer=5, alpha=veil)
     for (a, b_, c0, c1) in ((y_a-3, y_a, 6.0, 11.0), (y_b, y_b+3, 6.0, 11.0), (y_a, y_b, 6.0, z_a), (y_a, y_b, z_b, 11.0)):

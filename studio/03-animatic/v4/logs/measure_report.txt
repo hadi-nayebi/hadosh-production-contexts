@@ -1,0 +1,152 @@
+frames logged 1454 measured samples 1454 failed []
+grid stillness (reviewer method): {"near_still_runs_over_1s": [], "mostly_unchanged_runs_over_1s": [], "fail_runs_over_2s": [], "longest_near": 0.3, "longest_mostly": 0.7, "min_cells": 1, "mean_cells": 14.2, "jumps": []}
+  line  1: mean change  45.6 %, cells min 16 mean 16.0
+  line  2: mean change  33.0 %, cells min 15 mean 15.8
+  line  3: mean change  14.8 %, cells min 12 mean 14.1
+  line  4: mean change  34.3 %, cells min 13 mean 15.1
+  line  5: mean change  16.5 %, cells min  1 mean  8.3
+  line  6: mean change  31.6 %, cells min 14 mean 15.9
+  line  7: mean change  31.9 %, cells min 12 mean 15.6
+  line  8: mean change  10.9 %, cells min  4 mean  9.2
+  line  9: mean change  12.1 %, cells min  8 mean  9.9
+  line 10: mean change  37.3 %, cells min 14 mean 15.7
+  line 11: mean change  51.8 %, cells min 14 mean 15.7
+  line 12: mean change  23.5 %, cells min 15 mean 15.4
+  line 13: mean change  36.2 %, cells min 12 mean 15.4
+  line 14: mean change  14.1 %, cells min  8 mean  8.8
+  line 15: mean change  16.0 %, cells min  7 mean  8.5
+  line 16: mean change  15.0 %, cells min  7 mean  8.4
+  line 17: mean change   9.2 %, cells min  6 mean  7.7
+  line 18: mean change  10.9 %, cells min  6 mean 12.8
+  line 19: mean change  37.5 %, cells min 13 mean 15.9
+  line 20: mean change  46.2 %, cells min 16 mean 16.0
+  line 21: mean change  34.5 %, cells min 16 mean 16.0
+  line 22: mean change  49.2 %, cells min 16 mean 16.0
+  line 23: mean change  32.5 %, cells min 11 mean 15.2
+  line 24: mean change  30.8 %, cells min 11 mean 12.8
+  line 25: mean change  56.4 %, cells min 12 mean 15.2
+  line 26: mean change  24.4 %, cells min 13 mean 15.0
+  line 27: mean change  55.8 %, cells min 13 mean 15.5
+  line 28: mean change  43.0 %, cells min 12 mean 15.7
+  line 29: mean change  41.5 %, cells min 11 mean 15.3
+  line 30: mean change  10.9 %, cells min 12 mean 13.7
+  line 31: mean change  11.6 %, cells min 12 mean 13.6
+  line 32: mean change  13.7 %, cells min 13 mean 13.8
+  line 33: mean change  29.7 %, cells min 10 mean 13.9
+  line 34: mean change  39.0 %, cells min 12 mean 14.8
+  line 35: mean change  33.6 %, cells min 12 mean 15.0
+  line 36: mean change  24.9 %, cells min  7 mean 13.7
+  line 37: mean change  49.8 %, cells min 12 mean 15.8
+  line 38: mean change  11.7 %, cells min  7 mean 12.4
+  line 39: mean change  14.0 %, cells min  6 mean 13.2
+  line 40: mean change  35.4 %, cells min 11 mean 15.0
+stillness (v2 metric): {"runs_below_1pct_over_2s": [], "runs_below_3pct_over_2s": [], "stillest_2s_window": [134.2, 3.58], "median_share_pct": 18.69}
+line  3 0:06.68-0:08.67: own board 70 %, also ['L02']
+reveals: {
+ "cup_first_measured": 99.6,
+ "cup_rule": "none before 99.13",
+ "cup_ok": true,
+ "title_first_em63": [
+  90.7,
+  63.8
+ ],
+ "title_em63_crossing": 90.681,
+ "title_rule": "em >= 63 while \"Need\" is spoken (90.53-90.69; plan B4: from 90.65)",
+ "title_ok": true,
+ "title_em_after_9053": [
+  [
+   90.4,
+   49.9
+  ],
+  [
+   90.5,
+   54.9
+  ],
+  [
+   90.6,
+   59.6
+  ],
+  [
+   90.7,
+   63.8
+  ],
+  [
+   90.8,
+   67.4
+  ],
+  [
+   90.9,
+   70.2
+  ],
+  [
+   91.0,
+   72.3
+  ],
+  [
+   91.1,
+   73.8
+  ],
+  [
+   91.2,
+   74.6
+  ],
+  [
+   91.3,
+   74.9
+  ],
+  [
+   91.4,
+   74.7
+  ],
+  [
+   91.5,
+   74.1
+  ],
+  [
+   91.6,
+   73.0
+  ]
+ ],
+ "river_first": [
+  139.7,
+  111.1
+ ],
+ "river_rule": "lifts on \"turn\" 139.66",
+ "river_min_em": 89.3
+}
+em Spanish (recognition)            min   65.6 px at 0:49.50  max 65.6  (6 frames)
+em board: "cup"                     min   13.3 px at 1:57.20  max 68.9  (121 frames)
+em board: English (recognition)     min   13.4 px at 1:57.20  max 70.0  (118 frames)
+em board: French (recognition)      min   13.3 px at 1:57.20  max 69.3  (174 frames)
+em board: German (recognition)      min   13.3 px at 1:57.20  max 69.6  (166 frames)
+em board: callout "cup"             min   13.3 px at 1:57.20  max 69.7  (74 frames)
+em board: callout sentence          min   13.3 px at 1:57.20  max 69.7  (114 frames)
+em board: next-word sentence        min   13.3 px at 1:57.20  max 68.9  (149 frames)
+em hamburger at rest                min   64.6 px at 0:08.00  max 66.1  (8 frames)
+em her answer                       min   68.5 px at 0:44.20  max 68.5  (16 frames)
+em hero line                        min   66.2 px at 0:07.20  max 90.3  (63 frames)
+em message                          min  103.4 px at 2:17.30  max 111.1  (24 frames)
+em paper title                      min    1.1 px at 1:57.20  max 74.9  (53 frames)
+em river                            min   89.3 px at 2:24.40  max 111.1  (57 frames)
+em room 2 answer                    min   68.5 px at 0:46.50  max 68.5  (12 frames)
+em room 3 summary                   min   68.5 px at 0:48.80  max 68.5  (15 frames)
+em room 4 English                   min   68.5 px at 0:51.80  max 68.5  (12 frames)
+em strip (recognition)              min   65.0 px at 0:23.10  max 225.9  (160 frames)
+contrast Spanish (recognition)        min 8.07:1 at 0:49.70  median 8.09:1  (6 frames)
+contrast board: "cup"                 min 6.50:1 at 1:44.40  median 7.21:1  (74 frames)
+contrast board: English (recognition) min 11.21:1 at 1:44.70  median 11.58:1  (79 frames)
+contrast board: French (recognition)  min 11.46:1 at 1:46.70  median 11.60:1  (107 frames)
+contrast board: German (recognition)  min 11.48:1 at 1:36.90  median 11.60:1  (102 frames)
+contrast board: callout "cup"         min 6.79:1 at 1:50.70  median 7.95:1  (23 frames)
+contrast board: callout sentence      min 5.58:1 at 1:51.90  median 5.68:1  (63 frames)
+contrast board: next-word sentence    min 11.46:1 at 1:44.40  median 11.58:1  (86 frames)
+contrast hamburger at rest            min 6.55:1 at 0:08.00  median 6.73:1  (8 frames)
+contrast her answer                   min 5.63:1 at 0:44.50  median 5.64:1  (16 frames)
+contrast hero line                    min 6.06:1 at 0:06.30  median 6.33:1  (63 frames)
+contrast message                      min 5.73:1 at 2:17.40  median 5.74:1  (24 frames)
+contrast paper title                  min 14.83:1 at 1:31.50  median 14.85:1  (13 frames)
+contrast river                        min 5.94:1 at 2:20.70  median 6.34:1  (57 frames)
+contrast room 2 answer                min 5.63:1 at 0:46.80  median 5.63:1  (12 frames)
+contrast room 3 summary               min 5.63:1 at 0:49.80  median 5.64:1  (15 frames)
+contrast room 4 English               min 5.62:1 at 0:52.00  median 5.64:1  (12 frames)
+contrast strip (recognition)          min 6.35:1 at 0:27.80  median 8.86:1  (160 frames)
