@@ -1,0 +1,22 @@
+=== Cut 17 run 2026-12-23 11:20:46 UTC  inputs=/home/hatch/workspace/projects/section-zero-blender/cut17-prep/inputs-mechanics-cut16.json  u6=A dry-run no-qa
+u6_music = cut16 
+assemble: 120 s
+FLAG (dry run, placeholders): join music: 5->6 join 441.07 s: min bed -76.7 dB; 2.5 s below -55 dB under voice
+assemble gate: pass | frames 15572 | music-free end 2.0 s
+package {"source": "/home/hatch/workspace/projects/section-zero-blender/work/cut16", "files": 220}
+package: 3 s
+production {"changed": [], "dropped_scenes": [], "deps": [], "placeholders": [3, 4, 5]}
+production: 1 s
+guides {"check_rows": "pass", "words_vs_cut16": "identical", "srt_text_vs_cut16": "identical"}
+guides: 1 s
+transcript {"cues": 70, "unit_ranges": 6, "duration": "08:39.067", "words": "identical to Cut 16"}
+transcript: 1 s
+audio {"flacs": 13, "pcm_sha256": "6d6a42227218ac66a17347b8f54ec251fb8e4ec951c9262693148c245c8bd67b", "film_sha256": "3df200a0eacda0b83aa5a617166aba891908b570c82c067f96594b9094b60082", "prefix_sha256": "e75daf047ee69309ed21a546b36cf216233e464fedd52890e60c7196fb994353", "prefix_matches_cut16": true, "effects": [], "effect_proofs": [], "stems": "/home/hatch/workspace/projects/section-zero-blender/cut17-prep/dryrun-mech/stems", "note": "Voice stem is an isolated recording: Drive Audio folder (private) only, never the public package"}
+audio: 80 s
+master {"built": "Direction-Cut-17.blend", "check": "pass", "summary": ["LINK OK opening/workshop/Atelier.blend 1 1356 markers 9", "LINK OK opening/Picture-02-FINAL.blend 1357 4104 markers 13", "LINK OK opening/Picture-03.blend 4105 8249 markers 17", "LINK OK opening/Picture-04.blend 8250 10157 markers 13", "LINK OK unit-05/Direction-05.blend 10158 13232 markers 11", "LINK OK unit-06/Direction-06.blend 13233 15572 markers 10", "Verified 73 markers and 15572 contiguous frames across 6 scenes with the stereo mix."]}
+master: 32 s
+sums {"files": 217, "readme_mentions_cut17": false}
+sums: 3 s
+verify {"result": ["Verified 73 markers and 15572 contiguous frames across 6 scenes with the stereo mix.", "Verified 217 files, 6 scenes, 73 cues, 15572 frames and 24915200 stereo samples."]}
+verify: 32 s
+=== Cut 17 run complete 2026-12-23 11:25:20 UTC: all steps passed. Package: /home/hatch/workspace/projects/section-zero-blender/cut17-prep/dryrun-mech/package  Stems: /home/hatch/workspace/projects/section-zero-blender/cut17-prep/dryrun-mech/stems  (nothing published)

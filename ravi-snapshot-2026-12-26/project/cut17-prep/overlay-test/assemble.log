@@ -1,0 +1,135 @@
+{
+ "inputs": "overlay-test/inputs-overlaytest.json",
+ "units": [
+  {
+   "number": 1,
+   "frames": 1356,
+   "film_first_frame": 1,
+   "film_last_frame": 1356,
+   "film_start_s": 0.0,
+   "video": "cut14-build/out/Direction-01-FINAL.mp4",
+   "placeholder": false
+  },
+  {
+   "number": 2,
+   "frames": 2748,
+   "film_first_frame": 1357,
+   "film_last_frame": 4104,
+   "film_start_s": 45.2,
+   "video": "cut16-build/out/Unit-02-FINAL-video.mp4",
+   "placeholder": false
+  },
+  {
+   "number": 3,
+   "frames": 4084,
+   "film_first_frame": 4105,
+   "film_last_frame": 8188,
+   "film_start_s": 136.8,
+   "video": "unit3-ravi-v2/deliver/Unit-03-Ravi-v2.mp4",
+   "placeholder": false
+  },
+  {
+   "number": 4,
+   "frames": 1908,
+   "film_first_frame": 8189,
+   "film_last_frame": 10096,
+   "film_start_s": 272.933,
+   "video": "cut14-build/out/Direction-04-Cut-14.mp4",
+   "placeholder": true
+  },
+  {
+   "number": 5,
+   "frames": 3085,
+   "film_first_frame": 10097,
+   "film_last_frame": 13181,
+   "film_start_s": 336.533,
+   "video": "unit5-ravi-v1/deliver/Unit-05-Ravi-v1.mp4",
+   "placeholder": false
+  },
+  {
+   "number": 6,
+   "frames": 2340,
+   "film_first_frame": 13182,
+   "film_last_frame": 15521,
+   "film_start_s": 439.367,
+   "video": "work/cut14-movies/Direction-Unit-06-Cut-13.mp4",
+   "placeholder": false
+  }
+ ],
+ "checks": {
+  "u6_music": {
+   "mode": "clean PROVISIONAL",
+   "p_sample": 7785864,
+   "p_s": 162.2055,
+   "ends_recording_s": 240.2055,
+   "note": "Unit 6 envelope = Cut 16 fit held flat over its last 62 frames; fade-out to be authored in the Unit 6 upgrade"
+  },
+  "samples": {
+   "total": 24833600,
+   "expected": 24833600,
+   "ok": true,
+   "peak": 0.8124610185623169
+  },
+  "locked_prefix_audio_max_diff": 0.0,
+  "join_music": [
+   {
+    "join": "1->2",
+    "film_s": 45.2,
+    "status": "pass",
+    "detail": "join 45.20 s: min bed -58.0 dB; 1.0 s below -55 dB under voice",
+    "bed_sample_step": 0.00014603137969970703
+   },
+   {
+    "join": "2->3",
+    "film_s": 136.8,
+    "status": "pass",
+    "detail": "join 136.80 s: min bed -52.7 dB; 0.0 s below -55 dB under voice",
+    "bed_sample_step": 0.0008608000352978706
+   },
+   {
+    "join": "3->4",
+    "film_s": 272.933,
+    "status": "pass",
+    "detail": "join 272.93 s: min bed -46.4 dB; 0.0 s below -55 dB under voice",
+    "bed_sample_step": 0.009920753538608551
+   },
+   {
+    "join": "4->5",
+    "film_s": 336.533,
+    "status": "pass",
+    "detail": "join 336.53 s: min bed -59.5 dB; 0.5 s below -55 dB under voice",
+    "bed_sample_step": 0.004970382899045944
+   },
+   {
+    "join": "5->6",
+    "film_s": 439.367,
+    "status": "pass",
+    "detail": "join 439.37 s: min bed -49.1 dB; 0.0 s below -55 dB under voice",
+    "bed_sample_step": 5.5969227105379105e-05
+   }
+  ],
+  "film_longest_low_music_under_voice_s": {
+   "seconds": 1.5,
+   "ends_at_s": 13.5
+  },
+  "music_free_end_s": 0,
+  "concat_pts_shift_ticks": 328,
+  "film_frames": {
+   "packets": 15521,
+   "expected": 15521,
+   "ok": true
+  },
+  "film_first_video_pts": {
+   "film": 0,
+   "source": 0,
+   "ok": true
+  }
+ },
+ "film": {
+  "path": "overlay-test/Direction-Units-01-06-Cut-17-OVERLAYTEST.mp4",
+  "bytes": 98598967,
+  "sha256": "d36356c7921563b0dfd74d956526616fab8a0090d82c74617c563c4c890fd995"
+ },
+ "film_frames_total": 15521,
+ "film_duration_s": 517.367
+}

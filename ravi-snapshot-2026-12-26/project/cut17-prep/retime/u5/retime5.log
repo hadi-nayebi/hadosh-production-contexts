@@ -1,0 +1,9 @@
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/cut17-prep/retime/u5/u5src.blend"
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/cut17-prep/retime/u5/actions/Arcs-01.blend', '//actions/Arcs-01.blend', parent '<direct>'
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/cut17-prep/retime/u5/actions/Arcs-02.blend', '//actions/Arcs-02.blend', parent '<direct>'
+RETIME {"old_frames": 3075, "new_frames": 3085, "curves": 9473, "keys_moved": 2461425, "keys_removed_in_dropped_frames": 0, "actions_made_local": 429, "fractional_keys": 0, "curve_mismatches": 0, "seconds": 198.3}
+Info: Saved "Direction-05-test-RETIMED.blend"
+RETIME SAVED /home/hatch/workspace/projects/section-zero-blender/cut17-prep/retime/u5/Direction-05-test-RETIMED.blend
+
+Blender quit

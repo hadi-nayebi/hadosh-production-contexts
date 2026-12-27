@@ -1,0 +1,4 @@
+79c79
+<         if n in (3, 4, 5):
+---
+>         if n in (3, 4, 5) or (n == 6 and not u.get('cut16_region')):

@@ -1,0 +1,156 @@
+--- work/cut16/opening/fast/__init__.py	2026-12-22 08:39:28.000000000 +0000
++++ cut17-prep/rollout/fast-patch-prep/fast/__init__.py	2026-12-24 01:36:52.004207275 +0000
+@@ -19,7 +19,7 @@
+         subprocess.run(['g++','-std=c++17','-O3','-ffast-math','-fPIC','-shared','-march=native',str(src),'-lz','-o',str(tmp)],check=True)
+         tmp.replace(dest)
+     L=ct.CDLL(str(dest)); V,I,F=ct.c_void_p,ct.c_int,ct.c_float
+-    for name,ret,params in [('make',V,[I,I,F]),('bgdata',None,[V,V]),('setprint',None,[V,I,I,I,V]),('geometry',None,[V,V,I,V,I]),('draw',V,[V,V,V,V,V,F]),('savepng',I,[V,ct.c_char_p]),('destroy',None,[V]),('dissolve',V,[V,V,V]),('crossfade',V,[V,V,F])]:
++    for name,ret,params in [('make',V,[I,I,F]),('bgdata',None,[V,V]),('setprint',None,[V,I,I,I,V]),('geometry',None,[V,V,I,V,I]),('draw',V,[V,V,V,V,V,F]),('savepng',I,[V,ct.c_char_p]),('destroy',None,[V]),('dissolve',V,[V,V,V]),('crossfade',V,[V,V,F]),('alphas',None,[V,V,I])]:
+         fn=getattr(L,name);fn.argtypes=params;fn.restype=ret
+     _lib=L
+     return L
+@@ -60,6 +60,10 @@
+                     mesh.loop_triangles.foreach_get('material_index',mids)
+                     faces[:,3]=ids[np.clip(mids,0,len(ids)-1)]
+                 self.lib.geometry(self.ptr,xyz.ctypes.data,nv,faces.ctypes.data,nt)
++                fade=mesh.attributes.get('fade')
++                if fade is not None and fade.domain=='POINT' and fade.data_type=='FLOAT':
++                    al=np.empty(nv,dtype='f4');fade.data.foreach_get('value',al)
++                    self.lib.alphas(self.ptr,al.ctypes.data,nv)  # per-vertex fade: drawn as a translucent overlay
+                 self.actors.append(obj)
+             finally:ev.to_mesh_clear()
+         prints=[(j,m) for j,(m,*_) in enumerate(self.materials) if m and 'print_size' in m]
+--- work/cut16/opening/fast/raster.cpp	2026-12-22 08:39:28.000000000 +0000
++++ cut17-prep/rollout/fast-patch-prep/fast/raster.cpp	2026-12-24 01:36:52.006595047 +0000
+@@ -20,9 +20,9 @@
+ inline V cross(V a,V b){return {a.y*b.z-a.z*b.y,a.z*b.x-a.x*b.z,a.x*b.y-a.y*b.x};}
+ inline float mul(const float *m,V a){return m[0]*a.x+m[1]*a.y+m[2]*a.z+m[3];}
+ struct Face {int a,b,c,m;};
+-struct Mesh {vector<V> xyz;vector<Face> f;};
++struct Mesh {vector<V> xyz;vector<Face> f;vector<float> alpha;};  // alpha: optional per-vertex fade (translucent overlay)
+ struct Material {V fill,direct;};
+-struct Pt {V p; float x,y,iz,w,shx,shy,chw,tu=0,tv=0;};
++struct Pt {V p; float x,y,iz,w,shx,shy,chw,tu=0,tv=0,al=1;};
+ struct Pixel {V shade;};
+ static inline float fmin3(float x,float y,float z){return min(x,min(y,z));}
+ static inline float fmax3(float x,float y,float z){return max(x,max(y,z));}
+@@ -32,6 +32,8 @@
+  vector<Mesh> m;
+  vector<float> shadow,zbuf;
+  vector<Pixel> colors;
++ // Translucent overlay (per-vertex faded meshes): nearest translucent sample per AA sample.
++ vector<float> ovz,ova; vector<V> ovc; bool anyov=false;
+  vector<Pt> pts;
+  vector<B> out,original,dirty;
+  int tiles;
+@@ -47,7 +49,7 @@
+  const float sunX=.64f/.86f,sunY=.30f/.86f;
+  V sun{-0.574927f,-0.269497f,0.772558f}, view;
+  float nearZ;
+- Renderer(int W,int H,float plane):W(W),H(H),w(W*2),h(H*2),floorZ(plane),shadow(w*h),zbuf(w*h),colors(w*h),out(W*H*3),bg(W*H) {
++ Renderer(int W,int H,float plane):W(W),H(H),w(W*2),h(H*2),floorZ(plane),shadow(w*h),zbuf(w*h),colors(w*h),ovz(w*h),ova(w*h),ovc(w*h),out(W*H*3),bg(W*H) {
+   tiles=(W+15)/16;dirty.resize(tiles*((H+7)/8));
+   for(int i=0;i<=16384;i++){
+    float x=float(i)/16384.f;lut[i]=lroundf(255*(x<=.0031308f?12.92f*x:1.055f*powf(x,1/2.4f)-.055f));
+@@ -88,7 +90,10 @@
+      nc=max(0.f,dot(n,sun)/sqrtf(q));
+      fill=mats[mat].fill;direct=mats[mat].direct*nc;
+    }
+-   float *target=shade?zbuf.data():shadow.data();
++   bool tl=shade&&(a.al<.999f||b.al<.999f||c.al<.999f);
++   if(tl&&fmax3(a.al,b.al,c.al)<=.0005f)return;
++   float a0=a.al,au=b.al-a.al,av=c.al-a.al;
++   float *target=shade?(tl?ovz.data():zbuf.data()):shadow.data();
+    float sx=b.shx-a.shx,tx=c.shx-a.shx,sy=b.shy-a.shy,ty=c.shy-a.shy;
+    float hz=b.p.z-a.p.z,tz=c.p.z-a.p.z;
+    for(int y=top;y<=bot;y++){
+@@ -114,6 +119,8 @@
+        float u=(x-ax)*dxu+rel*dyu,v=(x-ax)*dxv+rel*dyv;
+        if(u<-.000001f||v<-.000001f||u+v>1.000001f)continue;
+        float z=z0+u*zu+v*zv;
++       float al=1.f;
++       if(tl){al=a0+u*au+v*av;if(al<=.0005f)continue;}
+        if(z<=target[i])continue;
+        target[i]=z;
+        if(shade){
+@@ -133,7 +140,8 @@
+            float tx=a.tu+u*(b.tu-a.tu)+v*(c.tu-a.tu);
+            float ty=a.tv+u*(b.tv-a.tv)+v*(c.tv-a.tv);
+            colors[i].shade=texture[clamp(int(ty*th),0,th-1)*tw+clamp(int(tx*tw),0,tw-1)];
+-         }else colors[i].shade=fill+direct*amount;
++         }else if(tl){ovc[i]=fill+direct*amount;ova[i]=min(1.f,al);anyov=true;}
++         else colors[i].shade=fill+direct*amount;
+        }
+      }
+    }
+@@ -145,13 +153,14 @@
+     if(j.w>=nearZ)poly[n++]=j;
+     if((j.w>=nearZ)!=(k.w>=nearZ)){
+       float u=(nearZ-j.w)/(k.w-j.w);
+-      poly[n++]=project(j.p+(k.p-j.p)*u);
++      poly[n++]=project(j.p+(k.p-j.p)*u);poly[n-1].al=j.al+(k.al-j.al)*u;
+     }
+   }
+   for(int i=2;i<n;i++)triangle<true>(poly[0],poly[i-1],poly[i],mat);
+  }
+  void process(const float *trans){
+-   fill(shadow.begin(),shadow.end(),0.f);fill(zbuf.begin(),zbuf.end(),0.f);fill(dirty.begin(),dirty.end(),0);
++   fill(shadow.begin(),shadow.end(),0.f);fill(zbuf.begin(),zbuf.end(),0.f);
++   if(anyov){fill(ovz.begin(),ovz.end(),0.f);fill(ova.begin(),ova.end(),0.f);anyov=false;}fill(dirty.begin(),dirty.end(),0);
+    size_t total=0;
+    for(size_t j=0;j<m.size();j++)if(trans[j*16+15]>0)total+=m[j].xyz.size();
+    if(total>pts.size())pts.resize(total);
+@@ -163,6 +172,7 @@
+      count+=mesh.xyz.size();
+      for(size_t k=0;k<mesh.xyz.size();k++){
+        V p=mesh.xyz[k];base[k]=project({mul(a,p),mul(a+4,p),mul(a+8,p)});
++       if(!mesh.alpha.empty())base[k].al=mesh.alpha[k];
+      }
+      if(printed>=0 && mesh.xyz.size()==4 && mesh.f.front().m==printed){
+        base[1].tu=base[2].tu=1.f;
+@@ -189,11 +199,13 @@
+     if(!dirty[(by>>3)*tiles+(bx>>4)])continue;
+     for(int y=by;y<min(by+8,H);y++)for(int x=bx;x<min(bx+16,W);x++){
+      int i=y*W+x,k=2*y*w+2*x;
+-     if(zbuf[k]+zbuf[k+1]+zbuf[k+w]+zbuf[k+w+1] + shadow[k]+shadow[k+1]+shadow[k+w]+shadow[k+w+1] == 0.f)continue;
++     float ovs=anyov?ova[k]+ova[k+1]+ova[k+w]+ova[k+w+1]:0.f;
++     if(zbuf[k]+zbuf[k+1]+zbuf[k+w]+zbuf[k+w+1] + shadow[k]+shadow[k+1]+shadow[k+w]+shadow[k+w+1] + ovs == 0.f)continue;
+      V bc=bg[i],c={0,0,0};
+      float f=0;
++     V smp[4];float dk[4];int sn=0;
+      for(int d:{k,k+1,k+w,k+w+1}){
+-       if(zbuf[d]>0)c=c+colors[d].shade;
++       if(zbuf[d]>0){c=c+colors[d].shade;smp[sn]=colors[d].shade;dk[sn++]=-1.f;}
+        else {
+          float zz=shadow[d];
+          float dark=(zz>.0002f)?1.f:0.f;
+@@ -207,9 +219,19 @@
+             }
+          }
+          f+=dark;
+-         c=c+bc;
++         c=c+bc;smp[sn]=bc;dk[sn++]=dark;
+        }
+      }
++     if(ovs>0.f){
++       // A faded overlay sample in front of the opaque result blends over it in linear light.
++       V K=V{.62f,.605f,.574f};c={0,0,0};int q=0;
++       for(int d:{k,k+1,k+w,k+w+1}){
++         V s=dk[q]<0.f?smp[q]:smp[q]-bc*K*dk[q];q++;
++         if(ova[d]>0.f&&ovz[d]>zbuf[d])s=s*(1.f-ova[d])+ovc[d]*ova[d];
++         c=c+s;
++       }
++       c=c*.25f;
++     }else
+      c=(c-bc*(V{.62f,.605f,.574f}*f))*.25f;
+      B *p=&out[3*i];p[0]=srgb(c.x);p[1]=srgb(c.y);p[2]=srgb(c.z);
+     }
+@@ -225,6 +247,8 @@
+  Renderer *make(int W,int H,float ground){return new Renderer(W,H,ground);}
+  void bgdata(Renderer*r,const B*p){r->setbg(p);}
+  void geometry(Renderer*r,const V*v,int n,const Face*f,int k){r->m.push_back({vector<V>(v,v+n),vector<Face>(f,f+k)});}
++ // Optional per-vertex fade for the most recently added mesh (0 = invisible, 1 = opaque).
++ void alphas(Renderer*r,const float*a,int n){if(!r->m.empty()&&(size_t)n==r->m.back().xyz.size())r->m.back().alpha.assign(a,a+n);}
+  const B* draw(Renderer*r,const float *trans,const float *vp,const Material*mat,const V*eye,float nearZ){
+   r->vp=vp;r->mats=mat;r->view=*eye;r->nearZ=nearZ;r->process(trans);r->resolve();return r->out.data();
+  }

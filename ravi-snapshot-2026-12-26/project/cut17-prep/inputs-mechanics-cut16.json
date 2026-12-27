@@ -1,0 +1,63 @@
+{
+ "_note": "MECHANICS TEST: all six units exactly as Cut 16 (Units 3-5 Cut 16 placeholders), u6 A. Proves package/master/sums/verify steps end to end.",
+ "suffix": "-DRYRUN",
+ "u6_music": "clean",
+ "units": [
+  {
+   "number": 1,
+   "frames": 1356,
+   "video": "cut14-build/out/Direction-01-FINAL.mp4",
+   "pause_map": "identity"
+  },
+  {
+   "number": 2,
+   "frames": 2748,
+   "video": "cut16-build/out/Unit-02-FINAL-video.mp4",
+   "pause_map": "identity"
+  },
+  {
+   "number": 3,
+   "frames": 4145,
+   "video": "work/cut14-movies/Direction-03-R4.mp4",
+   "pause_map": "identity",
+   "cut16_region": [
+    4104,
+    8249
+   ],
+   "placeholder": true
+  },
+  {
+   "number": 4,
+   "frames": 1908,
+   "video": "cut14-build/out/Direction-04-Cut-14.mp4",
+   "cut16_region": [
+    8249,
+    10157
+   ],
+   "pause_map": "identity",
+   "placeholder": true
+  },
+  {
+   "number": 5,
+   "frames": 3075,
+   "video": "work/cut14-movies/Direction-Unit-05-Cut-10.mp4",
+   "cut16_region": [
+    10157,
+    13232
+   ],
+   "pause_map": "identity",
+   "placeholder": true
+  },
+  {
+   "number": 6,
+   "frames": 2340,
+   "video": "work/cut14-movies/Direction-Unit-06-Cut-13.mp4",
+   "cut16_region": [
+    13232,
+    15572
+   ],
+   "pause_map": "identity"
+  }
+ ],
+ "u6_clean_p_sample": 7785864
+}

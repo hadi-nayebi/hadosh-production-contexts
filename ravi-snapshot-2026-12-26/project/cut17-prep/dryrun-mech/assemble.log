@@ -1,0 +1,131 @@
+{
+ "inputs": "/home/hatch/workspace/projects/section-zero-blender/cut17-prep/dryrun-mech/inputs-effective.json",
+ "units": [
+  {
+   "number": 1,
+   "frames": 1356,
+   "film_first_frame": 1,
+   "film_last_frame": 1356,
+   "film_start_s": 0.0,
+   "video": "cut14-build/out/Direction-01-FINAL.mp4",
+   "placeholder": false
+  },
+  {
+   "number": 2,
+   "frames": 2748,
+   "film_first_frame": 1357,
+   "film_last_frame": 4104,
+   "film_start_s": 45.2,
+   "video": "cut16-build/out/Unit-02-FINAL-video.mp4",
+   "placeholder": false
+  },
+  {
+   "number": 3,
+   "frames": 4145,
+   "film_first_frame": 4105,
+   "film_last_frame": 8249,
+   "film_start_s": 136.8,
+   "video": "work/cut14-movies/Direction-03-R4.mp4",
+   "placeholder": true
+  },
+  {
+   "number": 4,
+   "frames": 1908,
+   "film_first_frame": 8250,
+   "film_last_frame": 10157,
+   "film_start_s": 274.967,
+   "video": "cut14-build/out/Direction-04-Cut-14.mp4",
+   "placeholder": true
+  },
+  {
+   "number": 5,
+   "frames": 3075,
+   "film_first_frame": 10158,
+   "film_last_frame": 13232,
+   "film_start_s": 338.567,
+   "video": "work/cut14-movies/Direction-Unit-05-Cut-10.mp4",
+   "placeholder": true
+  },
+  {
+   "number": 6,
+   "frames": 2340,
+   "film_first_frame": 13233,
+   "film_last_frame": 15572,
+   "film_start_s": 441.067,
+   "video": "work/cut14-movies/Direction-Unit-06-Cut-13.mp4",
+   "placeholder": false
+  }
+ ],
+ "checks": {
+  "u6_music": {
+   "mode": "cut16 (old Unit 6 score; 5->6 join and music-free ending as in Cut 16)"
+  },
+  "samples": {
+   "total": 24915200,
+   "expected": 24915200,
+   "ok": true,
+   "peak": 0.8179703950881958
+  },
+  "locked_prefix_audio_max_diff": 0.0,
+  "join_music": [
+   {
+    "join": "1->2",
+    "film_s": 45.2,
+    "status": "pass",
+    "detail": "join 45.20 s: min bed -58.0 dB; 1.0 s below -55 dB under voice",
+    "bed_sample_step": 0.00014603137969970703
+   },
+   {
+    "join": "2->3",
+    "film_s": 136.8,
+    "status": "pass",
+    "detail": "join 136.80 s: min bed -47.1 dB; 0.0 s below -55 dB under voice",
+    "bed_sample_step": 0.0008146418258547783
+   },
+   {
+    "join": "3->4",
+    "film_s": 274.967,
+    "status": "pass",
+    "detail": "join 274.97 s: min bed -45.1 dB; 0.0 s below -55 dB under voice",
+    "bed_sample_step": 0.0007834727875888348
+   },
+   {
+    "join": "4->5",
+    "film_s": 338.567,
+    "status": "pass",
+    "detail": "join 338.57 s: min bed -59.5 dB; 0.5 s below -55 dB under voice",
+    "bed_sample_step": 6.289343582466245e-05
+   },
+   {
+    "join": "5->6",
+    "film_s": 441.067,
+    "status": "fail",
+    "detail": "join 441.07 s: min bed -76.7 dB; 2.5 s below -55 dB under voice",
+    "bed_sample_step": 9.320490062236786e-05
+   }
+  ],
+  "film_longest_low_music_under_voice_s": {
+   "seconds": 2.5,
+   "ends_at_s": 440.0
+  },
+  "music_free_end_s": 2.0,
+  "concat_pts_shift_ticks": 328,
+  "film_frames": {
+   "packets": 15572,
+   "expected": 15572,
+   "ok": true
+  },
+  "film_first_video_pts": {
+   "film": 0,
+   "source": 0,
+   "ok": true
+  }
+ },
+ "film": {
+  "path": "/home/hatch/workspace/projects/section-zero-blender/cut17-prep/dryrun-mech/Direction-Units-01-06-Cut-17-DRYRUN.mp4",
+  "bytes": 103353332,
+  "sha256": "3df200a0eacda0b83aa5a617166aba891908b570c82c067f96594b9094b60082"
+ },
+ "film_frames_total": 15572,
+ "film_duration_s": 519.067
+}

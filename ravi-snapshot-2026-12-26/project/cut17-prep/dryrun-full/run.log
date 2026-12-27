@@ -1,0 +1,78 @@
+=== Cut 17 run 2026-12-23 11:01:29 UTC  inputs=/home/hatch/workspace/projects/section-zero-blender/cut17-prep/inputs-dryrun.json  u6=B dry-run no-qa
+u6_music = clean 7785864
+assemble: 132 s
+FLAG (dry run, placeholders): join music: 5->6 join 439.03 s: min bed -76.7 dB; 2.5 s below -55 dB under voice
+assemble gate: pass | frames 15511 | music-free end 0 s
+package {"source": "/home/hatch/workspace/projects/section-zero-blender/work/cut16", "files": 220}
+package: 2 s
+production {"changed": [{"unit": 3, "scene": "opening/Picture-03-Ravi-v2.blend", "stem": "Direction-03-Ravi-v2", "src": "/home/hatch/workspace/projects/section-zero-blender/unit3-ravi-v2/work/project/opening/Picture-03-Ravi-v2.blend", "sha256": "e577823884bd1c2bb022e291ae89f53da46c6f179c2e5d435be10a1f8b51d0fe"}], "dropped_scenes": ["opening/Picture-03.blend"], "deps": [{"unit": 3, "dependencies": 0, "outside_or_missing": []}], "placeholders": [4, 5]}
+production: 4 s
+FAIL: check_rows:  File "/home/hatch/workspace/projects/section-zero-blender/cut17-prep/dryrun-full/package/production.py", line 23, in validate
+    require(re.fullmatch('[a-f0-9]{64}',spec[key]), 'Invalid digest ' + key)
+  File "/home/hatch/workspace/projects/section-zero-blender/cut17-prep/dryrun-full/package/production.py", line 10, in require
+    raise ValueError(message)
+ValueError: Invalid digest film_sha256
+
+=== Cut 17 run 2026-12-23 11:03:57 UTC  inputs=/home/hatch/workspace/projects/section-zero-blender/cut17-prep/inputs-dryrun.json  u6=B dry-run no-qa
+u6_music = clean 7785864
+FLAG (dry run, placeholders): join music: 5->6 join 439.03 s: min bed -76.7 dB; 2.5 s below -55 dB under voice
+assemble gate: pass | frames 15511 | music-free end 0 s
+package {"source": "/home/hatch/workspace/projects/section-zero-blender/work/cut16", "files": 220}
+package: 0 s
+production {"changed": [{"unit": 3, "scene": "opening/Picture-03-Ravi-v2.blend", "stem": "Direction-03-Ravi-v2", "src": "/home/hatch/workspace/projects/section-zero-blender/unit3-ravi-v2/work/project/opening/Picture-03-Ravi-v2.blend", "sha256": "e577823884bd1c2bb022e291ae89f53da46c6f179c2e5d435be10a1f8b51d0fe"}], "dropped_scenes": ["opening/Picture-03.blend"], "deps": [{"unit": 3, "objects": 1619, "dependencies": 0, "outside_or_missing": []}], "placeholders": [4, 5]}
+production: 3 s
+guides {"check_rows": "pass", "words_vs_cut16": "identical", "srt_text_vs_cut16": "identical"}
+guides: 1 s
+transcript {"cues": 70, "unit_ranges": 6, "duration": "08:37.033", "words": "identical to Cut 16"}
+transcript: 0 s
+audio {"flacs": 13, "pcm_sha256": "fdf31cddbbfb55204927b782330b4dc59124e204b07f32743c00dfe951818e59", "film_sha256": "083f99bc63287d24a24f0be94201c4778d041c5fac8a5523a70d38089b1f72cb", "prefix_sha256": "83964aeea7c34eba1a56ea3cdafb4901e01706b4e7dac7484bb51b8ee30c0a3f", "prefix_matches_cut16": false, "effects": [{"unit": 3, "first_sample_local": 4745643, "frame_local": 2967.026875, "src": "unit3-ravi-v2/work/audio/shutter-x0346.wav"}], "effect_proofs": [{"unit": 3, "film_s": 235.668, "effect_rms": 0.0066933175548911095, "bed_hf_rms_at_effect": 0.0003032461681868881, "bed_hf_rms_1s_before": 0.0003611508582253009, "bed_clean": true}], "stems": "/home/hatch/workspace/projects/section-zero-blender/cut17-prep/dryrun-full/stems", "note": "Voice stem is an isolated recording: Drive Audio folder (private) only, never the public package"}
+FAIL: Unit 1 picture prefix differs from Cut 16 (locked unit changed!)
+=== Cut 17 run 2026-12-23 11:12:06 UTC  inputs=/home/hatch/workspace/projects/section-zero-blender/cut17-prep/inputs-dryrun.json  u6=B dry-run no-qa
+u6_music = clean 7785864
+assemble: 167 s
+FLAG (dry run, placeholders): join music: 5->6 join 439.03 s: min bed -76.7 dB; 2.5 s below -55 dB under voice
+assemble gate: pass | frames 15511 | music-free end 0 s
+package {"source": "/home/hatch/workspace/projects/section-zero-blender/work/cut16", "files": 220}
+package: 4 s
+production {"changed": [{"unit": 3, "scene": "opening/Picture-03-Ravi-v2.blend", "stem": "Direction-03-Ravi-v2", "src": "/home/hatch/workspace/projects/section-zero-blender/unit3-ravi-v2/work/project/opening/Picture-03-Ravi-v2.blend", "sha256": "e577823884bd1c2bb022e291ae89f53da46c6f179c2e5d435be10a1f8b51d0fe"}], "dropped_scenes": ["opening/Picture-03.blend"], "deps": [{"unit": 3, "objects": 1619, "dependencies": 0, "outside_or_missing": []}], "placeholders": [4, 5]}
+production: 6 s
+guides {"check_rows": "pass", "words_vs_cut16": "identical", "srt_text_vs_cut16": "identical"}
+guides: 1 s
+transcript {"cues": 70, "unit_ranges": 6, "duration": "08:37.033", "words": "identical to Cut 16"}
+transcript: 1 s
+FAIL: film track has 24816575 samples, expected 24817600
+=== Cut 17 run 2026-12-23 11:15:39 UTC  inputs=/home/hatch/workspace/projects/section-zero-blender/cut17-prep/inputs-dryrun.json  u6=B dry-run no-qa
+u6_music = clean 7785864
+assemble: 155 s
+FLAG (dry run, placeholders): join music: 5->6 join 439.03 s: min bed -76.7 dB; 2.5 s below -55 dB under voice
+assemble gate: pass | frames 15511 | music-free end 0 s
+package {"source": "/home/hatch/workspace/projects/section-zero-blender/work/cut16", "files": 220}
+package: 3 s
+production {"changed": [{"unit": 3, "scene": "opening/Picture-03-Ravi-v2.blend", "stem": "Direction-03-Ravi-v2", "src": "/home/hatch/workspace/projects/section-zero-blender/unit3-ravi-v2/work/project/opening/Picture-03-Ravi-v2.blend", "sha256": "e577823884bd1c2bb022e291ae89f53da46c6f179c2e5d435be10a1f8b51d0fe"}], "dropped_scenes": ["opening/Picture-03.blend"], "deps": [{"unit": 3, "objects": 1619, "dependencies": 0, "outside_or_missing": []}], "placeholders": [4, 5]}
+production: 6 s
+guides {"check_rows": "pass", "words_vs_cut16": "identical", "srt_text_vs_cut16": "identical"}
+guides: 1 s
+transcript {"cues": 70, "unit_ranges": 6, "duration": "08:37.033", "words": "identical to Cut 16"}
+transcript: 1 s
+audio {"flacs": 13, "pcm_sha256": "fdf31cddbbfb55204927b782330b4dc59124e204b07f32743c00dfe951818e59", "film_sha256": "1cd9ea41661810414643bc419b4b6aa21cd2c51bf4684a0501f4daee8a254b9b", "prefix_sha256": "e75daf047ee69309ed21a546b36cf216233e464fedd52890e60c7196fb994353", "prefix_matches_cut16": true, "effects": [{"unit": 3, "first_sample_local": 4745643, "frame_local": 2967.026875, "src": "unit3-ravi-v2/work/audio/shutter-x0346.wav"}], "effect_proofs": [{"unit": 3, "film_s": 235.668, "effect_rms": 0.0066933175548911095, "bed_hf_rms_at_effect": 0.0003032461681868881, "bed_hf_rms_1s_before": 0.0003611508582253009, "bed_clean": true}], "stems": "/home/hatch/workspace/projects/section-zero-blender/cut17-prep/dryrun-full/stems", "note": "Voice stem is an isolated recording: Drive Audio folder (private) only, never the public package"}
+audio: 67 s
+FAIL: master timeline build failed, see master.log: Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+
+Blender quit
+
+=== Cut 17 run 2026-12-23 11:19:46 UTC  inputs=/home/hatch/workspace/projects/section-zero-blender/cut17-prep/inputs-dryrun.json  u6=B dry-run no-qa
+u6_music = clean 7785864
+FLAG (dry run, placeholders): join music: 5->6 join 439.03 s: min bed -76.7 dB; 2.5 s below -55 dB under voice
+assemble gate: pass | frames 15511 | music-free end 0 s
+FAIL: master timeline build failed, see master.log: rojects/section-zero-blender/cut17-prep/dryrun-full/package/unit-05/Direction-05.blend'
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/cut17-prep/dryrun-full/package/unit-05/actions/Arcs-02.blend', '//actions/Arcs-02.blend', parent '/home/hatch/workspace/projects/section-zero-blender/cut17-prep/dryrun-full/package/unit-05/Direction-05.blend'
+LINK OK opening/workshop/Atelier.blend 1 1356 markers 9
+LINK OK opening/Picture-02-FINAL.blend 1357 4104 markers 13
+
+Blender quit
+
+=== Cut 17 run 2026-12-23 11:20:46 UTC  inputs=/home/hatch/workspace/projects/section-zero-blender/cut17-prep/inputs-dryrun.json  u6=B dry-run no-qa
+u6_music = clean 7785864
+FLAG (dry run, placeholders): join music: 5->6 join 439.03 s: min bed -76.7 dB; 2.5 s below -55 dB under voice
+assemble gate: pass | frames 15511 | music-free end 0 s
+FAIL: Unit 3: scene timing [['03 • Plane and direction', 1, 4145, 17]] does not match the unit movie (frames 1..4084, 17 markers). The pause edits exist only in the assembled movie: the scene must be re-timed with the same pause map (as Picture-02-FINAL.blend was) before it can be published

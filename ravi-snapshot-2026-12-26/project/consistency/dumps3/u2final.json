@@ -1,0 +1,1527 @@
+{
+ "file": "/home/hatch/workspace/projects/section-zero-blender/unit2-ravi-v1/work/project/opening/Picture-02-FINAL.blend",
+ "scenes": [
+  "02 \u2022 One number"
+ ],
+ "scene": "02 \u2022 One number",
+ "engine": "CYCLES",
+ "res": [
+  1280,
+  720,
+  100
+ ],
+ "fps": [
+  30,
+  1.0
+ ],
+ "frames": [
+  1,
+  2748
+ ],
+ "cycles": {
+  "samples": 3,
+  "denoise": false,
+  "adaptive": false,
+  "max_bounces": 0,
+  "device": "CPU",
+  "filter_width": 1.149999976158142,
+  "pixel_filter": "BLACKMAN_HARRIS",
+  "film_transparent": false
+ },
+ "eevee": {
+  "taa": 64
+ },
+ "color": {
+  "view": "Standard",
+  "look": "None",
+  "exposure": 0.0,
+  "gamma": 1.0,
+  "display": "sRGB",
+  "seq": "sRGB"
+ },
+ "motion_blur": false,
+ "units": {
+  "system": "METRIC",
+  "scale": 1.0
+ },
+ "use_compositing": true,
+ "use_sequencer": false,
+ "view_layers": [
+  "ViewLayer",
+  "Under the prints"
+ ],
+ "compositor_nodes": [
+  "CompositorNodeRLayers",
+  "CompositorNodeRLayers",
+  "CompositorNodeMixRGB",
+  "CompositorNodeComposite"
+ ],
+ "world": {
+  "name": "Atelier",
+  "nodes": null
+ },
+ "camera": {
+  "name": "Camera | Wide \u2192 Tray",
+  "lens": 35.0,
+  "sensor": 36.0,
+  "fit": "AUTO",
+  "dof": false,
+  "fstop": 2.799999952316284,
+  "focus_dist": 10.0,
+  "clip": [
+   0.10000000149011612,
+   1000.0
+  ],
+  "type": "PERSP",
+  "keys": 354,
+  "interp": {
+   "LINEAR": 354
+  }
+ },
+ "cameras_all": [
+  [
+   "Camera | Wide \u2192 Tray",
+   35.0
+  ]
+ ],
+ "lights": [
+  [
+   "Window wash",
+   "SUN",
+   2.87,
+   [
+    1.0,
+    0.93,
+    0.82
+   ],
+   0.0105,
+   [
+    0.688,
+    0.0,
+    -1.132
+   ]
+  ]
+ ],
+ "fonts": [
+  [
+   "Bfont Regular",
+   "<builtin>"
+  ],
+  [
+   "DM Mono Regular",
+   "DMMono_400Regular.ttf"
+  ],
+  [
+   "Fraunces Bold",
+   "Fraunces_700Bold.ttf"
+  ],
+  [
+   "Lora Bold",
+   "Lora_700Bold.ttf"
+  ],
+  [
+   "Oswald Bold",
+   "Oswald_700Bold.ttf"
+  ]
+ ],
+ "font_usage": {
+  "Bfont Regular": 38,
+  "DM Mono Regular": 3,
+  "Oswald Bold": 13,
+  "Fraunces Bold": 4,
+  "Lora Bold": 31
+ },
+ "n_objects": 1591,
+ "obj_types": {
+  "CAMERA": 1,
+  "LIGHT": 1,
+  "EMPTY": 155,
+  "MESH": 1294,
+  "CURVE": 51,
+  "FONT": 89
+ },
+ "name_prefixes": {
+  "Clear plate": 297,
+  "Porcelain": 87,
+  "Garden": 82,
+  "Mark": 72,
+  "Key": 67,
+  "CRT": 48,
+  "Leaf": 40,
+  "Brush": 37,
+  "Print": 36,
+  "Hanging": 24,
+  "Wheel-thrown": 22,
+  "Register": 21,
+  "Oiled": 20,
+  "Drawer": 18,
+  "Ink": 18,
+  "Cover": 16,
+  "Raised": 15,
+  "Storage": 15,
+  "Sash": 14,
+  "Walnut": 13,
+  "B005": 13,
+  "B013": 13,
+  "B016": 13,
+  "Turned": 12,
+  "Keypad": 12,
+  "Brass": 12,
+  "Veneer": 12,
+  "Carriage": 11,
+  "Dictionary": 10,
+  "Macro key": 10,
+  "B001": 10,
+  "Lamp": 10,
+  "B019": 10,
+  "Reader": 10,
+  "Letterpress": 10,
+  "Oak": 10,
+  "Clay": 10,
+  "Ivory glaze": 10,
+  "Face": 10,
+  "Handle": 9,
+  "Ferrule": 9,
+  "Sable": 9,
+  "Sticker": 9,
+  "Index": 9,
+  "Galleon": 9,
+  "Quarter": 9,
+  "Wall": 8,
+  "Bench": 8,
+  "Mortise": 8,
+  "B002": 8,
+  "Models": 8,
+  "Thread": 8,
+  "Polished": 8,
+  "Rose": 8,
+  "Window": 7,
+  "Spine": 7,
+  "Number": 7,
+  "Warm": 7,
+  "B017": 7,
+  "Bookcase": 6
+ },
+ "collections": [
+  "00  \u2022  Camera & light",
+  "01  \u2022  Atelier",
+  "02  \u2022  Cherry workbench",
+  "02.01   /   The assignments",
+  "02.02   /   Twice belongs to the numbers",
+  "02.03   /   Size and era",
+  "03  \u2022  Brush jar",
+  "04  \u2022  B001\u201302   /   English dictionary",
+  "05  \u2022  Terminal & keyboard",
+  "06  \u2022  B007   /   The idea",
+  "07  \u2022  B001\u201303   /   The task",
+  "08  \u2022  B004\u201306   /   Where to begin",
+  "10  \u2022  B008   /   Ceramic tray",
+  "Dissolve | linked surfaces",
+  "Printed surfaces"
+ ],
+ "material_signatures": {
+  "('ShaderNodeAddShader', 'ShaderNodeBsdfDiffuse', 'ShaderNodeEmission', 'ShaderNodeOutputMaterial')": 205,
+  "('ShaderNodeBsdfTransparent', 'ShaderNodeEmission', 'ShaderNodeMath', 'ShaderNodeMath', 'ShaderNodeMixShader', 'ShaderNodeOutputMaterial', 'ShaderNodeSeparateXYZ', 'ShaderNodeTexCoord')": 2,
+  "('ShaderNodeAddShader', 'ShaderNodeBsdfDiffuse', 'ShaderNodeEmission', 'ShaderNodeMapRange', 'ShaderNodeMath', 'ShaderNodeMath', 'ShaderNodeOutputMaterial', 'ShaderNodeSeparateXYZ', 'ShaderNodeTexCoord')": 1,
+  "('ShaderNodeAddShader', 'ShaderNodeBsdfDiffuse', 'ShaderNodeEmission', 'ShaderNodeOutputMaterial', 'ShaderNodeTexCoord', 'ShaderNodeTexNoise', 'ShaderNodeValToRGB', 'ShaderNodeVectorMath')": 1,
+  "('ShaderNodeEmission', 'ShaderNodeLayerWeight', 'ShaderNodeOutputMaterial', 'ShaderNodeValToRGB')": 1,
+  "('ShaderNodeAddShader', 'ShaderNodeAddShader', 'ShaderNodeAddShader', 'ShaderNodeBsdfDiffuse', 'ShaderNodeEmission', 'ShaderNodeEmission', 'ShaderNodeEmission', 'ShaderNodeMapRange', 'ShaderNodeMapRange', 'ShaderNodeOutputMaterial', 'ShaderNodeTexCoord', 'ShaderNodeTexCoord', 'ShaderNodeVectorMath', 'ShaderNodeVectorMath')": 5,
+  "('ShaderNodeEmission', 'ShaderNodeOutputMaterial')": 9,
+  "('ShaderNodeEmission', 'ShaderNodeOutputMaterial', 'ShaderNodeSeparateXYZ', 'ShaderNodeTexCoord', 'ShaderNodeValToRGB')": 1
+ },
+ "n_materials": 225,
+ "material_colors": {},
+ "anim": {
+  "actions": 688,
+  "fcurves": 1886,
+  "interp": {
+   "BEZIER": 2879,
+   "LINEAR": 3621,
+   "CONSTANT": 2010
+  },
+  "modifiers": {},
+  "drivers": 0,
+  "nla": 0
+ },
+ "custom_props": {
+  "prop": 2,
+  "cue": 1,
+  "front plane": 1,
+  "type safe": 1,
+  "arrival_frame": 5,
+  "contact_frames": 5,
+  "launch_frame": 5,
+  "hop_count": 5,
+  "gravity_per_frame": 5,
+  "arc_height": 5,
+  "lesson": 843,
+  "thickness": 9,
+  "art_width": 9,
+  "art_height": 9,
+  "dissolves": 594,
+  "background": 297
+ },
+ "texts": [
+  [
+   "Cover | Dictionary",
+   "DICTIONARY",
+   "Bfont Regular",
+   0.0015,
+   0.0004,
+   0.173,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Cover | English",
+   "E N G L I S H",
+   "Bfont Regular",
+   0.0015,
+   0.0004,
+   0.095,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | 1",
+   "1",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | 2",
+   "2",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | 3",
+   "3",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | 4",
+   "4",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | 5",
+   "5",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | 6",
+   "6",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | 7",
+   "7",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | 8",
+   "8",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | 9",
+   "9",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | 0",
+   "0",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | Q",
+   "Q",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | W",
+   "W",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | E",
+   "E",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | R",
+   "R",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | T",
+   "T",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | Y",
+   "Y",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | U",
+   "U",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | I",
+   "I",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | O",
+   "O",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | P",
+   "P",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | A",
+   "A",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | S",
+   "S",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | D",
+   "D",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | F",
+   "F",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | G",
+   "G",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | H",
+   "H",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | J",
+   "J",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | K",
+   "K",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | L",
+   "L",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | Z",
+   "Z",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | X",
+   "X",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | C",
+   "C",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | V",
+   "V",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | B",
+   "B",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | N",
+   "N",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Print | M",
+   "M",
+   "Bfont Regular",
+   0.0003,
+   0.0,
+   0.047,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "B001 | LLM",
+   "LLM",
+   "DM Mono Regular",
+   0.001,
+   0.0005,
+   1.0,
+   [
+    0.751,
+    0.751,
+    0.751
+   ],
+   0.0
+  ],
+  [
+   "B007 | Google",
+   "Google",
+   "DM Mono Regular",
+   0.001,
+   0.0005,
+   1.0,
+   [
+    0.482,
+    0.482,
+    0.482
+   ],
+   0.0
+  ],
+  [
+   "B007 | LANGUAGE MODELS",
+   "LANGUAGE MODELS",
+   "Oswald Bold",
+   0.034,
+   0.003,
+   1.0,
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   0.0
+  ],
+  [
+   "B001 | Words | sides",
+   "WORDS",
+   "Fraunces Bold",
+   0.072,
+   0.012,
+   1.0,
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   0.0
+  ],
+  [
+   "B001 | Words | enamel",
+   "WORDS",
+   "Fraunces Bold",
+   0.012,
+   0.006,
+   1.0,
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   0.0
+  ],
+  [
+   "B001 | Numbers | sides",
+   "NUMBERS",
+   "Oswald Bold",
+   0.065,
+   0.005,
+   1.0,
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   0.026000022888183594
+  ],
+  [
+   "B001 | Numbers | brass lip",
+   "NUMBERS",
+   "Oswald Bold",
+   0.008,
+   0.002,
+   1.0,
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   0.024000048637390137
+  ],
+  [
+   "B001 | Numbers | enamel",
+   "NUMBERS",
+   "Oswald Bold",
+   0.009,
+   0.001,
+   1.0,
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   0.0
+  ],
+  [
+   "B002 | English | sides",
+   "ENGLISH",
+   "Lora Bold",
+   0.065,
+   0.005,
+   1.0,
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   0.019500017166137695
+  ],
+  [
+   "B002 | English | brass lip",
+   "ENGLISH",
+   "Lora Bold",
+   0.008,
+   0.002,
+   1.0,
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   0.018000006675720215
+  ],
+  [
+   "B002 | English | enamel",
+   "ENGLISH",
+   "Lora Bold",
+   0.009,
+   0.001,
+   1.0,
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   0.0
+  ],
+  [
+   "B003 | First numbers | sides",
+   "1, 2, 3\u2026",
+   "Fraunces Bold",
+   0.072,
+   0.012,
+   1.0,
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   0.0
+  ],
+  [
+   "B003 | First numbers | enamel",
+   "1, 2, 3\u2026",
+   "Fraunces Bold",
+   0.012,
+   0.006,
+   1.0,
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   0.0
+  ],
+  [
+   "Numeral | 2",
+   "2",
+   "Oswald Bold",
+   0.0015,
+   0.0,
+   1.0,
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   0.0
+  ],
+  [
+   "Numeral | 4",
+   "4",
+   "Oswald Bold",
+   0.0015,
+   0.0,
+   1.0,
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   0.0
+  ],
+  [
+   "Numeral | 8",
+   "8",
+   "Oswald Bold",
+   0.0015,
+   0.0,
+   1.0,
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   0.0
+  ],
+  [
+   "Ink | [8]",
+   "[8]",
+   "DM Mono Regular",
+   0.0015,
+   0.0,
+   1.0,
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   0.0
+  ],
+  [
+   "Ink | canoe",
+   "canoe",
+   "Lora Bold",
+   0.002,
+   0.0,
+   1.0,
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   0.0
+  ],
+  [
+   "Ink | yacht",
+   "yacht",
+   "Lora Bold",
+   0.002,
+   0.0,
+   1.0,
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   0.0
+  ],
+  [
+   "Ink | galleon",
+   "galleon",
+   "Lora Bold",
+   0.002,
+   0.0,
+   1.0,
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   0.0
+  ],
+  [
+   "Tag | 4",
+   "4",
+   "Oswald Bold",
+   0.0015,
+   0.0,
+   1.0,
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   0.0
+  ],
+  [
+   "Ink | twice",
+   "twice",
+   "Lora Bold",
+   0.0015,
+   0.0,
+   1.0,
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   0.0
+  ],
+  [
+   "Ink | canoe.001",
+   "canoe",
+   "Lora Bold",
+   0.002,
+   0.0,
+   1.0,
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   0.0
+  ],
+  [
+   "Ink | yacht.001",
+   "yacht",
+   "Lora Bold",
+   0.002,
+   0.0,
+   1.0,
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   0.0
+  ],
+  [
+   "Ink | galleon.001",
+   "galleon",
+   "Lora Bold",
+   0.002,
+   0.0,
+   1.0,
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   0.0
+  ],
+  [
+   "Ink | anything",
+   "anything",
+   "Lora Bold",
+   0.002,
+   0.0,
+   1.0,
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   0.0
+  ],
+  [
+   "Ink | canoe.002",
+   "canoe",
+   "Lora Bold",
+   0.002,
+   0.0,
+   1.0,
+   [
+    0.225,
+    0.225,
+    0.225
+   ],
+   0.0
+  ],
+  [
+   "Ink | yacht.002",
+   "yacht",
+   "Lora Bold",
+   0.002,
+   0.0,
+   1.0,
+   [
+    0.225,
+    0.225,
+    0.225
+   ],
+   0.0
+  ],
+  [
+   "Ink | galleon.002",
+   "galleon",
+   "Lora Bold",
+   0.002,
+   0.0,
+   1.0,
+   [
+    0.225,
+    0.225,
+    0.225
+   ],
+   0.0
+  ],
+  [
+   "Ink | c. 1600",
+   "c. 1600",
+   "Lora Bold",
+   0.0015,
+   0.0,
+   1.0,
+   [
+    0.242,
+    0.242,
+    0.242
+   ],
+   0.0
+  ],
+  [
+   "Tag | 4.001",
+   "4",
+   "Oswald Bold",
+   0.0015,
+   0.0,
+   1.0,
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   0.0
+  ],
+  [
+   "Ink | SIZE",
+   "SIZE",
+   "Oswald Bold",
+   0.0015,
+   0.0,
+   1.0,
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   0.0
+  ],
+  [
+   "Ink | smaller",
+   "smaller",
+   "Lora Bold",
+   0.0015,
+   0.0,
+   1.0,
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   0.0
+  ],
+  [
+   "Ink | larger",
+   "larger",
+   "Lora Bold",
+   0.0015,
+   0.0,
+   1.0,
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   0.0
+  ],
+  [
+   "Clear plate | Ink | canoe",
+   "canoe",
+   "Lora Bold",
+   0.002,
+   0.0,
+   1.0,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Clear plate | Ink | yacht",
+   "yacht",
+   "Lora Bold",
+   0.002,
+   0.0,
+   1.0,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Clear plate | Ink | galleon",
+   "galleon",
+   "Lora Bold",
+   0.002,
+   0.0,
+   1.0,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Clear plate | Tag | 4",
+   "4",
+   "Oswald Bold",
+   0.0015,
+   0.0,
+   1.0,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Clear plate | Ink | twice",
+   "twice",
+   "Lora Bold",
+   0.0015,
+   0.0,
+   1.0,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Clear plate | Ink | canoe.001",
+   "canoe",
+   "Lora Bold",
+   0.002,
+   0.0,
+   1.0,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Clear plate | Ink | yacht.001",
+   "yacht",
+   "Lora Bold",
+   0.002,
+   0.0,
+   1.0,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Clear plate | Ink | galleon.001",
+   "galleon",
+   "Lora Bold",
+   0.002,
+   0.0,
+   1.0,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Clear plate | Ink | anything",
+   "anything",
+   "Lora Bold",
+   0.002,
+   0.0,
+   1.0,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Clear plate | Ink | canoe.002",
+   "canoe",
+   "Lora Bold",
+   0.002,
+   0.0,
+   1.0,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Clear plate | Ink | yacht.002",
+   "yacht",
+   "Lora Bold",
+   0.002,
+   0.0,
+   1.0,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Clear plate | Ink | galleon.002",
+   "galleon",
+   "Lora Bold",
+   0.002,
+   0.0,
+   1.0,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Clear plate | Ink | c. 1600",
+   "c. 1600",
+   "Lora Bold",
+   0.0015,
+   0.0,
+   1.0,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Clear plate | Tag | 4.001",
+   "4",
+   "Oswald Bold",
+   0.0015,
+   0.0,
+   1.0,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Clear plate | Ink | SIZE",
+   "SIZE",
+   "Oswald Bold",
+   0.0015,
+   0.0,
+   1.0,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Clear plate | Ink | smaller",
+   "smaller",
+   "Lora Bold",
+   0.0015,
+   0.0,
+   1.0,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  [
+   "Clear plate | Ink | larger",
+   "larger",
+   "Lora Bold",
+   0.0015,
+   0.0,
+   1.0,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ]
+ ],
+ "sounds": [],
+ "libraries": [],
+ "texts_blocks": [
+  "dm-mono-OFL.txt",
+  "fraunces-OFL.txt",
+  "lora-OFL.txt",
+  "oswald-OFL.txt",
+  "START HERE \u2022 Direction"
+ ],
+ "markers": 13,
+ "image_settings": {
+  "fmt": "PNG",
+  "codec": null
+ },
+ "persistent": true
+}

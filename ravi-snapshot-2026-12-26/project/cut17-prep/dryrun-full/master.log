@@ -1,0 +1,16 @@
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/cut17-prep/dryrun-full/package/unit-05/actions/Arcs-01.blend', '//actions/Arcs-01.blend', parent '/home/hatch/workspace/projects/section-zero-blender/cut17-prep/dryrun-full/package/unit-05/Direction-05.blend'
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/cut17-prep/dryrun-full/package/unit-05/actions/Arcs-02.blend', '//actions/Arcs-02.blend', parent '/home/hatch/workspace/projects/section-zero-blender/cut17-prep/dryrun-full/package/unit-05/Direction-05.blend'
+LINK OK opening/workshop/Atelier.blend 1 1356 markers 9
+LINK OK opening/Picture-02-FINAL.blend 1357 4104 markers 13
+
+Blender quit
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/cut17-prep/dryrun-full/package/assemble_picture.py", line 225, in <module>
+    verify(root, rows)
+  File "/home/hatch/workspace/projects/section-zero-blender/cut17-prep/dryrun-full/package/assemble_picture.py", line 196, in verify
+    assert (strip.frame_final_start, strip.frame_final_end, strip.frame_final_duration) == (start, start+count, count)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: '/home/hatch/workspace/projects/section-zero-blender/cut17-prep/dryrun-full/package/assemble_picture.py', exiting.

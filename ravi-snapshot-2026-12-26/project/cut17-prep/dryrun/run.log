@@ -1,0 +1,136 @@
+{
+ "inputs": "inputs-dryrun.json",
+ "units": [
+  {
+   "number": 1,
+   "frames": 1356,
+   "film_first_frame": 1,
+   "film_last_frame": 1356,
+   "film_start_s": 0.0,
+   "video": "cut14-build/out/Direction-01-FINAL.mp4",
+   "placeholder": false
+  },
+  {
+   "number": 2,
+   "frames": 2748,
+   "film_first_frame": 1357,
+   "film_last_frame": 4104,
+   "film_start_s": 45.2,
+   "video": "cut16-build/out/Unit-02-FINAL-video.mp4",
+   "placeholder": false
+  },
+  {
+   "number": 3,
+   "frames": 4084,
+   "film_first_frame": 4105,
+   "film_last_frame": 8188,
+   "film_start_s": 136.8,
+   "video": "unit3-ravi-v2/deliver/Unit-03-Ravi-v2.mp4",
+   "placeholder": false
+  },
+  {
+   "number": 4,
+   "frames": 1908,
+   "film_first_frame": 8189,
+   "film_last_frame": 10096,
+   "film_start_s": 272.933,
+   "video": "cut14-build/out/Direction-04-Cut-14.mp4",
+   "placeholder": true
+  },
+  {
+   "number": 5,
+   "frames": 3075,
+   "film_first_frame": 10097,
+   "film_last_frame": 13171,
+   "film_start_s": 336.533,
+   "video": "work/cut14-movies/Direction-Unit-05-Cut-10.mp4",
+   "placeholder": true
+  },
+  {
+   "number": 6,
+   "frames": 2340,
+   "film_first_frame": 13172,
+   "film_last_frame": 15511,
+   "film_start_s": 439.033,
+   "video": "work/cut14-movies/Direction-Unit-06-Cut-13.mp4",
+   "placeholder": false
+  }
+ ],
+ "checks": {
+  "u6_music": {
+   "mode": "cut16 (old Unit 6 score; 5->6 join and music-free ending as in Cut 16)"
+  },
+  "samples": {
+   "total": 24817600,
+   "expected": 24817600,
+   "ok": true,
+   "peak": 0.8124610185623169
+  },
+  "locked_prefix_audio_max_diff": 0.0,
+  "join_music": [
+   {
+    "join": "1->2",
+    "film_s": 45.2,
+    "status": "pass",
+    "detail": "join 45.20 s: min bed -58.0 dB; 1.0 s below -55 dB under voice",
+    "bed_sample_step": 0.00014603137969970703
+   },
+   {
+    "join": "2->3",
+    "film_s": 136.8,
+    "status": "pass",
+    "detail": "join 136.80 s: min bed -52.7 dB; 0.0 s below -55 dB under voice",
+    "bed_sample_step": 0.0008608000352978706
+   },
+   {
+    "join": "3->4",
+    "film_s": 272.933,
+    "status": "pass",
+    "detail": "join 272.93 s: min bed -46.4 dB; 0.0 s below -55 dB under voice",
+    "bed_sample_step": 0.009920753538608551
+   },
+   {
+    "join": "4->5",
+    "film_s": 336.533,
+    "status": "pass",
+    "detail": "join 336.53 s: min bed -59.5 dB; 0.5 s below -55 dB under voice",
+    "bed_sample_step": 6.289343582466245e-05
+   },
+   {
+    "join": "5->6",
+    "film_s": 439.033,
+    "status": "fail",
+    "detail": "join 439.03 s: min bed -76.7 dB; 2.5 s below -55 dB under voice",
+    "bed_sample_step": 9.320490062236786e-05
+   }
+  ],
+  "film_longest_low_music_under_voice_s": {
+   "seconds": 2.5,
+   "ends_at_s": 438.0
+  },
+  "music_free_end_s": 2.0,
+  "film_frames": {
+   "packets": 15511,
+   "expected": 15511,
+   "ok": true
+  },
+  "picture_framemd5": {
+   "film": 15511,
+   "sources": 15511,
+   "mismatches": 0,
+   "first": []
+  },
+  "loudness": {
+   "integrated_LUFS": -14.6,
+   "true_peak_dBTP": -1.8
+  }
+ },
+ "film": {
+  "path": "dryrun/Direction-Units-01-06-Cut-17-DRYRUN.mp4",
+  "bytes": 98343875,
+  "sha256": "dd72227159e1afe2adaf03ede32d46e247ba5704c2a3d97f516f444c52634a99"
+ },
+ "film_frames_total": 15511,
+ "film_duration_s": 517.033
+}
+EXIT 0

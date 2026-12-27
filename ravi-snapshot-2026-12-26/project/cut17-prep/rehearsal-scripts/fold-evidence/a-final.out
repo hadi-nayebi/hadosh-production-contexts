@@ -1,0 +1,4 @@
+=== Cut 17 run 2026-12-23 13:37:13 UTC  inputs=/home/hatch/workspace/projects/section-zero-blender/cut17-prep/inputs-rehearsal.json  u6=B --final --qa
+u6_music = clean 7785864
+assemble gate: pass | frames 15541 | music-free end 0 s
+FAIL: README.md has no Cut 17 handoff yet (write it by hand, then rerun sums)

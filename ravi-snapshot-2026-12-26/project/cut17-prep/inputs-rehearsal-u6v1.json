@@ -1,0 +1,71 @@
+{
+  "_note": "REHEARSAL variant b: Unit 6 = Ravi v1 (not locked).",
+  "suffix": "",
+  "u6_music": "clean",
+  "units": [
+    {
+      "number": 1,
+      "frames": 1356,
+      "video": "cut14-build/out/Direction-01-FINAL.mp4",
+      "pause_map": "identity"
+    },
+    {
+      "number": 2,
+      "frames": 2748,
+      "video": "cut16-build/out/Unit-02-FINAL-video.mp4",
+      "pause_map": "identity"
+    },
+    {
+      "number": 3,
+      "frames": 4084,
+      "video": "unit3-ravi-v2/deliver/Unit-03-Ravi-v2.mp4",
+      "mix": "unit3-ravi-v2/work/audio/u3-v2.wav",
+      "bed": "unit3-ravi-v2/work/audio/u3-v2-music-bed.wav",
+      "pause_map": "plan",
+      "scene": "opening/Picture-03-Ravi-v2d-RETIMED.blend",
+      "stem": "Direction-03-Ravi-v2",
+      "scene_src": "unit3-ravi-v2/work/project/opening/Picture-03-Ravi-v2d-RETIMED.blend",
+      "effects": [
+        {
+          "wav": "unit3-ravi-v2/work/audio/shutter-x0346.wav",
+          "sample_offset": 4745643
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "frames": 1928,
+      "video": "unit4-ravi-v1/deliver/Unit-04-Ravi-v1.mp4",
+      "pause_map": "plan",
+      "mix": "unit4-ravi-v1/work/audio/u4-v1-reviewfix.wav",
+      "bed": "clean-music/units/u4-clean-bed.wav",
+      "scene": "opening/Picture-04-Ravi-v1-RETIMED.blend",
+      "stem": "Direction-04-Ravi-v1",
+      "scene_src": "unit4-ravi-v1/work/project/opening/Picture-04-Ravi-v1-RETIMED.blend",
+      "effects": "unit4-ravi-v1/work/audio/u4-v1-effects-reviewfix.wav"
+    },
+    {
+      "number": 5,
+      "frames": 3085,
+      "video": "unit5-ravi-v1/deliver/Unit-05-Ravi-v1.mp4",
+      "pause_map": "plan",
+      "mix": "unit5-ravi-v1/work/audio/u5-v1-mix.wav",
+      "bed": "clean-music/units/u5-clean-bed.wav",
+      "scene": "unit-05/Direction-05-Ravi-v1-RETIMED.blend",
+      "stem": "Direction-05-Ravi-v1",
+      "scene_src": "unit5-ravi-v1/work/project/Direction-05-Ravi-v1-RETIMED.blend"
+    },
+    {
+      "number": 6,
+      "frames": 2346,
+      "video": "unit6-ravi-v1/deliver/Unit-06-Ravi-v1.mp4",
+      "mix": "unit6-ravi-v1/work/audio/u6-v1-mix-B.wav",
+      "bed": "clean-music/units/u6-clean-bed.wav",
+      "pause_map": "plan",
+      "scene": "unit-06/Direction-06-Ravi-v1-RETIMED.blend",
+      "stem": "Direction-06-Ravi-v1",
+      "scene_src": "unit6-ravi-v1/work/project/unit-06/Direction-06-Ravi-v1-RETIMED.blend"
+    }
+  ],
+  "u6_clean_p_sample": 7785864
+}

@@ -1,0 +1,18 @@
+# Cut 16 checkpoint log (resume from here)
+- 07:57 UTC start. Block 1 research done 08:10 (logs/block1_research.md).
+- Audio built: scripts/build_audio_cut16.py -> work/film-mix.wav, film-bed.wav, film-voice.wav; logs/audio_build.json. Choice: Unit 2 score enters at film 42.0 s (1.0 s equal-power crossfade), cascade 62 frames earlier for Units 3-6 scores, 2.07 s music-free at film end after Unit 6's own fade-out (film 1.07 s longer than all scores).
+- Unit 2 picture re-assembled in yuv420p: out/Unit-02-FINAL-video.mp4 (fixes rgb round-trip −1.15 tone).
+- Film: out/Direction-Units-01-06-Cut-16.mp4 = stream-copy concat of per-unit Cut 14 deliverables (U1 Direction-01-FINAL, U3 Direction-03-R4, U4 Direction-04-Cut-14, U5 Direction-Unit-05-Cut-10, U6 Direction-Unit-06-Cut-13; Drive copies in work/cut14-movies) + new U2; AAC 256k of film-mix.wav. 15572 frames, 30/1, audio 24915200 samples.
+- Audio QA: logs/qa_audio.json (−14.6 LUFS, TP −1.7; beds one run; 'clicks' 233.9/296.35 are score transients present in Cut 15 at +2.067 s).
+- Picture QA running: scripts/qa_picture.sh -> logs/qa_picture.txt
+- NEXT: tone/seam check; Unit 2 production blend (A); combined Units-01-02-FINAL-v2.mp4; progress report; publish.
+- 08:40 UTC Block 3 review done: picture framemd5 = per-unit sources, 0 mismatches (logs/qa_picture.txt); seams logs/tone_compare.json; audio logs/qa_audio.json; misc logs/qa_misc.txt (kit/qa flicker flags 7078-8956 pre-existing, identical in Cut 15).
+- Delivered ../units-01-02-final/Units-01-02-FINAL-v2.mp4 (4104 frames, 136.8 s, −14.6 LUFS, TP −1.9). Progress report sent to parent; WAITING for parent go to publish.
+- Open: A (Unit 2 production blend w/ packed sounds), Block 4 publish, Block 5 lessons.
+- 08:27 UTC Block A (resume worker 79a7b3be) started: Direction-02-FINAL.blend production scene
+- 08:29 UTC Block A done: sceneA/Direction-02-FINAL.blend (logs/sceneA.md)
+- 08:29 UTC Block B (publish) started
+- 08:33 UTC GitHub commit a1dfa437 on ravi/direction-cut-16 (verify.py --film pass, test_join pass)
+- 08:33 UTC PR #81 opened (draft). Next: Drive
+- 08:35 UTC Drive published: folder 1i95Wrab1tmaFsOjLFsf3p3Pi-RuJ1GtJ (in root), Movies/Scenes/Guide/Audio(empty); new files uploaded, unchanged files server-copied from Cut 15; read back, SHA-256 of all uploads match local. Block B done (PR #81, head a1dfa437).
+- 08:36 UTC Block C done: lessons in section_zero_unit_upgrade, worker_review, worker_build; kit/qa.py join_music() added (proven: fails Cut 15 1→2 and known 5→6; passes Cut 16 1→2..4→5). ALL BLOCKS DONE.

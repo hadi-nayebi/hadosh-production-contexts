@@ -1,0 +1,237 @@
+{
+ "inputs": {
+  "u5_voice_insert": {
+   "at_v1_sample": 4547200,
+   "len": 16000,
+   "voice_rms_dB_frame_before": -64.4,
+   "voice_rms_dB_frame_after": -61.0,
+   "words_unchanged": true
+  },
+  "u6_voice_equals_v1": 0.0,
+  "u4_effects_nonzero_s": [
+   23.296,
+   23.612
+  ]
+ },
+ "one_run": {
+  "4": {
+   "ok": true,
+   "max_err": 1.1897644935985989e-07,
+   "max_err_lsb24": 0.9980467949117156,
+   "samples": 3139200,
+   "recording_in_s": 178.6403125,
+   "recording_out_s": 244.0403125
+  },
+  "5": {
+   "ok": true,
+   "max_err": 1.1897643627614175e-07,
+   "max_err_lsb24": 0.9980466851575329,
+   "samples": 4904000,
+   "recording_in_s": 59.372166666666665,
+   "recording_out_s": 162.53883333333334
+  },
+  "6": {
+   "ok": true,
+   "max_err": 1.1897643804621022e-07,
+   "max_err_lsb24": 0.9980467000059434,
+   "samples": 3753600,
+   "recording_in_s": 162.53883333333334,
+   "recording_out_s": 240.73883333333333
+  }
+ },
+ "envelope": {
+  "4": {
+   "min_body_dB": -24.84,
+   "max_dB": -18.746
+  },
+  "5": {
+   "min_body_dB": -24.84,
+   "max_dB": -18.7
+  },
+  "6": {
+   "min_body_dB": -24.84,
+   "fade_out": {
+    "start_sample": 3602880,
+    "start_s": 75.06,
+    "length_s": 3.14,
+    "shape": "raised cosine amplitude 1->0",
+    "starts_at": "onset of final sentence \"The direction we followed was its average.\"",
+    "last_word_end_s": 76.85,
+    "level_at_last_word_end_dB": -33.0,
+    "last_sample_gain": 0.0,
+    "last_frame_first_sample_dB": -96.0
+   }
+  }
+ },
+ "last_frame_music_dB": {
+  "4": -42.8,
+  "5": -40.8,
+  "6": -121.9
+ },
+ "duck_follows_voice": {
+  "4": {
+   "voiced_frames": 1144,
+   "voiced_with_env_above_minus21dB": 95
+  },
+  "5": {
+   "voiced_frames": 1879,
+   "voiced_with_env_above_minus21dB": 125
+  },
+  "6": {
+   "voiced_frames": 1252,
+   "voiced_with_env_above_minus21dB": 103
+  }
+ },
+ "duck_follows_voice_v1_reference": {
+  "4": {
+   "voiced_frames": 1144,
+   "voiced_with_env_above_minus21dB": 95
+  },
+  "5": {
+   "voiced_frames": 1879,
+   "voiced_with_env_above_minus21dB": 125
+  }
+ },
+ "joins": {
+  "3-4": {
+   "join_s_from_unit3_start": 136.133,
+   "result": [
+    "music_join",
+    "pass",
+    "join 136.13 s: min bed -47.4 dB; 0.0 s below -55 dB under voice"
+   ],
+   "levels_m4_p4_dB": [
+    -40.2,
+    -39.8,
+    -40.3,
+    -43.1,
+    -43.0,
+    -40.9,
+    -42.1,
+    -45.1,
+    -44.7,
+    -45.1,
+    -43.3,
+    -38.7,
+    -34.6,
+    -39.2,
+    -43.9,
+    -45.3
+   ],
+   "recording_contiguous": true,
+   "env_step_dB": 0.0,
+   "waveform_step": 0.0005639791488647461
+  },
+  "4-5": {
+   "join_s_from_unit3_start": 201.533,
+   "result": [
+    "music_join",
+    "pass",
+    "join 201.53 s: min bed -56.7 dB; 0.5 s below -55 dB under voice"
+   ],
+   "levels_m4_p4_dB": [
+    -44.0,
+    -43.2,
+    -44.4,
+    -48.1,
+    -49.5,
+    -50.0,
+    -48.7,
+    -41.1,
+    -43.3,
+    -42.5,
+    -39.8,
+    -41.0,
+    -46.7,
+    -50.9,
+    -53.3,
+    -55.6
+   ],
+   "kind": "restart, 1 s equal-power crossfade from the Unit 4 run continuation (xf_from 11713935 = Unit 4 end 11713935)",
+   "xf_from_is_u4_end": true
+  },
+  "5-6": {
+   "join_s_from_unit3_start": 304.7,
+   "result": [
+    "music_join",
+    "pass",
+    "join 304.70 s: min bed -49.5 dB; 0.0 s below -55 dB under voice"
+   ],
+   "levels_m4_p4_dB": [
+    -41.2,
+    -41.2,
+    -40.8,
+    -43.7,
+    -44.3,
+    -45.4,
+    -44.0,
+    -42.6,
+    -42.6,
+    -40.5,
+    -43.1,
+    -46.2,
+    -48.2,
+    -47.8,
+    -44.8,
+    -43.5
+   ],
+   "recording_contiguous": true,
+   "env_step_dB": 0.0,
+   "waveform_step": 0.00034368038177490234
+  }
+ },
+ "no_baked_effects": "beds are recording x envelope only (sample-exact proofs above); Unit 4 shutter lives only in u4-v2-effects.wav; Units 5-6 have no effects",
+ "mix": {
+  "4": {
+   "path": "unit4-ravi-v2/work/audio/u4-v2-mix.wav",
+   "samples": 3139200,
+   "frames": 1962.0,
+   "seconds": 65.4,
+   "equals_sum_max_err": 0.0,
+   "peak": 0.8248281478881836,
+   "LUFS": -14.8,
+   "true_peak_dBTP": -1.7,
+   "loudness_ok": true
+  },
+  "5": {
+   "path": "unit5-ravi-v2/work/audio/u5-v2-mix.wav",
+   "samples": 4952000,
+   "frames": 3095.0,
+   "seconds": 103.167,
+   "equals_sum_max_err": 2.9802322387695312e-08,
+   "peak": 0.8032771944999695,
+   "LUFS": -14.7,
+   "true_peak_dBTP": -1.9,
+   "loudness_ok": true
+  },
+  "6": {
+   "path": "unit6-ravi-v2/work/audio/u6-v2-mix.wav",
+   "samples": 3753600,
+   "frames": 2346.0,
+   "seconds": 78.2,
+   "equals_sum_max_err": 2.9802322387695312e-08,
+   "peak": 0.8055874109268188,
+   "LUFS": -14.7,
+   "true_peak_dBTP": -1.9,
+   "loudness_ok": true
+  }
+ },
+ "mix_v1_reference": {
+  "4": {
+   "LUFS": -14.8,
+   "true_peak_dBTP": -1.7
+  },
+  "5": {
+   "LUFS": -14.7,
+   "true_peak_dBTP": -1.9
+  },
+  "6": {
+   "LUFS": -14.7,
+   "true_peak_dBTP": -1.9
+  }
+ },
+ "u4_shutter_same_as_v1": {
+  "first_sample_v1": 1115243,
+  "first_sample_v2": 1115243
+ }
+}

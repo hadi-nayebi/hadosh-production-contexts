@@ -1,0 +1,2650 @@
+{
+"objects": {
+"Accent | canoe": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"scale",
+0,
+1937,
+1989,
+4,
+"BEZIER"
+],
+[
+"scale",
+1,
+1937,
+1989,
+4,
+"BEZIER"
+],
+[
+"scale",
+2,
+1937,
+1989,
+4,
+"BEZIER"
+]
+]
+},
+"Accent | galleon": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"scale",
+0,
+759,
+801,
+4,
+"BEZIER"
+],
+[
+"scale",
+1,
+759,
+801,
+4,
+"BEZIER"
+],
+[
+"scale",
+2,
+759,
+801,
+4,
+"BEZIER"
+]
+]
+},
+"Accent | galleon.001": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"scale",
+0,
+1235,
+1300,
+7,
+"BEZIER"
+],
+[
+"scale",
+1,
+1235,
+1300,
+7,
+"BEZIER"
+],
+[
+"scale",
+2,
+1235,
+1300,
+7,
+"BEZIER"
+]
+]
+},
+"Accent | kayak": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"scale",
+0,
+1937,
+1989,
+4,
+"BEZIER"
+],
+[
+"scale",
+1,
+1937,
+1989,
+4,
+"BEZIER"
+],
+[
+"scale",
+2,
+1937,
+1989,
+4,
+"BEZIER"
+]
+]
+},
+"Accent | runabout": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"scale",
+0,
+1263,
+1300,
+4,
+"BEZIER"
+],
+[
+"scale",
+1,
+1263,
+1300,
+4,
+"BEZIER"
+],
+[
+"scale",
+2,
+1263,
+1300,
+4,
+"BEZIER"
+]
+]
+},
+"Accent | yacht": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"scale",
+0,
+790,
+824,
+4,
+"BEZIER"
+],
+[
+"scale",
+1,
+790,
+824,
+4,
+"BEZIER"
+],
+[
+"scale",
+2,
+790,
+824,
+4,
+"BEZIER"
+]
+]
+},
+"Accent | yacht.001": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"scale",
+0,
+999,
+1034,
+4,
+"BEZIER"
+],
+[
+"scale",
+1,
+999,
+1034,
+4,
+"BEZIER"
+],
+[
+"scale",
+2,
+999,
+1034,
+4,
+"BEZIER"
+]
+]
+},
+"Accent | yacht.002": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"scale",
+0,
+1230,
+1300,
+7,
+"BEZIER"
+],
+[
+"scale",
+1,
+1230,
+1300,
+7,
+"BEZIER"
+],
+[
+"scale",
+2,
+1230,
+1300,
+7,
+"BEZIER"
+]
+]
+},
+"Accent | yacht.003": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"scale",
+0,
+1998,
+2169,
+7,
+"BEZIER"
+],
+[
+"scale",
+1,
+1998,
+2169,
+7,
+"BEZIER"
+],
+[
+"scale",
+2,
+1998,
+2169,
+7,
+"BEZIER"
+]
+]
+},
+"Arrowhead": {
+"type": "MESH",
+"mats": [
+"Inlay | #132B39"
+],
+"keys": []
+},
+"Arrowhead.001": {
+"type": "MESH",
+"mats": [
+"Inlay | #132B39"
+],
+"keys": []
+},
+"Arrowhead.002": {
+"type": "MESH",
+"mats": [
+"Map | galleon | line"
+],
+"keys": []
+},
+"Arrowhead.003": {
+"type": "MESH",
+"mats": [
+"Map | yacht | line"
+],
+"keys": []
+},
+"Arrowhead.004": {
+"type": "MESH",
+"mats": [
+"Map | runabout | line"
+],
+"keys": []
+},
+"Arrowhead.005": {
+"type": "MESH",
+"mats": [
+"Map | canoe | line"
+],
+"keys": []
+},
+"Arrowhead.006": {
+"type": "MESH",
+"mats": [
+"Map | kayak | line"
+],
+"keys": []
+},
+"Arrowhead.007": {
+"type": "MESH",
+"mats": [
+"Map | coracle | line"
+],
+"keys": []
+},
+"Arrowhead.008": {
+"type": "MESH",
+"mats": [
+"Map | longship | line"
+],
+"keys": []
+},
+"Arrowhead.009": {
+"type": "MESH",
+"mats": [
+"Map | trireme | line"
+],
+"keys": []
+},
+"Arrowhead.010": {
+"type": "MESH",
+"mats": [
+"Map | carrack | line"
+],
+"keys": []
+},
+"Arrowhead.011": {
+"type": "MESH",
+"mats": [
+"Map | hovercraft | line"
+],
+"keys": []
+},
+"Arrowhead.012": {
+"type": "MESH",
+"mats": [
+"Map | houseboat | line"
+],
+"keys": []
+},
+"Arrowhead.013": {
+"type": "MESH",
+"mats": [
+"Map | speedboat | line"
+],
+"keys": []
+},
+"B016 | arrowhead": {
+"type": "MESH",
+"mats": [
+"Inlay | #7F381C"
+],
+"keys": []
+},
+"B016 | arrowhead.001": {
+"type": "MESH",
+"mats": [
+"Inlay | #EAA749"
+],
+"keys": []
+},
+"B016 | arrowhead.002": {
+"type": "MESH",
+"mats": [
+"Inlay | #FFE497"
+],
+"keys": []
+},
+"B016 | Growing head": {
+"type": "EMPTY",
+"mats": [],
+"keys": []
+},
+"B017 | Glint": {
+"type": "MESH",
+"mats": [
+"Inlay | #59A886"
+],
+"keys": []
+},
+"B017 | Glint.001": {
+"type": "MESH",
+"mats": [
+"Inlay | #8FDFBB"
+],
+"keys": []
+},
+"B017 | Glint.002": {
+"type": "MESH",
+"mats": [
+"Inlay | #FFF4AE"
+],
+"keys": []
+},
+"Direction | head": {
+"type": "MESH",
+"mats": [
+"Arrow | malachite"
+],
+"keys": []
+},
+"Flash": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"scale",
+0,
+2970,
+2983,
+4,
+"BEZIER"
+],
+[
+"scale",
+1,
+2970,
+2983,
+4,
+"BEZIER"
+],
+[
+"scale",
+2,
+2970,
+2983,
+4,
+"BEZIER"
+]
+]
+},
+"Focus ring": {
+"type": "CURVE",
+"mats": [
+"Inlay | #96622E"
+],
+"keys": []
+},
+"Focus ring.001": {
+"type": "CURVE",
+"mats": [
+"Inlay | #132B39"
+],
+"keys": []
+},
+"Focus ring.002": {
+"type": "CURVE",
+"mats": [
+"Inlay | #E5AB54"
+],
+"keys": []
+},
+"Focus ring.003": {
+"type": "CURVE",
+"mats": [
+"Inlay | #96622E"
+],
+"keys": []
+},
+"Focus ring.004": {
+"type": "CURVE",
+"mats": [
+"Inlay | #A96A21"
+],
+"keys": []
+},
+"Focus ring.005": {
+"type": "CURVE",
+"mats": [
+"Inlay | #9C3D23"
+],
+"keys": []
+},
+"Focus ring.006": {
+"type": "CURVE",
+"mats": [
+"Inlay | #254C7E"
+],
+"keys": []
+},
+"Focus ring.007": {
+"type": "CURVE",
+"mats": [
+"Inlay | #254C7E"
+],
+"keys": []
+},
+"Focus ring.008": {
+"type": "CURVE",
+"mats": [
+"Inlay | #9C3D23"
+],
+"keys": []
+},
+"Focus ring.009": {
+"type": "CURVE",
+"mats": [
+"Inlay | #3958A0"
+],
+"keys": []
+},
+"Focus ring.010": {
+"type": "CURVE",
+"mats": [
+"Inlay | #254C7E"
+],
+"keys": []
+},
+"Focus ring.011": {
+"type": "CURVE",
+"mats": [
+"Inlay | #00615D"
+],
+"keys": []
+},
+"Focus ring.012": {
+"type": "CURVE",
+"mats": [
+"Inlay | #087975"
+],
+"keys": []
+},
+"Focus ring.013": {
+"type": "CURVE",
+"mats": [
+"Inlay | #254C7E"
+],
+"keys": []
+},
+"Foot ring": {
+"type": "MESH",
+"mats": [
+"Atelier \u2022 Deep walnut"
+],
+"keys": []
+},
+"Foot ring.001": {
+"type": "MESH",
+"mats": [
+"Atelier \u2022 Deep walnut"
+],
+"keys": []
+},
+"Foot ring.002": {
+"type": "MESH",
+"mats": [
+"Atelier \u2022 Deep walnut"
+],
+"keys": []
+},
+"Glint": {
+"type": "MESH",
+"mats": [
+"Ember"
+],
+"keys": []
+},
+"Head | canoe": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"location",
+0,
+1909,
+1936,
+2,
+"BEZIER"
+],
+[
+"location",
+1,
+1909,
+1936,
+2,
+"BEZIER"
+],
+[
+"location",
+2,
+1909,
+1936,
+2,
+"BEZIER"
+],
+[
+"scale",
+0,
+1909,
+1915,
+2,
+"BEZIER"
+],
+[
+"scale",
+1,
+1909,
+1915,
+2,
+"BEZIER"
+],
+[
+"scale",
+2,
+1909,
+1915,
+2,
+"BEZIER"
+]
+]
+},
+"Head | carrack": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"location",
+0,
+2549,
+2565,
+2,
+"BEZIER"
+],
+[
+"location",
+1,
+2549,
+2565,
+2,
+"BEZIER"
+],
+[
+"location",
+2,
+2549,
+2565,
+2,
+"BEZIER"
+],
+[
+"scale",
+0,
+2549,
+2555,
+2,
+"BEZIER"
+],
+[
+"scale",
+1,
+2549,
+2555,
+2,
+"BEZIER"
+],
+[
+"scale",
+2,
+2549,
+2555,
+2,
+"BEZIER"
+]
+]
+},
+"Head | coracle": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"location",
+0,
+2519,
+2535,
+2,
+"BEZIER"
+],
+[
+"location",
+1,
+2519,
+2535,
+2,
+"BEZIER"
+],
+[
+"location",
+2,
+2519,
+2535,
+2,
+"BEZIER"
+],
+[
+"scale",
+0,
+2519,
+2525,
+2,
+"BEZIER"
+],
+[
+"scale",
+1,
+2519,
+2525,
+2,
+"BEZIER"
+],
+[
+"scale",
+2,
+2519,
+2525,
+2,
+"BEZIER"
+]
+]
+},
+"Head | galleon": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"location",
+0,
+1385,
+1412,
+2,
+"BEZIER"
+],
+[
+"location",
+1,
+1385,
+1412,
+2,
+"BEZIER"
+],
+[
+"location",
+2,
+1385,
+1412,
+2,
+"BEZIER"
+],
+[
+"scale",
+0,
+1385,
+1391,
+2,
+"BEZIER"
+],
+[
+"scale",
+1,
+1385,
+1391,
+2,
+"BEZIER"
+],
+[
+"scale",
+2,
+1385,
+1391,
+2,
+"BEZIER"
+]
+]
+},
+"Head | houseboat": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"location",
+0,
+2569,
+2585,
+2,
+"BEZIER"
+],
+[
+"location",
+1,
+2569,
+2585,
+2,
+"BEZIER"
+],
+[
+"location",
+2,
+2569,
+2585,
+2,
+"BEZIER"
+],
+[
+"scale",
+0,
+2569,
+2575,
+2,
+"BEZIER"
+],
+[
+"scale",
+1,
+2569,
+2575,
+2,
+"BEZIER"
+],
+[
+"scale",
+2,
+2569,
+2575,
+2,
+"BEZIER"
+]
+]
+},
+"Head | hovercraft": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"location",
+0,
+2559,
+2575,
+2,
+"BEZIER"
+],
+[
+"location",
+1,
+2559,
+2575,
+2,
+"BEZIER"
+],
+[
+"location",
+2,
+2559,
+2575,
+2,
+"BEZIER"
+],
+[
+"scale",
+0,
+2559,
+2565,
+2,
+"BEZIER"
+],
+[
+"scale",
+1,
+2559,
+2565,
+2,
+"BEZIER"
+],
+[
+"scale",
+2,
+2559,
+2565,
+2,
+"BEZIER"
+]
+]
+},
+"Head | kayak": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"location",
+0,
+1918,
+1945,
+2,
+"BEZIER"
+],
+[
+"location",
+1,
+1918,
+1945,
+2,
+"BEZIER"
+],
+[
+"location",
+2,
+1918,
+1945,
+2,
+"BEZIER"
+],
+[
+"scale",
+0,
+1918,
+1924,
+2,
+"BEZIER"
+],
+[
+"scale",
+1,
+1918,
+1924,
+2,
+"BEZIER"
+],
+[
+"scale",
+2,
+1918,
+1924,
+2,
+"BEZIER"
+]
+]
+},
+"Head | longship": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"location",
+0,
+2529,
+2545,
+2,
+"BEZIER"
+],
+[
+"location",
+1,
+2529,
+2545,
+2,
+"BEZIER"
+],
+[
+"location",
+2,
+2529,
+2545,
+2,
+"BEZIER"
+],
+[
+"scale",
+0,
+2529,
+2535,
+2,
+"BEZIER"
+],
+[
+"scale",
+1,
+2529,
+2535,
+2,
+"BEZIER"
+],
+[
+"scale",
+2,
+2529,
+2535,
+2,
+"BEZIER"
+]
+]
+},
+"Head | runabout": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"location",
+0,
+1421,
+1448,
+2,
+"BEZIER"
+],
+[
+"location",
+1,
+1421,
+1448,
+2,
+"BEZIER"
+],
+[
+"location",
+2,
+1421,
+1448,
+2,
+"BEZIER"
+],
+[
+"scale",
+0,
+1421,
+1427,
+2,
+"BEZIER"
+],
+[
+"scale",
+1,
+1421,
+1427,
+2,
+"BEZIER"
+],
+[
+"scale",
+2,
+1421,
+1427,
+2,
+"BEZIER"
+]
+]
+},
+"Head | speedboat": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"location",
+0,
+2579,
+3893,
+148,
+"BEZIER"
+],
+[
+"location",
+1,
+2579,
+3893,
+148,
+"BEZIER"
+],
+[
+"location",
+2,
+2579,
+3893,
+148,
+"BEZIER"
+],
+[
+"scale",
+0,
+2579,
+2585,
+2,
+"BEZIER"
+],
+[
+"scale",
+1,
+2579,
+2585,
+2,
+"BEZIER"
+],
+[
+"scale",
+2,
+2579,
+2585,
+2,
+"BEZIER"
+]
+]
+},
+"Head | trireme": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"location",
+0,
+2539,
+2555,
+2,
+"BEZIER"
+],
+[
+"location",
+1,
+2539,
+2555,
+2,
+"BEZIER"
+],
+[
+"location",
+2,
+2539,
+2555,
+2,
+"BEZIER"
+],
+[
+"scale",
+0,
+2539,
+2545,
+2,
+"BEZIER"
+],
+[
+"scale",
+1,
+2539,
+2545,
+2,
+"BEZIER"
+],
+[
+"scale",
+2,
+2539,
+2545,
+2,
+"BEZIER"
+]
+]
+},
+"Head | yacht": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"location",
+0,
+1403,
+1430,
+2,
+"BEZIER"
+],
+[
+"location",
+1,
+1403,
+1430,
+2,
+"BEZIER"
+],
+[
+"location",
+2,
+1403,
+1430,
+2,
+"BEZIER"
+],
+[
+"scale",
+0,
+1403,
+1409,
+2,
+"BEZIER"
+],
+[
+"scale",
+1,
+1403,
+1409,
+2,
+"BEZIER"
+],
+[
+"scale",
+2,
+1403,
+1409,
+2,
+"BEZIER"
+]
+]
+},
+"Language | glow on bezel": {
+"type": "EMPTY",
+"mats": [],
+"keys": []
+},
+"Sash glint": {
+"type": "MESH",
+"mats": [
+"Daybreak \u00b7 edge"
+],
+"keys": []
+},
+"Sash glint.001": {
+"type": "MESH",
+"mats": [
+"Daybreak \u00b7 edge"
+],
+"keys": []
+},
+"Sash glint.002": {
+"type": "MESH",
+"mats": [
+"Daybreak \u00b7 edge"
+],
+"keys": []
+},
+"Sash glint.003": {
+"type": "MESH",
+"mats": [
+"Daybreak \u00b7 edge"
+],
+"keys": []
+},
+"Sash glint.004": {
+"type": "MESH",
+"mats": [
+"Daybreak \u00b7 edge"
+],
+"keys": []
+},
+"Sash glint.005": {
+"type": "MESH",
+"mats": [
+"Daybreak \u00b7 edge"
+],
+"keys": []
+},
+"Sash glint.006": {
+"type": "MESH",
+"mats": [
+"Daybreak \u00b7 edge"
+],
+"keys": []
+},
+"Shutter blade": {
+"type": "MESH",
+"mats": [
+"Paper white 1"
+],
+"keys": [
+[
+"location",
+0,
+2972,
+2981,
+3,
+"BEZIER"
+],
+[
+"location",
+1,
+2972,
+2981,
+3,
+"BEZIER"
+],
+[
+"location",
+2,
+2972,
+2981,
+3,
+"BEZIER"
+]
+]
+},
+"Shutter blade.001": {
+"type": "MESH",
+"mats": [
+"Paper white 1"
+],
+"keys": [
+[
+"location",
+0,
+2972,
+2981,
+3,
+"BEZIER"
+],
+[
+"location",
+1,
+2972,
+2981,
+3,
+"BEZIER"
+],
+[
+"location",
+2,
+2972,
+2981,
+3,
+"BEZIER"
+]
+]
+},
+"Vector | canoe": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"scale",
+0,
+1909,
+1911,
+2,
+"BEZIER"
+],
+[
+"scale",
+1,
+1909,
+1911,
+2,
+"BEZIER"
+],
+[
+"scale",
+2,
+1909,
+1911,
+2,
+"BEZIER"
+]
+]
+},
+"Vector | carrack": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"scale",
+0,
+2549,
+2551,
+2,
+"BEZIER"
+],
+[
+"scale",
+1,
+2549,
+2551,
+2,
+"BEZIER"
+],
+[
+"scale",
+2,
+2549,
+2551,
+2,
+"BEZIER"
+]
+]
+},
+"Vector | coracle": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"scale",
+0,
+2519,
+2521,
+2,
+"BEZIER"
+],
+[
+"scale",
+1,
+2519,
+2521,
+2,
+"BEZIER"
+],
+[
+"scale",
+2,
+2519,
+2521,
+2,
+"BEZIER"
+]
+]
+},
+"Vector | galleon": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"scale",
+0,
+1385,
+1387,
+2,
+"BEZIER"
+],
+[
+"scale",
+1,
+1385,
+1387,
+2,
+"BEZIER"
+],
+[
+"scale",
+2,
+1385,
+1387,
+2,
+"BEZIER"
+]
+]
+},
+"Vector | houseboat": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"scale",
+0,
+2569,
+2571,
+2,
+"BEZIER"
+],
+[
+"scale",
+1,
+2569,
+2571,
+2,
+"BEZIER"
+],
+[
+"scale",
+2,
+2569,
+2571,
+2,
+"BEZIER"
+]
+]
+},
+"Vector | hovercraft": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"scale",
+0,
+2559,
+2561,
+2,
+"BEZIER"
+],
+[
+"scale",
+1,
+2559,
+2561,
+2,
+"BEZIER"
+],
+[
+"scale",
+2,
+2559,
+2561,
+2,
+"BEZIER"
+]
+]
+},
+"Vector | kayak": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"scale",
+0,
+1918,
+1920,
+2,
+"BEZIER"
+],
+[
+"scale",
+1,
+1918,
+1920,
+2,
+"BEZIER"
+],
+[
+"scale",
+2,
+1918,
+1920,
+2,
+"BEZIER"
+]
+]
+},
+"Vector | longship": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"scale",
+0,
+2529,
+2531,
+2,
+"BEZIER"
+],
+[
+"scale",
+1,
+2529,
+2531,
+2,
+"BEZIER"
+],
+[
+"scale",
+2,
+2529,
+2531,
+2,
+"BEZIER"
+]
+]
+},
+"Vector | runabout": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"scale",
+0,
+1421,
+1423,
+2,
+"BEZIER"
+],
+[
+"scale",
+1,
+1421,
+1423,
+2,
+"BEZIER"
+],
+[
+"scale",
+2,
+1421,
+1423,
+2,
+"BEZIER"
+]
+]
+},
+"Vector | speedboat": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"scale",
+0,
+2579,
+2581,
+2,
+"BEZIER"
+],
+[
+"scale",
+1,
+2579,
+2581,
+2,
+"BEZIER"
+],
+[
+"scale",
+2,
+2579,
+2581,
+2,
+"BEZIER"
+],
+[
+"rotation_euler",
+0,
+3748,
+3893,
+146,
+"LINEAR"
+],
+[
+"rotation_euler",
+1,
+3748,
+3893,
+146,
+"LINEAR"
+],
+[
+"rotation_euler",
+2,
+3748,
+3893,
+146,
+"LINEAR"
+]
+]
+},
+"Vector | trireme": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"scale",
+0,
+2539,
+2541,
+2,
+"BEZIER"
+],
+[
+"scale",
+1,
+2539,
+2541,
+2,
+"BEZIER"
+],
+[
+"scale",
+2,
+2539,
+2541,
+2,
+"BEZIER"
+]
+]
+},
+"Vector | yacht": {
+"type": "EMPTY",
+"mats": [],
+"keys": [
+[
+"scale",
+0,
+1403,
+1405,
+2,
+"BEZIER"
+],
+[
+"scale",
+1,
+1403,
+1405,
+2,
+"BEZIER"
+],
+[
+"scale",
+2,
+1403,
+1405,
+2,
+"BEZIER"
+]
+]
+},
+"Walnut | stringing": {
+"type": "MESH",
+"mats": [
+"Inlay | #924A21"
+],
+"keys": []
+},
+"Walnut | stringing.001": {
+"type": "MESH",
+"mats": [
+"Inlay | #F8CB77"
+],
+"keys": []
+}
+},
+"materials": {
+"Arrow | malachite": {
+"emission": true,
+"animkeys": 0,
+"paths": []
+},
+"B007 | Numeral glint": {
+"emission": true,
+"animkeys": 0,
+"paths": []
+},
+"Fleet \u2022 #102C42.001": {
+"emission": true,
+"animkeys": 24,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #107377.001": {
+"emission": true,
+"animkeys": 56,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #107377.002": {
+"emission": true,
+"animkeys": 40,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #127D77.001": {
+"emission": true,
+"animkeys": 56,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #152D44.001": {
+"emission": true,
+"animkeys": 56,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #152D44.002": {
+"emission": true,
+"animkeys": 56,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #152D44.003": {
+"emission": true,
+"animkeys": 40,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #20556A.001": {
+"emission": true,
+"animkeys": 56,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #20556A.002": {
+"emission": true,
+"animkeys": 56,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #4A2830.001": {
+"emission": true,
+"animkeys": 40,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #502421.001": {
+"emission": true,
+"animkeys": 24,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #532810.001": {
+"emission": true,
+"animkeys": 40,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #8C4228.001": {
+"emission": true,
+"animkeys": 24,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #B07440.001": {
+"emission": true,
+"animkeys": 56,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #C5371E.001": {
+"emission": true,
+"animkeys": 24,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #CB7633.001": {
+"emission": true,
+"animkeys": 24,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #CC5133.001": {
+"emission": true,
+"animkeys": 56,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #CC5133.002": {
+"emission": true,
+"animkeys": 40,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #CC5133.003": {
+"emission": true,
+"animkeys": 40,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #CC8142.001": {
+"emission": true,
+"animkeys": 24,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #CC8142.002": {
+"emission": true,
+"animkeys": 56,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #CC8142.003": {
+"emission": true,
+"animkeys": 56,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #CC8142.004": {
+"emission": true,
+"animkeys": 40,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #D38548.001": {
+"emission": true,
+"animkeys": 56,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #D99742.001": {
+"emission": true,
+"animkeys": 56,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #E6A74D.001": {
+"emission": true,
+"animkeys": 56,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #E6A74D.002": {
+"emission": true,
+"animkeys": 40,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #ECA251.001": {
+"emission": true,
+"animkeys": 24,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #ECA651.001": {
+"emission": true,
+"animkeys": 24,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #F7CD6A.001": {
+"emission": true,
+"animkeys": 56,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #F7CD6A.002": {
+"emission": true,
+"animkeys": 40,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #FFC259.001": {
+"emission": true,
+"animkeys": 24,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #FFDE9D.001": {
+"emission": true,
+"animkeys": 24,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #FFF0C4.001": {
+"emission": true,
+"animkeys": 56,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #FFF0C4.002": {
+"emission": true,
+"animkeys": 56,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #FFF0C4.003": {
+"emission": true,
+"animkeys": 40,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #FFF0C4.004": {
+"emission": true,
+"animkeys": 40,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #FFF9E6.001": {
+"emission": true,
+"animkeys": 56,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #FFF9E6.002": {
+"emission": true,
+"animkeys": 56,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #FFF9E6.003": {
+"emission": true,
+"animkeys": 40,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Fleet \u2022 #FFFAE5.001": {
+"emission": true,
+"animkeys": 24,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Inlay | #00615D.001": {
+"emission": true,
+"animkeys": 40,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Inlay | #087975.001": {
+"emission": true,
+"animkeys": 40,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Inlay | #254C7E.001": {
+"emission": true,
+"animkeys": 56,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Inlay | #3958A0.001": {
+"emission": true,
+"animkeys": 56,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Inlay | #705130.001": {
+"emission": true,
+"animkeys": 24,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Inlay | #705130.002": {
+"emission": true,
+"animkeys": 56,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Inlay | #705130.003": {
+"emission": true,
+"animkeys": 56,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Inlay | #764021.001": {
+"emission": true,
+"animkeys": 40,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Inlay | #764021.002": {
+"emission": true,
+"animkeys": 40,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Inlay | #966435.001": {
+"emission": true,
+"animkeys": 24,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Inlay | #966435.002": {
+"emission": true,
+"animkeys": 56,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Inlay | #966435.003": {
+"emission": true,
+"animkeys": 56,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Inlay | #9C3D23.001": {
+"emission": true,
+"animkeys": 24,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Inlay | #E69F37.001": {
+"emission": true,
+"animkeys": 40,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Inlay | #E69F37.002": {
+"emission": true,
+"animkeys": 40,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Inlay | #FFF0CA.001": {
+"emission": true,
+"animkeys": 24,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Inlay | #FFF0CA.002": {
+"emission": true,
+"animkeys": 56,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Inlay | #FFF0CA.003": {
+"emission": true,
+"animkeys": 56,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Inlay | #FFF0CA.004": {
+"emission": true,
+"animkeys": 40,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Inlay | #FFF0CA.005": {
+"emission": true,
+"animkeys": 40,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | canoe | edge": {
+"emission": true,
+"animkeys": 120,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | canoe | ink": {
+"emission": true,
+"animkeys": 120,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | canoe | line": {
+"emission": true,
+"animkeys": 120,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | canoe | tablet": {
+"emission": true,
+"animkeys": 120,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | carrack | edge": {
+"emission": true,
+"animkeys": 88,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | carrack | ink": {
+"emission": true,
+"animkeys": 88,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | carrack | line": {
+"emission": true,
+"animkeys": 88,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | carrack | tablet": {
+"emission": true,
+"animkeys": 88,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | coracle | edge": {
+"emission": true,
+"animkeys": 88,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | coracle | ink": {
+"emission": true,
+"animkeys": 88,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | coracle | line": {
+"emission": true,
+"animkeys": 88,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | coracle | tablet": {
+"emission": true,
+"animkeys": 88,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | galleon | edge": {
+"emission": true,
+"animkeys": 88,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | galleon | ink": {
+"emission": true,
+"animkeys": 88,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | galleon | line": {
+"emission": true,
+"animkeys": 88,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | galleon | tablet": {
+"emission": true,
+"animkeys": 88,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | houseboat | edge": {
+"emission": true,
+"animkeys": 88,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | houseboat | ink": {
+"emission": true,
+"animkeys": 88,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | houseboat | line": {
+"emission": true,
+"animkeys": 88,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | houseboat | tablet": {
+"emission": true,
+"animkeys": 88,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | hovercraft | edge": {
+"emission": true,
+"animkeys": 104,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | hovercraft | ink": {
+"emission": true,
+"animkeys": 104,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | hovercraft | line": {
+"emission": true,
+"animkeys": 104,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | hovercraft | tablet": {
+"emission": true,
+"animkeys": 104,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | kayak | edge": {
+"emission": true,
+"animkeys": 136,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | kayak | ink": {
+"emission": true,
+"animkeys": 136,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | kayak | line": {
+"emission": true,
+"animkeys": 136,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | kayak | tablet": {
+"emission": true,
+"animkeys": 136,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | longship | edge": {
+"emission": true,
+"animkeys": 88,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | longship | ink": {
+"emission": true,
+"animkeys": 88,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | longship | line": {
+"emission": true,
+"animkeys": 88,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | longship | tablet": {
+"emission": true,
+"animkeys": 88,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | runabout | edge": {
+"emission": true,
+"animkeys": 120,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | runabout | ink": {
+"emission": true,
+"animkeys": 120,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | runabout | line": {
+"emission": true,
+"animkeys": 120,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | runabout | tablet": {
+"emission": true,
+"animkeys": 120,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | speedboat | edge": {
+"emission": true,
+"animkeys": 104,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | speedboat | ink": {
+"emission": true,
+"animkeys": 104,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | speedboat | line": {
+"emission": true,
+"animkeys": 104,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | speedboat | tablet": {
+"emission": true,
+"animkeys": 104,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | trireme | edge": {
+"emission": true,
+"animkeys": 88,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | trireme | ink": {
+"emission": true,
+"animkeys": 88,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | trireme | line": {
+"emission": true,
+"animkeys": 88,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | trireme | tablet": {
+"emission": true,
+"animkeys": 88,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | yacht | edge": {
+"emission": true,
+"animkeys": 120,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | yacht | ink": {
+"emission": true,
+"animkeys": 120,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | yacht | line": {
+"emission": true,
+"animkeys": 120,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Map | yacht | tablet": {
+"emission": true,
+"animkeys": 120,
+"paths": [
+"nodes[\"Body\"]..default_value",
+"nodes[\"Bounce\"]..default_value"
+]
+},
+"Ordinal | canoe lettering": {
+"emission": true,
+"animkeys": 0,
+"paths": []
+},
+"Ordinal | galleon lettering": {
+"emission": true,
+"animkeys": 0,
+"paths": []
+},
+"Ordinal | yacht lettering": {
+"emission": true,
+"animkeys": 0,
+"paths": []
+},
+"Sign | brushed lettering": {
+"emission": true,
+"animkeys": 0,
+"paths": []
+}
+}
+}

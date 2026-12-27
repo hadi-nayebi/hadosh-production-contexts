@@ -1,0 +1,26 @@
+=== Cut 17 run 2026-12-23 13:28:43 UTC  inputs=/home/hatch/workspace/projects/section-zero-blender/cut17-prep/inputs-rehearsal-u6v1-frozen.json  u6=B dry-run --qa
+Unit 6 is a real unit: its own mix/bed used, --u6 ignored
+u6_music = own 
+assemble: 413 s
+assemble gate: pass | frames 15547 | music-free end 0.5 s
+package {"source": "/home/hatch/workspace/projects/section-zero-blender/work/cut16", "files": 221}
+package: 2 s
+production {"changed": [{"unit": 3, "scene": "opening/Picture-03-Ravi-v2d-RETIMED.blend", "stem": "Direction-03-Ravi-v2", "src": "/home/hatch/workspace/projects/section-zero-blender/unit3-ravi-v2/work/project/opening/Picture-03-Ravi-v2d-RETIMED.blend", "sha256": "7c1a1a42d9b0e3a785c79e28a2abeb520b5212cfad2af5438935a8537921dcaf"}, {"unit": 4, "scene": "opening/Picture-04-Ravi-v1-RETIMED.blend", "stem": "Direction-04-Ravi-v1", "src": "/home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v1/work/project/opening/Picture-04-Ravi-v1-RETIMED.blend", "sha256": "5f1ef78b437596f39b67a30c655cabb038c80b2876c5f9d8562b3a666ff75b9a"}, {"unit": 5, "scene": "unit-05/Direction-05-Ravi-v1-RETIMED.blend", "stem": "Direction-05-Ravi-v1", "src": "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v1/work/project/Direction-05-Ravi-v1-RETIMED.blend", "sha256": "a4ac311fd1e43d43bb56eabb84768949bb0d2abfb274ca5c13846baac85ad4fe"}, {"unit": 6, "scene": "unit-06/Direction-06-Ravi-v1-RETIMED.blend", "stem": "Direction-06-Ravi-v1", "src": "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v1/work/project/unit-06/Direction-06-Ravi-v1-RETIMED.blend", "sha256": "ec9912afb3e7e440d74c7e7be69a03bb42de1d33013fe737722012280b7335dc"}], "dropped_scenes": ["opening/Picture-03.blend", "opening/Picture-04.blend", "unit-05/Direction-05.blend", "unit-06/Direction-06.blend"], "deps": [{"unit": 3, "objects": 1621, "scenes": [["03 \u2022 Plane and direction", 1, 4084, 17, "{\"orig_frames\": 4145, \"p
+production: 12 s
+guides {"check_rows": "pass", "words_vs_cut16": "identical", "srt_text_vs_cut16": "identical"}
+guides: 0 s
+transcript {"cues": 70, "unit_ranges": 6, "duration": "08:38.233", "words": "identical to Cut 16"}
+transcript: 0 s
+audio {"flacs": 13, "pcm_sha256": "9a6286334ba8a38c2d022643f3a245ac1647418567bbb6ec753dcd5959af93a0", "film_sha256": "a2fb8e078adb72d8420a8b002286afe3a3838e441d3ef814099a03dd7b613c8e", "prefix_sha256": "e75daf047ee69309ed21a546b36cf216233e464fedd52890e60c7196fb994353", "prefix_matches_cut16": true, "effects": [{"unit": 3, "first_sample_local": 4745643, "frame_local": 2967.026875, "src": "unit3-ravi-v2/work/audio/shutter-x0346.wav"}, {"unit": 4, "first_sample_local": 1115243, "src": "unit4-ravi-v1/work/audio/u4-v1-effects-reviewfix.wav"}], "effect_proofs": [{"unit": 3, "film_s": 235.668, "effect_rms": 0.0066933175548911095, "bed_hf_rms_at_effect": 0.0003032461681868881, "bed_hf_rms_1s_before": 0.0003611508582253009, "bed_clean": true}, {"unit": 4, "film_s": 296.168, "effect_rms": 0.006693319883197546, "bed_hf_rms_at_effect": 0.000488743360619992, "bed_hf_rms_1s_before": 0.00036190749960951507, "bed_clean": true}], "stems": "/home/hatch/workspace/projects/section-zero-blender/cut17-prep/fold-test/b/stems", "note": "Voice stem is an isolated recording: Drive Audio folder (private) only, never the public package"}
+audio: 33 s
+master {"built": "Direction-Cut-17.blend", "check": "pass", "summary": ["LINK OK opening/workshop/Atelier.blend 1 1356 markers 9", "LINK OK opening/Picture-02-FINAL.blend 1357 4104 markers 13", "LINK OK opening/Picture-03-Ravi-v2d-RETIMED.blend 4105 8188 markers 17", "LINK OK opening/Picture-04-Ravi-v1-RETIMED.blend 8189 10116 markers 13", "LINK OK unit-05/Direction-05-Ravi-v1-RETIMED.blend 10117 13201 markers 11", "LINK OK unit-06/Direction-06-Ravi-v1-RETIMED.blend 13202 15547 markers 10", "Verified 73 markers and 15547 contiguous frames across 6 scenes with the stereo mix."]}
+master: 16 s
+sums {"files": 218, "readme_mentions_cut17": false}
+sums: 1 s
+verify {"result": ["Verified 73 markers and 15547 contiguous frames across 6 scenes with the stereo mix.", "Verified 218 files, 6 scenes, 73 cues, 15547 frames and 24875200 stereo samples."]}
+verify: 18 s
+=== Cut 17 run complete 2026-12-23 13:36:58 UTC: all steps passed. Package: /home/hatch/workspace/projects/section-zero-blender/cut17-prep/fold-test/b/package  Stems: /home/hatch/workspace/projects/section-zero-blender/cut17-prep/fold-test/b/stems  (nothing published)
+
+real	8m15.619s
+user	4m31.185s
+sys	0m23.783s

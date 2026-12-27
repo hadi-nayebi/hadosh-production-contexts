@@ -1,0 +1,63 @@
+{
+ "runs": {
+  "1": {
+   "start_s": 0.0,
+   "offset": 0,
+   "len_s": 43.0,
+   "gain": 1.0,
+   "env": "cos fade 42.0-43.0 s (crossfade)"
+  },
+  "2": {
+   "start_s": 42.0,
+   "start_frame_film": 1261.0,
+   "offset": 0,
+   "len_s": 92.73333333333333,
+   "used_s": 92.73333333333333,
+   "gain": 1.0,
+   "env": "sin fade-in first 1.0 s",
+   "ends_s": 134.73333333333332
+  },
+  "3": {
+   "start_s": 134.73333333333332,
+   "start_frame_film": 4043.0,
+   "offset": 0,
+   "len_s": 138.16666666666666,
+   "used_s": 138.16666666666666,
+   "gain": 0.9970406536439326,
+   "env": "none",
+   "ends_s": 272.9
+  },
+  "4": {
+   "start_s": 272.9,
+   "start_frame_film": 8188.0,
+   "offset": 0,
+   "len_s": 63.6,
+   "used_s": 63.6,
+   "gain": 0.9962477229447199,
+   "env": "none",
+   "ends_s": 336.5
+  },
+  "5": {
+   "start_s": 336.5,
+   "start_frame_film": 10096.0,
+   "offset": 0,
+   "len_s": 102.5,
+   "used_s": 102.5,
+   "gain": 0.9973319523535101,
+   "env": "none",
+   "ends_s": 439.0
+  },
+  "6": {
+   "start_s": 439.0,
+   "start_frame_film": 13171.0,
+   "offset": 0,
+   "len_s": 78.0,
+   "used_s": 78.0,
+   "gain": 0.995999468248763,
+   "env": "none",
+   "ends_s": 517.0
+  }
+ },
+ "peak": 0.8179704177802422,
+ "samples": 24915200
+}

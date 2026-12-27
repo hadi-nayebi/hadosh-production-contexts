@@ -1,0 +1,214 @@
+{
+ "mode": "baked",
+ "src": "/home/hatch/workspace/projects/section-zero-blender/arrows-and-gaps/work/u5-before.blend",
+ "upgraded": [
+  [
+   "Mean",
+   "Mean \u2022 head",
+   [
+    "Mean \u2022 shaft"
+   ],
+   {
+    "frames": 843,
+    "k_min": 0.9875215638518174,
+    "k_max": 1.0346638154362546
+   }
+  ],
+  [
+   "canoe",
+   "Head | canoe",
+   [
+    "Shaft | canoe",
+    "Arc | canoe 0",
+    "Arc | canoe 1",
+    "+31"
+   ],
+   {
+    "frames": 2901,
+    "k_min": 0.9037354603732327,
+    "k_max": 1.0922023987015235
+   }
+  ],
+  [
+   "carrack",
+   "Head | carrack",
+   [
+    "Shaft | carrack",
+    "Arc | carrack 0",
+    "Arc | carrack 1",
+    "+31"
+   ],
+   {
+    "frames": 2887,
+    "k_min": 0.9131005079953314,
+    "k_max": 1.1174154716070044
+   }
+  ],
+  [
+   "coracle",
+   "Head | coracle",
+   [
+    "Shaft | coracle",
+    "Arc | coracle 0",
+    "Arc | coracle 1",
+    "+31"
+   ],
+   {
+    "frames": 2897,
+    "k_min": 0.919652797528271,
+    "k_max": 1.0344422056708933
+   }
+  ],
+  [
+   "cutter",
+   "Head | cutter",
+   [
+    "Shaft | cutter",
+    "Arc | cutter 0",
+    "Arc | cutter 1",
+    "+31"
+   ],
+   {
+    "frames": 2598,
+    "k_min": 0.8754514320245899,
+    "k_max": 1.1675549943811523
+   }
+  ],
+  [
+   "galleon",
+   "Head | galleon",
+   [
+    "Shaft | galleon",
+    "Arc | galleon 0",
+    "Arc | galleon 1",
+    "+31"
+   ],
+   {
+    "frames": 2893,
+    "k_min": 0.9064138757373564,
+    "k_max": 1.0120054615984144
+   }
+  ],
+  [
+   "houseboat",
+   "Head | houseboat",
+   [
+    "Shaft | houseboat",
+    "Arc | houseboat 0",
+    "Arc | houseboat 1",
+    "+31"
+   ],
+   {
+    "frames": 2889,
+    "k_min": 0.8740649104918774,
+    "k_max": 1.1725960156274642
+   }
+  ],
+  [
+   "hovercraft",
+   "Head | hovercraft",
+   [
+    "Shaft | hovercraft",
+    "Arc | hovercraft 0",
+    "Arc | hovercraft 1",
+    "+31"
+   ],
+   {
+    "frames": 2891,
+    "k_min": 0.9134307765311592,
+    "k_max": 1.218235772874633
+   }
+  ],
+  [
+   "kayak",
+   "Head | kayak",
+   [
+    "Shaft | kayak",
+    "Arc | kayak 0",
+    "Arc | kayak 1",
+    "+31"
+   ],
+   {
+    "frames": 2899,
+    "k_min": 0.9060808176479717,
+    "k_max": 1.1578602778078286
+   }
+  ],
+  [
+   "longship",
+   "Head | longship",
+   [
+    "Shaft | longship",
+    "Arc | longship 0",
+    "Arc | longship 1",
+    "+31"
+   ],
+   {
+    "frames": 2898,
+    "k_min": 0.9375381625598479,
+    "k_max": 1.263115116131702
+   }
+  ],
+  [
+   "runabout",
+   "Head | runabout",
+   [
+    "Shaft | runabout",
+    "Arc | runabout 0",
+    "Arc | runabout 1",
+    "+31"
+   ],
+   {
+    "frames": 2896,
+    "k_min": 0.9581774619719858,
+    "k_max": 1.1311169029222912
+   }
+  ],
+  [
+   "speedboat",
+   "Head | speedboat",
+   [
+    "Shaft | speedboat",
+    "Arc | speedboat 0",
+    "Arc | speedboat 1",
+    "+31"
+   ],
+   {
+    "frames": 2894,
+    "k_min": 1.0198633491764162,
+    "k_max": 1.247718084237187
+   }
+  ],
+  [
+   "trireme",
+   "Head | trireme",
+   [
+    "Shaft | trireme",
+    "Arc | trireme 0",
+    "Arc | trireme 1",
+    "+31"
+   ],
+   {
+    "frames": 2885,
+    "k_min": 0.8946994325195732,
+    "k_max": 0.9902944131835411
+   }
+  ],
+  [
+   "yacht",
+   "Head | yacht",
+   [
+    "Shaft | yacht",
+    "Arc | yacht 0",
+    "Arc | yacht 1",
+    "+31"
+   ],
+   {
+    "frames": 2892,
+    "k_min": 0.9560559008217009,
+    "k_max": 1.2025241870741097
+   }
+  ]
+ ],
+ "skipped": []
+}

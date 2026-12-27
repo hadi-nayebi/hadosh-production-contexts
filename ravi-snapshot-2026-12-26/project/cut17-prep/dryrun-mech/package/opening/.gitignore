@@ -1,0 +1,13 @@
+__pycache__/
+*.so
+*.blend[0-9]*
+*.mp4
+*.wav
+*.zip
+*.log
+/exports/
+/Direction-Unit-*.blend
+/Direction-Opening.blend
+/sound/*
+!/sound/u[234].json
+!/sound/u[234]-strips.json

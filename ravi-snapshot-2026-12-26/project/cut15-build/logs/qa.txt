@@ -1,0 +1,19 @@
+Cut 15 QA — 2026-12-23 07:47 UTC (02:47 EST)
+verify.py --film Direction-Units-01-06-Cut-15.mp4: PASS — Verified 217 files, 6 scenes, 73 cues, 15572 frames and 24915200 stereo samples.
+verify.py --film (Cut 14 film, must fail): PASS — "This film does not match the source snapshot."
+test_join.py: PASS — all cases passed (last: 8+5 near 13232 and 14402, 30 fps, 20800 stereo sample frames).
+master Direction-Cut-15.blend (assemble_picture.py build + check): PASS — 73 markers, 15572 contiguous frames, 6 linked scenes, 13 mix strips.
+SHA256SUMS: PASS — 217 entries, all match (checked by verify.py).
+frames Direction-Units-01-06-Cut-15: 15572 (expected 15572 = 15606 - 34) PASS; video 30/1, audio 48 kHz stereo, 24915200 samples = 15572 x 1600 PASS
+frames Unit 2 in film: 2748 = Unit-02-FINAL.mp4 2748 (Cut 14 Unit 2 was 2782; delta -34 measured from files) PASS
+transcript words identical to Cut 14: PASS — Cues.csv 73 cues same cue ids/words; Words.csv word column identical; SRT text lines identical; Transcript.md text identical (times only).
+Unit 2 first cue master frame 1357 PASS; Unit 3 first cue master frame 4105 = Unit 2 end 4104 + 1 PASS
+unchanged frames Unit 1 (frames 1-1320): bit-identical decoded picture to Cut 14 (framemd5) PASS
+unchanged frames Units 3-6 (old 4201-15606 -> new 4167-15572, 11406 frames): bit-identical decoded picture to Cut 14 (framemd5) PASS
+re-encoded splice frames (Unit 1 frames 1321-1356, Unit 3 local 1-62): mean abs diff vs Cut 14 max 1.60 / 1.02 (0-255 scale; encode generation only) PASS (FLAG: not bit-identical, 98 frames)
+Unit 2 picture in film vs Unit-02-FINAL.mp4 (12 sampled frames): mean abs diff max 1.37 (re-encode) PASS
+loudness Unit 1: I -14.5 LUFS, peak -2.1 dBFS; Unit 2: I -14.6 LUFS, peak -1.7 dBFS; Units 3-6: I -14.7 LUFS, peak -1.8 dBFS; film -14.6 LUFS, peak -1.7 dBFS PASS
+Unit 1->2 seam picture: across-cut diff 12.46 vs within-shot 11.6-12.7 (continuous camera push) PASS; audio: no jump at join (0.0), Unit 1 ends silent PASS
+Unit 2->3 seam picture: across-cut diff 1.25 vs within-shot 0.0-0.13; no pixel changes by more than 40 levels (diffuse tone difference between FINAL renders and Unit 3; Cut 14 was 0.07) PASS (FLAG for a look at normal speed)
+Unit 2->3 seam audio: sample jump at join 0.00032 vs max nearby 0.00493 (no click; Unit 2 music has its 10 ms volume fade) PASS
+published: PR #80 draft into ravi/direction-cut-14, head 9a22077fa22b6e07c57e6a45075619a79f4577cf (parent af84c70 = #79 head, unchanged); Drive folder "Direction • Cut 15 • Units 01–06 • Production" 1SZuHmZ8FJj06B2YDGPVwC0Go6d0Ah5XA, uploads md5-matched.

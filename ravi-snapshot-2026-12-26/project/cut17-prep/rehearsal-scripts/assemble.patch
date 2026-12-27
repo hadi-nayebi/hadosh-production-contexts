@@ -1,0 +1,9 @@
+162c162,167
+<                     nf, u, nl = fmap(int(v)); r[c] = str(int(round(nf)))
+---
+>                     nf, u, nl = fmap(int(v))
+>                     if c.endswith('last'):   # a 'last' frame dropped by a pause cut -> the kept frame before it (keeps cues contiguous)
+>                         i_ = max(k for k in range(6) if C16_B[k] < int(v) or k == 0); loc = int(v) - C16_B[i_]
+>                         if U[i_].get('pause_map') == 'plan' and U[i_]['number'] not in (1, 2) and loc not in set(maps[U[i_]['number']].tolist()):
+>                             nf -= 1; nl -= 1
+>                     r[c] = str(int(round(nf)))
