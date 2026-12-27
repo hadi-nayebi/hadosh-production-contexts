@@ -1,0 +1,12 @@
+PASS camelCase waitingOnJob key refuses
+PASS lowercase waiting_on_job lock-u3 refuses
+PASS NBSP-padded dependency refuses as reaching
+PASS semicolon-joined dependency refuses unknown
+PASS zero-width rule still declares, dependency refuses
+PASS empty-string dependency refuses unknown
+PASS lowercase rule dailies still declares, dependency refuses
+PASS declaration on a film job governs it too
+PASS waiting_on=HADI uppercase still waiting, dependency refuses
+grandfathered scheduled->code-done problems: []
+corrective job deleted outright problems: []
+PLANTS PASS 9 FAIL 0

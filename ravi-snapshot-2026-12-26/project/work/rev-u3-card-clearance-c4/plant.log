@@ -1,0 +1,8 @@
+gen hit 24 overlap 19 tight-only 5
+gen settled<8 [('Rim | speedboat', 'Map pin | hovercraft', -2.4, 2584)]
+gen overlap speed<60 [('Rim | speedboat', 'Map pin | hovercraft', 2.7)]
+gen min settled excl bounce pair 28.4
+v6 hit 23 overlap 18 tight-only 5
+v6 settled<8 [('Rim | speedboat', 'Map pin | hovercraft', -2.4, 2584)]
+v6 overlap speed<60 [('Rim | speedboat', 'Map pin | hovercraft', 2.7)]
+v6 min settled excl bounce pair 9.3

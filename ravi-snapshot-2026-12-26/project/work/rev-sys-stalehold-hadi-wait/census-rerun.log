@@ -1,0 +1,13 @@
+source_count 1430
+judged_count 1
+named_unjudged_count 1429
+waiting_on carriers 1
+well-formed waits 1: [('LOCK-U3', 'held')]
+malformed waits 0: []
+held jobs 56
+hadi_wait_issues 0
+STALEHOLD live subjects []
+dashboard waiting-on-hadi 1
+LOCK-U3 status held
+LOCK-U3 delivered 7
+LOCK-U3 depends_on 11

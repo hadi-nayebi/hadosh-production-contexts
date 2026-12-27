@@ -1,0 +1,9 @@
+PASS start '1e400' exponent string: findings=2 want=2 [voice-outages.json V-0855: start/end are not a valid window]
+PASS start '+1798293300' signed epoch string: findings=2 want=2 [voice-outages.json V-0855: start/end are not a valid window]
+PASS start list time: findings=2 want=2 [voice-outages.json V-0855: start/end are not a valid window]
+PASS catchup.t dict time: findings=2 want=2 [voice-outages.json V-0855: catchup needs a valid t, covers_start/covers_end wind]
+PASS end False bool: findings=2 want=2 [voice-outages.json V-0855: start/end are not a valid window]
+PASS covers_end 'Infinity' string: findings=2 want=2 [voice-outages.json V-0855: catchup needs a valid t, covers_start/covers_end wind]
+PASS reply t huge-int: findings=1 want=1
+FAIL reply t inf: RAISED OverflowError: timestamp out of range for platform time_t
+PLANTS FAIL 7/8

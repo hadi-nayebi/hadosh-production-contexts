@@ -1,0 +1,13 @@
+honest                 rc=0 verdict=PASS n_fails=0 first=[]
+colour-nan             rc=1 verdict=FAIL n_fails=1 first=[[400, 'Ink | GALLEON', 'colour', 'err inf']]
+colour-inf             rc=1 verdict=FAIL n_fails=1 first=[[400, 'Ink | GALLEON', 'colour', 'err inf']]
+ref-colour-nan         rc=1 verdict=FAIL n_fails=1 first=[[400, 'Ink | GALLEON', 'colour', 'err inf']]
+matrix-nan             rc=1 verdict=FAIL n_fails=1 first=[[400, 'Ink | GALLEON', 'matrix', 'err inf']]
+basis-scale-nan        rc=1 verdict=FAIL n_fails=1 first=[[400, 'Ink | GALLEON', 'matrix', 'err inf']]
+head-basis-nan         rc=1 verdict=FAIL n_fails=1 first=[[460, 'Arrowhead', 'head-geometry', "head geometry {'axis': inf, 'tip_gap': inf, 'shaft_len': inf, 'axial_scale_vs_v6': inf}"]]
+leader-origin-nan      rc=1 verdict=FAIL n_fails=1 first=[[400, 'Leader | galleon', 'leader-ends', "leader ends {'start': inf, 'end': inf}"]]
+leader-axis-nan        rc=1 verdict=FAIL n_fails=1 first=[[400, 'Leader | galleon', 'leader-ends', 'leader ends non-finite']]
+sign-y-nan             rc=0 verdict=PASS n_fails=0 first=[]
+  MISMATCH want rc 1
+camera-nan             rc=1 verdict=FAIL n_fails=1 first=[[400, 'Camera | Wide → Tray', 'camera-px', 'inf px at Garden · sunlit canopy.074']]
+PROBES 1 MISMATCH

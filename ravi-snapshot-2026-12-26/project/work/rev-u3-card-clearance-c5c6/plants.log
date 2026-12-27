@@ -1,0 +1,10 @@
+PASS honest-copy-clear rc=0
+PASS settled-overlap-class-A ["hit pairs by class: {'A': 1} total 1", 'class A Rim | speedboat vs Map pin | hovercraft', 'hit pairs by class: {} total 0']
+PASS transient-overlap-class-B ["hit pairs by class: {'B': 1} total 1", 'class B Rim | speedboat vs Map pin | hovercraft', 'hit pairs by class: {} total 0']
+PASS nan-gap-refused rc=2
+PASS census-refused rc=2
+PASS sha-binding-refused rc=2
+PASS c06-absent-refused rc=2
+PASS c06-empty-fails-closed rc=2 tail=REFUSED by name: blend absent: /home/hatch/workspace/projects/section-zero-blender/work/rev-u3-card-clearance-c5c6/scrat
+PASS bogus-arg-refused rc=2
+PLANTS 9/9 PASS

@@ -1,0 +1,6 @@
+census command: canon(repeat_key) over review-archive.jsonl, forms containing 'unseen':
+  7 x 'worker review critical unseen spellings'
+count outside claimed set 'worker review critical unseen spellings': 0
+PLANT A singular key x3: rc=0 SKILL_GAP=True lines=['SKILL GAP: worker_review critical: unseen spelling seen 3 times (dropped 3) -> fix at source (brief/skill/tool)']
+PLANT B underscore-joined key x3: rc=0 lines=["SKILL GAP: worker_review critical: unseen spellings seen 3 times since source fix SYS-UNSEEN-SPELLINGS-GAP 2026-12-26T08:52:19-05:00 (total 10, dropped 3) (spellings merged: ['worker_review critical: unseen spellings', 'worker_review_critical_unseen_spellings']) -> fix at source (brief/skill/tool)"]
+PLANT C negated procedure line vs builder census.py: rc=0 CENSUS PASS (substring census cannot see negation)

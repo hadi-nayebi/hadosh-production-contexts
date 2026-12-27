@@ -1,0 +1,256 @@
+PASS rate: whole-run mean ~8.0 s/frame on mixed content  [8.007]
+PASS rate known-bad: old 20-frame window is off by >1.5 s/frame here  [old 10.00]
+PASS rate: finish error new <2 min, old >25 min  [new 0.1, old 35.2 min]
+PASS rate: range brackets the mean (p10-p90 of 60-frame windows)
+PASS rate: a pause is excluded, not averaged in  [8.01]
+PASS rate: finished render -> finish = last frame
+PASS done frame: only the complete 1280x720 PNG counts  [['f_0001.png']]
+PASS done frame known-bad: old size tests counted broken frames (panel >0 B, drift >1 kB)  [panel 3, drift 2]
+PASS done frame: cache gives the same answer
+PASS WIP = running + code-done + started waiting (A, B, C)  [['A', 'B', 'C']]
+PASS Ready = scheduled with deps finished (F, G); backlog E not counted  [['F', 'G']]
+PASS WIP known-bad: old definition counted backlog/ready as WIP  [old 4]
+PASS ESTIMATE known-bad guarded: one run 20 min off orders nothing
+PASS ESTIMATE: second consecutive run off -> correction ordered
+PASS ESTIMATE: back inside slack resets the streak
+PASS ESTIMATE: a corrected told time starts a fresh streak
+PASS recur: first run is an instance order, repeat 1
+PASS recur: same subject next run (times differ) -> repeat 2, cause + corrective action order
+PASS recur: strip shows repeat ×2
+PASS recur: absent on the next run -> closed (verified)
+PASS recur: after closure it starts again at repeat 1
+PASS recur known-bad guarded: a non-consecutive reappearance is not a repeat
+PASS MIX: 3 video + 2 system -> no finding
+PASS MIX: video short with a ready video job -> launch order
+PASS MIX: video chain blocked -> order to decompose (Hadi 14:51 two lanes)
+PASS MIX: video chain blocked never says 'no real video job available' (Hadi 14:51)
+PASS MIX: system short with a ready system job -> launch order
+PASS MIX known-bad: ready system job without claim_proof -> note, no launch order
+PASS MIX: THROUGHPUT cut_system never orders a system cut (Hadi 14:51 two lanes)
+PASS MIX: under cut_system, 1 system job is still a shortfall (lanes never traded)
+PASS kind: ops/DASH/KIT are system; unit builds/renders are video
+PASS THROUGHPUT: more jobs/hour -> improving
+PASS THROUGHPUT: flat 2 windows -> video_flat_2, order fills the VIDEO lane, never cuts system (Hadi 14:51 two lanes)
+PASS THROUGHPUT: flat 2 windows with no system work -> same video order (system minutes play no part)
+PASS THROUGHPUT known-bad guarded: one flat window -> no order
+PASS THROUGHPUT: same jobs/hour but lead time 33% faster -> improving
+PASS THROUGHPUT compute: 3 video jobs done in 1 h (code-done U2-B is awaiting review, not done), lead median 10 min  [3 10.0]
+PASS THROUGHPUT compute: fix turnaround 40 min, rework 1, defects 1 before vs 1 by Hadi  [{"fix_turn_med_min": 40.0, "rework": 1, "defects_pre_hadi": 1, "defects_by_hadi": 1}]
+PASS THROUGHPUT compute: U2 focus->render 60 min, U1 baseline 97, system 30 job-min
+PASS wrangler: healthy render -> no condition
+PASS wrangler: no new frame for 10 min -> stalled
+PASS wrangler: other blend live, this render paused -> not stalled  [['dead:U1']]
+PASS wrangler: this blend live, no frame 10 min -> stalled  [['stalled:U1']]
+PASS wrangler: other blend live -> no slow/contention for this render  [['dead:U1']]
+PASS wrangler: all frames done + idle slot with Blender work waiting -> finished and slot_idle
+PASS wrangler: drift needs 2 polls (first silent, second active)
+PASS wrangler: an already-active condition does not wake again
+PASS wrangler DEAD: render process alive -> silent  [[]]
+PASS wrangler DEAD: no process for the .blend -> wakes FIRST poll, no slot_idle duplicate  [['dead:U1']]
+PASS wrangler DEAD: order deletes placeholders first, then the exact restart_cmd, boot change named  [Render U1 DEAD: job RENDER-S1 is running in the register, 625 of 1356 frames done, no blender process for unit1-final/At]
+PASS wrangler DEAD: new boot time recorded for the next poll
+PASS wrangler DEAD: finished render -> finished, never DEAD  [['finished:U1', 'slot_idle']]
+PASS wrangler DEAD: a Blender session on another file does not hide a dead render  [['dead:U1']]
+PASS wrangler DEAD flag2: death before the first done frame wakes (job running, 0 frames)  [['dead:U1']]
+PASS wrangler DEAD flag2: stale target, no running render job -> no DEAD order (slot_idle only)  [['slot_idle']]
+PASS wrangler DEAD flag2: no job named in target -> RENDER-* running job still expects it  [['dead:U1']]
+PASS wrangler DEAD flag2: render job done -> no DEAD  [[]]
+PASS wrangler DEAD flag1: 'sha256sum' naming the .blend does not mask DEAD  [['dead:U1']]
+PASS wrangler DEAD flag1: 'vim' naming the .blend does not mask DEAD  [['dead:U1']]
+PASS wrangler DEAD flag1: 'grep' naming the .blend does not mask DEAD  [['dead:U1']]
+PASS wrangler DEAD flag1: real wrapper/blender cmdline stays silent (flock)  [[]]
+PASS wrangler DEAD flag1: real wrapper/blender cmdline stays silent (/x/blender-4.3.2/blender)  [[]]
+PASS wrangler DEAD argv0: 'grep blender unit1-final/Atelier-Ravi-GEN.blend' mentioning blender does not mask DEAD  [['dead:U1']]
+PASS wrangler DEAD argv0: 'grep -r blender unit1-final/Atelier-Ravi-GEN.blend' mentioning blender does not mask DEAD  [['dead:U1']]
+PASS wrangler DEAD argv0: 'bash -c grep blender unit1-final/Atelier-Ravi-GEN.blend' mentioning blender does not mask DEAD  [['dead:U1']]
+PASS wrangler DEAD argv0: 'vim blender unit1-final/Atelier-Ravi-GEN.blend' mentioning blender does not mask DEAD  [['dead:U1']]
+PASS wrangler DEAD argv0: 'echo blender Atelier-Ravi-GEN.blend' mentioning blender does not mask DEAD  [['dead:U1']]
+PASS wrangler DEAD argv0: live launch form stays silent (bash)  [[]]
+PASS wrangler DEAD argv0: live launch form stays silent (timeout)  [[]]
+PASS wrangler DEAD argv0: live launch form stays silent (setsid)  [[]]
+PASS wrangler DEAD argv0: live launch form stays silent (blender)  [[]]
+PASS wrangler DEAD argv0: order delete criterion reads ≤1000 bytes, matching the count  [Render U1 DEAD: job RENDER-S1 is running in the register, 625 of 1356 frames done, no blender process for unit1-final/Atelier-Ravi-GEN.blend. DO NOW: Ravi delet]
+PASS wrangler DEAD flag3: still dead 5 min later -> active but no re-wake  [[]]
+PASS wrangler DEAD flag3: still dead 30 min later -> re-wake  [['dead:U1']]
+PASS wrangler DEAD flag3: re-wake resets the repeat timer (no wake 5 min after)  [[]]
+PASS wrangler DEAD flag3: render back alive -> silent, wake state cleared  [[]]
+PASS renderstat: 0-byte and undecodable placeholders are never done frames  [['/tmp/tmp2kf32pi2/f_0001.png']]
+PASS renderstat flag4: placeholder count = delete criteria only (wrong-size decodable not counted; old glob-done said 3)  [{"done": 1, "total": 4, "s_per_frame": null, "rate_lo": null, "rate_hi": null, "finish": null, "finish_lo": null, "finis]
+PASS wrangler estimate bind: open bound -> drift  [['drift:E1@2026-12-25T04:55']]
+PASS wrangler estimate bind: open bound needs 2 polls
+PASS wrangler estimate bind: status OPEN -> drift  [['drift:E1@2026-12-25T04:55']]
+PASS wrangler estimate bind: status OPEN needs 2 polls
+PASS wrangler estimate bind: status padded -> drift  [['drift:E1@2026-12-25T04:55']]
+PASS wrangler estimate bind: status padded needs 2 polls
+PASS wrangler estimate bind: kind/tracks spelling -> drift  [['drift:E1@2026-12-25T04:55']]
+PASS wrangler estimate bind: kind/tracks spelling needs 2 polls
+PASS wrangler estimate bind: job padded -> drift  [['drift:E1@2026-12-25T04:55']]
+PASS wrangler estimate bind: job padded needs 2 polls
+PASS wrangler estimate bind: told epoch float -> drift  [['drift:E1@1798192500.0']]
+PASS wrangler estimate bind: told epoch float needs 2 polls
+PASS wrangler estimate bind: told epoch str -> drift  [['drift:E1@1798192500']]
+PASS wrangler estimate bind: told epoch str needs 2 polls
+PASS wrangler estimate bind: done (E-0155 shape) -> silent  [[]]
+PASS wrangler estimate bind: closed -> silent  [[]]
+PASS wrangler estimate bind: Done capitalised -> silent  [[]]
+PASS wrangler estimate bind: status missing -> silent  [[]]
+PASS wrangler estimate bind: status number -> silent  [[]]
+PASS wrangler estimate bind: other job -> silent  [[]]
+PASS wrangler estimate bind: kind promise -> silent  [[]]
+PASS wrangler estimate bind: tracks other -> silent  [[]]
+PASS wrangler estimate bind: kind missing -> silent  [[]]
+PASS wrangler estimate bind: job missing -> named  [["estimate:'E1'"]]
+PASS wrangler estimate bind: job None -> named  [["estimate:'E1'"]]
+PASS wrangler estimate bind: job empty -> named  [["estimate:'E1'"]]
+PASS wrangler estimate bind: job number -> named  [["estimate:'E1'"]]
+PASS wrangler estimate bind: told prose -> named  [["estimate:'E1'"]]
+PASS wrangler estimate bind: told None -> named  [["estimate:'E1'"]]
+PASS wrangler estimate bind: told bool -> named  [["estimate:'E1'"]]
+PASS wrangler estimate bind: told inf -> named  [["estimate:'E1'"]]
+PASS wrangler estimate bind: told nan -> named  [["estimate:'E1'"]]
+PASS wrangler estimate bind: told huge int -> named  [["estimate:'E1'"]]
+PASS wrangler estimate bind: told digit-limit int -> named  [["estimate:'E1'"]]
+PASS wrangler estimate bind: told list -> named  [["estimate:'E1'"]]
+PASS wrangler estimate bind: told zero -> named  [["estimate:'E1'"]]
+PASS wrangler estimate bind: told past 2100 -> named  [["estimate:'E1'"]]
+PASS wrangler estimate bind: target job missing -> named  [["estimate:'E1'"]]
+PASS wrangler estimate bind: target job None -> named  [["estimate:'E1'"]]
+PASS wrangler estimate bind: target job number -> named  [["estimate:'E1'"]]
+PASS wrangler estimate bind: target job padded -> drift  [['drift:E1@2026-12-25T04:55']]
+PASS wrangler estimate bind: finish inf -> silent  [[]]
+PASS wrangler estimate bind: finish nan -> silent  [[]]
+PASS wrangler estimate bind: finish bool -> silent  [[]]
+PASS wrangler estimate bind: finish str -> silent  [[]]
+PASS wrangler estimate bind: finish huge -> silent  [[]]
+PASS wrangler estimate bind: finish None -> silent  [[]]
+PASS wrangler estimate bind: effective invalid, finish valid (no fallback) -> silent  [[]]
+PASS wrangler estimate bind: effective valid overrides -> drift  [['drift:E1@2026-12-25T04:55']]
+PASS wrangler estimate bind: done == total -> silent  [['finished:U1']]
+PASS wrangler estimate bind: done str -> silent  [[]]
+PASS wrangler estimate bind: total None -> silent  [[]]
+PASS wrangler estimate bind: total huge -> silent  [[]]
+PASS wrangler estimate bind: done 0 -> drift  [['drift:E1@2026-12-25T04:55']]
+PASS wrangler estimate bind: exactly 15 min -> silent  [[]]
+PASS wrangler estimate bind: 15 min + 1 s -> drift  [['drift:E1@2026-12-25T04:55']]
+PASS wrangler estimate bind: promises None -> named  [['estimate:promises.json']]
+PASS wrangler estimate bind: promises list -> named  [['estimate:promises.json']]
+PASS wrangler estimate bind: promises str -> named  [['estimate:promises.json']]
+PASS wrangler estimate bind: items dict -> named  [['estimate:promises.json']]
+PASS wrangler estimate bind: items str -> named  [['estimate:promises.json']]
+PASS wrangler estimate bind: items missing (corrupt _load {}) -> named  [['estimate:promises.json']]
+PASS wrangler estimate bind: items None -> named  [['estimate:promises.json']]
+PASS wrangler estimate bind: items missing, other keys -> named  [['estimate:promises.json']]
+PASS wrangler estimate bind: items empty -> silent  [[]]
+PASS wrangler estimate bind: entry None -> named  [['estimate:items[0]']]
+PASS wrangler estimate bind: entry str -> named  [['estimate:items[0]']]
+PASS wrangler estimate bind: entry empty dict -> silent  [[]]
+PASS wrangler estimate bind: drift_streak list resets, no crash, first poll silent  [[] {'drift:E1@2026-12-25T04:55': 1}]
+PASS wrangler estimate bind: streak value str resets, no crash, first poll silent  [[] {'drift:E1@2026-12-25T04:55': 1}]
+PASS wrangler estimate bind: streak value bool resets, no crash, first poll silent  [[] {'drift:E1@2026-12-25T04:55': 1}]
+PASS wrangler estimate bind: streak value float resets, no crash, first poll silent  [[] {'drift:E1@2026-12-25T04:55': 1}]
+PASS wrangler estimate bind: streak value negative resets, no crash, first poll silent  [[] {'drift:E1@2026-12-25T04:55': 1}]
+PASS wrangler estimate bind: streak value None resets, no crash, first poll silent  [[] {'drift:E1@2026-12-25T04:55': 1}]
+PASS wrangler estimate bind: streak value list resets, no crash, first poll silent  [[] {'drift:E1@2026-12-25T04:55': 1}]
+PASS wrangler estimate bind: streak value 10**6+1 resets, no crash, first poll silent  [[] {'drift:E1@2026-12-25T04:55': 1}]
+PASS wrangler estimate bind: streak value 10**9 resets, no crash, first poll silent  [[] {'drift:E1@2026-12-25T04:55': 1}]
+PASS wrangler estimate bind: streak value 10**400 resets, no crash, first poll silent  [[] {'drift:E1@2026-12-25T04:55': 1}]
+PASS wrangler estimate bind: streak value 10**5000 resets, no crash, first poll silent  [[] {'drift:E1@2026-12-25T04:55': 1}]
+PASS wrangler estimate bind: streak prev 1 valid, wakes at 2  [['drift:E1@2026-12-25T04:55']]
+PASS wrangler estimate bind: streak prev 10**6 valid, wakes at 1000001  [['drift:E1@2026-12-25T04:55']]
+PASS wrangler estimate bind: slow streak 10**9 resets, first poll silent  [[] {'slow': 1}]
+PASS wrangler estimate bind: slow streak 10**5000 resets, first poll silent  [[] {'slow': 1}]
+PASS wrangler estimate bind: streaks list resets, first poll silent  [[] {'slow': 1}]
+PASS wrangler estimate bind: slow streak str resets, first poll silent  [[] {'slow': 1}]
+PASS wrangler estimate bind: duplicate entries need 2 polls  [[] ['drift:E1@2026-12-25T04:55']]
+PASS wrangler estimate bind: unnamed estimate label  [["estimate:'unnamed estimate'"]]
+PASS wrangler pass-a: pass-a inside slack vs full +105 -> silent  [[]]
+PASS wrangler pass-a: pass-a ETA +35 -> drift  [['drift:E1@pass-a@2026-12-25T04:55']]
+PASS wrangler pass-a: pass-a ETA +35 needs 2 polls
+PASS wrangler pass-a: full on time vs pass-a ETA +35 -> silent  [[]]
+PASS wrangler pass-a: pass-a spelling padded -> drift  [['drift:E1@pass-a@2026-12-25T04:55']]
+PASS wrangler pass-a: pass-a spelling padded needs 2 polls
+PASS wrangler pass-a: pass-a spelling underscore -> drift  [['drift:E1@pass-a@2026-12-25T04:55']]
+PASS wrangler pass-a: pass-a spelling underscore needs 2 polls
+PASS wrangler pass-a: tracks render-pass-b unknown -> named  [["estimate:'E1'"]]
+PASS wrangler pass-a: tracks render-preview unknown -> named  [["estimate:'E1'"]]
+PASS wrangler pass-a: pass-a done -> silent  [[]]
+PASS wrangler pass-a: pass-a other job -> silent  [[]]
+PASS wrangler pass-a: pass-a no job -> named  [["estimate:'E1'"]]
+PASS wrangler pass-a: pass-a parity odd inf -> silent  [[]]
+PASS wrangler pass-a: pass-a parity odd over -> silent  [[]]
+PASS wrangler pass-a: pass-a rate nan -> silent  [[]]
+PASS wrangler pass-a: pass-a total huge -> silent  [[]]
+PASS wrangler pass-a: pass-a complete on time, pass B late -> silent  [[]]
+PASS wrangler pass-a: pass-a complete +35 -> drift  [['drift:E1@pass-a@2026-12-25T04:55']]
+PASS wrangler pass-a: pass-a complete +35 needs 2 polls
+PASS wrangler pass-a: pass-a complete odd_last_t absent, pass B advancing -> silent  [[]]
+PASS wrangler pass-a: pass-a complete odd_last_t None, pass B advancing -> silent  [[]]
+PASS wrangler pass-a: pass-a complete odd_last_t inf, pass B advancing -> silent  [[]]
+PASS wrangler pass-a: pass-a complete odd_last_t nan, pass B advancing -> silent  [[]]
+PASS wrangler pass-a: pass-a complete odd_last_t bool, pass B advancing -> silent  [[]]
+PASS wrangler pass-a: pass-a complete odd_last_t str, pass B advancing -> silent  [[]]
+PASS wrangler pass-a: pass-a complete odd_last_t huge, pass B advancing -> silent  [[]]
+PASS wrangler pass-a: pass-a complete odd_last_t -huge, pass B advancing -> silent  [[]]
+PASS wrangler pass-a: pass-a complete odd_last_t list, pass B advancing -> silent  [[]]
+PASS wrangler pass-a: pass-a complete odd_last_t float valid +35 -> drift  [['drift:E1@pass-a@2026-12-25T04:55']]
+PASS wrangler pass-a: pass-a complete odd_last_t float valid +35 needs 2 polls
+PASS wrangler pass-a: pass-a level-shift recent rate -> drift  [['drift:E1@pass-a@2026-12-25T04:55', 'slow:U1']]
+PASS wrangler pass-a: pass-a level-shift recent rate needs 2 polls
+PASS wrangler pass-a: live preview+full together silent  [[]]
+PASS state path: $HATCH_HOOK_STATE_DIR honoured
+PASS state path: default is ~/hooks/state, never ops-local  [/home/hatch/hooks/state/render-wrangler.json]
+PASS wrangler health: state present, hook fresh -> ok  [render wrangler fresh: last poll 1.0 min ago (silent)]
+PASS wrangler health: state absent, hook fresh (missing file is not a fault) -> ok  [render wrangler fresh: last poll 1.0 min ago (silent); state file not written yet]
+PASS wrangler health: state present, hook stale -> fault  [render wrangler silent: last live poll 50.0 min ago (limit 10); state file stale (/tmp/tmpxmze7olx/s.json). DO NOW: Ravi check the render-wrangler hook and rerun it. Done when its output is fresh.]
+PASS wrangler health: state absent, hook stale -> fault  [render wrangler silent: last live poll 50.0 min ago (limit 10); state file missing (/tmp/tmpxmze7olx/s.json). DO NOW: Ravi check the render-wrangler hook and rerun it. Done when its output is fresh.]
+PASS wrangler health: state absent, no hook log -> fault  [render wrangler silent: no live poll in the hook log; state file missing (/tmp/tmpxmze7olx/s.json). DO NOW: Ravi check the render-wrangler hook and rerun it. Done when its output is fresh.]
+PASS wrangler health: state fresh but hook log silent -> fault  [render wrangler silent: no live poll in the hook log; state file fresh (/tmp/tmpxmze7olx/s.json). DO NOW: Ravi check the render-wrangler hook and rerun it. Done when its output is fresh.]
+PASS wrangler health: only a dry run is recent (dry runs are not polls) -> fault  [render wrangler silent: last live poll 50.0 min ago (limit 10); state file stale (/tmp/tmpxmze7olx/s.json). DO NOW: Ravi check the render-wrangler hook and rerun it. Done when its output is fresh.]
+PASS wrangler health: future-dated poll beyond clock slack -> fault  [render wrangler silent: last live poll -60.0 min ago (limit 10); state file fresh (/tmp/tmpxmze7olx/s.json). DO NOW: Ravi check the render-wrangler hook and rerun it. Done when its output is fresh.]
+PASS wrangler health: fault names missing state + order  [render wrangler silent: last live poll 50.0 min ago (limit 10); state file missing (/tmp/tmpxmze7olx/s.json). DO NOW: Ravi check the render-wrangler hook and rerun it. Done when its output is fresh.]
+PASS wrangler health: missing state with fresh hook log is ok (old reader would order a rerun)  [render wrangler fresh: last poll 1.0 min ago (silent); state file not written yet]
+PASS fixture: FINAL-U2 recognised by render_policy as final-queued
+PASS wrangler stopped target: stopped+queued U2, slot free, slow streak primed -> no slow/contention/stalled/dead  [[]]
+PASS wrangler stopped target: stopped+queued U2, slot free, slow streak primed -> render_state queued_for_final  [queued_for_final]
+PASS wrangler stopped target: stopped+queued U2, slot free, slow streak primed -> payload has no finish/pace  [{'s_per_frame': None, 'last60': None, 'recent120': None, 'level_shift': None, 'finish': None, 'finish_effective': None, 'finish_range': None}]
+PASS wrangler stopped target: stopped+queued U2, slot free, slow streak primed -> slot named  [slot free]
+PASS wrangler stopped target: stopped+queued U2, slot free, slow streak primed -> frames kept
+PASS wrangler stopped target: stopped+queued U2 while U3 dump holds Blender -> no slow/contention/stalled/dead  [[]]
+PASS wrangler stopped target: stopped+queued U2 while U3 dump holds Blender -> render_state queued_for_final  [queued_for_final]
+PASS wrangler stopped target: stopped+queued U2 while U3 dump holds Blender -> payload has no finish/pace  [{'s_per_frame': None, 'last60': None, 'recent120': None, 'level_shift': None, 'finish': None, 'finish_effective': None, 'finish_range': None}]
+PASS wrangler stopped target: stopped+queued U2 while U3 dump holds Blender -> slot named  [Blender pid 4242: dump dump_eval.py (Picture-03-Ravi-v6.blend)]
+PASS wrangler stopped target: stopped+queued U2 while U3 dump holds Blender -> frames kept
+PASS wrangler parked final: dump on target blend is not a render process
+PASS wrangler parked final: dump on own blend -> queued_for_final, no stalled/slow/contention/dead  [queued_for_final []]
+PASS wrangler parked final: build probe on own blend -> queued, no alarm; activity named  [queued_for_final []]
+PASS blender_slot: lock-waiting dump and live render labelled by activity  [[{'pid': 22, 'activity': 'render', 'lock': None, 'what': 'render Picture-02-GEN.blend'}, {'pid': 21, 'activity': 'dump', 'lock': 'waiting', 'what': 'waiting for blender.lock: dump gen_proof_dump.py (Picture-02-GEN.blend)'}]]
+PASS blender_slot: holder merged into its Blender child, every waiter listed  [[{'pid': 33, 'activity': 'build probe', 'lock': 'holding', 'what': 'holding blender.lock: build probe build_unit.py'}, {'pid': 34, 'activity': 'dump', 'lock': 'waiting', 'what': 'waiting for blender.lock: dump gen_proof_dump.py (Picture-02-GEN.blend)'}, {'pid': 35, 'activity': 'build probe', 'lock': 'waiting', 'what': 'waiting for blender.lock: build probe build_probe.py (Picture-03.blend)'}]]
+PASS wrangler live render: register running + rendering + stale frame -> stalled/slow/contention alarm  [running ['contention:U2', 'slow:U2', 'stalled:U2']]
+PASS wrangler queued render (flock wrapper): alive for DEAD, not rendering
+PASS wrangler queued render (flock wrapper): no stalled/slow/contention/dead, not running  [not_running []]
+PASS wrangler queued render (flock wrapper): payload has no pace/finish  [{'s_per_frame': None, 'last60': None, 'recent120': None, 'level_shift': None, 'finish': None, 'finish_effective': None, 'finish_range': None}]
+PASS wrangler queued render (timeout wrapper): alive for DEAD, not rendering
+PASS wrangler queued render (timeout wrapper): no stalled/slow/contention/dead, not running  [not_running []]
+PASS wrangler queued render (timeout wrapper): payload has no pace/finish  [{'s_per_frame': None, 'last60': None, 'recent120': None, 'level_shift': None, 'finish': None, 'finish_effective': None, 'finish_range': None}]
+PASS wrangler queued render (bash wrapper): alive for DEAD, not rendering
+PASS wrangler queued render (bash wrapper): no stalled/slow/contention/dead, not running  [not_running []]
+PASS wrangler queued render (bash wrapper): payload has no pace/finish  [{'s_per_frame': None, 'last60': None, 'recent120': None, 'level_shift': None, 'finish': None, 'finish_effective': None, 'finish_range': None}]
+PASS wrangler queued-then-running render: wrapper + blender child -> stalled/slow/contention alarm  [running ['contention:U2', 'slow:U2', 'stalled:U2']]
+PASS wrangler: target job done, frames incomplete, no queue job -> stopped, no condition  [stopped []]
+PASS wrangler: finished target + other Blender -> finished, not stalled  [finished ['finished:U2']]
+PASS wrangler: this blend alive -> running, pace/finish kept  [running]
+PASS wrangler: register running, no process -> dead state + DEAD condition  [dead ['dead:U2']]
+PASS known-bad reproduced: old payload showed slow + stale finish for stopped U2
+PASS blender_slot: activity named from command (script/session/dump); grep/python mentions ignored  [[{'pid': 11, 'activity': 'script', 'lock': None, 'what': 'script x.py (Picture-03-Ravi-v6.blend)'}, {'pid': 12, 'activity': 'session', 'lock': None, 'what': 'session My File.blend'}, {'pid': 15, 'activity': 'dump', 'lock': None, 'what': 'dump dump_set.py'}]]
+PASS blender_slot: unreadable /proc -> empty, slot free
+PASS wrangler prompt forbids a pre-written RAVI reply  [
+- script: `~/workspace/goals/section-zero-blender-film/hidden_files/ops/roles/hooks/render-wrangler.sh`
+- poll interval: 300 s; owner: goal section-zero-blender-film; delivery: the main chat.
+- promp]
+PASS auditor prompt forbids a pre-written RAVI reply  [
+- script: `~/workspace/goals/section-zero-blender-film/hidden_files/ops/roles/hooks/standards-auditor.sh`
+- poll interval: 1200 s; owner: goal section-zero-blender-film; delivery: the main chat.
+- pr]
+PASS auditor: wakes on new (A) and newly recurring (B ×2); silent on C ×3 and notes
+
+248/248 PASS

@@ -1,0 +1,15 @@
+PASS existing job: set finished='soon' beside valid finished_at refused by name, nothing persisted
+PASS existing job: set finished=False beside valid finished_at refused by name, nothing persisted
+PASS existing job: set closed_at='soon' beside valid finished_at refused by name, nothing persisted
+PASS existing job: set queued_at='soon' beside valid finished_at refused by name, nothing persisted
+PASS existing job: set started_at=False beside valid finished_at refused by name, nothing persisted
+PASS pre-existing valid+garbage: unrelated edit passes
+PASS pre-existing valid+garbage: timestamp_order_issues names it
+PASS pre-existing garbage changed to other garbage refused by name
+PASS correcting pre-existing garbage (removing it) passes
+PASS existing job: finished='' placeholder accepted
+PASS existing job: finished=None placeholder accepted
+PASS existing job: finished=0 placeholder accepted
+PASS read precedence: valid finished_at + garbage finished reads valid instant
+PASS read precedence: False finished_at falls through to valid finished
+ALL PASS

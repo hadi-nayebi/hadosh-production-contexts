@@ -1,0 +1,10 @@
+21 rules, 42 cases
+ALL PASS
+---
+enumerated: P2 480 MIX cases, P4 97 catalogue mutants
+PASS live P1 
+PASS live P2 
+PASS live P3 
+PASS live P4 
+PASS known-bad: pre-change modules fail P1 (cut order) and P2 (cut/excuse) P1 10 P2 328 P3 4
+ALL PASS

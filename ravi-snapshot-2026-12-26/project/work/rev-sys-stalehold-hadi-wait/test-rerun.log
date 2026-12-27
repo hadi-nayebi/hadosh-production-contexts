@@ -1,0 +1,109 @@
+PASS shape well-formed: predicate=True
+PASS shape well-formed: STALEHOLD silent=True
+PASS shape well-formed: dashboard count=1
+PASS shape well-formed: jobsdb register accept=True
+PASS shape absent: predicate=False
+PASS shape absent: STALEHOLD silent=False
+PASS shape absent: dashboard count=0
+PASS shape prose string: predicate=False
+PASS shape prose string: STALEHOLD silent=False
+PASS shape prose string: dashboard count=0
+PASS shape prose string: jobsdb register accept=False
+PASS shape who respelled: predicate=False
+PASS shape who respelled: STALEHOLD silent=False
+PASS shape who respelled: dashboard count=0
+PASS shape who respelled: jobsdb register accept=False
+PASS shape who other: predicate=False
+PASS shape who other: STALEHOLD silent=False
+PASS shape who other: dashboard count=0
+PASS shape who other: jobsdb register accept=False
+PASS shape since naive: predicate=False
+PASS shape since naive: STALEHOLD silent=False
+PASS shape since naive: dashboard count=0
+PASS shape since naive: jobsdb register accept=False
+PASS shape since garbage: predicate=False
+PASS shape since garbage: STALEHOLD silent=False
+PASS shape since garbage: dashboard count=0
+PASS shape since garbage: jobsdb register accept=False
+PASS shape since future: predicate=False
+PASS shape since future: STALEHOLD silent=False
+PASS shape since future: dashboard count=0
+PASS shape since future: jobsdb register accept=False
+PASS shape since number: predicate=False
+PASS shape since number: STALEHOLD silent=False
+PASS shape since number: dashboard count=0
+PASS shape since number: jobsdb register accept=False
+PASS shape delivered empty: predicate=False
+PASS shape delivered empty: STALEHOLD silent=False
+PASS shape delivered empty: dashboard count=0
+PASS shape delivered empty: jobsdb register accept=False
+PASS shape delivered missing job: predicate=False
+PASS shape delivered missing job: STALEHOLD silent=False
+PASS shape delivered missing job: dashboard count=0
+PASS shape delivered missing job: jobsdb register accept=False
+PASS shape delivered undelivered: predicate=False
+PASS shape delivered undelivered: STALEHOLD silent=False
+PASS shape delivered undelivered: dashboard count=0
+PASS shape delivered undelivered: jobsdb register accept=False
+PASS shape delivered duplicate: predicate=False
+PASS shape delivered duplicate: STALEHOLD silent=False
+PASS shape delivered duplicate: dashboard count=0
+PASS shape delivered duplicate: jobsdb register accept=False
+PASS shape delivered self: predicate=False
+PASS shape delivered self: STALEHOLD silent=False
+PASS shape delivered self: dashboard count=0
+PASS shape delivered self: jobsdb register accept=False
+PASS shape delivered padded: predicate=False
+PASS shape delivered padded: STALEHOLD silent=False
+PASS shape delivered padded: dashboard count=0
+PASS shape delivered padded: jobsdb register accept=False
+PASS shape delivered string: predicate=False
+PASS shape delivered string: STALEHOLD silent=False
+PASS shape delivered string: dashboard count=0
+PASS shape delivered string: jobsdb register accept=False
+PASS shape extra key: predicate=False
+PASS shape extra key: STALEHOLD silent=False
+PASS shape extra key: dashboard count=0
+PASS shape extra key: jobsdb register accept=False
+PASS shape missing delivered: predicate=False
+PASS shape missing delivered: STALEHOLD silent=False
+PASS shape missing delivered: dashboard count=0
+PASS shape missing delivered: jobsdb register accept=False
+PASS shape missing since: predicate=False
+PASS shape missing since: STALEHOLD silent=False
+PASS shape missing since: dashboard count=0
+PASS shape missing since: jobsdb register accept=False
+PASS shape list: predicate=False
+PASS shape list: STALEHOLD silent=False
+PASS shape list: dashboard count=0
+PASS shape list: jobsdb register accept=False
+PASS shape bool: predicate=False
+PASS shape bool: STALEHOLD silent=False
+PASS shape bool: dashboard count=0
+PASS shape bool: jobsdb register accept=False
+PASS shape empty dict: predicate=False
+PASS shape empty dict: STALEHOLD silent=False
+PASS shape empty dict: dashboard count=0
+PASS shape empty dict: jobsdb register accept=False
+PASS shape empty string: predicate=False
+PASS shape empty string: STALEHOLD silent=False
+PASS shape empty string: dashboard count=0
+PASS shape empty string: jobsdb register accept=False
+enumeration cells: 23
+PASS unrelated edit on well-formed wait accepts
+PASS editing into prose refuses by name
+PASS grandfathered prose passes unrelated edit
+PASS entering scheduled on malformed wait refuses
+PASS entering running while waiting refuses
+PASS entering code-done while waiting refuses
+PASS closing to done keeps the wait record
+PASS wait removed and released in one edit accepts
+PASS hadi_wait_issues names prose, silent on well-formed
+live structured Hadi waits: [('LOCK-U3', 'held')]
+PASS live LOCK-U3 is a structured Hadi wait, still held
+PASS live no malformed waiting_on on open jobs
+PASS live STALEHOLD silent for LOCK-U3
+PASS live dashboard counts the Hadi wait
+catalogue: {'missing_vs_empty': 30, 'declared_evidence_skipped': 0, 'duplicate_keep_last': 0, 'bool_fraction_as_int': 0, 'nonfinite_value': 0, 'one_side_only': 0, 'proof_not_content_bound': 5, 'enum_and_spelling': 26, 'set_equality_both_ways': 10, 'identity_swap_count_preserving': 1, 'boundary_and_span': 0, 'malformed_mixed_entries': 3, 'timestamp_value': 0, 'matrix_improper': 0, 'tolerance_perturbation': 0, 'wrong_container': 0, 'extent_vs_origin': 0}
+PASS catalogue: waiting_on mutants all fail
+hadi-wait blocker: 105 passed, 0 failed

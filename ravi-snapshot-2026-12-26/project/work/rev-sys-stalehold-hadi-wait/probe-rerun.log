@@ -1,0 +1,10 @@
+PASS prose waiting_on fires STALEHOLD: got ['LOCK-U3'] want ['LOCK-U3']
+PASS structured waiting_on silent: got [] want []
+PASS malformed delivered fires by name: got ['LOCK-U3'] want ['LOCK-U3']
+PASS dashboard counts structured wait: got 1 want 1
+PASS dashboard does not count prose wait: got 0 want 0
+PASS jobsdb accepts well-formed waiting_on: got 'accepted' want 'accepted'
+PASS jobsdb refuses editing waiting_on into prose by name: got True want True
+PASS grandfathered prose passes unrelated edit (STALEHOLD fires): got 'accepted' want 'accepted'
+PASS jobsdb refuses entering running while waiting: got True want True
+probe: 9 passed, 0 failed

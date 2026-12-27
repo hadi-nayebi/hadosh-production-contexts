@@ -1,0 +1,3 @@
+OBSERVE verdict rewrite, old census unchanged: ok=True msg=
+OBSERVE census record replaced by claim none on verdict rewrite: ok=True msg=
+OBSERVE type Review capital, done+verdict+finished, no evidence: ok=False msg=ValueError: review verdict timestamp: REV-SYS-RULE1-GAP-REFIRE-3: method_verdict written without a valid finished_at on its review (reviewed_by None names no review job); throughput cannot window it

@@ -1,0 +1,16 @@
+cpulock: normal waited 4.5s
+PASS old prompt refused
+PASS new prompt passes
+PASS HOOKS.md copy passes
+PASS HOOKS.md copy carries live prompt verbatim
+PASS report with pre-written RAVI reply refused
+PASS report without RAVI reply passes
+6/6 PASS
+PASS live-copy prompt passes
+PASS HOOKS carries prompt verbatim
+PASS plant: prohibition removed fails
+PASS plant: replies-under-it re-added fails
+PASS plant: end-after-verified removed fails
+PASS prompt names ONLY 3 report lines
+PASS no five-parts instruction
+7/7 PASS

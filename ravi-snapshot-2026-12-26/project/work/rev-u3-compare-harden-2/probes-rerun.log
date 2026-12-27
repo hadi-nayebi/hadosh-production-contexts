@@ -1,0 +1,53 @@
+sign-y-boundary              rc=1 FAIL fails=['sign-place'] declared_unjudged={'entries': [], 'channel_owner_missing': 0, 'look_absent_gen': 0, 'look_unmapped_gen': 0, 'look_unmapped_ref': 0, 'sz_fade_gen': 0}
+  expect rc=1 kind=sign-place -> OK
+sign-y-just-above            rc=0 PASS fails=[] declared_unjudged={'entries': [], 'channel_owner_missing': 0, 'look_absent_gen': 0, 'look_unmapped_gen': 0, 'look_unmapped_ref': 0, 'sz_fade_gen': 0}
+  expect rc=0 kind=None -> OK
+sign-gen-dropped-ref-drawn   rc=1 FAIL fails=['sign-absent'] declared_unjudged={'entries': [], 'channel_owner_missing': 0, 'look_absent_gen': 0, 'look_unmapped_gen': 0, 'look_unmapped_ref': 0, 'sz_fade_gen': 0}
+  expect rc=1 kind=sign-absent -> OK
+sign-missing-gen-key         rc=1 FAIL fails=['sign-absent'] declared_unjudged={'entries': [], 'channel_owner_missing': 0, 'look_absent_gen': 0, 'look_unmapped_gen': 0, 'look_unmapped_ref': 0, 'sz_fade_gen': 0}
+  expect rc=1 kind=sign-absent -> OK
+sign-both-drawn-ok           rc=0 PASS fails=[] declared_unjudged={'entries': [], 'channel_owner_missing': 0, 'look_absent_gen': 0, 'look_unmapped_gen': 0, 'look_unmapped_ref': 0, 'sz_fade_gen': 0}
+  expect rc=0 kind=None -> OK
+judge-presence-diff-false    rc=0 PASS fails=[] declared_unjudged={'entries': [], 'channel_owner_missing': 0, 'look_absent_gen': 0, 'look_unmapped_gen': 0, 'look_unmapped_ref': 0, 'sz_fade_gen': 0}
+  expect rc=0 kind=None -> OK
+removed-v6-dict              rc=1 FAIL fails=['declaration-shape'] declared_unjudged={'entries': [], 'channel_owner_missing': 0, 'look_absent_gen': 0, 'look_unmapped_gen': 0, 'look_unmapped_ref': 0, 'sz_fade_gen': 0}
+  expect rc=1 kind=declaration-shape -> OK
+removed-v6-int-in-list       rc=1 FAIL fails=['declaration-shape'] declared_unjudged={'entries': [], 'channel_owner_missing': 0, 'look_absent_gen': 0, 'look_unmapped_gen': 0, 'look_unmapped_ref': 0, 'sz_fade_gen': 0}
+  expect rc=1 kind=declaration-shape -> OK
+removed-v6-padded            rc=1 FAIL fails=['declaration-shape'] declared_unjudged={'entries': [], 'channel_owner_missing': 0, 'look_absent_gen': 0, 'look_unmapped_gen': 0, 'look_unmapped_ref': 0, 'sz_fade_gen': 0}
+  expect rc=1 kind=declaration-shape -> OK
+removed-v6-empty-str         rc=1 FAIL fails=['declaration-shape'] declared_unjudged={'entries': [], 'channel_owner_missing': 0, 'look_absent_gen': 0, 'look_unmapped_gen': 0, 'look_unmapped_ref': 0, 'sz_fade_gen': 0}
+  expect rc=1 kind=declaration-shape -> OK
+removed-v6-falsy-zero        rc=1 FAIL fails=['declaration-shape'] declared_unjudged={'entries': [], 'channel_owner_missing': 0, 'look_absent_gen': 0, 'look_unmapped_gen': 0, 'look_unmapped_ref': 0, 'sz_fade_gen': 0}
+  expect rc=1 kind=declaration-shape -> OK
+removed-v6-falsy-str         rc=1 FAIL fails=['declaration-shape'] declared_unjudged={'entries': [], 'channel_owner_missing': 0, 'look_absent_gen': 0, 'look_unmapped_gen': 0, 'look_unmapped_ref': 0, 'sz_fade_gen': 0}
+  expect rc=1 kind=declaration-shape -> OK
+removed-v6-falsy-bool        rc=1 FAIL fails=['declaration-shape'] declared_unjudged={'entries': [], 'channel_owner_missing': 0, 'look_absent_gen': 0, 'look_unmapped_gen': 0, 'look_unmapped_ref': 0, 'sz_fade_gen': 0}
+  expect rc=1 kind=declaration-shape -> OK
+removed-v6-unhashable        rc=1 FAIL fails=['declaration-shape'] declared_unjudged={'entries': [], 'channel_owner_missing': 0, 'look_absent_gen': 0, 'look_unmapped_gen': 0, 'look_unmapped_ref': 0, 'sz_fade_gen': 0}
+  expect rc=1 kind=declaration-shape -> OK
+must-not-draw-gen-dict       rc=1 FAIL fails=['declaration-shape'] declared_unjudged={'entries': [], 'channel_owner_missing': 0, 'look_absent_gen': 0, 'look_unmapped_gen': 0, 'look_unmapped_ref': 0, 'sz_fade_gen': 0}
+  expect rc=1 kind=declaration-shape -> OK
+must-not-draw-gen-int-in-list rc=1 FAIL fails=['declaration-shape'] declared_unjudged={'entries': [], 'channel_owner_missing': 0, 'look_absent_gen': 0, 'look_unmapped_gen': 0, 'look_unmapped_ref': 0, 'sz_fade_gen': 0}
+  expect rc=1 kind=declaration-shape -> OK
+must-not-draw-gen-padded     rc=1 FAIL fails=['declaration-shape'] declared_unjudged={'entries': [], 'channel_owner_missing': 0, 'look_absent_gen': 0, 'look_unmapped_gen': 0, 'look_unmapped_ref': 0, 'sz_fade_gen': 0}
+  expect rc=1 kind=declaration-shape -> OK
+must-not-draw-gen-empty-str  rc=1 FAIL fails=['declaration-shape'] declared_unjudged={'entries': [], 'channel_owner_missing': 0, 'look_absent_gen': 0, 'look_unmapped_gen': 0, 'look_unmapped_ref': 0, 'sz_fade_gen': 0}
+  expect rc=1 kind=declaration-shape -> OK
+must-not-draw-gen-falsy-zero rc=1 FAIL fails=['declaration-shape'] declared_unjudged={'entries': [], 'channel_owner_missing': 0, 'look_absent_gen': 0, 'look_unmapped_gen': 0, 'look_unmapped_ref': 0, 'sz_fade_gen': 0}
+  expect rc=1 kind=declaration-shape -> OK
+must-not-draw-gen-falsy-str  rc=1 FAIL fails=['declaration-shape'] declared_unjudged={'entries': [], 'channel_owner_missing': 0, 'look_absent_gen': 0, 'look_unmapped_gen': 0, 'look_unmapped_ref': 0, 'sz_fade_gen': 0}
+  expect rc=1 kind=declaration-shape -> OK
+must-not-draw-gen-falsy-bool rc=1 FAIL fails=['declaration-shape'] declared_unjudged={'entries': [], 'channel_owner_missing': 0, 'look_absent_gen': 0, 'look_unmapped_gen': 0, 'look_unmapped_ref': 0, 'sz_fade_gen': 0}
+  expect rc=1 kind=declaration-shape -> OK
+must-not-draw-gen-unhashable rc=1 FAIL fails=['declaration-shape'] declared_unjudged={'entries': [], 'channel_owner_missing': 0, 'look_absent_gen': 0, 'look_unmapped_gen': 0, 'look_unmapped_ref': 0, 'sz_fade_gen': 0}
+  expect rc=1 kind=declaration-shape -> OK
+must-not-draw-valid          rc=1 FAIL fails=['drawn-but-removed'] declared_unjudged={'entries': [], 'channel_owner_missing': 0, 'look_absent_gen': 0, 'look_unmapped_gen': 0, 'look_unmapped_ref': 0, 'sz_fade_gen': 0}
+  expect rc=1 kind=drawn-but-removed -> OK
+removed-v6-valid-drawn       rc=1 FAIL fails=['drawn-but-removed'] declared_unjudged={'entries': [], 'channel_owner_missing': 0, 'look_absent_gen': 0, 'look_unmapped_gen': 0, 'look_unmapped_ref': 0, 'sz_fade_gen': 0}
+  expect rc=1 kind=drawn-but-removed -> OK
+removed-v6-stale             rc=1 FAIL fails=['removed-not-in-v6'] declared_unjudged={'entries': [], 'channel_owner_missing': 0, 'look_absent_gen': 0, 'look_unmapped_gen': 0, 'look_unmapped_ref': 0, 'sz_fade_gen': 0}
+  expect rc=1 kind=removed-not-in-v6 -> OK
+removed-empty-list-ok        rc=0 PASS fails=[] declared_unjudged={'entries': [], 'channel_owner_missing': 0, 'look_absent_gen': 0, 'look_unmapped_gen': 0, 'look_unmapped_ref': 0, 'sz_fade_gen': 0}
+  expect rc=0 kind=None -> OK
+PROBES ALL PASS

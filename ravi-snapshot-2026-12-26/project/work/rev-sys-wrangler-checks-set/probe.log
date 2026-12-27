@@ -1,0 +1,19 @@
+cpulock: normal waited 36.3s
+PASS full set checks_pass
+PASS omit draft-frames refused
+PASS omit every-frame-compare refused
+PASS omit unit-gate refused
+PASS film_gate-only set wakes missing unit-gate (named limit)
+PASS hostile: verdict lowercase pass
+PASS hostile: verdict PASS with space
+PASS hostile: verdict list
+PASS hostile: verdict unhashable dict
+PASS hostile: entry string PASS
+PASS hostile: extra check FAIL
+PASS hostile: extra check garbage
+PASS hostile: checks list
+PASS hostile: checks string
+PASS mutant without unit-gate passes partial set (probe bites)
+live: {'state': 'drawing', 'unit': 'u3', 'chunk': 'c01', 'checks_pass': True, 'checks_missing': []}
+PASS live checks_pass consistent with missing
+FAILURES none

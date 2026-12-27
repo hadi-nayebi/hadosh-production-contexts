@@ -1,0 +1,13 @@
+legacy-done-add-garbage: accepted=False finished_at=None source=None future timestamp: PROBE-1: finished_at='whenever-ish' is not a timestamp (unparseable timestamp); refusing to set it
+legacy-done-unrelated: accepted=True finished_at=None source=None 
+hand-stamp-move: accepted=True finished_at='2026-12-26T05:45:00-05:00' source=None 
+auto-stamp-move-marker-tweak: accepted=True finished_at='2026-12-26T05:45:00-05:00' source='auto-stamp: corrected by hand' 
+enter-done-finished-only: accepted=True finished_at='2026-12-26T05:30:00-05:00' source=None 
+new-done-closed-only: accepted=True finished_at='2026-12-26T05:30:00-05:00' source='auto-stamp: closed_at (SYS-FINISHED-AT-ON-DONE)' 
+reopen-step1: True 
+reopen-reclose-keeps-old-finish: accepted=True finished_at='2026-12-26T05:30:00-05:00' source=None 
+shed-step1: True 
+shed-reclose-autostamp: accepted=True finished_at='2026-12-26T06:25:23-05:00' source='auto-stamp: done transition (SYS-FINISHED-AT-ON-DONE)' 
+future-boundary+300: accepted=True finished_at='2026-12-26T06:30:23-05:00' source=None 
+future-boundary+301: accepted=False finished_at=None source=None finished-at gate: PROBE-1: cannot enter done without a valid finished_at (finished_at='2026-12-26T06:30:24-05:00' is 5 min in the future (allowance 5 min)); sta
+batch-atomic: refused; jobs on disk: 1 first status: scheduled first finished_at: None

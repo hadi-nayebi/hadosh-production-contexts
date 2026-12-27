@@ -1,0 +1,49 @@
+jobsdb_under_test /home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/jobsdb.py
+PASS overrun no cause from code-done refuses naming excess
+PASS overrun no cause from running refuses naming excess
+PASS overrun no cause from scheduled refuses naming excess
+PASS overrun no cause from held refuses naming excess
+PASS overrun no cause from waiting_blender_admission refuses naming excess
+PASS overrun no cause from superseded refuses naming excess
+PASS new done overrun no cause refuses
+PASS overrun cause short 11 refuses
+PASS overrun cause padded short refuses
+PASS overrun cause empty refuses
+PASS overrun cause none refuses
+PASS overrun cause int refuses
+PASS overrun cause bool refuses
+PASS overrun cause list refuses
+PASS overrun cause dict refuses
+PASS overrun with measured cause passes
+PASS cause exactly 12 stripped chars passes
+PASS actual exactly est passes without cause
+PASS in-estimate passes without cause
+PASS one second over est refuses without cause
+PASS est missing entering done refuses naming est_min
+PASS est string entering done refuses naming est_min
+PASS est bool entering done refuses naming est_min
+PASS est zero entering done refuses naming est_min
+PASS est negative entering done refuses naming est_min
+PASS est nan entering done refuses naming est_min
+PASS est inf entering done refuses naming est_min
+PASS started missing entering done refuses naming started
+PASS started garbage entering done refuses naming started
+PASS finished garbage entering done refuses naming finished
+PASS legacy started/finished overrun refuses
+PASS epoch start/finish overrun refuses
+PASS auto-stamped finish overrun refuses without cause
+PASS auto-stamped finish overrun with cause passes stamped
+PASS est raised in done edit does not erase overrun
+PASS est rebased while open honoured at done
+PASS legacy done overrun unrelated edit passes
+PASS done overrun cause removal refuses
+PASS done finish moved into overrun without cause refuses
+PASS done overrun to superseded passes (history)
+PASS running to superseded passes without cause
+PASS registering scheduled overrun-shaped passes
+PASS registering held overrun-shaped passes
+PASS registering running overrun-shaped passes
+PASS registering code-done overrun-shaped passes
+PASS registering waiting_blender_admission overrun-shaped passes
+PASS registering superseded overrun-shaped passes
+probe_failures 0 []

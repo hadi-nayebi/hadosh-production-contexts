@@ -1,0 +1,5 @@
+before: structured failing 19 flagged 5, pairs named in message 6
+after:  structured failing 19 flagged 5, pairs named in message 24
+structured g11, flags, other rows identical before/after
+ALL PASS
+probe rc=0

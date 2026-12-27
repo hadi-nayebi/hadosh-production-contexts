@@ -1,0 +1,26 @@
+parentage exact: True [('Arrowhead.002', 'Head | galleon'), ('Arrowhead.003', 'Head | yacht'), ('Arrowhead.004', 'Head | runabout'), ('Arrowhead.005', 'Head | canoe'), ('Arrowhead.006', 'Head | kayak'), ('Arrowhead.007', 'Head | coracle'), ('Arrowhead.008', 'Head | longship'), ('Arrowhead.009', 'Head | trireme'), ('Arrowhead.010', 'Head | carrack'), ('Arrowhead.011', 'Head | hovercraft'), ('Arrowhead.012', 'Head | houseboat'), ('Arrowhead.013', 'Head | speedboat')]
+galleon first 1376 len spec 1.354921492 maxZ 1.354921492 diff 4.54e-10
+yacht first 1394 len spec 1.338693971 maxZ 1.338693971 diff 2.89e-10
+runabout first 1412 len spec 1.177236937 maxZ 1.177236937 diff 3.30e-10
+canoe first 1890 len spec 0.918999983 maxZ 0.918999983 diff 1.38e-10
+kayak first 1899 len spec 0.918999993 maxZ 0.918999993 diff 4.48e-10
+coracle first 2500 len spec 0.967197086 maxZ 0.967197086 diff 4.18e-10
+longship first 2510 len spec 0.779724988 maxZ 0.779724988 diff 4.84e-10
+trireme first 2520 len spec 0.818232653 maxZ 0.818232653 diff 3.74e-10
+carrack first 2530 len spec 1.026320026 maxZ 1.026320026 diff 4.11e-10
+hovercraft first 2540 len spec 1.338999995 maxZ 1.338999995 diff 2.54e-11
+houseboat first 2550 len spec 0.709000001 maxZ 0.709000001 diff 1.07e-11
+speedboat first 2560 len spec 0.709000003 maxZ 0.846422112 diff 1.37e-01
+Arrowhead.002 data Arrowhead.002 x2.0 mesh dims []
+Arrowhead.005 data Arrowhead.005 x2.0 mesh dims []
+Arrowhead.006 data Arrowhead.006 x2.0 mesh dims []
+diff 1300->1301 drawn-max 3.423e-02
+diff 1301->1302 drawn-max 1.207e-02
+diff 1302->1303 drawn-max 0.000e+00
+diff 1303->1304 drawn-max 0.000e+00
+diff 1304->1305 drawn-max 2.329e-04
+diff 1305->1306 drawn-max 6.898e-04
+C3 tip worst margin px 238.2 ('galleon', 1376, 906, 238)
+dup mapping (canoe->galleon): (1, ['boat-no-built-name', 'boat-no-built-name', 'head-geometry', 'head-geometry', 'head-geometry', 'head-geometry', 'head-geometry', 'undeclared-in-gen'])
+unknown boat: (1, ['boat-built-name-unknown-boat', 'boat-no-built-name', 'boat-arrowhead-no-built-name', 'undeclared-in-gen'])
+conflict plant: (1, ['boat-built-name-conflict', 'boat-no-built-name', 'head-geometry', 'head-geometry', 'head-geometry', 'head-geometry', 'head-geometry', 'undeclared-in-gen'])

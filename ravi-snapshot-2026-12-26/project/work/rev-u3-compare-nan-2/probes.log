@@ -1,0 +1,27 @@
+cpulock: normal waited 33.4s
+OK  c01 honest PASS 0 {'matrix': 634381, 'presence': 821792, 'colour': 635195, 'head_geometry': 174, 'camera_px': 10592, 'finite': 1302273, 'leader': 640}
+OK  c01 sign Models | base gen y NaN f422                   want FAIL got FAIL rc 1 n_fails 1 [[422, 'Models | base', 'non-finite', 'gen matrix/colour non-finite on 1 drawn frame(s)']]
+OK  c01 sign Models | base gen alpha NaN f422               want FAIL got FAIL rc 1 n_fails 1 [[422, 'Models | base', 'non-finite', 'gen matrix/colour non-finite on 1 drawn frame(s)']]
+OK  c01 sign Models | base gen scale +inf f422              want FAIL got FAIL rc 1 n_fails 1 [[422, 'Models | base', 'non-finite', 'gen matrix/colour non-finite on 1 drawn frame(s)']]
+OK  c01 replacement Origin grid | Grid • size and history gen z NaN f422 want FAIL got FAIL rc 1 n_fails 1 [[422, 'Origin grid | Grid • size and history', 'non-finite', 'gen matrix/colour non-finite on 1 drawn frame(s)']]
+OK  c01 replacement GridZ | spindle gen z NaN f422          want FAIL got FAIL rc 1 n_fails 1 [[422, 'GridZ | spindle', 'non-finite', 'gen matrix/colour non-finite on 1 drawn frame(s)']]
+OK  c01 replacement Origin grid | Grid • size and history gen z NaN f422 want FAIL got FAIL rc 1 n_fails 1 [[422, 'Origin grid | Grid • size and history', 'non-finite', 'gen matrix/colour non-finite on 1 drawn frame(s)']]
+OK  c01 replaced v6 History division ref x NaN f470         want FAIL got FAIL rc 1 n_fails 1 [[470, 'History division', 'non-finite', 'ref matrix/colour non-finite on 1 drawn frame(s)']]
+OK  c01 replaced v6 History division.001 ref x NaN f470     want FAIL got FAIL rc 1 n_fails 1 [[470, 'History division.001', 'non-finite', 'ref matrix/colour non-finite on 1 drawn frame(s)']]
+OK  c01 gen-only Rod | B023 RECENT colour NaN f607          want FAIL got FAIL rc 1 n_fails 1 [[607, 'Rod | B023 RECENT', 'non-finite', 'gen matrix/colour non-finite on 1 drawn frame(s)']]
+OK  c01 gen-only Origin grid | Grid • size and history colour NaN f422 want FAIL got FAIL rc 1 n_fails 1 [[422, 'Origin grid | Grid • size and history', 'non-finite', 'gen matrix/colour non-finite on 1 drawn frame(s)']]
+   (sign drawn on every frame of c01: no hidden-frame control)
+OK  c02 honest PASS 0 {'matrix': 398911, 'presence': 416472, 'colour': 399429, 'head_geometry': 0, 'camera_px': 7546, 'finite': 820096, 'leader': 518}
+OK  c02 sign Models | base gen y NaN f1072                  want FAIL got FAIL rc 1 n_fails 1 [[1072, 'Models | base', 'non-finite', 'gen matrix/colour non-finite on 1 drawn frame(s)']]
+OK  c02 sign Models | base gen alpha NaN f1072              want FAIL got FAIL rc 1 n_fails 1 [[1072, 'Models | base', 'non-finite', 'gen matrix/colour non-finite on 1 drawn frame(s)']]
+OK  c02 sign Models | base gen scale +inf f1072             want FAIL got FAIL rc 1 n_fails 1 [[1072, 'Models | base', 'non-finite', 'gen matrix/colour non-finite on 1 drawn frame(s)']]
+OK  c02 replacement Origin grid | Grid • size and history gen z NaN f1072 want FAIL got FAIL rc 1 n_fails 1 [[1072, 'Origin grid | Grid • size and history', 'non-finite', 'gen matrix/colour non-finite on 1 drawn frame(s)']]
+OK  c02 replacement GridZ | spindle gen z NaN f1072         want FAIL got FAIL rc 1 n_fails 1 [[1072, 'GridZ | spindle', 'non-finite', 'gen matrix/colour non-finite on 1 drawn frame(s)']]
+OK  c02 replacement Origin grid | Grid • size and history gen z NaN f1072 want FAIL got FAIL rc 1 n_fails 1 [[1072, 'Origin grid | Grid • size and history', 'non-finite', 'gen matrix/colour non-finite on 1 drawn frame(s)']]
+OK  c02 replaced v6 History division ref x NaN f1072        want FAIL got FAIL rc 1 n_fails 1 [[1072, 'History division', 'non-finite', 'ref matrix/colour non-finite on 1 drawn frame(s)']]
+OK  c02 replaced v6 History division.001 ref x NaN f1072    want FAIL got FAIL rc 1 n_fails 1 [[1072, 'History division.001', 'non-finite', 'ref matrix/colour non-finite on 1 drawn frame(s)']]
+OK  c02 gen-only Origin grid | Grid • size and history colour NaN f1072 want FAIL got FAIL rc 1 n_fails 1 [[1072, 'Origin grid | Grid • size and history', 'non-finite', 'gen matrix/colour non-finite on 1 drawn frame(s)']]
+OK  c02 gen-only GridZ | spindle colour NaN f1072           want FAIL got FAIL rc 1 n_fails 1 [[1072, 'GridZ | spindle', 'non-finite', 'gen matrix/colour non-finite on 1 drawn frame(s)']]
+   (sign drawn on every frame of c02: no hidden-frame control)
+OK  c02 control ref NaN outside chunk f812 (Window wash)    want PASS got PASS rc 0 n_fails 0 []
+SUMMARY 23/23 as expected BAD: []

@@ -1,0 +1,22 @@
+honest rc 0 PASS fails 0 [] 
+episode-correct rc 0 PASS fails 0 [] 
+frozen rc 1 FAIL fails 20 ['boat-shaft-geometry:boat', 'head-geometry:boat'] [3300, 'Shaft | speedboat', 'boat-shaft-geometry', "boat shaft geometry {'shaft_axis': 0.3079292804552999}"]
+detached-head rc 1 FAIL fails 10 ['head-geometry:boat'] [3300, 'Arrowhead.013', 'head-geometry', "boat head geometry {'base_at_shaft_end': 0.04999997894031921}"]
+ref-axis-zero rc 1 FAIL fails 20 ['boat-shaft-geometry:boat', 'head-geometry:boat'] [3300, 'Shaft | speedboat', 'boat-shaft-geometry', "boat shaft geometry {'shaft_axis': inf, 'drawn_fraction_vs_v6': 0.7090000001234935}"]
+probe after ALL PASS
+builder-probe-rc 0
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/work/rev-u3-compare-episode-axis/probe.py", line 164, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/work/rev-u3-compare-episode-axis/probe.py", line 67, in main
+    gh, gmw0, rh, rmw0 = setup()
+                         ^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/work/rev-u3-compare-episode-axis/probe.py", line 39, in setup
+    gh, gmw = load('gen')
+              ^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/work/rev-u3-compare-episode-axis/probe.py", line 30, in load
+    h = json.load(open(os.path.join(SRC, label + '.json')))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/hatch/workspace/projects/unit3-build/dump-gen-c05/gen.json'
+own-probe-rc 1

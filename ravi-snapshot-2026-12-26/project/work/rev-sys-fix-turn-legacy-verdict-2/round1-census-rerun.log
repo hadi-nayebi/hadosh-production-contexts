@@ -1,0 +1,4 @@
+reviewed_by shapes: {'str:review': 442, 'str:None': 1}
+legacy-marker jobs: ['U3-DUMP-EXTRAS-2-FIN', 'DAILY-U3-C1-JOINED', 'REV-LEGACY-U3-NO-METHOD-VERDICT', 'SYS-FIX-TURN-LEGACY-VERDICT', 'REV-SYS-FIX-TURN-LEGACY-VERDICT', 'SYS-FIX-TURN-LEGACY-VERDICT-2', 'REV-SYS-FIX-TURN-LEGACY-VERDICT-2']
+window 05:39-07:39 Dec 26: fix_turn_med_min=None fix_n=0 fix_turn_excluded=['RD-AUDIO']
+Throughput (05:39-07:39): 23 video jobs done (11.5/h), lead time median 5.1 min, fix turnaround - min; fix-turn excluded (backfill/missing reviewer): RD-AUDIO; focus→render U1 99 min, U2 684 min (Unit 1 baseline 97); awaiting review 1; defects caught before Hadi 2 vs by Hadi 0 (+0 untagged, unknown); rework 0; first-round right-way 13/13 (100%); system work 278 job-min. Verdict: insufficient.

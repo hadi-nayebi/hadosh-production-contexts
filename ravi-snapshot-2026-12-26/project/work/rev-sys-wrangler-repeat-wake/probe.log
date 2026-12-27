@@ -1,0 +1,26 @@
+PASS finished while live: no wake, not yet remembered
+PASS then idle wakes once
+PASS live interval after wake: no repeat
+PASS routine summary already_woken
+PASS touch-only manifest (same bytes) does not re-wake
+PASS redraw new bytes same mtime wakes again
+PASS redraw wakes only once across live
+PASS malformed woken str wakes once no crash
+PASS malformed woken dict wakes once no crash
+PASS malformed woken list wakes once no crash
+PASS malformed woken int wakes once no crash
+PASS malformed woken NoneType wakes once no crash
+PASS malformed woken bool wakes once no crash
+PASS exact tag suppresses; dupes deduped, other kept
+PASS truncated-sha tag does not suppress
+PASS legacy adopted while live, idle after does not wake
+PASS stale legacy does not suppress
+PASS malformed active dict no crash
+PASS malformed active str no crash
+PASS malformed active int no crash
+PASS malformed active NoneType no crash
+PASS checks-failed wakes as checks_failed not finished
+PASS checks then PASS same manifest wakes finished
+PASS order names ready Blender job
+PASS no ready job: idle slot named not a fault
+FAILURES none

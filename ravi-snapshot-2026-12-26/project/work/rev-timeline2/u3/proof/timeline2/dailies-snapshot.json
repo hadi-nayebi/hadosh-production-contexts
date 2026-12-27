@@ -1,0 +1,47 @@
+{
+ "note": "Things Hadi could watch (dailies). Ravi appends {t,when,what,path} on every delivery of a watchable preview/video. Times EST.",
+ "items": [
+  {
+   "t": 1798180500.0,
+   "when": "2026-12-25T01:35-05:00",
+   "what": "Unit 1 letter proof sheet",
+   "path": "files/unit1-proof/letters-old-fix1-gen.png"
+  },
+  {
+   "t": 1798182356.5232854,
+   "when": "2026-12-25T02:06-05:00",
+   "what": "Unit 1 GEN preview frames 1-156 (opening 5.2 s)",
+   "path": "files/unit1-proof/unit1-gen-preview-f1-156.mp4"
+  },
+  {
+   "t": 1798185724.5421863,
+   "when": "2026-12-25T03:03-05:00",
+   "what": "Unit 1 GEN preview frames 157-531 (5.2-17.7 s, with sound)",
+   "path": "files/unit1-proof/unit1-gen-preview-f157-531.mp4"
+  },
+  {
+   "t": 1798189268.6640873,
+   "when": "2026-12-25T04:01-05:00",
+   "what": "Unit 1 GEN preview frames 532-1100 (17.7-36.7 s, with sound)",
+   "path": "files/unit1-proof/unit1-gen-preview-f532-1100.mp4"
+  },
+  {
+   "t": 1798192174.2657006,
+   "when": "2026-12-25T04:49-05:00",
+   "what": "Unit 1 GEN final + joined Units 1-2 GEN",
+   "path": "your_files/unit1-gen/Unit-01-GEN.mp4 + Units-01-02-GEN.mp4"
+  },
+  {
+   "t": 1798233720.0,
+   "when": "2026-12-25T16:22-05:00",
+   "what": "Unit 2 GEN preview (15 fps on twos, odd frames, full audio) + joined Units 1-2 preview",
+   "path": "your_files/unit2-gen/Unit-02-GEN-preview.mp4 + your_files/unit2-gen/Units-01-02-GEN-preview.mp4"
+  },
+  {
+   "t": 1798236600.0,
+   "when": "2026-12-25T17:10-05:00",
+   "what": "Draft-size contact sheet (six sizes, Unit 2 frame 1690), proof sheet",
+   "path": "your_files/drafts/draft-size-contact-sheet.png"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+PASS boundary under=3 note=False 
+PASS boundary under=4 note=True 
+PASS awaiting4+under4 
+PASS gate awaiting-only 
+PASS hostile reg list 
+PASS hostile reg list count None 
+PASS hostile reg str 
+PASS hostile reg str count None 
+PASS hostile entry None 
+PASS hostile entry None count None 
+PASS hostile entry list 
+PASS hostile entry list count None 
+PASS hostile jobs tuple 
+PASS hostile jobs tuple count None 
+PASS panel malformed None 
+PASS panel empty reg None (fail-closed, pre-existing) 
+PASS diag boundary under=3 
+PASS diag boundary under=4 
+PASS live total==wip_jobs 
+PASS live cap None + decision 
+live {'in_progress': 6, 'awaiting_review': 0, 'under_review': 2, 'waiting_blender': 0} review_column 2 total_started 8
+ALL PASS plants

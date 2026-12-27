@@ -1,0 +1,37 @@
+{
+ "job": "U3-GATE-SPEC",
+ "verdict": "PASS",
+ "rows": [
+  {
+   "code": "G0",
+   "ok": true,
+   "msg": "provenance: depsgraph, nothing unevaluated, 946 frames x 1607 keys"
+  },
+  {
+   "code": "G8",
+   "ok": true,
+   "msg": "Origin grid | Grid \u2022 size and history upright on 886 drawn frames: worst signed axis error 0.0000 deg (limit 0.1), min det 1.000, worst XY scale ratio 1.0000"
+  },
+  {
+   "code": "G9",
+   "ok": true,
+   "msg": "hub [0.1, -0.58, 0.1442]; judged grid origin 886 f, galleon tail 813 f, yacht tail 795 f, runabout tail 777 f, canoe tail 299 f, kayak tail 290 f; all within 0.0001 u"
+  },
+  {
+   "code": "G10",
+   "ok": true,
+   "msg": "grid present while subject f1303-2188 (window f104-4084 from spec appear 98 + alpha rise 6, leave 4108 - exit 24): alpha>=0.9 scale>=0.8488; every frame"
+  },
+  {
+   "code": "G11",
+   "ok": true,
+   "msg": "no Rim card drawn in f1303-2188: no card subject in this chunk range"
+  },
+  {
+   "code": "FONT",
+   "ok": true,
+   "msg": "desk words omitted by spec; dump carries no desk-word objects, no desk_words library"
+  }
+ ],
+ "flags": []
+}

@@ -1,0 +1,70 @@
+PASS scheduled->running unstamped refused
+PASS scheduled->code-done unstamped refused
+PASS scheduled->done unstamped refused
+PASS held->running unstamped refused
+PASS held->code-done unstamped refused
+PASS held->done unstamped refused
+PASS waiting_blender_admission->running unstamped refused
+PASS waiting_blender_admission->code-done unstamped refused
+PASS waiting_blender_admission->done unstamped refused
+PASS superseded->running unstamped refused
+PASS superseded->code-done unstamped refused
+PASS superseded->done unstamped refused
+PASS legacy running->code-done unstamped refused
+PASS legacy code-done->done unstamped refused
+PASS legacy running->done unstamped refused
+PASS legacy done->running unstamped refused
+PASS scheduled->running stamped admitted
+PASS held->running stamped admitted
+PASS waiting_blender_admission->running stamped admitted
+PASS superseded->running stamped admitted
+PASS running->running stamped admitted
+PASS new running unstamped refused
+PASS new done stamped admitted
+PASS new scheduled unstamped admitted
+PASS started only refused, kind named
+PASS kind only refused, started named
+PASS legacy started spelling admitted
+PASS garbage started_at shadows valid started refused
+PASS empty started_at falls to started admitted
+PASS started_at bool True refused
+PASS started_at int 0 refused
+PASS started_at int -5 refused
+PASS started_at float nan refused
+PASS started_at float inf refused
+PASS started_at int 10000000000000000000 refused
+PASS started_at list ['2026-12-26T04:00:0 refused
+PASS started_at dict {'t': '2026-12-26T04 refused
+PASS started_at str 1990-01-01T00:00:00- refused
+PASS started_at str 2999-01-01T00:00:00- refused
+PASS started_at str next tuesday refused
+PASS kind 'banana' gate refused
+PASS kind 'banana' validate refused
+PASS kind 'Video' gate refused
+PASS kind 'Video' validate refused
+PASS kind ' video' gate refused
+PASS kind ' video' validate refused
+PASS kind ['video'] gate refused
+PASS kind ['video'] validate refused
+PASS kind {'k': 1} gate refused
+PASS kind {'k': 1} validate refused
+PASS kind True gate refused
+PASS kind True validate refused
+PASS kind None gate refused
+PASS kind None validate refused
+PASS kind 1 gate refused
+PASS kind 1 validate refused
+PASS delete kind same status refused
+PASS delete started same status refused
+PASS corrupt started same status refused
+PASS unrelated edit stamped admitted
+PASS legacy done notes edit admitted
+PASS legacy done -> superseded admitted
+PASS started_at rewrite to other valid admitted (design)
+PASS kind flip video->system admitted (design)
+PASS update unstamped running refused
+PASS refused update wrote nothing
+PASS update stamped running admitted
+PASS live running/code-done fully stamped
+
+68 PASS, 0 FAIL

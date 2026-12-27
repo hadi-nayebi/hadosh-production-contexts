@@ -1,0 +1,19 @@
+cpulock: normal waited 8.5s
+PASS honest live c04 19B+5C admits -> u3 c04: unit-gate FAIL (G11) delivered for Hadi judgment: 19 class B + 5 class C pairs classified by U3-CARD-CLEARANCE-C4, reviewed by REV-U3-CARD-CLEARANCE-C4;
+PASS missing pair refuses -> unclassified pair Rim | houseboat vs Map pin | canoe (failing)
+PASS invented pair refuses -> classified pair Rim | invented vs Map pin | kayak is not a pair the gate reports
+PASS class A refuses -> classification pair Rim | houseboat vs Map pin | canoe is class A: only B/C deliver for judgment
+PASS class D refuses -> classification pair Rim | houseboat vs Map pin | canoe is class D: only B/C deliver for judgment
+PASS class b refuses -> classification pair Rim | houseboat vs Map pin | canoe class 'b' not in A/B/C/D
+PASS wrong chunk refuses -> classification record names 'u3' 'c03', not u3 c04 (record for another chunk)
+PASS stale manifest binding refuses -> classification record belongs to an older draft of this chunk - reclassify
+PASS judgment not pending-hadi refuses -> classification judgment 'accepted' != pending-hadi (a classified FAIL delivers only for Hadi to judge)
+PASS gate edited after classification refuses -> gate script unit3-build/gate_u3_gen.py edited after classification - reclassify
+PASS overlap as C refuses -> pair Rim | houseboat vs Map pin | canoe overlaps (pixel overlap) but class C, not B
+PASS flagged as B refuses -> pair Rim | houseboat vs Head | canoe is clearance-only (flagged) but class B, not C
+PASS pairs dict refuses -> classification pairs {'a': 1} is not a non-empty list
+PASS class list refuses -> classification pair Rim | houseboat vs Map pin | canoe class ['B'] not in A/B/C/D
+PASS empty reason refuses -> classification pair Rim | houseboat vs Map pin | canoe has no reason
+PASS duplicate pair refuses -> classification pair Rim | houseboat vs Map pin | canoe listed twice
+INFO settled-tight(3px) failing as C -> ADMITTED
+PROBE 16/16 PASS 

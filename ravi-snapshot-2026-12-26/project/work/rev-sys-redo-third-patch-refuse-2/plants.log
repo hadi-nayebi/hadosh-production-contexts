@@ -1,0 +1,11 @@
+padded superseded_by " Y " -> capped ['X'] closure None
+status Superseded capital -> capped ['X'] closure None
+successor verdict Right Way capital -> capped [] closure successor-right-way:Y
+successor status Done capital -> capped ['X'] closure None
+decision + superseded_by own earlier round X -> capped [] closure decision+superseded:X
+decision + superseded_by review-of-other REV-X -> capped [] closure decision+superseded:REV-X
+decision + superseded_by unrelated scheduled -> capped [] closure decision+superseded:Y
+no decision + superseded_by unrelated done right-way, no back-pointer -> capped [] closure successor-right-way:Y
+successor X-REDESIGN lowercase redesign suffix -> capped [] closure successor-right-way:X-redesign
+decision dict removed_cause padded short -> capped ['X'] closure None
+launch held in decision+superseded closed chain -> problems 1

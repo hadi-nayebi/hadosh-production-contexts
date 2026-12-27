@@ -1,0 +1,11 @@
+refused (bool mpi entry): arrows.arrow_children[0]: mpi must be a finite 4x4 matrix, got [[True, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 
+refused (string mpi): arrows.arrow_children[0]: mpi must be a finite 4x4 matrix, got 'identity'
+refused (3-row mpi): arrows.arrow_children[0]: mpi must be a finite 4x4 matrix, got [[1, 0, 0, 0], [1, 0, 0, 0], [1, 0, 0, 0]]
+refused (sheared mpi): arrows.arrow_children[0]: mpi basis must be orthonormal with det > 0 (norms [1.0, 1.118033988749895, 1.0], det 1); a pop
+refused (non-string object): arrows.arrow_children[0]: object must be a non-empty name, got 123
+refused (list arrow): unhashable type: 'list'
+accepted (short reason x): prose quality only
+refused (bad last row): arrows.arrow_children[0]: mpi last row must be [0, 0, 0, 1], got [0, 0, 0, 2]
+refused (null entry): arrows.arrow_children[0]: entry is not a dict
+refused (shaft not root parent): arrows.arrow_children[0]: parent 'Shaft | speedboat' != built root 'Vector | speedboat' of arrow 'speedboat'
+PLANTS ALL PASS

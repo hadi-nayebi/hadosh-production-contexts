@@ -1,0 +1,110 @@
+PASS register fam=1 ratio=<1 cand=stale-half -> accept
+PASS register fam=1 ratio=<1 cand=stale -> accept
+PASS register fam=1 ratio=<1 cand=rebased -> accept
+PASS register fam=1 ratio=<1 cand=reason -> accept
+PASS register fam=1 ratio=1-1.5 cand=stale-half -> accept
+PASS register fam=1 ratio=1-1.5 cand=stale -> accept
+PASS register fam=1 ratio=1-1.5 cand=rebased -> accept
+PASS register fam=1 ratio=1-1.5 cand=reason -> accept
+PASS register fam=1 ratio==1.5 cand=stale-half -> accept
+PASS register fam=1 ratio==1.5 cand=stale -> accept
+PASS register fam=1 ratio==1.5 cand=rebased -> accept
+PASS register fam=1 ratio==1.5 cand=reason -> accept
+PASS register fam=1 ratio=>1.5 cand=stale-half -> accept
+PASS register fam=1 ratio=>1.5 cand=stale -> accept
+PASS register fam=1 ratio=>1.5 cand=rebased -> accept
+PASS register fam=1 ratio=>1.5 cand=reason -> accept
+PASS register fam=2 ratio=<1 cand=stale-half -> accept
+PASS register fam=2 ratio=<1 cand=stale -> accept
+PASS register fam=2 ratio=<1 cand=rebased -> accept
+PASS register fam=2 ratio=<1 cand=reason -> accept
+PASS register fam=2 ratio=1-1.5 cand=stale-half -> accept
+PASS register fam=2 ratio=1-1.5 cand=stale -> accept
+PASS register fam=2 ratio=1-1.5 cand=rebased -> accept
+PASS register fam=2 ratio=1-1.5 cand=reason -> accept
+PASS register fam=2 ratio==1.5 cand=stale-half -> accept
+PASS register fam=2 ratio==1.5 cand=stale -> accept
+PASS register fam=2 ratio==1.5 cand=rebased -> accept
+PASS register fam=2 ratio==1.5 cand=reason -> accept
+PASS register fam=2 ratio=>1.5 cand=stale-half -> refuse
+PASS register fam=2 ratio=>1.5 cand=stale -> refuse
+PASS register fam=2 ratio=>1.5 cand=rebased -> accept
+PASS register fam=2 ratio=>1.5 cand=reason -> accept
+PASS register fam=3 ratio=<1 cand=stale-half -> accept
+PASS register fam=3 ratio=<1 cand=stale -> accept
+PASS register fam=3 ratio=<1 cand=rebased -> accept
+PASS register fam=3 ratio=<1 cand=reason -> accept
+PASS register fam=3 ratio=1-1.5 cand=stale-half -> accept
+PASS register fam=3 ratio=1-1.5 cand=stale -> accept
+PASS register fam=3 ratio=1-1.5 cand=rebased -> accept
+PASS register fam=3 ratio=1-1.5 cand=reason -> accept
+PASS register fam=3 ratio==1.5 cand=stale-half -> accept
+PASS register fam=3 ratio==1.5 cand=stale -> accept
+PASS register fam=3 ratio==1.5 cand=rebased -> accept
+PASS register fam=3 ratio==1.5 cand=reason -> accept
+PASS register fam=3 ratio=>1.5 cand=stale-half -> refuse
+PASS register fam=3 ratio=>1.5 cand=stale -> refuse
+PASS register fam=3 ratio=>1.5 cand=rebased -> accept
+PASS register fam=3 ratio=>1.5 cand=reason -> accept
+enumeration cells: 48
+PASS grandfathered unrelated edit passes
+PASS grandfathered launch to running refuses
+PASS grandfathered to waiting_blender_admission refuses
+PASS grandfathered park to held passes
+PASS held stale release to scheduled refuses
+PASS grandfathered est raise still stale passes
+PASS grandfathered est lower refuses
+PASS grandfathered rebase passes
+PASS grandfathered reason recorded passes
+PASS reason removed refuses
+PASS est lowered from rebased to stale refuses
+PASS register stale held refuses
+PASS register stale running refuses
+PASS register stale code-done refuses
+PASS register stale done history passes
+PASS register stale superseded passes
+PASS sibling finishes, candidate untouched passes
+PASS sibling finishes + new stale sibling refuses
+PASS last sibling within ratio clears gate
+PASS later unmeasurable sibling keeps trigger
+PASS superseded sibling is no trigger
+PASS sibling est unreadable is no trigger
+PASS family U3-REBIND-C01-BEAD vs U3-REBIND-C3-BEAD same=True
+PASS family U3-REBIND-C1-BEAD vs U3-REBIND-C03-BEAD same=True
+PASS family DAILY-U3-C1 vs DAILY-U3-C2 same=True
+PASS family SYS-FOO vs SYS-FOO-2 same=True
+PASS family SYS-FOO-2 vs SYS-FOO-3 same=True
+PASS family U3-REBIND-C01-BEAD vs REV-U3-REBIND-C03-BEAD same=False
+PASS family U3-REBIND-C01-BEAD vs U4-REBIND-C03-BEAD same=False
+PASS family OPS-RULES-0155 vs OPS-RULES-0156 same=False
+PASS family U1-ARC-123 vs U1-ARC-124 same=False
+PASS family X-C123-Y vs X-C124-Y same=False
+PASS family DAILY-U3-C6-CHUNK vs DAILY-U3-C5 same=False
+PASS hostile est True -> other gate
+PASS hostile est NaN -> other gate
+PASS hostile est inf -> other gate
+PASS hostile est string -> other gate
+PASS hostile est zero -> other gate
+PASS hostile est negative -> other gate
+PASS hostile est huge -> other gate
+PASS hostile reason list -> named
+PASS hostile reason short -> named
+PASS hostile reason dict -> named
+PASS hostile reason blank -> named
+PASS hostile sibling finish garbage -> no trigger, no crash
+PASS hostile sibling finish bool -> no trigger, no crash
+PASS hostile sibling finish before start -> no trigger, no crash
+PASS hostile sibling start missing -> no trigger, no crash
+PASS epoch + epoch-string sibling times still trigger
+PASS predicate survives non-dict rows / bad ids
+PASS check names scheduled+held stale only
+live named: []
+PASS live register validates (history-safe)
+catalogue: {'missing_vs_empty': 15, 'declared_evidence_skipped': 0, 'duplicate_keep_last': 0, 'bool_fraction_as_int': 2, 'nonfinite_value': 3, 'one_side_only': 0, 'proof_not_content_bound': 3, 'enum_and_spelling': 10, 'set_equality_both_ways': 4, 'identity_swap_count_preserving': 0, 'boundary_and_span': 0, 'malformed_mixed_entries': 0, 'timestamp_value': 0, 'matrix_improper': 0, 'tolerance_perturbation': 2, 'wrong_container': 0, 'extent_vs_origin': 0}
+PASS known-bad catalogue: every shape fails or is named
+
+ALL PASS
+
+real	0m0.569s
+user	0m0.388s
+sys	0m0.044s

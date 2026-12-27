@@ -1,0 +1,26 @@
+cpulock: normal waited 11.6s
+gen-axis-nan rc 1 FAIL fails 21 [3300, 'Shaft | speedboat', 'non-finite', 'gen matrix/colour non-finite on 10 drawn frame(s)']
+ref-axis-nan rc 1 FAIL fails 21 [3300, 'Shaft | speedboat', 'non-finite', 'ref matrix/colour non-finite on 10 drawn frame(s)']
+gen-axis-zero rc 1 FAIL fails 20 [3300, 'Shaft | speedboat', 'boat-shaft-geometry', "boat shaft geometry {'shaft_axis': inf, 'drawn_fraction_vs_v6': 0.7090000029547442}"]
+partial-turn rc 1 FAIL fails 20 [3300, 'Shaft | speedboat', 'boat-shaft-geometry', "boat shaft geometry {'shaft_axis': 0.16758457373390634}"]
+both-wrong-together rc 1 FAIL fails 20 [3300, 'Shaft | speedboat', 'boat-shaft-geometry', "boat shaft geometry {'shaft_axis': 0.30792924871993566}"]
+base-at-story-end rc 1 FAIL fails 10 [3300, 'Arrowhead.013', 'head-geometry', "boat head geometry {'base_at_shaft_end': 0.24908740617690228}"]
+axis-reversed rc 1 FAIL fails 20 [3300, 'Shaft | speedboat', 'boat-shaft-geometry', "boat shaft geometry {'shaft_axis': 1.749239458211079}"]
+ref-shaft-missing rc 1 FAIL fails 575 [2919, 'Shaft | speedboatX', 'missing-in-gen', 'Shaft | speedboatX']
+gen-axis-nan FAIL-by-name
+ref-axis-nan FAIL-by-name
+gen-axis-zero FAIL-by-name
+partial-turn FAIL-by-name
+both-wrong-together FAIL-by-name
+base-at-story-end FAIL-by-name
+axis-reversed FAIL-by-name
+ref-shaft-missing FAIL-by-name
+gen-axis-zero names shaft_axis True
+partial-turn names shaft_axis True
+partial-turn names head_axis True
+both-wrong-together names shaft_axis True
+both-wrong-together names head_axis True
+base-at-story-end names base_at_shaft_end True
+axis-reversed names shaft_axis True
+ref-shaft-missing text: [2919, 'Shaft | speedboatX', 'missing-in-gen', 'Shaft | speedboatX'] [2919, 'Arrowhead.013', 'head-geometry', "v6 boat shaft 'Shaft | speedboat' missing"] [2920, 'Arrowhead.013', 'head-geometry', "v6 boat shaft 'Shaft | speedboat' missing"] [2921, 'Arrowhead.013', 'head-geometry', "v6 boat shaft 'Sh
+own probe ALL PASS

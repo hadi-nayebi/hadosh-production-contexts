@@ -1,0 +1,22 @@
+PASS plant verdict '  RIGHT WAY  ' fix_n=1 exp=1 excl=[]
+PASS plant verdict 'rightway' fix_n=1 exp=1 excl=[]
+PASS plant verdict 'rightly done' fix_n=1 exp=1 excl=[]
+PASS plant verdict 'Shortcut - evidence right' fix_n=0 exp=0 excl=[]
+PASS plant verdict 'mixed right way only' fix_n=0 exp=0 excl=[]
+PASS plant verdict 'wrong, right later' fix_n=0 exp=0 excl=[]
+PASS plant verdict 'notright way' fix_n=0 exp=0 excl=[]
+PASS plant verdict 'xright way' fix_n=0 exp=0 excl=[]
+PASS plant verdict nan fix_n=0 exp=0 excl=[]
+PASS plant verdict b'right way' fix_n=0 exp=0 excl=[]
+PASS plant verdict {'right way': 1} fix_n=0 exp=0 excl=[]
+PASS plant verdict [['right way']] fix_n=0 exp=0 excl=[]
+PASS plant verdict 0 fix_n=0 exp=0 excl=[]
+PASS plant verdict False fix_n=0 exp=0 excl=[]
+PASS right+legacy excluded+named 0 ['FIX-X']
+PASS right+24h1s excluded+named 0 ['FIX-X']
+PASS right+exactly24h counted n=1
+INFO method_verdict types {'str': 852}
+INFO starts-right+contains-shortcut 0 []
+INFO class-None verdicts [('DASH-METHOD', 'pro'), ('AUDIT-CONSISTENCY', 'n/a (audit)'), ('REV-PRO-SCORECARD', 'n/a (scorecard review)'), ('REV-U2-STRIP', 'mixed (per job)'), ('U3-DUMP-EXTRAS-2-FIN', 'not reviewed - legacy, evidence does not survive'), ('DAILY-U3-C1-JOINED', 'not reviewed - legacy, evidence does not survive')]
+INFO right-prefix first tokens {'right': 542, 'right-way': 4}
+ALL PASS

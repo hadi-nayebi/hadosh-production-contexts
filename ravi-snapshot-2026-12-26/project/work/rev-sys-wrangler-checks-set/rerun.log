@@ -1,0 +1,42 @@
+PASS full set PASS: checks_pass, draft_finished
+PASS only draft-frames PASS: not checks_pass, no draft_finished
+PASS only draft-frames PASS: checks_failed names missing compare+gate
+PASS missing draft-frames: checks_failed naming it, never finished
+PASS missing every-frame-compare: checks_failed naming it, never finished
+PASS missing unit-gate: checks_failed naming it, never finished
+PASS suffixed compare only: missing every-frame-compare named
+PASS full set + extra PASS (live c02 shape): finished
+PASS full set + extra FAIL: not checks_pass, named
+PASS hostile empty checks dict: not checks_pass, no crash, never finished
+PASS hostile verdict list: not checks_pass, no crash, never finished
+PASS hostile verdict bool: not checks_pass, no crash, never finished
+PASS hostile check entry not dict: not checks_pass, no crash, never finished
+PASS hostile checks not dict: not checks_pass, no crash, never finished
+PASS no film-checks.json: not checks_pass, checks_failed
+FAILURES none
+rc=0
+PASS grid counts c01/c02/c03 = 281/154/296
+PASS finished draft + idle slot wakes by name (02:36 known-bad)
+PASS parked final stays silent queued_for_final
+PASS summary finished 296/296
+PASS finished draft + Blender busy: no wake
+PASS drawing + live: running, no wake
+PASS drawing + idle but fresh frames: no wake yet
+PASS half-drawn + idle + stale wakes
+PASS complete + checks FAIL named, never finished
+PASS complete + no checks recorded named, never finished
+PASS partial checks (only draft-frames) named missing, never finished
+PASS partial checks (no unit-gate) named missing, never finished
+PASS partial checks (suffixed compare only) named missing, never finished
+PASS full set + extra PASS (live c02 shape) finishes
+PASS garbage manifest refuses by name
+PASS wrongtype manifest refuses by name
+PASS mismatch manifest refuses by name
+PASS newest manifest wins (redraw c03 over finished c02)
+PASS no draft tree: silent, state none
+PASS missing draft root: state none, no crash
+FAILURES none
+rc=0
+PASS auditor: wakes on new (A) and newly recurring (B ×2); silent on C ×3 and notes
+
+246/246 PASS

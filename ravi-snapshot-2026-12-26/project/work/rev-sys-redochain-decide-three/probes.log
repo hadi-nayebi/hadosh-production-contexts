@@ -1,0 +1,11 @@
+decision-like keys {'rescope_decision': 28, 'decision': 6, 'admission_decision': 1, 'rescope': 2, 'rescope_note': 2, 'rescope_needed': 4, 'verdict_after_rescope': 2, 'proposed_rescope': 1, 'redesign_of': 2, 'decision_ravi': 1, 'redesign_decision': 1}
+count_outside 21 {'decision': 6, 'admission_decision': 1, 'rescope': 2, 'rescope_note': 2, 'rescope_needed': 4, 'verdict_after_rescope': 2, 'proposed_rescope': 1, 'redesign_of': 2, 'decision_ravi': 1}
+closure_decision string decision_ok False
+rescopeDecision camel decision_ok False
+dict cause-only decision_ok False
+dict decision int decision_ok False
+dict removed_cause only decision_ok True
+CHUNK-MAP-3 held decision_ok True
+RQ-FLAMENCO-TRIAL-3 held decision_ok True
+SKILL-CHECKS-IN-SKILLS-2 done decision_ok True
+capped []

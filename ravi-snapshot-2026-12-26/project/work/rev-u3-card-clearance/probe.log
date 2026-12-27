@@ -1,0 +1,26 @@
+cpulock: normal waited 42.5s
+PASS unit3-build/dump-gen GEN 0 boat cards boats=12 slip=(842, 1, 842)
+PASS unit3-build/dump-gen-c02 GEN 0 boat cards boats=12 slip=(518, 813, 1330)
+PASS unit3-build/dump-gen-c03 GEN 0 boat cards boats=12 slip=(946, 1273, 2218)
+PASS v6 12 boat cards, 18898 frames, first f2471, last-first f2563, all to 4084 total=18898 first=2471 last_first=2563
+  GEN Shaft | canoe: drawn 329 f, origin max off hub 1.699e-08 u, basis col norms max [0.7926, 1.0, 1.0]
+  GEN Shaft | galleon: drawn 843 f, origin max off hub 1.699e-08 u, basis col norms max [1.2019, 1.0, 1.0]
+  GEN Shaft | kayak: drawn 320 f, origin max off hub 1.699e-08 u, basis col norms max [0.7926, 1.0, 1.0]
+  GEN Shaft | runabout: drawn 807 f, origin max off hub 1.699e-08 u, basis col norms max [1.0242, 1.0, 1.0]
+  GEN Shaft | yacht: drawn 825 f, origin max off hub 1.699e-08 u, basis col norms max [1.1857, 1.0, 1.0]
+PASS GEN c03 every shaft origin == hub (tail at origin)
+  v6 Shaft | canoe: drawn 2195 f, origin max off hub 0.4599 u, basis col norms max [1.0, 1.0, 0.919]
+  v6 Shaft | carrack: drawn 1555 f, origin max off hub 0.5136 u, basis col norms max [1.0, 1.0, 1.0263]
+  v6 Shaft | coracle: drawn 1585 f, origin max off hub 0.4840 u, basis col norms max [1.0, 1.0, 0.9672]
+  v6 Shaft | galleon: drawn 2709 f, origin max off hub 0.6778 u, basis col norms max [1.0, 1.0, 1.3549]
+  v6 Shaft | houseboat: drawn 1535 f, origin max off hub 0.3551 u, basis col norms max [1.0, 1.0, 0.709]
+  v6 Shaft | hovercraft: drawn 1545 f, origin max off hub 0.6698 u, basis col norms max [1.0, 1.0, 1.339]
+  v6 Shaft | kayak: drawn 2186 f, origin max off hub 0.4599 u, basis col norms max [1.0, 1.0, 0.919]
+  v6 Shaft | longship: drawn 1575 f, origin max off hub 0.3904 u, basis col norms max [1.0, 1.0, 0.7797]
+  v6 Shaft | runabout: drawn 2673 f, origin max off hub 0.5890 u, basis col norms max [1.0, 1.0, 1.1772]
+  v6 Shaft | speedboat: drawn 1525 f, origin max off hub 0.4237 u, basis col norms max [1.0, 1.0, 0.8464]
+  v6 Shaft | trireme: drawn 1565 f, origin max off hub 0.4096 u, basis col norms max [1.0, 1.0, 0.8182]
+  v6 Shaft | yacht: drawn 2691 f, origin max off hub 0.6697 u, basis col norms max [1.0, 1.0, 1.3387]
+PASS census unit3-build/no-such-dump/gen refuses by name refused: dump header missing: unit3-build/no-such-dump/gen.json
+PASS census unit3-build/dump-gen/nope refuses by name refused: dump header missing: unit3-build/dump-gen/nope.json
+FAILURES none

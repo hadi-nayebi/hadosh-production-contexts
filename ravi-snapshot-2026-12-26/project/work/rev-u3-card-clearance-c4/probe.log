@@ -1,0 +1,612 @@
+cpulock: normal waited 65.8s
+== gen: 24 hit pairs (overlap or gap<8px) ==
+Rim | houseboat (first drawn f2553) vs Map pin | canoe
+  overlap frames: f2564
+  tight(<8px, no overlap) frames: none
+  worst moving: -20.0 px at f2564, card speed 66.2 px/f
+  worst settled: 231.6 px at f2574, card speed 0.00 px/f
+Rim | houseboat (first drawn f2553) vs Map pin | coracle
+  overlap frames: f2565
+  tight(<8px, no overlap) frames: none
+  worst moving: -9.5 px at f2565, card speed 70.5 px/f
+  worst settled: 180.0 px at f2574, card speed 0.00 px/f
+Rim | houseboat (first drawn f2553) vs Map pin | kayak
+  overlap frames: f2564
+  tight(<8px, no overlap) frames: none
+  worst moving: -12.9 px at f2564, card speed 66.2 px/f
+  worst settled: 252.0 px at f2574, card speed 0.00 px/f
+Rim | houseboat (first drawn f2553) vs Head | canoe
+  overlap frames: none
+  tight(<8px, no overlap) frames: f2564-2565
+  worst moving: 1.2 px at f2564, card speed 66.2 px/f
+  worst settled: 212.0 px at f2574, card speed 0.00 px/f
+Rim | houseboat (first drawn f2553) vs Head | coracle
+  overlap frames: f2565
+  tight(<8px, no overlap) frames: none
+  worst moving: -3.5 px at f2565, card speed 70.5 px/f
+  worst settled: 161.4 px at f2574, card speed 0.00 px/f
+Rim | hovercraft (first drawn f2543) vs Map pin | canoe
+  overlap frames: f2552
+  tight(<8px, no overlap) frames: none
+  worst moving: -3.0 px at f2552, card speed 86.3 px/f
+  worst settled: 338.9 px at f2543, card speed 0.00 px/f
+Rim | hovercraft (first drawn f2543) vs Map pin | kayak
+  overlap frames: f2552
+  tight(<8px, no overlap) frames: none
+  worst moving: -24.6 px at f2552, card speed 86.3 px/f
+  worst settled: 356.0 px at f2543, card speed 0.00 px/f
+Rim | hovercraft (first drawn f2543) vs Map pin | longship
+  overlap frames: f2551-2552
+  tight(<8px, no overlap) frames: none
+  worst moving: -12.3 px at f2551, card speed 79.5 px/f
+  worst settled: 442.1 px at f2543, card speed 0.00 px/f
+Rim | hovercraft (first drawn f2543) vs Map pin | yacht
+  overlap frames: none
+  tight(<8px, no overlap) frames: f2557
+  worst moving: 1.2 px at f2557, card speed 82.8 px/f
+  worst settled: 97.2 px at f2564, card speed 0.00 px/f
+Rim | hovercraft (first drawn f2543) vs Head | yacht
+  overlap frames: f2556
+  tight(<8px, no overlap) frames: none
+  worst moving: -15.5 px at f2556, card speed 88.2 px/f
+  worst settled: 123.9 px at f2564, card speed 0.00 px/f
+Rim | hovercraft (first drawn f2543) vs Head | kayak
+  overlap frames: f2552
+  tight(<8px, no overlap) frames: none
+  worst moving: -1.9 px at f2552, card speed 86.3 px/f
+  worst settled: 392.5 px at f2543, card speed 0.00 px/f
+Rim | hovercraft (first drawn f2543) vs Head | longship
+  overlap frames: f2552
+  tight(<8px, no overlap) frames: f2553
+  worst moving: -13.5 px at f2552, card speed 86.3 px/f
+  worst settled: 465.3 px at f2543, card speed 0.00 px/f
+Rim | hovercraft (first drawn f2543) vs Head | trireme
+  overlap frames: none
+  tight(<8px, no overlap) frames: f2552
+  worst moving: 0.7 px at f2552, card speed 86.3 px/f
+  worst settled: 412.5 px at f2564, card speed 0.00 px/f
+Rim | hovercraft (first drawn f2543) vs Head | hovercraft
+  overlap frames: f2557
+  tight(<8px, no overlap) frames: none
+  worst moving: -0.3 px at f2557, card speed 82.8 px/f
+  worst settled: 101.3 px at f2564, card speed 0.00 px/f
+Rim | speedboat (first drawn f2563) vs Map pin | hovercraft
+  overlap frames: f2583-2584
+  tight(<8px, no overlap) frames: f2578, f2581-2582, f2585-2586
+  worst moving: -2.4 px at f2583, card speed 2.7 px/f
+  worst settled: -2.4 px at f2584, card speed 0.00 px/f
+Rim | speedboat (first drawn f2563) vs Map pin | kayak
+  overlap frames: f2573
+  tight(<8px, no overlap) frames: none
+  worst moving: -3.6 px at f2573, card speed 73.5 px/f
+  worst settled: 284.0 px at f2563, card speed 0.00 px/f
+Rim | speedboat (first drawn f2563) vs Map pin | longship
+  overlap frames: f2572-2573
+  tight(<8px, no overlap) frames: none
+  worst moving: -12.2 px at f2573, card speed 73.5 px/f
+  worst settled: 366.7 px at f2563, card speed 0.00 px/f
+Rim | speedboat (first drawn f2563) vs Head | yacht
+  overlap frames: f2577
+  tight(<8px, no overlap) frames: none
+  worst moving: -4.6 px at f2577, card speed 74.8 px/f
+  worst settled: 54.7 px at f2584, card speed 0.00 px/f
+Rim | speedboat (first drawn f2563) vs Head | kayak
+  overlap frames: none
+  tight(<8px, no overlap) frames: f2573
+  worst moving: 5.6 px at f2573, card speed 73.5 px/f
+  worst settled: 322.7 px at f2563, card speed 0.00 px/f
+Rim | speedboat (first drawn f2563) vs Head | longship
+  overlap frames: f2573
+  tight(<8px, no overlap) frames: f2574
+  worst moving: -6.1 px at f2573, card speed 73.5 px/f
+  worst settled: 339.8 px at f2584, card speed 0.00 px/f
+Rim | speedboat (first drawn f2563) vs Head | trireme
+  overlap frames: f2573
+  tight(<8px, no overlap) frames: none
+  worst moving: -10.1 px at f2573, card speed 73.5 px/f
+  worst settled: 294.0 px at f2584, card speed 0.00 px/f
+Rim | speedboat (first drawn f2563) vs Head | hovercraft
+  overlap frames: f2578
+  tight(<8px, no overlap) frames: none
+  worst moving: -5.2 px at f2578, card speed 70.6 px/f
+  worst settled: 28.4 px at f2584, card speed 0.00 px/f
+Rim | speedboat (first drawn f2563) vs Head | houseboat
+  overlap frames: none
+  tight(<8px, no overlap) frames: f2577
+  worst moving: 7.4 px at f2577, card speed 74.8 px/f
+  worst settled: 99.5 px at f2584, card speed 0.00 px/f
+Rim | speedboat (first drawn f2563) vs Head | speedboat
+  overlap frames: f2577
+  tight(<8px, no overlap) frames: none
+  worst moving: -0.7 px at f2577, card speed 74.8 px/f
+  worst settled: 86.7 px at f2584, card speed 0.00 px/f
+== v6: 23 hit pairs (overlap or gap<8px) ==
+Rim | hovercraft (first drawn f2543) vs Head | yacht
+  overlap frames: none
+  tight(<8px, no overlap) frames: f2556
+  worst moving: 0.0 px at f2556, card speed 88.2 px/f
+  worst settled: 106.6 px at f2564, card speed 0.00 px/f
+Rim | hovercraft (first drawn f2543) vs Head | canoe
+  overlap frames: none
+  tight(<8px, no overlap) frames: f2552
+  worst moving: 5.7 px at f2552, card speed 86.3 px/f
+  worst settled: 357.1 px at f2543, card speed 0.00 px/f
+Rim | hovercraft (first drawn f2543) vs Head | kayak
+  overlap frames: f2552
+  tight(<8px, no overlap) frames: none
+  worst moving: -13.9 px at f2552, card speed 86.3 px/f
+  worst settled: 372.0 px at f2543, card speed 0.00 px/f
+Rim | hovercraft (first drawn f2543) vs Map pin | yacht
+  overlap frames: none
+  tight(<8px, no overlap) frames: f2557
+  worst moving: 1.2 px at f2557, card speed 82.8 px/f
+  worst settled: 97.2 px at f2564, card speed 0.00 px/f
+Rim | hovercraft (first drawn f2543) vs Map pin | canoe
+  overlap frames: f2552
+  tight(<8px, no overlap) frames: none
+  worst moving: -3.0 px at f2552, card speed 86.3 px/f
+  worst settled: 338.9 px at f2543, card speed 0.00 px/f
+Rim | hovercraft (first drawn f2543) vs Map pin | kayak
+  overlap frames: f2552
+  tight(<8px, no overlap) frames: none
+  worst moving: -24.6 px at f2552, card speed 86.3 px/f
+  worst settled: 356.0 px at f2543, card speed 0.00 px/f
+Rim | hovercraft (first drawn f2543) vs Head | longship
+  overlap frames: f2552
+  tight(<8px, no overlap) frames: f2551
+  worst moving: -21.2 px at f2552, card speed 86.3 px/f
+  worst settled: 450.9 px at f2543, card speed 0.00 px/f
+Rim | hovercraft (first drawn f2543) vs Map pin | longship
+  overlap frames: f2551-2552
+  tight(<8px, no overlap) frames: none
+  worst moving: -12.3 px at f2551, card speed 79.5 px/f
+  worst settled: 442.1 px at f2543, card speed 0.00 px/f
+Rim | hovercraft (first drawn f2543) vs Head | hovercraft
+  overlap frames: f2557
+  tight(<8px, no overlap) frames: none
+  worst moving: -19.4 px at f2557, card speed 82.8 px/f
+  worst settled: 76.7 px at f2564, card speed 0.00 px/f
+Rim | houseboat (first drawn f2553) vs Head | canoe
+  overlap frames: f2564
+  tight(<8px, no overlap) frames: none
+  worst moving: -11.2 px at f2564, card speed 66.2 px/f
+  worst settled: 221.7 px at f2574, card speed 0.00 px/f
+Rim | houseboat (first drawn f2553) vs Head | kayak
+  overlap frames: f2564
+  tight(<8px, no overlap) frames: none
+  worst moving: -3.2 px at f2564, card speed 66.2 px/f
+  worst settled: 241.3 px at f2574, card speed 0.00 px/f
+Rim | houseboat (first drawn f2553) vs Map pin | canoe
+  overlap frames: f2564
+  tight(<8px, no overlap) frames: none
+  worst moving: -20.0 px at f2564, card speed 66.2 px/f
+  worst settled: 231.6 px at f2574, card speed 0.00 px/f
+Rim | houseboat (first drawn f2553) vs Map pin | kayak
+  overlap frames: f2564
+  tight(<8px, no overlap) frames: none
+  worst moving: -12.9 px at f2564, card speed 66.2 px/f
+  worst settled: 252.0 px at f2574, card speed 0.00 px/f
+Rim | houseboat (first drawn f2553) vs Head | coracle
+  overlap frames: f2565
+  tight(<8px, no overlap) frames: none
+  worst moving: -6.6 px at f2565, card speed 70.5 px/f
+  worst settled: 170.5 px at f2574, card speed 0.00 px/f
+Rim | houseboat (first drawn f2553) vs Map pin | coracle
+  overlap frames: f2565
+  tight(<8px, no overlap) frames: none
+  worst moving: -9.5 px at f2565, card speed 70.5 px/f
+  worst settled: 180.0 px at f2574, card speed 0.00 px/f
+Rim | speedboat (first drawn f2563) vs Head | yacht
+  overlap frames: none
+  tight(<8px, no overlap) frames: f2578
+  worst moving: 5.7 px at f2578, card speed 70.6 px/f
+  worst settled: 39.2 px at f2584, card speed 0.00 px/f
+Rim | speedboat (first drawn f2563) vs Head | kayak
+  overlap frames: f2573
+  tight(<8px, no overlap) frames: none
+  worst moving: -6.4 px at f2573, card speed 73.5 px/f
+  worst settled: 301.2 px at f2563, card speed 0.00 px/f
+Rim | speedboat (first drawn f2563) vs Map pin | kayak
+  overlap frames: f2573
+  tight(<8px, no overlap) frames: none
+  worst moving: -3.6 px at f2573, card speed 73.5 px/f
+  worst settled: 284.0 px at f2563, card speed 0.00 px/f
+Rim | speedboat (first drawn f2563) vs Head | longship
+  overlap frames: f2573
+  tight(<8px, no overlap) frames: none
+  worst moving: -27.3 px at f2573, card speed 73.5 px/f
+  worst settled: 365.6 px at f2584, card speed 0.00 px/f
+Rim | speedboat (first drawn f2563) vs Map pin | longship
+  overlap frames: f2572-2573
+  tight(<8px, no overlap) frames: none
+  worst moving: -12.2 px at f2573, card speed 73.5 px/f
+  worst settled: 366.7 px at f2563, card speed 0.00 px/f
+Rim | speedboat (first drawn f2563) vs Head | trireme
+  overlap frames: none
+  tight(<8px, no overlap) frames: f2573
+  worst moving: 1.3 px at f2573, card speed 73.5 px/f
+  worst settled: 312.7 px at f2584, card speed 0.00 px/f
+Rim | speedboat (first drawn f2563) vs Head | hovercraft
+  overlap frames: f2578
+  tight(<8px, no overlap) frames: none
+  worst moving: -20.1 px at f2578, card speed 70.6 px/f
+  worst settled: 9.3 px at f2584, card speed 0.00 px/f
+Rim | speedboat (first drawn f2563) vs Map pin | hovercraft
+  overlap frames: f2583-2584
+  tight(<8px, no overlap) frames: f2578, f2581-2582, f2585-2586
+  worst moving: -2.4 px at f2583, card speed 2.7 px/f
+  worst settled: -2.4 px at f2584, card speed 0.00 px/f
+GEN overlap pairs: [('Rim | houseboat', 'Head | coracle'), ('Rim | houseboat', 'Map pin | canoe'), ('Rim | houseboat', 'Map pin | coracle'), ('Rim | houseboat', 'Map pin | kayak'), ('Rim | hovercraft', 'Head | hovercraft'), ('Rim | hovercraft', 'Head | kayak'), ('Rim | hovercraft', 'Head | longship'), ('Rim | hovercraft', 'Head | yacht'), ('Rim | hovercraft', 'Map pin | canoe'), ('Rim | hovercraft', 'Map pin | kayak'), ('Rim | hovercraft', 'Map pin | longship'), ('Rim | speedboat', 'Head | hovercraft'), ('Rim | speedboat', 'Head | longship'), ('Rim | speedboat', 'Head | speedboat'), ('Rim | speedboat', 'Head | trireme'), ('Rim | speedboat', 'Head | yacht'), ('Rim | speedboat', 'Map pin | hovercraft'), ('Rim | speedboat', 'Map pin | kayak'), ('Rim | speedboat', 'Map pin | longship')]
+v6 overlap pairs: [('Rim | houseboat', 'Head | canoe'), ('Rim | houseboat', 'Head | coracle'), ('Rim | houseboat', 'Head | kayak'), ('Rim | houseboat', 'Map pin | canoe'), ('Rim | houseboat', 'Map pin | coracle'), ('Rim | houseboat', 'Map pin | kayak'), ('Rim | hovercraft', 'Head | hovercraft'), ('Rim | hovercraft', 'Head | kayak'), ('Rim | hovercraft', 'Head | longship'), ('Rim | hovercraft', 'Map pin | canoe'), ('Rim | hovercraft', 'Map pin | kayak'), ('Rim | hovercraft', 'Map pin | longship'), ('Rim | speedboat', 'Head | hovercraft'), ('Rim | speedboat', 'Head | kayak'), ('Rim | speedboat', 'Head | longship'), ('Rim | speedboat', 'Map pin | hovercraft'), ('Rim | speedboat', 'Map pin | kayak'), ('Rim | speedboat', 'Map pin | longship')]
+series gen Rim | speedboat vs Map pin | hovercraft
+  f2578 gap 0.7 px card speed 70.64 px/f rect w 199 h 46
+  f2579 gap 21.2 px card speed 65.50 px/f rect w 187 h 43
+  f2580 gap 12.0 px card speed 9.99 px/f rect w 191 h 44
+  f2581 gap 4.9 px card speed 7.77 px/f rect w 194 h 45
+  f2582 gap 0.0 px card speed 5.32 px/f rect w 196 h 46
+  f2583 gap -2.4 px card speed 2.70 px/f rect w 197 h 46
+  f2584 gap -2.4 px card speed 0.00 px/f rect w 197 h 46
+  f2585 gap 0.0 px card speed 2.70 px/f rect w 196 h 46
+  f2586 gap 4.9 px card speed 5.32 px/f rect w 194 h 45
+  f2587 gap 12.0 px card speed 7.77 px/f rect w 191 h 44
+  f2588 gap 21.2 px card speed 9.99 px/f rect w 187 h 43
+  f2589 gap 15.5 px card speed 6.19 px/f rect w 190 h 44
+  f2590 gap 12.0 px card speed 3.79 px/f rect w 191 h 44
+  f2591 gap 10.9 px card speed 1.28 px/f rect w 192 h 44
+  f2592 gap 12.0 px card speed 1.28 px/f rect w 191 h 44
+  f2593 gap 15.5 px card speed 3.79 px/f rect w 190 h 44
+  f2594 gap 21.2 px card speed 6.19 px/f rect w 187 h 43
+  f2595 gap 17.8 px card speed 3.70 px/f rect w 189 h 44
+  f2596 gap 16.7 px card speed 1.24 px/f rect w 189 h 44
+  f2597 gap 17.8 px card speed 1.24 px/f rect w 189 h 44
+  f2598 gap 21.2 px card speed 3.70 px/f rect w 187 h 43
+  f2599 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2600 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2601 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2602 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2603 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2604 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2605 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2606 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2607 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2608 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2609 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2610 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2611 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2612 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2613 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2614 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2615 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2616 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2617 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2618 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2619 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2620 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2621 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2622 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2623 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2624 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2625 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2626 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2627 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2628 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2629 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2630 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2631 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2632 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2633 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2634 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2635 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2636 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2637 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2638 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2639 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2640 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2641 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2642 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2643 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2644 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2645 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2646 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2647 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2648 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2649 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2650 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2651 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2652 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2653 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2654 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2655 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2656 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2657 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2658 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2659 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2660 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2661 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2662 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2663 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2664 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2665 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2666 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2667 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2668 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2669 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2670 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2671 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2672 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2673 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2674 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2675 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2676 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2677 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2678 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2679 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2680 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2681 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2682 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2683 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2684 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2685 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2686 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2687 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2688 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2689 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2690 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2691 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2692 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2693 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2694 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2695 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2696 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2697 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2698 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2699 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2700 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2701 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2702 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2703 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2704 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2705 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2706 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2707 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2708 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2709 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2710 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2711 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2712 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2713 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2714 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2715 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2716 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2717 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2718 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2719 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2720 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2721 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2722 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2723 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2724 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2725 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2726 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2727 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2728 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2729 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2730 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2731 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2732 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2733 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2734 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2735 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2736 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2737 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2738 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2739 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2740 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2741 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2742 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2743 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2744 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2745 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2746 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2747 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2748 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2749 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2750 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2751 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2752 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2753 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2754 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2755 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2756 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2757 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2758 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2759 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2760 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2761 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2762 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2763 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2764 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2765 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2766 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2767 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2768 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2769 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2770 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2771 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2772 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2773 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2774 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2775 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2776 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2777 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2778 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2779 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2780 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2781 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2782 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2783 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2784 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2785 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2786 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2787 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2788 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2789 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2790 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2791 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2792 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2793 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2794 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2795 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2796 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2797 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2798 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2799 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2800 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2801 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2802 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2803 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2804 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2805 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2806 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2807 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2808 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2809 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2810 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2811 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2812 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2813 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2814 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2815 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2816 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2817 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2818 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2819 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2820 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2821 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2822 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2823 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2824 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2825 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2826 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2827 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2828 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2829 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2830 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2831 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2832 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2833 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2834 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2835 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2836 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2837 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2838 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2839 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2840 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2841 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2842 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2843 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2844 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2845 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2846 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2847 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2848 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2849 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2850 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2851 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2852 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2853 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2854 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2855 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2856 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2857 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2858 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2859 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2860 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2861 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2862 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2863 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2864 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2865 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2866 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2867 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2868 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2869 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2870 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2871 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2872 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2873 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2874 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2875 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2876 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2877 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2878 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2879 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2880 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2881 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2882 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2883 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2884 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2885 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2886 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2887 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2888 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2889 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2890 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2891 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2892 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2893 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2894 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2895 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2896 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2897 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2898 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2899 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2900 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2901 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2902 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2903 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2904 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2905 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2906 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2907 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2908 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2909 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2910 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2911 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2912 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2913 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2914 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2915 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2916 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2917 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2918 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2919 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2920 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2921 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2922 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2923 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2924 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2925 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2926 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2927 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2928 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2929 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2930 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2931 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2932 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2933 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2934 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2935 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2936 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2937 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2938 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2939 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2940 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2941 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2942 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2943 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2944 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2945 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2946 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2947 gap 21.2 px card speed 0.00 px/f rect w 187 h 43
+  f2948 gap 21.2 px card speed 0.00 px/f rect w 187 h 43

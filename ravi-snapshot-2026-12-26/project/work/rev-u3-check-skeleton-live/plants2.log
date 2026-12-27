@@ -1,0 +1,8 @@
+cpulock: normal waited 12.3s
+SURVIVED complete row, honest copy (control-ish, dup anchor) []
+SURVIVED complete row from.local NaN []
+SURVIVED complete row from.local text []
+SURVIVED complete row from.local short [1,2] []
+CRASH complete row from = text AttributeError 'str' object has no attribute 'get'
+CAUGHT complete row from.local dead-era ["leader REV plant leader from local norm 4.49e+04 >= 10 (dead-era anchor 'Head | speedboat'?)"]
+PLANTS2 DONE

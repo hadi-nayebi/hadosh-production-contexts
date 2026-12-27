@@ -1,0 +1,23 @@
+PASS invalid files -> claim NONE uppercase -> REFUSED ['PLANT: recorded prose_count_evidence files record may not be replaced by claim "none", removed or turned bogus: bound prose entries are evidence and a still-valid emptier record is weakening, whatever the prose/log files now say (strengthen or repair it, never empty it)']
+PASS invalid files -> claim None titlecase -> REFUSED ['PLANT: recorded prose_count_evidence files record may not be replaced by claim "none", removed or turned bogus: bound prose entries are evidence and a still-valid emptier record is weakening, whatever the prose/log files now say (strengthen or repair it, never empty it)']
+PASS invalid files -> claim none tab-padded -> REFUSED ['PLANT: recorded prose_count_evidence files record may not be replaced by claim "none", removed or turned bogus: bound prose entries are evidence and a still-valid emptier record is weakening, whatever the prose/log files now say (strengthen or repair it, never empty it)']
+PASS invalid files -> claim unhashable list -> REFUSED ['PLANT: recorded prose_count_evidence files record may not be replaced by claim "none", removed or turned bogus: bound prose entries are evidence and a still-valid emptier record is weakening, whatever the prose/log files now say (strengthen or repair it, never empty it)']
+PASS recorded claim NONE -> removed (bogus repair) -> ACCEPTED
+PASS recorded claim NONE -> none repair -> ACCEPTED
+PASS valid none -> files-empty -> REFUSED ['PLANT: recorded prose_count_evidence may not be removed or invalidated; the bound prose record stands']
+PASS valid none -> files-nonlist -> REFUSED ['PLANT: recorded prose_count_evidence may not be removed or invalidated; the bound prose record stands']
+PASS drop OTHER duplicate README kept -> REFUSED ["PLANT: recorded prose_count_evidence prose entries may not be removed once recorded (['work/rev-sys-prose-count-drift-3/tmp/OTHER.md'] gone; add entries to strengthen, never delete bound prose)"]
+PASS entry respelled ./ kept by identity -> ACCEPTED
+PASS entry cwd PROJ->OPS same path -> REFUSED ["PLANT: recorded prose_count_evidence prose entries may not be removed once recorded (['work/rev-sys-prose-count-drift-3/tmp/README.md'] gone; add entries to strengthen, never delete bound prose)"]
+PASS malformed path-int entry dropped -> REFUSED ['PLANT: recorded prose_count_evidence prose entries may not be removed once recorded ([\'{"cwd": "PROJ", "exempt": [], "logs": ["work/rev-sys-prose-count-drift-3/tmp/run.log"], "path": 123}\'] gone; add entries to strengthen, never delete bound prose)']
+PASS unhashable cwd both sides unchanged -> ACCEPTED
+PASS prev record list -> none repair -> ACCEPTED
+PASS prev record string -> removed -> ACCEPTED
+PASS retype build->review invalid files->none -> REFUSED ['PLANT: recorded prose_count_evidence files record may not be replaced by claim "none", removed or turned bogus: bound prose entries are evidence and a still-valid emptier record is weakening, whatever the prose/log files now say (strengthen or repair it, never empty it)']
+PASS retype build->ops invalid files->none -> REFUSED ['PLANT: recorded prose_count_evidence files record may not be replaced by claim "none", removed or turned bogus: bound prose entries are evidence and a still-valid emptier record is weakening, whatever the prose/log files now say (strengthen or repair it, never empty it)']
+PASS entering done scheduled invalid files->none -> REFUSED ['PLANT: recorded prose_count_evidence files record may not be replaced by claim "none", removed or turned bogus: bound prose entries are evidence and a still-valid emptier record is weakening, whatever the prose/log files now say (strengthen or repair it, never empty it)']
+PASS LIMIT invalid files logs emptied entry kept -> ACCEPTED
+PASS LIMIT invalid files exempt-everything entry kept -> ACCEPTED
+PASS valid files logs emptied -> REFUSED ['PLANT: recorded prose_count_evidence may not be removed or invalidated; the bound prose record stands']
+PASS valid files exempt-addition stale-free -> ACCEPTED
+PLANTS PASS 22 FAIL 0

@@ -1,0 +1,21 @@
+live rows since baseline: 4 reviews=['REV-SYS-RULE1-GAP-REFIRE-2', 'REV-SYS-RULE1-GAP-REFIRE-3', 'REV-U4-LABEL-STANDARD-AUDIT']
+  row 2026-12-26T08:56:22-05:00 REV-SYS-RULE1-GAP-REFIRE-2: version 4.3.2 claim binds on log fragment 4.3; comma 1,479 binds on 1+
+  row 2026-12-26T08:56:22-05:00 REV-SYS-RULE1-GAP-REFIRE-2: time 06:27 claim binds when log prints 06 and 27 as separate tokens; +
+  row 2026-12-26T09:06:00-05:00 REV-SYS-RULE1-GAP-REFIRE-3: capital-X dimension 1280X720 and triple dimension 1280x720x30 extract 
+  row 2026-12-26T09:39:08-05:00 REV-U4-LABEL-STANDARD-AUDIT: classify() requires exact case/font/body for axis/boat roles; lowercas
+PASS live close REV-SYS-RULE1-GAP-REFIRE-2 no structured evidence -> refuse
+PASS live close REV-SYS-RULE1-GAP-REFIRE-2 census+plant -> accept
+PASS live close REV-SYS-RULE1-GAP-REFIRE-2 claim none+reason -> accept
+PASS live close REV-SYS-RULE1-GAP-REFIRE-2 census only -> refuse plant
+PASS live close REV-SYS-RULE1-GAP-REFIRE-2 plant only -> refuse census
+PASS live close REV-SYS-RULE1-GAP-REFIRE-3 no structured evidence -> refuse
+PASS live close REV-SYS-RULE1-GAP-REFIRE-3 census+plant -> accept
+PASS live close REV-SYS-RULE1-GAP-REFIRE-3 claim none+reason -> accept
+PASS live close REV-SYS-RULE1-GAP-REFIRE-3 census only -> refuse plant
+PASS live close REV-SYS-RULE1-GAP-REFIRE-3 plant only -> refuse census
+PASS live close REV-U4-LABEL-STANDARD-AUDIT no structured evidence -> refuse
+PASS live close REV-U4-LABEL-STANDARD-AUDIT census+plant -> accept
+PASS live close REV-U4-LABEL-STANDARD-AUDIT claim none+reason -> accept
+PASS live close REV-U4-LABEL-STANDARD-AUDIT census only -> refuse plant
+PASS live close REV-U4-LABEL-STANDARD-AUDIT plant only -> refuse census
+PROBE PASS 0 failures

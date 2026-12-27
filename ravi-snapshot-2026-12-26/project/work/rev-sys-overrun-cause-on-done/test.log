@@ -1,0 +1,260 @@
+PASS enter done from None in-estimate accepts
+PASS enter done from None exactly-est accepts
+PASS enter done from None zero-actual accepts
+PASS enter done from None overrun+cause accepts
+PASS enter done from None overrun cause 12 accepts
+PASS enter done from None overrun no cause refuses
+PASS   refusal names job (None/overrun no cause)
+PASS enter done from None overrun cause 11 refuses
+PASS   refusal names job (None/overrun cause 11)
+PASS enter done from None overrun cause padded short refuses
+PASS   refusal names job (None/overrun cause padded short)
+PASS enter done from None overrun cause int refuses
+PASS   refusal names job (None/overrun cause int)
+PASS enter done from None overrun cause list refuses
+PASS   refusal names job (None/overrun cause list)
+PASS enter done from None one second over refuses
+PASS   refusal names job (None/one second over)
+PASS enter done from None est string refuses
+PASS   refusal names job (None/est string)
+PASS enter done from None est bool refuses
+PASS   refusal names job (None/est bool)
+PASS enter done from None est zero refuses
+PASS   refusal names job (None/est zero)
+PASS enter done from None est nan refuses
+PASS   refusal names job (None/est nan)
+PASS enter done from None est inf refuses
+PASS   refusal names job (None/est inf)
+PASS enter done from None start garbage refuses
+PASS   refusal names job (None/start garbage)
+PASS enter done from None finish garbage refuses
+PASS   refusal names job (None/finish garbage)
+PASS enter done from None finish before start refuses
+PASS   refusal names job (None/finish before start)
+PASS enter done from scheduled in-estimate accepts
+PASS enter done from scheduled exactly-est accepts
+PASS enter done from scheduled zero-actual accepts
+PASS enter done from scheduled overrun+cause accepts
+PASS enter done from scheduled overrun cause 12 accepts
+PASS enter done from scheduled overrun no cause refuses
+PASS   refusal names job (scheduled/overrun no cause)
+PASS enter done from scheduled overrun cause 11 refuses
+PASS   refusal names job (scheduled/overrun cause 11)
+PASS enter done from scheduled overrun cause padded short refuses
+PASS   refusal names job (scheduled/overrun cause padded short)
+PASS enter done from scheduled overrun cause int refuses
+PASS   refusal names job (scheduled/overrun cause int)
+PASS enter done from scheduled overrun cause list refuses
+PASS   refusal names job (scheduled/overrun cause list)
+PASS enter done from scheduled one second over refuses
+PASS   refusal names job (scheduled/one second over)
+PASS enter done from scheduled est string refuses
+PASS   refusal names job (scheduled/est string)
+PASS enter done from scheduled est bool refuses
+PASS   refusal names job (scheduled/est bool)
+PASS enter done from scheduled est zero refuses
+PASS   refusal names job (scheduled/est zero)
+PASS enter done from scheduled est nan refuses
+PASS   refusal names job (scheduled/est nan)
+PASS enter done from scheduled est inf refuses
+PASS   refusal names job (scheduled/est inf)
+PASS enter done from scheduled start garbage refuses
+PASS   refusal names job (scheduled/start garbage)
+PASS enter done from scheduled finish garbage refuses
+PASS   refusal names job (scheduled/finish garbage)
+PASS enter done from scheduled finish before start refuses
+PASS   refusal names job (scheduled/finish before start)
+PASS enter done from held in-estimate accepts
+PASS enter done from held exactly-est accepts
+PASS enter done from held zero-actual accepts
+PASS enter done from held overrun+cause accepts
+PASS enter done from held overrun cause 12 accepts
+PASS enter done from held overrun no cause refuses
+PASS   refusal names job (held/overrun no cause)
+PASS enter done from held overrun cause 11 refuses
+PASS   refusal names job (held/overrun cause 11)
+PASS enter done from held overrun cause padded short refuses
+PASS   refusal names job (held/overrun cause padded short)
+PASS enter done from held overrun cause int refuses
+PASS   refusal names job (held/overrun cause int)
+PASS enter done from held overrun cause list refuses
+PASS   refusal names job (held/overrun cause list)
+PASS enter done from held one second over refuses
+PASS   refusal names job (held/one second over)
+PASS enter done from held est string refuses
+PASS   refusal names job (held/est string)
+PASS enter done from held est bool refuses
+PASS   refusal names job (held/est bool)
+PASS enter done from held est zero refuses
+PASS   refusal names job (held/est zero)
+PASS enter done from held est nan refuses
+PASS   refusal names job (held/est nan)
+PASS enter done from held est inf refuses
+PASS   refusal names job (held/est inf)
+PASS enter done from held start garbage refuses
+PASS   refusal names job (held/start garbage)
+PASS enter done from held finish garbage refuses
+PASS   refusal names job (held/finish garbage)
+PASS enter done from held finish before start refuses
+PASS   refusal names job (held/finish before start)
+PASS enter done from running in-estimate accepts
+PASS enter done from running exactly-est accepts
+PASS enter done from running zero-actual accepts
+PASS enter done from running overrun+cause accepts
+PASS enter done from running overrun cause 12 accepts
+PASS enter done from running overrun no cause refuses
+PASS   refusal names job (running/overrun no cause)
+PASS enter done from running overrun cause 11 refuses
+PASS   refusal names job (running/overrun cause 11)
+PASS enter done from running overrun cause padded short refuses
+PASS   refusal names job (running/overrun cause padded short)
+PASS enter done from running overrun cause int refuses
+PASS   refusal names job (running/overrun cause int)
+PASS enter done from running overrun cause list refuses
+PASS   refusal names job (running/overrun cause list)
+PASS enter done from running one second over refuses
+PASS   refusal names job (running/one second over)
+PASS enter done from running est string refuses
+PASS   refusal names job (running/est string)
+PASS enter done from running est bool refuses
+PASS   refusal names job (running/est bool)
+PASS enter done from running est zero refuses
+PASS   refusal names job (running/est zero)
+PASS enter done from running est nan refuses
+PASS   refusal names job (running/est nan)
+PASS enter done from running est inf refuses
+PASS   refusal names job (running/est inf)
+PASS enter done from running start garbage refuses
+PASS   refusal names job (running/start garbage)
+PASS enter done from running finish garbage refuses
+PASS   refusal names job (running/finish garbage)
+PASS enter done from running finish before start refuses
+PASS   refusal names job (running/finish before start)
+PASS enter done from code-done in-estimate accepts
+PASS enter done from code-done exactly-est accepts
+PASS enter done from code-done zero-actual accepts
+PASS enter done from code-done overrun+cause accepts
+PASS enter done from code-done overrun cause 12 accepts
+PASS enter done from code-done overrun no cause refuses
+PASS   refusal names job (code-done/overrun no cause)
+PASS enter done from code-done overrun cause 11 refuses
+PASS   refusal names job (code-done/overrun cause 11)
+PASS enter done from code-done overrun cause padded short refuses
+PASS   refusal names job (code-done/overrun cause padded short)
+PASS enter done from code-done overrun cause int refuses
+PASS   refusal names job (code-done/overrun cause int)
+PASS enter done from code-done overrun cause list refuses
+PASS   refusal names job (code-done/overrun cause list)
+PASS enter done from code-done one second over refuses
+PASS   refusal names job (code-done/one second over)
+PASS enter done from code-done est string refuses
+PASS   refusal names job (code-done/est string)
+PASS enter done from code-done est bool refuses
+PASS   refusal names job (code-done/est bool)
+PASS enter done from code-done est zero refuses
+PASS   refusal names job (code-done/est zero)
+PASS enter done from code-done est nan refuses
+PASS   refusal names job (code-done/est nan)
+PASS enter done from code-done est inf refuses
+PASS   refusal names job (code-done/est inf)
+PASS enter done from code-done start garbage refuses
+PASS   refusal names job (code-done/start garbage)
+PASS enter done from code-done finish garbage refuses
+PASS   refusal names job (code-done/finish garbage)
+PASS enter done from code-done finish before start refuses
+PASS   refusal names job (code-done/finish before start)
+PASS enter done from superseded in-estimate accepts
+PASS enter done from superseded exactly-est accepts
+PASS enter done from superseded zero-actual accepts
+PASS enter done from superseded overrun+cause accepts
+PASS enter done from superseded overrun cause 12 accepts
+PASS enter done from superseded overrun no cause refuses
+PASS   refusal names job (superseded/overrun no cause)
+PASS enter done from superseded overrun cause 11 refuses
+PASS   refusal names job (superseded/overrun cause 11)
+PASS enter done from superseded overrun cause padded short refuses
+PASS   refusal names job (superseded/overrun cause padded short)
+PASS enter done from superseded overrun cause int refuses
+PASS   refusal names job (superseded/overrun cause int)
+PASS enter done from superseded overrun cause list refuses
+PASS   refusal names job (superseded/overrun cause list)
+PASS enter done from superseded one second over refuses
+PASS   refusal names job (superseded/one second over)
+PASS enter done from superseded est string refuses
+PASS   refusal names job (superseded/est string)
+PASS enter done from superseded est bool refuses
+PASS   refusal names job (superseded/est bool)
+PASS enter done from superseded est zero refuses
+PASS   refusal names job (superseded/est zero)
+PASS enter done from superseded est nan refuses
+PASS   refusal names job (superseded/est nan)
+PASS enter done from superseded est inf refuses
+PASS   refusal names job (superseded/est inf)
+PASS enter done from superseded start garbage refuses
+PASS   refusal names job (superseded/start garbage)
+PASS enter done from superseded finish garbage refuses
+PASS   refusal names job (superseded/finish garbage)
+PASS enter done from superseded finish before start refuses
+PASS   refusal names job (superseded/finish before start)
+PASS enter done from waiting_blender_admission in-estimate accepts
+PASS enter done from waiting_blender_admission exactly-est accepts
+PASS enter done from waiting_blender_admission zero-actual accepts
+PASS enter done from waiting_blender_admission overrun+cause accepts
+PASS enter done from waiting_blender_admission overrun cause 12 accepts
+PASS enter done from waiting_blender_admission overrun no cause refuses
+PASS   refusal names job (waiting_blender_admission/overrun no cause)
+PASS enter done from waiting_blender_admission overrun cause 11 refuses
+PASS   refusal names job (waiting_blender_admission/overrun cause 11)
+PASS enter done from waiting_blender_admission overrun cause padded short refuses
+PASS   refusal names job (waiting_blender_admission/overrun cause padded short)
+PASS enter done from waiting_blender_admission overrun cause int refuses
+PASS   refusal names job (waiting_blender_admission/overrun cause int)
+PASS enter done from waiting_blender_admission overrun cause list refuses
+PASS   refusal names job (waiting_blender_admission/overrun cause list)
+PASS enter done from waiting_blender_admission one second over refuses
+PASS   refusal names job (waiting_blender_admission/one second over)
+PASS enter done from waiting_blender_admission est string refuses
+PASS   refusal names job (waiting_blender_admission/est string)
+PASS enter done from waiting_blender_admission est bool refuses
+PASS   refusal names job (waiting_blender_admission/est bool)
+PASS enter done from waiting_blender_admission est zero refuses
+PASS   refusal names job (waiting_blender_admission/est zero)
+PASS enter done from waiting_blender_admission est nan refuses
+PASS   refusal names job (waiting_blender_admission/est nan)
+PASS enter done from waiting_blender_admission est inf refuses
+PASS   refusal names job (waiting_blender_admission/est inf)
+PASS enter done from waiting_blender_admission start garbage refuses
+PASS   refusal names job (waiting_blender_admission/start garbage)
+PASS enter done from waiting_blender_admission finish garbage refuses
+PASS   refusal names job (waiting_blender_admission/finish garbage)
+PASS enter done from waiting_blender_admission finish before start refuses
+PASS   refusal names job (waiting_blender_admission/finish before start)
+PASS est_min missing entering done refuses naming it
+PASS started_at missing entering done refuses naming it
+PASS legacy started/finished overrun refuses
+PASS epoch start/finish overrun refuses
+PASS closed_at finish overrun with cause passes
+PASS closed_at finish overrun without cause refuses
+PASS auto-stamped finish overrun refuses without cause
+PASS auto-stamped finish overrun with cause passes stamped
+PASS est raised in done edit does not erase overrun
+PASS est rebased while open honoured at done
+PASS est lowered in done edit judged at lowered est
+PASS legacy done overrun unrelated edit passes
+PASS done overrun cause removal refuses
+PASS done finish moved into overrun without cause refuses
+PASS legacy done finish moved later still overrun refuses
+PASS legacy done cause recorded passes
+PASS done overrun to superseded passes
+PASS registering scheduled overrun-shaped passes
+PASS registering held overrun-shaped passes
+PASS registering running overrun-shaped passes
+PASS registering code-done overrun-shaped passes
+PASS registering superseded overrun-shaped passes
+PASS registering waiting_blender_admission overrun-shaped passes
+PASS live issues count equals overrun_no_cause census
+PASS live done census partitions
+live done states: {'in_estimate': 675, 'overrun_no_cause': 135, 'overrun_with_cause': 22, 'unmeasurable': 325}
+catalogue: {'missing_vs_empty': 20, 'declared_evidence_skipped': 0, 'duplicate_keep_last': 0, 'bool_fraction_as_int': 2, 'nonfinite_value': 3, 'one_side_only': 0, 'proof_not_content_bound': 4, 'enum_and_spelling': 16, 'set_equality_both_ways': 5, 'identity_swap_count_preserving': 0, 'boundary_and_span': 0, 'malformed_mixed_entries': 0, 'timestamp_value': 12, 'matrix_improper': 0, 'tolerance_perturbation': 2, 'wrong_container': 0, 'extent_vs_origin': 0}
+PASS known-bad catalogue all fail
+FAILURES 0 []

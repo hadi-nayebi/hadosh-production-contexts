@@ -1,0 +1,18 @@
+huge-int start 10**400: RAISED OverflowError: int too large to convert to float
+huge-int catchup t: RAISED OverflowError: int too large to convert to float
+inf end: findings=2 voice-outages.json V-0855: start/end are not a valid window; reply at 08:58 has no voice note: "text only reply"
+epoch-float window: findings=1 reply at 08:58 has no voice note: "text only reply"
+12-digit epoch string start: findings=2 voice-outages.json V-0855: start/end are not a valid window; reply at 08:58 has no voice note: "text only reply"
+disclosed=1: findings=1 reply at 08:58 has no voice note: "text only reply"
+disclosed='true': findings=1 reply at 08:58 has no voice note: "text only reply"
+catchup t == reply t: findings=0 
+catchup t in future 2030, window huge: findings=0 
+path .opus unseen ext: findings=2 voice-outages.json V-0855: catchup needs a valid t, covers_start/covers_end wind; reply at 08:58 has no voice note: "text only reply"
+path .MP3 upper: findings=2 voice-outages.json V-0855: catchup needs a valid t, covers_start/covers_end wind; reply at 08:58 has no voice note: "text only reply"
+path .mp3.exe: findings=2 voice-outages.json V-0855: catchup needs a valid t, covers_start/covers_end wind; reply at 08:58 has no voice note: "text only reply"
+id whitespace only: findings=2 voice-outages.json items[0] has no id; reply at 08:58 has no voice note: "text only reply"
+id unhashable list: findings=2 voice-outages.json items[0] has no id; reply at 08:58 has no voice note: "text only reply"
+catchup falsy 0: findings=2 voice-outages.json V-0855: catchup is not an object or null; reply at 08:58 has no voice note: "text only reply"
+catchup falsy '': findings=2 voice-outages.json V-0855: catchup is not an object or null; reply at 08:58 has no voice note: "text only reply"
+items tuple: findings=2 voice-outages.json items is not a list; reply at 08:58 has no voice note: "text only reply"
+zero-length window reply at instant: findings=0 

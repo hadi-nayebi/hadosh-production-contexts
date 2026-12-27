@@ -1,0 +1,53 @@
+PASS extract 'still 1280x720' -> ['1280x720']
+PASS extract 'draft 512x288' -> ['512x288']
+PASS extract 'still 1280×720' -> ['1280×720']
+PASS extract 'still 1280x720px' -> ['1280x720px']
+PASS extract 'est @0.74s/f' -> ['0.74s/f']
+PASS extract 'rate 7.3s/frame' -> ['7.3s/frame']
+PASS extract 'channels 352/chunk' -> ['352/chunk']
+PASS extract 'rate 9.66/h' -> ['9.66/h']
+PASS extract 'awaiting 0..5' -> ['0..5']
+PASS extract 'frames 1..1962' -> ['1..1962']
+PASS extract 'chunk 842f/28.067s' -> ['842f', '28.067s']
+PASS extract 'step3/40%/samples1' -> ['40%']
+PASS extract 'fraction 32/35' -> ['32', '35']
+PASS extract 'range 1-842' -> ['1', '842']
+PASS extract 'mult 2x' -> ['2x']
+PASS extract 'frame f490 card C1' -> []
+PASS extract 'sha b31cc73c/e3131006' -> []
+PASS extract 'hash 9e23b4b5' -> []
+PASS extract 'chunks B0..B3' -> []
+PASS extract 'PASS1130 EARLY134' -> []
+PASS refuse dimension fragments
+PASS accept dimension printed
+PASS refuse dimension unicode frag
+PASS accept dimension unicode printed
+PASS refuse dimension+unit frag
+PASS refuse dimension plain, unit log
+PASS refuse dimension inside larger
+PASS refuse slash-unit frag
+PASS accept slash-unit printed
+PASS refuse slash-unit respelled
+PASS refuse number/word frag
+PASS accept number/word printed
+PASS refuse number/word rate frag
+PASS refuse dotdot frag
+PASS accept dotdot printed
+PASS accept compound both printed
+PASS refuse compound one missing
+PASS strengthening refuse silent-PASS hostile
+PASS strengthening refuse wrong-shape hostile
+PASS strengthening refuse hostile missing shape
+PASS strengthening refuse hostile missing result
+PASS strengthening refuse hostile empty result
+PASS strengthening accept valid hostile repair
+PASS strengthening refuse duplicate silent hostile
+PASS strengthening refuse bound derived + junk hostile
+PASS strengthening accept bound derived + valid hostile
+PASS strengthening refuse hostile container junk
+PASS strengthening refuse derived container junk
+PASS strengthening refuse record becomes string
+PASS strengthening accept string-record repair
+PASS strengthening refuse string-record silent hostile
+PASS strengthening refuse silent hostile on valid record
+PROBE PASS 0 failures

@@ -1,0 +1,7 @@
+jobs total: 1416
+corrects_finding carriers: [('SYS-STALEHOLD-HADI-WAIT', {'rule': 'STALEHOLD', 'waiting_on_job': 'LOCK-U3'}, []), ('SYS-DAILIES-HADI-WAIT', {'rule': 'DAILIES', 'waiting_on_job': 'LOCK-U3'}, [])]
+waiting_on values: {"'hadi'": 1}
+depends_on shapes: {'list': 1058, 'NoneType': 358}
+legacy depends carriers: 98
+similar keys outside claimed set: {'timestamp_corrections': 9}
+count_outside: 9

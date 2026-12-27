@@ -1,0 +1,17 @@
+cpulock: normal waited 18.8s
+ok   partial overlap shaft off f12 only -> False want False | hub [0.1, -0.58, 0.1442]; judged grid origin 8 f, galleon tail 8 f; Shaft | galleon tail 0.0200 u off spec hub (limit 0.0001)
+ok   partial overlap shaft on hub -> True want True | hub [0.1, -0.58, 0.1442]; judged grid origin 8 f, galleon tail 8 f; all within 0.0001 u
+ok   shaft before grid off -> False want False | hub [0.1, -0.58, 0.1442]; judged grid origin 6 f, galleon tail 6 f; Shaft | galleon tail 0.0300 u off spec hub (limit 0.0001)
+ok   shaft before grid on -> True want True | hub [0.1, -0.58, 0.1442]; judged grid origin 6 f, galleon tail 6 f; all within 0.0001 u
+ok   second shaft disjoint bad -> False want False | hub [0.1, -0.58, 0.1442]; judged grid origin 6 f, galleon tail 6 f, yacht tail 6 f; Shaft | yacht tail 0.0400 u off spec hub (limit 0.0001)
+ok   disjoint arrowhead plane off -> False want False | hub [0.1, -0.58, 0.1442]; judged grid origin 6 f, Arrowhead | B023 EARLIER plane 6 f; Arrowhead | B023 EARLIER axis z 0.1942..0.1942 != hub z 0.1442 (
+ok   disjoint arrowhead plane on -> True want True | hub [0.1, -0.58, 0.1442]; judged grid origin 6 f, Arrowhead | B023 EARLIER plane 6 f; all within 0.0001 u
+ok   rod z off disjoint tail frames -> False want False | hub [0.1, -0.58, 0.1442]; judged grid origin 8 f, Rod | B023 EARLIER plane 8 f; Rod | B023 EARLIER axis z 0.1442..0.1642 != hub z 0.1442 (plane arrows
+BAD  disjoint shaft boundary 0.0001 -> False want True | hub [0.1, -0.58, 0.1442]; judged grid origin 6 f, galleon tail 6 f; Shaft | galleon tail 0.0001 u off spec hub (limit 0.0001)
+ok   disjoint shaft boundary 0.00011 -> False want False | hub [0.1, -0.58, 0.1442]; judged grid origin 6 f, galleon tail 6 f; Shaft | galleon tail 0.0001 u off spec hub (limit 0.0001)
+ok   arrowless on -> True want True | hub [0.1, -0.58, 0.1442]; judged grid origin 12 f; all within 0.0001 u
+ok   arrowless off -> False want False | hub [0.1, -0.58, 0.1442]; judged grid origin 12 f; grid origin 0.0380 u off spec hub [0.1, -0.58, 0.1442]
+ok   arrow never grid on-hub -> False want False | hub [0.1, -0.58, 0.1442]; arrows drawn in f1-12 but the grid is never drawn there
+ok   no subject chunk -> True want True | no grid and no arrow drawn in f1-12: no hub subject in this chunk range
+ok   NaN disjoint shaft -> False want False | provenance: non-finite world matrices
+PROBES 14 / 15

@@ -1,0 +1,60 @@
+22 rules, 44 cases
+ALL PASS
+drift_rc=0
+PASS placeholder not counted
+PASS rate from mtimes
+PASS finish = last done frame + rate x remaining
+PASS WIP counts started in-focus only (running + code-done; scheduled is Ready, not WIP)
+PASS Ready counted apart
+PASS busy % uses last hour + live sample
+PASS headline: units locked of 14 + next to watch
+PASS line 2 names constraint BUSY
+PASS render line labels ESTIMATE
+PASS WIP cap on its own line, Ready shown (stage limits off)
+PASS WIP stages on their own line vs caps, Ready shown (stage limits on)
+PASS dailies line
+PASS headline reads deliverables
+PASS healthy: no orders
+PASS idle constraint -> sev 3 order
+PASS idle shows IDLE
+PASS stale dailies -> order
+PASS no dailies at all -> order
+PASS known-bad guarded: 9 scheduled (backlog) is not over the WIP cap
+PASS WIP over cap -> order
+PASS not working -> no idle/dailies orders
+PASS every order uses DO NOW
+22/22 ALL PASS
+constraint_rc=0
+PASS focus unit read from jobs.json data, not hard-coded
+PASS allowed_units names the pipeline next unit
+PASS no focus in register = unrestricted
+PASS task-leading U5
+PASS task-leading U6
+PASS U5+U6 pair
+PASS U4->U5 join
+PASS id unit wins over a later reference
+PASS id segment U2
+PASS explicit units list
+PASS U56 id pair convention
+PASS units named mid-task still count
+PASS explicit unit field
+PASS kit/gate work is unit-neutral
+PASS explicit empty units = neutral
+PASS focus-unit job ranks first
+PASS unit-neutral job refills after focus work
+PASS held-unit job never ready
+PASS held focus-unit job is not ready
+PASS no focus = old behaviour
+PASS refill: focus first, positive-neutral after, held/unproven dropped
+PASS GRID-BENCH: no unit named is not neutral (01:35 regression)
+PASS FA-J35: no unit named is not neutral (01:35 regression)
+PASS explicit empty units = positively neutral
+PASS ops work is positively neutral
+PASS jobs_diag orders the ready Unit 1 job
+PASS jobs_diag never orders held Unit 5/6 jobs
+PASS jobs_diag never orders GRID-BENCH/FA-J35 during Unit-1 focus
+PASS method counts stay film-wide
+PASS method orders filtered to focus
+PASS no review order for held-unit build FA-J12
+ALL PASS
+focus_rc=0

@@ -1,0 +1,4 @@
+cpulock: normal waited 16.4s
+OK  c01 control Bookmark | stitch NaN on hidden frame f89   want PASS got PASS rc 0 n_fails 0 []
+OK  c01 control Leader | galleon NaN on hidden frame f1     want PASS got PASS rc 0 n_fails 0 []
+SUMMARY [(True, 'c01 control Bookmark | stitch NaN on hidden frame f89'), (True, 'c01 control Leader | galleon NaN on hidden frame f1')]

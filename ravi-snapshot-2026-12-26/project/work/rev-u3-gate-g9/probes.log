@@ -1,0 +1,39 @@
+cpulock: normal waited 36.6s
+ok   arrowless grid on hub                      G9 want PASS -- hub [0.1, -0.58, 0.1442]; judged grid origin 12 f; all within 0.0001 u
+ok   arrowless grid off hub +x0.01              G9 want FAIL -- hub [0.1, -0.58, 0.1442]; judged grid origin 12 f; grid origin 0.0100 u off spec hub [0.1, -0.58, 0.1442]
+ok   arrow without grid (shaft)                 G9 want FAIL -- hub [0.1, -0.58, 0.1442]; arrows drawn in f1-12 but the grid is never drawn there: tails unjudged
+ok   arrow without grid (rod)                   G9 want FAIL -- hub [0.1, -0.58, 0.1442]; arrows drawn in f1-12 but the grid is never drawn there: tails unjudged
+ok   arrowless off hub_u*0.99                   G9 want PASS -- hub [0.1, -0.58, 0.1442]; judged grid origin 12 f; all within 0.0001 u
+ok   arrowless off hub_u*1.01                   G9 want FAIL -- hub [0.1, -0.58, 0.1442]; judged grid origin 12 f; grid origin 0.0001 u off spec hub [0.1, -0.58, 0.1442]
+ok   arrowless off one frame f8                 G9 want FAIL -- hub [0.1, -0.58, 0.1442]; judged grid origin 12 f; grid origin 0.0020 u off spec hub [0.1, -0.58, 0.1442]
+ok   grid alpha 0 + shaft drawn                 G9 want FAIL -- hub [0.1, -0.58, 0.1442]; arrows drawn in f1-12 but the grid is never drawn there: tails unjudged
+ok   NaN grid origin arrowless (G0)             G0 want FAIL -- provenance: non-finite world matrices
+     NaN case rows: [('G0', False)]
+ok   shaft tail on hub                          G9 want PASS -- hub [0.1, -0.58, 0.1442]; judged grid origin 12 f, galleon tail 12 f; all within 0.0001 u
+ok   shaft tail off hub +x0.005                 G9 want FAIL -- hub [0.1, -0.58, 0.1442]; judged grid origin 12 f, galleon tail 12 f; Shaft | galleon tail 0.0050 u off grid origin (limit 0.0001)
+ok   rod plane z = hub                          G9 want PASS -- hub [0.1, -0.58, 0.1442]; judged grid origin 12 f, Rod | B023 EARLIER plane 12 f; all within 0.0001 u
+ok   rod plane z hub+0.01                       G9 want FAIL -- hub [0.1, -0.58, 0.1442]; judged grid origin 12 f, Rod | B023 EARLIER plane 12 f; Rod | B023 EARLIER axis z 0.1542..0.1542 != hub z 0.1442 (plane arrows share one height)
+ok   no grid no arrow chunk                     G9 want PASS -- no grid and no arrow drawn in f1-12: no hub subject in this chunk range
+ok   full-unit no subject                       G9 want FAIL -- no grid and no arrow drawn in f1-4084: full-unit dump with no hub subject (vacuous)
+BAD  DISJOINT shaft tail off hub 0.05           G9 want FAIL -- hub [0.1, -0.58, 0.1442]; judged grid origin 6 f; all within 0.0001 u
+BAD  DISJOINT rod z off 0.05                    G9 want FAIL -- hub [0.1, -0.58, 0.1442]; judged grid origin 6 f; all within 0.0001 u
+ok   live GEN c02 843-1300                      G0 want PASS -- provenance: depsgraph, nothing unevaluated, 518 frames x 1587 keys
+ok   live GEN c02 843-1300                      G8 want PASS -- Origin grid | Grid • size and history upright on 458 drawn frames: worst signed axis error 0.0000 deg (limit 0.1), min det 1.000, worst XY scale ratio 1.0000
+ok   live GEN c02 843-1300                      G9 want PASS -- hub [0.1, -0.58, 0.1442]; judged grid origin 458 f; all within 0.0001 u
+ok   live GEN c02 843-1300                      G10 want PASS -- grid present while subject f843-1300 (window f104-4084 from spec appear 98 + alpha rise 6, leave 4108 - exit 24): alpha>=0.9 scale>=0.8488; every frame
+ok   live GEN c02 843-1300                      G11 want PASS -- no Rim card drawn in f843-1300: no card subject in this chunk range
+ok   live GEN c02 843-1300                      FONT want PASS -- desk words omitted by spec; dump carries no desk-word objects, no desk_words library
+ok   live GEN c02 grid +x0.01                   G9 want FAIL -- hub [0.1, -0.58, 0.1442]; judged grid origin 458 f; grid origin 0.0100 u off spec hub [0.1, -0.58, 0.1442]
+ok   live GEN C1 reference                      G0 want PASS -- provenance: depsgraph, nothing unevaluated, 842 frames x 1587 keys
+ok   live GEN C1 reference                      G8 want PASS -- Origin grid | Grid • size and history upright on 744 drawn frames: worst signed axis error 0.0000 deg (limit 0.1), min det 1.000, worst XY scale ratio 1.0000
+ok   live GEN C1 reference                      G9 want PASS -- hub [0.1, -0.58, 0.1442]; judged grid origin 744 f, Rod | B023 EARLIER plane 105 f, Arrowhead | B023 EARLIER plane 105 f, Rod | B023 RECENT plane 69 f, Arrowhead | B023 RECENT plane 69 f; all within 0.0001 u
+ok   live GEN C1 reference                      G10 want PASS -- grid present while subject f104-842 (window f104-4084 from spec appear 98 + alpha rise 6, leave 4108 - exit 24): alpha>=0.9 scale>=0.8488; every frame
+ok   live GEN C1 reference                      G11 want PASS -- no Rim card drawn in f1-842: no card subject in this chunk range
+ok   live GEN C1 reference                      FONT want PASS -- desk words omitted by spec; dump carries no desk-word objects, no desk_words library
+ok   live v6 full unit                          G9 want FAIL -- hub [0.1, -0.58, 0.1442]; judged grid origin 3987 f, galleon tail 2709 f, yacht tail 2691 f, runabout tail 2673 f, canoe tail 2195 f, kayak tail 2186 f, coracle tail 1585 f, longship tail 1575 f, trireme tail 1565 f, carrack tail 1555 f, hovercraft tail 1545 f, houseboat tail 1535 f, speedboat tail 1525 f; grid origin 0.0582 u off spec hub [0.1, -0.58, 0.1442]; Shaft | galleon tail 0.0380 u off grid origin (limit 0.0001); Shaft | yacht tail 0.0380 u off grid origin (limit 0.0001); Shaft | runabout tail 0.0380 u off grid origin (limit 0.0001); Shaft | canoe tail 0.0380 u off grid origin (limit 0.0001); Shaft | kayak tail 0.0380 u off grid origin (limit 0.0001); Shaft | coracle tail 0.0380 u off grid origin (limit 0.0001); Shaft | longship tail 0.0380 u off grid origin (limit 0.0001); Shaft | trireme tail 0.0380 u off grid origin (limit 0.0001); Shaft | carrack tail 0.0380 u off grid origin (limit 0.0001); Shaft | hovercraft tail 0.0380 u off grid origin (limit 0.0001); Shaft | houseboat tail 0.0380 u off grid origin (limit 0.0001); Shaft | speedboat tail 0.0380 u off grid origin (limit 0.0001)
+ok   live v6 full unit G8                       G8 want PASS -- Grid • divisions upright on 3987 drawn frames: worst signed axis error 0.0000 deg (limit 0.1), min det 1.000, worst XY scale ratio 10000.0003
+ok   live v6 arrowless 843-1300                 G9 want FAIL -- hub [0.1, -0.58, 0.1442]; judged grid origin 458 f; grid origin 0.0582 u off spec hub [0.1, -0.58, 0.1442]
+census unit3-build/dump-gen/v6 f1-4084 grid drawn 3987 f; arrows (drawn, drawn-without-grid): {'Shaft | galleon': (2709, 0), 'Shaft | yacht': (2691, 0), 'Shaft | runabout': (2673, 0), 'Shaft | canoe': (2195, 0), 'Shaft | kayak': (2186, 0), 'Shaft | coracle': (1585, 0), 'Shaft | longship': (1575, 0), 'Shaft | trireme': (1565, 0), 'Shaft | carrack': (1555, 0), 'Shaft | hovercraft': (1545, 0), 'Shaft | houseboat': (1535, 0), 'Shaft | speedboat': (1525, 0)}
+census unit3-build/dump-gen/gen f1-842 grid drawn 744 f; arrows (drawn, drawn-without-grid): {'Rod | B023 EARLIER': (105, 0), 'Arrowhead | B023 EARLIER': (105, 0), 'Rod | B023 RECENT': (69, 0), 'Arrowhead | B023 RECENT': (69, 0)}
+census unit3-build/dump-gen-c02/gen f843-1300 grid drawn 458 f; arrows (drawn, drawn-without-grid): {}
+PROBES 31/33 as expected

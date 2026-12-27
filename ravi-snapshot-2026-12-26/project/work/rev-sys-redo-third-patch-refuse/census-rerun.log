@@ -1,0 +1,48 @@
+register jobs 1421
+decision-field spellings {'proposed_rescope': 1, 'redesign_of': 2, 'rescope': 2, 'rescope_decision': 26, 'rescope_needed': 4, 'rescope_note': 2, 'verdict_after_rescope': 2}
+chains 770
+AUDIT-U3-METHOD rounds [1, 2, 3] shortcuts 2 decision_on [] capped False closed True latest AUDIT-U3-METHOD-3 done
+CHUNK-MAP rounds [1, 2, 3] shortcuts 2 decision_on [] capped True closed False latest CHUNK-MAP-3 held
+CI-FRESHNESS-EDGES rounds [1, 2, 3] shortcuts 2 decision_on [] capped False closed True latest CI-FRESHNESS-EDGES-3 done
+DRAFT-DEFAULT rounds [40] shortcuts 0 decision_on [] capped False closed True latest DRAFT-DEFAULT-40 done
+DRAFT-PRESET rounds [1, 2, 3, 4] shortcuts 3 decision_on ['DRAFT-PRESET-3'] capped False closed True latest DRAFT-PRESET-4 done
+GATE-U2-GEN rounds [1, 2, 3] shortcuts 3 decision_on ['GATE-U2-GEN-3'] capped False closed False latest GATE-U2-GEN-3 superseded
+INV-U2 rounds [1, 2, 3] shortcuts 2 decision_on [] capped False closed True latest INV-U2-3 done
+INV-U2-RECHECK rounds [1, 2, 3, 4, 5] shortcuts 4 decision_on ['INV-U2-RECHECK-4'] capped False closed True latest INV-U2-RECHECK-5 done
+KIT-BUILD-NO-CI-GATE rounds [1, 2, 3, 4] shortcuts 2 decision_on [] capped False closed True latest KIT-BUILD-NO-CI-GATE-4 done
+KIT-MERGE-STAGING rounds [1, 2, 3] shortcuts 2 decision_on ['KIT-MERGE-STAGING-3'] capped False closed True latest KIT-MERGE-STAGING-3 done
+RD-SET-U2 rounds [1, 2, 3, 4] shortcuts 3 decision_on [] capped False closed True latest RD-SET-U2-4 done
+RQ-FLAMENCO-TRIAL rounds [1, 2, 3] shortcuts 2 decision_on [] capped True closed False latest RQ-FLAMENCO-TRIAL-3 held
+RS-FIRST-ROUND-CAUSES rounds [1, 2] shortcuts 2 decision_on ['RS-FIRST-ROUND-CAUSES-2'] capped False closed False latest RS-FIRST-ROUND-CAUSES-2 superseded
+SKILL-CHECKS-IN-SKILLS rounds [1, 2] shortcuts 2 decision_on [] capped True closed False latest SKILL-CHECKS-IN-SKILLS-2 done
+SYS-CI-GREEN-U3 rounds [1, 2, 3] shortcuts 3 decision_on ['SYS-CI-GREEN-U3-3'] capped False closed False latest SYS-CI-GREEN-U3-3 superseded
+SYS-CI-RENDER-DETECT rounds [1, 2] shortcuts 2 decision_on [] capped True closed False latest SYS-CI-RENDER-DETECT-2 superseded
+SYS-CLAIMPROOF-QUALITY-U3 rounds [1, 2, 3] shortcuts 3 decision_on ['SYS-CLAIMPROOF-QUALITY-U3-3'] capped False closed False latest SYS-CLAIMPROOF-QUALITY-U3-3 done
+SYS-CONTENTION-ATTRIB rounds [1, 2, 3] shortcuts 2 decision_on ['SYS-CONTENTION-ATTRIB-2'] capped False closed True latest SYS-CONTENTION-ATTRIB-3 done
+SYS-DAILIES-TRIGGER rounds [1, 2, 3] shortcuts 2 decision_on [] capped False closed True latest SYS-DAILIES-TRIGGER-3 done
+SYS-DASH-DEBT-UNION rounds [1, 2, 3] shortcuts 2 decision_on ['SYS-DASH-DEBT-UNION-2'] capped True closed False latest SYS-DASH-DEBT-UNION-3 superseded
+SYS-DRAFT-POLICY rounds [1, 2, 3] shortcuts 3 decision_on ['SYS-DRAFT-POLICY-3'] capped False closed False latest SYS-DRAFT-POLICY-3 done
+SYS-DRYRUN-CENSUS rounds [1, 2, 3] shortcuts 3 decision_on ['SYS-DRYRUN-CENSUS-3'] capped False closed False latest SYS-DRYRUN-CENSUS-3 superseded
+SYS-GEN-LAYER-PREFLIGHT rounds [1, 2, 3, 4] shortcuts 4 decision_on ['SYS-GEN-LAYER-PREFLIGHT-3', 'SYS-GEN-LAYER-PREFLIGHT-4'] capped False closed False latest SYS-GEN-LAYER-PREFLIGHT-4 superseded
+SYS-KNOWN-BAD-CATALOGUE rounds [1, 2, 3] shortcuts 2 decision_on [] capped False closed True latest SYS-KNOWN-BAD-CATALOGUE-3 done
+SYS-PROSE-COUNT-DRIFT rounds [1, 2, 3] shortcuts 2 decision_on [] capped False closed True latest SYS-PROSE-COUNT-DRIFT-3 done
+SYS-REDO-CHAIN-CAP rounds [1, 2, 3] shortcuts 2 decision_on [] capped False closed True latest SYS-REDO-CHAIN-CAP-3 done
+SYS-RULE1-GAP-REFIRE rounds [1, 2, 3, 4] shortcuts 3 decision_on ['SYS-RULE1-GAP-REFIRE-3', 'SYS-RULE1-GAP-REFIRE-4'] capped False closed True latest SYS-RULE1-GAP-REFIRE-4 done
+SYS-UNSEEN-SPELLINGS-GAP rounds [1, 2, 3] shortcuts 1 decision_on [] capped False closed True latest SYS-UNSEEN-SPELLINGS-GAP-3 done
+U-PREVIEW-MODE rounds [1, 2, 3] shortcuts 2 decision_on [] capped False closed True latest U-PREVIEW-MODE-3 done
+U2-BUILDER-CAMERA-KEYS rounds [1, 2, 3] shortcuts 1 decision_on [] capped False closed True latest U2-BUILDER-CAMERA-KEYS-3 done
+U2-COMPARE rounds [1, 2, 3] shortcuts 2 decision_on [] capped False closed True latest U2-COMPARE-3 done
+U2-COMPARE-CAMERA-FILTER rounds [1, 2, 3] shortcuts 2 decision_on [] capped False closed True latest U2-COMPARE-CAMERA-FILTER-3 done
+U2-DUMP-ACCEPT rounds [1, 2, 3, 4, 5] shortcuts 3 decision_on [] capped False closed True latest U2-DUMP-ACCEPT-5 done
+U2-FLIGHT-APEX rounds [1, 2, 3] shortcuts 2 decision_on [] capped False closed True latest U2-FLIGHT-APEX-3 done
+U2-INV-FADES rounds [18] shortcuts 0 decision_on [] capped False closed True latest U2-INV-FADES-18 done
+U2-SPEC rounds [1, 2, 3] shortcuts 2 decision_on [] capped False closed True latest U2-SPEC-3 done
+U3-CHUNK-STILLS rounds [1, 2, 3] shortcuts 2 decision_on [] capped False closed True latest U3-CHUNK-STILLS-3 done
+U3-KIT-STAGING rounds [1, 2, 3, 4, 5, 6, 7, 8, 9] shortcuts 8 decision_on ['U3-KIT-STAGING-3', 'U3-KIT-STAGING-4', 'U3-KIT-STAGING-5', 'U3-KIT-STAGING-6'] capped False closed True latest U3-KIT-STAGING-9 done
+U3-SCREENSHOT-TRACE rounds [1, 2, 3] shortcuts 2 decision_on [] capped False closed True latest U3-SCREENSHOT-TRACE-3 done
+U3-SPEC-SKELETON rounds [1, 2, 3, 4] shortcuts 3 decision_on ['U3-SPEC-SKELETON-3'] capped False closed True latest U3-SPEC-SKELETON-4 done
+U3-TEXT-OVERLAP-CHECK rounds [1, 2] shortcuts 2 decision_on [] capped True closed False latest U3-TEXT-OVERLAP-CHECK-2 superseded
+U4-STORY-ORDER-AUDIT rounds [1, 2, 3] shortcuts 2 decision_on [] capped False closed True latest U4-STORY-ORDER-AUDIT-3 done
+WIP-STAGES-LIVE rounds [1, 2, 3, 4, 5, 6] shortcuts 5 decision_on [] capped False closed True latest WIP-STAGES-LIVE-6 done
+chains with 3+ rounds or 2+ shortcuts 43
+capped now 6 ['CHUNK-MAP', 'RQ-FLAMENCO-TRIAL', 'SKILL-CHECKS-IN-SKILLS', 'SYS-CI-RENDER-DETECT', 'SYS-DASH-DEBT-UNION', 'U3-TEXT-OVERLAP-CHECK']

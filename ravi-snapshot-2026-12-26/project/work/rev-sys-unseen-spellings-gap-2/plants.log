@@ -1,0 +1,27 @@
+PASS claim 'None' capital + reason -> refuse (enumeration, no census)
+PASS claim ' none ' padded + reason -> accept
+PASS claim none + whitespace reason -> refuse
+PASS claim none + census beside it -> refuse
+PASS record [] -> refuse by name
+PASS record 0 -> refuse by name
+PASS claim 0 -> refuse by name
+PASS census [] falsy -> refuse by name
+PASS plant [] falsy -> refuse by name
+PASS spelling unhashable list -> refuse by name
+PASS count_outside 0.0 float -> refuse by name
+PASS count_outside 10**400 -> refuse by name
+PASS count_outside fragment 1 in log printing 10 -> refuse by name
+PASS log is a directory -> refuse by name
+PASS census command bare python3 -> refuse by name
+PASS outcome refused_by_name result silent PASS -> refuse by name
+PASS new review created done+verdict, no evidence -> refuse
+PASS verdict rewrite + evidence removed -> refuse
+OBSERVE verdict rewrite, old census record unchanged (stale evidence): ok=False msg=ValueError: review verdict timestamp: REV-SYS-RULE1-GAP-REFIRE-3: method_verdict written without a valid finished_at (first set of finished_at/finished/closed_a
+OBSERVE valid census record replaced by claim none on verdict rewrite: ok=False msg=ValueError: review verdict timestamp: REV-SYS-RULE1-GAP-REFIRE-3: method_verdict written without a valid finished_at (first set of finished_at/finished/closed_a
+OBSERVE done review carrying valid record deleted entirely: ok=True msg=
+OBSERVE type 'Review' capital closes, no evidence: ok=False msg=ValueError: review verdict timestamp: REV-SYS-RULE1-GAP-REFIRE-3: method_verdict written without a valid finished_at on its review (reviewed_by None names no re
+OBSERVE status 'Done' capital, verdict, no evidence: ok=False msg=ValueError: review spelling/shape evidence gate: REV-SYS-RULE1-GAP-REFIRE-3: review writing a verdict without spelling_shape_evidence; record spelling_shape_evi
+OBSERVE outcome refused_by_name, result 'FAIL x': ok=True msg=
+OBSERVE census command 'python3 x' (no real path): ok=True msg=
+OBSERVE claim none + extra key: ok=True msg=
+PLANTS PASS 0 failures

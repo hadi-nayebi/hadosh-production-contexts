@@ -1,0 +1,83 @@
+PASS enum scheduled->done evidence=valid -> accept
+PASS enum scheduled->done evidence=none -> accept
+PASS enum scheduled->done evidence=absent -> refuse
+PASS enum scheduled->done evidence=census only -> refuse
+PASS enum scheduled->done evidence=plant only -> refuse
+PASS enum running->done evidence=valid -> accept
+PASS enum running->done evidence=none -> accept
+PASS enum running->done evidence=absent -> refuse
+PASS enum running->done evidence=census only -> refuse
+PASS enum running->done evidence=plant only -> refuse
+PASS enum held->done evidence=valid -> accept
+PASS enum held->done evidence=none -> accept
+PASS enum held->done evidence=absent -> refuse
+PASS enum held->done evidence=census only -> refuse
+PASS enum held->done evidence=plant only -> refuse
+PASS enum superseded->done evidence=valid -> accept
+PASS enum superseded->done evidence=none -> accept
+PASS enum superseded->done evidence=absent -> refuse
+PASS enum superseded->done evidence=census only -> refuse
+PASS enum superseded->done evidence=plant only -> refuse
+PASS enum new done evidence=valid -> accept
+PASS enum new done evidence=none -> accept
+PASS enum new done evidence=absent -> refuse
+PASS enum new done evidence=census only -> refuse
+PASS enum new done evidence=plant only -> refuse
+enumeration cells 25
+PASS done history unrelated edit -> accept
+PASS done verdict change no evidence -> refuse
+PASS done verdict change with evidence -> accept
+PASS running verdict write no evidence -> refuse
+PASS running verdict write claim none -> accept
+PASS running review_verdicts write no evidence -> refuse
+PASS running no verdict -> accept
+PASS supersede no verdict -> accept
+PASS re-type review->ops closing no evidence -> refuse
+PASS re-type ops->review closing no evidence -> refuse
+PASS build code-done no spelling evidence -> accept
+PASS ops done no spelling evidence -> accept
+PASS valid record removed -> refuse
+PASS valid record invalidated -> refuse
+PASS valid record replaced by valid -> accept
+PASS invalid history record unrelated edit -> accept
+PASS shape record string -> refuse
+PASS shape record list -> refuse
+PASS shape record null -> refuse
+PASS shape claim empty -> refuse
+PASS shape claim int -> refuse
+PASS shape none no reason -> refuse
+PASS shape none empty reason -> refuse
+PASS shape none with census -> refuse
+PASS shape census string -> refuse
+PASS shape census empty dict -> refuse
+PASS shape census command placeholder -> refuse
+PASS shape census command no prefix -> refuse
+PASS shape census command empty -> refuse
+PASS shape census cwd wrong -> refuse
+PASS shape census cwd missing -> refuse
+PASS shape census count bool -> refuse
+PASS shape census count string -> refuse
+PASS shape census count negative -> refuse
+PASS shape census count float -> refuse
+PASS shape census count not printed -> refuse
+PASS shape census log missing -> refuse
+PASS shape census log nonexistent -> refuse
+PASS shape plant spelling empty -> refuse
+PASS shape plant spelling int -> refuse
+PASS shape plant outcome silent -> refuse
+PASS shape plant outcome missing -> refuse
+PASS shape plant result empty -> refuse
+PASS shape plant refused outcome silent result -> refuse
+PASS shape plant list -> refuse
+PASS shape plant outcome flagged -> accept
+PASS shape plant outcome accepted_finding -> accept
+PASS shape plant outcome outside_boundary -> accept
+live rows since baseline: 6
+PASS live rows since baseline >= 3
+PASS live close REV-SYS-PROSE-COUNT-DRIFT no evidence -> refuse
+PASS live close REV-SYS-RULE1-GAP-REFIRE-2 no evidence -> refuse
+PASS live close REV-SYS-RULE1-GAP-REFIRE-3 no evidence -> refuse
+PASS live close REV-U4-LABEL-STANDARD-AUDIT no evidence -> refuse
+PASS live close REV-U4-PAUSE-RETIME-AUDIT no evidence -> refuse
+catalogue mutants: 114 survivors allowed by name: 21
+ALL PASS test_review_spelling_evidence

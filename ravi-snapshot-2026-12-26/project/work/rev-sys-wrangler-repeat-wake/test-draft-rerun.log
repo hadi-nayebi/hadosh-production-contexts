@@ -1,0 +1,34 @@
+cpulock: normal waited 357.2s
+PASS grid counts c01/c02/c03 = 281/154/296
+PASS finished draft + idle slot wakes by name (02:36 known-bad)
+PASS parked final stays silent queued_for_final
+PASS summary finished 296/296
+PASS finished draft + Blender busy: no wake
+PASS drawing + live: running, no wake
+PASS drawing + idle but fresh frames: no wake yet
+PASS half-drawn + idle + stale wakes
+PASS complete + checks FAIL named, never finished
+PASS complete + no checks recorded named, never finished
+PASS partial checks (only draft-frames) named missing, never finished
+PASS partial checks (no unit-gate) named missing, never finished
+PASS partial checks (suffixed compare only) named missing, never finished
+PASS full set + extra PASS (live c02 shape) finishes
+PASS garbage manifest refuses by name
+PASS wrongtype manifest refuses by name
+PASS mismatch manifest refuses by name
+PASS newest manifest wins (redraw c03 over finished c02)
+PASS no draft tree: silent, state none
+PASS missing draft root: state none, no crash
+PASS same chunk/manifest idle->live->idle wakes once
+PASS handled finish stays in summary as already_woken
+PASS woken tag is chunk + manifest sha256
+PASS new manifest wakes again
+PASS redrawn manifest also wakes only once
+PASS malformed woken state str still wakes
+PASS malformed woken state list still wakes
+PASS malformed woken state dict still wakes
+PASS legacy active wake adopted, no repeat on upgrade
+PASS legacy wake for an older manifest does not suppress redraw
+PASS finished order names ready Blender job
+PASS no ready Blender job: idle slot named not a fault
+FAILURES none

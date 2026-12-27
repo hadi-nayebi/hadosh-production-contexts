@@ -1,0 +1,22 @@
+decision spellings outside claimed set: {'proposed_rescope': 1, 'redesign_of': 2, 'rescope': 2, 'rescope_needed': 4, 'rescope_note': 2, 'verdict_after_rescope': 2}
+count_outside 13
+CHUNK-MAP latest CHUNK-MAP-3 held None | superseded_by None  | redesign_of on successor None | decision_on_chain []
+RQ-FLAMENCO-TRIAL latest RQ-FLAMENCO-TRIAL-3 held None | superseded_by None  | redesign_of on successor None | decision_on_chain []
+SKILL-CHECKS-IN-SKILLS latest SKILL-CHECKS-IN-SKILLS-2 done shortcut | superseded_by None  | redesign_of on successor None | decision_on_chain []
+SYS-CI-RENDER-DETECT latest SYS-CI-RENDER-DETECT-2 superseded shortcut | superseded_by SYS-CI-RENDER-DETECT-REDESIGN ('done', 'right way') | redesign_of on successor None | decision_on_chain []
+SYS-DASH-DEBT-UNION latest SYS-DASH-DEBT-UNION-3 superseded None | superseded_by SYS-DASH-PANELS-AGREE ('done', 'shortcut') | redesign_of on successor None | decision_on_chain ['SYS-DASH-DEBT-UNION-2']
+U3-TEXT-OVERLAP-CHECK latest U3-TEXT-OVERLAP-CHECK-2 superseded shortcut | superseded_by KIT-DRAWN-OPACITY ('done', 'right way') | redesign_of on successor U3-TEXT-OVERLAP-CHECK (2 rejected rounds; change 4) | decision_on_chain []
+--- plants (reviewer, not in builder probe) ---
+P1 redesign-suffix closed right way, capped: ['X']
+P2 new-base redesign closed right way, capped: ['X']
+P3 decision-on-older naming latest, superseded, capped: ['X']
+P4 held round3 no decision, capped: ['X'] | launch refused: True
+P5 entry field rescopeDecision register refused: True
+P5 entry field Rescope_Decision register refused: True
+P5 entry field redesign-decision register refused: True
+P5 entry field rescope register refused: True
+P6 verdict 'Shortcut' capped: ['X']
+P6 verdict 'SHORTCUT (superseded)' capped: ['X']
+P6 verdict 'wrong way' capped: ['X']
+P7 padded-short removed_cause register refused: True
+P7 real removed_cause register allowed: True

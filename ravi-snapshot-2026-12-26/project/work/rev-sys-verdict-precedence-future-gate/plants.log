@@ -1,0 +1,21 @@
+PASS set closed_at=['soon'] beside valid finished_at refused by name, nothing persisted
+PASS set finished={'t': 1} beside valid finished_at refused by name, nothing persisted
+PASS set closed_at=nan beside valid finished_at refused by name, nothing persisted
+PASS set closed_at=True beside valid finished_at refused by name, nothing persisted
+PASS set created='soon' beside valid finished_at refused by name, nothing persisted
+PASS set registered_at=False beside valid finished_at refused by name, nothing persisted
+PASS set slot_acquired='soon' beside valid finished_at refused by name, nothing persisted
+PASS set created_at=['2026-12-25T06:10:00-05:00'] beside valid finished_at refused by name, nothing persisted
+PASS batch with one shadowed garbage refuses atomically
+NOTE pre-existing garbage closed_at entering done: msg=None
+PASS named limit holds as stated (pre-existing passes)
+PASS read precedence agrees {'finished_at': '2026-12-25T06:10:00-05:00', 'finished': 'soon'}
+PASS read precedence agrees {'finished_at': False, 'finished': '2026-12-25T06:10:00-05:00'}
+PASS read precedence agrees {'finished_at': '2026-12-25T06:10:00-05:00', 'closed_at': 'soon'}
+PASS read precedence agrees {'finished_at': 'soon', 'finished': '2026-12-25T06:10:00-05:00'}
+PASS read precedence agrees {'finished_at': 0, 'finished': '2026-12-25T06:10:00-05:00'}
+PASS read precedence agrees {'closed_at': '2026-12-25T06:10:00-05:00'}
+PASS read precedence agrees {}
+CENSUS jobs=1283 garbage=0 [] valid+garbage finish pairs=0
+PASS live census: no garbage, no mixed pairs
+ALL PASS

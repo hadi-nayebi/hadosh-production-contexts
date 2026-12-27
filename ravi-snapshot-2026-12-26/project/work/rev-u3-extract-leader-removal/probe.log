@@ -1,0 +1,19 @@
+cpulock: normal waited 22.5s
+PASS removed_v6 unhashable list member [extract_spec_u3: intended-differences x removed_v6 must be a]
+PASS removed_v6 unhashable dict member [extract_spec_u3: intended-differences x removed_v6 must be a]
+PASS removed_v6 is a dict [extract_spec_u3: intended-differences x removed_v6 must be a]
+PASS removed_v6 None [extract_spec_u3: intended-differences x removed_v6 must be a]
+PASS removed_v6 bool member [extract_spec_u3: intended-differences x removed_v6 must be a]
+PASS must_not_draw_gen bare string [extract_spec_u3: intended-differences x must_not_draw_gen mu]
+PASS differences is a dict [extract_spec_u3: intended-differences.json "differences" mus]
+PASS entry is a list [extract_spec_u3: intended-differences entry must be an objec]
+PASS doc is a list [extract_spec_u3: intended-differences.json "differences" mus]
+PASS doc None [extract_spec_u3: intended-differences.json "differences" mus]
+PASS empty differences -> nothing removed, all 4 kept
+PASS entry without removal keys -> nothing removed
+PASS line-name-only match skipped
+PASS items carrack removed, 3 kept
+PASS all four removed -> none kept
+PASS live: kept 3 items, skipped galleon
+PASS live: GridZ spindle in removed set (must_not_draw_gen read)
+FAILURES none

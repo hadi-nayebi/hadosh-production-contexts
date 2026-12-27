@@ -1,0 +1,9 @@
+items: 3
+container keys: ['_doc', 'items']
+item keys: Counter({('catchup', 'disclosed', 'end', 'id', 'start'): 3})
+disclosed values: Counter({'True': 3})
+time types: Counter({'str': 6})
+catchup path extensions: ['.mp3', '.mp3']
+count_outside: 0
+catchup paths exist: [True, True]
+ids: ['V-20261226-0855', 'V-20261226-0919', 'V-20261226-0952']

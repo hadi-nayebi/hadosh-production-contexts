@@ -1,0 +1,52 @@
+PASS refuse fragment 'range 42–35'
+PASS refuse fragment 'mult 42×35'
+PASS refuse fragment 'pipe 42|35'
+PASS refuse fragment 'semi 42;35'
+PASS refuse fragment 'triple 42/35/36'
+PASS refuse fragment 'clock 42:35:36'
+PASS refuse fragment 'dots 42..35..36'
+PASS refuse fragment 'sci 1E+5'
+PASS refuse fragment 'under 42_000_000'
+PASS refuse fragment 'money $42'
+PASS refuse fragment 'word word42word'
+PASS refuse fragment 'pct 42%–35%'
+PASS refuse fragment 'sup ²'
+PASS refuse fragment 'arab ٤٢'
+PASS refuse fragment 'paren (42/35)'
+PASS refuse fragment 'comma 42/35, done'
+PASS refuse boundary 'bare 42'
+PASS refuse boundary 'frac 42/35'
+PASS refuse boundary 'dec 42.0'
+PASS honest 'range 42–35'
+PASS honest 'mult 42×35'
+PASS honest 'pipe 42|35'
+PASS honest 'semi 42;35'
+PASS honest 'triple 42/35/36'
+PASS honest 'clock 42:35:36'
+PASS honest 'dots 42..35..36'
+PASS honest 'sci 1E+5'
+PASS honest 'under 42_000_000'
+PASS honest 'money $42'
+PASS honest 'word word42word'
+PASS honest 'pct 42%–35%'
+PASS honest 'sup ²'
+PASS honest 'arab ٤٢'
+PASS honest 'eq 42'
+PASS honest 'tilde 42'
+PASS honest 'paren 42'
+CENSUS abuse test(?:_[a-z]+)+_\d+: 1 distinct ['test_rules_0155']
+CENSUS abuse [a-z]+/\d+\.(?:json|py|log): 0 distinct []
+CENSUS abuse (?i:sha|unit|float|python|rc|mp)\d+: 10 distinct ['Unit2', 'Unit3', 'float64', 'mp4', 'python3', 'rc0', 'rc1', 'unit1']
+CENSUS abuse [a-z]+/[a-z]\d+: 0 distinct []
+CENSUS abuse [A-Za-z]\d+/[A-Za-z]\d+: 2 distinct ['C5/C6', 'u3/c04']
+CENSUS abuse [0-9a-f]{8,}\.\.\.\d+: 1 distinct ['e6ecc3aa...4901']
+CENSUS abuse [a-z]\d+-\d+: 8 distinct ['f1-16', 'f101-144', 'f1305-1318', 'f17-46', 'f3706-3846', 'f696-707', 'f76-128', 'f77-100']
+INFO exempt test_total_42: identifier
+INFO exempt counts/42.json: path
+INFO exempt sha42: identifier
+INFO exempt unit42: identifier
+INFO exempt total/f42: identifier
+INFO exempt C42/C43: identifier
+INFO exempt abcdef12...34: hash
+INFO exempt f1-9999: identifier
+PLANTS PASS 0 failures []

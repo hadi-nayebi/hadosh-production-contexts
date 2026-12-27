@@ -1,0 +1,19 @@
+census video-kind 830 claimed ['build', 'research', 'review']
+video type 'build' 411
+video type 'ops' 7
+video type 'publish' 5
+video type 'research' 92
+video type 'research+build' 1
+video type 'review' 314
+count_outside 13 distinct_outside 3
+PASS unseen builds/build+review/other/NUL/padded-research all other: {'build': 0, 'research': 0, 'review': 0, 'other': 5}
+PASS hostile bt bool fails closed: video_flat_2 ['video_build_done']
+PASS hostile bt float half fails closed: video_flat_2 ['video_build_done']
+PASS hostile bt negative fails closed: video_flat_2 ['video_build_done']
+PASS hostile build_done only, no bt fails closed: video_flat_2 ['video_build_done']
+PASS hostile bt only, no build_done fails closed: video_flat_2 ['video_build_done']
+PASS historical no-split window unchanged: improving []
+OBSERVE per_h NaN build-bearing: improving []
+OBSERVE line bt list raises AttributeError 'list' object has no attribute 'get'
+OBSERVE line bt str values -> Throughput (?-21:00): 54 video jobs done (26.98/h; build 5 (nan/h), research 27, review 22, other 0), lead time median 6.2 min, fi
+plants ALL PASS

@@ -1,0 +1,8 @@
+PASS build+review REV- registration refused by vocabulary, not cap job REV-X: type 'build+review' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+PASS drift predicate does not cap build+review REV- chain 
+PASS build+review REV- launch refused by vocabulary, not cap job REV-X: type 'build+review' not in ('build', 'ops', 'research', 'publish', 'review', 'research+build')
+PASS build+review capped cell refused by cap by name redo chain cap: X-4: redo chain X already has 3 shortcut verdicts (X, X-2, X-3); the third shortcut stops the chain. Write rescope_decision (re-scoped claim enu
+PASS drift predicate caps bare X chain 
+PASS under-cap build registration allowed 
+PASS build+review REV- own-base reviews: cap refuses redo chain cap: REV-Z-4: redo chain REV-Z already has 3 shortcut verdicts (REV-Z, REV-Z-2, REV-Z-3); the third shortcut stops the chain. Write rescope_decision 
+ALL PASS

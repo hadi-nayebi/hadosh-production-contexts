@@ -1,0 +1,12 @@
+PASS files->padded ' none ' -> REFUSED ['PLANT: recorded prose_count_evidence files record may not be replaced by claim "none": bound prose entries are evidence and a still-valid emptier record is weakening (strengthen it, never empty it)']
+PASS prose symlink path, log real file -> REFUSED ["PLANT: prose_count_evidence.files[0].logs 'work/rev-sys-prose-count-drift-2/tmp/README.md' is the declared prose file 'work/rev-sys-prose-count-drift-2/tmp/link.md' itself (same file, whatever the spelling): prose is not its own stored log; a derived count binds to stored command output, never to the prose quoting it", "PLANT: prose_count_evidence.files[0] prose tokens ['42'] in 'work/rev-sys-prose-count-drift-2/tmp/link.md' not printed whole in its stored logs: a derived count in evidence prose binds to a stored command/log like a code_done derived entry, is exempted by name with a reason, or is removed"]
+PASS entry swap to identical copy -> REFUSED ["PLANT: recorded prose_count_evidence prose entries may not be removed once recorded (['work/rev-sys-prose-count-drift-2/tmp/README.md'] gone; add entries to strengthen, never delete bound prose)"]
+PASS cross-cwd other declared prose as log -> REFUSED ["PLANT: prose_count_evidence.files[1].logs '../../../../projects/section-zero-blender/work/rev-sys-prose-count-drift-2/tmp/README.md' is the declared prose file 'work/rev-sys-prose-count-drift-2/tmp/README.md' itself (same file, whatever the spelling): prose is not its own stored log; a derived count binds to stored command output, never to the prose quoting it", "PLANT: prose_count_evidence.files[1] prose tokens ['26', '2026', '00:09', '5', '12', '3+', '3', '0', '1'] in 'review-method/README.md' not printed whole in its stored logs: a derived count in evidence prose binds to a stored command/log like a code_done derived entry, is exempted by name with a reason, or is removed"]
+PASS files->none+files key -> REFUSED ['PLANT: recorded prose_count_evidence may not be removed or invalidated; the bound prose record stands']
+PASS bound files control -> ACCEPTED []
+PASS none->files strengthening -> ACCEPTED []
+PASS files unchanged unrelated -> ACCEPTED []
+OBSERVE files->none after prose edited unbound -> ACCEPTED []
+OBSERVE files->none on review-typed job -> ACCEPTED []
+OBSERVE files->files exempt-all-tokens -> ACCEPTED []
+PLANTS PASS 8 FAIL 0

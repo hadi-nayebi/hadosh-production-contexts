@@ -1,0 +1,4 @@
+jobs 1430
+waiting_on carriers 1 [('LOCK-U3', 'dict', ['delivered', 'since', 'who'])]
+synonym wait/await field spellings outside waiting_on/waiting_on_job: []
+count_outside 0

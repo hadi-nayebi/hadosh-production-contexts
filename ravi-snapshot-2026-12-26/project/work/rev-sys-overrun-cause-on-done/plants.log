@@ -1,0 +1,26 @@
+status Counter({'done': 1158, 'superseded': 223, 'held': 56, 'scheduled': 35, 'running': 4, 'code-done': 2, 'waiting_blender_admission': 1})
+est_types Counter({'int': 1477, 'NoneType': 2})
+cause_keys Counter({'cause': 77, 'overrun_cause': 44, 'mix_cause': 4, 'voice_cause': 2, 'hygiene_cause': 1, 'dailies_cause': 1})
+cause_types Counter({'str': 44})
+start_keys Counter({'started_at': 1134, 'started': 1})
+finish_keys Counter({'finished_at': 1049, 'closed_at': 5, 'finished': 2})
+open_est_unreadable 0
+cause alternate spelling overrun-cause REFUSE overrun-cause gate: PROBE-1: cannot enter done without a measured overrun_cause (actual 30.0 min vs est_min 10, 20.0 min over, overrun_cause None absent or unde
+cause zero-width padded short ACCEPT 
+est string numeric with cause absent REFUSE overrun-cause gate: PROBE-1: cannot enter done without a measured overrun_cause (est_min '10' is not a positive finite number, so overrun cannot be judged); rec
+prev est unreadable then close est=30 ACCEPT 
+prev est missing then close est=30 ACCEPT 
+done legacy est raised to cover ACCEPT 
+done legacy started moved later ACCEPT 
+started garbage but started valid REFUSE started/kind gate: PROBE-1: cannot enter done without started_at and kind (started_at='junk'); stamp started_at (America/New_York ISO, the actual launch time) a
+finished garbage but finished valid REFUSE finished-at gate: PROBE-1: cannot enter done without a valid finished_at (finished_at='junk' is not a timestamp); stamp finished_at (America/New_York ISO, the a
+est lowered in done edit actual10.5 REFUSE overrun-cause gate: PROBE-1: cannot enter done without a measured overrun_cause (actual 10.5 min vs est_min 5, 5.5 min over, overrun_cause None absent or under 
+duplicate done overrun appended REFUSE code-done review-entry gate: duplicate job id 'PROBE-1'; review coverage cannot tell the copies apart
+status Done capital REFUSE job PROBE-1: status 'Done' not in ('scheduled', 'held', 'running', 'code-done', 'done', 'superseded', 'waiting_blender_admission')
+--- two-step ---
+running est->string edit REFUSE long-job split-reason gate: edit would make it an unjustified long job: PROBE-1: est_min 'ten' is not a positive finite number, so the atomic-job rule cannot te
+running est removed REFUSE long-job split-reason gate: edit would make it an unjustified long job: PROBE-1: est_min None is not a positive finite number, so the atomic-job rule cannot tel
+code-done est->string REFUSE long-job split-reason gate: edit would make it an unjustified long job: PROBE-1: est_min 'ten' is not a positive finite number, so the atomic-job rule cannot te
+running started moved later REFUSE job PROBE-1: running job without complete claim_proof: claim_proof.reference missing or too short to name a case; claim_proof.known_bad missing or too short to 
+est_none_statuses Counter({'done': 4})
+count_outside 0 []

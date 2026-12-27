@@ -1,0 +1,144 @@
+derived claims 275
+shape integer tokens 482 examples ['6', '51', '21', '42', '0', '18898', '5', '1']
+shape identifier tokens 154 examples ['v6', 'f2471', 'G11', 'C1', 'C2', 'C3', 'f2552', 'mp4']
+shape other tokens 147 examples ['C1/C2/C3', 'u2-cam-rig', 'e6ecc3aa', 'look_census_rc=0', 'dryrun_rc=0', 'preflight_rc=1', '63+67', 'sets/19674']
+shape fraction/ratio tokens 65 examples ['32/35', '30/30', '21/24', '22/24', '17/17', '166/166', '24/24', '23/24']
+shape range tokens 37 examples ['1-842', '843-1302', '1303-2188', '1-1962', '3704-3849', '3926-3938', '3432-4084', '1273-2218']
+shape decimal tokens 33 examples ['726.6', '0.0', '588.9', '583.8', '6.0', '9.9', '0.0001', '0.02']
+shape decimal+unit tokens 20 examples ['-24.6px', '2.357946u', '0.0122px', '0.0001u', '208.2px', '-2.4px', '21.2px', '29.533s']
+shape e-notation tokens 12 examples ['2e-4', '5.83e-05', '1.66e-04', '2e-06', '1.76e-06', '1e-3', '7.78e-08', '3.55e-05']
+shape integer+unit tokens 11 examples ['560s', '1200s', '2x', '120s', '18s', '813f', '24h']
+shape hash tokens 5 examples ['e6ecc3aafe98557c0d0aa69472a14cc98b487729cd687cd3354fb0f38dc24901', '8774e1c8aa503224867426fafb296f0b5efa96d102d69a76d1cf86370e8267ea', '22a5d50d61e920bb15d918f03f2ca8647043e231e3ad4af12096e3df2b3059b7', 'e34c02b5590f723f2b91666c3cf5bcd16ee88307309f14262eb293ebb7d7d620', '2093c8fb83426b5134a9fad195a5d3e8b97bf4306f6578ac43ec47e17cd05ea3']
+shape time tokens 5 examples ['01:47', '06:27', '02:31', '05:47', '08:30']
+shape dimension tokens 4 examples ['1280x720']
+shape time-range tokens 4 examples ['03:39-05:39', '05:39-07:39']
+shape dotdot-range tokens 2 examples ['0..5']
+shape number/word tokens 2 examples ['352/chunk']
+shape slash-unit tokens 1 examples ['0.74s/f']
+residual distinct 121 tokens 147
+residual 1 0.002/0.002/0.002/1.74924
+residual 1 0.0202/0.693088/0.99999
+residual 1 0.234551/0.205079/0.162029
+residual 1 00:00-Dec
+residual 1 1-680/681-1298/1299-1962
+residual 1 1273,2218
+residual 1 1283-
+residual 1 1363/1415/1469
+residual 2 15/15/30/30/30
+residual 1 150-cell
+residual 2 193/193/181/0/0/0
+residual 1 19B+5C
+residual 1 1c7c1053
+residual 1 1caac6a2
+residual 1 21ca62df
+residual 1 227/207/222=656
+residual 2 22a5d50d
+residual 1 253767d9
+residual 2 281/154/296
+residual 1 2e-6-
+residual 1 33-
+residual 2 37.4/33.2/57.1/52.0/51.7
+residual 1 460f/15.333s
+residual 1 4aaa3c56
+residual 1 4f5197a8
+residual 1 50c774a6
+residual 1 5406f/180.2s
+residual 1 63+67
+residual 2 7578/4662/8514/7380/5157/5877
+residual 1 8+3
+residual 1 8/3/3
+residual 1 842f/28.067s
+residual 1 8ff59ad3
+residual 1 91bfcf2a
+residual 1 9e23b4b5
+residual 1 B0..B3
+residual 1 C1-C5
+residual 1 C1/C2/C3
+residual 1 C5/C6
+residual 1 DAILY-U3-C4/C5/C6
+residual 2 G0/G8/G9/G10/FONT
+residual 2 G8/G9/G10/FONT
+residual 2 L5_look
+residual 1 L6d_camera_children
+residual 1 L9_probe
+residual 1 LIVE-5
+residual 1 LIVE-6
+residual 1 SHA-256
+residual 1 U1/U2/U3
+residual 1 U3-COMPARE-EPISODE-AXIS
+residual 2 U3-GEN-C6
+residual 1 U3-INTENDED-DIFF-FIELDS
+residual 1 U3-KIT-STAGING-2/-3/-5
+residual 2 U3-REBIND-C01..C05-BEAD
+residual 1 U3-REBIND-C03-BEAD
+residual 1 U3-SPEC-SKELETON-2
+residual 1 a5590b3e
+residual 1 ac13f071
+residual 1 ac13f071d3e9
+residual 1 b31cc73c
+residual 3 b31cc73c/e3131006/bd0e7da9
+residual 1 b78eda1b
+residual 1 c01-c05
+residual 3 c01-c06
+residual 3 c01/c02/c03
+residual 1 c19ebb42
+residual 1 c7fe8413
+residual 1 ccc32ec1
+residual 1 constant-fac-0
+residual 1 d43e3874
+residual 2 daad52b4
+residual 1 draft/u3/compare.json
+residual 1 draft/u4/
+residual 1 dropped/6
+residual 1 dryrun_rc=0
+residual 1 dump_build_objects=1376
+residual 2 e6ecc3aa
+residual 1 e6ecc3aa...4901
+residual 1 f1-16
+residual 2 f1305-1318
+residual 1 f17-46
+residual 1 f3706-3846
+residual 1 f51ef021
+residual 1 f76-128
+residual 1 f77-100
+residual 1 frames1-2748
+residual 1 frames1-4084
+residual 1 groups/0
+residual 1 job/1
+residual 1 look_census_rc=0
+residual 1 med=19.4
+residual 1 meshes=1022
+residual 1 n=0
+residual 2 n=1
+residual 1 n=124
+residual 1 n=4
+residual 1 objects=1376
+residual 1 preflight_rc=1
+residual 1 rerun_rc=0
+residual 1 result:5
+residual 2 rules/44
+residual 1 script_sha256
+residual 1 sets/19674
+residual 1 sets450/assets885/dict39/camera2
+residual 1 shapes/12
+residual 1 size5/history7/speed5
+residual 1 slot-1
+residual 2 step3/40%/samples1
+residual 1 strips=0
+residual 1 test_gate_u3_gen.py
+residual 2 test_rules_0155
+residual 1 total21/1
+residual 1 total27/0
+residual 2 u2-cam-rig
+residual 1 u3-gen.wav
+residual 1 u3/c04
+residual 1 u3_props
+residual 1 u3_props.blend
+residual 2 unit+c01-c06
+residual 1 unit+c01..c05
+residual 1 units-01-03-joined.wav
+dimension claims 4 ['DAILY-U3-C3', 'DAILY-U3-C4', 'DAILY-U3-C5', 'DAILY-U3-C6-CHUNK']
+slash-unit claims 1 ['U4-ASSEMBLY-DRYRUN-PLAN']
+number/word claims 2 ['U3-COMPARE-HARDEN', 'U3-COMPARE-HARDEN-2']
+dotdot-range claims 2 ['SYS-AUDITOR-WIP-UNDER-REVIEW', 'SYS-UNDER-REVIEW-CAP']
+derived entries 275 unbound claim numbers 126

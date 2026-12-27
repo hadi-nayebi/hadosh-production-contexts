@@ -1,0 +1,31 @@
+PASS fam C1=C01 
+PASS fam bare=round2 
+PASS fam REV distinct 
+PASS fam U3/U4 distinct 
+PASS fam 0155 kept 
+PASS fam C123 kept 
+FAIL fam chunk+round 
+PASS ratio exactly1.5 disarmed 
+PASS est==actual passes 
+PASS est just under named 
+PASS refusal names sibling/actual/both remedies U3-REBIND-C03-BEAD: est_min 30 is stale -- last sibling U3-REBIND-C01-BEAD took 37.4 min against est_min 15 (over 1.5x), so the estimate never learned from the measured actual; rebase est_min to at least 37.4 (over 25 also needs long_reason/split_into) or record est_rebase_reason saying why this sibling measurably differs
+PASS reason ok exempts 
+PASS reason padded nonsense (observed)
+PASS last within ratio disarms (est30<50) (observed)
+PASS register stale held refused 
+PASS register rebased clean 
+PASS held->running refused 
+PASS held->scheduled refused 
+PASS unrelated edit passes 
+PASS lower est while stale refused 
+PASS raise est still stale passes (improving) 
+PASS sibling finishing same edit does not block 
+PASS ...but then named by check 
+PASS reason removal refused 
+PASS register done stale passes 
+PASS hostile NoneType no crash None
+PASS hostile list no crash None
+PASS hostile dict no crash None
+PASS hostile dict no crash None
+PASS hostile dict no crash None
+FAILURES ['fam chunk+round']

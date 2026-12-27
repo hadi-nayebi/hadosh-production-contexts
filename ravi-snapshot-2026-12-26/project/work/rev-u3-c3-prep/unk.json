@@ -1,0 +1,48 @@
+{
+ "job": "U3-COMPARE",
+ "verdict": "FAIL",
+ "n_fails": 4,
+ "frames": [
+  1303,
+  2188
+ ],
+ "gen_sha256": "synthetic-c3-proof",
+ "ref_source_sha256": "a61a5be80de42cdcf7fe87afacce37402bce094fe0b8551ccb2f9c2fd44a3c7a",
+ "judged": {
+  "matrix": 674533,
+  "presence": 739810,
+  "colour": 680182,
+  "head_geometry": 2675,
+  "camera_px": 8236,
+  "finite": 1415008,
+  "removed": 2,
+  "boat_arrow": 2974
+ },
+ "camera_worst_px": 0.0,
+ "fails": [
+  [
+   1303,
+   "Arrowhead.005",
+   "boat-built-name-unknown-boat",
+   "Arrowhead | dinghy"
+  ],
+  [
+   1303,
+   "canoe",
+   "boat-no-built-name",
+   "map_arrows boat has 0 built_names mappings"
+  ],
+  [
+   1890,
+   "Arrowhead.005",
+   "boat-arrowhead-no-built-name",
+   "Arrowhead.005"
+  ],
+  [
+   1303,
+   "Arrowhead | canoe",
+   "undeclared-in-gen",
+   ""
+  ]
+ ]
+}

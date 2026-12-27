@@ -1,0 +1,8 @@
+jobs 1325
+verdict_class over jobs with method_verdict: {'right': 546, 'shortcut': 298, None: 6}
+U3-KIT-STAGING-2 class shortcut substring-right True
+U3-KIT-STAGING-3 class shortcut substring-right True
+U3-KIT-STAGING-5 class shortcut substring-right True
+U3-SPEC-SKELETON-2 class shortcut substring-right True
+05:39-07:39 Dec 26 fix_n 0 med None excluded ['RD-AUDIO']
+wide Dec 25 00:00-Dec 26 08:30 fix_n 29 med 12.0 excluded ['AUDIT-U3-METHOD-3', 'RD-AUDIO', 'REV-INV-U2-FIX', 'REV-REDO2-U3-GEN-C5-PHOTO-CHECK', 'U1-ARC-123', 'U1-ARC-ENGLISH', 'U1-ARC-NUMBERS', 'U1-ARC-WORDS', 'U1-AUDIO-KIT', 'U1-CAM-RIG', 'U1-PENCIL-PATH', 'U1-SESSION1-FIX', 'U1-SIGN-KEEP', 'U1-TRAY-SPARSE', 'U3-PHOTO-APPLY-2']

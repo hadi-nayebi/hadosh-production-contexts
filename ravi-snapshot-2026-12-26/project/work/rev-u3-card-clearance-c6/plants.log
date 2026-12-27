@@ -1,0 +1,22 @@
+cpulock: normal waited 9.4s
+gen blend sha256 == dump header: fdbc8d35bdf12fe99c5b25ac605ef99b6cb1c5be0e776804b99587526d258733
+== c06 gen: 12 covers x 24 points, 276 pairs judged, frames 3462-4084 ==
+worst settled gap overall: 21.2 px (Rim | speedboat vs Map pin | hovercraft f3462, card speed 0.00 px/f)
+worst moving gap overall: no moving frames
+hit pairs by class: {} total 0
+PASS honest control copy 0 hits None
+meta frames field: [3432, 4084] f0 used 3432 nf 653
+gen blend sha256 == dump header: fdbc8d35bdf12fe99c5b25ac605ef99b6cb1c5be0e776804b99587526d258733
+== c06 gen: 12 covers x 24 points, 276 pairs judged, frames 3462-4084 ==
+worst settled gap overall: -21.7 px (Rim | speedboat vs Map pin | hovercraft f3500, card speed 0.00 px/f)
+worst moving gap overall: no moving frames
+hit pairs by class: {'A': 1} total 1
+class A Rim | speedboat vs Map pin | hovercraft
+  overlap frames: f3500-3510
+  tight(<8px, no overlap) frames: none
+  worst settled: -21.7 px at f3500, card speed 0.00 px/f
+PASS settled overlap class A (None, [('A', 'Rim | speedboat', 'Map pin | hovercraft', [3500, 3501, 3502, 3503, 3504, 3505, 3506, 3507, 3508, 3509, 3510])])
+gen blend sha256 == dump header: fdbc8d35bdf12fe99c5b25ac605ef99b6cb1c5be0e776804b99587526d258733
+PASS NaN pin origin refused by name 'non-finite gap Rim | canoe vs Map pin | hovercraft f3600'
+PASS missing dump refused by name 'chunk c06 GEN dump absent: /home/hatch/workspace/projects/section-zero-blender/work/rev-u3-card-clearance-c6/scratch-empty/unit3-build/dump-gen-c06 does not exist; card clearance NOT proven for c06'
+FAILS []

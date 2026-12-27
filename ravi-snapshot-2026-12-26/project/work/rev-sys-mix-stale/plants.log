@@ -1,0 +1,26 @@
+cpulock: normal waited 15.4s
+PASS stale-short live-full silent
+PASS stale-full live-short fires naming ready
+PASS video stale-full live-short fires naming ready
+PASS live empty jobs fires both lanes
+PASS no snapshot reg, live full silent
+PASS hostile directory refuses by name
+PASS hostile empty file refuses by name
+PASS hostile binary garbage refuses by name
+PASS hostile top-level number refuses by name
+PASS hostile top-level null refuses by name
+PASS hostile jobs string refuses by name
+PASS hostile entry list refuses by name
+PASS hostile entry null refuses by name
+PASS nonsense fields judged fires
+PASS traced job in live only: no traced order
+PASS traced job in snapshot only: traced order fires
+PASS run(): hostile live -> RULE-ERROR, no MIX
+NOTE reg_path '': falls back to snapshot, system findings=1
+NOTE reg_path 0: falls back to snapshot, system findings=1
+NOTE reg_path False: falls back to snapshot, system findings=1
+NOTE reg_path []: falls back to snapshot, system findings=1
+NOTE reg_path 123: ValueError: live register unreadable at 123: [Errno 9] Bad file descriptor
+PASS mutation bite stale-short fires under snapshot judging
+PASS mutation bite stale-full silent under snapshot judging
+ALL PASS

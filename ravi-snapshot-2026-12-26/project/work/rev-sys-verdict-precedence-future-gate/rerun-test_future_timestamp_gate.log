@@ -1,0 +1,210 @@
+PASS new job started_at=past accepts
+PASS new job started_at=now+4min (skew allowance) accepts
+PASS new job started_at=now+6min refuses
+PASS   refusal names job+field (started_at=now+6min)
+PASS new job started_at=tomorrow refuses
+PASS   refusal names job+field (started_at=tomorrow)
+PASS new job started_at=epoch float future refuses
+PASS   refusal names job+field (started_at=epoch float future)
+PASS new job started_at=epoch float past accepts
+PASS new job started_at=garbage refuses
+PASS   refusal names job+field (started_at=garbage)
+PASS new job started_at=bool refuses
+PASS   refusal names job+field (started_at=bool)
+PASS new job started_at=nan refuses
+PASS   refusal names job+field (started_at=nan)
+PASS new job started_at=inf refuses
+PASS   refusal names job+field (started_at=inf)
+PASS new job started_at=none accepts
+PASS new job started_at=empty accepts
+PASS new job finished_at=past accepts
+PASS new job finished_at=now+4min (skew allowance) accepts
+PASS new job finished_at=now+6min refuses
+PASS   refusal names job+field (finished_at=now+6min)
+PASS new job finished_at=tomorrow refuses
+PASS   refusal names job+field (finished_at=tomorrow)
+PASS new job finished_at=epoch float future refuses
+PASS   refusal names job+field (finished_at=epoch float future)
+PASS new job finished_at=epoch float past accepts
+PASS new job finished_at=garbage refuses
+PASS   refusal names job+field (finished_at=garbage)
+PASS new job finished_at=bool refuses
+PASS   refusal names job+field (finished_at=bool)
+PASS new job finished_at=nan refuses
+PASS   refusal names job+field (finished_at=nan)
+PASS new job finished_at=inf refuses
+PASS   refusal names job+field (finished_at=inf)
+PASS new job finished_at=none accepts
+PASS new job finished_at=empty accepts
+PASS new job started=past accepts
+PASS new job started=now+4min (skew allowance) accepts
+PASS new job started=now+6min refuses
+PASS   refusal names job+field (started=now+6min)
+PASS new job started=tomorrow refuses
+PASS   refusal names job+field (started=tomorrow)
+PASS new job started=epoch float future refuses
+PASS   refusal names job+field (started=epoch float future)
+PASS new job started=epoch float past accepts
+PASS new job started=garbage refuses
+PASS   refusal names job+field (started=garbage)
+PASS new job started=bool refuses
+PASS   refusal names job+field (started=bool)
+PASS new job started=nan refuses
+PASS   refusal names job+field (started=nan)
+PASS new job started=inf refuses
+PASS   refusal names job+field (started=inf)
+PASS new job started=none accepts
+PASS new job started=empty accepts
+PASS new job finished=past accepts
+PASS new job finished=now+4min (skew allowance) accepts
+PASS new job finished=now+6min refuses
+PASS   refusal names job+field (finished=now+6min)
+PASS new job finished=tomorrow refuses
+PASS   refusal names job+field (finished=tomorrow)
+PASS new job finished=epoch float future refuses
+PASS   refusal names job+field (finished=epoch float future)
+PASS new job finished=epoch float past accepts
+PASS new job finished=garbage refuses
+PASS   refusal names job+field (finished=garbage)
+PASS new job finished=bool refuses
+PASS   refusal names job+field (finished=bool)
+PASS new job finished=nan refuses
+PASS   refusal names job+field (finished=nan)
+PASS new job finished=inf refuses
+PASS   refusal names job+field (finished=inf)
+PASS new job finished=none accepts
+PASS new job finished=empty accepts
+PASS new job queued_at=past accepts
+PASS new job queued_at=now+4min (skew allowance) accepts
+PASS new job queued_at=now+6min refuses
+PASS   refusal names job+field (queued_at=now+6min)
+PASS new job queued_at=tomorrow refuses
+PASS   refusal names job+field (queued_at=tomorrow)
+PASS new job queued_at=epoch float future refuses
+PASS   refusal names job+field (queued_at=epoch float future)
+PASS new job queued_at=epoch float past accepts
+PASS new job queued_at=garbage refuses
+PASS   refusal names job+field (queued_at=garbage)
+PASS new job queued_at=bool refuses
+PASS   refusal names job+field (queued_at=bool)
+PASS new job queued_at=nan refuses
+PASS   refusal names job+field (queued_at=nan)
+PASS new job queued_at=inf refuses
+PASS   refusal names job+field (queued_at=inf)
+PASS new job queued_at=none accepts
+PASS new job queued_at=empty accepts
+PASS new job closed_at=past accepts
+PASS new job closed_at=now+4min (skew allowance) accepts
+PASS new job closed_at=now+6min refuses
+PASS   refusal names job+field (closed_at=now+6min)
+PASS new job closed_at=tomorrow refuses
+PASS   refusal names job+field (closed_at=tomorrow)
+PASS new job closed_at=epoch float future refuses
+PASS   refusal names job+field (closed_at=epoch float future)
+PASS new job closed_at=epoch float past accepts
+PASS new job closed_at=garbage refuses
+PASS   refusal names job+field (closed_at=garbage)
+PASS new job closed_at=bool refuses
+PASS   refusal names job+field (closed_at=bool)
+PASS new job closed_at=nan refuses
+PASS   refusal names job+field (closed_at=nan)
+PASS new job closed_at=inf refuses
+PASS   refusal names job+field (closed_at=inf)
+PASS new job closed_at=none accepts
+PASS new job closed_at=empty accepts
+PASS new job created_at=past accepts
+PASS new job created_at=now+4min (skew allowance) accepts
+PASS new job created_at=now+6min refuses
+PASS   refusal names job+field (created_at=now+6min)
+PASS new job created_at=tomorrow refuses
+PASS   refusal names job+field (created_at=tomorrow)
+PASS new job created_at=epoch float future refuses
+PASS   refusal names job+field (created_at=epoch float future)
+PASS new job created_at=epoch float past accepts
+PASS new job created_at=garbage refuses
+PASS   refusal names job+field (created_at=garbage)
+PASS new job created_at=bool refuses
+PASS   refusal names job+field (created_at=bool)
+PASS new job created_at=nan refuses
+PASS   refusal names job+field (created_at=nan)
+PASS new job created_at=inf refuses
+PASS   refusal names job+field (created_at=inf)
+PASS new job created_at=none accepts
+PASS new job created_at=empty accepts
+PASS new job created=past accepts
+PASS new job created=now+4min (skew allowance) accepts
+PASS new job created=now+6min refuses
+PASS   refusal names job+field (created=now+6min)
+PASS new job created=tomorrow refuses
+PASS   refusal names job+field (created=tomorrow)
+PASS new job created=epoch float future refuses
+PASS   refusal names job+field (created=epoch float future)
+PASS new job created=epoch float past accepts
+PASS new job created=garbage refuses
+PASS   refusal names job+field (created=garbage)
+PASS new job created=bool refuses
+PASS   refusal names job+field (created=bool)
+PASS new job created=nan refuses
+PASS   refusal names job+field (created=nan)
+PASS new job created=inf refuses
+PASS   refusal names job+field (created=inf)
+PASS new job created=none accepts
+PASS new job created=empty accepts
+PASS new job registered_at=past accepts
+PASS new job registered_at=now+4min (skew allowance) accepts
+PASS new job registered_at=now+6min refuses
+PASS   refusal names job+field (registered_at=now+6min)
+PASS new job registered_at=tomorrow refuses
+PASS   refusal names job+field (registered_at=tomorrow)
+PASS new job registered_at=epoch float future refuses
+PASS   refusal names job+field (registered_at=epoch float future)
+PASS new job registered_at=epoch float past accepts
+PASS new job registered_at=garbage refuses
+PASS   refusal names job+field (registered_at=garbage)
+PASS new job registered_at=bool refuses
+PASS   refusal names job+field (registered_at=bool)
+PASS new job registered_at=nan refuses
+PASS   refusal names job+field (registered_at=nan)
+PASS new job registered_at=inf refuses
+PASS   refusal names job+field (registered_at=inf)
+PASS new job registered_at=none accepts
+PASS new job registered_at=empty accepts
+PASS new job slot_acquired=past accepts
+PASS new job slot_acquired=now+4min (skew allowance) accepts
+PASS new job slot_acquired=now+6min refuses
+PASS   refusal names job+field (slot_acquired=now+6min)
+PASS new job slot_acquired=tomorrow refuses
+PASS   refusal names job+field (slot_acquired=tomorrow)
+PASS new job slot_acquired=epoch float future refuses
+PASS   refusal names job+field (slot_acquired=epoch float future)
+PASS new job slot_acquired=epoch float past accepts
+PASS new job slot_acquired=garbage refuses
+PASS   refusal names job+field (slot_acquired=garbage)
+PASS new job slot_acquired=bool refuses
+PASS   refusal names job+field (slot_acquired=bool)
+PASS new job slot_acquired=nan refuses
+PASS   refusal names job+field (slot_acquired=nan)
+PASS new job slot_acquired=inf refuses
+PASS   refusal names job+field (slot_acquired=inf)
+PASS new job slot_acquired=none accepts
+PASS new job slot_acquired=empty accepts
+PASS known-bad REV-DRAFT-PRESET-4 stamp refused at write time
+PASS edit to past stamp accepts
+PASS edit to future stamp refuses
+PASS edit adding future started refuses (spelling evasion)
+PASS edit adding future closed_at refuses
+PASS edit to garbage refuses
+PASS pre-existing future, unrelated edit accepts
+PASS pre-existing future, same instant respelled accepts
+PASS pre-existing future changed to another future refuses
+PASS pre-existing future corrected to past accepts
+PASS pre-existing garbage, unrelated edit accepts
+PASS future_stamps names both pre-existing fields
+PASS future_stamps silent on clean register
+PASS update() refuses new future finished_at by name
+PASS update() refuses future `finished` spelling too
+PASS update() allows unrelated edit on pre-existing future stamp
+PASS update() allows past stamp
+PASS refused writes left no trace
+
+ALL PASS
