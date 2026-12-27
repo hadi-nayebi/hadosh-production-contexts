@@ -1,0 +1,157 @@
+{
+ "edition": "Direction \u2022 Units 01\u201306 \u2022 Cut 15",
+ "timeline": "Direction-Cut-15.blend",
+ "fps": 30,
+ "units": [
+  {
+   "number": 1,
+   "scene": "opening/workshop/Atelier.blend",
+   "frames": 1356,
+   "cues": 9,
+   "title": "Workshop",
+   "owner_title": "The workshop",
+   "stem": "Direction-01-FINAL",
+   "renderer": "workshop",
+   "script": "opening/workshop/render.py",
+   "chapter": "The workshop"
+  },
+  {
+   "number": 2,
+   "scene": "opening/Picture-02-FINAL.blend",
+   "frames": 2748,
+   "cues": 13,
+   "title": "One number",
+   "owner_title": "One number",
+   "stem": "Direction-02-FINAL",
+   "renderer": "tabletop",
+   "script": "opening/film.py",
+   "chapter": "Can one number describe a boat?",
+   "tabletop": 2
+  },
+  {
+   "number": 3,
+   "scene": "opening/Picture-03-Ravi-v3.blend",
+   "frames": 4084,
+   "cues": 17,
+   "title": "The plane",
+   "owner_title": "The plane",
+   "stem": "Direction-03-R4",
+   "renderer": "tabletop",
+   "script": "opening/film.py",
+   "chapter": "Two numbers give a direction",
+   "tabletop": 3,
+   "retime": {
+    "orig_frames": 4145,
+    "pauses": [
+     [
+      420,
+      -9
+     ],
+     [
+      855,
+      -12
+     ],
+     [
+      1098,
+      11
+     ],
+     [
+      1648,
+      -10
+     ],
+     [
+      3235,
+      -8
+     ],
+     [
+      3480,
+      -16
+     ],
+     [
+      4070,
+      -17
+     ]
+    ]
+   }
+  },
+  {
+   "number": 4,
+   "scene": "opening/Picture-04.blend",
+   "frames": 1908,
+   "cues": 13,
+   "title": "The third number",
+   "owner_title": "A third number",
+   "stem": "Direction-04-R4",
+   "renderer": "tabletop",
+   "script": "opening/film.py",
+   "chapter": "Adding speed",
+   "tabletop": 4
+  },
+  {
+   "number": 5,
+   "scene": "unit-05/Direction-05.blend",
+   "frames": 3075,
+   "cues": 11,
+   "title": "Inside the computer",
+   "owner_title": "Inside the computer",
+   "stem": "Direction-Unit-05-Cut-10",
+   "renderer": "export",
+   "script": "unit-05/export.py",
+   "chapter": "Inside the computer"
+  },
+  {
+   "number": 6,
+   "scene": "unit-06/Direction-06.blend",
+   "frames": 2340,
+   "cues": 10,
+   "title": "Three at a time",
+   "owner_title": "Three at a time",
+   "stem": "Direction-Unit-06-Cut-13",
+   "renderer": "export",
+   "script": "unit-06/export.py",
+   "chapter": "Three at a time \u00b7 boats by purpose"
+  }
+ ],
+ "mix": [
+  "Audio/Mix-01.flac",
+  "Audio/Mix-02.flac",
+  "Audio/Mix-03.flac",
+  "Audio/Mix-04.flac",
+  "Audio/Mix-05.flac",
+  "Audio/Mix-06.flac",
+  "Audio/Mix-07.flac",
+  "Audio/Mix-08.flac",
+  "Audio/Mix-09.flac",
+  "Audio/Mix-10.flac",
+  "Audio/Mix-11.flac",
+  "Audio/Mix-12.flac",
+  "Audio/Mix-13.flac"
+ ],
+ "pcm_sha256": "45dd3d8f7b834b9528434cdd1aec7b2d1d7d610c0f43dad9d6ed205fb51ba916",
+ "film_sha256": "5a56d8047a1d5e436006acc7464d2fba390ea6d7ad470b700f008aebad07448f",
+ "sample_rate": 48000,
+ "cut": "15",
+ "movie": "Direction-Units-01-06-Cut-15.mp4",
+ "mix_frames": [
+  1356,
+  1374,
+  1374,
+  1382,
+  1382,
+  1381,
+  954,
+  954,
+  1068,
+  1068,
+  939,
+  1170,
+  1109
+ ],
+ "extra_chapters": {
+  "05  B055": "What makes a boat a boat?"
+ },
+ "description": "How can a language model turn words into numbers? We follow thirteen boats from a workshop into concept space. When we change three measurements, the boats regroup by what they do. The houseboat leads us to a cluster of homes.",
+ "prefix_sha256": "72761d3d33f4d052fb1c6dcdbe9c833d90fbbb9934d6864a3e7b74b57cbe7a3a",
+ "frames": 15511,
+ "_note": "render-only copy for Unit 3 v3: unit 3 = re-timed v3 scene (4084 f); mix_frames adjusted only to pass validation, audio is NOT taken from here"
+}

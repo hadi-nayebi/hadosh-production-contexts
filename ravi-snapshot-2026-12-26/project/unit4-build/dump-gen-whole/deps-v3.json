@@ -1,0 +1,73 @@
+{
+ "libraries": [],
+ "files": [
+  {
+   "kind": "blend",
+   "path": "/home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v3.blend",
+   "sha256": "e6ecc3aafe98557c0d0aa69472a14cc98b487729cd687cd3354fb0f38dc24901",
+   "bytes": 1774791
+  },
+  {
+   "kind": "image",
+   "name": "B040 | Full exposure v2",
+   "path": "//photos/B040-exposure-v2.png",
+   "packed": true
+  },
+  {
+   "kind": "font",
+   "name": "Bfont Regular",
+   "path": "<builtin>",
+   "packed": false
+  },
+  {
+   "kind": "font",
+   "name": "DM Mono Regular",
+   "path": "//../unit-01/fonts/DMMono_400Regular.ttf",
+   "packed": true
+  },
+  {
+   "kind": "font",
+   "name": "Fraunces Bold",
+   "path": "//../unit-01/fonts/Fraunces_700Bold.ttf",
+   "packed": true
+  },
+  {
+   "kind": "font",
+   "name": "Lora Bold",
+   "path": "//../unit-01/fonts/Lora_700Bold.ttf",
+   "packed": true
+  },
+  {
+   "kind": "font",
+   "name": "Oswald Bold",
+   "path": "//../unit-01/fonts/Oswald_700Bold.ttf",
+   "packed": true
+  }
+ ],
+ "scripts": [
+  {
+   "path": "/home/hatch/workspace/projects/section-zero-blender/unit3-build/sdna_u3.py",
+   "sha256": "1679b44dc39ea9e02a35d2bbff614b8746711f62cb324a6a56bc3c92b35ea8a0"
+  },
+  {
+   "path": "/home/hatch/workspace/projects/section-zero-blender/unit2-build/blendread.py",
+   "sha256": "288181554ec332e55959f675df491f44e656369f269d08fa2df9b55a2c5580dd"
+  },
+  {
+   "path": "/home/hatch/workspace/projects/section-zero-blender/unit3-build/dump_u3_geometry.py",
+   "sha256": "c1875440cbc1a5370e1ebc80b336c49795201a253c2429487bc36bd2c2a4b837"
+  },
+  {
+   "path": "/home/hatch/workspace/projects/section-zero-blender/unit3-build/dump_u3_extras.py",
+   "sha256": "9c5764dae937073d6d39fdb57c94fdd73ca76c6d846e8b87a900a4bb5bbb7ba5"
+  },
+  {
+   "path": "/home/hatch/workspace/projects/section-zero-blender/unit3-build/compare_extras2.py",
+   "sha256": "12c71098ba04c449cecaad46a4ef934744403b6dd9a5f5b7cbaa212361972a98"
+  },
+  {
+   "path": "/home/hatch/workspace/projects/section-zero-blender/unit1-inventory/inv_method/dump_build.py",
+   "sha256": "0b6e4a970efa93154cbe2324689df7bcc72c1097ac06fd2e8902fda91089b007"
+  }
+ ]
+}

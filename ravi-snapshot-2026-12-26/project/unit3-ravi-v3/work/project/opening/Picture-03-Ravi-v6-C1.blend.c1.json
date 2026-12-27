@@ -1,0 +1,372 @@
+{
+ "old": {
+  "canoe": [
+   -0.902405757704145,
+   0.604225519087842
+  ],
+  "kayak": [
+   -0.8271300475775939,
+   0.7463911345279856
+  ],
+  "speedboat": [
+   0.3627080686899817,
+   -0.7291698643106432
+  ],
+  "houseboat": [
+   0.26704964709858686,
+   -0.7752433494283827
+  ],
+  "hovercraft": [
+   1.1427529990964043,
+   -0.7651552731942871
+  ]
+ },
+ "new": {
+  "canoe": [
+   -0.8657389737091333,
+   0.520188455659155
+  ],
+  "kayak": [
+   -0.7849174210715406,
+   0.6356135949603358
+  ],
+  "speedboat": [
+   0.3878476961970697,
+   -0.6996957657115166
+  ],
+  "houseboat": [
+   0.2866943596362403,
+   -0.7468643411977615
+  ],
+  "hovercraft": [
+   1.2257492400040206,
+   -0.7365044471213774
+  ]
+ },
+ "moved": [
+  [
+   "Accent | canoe",
+   "canoe",
+   "static"
+  ],
+  [
+   "Accent | kayak",
+   "kayak",
+   "static"
+  ],
+  [
+   "B022 | Pin canoe.002",
+   "canoe",
+   "static"
+  ],
+  [
+   "B022 | Pin kayak",
+   "kayak",
+   "static"
+  ],
+  [
+   "B028 | Boat canoe",
+   "canoe",
+   "static"
+  ],
+  [
+   "B028 | Boat kayak",
+   "kayak",
+   "static"
+  ],
+  [
+   "Leader | houseboat",
+   "houseboat",
+   "static"
+  ],
+  [
+   "Map pin | canoe",
+   "canoe",
+   "static"
+  ],
+  [
+   "Map pin | houseboat",
+   "houseboat",
+   "static"
+  ],
+  [
+   "Map pin | hovercraft",
+   "hovercraft",
+   "static"
+  ],
+  [
+   "Map pin | kayak",
+   "kayak",
+   "static"
+  ],
+  [
+   "Map pin | speedboat",
+   "speedboat",
+   "keys"
+  ],
+  [
+   "Projection | canoe",
+   "canoe",
+   "static"
+  ],
+  [
+   "Projection | canoe.001",
+   "canoe",
+   "static"
+  ],
+  [
+   "Projection | canoe.002",
+   "canoe",
+   "static"
+  ],
+  [
+   "Projection | canoe.003",
+   "canoe",
+   "static"
+  ],
+  [
+   "Projection | houseboat",
+   "houseboat",
+   "static"
+  ],
+  [
+   "Projection | kayak",
+   "kayak",
+   "static"
+  ],
+  [
+   "Projection | kayak.001",
+   "kayak",
+   "static"
+  ],
+  [
+   "Projection | kayak.002",
+   "kayak",
+   "static"
+  ],
+  [
+   "Projection | kayak.003",
+   "kayak",
+   "static"
+  ],
+  [
+   "Projection | speedboat",
+   "speedboat",
+   "static"
+  ]
+ ],
+ "rescaled": [
+  [
+   "Projection | canoe",
+   "canoe",
+   1,
+   0.8609177190073799
+  ],
+  [
+   "Projection | canoe.001",
+   "canoe",
+   0,
+   0.9593677415264975
+  ],
+  [
+   "Projection | canoe.002",
+   "canoe",
+   1,
+   0.8609177190073799
+  ],
+  [
+   "Projection | canoe.003",
+   "canoe",
+   0,
+   0.9593677415264975
+  ],
+  [
+   "Projection | houseboat",
+   "houseboat",
+   1,
+   0.9633934193030534
+  ],
+  [
+   "Projection | kayak",
+   "kayak",
+   1,
+   0.8515824553064861
+  ],
+  [
+   "Projection | kayak.001",
+   "kayak",
+   0,
+   0.9489649461657439
+  ],
+  [
+   "Projection | kayak.002",
+   "kayak",
+   1,
+   0.8515824553064861
+  ],
+  [
+   "Projection | kayak.003",
+   "kayak",
+   0,
+   0.9489649461657439
+  ],
+  [
+   "Projection | speedboat",
+   "speedboat",
+   1,
+   0.9595785563258412
+  ]
+ ],
+ "rekeyed": [
+  [
+   "Length | canoe",
+   "scale",
+   0,
+   1
+  ],
+  [
+   "Head | canoe",
+   "location",
+   0,
+   1
+  ],
+  [
+   "Length | kayak",
+   "scale",
+   0,
+   1
+  ],
+  [
+   "Head | kayak",
+   "location",
+   0,
+   1
+  ],
+  [
+   "Length | speedboat",
+   "scale",
+   0,
+   3
+  ],
+  [
+   "Head | speedboat",
+   "location",
+   0,
+   3
+  ],
+  [
+   "Length | houseboat",
+   "scale",
+   0,
+   1
+  ],
+  [
+   "Head | houseboat",
+   "location",
+   0,
+   1
+  ],
+  [
+   "Length | hovercraft",
+   "scale",
+   0,
+   1
+  ],
+  [
+   "Head | hovercraft",
+   "location",
+   0,
+   1
+  ],
+  [
+   "Leader thread | houseboat",
+   "leader",
+   0.11858906402662654,
+   0.14631148864806176
+  ]
+ ],
+ "unmatched_named": [
+  [
+   "B034 | houseboat",
+   -0.293,
+   -0.652
+  ],
+  [
+   "B034 | speedboat",
+   0.664,
+   -0.747
+  ],
+  [
+   "Caption | canoe",
+   -1.336,
+   1.158
+  ],
+  [
+   "Caption | kayak",
+   -0.63,
+   1.158
+  ],
+  [
+   "Vector | canoe",
+   0.0,
+   0.0
+  ],
+  [
+   "Vector | houseboat",
+   0.0,
+   0.0
+  ],
+  [
+   "Vector | hovercraft",
+   0.0,
+   0.0
+  ],
+  [
+   "Vector | kayak",
+   0.0,
+   0.0
+  ],
+  [
+   "Vector | speedboat",
+   0.0,
+   0.0
+  ],
+  [
+   "Word | canoe",
+   -1.306,
+   0.486
+  ],
+  [
+   "Word | houseboat",
+   -0.256,
+   -0.805
+  ],
+  [
+   "Word | hovercraft",
+   1.485,
+   -0.984
+  ],
+  [
+   "Word | kayak",
+   -1.252,
+   0.807
+  ],
+  [
+   "Word | speedboat",
+   0.692,
+   -0.888
+  ]
+ ],
+ "slide_span": [
+  3704,
+  3849
+ ],
+ "tether_grow_keys_rekeyed": 1,
+ "slide_frames_rekeyed": 146,
+ "window": [
+  1680,
+  4084
+ ],
+ "window_first_keys_min": 1680,
+ "asserts": "PASS"
+}

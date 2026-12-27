@@ -1,0 +1,99 @@
+{
+ "mode": "tray",
+ "src": "/home/hatch/workspace/projects/section-zero-blender/unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v3-base.blend",
+ "upgraded": [
+  [
+   "Arrowhead",
+   "K1 rodcone x2, 32 sides",
+   "Inlay | #132B39"
+  ],
+  [
+   "Arrowhead.001",
+   "K1 rodcone x2, 32 sides",
+   "Inlay | #132B39"
+  ],
+  [
+   "Arrowhead.002",
+   "K1 rodcone x2, 32 sides",
+   "Map | galleon | line | glow W3"
+  ],
+  [
+   "Arrowhead.003",
+   "K1 rodcone x2, 32 sides",
+   "Map | yacht | line"
+  ],
+  [
+   "Arrowhead.004",
+   "K1 rodcone x2, 32 sides",
+   "Map | runabout | line"
+  ],
+  [
+   "Arrowhead.005",
+   "K1 rodcone x2, 32 sides",
+   "Map | canoe | head honey W4b"
+  ],
+  [
+   "Arrowhead.006",
+   "K1 rodcone x2, 32 sides",
+   "Map | kayak | line"
+  ],
+  [
+   "Arrowhead.007",
+   "K1 rodcone x2, 32 sides",
+   "Map | coracle | line"
+  ],
+  [
+   "Arrowhead.008",
+   "K1 rodcone x2, 32 sides",
+   "Map | longship | line"
+  ],
+  [
+   "Arrowhead.009",
+   "K1 rodcone x2, 32 sides",
+   "Map | trireme | line"
+  ],
+  [
+   "Arrowhead.010",
+   "K1 rodcone x2, 32 sides",
+   "Map | carrack | line"
+  ],
+  [
+   "Arrowhead.011",
+   "K1 rodcone x2, 32 sides",
+   "Map | hovercraft | head honey W4b"
+  ],
+  [
+   "Arrowhead.012",
+   "K1 rodcone x2, 32 sides",
+   "Map | houseboat | line"
+  ],
+  [
+   "Arrowhead.013",
+   "K1 rodcone x2, 32 sides",
+   "Map | speedboat | line | sheen head"
+  ]
+ ],
+ "skipped": [
+  [
+   "B016 | arrowhead",
+   "K2 B016 head already 9.4x shaft (standard 8.5x) - leave"
+  ],
+  [
+   "B016 | arrowhead.001",
+   "K2 B016 head already 9.4x shaft (standard 8.5x) - leave"
+  ],
+  [
+   "B016 | arrowhead.002",
+   "K2 B016 head already 9.4x shaft (standard 8.5x) - leave"
+  ]
+ ],
+ "separated": {
+  "factors": {
+   "Arrowhead.005": 0.904,
+   "Arrowhead.006": 0.904,
+   "Arrowhead.012": 0.612,
+   "Arrowhead.013": 0.612
+  },
+  "unresolved": []
+ }
+}

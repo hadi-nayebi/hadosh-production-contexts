@@ -1,0 +1,109 @@
+{
+ "src": "/home/hatch/workspace/projects/section-zero-blender/unit4-build/Picture-04-GEN-whole.blend",
+ "dst": "/home/hatch/workspace/projects/section-zero-blender/unit4-build/Picture-04-GEN-whole-retimed.blend",
+ "scene": "04 \u2022 A third number",
+ "pauses": [
+  [
+   119,
+   -9
+  ],
+  [
+   1290,
+   -3
+  ]
+ ],
+ "old_frames": 1962,
+ "new_frames": 1950,
+ "src_sha256": "2b3b61136d6c105e50443d1d34db344af0447b2f25ef691a27294de6758316b0",
+ "actions_made_local": 0,
+ "curves": 1592,
+ "fractional_keys": 6,
+ "segments_baked": 103,
+ "keys_moved": 29372,
+ "keys_removed_in_dropped_frames": 948,
+ "markers": [
+  [
+   "B036",
+   1,
+   1
+  ],
+  [
+   "B037",
+   141,
+   132
+  ],
+  [
+   "B038",
+   333,
+   324
+  ],
+  [
+   "B039",
+   518,
+   509
+  ],
+  [
+   "B040",
+   669,
+   660
+  ],
+  [
+   "B041",
+   776,
+   767
+  ],
+  [
+   "B042",
+   899,
+   890
+  ],
+  [
+   "B043",
+   982,
+   973
+  ],
+  [
+   "B044",
+   1146,
+   1137
+  ],
+  [
+   "B045",
+   1326,
+   1314
+  ],
+  [
+   "B046",
+   1522,
+   1510
+  ],
+  [
+   "B047",
+   1627,
+   1615
+  ],
+  [
+   "B048",
+   1842,
+   1830
+  ]
+ ],
+ "retime_property": {
+  "orig_frames": 1962,
+  "pauses": [
+   [
+    119,
+    -9
+   ],
+   [
+    1290,
+    -3
+   ]
+  ]
+ },
+ "max_rel_error": 0.0,
+ "curve_mismatches": 0,
+ "mismatch_examples": [],
+ "seconds": 5.3,
+ "dst_sha256": "1db0157f9144697dc6062a1e6b86b5485877671b029d8756a4ef7c25b0bd8072"
+}

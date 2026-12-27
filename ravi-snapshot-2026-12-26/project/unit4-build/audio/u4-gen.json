@@ -1,0 +1,92 @@
+{
+ "frames": 1962,
+ "score": "/home/hatch/workspace/projects/section-zero-blender/clean-music/units/u4-clean-bed.wav",
+ "offset": 0,
+ "used": 3139200,
+ "end_fade": 0,
+ "end_fade_shape": "inclusive",
+ "gain": 1.0,
+ "next_unit_offset": 3139200,
+ "covers_unit": true,
+ "takes": [
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/04/B036.wav",
+   "old": 1,
+   "new": 1
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/04/B037.wav",
+   "old": 143,
+   "new": 143
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/04/B038.wav",
+   "old": 338,
+   "new": 338
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/04/B039.wav",
+   "old": 535,
+   "new": 535
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/04/B040.wav",
+   "old": 692,
+   "new": 692
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/04/B041.wav",
+   "old": 775,
+   "new": 775
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/04/B042.wav",
+   "old": 899,
+   "new": 899
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/04/B043.wav",
+   "old": 980,
+   "new": 980
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/04/B044.wav",
+   "old": 1173,
+   "new": 1173
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/04/B045.wav",
+   "old": 1324,
+   "new": 1324
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/04/B046.wav",
+   "old": 1521,
+   "new": 1521
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit4-build/audio/takes/B047.wav",
+   "old": 1639,
+   "new": 1639
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit4-build/audio/takes/B047.1.wav",
+   "old": 1712,
+   "new": 1712
+  },
+  {
+   "take": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/04/B048.wav",
+   "old": 1847,
+   "new": 1847
+  }
+ ],
+ "peak": 0.8248281478881836,
+ "effects": [
+  {
+   "wav": "/home/hatch/workspace/projects/section-zero-blender/clean-music/units/shutter-x0346.wav",
+   "sample_offset": 1115243,
+   "samples": 41867,
+   "frame": 698.026875
+  }
+ ]
+}
