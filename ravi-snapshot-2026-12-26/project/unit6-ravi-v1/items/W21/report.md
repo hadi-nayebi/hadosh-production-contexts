@@ -1,0 +1,7 @@
+# W21 · U6-21 "transport" label + arc shifted +14 f — PASS
+- Moved: `Use 0` (label "transport") and its 12 arc segments `Arc 0 0..11` (the short curved stroke beside the label). Fade now starts F1050 and is full F1070 = "goods." (was F1036→F1056, 14 f early). Exit F1315-1338 and everything else unchanged (all_curves_signature identical; exact shifted copy on every channel; no blink, no overshoot).
+- Checked, deliberately NOT moved: the carrack picture fades in F1038→F1068, and the orange "transport" arrows of carrack/coracle/galleon/longship re-brighten to peak exactly at F1070. Both already land on "goods.", and both are also keyed in later frames, so they are not entrance-only keys of group 0.
+- What the viewer sees: the ship picture and the orange arrows arrive as before; the word "transport" and its little arc now fade in during "carry goods" and finish exactly on "goods." For about half a second the ship is visible before its label (at F1056 ship ~60 %, label ~28 %); both complete together on the word.
+- Sport group: its entrance (after W22's +8) runs F1113-1132; ours ends F1070, a 43-frame gap. No overlap.
+- Taste flag (not changed): the label uses a plain fade, not the dot-grow-on-arc grammar; out of scope for this fix.
+- Proof: verify.txt, png/before + png/after (F1050, F1056, F1070; F1070 pixel-identical), compare_before-left_after-right_f1050-1056-1070.png. Render range F1036-1069.

@@ -1,0 +1,14 @@
+W09 / U6-09 verify (Unit 6 local frames, Cut 16 numbering, F1 = film idx 13232)
+Frame alignment: decode -ss (13231+F)/30 from F300; curve changes and pixel changes line up (ID fade last px>4 at F438->439, curves 0 alpha by F438; still from F439->440 both).
+Stillness search F200-F450 (fcurves, any object, F->F+1):
+ F200-F439 every pair has changing curves (8 boat objects always; + drums/axes/roles/IDs/heads in their ranges). Pixel px>4 per frame 950-12400. NO truly still frame in or near the silence.
+ Inventory "still F338-397" is wrong (axes fade-in to F363, role fade F366-398, ID/drawing fade F378-437).
+ Truly still from F440 (max diff 2, px>4 0).
+Chosen hold F365: F364->365 and F365->366 only the 8 boat curves change (slow turn 0.072 deg/f). Luma F365->366 mean 0.026 max 95 px>4 952. Phase shift F365 vs F382 boat crops (0,0). FLAG: freezes a ~1.2 deg boat turn for 0.57 s (judged invisible), no fade frozen.
+Voice (film-voice.wav pcm_f32le 48k stereo, Unit 6 slice start 21171200):
+ 'axes?' tail -50..-59 dB to 12.925 s; floor -70..-80 dB 12.925-13.585 s; B059 rise 13.590 s.
+ insert 27200 zeros at local 620800 (12.9333 s = F389 start). PASS (inside floor, nothing removed).
+ Gap 1.04 s -> 1.607 s. PASS.
+Offset window B: output F366-F388 (23 f), lag luma mean 0.026..0.704 (per frame in pause.json). Sync identical to Cut 16 from output F406.
+Option A (hold F440, insert F408 start): window F425-F440 during speech, lag mean 0.58..2.02 -> rejected.
+Music not touched. No scene edits, no renders.

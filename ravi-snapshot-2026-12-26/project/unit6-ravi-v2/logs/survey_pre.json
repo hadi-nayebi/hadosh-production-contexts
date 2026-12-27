@@ -1,0 +1,684 @@
+{
+ "ID houseboat": {
+  "body": "houseboat",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {
+   "ID houseboat \u2022 leader:end": 62
+  },
+  "users": 3,
+  "f0": 55,
+  "f1": 427,
+  "h_med": 32.0
+ },
+ "ID cutter": {
+  "body": "cutter",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {
+   "ID cutter \u2022 leader:end": 59
+  },
+  "users": 2,
+  "f0": 79,
+  "f1": 427,
+  "h_med": 32.0
+ },
+ "Drum 1 engraved 00 size": {
+  "body": "size",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 1,
+  "f0": 103,
+  "f1": 691,
+  "h_med": 25.0
+ },
+ "Drum 2 engraved 00 age": {
+  "body": "age",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 1,
+  "f0": 121,
+  "f1": 697,
+  "h_med": 25.0
+ },
+ "Drum 3 engraved 00 speed": {
+  "body": "speed",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 1,
+  "f0": 145,
+  "f1": 703,
+  "h_med": 25.0
+ },
+ "Role houseboat": {
+  "body": "a home",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 1,
+  "f0": 229,
+  "f1": 397,
+  "h_med": 36.0
+ },
+ "Role cutter": {
+  "body": "patrol",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 1,
+  "f0": 271,
+  "f1": 397,
+  "h_med": 36.0
+ },
+ "Follow houseboat": {
+  "body": "houseboat",
+  "over": [
+   0,
+   0,
+   629.5,
+   206.9
+  ],
+  "leaders": {},
+  "users": 3,
+  "f0": 655,
+  "f1": 1363,
+  "h_med": 27.0
+ },
+ "Follow cutter": {
+  "body": "cutter",
+  "over": [
+   0,
+   0,
+   305.8,
+   103.2
+  ],
+  "leaders": {},
+  "users": 2,
+  "f0": 655,
+  "f1": 1351,
+  "h_med": 27.0
+ },
+ "Drum 1 engraved 01 mass": {
+  "body": "mass",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 2,
+  "f0": 691,
+  "f1": 703,
+  "h_med": 24.8
+ },
+ "Drum 2 engraved 01 range": {
+  "body": "range",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 4,
+  "f0": 691,
+  "f1": 715,
+  "h_med": 24.0
+ },
+ "Drum 3 engraved 01 crew": {
+  "body": "crew",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 4,
+  "f0": 697,
+  "f1": 721,
+  "h_med": 24.2
+ },
+ "Drum 1 engraved 02 width": {
+  "body": "width",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 3,
+  "f0": 703,
+  "f1": 709,
+  "h_med": 23.4
+ },
+ "Drum 2 engraved 02 fuel": {
+  "body": "fuel",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 2,
+  "f0": 715,
+  "f1": 721,
+  "h_med": 23.8
+ },
+ "Drum 1 engraved 03 length": {
+  "body": "length",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 3,
+  "f0": 715,
+  "f1": 715,
+  "h_med": 25.1
+ },
+ "Drum 3 engraved 02 length": {
+  "body": "length",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 3,
+  "f0": 721,
+  "f1": 733,
+  "h_med": 24.6
+ },
+ "Drum 1 engraved 04 crew": {
+  "body": "crew",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 4,
+  "f0": 721,
+  "f1": 727,
+  "h_med": 24.3
+ },
+ "Drum 2 engraved 03 depth": {
+  "body": "depth",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 2,
+  "f0": 727,
+  "f1": 733,
+  "h_med": 24.4
+ },
+ "Drum 1 engraved 05 draft": {
+  "body": "draft",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 3,
+  "f0": 727,
+  "f1": 733,
+  "h_med": 24.0
+ },
+ "Drum 3 engraved 03 mass": {
+  "body": "mass",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 2,
+  "f0": 733,
+  "f1": 745,
+  "h_med": 24.6
+ },
+ "Drum 1 engraved 06 range": {
+  "body": "range",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 4,
+  "f0": 733,
+  "f1": 751,
+  "h_med": 24.5
+ },
+ "Drum 2 engraved 04 crew": {
+  "body": "crew",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 4,
+  "f0": 733,
+  "f1": 739,
+  "h_med": 22.6
+ },
+ "Drum 2 engraved 05 width": {
+  "body": "width",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 3,
+  "f0": 745,
+  "f1": 751,
+  "h_med": 24.5
+ },
+ "Drum 1 engraved 07 price": {
+  "body": "price",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 1,
+  "f0": 745,
+  "f1": 1345,
+  "h_med": 25.0
+ },
+ "Drum 3 engraved 04 range": {
+  "body": "range",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 4,
+  "f0": 745,
+  "f1": 751,
+  "h_med": 23.2
+ },
+ "Drum 2 engraved 06 draft": {
+  "body": "draft",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 3,
+  "f0": 751,
+  "f1": 757,
+  "h_med": 23.8
+ },
+ "Drum 3 engraved 05 power": {
+  "body": "power",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 2,
+  "f0": 757,
+  "f1": 763,
+  "h_med": 24.5
+ },
+ "Drum 2 engraved 07 weight": {
+  "body": "weight",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 1,
+  "f0": 757,
+  "f1": 769,
+  "h_med": 24.5
+ },
+ "Drum 3 engraved 06 draft": {
+  "body": "draft",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 3,
+  "f0": 763,
+  "f1": 769,
+  "h_med": 23.4
+ },
+ "Drum 2 engraved 08 length": {
+  "body": "length",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 3,
+  "f0": 769,
+  "f1": 781,
+  "h_med": 24.3
+ },
+ "Drum 3 engraved 07 fuel": {
+  "body": "fuel",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 2,
+  "f0": 775,
+  "f1": 781,
+  "h_med": 24.5
+ },
+ "Drum 2 engraved 09 volume": {
+  "body": "volume",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 1,
+  "f0": 781,
+  "f1": 799,
+  "h_med": 25.0
+ },
+ "Drum 3 engraved 08 depth": {
+  "body": "depth",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 2,
+  "f0": 781,
+  "f1": 787,
+  "h_med": 24.2
+ },
+ "Drum 3 engraved 09 width": {
+  "body": "width",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 3,
+  "f0": 787,
+  "f1": 799,
+  "h_med": 24.3
+ },
+ "Drum 2 engraved 10 capacity": {
+  "body": "capacity",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 1,
+  "f0": 793,
+  "f1": 1345,
+  "h_med": 25.0
+ },
+ "Drum 3 engraved 10 crew": {
+  "body": "crew",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 4,
+  "f0": 799,
+  "f1": 805,
+  "h_med": 24.2
+ },
+ "Drum 3 engraved 11 range": {
+  "body": "range",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 4,
+  "f0": 811,
+  "f1": 823,
+  "h_med": 24.7
+ },
+ "Drum 3 engraved 12 power": {
+  "body": "power",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 2,
+  "f0": 823,
+  "f1": 847,
+  "h_med": 24.8
+ },
+ "Drum 3 engraved 13 time aboard": {
+  "body": "time aboard",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 1,
+  "f0": 841,
+  "f1": 1345,
+  "h_med": 22.0
+ },
+ "Use 0": {
+  "body": "transport",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 1,
+  "f0": 1081,
+  "f1": 1339,
+  "h_med": 31.0
+ },
+ "Use 1": {
+  "body": "sport",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 1,
+  "f0": 1141,
+  "f1": 1339,
+  "h_med": 31.0
+ },
+ "Use 2": {
+  "body": "patrol",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 1,
+  "f0": 1159,
+  "f1": 1339,
+  "h_med": 31.0
+ },
+ "Voyage": {
+  "body": "cruise ship",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 1,
+  "f0": 1219,
+  "f1": 1345,
+  "h_med": 23.0
+ },
+ "Use 3": {
+  "body": "staying aboard",
+  "over": [
+   0,
+   0,
+   54.0,
+   0
+  ],
+  "leaders": {},
+  "users": 1,
+  "f0": 1219,
+  "f1": 1339,
+  "h_med": 26.0
+ },
+ "Destination": {
+  "body": "houseboat",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {
+   "Houseboat tip:end": 59
+  },
+  "users": 3,
+  "f0": 1369,
+  "f1": 2077,
+  "h_med": 31.0
+ },
+ "Boatness": {
+  "body": "boatness",
+  "over": [
+   0,
+   0,
+   17.3,
+   0
+  ],
+  "leaders": {
+   "To mean:end": 107
+  },
+  "users": 1,
+  "f0": 1459,
+  "f1": 2095,
+  "h_med": 34.0
+ },
+ "Common origin": {
+  "body": "common origin",
+  "over": [
+   7.0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {
+   "Source:org": 10
+  },
+  "users": 1,
+  "f0": 1825,
+  "f1": 1879,
+  "h_med": 26.0
+ },
+ "House": {
+  "body": "house",
+  "over": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaders": {},
+  "users": 1,
+  "f0": 1921,
+  "f1": 2095,
+  "h_med": 40.0
+ }
+}

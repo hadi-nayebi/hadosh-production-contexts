@@ -1,0 +1,13 @@
+W20 / U6-20 verify (run on fresh copy of Direction-06-Cut16-orig.blend; verify.py, raw log verify_raw.txt)
+Choice: hearth NOT on screen at F988 (Distant | hearth scale 2e-4, Common origin alpha 0) -> glow the 13 arrowheads ('Head | *'), the directions the sentence names.
+Existing keys F975-1006 on the Heads: none change (constant colour, scale, alpha). Only Drum* alpha dims there (not touched).
+Change: color[0..2] += 0.6*AMBER*env, env 0@982, full@988, hold to 994, 0@1002 (u6lib.add_glow, peak 0.6 as Unit 5 W27). 39 colour channels changed, all peak first at F988.
+Word "directions." t0 32.91 s -> F988; peak F988; offset +0.
+No blink: alpha and scale untouched on every Head. No overshoot: glow only adds brightness.
+all_curves_signature(skip=Heads) before 7ff4153f74a9c383 == after 7ff4153f74a9c383 -> identical. ALL_OK True.
+Contrast (rendered, changed-pixel mask 3,831 px, bg lum 0.0056 dark space):
+  rest F970/F982/F1002: mean lum 0.526 -> 10.35:1 vs bg
+  peak F988/F994:       mean lum 0.760 (p90 0.987) -> 14.57:1 vs bg; 1.41:1 brighter than the heads at rest
+  F1002 back to original (max px diff 1/255 in mask).
+Eye-check 640 px (png/f0988_640.png): arrowheads clearly go pale warm-white; teal, blue and pink obvious, the orange group least (red channel already at 1.0).
+PNGs: png/orig/f0988.png (pristine), png/after/f0970 (rest) f0982 (P-6) f0988 (P) f0994 (P+6) f1002 (P+14), png/f0970_640 f0988_640.

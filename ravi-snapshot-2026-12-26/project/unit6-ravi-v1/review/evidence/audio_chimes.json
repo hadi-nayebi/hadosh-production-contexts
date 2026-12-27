@@ -1,0 +1,108 @@
+{
+ "chimes": [
+  {
+   "cut16_F": 670,
+   "out_F": 687,
+   "t_s": 22.87,
+   "Hz": 733,
+   "A_prom_db": -0.9,
+   "B_prom_db": -0.1,
+   "A_minus_B_level_db": -0.59
+  },
+  {
+   "cut16_F": 680,
+   "out_F": 697,
+   "t_s": 23.2,
+   "Hz": 800,
+   "A_prom_db": 5.1,
+   "B_prom_db": 5.6,
+   "A_minus_B_level_db": -2.37
+  },
+  {
+   "cut16_F": 693,
+   "out_F": 710,
+   "t_s": 23.63,
+   "Hz": 800,
+   "A_prom_db": 10.0,
+   "B_prom_db": 12.4,
+   "A_minus_B_level_db": -2.1
+  },
+  {
+   "cut16_F": 746,
+   "out_F": 763,
+   "t_s": 25.4,
+   "Hz": 588,
+   "A_prom_db": 16.8,
+   "B_prom_db": 15.3,
+   "A_minus_B_level_db": -4.78
+  },
+  {
+   "cut16_F": 803,
+   "out_F": 820,
+   "t_s": 27.3,
+   "Hz": 742,
+   "A_prom_db": 7.8,
+   "B_prom_db": 14.7,
+   "A_minus_B_level_db": -9.23
+  },
+  {
+   "cut16_F": 843,
+   "out_F": 860,
+   "t_s": 28.63,
+   "Hz": 881,
+   "A_prom_db": 35.5,
+   "B_prom_db": 8.3,
+   "A_minus_B_level_db": -4.28
+  },
+  {
+   "cut16_F": 1723,
+   "out_F": 1729,
+   "t_s": 57.6,
+   "Hz": 490,
+   "A_prom_db": 11.4,
+   "B_prom_db": 12.7,
+   "A_minus_B_level_db": 0.32
+  },
+  {
+   "cut16_F": 1801,
+   "out_F": 1807,
+   "t_s": 60.2,
+   "Hz": 734,
+   "A_prom_db": 0.5,
+   "B_prom_db": -5.0,
+   "A_minus_B_level_db": 0.58
+  },
+  {
+   "cut16_F": 1924,
+   "out_F": 1930,
+   "t_s": 64.3,
+   "Hz": 980,
+   "A_prom_db": 26.5,
+   "B_prom_db": 6.6,
+   "A_minus_B_level_db": -0.11
+  },
+  {
+   "cut16_F": 2026,
+   "out_F": 2032,
+   "t_s": 67.7,
+   "Hz": 367,
+   "A_prom_db": 1.9,
+   "B_prom_db": 2.6,
+   "A_minus_B_level_db": -1.76
+  },
+  {
+   "cut16_F": 2260,
+   "out_F": 2266,
+   "t_s": 75.5,
+   "Hz": 490,
+   "A_prom_db": 33.6,
+   "B_prom_db": 30.4,
+   "A_minus_B_level_db": -19.57
+  }
+ ],
+ "env_join_db": [
+  -24.84,
+  -24.84
+ ],
+ "shutter_ncc_max": 0.026889992629391995
+}

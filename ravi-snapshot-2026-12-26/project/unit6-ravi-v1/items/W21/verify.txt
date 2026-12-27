@@ -1,0 +1,23 @@
+W21 verify (U6-21)  word "goods." F1070 (round(t0*30)+1, clock.json B061)
+objects: ['Arc 0 0', 'Arc 0 1', 'Arc 0 10', 'Arc 0 11', 'Arc 0 2', 'Arc 0 3', 'Arc 0 4', 'Arc 0 5', 'Arc 0 6', 'Arc 0 7', 'Arc 0 8', 'Arc 0 9', 'Use 0']
+Arc 0 0   first>0 F1036->F1050  full F1056->F1070  peak 0.790->0.790  exact-shift True held-before True rest-identical True blink False overshoot False
+Arc 0 1   first>0 F1036->F1050  full F1056->F1070  peak 0.790->0.790  exact-shift True held-before True rest-identical True blink False overshoot False
+Arc 0 10  first>0 F1036->F1050  full F1056->F1070  peak 0.790->0.790  exact-shift True held-before True rest-identical True blink False overshoot False
+Arc 0 11  first>0 F1036->F1050  full F1056->F1070  peak 0.790->0.790  exact-shift True held-before True rest-identical True blink False overshoot False
+Arc 0 2   first>0 F1036->F1050  full F1056->F1070  peak 0.790->0.790  exact-shift True held-before True rest-identical True blink False overshoot False
+Arc 0 3   first>0 F1036->F1050  full F1056->F1070  peak 0.790->0.790  exact-shift True held-before True rest-identical True blink False overshoot False
+Arc 0 4   first>0 F1036->F1050  full F1056->F1070  peak 0.790->0.790  exact-shift True held-before True rest-identical True blink False overshoot False
+Arc 0 5   first>0 F1036->F1050  full F1056->F1070  peak 0.790->0.790  exact-shift True held-before True rest-identical True blink False overshoot False
+Arc 0 6   first>0 F1036->F1050  full F1056->F1070  peak 0.790->0.790  exact-shift True held-before True rest-identical True blink False overshoot False
+Arc 0 7   first>0 F1036->F1050  full F1056->F1070  peak 0.790->0.790  exact-shift True held-before True rest-identical True blink False overshoot False
+Arc 0 8   first>0 F1036->F1050  full F1056->F1070  peak 0.790->0.790  exact-shift True held-before True rest-identical True blink False overshoot False
+Arc 0 9   first>0 F1036->F1050  full F1056->F1070  peak 0.790->0.790  exact-shift True held-before True rest-identical True blink False overshoot False
+Use 0     first>0 F1036->F1050  full F1056->F1070  peak 1.000->1.000  exact-shift True held-before True rest-identical True blink False overshoot False
+Use 0 alpha F1045-1072 before: [0.4772797, 0.5529419, 0.6275221, 0.6994741, 0.7672521, 0.8293104, 0.8841028, 0.9300834, 0.9657065, 0.989426, 0.999696, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+Use 0 alpha F1045-1072 after : [0.0, 0.0, 0.0, 0.0, 0.0, 0.0026992, 0.0185345, 0.0472009, 0.0871525, 0.1368434, 0.1947276, 0.2592593, 0.3288924, 0.4020812, 0.4772797, 0.5529419, 0.6275221, 0.6994741, 0.7672521, 0.8293104, 0.8841028, 0.9300834, 0.9657065, 0.989426, 0.999696, 1.0, 1.0, 1.0]
+exit F1315-1338 identical: True
+all_curves_signature(skip=group0) before 09e550d8ca3c1463c5a8de1849570c2e86d33f5c412bb5100ab3d744467f6083
+all_curves_signature(skip=group0) after  09e550d8ca3c1463c5a8de1849570c2e86d33f5c412bb5100ab3d744467f6083  identical=True
+collision check: "sport" group Use 1/Arc 1 entrance F1105-1124, after W22 (+8) F1113-1132; new transport entrance F1050-1070 -> gap 43 frames, no overlap
+landing vs word: 0 frames.  ALL PASS: True
+verify_s 3.7

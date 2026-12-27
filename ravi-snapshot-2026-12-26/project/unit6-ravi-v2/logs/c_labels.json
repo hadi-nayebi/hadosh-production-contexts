@@ -1,0 +1,158 @@
+{
+ "resize": {
+  "ID houseboat": {
+   "asc_px_before": 35.1,
+   "asc_px_target": 20.8,
+   "k": 0.5935
+  },
+  "ID cutter": {
+   "asc_px_before": 44.6,
+   "asc_px_target": 20.8,
+   "k": 0.4672
+  },
+  "Follow houseboat": {
+   "asc_px_before": 27.6,
+   "asc_px_target": 20.8,
+   "k": 0.7539
+  },
+  "Follow cutter": {
+   "asc_px_before": 33.6,
+   "asc_px_target": 20.8,
+   "k": 0.6208
+  },
+  "Voyage": {
+   "asc_px_before": 17.2,
+   "asc_px_target": 20.8,
+   "k": 1.2116
+  },
+  "Destination": {
+   "asc_px_before": 30.6,
+   "asc_px_target": 20.8,
+   "k": 0.6812
+  },
+  "Use 0": {
+   "asc_px_before": 24.7,
+   "asc_px_target": 20.8,
+   "k": 0.8431
+  },
+  "Use 1": {
+   "asc_px_before": 26.2,
+   "asc_px_target": 20.8,
+   "k": 0.7942
+  },
+  "Use 2": {
+   "asc_px_before": 22.9,
+   "asc_px_target": 20.8,
+   "k": 0.9091
+  },
+  "Use 3": {
+   "asc_px_before": 18.4,
+   "asc_px_target": 20.8,
+   "k": 1.1307
+  },
+  "Common origin": {
+   "asc_px_before": 18.4,
+   "asc_px_target": 31.6,
+   "k": 1.7216
+  }
+ },
+ "shift": {
+  "Common origin": [
+   [
+    73.8,
+    9.4
+   ],
+   [
+    10.4,
+    0
+   ]
+  ],
+  "Follow houseboat": [
+   [
+    -17.9,
+    0
+   ]
+  ],
+  "Use 3": [
+   [
+    -8.1,
+    0
+   ]
+  ],
+  "Boatness": [
+   [
+    -23.3,
+    0
+   ]
+  ]
+ },
+ "grow": {
+  "Use 0": {
+   "P": 1087,
+   "dot_frame": 1079,
+   "rest": 1087,
+   "contacts": [
+    1087,
+    1096,
+    1102,
+    1106
+   ],
+   "guard_frame": 1107
+  },
+  "Use 1": {
+   "P": 1149,
+   "dot_frame": 1141,
+   "rest": 1149,
+   "contacts": [
+    1149,
+    1158,
+    1164,
+    1168
+   ],
+   "guard_frame": 1169
+  },
+  "Use 2": {
+   "P": 1170,
+   "dot_frame": 1162,
+   "rest": 1170,
+   "contacts": [
+    1170,
+    1179,
+    1185,
+    1189
+   ],
+   "guard_frame": 1190
+  },
+  "Use 3": {
+   "P": 1305,
+   "dot_frame": 1297,
+   "rest": 1305,
+   "contacts": [
+    1305,
+    1314,
+    1320,
+    1324
+   ],
+   "guard_frame": 1325
+  },
+  "Common origin": {
+   "P": 1828,
+   "dot_frame": 1820,
+   "rest": 1831,
+   "contacts": [
+    1828,
+    1837,
+    1843,
+    1847
+   ],
+   "guard_frame": 1848
+  }
+ },
+ "drum": {
+  "words": 33,
+  "cap_px_before": 24.0,
+  "k": 0.6665
+ },
+ "others_unchanged": true,
+ "edit_s": 95.3
+}

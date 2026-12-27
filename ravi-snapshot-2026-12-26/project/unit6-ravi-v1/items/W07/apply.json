@@ -1,0 +1,74 @@
+[
+ {
+  "label": "Role houseboat",
+  "leader": null,
+  "P": 233,
+  "dot_frame": 225,
+  "first_visible_old": 214,
+  "rest": 234,
+  "apex_i": 8,
+  "dot": 0.03,
+  "bounce": true,
+  "hops": [
+   9,
+   6,
+   4
+  ],
+  "contacts": [
+   233,
+   242,
+   248,
+   252
+  ],
+  "hop_px": 22.9,
+  "px_per_world_unit_at_P": 48428.95442043515,
+  "guard_frame": 253,
+  "grow": [
+   0.03,
+   0.2573,
+   0.4544,
+   0.6211,
+   0.7575,
+   0.8636,
+   0.9394,
+   0.9848,
+   1.0
+  ]
+ },
+ {
+  "label": "Role cutter",
+  "leader": null,
+  "P": 278,
+  "dot_frame": 270,
+  "first_visible_old": 262,
+  "rest": 282,
+  "apex_i": 8,
+  "dot": 0.03,
+  "bounce": true,
+  "hops": [
+   9,
+   6,
+   4
+  ],
+  "contacts": [
+   278,
+   287,
+   293,
+   297
+  ],
+  "hop_px": 22.9,
+  "px_per_world_unit_at_P": 48425.604805544506,
+  "guard_frame": 298,
+  "grow": [
+   0.03,
+   0.2573,
+   0.4544,
+   0.6211,
+   0.7575,
+   0.8636,
+   0.9394,
+   0.9848,
+   1.0
+  ]
+ }
+]

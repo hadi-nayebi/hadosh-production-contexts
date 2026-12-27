@@ -1,0 +1,54 @@
+OVERALL: PASS
+signature other objects identical: True
+
+== House (word house. F1921)  full scale 0.00152437  leader Long label full alpha 1.000
+frame | old k  old a | new k   new a  | leader a  leader len | attach gap px | label y px (screen)
+1910 | 0.000 0.000 | 0.0000 0.000 | 0.000 0.00000 | nan | 107.6
+1911 | 0.000 0.000 | 0.0000 0.000 | 0.000 0.00000 | nan | 107.6
+1912 | 0.000 0.000 | 0.0000 0.000 | 0.000 0.00000 | nan | 107.6
+1913 | 0.000 0.000 | 0.0300 1.000 | 0.030 0.00973 | 0.78 | 107.6
+1914 | 0.000 0.000 | 0.2573 1.000 | 0.257 0.00760 | 4.76 | 107.6
+1915 | 0.000 0.000 | 0.4544 1.000 | 0.454 0.00577 | 5.83 | 107.6
+1916 | 1.000 0.003 | 0.6211 1.000 | 0.621 0.00424 | 5.28 | 107.6
+1917 | 1.000 0.049 | 0.7575 1.000 | 0.757 0.00302 | 3.98 | 107.6
+1918 | 1.000 0.138 | 0.8636 1.000 | 0.864 0.00212 | 2.48 | 107.6
+1919 | 1.000 0.259 | 0.9394 1.000 | 0.939 0.00156 | 1.18 | 107.6
+1920 | 1.000 0.401 | 0.9848 1.000 | 0.985 0.00130 | 0.30 | 107.6
+1921 | 1.000 0.550 | 1.0000 1.000 | 1.000 0.00123 | 0.00 | 107.6
+1922 | 1.000 0.651 | 1.0000 1.000 | 1.000 0.00126 | 0.01 | 98.4
+1923 | 1.000 0.683 | 1.0000 1.000 | 1.000 0.00131 | 0.00 | 91.6
+1924 | 1.000 0.714 | 1.0000 1.000 | 1.000 0.00136 | 0.00 | 87.0
+1925 | 1.000 0.744 | 1.0000 1.000 | 1.000 0.00138 | 0.01 | 84.7
+1926 | 1.000 0.773 | 1.0000 1.000 | 1.000 0.00138 | 0.01 | 84.7
+1927 | 1.000 0.801 | 1.0000 1.000 | 1.000 0.00136 | 0.00 | 87.0
+1928 | 1.000 0.828 | 1.0000 1.000 | 1.000 0.00131 | 0.00 | 91.6
+1929 | 1.000 0.853 | 1.0000 1.000 | 1.000 0.00126 | 0.01 | 98.4
+1930 | 1.000 0.877 | 1.0000 1.000 | 1.000 0.00123 | 0.00 | 107.6
+1931 | 1.000 0.899 | 1.0000 1.000 | 1.000 0.00124 | 0.01 | 101.9
+1932 | 1.000 0.919 | 1.0000 1.000 | 1.000 0.00126 | 0.01 | 98.4
+1933 | 1.000 0.937 | 1.0000 1.000 | 1.000 0.00127 | 0.01 | 97.3
+1934 | 1.000 0.953 | 1.0000 1.000 | 1.000 0.00126 | 0.01 | 98.4
+1935 | 1.000 0.967 | 1.0000 1.000 | 1.000 0.00124 | 0.01 | 101.9
+1936 | 1.000 0.979 | 1.0000 1.000 | 1.000 0.00123 | 0.00 | 107.6
+1937 | 1.000 0.988 | 1.0000 1.000 | 1.000 0.00124 | 0.01 | 104.2
+1938 | 1.000 0.995 | 1.0000 1.000 | 1.000 0.00124 | 0.00 | 103.0
+1939 | 1.000 0.999 | 1.0000 1.000 | 1.000 0.00124 | 0.01 | 104.2
+1940 | 1.000 1.000 | 1.0000 1.000 | 1.000 0.00123 | 0.00 | 107.6
+1941 | 1.000 1.000 | 1.0000 1.000 | 1.000 0.00123 | 0.00 | 107.6
+1942 | 1.000 1.000 | 1.0000 1.000 | 1.000 0.00123 | 0.00 | 107.6
+landing (first frame at exactly 100%) F1921 vs word F1921 -> +0
+max scale/full = 1.000000 (never above 1: True); blink (drop after visible): False
+first hop peak on screen: 22.9 px (kit U1_HOP_PX 22.9)
+max change F1941-2399 (incl. exit 2072-2109): 0
+F1-1912 hidden (until the 3% dot at F1913): True
+camera still during grow+bounces: True
+last frame written by grow (guard): F1941
+== pixel checks (rendered PNGs, label crop vs hidden frame; threshold 0.06)
+house + leader ('Long label'): F1912 0 px (hidden) | F1913 368 px (3% dot + leader at alpha 0.03, a faint thin line) | F1914 865 | F1915 ... | F1917 3992 | F1921 6378 (full, on "house.") | F1925 6431 (bounce peak)
+-> no full-size pop: label grows from a dot; leader fades in with k (0.03 -> 1.0) and its label end follows the growing word's edge (attach gap 0.00 px at full and through all hops; up to 5.8 px vs a screen-linear estimate during the 8 grow frames, same construction as W04).
+contrast at full on the real background: house 12.2:1 (lum 0.682 vs bg 0.010); same amber as Cut 16.
+'Long label' = the house label's leader (24-vertex unit cylinder z 0..1, origin by the house-mean tip, z-end 7 px left of the word) -> treated as a leader.
+Camera, arrow tip and label are all still F1881-2072 (camera translation identical F1913-1940), so the plain kit bounce is right here; no moving-tip case.
+House path: label/leader location unchanged outside the hops; scale about its own centre (text is CENTER aligned); keys F1912-1941 only (guard F1941 restores Cut 16 values), so the U6-38 glow (keys from F2017) merges cleanly.
+640 px eye check (sheet_640px.png): label obvious; at the first hop peak the short leader tilts up ~25 deg to stay attached - reads as one object; taste flag only.
+PNGs: png/f1912,1913,1914,1917,1921,1925,1933,1945 ; Cut 16 baseline png_orig/f1913,1921,1945 ; sheets sheet_crops.png, sheet_640px.png

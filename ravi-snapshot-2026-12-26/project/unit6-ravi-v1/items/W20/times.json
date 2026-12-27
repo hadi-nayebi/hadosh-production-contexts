@@ -1,0 +1,8 @@
+{
+ "start": 1798028398,
+ "edit_s": 64,
+ "verify_s": 10,
+ "render_s": 10,
+ "total_s": 122,
+ "notes": "edit_s includes inspecting what is on screen at F988 (pristine render, object probe); 2 extra Blender runs for that. Estimate 10 min."
+}

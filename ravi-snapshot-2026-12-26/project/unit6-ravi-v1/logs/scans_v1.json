@@ -1,0 +1,2583 @@
+{
+ "blinks": [],
+ "eff_blinks": [],
+ "overshoot": [
+  {
+   "kind": "object",
+   "owner": "Camera \u2022 continuous",
+   "path": "location",
+   "index": 0,
+   "start": 1334,
+   "end": 1459,
+   "v_start": 3.7765,
+   "v_end": 3.7285,
+   "extreme": 3.7157,
+   "at": 1408,
+   "beyond_pct": 26.6,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Camera \u2022 continuous",
+   "path": "location",
+   "index": 1,
+   "start": 1334,
+   "end": 1459,
+   "v_start": 2.1265,
+   "v_end": 2.1493,
+   "extreme": 2.1071,
+   "at": 1389,
+   "beyond_pct": 85.1,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Destination",
+   "path": "location",
+   "index": 0,
+   "start": 1346,
+   "end": 1458,
+   "v_start": 3.7877,
+   "v_end": 3.7454,
+   "extreme": 3.7378,
+   "at": 1411,
+   "beyond_pct": 18.0,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Destination",
+   "path": "location",
+   "index": 1,
+   "start": 1346,
+   "end": 1459,
+   "v_start": 2.1385,
+   "v_end": 2.1549,
+   "extreme": 2.1236,
+   "at": 1390,
+   "beyond_pct": 90.9,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Distant | hearth",
+   "path": "location",
+   "index": 1,
+   "start": 1334,
+   "end": 1627,
+   "v_start": 2.1431,
+   "v_end": 2.2947,
+   "extreme": 2.1392,
+   "at": 1356,
+   "beyond_pct": 2.5,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Distant | hearth | heart",
+   "path": "location",
+   "index": 1,
+   "start": 1334,
+   "end": 1627,
+   "v_start": 2.1429,
+   "v_end": 2.2929,
+   "extreme": 2.139,
+   "at": 1356,
+   "beyond_pct": 2.6,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Drum 1 engraved 06 range",
+   "path": "location",
+   "index": 0,
+   "start": 713,
+   "end": 749,
+   "v_start": 3.7655,
+   "v_end": 3.7656,
+   "extreme": 3.7652,
+   "at": 745,
+   "beyond_pct": 153.0,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Drum 1 engraved 06 range",
+   "path": "location",
+   "index": 1,
+   "start": 712,
+   "end": 749,
+   "v_start": 2.1083,
+   "v_end": 2.1091,
+   "extreme": 2.1069,
+   "at": 744,
+   "beyond_pct": 168.7,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Drum 1 engraved 07 price",
+   "path": "location",
+   "index": 1,
+   "start": 722,
+   "end": 773,
+   "v_start": 2.1083,
+   "v_end": 2.1421,
+   "extreme": 2.1074,
+   "at": 745,
+   "beyond_pct": 2.7,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Drum 2 engraved 06 draft",
+   "path": "location",
+   "index": 1,
+   "start": 729,
+   "end": 746,
+   "v_start": 2.1068,
+   "v_end": 2.1057,
+   "extreme": 2.1055,
+   "at": 745,
+   "beyond_pct": 17.3,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Drum 2 engraved 07 weight",
+   "path": "location",
+   "index": 0,
+   "start": 737,
+   "end": 756,
+   "v_start": 3.7724,
+   "v_end": 3.7747,
+   "extreme": 3.7722,
+   "at": 745,
+   "beyond_pct": 7.2,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Drum 2 engraved 07 weight",
+   "path": "location",
+   "index": 1,
+   "start": 737,
+   "end": 756,
+   "v_start": 2.1068,
+   "v_end": 2.1179,
+   "extreme": 2.106,
+   "at": 745,
+   "beyond_pct": 7.0,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Drum 2 engraved 10 capacity",
+   "path": "location",
+   "index": 0,
+   "start": 768,
+   "end": 799,
+   "v_start": 3.7791,
+   "v_end": 3.7794,
+   "extreme": 3.7795,
+   "at": 773,
+   "beyond_pct": 42.5,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Drum 2 engraved 10 capacity",
+   "path": "location",
+   "index": 1,
+   "start": 768,
+   "end": 805,
+   "v_start": 2.139,
+   "v_end": 2.1406,
+   "extreme": 2.1413,
+   "at": 773,
+   "beyond_pct": 39.8,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Drum 3 engraved 05 power",
+   "path": "location",
+   "index": 0,
+   "start": 732,
+   "end": 750,
+   "v_start": 3.7794,
+   "v_end": 3.7798,
+   "extreme": 3.779,
+   "at": 745,
+   "beyond_pct": 85.9,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Drum 3 engraved 05 power",
+   "path": "location",
+   "index": 1,
+   "start": 732,
+   "end": 750,
+   "v_start": 2.1054,
+   "v_end": 2.1073,
+   "extreme": 2.1042,
+   "at": 745,
+   "beyond_pct": 58.5,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Drum 3 engraved 06 draft",
+   "path": "location",
+   "index": 0,
+   "start": 741,
+   "end": 759,
+   "v_start": 3.7794,
+   "v_end": 3.7828,
+   "extreme": 3.7792,
+   "at": 745,
+   "beyond_pct": 4.4,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Drum 3 engraved 06 draft",
+   "path": "location",
+   "index": 1,
+   "start": 741,
+   "end": 759,
+   "v_start": 2.1053,
+   "v_end": 2.122,
+   "extreme": 2.105,
+   "at": 745,
+   "beyond_pct": 2.3,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Drum 3 engraved 09 width",
+   "path": "location",
+   "index": 1,
+   "start": 766,
+   "end": 786,
+   "v_start": 2.1352,
+   "v_end": 2.1387,
+   "extreme": 2.1395,
+   "at": 772,
+   "beyond_pct": 20.9,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Follow cutter",
+   "path": "location",
+   "index": 0,
+   "start": 809,
+   "end": 840,
+   "v_start": 3.7871,
+   "v_end": 3.791,
+   "extreme": 3.7913,
+   "at": 827,
+   "beyond_pct": 7.5,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Head | canoe",
+   "path": "location",
+   "index": 0,
+   "start": 745,
+   "end": 773,
+   "v_start": 3.7701,
+   "v_end": 3.7705,
+   "extreme": 3.7694,
+   "at": 757,
+   "beyond_pct": 229.3,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Head | canoe",
+   "path": "location",
+   "index": 0,
+   "start": 1335,
+   "end": 1420,
+   "v_start": 3.7741,
+   "v_end": 3.7716,
+   "extreme": 3.7712,
+   "at": 1384,
+   "beyond_pct": 16.4,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Head | canoe",
+   "path": "location",
+   "index": 1,
+   "start": 1335,
+   "end": 1413,
+   "v_start": 2.2415,
+   "v_end": 2.2445,
+   "extreme": 2.2413,
+   "at": 1358,
+   "beyond_pct": 8.4,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Head | canoe",
+   "path": "location",
+   "index": 2,
+   "start": 1335,
+   "end": 1452,
+   "v_start": 1.0258,
+   "v_end": 1.0256,
+   "extreme": 1.0275,
+   "at": 1378,
+   "beyond_pct": 775.7,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Head | carrack",
+   "path": "location",
+   "index": 0,
+   "start": 1339,
+   "end": 1421,
+   "v_start": 3.7747,
+   "v_end": 3.7716,
+   "extreme": 3.7709,
+   "at": 1382,
+   "beyond_pct": 23.9,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Head | carrack",
+   "path": "location",
+   "index": 2,
+   "start": 1340,
+   "end": 1452,
+   "v_start": 1.0461,
+   "v_end": 1.0481,
+   "extreme": 1.0503,
+   "at": 1377,
+   "beyond_pct": 108.7,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Head | coracle",
+   "path": "location",
+   "index": 0,
+   "start": 1338,
+   "end": 1422,
+   "v_start": 3.7809,
+   "v_end": 3.778,
+   "extreme": 3.7769,
+   "at": 1377,
+   "beyond_pct": 36.9,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Head | coracle",
+   "path": "location",
+   "index": 1,
+   "start": 1336,
+   "end": 1452,
+   "v_start": 2.2241,
+   "v_end": 2.224,
+   "extreme": 2.2214,
+   "at": 1366,
+   "beyond_pct": 1811.1,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Head | coracle",
+   "path": "location",
+   "index": 2,
+   "start": 1341,
+   "end": 1452,
+   "v_start": 1.0467,
+   "v_end": 1.0489,
+   "extreme": 1.051,
+   "at": 1373,
+   "beyond_pct": 97.3,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Head | cutter",
+   "path": "location",
+   "index": 2,
+   "start": 1332,
+   "end": 1452,
+   "v_start": 1.0211,
+   "v_end": 1.0213,
+   "extreme": 1.0225,
+   "at": 1385,
+   "beyond_pct": 701.3,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Head | galleon",
+   "path": "location",
+   "index": 0,
+   "start": 1356,
+   "end": 1419,
+   "v_start": 3.7691,
+   "v_end": 3.766,
+   "extreme": 3.7655,
+   "at": 1385,
+   "beyond_pct": 14.9,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Head | galleon",
+   "path": "location",
+   "index": 1,
+   "start": 1336,
+   "end": 1452,
+   "v_start": 2.2205,
+   "v_end": 2.2207,
+   "extreme": 2.2185,
+   "at": 1371,
+   "beyond_pct": 878.1,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Head | galleon",
+   "path": "location",
+   "index": 2,
+   "start": 1339,
+   "end": 1452,
+   "v_start": 1.0429,
+   "v_end": 1.0447,
+   "extreme": 1.0468,
+   "at": 1379,
+   "beyond_pct": 120.5,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Head | houseboat",
+   "path": "location",
+   "index": 1,
+   "start": 1331,
+   "end": 1451,
+   "v_start": 2.1975,
+   "v_end": 2.1966,
+   "extreme": 2.1962,
+   "at": 1373,
+   "beyond_pct": 44.6,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Head | houseboat",
+   "path": "location",
+   "index": 2,
+   "start": 1331,
+   "end": 1452,
+   "v_start": 1.033,
+   "v_end": 1.0359,
+   "extreme": 1.0371,
+   "at": 1394,
+   "beyond_pct": 41.2,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Head | hovercraft",
+   "path": "location",
+   "index": 1,
+   "start": 1336,
+   "end": 1452,
+   "v_start": 2.2209,
+   "v_end": 2.222,
+   "extreme": 2.2223,
+   "at": 1410,
+   "beyond_pct": 25.9,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Head | hovercraft",
+   "path": "location",
+   "index": 2,
+   "start": 1335,
+   "end": 1452,
+   "v_start": 1.0246,
+   "v_end": 1.025,
+   "extreme": 1.0263,
+   "at": 1384,
+   "beyond_pct": 296.4,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Head | kayak",
+   "path": "location",
+   "index": 0,
+   "start": 1335,
+   "end": 1423,
+   "v_start": 3.7828,
+   "v_end": 3.7809,
+   "extreme": 3.7802,
+   "at": 1378,
+   "beyond_pct": 40.6,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Head | kayak",
+   "path": "location",
+   "index": 1,
+   "start": 1336,
+   "end": 1451,
+   "v_start": 2.2327,
+   "v_end": 2.2359,
+   "extreme": 2.2362,
+   "at": 1414,
+   "beyond_pct": 7.7,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Head | kayak",
+   "path": "location",
+   "index": 2,
+   "start": 1335,
+   "end": 1452,
+   "v_start": 1.0178,
+   "v_end": 1.0172,
+   "extreme": 1.0191,
+   "at": 1376,
+   "beyond_pct": 188.2,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Head | longship",
+   "path": "location",
+   "index": 0,
+   "start": 1349,
+   "end": 1421,
+   "v_start": 3.7733,
+   "v_end": 3.77,
+   "extreme": 3.7694,
+   "at": 1383,
+   "beyond_pct": 18.9,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Head | longship",
+   "path": "location",
+   "index": 1,
+   "start": 1335,
+   "end": 1452,
+   "v_start": 2.2202,
+   "v_end": 2.2207,
+   "extreme": 2.2182,
+   "at": 1368,
+   "beyond_pct": 358.3,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Head | longship",
+   "path": "location",
+   "index": 2,
+   "start": 1337,
+   "end": 1452,
+   "v_start": 1.0365,
+   "v_end": 1.0381,
+   "extreme": 1.0403,
+   "at": 1377,
+   "beyond_pct": 131.7,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Head | runabout",
+   "path": "location",
+   "index": 0,
+   "start": 1335,
+   "end": 1429,
+   "v_start": 3.8099,
+   "v_end": 3.8128,
+   "extreme": 3.8094,
+   "at": 1359,
+   "beyond_pct": 17.6,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Head | runabout",
+   "path": "location",
+   "index": 1,
+   "start": 1335,
+   "end": 1405,
+   "v_start": 2.2004,
+   "v_end": 2.1997,
+   "extreme": 2.1991,
+   "at": 1373,
+   "beyond_pct": 75.8,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Head | runabout",
+   "path": "location",
+   "index": 2,
+   "start": 1335,
+   "end": 1452,
+   "v_start": 1.0278,
+   "v_end": 1.03,
+   "extreme": 1.0313,
+   "at": 1387,
+   "beyond_pct": 60.0,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Head | speedboat",
+   "path": "location",
+   "index": 0,
+   "start": 1335,
+   "end": 1421,
+   "v_start": 3.7777,
+   "v_end": 3.7756,
+   "extreme": 3.775,
+   "at": 1381,
+   "beyond_pct": 24.7,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Head | speedboat",
+   "path": "location",
+   "index": 1,
+   "start": 1336,
+   "end": 1413,
+   "v_start": 2.2382,
+   "v_end": 2.2415,
+   "extreme": 2.2381,
+   "at": 1354,
+   "beyond_pct": 4.4,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Head | speedboat",
+   "path": "location",
+   "index": 2,
+   "start": 1335,
+   "end": 1452,
+   "v_start": 1.02,
+   "v_end": 1.0196,
+   "extreme": 1.0215,
+   "at": 1377,
+   "beyond_pct": 308.7,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Head | yacht",
+   "path": "location",
+   "index": 0,
+   "start": 1336,
+   "end": 1430,
+   "v_start": 3.8161,
+   "v_end": 3.8195,
+   "extreme": 3.816,
+   "at": 1354,
+   "beyond_pct": 4.6,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Head | yacht",
+   "path": "location",
+   "index": 1,
+   "start": 1335,
+   "end": 1406,
+   "v_start": 2.2061,
+   "v_end": 2.2059,
+   "extreme": 2.2053,
+   "at": 1370,
+   "beyond_pct": 358.7,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Head | yacht",
+   "path": "location",
+   "index": 2,
+   "start": 1335,
+   "end": 1452,
+   "v_start": 1.0297,
+   "v_end": 1.0314,
+   "extreme": 1.0327,
+   "at": 1387,
+   "beyond_pct": 75.5,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "House 01 \u2022 head",
+   "path": "location",
+   "index": 1,
+   "start": 2073,
+   "end": 2269,
+   "v_start": 2.5484,
+   "v_end": 2.5435,
+   "extreme": 2.5416,
+   "at": 2227,
+   "beyond_pct": 37.9,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "House 01 \u2022 head",
+   "path": "location",
+   "index": 2,
+   "start": 2080,
+   "end": 2269,
+   "v_start": 1.861,
+   "v_end": 1.8604,
+   "extreme": 1.8622,
+   "at": 2204,
+   "beyond_pct": 198.8,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "House 03 \u2022 head",
+   "path": "location",
+   "index": 1,
+   "start": 2073,
+   "end": 2268,
+   "v_start": 2.5409,
+   "v_end": 2.5358,
+   "extreme": 2.5356,
+   "at": 2226,
+   "beyond_pct": 4.9,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "House 03 \u2022 head",
+   "path": "location",
+   "index": 2,
+   "start": 2096,
+   "end": 2269,
+   "v_start": 1.8108,
+   "v_end": 1.8133,
+   "extreme": 1.8138,
+   "at": 2233,
+   "beyond_pct": 18.8,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "House 05 \u2022 head",
+   "path": "location",
+   "index": 2,
+   "start": 2102,
+   "end": 2269,
+   "v_start": 1.8058,
+   "v_end": 1.8079,
+   "extreme": 1.8086,
+   "at": 2226,
+   "beyond_pct": 33.1,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "House 07 \u2022 head",
+   "path": "location",
+   "index": 1,
+   "start": 2073,
+   "end": 2269,
+   "v_start": 2.562,
+   "v_end": 2.5561,
+   "extreme": 2.5557,
+   "at": 2227,
+   "beyond_pct": 8.2,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "House 08 \u2022 head",
+   "path": "location",
+   "index": 1,
+   "start": 2073,
+   "end": 2247,
+   "v_start": 2.5331,
+   "v_end": 2.5285,
+   "extreme": 2.5281,
+   "at": 2216,
+   "beyond_pct": 9.7,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "House 08 \u2022 head",
+   "path": "location",
+   "index": 2,
+   "start": 2088,
+   "end": 2269,
+   "v_start": 1.8228,
+   "v_end": 1.8248,
+   "extreme": 1.8259,
+   "at": 2226,
+   "beyond_pct": 58.2,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "House 09 \u2022 head",
+   "path": "location",
+   "index": 1,
+   "start": 2073,
+   "end": 2256,
+   "v_start": 2.5464,
+   "v_end": 2.5422,
+   "extreme": 2.5404,
+   "at": 2226,
+   "beyond_pct": 42.0,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "House 09 \u2022 head",
+   "path": "location",
+   "index": 2,
+   "start": 2085,
+   "end": 2269,
+   "v_start": 1.8395,
+   "v_end": 1.841,
+   "extreme": 1.8429,
+   "at": 2238,
+   "beyond_pct": 121.3,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "House 11 \u2022 head",
+   "path": "location",
+   "index": 1,
+   "start": 2073,
+   "end": 2269,
+   "v_start": 2.561,
+   "v_end": 2.5547,
+   "extreme": 2.554,
+   "at": 2238,
+   "beyond_pct": 11.2,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "House 11 \u2022 head",
+   "path": "location",
+   "index": 2,
+   "start": 2081,
+   "end": 2268,
+   "v_start": 1.8584,
+   "v_end": 1.8574,
+   "extreme": 1.8596,
+   "at": 2206,
+   "beyond_pct": 116.5,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "House mean \u2022 shaft",
+   "path": "scale",
+   "index": 2,
+   "start": 2072,
+   "end": 2268,
+   "v_start": 0.4735,
+   "v_end": 0.0,
+   "extreme": 0.5003,
+   "at": 2267,
+   "beyond_pct": 5.7,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Houseboat tip",
+   "path": "location",
+   "index": 0,
+   "start": 1346,
+   "end": 1458,
+   "v_start": 3.7873,
+   "v_end": 3.7531,
+   "extreme": 3.7436,
+   "at": 1408,
+   "beyond_pct": 27.8,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Houseboat tip",
+   "path": "location",
+   "index": 1,
+   "start": 1346,
+   "end": 1459,
+   "v_start": 2.1436,
+   "v_end": 2.1613,
+   "extreme": 2.13,
+   "at": 1389,
+   "beyond_pct": 76.7,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Houseboat tip",
+   "path": "scale",
+   "index": 2,
+   "start": 1650,
+   "end": 1824,
+   "v_start": 0.0048,
+   "v_end": 0.0033,
+   "extreme": 0.0018,
+   "at": 1765,
+   "beyond_pct": 104.7,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Houseboat tip",
+   "path": "scale",
+   "index": 2,
+   "start": 2072,
+   "end": 2092,
+   "v_start": 0.0033,
+   "v_end": 0.0,
+   "extreme": 0.005,
+   "at": 2091,
+   "beyond_pct": 48.6,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "houseboat | detail",
+   "path": "location",
+   "index": 0,
+   "start": 1334,
+   "end": 1458,
+   "v_start": 3.7988,
+   "v_end": 3.7538,
+   "extreme": 3.7504,
+   "at": 1421,
+   "beyond_pct": 7.6,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "houseboat | detail",
+   "path": "location",
+   "index": 1,
+   "start": 1334,
+   "end": 1459,
+   "v_start": 2.1513,
+   "v_end": 2.1605,
+   "extreme": 2.1496,
+   "at": 1421,
+   "beyond_pct": 19.1,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "houseboat | gold",
+   "path": "location",
+   "index": 0,
+   "start": 1334,
+   "end": 1458,
+   "v_start": 3.7988,
+   "v_end": 3.7538,
+   "extreme": 3.7504,
+   "at": 1421,
+   "beyond_pct": 7.6,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "houseboat | gold",
+   "path": "location",
+   "index": 1,
+   "start": 1334,
+   "end": 1459,
+   "v_start": 2.1513,
+   "v_end": 2.1605,
+   "extreme": 2.1496,
+   "at": 1421,
+   "beyond_pct": 19.1,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "houseboat | line",
+   "path": "location",
+   "index": 0,
+   "start": 1334,
+   "end": 1458,
+   "v_start": 3.7988,
+   "v_end": 3.7538,
+   "extreme": 3.7504,
+   "at": 1421,
+   "beyond_pct": 7.6,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "houseboat | line",
+   "path": "location",
+   "index": 1,
+   "start": 1334,
+   "end": 1459,
+   "v_start": 2.1513,
+   "v_end": 2.1605,
+   "extreme": 2.1496,
+   "at": 1421,
+   "beyond_pct": 19.1,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "houseboat | rim",
+   "path": "location",
+   "index": 0,
+   "start": 1334,
+   "end": 1458,
+   "v_start": 3.7988,
+   "v_end": 3.7538,
+   "extreme": 3.7504,
+   "at": 1421,
+   "beyond_pct": 7.6,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "houseboat | rim",
+   "path": "location",
+   "index": 1,
+   "start": 1334,
+   "end": 1459,
+   "v_start": 2.1513,
+   "v_end": 2.1605,
+   "extreme": 2.1496,
+   "at": 1421,
+   "beyond_pct": 19.1,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "ID cutter \u2022 leader",
+   "path": "scale",
+   "index": 2,
+   "start": 72,
+   "end": 83,
+   "v_start": 0.0,
+   "v_end": 0.0052,
+   "extreme": 0.0097,
+   "at": 73,
+   "beyond_pct": 87.1,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "ID houseboat \u2022 leader",
+   "path": "scale",
+   "index": 2,
+   "start": 53,
+   "end": 72,
+   "v_start": 0.0,
+   "v_end": 0.0053,
+   "extreme": 0.0105,
+   "at": 54,
+   "beyond_pct": 98.7,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Long label",
+   "path": "scale",
+   "index": 2,
+   "start": 1912,
+   "end": 1940,
+   "v_start": 0.0,
+   "v_end": 0.0012,
+   "extreme": 0.0097,
+   "at": 1913,
+   "beyond_pct": 688.7,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Mean \u2022 head",
+   "path": "location",
+   "index": 0,
+   "start": 1339,
+   "end": 1351,
+   "v_start": 3.7996,
+   "v_end": 3.7962,
+   "extreme": 3.7959,
+   "at": 1340,
+   "beyond_pct": 9.3,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Mean \u2022 head",
+   "path": "location",
+   "index": 1,
+   "start": 1339,
+   "end": 1351,
+   "v_start": 2.2382,
+   "v_end": 2.222,
+   "extreme": 2.2205,
+   "at": 1340,
+   "beyond_pct": 9.3,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Mean \u2022 head",
+   "path": "location",
+   "index": 2,
+   "start": 1339,
+   "end": 1351,
+   "v_start": 1.05,
+   "v_end": 1.0319,
+   "extreme": 1.0302,
+   "at": 1340,
+   "beyond_pct": 9.3,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Mean \u2022 head",
+   "path": "scale",
+   "index": 0,
+   "start": 1339,
+   "end": 1351,
+   "v_start": 0.0011,
+   "v_end": 0.0009,
+   "extreme": 0.0001,
+   "at": 1340,
+   "beyond_pct": 483.7,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Mean \u2022 head",
+   "path": "scale",
+   "index": 1,
+   "start": 1339,
+   "end": 1351,
+   "v_start": 0.0011,
+   "v_end": 0.0009,
+   "extreme": 0.0001,
+   "at": 1340,
+   "beyond_pct": 483.7,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Mean \u2022 head",
+   "path": "scale",
+   "index": 2,
+   "start": 1339,
+   "end": 1351,
+   "v_start": 0.027,
+   "v_end": 0.0024,
+   "extreme": 0.0002,
+   "at": 1340,
+   "beyond_pct": 9.3,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Mean \u2022 shaft",
+   "path": "scale",
+   "index": 2,
+   "start": 1339,
+   "end": 1351,
+   "v_start": 0.9969,
+   "v_end": 1.0204,
+   "extreme": 1.0226,
+   "at": 1340,
+   "beyond_pct": 9.7,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Nucleus | canoe",
+   "path": "location",
+   "index": 0,
+   "start": 745,
+   "end": 773,
+   "v_start": 3.7661,
+   "v_end": 3.7668,
+   "extreme": 3.7657,
+   "at": 756,
+   "beyond_pct": 44.5,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Pin | canoe",
+   "path": "location",
+   "index": 0,
+   "start": 745,
+   "end": 773,
+   "v_start": 3.7662,
+   "v_end": 3.7669,
+   "extreme": 3.7658,
+   "at": 756,
+   "beyond_pct": 46.7,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Shaft | canoe",
+   "path": "scale",
+   "index": 2,
+   "start": 1343,
+   "end": 1452,
+   "v_start": 1.0154,
+   "v_end": 1.0142,
+   "extreme": 1.0133,
+   "at": 1396,
+   "beyond_pct": 81.1,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Shaft | carrack",
+   "path": "scale",
+   "index": 2,
+   "start": 1356,
+   "end": 1452,
+   "v_start": 1.0129,
+   "v_end": 1.0119,
+   "extreme": 1.0108,
+   "at": 1394,
+   "beyond_pct": 114.5,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Shaft | coracle",
+   "path": "scale",
+   "index": 2,
+   "start": 1356,
+   "end": 1452,
+   "v_start": 1.0103,
+   "v_end": 1.0092,
+   "extreme": 1.0081,
+   "at": 1394,
+   "beyond_pct": 105.9,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Shaft | cutter",
+   "path": "scale",
+   "index": 2,
+   "start": 1337,
+   "end": 1452,
+   "v_start": 1.0247,
+   "v_end": 1.0233,
+   "extreme": 1.0225,
+   "at": 1396,
+   "beyond_pct": 54.8,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Shaft | galleon",
+   "path": "scale",
+   "index": 2,
+   "start": 1355,
+   "end": 1452,
+   "v_start": 1.0174,
+   "v_end": 1.0164,
+   "extreme": 1.0153,
+   "at": 1394,
+   "beyond_pct": 119.5,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Shaft | houseboat",
+   "path": "scale",
+   "index": 2,
+   "start": 1342,
+   "end": 1452,
+   "v_start": 1.0332,
+   "v_end": 1.0313,
+   "extreme": 1.0304,
+   "at": 1398,
+   "beyond_pct": 47.6,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Shaft | hovercraft",
+   "path": "scale",
+   "index": 2,
+   "start": 1337,
+   "end": 1452,
+   "v_start": 1.0231,
+   "v_end": 1.0217,
+   "extreme": 1.0209,
+   "at": 1396,
+   "beyond_pct": 58.6,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Shaft | kayak",
+   "path": "scale",
+   "index": 2,
+   "start": 1342,
+   "end": 1452,
+   "v_start": 1.0257,
+   "v_end": 1.0244,
+   "extreme": 1.0235,
+   "at": 1395,
+   "beyond_pct": 70.8,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Shaft | longship",
+   "path": "scale",
+   "index": 2,
+   "start": 1351,
+   "end": 1452,
+   "v_start": 1.0216,
+   "v_end": 1.0205,
+   "extreme": 1.0194,
+   "at": 1394,
+   "beyond_pct": 106.2,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Shaft | runabout",
+   "path": "scale",
+   "index": 2,
+   "start": 1342,
+   "end": 1452,
+   "v_start": 1.036,
+   "v_end": 1.0348,
+   "extreme": 1.0338,
+   "at": 1395,
+   "beyond_pct": 78.4,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Shaft | speedboat",
+   "path": "scale",
+   "index": 2,
+   "start": 798,
+   "end": 824,
+   "v_start": 1.0428,
+   "v_end": 1.0429,
+   "extreme": 1.0427,
+   "at": 809,
+   "beyond_pct": 98.3,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Shaft | speedboat",
+   "path": "scale",
+   "index": 2,
+   "start": 1342,
+   "end": 1452,
+   "v_start": 1.0213,
+   "v_end": 1.02,
+   "extreme": 1.0191,
+   "at": 1396,
+   "beyond_pct": 74.5,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Shaft | trireme",
+   "path": "scale",
+   "index": 2,
+   "start": 1337,
+   "end": 1452,
+   "v_start": 1.0291,
+   "v_end": 1.0276,
+   "extreme": 1.0268,
+   "at": 1396,
+   "beyond_pct": 56.9,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Shaft | yacht",
+   "path": "scale",
+   "index": 2,
+   "start": 1339,
+   "end": 1452,
+   "v_start": 1.03,
+   "v_end": 1.0287,
+   "extreme": 1.0278,
+   "at": 1395,
+   "beyond_pct": 72.9,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Step \u2022 original \u2022 head",
+   "path": "scale",
+   "index": 2,
+   "start": 1652,
+   "end": 1780,
+   "v_start": 0.0026,
+   "v_end": 0.0146,
+   "extreme": 0.0155,
+   "at": 1764,
+   "beyond_pct": 7.5,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "To mean",
+   "path": "scale",
+   "index": 2,
+   "start": 2072,
+   "end": 2117,
+   "v_start": 0.0025,
+   "v_end": 0.0,
+   "extreme": 0.0061,
+   "at": 2116,
+   "beyond_pct": 139.4,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Trace cutter",
+   "path": "scale",
+   "index": 2,
+   "start": 798,
+   "end": 840,
+   "v_start": 0.0021,
+   "v_end": 0.002,
+   "extreme": 0.001,
+   "at": 831,
+   "beyond_pct": 703.2,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Trace cutter",
+   "path": "scale",
+   "index": 2,
+   "start": 849,
+   "end": 890,
+   "v_start": 0.002,
+   "v_end": 0.0033,
+   "extreme": 0.0018,
+   "at": 862,
+   "beyond_pct": 12.2,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Trace houseboat",
+   "path": "scale",
+   "index": 2,
+   "start": 744,
+   "end": 778,
+   "v_start": 0.0042,
+   "v_end": 0.0041,
+   "extreme": 0.0017,
+   "at": 764,
+   "beyond_pct": 2224.0,
+   "past_end": true
+  },
+  {
+   "kind": "object",
+   "owner": "Travel pin",
+   "path": "scale",
+   "index": 0,
+   "start": 1659,
+   "end": 1820,
+   "v_start": 0.0006,
+   "v_end": 0.0,
+   "extreme": 0.006,
+   "at": 1819,
+   "beyond_pct": 935.7,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Travel pin",
+   "path": "scale",
+   "index": 1,
+   "start": 1659,
+   "end": 1820,
+   "v_start": 0.0006,
+   "v_end": 0.0,
+   "extreme": 0.006,
+   "at": 1819,
+   "beyond_pct": 935.7,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Travel pin",
+   "path": "scale",
+   "index": 2,
+   "start": 1659,
+   "end": 1820,
+   "v_start": 0.0006,
+   "v_end": 0.0,
+   "extreme": 0.006,
+   "at": 1819,
+   "beyond_pct": 935.7,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Travel pin \u2022 core",
+   "path": "scale",
+   "index": 0,
+   "start": 1666,
+   "end": 1820,
+   "v_start": 0.0003,
+   "v_end": 0.0,
+   "extreme": 0.0026,
+   "at": 1819,
+   "beyond_pct": 916.3,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Travel pin \u2022 core",
+   "path": "scale",
+   "index": 1,
+   "start": 1666,
+   "end": 1820,
+   "v_start": 0.0003,
+   "v_end": 0.0,
+   "extreme": 0.0026,
+   "at": 1819,
+   "beyond_pct": 916.3,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Travel pin \u2022 core",
+   "path": "scale",
+   "index": 2,
+   "start": 1666,
+   "end": 1820,
+   "v_start": 0.0003,
+   "v_end": 0.0,
+   "extreme": 0.0026,
+   "at": 1819,
+   "beyond_pct": 916.3,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Traveller 0",
+   "path": "scale",
+   "index": 0,
+   "start": 1666,
+   "end": 1780,
+   "v_start": 0.0002,
+   "v_end": 0.0,
+   "extreme": 0.0023,
+   "at": 1779,
+   "beyond_pct": 849.6,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Traveller 0",
+   "path": "scale",
+   "index": 1,
+   "start": 1666,
+   "end": 1780,
+   "v_start": 0.0002,
+   "v_end": 0.0,
+   "extreme": 0.0023,
+   "at": 1779,
+   "beyond_pct": 849.6,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Traveller 0",
+   "path": "scale",
+   "index": 2,
+   "start": 1651,
+   "end": 1780,
+   "v_start": 0.0027,
+   "v_end": 0.0,
+   "extreme": 0.0267,
+   "at": 1779,
+   "beyond_pct": 878.5,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Traveller 1",
+   "path": "scale",
+   "index": 0,
+   "start": 1666,
+   "end": 1780,
+   "v_start": 0.0002,
+   "v_end": 0.0,
+   "extreme": 0.0023,
+   "at": 1779,
+   "beyond_pct": 849.6,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Traveller 1",
+   "path": "scale",
+   "index": 1,
+   "start": 1666,
+   "end": 1780,
+   "v_start": 0.0002,
+   "v_end": 0.0,
+   "extreme": 0.0023,
+   "at": 1779,
+   "beyond_pct": 849.6,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Traveller 1",
+   "path": "scale",
+   "index": 2,
+   "start": 1651,
+   "end": 1780,
+   "v_start": 0.0027,
+   "v_end": 0.0,
+   "extreme": 0.0267,
+   "at": 1779,
+   "beyond_pct": 878.5,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Traveller 2",
+   "path": "scale",
+   "index": 0,
+   "start": 1666,
+   "end": 1780,
+   "v_start": 0.0002,
+   "v_end": 0.0,
+   "extreme": 0.0023,
+   "at": 1779,
+   "beyond_pct": 849.6,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Traveller 2",
+   "path": "scale",
+   "index": 1,
+   "start": 1666,
+   "end": 1780,
+   "v_start": 0.0002,
+   "v_end": 0.0,
+   "extreme": 0.0023,
+   "at": 1779,
+   "beyond_pct": 849.6,
+   "past_end": false
+  },
+  {
+   "kind": "object",
+   "owner": "Traveller 2",
+   "path": "scale",
+   "index": 2,
+   "start": 1651,
+   "end": 1780,
+   "v_start": 0.0027,
+   "v_end": 0.0,
+   "extreme": 0.0267,
+   "at": 1779,
+   "beyond_pct": 878.5,
+   "past_end": false
+  }
+ ],
+ "scanned": 5426,
+ "scene": "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v1/work/project/unit-06/Direction-06-Ravi-v1.blend",
+ "range": [
+  1,
+  2340
+ ],
+ "exit_drift": [
+  {
+   "object": "Boatness",
+   "axis": 0,
+   "shrink": [
+    2117,
+    2117
+   ],
+   "rest": 3.5028,
+   "extreme": 3.6368,
+   "drift": 0.134
+  },
+  {
+   "object": "Boatness",
+   "axis": 1,
+   "shrink": [
+    2117,
+    2117
+   ],
+   "rest": 1.745,
+   "extreme": 1.7828,
+   "drift": 0.0378
+  },
+  {
+   "object": "Destination",
+   "axis": 0,
+   "shrink": [
+    2092,
+    2092
+   ],
+   "rest": 3.2372,
+   "extreme": 3.3094,
+   "drift": 0.0723
+  },
+  {
+   "object": "Distant | hearth",
+   "axis": 0,
+   "shrink": [
+    2134,
+    2135
+   ],
+   "rest": 3.7615,
+   "extreme": 3.9046,
+   "drift": 0.1431
+  },
+  {
+   "object": "Distant | hearth",
+   "axis": 1,
+   "shrink": [
+    2134,
+    2135
+   ],
+   "rest": 1.8352,
+   "extreme": 1.8963,
+   "drift": 0.061
+  },
+  {
+   "object": "Distant | hearth",
+   "axis": 2,
+   "shrink": [
+    2134,
+    2135
+   ],
+   "rest": 2.1565,
+   "extreme": 2.1277,
+   "drift": 0.0288
+  },
+  {
+   "object": "Distant | hearth | heart",
+   "axis": 0,
+   "shrink": [
+    2134,
+    2135
+   ],
+   "rest": 3.7614,
+   "extreme": 3.9046,
+   "drift": 0.1432
+  },
+  {
+   "object": "Distant | hearth | heart",
+   "axis": 1,
+   "shrink": [
+    2134,
+    2135
+   ],
+   "rest": 1.8349,
+   "extreme": 1.8959,
+   "drift": 0.061
+  },
+  {
+   "object": "Distant | hearth | heart",
+   "axis": 2,
+   "shrink": [
+    2134,
+    2135
+   ],
+   "rest": 2.1566,
+   "extreme": 2.1278,
+   "drift": 0.0288
+  },
+  {
+   "object": "House",
+   "axis": 0,
+   "shrink": [
+    2109,
+    2109
+   ],
+   "rest": 3.4051,
+   "extreme": 3.5298,
+   "drift": 0.1248
+  },
+  {
+   "object": "House",
+   "axis": 1,
+   "shrink": [
+    2109,
+    2109
+   ],
+   "rest": 1.7238,
+   "extreme": 1.7523,
+   "drift": 0.0285
+  },
+  {
+   "object": "Houseboat tip",
+   "axis": 0,
+   "shrink": [
+    2092,
+    2092
+   ],
+   "rest": 3.2361,
+   "extreme": 3.3074,
+   "drift": 0.0714
+  },
+  {
+   "object": "houseboat | detail",
+   "axis": 0,
+   "shrink": [
+    2098,
+    2099
+   ],
+   "rest": 3.2891,
+   "extreme": 3.3966,
+   "drift": 0.1075
+  },
+  {
+   "object": "houseboat | detail",
+   "axis": 1,
+   "shrink": [
+    2098,
+    2099
+   ],
+   "rest": 1.6991,
+   "extreme": 1.7192,
+   "drift": 0.0201
+  },
+  {
+   "object": "houseboat | gold",
+   "axis": 0,
+   "shrink": [
+    2098,
+    2099
+   ],
+   "rest": 3.2891,
+   "extreme": 3.3966,
+   "drift": 0.1075
+  },
+  {
+   "object": "houseboat | gold",
+   "axis": 1,
+   "shrink": [
+    2098,
+    2099
+   ],
+   "rest": 1.6991,
+   "extreme": 1.7192,
+   "drift": 0.0201
+  },
+  {
+   "object": "houseboat | line",
+   "axis": 0,
+   "shrink": [
+    2098,
+    2099
+   ],
+   "rest": 3.2891,
+   "extreme": 3.3966,
+   "drift": 0.1075
+  },
+  {
+   "object": "houseboat | line",
+   "axis": 1,
+   "shrink": [
+    2098,
+    2099
+   ],
+   "rest": 1.6991,
+   "extreme": 1.7192,
+   "drift": 0.0201
+  },
+  {
+   "object": "houseboat | rim",
+   "axis": 0,
+   "shrink": [
+    2098,
+    2099
+   ],
+   "rest": 3.2891,
+   "extreme": 3.3966,
+   "drift": 0.1075
+  },
+  {
+   "object": "houseboat | rim",
+   "axis": 1,
+   "shrink": [
+    2098,
+    2099
+   ],
+   "rest": 1.6991,
+   "extreme": 1.7192,
+   "drift": 0.0201
+  },
+  {
+   "object": "Light on long direction 0",
+   "axis": 0,
+   "shrink": [
+    1928,
+    1928
+   ],
+   "rest": 4.2055,
+   "extreme": 4.2911,
+   "drift": 0.0856
+  },
+  {
+   "object": "Light on long direction 0",
+   "axis": 1,
+   "shrink": [
+    1928,
+    1928
+   ],
+   "rest": 2.6351,
+   "extreme": 2.5524,
+   "drift": 0.0828
+  },
+  {
+   "object": "Light on long direction 1",
+   "axis": 0,
+   "shrink": [
+    1924,
+    1924
+   ],
+   "rest": 4.1068,
+   "extreme": 4.2903,
+   "drift": 0.1835
+  },
+  {
+   "object": "Light on long direction 1",
+   "axis": 1,
+   "shrink": [
+    1924,
+    1924
+   ],
+   "rest": 2.7306,
+   "extreme": 2.5531,
+   "drift": 0.1775
+  },
+  {
+   "object": "Light on long direction 1",
+   "axis": 2,
+   "shrink": [
+    1924,
+    1924
+   ],
+   "rest": 1.8134,
+   "extreme": 1.8438,
+   "drift": 0.0304
+  },
+  {
+   "object": "Light on long direction 10",
+   "axis": 0,
+   "shrink": [
+    1918,
+    1918
+   ],
+   "rest": 4.0241,
+   "extreme": 4.2774,
+   "drift": 0.2533
+  },
+  {
+   "object": "Light on long direction 10",
+   "axis": 1,
+   "shrink": [
+    1918,
+    1918
+   ],
+   "rest": 2.8105,
+   "extreme": 2.5656,
+   "drift": 0.2449
+  },
+  {
+   "object": "Light on long direction 10",
+   "axis": 2,
+   "shrink": [
+    1918,
+    1918
+   ],
+   "rest": 1.7997,
+   "extreme": 1.8417,
+   "drift": 0.042
+  },
+  {
+   "object": "Light on long direction 11",
+   "axis": 0,
+   "shrink": [
+    1918,
+    1918
+   ],
+   "rest": 4.0338,
+   "extreme": 4.2871,
+   "drift": 0.2533
+  },
+  {
+   "object": "Light on long direction 11",
+   "axis": 1,
+   "shrink": [
+    1918,
+    1918
+   ],
+   "rest": 2.8011,
+   "extreme": 2.5562,
+   "drift": 0.2449
+  },
+  {
+   "object": "Light on long direction 11",
+   "axis": 2,
+   "shrink": [
+    1918,
+    1918
+   ],
+   "rest": 1.8013,
+   "extreme": 1.8433,
+   "drift": 0.042
+  },
+  {
+   "object": "Light on long direction 12",
+   "axis": 0,
+   "shrink": [
+    1917,
+    1917
+   ],
+   "rest": 4.0192,
+   "extreme": 4.2701,
+   "drift": 0.2509
+  },
+  {
+   "object": "Light on long direction 12",
+   "axis": 1,
+   "shrink": [
+    1917,
+    1917
+   ],
+   "rest": 2.8153,
+   "extreme": 2.5726,
+   "drift": 0.2426
+  },
+  {
+   "object": "Light on long direction 12",
+   "axis": 2,
+   "shrink": [
+    1917,
+    1917
+   ],
+   "rest": 1.7989,
+   "extreme": 1.8405,
+   "drift": 0.0416
+  },
+  {
+   "object": "Light on long direction 13",
+   "axis": 0,
+   "shrink": [
+    1917,
+    1917
+   ],
+   "rest": 4.0289,
+   "extreme": 4.2798,
+   "drift": 0.2509
+  },
+  {
+   "object": "Light on long direction 13",
+   "axis": 1,
+   "shrink": [
+    1917,
+    1917
+   ],
+   "rest": 2.8059,
+   "extreme": 2.5633,
+   "drift": 0.2426
+  },
+  {
+   "object": "Light on long direction 13",
+   "axis": 2,
+   "shrink": [
+    1917,
+    1917
+   ],
+   "rest": 1.8005,
+   "extreme": 1.8421,
+   "drift": 0.0416
+  },
+  {
+   "object": "Light on long direction 2",
+   "axis": 0,
+   "shrink": [
+    1922,
+    1922
+   ],
+   "rest": 4.0578,
+   "extreme": 4.2865,
+   "drift": 0.2287
+  },
+  {
+   "object": "Light on long direction 2",
+   "axis": 1,
+   "shrink": [
+    1922,
+    1922
+   ],
+   "rest": 2.778,
+   "extreme": 2.5569,
+   "drift": 0.2211
+  },
+  {
+   "object": "Light on long direction 2",
+   "axis": 2,
+   "shrink": [
+    1922,
+    1922
+   ],
+   "rest": 1.8053,
+   "extreme": 1.8432,
+   "drift": 0.0379
+  },
+  {
+   "object": "Light on long direction 3",
+   "axis": 0,
+   "shrink": [
+    1921,
+    1921
+   ],
+   "rest": 4.0383,
+   "extreme": 4.2783,
+   "drift": 0.2399
+  },
+  {
+   "object": "Light on long direction 3",
+   "axis": 1,
+   "shrink": [
+    1921,
+    1921
+   ],
+   "rest": 2.7968,
+   "extreme": 2.5648,
+   "drift": 0.232
+  },
+  {
+   "object": "Light on long direction 3",
+   "axis": 2,
+   "shrink": [
+    1921,
+    1921
+   ],
+   "rest": 1.802,
+   "extreme": 1.8418,
+   "drift": 0.0398
+  },
+  {
+   "object": "Light on long direction 4",
+   "axis": 0,
+   "shrink": [
+    1921,
+    1921
+   ],
+   "rest": 4.048,
+   "extreme": 4.288,
+   "drift": 0.2399
+  },
+  {
+   "object": "Light on long direction 4",
+   "axis": 1,
+   "shrink": [
+    1921,
+    1921
+   ],
+   "rest": 2.7874,
+   "extreme": 2.5554,
+   "drift": 0.232
+  },
+  {
+   "object": "Light on long direction 4",
+   "axis": 2,
+   "shrink": [
+    1921,
+    1921
+   ],
+   "rest": 1.8037,
+   "extreme": 1.8434,
+   "drift": 0.0398
+  },
+  {
+   "object": "Light on long direction 5",
+   "axis": 0,
+   "shrink": [
+    1920,
+    1920
+   ],
+   "rest": 4.0292,
+   "extreme": 4.277,
+   "drift": 0.2478
+  },
+  {
+   "object": "Light on long direction 5",
+   "axis": 1,
+   "shrink": [
+    1920,
+    1920
+   ],
+   "rest": 2.8056,
+   "extreme": 2.566,
+   "drift": 0.2396
+  },
+  {
+   "object": "Light on long direction 5",
+   "axis": 2,
+   "shrink": [
+    1920,
+    1920
+   ],
+   "rest": 1.8005,
+   "extreme": 1.8416,
+   "drift": 0.0411
+  },
+  {
+   "object": "Light on long direction 6",
+   "axis": 0,
+   "shrink": [
+    1920,
+    1920
+   ],
+   "rest": 4.0389,
+   "extreme": 4.2867,
+   "drift": 0.2478
+  },
+  {
+   "object": "Light on long direction 6",
+   "axis": 1,
+   "shrink": [
+    1920,
+    1920
+   ],
+   "rest": 2.7962,
+   "extreme": 2.5566,
+   "drift": 0.2396
+  },
+  {
+   "object": "Light on long direction 6",
+   "axis": 2,
+   "shrink": [
+    1920,
+    1920
+   ],
+   "rest": 1.8021,
+   "extreme": 1.8432,
+   "drift": 0.0411
+  },
+  {
+   "object": "Light on long direction 7",
+   "axis": 0,
+   "shrink": [
+    1919,
+    1919
+   ],
+   "rest": 4.0211,
+   "extreme": 4.2734,
+   "drift": 0.2522
+  },
+  {
+   "object": "Light on long direction 7",
+   "axis": 1,
+   "shrink": [
+    1919,
+    1919
+   ],
+   "rest": 2.8134,
+   "extreme": 2.5695,
+   "drift": 0.2439
+  },
+  {
+   "object": "Light on long direction 7",
+   "axis": 2,
+   "shrink": [
+    1919,
+    1919
+   ],
+   "rest": 1.7992,
+   "extreme": 1.841,
+   "drift": 0.0418
+  },
+  {
+   "object": "Light on long direction 8",
+   "axis": 0,
+   "shrink": [
+    1919,
+    1919
+   ],
+   "rest": 4.0308,
+   "extreme": 4.2831,
+   "drift": 0.2522
+  },
+  {
+   "object": "Light on long direction 8",
+   "axis": 1,
+   "shrink": [
+    1919,
+    1919
+   ],
+   "rest": 2.804,
+   "extreme": 2.5601,
+   "drift": 0.2439
+  },
+  {
+   "object": "Light on long direction 8",
+   "axis": 2,
+   "shrink": [
+    1919,
+    1919
+   ],
+   "rest": 1.8008,
+   "extreme": 1.8426,
+   "drift": 0.0418
+  },
+  {
+   "object": "Light on long direction 9",
+   "axis": 0,
+   "shrink": [
+    1918,
+    1918
+   ],
+   "rest": 4.0144,
+   "extreme": 4.2677,
+   "drift": 0.2533
+  },
+  {
+   "object": "Light on long direction 9",
+   "axis": 1,
+   "shrink": [
+    1918,
+    1918
+   ],
+   "rest": 2.8199,
+   "extreme": 2.575,
+   "drift": 0.2449
+  },
+  {
+   "object": "Light on long direction 9",
+   "axis": 2,
+   "shrink": [
+    1918,
+    1918
+   ],
+   "rest": 1.7981,
+   "extreme": 1.8401,
+   "drift": 0.042
+  },
+  {
+   "object": "Long label",
+   "axis": 0,
+   "shrink": [
+    2109,
+    2109
+   ],
+   "rest": 3.4117,
+   "extreme": 3.536,
+   "drift": 0.1243
+  },
+  {
+   "object": "Long label",
+   "axis": 1,
+   "shrink": [
+    2109,
+    2109
+   ],
+   "rest": 1.7312,
+   "extreme": 1.76,
+   "drift": 0.0287
+  },
+  {
+   "object": "Outside hull",
+   "axis": 0,
+   "shrink": [
+    2092,
+    2092
+   ],
+   "rest": 3.2387,
+   "extreme": 3.3107,
+   "drift": 0.072
+  },
+  {
+   "object": "To mean",
+   "axis": 0,
+   "shrink": [
+    2117,
+    2117
+   ],
+   "rest": 3.5061,
+   "extreme": 3.6391,
+   "drift": 0.133
+  },
+  {
+   "object": "To mean",
+   "axis": 1,
+   "shrink": [
+    2117,
+    2117
+   ],
+   "rest": 1.7464,
+   "extreme": 1.7829,
+   "drift": 0.0365
+  },
+  {
+   "object": "Travel pin",
+   "axis": 2,
+   "shrink": [
+    1820,
+    1820
+   ],
+   "rest": 1.7608,
+   "extreme": 1.781,
+   "drift": 0.0202
+  },
+  {
+   "object": "Travel pin \u2022 core",
+   "axis": 2,
+   "shrink": [
+    1820,
+    1820
+   ],
+   "rest": 1.7638,
+   "extreme": 1.7841,
+   "drift": 0.0203
+  },
+  {
+   "object": "Traveller 0",
+   "axis": 0,
+   "shrink": [
+    1780,
+    1780
+   ],
+   "rest": 3.9554,
+   "extreme": 3.9896,
+   "drift": 0.0342
+  },
+  {
+   "object": "Traveller 0",
+   "axis": 1,
+   "shrink": [
+    1780,
+    1780
+   ],
+   "rest": 2.4898,
+   "extreme": 2.5643,
+   "drift": 0.0745
+  },
+  {
+   "object": "Traveller 0",
+   "axis": 2,
+   "shrink": [
+    1780,
+    1780
+   ],
+   "rest": 1.4388,
+   "extreme": 1.5416,
+   "drift": 0.1028
+  },
+  {
+   "object": "Traveller 1",
+   "axis": 0,
+   "shrink": [
+    1780,
+    1780
+   ],
+   "rest": 3.9697,
+   "extreme": 4.0065,
+   "drift": 0.0368
+  },
+  {
+   "object": "Traveller 1",
+   "axis": 1,
+   "shrink": [
+    1780,
+    1780
+   ],
+   "rest": 2.476,
+   "extreme": 2.548,
+   "drift": 0.072
+  },
+  {
+   "object": "Traveller 1",
+   "axis": 2,
+   "shrink": [
+    1780,
+    1780
+   ],
+   "rest": 1.4412,
+   "extreme": 1.5444,
+   "drift": 0.1032
+  },
+  {
+   "object": "Traveller 2",
+   "axis": 0,
+   "shrink": [
+    1780,
+    1780
+   ],
+   "rest": 3.9839,
+   "extreme": 4.0233,
+   "drift": 0.0394
+  },
+  {
+   "object": "Traveller 2",
+   "axis": 1,
+   "shrink": [
+    1780,
+    1780
+   ],
+   "rest": 2.4622,
+   "extreme": 2.5317,
+   "drift": 0.0695
+  },
+  {
+   "object": "Traveller 2",
+   "axis": 2,
+   "shrink": [
+    1780,
+    1780
+   ],
+   "rest": 1.4435,
+   "extreme": 1.5472,
+   "drift": 0.1037
+  }
+ ]
+}

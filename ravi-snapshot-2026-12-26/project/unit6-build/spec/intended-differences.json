@@ -1,0 +1,4695 @@
+{
+ "_status": "merged U6-SPEC-MERGE Dec 26 2026: live entries preserved, staged full-scope (GEN 1-2323) entries unioned, axis-dash fill entries present, facing rotation entries declared; owned TODO rows name their job",
+ "must_fix": {
+  "MF1": "applied in spec: one hub O fleet shaft origins, grid local world Z-up",
+  "MF2": "applied: grid window 1-1916, house grid removed",
+  "MF3": "applied in extract when in scope: house hidden until GEN 1892, entrance alpha compressed/shifted (mf3_alpha, 74 library objects + house arrows drawn_runs clamped); Home drawings alpha10 on cluster GEN 2150",
+  "MF4": "applied: 9 leaders excluded, declared removed",
+  "MF5": "applied: Follow/Voyage/Destination/Boatness labels grow-from-dot when in scope; FONT world-placed",
+  "MF6": "applied: light sweep glow_runs; mean edge fade exit GEN 1341-1353 (U6-ARROW-EXTRAS)",
+  "MF7": "applied: map B via kit.timing.remap_fn, cuts 93f inserts 70f",
+  "MF8": "applied: drums world-placed sparse refit; >=8px card clearance owner U6-PROPS-LIB",
+  "MF9": "applied GEN 1-2323: rig MF9 orbit -25deg decaying to 0 by GEN 1391 as reference swing passes 50deg off axis (U6-CAM-RIG + U6-CAM-RIG-C34)",
+  "MF10": "applied: drum-engraved FONT rotation restored sparse-refit from dump; label FONT facing declared spec/u6-facing.json (9 labels, kit L6e_facing Damped Track TRACK_Z), rotation intended entries declared",
+  "MF11": "applied: 28 kit tip arrows + fleet pin/nucleus 13+13 + house-mean shrink exit (U6-ARROW-EXTRAS); arrow base caps declared (alpha~0)",
+  "MF12": "applied: shaft screen_floor_px 1.6 driver on all 28 tip shafts (U6-ARROW-EXTRAS); props line width owner U6-PROPS-LIB-2",
+  "MF13": "applied U6-AXIS-DASH: 3 GN screen-dash lines in spec-pending/u6-axis-dash-fill.json, axis_dashes merged into spec/arrows.json by U6-ARROWS; 60 removed + 3 gen_only entries declared here; Blender GN proof owed at GEN build",
+  "MF14": "applied: absence CONSTANT hide_render",
+  "MF15": "applied: sound.json from U6-AUDIO clean bed",
+  "MF16": "applied: sets.library null, no LANGUAGE MODELS sign, one encode route"
+ },
+ "entries": [
+  {
+   "object": "ID houseboat • leader",
+   "channel": "presence",
+   "span_gen": [
+    63,
+    469
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=4 word labels"
+  },
+  {
+   "object": "ID cutter • leader",
+   "channel": "presence",
+   "span_gen": [
+    82,
+    469
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=4 word labels"
+  },
+  {
+   "object": "Trace houseboat",
+   "channel": "presence",
+   "span_gen": [
+    664,
+    1368
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=7 word labels"
+  },
+  {
+   "object": "Trace cutter",
+   "channel": "presence",
+   "span_gen": [
+    664,
+    1357
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=7 word labels"
+  },
+  {
+   "object": "Voyage pointer",
+   "channel": "presence",
+   "span_gen": [
+    1204,
+    1353
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=7 word labels"
+  },
+  {
+   "object": "To mean",
+   "channel": "presence",
+   "span_gen": [
+    1387,
+    2083
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=3 word labels"
+  },
+  {
+   "object": "Houseboat tip",
+   "channel": "presence",
+   "span_gen": [
+    1360,
+    2058
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=3 word labels"
+  },
+  {
+   "object": "Outside hull",
+   "channel": "presence",
+   "span_gen": [
+    1703,
+    2059
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=3 word labels"
+  },
+  {
+   "object": "Long label",
+   "channel": "presence",
+   "span_gen": [
+    1885,
+    2075
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=3 word labels"
+  },
+  {
+   "object": "Grid • local 1",
+   "channel": "presence/orientation",
+   "span_gen": [
+    1,
+    1916
+   ],
+   "kind": "intended",
+   "reason": "MF1/MF2 grid at fleet hub O world Z-up, window follows fan, house grid removed"
+  },
+  {
+   "object": "Follow cutter",
+   "channel": "scale+color.alpha",
+   "span_gen": [
+    665,
+    681
+   ],
+   "kind": "intended",
+   "reason": "MF5 fade entrance replaced by grow-from-dot"
+  },
+  {
+   "object": "Follow houseboat",
+   "channel": "scale+color.alpha",
+   "span_gen": [
+    665,
+    681
+   ],
+   "kind": "intended",
+   "reason": "MF5 fade entrance replaced by grow-from-dot"
+  },
+  {
+   "object": "Voyage",
+   "channel": "scale+color.alpha",
+   "span_gen": [
+    1205,
+    1221
+   ],
+   "kind": "intended",
+   "reason": "MF5 fade entrance replaced by grow-from-dot"
+  },
+  {
+   "object": "house fan/pins/mean (later chunks)",
+   "channel": "presence+color.alpha",
+   "span_gen": [
+    1,
+    1891
+   ],
+   "kind": "must_not_draw_gen",
+   "reason": "MF3 nothing house before house. GEN 1892; alpha ramp compressed to preserve later sync in C2+ fill"
+  },
+  {
+   "object": "picture",
+   "channel": "timing",
+   "span_gen": [
+    723,
+    724
+   ],
+   "kind": "intended",
+   "reason": "MF7 cut 696-726 voice earlier, picture keeps speed under narration"
+  },
+  {
+   "object": "picture",
+   "channel": "timing",
+   "span_gen": [
+    1391,
+    1392
+   ],
+   "kind": "intended",
+   "reason": "MF7 cut 1395-1447 voice earlier, picture keeps speed under narration"
+  },
+  {
+   "object": "picture",
+   "channel": "timing",
+   "span_gen": [
+    2026,
+    2027
+   ],
+   "kind": "intended",
+   "reason": "MF7 cut 2062-2064 voice earlier, picture keeps speed under narration"
+  },
+  {
+   "object": "picture",
+   "channel": "timing",
+   "span_gen": [
+    2206,
+    2207
+   ],
+   "kind": "intended",
+   "reason": "MF7 cut 2224-2229 voice earlier, picture keeps speed under narration"
+  },
+  {
+   "object": "Camera • continuous",
+   "channel": "matrix",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "intended",
+   "reason": "MF9 camera orbit about mean tip theta(f) = -25deg * clamp((50 - ang_ref(f)) / 50, 0, 1): angle off mean axis >= 25deg every frame, theta 0 from GEN 1391 as the C3 swing passes 50deg off axis, C3/C4 reference composition kept; compare judges GEN camera against rig.mf9 intended path, not reference_path"
+  },
+  {
+   "object": "Axis 0 -10",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 -9",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 -8",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 -7",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 -6",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 -5",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 -4",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 -3",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 -2",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 -1",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 0",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 1",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 2",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 3",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 4",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 5",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 6",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 7",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 8",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 0 9",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-0' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 340-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis dash | axis-0",
+   "channel": "presence",
+   "span_gen": [
+    340,
+    699
+   ],
+   "kind": "gen_only",
+   "reason": "MF13 GN screen-dash line replacing 20 baked Axis 0 pieces; dash count changes as camera nears (MF9 rig), alpha/colour/endpoints from dump"
+  },
+  {
+   "object": "Axis 1 -10",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 -9",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 -8",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 -7",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 -6",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 -5",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 -4",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 -3",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 -2",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 -1",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 0",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 1",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 2",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 3",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 4",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 5",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 6",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 7",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 8",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 1 9",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-1' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 349-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis dash | axis-1",
+   "channel": "presence",
+   "span_gen": [
+    349,
+    699
+   ],
+   "kind": "gen_only",
+   "reason": "MF13 GN screen-dash line replacing 20 baked Axis 1 pieces; dash count changes as camera nears (MF9 rig), alpha/colour/endpoints from dump"
+  },
+  {
+   "object": "Axis 2 -10",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 -9",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 -8",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 -7",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 -6",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 -5",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 -4",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 -3",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 -2",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 -1",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 0",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 1",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 2",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 3",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 4",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 5",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 6",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 7",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 8",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis 2 9",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF13 baked axis piece replaced by GN screen-dash line 'Axis dash | axis-2' (dash/gap constant on screen, width floored 1.5px); ref pres all frames with alpha 0 outside GEN 359-699 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Axis dash | axis-2",
+   "channel": "presence",
+   "span_gen": [
+    359,
+    699
+   ],
+   "kind": "gen_only",
+   "reason": "MF13 GN screen-dash line replacing 20 baked Axis 2 pieces; dash count changes as camera nears (MF9 rig), alpha/colour/endpoints from dump"
+  },
+  {
+   "object": "Boatness",
+   "channel": "scale+color.alpha",
+   "span_gen": [
+    1392,
+    1408
+   ],
+   "kind": "intended",
+   "reason": "MF5 fade entrance replaced by grow-from-dot"
+  },
+  {
+   "object": "Destination",
+   "channel": "scale+color.alpha",
+   "span_gen": [
+    1360,
+    1376
+   ],
+   "kind": "intended",
+   "reason": "MF5 fade entrance replaced by grow-from-dot"
+  },
+  {
+   "object": "house fan/pins/mean",
+   "channel": "presence+color.alpha",
+   "span_gen": [
+    1,
+    1891
+   ],
+   "kind": "must_not_draw_gen",
+   "reason": "MF3 nothing house before house. GEN 1892; entrance alpha compressed/shifted in extract (mf3_alpha), end/plateau sync preserved; 74 library objects transformed"
+  },
+  {
+   "object": "Common origin",
+   "channel": "rotation",
+   "kind": "intended",
+   "span_gen": [
+    1785,
+    2323
+   ],
+   "reason": "MF10 Damped Track TRACK_Z facing: reference label is exactly screen-parallel (R_label=R_camera), constraint rotation deviates from reference; judge translation/scale/presence/colour vs reference, rotation vs camera direction (verify_facing), never rotation vs reference"
+  },
+  {
+   "object": "Destination",
+   "channel": "rotation",
+   "kind": "intended",
+   "span_gen": [
+    1360,
+    2323
+   ],
+   "reason": "MF10 Damped Track TRACK_Z facing: reference label is exactly screen-parallel (R_label=R_camera), constraint rotation deviates from reference; judge translation/scale/presence/colour vs reference, rotation vs camera direction (verify_facing), never rotation vs reference"
+  },
+  {
+   "object": "Drum 1 engraved 02 width",
+   "channel": "rotation",
+   "kind": "intended",
+   "span_gen": [
+    697,
+    2323
+   ],
+   "reason": "MF10 Damped Track TRACK_Z facing: reference label is exactly screen-parallel (R_label=R_camera), constraint rotation deviates from reference; judge translation/scale/presence/colour vs reference, rotation vs camera direction (verify_facing), never rotation vs reference"
+  },
+  {
+   "object": "Drum 1 engraved 03 length",
+   "channel": "rotation",
+   "kind": "intended",
+   "span_gen": [
+    707,
+    2323
+   ],
+   "reason": "MF10 Damped Track TRACK_Z facing: reference label is exactly screen-parallel (R_label=R_camera), constraint rotation deviates from reference; judge translation/scale/presence/colour vs reference, rotation vs camera direction (verify_facing), never rotation vs reference"
+  },
+  {
+   "object": "House",
+   "channel": "rotation",
+   "kind": "intended",
+   "span_gen": [
+    1884,
+    2323
+   ],
+   "reason": "MF10 Damped Track TRACK_Z facing: reference label is exactly screen-parallel (R_label=R_camera), constraint rotation deviates from reference; judge translation/scale/presence/colour vs reference, rotation vs camera direction (verify_facing), never rotation vs reference"
+  },
+  {
+   "object": "ID cutter",
+   "channel": "rotation",
+   "kind": "intended",
+   "span_gen": [
+    82,
+    2323
+   ],
+   "reason": "MF10 Damped Track TRACK_Z facing: reference label is exactly screen-parallel (R_label=R_camera), constraint rotation deviates from reference; judge translation/scale/presence/colour vs reference, rotation vs camera direction (verify_facing), never rotation vs reference"
+  },
+  {
+   "object": "ID houseboat",
+   "channel": "rotation",
+   "kind": "intended",
+   "span_gen": [
+    63,
+    2323
+   ],
+   "reason": "MF10 Damped Track TRACK_Z facing: reference label is exactly screen-parallel (R_label=R_camera), constraint rotation deviates from reference; judge translation/scale/presence/colour vs reference, rotation vs camera direction (verify_facing), never rotation vs reference"
+  },
+  {
+   "object": "Role cutter",
+   "channel": "rotation",
+   "kind": "intended",
+   "span_gen": [
+    279,
+    2323
+   ],
+   "reason": "MF10 Damped Track TRACK_Z facing: reference label is exactly screen-parallel (R_label=R_camera), constraint rotation deviates from reference; judge translation/scale/presence/colour vs reference, rotation vs camera direction (verify_facing), never rotation vs reference"
+  },
+  {
+   "object": "Role houseboat",
+   "channel": "rotation",
+   "kind": "intended",
+   "span_gen": [
+    234,
+    2323
+   ],
+   "reason": "MF10 Damped Track TRACK_Z facing: reference label is exactly screen-parallel (R_label=R_camera), constraint rotation deviates from reference; judge translation/scale/presence/colour vs reference, rotation vs camera direction (verify_facing), never rotation vs reference"
+  },
+  {
+   "object": "Arc 0 0",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-0' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1065-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 0 1",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-0' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1065-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 0 2",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-0' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1065-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 0 3",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-0' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1065-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 0 4",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-0' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1065-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 0 5",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-0' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1065-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 0 6",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-0' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1065-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 0 7",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-0' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1065-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 0 8",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-0' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1065-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 0 9",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-0' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1065-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 0 10",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-0' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1065-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 0 11",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-0' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1065-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc | arc-0",
+   "channel": "presence",
+   "span_gen": [
+    1065,
+    1350
+   ],
+   "kind": "gen_only",
+   "reason": "U6-ARCS kit curve tube replacing 12 baked Arc 0 segments; static world points, radius and alpha fade from dump"
+  },
+  {
+   "object": "Arc 1 0",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-1' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1128-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 1 1",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-1' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1128-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 1 2",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-1' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1128-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 1 3",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-1' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1128-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 1 4",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-1' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1128-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 1 5",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-1' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1128-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 1 6",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-1' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1128-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 1 7",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-1' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1128-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 1 8",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-1' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1128-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 1 9",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-1' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1128-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 1 10",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-1' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1128-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 1 11",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-1' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1128-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc | arc-1",
+   "channel": "presence",
+   "span_gen": [
+    1128,
+    1350
+   ],
+   "kind": "gen_only",
+   "reason": "U6-ARCS kit curve tube replacing 12 baked Arc 1 segments; static world points, radius and alpha fade from dump"
+  },
+  {
+   "object": "Arc 2 0",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-2' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1145-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 2 1",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-2' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1145-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 2 2",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-2' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1145-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 2 3",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-2' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1145-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 2 4",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-2' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1145-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 2 5",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-2' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1145-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 2 6",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-2' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1145-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 2 7",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-2' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1145-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 2 8",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-2' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1145-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 2 9",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-2' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1145-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 2 10",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-2' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1145-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 2 11",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-2' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1145-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc | arc-2",
+   "channel": "presence",
+   "span_gen": [
+    1145,
+    1350
+   ],
+   "kind": "gen_only",
+   "reason": "U6-ARCS kit curve tube replacing 12 baked Arc 2 segments; static world points, radius and alpha fade from dump"
+  },
+  {
+   "object": "Arc 3 0",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-3' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1207-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 3 1",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-3' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1207-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 3 2",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-3' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1207-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 3 3",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-3' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1207-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 3 4",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-3' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1207-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 3 5",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-3' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1207-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 3 6",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-3' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1207-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 3 7",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-3' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1207-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 3 8",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-3' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1207-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 3 9",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-3' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1207-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 3 10",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-3' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1207-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc 3 11",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARCS baked chord segment replaced by kit curve 'Arc | arc-3' (12 static segments, one POLY curve tube, points/radius/colour from dump); ref pres all frames with alpha 0 outside GEN 1207-1350 and GEN drops the piece entirely, so removed span is the full film"
+  },
+  {
+   "object": "Arc | arc-3",
+   "channel": "presence",
+   "span_gen": [
+    1207,
+    1350
+   ],
+   "kind": "gen_only",
+   "reason": "U6-ARCS kit curve tube replacing 12 baked Arc 3 segments; static world points, radius and alpha fade from dump"
+  },
+  {
+   "object": "Light on short step 0",
+   "channel": "presence",
+   "span_gen": [
+    1841,
+    1872
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | step original); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on short step 1",
+   "channel": "presence",
+   "span_gen": [
+    1841,
+    1872
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | step original); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on short step 2",
+   "channel": "presence",
+   "span_gen": [
+    1841,
+    1872
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | step original); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on short step 3",
+   "channel": "presence",
+   "span_gen": [
+    1841,
+    1872
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | step original); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on short step 4",
+   "channel": "presence",
+   "span_gen": [
+    1841,
+    1872
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | step original); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on short step 5",
+   "channel": "presence",
+   "span_gen": [
+    1841,
+    1872
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | step original); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on short step 6",
+   "channel": "presence",
+   "span_gen": [
+    1841,
+    1872
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | step original); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on short step 7",
+   "channel": "presence",
+   "span_gen": [
+    1841,
+    1872
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | step original); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on short step 8",
+   "channel": "presence",
+   "span_gen": [
+    1841,
+    1872
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | step original); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on short step 9",
+   "channel": "presence",
+   "span_gen": [
+    1841,
+    1872
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | step original); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on short step 10",
+   "channel": "presence",
+   "span_gen": [
+    1841,
+    1872
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | step original); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on short step 11",
+   "channel": "presence",
+   "span_gen": [
+    1841,
+    1872
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | step original); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on short step 12",
+   "channel": "presence",
+   "span_gen": [
+    1841,
+    1872
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | step original); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on short step 13",
+   "channel": "presence",
+   "span_gen": [
+    1841,
+    1872
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | step original); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on long direction 0",
+   "channel": "presence",
+   "span_gen": [
+    1872,
+    1898
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | house mean); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on long direction 1",
+   "channel": "presence",
+   "span_gen": [
+    1872,
+    1898
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | house mean); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on long direction 2",
+   "channel": "presence",
+   "span_gen": [
+    1872,
+    1898
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | house mean); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on long direction 3",
+   "channel": "presence",
+   "span_gen": [
+    1872,
+    1898
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | house mean); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on long direction 4",
+   "channel": "presence",
+   "span_gen": [
+    1872,
+    1898
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | house mean); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on long direction 5",
+   "channel": "presence",
+   "span_gen": [
+    1872,
+    1898
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | house mean); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on long direction 6",
+   "channel": "presence",
+   "span_gen": [
+    1872,
+    1898
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | house mean); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on long direction 7",
+   "channel": "presence",
+   "span_gen": [
+    1872,
+    1898
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | house mean); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on long direction 8",
+   "channel": "presence",
+   "span_gen": [
+    1872,
+    1898
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | house mean); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on long direction 9",
+   "channel": "presence",
+   "span_gen": [
+    1872,
+    1898
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | house mean); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on long direction 10",
+   "channel": "presence",
+   "span_gen": [
+    1872,
+    1898
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | house mean); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on long direction 11",
+   "channel": "presence",
+   "span_gen": [
+    1872,
+    1898
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | house mean); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on long direction 12",
+   "channel": "presence",
+   "span_gen": [
+    1872,
+    1898
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | house mean); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Light on long direction 13",
+   "channel": "presence",
+   "span_gen": [
+    1872,
+    1898
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF6 segment pop in/out replaced by one travelling glow sweep with fades (Glow run | house mean); timing/path/peak alpha from v5g segments"
+  },
+  {
+   "object": "Glow run | step original",
+   "channel": "presence",
+   "span_gen": [
+    1843,
+    1871
+   ],
+   "kind": "gen_only",
+   "reason": "MF6 kit glow tube replacing 14 Light on short step segments; travelling sweep with fades, endpoint alpha 0.0015 for compare gen_only alpha>0 rule"
+  },
+  {
+   "object": "Glow run | house mean",
+   "channel": "presence",
+   "span_gen": [
+    1873,
+    1894
+   ],
+   "kind": "gen_only",
+   "reason": "MF6 kit glow tube replacing 14 Light on long direction segments; travelling sweep with fades, endpoint alpha 0.0015 for compare gen_only alpha>0 rule"
+  },
+  {
+   "object": "Arrow base | Head | canoe",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARROW-EXTRAS arrow base cap not built: v5g alpha max 0.0108 (invisible), kit head mesh carries its own flat base-cap ring"
+  },
+  {
+   "object": "Arrow base | Head | carrack",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARROW-EXTRAS arrow base cap not built: v5g alpha max 0.0072 (invisible), kit head mesh carries its own flat base-cap ring"
+  },
+  {
+   "object": "Arrow base | Head | coracle",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARROW-EXTRAS arrow base cap not built: v5g alpha max 0.0071 (invisible), kit head mesh carries its own flat base-cap ring"
+  },
+  {
+   "object": "Arrow base | Head | cutter",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARROW-EXTRAS arrow base cap not built: v5g alpha max 0.0120 (invisible), kit head mesh carries its own flat base-cap ring"
+  },
+  {
+   "object": "Arrow base | Head | galleon",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARROW-EXTRAS arrow base cap not built: v5g alpha max 0.0078 (invisible), kit head mesh carries its own flat base-cap ring"
+  },
+  {
+   "object": "Arrow base | Head | houseboat",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARROW-EXTRAS arrow base cap not built: v5g alpha max 0.0466 (invisible), kit head mesh carries its own flat base-cap ring"
+  },
+  {
+   "object": "Arrow base | Head | hovercraft",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARROW-EXTRAS arrow base cap not built: v5g alpha max 0.0112 (invisible), kit head mesh carries its own flat base-cap ring"
+  },
+  {
+   "object": "Arrow base | Head | kayak",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARROW-EXTRAS arrow base cap not built: v5g alpha max 0.0124 (invisible), kit head mesh carries its own flat base-cap ring"
+  },
+  {
+   "object": "Arrow base | Head | longship",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARROW-EXTRAS arrow base cap not built: v5g alpha max 0.0087 (invisible), kit head mesh carries its own flat base-cap ring"
+  },
+  {
+   "object": "Arrow base | Head | runabout",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARROW-EXTRAS arrow base cap not built: v5g alpha max 0.0103 (invisible), kit head mesh carries its own flat base-cap ring"
+  },
+  {
+   "object": "Arrow base | Head | speedboat",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARROW-EXTRAS arrow base cap not built: v5g alpha max 0.0119 (invisible), kit head mesh carries its own flat base-cap ring"
+  },
+  {
+   "object": "Arrow base | Head | trireme",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARROW-EXTRAS arrow base cap not built: v5g alpha max 0.0124 (invisible), kit head mesh carries its own flat base-cap ring"
+  },
+  {
+   "object": "Arrow base | Head | yacht",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARROW-EXTRAS arrow base cap not built: v5g alpha max 0.0101 (invisible), kit head mesh carries its own flat base-cap ring"
+  },
+  {
+   "object": "Arrow base | House 00 • head",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARROW-EXTRAS arrow base cap not built: v5g alpha max 0.0000 (invisible), kit head mesh carries its own flat base-cap ring"
+  },
+  {
+   "object": "Arrow base | House 01 • head",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARROW-EXTRAS arrow base cap not built: v5g alpha max 0.0000 (invisible), kit head mesh carries its own flat base-cap ring"
+  },
+  {
+   "object": "Arrow base | House 02 • head",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARROW-EXTRAS arrow base cap not built: v5g alpha max 0.0000 (invisible), kit head mesh carries its own flat base-cap ring"
+  },
+  {
+   "object": "Arrow base | House 03 • head",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARROW-EXTRAS arrow base cap not built: v5g alpha max 0.0000 (invisible), kit head mesh carries its own flat base-cap ring"
+  },
+  {
+   "object": "Arrow base | House 04 • head",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARROW-EXTRAS arrow base cap not built: v5g alpha max 0.0000 (invisible), kit head mesh carries its own flat base-cap ring"
+  },
+  {
+   "object": "Arrow base | House 05 • head",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARROW-EXTRAS arrow base cap not built: v5g alpha max 0.0000 (invisible), kit head mesh carries its own flat base-cap ring"
+  },
+  {
+   "object": "Arrow base | House 06 • head",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARROW-EXTRAS arrow base cap not built: v5g alpha max 0.0000 (invisible), kit head mesh carries its own flat base-cap ring"
+  },
+  {
+   "object": "Arrow base | House 07 • head",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARROW-EXTRAS arrow base cap not built: v5g alpha max 0.0000 (invisible), kit head mesh carries its own flat base-cap ring"
+  },
+  {
+   "object": "Arrow base | House 08 • head",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARROW-EXTRAS arrow base cap not built: v5g alpha max 0.0000 (invisible), kit head mesh carries its own flat base-cap ring"
+  },
+  {
+   "object": "Arrow base | House 09 • head",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARROW-EXTRAS arrow base cap not built: v5g alpha max 0.0000 (invisible), kit head mesh carries its own flat base-cap ring"
+  },
+  {
+   "object": "Arrow base | House 10 • head",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARROW-EXTRAS arrow base cap not built: v5g alpha max 0.0000 (invisible), kit head mesh carries its own flat base-cap ring"
+  },
+  {
+   "object": "Arrow base | House 11 • head",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARROW-EXTRAS arrow base cap not built: v5g alpha max 0.0000 (invisible), kit head mesh carries its own flat base-cap ring"
+  },
+  {
+   "object": "Arrow base | House mean • head",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARROW-EXTRAS arrow base cap not built: v5g alpha max 0.0000 (invisible), kit head mesh carries its own flat base-cap ring"
+  },
+  {
+   "object": "Arrow base | Mean • head",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARROW-EXTRAS arrow base cap not built: v5g alpha max 0.0599 (invisible), kit head mesh carries its own flat base-cap ring"
+  },
+  {
+   "object": "Arrow base | Step • original • head",
+   "channel": "presence",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "U6-ARROW-EXTRAS arrow base cap not built: v5g alpha max 0.0000 (invisible), kit head mesh carries its own flat base-cap ring"
+  },
+  {
+   "object": "Shaft | canoe",
+   "ref_object": "Shaft | canoe",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": 0.0,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g",
+   "norm_ratio": 0.9970669420194329,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Head | canoe",
+   "ref_object": "Head | canoe",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": -0.0028869485,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g",
+   "norm_ratio": 346.38624755252,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Pin | canoe",
+   "ref_object": "Pin | canoe",
+   "channel": "presence-scale",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "translation_tol": 0.001,
+   "reason": "MF11 pin/nucleus: GEN scale ~1 (mesh radius) vs v5g scale = radius, so presence is pres not scale>1e-3; translation/colour/Gram judged",
+   "norm_ratio": 1099.1658282690262,
+   "norm_ratio_tol": 0.005
+  },
+  {
+   "object": "Nucleus | canoe",
+   "ref_object": "Nucleus | canoe",
+   "channel": "presence-scale",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "translation_tol": 0.001,
+   "reason": "MF11 pin/nucleus: GEN scale ~1 (mesh radius) vs v5g scale = radius, so presence is pres not scale>1e-3; translation/colour/Gram judged",
+   "norm_ratio": 2617.061449704182,
+   "norm_ratio_tol": 0.005
+  },
+  {
+   "object": "Shaft | carrack",
+   "ref_object": "Shaft | carrack",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": 0.0,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g",
+   "norm_ratio": 0.9940939609145197,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Head | carrack",
+   "ref_object": "Head | carrack",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": -0.0057753165000000006,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g",
+   "norm_ratio": 173.15075406517656,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Pin | carrack",
+   "ref_object": "Pin | carrack",
+   "channel": "presence-scale",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "translation_tol": 0.001,
+   "reason": "MF11 pin/nucleus: GEN scale ~1 (mesh radius) vs v5g scale = radius, so presence is pres not scale>1e-3; translation/colour/Gram judged",
+   "norm_ratio": 1089.2148078221999,
+   "norm_ratio_tol": 0.005
+  },
+  {
+   "object": "Nucleus | carrack",
+   "ref_object": "Nucleus | carrack",
+   "channel": "presence-scale",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "translation_tol": 0.001,
+   "reason": "MF11 pin/nucleus: GEN scale ~1 (mesh radius) vs v5g scale = radius, so presence is pres not scale>1e-3; translation/colour/Gram judged",
+   "norm_ratio": 2593.3686411657245,
+   "norm_ratio_tol": 0.005
+  },
+  {
+   "object": "Shaft | coracle",
+   "ref_object": "Shaft | coracle",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": 0.0,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g",
+   "norm_ratio": 0.9941725966380791,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Head | coracle",
+   "ref_object": "Head | coracle",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": -0.00576572,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g",
+   "norm_ratio": 173.438852682763,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Pin | coracle",
+   "ref_object": "Pin | coracle",
+   "channel": "presence-scale",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "translation_tol": 0.001,
+   "reason": "MF11 pin/nucleus: GEN scale ~1 (mesh radius) vs v5g scale = radius, so presence is pres not scale>1e-3; translation/colour/Gram judged",
+   "norm_ratio": 1156.9477819650592,
+   "norm_ratio_tol": 0.005
+  },
+  {
+   "object": "Nucleus | coracle",
+   "ref_object": "Nucleus | coracle",
+   "channel": "presence-scale",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "translation_tol": 0.001,
+   "reason": "MF11 pin/nucleus: GEN scale ~1 (mesh radius) vs v5g scale = radius, so presence is pres not scale>1e-3; translation/colour/Gram judged",
+   "norm_ratio": 2754.637707738363,
+   "norm_ratio_tol": 0.005
+  },
+  {
+   "object": "Shaft | cutter",
+   "ref_object": "Shaft | cutter",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": 0.0,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g",
+   "norm_ratio": 0.9963599290774574,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Head | cutter",
+   "ref_object": "Head | cutter",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": -0.0037088050000000003,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g",
+   "norm_ratio": 269.6286433115109,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Pin | cutter",
+   "ref_object": "Pin | cutter",
+   "channel": "presence-scale",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "translation_tol": 0.001,
+   "reason": "MF11 pin/nucleus: GEN scale ~1 (mesh radius) vs v5g scale = radius, so presence is pres not scale>1e-3; translation/colour/Gram judged",
+   "norm_ratio": 869.3182934975661,
+   "norm_ratio_tol": 0.023406312171722288
+  },
+  {
+   "object": "Nucleus | cutter",
+   "ref_object": "Nucleus | cutter",
+   "channel": "presence-scale",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "translation_tol": 0.001,
+   "reason": "MF11 pin/nucleus: GEN scale ~1 (mesh radius) vs v5g scale = radius, so presence is pres not scale>1e-3; translation/colour/Gram judged",
+   "norm_ratio": 2069.8054029954174,
+   "norm_ratio_tol": 0.023406332033342192
+  },
+  {
+   "object": "Shaft | galleon",
+   "ref_object": "Shaft | galleon",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": 0.0,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g",
+   "norm_ratio": 0.9970600533618168,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Head | galleon",
+   "ref_object": "Head | galleon",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": -0.0028870845,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g",
+   "norm_ratio": 346.3702209658232,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Pin | galleon",
+   "ref_object": "Pin | galleon",
+   "channel": "presence-scale",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "translation_tol": 0.001,
+   "reason": "MF11 pin/nucleus: GEN scale ~1 (mesh radius) vs v5g scale = radius, so presence is pres not scale>1e-3; translation/colour/Gram judged",
+   "norm_ratio": 1097.4972047792808,
+   "norm_ratio_tol": 0.005
+  },
+  {
+   "object": "Nucleus | galleon",
+   "ref_object": "Nucleus | galleon",
+   "channel": "presence-scale",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "translation_tol": 0.001,
+   "reason": "MF11 pin/nucleus: GEN scale ~1 (mesh radius) vs v5g scale = radius, so presence is pres not scale>1e-3; translation/colour/Gram judged",
+   "norm_ratio": 2613.088604501126,
+   "norm_ratio_tol": 0.005
+  },
+  {
+   "object": "Shaft | houseboat",
+   "ref_object": "Shaft | houseboat",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2100
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": 0.0,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g",
+   "norm_ratio": 0.9963943594856686,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Head | houseboat",
+   "ref_object": "Head | houseboat",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2100
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": -0.0036807380000000002,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g",
+   "norm_ratio": 271.6848984089345,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Pin | houseboat",
+   "ref_object": "Pin | houseboat",
+   "channel": "presence-scale",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2100
+   ],
+   "translation_tol": 0.001,
+   "reason": "MF11 pin/nucleus: GEN scale ~1 (mesh radius) vs v5g scale = radius, so presence is pres not scale>1e-3; translation/colour/Gram judged",
+   "norm_ratio": 871.4273307774092,
+   "norm_ratio_tol": 0.02951644893292471
+  },
+  {
+   "object": "Nucleus | houseboat",
+   "ref_object": "Nucleus | houseboat",
+   "channel": "presence-scale",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2100
+   ],
+   "translation_tol": 0.001,
+   "reason": "MF11 pin/nucleus: GEN scale ~1 (mesh radius) vs v5g scale = radius, so presence is pres not scale>1e-3; translation/colour/Gram judged",
+   "norm_ratio": 2074.826925137664,
+   "norm_ratio_tol": 0.02951640963042257
+  },
+  {
+   "object": "Shaft | hovercraft",
+   "ref_object": "Shaft | hovercraft",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": 0.0,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g",
+   "norm_ratio": 0.9942967096410991,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Head | hovercraft",
+   "ref_object": "Head | hovercraft",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": -0.005810396,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g",
+   "norm_ratio": 172.10529327590348,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Pin | hovercraft",
+   "ref_object": "Pin | hovercraft",
+   "channel": "presence-scale",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "translation_tol": 0.001,
+   "reason": "MF11 pin/nucleus: GEN scale ~1 (mesh radius) vs v5g scale = radius, so presence is pres not scale>1e-3; translation/colour/Gram judged",
+   "norm_ratio": 1240.7247315147479,
+   "norm_ratio_tol": 0.005
+  },
+  {
+   "object": "Nucleus | hovercraft",
+   "ref_object": "Nucleus | hovercraft",
+   "channel": "presence-scale",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "translation_tol": 0.001,
+   "reason": "MF11 pin/nucleus: GEN scale ~1 (mesh radius) vs v5g scale = radius, so presence is pres not scale>1e-3; translation/colour/Gram judged",
+   "norm_ratio": 2954.106535208841,
+   "norm_ratio_tol": 0.005
+  },
+  {
+   "object": "Shaft | kayak",
+   "ref_object": "Shaft | kayak",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": 0.0,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g",
+   "norm_ratio": 0.9942036851864339,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Head | kayak",
+   "ref_object": "Head | kayak",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": -0.0056666525,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g",
+   "norm_ratio": 176.47107630177734,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Pin | kayak",
+   "ref_object": "Pin | kayak",
+   "channel": "presence-scale",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "translation_tol": 0.001,
+   "reason": "MF11 pin/nucleus: GEN scale ~1 (mesh radius) vs v5g scale = radius, so presence is pres not scale>1e-3; translation/colour/Gram judged",
+   "norm_ratio": 1083.8242974881496,
+   "norm_ratio_tol": 0.005
+  },
+  {
+   "object": "Nucleus | kayak",
+   "ref_object": "Nucleus | kayak",
+   "channel": "presence-scale",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "translation_tol": 0.001,
+   "reason": "MF11 pin/nucleus: GEN scale ~1 (mesh radius) vs v5g scale = radius, so presence is pres not scale>1e-3; translation/colour/Gram judged",
+   "norm_ratio": 2580.534062974065,
+   "norm_ratio_tol": 0.005
+  },
+  {
+   "object": "Shaft | longship",
+   "ref_object": "Shaft | longship",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": 0.0,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g",
+   "norm_ratio": 0.9970574712562033,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Head | longship",
+   "ref_object": "Head | longship",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": -0.002887569,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g",
+   "norm_ratio": 346.3120859142616,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Pin | longship",
+   "ref_object": "Pin | longship",
+   "channel": "presence-scale",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "translation_tol": 0.001,
+   "reason": "MF11 pin/nucleus: GEN scale ~1 (mesh radius) vs v5g scale = radius, so presence is pres not scale>1e-3; translation/colour/Gram judged",
+   "norm_ratio": 1090.6292783143272,
+   "norm_ratio_tol": 0.005
+  },
+  {
+   "object": "Nucleus | longship",
+   "ref_object": "Nucleus | longship",
+   "channel": "presence-scale",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "translation_tol": 0.001,
+   "reason": "MF11 pin/nucleus: GEN scale ~1 (mesh radius) vs v5g scale = radius, so presence is pres not scale>1e-3; translation/colour/Gram judged",
+   "norm_ratio": 2596.736453692383,
+   "norm_ratio_tol": 0.005
+  },
+  {
+   "object": "Shaft | runabout",
+   "ref_object": "Shaft | runabout",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": 0.0,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g",
+   "norm_ratio": 0.9940445226127239,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Head | runabout",
+   "ref_object": "Head | runabout",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": -0.0060356715,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g",
+   "norm_ratio": 165.68168110616074,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Pin | runabout",
+   "ref_object": "Pin | runabout",
+   "channel": "presence-scale",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "translation_tol": 0.001,
+   "reason": "MF11 pin/nucleus: GEN scale ~1 (mesh radius) vs v5g scale = radius, so presence is pres not scale>1e-3; translation/colour/Gram judged",
+   "norm_ratio": 1240.6947514327876,
+   "norm_ratio_tol": 0.005
+  },
+  {
+   "object": "Nucleus | runabout",
+   "ref_object": "Nucleus | runabout",
+   "channel": "presence-scale",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "translation_tol": 0.001,
+   "reason": "MF11 pin/nucleus: GEN scale ~1 (mesh radius) vs v5g scale = radius, so presence is pres not scale>1e-3; translation/colour/Gram judged",
+   "norm_ratio": 2954.0351540605525,
+   "norm_ratio_tol": 0.005
+  },
+  {
+   "object": "Shaft | speedboat",
+   "ref_object": "Shaft | speedboat",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": 0.0,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g",
+   "norm_ratio": 0.9945500204476727,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Head | speedboat",
+   "ref_object": "Head | speedboat",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": -0.005570594,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g",
+   "norm_ratio": 179.5139860120213,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Pin | speedboat",
+   "ref_object": "Pin | speedboat",
+   "channel": "presence-scale",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "translation_tol": 0.001,
+   "reason": "MF11 pin/nucleus: GEN scale ~1 (mesh radius) vs v5g scale = radius, so presence is pres not scale>1e-3; translation/colour/Gram judged",
+   "norm_ratio": 1240.7084493918692,
+   "norm_ratio_tol": 0.005
+  },
+  {
+   "object": "Nucleus | speedboat",
+   "ref_object": "Nucleus | speedboat",
+   "channel": "presence-scale",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "translation_tol": 0.001,
+   "reason": "MF11 pin/nucleus: GEN scale ~1 (mesh radius) vs v5g scale = radius, so presence is pres not scale>1e-3; translation/colour/Gram judged",
+   "norm_ratio": 2954.067768249191,
+   "norm_ratio_tol": 0.005
+  },
+  {
+   "object": "Shaft | trireme",
+   "ref_object": "Shaft | trireme",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": 0.0,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g",
+   "norm_ratio": 0.9940400363641213,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Head | trireme",
+   "ref_object": "Head | trireme",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": -0.005780824499999999,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g",
+   "norm_ratio": 172.98570868587328,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Pin | trireme",
+   "ref_object": "Pin | trireme",
+   "channel": "presence-scale",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "translation_tol": 0.001,
+   "reason": "MF11 pin/nucleus: GEN scale ~1 (mesh radius) vs v5g scale = radius, so presence is pres not scale>1e-3; translation/colour/Gram judged",
+   "norm_ratio": 1050.1770949283384,
+   "norm_ratio_tol": 0.005
+  },
+  {
+   "object": "Nucleus | trireme",
+   "ref_object": "Nucleus | trireme",
+   "channel": "presence-scale",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "translation_tol": 0.001,
+   "reason": "MF11 pin/nucleus: GEN scale ~1 (mesh radius) vs v5g scale = radius, so presence is pres not scale>1e-3; translation/colour/Gram judged",
+   "norm_ratio": 2500.4217269382452,
+   "norm_ratio_tol": 0.005
+  },
+  {
+   "object": "Shaft | yacht",
+   "ref_object": "Shaft | yacht",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": 0.0,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g",
+   "norm_ratio": 0.99415061363434,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Head | yacht",
+   "ref_object": "Head | yacht",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": -0.0059414235,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g",
+   "norm_ratio": 168.30983115375375,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Pin | yacht",
+   "ref_object": "Pin | yacht",
+   "channel": "presence-scale",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "translation_tol": 0.001,
+   "reason": "MF11 pin/nucleus: GEN scale ~1 (mesh radius) vs v5g scale = radius, so presence is pres not scale>1e-3; translation/colour/Gram judged",
+   "norm_ratio": 1240.6946721404663,
+   "norm_ratio_tol": 0.005
+  },
+  {
+   "object": "Nucleus | yacht",
+   "ref_object": "Nucleus | yacht",
+   "channel": "presence-scale",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "translation_tol": 0.001,
+   "reason": "MF11 pin/nucleus: GEN scale ~1 (mesh radius) vs v5g scale = radius, so presence is pres not scale>1e-3; translation/colour/Gram judged",
+   "norm_ratio": 2954.03496526931,
+   "norm_ratio_tol": 0.005
+  },
+  {
+   "object": "Shaft | house 00",
+   "ref_object": "House 00 • shaft",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1892,
+    2323
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": 0.0,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g; alpha exempt MF3 house entrance shift, RGB still judged",
+   "alpha_exempt": true,
+   "norm_ratio": 0.9963373322593435,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Head | house 00",
+   "ref_object": "House 00 • head",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1892,
+    2323
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": -0.0017933555000000001,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g; alpha exempt MF3 house entrance shift, RGB still judged",
+   "alpha_exempt": true,
+   "norm_ratio": 557.613574136279,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Shaft | house 01",
+   "ref_object": "House 01 • shaft",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1892,
+    2323
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": 0.0,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g; alpha exempt MF3 house entrance shift, RGB still judged",
+   "alpha_exempt": true,
+   "norm_ratio": 0.9963165638030285,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Head | house 01",
+   "ref_object": "House 01 • head",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1892,
+    2323
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": -0.001793211,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g; alpha exempt MF3 house entrance shift, RGB still judged",
+   "alpha_exempt": true,
+   "norm_ratio": 557.6580816205783,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Shaft | house 02",
+   "ref_object": "House 02 • shaft",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1892,
+    2323
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": 0.0,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g; alpha exempt MF3 house entrance shift, RGB still judged",
+   "alpha_exempt": true,
+   "norm_ratio": 0.9963374443148736,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Head | house 02",
+   "ref_object": "House 02 • head",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1892,
+    2323
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": -0.001793245,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g; alpha exempt MF3 house entrance shift, RGB still judged",
+   "alpha_exempt": true,
+   "norm_ratio": 557.648310085934,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Shaft | house 03",
+   "ref_object": "House 03 • shaft",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1892,
+    2323
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": 0.0,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g; alpha exempt MF3 house entrance shift, RGB still judged",
+   "alpha_exempt": true,
+   "norm_ratio": 0.995016408541656,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Head | house 03",
+   "ref_object": "House 03 • head",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1892,
+    2323
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": -0.002429113,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g; alpha exempt MF3 house entrance shift, RGB still judged",
+   "alpha_exempt": true,
+   "norm_ratio": 411.67251305715865,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Shaft | house 04",
+   "ref_object": "House 04 • shaft",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1892,
+    2323
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": 0.0,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g; alpha exempt MF3 house entrance shift, RGB still judged",
+   "alpha_exempt": true,
+   "norm_ratio": 0.9963316170876276,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Head | house 04",
+   "ref_object": "House 04 • head",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1892,
+    2323
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": -0.0017932195,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g; alpha exempt MF3 house entrance shift, RGB still judged",
+   "alpha_exempt": true,
+   "norm_ratio": 557.6549191791545,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Shaft | house 05",
+   "ref_object": "House 05 • shaft",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1892,
+    2323
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": 0.0,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g; alpha exempt MF3 house entrance shift, RGB still judged",
+   "alpha_exempt": true,
+   "norm_ratio": 0.9933437002486106,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Head | house 05",
+   "ref_object": "House 05 • head",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1892,
+    2323
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": -0.003248224,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g; alpha exempt MF3 house entrance shift, RGB still judged",
+   "alpha_exempt": true,
+   "norm_ratio": 307.8606195752321,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Shaft | house 06",
+   "ref_object": "House 06 • shaft",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1892,
+    2323
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": 0.0,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g; alpha exempt MF3 house entrance shift, RGB still judged",
+   "alpha_exempt": true,
+   "norm_ratio": 0.9962332146921808,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Head | house 06",
+   "ref_object": "House 06 • head",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1892,
+    2323
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": -0.001838873,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g; alpha exempt MF3 house entrance shift, RGB still judged",
+   "alpha_exempt": true,
+   "norm_ratio": 543.8104417129167,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Shaft | house 07",
+   "ref_object": "House 07 • shaft",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1892,
+    2323
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": 0.0,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g; alpha exempt MF3 house entrance shift, RGB still judged",
+   "alpha_exempt": true,
+   "norm_ratio": 0.993768395138755,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Head | house 07",
+   "ref_object": "House 07 • head",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1892,
+    2323
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": -0.003047301,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g; alpha exempt MF3 house entrance shift, RGB still judged",
+   "alpha_exempt": true,
+   "norm_ratio": 328.158927137365,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Shaft | house 08",
+   "ref_object": "House 08 • shaft",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1892,
+    2323
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": 0.0,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g; alpha exempt MF3 house entrance shift, RGB still judged",
+   "alpha_exempt": true,
+   "norm_ratio": 0.9951237851271911,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Head | house 08",
+   "ref_object": "House 08 • head",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1892,
+    2323
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": -0.0023757500000000003,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g; alpha exempt MF3 house entrance shift, RGB still judged",
+   "alpha_exempt": true,
+   "norm_ratio": 420.91987588405857,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Shaft | house 09",
+   "ref_object": "House 09 • shaft",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1892,
+    2323
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": 0.0,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g; alpha exempt MF3 house entrance shift, RGB still judged",
+   "alpha_exempt": true,
+   "norm_ratio": 0.9963156421215218,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Head | house 09",
+   "ref_object": "House 09 • head",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1892,
+    2323
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": -0.0017932365,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g; alpha exempt MF3 house entrance shift, RGB still judged",
+   "alpha_exempt": true,
+   "norm_ratio": 557.6518196610665,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Shaft | house 10",
+   "ref_object": "House 10 • shaft",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1892,
+    2323
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": 0.0,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g; alpha exempt MF3 house entrance shift, RGB still judged",
+   "alpha_exempt": true,
+   "norm_ratio": 0.9959586802235123,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Head | house 10",
+   "ref_object": "House 10 • head",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1892,
+    2323
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": -0.0019714985,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g; alpha exempt MF3 house entrance shift, RGB still judged",
+   "alpha_exempt": true,
+   "norm_ratio": 507.2285917529713,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Shaft | house 11",
+   "ref_object": "House 11 • shaft",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1892,
+    2323
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": 0.0,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g; alpha exempt MF3 house entrance shift, RGB still judged",
+   "alpha_exempt": true,
+   "norm_ratio": 0.9963129933725063,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Head | house 11",
+   "ref_object": "House 11 • head",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1892,
+    2323
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": -0.0017932365,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g; alpha exempt MF3 house entrance shift, RGB still judged",
+   "alpha_exempt": true,
+   "norm_ratio": 557.650238591293,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Shaft | house mean",
+   "ref_object": "House mean • shaft",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1892,
+    2250
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": 0.0,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g; alpha exempt MF3 house entrance shift, RGB still judged",
+   "alpha_exempt": true,
+   "norm_ratio": 0.960582815152109,
+   "norm_ratio_tol": 0.00829740384370492
+  },
+  {
+   "object": "Head | house mean",
+   "ref_object": "House mean • head",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1892,
+    2250
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": -0.018632246499999998,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g; alpha exempt MF3 house entrance shift, RGB still judged",
+   "alpha_exempt": true,
+   "norm_ratio": 53.67039005490304,
+   "norm_ratio_tol": 0.001,
+   "norm_ratio_span_gen": [
+    1892,
+    2102
+   ]
+  },
+  {
+   "object": "Shaft | mean",
+   "ref_object": "Mean • shaft",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2100
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": 0.0,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g",
+   "norm_ratio": 0.997469788672469,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Head | mean",
+   "ref_object": "Mean • head",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2100
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": -0.0025499999999999997,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g",
+   "norm_ratio": 595.5979516303337,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Shaft | step original",
+   "ref_object": "Step • original • shaft",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1421,
+    2076
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": 0.0,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g",
+   "norm_ratio_span_gen": [
+    1800,
+    2076
+   ],
+   "norm_ratio": 33.40881590544496,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Head | step original",
+   "ref_object": "Step • original • head",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1421,
+    2076
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": -0.0021009535,
+   "origin_tol": 0.0001,
+   "reason": "MF11 kit tip arrow: GEN local X is the arrow direction, v5g local Z; shaft origin is the hub, head origin inset 8.5*shaft_d from the v5g head origin along the axis; colour judged vs v5g",
+   "norm_ratio_span_gen": [
+    1440,
+    2076
+   ],
+   "norm_ratio": 475.97507005584526,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Mean • shaft edge",
+   "ref_object": "Mean • shaft edge",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    1352
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": 0.032871449,
+   "origin_tol": 0.0001,
+   "alpha_exempt": true,
+   "reason": "MF6/MF11 mean edge kit geometry, origin_along measured GEN 1-702 vs v5g; alpha exempt MF6 fade exit 1341-1353, RGB still judged",
+   "norm_ratio": 0.9959461123396232,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Mean • tip edge",
+   "ref_object": "Mean • tip edge",
+   "channel": "kit-geometry",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    1352
+   ],
+   "axis_gen": 0,
+   "axis_ref": 2,
+   "origin_along": 0.029967790471098467,
+   "origin_tol": 0.0001,
+   "alpha_exempt": true,
+   "reason": "MF6/MF11 mean edge kit geometry, origin_along measured GEN 1-702 vs v5g; alpha exempt MF6 fade exit 1341-1353, RGB still judged",
+   "norm_ratio": 32.94954028748431,
+   "norm_ratio_tol": 0.001
+  },
+  {
+   "object": "Origin grid | Grid • local 1",
+   "channel": "presence",
+   "kind": "gen_only",
+   "span_gen": [
+    2,
+    1915
+   ],
+   "reason": "MF1/MF2 kit origin grid at fleet hub, window 1-1916 in sets.json; gen_only span is the alpha>0 part so an absent grid FAILs by name"
+  },
+  {
+   "object": "Origin grid | Grid • local 1 | z+ ruler",
+   "channel": "presence",
+   "kind": "gen_only",
+   "span_gen": [
+    2,
+    1915
+   ],
+   "reason": "MF1/MF2 kit origin grid at fleet hub, window 1-1916 in sets.json; gen_only span is the alpha>0 part so an absent grid FAILs by name"
+  },
+  {
+   "object": "Origin grid | Grid • local 1 | z- ruler",
+   "channel": "presence",
+   "kind": "gen_only",
+   "span_gen": [
+    2,
+    1915
+   ],
+   "reason": "MF1/MF2 kit origin grid at fleet hub, window 1-1916 in sets.json; gen_only span is the alpha>0 part so an absent grid FAILs by name"
+  },
+  {
+   "object": "Follow cutter#2",
+   "base": "Follow cutter",
+   "channel": "duplicate-of",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "reason": "instance-duplicate key, identical to base on both sides (measured GEN 1-702); base judged normally, its residuals stay visible"
+  },
+  {
+   "object": "Follow houseboat#2",
+   "base": "Follow houseboat",
+   "channel": "duplicate-of",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "reason": "instance-duplicate key, identical to base on both sides (measured GEN 1-702); base judged normally, its residuals stay visible"
+  },
+  {
+   "object": "ID cutter#2",
+   "base": "ID cutter",
+   "channel": "duplicate-of",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "reason": "instance-duplicate key, identical to base on both sides (measured GEN 1-702); base judged normally, its residuals stay visible"
+  },
+  {
+   "object": "ID houseboat#2",
+   "base": "ID houseboat",
+   "channel": "duplicate-of",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "reason": "instance-duplicate key, identical to base on both sides (measured GEN 1-702); base judged normally, its residuals stay visible"
+  },
+  {
+   "object": "Role cutter#2",
+   "base": "Role cutter",
+   "channel": "duplicate-of",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "reason": "instance-duplicate key, identical to base on both sides (measured GEN 1-702); base judged normally, its residuals stay visible"
+  },
+  {
+   "object": "Role houseboat#2",
+   "base": "Role houseboat",
+   "channel": "duplicate-of",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "reason": "instance-duplicate key, identical to base on both sides (measured GEN 1-702); base judged normally, its residuals stay visible"
+  },
+  {
+   "object": "Drum 1 engraved 00 size#2",
+   "base": "Drum 1 engraved 00 size",
+   "channel": "duplicate-of",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "reason": "instance-duplicate key, identical to base on both sides (measured GEN 1-702); base judged normally, its residuals stay visible"
+  },
+  {
+   "object": "Drum 1 engraved 01 mass#2",
+   "base": "Drum 1 engraved 01 mass",
+   "channel": "duplicate-of",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "reason": "instance-duplicate key, identical to base on both sides (measured GEN 1-702); base judged normally, its residuals stay visible"
+  },
+  {
+   "object": "Drum 2 engraved 00 age#2",
+   "base": "Drum 2 engraved 00 age",
+   "channel": "duplicate-of",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "reason": "instance-duplicate key, identical to base on both sides (measured GEN 1-702); base judged normally, its residuals stay visible"
+  },
+  {
+   "object": "Drum 2 engraved 01 range#2",
+   "base": "Drum 2 engraved 01 range",
+   "channel": "duplicate-of",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "reason": "instance-duplicate key, identical to base on both sides (measured GEN 1-702); base judged normally, its residuals stay visible"
+  },
+  {
+   "object": "Drum 3 engraved 00 speed#2",
+   "base": "Drum 3 engraved 00 speed",
+   "channel": "duplicate-of",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "reason": "instance-duplicate key, identical to base on both sides (measured GEN 1-702); base judged normally, its residuals stay visible"
+  },
+  {
+   "object": "Drum 3 engraved 01 crew#2",
+   "base": "Drum 3 engraved 01 crew",
+   "channel": "duplicate-of",
+   "kind": "intended",
+   "span_gen": [
+    1,
+    2323
+   ],
+   "reason": "instance-duplicate key, identical to base on both sides (measured GEN 1-702); base judged normally, its residuals stay visible"
+  },
+  {
+   "object": "Shaft | canoe",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "kit-geometry-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: kit-geometry-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Head | canoe",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "kit-geometry-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: kit-geometry-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Pin | canoe",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "presence-scale-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: presence-scale-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Nucleus | canoe",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "presence-scale-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: presence-scale-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Shaft | carrack",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "kit-geometry-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: kit-geometry-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Head | carrack",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "kit-geometry-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: kit-geometry-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Pin | carrack",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "presence-scale-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: presence-scale-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Nucleus | carrack",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "presence-scale-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: presence-scale-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Shaft | coracle",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "kit-geometry-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: kit-geometry-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Head | coracle",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "kit-geometry-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: kit-geometry-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Pin | coracle",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "presence-scale-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: presence-scale-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Nucleus | coracle",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "presence-scale-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: presence-scale-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Shaft | galleon",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "kit-geometry-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: kit-geometry-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Head | galleon",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "kit-geometry-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: kit-geometry-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Pin | galleon",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "presence-scale-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: presence-scale-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Nucleus | galleon",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "presence-scale-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: presence-scale-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Shaft | hovercraft",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "kit-geometry-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: kit-geometry-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Head | hovercraft",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "kit-geometry-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: kit-geometry-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Pin | hovercraft",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "presence-scale-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: presence-scale-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Nucleus | hovercraft",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "presence-scale-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: presence-scale-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Shaft | kayak",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "kit-geometry-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: kit-geometry-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Head | kayak",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "kit-geometry-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: kit-geometry-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Pin | kayak",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "presence-scale-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: presence-scale-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Nucleus | kayak",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "presence-scale-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: presence-scale-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Shaft | longship",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "kit-geometry-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: kit-geometry-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Head | longship",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "kit-geometry-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: kit-geometry-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Pin | longship",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "presence-scale-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: presence-scale-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Nucleus | longship",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "presence-scale-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: presence-scale-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Shaft | runabout",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "kit-geometry-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: kit-geometry-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Head | runabout",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "kit-geometry-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: kit-geometry-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Pin | runabout",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "presence-scale-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: presence-scale-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Nucleus | runabout",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "presence-scale-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: presence-scale-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Shaft | speedboat",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "kit-geometry-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: kit-geometry-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Head | speedboat",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "kit-geometry-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: kit-geometry-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Pin | speedboat",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "presence-scale-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: presence-scale-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Nucleus | speedboat",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "presence-scale-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: presence-scale-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Shaft | trireme",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "kit-geometry-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: kit-geometry-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Head | trireme",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "kit-geometry-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: kit-geometry-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Pin | trireme",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "presence-scale-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: presence-scale-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Nucleus | trireme",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "presence-scale-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: presence-scale-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Shaft | yacht",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "kit-geometry-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: kit-geometry-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Head | yacht",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "kit-geometry-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: kit-geometry-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Pin | yacht",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "presence-scale-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: presence-scale-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Nucleus | yacht",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    435,
+    445
+   ],
+   "residual_kind": "presence-scale-colour",
+   "max_err": 0.0001735508441925049,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: presence-scale-colour worst 0.000157773 over 2 frame(s) GEN 435-445 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Drum 1 (-1, 0)",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    103,
+    599
+   ],
+   "residual_kind": "colour",
+   "max_err": 0.0003182858228683472,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: colour worst 0.000289351 over 223 frame(s) GEN 103-599 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Drum 1 (-1, 1)",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    102,
+    102
+   ],
+   "residual_kind": "presence",
+   "direction": "ref-only",
+   "max_frames": 1,
+   "max_ref_alpha": 0.00798844420351088,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: ref drawn, GEN not, 1 frame(s) GEN [102], ref alpha max 0.00726222 (measured GEN 1-702); bound is frames + ref alpha, anything beyond FAILs"
+  },
+  {
+   "object": "Drum 1 (-1, 1)",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    104,
+    599
+   ],
+   "residual_kind": "colour",
+   "max_err": 0.0003845229744911194,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: colour worst 0.000349566 over 141 frame(s) GEN 104-599 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Drum 1 (1, 0)",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    103,
+    599
+   ],
+   "residual_kind": "colour",
+   "max_err": 0.0003182858228683472,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: colour worst 0.000289351 over 223 frame(s) GEN 103-599 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Drum 1 (1, 1)",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    102,
+    102
+   ],
+   "residual_kind": "presence",
+   "direction": "ref-only",
+   "max_frames": 1,
+   "max_ref_alpha": 0.00798844420351088,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: ref drawn, GEN not, 1 frame(s) GEN [102], ref alpha max 0.00726222 (measured GEN 1-702); bound is frames + ref alpha, anything beyond FAILs"
+  },
+  {
+   "object": "Drum 1 (1, 1)",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    104,
+    599
+   ],
+   "residual_kind": "colour",
+   "max_err": 0.0003845229744911194,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: colour worst 0.000349566 over 141 frame(s) GEN 104-599 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Drum 1 engraved 00 size",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    103,
+    702
+   ],
+   "residual_kind": "colour",
+   "max_err": 0.0003892600536346436,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: colour worst 0.000353873 over 390 frame(s) GEN 103-702 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Drum 1 engraved 01 mass",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    698,
+    699
+   ],
+   "residual_kind": "presence",
+   "direction": "ref-only",
+   "max_frames": 2,
+   "max_ref_alpha": 0.007228239299729467,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: ref drawn, GEN not, 2 frame(s) GEN [698, 699], ref alpha max 0.00657113 (measured GEN 1-702); bound is frames + ref alpha, anything beyond FAILs"
+  },
+  {
+   "object": "Drum 1 engraved 01 mass",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    700,
+    702
+   ],
+   "residual_kind": "matrix",
+   "max_err": 2.2840732708573344e-05,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: matrix worst 2.07643e-05 over 3 frame(s) GEN 700-702 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Drum 2 (-1, 0)",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    120,
+    120
+   ],
+   "residual_kind": "presence",
+   "direction": "ref-only",
+   "max_frames": 1,
+   "max_ref_alpha": 0.002909702970646322,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: ref drawn, GEN not, 1 frame(s) GEN [120], ref alpha max 0.00264518 (measured GEN 1-702); bound is frames + ref alpha, anything beyond FAILs"
+  },
+  {
+   "object": "Drum 2 (-1, 0)",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    122,
+    599
+   ],
+   "residual_kind": "colour",
+   "max_err": 0.0003182858228683472,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: colour worst 0.000289351 over 148 frame(s) GEN 122-599 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Drum 2 (-1, 1)",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    120,
+    120
+   ],
+   "residual_kind": "presence",
+   "direction": "ref-only",
+   "max_frames": 1,
+   "max_ref_alpha": 0.0016923783812671902,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: ref drawn, GEN not, 1 frame(s) GEN [120], ref alpha max 0.00153853 (measured GEN 1-702); bound is frames + ref alpha, anything beyond FAILs"
+  },
+  {
+   "object": "Drum 2 (-1, 1)",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    122,
+    599
+   ],
+   "residual_kind": "colour",
+   "max_err": 0.0003182858228683472,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: colour worst 0.000289351 over 143 frame(s) GEN 122-599 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Drum 2 (1, 0)",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    120,
+    120
+   ],
+   "residual_kind": "presence",
+   "direction": "ref-only",
+   "max_frames": 1,
+   "max_ref_alpha": 0.002909702970646322,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: ref drawn, GEN not, 1 frame(s) GEN [120], ref alpha max 0.00264518 (measured GEN 1-702); bound is frames + ref alpha, anything beyond FAILs"
+  },
+  {
+   "object": "Drum 2 (1, 0)",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    122,
+    599
+   ],
+   "residual_kind": "colour",
+   "max_err": 0.0003182858228683472,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: colour worst 0.000289351 over 148 frame(s) GEN 122-599 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Drum 2 (1, 1)",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    120,
+    120
+   ],
+   "residual_kind": "presence",
+   "direction": "ref-only",
+   "max_frames": 1,
+   "max_ref_alpha": 0.0016923783812671902,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: ref drawn, GEN not, 1 frame(s) GEN [120], ref alpha max 0.00153853 (measured GEN 1-702); bound is frames + ref alpha, anything beyond FAILs"
+  },
+  {
+   "object": "Drum 2 (1, 1)",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    122,
+    599
+   ],
+   "residual_kind": "colour",
+   "max_err": 0.0003182858228683472,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: colour worst 0.000289351 over 143 frame(s) GEN 122-599 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Drum 2 engraved 00 age",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    120,
+    120
+   ],
+   "residual_kind": "presence",
+   "direction": "ref-only",
+   "max_frames": 1,
+   "max_ref_alpha": 0.0029690847266465427,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: ref drawn, GEN not, 1 frame(s) GEN [120], ref alpha max 0.00269917 (measured GEN 1-702); bound is frames + ref alpha, anything beyond FAILs"
+  },
+  {
+   "object": "Drum 2 engraved 00 age",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    122,
+    702
+   ],
+   "residual_kind": "colour",
+   "max_err": 0.0003892600536346436,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: colour worst 0.000353873 over 247 frame(s) GEN 122-702 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Drum 2 engraved 01 range",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    698,
+    699
+   ],
+   "residual_kind": "presence",
+   "direction": "ref-only",
+   "max_frames": 2,
+   "max_ref_alpha": 0.007228239299729467,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: ref drawn, GEN not, 2 frame(s) GEN [698, 699], ref alpha max 0.00657113 (measured GEN 1-702); bound is frames + ref alpha, anything beyond FAILs"
+  },
+  {
+   "object": "Drum 2 engraved 01 range",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    701,
+    702
+   ],
+   "residual_kind": "colour",
+   "max_err": 0.0002951024100184441,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: colour worst 0.000268275 over 2 frame(s) GEN 701-702 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Drum 3 (-1, 0)",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    142,
+    599
+   ],
+   "residual_kind": "colour",
+   "max_err": 0.0003182858228683472,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: colour worst 0.000289351 over 211 frame(s) GEN 142-599 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Drum 3 (-1, 1)",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    141,
+    141
+   ],
+   "residual_kind": "presence",
+   "direction": "ref-only",
+   "max_frames": 1,
+   "max_ref_alpha": 0.00798844420351088,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: ref drawn, GEN not, 1 frame(s) GEN [141], ref alpha max 0.00726222 (measured GEN 1-702); bound is frames + ref alpha, anything beyond FAILs"
+  },
+  {
+   "object": "Drum 3 (-1, 1)",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    143,
+    599
+   ],
+   "residual_kind": "colour",
+   "max_err": 0.0003845229744911194,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: colour worst 0.000349566 over 141 frame(s) GEN 143-599 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Drum 3 (1, 0)",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    142,
+    599
+   ],
+   "residual_kind": "colour",
+   "max_err": 0.0003182858228683472,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: colour worst 0.000289351 over 211 frame(s) GEN 142-599 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Drum 3 (1, 1)",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    141,
+    141
+   ],
+   "residual_kind": "presence",
+   "direction": "ref-only",
+   "max_frames": 1,
+   "max_ref_alpha": 0.00798844420351088,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: ref drawn, GEN not, 1 frame(s) GEN [141], ref alpha max 0.00726222 (measured GEN 1-702); bound is frames + ref alpha, anything beyond FAILs"
+  },
+  {
+   "object": "Drum 3 (1, 1)",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    143,
+    599
+   ],
+   "residual_kind": "colour",
+   "max_err": 0.0003845229744911194,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: colour worst 0.000349566 over 141 frame(s) GEN 143-599 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Drum 3 engraved 00 speed",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    142,
+    702
+   ],
+   "residual_kind": "colour",
+   "max_err": 0.0003892600536346436,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: colour worst 0.000353873 over 358 frame(s) GEN 142-702 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Drum 3 engraved 01 crew",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    698,
+    699
+   ],
+   "residual_kind": "presence",
+   "direction": "ref-only",
+   "max_frames": 2,
+   "max_ref_alpha": 0.007228239299729467,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: ref drawn, GEN not, 2 frame(s) GEN [698, 699], ref alpha max 0.00657113 (measured GEN 1-702); bound is frames + ref alpha, anything beyond FAILs"
+  },
+  {
+   "object": "Drum 3 engraved 01 crew",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    700,
+    702
+   ],
+   "residual_kind": "matrix",
+   "max_err": 2.2713188081979754e-05,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: matrix worst 2.06484e-05 over 3 frame(s) GEN 700-702 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Drum 3 engraved 01 crew",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    701,
+    702
+   ],
+   "residual_kind": "colour",
+   "max_err": 0.0002951024100184441,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: colour worst 0.000268275 over 2 frame(s) GEN 701-702 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Follow cutter",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    664,
+    666
+   ],
+   "residual_kind": "presence",
+   "direction": "ref-only",
+   "max_frames": 3,
+   "max_ref_alpha": 0.03234039582312107,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: ref drawn, GEN not, 3 frame(s) GEN [664, 665, 666], ref alpha max 0.0294004 (measured GEN 1-702); bound is frames + ref alpha, anything beyond FAILs"
+  },
+  {
+   "object": "Follow cutter",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    682,
+    692
+   ],
+   "residual_kind": "colour",
+   "max_err": 0.0002338707447052002,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: colour worst 0.00021261 over 6 frame(s) GEN 682-692 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Follow houseboat",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    664,
+    666
+   ],
+   "residual_kind": "presence",
+   "direction": "ref-only",
+   "max_frames": 3,
+   "max_ref_alpha": 0.03234039582312107,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: ref drawn, GEN not, 3 frame(s) GEN [664, 665, 666], ref alpha max 0.0294004 (measured GEN 1-702); bound is frames + ref alpha, anything beyond FAILs"
+  },
+  {
+   "object": "Follow houseboat",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    682,
+    692
+   ],
+   "residual_kind": "colour",
+   "max_err": 0.0002338707447052002,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: colour worst 0.00021261 over 6 frame(s) GEN 682-692 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "ID cutter",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    469,
+    470
+   ],
+   "residual_kind": "presence",
+   "direction": "ref-only",
+   "max_frames": 2,
+   "max_ref_alpha": 0.005570022901520134,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: ref drawn, GEN not, 2 frame(s) GEN [469, 470], ref alpha max 0.00506366 (measured GEN 1-702); bound is frames + ref alpha, anything beyond FAILs"
+  },
+  {
+   "object": "ID cutter",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    424,
+    464
+   ],
+   "residual_kind": "colour",
+   "max_err": 0.00033490657806396485,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: colour worst 0.000304461 over 36 frame(s) GEN 424-464 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "ID houseboat",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    469,
+    470
+   ],
+   "residual_kind": "presence",
+   "direction": "ref-only",
+   "max_frames": 2,
+   "max_ref_alpha": 0.005570022901520134,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: ref drawn, GEN not, 2 frame(s) GEN [469, 470], ref alpha max 0.00506366 (measured GEN 1-702); bound is frames + ref alpha, anything beyond FAILs"
+  },
+  {
+   "object": "ID houseboat",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    424,
+    464
+   ],
+   "residual_kind": "colour",
+   "max_err": 0.00033490657806396485,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: colour worst 0.000304461 over 36 frame(s) GEN 424-464 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Role cutter",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    431,
+    431
+   ],
+   "residual_kind": "presence",
+   "direction": "ref-only",
+   "max_frames": 1,
+   "max_ref_alpha": 0.005570022901520134,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: ref drawn, GEN not, 1 frame(s) GEN [431], ref alpha max 0.00506366 (measured GEN 1-702); bound is frames + ref alpha, anything beyond FAILs"
+  },
+  {
+   "object": "Role cutter",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    402,
+    428
+   ],
+   "residual_kind": "colour",
+   "max_err": 0.00023354291915893556,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: colour worst 0.000212312 over 14 frame(s) GEN 402-428 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  },
+  {
+   "object": "Role houseboat",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    431,
+    431
+   ],
+   "residual_kind": "presence",
+   "direction": "ref-only",
+   "max_frames": 1,
+   "max_ref_alpha": 0.005570022901520134,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: ref drawn, GEN not, 1 frame(s) GEN [431], ref alpha max 0.00506366 (measured GEN 1-702); bound is frames + ref alpha, anything beyond FAILs"
+  },
+  {
+   "object": "Role houseboat",
+   "channel": "bounded-residual",
+   "kind": "intended",
+   "span_gen": [
+    402,
+    428
+   ],
+   "residual_kind": "colour",
+   "max_err": 0.00023354291915893556,
+   "reason": "U6-COMPARE-DECLARATIONS-2 archive residual: colour worst 0.000212312 over 14 frame(s) GEN 402-428 (measured GEN 1-702); bound is this object/channel/span/max only, base tolerance unchanged elsewhere"
+  }
+ ]
+}

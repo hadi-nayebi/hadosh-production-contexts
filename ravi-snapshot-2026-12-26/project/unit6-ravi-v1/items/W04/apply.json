@@ -1,0 +1,74 @@
+[
+ {
+  "label": "ID houseboat",
+  "leader": "ID houseboat \u2022 leader",
+  "P": 62,
+  "dot_frame": 54,
+  "first_visible_old": 50,
+  "rest": 70,
+  "apex_i": 8,
+  "dot": 0.03,
+  "bounce": true,
+  "hops": [
+   9,
+   6,
+   4
+  ],
+  "contacts": [
+   62,
+   71,
+   77,
+   81
+  ],
+  "hop_px": 22.9,
+  "px_per_world_unit_at_P": 48392.335050561844,
+  "guard_frame": 82,
+  "grow": [
+   0.03,
+   0.2573,
+   0.4544,
+   0.6211,
+   0.7575,
+   0.8636,
+   0.9394,
+   0.9848,
+   1.0
+  ]
+ },
+ {
+  "label": "ID cutter",
+  "leader": "ID cutter \u2022 leader",
+  "P": 81,
+  "dot_frame": 73,
+  "first_visible_old": 68,
+  "rest": 88,
+  "apex_i": 8,
+  "dot": 0.03,
+  "bounce": true,
+  "hops": [
+   9,
+   6,
+   4
+  ],
+  "contacts": [
+   81,
+   90,
+   96,
+   100
+  ],
+  "hop_px": 22.9,
+  "px_per_world_unit_at_P": 48436.412322230084,
+  "guard_frame": 101,
+  "grow": [
+   0.03,
+   0.2573,
+   0.4544,
+   0.6211,
+   0.7575,
+   0.8636,
+   0.9394,
+   0.9848,
+   1.0
+  ]
+ }
+]

@@ -1,0 +1,38 @@
+{
+ "item": "U6-09",
+ "status": "RECOMMENDED option B below; coordinator to confirm. No truly still frame exists inside or near the silence (see proof), so the hold frame is 'still except a slow boat drift', not codec-still.",
+ "gap": {"take_a": "B058 ...on our three axes?", "speech_off_s": 12.79, "take_b": "B059 We could describe these boats...", "speech_on_s": 13.83, "old_gap_s": 1.04, "new_gap_s": 1.607, "target": "rhetorical question ~1.6 s"},
+ "hold_frame": 365,
+ "hold_frame_note": "Unit 6 local frame (Cut 16 numbering, F1 = film 0-based index 13232). Duplicate F365 17 times, inserted right after F365; old F366+ becomes F383+. F365 is the last frame before any fade starts: Axis 2 fade-in ends F363->364, Role-label fade-out starts F366->367. Across F364->365 and F365->366 the ONLY changing fcurves are the 8 boat-drawing objects' slow turn (houseboat|cutter detail/gold/line/rim rotation_quaternion), ~0.072 deg/frame.",
+ "add": 17,
+ "meaning": "after local frame 365 insert 17 copies of frame 365; all later picture +17",
+ "voice_insert_sample_local": 620800,
+ "voice_insert_time_local_s": 12.93333,
+ "voice_insert_sample_film": 21792000,
+ "voice_insert_len_samples": 27200,
+ "voice_insert_content": "digital silence (zeros), 48 kHz, = start of local F389 (388*1600)",
+ "voice_insert_note": "'axes?' tail is -50..-59 dBFS until 12.925 s; floor -70..-80 dBFS 12.925-13.585 s; B059 onset rises at 13.590 s (-63) -> -32 dB at 13.83. Insert at 12.9333 s sits 8 ms into the floor; no word sample removed or altered.",
+ "music": "untouched (continuous); unit becomes 17 frames longer",
+ "picture_voice_offset_window": "output F366-F388 (23 frames, 0.77 s, last part of 'three axes?'): picture runs up to 17 f behind voice. From output F389 voice is silent (inserted) and from F406 sync is exactly as before (+17 both). Effect: Role-label fade-out starts at 12.73 s (end of 'axes?') instead of 12.17 s ('three'); ID/drawing fade relative to 'We could describe these boats' is unchanged.",
+ "lag_error_yuv": "luma |shown - ideal| mean/max/px>4, ideal = original frame n",
+ "lag_error_per_frame": {
+  "366": "0.026/95/952", "367": "0.046/99/1797", "368": "0.062/98/2404", "369": "0.082/100/3252",
+  "370": "0.102/97/3676", "371": "0.125/102/5123", "372": "0.145/103/6222", "373": "0.169/105/7213",
+  "374": "0.190/140/7627", "375": "0.215/140/8010", "376": "0.238/143/8358", "377": "0.266/140/8909",
+  "378": "0.288/141/9076", "379": "0.316/145/9577", "380": "0.342/145/9641", "381": "0.374/149/10145",
+  "382": "0.412/151/10502", "383": "0.447/147/10788", "384": "0.489/147/12471", "385": "0.537/146/15729",
+  "386": "0.594/144/20307", "387": "0.649/146/24121", "388": "0.704/146/26749"
+ },
+ "proof": {
+  "source": "Cut 16 MP4 decoded gray 1280x720 F300-F499 (-ss (13231+F)/30, CFR 30, start_time 0); curves = fcurve.evaluate F200-450 on unit-06/Direction-06.blend (read only)",
+  "inventory_correction": "Inventory row says 'Picture is still F338-397'. Measured: NOT still. Every frame F200-F439 has changing fcurves (axes fade-in F321-363, role fade F366-398, ID/drawing fade F378-437, arrow-head brighten F379-431, boat turn throughout) and pixel change ~950-12400 px>4 per frame. First truly still frame is F440 (F439->440 and onward max diff 2, px>4 = 0).",
+  "hold_pair": "F365->F366 luma mean 0.026, max 95, 952 px>4 -- all on the two boat drawings (slow turn), nothing else changes in curves",
+  "boat_turn_freeze": "houseboat quaternion turns 6.0 deg over F360-444 = 0.072 deg/frame; frozen 17 frames = ~1.2 deg (est. ~2-3 px at the boat tips over 0.57 s, ~0.15 px/frame). Phase-correlation shift F365 vs F382 on both boat crops = (0,0) px. Judged not visible as a stall, but it IS a frozen motion, not a still.",
+  "md5_F365_gray": "5afbf8acdf02547308c75d6b8075980e"
+ },
+ "options": {
+  "B_recommended": "hold F365 +17, voice insert at local sample 620800 (F389 start). Window 23 f, lag mean <=0.70, freezes only a ~0.15 px/frame boat turn; no fade frozen.",
+  "A_truly_still": "hold F440 +17 (truly still, md5 gray 8e98ec16fa1d66394b5973d7dcddc5d8), voice insert at local sample 651200 (F408 start, 13.567 s, floor -75 dB, 23 ms before B059 onset). Window output F425-F440 (16 f) DURING 'We could describe these' with picture 17 f ahead: lag mean 0.58-2.02, max 168, 11.8k-44.6k px>4 (ID labels/drawings already gone ~0.5 s early relative to 'these boats'). Rejected: 3x larger error and it falls on speech.",
+  "C_scene_retime": "proper source fix: in the scene insert 17 frames after F365 where all fades/axes hold but the boat turn keeps going (time-stretch the 8 boat rotation curves over F366-F423 by +17), then re-render F366-~F457. Zero frozen motion, zero lag; costs a scene edit + ~92-frame render. Choose if Hadi wants no frozen motion at all."
+ }
+}

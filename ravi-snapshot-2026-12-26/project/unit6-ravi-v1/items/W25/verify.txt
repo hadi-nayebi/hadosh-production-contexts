@@ -1,0 +1,38 @@
+W25 / U6-25 verify  (word "both" F1247; envelope 0@1241 full@1247 hold..1253 0@1261; mode amber peak 0.60)
+  Shaft | runabout     color[0] added: first>0 F1242, full F1247 (word F1247, +0), last>0 F1260, max +0.553 | before@P 0.202 after@P 0.755
+  Shaft | runabout     color[1] added: first>0 F1242, full F1247 (word F1247, +0), last>0 F1260, max +0.313 | before@P 0.727 after@P 1.040
+  Shaft | runabout     color[2] added: first>0 F1242, full F1247 (word F1247, +0), last>0 F1260, max +0.075 | before@P 0.647 after@P 0.722
+  Head | runabout      color[0] added: first>0 F1242, full F1247 (word F1247, +0), last>0 F1260, max +0.553 | before@P 0.202 after@P 0.755
+  Head | runabout      color[1] added: first>0 F1242, full F1247 (word F1247, +0), last>0 F1260, max +0.313 | before@P 0.727 after@P 1.040
+  Head | runabout      color[2] added: first>0 F1242, full F1247 (word F1247, +0), last>0 F1260, max +0.075 | before@P 0.647 after@P 0.722
+  Pin | runabout       color[0] added: first>0 F1242, full F1247 (word F1247, +0), last>0 F1260, max +0.553 | before@P 0.202 after@P 0.755
+  Pin | runabout       color[1] added: first>0 F1242, full F1247 (word F1247, +0), last>0 F1260, max +0.313 | before@P 0.727 after@P 1.040
+  Pin | runabout       color[2] added: first>0 F1242, full F1247 (word F1247, +0), last>0 F1260, max +0.075 | before@P 0.647 after@P 0.722
+  Nucleus | runabout   color[0] added: first>0 F1242, full F1247 (word F1247, +0), last>0 F1260, max +0.553 | before@P 0.681 after@P 1.234
+  Nucleus | runabout   color[1] added: first>0 F1242, full F1247 (word F1247, +0), last>0 F1260, max +0.313 | before@P 0.891 after@P 1.204
+  Nucleus | runabout   color[2] added: first>0 F1242, full F1247 (word F1247, +0), last>0 F1260, max +0.075 | before@P 0.859 after@P 0.934
+  Shaft | houseboat    color[0] added: first>0 F1242, full F1247 (word F1247, +0), last>0 F1260, max +0.553 | before@P 0.188 after@P 0.741
+  Shaft | houseboat    color[1] added: first>0 F1242, full F1247 (word F1247, +0), last>0 F1260, max +0.313 | before@P 0.753 after@P 1.066
+  Shaft | houseboat    color[2] added: first>0 F1242, full F1247 (word F1247, +0), last>0 F1260, max +0.075 | before@P 0.604 after@P 0.679
+  Head | houseboat     color[0] added: first>0 F1242, full F1247 (word F1247, +0), last>0 F1260, max +0.553 | before@P 0.188 after@P 0.741
+  Head | houseboat     color[1] added: first>0 F1242, full F1247 (word F1247, +0), last>0 F1260, max +0.313 | before@P 0.753 after@P 1.066
+  Head | houseboat     color[2] added: first>0 F1242, full F1247 (word F1247, +0), last>0 F1260, max +0.075 | before@P 0.604 after@P 0.679
+  Pin | houseboat      color[0] added: first>0 F1242, full F1247 (word F1247, +0), last>0 F1260, max +0.553 | before@P 0.188 after@P 0.741
+  Pin | houseboat      color[1] added: first>0 F1242, full F1247 (word F1247, +0), last>0 F1260, max +0.313 | before@P 0.753 after@P 1.066
+  Pin | houseboat      color[2] added: first>0 F1242, full F1247 (word F1247, +0), last>0 F1260, max +0.075 | before@P 0.604 after@P 0.679
+  Nucleus | houseboat  color[0] added: first>0 F1242, full F1247 (word F1247, +0), last>0 F1260, max +0.553 | before@P 0.675 after@P 1.228
+  Nucleus | houseboat  color[1] added: first>0 F1242, full F1247 (word F1247, +0), last>0 F1260, max +0.313 | before@P 0.901 after@P 1.214
+  Nucleus | houseboat  color[2] added: first>0 F1242, full F1247 (word F1247, +0), last>0 F1260, max +0.075 | before@P 0.842 after@P 0.917
+  alpha/scale/location/rotation untouched on all 8 objects (no blink, no size change): True
+  all_curves_signature(skip=8 targets) before cc7c03aaf12c7438 after cc7c03aaf12c7438 identical=True
+Target check: "cruise ship" label's pointer ('Voyage pointer', screen 709,235 -> ~822,234) ends on the runabout arrow's pin (841,239 at F1247);
+  houseboat pin at 929,199. The liner drawing has no arrow of its own, so the cruise-ship arrow = runabout. Yacht (third teal arrow, 881,287) left alone.
+Existing motion in F1235-1265: runabout alpha breathes 0.877->0.998->0.979 (untouched; glow is RGB-only, adds on top); tiny scale/rot drift (<1e-4) untouched.
+Contrast (rendered F1247, pixels that change, sRGB rel. luminance; background median 0.0139 from dark patch y170-200 x720-800):
+  rest  median 0.521 -> 8.93:1 vs bg (p90 11.57:1)
+  peak  median 0.809 -> 13.44:1 vs bg (p90 15.61:1)  >=3:1 PASS, brighter than rest PASS
+  F1253 (hold) median 0.815; F1261 (end) median 0.522 = back to rest.
+Colour: amber (u6lib.add_glow, peak 0.60 = Units 2/3/5 standard) turns teal into a pale warm lime-yellow, brighter and clean, not muddier.
+  Tested own-hue brightening toward warm white (alt_warmwhite_f1247.png): greyer, loses saturation -> rejected. Same colour on both arrows (both teal base).
+Eye-check at 640 px: proof_sheet_640.png (rest, F1241, F1247, F1253, F1261, warm-white alt) - the pair is obvious at F1247/F1253.
+PNGs: png/rest_f1247_before.png, png/f1241.png, png/f1247.png, png/f1253.png, png/f1261.png, png/alt_warmwhite_f1247.png

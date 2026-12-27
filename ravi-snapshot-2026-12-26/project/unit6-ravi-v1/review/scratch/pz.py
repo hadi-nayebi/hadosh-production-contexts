@@ -1,0 +1,10 @@
+import numpy as np
+exec(open('fm.py').read().split('res={}')[0])
+d=lambda a,b: float(np.abs(a-b).mean())
+print('hold consecutive out 364..384:',[round(d(V(o),V(o+1)),3) for o in range(364,384)])
+print('lag vs ideal (out o shows orig 365 while ideal orig o):',[(o,round(d(V(o),C(o)),3)) for o in range(366,389,3)])
+print('cut seam out 1610..1617 consecutive:',[(o,round(d(V(o),V(o+1)),3)) for o in range(1608,1618)])
+print('c16 normal consecutive 1600..1613:',[round(d(C(f),C(f+1)),3) for f in range(1600,1613)])
+print('c16 1613->1625 direct:',round(d(C(1613),C(1625)),3))
+print('seam out 1626..1636:',[(o,round(d(V(o),V(o+1)),3), float(np.abs(V(o)-V(o+1)).max())) for o in range(1626,1636)])
+print('c16 1610..1630 consecutive max:',[float(np.abs(C(f)-C(f+1)).max()) for f in range(1608,1630)])

@@ -1,0 +1,27 @@
+W32 verify — U6-32 accent on "direction" (clock t0 51.48 s -> round(51.48*30)+1 = F1545). Peak param 3.0 (u6lib.add_glow, AMBER).
+Signature of all other objects: before 73d6bc5aedc3e1da / after 73d6bc5aedc3e1da / fresh copy 73d6bc5aedc3e1da -> IDENTICAL
+Fresh-copy dump identical: True; re-run refused by guard (w32_applied prop).
+Changed channels: [('Step • original • head', 'color[0]'), ('Step • original • head', 'color[1]'), ('Step • original • head', 'color[2]'), ('Step • original • shaft', 'color[0]'), ('Step • original • shaft', 'color[1]'), ('Step • original • shaft', 'color[2]')]
+Changed frames: F1540-F1558 (keys end F1559, before the F1560 limit; F1539 and F1559 equal rest)
+Step • original • shaft color[0]  F1538..F1560 before: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+Step • original • shaft color[0]  F1538..F1560 after : [1.0, 1.461, 2.383, 3.305, 3.766, 3.766, 3.766, 3.42, 2.729, 2.037, 1.346, 1.0]
+Step • original • shaft color[1]  F1538..F1560 before: [0.871, 0.871, 0.871, 0.871, 0.871, 0.871, 0.871, 0.871, 0.871, 0.871, 0.871, 0.871]
+Step • original • shaft color[1]  F1538..F1560 after : [0.871, 1.132, 1.653, 2.174, 2.434, 2.434, 2.434, 2.239, 1.848, 1.457, 1.067, 0.871]
+Step • original • shaft color[2]  F1538..F1560 before: [0.617, 0.617, 0.617, 0.617, 0.617, 0.617, 0.617, 0.617, 0.617, 0.617, 0.617, 0.617]
+Step • original • shaft color[2]  F1538..F1560 after : [0.617, 0.68, 0.805, 0.93, 0.992, 0.992, 0.992, 0.945, 0.852, 0.758, 0.664, 0.617]
+Step • original • shaft color[3]  F1538..F1560 before: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+Step • original • shaft color[3]  F1538..F1560 after : [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+Full envelope reached at F1545 (word F1545, +0), hold to F1551, back to rest F1559.
+Alpha (color[3]) and all transforms unchanged -> no blink; scale untouched -> no grow overshoot.
+Contrast (WCAG, line pixels n=1515 vs median background ring, bg lum 0.0140):
+  F1530 line rgb [254.4, 249.1, 214.4] lum 0.938 contrast 15.4:1, halo box mean 42.2/255
+  F1538 line rgb [254.4, 249.1, 214.4] lum 0.938 contrast 15.4:1, halo box mean 42.2/255
+  F1539 line rgb [254.4, 249.1, 214.4] lum 0.938 contrast 15.4:1, halo box mean 42.2/255
+  F1545 line rgb [254.7, 255.0, 254.3] lum 0.999 contrast 16.4:1, halo box mean 49.5/255
+  F1551 line rgb [254.7, 255.0, 254.3] lum 0.999 contrast 16.4:1, halo box mean 49.5/255
+  F1559 line rgb [254.4, 249.1, 214.4] lum 0.938 contrast 15.4:1, halo box mean 42.2/255
+  F1560 line rgb [254.4, 249.1, 214.4] lum 0.938 contrast 15.4:1, halo box mean 42.2/255
+  REST (Cut16 F1545) line rgb [254.4, 249.1, 214.4] lum 0.938 contrast 15.4:1, halo 42.2
+Peak never less visible than rest: line lum and halo both higher at F1545. F1530 after vs Cut16 max pixel diff 0; F1539, F1559, F1560 after vs Cut16 renders: max pixel diff 0 (rest restored exactly; F1560 vs F1530 differs only because the scene itself moves).
+Peak tests: 0.6 -> line 254/255/225 halo +1.9 (invisible at 640 px, rejected); 1.5 -> halo +4.2 (faint); 3.0 -> line pure white, halo +7.3 (visible at 640 px: view640_rest_vs_peak3.png). Line is already cream (1,0.87,0.62 linear), so amber can only lift B/G to white and feed the halo; R>1 drives bloom.
+PNGs: png_after/f1539 (P-6), f1545 (P), f1551 (P+6), f1559 (P+14), f1530 (rest), png_before/ (Cut16); compare_F1545_rest_vs_peak.png, peaks_rest_0.6_1.5_3.0.png (panels: rest, 0.6, 1.5, 3.0), proof_grid_rest_P-6_P_P+6_P+14.png, view640_rest_vs_peak3.png.

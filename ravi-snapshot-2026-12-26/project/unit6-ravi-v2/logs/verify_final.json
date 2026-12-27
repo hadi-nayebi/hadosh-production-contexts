@@ -1,0 +1,221 @@
+{
+ "frame_start": 1,
+ "frame_end": 2346,
+ "fps": 30,
+ "res": [
+  1280,
+  720
+ ],
+ "objects": 501,
+ "camera": "Camera \u2022 continuous",
+ "boat_turn_min_step_rad_356_395": 0.0006905339541845024,
+ "cam_swing_peak_deg": 1.295,
+ "axis_alpha": {
+  "554": 0.46,
+  "560": 0.9,
+  "574": 0.36,
+  "578": 0.36,
+  "600": 0.236,
+  "627": 0.0,
+  "640": 0.0
+ },
+ "labels": {
+  "ID houseboat": {
+   "frame": 300,
+   "body": "houseboat",
+   "asc_px": 18.7,
+   "cap_px": 18.0,
+   "bbox": [
+    285.7,
+    559.5,
+    414.3,
+    578.5
+   ],
+   "in_title_safe": true
+  },
+  "ID cutter": {
+   "frame": 300,
+   "body": "cutter",
+   "asc_px": 19.0,
+   "cap_px": 18.2,
+   "bbox": [
+    946.5,
+    561.5,
+    1019.5,
+    576.5
+   ],
+   "in_title_safe": true
+  },
+  "Follow houseboat": {
+   "frame": 1100,
+   "body": "houseboat",
+   "asc_px": 17.9,
+   "cap_px": 17.2,
+   "bbox": [
+    1017.2,
+    193.8,
+    1155.0,
+    214.2
+   ],
+   "in_title_safe": true
+  },
+  "Follow cutter": {
+   "frame": 1100,
+   "body": "cutter",
+   "asc_px": 20.6,
+   "cap_px": 19.8,
+   "bbox": [
+    1124.1,
+    454.6,
+    1205.9,
+    471.4
+   ],
+   "in_title_safe": true
+  },
+  "Voyage": {
+   "frame": 1310,
+   "body": "cruise ship",
+   "asc_px": 18.8,
+   "cap_px": 18.0,
+   "bbox": [
+    543.6,
+    256.1,
+    696.4,
+    283.9
+   ],
+   "in_title_safe": true
+  },
+  "Use 0": {
+   "frame": 1130,
+   "body": "transport",
+   "asc_px": 23.4,
+   "cap_px": 22.5,
+   "bbox": [
+    116.2,
+    214.9,
+    265.8,
+    241.1
+   ],
+   "in_title_safe": true
+  },
+  "Use 1": {
+   "frame": 1200,
+   "body": "sport",
+   "asc_px": 24.5,
+   "cap_px": 23.5,
+   "bbox": [
+    156.5,
+    481.7,
+    233.6,
+    506.3
+   ],
+   "in_title_safe": true
+  },
+  "Use 2": {
+   "frame": 1250,
+   "body": "patrol",
+   "asc_px": 21.1,
+   "cap_px": 20.3,
+   "bbox": [
+    1052.5,
+    520.9,
+    1139.5,
+    549.1
+   ],
+   "in_title_safe": true
+  },
+  "Use 3": {
+   "frame": 1330,
+   "body": "staying aboard",
+   "asc_px": 26.4,
+   "cap_px": 25.3,
+   "bbox": [
+    998.5,
+    268.9,
+    1216.5,
+    298.4
+   ],
+   "in_title_safe": false
+  },
+  "Destination": {
+   "frame": 1500,
+   "body": "houseboat",
+   "asc_px": 28.8,
+   "cap_px": 27.6,
+   "bbox": [
+    1032.5,
+    193.5,
+    1175.5,
+    214.6
+   ],
+   "in_title_safe": true
+  },
+  "Boatness": {
+   "frame": 1850,
+   "body": "boatness",
+   "asc_px": 31.3,
+   "cap_px": 30.0,
+   "bbox": [
+    1013.5,
+    620.0,
+    1210.0,
+    654.0
+   ],
+   "in_title_safe": true
+  },
+  "Common origin": {
+   "frame": 1860,
+   "body": "common origin",
+   "asc_px": 31.9,
+   "cap_px": 30.6,
+   "bbox": [
+    71.4,
+    620.0,
+    423.6,
+    664.8
+   ],
+   "in_title_safe": true
+  },
+  "House": {
+   "frame": 2000,
+   "body": "house",
+   "asc_px": 40.3,
+   "cap_px": 38.7,
+   "bbox": [
+    309.8,
+    87.6,
+    462.8,
+    127.6
+   ],
+   "in_title_safe": true
+  },
+  "Drum 1 engraved 00 size": {
+   "frame": 300,
+   "body": "SIZE",
+   "asc_px": 16.7,
+   "cap_px": 16.0,
+   "bbox": [
+    304.7,
+    77.6,
+    357.7,
+    94.3
+   ],
+   "in_title_safe": true
+  },
+  "Drum 2 engraved 10 capacity": {
+   "frame": 1100,
+   "body": "CAPACITY",
+   "asc_px": 16.3,
+   "cap_px": 15.6,
+   "bbox": [
+    592.0,
+    76.7,
+    687.7,
+    89.5
+   ],
+   "in_title_safe": true
+  }
+ },
+ "saved": "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/work/project/unit-06/Direction-06-Ravi-v2.blend",
+ "saved_bytes": 8815190
+}

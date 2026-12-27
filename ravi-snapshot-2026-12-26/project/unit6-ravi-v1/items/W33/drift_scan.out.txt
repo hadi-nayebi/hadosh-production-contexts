@@ -1,0 +1,35 @@
+OBJ Distant | hearth type MESH alpha@ {1560: 0.0, 1584: 0.0, 1595: 0.0, 1606: 0.0, 1617: 0.0, 1627: 0.0} hide_render False
+    location[0] 3.76978 -> 3.76883  max step 1.43e-05
+    location[1] 2.25615 -> 2.29474  max step 0.000576
+    location[2] 1.17231 -> 1.24571  max step 0.0011
+OBJ Distant | hearth | heart type MESH alpha@ {1560: 0.0, 1584: 0.0, 1595: 0.0, 1606: 0.0, 1617: 0.0, 1627: 0.0} hide_render False
+    location[0] 3.76939 -> 3.76833  max step 1.6e-05
+    location[1] 2.25475 -> 2.29295  max step 0.00057
+    location[2] 1.17104 -> 1.24410  max step 0.00109
+OBJ houseboat | detail type CURVE alpha@ {1560: 1.0, 1584: 1.0, 1595: 1.0, 1606: 1.0, 1617: 1.0, 1627: 1.0} hide_render False
+    rotation_quaternion[0] 0.47814 -> 0.47574  max step 4.26e-05
+    rotation_quaternion[1] 0.28971 -> 0.25471  max step 0.000727
+    rotation_quaternion[2] -0.04723 -> -0.06726  max step 0.00042
+    rotation_quaternion[3] -0.82778 -> -0.83921  max step 0.000254
+OBJ houseboat | gold type CURVE alpha@ {1560: 1.0, 1584: 1.0, 1595: 1.0, 1606: 1.0, 1617: 1.0, 1627: 1.0} hide_render False
+    rotation_quaternion[0] 0.47814 -> 0.47574  max step 4.26e-05
+    rotation_quaternion[1] 0.28971 -> 0.25471  max step 0.000727
+    rotation_quaternion[2] -0.04723 -> -0.06726  max step 0.00042
+    rotation_quaternion[3] -0.82778 -> -0.83921  max step 0.000254
+OBJ houseboat | line type CURVE alpha@ {1560: 1.0, 1584: 1.0, 1595: 1.0, 1606: 1.0, 1617: 1.0, 1627: 1.0} hide_render False
+    rotation_quaternion[0] 0.47814 -> 0.47574  max step 4.26e-05
+    rotation_quaternion[1] 0.28971 -> 0.25471  max step 0.000727
+    rotation_quaternion[2] -0.04723 -> -0.06726  max step 0.00042
+    rotation_quaternion[3] -0.82778 -> -0.83921  max step 0.000254
+OBJ houseboat | rim type CURVE alpha@ {1560: 1.0, 1584: 1.0, 1595: 1.0, 1606: 1.0, 1617: 1.0, 1627: 1.0} hide_render False
+    rotation_quaternion[0] 0.47814 -> 0.47574  max step 4.26e-05
+    rotation_quaternion[1] 0.28971 -> 0.25471  max step 0.000727
+    rotation_quaternion[2] -0.04723 -> -0.06726  max step 0.00042
+    rotation_quaternion[3] -0.82778 -> -0.83921  max step 0.000254
+CAM Camera • continuous
+KEYS Distant | hearth location 0 6 [(1627, 'CONSTANT'), (1646, 'LINEAR'), (1647, 'LINEAR')]
+KEYS Distant | hearth | heart location 0 7 [(1627, 'CONSTANT'), (1645, 'CONSTANT'), (1646, 'LINEAR')]
+KEYS houseboat | detail location 0 6 [(1645, 'CONSTANT'), (1646, 'LINEAR'), (1647, 'LINEAR')]
+KEYS houseboat | gold location 0 6 [(1645, 'CONSTANT'), (1646, 'LINEAR'), (1647, 'LINEAR')]
+KEYS houseboat | line location 0 6 [(1645, 'CONSTANT'), (1646, 'LINEAR'), (1647, 'LINEAR')]
+KEYS houseboat | rim location 0 6 [(1645, 'CONSTANT'), (1646, 'LINEAR'), (1647, 'LINEAR')]

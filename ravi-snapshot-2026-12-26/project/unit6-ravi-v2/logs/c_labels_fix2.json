@@ -1,0 +1,60 @@
+{
+ "ID houseboat": {
+  "measured": 20.8,
+  "target": 20.0,
+  "k": 0.9615
+ },
+ "ID cutter": {
+  "measured": 19.8,
+  "target": 20.0,
+  "k": 1.0101
+ },
+ "Follow houseboat": {
+  "measured": 23.3,
+  "target": 20.0,
+  "k": 0.8584
+ },
+ "Follow cutter": {
+  "measured": 20.5,
+  "target": 20.0,
+  "k": 0.9756
+ },
+ "Voyage": {
+  "measured": 23.5,
+  "target": 20.0,
+  "k": 0.8511
+ },
+ "Destination": {
+  "measured": 20.8,
+  "target": 20.0,
+  "k": 0.9615
+ },
+ "Use 0": {
+  "measured": 20.8,
+  "target": 20.0,
+  "k": 0.9615
+ },
+ "Use 1": {
+  "measured": 18.7,
+  "target": 20.0,
+  "k": 1.0695
+ },
+ "Use 2": {
+  "measured": 21.2,
+  "target": 20.0,
+  "k": 0.9434
+ },
+ "Use 3": {
+  "measured": 18.5,
+  "target": 20.0,
+  "k": 1.0811
+ },
+ "Common origin": {
+  "measured": 34.7,
+  "target": 33.4,
+  "k": 0.9625
+ },
+ "drum_k": 0.9816,
+ "others_unchanged": true,
+ "edit_s": 3.4
+}

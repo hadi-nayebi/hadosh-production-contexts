@@ -1,0 +1,24 @@
+{
+ "item": "U6-33",
+ "drop_after_frame": 1613,
+ "add": -11,
+ "meaning": "Unit 6 local frames F1614..F1624 (11 frames, 53.7667-54.1333 s) are removed; old F1625+ becomes F1614+ (all later picture -11)",
+ "voice_cut_sample_local": 2580800,
+ "voice_cut_time_local_s": 53.76667,
+ "voice_cut_sample_film": 23752000,
+ "voice_cut_len_samples": 17600,
+ "voice_cut_end_sample_local": 2598400,
+ "voice_cut_content": "room-tone silence inside the gap: rms -76.0 dBFS, peak -63.7 / -62.9 dBFS (L/R); floor of the whole pause 52.9-54.1 s is rms -75.3, peak -61.9 dBFS",
+ "music": "untouched (continuous run, only voice and picture move); unit becomes 11 frames shorter",
+ "gap": {"take_a": "Where does that direction come from?", "speech_off_s": 52.45, "take_b": "Let's take a copy", "speech_on_s": 54.39, "old_gap_s": 1.94, "new_gap_s": 1.573, "target": "rhetorical question ~1.6 s"},
+ "picture_voice_offset_window": "none: the voice cut starts at exactly the picture cut (1613*1600 = 2580800 = 53.76667 s) and has exactly the dropped length, so before it nothing moves and from it on picture and voice both move -11 frames together",
+ "lag_error": {"frames": 0, "samples": 0},
+ "proof": {
+  "voice": "speech tail of 'from?' decays below -60 dBFS rms by 52.47 s and reaches the -73..-77 dBFS floor by ~52.80 s; first 1 ms peak above -60 dBFS after the cut is at 54.197 s (breath before 'Let's'), 64 ms after the cut ends at 54.1333 s; 'Let's' rises from 54.39 s. No word or breath is touched.",
+  "blend_curves": "Cut 16 scene (Direction-06-Cut16-orig.blend), all 5400 fcurves evaluated F1556-F1641: every step F1557..F1627 changes exactly the same 22 channels and nothing else: 'Distant | hearth' + '| heart' location (alpha 0 the whole time -> invisible) and the 4 'houseboat' curves' rotation_quaternion (visible, alpha 1). F1627->F1628 hearth colour switch (still alpha 0) then its fade from F1628; F1629->F1630 travel/copy starts (67 channels). Glow accent envelope F1539-1559 is before the cut.",
+  "not_truly_still": "There is NO truly still frame anywhere in F1504-1646: the houseboat turns continuously F1401-F1699 (11.1 deg over F1504-F1646, decelerating). This is the 'sub-pixel drift' of the inventory. Measured by projecting every houseboat vertex through the camera: at H=1613 it moves 0.058 px/frame max (0.025 mean); dropping 11 frames makes a single step of 0.57 px max (0.26 px mean, 0.52 deg). Later H = smaller step (H=1584: 1.04 px; H=1617: 0.52 px), so H=1613 was chosen as late as the voice margin allows.",
+  "yuv_cut16": "Cut 16 MP4 (1280x720 yuv420p, 30/1, start 0) luma, local F = film index 13232+F-1: consecutive F1613->F1614 max 118, 413 px >4, 66 px >16 (antialiased edge of the turning boat, x 1018-1241, y 261-379); the new join F1613->F1625 max 131, 2299 px >4, 924 px >16, all in the same boat region; rest of frame unchanged.",
+  "verdict": "Sub-pixel jump (0.57 px) at the join; expected not visible by eye but it is not a truly still drop. FLAG for coordinator."
+ },
+ "alternative_if_flag_not_accepted": "Exact fix (scene edit + re-render, outside this analysis-only item): after the frame drop, re-time the 4 houseboat rotation curves over e.g. F1504..F1635 (new numbering) so the 0.52 deg is spread across the hold (~8% faster turn, invisible), then re-render that span; no join step at all."
+}

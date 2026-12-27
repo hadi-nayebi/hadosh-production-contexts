@@ -1,0 +1,24 @@
+W22 / U6-22 "sport" use arc + label — verify (Unit 6 local frames, 30 fps, Cut 16 numbering)
+
+Group found by scanning every object for keys changing in F1095-1135 (find_group*.py):
+  shifted: 'Use 1' (label "sport") + 'Arc 1 0'..'Arc 1 11' (12 arc segments). All keyed only F1105-1124 (entrance) and F1316-1338 (exit).
+  NOT shifted (checked, they already land on "sport" F1132):
+    'kayak | line/gold/detail/rim' (sport boat drawing) fades F1104-1131, full F1131 (-1 vs word).
+    Sport-boat arrows (canoe/kayak/speedboat Head/Shaft/Pin/Nucleus) brighten F1085-1177, alpha + scale peak F1131.
+Word: "sport" t0 -> F1132 (clock.json B061). "for" F1128, "or" F1147, "patrol." F1153.
+
+Before -> after ('Use 1' alpha):  first >0  F1105 -> F1113 ; full 1.0  F1124 -> F1132 (= word, ±0).
+'Arc 1 *' alpha: 0 -> 0.79 over F1105-1124 -> F1113-1132 (same curve, +8). Scale 0 -> 0.0010717 step at first alpha frame, unchanged size.
+Exact check: every channel of all 13 objects equals old(f-8) on F1112-1132, holds the old F1104 value (hidden, scale 0, alpha 0) on F1104-1111, identical elsewhere. Mismatches: 0.
+Exit F1310-1345: identical before/after on all 13 objects.
+No blink: entrance alpha monotone non-decreasing F1104-1310. No overshoot: max alpha 1.0/0.79 and max scale 0.0010717 same as before.
+all_curves_signature(skip=13 objects): before 8b50a8367afb2b7b... == after (identical). Use 2, Arc 2 0, kayak | line, Head | canoe dumps identical.
+
+Collision with "patrol" group (Use 2 + Arc 2 *, F1130-1149 full, unchanged; cutter drawing F1137-1163):
+  old gap: sport full F1124, patrol starts F1130 (5 frames apart). New: 3 frames of overlap F1130-1132 where patrol is at 0.4-9 % while sport finishes its last 3 %.
+  F1132 frame is pixel-identical to the old F1132 (max diff 0) - nothing new on screen at the word. Labels are on opposite sides (sport left, patrol right), no spatial overlap.
+First appearance: F1112 -> F1113 in the label region max change 15/255 (alpha 0.006 start of fade); no single-frame pop.
+
+PNG proof (unit-05 light renderer):
+  png_before/f1124.png (old: sport full), png_after/f1124.png (new: ~65 %), png_after/f1132.png (new: full on "sport"), png_after/f1140.png, png_after/f1112.png, f1113.png
+  proof_grid.png = [old 1124 | new 1124 / new 1132 | new 1140], 1280 px wide.

@@ -1,0 +1,19 @@
+Ravi v1 changes (Dec 23, 2026; for Hadi's review, not published)
+Unit 6 · Ravi v1: 2,346 frames (78.2 s), +6 frames from the two pause edits. Movie: unit6-ravi-v1/deliver/Unit-06-Ravi-v1.mp4 (music Option B); comparison file Unit-06-Ravi-v1-musicA-compare.mp4 (Cut 16 score).
+Applied, all 13 "apply on upgrade" items, each one done by its own timed worker. Every visual fix lands on its word (±0 frames):
+- U6-04 ID labels "houseboat"/"cutter": grow from a 3% dot to full on F62/F81 with the Unit 1 three bounces; leaders stay attached and fade with the label.
+- U6-07 role labels "a home"/"patrol": the same grow and bounces, full on F233/F278.
+- U6-09 pause after "axes?": 1.04 s to 1.61 s (hold F365 for 17 frames, voice moved only).
+- U6-11 amber glow on the drum brass on "properties." F461.
+- U6-20 amber glow on the 13 arrowheads on "directions." F988 (the hearth is off screen there).
+- U6-21 "transport" label and arc +14 frames, full on "goods." F1070.
+- U6-22 "sport" label and arc +8 frames, full on "sport" F1132.
+- U6-25 glow on the cruise-ship and houseboat arrows on "both" F1247.
+- U6-32 step arrow flares white on "direction" F1545.
+- U6-33 pause after "come from?": 1.95 s to 1.57 s (11 frames of room tone cut).
+- U6-37 "house" label grows from a dot to full on "house." F1921 with three bounces.
+- U6-38 glow on the house label and house arrow on "live" F2023.
+- U6-41 average glint moved −10 frames, peak on "average." F2286.
+Music, Option B (Ravi's recommendation, still Hadi's call): the clean recording continues sample-exactly from Unit 5's end. Ducking is raised 1.6 dB to Units 3–5 levels, there's no fade-in (the 5→6 dip is gone), and the fade-out ends on the last frame. The chimes and ticks are absent.
+Not changed, left as Hadi's calls (full-context questions in deliver/HADI-QUESTIONS.md): U6-14 the 2.51 s pause, U6-27 the camera swing, U6-35 the "common origin" label, the music option and the chimes.
+QA: all checks pass. Spelling identical; 0 blinks; frames outside the edits match Cut 16; 5→6 join and film end clean; music never ≥1 s below −55 dB under voice; −14.7 LUFS; voice sample-identical apart from the two pause edits; scene re-timed to 2,346 frames to match the movie.

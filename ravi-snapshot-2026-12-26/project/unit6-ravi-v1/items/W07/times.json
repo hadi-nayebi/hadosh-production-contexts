@@ -1,0 +1,2 @@
+{"start": "2026-12-23T12:20:57Z", "edit_s": 100, "verify_s": 90, "render_s": 25, "total_s": 300,
+ "notes": "wall clock 12:20:57-12:26 shared with W37 (both items worked side by side; reading BRIEF/W04 ~60 s counted in W07 edit). edit = scene dump + apply.py (one call to W04 grow_label per label). verify = 2 curve runs (1st run's metric had a stale-camera px bug, fixed in verify.py; result PASS both times). render = 13 new + 4 Cut 16 PNGs + sheets. Estimate 8 min; done in ~5."}

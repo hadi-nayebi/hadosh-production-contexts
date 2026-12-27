@@ -1,0 +1,182 @@
+{
+ "objects": [
+  "cutter | detail",
+  "cutter | gold",
+  "cutter | line",
+  "cutter | rim",
+  "houseboat | detail",
+  "houseboat | gold",
+  "houseboat | line",
+  "houseboat | rim"
+ ],
+ "window": [
+  325,
+  422
+ ],
+ "max_change": [
+  [
+   "cutter | detail",
+   0,
+   0.000859
+  ],
+  [
+   "cutter | detail",
+   1,
+   0.001223
+  ],
+  [
+   "cutter | detail",
+   2,
+   0.001578
+  ],
+  [
+   "cutter | detail",
+   3,
+   0.004276
+  ],
+  [
+   "cutter | gold",
+   0,
+   0.000859
+  ],
+  [
+   "cutter | gold",
+   1,
+   0.001223
+  ],
+  [
+   "cutter | gold",
+   2,
+   0.001578
+  ],
+  [
+   "cutter | gold",
+   3,
+   0.004276
+  ],
+  [
+   "cutter | line",
+   0,
+   0.000859
+  ],
+  [
+   "cutter | line",
+   1,
+   0.001223
+  ],
+  [
+   "cutter | line",
+   2,
+   0.001578
+  ],
+  [
+   "cutter | line",
+   3,
+   0.004276
+  ],
+  [
+   "cutter | rim",
+   0,
+   0.000859
+  ],
+  [
+   "cutter | rim",
+   1,
+   0.001223
+  ],
+  [
+   "cutter | rim",
+   2,
+   0.001578
+  ],
+  [
+   "cutter | rim",
+   3,
+   0.004276
+  ],
+  [
+   "houseboat | detail",
+   0,
+   0.000359
+  ],
+  [
+   "houseboat | detail",
+   1,
+   0.00012
+  ],
+  [
+   "houseboat | detail",
+   2,
+   0.00176
+  ],
+  [
+   "houseboat | detail",
+   3,
+   0.00444
+  ],
+  [
+   "houseboat | gold",
+   0,
+   0.000359
+  ],
+  [
+   "houseboat | gold",
+   1,
+   0.00012
+  ],
+  [
+   "houseboat | gold",
+   2,
+   0.00176
+  ],
+  [
+   "houseboat | gold",
+   3,
+   0.00444
+  ],
+  [
+   "houseboat | line",
+   0,
+   0.000359
+  ],
+  [
+   "houseboat | line",
+   1,
+   0.00012
+  ],
+  [
+   "houseboat | line",
+   2,
+   0.00176
+  ],
+  [
+   "houseboat | line",
+   3,
+   0.00444
+  ],
+  [
+   "houseboat | rim",
+   0,
+   0.000359
+  ],
+  [
+   "houseboat | rim",
+   1,
+   0.00012
+  ],
+  [
+   "houseboat | rim",
+   2,
+   0.00176
+  ],
+  [
+   "houseboat | rim",
+   3,
+   0.00444
+  ]
+ ],
+ "min_step": 0.00012916326522827148,
+ "max_step": 0.00015622377395629883,
+ "frozen_frames": 0,
+ "edit_s": 0.38
+}

@@ -1,0 +1,20 @@
+Section Zero · Unit 6 · Visual Inventory (Cut 16)
+Unit 6 "Three at a time" (beats B057-B065 incl. B059.1), as published in Cut 16: 2,340 frames at 30 fps (1:18.0), film 7:21.07-8:39.07. Scene work/cut16/unit-06/Direction-06.blend. Read-only research; nothing changed, built or published. Frame numbers are Unit 6 local frames (F1 = film frame 13233).
+Summary
+44 inventory rows covering 473 animated objects (5,316 animated F-curves of 5,400 scanned) in about 40 families, plus pauses, music and sign. Keep 27 / Keep but adjust 17 / Remove 0.
+Of the 17 adjusts: 13 apply on upgrade (match Hadi's accepted patterns) and 4 Hadi's call.
+Completeness 95 %: every animated family has a row; 1,204 changed frames (frame-diff of the Cut 16 film) all fall inside a row; every still over 2 s is listed. Not done: storyboard/build notes read only via the unit README and approved.json; text sizes measured on sample frames, not every label.
+Scans (same curve_scans.py as Units 3/5; proof re-run on Unit 2 v1: it catches the canoe blink F1101-1105, 3 blink channels, 6 exit drifts): 0 blinks, 0 effective blinks in Unit 6. 120 overshoot flags and 77 exit-drift flags, all explained: head/shaft location paths inside camera moves and regroups (sub-0.01-unit curls, not landings), travel-pin/traveller scale growth in transit (intended), and exit-drift flags are objects moving while fading out under camera moves. No visible pop, blink or drift.
+Music: the Unit 6 score is the clean recording (68.22-146.22 s) with volume curve plus baked-in chime tones (7 sine chimes, 4 ticks - measured below), a baked fade-in and fade-out, and ducking 1.6 dB lower than Units 3-5. The clean-music plan (recording 162.206-240.206 s, seamless from Unit 5) removes the 5->6 dip, the silent ending, the fades and the chimes in one re-cut. Whether the chimes come back as separate effects is Hadi's call.
+Sign: no workshop in Unit 6, so no sign is expected or missing.
+Inventory
+
+Pauses vs the researched table
+
+Pauses inside takes cannot be moved without cutting words: 3.07 s after "houseboat." in B062 (covers the camera swing, intentional), 1.71 s after "cluster." in B065, 1.13 s after "board.", 1.12 s after "patrol.", others 0.75-1.07 s. Net if both overnight pause changes are applied: +6 frames to Unit 6 (and to the film).
+Music: what is in u6-score.wav besides the recording
+Method: envelope fit against clean-music/src/workshop-score.f32.wav at offset 68.22 s (correlation 0.996), knots every 400 samples; residual = score minus volume-scaled recording. Null -65.8 dB overall, but seconds 24-28, 57, 60, 64, 75 sit at about -55 dB. Finer knots (96, 24 samples) barely improve it (-66.1, -67.7 dB), residual correlation with the recording is ~0, with the shutter ~0, with the voice ~0, and no lag correlation: it is not fast gain steps, not a shutter, not voice leak. It is added tones.
+
+Each chime is a near-pure sine (one harmonic about -11 dB) with exponential decay over ~0.5-0.9 s, stereo-correlated 0.95-1.00. They are sound effects embedded in the music file - the structure Hadi rejected for the shutter (Dec 23, 04:50), and the film rule is no sound effects except the camera shutter. Hadi's call: (A) clean bed only, chimes gone; (B) chimes rebuilt as their own effects track on the same picture moments, music clean underneath. Recommendation: A, unless he wants the drum locks to ring - they were never approved as effects.
+Ducking: envelope sits at -26.46 dB under voice / -20.46 dB in gaps, exactly 1.6 dB below Units 3-5 (-24.84 / -18.84). At the seamless 5->6 join that is a 1.6 dB step down. Apply on upgrade: raise to the Units 3-5 levels (volume only).
+Baked fades: fade-in over the first ~2.5 s (envelope -87 dB at 0-0.5 s rising to -26.5 dB by ~2.5 s) causes the 5->6 dip in Cut 16; fade-out over the last ~2 s reaches silence at 77.94 s, so the last 62 frames have no envelope and the film ends music-free. Clean re-cut (plan Option B) fixes both; the fade-out must be authored to end on the last f

@@ -1,0 +1,195 @@
+{
+ "takes": [
+  {
+   "id": "B057",
+   "start": 1,
+   "end": 178,
+   "speech_on": 0.42,
+   "speech_off": 5.35,
+   "dur": 5.9,
+   "gap_after": 0.94,
+   "last_word": "speed."
+  },
+  {
+   "id": "B058",
+   "start": 178,
+   "end": 403,
+   "speech_on": 6.29,
+   "speech_off": 12.79,
+   "dur": 7.5,
+   "gap_after": 1.04,
+   "last_word": "axes?"
+  },
+  {
+   "id": "B059",
+   "start": 403,
+   "end": 601,
+   "speech_on": 13.83,
+   "speech_off": 19.1,
+   "dur": 6.6,
+   "gap_after": 1.29,
+   "last_word": "once."
+  },
+  {
+   "id": "B059.1",
+   "start": 601,
+   "end": 721,
+   "speech_on": 20.39,
+   "speech_off": 21.9,
+   "dur": 4.0,
+   "gap_after": 2.51,
+   "last_word": "three."
+  },
+  {
+   "id": "B060",
+   "start": 721,
+   "end": 1036,
+   "speech_on": 24.41,
+   "speech_off": 33.55,
+   "dur": 10.5,
+   "gap_after": 1.34,
+   "last_word": "directions."
+  },
+  {
+   "id": "B061",
+   "start": 1036,
+   "end": 1321,
+   "speech_on": 34.89,
+   "speech_off": 43.29,
+   "dur": 9.5,
+   "gap_after": 1.14,
+   "last_word": "aboard."
+  },
+  {
+   "id": "B062",
+   "start": 1321,
+   "end": 1621,
+   "speech_on": 44.43,
+   "speech_off": 52.45,
+   "dur": 10.0,
+   "gap_after": 1.95,
+   "last_word": "from?"
+  },
+  {
+   "id": "B063",
+   "start": 1621,
+   "end": 1861,
+   "speech_on": 54.4,
+   "speech_off": 61.18,
+   "dur": 8.0,
+   "gap_after": 1.22,
+   "last_word": "way."
+  },
+  {
+   "id": "B064",
+   "start": 1861,
+   "end": 2071,
+   "speech_on": 62.4,
+   "speech_off": 67.78,
+   "dur": 7.0,
+   "gap_after": 1.6,
+   "last_word": "on."
+  },
+  {
+   "id": "B065",
+   "start": 2071,
+   "end": 2341,
+   "speech_on": 69.38,
+   "speech_off": 76.65,
+   "dur": 9.0,
+   "tail": 1.35
+  }
+ ],
+ "internal": [
+  {
+   "take": "B060",
+   "start": 25.05,
+   "end": 25.8,
+   "dur": 0.75,
+   "local": "0:25.05",
+   "after": "price,",
+   "before": "how"
+  },
+  {
+   "take": "B060",
+   "start": 26.88,
+   "end": 27.66,
+   "dur": 0.78,
+   "local": "0:26.88",
+   "after": "carry,",
+   "before": "the"
+  },
+  {
+   "take": "B060",
+   "start": 29.15,
+   "end": 30.28,
+   "dur": 1.13,
+   "local": "0:29.15",
+   "after": "board.",
+   "before": "Together,"
+  },
+  {
+   "take": "B061",
+   "start": 36.03,
+   "end": 36.97,
+   "dur": 0.94,
+   "local": "0:36.03",
+   "after": "goods.",
+   "before": "Others"
+  },
+  {
+   "take": "B061",
+   "start": 38.92,
+   "end": 40.04,
+   "dur": 1.12,
+   "local": "0:38.92",
+   "after": "patrol.",
+   "before": "A"
+  },
+  {
+   "take": "B062",
+   "start": 45.16,
+   "end": 48.23,
+   "dur": 3.07,
+   "local": "0:45.16",
+   "after": "houseboat.",
+   "before": "That"
+  },
+  {
+   "take": "B063",
+   "start": 57.48,
+   "end": 58.55,
+   "dur": 1.07,
+   "local": "0:57.48",
+   "after": "origin.",
+   "before": "As"
+  },
+  {
+   "take": "B064",
+   "start": 64.48,
+   "end": 65.36,
+   "dur": 0.88,
+   "local": "1:04.48",
+   "after": "house.",
+   "before": "is"
+  },
+  {
+   "take": "B065",
+   "start": 70.53,
+   "end": 71.48,
+   "dur": 0.95,
+   "local": "1:10.53",
+   "after": "closer,",
+   "before": "the"
+  },
+  {
+   "take": "B065",
+   "start": 73.17,
+   "end": 74.88,
+   "dur": 1.71,
+   "local": "1:13.17",
+   "after": "cluster.",
+   "before": "The"
+  }
+ ]
+}

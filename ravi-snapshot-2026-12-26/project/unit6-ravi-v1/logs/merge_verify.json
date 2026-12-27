@@ -1,0 +1,472 @@
+{
+ "missing_in_v1": [],
+ "new_in_v1": [
+  "ID cutter \u2022 leader::location[0]",
+  "ID cutter \u2022 leader::location[1]",
+  "ID cutter \u2022 leader::location[2]",
+  "ID cutter \u2022 leader::rotation_quaternion[0]",
+  "ID cutter \u2022 leader::rotation_quaternion[1]",
+  "ID cutter \u2022 leader::rotation_quaternion[2]",
+  "ID cutter \u2022 leader::rotation_quaternion[3]",
+  "ID cutter::location[0]",
+  "ID cutter::location[1]",
+  "ID cutter::location[2]",
+  "ID houseboat \u2022 leader::location[0]",
+  "ID houseboat \u2022 leader::location[1]",
+  "ID houseboat \u2022 leader::location[2]",
+  "ID houseboat \u2022 leader::rotation_quaternion[0]",
+  "ID houseboat \u2022 leader::rotation_quaternion[1]",
+  "ID houseboat \u2022 leader::rotation_quaternion[2]",
+  "ID houseboat \u2022 leader::rotation_quaternion[3]",
+  "ID houseboat::location[0]",
+  "ID houseboat::location[1]",
+  "ID houseboat::location[2]",
+  "Role cutter::location[0]",
+  "Role cutter::location[1]",
+  "Role cutter::location[2]",
+  "Role houseboat::location[0]",
+  "Role houseboat::location[1]",
+  "Role houseboat::location[2]"
+ ],
+ "untouched_changed_n": 0,
+ "untouched_changed": [],
+ "W04": {
+  "window": [
+   42,
+   109
+  ],
+  "worker_copy": true,
+  "n_mismatch_vs_worker": 0,
+  "mismatch": [],
+  "curves_changed_in_window": 24,
+  "diff_vs_orig_outside_window": [
+   [
+    "ID cutter::color[0]",
+    1,
+    41,
+    41
+   ],
+   [
+    "ID cutter::color[1]",
+    1,
+    41,
+    41
+   ],
+   [
+    "ID cutter::color[2]",
+    1,
+    41,
+    41
+   ],
+   [
+    "ID cutter \u2022 leader::color[0]",
+    1,
+    41,
+    41
+   ],
+   [
+    "ID cutter \u2022 leader::color[1]",
+    1,
+    41,
+    41
+   ],
+   [
+    "ID cutter \u2022 leader::color[2]",
+    1,
+    41,
+    41
+   ],
+   [
+    "ID houseboat::color[0]",
+    1,
+    41,
+    41
+   ],
+   [
+    "ID houseboat::color[1]",
+    1,
+    41,
+    41
+   ],
+   [
+    "ID houseboat::color[2]",
+    1,
+    41,
+    41
+   ],
+   [
+    "ID houseboat \u2022 leader::color[0]",
+    1,
+    41,
+    41
+   ],
+   [
+    "ID houseboat \u2022 leader::color[1]",
+    1,
+    41,
+    41
+   ],
+   [
+    "ID houseboat \u2022 leader::color[2]",
+    1,
+    41,
+    41
+   ]
+  ]
+ },
+ "W07": {
+  "window": [
+   206,
+   306
+  ],
+  "worker_copy": false,
+  "n_mismatch_vs_worker": 0,
+  "mismatch": [],
+  "curves_changed_in_window": 14,
+  "diff_vs_orig_outside_window": [
+   [
+    "Role cutter::color[0]",
+    1,
+    205,
+    205
+   ],
+   [
+    "Role cutter::color[1]",
+    1,
+    205,
+    205
+   ],
+   [
+    "Role cutter::color[2]",
+    1,
+    205,
+    205
+   ],
+   [
+    "Role houseboat::color[0]",
+    1,
+    205,
+    205
+   ],
+   [
+    "Role houseboat::color[1]",
+    1,
+    205,
+    205
+   ],
+   [
+    "Role houseboat::color[2]",
+    1,
+    205,
+    205
+   ]
+  ]
+ },
+ "W21": {
+  "window": [
+   1028,
+   1077
+  ],
+  "worker_copy": true,
+  "n_mismatch_vs_worker": 0,
+  "mismatch": [],
+  "curves_changed_in_window": 67,
+  "diff_vs_orig_outside_window": []
+ },
+ "W22": {
+  "window": [
+   1096,
+   1140
+  ],
+  "worker_copy": true,
+  "n_mismatch_vs_worker": 0,
+  "mismatch": [],
+  "curves_changed_in_window": 67,
+  "diff_vs_orig_outside_window": []
+ },
+ "W11": {
+  "window": [
+   448,
+   482
+  ],
+  "worker_copy": false,
+  "n_mismatch_vs_worker": 0,
+  "mismatch": [],
+  "curves_changed_in_window": 63,
+  "diff_vs_orig_outside_window": []
+ },
+ "W20": {
+  "window": [
+   974,
+   1010
+  ],
+  "worker_copy": true,
+  "n_mismatch_vs_worker": 0,
+  "mismatch": [],
+  "curves_changed_in_window": 39,
+  "diff_vs_orig_outside_window": [
+   [
+    "Head | houseboat::color[0]",
+    1242,
+    1260,
+    19
+   ],
+   [
+    "Head | houseboat::color[1]",
+    1242,
+    1260,
+    19
+   ],
+   [
+    "Head | houseboat::color[2]",
+    1242,
+    1260,
+    19
+   ],
+   [
+    "Head | runabout::color[0]",
+    1242,
+    1260,
+    19
+   ],
+   [
+    "Head | runabout::color[1]",
+    1242,
+    1260,
+    19
+   ],
+   [
+    "Head | runabout::color[2]",
+    1242,
+    1260,
+    19
+   ]
+  ]
+ },
+ "W25": {
+  "window": [
+   1234,
+   1268
+  ],
+  "worker_copy": true,
+  "n_mismatch_vs_worker": 0,
+  "mismatch": [],
+  "curves_changed_in_window": 24,
+  "diff_vs_orig_outside_window": [
+   [
+    "Head | houseboat::color[0]",
+    983,
+    1001,
+    19
+   ],
+   [
+    "Head | houseboat::color[1]",
+    983,
+    1001,
+    19
+   ],
+   [
+    "Head | houseboat::color[2]",
+    983,
+    1001,
+    19
+   ],
+   [
+    "Head | runabout::color[0]",
+    983,
+    1001,
+    19
+   ],
+   [
+    "Head | runabout::color[1]",
+    983,
+    1001,
+    19
+   ],
+   [
+    "Head | runabout::color[2]",
+    983,
+    1001,
+    19
+   ]
+  ]
+ },
+ "W32": {
+  "window": [
+   1532,
+   1566
+  ],
+  "worker_copy": true,
+  "n_mismatch_vs_worker": 0,
+  "mismatch": [],
+  "curves_changed_in_window": 6,
+  "diff_vs_orig_outside_window": []
+ },
+ "W37": {
+  "window": [
+   1904,
+   1949
+  ],
+  "worker_copy": false,
+  "n_mismatch_vs_worker": 0,
+  "mismatch": [],
+  "curves_changed_in_window": 19,
+  "diff_vs_orig_outside_window": [
+   [
+    "House::color[0]",
+    1,
+    2036,
+    1922
+   ],
+   [
+    "House::color[1]",
+    1,
+    2036,
+    1922
+   ],
+   [
+    "House::color[2]",
+    1,
+    2036,
+    1922
+   ],
+   [
+    "Long label::rotation_quaternion[0]",
+    1,
+    1903,
+    1903
+   ],
+   [
+    "Long label::rotation_quaternion[1]",
+    1,
+    1903,
+    1903
+   ],
+   [
+    "Long label::rotation_quaternion[2]",
+    1,
+    1903,
+    1903
+   ],
+   [
+    "Long label::rotation_quaternion[3]",
+    1,
+    1903,
+    1903
+   ],
+   [
+    "Long label::color[0]",
+    1,
+    2036,
+    1922
+   ],
+   [
+    "Long label::color[1]",
+    1,
+    2036,
+    1922
+   ],
+   [
+    "Long label::color[2]",
+    1,
+    2036,
+    1922
+   ]
+  ]
+ },
+ "W38": {
+  "window": [
+   2009,
+   2045
+  ],
+  "worker_copy": true,
+  "n_mismatch_vs_worker": 0,
+  "mismatch": [],
+  "curves_changed_in_window": 18,
+  "diff_vs_orig_outside_window": [
+   [
+    "House::location[0]",
+    1922,
+    1935,
+    13
+   ],
+   [
+    "House::location[1]",
+    1923,
+    1933,
+    7
+   ],
+   [
+    "House::location[2]",
+    1923,
+    1928,
+    6
+   ],
+   [
+    "House::scale[0]",
+    1914,
+    1918,
+    5
+   ],
+   [
+    "House::scale[1]",
+    1914,
+    1918,
+    5
+   ],
+   [
+    "House::scale[2]",
+    1914,
+    1918,
+    5
+   ],
+   [
+    "House::color[0]",
+    1,
+    1915,
+    1915
+   ],
+   [
+    "House::color[1]",
+    1,
+    1915,
+    1915
+   ],
+   [
+    "House::color[2]",
+    1,
+    1915,
+    1915
+   ],
+   [
+    "House::color[3]",
+    1913,
+    1939,
+    27
+   ],
+   [
+    "Long label::rotation_quaternion[0]",
+    1,
+    1939,
+    1936
+   ],
+   [
+    "Long label::rotation_quaternion[1]",
+    1,
+    1939,
+    1936
+   ]
+  ]
+ },
+ "W41": {
+  "window": [
+   2240,
+   2304
+  ],
+  "worker_copy": true,
+  "n_mismatch_vs_worker": 0,
+  "mismatch": [],
+  "curves_changed_in_window": 14,
+  "diff_vs_orig_outside_window": []
+ }
+}
