@@ -1,0 +1,299 @@
+{
+ "_status": "filled U3-SPEC-FILL Dec 25 2026 from accepted v6 dump (check_dump PASS, 4084 frames); owned TODO rows name their job",
+ "layer": "arrows",
+ "patterns": [
+  "P1",
+  "P2",
+  "P5c"
+ ],
+ "kit": "kit/arrow_seat.py + kit/world_sizing.py (merged from kit-staging)",
+ "rules": {
+  "head_dims": "arrows.head_dims(shaft_d, length): length 8.5 x shaft, base 0.80 x length, <=35% arrow length; computed by the builder, never literals",
+  "seat": "lowest cone point >= surface top: lift rod+head so axis z = tray_z + base_r",
+  "sizing": "world only; builder refuses 'camera'",
+  "upgrade_gate": "kit/arrows.needs_upgrade gates any conversion; no blanket upgrade"
+ },
+ "history_axis": [
+  {
+   "id": "B023 EARLIER",
+   "shaft_d": 0.018,
+   "length": 0.852,
+   "surface_z": 0.083,
+   "clearance": 0.0,
+   "head": "standard",
+   "sizing": "world",
+   "overlap": null,
+   "material": {
+    "shaft": "Inlay | #132B39",
+    "head": "Inlay | #132B39"
+   }
+  },
+  {
+   "id": "B023 RECENT",
+   "shaft_d": 0.018,
+   "length": 0.852,
+   "surface_z": 0.083,
+   "clearance": 0.0,
+   "head": "standard",
+   "sizing": "world",
+   "overlap": null,
+   "material": {
+    "shaft": "Inlay | #132B39",
+    "head": "Inlay | #132B39"
+   }
+  }
+ ],
+ "history_axis_placement": {
+  "B023 EARLIER": {
+   "start": [
+    0.1,
+    -0.497
+   ],
+   "end": [
+    0.1,
+    0.355
+   ]
+  },
+  "B023 RECENT": {
+   "start": [
+    0.1,
+    -0.663
+   ],
+   "end": [
+    0.1,
+    -1.515
+   ]
+  }
+ },
+ "map_arrows": {
+  "defaults": {
+   "seat": {
+    "surface": "tray",
+    "surface_z": 0.083,
+    "hub_z": 0.1442
+   },
+   "sizing": "world"
+  },
+  "items": [
+   {
+    "id": "galleon",
+    "shaft_d": 0.017999999,
+    "length": 1.354921492,
+    "surface_z": 0.083,
+    "clearance": 3e-09,
+    "head": "standard",
+    "sizing": "world",
+    "overlap": null,
+    "material": {
+     "shaft": "Map | galleon | line | glow W3",
+     "head": "Map | galleon | line | glow W3"
+    }
+   },
+   {
+    "id": "yacht",
+    "shaft_d": 0.017999999,
+    "length": 1.338693971,
+    "surface_z": 0.083,
+    "clearance": 3e-09,
+    "head": "standard",
+    "sizing": "world",
+    "overlap": null,
+    "material": {
+     "shaft": "Map | yacht | line",
+     "head": "Map | yacht | line"
+    }
+   },
+   {
+    "id": "runabout",
+    "shaft_d": 0.017999999,
+    "length": 1.177236937,
+    "surface_z": 0.083,
+    "clearance": 3e-09,
+    "head": "standard",
+    "sizing": "world",
+    "overlap": null,
+    "material": {
+     "shaft": "Map | runabout | line",
+     "head": "Map | runabout | line"
+    }
+   },
+   {
+    "id": "canoe",
+    "shaft_d": 0.017999999,
+    "length": 0.918999983,
+    "surface_z": 0.083,
+    "clearance": 0.010648803,
+    "head": "standard",
+    "sizing": "world",
+    "overlap": {
+     "factor": 0.826,
+     "mode": "shrink",
+     "source": "world_overlap",
+     "timing": "static"
+    },
+    "material": {
+     "shaft": "Map | canoe | line",
+     "head": "Map | canoe | head honey W4b"
+    }
+   },
+   {
+    "id": "kayak",
+    "shaft_d": 0.017999999,
+    "length": 0.918999993,
+    "surface_z": 0.083,
+    "clearance": 0.010648803,
+    "head": "standard",
+    "sizing": "world",
+    "overlap": {
+     "factor": 0.826,
+     "mode": "shrink",
+     "source": "world_overlap",
+     "timing": "static"
+    },
+    "material": {
+     "shaft": "Map | kayak | line",
+     "head": "Map | kayak | line"
+    }
+   },
+   {
+    "id": "coracle",
+    "shaft_d": 0.017999999,
+    "length": 0.967197086,
+    "surface_z": 0.083,
+    "clearance": 3e-09,
+    "head": "standard",
+    "sizing": "world",
+    "overlap": null,
+    "material": {
+     "shaft": "Map | coracle | line",
+     "head": "Map | coracle | line"
+    }
+   },
+   {
+    "id": "longship",
+    "shaft_d": 0.017999999,
+    "length": 0.779724988,
+    "surface_z": 0.083,
+    "clearance": 3e-09,
+    "head": "standard",
+    "sizing": "world",
+    "overlap": null,
+    "material": {
+     "shaft": "Map | longship | line",
+     "head": "Map | longship | line"
+    }
+   },
+   {
+    "id": "trireme",
+    "shaft_d": 0.017999999,
+    "length": 0.818232653,
+    "surface_z": 0.083,
+    "clearance": 3e-09,
+    "head": "standard",
+    "sizing": "world",
+    "overlap": null,
+    "material": {
+     "shaft": "Map | trireme | line",
+     "head": "Map | trireme | line"
+    }
+   },
+   {
+    "id": "carrack",
+    "shaft_d": 0.017999999,
+    "length": 1.026320026,
+    "surface_z": 0.083,
+    "clearance": 3e-09,
+    "head": "standard",
+    "sizing": "world",
+    "overlap": null,
+    "material": {
+     "shaft": "Map | carrack | line",
+     "head": "Map | carrack | line"
+    }
+   },
+   {
+    "id": "hovercraft",
+    "shaft_d": 0.017999999,
+    "length": 1.338999995,
+    "surface_z": 0.083,
+    "clearance": 3e-09,
+    "head": "standard",
+    "sizing": "world",
+    "overlap": null,
+    "material": {
+     "shaft": "Map | hovercraft | line",
+     "head": "Map | hovercraft | head honey W4b"
+    }
+   },
+   {
+    "id": "houseboat",
+    "shaft_d": 0.017999999,
+    "length": 0.709000001,
+    "surface_z": 0.083,
+    "clearance": 0.022827602,
+    "head": "standard",
+    "sizing": "world",
+    "overlap": {
+     "factor": 0.627,
+     "mode": "shrink",
+     "source": "world_overlap",
+     "timing": "static"
+    },
+    "material": {
+     "shaft": "Map | houseboat | line",
+     "head": "Map | houseboat | line"
+    }
+   },
+   {
+    "id": "speedboat",
+    "shaft_d": 0.017999999,
+    "length": 0.709000003,
+    "surface_z": 0.083,
+    "clearance": 0.022827602,
+    "head": "standard",
+    "sizing": "world",
+    "overlap": {
+     "factor": 0.627,
+     "mode": "shrink",
+     "source": "world_overlap",
+     "timing": "static"
+    },
+    "material": {
+     "shaft": [
+      "Map | speedboat | line | sheen shaft 01",
+      "Map | speedboat | line | sheen shaft 02",
+      "Map | speedboat | line | sheen shaft 03",
+      "Map | speedboat | line | sheen shaft 04",
+      "Map | speedboat | line | sheen shaft 05",
+      "Map | speedboat | line | sheen shaft 06",
+      "Map | speedboat | line | sheen shaft 07",
+      "Map | speedboat | line | sheen shaft 08",
+      "Map | speedboat | line | sheen shaft 09",
+      "Map | speedboat | line | sheen shaft 10",
+      "Map | speedboat | line | sheen shaft 11",
+      "Map | speedboat | line | sheen shaft 12",
+      "Map | speedboat | line | sheen shaft 13",
+      "Map | speedboat | line | sheen shaft 14",
+      "Map | speedboat | line | sheen shaft 15",
+      "Map | speedboat | line | sheen shaft 16",
+      "Map | speedboat | line | sheen shaft 17",
+      "Map | speedboat | line | sheen shaft 18",
+      "Map | speedboat | line | sheen shaft 19",
+      "Map | speedboat | line | sheen shaft 20",
+      "Map | speedboat | line | sheen shaft 21",
+      "Map | speedboat | line | sheen shaft 22",
+      "Map | speedboat | line | sheen shaft 23",
+      "Map | speedboat | line | sheen shaft 24"
+     ],
+     "head": "Map | speedboat | line | sheen head"
+    }
+   }
+  ]
+ },
+ "overlap_episodes": "TODO_DUMP:keep a shrink only where two heads overlap in WORLD space (canoe/kayak x0.904, houseboat/speedboat x0.612 in v6; thinner-only heads = Hadi's call)",
+ "known_bad": {
+  "B023 head": "v6 0.268 x 0.24 sunk ~0.10 u",
+  "boat heads": "v6 dip 0.024 u",
+  "scale channels": "v6 per-frame camera scale keys"
+ }
+}

@@ -1,0 +1,21 @@
+blend live c7fe841368f329130ace305b1985734db4713fd122c2b6401dafd494041173d4
+manifest blend match True
+manifest input draft_core.py True
+manifest input draft_preset.py True
+manifest input dictionary.blend True
+manifest input grid.blend True
+manifest input render_preset.py True
+manifest input workshop_set.blend True
+manifest input u3_props.blend True
+pin script ok True pinned_by U3-REBIND-C04-BEAD
+pin input unit3-build/spec/arrows.json True
+pin input unit3-build/spec/boats_map.json True
+pin input unit3-build/spec/intended-differences.json True
+pin input unit3-build/spec/leaders.json True
+pin input unit3-build/spec/sets.json True
+check draft-frames PASS blend_bound True manifest_bound True
+check every-frame-compare PASS blend_bound True manifest_bound True
+check unit-gate FAIL blend_bound True manifest_bound True
+classification blend_bound True manifest_bound True by U3-REBIND-C04-BEAD reviewed_by REV-U3-REBIND-C04-BEAD judgment pending-hadi classes {'A': 0, 'B': 19, 'C': 5, 'D': 0}
+draft pngs 254
+dump frames [2159, 2978] sealed_to_live_blend True not_evaluated []

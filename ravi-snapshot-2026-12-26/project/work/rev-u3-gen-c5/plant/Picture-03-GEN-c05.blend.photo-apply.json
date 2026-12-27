@@ -1,0 +1,25 @@
+{
+ "already_applied": false,
+ "applied_material": "B033 | Photograph",
+ "blend": "unit3-build/Picture-03-GEN-c05.blend",
+ "blend_sha256_after": "1704572d3a212029833e7748f62107c4a80e4de7d70532a2a254658f4d82739c",
+ "blend_sha256_before": "4d37ea4b8e472a1b6d7bd796cee5e67c36866735650befff350d63e3f8d53d97",
+ "capture_frame": 2966,
+ "exposure_manifest": "work/u3-photo-reexpose/manifest.json",
+ "exposure_manifest_sha256": "54501aeccf2b480244495b141110a0f9c11129f7f63d32f8cec8397e8e60b419",
+ "image": "work/u3-photo-reexpose/B033-exposure-draft.png",
+ "image_sha256": "646823ccb65773f46b96950e972cada72005603a8b93be30cc3344ba2ae327f5",
+ "job": "U3-PHOTO-APPLY",
+ "kind": "draft",
+ "material": "B033 | Photograph",
+ "old_image": {
+  "filepath": "//../../unit3-ravi-v3/work/project/opening/photos/B033-exposure-v6.png",
+  "name": "B033 | Full exposure v6",
+  "packed": true
+ },
+ "spec": "unit3-build/spec/photo.json",
+ "spec_sha256": "89a61b40ac2b95976ec41e6852e817ceb4f795521430873c8ffdbee275d593da",
+ "surfaces": [
+  "Photo | Full frame"
+ ]
+}

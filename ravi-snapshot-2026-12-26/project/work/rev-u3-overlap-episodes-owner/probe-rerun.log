@@ -1,0 +1,6 @@
+PASS live spec refusal names LOCK-U3 :: LayerError: arrows.overlap_episodes not filled (arrows.overlap_episodes still TODO; owner LOCK-U3)
+PASS marker-declared owner named :: LayerError: arrows.overlap_episodes not filled (arrows.overlap_episodes still TODO; owner LOCK-U3)
+PASS no owner named as gap :: LayerError: arrows.overlap_episodes not filled (arrows.overlap_episodes still TODO; no owner declared in marker or TODO-FILL.tsv manifest)
+PASS malformed manifest owner refused by name :: LayerError: TODO-FILL.tsv row 1: owner 'lock-u3' is not a job id
+PASS conflicting manifest owners refused by name :: LayerError: TODO-FILL.tsv: conflicting owners for arrows.overlap_episodes (LOCK-U3 vs U4-GEN-INPUTS)
+FAILURES none

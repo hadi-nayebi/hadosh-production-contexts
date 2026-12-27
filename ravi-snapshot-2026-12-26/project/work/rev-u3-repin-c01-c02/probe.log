@@ -1,0 +1,50 @@
+PASS c01 frame count 281/281
+PASS c01 PNGs structural 512x288 []
+PASS c01 no stale frames []
+  c01 input_problems: []
+PASS c01 manifest inputs fresh 
+PASS c01 blend sha bound 08698d12 vs 08698d12
+PASS c01 pin inputs live []
+PASS c01 pin script live 
+PASS c01 pin pinned_by U3-REPIN-C01-C02
+  c01 film-checks keys: ['draft-frames', 'every-frame-compare', 'unit-gate']
+PASS c01 draft-frames PASS PASS
+PASS c01 every-frame-compare PASS PASS
+PASS c01 unit-gate PASS PASS
+PASS c01 no FAIL record []
+PASS c02 frame count 154/154
+PASS c02 PNGs structural 512x288 []
+PASS c02 no stale frames []
+  c02 input_problems: []
+PASS c02 manifest inputs fresh 
+PASS c02 blend sha bound 6d5caa57 vs 6d5caa57
+PASS c02 pin inputs live []
+PASS c02 pin script live 
+PASS c02 pin pinned_by U3-REPIN-C01-C02
+  c02 film-checks keys: ['draft-frames', 'every-frame-compare', 'every-frame-compare-c02', 'unit-gate']
+PASS c02 draft-frames PASS PASS
+PASS c02 every-frame-compare PASS PASS
+PASS c02 unit-gate PASS PASS
+PASS c02 no FAIL record []
+PASS c03 frame count 296/296
+PASS c03 PNGs structural 512x288 []
+PASS c03 no stale frames []
+  c03 input_problems: []
+PASS c03 manifest inputs fresh 
+PASS c03 blend sha bound 1549bdb5 vs 1549bdb5
+PASS c03 pin inputs live []
+PASS c03 pin script live 
+PASS c03 pin pinned_by U3-REPIN-C01-C02
+  c03 film-checks keys: ['draft-frames', 'every-frame-compare', 'unit-gate']
+PASS c03 draft-frames PASS PASS
+PASS c03 every-frame-compare PASS PASS
+PASS c03 unit-gate PASS PASS
+PASS c03 no FAIL record []
+PASS delivered Unit-03-C1-draft.mp4 untouched ccc32ec1
+PASS delivered Unit-03-C2-draft.mp4 untouched 21ca62df
+PASS delivered Units-01-02-03C1C2-joined-draft.mp4 untouched a5590b3e
+PASS delivered Unit-03-C2-still-f1275.png untouched 9e23b4b5
+  plant stale-manifest hit True problems: ['input script /home/hatch/workspace/projects/section-zero-blender/draft/draft_core.py changed (sha256 b15d944b81b7.. != recorded 000000000000..)']
+PASS plant stale manifest refused by name 
+PASS plant stale pin input detected ['unit3-build/spec/arrows.json']
+FAILURES none

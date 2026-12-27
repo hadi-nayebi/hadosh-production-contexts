@@ -1,0 +1,15 @@
+cpulock: normal waited 2.1s
+PASS honest c05 record refuses by name on post-pin live edit 'compare script unit3-build/compare_gen_u3.py edited after it was pinned'
+PASS old pin sha refused 'recorded under another compare pin (pin changed since): rerun'
+PASS tampered script sha refused 'compare script unit3-build/compare_gen_u3.py edited after it was pinned'
+PASS tampered inputs refused 'compare script unit3-build/compare_gen_u3.py edited after it was pinned'
+PASS wrong blend judged refused 'compare script unit3-build/compare_gen_u3.py edited after it was pinned'
+PASS missing pin sha refused 'recorded under another compare pin (pin changed since): rerun'
+PASS honest classification accepted 
+PASS class A pair refused ['classification pair Rim | houseboat vs Map pin | canoe is class A: only B/C deliver for judgment']
+PASS judgment decided refused ["classification judgment 'accepted' != pending-hadi (a classified FAIL delivers only for Hadi to judge)"]
+PASS duplicate pair refused ['classification pair Rim | houseboat vs Map pin | canoe listed twice']
+PASS empty pairs refused ['classification pairs [] is not a non-empty list']
+PASS other chunk refused ["classification record names 'u3' 'c05', not u3 c04 (record for another chunk)"]
+PASS stale blend binding refused ['classification record belongs to an older draft of this chunk - reclassify']
+ALL PASS

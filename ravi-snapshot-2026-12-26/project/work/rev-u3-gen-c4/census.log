@@ -1,0 +1,32 @@
+proposal keys: {"entries": [{"id": "emphasis-on-word", "objects": ["Tag | SIZE", "SIZE | enamel", "Ink | SIZE", "Ink | SIZE#2", "Tag | EARLIER", "EARLIER | enamel", "Ink | EARLIER", "Ink | EARLIER#2", "Flash", "Shutter blade", "Shutter blade.001"], "objects_basis": "v6 dump drawn spans (census.py): SIZE group drawn 114-4084, EARLIER group 452-4084, Flash/Shutter 2965-2976", "span_basis": "method_audit.json U3-45 frames_v6_derived 2204-2288 (SIZE pulse), U3-48 2399-2483 (EARLIER pulse), U3-57 2936-2963 (flash/shutter)", "span_proposed": "2204-2963"}, {"id": "exit-shrink-14f", "objects": ["Model | galleon", "Model | yacht", "Model | runabout", "Model | canoe", "Model | kayak", "Fleet | Houseboat", "Fleet | Speedboat"], "objects_basis": "audit rows U3-49/U3-63 own objects; Fleet models drawn 3246-3643 / 327
+hdr frames [2159, 2978] sha_before==after True 1c38fb7f
+keys 1651
+GridZ keys: []
+Leader keys: ['Tether.A | B035 | Copper line', 'Tether.B | B035 | Copper line', 'B035 | Copper line', 'Tether.A | Leader thread | houseboat', 'Tether.B | Leader thread | houseboat', 'Leader thread | houseboat', 'Tether.A | Leader thread | carrack', 'Tether.B | Leader thread | carrack', 'Leader thread | carrack']
+Rim cards: 13
+  Rim | canoe (2489, 2978, 490)
+  Rim | carrack (2533, 2978, 446)
+  Rim | coracle (2503, 2978, 476)
+  Rim | galleon (2471, 2978, 508)
+  Rim | houseboat (2553, 2978, 426)
+  Rim | hovercraft (2543, 2978, 436)
+  Rim | kayak (2489, 2978, 490)
+  Rim | longship (2513, 2978, 466)
+  Rim | runabout (2471, 2978, 508)
+  Rim | slip (2159, 2978, 820)
+  Rim | speedboat (2563, 2978, 416)
+  Rim | trireme (2523, 2978, 456)
+  Rim | yacht (2471, 2978, 508)
+ leader Tether.A | B035 | Copper line (2159, 2978, 820)
+ leader Tether.B | B035 | Copper line (2159, 2978, 820)
+ leader B035 | Copper line (2570, 2978, 409)
+ leader Tether.A | Leader thread | houseboat (2159, 2978, 820)
+ leader Tether.B | Leader thread | houseboat (2159, 2978, 820)
+ leader Leader thread | houseboat (2561, 2978, 418)
+ leader Tether.A | Leader thread | carrack (2159, 2978, 820)
+ leader Tether.B | Leader thread | carrack (2159, 2978, 820)
+ leader Leader thread | carrack (2541, 2978, 438)
+shape keys: ['Model | canoe', 'Model | galleon', 'Model | yacht', 'Fleet | Canoe.001', 'Fleet | Galleon.001', 'Fleet | Galleon.002', 'Fleet | Runabout', 'Fleet | Yacht.001', 'Fleet | Yacht.002', 'Model | canoe.001', 'Model | galleon.001', 'Model | galleon.002', 'Model | runabout', 'Model | yacht.001', 'Model | yacht.002', 'Fleet | Canoe.002', 'Fleet | Houseboat', 'Fleet | Kayak', 'Fleet | Speedboat', 'Model | canoe.002', 'Model | kayak', 'Fleet | Canoe', 'Fleet | Galleon', 'Fleet | Yacht']
+leader frames (shapes,cards)->frames: {(10, 1): 271, (4, 1): 11, (4, 4): 7, (0, 4): 11, (0, 6): 14, (0, 7): 10, (0, 8): 10, (0, 9): 10, (0, 10): 10, (0, 11): 10, (0, 12): 10, (0, 13): 386}
+thread-drawn frames (shapes,boat-cards)->frames: {(0, 9): 2, (0, 10): 10, (0, 11): 10, (0, 12): 386}
+first thread frame: 2541

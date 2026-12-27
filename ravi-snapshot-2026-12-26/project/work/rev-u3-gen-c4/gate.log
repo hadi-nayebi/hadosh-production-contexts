@@ -1,0 +1,13 @@
+cpulock: normal waited 14.1s
+G0 PASS provenance: depsgraph, nothing unevaluated, 820 frames x 1651 keys
+G8 PASS Origin grid | Grid • size and history upright on 760 drawn frames: worst signed axis error 0.0000 deg (limit 0.1), min det 1.000, worst XY scale ratio 1.0000
+G9 PASS hub [0.1, -0.58, 0.1442]; judged grid origin 760 f, galleon tail 760 f, yacht tail 760 f, runabout tail 760 f, canoe tail 760 f, kayak tail 760 f, coracle tail 449 f, longship tail 439 f, trireme tail 429 f, carrack tail 419 f, hovercraft tail 409 f, houseboat tail 399 f, speedboat tail 389 f; all within 0.0001 u
+G10 PASS grid present while subject f2189-2948 (window f104-4084 from spec appear 98 + alpha rise 6, leave 4108 - exit 24): alpha>=0.9 scale>=0.8488; every frame
+G11 FAIL card clearance: 12 covers x 24 points, 276 pairs judged; FAIL Rim | houseboat vs Map pin | canoe moving overlap -20.0 px at f2564; Rim | houseboat vs Map pin | coracle moving overlap -9.5 px at f2565; Rim | houseboat vs Map pin | kayak moving overlap -12.9 px at f2564; Rim | houseboat vs Head | coracle moving overlap -3.5 px at f2565; Rim | hovercraft vs Map pin | canoe moving overlap -3.0 px at f2552; Rim | hovercraft vs Map pin | kayak moving overlap -24.6 px at f2552; moving-clearance flags 5
+FONT PASS desk words omitted by spec; dump carries no desk-word objects, no desk_words library
+FLAG G11 Rim | houseboat vs Head | canoe 1.2 px at f2564 while moving
+FLAG G11 Rim | hovercraft vs Map pin | yacht 1.2 px at f2557 while moving
+FLAG G11 Rim | hovercraft vs Head | trireme 0.7 px at f2552 while moving
+FLAG G11 Rim | speedboat vs Head | kayak 5.6 px at f2573 while moving
+FLAG G11 Rim | speedboat vs Head | houseboat 7.4 px at f2577 while moving
+OVERALL FAIL

@@ -1,0 +1,12 @@
+  symlink chain (relative) census == direct                PASS 
+  dangling symlink refused by name                         PASS blend census: library file missing: '/home/hatch/workspace/projects/section-zero-blender/work/tmpuytmk7cp/dangling.blend'
+  directory refused by name                                PASS blend census: library file missing: '/home/hatch/workspace/projects/section-zero-blender/work/tmpuytmk7cp'
+  None path refused by name                                PASS blend census: library file missing: None
+  empty path refused by name                               PASS blend census: library file missing: ''
+  zstd magic + garbage refused                             PASS ValueError: blend census: zstd decompress failed for /home/hatch/workspace/projects/section-zero-blender/work/tmpuytmk7cp/plant.blend: Command '['zstd', '-dc']'
+  empty file refused                                       PASS ValueError: blend census: not a .blend file: /home/hatch/workspace/projects/section-zero-blender/work/tmpuytmk7cp/plant.blend
+  BLENDER header only refused                              PASS ValueError: blend census: no ENDB block in /home/hatch/workspace/projects/section-zero-blender/work/tmpuytmk7cp/plant.blend (truncated?)
+  symlinked truncated zstd refused                         PASS blend census: zstd decompress failed for /home/hatch/workspace/projects/section-zero-blender/work/tmpuytmk7cp/lt.blend: Command '['zstd', '-dc']' returned non-z
+  getattr/hasattr value sites in kit/: ['ci.py:876', 'test_cpulock.py:312']
+  value sites are plain ast reads only (ci builder, cpulock test) PASS ['ci.py:876', 'test_cpulock.py:312']
+PLANTS PASS (0 failures)

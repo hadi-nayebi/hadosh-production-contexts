@@ -1,0 +1,43 @@
+cpulock: normal waited 4.6s
+{
+ "files": [
+  {
+   "file": "/home/hatch/workspace/your_files/unit3-c5/Unit-03-C5-draft.mp4",
+   "sha256": "b31cc73c7bb68694d71bc195da8362eadf235b7ce49381ee0154b36e81461127",
+   "width": 512,
+   "height": 288,
+   "frames": 513,
+   "expected_frames": 513,
+   "video_s": 17.1,
+   "audio_s": 17.1
+  },
+  {
+   "file": "/home/hatch/workspace/your_files/unit3-c5/Units-01-02-03C1C2C3C4C5-joined-draft.mp4",
+   "sha256": "e3131006f2a956ea5bfd6b9612ee7165dd054d3817d261bc1491b55702df3f03",
+   "width": 512,
+   "height": 288,
+   "frames": 7565,
+   "expected_frames": 7565,
+   "video_s": 252.166667,
+   "audio_s": 252.166667
+  },
+  {
+   "file": "/home/hatch/workspace/your_files/unit3-c5/Unit-03-C5-still-f2968.png",
+   "sha256": "bd0e7da995e092240e92e0db630ec076c4b3eba39fca0561f6179812b415ac86",
+   "width": 1280,
+   "height": 720
+  }
+ ],
+ "c04_classification_carried_in_joined": {
+  "B": 19,
+  "C": 5
+ },
+ "judgment": "pending-hadi",
+ "c05_film_checks": {
+  "draft-frames": "PASS",
+  "every-frame-compare": "PASS",
+  "unit-gate": "PASS",
+  "photo-apply": "PASS"
+ },
+ "verdict": "PASS"
+}

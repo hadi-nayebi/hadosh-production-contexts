@@ -1,0 +1,102 @@
+register_ids 1494
+count_outside 55
+outside_ids A00c,A00r,B11r,B8f,C1b,C1f,DASH-diag2,DASH-diagnosis,DASH-fix,ENGLISH-wedge,F2-fontscan,FA-J1fix,FRAME-audit,FRAME-u5,FRAME-u6,G11-frames,G7a,GATE-fix2,GATE-harden,J1-checks
+spec_todo_contains 87
+spec_todo_dump_startswith 3
+contains_not_startswith INDEX.json._status :: filled U3-SPEC-FILL Dec 25 2026 from accepted v6 dump (check
+contains_not_startswith anim.json._status :: filled U3-SPEC-FILL Dec 25 2026 from accepted v6 dump (check
+contains_not_startswith arrows.json._status :: filled U3-SPEC-FILL Dec 25 2026 from accepted v6 dump (check
+contains_not_startswith assets.json._status :: filled U3-SPEC-FILL Dec 25 2026 from accepted v6 dump (check
+contains_not_startswith boats_map.json._status :: filled U3-SPEC-FILL Dec 25 2026 from accepted v6 dump (check
+contains_not_startswith camera.json._status :: filled U3-SPEC-FILL Dec 25 2026 from accepted v6 dump (check
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'INDEX.json' extra entry invented :: extra key: no consumer iterates the keys of INDEX.json: (nam
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'INDEX.json'.new_layers_vs_u2 extra entry invented :: extra key: no consumer iterates the keys of INDEX.json:new_l
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'INDEX.json'.reference extra entry invented :: extra key: no consumer iterates the keys of INDEX.json:refer
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'INDEX.json'.inputs extra entry invented :: extra key: no consumer iterates the keys of INDEX.json:input
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'INDEX.json'.counts extra entry invented :: extra key: no consumer iterates the keys of INDEX.json:count
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'INDEX.json'.counts.fixes extra entry invented :: extra key: no consumer iterates the keys of INDEX.json:count
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'anim.json' extra entry invented :: extra key: no consumer iterates the keys of anim.json: (name
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'anim.json'.pending extra entry invented :: extra key: no consumer iterates the keys of anim.json:pendin
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'anim.json'.refused extra entry invented :: extra key: no consumer iterates the keys of anim.json:refuse
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'arrows.json' extra entry invented :: extra key: no consumer iterates the keys of arrows.json: (na
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'arrows.json'.patterns extra entry invented :: extra key: no consumer iterates the keys of arrows.json:patt
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'arrows.json'.rules extra entry invented :: extra key: no consumer iterates the keys of arrows.json:rule
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'arrows.json'.history_axis_placement extra entry invented :: extra key: no consumer iterates the keys of arrows.json:hist
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'arrows.json'.history_axis_placement.'B023 EARLIER' extra entry invented :: extra key: no consumer iterates the keys of arrows.json:hist
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'arrows.json'.history_axis_placement.'B023 RECENT' extra entry invented :: extra key: no consumer iterates the keys of arrows.json:hist
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'arrows.json'.map_arrows extra entry invented :: extra key: no consumer iterates the keys of arrows.json:map_
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'arrows.json'.map_arrows.defaults extra entry invented :: extra key: no consumer iterates the keys of arrows.json:map_
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'arrows.json'.known_bad extra entry invented :: extra key: no consumer iterates the keys of arrows.json:know
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'assets.json' extra entry invented :: extra key: no consumer iterates the keys of assets.json: (na
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'boats_map.json' extra entry invented :: extra key: no consumer iterates the keys of boats_map.json: 
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'camera.json' extra entry invented :: extra key: no consumer iterates the keys of camera.json: (na
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'camera.json'.rig extra entry invented :: extra key: no consumer iterates the keys of camera.json:rig 
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'camera.json'.rig.moves extra entry invented :: extra key: no consumer iterates the keys of camera.json:rig.
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'camera.json'.rig.moves.0 extra entry invented :: extra key: no consumer iterates the keys of camera.json:rig.
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'camera.json'.rig.moves.1 extra entry invented :: extra key: no consumer iterates the keys of camera.json:rig.
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'camera.json'.proof extra entry invented :: extra key: no consumer iterates the keys of camera.json:proo
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'dictionary_rig.json' extra entry invented :: extra key: no consumer iterates the keys of dictionary_rig.j
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'fades.json' extra entry invented :: extra key: no consumer iterates the keys of fades.json: (nam
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'intended-differences.json' extra entry invented :: extra key: no consumer iterates the keys of intended-differe
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'intended-differences.json'.differences.0 extra entry invented :: extra key: no consumer iterates the keys of intended-differe
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'intended-differences.json'.differences.1 extra entry invented :: extra key: no consumer iterates the keys of intended-differe
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'intended-differences.json'.differences.2 extra entry invented :: extra key: no consumer iterates the keys of intended-differe
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'intended-differences.json'.differences.3 extra entry invented :: extra key: no consumer iterates the keys of intended-differe
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'intended-differences.json'.differences.4 extra entry invented :: extra key: no consumer iterates the keys of intended-differe
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'intended-differences.json'.differences.5 extra entry invented :: extra key: no consumer iterates the keys of intended-differe
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'intended-differences.json'.differences.6 extra entry invented :: extra key: no consumer iterates the keys of intended-differe
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'intended-differences.json'.also_carried_not_counted extra entry invented :: extra key: no consumer iterates the keys of intended-differe
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'layout.json' extra entry invented :: extra key: no consumer iterates the keys of layout.json: (na
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'leaders.json' extra entry invented :: extra key: no consumer iterates the keys of leaders.json: (n
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'leaders.json'.patterns extra entry invented :: extra key: no consumer iterates the keys of leaders.json:pat
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'leaders.json'.defaults extra entry invented :: extra key: no consumer iterates the keys of leaders.json:def
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'leaders.json'.items.0 extra entry invented :: extra key: no consumer iterates the keys of leaders.json:ite
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'leaders.json'.items.0.from extra entry invented :: extra key: no consumer iterates the keys of leaders.json:ite
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'leaders.json'.items.0.to extra entry invented :: extra key: no consumer iterates the keys of leaders.json:ite
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'leaders.json'.items.0.enter extra entry invented :: extra key: no consumer iterates the keys of leaders.json:ite
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'leaders.json'.items.1 extra entry invented :: extra key: no consumer iterates the keys of leaders.json:ite
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'leaders.json'.items.1.from extra entry invented :: extra key: no consumer iterates the keys of leaders.json:ite
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'leaders.json'.items.1.to extra entry invented :: extra key: no consumer iterates the keys of leaders.json:ite
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'leaders.json'.items.1.enter extra entry invented :: extra key: no consumer iterates the keys of leaders.json:ite
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'leaders.json'.items.2 extra entry invented :: extra key: no consumer iterates the keys of leaders.json:ite
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'leaders.json'.items.2.from extra entry invented :: extra key: no consumer iterates the keys of leaders.json:ite
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'leaders.json'.items.2.to extra entry invented :: extra key: no consumer iterates the keys of leaders.json:ite
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'leaders.json'.items.2.enter extra entry invented :: extra key: no consumer iterates the keys of leaders.json:ite
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'leaders.json'.print extra entry invented :: extra key: no consumer iterates the keys of leaders.json:pri
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'leaders.json'.print.camera_attached_ok extra entry invented :: extra key: no consumer iterates the keys of leaders.json:pri
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'leaders.json'.known_bad extra entry invented :: extra key: no consumer iterates the keys of leaders.json:kno
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'look.json' extra entry invented :: extra key: no consumer iterates the keys of look.json: (name
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'render.json' extra entry invented :: extra key: no consumer iterates the keys of render.json: (na
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'sets.json' extra entry invented :: extra key: no consumer iterates the keys of sets.json: (name
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'sets.json'.library extra entry invented :: extra key: no consumer iterates the keys of sets.json:librar
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'sets.json'.library.never_override extra entry invented :: extra key: no consumer iterates the keys of sets.json:librar
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'sets.json'.groups extra entry invented :: extra key: no consumer iterates the keys of sets.json:groups
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'sets.json'.tray extra entry invented :: extra key: no consumer iterates the keys of sets.json:tray (
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'sets.json'.pending extra entry invented :: extra key: no consumer iterates the keys of sets.json:pendin
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'sets.json'.grid extra entry invented :: extra key: no consumer iterates the keys of sets.json:grid (
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'sets.json'.grid.instance extra entry invented :: extra key: no consumer iterates the keys of sets.json:grid.i
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'sound.json' extra entry invented :: extra key: no consumer iterates the keys of sound.json: (nam
+contains_not_startswith catalogue-allow.json.allow.set_equality_both_ways|'u3-hide-render.json' extra entry invented :: extra key: no consumer iterates the keys of u3-hide-render.j
+contains_not_startswith dictionary_rig.json._status :: filled U3-SPEC-FILL Dec 25 2026 from accepted v6 dump (check
+contains_not_startswith fades.json._status :: filled U3-SPEC-FILL Dec 25 2026 from accepted v6 dump (check
+contains_not_startswith intended-differences.json._status :: filled U3-SPEC-FILL Dec 25 2026 from accepted v6 dump (check
+contains_not_startswith layout.json._status :: filled U3-SPEC-FILL Dec 25 2026 from accepted v6 dump (check
+contains_not_startswith leaders.json._status :: filled U3-SPEC-FILL Dec 25 2026 from accepted v6 dump (check
+contains_not_startswith look.json._status :: filled U3-SPEC-FILL Dec 25 2026 from accepted v6 dump (check
+contains_not_startswith render.json._status :: filled U3-SPEC-FILL Dec 25 2026 from accepted v6 dump (check
+contains_not_startswith sets.json._status :: filled U3-SPEC-FILL Dec 25 2026 from accepted v6 dump (check
+contains_not_startswith sound.json._status :: filled U3-SPEC-FILL Dec 25 2026 from accepted v6 dump (check
+contains_not_startswith u3-hide-render.json._status :: filled U3-SPEC-FILL Dec 25 2026 from accepted v6 dump (check
+PLANT owner trailing period :: LayerError: arrows.overlap_episodes not filled (arrows.overlap_episodes still TODO; owner declaration 'LOCK-U3.' is not a job id)
+PLANT owner underscore id :: LayerError: arrows.overlap_episodes not filled (arrows.overlap_episodes still TODO; owner declaration 'LOCK_U3' is not a job id)
+PLANT owner joined no hyphen :: LayerError: arrows.overlap_episodes not filled (arrows.overlap_episodes still TODO; owner LOCKU3)
+PLANT two owner declarations :: LayerError: arrows.overlap_episodes not filled (arrows.overlap_episodes still TODO; owner LOCK-U3)
+PLANT marker vs manifest conflict :: LayerError: arrows.overlap_episodes not filled (arrows.overlap_episodes still TODO; owner LOCK-U3, U4-GEN-INPUTS)
+PLANT ancestor manifest owner :: LayerError: arrows.overlap_episodes not filled (arrows.overlap_episodes still TODO; owner LOCK-U3)
+PLANT owner word in prose :: LayerError: arrows.overlap_episodes not filled (arrows.overlap_episodes still TODO; owner declaration 'decides' is not a job id)
+PLANT manifest four columns :: LayerError: TODO-FILL.tsv row 1 malformed (path<TAB>source[<TAB>owner] required): 'arrows.json.overlap_episodes\tsrc\tLOCK-U3\textra'
+PLANT manifest empty owner column :: LayerError: TODO-FILL.tsv row 1: owner '' is not a job id
+PLANT manifest owner spaces :: Exception: owners={'arrows.overlap_episodes': 'LOCK-U3'}
+PLANT manifest duplicate same owner :: Exception: owners={'arrows.overlap_episodes': 'LOCK-U3'}
+PLANT manifest missing file :: Exception: owners={}
+CENSUS DONE

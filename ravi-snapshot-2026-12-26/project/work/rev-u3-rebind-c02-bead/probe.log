@@ -1,0 +1,18 @@
+live blend 253767d9d8c90b06d894e39d43e45849bb0fa8c08ea33815e5a47a9c98fc7fc0
+PASS blend is rebound 253767d9 
+PASS manifest range/step/percent/samples 
+PASS pin pinned_by builder 
+PASS honest binding, no problems []
+dump header keys ['camera_key', 'camera_key_exact', 'channels', 'eval_mode', 'files_sha256', 'frames', 'head_sha256', 'job', 'keys', 'label', 'late_keys', 'libraries']
+PASS dump header sha == live blend 253767d9d8c90b06
+dump keys 1582 bead keys ['Panel bead', 'Panel bead.001', 'Sill bead', 'Shimmer bead | speedboat | core', 'Shimmer bead | speedboat | rim']
+PASS bead undrawn in c02 dump: Shimmer bead | speedboat | core 0
+PASS bead undrawn in c02 dump: Shimmer bead | speedboat | rim 0
+PASS 154 draft PNGs 154
+PASS all PNGs 512x288 IHDR []
+C5 file sha prefixes ['b31cc73c', 'bd0e7da9', 'e3131006']
+PASS delivered C5 SHAs unchanged 
+PASS plant hand-edited manifest input refused by name ['manifest input stale: u3_props.blend']
+PASS plant stale pin input refused by name ['pin input stale: unit3-build/spec/arrows.json']
+PASS plant stale-bound PASS refused by name ['check bound to other blend: every-frame-compare']
+PROBE ALL PASS

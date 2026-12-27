@@ -1,0 +1,79 @@
+cpulock: normal waited 6.3s
+U3-COMPARE PASS fails 0 frames 2919 3491 judged {'matrix': 455227, 'presence': 489342, 'colour': 470698, 'head_geometry': 6876, 'camera_px': 6402, 'finite': 964316, 'removed': 2, 'boat_arrow': 6876, 'leader': 1719} camera worst px 3.553679504659075e-05
+compare_rc=0
+Map pin | canoe          0.0000 px  0.000000 u
+Map pin | carrack        0.0000 px  0.000000 u
+Map pin | coracle        0.0000 px  0.000000 u
+Map pin | galleon        0.0000 px  0.000000 u
+Map pin | houseboat      0.0000 px  0.000000 u
+Map pin | hovercraft     0.0000 px  0.000000 u
+Map pin | kayak          0.0000 px  0.000000 u
+Map pin | longship       0.0000 px  0.000000 u
+Map pin | runabout       0.0000 px  0.000000 u
+Map pin | speedboat      0.0000 px  0.000000 u
+Map pin | trireme        0.0000 px  0.000000 u
+Map pin | yacht          0.0000 px  0.000000 u
+FAIL: manifest blend_sha256 != GEN dump source sha256
+PHOTO-REEXPOSE CHECK FAIL pins 12
+photo_rc=1
+frames [2919, 3491] keys 1651 not_evaluated [] seal True
+GridZ keys []
+Leader keys ['Tether.A | B035 | Copper line', 'Tether.B | B035 | Copper line', 'B035 | Copper line', 'Tether.A | Leader thread | houseboat', 'Tether.B | Leader thread | houseboat', 'Leader thread | houseboat', 'Tether.A | Leader thread | carrack', 'Tether.B | Leader thread | carrack', 'Leader thread | carrack']
+B033 drawn (2951, 2970, 20)
+Flash drawn (2965, 2976, 12)
+Photo | Full frame drawn (2977, 3046, 70)
+Fleet | Houseboat drawn (3246, 3491, 246)
+Fleet | Speedboat drawn (3274, 3491, 218)
+Leader thread | carrack drawn (2919, 3491, 573)
+Leader thread | houseboat drawn (2919, 3491, 573)
+B035 | Copper line drawn (2919, 3491, 573)
+frame 3246 fleet shapes drawn ['Fleet | Houseboat']
+frame 3274 fleet shapes drawn ['Fleet | Houseboat', 'Fleet | Speedboat']
+frame 3400 fleet shapes drawn ['Fleet | Houseboat', 'Fleet | Speedboat']
+frame 3461 fleet shapes drawn ['Fleet | Houseboat', 'Fleet | Speedboat']
+census_rc=0
+PHOTO-APPLY OK kind=draft frame=2966 image=B033-exposure-draft.png already=False record=/tmp/tmpj22sad4_/Picture-03-GEN-c05.blend.photo-apply.json
+PASS apply draft record kind
+PASS apply old image named
+PASS apply local copy assigned
+PASS apply image swapped+packed
+PASS check draft PASS
+PASS check wrong kind FAILs by name
+PASS missing record FAILs (old picture)
+PASS blend changed after apply FAILs
+PHOTO-APPLY OK kind=draft frame=2966 image=B033-exposure-draft.png already=False record=/tmp/tmpj22sad4_/w-slot1/Picture-03-GEN-c05.blend.photo-apply.json
+PASS DATA slot 1 replaced by enumeration
+PASS slot-1 apply check PASS
+PASS wrong-frame exposure refused
+PASS exposure from another blend refused
+PASS wrong-kind resolution refused
+PASS wrong-kind image path refused
+PASS bool capture_frame refused
+PASS missing kind refused
+PASS image bytes changed refused
+PASS bad kind refused
+PASS spec unknown key
+PASS spec missing key
+PASS spec bool frame
+PASS spec NaN frame
+PASS spec empty surfaces
+PASS spec dup surfaces
+PASS spec traversal
+PASS spec abs path
+PASS spec one kind only
+PASS spec bad resolution
+PASS spec not object
+PHOTO-APPLY OK kind=draft frame=2966 image=B033-exposure-draft.png already=False record=/tmp/tmpj22sad4_/w3/Picture-03-GEN-c05.blend.photo-apply.json
+PASS DATA-linked linked mesh relinked to OBJECT
+PASS relink apply check PASS
+PASS two distinct pictures refused
+PASS no image node refused
+PASS missing surface refused
+PASS wrong material refused
+PHOTO-APPLY OK kind=final frame=2966 image=B033-exposure-final.png already=False record=/tmp/tmpj22sad4_/w8/Picture-03-GEN-c05.blend.photo-apply.json
+PASS apply final + check PASS
+PASS live spec/photo.json validates
+FAILURES none
+test_rc=0
+PHOTO-APPLY CHECK PASS kind=draft blend=unit3-build/Picture-03-GEN-c05.blend
+check_rc=0

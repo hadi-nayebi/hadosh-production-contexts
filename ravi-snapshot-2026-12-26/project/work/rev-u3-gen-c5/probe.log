@@ -1,0 +1,31 @@
+PASS no GridZ/spindle key 
+PASS kept leaders exactly carrack/houseboat/copper ['B035 | Copper line', 'Leader thread | carrack', 'Leader thread | houseboat']
+PASS B035 | Copper line drawn whole dump range 2919-3491 n=573
+PASS Leader thread | carrack drawn whole dump range 2919-3491 n=573
+PASS Leader thread | houseboat drawn whole dump range 2919-3491 n=573
+PASS B033 span 2951-2970
+PASS Flash span 2965-2976
+PASS Photo | Full frame span 2977-3046
+frame 2949 word labels 12 fleet shapes 0 []
+PASS 12 word labels f2949 
+frame 3100 word labels 12 fleet shapes 0 []
+PASS 12 word labels f3100 
+frame 3245 word labels 12 fleet shapes 0 []
+PASS 12 word labels f3245 
+frame 3246 word labels 12 fleet shapes 1 ['Fleet | Houseboat']
+PASS 12 word labels f3246 
+frame 3273 word labels 12 fleet shapes 1 ['Fleet | Houseboat']
+PASS 12 word labels f3273 
+frame 3274 word labels 12 fleet shapes 2 ['Fleet | Houseboat', 'Fleet | Speedboat']
+PASS 12 word labels f3274 
+frame 3461 word labels 12 fleet shapes 2 ['Fleet | Houseboat', 'Fleet | Speedboat']
+PASS 12 word labels f3461 
+PASS fleet houseboat first f3246 
+PASS fleet speedboat first f3274 
+PASS no fleet shape before f3246 
+PASS plant honest copy check PASS PHOTO-APPLY CHECK PASS kind=draft blend=/home/hatch/workspace/projects/section-zero-blender/work/rev-u3-gen-c5/plant/Picture-03-GEN-c05.blend
+PASS plant missing record FAILs by name PHOTO-APPLY CHECK FAIL: no photo-apply record for /home/hatch/workspace/projects/section-zero-blender/work/rev-u3-gen-c5/plant/Picture-03-GEN-c05.blend: the old packed picture may still be showing (run kit/photo_apply.py apply --kind draft inside Blender first)
+PASS plant wrong capture frame FAILs by name PHOTO-APPLY CHECK FAIL: photo-apply record capture_frame 2972 != spec 2966
+PASS plant wrong image sha FAILs by name PHOTO-APPLY CHECK FAIL: exposure image changed since apply (re-apply)
+PASS plant draft record judged as final FAILs PHOTO-APPLY CHECK FAIL: photo-apply record image 'work/u3-photo-reexpose/B033-exposure-draft.png' != spec final image 'work/u3-photo-reexpose/B033-exposure-final.png'
+FAILURES none

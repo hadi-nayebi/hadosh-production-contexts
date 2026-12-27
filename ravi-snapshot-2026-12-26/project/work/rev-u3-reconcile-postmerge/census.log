@@ -1,0 +1,26 @@
+live rc 0
+markers 128 filled 122 owned 3 dropped 3 bad []
+OWNED arrows.json.overlap_episodes
+OWNED camera.json.proof.worst_px
+OWNED u3-hide-render.json.intended_diff_frames
+DROPPED camera.json.rig.moves[0].frames
+DROPPED camera.json.rig.moves[1].frames
+DROPPED camera.json.rig.keys
+rerun identical True
+markers 128 unique 128
+marker files ['INDEX.json', 'anim.json', 'arrows.json', 'assets.json', 'boats_map.json', 'camera.json', 'dictionary_rig.json', 'fades.json', 'intended-differences.json', 'layout.json', 'leaders.json', 'look.json', 'render.json', 'sets.json', 'sound.json', 'u3-hide-render.json']
+merge sections ['assets', 'boats_map', 'camera', 'handle_enums_normalised', 'job', 'layout_dropped_excluded', 'layout_reparented_from_census', 'look_material_owners_unresolved', 'markers', 'materials', 'rows', 'sets']
+drop/copied synonym keys ['copied', 'dropped_descriptive', 'remap_keys_dropped_fill_index']
+synonym count_outside claimed 1
+dropped ['method', 'moves', 'keys'] present in rig []
+copied 13 missing from rig [] todo-valued []
+rig keys undeclared ['reframe_for_map_true_xy']
+tsv rows 3 ['arrows.json.overlap_episodes', 'camera.json.proof.worst_px', 'u3-hide-render.json.intended_diff_frames']
+plant dropped-descriptive hyphen         rc 1 FAIL merge proof camera.dropped_descriptive is not a list of key strings
+plant Dropped_Descriptive case           rc 1 FAIL merge proof camera.dropped_descriptive is not a list of key strings
+plant copied non-string member           rc 1 FAIL merge proof camera.copied is not a list of key strings
+plant copied duplicate key               rc 0 DROPPED camera.json.rig.keys
+plant successor TODO-valued              rc 1 DROPPED camera.json.rig.keys
+plant rig not an object                  rc 1 OWNED u3-hide-render.json.intended_diff_frames
+plant dropped prefix sibling marker      rc 1 DROPPED camera.json.rig.keys
+plant leading-space TODO value           rc 0 DROPPED camera.json.rig.keys

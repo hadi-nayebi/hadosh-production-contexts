@@ -1,0 +1,17 @@
+PHOTO-APPLY OK kind=draft frame=2966 image=B033-exposure-draft.png already=False record=/tmp/tmpc5z9anyr/w1/Picture-03-GEN-c05.blend.photo-apply.json
+PASS honest apply+check PASS
+FAIL slot without slot_index applies or refuses by name unnamed AttributeError: 'FakeSlot' object has no attribute 'slot_index'
+PHOTO-APPLY OK kind=draft frame=2966 image=B033-exposure-draft.png already=True record=/tmp/tmpc5z9anyr/w3/Picture-03-GEN-c05.blend.photo-apply.json
+already_applied record check problems: ["photo-apply record old_image {'name': 'B033-exposure-draft.png', 'filepath': '//cam1385.png', 'packed': True} does not name the replaced picture"]
+FAIL already_applied record passes its own check ["photo-apply record old_image {'name': 'B033-exposure-draft.png', 'filepath': '//cam1385.png', 'packed': True} does not name the replaced picture"]
+image deleted problems: []
+manifest deleted problems: []
+PASS hostile record surfaces dict named
+PASS hostile record applied_material list named
+PASS hostile record capture_frame bool named
+PASS hostile record kind list named
+PASS hostile record old_image list named
+PASS hostile record record list named
+PASS tampered blend FAILs real check
+PASS mutant without blend-sha check passes tampered (cases bite)
+FAILURES ['slot without slot_index applies or refuses by name', 'already_applied record passes its own check']

@@ -1,0 +1,22 @@
+{
+ "job": "U3-COMPARE",
+ "verdict": "PASS",
+ "n_fails": 0,
+ "frames": [
+  813,
+  1330
+ ],
+ "gen_sha256": "253767d9d8c90b06d894e39d43e45849bb0fa8c08ea33815e5a47a9c98fc7fc0",
+ "ref_source_sha256": "a61a5be80de42cdcf7fe87afacce37402bce094fe0b8551ccb2f9c2fd44a3c7a",
+ "judged": {
+  "matrix": 398911,
+  "presence": 415954,
+  "colour": 398911,
+  "head_geometry": 0,
+  "camera_px": 7546,
+  "finite": 819060,
+  "removed": 2
+ },
+ "camera_worst_px": 0.010525775749990847,
+ "fails": []
+}

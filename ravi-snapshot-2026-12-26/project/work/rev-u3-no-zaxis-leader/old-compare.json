@@ -1,0 +1,41 @@
+{
+ "job": "U3-COMPARE",
+ "verdict": "FAIL",
+ "n_fails": 3,
+ "frames": [
+  1,
+  842
+ ],
+ "gen_sha256": "c65cc709da8624d4ab7e07210f546a11830d0e3f131eefbd0b8075682eaafa36",
+ "ref_source_sha256": "a61a5be80de42cdcf7fe87afacce37402bce094fe0b8551ccb2f9c2fd44a3c7a",
+ "judged": {
+  "matrix": 634381,
+  "presence": 820950,
+  "colour": 634555,
+  "head_geometry": 174,
+  "camera_px": 10592,
+  "finite": 1302273,
+  "removed": 2
+ },
+ "camera_worst_px": 0.027775313607786005,
+ "fails": [
+  [
+   1,
+   "GridZ | spindle",
+   "drawn-but-removed",
+   "drawn on 842 GEN frame(s)"
+  ],
+  [
+   203,
+   "Leader | galleon",
+   "drawn-but-removed",
+   "drawn on 640 GEN frame(s)"
+  ],
+  [
+   1,
+   "GridZ | spindle",
+   "undeclared-in-gen",
+   ""
+  ]
+ ]
+}

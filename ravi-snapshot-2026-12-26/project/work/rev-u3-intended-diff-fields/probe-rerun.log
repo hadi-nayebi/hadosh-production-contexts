@@ -1,0 +1,86 @@
+PASS 15 entries got 15
+PASS axis-head-size-lift.proof present
+PASS axis-head-size-lift.known_bad present
+PASS axis-head-size-lift.span present
+PASS axis-head-size-lift.pattern present
+PASS boat-head-lift.proof present
+PASS boat-head-lift.known_bad present
+PASS boat-head-lift.span present
+PASS boat-head-lift.pattern present
+PASS tether-live-anchor.proof present
+PASS tether-live-anchor.known_bad present
+PASS tether-live-anchor.span present
+PASS tether-live-anchor.pattern present
+PASS thread-shadows-off.proof present
+PASS thread-shadows-off.known_bad present
+PASS thread-shadows-off.span present
+PASS thread-shadows-off.pattern present
+PASS map-true-xy.proof present
+PASS map-true-xy.known_bad present
+PASS map-true-xy.span present
+PASS map-true-xy.pattern present
+PASS print-world.proof present
+PASS print-world.known_bad present
+PASS print-world.span present
+PASS print-world.pattern present
+PASS arrow-world-size.proof present
+PASS arrow-world-size.known_bad present
+PASS arrow-world-size.span present
+PASS arrow-world-size.pattern present
+PASS workshop-sign-linked.proof present
+PASS workshop-sign-linked.known_bad present
+PASS workshop-sign-linked.span present
+PASS workshop-sign-linked.pattern present
+PASS emphasis-on-word.proof present
+PASS emphasis-on-word.known_bad present
+PASS emphasis-on-word.span present
+PASS emphasis-on-word.pattern present
+PASS exit-shrink-14f.proof present
+PASS exit-shrink-14f.known_bad present
+PASS exit-shrink-14f.span present
+PASS exit-shrink-14f.pattern present
+PASS text-face-constraint.proof present
+PASS text-face-constraint.known_bad present
+PASS text-face-constraint.span present
+PASS text-face-constraint.pattern present
+PASS leader-rig-ends.proof present
+PASS leader-rig-ends.known_bad present
+PASS leader-rig-ends.span present
+PASS leader-rig-ends.pattern present
+PASS z-axis-not-introduced.proof present
+PASS z-axis-not-introduced.known_bad present
+PASS z-axis-not-introduced.span present
+PASS z-axis-not-introduced.pattern present
+PASS leader-only-when-needed.proof present
+PASS leader-only-when-needed.known_bad present
+PASS leader-only-when-needed.span present
+PASS leader-only-when-needed.pattern present
+PASS bead-on-arrow.proof present
+PASS bead-on-arrow.known_bad present
+PASS bead-on-arrow.span present
+PASS bead-on-arrow.pattern present
+FAIL diff confined to 11 added fields
+PASS 11 fields added
+PASS pin unit inputs+script match live stale []
+FAIL pin unit pinned_by U3-COMPARE-HARDEN
+PASS pin c01 inputs+script match live stale []
+FAIL pin c01 pinned_by U3-COMPARE-HARDEN
+FAIL pin c02 inputs+script match live stale ['unit3-build/spec/intended-differences.json', 'unit3-build/compare_gen_u3.py (script)']
+PASS pin c02 pinned_by U3-INTENDED-DIFF-FIELDS
+FAIL pin c03 inputs+script match live stale ['unit3-build/spec/intended-differences.json', 'unit3-build/compare_gen_u3.py (script)']
+PASS pin c03 pinned_by U3-INTENDED-DIFF-FIELDS
+FAIL pin c04 inputs+script match live stale ['unit3-build/spec/intended-differences.json', 'unit3-build/compare_gen_u3.py (script)']
+PASS pin c04 pinned_by U3-INTENDED-DIFF-FIELDS
+FAIL pin c05 inputs+script match live stale ['unit3-build/spec/intended-differences.json', 'unit3-build/compare_gen_u3.py (script)']
+PASS pin c05 pinned_by U3-INTENDED-DIFF-FIELDS
+FAIL pin c06 inputs+script match live stale ['unit3-build/spec/intended-differences.json', 'unit3-build/compare_gen_u3.py (script)']
+PASS pin c06 pinned_by U3-INTENDED-DIFF-FIELDS
+PASS live intended problems none []
+PASS hostile known_bad removed refused by name ['workshop-sign-linked: known_bad missing']
+PASS hostile pattern emptied refused by name ['emphasis-on-word: pattern missing']
+PASS hostile known_bad blank refused by name ['exit-shrink-14f: known_bad missing']
+PASS hostile pattern null refused by name ['bead-on-arrow: pattern missing']
+PASS hostile known_bad falsy list refused by name ['text-face-constraint: known_bad missing']
+PASS hostile empty differences refused by name ['intended-differences.json has no differences list']
+PASS hostile differences missing refused by name ['intended-differences.json has no differences list']
+PROBE FAILURES ['diff confined to 11 added fields', 'pin unit pinned_by', 'pin c01 pinned_by', 'pin c02 inputs+script match live', 'pin c03 inputs+script match live', 'pin c04 inputs+script match live', 'pin c05 inputs+script match live', 'pin c06 inputs+script match live']

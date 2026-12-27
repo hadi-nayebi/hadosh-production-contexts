@@ -1,0 +1,24 @@
+PASS manifest blend == live blend 1caac6a224888d0321f35d452fc701adc6f62ba8aed8799e80660c7964bd4962
+PASS manifest input draft/draft_core.py 
+PASS manifest input draft/draft_preset.py 
+PASS manifest input kit/assets/dictionary.blend 
+PASS manifest input kit/assets/grid.blend 
+PASS manifest input kit/render_preset.py 
+PASS manifest input kit/workshop_set.blend 
+PASS manifest input unit3-build/assets/u3_props.blend 
+PASS pin script == live compare 
+PASS pin input unit3-build/spec/arrows.json 
+PASS pin input unit3-build/spec/boats_map.json 
+PASS pin input unit3-build/spec/intended-differences.json 
+PASS pin input unit3-build/spec/leaders.json 
+PASS pin input unit3-build/spec/sets.json 
+pin inputs 5 pinned_by U3-REBIND-C05-BEAD
+PASS check draft-frames PASS bound to applied blend PASS 1caac6a2
+PASS check every-frame-compare PASS bound to applied blend PASS 1caac6a2
+PASS check unit-gate PASS bound to applied blend PASS 1caac6a2
+PASS check photo-apply PASS bound to applied blend PASS 1caac6a2
+PASS draft PNG count 172 172
+delivered C5 Unit-03-C5-draft.mp4 b31cc73c7bb68694d71bc195da8362eadf235b7ce49381ee0154b36e81461127
+delivered C5 Unit-03-C5-still-f2968.png bd0e7da995e092240e92e0db630ec076c4b3eba39fca0561f6179812b415ac86
+delivered C5 Units-01-02-03C1C2C3C4C5-joined-draft.mp4 e3131006f2a956ea5bfd6b9612ee7165dd054d3817d261bc1491b55702df3f03
+VERIFY-FINAL ALL PASS

@@ -1,0 +1,6 @@
+pin_compare REFUSED: honest proof is not PASS/int n_fails 0/job WRONG-LABEL: {'job': 'U3-COMPARE', 'verdict': 'PASS', 'n_fails': 0}
+hostile_rc=4
+870f679a0e941c684321c59cedf8475b49f1c649e07761297202f36264047000  draft/u3/c03/compare.json
+cpulock: normal waited 17.7s
+{"chunk": "c03", "step": 3, "percent": 40, "samples": 1, "rendered_frames": 296, "problems": 0, "first": [], "manifest_problems": []}
+draftframes_rc=0

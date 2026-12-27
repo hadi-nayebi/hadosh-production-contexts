@@ -1,0 +1,26 @@
+dump frames [3432, 4084] keys 1651 not_evaluated [] seal True fdbc8d35
+GridZ/spindle keys []
+Leader thread | carrack drawn in C6 (3462, 4084, 623)
+Leader thread | houseboat drawn in C6 (3462, 4084, 623)
+B035 | Copper line drawn in C6 (3462, 4084, 623)
+Fleet | Houseboat drawn in C6 (3462, 3643, 182)
+Fleet | Speedboat drawn in C6 (3462, 3643, 182)
+Shimmer bead | speedboat | rim drawn in C6 (3926, 3938, 13)
+Shimmer bead | speedboat | core drawn in C6 (3926, 3938, 13)
+f 3462 fleet shapes 2 word labels 12
+f 3643 fleet shapes 2 word labels 12
+f 3644 fleet shapes 0 word labels 12
+f 3800 fleet shapes 0 word labels 12
+f 3926 fleet shapes 0 word labels 12
+f 3938 fleet shapes 0 word labels 12
+f 4084 fleet shapes 0 word labels 12
+pin script live match True
+pin inputs live match {'unit3-build/spec/arrows.json': True, 'unit3-build/spec/boats_map.json': True, 'unit3-build/spec/intended-differences.json': True, 'unit3-build/spec/leaders.json': True, 'unit3-build/spec/sets.json': True}
+film checks {'draft-frames': 'PASS', 'every-frame-compare': 'PASS', 'unit-gate': 'PASS'} blend fdbc8d35
+blend live sha fdbc8d35
+draft pngs 209 first 3462 last 4084 step3 grid ok True empty []
+PROBE DONE
+bead proof dump=unit3-build/dump-gen-c06 frames episode 3704-3849 + sweep 3926-3938 worst {'axis_dist': 0.0, 'along_err': 0.0, 'basis_err': 2e-06}
+BEAD PASS
+U3-COMPARE PASS fails 0 frames 3432 4084 judged {'matrix': 523509, 'presence': 558315, 'colour': 541166, 'head_geometry': 7836, 'camera_px': 7253, 'finite': 1108452, 'removed': 2, 'boat_arrow': 7836, 'leader': 1959, 'bead': 26} camera worst px 3.553679504659075e-05
+{"chunk": "c06", "step": 3, "percent": 40, "samples": 1, "rendered_frames": 209, "problems": 0, "first": [], "manifest_problems": []}

@@ -1,0 +1,88 @@
+{
+ "range": [
+  2189,
+  2948
+ ],
+ "kept_map_arrows": [
+  "galleon",
+  "yacht",
+  "runabout",
+  "canoe",
+  "kayak",
+  "coracle",
+  "longship",
+  "trireme",
+  "carrack",
+  "hovercraft",
+  "houseboat",
+  "speedboat"
+ ],
+ "skipped": [
+  {
+   "row": "arrows.overlap_episodes",
+   "owners": {},
+   "why": "no kept map arrow has episode timing",
+   "was": "TODO_DUMP:keep a shrink only where two heads overlap in WORLD space (canoe/kayak x0.904, houseboat/speedboat x0.612 in v6; thinner-only heads = Hadi's call)"
+  }
+ ],
+ "unbuilt": {},
+ "unbuilt_materials": {},
+ "owned_rows_dropped": [],
+ "owned_rows_by_file": {},
+ "post_build_rows": [
+  {
+   "row": "camera.proof.worst_px",
+   "why": "roundtrip writes it after the build (worst projected camera error)"
+  },
+  {
+   "row": "u3-hide-render.intended_diff_frames",
+   "why": "roundtrip writes it after the build (compare output)"
+  }
+ ],
+ "proof": "walk of every scoped file: 0 strings name an unbuilt object",
+ "spec_dir": "/home/hatch/workspace/projects/section-zero-blender/work/rev-u3-sheen-head-expose/u3/spec",
+ "inputs": {
+  "INDEX.json": "329cc96e2f6f87c27cef76f577ef6928dbf9dc8ca5096b0184527d80ccb1503b",
+  "anim.json": "76f2cf9f839f75dca920cf30b13a373988387716c27936e73e72650ddcf29bda",
+  "arrows.json": "85aea458ce4e48c90a0e4489f8081ad6923dba4197af58d6a641ae308cd3f977",
+  "assets.json": "47bc92a7cdfb64b987333b3a5439bcf64500582a477ca48fec6d0104339f2663",
+  "boats_map.json": "909664eff141c2d1f286f49f72994f6fc6fc393de251c29b15fc053f531a2135",
+  "camera.json": "9230cce1c06cfdd336c757156503e785348ad6f972a997d65c3a53d18f72a09a",
+  "dictionary_rig.json": "6619c8a05cfa845a36b46f48cc47bb845ad5caabf15741cf9be41c1d4f732332",
+  "fades.json": "3619f5d55d71d802b5f62a32f470f39c4640980d3ff47493aee83c5c1011e0bd",
+  "intended-differences.json": "f2a4c5d4c74849e2577bd29dcf4bcd0d0ef5dc933ca1b1a609d60f506bbdf7f5",
+  "layout.json": "644ee474a0614bec502a3985d4462588f211f861b54778da920d7f0d33cd6928",
+  "leaders.json": "8722c664ea1747411a5004095a498d24e1248febab332ed12f1a1a8857dce878",
+  "look.json": "3507a1908b4196cebbf6fb85b113ec1536aa13b8d887cdbb0a314dc9112d021d",
+  "render.json": "c53477d2d2cc9aeb2b5524f9b0d7f21ce6fdd2c92c5c7e3e93bf63a91c983e68",
+  "sets.json": "9b1c11a79ab4cbdb9b19872f67b807794229d0b8ffe5962a8f7c66d9d3dbc715",
+  "sound.json": "3470deab42245cc462b310b62aed4a558dfe8fad4dcb15787aa1a07ffe9b0b29",
+  "u3-hide-render.json": "36f11a7114467cf8fd58c7087706b4bc08439550758b22b60141faedb83dec06"
+ },
+ "scoped_inputs": {
+  "INDEX.json": "329cc96e2f6f87c27cef76f577ef6928dbf9dc8ca5096b0184527d80ccb1503b",
+  "anim.json": "76f2cf9f839f75dca920cf30b13a373988387716c27936e73e72650ddcf29bda",
+  "arrows.json": "3ee5b0a493dc9a85d47a4e5228942dedcea583597cc168b437b8a20abda64afb",
+  "assets.json": "47bc92a7cdfb64b987333b3a5439bcf64500582a477ca48fec6d0104339f2663",
+  "boats_map.json": "909664eff141c2d1f286f49f72994f6fc6fc393de251c29b15fc053f531a2135",
+  "camera.json": "9230cce1c06cfdd336c757156503e785348ad6f972a997d65c3a53d18f72a09a",
+  "dictionary_rig.json": "6619c8a05cfa845a36b46f48cc47bb845ad5caabf15741cf9be41c1d4f732332",
+  "fades.json": "3619f5d55d71d802b5f62a32f470f39c4640980d3ff47493aee83c5c1011e0bd",
+  "intended-differences.json": "f2a4c5d4c74849e2577bd29dcf4bcd0d0ef5dc933ca1b1a609d60f506bbdf7f5",
+  "layout.json": "644ee474a0614bec502a3985d4462588f211f861b54778da920d7f0d33cd6928",
+  "leaders.json": "8722c664ea1747411a5004095a498d24e1248febab332ed12f1a1a8857dce878",
+  "look.json": "3507a1908b4196cebbf6fb85b113ec1536aa13b8d887cdbb0a314dc9112d021d",
+  "render.json": "c53477d2d2cc9aeb2b5524f9b0d7f21ce6fdd2c92c5c7e3e93bf63a91c983e68",
+  "sets.json": "9b1c11a79ab4cbdb9b19872f67b807794229d0b8ffe5962a8f7c66d9d3dbc715",
+  "sound.json": "3470deab42245cc462b310b62aed4a558dfe8fad4dcb15787aa1a07ffe9b0b29",
+  "u3-hide-render.json": "36f11a7114467cf8fd58c7087706b4bc08439550758b22b60141faedb83dec06"
+ },
+ "dump": {
+  "dir": "/home/hatch/workspace/projects/section-zero-blender/work/rev-u3-sheen-head-expose/u3/dump",
+  "label": "v6",
+  "source": "/home/hatch/workspace/projects/section-zero-blender/unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v6.blend",
+  "sha256": "a61a5be80de42cdcf7fe87afacce37402bce094fe0b8551ccb2f9c2fd44a3c7a",
+  "rule": "present & finite & max world column length > 0.001",
+  "pres_sha256": "3fff0c5fcd303f0373ff67ffd2b9c7b0005976556d056c5b83492263a2d77462"
+ }
+}
