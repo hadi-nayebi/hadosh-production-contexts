@@ -1,0 +1,1006 @@
+"""kit/arrow_layer.py -- builder layer for map arrows, history rods, the hub grid and leaders (KIT-BUILD-ARROWS-GRID,
+Dec 25 2026; gap G1, Hadi's screenshots #5 #6 #7).
+
+Why: kit/build_unit.py read no arrows/leaders/grid spec, so a GEN built from the Unit 3 spec would have carried the v6
+arrows (oversized sunk heads, grid 0.058 u below the arrow tails) unchanged. The specs were consumed only by checks.
+
+One source: every number the builder places comes from the SAME functions the gate judges with --
+  arrow_pair.spec_problems  (spec entry filled, BOUND keys present: shaft_d, length, overlap)
+  arrow_seat.plan_arrow      (head built once from the kit standard x declared static overlap; axis z by the seat rule)
+  grid_asset.Occurrence      (one linked kit master grid, origin == Hub, translation only, world axes, constant scale)
+  leader_rig.build_leader    (Stretch To rig, no parent scale, shadow off, kit fade)
+so a built arrow cannot disagree with the check that judges it.
+
+Hub rule (G1; Ravi 20:22 after the hub review): ONE hub point = sets.json grid.instance.origin, which must equal the
+reviewed <unit>-build/spec-hub-fill.json hub.point read at build time (never hard-coded). Every map arrow's tail sits at
+the hub and EVERY arrow -- boat arrows and the EARLIER/RECENT history axis on the grid's Y line -- has planned axis z ==
+hub z (+/- arrow_seat.TOL_SEAT); a per-arrow height is refused by name, not loosened. arrows.json
+map_arrows.defaults.seat.hub_z, when declared, must equal the grid origin z. History rods keep their own start/end XY
+from the spec (they start 0.083 u off the hub along +/-Y); z is never a literal.
+
+Direction: a map arrow points along its boat's story angle (boats_map.json boats[] {boat, angle_deg, length};
+degrees counter-clockwise from world +X on the tray plane). Its length is the arrow spec length; a boats_map length
+that differs is refused (one length, never two).
+
+World-space rule (Hadi Dec 24 15:18): arrows are real 3D objects -- round shaft + cone head (Hadi Dec 23 arrow
+standard), placed and sized in world units; nothing reads the camera. The grid's screen-width modifier is the kit
+asset's own (same as Unit 1/2); placing it needs the camera object, so the grid layer runs after the camera layer.
+
+Look route and completeness (KIT-BUILD-ARROWS-GRID-2, after review REV-KIT-BUILD-ARROWS-GRID found a dropped galleon
+leader, grey faceted arrows, a stretched grid passing and a silent missing hub fill):
+  * every arrow entry declares material {shaft: name | [band names], head: name}; names resolve to exactly one material
+    the assets library carries, checked for every arrow and leader BEFORE anything is built (preflight_problems);
+    each boat owns its materials, the history-axis colour is reserved (material_owner_problems);
+  * meshes follow the kit 3D standard (kit/arrows.py): SEGMENTS_3D=24 sides, smooth sides, flat caps, a separate
+    cone cap ring; a banded shaft (speedboat sheen, 24 bands) gets one slot per band tail->head; verify_looks asserts
+    materials, per-face slots and shading on the built meshes;
+  * every key/list the layer reads is built, cross-checked, or refused by name (arrows.json, map_arrows, defaults,
+    history_axis_placement, overlap_episodes, leaders items AND more_items); leaders.print is owned by the photo
+    layer (U3-PHOTO-REEXPOSE); leader look comes from `material`, a declared `colour` is refused (no build route);
+  * verify_grid requires one uniform grid scale == the planned size; a unit declaring arrows must have its reviewed
+    spec-hub-fill.json (missing = refused by name).
+
+Plain Python except the build_* / verify_* functions, which take bpy as an argument (tests drive them with a fake).
+"""
+import json
+import math
+import os
+import sys
+
+_KIT = os.path.dirname(os.path.abspath(__file__))
+if _KIT not in sys.path:
+    sys.path.insert(0, _KIT)
+import arrow_seat as _S   # noqa: E402
+import arrow_pair as _P   # noqa: E402
+
+TODO = 'TODO'             # any string containing it (TODO_DUMP:...) is an unfilled spec value
+SEGMENTS = 24             # round shaft/cone sides = kit/arrows.SEGMENTS_3D (kit 3D arrow standard; test asserts equal).
+                          # Silhouette chord error of the 0.1224 head: r(1-cos(pi/24)) = 0.00052 u, sub-pixel at every
+                          # v6 camera depth (<= 5.54 u: one 1280-px pixel there is 0.0045 u); sides smooth, caps flat.
+TOL_GEOM = 1e-6           # built mesh vs plan (world units); float32 storage error is ~1e-8 at these sizes
+GRID_ENV = 'workshop'     # the tray sits in the workshop: Z spindle variant (kit grid look, identical film-wide)
+HUB_NAME = 'Hub | tray'
+COLL_NAME = 'U3 | arrows'
+
+
+class LayerError(ValueError):
+    """A spec problem the layer refuses by name (never a silent default)."""
+
+
+def _todo(x, path):
+    if isinstance(x, str):
+        return [path] if TODO in x else []
+    if isinstance(x, dict):
+        return [p for k, v in x.items() for p in _todo(v, '%s.%s' % (path, k))]
+    if isinstance(x, (list, tuple)):
+        return [p for i, v in enumerate(x) for p in _todo(v, '%s[%d]' % (path, i))]
+    return []
+
+
+def _refuse_todo(x, path):
+    t = _todo(x, path)
+    if t:
+        raise LayerError('%s not filled (%s still TODO; U3-SPEC-FILL owns it)' % (path, ', '.join(t[:6])))
+
+
+def _vec(v, n, name):
+    if not isinstance(v, (list, tuple)) or len(v) != n:
+        raise LayerError('%s: expected %d numbers, got %r' % (name, n, v))
+    try:
+        return tuple(_S._num(c, name) for c in v)
+    except ValueError as e:
+        raise LayerError(str(e))
+
+
+def _load(d, n):
+    p = os.path.join(d, n + '.json')
+    return json.load(open(p)) if os.path.exists(p) else None
+
+
+# ------------------------------------------------------------------ pure plan
+def arrow_names(aid, kind):
+    """Object names of one arrow rig (v6 rig grammar, so anim.json draw-on keys bind by name). Boat arrows keep the v6
+    names Vector/Length/Shaft/Head | <boat> (the G9 shaft regex '^Shaft \\| ' finds boat arrows only); the cone is
+    'Arrowhead | <boat>' (v6 'Arrowhead.0NN' is not reused: a v6 head can never be mistaken for a built one).
+    History rods: 'History vector/length/head | <id>', shaft 'Rod | <id>'."""
+    if kind == 'map':
+        return {'root': 'Vector | %s' % aid, 'length': 'Length | %s' % aid, 'shaft': 'Shaft | %s' % aid,
+                'headpivot': 'Head | %s' % aid, 'head': 'Arrowhead | %s' % aid}
+    return {'root': 'History vector | %s' % aid, 'length': 'History length | %s' % aid, 'shaft': 'Rod | %s' % aid,
+            'headpivot': 'History head | %s' % aid, 'head': 'Arrowhead | %s' % aid}
+
+
+def _plan_entry(e, where):
+    if not isinstance(e, dict):
+        raise LayerError('%s: arrow entry is not a dict' % where)
+    _refuse_todo(e, where)
+    bad = _P.spec_problems(e)
+    if bad:
+        raise LayerError('%s: %s' % (where, '; '.join(bad)))
+    return _S.plan_arrow(e)
+
+
+MAT_KEYS = ('shaft', 'head')
+
+
+def _name(v, where):
+    if not isinstance(v, str) or not v.strip() or v != v.strip():
+        raise LayerError('%s: material name must be a non-empty string without edge spaces, got %r' % (where, v))
+    return v
+
+
+def plan_material(e, where):
+    """The arrow's look route (review REV-KIT-BUILD-ARROWS-GRID finding 2: GEN arrows were built with no material and
+    would render default grey). Declared per arrow entry as
+        material: {shaft: <name> | [<band 1 name>, ..., <band N name>], head: <name>}
+    names of materials the assets library carries (v6 grammar: 'Map | <boat> | line', canoe/hovercraft heads
+    'Map | <boat> | head honey W4b', speedboat shaft 24 sheen bands 'Map | speedboat | line | sheen shaft 01..24'
+    that look.json animates). A list shaft is built as N equal bands along the shaft, tail to head, band k -> slot k.
+    Missing, empty, unknown keys or duplicate band names are refused by name -- never a default colour."""
+    m = e.get('material')
+    if m is None:
+        raise LayerError('%s: material missing (declare {shaft, head} material names carried by the assets library; '
+                         'an arrow without one renders default grey)' % where)
+    if not isinstance(m, dict):
+        raise LayerError('%s: material must be {shaft, head}, got %r' % (where, m))
+    unk = sorted(str(k) for k in m if k not in MAT_KEYS)
+    miss = [k for k in MAT_KEYS if k not in m]
+    if unk or miss:
+        raise LayerError('%s: material keys must be exactly shaft, head (unknown %s, missing %s)' % (where, unk, miss))
+    sh = m['shaft']
+    bands = [_name(x, where + '.material.shaft[%d]' % i) for i, x in enumerate(sh)] if isinstance(sh, list) \
+        else [_name(sh, where + '.material.shaft')]
+    if not bands:
+        raise LayerError('%s: material.shaft band list is empty' % where)
+    if len(set(bands)) != len(bands):
+        raise LayerError('%s: material.shaft band names repeat %r (one slot per band)' % (where, bands))
+    return {'shaft': bands, 'head': _name(m['head'], where + '.material.head')}
+
+
+def material_owner_problems(plans):
+    """Each map arrow owns its materials (look.json keys emphasis per material: a shared one would light two boats);
+    the history axis materials are the reserved axis colour and appear on no boat arrow (Hadi Dec 23 label/colour
+    standard: axes in a colour reserved for axes). EARLIER/RECENT may share theirs (one axis)."""
+    use = {}
+    for p in plans:
+        for nm in set(p['material']['shaft'] + [p['material']['head']]):
+            use.setdefault(nm, []).append(p)
+    bad = []
+    for nm, ps in sorted(use.items()):
+        kinds = {p['kind'] for p in ps}
+        maps = [p['id'] for p in ps if p['kind'] == 'map']
+        if 'history' in kinds and maps:
+            bad.append('material %r is the reserved history-axis colour and also on boat arrow(s) %s' % (nm, maps))
+        elif len(maps) > 1:
+            bad.append('material %r shared by boat arrows %s (each boat owns its look; emphasis would leak)' % (nm, maps))
+    return bad
+
+
+ARROWS_KEYS = {'map_arrows', 'history_axis', 'history_axis_placement', 'overlap_episodes'}
+DOC_KEYS = {'_status', 'layer', 'patterns', 'kit', 'rules', 'known_bad'}   # prose the builder does not build
+MAP_KEYS = {'defaults', 'items'}
+
+
+def _keys_problems(d, allowed, where):
+    unk = sorted(str(k) for k in d if k not in allowed)
+    if unk:
+        raise LayerError('%s: unknown key(s) %s (the layer builds or cross-checks %s; anything else would be silently '
+                         'dropped)' % (where, unk, sorted(allowed - DOC_KEYS)))
+
+
+def plan_arrows(arrows, boats_map, grid_origin):
+    """-> list of arrow plans {id, kind, names, tail, dir, length, shaft_d, head_len, head_base_d, axis_z, overlap}."""
+    _refuse_todo(arrows.get('map_arrows'), 'arrows.map_arrows')
+    _refuse_todo(arrows.get('history_axis'), 'arrows.history_axis')
+    _refuse_todo(arrows.get('history_axis_placement'), 'arrows.history_axis_placement')
+    _keys_problems(arrows, ARROWS_KEYS | DOC_KEYS, 'arrows.json')
+    out, seen = [], set()
+    hub = grid_origin
+    ma = arrows.get('map_arrows')
+    if not isinstance(ma, dict):
+        raise LayerError('arrows.map_arrows missing (arrows.json declares the layer)')
+    _keys_problems(ma, MAP_KEYS, 'arrows.map_arrows')
+    dfl = ma.get('defaults') or {}
+    _keys_problems(dfl, {'seat', 'sizing'}, 'arrows.map_arrows.defaults')
+    _keys_problems(dfl.get('seat') or {}, {'surface', 'surface_z', 'hub_z'}, 'arrows.map_arrows.defaults.seat')
+    items = ma.get('items')
+    if not isinstance(items, list) or not items:
+        raise LayerError('arrows.map_arrows.items: must be a non-empty list of arrow entries')
+    hz = ((ma.get('defaults') or {}).get('seat') or {}).get('hub_z')
+    if hz is not None and abs(_S._num(hz, 'map_arrows.defaults.seat.hub_z') - hub[2]) > _S.TOL_SEAT:
+        raise LayerError('map_arrows.defaults.seat.hub_z %.6g != grid origin z %.6g (grid not at the hub: one hub, '
+                         'grid master instance at exactly the same point)' % (hz, hub[2]))
+    if boats_map is None:
+        raise LayerError('boats_map.json missing (map arrow directions come from the story angles)')
+    _refuse_todo(boats_map.get('boats'), 'boats_map.boats')
+    boats = {}
+    for b in boats_map['boats']:
+        if not isinstance(b, dict) or not isinstance(b.get('boat'), str):
+            raise LayerError('boats_map.boats: entry without boat name: %r' % (b,))
+        if b['boat'] in boats:
+            raise LayerError('boats_map.boats: duplicate boat %r' % b['boat'])
+        boats[b['boat']] = b
+    for i, e in enumerate(items):
+        p = _plan_entry(e, 'map_arrows.items[%d]' % i)
+        aid = p['id']
+        if aid in seen:
+            raise LayerError('%s: duplicate arrow id' % aid)
+        seen.add(aid)
+        if abs(p['axis_z'] - hub[2]) > _S.TOL_SEAT:
+            raise LayerError('%s: planned axis z %.6g != hub z %.6g (per-arrow hub height refused: every arrow whose '
+                             'tail sits at the hub shares one height; fix surface_z/clearance in the spec)'
+                             % (aid, p['axis_z'], hub[2]))
+        b = boats.get(aid)
+        if b is None:
+            raise LayerError('%s: no boats_map entry (direction comes from the story angle)' % aid)
+        ang = _S._num(b.get('angle_deg'), '%s angle_deg' % aid)
+        if 'length' in b and abs(_S._num(b['length'], '%s boats_map length' % aid) - float(e['length'])) > TOL_GEOM:
+            raise LayerError('%s: boats_map length %.6g != arrow length %.6g (one length, never two)'
+                             % (aid, b['length'], e['length']))
+        dsz = (dfl.get('seat') or {}).get('surface_z')
+        if dsz is not None and abs(_S._num(dsz, 'defaults.seat.surface_z') - float(e['surface_z'])) > TOL_GEOM:
+            raise LayerError('%s: surface_z %.6g != map_arrows.defaults.seat.surface_z %.6g (one tray floor)'
+                             % (aid, e['surface_z'], dsz))
+        if dfl.get('sizing') is not None and dfl['sizing'] != e.get('sizing'):
+            raise LayerError('%s: sizing %r != map_arrows.defaults.sizing %r' % (aid, e.get('sizing'), dfl['sizing']))
+        a = math.radians(ang)
+        out.append(dict(p, spec=dict(e), kind='map', material=plan_material(e, 'map_arrows.items[%d] %s' % (i, aid)), names=arrow_names(aid, 'map'), tail=(hub[0], hub[1], hub[2]),
+                        dir=(math.cos(a), math.sin(a), 0.0), length=float(e['length']), shaft_d=float(e['shaft_d']),
+                        overlap=e['overlap'], surface_z=float(e['surface_z']), clearance=float(e.get('clearance', 0.0))))
+    extra = sorted(set(boats) - seen)
+    if extra:
+        raise LayerError('boats_map has boats with no map arrow: %s' % extra)
+    pl = arrows.get('history_axis_placement') or {}
+    hist = arrows.get('history_axis') or []
+    if not isinstance(hist, list) or not isinstance(pl, dict):
+        raise LayerError('arrows.history_axis must be a list and history_axis_placement a dict')
+    hid = [e.get('id') for e in hist if isinstance(e, dict)]
+    extra_pl = sorted(str(k) for k in pl if k not in hid)
+    if extra_pl:
+        raise LayerError('history_axis_placement has entries with no history_axis arrow: %s (nothing would build them)'
+                         % extra_pl)
+    for i, e in enumerate(hist):
+        p = _plan_entry(e, 'history_axis[%d]' % i)
+        aid = p['id']
+        if aid in seen:
+            raise LayerError('%s: duplicate arrow id' % aid)
+        seen.add(aid)
+        if abs(p['axis_z'] - hub[2]) > _S.TOL_SEAT:
+            raise LayerError('%s: planned axis z %.6g != hub z %.6g (the history axis lies on the grid Y line and rides '
+                             'the SAME hub height as the boat arrows and the grid; fix shaft_d/surface_z/clearance in '
+                             'the spec)' % (aid, p['axis_z'], hub[2]))
+        se = pl.get(aid)
+        if not isinstance(se, dict):
+            raise LayerError('%s: history_axis_placement entry missing' % aid)
+        s, t = se.get('start'), se.get('end')
+        for nm, v in (('start', s), ('end', t)):
+            if isinstance(v, (list, tuple)) and len(v) == 3 and abs(_S._num(v[2], aid + ' ' + nm) - p['axis_z']) > _S.TOL_SEAT:
+                raise LayerError('%s: placement %s z %.6g is a literal that differs from the seat rule z %.6g '
+                                 '(z comes from plan_arrow, never the spec)' % (aid, nm, v[2], p['axis_z']))
+        s = _vec(list(s)[:2] if isinstance(s, (list, tuple)) else s, 2, aid + ' start')
+        t = _vec(list(t)[:2] if isinstance(t, (list, tuple)) else t, 2, aid + ' end')
+        L = math.hypot(t[0] - s[0], t[1] - s[1])
+        if abs(L - float(e['length'])) > 1e-4:
+            raise LayerError('%s: |end - start| %.6g != spec length %.6g' % (aid, L, e['length']))
+        out.append(dict(p, spec=dict(e), kind='history', material=plan_material(e, 'history_axis[%d] %s' % (i, aid)),
+                        names=arrow_names(aid, 'history'), tail=(s[0], s[1], p['axis_z']),
+                        dir=((t[0] - s[0]) / L, (t[1] - s[1]) / L, 0.0), length=float(e['length']),
+                        shaft_d=float(e['shaft_d']), overlap=e['overlap'], surface_z=float(e['surface_z']),
+                        clearance=float(e.get('clearance', 0.0))))
+    bad = material_owner_problems(out)
+    if bad:
+        raise LayerError('; '.join(bad))
+    episode_problems(arrows.get('overlap_episodes', None), out)
+    return out
+
+
+def episode_problems(eps, plans):
+    """arrows.overlap_episodes is a declared list the layer itself does not build (an episode shrink is keyed in
+    anim.json and judged by world_sizing): when present it must be filled and each entry must name a boat arrow whose
+    overlap timing is 'episode' -- a declared episode with no such arrow would be silently dropped."""
+    if eps is None:
+        return
+    _refuse_todo(eps, 'arrows.overlap_episodes')
+    if not isinstance(eps, list):
+        raise LayerError('arrows.overlap_episodes must be a list of {id, ...}, got %r' % (eps,))
+    by = {p['id']: p for p in plans if p['kind'] == 'map'}
+    for k, ep in enumerate(eps):
+        aid = ep.get('id') if isinstance(ep, dict) else None
+        p = by.get(aid)
+        if p is None or not isinstance(p.get('overlap'), dict) or p['overlap'].get('timing') != 'episode':
+            raise LayerError('arrows.overlap_episodes[%d] %r: no boat arrow with overlap timing "episode" '
+                             '(declare it in that arrow\'s overlap, or remove the episode)' % (k, aid))
+
+
+def plan_grid(sets):
+    g = (sets or {}).get('grid')
+    if g is None:
+        return None
+    _refuse_todo(g.get('instance'), 'sets.grid.instance')
+    ins = g['instance']
+    name = ins.get('name')
+    if not isinstance(name, str) or not name.strip():
+        raise LayerError('sets.grid.instance.name missing')
+    origin = _vec(ins.get('origin'), 3, 'sets.grid.instance.origin')
+    if isinstance(ins.get('size'), (list, tuple)):
+        raise LayerError('sets.grid.instance.size %r: the kit master grid has ONE scale (unit grid x size, world axes, '
+                         'square; grid_asset.Occurrence size = L) -- a v6 [width, height] rectangle is not the kit grid'
+                         % (ins.get('size'),))
+    size = _S._num(ins.get('size'), 'sets.grid.instance.size', positive=True)
+    ap, lv = ins.get('appear'), ins.get('leave')
+    for k, v in (('appear', ap), ('leave', lv)):
+        if isinstance(v, bool) or not isinstance(v, int):
+            raise LayerError('sets.grid.instance.%s must be an int frame, got %r' % (k, v))
+    pulses = ins.get('pulses', [])
+    if not isinstance(pulses, list) or any(isinstance(w, bool) or not isinstance(w, int) for w in pulses):
+        raise LayerError('sets.grid.instance.pulses must be a list of int word frames (grid_asset.Occurrence pulses: '
+                         'the ring peaks after each word), got %r' % (pulses[:3] if isinstance(pulses, list) else pulses,))
+    for k in ins:
+        if k not in ('name', 'origin', 'size', 'appear', 'leave', 'pulses', 'reason', 'level'):
+            raise LayerError('sets.grid.instance: unknown key %r' % k)
+    level = _S._num(ins.get('level', 1.0), 'sets.grid.instance.level', positive=True)
+    if level > 1.0:
+        raise LayerError('sets.grid.instance.level %.6g > 1 (level is the calm alpha cap, 0 < level <= 1)' % level)
+    if not ap < lv:
+        raise LayerError('sets.grid.instance: appear %d must be before leave %d' % (ap, lv))
+    g = dict(name=name, origin=origin, size=size, appear=ap, leave=lv, pulses=list(pulses), level=level,
+             reason=str(ins.get('reason', 'U3 hub grid (G1)')))
+    try:                       # the kit's own event rules (open+exit fit, every pulse inside the event) at plan time
+        grid_occurrence({'grid': g})
+    except AssertionError as e:
+        raise LayerError('sets.grid.instance fails the kit grid event rules: %s' % (e,))
+    return g
+
+
+LEADER_LISTS = ('items', 'more_items')          # every list here is BUILT (review finding 1: more_items was dropped)
+LEADER_OWNED_ELSEWHERE = {'print': 'the B033 photo print (P5b) -- U3-PHOTO-REEXPOSE, not a leader'}
+LEADER_ITEM_KEYS = {'id', 'from', 'to', 'radius', 'shadow', 'enter', 'material'}   # leader_rig fields + look route
+
+
+def plan_leaders(leaders):
+    """-> every leader to build, items then more_items (the galleon leader lives in more_items). Refuses by name: an
+    unknown top-level key (would be silently dropped), duplicate ids across both lists, an item key the builder does
+    not consume ('colour' included: leader_rig never read it -- the look route is `material`, a name the assets library
+    carries, v6 e.g. 'Map | carrack | line'), a missing material, defaults the kit rig cannot honour."""
+    if leaders is None:
+        return []
+    if not isinstance(leaders, dict):
+        raise LayerError('leaders.json must be an object')
+    _keys_problems(leaders, set(LEADER_LISTS) | set(LEADER_OWNED_ELSEWHERE) | DOC_KEYS | {'defaults'}, 'leaders.json')
+    dfl = leaders.get('defaults') or {}
+    _keys_problems(dfl, {'shadow', 'constraint', 'keys'}, 'leaders.defaults')
+    if dfl.get('shadow', False) is not False or dfl.get('constraint', 'STRETCH_TO') != 'STRETCH_TO':
+        raise LayerError('leaders.defaults %r: the kit leader rig is Stretch To with shadow off (P4); other defaults '
+                         'cannot be built' % ({k: dfl.get(k) for k in ('shadow', 'constraint')},))
+    out = []
+    for lst in LEADER_LISTS:
+        v = leaders.get(lst, [])
+        _refuse_todo(v, 'leaders.' + lst)
+        if not isinstance(v, list):
+            raise LayerError('leaders.%s must be a list' % lst)
+        for k, it in enumerate(v):
+            where = 'leaders.%s[%d]' % (lst, k)
+            if not isinstance(it, dict) or not isinstance(it.get('id'), str) or not it['id'].strip():
+                raise LayerError('%s: leader without id' % where)
+            unk = sorted(str(x) for x in it if x not in LEADER_ITEM_KEYS)
+            if unk:
+                raise LayerError('%s %s: key(s) %s not consumed by the leader builder (look comes from `material`; a '
+                                 'declared value with no build route is refused, never dropped)' % (where, it['id'], unk))
+            if 'material' not in it:
+                raise LayerError('%s %s: material missing (a leader without one renders default grey and its fade has '
+                                 'no material to act on)' % (where, it['id']))
+            _name(it['material'], '%s %s.material' % (where, it['id']))
+            out.append(it)
+    ids = [it['id'] for it in out]
+    dup = sorted({i for i in ids if ids.count(i) > 1})
+    if dup:
+        raise LayerError('leaders: duplicate ids across items/more_items %s' % dup)
+    return out
+
+
+HUB_FILL = 'spec-hub-fill.json'    # the reviewed hub measurement (U3-HUB-HEIGHT[-2]) next to the spec dir
+
+
+def hub_fill_problems(d, origin):
+    """The hub is read at build time from the unit's reviewed hub fill (<unit>-build/spec-hub-fill.json hub.point),
+    never hard-coded: the grid origin the spec carries must equal it (two copies that disagree are refused by name).
+    Called only for a unit that declares arrows (Unit 1/2 have no arrows layer); for such a unit a MISSING fill is
+    refused by name (review finding 4: the cross-check used to vanish silently and a shifted hub planned)."""
+    p = os.path.join(os.path.dirname(os.path.abspath(d)), HUB_FILL)
+    if not os.path.exists(p):
+        raise LayerError('%s missing next to the spec dir (%s): a unit declaring arrows reads its hub from the '
+                         'reviewed hub fill at build time, never from sets.json alone' % (HUB_FILL, p))
+    try:
+        hub = json.load(open(p))['hub']['point']
+    except (KeyError, TypeError, ValueError) as e:
+        raise LayerError('%s: hub.point unreadable (%s)' % (p, e))
+    hub = _vec(hub, 3, HUB_FILL + ' hub.point')
+    if math.dist(hub, origin) > 1e-6:
+        raise LayerError('sets.grid.instance.origin %s != %s hub.point %s (grid not at the reviewed hub)'
+                         % (list(origin), HUB_FILL, list(hub)))
+
+
+def plan_layer(d):
+    try:
+        return _plan_layer(d)
+    except LayerError:
+        raise
+    except (ValueError, KeyError, TypeError) as e:     # a malformed value from a kit validator: named, never a crash
+        raise LayerError('%s: %s' % (type(e).__name__, e))
+
+
+def _plan_layer(d):
+    """Unit spec dir -> layer plan, or None when the unit declares no arrows layer (Unit 1/2: no-op).
+    Refuses by name: unfilled TODO, missing grid when arrows exist, grid not at hub, per-arrow hub height."""
+    arrows = _load(d, 'arrows')
+    if arrows is None:
+        if _load(d, 'leaders') is not None:
+            raise LayerError('leaders.json without arrows.json: the layer is declared by arrows.json')
+        return None
+    grid = plan_grid(_load(d, 'sets'))
+    if grid is None:
+        raise LayerError('arrows.json declares map arrows but sets.json has no grid (the hub is the grid origin)')
+    hub_fill_problems(d, grid['origin'])
+    return dict(hub=grid['origin'], grid=grid, arrows=plan_arrows(arrows, _load(d, 'boats_map'), grid['origin']),
+                leaders=plan_leaders(_load(d, 'leaders')))
+
+
+# ------------------------------------------------------------------ rig + mesh data (pure; verify compares against it)
+# Rig grammar = the v6 Unit 3 arrow rig (dump-v6: Vector | <boat> -> Length | <boat> -> Shaft, Vector -> Head -> Arrowhead),
+# so the draw-on timing keys anim.json carries (Vector scale pop, Length scale x, Head location x + scale) bind by name;
+# the geometry under it is rebuilt from the plan (round shaft, standard cone, seated at the hub).
+#   Vector | id   root empty: location = tail (hub), rotation about world Z only = story angle, scale 1 at rest
+#   Length | id   child empty: scale x = shaft length (length - head_len) at rest; y, z stay 1 (radius never scaled)
+#   Shaft | id    unit round shaft, local +X 0..1, radius shaft_d/2, under Length
+#   Head | id     child empty of Vector: location x = length - head_len (head base) at rest
+#   Arrowhead | id  cone, base circle at local 0 (diameter head_base_d), tip at +head_len, under Head
+def shaft_len(p):
+    x1 = p['length'] - p['head_len']
+    if x1 <= 0:
+        raise LayerError('%s: head %.4g longer than the arrow %.4g' % (p['id'], p['head_len'], p['length']))
+    return x1
+
+
+def _ring(x, r, n=None):
+    n = SEGMENTS if n is None else n
+    return [(x, r * math.cos(2 * math.pi * k / n), r * math.sin(2 * math.pi * k / n)) for k in range(n)]
+
+
+def _bands(p):
+    return len(p['material']['shaft']) if 'material' in p else 1
+
+
+def shaft_mesh(p):
+    """Unit round shaft along local +X 0..1 (kit tube grammar, arrows.tube_mesh_data): SEGMENTS sides, one ring per
+    material band boundary (B bands -> B+1 rings, equal spacing tail->head), side quads smooth, end caps flat."""
+    r, n, B = p['shaft_d'] / 2.0, SEGMENTS, _bands(p)
+    v = [c for b in range(B + 1) for c in _ring(b / float(B), r)]
+    f = [(b * n + k, b * n + (k + 1) % n, (b + 1) * n + (k + 1) % n, (b + 1) * n + k) for b in range(B) for k in range(n)]
+    f += [tuple(range(n - 1, -1, -1)), tuple(range(B * n, (B + 1) * n))]
+    return v, f
+
+
+def head_mesh(p):
+    """Cone along local +X (kit arrows.cone_mesh_data grammar): base ring, apex, then a SEPARATE base-cap ring and centre
+    so the smooth side does not smear into the flat cap (the cap is seen on arrows pointing away)."""
+    n = SEGMENTS
+    ring = _ring(0.0, p['head_base_d'] / 2.0)
+    v = ring + [(p['head_len'], 0.0, 0.0)] + ring + [(0.0, 0.0, 0.0)]
+    apex, c0, cc = n, n + 1, 2 * n + 1
+    f = [(k, (k + 1) % n, apex) for k in range(n)] + [(c0 + (k + 1) % n, c0 + k, cc) for k in range(n)]
+    return v, f
+
+
+def mesh_look(p, which):
+    """-> (material names in slot order, material index per face, use_smooth per face), the look the builder assigns
+    and verify asserts. Shaft: B bands -> face (b, k) slot b, sides smooth, 2 caps flat (slot 0 tail, slot B-1 head
+    end). Head: one slot, the SEGMENTS side faces smooth, the SEGMENTS cap faces flat."""
+    n = SEGMENTS
+    if which == 'shaft':
+        B = _bands(p)
+        return (list(p['material']['shaft']), [b for b in range(B) for _ in range(n)] + [0, B - 1],
+                [True] * (B * n) + [False, False])
+    return [p['material']['head']], [0] * (2 * n), [True] * n + [False] * n
+
+
+def rest_pose(p):
+    """Rest (settled) values of the rig channels anim.json may key; verify ties the settled keys to these."""
+    x1 = shaft_len(p)
+    n = p['names']
+    return {(n['root'], 'scale', 0): 1.0, (n['root'], 'scale', 1): 1.0, (n['root'], 'scale', 2): 1.0,
+            (n['length'], 'scale', 0): x1, (n['length'], 'scale', 1): 1.0, (n['length'], 'scale', 2): 1.0,
+            (n['headpivot'], 'location', 0): x1, (n['headpivot'], 'location', 1): 0.0,
+            (n['headpivot'], 'location', 2): 0.0, (n['headpivot'], 'scale', 0): 1.0,
+            (n['headpivot'], 'scale', 1): 1.0, (n['headpivot'], 'scale', 2): 1.0}
+
+
+def root_matrix(p):
+    """4x4 world matrix (row-major lists) of the Vector root: translation = tail, rotation about world Z only."""
+    c, s = p['dir'][0], p['dir'][1]
+    tx, ty, tz = p['tail']
+    return [[c, -s, 0.0, tx], [s, c, 0.0, ty], [0.0, 0.0, 1.0, tz], [0.0, 0.0, 0.0, 1.0]]
+
+
+def world_points(p, which):
+    """Settled world vertices: shaft = Vector @ Length(scale x1) @ unit mesh; head = Vector @ Head(x1) @ cone."""
+    m = root_matrix(p)
+    x1 = shaft_len(p)
+    if which == 'shaft':
+        v = [(x * x1, y, z) for x, y, z in shaft_mesh(p)[0]]
+    else:
+        v = [(x + x1, y, z) for x, y, z in head_mesh(p)[0]]
+    return [tuple(m[i][0] * x + m[i][1] * y + m[i][2] * z + m[i][3] for i in range(3)) for x, y, z in v]
+
+
+ANIM_ALLOWED = {'root': {'scale', 'rotation_euler'}, 'length': {'scale'}, 'headpivot': {'location', 'scale'}}
+EXIT_DOT = 0.05           # an exit/entrance end value is a dot: <= 5% of rest (world_sizing entrance rule)
+
+
+def _kv(keys):
+    ks = sorted(keys, key=lambda k: k['co'][0])
+    return [(float(k['co'][0]), float(k['co'][1])) for k in ks]
+
+
+def anim_problems(plan, channels):
+    """anim.json channels on the rig objects (dump-v6: draw-on = Vector scale pop + Length scale x + Head location x +
+    Head scale; speedboat f3704-3849 heading/length episode = Vector rotation z + Length/Head x).
+      * only ANIM_ALLOWED channels; never root location (tail fixed at the hub), never the mesh objects;
+      * root rotation only about world Z: rotation_euler[0], [1] keys must all be 0; rotation_euler[2] first and last
+        key == the story angle (an episode may turn the arrow and must return to its story heading);
+      * every keyed channel ends at its plan rest value, or (scale/draw-on channels) at a dot <= 5% of rest = exit,
+        with the rest value held at some key (the v6 keys carry v6 lengths 0.919/0.914...: refused by name, so the
+        spec fill re-derives the values from the plan, never keeps two lengths);
+      * Head location x == Length scale x at every frame both are keyed (the head rides the shaft end).
+    """
+    bad = []
+    owner = {}
+    for p in plan['arrows']:
+        for role, nm in p['names'].items():
+            owner[nm] = (p, role)
+    seen = {}
+    for ch in channels or []:
+        if not isinstance(ch, dict) or ch.get('owner') not in owner:
+            continue
+        p, role = owner[ch['owner']]
+        path, idx = ch.get('path'), ch.get('index')
+        tag = '%s: %s %s[%s]' % (p['id'], ch['owner'], path, idx)
+        if path not in ANIM_ALLOWED.get(role, set()):
+            bad.append('%s keyed -- only the draw-on/heading channels %s may be keyed on the arrow rig (tail fixed '
+                       'at the hub in world space)' % (tag, {k: sorted(v) for k, v in ANIM_ALLOWED.items()}))
+            continue
+        kv = _kv(ch['keys']) if ch.get('keys') else ([(None, float(ch['value']))] if 'value' in ch else [])
+        if not kv:
+            bad.append('%s: no keys and no value' % tag)
+            continue
+        seen[(ch['owner'], path, idx)] = kv
+        if path == 'rotation_euler':
+            if idx in (0, 1):
+                if any(abs(v) > TOL_GEOM for _, v in kv):
+                    bad.append('%s: rotation off the world Z axis (tilts the arrow out of the tray plane)' % tag)
+                continue
+            want = math.atan2(p['dir'][1], p['dir'][0])
+            for which, v in (('first', kv[0][1]), ('last', kv[-1][1])):
+                dv = (v - want + math.pi) % (2 * math.pi) - math.pi
+                if abs(dv) > 1e-5:
+                    bad.append('%s: %s heading %.5f rad != story angle %.5f rad (boats_map)' % (tag, which, v, want))
+            continue
+        want = rest_pose(p)[(ch['owner'], path, idx)]
+        last = kv[-1][1]
+        if abs(last - want) <= TOL_GEOM:
+            continue
+        is_dot = path == 'scale' or (role == 'headpivot' and path == 'location' and idx == 0)
+        if is_dot and abs(last) <= EXIT_DOT * abs(want) + 1e-9 and any(abs(v - want) <= TOL_GEOM for _, v in kv):
+            continue
+        bad.append('%s: settles at %.6g, plan rest %.6g (key values from v6 geometry? derive them from the plan)'
+                   % (tag, last, want))
+    for p in plan['arrows']:
+        n = p['names']
+        L, H = seen.get((n['length'], 'scale', 0)), seen.get((n['headpivot'], 'location', 0))
+        if L and H and L[0][0] is not None and H[0][0] is not None:
+            hd = dict(H)
+            off = [(f, v, hd[f]) for f, v in L if f in hd and abs(v - hd[f]) > TOL_GEOM]
+            if off:
+                f, a, b = off[0]
+                bad.append('%s: head off the shaft end at f%d (Length x %.6g vs Head x %.6g; %d frames)'
+                           % (p['id'], f, a, b, len(off)))
+        elif bool(L) != bool(H):
+            bad.append('%s: draw-on keys %s without %s (head would detach from the shaft end)'
+                       % (p['id'], 'Length scale x' if L else 'Head location x', 'Head location x' if L else 'Length scale x'))
+    return bad
+
+
+def _measure(p, shaft_world, head_world):
+    tip = head_world[SEGMENTS]           # head_mesh layout: ring[0:n], apex n, cap ring, cap centre
+    base = head_world[:SEGMENTS]
+    cx = [sum(c[i] for c in base) / len(base) for i in range(3)]
+    hl = math.dist(cx, tip)
+    hb = 2 * max(math.dist(cx, c) for c in base)
+    return hl, hb, cx[2]
+
+
+def gate_records(p, shaft_world, head_world, frame):
+    """The two records the gate's ONE arrow entry point (arrow_pair.check_unit_arrows) judges, from measured
+    evaluated geometry: arrow_seat record and a settled world_sizing record at `frame`."""
+    hl, hb, z = _measure(p, shaft_world, head_world)
+    seat = {'id': p['id'], 'shaft_d': p['shaft_d'], 'length': p['length'], 'overlap': p['overlap'],
+            'head_len': hl, 'head_base_d': hb, 'axis_z': z, 'surface_z': p['surface_z'],
+            'clearance': p.get('clearance', 0.0)}
+    world = {'name': p['id'], 'shaft_d': p['shaft_d'], 'length': p['length'], 'overlap': p['overlap'],
+             'sizing': 'world', 'life': (frame, frame), 'fcurves': [], 'dims': {frame: [hl, hb, hb]}}
+    return seat, world
+
+
+def geometry_problems(p, shaft_world, head_world, spec_entry=None, frame=1):
+    """Built (evaluated settled world vertices) vs plan, then the gate's own entry point on the measured records."""
+    bad = []
+    for nm, got in (('shaft', shaft_world), ('head', head_world)):
+        want = world_points(p, nm)
+        if len(got) != len(want):
+            bad.append('%s %s: %d verts vs plan %d' % (p['id'], nm, len(got), len(want)))
+            continue
+        e = max(math.dist(a, b) for a, b in zip(got, want))
+        if e > TOL_GEOM:
+            bad.append('%s %s: built geometry off the plan by %.3g u' % (p['id'], nm, e))
+    if bad:
+        return bad
+    seat, world = gate_records(p, shaft_world, head_world, frame)
+    return _P.check_unit_arrows([spec_entry or p['spec']], [seat], [world])
+
+
+# ------------------------------------------------------------------ Blender (bpy passed in)
+def _mesh_obj(bpy, name, vf, coll, parent, look=None):
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(vf[0], [], vf[1])
+    if look is not None:
+        mats, idx, smooth = look
+        for m in mats:
+            me.materials.append(m)
+        polys = list(me.polygons)
+        if len(polys) != len(idx):
+            raise LayerError('%s: %d faces built vs %d planned' % (name, len(polys), len(idx)))
+        for poly, i, sm in zip(polys, idx, smooth):
+            poly.material_index = i
+            poly.use_smooth = sm
+    ob = bpy.data.objects.new(name, me)
+    ob.parent = parent
+    coll.objects.link(ob)
+    return ob
+
+
+def _empty(bpy, name, coll, parent, loc=(0.0, 0.0, 0.0), rz=0.0, scale=(1.0, 1.0, 1.0)):
+    e = bpy.data.objects.new(name, None)
+    coll.objects.link(e)
+    e.parent = parent
+    e.rotation_mode = 'XYZ'
+    e.location = loc
+    e.rotation_euler = (0.0, 0.0, rz)
+    e.scale = scale
+    return e
+
+
+def resolve_material(bpy, name, who):
+    """Exactly one material of that name in the shot (carried by the assets library), or refused by name."""
+    hit = [m for m in bpy.data.materials if m.name == name]
+    if not hit:
+        raise LayerError('%s: material %r not in the shot (the assets library must carry it; U3-ASSETS)' % (who, name))
+    if len(hit) > 1:
+        raise LayerError('%s: material %r is ambiguous (%d datablocks of that name from different libraries)'
+                         % (who, name, len(hit)))
+    return hit[0]
+
+
+def build_arrows(bpy, plan, coll):
+    """Make every planned arrow rig at its rest pose, with its declared materials (shaft bands + head) and kit shading
+    (smooth sides, flat caps). Refuses by name if an object of the same name already exists (a v6 arrow carried in by
+    the assets library: the layer builds it, never stacks a second one) or a declared material is not in the shot.
+    Every material is resolved BEFORE any object is made, so a refusal leaves the shot untouched."""
+    mats = {}
+    for p in plan['arrows']:
+        for nm in p['material']['shaft'] + [p['material']['head']]:
+            mats[nm] = resolve_material(bpy, nm, p['id'])
+    made = {}
+    for p in plan['arrows']:
+        for n in p['names'].values():
+            if bpy.data.objects.get(n) is not None:
+                raise LayerError('%s: object %r already in the shot (v6 arrow carried in? exclude it from the '
+                                 'assets extraction; the arrows layer builds it)' % (p['id'], n))
+        n, x1 = p['names'], shaft_len(p)
+        root = _empty(bpy, n['root'], coll, None, p['tail'], math.atan2(p['dir'][1], p['dir'][0]))
+        root['kit_arrow'] = json.dumps({k: p[k] for k in ('id', 'kind', 'length', 'shaft_d', 'head_len',
+                                                          'head_base_d', 'axis_z')})
+        ln = _empty(bpy, n['length'], coll, root, scale=(x1, 1.0, 1.0))
+        hp = _empty(bpy, n['headpivot'], coll, root, loc=(x1, 0.0, 0.0))
+        ls, lh = mesh_look(p, 'shaft'), mesh_look(p, 'head')
+        sh = _mesh_obj(bpy, n['shaft'], shaft_mesh(p), coll, ln, ([mats[x] for x in ls[0]], ls[1], ls[2]))
+        hd = _mesh_obj(bpy, n['head'], head_mesh(p), coll, hp, ([mats[x] for x in lh[0]], lh[1], lh[2]))
+        made[p['id']] = dict(root=root, length=ln, headpivot=hp, shaft=sh, head=hd)
+    return made
+
+
+def look_problems(p, which, mat_names, mat_index, smooth):
+    """Built mesh look (slot material names, per-face material index, per-face use_smooth) == mesh_look plan."""
+    want = mesh_look(p, which)
+    bad = []
+    if list(mat_names) != want[0]:
+        bad.append('%s %s: materials %s != declared %s' % (p['id'], which, list(mat_names)[:4], want[0][:4]))
+    if list(mat_index) != want[1]:
+        bad.append('%s %s: per-face material index differs from the declared bands' % (p['id'], which))
+    if [bool(x) for x in smooth] != want[2]:
+        bad.append('%s %s: shading differs from the kit standard (smooth sides, flat caps; %d/%d faces smooth, '
+                   'plan %d)' % (p['id'], which, sum(map(bool, smooth)), len(smooth), sum(want[2])))
+    return bad
+
+
+def built_look(ob):
+    """(material names, material_index per face, use_smooth per face) of a built mesh object (bpy or fake)."""
+    me = ob.data
+    return ([m.name if m is not None else None for m in me.materials], [q.material_index for q in me.polygons],
+            [q.use_smooth for q in me.polygons])
+
+
+def verify_looks(plan, made):
+    bad = []
+    if not made:
+        return ['arrows: no built objects (empty evidence)']
+    for p in plan['arrows']:
+        m = made.get(p['id'])
+        if m is None:
+            bad.append('%s: not built' % p['id'])
+            continue
+        for which in ('shaft', 'head'):
+            bad += look_problems(p, which, *built_look(m[which]))
+    return bad
+
+
+def verify_arrows(plan, evaluated, frame=1):
+    """evaluated: id -> (shaft world verts, head world verts) at a settled frame (Blender evaluated depsgraph)."""
+    bad = []
+    ids = {p['id'] for p in plan['arrows']}
+    if not evaluated:
+        return ['arrows: no evaluated geometry (empty evidence)']
+    if set(evaluated) != ids:
+        bad.append('arrows built %s vs planned %s' % (sorted(evaluated), sorted(ids)))
+    for p in plan['arrows']:
+        if p['id'] in evaluated:
+            bad += geometry_problems(p, *evaluated[p['id']], frame=frame)
+    return bad
+
+
+def grid_occurrence(plan):
+    import grid_asset as G
+    g = plan['grid']
+    return G.Occurrence(g['name'], HUB_NAME, g['origin'], g['size'], g['appear'], g['leave'], pulses=g['pulses'],
+                        level=g['level'], env=GRID_ENV, z_axis=True, reason=g['reason'])
+
+
+def verify_grid(plan, hub_world, grid_world, arrows_eval=None):
+    """hub_world / grid_world = 4x4 evaluated matrices (row-major). Grid origin == hub point == every map arrow
+    tail; grid axes world and ONE uniform scale == the planned size; hub translation only, scale 1."""
+    bad = []
+    hp = plan['hub']
+    for nm, m in (('hub', hub_world), ('grid', grid_world)):
+        o = (m[0][3], m[1][3], m[2][3])
+        if math.dist(o, hp) > 1e-4:
+            bad.append('%s origin %s off the hub %s by %.3g u' % (nm, o, hp, math.dist(o, hp)))
+        cols = [[m[r][c] for r in range(3)] for c in range(3)]
+        s = [math.sqrt(sum(x * x for x in col)) for col in cols]
+        for c in range(3):
+            for r in range(3):
+                want = (1.0 if r == c else 0.0) * (s[c] if nm == 'grid' else 1.0)
+                if abs(cols[c][r] - want) > 1e-6:
+                    bad.append('%s rotation/scale not world-aligned (col %d)' % (nm, c)); break
+        if nm == 'grid':          # review finding 3: one uniform scale equal to the planned size (Occurrence size)
+            want = float(plan['grid']['size'])
+            if any(abs(x - want) > 1e-6 * max(1.0, want) for x in s):
+                bad.append('grid scale %s != uniform planned size %.6g (kit grid: one scale, square, world axes)'
+                           % ([round(x, 6) for x in s], want))
+    for p in plan['arrows']:
+        if p['kind'] == 'map' and math.dist(p['tail'], hp) > 1e-4:
+            bad.append('%s tail off the hub' % p['id'])
+    return bad
+
+
+# ------------------------------------------------------------------ leaders (kit/leader_rig, one rig per spec item)
+def build_leaders(bpy, plan, coll, fade=None):
+    """Each leaders.json item -> leader_rig.build_leader (Copy Location + Stretch To, no parent scale, shadow off),
+    then kit labels.animate_leader(mode='fade') with the item's enter frame/frames. Ends must already exist (pin/word
+    objects come from the assets layer or the arrows layer) -- validate_leader_spec refuses a missing end by name."""
+    import leader_rig as LR
+    if not plan['leaders']:
+        return []
+    objects = {o.name: o for o in bpy.data.objects}
+    mats = {it['id']: resolve_material(bpy, it['material'], it['id']) for it in plan['leaders']}
+    for it in plan['leaders']:                   # validate every leader before building any (no half-built shot)
+        try:
+            LR.validate_leader_spec(it, objects)
+        except ValueError as e:
+            raise LayerError(str(e))
+    out = []
+    for it in plan['leaders']:
+        line, a, b, req = LR.build_leader(bpy, it, objects, coll)
+        line.data.materials.append(mats[it['id']])    # before the fade: animate_leader fades the line's material
+        if fade is None:
+            import labels
+            labels.animate_leader(line, req['frame'], req['frames'], req['mode'])
+        else:
+            fade(line, req)
+        out.append((it['id'], line, a, b))
+    return out
+
+
+def verify_leader_looks(plan, built):
+    """Every planned leader (items AND more_items) built exactly once, carrying its declared material."""
+    bad = []
+    got = {}
+    for rec in built:
+        got.setdefault(rec[0], []).append(rec[1])
+    for it in plan['leaders']:
+        lines = got.get(it['id'], [])
+        if len(lines) != 1:
+            bad.append('leader %s: built %d times (planned once)' % (it['id'], len(lines)))
+            continue
+        names = [m.name if m is not None else None for m in lines[0].data.materials]
+        if names != [it['material']]:
+            bad.append('leader %s: materials %s != declared [%r]' % (it['id'], names, it['material']))
+    extra = sorted(set(got) - {it['id'] for it in plan['leaders']})
+    if extra:
+        bad.append('leaders built but not planned: %s' % extra)
+    return bad
+
+
+# ------------------------------------------------------------------ grid (kit/grid_asset: one linked master instance)
+def build_hub(bpy, plan, coll):
+    """The ONE hub: an empty at the hub point, translation only (grid_asset.place asserts it), scale 1."""
+    if bpy.data.objects.get(HUB_NAME) is not None:
+        raise LayerError('%r already in the shot (v6 hub/grid carried in? the arrows layer owns it)' % HUB_NAME)
+    return _empty(bpy, HUB_NAME, coll, None, plan['hub'])
+
+
+def build_grid(bpy, plan, hub_obj, camera, out_coll=None):
+    import grid_asset as G
+    linked = G.link_asset()
+    occ = grid_occurrence(plan)
+    bad = G.check_occurrences([occ], {HUB_NAME: tuple(plan['hub'])}, range(occ.appear, occ.leave + 1))
+    if bad:
+        raise LayerError('grid occurrence fails the kit proof: %s' % bad[:5])
+    return G.place(occ, hub_obj, linked, camera, out_coll)
+
+
+# ------------------------------------------------------------------ build_unit entry points
+V6_GRID_ROOTS = ('Grid \u2022 divisions', 'Grid \u2022 size and history')
+
+
+def v6_grid_carried(bpy):
+    """Names of v6 grid objects in the shot: the v6 grid roots and anything parented (at any depth) under them."""
+    out = []
+    for o in bpy.data.objects:
+        q = o
+        while q is not None:
+            if q.name.split('.')[0] in V6_GRID_ROOTS or q.name in V6_GRID_ROOTS:
+                out.append(o.name)
+                break
+            q = q.parent
+    return sorted(out)
+
+
+def preflight_problems(bpy, plan):
+    """Everything the layer needs from the shot, checked BEFORE any object is made (a refusal leaves the shot
+    untouched): every declared material (arrows: shaft bands + head; leaders) resolves to exactly one datablock, and
+    every leader end is an object already in the shot or one this layer builds (Head | <boat> etc.)."""
+    bad = []
+    for p in plan['arrows']:
+        for nm in p['material']['shaft'] + [p['material']['head']]:
+            try:
+                resolve_material(bpy, nm, p['id'])
+            except LayerError as e:
+                bad.append(str(e))
+    have = {o.name for o in bpy.data.objects} | {n for p in plan['arrows'] for n in p['names'].values()}
+    for it in plan['leaders']:
+        try:
+            resolve_material(bpy, it['material'], it['id'])
+        except LayerError as e:
+            bad.append(str(e))
+        for k in ('from', 'to'):
+            on = (it.get(k) or {}).get('obj')
+            if on not in have:
+                bad.append('%s: %s object %r not found (not in the shot, not built by this layer)' % (it['id'], k, on))
+    return bad
+
+
+def layer_arrows(bpy, sc, d, log=print):
+    """L2c (after L2_assets, before L4_anim so anim.json draw-on keys bind to the rig). None = unit declares no
+    arrows layer (Unit 1/2) -> builds nothing, touches nothing."""
+    plan = plan_layer(d)
+    if plan is None:
+        log('L2c arrows: unit declares no arrows layer (no-op)')
+        return None
+    anim = _load(d, 'anim') or {}
+    ch = anim.get('channels') if isinstance(anim.get('channels'), list) else []
+    st = anim.get('static') if isinstance(anim.get('static'), list) else []
+    bad = anim_problems(plan, ch + st)
+    rig_names = {n for p in plan['arrows'] for n in p['names'].values()}
+    if bad:
+        raise LayerError('anim.json keys on the arrow rig disagree with the plan: %s' % bad[:8])
+    v6 = v6_grid_carried(bpy)
+    if v6:
+        raise LayerError('v6 grid objects carried into the shot %s: the kit master grid instance at the hub replaces '
+                         'them (their v6 offsets above the old grid origin -- axis bars +0.008 +/-0.004 -- would cut '
+                         'the boat shafts at the new hub; exclude them from the assets extraction)' % v6[:8])
+    pre = preflight_problems(bpy, plan)
+    if pre:
+        raise LayerError('arrows layer preflight (nothing built): %s' % pre[:8])
+    coll = bpy.data.collections.new(COLL_NAME)
+    sc.collection.children.link(coll)
+    hub = build_hub(bpy, plan, coll)
+    made = build_arrows(bpy, plan, coll)
+    lead = build_leaders(bpy, plan, coll)
+    log('L2c arrows ok: hub', plan['hub'], 'arrows', len(made), 'leaders', len(lead))
+    return dict(plan=plan, hub=hub, made=made, leaders=lead, coll=coll,
+                anim=[c for c in ch if isinstance(c, dict) and c.get('owner') in rig_names])
+
+
+def layer_grid(bpy, sc, ap, camera, log=print):
+    """L6c (after L6_camera: the kit grid's screen-width modifier reads the camera object)."""
+    if ap is None:
+        log('L6c grid: no arrows layer (no-op)')
+        return None
+    g = build_grid(bpy, ap['plan'], ap['hub'], camera)
+    ap['grid'] = g
+    log('L6c grid ok:', g['grid'].name, 'on', ap['hub'].name)
+    return g
+
+
+def _m4(m):
+    return [[float(m[r][c]) for c in range(4)] for r in range(4)]
+
+
+def verify_layer(bpy, sc, ap, log=print):
+    """Blender's own evaluation at the settled frame (scene end: every map arrow drawn, no episode): built world
+    vertices == plan and the gate's entry point (arrow_pair.check_unit_arrows) passes on the measured records;
+    hub and grid at the hub, world axes."""
+    if ap is None:
+        return {'arrows': 'no layer'}
+    def grab(dg, m):
+        pts = []
+        for k in ('shaft', 'head'):
+            ob = m[k].evaluated_get(dg)
+            mw = ob.matrix_world
+            pts.append([tuple(mw @ v.co) for v in ob.data.vertices])
+        return tuple(pts)
+    sc.frame_set(sc.frame_end)
+    dg = bpy.context.evaluated_depsgraph_get()
+    plan = ap['plan']
+    maps = dict(plan, arrows=[p for p in plan['arrows'] if p['kind'] == 'map'])
+    ev = {p['id']: grab(dg, ap['made'][p['id']]) for p in maps['arrows']}
+    bad = verify_arrows(maps, ev, frame=sc.frame_end) if maps['arrows'] else []
+    # history rods exit before the end: judged at their rest pose = the first of their key frames where the built
+    # rod equals the plan (none -> refused by name)
+    for p in plan['arrows']:
+        if p['kind'] != 'history':
+            continue
+        frames = sorted({int(k['co'][0]) for ch in ap.get('anim', []) if ch.get('owner') in p['names'].values()
+                         for k in (ch.get('keys') or [])}) or [sc.frame_end]
+        hit = None
+        for fr in frames:
+            sc.frame_set(fr)
+            dg = bpy.context.evaluated_depsgraph_get()
+            got = grab(dg, ap['made'][p['id']])
+            if not geometry_problems(p, *got, frame=fr):
+                hit = fr
+                break
+        if hit is None:
+            bad.append('%s: built rod never equals the plan at any of its key frames %s' % (p['id'], frames[:8]))
+        ev[p['id']] = hit
+    bad += verify_looks(plan, ap['made'])
+    bad += verify_leader_looks(plan, ap.get('leaders') or [])
+    sc.frame_set(sc.frame_end)
+    dg = bpy.context.evaluated_depsgraph_get()
+    hub_m = _m4(ap['hub'].evaluated_get(dg).matrix_world)
+    if ap.get('grid'):
+        md = [m for m in ap['grid']['grid'].modifiers if m.type == 'NODES']
+        if not md or md[0].node_group is None or md[0].node_group.library is None:
+            bad.append('grid: screen-width node group is not the linked kit asset (one master grid, linked)')
+        bad += verify_grid(ap['plan'], hub_m, _m4(ap['grid']['grid'].evaluated_get(dg).matrix_world))
+    log('VERIFY arrows layer: %d arrows at f%d, problems %d %s' % (len(ev), sc.frame_end, len(bad), bad[:6]))
+    assert not bad, ('arrows layer differs from plan', bad)
+    return {'arrows': len(ev), 'frame': sc.frame_end, 'problems': 0}

@@ -1,0 +1,75 @@
+{
+ "_status": "C1-complete U6-SPEC-FILL Dec 26 2026 from accepted v5g dump (2346f -> GEN 2323f, scope GEN 1-1319); owned TODO rows name their job",
+ "_source": "U6-AUDIO Dec 26 2026: written by unit6-build/build_u6_audio.py (proof unit6-build/proof/u6-audio.json, verdict PASS)",
+ "layer": 7,
+ "strips": [],
+ "mix": {
+  "built_by": "unit6-build/build_u6_audio.py",
+  "frames": 2323,
+  "samples": 3716800,
+  "voice": "/home/hatch/workspace/projects/section-zero-blender/unit6-build/audio/u6-gen-voice.wav",
+  "voice_sample_sha256": "7e880b45bed5f2888a62fb7532cf951b6a038ffd7ac951fe77596f9b2b4b0372",
+  "voice_source": "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/music/qa/u6-voice-moved.wav (v5b, 2346 f) + map_B cuts/inserts from work/u6-gen-inputs/retime.json",
+  "score": "/home/hatch/workspace/projects/section-zero-blender/unit6-build/audio/u6-gen-music-bed.wav",
+  "score_sample_sha256": "399b7b41ef40f36ddaa5ce8fe808755ee134af4c71afdc96ee7c2641b2e64cc8",
+  "score_offset": 0,
+  "gain": 1.0,
+  "end_fade": "none (envelope fade ends on GEN frame 2323)",
+  "music_run": {
+   "recording": "clean-music/src/workshop-score.f32.wav",
+   "in_sample": 8257864,
+   "out_sample": 11974664,
+   "restart": "none, seamless continuation of Unit 5 GEN run",
+   "in_point_from": "unit5-build/audio/sound.json next_unit_in_sample (Unit 5 GEN 3380 f); a Unit 5 length change forces a rebuild"
+  },
+  "pauses": [],
+  "pauses_note": "empty on purpose: voice and envelope are already retimed by map_B; a pause map here would retime them twice",
+  "retime_cuts_applied": [
+   [
+    696,
+    726
+   ],
+   [
+    1395,
+    1447
+   ],
+   [
+    2062,
+    2064
+   ],
+   [
+    2224,
+    2229
+   ]
+  ],
+  "retime_inserts_applied": [
+   [
+    53,
+    9
+   ],
+   [
+    296,
+    9
+   ],
+   [
+    502,
+    10
+   ],
+   [
+    1533,
+    21
+   ],
+   [
+    2192,
+    21
+   ]
+  ],
+  "drum_pause_note": "HADI SEES IN C2 DRAFT: drum pause cut 2.53 s -> 1.50 s ceiling per Dec 24 rule (Dec 23 package kept it)",
+  "shutter": [],
+  "effects_note": "none in Unit 6 (no photo is taken on screen); effects would be their own strips, never in the bed",
+  "mix_wav": "/home/hatch/workspace/projects/section-zero-blender/unit6-build/audio/u6-gen.wav",
+  "mix_sample_sha256": "ce55c4d453fd58df5e46e4a4980ca1459d1d42c2a812c626ab858f75cd4a25ad",
+  "proof": "unit6-build/proof/u6-audio.json",
+  "next_unit_in_sample": 11974664
+ }
+}

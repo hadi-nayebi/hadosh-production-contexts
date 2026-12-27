@@ -1,0 +1,20 @@
+assets.json.library	extract props blend from ref, C1 layout objects, MF10 facing, MF8 drum clearance, MF12 line width	U6-PROPS-LIB
+camera.json.rig.c3c4	MF9 rig C1+C2 done U6-CAM-RIG (-25deg pitch orbit, angle 25.0deg); C3 GEN 1320-1835 + C4 GEN 1836-2323 camera swing rig extension	U6-CAM-RIG-C34
+spec-pending/u6-arrows-pending.json.tip_arrows.items[0].shaft_d	kit standard shaft diameter, head ~2x old (MF11), line >=1.5px (MF12)	U5-ARROW-3D
+spec-pending/u6-arrows-pending.json.tip_arrows.items[1].shaft_d	kit standard shaft diameter, head ~2x old (MF11), line >=1.5px (MF12)	U5-ARROW-3D
+spec-pending/u6-arrows-pending.json.tip_arrows.items[2].shaft_d	kit standard shaft diameter, head ~2x old (MF11), line >=1.5px (MF12)	U5-ARROW-3D
+spec-pending/u6-arrows-pending.json.tip_arrows.items[3].shaft_d	kit standard shaft diameter, head ~2x old (MF11), line >=1.5px (MF12)	U5-ARROW-3D
+spec-pending/u6-arrows-pending.json.tip_arrows.items[4].shaft_d	kit standard shaft diameter, head ~2x old (MF11), line >=1.5px (MF12)	U5-ARROW-3D
+spec-pending/u6-arrows-pending.json.tip_arrows.items[5].shaft_d	kit standard shaft diameter, head ~2x old (MF11), line >=1.5px (MF12)	U5-ARROW-3D
+spec-pending/u6-arrows-pending.json.tip_arrows.items[6].shaft_d	kit standard shaft diameter, head ~2x old (MF11), line >=1.5px (MF12)	U5-ARROW-3D
+spec-pending/u6-arrows-pending.json.tip_arrows.items[7].shaft_d	kit standard shaft diameter, head ~2x old (MF11), line >=1.5px (MF12)	U5-ARROW-3D
+spec-pending/u6-arrows-pending.json.tip_arrows.items[8].shaft_d	kit standard shaft diameter, head ~2x old (MF11), line >=1.5px (MF12)	U5-ARROW-3D
+spec-pending/u6-arrows-pending.json.tip_arrows.items[9].shaft_d	kit standard shaft diameter, head ~2x old (MF11), line >=1.5px (MF12)	U5-ARROW-3D
+spec-pending/u6-arrows-pending.json.tip_arrows.items[10].shaft_d	kit standard shaft diameter, head ~2x old (MF11), line >=1.5px (MF12)	U5-ARROW-3D
+spec-pending/u6-arrows-pending.json.tip_arrows.items[11].shaft_d	kit standard shaft diameter, head ~2x old (MF11), line >=1.5px (MF12)	U5-ARROW-3D
+spec-pending/u6-arrows-pending.json.tip_arrows.items[12].shaft_d	kit standard shaft diameter, head ~2x old (MF11), line >=1.5px (MF12)	U5-ARROW-3D
+spec-pending/u6-axis-dash-fill.json.axis_dashes	merge into spec/arrows.json axis_dashes at GEN-C1 and drop the 60 layout.json Axis pieces it replaces (fill replaces list) so GEN builds only the 3 'Axis dash | axis-*' lines; Blender GN proof owed	U6-GEN-C1
+spec-pending/u6-arrows-pending.json.arcs.owner	kit curve arcs	U5-ARROW-3D
+spec-pending/u6-arrows-pending.json.light_sweep.owner	travelling sweep	U6-LIGHT-SWEEP
+spec/later-chunks	107 library objects first drawn after GEN 1319 plus house/mean/step arrows, arcs, sweep: C2 703-1319 then C3/C4 fill	U6-SPEC-FILL-C2
+spec-pending/u6-facing.json.kit_route	kit facing declaration route (anim facing list -> Damped Track TRACK_Z) + Blender proof	KIT-TEXT-FACING

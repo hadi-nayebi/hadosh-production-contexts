@@ -1,0 +1,2 @@
+mutants 4776 survivors 1462 allowed by name 1462 holes 0 not-applicable shapes ['boundary_and_span', 'matrix_improper']
+assert_all_fail PASS (every survivor allowed by name with a scan-derived reason, 0 crashes)

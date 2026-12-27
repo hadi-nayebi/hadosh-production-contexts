@@ -1,0 +1,37 @@
+{
+ "_status": "C1-complete U6-SPEC-FILL Dec 26 2026 from accepted v5g dump (2346f -> GEN 2323f, scope GEN 1-1319); owned TODO rows name their job",
+ "job": "U6-SPEC-FILL",
+ "library": null,
+ "library_reason": "MF16: Unit 6 is all computer space, no workshop set, NO LANGUAGE MODELS sign",
+ "groups": {
+  "rigged_assets": {},
+  "rigid_movers": {}
+ },
+ "hubs": {
+  "Hub | local": [
+   3.935529232,
+   2.896189451,
+   1.785004735
+  ]
+ },
+ "hub_why": {
+  "Hub | local": "O = fleet shaft origins exactly (13 centres coincide, spread 0.00e+00, dump f100); MF1 grid origin = fleet hub"
+ },
+ "z_story_frame": 1,
+ "grids": [
+  {
+   "name": "Grid • local 1",
+   "hub": "Hub | local",
+   "env": "computer",
+   "size": 1.010153,
+   "appear": 1,
+   "leave": 1916,
+   "pulses": [],
+   "level": 1.0,
+   "z_axis": true,
+   "z_axis_reason": "Z axis introduced in Unit 4 (third number straight up); Unit 6 grid draws Z (MF1)",
+   "reason": "MF2 window follows fan subject: on from f1 while fleet fan is subject, leaves when subject changes to house at GEN 1892 (+24f kit exit dissolve); house grid f2220 removed (first house grid Unit 7); size median |tip-O| GEN 350"
+  }
+ ],
+ "grid_note": "one kit grid instance local at O, world Z-up (MF1); pulses none declared (review call)"
+}

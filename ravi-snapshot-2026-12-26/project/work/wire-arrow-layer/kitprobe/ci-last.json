@@ -1,0 +1,1109 @@
+{
+ "serial": true,
+ "verdict": "FAIL",
+ "suites": {
+  "kit": "FAIL"
+ },
+ "started": 1798245445.95726,
+ "finished": 1798247443.6109686,
+ "wall_s": 1997.7,
+ "started_local": "2026-12-26 00:37:25",
+ "kit_newest_mtime_at_start": 1798244610.9136736,
+ "kit_newest_file": "test_ci_snapshot.py",
+ "kit_sha256": {
+  "kit/arrow_pair.py": "9e257660f6e444aabea5661ae59d13698b22f23a4f7a3d41341460f13b441b23",
+  "kit/arrow_seat.py": "b09b4a0b91e752d7450811ccab741254c1597344f3579e31b6e51023beea3560",
+  "kit/arrows.py": "527c75e89b4c249936dab1b7a6a1ef12ee71ed93b14029490cfd4fab592fcc2b",
+  "kit/asset_place.py": "434ddceddc6f8a1de9c8677889d68452bb3f52b4c0c2c5557db4f9afe76067a7",
+  "kit/audio.py": "e5740459affee1c9567d1a98259b793a79cc28d60501d4dfcd7ef0564d97ba7e",
+  "kit/blend_census.py": "99e8aadcabee069bd834f5b65de825f8b7cb8201939b0fa83cc8b06d9a2d25ea",
+  "kit/build_unit.py": "6b94123f73eb33d2f5a93d30fd9903c2b32d012053f251452397664a0c8c58bd",
+  "kit/build_workshop_set.py": "3ab2eb5a765c837c0f70e80cc870f36e5341b743fad9235cb2c24b62e123831c",
+  "kit/catalogue_allow.py": "f754e36e2e9263806d925fc356231693bf8d47edcd6fe4681ddd8ea5ebfddb85",
+  "kit/check_expect.py": "c38cc9936f116ad3702fe58d7efebb48159b12e2dff460afb91fcbf964f0f8b2",
+  "kit/check_fake_bpy.py": "62968d0945bd6d0924fa2797aa5cc52ce9a4705596710db73da3312157cffeec",
+  "kit/check_set.py": "ce1a2194482a23efd9125a36ac447a71b3af28c5d6df0dbae3b4ceb83c9bb6df",
+  "kit/ci.py": "43f7fcbb3e8bb561ae7b656590946bf8aa2a941940ab16b76ab50064b7a46e11",
+  "kit/ci_snapshot.py": "957dafffb828b2409894bd1435f53d3bf10466608207fe558352239609f2e64b",
+  "kit/dryrun_build.py": "15518ccaf0b8b51d1c6ad04901fa78f2e43d08aed3921ddca10a712c8d01b7a7",
+  "kit/dump_node_sockets.py": "58d0127fb545367961979ceb23dde5d1dae41bddf2ee7f7f064b5bad2befe31f",
+  "kit/encode.py": "c4b25532946ea7cf4d14b3c784ab9f14459d96f226ea0f163e7b928fb2baedd2",
+  "kit/eval_state.py": "001afc5fce416139e12fe227a275bca64b7f902e4eac69c7e7521edc80cce830",
+  "kit/exits.py": "4a9586d995c5308d7ebfeda720fbdc99ec2bedea15a6ef68eca3834008b65ed7",
+  "kit/fades.py": "93e30990c4e841908df4a6d3e759847081efdc70430d25a0788f8dc17327e0b1",
+  "kit/film_frame.py": "1d16b465278c22e1aa564a46543771635a952ccb26a35b3e0a65d99769b734ad",
+  "kit/grid_asset.py": "cb0dc259692ce708637b4453b6ce199fef157e816ced461cb9197571a0a1b4fe",
+  "kit/ink_dash.py": "ac54af4de3016719c1d60e34f5c37c106fd5dfd5ea23d96fb7c87eb24cadc936",
+  "kit/labels.py": "404c255b395f05b069cf49288bc56e7d8f0dac0b61415e46ff3d4aa61d688b0b",
+  "kit/leader_rig.py": "38755420dd0fe03602e3fd281060c50044b2d9ef8b52507fbc1c8392881ea77b",
+  "kit/light_to_cycles.py": "b1085a647b1df686fdd33e66e81a146839a0c2f685cc1d09d1d61383955450af",
+  "kit/motion.py": "28667862347fc74f268555fa6456fad0c4324700773590bc7c43f987181211b0",
+  "kit/origin_grid.py": "c9342576cb4bbafbff8e0df0b413a0d2c1a7adb46e62e1831866472e586fa9a6",
+  "kit/origins.py": "3abbb0e9e958bb03975d3232e35dddc48720aa6f762e550a6c85dbeceabdfadf",
+  "kit/preflight_build.py": "10cc0b551f8c641e2ad04b249939caae7f9db7935bcfc2265f5cdef61d53bfba",
+  "kit/qa.py": "a96dc46b7755bc85c917e3f914e8cc17cee18ec8fbd79a96897e000e1cb22315",
+  "kit/render_preset.py": "9ff17a118c6b66cbfbece6bad444bdcb6cb3becf66f4238adfaa040c550d20bc",
+  "kit/retime_scene.py": "d2556f69a77dde789ee36b79db41d096807e4852ff597adc23c38cc98fda0725",
+  "kit/rig_control.py": "b9e0c5175a2b12aede78ab7cf9d1afa198402ad01148642b0c23c05c808c5d5d",
+  "kit/rigs.py": "3c73355e3b8208d7da23c0f772d21c4135c28aae5318eb00f3f7f1c241466951",
+  "kit/selftest.py": "6e1cf228f889e0ed44da4bd6bf82bafc7e3702ed1b7186f99c9822515fb18ad7",
+  "kit/selftest_arrows.py": "4004e8beeb34a9b0b62ae6324ab1d43372a9a33859387952f47fb73f84471e8c",
+  "kit/selftest_asset_place.py": "3a4534cb9a84b41005eef0749e2adeac055689b7a9096427d6cb8985568b95de",
+  "kit/selftest_builder_verify.py": "c9d03f4234699a6a9617f5f2b1a0fa81d6a536bc86259805299fa42500d6a567",
+  "kit/selftest_checks.py": "4795a81377c2548c9b7da68eebe7e2b252e8e5b1cfe9999494df0c0aefec68d4",
+  "kit/selftest_encode_splice.py": "49e3555bc287d54f6f948c7874c444a4e6adfcfe496e7eddac8976f156b3ce9c",
+  "kit/selftest_eval_state.py": "5e326159de74759534df7c705163d37f02edf89cc9012506567747d464d22cb6",
+  "kit/selftest_eval_state_plain.py": "538a9571edcde9b61e570cb02a97e403c34fb32b3e39d79500ac0eb54937e9b5",
+  "kit/selftest_fades.py": "d62498ef676e3cb939ab24c8608271d0a3c0cdd3d80921b83cb1fc59fa2d7e6f",
+  "kit/selftest_grid_asset.py": "162ba5ddbd3df051c7df22e8b93bee8f815cf00478b3d30eed2be0a9c8622ca4",
+  "kit/selftest_labels.py": "546c87ff1e07f7ed30886b2dbb630c5cde6cdea58cdcbd93c5b0090649e8b08b",
+  "kit/selftest_leader_fade.py": "b3d6a92ff637c1ede32cc308570fea1a994079eb026972eb51494626459b8b58",
+  "kit/selftest_loudness.py": "f4b55835a8eba9d03c68f2cf564eeaa4411f4e508e365d92201239182667b569",
+  "kit/selftest_origin_grid.py": "ce0d0c38629d70fd901c01b3a984d23672dcce86cb5534523663bc7ad0af81f8",
+  "kit/selftest_overlap_stable.py": "5b3719a40ef07897d24e3d1f5fbaaefc8286f8c8e896fb2edf74dfe882894acb",
+  "kit/selftest_presence.py": "aba673b679a69ba2e912b1261d2ff1351c63e5e47450ffb8fd8f7aa472a12ec6",
+  "kit/selftest_sparse_keys.py": "749b03ceaa9afbe1aeeae96e701b4b6961cde8439cfc4705b7d3a252df3e2c5d",
+  "kit/sparse_keys.py": "2f2aa428d26eacc346b89da83483449703d0a193cdc7ea436742bd765d43e925",
+  "kit/spec_eval.py": "6dccd12757404d7e77e066e9d96508510bf6eca026145452cb1b2ef22ffa0eee",
+  "kit/style.py": "c32a194f706b77701db7a36f79fbeeee8cf9f59f8d61b6e9a6b46dbfff771833",
+  "kit/test_arrow_logic.py": "5a93d74622e02fb5acd1b42f36b98877048018ca51cfb9e7e58771f61f228535",
+  "kit/test_ci_snapshot.py": "332b8c4f944213d417f2d521bd6ca1843ce99e2571a9b4c61d7859b98b4b08b0",
+  "kit/test_ci_tiers.py": "4b77a8fad28a87fdcf1e8336a1d1b6f04c64def22b145fc299cd3abf84b59f73",
+  "kit/test_staging_imports.py": "b82f005ee0224baba041f40903f136bc84f454ebaff17174af16242bd8fbd2e8",
+  "kit/test_unit1_regression.py": "ecfbff4d2ad47f519cf7b04deb92f1446d3072df5e5f82c4c5be879b55003187",
+  "kit/timing.py": "94ea3cbf01cd91064e6ad262587f86d1542fe1d84509f3ec38f13666f34d8804",
+  "kit/world_sizing.py": "476d8da23546ebfe8248090d9fe362c05a27bdd36755107b1e9082b5f4ffa456",
+  "draft/assemble_draft.py": "7efef4e0f5f1e058d6dd10dbfaf75b1af723cdd10e542bc945165a04cdd91fd7",
+  "draft/chunk_stills.py": "cfa293e201c775aaedb8f7ec786ea86a03631ad1fdf6546e1032bc2734c8bf17",
+  "draft/draft_core.py": "3a31b760153bc6abd1d0d913ddd0b4dabb3e111cb6f3b1aba83f5dbb807aaf61",
+  "draft/draft_preset.py": "dd98dc889759bb9dc1d13d781e7178e9423973cddf34096618eabd65da65ae7d",
+  "draft/film_gate.py": "cd3790e34053c07af3b7d25200d497af0c30ecb449203f55c0e610f6c24616c6",
+  "draft/selftest_draft.py": "3a6fa1e4d9a76290c6655f4315336bc49205688588ad17a6d453a7dd0a8d114e",
+  "draft/test_chunk_stills.py": "5a732a6d3e8bb6b580b60cfe3bf6c0838e40c97b53cb7c2b81bc4bae72c15e1f",
+  "ops/claim_dims.py": "edefa0adc4f78a9152d41ff684ac566069e0db7a7b7bb67f46c78ba83a06063c",
+  "ops/collect.py": "874e615e2495995ce279c247460d9e5c83607fc722d9650f3142c443e0927cfa",
+  "ops/constraint_panel.py": "ce01d6537529d1fdccaf5a97bae7eb8a46d76310b10e3d8a6760c21cc3931fbf",
+  "ops/critpath.py": "554844ed3aaffc695f1af03d0bef2bcc425d3d4d287ca4570b310af14b1d9f6e",
+  "ops/dashboard.py": "30b42ef9720e375d54a0d1d6d1b3e443a8c5ee0aa6b119c97d08ed24ccc169c1",
+  "ops/dashstyle.py": "360ffb7a4abb1f93f7eb4ab8949b7baaf8b4da7481491e0ea6b93eaf8b522169",
+  "ops/drift_check.py": "237e8ba426a35d3f441f67e5dc2764849e2cd7534908f9357f71ffb3551d9580",
+  "ops/focus.py": "186d23d8589a36c7bc8ac0e2a6843e0eead7c90d6a72568db20767832c466013",
+  "ops/jobsdb.py": "6e59e76f0540784a434a4fd4fa8e1af106b432348a876c0c5f879cddbdcf1fec",
+  "ops/known_bad_shapes.py": "8259001a12151fe66e1934afab46e6671379c090af14436653f571d078690e4b",
+  "ops/method_panel.py": "ea018eb6c095090fcf2e7350396b6cd335ea5c8ebb8f96f249beaaed3d146bfd",
+  "ops/redo_chain.py": "1fbdeef41ca3048d88adb166a4628ab7e7e9750b47bae018a093b2971d33d47c",
+  "ops/render_policy.py": "22a1bbb98e79343b33f5c364e39258b1613650105146f912461084d2873789ee",
+  "ops/renderstat.py": "d489383714749849431e31561c4375233356281c23bc7ed66153b2cdba264b65",
+  "ops/request_dup.py": "1e11d5d200ef13ebda32fa1e4f8a326882b8fde8d5e615533cf5c9ee5ed900f0",
+  "ops/roles/render_wrangler.py": "a52bb24eab8fe99f45028515d18d64b0a0d3a63e0f1b4a60bba701ab7a844c4e",
+  "ops/roles/standards_auditor.py": "6c31f3c7eb44e4ffafce7ebe368b3803365ec45d726b9b31f5b8b35f15f48bc7",
+  "ops/roles/test_lanes.py": "fe35da4850ba6e41e69ee2acb04cbad6870eb8d8b191d5f07b72d672d45b0d93",
+  "ops/roles/test_roles.py": "de508f6ed2986018a0b296b0b3c27356903c9a7e8b110f80ae1f39a236edefda",
+  "ops/roles/test_roles_fix.py": "4d7a390f63c6ac0752b1b7706fe61dad37389523138f9ffbd984c80c8bbb09ce",
+  "ops/scratch/rev-draft-preset-3/probe.py": "1b70e5ba1ef8097826b9c2cb9348c1f344450632edd7a6031a81b889ed594c70",
+  "ops/skills_panel.py": "2c818e411473df8a1713d53e710c6dbe3d432ac8548e6bfffb18385bdf6cc0ba",
+  "ops/test_claim_dims.py": "ee62ad0c68f4066b6cae6d2f154f993b804aa0684e447d1cbb6dd75eed937e00",
+  "ops/test_constraint.py": "9ac1812e53e634d3cb6aacbe6da877dbaa4656f68ae3240b431c867ed2b00c6e",
+  "ops/test_dailies_trigger.py": "be4f7365c7648eddba5c8fb436f145388fa373b72947ea84033a125afbdf2b50",
+  "ops/test_dash_problem_stale.py": "d9c3df799687ab4a2717e85e6c98701e8864dd4a9912ea20a261dc72f66fa379",
+  "ops/test_dashboard_atomic_png.py": "97f5ae5368128f3b6c93061b02752d7901a34c7f53fda373036425caaef4f88e",
+  "ops/test_debt_duplicate.py": "cd93954ca811c7ba5ecbc1e25c64b7abaef475499f49defd7e4bb8e9ffc3be54",
+  "ops/test_drift.py": "faae7147996ab2abb6ef57c36642bc3cd120bfe93c4d8962da7ef1f6768c4951",
+  "ops/test_focus.py": "8717bdc9eb080b8874ba198fdebaba9caf53317f2481e9d4acc0ed30bd38b68d",
+  "ops/test_headline_watchable.py": "e9f95fc205a9496b16969fb90ed8faecae8b218a930df2b6afb9ebe522d95f9a",
+  "ops/test_known_bad_shapes.py": "4cea862d4908e093440cfd75c4a26485bda2979e4f734849876958f5a16ea700",
+  "ops/test_method_panel.py": "a3e1bfec8029fb8396a29e0bbb46aab73a904b3f66205d772651659edff5da74",
+  "ops/test_ready_count.py": "1695283ee8faab220dca2d9b61dac9e44558e57850fb594e867d1569a8680b40",
+  "ops/test_redo_chain.py": "2ac26fbabd29344fa76b9f7edb86a06b3f6b22e3fbc68868a96a238115d21bc8",
+  "ops/test_render_policy.py": "06a2ecc4221ffa9b1bf372251b484b7d4fd1680518c171435a83caaca8d929a4",
+  "ops/test_rework_gate.py": "97ed115566237823d177f7c0e3ca48f86ee1f8e97f7408a11742ba7210de9f09",
+  "ops/test_rules_0155.py": "81f06494c52a212e14629d7193c69696da500647aeebea3183230e080ae363bf",
+  "ops/test_skill_render_policy.py": "48b30bf28d65fbd88368d9f5d3ceec5e78f470a4c7776e9de120ee841cf899b1",
+  "ops/test_strip_counter.py": "b746af1ac94d2ea13a7ffc12918153161ccb3f02483dbf3232db4dab9668f1cd",
+  "ops/test_throughput.py": "16cfc6172dfbef92f96368fb8b8043c3ea7015220450ce03c62d7a85edc54a89",
+  "ops/test_throughput_first_round.py": "a401edefadee637619cd524b3420334623625c86a8f268fdd6dfbbe14996c600",
+  "ops/test_verdict_per_job.py": "1eb6840788d120777d87de2c48a4f00715af8b63386cbc670cdeea8ad464591d",
+  "ops/test_verdict_rereview.py": "e0ae2439a329425b44e1443513053dceddc06aacc72162e479caf62755a363c1",
+  "ops/throughput.py": "49509b0e214b9727e1a787a69109c9808f76d1aa163410e9d463023ba25d5add",
+  "origin-grid/stability/camera_lookback.py": "05488e8391d4ecb23b79dbf42944a4ecf50881ad546ad4edb9943bc5595b5672",
+  "origin-grid/stability/motion_audit.py": "9b61865f6fa765daef13d02a67eef6bb34fd62c448eda6a4a4832526534d7f69",
+  "origin-grid/stability/tests/test_eval_blender.py": "b56c1bbd6150cbc3c243dd9d032319afcd0b8cb2be52b8ca7712eb9f59c42156",
+  "origin-grid/stability/tests/test_motion_audit.py": "b0ea521bf497ec4061d98eefc1d16b96d3ff837ade30fa045a39abf76465bee5",
+  "unit1-build/check_desk_words.py": "3857e050f649d12e87e509bf8741f64af7e7dba7758ba6b4183eee17bd2febc9",
+  "unit1-build/check_dictionary.py": "bda2352ef10347eeb26dfcdab57d85c129d65168d4eb979b06cb2a0595af0f7c",
+  "unit1-build/check_set_expose_render.py": "b860932e46de265c82844c3f48590c293880d51d5da5f845b29a6a71959eeadd",
+  "unit1-build/compare_gen_fix1.py": "86a70a67ab70dcd47d0f1c28630c4de6b056a6a1e1a467a2f045e84241d123a0",
+  "unit1-build/gen_proof_dump.py": "98dd9d5ffd774b55ab8cfb6ce10d97937ca73ee629c8874c6bc085270dad0403",
+  "unit1-build/render/assemble_u1.py": "a59634d3bb42a8906bff333d98ffa77915c2c49a78336ab5e26e11a01b85c566",
+  "unit1-build/selftest_compare_gen.py": "f1e02223825ddb5e2ba8d2c5e60ef2ab8a2fd36f192571aa5d6e82bb1c19323a",
+  "unit1-build/set_expose_compare.py": "4d1ed87d78b83bcb2fca6d9cf0c0494dc6e542bf9dc33a10673ff3b45e0ce617",
+  "unit1-build/test_set_expose_compare.py": "775cc69e66974962812c5b085ff744d540971be0418fac752bf671b535072796",
+  "unit2-build/check_cam_rig.py": "f2aa887abb7d64684fc302b1a848ea07999d4311dc9a420101ebd58c71aaacfb",
+  "unit2-build/check_dump.py": "cff02f8b8b9f9ec6cb43de8c88b413c2d642c1d8d9f421b95d3e5c64ec34011c",
+  "unit2-build/check_fades.py": "c84e0062317e2cee260c82c81ea899beeb9ccdd421ae7300e0108a0a821ca998",
+  "unit2-build/check_set_link.py": "9c41f4ec97b3a9aec674774a1926afbff5bc5bf7cc496062f651da059e375e65",
+  "unit2-build/export_fades_input.py": "1c9fe356caf2a714be18fc32f50d283bd2b6eaf3b255a067b1f1e1afce241c69",
+  "unit2-build/fit_cam_rig.py": "e17c1b757ca9be974c46caa15308915c403bb5b93c6a4fb61607488c143ca742",
+  "unit2-build/preview/preview.py": "818d3b6419a4f5e21cb36e2327bf2777e1c692405e78ef43fd2a910327d9ff88",
+  "unit2-build/preview/selftest_preview.py": "f7b7eaba233113f58b3763877491a2f31da0223325608eec15870b88423d8b4f",
+  "unit2-build/preview/stutter_scan.py": "90b7e3aeb26cc067a2c10a963dbc560e08582a0ac30cc7afae62456a0b826011",
+  "unit2-build/test_look_auto.py": "d3c8fac58c1b14a5ecbc2d37379759a1559a2b11747462b29167e1e4cbe10e2a"
+ },
+ "kit_changed_during_run": [
+  "kit/arrow_layer.py",
+  "kit/build_unit.py",
+  "kit/ci.py",
+  "kit/dryrun_build.py",
+  "kit/test_arrow_layer.py",
+  "ops/drift_check.py",
+  "ops/focus.py",
+  "ops/jobsdb.py",
+  "ops/test_drift.py",
+  "ops/test_redo_chain.py",
+  "ops/test_rules_0155.py"
+ ],
+ "passed": 1,
+ "total": 28,
+ "results": [
+  {
+   "suite": "kit",
+   "name": "arrow-logic",
+   "verdict": "FAIL",
+   "rc": 125,
+   "seconds": 0.0,
+   "queue_s": 1409.8,
+   "tail": [
+    "LOCK WAIT exceeded 1410s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+   ],
+   "cmd": "/usr/bin/python3 kit/test_arrow_logic.py",
+   "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+  },
+  {
+   "suite": "kit",
+   "name": "audio",
+   "verdict": "FAIL",
+   "rc": 125,
+   "seconds": 0.0,
+   "queue_s": 0.0,
+   "tail": [
+    "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+   ],
+   "cmd": "/home/hatch/workspace/tools/audioenv/bin/python3 kit/audio.py",
+   "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+  },
+  {
+   "suite": "kit",
+   "name": "build-checks",
+   "verdict": "FAIL",
+   "rc": 125,
+   "seconds": 0.0,
+   "queue_s": 0.0,
+   "tail": [
+    "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+   ],
+   "cmd": "/usr/bin/python3 kit/selftest_checks.py",
+   "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+  },
+  {
+   "suite": "kit",
+   "name": "builder-dryrun",
+   "verdict": "FAIL",
+   "rc": 125,
+   "seconds": 0.0,
+   "queue_s": 0.0,
+   "tail": [
+    "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+   ],
+   "cmd": "/usr/bin/python3 kit/dryrun_build.py --ci",
+   "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+  },
+  {
+   "suite": "kit",
+   "name": "builder-preflight",
+   "verdict": "FAIL",
+   "rc": 1,
+   "seconds": 92.7,
+   "queue_s": 0.3,
+   "tail": [
+    "  missing render.json -> L0 named, never vacuous pass              PASS ['declared-but-missing spec file render.json (consumed by L0_render, hide_plan, verify_hide, L5b_fades, verify)']",
+    "  missing spec dir -> FAIL by name                                 PASS [\"ci.py:711 getattr of unclassified attribute 'value'\", 'spec dir missing or not a directory: /home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj/work/preflight-scratch/",
+    "  empty spec dir -> problems on layers, never vacuous pass         PASS [\"ci.py:711 getattr of unclassified attribute 'value'\", 'declared-but-missing spec file INDEX.json (consumed by main)', 'L0_render: declared-but-missing spec file render.json (consumed by L0_render, hide_plan, verify_hid",
+    "PREFLIGHT SELFTEST FAIL (3 failures)",
+    "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj/kit/spec_eval.py:29: RuntimeWarning: invalid value encountered in divide",
+    "  x = np.cross([0, 0, 1.0], z); x /= np.linalg.norm(x); y = np.cross(z, x)"
+   ],
+   "cmd": "/usr/bin/python3 kit/preflight_build.py --ci",
+   "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+  },
+  {
+   "suite": "kit",
+   "name": "builder-verify",
+   "verdict": "FAIL",
+   "rc": 125,
+   "seconds": 0.0,
+   "queue_s": 0.0,
+   "tail": [
+    "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+   ],
+   "cmd": "/usr/bin/python3 kit/selftest_builder_verify.py",
+   "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+  },
+  {
+   "suite": "kit",
+   "name": "ci-snapshot",
+   "verdict": "FAIL",
+   "rc": 125,
+   "seconds": 0.0,
+   "queue_s": 0.0,
+   "tail": [
+    "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+   ],
+   "cmd": "/usr/bin/python3 kit/test_ci_snapshot.py",
+   "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+  },
+  {
+   "suite": "kit",
+   "name": "ci-tiers",
+   "verdict": "FAIL",
+   "rc": 125,
+   "seconds": 0.0,
+   "queue_s": 0.0,
+   "tail": [
+    "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+   ],
+   "cmd": "/usr/bin/python3 kit/test_ci_tiers.py",
+   "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+  },
+  {
+   "suite": "kit",
+   "name": "compare-gen",
+   "verdict": "PASS",
+   "rc": 0,
+   "seconds": 95.3,
+   "queue_s": 390.1,
+   "tail": [
+    "PASS GOOD GEN links the set camera under the same name; shot camera = scene.camera {\"U1-CARD-DASH\": 26, \"U1-ARC-SIGN\": 8, \"U1-PENCIL-PATH\": 5, \"NON-RENDERING\": 1, \"U1-CAM-RIG\": 1}",
+    "PASS GOOD stroke mesh component first seen at the stroke first drawn frame {\"U1-CARD-DASH\": 28, \"U1-ARC-SIGN\": 8, \"U1-PENCIL-PATH\": 5, \"U1-CAM-RIG\": 1}",
+    "PASS GOOD pencil residual 2e-4 u while drawing (rigid) {\"U1-CARD-DASH\": 26, \"U1-ARC-SIGN\": 8, \"U1-PENCIL-PATH\": 5, \"U1-CAM-RIG\": 1}",
+    "PASS NEG unreadable channel [{\"kind\": \"unreadable channel\", \"dump\": \"gen\", \"channel\": \"look|x\", \"why\": \"KeyError\"}]",
+    "PASS NEG source changed during session [{\"kind\": \"source changed\", \"dump\": \"gen\"}]",
+    "SELFTEST PASS 28/28"
+   ],
+   "cmd": "/usr/bin/python3 unit1-build/selftest_compare_gen.py /home/hatch/workspace/projects/section-zero-blender/work/ci-scratch/compare-23750",
+   "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+  },
+  {
+   "suite": "kit",
+   "name": "draft-selftest",
+   "verdict": "FAIL",
+   "rc": 125,
+   "seconds": 0.0,
+   "queue_s": 0.0,
+   "tail": [
+    "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+   ],
+   "cmd": "/usr/bin/python3 draft/selftest_draft.py",
+   "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+  },
+  {
+   "suite": "kit",
+   "name": "encode-splice",
+   "verdict": "FAIL",
+   "rc": 125,
+   "seconds": 0.0,
+   "queue_s": 0.0,
+   "tail": [
+    "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+   ],
+   "cmd": "/usr/bin/python3 kit/selftest_encode_splice.py",
+   "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+  },
+  {
+   "suite": "kit",
+   "name": "eval-state-plain",
+   "verdict": "FAIL",
+   "rc": 125,
+   "seconds": 0.0,
+   "queue_s": 0.0,
+   "tail": [
+    "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+   ],
+   "cmd": "/usr/bin/python3 kit/selftest_eval_state_plain.py",
+   "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+  },
+  {
+   "suite": "kit",
+   "name": "fades",
+   "verdict": "FAIL",
+   "rc": 125,
+   "seconds": 0.0,
+   "queue_s": 0.0,
+   "tail": [
+    "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+   ],
+   "cmd": "/usr/bin/python3 kit/selftest_fades.py",
+   "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+  },
+  {
+   "suite": "kit",
+   "name": "gate-motion-audit",
+   "verdict": "FAIL",
+   "rc": 125,
+   "seconds": 0.0,
+   "queue_s": 0.0,
+   "tail": [
+    "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+   ],
+   "cmd": "/usr/bin/python3 tests/test_motion_audit.py",
+   "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj/origin-grid/stability"
+  },
+  {
+   "suite": "kit",
+   "name": "grid-asset-pure",
+   "verdict": "FAIL",
+   "rc": 125,
+   "seconds": 0.0,
+   "queue_s": 0.0,
+   "tail": [
+    "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+   ],
+   "cmd": "/usr/bin/python3 kit/selftest_grid_asset.py",
+   "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+  },
+  {
+   "suite": "kit",
+   "name": "leader-fade",
+   "verdict": "FAIL",
+   "rc": 125,
+   "seconds": 0.0,
+   "queue_s": 0.0,
+   "tail": [
+    "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+   ],
+   "cmd": "/usr/bin/python3 kit/selftest_leader_fade.py",
+   "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+  },
+  {
+   "suite": "kit",
+   "name": "loudness",
+   "verdict": "FAIL",
+   "rc": 125,
+   "seconds": 0.0,
+   "queue_s": 0.0,
+   "tail": [
+    "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+   ],
+   "cmd": "/home/hatch/workspace/tools/audioenv/bin/python3 kit/selftest_loudness.py",
+   "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+  },
+  {
+   "suite": "kit",
+   "name": "overlap-stable",
+   "verdict": "FAIL",
+   "rc": 125,
+   "seconds": 0.0,
+   "queue_s": 0.0,
+   "tail": [
+    "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+   ],
+   "cmd": "/usr/bin/python3 kit/selftest_overlap_stable.py",
+   "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+  },
+  {
+   "suite": "kit",
+   "name": "presence",
+   "verdict": "FAIL",
+   "rc": 125,
+   "seconds": 0.0,
+   "queue_s": 0.0,
+   "tail": [
+    "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+   ],
+   "cmd": "/usr/bin/python3 kit/selftest_presence.py --old-dir kit/selftest_fixtures/pre-presence",
+   "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+  },
+  {
+   "suite": "kit",
+   "name": "set-expose-compare",
+   "verdict": "FAIL",
+   "rc": 125,
+   "seconds": 0.0,
+   "queue_s": 0.0,
+   "tail": [
+    "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+   ],
+   "cmd": "/usr/bin/python3 unit1-build/test_set_expose_compare.py",
+   "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+  },
+  {
+   "suite": "kit",
+   "name": "sparse-keys",
+   "verdict": "FAIL",
+   "rc": 125,
+   "seconds": 0.0,
+   "queue_s": 0.0,
+   "tail": [
+    "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+   ],
+   "cmd": "/usr/bin/python3 kit/selftest_sparse_keys.py",
+   "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+  },
+  {
+   "suite": "kit",
+   "name": "u2-cam-rig",
+   "verdict": "FAIL",
+   "rc": 125,
+   "seconds": 0.0,
+   "queue_s": 0.0,
+   "tail": [
+    "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+   ],
+   "cmd": "/usr/bin/python3 unit2-build/check_cam_rig.py --selftest",
+   "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+  },
+  {
+   "suite": "kit",
+   "name": "u2-check-dump",
+   "verdict": "FAIL",
+   "rc": 125,
+   "seconds": 0.0,
+   "queue_s": 0.0,
+   "tail": [
+    "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+   ],
+   "cmd": "/usr/bin/python3 unit2-build/check_dump.py --selftest",
+   "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+  },
+  {
+   "suite": "kit",
+   "name": "u2-check-fades",
+   "verdict": "FAIL",
+   "rc": 125,
+   "seconds": 0.0,
+   "queue_s": 0.0,
+   "tail": [
+    "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+   ],
+   "cmd": "/usr/bin/python3 unit2-build/check_fades.py --selftest",
+   "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+  },
+  {
+   "suite": "kit",
+   "name": "u2-export-fades",
+   "verdict": "FAIL",
+   "rc": 125,
+   "seconds": 0.0,
+   "queue_s": 0.0,
+   "tail": [
+    "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+   ],
+   "cmd": "/usr/bin/python3 unit2-build/export_fades_input.py --selftest",
+   "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+  },
+  {
+   "suite": "kit",
+   "name": "u2-look-auto",
+   "verdict": "FAIL",
+   "rc": 125,
+   "seconds": 0.0,
+   "queue_s": 0.0,
+   "tail": [
+    "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+   ],
+   "cmd": "/usr/bin/python3 unit2-build/test_look_auto.py",
+   "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+  },
+  {
+   "suite": "kit",
+   "name": "u2-preview",
+   "verdict": "FAIL",
+   "rc": 125,
+   "seconds": 0.0,
+   "queue_s": 0.0,
+   "tail": [
+    "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+   ],
+   "cmd": "/usr/bin/python3 unit2-build/preview/selftest_preview.py",
+   "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+  },
+  {
+   "suite": "kit",
+   "name": "u2-set-link",
+   "verdict": "FAIL",
+   "rc": 125,
+   "seconds": 0.0,
+   "queue_s": 0.0,
+   "tail": [
+    "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+   ],
+   "cmd": "/usr/bin/python3 unit2-build/check_set_link.py --selftest",
+   "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+  }
+ ],
+ "queue_s": 1800.2,
+ "discovery_problems": [],
+ "snapshot": {
+  "copied": 7868,
+  "linked": 20420,
+  "bytes": 592822742,
+  "seconds": 23.09,
+  "path": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750",
+  "full_dirs": {
+   "proj": [
+    "/home/hatch/workspace/projects/section-zero-blender/draft",
+    "/home/hatch/workspace/projects/section-zero-blender/kit",
+    "/home/hatch/workspace/projects/section-zero-blender/origin-grid",
+    "/home/hatch/workspace/projects/section-zero-blender/unit1-build",
+    "/home/hatch/workspace/projects/section-zero-blender/unit2-build"
+   ],
+   "ops": [
+    "/home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops"
+   ]
+  },
+  "bypass": [
+   "draft/selftest_draft.py",
+   "kit/ci.py",
+   "kit/ci_snapshot.py",
+   "kit/selftest_asset_place.py",
+   "kit/selftest_origin_grid.py",
+   "kit/test_arrow_logic.py",
+   "kit/test_ci_snapshot.py",
+   "kit/test_staging_imports.py",
+   "ops/constraint_panel.py",
+   "ops/critpath.py",
+   "ops/drift_check.py",
+   "ops/renderstat.py",
+   "ops/roles/render_wrangler.py",
+   "ops/roles/test_roles.py",
+   "ops/roles/test_roles_fix.py",
+   "ops/scratch/rev-draft-preset-3/probe.py",
+   "unit1-build/check_desk_words.py",
+   "unit1-build/check_dictionary.py",
+   "unit1-build/check_set_expose_render.py",
+   "unit1-build/render/assemble_u1.py"
+  ],
+  "home": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/_home",
+  "kept": true
+ },
+ "lock_budget_left_s": 0.0,
+ "kit": {
+  "verdict": "FAIL",
+  "finished": 1798247443.6109686,
+  "results": [
+   {
+    "suite": "kit",
+    "name": "arrow-logic",
+    "verdict": "FAIL",
+    "rc": 125,
+    "seconds": 0.0,
+    "queue_s": 1409.8,
+    "tail": [
+     "LOCK WAIT exceeded 1410s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+    ],
+    "cmd": "/usr/bin/python3 kit/test_arrow_logic.py",
+    "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+   },
+   {
+    "suite": "kit",
+    "name": "audio",
+    "verdict": "FAIL",
+    "rc": 125,
+    "seconds": 0.0,
+    "queue_s": 0.0,
+    "tail": [
+     "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+    ],
+    "cmd": "/home/hatch/workspace/tools/audioenv/bin/python3 kit/audio.py",
+    "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+   },
+   {
+    "suite": "kit",
+    "name": "build-checks",
+    "verdict": "FAIL",
+    "rc": 125,
+    "seconds": 0.0,
+    "queue_s": 0.0,
+    "tail": [
+     "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+    ],
+    "cmd": "/usr/bin/python3 kit/selftest_checks.py",
+    "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+   },
+   {
+    "suite": "kit",
+    "name": "builder-dryrun",
+    "verdict": "FAIL",
+    "rc": 125,
+    "seconds": 0.0,
+    "queue_s": 0.0,
+    "tail": [
+     "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+    ],
+    "cmd": "/usr/bin/python3 kit/dryrun_build.py --ci",
+    "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+   },
+   {
+    "suite": "kit",
+    "name": "builder-preflight",
+    "verdict": "FAIL",
+    "rc": 1,
+    "seconds": 92.7,
+    "queue_s": 0.3,
+    "tail": [
+     "  missing render.json -> L0 named, never vacuous pass              PASS ['declared-but-missing spec file render.json (consumed by L0_render, hide_plan, verify_hide, L5b_fades, verify)']",
+     "  missing spec dir -> FAIL by name                                 PASS [\"ci.py:711 getattr of unclassified attribute 'value'\", 'spec dir missing or not a directory: /home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj/work/preflight-scratch/",
+     "  empty spec dir -> problems on layers, never vacuous pass         PASS [\"ci.py:711 getattr of unclassified attribute 'value'\", 'declared-but-missing spec file INDEX.json (consumed by main)', 'L0_render: declared-but-missing spec file render.json (consumed by L0_render, hide_plan, verify_hid",
+     "PREFLIGHT SELFTEST FAIL (3 failures)",
+     "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj/kit/spec_eval.py:29: RuntimeWarning: invalid value encountered in divide",
+     "  x = np.cross([0, 0, 1.0], z); x /= np.linalg.norm(x); y = np.cross(z, x)"
+    ],
+    "cmd": "/usr/bin/python3 kit/preflight_build.py --ci",
+    "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+   },
+   {
+    "suite": "kit",
+    "name": "builder-verify",
+    "verdict": "FAIL",
+    "rc": 125,
+    "seconds": 0.0,
+    "queue_s": 0.0,
+    "tail": [
+     "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+    ],
+    "cmd": "/usr/bin/python3 kit/selftest_builder_verify.py",
+    "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+   },
+   {
+    "suite": "kit",
+    "name": "ci-snapshot",
+    "verdict": "FAIL",
+    "rc": 125,
+    "seconds": 0.0,
+    "queue_s": 0.0,
+    "tail": [
+     "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+    ],
+    "cmd": "/usr/bin/python3 kit/test_ci_snapshot.py",
+    "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+   },
+   {
+    "suite": "kit",
+    "name": "ci-tiers",
+    "verdict": "FAIL",
+    "rc": 125,
+    "seconds": 0.0,
+    "queue_s": 0.0,
+    "tail": [
+     "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+    ],
+    "cmd": "/usr/bin/python3 kit/test_ci_tiers.py",
+    "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+   },
+   {
+    "suite": "kit",
+    "name": "compare-gen",
+    "verdict": "PASS",
+    "rc": 0,
+    "seconds": 95.3,
+    "queue_s": 390.1,
+    "tail": [
+     "PASS GOOD GEN links the set camera under the same name; shot camera = scene.camera {\"U1-CARD-DASH\": 26, \"U1-ARC-SIGN\": 8, \"U1-PENCIL-PATH\": 5, \"NON-RENDERING\": 1, \"U1-CAM-RIG\": 1}",
+     "PASS GOOD stroke mesh component first seen at the stroke first drawn frame {\"U1-CARD-DASH\": 28, \"U1-ARC-SIGN\": 8, \"U1-PENCIL-PATH\": 5, \"U1-CAM-RIG\": 1}",
+     "PASS GOOD pencil residual 2e-4 u while drawing (rigid) {\"U1-CARD-DASH\": 26, \"U1-ARC-SIGN\": 8, \"U1-PENCIL-PATH\": 5, \"U1-CAM-RIG\": 1}",
+     "PASS NEG unreadable channel [{\"kind\": \"unreadable channel\", \"dump\": \"gen\", \"channel\": \"look|x\", \"why\": \"KeyError\"}]",
+     "PASS NEG source changed during session [{\"kind\": \"source changed\", \"dump\": \"gen\"}]",
+     "SELFTEST PASS 28/28"
+    ],
+    "cmd": "/usr/bin/python3 unit1-build/selftest_compare_gen.py /home/hatch/workspace/projects/section-zero-blender/work/ci-scratch/compare-23750",
+    "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+   },
+   {
+    "suite": "kit",
+    "name": "draft-selftest",
+    "verdict": "FAIL",
+    "rc": 125,
+    "seconds": 0.0,
+    "queue_s": 0.0,
+    "tail": [
+     "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+    ],
+    "cmd": "/usr/bin/python3 draft/selftest_draft.py",
+    "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+   },
+   {
+    "suite": "kit",
+    "name": "encode-splice",
+    "verdict": "FAIL",
+    "rc": 125,
+    "seconds": 0.0,
+    "queue_s": 0.0,
+    "tail": [
+     "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+    ],
+    "cmd": "/usr/bin/python3 kit/selftest_encode_splice.py",
+    "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+   },
+   {
+    "suite": "kit",
+    "name": "eval-state-plain",
+    "verdict": "FAIL",
+    "rc": 125,
+    "seconds": 0.0,
+    "queue_s": 0.0,
+    "tail": [
+     "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+    ],
+    "cmd": "/usr/bin/python3 kit/selftest_eval_state_plain.py",
+    "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+   },
+   {
+    "suite": "kit",
+    "name": "fades",
+    "verdict": "FAIL",
+    "rc": 125,
+    "seconds": 0.0,
+    "queue_s": 0.0,
+    "tail": [
+     "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+    ],
+    "cmd": "/usr/bin/python3 kit/selftest_fades.py",
+    "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+   },
+   {
+    "suite": "kit",
+    "name": "gate-motion-audit",
+    "verdict": "FAIL",
+    "rc": 125,
+    "seconds": 0.0,
+    "queue_s": 0.0,
+    "tail": [
+     "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+    ],
+    "cmd": "/usr/bin/python3 tests/test_motion_audit.py",
+    "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj/origin-grid/stability"
+   },
+   {
+    "suite": "kit",
+    "name": "grid-asset-pure",
+    "verdict": "FAIL",
+    "rc": 125,
+    "seconds": 0.0,
+    "queue_s": 0.0,
+    "tail": [
+     "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+    ],
+    "cmd": "/usr/bin/python3 kit/selftest_grid_asset.py",
+    "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+   },
+   {
+    "suite": "kit",
+    "name": "leader-fade",
+    "verdict": "FAIL",
+    "rc": 125,
+    "seconds": 0.0,
+    "queue_s": 0.0,
+    "tail": [
+     "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+    ],
+    "cmd": "/usr/bin/python3 kit/selftest_leader_fade.py",
+    "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+   },
+   {
+    "suite": "kit",
+    "name": "loudness",
+    "verdict": "FAIL",
+    "rc": 125,
+    "seconds": 0.0,
+    "queue_s": 0.0,
+    "tail": [
+     "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+    ],
+    "cmd": "/home/hatch/workspace/tools/audioenv/bin/python3 kit/selftest_loudness.py",
+    "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+   },
+   {
+    "suite": "kit",
+    "name": "overlap-stable",
+    "verdict": "FAIL",
+    "rc": 125,
+    "seconds": 0.0,
+    "queue_s": 0.0,
+    "tail": [
+     "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+    ],
+    "cmd": "/usr/bin/python3 kit/selftest_overlap_stable.py",
+    "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+   },
+   {
+    "suite": "kit",
+    "name": "presence",
+    "verdict": "FAIL",
+    "rc": 125,
+    "seconds": 0.0,
+    "queue_s": 0.0,
+    "tail": [
+     "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+    ],
+    "cmd": "/usr/bin/python3 kit/selftest_presence.py --old-dir kit/selftest_fixtures/pre-presence",
+    "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+   },
+   {
+    "suite": "kit",
+    "name": "set-expose-compare",
+    "verdict": "FAIL",
+    "rc": 125,
+    "seconds": 0.0,
+    "queue_s": 0.0,
+    "tail": [
+     "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+    ],
+    "cmd": "/usr/bin/python3 unit1-build/test_set_expose_compare.py",
+    "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+   },
+   {
+    "suite": "kit",
+    "name": "sparse-keys",
+    "verdict": "FAIL",
+    "rc": 125,
+    "seconds": 0.0,
+    "queue_s": 0.0,
+    "tail": [
+     "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+    ],
+    "cmd": "/usr/bin/python3 kit/selftest_sparse_keys.py",
+    "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+   },
+   {
+    "suite": "kit",
+    "name": "u2-cam-rig",
+    "verdict": "FAIL",
+    "rc": 125,
+    "seconds": 0.0,
+    "queue_s": 0.0,
+    "tail": [
+     "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+    ],
+    "cmd": "/usr/bin/python3 unit2-build/check_cam_rig.py --selftest",
+    "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+   },
+   {
+    "suite": "kit",
+    "name": "u2-check-dump",
+    "verdict": "FAIL",
+    "rc": 125,
+    "seconds": 0.0,
+    "queue_s": 0.0,
+    "tail": [
+     "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+    ],
+    "cmd": "/usr/bin/python3 unit2-build/check_dump.py --selftest",
+    "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+   },
+   {
+    "suite": "kit",
+    "name": "u2-check-fades",
+    "verdict": "FAIL",
+    "rc": 125,
+    "seconds": 0.0,
+    "queue_s": 0.0,
+    "tail": [
+     "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+    ],
+    "cmd": "/usr/bin/python3 unit2-build/check_fades.py --selftest",
+    "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+   },
+   {
+    "suite": "kit",
+    "name": "u2-export-fades",
+    "verdict": "FAIL",
+    "rc": 125,
+    "seconds": 0.0,
+    "queue_s": 0.0,
+    "tail": [
+     "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+    ],
+    "cmd": "/usr/bin/python3 unit2-build/export_fades_input.py --selftest",
+    "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+   },
+   {
+    "suite": "kit",
+    "name": "u2-look-auto",
+    "verdict": "FAIL",
+    "rc": 125,
+    "seconds": 0.0,
+    "queue_s": 0.0,
+    "tail": [
+     "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+    ],
+    "cmd": "/usr/bin/python3 unit2-build/test_look_auto.py",
+    "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+   },
+   {
+    "suite": "kit",
+    "name": "u2-preview",
+    "verdict": "FAIL",
+    "rc": 125,
+    "seconds": 0.0,
+    "queue_s": 0.0,
+    "tail": [
+     "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+    ],
+    "cmd": "/usr/bin/python3 unit2-build/preview/selftest_preview.py",
+    "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+   },
+   {
+    "suite": "kit",
+    "name": "u2-set-link",
+    "verdict": "FAIL",
+    "rc": 125,
+    "seconds": 0.0,
+    "queue_s": 0.0,
+    "tail": [
+     "LOCK WAIT exceeded 0s on /home/hatch/workspace/projects/section-zero-blender/render-slot/cpu.lock (check not run)"
+    ],
+    "cmd": "/usr/bin/python3 unit2-build/check_set_link.py --selftest",
+    "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/ci-snapshot/20261226-003644-520518-23750/proj"
+   }
+  ],
+  "kit_newest_mtime_at_start": 1798244610.9136736,
+  "kit_sha256": {
+   "kit/arrow_pair.py": "9e257660f6e444aabea5661ae59d13698b22f23a4f7a3d41341460f13b441b23",
+   "kit/arrow_seat.py": "b09b4a0b91e752d7450811ccab741254c1597344f3579e31b6e51023beea3560",
+   "kit/arrows.py": "527c75e89b4c249936dab1b7a6a1ef12ee71ed93b14029490cfd4fab592fcc2b",
+   "kit/asset_place.py": "434ddceddc6f8a1de9c8677889d68452bb3f52b4c0c2c5557db4f9afe76067a7",
+   "kit/audio.py": "e5740459affee1c9567d1a98259b793a79cc28d60501d4dfcd7ef0564d97ba7e",
+   "kit/blend_census.py": "99e8aadcabee069bd834f5b65de825f8b7cb8201939b0fa83cc8b06d9a2d25ea",
+   "kit/build_unit.py": "6b94123f73eb33d2f5a93d30fd9903c2b32d012053f251452397664a0c8c58bd",
+   "kit/build_workshop_set.py": "3ab2eb5a765c837c0f70e80cc870f36e5341b743fad9235cb2c24b62e123831c",
+   "kit/catalogue_allow.py": "f754e36e2e9263806d925fc356231693bf8d47edcd6fe4681ddd8ea5ebfddb85",
+   "kit/check_expect.py": "c38cc9936f116ad3702fe58d7efebb48159b12e2dff460afb91fcbf964f0f8b2",
+   "kit/check_fake_bpy.py": "62968d0945bd6d0924fa2797aa5cc52ce9a4705596710db73da3312157cffeec",
+   "kit/check_set.py": "ce1a2194482a23efd9125a36ac447a71b3af28c5d6df0dbae3b4ceb83c9bb6df",
+   "kit/ci.py": "43f7fcbb3e8bb561ae7b656590946bf8aa2a941940ab16b76ab50064b7a46e11",
+   "kit/ci_snapshot.py": "957dafffb828b2409894bd1435f53d3bf10466608207fe558352239609f2e64b",
+   "kit/dryrun_build.py": "15518ccaf0b8b51d1c6ad04901fa78f2e43d08aed3921ddca10a712c8d01b7a7",
+   "kit/dump_node_sockets.py": "58d0127fb545367961979ceb23dde5d1dae41bddf2ee7f7f064b5bad2befe31f",
+   "kit/encode.py": "c4b25532946ea7cf4d14b3c784ab9f14459d96f226ea0f163e7b928fb2baedd2",
+   "kit/eval_state.py": "001afc5fce416139e12fe227a275bca64b7f902e4eac69c7e7521edc80cce830",
+   "kit/exits.py": "4a9586d995c5308d7ebfeda720fbdc99ec2bedea15a6ef68eca3834008b65ed7",
+   "kit/fades.py": "93e30990c4e841908df4a6d3e759847081efdc70430d25a0788f8dc17327e0b1",
+   "kit/film_frame.py": "1d16b465278c22e1aa564a46543771635a952ccb26a35b3e0a65d99769b734ad",
+   "kit/grid_asset.py": "cb0dc259692ce708637b4453b6ce199fef157e816ced461cb9197571a0a1b4fe",
+   "kit/ink_dash.py": "ac54af4de3016719c1d60e34f5c37c106fd5dfd5ea23d96fb7c87eb24cadc936",
+   "kit/labels.py": "404c255b395f05b069cf49288bc56e7d8f0dac0b61415e46ff3d4aa61d688b0b",
+   "kit/leader_rig.py": "38755420dd0fe03602e3fd281060c50044b2d9ef8b52507fbc1c8392881ea77b",
+   "kit/light_to_cycles.py": "b1085a647b1df686fdd33e66e81a146839a0c2f685cc1d09d1d61383955450af",
+   "kit/motion.py": "28667862347fc74f268555fa6456fad0c4324700773590bc7c43f987181211b0",
+   "kit/origin_grid.py": "c9342576cb4bbafbff8e0df0b413a0d2c1a7adb46e62e1831866472e586fa9a6",
+   "kit/origins.py": "3abbb0e9e958bb03975d3232e35dddc48720aa6f762e550a6c85dbeceabdfadf",
+   "kit/preflight_build.py": "10cc0b551f8c641e2ad04b249939caae7f9db7935bcfc2265f5cdef61d53bfba",
+   "kit/qa.py": "a96dc46b7755bc85c917e3f914e8cc17cee18ec8fbd79a96897e000e1cb22315",
+   "kit/render_preset.py": "9ff17a118c6b66cbfbece6bad444bdcb6cb3becf66f4238adfaa040c550d20bc",
+   "kit/retime_scene.py": "d2556f69a77dde789ee36b79db41d096807e4852ff597adc23c38cc98fda0725",
+   "kit/rig_control.py": "b9e0c5175a2b12aede78ab7cf9d1afa198402ad01148642b0c23c05c808c5d5d",
+   "kit/rigs.py": "3c73355e3b8208d7da23c0f772d21c4135c28aae5318eb00f3f7f1c241466951",
+   "kit/selftest.py": "6e1cf228f889e0ed44da4bd6bf82bafc7e3702ed1b7186f99c9822515fb18ad7",
+   "kit/selftest_arrows.py": "4004e8beeb34a9b0b62ae6324ab1d43372a9a33859387952f47fb73f84471e8c",
+   "kit/selftest_asset_place.py": "3a4534cb9a84b41005eef0749e2adeac055689b7a9096427d6cb8985568b95de",
+   "kit/selftest_builder_verify.py": "c9d03f4234699a6a9617f5f2b1a0fa81d6a536bc86259805299fa42500d6a567",
+   "kit/selftest_checks.py": "4795a81377c2548c9b7da68eebe7e2b252e8e5b1cfe9999494df0c0aefec68d4",
+   "kit/selftest_encode_splice.py": "49e3555bc287d54f6f948c7874c444a4e6adfcfe496e7eddac8976f156b3ce9c",
+   "kit/selftest_eval_state.py": "5e326159de74759534df7c705163d37f02edf89cc9012506567747d464d22cb6",
+   "kit/selftest_eval_state_plain.py": "538a9571edcde9b61e570cb02a97e403c34fb32b3e39d79500ac0eb54937e9b5",
+   "kit/selftest_fades.py": "d62498ef676e3cb939ab24c8608271d0a3c0cdd3d80921b83cb1fc59fa2d7e6f",
+   "kit/selftest_grid_asset.py": "162ba5ddbd3df051c7df22e8b93bee8f815cf00478b3d30eed2be0a9c8622ca4",
+   "kit/selftest_labels.py": "546c87ff1e07f7ed30886b2dbb630c5cde6cdea58cdcbd93c5b0090649e8b08b",
+   "kit/selftest_leader_fade.py": "b3d6a92ff637c1ede32cc308570fea1a994079eb026972eb51494626459b8b58",
+   "kit/selftest_loudness.py": "f4b55835a8eba9d03c68f2cf564eeaa4411f4e508e365d92201239182667b569",
+   "kit/selftest_origin_grid.py": "ce0d0c38629d70fd901c01b3a984d23672dcce86cb5534523663bc7ad0af81f8",
+   "kit/selftest_overlap_stable.py": "5b3719a40ef07897d24e3d1f5fbaaefc8286f8c8e896fb2edf74dfe882894acb",
+   "kit/selftest_presence.py": "aba673b679a69ba2e912b1261d2ff1351c63e5e47450ffb8fd8f7aa472a12ec6",
+   "kit/selftest_sparse_keys.py": "749b03ceaa9afbe1aeeae96e701b4b6961cde8439cfc4705b7d3a252df3e2c5d",
+   "kit/sparse_keys.py": "2f2aa428d26eacc346b89da83483449703d0a193cdc7ea436742bd765d43e925",
+   "kit/spec_eval.py": "6dccd12757404d7e77e066e9d96508510bf6eca026145452cb1b2ef22ffa0eee",
+   "kit/style.py": "c32a194f706b77701db7a36f79fbeeee8cf9f59f8d61b6e9a6b46dbfff771833",
+   "kit/test_arrow_logic.py": "5a93d74622e02fb5acd1b42f36b98877048018ca51cfb9e7e58771f61f228535",
+   "kit/test_ci_snapshot.py": "332b8c4f944213d417f2d521bd6ca1843ce99e2571a9b4c61d7859b98b4b08b0",
+   "kit/test_ci_tiers.py": "4b77a8fad28a87fdcf1e8336a1d1b6f04c64def22b145fc299cd3abf84b59f73",
+   "kit/test_staging_imports.py": "b82f005ee0224baba041f40903f136bc84f454ebaff17174af16242bd8fbd2e8",
+   "kit/test_unit1_regression.py": "ecfbff4d2ad47f519cf7b04deb92f1446d3072df5e5f82c4c5be879b55003187",
+   "kit/timing.py": "94ea3cbf01cd91064e6ad262587f86d1542fe1d84509f3ec38f13666f34d8804",
+   "kit/world_sizing.py": "476d8da23546ebfe8248090d9fe362c05a27bdd36755107b1e9082b5f4ffa456",
+   "draft/assemble_draft.py": "7efef4e0f5f1e058d6dd10dbfaf75b1af723cdd10e542bc945165a04cdd91fd7",
+   "draft/chunk_stills.py": "cfa293e201c775aaedb8f7ec786ea86a03631ad1fdf6546e1032bc2734c8bf17",
+   "draft/draft_core.py": "3a31b760153bc6abd1d0d913ddd0b4dabb3e111cb6f3b1aba83f5dbb807aaf61",
+   "draft/draft_preset.py": "dd98dc889759bb9dc1d13d781e7178e9423973cddf34096618eabd65da65ae7d",
+   "draft/film_gate.py": "cd3790e34053c07af3b7d25200d497af0c30ecb449203f55c0e610f6c24616c6",
+   "draft/selftest_draft.py": "3a6fa1e4d9a76290c6655f4315336bc49205688588ad17a6d453a7dd0a8d114e",
+   "draft/test_chunk_stills.py": "5a732a6d3e8bb6b580b60cfe3bf6c0838e40c97b53cb7c2b81bc4bae72c15e1f",
+   "ops/claim_dims.py": "edefa0adc4f78a9152d41ff684ac566069e0db7a7b7bb67f46c78ba83a06063c",
+   "ops/collect.py": "874e615e2495995ce279c247460d9e5c83607fc722d9650f3142c443e0927cfa",
+   "ops/constraint_panel.py": "ce01d6537529d1fdccaf5a97bae7eb8a46d76310b10e3d8a6760c21cc3931fbf",
+   "ops/critpath.py": "554844ed3aaffc695f1af03d0bef2bcc425d3d4d287ca4570b310af14b1d9f6e",
+   "ops/dashboard.py": "30b42ef9720e375d54a0d1d6d1b3e443a8c5ee0aa6b119c97d08ed24ccc169c1",
+   "ops/dashstyle.py": "360ffb7a4abb1f93f7eb4ab8949b7baaf8b4da7481491e0ea6b93eaf8b522169",
+   "ops/drift_check.py": "237e8ba426a35d3f441f67e5dc2764849e2cd7534908f9357f71ffb3551d9580",
+   "ops/focus.py": "186d23d8589a36c7bc8ac0e2a6843e0eead7c90d6a72568db20767832c466013",
+   "ops/jobsdb.py": "6e59e76f0540784a434a4fd4fa8e1af106b432348a876c0c5f879cddbdcf1fec",
+   "ops/known_bad_shapes.py": "8259001a12151fe66e1934afab46e6671379c090af14436653f571d078690e4b",
+   "ops/method_panel.py": "ea018eb6c095090fcf2e7350396b6cd335ea5c8ebb8f96f249beaaed3d146bfd",
+   "ops/redo_chain.py": "1fbdeef41ca3048d88adb166a4628ab7e7e9750b47bae018a093b2971d33d47c",
+   "ops/render_policy.py": "22a1bbb98e79343b33f5c364e39258b1613650105146f912461084d2873789ee",
+   "ops/renderstat.py": "d489383714749849431e31561c4375233356281c23bc7ed66153b2cdba264b65",
+   "ops/request_dup.py": "1e11d5d200ef13ebda32fa1e4f8a326882b8fde8d5e615533cf5c9ee5ed900f0",
+   "ops/roles/render_wrangler.py": "a52bb24eab8fe99f45028515d18d64b0a0d3a63e0f1b4a60bba701ab7a844c4e",
+   "ops/roles/standards_auditor.py": "6c31f3c7eb44e4ffafce7ebe368b3803365ec45d726b9b31f5b8b35f15f48bc7",
+   "ops/roles/test_lanes.py": "fe35da4850ba6e41e69ee2acb04cbad6870eb8d8b191d5f07b72d672d45b0d93",
+   "ops/roles/test_roles.py": "de508f6ed2986018a0b296b0b3c27356903c9a7e8b110f80ae1f39a236edefda",
+   "ops/roles/test_roles_fix.py": "4d7a390f63c6ac0752b1b7706fe61dad37389523138f9ffbd984c80c8bbb09ce",
+   "ops/scratch/rev-draft-preset-3/probe.py": "1b70e5ba1ef8097826b9c2cb9348c1f344450632edd7a6031a81b889ed594c70",
+   "ops/skills_panel.py": "2c818e411473df8a1713d53e710c6dbe3d432ac8548e6bfffb18385bdf6cc0ba",
+   "ops/test_claim_dims.py": "ee62ad0c68f4066b6cae6d2f154f993b804aa0684e447d1cbb6dd75eed937e00",
+   "ops/test_constraint.py": "9ac1812e53e634d3cb6aacbe6da877dbaa4656f68ae3240b431c867ed2b00c6e",
+   "ops/test_dailies_trigger.py": "be4f7365c7648eddba5c8fb436f145388fa373b72947ea84033a125afbdf2b50",
+   "ops/test_dash_problem_stale.py": "d9c3df799687ab4a2717e85e6c98701e8864dd4a9912ea20a261dc72f66fa379",
+   "ops/test_dashboard_atomic_png.py": "97f5ae5368128f3b6c93061b02752d7901a34c7f53fda373036425caaef4f88e",
+   "ops/test_debt_duplicate.py": "cd93954ca811c7ba5ecbc1e25c64b7abaef475499f49defd7e4bb8e9ffc3be54",
+   "ops/test_drift.py": "faae7147996ab2abb6ef57c36642bc3cd120bfe93c4d8962da7ef1f6768c4951",
+   "ops/test_focus.py": "8717bdc9eb080b8874ba198fdebaba9caf53317f2481e9d4acc0ed30bd38b68d",
+   "ops/test_headline_watchable.py": "e9f95fc205a9496b16969fb90ed8faecae8b218a930df2b6afb9ebe522d95f9a",
+   "ops/test_known_bad_shapes.py": "4cea862d4908e093440cfd75c4a26485bda2979e4f734849876958f5a16ea700",
+   "ops/test_method_panel.py": "a3e1bfec8029fb8396a29e0bbb46aab73a904b3f66205d772651659edff5da74",
+   "ops/test_ready_count.py": "1695283ee8faab220dca2d9b61dac9e44558e57850fb594e867d1569a8680b40",
+   "ops/test_redo_chain.py": "2ac26fbabd29344fa76b9f7edb86a06b3f6b22e3fbc68868a96a238115d21bc8",
+   "ops/test_render_policy.py": "06a2ecc4221ffa9b1bf372251b484b7d4fd1680518c171435a83caaca8d929a4",
+   "ops/test_rework_gate.py": "97ed115566237823d177f7c0e3ca48f86ee1f8e97f7408a11742ba7210de9f09",
+   "ops/test_rules_0155.py": "81f06494c52a212e14629d7193c69696da500647aeebea3183230e080ae363bf",
+   "ops/test_skill_render_policy.py": "48b30bf28d65fbd88368d9f5d3ceec5e78f470a4c7776e9de120ee841cf899b1",
+   "ops/test_strip_counter.py": "b746af1ac94d2ea13a7ffc12918153161ccb3f02483dbf3232db4dab9668f1cd",
+   "ops/test_throughput.py": "16cfc6172dfbef92f96368fb8b8043c3ea7015220450ce03c62d7a85edc54a89",
+   "ops/test_throughput_first_round.py": "a401edefadee637619cd524b3420334623625c86a8f268fdd6dfbbe14996c600",
+   "ops/test_verdict_per_job.py": "1eb6840788d120777d87de2c48a4f00715af8b63386cbc670cdeea8ad464591d",
+   "ops/test_verdict_rereview.py": "e0ae2439a329425b44e1443513053dceddc06aacc72162e479caf62755a363c1",
+   "ops/throughput.py": "49509b0e214b9727e1a787a69109c9808f76d1aa163410e9d463023ba25d5add",
+   "origin-grid/stability/camera_lookback.py": "05488e8391d4ecb23b79dbf42944a4ecf50881ad546ad4edb9943bc5595b5672",
+   "origin-grid/stability/motion_audit.py": "9b61865f6fa765daef13d02a67eef6bb34fd62c448eda6a4a4832526534d7f69",
+   "origin-grid/stability/tests/test_eval_blender.py": "b56c1bbd6150cbc3c243dd9d032319afcd0b8cb2be52b8ca7712eb9f59c42156",
+   "origin-grid/stability/tests/test_motion_audit.py": "b0ea521bf497ec4061d98eefc1d16b96d3ff837ade30fa045a39abf76465bee5",
+   "unit1-build/check_desk_words.py": "3857e050f649d12e87e509bf8741f64af7e7dba7758ba6b4183eee17bd2febc9",
+   "unit1-build/check_dictionary.py": "bda2352ef10347eeb26dfcdab57d85c129d65168d4eb979b06cb2a0595af0f7c",
+   "unit1-build/check_set_expose_render.py": "b860932e46de265c82844c3f48590c293880d51d5da5f845b29a6a71959eeadd",
+   "unit1-build/compare_gen_fix1.py": "86a70a67ab70dcd47d0f1c28630c4de6b056a6a1e1a467a2f045e84241d123a0",
+   "unit1-build/gen_proof_dump.py": "98dd9d5ffd774b55ab8cfb6ce10d97937ca73ee629c8874c6bc085270dad0403",
+   "unit1-build/render/assemble_u1.py": "a59634d3bb42a8906bff333d98ffa77915c2c49a78336ab5e26e11a01b85c566",
+   "unit1-build/selftest_compare_gen.py": "f1e02223825ddb5e2ba8d2c5e60ef2ab8a2fd36f192571aa5d6e82bb1c19323a",
+   "unit1-build/set_expose_compare.py": "4d1ed87d78b83bcb2fca6d9cf0c0494dc6e542bf9dc33a10673ff3b45e0ce617",
+   "unit1-build/test_set_expose_compare.py": "775cc69e66974962812c5b085ff744d540971be0418fac752bf671b535072796",
+   "unit2-build/check_cam_rig.py": "f2aa887abb7d64684fc302b1a848ea07999d4311dc9a420101ebd58c71aaacfb",
+   "unit2-build/check_dump.py": "cff02f8b8b9f9ec6cb43de8c88b413c2d642c1d8d9f421b95d3e5c64ec34011c",
+   "unit2-build/check_fades.py": "c84e0062317e2cee260c82c81ea899beeb9ccdd421ae7300e0108a0a821ca998",
+   "unit2-build/check_set_link.py": "9c41f4ec97b3a9aec674774a1926afbff5bc5bf7cc496062f651da059e375e65",
+   "unit2-build/export_fades_input.py": "1c9fe356caf2a714be18fc32f50d283bd2b6eaf3b255a067b1f1e1afce241c69",
+   "unit2-build/fit_cam_rig.py": "e17c1b757ca9be974c46caa15308915c403bb5b93c6a4fb61607488c143ca742",
+   "unit2-build/preview/preview.py": "818d3b6419a4f5e21cb36e2327bf2777e1c692405e78ef43fd2a910327d9ff88",
+   "unit2-build/preview/selftest_preview.py": "f7b7eaba233113f58b3763877491a2f31da0223325608eec15870b88423d8b4f",
+   "unit2-build/preview/stutter_scan.py": "90b7e3aeb26cc067a2c10a963dbc560e08582a0ac30cc7afae62456a0b826011",
+   "unit2-build/test_look_auto.py": "d3c8fac58c1b14a5ecbc2d37379759a1559a2b11747462b29167e1e4cbe10e2a"
+  }
+ }
+}

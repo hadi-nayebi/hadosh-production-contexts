@@ -1,0 +1,186 @@
+--- work/wire-arrow-layer/dryrun_build.before.py	2026-12-26 02:33:50.062290522 +0000
++++ kit/dryrun_build.py	2026-12-26 02:55:21.687626775 +0000
+@@ -142,6 +142,10 @@
+         return sum(a * a for a in self) ** 0.5
+ 
+ 
++class _XYZ(tuple):
++    x = property(lambda s: s[0]); y = property(lambda s: s[1]); z = property(lambda s: s[2])
++
++
+ class FakeMatrix:
+     is_identity = True
+     translation = FakeVector()
+@@ -152,6 +156,16 @@
+     def __matmul__(self, other):
+         return self
+ 
++    # KIT-WIRE-ARROW-LAYER: the fake matrix is the identity; grid_asset.place asserts the hub is translation only
++    def to_scale(self):
++        return _XYZ((1.0, 1.0, 1.0))
++
++    def to_quaternion(self):
++        return types.SimpleNamespace(angle=0.0, w=1.0, x=0.0, y=0.0, z=0.0)
++
++    def identity(self):
++        return None   # already identity (grid_asset._parent)
++
+ 
+ class FakeCo(tuple):
+     @property
+@@ -553,6 +567,25 @@
+         self.dof = types.SimpleNamespace(use_dof=False)
+         self.splines = FakeSplines()
+         self.materials = FakeSlots()
++        self.vertices = []
++        self.polygons = []
++
++    def from_pydata(self, verts, edges, faces):
++        """KIT-WIRE-ARROW-LAYER: Mesh.from_pydata stand-in for kit layers that build meshes (arrow_layer shafts and
++        cones). Fails closed like Blender would on bad geometry: every vertex a 3-number tuple, every face index in
++        range, at least 3 distinct corners; polygons carry material_index / use_smooth for the look checks."""
++        vs = [tuple(v) for v in verts]
++        for i, v in enumerate(vs):
++            if len(v) != 3 or not all(isinstance(c, (int, float)) and c == c for c in v):
++                raise ValueError('from_pydata: vertex %d is not 3 finite numbers: %r' % (i, v))
++        polys = []
++        for j, f in enumerate(faces):
++            f = list(f)
++            if len(set(f)) < 3 or any((not isinstance(k, int)) or k < 0 or k >= len(vs) for k in f):
++                raise ValueError('from_pydata: face %d invalid for %d vertices: %r' % (j, len(vs), f[:8]))
++            polys.append(types.SimpleNamespace(vertices=f, material_index=0, use_smooth=False))
++        self.vertices = [types.SimpleNamespace(co=v) for v in vs]
++        self.polygons = polys
+ 
+ 
+ class FakePointList:
+@@ -608,6 +641,12 @@
+         self._m.append(m)
+         return m
+ 
++    def get(self, name, default=None):
++        for m in self._m:
++            if m.name == name:
++                return m
++        return default
++
+     def __iter__(self):
+         return iter(list(self._m))
+ 
+@@ -628,6 +667,9 @@
+         self.instance_type = 'NONE'
+         self.instance_collection = None
+         self.matrix_world = FakeMatrix()
++        self.matrix_parent_inverse = FakeMatrix()   # KIT-WIRE-ARROW-LAYER (grid_asset._parent)
++        self.color = (1.0, 1.0, 1.0, 1.0)
++        self.active_material = None
+         self.location = (0.0, 0.0, 0.0)
+         self.rotation_euler = (0.0, 0.0, 0.0)
+         self.rotation_mode = 'XYZ'
+@@ -692,8 +734,19 @@
+ 
+     @property
+     def all_objects(self):
++        members = list(self._members)
++        if not members and getattr(self, '_census_members', None):
++            # KIT-WIRE-ARROW-LAYER: linked collection with no declared members: its file members, as linked
++            # originals (not added to the object registry: name resolution counts stay declared-only)
++            if not hasattr(self, '_census_member_objs'):
++                self._census_member_objs = []
++                for n in self._census_members:
++                    o = FakeObject(n)
++                    o.library = self.library
++                    self._census_member_objs.append(o)
++            members = list(self._census_member_objs)
+         out, seen = [], set()
+-        for o in list(self._members) + list(self.objects):
++        for o in members + list(self.objects):
+             if id(o) not in seen:
+                 seen.add(id(o)); out.append(o)
+         for child in self.children:
+@@ -863,7 +916,8 @@
+         self.src = types.SimpleNamespace(
+             collections=_CensusContains(census.get('collections') or []),
+             objects=_CensusContains(census.get('objects') or []),
+-            materials=_CensusContains(census.get('materials') or []))
++            materials=_CensusContains(census.get('materials') or []),
++            node_groups=_CensusContains(census.get('node_groups') or []))
+         outer = self
+ 
+         class Dst:
+@@ -872,8 +926,11 @@
+             # library, never a same-named ID from another file.
+             def _get(self, kind):
+                 if kind == 'collections':
++                    # KIT-WIRE-ARROW-LAYER: like Blender, a name the file does not hold links nothing
++                    # (was: any name made a collection, hiding e.g. a stale grid.blend missing GridZ_spindle)
++                    have = outer.src.collections
+                     return [outer._linked(n)
+-                            for n in getattr(self, '_collections', [])]
++                            for n in getattr(self, '_collections', []) if n in have]
+                 return [o for o in (outer._linked_id(kind, n)
+                                     for n in getattr(self, '_' + kind, []))
+                         if o is not None]
+@@ -887,6 +944,8 @@
+                                lambda s, v: s._set('objects', v))
+             materials = property(lambda s: s._get('materials'),
+                                  lambda s, v: s._set('materials', v))
++            node_groups = property(lambda s: s._get('node_groups'),
++                                   lambda s, v: s._set('node_groups', v))
+ 
+         self.dst = Dst()
+ 
+@@ -900,6 +959,10 @@
+         state = getattr(self._bpy, '_census_state', {}) or {}
+         decl = (state.get('collections') or {}).get((self._path, name)) or {}
+         coll._override_names = list(decl.get('override_names') or [])
++        # KIT-WIRE-ARROW-LAYER: membership the file really has (blend_census), for all_objects when the spec
++        # declares no members for this collection (e.g. kit grid asset); declared membership still wins.
++        census, _err = _census_for(self._bpy, self._path)
++        coll._census_members = list(((census or {}).get('collection_members') or {}).get(name) or [])
+         reg = self._bpy.data.objects
+         for member in decl.get('members') or []:
+             coll._members += [o for o in reg
+@@ -919,12 +982,26 @@
+                 return o
+         item = reg.factory(name)
+         item.library = types.SimpleNamespace(filepath=self._path)
++        if kind == 'node_groups':
++            # KIT-WIRE-ARROW-LAYER: interface sockets the file really has (blend_census), so setting modifier
++            # inputs by identifier checks real names (grid_asset.place); a socket the file lacks refuses.
++            for sock in (census or {}).get('node_group_sockets', {}).get(name, []):
++                item.interface.items_tree.append(types.SimpleNamespace(
++                    name=sock['name'], in_out=sock['in_out'], socket_type=sock['socket_type'],
++                    identifier=sock['identifier'], default_value=0.0))
+         return reg.add(item)
+ 
+     def __enter__(self):
+         return self.src, self.dst
+ 
+     def __exit__(self, *exc):
++        # KIT-WIRE-ARROW-LAYER: real Blender links every name assigned to dst when the `with` block exits, whether or
++        # not the caller reads dst back (grid_asset.link_asset never does). Materialise them here, so a name the file
++        # lacks stays unlinked and the caller's own check fails by name, as it would in Blender.
++        if exc[0] is None:
++            for kind in ('collections', 'objects', 'materials', 'node_groups'):
++                if hasattr(self.dst, '_' + kind):
++                    self.dst._get(kind)
+         return False
+ 
+ 
+@@ -1569,6 +1646,7 @@
+     so = state.get('L1_sets') or dict(static=None, movers={})
+     run_layer('L2_assets', lambda: bu.L2_assets(sc, d))
+     run_layer('L3_desk_words', lambda: bu.L3_desk_words(sc, d, so))
++    run_layer('L2c_arrows', lambda: bu.L2c_arrows(sc, d))   # KIT-WIRE-ARROW-LAYER: same order as build_unit.main
+     run_layer('L4_anim', lambda: bu.L4_anim(sc, d, so))
+     run_layer('L4b_hide', lambda: bu.L4b_hide(sc, d))
+     hp = state.get('L4b_hide')
+@@ -1576,6 +1654,7 @@
+     run_layer('L5b_fades', lambda: bu.L5b_fades(sc, d, hp))
+     run_layer('L6_camera', lambda: bu.L6_camera(sc, d))
+     run_layer('L6b_rigs', lambda: bu.L6b_rigs(sc, d))
++    run_layer('L6c_grid', lambda: bu.L6c_grid(sc, state.get('L2c_arrows'), state.get('L6_camera')))  # KIT-WIRE-ARROW-LAYER
+     run_layer('L7_sound', lambda: bu.L7_sound(sc, d))
+ 
+     first_bad = next((i for i, l in enumerate(layers) if l['status'] != 'ok'), None)

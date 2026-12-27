@@ -1,0 +1,14 @@
+pre: rig verbatim, live rotation channels 156 owners 39 all in staged
+pre: arrow channels already in live anim 137 static 87 (preserved across copy)
+copied to spec/: ['INDEX.json', 'anim.json', 'assets.json', 'camera.json', 'layout.json', 'look.json', 'photo.json', 'render.json', 'sets.json', 'sound.json', 'u6-hide-render.json']
+hub: unit6-build/spec-hub-fill.json (unchanged content)
+TODO-FILL rows 35 -> 34 (kit_route dropped)
+facing labels 9 ['Common origin', 'Destination', 'Drum 1 engraved 02 width', 'Drum 1 engraved 03 length', 'House', 'ID cutter', 'ID houseboat', 'Role cutter', 'Role houseboat'] -> spec/u6-facing.json + spec-pending/u6-facing.json
+pending arrows -> spec-pending/u6-arrows-pending.json
+anim: arrow channels re-appended 137 static 87
+intended: staged-only added 3 ['Boatness', 'Destination', 'house fan/pins/mean']
+intended: axis-dash fill entries 63 already in live 63 added 0
+intended: rotation entries added 9 ['Common origin', 'Destination', 'Drum 1 engraved 02 width', 'Drum 1 engraved 03 length', 'House', 'ID cutter', 'ID houseboat', 'Role cutter', 'Role houseboat']
+intended entries total 94
+post: rig verbatim, anim scope [1, 2323] channels 1543
+MERGE OK

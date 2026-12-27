@@ -1,0 +1,92 @@
+--- work/wire-arrow-layer/build_unit.before.py	2026-12-26 02:33:50.060231318 +0000
++++ kit/build_unit.py	2026-12-26 02:41:47.398286013 +0000
+@@ -17,6 +17,7 @@
+ sys.path.insert(0, KIT)
+ import render_preset, asset_place, rigs, sparse_keys as S, spec_eval as E  # noqa: E402
+ import check_expect as X  # noqa: E402  (pure expectations, proven by kit/selftest_checks.py before any build)
++import arrow_layer as AL  # noqa: E402  (KIT-WIRE-ARROW-LAYER: arrows/grid/leaders from spec; no-op without arrows.json)
+ 
+ LOG = []
+ 
+@@ -240,6 +241,49 @@
+     return ds
+ 
+ 
++# ---- KIT-WIRE-ARROW-LAYER (Dec 25, 2026): arrow/grid/leader layer from kit/arrow_layer.py ----
++def arrow_material_names(plan):
++    """Every material the arrows layer resolves by name: arrow shaft bands + head, leader line."""
++    names = set()
++    for p in plan['arrows']:
++        names.update(p['material']['shaft'] + [p['material']['head']])
++    names.update(it['material'] for it in plan['leaders'])
++    return sorted(names)
++
++
++def L2c_link_arrow_materials(sc, d, plan):
++    """Arrow-only materials sit in the assets library with a fake user and no object user, so the collection link
++    never brings them (REV-U3-ASSETS-ARROW-MATERIALS: 13/41 arrive that way). Link exactly the missing names from the
++    assets library before arrow_layer.resolve_material; a name the library lacks refuses by name."""
++    lib = R(spec(d, 'assets')['library'])
++    want = arrow_material_names(plan)
++    have = {m.name for m in bpy.data.materials}
++    missing = [n for n in want if n not in have]
++    if missing:
++        with bpy.data.libraries.load(lib, link=True) as (src, dst):
++            absent = [n for n in missing if n not in src.materials]
++            assert not absent, ('arrow materials not in the assets library', lib, absent)
++            dst.materials = missing
++    log('L2c arrow materials: declared', len(want), 'already in shot', len(want) - len(missing), 'linked', len(missing))
++    return missing
++
++
++def L2c_arrows(sc, d):
++    """Map arrows + history rods as rigs from spec arrows.json, the one Hub, leaders (kit/arrow_layer.py).
++    Runs after L3_desk_words and BEFORE L4_anim / L4b_hide so anim and hide rows on arrow-built objects bind by name.
++    Unit without arrows.json (Unit 1/2): no-op, returns None, touches nothing."""
++    plan = AL.plan_layer(d)
++    if plan is not None:
++        L2c_link_arrow_materials(sc, d, plan)
++    return AL.layer_arrows(bpy, sc, d, log)
++
++
++def L6c_grid(sc, ap, cam):
++    """One linked kit master grid instance on the Hub (after L6_camera: its screen-width modifier reads the camera)."""
++    return AL.layer_grid(bpy, sc, ap, cam, log)
++# ---- end KIT-WIRE-ARROW-LAYER ----
++
++
+ def L4_anim(sc, d, sets_out):
+     a = spec(d, 'anim'); s = spec(d, 'sets'); n = 0; checked = []
+     movers = sets_out['movers']
+@@ -817,8 +861,8 @@
+     # KIT-BUILD-NO-CI-GATE (Hadi's yes 21:19 Dec 25, "Blender never waits on code tests"): the build no longer refuses
+     # on stale kit CI. Whether CI was fresh for this kit code is recorded in scene['build'] as INFORMATION; film checks
+     # judge the built scene and the draft, and film_gate.py deliver refuses a draft whose film checks failed.
+-    import ci
+     try:
++        import ci               # inside the try (REV-KIT-BUILD-NO-CI-GATE): a broken ci.py never stops the build
+         ci_fresh, ci_why = ci.check_fresh()
+     except Exception as e:      # information only: a broken CI reader never stops the build
+         ci_fresh, ci_why = None, 'CI state unreadable: %s' % e
+@@ -831,13 +875,18 @@
+     assert st['verdict'] == 'PASS', ('build refused: check selftest failed - fix the CHECK first', st['failed'])
+     bpy.ops.wm.read_factory_settings(use_empty=True)
+     sc = bpy.context.scene
+-    L0_render(sc, d); so = L1_sets(sc, d); L2_assets(sc, d); L3_desk_words(sc, d, so); L4_anim(sc, d, so); hp = L4b_hide(sc, d); L5_look(sc, d); fd = L5b_fades(sc, d, hp)
+-    cam = L6_camera(sc, d); L6b_rigs(sc, d); L7_sound(sc, d)
++    L0_render(sc, d); so = L1_sets(sc, d); L2_assets(sc, d); L3_desk_words(sc, d, so)
++    ap = L2c_arrows(sc, d)   # KIT-WIRE-ARROW-LAYER: before L4/L4b so anim/hide rows on arrow-built objects bind
++    L4_anim(sc, d, so); hp = L4b_hide(sc, d); L5_look(sc, d); fd = L5b_fades(sc, d, hp)
++    cam = L6_camera(sc, d); L6b_rigs(sc, d)
++    L6c_grid(sc, ap, cam)    # KIT-WIRE-ARROW-LAYER: grid instance on the Hub, needs the camera
++    L7_sound(sc, d)
+     v = verify(sc, d, cam, hp, fd)
++    v['arrows_layer'] = AL.verify_layer(bpy, sc, ap, log)   # KIT-WIRE-ARROW-LAYER
+     idx = spec(d, 'INDEX')
+     kit_hash = hashlib.sha256(b''.join(open(os.path.join(KIT, f), 'rb').read() for f in sorted(os.listdir(KIT)) if f.endswith('.py'))).hexdigest()[:16]
+     sc['build'] = json.dumps(dict(spec=os.path.relpath(d, ROOT), inputs=idx['inputs'], kit=kit_hash, ci=dict(fresh=ci_fresh, why=ci_why), verify=v, log=LOG,
+-                                  chunk=None if scope is None else dict(range=scope['range'], skipped=scope['skipped'])))
++                                  chunk=None if scope is None else dict(range=scope['range'], skipped=scope['skipped'], dump=scope['dump'], scoped_inputs=scope['scoped_inputs'], owned_rows_by_file=scope['owned_rows_by_file'])))
+     if '--no-save' not in argv:
+         bpy.ops.wm.save_as_mainfile(filepath=out, compress=True, relative_remap=True)
+         log('SAVED', out)

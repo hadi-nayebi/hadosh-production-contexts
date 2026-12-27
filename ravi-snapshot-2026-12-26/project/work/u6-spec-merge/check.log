@@ -1,0 +1,39 @@
+PASS byte-equal INDEX.json 
+PASS byte-equal assets.json 
+PASS byte-equal camera.json 
+PASS byte-equal layout.json 
+PASS byte-equal look.json 
+PASS byte-equal photo.json 
+PASS byte-equal render.json 
+PASS byte-equal sets.json 
+PASS byte-equal sound.json 
+PASS byte-equal u6-hide-render.json 
+PASS no proof.json in spec 
+PASS no spec-hub-fill.json in spec 
+PASS hub beside spec equals staged hub 
+PASS pending arrows byte-equal staged 
+PASS facing spec == pending 
+todo_rows=5 owners={'U6-ARCS': 'scheduled', 'U6-ARROW-EXTRAS': 'scheduled', 'U6-CAM-RIG-C34': 'scheduled', 'U6-LIGHT-SWEEP': 'scheduled', 'U6-PROPS-LIB-2': 'scheduled'}
+PASS todo kit_route dropped 
+PASS todo owners live ['U6-ARCS', 'U6-ARROW-EXTRAS', 'U6-CAM-RIG-C34', 'U6-LIGHT-SWEEP', 'U6-PROPS-LIB-2']
+PASS camera rig verbatim vs pre-merge 
+PASS all staged anim channels in merged staged=1406 merged=1543
+arrow_channels=137 arrow_static=87 anim_channels=1543 anim_scope=[1, 2323]
+PASS anim scope full 
+PASS no null-action anim channels count=0
+font_rot_live_channels=156 keys_lt_1319_preserved=156 differing=0
+PASS FONT-ROT keys preserved 
+PASS FONT-ROT channels present in merged 
+PASS all pre-merge live intended entries preserved live_before=82
+PASS axis-dash fill entries all present axis_entries=63
+intended_entries=94 rotation_entries=9 facing_labels=9
+PASS rotation entries == facing list 
+PASS engraved-keyed labels not rotation-declared 
+intended_kinds={'removed_v6/must_not_draw_gen': 69, 'intended': 20, 'must_not_draw_gen': 2, 'gen_only': 3}
+PASS intended kinds in compare vocabulary 
+facing_plan=['Common origin', 'Destination', 'Drum 1 engraved 02 width', 'Drum 1 engraved 03 length', 'House', 'ID cutter', 'ID houseboat', 'Role cutter', 'Role houseboat']
+PASS facing_plan accepts 
+arrows_tip_items=28 arrows_axis_dashes=3
+layout_objects=243
+pending_tip=13 pending_later=15 pending_axis_objects=60 pending_arcs=48 pending_light_sweep=28 old_overlay_rotation=11 engraved_old=7
+CHECK-MERGE PASS

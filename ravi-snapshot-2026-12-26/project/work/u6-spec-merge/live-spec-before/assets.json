@@ -1,0 +1,264 @@
+{
+ "_status": "C1-complete U6-SPEC-FILL Dec 26 2026 from accepted v5g dump (2346f -> GEN 2323f, scope GEN 1-1319); owned TODO rows name their job",
+ "layer": 2,
+ "library": "unit6-build/assets/u6_props.blend",
+ "library_job": "U6-PROPS-LIB extract props blend from unit6-build/ref/u6-v5g-build-ref.blend: only 136 C1 layout objects, geometry/materials/rest, no actions; MF10 label-FONT Damped Track facing via kit route (spec-pending/u6-facing.json, owner KIT-TEXT-FACING; drum-engraved FONT rotation is keyed in anim, not a constraint); MF8 drums world-placed, cards clear pins >=8px; MF12 line width >=1.5px",
+ "how": "linked, never appended; GEN rest transforms from layout.json",
+ "groups": {
+  "u6_props:Distant": {
+   "collection": "U6 | Distant",
+   "members": [
+    "Distant | hearth",
+    "Distant | hearth | heart"
+   ],
+   "animated": true
+  },
+  "u6_props:Drum": {
+   "collection": "U6 | Drum",
+   "members": [
+    "Drum 1 (-1, 0)",
+    "Drum 1 (-1, 1)",
+    "Drum 1 (1, 0)",
+    "Drum 1 (1, 1)",
+    "Drum 1 engraved 00 size",
+    "Drum 1 engraved 01 mass",
+    "Drum 1 engraved 04 crew",
+    "Drum 1 engraved 05 draft",
+    "Drum 1 engraved 06 range",
+    "Drum 1 engraved 07 price",
+    "Drum 1 glaze -1",
+    "Drum 1 glaze -2",
+    "Drum 1 glaze -3",
+    "Drum 1 glaze -4",
+    "Drum 1 glaze -5",
+    "Drum 1 glaze -6",
+    "Drum 1 glaze -7",
+    "Drum 1 glaze 0",
+    "Drum 1 glaze 1",
+    "Drum 1 glaze 2",
+    "Drum 1 glaze 3",
+    "Drum 1 glaze 4",
+    "Drum 1 glaze 5",
+    "Drum 1 glaze 6",
+    "Drum 1 glaze 7",
+    "Drum 1 housing",
+    "Drum 1 lamp-1",
+    "Drum 1 lamp1",
+    "Drum 1 rim",
+    "Drum 1 well",
+    "Drum 2 (-1, 0)",
+    "Drum 2 (-1, 1)",
+    "Drum 2 (1, 0)",
+    "Drum 2 (1, 1)",
+    "Drum 2 engraved 00 age",
+    "Drum 2 engraved 01 range",
+    "Drum 2 engraved 02 fuel",
+    "Drum 2 engraved 03 depth",
+    "Drum 2 engraved 04 crew",
+    "Drum 2 engraved 05 width",
+    "Drum 2 engraved 06 draft",
+    "Drum 2 engraved 07 weight",
+    "Drum 2 engraved 08 length",
+    "Drum 2 engraved 09 volume",
+    "Drum 2 engraved 10 capacity",
+    "Drum 2 glaze -1",
+    "Drum 2 glaze -2",
+    "Drum 2 glaze -3",
+    "Drum 2 glaze -4",
+    "Drum 2 glaze -5",
+    "Drum 2 glaze -6",
+    "Drum 2 glaze -7",
+    "Drum 2 glaze 0",
+    "Drum 2 glaze 1",
+    "Drum 2 glaze 2",
+    "Drum 2 glaze 3",
+    "Drum 2 glaze 4",
+    "Drum 2 glaze 5",
+    "Drum 2 glaze 6",
+    "Drum 2 glaze 7",
+    "Drum 2 housing",
+    "Drum 2 lamp-1",
+    "Drum 2 lamp1",
+    "Drum 2 rim",
+    "Drum 2 well",
+    "Drum 3 (-1, 0)",
+    "Drum 3 (-1, 1)",
+    "Drum 3 (1, 0)",
+    "Drum 3 (1, 1)",
+    "Drum 3 engraved 00 speed",
+    "Drum 3 engraved 01 crew",
+    "Drum 3 engraved 02 length",
+    "Drum 3 engraved 03 mass",
+    "Drum 3 engraved 04 range",
+    "Drum 3 engraved 05 power",
+    "Drum 3 engraved 06 draft",
+    "Drum 3 engraved 07 fuel",
+    "Drum 3 engraved 08 depth",
+    "Drum 3 engraved 09 width",
+    "Drum 3 engraved 10 crew",
+    "Drum 3 engraved 11 range",
+    "Drum 3 engraved 12 power",
+    "Drum 3 engraved 13 time aboard",
+    "Drum 3 glaze -1",
+    "Drum 3 glaze -2",
+    "Drum 3 glaze -3",
+    "Drum 3 glaze -4",
+    "Drum 3 glaze -5",
+    "Drum 3 glaze -6",
+    "Drum 3 glaze -7",
+    "Drum 3 glaze 0",
+    "Drum 3 glaze 1",
+    "Drum 3 glaze 2",
+    "Drum 3 glaze 3",
+    "Drum 3 glaze 4",
+    "Drum 3 glaze 5",
+    "Drum 3 glaze 6",
+    "Drum 3 glaze 7",
+    "Drum 3 housing",
+    "Drum 3 lamp-1",
+    "Drum 3 lamp1",
+    "Drum 3 rim",
+    "Drum 3 well"
+   ],
+   "animated": true
+  },
+  "u6_props:Follow cutter": {
+   "collection": "U6 | Follow cutter",
+   "members": [
+    "Follow cutter"
+   ],
+   "animated": true
+  },
+  "u6_props:Follow houseboat": {
+   "collection": "U6 | Follow houseboat",
+   "members": [
+    "Follow houseboat"
+   ],
+   "animated": true
+  },
+  "u6_props:ID cutter": {
+   "collection": "U6 | ID cutter",
+   "members": [
+    "ID cutter"
+   ],
+   "animated": true
+  },
+  "u6_props:ID houseboat": {
+   "collection": "U6 | ID houseboat",
+   "members": [
+    "ID houseboat"
+   ],
+   "animated": true
+  },
+  "u6_props:Role cutter": {
+   "collection": "U6 | Role cutter",
+   "members": [
+    "Role cutter"
+   ],
+   "animated": true
+  },
+  "u6_props:Role houseboat": {
+   "collection": "U6 | Role houseboat",
+   "members": [
+    "Role houseboat"
+   ],
+   "animated": true
+  },
+  "u6_props:Use": {
+   "collection": "U6 | Use",
+   "members": [
+    "Use 0",
+    "Use 1",
+    "Use 2",
+    "Use 3"
+   ],
+   "animated": true
+  },
+  "u6_props:Voyage": {
+   "collection": "U6 | Voyage",
+   "members": [
+    "Voyage"
+   ],
+   "animated": true
+  },
+  "u6_props:carrack": {
+   "collection": "U6 | carrack",
+   "members": [
+    "carrack | detail",
+    "carrack | gold",
+    "carrack | line",
+    "carrack | rim"
+   ],
+   "animated": true
+  },
+  "u6_props:cutter": {
+   "collection": "U6 | cutter",
+   "members": [
+    "cutter | detail",
+    "cutter | gold",
+    "cutter | line",
+    "cutter | rim"
+   ],
+   "animated": true
+  },
+  "u6_props:houseboat": {
+   "collection": "U6 | houseboat",
+   "members": [
+    "houseboat | detail",
+    "houseboat | gold",
+    "houseboat | line",
+    "houseboat | rim"
+   ],
+   "animated": true
+  },
+  "u6_props:kayak": {
+   "collection": "U6 | kayak",
+   "members": [
+    "kayak | detail",
+    "kayak | gold",
+    "kayak | line",
+    "kayak | rim"
+   ],
+   "animated": true
+  },
+  "u6_props:liner": {
+   "collection": "U6 | liner",
+   "members": [
+    "liner | detail",
+    "liner | gold",
+    "liner | line",
+    "liner | rim"
+   ],
+   "animated": true
+  }
+ },
+ "animated_root": {
+  "collection": "U6 | props",
+  "groups": [
+   "u6_props:Distant",
+   "u6_props:Drum",
+   "u6_props:Follow cutter",
+   "u6_props:Follow houseboat",
+   "u6_props:ID cutter",
+   "u6_props:ID houseboat",
+   "u6_props:Role cutter",
+   "u6_props:Role houseboat",
+   "u6_props:Use",
+   "u6_props:Voyage",
+   "u6_props:carrack",
+   "u6_props:cutter",
+   "u6_props:houseboat",
+   "u6_props:kayak",
+   "u6_props:liner"
+  ]
+ },
+ "procedural": [],
+ "label_rescale": null,
+ "desk_words": {
+  "job": "U6-SPEC-FILL",
+  "decision": "omit",
+  "library": "kit/assets/desk_words.blend",
+  "how": "no workshop desk in Unit 6 (MF16)",
+  "words": {}
+ }
+}

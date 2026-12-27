@@ -1,0 +1,637 @@
+{
+ "blend_data": {
+  "actions": {
+   "functions": [
+    "new",
+    "remove",
+    "tag"
+   ],
+   "type": "Action"
+  },
+  "armatures": {
+   "functions": [
+    "new",
+    "remove",
+    "tag"
+   ],
+   "type": "Armature"
+  },
+  "brushes": {
+   "functions": [
+    "create_gpencil_data",
+    "new",
+    "remove",
+    "tag"
+   ],
+   "type": "Brush"
+  },
+  "cache_files": {
+   "functions": [
+    "tag"
+   ],
+   "type": "CacheFile"
+  },
+  "cameras": {
+   "functions": [
+    "new",
+    "remove",
+    "tag"
+   ],
+   "type": "Camera"
+  },
+  "collections": {
+   "functions": [
+    "new",
+    "remove",
+    "tag"
+   ],
+   "type": "Collection"
+  },
+  "curves": {
+   "functions": [
+    "new",
+    "remove",
+    "tag"
+   ],
+   "type": "Curve"
+  },
+  "fonts": {
+   "functions": [
+    "load",
+    "remove",
+    "tag"
+   ],
+   "type": "VectorFont"
+  },
+  "grease_pencils": {
+   "functions": [
+    "new",
+    "remove",
+    "tag"
+   ],
+   "type": "GreasePencil"
+  },
+  "grease_pencils_v3": {
+   "functions": [
+    "new",
+    "remove",
+    "tag"
+   ],
+   "type": "GreasePencilv3"
+  },
+  "hair_curves": {
+   "functions": [
+    "new",
+    "remove",
+    "tag"
+   ],
+   "type": "Curves"
+  },
+  "images": {
+   "functions": [
+    "load",
+    "new",
+    "remove",
+    "tag"
+   ],
+   "type": "Image"
+  },
+  "lattices": {
+   "functions": [
+    "new",
+    "remove",
+    "tag"
+   ],
+   "type": "Lattice"
+  },
+  "libraries": {
+   "functions": [
+    "remove",
+    "tag"
+   ],
+   "type": "Library"
+  },
+  "lightprobes": {
+   "functions": [
+    "new",
+    "remove",
+    "tag"
+   ],
+   "type": "LightProbe"
+  },
+  "lights": {
+   "functions": [
+    "new",
+    "remove",
+    "tag"
+   ],
+   "type": "Light"
+  },
+  "linestyles": {
+   "functions": [
+    "new",
+    "remove",
+    "tag"
+   ],
+   "type": "FreestyleLineStyle"
+  },
+  "masks": {
+   "functions": [
+    "new",
+    "remove",
+    "tag"
+   ],
+   "type": "Mask"
+  },
+  "materials": {
+   "functions": [
+    "create_gpencil_data",
+    "new",
+    "remove",
+    "remove_gpencil_data",
+    "tag"
+   ],
+   "type": "Material"
+  },
+  "meshes": {
+   "functions": [
+    "new",
+    "new_from_object",
+    "remove",
+    "tag"
+   ],
+   "type": "Mesh"
+  },
+  "metaballs": {
+   "functions": [
+    "new",
+    "remove",
+    "tag"
+   ],
+   "type": "MetaBall"
+  },
+  "movieclips": {
+   "functions": [
+    "load",
+    "remove",
+    "tag"
+   ],
+   "type": "MovieClip"
+  },
+  "node_groups": {
+   "functions": [
+    "new",
+    "remove",
+    "tag"
+   ],
+   "type": "NodeTree"
+  },
+  "objects": {
+   "functions": [
+    "new",
+    "remove",
+    "tag"
+   ],
+   "type": "Object"
+  },
+  "paint_curves": {
+   "functions": [
+    "tag"
+   ],
+   "type": "PaintCurve"
+  },
+  "palettes": {
+   "functions": [
+    "new",
+    "remove",
+    "tag"
+   ],
+   "type": "Palette"
+  },
+  "particles": {
+   "functions": [
+    "new",
+    "remove",
+    "tag"
+   ],
+   "type": "ParticleSettings"
+  },
+  "pointclouds": {
+   "functions": [
+    "new",
+    "remove",
+    "tag"
+   ],
+   "type": "PointCloud"
+  },
+  "scenes": {
+   "functions": [
+    "new",
+    "remove",
+    "tag"
+   ],
+   "type": "Scene"
+  },
+  "screens": {
+   "functions": [
+    "tag"
+   ],
+   "type": "Screen"
+  },
+  "shape_keys": {
+   "functions": [],
+   "type": "Key"
+  },
+  "sounds": {
+   "functions": [
+    "load",
+    "remove",
+    "tag"
+   ],
+   "type": "Sound"
+  },
+  "speakers": {
+   "functions": [
+    "new",
+    "remove",
+    "tag"
+   ],
+   "type": "Speaker"
+  },
+  "texts": {
+   "functions": [
+    "load",
+    "new",
+    "remove",
+    "tag"
+   ],
+   "type": "Text"
+  },
+  "textures": {
+   "functions": [
+    "new",
+    "remove",
+    "tag"
+   ],
+   "type": "Texture"
+  },
+  "volumes": {
+   "functions": [
+    "new",
+    "remove",
+    "tag"
+   ],
+   "type": "Volume"
+  },
+  "window_managers": {
+   "functions": [
+    "tag"
+   ],
+   "type": "WindowManager"
+  },
+  "workspaces": {
+   "functions": [
+    "tag"
+   ],
+   "type": "WorkSpace"
+  },
+  "worlds": {
+   "functions": [
+    "new",
+    "remove",
+    "tag"
+   ],
+   "type": "World"
+  }
+ },
+ "blender": "4.3.2",
+ "coll_owners": {
+  "all_objects": {
+   "Collection": {
+    "element": "Object",
+    "functions": []
+   }
+  },
+  "children": {
+   "Bone": {
+    "element": "Bone",
+    "functions": []
+   },
+   "BoneCollection": {
+    "element": "BoneCollection",
+    "functions": []
+   },
+   "Collection": {
+    "element": "Collection",
+    "functions": [
+     "link",
+     "unlink"
+    ]
+   },
+   "LayerCollection": {
+    "element": "LayerCollection",
+    "functions": []
+   },
+   "Object": {
+    "element": null,
+    "functions": [],
+    "python_property": true
+   }
+  },
+  "children_recursive": {
+   "Collection": {
+    "element": null,
+    "functions": [],
+    "python_property": true
+   },
+   "Object": {
+    "element": null,
+    "functions": [],
+    "python_property": true
+   }
+  },
+  "collections": {
+   "Armature": {
+    "element": "BoneCollection",
+    "functions": [
+     "move",
+     "new",
+     "remove"
+    ]
+   },
+   "Bone": {
+    "element": "BoneCollection",
+    "functions": [
+     "clear"
+    ]
+   },
+   "EditBone": {
+    "element": "BoneCollection",
+    "functions": []
+   }
+  },
+  "materials": {
+   "Curve": {
+    "element": "Material",
+    "functions": [
+     "append",
+     "clear",
+     "pop"
+    ]
+   },
+   "Curves": {
+    "element": "Material",
+    "functions": [
+     "append",
+     "clear",
+     "pop"
+    ]
+   },
+   "GreasePencilv3": {
+    "element": "Material",
+    "functions": [
+     "append",
+     "clear",
+     "pop"
+    ]
+   },
+   "Mesh": {
+    "element": "Material",
+    "functions": [
+     "append",
+     "clear",
+     "pop"
+    ]
+   },
+   "MetaBall": {
+    "element": "Material",
+    "functions": [
+     "append",
+     "clear",
+     "pop"
+    ]
+   },
+   "PointCloud": {
+    "element": "Material",
+    "functions": [
+     "append",
+     "clear",
+     "pop"
+    ]
+   },
+   "SurfaceCurve": {
+    "element": "Material",
+    "functions": [
+     "append",
+     "clear",
+     "pop"
+    ]
+   },
+   "TextCurve": {
+    "element": "Material",
+    "functions": [
+     "append",
+     "clear",
+     "pop"
+    ]
+   },
+   "Volume": {
+    "element": "Material",
+    "functions": [
+     "append",
+     "clear",
+     "pop"
+    ]
+   }
+  },
+  "objects": {
+   "Collection": {
+    "element": "Object",
+    "functions": [
+     "link",
+     "unlink"
+    ]
+   },
+   "Depsgraph": {
+    "element": "Object",
+    "functions": []
+   },
+   "MovieTracking": {
+    "element": "MovieTrackingObject",
+    "functions": [
+     "new",
+     "remove"
+    ]
+   },
+   "Scene": {
+    "element": "Object",
+    "functions": []
+   },
+   "ViewLayer": {
+    "element": "Object",
+    "functions": []
+   }
+  },
+  "view_layers": {
+   "Scene": {
+    "element": "ViewLayer",
+    "functions": [
+     "move",
+     "new",
+     "remove"
+    ]
+   }
+  }
+ },
+ "generator": "kit/gen_bpy_api.py",
+ "obdata_types": [
+  "Curve",
+  "Curves",
+  "GreasePencilv3",
+  "Mesh",
+  "MetaBall",
+  "PointCloud",
+  "SurfaceCurve",
+  "TextCurve",
+  "Volume"
+ ],
+ "object_props": {
+  "active_material": "POINTER",
+  "active_material_index": "INT",
+  "active_selection_set": "INT",
+  "active_shape_key": "POINTER",
+  "active_shape_key_index": "INT",
+  "add_rest_position_attribute": "BOOLEAN",
+  "animation_data": "POINTER",
+  "animation_visualization": "POINTER",
+  "asset_data": "POINTER",
+  "bound_box": "FLOAT",
+  "children": "COLLECTION",
+  "children_recursive": "COLLECTION",
+  "collision": "POINTER",
+  "color": "FLOAT",
+  "constraints": "COLLECTION",
+  "cycles": "POINTER",
+  "data": "POINTER",
+  "delta_location": "FLOAT",
+  "delta_rotation_euler": "FLOAT",
+  "delta_rotation_quaternion": "FLOAT",
+  "delta_scale": "FLOAT",
+  "dimensions": "FLOAT",
+  "display": "POINTER",
+  "display_bounds_type": "ENUM",
+  "display_type": "ENUM",
+  "empty_display_size": "FLOAT",
+  "empty_display_type": "ENUM",
+  "empty_image_depth": "ENUM",
+  "empty_image_offset": "FLOAT",
+  "empty_image_side": "ENUM",
+  "field": "POINTER",
+  "hide_probe_plane": "BOOLEAN",
+  "hide_probe_sphere": "BOOLEAN",
+  "hide_probe_volume": "BOOLEAN",
+  "hide_render": "BOOLEAN",
+  "hide_select": "BOOLEAN",
+  "hide_viewport": "BOOLEAN",
+  "id_type": "ENUM",
+  "image_user": "POINTER",
+  "instance_collection": "POINTER",
+  "instance_faces_scale": "FLOAT",
+  "instance_type": "ENUM",
+  "is_editable": "BOOLEAN",
+  "is_embedded_data": "BOOLEAN",
+  "is_evaluated": "BOOLEAN",
+  "is_from_instancer": "BOOLEAN",
+  "is_from_set": "BOOLEAN",
+  "is_holdout": "BOOLEAN",
+  "is_instancer": "BOOLEAN",
+  "is_library_indirect": "BOOLEAN",
+  "is_missing": "BOOLEAN",
+  "is_runtime_data": "BOOLEAN",
+  "is_shadow_catcher": "BOOLEAN",
+  "library": "POINTER",
+  "library_weak_reference": "POINTER",
+  "light_linking": "POINTER",
+  "lightgroup": "STRING",
+  "lineart": "POINTER",
+  "location": "FLOAT",
+  "lock_location": "BOOLEAN",
+  "lock_rotation": "BOOLEAN",
+  "lock_rotation_w": "BOOLEAN",
+  "lock_rotations_4d": "BOOLEAN",
+  "lock_scale": "BOOLEAN",
+  "material_slots": "COLLECTION",
+  "matrix_basis": "FLOAT",
+  "matrix_local": "FLOAT",
+  "matrix_parent_inverse": "FLOAT",
+  "matrix_world": "FLOAT",
+  "mode": "ENUM",
+  "modifiers": "COLLECTION",
+  "motion_path": "POINTER",
+  "name": "STRING",
+  "name_full": "STRING",
+  "original": "POINTER",
+  "override_library": "POINTER",
+  "parent": "POINTER",
+  "parent_bone": "STRING",
+  "parent_type": "ENUM",
+  "parent_vertices": "INT",
+  "particle_systems": "COLLECTION",
+  "pass_index": "INT",
+  "pose": "POINTER",
+  "preview": "POINTER",
+  "rigid_body": "POINTER",
+  "rigid_body_constraint": "POINTER",
+  "rna_type": "POINTER",
+  "rotation_axis_angle": "FLOAT",
+  "rotation_euler": "FLOAT",
+  "rotation_mode": "ENUM",
+  "rotation_quaternion": "FLOAT",
+  "scale": "FLOAT",
+  "selection_sets": "COLLECTION",
+  "session_uid": "INT",
+  "shader_effects": "COLLECTION",
+  "show_all_edges": "BOOLEAN",
+  "show_axis": "BOOLEAN",
+  "show_bounds": "BOOLEAN",
+  "show_empty_image_only_axis_aligned": "BOOLEAN",
+  "show_empty_image_orthographic": "BOOLEAN",
+  "show_empty_image_perspective": "BOOLEAN",
+  "show_in_front": "BOOLEAN",
+  "show_instancer_for_render": "BOOLEAN",
+  "show_instancer_for_viewport": "BOOLEAN",
+  "show_name": "BOOLEAN",
+  "show_only_shape_key": "BOOLEAN",
+  "show_texture_space": "BOOLEAN",
+  "show_transparent": "BOOLEAN",
+  "show_wire": "BOOLEAN",
+  "soft_body": "POINTER",
+  "tag": "BOOLEAN",
+  "track_axis": "ENUM",
+  "type": "ENUM",
+  "up_axis": "ENUM",
+  "use_camera_lock_parent": "BOOLEAN",
+  "use_dynamic_topology_sculpting": "BOOLEAN",
+  "use_empty_image_alpha": "BOOLEAN",
+  "use_extra_user": "BOOLEAN",
+  "use_fake_user": "BOOLEAN",
+  "use_grease_pencil_lights": "BOOLEAN",
+  "use_instance_faces_scale": "BOOLEAN",
+  "use_instance_vertices_rotation": "BOOLEAN",
+  "use_mesh_mirror_x": "BOOLEAN",
+  "use_mesh_mirror_y": "BOOLEAN",
+  "use_mesh_mirror_z": "BOOLEAN",
+  "use_shape_key_edit_mode": "BOOLEAN",
+  "use_simulation_cache": "BOOLEAN",
+  "users": "INT",
+  "users_collection": "COLLECTION",
+  "users_scene": "COLLECTION",
+  "vertex_groups": "COLLECTION",
+  "visible_camera": "BOOLEAN",
+  "visible_diffuse": "BOOLEAN",
+  "visible_glossy": "BOOLEAN",
+  "visible_shadow": "BOOLEAN",
+  "visible_transmission": "BOOLEAN",
+  "visible_volume_scatter": "BOOLEAN"
+ }
+}

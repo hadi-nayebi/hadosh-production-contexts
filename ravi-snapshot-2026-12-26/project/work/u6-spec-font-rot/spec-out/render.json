@@ -1,0 +1,60 @@
+{
+ "_status": "C1-complete U6-SPEC-FILL Dec 26 2026 from accepted v5g dump (2346f -> GEN 2323f, scope GEN 1-1319); owned TODO rows name their job",
+ "layer": 0,
+ "preset": "kit/render_preset.PRESET (Cycles)",
+ "name": "06 • A step toward house",
+ "frame_start": 1,
+ "frame_end": 2323,
+ "fps": 30,
+ "resolution": [
+  1280,
+  720
+ ],
+ "percent": 100,
+ "view_transform": "Standard",
+ "look": "None",
+ "exposure": 0.0,
+ "gamma": 1.0,
+ "film_transparent": false,
+ "motion_blur": false,
+ "compositor": false,
+ "view_layers": [
+  "ViewLayer"
+ ],
+ "camera": "Camera • continuous",
+ "world": {
+  "name": "Interior • midnight",
+  "color": [
+   0.002203251,
+   0.011612245,
+   0.02121901
+  ],
+  "use_nodes": false
+ },
+ "markers": [
+  [
+   "U6-C1",
+   1
+  ],
+  [
+   "U6-C2",
+   703
+  ],
+  [
+   "U6-C3",
+   1320
+  ],
+  [
+   "U6-C4",
+   1836
+  ]
+ ],
+ "scene_props": {
+  "unit": 6,
+  "retime": "work/u6-gen-inputs/retime.json map_B"
+ },
+ "scope_gen": [
+  1,
+  1319
+ ]
+}
