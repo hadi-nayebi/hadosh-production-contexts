@@ -1,0 +1,26 @@
+{
+ "_note": "Memory 02 (B040 print) = re-exposed from Unit 4 GEN C1 build (U5-PHOTO-REEXPOSE, Dec 26 2026); LANGUAGE MODELS sign visible (289/303 sign vertices unoccluded, 8/8 bbox corners in frame). Unit 4 capture frame 697 on the 1962-frame build = 688 on the retimed 1950-frame Unit 4. Re-expose again if the Unit 4 picture at that instant changes before lock.",
+ "material": "Print / B040-exposure.png",
+ "surfaces": [
+  "Memory 02 • speed"
+ ],
+ "capture_frame": 697,
+ "capture_source": "Unit 4 GEN unit4-build/Picture-04-GEN-c01.blend sha eb1a4de36cb5, derive_capture_frame on its own evaluated dump unit4-build/dump-gen-c01/gen (manifest work/u5-photo-reexpose/manifest-B040.json)",
+ "exposure_dir": "work/u5-photo-reexpose",
+ "manifest": "manifest-B040.json",
+ "images": {
+  "draft": "B040-exposure-draft.png",
+  "final": "B040-exposure-final.png"
+ },
+ "resolutions": {
+  "draft": [
+   512,
+   288
+  ],
+  "final": [
+   1280,
+   720
+  ]
+ },
+ "source_blend": "unit4-build/Picture-04-GEN-c01.blend"
+}
