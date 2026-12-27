@@ -1,0 +1,56 @@
+{
+ "range": [
+  1320,
+  2323
+ ],
+ "kept_map_arrows": [],
+ "skipped": [],
+ "unbuilt": {},
+ "unbuilt_materials": {},
+ "owned_rows_dropped": [],
+ "owned_rows_by_file": {},
+ "post_build_rows": [],
+ "proof": "walk of every scoped file: 0 strings name an unbuilt object",
+ "spec_dir": "/home/hatch/workspace/projects/section-zero-blender/unit6-build/spec",
+ "inputs": {
+  "INDEX.json": "e4d1abd70a5b5f57f19ee2321c6da7825cb2e763f2734a9b00c2c9e6e62ac164",
+  "anim.json": "8a14e65cd4fb1b91c71e66df88594ef14919ec9b6e202041f30cfb32960cb6db",
+  "arrows.json": "a741ed790c621b04dd2562e54c3906fb3f23ca52e4101d470eac58f92943e2db",
+  "assets.json": "4b54cf29b895307d078013f5e97a9aead24f967d0e72d349733b784f54981db2",
+  "camera.json": "f75a50ae74676db06f2dc4dea451bfb133ac8cc97ea4bce625816bc8d5acead4",
+  "intended-differences.json": "8f38ecf70850c2b48e579ca19838f383c5e6d66127083a2095d833e011891362",
+  "layout.json": "0f10fb8bfdfde1037d27b4387f86ea12f61e36c4409baa5d83779f6a694d880e",
+  "look.json": "ff2ee3d3f53f16c20806c8a28630a6df770466f0d5b95ca300f2de453c520edb",
+  "photo.json": "fa8573100bcaf02e157f1e0e92db3fcc00a202d4a4274a7eb6d281b39a8d633b",
+  "render.json": "43307f32e207064d8b079cb283f47a97074647a17372846e5bab049709f193c4",
+  "sets.json": "680d07891061858d7ccafda8abc7434ff2923a2655161c10c480e3d0bf1a2e04",
+  "sound.json": "835d7b7fb48eca9481a1205119ba286c3189c811650f835157934415309f6530",
+  "u6-facing.json": "4ec0aa5d70285cc76181e420cbbc5408c62ce3a3ee36843f571bfc75d4a6c79a",
+  "u6-hide-render.json": "709012851e5beb6c624977a2fa155d0ffd835aa0ab40a7d2297e0a2af832b66a"
+ },
+ "scoped_inputs": {
+  "INDEX.json": "e4d1abd70a5b5f57f19ee2321c6da7825cb2e763f2734a9b00c2c9e6e62ac164",
+  "anim.json": "8a14e65cd4fb1b91c71e66df88594ef14919ec9b6e202041f30cfb32960cb6db",
+  "arrows.json": "a741ed790c621b04dd2562e54c3906fb3f23ca52e4101d470eac58f92943e2db",
+  "assets.json": "4b54cf29b895307d078013f5e97a9aead24f967d0e72d349733b784f54981db2",
+  "camera.json": "f75a50ae74676db06f2dc4dea451bfb133ac8cc97ea4bce625816bc8d5acead4",
+  "intended-differences.json": "8f38ecf70850c2b48e579ca19838f383c5e6d66127083a2095d833e011891362",
+  "layout.json": "0f10fb8bfdfde1037d27b4387f86ea12f61e36c4409baa5d83779f6a694d880e",
+  "look.json": "ff2ee3d3f53f16c20806c8a28630a6df770466f0d5b95ca300f2de453c520edb",
+  "photo.json": "fa8573100bcaf02e157f1e0e92db3fcc00a202d4a4274a7eb6d281b39a8d633b",
+  "render.json": "43307f32e207064d8b079cb283f47a97074647a17372846e5bab049709f193c4",
+  "sets.json": "680d07891061858d7ccafda8abc7434ff2923a2655161c10c480e3d0bf1a2e04",
+  "sound.json": "835d7b7fb48eca9481a1205119ba286c3189c811650f835157934415309f6530",
+  "u6-facing.json": "4ec0aa5d70285cc76181e420cbbc5408c62ce3a3ee36843f571bfc75d4a6c79a",
+  "u6-hide-render.json": "709012851e5beb6c624977a2fa155d0ffd835aa0ab40a7d2297e0a2af832b66a"
+ },
+ "dump": {
+  "dir": "/home/hatch/workspace/projects/section-zero-blender/unit6-build/dump",
+  "label": "v5g",
+  "source": "/home/hatch/workspace/projects/section-zero-blender/unit6-build/ref/u6-v5g-build-ref.blend",
+  "sha256": "ba0ea40b57107945fb393d0e44c7dd88a253a76d6b8dc5490d1daff7dd7d0652",
+  "rule": "present & finite & max world column length > 0.001",
+  "pres_sha256": "92fe8b2dc4ea2002ab720701401d0b3c6c30bbd7994d389c6fdd04d96215400b",
+  "late_unknown": {}
+ }
+}
