@@ -1,0 +1,55 @@
+tilt -45 -> -3 deg over 1:30.9-1:37.6: 2.2 deg/s while the title is read, then at most 9.95 deg/s (cap 10) and never more than 560 px/s at the frame centre on the lens of the moment, eased out
+
+== 1. the title read (1:30.75-1:31.95, after its em reaches 63 at 1:30.67): em, drift, place ==
+  em 63.5 px or more (63), drift 295 px/s at most (300), lowest glyph 220 px from centre (title-safe 486): pass; the title is never frozen: it slides down and shrinks slowly
+
+== 2-4. the move from the paper to the board ==
+   t      cam x,z m     pitch   f mm   centre px/s   growth /s   frame on the subject (m wide)   whole in frame
+   90.60  +0.41, 0.41    -45.0  150.0         0       +0.87            0.14                   -
+   90.90  +0.35, 0.35    -45.0  150.0         0       +0.37            0.12                   -
+   91.20  +0.32, 0.32    -44.9  149.7       120       +0.11            0.11                   -
+   91.50  +0.31, 0.31    -44.4  145.5       292       -0.18            0.11                   -
+   91.80  +0.32, 0.32    -43.8  134.5       287       -0.45            0.12                   -
+   92.10  +0.33, 0.33    -43.1  117.6       301       -0.73            0.15                   -
+   92.20  +0.34, 0.34    -42.9  111.2       353       -0.81            0.16                   -
+   92.30  +0.35, 0.35    -42.5  104.6       436       -0.87            0.18                   -
+   92.40  +0.36, 0.36    -42.1   98.0       533       -0.93            0.20                   -
+   92.50  +0.37, 0.37    -41.5   91.5       626       -0.96            0.22                   -
+   92.60  +0.38, 0.38    -40.8   85.2       639       -0.98            0.24                   -
+   92.70  +0.39, 0.39    -40.1   79.1       643       -0.98            0.27                   -
+   92.80  +0.40, 0.40    -39.3   73.5       645       -0.97            0.31                   the paper
+   92.90  +0.41, 0.41    -38.5   68.2       643       -0.95            0.35                   the paper
+   93.00  +0.42, 0.42    -37.5   63.4       639       -0.91            0.39                   the paper
+   93.10  +0.43, 0.43    -36.6   59.0       615       -0.87            0.44                   -
+   93.20  +0.43, 0.43    -35.6   55.1       571       -0.81            0.49                   -
+   93.30  +0.44, 0.44    -34.6   51.6       529       -0.74            0.54                   the paper and the open dictionary beside it
+   93.40  +0.45, 0.45    -33.6   48.6       490       -0.67            0.60                   the paper and the open dictionary beside it
+   93.50  +0.45, 0.45    -32.6   45.9       455       -0.59            0.66                   the paper and the open dictionary beside it
+   93.60  +0.46, 0.46    -31.6   43.6       424       -0.52            0.72                   the paper and the open dictionary beside it
+   93.90  +0.46, 0.46    -28.6   38.9       359       -0.29            0.89                   the paper and the open dictionary beside it
+   94.20  +0.46, 0.46    -25.6   36.6       338       -0.11            1.05                   -
+   94.50  +0.46, 0.46    -22.6   36.0       340       -0.01            1.19                   -
+   94.80  +0.46, 0.47    -19.6   36.0       397       -0.01            1.39                   -
+   95.10  +0.46, 0.49    -16.7   36.0       468       +0.01            1.71                   -
+   95.40  +0.39, 0.53    -13.7   36.0       569       +0.19            2.25                   the reading table and its books
+   95.70  +0.17, 0.59    -10.7   36.0       562       +0.32            3.15                   the reading table and its books
+   96.00  -0.23, 0.64     -8.0   36.5       456       +0.53            4.57                   the reading table and its books
+   96.30  -0.72, 0.69     -5.7   41.6       354       +0.93            5.80                   the board entering at the top
+   96.60  -1.21, 0.73     -4.2   52.3       281       +0.99            4.27                   the board entering at the top
+   96.90  -1.61, 0.75     -3.3   62.4       150       +0.52            3.35                   the board entering at the top
+   97.20  -1.83, 0.75     -3.0   65.0        38       +0.08            3.09                   the board entering at the top
+   97.50  -1.90, 0.75     -3.0   65.0         1       +0.01            3.05                   the board entering at the top
+   97.80  -1.90, 0.75     -3.0   65.0         0       +0.00            3.05                   the board entering at the top
+  image speed at the frame centre <= 645 px/s (cap 700); growth or widening from the lens and the move along the view <= 1.04/s (cap 1.2); pitch rate <= 9.95 deg/s (cap 10)
+  the paper and the open dictionary are both whole in frame from 93.30; no frame shows only a few cm of surface (the frame never covers less than 0.14 m of desk after the read)
+  the board's top edge enters the frame at 95.71 ("language" 95.40); its marker (em 11 cm) reaches 63 px with the board inside title-safe at 96.90; at 1:37.6 the camera is 5.50 m from the board, 1.50 m above the floor, 65 mm, pitch -3.0 (revision 6: 5.5 m, 1.75 m, 65 mm, -4); the frame then spans 0.35-2.06 m above the floor: the whole board (0.55-2.00 m)
+  the books: the open dictionary beside the paper is drawn so it reads as a dictionary at a glance: thumb-index tabs cut into its fore-edge (A-Z), two columns of short entries, each a bold headword then a translation, the second language in Cyrillic (an English-Russian dictionary), so two scripts alternate line by line; the books along the table are thick, with gilt spines and thumb tabs; all of it texture (under 20 px), none of it must be read
+
+== line 31: the attention motif in line 32's language (story L31) ==
+  the motif is drawn as line 32 draws attention: a row of five dots (the words) with honey arcs from each of the first four into the fifth, above the row, thick from two, medium from one, thin from one (#B9772A, 8 px thickest, 6 px thinnest), drawn 1:42.50-1:43.40; each layer of the two stacks carries the same small row-and-arcs (no fan from below); on "around attention" (1:44.79) every motif glints together, the centre one brightest; in line 32 the same arcs rise over the sentence's words
+
+== line 33 inside the room (1:53.1-1:54.5): text arriving into the drawing, never streaks across the board (V3-08) ==
+  a line 2 m from the camera:  520 px long, crossing the frame at about 2427 px/s, smear at 180 deg  40 px: a short word-block, not a streak
+  a line 4 m from the camera:  260 px long, crossing the frame at about 1213 px/s, smear at 180 deg  20 px: a short word-block, not a streak
+  a line 6 m from the camera:  173 px long, crossing the frame at about  809 px/s, smear at 180 deg  13 px: a short word-block, not a streak
+  the lines enter through the two windows behind the camera, arc above the desk and below the board's lower edge, and end at the diagram's bottom layer within 0.3 m of it (absorbed: each line shrinks into the layer it reaches); none crosses the board's sentences or the callout; the warm light that fills the drawing grows over 1.0 s (V3-18: 0.3 s in v3)

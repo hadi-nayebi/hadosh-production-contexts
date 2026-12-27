@@ -1,0 +1,71 @@
+C10 from 1:18.3 on 18 mm, pitch -30 deg; peak rate against the nearest surface 1.400/s (cap 1.4)
+  zoom 18 -> 50 mm riding at 0.7 of the descent (50 mm at 83.08); worst (zoom rate - camera rate) -0.045 (<= 0 passes); pitch -30 -> -42 over 1:19.0-1:22.6 at 6.25 deg/s
+  10000 m at  79.65;   5000 m at  80.32;   2500 m at  81.35;   1400 m at  82.65;   1000 m at  83.17;    800 m at  83.62;    600 m at  84.30;    300 m at  85.25;    120 m at  86.02;
+
+== the cognitive half on the night land (1:19.36-1:22.79) ==
+   t      z m     f mm  pitch  centre ray meets          1 km town at centre   honey_cover (deck top opacity)   honey_strength
+   79.36   13586   18.0  -30.1  the deck top (towns under it)       40 px          0.00                            0.00
+   79.80    8312   18.0  -30.9  the deck top (towns under it)       71 px          0.01                            0.02
+   80.30    5064   18.0  -33.0  the deck top (towns under it)      143 px          0.11                            0.18
+   80.80    3448   21.7  -36.0  the deck top (towns under it)      332 px          0.27                            0.45
+   81.30    2555   26.8  -39.0  the deck top (towns under it)      778 px          0.45                            0.75
+   81.60    2217   29.6  -40.4  the deck top (towns under it)     1252 px          0.53                            0.88
+   81.90    1976   32.1  -41.4  the deck top (towns under it)     1961 px          0.58                            0.97
+   82.20    1806   34.2  -41.9  the deck top (towns under it)     2995 px          0.60                            1.00
+   82.60    1474   39.4  -42.0  the deck top (towns under it)    19030 px          0.60                            1.00
+   82.79    1266   44.0  -42.0  the ground                       1241 px          0.60                            1.00
+   83.10    1035   50.0  -42.0  the ground                       1724 px          0.60                            1.00
+  so from "cognitive" (1:19.36) to the break (1:22.65) the frame is lit land seen through the deck top's glow as it builds from the honey points (0.45 by 1:21.3, 0.6 at most from 1:22.2): towns 1 km across at the sizes above, honey growing inside their lights and pooling into the glow; each place's cover follows its own light density x the curve above, densest towns first, so no layer enters from a frame edge and the glow is never a uniform slab; its billowed top shows only at the break's rim
+  largest change of the deck top's contribution in any 0.1 s: 5.2 grey levels on a 0.55-luminance glow (the reviewer's veil: 15-17 levels on 81-86 % of the frame)
+
+== the break and the rewind (1:23.0-1:25.0) ==
+   t      z m    pitch   deck top m   far-wall face along the frame top
+   83.00   1100  -42.0      1400        42 %
+   83.10   1035  -42.0      1400        36 %
+   83.20    978  -42.0      1400        34 %
+   83.30    927  -42.0      1400        31 %
+   83.40    881  -42.0      1400        27 %
+   83.50    840  -42.0      1400        20 %
+   83.60    804  -42.0      1400        12 %
+   83.70    772  -42.0      1397         0 %
+   83.80    743  -42.0      1372         0 %
+   83.90    714  -42.0      1314         0 %
+   84.00    683  -42.0      1222         0 %
+   84.10    653  -42.0      1105         0 %
+   84.20    625  -42.0       975         0 %
+   84.30    598  -42.0       848         0 %
+   84.40    572  -42.0       740         0 %
+   84.50    547  -42.0       661         0 %
+   84.60    523  -42.0       617         0 %
+   84.70    500  -42.0       603         0 %
+   84.80    474  -42.1       602         0 %
+   84.90    440  -42.3       602         0 %
+   85.00    397  -42.6       602         0 %
+
+  the rain pulling back (threads over the old town; tip = the thread's lower end, climbing to the base in 2.4 s, eased in):
+   thread x   starts   tip in frame from-to      tip climb while in frame: px, mean px/s (the same thread's forward fall: px/s)
+      -550    83.61     83.61- 84.77                    934 px,   805 px/s  ( 1610)
+      -700    83.73     83.73- 84.71                    670 px,   683 px/s  ( 1367)
+      -850    83.85     83.85- 84.61                    398 px,   524 px/s  ( 1048)
+     -1000    83.97     83.97- 84.47                    184 px,   368 px/s  (  736)
+     -1150    84.09    (tip not in frame)
+  the tips rise visibly, hundreds of px at half the speed the viewer has watched the rain fall since line 12, each the brightest moving point of its thread; the threads near the 2017 building go last and one is left
+
+== the arrival: the governed descent kept, the braking spread over 1.6 s into a drift that never stops ==
+  rate against the nearest surface <= 1.40/s (cap 1.4); zoom 50 -> 150 mm at a quarter of the camera's rate (150 mm at 88.55)
+  braking from D 1.3 m (89.87) over 1.6 s to 5 % of the governed rate (revision 6: 1.0 s to a halt at 1:31.00, then a 1.55 s frozen hold): the title reaches em 63 at 90.67 (inside "Need", 90.53-90.69); growth while the window is in frame (D <= 12 m) peaks 1.45/s and falls through the crossing
+    86.28: D  110.94 m,  74.7 mm, growth 1.70/s, rate against the nearest surface 1.40/s, title em   0.2
+    87.00: D   42.45 m,  94.9 mm, growth 1.61/s, rate against the nearest surface 1.40/s, title em   0.5
+    88.00: D   12.53 m, 128.8 mm, growth 1.46/s, rate against the nearest surface 1.40/s, title em   2.4
+    88.40: D    7.96 m, 144.3 mm, growth 1.37/s, rate against the nearest surface 1.40/s, title em   4.2
+    88.77: D    5.36 m, 150.0 mm, growth 1.10/s, rate against the nearest surface 1.40/s, title em   6.4
+    89.10: D    3.53 m, 150.0 mm, growth 1.31/s, rate against the nearest surface 1.40/s, title em   9.8
+    89.40: D    2.38 m, 150.0 mm, growth 1.31/s, rate against the nearest surface 1.40/s, title em  14.5
+    89.80: D    1.41 m, 150.0 mm, growth 1.26/s, rate against the nearest surface 1.40/s, title em  24.4
+    90.20: D    0.86 m, 150.0 mm, growth 1.18/s, rate against the nearest surface 1.31/s, title em  40.2
+    90.60: D    0.58 m, 150.0 mm, growth 0.75/s, rate against the nearest surface 0.84/s, title em  59.9
+    90.80: D    0.51 m, 150.0 mm, growth 0.48/s, rate against the nearest surface 0.53/s, title em  67.8
+    91.00: D    0.47 m, 150.0 mm, growth 0.25/s, rate against the nearest surface 0.27/s, title em  72.8
+    91.30: D    0.45 m, 150.0 mm, growth 0.07/s, rate against the nearest surface 0.08/s, title em  76.0
+    91.55: D    0.45 m, 150.0 mm, growth 0.06/s, rate against the nearest surface 0.07/s, title em  77.2
+  handover to C11 at 1:31.00: 0.474 m from the title, closing at 116 mm/s, title em 72.8 px (1137 px wide, inside title-safe); by 1:31.47 the braking is done (0.445 m, 28 mm/s): C11 turns this push into the tilt and the rise (r7_c11.py); the camera never stops on the title

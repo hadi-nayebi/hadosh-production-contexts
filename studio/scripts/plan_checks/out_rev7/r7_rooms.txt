@@ -1,0 +1,30 @@
+== room 2 (line 15): rings on "voice", the answer on "text" ==
+  rings leave her phone every 0.25 s, 0:44.45-0:45.70, 53 px across (>= 25), rising 3.5 m/s (622 px/s); first out of the opening 44.85, last 46.10
+  rings in view above the opening during "voice" (0:45.68-0:45.92): 3 (released 44.95, 45.20, 45.45)
+  beads leave the base 44.85, land through the skylight 46.05, gather in the opening from 46.10 (after the last ring has left it), "Running late." whole 46.40 ("text" 46.41): pass
+
+== room 3 (line 16): the long document on its words, the summary by "summary" ==
+  the fan (a dozen pages, 1.2 m tall) lifts 46.60 (0.55 s before "a long document"; the rule allows 0.8 s), clears the opening 47.24, leaves the frame top 47.61: in view rising through "a long document" (47.15-47.99)
+  beads leave the base 47.24, land 48.44, the summary forms 48.44-48.74: whole before the end of "summary" (48.80): pass (v3: 49.4)
+
+== every read inside title-safe, drift under 300 px/s, one must-read item at a time ==
+  room 1 "Quay Diner / 400 m"                    44.20-45.70: drift <= 262 px/s, worst edge  821 px (864) pass
+  room 2 "Running late."                         46.41-47.61: drift <= 292 px/s, worst edge  599 px (864) pass
+  room 3 "12-month lease / 60 days' notice"      48.75-50.25: drift <= 293 px/s, worst edge  588 px (864) pass
+  room 4 "Llego el martes." (recognition)        49.40-50.00: drift <= 258 px/s, worst edge  861 px (864) pass
+  room 4 beads gathering in the opening          51.15-51.45: drift <= 143 px/s, worst edge  540 px (864) pass
+  room 4 "I arrive / on Tuesday."                51.75-52.95: drift <= 133 px/s, worst edge  441 px (864) pass
+  all inside and slow enough: True; must-read items overlapping: none
+  the rising pages (texture) inside the frame: worst outer edge of room 3's opening 951 px (frame 960)
+  C5 speed 0.62-2.43 m/s (lateral cap 6.75), never zero; ends at 12.60 m, 0.75 m/s into C6 (C6 carries the truck to rest at y +13.2 m by 0:54.0, as before)
+
+== line 18 (0:52.34-0:53.32) ==
+  nothing lifts out of room 3 (v3's white card at 0:52.4-0:53.2 is gone); new threads land on the block's roof at the top edge and two windows on the floor below take answers (beads gathering, texture), while the camera lifts away under 1.45 m/s
+
+== line 20 (0:56.37-0:58.72): the sweep at frame scale (story L20: v3's honey-to-cream shift could only be seen by comparing stills) ==
+  on "answered" (0:57.64) a front of light crosses the visible city from the near new town to the old town in 1.0 s; each answer window (a third of the lit ones) jumps from luminance 0.10 to 0.65 (x6.5; v3 x2.2 honey to cream) with a soft halo 3 x its size, never under 6 px across, held 1.2 s, then settles to 0.35
+  a window against its facade at the peak: 4.7:1, so a 2 px window (2.5 km) with its 6 px halo is a bright point, and the front reads as a wave of points crossing the frame
+     300 m: window 16 px, with halo 48 px
+     900 m: window  5 px, with halo 15 px
+    2500 m: window  2 px, with halo  6 px
+  estimate: answer windows with halos cover about 10.7 % of the city's area; the city's mean luminance rises about 49 % within the 1.0 s front, a visible brightening, not a texture change

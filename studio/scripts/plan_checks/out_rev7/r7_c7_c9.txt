@@ -1,0 +1,74 @@
+== 1. line 22: the plume against the deck base (1:01.5-1:07.6) ==
+   t      cam z  pitch  yaw   f    plume top y (s m)   lowest base line y   gap px   station: x px, height px
+   61.50    279  -10.5   4.0 45.5       398 (  0)            481             83      -942   222
+   61.75    293   -9.8   5.7 45.8       376 (180)            452             75      -876   223
+   62.00    306   -8.9   7.5 46.3       345 (440)            416             71      -808   224
+   62.25    318   -7.9   9.5 46.8       308 (700)            377             69      -740   228
+   62.50    326   -7.0  11.5 47.3       261 (700)            337             76      -678   232
+   62.75    329   -6.1  13.3 47.9       219 (700)            299             80      -625   239
+   63.00    330   -5.3  15.0 48.4       185 (700)            267             82      -584   247
+   63.25    330   -4.7  16.4 48.9       158 (700)            242             83      -559   256
+   63.50    330   -4.3  17.5 49.4       140 (700)            225             85      -551   266
+   63.75    330   -4.1  18.3 49.7       130 (700)            217             87      -563   277
+   64.00    330   -4.0  18.8 49.9       126 (700)            215             89      -592   288
+   64.25    330   -4.0  19.0 50.0       124 (700)            215             91      -637   300
+   64.50    330   -4.0  19.0 50.0       122 (700)            215             93      -691   312
+   64.75    330   -4.0  19.0 50.0       121 (700)            216             95      -747   324
+   65.00    330   -4.1  19.0 49.9       123 (700)            220             97      -802   336
+   65.25    330   -4.4  19.0 49.7       121 (520)            232            111      -853   346
+   65.50    330   -4.9  19.0 49.4       118 (280)            255            137      -895   354
+   65.75    330   -5.8  19.0 48.8       121 (100)            290            169      -926   359
+   66.00    333   -6.9  19.0 47.9   (plume not in frame)            337
+   66.25    347   -8.3  19.0 46.8   (plume not in frame)            390
+   66.50    375  -10.0  19.0 45.5       186 (  0)            449            262      -933   348
+   66.75    415  -11.8  19.0 44.0       240 (160)            508            268      -907   335
+   67.00    461  -13.7  18.9 42.4       302 (440)            565            263      -874   320
+   67.25    512  -15.7  18.6 40.7       348 (700)            617            269      -844   302
+   67.50    568  -17.6  18.0 38.9       346 (700)            661            314      -820   284
+  least gap between the plume and the deck base on screen: 69 px at 62.25 (60 px or more passes; revision 6 had the plume inside the base band, measured at 1:03.0)
+  the plume's top stays below eye level (it is seen against the land and the afterglow band, never against the underside); it bends south-west away from the camera and fades by 700 m downwind; no thread lands within 150 m of it
+
+== 2. C7-C9 rates with the new settle, pitch and lens ==
+  C7 peak 0.284/s at 63.80; C8 peak 0.686/s at 71.20; C9 peak 0.660/s at 74.10 (caps: C7 axial 0.7, C8-C9 height 0.7)
+  slowest 1.00 m/s at 60.50 (never zero); top 25300 m; 600 m at 67.64, 1400 m at 70.07, 2000 m at 71.25, 5300 m at 73.33, 10800 m at 74.41
+  the lens 24 -> 18 mm over 1:11.6-1:15.0 rides the climb: worst (zoom-out rate - climb rate) -0.367/s (<= 0 passes); pitch -25 -> -30 over 1:13.3-1:16.0 at 3.47 deg/s
+
+== 3. the region view (lines 23-25): what is where on screen ==
+   t      z km   f    pitch | west edge y | hill gap (x -5.5 km) y, w px | bay shore at 10/20/40 km: x, y | 1 km town at the frame centre | limb y | this coast y
+   70.50   1.61 24.5  -25.0 |     above   |    556,   343             |   out       953,  465   820,  538 |   2589 px                     |   above | behind
+   71.50   2.17 24.0  -25.0 |     above   |    413,   323             |   out       901,  409   780,  503 |    698 px                     |   above | behind
+   72.56   3.41 23.0  -25.0 |       460   |    151,   285             |   out       839,  299   737,  434 |    258 px                     |    525 |   below
+   73.03   4.43 21.7  -25.0 |       382   |    -21,   251             |   927,  -82   769,  213   684,  372 |    161 px                     |    488 |   below
+   73.64   6.47 19.7  -25.1 |       261   |   -266,   203             |   770, -262   667,   79   607,  275 |     88 px                     |    436 |   below
+   74.50  11.56 18.1  -27.0 |        96   |   -565,   139             |   558, -500   538, -113   524,  152 |     43 px                     |    421 |   below
+   75.20  17.58 18.0  -29.2 |       -32   |   -556,    88             |   378, -508   418, -195   454,   79 |     27 px                     |    447 |   below
+   75.85  22.39 18.0  -30.0 |       -45   |   -421,    60             |   268, -397   326, -177   386,   54 |     21 px                     |    452 |   below
+   76.40  24.63 18.0  -30.0 |       -19   |   -304,    48             |   217, -293   276, -127   344,   65 |     19 px                     |    447 |   below
+   77.30  25.30 18.0  -30.0 |        37   |   -170,    39             |   180, -168   237,  -47   307,  105 |     19 px                     |    446 |   -351
+   77.84  25.28 18.0  -30.0 |        49   |   -145,    38             |   174, -145   230,  -30   301,  114 |     19 px                     |    446 |   -315
+   78.30  25.00 18.0  -30.0 |        52   |   -141,    38             |   176, -141   232,  -27   302,  117 |     19 px                     |    446 |   -312
+  1:10.4-1:13.64 ("at this scale", "Think about it"): the west edge with lit land beyond in the upper part, the hill gaps (1-2 km, lit village and road lights on their floors, lit rims) at mid-frame, the bay shore crossing the right half into the distance, towns 1 km across at 40-170 px; 1:15-1:19 (25 km): the limb inside the top edge, this coast's lit shore in the lower third, the sea below it, towns 1 km across at about 30 px at the frame centre and larger toward the bottom
+
+== 4. line 25's first half on the night land: the honey draws back, then the electric light grows (V3-06, V3-07) ==
+  the honey leaves as a soft tide drawing back across the land toward this coast (west to east), not a whole-frame fade:
+   t      z km   front: ground x km, screen y px, speed px/s    share of the frame inside the 320 px soft edge
+   74.63  12.61      -199.0      425                             25 %
+   74.83  14.29      -148.5      401      122                    28 %
+   75.02  16.04       -86.4      322      401                    30 %
+   75.22  17.76       -52.0      200      623                    30 %
+   75.42  19.39       -32.4       46      779                    30 %
+   75.62  20.88       -19.9     -124      861                    30 %
+   75.81  22.16       -11.1     -294      868                    30 %
+   76.01  23.22        -4.5     -452      797                    23 %
+   76.21  24.05         0.5     -581      655                    11 %
+   76.40  24.63         4.2     -668      443                     3 %
+   76.60  25.02         6.7     -700      163                     0 %
+  the edge moves down the frame as one soft front (about 320 px of gradient), revealing the dark land and a dozen early industrial cities; under 30 % of the frame is changing at any moment (v3: 86-90 % per 0.1 s, a dissolve)
+  the electric light grows from "multiplied" (1:15.85) through "physical power" (ends 1:17.84) and on to 1:18.6, where the camera turns over at the top of its climb:
+    75.85- 76.35: growth curve 0.00 -> 0.04 (  4 % of the whole)
+    76.35- 76.85: growth curve 0.04 -> 0.26 ( 21 % of the whole)
+    76.85- 77.35: growth curve 0.26 -> 0.58 ( 33 % of the whole)
+    77.35- 77.85: growth curve 0.58 -> 0.87 ( 29 % of the whole)
+    77.85- 78.35: growth curve 0.87 -> 0.99 ( 12 % of the whole)
+    78.35- 78.60: growth curve 0.99 -> 1.00 (  1 % of the whole)
+  from a dozen pale-blue cities (lit share about 1 % of the land in frame) to the full picture (12 % or more, glow halos included): strings of light along the coasts, rivers and railways link them, each settlement drawn as a cluster 12 px or more across; by the end of "power" the growth is 87 % done, every 0.5 s carries a visible share of it, and it finishes at 1:18.6
