@@ -1,0 +1,10 @@
+unit4 frames 1962 source Unit-04-Ravi-v5.mp4 (1,962 f, latest delivered/watched)
+dump n_frames 1962 keys 1516 channels 1016 ref_sha e6ecc3aafe98 acceptance PASS unreadable 10
+objects 1376 markers [['B036', 1, None], ['B037', 141, None], ['B038', 333, None], ['B039', 518, None], ['B040', 669, None], ['B041', 776, None], ['B042', 899, None], ['B043', 982, None], ['B044', 1146, None], ['B045', 1326, None], ['B046', 1522, None], ['B047', 1627, None], ['B048', 1842, None]]
+U4-C1 1 680 output 680 sec 22.67 beats ['B036', 'B037', 'B038', 'B039'] draft_rendered 227 render_est_min@0.74s 2.8
+U4-C2 681 1298 output 618 sec 20.6 beats ['B040', 'B041', 'B042', 'B043', 'B044'] draft_rendered 207 render_est_min@0.74s 2.55
+U4-C3 1299 1962 output 664 sec 22.13 beats ['B045', 'B046', 'B047', 'B048'] draft_rendered 222 render_est_min@0.74s 2.74
+total draft rendered 656 render est min 8.09
+unit wav samples exact 48k 3139200
+spec dir exists False draft/u4 exists False
+PROBE PASS

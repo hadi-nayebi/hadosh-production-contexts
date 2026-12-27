@@ -1,0 +1,516 @@
+delta rows removed 5913 Counter({'presence': 5796, 'matrix': 117})
+reconciled n 49311 recorded 49311
+reconciled by_kind {'boat-shaft-geometry': 8275, 'head-geometry': 5185, 'head-geometry-refused': 1, 'look-channel': 168, 'look-channel-missing': 150, 'matrix': 27313, 'missing-in-gen': 13, 'presence': 8204, 'replacement-missing': 2}
+recorded   by_kind {'boat-shaft-geometry': 8275, 'head-geometry': 5185, 'head-geometry-refused': 1, 'look-channel': 168, 'look-channel-missing': 150, 'matrix': 27313, 'missing-in-gen': 13, 'presence': 8204, 'replacement-missing': 2}
+
+== boat-shaft-geometry total 8275 objects 13 families 13
+  Shaft | galleon                            n=680    f1-680 decl=- eg boat shaft geometry {'drawn_fraction_vs_v6': 0.034724490369014746}
+  Shaft | yacht                              n=680    f1-680 decl=- eg boat shaft geometry {'drawn_fraction_vs_v6': 0.010947814492553352}
+  Shaft | runabout                           n=680    f1-680 decl=- eg boat shaft geometry {'drawn_fraction_vs_v6': 0.05371359243836856}
+  Shaft | canoe                              n=680    f1-680 decl=- eg boat shaft geometry {'shaft_axis': 0.041332292493740264, 'drawn_fraction_vs_v6': 0.10270569717989135}
+  Shaft | kayak                              n=680    f1-680 decl=- eg boat shaft geometry {'shaft_axis': 0.04062263419124079, 'drawn_fraction_vs_v6': 0.2097087782455683}
+  Shaft | coracle                            n=680    f1-680 decl=- eg boat shaft geometry {'drawn_fraction_vs_v6': 0.021915914604048355}
+  Shaft | longship                           n=680    f1-680 decl=- eg boat shaft geometry {'drawn_fraction_vs_v6': 0.30930369808538993}
+  Shaft | trireme                            n=680    f1-680 decl=- eg boat shaft geometry {'drawn_fraction_vs_v6': 0.06811155652369354}
+  Shaft | carrack                            n=680    f1-680 decl=- eg boat shaft geometry {'drawn_fraction_vs_v6': 0.19277664650751494}
+  Shaft | hovercraft                         n=680    f1-680 decl=- eg boat shaft geometry {'shaft_axis': 0.0413322372210807, 'drawn_fraction_vs_v6': 0.04913012907802929}
+  Shaft | houseboat                          n=680    f1-680 decl=- eg boat shaft geometry {'shaft_axis': 0.03267772697636201, 'drawn_fraction_vs_v6': 0.17735627099417248}
+  Shaft | speedboat                          n=680    f1-680 decl=- eg boat shaft geometry {'shaft_axis': 0.03944057645522081, 'drawn_fraction_vs_v6': 0.3020879403492445}
+  Shaft | cutter                             n=115    f566-680 decl=- eg boat shaft geometry {'shaft_axis': 0.03056649631678282, 'shaft_cross': 0.9938632292939, 'drawn_fraction_vs_v6'
+
+== head-geometry total 5185 objects 13 families 1
+  Arrowhead                                  n=5185   f1-680 decl=['boat-head-lift', 'arrow-world-size'] eg boat head geometry {'pop_vs_v6': 0.0010084792244496876}
+
+== head-geometry-refused total 1 objects 1 families 1
+  Arrowhead                                  n=1      f58-58 decl=['arrow-world-size'] eg declared head 'Arrowhead' has GEN name 'Arrowhead': not 'Arrowhead | '<boat|rod>, so no head judge applies; de
+
+== look-channel total 168 objects 168 families 168
+  look|Speed grid | Grid|Glow|0|0            n=1      f131-131 decl=- eg gen/ref look value differs on 122 frame(s)
+  look|Speed grid | Grid|Glow|0|1            n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Grid|Glow|0|2            n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Grid.001|Glow|0|0        n=1      f131-131 decl=- eg gen/ref look value differs on 122 frame(s)
+  look|Speed grid | Grid.001|Glow|0|1        n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Grid.001|Glow|0|2        n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Grid.002|Glow|0|0        n=1      f131-131 decl=- eg gen/ref look value differs on 122 frame(s)
+  look|Speed grid | Grid.002|Glow|0|1        n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Grid.002|Glow|0|2        n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Grid.003|Glow|0|0        n=1      f131-131 decl=- eg gen/ref look value differs on 122 frame(s)
+  look|Speed grid | Grid.003|Glow|0|1        n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Grid.003|Glow|0|2        n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Grid.004|Glow|0|0        n=1      f131-131 decl=- eg gen/ref look value differs on 122 frame(s)
+  look|Speed grid | Grid.004|Glow|0|1        n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Grid.004|Glow|0|2        n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Grid.005|Glow|0|0        n=1      f131-131 decl=- eg gen/ref look value differs on 122 frame(s)
+  look|Speed grid | Grid.005|Glow|0|1        n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Grid.005|Glow|0|2        n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Grid.006|Glow|0|0        n=1      f131-131 decl=- eg gen/ref look value differs on 122 frame(s)
+  look|Speed grid | Grid.006|Glow|0|1        n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Grid.006|Glow|0|2        n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Grid.007|Glow|0|0        n=1      f131-131 decl=- eg gen/ref look value differs on 122 frame(s)
+  look|Speed grid | Grid.007|Glow|0|1        n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Grid.007|Glow|0|2        n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Grid.008|Glow|0|0        n=1      f131-131 decl=- eg gen/ref look value differs on 122 frame(s)
+  look|Speed grid | Grid.008|Glow|0|1        n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Grid.008|Glow|0|2        n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Grid.009|Glow|0|0        n=1      f131-131 decl=- eg gen/ref look value differs on 122 frame(s)
+  look|Speed grid | Grid.009|Glow|0|1        n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Grid.009|Glow|0|2        n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Grid.010|Glow|0|0        n=1      f131-131 decl=- eg gen/ref look value differs on 122 frame(s)
+  look|Speed grid | Grid.010|Glow|0|1        n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Grid.010|Glow|0|2        n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Grid.011|Glow|0|0        n=1      f131-131 decl=- eg gen/ref look value differs on 122 frame(s)
+  look|Speed grid | Grid.011|Glow|0|1        n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Grid.011|Glow|0|2        n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Grid.012|Glow|0|0        n=1      f131-131 decl=- eg gen/ref look value differs on 122 frame(s)
+  look|Speed grid | Grid.012|Glow|0|1        n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Grid.012|Glow|0|2        n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Grid.013|Glow|0|0        n=1      f131-131 decl=- eg gen/ref look value differs on 122 frame(s)
+  look|Speed grid | Grid.013|Glow|0|1        n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Grid.013|Glow|0|2        n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Grid.014|Glow|0|0        n=1      f131-131 decl=- eg gen/ref look value differs on 122 frame(s)
+  look|Speed grid | Grid.014|Glow|0|1        n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Grid.014|Glow|0|2        n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Grid.015|Glow|0|0        n=1      f131-131 decl=- eg gen/ref look value differs on 122 frame(s)
+  look|Speed grid | Grid.015|Glow|0|1        n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Grid.015|Glow|0|2        n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Grid.016|Glow|0|0        n=1      f131-131 decl=- eg gen/ref look value differs on 122 frame(s)
+  look|Speed grid | Grid.016|Glow|0|1        n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Grid.016|Glow|0|2        n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Grid.017|Glow|0|0        n=1      f131-131 decl=- eg gen/ref look value differs on 122 frame(s)
+  look|Speed grid | Grid.017|Glow|0|1        n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Grid.017|Glow|0|2        n=1      f131-131 decl=- eg gen/ref look value differs on 124 frame(s)
+  look|Speed grid | Principal axes|Glow|0|0  n=1      f131-131 decl=- eg gen/ref look value differs on 106 frame(s)
+  look|Speed grid | Principal axes|Glow|0|1  n=1      f131-131 decl=- eg gen/ref look value differs on 106 frame(s)
+  look|Speed grid | Principal axes|Glow|0|2  n=1      f131-131 decl=- eg gen/ref look value differs on 106 frame(s)
+  look|Speed grid | Passing light 153|Glow|0|0 n=1      f154-154 decl=- eg gen/ref look value differs on 81 frame(s)
+  look|Speed grid | Passing light 153|Glow|0|1 n=1      f154-154 decl=- eg gen/ref look value differs on 81 frame(s)
+  look|Speed grid | Passing light 153|Glow|0|2 n=1      f162-162 decl=- eg gen/ref look value differs on 73 frame(s)
+  look|Speed grid | Passing light 452|Glow|0|0 n=1      f440-440 decl=- eg gen/ref look value differs on 75 frame(s)
+  look|Speed grid | Passing light 452|Glow|0|1 n=1      f440-440 decl=- eg gen/ref look value differs on 75 frame(s)
+  look|Speed grid | Passing light 452|Glow|0|2 n=1      f448-448 decl=- eg gen/ref look value differs on 67 frame(s)
+  look|Map | galleon | tablet|Body|0|0       n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | galleon | tablet|Body|0|1       n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | galleon | tablet|Body|0|2       n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | galleon | tablet|Bounce|0|0     n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | galleon | tablet|Bounce|0|1     n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | galleon | tablet|Bounce|0|2     n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | yacht | tablet|Body|0|0         n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | yacht | tablet|Body|0|1         n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | yacht | tablet|Body|0|2         n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | yacht | tablet|Bounce|0|0       n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | yacht | tablet|Bounce|0|1       n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | yacht | tablet|Bounce|0|2       n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | runabout | tablet|Body|0|0      n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | runabout | tablet|Body|0|1      n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | runabout | tablet|Body|0|2      n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | runabout | tablet|Bounce|0|0    n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | runabout | tablet|Bounce|0|1    n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | runabout | tablet|Bounce|0|2    n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | canoe | tablet|Body|0|0         n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | canoe | tablet|Body|0|1         n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | canoe | tablet|Body|0|2         n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | canoe | tablet|Bounce|0|0       n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | canoe | tablet|Bounce|0|1       n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | canoe | tablet|Bounce|0|2       n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | kayak | tablet|Body|0|0         n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | kayak | tablet|Body|0|1         n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | kayak | tablet|Body|0|2         n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | kayak | tablet|Bounce|0|0       n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | kayak | tablet|Bounce|0|1       n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | kayak | tablet|Bounce|0|2       n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | speedboat | line|Body|0|0       n=1      f2-2 decl=- eg gen/ref look value differs on 289 frame(s)
+  look|Map | speedboat | line|Body|0|1       n=1      f2-2 decl=- eg gen/ref look value differs on 287 frame(s)
+  look|Map | speedboat | line|Body|0|2       n=1      f2-2 decl=- eg gen/ref look value differs on 289 frame(s)
+  look|Map | speedboat | line|Bounce|0|0     n=1      f2-2 decl=- eg gen/ref look value differs on 289 frame(s)
+  look|Map | speedboat | line|Bounce|0|1     n=1      f2-2 decl=- eg gen/ref look value differs on 287 frame(s)
+  look|Map | speedboat | line|Bounce|0|2     n=1      f2-2 decl=- eg gen/ref look value differs on 289 frame(s)
+  look|Map | speedboat | edge|Body|0|0       n=1      f2-2 decl=- eg gen/ref look value differs on 267 frame(s)
+  look|Map | speedboat | edge|Body|0|1       n=1      f2-2 decl=- eg gen/ref look value differs on 267 frame(s)
+  look|Map | speedboat | edge|Body|0|2       n=1      f2-2 decl=- eg gen/ref look value differs on 267 frame(s)
+  look|Map | speedboat | edge|Bounce|0|0     n=1      f2-2 decl=- eg gen/ref look value differs on 267 frame(s)
+  look|Map | speedboat | edge|Bounce|0|1     n=1      f2-2 decl=- eg gen/ref look value differs on 267 frame(s)
+  look|Map | speedboat | edge|Bounce|0|2     n=1      f2-2 decl=- eg gen/ref look value differs on 267 frame(s)
+  look|Map | speedboat | tablet|Body|0|0     n=1      f2-2 decl=- eg gen/ref look value differs on 379 frame(s)
+  look|Map | speedboat | tablet|Body|0|1     n=1      f2-2 decl=- eg gen/ref look value differs on 379 frame(s)
+  look|Map | speedboat | tablet|Body|0|2     n=1      f2-2 decl=- eg gen/ref look value differs on 379 frame(s)
+  look|Map | speedboat | tablet|Bounce|0|0   n=1      f2-2 decl=- eg gen/ref look value differs on 379 frame(s)
+  look|Map | speedboat | tablet|Bounce|0|1   n=1      f2-2 decl=- eg gen/ref look value differs on 379 frame(s)
+  look|Map | speedboat | tablet|Bounce|0|2   n=1      f2-2 decl=- eg gen/ref look value differs on 379 frame(s)
+  look|Map | houseboat | line|Body|0|0       n=1      f2-2 decl=- eg gen/ref look value differs on 523 frame(s)
+  look|Map | houseboat | line|Body|0|1       n=1      f2-2 decl=- eg gen/ref look value differs on 522 frame(s)
+  look|Map | houseboat | line|Body|0|2       n=1      f2-2 decl=- eg gen/ref look value differs on 523 frame(s)
+  look|Map | houseboat | line|Bounce|0|0     n=1      f2-2 decl=- eg gen/ref look value differs on 523 frame(s)
+  look|Map | houseboat | line|Bounce|0|1     n=1      f2-2 decl=- eg gen/ref look value differs on 522 frame(s)
+  look|Map | houseboat | line|Bounce|0|2     n=1      f2-2 decl=- eg gen/ref look value differs on 523 frame(s)
+  look|Map | houseboat | edge|Body|0|0       n=1      f2-2 decl=- eg gen/ref look value differs on 478 frame(s)
+  look|Map | houseboat | edge|Body|0|1       n=1      f2-2 decl=- eg gen/ref look value differs on 478 frame(s)
+  look|Map | houseboat | edge|Body|0|2       n=1      f2-2 decl=- eg gen/ref look value differs on 478 frame(s)
+  look|Map | houseboat | edge|Bounce|0|0     n=1      f2-2 decl=- eg gen/ref look value differs on 478 frame(s)
+  look|Map | houseboat | edge|Bounce|0|1     n=1      f2-2 decl=- eg gen/ref look value differs on 478 frame(s)
+  look|Map | houseboat | edge|Bounce|0|2     n=1      f2-2 decl=- eg gen/ref look value differs on 478 frame(s)
+  look|Map | houseboat | tablet|Body|0|0     n=1      f2-2 decl=- eg gen/ref look value differs on 637 frame(s)
+  look|Map | houseboat | tablet|Body|0|1     n=1      f2-2 decl=- eg gen/ref look value differs on 637 frame(s)
+  look|Map | houseboat | tablet|Body|0|2     n=1      f2-2 decl=- eg gen/ref look value differs on 637 frame(s)
+  look|Map | houseboat | tablet|Bounce|0|0   n=1      f2-2 decl=- eg gen/ref look value differs on 637 frame(s)
+  look|Map | houseboat | tablet|Bounce|0|1   n=1      f2-2 decl=- eg gen/ref look value differs on 637 frame(s)
+  look|Map | houseboat | tablet|Bounce|0|2   n=1      f2-2 decl=- eg gen/ref look value differs on 637 frame(s)
+  look|Map | coracle | tablet|Body|0|0       n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | coracle | tablet|Body|0|1       n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | coracle | tablet|Body|0|2       n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | coracle | tablet|Bounce|0|0     n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | coracle | tablet|Bounce|0|1     n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | coracle | tablet|Bounce|0|2     n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | longship | tablet|Body|0|0      n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | longship | tablet|Body|0|1      n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | longship | tablet|Body|0|2      n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | longship | tablet|Bounce|0|0    n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | longship | tablet|Bounce|0|1    n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | longship | tablet|Bounce|0|2    n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | trireme | tablet|Body|0|0       n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | trireme | tablet|Body|0|1       n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | trireme | tablet|Body|0|2       n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | trireme | tablet|Bounce|0|0     n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | trireme | tablet|Bounce|0|1     n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | trireme | tablet|Bounce|0|2     n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | carrack | tablet|Body|0|0       n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | carrack | tablet|Body|0|1       n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | carrack | tablet|Body|0|2       n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | carrack | tablet|Bounce|0|0     n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | carrack | tablet|Bounce|0|1     n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | carrack | tablet|Bounce|0|2     n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | hovercraft | tablet|Body|0|0    n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | hovercraft | tablet|Body|0|1    n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | hovercraft | tablet|Body|0|2    n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | hovercraft | tablet|Bounce|0|0  n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | hovercraft | tablet|Bounce|0|1  n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | hovercraft | tablet|Bounce|0|2  n=1      f2-2 decl=- eg gen/ref look value differs on 262 frame(s)
+  look|Map | cutter | tablet|Body|0|0        n=1      f1-1 decl=- eg gen/ref look value differs on 263 frame(s)
+  look|Map | cutter | tablet|Body|0|1        n=1      f1-1 decl=- eg gen/ref look value differs on 263 frame(s)
+  look|Map | cutter | tablet|Body|0|2        n=1      f1-1 decl=- eg gen/ref look value differs on 263 frame(s)
+  look|Map | cutter | tablet|Bounce|0|0      n=1      f1-1 decl=- eg gen/ref look value differs on 263 frame(s)
+  look|Map | cutter | tablet|Bounce|0|1      n=1      f1-1 decl=- eg gen/ref look value differs on 263 frame(s)
+  look|Map | cutter | tablet|Bounce|0|2      n=1      f1-1 decl=- eg gen/ref look value differs on 263 frame(s)
+  look|Speed grid | History axis|Glow|0|0    n=1      f131-131 decl=- eg gen/ref look value differs on 106 frame(s)
+  look|Speed grid | History axis|Glow|0|1    n=1      f131-131 decl=- eg gen/ref look value differs on 106 frame(s)
+  look|Speed grid | History axis|Glow|0|2    n=1      f131-131 decl=- eg gen/ref look value differs on 106 frame(s)
+
+== look-channel-missing total 150 objects 150 families 150
+  look|Map | speedboat | line | sheen shaft 01|Body|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 01|Body|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 01|Body|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 01|Bounce|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 01|Bounce|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 01|Bounce|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 02|Body|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 02|Body|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 02|Body|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 02|Bounce|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 02|Bounce|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 02|Bounce|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 03|Body|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 03|Body|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 03|Body|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 03|Bounce|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 03|Bounce|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 03|Bounce|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 04|Body|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 04|Body|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 04|Body|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 04|Bounce|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 04|Bounce|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 04|Bounce|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 05|Body|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 05|Body|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 05|Body|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 05|Bounce|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 05|Bounce|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 05|Bounce|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 06|Body|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 06|Body|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 06|Body|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 06|Bounce|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 06|Bounce|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 06|Bounce|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 07|Body|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 07|Body|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 07|Body|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 07|Bounce|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 07|Bounce|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 07|Bounce|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 08|Body|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 08|Body|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 08|Body|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 08|Bounce|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 08|Bounce|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 08|Bounce|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 09|Body|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 09|Body|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 09|Body|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 09|Bounce|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 09|Bounce|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 09|Bounce|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 10|Body|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 10|Body|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 10|Body|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 10|Bounce|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 10|Bounce|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 10|Bounce|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 11|Body|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 11|Body|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 11|Body|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 11|Bounce|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 11|Bounce|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 11|Bounce|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 12|Body|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 12|Body|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 12|Body|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 12|Bounce|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 12|Bounce|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 12|Bounce|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 13|Body|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 13|Body|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 13|Body|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 13|Bounce|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 13|Bounce|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 13|Bounce|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 14|Body|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 14|Body|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 14|Body|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 14|Bounce|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 14|Bounce|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 14|Bounce|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 15|Body|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 15|Body|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 15|Body|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 15|Bounce|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 15|Bounce|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 15|Bounce|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 16|Body|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 16|Body|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 16|Body|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 16|Bounce|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 16|Bounce|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 16|Bounce|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 17|Body|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 17|Body|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 17|Body|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 17|Bounce|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 17|Bounce|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 17|Bounce|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 18|Body|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 18|Body|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 18|Body|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 18|Bounce|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 18|Bounce|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 18|Bounce|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 19|Body|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 19|Body|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 19|Body|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 19|Bounce|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 19|Bounce|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 19|Bounce|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 20|Body|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 20|Body|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 20|Body|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 20|Bounce|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 20|Bounce|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 20|Bounce|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 21|Body|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 21|Body|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 21|Body|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 21|Bounce|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 21|Bounce|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 21|Bounce|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 22|Body|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 22|Body|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 22|Body|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 22|Bounce|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 22|Bounce|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 22|Bounce|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 23|Body|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 23|Body|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 23|Body|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 23|Bounce|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 23|Bounce|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 23|Bounce|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 24|Body|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 24|Body|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 24|Body|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 24|Bounce|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 24|Bounce|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen shaft 24|Bounce|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen head|Body|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen head|Body|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen head|Body|0|2 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen head|Bounce|0|0 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen head|Bounce|0|1 n=1      f1-1 decl=- eg gen True ref False
+  look|Map | speedboat | line | sheen head|Bounce|0|2 n=1      f1-1 decl=- eg gen True ref False
+
+== matrix total 27313 objects 116 families 19
+  B037 | Parallel to history                 n=11564  f144-680 decl=['speed-grid-on-words'] eg err 9.995e-01
+  B037 | Parallel to size                    n=7416   f144-680 decl=['speed-grid-on-words'] eg err 9.995e-01
+  Drop | warm core                           n=2352   f195-306 decl=['speed-grid-on-words'] eg err 1.245e+00
+  Drop | warm edge                           n=2352   f195-306 decl=['speed-grid-on-words'] eg err 1.245e+00
+  Porcelain pin                              n=1374   f2-680 decl=- eg err 6.373e-05
+  Principal measure                          n=1076   f143-680 decl=['speed-grid-on-words'] eg err 9.991e-01
+  Scale notch                                n=320    f54-93 decl=- eg err 1.821e-03
+  Time notch                                 n=320    f54-93 decl=- eg err 1.821e-03
+  Focus ring                                 n=114    f165-492 decl=- eg err 1.206e+00
+  B037 | Pivot                               n=111    f146-256 decl=['speed-grid-on-words'] eg err 9.872e-01
+  B037 | Brass stud                          n=111    f146-256 decl=['speed-grid-on-words'] eg err 9.872e-01
+  B037 | Radial light                        n=56     f182-492 decl=- eg err 1.206e+00
+  Focus ring.001                             n=30     f463-492 decl=- eg err 8.068e-01
+  Spindle | inlay                            n=29     f58-86 decl=- eg err 2.380e-03
+  Ink | SPEEDBOAT                            n=28     f14-28 decl=- eg err 5.588e-02
+  Focus ring.002                             n=16     f165-180 decl=- eg err 9.900e-01
+  Focus ring.003                             n=16     f165-180 decl=- eg err 9.900e-01
+  Rim | speedboat                            n=14     f14-28 decl=- eg err 5.588e-02
+  Glaze | speedboat                          n=14     f14-28 decl=- eg err 5.588e-02
+
+== missing-in-gen total 13 objects 13 families 13
+  Filament | speedboat                       n=1      f608-608 decl=['thread-shadows-off', 'leader-rig-ends'] eg Filament | speedboat
+  Filament | houseboat                       n=1      f608-608 decl=['thread-shadows-off', 'leader-rig-ends'] eg Filament | houseboat
+  Filament | galleon                         n=1      f604-604 decl=['thread-shadows-off', 'leader-rig-ends'] eg Filament | galleon
+  Filament | yacht                           n=1      f604-604 decl=['thread-shadows-off', 'leader-rig-ends'] eg Filament | yacht
+  Filament | runabout                        n=1      f574-574 decl=['thread-shadows-off', 'leader-rig-ends'] eg Filament | runabout
+  Filament | canoe                           n=1      f574-574 decl=['thread-shadows-off', 'leader-rig-ends'] eg Filament | canoe
+  Filament | kayak                           n=1      f589-589 decl=['thread-shadows-off', 'leader-rig-ends'] eg Filament | kayak
+  Filament | coracle                         n=1      f574-574 decl=['thread-shadows-off', 'leader-rig-ends'] eg Filament | coracle
+  Filament | longship                        n=1      f589-589 decl=['thread-shadows-off', 'leader-rig-ends'] eg Filament | longship
+  Filament | trireme                         n=1      f619-619 decl=['thread-shadows-off', 'leader-rig-ends'] eg Filament | trireme
+  Filament | carrack                         n=1      f589-589 decl=['thread-shadows-off', 'leader-rig-ends'] eg Filament | carrack
+  Filament | hovercraft                      n=1      f604-604 decl=['thread-shadows-off', 'leader-rig-ends'] eg Filament | hovercraft
+  Filament | cutter                          n=1      f619-619 decl=['thread-shadows-off', 'leader-rig-ends'] eg Filament | cutter
+
+== presence total 8204 objects 103 families 21
+  B037 | Parallel to history                 n=1474   f77-166 decl=['speed-grid-on-words'] eg ref True gen False
+  Drop | warm core                           n=1407   f128-194 decl=['speed-grid-on-words'] eg ref True gen False
+  Drop | warm edge                           n=1407   f128-194 decl=['speed-grid-on-words'] eg ref True gen False
+  B037 | Parallel to size                    n=938    f77-157 decl=['speed-grid-on-words'] eg ref True gen False
+  B007 | LANGUAGE MODELS                     n=680    f1-680 decl=- eg ref False gen True
+  Shaft | cutter                             n=565    f1-565 decl=- eg ref False gen True
+  Arrowhead                                  n=565    f1-565 decl=['boat-head-lift', 'arrow-world-size'] eg ref False gen True
+  Focus ring                                 n=292    f98-515 decl=- eg ref True gen False
+  Right angle                                n=150    f172-221 decl=['right-angle-early-dropped'] eg ref True gen False
+  Principal measure                          n=134    f76-142 decl=['speed-grid-on-words'] eg ref True gen False
+  B037 | Radial light                        n=102    f154-515 decl=- eg ref True gen False
+  B037 | Pivot                               n=67     f79-145 decl=['speed-grid-on-words'] eg ref True gen False
+  B037 | Brass stud                          n=67     f79-145 decl=['speed-grid-on-words'] eg ref True gen False
+  Porcelain pin                              n=67     f98-164 decl=['speed-grid-on-words'] eg ref True gen False
+  Focus ring.002                             n=67     f98-164 decl=- eg ref True gen False
+  Focus ring.003                             n=67     f98-164 decl=- eg ref True gen False
+  Right angle.001                            n=50     f172-221 decl=- eg ref True gen False
+  Focus ring.001                             n=46     f440-515 decl=- eg ref False gen True
+  Leader thread | houseboat                  n=29     f18-46 decl=['tether-live-anchor', 'thread-shadows-off', 'leader-rig-ends', 'leader-exit-with-label'] eg ref True gen False
+  B035 | Copper line                         n=29     f18-46 decl=['tether-live-anchor', 'thread-shadows-off', 'leader-rig-ends', 'leader-exit-with-label'] eg ref True gen False
+  Leader thread | carrack                    n=1      f17-17 decl=['thread-shadows-off', 'leader-rig-ends', 'leader-exit-with-label'] eg ref False gen True
+
+== replacement-missing total 2 objects 2 families 1
+  Major axis                                 n=2      f1-1 decl=['axis-head-size-lift'] eg Origin grid | Grid • size and history | axes
+
+-- matrix err by family (max / median)
+  B037 | Brass stud                          n=111    max=1.264 median=0.8424
+  B037 | Parallel to history                 n=11564  max=1.66 median=0.9587
+  B037 | Parallel to size                    n=7416   max=1.264 median=0.7926
+  B037 | Pivot                               n=111    max=1.264 median=0.8424
+  B037 | Radial light                        n=56     max=1.663 median=0.8213
+  Drop | warm core                           n=2352   max=1.245 median=0.807
+  Drop | warm edge                           n=2352   max=1.245 median=0.807
+  Focus ring                                 n=114    max=1.663 median=0.9176
+  Focus ring.001                             n=30     max=0.8287 median=0.4446
+  Focus ring.002                             n=16     max=0.99 median=0.5
+  Focus ring.003                             n=16     max=0.99 median=0.5
+  Glaze | speedboat                          n=14     max=0.184 median=0.06379
+  Ink | SPEEDBOAT                            n=28     max=0.184 median=0.06379
+  Porcelain pin                              n=1374   max=2.284 median=2.028
+  Principal measure                          n=1076   max=1.264 median=0.541
+  Rim | speedboat                            n=14     max=0.184 median=0.06379
+  Scale notch                                n=320    max=1.378 median=0.5132
+  Spindle | inlay                            n=29     max=0.01344 median=0.00825
+  Time notch                                 n=320    max=0.9986 median=0.5132
+
+-- shaft/head error components (max / median over fails carrying it)
+  boat-shaft-geometry    drawn_fraction_vs_v6     n=8275   max=0.5589 median=0.1027
+  boat-shaft-geometry    shaft_axis               n=4331   max=0.7827 median=0.04133
+  boat-shaft-geometry    shaft_cross              n=2216   max=0.9939 median=0.1647
+  head-geometry          head_axis                n=4331   max=0.7827 median=0.04133
+  head-geometry          pop_vs_v6                n=4561   max=0.9946 median=0.271
+
+-- presence direction by family
+  Arrowhead                                  {'ref False gen True': 565}
+  B007 | LANGUAGE MODELS                     {'ref False gen True': 680}
+  B035 | Copper line                         {'ref True gen False': 29}
+  B037 | Brass stud                          {'ref True gen False': 67}
+  B037 | Parallel to history                 {'ref True gen False': 1474}
+  B037 | Parallel to size                    {'ref True gen False': 938}
+  B037 | Pivot                               {'ref True gen False': 67}
+  B037 | Radial light                        {'ref True gen False': 51, 'ref False gen True': 51}
+  Drop | warm core                           {'ref True gen False': 1407}
+  Drop | warm edge                           {'ref True gen False': 1407}
+  Focus ring                                 {'ref True gen False': 213, 'ref False gen True': 79}
+  Focus ring.001                             {'ref False gen True': 23, 'ref True gen False': 23}
+  Focus ring.002                             {'ref True gen False': 67}
+  Focus ring.003                             {'ref True gen False': 67}
+  Leader thread | carrack                    {'ref False gen True': 1}
+  Leader thread | houseboat                  {'ref True gen False': 29}
+  Porcelain pin                              {'ref True gen False': 67}
+  Principal measure                          {'ref True gen False': 134}
+  Right angle                                {'ref True gen False': 150}
+  Right angle.001                            {'ref True gen False': 50}
+  Shaft | cutter                             {'ref False gen True': 565}
+
+-- look-channel detail frame counts by family
+  Map                                        channels=102 frames_each min=262 max=637 first_f=[1, 2]
+  Speed grid                                 channels=66 frames_each min=67 max=124 first_f=[131, 154, 162, 440, 448]
+
+-- look-channel-missing by material family
+  Map                                        150
+     eg gen True ref False
+
+-- drawn runs 1-680 (v3 | GEN-new)
+  Filament | speedboat                           v3 1-680                        gen absent-from-dump
+  Filament | houseboat                           v3 1-680                        gen absent-from-dump
+  Filament | galleon                             v3 604-680                      gen absent-from-dump
+  Leader thread | houseboat                      v3 1-680                        gen 1-17
+  Leader thread | carrack                        v3 1-16                         gen 1-17
+  B035 | Copper line                             v3 1-680                        gen 1-17
+  Right angle                                    v3 1-680                        gen 1-680
+  Right angle.001                                v3 1-680                        gen 1-680
+  B047 | Right angle                             v3 1-680                        gen 1-680
+  Shaft | cutter                                 v3 1-680                        gen 1-680
+  Arrowhead.015                                  v3 1-680                        gen absent-from-dump
+  Arrowhead | cutter                             v3 absent-from-dump             gen 1-680
+  B007 | LANGUAGE MODELS                         v3 1-680                        gen 1-680
+  B007 | LANGUAGE MODELS#2                       v3 1-680                        gen 1-680
+  Tag | SPEED                                    v3 1-680                        gen 84-514
+  Origin grid | Grid • size and history | axes   v3 absent-from-dump             gen 1-680
+  Major axis                                     v3 1-680                        gen absent-from-dump
+  Porcelain pin.090                              v3 1-680                        gen 1-680
+  Porcelain pin.091                              v3 1-680                        gen 1-680
+  Scale notch                                    v3 1-680                        gen 1-93
+
+-- world pos GEN-new vs v3
+  Principal measure            f100  gen [ 0.   -0.    0.12] v3 [ 0.706 -0.     0.12 ] diff [-0.706  0.     0.   ]
+  Principal measure            f200  gen [ 1.    -0.     0.143] v3 [ 1.    -0.     1.384] diff [ 0.     0.    -1.241]
+  Principal measure            f400  gen [ 1.    -0.     1.384] v3 [ 1.    -0.     1.384] diff [0. 0. 0.]
+  Principal measure            f680  gen [ 0.36  -0.     1.384] v3 [ 0.36  -0.     1.384] diff [0. 0. 0.]
+  B037 | Parallel to size      f100  gen [0.   0.   0.12] v3 [0.    0.892 0.12 ] diff [ 0.    -0.892  0.   ]
+  B037 | Parallel to size      f200  gen [0.    1.    0.143] v3 [0.    1.    1.384] diff [ 0.     0.    -1.241]
+  B037 | Parallel to size      f400  gen [0.    1.    1.384] v3 [0.    1.    1.384] diff [0. 0. 0.]
+  B037 | Parallel to size      f680  gen [0.    0.48  1.384] v3 [0.    0.48  1.384] diff [0. 0. 0.]
+  Porcelain pin.090            f100  gen [0.99  0.139 0.119] v3 [0.99  0.139 0.115] diff [0.    0.    0.004]
+  Porcelain pin.090            f200  gen [0.99  0.139 0.119] v3 [0.99  0.139 1.379] diff [ 0.    0.   -1.26]
+  Porcelain pin.090            f400  gen [0.99  0.139 0.119] v3 [0.99  0.139 2.403] diff [ 0.     0.    -2.284]
+  Porcelain pin.090            f680  gen [0.99  0.139 0.119] v3 [0.99  0.139 2.403] diff [ 0.     0.    -2.284]
+  Porcelain pin.091            f100  gen [0.99  0.139 0.12 ] v3 [0.99  0.139 0.116] diff [0.    0.    0.004]
+  Porcelain pin.091            f200  gen [0.99  0.139 0.12 ] v3 [0.99  0.139 1.38 ] diff [ 0.    0.   -1.26]
+  Porcelain pin.091            f400  gen [0.99  0.139 0.12 ] v3 [0.99  0.139 2.404] diff [ 0.     0.    -2.284]
+  Porcelain pin.091            f680  gen [0.99  0.139 0.12 ] v3 [0.99  0.139 2.404] diff [ 0.     0.    -2.284]
+  Drop | warm core             f100  gen [0.    0.    0.108] v3 [0.    0.    0.108] diff [0. 0. 0.]
+  Drop | warm core             f200  gen [0.    0.004 0.108] v3 [0.    1.245 0.122] diff [ 0.    -1.241 -0.014]
+  Drop | warm core             f400  gen [0.    2.269 0.134] v3 [0.    2.269 0.134] diff [0. 0. 0.]
+  Drop | warm core             f680  gen [0.    0.    0.108] v3 [0.    0.    0.108] diff [0. 0. 0.]
+  Scale notch                  f100  gen [0.    1.    0.097] v3 [0.    0.    0.086] diff [0.    1.    0.011]
+  Scale notch                  f200  gen [0.    1.    0.097] v3 [0.    0.    0.086] diff [0.    1.    0.011]
+  Scale notch                  f400  gen [0.    1.    0.097] v3 [0.    0.    0.086] diff [0.    1.    0.011]
+  Scale notch                  f680  gen [0.    1.    0.097] v3 [0.    0.    0.086] diff [0.    1.    0.011]

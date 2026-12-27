@@ -1,0 +1,51 @@
+unit frames 1962 beats 13
+B036 allotted 142 share 7.24% words 11 speech_f 79.2 pause_f 62.8 onset_off 11.4 end_margin 51.4 PASS
+B037 allotted 195 share 9.94% words 17 speech_f 168.9 pause_f 26.1 onset_off 2.9 end_margin 23.2 PASS
+B038 allotted 197 share 10.04% words 18 speech_f 172.2 pause_f 24.8 onset_off 2.3 end_margin 22.5 PASS
+B039 allotted 157 share 8.0% words 15 speech_f 106.8 pause_f 50.2 onset_off 3.0 end_margin 47.2 PASS
+B040 allotted 83 share 4.23% words 8 speech_f 48.9 pause_f 34.1 onset_off 2.3 end_margin 31.8 PASS
+B041 allotted 124 share 6.32% words 9 speech_f 76.5 pause_f 47.5 onset_off 3.0 end_margin 44.5 PASS
+B042 allotted 81 share 4.13% words 7 speech_f 49.8 pause_f 31.2 onset_off 2.6 end_margin 28.6 PASS
+B043 allotted 193 share 9.84% words 19 speech_f 167.7 pause_f 25.3 onset_off 2.3 end_margin 23.0 PASS
+B044 allotted 151 share 7.7% words 15 speech_f 99.6 pause_f 51.4 onset_off 2.2 end_margin 49.2 PASS
+B045 allotted 197 share 10.04% words 19 speech_f 161.4 pause_f 35.6 onset_off 2.1 end_margin 33.5 PASS
+B046 allotted 118 share 6.01% words 13 speech_f 92.7 pause_f 25.3 onset_off 2.5 end_margin 22.8 PASS
+B047 allotted 208 share 10.6% words 17 speech_f 170.1 pause_f 37.9 onset_off 3.0 end_margin 34.9 PASS
+B048 allotted 116 share 5.91% words 12 speech_f 90.3 pause_f 25.7 onset_off 2.6 end_margin 23.1 PASS
+beat verdicts {'PASS': 13}
+allotted sum 1962 speech_f sum 1484.1 pause_f sum 477.9 words sum 180
+share_pct sum 100.0 largest beat B047 208 smallest beat B042 81
+pause-heavy beats (pause_f > speech_f) 0 []
+census beats source_count 15 judged_count 13 named_unjudged_count 2 near-miss ['B035.1', 'B036']
+events total 956 kinds {'camera-segment': 2, 'entrance': 446, 'exit': 508} when {'pause': 325, 'speech': 631}
+events camera-segment 2 speech 0 pause 2
+events entrance 446 speech 338 pause 108
+events exit 508 speech 293 pause 215
+beat-events B036 total 259 entrance 119 exit 139 camera 1 speech 124 pause 135
+beat-events B037 total 30 entrance 18 exit 12 camera 0 speech 30 pause 0
+beat-events B038 total 94 entrance 7 exit 87 camera 0 speech 10 pause 84
+beat-events B039 total 248 entrance 175 exit 73 camera 0 speech 235 pause 13
+beat-events B040 total 23 entrance 7 exit 16 camera 0 speech 23 pause 0
+beat-events B041 total 4 entrance 0 exit 4 camera 0 speech 4 pause 0
+beat-events B042 total 0 entrance 0 exit 0 camera 0 speech 0 pause 0
+beat-events B043 total 22 entrance 13 exit 9 camera 0 speech 22 pause 0
+beat-events B044 total 40 entrance 34 exit 6 camera 0 speech 14 pause 26
+beat-events B045 total 49 entrance 30 exit 19 camera 0 speech 42 pause 7
+beat-events B046 total 14 entrance 12 exit 2 camera 0 speech 9 pause 5
+beat-events B047 total 126 entrance 29 exit 96 camera 1 speech 81 pause 45
+beat-events B048 total 47 entrance 2 exit 45 camera 0 speech 37 pause 10
+events outside beats 0
+census events source_count 956 judged_count 956 named_unjudged_count 0
+named B036 | Speed axis beat B036 word pointing first 58 settle 58 word_onset 58 word_end 67 first_off 0 settle_off 0 LANDS-ON-WORD
+named B037 | Parallel to size beat B037 word grid first 77 settle 77 word_onset 157 word_end 164 first_off -80 settle_off -80 LANDS-BEFORE-WORD
+named B037 | Lift houseboat beat B037 word houseboat first 270 settle 284 word_onset 277 word_end 294 first_off -7 settle_off 7 LANDS-ON-WORD
+named Photo | rim beat B040 word picture first 708 settle 718 word_onset 708 word_end 717 first_off 0 settle_off 10 LATE-FINISH
+named Fleet | Cutter beat B043 word cutter first 983 settle 991 word_onset 991 word_end 1000 first_off -8 settle_off 0 LANDS-ON-WORD
+named B045 | Highlight beat B045 word size first 1347 settle 1361 word_onset 1363 word_end 1371 first_off -16 settle_off -2 LANDS-BEFORE-WORD
+named B045 | Highlight.001 beat B045 word history first 1404 settle 1418 word_onset 1420 word_end 1443 first_off -16 settle_off -2 LANDS-BEFORE-WORD
+named B045 | Highlight.002 beat B045 word speed first 1453 settle 1467 word_onset 1469 word_end 1477 first_off -16 settle_off -2 LANDS-BEFORE-WORD
+named B046 | FOURTH underline beat B046 word fourth first 1531 settle 1537 word_onset 1599 word_end 1606 first_off -68 settle_off -62 LANDS-BEFORE-WORD
+named Trial | Segment.006 beat B047 word arrow first 1643 settle 1655 word_onset 1657 word_end 1666 first_off -14 settle_off -2 LANDS-BEFORE-WORD
+named B048 | Phosphor beat B048 word computer first 1865 settle 1865 word_onset 1877 word_end 1902 first_off -12 settle_off -12 LANDS-BEFORE-WORD
+named verdicts {'LANDS-BEFORE-WORD': 7, 'LANDS-ON-WORD': 3, 'LATE-FINISH': 1} named rows 11
+beats.csv rows 13 events.csv rows 956 named.csv rows 11

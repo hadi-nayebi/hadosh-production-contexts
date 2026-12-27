@@ -1,0 +1,62 @@
+constants clip 0.999 dc_max 0.002 ratio_min_db 12.0 headroom_min_db 0.5 low_db -55.0 sr 48000 spf 1600
+beat B036 f1 speech_s 2.64 voice_rms_db -17.19 music_rms_db -38.84 ratio_db 21.65 pause_s 1.71 pause_music_rms_db -45.46 pause_voice_rms_db -59.66 PASS
+beat B037 f143 speech_s 5.63 voice_rms_db -17.18 music_rms_db -41.82 ratio_db 24.63 pause_s 0.77 pause_music_rms_db -40.32 pause_voice_rms_db -57.87 PASS
+beat B038 f338 speech_s 5.74 voice_rms_db -17.36 music_rms_db -40.81 ratio_db 23.45 pause_s 0.75 pause_music_rms_db -41.24 pause_voice_rms_db -55.97 PASS
+beat B039 f535 speech_s 3.56 voice_rms_db -16.71 music_rms_db -37.46 ratio_db 20.75 pause_s 1.57 pause_music_rms_db -40.06 pause_voice_rms_db -55.90 PASS
+beat B040 f692 speech_s 1.63 voice_rms_db -17.53 music_rms_db -40.01 ratio_db 22.48 pause_s 1.06 pause_music_rms_db -40.27 pause_voice_rms_db -59.14 PASS
+beat B041 f775 speech_s 2.55 voice_rms_db -16.94 music_rms_db -37.35 ratio_db 20.41 pause_s 1.48 pause_music_rms_db -41.29 pause_voice_rms_db -58.41 PASS
+beat B042 f899 speech_s 1.66 voice_rms_db -17.04 music_rms_db -41.74 ratio_db 24.70 pause_s 0.95 pause_music_rms_db -44.87 pause_voice_rms_db -51.70 PASS
+beat B043 f980 speech_s 5.59 voice_rms_db -17.09 music_rms_db -40.79 ratio_db 23.70 pause_s 0.77 pause_music_rms_db -39.80 pause_voice_rms_db -62.91 PASS
+beat B044 f1173 speech_s 3.32 voice_rms_db -17.17 music_rms_db -37.88 ratio_db 20.71 pause_s 1.64 pause_music_rms_db -40.53 pause_voice_rms_db -56.02 PASS
+beat B045 f1324 speech_s 5.38 voice_rms_db -17.43 music_rms_db -44.43 ratio_db 27.01 pause_s 1.12 pause_music_rms_db -47.01 pause_voice_rms_db -53.66 PASS
+beat B046 f1521 speech_s 3.09 voice_rms_db -17.14 music_rms_db -42.84 ratio_db 25.70 pause_s 0.76 pause_music_rms_db -42.79 pause_voice_rms_db -57.80 PASS
+beat B047 f1639 speech_s 5.67 voice_rms_db -17.40 music_rms_db -44.02 ratio_db 26.62 pause_s 1.16 pause_music_rms_db -49.56 pause_voice_rms_db -62.73 PASS
+beat B048 f1847 speech_s 3.01 voice_rms_db -17.24 music_rms_db -46.14 ratio_db 28.90 pause_s 0.77 pause_music_rms_db -42.49 pause_voice_rms_db -55.40 PASS
+beats 13 verdicts {'PASS': 13} ratio_db min 20.41 median 23.70 max 28.90
+U3-REF beats 17 verdicts {'PASS': 17} ratio_db min 19.63 median 24.71 max 28.62
+U3-REF voice_rms_db median -16.99 music_rms_db median -42.94
+U4 voice_rms_db median -17.18 music_rms_db median -40.81
+U4 pause_music_rms_db median -41.29 pause_voice_rms_db median -57.80 voice_rms_db range -17.53..-16.71
+U3-REF pause_music_rms_db median -43.44 pause_voice_rms_db median -58.49 voice_rms_db range -18.58..-16.46
+bed gen-voice          samples 3139200 peak 0.7758 peak_db -2.21 headroom_db 2.21 clipped 0 rms_db -18.41 dc_max 0.000284 chan_rms_db -18.41 -18.41 verdict PASS
+bed gen-effects        samples 3139200 peak 0.3056 peak_db -10.30 headroom_db 10.30 clipped 0 rms_db -59.16 dc_max 0.000001 chan_rms_db -57.82 -61.12 verdict PASS
+bed gen-music          samples 3139200 peak 0.0777 peak_db -22.19 headroom_db 22.19 clipped 0 rms_db -40.97 dc_max 0.000002 chan_rms_db -40.89 -41.06 verdict PASS
+bed gen-mix-predicted  samples 3139200 peak 0.8248 peak_db -1.67 headroom_db 1.67 clipped 0 rms_db -18.39 dc_max 0.000283 chan_rms_db -18.39 -18.39 verdict PASS
+bed ref-mix            samples 6534400 peak 0.8092 peak_db -1.84 headroom_db 1.84 clipped 0 rms_db -17.99 dc_max 0.000325 chan_rms_db -17.99 -17.99 verdict PASS
+bed ref-music          samples 6534400 peak 0.0772 peak_db -22.25 headroom_db 22.25 clipped 0 rms_db -41.79 dc_max 0.000006 chan_rms_db -41.73 -41.86 verdict PASS
+bed join-u5-music      samples 4952000 peak 0.0772 peak_db -22.25 headroom_db 22.25 clipped 0 rms_db -41.26 dc_max 0.000008 chan_rms_db -41.18 -41.33 verdict PASS
+effects segment samples 1115243..1157110 frames 698.03..724.19 rms_db -40.41 voice_rms_db -18.09 music_rms_db -39.60
+gen-music segments 130 seg_rms_db min -51.64 median -42.03 low_stretches 0 []
+ref-music segments 272 seg_rms_db min -56.23 median -42.60 low_stretches 3 [(13.5, 14.0), (20.5, 21.0), (27.5, 28.0)]
+voice quiet_hops 2059 of 6540 longest_quiet_s 1.71 at_s 3.10 quiet_runs 96
+join 3->4 tail_0.5s_db -45.10 head_0.5s_db -44.73 tail_0.1s_db -45.50 head_0.1s_db -45.40 join_step 0.000564 typical_step 0.000332
+join 4->5 tail_0.5s_db -41.07 head_0.5s_db -43.32 tail_0.1s_db -42.93 head_0.1s_db -42.50 join_step 0.000244 typical_step 0.000256
+u5 head 100ms rms_db profile -42.50 -43.23 -44.25 -45.26 -42.11 -43.48 -44.16 -41.21 -42.07 -42.07 min -45.26
+u4 head 100ms rms_db profile -45.40 -45.27 -44.49 -44.98 -43.74 -45.31 -44.94 -45.46 -45.51 -44.25 min -45.51
+file clean-music/units/pre-rollout/u4-clean-bed.wav do-not-use
+file clean-music/units/pre-rollout/u5-clean-bed.wav do-not-use
+file clean-music/units/pre-rollout/u6-clean-bed.wav do-not-use
+file clean-music/units/shutter-x0346.wav do-not-use
+file clean-music/units/u3-clean-bed.wav ref-join-music
+file clean-music/units/u4-clean-bed.wav gen-music
+file clean-music/units/u4-effects.wav do-not-use
+file clean-music/units/u5-clean-bed.wav join-music
+file clean-music/units/u6-clean-bed.wav do-not-use
+file unit3-build/audio/u3-c1-slice.wav do-not-use
+file unit3-build/audio/u3-gen-music-bed.wav ref-music-copy
+file unit3-build/audio/u3-gen.wav ref-mix
+file unit3-build/audio/units-01-03-joined.wav do-not-use
+file unit3-build/audio/units-01-03c1-joined.wav do-not-use
+file unit3-build/audio/units-01-03c1c2-joined.wav do-not-use
+file unit3-build/audio/units-01-03c1c2c3-joined.wav do-not-use
+file unit3-build/audio/units-01-03c1c2c3c4-joined.wav do-not-use
+file unit3-build/audio/units-01-03c1c2c3c4c5-joined.wav do-not-use
+file unit4-ravi-v2/work/audio/u4-v1-effects-reviewfix.wav do-not-use
+file unit4-ravi-v2/work/audio/u4-v1-music-bed.wav do-not-use
+file unit4-ravi-v2/work/audio/u4-v1-reviewfix.wav other
+file unit4-ravi-v2/work/audio/u4-v1.wav other
+file unit4-ravi-v2/work/audio/u4-v2-effects.wav gen-effects
+file unit4-ravi-v2/work/audio/u4-v2-mix.wav do-not-use
+file unit4-ravi-v2/work/audio/u4-v2-voice-effects.wav do-not-use
+file unit4-ravi-v2/work/audio/u4-v2-voice.wav gen-voice
+census files source_count 26 judged_count 7 named_unjudged_count 19 roles {'do-not-use': 17, 'ref-join-music': 1, 'gen-music': 1, 'join-music': 1, 'ref-music-copy': 1, 'ref-mix': 1, 'other': 2, 'gen-effects': 1, 'gen-voice': 1}

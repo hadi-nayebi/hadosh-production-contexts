@@ -1,0 +1,34 @@
+plant entrance finishes after naming word: role event verdict LATE-FINISH want LATE-FINISH OK
+plant entrance lands on naming word: role event verdict LANDS-ON-WORD want LANDS-ON-WORD OK
+plant entrance settled long before word: role event verdict LANDS-BEFORE-WORD want LANDS-BEFORE-WORD OK
+plant named NaN settle: role event verdict NONFINITE want NONFINITE OK
+plant named bool settle: role event verdict NONFINITE want NONFINITE OK
+plant named settle before first: role event verdict NONFINITE want NONFINITE OK
+plant beat speech overruns: role beat verdict SPEECH-OVERRUN want SPEECH-OVERRUN OK
+plant beat speech early: role beat verdict SPEECH-OVERRUN want SPEECH-OVERRUN OK
+plant beat silent: role beat verdict NO-SPEECH want NO-SPEECH OK
+plant beat NaN margin: role beat verdict NONFINITE want NONFINITE OK
+plant beat control: role beat verdict PASS want PASS OK
+plant lowercase beat id: role near-miss verdict near-miss want near-miss OK
+plant duplicate unit3 beat: role near-miss verdict near-miss want near-miss OK
+plant synonym event kind: role near-miss verdict near-miss want near-miss OK
+plant synonym camera kind: role near-miss verdict near-miss want near-miss OK
+U3-REF beats 17 verdicts {'PASS': 17} allotted min 31 max 385 end_margin min 5.2
+U3-REF B021 allotted 193 onset_off 7.2 end_margin 14.8 PASS
+U3-REF B022 allotted 240 onset_off 10.2 end_margin 40.8 PASS
+U3-REF B023 allotted 229 onset_off 9.0 end_margin 26.2 PASS
+U3-REF B024 allotted 202 onset_off 9.9 end_margin 46.9 PASS
+U3-REF B025 allotted 230 onset_off 3.0 end_margin 24.8 PASS
+U3-REF B026 allotted 239 onset_off 2.4 end_margin 53.3 PASS
+U3-REF B027 allotted 334 onset_off 2.7 end_margin 35.5 PASS
+U3-REF B028 allotted 230 onset_off 10.5 end_margin 46.4 PASS
+U3-REF B029 allotted 289 onset_off 9.6 end_margin 37.6 PASS
+U3-REF B030 allotted 296 onset_off 3.0 end_margin 11.3 PASS
+U3-REF B031 allotted 95 onset_off 9.3 end_margin 33.2 PASS
+U3-REF B032 allotted 383 onset_off 2.7 end_margin 34.4 PASS
+U3-REF B033 allotted 271 onset_off 2.7 end_margin 42.7 PASS
+U3-REF B034 allotted 244 onset_off 9.0 end_margin 46.6 PASS
+U3-REF B035 allotted 385 onset_off 2.4 end_margin 45.4 PASS
+U3-REF B035.1 allotted 193 onset_off 3.3 end_margin 46.9 PASS
+U3-REF B036 allotted 31 onset_off 2.1 end_margin 5.2 PASS
+KNOWN-BAD PASS

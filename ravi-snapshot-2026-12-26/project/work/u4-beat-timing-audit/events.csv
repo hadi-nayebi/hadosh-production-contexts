@@ -1,0 +1,957 @@
+kind,role,object,frame,end_frame,beat,when
+camera-segment,event,Camera | Wide → Tray,3,96,B036,pause
+exit,event,B035 | Speedboat coordinates,8,,B036,pause
+exit,event,Coordinates | 2,8,,B036,pause
+exit,event,Coordinates | 6,8,,B036,pause
+exit,event,Coordinates | ink,8,,B036,pause
+exit,event,"Ink | ,.001",8,,B036,pause
+exit,event,"Ink | ,.001#2",8,,B036,pause
+exit,event,Ink | 2,8,,B036,pause
+exit,event,Ink | 2#2,8,,B036,pause
+exit,event,Ink | 6,8,,B036,pause
+exit,event,Ink | 6#2,8,,B036,pause
+exit,event,Ink | [.001,8,,B036,pause
+exit,event,Ink | [.001#2,8,,B036,pause
+exit,event,Ink | ].001,8,,B036,pause
+exit,event,Ink | ].001#2,8,,B036,pause
+entrance,event,B036 | Speedboat coordinates,9,,B036,pause
+entrance,event,Coordinates | ink.001,9,,B036,pause
+entrance,event,"Ink | ,",9,,B036,pause
+entrance,event,"Ink | ,#2",9,,B036,pause
+entrance,event,Ink | 2.001,9,,B036,pause
+entrance,event,Ink | 2.001#2,9,,B036,pause
+entrance,event,Ink | 6.001,9,,B036,pause
+entrance,event,Ink | 6.001#2,9,,B036,pause
+entrance,event,Ink | [,9,,B036,pause
+entrance,event,Ink | [#2,9,,B036,pause
+entrance,event,Ink | ],9,,B036,pause
+entrance,event,Ink | ]#2,9,,B036,pause
+exit,event,Glaze | canoe,16,,B036,speech
+exit,event,Glaze | carrack,16,,B036,speech
+exit,event,Glaze | coracle,16,,B036,speech
+exit,event,Glaze | galleon,16,,B036,speech
+exit,event,Glaze | hovercraft,16,,B036,speech
+exit,event,Glaze | kayak,16,,B036,speech
+exit,event,Glaze | longship,16,,B036,speech
+exit,event,Glaze | runabout,16,,B036,speech
+exit,event,Glaze | trireme,16,,B036,speech
+exit,event,Glaze | yacht,16,,B036,speech
+exit,event,Ink | CANOE.001,16,,B036,speech
+exit,event,Ink | CANOE.001#2,16,,B036,speech
+exit,event,Ink | CARRACK,16,,B036,speech
+exit,event,Ink | CARRACK#2,16,,B036,speech
+exit,event,Ink | CORACLE,16,,B036,speech
+exit,event,Ink | CORACLE#2,16,,B036,speech
+exit,event,Ink | GALLEON.001,16,,B036,speech
+exit,event,Ink | GALLEON.001#2,16,,B036,speech
+exit,event,Ink | HOVERCRAFT,16,,B036,speech
+exit,event,Ink | HOVERCRAFT#2,16,,B036,speech
+exit,event,Ink | KAYAK.001,16,,B036,speech
+exit,event,Ink | KAYAK.001#2,16,,B036,speech
+exit,event,Ink | LONGSHIP,16,,B036,speech
+exit,event,Ink | LONGSHIP#2,16,,B036,speech
+exit,event,Ink | RUNABOUT.001,16,,B036,speech
+exit,event,Ink | RUNABOUT.001#2,16,,B036,speech
+exit,event,Ink | TRIREME,16,,B036,speech
+exit,event,Ink | TRIREME#2,16,,B036,speech
+exit,event,Ink | YACHT.001,16,,B036,speech
+exit,event,Ink | YACHT.001#2,16,,B036,speech
+exit,event,Leader thread | carrack,16,,B036,speech
+exit,event,Leader | carrack,16,,B036,speech
+exit,event,Rim | canoe,16,,B036,speech
+exit,event,Rim | carrack,16,,B036,speech
+exit,event,Rim | coracle,16,,B036,speech
+exit,event,Rim | galleon,16,,B036,speech
+exit,event,Rim | hovercraft,16,,B036,speech
+exit,event,Rim | kayak,16,,B036,speech
+exit,event,Rim | longship,16,,B036,speech
+exit,event,Rim | runabout,16,,B036,speech
+exit,event,Rim | trireme,16,,B036,speech
+exit,event,Rim | yacht,16,,B036,speech
+exit,event,Word | canoe,16,,B036,speech
+exit,event,Word | carrack,16,,B036,speech
+exit,event,Word | coracle,16,,B036,speech
+exit,event,Word | galleon,16,,B036,speech
+exit,event,Word | hovercraft,16,,B036,speech
+exit,event,Word | kayak,16,,B036,speech
+exit,event,Word | longship,16,,B036,speech
+exit,event,Word | runabout,16,,B036,speech
+exit,event,Word | trireme,16,,B036,speech
+exit,event,Word | yacht,16,,B036,speech
+entrance,event,"Ink | ,.002",20,,B036,speech
+entrance,event,"Ink | ,.002#2",20,,B036,speech
+entrance,event,Ink | 0,20,,B036,speech
+entrance,event,Ink | 0#2,20,,B036,speech
+entrance,event,"Third slot | ,",20,,B036,speech
+entrance,event,Third slot | 0,20,,B036,speech
+exit,event,Ink | smaller,32,,B036,speech
+exit,event,Ink | smaller#2,32,,B036,speech
+exit,event,EARLIER | enamel,36,,B036,speech
+exit,event,Ink | EARLIER,36,,B036,speech
+exit,event,Ink | EARLIER#2,36,,B036,speech
+exit,event,Ink | RECENT,36,,B036,speech
+exit,event,Ink | RECENT#2,36,,B036,speech
+exit,event,Ink | SIZE,36,,B036,speech
+exit,event,Ink | SIZE#2,36,,B036,speech
+exit,event,RECENT | enamel,36,,B036,speech
+exit,event,SIZE | enamel,36,,B036,speech
+exit,event,Tag | EARLIER,36,,B036,speech
+exit,event,Tag | RECENT,36,,B036,speech
+exit,event,Tag | SIZE,36,,B036,speech
+exit,event,B035 | Copper line,46,,B036,speech
+exit,event,B035 | Tether,46,,B036,speech
+exit,event,Leader thread | houseboat,46,,B036,speech
+exit,event,Leader | houseboat,46,,B036,speech
+entrance,event,Arrowhead,58,,B036,speech
+entrance,event,B036 | Speed axis,58,,B036,speech
+entrance,event,Spindle | inlay,58,,B036,speech
+entrance,event,B037 | History,76,,B036,speech
+entrance,event,B037 | Size,76,,B036,speech
+entrance,event,Principal measure,76,,B036,speech
+entrance,event,Principal measure.001,76,,B036,speech
+entrance,event,B037 | Parallel to history,77,,B036,speech
+entrance,event,B037 | Parallel to history.001,77,,B036,speech
+entrance,event,B037 | Parallel to size,77,,B036,speech
+entrance,event,B037 | Parallel to size.001,77,,B036,speech
+entrance,event,B037 | Brass stud,79,,B036,speech
+entrance,event,B037 | Fulcrum,79,,B036,speech
+entrance,event,B037 | Parallel to history.002,79,,B036,speech
+entrance,event,B037 | Parallel to history.003,79,,B036,speech
+entrance,event,B037 | Pivot,79,,B036,speech
+entrance,event,B037 | Parallel to size.002,80,,B036,speech
+entrance,event,B037 | Parallel to size.003,80,,B036,speech
+entrance,event,B037 | Parallel to history.004,82,,B036,speech
+entrance,event,B037 | Parallel to history.005,82,,B036,speech
+entrance,event,B037 | Parallel to size.004,82,,B036,speech
+entrance,event,B037 | Parallel to size.005,82,,B036,speech
+entrance,event,B036 | Brass keyline,84,,B036,speech
+entrance,event,B036 | Speed heading,84,,B036,speech
+entrance,event,B037 | Parallel to history.006,84,,B036,speech
+entrance,event,B037 | Parallel to history.007,84,,B036,speech
+entrance,event,B037 | Parallel to size.006,84,,B036,speech
+entrance,event,B037 | Parallel to size.007,84,,B036,speech
+entrance,event,Ink | SPEED,84,,B036,speech
+entrance,event,Ink | SPEED#2,84,,B036,speech
+entrance,event,SPEED | enamel,84,,B036,speech
+entrance,event,Tag | SPEED,84,,B036,speech
+entrance,event,B037 | Parallel to history.008,86,,B036,speech
+entrance,event,B037 | Parallel to history.009,86,,B036,speech
+entrance,event,B037 | Parallel to size.008,87,,B036,speech
+entrance,event,B037 | Parallel to size.009,87,,B036,speech
+entrance,event,B037 | Parallel to history.010,88,,B036,speech
+entrance,event,B037 | Parallel to history.011,88,,B036,speech
+entrance,event,B037 | Parallel to size.010,89,,B036,speech
+entrance,event,B037 | Parallel to size.011,89,,B036,speech
+entrance,event,B037 | Parallel to history.012,91,,B036,speech
+entrance,event,B037 | Parallel to history.013,91,,B036,speech
+entrance,event,B037 | Parallel to size.012,91,,B036,speech
+entrance,event,B037 | Parallel to size.013,91,,B036,speech
+exit,event,B027 | Compass cap,91,,B036,speech
+exit,event,Porcelain pin.059,91,,B036,speech
+exit,event,Porcelain pin.060,91,,B036,speech
+exit,event,Porcelain pin.061,91,,B036,speech
+entrance,event,B037 | Parallel to history.014,93,,B036,pause
+entrance,event,B037 | Parallel to history.015,93,,B036,pause
+exit,event,Grid • divisions,93,,B036,pause
+exit,event,Grid • size and history,93,,B036,pause
+exit,event,History axis,93,,B036,pause
+exit,event,History division,93,,B036,pause
+exit,event,History division.001,93,,B036,pause
+exit,event,History division.002,93,,B036,pause
+exit,event,History division.003,93,,B036,pause
+exit,event,History division.004,93,,B036,pause
+exit,event,History division.005,93,,B036,pause
+exit,event,History division.006,93,,B036,pause
+exit,event,History division.007,93,,B036,pause
+exit,event,History division.008,93,,B036,pause
+exit,event,History division.009,93,,B036,pause
+exit,event,Major axis,93,,B036,pause
+exit,event,Major axis.001,93,,B036,pause
+exit,event,Origin,93,,B036,pause
+exit,event,Porcelain pin.032,93,,B036,pause
+exit,event,Porcelain pin.033,93,,B036,pause
+exit,event,Scale notch,93,,B036,pause
+exit,event,Scale notch.001,93,,B036,pause
+exit,event,Scale notch.002,93,,B036,pause
+exit,event,Scale notch.003,93,,B036,pause
+exit,event,Scale notch.004,93,,B036,pause
+exit,event,Scale notch.005,93,,B036,pause
+exit,event,Scale notch.006,93,,B036,pause
+exit,event,Scale notch.007,93,,B036,pause
+exit,event,Size axis,93,,B036,pause
+exit,event,Size division,93,,B036,pause
+exit,event,Size division.001,93,,B036,pause
+exit,event,Size division.002,93,,B036,pause
+exit,event,Size division.003,93,,B036,pause
+exit,event,Size division.004,93,,B036,pause
+exit,event,Size division.005,93,,B036,pause
+exit,event,Size division.006,93,,B036,pause
+exit,event,Size division.007,93,,B036,pause
+exit,event,Size division.008,93,,B036,pause
+exit,event,Size division.009,93,,B036,pause
+exit,event,Size division.010,93,,B036,pause
+exit,event,Size division.011,93,,B036,pause
+exit,event,Size division.012,93,,B036,pause
+exit,event,Size division.013,93,,B036,pause
+exit,event,Size division.014,93,,B036,pause
+exit,event,Size division.015,93,,B036,pause
+exit,event,Time notch,93,,B036,pause
+exit,event,Time notch.001,93,,B036,pause
+exit,event,Time notch.002,93,,B036,pause
+exit,event,Time notch.003,93,,B036,pause
+exit,event,Time notch.004,93,,B036,pause
+exit,event,Time notch.005,93,,B036,pause
+exit,event,Time notch.006,93,,B036,pause
+exit,event,Time notch.007,93,,B036,pause
+entrance,event,B037 | Parallel to history.016,95,,B036,pause
+entrance,event,B037 | Parallel to history.017,95,,B036,pause
+entrance,event,B037 | Parallel to history.018,97,,B036,pause
+entrance,event,B037 | Parallel to history.019,97,,B036,pause
+entrance,event,B038 | Size and history stay fixed,98,,B036,pause
+entrance,event,Focus ring.002,98,,B036,pause
+entrance,event,Focus ring.002#2,98,,B036,pause
+entrance,event,Focus ring.003,98,,B036,pause
+entrance,event,Focus ring.003#2,98,,B036,pause
+entrance,event,Porcelain pin.002,98,,B036,pause
+entrance,event,B037 | Parallel to history.020,100,,B036,pause
+entrance,event,B037 | Parallel to history.021,100,,B036,pause
+entrance,event,B038 | Plumb line,128,,B036,pause
+entrance,event,Drop | warm core,128,,B036,pause
+entrance,event,Drop | warm core.001,128,,B036,pause
+entrance,event,Drop | warm core.002,128,,B036,pause
+entrance,event,Drop | warm core.003,128,,B036,pause
+entrance,event,Drop | warm core.004,128,,B036,pause
+entrance,event,Drop | warm core.005,128,,B036,pause
+entrance,event,Drop | warm core.006,128,,B036,pause
+entrance,event,Drop | warm core.007,128,,B036,pause
+entrance,event,Drop | warm core.008,128,,B036,pause
+entrance,event,Drop | warm core.009,128,,B036,pause
+entrance,event,Drop | warm core.010,128,,B036,pause
+entrance,event,Drop | warm core.011,128,,B036,pause
+entrance,event,Drop | warm core.012,128,,B036,pause
+entrance,event,Drop | warm core.013,128,,B036,pause
+entrance,event,Drop | warm core.014,128,,B036,pause
+entrance,event,Drop | warm core.015,128,,B036,pause
+entrance,event,Drop | warm core.016,128,,B036,pause
+entrance,event,Drop | warm core.017,128,,B036,pause
+entrance,event,Drop | warm core.018,128,,B036,pause
+entrance,event,Drop | warm core.019,128,,B036,pause
+entrance,event,Drop | warm core.020,128,,B036,pause
+entrance,event,Drop | warm edge,128,,B036,pause
+entrance,event,Drop | warm edge.001,128,,B036,pause
+entrance,event,Drop | warm edge.002,128,,B036,pause
+entrance,event,Drop | warm edge.003,128,,B036,pause
+entrance,event,Drop | warm edge.004,128,,B036,pause
+entrance,event,Drop | warm edge.005,128,,B036,pause
+entrance,event,Drop | warm edge.006,128,,B036,pause
+entrance,event,Drop | warm edge.007,128,,B036,pause
+entrance,event,Drop | warm edge.008,128,,B036,pause
+entrance,event,Drop | warm edge.009,128,,B036,pause
+entrance,event,Drop | warm edge.010,128,,B036,pause
+entrance,event,Drop | warm edge.011,128,,B036,pause
+entrance,event,Drop | warm edge.012,128,,B036,pause
+entrance,event,Drop | warm edge.013,128,,B036,pause
+entrance,event,Drop | warm edge.014,128,,B036,pause
+entrance,event,Drop | warm edge.015,128,,B036,pause
+entrance,event,Drop | warm edge.016,128,,B036,pause
+entrance,event,Drop | warm edge.017,128,,B036,pause
+entrance,event,Drop | warm edge.018,128,,B036,pause
+entrance,event,Drop | warm edge.019,128,,B036,pause
+entrance,event,Drop | warm edge.020,128,,B036,pause
+entrance,event,B037 | Radial light,154,,B037,speech
+entrance,event,B037 | Radial light edge,154,,B037,speech
+entrance,event,Focus ring,154,,B037,speech
+entrance,event,Focus ring#2,154,,B037,speech
+entrance,event,B047 | Right angle,172,,B037,speech
+entrance,event,Right angle,172,,B037,speech
+entrance,event,Right angle#2,172,,B037,speech
+entrance,event,Right angle.001,172,,B037,speech
+entrance,event,Right angle.001#2,172,,B037,speech
+entrance,event,B037 | Lift speedboat,207,,B037,speech
+entrance,event,Fleet | Speedboat,207,,B037,speech
+entrance,event,Model | speedboat,207,,B037,speech
+exit,event,B037 | Radial light,207,,B037,speech
+exit,event,B037 | Radial light edge,207,,B037,speech
+exit,event,Focus ring,207,,B037,speech
+exit,event,Focus ring#2,207,,B037,speech
+exit,event,B047 | Right angle,221,,B037,speech
+exit,event,Right angle,221,,B037,speech
+exit,event,Right angle#2,221,,B037,speech
+exit,event,Right angle.001,221,,B037,speech
+exit,event,Right angle.001#2,221,,B037,speech
+entrance,event,Ink | 3,234,,B037,speech
+entrance,event,Ink | 3#2,234,,B037,speech
+entrance,event,Third slot | 3,234,,B037,speech
+exit,event,Ink | 0,234,,B037,speech
+exit,event,Ink | 0#2,234,,B037,speech
+exit,event,Third slot | 0,234,,B037,speech
+entrance,event,B037 | Lift houseboat,270,,B037,speech
+entrance,event,Fleet | Houseboat,270,,B037,speech
+entrance,event,Model | houseboat,270,,B037,speech
+entrance,event,Ink | 4,371,,B038,speech
+entrance,event,Ink | 4#2,371,,B038,speech
+entrance,event,Third slot | 4,371,,B038,speech
+exit,event,Ink | 3,371,,B038,speech
+exit,event,Ink | 3#2,371,,B038,speech
+exit,event,Third slot | 3,371,,B038,speech
+entrance,event,B037 | Radial light edge.001,463,,B038,speech
+entrance,event,B037 | Radial light.001,463,,B038,speech
+entrance,event,Focus ring.001,463,,B038,speech
+entrance,event,Focus ring.001#2,463,,B038,speech
+exit,event,Arrowhead,514,,B038,pause
+exit,event,B036 | Brass keyline,514,,B038,pause
+exit,event,B036 | Speed heading,514,,B038,pause
+exit,event,Ink | SPEED,514,,B038,pause
+exit,event,Ink | SPEED#2,514,,B038,pause
+exit,event,SPEED | enamel,514,,B038,pause
+exit,event,Tag | SPEED,514,,B038,pause
+exit,event,B037 | Radial light edge.001,515,,B038,pause
+exit,event,B037 | Radial light.001,515,,B038,pause
+exit,event,Focus ring.001,515,,B038,pause
+exit,event,Focus ring.001#2,515,,B038,pause
+exit,event,B038 | Size and history stay fixed,526,,B038,pause
+exit,event,Focus ring.002,526,,B038,pause
+exit,event,Focus ring.002#2,526,,B038,pause
+exit,event,Focus ring.003,526,,B038,pause
+exit,event,Focus ring.003#2,526,,B038,pause
+exit,event,Porcelain pin.002,526,,B038,pause
+exit,event,B036 | Speedboat coordinates,527,,B038,pause
+exit,event,B037 | Lift houseboat,527,,B038,pause
+exit,event,B037 | Lift speedboat,527,,B038,pause
+exit,event,B038 | Plumb line,527,,B038,pause
+exit,event,Coordinates | ink.001,527,,B038,pause
+exit,event,Drop | warm core,527,,B038,pause
+exit,event,Drop | warm core.001,527,,B038,pause
+exit,event,Drop | warm core.002,527,,B038,pause
+exit,event,Drop | warm core.003,527,,B038,pause
+exit,event,Drop | warm core.004,527,,B038,pause
+exit,event,Drop | warm core.005,527,,B038,pause
+exit,event,Drop | warm core.006,527,,B038,pause
+exit,event,Drop | warm core.007,527,,B038,pause
+exit,event,Drop | warm core.008,527,,B038,pause
+exit,event,Drop | warm core.009,527,,B038,pause
+exit,event,Drop | warm core.010,527,,B038,pause
+exit,event,Drop | warm core.011,527,,B038,pause
+exit,event,Drop | warm core.012,527,,B038,pause
+exit,event,Drop | warm core.013,527,,B038,pause
+exit,event,Drop | warm core.014,527,,B038,pause
+exit,event,Drop | warm core.015,527,,B038,pause
+exit,event,Drop | warm core.016,527,,B038,pause
+exit,event,Drop | warm core.017,527,,B038,pause
+exit,event,Drop | warm core.018,527,,B038,pause
+exit,event,Drop | warm core.019,527,,B038,pause
+exit,event,Drop | warm core.020,527,,B038,pause
+exit,event,Drop | warm edge,527,,B038,pause
+exit,event,Drop | warm edge.001,527,,B038,pause
+exit,event,Drop | warm edge.002,527,,B038,pause
+exit,event,Drop | warm edge.003,527,,B038,pause
+exit,event,Drop | warm edge.004,527,,B038,pause
+exit,event,Drop | warm edge.005,527,,B038,pause
+exit,event,Drop | warm edge.006,527,,B038,pause
+exit,event,Drop | warm edge.007,527,,B038,pause
+exit,event,Drop | warm edge.008,527,,B038,pause
+exit,event,Drop | warm edge.009,527,,B038,pause
+exit,event,Drop | warm edge.010,527,,B038,pause
+exit,event,Drop | warm edge.011,527,,B038,pause
+exit,event,Drop | warm edge.012,527,,B038,pause
+exit,event,Drop | warm edge.013,527,,B038,pause
+exit,event,Drop | warm edge.014,527,,B038,pause
+exit,event,Drop | warm edge.015,527,,B038,pause
+exit,event,Drop | warm edge.016,527,,B038,pause
+exit,event,Drop | warm edge.017,527,,B038,pause
+exit,event,Drop | warm edge.018,527,,B038,pause
+exit,event,Drop | warm edge.019,527,,B038,pause
+exit,event,Drop | warm edge.020,527,,B038,pause
+exit,event,Fleet | Houseboat,527,,B038,pause
+exit,event,Fleet | Speedboat,527,,B038,pause
+exit,event,"Ink | ,",527,,B038,pause
+exit,event,"Ink | ,#2",527,,B038,pause
+exit,event,"Ink | ,.002",527,,B038,pause
+exit,event,"Ink | ,.002#2",527,,B038,pause
+exit,event,Ink | 2.001,527,,B038,pause
+exit,event,Ink | 2.001#2,527,,B038,pause
+exit,event,Ink | 4,527,,B038,pause
+exit,event,Ink | 4#2,527,,B038,pause
+exit,event,Ink | 6.001,527,,B038,pause
+exit,event,Ink | 6.001#2,527,,B038,pause
+exit,event,Ink | [,527,,B038,pause
+exit,event,Ink | [#2,527,,B038,pause
+exit,event,Ink | ],527,,B038,pause
+exit,event,Ink | ]#2,527,,B038,pause
+exit,event,Model | houseboat,527,,B038,pause
+exit,event,Model | speedboat,527,,B038,pause
+exit,event,"Third slot | ,",527,,B038,pause
+exit,event,Third slot | 4,527,,B038,pause
+entrance,event,B039 | Drop runabout,541,,B039,speech
+entrance,event,B039 | Drop runabout.001,541,,B039,speech
+entrance,event,B039 | Drop runabout.002,541,,B039,speech
+entrance,event,B039 | Drop runabout.003,541,,B039,speech
+entrance,event,B039 | Drop runabout.004,541,,B039,speech
+entrance,event,B039 | Vertical projection runabout,541,,B039,speech
+entrance,event,B039 | Drop coracle,546,,B039,speech
+entrance,event,B039 | Drop coracle.001,546,,B039,speech
+entrance,event,B039 | Drop coracle.002,546,,B039,speech
+entrance,event,B039 | Vertical projection coracle,546,,B039,speech
+entrance,event,B039 | Drop canoe,551,,B039,speech
+entrance,event,B039 | Drop canoe.001,551,,B039,speech
+entrance,event,B039 | Drop canoe.002,551,,B039,speech
+entrance,event,B039 | Vertical projection canoe,551,,B039,speech
+entrance,event,B039 | Drop kayak,556,,B039,speech
+entrance,event,B039 | Drop kayak.001,556,,B039,speech
+entrance,event,B039 | Drop kayak.002,556,,B039,speech
+entrance,event,B039 | Drop kayak.003,556,,B039,speech
+entrance,event,B039 | Drop kayak.004,556,,B039,speech
+entrance,event,B039 | Drop kayak.005,556,,B039,speech
+entrance,event,B039 | Drop kayak.006,556,,B039,speech
+entrance,event,B039 | Vertical projection kayak,556,,B039,speech
+entrance,event,B039 | Drop longship,561,,B039,speech
+entrance,event,B039 | Drop longship.001,561,,B039,speech
+entrance,event,B039 | Drop longship.002,561,,B039,speech
+entrance,event,B039 | Drop longship.003,561,,B039,speech
+entrance,event,B039 | Drop longship.004,561,,B039,speech
+entrance,event,B039 | Drop longship.005,561,,B039,speech
+entrance,event,B039 | Drop longship.006,561,,B039,speech
+entrance,event,B039 | Drop longship.007,561,,B039,speech
+entrance,event,B039 | Drop longship.008,561,,B039,speech
+entrance,event,B039 | Drop longship.009,561,,B039,speech
+entrance,event,B039 | Drop longship.010,561,,B039,speech
+entrance,event,B039 | Drop longship.011,561,,B039,speech
+entrance,event,B039 | Drop longship.012,561,,B039,speech
+entrance,event,B039 | Drop longship.013,561,,B039,speech
+entrance,event,B039 | Vertical projection longship,561,,B039,speech
+entrance,event,Arrowhead.015,566,,B039,speech
+entrance,event,B039 | Drop carrack,566,,B039,speech
+entrance,event,B039 | Drop carrack.001,566,,B039,speech
+entrance,event,B039 | Drop carrack.002,566,,B039,speech
+entrance,event,B039 | Drop carrack.003,566,,B039,speech
+entrance,event,B039 | Drop carrack.004,566,,B039,speech
+entrance,event,B039 | Drop carrack.005,566,,B039,speech
+entrance,event,B039 | Drop carrack.006,566,,B039,speech
+entrance,event,B039 | Drop carrack.007,566,,B039,speech
+entrance,event,B039 | Drop carrack.008,566,,B039,speech
+entrance,event,B039 | Drop carrack.009,566,,B039,speech
+entrance,event,B039 | Vertical projection carrack,566,,B039,speech
+entrance,event,Head | cutter,566,,B039,speech
+entrance,event,Length | cutter,566,,B039,speech
+entrance,event,Shaft | cutter,566,,B039,speech
+entrance,event,Vector | cutter,566,,B039,speech
+entrance,event,B039 | Drop galleon,571,,B039,speech
+entrance,event,B039 | Drop galleon.001,571,,B039,speech
+entrance,event,B039 | Drop galleon.002,571,,B039,speech
+entrance,event,B039 | Drop galleon.003,571,,B039,speech
+entrance,event,B039 | Vertical projection galleon,571,,B039,speech
+entrance,event,B039 | Fine leader canoe,574,,B039,speech
+entrance,event,B039 | Fine leader coracle,574,,B039,speech
+entrance,event,B039 | Fine leader runabout,574,,B039,speech
+entrance,event,Filament | canoe,574,,B039,speech
+entrance,event,Filament | coracle,574,,B039,speech
+entrance,event,Filament | runabout,574,,B039,speech
+entrance,event,Glaze | canoe,574,,B039,speech
+entrance,event,Glaze | coracle,574,,B039,speech
+entrance,event,Glaze | runabout,574,,B039,speech
+entrance,event,Ink | CANOE.001,574,,B039,speech
+entrance,event,Ink | CANOE.001#2,574,,B039,speech
+entrance,event,Ink | CORACLE,574,,B039,speech
+entrance,event,Ink | CORACLE#2,574,,B039,speech
+entrance,event,Ink | RUNABOUT.001,574,,B039,speech
+entrance,event,Ink | RUNABOUT.001#2,574,,B039,speech
+entrance,event,Rim | canoe,574,,B039,speech
+entrance,event,Rim | coracle,574,,B039,speech
+entrance,event,Rim | runabout,574,,B039,speech
+entrance,event,Word | canoe,574,,B039,speech
+entrance,event,Word | coracle,574,,B039,speech
+entrance,event,Word | runabout,574,,B039,speech
+entrance,event,B039 | Drop yacht,576,,B039,speech
+entrance,event,B039 | Drop yacht.001,576,,B039,speech
+entrance,event,B039 | Vertical projection yacht,576,,B039,speech
+entrance,event,B039 | Drop hovercraft,581,,B039,speech
+entrance,event,B039 | Drop hovercraft.001,581,,B039,speech
+entrance,event,B039 | Vertical projection hovercraft,581,,B039,speech
+entrance,event,B039 | Drop trireme,586,,B039,speech
+entrance,event,B039 | Drop trireme.001,586,,B039,speech
+entrance,event,B039 | Drop trireme.002,586,,B039,speech
+entrance,event,B039 | Drop trireme.003,586,,B039,speech
+entrance,event,B039 | Drop trireme.004,586,,B039,speech
+entrance,event,B039 | Vertical projection trireme,586,,B039,speech
+exit,event,B039 | Drop runabout,587,,B039,speech
+exit,event,B039 | Drop runabout.001,587,,B039,speech
+exit,event,B039 | Drop runabout.002,587,,B039,speech
+exit,event,B039 | Drop runabout.003,587,,B039,speech
+exit,event,B039 | Drop runabout.004,587,,B039,speech
+exit,event,B039 | Vertical projection runabout,587,,B039,speech
+entrance,event,B039 | Fine leader carrack,589,,B039,speech
+entrance,event,B039 | Fine leader kayak,589,,B039,speech
+entrance,event,B039 | Fine leader longship,589,,B039,speech
+entrance,event,Filament | carrack,589,,B039,speech
+entrance,event,Filament | kayak,589,,B039,speech
+entrance,event,Filament | longship,589,,B039,speech
+entrance,event,Glaze | carrack,589,,B039,speech
+entrance,event,Glaze | kayak,589,,B039,speech
+entrance,event,Glaze | longship,589,,B039,speech
+entrance,event,Ink | CARRACK,589,,B039,speech
+entrance,event,Ink | CARRACK#2,589,,B039,speech
+entrance,event,Ink | KAYAK.001,589,,B039,speech
+entrance,event,Ink | KAYAK.001#2,589,,B039,speech
+entrance,event,Ink | LONGSHIP,589,,B039,speech
+entrance,event,Ink | LONGSHIP#2,589,,B039,speech
+entrance,event,Rim | carrack,589,,B039,speech
+entrance,event,Rim | kayak,589,,B039,speech
+entrance,event,Rim | longship,589,,B039,speech
+entrance,event,Word | carrack,589,,B039,speech
+entrance,event,Word | kayak,589,,B039,speech
+entrance,event,Word | longship,589,,B039,speech
+entrance,event,Map pin | cutter,590,,B039,speech
+entrance,event,Porcelain pin,590,,B039,speech
+entrance,event,Porcelain pin.001,590,,B039,speech
+entrance,event,B039 | Drop cutter,591,,B039,speech
+entrance,event,B039 | Drop cutter.001,591,,B039,speech
+entrance,event,B039 | Drop cutter.002,591,,B039,speech
+entrance,event,B039 | Drop cutter.003,591,,B039,speech
+entrance,event,B039 | Drop cutter.004,591,,B039,speech
+entrance,event,B039 | Drop cutter.005,591,,B039,speech
+entrance,event,B039 | Drop cutter.006,591,,B039,speech
+entrance,event,B039 | Vertical projection cutter,591,,B039,speech
+exit,event,B039 | Drop coracle,592,,B039,speech
+exit,event,B039 | Drop coracle.001,592,,B039,speech
+exit,event,B039 | Drop coracle.002,592,,B039,speech
+exit,event,B039 | Vertical projection coracle,592,,B039,speech
+exit,event,B039 | Drop canoe,597,,B039,speech
+exit,event,B039 | Drop canoe.001,597,,B039,speech
+exit,event,B039 | Drop canoe.002,597,,B039,speech
+exit,event,B039 | Vertical projection canoe,597,,B039,speech
+exit,event,B039 | Drop kayak,602,,B039,speech
+exit,event,B039 | Drop kayak.001,602,,B039,speech
+exit,event,B039 | Drop kayak.002,602,,B039,speech
+exit,event,B039 | Drop kayak.003,602,,B039,speech
+exit,event,B039 | Drop kayak.004,602,,B039,speech
+exit,event,B039 | Drop kayak.005,602,,B039,speech
+exit,event,B039 | Drop kayak.006,602,,B039,speech
+exit,event,B039 | Vertical projection kayak,602,,B039,speech
+entrance,event,B039 | Fine leader galleon,604,,B039,speech
+entrance,event,B039 | Fine leader hovercraft,604,,B039,speech
+entrance,event,B039 | Fine leader yacht,604,,B039,speech
+entrance,event,Filament | galleon,604,,B039,speech
+entrance,event,Filament | hovercraft,604,,B039,speech
+entrance,event,Filament | yacht,604,,B039,speech
+entrance,event,Glaze | galleon,604,,B039,speech
+entrance,event,Glaze | hovercraft,604,,B039,speech
+entrance,event,Glaze | yacht,604,,B039,speech
+entrance,event,Ink | GALLEON.001,604,,B039,speech
+entrance,event,Ink | GALLEON.001#2,604,,B039,speech
+entrance,event,Ink | HOVERCRAFT,604,,B039,speech
+entrance,event,Ink | HOVERCRAFT#2,604,,B039,speech
+entrance,event,Ink | YACHT.001,604,,B039,speech
+entrance,event,Ink | YACHT.001#2,604,,B039,speech
+entrance,event,Rim | galleon,604,,B039,speech
+entrance,event,Rim | hovercraft,604,,B039,speech
+entrance,event,Rim | yacht,604,,B039,speech
+entrance,event,Word | galleon,604,,B039,speech
+entrance,event,Word | hovercraft,604,,B039,speech
+entrance,event,Word | yacht,604,,B039,speech
+exit,event,B039 | Drop longship,607,,B039,speech
+exit,event,B039 | Drop longship.001,607,,B039,speech
+exit,event,B039 | Drop longship.002,607,,B039,speech
+exit,event,B039 | Drop longship.003,607,,B039,speech
+exit,event,B039 | Drop longship.004,607,,B039,speech
+exit,event,B039 | Drop longship.005,607,,B039,speech
+exit,event,B039 | Drop longship.006,607,,B039,speech
+exit,event,B039 | Drop longship.007,607,,B039,speech
+exit,event,B039 | Drop longship.008,607,,B039,speech
+exit,event,B039 | Drop longship.009,607,,B039,speech
+exit,event,B039 | Drop longship.010,607,,B039,speech
+exit,event,B039 | Drop longship.011,607,,B039,speech
+exit,event,B039 | Drop longship.012,607,,B039,speech
+exit,event,B039 | Drop longship.013,607,,B039,speech
+exit,event,B039 | Vertical projection longship,607,,B039,speech
+entrance,event,B039 | Fine leader houseboat,608,,B039,speech
+entrance,event,B039 | Fine leader speedboat,608,,B039,speech
+entrance,event,Filament | houseboat,608,,B039,speech
+entrance,event,Filament | speedboat,608,,B039,speech
+exit,event,B039 | Drop carrack,612,,B039,speech
+exit,event,B039 | Drop carrack.001,612,,B039,speech
+exit,event,B039 | Drop carrack.002,612,,B039,speech
+exit,event,B039 | Drop carrack.003,612,,B039,speech
+exit,event,B039 | Drop carrack.004,612,,B039,speech
+exit,event,B039 | Drop carrack.005,612,,B039,speech
+exit,event,B039 | Drop carrack.006,612,,B039,speech
+exit,event,B039 | Drop carrack.007,612,,B039,speech
+exit,event,B039 | Drop carrack.008,612,,B039,speech
+exit,event,B039 | Drop carrack.009,612,,B039,speech
+exit,event,B039 | Vertical projection carrack,612,,B039,speech
+exit,event,B039 | Drop galleon,617,,B039,speech
+exit,event,B039 | Drop galleon.001,617,,B039,speech
+exit,event,B039 | Drop galleon.002,617,,B039,speech
+exit,event,B039 | Drop galleon.003,617,,B039,speech
+exit,event,B039 | Vertical projection galleon,617,,B039,speech
+entrance,event,B039 | Fine leader cutter,619,,B039,speech
+entrance,event,B039 | Fine leader trireme,619,,B039,speech
+entrance,event,Filament | cutter,619,,B039,speech
+entrance,event,Filament | trireme,619,,B039,speech
+entrance,event,Glaze | cutter,619,,B039,speech
+entrance,event,Glaze | trireme,619,,B039,speech
+entrance,event,Ink | CUTTER,619,,B039,speech
+entrance,event,Ink | CUTTER#2,619,,B039,speech
+entrance,event,Ink | TRIREME,619,,B039,speech
+entrance,event,Ink | TRIREME#2,619,,B039,speech
+entrance,event,Rim | cutter,619,,B039,speech
+entrance,event,Rim | trireme,619,,B039,speech
+entrance,event,Word | cutter,619,,B039,speech
+entrance,event,Word | trireme,619,,B039,speech
+exit,event,B039 | Drop yacht,622,,B039,speech
+exit,event,B039 | Drop yacht.001,622,,B039,speech
+exit,event,B039 | Vertical projection yacht,622,,B039,speech
+exit,event,B039 | Drop hovercraft,627,,B039,speech
+exit,event,B039 | Drop hovercraft.001,627,,B039,speech
+exit,event,B039 | Vertical projection hovercraft,627,,B039,speech
+exit,event,B039 | Drop trireme,632,,B039,speech
+exit,event,B039 | Drop trireme.001,632,,B039,speech
+exit,event,B039 | Drop trireme.002,632,,B039,speech
+exit,event,B039 | Drop trireme.003,632,,B039,speech
+exit,event,B039 | Drop trireme.004,632,,B039,speech
+exit,event,B039 | Vertical projection trireme,632,,B039,speech
+exit,event,B039 | Drop cutter,637,,B039,speech
+exit,event,B039 | Drop cutter.001,637,,B039,speech
+exit,event,B039 | Drop cutter.002,637,,B039,speech
+exit,event,B039 | Drop cutter.003,637,,B039,speech
+exit,event,B039 | Drop cutter.004,637,,B039,speech
+exit,event,B039 | Drop cutter.005,637,,B039,speech
+exit,event,B039 | Drop cutter.006,637,,B039,speech
+exit,event,B039 | Vertical projection cutter,637,,B039,speech
+entrance,event,02 | enamel,682,,B039,pause
+entrance,event,B040,682,,B039,pause
+entrance,event,Ink | 02,682,,B039,pause
+entrance,event,Ink | 02#2,682,,B039,pause
+entrance,event,Tag | 02,682,,B039,pause
+entrance,event,Viewfinder corner,682,,B039,pause
+entrance,event,Viewfinder corner#2,682,,B039,pause
+entrance,event,Viewfinder corner.001,682,,B039,pause
+entrance,event,Viewfinder corner.001#2,682,,B039,pause
+entrance,event,Viewfinder corner.002,682,,B039,pause
+entrance,event,Viewfinder corner.002#2,682,,B039,pause
+entrance,event,Viewfinder corner.003,682,,B039,pause
+entrance,event,Viewfinder corner.003#2,682,,B039,pause
+entrance,event,Flash,696,,B040,speech
+entrance,event,Shutter blade,696,,B040,speech
+entrance,event,Shutter blade.001,696,,B040,speech
+exit,event,02 | enamel,701,,B040,speech
+exit,event,B040,701,,B040,speech
+exit,event,Ink | 02,701,,B040,speech
+exit,event,Ink | 02#2,701,,B040,speech
+exit,event,Tag | 02,701,,B040,speech
+exit,event,Viewfinder corner,701,,B040,speech
+exit,event,Viewfinder corner#2,701,,B040,speech
+exit,event,Viewfinder corner.001,701,,B040,speech
+exit,event,Viewfinder corner.001#2,701,,B040,speech
+exit,event,Viewfinder corner.002,701,,B040,speech
+exit,event,Viewfinder corner.002#2,701,,B040,speech
+exit,event,Viewfinder corner.003,701,,B040,speech
+exit,event,Viewfinder corner.003#2,701,,B040,speech
+exit,event,Flash,707,,B040,speech
+exit,event,Shutter blade,707,,B040,speech
+exit,event,Shutter blade.001,707,,B040,speech
+entrance,event,B040 | Photograph,708,,B040,speech
+entrance,event,Photo | Full frame,708,,B040,speech
+entrance,event,Photo | paper,708,,B040,speech
+entrance,event,Photo | rim,708,,B040,speech
+exit,event,B040 | Photograph,791,,B041,speech
+exit,event,Photo | Full frame,791,,B041,speech
+exit,event,Photo | paper,791,,B041,speech
+exit,event,Photo | rim,791,,B041,speech
+entrance,event,B043 | Patrol course,983,,B043,speech
+entrance,event,Fleet | Cutter,983,,B043,speech
+entrance,event,Bow wash,991,,B043,speech
+entrance,event,Bow wash#2,991,,B043,speech
+entrance,event,Bow wash.001,991,,B043,speech
+entrance,event,Bow wash.001#2,991,,B043,speech
+entrance,event,Foam,991,,B043,speech
+entrance,event,Foam#2,991,,B043,speech
+entrance,event,Foam.001,991,,B043,speech
+entrance,event,Foam.001#2,991,,B043,speech
+entrance,event,Patrol | Wake,991,,B043,speech
+entrance,event,Connection | Patrol,1019,,B043,speech
+entrance,event,Function | Patrol,1019,,B043,speech
+exit,event,Bow wash,1032,,B043,speech
+exit,event,Bow wash#2,1032,,B043,speech
+exit,event,Bow wash.001,1032,,B043,speech
+exit,event,Bow wash.001#2,1032,,B043,speech
+exit,event,Foam,1032,,B043,speech
+exit,event,Foam#2,1032,,B043,speech
+exit,event,Foam.001,1032,,B043,speech
+exit,event,Foam.001#2,1032,,B043,speech
+exit,event,Patrol | Wake,1032,,B043,speech
+entrance,event,B044 | Home,1176,,B044,speech
+entrance,event,Fleet | Houseboat.001,1176,,B044,speech
+entrance,event,Connection | Home,1183,,B044,speech
+entrance,event,Function | Home,1183,,B044,speech
+entrance,event,Home | Cabin window,1213,,B044,speech
+entrance,event,Home | Lamp,1213,,B044,speech
+entrance,event,Home | Lamp.001,1213,,B044,speech
+entrance,event,Home | Reflector,1213,,B044,speech
+entrance,event,Home | Reflector.001,1213,,B044,speech
+entrance,event,Home | Cabin window.001,1216,,B044,speech
+entrance,event,Home | Lamp.002,1216,,B044,speech
+entrance,event,Home | Lamp.003,1216,,B044,speech
+entrance,event,Home | Reflector.002,1216,,B044,speech
+entrance,event,Home | Reflector.003,1216,,B044,speech
+exit,event,Connection | Home,1281,,B044,pause
+exit,event,Connection | Patrol,1281,,B044,pause
+exit,event,Function | Home,1281,,B044,pause
+exit,event,Function | Patrol,1281,,B044,pause
+exit,event,B043 | Patrol course,1289,,B044,pause
+exit,event,Fleet | Cutter,1289,,B044,pause
+entrance,event,B046 | Make room,1305,,B044,pause
+entrance,event,Bracket,1305,,B044,pause
+entrance,event,Bracket#2,1305,,B044,pause
+entrance,event,Bracket.001,1305,,B044,pause
+entrance,event,Bracket.001#2,1305,,B044,pause
+entrance,event,Coordinate ink,1305,,B044,pause
+entrance,event,Coordinate register,1305,,B044,pause
+entrance,event,"Ink | ,.003",1305,,B044,pause
+entrance,event,"Ink | ,.003#2",1305,,B044,pause
+entrance,event,"Ink | ,.004",1305,,B044,pause
+entrance,event,"Ink | ,.004#2",1305,,B044,pause
+entrance,event,Ink | HISTORY,1305,,B044,pause
+entrance,event,Ink | HISTORY#2,1305,,B044,pause
+entrance,event,Ink | SIZE.001,1305,,B044,pause
+entrance,event,Ink | SIZE.001#2,1305,,B044,pause
+entrance,event,Ink | SPEED.001,1305,,B044,pause
+entrance,event,Ink | SPEED.001#2,1305,,B044,pause
+entrance,event,Register jaw,1305,,B044,pause
+entrance,event,Register jaw.001,1305,,B044,pause
+entrance,event,Corner | Copper rivet,1318,,B044,pause
+exit,event,B036 | Speed axis,1325,,B045,pause
+exit,event,Spindle | inlay,1325,,B045,pause
+entrance,event,B045 | Size,1327,,B045,speech
+entrance,event,Size | Arrow,1327,,B045,speech
+entrance,event,Size | Rail,1327,,B045,speech
+entrance,event,Arrowhead.001,1347,,B045,speech
+entrance,event,B045 | Highlight,1347,,B045,speech
+entrance,event,B045 | size,1347,,B045,speech
+entrance,event,B045 | SIZE,1356,,B045,speech
+entrance,event,Indicator | SIZE,1356,,B045,speech
+exit,event,B045 | SIZE,1385,,B045,speech
+exit,event,Indicator | SIZE,1385,,B045,speech
+exit,event,Arrowhead.001,1387,,B045,speech
+exit,event,B045 | Highlight,1387,,B045,speech
+exit,event,B045 | size,1387,,B045,speech
+entrance,event,B045 | History,1393,,B045,speech
+entrance,event,History | Arrow,1393,,B045,speech
+entrance,event,History | Depth notch,1393,,B045,speech
+entrance,event,History | Depth notch.001,1393,,B045,speech
+entrance,event,History | Depth notch.002,1393,,B045,speech
+entrance,event,History | Rail,1393,,B045,speech
+entrance,event,B045 | Highlight.001,1404,,B045,speech
+entrance,event,B045 | history,1404,,B045,speech
+entrance,event,History | Depth cue,1404,,B045,speech
+entrance,event,History | Depth cue.001,1404,,B045,speech
+entrance,event,History | Depth cue.002,1404,,B045,speech
+entrance,event,B045 | HISTORY,1413,,B045,speech
+entrance,event,Indicator | HISTORY,1413,,B045,speech
+exit,event,B045 | HISTORY,1438,,B045,speech
+exit,event,B045 | Highlight.001,1438,,B045,speech
+exit,event,B045 | history,1438,,B045,speech
+exit,event,History | Depth cue,1438,,B045,speech
+exit,event,History | Depth cue.001,1438,,B045,speech
+exit,event,History | Depth cue.002,1438,,B045,speech
+exit,event,Indicator | HISTORY,1438,,B045,speech
+entrance,event,B045 | Speed,1443,,B045,speech
+entrance,event,Speed | Arrow,1443,,B045,speech
+entrance,event,Speed | Rail,1443,,B045,speech
+entrance,event,Speed | Starting mark,1443,,B045,speech
+entrance,event,Arrowhead.014,1453,,B045,speech
+entrance,event,B045 | Highlight.002,1453,,B045,speech
+entrance,event,B045 | speed,1453,,B045,speech
+entrance,event,B045 | SPEED,1462,,B045,speech
+entrance,event,Indicator | SPEED,1462,,B045,speech
+exit,event,B045 | SPEED,1500,,B045,pause
+exit,event,Indicator | SPEED,1500,,B045,pause
+exit,event,Arrowhead.014,1520,,B045,pause
+exit,event,B045 | Highlight.002,1520,,B045,pause
+exit,event,B045 | speed,1520,,B045,pause
+entrance,event,B046 | Right angle witness,1522,,B046,pause
+entrance,event,Corner,1522,,B046,pause
+entrance,event,Corner#2,1522,,B046,pause
+entrance,event,Corner.001,1522,,B046,pause
+entrance,event,Corner.001#2,1522,,B046,pause
+entrance,event,B046 | FOURTH underline,1531,,B046,speech
+entrance,event,Indicator | FOURTH,1531,,B046,speech
+entrance,event,B046 | A fourth value,1594,,B046,speech
+entrance,event,"Ink | ,.005",1594,,B046,speech
+entrance,event,"Ink | ,.005#2",1594,,B046,speech
+entrance,event,Ink | ?,1594,,B046,speech
+entrance,event,Ink | ?#2,1594,,B046,speech
+exit,event,B046 | FOURTH underline,1602,,B046,speech
+exit,event,Indicator | FOURTH,1602,,B046,speech
+entrance,event,B047 | Trial direction,1643,,B047,speech
+entrance,event,Trial | Point,1643,,B047,speech
+entrance,event,Trial | Segment,1643,,B047,speech
+entrance,event,Trial | Segment.001,1643,,B047,speech
+entrance,event,Trial | Segment.002,1643,,B047,speech
+entrance,event,Trial | Segment.003,1643,,B047,speech
+entrance,event,Trial | Segment.004,1643,,B047,speech
+entrance,event,Trial | Segment.005,1643,,B047,speech
+entrance,event,Trial | Segment.006,1643,,B047,speech
+entrance,event,B047 | Corner extension,1745,,B047,speech
+entrance,event,Corner extension,1745,,B047,speech
+entrance,event,Corner extension.001,1745,,B047,speech
+entrance,event,Corner | History,1745,,B047,speech
+entrance,event,Corner | Receding tick,1745,,B047,speech
+entrance,event,Corner | Receding tick.001,1745,,B047,speech
+entrance,event,Corner | Receding tick.002,1745,,B047,speech
+entrance,event,B047 | Right angle.001,1748,,B047,speech
+entrance,event,Right angle.002,1748,,B047,speech
+entrance,event,Right angle.002#2,1748,,B047,speech
+entrance,event,Right angle.003,1748,,B047,speech
+entrance,event,Right angle.003#2,1748,,B047,speech
+entrance,event,B045 | SIZE,1774,,B047,speech
+entrance,event,Indicator | SIZE,1774,,B047,speech
+exit,event,B047 | Trial direction,1779,,B047,speech
+exit,event,Trial | Point,1779,,B047,speech
+exit,event,Trial | Segment,1779,,B047,speech
+exit,event,Trial | Segment.001,1779,,B047,speech
+exit,event,Trial | Segment.002,1779,,B047,speech
+exit,event,Trial | Segment.003,1779,,B047,speech
+exit,event,Trial | Segment.004,1779,,B047,speech
+exit,event,Trial | Segment.005,1779,,B047,speech
+exit,event,Trial | Segment.006,1779,,B047,speech
+entrance,event,B045 | HISTORY,1780,,B047,speech
+entrance,event,Indicator | HISTORY,1780,,B047,speech
+entrance,event,B045 | SPEED,1786,,B047,speech
+entrance,event,Indicator | SPEED,1786,,B047,speech
+entrance,event,B046 | FOURTH underline,1792,,B047,speech
+entrance,event,Indicator | FOURTH,1792,,B047,speech
+exit,event,B037 | Brass stud,1801,,B047,speech
+exit,event,B037 | Fulcrum,1801,,B047,speech
+exit,event,B037 | History,1801,,B047,speech
+exit,event,B037 | Parallel to history,1801,,B047,speech
+exit,event,B037 | Parallel to history.001,1801,,B047,speech
+exit,event,B037 | Parallel to history.002,1801,,B047,speech
+exit,event,B037 | Parallel to history.003,1801,,B047,speech
+exit,event,B037 | Parallel to history.004,1801,,B047,speech
+exit,event,B037 | Parallel to history.005,1801,,B047,speech
+exit,event,B037 | Parallel to history.006,1801,,B047,speech
+exit,event,B037 | Parallel to history.007,1801,,B047,speech
+exit,event,B037 | Parallel to history.008,1801,,B047,speech
+exit,event,B037 | Parallel to history.009,1801,,B047,speech
+exit,event,B037 | Parallel to history.010,1801,,B047,speech
+exit,event,B037 | Parallel to history.011,1801,,B047,speech
+exit,event,B037 | Parallel to history.012,1801,,B047,speech
+exit,event,B037 | Parallel to history.013,1801,,B047,speech
+exit,event,B037 | Parallel to history.014,1801,,B047,speech
+exit,event,B037 | Parallel to history.015,1801,,B047,speech
+exit,event,B037 | Parallel to history.016,1801,,B047,speech
+exit,event,B037 | Parallel to history.017,1801,,B047,speech
+exit,event,B037 | Parallel to history.018,1801,,B047,speech
+exit,event,B037 | Parallel to history.019,1801,,B047,speech
+exit,event,B037 | Parallel to history.020,1801,,B047,speech
+exit,event,B037 | Parallel to history.021,1801,,B047,speech
+exit,event,B037 | Parallel to size,1801,,B047,speech
+exit,event,B037 | Parallel to size.001,1801,,B047,speech
+exit,event,B037 | Parallel to size.002,1801,,B047,speech
+exit,event,B037 | Parallel to size.003,1801,,B047,speech
+exit,event,B037 | Parallel to size.004,1801,,B047,speech
+exit,event,B037 | Parallel to size.005,1801,,B047,speech
+exit,event,B037 | Parallel to size.006,1801,,B047,speech
+exit,event,B037 | Parallel to size.007,1801,,B047,speech
+exit,event,B037 | Parallel to size.008,1801,,B047,speech
+exit,event,B037 | Parallel to size.009,1801,,B047,speech
+exit,event,B037 | Parallel to size.010,1801,,B047,speech
+exit,event,B037 | Parallel to size.011,1801,,B047,speech
+exit,event,B037 | Parallel to size.012,1801,,B047,speech
+exit,event,B037 | Parallel to size.013,1801,,B047,speech
+exit,event,B037 | Pivot,1801,,B047,speech
+exit,event,B037 | Size,1801,,B047,speech
+exit,event,Principal measure,1801,,B047,speech
+exit,event,Principal measure.001,1801,,B047,speech
+exit,event,B047 | Right angle.001,1815,,B047,pause
+exit,event,Right angle.002,1815,,B047,pause
+exit,event,Right angle.002#2,1815,,B047,pause
+exit,event,Right angle.003,1815,,B047,pause
+exit,event,Right angle.003#2,1815,,B047,pause
+exit,event,B044 | Home,1816,,B047,pause
+exit,event,B045 | History,1816,,B047,pause
+exit,event,B045 | Shared corner,1816,,B047,pause
+exit,event,B045 | Size,1816,,B047,pause
+exit,event,B045 | Speed,1816,,B047,pause
+exit,event,B046 | Right angle witness,1816,,B047,pause
+exit,event,B047 | Corner extension,1816,,B047,pause
+exit,event,Corner,1816,,B047,pause
+exit,event,Corner extension,1816,,B047,pause
+exit,event,Corner extension.001,1816,,B047,pause
+exit,event,Corner | Copper rivet,1816,,B047,pause
+exit,event,Corner | History,1816,,B047,pause
+exit,event,Corner | Receding tick,1816,,B047,pause
+exit,event,Corner | Receding tick.001,1816,,B047,pause
+exit,event,Corner | Receding tick.002,1816,,B047,pause
+exit,event,Corner#2,1816,,B047,pause
+exit,event,Corner.001,1816,,B047,pause
+exit,event,Corner.001#2,1816,,B047,pause
+exit,event,Fleet | Houseboat.001,1816,,B047,pause
+exit,event,History | Arrow,1816,,B047,pause
+exit,event,History | Depth notch,1816,,B047,pause
+exit,event,History | Depth notch.001,1816,,B047,pause
+exit,event,History | Depth notch.002,1816,,B047,pause
+exit,event,History | Rail,1816,,B047,pause
+exit,event,Home | Cabin window,1816,,B047,pause
+exit,event,Home | Cabin window.001,1816,,B047,pause
+exit,event,Home | Lamp,1816,,B047,pause
+exit,event,Home | Lamp.001,1816,,B047,pause
+exit,event,Home | Lamp.002,1816,,B047,pause
+exit,event,Home | Lamp.003,1816,,B047,pause
+exit,event,Home | Reflector,1816,,B047,pause
+exit,event,Home | Reflector.001,1816,,B047,pause
+exit,event,Home | Reflector.002,1816,,B047,pause
+exit,event,Home | Reflector.003,1816,,B047,pause
+exit,event,Size | Arrow,1816,,B047,pause
+exit,event,Size | Rail,1816,,B047,pause
+exit,event,Speed | Arrow,1816,,B047,pause
+exit,event,Speed | Rail,1816,,B047,pause
+exit,event,Speed | Starting mark,1816,,B047,pause
+camera-segment,event,Camera | Wide → Tray,1844,1962,B047,pause
+exit,event,B001 | LLM,1864,,B048,speech
+exit,event,B001 | LLM#2,1864,,B048,speech
+exit,event,B007 | Google,1864,,B048,speech
+exit,event,B007 | Google#2,1864,,B048,speech
+entrance,event,B048 | Phosphor,1865,,B048,speech
+exit,event,B045 | HISTORY,1902,,B048,speech
+exit,event,B045 | SIZE,1902,,B048,speech
+exit,event,B045 | SPEED,1902,,B048,speech
+exit,event,B046 | A fourth value,1902,,B048,speech
+exit,event,B046 | FOURTH underline,1902,,B048,speech
+exit,event,B046 | Make room,1902,,B048,speech
+exit,event,Bracket,1902,,B048,speech
+exit,event,Bracket#2,1902,,B048,speech
+exit,event,Bracket.001,1902,,B048,speech
+exit,event,Bracket.001#2,1902,,B048,speech
+exit,event,Coordinate ink,1902,,B048,speech
+exit,event,Coordinate register,1902,,B048,speech
+exit,event,Indicator | FOURTH,1902,,B048,speech
+exit,event,Indicator | HISTORY,1902,,B048,speech
+exit,event,Indicator | SIZE,1902,,B048,speech
+exit,event,Indicator | SPEED,1902,,B048,speech
+exit,event,"Ink | ,.003",1902,,B048,speech
+exit,event,"Ink | ,.003#2",1902,,B048,speech
+exit,event,"Ink | ,.004",1902,,B048,speech
+exit,event,"Ink | ,.004#2",1902,,B048,speech
+exit,event,"Ink | ,.005",1902,,B048,speech
+exit,event,"Ink | ,.005#2",1902,,B048,speech
+exit,event,Ink | ?,1902,,B048,speech
+exit,event,Ink | ?#2,1902,,B048,speech
+exit,event,Ink | HISTORY,1902,,B048,speech
+exit,event,Ink | HISTORY#2,1902,,B048,speech
+exit,event,Ink | SIZE.001,1902,,B048,speech
+exit,event,Ink | SIZE.001#2,1902,,B048,speech
+exit,event,Ink | SPEED.001,1902,,B048,speech
+exit,event,Ink | SPEED.001#2,1902,,B048,speech
+exit,event,Register jaw,1902,,B048,speech
+exit,event,Register jaw.001,1902,,B048,speech
+exit,event,B048 | Phosphor,1949,,B048,pause
+exit,event,CRT | bevel lip,1949,,B048,pause
+exit,event,CRT | cream housing,1949,,B048,pause
+exit,event,CRT | face gasket,1949,,B048,pause
+exit,event,CRT | glass,1949,,B048,pause
+exit,event,CRT | screen surround,1949,,B048,pause
+exit,event,CRT | shadow recess,1949,,B048,pause
+exit,event,CRT | shell gasket,1949,,B048,pause
+exit,event,CRT | tapered rear hood,1949,,B048,pause
+entrance,event,B048 | Interior,1950,,B048,pause

@@ -1,0 +1,15 @@
+constants clip 0.999 dc_max 0.002 ratio_min_db 12.0 headroom_min_db 0.5 low_db -55.0 sr 48000 spf 1600
+plant control                ratio_db 27.96 verdict PASS want PASS
+plant clipped-voice          ratio_db 35.92 verdict CLIPPED want CLIPPED
+plant no-headroom            ratio_db 33.53 verdict NO-HEADROOM want NO-HEADROOM
+plant bed-louder-than-voice  ratio_db -4.08 verdict BED-TOO-LOUD want BED-TOO-LOUD
+plant dc-offset              ratio_db 28.04 verdict DC-OFFSET want DC-OFFSET
+plant nan-voice              ratio_db none verdict NONFINITE want NONFINITE
+classify unit4-ravi-v2/work/audio/u4-v2-voice.wav                gen-voice want gen-voice
+classify unit4-ravi-v2/work/audio/U4-V2-VOICE.wav                do-not-use want do-not-use
+classify unit4-ravi-v2/work/audio/u4-v2-voice-effects.wav        do-not-use want do-not-use
+classify unit4-ravi-v2/work/audio/u4-v2-mix.wav                  do-not-use want do-not-use
+classify clean-music/units/pre-rollout/u4-clean-bed.wav          do-not-use want do-not-use
+classify clean-music/units/u4-clean-bed.wav.bak.wav              do-not-use want do-not-use
+classify unit3-build/audio/units-01-03-joined.wav                do-not-use want do-not-use
+KNOWN-BAD PASS

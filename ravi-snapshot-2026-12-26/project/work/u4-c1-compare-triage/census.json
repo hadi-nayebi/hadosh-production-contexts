@@ -1,0 +1,5987 @@
+[
+ {
+  "kind": "boat-shaft-geometry",
+  "object": "Shaft | galleon",
+  "n": 680,
+  "fmin": 1,
+  "fmax": 680,
+  "details": {
+   "boat shaft g#om#try {'drawn_fraction_vs_v#': #}": 506,
+   "boat shaft g#om#try {'shaft_axis': #, 'shaft_cross': #, 'drawn_fraction_vs_v#': #}": 109,
+   "boat shaft g#om#try {'shaft_cross': #, 'drawn_fraction_vs_v#': #}": 65
+  }
+ },
+ {
+  "kind": "boat-shaft-geometry",
+  "object": "Shaft | yacht",
+  "n": 680,
+  "fmin": 1,
+  "fmax": 680,
+  "details": {
+   "boat shaft g#om#try {'drawn_fraction_vs_v#': #}": 505,
+   "boat shaft g#om#try {'shaft_axis': #, 'shaft_cross': #, 'drawn_fraction_vs_v#': #}": 104,
+   "boat shaft g#om#try {'shaft_cross': #, 'drawn_fraction_vs_v#': #}": 71
+  }
+ },
+ {
+  "kind": "boat-shaft-geometry",
+  "object": "Shaft | runabout",
+  "n": 680,
+  "fmin": 1,
+  "fmax": 680,
+  "details": {
+   "boat shaft g#om#try {'drawn_fraction_vs_v#': #}": 505,
+   "boat shaft g#om#try {'shaft_axis': #, 'shaft_cross': #, 'drawn_fraction_vs_v#': #}": 139,
+   "boat shaft g#om#try {'shaft_cross': #, 'drawn_fraction_vs_v#': #}": 36
+  }
+ },
+ {
+  "kind": "boat-shaft-geometry",
+  "object": "Shaft | canoe",
+  "n": 680,
+  "fmin": 1,
+  "fmax": 680,
+  "details": {
+   "boat shaft g#om#try {'shaft_axis': #, 'drawn_fraction_vs_v#': #}": 505,
+   "boat shaft g#om#try {'shaft_axis': #, 'shaft_cross': #, 'drawn_fraction_vs_v#': #}": 175
+  }
+ },
+ {
+  "kind": "head-geometry",
+  "object": "Arrowhead.005",
+  "n": 680,
+  "fmin": 1,
+  "fmax": 680,
+  "details": {
+   "boat h#ad g#om#try {'h#ad_axis': #, 'pop_vs_v#': #}": 680
+  }
+ },
+ {
+  "kind": "boat-shaft-geometry",
+  "object": "Shaft | kayak",
+  "n": 680,
+  "fmin": 1,
+  "fmax": 680,
+  "details": {
+   "boat shaft g#om#try {'shaft_axis': #, 'drawn_fraction_vs_v#': #}": 505,
+   "boat shaft g#om#try {'shaft_axis': #, 'shaft_cross': #, 'drawn_fraction_vs_v#': #}": 175
+  }
+ },
+ {
+  "kind": "head-geometry",
+  "object": "Arrowhead.006",
+  "n": 680,
+  "fmin": 1,
+  "fmax": 680,
+  "details": {
+   "boat h#ad g#om#try {'h#ad_axis': #, 'pop_vs_v#': #}": 680
+  }
+ },
+ {
+  "kind": "boat-shaft-geometry",
+  "object": "Shaft | coracle",
+  "n": 680,
+  "fmin": 1,
+  "fmax": 680,
+  "details": {
+   "boat shaft g#om#try {'drawn_fraction_vs_v#': #}": 508,
+   "boat shaft g#om#try {'shaft_axis': #, 'shaft_cross': #, 'drawn_fraction_vs_v#': #}": 134,
+   "boat shaft g#om#try {'shaft_cross': #, 'drawn_fraction_vs_v#': #}": 38
+  }
+ },
+ {
+  "kind": "boat-shaft-geometry",
+  "object": "Shaft | longship",
+  "n": 680,
+  "fmin": 1,
+  "fmax": 680,
+  "details": {
+   "boat shaft g#om#try {'drawn_fraction_vs_v#': #}": 504,
+   "boat shaft g#om#try {'shaft_axis': #, 'shaft_cross': #, 'drawn_fraction_vs_v#': #}": 120,
+   "boat shaft g#om#try {'shaft_cross': #, 'drawn_fraction_vs_v#': #}": 56
+  }
+ },
+ {
+  "kind": "boat-shaft-geometry",
+  "object": "Shaft | trireme",
+  "n": 680,
+  "fmin": 1,
+  "fmax": 680,
+  "details": {
+   "boat shaft g#om#try {'drawn_fraction_vs_v#': #}": 504,
+   "boat shaft g#om#try {'shaft_axis': #, 'shaft_cross': #, 'drawn_fraction_vs_v#': #}": 95,
+   "boat shaft g#om#try {'shaft_cross': #, 'drawn_fraction_vs_v#': #}": 81
+  }
+ },
+ {
+  "kind": "boat-shaft-geometry",
+  "object": "Shaft | carrack",
+  "n": 680,
+  "fmin": 1,
+  "fmax": 680,
+  "details": {
+   "boat shaft g#om#try {'drawn_fraction_vs_v#': #}": 505,
+   "boat shaft g#om#try {'shaft_axis': #, 'shaft_cross': #, 'drawn_fraction_vs_v#': #}": 115,
+   "boat shaft g#om#try {'shaft_cross': #, 'drawn_fraction_vs_v#': #}": 60
+  }
+ },
+ {
+  "kind": "boat-shaft-geometry",
+  "object": "Shaft | hovercraft",
+  "n": 680,
+  "fmin": 1,
+  "fmax": 680,
+  "details": {
+   "boat shaft g#om#try {'shaft_axis': #, 'drawn_fraction_vs_v#': #}": 504,
+   "boat shaft g#om#try {'shaft_axis': #, 'shaft_cross': #, 'drawn_fraction_vs_v#': #}": 176
+  }
+ },
+ {
+  "kind": "head-geometry",
+  "object": "Arrowhead.011",
+  "n": 680,
+  "fmin": 1,
+  "fmax": 680,
+  "details": {
+   "boat h#ad g#om#try {'h#ad_axis': #, 'pop_vs_v#': #}": 617,
+   "boat h#ad g#om#try {'h#ad_axis': #}": 63
+  }
+ },
+ {
+  "kind": "boat-shaft-geometry",
+  "object": "Shaft | houseboat",
+  "n": 680,
+  "fmin": 1,
+  "fmax": 680,
+  "details": {
+   "boat shaft g#om#try {'shaft_axis': #, 'drawn_fraction_vs_v#': #}": 504,
+   "boat shaft g#om#try {'shaft_axis': #, 'shaft_cross': #, 'drawn_fraction_vs_v#': #}": 176
+  }
+ },
+ {
+  "kind": "head-geometry",
+  "object": "Arrowhead.012",
+  "n": 680,
+  "fmin": 1,
+  "fmax": 680,
+  "details": {
+   "boat h#ad g#om#try {'h#ad_axis': #, 'pop_vs_v#': #}": 397,
+   "boat h#ad g#om#try {'h#ad_axis': #}": 283
+  }
+ },
+ {
+  "kind": "boat-shaft-geometry",
+  "object": "Shaft | speedboat",
+  "n": 680,
+  "fmin": 1,
+  "fmax": 680,
+  "details": {
+   "boat shaft g#om#try {'shaft_axis': #, 'drawn_fraction_vs_v#': #}": 504,
+   "boat shaft g#om#try {'shaft_axis': #, 'shaft_cross': #, 'drawn_fraction_vs_v#': #}": 176
+  }
+ },
+ {
+  "kind": "head-geometry",
+  "object": "Arrowhead.013",
+  "n": 680,
+  "fmin": 1,
+  "fmax": 680,
+  "details": {
+   "boat h#ad g#om#try {'h#ad_axis': #, 'pop_vs_v#': #}": 402,
+   "boat h#ad g#om#try {'h#ad_axis': #}": 278
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B007 | LANGUAGE MODELS#2",
+  "n": 680,
+  "fmin": 1,
+  "fmax": 680,
+  "details": {
+   "r#f Fals# g#n Tru#": 680
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Porcelain pin.090",
+  "n": 679,
+  "fmin": 2,
+  "fmax": 680,
+  "details": {
+   "#rr #": 679
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Porcelain pin.091",
+  "n": 679,
+  "fmin": 2,
+  "fmax": 680,
+  "details": {
+   "#rr #": 679
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "SIZE | enamel",
+  "n": 644,
+  "fmin": 37,
+  "fmax": 680,
+  "details": {
+   "r#f Fals# g#n Tru#": 644
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Ink | SIZE",
+  "n": 644,
+  "fmin": 37,
+  "fmax": 680,
+  "details": {
+   "r#f Fals# g#n Tru#": 644
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "EARLIER | enamel",
+  "n": 644,
+  "fmin": 37,
+  "fmax": 680,
+  "details": {
+   "r#f Fals# g#n Tru#": 644
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Ink | EARLIER",
+  "n": 644,
+  "fmin": 37,
+  "fmax": 680,
+  "details": {
+   "r#f Fals# g#n Tru#": 644
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "RECENT | enamel",
+  "n": 644,
+  "fmin": 37,
+  "fmax": 680,
+  "details": {
+   "r#f Fals# g#n Tru#": 644
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Ink | RECENT",
+  "n": 644,
+  "fmin": 37,
+  "fmax": 680,
+  "details": {
+   "r#f Fals# g#n Tru#": 644
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Ink | SIZE#2",
+  "n": 644,
+  "fmin": 37,
+  "fmax": 680,
+  "details": {
+   "r#f Fals# g#n Tru#": 644
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Ink | EARLIER#2",
+  "n": 644,
+  "fmin": 37,
+  "fmax": 680,
+  "details": {
+   "r#f Fals# g#n Tru#": 644
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Ink | RECENT#2",
+  "n": 644,
+  "fmin": 37,
+  "fmax": 680,
+  "details": {
+   "r#f Fals# g#n Tru#": 644
+  }
+ },
+ {
+  "kind": "head-geometry",
+  "object": "Arrowhead.003",
+  "n": 617,
+  "fmin": 64,
+  "fmax": 680,
+  "details": {
+   "boat h#ad g#om#try {'pop_vs_v#': #}": 513,
+   "boat h#ad g#om#try {'h#ad_axis': #, 'pop_vs_v#': #}": 104
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Shaft | cutter",
+  "n": 565,
+  "fmin": 1,
+  "fmax": 565,
+  "details": {
+   "r#f Fals# g#n Tru#": 565
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Arrowhead.015",
+  "n": 565,
+  "fmin": 1,
+  "fmax": 565,
+  "details": {
+   "r#f Fals# g#n Tru#": 565
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Principal measure",
+  "n": 538,
+  "fmin": 143,
+  "fmax": 680,
+  "details": {
+   "#rr #": 538
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Principal measure.001",
+  "n": 538,
+  "fmin": 143,
+  "fmax": 680,
+  "details": {
+   "#rr #": 538
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to size",
+  "n": 537,
+  "fmin": 144,
+  "fmax": 680,
+  "details": {
+   "#rr #": 537
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to size.001",
+  "n": 537,
+  "fmin": 144,
+  "fmax": 680,
+  "details": {
+   "#rr #": 537
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to history",
+  "n": 537,
+  "fmin": 144,
+  "fmax": 680,
+  "details": {
+   "#rr #": 537
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to history.001",
+  "n": 537,
+  "fmin": 144,
+  "fmax": 680,
+  "details": {
+   "#rr #": 537
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to history.002",
+  "n": 535,
+  "fmin": 146,
+  "fmax": 680,
+  "details": {
+   "#rr #": 535
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to history.003",
+  "n": 535,
+  "fmin": 146,
+  "fmax": 680,
+  "details": {
+   "#rr #": 535
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to size.002",
+  "n": 534,
+  "fmin": 147,
+  "fmax": 680,
+  "details": {
+   "#rr #": 534
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to size.003",
+  "n": 534,
+  "fmin": 147,
+  "fmax": 680,
+  "details": {
+   "#rr #": 534
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to size.004",
+  "n": 532,
+  "fmin": 149,
+  "fmax": 680,
+  "details": {
+   "#rr #": 532
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to size.005",
+  "n": 532,
+  "fmin": 149,
+  "fmax": 680,
+  "details": {
+   "#rr #": 532
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to history.004",
+  "n": 532,
+  "fmin": 149,
+  "fmax": 680,
+  "details": {
+   "#rr #": 532
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to history.005",
+  "n": 532,
+  "fmin": 149,
+  "fmax": 680,
+  "details": {
+   "#rr #": 532
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to size.006",
+  "n": 530,
+  "fmin": 151,
+  "fmax": 680,
+  "details": {
+   "#rr #": 530
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to size.007",
+  "n": 530,
+  "fmin": 151,
+  "fmax": 680,
+  "details": {
+   "#rr #": 530
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to history.006",
+  "n": 530,
+  "fmin": 151,
+  "fmax": 680,
+  "details": {
+   "#rr #": 530
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to history.007",
+  "n": 530,
+  "fmin": 151,
+  "fmax": 680,
+  "details": {
+   "#rr #": 530
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to history.008",
+  "n": 528,
+  "fmin": 153,
+  "fmax": 680,
+  "details": {
+   "#rr #": 528
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to history.009",
+  "n": 528,
+  "fmin": 153,
+  "fmax": 680,
+  "details": {
+   "#rr #": 528
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to size.008",
+  "n": 527,
+  "fmin": 154,
+  "fmax": 680,
+  "details": {
+   "#rr #": 527
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to size.009",
+  "n": 527,
+  "fmin": 154,
+  "fmax": 680,
+  "details": {
+   "#rr #": 527
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to history.010",
+  "n": 526,
+  "fmin": 155,
+  "fmax": 680,
+  "details": {
+   "#rr #": 526
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to history.011",
+  "n": 526,
+  "fmin": 155,
+  "fmax": 680,
+  "details": {
+   "#rr #": 526
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to size.010",
+  "n": 525,
+  "fmin": 156,
+  "fmax": 680,
+  "details": {
+   "#rr #": 525
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to size.011",
+  "n": 525,
+  "fmin": 156,
+  "fmax": 680,
+  "details": {
+   "#rr #": 525
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to size.012",
+  "n": 523,
+  "fmin": 158,
+  "fmax": 680,
+  "details": {
+   "#rr #": 523
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to size.013",
+  "n": 523,
+  "fmin": 158,
+  "fmax": 680,
+  "details": {
+   "#rr #": 523
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to history.012",
+  "n": 523,
+  "fmin": 158,
+  "fmax": 680,
+  "details": {
+   "#rr #": 523
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to history.013",
+  "n": 523,
+  "fmin": 158,
+  "fmax": 680,
+  "details": {
+   "#rr #": 523
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to history.014",
+  "n": 521,
+  "fmin": 160,
+  "fmax": 680,
+  "details": {
+   "#rr #": 521
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to history.015",
+  "n": 521,
+  "fmin": 160,
+  "fmax": 680,
+  "details": {
+   "#rr #": 521
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to history.016",
+  "n": 519,
+  "fmin": 162,
+  "fmax": 680,
+  "details": {
+   "#rr #": 519
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to history.017",
+  "n": 519,
+  "fmin": 162,
+  "fmax": 680,
+  "details": {
+   "#rr #": 519
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to history.018",
+  "n": 517,
+  "fmin": 164,
+  "fmax": 680,
+  "details": {
+   "#rr #": 517
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to history.019",
+  "n": 517,
+  "fmin": 164,
+  "fmax": 680,
+  "details": {
+   "#rr #": 517
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to history.020",
+  "n": 514,
+  "fmin": 167,
+  "fmax": 680,
+  "details": {
+   "#rr #": 514
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Parallel to history.021",
+  "n": 514,
+  "fmin": 167,
+  "fmax": 680,
+  "details": {
+   "#rr #": 514
+  }
+ },
+ {
+  "kind": "head-geometry",
+  "object": "Arrowhead.009",
+  "n": 189,
+  "fmin": 214,
+  "fmax": 680,
+  "details": {
+   "boat h#ad g#om#try {'h#ad_axis': #, 'pop_vs_v#': #}": 95,
+   "boat h#ad g#om#try {'pop_vs_v#': #}": 94
+  }
+ },
+ {
+  "kind": "head-geometry",
+  "object": "Arrowhead.004",
+  "n": 174,
+  "fmin": 507,
+  "fmax": 680,
+  "details": {
+   "boat h#ad g#om#try {'h#ad_axis': #, 'pop_vs_v#': #}": 139,
+   "boat h#ad g#om#try {'pop_vs_v#': #}": 35
+  }
+ },
+ {
+  "kind": "head-geometry",
+  "object": "Arrowhead.008",
+  "n": 174,
+  "fmin": 507,
+  "fmax": 680,
+  "details": {
+   "boat h#ad g#om#try {'h#ad_axis': #, 'pop_vs_v#': #}": 120,
+   "boat h#ad g#om#try {'pop_vs_v#': #}": 54
+  }
+ },
+ {
+  "kind": "head-geometry",
+  "object": "Arrowhead.010",
+  "n": 174,
+  "fmin": 507,
+  "fmax": 680,
+  "details": {
+   "boat h#ad g#om#try {'h#ad_axis': #, 'pop_vs_v#': #}": 115,
+   "boat h#ad g#om#try {'pop_vs_v#': #}": 59
+  }
+ },
+ {
+  "kind": "head-geometry",
+  "object": "Arrowhead.002",
+  "n": 173,
+  "fmin": 508,
+  "fmax": 680,
+  "details": {
+   "boat h#ad g#om#try {'h#ad_axis': #, 'pop_vs_v#': #}": 109,
+   "boat h#ad g#om#try {'pop_vs_v#': #}": 64
+  }
+ },
+ {
+  "kind": "head-geometry",
+  "object": "Arrowhead.007",
+  "n": 169,
+  "fmin": 512,
+  "fmax": 680,
+  "details": {
+   "boat h#ad g#om#try {'h#ad_axis': #, 'pop_vs_v#': #}": 134,
+   "boat h#ad g#om#try {'pop_vs_v#': #}": 35
+  }
+ },
+ {
+  "kind": "boat-shaft-geometry",
+  "object": "Shaft | cutter",
+  "n": 115,
+  "fmin": 566,
+  "fmax": 680,
+  "details": {
+   "boat shaft g#om#try {'shaft_axis': #, 'shaft_cross': #, 'drawn_fraction_vs_v#': #}": 115
+  }
+ },
+ {
+  "kind": "head-geometry",
+  "object": "Arrowhead.015",
+  "n": 115,
+  "fmin": 566,
+  "fmax": 680,
+  "details": {
+   "boat h#ad g#om#try {'h#ad_axis': #, 'pop_vs_v#': #}": 115
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm core",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm edge",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm core.001",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm edge.001",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm core.002",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm edge.002",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm core.003",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm edge.003",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm core.004",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm edge.004",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm core.005",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm edge.005",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm core.006",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm edge.006",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm core.007",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm edge.007",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm core.008",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm edge.008",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm core.009",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm edge.009",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm core.010",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm edge.010",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm core.011",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm edge.011",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm core.012",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm edge.012",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm core.013",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm edge.013",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm core.014",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm edge.014",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm core.015",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm edge.015",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm core.016",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm edge.016",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm core.017",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm edge.017",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm core.018",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm edge.018",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm core.019",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm edge.019",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm core.020",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Drop | warm edge.020",
+  "n": 112,
+  "fmin": 195,
+  "fmax": 306,
+  "details": {
+   "#rr #": 112
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Pivot",
+  "n": 111,
+  "fmin": 146,
+  "fmax": 256,
+  "details": {
+   "#rr #": 111
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Brass stud",
+  "n": 111,
+  "fmin": 146,
+  "fmax": 256,
+  "details": {
+   "#rr #": 111
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to size",
+  "n": 67,
+  "fmin": 77,
+  "fmax": 143,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to size.001",
+  "n": 67,
+  "fmin": 77,
+  "fmax": 143,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to size.002",
+  "n": 67,
+  "fmin": 80,
+  "fmax": 146,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to size.003",
+  "n": 67,
+  "fmin": 80,
+  "fmax": 146,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to size.004",
+  "n": 67,
+  "fmin": 82,
+  "fmax": 148,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to size.005",
+  "n": 67,
+  "fmin": 82,
+  "fmax": 148,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to size.006",
+  "n": 67,
+  "fmin": 84,
+  "fmax": 150,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to size.007",
+  "n": 67,
+  "fmin": 84,
+  "fmax": 150,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to size.008",
+  "n": 67,
+  "fmin": 87,
+  "fmax": 153,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to size.009",
+  "n": 67,
+  "fmin": 87,
+  "fmax": 153,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to size.010",
+  "n": 67,
+  "fmin": 89,
+  "fmax": 155,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to size.011",
+  "n": 67,
+  "fmin": 89,
+  "fmax": 155,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to size.012",
+  "n": 67,
+  "fmin": 91,
+  "fmax": 157,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to size.013",
+  "n": 67,
+  "fmin": 91,
+  "fmax": 157,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to history",
+  "n": 67,
+  "fmin": 77,
+  "fmax": 143,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to history.001",
+  "n": 67,
+  "fmin": 77,
+  "fmax": 143,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to history.002",
+  "n": 67,
+  "fmin": 79,
+  "fmax": 145,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to history.003",
+  "n": 67,
+  "fmin": 79,
+  "fmax": 145,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to history.004",
+  "n": 67,
+  "fmin": 82,
+  "fmax": 148,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to history.005",
+  "n": 67,
+  "fmin": 82,
+  "fmax": 148,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to history.006",
+  "n": 67,
+  "fmin": 84,
+  "fmax": 150,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to history.007",
+  "n": 67,
+  "fmin": 84,
+  "fmax": 150,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to history.008",
+  "n": 67,
+  "fmin": 86,
+  "fmax": 152,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to history.009",
+  "n": 67,
+  "fmin": 86,
+  "fmax": 152,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to history.010",
+  "n": 67,
+  "fmin": 88,
+  "fmax": 154,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to history.011",
+  "n": 67,
+  "fmin": 88,
+  "fmax": 154,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to history.012",
+  "n": 67,
+  "fmin": 91,
+  "fmax": 157,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to history.013",
+  "n": 67,
+  "fmin": 91,
+  "fmax": 157,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to history.014",
+  "n": 67,
+  "fmin": 93,
+  "fmax": 159,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to history.015",
+  "n": 67,
+  "fmin": 93,
+  "fmax": 159,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to history.016",
+  "n": 67,
+  "fmin": 95,
+  "fmax": 161,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to history.017",
+  "n": 67,
+  "fmin": 95,
+  "fmax": 161,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to history.018",
+  "n": 67,
+  "fmin": 97,
+  "fmax": 163,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to history.019",
+  "n": 67,
+  "fmin": 97,
+  "fmax": 163,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to history.020",
+  "n": 67,
+  "fmin": 100,
+  "fmax": 166,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Parallel to history.021",
+  "n": 67,
+  "fmin": 100,
+  "fmax": 166,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Pivot",
+  "n": 67,
+  "fmin": 79,
+  "fmax": 145,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Brass stud",
+  "n": 67,
+  "fmin": 79,
+  "fmax": 145,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Principal measure",
+  "n": 67,
+  "fmin": 76,
+  "fmax": 142,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Principal measure.001",
+  "n": 67,
+  "fmin": 76,
+  "fmax": 142,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Focus ring.002",
+  "n": 67,
+  "fmin": 98,
+  "fmax": 164,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Focus ring.003",
+  "n": 67,
+  "fmin": 98,
+  "fmax": 164,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Porcelain pin.002",
+  "n": 67,
+  "fmin": 98,
+  "fmax": 164,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm core",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm edge",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm core.001",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm edge.001",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm core.002",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm edge.002",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm core.003",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm edge.003",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm core.004",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm edge.004",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm core.005",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm edge.005",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm core.006",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm edge.006",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm core.007",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm edge.007",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm core.008",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm edge.008",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm core.009",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm edge.009",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm core.010",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm edge.010",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm core.011",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm edge.011",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm core.012",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm edge.012",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm core.013",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm edge.013",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm core.014",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm edge.014",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm core.015",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm edge.015",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm core.016",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm edge.016",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm core.017",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm edge.017",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm core.018",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm edge.018",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm core.019",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm edge.019",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm core.020",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Drop | warm edge.020",
+  "n": 67,
+  "fmin": 128,
+  "fmax": 194,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Focus ring.002#2",
+  "n": 67,
+  "fmin": 98,
+  "fmax": 164,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Focus ring.003#2",
+  "n": 67,
+  "fmin": 98,
+  "fmax": 164,
+  "details": {
+   "r#f Tru# g#n Fals#": 67
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Radial light",
+  "n": 56,
+  "fmin": 154,
+  "fmax": 235,
+  "details": {
+   "r#f Tru# g#n Fals#": 28,
+   "r#f Fals# g#n Tru#": 28
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Focus ring",
+  "n": 56,
+  "fmin": 154,
+  "fmax": 235,
+  "details": {
+   "r#f Tru# g#n Fals#": 28,
+   "r#f Fals# g#n Tru#": 28
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Focus ring#2",
+  "n": 56,
+  "fmin": 154,
+  "fmax": 235,
+  "details": {
+   "r#f Tru# g#n Fals#": 28,
+   "r#f Fals# g#n Tru#": 28
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Right angle",
+  "n": 50,
+  "fmin": 172,
+  "fmax": 221,
+  "details": {
+   "r#f Tru# g#n Fals#": 50
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Right angle.001",
+  "n": 50,
+  "fmin": 172,
+  "fmax": 221,
+  "details": {
+   "r#f Tru# g#n Fals#": 50
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Right angle#2",
+  "n": 50,
+  "fmin": 172,
+  "fmax": 221,
+  "details": {
+   "r#f Tru# g#n Fals#": 50
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Right angle.001#2",
+  "n": 50,
+  "fmin": 172,
+  "fmax": 221,
+  "details": {
+   "r#f Tru# g#n Fals#": 50
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B037 | Radial light.001",
+  "n": 46,
+  "fmin": 440,
+  "fmax": 515,
+  "details": {
+   "r#f Fals# g#n Tru#": 23,
+   "r#f Tru# g#n Fals#": 23
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Focus ring.001",
+  "n": 46,
+  "fmin": 440,
+  "fmax": 515,
+  "details": {
+   "r#f Fals# g#n Tru#": 23,
+   "r#f Tru# g#n Fals#": 23
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Focus ring.001#2",
+  "n": 46,
+  "fmin": 440,
+  "fmax": 515,
+  "details": {
+   "r#f Fals# g#n Tru#": 23,
+   "r#f Tru# g#n Fals#": 23
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Scale notch",
+  "n": 40,
+  "fmin": 54,
+  "fmax": 93,
+  "details": {
+   "#rr #": 40
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Scale notch.001",
+  "n": 40,
+  "fmin": 54,
+  "fmax": 93,
+  "details": {
+   "#rr #": 40
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Scale notch.002",
+  "n": 40,
+  "fmin": 54,
+  "fmax": 93,
+  "details": {
+   "#rr #": 40
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Scale notch.003",
+  "n": 40,
+  "fmin": 54,
+  "fmax": 93,
+  "details": {
+   "#rr #": 40
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Scale notch.004",
+  "n": 40,
+  "fmin": 54,
+  "fmax": 93,
+  "details": {
+   "#rr #": 40
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Scale notch.005",
+  "n": 40,
+  "fmin": 54,
+  "fmax": 93,
+  "details": {
+   "#rr #": 40
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Scale notch.006",
+  "n": 40,
+  "fmin": 54,
+  "fmax": 93,
+  "details": {
+   "#rr #": 40
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Scale notch.007",
+  "n": 40,
+  "fmin": 54,
+  "fmax": 93,
+  "details": {
+   "#rr #": 40
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Time notch",
+  "n": 40,
+  "fmin": 54,
+  "fmax": 93,
+  "details": {
+   "#rr #": 40
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Time notch.001",
+  "n": 40,
+  "fmin": 54,
+  "fmax": 93,
+  "details": {
+   "#rr #": 40
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Time notch.002",
+  "n": 40,
+  "fmin": 54,
+  "fmax": 93,
+  "details": {
+   "#rr #": 40
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Time notch.003",
+  "n": 40,
+  "fmin": 54,
+  "fmax": 93,
+  "details": {
+   "#rr #": 40
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Time notch.004",
+  "n": 40,
+  "fmin": 54,
+  "fmax": 93,
+  "details": {
+   "#rr #": 40
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Time notch.005",
+  "n": 40,
+  "fmin": 54,
+  "fmax": 93,
+  "details": {
+   "#rr #": 40
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Time notch.006",
+  "n": 40,
+  "fmin": 54,
+  "fmax": 93,
+  "details": {
+   "#rr #": 40
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Time notch.007",
+  "n": 40,
+  "fmin": 54,
+  "fmax": 93,
+  "details": {
+   "#rr #": 40
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Radial light.001",
+  "n": 30,
+  "fmin": 463,
+  "fmax": 492,
+  "details": {
+   "#rr #": 30
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Focus ring.001",
+  "n": 30,
+  "fmin": 463,
+  "fmax": 492,
+  "details": {
+   "#rr #": 30
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Focus ring.001#2",
+  "n": 30,
+  "fmin": 463,
+  "fmax": 492,
+  "details": {
+   "#rr #": 30
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Leader thread | houseboat",
+  "n": 29,
+  "fmin": 18,
+  "fmax": 46,
+  "details": {
+   "r#f Tru# g#n Fals#": 29
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "B035 | Copper line",
+  "n": 29,
+  "fmin": 18,
+  "fmax": 46,
+  "details": {
+   "r#f Tru# g#n Fals#": 29
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Spindle | inlay",
+  "n": 29,
+  "fmin": 58,
+  "fmax": 86,
+  "details": {
+   "#rr #": 29
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "B037 | Radial light",
+  "n": 26,
+  "fmin": 182,
+  "fmax": 207,
+  "details": {
+   "#rr #": 26
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Focus ring",
+  "n": 26,
+  "fmin": 182,
+  "fmax": 207,
+  "details": {
+   "#rr #": 26
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Focus ring#2",
+  "n": 26,
+  "fmin": 182,
+  "fmax": 207,
+  "details": {
+   "#rr #": 26
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Focus ring.002",
+  "n": 16,
+  "fmin": 165,
+  "fmax": 180,
+  "details": {
+   "#rr #": 16
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Focus ring.003",
+  "n": 16,
+  "fmin": 165,
+  "fmax": 180,
+  "details": {
+   "#rr #": 16
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Porcelain pin.002",
+  "n": 16,
+  "fmin": 165,
+  "fmax": 180,
+  "details": {
+   "#rr #": 16
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Focus ring.002#2",
+  "n": 16,
+  "fmin": 165,
+  "fmax": 180,
+  "details": {
+   "#rr #": 16
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Focus ring.003#2",
+  "n": 16,
+  "fmin": 165,
+  "fmax": 180,
+  "details": {
+   "#rr #": 16
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Rim | speedboat",
+  "n": 14,
+  "fmin": 14,
+  "fmax": 28,
+  "details": {
+   "#rr #": 14
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Glaze | speedboat",
+  "n": 14,
+  "fmin": 14,
+  "fmax": 28,
+  "details": {
+   "#rr #": 14
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Ink | SPEEDBOAT",
+  "n": 14,
+  "fmin": 14,
+  "fmax": 28,
+  "details": {
+   "#rr #": 14
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Ink | SPEEDBOAT#2",
+  "n": 14,
+  "fmin": 14,
+  "fmax": 28,
+  "details": {
+   "#rr #": 14
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "SIZE | enamel",
+  "n": 13,
+  "fmin": 24,
+  "fmax": 36,
+  "details": {
+   "#rr #": 13
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Ink | SIZE",
+  "n": 13,
+  "fmin": 24,
+  "fmax": 36,
+  "details": {
+   "#rr #": 13
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "EARLIER | enamel",
+  "n": 13,
+  "fmin": 24,
+  "fmax": 36,
+  "details": {
+   "#rr #": 13
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Ink | EARLIER",
+  "n": 13,
+  "fmin": 24,
+  "fmax": 36,
+  "details": {
+   "#rr #": 13
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "RECENT | enamel",
+  "n": 13,
+  "fmin": 24,
+  "fmax": 36,
+  "details": {
+   "#rr #": 13
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Ink | RECENT",
+  "n": 13,
+  "fmin": 24,
+  "fmax": 36,
+  "details": {
+   "#rr #": 13
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Ink | SIZE#2",
+  "n": 13,
+  "fmin": 24,
+  "fmax": 36,
+  "details": {
+   "#rr #": 13
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Ink | EARLIER#2",
+  "n": 13,
+  "fmin": 24,
+  "fmax": 36,
+  "details": {
+   "#rr #": 13
+  }
+ },
+ {
+  "kind": "matrix",
+  "object": "Ink | RECENT#2",
+  "n": 13,
+  "fmin": 24,
+  "fmax": 36,
+  "details": {
+   "#rr #": 13
+  }
+ },
+ {
+  "kind": "head-geometry-refused",
+  "object": "Arrowhead",
+  "n": 1,
+  "fmin": 58,
+  "fmax": 58,
+  "details": {
+   "d#clar#d h#ad 'Arrowh#ad' has G#N nam# 'Arrowh#ad': not 'Arrowh#ad | '<boat|rod>, so no h#ad judg# appli#s; d#clar# its g#om#try or a built nam# (#ntry arrow#world#siz#); drawn on # fram#(s) in rang#, g#om#try not judg#d until d#clar#d": 1
+  }
+ },
+ {
+  "kind": "missing-in-gen",
+  "object": "Filament | speedboat",
+  "n": 1,
+  "fmin": 608,
+  "fmax": 608,
+  "details": {
+   "Filam#nt | sp#dboat": 1
+  }
+ },
+ {
+  "kind": "missing-in-gen",
+  "object": "Filament | houseboat",
+  "n": 1,
+  "fmin": 608,
+  "fmax": 608,
+  "details": {
+   "Filam#nt | hous#boat": 1
+  }
+ },
+ {
+  "kind": "presence",
+  "object": "Leader thread | carrack",
+  "n": 1,
+  "fmin": 17,
+  "fmax": 17,
+  "details": {
+   "r#f Fals# g#n Tru#": 1
+  }
+ },
+ {
+  "kind": "missing-in-gen",
+  "object": "Filament | galleon",
+  "n": 1,
+  "fmin": 604,
+  "fmax": 604,
+  "details": {
+   "Filam#nt | gall#on": 1
+  }
+ },
+ {
+  "kind": "missing-in-gen",
+  "object": "Filament | yacht",
+  "n": 1,
+  "fmin": 604,
+  "fmax": 604,
+  "details": {
+   "Filam#nt | yacht": 1
+  }
+ },
+ {
+  "kind": "missing-in-gen",
+  "object": "Filament | runabout",
+  "n": 1,
+  "fmin": 574,
+  "fmax": 574,
+  "details": {
+   "Filam#nt | runabout": 1
+  }
+ },
+ {
+  "kind": "missing-in-gen",
+  "object": "Filament | canoe",
+  "n": 1,
+  "fmin": 574,
+  "fmax": 574,
+  "details": {
+   "Filam#nt | cano#": 1
+  }
+ },
+ {
+  "kind": "missing-in-gen",
+  "object": "Filament | kayak",
+  "n": 1,
+  "fmin": 589,
+  "fmax": 589,
+  "details": {
+   "Filam#nt | kayak": 1
+  }
+ },
+ {
+  "kind": "missing-in-gen",
+  "object": "Filament | coracle",
+  "n": 1,
+  "fmin": 574,
+  "fmax": 574,
+  "details": {
+   "Filam#nt | coracl#": 1
+  }
+ },
+ {
+  "kind": "missing-in-gen",
+  "object": "Filament | longship",
+  "n": 1,
+  "fmin": 589,
+  "fmax": 589,
+  "details": {
+   "Filam#nt | longship": 1
+  }
+ },
+ {
+  "kind": "missing-in-gen",
+  "object": "Filament | trireme",
+  "n": 1,
+  "fmin": 619,
+  "fmax": 619,
+  "details": {
+   "Filam#nt | trir#m#": 1
+  }
+ },
+ {
+  "kind": "missing-in-gen",
+  "object": "Filament | carrack",
+  "n": 1,
+  "fmin": 589,
+  "fmax": 589,
+  "details": {
+   "Filam#nt | carrack": 1
+  }
+ },
+ {
+  "kind": "missing-in-gen",
+  "object": "Filament | hovercraft",
+  "n": 1,
+  "fmin": 604,
+  "fmax": 604,
+  "details": {
+   "Filam#nt | hov#rcraft": 1
+  }
+ },
+ {
+  "kind": "missing-in-gen",
+  "object": "Filament | cutter",
+  "n": 1,
+  "fmin": 619,
+  "fmax": 619,
+  "details": {
+   "Filam#nt | cutt#r": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid|Glow|0|0",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid|Glow|0|1",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid|Glow|0|2",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.001|Glow|0|0",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.001|Glow|0|1",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.001|Glow|0|2",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.002|Glow|0|0",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.002|Glow|0|1",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.002|Glow|0|2",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.003|Glow|0|0",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.003|Glow|0|1",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.003|Glow|0|2",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.004|Glow|0|0",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.004|Glow|0|1",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.004|Glow|0|2",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.005|Glow|0|0",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.005|Glow|0|1",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.005|Glow|0|2",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.006|Glow|0|0",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.006|Glow|0|1",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.006|Glow|0|2",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.007|Glow|0|0",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.007|Glow|0|1",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.007|Glow|0|2",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.008|Glow|0|0",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.008|Glow|0|1",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.008|Glow|0|2",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.009|Glow|0|0",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.009|Glow|0|1",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.009|Glow|0|2",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.010|Glow|0|0",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.010|Glow|0|1",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.010|Glow|0|2",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.011|Glow|0|0",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.011|Glow|0|1",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.011|Glow|0|2",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.012|Glow|0|0",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.012|Glow|0|1",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.012|Glow|0|2",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.013|Glow|0|0",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.013|Glow|0|1",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.013|Glow|0|2",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.014|Glow|0|0",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.014|Glow|0|1",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.014|Glow|0|2",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.015|Glow|0|0",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.015|Glow|0|1",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.015|Glow|0|2",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.016|Glow|0|0",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.016|Glow|0|1",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.016|Glow|0|2",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.017|Glow|0|0",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.017|Glow|0|1",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Grid.017|Glow|0|2",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Principal axes|Glow|0|0",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Principal axes|Glow|0|1",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Principal axes|Glow|0|2",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Passing light 153|Glow|0|0",
+  "n": 1,
+  "fmin": 154,
+  "fmax": 154,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Passing light 153|Glow|0|1",
+  "n": 1,
+  "fmin": 154,
+  "fmax": 154,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Passing light 153|Glow|0|2",
+  "n": 1,
+  "fmin": 162,
+  "fmax": 162,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Passing light 452|Glow|0|0",
+  "n": 1,
+  "fmin": 440,
+  "fmax": 440,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Passing light 452|Glow|0|1",
+  "n": 1,
+  "fmin": 440,
+  "fmax": 440,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | Passing light 452|Glow|0|2",
+  "n": 1,
+  "fmin": 448,
+  "fmax": 448,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | galleon | tablet|Body|0|0",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | galleon | tablet|Body|0|1",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | galleon | tablet|Body|0|2",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | galleon | tablet|Bounce|0|0",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | galleon | tablet|Bounce|0|1",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | galleon | tablet|Bounce|0|2",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | yacht | tablet|Body|0|0",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | yacht | tablet|Body|0|1",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | yacht | tablet|Body|0|2",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | yacht | tablet|Bounce|0|0",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | yacht | tablet|Bounce|0|1",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | yacht | tablet|Bounce|0|2",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | runabout | tablet|Body|0|0",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | runabout | tablet|Body|0|1",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | runabout | tablet|Body|0|2",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | runabout | tablet|Bounce|0|0",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | runabout | tablet|Bounce|0|1",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | runabout | tablet|Bounce|0|2",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | canoe | tablet|Body|0|0",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | canoe | tablet|Body|0|1",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | canoe | tablet|Body|0|2",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | canoe | tablet|Bounce|0|0",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | canoe | tablet|Bounce|0|1",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | canoe | tablet|Bounce|0|2",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | kayak | tablet|Body|0|0",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | kayak | tablet|Body|0|1",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | kayak | tablet|Body|0|2",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | kayak | tablet|Bounce|0|0",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | kayak | tablet|Bounce|0|1",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | kayak | tablet|Bounce|0|2",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | speedboat | line|Body|0|0",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | speedboat | line|Body|0|1",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | speedboat | line|Body|0|2",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | speedboat | line|Bounce|0|0",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | speedboat | line|Bounce|0|1",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | speedboat | line|Bounce|0|2",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | speedboat | edge|Body|0|0",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | speedboat | edge|Body|0|1",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | speedboat | edge|Body|0|2",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | speedboat | edge|Bounce|0|0",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | speedboat | edge|Bounce|0|1",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | speedboat | edge|Bounce|0|2",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | speedboat | tablet|Body|0|0",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | speedboat | tablet|Body|0|1",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | speedboat | tablet|Body|0|2",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | speedboat | tablet|Bounce|0|0",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | speedboat | tablet|Bounce|0|1",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | speedboat | tablet|Bounce|0|2",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | houseboat | line|Body|0|0",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | houseboat | line|Body|0|1",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | houseboat | line|Body|0|2",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | houseboat | line|Bounce|0|0",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | houseboat | line|Bounce|0|1",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | houseboat | line|Bounce|0|2",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | houseboat | edge|Body|0|0",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | houseboat | edge|Body|0|1",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | houseboat | edge|Body|0|2",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | houseboat | edge|Bounce|0|0",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | houseboat | edge|Bounce|0|1",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | houseboat | edge|Bounce|0|2",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | houseboat | tablet|Body|0|0",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | houseboat | tablet|Body|0|1",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | houseboat | tablet|Body|0|2",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | houseboat | tablet|Bounce|0|0",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | houseboat | tablet|Bounce|0|1",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | houseboat | tablet|Bounce|0|2",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | coracle | tablet|Body|0|0",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | coracle | tablet|Body|0|1",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | coracle | tablet|Body|0|2",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | coracle | tablet|Bounce|0|0",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | coracle | tablet|Bounce|0|1",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | coracle | tablet|Bounce|0|2",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | longship | tablet|Body|0|0",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | longship | tablet|Body|0|1",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | longship | tablet|Body|0|2",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | longship | tablet|Bounce|0|0",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | longship | tablet|Bounce|0|1",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | longship | tablet|Bounce|0|2",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | trireme | tablet|Body|0|0",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | trireme | tablet|Body|0|1",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | trireme | tablet|Body|0|2",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | trireme | tablet|Bounce|0|0",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | trireme | tablet|Bounce|0|1",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | trireme | tablet|Bounce|0|2",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | carrack | tablet|Body|0|0",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | carrack | tablet|Body|0|1",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | carrack | tablet|Body|0|2",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | carrack | tablet|Bounce|0|0",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | carrack | tablet|Bounce|0|1",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | carrack | tablet|Bounce|0|2",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | hovercraft | tablet|Body|0|0",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | hovercraft | tablet|Body|0|1",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | hovercraft | tablet|Body|0|2",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | hovercraft | tablet|Bounce|0|0",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | hovercraft | tablet|Bounce|0|1",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | hovercraft | tablet|Bounce|0|2",
+  "n": 1,
+  "fmin": 2,
+  "fmax": 2,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | cutter | tablet|Body|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | cutter | tablet|Body|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | cutter | tablet|Body|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | cutter | tablet|Bounce|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | cutter | tablet|Bounce|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Map | cutter | tablet|Bounce|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | History axis|Glow|0|0",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | History axis|Glow|0|1",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel",
+  "object": "look|Speed grid | History axis|Glow|0|2",
+  "n": 1,
+  "fmin": 131,
+  "fmax": 131,
+  "details": {
+   "g#n/r#f look valu# diff#rs on # fram#(s)": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 01|Body|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 01|Body|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 01|Body|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 01|Bounce|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 01|Bounce|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 01|Bounce|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 02|Body|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 02|Body|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 02|Body|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 02|Bounce|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 02|Bounce|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 02|Bounce|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 03|Body|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 03|Body|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 03|Body|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 03|Bounce|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 03|Bounce|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 03|Bounce|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 04|Body|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 04|Body|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 04|Body|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 04|Bounce|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 04|Bounce|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 04|Bounce|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 05|Body|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 05|Body|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 05|Body|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 05|Bounce|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 05|Bounce|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 05|Bounce|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 06|Body|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 06|Body|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 06|Body|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 06|Bounce|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 06|Bounce|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 06|Bounce|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 07|Body|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 07|Body|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 07|Body|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 07|Bounce|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 07|Bounce|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 07|Bounce|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 08|Body|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 08|Body|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 08|Body|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 08|Bounce|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 08|Bounce|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 08|Bounce|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 09|Body|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 09|Body|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 09|Body|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 09|Bounce|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 09|Bounce|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 09|Bounce|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 10|Body|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 10|Body|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 10|Body|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 10|Bounce|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 10|Bounce|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 10|Bounce|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 11|Body|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 11|Body|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 11|Body|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 11|Bounce|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 11|Bounce|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 11|Bounce|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 12|Body|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 12|Body|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 12|Body|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 12|Bounce|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 12|Bounce|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 12|Bounce|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 13|Body|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 13|Body|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 13|Body|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 13|Bounce|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 13|Bounce|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 13|Bounce|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 14|Body|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 14|Body|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 14|Body|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 14|Bounce|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 14|Bounce|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 14|Bounce|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 15|Body|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 15|Body|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 15|Body|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 15|Bounce|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 15|Bounce|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 15|Bounce|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 16|Body|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 16|Body|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 16|Body|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 16|Bounce|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 16|Bounce|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 16|Bounce|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 17|Body|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 17|Body|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 17|Body|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 17|Bounce|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 17|Bounce|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 17|Bounce|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 18|Body|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 18|Body|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 18|Body|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 18|Bounce|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 18|Bounce|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 18|Bounce|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 19|Body|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 19|Body|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 19|Body|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 19|Bounce|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 19|Bounce|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 19|Bounce|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 20|Body|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 20|Body|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 20|Body|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 20|Bounce|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 20|Bounce|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 20|Bounce|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 21|Body|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 21|Body|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 21|Body|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 21|Bounce|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 21|Bounce|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 21|Bounce|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 22|Body|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 22|Body|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 22|Body|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 22|Bounce|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 22|Bounce|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 22|Bounce|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 23|Body|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 23|Body|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 23|Body|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 23|Bounce|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 23|Bounce|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 23|Bounce|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 24|Body|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 24|Body|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 24|Body|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 24|Bounce|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 24|Bounce|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen shaft 24|Bounce|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen head|Body|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen head|Body|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen head|Body|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen head|Bounce|0|0",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen head|Bounce|0|1",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ },
+ {
+  "kind": "look-channel-missing",
+  "object": "look|Map | speedboat | line | sheen head|Bounce|0|2",
+  "n": 1,
+  "fmin": 1,
+  "fmax": 1,
+  "details": {
+   "g#n Tru# r#f Fals#": 1
+  }
+ }
+]
