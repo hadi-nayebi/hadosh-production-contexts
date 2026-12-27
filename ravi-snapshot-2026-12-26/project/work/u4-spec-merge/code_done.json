@@ -1,0 +1,10 @@
+{"at":"2026-12-26 16:10 EST",
+"derived":[
+ {"claim":"DRYRUN C1 scoped spec: PASS","source":"unit4-build/spec (merged by unit4-build/merge_spec_u4.py) scoped to 1-680","basis":"every build_unit layer L0-L7 on the C1 scoped spec","cwd":"PROJ","command":"python3 kit/dryrun_build.py unit4-build/spec --range 1-680","log":"work/u4-spec-merge/dryrun-final6.log"},
+ {"claim":"TEST chunk_scope PASS (0 failed)","source":"kit/chunk_scope.py + kit/test_chunk_scope.py","basis":"all cases in test_chunk_scope incl. U4-SPEC-MERGE range-waiver cases","cwd":"PROJ","command":"python3 kit/test_chunk_scope.py","log":"work/u4-spec-merge/test_chunk_scope4.log"}],
+"hostile":[
+ {"shape":"cutter rig keys settling at the old v3 length 0.766","result":"refused by name by arrow_layer.anim_problems (cutter: Head | cutter location[0]: settles at 0.766157), log work/u4-spec-merge/dryrun-after2.log"},
+ {"shape":"arrow/look materials absent from u4_props.blend","result":"refused by name (arrow materials not in the assets library ...), log work/u4-spec-merge/dryrun-after.log"},
+ {"shape":"leader enter frame -7 / frames 0","result":"refused by name (B035 | Copper line: enter.frames must be >= 1), log work/u4-spec-merge/dryrun-final3.log"}],
+"open":"check_skeleton.py not rerun on the final spec (run killed mid-way); review REV-U4-SPEC-MERGE item 8",
+"readme":"work/u4-spec-merge/README.md"}

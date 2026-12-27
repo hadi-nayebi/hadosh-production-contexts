@@ -1,0 +1,33 @@
+plant clean consumed class MESH verdict PASS want PASS ok 1
+plant second layer inactive class MESH verdict PASS want PASS ok 1
+plant coords outside unit square class MESH verdict PASS want PASS ok 1
+plant no consumer dead class MESH verdict DEAD want DEAD ok 1
+plant attr only consumed class MESH verdict RECORDED-ATTR want RECORDED-ATTR ok 1
+plant attr only no consumer class MESH verdict DEAD want DEAD ok 1
+plant layer absent mesh class MESH verdict UNRECORDED want UNRECORDED ok 1
+plant consumer no layer class MESH verdict FAIL-NO-UV want FAIL-NO-UV ok 1
+plant layer absent empty class non-owner verdict PASS-NONE want PASS-NONE ok 1
+plant layer absent font class non-owner verdict PASS-NONE want PASS-NONE ok 1
+plant duplicate layer class MESH verdict NONFINITE want NONFINITE ok 1
+plant blank layer class MESH verdict NONFINITE want NONFINITE ok 1
+plant whitespace layer class MESH verdict NONFINITE want NONFINITE ok 1
+plant two active class MESH verdict NONFINITE want NONFINITE ok 1
+plant two active render class MESH verdict NONFINITE want NONFINITE ok 1
+plant active int class MESH verdict NONFINITE want NONFINITE ok 1
+plant active_render none class MESH verdict NONFINITE want NONFINITE ok 1
+plant nan umax class MESH verdict NONFINITE want NONFINITE ok 1
+plant inf vmin class MESH verdict NONFINITE want NONFINITE ok 1
+plant bool coord class MESH verdict NONFINITE want NONFINITE ok 1
+plant string coord class MESH verdict NONFINITE want NONFINITE ok 1
+plant umin above umax class MESH verdict NONFINITE want NONFINITE ok 1
+plant vmin above vmax class MESH verdict NONFINITE want NONFINITE ok 1
+plant bool n_loops class MESH verdict NONFINITE want NONFINITE ok 1
+plant negative n_loops class MESH verdict NONFINITE want NONFINITE ok 1
+plant blank consumer class MESH verdict NONFINITE want NONFINITE ok 1
+plant list consumer class MESH verdict NONFINITE want NONFINITE ok 1
+plant plural owner kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant lowercase owner kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant joined owner kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant unhashable owner kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant layer on unknown kind absent class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+KNOWN-BAD PASS plants 32 bad 0

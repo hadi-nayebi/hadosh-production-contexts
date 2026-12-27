@@ -1,0 +1,53 @@
+transcript md5 b035e1a6b4a7ab5c278cf4b09e6a7471 cut16-guide md5 b035e1a6b4a7ab5c278cf4b09e6a7471 identical True
+transcript beats parsed 73 sections [1, 2, 3, 4, 5, 6]
+cues rows 73 words rows 1443
+voice bed sr 48000 dur 65.40s hops 6540 speech hops 3215 threshold 0.02
+uncovered speech hops 0 uncovered segments>=0.20s 0 []
+U4 census rows 15 judged 13 near-miss named 2 extra [] missing [] dup []
+U4 verdicts {'NEAR-MISS-NAMED': 2, 'PASS': 13}
+  B036 PASS words 11 min-energy 0.209
+  B037 PASS words 17 min-energy 0.137
+  B038 PASS words 18 min-energy 0.139
+  B039 PASS words 15 min-energy 0.135
+  B040 PASS words 8 min-energy 0.209
+  B041 PASS words 9 min-energy 0.106
+  B042 PASS words 7 min-energy 0.150
+  B043 PASS words 19 min-energy 0.193
+  B044 PASS words 15 min-energy 0.131
+  B045 PASS words 19 min-energy 0.098
+  B046 PASS words 13 min-energy 0.204
+  B047 PASS words 17 min-energy 0.166
+  B048 PASS words 12 min-energy 0.158
+  near-miss 3:B036 NEAR-MISS-NAMED text 'You guessed it again.'
+  near-miss 3:B035.1 NEAR-MISS-NAMED
+inventory rows 53 words-spoken fragments 39 empty named 14 not-a-transcript-fragment []
+U4 number words {'fourth': 1, 'third': 1, 'three': 1, 'two': 1} total 4 digit tokens []
+  term 'z axis' first section/beat None in-U4 False
+  term 'axis' first section/beat (5, 'B050') in-U4 False
+  term 'galleon' first section/beat (2, 'B009') in-U4 False
+  term 'houseboat' first section/beat (3, 'B034') in-U4 True
+  term 'speedboat' first section/beat (3, 'B034') in-U4 True
+  term 'cutter' first section/beat (4, 'B042') in-U4 True
+  term 'vessel' first section/beat (3, 'B031') in-U4 True
+  term 'perpendicular' first section/beat (3, 'B035.1') in-U4 True
+  term 'purpose' first section/beat (4, 'B044') in-U4 True
+  term 'tray' first section/beat (3, 'B033') in-U4 True
+  term 'grid' first section/beat (4, 'B037') in-U4 True
+  term 'map' first section/beat (2, 'B020') in-U4 True
+  term 'direction' first section/beat (3, 'B027') in-U4 True
+  term 'number' first section/beat (2, 'B009') in-U4 True
+  term 'speed' first section/beat (3, 'B035.1') in-U4 True
+  term 'size' first section/beat (2, 'B016') in-U4 True
+  term 'history' first section/beat (3, 'B022') in-U4 True
+  term 'arrow' first section/beat (3, 'B027') in-U4 True
+  term 'computer' first section/beat (1, 'B003') in-U4 True
+  term 'room' first section/beat (4, 'B047') in-U4 True
+  term 'home' first section/beat (4, 'B044') in-U4 True
+  term 'coast' first section/beat (4, 'B043') in-U4 True
+  term 'patrols' first section/beat (4, 'B043') in-U4 True
+  term 'picture' first section/beat (1, 'B008') in-U4 True
+  term 'pattern' first section/beat (4, 'B040') in-U4 True
+  term 'photograph' first section/beat (5, 'B049') in-U4 False
+terms first appearing in Unit 4: ['cutter', 'purpose', 'grid', 'room', 'home', 'coast', 'patrols', 'pattern']
+U3-REF beats 15 verdicts {'PASS': 15}
+beats.csv rows 13

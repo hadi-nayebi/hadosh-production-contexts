@@ -1,0 +1,30 @@
+plant clean consumed class MESH verdict PASS want PASS ok 1
+plant armature consumed class MESH verdict PASS want PASS ok 1
+plant curve owner class CURVE verdict PASS want PASS ok 1
+plant weight at bounds class MESH verdict PASS want PASS ok 1
+plant no consumer dead class MESH verdict DEAD want DEAD ok 1
+plant field absent owner class MESH verdict UNRECORDED want UNRECORDED ok 1
+plant field absent empty class non-owner verdict PASS-NONE want PASS-NONE ok 1
+plant field absent camera class non-owner verdict PASS-NONE want PASS-NONE ok 1
+plant duplicate group class MESH verdict NONFINITE want NONFINITE ok 1
+plant blank group class MESH verdict NONFINITE want NONFINITE ok 1
+plant whitespace group class MESH verdict NONFINITE want NONFINITE ok 1
+plant nan wmax class MESH verdict NONFINITE want NONFINITE ok 1
+plant inf wmin class MESH verdict NONFINITE want NONFINITE ok 1
+plant bool weight class MESH verdict NONFINITE want NONFINITE ok 1
+plant string weight class MESH verdict NONFINITE want NONFINITE ok 1
+plant wmin above wmax class MESH verdict NONFINITE want NONFINITE ok 1
+plant weight above one class MESH verdict FAIL-RANGE want FAIL-RANGE ok 1
+plant weight below zero class MESH verdict FAIL-RANGE want FAIL-RANGE ok 1
+plant bool n_weighted class MESH verdict NONFINITE want NONFINITE ok 1
+plant negative n_weighted class MESH verdict NONFINITE want NONFINITE ok 1
+plant fractional index class MESH verdict NONFINITE want NONFINITE ok 1
+plant lock_weight int class MESH verdict NONFINITE want NONFINITE ok 1
+plant blank consumer class MESH verdict NONFINITE want NONFINITE ok 1
+plant list consumer class MESH verdict NONFINITE want NONFINITE ok 1
+plant plural owner kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant lowercase owner kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant joined owner kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant unhashable owner kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant group on unknown kind absent class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+KNOWN-BAD PASS plants 29 bad 0

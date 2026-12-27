@@ -1,0 +1,70 @@
+PASS cs-closure-arrow-kit-names
+PASS cs-closure-leader-rig
+PASS cs-closure-descendants
+PASS cs-closure-kept-not-unbuilt
+FAIL cs-closure-materials-only-unbuilt -- {'Bead mat': 'material owner with no user in the chunk (no layout/arrow/leader user)', 'Glow g': 'material owner with no user in the chunk (no layout/arrow/leader user)', 'Sheen 01': 'material owner with no user in the chunk (no layout/arrow/leader user)', 'Sheen 02': 'material only of unbuilt galle
+PASS cs-own-anim-object
+PASS cs-own-anim-material
+PASS cs-own-anim-static
+FAIL cs-own-look-material -- {'params': [{'owner_kind': 'MATERIAL', 'owner': 'Glow c', 'path': 'a'}]}
+PASS cs-own-layout-key
+PASS cs-own-layout-delta
+PASS cs-own-hide-key
+PASS cs-own-hide-lists
+PASS cs-own-fades-control
+PASS cs-own-fades-emptied-group
+PASS cs-own-fades-partial-member
+PASS cs-own-intended-emptied
+PASS cs-own-intended-partial
+PASS cs-own-assets-members
+PASS cs-own-notes-ignored
+PASS cs-own-every-drop-declared
+PASS cs-decide-kept-rows
+PASS cs-source-not-mutated
+PASS cs-walk-empty
+PASS cs-kb-kept-leader-anchored-to-unbuilt
+PASS cs-kb-data-owner-same-name-ambiguous
+PASS cs-kb-scalar-naming-unbuilt
+PASS cs-kb-planted-galleon-dropper-off
+PASS cs-kb-owner-unknown-to-dump
+PASS cs-kb-unbuilt-but-drawn
+PASS cs-kb-todo-in-range
+PASS cs-kb-material-object-name-clash
+PASS cs-kb-parse-range '842'
+PASS cs-kb-parse-range '0-10'
+PASS cs-kb-parse-range '10-5'
+PASS cs-kb-parse-range 'a-b'
+PASS cs-kb-parse-range ''
+PASS cs-spans-scale-threshold
+PASS cs-spans-nan-refuses
+PASS cs-spans-inf-refuses
+PASS cs-label-reference-sha
+PASS cs-label-none-refuses
+PASS cs-label-index-inputs
+PASS cs-label-many-refuses
+PASS cs-spans-not-evaluated-unknown
+PASS cs-unreadable-no-range-refuses
+PASS cs-unreadable-in-range-refuses
+PASS cs-unreadable-after-range-ok
+PASS cs-nonfinite-after-range-unknown
+PASS cs-nonfinite-in-range-refuses
+PASS cs-nonfinite-late-without-unreadable-refuses
+PASS cs-presence-255-in-range-refuses
+PASS cs-unreadable-unparseable-refuses
+PASS cs-write-calls-disk-walk
+PASS cs-write-source-untouched
+PASS cs-record-scoped-hashes
+PASS cs-write-disk-walk-pass
+PASS cs-kb-planted-galleon-on-disk
+PASS cs-kb-planted-galleon-rehashed
+PASS cs-kb-write-over-source
+PASS cs-post-build-unread
+PASS cs-u3-fixture-is-the-dump
+PASS cs-u3-c1-skips-12-map-arrows
+PASS cs-u3-c1-keeps-history-hub-galleon-leader-removed
+PASS cs-u3-c1-drops-arrow-children-of-skipped-arrows
+PASS cs-u3-c1-walk-empty
+PASS cs-u3-c1-planted-galleon-dropped-declared
+PASS cs-u2-noop
+PASS cs-u2-label-derived
+TEST chunk_scope FAIL (2 failed)

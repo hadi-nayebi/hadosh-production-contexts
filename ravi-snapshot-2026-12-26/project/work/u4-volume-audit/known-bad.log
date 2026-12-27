@@ -1,0 +1,49 @@
+plant clean volume class VOLUME verdict PASS want PASS ok 1
+plant density zero class VOLUME verdict PASS want PASS ok 1
+plant frame at doc floor class VOLUME verdict PASS want PASS ok 1
+plant clean pointcloud class POINTCLOUD verdict PASS want PASS ok 1
+plant clean curves class CURVES verdict PASS want PASS ok 1
+plant clean light probe class LIGHT_PROBE verdict PASS want PASS ok 1
+plant no data mesh class MESH verdict PASS-NONE want PASS-NONE ok 1
+plant no data empty class EMPTY verdict PASS-NONE want PASS-NONE ok 1
+plant volume datablock unnamed class VOLUME verdict UNRECORDED want UNRECORDED ok 1
+plant probe datablock unnamed class LIGHT_PROBE verdict UNRECORDED want UNRECORDED ok 1
+plant duplicate datablock class VOLUME verdict NONFINITE want NONFINITE ok 1
+plant blank datablock class VOLUME verdict NONFINITE want NONFINITE ok 1
+plant whitespace datablock class VOLUME verdict NONFINITE want NONFINITE ok 1
+plant padded datablock class VOLUME verdict NONFINITE want NONFINITE ok 1
+plant nan density class VOLUME verdict NONFINITE want NONFINITE ok 1
+plant inf density class VOLUME verdict NONFINITE want NONFINITE ok 1
+plant bool density class VOLUME verdict NONFINITE want NONFINITE ok 1
+plant string density class VOLUME verdict NONFINITE want NONFINITE ok 1
+plant nan velocity scale class VOLUME verdict NONFINITE want NONFINITE ok 1
+plant bool frame start class VOLUME verdict NONFINITE want NONFINITE ok 1
+plant fractional frame start class VOLUME verdict NONFINITE want NONFINITE ok 1
+plant string frame duration class VOLUME verdict NONFINITE want NONFINITE ok 1
+plant blank filepath class VOLUME verdict NONFINITE want NONFINITE ok 1
+plant list filepath class VOLUME verdict NONFINITE want NONFINITE ok 1
+plant blank grid class VOLUME verdict NONFINITE want NONFINITE ok 1
+plant is sequence int class VOLUME verdict NONFINITE want NONFINITE ok 1
+plant negative count class POINTCLOUD verdict NONFINITE want NONFINITE ok 1
+plant bool count class CURVES verdict NONFINITE want NONFINITE ok 1
+plant nan clip start class LIGHT_PROBE verdict NONFINITE want NONFINITE ok 1
+plant string influence class LIGHT_PROBE verdict NONFINITE want NONFINITE ok 1
+plant lowercase mode class VOLUME verdict UNKNOWN-MODE want UNKNOWN-MODE ok 1
+plant plural mode class VOLUME verdict UNKNOWN-MODE want UNKNOWN-MODE ok 1
+plant joined mode class VOLUME verdict UNKNOWN-MODE want UNKNOWN-MODE ok 1
+plant list mode class VOLUME verdict UNKNOWN-MODE want UNKNOWN-MODE ok 1
+plant lowercase probe type class LIGHT_PROBE verdict UNKNOWN-PROBE want UNKNOWN-PROBE ok 1
+plant plural probe type class LIGHT_PROBE verdict UNKNOWN-PROBE want UNKNOWN-PROBE ok 1
+plant legacy probe type class LIGHT_PROBE verdict UNKNOWN-PROBE want UNKNOWN-PROBE ok 1
+plant density below zero class VOLUME verdict FAIL-RANGE want FAIL-RANGE ok 1
+plant velocity below zero class VOLUME verdict FAIL-RANGE want FAIL-RANGE ok 1
+plant frame start past ceiling class VOLUME verdict FAIL-RANGE want FAIL-RANGE ok 1
+plant frame duration below zero class VOLUME verdict FAIL-RANGE want FAIL-RANGE ok 1
+plant clip start below floor class LIGHT_PROBE verdict FAIL-RANGE want FAIL-RANGE ok 1
+plant influence below zero class LIGHT_PROBE verdict FAIL-RANGE want FAIL-RANGE ok 1
+plant plural owner kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant lowercase owner kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant joined owner kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant unhashable owner kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant absent on unknown kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+KNOWN-BAD PASS plants 48 bad 0

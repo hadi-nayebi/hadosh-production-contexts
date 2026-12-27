@@ -1,0 +1,50 @@
+u4 source 10 judged 10 named_unjudged 0 difference 0
+u4 kinds {'handler': 5, 'licence': 4, 'note': 1}
+u4 verdicts {'PASS-EMPTY': 4, 'PASS-INTERNAL': 1, 'PASS-LICENCE': 4, 'PASS-NOTE': 1}
+texts_recorded 5 counts_texts 5
+text_lengths [3584, 4390, 4391, 4391, 4423]
+scripts_recorded 0
+use_module_recorded 0 filepath_recorded 0 content_recorded 0 users_recorded 0 library_recorded 0
+handler_kinds_recorded 5 handler_functions 1 load_post ['_on_blendfile_load_post']
+synonym dump-v3.json use_module 0
+synonym dump-v3.json py_name 0
+synonym dump-v3.json script 0
+synonym dump-v3.json handler 1
+synonym dump-v3.json depsgraph 0
+synonym dump-v3.json save_pre 0
+synonym dump-v3.json undo_post 0
+synonym dump-v3.json persistent 1
+synonym geom-v3.json use_module 0
+synonym geom-v3.json py_name 0
+synonym geom-v3.json script 0
+synonym geom-v3.json handler 0
+synonym geom-v3.json depsgraph 0
+synonym geom-v3.json save_pre 0
+synonym geom-v3.json undo_post 0
+synonym geom-v3.json persistent 0
+synonym sdna-v3.json use_module 0
+synonym sdna-v3.json py_name 0
+synonym sdna-v3.json script 0
+synonym sdna-v3.json handler 0
+synonym sdna-v3.json depsgraph 0
+synonym sdna-v3.json save_pre 0
+synonym sdna-v3.json undo_post 0
+synonym sdna-v3.json persistent 0
+synonym extras-v3.json use_module 0
+synonym extras-v3.json py_name 0
+synonym extras-v3.json script 0
+synonym extras-v3.json handler 0
+synonym extras-v3.json depsgraph 0
+synonym extras-v3.json save_pre 0
+synonym extras-v3.json undo_post 0
+synonym extras-v3.json persistent 0
+field_synonyms claimed_handler_key 1 count_outside 0
+extractor_reads use_module 0
+extractor_reads as_string 1
+extractor_reads bpy.data.texts 1
+extractor_reads bpy.app.handlers 1
+texts_csv_rows 10
+reference_u3 source 10 judged 10 named_unjudged 0 difference 0
+reference_u3 kinds {'handler': 5, 'licence': 4, 'note': 1}
+reference_u3 verdicts {'PASS-EMPTY': 4, 'PASS-INTERNAL': 1, 'PASS-LICENCE': 4, 'PASS-NOTE': 1}
+reference_u3_text_lengths [4390, 4391, 4391, 4423, 7230]

@@ -1,0 +1,26 @@
+reference fixed card: class boat verdict PASS (want boat/PASS) ang_vis_max 18.4 ang_all_max 18.4 behind 0 nvar 0.0
+planted pinned card: class boat verdict PINNED (want boat/PINNED) ang_vis_max 0.0 ang_all_max 0.0 behind 0 nvar 0.0
+planted edge-on card: class axis verdict EDGE-ON-60 (want axis/EDGE-ON-60) ang_vis_max 90.0 ang_all_max 90.0 behind 0 nvar 0.0
+planted back-facing card: class axis verdict BACK-VISIBLE-90 (want axis/BACK-VISIBLE-90) ang_vis_max 179.0 ang_all_max 179.0 behind 0 nvar 0.0
+tracking card rotation only: class boat verdict PASS (want boat/PASS) ang_vis_max 0.0 ang_all_max 0.0 behind 0 nvar 36.9
+planted size-derived card: class boat verdict SIZE-CAMERA-DERIVED (want boat/SIZE-CAMERA-DERIVED) ang_vis_max 0.0 ang_all_max 0.0 behind 0 nvar 0.0
+planted squash: class boat verdict SQUASH (want boat/SQUASH) ang_vis_max 18.4 ang_all_max 18.4 behind 0 nvar 0.0
+planted shear: class boat verdict SHEAR (want boat/SHEAR) ang_vis_max 18.4 ang_all_max 18.4 behind 0 nvar 0.0
+planted NaN: class boat verdict NONFINITE (want boat/NONFINITE) ang_vis_max 18.4 ang_all_max 18.4 behind 0 nvar 0.0
+reference prop skewed fixed: class prop verdict FIXED-PASS (want prop/FIXED-PASS) ang_vis_max 61.8 ang_all_max 61.8 behind 0 nvar 0.0
+planted prop rotates: class prop verdict FIXED-LETTERING-ROTATES (want prop/FIXED-LETTERING-ROTATES) ang_vis_max 0.0 ang_all_max 0.0 behind 0 nvar 36.9
+unseen synonym label: class near-miss verdict NEAR-MISS (want near-miss/NEAR-MISS) ang_vis_max 18.4 ang_all_max 18.4 behind 0 nvar 0.0
+extra axis member: class axis verdict PASS (want axis/PASS) ang_vis_max 18.4 ang_all_max 18.4 behind 0 nvar 0.0
+edge-on only while tiny: class boat verdict PASS (want boat/PASS) ang_vis_max 18.4 ang_all_max 108.4 behind 0 nvar 0.0
+back behind camera: class boat verdict PASS (want boat/PASS) ang_vis_max -1.0 ang_all_max 18.4 behind 20 nvar 0.0
+reference locked Unit 3 GEN c01 drawn FONT 116 {'prop': 76, 'readout': 8, 'near-miss': 8, 'boat': 10, 'axis': 8, 'terminal': 4, 'sign': 2}
+reference verdicts {'FIXED-PASS': 82, 'PASS': 26, 'NEAR-MISS': 8}
+reference axis 8 ang_vis_max 19.4 roll_vis_max 0.0 normal_var_max 38.5
+reference boat 10 ang_vis_max 21.6 roll_vis_max 0.0 normal_var_max 0.0
+reference near-miss 8 ang_vis_max 17.7 roll_vis_max 0.0 normal_var_max 60.0
+reference prop 76 ang_vis_max 73.5 roll_vis_max 60.1 normal_var_max 0.0
+reference readout 8 ang_vis_max 19.6 roll_vis_max 0.0 normal_var_max 60.0
+reference sign 2 ang_vis_max 23.9 roll_vis_max 70.0 normal_var_max 0.0
+reference terminal 4 ang_vis_max 60.9 roll_vis_max 82.2 normal_var_max 0.0
+reference card ang_vis_max 21.6 over 26 cards
+KNOWN-BAD PASS

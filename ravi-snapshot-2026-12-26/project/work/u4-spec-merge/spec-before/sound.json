@@ -1,0 +1,80 @@
+{
+ "_status": "filled U4-SPEC-FILL Dec 26 2026 from accepted v3 dump (check_dump PASS, 1962 frames); owned TODO rows name their job",
+ "layer": 7,
+ "strips": [],
+ "mix": {
+  "kit": "kit/audio.build_unit_audio",
+  "score": "/home/hatch/workspace/projects/section-zero-blender/clean-music/units/u4-clean-bed.wav",
+  "frames": 1962,
+  "takes": [
+   [
+    "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/04/B036.wav",
+    1
+   ],
+   [
+    "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/04/B037.wav",
+    143
+   ],
+   [
+    "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/04/B038.wav",
+    338
+   ],
+   [
+    "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/04/B039.wav",
+    535
+   ],
+   [
+    "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/04/B040.wav",
+    692
+   ],
+   [
+    "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/04/B041.wav",
+    775
+   ],
+   [
+    "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/04/B042.wav",
+    899
+   ],
+   [
+    "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/04/B043.wav",
+    980
+   ],
+   [
+    "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/04/B044.wav",
+    1173
+   ],
+   [
+    "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/04/B045.wav",
+    1324
+   ],
+   [
+    "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/04/B046.wav",
+    1521
+   ],
+   [
+    "/home/hatch/workspace/projects/section-zero-blender/unit4-build/audio/takes/B047-a.wav",
+    1639
+   ],
+   [
+    "/home/hatch/workspace/projects/section-zero-blender/unit4-build/audio/takes/B047-b.wav",
+    1712
+   ],
+   [
+    "/home/hatch/workspace/projects/section-zero-blender/unit1-final/work/snd/04/B048.wav",
+    1847
+   ]
+  ],
+  "score_offset": 0,
+  "gain": 1.0,
+  "end_fade": "inclusive",
+  "pauses": [],
+  "shutter": [
+   [
+    "/home/hatch/workspace/projects/section-zero-blender/clean-music/units/shutter-x0346.wav",
+    1115243
+   ]
+  ],
+  "proof": "TODO_DUMP:U4-COMPARE-GATE-AUDIO build_u4_audio sample proof"
+ },
+ "_audio_sources": "score = clean-music/units/u4-clean-bed.wav (clean-music/PLAN.md Files: one continuous run per unit, exactly unit length, no shutter; plan P2 restarts at 2->3). shutter = clean-music/units/shutter-x0346.wav (PLAN.md Files: clean shutter at its Cut 13 level, gain 0.346 baked) on its own effect. Never unit1-final/work/snd/0[3-6]/u*-score.wav (old Cut 16 scores, shutter baked in: FOUND.md section 1) nor clean-music/u3-clean-part.wav (still holds the mid-unit splice: FOUND.md section 3). pauses = [] (declared empty, consumers.AUDIO_DISPOSITION: the v2 log takes are already retimed; a pause map would retime them twice). gain_env/env_unit never present (the clean bed has its ducking built in). out_wav is the audio build's output, never a spec input."
+}

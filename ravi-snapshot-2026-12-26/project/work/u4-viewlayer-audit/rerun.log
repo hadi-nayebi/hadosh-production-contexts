@@ -1,0 +1,23 @@
+u4 source 1419 judged 1419 named_unjudged 0 difference 0
+u4 layer 2 PASS 2
+u4 objflag 1376 PASS 1375 SHADOW-CATCHER 1
+u4 post 3 PASS 3
+u4 vlc 38 EXCLUDED 2 PASS 36
+u4 verdicts EXCLUDED 2 PASS 1416 SHADOW-CATCHER 1
+u4 view_layers 2 use_true 2 use_false 0 vlc_trees 2 render_post_recorded 1
+u4 synonym_keys 7 count_outside 3 outside ['Speed grid | Passing light 153', 'Speed grid | Passing light 452', 'ViewLayer']
+u4 pass_keys_recorded 0 claimed_passes 30
+reference_u3 source 1634 judged 1634 named_unjudged 0 difference 0
+reference_u3 layer 3 DISABLED 1 PASS 2
+reference_u3 objflag 1631 PASS 1630 SHADOW-CATCHER 1
+reference_u3 verdicts DISABLED 1 PASS 1632 SHADOW-CATCHER 1
+reference_u3 view_layers 3 use_true 2 use_false 1 vlc_trees 0 render_post_recorded 0
+reference_u3 synonym_keys 3 count_outside 0 outside []
+reference_u3 pass_keys_recorded 0 claimed_passes 30
+reference_u3_gen_spec compositor False view_layers ['ViewLayer'] count 1
+compositor_layer_refs 2 ['ViewLayer', 'Under the prints'] undeclared []
+vlc_tree_layers ['Under the prints', 'ViewLayer'] trees_without_layer [] layers_without_tree []
+shadow_catcher_objects 1 ['Window wash']
+cycles_vis camera=False 1 camera=True 1375 glossy=True 1376 shadow=False 452 shadow=True 924 transmission=True 1376
+excluded_rows 2 [('ViewLayer', 'Scene Collection/Dissolve | linked surfaces'), ('Under the prints', 'Scene Collection/Printed surfaces')]
+layers_csv_rows 43

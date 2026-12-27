@@ -1,0 +1,57 @@
+voice file 65.40 s frames 1962
+B036               voice-beat beat f1 next f143 onset f12.4 off +11.40 f end f91.6 margin 51.40 f PASS
+B037               voice-beat beat f143 next f338 onset f145.9 off +2.90 f end f314.8 margin 23.20 f PASS
+B038               voice-beat beat f338 next f535 onset f340.3 off +2.30 f end f512.5 margin 22.50 f PASS
+B039               voice-beat beat f535 next f692 onset f538.0 off +3.00 f end f644.8 margin 47.20 f PASS
+B040               voice-beat beat f692 next f775 onset f694.3 off +2.30 f end f743.2 margin 31.80 f PASS
+B041               voice-beat beat f775 next f899 onset f778.0 off +3.00 f end f854.5 margin 44.50 f PASS
+B042               voice-beat beat f899 next f980 onset f901.6 off +2.60 f end f951.4 margin 28.60 f PASS
+B043               voice-beat beat f980 next f1173 onset f982.3 off +2.30 f end f1150.0 margin 23.00 f PASS
+B044               voice-beat beat f1173 next f1324 onset f1175.2 off +2.20 f end f1274.8 margin 49.20 f PASS
+B045               voice-beat beat f1324 next f1521 onset f1326.1 off +2.10 f end f1487.5 margin 33.50 f PASS
+B046               voice-beat beat f1521 next f1639 onset f1523.5 off +2.50 f end f1616.2 margin 22.80 f PASS
+B047               voice-beat beat f1639 next f1847 onset f1642.0 off +3.00 f end f1812.1 margin 34.90 f PASS
+B048               voice-beat beat f1847 next f1963 onset f1849.6 off +2.60 f end f1939.9 margin 23.10 f PASS
+effect-segment-1   effect     beat f692 next f775 onset f698.03 off +6.03 f end f724.19 margin 50.81 f PASS
+voice beats 13 verdicts {'PASS': 13}
+onset offset f min 2.1 max 11.4 first-beat 11.4 rest min 2.1 max 3.0
+end margin f min 22.5 max 51.4
+unplaced speech hops 0
+effects 1 verdicts {'PASS': 1} onset f698.03 off +6.03 f end f724.19
+effect peak f701.50 off +9.50 f
+census beats_effects source_count 14 judged_count 14 named_unjudged_count 0
+file u4-v1-effects-reviewfix.wav near-miss
+file u4-v1-music-bed.wav other
+file u4-v1-reviewfix.json other
+file u4-v1-reviewfix.wav other
+file u4-v1.json other
+file u4-v1.wav other
+file u4-v2-effects.wav effects-file
+file u4-v2-mix.wav other
+file u4-v2-voice-effects.wav near-miss
+file u4-v2-voice.wav voice-file
+file u4-v2.json other
+census files source_count 11 judged_count 2 named_unjudged_count 9 near-miss 2 other 7
+threshold 0.015 onset offset f min 2.0 max 11.4 verdicts {'PASS': 14}
+threshold 0.06 onset offset f min 2.3 max 11.4 verdicts {'PASS': 14}
+U3-REF B021               voice-beat beat f1 onset off +7.20 f margin 14.80 f PASS
+U3-REF B022               voice-beat beat f194 onset off +10.20 f margin 40.80 f PASS
+U3-REF B023               voice-beat beat f434 onset off +9.00 f margin 26.20 f PASS
+U3-REF B024               voice-beat beat f663 onset off +9.90 f margin 46.90 f PASS
+U3-REF B025               voice-beat beat f865 onset off +3.00 f margin 24.80 f PASS
+U3-REF B026               voice-beat beat f1095 onset off +2.40 f margin 53.30 f PASS
+U3-REF B027               voice-beat beat f1334 onset off +2.70 f margin 35.50 f PASS
+U3-REF B028               voice-beat beat f1668 onset off +10.50 f margin 46.40 f PASS
+U3-REF B029               voice-beat beat f1898 onset off +9.60 f margin 37.60 f PASS
+U3-REF B030               voice-beat beat f2187 onset off +3.00 f margin 11.30 f PASS
+U3-REF B031               voice-beat beat f2483 onset off +9.30 f margin 33.20 f PASS
+U3-REF B032               voice-beat beat f2578 onset off +2.70 f margin 34.40 f PASS
+U3-REF B033               voice-beat beat f2961 onset off +2.70 f margin 42.70 f PASS
+U3-REF B034               voice-beat beat f3232 onset off +9.00 f margin 46.60 f PASS
+U3-REF B035               voice-beat beat f3476 onset off +2.40 f margin 45.40 f PASS
+U3-REF B035.1             voice-beat beat f3861 onset off +3.30 f margin 46.90 f PASS
+U3-REF B036               voice-beat beat f4054 onset off +2.10 f margin 5.20 f PASS
+U3-REF effect-segment-1   effect     beat f2961 onset off +6.03 f margin 238.81 f PASS
+U3-REF voice 17 verdicts {'PASS': 17} onset offset f min 2.1 max 10.5
+U3-REF effects 1 onset off +6.03 f verdict PASS
+inventory photo critique snap f711 shift +7 f

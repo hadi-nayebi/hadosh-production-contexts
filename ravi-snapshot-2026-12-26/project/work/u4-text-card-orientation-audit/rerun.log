@@ -1,0 +1,68 @@
+census keys 1516 judged drawn FONT 160 named unjudged 1356 sum check 1516
+named unjudged split non-FONT 1323 never-drawn FONT 33 {'sign': 2, 'title': 20, 'boat': 11}
+texty non-FONT near-miss named 32 {'MESH': 19, 'EMPTY': 13}
+classes {'prop': 76, 'terminal': 4, 'axis': 16, 'boat': 26, 'readout': 38}
+verdicts {'FIXED-PASS': 78, 'SKEW-25': 6, 'PASS': 34, 'EDGE-ON-60': 26, 'SKEW-45': 14, 'NONFINITE': 2}
+modes {('prop', 'FIXED'): 76, ('terminal', 'FIXED'): 4, ('axis', 'FIXED'): 16, ('boat', 'ROTATES-ON-SCREEN'): 4, ('readout', 'FIXED'): 24, ('readout', 'ROTATES-ON-SCREEN'): 14, ('boat', 'REAIMED-WHILE-ABSENT'): 20, ('boat', 'FIXED'): 2}
+axis 16 ang_vis_max 58.9 ang_vis_median_max 36.9 roll_vis_max 35.4 normal_var_max 0.0 behind_max 0 back_max 0
+boat 26 ang_vis_max 76.2 ang_vis_median_max 17.9 roll_vis_max 1.8 normal_var_max 55.8 behind_max 48 back_max 40
+prop 76 ang_vis_max 84.5 ang_vis_median_max 80.1 roll_vis_max 82.4 normal_var_max 0.0 behind_max 21 back_max 0
+readout 38 ang_vis_max 57.6 ang_vis_median_max 24.2 roll_vis_max 1.8 normal_var_max 55.5 behind_max 0 back_max 0
+terminal 4 ang_vis_max 38.4 ang_vis_median_max 11.7 roll_vis_max 56.0 normal_var_max 0.0 behind_max 0 back_max 0
+SKEW-25 Ink | SIZE 'SIZE' axis ang_vis_max 37.6 vis45 0 never behind 0 never mode FIXED never
+SKEW-25 Ink | smaller 'SMALLER' axis ang_vis_max 34.2 vis45 0 never behind 0 never mode FIXED never
+SKEW-25 Ink | EARLIER 'EARLIER' axis ang_vis_max 42.4 vis45 0 never behind 0 never mode FIXED never
+EDGE-ON-60 Ink | HOUSEBOAT 'houseboat' boat ang_vis_max 75.1 vis45 13 f1905-1917 behind 45 f1918-1962 mode ROTATES-ON-SCREEN f10-89
+EDGE-ON-60 Ink | SPEEDBOAT 'speedboat' boat ang_vis_max 76.2 vis45 12 f1907-1918 behind 44 f1919-1962 mode ROTATES-ON-SCREEN f10-89
+SKEW-45 Ink | ,.003 ',' readout ang_vis_max 57.6 vis45 7 f1896-1902 behind 0 never mode FIXED never
+SKEW-45 Ink | ,.004 ',' readout ang_vis_max 52.2 vis45 4 f1899-1902 behind 0 never mode FIXED never
+SKEW-45 Ink | SIZE.001 'SIZE' axis ang_vis_max 58.9 vis45 9 f1894-1902 behind 0 never mode FIXED never
+SKEW-45 Ink | HISTORY 'HISTORY' axis ang_vis_max 55.1 vis45 6 f1897-1902 behind 0 never mode FIXED never
+SKEW-45 Ink | SPEED.001 'SPEED' axis ang_vis_max 49.9 vis45 3 f1900-1902 behind 0 never mode FIXED never
+SKEW-45 Ink | ,.005 ',' readout ang_vis_max 47.9 vis45 2 f1901-1902 behind 0 never mode FIXED never
+SKEW-45 Ink | ? '?' readout ang_vis_max 45.9 vis45 1 f1902 behind 0 never mode FIXED never
+EDGE-ON-60 Ink | GALLEON.001 'galleon' boat ang_vis_max 72.3 vis45 7 f1913-1919 behind 43 f1920-1962 mode REAIMED-WHILE-ABSENT never
+EDGE-ON-60 Ink | YACHT.001 'yacht' boat ang_vis_max 70.3 vis45 6 f1914-1919 behind 43 f1920-1962 mode REAIMED-WHILE-ABSENT never
+EDGE-ON-60 Ink | RUNABOUT.001 'runabout' boat ang_vis_max 76.0 vis45 21 f1894-1914 behind 48 f1915-1962 mode REAIMED-WHILE-ABSENT never
+EDGE-ON-60 Ink | CANOE.001 'canoe' boat ang_vis_max 74.9 vis45 19 f1896-1914 behind 48 f1915-1962 mode REAIMED-WHILE-ABSENT never
+EDGE-ON-60 Ink | KAYAK.001 'kayak' boat ang_vis_max 76.0 vis45 19 f1897-1915 behind 47 f1916-1962 mode REAIMED-WHILE-ABSENT never
+EDGE-ON-60 Ink | CORACLE 'coracle' boat ang_vis_max 75.4 vis45 20 f1895-1914 behind 48 f1915-1962 mode REAIMED-WHILE-ABSENT never
+EDGE-ON-60 Ink | LONGSHIP 'longship' boat ang_vis_max 74.9 vis45 17 f1899-1915 behind 47 f1916-1962 mode REAIMED-WHILE-ABSENT never
+EDGE-ON-60 Ink | TRIREME 'trireme' boat ang_vis_max 75.4 vis45 11 f1908-1918 behind 44 f1919-1962 mode REAIMED-WHILE-ABSENT never
+EDGE-ON-60 Ink | CARRACK 'carrack' boat ang_vis_max 72.6 vis45 9 f1910-1918 behind 44 f1919-1962 mode REAIMED-WHILE-ABSENT never
+EDGE-ON-60 Ink | HOVERCRAFT 'hovercraft' boat ang_vis_max 72.2 vis45 7 f1913-1919 behind 43 f1920-1962 mode REAIMED-WHILE-ABSENT never
+EDGE-ON-60 Ink | CUTTER 'cutter' boat ang_vis_max 75.2 vis45 11 f1908-1918 behind 44 f1919-1962 mode FIXED never
+NONFINITE B001 | LLM#2 'LLM' terminal ang_vis_max 38.4 vis45 0 never behind 0 never mode FIXED never
+NONFINITE B007 | Google#2 'Google' terminal ang_vis_max 38.4 vis45 0 never behind 0 never mode FIXED never
+SKEW-25 Ink | SIZE#2 'SIZE' axis ang_vis_max 37.6 vis45 0 never behind 0 never mode FIXED never
+SKEW-25 Ink | smaller#2 'SMALLER' axis ang_vis_max 34.2 vis45 0 never behind 0 never mode FIXED never
+SKEW-25 Ink | EARLIER#2 'EARLIER' axis ang_vis_max 42.4 vis45 0 never behind 0 never mode FIXED never
+EDGE-ON-60 Ink | HOUSEBOAT#2 'houseboat' boat ang_vis_max 75.1 vis45 13 f1905-1917 behind 45 f1918-1962 mode ROTATES-ON-SCREEN f10-89
+EDGE-ON-60 Ink | SPEEDBOAT#2 'speedboat' boat ang_vis_max 76.2 vis45 12 f1907-1918 behind 44 f1919-1962 mode ROTATES-ON-SCREEN f10-89
+SKEW-45 Ink | ,.003#2 ',' readout ang_vis_max 57.6 vis45 7 f1896-1902 behind 0 never mode FIXED never
+SKEW-45 Ink | ,.004#2 ',' readout ang_vis_max 52.2 vis45 4 f1899-1902 behind 0 never mode FIXED never
+SKEW-45 Ink | SIZE.001#2 'SIZE' axis ang_vis_max 58.9 vis45 9 f1894-1902 behind 0 never mode FIXED never
+SKEW-45 Ink | HISTORY#2 'HISTORY' axis ang_vis_max 55.1 vis45 6 f1897-1902 behind 0 never mode FIXED never
+SKEW-45 Ink | SPEED.001#2 'SPEED' axis ang_vis_max 49.9 vis45 3 f1900-1902 behind 0 never mode FIXED never
+SKEW-45 Ink | ,.005#2 ',' readout ang_vis_max 47.9 vis45 2 f1901-1902 behind 0 never mode FIXED never
+SKEW-45 Ink | ?#2 '?' readout ang_vis_max 45.9 vis45 1 f1902 behind 0 never mode FIXED never
+EDGE-ON-60 Ink | GALLEON.001#2 'galleon' boat ang_vis_max 72.3 vis45 7 f1913-1919 behind 43 f1920-1962 mode REAIMED-WHILE-ABSENT never
+EDGE-ON-60 Ink | YACHT.001#2 'yacht' boat ang_vis_max 70.3 vis45 6 f1914-1919 behind 43 f1920-1962 mode REAIMED-WHILE-ABSENT never
+EDGE-ON-60 Ink | RUNABOUT.001#2 'runabout' boat ang_vis_max 76.0 vis45 21 f1894-1914 behind 48 f1915-1962 mode REAIMED-WHILE-ABSENT never
+EDGE-ON-60 Ink | CANOE.001#2 'canoe' boat ang_vis_max 74.9 vis45 19 f1896-1914 behind 48 f1915-1962 mode REAIMED-WHILE-ABSENT never
+EDGE-ON-60 Ink | KAYAK.001#2 'kayak' boat ang_vis_max 76.0 vis45 19 f1897-1915 behind 47 f1916-1962 mode REAIMED-WHILE-ABSENT never
+EDGE-ON-60 Ink | CORACLE#2 'coracle' boat ang_vis_max 75.4 vis45 20 f1895-1914 behind 48 f1915-1962 mode REAIMED-WHILE-ABSENT never
+EDGE-ON-60 Ink | LONGSHIP#2 'longship' boat ang_vis_max 74.9 vis45 17 f1899-1915 behind 47 f1916-1962 mode REAIMED-WHILE-ABSENT never
+EDGE-ON-60 Ink | TRIREME#2 'trireme' boat ang_vis_max 75.4 vis45 11 f1908-1918 behind 44 f1919-1962 mode REAIMED-WHILE-ABSENT never
+EDGE-ON-60 Ink | CARRACK#2 'carrack' boat ang_vis_max 72.6 vis45 9 f1910-1918 behind 44 f1919-1962 mode REAIMED-WHILE-ABSENT never
+EDGE-ON-60 Ink | HOVERCRAFT#2 'hovercraft' boat ang_vis_max 72.2 vis45 7 f1913-1919 behind 43 f1920-1962 mode REAIMED-WHILE-ABSENT never
+EDGE-ON-60 Ink | CUTTER#2 'cutter' boat ang_vis_max 75.2 vis45 11 f1908-1918 behind 44 f1919-1962 mode FIXED never
+SKEW-25 rows 6 {'axis': 6}
+flags any 2
+verdicts by class {('prop', 'FIXED-PASS'): 76, ('terminal', 'FIXED-PASS'): 2, ('axis', 'SKEW-25'): 6, ('axis', 'PASS'): 4, ('boat', 'EDGE-ON-60'): 26, ('readout', 'PASS'): 30, ('readout', 'SKEW-45'): 8, ('axis', 'SKEW-45'): 6, ('terminal', 'NONFINITE'): 2}
+cards 80 ratio range 1.000-1.000 shear_max 0.0000 roll_vis_max 35.4
+csvar min 0.0029 pinned threshold max 0.0833
+depth+scale range rows 28 scale_depth_cv min 0.0459
+boat behind frames range 43-48 back range 40-40
+rotation spans boat {'f10-89': 4, 'never': 22}
+rotation spans readout {'never': 24, 'f10-89': 10, 'f21-89': 4}

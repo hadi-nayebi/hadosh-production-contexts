@@ -1,0 +1,15 @@
+KNOWN-BAD voice a beat early: member B040 role voice-beat got EARLY want EARLY ok
+KNOWN-BAD voice overruns next beat: member B040 role voice-beat got OVERRUN want OVERRUN ok
+KNOWN-BAD voice silent beat: member B040 role voice-beat got NO-SPEECH want NO-SPEECH ok
+KNOWN-BAD voice NaN onset: member B040 role voice-beat got NONFINITE want NONFINITE ok
+KNOWN-BAD voice control: member B040 role voice-beat got PASS want PASS ok
+KNOWN-BAD effect a beat early: member effect-segment-1 role effect got OFF-BEAT want OFF-BEAT ok
+KNOWN-BAD effect after beat: member effect-segment-1 role effect got OFF-BEAT want OFF-BEAT ok
+KNOWN-BAD effect NaN onset: member effect-segment-1 role effect got NONFINITE want NONFINITE ok
+KNOWN-BAD effect control: member effect-segment-1 role effect got PASS want PASS ok
+KNOWN-BAD lowercase beat id: member b040 role near-miss got UNJUDGED-near-miss want UNJUDGED-near-miss ok
+KNOWN-BAD extra beat id: member B049 role near-miss got UNJUDGED-near-miss want UNJUDGED-near-miss ok
+KNOWN-BAD synonym voice file: member u4-v2-narration.wav role near-miss got UNJUDGED-near-miss want UNJUDGED-near-miss ok
+KNOWN-BAD synonym shutter file: member shutter-click.wav role near-miss got UNJUDGED-near-miss want UNJUDGED-near-miss ok
+KNOWN-BAD uppercase voice file: member U4-V2-VOICE.WAV role near-miss got UNJUDGED-near-miss want UNJUDGED-near-miss ok
+KNOWN-BAD PASS

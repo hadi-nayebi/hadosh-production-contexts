@@ -1,0 +1,43 @@
+plant {'kind': 'text', 'name': '', 'length': 10} want NONFINITE got NONFINITE ok
+plant {'kind': 'text', 'name': '  ', 'length': 10} want NONFINITE got NONFINITE ok
+plant {'kind': 'text', 'name': ' x-OFL.txt', 'length': 10} want NONFINITE got NONFINITE ok
+plant {'kind': 'text', 'name': None, 'length': 10} want NONFINITE got NONFINITE ok
+plant {'kind': 'text', 'name': ['x'], 'length': 10} want NONFINITE got NONFINITE ok
+plant {'kind': 'text', 'name': 'x-OFL.txt', 'length': nan} want NONFINITE got NONFINITE ok
+plant {'kind': 'text', 'name': 'x-OFL.txt', 'length': inf} want NONFINITE got NONFINITE ok
+plant {'kind': 'text', 'name': 'x-OFL.txt', 'length': True} want NONFINITE got NONFINITE ok
+plant {'kind': 'text', 'name': 'x-OFL.txt', 'length': '10'} want NONFINITE got NONFINITE ok
+plant {'kind': 'text', 'name': 'x-OFL.txt', 'length': -1} want NONFINITE got NONFINITE ok
+plant {'kind': 'text', 'name': 'x-OFL.txt', 'length': 1.5} want NONFINITE got NONFINITE ok
+plant {'kind': 'text', 'name': 'x-OFL.txt', 'length': None} want NONFINITE got NONFINITE ok
+plant {'kind': 'text', 'name': 'x-OFL.txt', 'length': 10, 'use_module': True} want AUTORUN got AUTORUN ok
+plant {'kind': 'text', 'name': 'x-OFL.txt', 'length': 10, 'use_module': 1} want NONFINITE got NONFINITE ok
+plant {'kind': 'text', 'name': 'x-OFL.txt', 'length': 10, 'use_module': 'yes'} want NONFINITE got NONFINITE ok
+plant {'kind': 'text', 'name': 'x-OFL.txt', 'length': 10, 'filepath': None} want NONFINITE got NONFINITE ok
+plant {'kind': 'text', 'name': 'x-OFL.txt', 'length': 10, 'filepath': ['/x']} want NONFINITE got NONFINITE ok
+plant {'kind': 'text', 'name': 'x-OFL.txt', 'length': 10, 'indentation': 'tabs'} want UNKNOWN-INDENTATION got UNKNOWN-INDENTATION ok
+plant {'kind': 'text', 'name': 'x-OFL.txt', 'length': 10, 'indentation': 'MIXED'} want UNKNOWN-INDENTATION got UNKNOWN-INDENTATION ok
+plant {'kind': 'text', 'name': 'x-OFL.txt', 'length': 10, 'indentation': ['TABS']} want UNKNOWN-INDENTATION got UNKNOWN-INDENTATION ok
+plant {'kind': 'text', 'name': 'evil.py', 'length': 10} want SCRIPT-UNDECLARED got SCRIPT-UNDECLARED ok
+plant {'kind': 'text', 'name': 'notes.md', 'length': 10} want OTHER-TEXT got OTHER-TEXT ok
+plant {'kind': 'text', 'name': 'START HERE • Direction', 'length': 10} want PASS-NOTE got PASS-NOTE ok
+plant {'kind': 'text', 'name': 'x-OFL.txt', 'length': 10} want PASS-LICENCE got PASS-LICENCE ok
+plant {'kind': 'text', 'name': 'x-OFL.txt', 'length': 10, 'use_module': False, 'filepath': '', 'indentation': 'SPACES'} want PASS-LICENCE got PASS-LICENCE ok
+plant {'kind': 'texts', 'name': 'x', 'length': 1} want UNKNOWN-KIND got UNKNOWN-KIND ok
+plant {'kind': 'TEXT', 'name': 'x', 'length': 1} want UNKNOWN-KIND got UNKNOWN-KIND ok
+plant {'name': 'x', 'length': 1} want UNKNOWN-KIND got UNKNOWN-KIND ok
+plant 'not-a-dict' want UNKNOWN-KIND got UNKNOWN-KIND ok
+plant {'kind': 'handler', 'name': 'load_post', 'functions': []} want PASS-EMPTY got PASS-EMPTY ok
+plant {'kind': 'handler', 'name': 'load_post', 'functions': ['_on_blendfile_load_post']} want PASS-INTERNAL got PASS-INTERNAL ok
+plant {'kind': 'handler', 'name': 'load_post', 'functions': ['my_hook']} want HANDLER-PRESENT got HANDLER-PRESENT ok
+plant {'kind': 'handler', 'name': 'frame_change_pre', 'functions': ['my_hook']} want HANDLER-PRESENT got HANDLER-PRESENT ok
+plant {'kind': 'handler', 'name': 'depsgraph_update_post', 'functions': []} want UNKNOWN-HANDLER got UNKNOWN-HANDLER ok
+plant {'kind': 'handler', 'name': 'LOAD_POST', 'functions': []} want UNKNOWN-HANDLER got UNKNOWN-HANDLER ok
+plant {'kind': 'handler', 'name': 'load-post', 'functions': []} want UNKNOWN-HANDLER got UNKNOWN-HANDLER ok
+plant {'kind': 'handler', 'name': 'load_post', 'functions': 'my_hook'} want NONFINITE got NONFINITE ok
+plant {'kind': 'handler', 'name': 'load_post', 'functions': [None]} want NONFINITE got NONFINITE ok
+plant {'kind': 'handler', 'name': 'load_post', 'functions': ['']} want NONFINITE got NONFINITE ok
+plant {'kind': 'handler', 'name': 'load_post', 'functions': ['a', 'a']} want NONFINITE got NONFINITE ok
+plant {'kind': 'handler', 'name': 'load_post', 'functions': None} want NONFINITE got NONFINITE ok
+plant duplicate_sibling want NONFINITE got NONFINITE
+KNOWN-BAD PASS plants 42 bad 0

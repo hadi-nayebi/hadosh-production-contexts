@@ -1,0 +1,338 @@
+WAITING waiting: spec-rows-A-fill.json present, job status running; rows ['OG-4', 'OG-6', 'NE-7', 'BC-1', 'BC-2', 'NE-2'] stay pending with owner U4-C1-ROWS-A
+{
+ "job": "U4-SPEC-MERGE",
+ "camera": {
+  "copied": [
+   "controller",
+   "prop",
+   "start",
+   "end",
+   "look",
+   "target",
+   "track",
+   "constraint",
+   "rail_resolution",
+   "camera_rail",
+   "aim_rail",
+   "dolly_keys",
+   "aim_remap_keys"
+  ],
+  "reframe_for_map_true_xy": false,
+  "remap_keys_dropped": [],
+  "keys": [
+   218,
+   206
+  ],
+  "proof_from_fill": {
+   "worst_px": 0.0014777304659219226,
+   "worst_frame": 1959,
+   "c1_worst_px": 0.00013046128322002915,
+   "tol_px": 0.05,
+   "by": "unit4-build/check_cam_rig_u4.py"
+  },
+  "known_false_flag": "spec_eval camera_rig_matrix 0.0819 px f95-96 (remap unscaled); camera judged by the GEN dump compare in px (coordinator 14:16 (e)); spec_eval not patched mid-unit",
+  "dof": "off (dof-off declared; v3 DOF f-stop/focus channels not carried)"
+ },
+ "co1": {
+  "unit3_gen_f4084_vs_v3_f1_max_abs": 2.9802322387695312e-08,
+  "unit3_key": "Camera | Wide \u2192 Tray#2",
+  "rig_c1_worst_px_vs_v3": 0.00013046128322002915
+ },
+ "boats": {
+  "shared_equal_unit3_gen": 12,
+  "cutter_row": [
+   {
+    "boat": "cutter",
+    "angle_deg": -60.5202,
+    "length": 0.709
+   },
+   {
+    "boat": "cutter",
+    "angle_deg": -60.5202,
+    "length": 0.709
+   }
+  ],
+  "cutter_arrow_length": [
+   0.709,
+   0.709
+  ],
+  "cutter_shaft_d": 0.017999999,
+  "overlap_episodes": "[] (Unit 3 GEN as built)"
+ },
+ "pin_relation_unit3_gen_worst": 9.957763080770121e-08,
+ "v3_relations": {
+  "B039 | Vertical projection canoe": [
+   "xy",
+   0.0
+  ],
+  "B039 | Vertical projection carrack": [
+   "xy",
+   0.0
+  ],
+  "B039 | Vertical projection coracle": [
+   "xy",
+   0.0
+  ],
+  "B039 | Vertical projection cutter": [
+   "xy",
+   0.0
+  ],
+  "B039 | Vertical projection galleon": [
+   "xy",
+   0.0
+  ],
+  "B037 | Lift houseboat": [
+   "y",
+   0.0
+  ],
+  "B039 | Vertical projection hovercraft": [
+   "xy",
+   0.0
+  ],
+  "B039 | Vertical projection kayak": [
+   "xy",
+   0.0
+  ],
+  "B039 | Vertical projection longship": [
+   "xy",
+   0.0
+  ],
+  "B039 | Vertical projection runabout": [
+   "xy",
+   0.0
+  ],
+  "B037 | Lift speedboat": [
+   "y",
+   0.0
+  ],
+  "B039 | Vertical projection trireme": [
+   "xy",
+   0.0
+  ],
+  "B039 | Vertical projection yacht": [
+   "xy",
+   0.0
+  ]
+ },
+ "props_replaced": [],
+ "props_not_moved": {
+  "Word | <boat>": "cards are not boat-attached in position: Unit 3 GEN f4084 == v3 f1 for all 12 shared cards (measured) -> no jump without a move; CC-1/CC-2 offsets owned by U4-C1-ROWS-B",
+  "B039 | Drop <boat>.NNN": "children of Vertical projection (move with it)",
+  "Model | <boat>": "child of B037 | Lift <boat> (moves with it)"
+ },
+ "attached_scan_unhandled": {
+  "canoe": [
+   "Porcelain pin.074",
+   "Porcelain pin.075",
+   "B039 | Fine leader canoe",
+   "Filament | canoe"
+  ],
+  "kayak": [
+   "Porcelain pin.076",
+   "Porcelain pin.077",
+   "B039 | Fine leader kayak",
+   "Filament | kayak"
+  ],
+  "hovercraft": [
+   "Porcelain pin.086",
+   "Porcelain pin.087",
+   "B039 | Fine leader hovercraft",
+   "Filament | hovercraft"
+  ],
+  "houseboat": [
+   "Porcelain pin.088",
+   "Porcelain pin.089",
+   "Leader | houseboat",
+   "Leader thread | houseboat",
+   "B039 | Fine leader houseboat",
+   "Filament | houseboat"
+  ],
+  "speedboat": [
+   "Porcelain pin.090",
+   "Porcelain pin.091",
+   "B039 | Fine leader speedboat",
+   "Filament | speedboat",
+   "B038 | Size and history stay fixed",
+   "Focus ring.002",
+   "Focus ring.003",
+   "Porcelain pin.002",
+   "B038 | Plumb line",
+   "Drop | warm core",
+   "Drop | warm edge",
+   "Drop | warm core.001",
+   "Drop | warm edge.001",
+   "Drop | warm core.002",
+   "Drop | warm edge.002",
+   "Drop | warm core.003",
+   "Drop | warm edge.003",
+   "Drop | warm core.004",
+   "Drop | warm edge.004",
+   "Drop | warm core.005",
+   "Drop | warm edge.005",
+   "Drop | warm core.006",
+   "Drop | warm edge.006",
+   "Drop | warm core.007",
+   "Drop | warm edge.007",
+   "Drop | warm core.008",
+   "Drop | warm edge.008",
+   "Drop | warm core.009",
+   "Drop | warm edge.009",
+   "Drop | warm core.010",
+   "Drop | warm edge.010",
+   "Drop | warm core.011",
+   "Drop | warm edge.011",
+   "Drop | warm core.012",
+   "Drop | warm edge.012",
+   "Drop | warm core.013",
+   "Drop | warm edge.013",
+   "Drop | warm core.014",
+   "Drop | warm edge.014",
+   "Drop | warm core.015",
+   "Drop | warm edge.015",
+   "Drop | warm core.016",
+   "Drop | warm edge.016",
+   "Drop | warm core.017",
+   "Drop | warm edge.017",
+   "Drop | warm core.018",
+   "Drop | warm edge.018",
+   "Drop | warm core.019",
+   "Drop | warm edge.019",
+   "Drop | warm core.020",
+   "Drop | warm edge.020",
+   "Focus ring.002#2",
+   "Focus ring.003#2"
+  ],
+  "cutter": [
+   "Porcelain pin",
+   "Porcelain pin.001",
+   "B039 | Fine leader cutter",
+   "Filament | cutter"
+  ]
+ },
+ "print": {
+  "action": "already a world object (re-run)",
+  "loc": [
+   -4.477055549621582,
+   5.294462203979492,
+   3.042742967605591
+  ],
+  "children_ride": [
+   "Photo | Full frame",
+   "Photo | paper",
+   "Photo | rim"
+  ],
+  "camera_children": [
+   "B040",
+   "Flash"
+  ]
+ },
+ "sound": {
+  "proof": "PASS unit4-build/proof/u4-audio.json (U4-COMPARE-GATE-AUDIO build_u4_audio.py: voice = reviewed v2 takes, bed = one continuous run from workshop-score sample 8574735 = Unit 3 run end, shutter own effect at 1115243)",
+  "pauses": [],
+  "post_compare_retime": "drafts/assembly copy: mix.pauses [[119,-9],[1290,-3]] (approved, U4-GEN-INPUTS-2) -> build_u4_audio.py --retime sound.json --label NAME -> 1950 frames, 3,120,000 samples; bed = same continuous run from 8574735 cut to the new length"
+ },
+ "leaders_print_placement": "world object at the watched v5 spot at the hold (REFV5-3 accepted default, U4-REF-V5-DIFF; Unit 3 tray-rim spot also acceptable); layout B040 | Photograph carries the pose; C2 photo job re-exposes and applies",
+ "sign": {
+  "layout": [],
+  "always_hidden": [],
+  "always_visible": [],
+  "hide.objects": [],
+  "anim": 0,
+  "look": 0
+ },
+ "intended_updated": [
+  "boats-u3-continuity",
+  "print-world",
+  "retime-pending"
+ ],
+ "row_fills": {
+  "U4-C1-ROWS-A": "waiting: spec-rows-A-fill.json present, job status running; rows ['OG-4', 'OG-6', 'NE-7', 'BC-1', 'BC-2', 'NE-2'] stay pending with owner U4-C1-ROWS-A",
+  "U4-C1-ROWS-B": {
+   "file": "spec-rows-B-fill.json",
+   "job_status": "code-done",
+   "ops": {
+    "AR-4+MG-3 replace_channel": 3,
+    "CC-1/RD-J28/REFV5-2 replace_channel": 7,
+    "MG-3 replace_channel": 5,
+    "RD-J28 replace_channel": 3,
+    "SO-5 requires_kit": 3
+   },
+   "rows_merged": [
+    "MG-3",
+    "AR-4",
+    "CC-1",
+    "RD-J28"
+   ],
+   "rows_pending_kit_change": {
+    "SO-5": [
+     "kit/arrow_layer.py LEADER_ITEM_KEYS += \"exit\"; kit/leader_rig.validate_leader_spec accepts exit {frame, frames, mode:\"fade\"} (frame >= enter end); build_leaders"
+    ]
+   },
+   "rows_not_in_fill": [
+    "CC-2",
+    "CO-6",
+    "NE-1"
+   ]
+  }
+ },
+ "decisions_pending": [
+  [
+   "SO-5",
+   "builder route needed; owner U4-C1-ROWS-B"
+  ],
+  [
+   "NE-1",
+   "rrow_seat.SPEC_KEYS); owner U4-C1-ROWS-B"
+  ],
+  [
+   "NE-2",
+   "eased keys (RD-J28).; owner U4-C1-ROWS-A"
+  ],
+  [
+   "NE-7",
+   "t those word frames.; owner U4-C1-ROWS-A"
+  ],
+  [
+   "OG-4",
+   "= those word frames.; owner U4-C1-ROWS-A"
+  ],
+  [
+   "OG-6",
+   "grid_asset dissolve.; owner U4-C1-ROWS-A"
+  ],
+  [
+   "CC-2",
+   "a Transform offsets.; owner U4-C1-ROWS-B"
+  ],
+  [
+   "CO-6",
+   "renting; kit naming.; owner U4-C1-ROWS-B"
+  ],
+  [
+   "BC-1",
+   "ord frames per beat.; owner U4-C1-ROWS-A"
+  ],
+  [
+   "BC-2",
+   "s follow focus keys.; owner U4-C1-ROWS-A"
+  ],
+  [
+   "PA-1",
+   "declared retime-pending; owner U4-GEN-C1"
+  ]
+ ],
+ "index_counts": {
+  "objects": 1376,
+  "kept": 1135,
+  "anim_channels": 569,
+  "static": 284,
+  "look": 403
+ },
+ "todo_rows_removed": [],
+ "todo_rows_kept": [
+  "camera.json.proof.worst_px",
+  "photo.json.capture_frame",
+  "photo.json.capture_source",
+  "u4-hide-render.json.intended_diff_frames"
+ ]
+}

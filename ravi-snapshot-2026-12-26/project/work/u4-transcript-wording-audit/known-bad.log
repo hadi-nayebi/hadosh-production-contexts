@@ -1,0 +1,15 @@
+plant control-pass: B036=PASS want PASS OK extra=[] missing=[] dup=[]
+plant dropped-word-cues: B036=TEXT-MISMATCH want TEXT-MISMATCH OK extra=[] missing=[] dup=[]
+plant wrong-number-words: B036=WORDS-MISMATCH want WORDS-MISMATCH OK extra=[] missing=[] dup=[]
+plant added-word-words: B036=WORDS-MISMATCH want WORDS-MISMATCH OK extra=[] missing=[] dup=[]
+plant silent-number-word: B036=NO-SPEECH want NO-SPEECH OK extra=[] missing=[] dup=[]
+plant nan-energy: B036=NONFINITE want NONFINITE OK extra=[] missing=[] dup=[]
+plant missing-transcript: B036=MISSING-SOURCE want MISSING-SOURCE OK extra=[] missing=[] dup=[]
+plant duplicate-b036-unit3: 3:B036=NEAR-MISS-NAMED want NEAR-MISS-NAMED OK extra=[] missing=[] dup=[]
+plant fractional-beat: 4:B035.1=NEAR-MISS-NAMED want NEAR-MISS-NAMED OK extra=[] missing=[] dup=[]
+plant lowercase-beat: 4:b036=NEAR-MISS-NAMED want NEAR-MISS-NAMED OK extra=[] missing=[] dup=[]
+plant synonym-beat: 4:Beat36=NEAR-MISS-NAMED want NEAR-MISS-NAMED OK extra=[] missing=[] dup=[]
+plant extra-beat: extra=['B049'] want ['B049'] OK
+plant missing-beat: missing=['B048'] want ['B048'] OK
+plant duplicate-judged: dup=['B036'] want ['B036'] OK
+KNOWN-BAD PASS plants 14

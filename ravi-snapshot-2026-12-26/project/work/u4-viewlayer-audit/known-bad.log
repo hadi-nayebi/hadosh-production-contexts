@@ -1,0 +1,38 @@
+plant {'kind': 'layer', 'name': 'ViewLayer', 'use': True} want PASS got PASS ok
+plant {'kind': 'layer', 'name': 'ViewLayer', 'use': True} want DUPLICATE-NAME got DUPLICATE-NAME ok
+plant {'kind': 'layer', 'name': 'L', 'use': 1} want NONFINITE got NONFINITE ok
+plant {'kind': 'layer', 'name': 'L', 'use': 0} want NONFINITE got NONFINITE ok
+plant {'kind': 'layer', 'name': 'L', 'use': 'yes'} want NONFINITE got NONFINITE ok
+plant {'kind': 'layer', 'name': 'L', 'use': nan} want NONFINITE got NONFINITE ok
+plant {'kind': 'layer', 'name': 'L', 'use': None} want NONFINITE got NONFINITE ok
+plant {'kind': 'layer', 'name': '  ', 'use': True} want FAIL-NAME got FAIL-NAME ok
+plant {'kind': 'layer', 'name': ['L'], 'use': True} want FAIL-NAME got FAIL-NAME ok
+plant {'kind': 'layer', 'name': 'L', 'use': False} want DISABLED got DISABLED ok
+plant {'kind': 'vlc', 'layer': 'ViewLayer', 'name': 'Scene Collection/A', 'exclude': True, 'hide want EXCLUDED got EXCLUDED ok
+plant {'kind': 'vlc', 'layer': 'ViewLayer', 'name': 'Scene Collection/A', 'exclude': 1, 'hide_re want NONFINITE got NONFINITE ok
+plant {'kind': 'vlc', 'layer': 'ViewLayer', 'name': 'Scene Collection/A', 'exclude': False, 'hid want NONFINITE got NONFINITE ok
+plant {'kind': 'vlc', 'layer': 'ViewLayer', 'name': 'Scene Collection/Ghost', 'exclude': False,  want UNKNOWN-COLLECTION got UNKNOWN-COLLECTION ok
+plant {'kind': 'vlc', 'layer': 'ViewLayer', 'name': 'Scene Collection/A', 'exclude': False, 'hid want HIDDEN got HIDDEN ok
+plant {'kind': 'vlc', 'layer': 'ViewLayer', 'name': 'Scene Collection/A', 'exclude': False, 'hid want DUPLICATE-NAME got DUPLICATE-NAME ok
+plant {'kind': 'post', 'name': 'use_single_layer', 'value': False} want PASS got PASS ok
+plant {'kind': 'post', 'name': 'use_single_layer', 'value': 1} want NONFINITE got NONFINITE ok
+plant {'kind': 'post', 'name': 'use_layers', 'value': True} want UNKNOWN-FLAG got UNKNOWN-FLAG ok
+plant {'kind': 'objflag', 'name': 'O', 'holdout': False, 'shadow_catcher': False} want PASS got PASS ok
+plant {'kind': 'objflag', 'name': 'O', 'holdout': 'yes', 'shadow_catcher': False} want NONFINITE got NONFINITE ok
+plant {'kind': 'objflag', 'name': 'O', 'holdout': 1, 'shadow_catcher': False} want NONFINITE got NONFINITE ok
+plant {'kind': 'objflag', 'name': 'O', 'holdout': True, 'shadow_catcher': True} want FAIL-BOTH got FAIL-BOTH ok
+plant {'kind': 'objflag', 'name': 'O', 'holdout': True, 'shadow_catcher': False} want HOLDOUT got HOLDOUT ok
+plant {'kind': 'objflag', 'name': 'O', 'holdout': False, 'shadow_catcher': False, 'cycles_vis':  want NONFINITE got NONFINITE ok
+plant {'kind': 'objflag', 'name': 'O', 'holdout': False, 'shadow_catcher': False, 'cycles_vis':  want UNKNOWN-VIS got UNKNOWN-VIS ok
+plant {'kind': 'objflag', 'name': 'O', 'holdout': False, 'shadow_catcher': False, 'cycles_vis':  want NONFINITE got NONFINITE ok
+plant {'kind': 'passkey', 'name': 'use_pass_z'} want PASS-RECORDED got PASS-RECORDED ok
+plant {'kind': 'passkey', 'name': 'use_pass_zdepth'} want UNKNOWN-PASS got UNKNOWN-PASS ok
+plant {'kind': 'passkey', 'name': 'use_passes_z'} want UNKNOWN-PASS got UNKNOWN-PASS ok
+plant {'kind': 'passkey', 'name': 'Use_Pass_Z'} want UNKNOWN-PASS got UNKNOWN-PASS ok
+plant {'kind': 'passkey', 'name': 'use_pass_cryptomatte'} want UNKNOWN-PASS got UNKNOWN-PASS ok
+plant {'kind': 'passkey', 'name': 'indirect_only'} want PASS-FIELD got PASS-FIELD ok
+plant {'kind': 'passkey', 'name': 'indirect'} want UNKNOWN-PASS got UNKNOWN-PASS ok
+plant {'kind': 'layers', 'name': 'L', 'use': True} want UNKNOWN-KIND got UNKNOWN-KIND ok
+plant {'kind': ['layer'], 'name': 'L', 'use': True} want UNKNOWN-KIND got UNKNOWN-KIND ok
+plant 'not-a-row' want UNKNOWN-KIND got UNKNOWN-KIND ok
+KNOWN-BAD PASS plants 37 bad 0

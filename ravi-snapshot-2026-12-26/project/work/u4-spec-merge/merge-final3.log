@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/unit4-build/merge_spec_u4.py", line 694, in <module>
+    main('--check' in sys.argv)
+  File "/home/hatch/workspace/projects/section-zero-blender/unit4-build/merge_spec_u4.py", line 663, in main
+    apply_row_fills(spec, dec, rep)
+  File "/home/hatch/workspace/projects/section-zero-blender/unit4-build/merge_spec_u4.py", line 558, in apply_row_fills
+    ops = apply_rows_a(spec, f, rep); present = {e['row'] for e in f['rows']}
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/unit4-build/merge_spec_u4.py", line 493, in apply_rows_a
+    _absent(spec, tgt, e['match'], w)
+  File "/home/hatch/workspace/projects/section-zero-blender/unit4-build/merge_spec_u4.py", line 475, in _absent
+    assert not [e for e in spec[f][l] if _key(e) == (match['owner'], match['path'], match.get('index'))], \
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: BC-1 add_param: entry already exists in look.json[params] {'owner': 'Map | speedboat | line | sheen shaft 01', 'path': 'nodes["Body"].inputs[0].default_value', 'index': 0}

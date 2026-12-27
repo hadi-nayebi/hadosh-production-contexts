@@ -1,0 +1,11 @@
+DRYRUN chunk 1-680: 0 rows skipped (not drawn in range), scoped spec /home/hatch/workspace/projects/section-zero-blender/unit4-build/spec-chunk-0001-0680
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/dryrun_build.py", line 3438, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/dryrun_build.py", line 3429, in main
+    rep = run_spec(spec_dir)
+          ^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/dryrun_build.py", line 1810, in run_spec
+    raise ValueError('dryrun material owner(s) with no declared source '
+ValueError: dryrun material owner(s) with no declared source library: 'Map | houseboat | line | glow C6' (no layout user in a linked-library group; declare the user or the source)
