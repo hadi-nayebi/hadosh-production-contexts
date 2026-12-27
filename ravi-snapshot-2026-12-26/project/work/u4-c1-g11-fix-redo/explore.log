@@ -1,0 +1,71 @@
+plan galleon length 1.3549 head_len 0.1530 overlap None
+plan yacht length 1.3387 head_len 0.1530 overlap None
+plan runabout length 1.1772 head_len 0.1530 overlap None
+plan canoe length 0.9190 head_len 0.1264 overlap {'factor': 0.826, 'mode': 'shrink', 'source': 'world_overlap', 'timing': 'static'}
+plan kayak length 0.9190 head_len 0.1264 overlap {'factor': 0.826, 'mode': 'shrink', 'source': 'world_overlap', 'timing': 'static'}
+plan coracle length 0.9672 head_len 0.1530 overlap None
+plan longship length 0.7797 head_len 0.1530 overlap None
+plan trireme length 0.8182 head_len 0.1530 overlap None
+plan carrack length 1.0263 head_len 0.1530 overlap None
+plan hovercraft length 1.3390 head_len 0.1530 overlap None
+plan houseboat length 0.7090 head_len 0.0959 overlap {'factor': 0.627, 'mode': 'shrink', 'source': 'world_overlap', 'timing': 'static'}
+plan speedboat length 0.7090 head_len 0.0959 overlap {'factor': 0.627, 'mode': 'shrink', 'source': 'world_overlap', 'timing': 'static'}
+plan cutter length 0.7090 head_len 0.0959 overlap {'factor': 0.627, 'mode': 'shrink', 'source': 'world_overlap', 'timing': 'static'}
+v3 f613 galleon head_z 1.686 pin_z 1.702 word_z 1.936
+v3 f613 yacht head_z 1.550 pin_z 1.557 word_z 1.688
+v3 f613 runabout head_z 1.030 pin_z 0.997 word_z 1.207
+v3 f613 canoe head_z 1.618 pin_z 1.635 word_z 1.916
+v3 f613 kayak head_z 1.901 pin_z 1.939 word_z 2.155
+v3 f613 coracle head_z 1.184 pin_z 1.160 word_z 1.479
+v3 f613 longship head_z 2.384 pin_z 2.454 word_z 2.435
+v3 f613 trireme head_z 1.060 pin_z 1.020 word_z 1.314
+v3 f613 carrack head_z 2.096 pin_z 2.145 word_z 2.250
+v3 f613 hovercraft head_z 1.270 pin_z 1.257 word_z 1.407
+v3 f613 houseboat head_z 0.822 pin_z 0.759 word_z 0.870
+v3 f613 speedboat head_z 2.333 pin_z 2.403 word_z 2.472
+v3 f613 cutter head_z 0.956 pin_z 0.903 word_z 1.094
+=== OLD tip_z=v3headz
+ q range galleon 0.9744 1.0 q613 1.0
+ q range yacht 0.9918 1.0 q613 1.0
+ q range runabout 0.9544 1.0 q613 1.0
+ q range canoe 0.971 1.0 q613 1.0
+ q range kayak 0.8851 1.0 q613 1.0
+ q range coracle 0.9773 1.0 q613 1.0
+ q range longship 0.6033 1.0 q613 1.0
+ q range trireme 0.9168 1.0 q613 0.9932
+ q range carrack 0.8122 1.0 q613 1.0
+ q range hovercraft 0.9958 1.0 q613 1.0
+ q range houseboat 0.778 1.0 q613 1.0
+ q range speedboat 0.5942 1.0 q613 1.0
+ q range cutter 0.7931 1.0 q613 0.9326
+OLD tip_z=v3headz houseboat old off score [-17.5, -20.9, 12.4]
+OLD tip_z=v3headz houseboat zero score [-16.6, -20.7, 14.0]
+ search houseboat step 0.02 best None
+OLD tip_z=v3headz speedboat old off score [10.0, 8.9, 74.7]
+OLD tip_z=v3headz speedboat zero score [-4.7, -13.1, 87.3]
+ search speedboat step 0.02 best (0.24166091947189144, 0.22, -0.1, 12.939664435732311, 10.79440787599347, 73.62023277254673)
+ search speedboat step 0.005 best (0.23259406699226015, 0.21, -0.1, 10.222953347529824, 10.044821669850663, 73.62023277254673)
+ search speedboat step 0.001 best (0.23058620947489467, 0.211, -0.093, 10.049274887583806, 8.889073502250666, 74.73896412187196)
+=== CORRECTED head_z=v3headz
+ q range galleon 0.9744 1.0 q613 1.0
+ q range yacht 0.9918 1.0 q613 1.0
+ q range runabout 0.9544 1.0 q613 1.0
+ q range canoe 0.971 1.0 q613 1.0
+ q range kayak 0.8851 1.0 q613 1.0
+ q range coracle 0.9773 1.0 q613 1.0
+ q range longship 0.6033 1.0 q613 1.0
+ q range trireme 0.9168 1.0 q613 0.9932
+ q range carrack 0.8122 1.0 q613 1.0
+ q range hovercraft 0.9958 1.0 q613 1.0
+ q range houseboat 0.778 1.0 q613 1.0
+ q range speedboat 0.5942 1.0 q613 1.0
+ q range cutter 0.7931 1.0 q613 0.9326
+CORRECTED head_z=v3headz houseboat old off score [-11.3, -18.9, 12.4]
+CORRECTED head_z=v3headz houseboat zero score [-12.1, -17.9, 14.0]
+ search houseboat step 0.02 best None
+CORRECTED head_z=v3headz speedboat old off score [10.0, 8.9, 74.7]
+CORRECTED head_z=v3headz speedboat zero score [-6.5, -13.1, 87.3]
+ search speedboat step 0.02 best (0.24166091947189144, 0.22, -0.1, 12.939664435732311, 10.79440787599347, 73.62023277254673)
+ search speedboat step 0.005 best (0.23259406699226015, 0.21, -0.1, 10.222953347529824, 10.044821669850663, 73.62023277254673)
+ search speedboat step 0.001 best (0.23058620947489467, 0.211, -0.093, 10.049274887583806, 8.889073502250666, 74.73896412187196)
+EXPLORE DONE

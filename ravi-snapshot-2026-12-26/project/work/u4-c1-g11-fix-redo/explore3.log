@@ -1,0 +1,58 @@
+v3 names sample ['Vector | longship', 'Length | longship', 'Shaft | longship', 'Head | longship', 'Map pin | longship', 'Word | longship', 'B039 | Vertical projection longship', 'B039 | Drop longship', 'B039 | Drop longship.001', 'B039 | Drop longship.002', 'B039 | Drop longship.003', 'B039 | Drop longship.004', 'B039 | Drop longship.005', 'B039 | Drop longship.006', 'B039 | Drop longship.007', 'B039 | Drop longship.008', 'B039 | Drop longship.009', 'B039 | Drop longship.010', 'B039 | Drop longship.011', 'B039 | Drop longship.012']
+frame 148
+ galleon hub [ 0.1  -0.58  0.43] radial 1.350 perp -0.000 zrel 0.000 length 1.355 hl 0.153 len-hl 1.202 |rel| 1.350
+ yacht hub [ 0.1  -0.58  0.43] radial 1.334 perp -0.000 zrel 0.000 length 1.339 hl 0.153 len-hl 1.186 |rel| 1.334
+ runabout hub [ 0.1  -0.58  0.43] radial 1.172 perp -0.000 zrel 0.000 length 1.177 hl 0.153 len-hl 1.024 |rel| 1.172
+ canoe hub [ 0.1  -0.58  0.43] radial 0.989 perp -0.048 zrel 0.000 length 0.919 hl 0.126 len-hl 0.793 |rel| 0.990
+ kayak hub [ 0.1  -0.58  0.43] radial 1.017 perp -0.054 zrel 0.000 length 0.919 hl 0.126 len-hl 0.793 |rel| 1.018
+ coracle hub [ 0.1  -0.58  0.43] radial 0.962 perp -0.000 zrel 0.000 length 0.967 hl 0.153 len-hl 0.814 |rel| 0.962
+ longship hub [ 0.1  -0.58  0.43] radial 0.775 perp -0.000 zrel 0.000 length 0.780 hl 0.153 len-hl 0.627 |rel| 0.775
+ trireme hub [ 0.1  -0.58  0.43] radial 0.813 perp -0.000 zrel 0.000 length 0.818 hl 0.153 len-hl 0.665 |rel| 0.813
+ carrack hub [ 0.1  -0.58  0.43] radial 1.021 perp -0.000 zrel 0.000 length 1.026 hl 0.153 len-hl 0.873 |rel| 1.021
+ hovercraft hub [ 0.1  -0.58  0.43] radial 1.278 perp -0.063 zrel 0.000 length 1.339 hl 0.153 len-hl 1.186 |rel| 1.279
+ houseboat hub [ 0.1  -0.58  0.43] radial 0.724 perp -0.025 zrel 0.000 length 0.709 hl 0.096 len-hl 0.613 |rel| 0.724
+ speedboat hub [ 0.1  -0.58  0.43] radial 0.718 perp -0.032 zrel 0.000 length 0.709 hl 0.096 len-hl 0.613 |rel| 0.718
+ cutter hub [ 0.1  -0.58  0.43] radial 0.000 perp -0.000 zrel 0.000 length 0.709 hl 0.096 len-hl 0.613 |rel| 0.000
+frame 190
+ galleon hub [ 0.1   -0.58   1.384] radial 1.350 perp -0.000 zrel 0.000 length 1.355 hl 0.153 len-hl 1.202 |rel| 1.350
+ yacht hub [ 0.1   -0.58   1.384] radial 1.334 perp -0.000 zrel 0.000 length 1.339 hl 0.153 len-hl 1.186 |rel| 1.334
+ runabout hub [ 0.1   -0.58   1.384] radial 1.172 perp -0.000 zrel 0.000 length 1.177 hl 0.153 len-hl 1.024 |rel| 1.172
+ canoe hub [ 0.1   -0.58   1.384] radial 0.989 perp -0.048 zrel 0.000 length 0.919 hl 0.126 len-hl 0.793 |rel| 0.990
+ kayak hub [ 0.1   -0.58   1.384] radial 1.017 perp -0.054 zrel 0.000 length 0.919 hl 0.126 len-hl 0.793 |rel| 1.018
+ coracle hub [ 0.1   -0.58   1.384] radial 0.962 perp -0.000 zrel 0.000 length 0.967 hl 0.153 len-hl 0.814 |rel| 0.962
+ longship hub [ 0.1   -0.58   1.384] radial 0.775 perp -0.000 zrel 0.000 length 0.780 hl 0.153 len-hl 0.627 |rel| 0.775
+ trireme hub [ 0.1   -0.58   1.384] radial 0.813 perp -0.000 zrel 0.000 length 0.818 hl 0.153 len-hl 0.665 |rel| 0.813
+ carrack hub [ 0.1   -0.58   1.384] radial 1.021 perp -0.000 zrel 0.000 length 1.026 hl 0.153 len-hl 0.873 |rel| 1.021
+ hovercraft hub [ 0.1   -0.58   1.384] radial 1.278 perp -0.063 zrel 0.000 length 1.339 hl 0.153 len-hl 1.186 |rel| 1.279
+ houseboat hub [ 0.1   -0.58   1.384] radial 0.724 perp -0.025 zrel 0.000 length 0.709 hl 0.096 len-hl 0.613 |rel| 0.724
+ speedboat hub [ 0.1   -0.58   1.384] radial 0.718 perp -0.032 zrel 0.000 length 0.709 hl 0.096 len-hl 0.613 |rel| 0.718
+ cutter hub [ 0.1   -0.58   1.384] radial 0.000 perp -0.000 zrel 0.000 length 0.709 hl 0.096 len-hl 0.613 |rel| 0.000
+frame 250
+ galleon hub [ 0.1   -0.58   1.384] radial 1.350 perp -0.000 zrel 0.000 length 1.355 hl 0.153 len-hl 1.202 |rel| 1.350
+ yacht hub [ 0.1   -0.58   1.384] radial 1.334 perp -0.000 zrel 0.000 length 1.339 hl 0.153 len-hl 1.186 |rel| 1.334
+ runabout hub [ 0.1   -0.58   1.384] radial 1.172 perp -0.000 zrel 0.000 length 1.177 hl 0.153 len-hl 1.024 |rel| 1.172
+ canoe hub [ 0.1   -0.58   1.384] radial 0.989 perp -0.048 zrel 0.000 length 0.919 hl 0.126 len-hl 0.793 |rel| 0.990
+ kayak hub [ 0.1   -0.58   1.384] radial 1.017 perp -0.054 zrel 0.000 length 0.919 hl 0.126 len-hl 0.793 |rel| 1.018
+ coracle hub [ 0.1   -0.58   1.384] radial 0.962 perp -0.000 zrel 0.000 length 0.967 hl 0.153 len-hl 0.814 |rel| 0.962
+ longship hub [ 0.1   -0.58   1.384] radial 0.775 perp -0.000 zrel 0.000 length 0.780 hl 0.153 len-hl 0.627 |rel| 0.775
+ trireme hub [ 0.1   -0.58   1.384] radial 0.813 perp -0.000 zrel 0.000 length 0.818 hl 0.153 len-hl 0.665 |rel| 0.813
+ carrack hub [ 0.1   -0.58   1.384] radial 1.021 perp -0.000 zrel 0.000 length 1.026 hl 0.153 len-hl 0.873 |rel| 1.021
+ hovercraft hub [ 0.1   -0.58   1.384] radial 1.278 perp -0.063 zrel 0.000 length 1.339 hl 0.153 len-hl 1.186 |rel| 1.279
+ houseboat hub [ 0.1   -0.58   1.384] radial 0.724 perp -0.025 zrel 0.000 length 0.709 hl 0.096 len-hl 0.613 |rel| 0.724
+ speedboat hub [ 0.1   -0.58   1.384] radial 0.744 perp -0.033 zrel 0.702 length 0.709 hl 0.096 len-hl 0.613 |rel| 1.023
+ cutter hub [ 0.1   -0.58   1.384] radial 0.000 perp -0.000 zrel 0.000 length 0.709 hl 0.096 len-hl 0.613 |rel| 0.000
+frame 613
+ galleon hub [ 0.1   -0.58   1.384] radial 1.352 perp -0.000 zrel 0.302 length 1.355 hl 0.153 len-hl 1.202 |rel| 1.386
+ yacht hub [ 0.1   -0.58   1.384] radial 1.334 perp -0.000 zrel 0.166 length 1.339 hl 0.153 len-hl 1.186 |rel| 1.345
+ runabout hub [ 0.1   -0.58   1.384] radial 1.176 perp -0.000 zrel -0.354 length 1.177 hl 0.153 len-hl 1.024 |rel| 1.229
+ canoe hub [ 0.1   -0.58   1.384] radial 0.991 perp -0.049 zrel 0.234 length 0.919 hl 0.126 len-hl 0.793 |rel| 1.020
+ kayak hub [ 0.1   -0.58   1.384] radial 1.027 perp -0.055 zrel 0.517 length 0.919 hl 0.126 len-hl 0.793 |rel| 1.151
+ coracle hub [ 0.1   -0.58   1.384] radial 0.964 perp -0.000 zrel -0.200 length 0.967 hl 0.153 len-hl 0.814 |rel| 0.985
+ longship hub [ 0.1   -0.58   1.384] radial 0.810 perp -0.000 zrel 1.000 length 0.780 hl 0.153 len-hl 0.627 |rel| 1.287
+ trireme hub [ 0.1   -0.58   1.384] radial 0.820 perp -0.000 zrel -0.324 length 0.818 hl 0.153 len-hl 0.665 |rel| 0.881
+ carrack hub [ 0.1   -0.58   1.384] radial 1.038 perp 0.000 zrel 0.712 length 1.026 hl 0.153 len-hl 0.873 |rel| 1.259
+ hovercraft hub [ 0.1   -0.58   1.384] radial 1.278 perp -0.063 zrel -0.114 length 1.339 hl 0.153 len-hl 1.186 |rel| 1.285
+ houseboat hub [ 0.1   -0.58   1.384] radial 0.743 perp -0.026 zrel -0.562 length 0.709 hl 0.096 len-hl 0.613 |rel| 0.932
+ speedboat hub [ 0.1   -0.58   1.384] radial 0.754 perp -0.034 zrel 0.949 length 0.709 hl 0.096 len-hl 0.613 |rel| 1.212
+ cutter hub [ 0.1   -0.58   1.384] radial 0.736 perp -0.026 zrel -0.428 length 0.709 hl 0.096 len-hl 0.613 |rel| 0.852
+EXPLORE3 DONE

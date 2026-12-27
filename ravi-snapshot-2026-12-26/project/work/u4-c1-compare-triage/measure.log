@@ -1,0 +1,95 @@
+-- drawn runs 1-680 v3 | GEN-new
+  Filament | speedboat                           v3 608-680                  gen absent
+  Filament | houseboat                           v3 608-680                  gen absent
+  Filament | galleon                             v3 604-680                  gen absent
+  Filament | cutter                              v3 619-680                  gen absent
+  Leader thread | houseboat                      v3 1-46                     gen 1-17
+  Leader thread | carrack                        v3 1-16                     gen 1-17
+  B035 | Copper line                             v3 1-46                     gen 1-17
+  Right angle                                    v3 172-221                  gen never
+  Right angle.001                                v3 172-221                  gen never
+  Right angle#2                                  v3 172-221                  gen never
+  B047 | Right angle                             v3 172-221                  gen never
+  Shaft | cutter                                 v3 566-680                  gen 1-680
+  Arrowhead | cutter                             v3 absent                   gen 1-680
+  B007 | LANGUAGE MODELS                         v3 never                    gen 1-680
+  B007 | LANGUAGE MODELS#2                       v3 never                    gen 1-680
+  Tag | SPEED                                    v3 84-514                   gen 84-514
+  Origin grid | Grid • size and history | axes   v3 absent                   gen 1-680
+  Major axis                                     v3 1-93                     gen absent
+  Scale notch                                    v3 1-93                     gen 1-93
+  Porcelain pin.090                              v3 1-680                    gen 1-680
+  Speed grid | Grid                              v3 absent                   gen absent
+  B037 | Parallel to size                        v3 77-680                   gen 144-680
+
+-- basis norms + pos, GEN vs v3
+  B037 | Parallel to size    f60   gen pos[ 0.1   -0.714  0.12 ] basis[0. 0. 0.]  v3 pos[ 0.1   -0.873  0.12 ] basis[0. 0. 0.]
+  B037 | Parallel to size    f100  gen pos[ 0.1   -0.714  0.12 ] basis[0. 0. 0.]  v3 pos[ 0.1   -0.873  0.12 ] basis[0.892 1.    0.892]
+  B037 | Parallel to size    f200  gen pos[ 0.1   -0.714  0.143] basis[0.459 1.    1.   ] v3 pos[ 0.1   -0.873  1.384] basis[1. 1. 1.]
+  B037 | Parallel to size    f306  gen pos[ 0.1   -0.714  1.384] basis[0.459 1.    1.   ] v3 pos[ 0.1   -0.873  1.384] basis[1. 1. 1.]
+  B037 | Parallel to size    f400  gen pos[ 0.1   -0.714  1.384] basis[0.459 1.    1.   ] v3 pos[ 0.1   -0.873  1.384] basis[1. 1. 1.]
+  B037 | Parallel to size    f680  gen pos[ 0.1   -0.714  1.384] basis[0.459 1.    0.48 ] v3 pos[ 0.1   -0.873  1.384] basis[1.   1.   0.48]
+  Principal measure          f60   gen pos[ 0.1  -0.58  0.12] basis[0. 0. 0.]     v3 pos[ 0.1  -0.58  0.12] basis[0. 0. 0.]
+  Principal measure          f100  gen pos[ 0.1  -0.58  0.12] basis[0. 0. 0.]     v3 pos[ 0.1  -0.58  0.12] basis[0.706 0.706 0.706]
+  Principal measure          f200  gen pos[ 0.1   -0.58   0.143] basis[1.    1.    0.459] v3 pos[ 0.1   -0.58   1.384] basis[1. 1. 1.]
+  Principal measure          f306  gen pos[ 0.1   -0.58   1.384] basis[1.    1.    0.459] v3 pos[ 0.1   -0.58   1.384] basis[1. 1. 1.]
+  Principal measure          f400  gen pos[ 0.1   -0.58   1.384] basis[1.    1.    0.459] v3 pos[ 0.1   -0.58   1.384] basis[1. 1. 1.]
+  Principal measure          f680  gen pos[ 0.1   -0.58   1.384] basis[0.36  0.36  0.459] v3 pos[ 0.1   -0.58   1.384] basis[0.36 0.36 1.  ]
+  Drop | warm core           f60   gen pos[ 0.463 -1.309  0.108] basis[0. 0. 0.]  v3 pos[ 0.463 -1.309  0.108] basis[0. 0. 0.]
+  Drop | warm core           f100  gen pos[ 0.463 -1.309  0.108] basis[0. 0. 0.]  v3 pos[ 0.463 -1.309  0.108] basis[0. 0. 0.]
+  Drop | warm core           f200  gen pos[ 0.463 -1.309  0.108] basis[1.    1.    0.004] v3 pos[ 0.463 -1.309  0.122] basis[1.    1.    1.245]
+  Drop | warm core           f306  gen pos[ 0.463 -1.309  0.131] basis[1.   1.   2.01] v3 pos[ 0.463 -1.309  0.131] basis[1.    1.    2.013]
+  Drop | warm core           f400  gen pos[ 0.463 -1.309  0.134] basis[1.    1.    2.269] v3 pos[ 0.463 -1.309  0.134] basis[1.    1.    2.269]
+  Drop | warm core           f680  gen pos[ 0.463 -1.309  0.108] basis[0. 0. 0.]  v3 pos[ 0.463 -1.309  0.108] basis[0. 0. 0.]
+  Porcelain pin.090          f60   gen pos[ 0.463 -1.309  0.119] basis[1. 1. 1.]  v3 pos[ 0.463 -1.309  0.115] basis[1. 1. 1.]
+  Porcelain pin.090          f100  gen pos[ 0.463 -1.309  0.119] basis[1. 1. 1.]  v3 pos[ 0.463 -1.309  0.115] basis[1. 1. 1.]
+  Porcelain pin.090          f200  gen pos[ 0.463 -1.309  0.119] basis[1. 1. 1.]  v3 pos[ 0.463 -1.309  1.379] basis[1. 1. 1.]
+  Porcelain pin.090          f306  gen pos[ 0.463 -1.309  0.119] basis[1. 1. 1.]  v3 pos[ 0.463 -1.309  2.147] basis[1. 1. 1.]
+  Porcelain pin.090          f400  gen pos[ 0.463 -1.309  0.119] basis[1. 1. 1.]  v3 pos[ 0.463 -1.309  2.403] basis[1. 1. 1.]
+  Porcelain pin.090          f680  gen pos[ 0.463 -1.309  0.119] basis[1. 1. 1.]  v3 pos[ 0.463 -1.309  2.403] basis[1. 1. 1.]
+  Scale notch                f60   gen pos[-1.388 -0.58   0.097] basis[1. 1. 1.]  v3 pos[-1.388 -0.58   0.096] basis[1.    0.967 0.92 ]
+  Scale notch                f100  gen pos[-1.388 -0.58   0.097] basis[1. 1. 1.]  v3 pos[ 0.1   -0.58   0.086] basis[0. 0. 0.]
+  Scale notch                f200  gen pos[-1.388 -0.58   0.097] basis[1. 1. 1.]  v3 pos[ 0.1   -0.58   0.086] basis[0. 0. 0.]
+  Scale notch                f306  gen pos[-1.388 -0.58   0.097] basis[1. 1. 1.]  v3 pos[ 0.1   -0.58   0.086] basis[0. 0. 0.]
+  Scale notch                f400  gen pos[-1.388 -0.58   0.097] basis[1. 1. 1.]  v3 pos[ 0.1   -0.58   0.086] basis[0. 0. 0.]
+  Scale notch                f680  gen pos[-1.388 -0.58   0.097] basis[1. 1. 1.]  v3 pos[ 0.1   -0.58   0.086] basis[0. 0. 0.]
+  Focus ring                 f60   gen pos[ 0.1   -0.58   0.129] basis[0. 0. 0.]  v3 pos[ 0.1   -0.58   0.129] basis[0. 0. 0.]
+  Focus ring                 f100  gen pos[ 0.1   -0.58   0.129] basis[0. 0. 0.]  v3 pos[ 0.1   -0.58   0.129] basis[0. 0. 0.]
+  Focus ring                 f200  gen pos[ 0.1   -0.58   0.152] basis[0.272 0.272 0.954] v3 pos[ 0.1   -0.58   1.393] basis[1.882 1.882 0.257]
+  Focus ring                 f306  gen pos[ 0.1   -0.58   1.393] basis[0. 0. 0.]  v3 pos[ 0.1   -0.58   1.393] basis[0. 0. 0.]
+  Focus ring                 f400  gen pos[ 0.1   -0.58   1.393] basis[0. 0. 0.]  v3 pos[ 0.1   -0.58   1.393] basis[0. 0. 0.]
+  Focus ring                 f680  gen pos[ 0.1   -0.58   1.393] basis[0. 0. 0.]  v3 pos[ 0.1   -0.58   1.393] basis[0. 0. 0.]
+  B037 | Radial light        f60   gen pos[ 0.1   -0.58   0.129] basis[0. 0. 0.]  v3 pos[ 0.1   -0.58   0.129] basis[0. 0. 0.]
+  B037 | Radial light        f100  gen pos[ 0.1   -0.58   0.129] basis[0. 0. 0.]  v3 pos[ 0.1   -0.58   0.129] basis[0. 0. 0.]
+  B037 | Radial light        f200  gen pos[ 0.1   -0.58   0.152] basis[0.272 0.272 0.954] v3 pos[ 0.1   -0.58   1.393] basis[1.882 1.882 0.257]
+  B037 | Radial light        f306  gen pos[ 0.1   -0.58   1.393] basis[0. 0. 0.]  v3 pos[ 0.1   -0.58   1.393] basis[0. 0. 0.]
+  B037 | Radial light        f400  gen pos[ 0.1   -0.58   1.393] basis[0. 0. 0.]  v3 pos[ 0.1   -0.58   1.393] basis[0. 0. 0.]
+  B037 | Radial light        f680  gen pos[ 0.1   -0.58   1.393] basis[0. 0. 0.]  v3 pos[ 0.1   -0.58   1.393] basis[0. 0. 0.]
+
+-- shaft/head errors at f680 (settled) and worst axis frame
+  boat-shaft-geometry    Shaft | canoe      f680 boat shaft geometry {'shaft_axis': 0.22943627747236658, 'shaft_cross': 0.17147120030929863, 'drawn_fraction_vs_v6': 0.10577807788644959}
+  boat-shaft-geometry    Shaft | carrack    f680 boat shaft geometry {'shaft_axis': 0.565446881974863, 'shaft_cross': 0.15915097501301123, 'drawn_fraction_vs_v6': 0.23736069548898625}
+  boat-shaft-geometry    Shaft | coracle    f680 boat shaft geometry {'shaft_axis': 0.202661277851573, 'shaft_cross': 0.06878838743290061, 'drawn_fraction_vs_v6': 0.022423965800894494}
+  boat-shaft-geometry    Shaft | cutter     f680 boat shaft geometry {'shaft_axis': 0.5840674908008051, 'shaft_cross': 0.29061929415012355, 'drawn_fraction_vs_v6': 0.21015734154040117}
+  boat-shaft-geometry    Shaft | galleon    f680 boat shaft geometry {'shaft_axis': 0.21801352659787512, 'shaft_cross': 0.13353597964666097, 'drawn_fraction_vs_v6': 0.03563788103895809}
+  boat-shaft-geometry    Shaft | houseboat  f680 boat shaft geometry {'shaft_axis': 0.6031317795587736, 'shaft_cross': 0.30492126212163506, 'drawn_fraction_vs_v6': 0.22796779163198524}
+  boat-shaft-geometry    Shaft | hovercraft f680 boat shaft geometry {'shaft_axis': 0.08836337263692706, 'shaft_cross': 0.24679122050077806, 'drawn_fraction_vs_v6': 0.04933662306039375}
+  boat-shaft-geometry    Shaft | kayak      f680 boat shaft geometry {'shaft_axis': 0.44910162376322893, 'shaft_cross': 0.18028606864828722, 'drawn_fraction_vs_v6': 0.2369336975611922}
+  boat-shaft-geometry    Shaft | longship   f680 boat shaft geometry {'shaft_axis': 0.7770727356077668, 'shaft_cross': 0.15282277840014502, 'drawn_fraction_vs_v6': 0.5126718731093246}
+  boat-shaft-geometry    Shaft | runabout   f680 boat shaft geometry {'shaft_axis': 0.2884067538269984, 'shaft_cross': 0.1861664896478279, 'drawn_fraction_vs_v6': 0.05628155617453411}
+  boat-shaft-geometry    Shaft | speedboat  f680 boat shaft geometry {'shaft_axis': 0.7826555101760407, 'shaft_cross': 0.30397455172279275, 'drawn_fraction_vs_v6': 0.5083660918459295}
+  boat-shaft-geometry    Shaft | trireme    f680 boat shaft geometry {'shaft_axis': 0.38128017150372595, 'shaft_cross': 0.3055986824777134, 'drawn_fraction_vs_v6': 0.07429616978578195}
+  boat-shaft-geometry    Shaft | yacht      f680 boat shaft geometry {'shaft_axis': 0.12354826997417336, 'shaft_cross': 0.19603356526417204, 'drawn_fraction_vs_v6': 0.011037974914855576}
+  head-geometry          Arrowhead.002      f680 boat head geometry {'head_axis': 0.21801352659787512, 'pop_vs_v6': 0.06943867433488715}
+  head-geometry          Arrowhead.003      f680 boat head geometry {'head_axis': 0.12354826997417336, 'pop_vs_v6': 0.1019373699393693}
+  head-geometry          Arrowhead.004      f680 boat head geometry {'head_axis': 0.2884067538269984, 'pop_vs_v6': 0.09680653099329417}
+  head-geometry          Arrowhead.005      f680 boat head geometry {'head_axis': 0.22943627747236658, 'pop_vs_v6': 0.08916504271141523}
+  head-geometry          Arrowhead.006      f680 boat head geometry {'head_axis': 0.44910162376322893, 'pop_vs_v6': 0.0937487271897568}
+  head-geometry          Arrowhead.007      f680 boat head geometry {'head_axis': 0.202661277851573, 'pop_vs_v6': 0.03576993124950856}
+  head-geometry          Arrowhead.008      f680 boat head geometry {'head_axis': 0.7770727356077668, 'pop_vs_v6': 0.07946787299147329}
+  head-geometry          Arrowhead.009      f680 boat head geometry {'head_axis': 0.38128017150372595, 'pop_vs_v6': 0.1589112920281106}
+  head-geometry          Arrowhead.010      f680 boat head geometry {'head_axis': 0.565446881974863, 'pop_vs_v6': 0.08275848914223216}
+  head-geometry          Arrowhead.011      f680 boat head geometry {'head_axis': 0.08836337263692706, 'pop_vs_v6': 0.12833138147711476}
+  head-geometry          Arrowhead.012      f680 boat head geometry {'head_axis': 0.6031317795587736, 'pop_vs_v6': 0.27242487411052696}
+  head-geometry          Arrowhead.013      f680 boat head geometry {'head_axis': 0.7826555101760407, 'pop_vs_v6': 0.15806668917881317}
+  head-geometry          Arrowhead.015      f680 boat head geometry {'head_axis': 0.5840674908008051, 'pop_vs_v6': 0.2770954296741456}

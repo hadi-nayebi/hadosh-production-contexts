@@ -1,0 +1,43 @@
+UNJUDGED  head-geometry-refused (axis head, no judge)                     1
+DECLARED  matrix: scale/time notches, grid dissolve vs squash           640
+DECLARED  boat shaft/head standard dims + continuity angle/length      9386
+DEFECT    boat shaft/head axis beyond continuity (lift missing)        4074
+DECLARED  presence: leaders exit with labels (SO-5)                      58
+DEFECT    matrix: porcelain pins .090/.091 do not rise                 1358
+DECLARED  matrix: speedboat card rim/glaze/ink entrance                  56
+DECLARED  presence: speed grid +67 shift (SO-1)                        5829
+UNJUDGED  matrix: speed-grid parallels/principal basis 0.459 vs 1     20056
+DECLARED  matrix: speed-grid drops/pivot/stud/pin +67 shift (SO-1)     5006
+DECLARED  matrix: spindle inlay small offset (z-axis)                    29
+DECLARED  presence: hub focus rings / radial light timing (OG-4)        306
+DECLARED  matrix: hub focus rings / radial light pulse                  168
+DECLARED  presence: right-angle early marks dropped (SO-6)              200
+DECLARED  missing-in-gen: filaments replaced by B039 fine leaders        13
+DECLARED  presence: cutter arrow from f1 (continuity)                  1130
+DEFECT    presence: leader thread carrack 1 frame late (f17)              1
+DECLARED  presence: sign drawn in GEN, hidden in v3                     680
+DECLARED  look: speed-grid glow shift/constant (SO-1/OG-5)               66
+DECLARED  look: map tablet body/bounce timing (spec-rows-A)             102
+UNJUDGED  look-channel-missing: GEN-only sheen materials                150
+UNJUDGED  replacement-missing: Origin grid axes object absent             2
+          TOTAL                                                       49311
+DECLARED 23669
+DEFECT 5433
+UNJUDGED 20209
+count_outside 0 unmatched fail rows
+rules 22 explicit object-set, exactly-one asserted per row
+Focus ring.002#2/.003#2 rows 166 presence 134 matrix 32 all SO-1 speed-grid, none OG-4 hub
+boat-shaft-geometry defect(axis>0.06) 2037 declared 6238 defect frames 218 - 680
+head-geometry defect(axis>0.06) 2037 declared 3148 defect frames 218 - 680
+plant refused by name: presence Focus ring.004#2
+plant refused by name: matrix Focus ring.002#3
+plant refused by name: presence Bogus object
+plant refused by name: matrix Scale notch.999
+plant refused by name: matrix B037 | Parallel to size.999
+plant refused by name: presence Right angle.999
+plant refused by name: look-channel look|Speed grid | Bogus|Glow|0|0
+plant refused by name: look-channel-missing look|Map | speedboat | line | sheen shaft 25|Body|0|0
+plant refused by name: missing-in-gen Filament | bogusboat
+plant refused by name: boat-shaft-geometry Shaft | bogusboat
+plant refused by name: bogus-kind Focus ring
+plants 11 of 11 refused by name

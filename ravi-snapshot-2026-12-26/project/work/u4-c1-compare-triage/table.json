@@ -1,0 +1,119 @@
+{
+ "by_class": {
+  "UNJUDGED": 20209,
+  "DECLARED": 23669,
+  "DEFECT": 5433
+ },
+ "families": [
+  {
+   "class": "UNJUDGED",
+   "family": "head-geometry-refused (axis head, no judge)",
+   "n": 1
+  },
+  {
+   "class": "DECLARED",
+   "family": "matrix: scale/time notches, grid dissolve vs squash",
+   "n": 640
+  },
+  {
+   "class": "DECLARED",
+   "family": "boat shaft/head standard dims + continuity angle/length",
+   "n": 9386
+  },
+  {
+   "class": "DEFECT",
+   "family": "boat shaft/head axis beyond continuity (lift missing)",
+   "n": 4074
+  },
+  {
+   "class": "DECLARED",
+   "family": "presence: leaders exit with labels (SO-5)",
+   "n": 58
+  },
+  {
+   "class": "DEFECT",
+   "family": "matrix: porcelain pins .090/.091 do not rise",
+   "n": 1358
+  },
+  {
+   "class": "DECLARED",
+   "family": "matrix: speedboat card rim/glaze/ink entrance",
+   "n": 56
+  },
+  {
+   "class": "DECLARED",
+   "family": "presence: speed grid +67 shift (SO-1)",
+   "n": 5829
+  },
+  {
+   "class": "UNJUDGED",
+   "family": "matrix: speed-grid parallels/principal basis 0.459 vs 1",
+   "n": 20056
+  },
+  {
+   "class": "DECLARED",
+   "family": "matrix: speed-grid drops/pivot/stud/pin +67 shift (SO-1)",
+   "n": 5006
+  },
+  {
+   "class": "DECLARED",
+   "family": "matrix: spindle inlay small offset (z-axis)",
+   "n": 29
+  },
+  {
+   "class": "DECLARED",
+   "family": "presence: hub focus rings / radial light timing (OG-4)",
+   "n": 306
+  },
+  {
+   "class": "DECLARED",
+   "family": "matrix: hub focus rings / radial light pulse",
+   "n": 168
+  },
+  {
+   "class": "DECLARED",
+   "family": "presence: right-angle early marks dropped (SO-6)",
+   "n": 200
+  },
+  {
+   "class": "DECLARED",
+   "family": "missing-in-gen: filaments replaced by B039 fine leaders",
+   "n": 13
+  },
+  {
+   "class": "DECLARED",
+   "family": "presence: cutter arrow from f1 (continuity)",
+   "n": 1130
+  },
+  {
+   "class": "DEFECT",
+   "family": "presence: leader thread carrack 1 frame late (f17)",
+   "n": 1
+  },
+  {
+   "class": "DECLARED",
+   "family": "presence: sign drawn in GEN, hidden in v3",
+   "n": 680
+  },
+  {
+   "class": "DECLARED",
+   "family": "look: speed-grid glow shift/constant (SO-1/OG-5)",
+   "n": 66
+  },
+  {
+   "class": "DECLARED",
+   "family": "look: map tablet body/bounce timing (spec-rows-A)",
+   "n": 102
+  },
+  {
+   "class": "UNJUDGED",
+   "family": "look-channel-missing: GEN-only sheen materials",
+   "n": 150
+  },
+  {
+   "class": "UNJUDGED",
+   "family": "replacement-missing: Origin grid axes object absent",
+   "n": 2
+  }
+ ]
+}
