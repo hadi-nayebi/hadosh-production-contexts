@@ -1,0 +1,40 @@
+judge spec-copy problems 0 []
+apply changed paths 0 []
+judge applied problems 0
+presence B040 [[692, 701]] drawn 10
+presence Tag | 02 [[692, 701]] drawn 10
+presence 02 | enamel [[692, 701]] drawn 10
+presence Ink | 02 [[692, 701]] drawn 10
+presence Viewfinder corner [[692, 701]] drawn 10
+presence Viewfinder corner.001 [[692, 701]] drawn 10
+presence Viewfinder corner.002 [[692, 701]] drawn 10
+presence Viewfinder corner.003 [[692, 701]] drawn 10
+B040 scale f691 1e-05
+B040 scale f692 0.104008
+B040 scale f696 1.0
+B040 scale f697 1.0
+B040 scale f701 1.0
+B040 scale f702 1e-05
+unit3 corners runs [[2951, 2970]] counter runs [[2951, 2970]] ink body 01 flash runs [[2965, 2976]]
+dump-gen-c02 presence B040 [692, 701, 10]
+dump-gen-c02 presence Tag | 02 [692, 701, 10]
+dump-gen-c02 presence 02 | enamel [692, 701, 10]
+dump-gen-c02 presence Ink | 02 [692, 701, 10]
+dump-gen-c02 presence Viewfinder corner [692, 701, 10]
+dump-gen-c02 presence Viewfinder corner.001 [692, 701, 10]
+dump-gen-c02 presence Viewfinder corner.002 [692, 701, 10]
+dump-gen-c02 presence Viewfinder corner.003 [692, 701, 10]
+known-bad early corner (v3 SO-2 defect) caught True ['Viewfinder corner runs [[682, 701]] != [[692, 701]]', 'Viewfinder corner drawn frames 682..701 count 20 != window']
+known-bad counter held to flash end caught True ['Tag | 02 runs [[692, 707]] != [[692, 701]]', 'Tag | 02 drawn frames 692..707 count 16 != window']
+known-bad missing corner caught True ['Viewfinder corner.003 runs None != [[692, 701]]', 'Viewfinder corner.003 drawn frames None..None count 0 != window']
+known-bad counter body not 02 caught True ["Ink | 02 body '2' != 02"]
+known-bad full scale late (not at flash) caught True ['B040 scale[0] f696 0.798527 != full', 'B040 scale[0] f697 0.892331 != full']
+known-bad empty fill no declaration caught True ['declaration photo02_existing missing', 'declared window None != [692, 701]']
+known-bads caught 6 / 6
+hostile refused by name: fill entries: missing or not a list
+hostile refused by name: fill entries: missing or not a list
+hostile refused by name: fill entries: missing or not a list
+hostile refused by name: fill entry not an object: 42
+hostile refused 4 / 4
+live spec unchanged during proof True files 19
+PROOF PASS
