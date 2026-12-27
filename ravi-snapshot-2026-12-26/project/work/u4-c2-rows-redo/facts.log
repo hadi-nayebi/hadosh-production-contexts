@@ -1,0 +1,12 @@
+splice entries 48 | with carried event 6 | with boundary hold 24 | window [681,1299] 24
+Map | houseboat | line | glow C6   Bounce[0] pulse keys 15; f1061 v3 0.8398 fill 0.6668; f1064 v3 3.0008 fill 3.0008; max |fill-v3| over pulse keys 0.2051
+Map | houseboat | line | glow C6   Bounce[1] pulse keys 15; f1061 v3 0.3790 fill 0.4231; f1064 v3 1.6001 fill 1.6001; max |fill-v3| over pulse keys 0.05215
+Map | houseboat | line | glow C6   Bounce[2] pulse keys 15; f1061 v3 0.0640 fill 0.1925; f1064 v3 0.3569 fill 0.3569; max |fill-v3| over pulse keys 0.1523
+Map | cutter | edge                Body[0] hold f1298 = 0.2346 (plan), f1299 = 0.4397 (v3)
+Map | cutter | line                Body[0] hold f1298 = 0.2346 (plan), f1299 = 0.4397 (v3)
+Map | cutter | line | glow C6      Body[0] hold f1298 = 0.2346 (plan), f1299 = 0.4397 (v3)
+Map | cutter | line | glow C6      Bounce[0] pulse keys 15; f1061 v3 0.8398 fill 0.8398; f1064 v3 3.0008 fill 3.0008; max |fill-v3| over pulse keys 2.22e-16
+Map | cutter | line | glow C6      Bounce[1] pulse keys 15; f1061 v3 0.3790 fill 0.3790; f1064 v3 1.6001 fill 1.6001; max |fill-v3| over pulse keys 0
+Map | cutter | line | glow C6      Bounce[2] pulse keys 15; f1061 v3 0.0640 fill 0.0640; f1064 v3 0.3569 fill 0.3569; max |fill-v3| over pulse keys 0
+Map | cutter | tablet              Body[0] hold f1298 = 0.5486 (plan), f1299 = 0.9131 (v3)
+non-splice entries 49 total 97

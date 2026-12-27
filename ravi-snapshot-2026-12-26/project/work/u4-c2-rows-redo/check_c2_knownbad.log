@@ -1,0 +1,9 @@
+== check_c2 --fill work/u4-c2-rows-redo/backup/spec-c2-fill.json
+BAD  NE-4-FRAMES      fill=FAIL  | per-frame f1-1962, 48 splice channels: Map | houseboat | line | glow C6 Bounce[0] (D) v3 event f1059-1073 not carried: lerp-factor err 1, peak miss 2.766 (v3 p; Map | houseboat | line | glow C6 Bounce[1] (D) v3 event f1059-1073 not carried: lerp-factor err 1, peak miss 1.395 (v3 p; Map | houseboat | line | glow C6 Bounce[2] (D) v3 event f1059-1073 not carried: le
+ROWS 19 BAD 1
+rc=1
+== check_c2 --fill work/rev-u4-c2-rows/P3-c3-hold.json
+BAD  NE-4-FRAMES      fill=FAIL  | per-frame f1-1962, 48 splice channels: Map | houseboat | line | glow C6 Bounce[0] (D) v3 event f1059-1073 not carried: lerp-factor err 1, peak miss 2.766 (v3 p; Map | houseboat | line | glow C6 Bounce[1] (D) v3 event f1059-1073 not carried: lerp-factor err 1, peak miss 1.395 (v3 p; Map | houseboat | line | glow C6 Bounce[2] (D) v3 event f1059-1073 not carried: le
+ROWS 19 BAD 1
+rc=1
+KNOWN-BAD ALL CAUGHT

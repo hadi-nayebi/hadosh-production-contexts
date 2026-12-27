@@ -1,0 +1,19 @@
+OK   SO-2             v3=FAIL  fill=PASS  | v3: B040 onset 692; members drawn early [('B040', 682), ('Tag | 02', 682), ('Viewfinder corner', 682), ('Viewfinder corner.001', 682), ('Viewfinder corner.002', 682), ('Viewfinder corner.003', 682), ('02 | enamel', 682), ('Ink | 02', 682)]; scale>1e-3 from f682; full f696 (flash 696) | fill: B040 onset 692; members drawn early []; scale>1e-3 from f692; full f696 (flash 696)
+OK   SO-2 diff        v3=FAIL  fill=PASS  | v3: intended difference 'viewfinder-on-words' absent | fill: intended difference 'viewfinder-on-words' present
+OK   CF-4             v3=FAIL  fill=PASS  | v3: intended difference 'shutter-blades-from-edges' absent | fill: intended difference 'shutter-blades-from-edges' present
+OK   VP-3             v3=PASS  fill=PASS  | v3: flash full f696, shutter sample 1115243, rule 1115243 | fill: flash full f696, shutter sample 1115243, rule 1115243
+OK   BT-3             v3=FAIL  fill=PASS  | v3: print settle f718 (first frame >= 0.95 x hold, kit eval_fcurve); "picture" ends f717 | fill: print settle f717 (first frame >= 0.95 x hold, kit eval_fcurve); "picture" ends f717
+OK   PS-2/REFV5-3     v3=PASS  fill=PASS  | v3: world-matrix err vs v5 1.1e-07; parent None, v5 loc, parts on print, viewfinder/flash on camera | fill: world-matrix err vs v5 1.1e-07; parent None, v5 loc, parts on print, viewfinder/flash on camera
+OK   IMG              v3=FAIL  fill=PASS  | v3: capture_frame 'TODO_DUMP:derive_capture_frame on the v3 shutter-blade motion (C2 photo job)' (derived 697), source TODO_DUMP:C2 photo job probe l, images {'draft': 'B033-exposure-draft.png', 'final': 'B033-exposure-final.png'} | fill: capture_frame 697 (derived 697), source derived from v3 shutter-blade , images {'draft': 'B040-exposure-draft.png', 'final': 'B040-exposure-final.png'}
+OK   NE-3             v3=FAIL  fill=PASS  | v3: intended difference 'question-stillness-b041' absent | fill: intended difference 'question-stillness-b041' present
+OK   NE-4             v3=FAIL  fill=PASS  | v3: focus on words: 12 mismatches ['Map | houseboat | edge f911 0.2714 want C', 'Map | houseboat | edge f931 0.4204 want F', 'Map | houseboat | edge f1011 0.4397 want C', 'Map | houseboat | edge f1080 0.4397 want C'] | fill: focus on words: 0 mismatches []
+OK   NE-5             v3=PASS  fill=PASS  | v3: houseboat shape first drawn f1176, word "houseboat" f1184 | fill: houseboat shape first drawn f1176, word "houseboat" f1184
+OK   RD-C2C3          v3=FAIL  fill=PASS  | v3: dense channels left ['Fleet | Houseboat.001 delta_location[2] 34 keys', 'Function | Home scale[0] 88 keys', 'Function | Home scale[1] 88 keys', 'Function | Home scale[2] 88 keys', 'Function | Patrol scale[0] 243 keys', 'Function | Patrol scale[1] 243 keys', 'Function | Patrol scale[2] 243 keys']; worst motion change vs v3 0 | fill: dense channels left []; worst motion change vs v3 2.4e-06
+OK   RD-J16           v3=PASS  fill=PASS  | v3: cutter leader items ['B039 | Fine leader cutter']; keyed channels on them [] | fill: cutter leader items ['B039 | Fine leader cutter']; keyed channels on them []
+OK   U4-G11-PATROL    v3=PASS  fill=PASS  | v3: v3 clearance 94.3 px - move bound 44.4 px >= 8 | fill: v3 clearance 94.3 px - move bound 44.4 px >= 8
+OK   NE-6 owner       v3=n/a   fill=PASS  | v3: - | fill: requirement for NE-6 owned by U4-GEN-C2: 1 entries
+OK   PA-3 owner       v3=n/a   fill=PASS  | v3: - | fill: requirement for PA-3 owned by U4-GEN-C2: 1 entries
+OK   ROUNDTRIP owner  v3=n/a   fill=PASS  | v3: - | fill: requirement for ROUNDTRIP owned by U4-GEN-C2: 1 entries
+OK   IMG apply owner  v3=n/a   fill=PASS  | v3: - | fill: requirement for IMG owned by U4-GEN-C2: 1 entries
+OK   NE-4 axis owner  v3=n/a   fill=PASS  | v3: - | fill: requirement for NE-4 owned by U4-KIT-GRID-AXES: 1 entries
+ROWS 18 BAD 0

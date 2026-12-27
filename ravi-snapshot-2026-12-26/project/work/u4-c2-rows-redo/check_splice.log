@@ -1,0 +1,50 @@
+  Map | houseboat | edge Body[0]                 A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.205 | C1 dep 0
+  Map | houseboat | edge Body[1]                 A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.0522 | C1 dep 0
+  Map | houseboat | edge Body[2]                 A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.152 | C1 dep 0
+  Map | houseboat | edge Bounce[0]               A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.205 | C1 dep 0
+  Map | houseboat | edge Bounce[1]               A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.0522 | C1 dep 0
+  Map | houseboat | edge Bounce[2]               A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.152 | C1 dep 0
+  Map | houseboat | line Body[0]                 A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.205 | C1 dep 0
+  Map | houseboat | line Body[1]                 A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.0522 | C1 dep 0
+  Map | houseboat | line Body[2]                 A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.152 | C1 dep 0
+  Map | houseboat | line Bounce[0]               A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.205 | C1 dep 0
+  Map | houseboat | line Bounce[1]               A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.0522 | C1 dep 0
+  Map | houseboat | line Bounce[2]               A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.152 | C1 dep 0
+  Map | houseboat | line | glow C6 Body[0]       A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.205 | C1 dep 0
+  Map | houseboat | line | glow C6 Body[1]       A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.0522 | C1 dep 0
+  Map | houseboat | line | glow C6 Body[2]       A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.152 | C1 dep 0
+  Map | houseboat | line | glow C6 Bounce[0]     A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 1 | E 0 | in-C2 vs base max 0.205 | C1 dep 0
+  Map | houseboat | line | glow C6 Bounce[1]     A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 1 | E 0 | in-C2 vs base max 0.0522 | C1 dep 0
+  Map | houseboat | line | glow C6 Bounce[2]     A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 1 | E 0 | in-C2 vs base max 0.152 | C1 dep 0
+  Map | houseboat | tablet Body[0]               A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.365 | C1 dep 0.0938
+  Map | houseboat | tablet Body[1]               A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.319 | C1 dep 0.0821
+  Map | houseboat | tablet Body[2]               A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.233 | C1 dep 0.06
+  Map | houseboat | tablet Bounce[0]             A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.365 | C1 dep 0.0938
+  Map | houseboat | tablet Bounce[1]             A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.319 | C1 dep 0.0821
+  Map | houseboat | tablet Bounce[2]             A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.233 | C1 dep 0.06
+  Map | cutter | edge Body[0]                    A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.205 | C1 dep 0
+  Map | cutter | edge Body[1]                    A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.0522 | C1 dep 0
+  Map | cutter | edge Body[2]                    A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.152 | C1 dep 0
+  Map | cutter | edge Bounce[0]                  A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.205 | C1 dep 0
+  Map | cutter | edge Bounce[1]                  A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.0522 | C1 dep 0
+  Map | cutter | edge Bounce[2]                  A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.152 | C1 dep 0
+  Map | cutter | line Body[0]                    A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.205 | C1 dep 0
+  Map | cutter | line Body[1]                    A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.0522 | C1 dep 0
+  Map | cutter | line Body[2]                    A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.152 | C1 dep 0
+  Map | cutter | line Bounce[0]                  A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.205 | C1 dep 0
+  Map | cutter | line Bounce[1]                  A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.0522 | C1 dep 0
+  Map | cutter | line Bounce[2]                  A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.152 | C1 dep 0
+  Map | cutter | line | glow C6 Body[0]          A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.205 | C1 dep 0
+  Map | cutter | line | glow C6 Body[1]          A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.0522 | C1 dep 0
+  Map | cutter | line | glow C6 Body[2]          A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.152 | C1 dep 0
+  Map | cutter | line | glow C6 Bounce[0]        A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 1 | E 0 | in-C2 vs base max 0.205 | C1 dep 0
+  Map | cutter | line | glow C6 Bounce[1]        A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 1 | E 0 | in-C2 vs base max 0.0522 | C1 dep 0
+  Map | cutter | line | glow C6 Bounce[2]        A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 1 | E 0 | in-C2 vs base max 0.152 | C1 dep 0
+  Map | cutter | tablet Body[0]                  A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.365 | C1 dep 0.0629
+  Map | cutter | tablet Body[1]                  A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.319 | C1 dep 0.0551
+  Map | cutter | tablet Body[2]                  A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.233 | C1 dep 0.0402
+  Map | cutter | tablet Bounce[0]                A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.365 | C1 dep 0.0629
+  Map | cutter | tablet Bounce[1]                A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.319 | C1 dep 0.0551
+  Map | cutter | tablet Bounce[2]                A C3 0 | B out 0 | C C3 0 (base-vs-dump 0) | D events 0 | E 0 | in-C2 vs base max 0.233 | C1 dep 0.0402
+SPLICE CHANNELS 48 FRAMES 1962 FAILURES 0
+PASS
