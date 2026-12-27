@@ -1,0 +1,5 @@
+u1-full dryrun_ok True plan NoneType sha 6a0ae999244460c6
+u2-full dryrun_ok True plan NoneType sha e154f6dbd08450b9
+u3-full dryrun_ok False plan REFUSED NameError: name '_occurrence' is not defined sha 53b1bc7afbabeac3
+u3-c1 dryrun_ok False plan REFUSED NameError: name '_occurrence' is not defined sha 9c3a993dbc289e00
+u4-full dryrun_ok False plan REFUSED NameError: name '_occurrence' is not defined sha 99ad324f88d08a02

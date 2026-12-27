@@ -1,0 +1,55 @@
+cpulock: critical waited 45.1s
+CI REPORT (does not block): 27 report-tier check(s) not PASS: chunk-stills, claim-dims, constraint, dailies-trigger, dash-problem-stale, dashboard-atomic-png, debt-duplicate, drift, focus, headline-watchable, known-bad-shapes, lanes, method-panel, ready-count, redo-chain, render-policy, rework-gate, roles, roles-fix, rules-0155, skill-render-policy, staging-imports, strip-counter, throughput, throughput-first-round, verdict-per-job, verdict-rereview - file a job
+BUILD CI (information only, does not block) False film check not PASS: build-checks FAIL, builder-verify FAIL, builder-dryrun FAIL, builder-preflight FAIL, encode-splice FAIL, eval-state-plain FAIL, grid-asset-pure FAIL, overlap-stable FAIL
+BUILD SELFTEST checks (information only, does not block) PASS 2/2 
+BUILD OK
+HOLE  P2 selftest returns garbled: build proceeds, verdict CRASH recorded {'exc': None, 'side': {'verdict': 'PASS', 'passed': 2, 'total': 2, 'failed': [], 'failures': [], 'blocks_build': False, 'spec': '/tmp/selftest-info-25ymwceb/spec'}}
+CI REPORT (does not block): 27 report-tier check(s) not PASS: chunk-stills, claim-dims, constraint, dailies-trigger, dash-problem-stale, dashboard-atomic-png, debt-duplicate, drift, focus, headline-watchable, known-bad-shapes, lanes, method-panel, ready-count, redo-chain, render-policy, rework-gate, roles, roles-fix, rules-0155, skill-render-policy, staging-imports, strip-counter, throughput, throughput-first-round, verdict-per-job, verdict-rereview - file a job
+BUILD CI (information only, does not block) False film check not PASS: build-checks FAIL, builder-verify FAIL, builder-dryrun FAIL, builder-preflight FAIL, encode-splice FAIL, eval-state-plain FAIL, grid-asset-pure FAIL, overlap-stable FAIL
+BUILD SELFTEST checks (information only, does not block) PASS 2/2 
+BUILD OK
+HOLE  P2 selftest returns none: build proceeds, verdict CRASH recorded {'exc': None, 'side': {'verdict': 'PASS', 'passed': 2, 'total': 2, 'failed': [], 'failures': [], 'blocks_build': False, 'spec': '/tmp/selftest-info-c3_9wma5/spec'}}
+CI REPORT (does not block): 27 report-tier check(s) not PASS: chunk-stills, claim-dims, constraint, dailies-trigger, dash-problem-stale, dashboard-atomic-png, debt-duplicate, drift, focus, headline-watchable, known-bad-shapes, lanes, method-panel, ready-count, redo-chain, render-policy, rework-gate, roles, roles-fix, rules-0155, skill-render-policy, staging-imports, strip-counter, throughput, throughput-first-round, verdict-per-job, verdict-rereview - file a job
+BUILD CI (information only, does not block) False film check not PASS: build-checks FAIL, builder-verify FAIL, builder-dryrun FAIL, builder-preflight FAIL, encode-splice FAIL, eval-state-plain FAIL, grid-asset-pure FAIL, overlap-stable FAIL
+BUILD SELFTEST checks (information only, does not block) PASS 2/2 
+BUILD OK
+OK    P3 selftest raises SystemExit: build proceeds 
+BUILD CI (information only, does not block) False no ci-last.json - run: python3 kit/ci.py --tier film
+BUILD SELFTEST checks (information only, does not block) FAIL 1/3 ['camera rig vs reference', 'owner resolution']
+BUILD CI (information only, does not block) False no ci-last.json - run: python3 kit/ci.py --tier film
+BUILD SELFTEST checks (information only, does not block) CRASH None/None KeyError: 'Grid • size and history'
+BUILD CI (information only, does not block) False no ci-last.json - run: python3 kit/ci.py --tier film
+BUILD SELFTEST checks (information only, does not block) PASS 2/2 
+BUILD OK
+OK    P4 mutant "raise on FAIL" detected by harness (some mode stops) 
+BUILD CI (information only, does not block) False no ci-last.json - run: python3 kit/ci.py --tier film
+BUILD SELFTEST checks (information only, does not block) FAIL 1/3 ['camera rig vs reference', 'owner resolution']
+BUILD CI (information only, does not block) False no ci-last.json - run: python3 kit/ci.py --tier film
+BUILD SELFTEST checks (information only, does not block) CRASH None/None KeyError: 'Grid • size and history'
+BUILD CI (information only, does not block) False no ci-last.json - run: python3 kit/ci.py --tier film
+BUILD SELFTEST checks (information only, does not block) PASS 2/2 
+BUILD OK
+OK    P4 mutant "sys.exit on not PASS" detected by harness (some mode stops) 
+BUILD CI (information only, does not block) False no ci-last.json - run: python3 kit/ci.py --tier film
+BUILD SELFTEST checks (information only, does not block) FAIL 1/3 ['camera rig vs reference', 'owner resolution']
+BUILD OK
+BUILD CI (information only, does not block) False no ci-last.json - run: python3 kit/ci.py --tier film
+BUILD SELFTEST checks (information only, does not block) CRASH None/None KeyError: 'Grid • size and history'
+BUILD CI (information only, does not block) False no ci-last.json - run: python3 kit/ci.py --tier film
+BUILD SELFTEST checks (information only, does not block) PASS 2/2 
+BUILD OK
+OK    P4 mutant "silent return before Blender on CRASH" detected by harness (some mode stops) 
+BUILD CI (information only, does not block) False no ci-last.json - run: python3 kit/ci.py --tier film
+BUILD SELFTEST checks (information only, does not block) FAIL 1/3 ['camera rig vs reference', 'owner resolution']
+BUILD CI (information only, does not block) False no ci-last.json - run: python3 kit/ci.py --tier film
+BUILD SELFTEST checks (information only, does not block) CRASH None/None KeyError: 'Grid • size and history'
+BUILD CI (information only, does not block) False no ci-last.json - run: python3 kit/ci.py --tier film
+BUILD SELFTEST checks (information only, does not block) PASS 2/2 
+OK    P4 mutant "preflight import refusing" detected by harness (some mode stops) 
+BUILD CI (information only, does not block) False no ci-last.json - run: python3 kit/ci.py --tier film
+BUILD SELFTEST checks (information only, does not block) FAIL 1/3 ['camera rig vs reference', 'owner resolution']
+BUILD OK
+OK    P5 planted red preflight + red dryrun modules in kit: build proceeds 
+HOLE  P6 ci.check_fresh raising SystemExit: build proceeds SystemExit: ci red
+P1 real C1 selftest_checks.run: PASS 2/2 in 0.0 s (runs inside the Blender session before the factory reset)
+PROBES 6 / 9

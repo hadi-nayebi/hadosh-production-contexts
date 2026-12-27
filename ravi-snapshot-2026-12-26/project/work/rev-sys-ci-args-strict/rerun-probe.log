@@ -1,0 +1,31 @@
+--help                                 rc=0 run=False ok
+-h                                     rc=0 run=False ok
+--teir film                            rc=2 run=False ok
+--require-x                            rc=2 run=False ok
+--bogus                                rc=2 run=False ok
+positional                             rc=2 run=False ok
+-x                                     rc=2 run=False ok
+--                                     rc=2 run=False ok
+--suite                                rc=2 run=False ok
+--tier                                 rc=2 run=False ok
+--suite --tier film                    rc=2 run=False ok
+--suite=                               rc=2 run=False ok
+--suite bogus                          rc=2 run=False ok
+--suite kit,bogus                      rc=2 run=False ok
+--tier bogus                           rc=2 run=False ok
+--serial --parallel                    rc=2 run=False ok
+--suite kit --suite ops                rc=2 run=False ok
+--list --require                       rc=2 run=False ok
+--require --serial                     rc=2 run=False ok
+--list --bogus                         rc=2 run=False ok
+--help --bogus                         rc=0 run=False ok
+--bogus --help                         rc=2 run=False ok
+(none)                                 rc=0 run=True ok
+--suite kit                            rc=0 run=True ok
+--suite=kit,ops                        rc=0 run=True ok
+--tier film                            rc=0 run=True ok
+--tier=report --serial                 rc=0 run=True ok
+--parallel                             rc=0 run=True ok
+--list                                 rc=0 run=False ok
+--require                              rc=0 run=False ok
+FAILURES: none

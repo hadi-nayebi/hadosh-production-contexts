@@ -1,0 +1,18 @@
+PASS refuse case-variant Rows rc 1 chat_scan refused: chat rows container missing: top level has no 'rows' list; an absent co
+PASS refuse case-variant RESULT rc 1 chat_scan refused: chat rows container missing: top level has no 'rows' list; an absent co
+PASS refuse double-nested result rc 1 chat_scan refused: chat rows container missing: result has no 'rows' list; an absent conta
+PASS refuse rows is string rc 1 chat_scan refused: chat rows container: 'rows' is str, not a list; a non-list container is
+PASS refuse rows is int rc 1 chat_scan refused: chat rows container: 'rows' is int, not a list; a non-list container is
+PASS refuse result is list rc 1 chat_scan refused: chat rows container: result is list, not an object holding a rows list:
+PASS refuse result rows is object rc 1 chat_scan refused: chat rows container: 'rows' is dict, not a list; a non-list container i
+PASS refuse result is bool rc 1 chat_scan refused: chat rows container: result is bool, not an object holding a rows list:
+PASS refuse top-level float rc 1 chat_scan refused: chat rows container is float, not the db result object or its rows list
+PASS refuse honest rows + empty result (result judged) rc 1 chat_scan refused: chat rows container missing: result has no 'rows' list; an absent conta
+PASS refuse rows list of non-dict rc 1 chat_scan refused: chat row is int, not an object: save the db result verbatim
+PASS accept rows + sibling meta rc 0 chat-scan.json: 1 items, 1 replies, 0 voice notes
+PASS accept wrapped + sibling count rc 0 chat-scan.json: 1 items, 1 replies, 0 voice notes
+PASS accept live chat-rows verbatim rc 0 chat-scan.json: 13 items, 10 replies, 1 voice notes
+PASS fail-closed malformed JSON rc 1 traceback
+PASS fail-closed empty file rc 1 traceback
+PASS fail-closed missing file rc 1 traceback
+ALL PASS

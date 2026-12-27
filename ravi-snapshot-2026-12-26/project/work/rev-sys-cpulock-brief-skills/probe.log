@@ -1,0 +1,22 @@
+section_zero_unit_upgrade:50: General rules that apply to every job type are in `../worker_build/SKILL.md` "Rules reviewers keep finding". The lines below are the job-specific ones. All comm
+section_zero_unit_upgrade:88: | cpu-lock | CPU lock could starve CI so film checks never run | `python3 kit/test_cpulock.py` |
+worker_build:12: - Forbidden shortcuts: an invented or copied-from-old-code method; a value typed from notes instead of read from its source; placement from the camera or screen
+worker_build:50: - **Skill text edits**: from OPS, `python3 skills-audit/table.py` must print no `PROBLEMS` line (currently fails; owner SKILLS-UNJUDGED-LINES-2355) (every chang
+worker_build:249: - Dec 25, 2026 (SKILLS-RIGHT-WAY-AUDIT): folded copies into single homes (render policy and method rules -> standards; cpu.lock -> Heavy steps; jobs.json writes
+worker_build:267: - Heavy steps (one home for the cpu.lock rule; SYS-CPULOCK-BRIEF-SKILLS / -PRIORITY, Dec 25, 2026): while the render runs, ffmpeg, PNG sweeps, long test suites 
+worker_build:270: - (SYS-CPULOCK-MIGRATE-CALLERS, Dec 25 2026 21:0x) Blender sessions take render-slot/blender.lock ONLY, never cpu.lock: serial CI holds cpu.lock once per run wi
+worker_build:273: - (Dashboard Dec 25, 2026 22:48) Hashing/tar/upload IO work does not take cpu.lock when no render runs; the lock protects a running render from CPU contention, 
+worker_ops:82: - cpu.lock rule (SYS-CPULOCK-BRIEF-SKILLS, Dec 25, 2026): one home is `../worker_build/SKILL.md` "Heavy steps" (heavy non-Blender steps through render-slot/cpul
+worker_ops:83: - Dec 25, 2026 (SKILLS-RIGHT-WAY-AUDIT): the render policy and four method rules copied here became pointers (render text and method rules -> standards, cpu.loc
+worker_ops:131: - (REV-ROLES, Dec 25, 2026) The whole-run mean is the promise rate, but it lags a level shift: also test the recent 120-frame rate against the p10–p90 range on 
+worker_ops:154: - (CI flock self-deadlock, Dec 25, 2026 04:37–04:52) Never wrap a self-serializing tool in its own flock: Ravi ran `flock cpu.lock python3 kit/ci.py --serial`, 
+worker_ops:181: - (Dec 25, 2026 16:30) Dailies are logged in dailies.json `items` as {t (epoch), when, what, path}; a delivery logged anywhere else reads as "nothing watchable"
+worker_ops:192: 2. CI runs on a frozen snapshot of the tree; check timeouts start after cpu.lock. Workers' edits can't change a running CI.
+worker_ops:208: - (SYS-CPULOCK-MIGRATE-CALLERS, Dec 25 2026 21:0x; lock rule home: worker_build "Heavy steps") Ops-only note: cron/hook bodies still naming raw `flock ...cpu.lo
+worker_ops:216: - Dashboard run (Dec 25, 2026 23:54 lesson): one cpulock wrapper runs collect, throughput and dashboard.py in one queue wait; three separate queues cost 356 s t
+worker_publish:41: - Dec 25, 2026 (DRIVE-SNAPSHOT-HEAVY): bulk Drive upload must be resume-safe (manifest keyed by SHA-256, written after each file) because a VM replacement kills
+worker_research:32: - Heavy non-Blender steps (ffmpeg, PNG sweeps, long test suites) while the render runs go through `render-slot/cpulock --job <JOB_ID> -- nice -n 15 <cmd>`; read
+worker_review:24: - Every job: the output is the real product the task named; the claim matches what was built (no false PASS/coverage claim); nothing new sits in front of Blende
+worker_review:179: - cpu.lock rule (SYS-CPULOCK-BRIEF-SKILLS / -PRIORITY, Dec 25, 2026): one home, `../worker_build/SKILL.md` "Heavy steps". Reviewers' own heavy probes (mutant ca
+rows=20 skills=6
+PASS

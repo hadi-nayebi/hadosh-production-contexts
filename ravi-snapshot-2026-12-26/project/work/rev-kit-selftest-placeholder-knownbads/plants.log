@@ -1,0 +1,13 @@
+INFO empty spec dir -> []
+PASS top-level list TODO named ['sets.json.[1] = TODO_DUMP:x']
+PASS top-level string TODO named ['sets.json. = TODO_DUMP:x']
+PASS nested TODO named, lowercase not (chunk_scope semantics) ['sets.json.a[0].b = x TODO y']
+PASS NOT_SPEC/SCOPE excluded, POST_BUILD exempt, sibling named ['camera.json.proof.other = TODO']
+PASS fill nested TODO value named, prose not ['spec-hub-fill.json.hub.point[0] = TODO_DUMP:x']
+PASS fill leading-space TODO named ['spec-hub-fill.json.hub.point =   TODO_DUMP:x']
+INFO bad arg '/home/hatch/workspace/projects/section-zero-blender/work/rev-todo-p6dcqlpi/spec/sets.json' -> ['spec dir missing: /home/hatch/workspace/projects/section-zero-blender/work/rev-todo-p6dcqlpi/spec/sets.json']
+INFO bad arg None -> raises TypeError expected str, bytes or os.PathLike object, not NoneType
+INFO bad arg 42 -> raises TypeError expected str, bytes or os.PathLike object, not int
+INFO bad arg ['x'] -> raises TypeError expected str, bytes or os.PathLike object, not list
+PASS live chunk trailing slash clean 
+PLANTS ALL PASS

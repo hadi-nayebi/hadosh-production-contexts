@@ -1,0 +1,25 @@
+archive items 176
+worker build rule 1: total 8 at_fix 8 {'dropped': 5, 'job': 2, 'lesson': 1} source_fix_in_worker_build=True baseline={'t': '2026-12-26T08:06:28-05:00', 'count_at_fix': 8, 'fix_job': 'SYS-ARCHIVE-GAP-BASELINE-DEC26B', 'evidence': "worker_build rule 1: evidence README commands obey code_done form, one derived entry per command, log is that command's output alone, combined log gets an entry per command or a named stored script; rule 11 dry-run template placeholder replaced with a real command form; jobsdb code_done gate already refuses placeholder/elision commands at code-done"} bound=True
+checked copy vs live source: total 3 at_fix 3 {'dropped': 2, 'job': 1} source_fix_in_worker_build=True baseline={'t': '2026-12-26T08:06:28-05:00', 'count_at_fix': 3, 'fix_job': 'SYS-ARCHIVE-GAP-BASELINE-DEC26B', 'evidence': 'worker_build rule 8: a check reading a copy proves nothing about the live source; read live where a script can reach it, else copy carries must-match note naming live source and review diffs live vs copy verbatim; reconciling copies preserves single-copy hunks or fails loudly'} bound=True
+worker review critical boundary value: total 3 at_fix 3 {'dropped': 3} source_fix_in_worker_build=True baseline={'t': '2026-12-26T08:06:28-05:00', 'count_at_fix': 3, 'fix_job': 'SYS-ARCHIVE-GAP-BASELINE-DEC26B', 'evidence': 'worker_build rule 4: every limit/threshold/class boundary probed at the boundary value, one step inside and outside (float neighbours), plus no-previous case; direction stated, only-strictens/reports is archive with live census, loosens/hides/passes is must-fix'} bound=True
+CENSUS PASS
+rc=0
+archive items 176 · without valid disposition 0 [] · resolved by done owner job 23
+dead disposition targets 0
+GAP BASELINE: worker_build: fail closed by name total 21, 1 since source fix SYS-ARCHIVE-GAP-SOURCE-DEC26 2026-12-26T06:30:12-05:00 (gap re-fires at 3) (spellings merged: ['worker_build fail-closed by name', 'worker_build: fail closed by name'])
+GAP BASELINE: checked copy vs live source total 3, 0 since source fix SYS-ARCHIVE-GAP-BASELINE-DEC26B 2026-12-26T08:06:28-05:00 (gap re-fires at 3)
+GAP BASELINE: named limit accepted total 27, 0 since source fix SYS-ARCHIVE-GAP-SOURCE-DEC26 2026-12-26T06:30:12-05:00 (gap re-fires at 3)
+GAP BASELINE: worker_build rule 1 total 8, 0 since source fix SYS-ARCHIVE-GAP-BASELINE-DEC26B 2026-12-26T08:06:28-05:00 (gap re-fires at 3)
+GAP BASELINE: worker_review critical: boundary value total 3, 0 since source fix SYS-ARCHIVE-GAP-BASELINE-DEC26B 2026-12-26T08:06:28-05:00 (gap re-fires at 3)
+escapes 2
+rc=0
+PASS baseline removed re-fires gap: worker build rule 1
+PASS count_at_fix off by one refused by name: worker build rule 1
+PASS baseline removed re-fires gap: checked copy vs live source
+PASS count_at_fix off by one refused by name: checked copy vs live source
+PASS baseline removed re-fires gap: worker review critical boundary value
+PASS count_at_fix off by one refused by name: worker review critical boundary value
+PASS non-object baseline entry refused by name
+PASS 3 rows after fix re-fire gap
+PROBE PASS
+rc=0

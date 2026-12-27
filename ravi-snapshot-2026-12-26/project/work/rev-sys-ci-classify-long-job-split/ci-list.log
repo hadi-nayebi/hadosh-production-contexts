@@ -1,0 +1,77 @@
+kit build-checks /usr/bin/python3 kit/selftest_checks.py
+kit builder-verify /usr/bin/python3 kit/selftest_builder_verify.py
+kit builder-dryrun /usr/bin/python3 kit/dryrun_build.py --ci
+kit builder-preflight /usr/bin/python3 kit/preflight_build.py --ci
+kit encode-splice /usr/bin/python3 kit/selftest_encode_splice.py
+kit eval-state-plain /usr/bin/python3 kit/selftest_eval_state_plain.py
+kit grid-asset-pure /usr/bin/python3 kit/selftest_grid_asset.py
+kit overlap-stable /usr/bin/python3 kit/selftest_overlap_stable.py
+kit sparse-keys /usr/bin/python3 kit/selftest_sparse_keys.py
+kit loudness /home/hatch/workspace/tools/audioenv/bin/python3 kit/selftest_loudness.py
+kit audio /home/hatch/workspace/tools/audioenv/bin/python3 kit/audio.py
+kit fades /usr/bin/python3 kit/selftest_fades.py
+kit leader-fade /usr/bin/python3 kit/selftest_leader_fade.py
+kit drawn-opacity /usr/bin/python3 kit/test_drawn_opacity.py
+kit u2-check-fades /usr/bin/python3 unit2-build/check_fades.py --selftest
+kit presence /usr/bin/python3 kit/selftest_presence.py --old-dir kit/selftest_fixtures/pre-presence
+kit compare-gen /usr/bin/python3 unit1-build/selftest_compare_gen.py /home/hatch/workspace/projects/section-zero-blender/work/ci-scratch/compare-59606
+kit set-expose-compare /usr/bin/python3 unit1-build/test_set_expose_compare.py
+kit gate-motion-audit /usr/bin/python3 tests/test_motion_audit.py
+kit u2-export-fades /usr/bin/python3 unit2-build/export_fades_input.py --selftest
+kit u2-check-dump /usr/bin/python3 unit2-build/check_dump.py --selftest
+kit u2-look-auto /usr/bin/python3 unit2-build/test_look_auto.py
+kit u2-set-link /usr/bin/python3 unit2-build/check_set_link.py --selftest
+kit u2-preview /usr/bin/python3 unit2-build/preview/selftest_preview.py
+kit u2-cam-rig /usr/bin/python3 unit2-build/check_cam_rig.py --selftest
+kit arrow-logic /usr/bin/python3 kit/test_arrow_logic.py
+kit arrow-layer /usr/bin/python3 kit/test_arrow_layer.py
+kit photo-apply /usr/bin/python3 kit/test_photo_apply.py
+kit staging-imports /usr/bin/python3 kit/test_staging_imports.py
+kit draft-selftest /usr/bin/python3 draft/selftest_draft.py
+kit chunk-stills /usr/bin/python3 draft/test_chunk_stills.py
+kit look-census /usr/bin/python3 kit/test_look_census.py
+ops drift /usr/bin/python3 test_drift.py
+ops redo-chain /usr/bin/python3 test_redo_chain.py
+ops constraint /usr/bin/python3 test_constraint.py
+ops rules-0155 /usr/bin/python3 test_rules_0155.py
+ops method-panel /usr/bin/python3 test_method_panel.py
+ops focus /usr/bin/python3 test_focus.py
+ops strip-counter /usr/bin/python3 test_strip_counter.py
+ops headline-watchable /usr/bin/python3 test_headline_watchable.py
+ops verdict-per-job /usr/bin/python3 test_verdict_per_job.py
+ops roles /usr/bin/python3 roles/test_roles.py
+ops roles-fix /usr/bin/python3 roles/test_roles_fix.py
+ops verdict-rereview /usr/bin/python3 test_verdict_rereview.py
+ops dash-problem-stale /usr/bin/python3 test_dash_problem_stale.py
+ops rework-gate /usr/bin/python3 test_rework_gate.py
+ops throughput-first-round /usr/bin/python3 test_throughput_first_round.py
+ops ready-count /usr/bin/python3 test_ready_count.py
+ops dailies-trigger /usr/bin/python3 test_dailies_trigger.py
+ops dashboard-atomic-png /usr/bin/python3 test_dashboard_atomic_png.py
+ops known-bad-shapes /usr/bin/python3 test_known_bad_shapes.py
+ops render-policy /usr/bin/python3 test_render_policy.py
+ops throughput /usr/bin/python3 test_throughput.py
+ops lanes /usr/bin/python3 roles/test_lanes.py
+ops skill-render-policy /usr/bin/python3 test_skill_render_policy.py
+ops debt-duplicate /usr/bin/python3 test_debt_duplicate.py
+ops claim-dims /usr/bin/python3 test_claim_dims.py
+ops dash-panels-agree /usr/bin/python3 test_dash_panels_agree.py
+ops future-timestamp-gate /usr/bin/python3 test_future_timestamp_gate.py
+ops timestamp-order-gate /usr/bin/python3 test_timestamp_order_gate.py
+ops auditor-dailies-rule /usr/bin/python3 test_auditor_dailies_rule.py
+ops blender-detect /usr/bin/python3 test_blender_detect.py
+ops chat-scan /usr/bin/python3 test_chat_scan.py
+ops code-done-evidence /usr/bin/python3 test_code_done_evidence.py
+ops daily-feeds-constraint /usr/bin/python3 test_daily_feeds_constraint.py
+ops skills-panel-match /usr/bin/python3 test_skills_panel_match.py
+ops started-kind-gate /usr/bin/python3 test_started_kind_gate.py
+ops long-job-split /usr/bin/python3 test_long_job_split.py
+ops wrangler-draft /usr/bin/python3 roles/test_wrangler_draft.py
+ops skills-table-r2 /usr/bin/python3 round2/test_table_r2.py
+kit ci-tiers /usr/bin/python3 kit/test_ci_tiers.py
+kit ci-snapshot /usr/bin/python3 kit/test_ci_snapshot.py
+kit cpu-lock /usr/bin/python3 kit/test_cpulock.py
+kit ci-render-detect /usr/bin/python3 kit/test_ci_render_detect.py
+kit chunk-scope /usr/bin/python3 kit/test_chunk_scope.py
+kit selftest-info /usr/bin/python3 kit/test_selftest_info.py
+kit spec-eval-delta /usr/bin/python3 kit/test_spec_eval_delta.py

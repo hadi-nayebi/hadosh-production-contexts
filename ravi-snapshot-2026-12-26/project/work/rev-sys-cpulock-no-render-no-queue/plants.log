@@ -1,0 +1,11 @@
+unseen ['-ba', 'x.blend'] is_render_argv False
+unseen ['-b', 'x.blend', '-f12'] is_render_argv False
+unseen ['-b', 'x.blend', '-f+1'] is_render_argv False
+unseen ['--render-anim=1'] is_render_argv False
+argv0-spoof exe=bash -> []
+env ' 1' refused: SZ_CPULOCK_RENDER=' 1': only 1 (force queue), 0 (force no queue) or unset
+env '01' refused: SZ_CPULOCK_RENDER='01': only 1 (force queue), 0 (force no queue) or unset
+env 'TRUE' refused: SZ_CPULOCK_RENDER='TRUE': only 1 (force queue), 0 (force no queue) or unset
+env '-1' refused: SZ_CPULOCK_RENDER='-1': only 1 (force queue), 0 (force no queue) or unset
+no-queue exit passthrough rc 7
+unknown job rc 2 "cpulock: job 'NO-SUCH-JOB-XYZ' not in the register"

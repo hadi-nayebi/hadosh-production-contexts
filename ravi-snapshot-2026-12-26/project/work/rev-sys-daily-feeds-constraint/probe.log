@@ -1,0 +1,45 @@
+PASS reference chain first 
+PASS daily lowercase id {'daily-u3-c9'}
+PASS draft final_queue set()
+PASS draft final set()
+PASS daily render_kind garbage set()
+PASS preview 1 set()
+PASS preview 'true' set()
+PASS render_kind Draft caps set()
+PASS render final_queue seeds render chain set()
+PASS render running seeds {'RENDER-U3'}
+PASS daily code-done seeds {'DAILY-U3-C9'}
+PASS daily waiting seeds {'DAILY-U3-C9'}
+PASS daily scheduled+hold no seed set()
+PASS id unhashable set()
+PASS id int set()
+PASS status None preview set()
+PASS dep scheduled {'B', 'A', 'DAILY-U3-C1'}
+PASS dep waiting_blender_admission {'B', 'A', 'DAILY-U3-C1'}
+PASS dep running {'DAILY-U3-C1'}
+PASS dep code-done {'DAILY-U3-C1'}
+PASS dep done {'DAILY-U3-C1'}
+PASS dep held {'DAILY-U3-C1'}
+PASS dep superseded {'DAILY-U3-C1'}
+PASS dep banana {'DAILY-U3-C1'}
+INFO scheduled+hold dep member: {'B', 'A', 'DAILY-U3-C1'}
+INFO seed deps dict ['DAILY-U3-C1']
+INFO seed deps int ['DAILY-U3-C1']
+INFO seed deps list nonstr ['DAILY-U3-C1']
+INFO seed deps list unhashable ['DAILY-U3-C1']
+INFO seed deps tuple ['A', 'DAILY-U3-C1']
+INFO seed deps comma str ['A', 'B', 'DAILY-U3-C1']
+INFO container None set()
+INFO container str set()
+INFO container dict set()
+INFO container int set()
+INFO container entries {'DAILY-X'}
+PASS cycle terminates 
+INFO dup seed done+scheduled: {'DAILY-X', 'A'}
+INFO dup dep scheduled+done(last wins): {'DAILY-X'}
+PASS constraint_first stable 
+INFO constraint_first non-dict [{'id': 'B'}, None]
+INFO launch_plan derived order ['B', 'Z']
+PASS launch_plan chain first 
+INFO ready_first non-dict raises AttributeError 'NoneType' object has no attribute 'get'
+FAILURES none

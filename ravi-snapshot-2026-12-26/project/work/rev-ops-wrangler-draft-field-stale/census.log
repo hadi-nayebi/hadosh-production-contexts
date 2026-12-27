@@ -1,0 +1,8 @@
+live activity u3 c05 complete 172 / 172
+live latest {'unit': 'u3', 'chunk': 'c06', 'state': 'finished', 'frames_done': 209, 'frames_expected': 209, 'manifest_t': 1798281523.5739899}
+manifest folders ['u3/c01', 'u3/c02', 'u3/c03', 'u3/c04', 'u3/c05', 'u3/c06']
+source_count 6 judged_count 6 named_unjudged_count 0 difference 0
+PASS uppercase C07 named latest activity u3 c06 complete latest {'unit': 'u3', 'chunk': 'C07', 'state': 'finished', 'frames_done': 3, 'frames_expected': 3, 'manifest_t': 1000.0}
+PASS latest drawing beside activity complete activity u3 c05 complete latest {'unit': 'u3', 'chunk': 'c06', 'state': 'drawing', 'frames_done': 1, 'frames_expected': 3, 'manifest_t': 1000.0}
+PASS latest checks missing named checks_failed activity u3 c06 complete latest {'unit': 'u3', 'chunk': 'c06', 'state': 'checks_failed', 'frames_done': 3, 'frames_expected': 3, 'manifest_t': 1000.0}
+PASS padded u04/c01 after u3/c06 activity u3 c06 complete latest {'unit': 'u04', 'chunk': 'c01', 'state': 'finished', 'frames_done': 3, 'frames_expected': 3, 'manifest_t': 1000.0}

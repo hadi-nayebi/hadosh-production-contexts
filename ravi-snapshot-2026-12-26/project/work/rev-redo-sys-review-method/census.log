@@ -1,0 +1,10 @@
+linkage_hits [('SYS-REVIEW-METHOD', 'id', 'SYS-REVIEW-METHOD'), ('REV-SYS-REVIEW-METHOD', 'id', 'REV-SYS-REVIEW-METHOD'), ('REDO-SYS-REVIEW-METHOD', 'id', 'REDO-SYS-REVIEW-METHOD'), ('REDO-SYS-REVIEW-METHOD', 'redo_of', 'SYS-REVIEW-METHOD'), ('REV-REDO-SYS-REVIEW-METHOD', 'id', 'REV-REDO-SYS-REVIEW-METHOD')]
+ids ['SYS-REVIEW-METHOD', 'REV-SYS-REVIEW-METHOD', 'REDO-SYS-REVIEW-METHOD', 'REV-REDO-SYS-REVIEW-METHOD']
+redos ['REDO-SYS-REVIEW-METHOD']
+from_OPS_form 1
+cwd_ops_form 0
+bare_backtick_form 0
+plant 'REDO-SYS-REVIEW-METHOD ' exactly_one False
+plant 'redo-sys-review-method' exactly_one False
+plant 'REDO_SYS_REVIEW_METHOD' exactly_one False
+count_outside 0

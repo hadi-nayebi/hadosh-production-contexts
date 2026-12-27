@@ -1,0 +1,17 @@
+PASS DAILY-U3-C1 == DAILY-U3-C2-2 DAILY-U3-C#-# DAILY-U3-C#-#
+PASS U3-C1-C2-X == U3-C3-C4-X-2 U3-C#-C#-X-# U3-C#-C#-X-#
+PASS REV-U3-REBIND-C01-BEAD-2 == REV-U3-REBIND-C05-BEAD REV-U3-REBIND-C#-BEAD-# REV-U3-REBIND-C#-BEAD-#
+PASS REV-U3-REBIND-C01-BEAD-2 != U3-REBIND-C05-BEAD REV-U3-REBIND-C#-BEAD-# U3-REBIND-C#-BEAD-#
+PASS U3-REBIND-C01-BEAD-99 == U3-REBIND-C05-BEAD U3-REBIND-C#-BEAD-# U3-REBIND-C#-BEAD-#
+PASS U3-REBIND-C01-BEAD-100 != U3-REBIND-C05-BEAD U3-REBIND-C#-BEAD-100-# U3-REBIND-C#-BEAD-#
+PASS X-C1-2-3 != X-C2 X-C#-2-# X-C#-#
+PASS stale chunk+round named True
+PASS est==actual passes False
+PASS est just under named True
+PASS reason exempts False
+PASS held stale named True
+PASS held->running refused: estimate-rebase gate: cannot enter running: U3-REBIND-C03-BEAD-2: est_min 30 is stale -- last sibling U3-REBIN
+live stacked-round ids []
+live 3-digit-round ids ['U1-ARC-123', 'U1-SPLICE-709', 'OPS-RULES-0155', 'LEDGER-RECHECK-0210', 'CI-COMPARE-741', 'OPS-CI-FAIL-0454', 'REV-OPS-CI-FAIL-0454', 'OPS-CONSTRAINT-0530', 'OPS-DRIFT-0610', 'OPS-DRIFT-0710']
+live chunk+round ids []
+ALL PASS 13

@@ -1,0 +1,27 @@
+PASS applied->code-done uncovered refused by name
+PASS type ['build'] entering code-done uncovered refused
+PASS type 'Build' entering code-done uncovered refused
+PASS type 'build ' entering code-done uncovered refused
+PASS type ' build' entering code-done uncovered refused
+PASS type 'build+ops' entering code-done uncovered refused
+PASS type 'research+build+ops' entering code-done uncovered refused
+PASS review type ['review'] does not cover
+PASS review type 'Review' does not cover
+PASS review type 'review ' does not cover
+PASS review type 'review+ops' does not cover
+PASS duplicate reviews entries still cover (exact strings)
+PASS waiting_blender review refused + near miss named
+PASS review done+verdict same edit passes (verdict lands)
+PASS hold review (verdict on review only) refused
+PASS rename code-done target id refused (new uncovered id / deletion)
+OBSERVE method_verdict='unsure' entering code-done: ok=True 
+OBSERVE method_verdict='banana': ok=True 
+PASS add_json uncovered code-done refused
+PASS add_json same-batch review passes
+PASS padded status refused somewhere by name
+PASS legacy uncovered named by issues
+PASS legacy uncovered unrelated edit passes (history-safe)
+PASS malform covering list refused
+PASS self-listing build does not cover
+PASS canonical review covers beside malformed one
+FAILURES: none

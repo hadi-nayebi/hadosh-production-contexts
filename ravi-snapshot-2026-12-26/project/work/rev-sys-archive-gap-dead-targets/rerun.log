@@ -1,0 +1,44 @@
+cpulock: normal waited 46.8s
+PASS job target scheduled dead=False
+PASS job target held dead=False
+PASS job target running dead=False
+PASS job target waiting_blender_admission dead=False
+PASS job target code-done dead=False
+PASS job target done dead=True
+PASS job target superseded dead=True
+PASS job target bogus dead=True
+PASS job target !non-str:list dead=True
+PASS job target missing dead
+PASS job target duplicate dead
+PASS jobs unreadable dead by name
+PASS done+valid resolution resolved
+PASS done+resolution wrong by dead by name
+PASS done+resolution empty evidence dead by name
+PASS done+resolution non-dict dead by name
+PASS done+resolution missing evidence dead by name
+PASS superseded+resolution still dead
+PASS lesson existing path ok
+PASS lesson missing path dead
+PASS lesson no path dead
+PASS dropped never dead
+PASS hostile shapes no crash, done+list-resolution dead
+PASS variant repeat_keys merged 8+3+1=12
+PASS rule 1 gap 6 separate
+PASS below-threshold key not a gap
+PASS canon punctuation/case
+PASS planted done-job target: --check rc1 named
+PASS planted done-job target: default report rc0
+PASS planted done+resolved: --check rc0, 0 dead
+PASS planted live target: --check rc0
+PASS unknown argument rc2
+FAILURES none
+probe_rc=0
+archive items 100 · without valid disposition 0 [] · resolved by done owner job 17
+dead disposition targets 1
+DEAD TARGET: line 89: job target U3-UNIT-PIN-REPIN is done but no resolution record (unverified: nobody checked it handled this item) -> re-disposition (lesson/job/dropped with a live target, or resolved record with evidence)
+SKILL GAP: worker_build: fail closed by name seen 11 times (spellings merged: ['worker_build fail-closed by name', 'worker_build: fail closed by name']) -> fix at source (brief/skill/tool)
+SKILL GAP: worker_build rule 1 seen 6 times -> fix at source (brief/skill/tool)
+SKILL GAP: named limit accepted seen 5 times -> fix at source (brief/skill/tool)
+escapes 2
+CHECK FAIL: 0 without valid disposition, 1 dead targets
+check_rc=1

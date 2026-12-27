@@ -1,0 +1,23 @@
+{
+ "script": "/home/hatch/workspace/projects/section-zero-blender/work/rev-no-ci-gate-4/tree-_l2qvuqq/unit9-build/compare_gen_fake.py",
+ "cwd": "/home/hatch/workspace/projects/section-zero-blender/work/rev-no-ci-gate-4/tree-_l2qvuqq",
+ "pycache_prefix": "/tmp/fg-pyc-fmf0rch2/",
+ "reads": [
+  "/home/hatch/workspace/projects/section-zero-blender/work/rev-no-ci-gate-4/tree-_l2qvuqq/unit9-build/compare_gen_fake.py",
+  "/home/hatch/workspace/projects/section-zero-blender/work/rev-no-ci-gate-4/tree-_l2qvuqq/unit9-build/spec/decl.json",
+  "/usr/lib/python3.12/collections/abc.py",
+  "/usr/lib/python3.12/contextlib.py",
+  "/usr/lib/python3.12/pkgutil.py",
+  "/usr/lib/python3.12/typing.py",
+  "/usr/lib/python3.12/weakref.py"
+ ],
+ "writes": [
+  "/home/hatch/workspace/projects/section-zero-blender/work/rev-no-ci-gate-4/tree-_l2qvuqq/draft/u9/c01/compare-proof.json"
+ ],
+ "listings": [
+  "/home/hatch/workspace/projects/section-zero-blender/work/rev-no-ci-gate-4/tree-_l2qvuqq/unit9-build",
+  "/usr/lib/python3.12/collections"
+ ],
+ "processes": [],
+ "exit": 0
+}

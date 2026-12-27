@@ -1,0 +1,66 @@
+TODO spec/tsv/audit (19, 19, 19, True)
+TODO paths ['arrows.json.overlap_episodes', 'assets.json.label_rescale', 'boats_map.json.boats', 'camera.json.proof.worst_px', 'camera.json.rig.aim_rail', 'camera.json.rig.aim_remap_keys', 'camera.json.rig.camera_rail', 'camera.json.rig.constraint', 'camera.json.rig.controller', 'camera.json.rig.dolly_keys', 'camera.json.rig.end', 'camera.json.rig.look', 'camera.json.rig.prop', 'camera.json.rig.rail_resolution', 'camera.json.rig.reframe_for_map_true_xy', 'camera.json.rig.start', 'camera.json.rig.target', 'camera.json.rig.track', 'u3-hide-render.json.intended_diff_frames']
+INDEX input hash mismatches []
+reference sha ok True
+channels raw/anim/static/look/sum (1869, 610, 411, 847, 1868)
+channel identity missing/extra/dup (1, 0, 0)
+missing channel ids [('Compositing NodetreeAction', 'nodes["Crossfade"].inputs[0].default_value', 0)]
+anim/look/static sample errors []
+layout sample errors / kept ([], 1549)
+assets groups members/animated {'u3_props:03.01   /   Inherited size register': (246, 24), 'u3_props:03.02   /   Size and history': (62, 8), 'u3_props:03.03   /   Place the boats': (193, 40), 'u3_props:03.04   /   Direction and comparison': (351, 99), 'u3_props:05  •  Terminal & keyboard': (2, 0), 'u3_props:06  •  B007   /   The idea': (1, 0), 'u3_props:07  •  B001–03   /   The task': (2, 0), 'u3_props:B021 | hull': (15, 12), 'u3_props:B021 | paper': (7, 0), 'u3_props:Scene Collection': (4, 1)}
+assets members == layout u3_props True
+dictionary == dump collection True
+hide partition (802, 675, 72, 1549)
+hide sample errors []
+render vs scene (4084, True, True, True, {'lead_frames': 26, 'unit': 3, 'preceding frames': 4104})
+camera data ('Camera | Wide → Tray', {'name': 'Perspective 35 mm', 'lens': 35.0, 'sensor': 36.0, 'type': 'PERSP', 'clip': [0.10000000149011612, 1000.0], 'shift': [0.0, 0.0], 'dof': False}, {'kind': 'CAMERA', 'name': 'Perspective 35 mm', 'lib': 'local', 'users': 1, 'anim': None, 'lens': 35.0, 'sensor': 36.0, 'type': 'PERSP', 'dof': False, 'clip': [0.10000000149011612, 1000.0], 'shift': [0.0, 0.0]})
+camera rig TODO keys ['controller', 'prop', 'start', 'end', 'look', 'target', 'track', 'constraint', 'rail_resolution', 'camera_rail', 'aim_rail', 'dolly_keys', 'aim_remap_keys', 'reframe_for_map_true_xy']
+sound takes/frames/gain (True, 4084, 4084, 1.0, 1.0, 'inclusive', 0)
+flash first full / shutter (2965, [['/home/hatch/workspace/projects/section-zero-blender/clean-music/units/shutter-x0346.wav', 4745643]], {'flash_start_orig': 2984, 'flash_start_out': 2964, 'sample': 4745643, 'frame': 2967.026875})
+tray floor local/world/top_z (0.0820000022649765, 0.0010000000474974513, 0.083)
+grid {'name': 'Grid • size and history', 'origin': [0.1, -0.58, 0.1442], 'size': 0.943098539, 'appear': 98, 'leave': 4084, 'pulses': [1372], 'reason': 'U3 hub grid (G1): origin = reviewed hub point spec-hub-fill.json; size = median arrow length (grid_asset.Occurrence); pulses = Origin pin scale-peak word frames from keys-v6'}
+grid divisions vis [[98, 4084]]
+origin objects ['Origin']
+arrow lengths median 0.9430985395
+arrow shaft/length errors []
+history ([{'id': 'B023 EARLIER', 'shaft_d': 0.018, 'length': 0.852, 'surface_z': 0.083, 'clearance': 0.0, 'head': 'standard', 'sizing': 'world', 'overlap': None}, {'id': 'B023 RECENT', 'shaft_d': 0.018, 'length': 0.852, 'surface_z': 0.083, 'clearance': 0.0, 'head': 'standard', 'sizing': 'world', 'overlap': None}], {'B023 EARLIER': {'start': [0.1, -0.497], 'end': [0.1, 0.355]}, 'B023 RECENT': {'start': [0.1, -0.663], 'end': [0.1, -1.515]}})
+crossfade keys [(126.0, 0.0, 'BEZIER'), (146.0, 1.0, 'BEZIER')]
+FADE F-126-paper-canoe Sticker | canoe [('Canoe | Cut board', 'Sticker | canoe', 'B021 | paper', [[1, 146]]), ('Canoe | Painted cedar and thwarts', 'Sticker | canoe', 'B021 | paper', [[1, 146]])]
+FADE F-126-hull-canoe Model | canoe [('B022 | Stud', 'B022 | Boat canoe', 'B021 | hull', [[130, 194]]), ('Fleet | Canoe', 'Model | canoe', 'B021 | hull', [[126, 194]]), ('Porcelain pin.023', 'B022 | Boat canoe', 'B021 | hull', [[130, 194]]), ('Porcelain pin.024', 'B022 | Pin canoe', 'B021 | hull', [[130, 194]]), ('Porcelain pin.025', 'B022 | Pin canoe', 'B021 | hull', [[130, 194]])]
+FADE F-126-paper-galleon Sticker | galleon [('Galleon | Cut board', 'Sticker | galleon', 'B021 | paper', [[1, 146]]), ('Galleon | Ocean enamel and brass gunports', 'Sticker | galleon', 'B021 | paper', [[1, 146]]), ('Galleon | Rigging and square sails', 'Sticker | galleon', 'B021 | paper', [[1, 146]])]
+FADE F-126-hull-galleon Model | galleon [('B022 | Stud.002', 'B022 | Boat galleon', 'B021 | hull', [[130, 194]]), ('Fleet | Galleon', 'Model | galleon', 'B021 | hull', [[126, 194]]), ('Porcelain pin.029', 'B022 | Boat galleon', 'B021 | hull', [[130, 194]]), ('Porcelain pin.030', 'B022 | Pin galleon', 'B021 | hull', [[130, 194]]), ('Porcelain pin.031', 'B022 | Pin galleon', 'B021 | hull', [[130, 194]])]
+FADE F-126-paper-yacht Sticker | yacht [('Yacht | Cut board', 'Sticker | yacht', 'B021 | paper', [[1, 146]]), ('Yacht | Porcelain decks and glazing', 'Sticker | yacht', 'B021 | paper', [[1, 146]])]
+FADE F-126-hull-yacht Model | yacht [('B022 | Stud.001', 'B022 | Boat yacht', 'B021 | hull', [[130, 194]]), ('Fleet | Yacht', 'Model | yacht', 'B021 | hull', [[126, 194]]), ('Porcelain pin.026', 'B022 | Boat yacht', 'B021 | hull', [[130, 194]]), ('Porcelain pin.027', 'B022 | Pin yacht', 'B021 | hull', [[130, 194]]), ('Porcelain pin.028', 'B022 | Pin yacht', 'B021 | hull', [[130, 194]])]
+LEADER B035 | Copper line settled 2660 from Head | speedboat ws 1.0 vis [[2560, 4084]] localnorm 0.11922744401549426 to Word | speedboat ws 1.0 vis [[2563, 4084]] localnorm 0.5308097422421445 recon_from [0.4942, -1.3018, 0.137] recon_to [0.517, -1.382, 0.137] extras {'start': [0.505575, -1.341908, 0.137], 'end': [0.505575, -1.341908, 0.147]}
+  f 2570 from_pt [0.415, -1.16, 0.137] to_pt [-1.138, -0.444, 1.794]
+  f 2660 from_pt [0.494, -1.302, 0.137] to_pt [0.517, -1.382, 0.137]
+  f 4084 from_pt [0.494, -1.302, 0.137] to_pt [0.517, -1.382, 0.137]
+LEADER Leader thread | houseboat settled 2651 from Head | houseboat ws 1.0 vis [[2550, 4084]] localnorm 0.09687615723181316 to Word | houseboat ws 1.0 vis [[2553, 4084]] localnorm 0.4080453493297567 recon_from [0.3867, -1.3269, 0.137] recon_to [0.252, -1.384, 0.137] extras {'start': [0.319347, -1.355432, 0.137], 'end': [0.319347, -1.355432, 0.147]}
+  f 2561 from_pt [0.347, -1.225, 0.137] to_pt [-0.745, -0.591, 1.801]
+  f 2651 from_pt [0.387, -1.327, 0.137] to_pt [0.252, -1.384, 0.137]
+  f 4084 from_pt [0.387, -1.327, 0.137] to_pt [0.252, -1.384, 0.137]
+LEADER Leader thread | carrack settled 2631 from Head | carrack ws 1.0000000191375251 vis [[2530, 4084]] localnorm 0.09687619844939181 to Word | carrack ws 1.0 vis [[2533, 4084]] localnorm 0.5453420109215297 recon_from [0.93, 0.168, 0.137] recon_to [1.191, 0.437, 0.137] extras {'start': [1.0605, 0.3025, 0.137], 'end': [1.0605, 0.3025, 0.147]}
+  f 2541 from_pt [0.812, 0.062, 0.137] to_pt [-0.61, 0.273, 0.778]
+  f 2631 from_pt [0.93, 0.168, 0.137] to_pt [1.191, 0.437, 0.137]
+  f 4084 from_pt [0.93, 0.168, 0.137] to_pt [1.191, 0.437, 0.137]
+LEADER Leader | galleon settled 293 from B022 | Pin galleon ws 9.999999747378752e-06 vis [[126, 194]] localnorm 44907.68498409966 to Word | galleon ws 9.999999747378752e-06 vis [[2471, 4084]] localnorm 84859.76955606307 recon_from [0.989, -0.49, 0.241] recon_to [1.347, -0.565, 0.128] extras {'start': [1.168, -0.5275, 0.1845], 'end': [1.170889, -0.528105, 0.194054]}
+  f 203 from_pt [0.989, -0.49, 0.241] to_pt [1.347, -0.565, 0.128]
+  f 293 from_pt [0.989, -0.49, 0.241] to_pt [1.347, -0.565, 0.128]
+  f 1000 from_pt [0.989, -0.49, 0.241] to_pt [1.347, -0.565, 0.128]
+  f 2469 from_pt [0.989, -0.49, 0.241] to_pt [1.347, -0.565, 0.128]
+  f 4084 from_pt [0.989, -0.49, 0.241] to_pt [-26198.389, -80699.76, -1499.857]
+INTENDED axis-head-size-lift 451-641 recomputed 451-641
+INTENDED boat-head-lift 1376-4084 recomputed 1376-4084
+INTENDED tether-live-anchor 2561-4084 recomputed 2561-4084
+INTENDED thread-shadows-off 1-4084 recomputed 203-4084
+INTENDED map-true-xy 1376-4084 recomputed 1376-4084
+INTENDED print-world 2977-3046 recomputed 2977-3046
+INTENDED arrow-world-size 451-4084 recomputed 451-4084
+checker live problems ([], 0)
+MUTANT B023 443 CAUGHT ['B023 take start 443 != 434 retimed (443 is pre-retime)']
+MUTANT tray 0.086 CAUGHT ['history_axis[0].surface_z 0.083 != tray.top_z 0.086']
+MUTANT frame_end 4145 CAUGHT ['render.frame_end 4145 != sound.mix.frames 4084']
+MUTANT map_arrows extra key CAUGHT ["map_arrows item keys ['clearance', 'head', 'id', 'length', 'overlap', 'shaft_d', 'sizing', 'surface_z', 'z_axis'] != arrow_seat.SPEC_KEYS"]
+MUTANT canoe length notes 0.919 SURVIVED []
+MUTANT grid size v6 rect SURVIVED []
+MUTANT leader galleon local huge (live value) SURVIVED []

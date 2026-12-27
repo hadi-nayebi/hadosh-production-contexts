@@ -1,0 +1,85 @@
+{
+ "unit": "u9",
+ "chunk": "c01",
+ "checks": {
+  "draft-frames": {
+   "verdict": "PASS",
+   "rc": 0,
+   "cmd": [
+    "/usr/bin/python3",
+    "/home/hatch/workspace/projects/section-zero-blender/work/rev-no-ci-gate-4/tree-_l2qvuqq/draft/draft_core.py",
+    "check",
+    "u9",
+    "c01",
+    "--frames",
+    "100",
+    "--step",
+    "3",
+    "--percent",
+    "40",
+    "--samples",
+    "1",
+    "--blend",
+    "/home/hatch/workspace/projects/section-zero-blender/work/rev-no-ci-gate-4/tree-_l2qvuqq/unit9-build/x.blend"
+   ],
+   "time": "2026-12-26T04:51:34+0000",
+   "seconds": 0.0,
+   "blend_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "manifest_sha256": "a361078080ca7f27b0522c894004e87b893aeaf55a922b47f873d9650c553162",
+   "built_by": "film_gate",
+   "tail": []
+  },
+  "every-frame-compare": {
+   "verdict": "PASS",
+   "rc": 0,
+   "cmd": [
+    "/usr/bin/python3",
+    "/home/hatch/workspace/projects/section-zero-blender/work/rev-no-ci-gate-4/tree-_l2qvuqq/draft/trace_open.py",
+    "/home/hatch/workspace/projects/section-zero-blender/work/rev-no-ci-gate-4/tree-_l2qvuqq/draft/u9/c01/compare-trace.json",
+    "/home/hatch/workspace/projects/section-zero-blender/work/rev-no-ci-gate-4/tree-_l2qvuqq/unit9-build/compare_gen_fake.py",
+    "/home/hatch/workspace/projects/section-zero-blender/work/rev-no-ci-gate-4/tree-_l2qvuqq/unit9-build/dump",
+    "--gen",
+    "gen",
+    "--ref",
+    "ref",
+    "--out",
+    "/home/hatch/workspace/projects/section-zero-blender/work/rev-no-ci-gate-4/tree-_l2qvuqq/draft/u9/c01/compare-proof.json"
+   ],
+   "time": "2026-12-26T04:51:37+0000",
+   "seconds": 0.4,
+   "blend_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "manifest_sha256": "a361078080ca7f27b0522c894004e87b893aeaf55a922b47f873d9650c553162",
+   "built_by": "film_gate",
+   "tail": [],
+   "pin_sha256": "a589b057e9770b8bb0cec06907d7b54f0648c62282c5fdf95ea2243ca6a261d1",
+   "script_sha256": "d1472f79734396b00c18d295886451c7f4864cb36dfc24907c4c68363ecc0d13",
+   "gen_source_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "gen_files_sha256": {
+    "gen.ch.f32": "7a12e561363385e9dfeeab326368731c030ed4b374e7f5897ac819159d2884c5",
+    "gen.col.f32": "e61f41d57db208c5f92a35c4ce7198570924a3fc87eeba83441fceee5d6a2865",
+    "gen.json": "cb93986f0336e6e91e50af567a59bd5eef7b2a682e40365cdb7d23efa0ee0a01",
+    "gen.mw.f32": "b0b9a760a8f862be7d190c64c011121daa1b445c2a27716ea3be89c231a7c67e",
+    "gen.pres.u8": "cd00e292c5970d3c5e2f0ffa5171e555bc46bfc4faddfb4a418b6840b86e79a3"
+   },
+   "gen_seal_sha256": {
+    "gen.mw.f32": "b0b9a760a8f862be7d190c64c011121daa1b445c2a27716ea3be89c231a7c67e",
+    "gen.col.f32": "e61f41d57db208c5f92a35c4ce7198570924a3fc87eeba83441fceee5d6a2865",
+    "gen.pres.u8": "cd00e292c5970d3c5e2f0ffa5171e555bc46bfc4faddfb4a418b6840b86e79a3",
+    "gen.ch.f32": "7a12e561363385e9dfeeab326368731c030ed4b374e7f5897ac819159d2884c5"
+   },
+   "ref_files_sha256": {
+    "ref.ch.f32": "7a12e561363385e9dfeeab326368731c030ed4b374e7f5897ac819159d2884c5",
+    "ref.col.f32": "e61f41d57db208c5f92a35c4ce7198570924a3fc87eeba83441fceee5d6a2865",
+    "ref.json": "caf5f22183c24cc7f1f401cf5c019c6ea9f967022733922aa842aec49c868260",
+    "ref.mw.f32": "24ddaa4710480313757f965c38d60208a334556cb244f830d5006a893edd8da7",
+    "ref.pres.u8": "cd00e292c5970d3c5e2f0ffa5171e555bc46bfc4faddfb4a418b6840b86e79a3"
+   },
+   "inputs_sha256": {
+    "unit9-build/spec/decl.json": "4062edaf750fb8074e7e83e0c9028c94e32468a8b6f1614774328ef045150f93"
+   },
+   "tracer_sha256": "78fd541ae68998ebca0e88be08c0a1950aadf6c6c26305364e9c1cd35b218bb2",
+   "proof_sha256": "90a33d704f4598f959f917ee6c39742141e5295f34f272d3e82bc221e796f700",
+   "trace_sha256": "4d149ccc1b1bae99cffa74040523c9d38daeda0de0c9c2701f4e35b0cf7ab8fb"
+  }
+ }
+}

@@ -1,0 +1,10 @@
+anim rotation-ish paths {'rotation_quaternion': 500} outside startswith-rotation 0
+case-variant facing filenames live []
+ref dump objects 501 constraints 0
+layout objects 136 constraints 0
+plant delta_rotation_euler ACCEPTED
+plant pose.bones["x"].rotation_quaternion ACCEPTED
+plant U6-Facing.json -> None
+plant undeclared differently-named DampedTrack problems []
+plant muted/influence0 problems []
+overlay intended 31 live 82 overlay-only 12 live-only 63

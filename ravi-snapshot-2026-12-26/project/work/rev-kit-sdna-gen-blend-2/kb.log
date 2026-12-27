@@ -1,0 +1,5 @@
+OLD success            ok ['Rim | galleon']                                         scratch_in_private=True entries_left=3
+NEW success            ok ['Rim | galleon']                                         scratch_in_private=True entries_left=0
+OLD truncated          raised ExtractError: /home/hatch/workspace/projects/section- scratch_in_private=True entries_left=3
+NEW truncated          raised ExtractError: /home/hatch/workspace/projects/section- scratch_in_private=True entries_left=0
+KNOWN-BAD REPRODUCED | FIX HOLDS

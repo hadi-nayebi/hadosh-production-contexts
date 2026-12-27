@@ -1,0 +1,18 @@
+cpulock: normal waited 4.5s
+u3v6: reusing work/rev-screen-floors/table-u3v6.json (96 elements)
+== u3v6: FAIL (96 elements, 50 excluded)
+  FAIL: 'Leader | galleon': line below 1.50 px: min width 1.193 px f205; 3 frames in 2 spans, first [[205, 205], [2462, 2463]]
+  FAIL: 'Arrowhead.006': head below 14.0 x 11.0 px: min length 13.876 px f1901, min base 11.677 px f1901; 1 frames in 1 spans, first [[1901, 1901]]
+  FAIL: 'Leader thread | carrack': line below 1.50 px: min width 1.238 px f2545; 1 frames in 1 spans, first [[2545, 2545]]
+  FAIL: 'Arrowhead.012': head below 14.0 x 11.0 px: min length 10.148 px f2552, min base 8.904 px f2552; 1 frames in 1 spans, first [[2552, 2552]]
+  FAIL: 'Leader thread | houseboat': line below 1.50 px: min width 1.424 px f2565; 1 frames in 1 spans, first [[2565, 2565]]
+  FAIL: 'Arrowhead.013': head below 14.0 x 11.0 px: min length 10.268 px f2562, min base 8.897 px f2562; 1 frames in 1 spans, first [[2562, 2562]]
+  FAIL: 'B035 | Copper line': line below 1.50 px: min width 1.399 px f2574; 1 frames in 1 spans, first [[2574, 2574]]
+u2gen: reusing work/rev-screen-floors/table-u2gen.json (28 elements)
+== u2gen: FAIL (28 elements, 31 excluded)
+  FAIL: 'Order | leader': line below 1.50 px: min width 1.13 px f2449; 4 frames in 2 spans, first [[1585, 1586], [2448, 2449]]
+  FAIL: 'Order | leader.001': line below 1.50 px: min width 1.13 px f2449; 4 frames in 2 spans, first [[1585, 1586], [2448, 2449]]
+
+real	1m5.411s
+user	0m33.035s
+sys	0m4.814s

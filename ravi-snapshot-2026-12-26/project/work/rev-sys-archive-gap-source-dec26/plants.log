@@ -1,0 +1,37 @@
+PASS future baseline, no new row: GAP BASELINE 0 since, rc0
+PASS future baseline + new row: census mismatch named, rc1
+PASS absent-key baseline count 0: observe output
+  rc=0
+  archive items 0 · without valid disposition 0 [] · resolved by done owner job 0
+  dead disposition targets 0
+  escapes 0
+  
+PASS punctuation-only repeat_key + empty baseline key: observe
+  rc=0
+  archive items 3 · without valid disposition 0 [] · resolved by done owner job 0
+  dead disposition targets 0
+  GAP BASELINE: !!! total 3, 0 since source fix FIX-1 2026-12-26T06:00:00-05:00 (gap re-fires at 3)
+  escapes 0
+  
+PASS duplicate JSON baseline keys bad-then-good: observe
+  rc=0
+  archive items 3 · without valid disposition 0 [] · resolved by done owner job 0
+  dead disposition targets 0
+  GAP BASELINE: some key total 3, 0 since source fix FIX-1 2026-12-26T06:00:00-05:00 (gap re-fires at 3)
+  escapes 0
+  
+PASS fix_job scheduled not done: observe
+  rc=0
+  archive items 3 · without valid disposition 0 [] · resolved by done owner job 0
+  dead disposition targets 0
+  GAP BASELINE: some key total 3, 0 since source fix FIX-1 2026-12-26T06:00:00-05:00 (gap re-fires at 3)
+  escapes 0
+  
+PASS row 1s after baseline counts since=1, rc0
+PASS extra field + Z fractional t accepted, census holds
+PASS count_at_fix float 3.0 refused rc1
+PASS count_at_fix negative refused rc1
+PASS count_at_fix string refused rc1
+PASS padded fix_job named not-in-register rc1
+PASS 3 extra t-less rows break census by name rc1
+FAILURES: 0

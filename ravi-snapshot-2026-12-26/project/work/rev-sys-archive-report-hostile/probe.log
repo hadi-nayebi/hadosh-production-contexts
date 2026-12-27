@@ -1,0 +1,12 @@
+PASS status bool rc 0 
+PASS status None rc 0 
+PASS status int rc 0 
+PASS job entries non-dict/id-list rc 0 
+PASS jobs.json top list rc 0 
+PASS jobs.json garbage rc 0 
+PASS disposition bool rc 0 
+PASS repeat_key bool rc 0 
+PASS row int/str/null rc 0 
+PASS target int rc 0 
+PASS honest still clean rc 0 
+FAILURES none 11/11

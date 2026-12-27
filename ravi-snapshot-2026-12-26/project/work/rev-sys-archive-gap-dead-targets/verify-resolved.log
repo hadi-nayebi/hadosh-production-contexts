@@ -1,0 +1,23 @@
+resolved rows 17
+10 SYS-DASH-LEDGER-LEGEND-DEBT done right way by==tgt True ev True
+11 SYS-DASH-LEDGER-LEGEND-DEBT done right way by==tgt True ev True
+25 KIT-FILMGATE-DEST-DIR done right way by==tgt True ev True
+31 KIT-TMP-HYGIENE done right way by==tgt True ev True
+36 SYS-ARCHIVE-REPORT-HOSTILE done right way by==tgt True ev True
+42 U3-C6-SPEEDBOAT-EXTEND done right way by==tgt True ev True
+48 KIT-LOOK-NODE-CENSUS done right way by==tgt True ev True
+56 DRAFT-CHUNKS-JSON-STALE done right way by==tgt True ev True
+57 KIT-TMP-HYGIENE done right way by==tgt True ev True
+58 KIT-SELFTEST-CHUNK-PIN done right way by==tgt True ev True
+66 U3-REPIN-C01-C02 done right way by==tgt True ev True
+67 U3-REPIN-C01-C02 done right way by==tgt True ev True
+69 U3-REPIN-C01-C02 done right way by==tgt True ev True
+72 SYS-WRANGLER-CHECKS-SET done right way by==tgt True ev True
+76 U3-CARD-CLEARANCE-C4 done right way by==tgt True ev True
+77 U3-REPIN-C01-C02 done right way by==tgt True ev True
+79 U3-GATE-CLASSB-DELIVERY done right way by==tgt True ev True
+retarget line 17 SYS-DASH-CNT-TXT-STATUSES scheduled
+retarget line 19 U3-COMPARE-HARDEN scheduled
+retarget line 65 U4-DUMP-EXTRAS scheduled
+COMPARE-HARDEN task has objects requirement: True
+objects=[] and judge nothing (verified live 2026-12-26; U3-C4-C6-PREP proposal in work/u3-c4-c6-prep/intended-differences-proposal.json not applied). Fill each entry in the job that builds the change with its narrowed span, then re-pin; compare judged branch for declared entries is this job's scope.

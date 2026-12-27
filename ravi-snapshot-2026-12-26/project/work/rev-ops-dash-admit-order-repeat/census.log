@@ -1,0 +1,22 @@
+JUDGED constraint_panel.py hits 1
+JUDGED drift_check.py hits 2
+JUDGED focus.py hits 1
+JUDGED render_policy.py hits 1
+JUDGED roles/render_wrangler.py hits 1
+NAMED-UNJUDGED backup_constraint_panel.pre-headline-20261225.py hits 1
+NAMED-UNJUDGED roles/test_roles_fix.py hits 5
+NAMED-UNJUDGED test_constraint.py hits 3
+NAMED-UNJUDGED test_dash_problem_stale.py hits 1
+NAMED-UNJUDGED test_drift.py hits 1
+source 6 judged 6 named_unjudged 11 difference 0 count_outside 0
+base {'state': 'waiting_hadi', 'job': 'LOCK-U3', 'since': '2026-12-26T07:33:00-05:00', 'proven_ids': []}
+who=Hadi open
+status=Held open
+proven-beside-wait {'state': 'open', 'job': None, 'since': None, 'proven_ids': ['RENDER-U4']}
+hostile-proven {'state': 'open', 'job': None, 'since': None, 'proven_ids': ['RENDER-U4']}
+since-Z waiting_hadi
+delivered+ghost open
+G waiting-list entries: [{'sev': 3, 'problem': 'Constraint idle: the Blender slot is not running anything while work is open.', 'change': 'DO NOW: Ravi admit the next proven Blender session or render on the focus unit. Done when a blender process is running.'}]
+PROBE PASS
+PASS admit: absent waiting_on keeps DO NOW order
+27/27 ALL PASS

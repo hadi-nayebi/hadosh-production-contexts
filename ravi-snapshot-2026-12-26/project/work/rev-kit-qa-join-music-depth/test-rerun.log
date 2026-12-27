@@ -1,0 +1,33 @@
+PASS reference loud bed passes 
+PASS duration boundary 1.0 s below -55 under voice passes 
+PASS duration 1.5 s below -55 under voice fails 
+PASS duration rule stays voice-gated: 2.0 s at -60 dB, voice silent, passes 
+PASS depth boundary 0.4 s below -65 passes (Cut 16 4->5 natural gap shape) 
+PASS depth 0.5 s below -65 fails with voice silent (published faded shape) join 4.00 s: min bed -70.0 dB; 0.0 s below -55 dB under voice; 0.5 s below -65 dB near-silence
+PASS depth level boundary exactly -65 dB is not below -65 
+PASS depth -66 dB for 0.5 s fails 
+PASS depth runs are contiguous: 0.3 s + loud block + 0.3 s passes 
+PASS stereo bed judged the same as mono 
+PASS hostile NaN bed sample fails by name join_music refused: bed has non-finite samples in the join window
+PASS hostile inf voice sample fails by name join_music refused: voice has non-finite samples in the join window
+PASS hostile empty bed fails by name join_music refused: bed is empty
+PASS hostile None bed fails by name join_music refused: bed dtype object is not float samples
+PASS hostile string bed fails by name join_music refused: bed dtype <U4 is not float samples
+PASS hostile int16 bed fails by name join_music refused: bed dtype int16 is not float samples
+PASS hostile bool bed fails by name join_music refused: bed dtype bool is not float samples
+PASS hostile 3-channel bed fails by name join_music refused: bed shape (8000, 3) is not mono or stereo
+PASS hostile 3-d bed fails by name join_music refused: bed shape (8, 1000, 1) is not mono or stereo
+PASS hostile bed shorter than window fails by name join_music refused: window 0.00..8.00 s not inside bed (6000 samples) and voice (8000 samples)
+PASS hostile voice shorter than window fails by name join_music refused: window 0.00..8.00 s not inside bed (8000 samples) and voice (6000 samples)
+PASS hostile sr zero fails by name join_music refused: sr/window_s/step_s/depth_step_s must be > 0 and max_low_s/max_depth_s >= 0
+PASS hostile sr bool fails by name join_music refused: sr is not a finite number: True
+PASS hostile sr NaN fails by name join_music refused: sr is not a finite number: nan
+PASS hostile join NaN fails by name join_music refused: join_s is not a finite number: nan
+PASS hostile join before window fits fails by name join_music refused: window -2.00..6.00 s not inside bed (8000 samples) and voice (8000 samples)
+PASS hostile join past end fails by name join_music refused: window 16.00..24.00 s not inside bed (8000 samples) and voice (8000 samples)
+PASS hostile window zero fails by name join_music refused: sr/window_s/step_s/depth_step_s must be > 0 and max_low_s/max_depth_s >= 0
+PASS hostile depth_step zero fails by name join_music refused: sr/window_s/step_s/depth_step_s must be > 0 and max_low_s/max_depth_s >= 0
+PASS hostile depth_db inf fails by name join_music refused: depth_db is not a finite number: inf
+PASS hostile max_depth negative fails by name join_music refused: sr/window_s/step_s/depth_step_s must be > 0 and max_low_s/max_depth_s >= 0
+PASS known-bad catalogue: every mutant fails {'missing_vs_empty': {'mutants': 25, 'sites': 25, 'passed_wrong': [], 'crashed': [], 'crashed_detail': {}, 'unprobed': [], 'not_applicable': False}, 'declared_evidence_skipped': {'mutants': 0, 'sites'
+32 checks, 0 failed

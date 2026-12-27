@@ -1,0 +1,28 @@
+cpulock: normal waited 50.9s
+PASS chunk pin: c01 with no chunk pin records on the unit pin
+PASS chunk pin: c02 with no chunk pin records on the unit pin
+PASS chunk pin: valid chunk pin wins over the unit pin (record bound to the chunk pin bytes)
+FAIL chunk pin: sibling chunk without a chunk pin still records on the unit pin  (0, '')
+PASS chunk pin: chunk pin alone (no unit pin) admits its chunk
+FAIL chunk pin: sibling with no pin anywhere refuses by name  (0, '')
+PASS chunk pin known-bad no inputs_sha256: refused by name, no fallback to the unit pin, no PASS written
+PASS chunk pin known-bad symlink to the unit pin: refused by name, no fallback to the unit pin, no PASS written
+PASS chunk pin known-bad broken symlink: refused by name, no fallback to the unit pin, no PASS written
+PASS chunk pin known-bad directory: refused by name, no fallback to the unit pin, no PASS written
+PASS chunk pin known-bad fifo: refused by name, no fallback to the unit pin, no PASS written
+PASS chunk pin malformed list pin: refused by name, no crash, no fallback
+PASS chunk pin malformed string pin: refused by name, no crash, no fallback
+PASS chunk pin malformed number pin: refused by name, no crash, no fallback
+PASS chunk pin malformed null pin: refused by name, no crash, no fallback
+PASS chunk pin malformed bool pin: refused by name, no crash, no fallback
+PASS chunk pin malformed empty dict: refused by name, no crash, no fallback
+PASS chunk pin malformed garbage json: refused by name, no crash, no fallback
+PASS chunk pin malformed empty file: refused by name, no crash, no fallback
+PASS chunk pin malformed unhashable-ish values: refused by name, no crash, no fallback
+PASS chunk pin malformed inputs list: refused by name, no crash, no fallback
+PASS chunk pin malformed wrong unit: refused by name, no crash, no fallback
+PASS chunk pin malformed gen==ref: refused by name, no crash, no fallback
+PASS chunk pin: read_pin returns the chunk pin and its byte SHA
+PASS chunk pin: no-chunk read_pin call unchanged (unit pin)
+sibling-leak mutant: 23/25 pass; failures: ['chunk pin: sibling chunk without a chunk pin still records on the unit pin', 'chunk pin: sibling with no pin anywhere refuses by name']
+PLANT PASS (mutant caught)

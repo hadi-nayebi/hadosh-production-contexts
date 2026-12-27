@@ -1,0 +1,17 @@
+PASS duplicate L7_sound call in main refused by name
+PASS alias call f=L7_sound refused as missing by name
+BUILD CI (information only, does not block) False no ci-last.json - run: python3 kit/ci.py --tier film
+BUILD SELFTEST checks (information only, does not block) FAIL 1/3 ['camera rig vs reference', 'owner resolution']
+PASS non-L raising layer in main fails loud (proceeded False)
+BUILD CI (information only, does not block) False no ci-last.json - run: python3 kit/ci.py --tier film
+BUILD SELFTEST checks (information only, does not block) FAIL 1/3 ['camera rig vs reference', 'owner resolution']
+BUILD OK
+     NOTE non-L no-op layer: derived excludes it = True ; proceeded = True
+PASS non-L no-op layer shape measured (archive candidate)
+     NOTE async L9_probe in derived = False
+PASS async layer shape measured (archive candidate)
+     NOTE dead-branch helper: L7_sound in derived = False
+PASS dead-branch helper shape measured (archive candidate)
+PASS missing build_unit.py fails closed naming path
+PASS kitdir None fails closed (TypeError)
+PLANTS PASS 8/8

@@ -1,0 +1,22 @@
+same u1-full.json 1565 lines
+same u2-full.json 2033 lines
+DIFFERS u3-c1.json
+--- 
++++ 
+@@ -18,2 +18,3 @@
+    "arrows.history_axis[].head (get)",
++   "arrows.history_axis[].hub (get)",
+    "arrows.history_axis[].id (get)",
+DIFFERS u3-full.json
+--- 
++++ 
+@@ -10,2 +10,3 @@
+    "arrows.history_axis[].head (get)",
++   "arrows.history_axis[].hub (get)",
+    "arrows.history_axis[].id (get)",
+@@ -44,2 +45,3 @@
+    "arrows.map_arrows.items[].head (get)",
++   "arrows.map_arrows.items[].hub (get)",
+    "arrows.map_arrows.items[].id (get)",
+same u4-full.json 1861 lines
+DIFFERENT 2

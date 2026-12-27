@@ -1,0 +1,18 @@
+U5 shape -> preflight _probe_L1                            ['sets.library missing or not an object']
+U5 shape -> dryrun L1/L4                                   ok  | ok 
+library path missing file -> L1                            gap KeyError: 'Workshop set not in /home/hatch/workspace/projects/section-zero-blender/kit/no-such-set.blend'
+library {path only} -> L1                                  gap KeyError: 'collection'
+library {collection only} -> L1                            gap KeyError: 'path'
+library {path:123,collection:456} -> L1                    gap TypeError: expected str, bytes or os.PathLike object, not int
+library null + rigged declared -> L1 (dictionary built?)   ok 
+rigged_assets="dictionary" (string) -> L4                  CRASH AttributeError: 'str' object has no attribute 'values'
+rigged_assets=["dictionary"] (list) -> L4                  CRASH AttributeError: 'list' object has no attribute 'values'
+groups deleted, library null+reason -> L1                  gap KeyError: 'groups'
+library_reason=123 (non-string) -> L1                      assert ('sets.library is null but sets.library_reason is missing: name why this unit links no set', 123)
+library=true -> L1                                         CRASH AttributeError: 'bool' object has no attribute 'get'
+CENSUS unit1-build/spec/sets.json               library=kit/workshop_set.blend rigged=['dictionary']
+CENSUS unit2-build/spec/sets.json               library=kit/workshop_set.blend rigged=['dictionary']
+CENSUS unit3-build/spec/sets.json               library=kit/workshop_set.blend rigged=['dictionary']
+CENSUS unit4-build/spec/sets.json               library=kit/workshop_set.blend rigged=['dictionary']
+CENSUS unit5-build/spec/sets.json               library=NoneType rigged=[]
+CENSUS count_outside 0

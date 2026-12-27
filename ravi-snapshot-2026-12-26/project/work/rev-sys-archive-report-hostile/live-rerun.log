@@ -1,0 +1,25 @@
+cpulock: normal waited 27.2s
+archive items 92 · without valid disposition 0 []
+dead disposition targets 18
+DEAD TARGET: line 10: job target SYS-DASH-LEDGER-LEGEND-DEBT is done (closed; nobody will do it) -> re-disposition (lesson/job/dropped with a live target)
+DEAD TARGET: line 11: job target SYS-DASH-LEDGER-LEGEND-DEBT is done (closed; nobody will do it) -> re-disposition (lesson/job/dropped with a live target)
+DEAD TARGET: line 17: job target SYS-DASH-LEDGER-LEGEND-DEBT is done (closed; nobody will do it) -> re-disposition (lesson/job/dropped with a live target)
+DEAD TARGET: line 19: job target U3-C4-C6-PREP is done (closed; nobody will do it) -> re-disposition (lesson/job/dropped with a live target)
+DEAD TARGET: line 25: job target KIT-FILMGATE-DEST-DIR is done (closed; nobody will do it) -> re-disposition (lesson/job/dropped with a live target)
+DEAD TARGET: line 36: job target SYS-ARCHIVE-REPORT-HOSTILE is code-done (closed; nobody will do it) -> re-disposition (lesson/job/dropped with a live target)
+DEAD TARGET: line 42: job target U3-C6-SPEEDBOAT-EXTEND is done (closed; nobody will do it) -> re-disposition (lesson/job/dropped with a live target)
+DEAD TARGET: line 48: job target KIT-LOOK-NODE-CENSUS is done (closed; nobody will do it) -> re-disposition (lesson/job/dropped with a live target)
+DEAD TARGET: line 56: job target DRAFT-CHUNKS-JSON-STALE is done (closed; nobody will do it) -> re-disposition (lesson/job/dropped with a live target)
+DEAD TARGET: line 58: job target KIT-SELFTEST-CHUNK-PIN is done (closed; nobody will do it) -> re-disposition (lesson/job/dropped with a live target)
+DEAD TARGET: line 65: job target U4-DUMP is done (closed; nobody will do it) -> re-disposition (lesson/job/dropped with a live target)
+DEAD TARGET: line 66: job target U3-REPIN-C01-C02 is done (closed; nobody will do it) -> re-disposition (lesson/job/dropped with a live target)
+DEAD TARGET: line 67: job target U3-REPIN-C01-C02 is done (closed; nobody will do it) -> re-disposition (lesson/job/dropped with a live target)
+DEAD TARGET: line 69: job target U3-REPIN-C01-C02 is done (closed; nobody will do it) -> re-disposition (lesson/job/dropped with a live target)
+DEAD TARGET: line 72: job target SYS-WRANGLER-CHECKS-SET is done (closed; nobody will do it) -> re-disposition (lesson/job/dropped with a live target)
+DEAD TARGET: line 76: job target U3-CARD-CLEARANCE-C4 is done (closed; nobody will do it) -> re-disposition (lesson/job/dropped with a live target)
+DEAD TARGET: line 77: job target U3-REPIN-C01-C02 is done (closed; nobody will do it) -> re-disposition (lesson/job/dropped with a live target)
+DEAD TARGET: line 79: job target U3-GATE-CLASSB-DELIVERY is code-done (closed; nobody will do it) -> re-disposition (lesson/job/dropped with a live target)
+SKILL GAP: worker_build: fail closed by name seen 8 times -> fix at source (brief/skill/tool)
+SKILL GAP: worker_build rule 1 seen 6 times -> fix at source (brief/skill/tool)
+SKILL GAP: worker_build fail-closed by name seen 3 times -> fix at source (brief/skill/tool)
+escapes 2

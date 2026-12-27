@@ -1,0 +1,9 @@
+cpulock: normal waited 3.4s
+PASS live prompt.txt passes
+PASS HOOKS.md auditor section passes
+PASS prompt.txt verbatim inside HOOKS.md section
+PASS plant: prohibition removed -> refused
+PASS plant: 'replies under it' re-added -> refused
+PASS plant: end-line removed -> refused
+PASS plant: prohibition only in wrangler section does not save auditor section
+7/7 PASS

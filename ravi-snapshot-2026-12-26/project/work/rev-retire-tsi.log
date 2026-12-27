@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/test_staging_imports.py", line 177, in <module>
+    _v7 = scan_entry7(PROJ7)
+          ^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/test_staging_imports.py", line 170, in scan_entry7
+    hits = direct_calls7(b)   # bytes: ast honours the coding cookie
+           ^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/test_staging_imports.py", line 117, in direct_calls7
+    for n in _ast.walk(_ast.parse(src)):
+             ^^^^
+NameError: name '_ast' is not defined. Did you forget to import '_ast'?

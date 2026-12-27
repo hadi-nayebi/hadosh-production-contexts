@@ -1,0 +1,6 @@
+plant class variants: table rc 1
+PROBLEMS (6):
+  worker_ops L238: class 'Right Way' not one of ['right way', 'shortcut', 'outdated', 'duplicate'] (no unsure)
+  worker_research L82: class 'right_way' not one of ['right way', 'shortcut', 'outdated', 'duplicate'] (no unsure)
+case variant named: True
+joined variant named: True

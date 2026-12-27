@@ -1,0 +1,30 @@
+cpulock: normal waited 116.9s
+PASS unicode >300 (emoji+CJK) honest -> pass
+PASS user row honest -> pass
+PASS widget bubble skipped -> pass
+PASS blen exactly 300 -> pass
+PASS blen 301 body cut at 300 -> pass
+PASS en list unhashable -> RowRefused: chat row en ['message.assistant'] is not one of ('message.assistant', 'delta.presentation', 'messa
+PASS en dict unhashable -> RowRefused: chat row en {'x': 1} is not one of ('message.assistant', 'delta.presentation', 'message.user'): sa
+PASS bmd5 uppercase -> RowRefused: chat row body is not verbatim: saved 5 chars, store body is 5 chars (first 300 kept); a shortened 
+PASS blen inflated, short body -> RowRefused: chat row body is not verbatim: saved 5 chars, store body is 300 chars (first 300 kept); a shortene
+PASS 299 of 300, md5 recomputed for 299 -> RowRefused: chat row body is not verbatim: saved 299 chars, store body is 400 chars (first 300 kept); a shorte
+PASS t with offset -> RowRefused: chat row t '2026-12-26T04:00:00-05:00' is not the query's ISO timestamp: save the db result verbat
+PASS t month 13 -> RowRefused: chat row t '2026-13-26T04:00:00' is not the query's ISO timestamp: save the db result verbatim
+PASS b null, blen/bmd5 present -> RowRefused: chat row body is NoneType, not text: save the db result verbatim
+PASS rows is a string -> RowRefused: chat row is str, not an object: save the db result verbatim
+PASS second row snippet (first honest) -> RowRefused: chat row body is not verbatim: saved 50 chars, store body is 400 chars (first 300 kept); a shorten
+LIMIT forgery (snippet + recomputed blen/bmd5) -> pass
+LIMIT lone surrogate -> UnicodeEncodeError 'utf-8' codec can't encode character '\ud800' in position 0:
+MAIN empty object {}: rc=0 sentinel='OVERWRITTEN []' out='chat-scan.json: 0 items, 0 replies, 0 voice notes'
+MAIN result empty: rc=0 sentinel='OVERWRITTEN []' out='chat-scan.json: 0 items, 0 replies, 0 voice notes'
+MAIN rows null: rc=1 sentinel='kept' out='Traceback (most recent call last):\n  File "/tmp/tmpvsg8t4bi/chat_scan.py", line 117, in <m'
+MAIN result int: rc=1 sentinel='kept' out='Traceback (most recent call last):\n  File "/tmp/tmpvsg8t4bi/chat_scan.py", line 117, in <m'
+MAIN rows dict: rc=0 sentinel='OVERWRITTEN []' out='chat-scan.json: 0 items, 0 replies, 0 voice notes'
+MAIN top string: rc=1 sentinel='kept' out='chat_scan refused: chat row is str, not an object: save the db result verbatim'
+MAIN top int: rc=1 sentinel='kept' out='Traceback (most recent call last):\n  File "/tmp/tmpvsg8t4bi/chat_scan.py", line 117, in <m'
+MAIN rows empty list: rc=0 sentinel='OVERWRITTEN []' out='chat-scan.json: 0 items, 0 replies, 0 voice notes'
+MAIN honest wrapped: rc=0 sentinel='OVERWRITTEN [\n {\n  "t": "2026-12-26T04:00:00",\n  "ro' out='chat-scan.json: 1 items, 1 replies, 0 voice notes'
+MAIN honest bare list: rc=0 sentinel='OVERWRITTEN [\n {\n  "t": "2026-12-26T04:00:00",\n  "ro' out='chat-scan.json: 1 items, 1 replies, 0 voice notes'
+MAIN live chat-rows.json: rc=0 sentinel=OVERWRITTEN out='chat-scan.json: 16 items, 9 replies, 6 voice notes'
+plants 15/15 PASS

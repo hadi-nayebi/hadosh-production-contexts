@@ -1,0 +1,16 @@
+live drift_check.py:1181: declared = None if blk else focus.lane_short_declared_state(
+live drift_check.py:1202: f"DO NOW: Ravi split the next unit or the next delivery into code-only video jobs (research, spec pa
+live focus.py:1624: def lane_short_declared_state(reg, now=None):
+live focus.py:1630: a done job carrying lane_short_declared {lane: "video", since: ISO
+live focus.py:1648: d = j.get("lane_short_declared")
+unjudged-test test_drift.py:1382: """OPS-MIX-DECLARED-SHORT: a structured lane_short_declared on a done
+unjudged-test test_drift.py:1409: lane_short_declared=copy.deepcopy(decl)
+unjudged-test test_drift.py:1444: if not f or "split the next unit" not in f["order"]:
+unjudged-test test_drift.py:1461: "lane_short_declared": []}]})]:
+unjudged-test test_drift.py:1462: if F.lane_short_declared_state(hostile) is not None:
+unjudged-test roles/test_lanes.py:105: and "split the next unit" not in txt:
+unjudged-test roles/test_lanes.py:107: if focus.review_gate_binds(n_rev) and "split the next unit" in txt:
+unjudged-test roles/test_roles.py:147: len(f) == 1 and "DO NOW: Ravi split the next unit" in f[0]["order"])
+unjudged-test roles/test_roles_fix.py:867: 'DO NOW: Ravi split the next unit or the next delivery into code-only video jobs (research, spec pat
+unjudged-test roles/test_roles_fix.py:1155: all(not any("cut system jobs" in x or "split the next unit" in x for x in _cut_orders(n)) for n in r
+source 15 judged 5 named_unjudged 10 difference 0 count_outside 0

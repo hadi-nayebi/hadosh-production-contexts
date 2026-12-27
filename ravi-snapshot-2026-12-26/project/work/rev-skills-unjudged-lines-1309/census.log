@@ -1,0 +1,17 @@
+judgments 9 by_skill {'worker_build': 1, 'worker_research': 8}
+classes {'right way': 9}
+class_count_outside 0
+sha_unique 9
+reason_reuse_max 1
+worker_build 32 cited REV-KIT-PLACEMENT-CAMERA-PARENT-EXCEPTION register_match True
+worker_research 74 cited REV-U4-SCENE-DATA-AUDIT register_match True
+worker_research 75 cited REV-U4-VIEWLAYER-AUDIT register_match True
+worker_research 76 cited REV-U4-CUSTOM-PROPS-AUDIT register_match True
+worker_research 77 cited REV-U4-VERTEX-GROUP-AUDIT register_match True
+worker_research 78 cited REV-U4-UV-AUDIT register_match True
+worker_research 79 cited REV-U4-PARTICLE-AUDIT register_match True
+worker_research 80 cited REV-U4-COLOR-ATTRIBUTE-AUDIT register_match True
+worker_research 81 cited REV-U4-PHYSICS-AUDIT register_match True
+cited_mismatch 0
+source_count 9 judged_count 9 named_unjudged_count 0 difference 0
+plant class right-way: table rc 1 named True

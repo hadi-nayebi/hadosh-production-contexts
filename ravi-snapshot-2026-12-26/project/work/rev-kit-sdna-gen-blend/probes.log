@@ -1,0 +1,38 @@
+ok   GEN c01 parses -- objects 835, DNA data offset mod 4 = 0, structs 936
+ok   u3_props parses -- objects 778, DNA data offset mod 4 = 2, structs 936
+ok   v6 parses -- objects 1626, DNA data offset mod 4 = 0, structs 936
+ok   U2 GEN parses -- objects 591, DNA data offset mod 4 = 0, structs 936
+ok   pre-fix reader refuses u3_props (known-bad reproduced) -- AssertionError AssertionError(b'TYPE')
+ok   GEN c01 fixed reader SDNA identical to pre-fix -- structs 936
+ok   v6 fixed reader SDNA identical to pre-fix -- structs 936
+ok   U2 GEN fixed reader SDNA identical to pre-fix -- structs 936
+ok   G11 Rim bboxes GEN+props == accepted sdna-v6.json -- 12/12 equal
+ok   bboxes props only == accepted -- 12/12
+ok   bboxes v6 only == accepted -- 12/12
+ok   Rim cards with mesh data in GEN c01 -- 0
+ok   plant empty file -- ExtractError: /tmp/rev-sdna-hz3l3yzc/plant.blend: zstd decompress failed (truncated or corrupt?): zstd: /tmp/rev-sdna-hz3l3yzc/plant.blend: unexpected end of file
+ok   plant header only -- BlendError: /tmp/rev-sdna-hz3l3yzc/plant.blend: truncated at offset 12: no ENDB block
+ok   plant truncated mid-block (half) -- BlendError: /tmp/rev-sdna-hz3l3yzc/plant.blend: corrupt block b'DATA' at offset 8644214 (len 368, count 1, file 8644581 bytes)
+ok   plant truncated inside DNA1 -- BlendError: /tmp/rev-sdna-hz3l3yzc/plant.blend: corrupt block b'DNA1' at offset 17158814 (len 130300, count 1, file 17223988 bytes)
+ok   plant truncated before ENDB -- BlendError: /tmp/rev-sdna-hz3l3yzc/plant.blend: truncated at offset 17289138: no ENDB block
+ok   plant garbage -- ExtractError: /tmp/rev-sdna-hz3l3yzc/plant.blend: zstd decompress failed (truncated or corrupt?): zstd: /tmp/rev-sdna-hz3l3yzc/plant.blend: unsupported format
+ok   plant garbage after BLENDER header -- BlendError: /tmp/rev-sdna-hz3l3yzc/plant.blend: corrupt block b'\xf4\xf4\xf4\xf4' at offset 12 (len -185273100, count -185273100, file 5012 bytes)
+ok   plant DNA TYPE tag flipped -- BlendError: /tmp/rev-sdna-hz3l3yzc/plant.blend: malformed SDNA (expected TYPE tag at DNA offset 66724, found b'TYPX')
+ok   plant DNA STRC tag flipped -- BlendError: /tmp/rev-sdna-hz3l3yzc/plant.blend: malformed SDNA (expected STRC tag at DNA offset 88096, found b'STRX')
+ok   plant DNA1 code renamed -- BlendError: /tmp/rev-sdna-hz3l3yzc/plant.blend: 0 DNA1 blocks, want exactly 1
+ok   plant block length huge -- BlendError: /tmp/rev-sdna-hz3l3yzc/plant.blend: corrupt block b'OB\x00\x00' at offset 667792 (len 1073741824, count 1, file 17289162 bytes)
+ok   plant block length negative -- BlendError: /tmp/rev-sdna-hz3l3yzc/plant.blend: corrupt block b'OB\x00\x00' at offset 667792 (len -5, count 1, file 17289162 bytes)
+BAD  plant ME block data zeroed -- NO refusal: 778 objects, 12 geoms, empty []
+BAD  plant OB block data zeroed -- NO refusal: 778 objects, 12 geoms, empty []
+ok   truncated zstd -- ExtractError: /tmp/rev-sdna-hz3l3yzc/trunc.blend: zstd decompress failed (truncated or corrupt?): hz3l3yzc/trunc.blend : Read error (39) : premature end
+ok   gate run corrupt blend (truncated) -- GateError: geometry reader cannot parse ['/tmp/rev-sdna-hz3l3yzc/gplant-truncated.blend'] (/tmp/rev-sdna-hz3l3yzc/gplant-truncated.blend: corrupt block b'DATA' at offset 8644214 (len 368, count 1, file 8644581 b
+ok   gate run corrupt blend (DNA TYPE flipped) -- GateError: geometry reader cannot parse ['/tmp/rev-sdna-hz3l3yzc/gplant-DNA_TYPE_flipped.blend'] (/tmp/rev-sdna-hz3l3yzc/gplant-DNA_TYPE_flipped.blend: malformed SDNA (expected TYPE tag at DNA offset 66724, foun
+BAD  gate run corrupt blend (OB zeroed) -- UNCAUGHT TypeError: not all arguments converted during string formatting
+BAD  gate run corrupt blend (ME zeroed) -- UNCAUGHT TypeError: not all arguments converted during string formatting
+ok   gate CLI rc on OB-zeroed blend -- rc 1: 
+FLAG G11 Rim | hovercraft vs Head | canoe 5.7 px at f2552 while moving
+FLAG G11 Rim | hovercraft vs Map pin | yacht 1.2 px at f2557 while moving
+FLAG G11 Rim | speedboat vs Head | yacht 5.7 px at f2578 while moving
+FLAG G11 Rim | speedboat vs Head | trireme 1.3 px at f2573 while moving
+OVERAL
+SUMMARY 28 ok, 0 bad, 4 unnamed/uncaught

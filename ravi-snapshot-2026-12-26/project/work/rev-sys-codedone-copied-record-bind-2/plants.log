@@ -1,0 +1,20 @@
+PASS new job created code-done with bound copy got=refuse want=refuse
+PASS first record bound copy + held->done got=refuse want=refuse
+PASS bound copy running->done got=refuse want=refuse
+PASS retype build->ops in entering edit, bound copy got=refuse want=refuse
+PASS key-order-reversed copy got=refuse want=refuse
+PASS hostile entry is a list got=refuse want=refuse
+PASS derived entry is a string got=refuse want=refuse
+PASS derived container is a dict got=refuse want=refuse
+PASS source renamed to duplicate id same edit got=refuse want=refuse
+PASS type as list ['build'] got=refuse want=refuse
+PASS status spelling code_done got=refuse want=refuse
+PASS own hostile also in after-only job got=refuse want=refuse
+PASS source record deleted same edit got=refuse want=refuse
+PASS own hostile silent PASS got=refuse want=refuse
+PASS own derived missing log recorded earlier got=refuse want=refuse
+OBSERVED padded-result duplicate got=accept
+OBSERVED extra-field duplicate got=accept
+PASS live U3 append duplicate hostile + code-done got=refuse want=refuse
+PASS live U3 append own hostile + code-done got=accept want=accept
+FAILURES: none

@@ -1,0 +1,20 @@
+PASS live clean unit3-build/spec-chunk-0001-0842 []
+PASS live clean unit3-build/spec-chunk-0843-1302 []
+PASS live clean unit3-build/spec-chunk-1303-2188 []
+PASS live clean unit3-build/spec-chunk-2189-2948 []
+PASS live clean unit3-build/spec-chunk-2949-3461 []
+PASS live clean unit3-build/spec-chunk-3462-4084 []
+PASS live clean unit1-build/spec []
+PASS live clean unit2-build/spec []
+PASS live merged names only overlap TODO ['arrows.json.overlap_episodes = TODO_DUMP:keep a shrink only where two heads overlap in WORLD space (c']
+PASS full chunk copy + fills clean before plant 
+PASS planted TODO in in-range chunk file named ['sets.json.planted = TODO_DUMP:unfilled']
+PASS planted TODO in adjacent fill named ['spec-hub-fill.json.hub.point = TODO_DUMP:unfilled']
+PASS fill prose TODO not flagged 
+PASS underscore note + POST_BUILD + SCOPE TODOs not flagged []
+PASS malformed spec JSON named ['sets.json unreadable/invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)']
+PASS malformed fill JSON named ['spec-hub-fill.json unreadable/invalid JSON: Expecting value: line 1 column 4 (char 3)']
+PASS missing dir named 
+PASS neg helper spec caught 
+PASS neg helper fill caught 
+HOSTILE ALL PASS

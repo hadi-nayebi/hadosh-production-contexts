@@ -1,0 +1,16 @@
+cpulock: normal waited 10.7s
+PASS exactly one entry
+PASS suite/cwd/argv
+PASS argv exists at cwd
+PASS timeout exact int 120
+PASS tier report not film
+PASS CHECKS names == TIERS keys, 77 each
+PASS no duplicate names
+PASS file not in EXCLUDED
+PASS live discovery clean
+PASS entry removal names ops/test_long_job_split.py
+PASS EXCLUDED substitute would silence (shortcut exists, not taken)
+PASS film tier value differs from live tier
+PASS CI-TIERS.md one report row
+PASS before.log sole FAIL T12 naming file
+ALL PASS

@@ -1,0 +1,209 @@
+CI REFUSED: unknown argument '--bogus'
+Usage
+  python3 kit/ci.py [--suite kit,ops] [--tier film|report] [--serial|--parallel]
+  python3 kit/ci.py --list          list checks
+  python3 kit/ci.py --require       exit 0 only if ci-last.json kit suite is PASS and fresh
+  python3 kit/ci.py --help          this text
+Unknown options are refused by name (exit 2); no run starts.
+CI REFUSED: unknown argument '--teir'
+Usage
+  python3 kit/ci.py [--suite kit,ops] [--tier film|report] [--serial|--parallel]
+  python3 kit/ci.py --list          list checks
+  python3 kit/ci.py --require       exit 0 only if ci-last.json kit suite is PASS and fresh
+  python3 kit/ci.py --help          this text
+Unknown options are refused by name (exit 2); no run starts.
+CI REFUSED: unknown argument '--require-x'
+Usage
+  python3 kit/ci.py [--suite kit,ops] [--tier film|report] [--serial|--parallel]
+  python3 kit/ci.py --list          list checks
+  python3 kit/ci.py --require       exit 0 only if ci-last.json kit suite is PASS and fresh
+  python3 kit/ci.py --help          this text
+Unknown options are refused by name (exit 2); no run starts.
+CI REFUSED: unknown argument '-x'
+Usage
+  python3 kit/ci.py [--suite kit,ops] [--tier film|report] [--serial|--parallel]
+  python3 kit/ci.py --list          list checks
+  python3 kit/ci.py --require       exit 0 only if ci-last.json kit suite is PASS and fresh
+  python3 kit/ci.py --help          this text
+Unknown options are refused by name (exit 2); no run starts.
+CI REFUSED: unknown argument '--'
+Usage
+  python3 kit/ci.py [--suite kit,ops] [--tier film|report] [--serial|--parallel]
+  python3 kit/ci.py --list          list checks
+  python3 kit/ci.py --require       exit 0 only if ci-last.json kit suite is PASS and fresh
+  python3 kit/ci.py --help          this text
+Unknown options are refused by name (exit 2); no run starts.
+CI REFUSED: unknown argument 'film'
+Usage
+  python3 kit/ci.py [--suite kit,ops] [--tier film|report] [--serial|--parallel]
+  python3 kit/ci.py --list          list checks
+  python3 kit/ci.py --require       exit 0 only if ci-last.json kit suite is PASS and fresh
+  python3 kit/ci.py --help          this text
+Unknown options are refused by name (exit 2); no run starts.
+CI REFUSED: --suite needs a value (got '')
+CI REFUSED: --tier needs a value (got '')
+CI REFUSED: --suite needs a value (got '')
+CI REFUSED: --suite needs a value (got '--tier')
+CI REFUSED: unknown suite 'bogus' (known: kit, ops)
+CI REFUSED: unknown suite 'bogus' (known: kit, ops)
+CI REFUSED: unknown suite '' (known: kit, ops)
+CI REFUSED: unknown suite '' (known: kit, ops)
+CI REFUSED: no checks in tier 'bogus'
+CI REFUSED: --tier needs a value (got '')
+CI REFUSED: --parallel contradicts/duplicates the earlier --serial
+CI REFUSED: --serial contradicts/duplicates the earlier --serial
+CI REFUSED: duplicate option --suite
+CI REFUSED: duplicate option --list
+CI REFUSED: --list takes no other option (got --require)
+CI REFUSED: --require takes no other option (got --serial)
+CI REFUSED: --list takes no other option (got --tier)
+CI REFUSED: unknown argument '--list=x'
+Usage
+  python3 kit/ci.py [--suite kit,ops] [--tier film|report] [--serial|--parallel]
+  python3 kit/ci.py --list          list checks
+  python3 kit/ci.py --require       exit 0 only if ci-last.json kit suite is PASS and fresh
+  python3 kit/ci.py --help          this text
+Unknown options are refused by name (exit 2); no run starts.
+CI REFUSED: unknown argument '--help=x'
+Usage
+  python3 kit/ci.py [--suite kit,ops] [--tier film|report] [--serial|--parallel]
+  python3 kit/ci.py --list          list checks
+  python3 kit/ci.py --require       exit 0 only if ci-last.json kit suite is PASS and fresh
+  python3 kit/ci.py --help          this text
+Unknown options are refused by name (exit 2); no run starts.
+CI REFUSED: unknown argument '-h=x'
+Usage
+  python3 kit/ci.py [--suite kit,ops] [--tier film|report] [--serial|--parallel]
+  python3 kit/ci.py --list          list checks
+  python3 kit/ci.py --require       exit 0 only if ci-last.json kit suite is PASS and fresh
+  python3 kit/ci.py --help          this text
+Unknown options are refused by name (exit 2); no run starts.
+CI REFUSED: --suite needs a value (got '-kit')
+CI REFUSED: duplicate option --tier
+Usage
+  python3 kit/ci.py [--suite kit,ops] [--tier film|report] [--serial|--parallel]
+  python3 kit/ci.py --list          list checks
+  python3 kit/ci.py --require       exit 0 only if ci-last.json kit suite is PASS and fresh
+  python3 kit/ci.py --help          this text
+Unknown options are refused by name (exit 2); no run starts.
+PASS ['--help'] want 0 got 0
+Usage
+  python3 kit/ci.py [--suite kit,ops] [--tier film|report] [--serial|--parallel]
+  python3 kit/ci.py --list          list checks
+  python3 kit/ci.py --require       exit 0 only if ci-last.json kit suite is PASS and fresh
+  python3 kit/ci.py --help          this text
+Unknown options are refused by name (exit 2); no run starts.
+PASS ['-h'] want 0 got 0
+Usage
+  python3 kit/ci.py [--suite kit,ops] [--tier film|report] [--serial|--parallel]
+  python3 kit/ci.py --list          list checks
+  python3 kit/ci.py --require       exit 0 only if ci-last.json kit suite is PASS and fresh
+  python3 kit/ci.py --help          this text
+Unknown options are refused by name (exit 2); no run starts.
+PASS ['--help', '--bogus'] want 0 got 0
+PASS ['--bogus', '--help'] want 2 got 2
+PASS ['--teir', 'film'] want 2 got 2
+PASS ['--require-x'] want 2 got 2
+PASS ['-x'] want 2 got 2
+PASS ['--'] want 2 got 2
+PASS ['film'] want 2 got 2
+PASS ['--suite'] want 2 got 2
+PASS ['--tier'] want 2 got 2
+PASS ['--suite='] want 2 got 2
+PASS ['--suite', '--tier', 'film'] want 2 got 2
+PASS ['--suite', 'bogus'] want 2 got 2
+PASS ['--suite', 'kit,bogus'] want 2 got 2
+PASS ['--suite', 'kit,'] want 2 got 2
+PASS ['--suite', ',kit'] want 2 got 2
+PASS ['--tier', 'bogus'] want 2 got 2
+PASS ['--tier='] want 2 got 2
+PASS ['--serial', '--parallel'] want 2 got 2
+PASS ['--serial', '--serial'] want 2 got 2
+PASS ['--suite', 'kit', '--suite', 'ops'] want 2 got 2
+PASS ['--list', '--list'] want 2 got 2
+PASS ['--list', '--require'] want 2 got 2
+PASS ['--require', '--serial'] want 2 got 2
+PASS ['--list', '--tier', 'film'] want 2 got 2
+PASS ['--list=x'] want 2 got 2
+PASS ['--help=x'] want 2 got 2
+PASS ['-h=x'] want 2 got 2
+PASS ['--suite', '-kit'] want 2 got 2
+PASS ['--tier', 'film', '--tier', 'report'] want 2 got 2
+kit build-checks /usr/bin/python3 kit/selftest_checks.py
+kit builder-verify /usr/bin/python3 kit/selftest_builder_verify.py
+kit builder-dryrun /usr/bin/python3 kit/dryrun_build.py --ci
+kit builder-preflight /usr/bin/python3 kit/preflight_build.py --ci
+kit encode-splice /usr/bin/python3 kit/selftest_encode_splice.py
+kit eval-state-plain /usr/bin/python3 kit/selftest_eval_state_plain.py
+kit grid-asset-pure /usr/bin/python3 kit/selftest_grid_asset.py
+kit overlap-stable /usr/bin/python3 kit/selftest_overlap_stable.py
+kit sparse-keys /usr/bin/python3 kit/selftest_sparse_keys.py
+kit loudness /home/hatch/workspace/tools/audioenv/bin/python3 kit/selftest_loudness.py
+kit audio /home/hatch/workspace/tools/audioenv/bin/python3 kit/audio.py
+kit fades /usr/bin/python3 kit/selftest_fades.py
+kit leader-fade /usr/bin/python3 kit/selftest_leader_fade.py
+kit drawn-opacity /usr/bin/python3 kit/test_drawn_opacity.py
+kit u2-check-fades /usr/bin/python3 unit2-build/check_fades.py --selftest
+kit presence /usr/bin/python3 kit/selftest_presence.py --old-dir kit/selftest_fixtures/pre-presence
+kit compare-gen /usr/bin/python3 unit1-build/selftest_compare_gen.py /home/hatch/workspace/projects/section-zero-blender/work/ci-scratch/compare-24654
+kit set-expose-compare /usr/bin/python3 unit1-build/test_set_expose_compare.py
+kit gate-motion-audit /usr/bin/python3 tests/test_motion_audit.py
+kit u2-export-fades /usr/bin/python3 unit2-build/export_fades_input.py --selftest
+kit u2-check-dump /usr/bin/python3 unit2-build/check_dump.py --selftest
+kit u2-look-auto /usr/bin/python3 unit2-build/test_look_auto.py
+kit u2-set-link /usr/bin/python3 unit2-build/check_set_link.py --selftest
+kit u2-preview /usr/bin/python3 unit2-build/preview/selftest_preview.py
+kit u2-cam-rig /usr/bin/python3 unit2-build/check_cam_rig.py --selftest
+kit arrow-logic /usr/bin/python3 kit/test_arrow_logic.py
+kit arrow-layer /usr/bin/python3 kit/test_arrow_layer.py
+kit staging-imports /usr/bin/python3 kit/test_staging_imports.py
+kit draft-selftest /usr/bin/python3 draft/selftest_draft.py
+kit chunk-stills /usr/bin/python3 draft/test_chunk_stills.py
+ops drift /usr/bin/python3 test_drift.py
+ops redo-chain /usr/bin/python3 test_redo_chain.py
+ops constraint /usr/bin/python3 test_constraint.py
+ops rules-0155 /usr/bin/python3 test_rules_0155.py
+ops method-panel /usr/bin/python3 test_method_panel.py
+ops focus /usr/bin/python3 test_focus.py
+ops strip-counter /usr/bin/python3 test_strip_counter.py
+ops headline-watchable /usr/bin/python3 test_headline_watchable.py
+ops verdict-per-job /usr/bin/python3 test_verdict_per_job.py
+ops roles /usr/bin/python3 roles/test_roles.py
+ops roles-fix /usr/bin/python3 roles/test_roles_fix.py
+ops verdict-rereview /usr/bin/python3 test_verdict_rereview.py
+ops dash-problem-stale /usr/bin/python3 test_dash_problem_stale.py
+ops rework-gate /usr/bin/python3 test_rework_gate.py
+ops throughput-first-round /usr/bin/python3 test_throughput_first_round.py
+ops ready-count /usr/bin/python3 test_ready_count.py
+ops dailies-trigger /usr/bin/python3 test_dailies_trigger.py
+ops dashboard-atomic-png /usr/bin/python3 test_dashboard_atomic_png.py
+ops known-bad-shapes /usr/bin/python3 test_known_bad_shapes.py
+ops render-policy /usr/bin/python3 test_render_policy.py
+ops throughput /usr/bin/python3 test_throughput.py
+ops lanes /usr/bin/python3 roles/test_lanes.py
+ops skill-render-policy /usr/bin/python3 test_skill_render_policy.py
+ops debt-duplicate /usr/bin/python3 test_debt_duplicate.py
+ops claim-dims /usr/bin/python3 test_claim_dims.py
+kit ci-tiers /usr/bin/python3 kit/test_ci_tiers.py
+kit ci-snapshot /usr/bin/python3 kit/test_ci_snapshot.py
+kit cpu-lock /usr/bin/python3 kit/test_cpulock.py
+kit ci-render-detect /usr/bin/python3 kit/test_ci_render_detect.py
+kit chunk-scope /usr/bin/python3 kit/test_chunk_scope.py
+kit selftest-info /usr/bin/python3 kit/test_selftest_info.py
+kit spec-eval-delta /usr/bin/python3 kit/test_spec_eval_delta.py
+PASS ['--list'] want 0 got 0
+CI GATE OK: fresh
+PASS ['--require'] want 0 got 0
+CI PASS 0/0 wall 0.0s
+GATE OK (film tier): fresh
+PASS ['--suite=kit'] want run got run
+CI PASS 0/0 wall 0.0s
+GATE OK (film tier): fresh
+PASS ['--suite', 'kit,ops', '--tier=report', '--parallel'] want run got run
+CI PASS 0/0 wall 0.0s
+GATE OK (film tier): fresh
+PASS [] want run got run
+CI PASS 0/0 wall 0.0s
+GATE OK (film tier): fresh
+PASS ['--serial'] want run got run
+FAILURES none 37/37

@@ -1,0 +1,10 @@
+PASS live layers derived from main() include L6d_camera_children, no duplicates
+     derived: ['L0_render', 'L1_sets', 'L2_assets', 'L3_desk_words', 'L2c_arrows', 'L4_anim', 'L4b_hide', 'L5_look', 'L5b_fades', 'L6_camera', 'L6b_rigs', 'L6d_camera_children', 'L6c_grid', 'L7_sound']
+PASS mutant main without L7_sound call refused by name
+BUILD CI (information only, does not block) False no ci-last.json - run: python3 kit/ci.py --tier film
+BUILD SELFTEST checks (information only, does not block) FAIL 1/3 ['camera rig vs reference', 'owner resolution']
+BUILD OK
+PASS mutant new layer L9_probe derived + stubbed, selftest FAIL still proceeds
+PASS mutant helper L2c_link_arrow_materials in main refused by name
+PASS no main() refused by name
+PROBE PASS 5/5

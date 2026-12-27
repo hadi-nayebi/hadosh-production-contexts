@@ -1,0 +1,4 @@
+superseded rc 1 [' - worker_ops:224 superseded 05:43 sentence']
+wrap-ci rc 1 [' - worker_ops:224 tells workers to wrap kit/ci.py']
+lock-jobsdb rc 1 [' - worker_ops:224 tells workers to lock jobsdb']
+blender-cpulock rc 1 [' - worker_ops:224 puts Blender under cpulock']

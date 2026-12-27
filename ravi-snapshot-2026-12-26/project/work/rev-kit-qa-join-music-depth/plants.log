@@ -1,0 +1,10 @@
+sr np.int64 ('music_join', 'fail', 'join_music refused: sr is not a finite number: 1000')
+sr string ('music_join', 'fail', "join_music refused: sr is not a finite number: '1000'")
+complex bed ('music_join', 'fail', 'join_music refused: bed dtype complex128 is not float samples')
+float16 bed ('music_join', 'pass', 'join 4.00 s: min bed -45.0 dB; 0.0 s below -55 dB under voice; 0.0 s below -65 dB near-silence')
+bed (n,1) ('music_join', 'pass', 'join 4.00 s: min bed -45.0 dB; 0.0 s below -55 dB under voice; 0.0 s below -65 dB near-silence')
+join huge 1e308 RAISED OverflowError cannot convert float infinity to integer
+sr huge 1e308 RAISED OverflowError cannot convert float infinity to integer
+depth_step 0.15 near-sil 0.45s ('music_join', 'pass', 'join 4.00 s: min bed -54.9 dB; 0.0 s below -55 dB under voice; 0.3 s below -65 dB near-silence')
+antiphase stereo loud ('music_join', 'fail', 'join 4.00 s: min bed -240.0 dB; 8.0 s below -55 dB under voice; 8.0 s below -65 dB near-silence')
+bed list of lists stereo ('music_join', 'pass', 'join 4.00 s: min bed -45.0 dB; 0.0 s below -55 dB under voice; 0.0 s below -65 dB near-silence')

@@ -1,0 +1,29 @@
+PASS verdict FAIL 32/35 FAIL 32/35
+PASS wall/queue/serial wall 726.6 queue 0.0 serial False
+PASS kit unchanged during run 
+PASS snapshot counts 
+PASS exactly 3 film fails ['arrow-logic', 'builder-preflight', 'u2-cam-rig']
+PASS no NOT RUN / rc125 [('FAIL', 1), ('PASS', 0)]
+PASS fail times {'arrow-logic': 583.8, 'builder-preflight': 588.9, 'u2-cam-rig': 6.0}
+PASS failures.log header verdict FAIL passed 32 / 35 wall 726.6 serial False queue_s 0.0 lock_waited_behind None lock_budget_left 1800.0 kit_changed_during_run []
+PASS failures.log rows == ci-last extraction 
+PASS arrow-logic cause 
+PASS preflight cause 
+PASS u2-cam-rig cause 
+PASS list.log 83 checks 83
+PASS report line 48 names 48
+PASS film+report = listed, disjoint 
+PASS gate refused names 3 
+PASS require RC 1 refused by name 
+PASS arrow owner scheduled, dep done scheduled dep done
+PASS preflight owner scheduled est60, dep done 
+PASS cam-rig owner filed depends LOCK-U3 
+PASS report-run filed depends LOCK-U3 
+INFO open jobs mentioning arrow_seat shaft_d ['KIT-PREFLIGHT-ARROW-GRAPH', 'KIT-ARROW-SEAT-RECORD-SYNC']
+INFO open jobs mentioning cam-rig proof ['U2-CAM-RIG-PROOF-REFRESH', 'REV-OPS-CI-FILM-RUN']
+INFO open jobs mentioning report run ['OPS-CI-REPORT-RUN', 'REV-OPS-CI-FILM-RUN']
+INFO created 08:10-08:29: ['OPS-CI-REPORT-RUN', 'REV-OPS-CI-FILM-RUN', 'REV-SYS-FIX-TURN-LEGACY-VERDICT', 'REV-SYS-FIX-TURN-LEGACY-VERDICT-2', 'REV-U3-COMPARE-HARDEN', 'REV-U4-STORY-ORDER-AUDIT', 'SYS-FIX-TURN-LEGACY-VERDICT-2', 'SYS-RULE1-GAP-REFIRE', 'SYS-UNSEEN-SPELLINGS-GAP', 'U2-CAM-RIG-PROOF-REFRESH', 'U3-COMPARE-HARDEN-2', 'U4-STORY-ORDER-AUDIT']
+PASS no per-report-check duplicate filings 
+PASS OPS-CI-FILM-RUN code-done 
+PASS review covers it 
+PROBE PASS []

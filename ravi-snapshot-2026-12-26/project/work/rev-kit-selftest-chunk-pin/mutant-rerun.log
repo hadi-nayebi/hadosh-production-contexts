@@ -1,0 +1,80 @@
+cpulock: normal waited 33.4s
+PASS chunk pin: c01 with no chunk pin records on the unit pin
+PASS chunk pin: c02 with no chunk pin records on the unit pin
+PASS chunk pin: valid chunk pin wins over the unit pin (record bound to the chunk pin bytes)
+PASS chunk pin: sibling chunk without a chunk pin still records on the unit pin
+PASS chunk pin: chunk pin alone (no unit pin) admits its chunk
+PASS chunk pin: sibling with no pin anywhere refuses by name
+PASS chunk pin known-bad no inputs_sha256: refused by name, no fallback to the unit pin, no PASS written
+PASS chunk pin known-bad symlink to the unit pin: refused by name, no fallback to the unit pin, no PASS written
+PASS chunk pin known-bad broken symlink: refused by name, no fallback to the unit pin, no PASS written
+PASS chunk pin known-bad directory: refused by name, no fallback to the unit pin, no PASS written
+PASS chunk pin known-bad fifo: refused by name, no fallback to the unit pin, no PASS written
+PASS chunk pin malformed list pin: refused by name, no crash, no fallback
+PASS chunk pin malformed string pin: refused by name, no crash, no fallback
+PASS chunk pin malformed number pin: refused by name, no crash, no fallback
+PASS chunk pin malformed null pin: refused by name, no crash, no fallback
+PASS chunk pin malformed bool pin: refused by name, no crash, no fallback
+PASS chunk pin malformed empty dict: refused by name, no crash, no fallback
+PASS chunk pin malformed garbage json: refused by name, no crash, no fallback
+PASS chunk pin malformed empty file: refused by name, no crash, no fallback
+PASS chunk pin malformed unhashable-ish values: refused by name, no crash, no fallback
+PASS chunk pin malformed inputs list: refused by name, no crash, no fallback
+PASS chunk pin malformed wrong unit: refused by name, no crash, no fallback
+PASS chunk pin malformed gen==ref: refused by name, no crash, no fallback
+PASS chunk pin: read_pin returns the chunk pin and its byte SHA
+PASS chunk pin: no-chunk read_pin call unchanged (unit pin)
+honest: 25/25 pass; failures: none
+PASS chunk pin: c01 with no chunk pin records on the unit pin
+PASS chunk pin: c02 with no chunk pin records on the unit pin
+FAIL chunk pin: valid chunk pin wins over the unit pin (record bound to the chunk pin bytes)  (0, '')
+PASS chunk pin: sibling chunk without a chunk pin still records on the unit pin
+FAIL chunk pin: chunk pin alone (no unit pin) admits its chunk  (4, 'FILM CHECK RECORD REFUSED (u9 c02 every-frame-compare): no compare pin /tmp/chunk-pin-mutant-wtaeoy2v/chunk-pin-tmp-0xwotl3_/deliver-t6ijhys7/projects/sz/draft/u9/compare.json (whoever writes the unit GEN compare writes its pin)\n')
+PASS chunk pin: sibling with no pin anywhere refuses by name
+FAIL chunk pin known-bad no inputs_sha256: refused by name, no fallback to the unit pin, no PASS written  (0, '')
+FAIL chunk pin known-bad symlink to the unit pin: refused by name, no fallback to the unit pin, no PASS written  (0, '')
+FAIL chunk pin known-bad broken symlink: refused by name, no fallback to the unit pin, no PASS written  (0, '')
+FAIL chunk pin known-bad directory: refused by name, no fallback to the unit pin, no PASS written  (0, '')
+FAIL chunk pin known-bad fifo: refused by name, no fallback to the unit pin, no PASS written  (0, '')
+FAIL chunk pin malformed list pin: refused by name, no crash, no fallback
+FAIL chunk pin malformed string pin: refused by name, no crash, no fallback
+FAIL chunk pin malformed number pin: refused by name, no crash, no fallback
+FAIL chunk pin malformed null pin: refused by name, no crash, no fallback
+FAIL chunk pin malformed bool pin: refused by name, no crash, no fallback
+FAIL chunk pin malformed empty dict: refused by name, no crash, no fallback
+FAIL chunk pin malformed garbage json: refused by name, no crash, no fallback
+FAIL chunk pin malformed empty file: refused by name, no crash, no fallback
+FAIL chunk pin malformed unhashable-ish values: refused by name, no crash, no fallback
+FAIL chunk pin malformed inputs list: refused by name, no crash, no fallback
+FAIL chunk pin malformed wrong unit: refused by name, no crash, no fallback
+FAIL chunk pin malformed gen==ref: refused by name, no crash, no fallback
+FAIL chunk pin: read_pin returns the chunk pin and its byte SHA
+PASS chunk pin: no-chunk read_pin call unchanged (unit pin)
+mutant ignores chunk pin: 5/25 pass; failures: ['chunk pin: valid chunk pin wins over the unit pin (record bound to the chunk pin bytes)', 'chunk pin: chunk pin alone (no unit pin) admits its chunk', 'chunk pin known-bad no inputs_sha256: refused by name, no fallback to the unit pin, no PASS written', 'chunk pin known-bad symlink to the unit pin: refused by name, no fallback to the unit pin, no PASS written', 'chunk pin known-bad broken symlink: refused by name, no fallback to the unit pin, no PASS written', 'chunk pin known-bad directory: refused by name, no fallback to the unit pin, no PASS written', 'chunk pin known-bad fifo: refused by name, no fallback to the unit pin, no PASS written', 'chunk pin malformed list pin: refused by name, no crash, no fallback', 'chunk pin malformed string pin: refused by name, no crash, no fallback', 'chunk pin malformed number pin: refused by name, no crash, no fallback', 'chunk pin malformed null pin: refused by name, no crash, no fallback', 'chunk pin malformed bool pin: refused by name, no crash, no fallback', 'chunk pin malformed empty dict: refused by name, no crash, no fallback', 'chunk pin malformed garbage json: refused by name, no crash, no fallback', 'chunk pin malformed empty file: refused by name, no crash, no fallback', 'chunk pin malformed unhashable-ish values: refused by name, no crash, no fallback', 'chunk pin malformed inputs list: refused by name, no crash, no fallback', 'chunk pin malformed wrong unit: refused by name, no crash, no fallback', 'chunk pin malformed gen==ref: refused by name, no crash, no fallback', 'chunk pin: read_pin returns the chunk pin and its byte SHA']
+PASS chunk pin: c01 with no chunk pin records on the unit pin
+PASS chunk pin: c02 with no chunk pin records on the unit pin
+PASS chunk pin: valid chunk pin wins over the unit pin (record bound to the chunk pin bytes)
+PASS chunk pin: sibling chunk without a chunk pin still records on the unit pin
+PASS chunk pin: chunk pin alone (no unit pin) admits its chunk
+PASS chunk pin: sibling with no pin anywhere refuses by name
+PASS chunk pin known-bad no inputs_sha256: refused by name, no fallback to the unit pin, no PASS written
+FAIL chunk pin known-bad symlink to the unit pin: refused by name, no fallback to the unit pin, no PASS written  (0, '')
+FAIL chunk pin known-bad broken symlink: refused by name, no fallback to the unit pin, no PASS written  (0, '')
+FAIL chunk pin known-bad directory: refused by name, no fallback to the unit pin, no PASS written  (0, '')
+FAIL chunk pin known-bad fifo: refused by name, no fallback to the unit pin, no PASS written  (0, '')
+PASS chunk pin malformed list pin: refused by name, no crash, no fallback
+PASS chunk pin malformed string pin: refused by name, no crash, no fallback
+PASS chunk pin malformed number pin: refused by name, no crash, no fallback
+PASS chunk pin malformed null pin: refused by name, no crash, no fallback
+PASS chunk pin malformed bool pin: refused by name, no crash, no fallback
+PASS chunk pin malformed empty dict: refused by name, no crash, no fallback
+PASS chunk pin malformed garbage json: refused by name, no crash, no fallback
+PASS chunk pin malformed empty file: refused by name, no crash, no fallback
+PASS chunk pin malformed unhashable-ish values: refused by name, no crash, no fallback
+PASS chunk pin malformed inputs list: refused by name, no crash, no fallback
+PASS chunk pin malformed wrong unit: refused by name, no crash, no fallback
+PASS chunk pin malformed gen==ref: refused by name, no crash, no fallback
+PASS chunk pin: read_pin returns the chunk pin and its byte SHA
+PASS chunk pin: no-chunk read_pin call unchanged (unit pin)
+mutant falls back on invalid chunk pin: 21/25 pass; failures: ['chunk pin known-bad symlink to the unit pin: refused by name, no fallback to the unit pin, no PASS written', 'chunk pin known-bad broken symlink: refused by name, no fallback to the unit pin, no PASS written', 'chunk pin known-bad directory: refused by name, no fallback to the unit pin, no PASS written', 'chunk pin known-bad fifo: refused by name, no fallback to the unit pin, no PASS written']
+MUTANT PROBE PASS

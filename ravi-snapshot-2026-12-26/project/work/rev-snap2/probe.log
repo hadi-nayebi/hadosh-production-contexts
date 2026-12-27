@@ -1,0 +1,46 @@
+PASS copy: >2MB text in consumer dir copied (not link)
+PASS copy: >2MB text outside consumer dirs linked (stated boundary)
+PASS copy: binary linked
+PASS copy: work/ skipped dir is a link to live
+PASS home: ~/workspace/projects/p resolves into snapshot
+PASS home: ~/workspace/goals/g/ops resolves into snapshot
+PASS home: tools/Blender path still reachable
+PASS home: hooks reachable
+PASS guard refuses: open(w) linked binary :: PermissionError: CI snapshot guard: write to the live tree refused (open): /tmp/revsnap2-iszcbxit/home/workspace/projects/p/data/big.png
+PASS guard refuses: open(a) linked binary :: PermissionError: CI snapshot guard: write to the live tree refused (open): /tmp/revsnap2-iszcbxit/home/workspace/projects/p/data/big.png
+PASS guard refuses: os.open O_WRONLY linked :: PermissionError: CI snapshot guard: write to the live tree refused (open): /tmp/revsnap2-iszcbxit/home/workspace/projects/p/data/big.png
+PASS guard refuses: pathlib write_bytes linked :: PermissionError: CI snapshot guard: write to the live tree refused (open): /tmp/revsnap2-iszcbxit/home/workspace/projects/p/data/big.png
+PASS guard refuses: absolute live path write :: PermissionError: CI snapshot guard: write to the live tree refused (open): /tmp/revsnap2-iszcbxit/home/workspace/projects/p/kit/a.py
+PASS guard refuses: os.remove live via abs :: PermissionError: CI snapshot guard: write to the live tree refused (os.remove): /tmp/revsnap2-iszcbxit/home/workspace/projects/p/kit/a.py
+PASS guard refuses: os.replace onto live :: PermissionError: CI snapshot guard: write to the live tree refused (os.rename): /tmp/revsnap2-iszcbxit/home/workspace/projects/p/kit/a.py
+PASS guard refuses: shutil.copy onto live :: PermissionError: CI snapshot guard: write to the live tree refused (open): /tmp/revsnap2-iszcbxit/home/workspace/projects/p/kit/b.py
+PASS guard refuses: ops jobs.json abs write :: PermissionError: CI snapshot guard: write to the live tree refused (open): /tmp/revsnap2-iszcbxit/home/workspace/goals/g/ops/jobs.json
+PASS guard refuses: subprocess python child write :: PermissionError: CI snapshot guard: write to the live tree refused (open): /tmp/revsnap2-iszcbxit/home/workspace/projects/p/kit/a.py
+PASS guard: linked binary unchanged
+PASS guard: live kit/a.py unchanged
+PASS guard allows: write snapshot copy
+PASS guard allows: write via ~ into snapshot
+PASS guard allows: write live work/
+PASS guard allows: flock render-slot lock
+PASS guard allows: unlink a link to live (dir entry only)
+FAIL guard allows: read live binary :: Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'data/big.png'
+PASS guard allows: write ~/.cache outside roots
+PASS allowed unlink left live binary intact
+PASS INFO not covered: os.mkdir live (rc=0)
+PASS INFO not covered: os.symlink live (rc=0)
+PASS INFO python -I bypasses guard (rc=0)
+PASS rmtree(snapshot) leaves every live file
+PASS prune keeps live-pid snapshot
+PASS prune keeps <4h snapshot
+PASS prune removes old dead
+PASS prune keeps at most 5 eligible (+protected) :: ['2099-0-999990', '2099-1-999991', '2099-2-999992', '2099-3-999993', '20991231-000000-000001-23124', '20991231-000000-000002-999999']
+PASS budget: 3 checks behind held lock all rc 125, total wait ~1 s :: 1.0
+PASS budget: free lock runs check
+PASS mid-run live edit: ~/ and __file__ reads both see frozen GOOD :: ["['GOOD', 'GOOD']"]
+PASS control: without snapshot the BAD live value fails
+PASS real film tier: live-literal refusals
+FAIL planted absolute literal flagged :: {'x': [1, 2]}
+PASS INFO not covered: split literal join escapes ({})
+{"pass": 41, "fail": ["guard allows: read live binary", "planted absolute literal flagged"]}

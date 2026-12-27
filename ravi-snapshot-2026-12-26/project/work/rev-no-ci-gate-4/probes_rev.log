@@ -1,0 +1,22 @@
+PROBE pin-write                                  rc=0 pinned u9: 1 inputs, honest PASS frames [1, 100] -> /home/hatch/workspace/projects/section-zero-blender/work/rev-no-ci-gate-4/tree-_l2qvuqq/draft/u9/compare.json
+pin inputs {'unit9-build/spec/decl.json': '4062edaf750fb8074e7e83e0c9028c94e32468a8b6f1614774328ef045150f93'}
+PROBE honest-df                                  rc=0 FILM CHECK u9 c01 draft-frames: PASS (rc 0)
+PROBE honest-cmp                                 rc=0 FILM CHECK u9 c01 every-frame-compare: PASS (rc 0)
+PROBE honest-deliver                             rc=0 FILM GATE OK (deliver): 1 chunk(s) carry PASS film checks (draft-frames, every-frame-compare); copied to /home/hatch/workspace/projects/section-zero-blender/work/rev-no-ci-gate-4/tree-_l2qvuqq/dest/a.mp4 (sha256 2d711642
+PROBE R1-decl-edited-after-record-deliver        rc=4 DELIVERY REFUSED BY FILM GATE: u9 c01: required film check every-frame-compare is not film_gate own run on this chunk (compare input unit9-build/spec/decl.json edited after it was pinned (sha256 9f7719b4f197.. != pin 406
+PROBE decl-edited-before-record                  rc=4 FILM CHECK RECORD REFUSED (u9 c01 every-frame-compare): compare input unit9-build/spec/decl.json edited after it was pinned (sha256 9f7719b4f197.. != pin 4062edaf750f..): never clear a compare by editing its declarations
+PROBE conditional-unpinned-read                  rc=1 FILM CHECK u9 c01 every-frame-compare: FAIL (rc 1) - compare read unit9-build/spec/extra.json, which is not in the pin inputs_sha256 (an unpinned input can change the verdict)
+PROBE header-no-seal                             rc=4 FILM CHECK RECORD REFUSED (u9 c01 every-frame-compare): GEN dump header gen.json carries no files_sha256/head_sha256 seal (written before KIT-BUILD-NO-CI-GATE-4): re-dump with unit1-build/gen_proof_dump.py
+PROBE partial-redump-no-header                   rc=4 FILM CHECK RECORD REFUSED (u9 c01 every-frame-compare): dump header gen.json unreadable (FileNotFoundError)
+PROBE truncated-data-sealed-header               rc=4 FILM CHECK RECORD REFUSED (u9 c01 every-frame-compare): GEN dump data file gen.mw.f32 is 100 bytes, its shape [100, 1, 12] needs 4800: re-dump
+PROBE UNLISTED-data+files_sha256-handedit        rc=0 FILM CHECK u9 c01 every-frame-compare: PASS (rc 0)
+PROBE UNLISTED-then-deliver                      rc=0 FILM GATE OK (deliver): 1 chunk(s) carry PASS film checks (draft-frames, every-frame-compare); copied to /home/hatch/workspace/projects/section-zero-blender/work/rev-no-ci-gate-4/tree-_l2qvuqq/dest/u.mp4 (sha256 2d711642
+PROBE round3-pin-no-inputs                       rc=4 FILM CHECK RECORD REFUSED (u9 c01 every-frame-compare): compare pin /home/hatch/workspace/projects/section-zero-blender/work/rev-no-ci-gate-4/tree-_l2qvuqq/draft/u9/compare.json has no inputs_sha256 (round-3 format): re-
+PROBE n_fails='MISSING' -> proof n_fails '<missing>' is not the integer 0 (a PASS proof must count its fails)
+PROBE n_fails=True     -> proof n_fails True is not the integer 0 (a PASS proof must count its fails)
+PROBE n_fails=0.0      -> proof n_fails 0.0 is not the integer 0 (a PASS proof must count its fails)
+PROBE n_fails='0'      -> proof n_fails '0' is not the integer 0 (a PASS proof must count its fails)
+PROBE n_fails=1        -> proof n_fails 1 is not the integer 0 (a PASS proof must count its fails)
+PROBE n_fails=0        -> None
+PROBE n_fails=None     -> proof n_fails None is not the integer 0 (a PASS proof must count its fails)
+tree /home/hatch/workspace/projects/section-zero-blender/work/rev-no-ci-gate-4/tree-_l2qvuqq

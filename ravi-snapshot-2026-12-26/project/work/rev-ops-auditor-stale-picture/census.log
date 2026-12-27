@@ -1,0 +1,6 @@
+source 22 judged 2 named_unjudged 20 difference 0 count_outside 0
+lane_rules ['r_wip', 'r_mix']
+ok   G partial refill still MIX ['MIX']
+ok   H wrong-shape live register named ["lane recheck: ValueError('live register wrong shape at /tmp/tmpn54f2dp"]
+ok   I flipping register terminates bounded live_reads 3
+CENSUS PASS []

@@ -1,0 +1,17 @@
+job statuses {'done': 1133, 'superseded': 223, 'held': 56, 'waiting_blender_admission': 1, 'scheduled': 42, 'code-done': 4, 'running': 2}
+worker statuses {'done': 1229, 'running': 5}
+count_outside job-status 0
+count_outside worker-status 0
+live dead_worker_jobs 0
+P1 finished/completed/failed workers: count [] dead 4
+P2 capital Running workers: count [] dead 5
+P3 dup worker running+done: count [] dead 0
+P4 boundary nrun=2 nw=1: count []
+P4 boundary nrun=3 nw=1: count ['Register says 3 jobs running but only 1 workers run.']
+P5 jobs-dict: no crash, count []
+P5 workers-dict: no crash, count []
+P5 worker-list-field: no crash, count ['Register says 3 jobs running but only 0 workers run.']
+P5 worker-int-field: no crash, count ['Register says 3 jobs running but only 0 workers run.']
+P5 reg-none-jobs: CRASH TypeError: 'NoneType' object is not iterable
+P6 duplicated job entry dead worker: count [] dead 2
+P7 ravi-slot + 2 running, 0 workers: count ['Register says 3 jobs running but only 0 workers run.']

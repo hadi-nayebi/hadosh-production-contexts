@@ -1,0 +1,26 @@
+PASS null+reason+rigged: preflight no sets.library problem 
+PASS null+reason+rigged: builder_resolution no sets_collection problem 
+PASS preflight refuses library [] 
+PASS builder_resolution refuses library [] 
+PASS preflight refuses library {} 
+PASS builder_resolution refuses library {} 
+PASS preflight refuses library "x" 
+PASS builder_resolution refuses library "x" 
+PASS preflight refuses library 0 
+PASS builder_resolution refuses library 0 
+PASS preflight refuses library 123 
+PASS builder_resolution refuses library 123 
+PASS preflight refuses reason 123 (unseen) 
+PASS builder_resolution refuses reason 123 (unseen) 
+PASS preflight refuses reason [] (unseen) 
+PASS builder_resolution refuses reason [] (unseen) 
+PASS preflight refuses groups missing 
+PASS builder_resolution refuses groups missing 
+PASS preflight refuses groups [] 
+PASS builder_resolution refuses groups [] 
+PASS preflight refuses null+movers list (unseen) 
+PASS builder_resolution refuses null+movers list (unseen) 
+PASS static_set under no-set named unresolved 
+live sets.library shapes {1: 'dict', 2: 'dict', 3: 'dict', 4: 'dict', 5: 'null'}
+PASS census: U1-4 object, U5 null 
+FAILS []

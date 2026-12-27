@@ -1,0 +1,84 @@
+PASS enum command=missing folder hostile=missing -> refuse by name
+PASS enum command=missing folder hostile=empty -> refuse by name
+PASS enum command=missing folder hostile=NaN -> refuse by name
+PASS enum command=missing folder hostile=valid -> refuse by name
+PASS enum command=placeholder hostile=missing -> refuse by name
+PASS enum command=placeholder hostile=empty -> refuse by name
+PASS enum command=placeholder hostile=NaN -> refuse by name
+PASS enum command=placeholder hostile=valid -> refuse by name
+PASS enum command=elision hostile=missing -> refuse by name
+PASS enum command=elision hostile=empty -> refuse by name
+PASS enum command=elision hostile=NaN -> refuse by name
+PASS enum command=elision hostile=valid -> refuse by name
+PASS enum command=valid hostile=missing -> refuse by name
+PASS enum command=valid hostile=empty -> refuse by name
+PASS enum command=valid hostile=NaN -> refuse by name
+PASS enum command=valid hostile=valid -> accept
+PASS refuse: no record
+PASS refuse: record is list
+PASS refuse: record is string
+PASS refuse: derived is dict
+PASS refuse: derived entry is string
+PASS refuse: command is list
+PASS refuse: cwd is list (unhashable)
+PASS refuse: hostile is dict
+PASS refuse: hostile entry is list
+PASS refuse: derived empty no reason
+PASS refuse: hostile empty no reason
+PASS refuse: log does not exist
+PASS refuse: basis empty (unnamed window)
+PASS refuse: source empty
+PASS accept: derived_none + hostile_na reasons
+PASS refuse: running->done with no record
+PASS accept: running->done with valid record
+PASS accept: legacy code-done edit, record absent
+PASS accept: legacy code-done -> done (Ravi closes reviewed)
+PASS refuse: weakening existing record
+PASS refuse: scheduled->done with no record
+PASS accept: scheduled->done with valid record
+PASS accept: scheduled->done register-only reasons
+PASS refuse: held->done with no record
+PASS accept: held->done with valid record
+PASS accept: held->done register-only reasons
+PASS refuse: waiting_blender_admission->done with no record
+PASS accept: waiting_blender_admission->done with valid record
+PASS accept: waiting_blender_admission->done register-only reasons
+PASS refuse: running->done with no record
+PASS accept: running->done with valid record
+PASS accept: running->done register-only reasons
+PASS refuse: superseded->done with no record
+PASS accept: superseded->done with valid record
+PASS accept: superseded->done register-only reasons
+PASS accept: code-done->done record intact
+PASS accept: legacy code-done->done, no record ever
+PASS accept: done->done record intact
+PASS accept: legacy done->done, no record ever
+PASS refuse: new job created code-done with no record
+PASS accept: new job created code-done register-only reasons
+PASS refuse: new job created done with no record
+PASS accept: new job created done register-only reasons
+PASS refuse weakening: delete record on close
+PASS refuse weakening: delete record while code-done
+PASS refuse weakening: emptier valid record while code-done
+PASS refuse weakening: emptier valid record on close
+PASS refuse weakening: remove one of two derived entries
+PASS refuse weakening: remove duplicate derived entry (multiplicity)
+PASS refuse weakening: remove hostile entry, keep derived
+PASS refuse weakening: edit derived entry in place
+PASS refuse weakening: valid record edited invalid, entries kept
+PASS refuse weakening: delete record while scheduled
+PASS refuse weakening: delete record while done
+PASS refuse weakening: re-type to ops + delete record
+PASS accept strengthening: add derived entry
+PASS accept strengthening: reasons -> real entries
+PASS accept: done job note edit, record untouched
+PASS refuse: scheduled->done re-typed ops, no record
+PASS accept: type=review entering code-done (not this gate)
+PASS accept: type=ops entering code-done (not this gate)
+PASS accept: type=research entering code-done (not this gate)
+PASS accept: type=publish entering code-done (not this gate)
+PASS live register validates
+FAILURES: none
+evidence_rc=0
+ALL PASS
+ALL PASS

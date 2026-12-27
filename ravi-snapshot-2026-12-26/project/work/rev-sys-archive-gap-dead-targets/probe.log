@@ -1,0 +1,16 @@
+PASS done+resolved-no-t admitted 
+PASS scheduled+resolved not dead 
+PASS resolution_problem none for live owner (header overcount shape) 
+PASS whitespace evidence dead 
+PASS code-done owner live 
+PASS held owner live 
+PASS waiting_blender_admission owner live 
+PASS running owner live 
+PASS scheduled owner live 
+PASS int target refused via target_of None 
+PASS underscore/space/case variants merge to 3 [(3, 'worker_build: fail closed', ['WORKER_BUILD fail closed', 'worker build fail-closed', 'worker_build: fail closed'])]
+PASS different-word keys not merged 
+PASS punctuation-only keys form gap (shape) [(3, '!!!', ['!!!'])]
+PASS bad resolved {'by': True, 'evidence': 'x'} dead 
+PASS bad resolved {'by': 'OWNER', 'evidence': 7} dead 
+FAILURES none

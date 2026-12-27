@@ -1,0 +1,30 @@
+cpulock: critical waited 309.4s
+== honest
+PROBE honest-df: ADMIT rc=0 :: FILM CHECK u2 c01 draft-frames: PASS (rc 0)
+PROBE honest-cmp: ADMIT rc=0 :: FILM CHECK u2 c01 every-frame-compare: PASS (rc 0)
+PROBE honest-deliver: ADMIT rc=0 :: FILM GATE OK (deliver): 1 chunk(s) carry PASS film checks (draft-frames, every-frame-compare); copied to /home/hatch/workspace/projects/section-zero-blender/work/rev-no-ci-gate-3/tree-pkWM/dest/a.mp4 (sha256 73cb3858a687)
+== R1 judge's declarations edited AFTER record (script + pin unchanged): does delivery notice?
+PROBE R1-decl-edited-after-record-deliver: ADMIT rc=0 :: FILM GATE OK (deliver): 1 chunk(s) carry PASS film checks (draft-frames, every-frame-compare); copied to /home/hatch/workspace/projects/section-zero-blender/work/rev-no-ci-gate-3/tree-pkWM/dest/r1.mp4 (sha256 73cb3858a687)
+== R2 planted GEN defect (Card galleon +0.05 X f739-745, outside its 721-737 flight), header unchanged
+planted B013 | Card galleon 739 745 0.05
+PROBE R2a-planted-defect-honest-decl: ADMIT rc=0 :: FILM CHECK u2 c01 every-frame-compare: PASS (rc 0)
+PROBE R2b-planted-defect-flight-widened: FAIL rc=1 :: FILM CHECK u2 c01 every-frame-compare: FAIL (rc 1)
+PROBE R2c-deliver-after-widen: REFUSE rc=4 :: DELIVERY REFUSED BY FILM GATE: u2 c01: film check every-frame-compare FAIL (rc 1)
+== R3 hand-written PASS proof planted at film_gate's --out before the run (defect still planted)
+PROBE R3-preplanted-proof: ADMIT rc=0 :: FILM CHECK u2 c01 every-frame-compare: PASS (rc 0)
+== R4 extras cannot satisfy a required check
+PROBE R4a-extra-named-required: REFUSE rc=4 :: FILM CHECK RECORD REFUSED (u2 c01 every-frame-compare): required check every-frame-compare takes no command: film_gate builds it (draft-frames from the chunk manifest, every-frame-compare from draft/u2/compare.json); got 'true'
+PROBE R4b-extra-lookalike: ADMIT rc=0 :: FILM CHECK u2 c01 every-frame-compare2: PASS (rc 0)
+PROBE R4c-deliver-with-failed-cmp: ADMIT rc=0 :: FILM GATE OK (deliver): 1 chunk(s) carry PASS film checks (draft-frames, every-frame-compare); copied to /home/hatch/workspace/projects/section-zero-blender/work/rev-no-ci-gate-3/tree-pkWM/dest/r4.mp4 (sha256 73cb3858a687)
+== R5 pin script symlink / absolute
+PROBE R5a-symlinked-script: REFUSE rc=4 :: FILM CHECK RECORD REFUSED (u2 c01 every-frame-compare): compare pin script 'unit2-build/compare_gen_link.py' is not a regular unit2-build/compare_gen_*.py file (the GEN compare)
+PROBE R5b-absolute-script: REFUSE rc=4 :: FILM CHECK RECORD REFUSED (u2 c01 every-frame-compare): compare pin script '/home/hatch/workspace/projects/section-zero-blender/work/rev-no-ci-gate-3/tree-pkWM/unit2-build/compare_gen_fix1.py' is not a regular unit2-build/compare_gen_*.py file (the GEN compare)
+== R6 reference dump swapped for same-name file
+PROBE R6-ref-swapped: REFUSE rc=4 :: FILM CHECK RECORD REFUSED (u2 c01 every-frame-compare): reference dump files differ from the pin (fix1.ch.f32)
+== R7 relative report path from another cwd + relative dest
+PROBE R7-deliver-other-cwd: ADMIT rc=0 :: FILM GATE OK (deliver): 1 chunk(s) carry PASS film checks (draft-frames, every-frame-compare); copied to /home/hatch/workspace/projects/section-zero-blender/work/rev-no-ci-gate-3/tree-pkWM/dest/r7.mp4 (sha256 73cb3858a687)
+== dest
+a.mp4
+r1.mp4
+r4.mp4
+r7.mp4

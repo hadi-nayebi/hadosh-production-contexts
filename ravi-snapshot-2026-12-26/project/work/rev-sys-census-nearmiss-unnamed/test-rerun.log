@@ -1,0 +1,65 @@
+PASS scheduled->code-done full universe accepted
+PASS scheduled->code-done keyword universe refused
+PASS scheduled->code-done absent refused
+PASS scheduled->code-done claim none accepted
+PASS running->code-done full universe accepted
+PASS running->code-done keyword universe refused
+PASS running->code-done absent refused
+PASS running->code-done claim none accepted
+PASS held->code-done full universe accepted
+PASS held->code-done keyword universe refused
+PASS held->code-done absent refused
+PASS held->code-done claim none accepted
+PASS running->done skip absent refused
+PASS running->done skip full accepted
+PASS code-done->done history absent passes
+PASS done unrelated edit absent passes
+PASS new born code-done absent refused
+PASS new born code-done full accepted
+PASS build entering absent refused
+PASS re-type research->ops entering absent refused
+PASS ops entering absent passes (not build/research)
+PASS review entering absent passes
+PASS register jobs not a list refused by name
+PASS record list
+PASS record falsy dict
+PASS censuses falsy list
+PASS censuses dict
+PASS entry string
+PASS claim padded
+PASS claim other word
+PASS claim none no reason
+PASS claim none with censuses
+PASS source missing
+PASS source_count bool
+PASS source_count float
+PASS judged negative
+PASS named unhashable
+PASS empty universe
+PASS over-accounted
+PASS reasons missing
+PASS reasons empty strings
+PASS stale reasons
+PASS all judged, no reasons, valid
+PASS duplicate entry
+PASS cwd wrong
+PASS command placeholder
+PASS command no starter
+PASS log padded
+PASS log missing on disk
+PASS count not printed in log
+PASS full record valid
+PASS none record valid
+PASS censuses->none refused (not entering)
+PASS censuses removed refused
+PASS census entry loss refused
+PASS adding a census entry accepted
+PASS none->censuses strengthening accepted
+PASS stale-log censuses->none still refused
+PASS valid none removed refused
+PASS invalid history untouched passes unrelated edit
+PASS live U4-CARD-CLEARANCE-AUDIT entering without record refused
+PASS live U4-GRID-ARROW-WORLD-AUDIT entering without record refused
+PASS live U4-NAMING-EMPHASIS-AUDIT-2 entering without record refused
+catalogue mutants: 120 survivors allowed by name: 15
+ALL PASS test_census_evidence

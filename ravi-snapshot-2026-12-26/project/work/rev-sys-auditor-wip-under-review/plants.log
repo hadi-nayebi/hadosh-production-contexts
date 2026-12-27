@@ -1,0 +1,11 @@
+PASS boundary 3 awaiting/5 under counts {'in_progress': ['REV-U'], 'awaiting_review': ['U1-A0', 'U1-A1', 'U1-A2'], 'under_review': ['U1-U0', 'U1-U1', 'U1-U2', 'U1-U3', 'U1-U4'], 'waiting_blender': [], 'oldest_waiting_min': None}
+PASS gate binds at exactly 3 awaiting 
+PASS padded list entry does NOT cover (archive candidate) {'in_progress': ['REV-X'], 'awaiting_review': ['U1-A'], 'under_review': [], 'waiting_blender': [], 'oldest_waiting_min': None}
+PASS reviews=[] REV- fallback covers 
+PASS reviews=' , ' no fallback, awaiting 
+PASS self-review does not cover target 
+PASS lowercase rev- prefix covers 
+PASS composite build+review covers (archive candidate) {'in_progress': ['U1-Z'], 'awaiting_review': [], 'under_review': ['U1-A'], 'waiting_blender': [], 'oldest_waiting_min': None}
+PASS constraint stages empty reg -> None 
+PASS awaiting count malformed -> None 
+ALL PASS

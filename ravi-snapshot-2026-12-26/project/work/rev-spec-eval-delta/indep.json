@@ -1,0 +1,779 @@
+{
+ "tol": 2e-05,
+ "delta_objects": 16,
+ "delta_chain_objects": 86,
+ "A": {
+  "frames": 4084,
+  "own_worst_drawn": 7.271766662597656e-06,
+  "live_worst_drawn": 7.271766662597656e-06,
+  "own_over": 0,
+  "live_over": 0,
+  "own_vs_live_max": 0.0,
+  "first": []
+ },
+ "B": {
+  "rows": 408,
+  "cam": 55,
+  "cam_fail": 55.0,
+  "delta": 353,
+  "delta_pass": 353.0
+ },
+ "C_known_bads": [
+  [
+   "B017 | Era ticket.001",
+   580,
+   0.9135,
+   "none",
+   0.4047936424612999,
+   true
+  ],
+  [
+   "B017 | Era ticket.001",
+   580,
+   0.9135,
+   "dscale_add",
+   0.08918792009353638,
+   true
+  ],
+  [
+   "B017 | Era ticket.001",
+   580,
+   0.9135,
+   "dloc_local",
+   0.12034244570032382,
+   true
+  ],
+  [
+   "B017 | Era ticket.001",
+   580,
+   0.9135,
+   "dscale_on_loc",
+   0.36923799755365394,
+   true
+  ],
+  [
+   "B035 | Speedboat coordinates",
+   4084,
+   1.1364,
+   "none",
+   0.13636362552642822,
+   true
+  ],
+  [
+   "B035 | Speedboat coordinates",
+   4084,
+   1.1364,
+   "dscale_add",
+   1.331315395702859e-07,
+   false
+  ],
+  [
+   "B035 | Speedboat coordinates",
+   4084,
+   1.1364,
+   "dloc_local",
+   0.014326627693307059,
+   true
+  ],
+  [
+   "B035 | Speedboat coordinates",
+   4084,
+   1.1364,
+   "dscale_on_loc",
+   0.15606374860223227,
+   true
+  ],
+  [
+   "Ink | smaller",
+   4084,
+   0.1679,
+   "none",
+   0.026415079832077026,
+   true
+  ],
+  [
+   "Ink | smaller",
+   4084,
+   0.1679,
+   "dscale_add",
+   0.16025152802467346,
+   true
+  ],
+  [
+   "Ink | smaller",
+   4084,
+   0.1679,
+   "dloc_local",
+   2.2351741790771484e-08,
+   false
+  ],
+  [
+   "Ink | smaller",
+   4084,
+   0.1679,
+   "dscale_on_loc",
+   0.2870932629211751,
+   true
+  ],
+  [
+   "Tag | CANOE",
+   2475,
+   1.0,
+   "none",
+   0.09092250777757727,
+   true
+  ],
+  [
+   "Tag | CANOE",
+   2475,
+   1.0,
+   "dscale_add",
+   7.450580596923828e-08,
+   false
+  ],
+  [
+   "Tag | CANOE",
+   2475,
+   1.0,
+   "dloc_local",
+   7.450580596923828e-08,
+   false
+  ],
+  [
+   "Tag | CANOE",
+   2475,
+   1.0,
+   "dscale_on_loc",
+   7.450580596923828e-08,
+   false
+  ],
+  [
+   "Tag | EARLIER",
+   2455,
+   1.3279,
+   "none",
+   0.20790421962738037,
+   true
+  ],
+  [
+   "Tag | EARLIER",
+   2455,
+   1.3279,
+   "dscale_add",
+   0.022275447845458984,
+   true
+  ],
+  [
+   "Tag | EARLIER",
+   2455,
+   1.3279,
+   "dloc_local",
+   7.652750072528747e-09,
+   false
+  ],
+  [
+   "Tag | EARLIER",
+   2455,
+   1.3279,
+   "dscale_on_loc",
+   0.20196411467455277,
+   true
+  ],
+  [
+   "Tag | GALLEON",
+   2457,
+   1.0,
+   "none",
+   0.0983109101653099,
+   true
+  ],
+  [
+   "Tag | GALLEON",
+   2457,
+   1.0,
+   "dscale_add",
+   2.2351741790771484e-08,
+   false
+  ],
+  [
+   "Tag | GALLEON",
+   2457,
+   1.0,
+   "dloc_local",
+   2.2351741790771484e-08,
+   false
+  ],
+  [
+   "Tag | GALLEON",
+   2457,
+   1.0,
+   "dscale_on_loc",
+   2.2351741790771484e-08,
+   false
+  ],
+  [
+   "Tag | KAYAK",
+   2475,
+   1.0,
+   "none",
+   0.07174841314554214,
+   true
+  ],
+  [
+   "Tag | KAYAK",
+   2475,
+   1.0,
+   "dscale_add",
+   5.7036231737583876e-08,
+   false
+  ],
+  [
+   "Tag | KAYAK",
+   2475,
+   1.0,
+   "dloc_local",
+   5.7036231737583876e-08,
+   false
+  ],
+  [
+   "Tag | KAYAK",
+   2475,
+   1.0,
+   "dscale_on_loc",
+   5.7036231737583876e-08,
+   false
+  ],
+  [
+   "Tag | RECENT",
+   1249,
+   0.9349,
+   "none",
+   0.185113787651062,
+   true
+  ],
+  [
+   "Tag | RECENT",
+   1249,
+   0.9349,
+   "dscale_add",
+   0.019833624362945557,
+   true
+  ],
+  [
+   "Tag | RECENT",
+   1249,
+   0.9349,
+   "dloc_local",
+   8.143522167713968e-08,
+   false
+  ],
+  [
+   "Tag | RECENT",
+   1249,
+   0.9349,
+   "dscale_on_loc",
+   0.21172397360214434,
+   true
+  ],
+  [
+   "Tag | SIZE",
+   2217,
+   1.0983,
+   "none",
+   0.021738052368164062,
+   true
+  ],
+  [
+   "Tag | SIZE",
+   2217,
+   1.0983,
+   "dscale_add",
+   0.002329111099243164,
+   true
+  ],
+  [
+   "Tag | SIZE",
+   2217,
+   1.0983,
+   "dloc_local",
+   3.8054423612265964e-08,
+   false
+  ],
+  [
+   "Tag | SIZE",
+   2217,
+   1.0983,
+   "dscale_on_loc",
+   0.03264586236198852,
+   true
+  ],
+  [
+   "Word | carrack",
+   4084,
+   1.0,
+   "none",
+   0.25283052772283554,
+   true
+  ],
+  [
+   "Word | carrack",
+   4084,
+   1.0,
+   "dscale_add",
+   4.470348358154297e-08,
+   false
+  ],
+  [
+   "Word | carrack",
+   4084,
+   1.0,
+   "dloc_local",
+   0.020630391142936688,
+   true
+  ],
+  [
+   "Word | carrack",
+   4084,
+   1.0,
+   "dscale_on_loc",
+   4.470348358154297e-08,
+   false
+  ],
+  [
+   "Word | hovercraft",
+   4084,
+   1.0,
+   "none",
+   0.20847766870092754,
+   true
+  ],
+  [
+   "Word | hovercraft",
+   4084,
+   1.0,
+   "dscale_add",
+   1.2689661388343154e-07,
+   false
+  ],
+  [
+   "Word | hovercraft",
+   4084,
+   1.0,
+   "dloc_local",
+   0.09199237759392563,
+   true
+  ],
+  [
+   "Word | hovercraft",
+   4084,
+   1.0,
+   "dscale_on_loc",
+   1.2689661388343154e-07,
+   false
+  ],
+  [
+   "Word | kayak",
+   4084,
+   1.0,
+   "none",
+   0.022334814071655273,
+   true
+  ],
+  [
+   "Word | kayak",
+   4084,
+   1.0,
+   "dscale_add",
+   2.3283064365386963e-08,
+   false
+  ],
+  [
+   "Word | kayak",
+   4084,
+   1.0,
+   "dloc_local",
+   0.009855430105769308,
+   true
+  ],
+  [
+   "Word | kayak",
+   4084,
+   1.0,
+   "dscale_on_loc",
+   2.3283064365386963e-08,
+   false
+  ],
+  [
+   "Word | longship",
+   4084,
+   1.0,
+   "none",
+   0.19022325426340103,
+   true
+  ],
+  [
+   "Word | longship",
+   4084,
+   1.0,
+   "dscale_add",
+   2.2501287166853956e-08,
+   false
+  ],
+  [
+   "Word | longship",
+   4084,
+   1.0,
+   "dloc_local",
+   2.2501287166853956e-08,
+   false
+  ],
+  [
+   "Word | longship",
+   4084,
+   1.0,
+   "dscale_on_loc",
+   2.2501287166853956e-08,
+   false
+  ],
+  [
+   "Word | runabout",
+   4084,
+   1.0,
+   "none",
+   0.16284940391778946,
+   true
+  ],
+  [
+   "Word | runabout",
+   4084,
+   1.0,
+   "dscale_add",
+   1.1199545268958389e-07,
+   false
+  ],
+  [
+   "Word | runabout",
+   4084,
+   1.0,
+   "dloc_local",
+   1.1199545268958389e-07,
+   false
+  ],
+  [
+   "Word | runabout",
+   4084,
+   1.0,
+   "dscale_on_loc",
+   1.1199545268958389e-07,
+   false
+  ],
+  [
+   "Word | speedboat",
+   4084,
+   1.0,
+   "none",
+   0.24104949086904526,
+   true
+  ],
+  [
+   "Word | speedboat",
+   4084,
+   1.0,
+   "dscale_add",
+   5.6116098212655174e-08,
+   false
+  ],
+  [
+   "Word | speedboat",
+   4084,
+   1.0,
+   "dloc_local",
+   0.01683889248168871,
+   true
+  ],
+  [
+   "Word | speedboat",
+   4084,
+   1.0,
+   "dscale_on_loc",
+   5.6116098212655174e-08,
+   false
+  ],
+  [
+   "Word | trireme",
+   4084,
+   1.0,
+   "none",
+   0.146612249314785,
+   true
+  ],
+  [
+   "Word | trireme",
+   4084,
+   1.0,
+   "dscale_add",
+   5.637325151131023e-08,
+   false
+  ],
+  [
+   "Word | trireme",
+   4084,
+   1.0,
+   "dloc_local",
+   0.030853878243193578,
+   true
+  ],
+  [
+   "Word | trireme",
+   4084,
+   1.0,
+   "dscale_on_loc",
+   5.637325151131023e-08,
+   false
+  ]
+ ],
+ "C_caught": 34,
+ "C_total": 64,
+ "C_blind": [
+  [
+   "B035 | Speedboat coordinates",
+   4084,
+   1.1364,
+   "dscale_add",
+   1.331315395702859e-07,
+   false
+  ],
+  [
+   "Ink | smaller",
+   4084,
+   0.1679,
+   "dloc_local",
+   2.2351741790771484e-08,
+   false
+  ],
+  [
+   "Tag | CANOE",
+   2475,
+   1.0,
+   "dscale_add",
+   7.450580596923828e-08,
+   false
+  ],
+  [
+   "Tag | CANOE",
+   2475,
+   1.0,
+   "dloc_local",
+   7.450580596923828e-08,
+   false
+  ],
+  [
+   "Tag | CANOE",
+   2475,
+   1.0,
+   "dscale_on_loc",
+   7.450580596923828e-08,
+   false
+  ],
+  [
+   "Tag | EARLIER",
+   2455,
+   1.3279,
+   "dloc_local",
+   7.652750072528747e-09,
+   false
+  ],
+  [
+   "Tag | GALLEON",
+   2457,
+   1.0,
+   "dscale_add",
+   2.2351741790771484e-08,
+   false
+  ],
+  [
+   "Tag | GALLEON",
+   2457,
+   1.0,
+   "dloc_local",
+   2.2351741790771484e-08,
+   false
+  ],
+  [
+   "Tag | GALLEON",
+   2457,
+   1.0,
+   "dscale_on_loc",
+   2.2351741790771484e-08,
+   false
+  ],
+  [
+   "Tag | KAYAK",
+   2475,
+   1.0,
+   "dscale_add",
+   5.7036231737583876e-08,
+   false
+  ],
+  [
+   "Tag | KAYAK",
+   2475,
+   1.0,
+   "dloc_local",
+   5.7036231737583876e-08,
+   false
+  ],
+  [
+   "Tag | KAYAK",
+   2475,
+   1.0,
+   "dscale_on_loc",
+   5.7036231737583876e-08,
+   false
+  ],
+  [
+   "Tag | RECENT",
+   1249,
+   0.9349,
+   "dloc_local",
+   8.143522167713968e-08,
+   false
+  ],
+  [
+   "Tag | SIZE",
+   2217,
+   1.0983,
+   "dloc_local",
+   3.8054423612265964e-08,
+   false
+  ],
+  [
+   "Word | carrack",
+   4084,
+   1.0,
+   "dscale_add",
+   4.470348358154297e-08,
+   false
+  ],
+  [
+   "Word | carrack",
+   4084,
+   1.0,
+   "dscale_on_loc",
+   4.470348358154297e-08,
+   false
+  ],
+  [
+   "Word | hovercraft",
+   4084,
+   1.0,
+   "dscale_add",
+   1.2689661388343154e-07,
+   false
+  ],
+  [
+   "Word | hovercraft",
+   4084,
+   1.0,
+   "dscale_on_loc",
+   1.2689661388343154e-07,
+   false
+  ],
+  [
+   "Word | kayak",
+   4084,
+   1.0,
+   "dscale_add",
+   2.3283064365386963e-08,
+   false
+  ],
+  [
+   "Word | kayak",
+   4084,
+   1.0,
+   "dscale_on_loc",
+   2.3283064365386963e-08,
+   false
+  ],
+  [
+   "Word | longship",
+   4084,
+   1.0,
+   "dscale_add",
+   2.2501287166853956e-08,
+   false
+  ],
+  [
+   "Word | longship",
+   4084,
+   1.0,
+   "dloc_local",
+   2.2501287166853956e-08,
+   false
+  ],
+  [
+   "Word | longship",
+   4084,
+   1.0,
+   "dscale_on_loc",
+   2.2501287166853956e-08,
+   false
+  ],
+  [
+   "Word | runabout",
+   4084,
+   1.0,
+   "dscale_add",
+   1.1199545268958389e-07,
+   false
+  ],
+  [
+   "Word | runabout",
+   4084,
+   1.0,
+   "dloc_local",
+   1.1199545268958389e-07,
+   false
+  ],
+  [
+   "Word | runabout",
+   4084,
+   1.0,
+   "dscale_on_loc",
+   1.1199545268958389e-07,
+   false
+  ],
+  [
+   "Word | speedboat",
+   4084,
+   1.0,
+   "dscale_add",
+   5.6116098212655174e-08,
+   false
+  ],
+  [
+   "Word | speedboat",
+   4084,
+   1.0,
+   "dscale_on_loc",
+   5.6116098212655174e-08,
+   false
+  ],
+  [
+   "Word | trireme",
+   4084,
+   1.0,
+   "dscale_add",
+   5.637325151131023e-08,
+   false
+  ],
+  [
+   "Word | trireme",
+   4084,
+   1.0,
+   "dscale_on_loc",
+   5.637325151131023e-08,
+   false
+  ]
+ ]
+}

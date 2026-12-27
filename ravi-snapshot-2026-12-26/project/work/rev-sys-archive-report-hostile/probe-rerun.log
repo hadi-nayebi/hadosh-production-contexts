@@ -1,0 +1,17 @@
+cpulock: normal waited 56.9s
+PASS honest rc 0 
+PASS status list rc 0 
+PASS status dict rc 0 
+PASS disposition list rc 0 
+PASS disposition dict rc 0 
+PASS repeat_key list rc 0 
+PASS repeat_key dict rc 0 
+PASS repeat_key int rc 0 
+PASS target list rc 0 
+PASS row list rc 0 
+PASS row garbage rc 0 
+PASS jobs not list rc 0 
+PASS jobs dict rc 0 
+PASS skill gap still counts rc 0 
+PASS dead closed still named rc 0 
+FAILURES none 15/15

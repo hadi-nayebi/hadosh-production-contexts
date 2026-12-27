@@ -1,0 +1,32 @@
+cpulock: normal waited 258.9s
+unit3-build/Picture-03-GEN-c01.blend magic: (265/375`324003
+unit3-build/assets/u3_props.blend magic: (265/375`324003
+props size 2261837, truncated copy 1130918
+== gate_card_v6 rc=1 private_dir_entries_after=0
+FLAG G11 Rim | hovercraft vs Map pin | yacht 1.2 px at f2557 while moving
+FLAG G11 Rim | speedboat vs Head | yacht 5.7 px at f2578 while moving
+FLAG G11 Rim | speedboat vs Head | trireme 1.3 px at f2573 while moving
+OVERALL FAIL
+== gate_trunc rc=2 private_dir_entries_after=0
+cannot judge: geometry reader cannot parse ['unit3-build/Picture-03-GEN-c01.blend', 'work/rev-kit-sdna-gen-blend-2/u3_props.half.blend'] (work/rev-kit-sdna-gen-blend-2/u3_props.half.blend: zstd decompress failed (truncat
+== sdna_selftest rc=0 private_dir_entries_after=0
+PASS missing object geometry refused by name -- object 'Rim | no-such-boat' not in /home/hatch/workspace/projects/section-zero-blender/unit3-build/assets/u3_props.blend
+PASS gate: no geometry anywhere refused by name -- no geometry for ['Rim | no-such-boat'] in ['/home/hatch/workspace/projects/section-zero-blender/unit3-build/assets/u3_props.blend']
+objects: {'GEN c01': 835, 'u3_props': 778, 'v6': 1626}
+SELFTEST PASS (0 failures)
+== gate_selftest rc=0 private_dir_entries_after=0
+ok   v6 hub offset: G9 FAIL (want FAIL) -- hub [0.1, -0.58, 0.1442]; judged grid origin 3987 f, galleon tail 2709 f, yacht tail 2691 f, runabout tail 2673 f, canoe tail 2195 f, kayak tail 2186 f, coracle tail 1585 f, lon
+ok   v6 card overlaps: G11 FAIL (want FAIL) -- card clearance: 12 covers x 24 points, 276 pairs judged; FAIL Rim | hovercraft vs Head | kayak moving overlap -13.9 px at f2552; Rim | hovercraft vs Map pin | canoe moving o
+ok   card without geometry: G11 FAIL (want FAIL) -- cards drawn (Rim | galleon, Rim | yacht, Rim | runabout, Rim | canoe, Rim | kayak, Rim | coracle, Rim | longship, Rim | trireme, Rim | carrack, Rim | hovercraft, Rim | 
+SELFTEST PASS (39/39)
+global /tmp leaked-prefix dirs now: 1
+---
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/work/rev-kit-sdna-gen-blend-2/kb_old_vs_new.py", line 37, in <module>
+    old = load(os.path.join(PROJ, 'work/gate_u3_gen.py.pre-sdna2'), 'gate_old')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/work/rev-kit-sdna-gen-blend-2/kb_old_vs_new.py", line 14, in load
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 810, in module_from_spec
+AttributeError: 'NoneType' object has no attribute 'loader'

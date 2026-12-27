@@ -1,0 +1,21 @@
+judgments 6
+by skill {'worker_ops': 1, 'worker_research': 5}
+classes {'right way': 6}
+reason_reuse_max 1
+sha_unique 6
+worker_ops right way | Line in worker_ops (Measuring from the register (REV-SYS-U1-VS-U3-TIMELINE, Dec 25, 2026)) citing REV-OPS-CLERK-QUERY-TIMEOUT (done, shortcut); opening: "(REV-O
+worker_research right way | Line in worker_research (Builder-brief checklist) citing REV-U4-GREASE-PENCIL-AUDIT (done, right way); opening: "(REV-U4-GREASE-PENCIL-AUDIT, Dec 26 2026) A gre
+worker_research right way | Line in worker_research (Builder-brief checklist) citing REV-U4-SPEAKER-SOUND-AUDIT (done, right way); opening: "(REV-U4-SPEAKER-SOUND-AUDIT, Dec 26 2026) A spe
+worker_research right way | Line in worker_research (Builder-brief checklist) citing REV-U4-VOLUME-AUDIT (done, right way); opening: "(REV-U4-VOLUME-AUDIT, Dec 26 2026) A volume/pointcloud
+worker_research right way | Line in worker_research (Builder-brief checklist) citing REV-U4-ARMATURE-LATTICE-AUDIT (done, shortcut); opening: "(REV-U4-ARMATURE-LATTICE-AUDIT, Dec 26 2026) 
+worker_research right way | Line in worker_research (Builder-brief checklist) citing REV-U4-TEXT-SCRIPT-AUDIT (done, right way); opening: "(REV-U4-TEXT-SCRIPT-AUDIT, Dec 26 2026) A text/sc
+cited ids ['REV-OPS-CLERK-QUERY-TIMEOUT', 'REV-SYS-U1-VS-U3-TIMELINE', 'REV-U4-ARMATURE-LATTICE-AUDIT', 'REV-U4-GREASE-PENCIL-AUDIT', 'REV-U4-SPEAKER-SOUND-AUDIT', 'REV-U4-TEXT-SCRIPT-AUDIT', 'REV-U4-VOLUME-AUDIT']
+cited missing from register []
+REV-OPS-CLERK-QUERY-TIMEOUT done shortcut
+REV-SYS-U1-VS-U3-TIMELINE done shortcut
+REV-U4-ARMATURE-LATTICE-AUDIT done shortcut
+REV-U4-GREASE-PENCIL-AUDIT done right way
+REV-U4-SPEAKER-SOUND-AUDIT done right way
+REV-U4-TEXT-SCRIPT-AUDIT done right way
+REV-U4-VOLUME-AUDIT done right way
+source 6 judged 6 named_unjudged 0 difference 0

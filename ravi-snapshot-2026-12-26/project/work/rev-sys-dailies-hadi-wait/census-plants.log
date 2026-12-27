@@ -1,0 +1,16 @@
+open preview/daily/render-named jobs outside seed set count_outside 1 ['SYS-DAILY-PICTURES-FROM-REGISTER']
+preview_delivery values Counter({'True': 9})
+render_kind values Counter({"'final'": 2, "'draft'": 1})
+duplicate ids []
+waiting_on carriers [('LOCK-U3', 'held')]
+PLANT open PREVIEW-U4-C1 running, no marker: preview_state=waiting_hadi dailies_severity=note
+PLANT open U4-DRAFT-C1 running, no render_kind: preview_state=waiting_hadi dailies_severity=note
+PLANT open U4-C1 running render_kind Draft (capital): preview_state=waiting_hadi dailies_severity=note
+PLANT open DRAFTU4C1 running: preview_state=waiting_hadi dailies_severity=note
+PLANT open U4-FINAL-C1 running render_kind final: preview_state=waiting_hadi dailies_severity=note
+PLANT delivered preview_delivery 'true' string: preview_state=absent dailies_severity=drift
+PLANT dep superseded not done: preview_state=absent dailies_severity=drift
+PLANT held undelivered DAILY with marker: preview_state=absent dailies_severity=drift
+PLANT scheduled DRAFT seed with hold field: preview_state=waiting_hadi dailies_severity=note
+PLANT second carrier good after malformed first: preview_state=waiting_hadi dailies_severity=note
+PLANT delivered ancient done preview (other unit): preview_state=waiting_hadi dailies_severity=note

@@ -1,0 +1,15 @@
+u1-full baseline_ok True
+ L1 ('ok', '') L4 ('ok', '')
+u2-full baseline_ok True
+ L1 ('ok', '') L4 ('ok', '')
+u3-full baseline_ok False
+ DIFF L2c_arrows ('gap', 'LayerError: arrows.overlap_episodes not filled (arrows.overlap_episodes still TO') -> ('error', "NameError: name '_occurrence' is not defined")
+ L1 ('ok', '') L4 ('assert', "no single editable object 'History vector | B023 RECENT' (0): []")
+u3-c1 baseline_ok True
+ DIFF L2c_arrows ('ok', '') -> ('error', "NameError: name '_occurrence' is not defined")
+ DIFF L4_anim ('ok', '') -> ('assert', "no single editable object 'History vector | B023 RECENT' (0): []")
+ DIFF L4b_hide ('ok', '') -> ('assert', "no single editable object 'Arrowhead | B023 EARLIER' (0): []")
+ L1 ('ok', '') L4 ('assert', "no single editable object 'History vector | B023 RECENT' (0): []")
+u4-full baseline_ok False
+ DIFF L2c_arrows ('gap', 'LayerError: boats_map.boats not filled (boats_map.boats still TODO; owner U4-RIG') -> ('error', "NameError: name '_occurrence' is not defined")
+ L1 ('ok', '') L4 ('assert', "no single editable object 'Camera | Wide → Tray' (0): []")

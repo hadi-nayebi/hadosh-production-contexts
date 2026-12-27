@@ -1,0 +1,17 @@
+cpulock: normal waited 9.9s
+galleon card totvert 56
+ok   positions NaN -- GateError: geometry for Rim | galleon in /tmp/rev-sdna2-cccrpln6/p.blend is empty or non-finite: card clearance cannot be judged
+       CLI rc 2: cannot judge: geometry for Rim | galleon in /tmp/rev-sdna2-cccrpln6/p.blend is empty or non-finite: card clearance cannot be judged
+ok   one vertex inf -- GateError: geometry for Rim | galleon in /tmp/rev-sdna2-cccrpln6/p.blend is empty or non-finite: card clearance cannot be judged
+       CLI rc 2: cannot judge: geometry for Rim | galleon in /tmp/rev-sdna2-cccrpln6/p.blend is empty or non-finite: card clearance cannot be judged
+ok   totvert 0 -- GateError: geometry reader cannot parse ['/tmp/rev-sdna2-cccrpln6/p.blend'] (object 'Rim | galleon' in /tmp/rev-sdna2-cccrpln6/p.blend: mesh 'Rim | galleon' has no vertices (empty geometry is refused by name, never judged as a zero
+       CLI rc 2: cannot judge: geometry reader cannot parse ['/tmp/rev-sdna2-cccrpln6/p.blend'] (object 'Rim | galleon' in /tmp/rev-sdna2-cccrpln6/p.blend: mesh 'Rim | galleon' 
+ok   totvert huge -- GateError: geometry reader cannot parse ['/tmp/rev-sdna2-cccrpln6/p.blend'] (/tmp/rev-sdna2-cccrpln6/p.blend: read of 1200000000 bytes at offset 4605912 past end of file (17289162 bytes)): card clearance cannot be judged
+       CLI rc 2: cannot judge: geometry reader cannot parse ['/tmp/rev-sdna2-cccrpln6/p.blend'] (/tmp/rev-sdna2-cccrpln6/p.blend: read of 1200000000 bytes at offset 4605912 past
+BAD  totvert negative -- UNCAUGHT error: bad char in struct format
+       CLI rc 1: struct.error: bad char in struct format
+ok   data ptr dangling -- GateError: no geometry for ['Rim | galleon'] in ['/tmp/rev-sdna2-cccrpln6/p.blend']
+       CLI rc 2: cannot judge: no geometry for ['Rim | galleon'] in ['/tmp/rev-sdna2-cccrpln6/p.blend']
+ok   object renamed -- GateError: no geometry for ['Rim | galleon'] in ['/tmp/rev-sdna2-cccrpln6/p.blend']
+       CLI rc 2: cannot judge: no geometry for ['Rim | galleon'] in ['/tmp/rev-sdna2-cccrpln6/p.blend']
+SUMMARY bad 1

@@ -1,0 +1,75 @@
+PASS no daily job at all: binding order fires
+PASS scheduled daily behind live GEN path: note, age information, no order
+PASS missing trigger named as missing, never prose-only ''
+PASS chain stalled past 2x estimate: binding order names the job
+PASS chain at exactly 2x estimate: still a note (past, not at)
+PASS transitive live chain accepted, both links named
+PASS broken chain (missing dependency): binding order, named
+PASS broken chain (superseded dependency): binding order, named
+PASS broken chain (held dependency): binding order, named
+PASS broken chain (unknown-status dependency): binding order, named
+PASS broken chain (dependency cycle): binding order, named
+PASS broken chain (self dependency): binding order, named
+PASS broken chain (depends_on not a list): binding order, named
+PASS broken chain (dependency not an id): binding order, named
+PASS scheduled, deps done, no trigger: ready order, missing trigger named
+PASS scheduled, no dependencies, no trigger: ready order
+PASS held daily, prose hold: still escalates (never releases itself)
+PASS held daily, no hold text: missing trigger named, no ''
+PASS malformed trigger behind live chain: still escalates by name
+PASS trigger unmet behind live chain: note (unchanged)
+PASS trigger met: binding send order (unchanged)
+PASS trigger unmet but chain stalled: escalates, stall named
+PASS daily running within estimate: note (unchanged)
+PASS daily running past 2x its estimate: escalates
+PASS daily code-done behind live chain: note
+PASS daily waiting_blender_admission behind live chain: note
+PASS running dep est NaN: stall unproven named in evidence
+PASS running dep est inf: stall unproven named in evidence
+PASS running dep est bool: stall unproven named in evidence
+PASS running dep est string: stall unproven named in evidence
+PASS running dep est missing: stall unproven named in evidence
+PASS running dep start garbage: stall unproven named in evidence
+PASS running dep start future: stall unproven named in evidence
+PASS running dep start bool: stall unproven named in evidence
+PASS ISO started_at past 2x: stalled, same as epoch
+PASS constraint panel: waiting_deps is sev1, no DO NOW, job named
+PASS constraint panel: stalled chain is sev2 with DO NOW
+PASS marked job id None: no crash, no live daily named
+PASS marked job id '': no crash, no live daily named
+PASS marked job id []: no crash, no live daily named
+PASS marked job id {}: no crash, no live daily named
+PASS marked job id 42: no crash, no live daily named
+PASS age under 60 silent even with broken chain
+PASS ISO-string t beside epoch t: no crash, age from newest (14 min, silent)
+PASS ISO-string t, stale: binding order still fires, age named
+PASS dailies t bool: no crash, good item judges
+PASS dailies t float: no crash, good item judges
+PASS dailies t int: no crash, good item judges
+PASS dailies t str: no crash, good item judges
+PASS dailies t NoneType: no crash, good item judges
+PASS dailies t list: no crash, good item judges
+PASS dailies t dict: no crash, good item judges
+PASS constraint last_daily: ISO t normalised to epoch, newest wins
+PASS promise status done: no PROMISE finding
+PASS promise status closed: no PROMISE finding
+PASS promise status superseded: no PROMISE finding
+PASS promise status cancelled: no PROMISE finding
+PASS promise status open past due: PROMISE still fires
+PASS waiting on Hadi, all delivered: note, no DO NOW, lock named
+PASS constraint panel: waiting_hadi is sev1, no DO NOW, lock named
+PASS waiting on Hadi + ready undelivered daily: order fires
+PASS waiting on Hadi + open DRAFT-U3-C7: order fires
+PASS waiting on Hadi + open RENDER-U3-C7: order fires
+PASS waiting on Hadi + open DAILY-U3-C7: order fires
+PASS waiting shape prose waiting_on: binding order fires
+PASS waiting shape empty delivered: binding order fires
+PASS waiting shape future since: binding order fires
+PASS waiting shape delivered is not a delivery job: binding order fires
+PASS waiting shape delivered superseded, replacement unnamed: binding order fires
+PASS waiting shape lock dependency unfinished: binding order fires
+PASS waiting shape lock dependency missing: binding order fires
+PASS waiting shape lock depends_on malformed: binding order fires
+PASS waiting shape waiting job not held: binding order fires
+
+73/73 PASS

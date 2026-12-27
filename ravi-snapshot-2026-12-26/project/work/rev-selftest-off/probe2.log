@@ -1,0 +1,9 @@
+cpulock: critical waited 299.6s
+BUILD SELFTEST checks (information only, does not block) CRASH None/None KeyError: 'passed'
+garbled dict             returned verdict=CRASH err=KeyError: 'passed' side=True
+BUILD SELFTEST checks (information only, does not block) CRASH None/None TypeError: 'NoneType' object is not subscriptable
+None                     returned verdict=CRASH err=TypeError: 'NoneType' object is not subscriptable side=True
+BUILD SELFTEST checks (information only, does not block) CRASH None/None KeyError: 'ok'
+results missing ok key   returned verdict=CRASH err=KeyError: 'ok' side=True
+SystemExit               ESCAPED SystemExit: 1  (would stop the build before Blender)
+P1 real C1 selftest_checks.run: FAIL 21/24 in 20.7 s (inside the Blender session, before the factory reset)

@@ -1,0 +1,100 @@
+cpulock: normal waited 22.5s
+FAIL live discovery clean
+PASS auditor-dailies-rule report tier
+PASS removing auditor-dailies-rule entry -> discovery names ops/test_auditor_dailies_rule.py
+PASS blender-detect report tier
+PASS removing blender-detect entry -> discovery names ops/test_blender_detect.py
+PASS chat-scan report tier
+PASS removing chat-scan entry -> discovery names ops/test_chat_scan.py
+PASS code-done-evidence report tier
+PASS removing code-done-evidence entry -> discovery names ops/test_code_done_evidence.py
+PASS daily-feeds-constraint report tier
+PASS removing daily-feeds-constraint entry -> discovery names ops/test_daily_feeds_constraint.py
+PASS dash-panels-agree report tier
+PASS removing dash-panels-agree entry -> discovery names ops/test_dash_panels_agree.py
+PASS future-timestamp-gate report tier
+PASS removing future-timestamp-gate entry -> discovery names ops/test_future_timestamp_gate.py
+PASS skills-panel-match report tier
+PASS removing skills-panel-match entry -> discovery names ops/test_skills_panel_match.py
+PASS skills-table-r2 report tier
+PASS removing skills-table-r2 entry -> discovery names ops/skills-audit/round2/test_table_r2.py
+PASS started-kind-gate report tier
+PASS removing started-kind-gate entry -> discovery names ops/test_started_kind_gate.py
+PASS timestamp-order-gate report tier
+PASS removing timestamp-order-gate entry -> discovery names ops/test_timestamp_order_gate.py
+PASS wrangler-draft report tier
+PASS removing wrangler-draft entry -> discovery names ops/roles/test_wrangler_draft.py
+PASS photo-apply film tier
+PASS TIERS keys == CHECKS names, unique (76)
+FAILED 1
+builder-probe-rc=1
+PASS 76 CHECKS = 76 TIERS
+FAIL live discovery clean
+PASS dash-panels-agree argv script exists: /home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/test_dash_panels_agree.py
+PASS dash-panels-agree timeout positive int 120
+PASS dash-panels-agree tier report
+PASS removing dash-panels-agree -> discovery names test_dash_panels_agree.py
+PASS future-timestamp-gate argv script exists: /home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/test_future_timestamp_gate.py
+PASS future-timestamp-gate timeout positive int 120
+PASS future-timestamp-gate tier report
+PASS removing future-timestamp-gate -> discovery names test_future_timestamp_gate.py
+PASS timestamp-order-gate argv script exists: /home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/test_timestamp_order_gate.py
+PASS timestamp-order-gate timeout positive int 120
+PASS timestamp-order-gate tier report
+PASS removing timestamp-order-gate -> discovery names test_timestamp_order_gate.py
+PASS auditor-dailies-rule argv script exists: /home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/test_auditor_dailies_rule.py
+PASS auditor-dailies-rule timeout positive int 120
+PASS auditor-dailies-rule tier report
+PASS removing auditor-dailies-rule -> discovery names test_auditor_dailies_rule.py
+PASS blender-detect argv script exists: /home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/test_blender_detect.py
+PASS blender-detect timeout positive int 120
+PASS blender-detect tier report
+PASS removing blender-detect -> discovery names test_blender_detect.py
+PASS chat-scan argv script exists: /home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/test_chat_scan.py
+PASS chat-scan timeout positive int 120
+PASS chat-scan tier report
+PASS removing chat-scan -> discovery names test_chat_scan.py
+PASS code-done-evidence argv script exists: /home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/test_code_done_evidence.py
+PASS code-done-evidence timeout positive int 120
+PASS code-done-evidence tier report
+PASS removing code-done-evidence -> discovery names test_code_done_evidence.py
+PASS daily-feeds-constraint argv script exists: /home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/test_daily_feeds_constraint.py
+PASS daily-feeds-constraint timeout positive int 120
+PASS daily-feeds-constraint tier report
+PASS removing daily-feeds-constraint -> discovery names test_daily_feeds_constraint.py
+PASS skills-panel-match argv script exists: /home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/test_skills_panel_match.py
+PASS skills-panel-match timeout positive int 120
+PASS skills-panel-match tier report
+PASS removing skills-panel-match -> discovery names test_skills_panel_match.py
+PASS started-kind-gate argv script exists: /home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/test_started_kind_gate.py
+PASS started-kind-gate timeout positive int 120
+PASS started-kind-gate tier report
+PASS removing started-kind-gate -> discovery names test_started_kind_gate.py
+PASS wrangler-draft argv script exists: /home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/roles/test_wrangler_draft.py
+PASS wrangler-draft timeout positive int 120
+PASS wrangler-draft tier report
+PASS removing wrangler-draft -> discovery names test_wrangler_draft.py
+PASS skills-table-r2 argv script exists: /home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/skills-audit/round2/test_table_r2.py
+PASS skills-table-r2 timeout positive int 120
+PASS skills-table-r2 tier report
+PASS removing skills-table-r2 -> discovery names test_table_r2.py
+PASS photo-apply argv script exists: /home/hatch/workspace/projects/section-zero-blender/kit/test_photo_apply.py
+PASS photo-apply timeout positive int 60
+PASS photo-apply tier film
+PASS removing photo-apply -> discovery names test_photo_apply.py
+PASS tier_of present
+PASS dash-panels-agree not in EXCLUDED
+PASS future-timestamp-gate not in EXCLUDED
+PASS timestamp-order-gate not in EXCLUDED
+PASS auditor-dailies-rule not in EXCLUDED
+PASS blender-detect not in EXCLUDED
+PASS chat-scan not in EXCLUDED
+PASS code-done-evidence not in EXCLUDED
+PASS daily-feeds-constraint not in EXCLUDED
+PASS skills-panel-match not in EXCLUDED
+PASS started-kind-gate not in EXCLUDED
+PASS wrangler-draft not in EXCLUDED
+PASS skills-table-r2 not in EXCLUDED
+PASS no check script entered twice (76)
+FAILED 1
+reviewer-probe-rc=1
