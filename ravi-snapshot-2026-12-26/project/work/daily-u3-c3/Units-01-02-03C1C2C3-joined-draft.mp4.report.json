@@ -1,0 +1,25 @@
+{
+ "kind": "joined",
+ "parts": [
+  "/home/hatch/workspace/projects/section-zero-blender/unit1-final/out/Unit-01-GEN.mp4",
+  "/home/hatch/workspace/your_files/unit2-gen/Unit-02-GEN-preview.mp4",
+  "/home/hatch/workspace/projects/section-zero-blender/work/daily-u3-c3/Unit-03-C1-draft.mp4",
+  "/home/hatch/workspace/projects/section-zero-blender/work/daily-u3-c3/Unit-03-C2-draft.mp4",
+  "/home/hatch/workspace/projects/section-zero-blender/work/daily-u3-c3/Unit-03-C3-draft.mp4"
+ ],
+ "part_sha256": [
+  "8d5556fb2c44d8dec24de5ceee7120b47ab83d1c5aa217af35f060f623f8083c",
+  "2f53ecb3b02c87a31a9228206634ff6a5b7dc7987162888c4cb49f6b59c8149e",
+  "ccc32ec1a8808a683fda852324c18c05c39b9b812061bcd3631e8e5f8e52ead0",
+  "21ca62df97c992e31e32c34289c3f6b02fc191df98cac5f89bdacdfe322eb6bc",
+  "f51ef0219e39e2032afc586f27f4278baacfbec6ea3aaf9d45efc9f5cd446833"
+ ],
+ "audio": "unit3-build/audio/units-01-03c1c2c3-joined.wav",
+ "audio_sha256": "d604ff90ea65d28d23ce7204847349a9abd5b30f18e4f57b00355980b0e69742",
+ "frames": 6292,
+ "video_s": 209.733333,
+ "audio_s": 209.733333,
+ "out": "/home/hatch/workspace/projects/section-zero-blender/work/daily-u3-c3/Units-01-02-03C1C2C3-joined-draft.mp4",
+ "out_sha256": "4aaa3c569569a431c41b386f6fc8609ac4121ac07435c2e4ab7ea9ddb6a4362d",
+ "seconds": 64.2
+}

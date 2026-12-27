@@ -1,0 +1,21 @@
+{
+ "kind": "chunk",
+ "unit": "u3",
+ "chunk": "c03",
+ "range": [
+  1303,
+  2188
+ ],
+ "step": 3,
+ "percent": 40,
+ "samples": 1,
+ "blend_sha256": "1549bdb509424a9d3c3c83d42fa2540dcaa8ba4c384ce04da238ad274dcb7563",
+ "wav": "/home/hatch/workspace/projects/section-zero-blender/unit3-build/audio/u3-gen.wav",
+ "wav_sha256": "0afb0d8dc6b02cbfb77c00f7d345384c54d47c7298df3bf2c34a4ec98e3c58a1",
+ "frames": 886,
+ "video_s": 29.533333,
+ "audio_s": 29.533333,
+ "out": "/home/hatch/workspace/projects/section-zero-blender/work/daily-u3-c3/Unit-03-C3-draft.mp4",
+ "out_sha256": "f51ef0219e39e2032afc586f27f4278baacfbec6ea3aaf9d45efc9f5cd446833",
+ "seconds": 15.3
+}

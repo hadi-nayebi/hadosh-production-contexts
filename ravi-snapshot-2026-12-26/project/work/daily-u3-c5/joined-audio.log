@@ -1,0 +1,14 @@
+cpulock: normal waited 108.7s
+{
+ "out": "/home/hatch/workspace/projects/section-zero-blender/unit3-build/audio/units-01-03c1c2c3c4c5-joined.wav",
+ "sha256": "826179178de5f72acdfe711c90eef132b3f9f648aeaaa09040ad5f8618dce4c9",
+ "samples": 12104000,
+ "frames": 7565.0,
+ "expected_samples": 12104000,
+ "identical_to_full_joined_before_fade": true,
+ "voice_residual_max": 2.9802322387695312e-08,
+ "music_last_sample": -0.0,
+ "fade_start_sample": 12004784,
+ "fade_len_s": 2.067,
+ "verdict": "PASS"
+}

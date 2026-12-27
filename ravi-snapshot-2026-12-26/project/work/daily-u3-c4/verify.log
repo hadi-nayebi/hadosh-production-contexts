@@ -1,0 +1,43 @@
+{
+ "files": [
+  {
+   "file": "/home/hatch/workspace/your_files/unit3-c4/Unit-03-C4-draft.mp4",
+   "sha256": "1c7c1053091fa1d6fcc3504f55249448be405bff3708c75adc75cdb4d0558fd3",
+   "width": 512,
+   "height": 288,
+   "frames": 760,
+   "expected_frames": 760,
+   "video_s": 25.333333,
+   "audio_s": 25.333333
+  },
+  {
+   "file": "/home/hatch/workspace/your_files/unit3-c4/Units-01-02-03C1C2C3C4-joined-draft.mp4",
+   "sha256": "d43e38749f8955470db3d259a9084aa858578ad9f25590999b96033d929668ea",
+   "width": 512,
+   "height": 288,
+   "frames": 7052,
+   "expected_frames": 7052,
+   "video_s": 235.066667,
+   "audio_s": 235.066667
+  },
+  {
+   "file": "/home/hatch/workspace/your_files/unit3-c4/Unit-03-C4-still-f2774.png",
+   "sha256": "4f5197a8a761c3053e862b99f82747528f2150068632f34467d6f018732fe29c",
+   "width": 1280,
+   "height": 720
+  }
+ ],
+ "classification": {
+  "B": 19,
+  "C": 5
+ },
+ "judgment": "pending-hadi",
+ "classified_by": "U3-CARD-CLEARANCE-C4",
+ "reviewed_by": "REV-U3-CARD-CLEARANCE-C4",
+ "film_checks": {
+  "draft-frames": "PASS",
+  "every-frame-compare": "PASS",
+  "unit-gate": "FAIL"
+ },
+ "verdict": "PASS"
+}
