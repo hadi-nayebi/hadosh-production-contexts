@@ -17,7 +17,9 @@ if (P/'audio'/'Unit-08.wav').exists():
  assert abs(snd.frame_duration-sc.frame_end)<=1,(snd.frame_duration,sc.frame_end)
  sc.use_audio=True;sc.sync_mode='AUDIO_SYNC'
 sc['build']=json.dumps({str(p.relative_to(P)):digest(p) for p in sorted(P.rglob('*')) if p.is_file() and p.suffix in ('.json','.py','.ttf','.wav','.png','.blend') and 'unit8-final' not in p.parts and 'renders' not in p.parts},sort_keys=True)
-sc['clock']=json.dumps(clock)
+sc['clock']=json.dumps(sorted(set((at(t),projected(t)) for t in [b for a,b in clock]+[a for a,b in edits])))
+sc['edit_map']=json.dumps(edits)
+sc['score_start']=delivery['cues'][-1]['start']
 sc['mode_reference']=json.dumps({n:frame(t) for n,t in spec['mode_cues'].items()})
 sc['entrance_provisional']=E['provisional']
 sc.frame_set(1)

@@ -9,10 +9,11 @@ def window(o,ps):
  opacity(o,[(at(t),v) for a,b,c,d,m in ps for t,v in ((a,0),(b,m),(c,m),(d,0))])
 def windows(s,begin,full,level=1.):
  fam=s['family']
- if fam=='plurality':return [(begin,full,69.61,70.41,level)]
+ # The spoken family name finishes before the local map withdraws.
+ if fam=='plurality':return [(begin,full,70.06,70.55,level)]
  hold=moment(s['end'])
- if s['word']=='king':return [(begin,full,61.44,62.17,level)]
- return [(begin,full,hold-.24,hold+.10,level),(57.94 if s['word']=='man' else 57.59,58.55,61.44,62.17,level)]
+ if s['word']=='king':return [(begin,full,62.72,63.18,level)]
+ return [(begin,full,hold-.12,hold+.18,level),(58.45 if s['word']=='man' else 57.87,58.89,62.72,63.18,level)]
 def flower(s):
  w=s['word'];other=s['other'];fam=s['family'];cg=fam=='gender'
  t,hit,land,leave=[moment(s[k]) for k in ('lift','hit','land','end')]
@@ -65,13 +66,13 @@ def flower(s):
   end=land-.04 if i else t+.26
   start=land-.32 if i else t+.045
   if cg:
-   show=(at(start),at(end),at(leave-.27),at(leave+.085))
-   w2=tuple(at(x) for x in (58.57,58.96,60.02,60.47))
+   show=(at(start),at(end),at(leave-.07),at(leave+.16))
+   w2=tuple(at(x) for x in (58.52,58.92,60.83,61.23))
    xshift=0 if i else -2
   else:
-   show=tuple(at(x) for x in (start,end,68.36,68.72));w2=None
+   show=tuple(at(x) for x in (start,end,70.13,70.48));w2=None
    xshift=(-49,8)[i]
-  mark=title(word,word,site,point,*show,(xshift,32 if cg else (32 if i else 9)),g,lit(tint,.45) if i else lit(tones['boat']),px=38,window2=w2)
+  mark=title(word,word,site,point,*show,(xshift,36 if cg else (32 if i else 17)),g,lit(tint,.45) if i else lit(tones['boat']),px=38,window2=w2)
   if not i:
    # The type rides the copy and the leading spoke. The printed site,
    # moving name, and lifted tip have one uninterrupted spatial lineage.
@@ -88,22 +89,19 @@ def flower(s):
     a1.handle_right.y=a1.co.y
    # Keep the moving name clear of its own halo. Return to the normal
    # offset during the opening, before comparing the two upper tips.
-   mark['clear_lift']=(at(lifted),at(opened),0 if cg else -24,9 if cg else 0)
-  if cg:
-   for ta,val in [(at(leave+.11),38.),(at(58.23),34.5)]:
-    mark["pixel_size"]=val;mark.keyframe_insert(data_path='["pixel_size"]',frame=at(ta))
- # Adjust the gauges smoothly as the camera climbs out to see all 3 steps.
+   mark['clear_lift']=(at(lifted),at(opened),0 if cg else -24,11 if cg else 4)
+  if cg:mark['pixel_size']=34.5
+ # Keep the same optical weight during each comparison. The tested
+ # close and wide gauges are constant on the raised spokes and their steps.
  if cg:
   for q in list(group(g).objects):
    if q.type!='MESH' or q.data.library is None:continue
    if q.name.startswith(('Registration','Lift glow')):continue
-   for j in [0,1]:
-    val=q.scale[j];q.scale[j]=val;q.keyframe_insert(data_path='scale',index=j,frame=at(57.21))
-    q.scale[j]=val*1.52;q.keyframe_insert(data_path='scale',index=j,frame=at(58.87))
+   for j in [0,1]:q.scale[j]*=1.52
  return site
 def comparisons():
  # One summary is magnified uniformly with respect to its three-dimensional step.
- for fam,t,hit,stop,u,h in [('gender',59.79,61.23,62.60,0,.136),('plurality',67.93,69.13,70.53,.441,.103)]:
+ for fam,t,hit,stop,u,h in [('gender',60.12,61.69,63.57,0,.136),('plurality',68.11,69.19,70.62,.441,.103)]:
   g='06 • Shared steps'
   par=obj('Summary | '+fam,None,g,patch,sphere(u,-.024)*(1+h))
   v=norm(V(spec[fam]['step']))*(.073 if fam=='plurality' else .135)
@@ -111,7 +109,7 @@ def comparisons():
   pair=arrow('Common step | '+fam,g,par,-v*.5,v*.5,col,.00132,.0145,.00507)
   draw(pair,at(t),at(t+1.01))
   for q in pair:window(q,[(t,t+.22,stop-.48,stop,1.)])
-  title('Summary '+fam,fam,par,zero,at(hit-.31),at(hit+.05),at(stop-.42),at(stop),((0,34) if fam=='gender' else (-64,36)),g,lit(col,.27),px=40)
+  title('Summary '+fam,fam,par,zero,at(hit-.31),at(hit+.05),at(stop-.42),at(stop),((0,34) if fam=='gender' else (-13,108)),g,lit(col,.27),px=40)
 def lesson():
  for s in spec['sites']:flower(s)
  comparisons()

@@ -40,23 +40,48 @@ def pchip(rows,t):
  a,b=rows[i:i+2];dt=b[0]-a[0];f=(t-a[0])/dt
  return [a[j]+(b[j]-a[j])*ease(f)+dt*f*(1-f)*((1-f)*tangent(i,j)-f*tangent(i+1,j)) for j in range(1,len(a))]
 flight=[[frame(t),*p] for t,*p in rail['flight_sec_longitude_latitude_altitude_pitch_bank_lens']]
-reveal=[[secframe(t),*p] for t,*p in rail['english_sec_azimuth_tip_depth_screen_x_screen_y_roll']]
+depth_rail=rail['reveal']
+def ff(s):return round(s*30)+1
+reveal=[[ff(t)]for k in ('hold','orbit','side','return')for t in depth_rail[k]]+[[sc.frame_end]]
+def lift(t,a,b,part=.216):
+ # Integral of a cosine acceleration, constant speed, cosine braking path.
+ v=clamp((t-a)/(b-a))
+ def lo(x):return (x-part/pi*sin(x*pi/part))*.5/(1.-part)
+ if v<part:return lo(v)
+ if v>1.-part:return 1.-lo(1-v)
+ return (v-.5*part)/(1-part)
+def depth(t):
+ a,b=depth_rail['orbit'];return ramp(t,a+.25,b)
 def land(fo):
  u,v,h,p,b,l=pchip(flight,fo)
  Q=W@rot('Y',u)@rot('X',-v);pos=Q@(Z*(1+h))
  return pos,Q@rot('X',radians(90-p))@rot('Z',radians(b)),l
-def approach(fo):
- # Travel the long arc around the same tip cluster, prescribing its place
- # in the film gate. One focus rail drives translation, aim and magnification.
- a,d,x,y,b=pchip(reveal,fo)
- # Increase the distance while the side view opens, preserving the tip
- # centroid in the gate. Let the tail ease against an inset margin.
- d+=pchip(rail['tail_clearance_frame_depth'],fo)[0]
- start,end,around=rail['language_basis_turn']
- cone=around*ramp((fo-1)/30,start,end)
- Q=A@rot('Z',radians(cone))@rot('Y',radians(a))@rot('Z',radians(b))
+def pose(t):
+ k=depth_rail
+ a=lift(t,*k['orbit']);b=ramp(t,*k['return'])
+ d0=k['local_depth'];d1=k['side_depth'];d2=k['finish_depth']
+ # Constant-rate changes in visual size, with soft acceleration. This
+ # avoids a collapse in the middle or a second pullback at the end.
+ d=math.exp(interp(interp(math.log(d0),math.log(d1),ramp(t,*k['orbit'])),math.log(d2),b))
+ az=interp(-90.*a,k['finish_azimuth'],b)
+ Q=A@rot('Z',radians(k['finish_cone']*b))@rot('Y',radians(az))@rot('Z',radians(k['finish_roll']*b))
  f=1280*35/cam.data.sensor_width
+ L=spec['reach']*depth(t)
+ # Frame actual end points symmetrically instead of guessing a clearance curve.
+ v=Q.transposed()@(-L*(A@Z))
+ x=640-f*v.x/(2*d-v.z)
+ y=360+f*v.y/(2*d-v.z)
+ if b>0:
+  # Solve depth from each prescribed horizontal endpoint. The origin and
+  # the mean approach their final placements without reversing on screen.
+  side=f*spec['reach']/(2.*d1)
+  x=interp(640+side,k['finish_centroid'][0],b)
+  target_tail_x=interp(640-side,k['finish_origin_x'],b)
+  d=(f*v.x+(target_tail_x-640)*v.z)/(target_tail_x-x)
+  y=360+f*v.y/(2*d-v.z)
+  y=interp(y,k['finish_centroid'][1],b)
  return Q@V(((640-x)*d/f,(y-360)*d/f,d)),Q,35.
+def approach(fo):return pose((fo-1)/30)
 def travel():
  last=None
  def add(f,p,Q,l):
@@ -72,7 +97,7 @@ def travel():
  for fo in range(start+2,first,2):
   q=ease((fo-start)/(first-start))
   add(fo,p0.lerp(p1,q),Q0.to_quaternion().slerp(Q1.to_quaternion(),q).to_matrix(),35)
- for fo in sorted(set(range(first,reveal[-1][0]+1,3))|{r[0] for r in flight+reveal}):
+ for fo in sorted(set(range(first,reveal[0][0],3))|set(range(reveal[0][0],reveal[-1][0]+1,2))|{r[0] for r in flight+reveal}):
   add(fo,*(land(fo) if fo<reveal[0][0] else approach(fo)))
  for o in (cam,cam.data,target):
   for fc in o.animation_data.action.fcurves:
@@ -110,6 +135,8 @@ def title(n,word,par,p,begin,show,fade,stop,offset=(0,0),g='07 • Names',tint=N
   k=obj(('Shade' if sh else 'Text')+' | '+n,d,g,scale)
   # Put the origin wording a little in front of the real XY plane.
   # Z rulers and grid ribbons may otherwise occlude individual letters.
+  if n.startswith('Read coordinate') and sh:
+   under=d.copy();under.offset=.046;under.resolution_u=10;k.data=under
   if n=='common origin':
    if sh:
     under=d.copy();under.offset=.034;under.resolution_u=10;k.data=under
@@ -142,22 +169,5 @@ def fit_cards():
     keys(t,'location',[(start,rest+delta),(stop,rest)])
 
 def canoe():
- g='04 • One number'
- # A spatial photographic print, sampled from the approved opening at f1531.
- n='Unit 2 • canoe at two'
- m=bpy.data.materials.new(n);m.use_nodes=True;nt=m.node_tree;nt.nodes.clear();nd=nt.nodes.new;ln=nt.links.new
- tex=nd('ShaderNodeTexCoord');uv=tex.outputs['Generated'];pic=nd('ShaderNodeTexImage');pic.image=bpy.data.images.load(str(P/'sources/Canoe-02-R5.png'));ln(uv,pic.inputs[0])
- em=nd('ShaderNodeEmission');ln(pic.outputs[0],em.inputs[0])
- sep=nd('ShaderNodeSeparateXYZ');ln(uv,sep.inputs[0])
- def mathnode(op,a,b=None):
-  q=nd('ShaderNodeMath');q.operation=op;ln(a,q.inputs[0])
-  if hasattr(b,'node'):ln(b,q.inputs[1])
-  elif b is not None:q.inputs[1].default_value=b
-  return q.outputs[0]
- x,y=[mathnode('POWER',mathnode('ABSOLUTE',mathnode('SUBTRACT',q,.5)),6.) for q in list(sep.outputs)[:2]]
- rr=nd('ShaderNodeValToRGB');rr.color_ramp.elements[0].position=.0020;rr.color_ramp.elements[0].color=(1,)*4;rr.color_ramp.elements[1].position=.015;rr.color_ramp.elements[1].color=(0,0,0,1);ln(mathnode('ADD',x,y),rr.inputs[0])
- mix=nd('ShaderNodeMixShader');ln(mathnode('MULTIPLY',rr.outputs[0],nd('ShaderNodeObjectInfo').outputs['Alpha']),mix.inputs[0]);ln(nd('ShaderNodeBsdfTransparent').outputs[0],mix.inputs[1]);ln(em.outputs[0],mix.inputs[2]);ln(mix.outputs[0],nd('ShaderNodeOutputMaterial').inputs[0])
- o=obj(n,mesh(n,[(-.63,-.884,0),(.63,-.884,0),(.63,.884,0),(-.63,.884,0)],[(0,1,2,3)],m),g,root)
- o.rotation_quaternion=(A@rot('Y',.40)).to_quaternion()
- keys(o,'location',[(t,A@rot('Y',.4)@(X*x+Z*.06))for t,x in [(10.4,2.42),(11.7,2.01),(13.36,1.95),(15.68,3.36)]]);fade_window(o,10.46,11.45,13.65,15.27)
-
+ import memories08
+ memories08.make()

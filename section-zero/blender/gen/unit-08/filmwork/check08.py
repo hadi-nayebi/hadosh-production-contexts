@@ -23,7 +23,7 @@ from mathutils import Matrix, Vector
 
 PINS = {'sources/Concepts.blend': '77d76ca1a26340f066a7a0d80c66eb587a54ee4d4c0096279fe182ec25a669a3',
         'kit/assets/grid.blend': 'd778f7bafb9ce1e640eef2d0203872a97ae6777615951b0ea1abda72e2b8de3c'}
-CUE_IDS = 'B079.1 B079.2 B079.3 B079.4 B079.5 B079.6 B080 B080.1 B082.1 B082.2 B082.4 B082.5 B082.6 B082.7 B082.8'.split()
+CUE_IDS = 'B079.1 B079.2 B079.3 B079.4 B079.5 B079.6 B080 B080.1 B082.1 B082.2 B082.4 B082.5 B082.6 B082.6a B082.7 B082.8'.split()
 
 
 def check(condition, message):
@@ -267,9 +267,9 @@ def audit(args, report):
     last = round(timing['duration']*30)
     check(scene.frame_start == render['frame_start'] == 1 and scene.frame_end == render['frame_end'] == last,
           'Scene frame range differs from selected timing')
-    check([c['id'] for c in timing['cues']]==CUE_IDS, 'Check all 15 cues in playback order')
+    check([c['id'] for c in timing['cues']]==CUE_IDS, 'Check all 16 cues in playback order')
     check([(c['id'],c.get('text')) for c in timing['cues']]==
-          [(c['id'],c.get('text')) for c in guide['cues']], 'Voice text differs from guide')
+          [(c['id'],c.get('text')) for c in read(root.parent/'approved.json')['cues']], 'Voice text differs from approved narration')
     markers = {m.name:m.frame for m in scene.timeline_markers}
     for c in timing['cues']:
         check(markers.get(c['id']) == 1+round(c['start']*30), 'Incorrect beat marker '+c['id'])

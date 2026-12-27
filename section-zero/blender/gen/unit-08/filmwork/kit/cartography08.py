@@ -167,17 +167,23 @@ def _labels(sites):
         first,last=s['neighbor_starts']
         # Keep a reading beat before every rise. The world point and the
         # print cross at takeoff, before the lifted word moves past the ink.
-        end=s['lift']-.11
+        end=s['lift']-.17
         onset=min(s['start'],s['lift']-.83)
         word(subject,u,v,onset,end,slope,4.30,'focus')
-        word(pair[0],u-.036,v-.022,min(first,onset+.14),s['land']-.04,-.18,2.75)
-        word(pair[1],u+.036,v-.021,min(last,onset+.35),s['land']+.15,.19,3.10)
+        # Leave both adjacent names in their contour bands during takeoff.
+        # They distinguish neighboring islands even after the central word lifts.
+        linger=.05 if subject in ('boat','house') else .15
+        # At the approach angle to the boat island, move the canoe
+        # baseline clear of the print as the edge of the sphere foreshortens.
+        left,below=(.047,.031) if subject=='boat' else (.039,.024)
+        word(pair[0],u-left,v-below,min(first,onset+.06),s['land']+linger,-.18,2.75)
+        word(pair[1],u+.036,v-.021,min(last,onset+.16),s['land']+linger+.11,.19,3.10)
     for text,u,v,a,b,slope in (
-        ('village',-.264,-.061,45.17,46.61,-.18),
-        ('town',-.194,-.055,45.07,46.82,.12),
-        ('city',-.227,-.083,45.47,47.05,.085),
-        ('street',-.150,-.097,45.80,47.30,.20),
-        ('people',-.217,-.024,46.41,48.13,-.12)):
+        ('village',-.264,-.061,44.64,47.46,-.18),
+        ('town',-.195,-.049,44.83,47.88,.12),
+        ('city',-.227,-.083,45.18,48.14,.085),
+        ('street',-.150,-.097,45.52,48.42,.20),
+        ('people',-.217,-.024,46.26,48.59,-.12)):
         word(text,u,v,a,b,slope,3.2,'settlement')
     return labels
 
@@ -293,7 +299,7 @@ def _letterforms(parent,labels,font,frame):
                 keys=[(q['begin'],0.),(q['begin']+.30,.77),(q['lift'],.98),(q['lift']+.20,0.)]
             else:
                 rgb=(.57,.84,.77,1.) if q['role']=='neighbor' else (.56,.76,.87,1.)
-                keys=[(q['begin'],0.),(q['begin']+.36,.63),(q['lift']-.10,.57),(q['lift']+.20,0.)]
+                keys=[(q['begin'],0.),(q['begin']+.33,.70),(q['lift']-.10,.62),(q['lift']+.20,0.)]
             # Keep an entering or departing word blank while clipped by
             # the frame edge. Bake only the exposure times, never the mesh.
             vertices=np.column_stack([points,np.ones(len(points))])

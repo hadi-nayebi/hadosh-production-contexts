@@ -10,9 +10,19 @@ from bisect import bisect_right
 P=pathlib.Path(__file__).resolve().parent.parent
 D=P/'unit8-build'; S=D/'spec'
 spec=B.spec(str(S),'map'); E=B.spec(str(S),'entrance');guide=B.spec(str(S),'guide')
-audio=B.spec(str(S),'timing') if (S/'timing.json').exists() else guide
+delivery=B.spec(str(S),'timing')
+audio=B.spec(str(S),'source-clock')
+edits=B.spec(str(S),'edit')['mapping']
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
-def secframe(t):return round(t*30)+1
+def projected(t):
+ if t<0:return t
+ if t>=edits[-1][0]:return t-edits[-1][0]+edits[-1][1]
+ return sample(t,edits,False)
+def source_time(t):
+ if t>=edits[-1][1]:return t-edits[-1][1]+edits[-1][0]
+ return sample(t,[(y,x)for x,y in edits],False)
+def secframe(t):return round(projected(t)*30)+1
+def film(t):return at(source_time(t))
 def interp(a,b,x):return a+(b-a)*x
 def clamp(v):return max(0.,min(1.,v))
 def ease(t):t=clamp(t);return t*t*(3-2*t)
@@ -46,8 +56,8 @@ def at(seconds):
 def moment(t):return sample(t,clock,False)
 def timing_path():
  r=B.spec(str(S),'render')
- r['frame_end']=round(audio['duration']*30)
- r['markers']=[[c['id'],secframe(c['start'])] for c in audio['cues']]
+ r['frame_end']=delivery['frames']
+ r['markers']=[[c['id'],1+round(30*c['start'])] for c in delivery['cues']]
  (S/'render.json').write_text(json.dumps(r,indent=2)+'\n')
 timing_path()
 bpy.ops.wm.read_factory_settings(use_empty=True)

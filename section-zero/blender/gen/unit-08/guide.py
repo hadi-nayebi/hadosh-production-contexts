@@ -13,7 +13,7 @@ def assemble():
  notes=[
  ("3", "13 registered bearings, 11 inherited names and swarms of new directions","Recover the boat identifier and retire the opening names before the newcomers. Start the orbit.","reveal08.inherit, sphere08.shell"),
  ("4", "Uniform reach and lit tips","Widen. Clear names, let the tips define the sphere and thin out the shafts.","sphere08.density"),
- ("5–6", "Canoe at two, then three orthogonal number lines","Slide toward the real R5 photograph, recenter, illuminate the coordinate values and mark the square corner.","view08.canoe, reveal08.number_lines"),
+ ("5–6", "One number, then two, then three","Recall the same canoe in three earlier views. Follow the moving sample to 12,288, then give three illustrated coordinates their own axes.","memories08.make, reveal08.number_lines"),
  ("7", "Cone heads to points","Back up to show the shell. Let three ghost lines meet their own tips.","sphere08.stars, reveal08.number_lines"),
  ("7–8", "A point and an incomplete path","Approach the pale point. Reveal the dotted thread and a brief fan. Stop the thread before the center.","reveal08.thread"),
  ("8–9", "Tilt toward the horizon","Descend into a grazing view. Surface ink replaces the point field.","view08.path, sphere08.surface"),
@@ -21,11 +21,12 @@ def assemble():
  ("10–11", "man → woman, brother → sister, king → queen","Lift from the registered print. Follow the horizon from one branching origin to the next.","lessons08.flower"),
  ("11–12", "Three pink steps, then gender","Rise and reframe all three. Let the names clear and give their shared direction room.","lessons08.comparisons"),
  ("12–13", "boat → boats, house → houses, then plurality","Frame both plural sites together. Show the steeper mint steps one after another.","lessons08.flower, lessons08.comparisons"),
- ("13", "Return to the full sphere","Retract the branches, climb and recover the thirteen anchors.","sphere08.stars, reveal08.inherit"),
- ("14", "Apparent origin","Push in gently until the apparent hub is aligned. Reuse the five original names.","reveal08.inherit"),
- ("15–16", "True origin and live magnifier","Orbit off axis. Extend the tails during the retreat. Lock side-on for a live crop of the tip end.","reveal08.inherit, reveal08.magnifier"),
- ("16", "Gold mean","Follow the growing mean around the tips without reversing the camera. Keep it unnamed.","reveal08.languages"),
- ("17", "English at the common language origin","Follow the gold shaft and reveal the shared grid. Settle on English. The boat stays in place for B083.","reveal08.languages, continuity.py")]
+ ("13", "Return to the full sphere","Back away until the whole sphere fits. Leave its thirteen original tips lit while the other lights subside.","sphere08.stars, reveal08.inherit"),
+ ("14", "Apparent origin","Trace the thirteen tips back to the hub. Reveal a horizontal grid and hold the local map through the boat reminder.","reveal08.inherit"),
+ ("15–16", "True origin and live magnifier","Leave the local origin on one arc. Magnify the spread for two seconds from the same live frame. Establish the distant origin before the gold arrow.","reveal08.inherit, reveal08.magnifier"),
+ ("16", "What the words share","Recall boatness, then relight the original boat, house and sport arrows in spoken order. Start the gold arrow as the question opens.","reveal08.inherit, reveal08.languages"),
+ ("16", "Gold mean","Allow the gold arrow to reach the average of the thirteen tips before naming the shared direction.","reveal08.languages"),
+ ("17", "English at the common language origin","Name English at the gold tip. Hold the grid and camera steady. The boat stays in place for B083.","reveal08.languages, continuity.py")]
  assert len(notes)==len(cues)==len(approved['cues'])
  marks=render['markers'];ends=[x[1]-1 for x in marks[1:]]+[render['frame_end']]
  text=['# Direction · The concept sphere','','Unit 8 · Standalone · 30 fps · 48 kHz stereo','', 'The first frame contains the lead-in. Each cue below uses its measured local time. The ranges include the pause before the next cue.','']
@@ -34,7 +35,7 @@ def assemble():
   assert k==c['id']==a['id'] and a['text']==c['text']
   assert round(c['start']*30)+1==start
   page,subject,action,control=note
-  msg=c['text'] or 'Silent picture cue · 3 seconds'
+  msg=c['text'] or f'Picture and score · {c["end"]-c["start"]:.2f} seconds'
   text+=['## '+k+' · '+code(c['start'])[3:]+' · '+subject,'',msg,'',action,'',f'Frames {start}–{end} · Storyboard {page} · `{control}`','']
   rows.append([k,start,end,end-start+1,c['start'],c['end'],page,c['text'] or '',subject,action,control])
   ws=c['words']
@@ -45,11 +46,11 @@ def assemble():
   # Breaks use phrases already present in the approved words.
   ends_at={
    'B079.1':['know,'],'B079.2':['ball.'],
-   'B079.3':['number?','GPT-3','numbers','word.','line,'],
+   'B079.3':['number?','three.','GPT-3','numbers','word.','line,'],
    'B079.4':['point,'],'B079.5':['path','dimensions.','begins,','way,'],
    'B079.6':['looking,','later.'],'B080.1':['woman.','sister.'],
    'B082.1':['step.'],'B082.2':['too.','houses:'],
-   'B082.5':['concepts.'],'B082.6':['boats,','away,'],'B082.8':['English.']}.get(k,[])
+   'B082.5':['concepts.'],'B082.6':['boats,','away,'],'B082.6a':['boatness.','sport'],'B082.8':['English.']}.get(k,[])
   parts=[];tmp=[]
   for w in ws:
    tmp.append(w)
@@ -67,7 +68,7 @@ def assemble():
     body=line[:cut]+'\n'+line[cut+1:]
    subs.append(f'{len(subs)+1}\n{code(t0,",")} --> {code(t1,",")}\n{body}\n')
  (out/'Transcript.md').write_text('\n'.join(text)+'\n')
- (out/'Direction-Unit-08-R3.srt').write_text('\n'.join(subs)+'\n')
+ (out/'Direction-Unit-08-R4.srt').write_text('\n'.join(subs)+'\n')
  for f,fields,r in [('Cues','cue first_frame last_frame frames start_sec stop_sec board_page narration subject camera_and_action control',rows),('Words','cue word start_sec end_sec frame cue_offset',words)]:
   with (out/(f+'.csv')).open('w',newline='') as h:
    wr=csv.writer(h);wr.writerow(fields.split());wr.writerows(r)

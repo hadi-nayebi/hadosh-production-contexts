@@ -24,7 +24,7 @@ def mux(frames,out):
    h.seek(-8,2);assert h.read(4)==b'IEND',p
  if out.exists():raise FileExistsError(out)
  out.parent.mkdir(parents=True,exist_ok=True)
- cmd=['ffmpeg','-v','error','-xerror','-nostdin','-n','-framerate',str(fps),'-start_number','1','-i',str(frames/'%05d.png'),'-i',str(audio),'-map','0:v:0','-map','1:a:0','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-threads','6','-crf','15','-preset','medium','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-c:a','aac','-ar','48000','-ac','2','-b:a','192k','-movflags','+faststart','-metadata','title=Direction · Unit 8 · Concept sphere',str(out)]
+ cmd=['ffmpeg','-v','error','-xerror','-nostdin','-n','-framerate',str(fps),'-start_number','1','-i',str(frames/'%05d.png'),'-i',str(audio),'-map','0:v:0','-map','1:a:0','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-threads','6','-crf','15','-preset','medium','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-c:a','aac','-ar','48000','-ac','2','-b:a','320k','-movie_timescale','48000','-movflags','+faststart','-metadata','title=Direction · Unit 8 · Concept sphere',str(out)]
  subprocess.run(cmd,check=True)
  print('Review',out,sha(out))
 def main():

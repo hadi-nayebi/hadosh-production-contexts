@@ -40,7 +40,7 @@ for f in fns:
  high=bool(s.node_tree.nodes['Live side glass'].check and r.use_compositing and detail>1)
  # A larger crop amplifies sampling noise. Spend extra samples on the glass
  # and on the grid crossing the many fine lines in the last hold.
- c.samples=base_samples*(3 if high else 2 if f>=2616 else 1)
+ c.samples=base_samples*(3 if high else 2 if f>=round(s['score_start']*30)+1 else 1)
  r.resolution_percentage=standard*detail if high else standard
  r.filepath=str(dst/('tmp-%d.png'%os.getpid()));bpy.ops.render.render(write_still=True)
  if high:

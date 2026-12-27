@@ -9,8 +9,8 @@ def surface():
  for p in m.polygons:p.use_smooth=True
  m.materials.append(emission('Beneath the printing • petrol',(.004,.017,.027,1),True,True))
  body=obj('ATLAS • Registered surface',m,gg,root)
- props(root,'Surface',[(0,0),(27.35,0),(30.3,1),(32.1,1),(34.2,.17),(38,.25),(40.6,1),(68.85,1),(70.65,.76),(72,0)])
- join_alpha(body,'Surface');vis(body,[(27.35,72)])
+ props(root,'Surface',[(0,0),(27.35,0),(30.3,1),(32.1,1),(34.2,.092),(38,.115),(40.6,1),(68.85,1),(70.25,.77),(71.58,0)])
+ join_alpha(body,'Surface');vis(body,[(27.35,73)])
  chart=obj('ATLAS • Contour register',None,gg,patch)
  stats=cartography08.build(chart,spec['sites'],frame,font)
  for o in chart.children:
@@ -48,14 +48,14 @@ def stars():
  mt=emission('Opal • Point clusters','#ffffff')
  tr=mt.node_tree;em=next(n for n in tr.nodes if n.type=='EMISSION')
  node=tr.nodes.new('ShaderNodeAttribute');node.attribute_name='Tint';tr.links.new(node.outputs[0],em.inputs[0])
- props(root,'Point field',[(24.65,0),(29.95,1),(32,1),(34.62,.25),(37,.27),(40,.74),(41,.66),(44,.02),(68,.02),(69.53,1),(70.15,.85),(71.72,0)])
+ props(root,'Point field',[(24.65,0),(29.95,1),(32,1),(34.62,.087),(37,.092),(40,.74),(41,.66),(44,.02),(68,.02),(69.51,.81),(70.36,.78),(70.94,.40),(72.45,0)])
  drv(em.inputs[1],'default_value',root,'Point field')
  m.materials.append(mt);o=obj('ATLAS • Surface dots',m,'03 • Points',root)
- vis(o,[(24.70,44.1),(68.35,71.74)])
+ vis(o,[(24.70,44.1),(68.35,72.94)])
  # Scale each octahedron down to its own original centre at the map transition.
  o.shape_key_add(name='Points');sk=o.shape_key_add(name='Only the map')
  sk.data.foreach_set('co',[v for d,c,q in tipdirs() for j in range(6) for v in d])
- keys(sk,'value',[(24.7,.99),(29.4,0.),(39,.05),(42.8,.86),(44.,1.),(68.,1.),(69.48,0.),(70.54,0.),(71.74,1.)])
+ keys(sk,'value',[(24.7,.99),(29.4,0.),(39,.05),(42.8,.86),(44.,1.),(68.,1.),(69.48,0.),(70.60,0.),(72.38,1.)])
 def shell():
  G='02 • Additional directions'
  # Separated groups keep the moving wave editable as a unit without
@@ -97,7 +97,10 @@ def density():
  props(root,'Retract shafts',[(0,0),(7.83,0),(9.74,.60),(13.41,.64),(16.95,1)])
  props(root,'Shell light',[(0,.62),(6,.68),(9.37,1),(10.55,.81),(15.46,.56),(25.54,.65),(27.94,.89)])
  crowns={c:emission('Head • '+c,boost(c,1.95)) for c in spec['palette']};stems={c:emission('Ray • '+c,boost(c,.50)) for c in spec['palette']}
+ props(root,'Number line contrast',[(film(20.33),1),(film(22.42),.096),(film(26.23),.096),(film(28.09),1)])
  for m in crowns.values():
-  em=next(n for n in m.node_tree.nodes if n.type=='EMISSION');drv(em.inputs[1],'default_value',root,'Shell light')
+  em=next(n for n in m.node_tree.nodes if n.type=='EMISSION');drv(em.inputs[1],'default_value',root,'Shell light',expr='u*focus')
+  driver=next(fc.driver for fc in m.node_tree.animation_data.drivers if fc.data_path.endswith('default_value'))
+  var=driver.variables.new();var.name='focus';var.targets[0].id=root;var.targets[0].data_path='["Number line contrast"]'
  shell();stars()
 

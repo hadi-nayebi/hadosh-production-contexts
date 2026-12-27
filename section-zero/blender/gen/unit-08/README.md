@@ -1,59 +1,69 @@
 # Direction · Unit 8 · The concept sphere
 
-R3 runs for 2,805 frames at 30 fps, or 93.50 seconds. The picture is 1280 × 720. Each frame spans 1,600 samples per channel in the 48 kHz stereo mix. The clock starts at local frame 1. The two three-second silences belong to the picture.
+R4 is a standalone review. The local clock runs 3,162 frames at 30 fps, or 105.40 seconds. Each 1280 × 720 frame spans 1,600 samples per channel in the 48 kHz stereo mix. Frame 1 starts at zero. The two score-only beats last 5.90 and 1.20 seconds.
 
-## Camera and geometry
+## Follow the sphere
 
-The linked concept scene supplies 13 stable directions. The entrance takes its evaluated camera, bearings, eleven labels, faint rays and origin glow from B079. With the 2,560-frame Unit 7 cut, Unit 8 begins on joined frame 2,561 at sample 4,096,000.
+Select **ATLAS • Concept sphere**. Unit 7 supplies the registered B079 camera, thirteen bearings, eleven names and opening glow. The first appearance inherits the incoming labels. The return to a single boat uses the singular name. The original world tips remain registered throughout the change of scale. At the comparison Unit 7 length of 2,560 frames, the first Unit 8 frame becomes 2,561 at sample 4,096,000.
 
-Select **ATLAS • Concept sphere**. The mode markers locate the change from bearings to points, surface, print, local directions and depth. The contour field controls color and ink on a constant-radius surface. Lora, Fraunces and Oswald distinguish the primary words and their neighbors. Each lift and its ground print share the same angular address. The paired tips use one three-dimensional displacement per family. The larger comparison arrow scales that step uniformly. This geometry illustrates the lesson.
+The three memory layers use the original canoe in the R5 lessons. Each has its own optical framing and all share a broad falloff into the existing world. After the third memory, a moving window samples a deterministic vector. The displayed numbers illustrate the count. They are not measured token coordinates. The width comes from the largest model in [Brown et al., Table 2.1](https://arxiv.org/pdf/2005.14165). The first three decimals return in the same colors at two, three and four tick intervals.
 
-A two-key lift also drives the first leg of each name. The label check protects the gap to its moving glow and keeps the plurality label clear of the left example. The extra camera depth keys in `tail_clearance_frame_depth` are local frames and sphere radii. They keep the shared tail in view.
+The contour pattern changes the ink on a constant-radius surface. The lifted words and their surface print share angular positions. Lora, Fraunces and Oswald distinguish kinds of print. Neighboring maps show a repeated local displacement. Arrows, directions and local maps illustrate an analogy. They are not a reconstruction of the learned geometry of GPT-3.
 
-When the camera withdraws, the thirteen tips stay registered while the tails move. The side magnifier uses the actual frame. The camera then travels from side-on to an oblique view so the growing gold arrow remains visible. The grid is anchored to the shared tail. The last shot names only English and the common origin. The English tip is the centroid of the 13 concept tips.
+The camera clears the horizon before the field recedes to thirteen points. Shafts trace inward from those tips. A level local grid appears, then the view swings around to the distant origin. The magnifier uses the current render. The boat, house and sport examples return as the question is spoken. The gold mean grows from the distant grid to the centroid of the thirteen tips. The camera holds its final placement for 170 frames.
 
-| Change | Source |
+## Find the controls
+
+| Change | File or group |
 | --- | --- |
-| Opening registration | `filmwork/kit/entrance08.py`, `seam.py` |
-| World, shared profiles, timing | `filmwork/kit/space08.py` |
-| Direction density, shell, mode controls | `filmwork/kit/sphere08.py` |
-| Surface ink, curved baselines, print visibility | `filmwork/kit/cartography08.py` |
-| Lens, camera path, type size and canoe | `filmwork/kit/view08.py` |
-| Lift, local axes, displacements and comparison holds | `filmwork/kit/lessons08.py` |
-| Depth, live inset, linked grid, mean and labels | `filmwork/kit/reveal08.py` |
-| Map positions, family steps, camera timing | `filmwork/unit8-build/spec/map.json` and `camera.json` |
-| Build, survey and render | `filmwork/build08.py`, `filmwork/check08.py`, `camera08.py`, `filmwork/render08.py` |
-| Scene handoff and package tests | `continuity.py`, `storycheck.py`, `edit_test.py`, `verify.py` |
+| Opening and optional cut checks | `filmwork/kit/entrance08.py`, `seam.py`, `pair08.py` |
+| Clock conversion and shared profiles | `filmwork/kit/space08.py` |
+| Wave fronts, shell and point field | `filmwork/kit/sphere08.py` |
+| Camera path, label scale and depth | `filmwork/kit/view08.py` |
+| Memory, count and sampled values | `filmwork/kit/memories08.py` |
+| Surface material, print and neighborhood angles | `filmwork/kit/cartography08.py`, `map.json` |
+| Lifts, local axes and paired comparisons | `filmwork/kit/lessons08.py` |
+| Number lines, return, magnifier, grid and English | `filmwork/kit/reveal08.py` |
+| Placement, angle, range and retiming | `filmwork/unit8-build/spec/camera.json`, `edit.json` |
+| Stereo speech, score and optional join | `filmwork/audio/remix.py`, `mix08.py`, `bridge08.py` |
+| Surveys and handoff | `camera08.py`, `revealcheck.py`, `storycheck.py`, `continuity.py` |
 
-## Reproduce the review
+The Git directory contains the Unit 8 code and selected specifications. The matching private Blender archive supplies all media, text, libraries, fonts, timings, checks and the saved scene. The scene-only archive omits the separate audio sources and contains the listening mix. Preserve relative paths. The two archives contain separate saves. Use their own evidence and hashes.
 
-Use a fresh copy of the corresponding R3 archive. This directory in Git contains the Unit 8 logic and picture specifications. The archive supplies the saved scene, linked libraries, shared construction kit, fonts, photographic print, dialogue, timings and measured evidence. Keep the relative paths intact. Use Blender 4.3.2, Python 3.11 or later, FFmpeg and ffprobe. Run these commands from the extracted folder.
+## Check the supplied copy
+
+Use Blender 4.3.2, Python 3.11+, NumPy, FFmpeg and ffprobe. For the optional voice rebuild, FFmpeg needs libsoxr. From a freshly extracted folder run
 
 ```sh
 python3 verify.py
 python3 run.py audit
 python3 run.py handoff
-python3 run.py render shots 1 1441 1612 1800 2029 2462 2510 2657 2701 2805
+python3 run.py render shots 1 363 415 463 528 768 1080 1890 2104 2330 2390 2490 2724 2912 3162
 python3 run.py edit-test disposable
 ```
 
-For a fresh build, duplicate the folder. The build replaces the generated scene and its manifest. Edit the source in this duplicate, then regenerate the scene and its evaluated exit. A rebuild changes the Blender file hash. The supplied checksums and approval evidence describe the original review copy only.
+The edit test changes one print on a disposable copy and checks the two adjacent frames. The automated surveys complement a viewing pass with sound. The SRT is optional and stays separate from the picture.
+
+## Make a local change
+
+Work on a duplicate. Frame numbers start at one and ranges include both endpoints. The initial design clock in `guide.json` maps through `source-clock.json` and the piecewise timing in `edit.json`. Actual delivery markers, word estimates and precise audio offsets come from `timing.json`. The `film(seconds)` helper accepts R4 listening time. Keep updated speech and picture copies of the timing file equal. Rebuild after changing media, timing or geometry. The new save has its own digest. Original receipts belong to the supplied review copy.
 
 ```sh
 python3 run.py build
 python3 run.py audit
 python3 run.py export
+python3 run.py handoff
 python3 guide.py
 blender -b --factory-startup --disable-autoexec -t 2 filmwork/unit8-final/Picture-08-GEN.blend --python-exit-code 1 -P camera08.py -- new-camera.json
+python3 storycheck.py --camera new-camera.json
+blender -b --factory-startup --disable-autoexec -t 2 filmwork/unit8-final/Picture-08-GEN.blend --python-exit-code 1 -P revealcheck.py -- new-reveal.json
 blender -b --factory-startup --disable-autoexec -t 2 filmwork/unit8-final/Picture-08-GEN.blend --python-exit-code 1 -P seam.py -- filmwork/unit8-build/spec/B079.json
-python3 run.py render frames 1:2805
+python3 run.py render frames 1:3162
 python3 run.py encode frames review.mp4
 ```
 
-Frame ranges include both endpoints. The design clock in `guide.json` maps to the recorded clock in `timing.json`. Use a fresh render directory for each edit. The renderer checks the build and render profile before resuming. Cycles uses four samples by default, twelve for the live magnifier at twice the linear resolution, and eight from frame 2,616 to the end. The encode step requires complete PNGs. The optional SRT remains separate.
+Use a new render directory for a new build. A stopped render resumes in its original directory when the profile matches. Cycles uses four samples for ordinary pictures, twelve at twice the linear resolution for the live side glass, and eight from frame 2,970 through the end. The encoder checks the frame sequence and packages H.264, BT.709 and stereo AAC.
 
-## Opening Unit 9
+## Start Unit 9
 
-Read `exit.json` → `shared_scene`. Use `camera.optical_world` for the incoming pose. Reuse the registered grid, pale boat and exact `english_mean`. The idea vector is `transfer.idea_offset_world`, measured from that gold tip. Keep it intact when translating the idea. The original sphere center and the distant common origin are distinct. The camera already holds for 41 frames at the cut.
-
-Begin B083 with the boat still in place. Open the local map around English before lifting the idea. Travel back along English, then reveal Spanish outward from the common origin. The destination word and wider set of languages belong to Unit 9.
+Read `exit.json` and its `shared_scene` block. Start B083 on the held camera in `camera.optical_world`. Reuse the registered language grid, pale boat and `english_mean`. The idea vector is `transfer.idea_offset_world`, measured from that gold tip. The earlier sphere center and the distant common origin are separate anchors. Keep the idea attached on the first frame. The lift, return through the common origin, move along Spanish and arrival of the other languages belong in Unit 9.
