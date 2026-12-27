@@ -150,18 +150,26 @@ class Audit:
         original=self.point('Tip | houseboat')
         if f>=1444:
             self.arrow('Step • original',self.O,original,f)
-        if 1470<=f<=1630:
+        if 1338<=f<=1651:
+            self.check('local sightline pixels',(self.projected(self.O)-self.projected(self.F)).length,f,.04)
+            for k in ('Destination | common','Common origin','Mean • shaft','House mean • shaft'):
+                self.check('premature reveal '+k,int(not self.o[k].hide_render),f,0)
+            self.check('premature common grid',int(not self.guide.hide_render),f,0)
+        if 1478<=f<=1651:
             delta=self.projected(original)-self.projected(self.O)
-            self.check('legible difference',max(0.,30-delta.length),f,0)
+            self.check('legible difference',max(0.,176-delta.length),f,0)
+            self.check('visible step during question',int(self.o['Step • original • shaft'].hide_render or self.o['Step • original • shaft'].color[3]<.98),f,0)
+            if f in (1481,1561,1651):
+                self.data.setdefault('local_step_px',{})[f]=delta.length
             self.data['houseboat_step_pixels']=delta.length
-        if 1470<=f<=2065:
+        if 1743<=f<=2065:
             rays=[self.projected(self.point('Tip | '+key))-self.projected(self.F) for key in self.s['fleet']]
             angles=[math.degrees(math.atan2(-v.y,v.x)) for v in rays]
             spread=max(angles)-min(angles)
             self.check('fleet fan degrees',spread,f,10.)
             self.check('collapsed fleet',max(0.,5.-spread),f,0.)
-            if f in (1561,1816,1961):self.data.setdefault('fan_degrees',{})[f]=spread
-        if 1412<=f<=2045:
+            if f in (1743,1816,1961):self.data.setdefault('fan_degrees',{})[f]=spread
+        if 1706<=f<=2045:
             point=self.o['Destination | common']
             self.check('actual common marker',(point.matrix_world.translation-self.F).length,f,1e-5)
             self.check('common marker on approach',int(point.hide_render or point.color[3]<.95),f,0)
@@ -170,17 +178,38 @@ class Audit:
         tail, tip = self.point('Tail | copy'), self.point('Tip | copy')
         self.arrow('House mean',tail,tip,f)
         self.check('copy tail leaves boatness',(tail-self.O).cross(self.D).length,f,1e-5)
-        if 1631<=f<=1892:
+        if 1686<=f<=1892:
             x,y=self.projected(self.F)
             self.check('destination visible',max(0.,55-x,x-1225,35-y,y-662),f,0)
-            if 1664<=f<=1844:
+            if 1706<=f<=1844:
                 self.check('destination marker',int(self.o['Destination | common'].hide_render),f,0)
-            if 1700<=f<=1892:
+            if 1718<=f<=1892:
                 self.check('common origin text',int(self.o['Common origin'].hide_render),f,0)
         if f in (1716,1754,1826,1892):
             self.data.setdefault('return_progress',{})[f]=(tail-self.O).length/self.s['distance']
-        if 1630<=f<=2065:
+        if 1651<=f<=2065:
             a,b,c,d=[self.projected(v) for v in (self.O,original,tail,tip)]
+            if f<=1892:
+                spread=(a-self.projected(self.F)).length
+                travel=(tail-self.O).length/self.s['distance']
+                if f==1651:
+                    self.check('equal at copy cue',max((a-c).length,(b-d).length),f,.05)
+                if f>=1656:
+                    self.check('coincident camera and copy start',int(spread<.4 or travel<.001 or self.o['House mean • shaft'].hide_render),f,0)
+                if f==1686:
+                    self.check('pullback on back',int(spread<160 or (a-c).length<9),f,0)
+                if f==1716:
+                    self.check('common origin during trip',int(spread<415 or travel>.25 or self.guide.hide_render),f,0)
+                if f in (1651,1656,1666,1686,1706,1716,1743,1776,1816,1831,1892):
+                    self.data.setdefault('camera_and_copy',{})[f]=dict(origin_gap_px=spread,travel=travel,
+                        original_px=(a-b).length,copy_px=(c-d).length,tail_px=list(c),tip_px=list(d))
+                if f>1651:
+                    self.check('projected copy shrink',max(0.,self.last_projected-(d-c).length),f,.05)
+                    self.check('projected return reversal',max(0.,c.x-self.last_x),f,.05)
+                self.last_projected=(d-c).length
+                self.last_x=c.x
+                for point in (a,b,c,d):
+                    self.check('follow margin',max(0.,55-point.x,point.x-1225,32-point.y,point.y-675),f,0)
             self.check('original vs copy degrees',math.degrees((b-a).angle(d-c)),f,1.5)
             self.check('visible original',max(0.,21.-(b-a).length),f,0.)
             if f>=1892:

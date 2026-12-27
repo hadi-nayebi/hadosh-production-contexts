@@ -6,7 +6,7 @@ M={};offsets={};focal={}
 FPX=1280*35/36
 def sample():
  # Cache points for type only. The diagram and its axes are built in the fixed film frame.
- for f in sorted(set(range(1,end+1,6))|{end}):
+ for f in sorted(set(range(1,end+1,6))|set(range(1340,1893))|{end}):
   sc.frame_set(f);M[f]=sc.camera.matrix_world.copy()
   offsets[f]=(640-sc.camera.data.shift_x*1280,360+sc.camera.data.shift_y*1280);focal[f]=sc.camera.data.lens*1280/36
  sc.frame_set(1)
@@ -60,6 +60,13 @@ def drawing(name,origin,px,width,start,finish,source_frame,turn=.16):
  root.rotation_mode='QUATERNION'
  vec(root,'rotation_quaternion',[(f,q@Euler((-.085,i,0)).to_quaternion())for f,i in [(start-16,-turn),(finish,turn)]])
  pop(root,start,finish,width*z/focal[min(M,key=lambda f:abs(f-origin))]/w)
+ if start==1455:
+  # Mount only the close-view illustration at a fixed reading size.
+  mount=empty('Illustration mount | houseboat')
+  place(mount,[(start-19,x,y),(finish,x,y)])
+  root.parent=mount;root.location=(0,0,0)
+  vec(root,'rotation_quaternion',[(f,Euler((-.085,i,0)).to_quaternion()) for f,i in [(start-16,-turn),(finish,turn)]])
+  pop(root,start,finish,width/w)
  for part in parts:
   child=add(part.copy(),'05 • Wire fleet');child.name='Illustration | '+name+' '+str(start)+' '+part.name.split(' | ')[1]
   if child.animation_data:child.animation_data_clear()
@@ -79,12 +86,14 @@ def install(tips,local,far,mean,house):
  for k,x,y,size,a in [('carrack',174,330,180,1084),('kayak',179,590,189,1140),('cutter',1080,549,133,1176),('houseboat',1077,355,158,1301),('liner',1064,109,173,1241)]:
   drawing(k,1230,(x,y,.137),size,a,1325,1300)
  tag('Voyage',1063,180,20,tea,1241,1325)
- drawing('houseboat',1530,(1115,365,.253),174,1463,1635,335,.105)
+ drawing('houseboat',1530,(1060,345,.253),200,1455,1640,335,.105)
  for k in ['houseboat','cutter','liner','kayak','carrack']:
   for part in ('detail','line','gold','rim'):
    bpy.data.objects.remove(ob(k+' | '+part),do_unlink=True)
- tag('Destination',1090,133,23,tea,1360,1640,track=[(1343,1011,274),(1470,1087,97),(1640,1087,97)],leader=tips['houseboat'],side=-1)
- tag('Boatness',620,168,29,gold,1458,2060,track=[(1441,1060,255),(1630,1060,255),(1745,1006,388),(1892,1032,515),(2060,1032,515)],leader=local,side=-1)
- tag('Common origin',246,644,24,ivory,1460,2050,track=[(1443,251,655),(1630,251,655),(1892,389,675),(2050,389,675)])
+ tag('Destination',1090,133,23,tea,1360,1640,track=[(1343,1011,274),(1470,1010,198),(1640,1010,198)],leader=tips['houseboat'],side=-1)
+ tag('Boatness',620,168,29,gold,1458,2060,track=[(1441,944,535),(1651,944,535),(1691,922,501),(1745,969,368),(1785,985,391),(1892,1032,515),(2060,1032,515)],leader=local,side=-1)
+ import camera06 as view
+ anchors=[(f,view.shot(f)[3].x,view.shot(f)[3].y+62) for f in range(1690,2051,3)]
+ tag('Common origin',246,644,24,ivory,1718,2050,track=anchors)
  tag('House',359,96,38,gold,1931,2075,leader=house,side=1)
  sc.frame_set(1)

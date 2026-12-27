@@ -79,6 +79,14 @@ def addshaft(shaftname,headname,origin,tip,palette,widths,heads,op,spans):
  neck=cap(hd,origin,tip,heads);shaft(sh,origin,neck,widths)
  for o in (sh,hd):show(o,op,spans)
  return sh,hd
+# Maintain line weights as the focal length follows the copy.
+def stroke(f):
+ n,d,k,_,_=view.shot(f)
+ return (d-dist*n.dot(d4))/k
+def follow_radius(start,a,b):
+ return [(f,stroke(f)*(a+(b-a)*view.step(f))) for f in range(start,1892,3)]
+def follow_cap(start,w,h,x,y):
+ return [(f,stroke(f)*(w+(x-w)*view.step(f)),stroke(f)*(h+(y-h)*view.step(f))) for f in range(start,1892,3)]
 for j,k in enumerate(names):
  start=V(E['tips'][k]);finish=V(spec['chosen_tips'][k]);t=tips[k]=empty('Tip | '+k)
  # Each new property changes one coordinate. Completed values stay fixed as subsequent selectors turn.
@@ -95,10 +103,10 @@ for j,k in enumerate(names):
   op.extend([(cue-19,op[-1][1]),(cue,emphasis)])
  # Retain every comparison arrow as the tail moves to the distant origin.
  bright=k=='houseboat'
- op.extend([(1335,1 if bright else .68),(1460,1 if bright else .53),(1640,1 if bright else .53),(1870,.90 if bright else .46),(2050,.85 if bright else .42),(2110,0)])
+ op.extend([(1335,1 if bright else .68),(1410,1 if bright else .22),(1480,.63 if bright else .155),(1651,.63 if bright else .155),(1727,1 if bright else .53),(1870,.90 if bright else .46),(2050,.85 if bright else .42),(2110,0)])
  last=2109
  # A constant projected neck until the long axial sightline has opened up.
- widths=[(1,.00034),(77,.00039),(660,.00039),(912,.00040),(1270,.00040),(1338,.00039),(1470,.00140 if bright else .00090),(1630,.00140 if bright else .00090)]
+ widths=[(1,.00034),(77,.00039),(660,.00039),(912,.00040),(1270,.00040),(1338,.00039)]
  heads=[(f,r*3.65,r*10) for f,r in widths if f<1262]
  for f in range(1262,1893,3):
   n,d,zoom,screen,target=view.shot(f);eye=target+d*n
@@ -112,7 +120,9 @@ for j,k in enumerate(names):
   radius=min(.014,(4.6 if bright else 3.4)*neck/zoom)
   length=min(.105,(finish-startpt).length*fraction)
   heads.append((f,radius,length))
-  if f>1630:widths.append((f,(1.37 if bright else .96)*zp/zoom))
+  if f>1338:
+   weight=(1.37 if bright else .96)
+   widths.append((f,(1.8+(weight-1.8)*smooth((f-1338)/140))*zp/zoom))
  sh,hd=addshaft('Shaft | '+k,'Head | '+k,tail,t,rgba,widths,heads,op,[(1,last)])
  pin=solid(ob('Pin | '+k),rgba);pin.parent=t
  size(pin,[(f,r*1.62)for f,r in widths]);show(pin,op,[(1,last)])
@@ -124,27 +134,27 @@ for j,k in enumerate(names):
    keys(o,'color',idx,[(1,rgba[idx]),(672,rgba[idx]),(863,v)]+beats)
 # Restore the mean as a point on the opening frame. During the side view it reaches the real local hub.
 ms,mh=addshaft('Mean • shaft','Mean • head',far,local,dawn,
- [(1,.00035),(1340,.00042),(1470,.00245),(1630,.00245),(1760,.0027),(1892,.0034)],
- [(1,.0009,.003),(1350,.001,.006),(1470,.007,.018),(1630,.007,.018),(1760,.008,.021),(1892,.009,.025)],
- [(1,1),(25,1),(50,0),(1340,0),(1410,1),(1630,1),(2020,1),(2108,0)],[(1,49),(1341,2107)])
+ [(1,.00035),(1340,.00042)]+follow_radius(1651,2.65,2.24)+[(1892,.0034)],
+ [(1,.0009,.003),(1350,.001,.006)]+follow_cap(1651,6,16,6,16)+[(1892,.009,.025)],
+ [(1,1),(25,1),(50,0),(1651,0),(1676,1),(2020,1),(2108,0)],[(1,49),(1652,2107)])
 mh.color=(1,.68,.12,1)
 hearth=solid(ob('Distant | hearth'),dawn);hearth.parent=local
-size(hearth,[(1,.00035),(30,.0007),(680,.00092),(1260,.0009),(1465,.0042),(1630,.0042),(1824,.005),(1890,.0054)])
+size(hearth,[(1,.00035),(30,.0007),(680,.00092),(1260,.0009),(1338,.0009)]+follow_radius(1341,7.8,3.55)+[(1892,.0054)])
 show(hearth,[(1,0),(18,1),(2050,1),(2108,0)],[(2,2107)])
 # Compare the original step with a translated, growing copy of the same vector.
 start=empty('Tail | copy');endcopy=empty('Tip | copy');endcopy.parent=start
-vec(start,'location',[(f,O-d4*x+U*y)for f,x,y,r in spec['copy']])
-vec(endcopy,'location',[(f,H*(step+(dist-step)*x/dist))for f,x,y,r in spec['copy']])
+vec(start,'location',[(f,O-d4*x+U*y)for f,x,y,r in spec['copy']],'LINEAR')
+vec(endcopy,'location',[(f,H*(step+(dist-step)*x/dist))for f,x,y,r in spec['copy']],'LINEAR')
 # Tip | houseboat is the only endpoint. The difference starts at the tip of boatness.
 original=tips['houseboat']
 so,ho=addshaft('Step • original • shaft','Step • original • head',local,original,linen,
- [(1430,.0015),(1470,.00235),(1630,.00235),(1760,.0028),(1892,.0031)],
- [(1430,.0045,.008),(1470,.0057,.010),(1630,.0057,.010),(1760,.00675,.011),(1892,.0074,.012)],
- [(1420,0),(1468,1),(1760,1),(1845,.86),(1995,.85),(2070,0)],[(1421,2069)])
+ follow_radius(1420,3.0,2.03)+[(1892,.0031)],
+ follow_cap(1420,8,21,4.86,7.85)+[(1892,.0074,.012)],
+ [(1440,0),(1478,1),(1760,1),(1845,.86),(1995,.85),(2070,0)],[(1441,2069)])
 hs,hh=addshaft('House mean • shaft','House mean • head',start,endcopy,dawn,
- [(1630,.00235),(1700,.00245),(1750,.00285),(1824,.0034),(1892,.0039),(2066,.0039),(2140,.0016),(2200,.00082),(2346,.00034)],
- [(1630,.0057,.010),(1690,.008,.018),(1750,.01,.022),(1824,.012,.031),(1892,.014,.034),(2066,.014,.034),(2140,.005,.015),(2200,.0018,.006),(2346,.00096,.003)],
- [(1630,0),(1643,1),(2145,1),(2205,.79),(2264,1),(2346,1)],[(1631,2346)])
+ follow_radius(1651,3.0,2.56)+[(1892,.0039),(2066,.0039),(2140,.0016),(2200,.00082),(2346,.00034)],
+ follow_cap(1651,8,21,9.2,22.35)+[(1892,.014,.034),(2066,.014,.034),(2140,.005,.015),(2200,.0018,.006),(2346,.00096,.003)],
+ [(1651,0),(1662,1),(2145,1),(2205,.79),(2264,1),(2346,1)],[(1652,2346)])
 # Shells follow the head itself, including a change of angle or scale during the accent.
 def breathe(hd,label,peaks,col):
  for i,(r,opacity) in enumerate([(1.23,.12),(1.43,.088),(1.64,.063),(1.91,.044),(2.17,.027),(2.50,.016),(2.9,.009)]):
@@ -169,7 +179,7 @@ for f in shot_frames:
   n,d,k,offset,aim=view.shot(f)
   sizes.append((f,7.9*(d-n.dot(FAR-aim))/k))
 size(destination,sizes)
-show(destination,[(1338,0),(1388,1),(2080,1),(2185,0)],[(1339,2184)])
+show(destination,[(1686,0),(1706,1),(2080,1),(2185,0)],[(1687,2184)])
 for name in ['Registration 0']:
  bpy.data.objects.remove(ob(name),do_unlink=True)
 print('BOATS READY',flush=True)

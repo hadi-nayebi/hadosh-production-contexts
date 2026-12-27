@@ -6,7 +6,7 @@ D=d4;H=V(spec['house_direction']).normalized();Z=spec['distance']
 K=1280*35/36;D0=C['map_distance']
 A=orbit(C['comparison_azimuth'],C['comparison_elevation'],1)
 N=orbit(C['close_azimuth'],C['close_elevation'],1)
-orig=V(C['map_center']);close=V(C['close_origin']);common=V(C['comparison_origin'])
+orig=V(C['map_center']);near=V(C['local_center']);common=V(C['comparison_origin'])
 def ease(x):
  x=min(1,max(0,x))
  return x*x*x*(10+x*(-15+x*6))
@@ -21,7 +21,8 @@ def path(f):
  return .025*math.expm1(math.log1p(Z/.025)*q)
 def tail(f):return O-D*path(f)
 def qcam(n):return n.to_track_quat('Z','Y')
-def step(f):return smooth((f-1630)/262)
+launch,land=spec['copy'][0][0],spec['copy'][-1][0]
+def step(f):return smooth((f-launch)/(land-launch))
 # Keep the approved map basis and the original final push along the house direction.
 a0,e0,r0,w0=C['landing_reference']
 B0=orbit(a0,e0,1)
@@ -39,24 +40,39 @@ def shot(f):
  if f<=1338:
   t=smooth((f-1)/73);d=(Matrix(E['camera']).translation-O).length
   return D,d+(D0-d)*t,K,V((640,360)).lerp(orig,t),O
- if f<=1470:
-  # Open the two projected centers at an eased rate, avoiding a magnified fan.
-  u=ease((f-1338)/132)
-  end=C['close_width']/(Z*uv(N,D).length)
-  scale=(K/D0)*(end*D0/K)**u
-  phi=math.asin(min(1.,u*C['close_width']/(Z*scale)))
-  n=D.slerp(N,phi/D.angle(N))
-  r=D0*((C['close_distance']-Z*N.dot(D))/D0)**u
-  return n,r+Z*n.dot(D),scale*r,orig.lerp(close,u),FAR
- if f<=2065:
-  # The house step and the copy stay in the same camera throughout the comparison.
+ if f<=launch:
+  # Look along boatness. Both origins project to one point. Ease toward the
+  # houseboat without exposing the shaft behind it. Frame the true difference.
+  start,rest=C['local_focus']
+  u=.93*smooth((f-start)/(rest-start))+.07*smooth((f-start)/(launch-start))
+  d=(D0+Z)*(C['close_distance']/(D0+Z))**u
+  step3=H*spec['step']
+  initial=K*uv(D,step3).length/(D0-step3.dot(D))
+  wanted=initial+(C['local_step_pixels']-initial)*u
+  k=wanted*(d-Z-step3.dot(D))/uv(D,step3).length
+  return D,d,k,orig.lerp(near,u),FAR
+ if f<land:
+  # Film the travelling arrow with the same clock as the physical copy.
+  # Its base rides the mean. The lens follows the real step as it grows.
+  turn,apex=C['copy_arc']
+  a=smooth(min(1.,(f-launch)/(turn-launch))**C['return_curve'])
+  v=smooth((f-turn)/(land-turn))
+  n=D.slerp(N,a) if f<turn else orbit(C['close_azimuth']*(1-v)+C['comparison_azimuth']*v,C['close_elevation']*(1-v)+C['comparison_elevation']*v,1)
+  d=C['close_distance']*(C['comparison_lens_distance']/C['close_distance'])**v
   q=step(f)
-  a=C['close_azimuth']*(1-q)+C['comparison_azimuth']*q
-  e=C['close_elevation']*(1-q)+C['comparison_elevation']*q
-  n=orbit(a,e,1)
-  d=C['close_distance']*(C['comparison_lens_distance']/C['close_distance'])**q
-  w=C['close_width']*(1-q)+C['comparison_width']*q
-  return n,d,framing(n,d,w),close.lerp(common,q),FAR
+  base=D*(Z*(1-q))
+  apex3=base+H*(spec['step']+(Z-spec['step'])*q)
+  def project(u):return uv(n,u)/(d-u.dot(n))
+  final=framing(A,C['comparison_lens_distance'],C['comparison_width'])*Z*uv(A,H).length/(C['comparison_lens_distance']-Z*A.dot(H))
+  pixels=C['local_step_pixels']+(final-C['local_step_pixels'])*q**C['copy_growth_power']
+  k=pixels/(project(apex3)-project(base)).length
+  relative=k*project(base)
+  x=near.x+(common.x-near.x)*q
+  y=near.y+(apex-near.y)*smooth((f-launch)/(turn-launch))+(common.y-apex)*v
+  return n,d,k,V((x-relative.x,y+relative.y)),FAR
+ if f<=2065:
+  d=C['comparison_lens_distance']
+  return A,d,framing(A,d,C['comparison_width']),common,FAR
  _,d0,k0,p0,_=shot(2065)
  u=smooth((f-2065)/187)
  theta=A.angle(H)
@@ -88,7 +104,7 @@ def camera_pose(f):
  n,r,k,p,t=shot(f)
  return t+n*r,(qcam(n) if f<=2065 else closing(arrival(f)))
 def install(cam):
- frames=sorted(set([1,74,1338,1470,1630,1892,2065,2252,2346]+list(range(1,75,3))+list(range(1338,1471,2))+list(range(1630,1892,2))+list(range(2065,2347))))
+ frames=sorted(set([1,74,1338,1470,1630,1892,2065,2252,2346]+list(range(1,75,3))+list(range(1338,land+1))+list(range(2065,2347))))
  solid(cam,(1,1,1,1));sc.camera=cam;cam.data.clip_start=.0001;cam.data.clip_end=65;cam.data.dof.use_dof=False
  pts=[];rot=[];lens=[];dx=[];dy=[]
  for f in frames:

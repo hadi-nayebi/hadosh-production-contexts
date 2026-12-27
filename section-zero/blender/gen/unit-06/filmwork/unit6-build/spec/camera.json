@@ -4,10 +4,6 @@
     640,
     407
   ],
-  "close_origin": [
-    251,
-    580
-  ],
   "close_distance": 6.7,
   "close_azimuth": -96,
   "close_elevation": 18,
@@ -20,11 +16,25 @@
   "comparison_lens_distance": 3.45,
   "comparison_width": 520,
   "landing_distance": 0.181,
-  "close_width": 778,
   "landing_reference": [
     -126.75,
     18,
     3.95,
     600
-  ]
+  ],
+  "local_center": [
+    614,
+    394
+  ],
+  "local_step_pixels": 182,
+  "local_focus": [
+    1338,
+    1495
+  ],
+  "copy_arc": [
+    1743,
+    382
+  ],
+  "return_curve": 1.68,
+  "copy_growth_power": 1.35
 }
