@@ -1,0 +1,69 @@
+{
+ "checks": [
+  {
+   "code": "G8",
+   "ok": false,
+   "msg": "Common grid (visible f1357-1649, f1981-2221, f2973-3121): grid Z vs world Z worst 55.82 deg at f3065; X/Y out of world XY worst 55.82 deg at f1369",
+   "grid": "Common grid",
+   "worst_deg": 55.816,
+   "worst_f": 3065
+  },
+  {
+   "code": "G8",
+   "ok": false,
+   "msg": "Origin grid (visible f189-233, f297-333, f753-877, f1749-2017, f3089-3157, f3213-3236): grid Z vs world Z worst 55.82 deg at f305; X/Y out of world XY worst 55.82 deg at f325",
+   "grid": "Origin grid",
+   "worst_deg": 55.816,
+   "worst_f": 305
+  },
+  {
+   "code": "G9",
+   "ok": true,
+   "msg": "Common grid vs shaft tails on 147 shared frames: worst 0.0000 u (None at fNone), 0.0 px",
+   "grid": "Common grid",
+   "worst_u": 0.0,
+   "worst_px": 0.0,
+   "bad": ""
+  },
+  {
+   "code": "G9",
+   "ok": false,
+   "msg": "Origin grid vs shaft tails on 75 shared frames: worst 1.0230 u (canoe at f3089), 7053.7 px; off-hub frames f297-333, f849-877, f3089-3157, f3213-3236",
+   "grid": "Origin grid",
+   "worst_u": 1.023,
+   "worst_px": 7053.7,
+   "bad": "f297-333, f849-877, f3089-3157, f3213-3236"
+  },
+  {
+   "code": "G10",
+   "ok": false,
+   "msg": "window f186-3236 (fan is the subject from the first grid to the end (FRAME-AUDIT-U5 grid gaps; proposed, not decided)): no grid on 463 of 764 sampled frames: f186, f237-293, f337-749, f881-1353, f1653-1745, f2225-2969, f3161-3209",
+   "window": [
+    186,
+    3236
+   ],
+   "gone": "f186, f237-293, f337-749, f881-1353, f1653-1745, f2225-2969, f3161-3209"
+  },
+  {
+   "code": "G11",
+   "ok": true,
+   "msg": "cards/models vs tips/pins/balls, 2 covers x 26 points: 0 pairs under 8 px"
+  }
+ ],
+ "flags": [
+  "FLAG G10 window f186-3236: grid alpha below 50% of its peak 0.600 on f221-233, f297-333, f769-869, f1797-1977, f2029-2189, f3025-3073, f3125-3157, f3213-3236 (min 0.055)"
+ ],
+ "rows": [],
+ "result": "FAIL",
+ "failed": [
+  "G10",
+  "G8",
+  "G9"
+ ],
+ "options": {
+  "unit": "u5",
+  "source": "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/project/Direction-05-Ravi-v7-land.blend",
+  "step": 4,
+  "eval": "fcurve"
+ }
+}

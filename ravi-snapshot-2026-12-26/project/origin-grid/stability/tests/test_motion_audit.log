@@ -1,0 +1,977 @@
+
+===== new path, world grids
+PASS G1 Common grid f2972-3123 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 0.00e+00
+PASS G2 Common grid f2972-3123 axes 90 deg: worst 0.000 deg off
+PASS G4 Common grid f2972-3123 on-screen: AX0 total 5.73 range 5.73 maxstep 0.330@f3123 visible-span 4.92; AX1 total 4.57 range 4.57 maxstep 0.242@f3123 visible-span 4.29; edge-on min 17.8@f3123
+PASS G6 Common grid f2972-3123 grid-caused step max 0.000 px, 0.0000 deg
+PASS G1 Origin grid f3075-3236 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 0.00e+00
+PASS G2 Origin grid f3075-3236 axes 90 deg: worst 0.000 deg off
+PASS G3 Origin grid f3075-3236 centre to O: 0.00e+00 u, 0.00 px max
+INFO Origin grid f3075-3236 edge-on min 9.5 deg at f3236 (no limit for local grids)
+PASS G6 Origin grid f3075-3236 grid-caused step max 0.000 px, 0.0000 deg
+PASS G5 grids together on 49 frames: worst axis mismatch 0.000 deg
+INFO W objects checked 0, violations 0, flags 0
+OVERALL PASS 
+
+===== existing camera
+PASS G1 Common grid f2972-3123 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 0.00e+00
+PASS G2 Common grid f2972-3123 axes 90 deg: worst 0.000 deg off
+FAIL G4 Common grid f2972-3123 on-screen: AX0 total 89.77 range 89.77 maxstep 1.551@f3025 visible-span 87.49; AX1 total 83.55 range 83.55 maxstep 1.305@f3107 visible-span 179.80; edge-on min 8.2@f3123
+PASS G6 Common grid f2972-3123 grid-caused step max 0.000 px, 0.0000 deg
+PASS G1 Origin grid f3075-3236 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 0.00e+00
+PASS G2 Origin grid f3075-3236 axes 90 deg: worst 0.000 deg off
+PASS G3 Origin grid f3075-3236 centre to O: 0.00e+00 u, 0.00 px max
+INFO Origin grid f3075-3236 edge-on min 9.5 deg at f3136 (no limit for local grids)
+PASS G6 Origin grid f3075-3236 grid-caused step max 0.000 px, 0.0000 deg
+PASS G5 grids together on 49 frames: worst axis mismatch 0.000 deg
+INFO W objects checked 0, violations 0, flags 0
+OVERALL FAIL failed: G4
+
+===== local off origin
+PASS G1 Common grid f2972-3123 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 0.00e+00
+PASS G2 Common grid f2972-3123 axes 90 deg: worst 0.000 deg off
+PASS G4 Common grid f2972-3123 on-screen: AX0 total 5.73 range 5.73 maxstep 0.330@f3123 visible-span 4.92; AX1 total 4.57 range 4.57 maxstep 0.242@f3123 visible-span 4.29; edge-on min 17.8@f3123
+PASS G6 Common grid f2972-3123 grid-caused step max 0.000 px, 0.0000 deg
+PASS G1 Origin grid f3075-3236 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 0.00e+00
+PASS G2 Origin grid f3075-3236 axes 90 deg: worst 0.000 deg off
+FAIL G3 Origin grid f3075-3236 centre to O: 1.56e-01 u, 1001.28 px max
+INFO Origin grid f3075-3236 edge-on min 7.5 deg at f3236 (no limit for local grids)
+PASS G6 Origin grid f3075-3236 grid-caused step max 0.000 px, 0.0000 deg
+PASS G5 grids together on 49 frames: worst axis mismatch 0.000 deg
+INFO W objects checked 0, violations 0, flags 0
+OVERALL FAIL failed: G3
+
+===== tilted distant
+PASS G1 Common grid f2972-3123 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 0.00e+00
+PASS G2 Common grid f2972-3123 axes 90 deg: worst 0.000 deg off
+FAIL G4 Common grid f2972-3123 on-screen: AX0 total 5.73 range 5.73 maxstep 0.330@f3123 visible-span 4.38; AX1 total 6.34 range 6.34 maxstep 0.325@f3123 visible-span 18.03; edge-on min 52.8@f3123
+PASS G6 Common grid f2972-3123 grid-caused step max 0.000 px, 0.0000 deg
+PASS G1 Origin grid f3075-3236 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 0.00e+00
+PASS G2 Origin grid f3075-3236 axes 90 deg: worst 0.000 deg off
+PASS G3 Origin grid f3075-3236 centre to O: 0.00e+00 u, 0.00 px max
+INFO Origin grid f3075-3236 edge-on min 9.5 deg at f3236 (no limit for local grids)
+PASS G6 Origin grid f3075-3236 grid-caused step max 0.000 px, 0.0000 deg
+FAIL G5 grids together on 49 frames: worst axis mismatch 35.000 deg at f3075 Common grid f2972-3123 vs Origin grid f3075-3236
+INFO W objects checked 0, violations 0, flags 0
+OVERALL FAIL failed: G4, G5
+
+===== skewed
+PASS G1 Origin grid f3075-3236 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 0.00e+00
+FAIL G2 Origin grid f3075-3236 axes 90 deg: worst 41.000 deg off
+PASS G3 Origin grid f3075-3236 centre to O: 0.00e+00 u, 0.00 px max
+INFO Origin grid f3075-3236 edge-on min 9.5 deg at f3236 (no limit for local grids)
+PASS G6 Origin grid f3075-3236 grid-caused step max 0.000 px, 0.0000 deg
+INFO W objects checked 0, violations 0, flags 0
+OVERALL FAIL failed: G2
+
+===== grid pinned
+FAIL G1 Origin grid f3075-3236 constant: origin drift 2.54e-02 u, axes drift 0.0000 deg, L drift 0.00e+00
+PASS G2 Origin grid f3075-3236 axes 90 deg: worst 0.000 deg off
+INFO G3 Origin grid f3075-3236: free (origin [3.800485, 2.236244, 1.006074])
+INFO Origin grid f3075-3236 edge-on min 8.2 deg at f3236 (no limit for local grids)
+FAIL G6 Origin grid f3075-3236 grid-caused step max 12.136 px, 0.0000 deg at f3173
+INFO W objects checked 0, violations 0, flags 0
+OVERALL FAIL failed: G1, G6
+
+===== replacement jump
+FAIL G1 Origin grid f3075-3236 constant: origin drift 1.73e-02 u, axes drift 0.0000 deg, L drift 0.00e+00
+PASS G2 Origin grid f3075-3236 axes 90 deg: worst 0.000 deg off
+INFO G3 Origin grid f3075-3236: free (origin [3.792702, 2.224241, 1.026972])
+INFO Origin grid f3075-3236 edge-on min 6.3 deg at f3236 (no limit for local grids)
+FAIL G6 Origin grid f3075-3236 grid-caused step max 113.941 px, 0.0000 deg at f3150
+INFO W objects checked 0, violations 0, flags 0
+OVERALL FAIL failed: G1, G6
+
+===== world rule
+FAIL W2 Arrow billboard turns with the camera on 49 of 49 turning steps (not text)
+FAIL W1 Arrow pinned rides with the camera on 80 of 80 moving steps (f2987-3236): placed in front of the camera, not in the world
+FAIL W2 Arrow pinned turns with the camera on 49 of 49 turning steps (not text)
+FLAG W3 Dot screen: scale stays proportional to camera distance (distance changes 618%): screen-sized; OK only as line width
+INFO W objects checked 5, violations 2, flags 1
+OVERALL FAIL failed: W1, W2
+
+===== named grid + text stack
+PASS G1 Grid • divisions f3077-3236 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 0.00e+00
+INFO Grid • divisions f3077-3236 event scale 0.5-1 (envelope shrink at f3236)
+PASS G2 Grid • divisions f3077-3236 axes 90 deg: worst 0.000 deg off
+PASS G3 Grid • divisions f3077-3236 centre to O: 0.00e+00 u, 0.00 px max
+INFO Grid • divisions f3077-3236 edge-on min 9.5 deg at f3236 (no limit for local grids)
+PASS G6 Grid • divisions f3077-3236 grid-caused step max 0.000 px, 0.0000 deg
+INFO W objects checked 3, violations 0, flags 0
+OVERALL PASS 
+
+===== G8-11 clean
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 2 covers x 2 points: 0 failing pairs
+OVERALL G0+G8-G11 PASS 
+
+===== G8 tilted (U5 #18)
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+FAIL G8 Origin grid (on f2972-3236): worst axis error 56.65 deg (Y) at f2972
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G8
+
+===== G9 hub off (U5 #24)
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+FAIL G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 1.0230 u (canoe at f2972), 7216.1 px; off-hub frames f2972-3236
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G9
+
+===== G10 grid gone (U4 #9)
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3099): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 128 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+FAIL G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 137 of 257 frames (sampled f2972-3236): f3100-3236
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G10
+
+===== G10 dim = FAIL (gate)
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+FAIL G10 dimming while subject: window f2980-3236 grid Origin grid: alpha below 50% of its peak 1.000 on f3100-3236 (min 0.300)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G10
+
+===== G10 dim = FLAG (scout)
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg [scout: unsigned]
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+FLAG G10 window f2980-3236 grid Origin grid: alpha below 50% of its peak 1.000 on f3100-3236 (min 0.300)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 [SCOUT, not a gate] PASS 
+
+===== G11 overlap (U4 #10)
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+FAIL G11 cards/models/labels vs tips/pins/balls, 2 covers x 2 points: 2 failing pairs: Model | cutter vs Pin | houseboat -20.0 px at f2972 (overlap settled f2972-3236); Drum 2 rim vs Pin | speedboat 5.0 px at f2972 (clearance settled f2972-3236)
+OVERALL G0+G8-G11 FAIL failed: G11
+
+===== R1a step-4 dump -> G0
+FAIL G0 sampling: 67 frames f2972-3236, 198 unsampled (f2973-2975, f2977-2979, f2981-2983, f2985-2987, f2989-2991, f2993-2995, f2997-2999, f3001-3003, f3005-3007, f3009-3011, ) - the gate needs --frame-step 1
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 67 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 65 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G0
+
+===== R1b 2-frame tilt, step 1
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+FAIL G8 Origin grid (on f2972-3236): worst axis error 56.65 deg (Y) at f3001
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G8
+
+===== R1c same tilt missed at scout step 4
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg [scout: unsigned]
+PASS G9 Origin grid vs its assigned shaft tails on 67 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 65 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 [SCOUT, not a gate] PASS 
+
+===== R2a Z down, X/Y swapped
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+FAIL G8 Origin grid (on f2972-3236): worst axis error 180.00 deg (Z) at f2972
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G8
+
+===== R2b X/Y swapped, left-handed
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+FAIL G8 Origin grid (on f2972-3236): worst axis error 180.00 deg (handedness) at f2972
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G8
+
+===== R2c yaw 90 (SIZE/HISTORY rotated)
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+FAIL G8 Origin grid (on f2972-3236): worst axis error 90.00 deg (Y) at f2972
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G8
+
+===== R3a spec grid absent (U6 Common grid)
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+FAIL G0 spec grid absent from the dump: Common grid
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G0
+
+===== R3b reader missing list
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+FAIL G0 spec object not found in the scene: objects matching ^Drum \d+ rim$
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G0
+
+===== R3c duplicate shaft key
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+FAIL G0 duplicate arrow key canoe: two shafts match, tails would overwrite each other
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G0
+
+===== R3d written waiver accepted
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+WAIVED G0 spec grid absent from the dump: Common grid (U6 has no common grid by design (test))
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 PASS 
+
+===== R4a no arrows
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+FAIL G9 no arrows in the dump: the hub cannot be checked
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+FAIL G9 Origin grid never on together with its assigned arrows
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G9
+
+===== R4b G11 empty
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+FAIL G11 nothing to check (covers 0, points 0)
+OVERALL G0+G8-G11 FAIL failed: G11
+
+===== R5 no window
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+FAIL G8 Origin grid never on in the dump
+FAIL G9 Origin grid never on together with its assigned arrows
+FAIL G10 no subject window in the spec; arrows on with no grid at f2972-3236
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G10, G8, G9
+
+===== R6 alpha 0.051 in window
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+FAIL G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 257 of 257 frames (sampled f2972-3236): f2980-3236
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G10
+
+===== R7 model over own head
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+FAIL G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 1 failing pairs: Model | cutter vs Head | cutter -30.0 px at f2972 (overlap settled f2972-3236)
+OVERALL G0+G8-G11 FAIL failed: G11
+
+===== R8 faint 90-deg grid
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+FAIL G8 Origin grid (on f2972-3236): worst axis error 90.00 deg (Z) at f2972
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+FAIL G10 window f2972-2972 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 1 of 1 frames (sampled f2972-3236): f2972
+FLAG G10 arrows on with no grid outside every window at f2973-3236 (confirm they are not the subject there)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G10, G8
+
+===== R9 tail unresolvable
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+FAIL G9 tail not resolvable (no head / degenerate shaft) for: canoe
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G9
+
+===== G11 cone shape clear of card corner
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 PASS 
+
+===== G11 cone shape too close
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+FAIL G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 1 failing pairs: Rim | canoe vs Head | kayak 4.9 px at f2972 (clearance settled f2972-3236)
+OVERALL G0+G8-G11 FAIL failed: G11
+
+===== G11 off-screen overlap clipped
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 PASS 
+
+===== G11 moving clearance only
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+FLAG G11 Rim | canoe vs Pin | kayak: clearance under 8 px only while the cover moves (f2972-3187)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 PASS 
+
+===== G11 moving overlap
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+FAIL G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 1 failing pairs: Rim | canoe vs Pin | kayak -4.0 px at f2972 (overlap moving f2972-3188)
+OVERALL G0+G8-G11 FAIL failed: G11
+
+===== G11 settled overlap
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+FAIL G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 1 failing pairs: Rim | canoe vs Pin | kayak -5.0 px at f2972 (overlap settled f2972-3236)
+OVERALL G0+G8-G11 FAIL failed: G11
+
+===== P1 multi-origin correct (grids at O and FAR)
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Common grid (on f2972-3236): worst axis error 0.00 deg
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Common grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2972-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 265 frames (sampled f2972-3236)
+PASS G10 window f2972-3236 grid Common grid (): below floor 0.20 / scale_min 0.9 on 0 of 265 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 PASS 
+
+===== P1b common grid off its hub
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Common grid (on f2972-3236): worst axis error 0.00 deg
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+FAIL G9 Common grid vs its assigned shaft tails on 265 shared frames: worst 0.1000 u (kayak at f2972), 1018.4 px; off-hub frames f2972-3236
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2972-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 265 frames (sampled f2972-3236)
+PASS G10 window f2972-3236 grid Common grid (): below floor 0.20 / scale_min 0.9 on 0 of 265 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G9
+
+===== P2c G10 max-masking (Common gone, Origin bright)
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+FAIL G8 Common grid never on in the dump
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+FAIL G9 Common grid never on together with its assigned arrows
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2972-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 265 frames (sampled f2972-3236)
+FAIL G10 window f2972-3236 grid Common grid (): below floor 0.20 / scale_min 0.9 on 265 of 265 frames (sampled f2972-3236): f2972-3236
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G10, G8, G9
+
+===== P3 alpha 0.21 vs intended 0.9
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+FAIL G10 window f2980-3236 grid Origin grid (): below floor 0.90 / scale_min 0.9 on 257 of 257 frames (sampled f2972-3236): f2980-3236
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G10
+
+===== P3b window without alpha_min
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+FAIL G10 window f2980-3236 states no alpha_min: alpha_min (near the intended level) and scale_min are mandatory in every gate window
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G10
+
+===== P4 window beyond sampled frames
+PASS G0 sampling: 10 frames f2972-2981, 0 unsampled
+PASS G8 Origin grid (on f2972-2981): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 10 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+FAIL G10 window f2980-3236 extends beyond the sampled frames f2972-2981: the gate cannot pass frames it never sampled
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G10
+
+===== P5 spec x_dir/y_dir cannot redefine world
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+FAIL G8 spec x_dir=[0.8660254037844387, 0.49999999999999994, 0.0] redefines the film frame; the gate checks against world X/Y/Z only
+FAIL G8 spec y_dir=[-0.49999999999999994, 0.8660254037844387, 0.0] redefines the film frame; the gate checks against world X/Y/Z only
+FAIL G8 Origin grid (on f2972-3236): worst axis error 30.00 deg (Y) at f2972
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G8
+
+===== P6 grid shrunk to a dot in window
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+FAIL G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 257 of 257 frames (sampled f2972-3236): f2980-3236
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G10
+
+===== P6b window without scale_min
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+FAIL G10 window f2980-3236 states no scale_min: alpha_min (near the intended level) and scale_min are mandatory in every gate window
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G10
+
+===== P12 cover rect None on every frame
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+FAIL G11 cover Rim | canoe has no rect on any sampled frame: its clearance is unchecked
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G11
+
+===== P19 partial (truncated) rect
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+FAIL G11 cover Rim | canoe has partial rects (parts behind the camera) at f2972-2973: the rect may be truncated
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G11
+
+===== P19b partial with written waiver
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+WAIVED G11 cover Rim | canoe has partial rects (parts behind the camera) at f2972: the rect may be truncated (card enters from behind camera by design (test))
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 PASS 
+
+===== P22 assigned arrow never present (faint/hidden)
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+FAIL G9 Origin grid: assigned arrow(s) kayak never present while the grid is on (faint/hidden or wrong key)
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G9
+
+===== P1c grid without assignment
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+FAIL G9 Origin grid has no grid->arrow assignment in the spec: its hub is unchecked
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G9
+FAIL G0 empty world dump (frames [2972, 3236], grids 0, objects 0): G1-G7/W checked nothing
+INFO W objects checked 0, violations 0, flags 0
+OVERALL FAIL failed: G0
+PASS G1 Origin grid f3075-3236 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 0.00e+00
+PASS G2 Origin grid f3075-3236 axes 90 deg: worst 0.000 deg off
+PASS G3 Origin grid f3075-3236 centre to O: 0.00e+00 u, 0.00 px max
+INFO Origin grid f3075-3236 edge-on min 9.5 deg at f3236 (no limit for local grids)
+PASS G6 Origin grid f3075-3236 grid-caused step max 0.000 px, 0.0000 deg
+FAIL W4 Flash is parented to the camera
+INFO W objects checked 0, violations 0, flags 0
+OVERALL FAIL failed: W4
+PASS G1 Origin grid f3075-3236 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 0.00e+00
+PASS G2 Origin grid f3075-3236 axes 90 deg: worst 0.000 deg off
+PASS G3 Origin grid f3075-3236 centre to O: 0.00e+00 u, 0.00 px max
+INFO Origin grid f3075-3236 edge-on min 9.5 deg at f3236 (no limit for local grids)
+PASS G6 Origin grid f3075-3236 grid-caused step max 0.000 px, 0.0000 deg
+WAIVED W4 Flash is parented to the camera (camera flash device (test))
+INFO W objects checked 0, violations 0, flags 1
+OVERALL PASS 
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 PASS 
+
+===== G1-G7/W (always run with the gate)
+FAIL G1-7 not run: a --from-frame-dump gate run needs the matching --from-dump (G1-G7/W world dump)
+GATE RESULT FAIL failed: G1-7 not run
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 PASS 
+
+===== G1-G7/W (always run with the gate)
+FAIL G0 dump mismatch: frame dump source test.blend != world dump source other-scene.blend
+GATE RESULT FAIL failed: G0 dump mismatch
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 PASS 
+
+===== G1-G7/W (always run with the gate)
+PASS G1 Origin grid f3075-3236 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 0.00e+00
+PASS G2 Origin grid f3075-3236 axes 90 deg: worst 0.000 deg off
+INFO G3 Origin grid f3075-3236: no reference given (origin [3.792702, 2.224241, 1.026972])
+INFO Origin grid f3075-3236 edge-on min 9.5 deg at f3236 (no limit for local grids)
+PASS G6 Origin grid f3075-3236 grid-caused step max 0.000 px, 0.0000 deg
+INFO W objects checked 0, violations 0, flags 0
+OVERALL PASS 
+GATE RESULT PASS 
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg [scout: unsigned]
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 [SCOUT, not a gate] PASS 
+
+===== EH1 frame fcurve + not_evaluated (REV probe)
+FAIL G0 frame dump eval_mode='fcurve', not 'depsgraph': stored keys miss constraints/drivers/modifiers, so this dump cannot pass a gate (re-dump evaluated, or --scout for a look)
+FAIL G0 frame dump: Origin grid was not in the depsgraph (read from the original, unevaluated); fix its visibility or waive per name
+FAIL G0 frame dump: Shaft | canoe was not in the depsgraph (read from the original, unevaluated); fix its visibility or waive per name
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G0
+
+===== EH2 frame dump, eval_mode missing (old dump)
+FAIL G0 frame dump eval_mode=None, not 'depsgraph': stored keys miss constraints/drivers/modifiers, so this dump cannot pass a gate (re-dump evaluated, or --scout for a look)
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G0
+
+===== EH3 frame dump, not_evaluated list missing
+FAIL G0 frame dump has no not_evaluated list: evaluated provenance is unproven (re-dump with the current reader)
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G0
+
+===== EH4 frame not_evaluated, no waiver
+FAIL G0 frame dump: Origin grid was not in the depsgraph (read from the original, unevaluated); fix its visibility or waive per name
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G0
+
+===== EH5 frame not_evaluated, per-name waiver
+WAIVED G0 frame dump: Origin grid was not in the depsgraph (read from the original, unevaluated); fix its visibility or waive per name (grid empty disabled in viewport by design (test))
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 PASS 
+
+===== EH6 waiver covers one name only
+WAIVED G0 frame dump: Origin grid was not in the depsgraph (read from the original, unevaluated); fix its visibility or waive per name (explained (test))
+FAIL G0 frame dump: Shaft | canoe was not in the depsgraph (read from the original, unevaluated); fix its visibility or waive per name
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G0
+
+===== EH7 eval_mode is unwaivable
+FAIL G0 frame dump eval_mode='fcurve', not 'depsgraph': stored keys miss constraints/drivers/modifiers, so this dump cannot pass a gate (re-dump evaluated, or --scout for a look)
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G0
+
+===== EH8 scout fcurve + not_evaluated
+FLAG G0 frame dump eval_mode='fcurve', not 'depsgraph': stored keys miss constraints/drivers/modifiers, so this dump cannot pass a gate (re-dump evaluated, or --scout for a look) [scout: not a gate]
+FLAG G0 frame dump: Origin grid was not in the depsgraph (read from the original, unevaluated); fix its visibility or waive per name [scout: not a gate]
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg [scout: unsigned]
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 [SCOUT, not a gate] PASS 
+
+===== EH9 world genuine depsgraph
+PASS G1 Origin grid f3075-3236 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 0.00e+00
+PASS G2 Origin grid f3075-3236 axes 90 deg: worst 0.000 deg off
+PASS G3 Origin grid f3075-3236 centre to O: 0.00e+00 u, 0.00 px max
+INFO Origin grid f3075-3236 edge-on min 9.5 deg at f3236 (no limit for local grids)
+PASS G6 Origin grid f3075-3236 grid-caused step max 0.000 px, 0.0000 deg
+INFO W objects checked 0, violations 0, flags 0
+OVERALL PASS 
+
+===== EH10 world fcurve
+FAIL G0 world dump eval_mode='fcurve', not 'depsgraph': stored keys miss constraints/drivers/modifiers, so this dump cannot pass a gate (re-dump evaluated, or --scout for a look)
+PASS G1 Origin grid f3075-3236 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 0.00e+00
+PASS G2 Origin grid f3075-3236 axes 90 deg: worst 0.000 deg off
+PASS G3 Origin grid f3075-3236 centre to O: 0.00e+00 u, 0.00 px max
+INFO Origin grid f3075-3236 edge-on min 9.5 deg at f3236 (no limit for local grids)
+PASS G6 Origin grid f3075-3236 grid-caused step max 0.000 px, 0.0000 deg
+INFO W objects checked 0, violations 0, flags 0
+OVERALL FAIL failed: G0
+
+===== EH11 world eval_mode missing
+FAIL G0 world dump eval_mode=None, not 'depsgraph': stored keys miss constraints/drivers/modifiers, so this dump cannot pass a gate (re-dump evaluated, or --scout for a look)
+PASS G1 Origin grid f3075-3236 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 0.00e+00
+PASS G2 Origin grid f3075-3236 axes 90 deg: worst 0.000 deg off
+PASS G3 Origin grid f3075-3236 centre to O: 0.00e+00 u, 0.00 px max
+INFO Origin grid f3075-3236 edge-on min 9.5 deg at f3236 (no limit for local grids)
+PASS G6 Origin grid f3075-3236 grid-caused step max 0.000 px, 0.0000 deg
+INFO W objects checked 0, violations 0, flags 0
+OVERALL FAIL failed: G0
+
+===== EH12 world not_evaluated, no waiver
+FAIL G0 world dump: Shaft | canoe was not in the depsgraph (read from the original, unevaluated); fix its visibility or waive per name
+PASS G1 Origin grid f3075-3236 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 0.00e+00
+PASS G2 Origin grid f3075-3236 axes 90 deg: worst 0.000 deg off
+PASS G3 Origin grid f3075-3236 centre to O: 0.00e+00 u, 0.00 px max
+INFO Origin grid f3075-3236 edge-on min 9.5 deg at f3236 (no limit for local grids)
+PASS G6 Origin grid f3075-3236 grid-caused step max 0.000 px, 0.0000 deg
+INFO W objects checked 0, violations 0, flags 0
+OVERALL FAIL failed: G0
+
+===== EH13 world not_evaluated, per-name waiver
+WAIVED G0 world dump: Shaft | canoe was not in the depsgraph (read from the original, unevaluated); fix its visibility or waive per name (disabled in viewport by design (test))
+PASS G1 Origin grid f3075-3236 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 0.00e+00
+PASS G2 Origin grid f3075-3236 axes 90 deg: worst 0.000 deg off
+PASS G3 Origin grid f3075-3236 centre to O: 0.00e+00 u, 0.00 px max
+INFO Origin grid f3075-3236 edge-on min 9.5 deg at f3236 (no limit for local grids)
+PASS G6 Origin grid f3075-3236 grid-caused step max 0.000 px, 0.0000 deg
+INFO W objects checked 0, violations 0, flags 1
+OVERALL PASS 
+
+===== EH14 world scout fcurve
+FLAG G0 world dump eval_mode='fcurve', not 'depsgraph': stored keys miss constraints/drivers/modifiers, so this dump cannot pass a gate (re-dump evaluated, or --scout for a look) [scout: not a gate]
+FLAG G0 world dump: Shaft | canoe was not in the depsgraph (read from the original, unevaluated); fix its visibility or waive per name [scout: not a gate]
+PASS G1 Origin grid f3075-3236 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 0.00e+00
+PASS G2 Origin grid f3075-3236 axes 90 deg: worst 0.000 deg off
+PASS G3 Origin grid f3075-3236 centre to O: 0.00e+00 u, 0.00 px max
+INFO Origin grid f3075-3236 edge-on min 9.5 deg at f3236 (no limit for local grids)
+PASS G6 Origin grid f3075-3236 grid-caused step max 0.000 px, 0.0000 deg
+INFO W objects checked 0, violations 0, flags 2
+OVERALL PASS 
+FAIL G0 frame dump eval_mode='fcurve', not 'depsgraph': stored keys miss constraints/drivers/modifiers, so this dump cannot pass a gate (re-dump evaluated, or --scout for a look)
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G0
+
+===== G1-G7/W (always run with the gate)
+PASS G1 Origin grid f3075-3236 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 0.00e+00
+PASS G2 Origin grid f3075-3236 axes 90 deg: worst 0.000 deg off
+INFO G3 Origin grid f3075-3236: no reference given (origin [3.792702, 2.224241, 1.026972])
+INFO Origin grid f3075-3236 edge-on min 9.5 deg at f3236 (no limit for local grids)
+PASS G6 Origin grid f3075-3236 grid-caused step max 0.000 px, 0.0000 deg
+INFO W objects checked 0, violations 0, flags 0
+OVERALL PASS 
+GATE RESULT FAIL failed: G0
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 PASS 
+
+===== G1-G7/W (always run with the gate)
+FAIL G0 world dump eval_mode='fcurve', not 'depsgraph': stored keys miss constraints/drivers/modifiers, so this dump cannot pass a gate (re-dump evaluated, or --scout for a look)
+PASS G1 Origin grid f3075-3236 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 0.00e+00
+PASS G2 Origin grid f3075-3236 axes 90 deg: worst 0.000 deg off
+INFO G3 Origin grid f3075-3236: no reference given (origin [3.792702, 2.224241, 1.026972])
+INFO Origin grid f3075-3236 edge-on min 9.5 deg at f3236 (no limit for local grids)
+PASS G6 Origin grid f3075-3236 grid-caused step max 0.000 px, 0.0000 deg
+INFO W objects checked 0, violations 0, flags 0
+OVERALL FAIL failed: G0
+GATE RESULT FAIL failed: G0
+WAIVED G0 frame dump: Origin grid was not in the depsgraph (read from the original, unevaluated); fix its visibility or waive per name (explained (test))
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 PASS 
+
+===== G1-G7/W (always run with the gate)
+WAIVED G0 world dump: Origin grid was not in the depsgraph (read from the original, unevaluated); fix its visibility or waive per name (explained (test))
+PASS G1 Origin grid f3075-3236 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 0.00e+00
+PASS G2 Origin grid f3075-3236 axes 90 deg: worst 0.000 deg off
+INFO G3 Origin grid f3075-3236: no reference given (origin [3.792702, 2.224241, 1.026972])
+INFO Origin grid f3075-3236 edge-on min 9.5 deg at f3236 (no limit for local grids)
+PASS G6 Origin grid f3075-3236 grid-caused step max 0.000 px, 0.0000 deg
+INFO W objects checked 0, violations 0, flags 1
+OVERALL PASS 
+GATE RESULT PASS 
+FAIL G0 world dump eval_mode='fcurve', not 'depsgraph': stored keys miss constraints/drivers/modifiers, so this dump cannot pass a gate (re-dump evaluated, or --scout for a look)
+PASS G1 Origin grid f3075-3236 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 0.00e+00
+PASS G2 Origin grid f3075-3236 axes 90 deg: worst 0.000 deg off
+INFO G3 Origin grid f3075-3236: no reference given (origin [3.792702, 2.224241, 1.026972])
+INFO Origin grid f3075-3236 edge-on min 9.5 deg at f3236 (no limit for local grids)
+PASS G6 Origin grid f3075-3236 grid-caused step max 0.000 px, 0.0000 deg
+INFO W objects checked 0, violations 0, flags 0
+OVERALL FAIL failed: G0
+FLAG G0 world dump eval_mode='fcurve', not 'depsgraph': stored keys miss constraints/drivers/modifiers, so this dump cannot pass a gate (re-dump evaluated, or --scout for a look) [scout: not a gate]
+PASS G1 Origin grid f3075-3236 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 0.00e+00
+PASS G2 Origin grid f3075-3236 axes 90 deg: worst 0.000 deg off
+INFO G3 Origin grid f3075-3236: no reference given (origin [3.792702, 2.224241, 1.026972])
+INFO Origin grid f3075-3236 edge-on min 9.5 deg at f3236 (no limit for local grids)
+PASS G6 Origin grid f3075-3236 grid-caused step max 0.000 px, 0.0000 deg
+INFO W objects checked 0, violations 0, flags 1
+OVERALL PASS 
+FAIL G0 world dump: Shaft | canoe was not in the depsgraph (read from the original, unevaluated); fix its visibility or waive per name
+PASS G1 Origin grid f3075-3236 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 0.00e+00
+PASS G2 Origin grid f3075-3236 axes 90 deg: worst 0.000 deg off
+INFO G3 Origin grid f3075-3236: no reference given (origin [3.792702, 2.224241, 1.026972])
+INFO Origin grid f3075-3236 edge-on min 9.5 deg at f3236 (no limit for local grids)
+PASS G6 Origin grid f3075-3236 grid-caused step max 0.000 px, 0.0000 deg
+INFO W objects checked 0, violations 0, flags 0
+OVERALL FAIL failed: G0
+WAIVED G0 world dump: Shaft | canoe was not in the depsgraph (read from the original, unevaluated); fix its visibility or waive per name (disabled in viewport by design (test))
+PASS G1 Origin grid f3075-3236 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 0.00e+00
+PASS G2 Origin grid f3075-3236 axes 90 deg: worst 0.000 deg off
+INFO G3 Origin grid f3075-3236: no reference given (origin [3.792702, 2.224241, 1.026972])
+INFO Origin grid f3075-3236 edge-on min 9.5 deg at f3236 (no limit for local grids)
+PASS G6 Origin grid f3075-3236 grid-caused step max 0.000 px, 0.0000 deg
+INFO W objects checked 0, violations 0, flags 1
+OVERALL PASS 
+
+===== WR1 frame provenance waiver, blank reason ''
+FAIL G0 waiver 'not_evaluated:Origin grid' has no written reason: a blank waiver waives nothing
+FAIL G0 frame dump: Origin grid was not in the depsgraph (read from the original, unevaluated); fix its visibility or waive per name
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G0
+
+===== WR2 frame provenance waiver, blank reason '   '
+FAIL G0 waiver 'not_evaluated:Origin grid' has no written reason: a blank waiver waives nothing
+FAIL G0 frame dump: Origin grid was not in the depsgraph (read from the original, unevaluated); fix its visibility or waive per name
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G0
+
+===== WR3 frame provenance waiver, blank reason '\t\n'
+FAIL G0 waiver 'not_evaluated:Origin grid' has no written reason: a blank waiver waives nothing
+FAIL G0 frame dump: Origin grid was not in the depsgraph (read from the original, unevaluated); fix its visibility or waive per name
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G0
+
+===== WR4 frame provenance waiver, blank reason None
+FAIL G0 waiver 'not_evaluated:Origin grid' has no written reason: a blank waiver waives nothing
+FAIL G0 frame dump: Origin grid was not in the depsgraph (read from the original, unevaluated); fix its visibility or waive per name
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G0
+
+===== WR5 must() missing-object waiver, blank reason
+FAIL G0 waiver 'missing:Shaft | ghost' has no written reason: a blank waiver waives nothing
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+FAIL G0 spec object not found in the scene: Shaft | ghost
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 FAIL failed: G0
+
+===== WR6 must() missing-object waiver, written reason
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+WAIVED G0 spec object not found in the scene: Shaft | ghost (removed from the unit by design (test))
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 PASS 
+
+===== WR7 frame provenance waiver, written reason
+WAIVED G0 frame dump: Origin grid was not in the depsgraph (read from the original, unevaluated); fix its visibility or waive per name (grid empty disabled in viewport by design (test))
+PASS G0 sampling: 265 frames f2972-3236, 0 unsampled
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 PASS 
+
+===== WR8 scout blank waiver is a FLAG
+FLAG G0 waiver 'no_windows' has no written reason: a blank waiver waives nothing [scout: not a gate]
+PASS G8 Origin grid (on f2972-3236): worst axis error 0.00 deg [scout: unsigned]
+PASS G9 Origin grid vs its assigned shaft tails on 265 shared frames: worst 0.0000 u (None at fNone), 0.0 px
+PASS G10 window f2980-3236 grid Origin grid (): below floor 0.20 / scale_min 0.9 on 0 of 257 frames (sampled f2972-3236)
+PASS G11 cards/models/labels vs tips/pins/balls, 1 covers x 1 points: 0 failing pairs
+OVERALL G0+G8-G11 [SCOUT, not a gate] PASS 
+
+===== WR9 world waiver, blank reason
+FAIL G0 waiver 'not_evaluated:Shaft | canoe' has no written reason: a blank waiver waives nothing
+FAIL G0 world dump: Shaft | canoe was not in the depsgraph (read from the original, unevaluated); fix its visibility or waive per name
+PASS G1 Origin grid f3075-3236 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 0.00e+00
+PASS G2 Origin grid f3075-3236 axes 90 deg: worst 0.000 deg off
+PASS G3 Origin grid f3075-3236 centre to O: 0.00e+00 u, 0.00 px max
+INFO Origin grid f3075-3236 edge-on min 9.5 deg at f3236 (no limit for local grids)
+PASS G6 Origin grid f3075-3236 grid-caused step max 0.000 px, 0.0000 deg
+INFO W objects checked 0, violations 0, flags 0
+OVERALL FAIL failed: G0
+
+===== WR10 world waiver, written reason
+WAIVED G0 world dump: Shaft | canoe was not in the depsgraph (read from the original, unevaluated); fix its visibility or waive per name (disabled in viewport by design (test))
+PASS G1 Origin grid f3075-3236 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 0.00e+00
+PASS G2 Origin grid f3075-3236 axes 90 deg: worst 0.000 deg off
+PASS G3 Origin grid f3075-3236 centre to O: 0.00e+00 u, 0.00 px max
+INFO Origin grid f3075-3236 edge-on min 9.5 deg at f3236 (no limit for local grids)
+PASS G6 Origin grid f3075-3236 grid-caused step max 0.000 px, 0.0000 deg
+INFO W objects checked 0, violations 0, flags 1
+OVERALL PASS 
+
+===== WR11 world w4 waiver, blank reason
+FAIL G0 waiver 'w4:Flash' has no written reason: a blank waiver waives nothing
+PASS G1 Origin grid f3075-3236 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 0.00e+00
+PASS G2 Origin grid f3075-3236 axes 90 deg: worst 0.000 deg off
+PASS G3 Origin grid f3075-3236 centre to O: 0.00e+00 u, 0.00 px max
+INFO Origin grid f3075-3236 edge-on min 9.5 deg at f3236 (no limit for local grids)
+PASS G6 Origin grid f3075-3236 grid-caused step max 0.000 px, 0.0000 deg
+FAIL W4 Flash pinned to camera (test)
+INFO W objects checked 0, violations 0, flags 0
+OVERALL FAIL failed: G0, W4
+FAIL G0 waiver 'not_evaluated:Shaft | canoe' has no written reason: a blank waiver waives nothing
+FAIL G0 world dump: Shaft | canoe was not in the depsgraph (read from the original, unevaluated); fix its visibility or waive per name
+PASS G1 Origin grid f3075-3236 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 0.00e+00
+PASS G2 Origin grid f3075-3236 axes 90 deg: worst 0.000 deg off
+INFO G3 Origin grid f3075-3236: no reference given (origin [3.792702, 2.224241, 1.026972])
+INFO Origin grid f3075-3236 edge-on min 9.5 deg at f3236 (no limit for local grids)
+PASS G6 Origin grid f3075-3236 grid-caused step max 0.000 px, 0.0000 deg
+INFO W objects checked 0, violations 0, flags 0
+OVERALL FAIL failed: G0
+FAIL G0 waiver 'not_evaluated:Shaft | canoe' has no written reason: a blank waiver waives nothing
+FAIL G0 world dump: Shaft | canoe was not in the depsgraph (read from the original, unevaluated); fix its visibility or waive per name
+PASS G1 Origin grid f3075-3236 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 0.00e+00
+PASS G2 Origin grid f3075-3236 axes 90 deg: worst 0.000 deg off
+INFO G3 Origin grid f3075-3236: no reference given (origin [3.792702, 2.224241, 1.026972])
+INFO Origin grid f3075-3236 edge-on min 9.5 deg at f3236 (no limit for local grids)
+PASS G6 Origin grid f3075-3236 grid-caused step max 0.000 px, 0.0000 deg
+INFO W objects checked 0, violations 0, flags 0
+OVERALL FAIL failed: G0
+WAIVED G0 world dump: Shaft | canoe was not in the depsgraph (read from the original, unevaluated); fix its visibility or waive per name (disabled by design (test))
+PASS G1 Origin grid f3075-3236 constant: origin drift 0.00e+00 u, axes drift 0.0000 deg, L drift 0.00e+00
+PASS G2 Origin grid f3075-3236 axes 90 deg: worst 0.000 deg off
+INFO G3 Origin grid f3075-3236: no reference given (origin [3.792702, 2.224241, 1.026972])
+INFO Origin grid f3075-3236 edge-on min 9.5 deg at f3236 (no limit for local grids)
+PASS G6 Origin grid f3075-3236 grid-caused step max 0.000 px, 0.0000 deg
+INFO W objects checked 0, violations 0, flags 1
+OVERALL PASS 
+
+TEST SUMMARY
+  new path, world grids ('PASS', 'PASS', [])
+  existing camera ('FAIL', 'FAIL', ['G4'])
+  local off origin ('FAIL', 'FAIL', ['G3'])
+  tilted distant ('FAIL', 'FAIL', ['G4', 'G5'])
+  skewed ('FAIL', 'FAIL', ['G2'])
+  grid pinned ('FAIL', 'FAIL', ['G1', 'G6'])
+  replacement jump ('FAIL', 'FAIL', ['G1', 'G6'])
+  world rule ('FAIL', 'FAIL', ['W1', 'W2'])
+  named grid + text stack ('PASS', 'PASS', [])
+  G8-11 clean ('PASS', 'PASS', [])
+  G8 tilted (U5 #18) ('FAIL', 'FAIL', ['G8'])
+  G9 hub off (U5 #24) ('FAIL', 'FAIL', ['G9'])
+  G10 grid gone (U4 #9) ('FAIL', 'FAIL', ['G10'])
+  G10 dim = FAIL (gate) ('FAIL', 'FAIL', ['G10'])
+  G10 dim = FLAG (scout) ('PASS', 'PASS', [])
+  G11 overlap (U4 #10) ('FAIL', 'FAIL', ['G11'])
+  R1a step-4 dump -> G0 ('FAIL', 'FAIL', ['G0'])
+  R1b 2-frame tilt, step 1 ('FAIL', 'FAIL', ['G8'])
+  R1c same tilt missed at scout step 4 ('PASS', 'PASS', [])
+  R2a Z down, X/Y swapped ('FAIL', 'FAIL', ['G8'])
+  R2b X/Y swapped, left-handed ('FAIL', 'FAIL', ['G8'])
+  R2c yaw 90 (SIZE/HISTORY rotated) ('FAIL', 'FAIL', ['G8'])
+  R3a spec grid absent (U6 Common grid) ('FAIL', 'FAIL', ['G0'])
+  R3b reader missing list ('FAIL', 'FAIL', ['G0'])
+  R3c duplicate shaft key ('FAIL', 'FAIL', ['G0'])
+  R3d written waiver accepted ('PASS', 'PASS', [])
+  R4a no arrows ('FAIL', 'FAIL', ['G9'])
+  R4b G11 empty ('FAIL', 'FAIL', ['G11'])
+  R5 no window ('FAIL', 'FAIL', ['G10', 'G8', 'G9'])
+  R6 alpha 0.051 in window ('FAIL', 'FAIL', ['G10'])
+  R7 model over own head ('FAIL', 'FAIL', ['G11'])
+  R8 faint 90-deg grid ('FAIL', 'FAIL', ['G10', 'G8'])
+  R9 tail unresolvable ('FAIL', 'FAIL', ['G9'])
+  G11 cone shape clear of card corner ('PASS', 'PASS', [])
+  G11 cone shape too close ('FAIL', 'FAIL', ['G11'])
+  G11 off-screen overlap clipped ('PASS', 'PASS', [])
+  G11 moving clearance only ('PASS', 'PASS', [])
+  G11 moving overlap ('FAIL', 'FAIL', ['G11'])
+  G11 settled overlap ('FAIL', 'FAIL', ['G11'])
+  P1 multi-origin correct (grids at O and FAR) ('PASS', 'PASS', [])
+  P1b common grid off its hub ('FAIL', 'FAIL', ['G9'])
+  P2c G10 max-masking (Common gone, Origin bright) ('FAIL', 'FAIL', ['G10', 'G8', 'G9'])
+  P3 alpha 0.21 vs intended 0.9 ('FAIL', 'FAIL', ['G10'])
+  P3b window without alpha_min ('FAIL', 'FAIL', ['G10'])
+  P4 window beyond sampled frames ('FAIL', 'FAIL', ['G10'])
+  P5 spec x_dir/y_dir cannot redefine world ('FAIL', 'FAIL', ['G8'])
+  P6 grid shrunk to a dot in window ('FAIL', 'FAIL', ['G10'])
+  P6b window without scale_min ('FAIL', 'FAIL', ['G10'])
+  P12 cover rect None on every frame ('FAIL', 'FAIL', ['G11'])
+  P19 partial (truncated) rect ('FAIL', 'FAIL', ['G11'])
+  P19b partial with written waiver ('PASS', 'PASS', [])
+  P22 assigned arrow never present (faint/hidden) ('FAIL', 'FAIL', ['G9'])
+  P1c grid without assignment ('FAIL', 'FAIL', ['G9'])
+  P17a empty analyse ('FAIL', 'FAIL', ['G0'])
+  W4 waiver honoured ('PASS', 'PASS', [])
+  P17b dump cross-check ('PASS', 'PASS', [])
+  CLI gate needs G1-G7 ('FAIL', 'FAIL', ['G1-7 not run'])
+  EH1 frame fcurve + not_evaluated (REV probe) ('FAIL', 'FAIL', ['G0'])
+  EH2 frame dump, eval_mode missing (old dump) ('FAIL', 'FAIL', ['G0'])
+  EH3 frame dump, not_evaluated list missing ('FAIL', 'FAIL', ['G0'])
+  EH4 frame not_evaluated, no waiver ('FAIL', 'FAIL', ['G0'])
+  EH5 frame not_evaluated, per-name waiver ('PASS', 'PASS', [])
+  EH6 waiver covers one name only ('FAIL', 'FAIL', ['G0'])
+  EH7 eval_mode is unwaivable ('FAIL', 'FAIL', ['G0'])
+  EH8 scout fcurve + not_evaluated ('PASS', 'PASS', [])
+  EH9 world genuine depsgraph ('PASS', 'PASS', [])
+  EH10 world fcurve ('FAIL', 'FAIL', ['G0'])
+  EH11 world eval_mode missing ('FAIL', 'FAIL', ['G0'])
+  EH12 world not_evaluated, no waiver ('FAIL', 'FAIL', ['G0'])
+  EH13 world not_evaluated, per-name waiver ('PASS', 'PASS', [])
+  EH14 world scout fcurve ('PASS', 'PASS', [])
+  EH15 CLI dump-fed provenance ('PASS', 'PASS', [])
+  WR1 frame provenance waiver, blank reason '' ('FAIL', 'FAIL', ['G0'])
+  WR2 frame provenance waiver, blank reason '   ' ('FAIL', 'FAIL', ['G0'])
+  WR3 frame provenance waiver, blank reason '\t\n' ('FAIL', 'FAIL', ['G0'])
+  WR4 frame provenance waiver, blank reason None ('FAIL', 'FAIL', ['G0'])
+  WR5 must() missing-object waiver, blank reason ('FAIL', 'FAIL', ['G0'])
+  WR6 must() missing-object waiver, written reason ('PASS', 'PASS', [])
+  WR7 frame provenance waiver, written reason ('PASS', 'PASS', [])
+  WR8 scout blank waiver is a FLAG ('PASS', 'PASS', [])
+  WR9 world waiver, blank reason ('FAIL', 'FAIL', ['G0'])
+  WR10 world waiver, written reason ('PASS', 'PASS', [])
+  WR11 world w4 waiver, blank reason ('FAIL', 'FAIL', ['G0', 'W4'])
+  WR12 CLI --waiver blank vs written ('PASS', 'PASS', [])
+  GATE-READER-HIDE keyed hide per frame ('PASS', 'PASS', [])
+ALL STUB TESTS PASS

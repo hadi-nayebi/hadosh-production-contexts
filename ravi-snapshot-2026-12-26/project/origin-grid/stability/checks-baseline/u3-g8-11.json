@@ -1,0 +1,176 @@
+{
+ "checks": [
+  {
+   "code": "G8",
+   "ok": true,
+   "msg": "Grid \u2022 divisions (visible f101-4084): grid Z vs world Z worst 0.00 deg; X/Y out of world XY worst 0.00 deg",
+   "grid": "Grid \u2022 divisions",
+   "worst_deg": 0.0,
+   "worst_f": null
+  },
+  {
+   "code": "G9",
+   "ok": false,
+   "msg": "Grid \u2022 divisions vs shaft tails on 678 shared frames: worst 0.0380 u (speedboat at f3733), 3.8 px; off-hub frames f1377-4084",
+   "grid": "Grid \u2022 divisions",
+   "worst_u": 0.038,
+   "worst_px": 3.8,
+   "bad": "f1377-4084"
+  },
+  {
+   "code": "G11",
+   "ok": false,
+   "msg": "cards/models vs tips/pins/balls, 13 covers x 24 points: 17 pairs under 8 px: Rim | speedboat vs Head | longship -52.2 px at f2573 (f2573); Rim | speedboat vs Head | kayak -28.8 px at f2573 (f2573); Rim | houseboat vs Head | coracle -28.2 px at f2565 (f2565); Rim | speedboat vs Map pin | longship -19.4 px at f2573 (f2573); Rim | speedboat vs Head | trireme -17.7 px at f2573 (f2573); Rim | houseboat vs Map pin | coracle -17.3 px at f2565 (f2565); Rim | hovercraft vs Head | yacht -14.3 px at f2557 (f2557); Rim | speedboat vs Head | hovercraft -14.3 px at f2585 (f2581-4084) ..."
+  }
+ ],
+ "flags": [],
+ "rows": [
+  {
+   "code": "G11",
+   "cover": "Rim | speedboat",
+   "point": "Head | longship",
+   "worst_px": -52.2,
+   "worst_f": 2573,
+   "frames": "f2573"
+  },
+  {
+   "code": "G11",
+   "cover": "Rim | speedboat",
+   "point": "Head | kayak",
+   "worst_px": -28.8,
+   "worst_f": 2573,
+   "frames": "f2573"
+  },
+  {
+   "code": "G11",
+   "cover": "Rim | houseboat",
+   "point": "Head | coracle",
+   "worst_px": -28.2,
+   "worst_f": 2565,
+   "frames": "f2565"
+  },
+  {
+   "code": "G11",
+   "cover": "Rim | speedboat",
+   "point": "Map pin | longship",
+   "worst_px": -19.4,
+   "worst_f": 2573,
+   "frames": "f2573"
+  },
+  {
+   "code": "G11",
+   "cover": "Rim | speedboat",
+   "point": "Head | trireme",
+   "worst_px": -17.7,
+   "worst_f": 2573,
+   "frames": "f2573"
+  },
+  {
+   "code": "G11",
+   "cover": "Rim | houseboat",
+   "point": "Map pin | coracle",
+   "worst_px": -17.3,
+   "worst_f": 2565,
+   "frames": "f2565"
+  },
+  {
+   "code": "G11",
+   "cover": "Rim | hovercraft",
+   "point": "Head | yacht",
+   "worst_px": -14.3,
+   "worst_f": 2557,
+   "frames": "f2557"
+  },
+  {
+   "code": "G11",
+   "cover": "Rim | speedboat",
+   "point": "Head | hovercraft",
+   "worst_px": -14.3,
+   "worst_f": 2585,
+   "frames": "f2581-4084"
+  },
+  {
+   "code": "G11",
+   "cover": "Rim | speedboat",
+   "point": "Map pin | kayak",
+   "worst_px": -11.8,
+   "worst_f": 2573,
+   "frames": "f2573"
+  },
+  {
+   "code": "G11",
+   "cover": "Rim | speedboat",
+   "point": "Map pin | hovercraft",
+   "worst_px": -8.7,
+   "worst_f": 2585,
+   "frames": "f2581-2593"
+  },
+  {
+   "code": "G11",
+   "cover": "Rim | speedboat",
+   "point": "Head | canoe",
+   "worst_px": -8.4,
+   "worst_f": 2573,
+   "frames": "f2573"
+  },
+  {
+   "code": "G11",
+   "cover": "Rim | hovercraft",
+   "point": "Map pin | yacht",
+   "worst_px": -7.4,
+   "worst_f": 2557,
+   "frames": "f2557"
+  },
+  {
+   "code": "G11",
+   "cover": "Rim | houseboat",
+   "point": "Head | canoe",
+   "worst_px": -7.1,
+   "worst_f": 2565,
+   "frames": "f2565"
+  },
+  {
+   "code": "G11",
+   "cover": "Rim | speedboat",
+   "point": "Map pin | trireme",
+   "worst_px": 0.9,
+   "worst_f": 2573,
+   "frames": "f2573"
+  },
+  {
+   "code": "G11",
+   "cover": "Rim | hovercraft",
+   "point": "Head | longship",
+   "worst_px": 1.3,
+   "worst_f": 2553,
+   "frames": "f2553"
+  },
+  {
+   "code": "G11",
+   "cover": "Rim | speedboat",
+   "point": "Head | yacht",
+   "worst_px": 3.2,
+   "worst_f": 2577,
+   "frames": "f2577"
+  },
+  {
+   "code": "G11",
+   "cover": "Rim | speedboat",
+   "point": "Map pin | canoe",
+   "worst_px": 7.2,
+   "worst_f": 2573,
+   "frames": "f2573"
+  }
+ ],
+ "result": "FAIL",
+ "failed": [
+  "G11",
+  "G9"
+ ],
+ "options": {
+  "unit": "u3",
+  "source": "/home/hatch/workspace/projects/section-zero-blender/unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v6.blend",
+  "step": 4,
+  "eval": "frameset"
+ }
+}

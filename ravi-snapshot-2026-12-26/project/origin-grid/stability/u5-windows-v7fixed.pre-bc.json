@@ -1,0 +1,59 @@
+{
+ "source_cam": "u5-camera-v7fixed.json",
+ "map": "u5-timemap-v7.json (A00c)",
+ "rules": "(one per constant, no hand numbers):\n  B_ARRIVE   joint reaches O at base t=LOCAL (motion-plan B053.1) -> new frame on the default clock, rounded up\n             (A11 rule: pulse peaks when the branch point arrives).\n  C1 appear  the camera's big turn before the line (largest rotation run in f1100-1593 of the dump) must be\n             over; first frame after it where the distant grid's edge-on angle >= 15 deg (FIX-SPEC).\n  C1 exit0   the bend slide start = first frame >= 1593 where the camera position moves (A14: the distant grid\n             dissolves WITH the slide); leave = exit0 + 16 thin + 22 retract (A14 timing); must end before the\n             dashed lines start fading (DASH_OUT[0]).\n  C2         content-equivalent of the J57 C2 window (old 1989-2353 picked on the old base149 picture):\n             same base content on the default clock.\n  DASH_IN    content-equivalent of the old dash fade-in (tips bunch as the camera slides): camera clock.\n  DASH_OUT   content-equivalent of the old dash fade-out (landing, curves cover them): default clock.\n  A08        the fleet passage = content-equivalent of old 2177-2630 (base t 66.32-80.24); asserted camera-still\n             in the dump (A08 itself re-derives the window from visibility at run time and checks against this).\n  slide_src  the two-way slide positions J57b reuses for the look-back (old f1615-1716 on the old camera clock)\n             -> same camera content on the new camera clock.\n  C3 / landed / look-back hold: content shift reported only (A00c: <= 3.9 f), not changed here.",
+ "B_ARRIVE": 1785,
+ "B_ARRIVE_exact": 1784.1,
+ "rest_at_O": [
+  1784.1,
+  1958.0
+ ],
+ "turn": {
+  "start": 1235,
+  "end": 1353,
+  "deg": 116.6
+ },
+ "camera_slide": [
+  1613,
+  1721
+ ],
+ "C1": {
+  "appear": 1354,
+  "exit0": 1613,
+  "leave": 1651,
+  "exit_thin": 16,
+  "exit_retract": 22
+ },
+ "DASH_IN": [
+  1644,
+  1701
+ ],
+ "DASH_OUT": [
+  1820,
+  1871
+ ],
+ "C2": {
+  "appear": 1980,
+  "leave": 2225,
+  "words": [
+   "We'll",
+   "pointed"
+  ]
+ },
+ "A08": [
+  2122,
+  2539
+ ],
+ "slide_src": [
+  1621,
+  1715
+ ],
+ "report_only": {
+  "C3_appear": 2971.5,
+  "C3_leave": 3123.9,
+  "landed": 3075.6,
+  "lookback_hold": 2971.5,
+  "lookback_slide": 2984.3
+ },
+ "result": "PASS"
+}

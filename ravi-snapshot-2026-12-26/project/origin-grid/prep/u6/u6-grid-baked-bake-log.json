@@ -1,0 +1,568 @@
+{
+ "file": "/home/hatch/workspace/projects/section-zero-blender/origin-grid/prep/u6/u6-grid-scratch.blend",
+ "frames": [
+  1,
+  2346
+ ],
+ "markers": [
+  [
+   "B057",
+   1
+  ],
+  [
+   "B058",
+   178
+  ],
+  [
+   "B059",
+   420
+  ],
+  [
+   "B059.1",
+   618
+  ],
+  [
+   "B060",
+   738
+  ],
+  [
+   "B061",
+   1053
+  ],
+  [
+   "B062",
+   1338
+  ],
+  [
+   "B063",
+   1631
+  ],
+  [
+   "B064",
+   1867
+  ],
+  [
+   "B065",
+   2077
+  ]
+ ],
+ "audio_before": [],
+ "counts_before": {
+  "objects": 501,
+  "grid_objects": 0,
+  "fcurves": 5528,
+  "grid_fcurves": 0,
+  "drivers": 0,
+  "handlers": 0
+ },
+ "frame": {
+  "origin": [
+   3.7745,
+   2.117,
+   0.9146
+  ],
+  "ax": [
+   0.99,
+   -0.117,
+   -0.078
+  ],
+  "ay": [
+   0.724,
+   -0.575,
+   0.381
+  ],
+  "median_pin_px": 196.2,
+  "L": 0.0060215747095815715,
+  "origin_screen": [
+   640.0,
+   360.0
+  ]
+ },
+ "spec": {
+  "appear": 505,
+  "word": 543,
+  "peak": 547,
+  "ring": [
+   539,
+   593
+  ],
+  "exit0": 552,
+  "leave": 594
+ },
+ "axis_fades_stretched": [
+  [
+   "Axis 0 1",
+   583
+  ],
+  [
+   "Axis 0 2",
+   583
+  ],
+  [
+   "Axis 0 3",
+   583
+  ],
+  [
+   "Axis 0 4",
+   583
+  ],
+  [
+   "Axis 0 5",
+   583
+  ],
+  [
+   "Axis 0 6",
+   583
+  ],
+  [
+   "Axis 0 7",
+   583
+  ],
+  [
+   "Axis 0 8",
+   583
+  ],
+  [
+   "Axis 0 9",
+   583
+  ],
+  [
+   "Axis 1 -10",
+   583
+  ],
+  [
+   "Axis 1 -9",
+   583
+  ],
+  [
+   "Axis 1 -8",
+   583
+  ],
+  [
+   "Axis 1 -7",
+   583
+  ],
+  [
+   "Axis 1 -6",
+   583
+  ],
+  [
+   "Axis 1 -5",
+   583
+  ],
+  [
+   "Axis 1 -4",
+   583
+  ],
+  [
+   "Axis 1 -3",
+   583
+  ],
+  [
+   "Axis 1 -2",
+   583
+  ],
+  [
+   "Axis 1 -1",
+   583
+  ],
+  [
+   "Axis 1 0",
+   583
+  ],
+  [
+   "Axis 1 1",
+   583
+  ],
+  [
+   "Axis 1 2",
+   583
+  ],
+  [
+   "Axis 1 3",
+   583
+  ],
+  [
+   "Axis 1 4",
+   583
+  ],
+  [
+   "Axis 1 5",
+   583
+  ],
+  [
+   "Axis 1 6",
+   583
+  ],
+  [
+   "Axis 1 7",
+   583
+  ],
+  [
+   "Axis 1 8",
+   583
+  ],
+  [
+   "Axis 1 9",
+   583
+  ],
+  [
+   "Axis 2 -10",
+   583
+  ],
+  [
+   "Axis 2 -9",
+   583
+  ],
+  [
+   "Axis 2 -8",
+   583
+  ],
+  [
+   "Axis 2 -7",
+   583
+  ],
+  [
+   "Axis 2 -6",
+   583
+  ],
+  [
+   "Axis 2 -5",
+   583
+  ],
+  [
+   "Axis 2 -4",
+   583
+  ],
+  [
+   "Axis 2 -3",
+   583
+  ],
+  [
+   "Axis 2 -2",
+   583
+  ],
+  [
+   "Axis 2 -1",
+   583
+  ],
+  [
+   "Axis 2 0",
+   583
+  ],
+  [
+   "Axis 2 1",
+   583
+  ],
+  [
+   "Axis 2 2",
+   583
+  ],
+  [
+   "Axis 2 3",
+   583
+  ],
+  [
+   "Axis 2 4",
+   583
+  ],
+  [
+   "Axis 2 5",
+   583
+  ],
+  [
+   "Axis 2 6",
+   583
+  ],
+  [
+   "Axis 2 7",
+   583
+  ],
+  [
+   "Axis 2 8",
+   583
+  ],
+  [
+   "Axis 2 9",
+   583
+  ]
+ ],
+ "bake_report": [
+  {
+   "name": "U6 D2",
+   "appear": 505,
+   "peak": 547,
+   "leave": 594,
+   "edge_on_min": 90.0,
+   "masked": 91154,
+   "floor_min": 0.49073404955863953
+  }
+ ],
+ "existing_curves": 5528,
+ "existing_curves_key_times_changed": [],
+ "counts_after": {
+  "objects": 8227,
+  "grid_objects": 7726,
+  "fcurves": 36830,
+  "grid_fcurves": 31302,
+  "drivers": 0,
+  "handlers": 0
+ },
+ "audio_after": [],
+ "frames_after": [
+  1,
+  2346
+ ],
+ "event": {
+  "heads_labels": {
+   "head_px_nogrid": 6195,
+   "head_px_grid": 6195,
+   "head_px_changed": 0,
+   "label_max_diff": 1.0,
+   "labels": 3
+  },
+  "fade": {
+   "frame": 547,
+   "lines": 20,
+   "worst_step": 1.71,
+   "worst_end": 0.0,
+   "peak_contrast": 94.23,
+   "pass_": true,
+   "rows": [
+    {
+     "line": "Px",
+     "side": 1,
+     "px": 307,
+     "peak": 51.65,
+     "max_step": 0.735,
+     "outer_step": 5.302,
+     "interior_ripple": 3.604,
+     "end_last_px": 0.0,
+     "end_last5": 0.0
+    },
+    {
+     "line": "Px",
+     "side": -1,
+     "px": 307,
+     "peak": 82.44,
+     "max_step": 0.73,
+     "outer_step": 9.252,
+     "interior_ripple": 10.011,
+     "end_last_px": 0.0,
+     "end_last5": 0.0
+    },
+    {
+     "line": "x-1",
+     "side": 1,
+     "px": 305,
+     "peak": 28.79,
+     "max_step": 0.865,
+     "outer_step": 2.563,
+     "interior_ripple": 1.595,
+     "end_last_px": 0.0,
+     "end_last5": 0.0
+    },
+    {
+     "line": "x-1",
+     "side": -1,
+     "px": 305,
+     "peak": 72.37,
+     "max_step": 0.759,
+     "outer_step": 3.28,
+     "interior_ripple": 10.261,
+     "end_last_px": 0.0,
+     "end_last5": 0.0
+    },
+    {
+     "line": "x+1",
+     "side": 1,
+     "px": 305,
+     "peak": 50.5,
+     "max_step": 1.063,
+     "outer_step": 3.913,
+     "interior_ripple": 2.952,
+     "end_last_px": 0.0,
+     "end_last5": 0.0
+    },
+    {
+     "line": "x+1",
+     "side": -1,
+     "px": 305,
+     "peak": 47.0,
+     "max_step": 0.857,
+     "outer_step": 4.035,
+     "interior_ripple": 4.29,
+     "end_last_px": 0.0,
+     "end_last5": 0.0
+    },
+    {
+     "line": "x-3",
+     "side": 1,
+     "px": 285,
+     "peak": 55.36,
+     "max_step": 0.489,
+     "outer_step": 4.609,
+     "interior_ripple": 6.961,
+     "end_last_px": 0.0,
+     "end_last5": 0.0
+    },
+    {
+     "line": "x-3",
+     "side": -1,
+     "px": 285,
+     "peak": 52.51,
+     "max_step": 0.813,
+     "outer_step": 3.695,
+     "interior_ripple": 4.937,
+     "end_last_px": 0.0,
+     "end_last5": 0.0
+    },
+    {
+     "line": "x+3",
+     "side": 1,
+     "px": 285,
+     "peak": 59.22,
+     "max_step": 0.913,
+     "outer_step": 3.222,
+     "interior_ripple": 6.128,
+     "end_last_px": 0.0,
+     "end_last5": 0.0
+    },
+    {
+     "line": "x+3",
+     "side": -1,
+     "px": 285,
+     "peak": 28.93,
+     "max_step": 0.539,
+     "outer_step": 1.34,
+     "interior_ripple": 3.033,
+     "end_last_px": 0.0,
+     "end_last5": 0.0
+    },
+    {
+     "line": "Py",
+     "side": 1,
+     "px": 215,
+     "peak": 50.86,
+     "max_step": 1.71,
+     "outer_step": 8.299,
+     "interior_ripple": 6.868,
+     "end_last_px": 0.0,
+     "end_last5": 0.0
+    },
+    {
+     "line": "Py",
+     "side": -1,
+     "px": 215,
+     "peak": 94.23,
+     "max_step": 0.388,
+     "outer_step": 6.955,
+     "interior_ripple": 13.627,
+     "end_last_px": 0.0,
+     "end_last5": 0.0
+    },
+    {
+     "line": "y-1",
+     "side": 1,
+     "px": 214,
+     "peak": 11.44,
+     "max_step": 0.949,
+     "outer_step": 1.641,
+     "interior_ripple": 1.484,
+     "end_last_px": 0.0,
+     "end_last5": 0.0
+    },
+    {
+     "line": "y-1",
+     "side": -1,
+     "px": 214,
+     "peak": 44.73,
+     "max_step": 0.404,
+     "outer_step": 1.915,
+     "interior_ripple": 7.767,
+     "end_last_px": 0.0,
+     "end_last5": 0.0
+    },
+    {
+     "line": "y+1",
+     "side": 1,
+     "px": 214,
+     "peak": 60.65,
+     "max_step": 0.92,
+     "outer_step": 4.537,
+     "interior_ripple": 9.341,
+     "end_last_px": 0.0,
+     "end_last5": 0.0
+    },
+    {
+     "line": "y+1",
+     "side": -1,
+     "px": 214,
+     "peak": 72.37,
+     "max_step": 1.071,
+     "outer_step": 5.034,
+     "interior_ripple": 11.397,
+     "end_last_px": 0.0,
+     "end_last5": 0.0
+    },
+    {
+     "line": "y-5",
+     "side": 1,
+     "px": 196,
+     "peak": 21.43,
+     "max_step": 0.095,
+     "outer_step": 2.464,
+     "interior_ripple": 2.914,
+     "end_last_px": 0.0,
+     "end_last5": 0.0
+    },
+    {
+     "line": "y-5",
+     "side": -1,
+     "px": 196,
+     "peak": 46.0,
+     "max_step": 0.608,
+     "outer_step": 3.474,
+     "interior_ripple": 7.206,
+     "end_last_px": 0.0,
+     "end_last5": 0.0
+    },
+    {
+     "line": "y+5",
+     "side": 1,
+     "px": 196,
+     "peak": 40.07,
+     "max_step": 0.434,
+     "outer_step": 4.349,
+     "interior_ripple": 5.843,
+     "end_last_px": 0.0,
+     "end_last5": 0.0
+    },
+    {
+     "line": "y+5",
+     "side": -1,
+     "px": 196,
+     "peak": 35.5,
+     "max_step": 0.103,
+     "outer_step": 1.626,
+     "interior_ripple": 4.752,
+     "end_last_px": 0.0,
+     "end_last5": 0.0
+    }
+   ]
+  },
+  "boundary": {
+   "samples": 360,
+   "max": 0.72,
+   "mean": 0.0,
+   "frac_over_3": 0.0,
+   "pass_": true
+  },
+  "crop_centre": [
+   1056.0,
+   410.3
+  ]
+ },
+ "saved": "/home/hatch/workspace/projects/section-zero-blender/origin-grid/prep/u6/u6-grid-baked.blend",
+ "size_bytes": 14676435
+}

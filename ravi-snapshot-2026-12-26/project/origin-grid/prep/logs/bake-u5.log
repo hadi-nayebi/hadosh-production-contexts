@@ -1,0 +1,14 @@
+EVENT U5 A1 peak 486 fade worst step 5.336 worst end 9.0 pass False heads changed px 14 label max diff 1.0 peak contrast 127.3 boundary max 1.0 frac>3 0.0
+EVENT U5 A2 peak 717 fade worst step 1.414 worst end 3.48 pass False heads changed px 0 label max diff 0.0 peak contrast 26.63 boundary max 0.07 frac>3 0.0
+EVENT U5 B peak 1680 fade worst step 0.165 worst end 0.0 pass True heads changed px 5 label max diff 0.0 peak contrast 27.88 boundary max 0.0 frac>3 0.0
+EVENT U5 C peak 2927 fade worst step 1.541 worst end 2.62 pass True heads changed px 0 label max diff 0.0 peak contrast 41.35 boundary max 85.04 frac>3 0.007
+Info: Saved "u5-grid-baked.blend"
+BAKE U5 DONE {"counts_before": {"objects": 741, "grid_objects": 0, "fcurves": 9619, "grid_fcurves": 0, "drivers": 0, "handlers": 0}, "counts_after": {"objects": 8467, "grid_objects": 7726, "fcurves": 41228, "grid_fcurves": 31609, "drivers": 0, "handlers": 0}, "size_bytes": 38069723} key-time changes 0
+REPORT {'name': 'U5 A1', 'appear': 303, 'peak': 486, 'leave': 537, 'edge_on_min': 7.999976868319392, 'masked': 124247, 'floor_min': 0.02408767649158313}
+REPORT {'name': 'U5 A2', 'appear': 694, 'peak': 717, 'leave': 880, 'edge_on_min': 7.999976868319392, 'masked': 81671, 'floor_min': 0.2860932437440677}
+REPORT {'name': 'U5 B', 'appear': 1648, 'peak': 1680, 'leave': 1726, 'edge_on_min': 71.48572787248492, 'masked': 5788, 'floor_min': 0.4151919680655002}
+REPORT {'name': 'U5 C', 'appear': 2895, 'peak': 2927, 'leave': 2990, 'edge_on_min': 8.247573246322123, 'masked': 0, 'floor_min': 0.2792514594584703}
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/origin-grid/prep/u5/u5-grid-scratch.blend"
+
+Blender quit

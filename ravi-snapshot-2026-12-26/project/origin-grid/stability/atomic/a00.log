@@ -1,0 +1,34 @@
+QUEUE 2026-12-24T20:31:16+0000
+HELD_KILLED_BEFORE_SLOT 2026-12-24T20:49:39+0000 — A00 held by parent (timemap two-clock fault); Blender never ran
+QUEUE 2026-12-24T21:02:33+0000 map 3d10dbd78782d013 timemap d1e4ba284b05fdac
+SLOT_ACQUIRED 2026-12-24T21:02:33.970350484+0000 1798146153.972964431
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/project/Direction-05-Ravi-v6.blend"
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/origin-grid/stability/atomic/a00_timed.py", line 17, in <module>
+    exec(compile(code, SRC, 'exec'), g)
+  File "/home/hatch/workspace/projects/section-zero-blender/origin-grid/grammar/u5_timemap.py", line 14, in <module>
+    sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+                                                         ^^^^^^^^
+NameError: name '__file__' is not defined. Did you mean: '__name__'?
+
+Error: script failed, file: 'origin-grid/stability/atomic/a00_timed.py', exiting.
+
+Blender quit
+BLENDER_EXIT 1 2026-12-24T21:02:58.335694081+0000 1798146178.340367783
+A00_EXIT 1 2026-12-24T21:02:58+0000
+QUEUE 2026-12-24T21:04:49+0000 map 3d10dbd78782d013 timemap d1e4ba284b05fdac
+SLOT_ACQUIRED 2026-12-24T21:04:49.140268029+0000 1798146289.145385578
+PREFIX CLOCKS {'Camera': ['Camera • continuous']}
+Info: Saved "Direction-05-Ravi-v7-base-3236.blend"
+TIMEMAP OK keys 1978235 10766 741 9619 8.940696716308594e-08 48.0
+A00 TIMES {'retime_end': 1798146346.589736, 'save_end': 1798146347.7281036}
+A00 CAMDUMP origin-grid/stability/u5-camera-v7fixed.json 3236 frames 48.4 s
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/project/Direction-05-Ravi-v6.blend"
+
+Blender quit
+BLENDER_EXIT 0 2026-12-24T21:06:36.730916811+0000 1798146396.733802717
+A00_EXIT 0 2026-12-24T21:06:36+0000
+cf22e265474115dde44ad878814dcb72531ee36b8b8c0c1be20756557a43c06c  unit5-ravi-v2/project/Direction-05-Ravi-v7-base-3236.blend
+c6ab910942476aa21ea30a739d4929134d686aab8ca7d14e606be9b905b78644  origin-grid/stability/u5-camera-v7fixed.json

@@ -1,0 +1,31 @@
+{
+ "segments": [
+  [
+   0,
+   2856,
+   "/home/hatch/workspace/projects/section-zero-blender/render-s1-u1/test/Units-01-02-U2only.mp4.work/seg00.mp4"
+  ],
+  [
+   2856,
+   3106,
+   "/home/hatch/workspace/projects/section-zero-blender/render-s1-u1/test/Units-01-02-U2only.mp4.work/patch_2856.mp4"
+  ],
+  [
+   3106,
+   4104,
+   "/home/hatch/workspace/projects/section-zero-blender/render-s1-u1/test/Units-01-02-U2only.mp4.work/seg02.mp4"
+  ]
+ ],
+ "patches": [
+  [
+   2856,
+   3106,
+   "/home/hatch/workspace/projects/section-zero-blender/render-s1-u2/frames/fix",
+   "/home/hatch/workspace/projects/section-zero-blender/render-s1-u2/frames/final",
+   1356,
+   1682,
+   1711
+  ]
+ ],
+ "crf": "4"
+}

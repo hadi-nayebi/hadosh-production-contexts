@@ -1,0 +1,140 @@
+{
+ "job": "A04",
+ "seconds": 8.76,
+ "totals": {
+  "frames_rekeyed": 33183,
+  "frames_skipped_shaft_hidden": 4446
+ },
+ "arrows": {
+  "canoe": {
+   "frames": 2580,
+   "span": [
+    191,
+    3236
+   ],
+   "turn_deg_max": 92.854,
+   "turn_deg_median": 0.0,
+   "skipped_shaft_hidden": 342
+  },
+  "kayak": {
+   "frames": 2580,
+   "span": [
+    191,
+    3236
+   ],
+   "turn_deg_max": 90.906,
+   "turn_deg_median": 0.0,
+   "skipped_shaft_hidden": 342
+  },
+  "longship": {
+   "frames": 2579,
+   "span": [
+    192,
+    3236
+   ],
+   "turn_deg_max": 88.527,
+   "turn_deg_median": 0.0,
+   "skipped_shaft_hidden": 342
+  },
+  "coracle": {
+   "frames": 2578,
+   "span": [
+    193,
+    3236
+   ],
+   "turn_deg_max": 91.957,
+   "turn_deg_median": 0.0,
+   "skipped_shaft_hidden": 342
+  },
+  "runabout": {
+   "frames": 2577,
+   "span": [
+    194,
+    3236
+   ],
+   "turn_deg_max": 91.008,
+   "turn_deg_median": 0.0,
+   "skipped_shaft_hidden": 342
+  },
+  "speedboat": {
+   "frames": 2576,
+   "span": [
+    195,
+    3236
+   ],
+   "turn_deg_max": 88.652,
+   "turn_deg_median": 0.0,
+   "skipped_shaft_hidden": 342
+  },
+  "galleon": {
+   "frames": 2575,
+   "span": [
+    196,
+    3236
+   ],
+   "turn_deg_max": 87.872,
+   "turn_deg_median": 0.0,
+   "skipped_shaft_hidden": 342
+  },
+  "yacht": {
+   "frames": 2574,
+   "span": [
+    197,
+    3236
+   ],
+   "turn_deg_max": 88.003,
+   "turn_deg_median": 0.0,
+   "skipped_shaft_hidden": 342
+  },
+  "hovercraft": {
+   "frames": 2573,
+   "span": [
+    198,
+    3236
+   ],
+   "turn_deg_max": 88.165,
+   "turn_deg_median": 0.0,
+   "skipped_shaft_hidden": 342
+  },
+  "houseboat": {
+   "frames": 2572,
+   "span": [
+    199,
+    3236
+   ],
+   "turn_deg_max": 88.5,
+   "turn_deg_median": 0.0,
+   "skipped_shaft_hidden": 342
+  },
+  "cutter": {
+   "frames": 2282,
+   "span": [
+    489,
+    3236
+   ],
+   "turn_deg_max": 88.516,
+   "turn_deg_median": 0.0,
+   "skipped_shaft_hidden": 342
+  },
+  "carrack": {
+   "frames": 2569,
+   "span": [
+    202,
+    3236
+   ],
+   "turn_deg_max": 88.218,
+   "turn_deg_median": 0.0,
+   "skipped_shaft_hidden": 342
+  },
+  "trireme": {
+   "frames": 2568,
+   "span": [
+    203,
+    3236
+   ],
+   "turn_deg_max": 89.186,
+   "turn_deg_median": 0.0,
+   "skipped_shaft_hidden": 342
+  }
+ }
+}

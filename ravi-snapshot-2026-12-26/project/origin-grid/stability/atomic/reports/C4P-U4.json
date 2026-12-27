@@ -1,0 +1,47 @@
+{
+ "job": "C4P-U4",
+ "scene": "/home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v5-C4.blend",
+ "out": "/home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v5-C4P.blend",
+ "cue": "B040",
+ "f_ref": 749,
+ "window": [
+  1,
+  1962
+ ],
+ "camera_moves_in_window": true,
+ "changed_frames": [
+  [
+   1,
+   96
+  ],
+  [
+   1843,
+   1962
+  ]
+ ],
+ "changed_count": 216,
+ "depth_scale": 2.966610044801427,
+ "depth_reason": "pushed to 2.9666 (nearest surface 2.9966, margin 1%)",
+ "rays_hit": 49,
+ "surfaces": [
+  "Garden light",
+  "Panel rail.001",
+  "Recess",
+  "Window bevel.001",
+  "Window casing.001"
+ ],
+ "old_depth": 3.9999999722513557,
+ "new_depth": 11.8664397914469,
+ "new_world_location": [
+  -4.477055577037223,
+  5.294462295857091,
+  3.0427429068677014
+ ],
+ "worst_loc_drift": 0.0,
+ "worst_rot_drift": 1.1597766885751426e-08,
+ "fref_pixel_err": 6.777203890351302e-05,
+ "image": "B040 | Full exposure v2",
+ "image_sha256": "ffe08bea2804972a08f6b8e6348c024bdf5ed201a22230a63e79427338ea1598",
+ "seconds": 86.8,
+ "verdict": "PASS"
+}

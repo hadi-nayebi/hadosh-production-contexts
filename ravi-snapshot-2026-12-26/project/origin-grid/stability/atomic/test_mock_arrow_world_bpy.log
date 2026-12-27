@@ -1,0 +1,5 @@
+A05 REPORT {"job": "A05", "seconds": 0.18, "unit": "u5", "src": "/tmp/in.blend", "out": "/tmp/mock-out-a05.blend", "arrows": {"Head | a": {"R": 0.01748196308521868, "Lh": 0.0874098154260934, "Rs": 0.00353492943432359, "k": 1.0, "D": 3.665852746705945, "ratio": 5.0, "ratio_from": "across", "visible": [[3, 150]], "flags": {"under_14px": [], "under_11px_base": [], "shaft_under_1p6": [], "over_30px_base": [], "min_head_px": 22.428145295152312, "max_base_px": 12.187641611077654}}, "Head | b": {"R": 0.017590920211399765, "Lh": 0.08795460105699883, "Rs": 0.0035637540031546663, "k": 1.0, "D": 3.695744892160395, "ratio": 5.0, "ratio_from": "across", "visible": [[3, 150]], "flags": {"under_14px": [], "under_11px_base": [], "shaft_under_1p6": [], "over_30px_base": [], "min_head_px": 19.843409721360075, "max_base_px": 11.778275239027186}}}, "unresolved_overlaps": [], "changed_frames": [[3, 150]], "flag_summary": {}, "PASS": true}
+saved /tmp/mock-out-a05.blend PASS True changed [[3, 150]]
+Head | a R 0.0175 Lh 0.0874 Rs 0.0035 k 1.000 22.428145295152312 12.187641611077654
+Head | b R 0.0176 Lh 0.0880 Rs 0.0036 k 1.000 19.843409721360075 11.778275239027186
+MOCK BPY PASS

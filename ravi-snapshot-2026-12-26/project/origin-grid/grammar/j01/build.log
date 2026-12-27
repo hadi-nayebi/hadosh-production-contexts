@@ -1,0 +1,8 @@
+Info: Saved "Direction-05-J01-lookback-proof.blend"
+J01 BUILD OK {"arcs": {"count": 429, "visible_at_src": 429}, "dashes": {"count": 182, "per_line": 14, "duty": 0.55}, "shaft_mat": {"name": "Glass \u2022 object emission", "nodes": ["ShaderNodeOutputMaterial", "ShaderNodeObjectInfo", "ShaderNodeEmission", "ShaderNodeBsdfTransparent", "ShaderNodeMixShader"], "method": "DITHERED"}, "secs": 421.8}
+REPORT {'name': 'U5 LM landed', 'appear': 2952, 'peak': None, 'leave': 3210, 'edge_on_min': 9.536338839818345, 'masked': 24639, 'floor_min': 0.4234990510344505, 'cap': 'event', 'role': 'local', 'event_floor': 0.48375775744318966, 'event_floor_frames': (2988, 3168), 'frames_floor_below_event': 36}
+REPORT {'name': 'U5 C3 common', 'appear': 2841, 'peak': None, 'leave': 3002, 'edge_on_min': 0.01306615199548658, 'masked': 0, 'floor_min': 0.2208303182810545, 'cap': 'event', 'role': 'common', 'event_floor': 0.24505270146727562, 'event_floor_frames': (2877, 2959), 'frames_floor_below_event': 36}
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/project/Direction-05-J01-base.blend"
+
+Blender quit

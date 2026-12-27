@@ -1,0 +1,42 @@
+{
+ "audio_md5_src": "MD5=ecb3b494c0acc30b3c017a4671152309",
+ "audio_md5_new": "MD5=ecb3b494c0acc30b3c017a4671152309",
+ "audio_identical": true,
+ "frames_compared": 4104,
+ "framemd5_outside_patched_gops_identical": true,
+ "outside_mismatch_count": 0,
+ "in_gop_unchanged_frames": {
+  "count": 220,
+  "max_luma_diff": 16,
+  "worst_mean": 0.165
+ },
+ "changed_frames": {
+  "count": 30,
+  "max_luma_diff": 163
+ },
+ "seam_steps_new_vs_src_max_excess": 0.267,
+ "seam_worst": [
+  [
+   3055,
+   0.268,
+   0.001
+  ],
+  [
+   3056,
+   0.28,
+   0.052
+  ],
+  [
+   3054,
+   0.646,
+   0.416
+  ],
+  [
+   3055,
+   0.268,
+   0.001
+  ]
+ ]
+}
+video {'codec_name': 'h264', 'profile': 'High', 'level': 31, 'width': 1280, 'height': 720, 'r_frame_rate': '30/1', 'duration': '136.800000', 'nb_frames': '4104'} {'codec_name': 'h264', 'profile': 'High', 'level': 31, 'width': 1280, 'height': 720, 'r_frame_rate': '30/1', 'duration': '136.800000', 'nb_frames': '4104'}
+audio 136.800000 136.800000

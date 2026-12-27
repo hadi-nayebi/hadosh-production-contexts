@@ -1,0 +1,4 @@
+static camera, moving boat: PASS 1.013
+moving cam, pinned+wobble: caught -> old path is not one world line (residual 1.31e-02 u): camera moved? not saved
+moving cam, fixed pixel: caught -> position relative to camera constant over span (3.33e-16) - lens-pinned
+layers apart: caught -> layers line/rim not co-located (1.73e-03)

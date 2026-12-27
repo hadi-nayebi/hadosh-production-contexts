@@ -1,0 +1,174 @@
+{
+ "checks": [
+  {
+   "code": "G8",
+   "ok": true,
+   "msg": "B037 | Suspended XY (visible f1-537): grid Z vs world Z worst 0.00 deg; X/Y out of world XY worst 0.00 deg",
+   "grid": "B037 | Suspended XY",
+   "worst_deg": 0.0,
+   "worst_f": null
+  },
+  {
+   "code": "G8",
+   "ok": true,
+   "msg": "Grid \u2022 size and history (visible f1-93): grid Z vs world Z worst 0.00 deg; X/Y out of world XY worst 0.00 deg",
+   "grid": "Grid \u2022 size and history",
+   "worst_deg": 0.0,
+   "worst_f": null
+  },
+  {
+   "code": "G9",
+   "ok": false,
+   "msg": "B037 | Suspended XY vs shaft tails on 136 shared frames: worst 0.0040 u (galleon at f1), 0.4 px; off-hub frames f1-61, f129-153, f165-189",
+   "grid": "B037 | Suspended XY",
+   "worst_u": 0.004,
+   "worst_px": 0.4,
+   "bad": "f1-61, f129-153, f165-189"
+  },
+  {
+   "code": "G9",
+   "ok": false,
+   "msg": "Grid \u2022 size and history vs shaft tails on 24 shared frames: worst 0.0380 u (galleon at f1), 6.3 px; off-hub frames f1-93",
+   "grid": "Grid \u2022 size and history",
+   "worst_u": 0.038,
+   "worst_px": 6.3,
+   "bad": "f1-93"
+  },
+  {
+   "code": "G10",
+   "ok": false,
+   "msg": "window f504-1851 (fan is the subject until about f1852 (FRAME-AUDIT #9)): no grid on 329 of 339 sampled frames: f541-1851",
+   "window": [
+    504,
+    1851
+   ],
+   "gone": "f541-1851"
+  },
+  {
+   "code": "G11",
+   "ok": false,
+   "msg": "cards/models vs tips/pins/balls, 15 covers x 26 points: 13 pairs under 8 px: Rim | cutter vs Head | houseboat -46.1 px at f1889 (f1881-1889); Rim | cutter vs Map pin | houseboat -34.5 px at f1889 (f1881-1889); Rim | speedboat vs Head | yacht -23.2 px at f153 (f57-61, f89-217); B043 | Patrol course vs Head | houseboat -21.3 px at f1021 (f989-1285); Rim | speedboat vs Head | hovercraft -20.5 px at f57 (f1-61, f89-217); Rim | speedboat vs Map pin | yacht -15.2 px at f153 (f57-65, f133-217); Rim | speedboat vs Map pin | hovercraft -12.8 px at f57 (f17-61, f137-217); Rim | galleon vs Head | carrack -10.6 px at f1901 (f1893-1901) ..."
+  }
+ ],
+ "flags": [
+  "FLAG G10 window f504-1851: grid alpha below 50% of its peak 1.000 on f525-537 (min 0.099)"
+ ],
+ "rows": [
+  {
+   "code": "G11",
+   "cover": "Rim | cutter",
+   "point": "Head | houseboat",
+   "worst_px": -46.1,
+   "worst_f": 1889,
+   "frames": "f1881-1889"
+  },
+  {
+   "code": "G11",
+   "cover": "Rim | cutter",
+   "point": "Map pin | houseboat",
+   "worst_px": -34.5,
+   "worst_f": 1889,
+   "frames": "f1881-1889"
+  },
+  {
+   "code": "G11",
+   "cover": "Rim | speedboat",
+   "point": "Head | yacht",
+   "worst_px": -23.2,
+   "worst_f": 153,
+   "frames": "f57-61, f89-217"
+  },
+  {
+   "code": "G11",
+   "cover": "B043 | Patrol course",
+   "point": "Head | houseboat",
+   "worst_px": -21.3,
+   "worst_f": 1021,
+   "frames": "f989-1285"
+  },
+  {
+   "code": "G11",
+   "cover": "Rim | speedboat",
+   "point": "Head | hovercraft",
+   "worst_px": -20.5,
+   "worst_f": 57,
+   "frames": "f1-61, f89-217"
+  },
+  {
+   "code": "G11",
+   "cover": "Rim | speedboat",
+   "point": "Map pin | yacht",
+   "worst_px": -15.2,
+   "worst_f": 153,
+   "frames": "f57-65, f133-217"
+  },
+  {
+   "code": "G11",
+   "cover": "Rim | speedboat",
+   "point": "Map pin | hovercraft",
+   "worst_px": -12.8,
+   "worst_f": 57,
+   "frames": "f17-61, f137-217"
+  },
+  {
+   "code": "G11",
+   "cover": "Rim | galleon",
+   "point": "Head | carrack",
+   "worst_px": -10.6,
+   "worst_f": 1901,
+   "frames": "f1893-1901"
+  },
+  {
+   "code": "G11",
+   "cover": "Rim | trireme",
+   "point": "Head | cutter",
+   "worst_px": -9.3,
+   "worst_f": 1893,
+   "frames": "f1889-1893"
+  },
+  {
+   "code": "G11",
+   "cover": "B043 | Patrol course",
+   "point": "Map pin | houseboat",
+   "worst_px": -9.2,
+   "worst_f": 1021,
+   "frames": "f989-1285"
+  },
+  {
+   "code": "G11",
+   "cover": "Rim | speedboat",
+   "point": "Map pin | galleon",
+   "worst_px": -8.6,
+   "worst_f": 221,
+   "frames": "f169-221"
+  },
+  {
+   "code": "G11",
+   "cover": "Rim | trireme",
+   "point": "Head | hovercraft",
+   "worst_px": -7.0,
+   "worst_f": 1851,
+   "frames": "f629-1873"
+  },
+  {
+   "code": "G11",
+   "cover": "Rim | speedboat",
+   "point": "Head | galleon",
+   "worst_px": -6.4,
+   "worst_f": 221,
+   "frames": "f161-221"
+  }
+ ],
+ "result": "FAIL",
+ "failed": [
+  "G10",
+  "G11",
+  "G9"
+ ],
+ "options": {
+  "unit": "u4",
+  "source": "/home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v5-final.blend",
+  "step": 4,
+  "eval": "frameset"
+ }
+}

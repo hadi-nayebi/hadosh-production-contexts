@@ -1,0 +1,254 @@
+{
+ "L": 0.04043815456941037,
+ "O": [
+  3.7927021980285645,
+  2.22424054145813,
+  1.0269718170166016
+ ],
+ "FAR": [
+  3.9355292320251465,
+  2.8961894512176514,
+  1.785004734992981
+ ],
+ "T": {
+  "c1_in": 1250,
+  "c1_leave": 1869,
+  "b_in": 1744,
+  "b_word": 1769,
+  "b_leave": 2019,
+  "c2_in": 1989,
+  "c2_leave": 2353
+ },
+ "b_origin_frozen": {
+  "frame": 1744,
+  "origin": [
+   3.7952184677124023,
+   2.2360785007476807,
+   1.0403263568878174
+  ],
+  "minus_O": 0.01802255898154492,
+  "minus_FAR": 1.0049773385878888
+ },
+ "specs": [
+  {
+   "name": "U5 B local bend",
+   "role": "local",
+   "appear": 1744,
+   "full": 1780,
+   "exit0": 1977,
+   "leave": 2019,
+   "pulses": [
+    1769
+   ],
+   "L": 0.017186215691999407,
+   "origin": [
+    3.7952184677124023,
+    2.2360785007476807,
+    1.0403263568878174
+   ],
+   "notes": [
+    "U5 B local bend: full at ~f1780, held 197 f (6.6 s), word f1769"
+   ]
+  },
+  {
+   "name": "U5 C1 common",
+   "role": "common",
+   "appear": 1250,
+   "full": 1286,
+   "exit0": 1827,
+   "leave": 1869,
+   "pulses": [],
+   "L": 0.30689997605751246,
+   "origin": [
+    3.9355292320251465,
+    2.8961894512176514,
+    1.785004734992981
+   ],
+   "notes": [
+    "U5 C1 common: full at ~f1286, held 541 f (18.0 s), no pulse"
+   ]
+  },
+  {
+   "name": "U5 C2 common",
+   "role": "common",
+   "appear": 1989,
+   "full": 2025,
+   "exit0": 2311,
+   "leave": 2353,
+   "pulses": [],
+   "L": 0.30689997605751246,
+   "origin": [
+    3.9355292320251465,
+    2.8961894512176514,
+    1.785004734992981
+   ],
+   "notes": [
+    "U5 C2 common: full at ~f2025, held 286 f (9.5 s), no pulse"
+   ]
+  }
+ ],
+ "grid_stability": {
+  "frames_checked": 1261,
+  "worst_orth_dev_deg": 4.5890333524312155e-06,
+  "worst_common_vs_local_deg": 0.013988227454926254,
+  "worst_local_centre_to_O": 0.0,
+  "common_origin": [
+   3.9355292320251465,
+   2.8961894512176514,
+   1.785004734992981
+  ],
+  "local_origin": [
+   3.7927021980285645,
+   2.22424054145813,
+   1.0269718170166016
+  ]
+ },
+ "bake_report": [
+  {
+   "name": "U5 B local bend",
+   "appear": 1744,
+   "peak": 1773,
+   "leave": 2019,
+   "edge_on_min": 75.59891558706195,
+   "masked": 92212,
+   "floor_min": 0.2221057097107172,
+   "cap": "event",
+   "role": "local",
+   "fast": true,
+   "event_floor": 0.2221057097107172,
+   "event_floor_frames": [
+    1780,
+    1977
+   ],
+   "frames_floor_below_event": 0,
+   "bake_frames": [
+    1744,
+    2019
+   ],
+   "frames_computed": 194,
+   "frames_held": 82,
+   "key_write_s": 34.59
+  },
+  {
+   "name": "U5 C1 common",
+   "appear": 1250,
+   "peak": null,
+   "leave": 1869,
+   "edge_on_min": 8.245801380315545,
+   "masked": 0,
+   "floor_min": 0.2221057097107172,
+   "cap": "event",
+   "role": "common",
+   "fast": true,
+   "event_floor": 0.25,
+   "event_floor_frames": [
+    1286,
+    1827
+   ],
+   "frames_floor_below_event": 28,
+   "bake_frames": [
+    1250,
+    1869
+   ],
+   "frames_computed": 495,
+   "frames_held": 125
+  },
+  {
+   "name": "U5 C2 common",
+   "appear": 1989,
+   "peak": null,
+   "leave": 2353,
+   "edge_on_min": 17.608768786905124,
+   "masked": 0,
+   "floor_min": 0.19278315804600715,
+   "cap": "event",
+   "role": "common",
+   "fast": true,
+   "event_floor": 0.19278315804600715,
+   "event_floor_frames": [
+    2025,
+    2311
+   ],
+   "frames_floor_below_event": 0,
+   "bake_frames": [
+    1989,
+    2353
+   ],
+   "frames_computed": 168,
+   "frames_held": 197,
+   "key_write_s": 100.99
+  }
+ ],
+ "shaft_rev": [
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false
+ ],
+ "shaft_material_nodes": [
+  "ShaderNodeOutputMaterial:Material Output",
+  "ShaderNodeObjectInfo:Object Info",
+  "ShaderNodeEmission:Emission",
+  "ShaderNodeBsdfTransparent:Transparent BSDF",
+  "ShaderNodeMixShader:Mix Shader"
+ ],
+ "shaft_material_blend": "DITHERED",
+ "shaft_len_world": [
+  0.9983,
+  0.9963,
+  1.0089,
+  1.0351,
+  0.998,
+  1.0364,
+  1.0386,
+  0.9954,
+  0.9969,
+  1.0324,
+  1.0426,
+  0.9878,
+  1.0349
+ ],
+ "dashes": {
+  "count": 182,
+  "per_line": 14,
+  "duty": 0.55,
+  "fade_in": [
+   1640,
+   1700
+  ],
+  "fade_out": [
+   1819,
+   1869
+  ]
+ },
+ "glow": {
+  "count": 13,
+  "frames": [
+   1541,
+   1584
+  ],
+  "words": [
+   {
+    "w": "straight",
+    "f0": 1541,
+    "f1": 1548
+   },
+   {
+    "w": "origin",
+    "f0": 1575,
+    "f1": 1584
+   }
+  ]
+ },
+ "secs": 1793.5,
+ "saved": "unit5-ravi-v2/project/Direction-05-AB-twoway-proof.blend"
+}

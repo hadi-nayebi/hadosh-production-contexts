@@ -1,0 +1,114 @@
+{
+ "out": "Grid-fade-proof",
+ "title": "Grid fade: before and after",
+ "intro": [
+  "You said the grid must fade out, not end sharply. These are real frames from the film. Nothing is drawn on top of them.",
+  "Left is the film as it is now. Right is the grid with the fade."
+ ],
+ "sections": [
+  {
+   "title": "Unit 4: the speed grid",
+   "rows": [
+    {
+     "kind": "pair",
+     "before": "/home/hatch/workspace/projects/section-zero-blender/origin-grid/prep-u4/proof/before/f0176.png",
+     "after": "/home/hatch/workspace/projects/section-zero-blender/origin-grid/prep-u4/proof/after/f0176.png",
+     "lb": "Now",
+     "la": "With fade",
+     "caption": "0:05.8, \"Let this grid mark a reference speed.\" Look at the outer ends of the grid lines on the left and right: now they stop in a hard, jagged edge; with the fade they dim away to nothing."
+    },
+    {
+     "kind": "pair",
+     "before": "/home/hatch/workspace/projects/section-zero-blender/origin-grid/prep-u4/proof/before/f0491.png",
+     "after": "/home/hatch/workspace/projects/section-zero-blender/origin-grid/prep-u4/proof/after/f0491.png",
+     "lb": "Now",
+     "la": "With fade",
+     "caption": "0:16.3, \"Speed changes without touching size or history.\" Same grid, later moment. The bright long axis line no longer stops in a block at each end."
+    },
+    {
+     "kind": "single",
+     "img": "/home/hatch/workspace/projects/section-zero-blender/origin-grid/prep-u4/proof/crop3x-f176-right-end.png",
+     "label": "Close-up, 3 times bigger: right side of the grid at 0:05.8",
+     "caption": "Left half is now, right half is with the fade. Now, each line stops in a cut. With the fade, each line dims gradually. The lines that seem to stop at the right edge of the 'after' half are only reaching the edge of the picture; they are not ending there."
+    }
+   ]
+  },
+  {
+   "title": "Unit 5: the local-origin grid, four moments",
+   "rows": [
+    {
+     "kind": "pair",
+     "before": "/home/hatch/workspace/projects/section-zero-blender/origin-grid/prep/proofs/u5-A1-before-f0486.png",
+     "after": "/home/hatch/workspace/projects/section-zero-blender/origin-grid/prep/proofs/u5-A1-after-f0486.png",
+     "lb": "Now",
+     "la": "With grid",
+     "caption": "0:16.2, \"...lifted some arrows above the plane.\" The old hard-edged grid is replaced; the new one pulses on \"plane\" and its lines dissolve at the edges."
+    },
+    {
+     "kind": "pair",
+     "before": "/home/hatch/workspace/projects/section-zero-blender/origin-grid/prep/proofs/u5-A2-before-f0717.png",
+     "after": "/home/hatch/workspace/projects/section-zero-blender/origin-grid/prep/proofs/u5-A2-after-f0717.png",
+     "lb": "Now",
+     "la": "With grid",
+     "caption": "0:23.9, \"Size, history, and speed show how one differs from the next.\" Same replacement, one pulse after \"next.\", then quiet for the \"boats?\" question."
+    },
+    {
+     "kind": "pair",
+     "before": "/home/hatch/workspace/projects/section-zero-blender/origin-grid/prep/proofs/u5-B-before-f1680.png",
+     "after": "/home/hatch/workspace/projects/section-zero-blender/origin-grid/prep/proofs/u5-B-after-f1680.png",
+     "lb": "Now",
+     "la": "With grid",
+     "caption": "0:56.0, \"Or bend them at the local origin.\" The grid opens at the bend point and pulses on \"local\"; it is gone before the next light sweep."
+    },
+    {
+     "kind": "pair",
+     "before": "/home/hatch/workspace/projects/section-zero-blender/origin-grid/prep/proofs/u5-C-before-f2927.png",
+     "after": "/home/hatch/workspace/projects/section-zero-blender/origin-grid/prep/proofs/u5-C-after-f2927.png",
+     "lb": "Now",
+     "la": "With grid",
+     "caption": "1:37.6, \"Now look back down that arrow, toward the local origin.\" Scaled up so it reads: a shallow grid fan and dashed ruler at the hub. Its lines run off the left edge; see Decision F."
+    },
+    {
+     "kind": "single",
+     "img": "/home/hatch/workspace/projects/section-zero-blender/origin-grid/prep/proofs/u5-C-f2927-hubcrop-2x.png",
+     "label": "Close-up, 2 times bigger: Unit 5 at 1:37.6, hub and left edge",
+     "caption": "The pulse ring is the small cream ellipse peeking out either side of the glowing hub. The grid lines at the left are still faintly lit where they leave the picture; see Decision F."
+    },
+    {
+     "kind": "single",
+     "img": "/home/hatch/workspace/projects/section-zero-blender/origin-grid/prep/proofs/u5-A1-f0486-lineend-3x.png",
+     "label": "Close-up, 3 times bigger: Unit 5 line ends at 0:16.2",
+     "caption": "Right side of the grid: each line dims and thins to nothing instead of stopping in a cut."
+    }
+   ]
+  },
+  {
+   "title": "Unit 6: the local-origin grid",
+   "rows": [
+    {
+     "kind": "pair",
+     "before": "/home/hatch/workspace/projects/section-zero-blender/origin-grid/prep/proofs/u6-D2-before-f0547.png",
+     "after": "/home/hatch/workspace/projects/section-zero-blender/origin-grid/prep/proofs/u6-D2-after-f0547.png",
+     "lb": "Now",
+     "la": "With grid",
+     "caption": "0:18.2, \"...picture three dimensions at once.\" The grid opens with the three axes and pulses on \"dimensions\"; no pulse in the earlier \"axes?\" pause."
+    },
+    {
+     "kind": "single",
+     "img": "/home/hatch/workspace/projects/section-zero-blender/origin-grid/prep/proofs/u6-D2-f0547-lineend-3x.png",
+     "label": "Close-up, 3 times bigger: Unit 6 line ends at 0:18.2",
+     "caption": "The outer lines fade to nothing; there is no oval edge where they stop."
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  "Decision A, Unit 4, 0:03 to about 1:00, whole time the speed grid is on screen. Now: each line gets thinner toward its end and then stops in a jagged cut. With the fade: in the outer half, a line keeps its width and only its brightness drops to zero, because a line thinner than one pixel breaks up into dots. Result: the outer grid looks slightly heavier just before it disappears. Option 1: accept. Option 2: let lines also thin out, which brings back some breaking-up at the ends. I recommend option 1: it is the only way to get no hard end.",
+  "Decision B, Unit 4, same moments. The outer grid lines were already dimmer than the centre lines. The fade dims them again near the edge. Result: the grid looks a little smaller and dimmer than the version you approved. Option 1: accept. Option 2: brighten the outer lines so the grid keeps its old size, but the ends then reach the edge of the oval brighter before they fade. I recommend option 1: calmer, and the centre where the pulse rides is unchanged.",
+  "Decision C, cost of using this in Unit 4. The B040 photo is taken at 0:23, on \"keep\", and appears as the small picture in Unit 4 and as photo 2 in Unit 5 (0:17.9 to 0:23.5, \"Here, each boat sits at the tip of its arrow\"). The old grid shows in that photo, so the photo must be re-taken. Unit 4 also needs about 1,726 of its 1,962 frames re-rendered. Option 1: do both, so the grid fades the same everywhere. Option 2: keep Unit 4 as it is and fade only the new grids. I recommend option 1: Unit 4 is the grid the others copy, so it must follow the same rule.",
+  "Decision D, Units 5 and 6, the five moments above (Unit 5 at 0:16, 0:24, 0:56 and 1:38; Unit 6 at 0:18). Now: Unit 5 has an old hard-edged grid at the first two moments and no grid at the last two; Unit 6 has axes but no grid. With the grid: it opens at the local origin, pulses once on the word named under each picture, and fades away, the same vocabulary as Unit 4. Option 1: build all five as shown. Option 2: change or drop a moment. I recommend option 1: these are the moments a local origin is first shown, named or returned to, and the common origin and the house map stay as you decided at 19:39.",
+  "Decision E, Unit 5 at 0:16 and 0:24, \"...above the plane\" and \"...differs from the next.\" The grid plane is almost edge-on to the camera there, so the grid reads as a faint shallow fan and its far line ends are squeezed into a few pixels. Option 1: accept it faint, because the plane is the data plane and turning it would lie about the map. Option 2: brighten those two grids so they read more at phone size, which makes them brighter than the same grid elsewhere. I recommend option 1, with the pulse carrying the moment; tell me if it is too faint on your phone and I will brighten only these two.",
+  "Decision F, Unit 5 at 1:37.6, \"Now look back down that arrow, toward the local origin.\" We are looking almost along the grid plane. The first version was nearly invisible, so this one is scaled up 4.5 times. Now it reads as a shallow grid fan, but two things are wrong with the size: the grid lines run off the left edge of the picture still faintly lit (about 13 out of 255 at the very edge) instead of dissolving inside the frame, and the pulse ring is a small cream ellipse mostly hidden behind the glowing hub, invisible at phone size in this still. Option 1: keep this size; the lines leave the frame faintly and the ring shows mainly as motion in the film. Option 2: shrink the grid to about 85 percent so every line end dissolves inside the picture; the ring gets a little smaller still. Option 3: drop this one grid and let the glowing hub speak for itself. I recommend option 2: your rule was that lines fade out, not end sharply, and running off the edge is another kind of sharp end. The narration names the local origin here, so the grid should show, sized to fit.",
+  "Decision G, the dashed ruler. Unit 5, about 0:55 to 0:58, \"Or bend them at the local origin.\" The grid opens at the bend point and pulses on \"local\". On screen now: the aqua grid lines dissolve away at their edges exactly as you asked, and through the origin stands the dashed pale-yellow speed ruler, the same dashed axis style Units 5 and 6 already use inside the computer. Each tick of that ruler ends bluntly, like the marks on a real ruler, and the ruler itself ends at its last tick with no arrowhead. The same ruler appears again in Unit 5 at \"toward the local origin\" (about 1:37) and in Unit 6 on \"dimensions\" (about 0:18). A: keep the ticks blunt; the grid lines fade and the ruler stays a ruler, identical to the dashed axes already in these scenes. B: fade every tick end too, so nothing in the grid ends sharply; the ruler would read softer and less like a scale, and to keep one axis look inside the computer we would fade the existing dashed axes in Units 5 and 6 the same way. C: keep each tick blunt but dim the far ticks, so the ruler as a whole dissolves at its ends while every tick stays a tick; this grid ruler would then differ slightly from the scene dashed axes nearby. I recommend A: ticks are marks, not lines, their blunt ends are the vocabulary, and the same axis look everywhere inside the computer is your own consistency rule. The lines you objected to, the grid itself, now fade to nothing."
+ ]
+}

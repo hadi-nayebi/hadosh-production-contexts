@@ -1,0 +1,10 @@
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/selftest_origin_grid.py", line 217, in <module>
+    shot(F_MID, True, True, out / 'proof-grid-f%03d.png' % F_MID)
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+TypeError: unsupported operand type(s) for %: 'PosixPath' and 'int'
+
+Error: script failed, file: 'kit/selftest_origin_grid.py', exiting.
+
+Blender quit

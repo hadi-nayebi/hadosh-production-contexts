@@ -1,0 +1,43 @@
+[18:37:15] waiting for J01 AB render step (max 81 min)
+[19:01:15] AB render queued/running; queueing behind it
+[19:01:15] flock wait (max 60 min) expose+render
+EXPOSED 4 peak 701 frame 697 ffe08bea2804972a08f6b8e6348c024bdf5ed201a22230a63e79427338ea1598 actors 577
+SAVED /home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v4c.blend
+[19:14:14] render 77..1962 start
+[19:29:07] render done
+[19:29:08] expose+render rc=0
+[vost#0:0/rawvideo @ 0x55a4e55a4600] Error submitting a packet to the muxer: Broken pipe
+    Last message repeated 1 times
+[out#0/rawvideo @ 0x55a4e55a3e80] Error muxing a packet
+[out#0/rawvideo @ 0x55a4e55a3e80] Task finished with error: Broken pipe
+[out#0/rawvideo @ 0x55a4e55a3e80] Terminating thread with error: Broken pipe
+[out#0/rawvideo @ 0x55a4e55a3e80] Error writing trailer: Broken pipe
+[out#0/rawvideo @ 0x55a4e55a3e80] Error closing file: Broken pipe
+head 1-76 v3
+grid 77-1962 v4c
+SPLICE OK /home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v2/render-v4c/Unit-04-Ravi-v4c.mp4
+[19:30:26] delivered unit4-ravi-v2/deliver/Unit-04-Ravi-v4c.mp4
+[19:30:26] review
+contrast 176-202 n=27 mean=40.7 sd=1.8 min=37.8 max=46.0
+contrast 182-202 n=21 mean=40.2 sd=1.4 min=37.8 max=43.5
+contrast hold 202-504 n=303 mean=40.4 sd=1.5 min=37.5 max=44.0
+contrast 460-504 n=45 mean=41.6 sd=1.0 min=40.4 max=44.0
+fade 504-560 [(500, 43.7, 1184), (504, 42.8, 1119), (508, 40.7, 1046), (512, 39.6, 953), (516, 33.4, 841), (520, 29.1, 723), (524, 26.4, 557), (528, 23.8, 480), (532, 20.0, 396), (536, 16.6, 292), (540, 15.3, 216), (544, 14.0, 192), (548, 13.7, 187), (552, 14.2, 188), (556, 13.7, 184), (560, 13.6, 167)]
+ghost light k 600/900/1200/1500/1780/1801/1802/1900 [(600, 227), (900, 303), (1200, 480), (1500, 525), (1801, 636), (1802, 636), (1900, 1165)]
+edge max <=560 L 32.03 at 78
+edge max <=560 R 49.25 at 199
+edge max <=560 T 12.33 at 92
+edge max <=560 Bo 7.39 at 82
+f 155 peak 36.7 lightk 834 edges {'L': 25.42, 'R': 46.67, 'T': 11.94, 'Bo': 7.08}
+f 176 peak 46.0 lightk 881 edges {'L': 25.33, 'R': 46.67, 'T': 11.33, 'Bo': 7.08}
+f 184 peak 38.7 lightk 768 edges {'L': 25.33, 'R': 46.67, 'T': 11.5, 'Bo': 7.08}
+f 202 peak 37.8 lightk 868 edges {'L': 25.81, 'R': 49.0, 'T': 11.89, 'Bo': 6.89}
+f 470 peak 41.1 lightk 1127 edges {'L': 25.42, 'R': 48.75, 'T': 12.0, 'Bo': 6.72}
+f 491 peak 41.6 lightk 1128 edges {'L': 25.42, 'R': 48.75, 'T': 12.0, 'Bo': 6.72}
+f 504 peak 42.8 lightk 1119 edges {'L': 25.42, 'R': 47.97, 'T': 12.0, 'Bo': 6.72}
+audio identical v4: True
+frames v4c 1962 v4 1962
+[19:31:47] sha256:
+8ebdd7e4b8d0e45680fbfc3316afb19337bf90c3ca325e7488ac1b643523c3b7  unit4-ravi-v2/deliver/Unit-04-Ravi-v4c.mp4
+ffe08bea2804972a08f6b8e6348c024bdf5ed201a22230a63e79427338ea1598  unit4-ravi-v2/render-v4c/B040-exposure-v4c.png
+FINISH-OK

@@ -1,0 +1,91 @@
+{
+ "file": "/tmp/cycles-u56/u6-copy.blend",
+ "frames": [
+  300,
+  1500,
+  1950
+ ],
+ "n_objects": 11269,
+ "types": {
+  "EMPTY": 40,
+  "CAMERA": 1,
+  "MESH": 11112,
+  "FONT": 48,
+  "CURVE": 68
+ },
+ "camera_props": {
+  "300": {
+   "interior": 1.0,
+   "halo": 0.0
+  },
+  "1500": {
+   "interior": 1.0,
+   "halo": 0.0
+  },
+  "1950": {
+   "interior": 1.0,
+   "halo": 0.0
+  }
+ },
+ "light": {
+  "init_s": 0.87,
+  "f300": 0.434,
+  "f1500": 0.097,
+  "f1950": 0.233
+ },
+ "cycles": {
+  "f300": 26.75,
+  "f1500": 13.47,
+  "f1950": 19.5
+ },
+ "convert": {
+  "objects": 11228,
+  "plates": 0,
+  "lights_hidden": 0,
+  "bloom_objects": 11101,
+  "preset": [
+   [
+    "engine",
+    true
+   ],
+   [
+    "samples",
+    true
+   ],
+   [
+    "resolution",
+    true
+   ],
+   [
+    "percent",
+    true
+   ],
+   [
+    "fps",
+    true
+   ],
+   [
+    "filter",
+    true
+   ],
+   [
+    "view",
+    true
+   ],
+   [
+    "motion blur off",
+    true
+   ],
+   [
+    "denoise off",
+    true
+   ],
+   [
+    "dof off",
+    true
+   ]
+  ]
+ },
+ "convert_s": 0.16,
+ "peak_rss_mb": 4380
+}

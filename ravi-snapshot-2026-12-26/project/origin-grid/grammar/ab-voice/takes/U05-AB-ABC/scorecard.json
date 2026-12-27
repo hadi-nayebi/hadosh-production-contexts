@@ -1,0 +1,350 @@
+{
+ "reference": "approved-unit-one-voice.mp3",
+ "reference_median_f0": 135.5,
+ "bands": {
+  "pace": [
+   4.8,
+   5.4
+  ],
+  "max_len_s": 38.0,
+  "pitch_st": 1,
+  "drift_pct": 10,
+  "rise_st": 1.0,
+  "min_gap_s": 0.12
+ },
+ "ranked": [
+  {
+   "take": "U05-AB-ABC#3",
+   "file": "take-3.wav",
+   "duration_s": 22.24,
+   "rules": {
+    "R0_split": [
+     "FAIL",
+     "split.py not ok: NEW-C FAIL"
+    ],
+    "R1_length": [
+     "PASS",
+     "22.2 s, ends on \"origin\", tail -58 dBFS"
+    ],
+    "R2_pace": [
+     "FAIL",
+     "take 6.07 syll/s (target 4.8-5.4, fail outside approved 4.38-6.1); out of band: PRE-B 6.79, OR-B 6.62, OR-C 6.58; short beats out of band (flag): OR-A 7.09, PRE-C 6.47"
+    ],
+    "R3_drift": [
+     "PASS",
+     "first->last beat pace 6.25->6.58 (5%, flag >10%), pitch 0.85 st (flag >1, fail >2.4)"
+    ],
+    "R4_pitch": [
+     "PASS",
+     "142.7 Hz vs ref 135.5 Hz (+0.90 st)"
+    ],
+    "R5_question": [
+     "PASS",
+     "no question beats"
+    ],
+    "R6_gaps": [
+     "PASS",
+     "all gaps >= 120 ms"
+    ]
+   },
+   "beats": [
+    {
+     "beat": "PRE-A",
+     "syllables": 11,
+     "speech_s": 1.76,
+     "pace": 6.25,
+     "median_f0": 137.0
+    },
+    {
+     "beat": "NEW-A",
+     "syllables": 18,
+     "speech_s": 3.12,
+     "pace": 5.77,
+     "median_f0": 147.7
+    },
+    {
+     "beat": "OR-A",
+     "syllables": 10,
+     "speech_s": 1.41,
+     "pace": 7.09,
+     "median_f0": 139.4
+    },
+    {
+     "beat": "PRE-B",
+     "syllables": 11,
+     "speech_s": 1.62,
+     "pace": 6.79,
+     "median_f0": 153.8
+    },
+    {
+     "beat": "NEW-B",
+     "syllables": 16,
+     "speech_s": 2.9,
+     "pace": 5.52,
+     "median_f0": 141.5
+    },
+    {
+     "beat": "OR-B",
+     "syllables": 10,
+     "speech_s": 1.51,
+     "pace": 6.62,
+     "median_f0": 142.7
+    },
+    {
+     "beat": "PRE-C",
+     "syllables": 11,
+     "speech_s": 1.7,
+     "pace": 6.47,
+     "median_f0": 132.4
+    },
+    {
+     "beat": "NEW-C",
+     "syllables": 15,
+     "speech_s": 2.91,
+     "pace": 5.15,
+     "median_f0": 145.2
+    },
+    {
+     "beat": "OR-C",
+     "syllables": 10,
+     "speech_s": 1.52,
+     "pace": 6.58,
+     "median_f0": 143.9
+    }
+   ],
+   "pace": 6.07,
+   "median_f0": 142.7,
+   "fails": 2,
+   "flags": 0,
+   "verdict": "FAIL",
+   "rank_key": [
+    2,
+    0,
+    0.97,
+    0.9
+   ]
+  },
+  {
+   "take": "U05-AB-ABC#1",
+   "file": "take-1.wav",
+   "duration_s": 23.36,
+   "rules": {
+    "R0_split": [
+     "FAIL",
+     "split.py not ok: NEW-C FAIL"
+    ],
+    "R1_length": [
+     "PASS",
+     "23.4 s, ends on \"origin\", tail -64 dBFS"
+    ],
+    "R2_pace": [
+     "FAIL",
+     "take 5.85 syll/s (target 4.8-5.4, fail outside approved 4.38-6.1); out of band: OR-C 6.58; short beats out of band (flag): PRE-A 6.29, OR-A 6.80"
+    ],
+    "R3_drift": [
+     "PASS",
+     "first->last beat pace 6.29->6.58 (5%, flag >10%), pitch 0.55 st (flag >1, fail >2.4)"
+    ],
+    "R4_pitch": [
+     "PASS",
+     "138.6 Hz vs ref 135.5 Hz (+0.40 st)"
+    ],
+    "R5_question": [
+     "PASS",
+     "no question beats"
+    ],
+    "R6_gaps": [
+     "FLAG",
+     "run-together: after OR-B 0.00 s"
+    ]
+   },
+   "beats": [
+    {
+     "beat": "PRE-A",
+     "syllables": 11,
+     "speech_s": 1.75,
+     "pace": 6.29,
+     "median_f0": 138.6
+    },
+    {
+     "beat": "NEW-A",
+     "syllables": 18,
+     "speech_s": 2.99,
+     "pace": 6.02,
+     "median_f0": 125.7
+    },
+    {
+     "beat": "OR-A",
+     "syllables": 10,
+     "speech_s": 1.47,
+     "pace": 6.8,
+     "median_f0": 122.8
+    },
+    {
+     "beat": "PRE-B",
+     "syllables": 11,
+     "speech_s": 1.93,
+     "pace": 5.7,
+     "median_f0": 144.8
+    },
+    {
+     "beat": "NEW-B",
+     "syllables": 16,
+     "speech_s": 2.94,
+     "pace": 5.44,
+     "median_f0": 141.9
+    },
+    {
+     "beat": "OR-B",
+     "syllables": 10,
+     "speech_s": 1.6,
+     "pace": 6.25,
+     "median_f0": 147.3
+    },
+    {
+     "beat": "PRE-C",
+     "syllables": 11,
+     "speech_s": 2.03,
+     "pace": 5.42,
+     "median_f0": 132.4
+    },
+    {
+     "beat": "NEW-C",
+     "syllables": 15,
+     "speech_s": 2.93,
+     "pace": 5.12,
+     "median_f0": 148.2
+    },
+    {
+     "beat": "OR-C",
+     "syllables": 10,
+     "speech_s": 1.52,
+     "pace": 6.58,
+     "median_f0": 143.1
+    }
+   ],
+   "pace": 5.85,
+   "median_f0": 138.6,
+   "fails": 2,
+   "flags": 1,
+   "verdict": "FAIL",
+   "rank_key": [
+    2,
+    1,
+    0.746,
+    0.4
+   ]
+  },
+  {
+   "take": "U05-AB-ABC#2",
+   "file": "take-2.wav",
+   "duration_s": 22.48,
+   "rules": {
+    "R0_split": [
+     "FAIL",
+     "split.py not ok: NEW-C FAIL"
+    ],
+    "R1_length": [
+     "PASS",
+     "22.5 s, ends on \"origin\", tail -66 dBFS"
+    ],
+    "R2_pace": [
+     "FAIL",
+     "take 6.24 syll/s (target 4.8-5.4, fail outside approved 4.38-6.1); out of band: PRE-A 6.67, NEW-A 6.69; short beats out of band (flag): PRE-B 6.40, OR-B 7.41, PRE-C 7.64, NEW-C 4.50, OR-C 7.09"
+    ],
+    "R3_drift": [
+     "FLAG",
+     "first->last beat pace 6.67->7.09 (6%, flag >10%), pitch 1.15 st (flag >1, fail >2.4)"
+    ],
+    "R4_pitch": [
+     "PASS",
+     "137.8 Hz vs ref 135.5 Hz (+0.30 st)"
+    ],
+    "R5_question": [
+     "PASS",
+     "no question beats"
+    ],
+    "R6_gaps": [
+     "FLAG",
+     "run-together: after NEW-A 0.00 s, after NEW-B 0.00 s, after OR-B 0.00 s, after PRE-C 0.00 s"
+    ]
+   },
+   "beats": [
+    {
+     "beat": "PRE-A",
+     "syllables": 11,
+     "speech_s": 1.65,
+     "pace": 6.67,
+     "median_f0": 134.3
+    },
+    {
+     "beat": "NEW-A",
+     "syllables": 18,
+     "speech_s": 2.69,
+     "pace": 6.69,
+     "median_f0": 131.2
+    },
+    {
+     "beat": "OR-A",
+     "syllables": 10,
+     "speech_s": 1.69,
+     "pace": 5.92,
+     "median_f0": 130.1
+    },
+    {
+     "beat": "PRE-B",
+     "syllables": 11,
+     "speech_s": 1.72,
+     "pace": 6.4,
+     "median_f0": 143.5
+    },
+    {
+     "beat": "NEW-B",
+     "syllables": 16,
+     "speech_s": 2.68,
+     "pace": 5.97,
+     "median_f0": 142.7
+    },
+    {
+     "beat": "OR-B",
+     "syllables": 10,
+     "speech_s": 1.35,
+     "pace": 7.41,
+     "median_f0": 144.4
+    },
+    {
+     "beat": "PRE-C",
+     "syllables": 11,
+     "speech_s": 1.44,
+     "pace": 7.64,
+     "median_f0": 141.9
+    },
+    {
+     "beat": "NEW-C",
+     "syllables": 15,
+     "speech_s": 3.33,
+     "pace": 4.5,
+     "median_f0": 137.8
+    },
+    {
+     "beat": "OR-C",
+     "syllables": 10,
+     "speech_s": 1.41,
+     "pace": 7.09,
+     "median_f0": 143.5
+    }
+   ],
+   "pace": 6.24,
+   "median_f0": 137.8,
+   "fails": 2,
+   "flags": 2,
+   "verdict": "FAIL",
+   "rank_key": [
+    2,
+    2,
+    1.136,
+    0.3
+   ]
+  }
+ ]
+}

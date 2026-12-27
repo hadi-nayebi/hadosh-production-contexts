@@ -1,0 +1,9 @@
+ORIGIN [3.7745, 2.117, 0.9146] L 0.0060215747095815715 matches v4 bake True
+REPORT [{'name': 'U6 D2', 'appear': 515, 'peak': 559, 'leave': 653, 'edge_on_min': 90.0, 'masked': 184519, 'floor_min': 0.49073404955863953}]
+SPLICE {'objects': 10766, 'written': 43468, 'created': 0, 'cleared': 0}
+OUTSIDE WINDOW {'max_abs_diff': 0.0, 'missing': 0, 'new_channels': 0, 'new_ptp': 0.0}
+AXES 60 sample [('Axis 0 -10', 566, 627, [0.9, 0.9, 0.9, 0.3, 0.0, 0.0]), ('Axis 0 -9', 566, 627, [0.9, 0.9, 0.9, 0.3, 0.0, 0.0])] bad 0
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/work/project/unit-06/Direction-06-Ravi-v4b.blend"
+Info: Saved "U6-timing.blend"
+RETIME U6 OK 369.7 s non-axis key changes 0

@@ -1,0 +1,179 @@
+{
+ "started": "04:52:43",
+ "blur_kernel": {
+  "8": {
+   "sigma": 2.646,
+   "size_over_sigma": 3.023
+  },
+  "24": {
+   "sigma": 7.91,
+   "size_over_sigma": 3.034
+  },
+  "84": {
+   "sigma": 27.642,
+   "size_over_sigma": 3.039
+  }
+ },
+ "u6": {
+  "paths_fixed": 0,
+  "objects_before": 444,
+  "rss_loaded_mb": 1220,
+  "stripped": 0,
+  "objects_lean": 444,
+  "rss_lean_mb": 1295,
+  "frame_range": [
+   1,
+   2346
+  ],
+  "light_s": {
+   "300": 0.191,
+   "1500": 0.077,
+   "1950": 0.056
+  },
+  "blur_size_over_sigma": 3.032,
+  "convert": {
+   "objects": 440,
+   "plates": 0,
+   "lights_hidden": 0,
+   "bloom_objects": 373,
+   "closed_culled": 242,
+   "preset": [
+    [
+     "engine",
+     true
+    ],
+    [
+     "samples",
+     true
+    ],
+    [
+     "resolution",
+     true
+    ],
+    [
+     "percent",
+     true
+    ],
+    [
+     "fps",
+     true
+    ],
+    [
+     "filter",
+     true
+    ],
+    [
+     "view",
+     true
+    ],
+    [
+     "motion blur off",
+     true
+    ],
+    [
+     "denoise off",
+     true
+    ],
+    [
+     "dof off",
+     true
+    ]
+   ]
+  },
+  "convert_s": 0.12,
+  "cycles_s": {
+   "300": 12.68,
+   "1500": 9.97,
+   "1950": 7.76
+  },
+  "rss_after_mb": 1803,
+  "f300_topright_objects": [
+   {
+    "name": "Drum 3 rim",
+    "type": "MESH",
+    "alpha": 0.621559,
+    "scale": [
+     0.000114,
+     0.000114,
+     0.000114
+    ],
+    "bbox_px": [
+     740,
+     147,
+     940,
+     229
+    ],
+    "light_skips": false
+   },
+   {
+    "name": "Drum 3 housing",
+    "type": "MESH",
+    "alpha": 0.621559,
+    "scale": [
+     0.000112,
+     0.000112,
+     0.000112
+    ],
+    "bbox_px": [
+     741,
+     150,
+     937,
+     228
+    ],
+    "light_skips": false
+   },
+   {
+    "name": "Drum 3 well",
+    "type": "MESH",
+    "alpha": 0.621559,
+    "scale": [
+     0.000109,
+     0.000109,
+     0.000109
+    ],
+    "bbox_px": [
+     751,
+     157,
+     923,
+     225
+    ],
+    "light_skips": false
+   }
+  ]
+ },
+ "u3": {
+  "paths_fixed": 0,
+  "objects": 1626,
+  "rss_mb": 1176,
+  "frame_range": [
+   1,
+   4084
+  ],
+  "engine_before": "CYCLES",
+  "missing_libs": [],
+  "cycles_s": {
+   "1021": 12.11,
+   "2042": 11.0,
+   "3063": 13.59
+  },
+  "rss_after_mb": 926
+ },
+ "u4": {
+  "paths_fixed": 0,
+  "objects": 1376,
+  "rss_mb": 855,
+  "frame_range": [
+   1,
+   1962
+  ],
+  "engine_before": "CYCLES",
+  "missing_libs": [],
+  "cycles_s": {
+   "491": 11.15,
+   "981": 14.05,
+   "1471": 16.0
+  },
+  "rss_after_mb": 729
+ },
+ "finished": "04:54:41"
+}
