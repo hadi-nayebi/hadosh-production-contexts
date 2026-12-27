@@ -1,0 +1,19 @@
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit4-build/Picture-04-GEN-c01.blend"
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/kit/assets/dictionary.blend', '//../kit/assets/dictionary.blend', parent '<direct>'
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/kit/assets/grid.blend', '//../kit/assets/grid.blend', parent '<direct>'
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/unit3-build/assets/u3_props.blend', '//../unit3-build/assets/u3_props.blend', parent '<direct>'
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/unit4-build/assets/u4_props.blend', '//assets/u4_props.blend', parent '<direct>'
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/kit/workshop_set.blend', '//../kit/workshop_set.blend', parent '<direct>'
+EVALDUMP START gen /home/hatch/workspace/projects/section-zero-blender/unit4-build/Picture-04-GEN-c01.blend keys 1337 channels 926 frames 1-710
+EVALDUMP gen f100 (100/710) 15.8s 0.158 s/f
+EVALDUMP gen f200 (200/710) 30.3s 0.151 s/f
+EVALDUMP gen f300 (300/710) 45.0s 0.150 s/f
+EVALDUMP gen f400 (400/710) 61.6s 0.154 s/f
+EVALDUMP gen f500 (500/710) 76.9s 0.154 s/f
+EVALDUMP gen f600 (600/710) 98.1s 0.163 s/f
+EVALDUMP gen f700 (700/710) 120.7s 0.172 s/f
+EVALDUMP gen f710 (710/710) 123.0s 0.173 s/f
+EVALDUMP OK gen keys 1337 channels 926 not_evaluated 0 late 0 unreadable 0 bytes 64332390 seconds 123.0
+
+Blender quit

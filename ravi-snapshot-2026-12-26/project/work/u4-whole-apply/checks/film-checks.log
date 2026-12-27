@@ -1,0 +1,26 @@
+dump unit4-build/dump-gen-whole/gen frames 1 1962 keys 1337 blend 45040c6ba9be11dc97f75adb3cbda7530983dbfc48e2dfc3dec3a49e21eed456
+PASS story speed pill B036 | Speed heading spans [[185, 514]]
+PASS story speed pill Tag | SPEED spans [[185, 514]]
+PASS story early right-angle never B047 | Right angle spans []
+PASS story early right-angle never Right angle spans []
+PASS story early right-angle never Right angle.001 spans []
+PASS FOURTH first drawn 1592 spans [[1592, 1621], [1792, 1902]]
+PASS register from 1325 spans [[1325, 1902]]
+PASS fine leaders never drawn drawn {}
+PASS amber drawn 1950-1962 spans [[1950, 1962]]
+ amber f1950 world loc [3.7927 2.2242 1.027 ] scale 0.00368 cam dist 1.5563
+ amber f1962 world loc [3.7927 2.2242 1.027 ] scale 0.01050 cam dist 1.0150
+PASS viewfinder B040 spans include 692-701 spans [[692, 701]]
+PASS print drawn spans spans [[708, 791]]
+ print f750 world loc [-1.4429 -2.7224  2.5225] scale 1.0
+channels type <class 'list'> 926
+ch floats 1816812
+ look Map | houseboat | line | glow C6 None None 0 finite True peak (1.0, 0.43965718150138855)
+ look Map | houseboat | line | glow C6 None None 1 finite True peak (21.0, 0.20507873594760895)
+ look Map | houseboat | line | glow C6 None None 2 finite True peak (21.0, 0.16202937066555023)
+ look Map | houseboat | line | glow C6 None None 0 finite True peak (1064.0, 3.0007681846618652)
+ look Map | houseboat | line | glow C6 None None 1 finite True peak (1064.0, 1.6001484394073486)
+ look Map | houseboat | line | glow C6 None None 2 finite True peak (1064.0, 0.35694342851638794)
+PASS DOF on fstop [[1, 64.0], [37, 21.0], [97, 0.6], [490, 0.6], [550, 0.3], [1842, 0.3], [1893, 64.0]] focus [[1, 5.49], [37, 5.72], [97, 4.3], [490, 4.3], [550, 5.6], [1842, 5.6], [1893, 4.0]]
+ label-ish Rim | houseboat loc [ 0.407 -1.355  0.612] drawn680 True
+SUMMARY pass 12 fail 0

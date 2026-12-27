@@ -1,0 +1,62 @@
+story: 9 entries, 24 changed paths
+g11: 18 entries, 1255 changed paths
+labels-tips: 105 entries, 728 changed paths
+crt-ending: 7 entries, 99 changed paths
+  note: add_group_member + animated Amber • CRT phosphor
+  note: requirement (no write): owner U4-GEN-C3: add object 'Amber • CRT phosphor' to unit4-build/assets/u4_props.blend collection 'U4 | B048  •  Inside
+photo02: 11 entries, 0 changed paths
+c3-rows: 50 entries, 194 changed paths
+  note: requirement (no write): {'owner': 'U4-GEN-C3', 'requirement': '10 v3 dump channels unreadable from f1865 (B001 | LLM#2|body_hash, B007 | Google#
+  note: requirement (no write): {'owner': 'U4-GEN-C3', 'requirement': 'CHUNK-NOTES flag: right-angle family f1748-1815 (B047 | Right angle.001, Right an
+glow was: {'shaft': 'Map | houseboat | line', 'head': 'Map | houseboat | line'}
+print was: {'parent': None, 'loc': [-4.477055549621582, 5.294462203979492, 3.042742967605591], 'rot_euler': [1.4311703047289095, -0.0, 0.0], 'scale': [2.9666099548339847e-05, 2.966610086352486e-05, 2.966610086352486e-05]}
+glow+print: 46 changed paths
+   anim.json:channels[540].keys[0].co[1]
+   anim.json:channels[540].keys[0].hl[1]
+   anim.json:channels[540].keys[0].hr[1]
+   anim.json:channels[540].keys[1].co[1]
+   anim.json:channels[540].keys[1].hl[1]
+   anim.json:channels[540].keys[1].hr[1]
+   anim.json:channels[540].keys[2].co[1]
+   anim.json:channels[540].keys[2].hl[1]
+   anim.json:channels[540].keys[2].hr[1]
+   anim.json:channels[540].keys[3].co[1]
+   anim.json:channels[540].keys[3].hl[1]
+   anim.json:channels[540].keys[3].hr[1]
+   anim.json:channels[541].keys[0].co[1]
+   anim.json:channels[541].keys[0].hl[1]
+   anim.json:channels[541].keys[0].hr[1]
+   anim.json:channels[541].keys[1].co[1]
+   anim.json:channels[541].keys[1].hl[1]
+   anim.json:channels[541].keys[1].hr[1]
+   anim.json:channels[541].keys[2].co[1]
+   anim.json:channels[541].keys[2].hl[1]
+   anim.json:channels[541].keys[2].hr[1]
+   anim.json:channels[541].keys[3].co[1]
+   anim.json:channels[541].keys[3].hl[1]
+   anim.json:channels[541].keys[3].hr[1]
+   anim.json:channels[542].keys[0].co[1]
+   anim.json:channels[542].keys[0].hl[1]
+   anim.json:channels[542].keys[0].hr[1]
+   anim.json:channels[542].keys[1].co[1]
+   anim.json:channels[542].keys[1].hl[1]
+   anim.json:channels[542].keys[1].hr[1]
+   anim.json:channels[542].keys[2].co[1]
+   anim.json:channels[542].keys[2].hl[1]
+   anim.json:channels[542].keys[2].hr[1]
+   anim.json:channels[542].keys[3].co[1]
+   anim.json:channels[542].keys[3].hl[1]
+   anim.json:channels[542].keys[3].hr[1]
+   arrows.json:map_arrows.items[10].material.head
+   arrows.json:map_arrows.items[10].material.shaft
+   layout.json:objects.B040 | Photograph.loc[0]
+   layout.json:objects.B040 | Photograph.loc[1]
+   layout.json:objects.B040 | Photograph.loc[2]
+   layout.json:objects.B040 | Photograph.parent
+   layout.json:objects.B040 | Photograph.rot_euler[0]
+   layout.json:objects.B040 | Photograph.scale[0]
+   layout.json:objects.B040 | Photograph.scale[1]
+   layout.json:objects.B040 | Photograph.scale[2]
+DOF data.dof=True fstop_keys=[[1, 64.0], [37, 21.0], [97, 0.6], [490, 0.6], [550, 0.3], [1842, 0.3], [1893, 64.0]] focus_keys=[[1, 5.49], [37, 5.72], [97, 4.3], [490, 4.3], [550, 5.6], [1842, 5.6], [1893, 4.0]]
+TOTAL changed paths vs source: 2326
+wrote work/u4-whole-apply/spec-copy

@@ -1,0 +1,170 @@
+== 2026-12-26 22:14:12 amber add to u4_props
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+== 2026-12-26 22:14:12 amber
+== 2026-12-26 22:14:16 amber.log rc 0
+AMBER ADDED OK
+
+Blender quit
+appended: ['Amber • CRT phosphor']
+AMBER ADDED OK
+== 2026-12-26 22:14:16 preflight-1-680
+== 2026-12-26 22:15:54 preflight-1-680.log rc 0
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+
+Blender quit
+PREFLIGHT L6e_facing ok
+PREFLIGHT L6c_grid ok
+PREFLIGHT L7_sound ok
+PREFLIGHT verify ok
+PREFLIGHT FAULTS total 0
+== 2026-12-26 22:15:54 preflight-681-1298
+== 2026-12-26 22:16:45 preflight-681-1298.log rc 0
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+
+Blender quit
+PREFLIGHT L6e_facing ok
+PREFLIGHT L6c_grid ok
+PREFLIGHT L7_sound ok
+PREFLIGHT verify ok
+PREFLIGHT FAULTS total 0
+== 2026-12-26 22:16:45 preflight-1299-1962
+== 2026-12-26 22:16:46 preflight-1299-1962.log rc 1
+Error: script failed, file: 'work/u4-gen-c1/preflight_l5.py', exiting.
+
+Blender quit
+== 2026-12-26 22:16:46 build-whole
+== 2026-12-26 22:18:17 build-whole.log rc 0
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+
+Blender quit
+== 2026-12-26 22:18:17 build-c01
+== 2026-12-26 22:19:51 build-c01.log rc 0
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+
+Blender quit
+== 2026-12-26 22:19:51 build-c02
+== 2026-12-26 22:21:27 build-c02.log rc 0
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+
+Blender quit
+== 2026-12-26 22:21:27 build-c03
+== 2026-12-26 22:21:29 build-c03.log rc 1
+Error: script failed, file: 'kit/build_unit.py', exiting.
+
+Blender quit
+45040c6ba9be11dc97f75adb3cbda7530983dbfc48e2dfc3dec3a49e21eed456  unit4-build/Picture-04-GEN-whole.blend
+a34a58e340ebcd504e6eb55ab105340b2ddefa790e0a721fccf2d8c298145f8f  unit4-build/Picture-04-GEN-c01.blend
+301c7212851d92a575d590e70a4ff7e86f1cb8d1af44505133b67e2b98d5961d  unit4-build/Picture-04-GEN-c02.blend
+sha256sum: unit4-build/Picture-04-GEN-c03.blend: No such file or directory
+== 2026-12-26 22:21:29 dump-whole
+== 2026-12-26 22:26:33 dump-whole.log rc 0
+EVALDUMP OK gen keys 1337 channels 926 not_evaluated 0 late 0 unreadable 0 bytes 177774858 seconds 301.1
+
+Blender quit
+== 2026-12-26 22:26:33 dump-c01
+== 2026-12-26 22:28:40 dump-c01.log rc 0
+EVALDUMP OK gen keys 1337 channels 926 not_evaluated 0 late 0 unreadable 0 bytes 64332390 seconds 123.0
+
+Blender quit
+== 2026-12-26 22:28:40 dump-c02
+== 2026-12-26 22:30:47 dump-c02.log rc 0
+EVALDUMP OK gen keys 1328 channels 923 not_evaluated 0 late 0 unreadable 0 bytes 61028136 seconds 123.6
+
+Blender quit
+== 2026-12-26 22:30:47 dump-c03
+== 2026-12-26 22:30:48 dump-c03.log rc 1
+Error: Cannot read file "/home/hatch/workspace/projects/section-zero-blender/unit4-build/Picture-04-GEN-c03.blend": No such file or directory
+
+Blender quit
+== 2026-12-26 22:30:48 photo pristine copy
+== 2026-12-26 22:30:48 photo-reexpose
+== 2026-12-26 22:31:07 photo-reexpose.log rc 0
+U4-PHOTO-C2 REEXPOSE OK frame 697 sign 248/303 8/8 final a7cc2e2e5748 draft 5e8eede69142
+
+Blender quit
+== 2026-12-26 22:31:07 photo-extract
+== 2026-12-26 22:31:09 photo-extract.log rc 0
+EXTRACT-OLD-PACKED OK old='B040 | Full exposure v2' size=[1280, 720] packed=True -> /home/hatch/workspace/projects/section-zero-blender/work/u4-photo-reexpose/old-packed.png record=/home/hatch/workspace/projects/section-zero-blender/work/u4-photo-reexpose/old-packed.json
+
+Blender quit
+== 2026-12-26 22:31:09 photo-apply
+== 2026-12-26 22:31:10 photo-apply.log rc 0
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/kit/workshop_set.blend', '//../kit/workshop_set.blend', parent '<direct>'
+Info: Saved "Picture-04-GEN-whole.blend"
+PHOTO-APPLY OK kind=draft frame=697 image=B040-exposure-draft.png already=False record=/home/hatch/workspace/projects/section-zero-blender/unit4-build/Picture-04-GEN-whole.blend.photo-apply.json
+== 2026-12-26 22:31:10 photo-still-basis
+== 2026-12-26 22:31:15 photo-still-basis.log rc 0
+
+
+Blender quit
+== 2026-12-26 22:31:15 retime-whole
+== 2026-12-26 22:31:22 retime-whole.log rc 0
+RETIME SAVED /home/hatch/workspace/projects/section-zero-blender/unit4-build/Picture-04-GEN-whole-retimed.blend
+
+Blender quit
+RETIME {"old_frames": 1962, "new_frames": 1950, "curves": 1592, "keys_moved": 29372, "keys_removed_in_dropped_frames": 948, "actions_made_local": 0, "fractional_keys": 6, "curve_mismatches": 0, "seconds": 5.2}
+RETIME SAVED /home/hatch/workspace/projects/section-zero-blender/unit4-build/Picture-04-GEN-whole-retimed.blend
+== 2026-12-26 22:31:22 photo-still-retimed
+== 2026-12-26 22:31:26 photo-still-retimed.log rc 0
+
+
+Blender quit
+== 2026-12-26 22:31:26 full-res stills (1962 basis, whole blend after photo apply)
+== 2026-12-26 22:31:26 still-600
+== 2026-12-26 22:31:43 still-600.log rc 0
+
+
+Blender quit
+== 2026-12-26 22:31:43 still-696
+== 2026-12-26 22:32:01 still-696.log rc 0
+
+
+Blender quit
+== 2026-12-26 22:32:01 still-750
+== 2026-12-26 22:32:18 still-750.log rc 0
+
+
+Blender quit
+== 2026-12-26 22:32:18 still-1064
+== 2026-12-26 22:32:35 still-1064.log rc 0
+
+
+Blender quit
+== 2026-12-26 22:32:35 still-1112
+== 2026-12-26 22:32:53 still-1112.log rc 0
+
+
+Blender quit
+== 2026-12-26 22:32:53 still-1501
+== 2026-12-26 22:33:09 still-1501.log rc 0
+
+
+Blender quit
+== 2026-12-26 22:33:09 still-1610
+== 2026-12-26 22:33:30 still-1610.log rc 0
+
+
+Blender quit
+== 2026-12-26 22:33:30 still-1950
+== 2026-12-26 22:33:36 still-1950.log rc 0
+
+
+Blender quit
+== 2026-12-26 22:33:36 still-1962
+== 2026-12-26 22:33:58 still-1962.log rc 0
+
+
+Blender quit
+total 16576
+drwxrws--- 1 root root     324 Dec 27 03:33 .
+drwxrws--- 1 root root      12 Dec 27 03:14 ..
+-rw-rw---- 1 root root 2107143 Dec 27 03:31 u4-whole-f0600.png
+-rw-rw---- 1 root root 2211173 Dec 27 03:32 u4-whole-f0696.png
+-rw-rw---- 1 root root 2166168 Dec 27 03:32 u4-whole-f0750.png
+-rw-rw---- 1 root root 2130933 Dec 27 03:32 u4-whole-f1064.png
+-rw-rw---- 1 root root 2132594 Dec 27 03:32 u4-whole-f1112.png
+-rw-rw---- 1 root root 2121374 Dec 27 03:33 u4-whole-f1501.png
+-rw-rw---- 1 root root 2120192 Dec 27 03:33 u4-whole-f1610.png
+-rw-rw---- 1 root root  790864 Dec 27 03:33 u4-whole-f1950.png
+-rw-rw---- 1 root root 1176813 Dec 27 03:33 u4-whole-f1962.png
+== 2026-12-26 22:33:58 SESSION DONE

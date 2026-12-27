@@ -1,0 +1,1262 @@
+{
+ "job": "U4-COMPARE",
+ "verdict": "FAIL",
+ "n_fails": 221079,
+ "fails_by_kind": {
+  "boat-shaft-geometry": 24941,
+  "camera-px": 1,
+  "channel": 2,
+  "head-geometry": 24941,
+  "head-geometry-refused": 6,
+  "look-channel": 192,
+  "look-channel-missing": 150,
+  "matrix": 148858,
+  "missing-in-gen": 13,
+  "presence": 21968,
+  "presence-unreadable": 6,
+  "undeclared-in-gen": 1
+ },
+ "frames": [
+  1,
+  1962
+ ],
+ "gen_sha256": "45040c6ba9be11dc97f75adb3cbda7530983dbfc48e2dfc3dec3a49e21eed456",
+ "ref_source_sha256": "e6ecc3aafe98557c0d0aa69472a14cc98b487729cd687cd3354fb0f38dc24901",
+ "judged": {
+  "matrix": 1601767,
+  "presence": 2226870,
+  "colour": 1653553,
+  "head_geometry": 26795,
+  "camera_px": 38680,
+  "presence_readable": 4828482,
+  "sign": 17658,
+  "finite": 3369261,
+  "removed": 1,
+  "judged_difference": 0,
+  "boat_arrow": 24941,
+  "leader": 50,
+  "channels": 690624,
+  "look": 790686,
+  "camera_lens": 7848
+ },
+ "declared_unjudged": {
+  "entries": [
+   "emphasis-on-word",
+   "exit-shrink-14f",
+   "text-face-constraint",
+   "leader-only-when-needed",
+   "retime-pending",
+   "unit-opening-lead",
+   "model-paint-exempt",
+   "question-stillness-b041"
+  ],
+  "channel_owner_missing": 0,
+  "look_absent_gen": 0,
+  "look_unmapped_gen": 3,
+  "look_unmapped_ref": 134,
+  "sz_fade_gen": 3
+ },
+ "camera_worst_px": 37.01316255627439,
+ "fails": [
+  [
+   58,
+   "Arrowhead",
+   "head-geometry-refused",
+   "declared head 'Arrowhead' has GEN name 'Arrowhead': not 'Arrowhead | '<boat|rod>, so no head judge applies; declare its geometry or a built name (entry arrow-world-size); drawn on 457 frame(s) in range, geometry not judged until declared"
+  ],
+  [
+   1347,
+   "Arrowhead.001",
+   "head-geometry-refused",
+   "declared head 'Arrowhead.001' has GEN name 'Arrowhead.001': not 'Arrowhead | '<boat|rod>, so no head judge applies; declare its geometry or a built name (entry arrow-world-size); drawn on 41 frame(s) in range, geometry not judged until declared"
+  ],
+  [
+   1453,
+   "Arrowhead.014",
+   "head-geometry-refused",
+   "declared head 'Arrowhead.014' has GEN name 'Arrowhead.014': not 'Arrowhead | '<boat|rod>, so no head judge applies; declare its geometry or a built name (entry arrow-world-size); drawn on 68 frame(s) in range, geometry not judged until declared"
+  ],
+  [
+   1393,
+   "History | Arrow",
+   "head-geometry-refused",
+   "declared head 'History | Arrow' has GEN name 'History | Arrow': not 'Arrowhead | '<boat|rod>, so no head judge applies; declare its geometry or a built name (entry arrow-world-size); drawn on 424 frame(s) in range, geometry not judged until declared"
+  ],
+  [
+   1327,
+   "Size | Arrow",
+   "head-geometry-refused",
+   "declared head 'Size | Arrow' has GEN name 'Size | Arrow': not 'Arrowhead | '<boat|rod>, so no head judge applies; declare its geometry or a built name (entry arrow-world-size); drawn on 490 frame(s) in range, geometry not judged until declared"
+  ],
+  [
+   1443,
+   "Speed | Arrow",
+   "head-geometry-refused",
+   "declared head 'Speed | Arrow' has GEN name 'Speed | Arrow': not 'Arrowhead | '<boat|rod>, so no head judge applies; declare its geometry or a built name (entry arrow-world-size); drawn on 374 frame(s) in range, geometry not judged until declared"
+  ],
+  [
+   1865,
+   "B001 | LLM#2",
+   "presence-unreadable",
+   "ref presence value 255 on 98 frame(s): unreadable, never judged as hidden"
+  ],
+  [
+   1865,
+   "B007 | Google#2",
+   "presence-unreadable",
+   "ref presence value 255 on 98 frame(s): unreadable, never judged as hidden"
+  ],
+  [
+   1865,
+   "Echo | opening#2",
+   "presence-unreadable",
+   "ref presence value 255 on 98 frame(s): unreadable, never judged as hidden"
+  ],
+  [
+   1865,
+   "Echo | fork#2",
+   "presence-unreadable",
+   "ref presence value 255 on 98 frame(s): unreadable, never judged as hidden"
+  ],
+  [
+   1865,
+   "Echo | fork.001#2",
+   "presence-unreadable",
+   "ref presence value 255 on 98 frame(s): unreadable, never judged as hidden"
+  ],
+  [
+   1865,
+   "Echo | junction#2",
+   "presence-unreadable",
+   "ref presence value 255 on 98 frame(s): unreadable, never judged as hidden"
+  ],
+  [
+   708,
+   "Photo | rim",
+   "matrix",
+   "err 3.615e-03"
+  ],
+  [
+   709,
+   "Photo | rim",
+   "matrix",
+   "err 1.308e-02"
+  ],
+  [
+   710,
+   "Photo | rim",
+   "matrix",
+   "err 2.632e-02"
+  ],
+  [
+   711,
+   "Photo | rim",
+   "matrix",
+   "err 4.127e-02"
+  ],
+  [
+   712,
+   "Photo | rim",
+   "matrix",
+   "err 5.585e-02"
+  ],
+  [
+   713,
+   "Photo | rim",
+   "matrix",
+   "err 6.799e-02"
+  ],
+  [
+   714,
+   "Photo | rim",
+   "matrix",
+   "err 7.563e-02"
+  ],
+  [
+   715,
+   "Photo | rim",
+   "matrix",
+   "err 7.669e-02"
+  ],
+  [
+   716,
+   "Photo | rim",
+   "matrix",
+   "err 6.910e-02"
+  ],
+  [
+   717,
+   "Photo | rim",
+   "matrix",
+   "err 5.078e-02"
+  ],
+  [
+   718,
+   "Photo | rim",
+   "matrix",
+   "err 1.968e-02"
+  ],
+  [
+   708,
+   "Photo | paper",
+   "matrix",
+   "err 3.615e-03"
+  ],
+  [
+   709,
+   "Photo | paper",
+   "matrix",
+   "err 1.308e-02"
+  ],
+  [
+   710,
+   "Photo | paper",
+   "matrix",
+   "err 2.632e-02"
+  ],
+  [
+   711,
+   "Photo | paper",
+   "matrix",
+   "err 4.127e-02"
+  ],
+  [
+   712,
+   "Photo | paper",
+   "matrix",
+   "err 5.585e-02"
+  ],
+  [
+   713,
+   "Photo | paper",
+   "matrix",
+   "err 6.799e-02"
+  ],
+  [
+   714,
+   "Photo | paper",
+   "matrix",
+   "err 7.563e-02"
+  ],
+  [
+   715,
+   "Photo | paper",
+   "matrix",
+   "err 7.669e-02"
+  ],
+  [
+   716,
+   "Photo | paper",
+   "matrix",
+   "err 6.910e-02"
+  ],
+  [
+   717,
+   "Photo | paper",
+   "matrix",
+   "err 5.078e-02"
+  ],
+  [
+   718,
+   "Photo | paper",
+   "matrix",
+   "err 1.968e-02"
+  ],
+  [
+   708,
+   "Photo | Full frame",
+   "matrix",
+   "err 3.615e-03"
+  ],
+  [
+   709,
+   "Photo | Full frame",
+   "matrix",
+   "err 1.308e-02"
+  ],
+  [
+   710,
+   "Photo | Full frame",
+   "matrix",
+   "err 2.632e-02"
+  ],
+  [
+   711,
+   "Photo | Full frame",
+   "matrix",
+   "err 4.127e-02"
+  ],
+  [
+   712,
+   "Photo | Full frame",
+   "matrix",
+   "err 5.585e-02"
+  ],
+  [
+   713,
+   "Photo | Full frame",
+   "matrix",
+   "err 6.799e-02"
+  ],
+  [
+   714,
+   "Photo | Full frame",
+   "matrix",
+   "err 7.563e-02"
+  ],
+  [
+   715,
+   "Photo | Full frame",
+   "matrix",
+   "err 7.669e-02"
+  ],
+  [
+   716,
+   "Photo | Full frame",
+   "matrix",
+   "err 6.910e-02"
+  ],
+  [
+   717,
+   "Photo | Full frame",
+   "matrix",
+   "err 5.078e-02"
+  ],
+  [
+   718,
+   "Photo | Full frame",
+   "matrix",
+   "err 1.968e-02"
+  ],
+  [
+   1531,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1532,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1533,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1534,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1535,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1536,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1537,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1538,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1539,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1540,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1541,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1542,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1543,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1544,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1545,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1546,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1547,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1548,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1549,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1550,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1551,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1552,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1553,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1554,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1555,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1556,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1557,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1558,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1559,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1560,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1561,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1562,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1563,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1564,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1565,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1566,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1567,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1568,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1569,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1570,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1571,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1572,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1573,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1574,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1575,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1576,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1577,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1578,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1579,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1580,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1581,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1582,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1583,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1584,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1585,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1586,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1587,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1588,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1589,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1590,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1591,
+   "Indicator | FOURTH",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   1592,
+   "Indicator | FOURTH",
+   "matrix",
+   "err 6.248e-01"
+  ],
+  [
+   1593,
+   "Indicator | FOURTH",
+   "matrix",
+   "err 5.509e-01"
+  ],
+  [
+   1594,
+   "Indicator | FOURTH",
+   "matrix",
+   "err 4.463e-01"
+  ],
+  [
+   1595,
+   "Indicator | FOURTH",
+   "matrix",
+   "err 3.264e-01"
+  ],
+  [
+   1596,
+   "Indicator | FOURTH",
+   "matrix",
+   "err 2.066e-01"
+  ],
+  [
+   1597,
+   "Indicator | FOURTH",
+   "matrix",
+   "err 6.585e-02"
+  ],
+  [
+   1598,
+   "Indicator | FOURTH",
+   "matrix",
+   "err 1.014e-01"
+  ],
+  [
+   1599,
+   "Indicator | FOURTH",
+   "matrix",
+   "err 2.570e-01"
+  ],
+  [
+   1600,
+   "Indicator | FOURTH",
+   "matrix",
+   "err 3.959e-01"
+  ],
+  [
+   1601,
+   "Indicator | FOURTH",
+   "matrix",
+   "err 5.234e-01"
+  ],
+  [
+   1602,
+   "Indicator | FOURTH",
+   "matrix",
+   "err 6.167e-01"
+  ],
+  [
+   1603,
+   "Indicator | FOURTH",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1604,
+   "Indicator | FOURTH",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1605,
+   "Indicator | FOURTH",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1606,
+   "Indicator | FOURTH",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1607,
+   "Indicator | FOURTH",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1608,
+   "Indicator | FOURTH",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1609,
+   "Indicator | FOURTH",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1610,
+   "Indicator | FOURTH",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1611,
+   "Indicator | FOURTH",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1612,
+   "Indicator | FOURTH",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1613,
+   "Indicator | FOURTH",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1614,
+   "Indicator | FOURTH",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1615,
+   "Indicator | FOURTH",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1616,
+   "Indicator | FOURTH",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1617,
+   "Indicator | FOURTH",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1618,
+   "Indicator | FOURTH",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1619,
+   "Indicator | FOURTH",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1620,
+   "Indicator | FOURTH",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1621,
+   "Indicator | FOURTH",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1950,
+   "CRT | tapered rear hood",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1951,
+   "CRT | tapered rear hood",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1952,
+   "CRT | tapered rear hood",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1953,
+   "CRT | tapered rear hood",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1954,
+   "CRT | tapered rear hood",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1955,
+   "CRT | tapered rear hood",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1956,
+   "CRT | tapered rear hood",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1957,
+   "CRT | tapered rear hood",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1958,
+   "CRT | tapered rear hood",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1959,
+   "CRT | tapered rear hood",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1960,
+   "CRT | tapered rear hood",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1961,
+   "CRT | tapered rear hood",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1962,
+   "CRT | tapered rear hood",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1950,
+   "CRT | shell gasket",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1951,
+   "CRT | shell gasket",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1952,
+   "CRT | shell gasket",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1953,
+   "CRT | shell gasket",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1954,
+   "CRT | shell gasket",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1955,
+   "CRT | shell gasket",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1956,
+   "CRT | shell gasket",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1957,
+   "CRT | shell gasket",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1958,
+   "CRT | shell gasket",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1959,
+   "CRT | shell gasket",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1960,
+   "CRT | shell gasket",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1961,
+   "CRT | shell gasket",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1962,
+   "CRT | shell gasket",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1950,
+   "CRT | cream housing",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1951,
+   "CRT | cream housing",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1952,
+   "CRT | cream housing",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1953,
+   "CRT | cream housing",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1954,
+   "CRT | cream housing",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1955,
+   "CRT | cream housing",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1956,
+   "CRT | cream housing",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1957,
+   "CRT | cream housing",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1958,
+   "CRT | cream housing",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1959,
+   "CRT | cream housing",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1960,
+   "CRT | cream housing",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1961,
+   "CRT | cream housing",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1962,
+   "CRT | cream housing",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1950,
+   "CRT | shadow recess",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1951,
+   "CRT | shadow recess",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1952,
+   "CRT | shadow recess",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1953,
+   "CRT | shadow recess",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1954,
+   "CRT | shadow recess",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1955,
+   "CRT | shadow recess",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1956,
+   "CRT | shadow recess",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1957,
+   "CRT | shadow recess",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1958,
+   "CRT | shadow recess",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1959,
+   "CRT | shadow recess",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1960,
+   "CRT | shadow recess",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1961,
+   "CRT | shadow recess",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1962,
+   "CRT | shadow recess",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1950,
+   "CRT | bevel lip",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1951,
+   "CRT | bevel lip",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1952,
+   "CRT | bevel lip",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1953,
+   "CRT | bevel lip",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1954,
+   "CRT | bevel lip",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1955,
+   "CRT | bevel lip",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1956,
+   "CRT | bevel lip",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1957,
+   "CRT | bevel lip",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1958,
+   "CRT | bevel lip",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1959,
+   "CRT | bevel lip",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1960,
+   "CRT | bevel lip",
+   "presence",
+   "ref False gen True"
+  ],
+  [
+   1961,
+   "CRT | bevel lip",
+   "presence",
+   "ref False gen True"
+  ]
+ ]
+}

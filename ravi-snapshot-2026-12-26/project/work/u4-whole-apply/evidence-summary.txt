@@ -1,0 +1,15 @@
+spec landed 2026-12-26 22:05 EST
+fills applied 6 entries story 9 g11 18 labels 105 crt 7 photo02 11 c3 50
+total changed paths 2326
+preflight faults C1 0 C2 0 C3 scope refused unreadable f1865
+build whole rc 0 c01 rc 0 c02 rc 0 c03 rc 1 scope
+dump whole frames 1 1962 keys 1337
+retime 1962 to 1950 curve_mismatches 0
+film checks pass 12 fail 0
+gate C1 PASS G11 clear C2 G11 PASS C3 G11 FAIL 18 moving pairs
+compare FAIL 221079 camera worst 37.01316255627439 px
+photo hash PASS pixel corr 0.868 margin 0.061
+print quad 12.80,12.00;115.20,12.00;115.20,69.60;12.80,69.60
+draft c01 frames 224 c02 206 c03 222 step 3 percent 40 samples 1
+unit mp4 frames 1950 joined mp4 frames 10138
+stage minutes spec 10 session 26 draft 22 assemble 3 total 64 est 60

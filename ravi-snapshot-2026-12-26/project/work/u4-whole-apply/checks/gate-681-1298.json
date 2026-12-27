@@ -1,0 +1,46 @@
+{
+ "job": "U4-GATE",
+ "verdict": "FAIL",
+ "rows": [
+  {
+   "code": "G0",
+   "ok": true,
+   "msg": "provenance: depsgraph, nothing unevaluated, 1962 frames x 1337 keys"
+  },
+  {
+   "code": "G8",
+   "ok": false,
+   "msg": "Origin grid | Grid \u2022 size and history never drawn in f681-1298"
+  },
+  {
+   "code": "G9",
+   "ok": false,
+   "msg": "hub [0.1, -0.58, 0.1442]; arrows drawn in f681-1298 but the grid is never drawn there"
+  },
+  {
+   "code": "G10",
+   "ok": true,
+   "msg": "subject window f-47-70 outside judged range f681-1298: no subject here"
+  },
+  {
+   "code": "G11",
+   "ok": true,
+   "msg": "card clearance: 13 covers x 26 points, 325 pairs judged; clear"
+  },
+  {
+   "code": "ZAX",
+   "ok": true,
+   "msg": "z_axis false, intro f58; kit Z none in dump; story Z Spindle | inlay; first drawn f681"
+  },
+  {
+   "code": "FONT",
+   "ok": true,
+   "msg": "desk words omitted by spec; dump carries no desk-word objects, no desk_words library"
+  }
+ ],
+ "flags": [],
+ "g11": {
+  "failing": [],
+  "flagged": []
+ }
+}

@@ -1,0 +1,38 @@
+PHOTO-APPLY CHECK PASS kind=draft blend=unit4-build/Picture-04-GEN-whole.blend
+photo_check_rc=0
+PASS record_kind 'draft' vs 'draft'
+PASS record_capture 697 vs spec 697
+PASS spec_sha 
+PASS applied_blend_sha blend sha must equal record blend_sha256_after
+PASS record_manifest_path 'work/u4-photo-reexpose/manifest.json' vs 'work/u4-photo-reexpose/manifest.json'
+PASS record_image_path 'work/u4-photo-reexpose/B040-exposure-draft.png' vs 'work/u4-photo-reexpose/B040-exposure-draft.png'
+PASS manifest_sha 
+PASS image_sha 
+PASS manifest_capture 
+PASS manifest_blend_is_record_before manifest binds the pristine pre-apply blend
+PASS manifest_image_sha 
+PASS manifest_image_resolution [512, 288] vs spec [512, 288]
+PASS pristine_blend_sha pristine copy must hash to record blend_sha256_before
+PASS old_packed_sha 
+PASS old_packed_blend_is_record_before 
+PASS old_image_name_present record old_image.name 'B040 | Full exposure v2', extraction old_image.name 'B040 | Full exposure v2'
+PASS old_image_name_matches_record extraction 'B040 | Full exposure v2' vs record 'B040 | Full exposure v2'
+PASS old_image_is_not_exposure 'B040 | Full exposure v2'
+PASS retime_src_is_applied_blend retime src must be the applied blend
+PASS retime_dst_sha 
+PASS retime_src_path '/home/hatch/workspace/projects/section-zero-blender/unit4-build/Picture-04-GEN-whole.blend' vs '/home/hatch/workspace/projects/section-zero-blender/unit4-build/Picture-04-GEN-whole.blend'
+PASS retime_dst_path '/home/hatch/workspace/projects/section-zero-blender/unit4-build/Picture-04-GEN-whole-retimed.blend' vs 'unit4-build/Picture-04-GEN-whole-retimed.blend'
+PASS retime_curve_mismatches 0
+retimed_still_frame 741 basis 750 pauses [[119, -9], [1290, -3]] frames 1962 -> 1950
+HASH-CHECK PASS kind=draft blend=unit4-build/Picture-04-GEN-whole.blend
+hash_rc=0
+quad=12.80,12.00;115.20,12.00;115.20,69.60;12.80,69.60
+corr_vs_exposure 0.868 [0.867, 0.864, 0.871] corr_vs_old_packed 0.807 [0.801, 0.811, 0.81] margin +0.061
+mad_vs_exposure 35.021 mad_vs_old_packed 50.844 (information only, never judged)
+PIXEL-CHECK FAIL print does not show exposure (floor 0.70, margin 0.10)
+pixel_rc=1
+quad_retimed=12.80,12.00;115.20,12.00;115.20,69.60;12.80,69.60
+corr_vs_exposure 0.868 [0.867, 0.864, 0.871] corr_vs_old_packed 0.807 [0.801, 0.811, 0.81] margin +0.061
+mad_vs_exposure 35.021 mad_vs_old_packed 50.844 (information only, never judged)
+PIXEL-CHECK FAIL print does not show exposure (floor 0.70, margin 0.10)
+pixel_retimed_rc=1

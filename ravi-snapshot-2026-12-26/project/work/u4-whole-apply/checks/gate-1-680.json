@@ -1,0 +1,46 @@
+{
+ "job": "U4-GATE",
+ "verdict": "PASS",
+ "rows": [
+  {
+   "code": "G0",
+   "ok": true,
+   "msg": "provenance: depsgraph, nothing unevaluated, 1962 frames x 1337 keys"
+  },
+  {
+   "code": "G8",
+   "ok": true,
+   "msg": "Origin grid | Grid \u2022 size and history upright on 90 drawn frames: worst signed axis error 0.0000 deg (limit 0.1), min det 1.000, worst XY scale ratio 1.0000"
+  },
+  {
+   "code": "G9",
+   "ok": true,
+   "msg": "hub [0.1, -0.58, 0.1442]; judged grid origin 90 f, galleon tail 680 f, yacht tail 680 f, runabout tail 680 f, canoe tail 680 f, kayak tail 680 f, coracle tail 680 f, longship tail 680 f, trireme tail 680 f, carrack tail 680 f, hovercraft tail 680 f, houseboat tail 680 f, speedboat tail 680 f, cutter tail 680 f; all within 0.0001 u"
+  },
+  {
+   "code": "G10",
+   "ok": true,
+   "msg": "grid present while subject f1-70 (window f-47-70 from spec appear -53 + alpha rise 6, leave 94 - exit 24): alpha>=0.9 scale>=0.8488; every frame"
+  },
+  {
+   "code": "G11",
+   "ok": true,
+   "msg": "card clearance: 13 covers x 26 points, 325 pairs judged; clear"
+  },
+  {
+   "code": "ZAX",
+   "ok": true,
+   "msg": "z_axis false, intro f58; kit Z none in dump; story Z Spindle | inlay; first drawn f58"
+  },
+  {
+   "code": "FONT",
+   "ok": true,
+   "msg": "desk words omitted by spec; dump carries no desk-word objects, no desk_words library"
+  }
+ ],
+ "flags": [],
+ "g11": {
+  "failing": [],
+  "flagged": []
+ }
+}

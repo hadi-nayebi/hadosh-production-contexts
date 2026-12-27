@@ -1,0 +1,17 @@
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/build_unit.py", line 1181, in <module>
+    main()
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/build_unit.py", line 1142, in main
+    d, scope = chunk_scope.scope_spec(d, a_, b_, chunk_scope.default_dump(d))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/chunk_scope.py", line 505, in scope_spec
+    ds = drawn_spans(dump_dir, label, upto=b)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/chunk_scope.py", line 133, in drawn_spans
+    raise ScopeError('%s: not a clean depsgraph dump (eval_mode=%r unreadable=%r)'
+chunk_scope.ScopeError: v3: not a clean depsgraph dump (eval_mode='depsgraph' unreadable={'B001 | LLM#2|body_hash': "KeyError@f1865: 'B001 | LLM#2'", 'B007 | Google#2|body_hash': "KeyError@f1865: 'B007 | Google#2'", 'Echo | opening#2|bevel_start': "KeyError@f1865: 'Echo | opening#2'", 'Echo | opening#2|bevel_end': "KeyError@f1865: 'Echo | opening#2'", 'Echo | fork#2|bevel_start': "KeyError@f1865: 'Echo | fork#2'", 'Echo | fork#2|bevel_end': "KeyError@f1865: 'Echo | fork#2'", 'Echo | fork.001#2|bevel_start': "KeyError@f1865: 'Echo | fork.001#2'", 'Echo | fork.001#2|bevel_end': "KeyError@f1865: 'Echo | fork.001#2'", 'Echo | junction#2|bevel_start': "KeyError@f1865: 'Echo | junction#2'", 'Echo | junction#2|bevel_end': "KeyError@f1865: 'Echo | junction#2'"})
+
+Error: script failed, file: 'kit/build_unit.py', exiting.
+
+Blender quit
