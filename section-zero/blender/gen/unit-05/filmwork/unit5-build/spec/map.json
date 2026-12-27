@@ -1,5 +1,5 @@
 {
-  "frames": 3236,
+  "frames": 3156,
   "assets": "sources/fleet05.blend",
   "sha256": "71ec7973f15f6bb3110f40d963e7e7e4baad2f2db1f845c705e495b12c76f835",
   "origin": [
@@ -461,7 +461,7 @@
       18
     ],
     "speed_growth": [
-      338,
+      350,
       391
     ],
     "rise": [
@@ -482,5 +482,21 @@
       1351
     ],
     "second_opacity": 0.7
+  },
+  "timing_edit": {
+    "rig_frames": 3236,
+    "remove": 80,
+    "motion_in": [
+      215,
+      346
+    ],
+    "motion_out": [
+      215,
+      266
+    ],
+    "camera_start": 220,
+    "camera_end": 266,
+    "speed_start": 270,
+    "description": "The source rig retains its workshop and camera key times. Map those poses onto the shorter clock before saving. The render markers and scene describe the final picture."
   }
 }

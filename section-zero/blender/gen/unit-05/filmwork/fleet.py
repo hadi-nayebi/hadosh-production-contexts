@@ -9,12 +9,13 @@ unit=int(pathlib.Path(sys.argv[sys.argv.index('-P')+1]).stem[-2:]) if '-P' in sy
 D=P/f'unit{unit}-build'; S=D/'spec'
 spec=B.spec(str(S),'map')
 O=V(spec['origin']); d4=V(spec['direction']).normalized();FAR=O-d4*spec['distance']
-names=spec['fleet']; end=spec['frames']
+names=spec['fleet']; end=spec['timing_edit']['rig_frames']
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc=bpy.context.scene
 bpy.context.preferences.filepaths.save_version=0
 bpy.context.preferences.edit.use_global_undo=False
 B.L0_render(sc,str(S));sc.cycles.transparent_max_bounces=24
+sc.frame_end=end
 sc.render.use_sequencer=False;sc.render.threads_mode='AUTO'
 sc.render.filepath=f'//exports/{unit:02d}/'
 sc['map_spec']=str(S.relative_to(P));sc['unit']=unit

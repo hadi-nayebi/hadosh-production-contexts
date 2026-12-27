@@ -119,4 +119,41 @@ for o in list(sc.objects):
   off=int(c.evaluate(f)<=.0001 or (ch is not None and ch.evaluate(f)>.5))
   if off!=last:state.append((f,off));last=off
  keys(o,'hide_render',0,state,'CONSTANT')
+# Prepare the shorter review from the original source key times. The calibrated
+# camera follows one continuous ease. Keep the photograph on its own fade clock.
+def tighten_opening():
+ edit=spec['timing_edit']
+ cut=edit['remove']
+ a,b=edit['motion_in'];u,v=edit['motion_out']
+ assert u==a and b-v==cut and end-cut==spec['frames']
+ # Dense camera and free tip positions all follow one timing curve.
+ def retime(f,move=False):
+  if f<=a:return f
+  if f>=b:return f-cut
+  if move:
+   k=edit['camera_start']
+   if f<=247:return a+(f-a)*(k-a)/(247-a)
+   return k+(f-247)*(v-k)/(b-247)
+  if f<=246:return f
+  return 246+(f-246)*(v-246)/(b-246)
+ moving={x.animation_data.action for x in [cam,aim,*tips.values()]}
+ for action in bpy.data.actions:
+  if action.library:continue
+  for fc in action.fcurves:
+   move=action in moving and fc.data_path=='location'
+   for k in fc.keyframe_points:
+    old=k.co.x
+    if old<=a:continue
+    x=retime(old,move)
+    dx=x-old
+    l=k.handle_left.x;r=k.handle_right.x
+    k.co.x=x;k.handle_left.x=l+dx;k.handle_right.x=r+dx
+   fc.update()
+ for g in grids:
+  for prop in ('window','full_window'):
+   g[prop]=[int(round(retime(x))) for x in g[prop]]
+ sc.frame_end=spec['frames']
+ sc['shorter_pause_frames']=cut
+ sc.frame_set(1)
+tighten_opening()
 save()

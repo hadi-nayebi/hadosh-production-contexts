@@ -37,6 +37,7 @@ def pose(f):
 report=dict(unit=N,count=last,cadence=5,scene_sha256=hashlib.sha256(pathlib.Path(bpy.data.filepath).read_bytes()).hexdigest(),links=[l.filepath for l in bpy.data.libraries],poses={},tested_shafts=0)
 worst={};errors=[];qprev=None;data=[]
 def check(k,e,f,limit):
+ f=sc.frame_current
  if k not in worst or worst[k][0]<e:worst[k]=[e,f]
  if e>limit and len(errors)<20: errors.append([f,k,e])
 if N==6:
@@ -46,8 +47,9 @@ if N==5:
  A=S['opening'];opening_off=[i for i in sc.objects if i.name.startswith(('Tag | ','Lift | ','Foot | ','Projection | ','Identity | ','Label leader | ','Axis pill','Axis word')) and i.type in {'MESH','CURVE','FONT'}]
  shutter=o['Memory 02 • speed']
  ref=None;prev_sep=0.;speed=[[],[]]
-for f in range(1,last+1):
- sc.frame_set(f)
+for frame in range(1,last+1):
+ f=frame
+ sc.frame_set(frame)
  if N==6:extra.frame(f)
  if f in (1,last):report['poses'][str(f)]=pose(f)
  check('local drift',(local.matrix_world.translation-L).length,f,.00001)
@@ -58,6 +60,12 @@ for f in range(1,last+1):
  if qprev:check('rotation step in degrees',math.degrees(2*math.acos(min(1,abs(qprev.dot(q))))),f,6.)
  qprev=q
  if N==5:
+  edit=S['timing_edit']
+  original_end=edit['rig_frames']
+  assert sc['shorter_pause_frames']==edit['remove']==80 and original_end-last==80
+  # The editable source uses its legacy frame indices. The saved timeline and
+  # all measured frame numbers refer to the shorter, final picture.
+  if frame>=edit['motion_out'][1]:f=frame+edit['remove']
   t=o['Tail | fleet'].matrix_world.translation
   check('travel off common direction',(t-L).cross(D4).length,f,.00001)
   a0,a1,b0,b1=S['handoff']
@@ -81,7 +89,17 @@ for f in range(1,last+1):
   if 1351<=f<=1605 or 2150<=f<=2972:
    check('low angle error',abs(angle(F)-18.),f,1.0)
    check('distant grid during comparison',int(not any(g.parent==far and not g.hide_render for g in grids)),f,0)
-  if 187<=f<=246:check('first print angle error',abs(angle(L)-S['opening']['reference_elevation'][0]),f,.02)
+  if 187<=frame<=219:check('first print angle error',abs(angle(L)-S['opening']['reference_elevation'][0]),f,.02)
+  if edit['camera_start']<=frame<=edit['camera_end']:
+   height=angle(L)
+   if frame>edit['camera_start']:check('opening elevation reversal',max(0.,height-previous_height),frame,.001)
+   previous_height=height
+   if frame in (220,231,241,251,261,266):
+    report.setdefault('opening_elevation_degrees',{})[frame]=height
+   if frame==241:check('opening camera still',max(0.,height-30.),frame,0.)
+   if frame==266:check('opening camera arrival',abs(height-18.),frame,.02)
+  if frame==edit['speed_start']+10:
+   check('speed axis visible on cue',int(not vis('Map axis | speed +')),frame,0)
   if 1727<=f<=2033:
    check('local angle error',abs(angle(L)-33.),f,.6)
   if 370<=f<=535:check('lift angle error',abs(angle(L)-18.),f,.35)
@@ -90,8 +108,8 @@ for f in range(1,last+1):
   if 2972<=f<=b0:
    x,y=screen(F)
    check('far center kept inside return',max(0.,35-x,x-1245.,35-y,y-685.),f,0.)
-  if f in [205,221,411,551,751,950,1085,1196,1241,1291,1351,1821,2151,2972,3135,last]:
-   report.setdefault('sightlines',{})[f]={'local_elevation':angle(L),'far_elevation':angle(F),'displayed':[g.name for g in grids if not g.hide_render],'origin_separation_px':(screen(F)-screen(L)).length}
+  if f in [205,221,411,551,751,950,1085,1196,1241,1291,1351,1821,2151,2972,3135,original_end]:
+   report.setdefault('sightlines',{})[frame]={'local_elevation':angle(L),'far_elevation':angle(F),'displayed':[g.name for g in grids if not g.hide_render],'origin_separation_px':(screen(F)-screen(L)).length}
   if 3136<=f<=3234:
    # Project the evaluated type, including the return at the larger map scale.
    # The hovercraft tip and its neighbour share a bearing in the second exposure.
@@ -104,7 +122,7 @@ for f in range(1,last+1):
      x,y=pin
      gap=max(min(v.x for v in box)-x,x-max(v.x for v in box),min(v.y for v in box)-y,y-max(v.y for v in box))
      check('label and boat tip margin',max(0.,8.-gap),f,0.)
-  if f==last:
+  if frame==last:
    p=S['photograph_layout']
    for k,(u,v) in p['points'].items():
     desired=(V((u,v))-V(p['center_px']))*p['magnification']+V((640,360))
@@ -117,7 +135,7 @@ for f in range(1,last+1):
   if f<=1350:
    check('visible extra labels or guides',sum(not item.hide_render for item in opening_off),f,0)
    first_grid=o['Origin grid | first map']
-   if f>=first_grid['full_window'][1] and not first_grid.hide_render:
+   if frame>=first_grid['full_window'][1] and not first_grid.hide_render:
     check('near-black grid on exit',int(first_grid['grid_alpha']<.045),f,0)
    if f==531:
     entry_vec=m.col[2].xyz.copy()
@@ -154,7 +172,7 @@ for f in range(1,last+1):
     check('second camera move too slow',int(means[1]<2.8*means[0]),f,0)
    prev_sep=sep
   if f==a1:check('handoff alignment',(m.col[2].xyz.normalized()-D4).length,f,.0001)
-  if f==last:
+  if frame==last:
    check('alignment',(m.col[2].xyz.normalized()-D4).length,f,.0001)
   if 1345<=f<=1650 or 2225<=f<=2971:
    for k in names:check('side angle',math.degrees((o['Tip | '+k].matrix_world.translation-F).angle(D4)),f,5.0)
@@ -166,7 +184,7 @@ for f in range(1,last+1):
   check('shaft end',(shaft.matrix_world@V((0,0,1))-hd.matrix_world@V((0,0,-1))).length,f,.000025)
   check('head seat',(hd.matrix_world.translation-o['Tip | '+k].matrix_world.translation).length,f,.000025)
   report['tested_shafts']+=1
- if f%250==0:print('WORLD',f,errors[:1],flush=True)
+ if frame%250==0:print('WORLD',frame,errors[:1],flush=True)
 report.update(maximum=worst,errors=errors)
 (D/'transforms.json').write_text(json.dumps(report,indent=2)+'\n')
 print('WORLD CHECK',worst,errors[:3],flush=True)

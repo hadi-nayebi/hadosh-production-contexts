@@ -1,4 +1,4 @@
-"""Rebuild the Unit 5 review voice insert at 48 kHz. Use Python 3.10+, NumPy, SciPy and FFmpeg.
+"""Rebuild the Unit 5 R4 voice insert at 48 kHz. Use Python 3.10+, NumPy, SciPy and FFmpeg.
 The original program and two aligned voice takes are local. This operation does not generate speech.
 """
 from pathlib import Path
@@ -132,7 +132,7 @@ def main():
     previous=source.read_bytes()
     old,_,new=mix()
     result,a,b=splice(previous,new)
-    target=HERE.parent/'Unit-05A.m4a'
+    target=HERE.parent/'R4'/'Unit-05A.m4a'
     with tempfile.TemporaryDirectory() as folder:
         path=Path(folder)/target.name
         path.write_bytes(result)

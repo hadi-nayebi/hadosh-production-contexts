@@ -1,7 +1,7 @@
 {
   "name": "05 • A shared direction",
   "frame_start": 1,
-  "frame_end": 3236,
+  "frame_end": 3156,
   "look": "None",
   "exposure": 0,
   "gamma": 1,
@@ -25,36 +25,44 @@
       22
     ],
     [
+      "Lower to plane",
+      220
+    ],
+    [
+      "Speed axis",
+      270
+    ],
+    [
       "Speed",
-      416
+      336
     ],
     [
       "Second print",
-      538
+      458
     ],
     [
       "Fourth direction",
-      830
+      750
     ],
     [
       "Origin",
-      1293
+      1213
     ],
     [
       "Bend",
-      1742
+      1662
     ],
     [
       "Mean",
-      2368
+      2288
     ],
     [
       "Boatness",
-      2588
+      2508
     ],
     [
       "Look back",
-      2972
+      2892
     ]
   ]
 }

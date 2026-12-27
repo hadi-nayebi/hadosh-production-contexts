@@ -1,5 +1,6 @@
 {
   "unit": 5,
+  "reference": "R4 source before the opening pause was shortened. The R5 playback record follows in current_review.",
   "previous_line": "Their fourth coordinate is identical. Here we magnify the differences in the other three.",
   "line": "In higher dimensions, they share a direction perpendicular to all three. Here, we magnify their differences.",
   "approximate_speech_seconds": [
@@ -25,5 +26,34 @@
     "previous_cue_LUFS": -15.2,
     "cue_LUFS": -15.0,
     "cue_true_peak_dBTP": -2.2
+  },
+  "current_review": {
+    "revision": "R5",
+    "variant": "A",
+    "approximate_speech_seconds": [
+      57.7033,
+      62.9733
+    ],
+    "previous_narration_end_seconds": 7.95,
+    "speed_narration_start_seconds": 8.99,
+    "music_crossfade_seconds": [
+      8.15,
+      8.58
+    ],
+    "shorter_by_frames": 80,
+    "shorter_by_samples_per_channel": 128000,
+    "frames": 3156,
+    "presented_samples_per_channel": 5049600,
+    "aac_packets_total": 4933,
+    "aac_packets_unchanged": 4906,
+    "aac_packets_reencoded": 27,
+    "aac_packets_removed": 125,
+    "program_LUFS": -14.7,
+    "program_true_peak_dBTP": -1.9,
+    "mix": "Keep all R4 speech. Crossfade the original music during the opening gap. The complete program after this edit comes forward by 80 frames.",
+    "rebuild": "python3 audio-work/shorten.py",
+    "source": "audio-work/R4/Unit-05A.m4a",
+    "output": "audio-work/Unit-05A.m4a",
+    "output_sha256": "5936525e58f4bd27f2435d09531613c9aff52b061d9f300ba825435531aadcc5"
   }
 }
