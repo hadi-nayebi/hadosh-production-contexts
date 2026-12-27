@@ -1,0 +1,20 @@
+DRYRUN chunk 2189-2948: 1 rows skipped (not drawn in range), scoped spec /home/hatch/workspace/projects/section-zero-blender/work/u3-c4-c6-prep/probe/spec-chunk-2189-2948
+DRYRUN /home/hatch/workspace/projects/section-zero-blender/work/u3-c4-c6-prep/probe/spec-chunk-2189-2948: FAIL
+  L0_render      ok
+  L1_sets        ok
+  L2_assets      ok
+  L3_desk_words  ok
+  L2c_arrows     ok
+  L4_anim        ok
+  L4b_hide       ok
+  L5_look        ASSERT: ('colour look input exposed as one scalar, not per component', 'Map | speedboat | line | sheen head', 'Body', 0, [0, 1, 2])  [dryrun_build.py:1656 <lambda> <- build_unit.py:542 L5_look <- build_unit.py:503 ensure_look_input]
+  L5b_fades      ok
+  L6_camera      ok
+  L6b_rigs       ok
+  L6d_camera_children ok
+  L6c_grid       ok
+  L7_sound       ok
+  spec paths dereferenced: 2459
+  census assets     unit3-build/assets/u3_props.blend objects=778 materials=282 collections=11
+  census dictionary kit/assets/dictionary.blend objects=40 materials=15 collections=1
+  census sets       kit/workshop_set.blend objects=639 materials=70 collections=11

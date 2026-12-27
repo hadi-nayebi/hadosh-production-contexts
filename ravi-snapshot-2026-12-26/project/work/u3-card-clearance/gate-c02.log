@@ -1,0 +1,7 @@
+G0 PASS provenance: depsgraph, nothing unevaluated, 518 frames x 1582 keys
+G8 PASS Origin grid | Grid • size and history upright on 460 drawn frames: worst signed axis error 0.0000 deg (limit 0.1), min det 1.000, worst XY scale ratio 1.0000
+G9 PASS hub [0.1, -0.58, 0.1442]; judged grid origin 460 f; all within 0.0001 u
+G10 PASS grid present while subject f843-1302 (window f104-4084 from spec appear 98 + alpha rise 6, leave 4108 - exit 24): alpha>=0.9 scale>=0.8488; every frame
+G11 PASS no Rim card drawn in f843-1302: no card subject in this chunk range
+FONT PASS desk words omitted by spec; dump carries no desk-word objects, no desk_words library
+OVERALL PASS

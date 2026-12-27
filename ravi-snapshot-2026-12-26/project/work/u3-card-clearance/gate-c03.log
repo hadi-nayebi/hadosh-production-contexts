@@ -1,0 +1,7 @@
+G0 PASS provenance: depsgraph, nothing unevaluated, 946 frames x 1607 keys
+G8 PASS Origin grid | Grid • size and history upright on 886 drawn frames: worst signed axis error 0.0000 deg (limit 0.1), min det 1.000, worst XY scale ratio 1.0000
+G9 FAIL hub [0.1, -0.58, 0.1442]; judged grid origin 886 f, galleon tail 813 f, yacht tail 795 f, runabout tail 777 f, canoe tail 299 f, kayak tail 290 f; Shaft | galleon tail 0.5000 u off spec hub (limit 0.0001); Shaft | galleon tail 0.5000 u off grid origin (limit 0.0001); Shaft | yacht tail 0.5000 u off spec hub (limit 0.0001); Shaft | yacht tail 0.5000 u off grid origin (limit 0.0001); Shaft | runabout tail 0.5000 u off spec hub (limit 0.0001); Shaft | runabout tail 0.5000 u off grid origin (limit 0.0001); Shaft | canoe tail 0.5000 u off spec hub (limit 0.0001); Shaft | canoe tail 0.5000 u off grid origin (limit 0.0001); Shaft | kayak tail 0.5000 u off spec hub (limit 0.0001); Shaft | kayak tail 0.5000 u off grid origin (limit 0.0001)
+G10 PASS grid present while subject f1303-2188 (window f104-4084 from spec appear 98 + alpha rise 6, leave 4108 - exit 24): alpha>=0.9 scale>=0.8488; every frame
+G11 PASS no Rim card drawn in f1303-2188: no card subject in this chunk range
+FONT PASS desk words omitted by spec; dump carries no desk-word objects, no desk_words library
+OVERALL FAIL

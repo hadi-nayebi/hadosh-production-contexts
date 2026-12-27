@@ -1,0 +1,30 @@
+{
+ "job": "U3-COMPARE",
+ "verdict": "FAIL",
+ "n_fails": 1,
+ "frames": [
+  1303,
+  2188
+ ],
+ "gen_sha256": "synthetic-c3-proof",
+ "ref_source_sha256": "a61a5be80de42cdcf7fe87afacce37402bce094fe0b8551ccb2f9c2fd44a3c7a",
+ "judged": {
+  "matrix": 674533,
+  "presence": 740696,
+  "colour": 680481,
+  "head_geometry": 2974,
+  "camera_px": 8236,
+  "finite": 1415008,
+  "removed": 2,
+  "boat_arrow": 2974
+ },
+ "camera_worst_px": 0.0,
+ "fails": [
+  [
+   1600,
+   "Shaft | yacht",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010000007152557736}"
+  ]
+ ]
+}

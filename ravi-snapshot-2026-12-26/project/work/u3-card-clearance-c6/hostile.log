@@ -1,0 +1,9 @@
+$ probe.py c99 (absent dump shape, copy with c99 chunk)
+REFUSED by name: chunk c99 GEN dump absent: /home/hatch/workspace/projects/section-zero-blender/unit3-build/dump-gen-c99 does not exist; card clearance NOT proven for c99
+rc=2
+$ gate on absent dump dir
+cannot judge: [Errno 2] No such file or directory: 'unit3-build/dump-gen-c99/gen.json'
+rc=2
+$ probe.py bogus
+REFUSED by name: usage: probe.py c05|c06
+rc=2

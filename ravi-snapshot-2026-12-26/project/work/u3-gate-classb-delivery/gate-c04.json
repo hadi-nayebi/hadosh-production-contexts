@@ -1,0 +1,307 @@
+{
+ "job": "U3-GATE-SPEC",
+ "verdict": "FAIL",
+ "rows": [
+  {
+   "code": "G0",
+   "ok": true,
+   "msg": "provenance: depsgraph, nothing unevaluated, 820 frames x 1651 keys"
+  },
+  {
+   "code": "G8",
+   "ok": true,
+   "msg": "Origin grid | Grid \u2022 size and history upright on 760 drawn frames: worst signed axis error 0.0000 deg (limit 0.1), min det 1.000, worst XY scale ratio 1.0000"
+  },
+  {
+   "code": "G9",
+   "ok": true,
+   "msg": "hub [0.1, -0.58, 0.1442]; judged grid origin 760 f, galleon tail 760 f, yacht tail 760 f, runabout tail 760 f, canoe tail 760 f, kayak tail 760 f, coracle tail 449 f, longship tail 439 f, trireme tail 429 f, carrack tail 419 f, hovercraft tail 409 f, houseboat tail 399 f, speedboat tail 389 f; all within 0.0001 u"
+  },
+  {
+   "code": "G10",
+   "ok": true,
+   "msg": "grid present while subject f2189-2948 (window f104-4084 from spec appear 98 + alpha rise 6, leave 4108 - exit 24): alpha>=0.9 scale>=0.8488; every frame"
+  },
+  {
+   "code": "G11",
+   "ok": false,
+   "msg": "card clearance: 12 covers x 24 points, 276 pairs judged; FAIL Rim | houseboat vs Map pin | canoe moving overlap -20.0 px at f2564; Rim | houseboat vs Map pin | coracle moving overlap -9.5 px at f2565; Rim | houseboat vs Map pin | kayak moving overlap -12.9 px at f2564; Rim | houseboat vs Head | coracle moving overlap -3.5 px at f2565; Rim | hovercraft vs Map pin | canoe moving overlap -3.0 px at f2552; Rim | hovercraft vs Map pin | kayak moving overlap -24.6 px at f2552; moving-clearance flags 5"
+  },
+  {
+   "code": "FONT",
+   "ok": true,
+   "msg": "desk words omitted by spec; dump carries no desk-word objects, no desk_words library"
+  }
+ ],
+ "flags": [
+  "G11 Rim | houseboat vs Head | canoe 1.2 px at f2564 while moving",
+  "G11 Rim | hovercraft vs Map pin | yacht 1.2 px at f2557 while moving",
+  "G11 Rim | hovercraft vs Head | trireme 0.7 px at f2552 while moving",
+  "G11 Rim | speedboat vs Head | kayak 5.6 px at f2573 while moving",
+  "G11 Rim | speedboat vs Head | houseboat 7.4 px at f2577 while moving"
+ ],
+ "g11": {
+  "failing": [
+   {
+    "card": "Rim | houseboat",
+    "point": "Map pin | canoe",
+    "settled": {
+     "gap_px": 231.62,
+     "frame": 2574
+    },
+    "moving": {
+     "gap_px": -20.013,
+     "frame": 2564
+    }
+   },
+   {
+    "card": "Rim | houseboat",
+    "point": "Map pin | coracle",
+    "settled": {
+     "gap_px": 180.015,
+     "frame": 2574
+    },
+    "moving": {
+     "gap_px": -9.541,
+     "frame": 2565
+    }
+   },
+   {
+    "card": "Rim | houseboat",
+    "point": "Map pin | kayak",
+    "settled": {
+     "gap_px": 251.961,
+     "frame": 2574
+    },
+    "moving": {
+     "gap_px": -12.871,
+     "frame": 2564
+    }
+   },
+   {
+    "card": "Rim | houseboat",
+    "point": "Head | coracle",
+    "settled": {
+     "gap_px": 161.35,
+     "frame": 2574
+    },
+    "moving": {
+     "gap_px": -3.481,
+     "frame": 2565
+    }
+   },
+   {
+    "card": "Rim | hovercraft",
+    "point": "Map pin | canoe",
+    "settled": {
+     "gap_px": 338.85,
+     "frame": 2543
+    },
+    "moving": {
+     "gap_px": -3.035,
+     "frame": 2552
+    }
+   },
+   {
+    "card": "Rim | hovercraft",
+    "point": "Map pin | kayak",
+    "settled": {
+     "gap_px": 355.986,
+     "frame": 2543
+    },
+    "moving": {
+     "gap_px": -24.554,
+     "frame": 2552
+    }
+   },
+   {
+    "card": "Rim | hovercraft",
+    "point": "Map pin | longship",
+    "settled": {
+     "gap_px": 442.121,
+     "frame": 2543
+    },
+    "moving": {
+     "gap_px": -12.26,
+     "frame": 2551
+    }
+   },
+   {
+    "card": "Rim | hovercraft",
+    "point": "Head | yacht",
+    "settled": {
+     "gap_px": 123.878,
+     "frame": 2564
+    },
+    "moving": {
+     "gap_px": -15.493,
+     "frame": 2556
+    }
+   },
+   {
+    "card": "Rim | hovercraft",
+    "point": "Head | kayak",
+    "settled": {
+     "gap_px": 392.472,
+     "frame": 2543
+    },
+    "moving": {
+     "gap_px": -1.858,
+     "frame": 2552
+    }
+   },
+   {
+    "card": "Rim | hovercraft",
+    "point": "Head | longship",
+    "settled": {
+     "gap_px": 465.33,
+     "frame": 2543
+    },
+    "moving": {
+     "gap_px": -13.515,
+     "frame": 2552
+    }
+   },
+   {
+    "card": "Rim | hovercraft",
+    "point": "Head | hovercraft",
+    "settled": {
+     "gap_px": 101.335,
+     "frame": 2564
+    },
+    "moving": {
+     "gap_px": -0.302,
+     "frame": 2557
+    }
+   },
+   {
+    "card": "Rim | speedboat",
+    "point": "Map pin | hovercraft",
+    "settled": {
+     "gap_px": -2.446,
+     "frame": 2584
+    },
+    "moving": {
+     "gap_px": -2.446,
+     "frame": 2583
+    }
+   },
+   {
+    "card": "Rim | speedboat",
+    "point": "Map pin | kayak",
+    "settled": {
+     "gap_px": 284.007,
+     "frame": 2563
+    },
+    "moving": {
+     "gap_px": -3.613,
+     "frame": 2573
+    }
+   },
+   {
+    "card": "Rim | speedboat",
+    "point": "Map pin | longship",
+    "settled": {
+     "gap_px": 366.692,
+     "frame": 2563
+    },
+    "moving": {
+     "gap_px": -12.223,
+     "frame": 2573
+    }
+   },
+   {
+    "card": "Rim | speedboat",
+    "point": "Head | yacht",
+    "settled": {
+     "gap_px": 54.741,
+     "frame": 2584
+    },
+    "moving": {
+     "gap_px": -4.638,
+     "frame": 2577
+    }
+   },
+   {
+    "card": "Rim | speedboat",
+    "point": "Head | longship",
+    "settled": {
+     "gap_px": 339.776,
+     "frame": 2584
+    },
+    "moving": {
+     "gap_px": -6.054,
+     "frame": 2573
+    }
+   },
+   {
+    "card": "Rim | speedboat",
+    "point": "Head | trireme",
+    "settled": {
+     "gap_px": 293.975,
+     "frame": 2584
+    },
+    "moving": {
+     "gap_px": -10.139,
+     "frame": 2573
+    }
+   },
+   {
+    "card": "Rim | speedboat",
+    "point": "Head | hovercraft",
+    "settled": {
+     "gap_px": 28.381,
+     "frame": 2584
+    },
+    "moving": {
+     "gap_px": -5.157,
+     "frame": 2578
+    }
+   },
+   {
+    "card": "Rim | speedboat",
+    "point": "Head | speedboat",
+    "settled": {
+     "gap_px": 86.662,
+     "frame": 2584
+    },
+    "moving": {
+     "gap_px": -0.741,
+     "frame": 2577
+    }
+   }
+  ],
+  "flagged": [
+   {
+    "card": "Rim | houseboat",
+    "point": "Head | canoe",
+    "gap_px": 1.159,
+    "frame": 2564
+   },
+   {
+    "card": "Rim | hovercraft",
+    "point": "Map pin | yacht",
+    "gap_px": 1.154,
+    "frame": 2557
+   },
+   {
+    "card": "Rim | hovercraft",
+    "point": "Head | trireme",
+    "gap_px": 0.713,
+    "frame": 2552
+   },
+   {
+    "card": "Rim | speedboat",
+    "point": "Head | kayak",
+    "gap_px": 5.603,
+    "frame": 2573
+   },
+   {
+    "card": "Rim | speedboat",
+    "point": "Head | houseboat",
+    "gap_px": 7.38,
+    "frame": 2577
+   }
+  ]
+ }
+}

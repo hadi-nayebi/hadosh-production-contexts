@@ -1,0 +1,13 @@
+c01 honest rc 0 PASS fails 0 
+c01 sign-y-nan-f400 rc 1 FAIL fails 1 [400, 'Models | base', 'non-finite', 'gen matrix/colour non-finite on 1 drawn frame(s)']
+c01 sign-colour-nan-f400 rc 1 FAIL fails 1 [400, 'Models | base', 'non-finite', 'gen matrix/colour non-finite on 1 drawn frame(s)']
+c01 replacement-y-nan rc 1 FAIL fails 1 [400, 'GridZ | spindle', 'non-finite', 'gen matrix/colour non-finite on 1 drawn frame(s)']
+c01 replacement-colour-nan rc 1 FAIL fails 1 [400, 'GridZ | spindle', 'non-finite', 'gen matrix/colour non-finite on 1 drawn frame(s)']
+c01 ref-replaced-key-colour-nan rc 1 FAIL fails 1 [98, 'History division', 'non-finite', 'ref matrix/colour non-finite on 1 drawn frame(s)']
+c01 matrix-path-nan-f400 rc 1 FAIL fails 2 [400, 'Ink | GALLEON', 'non-finite', 'gen matrix/colour non-finite on 1 drawn frame(s)']
+c01 colour-path-nan-f400 rc 1 FAIL fails 2 [400, 'Ink | GALLEON', 'non-finite', 'gen matrix/colour non-finite on 1 drawn frame(s)']
+c01 hidden-frame-colour-nan (control) rc 0 PASS fails 0 
+c02 honest rc 0 PASS fails 0 
+c02 sign-y-nan rc 1 FAIL fails 1 [843, 'Models | base', 'non-finite', 'gen matrix/colour non-finite on 1 drawn frame(s)']
+c02 replacement-y-nan rc 1 FAIL fails 1 [843, 'GridZ | spindle', 'non-finite', 'gen matrix/colour non-finite on 1 drawn frame(s)']
+ALL KNOWN-BADS OK

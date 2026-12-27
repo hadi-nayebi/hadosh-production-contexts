@@ -1,0 +1,307 @@
+leaders: {
+ "Leader | galleon": {
+  "spans": [
+   [
+    203,
+    2469
+   ]
+  ],
+  "model_range": [
+   2,
+   5
+  ],
+  "word_range": [
+   0,
+   0
+  ]
+ },
+ "Leader | carrack": {
+  "spans": [
+   [
+    2541,
+    4084
+   ]
+  ],
+  "model_range": [
+   0,
+   0
+  ],
+  "word_range": [
+   9,
+   12
+  ]
+ },
+ "Leader thread | carrack": {
+  "spans": [
+   [
+    2541,
+    4084
+   ]
+  ],
+  "model_range": [
+   0,
+   0
+  ],
+  "word_range": [
+   9,
+   12
+  ]
+ },
+ "Leader | houseboat": {
+  "spans": [
+   [
+    2561,
+    4084
+   ]
+  ],
+  "model_range": [
+   0,
+   0
+  ],
+  "word_range": [
+   11,
+   12
+  ]
+ },
+ "Leader thread | houseboat": {
+  "spans": [
+   [
+    2561,
+    4084
+   ]
+  ],
+  "model_range": [
+   0,
+   0
+  ],
+  "word_range": [
+   11,
+   12
+  ]
+ },
+ "B035 | Tether": {
+  "spans": [
+   [
+    2570,
+    4084
+   ]
+  ],
+  "model_range": [
+   0,
+   0
+  ],
+  "word_range": [
+   12,
+   12
+  ]
+ },
+ "B035 | Copper line": {
+  "spans": [
+   [
+    2570,
+    4084
+   ]
+  ],
+  "model_range": [
+   0,
+   0
+  ],
+  "word_range": [
+   12,
+   12
+  ]
+ }
+}
+counts_at (models,words): {'2189': [5, 0], '2400': [5, 0], '2500': [0, 5], '2541': [0, 9], '2561': [0, 11], '2570': [0, 12], '2948': [0, 12], '2949': [0, 12], '3200': [0, 12], '3470': [0, 12], '3471': [0, 12], '3800': [0, 12], '4084': [0, 12]}
+grid: {'Grid • size and history': [[1, 4084]], 'Grid • divisions': [[98, 4084]]}
+reframe worst margin px: (208.1918950741249, (1376, 'trireme', 707.5, 208.2))
+first_drawn count: 189
+  2206 Projection | mark.096 [[2206, 2287]]
+  2206 Projection | mark.097 [[2206, 2287]]
+  2206 Projection | mark.098 [[2206, 2287]]
+  2206 Projection | mark.099 [[2206, 2287]]
+  2206 Projection | mark.100 [[2206, 2287]]
+  2206 Projection | mark.101 [[2206, 2287]]
+  2206 Projection | mark.102 [[2206, 2287]]
+  2238 Projection | mark.089 [[2238, 2287]]
+  2238 Projection | mark.090 [[2238, 2287]]
+  2238 Projection | mark.091 [[2238, 2287]]
+  2238 Projection | mark.092 [[2238, 2287]]
+  2238 Projection | mark.093 [[2238, 2287]]
+  2238 Projection | mark.094 [[2238, 2287]]
+  2238 Projection | mark.095 [[2238, 2287]]
+  2419 Projection | mark.017 [[2419, 2479]]
+  2419 Projection | mark.018 [[2419, 2479]]
+  2419 Projection | mark.019 [[2419, 2479]]
+  2419 Projection | mark.020 [[2419, 2479]]
+  2419 Projection | mark.021 [[2419, 2479]]
+  2419 Projection | mark.022 [[2419, 2479]]
+  2419 Projection | mark.023 [[2419, 2479]]
+  2419 Projection | mark.051 [[2419, 2479]]
+  2419 Projection | mark.052 [[2419, 2479]]
+  2419 Projection | mark.053 [[2419, 2479]]
+  2419 Projection | mark.054 [[2419, 2479]]
+  2419 Projection | mark.055 [[2419, 2479]]
+  2419 Projection | mark.056 [[2419, 2479]]
+  2419 Projection | mark.057 [[2419, 2479]]
+  2419 Projection | mark.058 [[2419, 2479]]
+  2440 Projection | mark.024 [[2440, 2482]]
+  2440 Projection | mark.025 [[2440, 2482]]
+  2440 Projection | mark.026 [[2440, 2482]]
+  2440 Projection | mark.027 [[2440, 2482]]
+  2440 Projection | mark.028 [[2440, 2482]]
+  2440 Projection | mark.029 [[2440, 2482]]
+  2440 Projection | mark.030 [[2440, 2482]]
+  2440 Projection | mark.031 [[2440, 2482]]
+  2440 Projection | mark.032 [[2440, 2482]]
+  2440 Projection | mark.033 [[2440, 2482]]
+  2440 Projection | mark.059 [[2440, 2482]]
+  2440 Projection | mark.060 [[2440, 2482]]
+  2440 Projection | mark.061 [[2440, 2482]]
+  2440 Projection | mark.062 [[2440, 2482]]
+  2440 Projection | mark.063 [[2440, 2482]]
+  2440 Projection | mark.064 [[2440, 2482]]
+  2440 Projection | mark.065 [[2440, 2482]]
+  2440 Projection | mark.066 [[2440, 2482]]
+  2440 Projection | mark.067 [[2440, 2482]]
+  2471 Glaze | galleon [[2471, 4084]]
+  2471 Glaze | runabout [[2471, 4084]]
+  2471 Glaze | yacht [[2471, 4084]]
+  2471 Ink | GALLEON.001 [[2471, 4084]]
+  2471 Ink | GALLEON.001#2 [[2471, 4084]]
+  2471 Ink | RUNABOUT.001 [[2471, 4084]]
+  2471 Ink | RUNABOUT.001#2 [[2471, 4084]]
+  2471 Ink | YACHT.001 [[2471, 4084]]
+  2471 Ink | YACHT.001#2 [[2471, 4084]]
+  2471 Rim | galleon [[2471, 4084]]
+  2471 Rim | runabout [[2471, 4084]]
+  2471 Rim | yacht [[2471, 4084]]
+  2478 Porcelain pin.068 [[2478, 4084]]
+  2478 Porcelain pin.069 [[2478, 4084]]
+  2478 Porcelain pin.070 [[2478, 4084]]
+  2478 Porcelain pin.071 [[2478, 4084]]
+  2478 Porcelain pin.072 [[2478, 4084]]
+  2478 Porcelain pin.073 [[2478, 4084]]
+  2478 Porcelain pin.074 [[2478, 4084]]
+  2478 Porcelain pin.075 [[2478, 4084]]
+  2478 Porcelain pin.076 [[2478, 4084]]
+  2478 Porcelain pin.077 [[2478, 4084]]
+  2489 Glaze | canoe [[2489, 4084]]
+  2489 Glaze | kayak [[2489, 4084]]
+  2489 Ink | CANOE.001 [[2489, 4084]]
+  2489 Ink | CANOE.001#2 [[2489, 4084]]
+  2489 Ink | KAYAK.001 [[2489, 4084]]
+  2489 Ink | KAYAK.001#2 [[2489, 4084]]
+  2489 Rim | canoe [[2489, 4084]]
+  2489 Rim | kayak [[2489, 4084]]
+  2500 Arrowhead.007 [[2500, 4084]]
+  2500 Shaft | coracle [[2500, 4084]]
+  2503 Glaze | coracle [[2503, 4084]]
+  2503 Ink | CORACLE [[2503, 4084]]
+  2503 Ink | CORACLE#2 [[2503, 4084]]
+  2503 Rim | coracle [[2503, 4084]]
+  2507 Porcelain pin.078 [[2507, 4084]]
+  2507 Porcelain pin.079 [[2507, 4084]]
+  2510 Arrowhead.008 [[2510, 4084]]
+  2510 Shaft | longship [[2510, 4084]]
+  2513 Glaze | longship [[2513, 4084]]
+  2513 Ink | LONGSHIP [[2513, 4084]]
+  2513 Ink | LONGSHIP#2 [[2513, 4084]]
+  2513 Rim | longship [[2513, 4084]]
+  2517 Porcelain pin.080 [[2517, 4084]]
+  2517 Porcelain pin.081 [[2517, 4084]]
+  2520 Arrowhead.009 [[2520, 4084]]
+  2520 Shaft | trireme [[2520, 4084]]
+  2523 Glaze | trireme [[2523, 4084]]
+  2523 Ink | TRIREME [[2523, 4084]]
+  2523 Ink | TRIREME#2 [[2523, 4084]]
+  2523 Rim | trireme [[2523, 4084]]
+  2527 Porcelain pin.082 [[2527, 4084]]
+  2527 Porcelain pin.083 [[2527, 4084]]
+  2530 Arrowhead.010 [[2530, 4084]]
+  2530 Shaft | carrack [[2530, 4084]]
+  2533 Glaze | carrack [[2533, 4084]]
+  2533 Ink | CARRACK [[2533, 4084]]
+  2533 Ink | CARRACK#2 [[2533, 4084]]
+  2533 Rim | carrack [[2533, 4084]]
+  2537 Porcelain pin.084 [[2537, 4084]]
+  2537 Porcelain pin.085 [[2537, 4084]]
+  2540 Arrowhead.011 [[2540, 4084]]
+  2540 Shaft | hovercraft [[2540, 4084]]
+  2541 Leader thread | carrack [[2541, 4084]]
+  2543 Glaze | hovercraft [[2543, 4084]]
+  2543 Ink | HOVERCRAFT [[2543, 4084]]
+  2543 Ink | HOVERCRAFT#2 [[2543, 4084]]
+  2543 Rim | hovercraft [[2543, 4084]]
+  2547 Porcelain pin.086 [[2547, 4084]]
+  2547 Porcelain pin.087 [[2547, 4084]]
+  2550 Arrowhead.012 [[2550, 4084]]
+  2550 Shaft | houseboat [[2550, 4084]]
+  2553 Glaze | houseboat [[2553, 4084]]
+  2553 Ink | HOUSEBOAT [[2553, 4084]]
+  2553 Ink | HOUSEBOAT#2 [[2553, 4084]]
+  2553 Rim | houseboat [[2553, 4084]]
+  2557 Porcelain pin.088 [[2557, 4084]]
+  2557 Porcelain pin.089 [[2557, 4084]]
+  2560 Arrowhead.013 [[2560, 4084]]
+  2560 Shaft | speedboat [[2560, 4084]]
+  2561 Leader thread | houseboat [[2561, 4084]]
+  2563 Glaze | speedboat [[2563, 4084]]
+  2563 Ink | SPEEDBOAT [[2563, 4084]]
+  2563 Ink | SPEEDBOAT#2 [[2563, 4084]]
+  2563 Rim | speedboat [[2563, 4084]]
+  2567 Porcelain pin.090 [[2567, 4084]]
+  2567 Porcelain pin.091 [[2567, 4084]]
+  2570 B035 | Copper line [[2570, 4084]]
+  2951 01 | enamel [[2951, 2970]]
+  2951 Ink | 01 [[2951, 2970]]
+  2951 Ink | 01#2 [[2951, 2970]]
+  2951 Viewfinder corner [[2951, 2970]]
+  2951 Viewfinder corner#2 [[2951, 2970]]
+  2951 Viewfinder corner.001 [[2951, 2970]]
+  2951 Viewfinder corner.001#2 [[2951, 2970]]
+  2951 Viewfinder corner.002 [[2951, 2970]]
+  2951 Viewfinder corner.002#2 [[2951, 2970]]
+  2951 Viewfinder corner.003 [[2951, 2970]]
+  2951 Viewfinder corner.003#2 [[2951, 2970]]
+  2965 Shutter blade [[2965, 2976]]
+  2965 Shutter blade.001 [[2965, 2976]]
+  2977 Photo | Full frame [[2977, 3046]]
+  2977 Photo | paper [[2977, 3046]]
+  2977 Photo | rim [[2977, 3046]]
+  3246 Fleet | Houseboat [[3246, 3643]]
+  3274 Fleet | Speedboat [[3274, 3643]]
+  3463 Projection | mark.103 [[3463, 3532]]
+  3463 Projection | mark.104 [[3463, 3532]]
+  3463 Projection | mark.105 [[3463, 3532]]
+  3463 Projection | mark.106 [[3463, 3532]]
+  3463 Projection | mark.107 [[3463, 3532]]
+  3463 Projection | mark.108 [[3463, 3532]]
+  3463 Projection | mark.109 [[3463, 3532]]
+  3463 Projection | mark.110 [[3463, 3532]]
+  3463 Projection | mark.111 [[3463, 3532]]
+  3463 Projection | mark.112 [[3463, 3532]]
+  3463 Projection | mark.113 [[3463, 3532]]
+  3463 Projection | mark.114 [[3463, 3532]]
+  3463 Projection | mark.115 [[3463, 3532]]
+  3463 Projection | mark.116 [[3463, 3532]]
+  3463 Projection | mark.117 [[3463, 3532]]
+  3463 Projection | mark.118 [[3463, 3532]]
+  3463 Projection | mark.119 [[3463, 3532]]
+  3656 Coordinates | ink [[3656, 4084]]
+  3656 Ink | ,.001 [[3656, 4084]]
+  3656 Ink | ,.001#2 [[3656, 4084]]
+  3656 Ink | 2 [[3656, 3765], [3833, 4084]]
+  3656 Ink | 2#2 [[3656, 3765], [3833, 4084]]
+  3656 Ink | 6 [[3656, 3725], [3833, 4084]]
+  3656 Ink | 6#2 [[3656, 3725], [3833, 4084]]
+  3656 Ink | [.001 [[3656, 4084]]
+  3656 Ink | [.001#2 [[3656, 4084]]
+  3656 Ink | ].001 [[3656, 4084]]
+  3656 Ink | ].001#2 [[3656, 4084]]
+  3726 Ink | 7 [[3726, 3832]]
+  3726 Ink | 7#2 [[3726, 3832]]
+  3766 Ink | 4 [[3766, 3832]]
+  3766 Ink | 4#2 [[3766, 3832]]
+  3926 Shimmer bead | speedboat | core [[3926, 3938]]
+  3926 Shimmer bead | speedboat | rim [[3926, 3938]]

@@ -1,0 +1,67 @@
+cpulock: normal waited 51.2s
+v6 frames [1, 4084] sha 
+Shaft | speedboat in dump: True MESH
+Vector | speedboat in dump: True EMPTY
+Length | speedboat in dump: True EMPTY
+Head | speedboat in dump: True EMPTY
+settled basisZ 3462-3700 median 0.709000 min 0.709000 max 0.709000
+deviating frames >=3400: 3706..3846 count 140
+peak f3739 basisZ 0.846422 ratio 1.1938
+ f3703 basisZ 0.709000 basisX 1.000000 drawn True origin [ 0.2719 -0.8901  0.124 ]
+ f3709 basisZ 0.715419 basisX 1.000000 drawn True origin [ 0.2778 -0.8904  0.124 ]
+ f3715 basisZ 0.737213 basisX 1.000000 drawn True origin [ 0.2972 -0.8914  0.124 ]
+ f3721 basisZ 0.769446 basisX 1.000000 drawn True origin [ 0.3239 -0.8928  0.124 ]
+ f3727 basisZ 0.804978 basisX 1.000000 drawn True origin [ 0.3514 -0.8943  0.124 ]
+ f3733 basisZ 0.834260 basisX 1.000000 drawn True origin [ 0.3729 -0.8954  0.124 ]
+ f3739 basisZ 0.846422 basisX 1.000000 drawn True origin [ 0.3816 -0.8959  0.124 ]
+ f3745 basisZ 0.846422 basisX 1.000000 drawn True origin [ 0.3816 -0.8959  0.124 ]
+ f3751 basisZ 0.835698 basisX 1.000000 drawn True origin [ 0.3813 -0.889   0.124 ]
+ f3757 basisZ 0.802447 basisX 1.000000 drawn True origin [ 0.3802 -0.8672  0.124 ]
+ f3763 basisZ 0.760403 basisX 1.000000 drawn True origin [ 0.3786 -0.8387  0.124 ]
+ f3769 basisZ 0.722504 basisX 1.000000 drawn True origin [ 0.377  -0.8119  0.124 ]
+ f3775 basisZ 0.699279 basisX 1.000000 drawn True origin [ 0.376  -0.7946  0.124 ]
+ f3781 basisZ 0.695952 basisX 1.000000 drawn True origin [ 0.3759 -0.7921  0.124 ]
+ f3787 basisZ 0.695952 basisX 1.000000 drawn True origin [ 0.3759 -0.7921  0.124 ]
+ f3793 basisZ 0.695952 basisX 1.000000 drawn True origin [ 0.3759 -0.7921  0.124 ]
+ f3799 basisZ 0.695952 basisX 1.000000 drawn True origin [ 0.3759 -0.7921  0.124 ]
+ f3805 basisZ 0.695952 basisX 1.000000 drawn True origin [ 0.3759 -0.7921  0.124 ]
+ f3811 basisZ 0.695952 basisX 1.000000 drawn True origin [ 0.3759 -0.7921  0.124 ]
+ f3817 basisZ 0.694211 basisX 1.000000 drawn True origin [ 0.3722 -0.7954  0.124 ]
+ f3823 basisZ 0.688275 basisX 1.000000 drawn True origin [ 0.3558 -0.8102  0.124 ]
+ f3829 basisZ 0.685287 basisX 1.000000 drawn True origin [ 0.3319 -0.8322  0.124 ]
+ f3835 basisZ 0.689906 basisX 1.000000 drawn True origin [ 0.3064 -0.8564  0.124 ]
+ f3841 basisZ 0.700143 basisX 1.000000 drawn True origin [ 0.2848 -0.8773  0.124 ]
+ f3847 basisZ 0.708309 basisX 1.000000 drawn True origin [ 0.2728 -0.8891  0.124 ]
+axis angle f3600 -61.000 deg basisZ 0.709000
+axis angle f3700 -61.000 deg basisZ 0.709000
+axis angle f3711 -59.485 deg basisZ 0.721183
+axis angle f3739 -48.280 deg basisZ 0.846422
+axis angle f3769 -39.927 deg basisZ 0.722504
+axis angle f3800 -37.558 deg basisZ 0.695952
+axis angle f3900 -61.000 deg basisZ 0.709000
+axis angle f4084 -61.000 deg basisZ 0.709000
+built_names -> Arrowhead | speedboat: {}
+Vector | speedboat scale 0 keys total 2 in 3400-4084: []
+Vector | speedboat scale 1 keys total 2 in 3400-4084: []
+Vector | speedboat scale 2 keys total 2 in 3400-4084: []
+Vector | speedboat rotation_euler 2 keys total 55 in 3400-4084: [(3704.0, -1.064651), (3705.0, -1.064031), (3707.0, -1.059305), (3709.0, -1.050472), (3711.0, -1.038217), (3713.0, -1.023241), (3715.0, -1.00624), (3717.0, -0.987884), (3719.0, -0.968807), (3721.0, -0.949592), (3723.0, -0.930771), (3725.0, -0.912817), (3727.0, -0.896153), (3729.0, -0.881157), (3731.0, -0.868169), (3733.0, -0.857509), (3735.0, -0.849486), (3737.0, -0.844416), (3739.0, -0.842642), (3746.0, -0.842642), (3748.0, -0.840885), (3750.0, -0.835881), (3752.0, -0.827993), (3754.0, -0.817558), (3756.0, -0.804902), (3758.0, -0.790373), (3760.0, -0.77435), (3762.0, -0.757263), (3764.0, -0.739606), (3766.0, -0.721943), (3768.0, -0.704913), (3770.0, -0.689224), (3772.0, -0.67564), (3774.0, -0.66496), (3776.0, -0.657991), (3778.0, -0.655507), (3813.0, -0.655507), (3815.0, -0.659115), (3817.0, -0.669407), (3819.0, -0.685605)]
+Length | speedboat scale 0 keys total 56 in 3400-4084: [(3704.0, 0.613069), (3705.0, 0.613307), (3707.0, 0.615135), (3709.0, 0.618619), (3711.0, 0.623604), (3713.0, 0.629937), (3715.0, 0.637465), (3717.0, 0.646011), (3719.0, 0.655377), (3721.0, 0.665336), (3723.0, 0.675631), (3725.0, 0.685976), (3727.0, 0.696061), (3729.0, 0.705555), (3731.0, 0.714114), (3733.0, 0.721381), (3735.0, 0.727), (3737.0, 0.730619), (3739.0, 0.731897), (3746.0, 0.731897), (3748.0, 0.730304), (3750.0, 0.725814), (3752.0, 0.718879), (3754.0, 0.709959), (3756.0, 0.699519), (3758.0, 0.688018), (3760.0, 0.675903), (3762.0, 0.663606), (3764.0, 0.651532), (3766.0, 0.640062), (3768.0, 0.629546), (3770.0, 0.620303), (3772.0, 0.612628), (3774.0, 0.6068), (3776.0, 0.603091), (3778.0, 0.601787), (3813.0, 0.601787), (3814.0, 0.601683), (3816.0, 0.600907), (3818.0, 0.599535)]
+Head | speedboat location 0 keys total 56 in 3400-4084: [(3704.0, 0.613069), (3705.0, 0.613307), (3707.0, 0.615135), (3709.0, 0.618619), (3711.0, 0.623604), (3713.0, 0.629937), (3715.0, 0.637465), (3717.0, 0.646011), (3719.0, 0.655377), (3721.0, 0.665336), (3723.0, 0.675631), (3725.0, 0.685976), (3727.0, 0.696061), (3729.0, 0.705555), (3731.0, 0.714114), (3733.0, 0.721381), (3735.0, 0.727), (3737.0, 0.730619), (3739.0, 0.731897), (3746.0, 0.731897), (3748.0, 0.730304), (3750.0, 0.725814), (3752.0, 0.718879), (3754.0, 0.709959), (3756.0, 0.699519), (3758.0, 0.688018), (3760.0, 0.675903), (3762.0, 0.663606), (3764.0, 0.651532), (3766.0, 0.640062), (3768.0, 0.629546), (3770.0, 0.620303), (3772.0, 0.612628), (3774.0, 0.6068), (3776.0, 0.603091), (3778.0, 0.601787), (3813.0, 0.601787), (3814.0, 0.601683), (3816.0, 0.600907), (3818.0, 0.599535)]
+Head | speedboat scale 0 keys total 2 in 3400-4084: []
+Head | speedboat scale 1 keys total 2 in 3400-4084: []
+Head | speedboat scale 2 keys total 2 in 3400-4084: []
+spec length 0.709000 shaft_d 0.018000 overlap {'factor': 0.627, 'mode': 'shrink', 'source': 'world_overlap', 'timing': 'static'}
+boats_map speedboat: [{'boat': 'speedboat', 'angle_deg': -61.0, 'length': 0.709000003}]
+canoe drawn 623 basisZ 0.9190..0.9190 frac 1.0000..1.0000 axis_dev_max 0.0000 frames_axis_dev>1e-3 0
+carrack drawn 623 basisZ 1.0263..1.0263 frac 1.0000..1.0000 axis_dev_max 0.0000 frames_axis_dev>1e-3 0
+coracle drawn 623 basisZ 0.9672..0.9672 frac 1.0000..1.0000 axis_dev_max 0.0000 frames_axis_dev>1e-3 0
+galleon drawn 623 basisZ 1.3549..1.3549 frac 1.0000..1.0000 axis_dev_max 0.0000 frames_axis_dev>1e-3 0
+houseboat drawn 623 basisZ 0.7090..0.7090 frac 1.0000..1.0000 axis_dev_max 0.0000 frames_axis_dev>1e-3 0
+hovercraft drawn 623 basisZ 1.3390..1.3390 frac 1.0000..1.0000 axis_dev_max 0.0000 frames_axis_dev>1e-3 0
+kayak drawn 623 basisZ 0.9190..0.9190 frac 1.0000..1.0000 axis_dev_max 0.0000 frames_axis_dev>1e-3 0
+longship drawn 623 basisZ 0.7797..0.7797 frac 1.0000..1.0000 axis_dev_max 0.0000 frames_axis_dev>1e-3 0
+runabout drawn 623 basisZ 1.1772..1.1772 frac 1.0000..1.0000 axis_dev_max 0.0000 frames_axis_dev>1e-3 0
+speedboat drawn 623 basisZ 0.6853..0.8464 frac 0.9666..1.1938 axis_dev_max 0.3079 frames_axis_dev>1e-3 142
+trireme drawn 623 basisZ 0.8182..0.8182 frac 1.0000..1.0000 axis_dev_max 0.0000 frames_axis_dev>1e-3 0
+yacht drawn 623 basisZ 1.3387..1.3387 frac 1.0000..1.0000 axis_dev_max 0.0000 frames_axis_dev>1e-3 0
+speedboat hl 0.095931 length-hl 0.613069 spec-key drawn_fraction err worst 7.78e-08 at f3820 (compare tol 1e-3)

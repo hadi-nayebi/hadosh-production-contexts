@@ -1,0 +1,8 @@
+cpulock: normal waited 23.8s
+PASS honest PASS 0
+PASS head +1cm FAIL by name [[1600, 'Arrowhead.002', 'head-geometry', "boat head geometry {'base_at_shaft_end': 0.010000016903821735}"]]
+PASS shaft tail +1cm FAIL by name [[1600, 'Shaft | yacht', 'boat-shaft-geometry', "boat shaft geometry {'tail_pos': 0.010000007152557736}"]]
+PASS NaN boat head FAIL non-finite [[2000, 'Arrowhead | canoe', 'non-finite', 'gen matrix/colour non-finite on 1 drawn frame(s)']]
+PASS canoe mapping deleted FAIL by name [[1303, 'canoe', 'boat-no-built-name', 'map_arrows boat has 0 built_names mappings'], [1890, 'Arrowhead.005', 'boat-arrowhead-no-built-name', 'Arrowhead.005']]
+PASS canoe overlap null FAIL (static shrink is real in C3) [[1890, 'Shaft | canoe', 'boat-shaft-geometry', "boat shaft geometry {'tail_pos': 0.010648802413352419}"]]
+ALL PASS

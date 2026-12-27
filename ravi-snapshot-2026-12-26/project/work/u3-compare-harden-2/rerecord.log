@@ -1,0 +1,19 @@
+== c01
+U3-COMPARE PASS fails 0 frames 1 842 judged {'matrix': 634381, 'presence': 828528, 'colour': 634555, 'head_geometry': 174, 'camera_px': 10592, 'sign': 7578, 'finite': 1300791, 'removed': 2, 'judged_difference': 0, 'channels': 296384, 'look': 550668, 'camera_lens': 3368} camera worst px 0.027775313607786005
+FILM CHECK u3 c01 every-frame-compare: PASS (rc 0)
+== c02
+U3-COMPARE PASS fails 0 frames 813 1330 judged {'matrix': 398911, 'presence': 420616, 'colour': 398911, 'head_geometry': 0, 'camera_px': 7546, 'sign': 4662, 'finite': 819060, 'removed': 2, 'judged_difference': 0, 'channels': 182336, 'look': 338772, 'camera_lens': 2072} camera worst px 0.010525775749990847
+FILM CHECK u3 c02 every-frame-compare: PASS (rc 0)
+== c03
+U3-COMPARE PASS fails 0 frames 1273 2218 judged {'matrix': 720054, 'presence': 813560, 'colour': 726302, 'head_geometry': 3124, 'camera_px': 8926, 'sign': 8514, 'finite': 1491444, 'removed': 2, 'judged_difference': 0, 'boat_arrow': 3124, 'channels': 332992, 'look': 630036, 'camera_lens': 3784} camera worst px 0.012246170225749416
+FILM CHECK u3 c03 every-frame-compare: PASS (rc 0)
+== c04
+U3-COMPARE PASS fails 0 frames 2159 2978 judged {'matrix': 641305, 'presence': 768340, 'colour': 657056, 'head_geometry': 7243, 'camera_px': 8347, 'sign': 7380, 'finite': 1347223, 'removed': 2, 'judged_difference': 0, 'boat_arrow': 7243, 'leader': 1265, 'channels': 288640, 'look': 694540, 'camera_lens': 3280} camera worst px 3.553679504659075e-05
+FILM CHECK u3 c04 every-frame-compare: PASS (rc 0)
+== c05
+U3-COMPARE PASS fails 0 frames 2919 3491 judged {'matrix': 455227, 'presence': 494499, 'colour': 470698, 'head_geometry': 6876, 'camera_px': 6402, 'sign': 5157, 'finite': 964316, 'removed': 2, 'judged_difference': 0, 'boat_arrow': 6876, 'leader': 1719, 'channels': 201696, 'look': 485331, 'camera_lens': 2292} camera worst px 3.553679504659075e-05
+FILM CHECK u3 c05 every-frame-compare: PASS (rc 0)
+== c06
+U3-COMPARE PASS fails 0 frames 3432 4084 judged {'matrix': 523509, 'presence': 564192, 'colour': 541166, 'head_geometry': 7836, 'camera_px': 7253, 'sign': 5877, 'finite': 1108452, 'removed': 2, 'judged_difference': 0, 'boat_arrow': 7836, 'leader': 1959, 'bead': 26, 'channels': 229856, 'look': 553091, 'camera_lens': 2612} camera worst px 3.553679504659075e-05
+FILM CHECK u3 c06 every-frame-compare: PASS (rc 0)
+ALL-RERECORD-OK

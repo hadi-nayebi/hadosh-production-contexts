@@ -1,0 +1,18 @@
+PASS pre-fix source unconditionally writes Leader | galleon
+PASS fixed source has no unconditional galleon write
+PASS live removed_v6 carries Leader | galleon
+PASS live kept = 3 items leaders
+PASS live more_items would be empty
+PASS live skipped names the galleon leader
+PASS kept ids match live leaders.json items
+PASS items-bucket removal also skipped
+PASS must_not_draw_gen removal skipped
+PASS no declaration keeps all 4
+PASS hostile refused by name: missing differences
+PASS hostile refused by name: differences not a list
+PASS hostile refused by name: entry not an object
+PASS hostile refused by name: removed_v6 a bare string
+PASS hostile refused by name: removed_v6 non-string member
+PASS hostile refused by name: removed_v6 empty name
+PASS hostile refused by name: doc not an object
+FAILURES none

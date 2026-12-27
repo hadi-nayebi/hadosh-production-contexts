@@ -1,0 +1,148 @@
+{
+ "pairs": [
+  {
+   "card": "Rim | houseboat",
+   "point": "Map pin | canoe",
+   "class": "B",
+   "reason": "transient overlap 1-2 frames while the card flies in at 66-88 px/frame; settled gap >=21 px (REPORT.md)"
+  },
+  {
+   "card": "Rim | houseboat",
+   "point": "Map pin | coracle",
+   "class": "B",
+   "reason": "transient overlap 1-2 frames while the card flies in at 66-88 px/frame; settled gap >=21 px (REPORT.md)"
+  },
+  {
+   "card": "Rim | houseboat",
+   "point": "Map pin | kayak",
+   "class": "B",
+   "reason": "transient overlap 1-2 frames while the card flies in at 66-88 px/frame; settled gap >=21 px (REPORT.md)"
+  },
+  {
+   "card": "Rim | houseboat",
+   "point": "Head | coracle",
+   "class": "B",
+   "reason": "transient overlap 1-2 frames while the card flies in at 66-88 px/frame; settled gap >=21 px (REPORT.md)"
+  },
+  {
+   "card": "Rim | hovercraft",
+   "point": "Map pin | canoe",
+   "class": "B",
+   "reason": "transient overlap 1-2 frames while the card flies in at 66-88 px/frame; settled gap >=21 px (REPORT.md)"
+  },
+  {
+   "card": "Rim | hovercraft",
+   "point": "Map pin | kayak",
+   "class": "B",
+   "reason": "transient overlap 1-2 frames while the card flies in at 66-88 px/frame; settled gap >=21 px (REPORT.md)"
+  },
+  {
+   "card": "Rim | hovercraft",
+   "point": "Map pin | longship",
+   "class": "B",
+   "reason": "transient overlap 1-2 frames while the card flies in at 66-88 px/frame; settled gap >=21 px (REPORT.md)"
+  },
+  {
+   "card": "Rim | hovercraft",
+   "point": "Head | yacht",
+   "class": "B",
+   "reason": "transient overlap 1-2 frames while the card flies in at 66-88 px/frame; settled gap >=21 px (REPORT.md)"
+  },
+  {
+   "card": "Rim | hovercraft",
+   "point": "Head | kayak",
+   "class": "B",
+   "reason": "transient overlap 1-2 frames while the card flies in at 66-88 px/frame; settled gap >=21 px (REPORT.md)"
+  },
+  {
+   "card": "Rim | hovercraft",
+   "point": "Head | longship",
+   "class": "B",
+   "reason": "transient overlap 1-2 frames while the card flies in at 66-88 px/frame; settled gap >=21 px (REPORT.md)"
+  },
+  {
+   "card": "Rim | hovercraft",
+   "point": "Head | hovercraft",
+   "class": "B",
+   "reason": "transient overlap 1-2 frames while the card flies in at 66-88 px/frame; settled gap >=21 px (REPORT.md)"
+  },
+  {
+   "card": "Rim | speedboat",
+   "point": "Map pin | hovercraft",
+   "class": "B",
+   "reason": "landing-bounce apex f2583-2584, settled gap +21.2 px from f2599 (REPORT.md)"
+  },
+  {
+   "card": "Rim | speedboat",
+   "point": "Map pin | kayak",
+   "class": "B",
+   "reason": "transient overlap 1-2 frames while the card flies in at 66-88 px/frame; settled gap >=21 px (REPORT.md)"
+  },
+  {
+   "card": "Rim | speedboat",
+   "point": "Map pin | longship",
+   "class": "B",
+   "reason": "transient overlap 1-2 frames while the card flies in at 66-88 px/frame; settled gap >=21 px (REPORT.md)"
+  },
+  {
+   "card": "Rim | speedboat",
+   "point": "Head | yacht",
+   "class": "B",
+   "reason": "transient overlap 1-2 frames while the card flies in at 66-88 px/frame; settled gap >=21 px (REPORT.md)"
+  },
+  {
+   "card": "Rim | speedboat",
+   "point": "Head | longship",
+   "class": "B",
+   "reason": "transient overlap 1-2 frames while the card flies in at 66-88 px/frame; settled gap >=21 px (REPORT.md)"
+  },
+  {
+   "card": "Rim | speedboat",
+   "point": "Head | trireme",
+   "class": "B",
+   "reason": "transient overlap 1-2 frames while the card flies in at 66-88 px/frame; settled gap >=21 px (REPORT.md)"
+  },
+  {
+   "card": "Rim | speedboat",
+   "point": "Head | hovercraft",
+   "class": "B",
+   "reason": "transient overlap 1-2 frames while the card flies in at 66-88 px/frame; settled gap >=21 px (REPORT.md)"
+  },
+  {
+   "card": "Rim | speedboat",
+   "point": "Head | speedboat",
+   "class": "B",
+   "reason": "transient overlap 1-2 frames while the card flies in at 66-88 px/frame; settled gap >=21 px (REPORT.md)"
+  },
+  {
+   "card": "Rim | houseboat",
+   "point": "Head | canoe",
+   "class": "C",
+   "reason": "clearance only, pixels clear, gap 1.2 px while moving (REPORT.md)"
+  },
+  {
+   "card": "Rim | hovercraft",
+   "point": "Map pin | yacht",
+   "class": "C",
+   "reason": "clearance only, pixels clear, gap 1.2 px while moving (REPORT.md)"
+  },
+  {
+   "card": "Rim | hovercraft",
+   "point": "Head | trireme",
+   "class": "C",
+   "reason": "clearance only, pixels clear, gap 0.7 px while moving (REPORT.md)"
+  },
+  {
+   "card": "Rim | speedboat",
+   "point": "Head | kayak",
+   "class": "C",
+   "reason": "clearance only, pixels clear, gap 5.6 px while moving (REPORT.md)"
+  },
+  {
+   "card": "Rim | speedboat",
+   "point": "Head | houseboat",
+   "class": "C",
+   "reason": "clearance only, pixels clear, gap 7.4 px while moving (REPORT.md)"
+  }
+ ]
+}

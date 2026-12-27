@@ -1,0 +1,7 @@
+G0 PASS provenance: depsgraph, nothing unevaluated, 653 frames x 1651 keys
+G8 PASS Origin grid | Grid • size and history upright on 623 drawn frames: worst signed axis error 0.0000 deg (limit 0.1), min det 1.000, worst XY scale ratio 1.0000
+G9 PASS hub [0.1, -0.58, 0.1442]; judged grid origin 623 f, galleon tail 623 f, yacht tail 623 f, runabout tail 623 f, canoe tail 623 f, kayak tail 623 f, coracle tail 623 f, longship tail 623 f, trireme tail 623 f, carrack tail 623 f, hovercraft tail 623 f, houseboat tail 623 f, speedboat tail 623 f; all within 0.0001 u
+G10 PASS grid present while subject f3462-4084 (window f104-4084 from spec appear 98 + alpha rise 6, leave 4108 - exit 24): alpha>=0.9 scale>=0.8488; every frame
+G11 PASS card clearance: 12 covers x 24 points, 276 pairs judged; clear
+FONT PASS desk words omitted by spec; dump carries no desk-word objects, no desk_words library
+OVERALL PASS

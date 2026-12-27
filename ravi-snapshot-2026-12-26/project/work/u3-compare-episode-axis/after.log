@@ -1,0 +1,6 @@
+honest rc 0 PASS fails 0 [] 
+episode-correct rc 0 PASS fails 0 [] 
+frozen rc 1 FAIL fails 20 ['boat-shaft-geometry:boat', 'head-geometry:boat'] [3300, 'Shaft | speedboat', 'boat-shaft-geometry', "boat shaft geometry {'shaft_axis': 0.3079292804552999}"]
+detached-head rc 1 FAIL fails 10 ['head-geometry:boat'] [3300, 'Arrowhead.013', 'head-geometry', "boat head geometry {'base_at_shaft_end': 0.04999997894031921}"]
+ref-axis-zero rc 1 FAIL fails 20 ['boat-shaft-geometry:boat', 'head-geometry:boat'] [3300, 'Shaft | speedboat', 'boat-shaft-geometry', "boat shaft geometry {'shaft_axis': inf, 'drawn_fraction_vs_v6': 0.7090000001234935}"]
+probe after ALL PASS

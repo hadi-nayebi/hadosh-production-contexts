@@ -1,0 +1,6 @@
+$ python3 work/u3-card-clearance-c5c6/probe.py c06
+REFUSED by name: chunk c06 GEN dump absent: /home/hatch/workspace/projects/section-zero-blender/unit3-build/dump-gen-c06 does not exist; card clearance NOT proven for c06
+rc=2
+$ python3 unit3-build/gate_u3_gen.py --dump-dir unit3-build/dump-gen-c06 --range 3462-4084 --blend unit3-build/Picture-03-GEN-c06.blend --blend unit3-build/assets/u3_props.blend
+cannot judge: [Errno 2] No such file or directory: 'unit3-build/dump-gen-c06/gen.json'
+rc=2
