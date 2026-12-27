@@ -1,0 +1,5 @@
+- start: read BRIEF, W5 apply/report, inventory U4-28; dumped photo keys (B040 684-705, Flash 698-711, blades 700-709 peak704, Photograph 710-722/783-795, capture_frame 700)
+- decision: entrance/photo-moment keys +7 (Flash off 711->718 on "keep", blades closed 704->711, capture 700->707); Photograph OFF end stays 795 as W5, exit start 783->781 = 14f span (orig span measured 12f, inventory said 11f); render range 684-800 stays valid
+- apply.py written and run on Picture-04-C4.blend: delta 7, flash off 718, capture_frame 707
+- verify: before/after dump 1658 curves, 15 changed all on 5 photo objects, none added/removed; curve_scans 680-810 before+after: 0 blinks/eff_blinks/overshoot/exit_drift; static 700 vs 707: 0 non-photo channels differ, 0 keys in (700,707]; packed sha unchanged and matches; idempotent rerun delta 0, curves identical
+- deliverables written (apply.py, dump.py, touches.json, times.json, report.md, checkpoint.md); no render, -t 1 only

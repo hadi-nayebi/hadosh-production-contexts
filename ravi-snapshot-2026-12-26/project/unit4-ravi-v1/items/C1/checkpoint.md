@@ -1,0 +1,8 @@
+- start: read BRIEF.md, inventory rows U4-04/U4-25, kit exits/motion
+- inspect: 10 tray tags shrink (cutter has no tray presence, joins return group 609 => 11 grow); Word scale CONSTANT parking F21, return scale 0.774; children+Clear-plate copies carry color-alpha fade + hide keys; fine leaders are Filament+Clear copy under B039 empty at filament base end
+- inspect: all 90 dissolve actors / all compositor Mix spans in Unit 4 belong to C1 (incl. carrack tray Leader thread, the only tray leader); fast renderer uses originals (color alpha/hide/scale), Clear copies are background
+- design: Word scale shrink F3-16 to 1e-5, grow 3% dot->0.774 over group start..+14, leader empty scale 0.03->1 draw-on, delete alpha fades, matching hide keys on originals+Clear copies, delete dissolves props + compositor Mix keys (factor 0)
+- apply.py written; first runs caught removed-curve read + float32 assert tolerances, fixed
+- apply.py run on fresh Picture-04-C1.blend: OK, 295 curves changed, 0 outside touches, asserts pass (monotonic shrink/grow/draw, no overshoot, parked/past-end, location still)
+- verify: idempotent re-run = 0 changed curves; curve_scans F1-40 blinks 0/overshoot 0/drift 30->0; F550-640 blinks 4=4 overshoot 24=24 none on C1 objects
+- deliverables written: apply.py, touches.json, report.md, times.json, checkpoint.md (+ logs/scans)

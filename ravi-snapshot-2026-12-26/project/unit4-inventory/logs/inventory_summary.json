@@ -1,0 +1,226 @@
+{
+ "rows": 53,
+ "verdicts": {
+  "Keep": 25,
+  "Keep but adjust": 28
+ },
+ "cats": {
+  "Camera": 2,
+  "Labels": 6,
+  "Audio": 2,
+  "Number": 5,
+  "Axis": 1,
+  "Environment": 1,
+  "Unit 3 props": 1,
+  "Grid": 1,
+  "Motion": 4,
+  "Accent": 5,
+  "Pause": 9,
+  "Clean-up": 4,
+  "Arrows": 1,
+  "Lines": 1,
+  "Photo": 1,
+  "Highlight": 4,
+  "Model": 4,
+  "CRT": 1
+ },
+ "overnight": {
+  "Hadi's call": 2,
+  "Apply overnight": 27
+ },
+ "score": 92,
+ "blink_hits": 0,
+ "overshoot_real": 0,
+ "exit_drift_real": 0,
+ "scan_validation": {
+  "u2v1_blink": "B013 | Card canoe",
+  "u2v1_drift": "B019 | Brass reader x 1.349->1.518 F2411-2421"
+ },
+ "pauses": [
+  [
+   "B036",
+   "tray.",
+   "0:03.07",
+   "4:38.03",
+   "idea shift (grid builds)",
+   "1.75",
+   "1.1-1.50",
+   "LONG",
+   "keep: the speed grid builds in it (no still frames)"
+  ],
+  [
+   "B037",
+   "below.",
+   "0:10.47",
+   "4:45.43",
+   "sentence",
+   "0.48",
+   "0.7-0.95",
+   "SHORT",
+   "hold +10 f (still 303-321)"
+  ],
+  [
+   "B038",
+   "history.",
+   "0:16.73",
+   "4:51.70",
+   "idea shift (question next)",
+   "0.82",
+   "1.1-1.50",
+   "SHORT",
+   "keep: arrows move through it (no still frames)"
+  ],
+  [
+   "B039",
+   "speed?",
+   "0:21.17",
+   "4:56.13",
+   "rhetorical question",
+   "2.49",
+   "1.5-1.70",
+   "LONG",
+   "trim -27 f (still 640-685)"
+  ],
+  [
+   "B040",
+   "too.",
+   "0:25.33",
+   "5:00.30",
+   "idea shift (question next)",
+   "0.63",
+   "0.8-1.50",
+   "SHORT",
+   "hold +8 f (still 754-780)"
+  ],
+  [
+   "B041",
+   "way?",
+   "0:28.57",
+   "5:03.53",
+   "rhetorical question",
+   "1.53",
+   "1.5-1.70",
+   "OK",
+   "keep"
+  ],
+  [
+   "B042",
+   "cutter.",
+   "0:31.80",
+   "5:06.77",
+   "sentence",
+   "0.97",
+   "0.7-0.95",
+   "OK",
+   "keep"
+  ],
+  [
+   "B043",
+   "speed.",
+   "0:38.40",
+   "5:13.37",
+   "sentence (turn: \"But\")",
+   "0.50",
+   "0.7-0.95",
+   "SHORT",
+   "hold +9 f (still 1150-1168)"
+  ],
+  [
+   "B044",
+   "up?",
+   "0:42.37",
+   "5:17.33",
+   "rhetorical question",
+   "2.15",
+   "1.5-1.70",
+   "LONG",
+   "trim -9 f (still 1273-1281) and pull F1280-1348 keys 8 f earlier"
+  ],
+  [
+   "B045",
+   "changes.",
+   "0:49.97",
+   "5:24.93",
+   "idea shift",
+   "0.53",
+   "1.1-1.50",
+   "SHORT",
+   "hold +17 f (still 1513-1519)"
+  ],
+  [
+   "B046",
+   "number.",
+   "0:53.67",
+   "5:28.63",
+   "sentence",
+   "0.81",
+   "0.7-0.95",
+   "OK",
+   "keep"
+  ],
+  [
+   "B047",
+   "three.",
+   "0:59.23",
+   "5:34.20",
+   "section shift (into the computer)",
+   "0.55",
+   "1.1-1.50",
+   "SHORT",
+   "hold +20 f (still 1783-1788)"
+  ]
+ ],
+ "net_frames": 20,
+ "changes": [
+  [
+   "C1",
+   "Ten tray names: kit 14-f shrink out (F3-16) and grow back from a 3 % dot at their tips in the same four groups (F564-623); leaders draw on with them.",
+   "F3-21, 563-623 (camera moves F1-97: Cycles-speed frames)",
+   80
+  ],
+  [
+   "C2",
+   "Readout: third slot widens and \"0\" grows in place on \"number,\" (F29); digits \"3\" and \"4\" grow in place without overshoot, landing on \"above\" (F239) and the top of the rise (F368).",
+   "F8-35, 234-247, 361-375",
+   55
+  ],
+  [
+   "C3",
+   "Exit lengths to kit 14 f: axis tags/ink, leaders, compass cap, clean-up F466-533, projections, cutter, underlines, corner marks, the 32-34-f grid exits (end on \"three.\").",
+   "F20-47, 75-92, 466-533, 561-628, 1280-1301, 1380-1515, 1710-1783",
+   300
+  ],
+  [
+   "C4",
+   "Photo moment on \"keep\": all photo keys +7 f, re-run exposure.py/verify_print.py, photo exit 14 f.",
+   "F684-800",
+   120
+  ],
+  [
+   "C5",
+   "Shutter: swap in the clean Unit 4 music (no shutter, same track, one untouched run) and add the shutter as its own sound on the new flash (~F718). Needs clean-music FOUND.md; otherwise ask Hadi.",
+   "audio only",
+   0
+  ],
+  [
+   "C6",
+   "Glow-up-and-back (~12 f) on the houseboat and cutter arrows on \"close\" (F1067), Units 1-2 glow mechanism.",
+   "F1060-1075",
+   16
+  ],
+  [
+   "C7",
+   "Register highlights land on \"size\" (F1374), \"history\" (F1426), \"speed\" (F1480); houseboat lift starts on \"Lift\" (F1454).",
+   "F1324-1515",
+   190
+  ],
+  [
+   "C8",
+   "Pauses: holds +10, +8, +9, +17, +20; trims -27 and -17 (incl. an 8-f key pull at F1280-1348); net +20 f.",
+   "still frames (+ F1280-1348)",
+   70
+  ]
+ ],
+ "render_frames": 831,
+ "shutter_local_frame": 642
+}

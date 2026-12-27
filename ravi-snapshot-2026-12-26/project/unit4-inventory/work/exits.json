@@ -1,0 +1,1866 @@
+[
+ {
+  "obj": "B040 | Photograph",
+  "kind": "entry",
+  "start": 711,
+  "end": 722,
+  "frames": 11,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B040 | Photograph",
+  "kind": "exit",
+  "start": 783,
+  "end": 794,
+  "frames": 11,
+  "peak": 1.0
+ },
+ {
+  "obj": "Grid \u2022 size and history",
+  "kind": "exit",
+  "start": 88,
+  "end": 94,
+  "frames": 6,
+  "peak": 1.0
+ },
+ {
+  "obj": "Tag | SIZE",
+  "kind": "exit",
+  "start": 22,
+  "end": 36,
+  "frames": 14,
+  "peak": 1.0
+ },
+ {
+  "obj": "Ink | smaller",
+  "kind": "exit",
+  "start": 20,
+  "end": 32,
+  "frames": 12,
+  "peak": 0.1415
+ },
+ {
+  "obj": "Tag | EARLIER",
+  "kind": "exit",
+  "start": 22,
+  "end": 36,
+  "frames": 14,
+  "peak": 1.0
+ },
+ {
+  "obj": "Tag | RECENT",
+  "kind": "exit",
+  "start": 22,
+  "end": 36,
+  "frames": 14,
+  "peak": 1.0
+ },
+ {
+  "obj": "B027 | Compass cap",
+  "kind": "exit",
+  "start": 75,
+  "end": 91,
+  "frames": 16,
+  "peak": 1.0
+ },
+ {
+  "obj": "Word | galleon",
+  "kind": "exit",
+  "start": 20,
+  "end": 21,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "Word | galleon",
+  "kind": "entry",
+  "start": 593,
+  "end": 594,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Word | yacht",
+  "kind": "exit",
+  "start": 20,
+  "end": 21,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "Word | yacht",
+  "kind": "entry",
+  "start": 593,
+  "end": 594,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Word | runabout",
+  "kind": "exit",
+  "start": 20,
+  "end": 21,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "Word | runabout",
+  "kind": "entry",
+  "start": 563,
+  "end": 564,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Word | canoe",
+  "kind": "exit",
+  "start": 20,
+  "end": 21,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "Word | canoe",
+  "kind": "entry",
+  "start": 563,
+  "end": 564,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Word | kayak",
+  "kind": "exit",
+  "start": 20,
+  "end": 21,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "Word | kayak",
+  "kind": "entry",
+  "start": 578,
+  "end": 579,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Word | coracle",
+  "kind": "exit",
+  "start": 20,
+  "end": 21,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "Word | coracle",
+  "kind": "entry",
+  "start": 563,
+  "end": 564,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Word | longship",
+  "kind": "exit",
+  "start": 20,
+  "end": 21,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "Word | longship",
+  "kind": "entry",
+  "start": 578,
+  "end": 579,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Word | trireme",
+  "kind": "exit",
+  "start": 20,
+  "end": 21,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "Word | trireme",
+  "kind": "entry",
+  "start": 608,
+  "end": 609,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Word | carrack",
+  "kind": "exit",
+  "start": 20,
+  "end": 21,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "Word | carrack",
+  "kind": "entry",
+  "start": 578,
+  "end": 579,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Word | hovercraft",
+  "kind": "exit",
+  "start": 20,
+  "end": 21,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "Word | hovercraft",
+  "kind": "entry",
+  "start": 593,
+  "end": 594,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Leader | houseboat",
+  "kind": "exit",
+  "start": 23,
+  "end": 45,
+  "frames": 22,
+  "peak": 1.0
+ },
+ {
+  "obj": "B035 | Tether",
+  "kind": "exit",
+  "start": 23,
+  "end": 45,
+  "frames": 22,
+  "peak": 0.0678
+ },
+ {
+  "obj": "B035 | Speedboat coordinates",
+  "kind": "exit",
+  "start": 8,
+  "end": 9,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to size",
+  "kind": "entry",
+  "start": 79,
+  "end": 106,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to size",
+  "kind": "exit",
+  "start": 1781,
+  "end": 1782,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to size.001",
+  "kind": "entry",
+  "start": 79,
+  "end": 106,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to size.001",
+  "kind": "exit",
+  "start": 1781,
+  "end": 1782,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to size.002",
+  "kind": "entry",
+  "start": 82,
+  "end": 109,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to size.002",
+  "kind": "exit",
+  "start": 1781,
+  "end": 1782,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to size.003",
+  "kind": "entry",
+  "start": 82,
+  "end": 109,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to size.003",
+  "kind": "exit",
+  "start": 1781,
+  "end": 1782,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to size.004",
+  "kind": "entry",
+  "start": 84,
+  "end": 111,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to size.004",
+  "kind": "exit",
+  "start": 1781,
+  "end": 1782,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to size.005",
+  "kind": "entry",
+  "start": 84,
+  "end": 111,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to size.005",
+  "kind": "exit",
+  "start": 1781,
+  "end": 1782,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to size.006",
+  "kind": "entry",
+  "start": 86,
+  "end": 113,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to size.006",
+  "kind": "exit",
+  "start": 1781,
+  "end": 1782,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to size.007",
+  "kind": "entry",
+  "start": 86,
+  "end": 113,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to size.007",
+  "kind": "exit",
+  "start": 1781,
+  "end": 1782,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to size.008",
+  "kind": "entry",
+  "start": 89,
+  "end": 116,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to size.008",
+  "kind": "exit",
+  "start": 1781,
+  "end": 1782,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to size.009",
+  "kind": "entry",
+  "start": 89,
+  "end": 116,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to size.009",
+  "kind": "exit",
+  "start": 1781,
+  "end": 1782,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to size.010",
+  "kind": "entry",
+  "start": 91,
+  "end": 118,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to size.010",
+  "kind": "exit",
+  "start": 1781,
+  "end": 1782,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to size.011",
+  "kind": "entry",
+  "start": 91,
+  "end": 118,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to size.011",
+  "kind": "exit",
+  "start": 1781,
+  "end": 1782,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to size.012",
+  "kind": "entry",
+  "start": 93,
+  "end": 120,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to size.012",
+  "kind": "exit",
+  "start": 1781,
+  "end": 1782,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to size.013",
+  "kind": "entry",
+  "start": 93,
+  "end": 120,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to size.013",
+  "kind": "exit",
+  "start": 1781,
+  "end": 1782,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history",
+  "kind": "entry",
+  "start": 79,
+  "end": 106,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history",
+  "kind": "exit",
+  "start": 1744,
+  "end": 1778,
+  "frames": 34,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.001",
+  "kind": "entry",
+  "start": 79,
+  "end": 106,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.001",
+  "kind": "exit",
+  "start": 1744,
+  "end": 1778,
+  "frames": 34,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.002",
+  "kind": "entry",
+  "start": 81,
+  "end": 108,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.002",
+  "kind": "exit",
+  "start": 1744,
+  "end": 1778,
+  "frames": 34,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.003",
+  "kind": "entry",
+  "start": 81,
+  "end": 108,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.003",
+  "kind": "exit",
+  "start": 1744,
+  "end": 1778,
+  "frames": 34,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.004",
+  "kind": "entry",
+  "start": 84,
+  "end": 111,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.004",
+  "kind": "exit",
+  "start": 1744,
+  "end": 1778,
+  "frames": 34,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.005",
+  "kind": "entry",
+  "start": 84,
+  "end": 111,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.005",
+  "kind": "exit",
+  "start": 1744,
+  "end": 1778,
+  "frames": 34,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.006",
+  "kind": "entry",
+  "start": 86,
+  "end": 113,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.006",
+  "kind": "exit",
+  "start": 1744,
+  "end": 1778,
+  "frames": 34,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.007",
+  "kind": "entry",
+  "start": 86,
+  "end": 113,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.007",
+  "kind": "exit",
+  "start": 1744,
+  "end": 1778,
+  "frames": 34,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.008",
+  "kind": "entry",
+  "start": 88,
+  "end": 115,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.008",
+  "kind": "exit",
+  "start": 1744,
+  "end": 1778,
+  "frames": 34,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.009",
+  "kind": "entry",
+  "start": 88,
+  "end": 115,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.009",
+  "kind": "exit",
+  "start": 1744,
+  "end": 1778,
+  "frames": 34,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.010",
+  "kind": "entry",
+  "start": 90,
+  "end": 117,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.010",
+  "kind": "exit",
+  "start": 1744,
+  "end": 1778,
+  "frames": 34,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.011",
+  "kind": "entry",
+  "start": 90,
+  "end": 117,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.011",
+  "kind": "exit",
+  "start": 1744,
+  "end": 1778,
+  "frames": 34,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.012",
+  "kind": "entry",
+  "start": 93,
+  "end": 120,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.012",
+  "kind": "exit",
+  "start": 1744,
+  "end": 1778,
+  "frames": 34,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.013",
+  "kind": "entry",
+  "start": 93,
+  "end": 120,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.013",
+  "kind": "exit",
+  "start": 1744,
+  "end": 1778,
+  "frames": 34,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.014",
+  "kind": "entry",
+  "start": 95,
+  "end": 122,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.014",
+  "kind": "exit",
+  "start": 1744,
+  "end": 1778,
+  "frames": 34,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.015",
+  "kind": "entry",
+  "start": 95,
+  "end": 122,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.015",
+  "kind": "exit",
+  "start": 1744,
+  "end": 1778,
+  "frames": 34,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.016",
+  "kind": "entry",
+  "start": 97,
+  "end": 124,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.016",
+  "kind": "exit",
+  "start": 1744,
+  "end": 1778,
+  "frames": 34,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.017",
+  "kind": "entry",
+  "start": 97,
+  "end": 124,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.017",
+  "kind": "exit",
+  "start": 1744,
+  "end": 1778,
+  "frames": 34,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.018",
+  "kind": "entry",
+  "start": 99,
+  "end": 126,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.018",
+  "kind": "exit",
+  "start": 1744,
+  "end": 1778,
+  "frames": 34,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.019",
+  "kind": "entry",
+  "start": 99,
+  "end": 126,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.019",
+  "kind": "exit",
+  "start": 1744,
+  "end": 1778,
+  "frames": 34,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.020",
+  "kind": "entry",
+  "start": 102,
+  "end": 129,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.020",
+  "kind": "exit",
+  "start": 1744,
+  "end": 1778,
+  "frames": 34,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.021",
+  "kind": "entry",
+  "start": 102,
+  "end": 129,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Parallel to history.021",
+  "kind": "exit",
+  "start": 1744,
+  "end": 1778,
+  "frames": 34,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Fulcrum",
+  "kind": "entry",
+  "start": 79,
+  "end": 93,
+  "frames": 14,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Fulcrum",
+  "kind": "exit",
+  "start": 1760,
+  "end": 1782,
+  "frames": 22,
+  "peak": 1.0
+ },
+ {
+  "obj": "B036 | Speed axis",
+  "kind": "entry",
+  "start": 57,
+  "end": 58,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B036 | Speed axis",
+  "kind": "exit",
+  "start": 1324,
+  "end": 1335,
+  "frames": 11,
+  "peak": 1.0
+ },
+ {
+  "obj": "Arrowhead",
+  "kind": "entry",
+  "start": 57,
+  "end": 58,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Arrowhead",
+  "kind": "exit",
+  "start": 479,
+  "end": 504,
+  "frames": 25,
+  "peak": 1.0
+ },
+ {
+  "obj": "B036 | Speed heading",
+  "kind": "entry",
+  "start": 84,
+  "end": 97,
+  "frames": 13,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B036 | Speed heading",
+  "kind": "exit",
+  "start": 491,
+  "end": 504,
+  "frames": 13,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Size",
+  "kind": "entry",
+  "start": 78,
+  "end": 114,
+  "frames": 36,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Size",
+  "kind": "exit",
+  "start": 1745,
+  "end": 1779,
+  "frames": 34,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | History",
+  "kind": "entry",
+  "start": 78,
+  "end": 114,
+  "frames": 36,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | History",
+  "kind": "exit",
+  "start": 1745,
+  "end": 1777,
+  "frames": 32,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Radial light",
+  "kind": "entry",
+  "start": 156,
+  "end": 207,
+  "frames": 51,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Radial light",
+  "kind": "exit",
+  "start": 207,
+  "end": 208,
+  "frames": 1,
+  "peak": 2.05
+ },
+ {
+  "obj": "B037 | Radial light edge",
+  "kind": "entry",
+  "start": 156,
+  "end": 207,
+  "frames": 51,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Radial light edge",
+  "kind": "exit",
+  "start": 207,
+  "end": 208,
+  "frames": 1,
+  "peak": 2.05
+ },
+ {
+  "obj": "B037 | Radial light.001",
+  "kind": "entry",
+  "start": 455,
+  "end": 505,
+  "frames": 50,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Radial light.001",
+  "kind": "exit",
+  "start": 505,
+  "end": 506,
+  "frames": 1,
+  "peak": 2.05
+ },
+ {
+  "obj": "B037 | Radial light edge.001",
+  "kind": "entry",
+  "start": 455,
+  "end": 505,
+  "frames": 50,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Radial light edge.001",
+  "kind": "exit",
+  "start": 505,
+  "end": 506,
+  "frames": 1,
+  "peak": 2.05
+ },
+ {
+  "obj": "B047 | Right angle",
+  "kind": "entry",
+  "start": 172,
+  "end": 184,
+  "frames": 12,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B047 | Right angle",
+  "kind": "exit",
+  "start": 210,
+  "end": 221,
+  "frames": 11,
+  "peak": 1.0
+ },
+ {
+  "obj": "B047 | Right angle.001",
+  "kind": "entry",
+  "start": 1714,
+  "end": 1726,
+  "frames": 12,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B047 | Right angle.001",
+  "kind": "exit",
+  "start": 1770,
+  "end": 1781,
+  "frames": 11,
+  "peak": 1.0
+ },
+ {
+  "obj": "B047 | Corner extension",
+  "kind": "entry",
+  "start": 1711,
+  "end": 1724,
+  "frames": 13,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B047 | Corner extension",
+  "kind": "exit",
+  "start": 1771,
+  "end": 1782,
+  "frames": 11,
+  "peak": 1.0
+ },
+ {
+  "obj": "B045 | size",
+  "kind": "entry",
+  "start": 1338,
+  "end": 1354,
+  "frames": 16,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B045 | size",
+  "kind": "exit",
+  "start": 1386,
+  "end": 1398,
+  "frames": 12,
+  "peak": 1.0
+ },
+ {
+  "obj": "B045 | history",
+  "kind": "entry",
+  "start": 1403,
+  "end": 1419,
+  "frames": 16,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B045 | history",
+  "kind": "exit",
+  "start": 1437,
+  "end": 1449,
+  "frames": 12,
+  "peak": 1.0
+ },
+ {
+  "obj": "B045 | speed",
+  "kind": "entry",
+  "start": 1455,
+  "end": 1471,
+  "frames": 16,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B045 | speed",
+  "kind": "exit",
+  "start": 1502,
+  "end": 1514,
+  "frames": 12,
+  "peak": 1.0
+ },
+ {
+  "obj": "B039 | Vertical projection galleon",
+  "kind": "entry",
+  "start": 564,
+  "end": 572,
+  "frames": 8,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B039 | Vertical projection galleon",
+  "kind": "exit",
+  "start": 591,
+  "end": 606,
+  "frames": 15,
+  "peak": 1.0
+ },
+ {
+  "obj": "B039 | Vertical projection yacht",
+  "kind": "entry",
+  "start": 569,
+  "end": 577,
+  "frames": 8,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B039 | Vertical projection yacht",
+  "kind": "exit",
+  "start": 596,
+  "end": 611,
+  "frames": 15,
+  "peak": 1.0
+ },
+ {
+  "obj": "B039 | Vertical projection runabout",
+  "kind": "entry",
+  "start": 534,
+  "end": 542,
+  "frames": 8,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B039 | Vertical projection runabout",
+  "kind": "exit",
+  "start": 561,
+  "end": 576,
+  "frames": 15,
+  "peak": 1.0
+ },
+ {
+  "obj": "B039 | Vertical projection canoe",
+  "kind": "entry",
+  "start": 544,
+  "end": 552,
+  "frames": 8,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B039 | Vertical projection canoe",
+  "kind": "exit",
+  "start": 571,
+  "end": 586,
+  "frames": 15,
+  "peak": 1.0
+ },
+ {
+  "obj": "B039 | Vertical projection kayak",
+  "kind": "entry",
+  "start": 549,
+  "end": 557,
+  "frames": 8,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B039 | Vertical projection kayak",
+  "kind": "exit",
+  "start": 576,
+  "end": 591,
+  "frames": 15,
+  "peak": 1.0
+ },
+ {
+  "obj": "B039 | Fine leader speedboat",
+  "kind": "entry",
+  "start": 598,
+  "end": 609,
+  "frames": 11,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B039 | Fine leader houseboat",
+  "kind": "entry",
+  "start": 598,
+  "end": 609,
+  "frames": 11,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B039 | Vertical projection coracle",
+  "kind": "entry",
+  "start": 539,
+  "end": 547,
+  "frames": 8,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B039 | Vertical projection coracle",
+  "kind": "exit",
+  "start": 566,
+  "end": 581,
+  "frames": 15,
+  "peak": 1.0
+ },
+ {
+  "obj": "B039 | Vertical projection longship",
+  "kind": "entry",
+  "start": 554,
+  "end": 562,
+  "frames": 8,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B039 | Vertical projection longship",
+  "kind": "exit",
+  "start": 581,
+  "end": 596,
+  "frames": 15,
+  "peak": 1.0
+ },
+ {
+  "obj": "B039 | Vertical projection trireme",
+  "kind": "entry",
+  "start": 579,
+  "end": 587,
+  "frames": 8,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B039 | Vertical projection trireme",
+  "kind": "exit",
+  "start": 606,
+  "end": 621,
+  "frames": 15,
+  "peak": 1.0
+ },
+ {
+  "obj": "B039 | Vertical projection carrack",
+  "kind": "entry",
+  "start": 559,
+  "end": 567,
+  "frames": 8,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B039 | Vertical projection carrack",
+  "kind": "exit",
+  "start": 586,
+  "end": 601,
+  "frames": 15,
+  "peak": 1.0
+ },
+ {
+  "obj": "B039 | Vertical projection hovercraft",
+  "kind": "entry",
+  "start": 574,
+  "end": 582,
+  "frames": 8,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B039 | Vertical projection hovercraft",
+  "kind": "exit",
+  "start": 601,
+  "end": 616,
+  "frames": 15,
+  "peak": 1.0
+ },
+ {
+  "obj": "Vector | cutter",
+  "kind": "entry",
+  "start": 557,
+  "end": 580,
+  "frames": 23,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Length | cutter",
+  "kind": "entry",
+  "start": 557,
+  "end": 612,
+  "frames": 55,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Head | cutter",
+  "kind": "entry",
+  "start": 557,
+  "end": 580,
+  "frames": 23,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Map pin | cutter",
+  "kind": "entry",
+  "start": 579,
+  "end": 586,
+  "frames": 7,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Word | cutter",
+  "kind": "entry",
+  "start": 608,
+  "end": 609,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B039 | Vertical projection cutter",
+  "kind": "entry",
+  "start": 584,
+  "end": 592,
+  "frames": 8,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B039 | Vertical projection cutter",
+  "kind": "exit",
+  "start": 611,
+  "end": 626,
+  "frames": 15,
+  "peak": 1.0
+ },
+ {
+  "obj": "B036 | Speedboat coordinates",
+  "kind": "entry",
+  "start": 8,
+  "end": 9,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B036 | Speedboat coordinates",
+  "kind": "exit",
+  "start": 502,
+  "end": 517,
+  "frames": 15,
+  "peak": 1.1
+ },
+ {
+  "obj": "Coordinates | ink.001",
+  "kind": "entry",
+  "start": 8,
+  "end": 9,
+  "frames": 1,
+  "overshoot": 1.025
+ },
+ {
+  "obj": "Coordinates | ink.001",
+  "kind": "exit",
+  "start": 502,
+  "end": 517,
+  "frames": 15,
+  "peak": 1.5554
+ },
+ {
+  "obj": "Third slot | ,",
+  "kind": "entry",
+  "start": 27,
+  "end": 58,
+  "frames": 31,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Third slot | ,",
+  "kind": "exit",
+  "start": 502,
+  "end": 517,
+  "frames": 15,
+  "peak": 1.1
+ },
+ {
+  "obj": "Third slot | 0",
+  "kind": "entry",
+  "start": 31,
+  "end": 58,
+  "frames": 27,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Third slot | 0",
+  "kind": "exit",
+  "start": 234,
+  "end": 235,
+  "frames": 1,
+  "peak": 1.375
+ },
+ {
+  "obj": "Third slot | 3",
+  "kind": "entry",
+  "start": 234,
+  "end": 241,
+  "frames": 7,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Third slot | 3",
+  "kind": "exit",
+  "start": 361,
+  "end": 362,
+  "frames": 1,
+  "peak": 1.265
+ },
+ {
+  "obj": "Third slot | 4",
+  "kind": "entry",
+  "start": 361,
+  "end": 368,
+  "frames": 7,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Third slot | 4",
+  "kind": "exit",
+  "start": 502,
+  "end": 517,
+  "frames": 15,
+  "peak": 1.375
+ },
+ {
+  "obj": "B037 | Lift speedboat",
+  "kind": "entry",
+  "start": 207,
+  "end": 223,
+  "frames": 16,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Lift speedboat",
+  "kind": "exit",
+  "start": 502,
+  "end": 517,
+  "frames": 15,
+  "peak": 1.0
+ },
+ {
+  "obj": "B037 | Lift houseboat",
+  "kind": "entry",
+  "start": 270,
+  "end": 286,
+  "frames": 16,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B037 | Lift houseboat",
+  "kind": "exit",
+  "start": 502,
+  "end": 517,
+  "frames": 15,
+  "peak": 1.0
+ },
+ {
+  "obj": "B038 | Size and history stay fixed",
+  "kind": "entry",
+  "start": 98,
+  "end": 114,
+  "frames": 16,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B038 | Size and history stay fixed",
+  "kind": "exit",
+  "start": 500,
+  "end": 516,
+  "frames": 16,
+  "peak": 1.54
+ },
+ {
+  "obj": "B038 | Plumb line",
+  "kind": "entry",
+  "start": 127,
+  "end": 128,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B038 | Plumb line",
+  "kind": "exit",
+  "start": 502,
+  "end": 517,
+  "frames": 15,
+  "peak": 1.0
+ },
+ {
+  "obj": "B043 | Patrol course",
+  "kind": "entry",
+  "start": 985,
+  "end": 995,
+  "frames": 10,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B043 | Patrol course",
+  "kind": "exit",
+  "start": 1281,
+  "end": 1300,
+  "frames": 19,
+  "peak": 1.0
+ },
+ {
+  "obj": "Patrol | Wake",
+  "kind": "entry",
+  "start": 993,
+  "end": 1003,
+  "frames": 10,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Patrol | Wake",
+  "kind": "exit",
+  "start": 1024,
+  "end": 1035,
+  "frames": 11,
+  "peak": 1.0
+ },
+ {
+  "obj": "B044 | Home",
+  "kind": "entry",
+  "start": 1170,
+  "end": 1182,
+  "frames": 12,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B044 | Home",
+  "kind": "exit",
+  "start": 1768,
+  "end": 1782,
+  "frames": 14,
+  "peak": 1.0
+ },
+ {
+  "obj": "Home | Cabin window",
+  "kind": "entry",
+  "start": 1206,
+  "end": 1215,
+  "frames": 9,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Home | Cabin window",
+  "kind": "exit",
+  "start": 1768,
+  "end": 1782,
+  "frames": 14,
+  "peak": 0.463
+ },
+ {
+  "obj": "Home | Cabin window.001",
+  "kind": "entry",
+  "start": 1209,
+  "end": 1218,
+  "frames": 9,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Home | Cabin window.001",
+  "kind": "exit",
+  "start": 1768,
+  "end": 1782,
+  "frames": 14,
+  "peak": 0.463
+ },
+ {
+  "obj": "Function | Home",
+  "kind": "entry",
+  "start": 1177,
+  "end": 1190,
+  "frames": 13,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Function | Home",
+  "kind": "exit",
+  "start": 1280,
+  "end": 1292,
+  "frames": 12,
+  "peak": 1.0
+ },
+ {
+  "obj": "Function | Patrol",
+  "kind": "entry",
+  "start": 1022,
+  "end": 1035,
+  "frames": 13,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Function | Patrol",
+  "kind": "exit",
+  "start": 1280,
+  "end": 1292,
+  "frames": 12,
+  "peak": 1.0
+ },
+ {
+  "obj": "Coordinate register",
+  "kind": "entry",
+  "start": 1316,
+  "end": 1334,
+  "frames": 18,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Coordinate register",
+  "kind": "exit",
+  "start": 1848,
+  "end": 1849,
+  "frames": 1,
+  "peak": 0.6529
+ },
+ {
+  "obj": "Coordinate ink",
+  "kind": "entry",
+  "start": 1316,
+  "end": 1334,
+  "frames": 18,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Coordinate ink",
+  "kind": "exit",
+  "start": 1848,
+  "end": 1849,
+  "frames": 1,
+  "peak": 0.7704
+ },
+ {
+  "obj": "B045 | SIZE",
+  "kind": "entry",
+  "start": 1340,
+  "end": 1348,
+  "frames": 8,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B045 | SIZE",
+  "kind": "exit",
+  "start": 1390,
+  "end": 1397,
+  "frames": 7,
+  "peak": 0.6529
+ },
+ {
+  "obj": "B045 | SIZE",
+  "kind": "entry",
+  "start": 1746,
+  "end": 1753,
+  "frames": 7,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B045 | SIZE",
+  "kind": "exit",
+  "start": 1848,
+  "end": 1849,
+  "frames": 1,
+  "peak": 0.6529
+ },
+ {
+  "obj": "B045 | HISTORY",
+  "kind": "entry",
+  "start": 1402,
+  "end": 1410,
+  "frames": 8,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B045 | HISTORY",
+  "kind": "exit",
+  "start": 1443,
+  "end": 1450,
+  "frames": 7,
+  "peak": 0.6529
+ },
+ {
+  "obj": "B045 | HISTORY",
+  "kind": "entry",
+  "start": 1752,
+  "end": 1759,
+  "frames": 7,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B045 | HISTORY",
+  "kind": "exit",
+  "start": 1848,
+  "end": 1849,
+  "frames": 1,
+  "peak": 0.6529
+ },
+ {
+  "obj": "B045 | SPEED",
+  "kind": "entry",
+  "start": 1454,
+  "end": 1462,
+  "frames": 8,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B045 | SPEED",
+  "kind": "exit",
+  "start": 1505,
+  "end": 1512,
+  "frames": 7,
+  "peak": 0.6529
+ },
+ {
+  "obj": "B045 | SPEED",
+  "kind": "entry",
+  "start": 1758,
+  "end": 1765,
+  "frames": 7,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B045 | SPEED",
+  "kind": "exit",
+  "start": 1848,
+  "end": 1849,
+  "frames": 1,
+  "peak": 0.6529
+ },
+ {
+  "obj": "B046 | A fourth value",
+  "kind": "entry",
+  "start": 1587,
+  "end": 1597,
+  "frames": 10,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B046 | A fourth value",
+  "kind": "exit",
+  "start": 1848,
+  "end": 1849,
+  "frames": 1,
+  "peak": 0.6529
+ },
+ {
+  "obj": "B045 | Shared corner",
+  "kind": "exit",
+  "start": 1768,
+  "end": 1782,
+  "frames": 14,
+  "peak": 1.0
+ },
+ {
+  "obj": "Corner | Copper rivet",
+  "kind": "entry",
+  "start": 1328,
+  "end": 1337,
+  "frames": 9,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Corner | Copper rivet",
+  "kind": "exit",
+  "start": 1768,
+  "end": 1782,
+  "frames": 14,
+  "peak": 1.0
+ },
+ {
+  "obj": "B045 | Size",
+  "kind": "entry",
+  "start": 1338,
+  "end": 1354,
+  "frames": 16,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B045 | Size",
+  "kind": "exit",
+  "start": 1768,
+  "end": 1782,
+  "frames": 14,
+  "peak": 1.0
+ },
+ {
+  "obj": "B045 | History",
+  "kind": "entry",
+  "start": 1404,
+  "end": 1420,
+  "frames": 16,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B045 | History",
+  "kind": "exit",
+  "start": 1768,
+  "end": 1782,
+  "frames": 14,
+  "peak": 1.0
+ },
+ {
+  "obj": "B045 | Speed",
+  "kind": "entry",
+  "start": 1454,
+  "end": 1470,
+  "frames": 16,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B045 | Speed",
+  "kind": "exit",
+  "start": 1768,
+  "end": 1782,
+  "frames": 14,
+  "peak": 1.0
+ },
+ {
+  "obj": "B046 | Right angle witness",
+  "kind": "entry",
+  "start": 1516,
+  "end": 1528,
+  "frames": 12,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B046 | Right angle witness",
+  "kind": "exit",
+  "start": 1768,
+  "end": 1782,
+  "frames": 14,
+  "peak": 1.27
+ },
+ {
+  "obj": "B047 | Trial direction",
+  "kind": "entry",
+  "start": 1637,
+  "end": 1651,
+  "frames": 14,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B047 | Trial direction",
+  "kind": "exit",
+  "start": 1736,
+  "end": 1746,
+  "frames": 10,
+  "peak": 1.0
+ },
+ {
+  "obj": "B040",
+  "kind": "entry",
+  "start": 685,
+  "end": 699,
+  "frames": 14,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "B040",
+  "kind": "exit",
+  "start": 704,
+  "end": 705,
+  "frames": 1,
+  "peak": 1.0
+ },
+ {
+  "obj": "Flash",
+  "kind": "entry",
+  "start": 698,
+  "end": 699,
+  "frames": 1,
+  "overshoot": 1.0
+ },
+ {
+  "obj": "Flash",
+  "kind": "exit",
+  "start": 710,
+  "end": 711,
+  "frames": 1,
+  "peak": 1.0
+ }
+]

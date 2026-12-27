@@ -1,0 +1,11 @@
+{"worker":"C6","row":"U4-33","change":"amber glow-up-and-back on houseboat+cutter arrows, peak on 'close' F1067, 12f envelope 1063->1067 peak->1069 hold->1075 off",
+ "objects":["Shaft | houseboat","Arrowhead.012","Shaft | cutter","Arrowhead.015"],
+ "objects_material_slot_changed":{"Shaft | houseboat":"Map | houseboat | line -> Map | houseboat | line | glow C6","Arrowhead.012":"Map | houseboat | line -> Map | houseboat | line | glow C6","Shaft | cutter":"Map | cutter | line -> Map | cutter | line | glow C6","Arrowhead.015":"Map | cutter | line -> Map | cutter | line | glow C6"},
+ "materials_created":["Map | houseboat | line | glow C6","Map | cutter | line | glow C6"],
+ "materials_read_only":["Map | houseboat | line","Map | cutter | line"],
+ "actions_created":["Shader NodetreeAction | houseboat glow C6","Shader NodetreeAction | cutter glow C6"],
+ "actions_modified":[],
+ "untouched_note":"pins/filaments/leader/drop objects keep original shared line materials; original actions unchanged; Body curves unchanged; only Bounce colour RGB keyed F1062-1076 in the two copied actions",
+ "effect_frames":[1064,1074],
+ "render_frames":[1060,1075],
+ "frame_numbering":"original Unit 4 local frames"}

@@ -1,0 +1,16 @@
+# Unit 4 · Ravi v1 — per-fix build workers (Hadi: each fix its own timed worker; render proof case-by-case)
+Coordinator job J2. NOT published. Estimate 45 min total, 2x per block.
+
+## Shared facts
+- Project copy: `~/workspace/projects/section-zero-blender/unit4-ravi-v1/work/project/` (copied from work/cut16; NEVER edit work/cut16 or locked units).
+- Source scene: `work/project/opening/Picture-04.blend` (1908 frames, 30 fps, Unit 4 "The third number"). NEVER save over it. Test on your own copy `work/project/opening/Picture-04-<Cn>.blend`.
+- Frame numbers = ORIGINAL Unit 4 local frames. Pauses (C8) applied at assembly by coordinator via frame remap; do NOT shift keys for pauses except C8's specified F1280-1348 key pull (that is part of C8, in original numbering — see C8 note).
+- Inventory (read your rows): `~/workspace/projects/section-zero-blender/unit4-inventory/unit4-inventory.md` + `unit4-rationale.csv`. Change list C1–C8 in that file.
+- Standards: `~/workspace/custom-skills/section_zero_standards/SKILL.md`, `section_zero_unit_upgrade/SKILL.md`, `worker_build/SKILL.md`, `~/SOUL.md` "Deciding like Hadi". Kit: `~/workspace/projects/section-zero-blender/kit/` — import, never copy (motion.py arc/grow/bounce, exits.py, timing.py, style.py).
+- Blender: `~/workspace/tools/blender-4.3.2/blender -b <blend> -t 1 -P script.py` for edits/code checks (research workers running; NO renders by item workers — coordinator does ONE shared batch render of union of changed frames, -t 2).
+- RENDERER MATERIAL CONTRACT (Unit 3 lesson): Unit 4 uses the fast tabletop renderer (`opening/film.py` + `opening/fast/`). It reads ONLY material nodes named `Glow`, `Body`, `Bounce`. An extra Emission node is INVISIBLE. For glow/colour effects key the existing Bounce/Body/Glow node inputs (Unit 3 v2 W2b/W3/W4b did this — read their apply.py in `unit3-ravi-v2/items/`). If a material is shared, copy material+action for your object only. First worker to find a method invisible/invalid: note it in your report immediately.
+- Deliver per fix: `items/<Cn>/apply.py` (re-runnable: `blender -b X.blend -t 1 -P apply.py`, saves in place; idempotent-safe on a fresh Picture-04 copy; touches ONLY your objects/materials/actions), `items/<Cn>/touches.json` (objects, materials, actions, render frame range), `items/<Cn>/times.json` (edit_s, verify_s, total_s — timed from your start), `items/<Cn>/report.md`, `items/<Cn>/checkpoint.md` (line after each step).
+- Verify IN CODE: dump added/changed F-curves; blink scan (no channel 0→rise within 15f unintended), overshoot scan (no >100% unless intended pulse), exit-drift; before/after fcurve diff proving nothing outside your touches changed; audit leftover/stale keys on every channel you replace (Unit 2 canoe/reader bugs) and evaluate past new end. Reuse `unit4-inventory/scripts/curve_scans.py` logic.
+- Kit exit = 14-frame shrink. Grow-from-dot = ~3% (scene hidden scale 1e-5, not 0) to 100%, no overshoot, accents land exactly 100% on spoken word frame given.
+- 2x rule: estimate edit 6 min + verify 3 min per fix; past 2x stop, write done/blocking, report.
+- Never publish/upload/edit Docs/touch other workers' folders. Hadi's-call item (split "Where could its arrow go?" take, +28f) is NOT applied by anyone.

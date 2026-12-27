@@ -1,0 +1,5 @@
+- start 10:04 UTC, coordinator J2. Project copied from work/cut16. Spawning C1,C2,C3,C4,C6,C7,C8 workers (code-verify only, one shared batch render after merge). C5 audio waits clean-music/FOUND.md (absent at start: only align.py running).
+- 10:15 UTC all C1-C8 workers done. Coordinator sync fix: C8 literal pull [1280,1348] would leave picture 8f late vs voice for every later word (SIZE peak etc) and 1936 frames. Changed C8 apply.py to pull ALL keys >=1279 by -8 (tag exits stay 14f, no stretched segments); assembly drops trailing rendered 1901-1908, total 1928, sync exact. Merge order C1 C2 C3 C4 C6 C7 C8.
+- render batch: s01-s11 done (s01 511s camera, s11 162s), timeout 1700s hit during s12 dive; resuming s12 only.
+- 11:34 UTC assembled 1928f 15.2MB, QA pass, strips made (glow+grow checked visually), changes log + taste items written.
+- Review fixes R1-R4 done; merged, rendered -t1 ranges, GOP splice + tail splice, QA pass, deliver replaced (pre-reviewfix kept).

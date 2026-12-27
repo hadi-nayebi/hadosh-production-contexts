@@ -1,0 +1,10 @@
+{
+ "worker": "C4",
+ "row": "U4-28",
+ "edit_s": 117,
+ "edit_note": "start (brief/W5/inventory read + key dump) -> apply.py run saved on Picture-04-C4.blend",
+ "verify_s": 75,
+ "verify_note": "before/after fcurve dump+diff (15/1658), curve_scans 680-810 before+after, static 700-vs-707 exposure check, idempotency rerun",
+ "total_s": 240,
+ "render": "none (code-verify only, -t 1; coordinator batch render F684-800)"
+}

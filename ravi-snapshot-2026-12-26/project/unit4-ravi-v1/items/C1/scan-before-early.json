@@ -1,0 +1,343 @@
+{
+ "blinks": [],
+ "eff_blinks": [],
+ "overshoot": [],
+ "scanned": 1658,
+ "scene": "/home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v1/work/project/opening/Picture-04.blend",
+ "range": [
+  1,
+  40
+ ],
+ "exit_drift": [
+  {
+   "object": "Word | canoe",
+   "axis": 0,
+   "shrink": [
+    21,
+    21
+   ],
+   "rest": -1.306,
+   "extreme": -1.1077,
+   "drift": 0.1983
+  },
+  {
+   "object": "Word | canoe",
+   "axis": 1,
+   "shrink": [
+    21,
+    21
+   ],
+   "rest": 0.486,
+   "extreme": -1.5868,
+   "drift": 2.0728
+  },
+  {
+   "object": "Word | canoe",
+   "axis": 2,
+   "shrink": [
+    21,
+    21
+   ],
+   "rest": 0.059,
+   "extreme": 1.8315,
+   "drift": 1.7725
+  },
+  {
+   "object": "Word | carrack",
+   "axis": 0,
+   "shrink": [
+    21,
+    21
+   ],
+   "rest": 1.365,
+   "extreme": 1.0443,
+   "drift": 0.3207
+  },
+  {
+   "object": "Word | carrack",
+   "axis": 1,
+   "shrink": [
+    21,
+    21
+   ],
+   "rest": 1.111,
+   "extreme": -1.5399,
+   "drift": 2.6509
+  },
+  {
+   "object": "Word | carrack",
+   "axis": 2,
+   "shrink": [
+    21,
+    21
+   ],
+   "rest": 0.059,
+   "extreme": 2.1655,
+   "drift": 2.1065
+  },
+  {
+   "object": "Word | coracle",
+   "axis": 0,
+   "shrink": [
+    21,
+    21
+   ],
+   "rest": -1.487,
+   "extreme": -1.2288,
+   "drift": 0.2582
+  },
+  {
+   "object": "Word | coracle",
+   "axis": 1,
+   "shrink": [
+    21,
+    21
+   ],
+   "rest": 0.185,
+   "extreme": -1.6481,
+   "drift": 1.8331
+  },
+  {
+   "object": "Word | coracle",
+   "axis": 2,
+   "shrink": [
+    21,
+    21
+   ],
+   "rest": 0.059,
+   "extreme": 1.3953,
+   "drift": 1.3363
+  },
+  {
+   "object": "Word | galleon",
+   "axis": 0,
+   "shrink": [
+    21,
+    21
+   ],
+   "rest": 1.509,
+   "extreme": 1.369,
+   "drift": 0.14
+  },
+  {
+   "object": "Word | galleon",
+   "axis": 1,
+   "shrink": [
+    21,
+    21
+   ],
+   "rest": 0.822,
+   "extreme": -1.5839,
+   "drift": 2.4059
+  },
+  {
+   "object": "Word | galleon",
+   "axis": 2,
+   "shrink": [
+    21,
+    21
+   ],
+   "rest": 0.059,
+   "extreme": 1.852,
+   "drift": 1.793
+  },
+  {
+   "object": "Word | hovercraft",
+   "axis": 0,
+   "shrink": [
+    21,
+    21
+   ],
+   "rest": 1.485,
+   "extreme": 1.3771,
+   "drift": 0.1079
+  },
+  {
+   "object": "Word | hovercraft",
+   "axis": 1,
+   "shrink": [
+    21,
+    21
+   ],
+   "rest": -0.984,
+   "extreme": -1.6583,
+   "drift": 0.6743
+  },
+  {
+   "object": "Word | hovercraft",
+   "axis": 2,
+   "shrink": [
+    21,
+    21
+   ],
+   "rest": 0.059,
+   "extreme": 1.3229,
+   "drift": 1.2639
+  },
+  {
+   "object": "Word | kayak",
+   "axis": 0,
+   "shrink": [
+    21,
+    21
+   ],
+   "rest": -1.252,
+   "extreme": -0.9004,
+   "drift": 0.3516
+  },
+  {
+   "object": "Word | kayak",
+   "axis": 1,
+   "shrink": [
+    21,
+    21
+   ],
+   "rest": 0.807,
+   "extreme": -1.5532,
+   "drift": 2.3602
+  },
+  {
+   "object": "Word | kayak",
+   "axis": 2,
+   "shrink": [
+    21,
+    21
+   ],
+   "rest": 0.059,
+   "extreme": 2.0705,
+   "drift": 2.0115
+  },
+  {
+   "object": "Word | longship",
+   "axis": 0,
+   "shrink": [
+    21,
+    21
+   ],
+   "rest": -0.716,
+   "extreme": -0.5683,
+   "drift": 0.1477
+  },
+  {
+   "object": "Word | longship",
+   "axis": 1,
+   "shrink": [
+    21,
+    21
+   ],
+   "rest": 1.086,
+   "extreme": -1.5138,
+   "drift": 2.5998
+  },
+  {
+   "object": "Word | longship",
+   "axis": 2,
+   "shrink": [
+    21,
+    21
+   ],
+   "rest": 0.059,
+   "extreme": 2.3512,
+   "drift": 2.2922
+  },
+  {
+   "object": "Word | runabout",
+   "axis": 0,
+   "shrink": [
+    21,
+    21
+   ],
+   "rest": -1.115,
+   "extreme": -1.3904,
+   "drift": 0.2754
+  },
+  {
+   "object": "Word | runabout",
+   "axis": 1,
+   "shrink": [
+    21,
+    21
+   ],
+   "rest": -0.844,
+   "extreme": -1.6864,
+   "drift": 0.8424
+  },
+  {
+   "object": "Word | runabout",
+   "axis": 2,
+   "shrink": [
+    21,
+    21
+   ],
+   "rest": 0.059,
+   "extreme": 1.1234,
+   "drift": 1.0644
+  },
+  {
+   "object": "Word | trireme",
+   "axis": 0,
+   "shrink": [
+    21,
+    21
+   ],
+   "rest": 0.666,
+   "extreme": 0.6184,
+   "drift": 0.0476
+  },
+  {
+   "object": "Word | trireme",
+   "axis": 1,
+   "shrink": [
+    21,
+    21
+   ],
+   "rest": 1.091,
+   "extreme": -1.6714,
+   "drift": 2.7624
+  },
+  {
+   "object": "Word | trireme",
+   "axis": 2,
+   "shrink": [
+    21,
+    21
+   ],
+   "rest": 0.059,
+   "extreme": 1.2301,
+   "drift": 1.1711
+  },
+  {
+   "object": "Word | yacht",
+   "axis": 0,
+   "shrink": [
+    21,
+    21
+   ],
+   "rest": 1.519,
+   "extreme": 1.4863,
+   "drift": 0.0327
+  },
+  {
+   "object": "Word | yacht",
+   "axis": 1,
+   "shrink": [
+    21,
+    21
+   ],
+   "rest": -0.372,
+   "extreme": -1.6189,
+   "drift": 1.2469
+  },
+  {
+   "object": "Word | yacht",
+   "axis": 2,
+   "shrink": [
+    21,
+    21
+   ],
+   "rest": 0.059,
+   "extreme": 1.6035,
+   "drift": 1.5445
+  }
+ ]
+}

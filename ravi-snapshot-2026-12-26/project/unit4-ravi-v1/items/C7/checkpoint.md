@@ -1,0 +1,6 @@
+- start: read BRIEF + inventory rows U4-39/40/41
+- probe: 3 coupled channels/word (Indicator scale via B045|SIZE/HISTORY/SPEED, lowercase Highlight scale, Speed grid|* Glow colour); all plateau envelopes, ends 1397/1450/1512-15. Lift = B044|Home location segment 1436-1478 (y-return then z-up).
+- decision: delay rise keys only, peak=word frame, plateau end/fall/exit keys untouched; lift segment affine time-scale 1436-1478 -> 1454-1478 (shape+end preserved)
+- apply.py run on Picture-04-C7.blend copy
+- verify: 31/31 PASS, curve_scans F1300-1550 clean (0 blink/overshoot/exit-drift), before/after diff = only 33 touched curves, idempotent rerun no-op
+- done: deliverables written, no render (coordinator batch)

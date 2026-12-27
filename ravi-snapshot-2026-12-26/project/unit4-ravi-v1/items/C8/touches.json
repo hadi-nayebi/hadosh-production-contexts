@@ -1,0 +1,7 @@
+{"objects": ["B036 | Speed axis", "B043 | Patrol course", "B044 | Home", "B045 | size", "B045 | SIZE", "B045 | Size", "Coordinate register", "Corner | Copper rivet", "Function | Home", "Function | Patrol", "Arrowhead.001 (material Speed grid | size)", "B045 | Highlight (material Speed grid | size)"],
+ "materials": ["Speed grid | size"],
+ "actions": ["B036 | Speed axisAction", "B043 | Patrol courseAction", "B044 | HomeAction", "B045 | sizeAction", "B045 | SIZEAction", "B045 | SizeAction", "Coordinate registerAction", "Corner | Copper rivetAction", "Function | HomeAction", "Function | PatrolAction", "Shader NodetreeAction.022"],
+ "keys_pulled_fresh_scene": 68, "keys_pulled_after_C3": 62,
+ "render_frame_range": [1264, 1363],
+ "render_note": "No render by C8. Coordinator shared render should cover the pulled segment in final numbering: cutter exit now starts F1273 in scene (F1264 after the 9f still trim at assembly); Home location segment stretches to F1363. Pause holds/trims elsewhere need no render (still frames repeated/dropped).",
+ "files": ["pauses.json", "apply.py", "framediff.json", "report.md", "touches.json", "times.json", "checkpoint.md"]}
