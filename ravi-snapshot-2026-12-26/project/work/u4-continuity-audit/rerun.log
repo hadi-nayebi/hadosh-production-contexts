@@ -1,0 +1,108 @@
+before_frame 4084 after_frame 1
+pos_tol 0.0100 scale_tol 0.0500
+join census source 1008 judged 912 named_unjudged 96 sum 1008 difference 0
+join drawn_before 953 drawn_after 967 common 912 only_before 41 only_after 55
+join verdicts APPEAR 55 CONTINUOUS 825 JUMP-POSITION 39 JUMP-POSITION+SCALE 27 JUMP-SCALE 21 VANISH 41
+join families arrow 83 card 79 grid 32 near-miss 2 other 87 rig 48 sign 12 workshop 665
+join family sign      keys 12 common 0 continuous 0 jump 0 vanish 12 appear 0
+join family arrow     keys 83 common 51 continuous 0 jump 51 vanish 18 appear 14
+join family card      keys 79 common 79 continuous 58 jump 21 vanish 0 appear 0
+join family grid      keys 32 common 0 continuous 0 jump 0 vanish 2 appear 30
+join family workshop  keys 665 common 665 continuous 665 jump 0 vanish 0 appear 0
+join family rig       keys 48 common 30 continuous 25 jump 5 vanish 9 appear 9
+join family near-miss keys 2 common 2 continuous 2 jump 0 vanish 0 appear 0
+join family other     keys 87 common 85 continuous 75 jump 10 vanish 0 appear 2
+join jump_total 87 pos_max 0.6778 col_max 0.0000
+join JUMP Shaft | galleon family arrow pos 0.6778 ratio 1.1102 1.0340 1.0000
+join JUMP Shaft | yacht family arrow pos 0.6697 ratio 1.1131 1.0308 1.0000
+join JUMP Shaft | hovercraft family arrow pos 0.6424 ratio 1.0560 1.0412 1.0000
+join JUMP Shaft | runabout family arrow pos 0.5890 ratio 1.1194 1.0360 1.0000
+join JUMP Shaft | carrack family arrow pos 0.5136 ratio 1.0884 1.0704 1.0000
+join JUMP Shaft | kayak family arrow pos 0.5120 ratio 1.1501 1.0942 1.0000
+join JUMP Shaft | canoe family arrow pos 0.4979 ratio 1.1689 1.0517 1.0000
+join JUMP Shaft | coracle family arrow pos 0.4840 ratio 1.1796 1.0044 1.0000
+join JUMP Shaft | trireme family arrow pos 0.4096 ratio 1.0179 1.1703 1.0000
+join JUMP Shaft | longship family arrow pos 0.3904 ratio 1.0241 1.1555 1.0000
+join JUMP Shaft | houseboat family arrow pos 0.3650 ratio 1.0164 1.1288 1.0000
+join JUMP Shaft | speedboat family arrow pos 0.3623 ratio 1.0301 1.0874 1.0000
+join JUMP Leader thread | carrack family arrow pos 0.3358 ratio 1.2554 1.2499 1.0005
+join JUMP Head | kayak family arrow pos 0.2314 ratio 1.0000 1.0000 1.0000
+join JUMP Head | canoe family arrow pos 0.2031 ratio 1.0000 1.0000 1.0000
+join JUMP Head | yacht family arrow pos 0.1494 ratio 1.0000 1.0000 1.0000
+join JUMP Head | trireme family arrow pos 0.1494 ratio 1.0000 1.0000 1.0000
+join JUMP Head | coracle family arrow pos 0.1494 ratio 1.0000 1.0000 1.0000
+join JUMP Head | galleon family arrow pos 0.1494 ratio 1.0000 1.0000 1.0000
+join JUMP Head | runabout family arrow pos 0.1494 ratio 1.0000 1.0000 1.0000
+join JUMP Head | carrack family arrow pos 0.1494 ratio 1.0000 1.0000 1.0000
+join JUMP Head | longship family arrow pos 0.1494 ratio 1.0000 1.0000 1.0000
+join JUMP B035 | Copper line family arrow pos 0.1419 ratio 0.8671 1.3903 1.0066
+join JUMP Leader thread | houseboat family arrow pos 0.1367 ratio 1.2179 1.6449 1.0064
+join JUMP Map pin | kayak family rig pos 0.1185 ratio 1.0000 1.0000 1.0000
+join JUMP Porcelain pin.076 family other pos 0.1185 ratio 1.0000 1.0000 1.0000
+join JUMP Porcelain pin.077 family other pos 0.1185 ratio 1.0000 1.0000 1.0000
+join JUMP Head | houseboat family arrow pos 0.1151 ratio 1.0000 1.0000 1.0000
+join JUMP Head | hovercraft family arrow pos 0.1129 ratio 1.0000 1.0000 1.0000
+join JUMP Head | speedboat family arrow pos 0.1113 ratio 1.0000 1.0000 1.0000
+join JUMP Map pin | canoe family rig pos 0.0917 ratio 1.0000 1.0000 1.0000
+join JUMP Porcelain pin.074 family other pos 0.0917 ratio 1.0000 1.0000 1.0000
+join JUMP Porcelain pin.075 family other pos 0.0917 ratio 1.0000 1.0000 1.0000
+join JUMP Map pin | hovercraft family rig pos 0.0878 ratio 1.0000 1.0000 1.0000
+join JUMP Porcelain pin.086 family other pos 0.0878 ratio 1.0000 1.0000 1.0000
+join JUMP Porcelain pin.087 family other pos 0.0878 ratio 1.0000 1.0000 1.0000
+join JUMP Map pin | speedboat family rig pos 0.0387 ratio 1.0000 1.0000 1.0000
+join JUMP Porcelain pin.090 family other pos 0.0387 ratio 1.0000 1.0000 1.0000
+join JUMP Porcelain pin.091 family other pos 0.0387 ratio 1.0000 1.0000 1.0000
+join JUMP Map pin | houseboat family rig pos 0.0345 ratio 1.0000 1.0000 1.0000
+join JUMP Porcelain pin.088 family other pos 0.0345 ratio 1.0000 1.0000 1.0000
+join JUMP Porcelain pin.089 family other pos 0.0345 ratio 1.0000 1.0000 1.0000
+join JUMP Length | canoe family arrow pos 0.0202 ratio 1.1689 1.0517 1.0000
+join JUMP Length | carrack family arrow pos 0.0202 ratio 1.0884 1.0704 1.0000
+join JUMP Length | coracle family arrow pos 0.0202 ratio 1.1796 1.0044 1.0000
+join JUMP Length | galleon family arrow pos 0.0202 ratio 1.1102 1.0340 1.0000
+join JUMP Length | houseboat family arrow pos 0.0202 ratio 1.0164 1.1288 1.0000
+join JUMP Length | hovercraft family arrow pos 0.0202 ratio 1.0560 1.0412 1.0000
+join JUMP Length | kayak family arrow pos 0.0202 ratio 1.1501 1.0942 1.0000
+join JUMP Length | longship family arrow pos 0.0202 ratio 1.0241 1.1555 1.0000
+join JUMP Length | runabout family arrow pos 0.0202 ratio 1.1194 1.0360 1.0000
+join JUMP Length | speedboat family arrow pos 0.0202 ratio 1.0301 1.0874 1.0000
+join JUMP Length | trireme family arrow pos 0.0202 ratio 1.0179 1.1703 1.0000
+join JUMP Length | yacht family arrow pos 0.0202 ratio 1.1131 1.0308 1.0000
+join JUMP Vector | canoe family arrow pos 0.0202 ratio 1.0000 1.0000 1.0000
+join JUMP Vector | carrack family arrow pos 0.0202 ratio 1.0000 1.0000 1.0000
+join JUMP Vector | coracle family arrow pos 0.0202 ratio 1.0000 1.0000 1.0000
+join JUMP Vector | galleon family arrow pos 0.0202 ratio 1.0000 1.0000 1.0000
+join JUMP Vector | houseboat family arrow pos 0.0202 ratio 1.0000 1.0000 1.0000
+join JUMP Vector | hovercraft family arrow pos 0.0202 ratio 1.0000 1.0000 1.0000
+join JUMP Vector | kayak family arrow pos 0.0202 ratio 1.0000 1.0000 1.0000
+join JUMP Vector | longship family arrow pos 0.0202 ratio 1.0000 1.0000 1.0000
+join JUMP Vector | runabout family arrow pos 0.0202 ratio 1.0000 1.0000 1.0000
+join JUMP Vector | speedboat family arrow pos 0.0202 ratio 1.0000 1.0000 1.0000
+join JUMP Vector | trireme family arrow pos 0.0202 ratio 1.0000 1.0000 1.0000
+join JUMP Vector | yacht family arrow pos 0.0202 ratio 1.0000 1.0000 1.0000
+join JUMP Glaze | hovercraft family card pos 0.0025 ratio 0.8211 0.8211 0.8211
+join JUMP Glaze | speedboat family card pos 0.0022 ratio 0.8408 0.8408 0.8408
+join JUMP Glaze | runabout family card pos 0.0021 ratio 0.8469 0.8469 0.8469
+join JUMP Glaze | houseboat family card pos 0.0021 ratio 0.8498 0.8498 0.8498
+join JUMP Glaze | yacht family card pos 0.0017 ratio 0.8818 0.8818 0.8818
+join JUMP Glaze | coracle family card pos 0.0011 ratio 0.9231 0.9231 0.9231
+join JUMP Glaze | canoe family card pos 0.0008 ratio 0.9454 0.9454 0.9454
+join JUMP Rim | hovercraft family card pos 0.0007 ratio 0.8211 0.8211 0.8211
+join JUMP Rim | speedboat family card pos 0.0006 ratio 0.8408 0.8408 0.8408
+join JUMP Rim | runabout family card pos 0.0006 ratio 0.8469 0.8469 0.8469
+join JUMP Rim | houseboat family card pos 0.0006 ratio 0.8498 0.8498 0.8498
+join JUMP Rim | yacht family card pos 0.0005 ratio 0.8818 0.8818 0.8818
+join JUMP Rim | coracle family card pos 0.0003 ratio 0.9231 0.9231 0.9231
+join JUMP Rim | canoe family card pos 0.0002 ratio 0.9454 0.9454 0.9454
+join JUMP Word | canoe family card pos 0.0000 ratio 0.9454 0.9454 0.9454
+join JUMP Word | coracle family card pos 0.0000 ratio 0.9231 0.9231 0.9231
+join JUMP Word | houseboat family card pos 0.0000 ratio 0.8498 0.8498 0.8498
+join JUMP Word | hovercraft family card pos 0.0000 ratio 0.8211 0.8211 0.8211
+join JUMP Word | runabout family card pos 0.0000 ratio 0.8469 0.8469 0.8469
+join JUMP Word | speedboat family card pos 0.0000 ratio 0.8408 0.8408 0.8408
+join JUMP Word | yacht family card pos 0.0000 ratio 0.8818 0.8818 0.8818
+join only_before_named 03.01   /   Inherited size register • origin; 03.03   /   Place the boats • origin; Arrowhead | canoe; Arrowhead | carrack; Arrowhead | coracle; Arrowhead | galleon; Arrowhead | houseboat; Arrowhead | hovercraft; Arrowhead | kayak; Arrowhead | longship; Arrowhead | runabout; Arrowhead | speedboat; Arrowhead | trireme; Arrowhead | yacht; B007 | LANGUAGE MODELS; B007 | LANGUAGE MODELS#2; B007 | On the back bench; Camera rig | aim; Camera rig | controller; DICT | controls; Hub | tray; Models | base; Models | base.001; Models | body; Models | brass pin; Models | brass pin.001; Models | fine keyline; Models | inset; Models | panel; Origin grid | Grid • size and history; Rank | canoe; Rank | galleon; Rank | yacht; Set rest | Back bench sign; Set rest | Ceramic tray; Tether.A | B035 | Copper line; Tether.A | Leader thread | carrack; Tether.A | Leader thread | houseboat; Tether.B | B035 | Copper line; Tether.B | Leader thread | carrack; Tether.B | Leader thread | houseboat
+join only_after_named 04 | Purpose study; 04.01    /   Size, history and speed • origin; Arrowhead.002; Arrowhead.003; Arrowhead.004; Arrowhead.005; Arrowhead.006; Arrowhead.007; Arrowhead.008; Arrowhead.009; Arrowhead.010; Arrowhead.011; Arrowhead.012; Arrowhead.013; B035 | Tether; B036 | Speed study; B037 | Suspended XY; B037 | The speed reference; B045 | Shared corner; B045 | Three independent values; B048 | Phosphor projection; Grid • divisions; Grid • size and history; History division; History division.001; History division.002; History division.003; History division.004; History division.005; History division.006; History division.007; History division.008; History division.009; Leader | carrack; Leader | houseboat; Major axis; Major axis.001; Porcelain pin.032; Porcelain pin.033; Size division; Size division.001; Size division.002; Size division.003; Size division.004; Size division.005; Size division.006; Size division.007; Size division.008; Size division.009; Size division.010; Size division.011; Size division.012; Size division.013; Size division.014; Size division.015
+camera_before Camera | Wide → Tray#2 camera_after Camera | Wide → Tray camera_pos_delta 0.0000 camera_mat_delta 0.0000
+camera_step_before 0.0000 camera_step_after 0.0001
+light_common 1 light_continuous 1 Window wash
+csv_rows 1008

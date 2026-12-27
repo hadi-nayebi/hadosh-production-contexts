@@ -1,0 +1,18 @@
+u4 owner_kinds CAMERA 1 CURVE 49 EMPTY 201 FONT 102 LIGHT 1 MESH 1022 count_outside 0
+u4 field_synonyms claimed_color_attributes 0 count_outside 0 
+u4 source 1376 judged 1376 named_unjudged 0 difference 0
+u4 verdicts UNRECORDED 1022 PASS-NONE 354
+u4 color_attrs_recorded 0 owners_unrecorded 1022 non_owners 354
+u4 mesh_attr_names UVMap:1 material_index:108 position:1022 sharp_face:1022 mesh_attr_combos 3 position+material_index+sharp_face:108 position+sharp_face:913 position+sharp_face+UVMap:1
+u4 materials 224 consumer_materials 0 attribute_node_materials 0 vertex_color_node_materials 0 materials_with_attributes_key 0
+u4 object_colour_distinct 1 (1.0, 1.0, 1.0, 1.0):1376
+u4 extractor_color_attributes_reads 0 extractor_active_color_reads 0 extractor_render_color_reads 0
+reference_u3_source owner_kinds CAMERA 1 CURVE 49 EMPTY 271 FONT 91 LIGHT 1 MESH 1218 count_outside 0
+reference_u3_source field_synonyms claimed_color_attributes 0 count_outside 0 
+reference_u3_source source 1631 judged 1631 named_unjudged 0 difference 0
+reference_u3_source verdicts UNRECORDED 1218 PASS-NONE 413
+reference_u3_source color_attrs_recorded 0 owners_unrecorded 1218 non_owners 413
+reference_u3_source mesh_attr_names UVMap:1 material_index:125 position:1218 sharp_face:1218 mesh_attr_combos 3 position+material_index+sharp_face:125 position+sharp_face:1092 position+sharp_face+UVMap:1
+reference_u3_source materials 377 consumer_materials 0 attribute_node_materials 0 vertex_color_node_materials 0 materials_with_attributes_key 0
+reference_u3_source object_colour_distinct 1 (1.0, 1.0, 1.0, 1.0):1631
+color_attributes_csv_rows 1376

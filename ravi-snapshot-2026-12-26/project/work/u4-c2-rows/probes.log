@@ -1,0 +1,13 @@
+OK   drop-SO-2       rc=1 want=1 ["BAD  SO-2             v3=FAIL  fill=FAIL  | v3: B040 onset 692; members drawn early [('B040', 682), ('Tag | 02", "BAD  SO-2 diff        v3=FAIL  fill=FAIL  | v3: intended difference 'viewfinder-on-words' absent | fill: inten"]
+OK   drop-CF-4       rc=1 want=1 ["BAD  CF-4             v3=FAIL  fill=FAIL  | v3: intended difference 'shutter-blades-from-edges' absent | fill:"]
+OK   drop-BT-3       rc=1 want=1 ['BAD  BT-3             v3=FAIL  fill=FAIL  | v3: print settle f718 (first frame >= 0.95 x hold, kit eval_fcurve']
+OK   drop-IMG        rc=1 want=1 ["BAD  IMG              v3=FAIL  fill=FAIL  | v3: capture_frame 'TODO_DUMP:derive_capture_frame on the v3 shutte", 'BAD  IMG apply owner  v3=n/a   fill=FAIL  | v3: - | fill: requirement for IMG owned by U4-GEN-C2: 0 entries']
+OK   drop-NE-3       rc=1 want=1 ["BAD  NE-3             v3=FAIL  fill=FAIL  | v3: intended difference 'question-stillness-b041' absent | fill: i"]
+OK   drop-NE-4       rc=1 want=1 ["BAD  NE-4             v3=FAIL  fill=FAIL  | v3: focus on words: 12 mismatches ['Map | houseboat | edge f911 0.", 'BAD  NE-4 axis owner  v3=n/a   fill=FAIL  | v3: - | fill: requirement for NE-4 owned by U4-KIT-GRID-AXES: 0 en', 'BAD  NE-4-FRAMES      fill=FAIL  | per-frame f1-1962, 0 splice channels: no NE-4 splice_keys entries in the fi']
+OK   drop-RD-C2C3    rc=1 want=1 ["BAD  RD-C2C3          v3=FAIL  fill=FAIL  | v3: dense channels left ['Fleet | Houseboat.001 delta_location[2] "]
+OK   drop-owners     rc=1 want=1 ['BAD  NE-6 owner       v3=n/a   fill=FAIL  | v3: - | fill: requirement for NE-6 owned by U4-GEN-C2: 0 entries', 'BAD  PA-3 owner       v3=n/a   fill=FAIL  | v3: - | fill: requirement for PA-3 owned by U4-GEN-C2: 0 entries', 'BAD  ROUNDTRIP owner  v3=n/a   fill=FAIL  | v3: - | fill: requirement for ROUNDTRIP owned by U4-GEN-C2: 0 entr']
+OK   empty-entries   rc=2 want=2 ['REFUSED fill entries missing/empty']
+OK   malformed-op    rc=2 want=2 ['REFUSED fill entry malformed: "{\'row\': \'SO-2\', \'op\': \'merge\', \'target\': \'anim.json\', \'select\': {\'owner\': \'B040']
+OK   no-target       rc=2 want=2 ['REFUSED entry SO-2 has no target/select']
+OK   missing-file    rc=2 want=2 REFUSED missing input: /home/hatch/workspace/projects/section-zero-blender/work/u4-c2-rows/probes/mi
+PROBES ALL OK

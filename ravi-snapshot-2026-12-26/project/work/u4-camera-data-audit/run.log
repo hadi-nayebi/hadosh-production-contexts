@@ -1,0 +1,13 @@
+reference_u3 object Camera | Wide → Tray data Perspective 35 mm verdict PASS lens 35.0 sensor 36.0 type PERSP dof False clip [0.10000000149011612, 1000.0] shift [0.0, 0.0] users 1 animated_paths []
+reference_u3_source cameras 1 verdicts {'PASS': 1} scene_camera Camera | Wide → Tray counts_cameras 1 frames [1, 4084]
+objects_source 1376 data_kinds {'MESH': 1022, 'EMPTY': 201, 'FONT': 102, 'CURVE': 49, 'CAMERA': 1, 'LIGHT': 1}
+synonym_names_outside_camera 11 [('B040 | Photograph', 'EMPTY'), ('Flash', 'EMPTY'), ('Photo | Full frame', 'MESH'), ('Photo | paper', 'MESH'), ('Photo | rim', 'MESH'), ('Shutter blade', 'MESH'), ('Shutter blade.001', 'MESH'), ('Viewfinder corner', 'CURVE'), ('Viewfinder corner.001', 'CURVE'), ('Viewfinder corner.002', 'CURVE'), ('Viewfinder corner.003', 'CURVE')]
+scene_camera Camera | Wide → Tray counts_cameras 1 frames [1, 1962]
+camera object Camera | Wide → Tray data Perspective 35 mm verdict PASS refs 1 lens 35.0 sensor 36.0 type PERSP dof True clip [0.10000000149011612, 1000.0] shift [0.0, 0.0] users 1 lib local dof_on 1 animated_paths ['dof.aperture_fstop', 'dof.focus_distance'] shift_nonzero 0 divergences_vs_u3 ['anim_paths', 'dof'] extra_keys [] missing_keys []
+anim path dof.aperture_fstop nkeys 5 span [1, 1893] interp ['BEZIER'] vmin 0.6399999856948853 vmax 64.0 v_first 64.0 v_last 64.0
+anim path dof.focus_distance nkeys 5 span [1, 1893] interp ['BEZIER'] vmin 4.0 vmax 6.099999904632568 v_first 5.489999771118164 v_last 4.0
+types_live {'PERSP': 1} count_outside 0
+recorded_fields 11 ['kind', 'name', 'lib', 'users', 'anim', 'lens', 'sensor', 'type', 'dof', 'clip', 'shift']
+absent_fields 14 ['sensor_fit', 'sensor_height', 'ortho_scale', 'passepartout_alpha', 'show_passepartout', 'show_limits', 'show_mist', 'display_size', 'dof.focus_object', 'dof.aperture_blades', 'dof.aperture_rotation', 'dof.aperture_ratio', 'dof.focus_distance (static)', 'dof.aperture_fstop (static)']
+census source 1 judged 1 named_unjudged 0 difference 0 verdicts {'PASS': 1}
+csv_rows 1

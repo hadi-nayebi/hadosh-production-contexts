@@ -1,0 +1,11 @@
+u4 source 1376 judged 1376 named_unjudged 0 difference 0
+u4 constraints 0 owners_with 0
+u4 owner_verdicts {'PASS-NONE': 1376}
+u4 constraint_verdicts {}
+u4 classes {'camera': 1, 'drawn': 1250, 'never-drawn': 125}
+u4 types {'CAMERA': 1, 'CURVE': 49, 'EMPTY': 201, 'FONT': 102, 'LIGHT': 1, 'MESH': 1022}
+u4 synonym_near_miss 1 ['Bench stretcher']
+u4 drawn_basis inventory_csv owners_missing_drawn 0 []
+u4 armature_objects 0
+u4 fcurve_paths 1122 constraint_paths 0 {}
+constraints_csv_rows 1376

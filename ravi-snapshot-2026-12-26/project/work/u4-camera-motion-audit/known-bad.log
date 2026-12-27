@@ -1,0 +1,16 @@
+plant Camera | Wide            family camera    verdicts PASS-HOLD,PASS-MOVE want PASS-MOVE ok
+plant Camera | Wide            family camera    verdicts PASS-HOLD want PASS-HOLD ok
+plant Camera | Wide            family camera    verdicts FAIL-JUMP,FAIL-JUMP,FAIL-JUMP want FAIL-JUMP ok
+plant Camera | Wide            family camera    verdicts FAIL-ROLL-WOBBLE want FAIL-ROLL-WOBBLE ok
+plant Camera | Wide            family camera    verdicts FAIL-REVERSAL want FAIL-REVERSAL ok
+plant Camera | Wide            family camera    verdicts NONFINITE want NONFINITE ok
+plant Camera | Second          family camera    verdicts PASS-HOLD,PASS-MOVE want PASS-MOVE ok
+classify plants ok: extra camera judged, dolly/camera/viewfinder near-miss named, boat other
+reference dump-gen frames 1-842 segments 1 verdicts PASS-HOLD vel_max 0.0000 roll_range 0.0000
+reference dump-gen-c02 frames 813-1330 segments 1 verdicts PASS-HOLD vel_max 0.0000 roll_range 0.0000
+reference dump-gen-c03 frames 1273-2218 segments 1 verdicts PASS-HOLD vel_max 0.0000 roll_range 0.0000
+reference dump-gen-c04 frames 2159-2978 segments 1 verdicts PASS-HOLD vel_max 0.0000 roll_range 0.0000
+reference dump-gen-c05 frames 2919-3491 segments 1 verdicts PASS-HOLD vel_max 0.0000 roll_range 0.0000
+reference dump-gen-c06 frames 3432-4084 segments 1 verdicts PASS-HOLD vel_max 0.0000 roll_range 0.0000
+reference u3-gen chunks 6 segments 6 steps 4346
+KNOWN-BAD PASS

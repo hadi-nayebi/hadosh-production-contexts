@@ -1,0 +1,199 @@
+{
+ "jobs": [
+  {
+   "id": "U4-C2-ROWS",
+   "status": "code-done",
+   "outputs": [
+    "unit4-build/spec-c2-fill.json",
+    "work/u4-c2-rows/README.md",
+    "work/u4-c2-rows/check_c2.py"
+   ],
+   "code_done": {
+    "derived": [
+     {
+      "claim": "ROWS 18 BAD 0",
+      "source": "check_c2.py per-row v3 vs fill (c2lib.apply merge semantics)",
+      "basis": "18 checks: 9 rows FAIL on v3 PASS on fill, 5 keep/assert rows PASS both, 5 owner rows",
+      "cwd": "PROJ",
+      "command": "python3 work/u4-c2-rows/check_c2.py",
+      "log": "work/u4-c2-rows/check.log"
+     },
+     {
+      "claim": "entries 97",
+      "source": "unit4-build/spec-c2-fill.json entries",
+      "basis": "whole fill, values from dump v3/v5 + take word frames",
+      "cwd": "PROJ",
+      "command": "python3 work/u4-c2-rows/build_c2.py",
+      "log": "work/u4-c2-rows/build.log"
+     },
+     {
+      "claim": "capture frame 697",
+      "source": "unit3-build/check_photo_reexpose.py derive_capture_frame on unit4-build/dump v3 (RIG_ROOTS Flash, B040, B040 | Photograph)",
+      "basis": "blade coverage f696-707",
+      "cwd": "PROJ",
+      "command": "python3 work/u4-c2-rows/build_c2.py",
+      "log": "work/u4-c2-rows/build.log"
+     },
+     {
+      "claim": "BT-3 print settle f718 -> f717",
+      "source": "kit sparse_keys.eval_fcurve on spec print scale keys",
+      "basis": "first frame >= 0.95 x hold, word end f717",
+      "cwd": "PROJ",
+      "command": "python3 work/u4-c2-rows/check_c2.py",
+      "log": "work/u4-c2-rows/check.log"
+     },
+     {
+      "claim": "PS-2/REFV5-3 world-matrix err vs v5 1.1e-07",
+      "source": "spec layout/anim print pose vs unit4-build/dump-v5 mw f750",
+      "basis": "hold frame 750",
+      "cwd": "PROJ",
+      "command": "python3 work/u4-c2-rows/check_c2.py",
+      "log": "work/u4-c2-rows/check.log"
+     },
+     {
+      "claim": "PATROL v3 clearance 94.3 px",
+      "source": "dump v3 bbox projection Fleet | Cutter vs pins/heads, geom-v3",
+      "basis": "C2 frames model drawn",
+      "cwd": "PROJ",
+      "command": "python3 work/u4-c2-rows/check_c2.py",
+      "log": "work/u4-c2-rows/check.log"
+     },
+     {
+      "claim": "PROBES ALL OK",
+      "source": "probe_c2.py known-bad fills (one row dropped each) + hostile shapes",
+      "basis": "12 cases",
+      "cwd": "PROJ",
+      "command": "python3 work/u4-c2-rows/probe_c2.py",
+      "log": "work/u4-c2-rows/probes.log"
+     },
+     {
+      "claim": "C2 requirement rows without a single live owner whose task names them: 0",
+      "source": "spec-c2-fill.json requirement entries vs jobs.json live tasks",
+      "basis": "6 requirement rows",
+      "cwd": "PROJ",
+      "command": "python3 work/u4-c2-rows/owner_census_c2.py",
+      "log": "work/u4-c2-rows/owner_census.log"
+     },
+     {
+      "claim": "dryrun refuses Map | houseboat | line | glow C6 in filled and base copies",
+      "source": "kit/dryrun_build.py on work/u4-c2-rows/dry/spec and dry-base/spec",
+      "basis": "pre-existing spec gap, same with and without fill",
+      "cwd": "PROJ",
+      "command": "python3 work/u4-c2-rows/dryrun_c2.py",
+      "log": "work/u4-c2-rows/dryrun.log"
+     }
+    ],
+    "hostile": [
+     {
+      "shape": "missing input",
+      "result": "refused by name: REFUSED missing input rc=2",
+      "log": "work/u4-c2-rows/probes.log"
+     },
+     {
+      "shape": "empty entries",
+      "result": "refused by name: REFUSED fill entries missing/empty rc=2",
+      "log": "work/u4-c2-rows/probes.log"
+     },
+     {
+      "shape": "malformed op",
+      "result": "refused by name: REFUSED fill entry malformed rc=2",
+      "log": "work/u4-c2-rows/probes.log"
+     },
+     {
+      "shape": "entry without target",
+      "result": "refused by name: REFUSED entry SO-2 has no target/select rc=2",
+      "log": "work/u4-c2-rows/probes.log"
+     }
+    ],
+    "limits": "work/u4-c2-rows/README.md Limits 1-6; kit changes needed: none (NE-4 axis pulses ride U4-KIT-GRID-AXES NE-1 route)"
+   },
+   "prose_count_evidence": {
+    "files": [
+     {
+      "path": "work/u4-c2-rows/README.md",
+      "cwd": "PROJ",
+      "logs": [
+       "work/u4-c2-rows/build.log",
+       "work/u4-c2-rows/check.log",
+       "work/u4-c2-rows/probes.log",
+       "work/u4-c2-rows/dryrun.log",
+       "work/u4-c2-rows/owner_census.log",
+       "work/u4-c2-rows/facts.log"
+      ],
+      "exempt": [
+       {
+        "token": "15",
+        "reason": "nice level in the cpulock command line, and 15:23 start time"
+       },
+       {
+        "token": "13",
+        "reason": "worker_build rule number"
+       },
+       {
+        "token": "20:32",
+        "reason": "UTC time the spec merge landed (file mtime)"
+       },
+       {
+        "token": "dump-v5",
+        "reason": "directory name"
+       },
+       {
+        "token": "PS-2's",
+        "reason": "row id"
+       },
+       {
+        "token": "20-min",
+        "reason": "job estimate from the register"
+       },
+       {
+        "token": "15:23",
+        "reason": "job start time EST"
+       }
+      ]
+     }
+    ]
+   },
+   "census_evidence": {
+    "censuses": [
+     {
+      "source": "every C2 row (chunk == C2) in unit4-build/gen-inputs-decisions.json",
+      "source_count": 14,
+      "judged_count": 14,
+      "named_unjudged_count": 0,
+      "unjudged_reasons": [],
+      "command": "python3 work/u4-c2-rows/facts_c2.py",
+      "cwd": "PROJ",
+      "log": "work/u4-c2-rows/facts.log"
+     }
+    ]
+   }
+  },
+  {
+   "id": "REV-U4-C2-ROWS",
+   "type": "review",
+   "kind": "video",
+   "unit": "U4",
+   "status": "scheduled",
+   "est": 6, "est_min": 6,
+   "depends_on": [
+    "U4-C2-ROWS"
+   ],
+   "reviews": [
+    "U4-C2-ROWS"
+   ],
+   "skills": [
+    "~/workspace/custom-skills/worker_review/SKILL.md",
+    "~/workspace/custom-skills/worker_build/SKILL.md",
+    "~/workspace/custom-skills/section_zero_standards/SKILL.md"
+   ],
+   "task": "Review U4-C2-ROWS: unit4-build/spec-c2-fill.json + work/u4-c2-rows/README.md. Rerun check_c2.py and probe_c2.py; verify values against dump v3/v5 and take word frames (not notes); verify SO-2 rejection of the literal +10 f shift, BT-3 settle, NE-4 focus plan on spoken words, RD-C2C3 motion equality, rule-13 owners (owner_census_c2.py 0 gaps). Triage MUST-FIX/ARCHIVE.",
+   "claim_proof": {
+    "scope": "single",
+    "boundary": "C2 frames 681-1298 values in unit4-build/spec-c2-fill.json only; out of scope: C1 rows (rows-A/B/C fills), NE-1 axis keys (U4-KIT-GRID-AXES), spec merge itself (U4-SPEC-MERGE), GEN C2 build/dump/photo re-expose/render (U4-GEN-C2), C3 rows",
+    "reference": "unit4-build/dump (v3) + dump-v5 Blender-evaluated; take-onset word frames (rows_a_lib.word_frames); locked Unit 3 photo method (check_photo_reexpose.derive_capture_frame)",
+    "known_bad": "v3 viewfinder drawn f682 before B040 words; v3 print settle f718 after 'picture'; houseboat+cutter focus from f901-938 held to end; per-frame baked keys (243/88/34); photo images named B033; capture_frame TODO",
+    "live_shape": "fill entries {row, op, target, select, value, reason} applied by c2lib.apply; check_c2.py ROWS 18 BAD 0; probes 12 OK"
+   }
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+no-pipe-same-name -> FAIL by name: [58, 'Arrowhead', 'head-geometry-refused', "declared head 'Arrowhead' has GEN name 'Arrowhead': not 'Arrowhead | '<boat|rod>, so no head judge applies; declare its geometry or a built name (entry arrow-world-size); drawn on 13 frame(s) in range, geometry not judged until declared"]
+unknown-suffix -> FAIL by name: [58, 'Arrowhead', 'head-geometry-refused', "declared head 'Arrowhead' has GEN name 'Arrowhead | nosuch': suffix 'nosuch' is neither a map_arrows boat nor a history_axis rod; declare its geometry or a built name (entry arrow-world-size); drawn on 13 frame(s) in range, geometry not judged until declared"]
+empty-suffix -> FAIL by name: [58, 'Arrowhead', 'built-name-shape', "'Arrowhead | '"]
+padded-suffix -> FAIL by name: [58, 'Arrowhead', 'head-geometry-refused', "declared head 'Arrowhead' has GEN name 'Arrowhead |  galleon': suffix ' galleon' is neither a map_arrows boat nor a history_axis rod; declare its geometry or a built name (entry arrow-world-size); drawn on 13 frame(s) in range, geometry not judged until declared"]
+wrong-prefix -> FAIL by name: [58, 'Arrowhead', 'head-geometry-refused', "declared head 'Arrowhead' has GEN name 'History | Arrowhead': not 'Arrowhead | '<boat|rod>, so no head judge applies; declare its geometry or a built name (entry arrow-world-size); drawn on 13 frame(s) in range, geometry not judged until declared"]
+missing-head -> FAIL by name: [58, 'Arrowhead', 'missing-in-gen', 'Arrowhead | galleon']
+missing-rod -> FAIL by name: [58, 'Arrowhead', 'head-geometry-refused', "declared head 'Arrowhead': 'Rod | B023 EARLIER' missing from dump; drawn on 13 frame(s) in range, geometry not judged until declared"]
+missing-boats-map -> FAIL by name: [58, 'Arrowhead', 'head-geometry-refused', "declared head 'Arrowhead': boat 'galleon' missing finite angle_deg in boats_map.json; drawn on 13 frame(s) in range, geometry not judged until declared"]
+missing-boat-shaft -> FAIL by name: [58, 'Arrowhead', 'head-geometry-refused', "declared head 'Arrowhead': 'Shaft | galleon' missing from dump; drawn on 13 frame(s) in range, geometry not judged until declared"]
+built-name-not-string -> FAIL by name: [58, 'Arrowhead', 'built-name-shape', '123']
+rod-shape-judged -> judged head_geometry 13 frames, no refusal, verdict FAIL
+SUMMARY 11 probes all as expected

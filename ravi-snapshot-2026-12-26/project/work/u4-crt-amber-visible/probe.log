@@ -1,0 +1,32 @@
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit4-build/Picture-04-GEN-whole.blend"
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/kit/assets/dictionary.blend', '//../kit/assets/dictionary.blend', parent '<direct>'
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/kit/assets/grid.blend', '//../kit/assets/grid.blend', parent '<direct>'
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/unit3-build/assets/u3_props.blend', '//../unit3-build/assets/u3_props.blend', parent '<direct>'
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/unit4-build/assets/u4_props.blend', '//assets/u4_props.blend', parent '<direct>'
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/kit/workshop_set.blend', '//../kit/workshop_set.blend', parent '<direct>'
+scene 04 • A third number frames 1 1962 camera Camera | Wide → Tray
+amber <bpy_struct, Object("Amber • CRT phosphor") at 0x701920fdd620> parent CRT | glass lib None mesh ball verts 260
+amber bound_box min [-1.0, -1.0, -1.0] max [1.0, 1.0, 1.0]
+amber material Glass • object emission lib <bpy_struct, Library("u4_props.blend") at 0x70191f649420> blend HASHED
+ node OUTPUT_MATERIAL Material Output [('Displacement', bpy.data.materials['Glass • object emission'].node_tree.nodes["Material Output"].inputs[2].default_value), ('Thickness', 0.0)]
+ node OBJECT_INFO Object Info []
+ node EMISSION Emission [('Strength', 1.0), ('Weight', 0.0)]
+ node BSDF_TRANSPARENT Transparent BSDF [('Color', bpy.data.materials['Glass • object emission'].node_tree.nodes["Transparent BSDF"].inputs[0].default_value), ('Weight', 0.0)]
+ node MIX_SHADER Mix Shader []
+ node ATTRIBUTE SZ fade | attr []
+ node MATH SZ fade | add0 [('Value', 0.0), ('Value', 0.5)]
+ node BSDF_TRANSPARENT SZ fade | transparent [('Color', bpy.data.materials['Glass • object emission'].node_tree.nodes["SZ fade | transparent"].inputs[0].default_value), ('Weight', 0.0)]
+ node MIX_SHADER SZ fade | mix []
+CRT | glass lib //../kit/workshop_set.blend override False hide_render False anim False collections ['05  •  Terminal & keyboard']
+CRT | cream housing lib //../kit/workshop_set.blend override False hide_render False anim False collections ['05  •  Terminal & keyboard']
+B048 | Interior lib None override True hide_render False anim True collections ['U4 | B048  •  Inside the computer']
+RAY f1949 cam [3.4548, 0.6346, 1.2554] hit True object B048 | Phosphor dist 0.3511 amber_hide True amber_scale [0.00368, 0.00368, 0.00368]
+RAY f1950 cam [3.4723, 0.7168, 1.2436] hit True object B048 | Phosphor dist 0.2663 amber_hide False amber_scale [0.00368, 0.00368, 0.00368]
+RAY f1962 cam [3.5837, 1.2411, 1.1682] hit True object CRT | shell gasket dist 0.1381 amber_hide False amber_scale [0.0105, 0.0105, 0.0105]
+glass override_hierarchy_create available True
+override result <bpy_struct, Object("CRT | glass") at 0x70191891c708> CRT | glass lib None collections ['05  •  Terminal & keyboard', 'Scene Collection']
+objects named CRT | glass [('CRT | glass', False, True, False), ('CRT | glass', True, False, False)]
+PROBE DONE (no save)
+
+Blender quit

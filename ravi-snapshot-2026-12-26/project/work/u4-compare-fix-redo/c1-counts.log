@@ -1,0 +1,8 @@
+placement B023 EARLIER start+end finite pairs
+placement B023 RECENT start+end finite pairs
+live census placement rods 2 clean 2 static overlaps 5 finite factor 5 [('canoe', 0.826), ('kayak', 0.826), ('houseboat', 0.627), ('speedboat', 0.627), ('cutter', 0.627)]
+C1 compare rc 1 traceback False
+verdict FAIL n_fails 55222 frames [1, 680]
+fails_by_kind {'boat-shaft-geometry': 8275, 'head-geometry': 5185, 'head-geometry-refused': 1, 'look-channel': 168, 'look-channel-missing': 150, 'matrix': 27430, 'missing-in-gen': 13, 'presence': 14000}
+judged {'matrix': 548502, 'presence': 702440, 'colour': 565559, 'head_geometry': 8732, 'camera_px': 13062, 'presence_readable': 1681640, 'sign': 6120, 'finite': 1156904, 'removed': 1, 'judged_difference': 0, 'boat_arrow': 8275, 'leader': 50, 'channels': 239360, 'look': 269960, 'camera_lens': 2720}
+REFUSED [58, 'Arrowhead', 'head-geometry-refused', "declared head 'Arrowhead' has GEN name 'Arrowhead': not 'Arrowhead | '<boat|rod>, so no head judge applies; declare its geometry or a built name (entry arrow-world-size); drawn on 457 frame(s) in range, geometry not judged until declared"]

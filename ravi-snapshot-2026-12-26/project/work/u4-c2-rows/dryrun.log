@@ -1,0 +1,59 @@
+overlaid 97 entries
+RUN dry kit/dryrun_build.py /home/hatch/workspace/projects/section-zero-blender/work/u4-c2-rows/dry/spec
+
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/dryrun_build.py", line 3438, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/dryrun_build.py", line 3429, in main
+    rep = run_spec(spec_dir)
+          ^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/dryrun_build.py", line 1810, in run_spec
+    raise ValueError('dryrun material owner(s) with no declared source '
+ValueError: dryrun material owner(s) with no declared source library: 'Map | houseboat | line | glow C6' (no layout user in a linked-library group; declare the user or the source)
+
+rc 1
+RUN dry kit/dryrun_build.py /home/hatch/workspace/projects/section-zero-blender/work/u4-c2-rows/dry/spec --range 681-1298
+DRYRUN chunk 681-1298: 3 rows skipped (not drawn in range), scoped spec /home/hatch/workspace/projects/section-zero-blender/work/u4-c2-rows/dry/spec-chunk-0681-1298
+
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/dryrun_build.py", line 3438, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/dryrun_build.py", line 3429, in main
+    rep = run_spec(spec_dir)
+          ^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/dryrun_build.py", line 1810, in run_spec
+    raise ValueError('dryrun material owner(s) with no declared source '
+ValueError: dryrun material owner(s) with no declared source library: 'Map | houseboat | line | glow C6' (no layout user in a linked-library group; declare the user or the source)
+
+rc 1
+RUN dry-base kit/dryrun_build.py /home/hatch/workspace/projects/section-zero-blender/work/u4-c2-rows/dry-base/spec
+
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/dryrun_build.py", line 3438, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/dryrun_build.py", line 3429, in main
+    rep = run_spec(spec_dir)
+          ^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/dryrun_build.py", line 1810, in run_spec
+    raise ValueError('dryrun material owner(s) with no declared source '
+ValueError: dryrun material owner(s) with no declared source library: 'Map | houseboat | line | glow C6' (no layout user in a linked-library group; declare the user or the source)
+
+rc 1
+RUN dry-base kit/dryrun_build.py /home/hatch/workspace/projects/section-zero-blender/work/u4-c2-rows/dry-base/spec --range 681-1298
+DRYRUN chunk 681-1298: 3 rows skipped (not drawn in range), scoped spec /home/hatch/workspace/projects/section-zero-blender/work/u4-c2-rows/dry-base/spec-chunk-0681-1298
+
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/dryrun_build.py", line 3438, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/dryrun_build.py", line 3429, in main
+    rep = run_spec(spec_dir)
+          ^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/dryrun_build.py", line 1810, in run_spec
+    raise ValueError('dryrun material owner(s) with no declared source '
+ValueError: dryrun material owner(s) with no declared source library: 'Map | houseboat | line | glow C6' (no layout user in a linked-library group; declare the user or the source)
+
+rc 1

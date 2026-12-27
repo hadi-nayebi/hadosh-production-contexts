@@ -1,0 +1,27 @@
+plant Fleet | Speedboat        family other     verdict JUMP-POSITION        want JUMP-POSITION        ok
+plant Models | panel           family sign      verdict VANISH               want VANISH               ok
+plant B007 | LANGUAGE MODELS   family sign      verdict CONTINUOUS           want CONTINUOUS           ok
+plant Rim | speedboat          family card      verdict JUMP-SCALE           want JUMP-SCALE           ok
+plant Shaft | speedboat        family arrow     verdict JUMP-POSITION+SCALE  want JUMP-POSITION+SCALE  ok
+plant Grid • divisions         family grid      verdict APPEAR               want APPEAR               ok
+plant Head | canoe             family arrow     verdict NONFINITE            want NONFINITE            ok
+plant Head | canoe             family arrow     verdict NONFINITE            want NONFINITE            ok
+plant models | panel           family near-miss verdict VANISH               want VANISH               ok
+plant Arrowhead.099            family arrow     verdict JUMP-POSITION        want JUMP-POSITION        ok
+plant Window apron             family workshop  verdict CONTINUOUS           want CONTINUOUS           ok
+reference census source 945 judged 863 named_unjudged 82 sum 945 difference 0
+reference drawn_before 904 drawn_after 904 common 863 only_before 41 only_after 41
+reference verdicts APPEAR 41 CONTINUOUS 863 VANISH 41
+reference families card 17 grid 2 near-miss 2 other 194 rig 53 sign 12 workshop 665
+reference family sign      keys 12 common 12 continuous 12 jump 0 vanish 0 appear 0
+reference family card      keys 17 common 5 continuous 5 jump 0 vanish 6 appear 6
+reference family grid      keys 2 common 0 continuous 0 jump 0 vanish 0 appear 2
+reference family workshop  keys 665 common 665 continuous 665 jump 0 vanish 0 appear 0
+reference family rig       keys 53 common 39 continuous 39 jump 0 vanish 8 appear 6
+reference family near-miss keys 2 common 2 continuous 2 jump 0 vanish 0 appear 0
+reference family other     keys 194 common 140 continuous 140 jump 0 vanish 27 appear 27
+reference jump_total 0 pos_max 0.0000 col_max 0.0000
+reference only_before_named 02.01   /   The assignments • origin; 02.02   /   Twice belongs to the numbers • origin; 02.03   /   Size and era • origin; B009 | Transparent carrier; B013 | Interchangeable cards; Canoe | Cut board.002; Canoe | Painted cedar and thwarts.002; Clay | canoe.002; Clay | galleon.002; Clay | yacht.002; Face | canoe.002; Face | galleon.002; Face | yacht.002; Galleon | Cut board.002; Galleon | Ocean enamel and brass gunports.002; Galleon | Rigging and square sails.002; Ink | canoe.002; Ink | canoe.002#2; Ink | galleon.002; Ink | galleon.002#2; Ink | yacht.002; Ink | yacht.002#2; Ivory glaze | canoe.002; Ivory glaze | galleon.002; Ivory glaze | yacht.002; Porcelain pin.043; Porcelain pin.044; Porcelain pin.045; Porcelain pin.046; Porcelain pin.047; Porcelain pin.048; Porcelain pin.061; Porcelain pin.062; Porcelain pin.063; Porcelain pin.073; Porcelain pin.074; Sticker | canoe.002; Sticker | galleon.002; Sticker | yacht.002; Yacht | Cut board.002; Yacht | Porcelain decks and glazing.002
+reference only_after_named 03.01   /   Inherited size register • origin; 03.02   /   Size and history • origin; 03.04   /   Direction and comparison • origin; Canoe | Cut board; Canoe | Painted cedar and thwarts; Clay | canoe; Clay | galleon; Clay | yacht; Face | canoe; Face | galleon; Face | yacht; Galleon | Cut board; Galleon | Ocean enamel and brass gunports; Galleon | Rigging and square sails; Hub | tray; Ink | canoe; Ink | canoe#2; Ink | galleon; Ink | galleon#2; Ink | yacht; Ink | yacht#2; Ivory glaze | canoe; Ivory glaze | galleon; Ivory glaze | yacht; Origin grid | Grid • size and history; Porcelain pin; Porcelain pin.001; Porcelain pin.002; Porcelain pin.003; Porcelain pin.004; Porcelain pin.005; Porcelain pin.018; Porcelain pin.019; Porcelain pin.020; Porcelain pin.021; Porcelain pin.022; Sticker | canoe; Sticker | galleon; Sticker | yacht; Yacht | Cut board; Yacht | Porcelain decks and glazing
+reference camera_before Camera | Wide → Tray#2 camera_after Camera | Wide → Tray#2 camera_pos_delta 0.0000 camera_mat_delta 0.0000
+KNOWN-BAD PASS

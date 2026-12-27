@@ -1,0 +1,2 @@
+object,data,verdict,lens,sensor,type,dof,clip_start,clip_end,shift_x,shift_y,users,refs,lib,animated_paths,divergences_vs_u3
+Camera | Wide → Tray,Perspective 35 mm,PASS,35.0,36.0,PERSP,True,0.10000000149011612,1000.0,0.0,0.0,1,1,local,dof.aperture_fstop;dof.focus_distance,anim_paths;dof

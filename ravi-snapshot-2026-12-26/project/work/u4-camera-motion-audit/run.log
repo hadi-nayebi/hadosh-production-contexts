@@ -1,0 +1,39 @@
+census keys 1516 judged 1 named_unjudged 1515 sum 1516 difference 0
+families camera 1 near-miss 8 other 1507
+near-miss 8 named: Viewfinder corner; Viewfinder corner.001; Viewfinder corner.002; Viewfinder corner.003; Viewfinder corner#2; Viewfinder corner.001#2; Viewfinder corner.002#2; Viewfinder corner.003#2
+segment_census segments 4 judged 4 named_unjudged 0 difference 0
+steps 1961 moving 213 still 1748 still_vel_max 0.000057 exact_zero 1745
+segment 0 hold f1-2 steps 1 dist 0.0001 vel_max 0.0001 vel_med 0.0001 accel_max 0.0003 jerk_max 0.00000 ang_step_max 0.001 roll 0.000..0.000 reversal_max 0.00 verdict PASS-HOLD
+segment 1 move f2-96 steps 94 dist 4.9695 vel_max 0.0964 vel_med 0.0565 accel_max 0.0032 jerk_max 0.00032 ang_step_max 1.090 roll 0.000..0.000 reversal_max 1.32 verdict PASS-MOVE
+segment 2 hold f96-1843 steps 1747 dist 0.0001 vel_max 0.0001 vel_med 0.0000 accel_max 0.0003 jerk_max 0.00027 ang_step_max 0.001 roll -0.000..0.000 reversal_max 0.00 verdict PASS-HOLD
+segment 3 move f1843-1962 steps 119 dist 9.1150 vel_max 0.1152 vel_med 0.0885 accel_max 0.0031 jerk_max 0.00030 ang_step_max 0.432 roll -0.000..0.000 reversal_max 4.07 verdict PASS-MOVE
+bounds jump_vel 0.25 jump_accel 0.05 ang_step 3.0 roll_range 1.0 roll_step 0.5 reversal 90 still 1e-04
+path vel_max 0.1152 at f1916 accel_max 0.0032 jerk_max 0.00032 ang_step_max 1.090 at f50 roll_min -0.000 roll_max 0.000
+basis min 1.0000 max 1.0000 nonfinite 0
+pose f1 pos 0.1000 -3.0025 5.0126 pitch -63.82 yaw -0.00
+pose f97 pos 0.1000 -6.7989 2.2580 pitch -8.00 yaw -0.00
+pose f1843 pos 0.1000 -6.7989 2.2580 pitch -8.00 yaw -0.00
+pose f1962 pos 3.5837 1.2411 1.1682 pitch -8.00 yaw 12.00
+channels 1016 camera_channels 6 named_unjudged 1010
+channel camera|lens min 35.0000 max 35.0000 nonfinite 0
+channel camera|sensor_width min 36.0000 max 36.0000 nonfinite 0
+channel camera|shift_x min 0.0000 max 0.0000 nonfinite 0
+channel camera|shift_y min 0.0000 max 0.0000 nonfinite 0
+channel camera|clip_start min 0.1000 max 0.1000 nonfinite 0
+channel camera|clip_end min 1000.0000 max 1000.0000 nonfinite 0
+beats 13
+beat B036 f1-142 camera move moving_steps 94 vel_max 0.0964
+beat B037 f143-337 camera hold moving_steps 0 vel_max 0.0000
+beat B038 f338-534 camera hold moving_steps 0 vel_max 0.0000
+beat B039 f535-691 camera hold moving_steps 0 vel_max 0.0000
+beat B040 f692-774 camera hold moving_steps 0 vel_max 0.0000
+beat B041 f775-898 camera hold moving_steps 0 vel_max 0.0000
+beat B042 f899-979 camera hold moving_steps 0 vel_max 0.0000
+beat B043 f980-1172 camera hold moving_steps 0 vel_max 0.0000
+beat B044 f1173-1323 camera hold moving_steps 0 vel_max 0.0000
+beat B045 f1324-1520 camera hold moving_steps 0 vel_max 0.0000
+beat B046 f1521-1638 camera hold moving_steps 0 vel_max 0.0000
+beat B047 f1639-1846 camera move moving_steps 4 vel_max 0.0013
+beat B048 f1847-1962 camera move moving_steps 115 vel_max 0.1152
+derived settle_gap_f 47 rush_lead_f 4 end_vel 0.0565 opening_dist 4.9695 rush_dist 9.1150
+RUN DONE

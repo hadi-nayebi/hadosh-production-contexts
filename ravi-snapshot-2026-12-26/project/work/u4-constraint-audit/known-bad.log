@@ -1,0 +1,33 @@
+plant missing-target class drawn verdict FAIL-MISSING-TARGET want FAIL-MISSING-TARGET OK
+plant named-target-absent class drawn verdict FAIL-MISSING-TARGET want FAIL-MISSING-TARGET OK
+plant nan-influence class drawn verdict NONFINITE want NONFINITE OK
+plant bool-influence class drawn verdict NONFINITE want NONFINITE OK
+plant string-mute class drawn verdict NONFINITE want NONFINITE OK
+plant short-record class drawn verdict NONFINITE want NONFINITE OK
+plant muted-but-drawn class drawn verdict MUTED-DRAWN want MUTED-DRAWN OK
+plant muted-never-drawn class never-drawn verdict MUTED want MUTED OK
+plant camera-constraint class camera verdict CAMERA-CONSTRAINT want CAMERA-CONSTRAINT OK
+plant unknown-type class drawn verdict FAIL-UNKNOWN-TYPE want FAIL-UNKNOWN-TYPE OK
+plant lowercase-type class drawn verdict FAIL-UNKNOWN-TYPE want FAIL-UNKNOWN-TYPE OK
+plant influence-over class drawn verdict FAIL-INFLUENCE-RANGE want FAIL-INFLUENCE-RANGE OK
+plant zero-influence class drawn verdict ZERO-INFLUENCE want ZERO-INFLUENCE OK
+plant clean-present class drawn verdict PRESENT want PRESENT OK
+plant targetless-limit class drawn verdict PRESENT want PRESENT OK
+plant none-owner class drawn verdict PASS-NONE want PASS-NONE OK
+plant constraints-not-list class drawn verdict NONFINITE want NONFINITE OK
+plant synonym-near-miss name Track | marker verdict PASS-NONE synonym True
+reference_u3_source source 1631 judged 1631 named_unjudged 0 difference 0
+reference_u3_source constraints 7 owners_with 4
+reference_u3_source owner_verdicts {'PASS-NONE': 1627, 'PRESENT': 3, 'ZERO-INFLUENCE': 1}
+reference_u3_source constraint_verdicts {'PRESENT': 6, 'ZERO-INFLUENCE': 1}
+reference_u3_source classes {'camera': 1, 'drawn': 1630}
+reference_u3_source types {'CAMERA': 1, 'CURVE': 49, 'EMPTY': 271, 'FONT': 91, 'LIGHT': 1, 'MESH': 1218}
+reference_u3_source owner B035 | Tether type EMPTY drawn 1 verdict PRESENT constraints [["COPY_LOCATION", "Live anchor", "B035 | Tether anchor", 1.0, false], ["STRETCH_TO", "Live length", "B035 | Tether target", 1.0, false]]
+reference_u3_source owner B035 | Tether target type EMPTY drawn 1 verdict PRESENT constraints [["COPY_LOCATION", "Anchor height", "B035 | Tether anchor", 1.0, false], ["COPY_LOCATION", "Grow from anchor", "B035 | Tether anchor", 1.0, false]]
+reference_u3_source owner Leader | houseboat rig type EMPTY drawn 1 verdict PRESENT constraints [["COPY_LOCATION", "Live anchor", "Leader | houseboat anchor", 1.0, false], ["STRETCH_TO", "Live length", "Leader | houseboat target", 1.0, false]]
+reference_u3_source owner Leader | houseboat target type EMPTY drawn 1 verdict ZERO-INFLUENCE constraints [["COPY_LOCATION", "Grow from anchor", "Leader | houseboat anchor", 0.0, false]]
+reference_u3_source synonym_near_miss 2 ['B017 | Follow the groove', 'Bench stretcher']
+reference_u3_gen_layout nonempty_constraints 0
+reference_u3_gen_spec leaders.json STRETCH_TO mentions 1
+reference_u3_gen_spec camera.json DAMPED_TRACK mentions 1
+KNOWN-BAD PASS

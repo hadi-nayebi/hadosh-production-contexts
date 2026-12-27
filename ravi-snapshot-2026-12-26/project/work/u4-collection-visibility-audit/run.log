@@ -1,0 +1,28 @@
+collections source 19 judged 19 named_unjudged 0 difference 0 named_in_dump 18 root 1 view_layers 2 layer_names ViewLayer,Under the prints
+collection verdicts EMPTY 2 LAYER-SPLIT 2 PASS 14 PASS-ROOT 1
+collection 00  •  Camera & light class named lib local declared 2 counted 2 drawn_any 2 pres_any 2 never 0 hide_render False excluded none children 0 obj_hide_render 0 obj_hide_viewport 0 obj_visible_false 0 verdict PASS flags none
+collection 01  •  Atelier class named lib local declared 390 counted 390 drawn_any 390 pres_any 390 never 0 hide_render False excluded none children 0 obj_hide_render 0 obj_hide_viewport 0 obj_visible_false 0 verdict PASS flags none
+collection 02  •  Cherry workbench class named lib local declared 16 counted 16 drawn_any 16 pres_any 16 never 0 hide_render False excluded none children 0 obj_hide_render 0 obj_hide_viewport 0 obj_visible_false 0 verdict PASS flags none
+collection 03  •  Brush jar class named lib local declared 44 counted 44 drawn_any 44 pres_any 44 never 0 hide_render False excluded none children 0 obj_hide_render 0 obj_hide_viewport 0 obj_visible_false 0 verdict PASS flags none
+collection 03.01   /   Inherited size register class named lib local declared 0 counted 0 drawn_any 0 pres_any 0 never 0 hide_render False excluded none children 0 obj_hide_render 0 obj_hide_viewport 0 obj_visible_false 0 verdict EMPTY flags none
+collection 03.02   /   Size and history class named lib local declared 62 counted 62 drawn_any 62 pres_any 62 never 0 hide_render False excluded none children 0 obj_hide_render 0 obj_hide_viewport 0 obj_visible_false 0 verdict PASS flags none
+collection 03.03   /   Place the boats class named lib local declared 0 counted 0 drawn_any 0 pres_any 0 never 0 hide_render False excluded none children 0 obj_hide_render 0 obj_hide_viewport 0 obj_visible_false 0 verdict EMPTY flags none
+collection 03.04   /   Direction and comparison class named lib local declared 133 counted 133 drawn_any 133 pres_any 133 never 0 hide_render False excluded none children 0 obj_hide_render 0 obj_hide_viewport 0 obj_visible_false 0 verdict PASS flags none
+collection 04  •  B001–02   /   English dictionary class named lib local declared 39 counted 39 drawn_any 36 pres_any 39 never 3 hide_render False excluded none children 0 obj_hide_render 0 obj_hide_viewport 0 obj_visible_false 0 verdict PASS flags none
+collection 04.01    /   Size, history and speed class named lib local declared 334 counted 334 drawn_any 334 pres_any 334 never 0 hide_render False excluded none children 0 obj_hide_render 0 obj_hide_viewport 0 obj_visible_false 0 verdict PASS flags none
+collection 05  •  Terminal & keyboard class named lib local declared 181 counted 181 drawn_any 175 pres_any 181 never 6 hide_render False excluded none children 0 obj_hide_render 15 obj_hide_viewport 15 obj_visible_false 15 verdict PASS flags none
+collection 06  •  B007   /   The idea class named lib local declared 29 counted 29 drawn_any 1 pres_any 29 never 28 hide_render False excluded none children 0 obj_hide_render 0 obj_hide_viewport 0 obj_visible_false 0 verdict PASS flags LOW-DRAWN
+collection 07  •  B001–03   /   The task class named lib local declared 21 counted 21 drawn_any 2 pres_any 21 never 19 hide_render False excluded none children 0 obj_hide_render 0 obj_hide_viewport 0 obj_visible_false 0 verdict PASS flags LOW-DRAWN
+collection 08  •  B004–06   /   Where to begin class named lib local declared 24 counted 24 drawn_any 0 pres_any 24 never 24 hide_render False excluded none children 0 obj_hide_render 0 obj_hide_viewport 0 obj_visible_false 0 verdict PASS flags LOW-DRAWN
+collection 10  •  B008   /   Ceramic tray class named lib local declared 2 counted 2 drawn_any 2 pres_any 2 never 0 hide_render False excluded none children 0 obj_hide_render 0 obj_hide_viewport 0 obj_visible_false 0 verdict PASS flags none
+collection B048  •  Inside the computer class named lib local declared 3 counted 3 drawn_any 3 pres_any 3 never 0 hide_render False excluded none children 0 obj_hide_render 1 obj_hide_viewport 1 obj_visible_false 1 verdict PASS flags none
+collection Dissolve | linked surfaces class named lib local declared 45 counted 45 drawn_any 0 pres_any 0 never 45 hide_render False excluded ViewLayer children 0 obj_hide_render 1 obj_hide_viewport 1 obj_visible_false 45 verdict LAYER-SPLIT flags none
+collection Printed surfaces class named lib local declared 45 counted 45 drawn_any 45 pres_any 45 never 0 hide_render False excluded Under the prints children 0 obj_hide_render 1 obj_hide_viewport 0 obj_visible_false 0 verdict LAYER-SPLIT flags none
+collection Scene Collection class root lib scene declared 6 counted 6 drawn_any 6 pres_any 6 never 0 hide_render False excluded none children 18 obj_hide_render 0 obj_hide_viewport 0 obj_visible_false 0 verdict PASS-ROOT flags ROOT-ONLY-MEMBERS
+objects source 1376 judged 1376 named_unjudged 0 difference 0 memberships 1376 unique_objects 1376 multi 0 no_collection 0 root_only 6
+object verdicts PASS 1376
+object hide_render_true 18 hide_viewport_true 17 visible_false 61 hide_anim 107 collection_hidden_objects 0
+vlc rows 38 vlc_hide_render_true 0 collection_hide_render_true 0 collection_children_total 0 collection_lib_local 18
+low_drawn_collections 3 names 06  •  B007   /   The idea;07  •  B001–03   /   The task;08  •  B004–06   /   Where to begin
+root_only_names 6 B040 | Photograph;B046 | FOURTH underline;Indicator | FOURTH;Photo | Full frame;Photo | paper;Photo | rim
+collections_csv_rows 19 objects_csv_rows 1376

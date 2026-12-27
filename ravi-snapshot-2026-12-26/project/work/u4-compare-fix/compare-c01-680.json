@@ -1,0 +1,1259 @@
+{
+ "job": "U4-COMPARE",
+ "verdict": "FAIL",
+ "n_fails": 49311,
+ "fails_by_kind": {
+  "boat-shaft-geometry": 8275,
+  "head-geometry": 5185,
+  "head-geometry-refused": 1,
+  "look-channel": 168,
+  "look-channel-missing": 150,
+  "matrix": 27313,
+  "missing-in-gen": 13,
+  "presence": 8204,
+  "replacement-missing": 2
+ },
+ "frames": [
+  1,
+  680
+ ],
+ "gen_sha256": "eb1a4de36cb57537aa9c0ed2dff932cf0d72b00da973e4a7b026ea28fa33e430",
+ "ref_source_sha256": "e6ecc3aafe98557c0d0aa69472a14cc98b487729cd687cd3354fb0f38dc24901",
+ "judged": {
+  "matrix": 548502,
+  "presence": 702440,
+  "colour": 565559,
+  "head_geometry": 8732,
+  "camera_px": 13062,
+  "presence_readable": 1680960,
+  "sign": 6120,
+  "finite": 1150428,
+  "removed": 1,
+  "judged_difference": 0,
+  "boat_arrow": 8275,
+  "leader": 50,
+  "channels": 239360,
+  "look": 269960,
+  "camera_lens": 2720
+ },
+ "declared_unjudged": {
+  "entries": [
+   "emphasis-on-word",
+   "exit-shrink-14f",
+   "text-face-constraint",
+   "leader-only-when-needed",
+   "retime-pending",
+   "unit-opening-lead",
+   "model-paint-exempt",
+   "question-stillness-b041"
+  ],
+  "channel_owner_missing": 0,
+  "look_absent_gen": 6,
+  "look_unmapped_gen": 16,
+  "look_unmapped_ref": 134,
+  "sz_fade_gen": 16
+ },
+ "camera_worst_px": 0.005680895813823306,
+ "fails": [
+  [
+   58,
+   "Arrowhead",
+   "head-geometry-refused",
+   "declared head 'Arrowhead' has GEN name 'Arrowhead': not 'Arrowhead | '<boat|rod>, so no head judge applies; declare its geometry or a built name (entry arrow-world-size); drawn on 457 frame(s) in range, geometry not judged until declared"
+  ],
+  [
+   1,
+   "Major axis",
+   "replacement-missing",
+   "Origin grid | Grid \u2022 size and history | axes"
+  ],
+  [
+   1,
+   "Major axis.001",
+   "replacement-missing",
+   "Origin grid | Grid \u2022 size and history | axes"
+  ],
+  [
+   54,
+   "Scale notch",
+   "matrix",
+   "err 1.821e-03"
+  ],
+  [
+   55,
+   "Scale notch",
+   "matrix",
+   "err 7.160e-03"
+  ],
+  [
+   56,
+   "Scale notch",
+   "matrix",
+   "err 1.583e-02"
+  ],
+  [
+   57,
+   "Scale notch",
+   "matrix",
+   "err 2.766e-02"
+  ],
+  [
+   58,
+   "Scale notch",
+   "matrix",
+   "err 4.244e-02"
+  ],
+  [
+   59,
+   "Scale notch",
+   "matrix",
+   "err 6.001e-02"
+  ],
+  [
+   60,
+   "Scale notch",
+   "matrix",
+   "err 8.018e-02"
+  ],
+  [
+   61,
+   "Scale notch",
+   "matrix",
+   "err 1.028e-01"
+  ],
+  [
+   62,
+   "Scale notch",
+   "matrix",
+   "err 1.276e-01"
+  ],
+  [
+   63,
+   "Scale notch",
+   "matrix",
+   "err 1.544e-01"
+  ],
+  [
+   64,
+   "Scale notch",
+   "matrix",
+   "err 1.831e-01"
+  ],
+  [
+   65,
+   "Scale notch",
+   "matrix",
+   "err 2.135e-01"
+  ],
+  [
+   66,
+   "Scale notch",
+   "matrix",
+   "err 2.454e-01"
+  ],
+  [
+   67,
+   "Scale notch",
+   "matrix",
+   "err 2.785e-01"
+  ],
+  [
+   68,
+   "Scale notch",
+   "matrix",
+   "err 3.128e-01"
+  ],
+  [
+   69,
+   "Scale notch",
+   "matrix",
+   "err 3.481e-01"
+  ],
+  [
+   70,
+   "Scale notch",
+   "matrix",
+   "err 3.840e-01"
+  ],
+  [
+   71,
+   "Scale notch",
+   "matrix",
+   "err 4.206e-01"
+  ],
+  [
+   72,
+   "Scale notch",
+   "matrix",
+   "err 4.575e-01"
+  ],
+  [
+   73,
+   "Scale notch",
+   "matrix",
+   "err 4.947e-01"
+  ],
+  [
+   74,
+   "Scale notch",
+   "matrix",
+   "err 5.318e-01"
+  ],
+  [
+   75,
+   "Scale notch",
+   "matrix",
+   "err 5.688e-01"
+  ],
+  [
+   76,
+   "Scale notch",
+   "matrix",
+   "err 6.054e-01"
+  ],
+  [
+   77,
+   "Scale notch",
+   "matrix",
+   "err 6.415e-01"
+  ],
+  [
+   78,
+   "Scale notch",
+   "matrix",
+   "err 6.768e-01"
+  ],
+  [
+   79,
+   "Scale notch",
+   "matrix",
+   "err 7.113e-01"
+  ],
+  [
+   80,
+   "Scale notch",
+   "matrix",
+   "err 7.446e-01"
+  ],
+  [
+   81,
+   "Scale notch",
+   "matrix",
+   "err 7.767e-01"
+  ],
+  [
+   82,
+   "Scale notch",
+   "matrix",
+   "err 8.073e-01"
+  ],
+  [
+   83,
+   "Scale notch",
+   "matrix",
+   "err 8.363e-01"
+  ],
+  [
+   84,
+   "Scale notch",
+   "matrix",
+   "err 8.634e-01"
+  ],
+  [
+   85,
+   "Scale notch",
+   "matrix",
+   "err 8.886e-01"
+  ],
+  [
+   86,
+   "Scale notch",
+   "matrix",
+   "err 9.115e-01"
+  ],
+  [
+   87,
+   "Scale notch",
+   "matrix",
+   "err 9.320e-01"
+  ],
+  [
+   88,
+   "Scale notch",
+   "matrix",
+   "err 9.500e-01"
+  ],
+  [
+   89,
+   "Scale notch",
+   "matrix",
+   "err 9.652e-01"
+  ],
+  [
+   90,
+   "Scale notch",
+   "matrix",
+   "err 9.777e-01"
+  ],
+  [
+   91,
+   "Scale notch",
+   "matrix",
+   "err 9.875e-01"
+  ],
+  [
+   92,
+   "Scale notch",
+   "matrix",
+   "err 1.102e+00"
+  ],
+  [
+   93,
+   "Scale notch",
+   "matrix",
+   "err 1.378e+00"
+  ],
+  [
+   54,
+   "Scale notch.001",
+   "matrix",
+   "err 1.821e-03"
+  ],
+  [
+   55,
+   "Scale notch.001",
+   "matrix",
+   "err 7.160e-03"
+  ],
+  [
+   56,
+   "Scale notch.001",
+   "matrix",
+   "err 1.583e-02"
+  ],
+  [
+   57,
+   "Scale notch.001",
+   "matrix",
+   "err 2.766e-02"
+  ],
+  [
+   58,
+   "Scale notch.001",
+   "matrix",
+   "err 4.244e-02"
+  ],
+  [
+   59,
+   "Scale notch.001",
+   "matrix",
+   "err 6.001e-02"
+  ],
+  [
+   60,
+   "Scale notch.001",
+   "matrix",
+   "err 8.018e-02"
+  ],
+  [
+   61,
+   "Scale notch.001",
+   "matrix",
+   "err 1.028e-01"
+  ],
+  [
+   62,
+   "Scale notch.001",
+   "matrix",
+   "err 1.276e-01"
+  ],
+  [
+   63,
+   "Scale notch.001",
+   "matrix",
+   "err 1.544e-01"
+  ],
+  [
+   64,
+   "Scale notch.001",
+   "matrix",
+   "err 1.831e-01"
+  ],
+  [
+   65,
+   "Scale notch.001",
+   "matrix",
+   "err 2.135e-01"
+  ],
+  [
+   66,
+   "Scale notch.001",
+   "matrix",
+   "err 2.454e-01"
+  ],
+  [
+   67,
+   "Scale notch.001",
+   "matrix",
+   "err 2.785e-01"
+  ],
+  [
+   68,
+   "Scale notch.001",
+   "matrix",
+   "err 3.128e-01"
+  ],
+  [
+   69,
+   "Scale notch.001",
+   "matrix",
+   "err 3.481e-01"
+  ],
+  [
+   70,
+   "Scale notch.001",
+   "matrix",
+   "err 3.840e-01"
+  ],
+  [
+   71,
+   "Scale notch.001",
+   "matrix",
+   "err 4.206e-01"
+  ],
+  [
+   72,
+   "Scale notch.001",
+   "matrix",
+   "err 4.575e-01"
+  ],
+  [
+   73,
+   "Scale notch.001",
+   "matrix",
+   "err 4.947e-01"
+  ],
+  [
+   74,
+   "Scale notch.001",
+   "matrix",
+   "err 5.318e-01"
+  ],
+  [
+   75,
+   "Scale notch.001",
+   "matrix",
+   "err 5.688e-01"
+  ],
+  [
+   76,
+   "Scale notch.001",
+   "matrix",
+   "err 6.054e-01"
+  ],
+  [
+   77,
+   "Scale notch.001",
+   "matrix",
+   "err 6.415e-01"
+  ],
+  [
+   78,
+   "Scale notch.001",
+   "matrix",
+   "err 6.768e-01"
+  ],
+  [
+   79,
+   "Scale notch.001",
+   "matrix",
+   "err 7.113e-01"
+  ],
+  [
+   80,
+   "Scale notch.001",
+   "matrix",
+   "err 7.446e-01"
+  ],
+  [
+   81,
+   "Scale notch.001",
+   "matrix",
+   "err 7.767e-01"
+  ],
+  [
+   82,
+   "Scale notch.001",
+   "matrix",
+   "err 8.073e-01"
+  ],
+  [
+   83,
+   "Scale notch.001",
+   "matrix",
+   "err 8.363e-01"
+  ],
+  [
+   84,
+   "Scale notch.001",
+   "matrix",
+   "err 8.634e-01"
+  ],
+  [
+   85,
+   "Scale notch.001",
+   "matrix",
+   "err 8.886e-01"
+  ],
+  [
+   86,
+   "Scale notch.001",
+   "matrix",
+   "err 9.115e-01"
+  ],
+  [
+   87,
+   "Scale notch.001",
+   "matrix",
+   "err 9.320e-01"
+  ],
+  [
+   88,
+   "Scale notch.001",
+   "matrix",
+   "err 9.500e-01"
+  ],
+  [
+   89,
+   "Scale notch.001",
+   "matrix",
+   "err 9.652e-01"
+  ],
+  [
+   90,
+   "Scale notch.001",
+   "matrix",
+   "err 9.777e-01"
+  ],
+  [
+   91,
+   "Scale notch.001",
+   "matrix",
+   "err 9.875e-01"
+  ],
+  [
+   92,
+   "Scale notch.001",
+   "matrix",
+   "err 9.944e-01"
+  ],
+  [
+   93,
+   "Scale notch.001",
+   "matrix",
+   "err 1.033e+00"
+  ],
+  [
+   54,
+   "Scale notch.002",
+   "matrix",
+   "err 1.821e-03"
+  ],
+  [
+   55,
+   "Scale notch.002",
+   "matrix",
+   "err 7.160e-03"
+  ],
+  [
+   56,
+   "Scale notch.002",
+   "matrix",
+   "err 1.583e-02"
+  ],
+  [
+   57,
+   "Scale notch.002",
+   "matrix",
+   "err 2.766e-02"
+  ],
+  [
+   58,
+   "Scale notch.002",
+   "matrix",
+   "err 4.244e-02"
+  ],
+  [
+   59,
+   "Scale notch.002",
+   "matrix",
+   "err 6.001e-02"
+  ],
+  [
+   60,
+   "Scale notch.002",
+   "matrix",
+   "err 8.018e-02"
+  ],
+  [
+   61,
+   "Scale notch.002",
+   "matrix",
+   "err 1.028e-01"
+  ],
+  [
+   62,
+   "Scale notch.002",
+   "matrix",
+   "err 1.276e-01"
+  ],
+  [
+   63,
+   "Scale notch.002",
+   "matrix",
+   "err 1.544e-01"
+  ],
+  [
+   64,
+   "Scale notch.002",
+   "matrix",
+   "err 1.831e-01"
+  ],
+  [
+   65,
+   "Scale notch.002",
+   "matrix",
+   "err 2.135e-01"
+  ],
+  [
+   66,
+   "Scale notch.002",
+   "matrix",
+   "err 2.454e-01"
+  ],
+  [
+   67,
+   "Scale notch.002",
+   "matrix",
+   "err 2.785e-01"
+  ],
+  [
+   68,
+   "Scale notch.002",
+   "matrix",
+   "err 3.128e-01"
+  ],
+  [
+   69,
+   "Scale notch.002",
+   "matrix",
+   "err 3.481e-01"
+  ],
+  [
+   70,
+   "Scale notch.002",
+   "matrix",
+   "err 3.840e-01"
+  ],
+  [
+   71,
+   "Scale notch.002",
+   "matrix",
+   "err 4.206e-01"
+  ],
+  [
+   72,
+   "Scale notch.002",
+   "matrix",
+   "err 4.575e-01"
+  ],
+  [
+   73,
+   "Scale notch.002",
+   "matrix",
+   "err 4.947e-01"
+  ],
+  [
+   74,
+   "Scale notch.002",
+   "matrix",
+   "err 5.318e-01"
+  ],
+  [
+   75,
+   "Scale notch.002",
+   "matrix",
+   "err 5.688e-01"
+  ],
+  [
+   76,
+   "Scale notch.002",
+   "matrix",
+   "err 6.054e-01"
+  ],
+  [
+   77,
+   "Scale notch.002",
+   "matrix",
+   "err 6.415e-01"
+  ],
+  [
+   78,
+   "Scale notch.002",
+   "matrix",
+   "err 6.768e-01"
+  ],
+  [
+   79,
+   "Scale notch.002",
+   "matrix",
+   "err 7.113e-01"
+  ],
+  [
+   80,
+   "Scale notch.002",
+   "matrix",
+   "err 7.446e-01"
+  ],
+  [
+   81,
+   "Scale notch.002",
+   "matrix",
+   "err 7.767e-01"
+  ],
+  [
+   82,
+   "Scale notch.002",
+   "matrix",
+   "err 8.073e-01"
+  ],
+  [
+   83,
+   "Scale notch.002",
+   "matrix",
+   "err 8.363e-01"
+  ],
+  [
+   84,
+   "Scale notch.002",
+   "matrix",
+   "err 8.634e-01"
+  ],
+  [
+   85,
+   "Scale notch.002",
+   "matrix",
+   "err 8.886e-01"
+  ],
+  [
+   86,
+   "Scale notch.002",
+   "matrix",
+   "err 9.115e-01"
+  ],
+  [
+   87,
+   "Scale notch.002",
+   "matrix",
+   "err 9.320e-01"
+  ],
+  [
+   88,
+   "Scale notch.002",
+   "matrix",
+   "err 9.500e-01"
+  ],
+  [
+   89,
+   "Scale notch.002",
+   "matrix",
+   "err 9.652e-01"
+  ],
+  [
+   90,
+   "Scale notch.002",
+   "matrix",
+   "err 9.777e-01"
+  ],
+  [
+   91,
+   "Scale notch.002",
+   "matrix",
+   "err 9.875e-01"
+  ],
+  [
+   92,
+   "Scale notch.002",
+   "matrix",
+   "err 9.944e-01"
+  ],
+  [
+   93,
+   "Scale notch.002",
+   "matrix",
+   "err 9.986e-01"
+  ],
+  [
+   54,
+   "Scale notch.003",
+   "matrix",
+   "err 1.821e-03"
+  ],
+  [
+   55,
+   "Scale notch.003",
+   "matrix",
+   "err 7.160e-03"
+  ],
+  [
+   56,
+   "Scale notch.003",
+   "matrix",
+   "err 1.583e-02"
+  ],
+  [
+   57,
+   "Scale notch.003",
+   "matrix",
+   "err 2.766e-02"
+  ],
+  [
+   58,
+   "Scale notch.003",
+   "matrix",
+   "err 4.244e-02"
+  ],
+  [
+   59,
+   "Scale notch.003",
+   "matrix",
+   "err 6.001e-02"
+  ],
+  [
+   60,
+   "Scale notch.003",
+   "matrix",
+   "err 8.018e-02"
+  ],
+  [
+   61,
+   "Scale notch.003",
+   "matrix",
+   "err 1.028e-01"
+  ],
+  [
+   62,
+   "Scale notch.003",
+   "matrix",
+   "err 1.276e-01"
+  ],
+  [
+   63,
+   "Scale notch.003",
+   "matrix",
+   "err 1.544e-01"
+  ],
+  [
+   64,
+   "Scale notch.003",
+   "matrix",
+   "err 1.831e-01"
+  ],
+  [
+   65,
+   "Scale notch.003",
+   "matrix",
+   "err 2.135e-01"
+  ],
+  [
+   66,
+   "Scale notch.003",
+   "matrix",
+   "err 2.454e-01"
+  ],
+  [
+   67,
+   "Scale notch.003",
+   "matrix",
+   "err 2.785e-01"
+  ],
+  [
+   68,
+   "Scale notch.003",
+   "matrix",
+   "err 3.128e-01"
+  ],
+  [
+   69,
+   "Scale notch.003",
+   "matrix",
+   "err 3.481e-01"
+  ],
+  [
+   70,
+   "Scale notch.003",
+   "matrix",
+   "err 3.840e-01"
+  ],
+  [
+   71,
+   "Scale notch.003",
+   "matrix",
+   "err 4.206e-01"
+  ],
+  [
+   72,
+   "Scale notch.003",
+   "matrix",
+   "err 4.575e-01"
+  ],
+  [
+   73,
+   "Scale notch.003",
+   "matrix",
+   "err 4.947e-01"
+  ],
+  [
+   74,
+   "Scale notch.003",
+   "matrix",
+   "err 5.318e-01"
+  ],
+  [
+   75,
+   "Scale notch.003",
+   "matrix",
+   "err 5.688e-01"
+  ],
+  [
+   76,
+   "Scale notch.003",
+   "matrix",
+   "err 6.054e-01"
+  ],
+  [
+   77,
+   "Scale notch.003",
+   "matrix",
+   "err 6.415e-01"
+  ],
+  [
+   78,
+   "Scale notch.003",
+   "matrix",
+   "err 6.768e-01"
+  ],
+  [
+   79,
+   "Scale notch.003",
+   "matrix",
+   "err 7.113e-01"
+  ],
+  [
+   80,
+   "Scale notch.003",
+   "matrix",
+   "err 7.446e-01"
+  ],
+  [
+   81,
+   "Scale notch.003",
+   "matrix",
+   "err 7.767e-01"
+  ],
+  [
+   82,
+   "Scale notch.003",
+   "matrix",
+   "err 8.073e-01"
+  ],
+  [
+   83,
+   "Scale notch.003",
+   "matrix",
+   "err 8.363e-01"
+  ],
+  [
+   84,
+   "Scale notch.003",
+   "matrix",
+   "err 8.634e-01"
+  ],
+  [
+   85,
+   "Scale notch.003",
+   "matrix",
+   "err 8.886e-01"
+  ],
+  [
+   86,
+   "Scale notch.003",
+   "matrix",
+   "err 9.115e-01"
+  ],
+  [
+   87,
+   "Scale notch.003",
+   "matrix",
+   "err 9.320e-01"
+  ],
+  [
+   88,
+   "Scale notch.003",
+   "matrix",
+   "err 9.500e-01"
+  ],
+  [
+   89,
+   "Scale notch.003",
+   "matrix",
+   "err 9.652e-01"
+  ],
+  [
+   90,
+   "Scale notch.003",
+   "matrix",
+   "err 9.777e-01"
+  ],
+  [
+   91,
+   "Scale notch.003",
+   "matrix",
+   "err 9.875e-01"
+  ],
+  [
+   92,
+   "Scale notch.003",
+   "matrix",
+   "err 9.944e-01"
+  ],
+  [
+   93,
+   "Scale notch.003",
+   "matrix",
+   "err 9.986e-01"
+  ],
+  [
+   54,
+   "Scale notch.004",
+   "matrix",
+   "err 1.821e-03"
+  ],
+  [
+   55,
+   "Scale notch.004",
+   "matrix",
+   "err 7.160e-03"
+  ],
+  [
+   56,
+   "Scale notch.004",
+   "matrix",
+   "err 1.583e-02"
+  ],
+  [
+   57,
+   "Scale notch.004",
+   "matrix",
+   "err 2.766e-02"
+  ],
+  [
+   58,
+   "Scale notch.004",
+   "matrix",
+   "err 4.244e-02"
+  ],
+  [
+   59,
+   "Scale notch.004",
+   "matrix",
+   "err 6.001e-02"
+  ],
+  [
+   60,
+   "Scale notch.004",
+   "matrix",
+   "err 8.018e-02"
+  ],
+  [
+   61,
+   "Scale notch.004",
+   "matrix",
+   "err 1.028e-01"
+  ],
+  [
+   62,
+   "Scale notch.004",
+   "matrix",
+   "err 1.276e-01"
+  ],
+  [
+   63,
+   "Scale notch.004",
+   "matrix",
+   "err 1.544e-01"
+  ],
+  [
+   64,
+   "Scale notch.004",
+   "matrix",
+   "err 1.831e-01"
+  ],
+  [
+   65,
+   "Scale notch.004",
+   "matrix",
+   "err 2.135e-01"
+  ],
+  [
+   66,
+   "Scale notch.004",
+   "matrix",
+   "err 2.454e-01"
+  ],
+  [
+   67,
+   "Scale notch.004",
+   "matrix",
+   "err 2.785e-01"
+  ],
+  [
+   68,
+   "Scale notch.004",
+   "matrix",
+   "err 3.128e-01"
+  ],
+  [
+   69,
+   "Scale notch.004",
+   "matrix",
+   "err 3.481e-01"
+  ],
+  [
+   70,
+   "Scale notch.004",
+   "matrix",
+   "err 3.840e-01"
+  ],
+  [
+   71,
+   "Scale notch.004",
+   "matrix",
+   "err 4.206e-01"
+  ],
+  [
+   72,
+   "Scale notch.004",
+   "matrix",
+   "err 4.575e-01"
+  ],
+  [
+   73,
+   "Scale notch.004",
+   "matrix",
+   "err 4.947e-01"
+  ],
+  [
+   74,
+   "Scale notch.004",
+   "matrix",
+   "err 5.318e-01"
+  ],
+  [
+   75,
+   "Scale notch.004",
+   "matrix",
+   "err 5.688e-01"
+  ],
+  [
+   76,
+   "Scale notch.004",
+   "matrix",
+   "err 6.054e-01"
+  ],
+  [
+   77,
+   "Scale notch.004",
+   "matrix",
+   "err 6.415e-01"
+  ],
+  [
+   78,
+   "Scale notch.004",
+   "matrix",
+   "err 6.768e-01"
+  ],
+  [
+   79,
+   "Scale notch.004",
+   "matrix",
+   "err 7.113e-01"
+  ],
+  [
+   80,
+   "Scale notch.004",
+   "matrix",
+   "err 7.446e-01"
+  ],
+  [
+   81,
+   "Scale notch.004",
+   "matrix",
+   "err 7.767e-01"
+  ],
+  [
+   82,
+   "Scale notch.004",
+   "matrix",
+   "err 8.073e-01"
+  ],
+  [
+   83,
+   "Scale notch.004",
+   "matrix",
+   "err 8.363e-01"
+  ],
+  [
+   84,
+   "Scale notch.004",
+   "matrix",
+   "err 8.634e-01"
+  ],
+  [
+   85,
+   "Scale notch.004",
+   "matrix",
+   "err 8.886e-01"
+  ],
+  [
+   86,
+   "Scale notch.004",
+   "matrix",
+   "err 9.115e-01"
+  ],
+  [
+   87,
+   "Scale notch.004",
+   "matrix",
+   "err 9.320e-01"
+  ],
+  [
+   88,
+   "Scale notch.004",
+   "matrix",
+   "err 9.500e-01"
+  ],
+  [
+   89,
+   "Scale notch.004",
+   "matrix",
+   "err 9.652e-01"
+  ],
+  [
+   90,
+   "Scale notch.004",
+   "matrix",
+   "err 9.777e-01"
+  ]
+ ]
+}

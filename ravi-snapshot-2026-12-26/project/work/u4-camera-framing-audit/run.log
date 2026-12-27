@@ -1,0 +1,42 @@
+census: keys 1516, drawn keys 1356, drawn frames 1902808, drawn frames with colour alpha<=0.05 0
+census: curve geometry extracted for 25 base objects
+census rows 1356 (drawn keys 1356, difference 0)
+status: {'unjudged-rig': 186, 'judged': 1008, 'unjudged-camera': 1, 'unjudged-light': 1, 'unjudged-font-no-stored-geometry': 160}
+OUT objects 743
+TIGHT objects 505
+PARTIAL objects 275
+BEHIND objects 281
+out/partial objects by worst-frame beat: {'B036': 119, 'B037': 13, 'B040': 2, 'B048': 609}
+FONT unjudged 160, origin outside frame at worst 120, origin behind camera 102
+worst 30 judged margins:
+  -134331.9 px f1938 B048 Wall trim out f1-1938 partial f1939-1950 behind f1951-1962
+  -114077.9 px f1957 B048 Fitted planks.004 out f1-1957 partial f1958-1962 behind -
+  -107491.5 px f1950 B048 Turned legs.004 out f1-1950 partial f1951-1962 behind -
+  -103970.9 px f1928 B048 Fitted planks.002 out f1-1928 partial f1929-1952 behind f1953-1962
+  -101727.6 px f1951 B048 Turned legs.005 out f1-1951 partial f1952-1962 behind -
+  -101564.4 px f84 B036 Oiled floorboard out f1-84 partial f85-1962 behind -
+  -100966.8 px f1928 B048 Wheel-thrown pottery.019 out f1-1928 partial f1929-1950 behind f1951-1962
+  -100758.8 px f1943 B048 Handle.007 out f1-1943 partial f1944 behind f1945-1962
+  -100624.2 px f1940 B048 Fitted planks.003 out f1-1940 partial f1941-1962 behind -
+  -100245.4 px f1945 B048 Ferrule.004 out f1-1945 partial f1946 behind f1947-1962
+  -99969.9 px f1938 B048 Seat detail out f1-1938 partial f1939-1961 behind f1962
+  -99389.4 px f84 B036 Oiled floorboard.019 out f1-84,f1868-1888 partial f85-1867,f1889-1962 behind -
+  -96394.1 px f1938 B048 Glazed belly out f1-1938 partial f1939-1951 behind f1952-1962
+  -94848.4 px f1939 B048 Sable.002 out f1-1939 partial f1940-1941 behind f1942-1962
+  -94823.8 px f1940 B048 Interior out f1-1940 partial f1941-1946 behind f1947-1962
+  -94583.5 px f1939 B048 Ferrule.003 out f1-1939 partial f1940 behind f1941-1962
+  -91603.3 px f1895 B048 Cherry | hardwood bench surface out f1-1895 partial f1896-1962 behind -
+  -91450.5 px f84 B036 Oiled floorboard.001 out f1-84 partial f85-1962 behind -
+  -89275.5 px f84 B036 Oiled floorboard.018 out f1-84,f1871-1883 partial f85-1870,f1884-1962 behind -
+  -86493.6 px f1940 B048 Handle.002 out f1-1940 partial f1941-1944 behind f1945-1962
+  -86102.3 px f1930 B048 Porcelain lid.008 out f1-1930 partial f1931-1944 behind f1945-1962
+  -86048.6 px f1939 B048 Handle.005 out f1-1939 partial f1940-1944 behind f1945-1962
+  -85292.1 px f1938 B048 Sable.003 out f1-1938 partial f1939-1940 behind f1941-1962
+  -82979.4 px f1938 B048 Seat insert out f1-1938 partial f1939-1960 behind f1961-1962
+  -82849.7 px f1898 B048 Mortise | plug out f1-1898 partial - behind f1899-1962
+  -81336.7 px f84 B036 Oiled floorboard.002 out f1-84 partial f85-1962 behind -
+  -81244.2 px f1925 B048 Wheel-thrown pottery.020 out f1-1925 partial f1926-1938 behind f1939-1962
+  -79161.6 px f84 B036 Oiled floorboard.017 out f1-84 partial f85-1962 behind -
+  -78953.4 px f1931 B048 Cover | gilt edge out f1-1931 partial f1932-1934 behind f1935-1962
+  -78703.0 px f1942 B048 Sable.001 out f1-1942 partial f1943-1944 behind f1945-1962
+csv rows 1356 work/u4-camera-framing-audit/objects.csv

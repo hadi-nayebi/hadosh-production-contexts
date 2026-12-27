@@ -1,0 +1,5 @@
+name,type,mute,blend_type,use_alpha,use_clamp,layer,inputs,outputs,verdict
+Render Layers,CompositorNodeRLayers,False,,,,ViewLayer,0,31,PASS
+Render Layers.001,CompositorNodeRLayers,False,,,,Under the prints,0,31,PASS
+Mix,CompositorNodeMixRGB,False,MIX,False,False,,3,1,PASS
+Composite,CompositorNodeComposite,False,,True,,,2,0,PASS

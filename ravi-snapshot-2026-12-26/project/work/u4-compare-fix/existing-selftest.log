@@ -1,0 +1,89 @@
+honest-c01 rc 0 PASS fails 0 
+   judged {'matrix': 575687, 'presence': 725560, 'colour': 575687, 'head_geometry': 0, 'camera_px': 13062, 'presence_readable': 1787040, 'sign': 0, 'finite': 1151374, 'removed': 0, 'judged_difference': 0, 'channels': 325720, 'look': 0, 'camera_lens': 2720}
+honest-c01c02 rc 0 PASS fails 0 
+   judged {'matrix': 1102051, 'presence': 1431694, 'colour': 1102051, 'head_geometry': 0, 'camera_px': 25589, 'presence_readable': 3411144, 'sign': 0, 'finite': 2204102, 'removed': 0, 'judged_difference': 0, 'channels': 621742, 'look': 0, 'camera_lens': 5192}
+honest-c02 rc 0 PASS fails 0 
+   judged {'matrix': 526364, 'presence': 546312, 'colour': 526364, 'head_geometry': 0, 'camera_px': 12527, 'presence_readable': 1624104, 'sign': 0, 'finite': 1052728, 'removed': 0, 'judged_difference': 0, 'channels': 296022, 'look': 0, 'camera_lens': 2472}
+full-1962 rc 1 FAIL fails 22 [1865, 'B001 | LLM#2', 'presence-unreadable', 'gen presence value 255 on 98 frame(s): unreadable, never judged as hidden']
+   full-range fail names: [('channel', 'B001 | LLM#2|body_hash'), ('channel', 'B007 | Google#2|body_hash'), ('channel', 'Echo | fork#2|bevel_end'), ('channel', 'Echo | fork#2|bevel_start'), ('channel', 'Echo | fork.001#2|bevel_end'), ('channel', 'Echo | fork.001#2|bevel_start'), ('channel', 'Echo | junction#2|bevel_end'), ('channel', 'Echo | junction#2|bevel_start'), ('channel', 'Echo | opening#2|bevel_end'), ('channel', 'Echo | opening#2|bevel_start'), ('presence-unreadable', 'B001 | LLM#2'), ('presence-unreadable', 'B007 | Google#2'), ('presence-unreadable', 'Echo | fork#2'), ('presence-unreadable', 'Echo | fork.001#2'), ('presence-unreadable', 'Echo | junction#2'), ('presence-unreadable', 'Echo | opening#2')]
+plant target 'CRT | grille 01' frame 11
+nan-matrix rc 1 FAIL fails 2 [11, 'CRT | grille 01', 'non-finite', 'gen matrix/colour non-finite on 1 drawn frame(s)']
+   caught by name: [11, 'CRT | grille 01', 'non-finite', 'gen matrix/colour non-finite on 1 drawn frame(s)']
+nan-colour rc 1 FAIL fails 2 [11, 'CRT | grille 01', 'non-finite', 'gen matrix/colour non-finite on 1 drawn frame(s)']
+   caught by name: [11, 'CRT | grille 01', 'non-finite', 'gen matrix/colour non-finite on 1 drawn frame(s)']
+inf-matrix rc 1 FAIL fails 2 [11, 'CRT | grille 01', 'non-finite', 'gen matrix/colour non-finite on 1 drawn frame(s)']
+   caught by name: [11, 'CRT | grille 01', 'non-finite', 'gen matrix/colour non-finite on 1 drawn frame(s)']
+matrix-1e-3 rc 1 FAIL fails 1 [11, 'CRT | grille 01', 'matrix', 'err 9.999e-04']
+   caught by name: [11, 'CRT | grille 01', 'matrix', 'err 9.999e-04']
+matrix-5e-5-over-tol rc 1 FAIL fails 1 [11, 'CRT | grille 01', 'matrix', 'err 5.007e-05']
+   caught by name: [11, 'CRT | grille 01', 'matrix', 'err 5.007e-05']
+colour-0.01 rc 1 FAIL fails 1 [11, 'CRT | grille 01', 'colour', 'err 1.000e-02']
+   caught by name: [11, 'CRT | grille 01', 'colour', 'err 1.000e-02']
+dropped-frame rc 1 FAIL fails 1 [11, 'CRT | grille 01', 'presence', 'ref True gen False']
+   caught by name: [11, 'CRT | grille 01', 'presence', 'ref True gen False']
+scale-hidden-frame rc 1 FAIL fails 1 [11, 'CRT | grille 01', 'presence', 'ref True gen False']
+   caught by name: [11, 'CRT | grille 01', 'presence', 'ref True gen False']
+presence-255-unreadable rc 1 FAIL fails 2 [11, 'CRT | grille 01', 'presence-unreadable', 'gen presence value 255 on 1 frame(s): unreadable, never judged as hidden']
+   caught by name: [11, 'CRT | grille 01', 'presence-unreadable', 'gen presence value 255 on 1 frame(s): unreadable, never judged as hidden']
+undeclared-drop rc 1 FAIL fails 2 [1, 'CRT | grille 01', 'missing-in-gen', 'CRT | grille 01']
+   caught by name: [1, 'CRT | grille 01', 'missing-in-gen', 'CRT | grille 01']
+undeclared-add rc 1 FAIL fails 2 [1, 'CRT | grille 01', 'missing-in-gen', 'CRT | grille 01']
+   caught by name: [1, 'CRT | grille 01 EXTRA', 'undeclared-in-gen', '']
+channel-changed rc 1 FAIL fails 1 [11, 'Window wash|energy', 'channel', 'gen/ref channel differs or non-finite on 1 frame(s)']
+   caught by name: [11, 'Window wash|energy', 'channel', 'gen/ref channel differs or non-finite on 1 frame(s)']
+channel-nan rc 1 FAIL fails 1 [11, 'Window wash|energy', 'channel', 'gen/ref channel differs or non-finite on 1 frame(s)']
+   caught by name: [11, 'Window wash|energy', 'channel', 'gen/ref channel differs or non-finite on 1 frame(s)']
+camera-lens rc 1 FAIL fails 3 [11, 'camera|lens', 'channel', 'gen/ref channel differs or non-finite on 1 frame(s)']
+   caught by name: [11, 'camera|lens', 'camera-lens', 'gen 36.0 vs ref 35.0 on 1 frame(s)']
+camera-moved rc 1 FAIL fails 1 [11, 'Camera | Wide → Tray', 'camera-px', '12.2553 px at Ink | HOUSEBOAT#2']
+   caught by name: [11, 'Camera | Wide → Tray', 'camera-px', '12.2553 px at Ink | HOUSEBOAT#2']
+ref-nan-colour rc 1 FAIL fails 2 [11, 'CRT | grille 01', 'non-finite', 'ref matrix/colour non-finite on 1 drawn frame(s)']
+   caught by name: [11, 'CRT | grille 01', 'non-finite', 'ref matrix/colour non-finite on 1 drawn frame(s)']
+decl-replaced-empty rc 1 FAIL fails 1 [1, 'CRT | grille 01', 'replaced-by-empty', 'replacement list []: an empty or non-list entry silently drops the v6 key']
+   caught by name: [1, 'CRT | grille 01', 'replaced-by-empty', 'replacement list []: an empty or non-list entry silently drops the v6 key']
+decl-objects-string rc 1 FAIL fails 1 [1, 'x', 'declaration-shape', "objects 'CRT | grille 01' is not a list of names"]
+   caught by name: [1, 'x', 'declaration-shape', "objects 'CRT | grille 01' is not a list of names"]
+decl-unknown-judge rc 1 FAIL fails 1 [1, 'y', 'declaration-shape', "judge {'kind': 'scale-warp'}: unknown kind (only time-shift is implemented; add the kind with the job that builds the change)"]
+   caught by name: [1, 'y', 'declaration-shape', "judge {'kind': 'scale-warp'}: unknown kind (only time-shift is implemented; add the kind with the job that builds the change)"]
+decl-missing-differences rc 1 FAIL fails 1 [1, 'differences', 'declaration-shape', 'missing or not a list']
+   caught by name: [1, 'differences', 'declaration-shape', 'missing or not a list']
+decl-silent-exempt rc 1 FAIL fails 1 [11, 'CRT | grille 01', 'presence', 'ref True gen False']
+   caught by name: [11, 'CRT | grille 01', 'presence', 'ref True gen False']
+missing-leaders.json rc 1 FAIL fails 1 [0, 'input', 'input-malformed', "FileNotFoundError: [Errno 2] No such file or directory: '/home/hatch/workspace/projects/section-zero-blender/work/U4-COMPARE-GATE-AUDIO/kb/missing-leaders.json/spec/leaders.json'"]
+   caught by name: [0, 'input', 'input-malformed', "FileNotFoundError: [Errno 2] No such file or directory: '/home/hatch/workspace/projects/section-zero-blender/work/U4-COMPARE-GATE-AUDIO/kb/missing-leaders.json/spec/leaders.json'"]
+missing-arrows.json rc 1 FAIL fails 1 [0, 'input', 'input-malformed', "FileNotFoundError: [Errno 2] No such file or directory: '/home/hatch/workspace/projects/section-zero-blender/work/U4-COMPARE-GATE-AUDIO/kb/missing-arrows.json/spec/arrows.json'"]
+   caught by name: [0, 'input', 'input-malformed', "FileNotFoundError: [Errno 2] No such file or directory: '/home/hatch/workspace/projects/section-zero-blender/work/U4-COMPARE-GATE-AUDIO/kb/missing-arrows.json/spec/arrows.json'"]
+missing-intended-differences.json rc 1 FAIL fails 1 [0, 'input', 'input-malformed', "FileNotFoundError: [Errno 2] No such file or directory: '/home/hatch/workspace/projects/section-zero-blender/work/U4-COMPARE-GATE-AUDIO/kb/missing-intended-differences.json/spec/intended-differences.json'"]
+   caught by name: [0, 'input', 'input-malformed', "FileNotFoundError: [Errno 2] No such file or directory: '/home/hatch/workspace/projects/section-zero-blender/work/U4-COMPARE-GATE-AUDIO/kb/missing-intended-differences.json/spec/intended-differences.json'"]
+boat-nomap rc 1 FAIL fails 1 [1, 'nosuchboat', 'boat-no-built-name', 'map_arrows boat has 0 built_names mappings']
+   caught by name: [1, 'nosuchboat', 'boat-no-built-name', 'map_arrows boat has 0 built_names mappings']
+SUMMARY 29 probes all as expected
+  honest-c01 -> PASS
+  honest-c01c02 -> PASS
+  honest-c02 -> PASS
+  full-1962 -> FAIL closed on unreadable f1865+ only (22 fails)
+  nan-matrix -> FAIL by name: non-finite CRT | grille 01
+  nan-colour -> FAIL by name: non-finite CRT | grille 01
+  inf-matrix -> FAIL by name: non-finite CRT | grille 01
+  matrix-1e-3 -> FAIL by name: matrix CRT | grille 01
+  matrix-5e-5-over-tol -> FAIL by name: matrix CRT | grille 01
+  colour-0.01 -> FAIL by name: colour CRT | grille 01
+  dropped-frame -> FAIL by name: presence CRT | grille 01
+  scale-hidden-frame -> FAIL by name: presence CRT | grille 01
+  presence-255-unreadable -> FAIL by name: presence-unreadable CRT | grille 01
+  undeclared-drop -> FAIL by name: missing-in-gen CRT | grille 01
+  undeclared-add -> FAIL by name: undeclared-in-gen CRT | grille 01 EXTRA
+  channel-changed -> FAIL by name: channel Window wash|energy
+  channel-nan -> FAIL by name: channel Window wash|energy
+  camera-lens -> FAIL by name: camera-lens camera|lens
+  camera-moved -> FAIL by name: camera-px None
+  ref-nan-colour -> FAIL by name: non-finite CRT | grille 01
+  decl-replaced-empty -> FAIL by name: replaced-by-empty CRT | grille 01
+  decl-objects-string -> FAIL by name: declaration-shape x
+  decl-unknown-judge -> FAIL by name: declaration-shape y
+  decl-missing-differences -> FAIL by name: declaration-shape differences
+  decl-silent-exempt -> FAIL by name: presence
+  missing-leaders.json -> FAIL by name: input-malformed leaders.json
+  missing-arrows.json -> FAIL by name: input-malformed arrows.json
+  missing-intended-differences.json -> FAIL by name: input-malformed intended-differences.json
+  boat-nomap -> FAIL by name: boat-no-built-name nosuchboat

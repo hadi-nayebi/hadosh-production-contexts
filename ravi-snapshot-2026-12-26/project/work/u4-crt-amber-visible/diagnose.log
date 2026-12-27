@@ -1,0 +1,22 @@
+amber GEN drawn runs [[1950, 1962]]
+amber f1950 loc [3.7927000522613525, 2.2242000102996826, 1.0269999504089355] scale_diag [0.003590000094845891, 0.0035600000992417336, 0.003640000009909272] cam_dist 1.5563
+amber f1962 loc [3.7927000522613525, 2.2242000102996826, 1.0269999504089355] scale_diag [0.01027000043541193, 0.010169999673962593, 0.010400000028312206] cam_dist 1.015
+occluder candidates v3 ends 1949 GEN to 1962 count 8
+  CRT | tapered rear hood v3 [[1, 1949]] GEN [[1, 1962]]
+  CRT | shell gasket v3 [[1, 1949]] GEN [[1, 1962]]
+  CRT | cream housing v3 [[1, 1949]] GEN [[1, 1962]]
+  CRT | shadow recess v3 [[1, 1949]] GEN [[1, 1962]]
+  CRT | bevel lip v3 [[1, 1949]] GEN [[1, 1962]]
+  CRT | screen surround v3 [[1, 1949]] GEN [[1, 1962]]
+  CRT | face gasket v3 [[1, 1949]] GEN [[1, 1962]]
+  CRT | glass v3 [[1, 1949]] GEN [[1, 1962]]
+ layout CRT | tapered rear hood group static_set hide_render True mat ['CRT | Putty']
+ layout CRT | shell gasket group static_set hide_render True mat ['CRT | Case seams']
+ layout CRT | cream housing group static_set hide_render True mat ['CRT | Ivory ABS']
+ layout CRT | shadow recess group static_set hide_render True mat ['CRT | Bezel chamfer']
+ layout CRT | bevel lip group static_set hide_render True mat ['CRT | Putty']
+ layout CRT | screen surround group static_set hide_render True mat ['CRT | Deep teal']
+ layout CRT | face gasket group static_set hide_render True mat ['CRT | Aperture']
+ layout CRT | glass group static_set hide_render True mat ['CRT | Phosphor']
+hide-spec rows for occluders ['CRT | tapered rear hood', 'CRT | shell gasket', 'CRT | cream housing', 'CRT | shadow recess', 'CRT | bevel lip', 'CRT | screen surround', 'CRT | face gasket', 'CRT | glass'] always_visible []
+interior GEN runs [[1950, 1962]] phosphor GEN runs [[1865, 1949]]

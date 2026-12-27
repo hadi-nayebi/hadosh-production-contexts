@@ -1,0 +1,40 @@
+== known-bad Unit 3 C4 GEN f2189-2948 (expect A 0 B 19 C 5) ==
+census: Rim | galleon drawn f2471-2948 (478 frames)
+census: Rim | yacht drawn f2471-2948 (478 frames)
+census: Rim | runabout drawn f2471-2948 (478 frames)
+census: Rim | canoe drawn f2489-2948 (460 frames)
+census: Rim | kayak drawn f2489-2948 (460 frames)
+census: Rim | coracle drawn f2503-2948 (446 frames)
+census: Rim | longship drawn f2513-2948 (436 frames)
+census: Rim | trireme drawn f2523-2948 (426 frames)
+census: Rim | carrack drawn f2533-2948 (416 frames)
+census: Rim | hovercraft drawn f2543-2948 (406 frames)
+census: Rim | houseboat drawn f2553-2948 (396 frames)
+census: Rim | speedboat drawn f2563-2948 (386 frames)
+pairs judged 276: A 0 B 19 C 5 clear 252 D 0
+C Rim | hovercraft vs Map pin | yacht overlap never tight f2557 worst 1.2 px f2557 speed 82.8 px/f resting gap 118.8 f2594
+B Rim | hovercraft vs Head | yacht overlap f2556 tight never worst -15.5 px f2556 speed 88.2 px/f resting gap 143.8 f2594
+B Rim | hovercraft vs Map pin | canoe overlap f2552 tight never worst -3.0 px f2552 speed 86.3 px/f resting gap 570.7 f2594
+B Rim | hovercraft vs Map pin | kayak overlap f2552 tight never worst -24.6 px f2552 speed 86.3 px/f resting gap 569.4 f2594
+B Rim | hovercraft vs Head | kayak overlap f2552 tight never worst -1.9 px f2552 speed 86.3 px/f resting gap 528.3 f2594
+B Rim | hovercraft vs Map pin | longship overlap f2551-2552 tight never worst -12.3 px f2551 speed 79.5 px/f resting gap 526.0 f2594
+B Rim | hovercraft vs Head | longship overlap f2552 tight f2553 worst -13.5 px f2552 speed 86.3 px/f resting gap 483.5 f2594
+C Rim | hovercraft vs Head | trireme overlap never tight f2552 worst 0.7 px f2552 speed 86.3 px/f resting gap 423.1 f2594
+B Rim | hovercraft vs Head | hovercraft overlap f2557 tight never worst -0.3 px f2557 speed 82.8 px/f resting gap 118.7 f2594
+B Rim | houseboat vs Map pin | canoe overlap f2564 tight never worst -20.0 px f2564 speed 66.2 px/f resting gap 256.4 f2604
+C Rim | houseboat vs Head | canoe overlap never tight f2564-2565 worst 1.2 px f2564 speed 66.2 px/f resting gap 236.0 f2604
+B Rim | houseboat vs Map pin | kayak overlap f2564 tight never worst -12.9 px f2564 speed 66.2 px/f resting gap 276.2 f2604
+B Rim | houseboat vs Map pin | coracle overlap f2565 tight never worst -9.5 px f2565 speed 70.5 px/f resting gap 205.3 f2604
+B Rim | houseboat vs Head | coracle overlap f2565 tight never worst -3.5 px f2565 speed 70.5 px/f resting gap 186.1 f2604
+B Rim | speedboat vs Head | yacht overlap f2577 tight never worst -4.6 px f2577 speed 74.8 px/f resting gap 78.4 f2614
+B Rim | speedboat vs Map pin | kayak overlap f2573 tight never worst -3.6 px f2573 speed 73.5 px/f resting gap 433.0 f2614
+C Rim | speedboat vs Head | kayak overlap never tight f2573 worst 5.6 px f2573 speed 73.5 px/f resting gap 392.5 f2614
+B Rim | speedboat vs Map pin | longship overlap f2572-2573 tight never worst -12.2 px f2573 speed 73.5 px/f resting gap 397.8 f2614
+B Rim | speedboat vs Head | longship overlap f2573 tight f2574 worst -6.1 px f2573 speed 73.5 px/f resting gap 354.6 f2614
+B Rim | speedboat vs Head | trireme overlap f2573 tight never worst -10.1 px f2573 speed 73.5 px/f resting gap 314.5 f2614
+B Rim | speedboat vs Map pin | hovercraft overlap f2583-2584 tight f2578,f2581-2582,f2585-2586 worst -2.4 px f2583 speed 2.7 px/f resting gap 21.2 f2614
+B Rim | speedboat vs Head | hovercraft overlap f2578 tight never worst -5.2 px f2578 speed 70.6 px/f resting gap 52.0 f2614
+C Rim | speedboat vs Head | houseboat overlap never tight f2577 worst 7.4 px f2577 speed 74.8 px/f resting gap 104.3 f2614
+B Rim | speedboat vs Head | speedboat overlap f2577 tight never worst -0.7 px f2577 speed 74.8 px/f resting gap 95.7 f2614
+worst resting gap 21.2 px: Rim | speedboat vs Map pin | hovercraft f2614
+KNOWN-BAD PASS

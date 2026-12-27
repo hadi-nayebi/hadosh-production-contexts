@@ -1,0 +1,42 @@
+plant clean consumed class MESH verdict PASS want PASS ok 1
+plant byte point class MESH verdict PASS want PASS ok 1
+plant float above one class MESH verdict PASS want PASS ok 1
+plant no consumer dead class MESH verdict DEAD want DEAD ok 1
+plant consumer no attr class MESH verdict FAIL-NO-COLOR want FAIL-NO-COLOR ok 1
+plant attr absent mesh class MESH verdict UNRECORDED want UNRECORDED ok 1
+plant attr absent empty class non-owner verdict PASS-NONE want PASS-NONE ok 1
+plant attr absent font class non-owner verdict PASS-NONE want PASS-NONE ok 1
+plant duplicate attr class MESH verdict NONFINITE want NONFINITE ok 1
+plant two active class MESH verdict NONFINITE want NONFINITE ok 1
+plant two render class MESH verdict NONFINITE want NONFINITE ok 1
+plant blank attr class MESH verdict NONFINITE want NONFINITE ok 1
+plant whitespace attr class MESH verdict NONFINITE want NONFINITE ok 1
+plant padded attr class MESH verdict NONFINITE want NONFINITE ok 1
+plant nan cmax class MESH verdict NONFINITE want NONFINITE ok 1
+plant inf cmin class MESH verdict NONFINITE want NONFINITE ok 1
+plant bool stat class MESH verdict NONFINITE want NONFINITE ok 1
+plant string stat class MESH verdict NONFINITE want NONFINITE ok 1
+plant cmin above cmax class MESH verdict NONFINITE want NONFINITE ok 1
+plant byte above one class MESH verdict FAIL-RANGE want FAIL-RANGE ok 1
+plant byte below zero class MESH verdict FAIL-RANGE want FAIL-RANGE ok 1
+plant edge domain class MESH verdict FAIL-DOMAIN want FAIL-DOMAIN ok 1
+plant face domain class MESH verdict FAIL-DOMAIN want FAIL-DOMAIN ok 1
+plant lowercase domain class MESH verdict UNKNOWN-DOMAIN want UNKNOWN-DOMAIN ok 1
+plant joined domain class MESH verdict UNKNOWN-DOMAIN want UNKNOWN-DOMAIN ok 1
+plant list domain class MESH verdict UNKNOWN-DOMAIN want UNKNOWN-DOMAIN ok 1
+plant float type class MESH verdict FAIL-TYPE want FAIL-TYPE ok 1
+plant float2 type class MESH verdict FAIL-TYPE want FAIL-TYPE ok 1
+plant lowercase type class MESH verdict UNKNOWN-TYPE want UNKNOWN-TYPE ok 1
+plant joined type class MESH verdict UNKNOWN-TYPE want UNKNOWN-TYPE ok 1
+plant active int class MESH verdict NONFINITE want NONFINITE ok 1
+plant render int class MESH verdict NONFINITE want NONFINITE ok 1
+plant bool n_elements class MESH verdict NONFINITE want NONFINITE ok 1
+plant negative n_elements class MESH verdict NONFINITE want NONFINITE ok 1
+plant blank consumer class MESH verdict NONFINITE want NONFINITE ok 1
+plant list consumer class MESH verdict NONFINITE want NONFINITE ok 1
+plant plural owner kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant lowercase owner kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant joined owner kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant unhashable owner kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant greasepencil unclaimed class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+KNOWN-BAD PASS plants 41 bad 0
