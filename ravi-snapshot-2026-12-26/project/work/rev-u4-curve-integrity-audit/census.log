@@ -1,0 +1,30 @@
+u4 object_data_kinds {'CAMERA': 1, 'CURVE': 49, 'EMPTY': 201, 'FONT': 102, 'LIGHT': 1, 'MESH': 1022}
+u4 distinct 140 kinds {'FONT': 91, 'CURVE': 49} counts_curves 140 refs_sum 151 shared 11 users_ne_refs 0 lib_not_local 0 anim_present 0
+u4 CURVE keys_union ['anim', 'bevel_depth', 'bevel_factor', 'bevel_object', 'dims', 'extrude', 'kind', 'lib', 'name', 'offset', 'splines', 'taper', 'users'] keysets 1
+u4 FONT keys_union ['align_x', 'anim', 'bevel_depth', 'body', 'extrude', 'font', 'font_path', 'kind', 'lib', 'name', 'offset', 'size', 'users'] keysets 1
+u4 dims {'3D': 49} dims_outside 0 align {'CENTER': 91} align_outside 0 kind_outside 0
+u4 curve_bevel_distinct 17 font_bevel_distinct 10 bevel_factor {(0.0, 1.0): 42, (1.0, 1.0): 7} zero_spline 0 empty_body 0
+u3ref object_data_kinds {'CAMERA': 1, 'CURVE': 49, 'EMPTY': 271, 'FONT': 91, 'LIGHT': 1, 'MESH': 1218}
+u3ref distinct 140 kinds {'FONT': 91, 'CURVE': 49} counts_curves 140 refs_sum 140 shared 0 users_ne_refs 0 lib_not_local 0 anim_present 0
+u3ref CURVE keys_union ['anim', 'bevel_depth', 'bevel_factor', 'bevel_object', 'dims', 'extrude', 'kind', 'lib', 'name', 'offset', 'splines', 'taper', 'users'] keysets 1
+u3ref FONT keys_union ['align_x', 'anim', 'bevel_depth', 'body', 'extrude', 'font', 'font_path', 'kind', 'lib', 'name', 'offset', 'size', 'users'] keysets 1
+u3ref dims {'3D': 49} dims_outside 0 align {'CENTER': 91} align_outside 0 kind_outside 0
+u3ref curve_bevel_distinct 15 font_bevel_distinct 12 bevel_factor {(0.0, 1.0): 42, (1.0, 1.0): 7} zero_spline 0 empty_body 0
+u4 drawn refs_missing_from_inventory 0 drawn_any 105 never_drawn 35 shared 11 shared_one_drawn 11 shared_kinds {'FONT': 11}
+curves_csv rows 140 verdicts {'PASS': 140} csv_keys_match_dump True
+plant unseen kind trailing space class near-miss verdict UNKNOWN-TYPE
+plant unseen kind TextCurve class near-miss verdict UNKNOWN-TYPE
+plant unseen align CENTRE class FONT verdict UNKNOWN-TYPE
+plant unseen dims trailing space class CURVE verdict UNKNOWN-TYPE
+plant unseen align lowercase class FONT verdict UNKNOWN-TYPE
+plant huge bevel class CURVE verdict PASS
+plant huge size class FONT verdict PASS
+plant negative offset class FONT verdict PASS
+plant huge splines class CURVE verdict PASS
+plant bevel_factor tuple class CURVE verdict NONFINITE
+plant drawn_refs bool class CURVE verdict NONFINITE
+plant font flat zero bevel extrude class FONT verdict PASS
+plant missing anim key class CURVE verdict PASS
+plant missing bevel_object key class CURVE verdict PASS
+plant missing taper key class CURVE verdict PASS
+plant missing lib key class CURVE verdict LINKED

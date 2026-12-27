@@ -1,0 +1,30 @@
+plant clean                    want ['PASS', 'PASS', 'PASS', 'PASS'] got ['PASS', 'PASS', 'PASS', 'PASS'] ok
+plant muted                    want ['PASS', 'PASS', 'MUTED', 'PASS'] got ['PASS', 'PASS', 'MUTED', 'PASS'] ok
+plant mute-string              want ['PASS', 'PASS', 'NONFINITE', 'PASS'] got ['PASS', 'PASS', 'NONFINITE', 'PASS'] ok
+plant unknown-type             want ['PASS', 'PASS', 'UNKNOWN-TYPE-NEAR-MISS', 'PASS'] got ['PASS', 'PASS', 'UNKNOWN-TYPE-NEAR-MISS', 'PASS'] ok
+plant lowercase-type           want ['PASS', 'PASS', 'UNKNOWN-TYPE-NEAR-MISS', 'PASS'] got ['PASS', 'PASS', 'UNKNOWN-TYPE-NEAR-MISS', 'PASS'] ok
+plant plural-type              want ['UNKNOWN-TYPE-NEAR-MISS', 'PASS', 'PASS', 'PASS'] got ['UNKNOWN-TYPE-NEAR-MISS', 'PASS', 'PASS', 'PASS'] ok
+plant known-undeclared         want ['PASS', 'PASS', 'UNDECLARED-TYPE', 'PASS'] got ['PASS', 'PASS', 'UNDECLARED-TYPE', 'PASS'] ok
+plant missing-layer            want ['PASS', 'FAIL-MISSING-LAYER', 'PASS', 'PASS'] got ['PASS', 'FAIL-MISSING-LAYER', 'PASS', 'PASS'] ok
+plant layer-none               want ['PASS', 'FAIL-MISSING-LAYER', 'PASS', 'PASS'] got ['PASS', 'FAIL-MISSING-LAYER', 'PASS', 'PASS'] ok
+plant wrong-scene              want ['FAIL-SCENE', 'PASS', 'PASS', 'PASS'] got ['FAIL-SCENE', 'PASS', 'PASS', 'PASS'] ok
+plant nan-fac                  want ['PASS', 'PASS', 'NONFINITE', 'PASS'] got ['PASS', 'PASS', 'NONFINITE', 'PASS'] ok
+plant bool-fac                 want ['PASS', 'PASS', 'NONFINITE', 'PASS'] got ['PASS', 'PASS', 'NONFINITE', 'PASS'] ok
+plant fac-over                 want ['PASS', 'PASS', 'FAIL-FACTOR-RANGE', 'PASS'] got ['PASS', 'PASS', 'FAIL-FACTOR-RANGE', 'PASS'] ok
+plant unconnected-image        want ['PASS', 'PASS', 'FAIL-UNCONNECTED', 'PASS'] got ['PASS', 'PASS', 'FAIL-UNCONNECTED', 'PASS'] ok
+plant unconnected-output       want ['PASS', 'PASS', 'PASS', 'FAIL-UNCONNECTED'] got ['PASS', 'PASS', 'PASS', 'FAIL-UNCONNECTED'] ok
+plant bad-blend                want ['PASS', 'PASS', 'UNKNOWN-BLEND', 'PASS'] got ['PASS', 'PASS', 'UNKNOWN-BLEND', 'PASS'] ok
+plant use-alpha-string         want ['PASS', 'PASS', 'NONFINITE', 'PASS'] got ['PASS', 'PASS', 'NONFINITE', 'PASS'] ok
+plant synonym-name-unknown     want ['PASS', 'PASS', 'UNKNOWN-TYPE-NEAR-MISS', 'PASS'] got ['PASS', 'PASS', 'UNKNOWN-TYPE-NEAR-MISS', 'PASS'] ok
+plant duplicate-name           want DUPLICATE-NAME           got ['DUPLICATE-NAME', 'PASS', 'FAIL-LINK-ENDPOINT', 'PASS'] ok
+plant orphan                   want FAIL-ORPHAN              got ['FAIL-ORPHAN', 'PASS', 'PASS', 'PASS'] ok
+plant no-composite             want FAIL-OUTPUT-COUNT        got ['FAIL-OUTPUT-COUNT', 'FAIL-ORPHAN', 'PASS', 'PASS'] ok
+plant bad-link-endpoint        want FAIL-LINK-ENDPOINT       got ['PASS', 'PASS', 'PASS', 'FAIL-LINK-ENDPOINT'] ok
+plant bad-link-index           want FAIL-LINK-INDEX          got ['FAIL-ORPHAN', 'FAIL-LINK-INDEX', 'PASS', 'PASS'] ok
+plant bad-link-type            want FAIL-LINK-TYPE           got ['FAIL-ORPHAN', 'FAIL-LINK-TYPE', 'PASS', 'PASS'] ok
+plant dup-link                 want FAIL-DUP-LINK            got ['PASS', 'PASS', 'PASS', 'FAIL-DUP-LINK'] ok
+plant fac-anim             anim {'Mix': (0.0, 1.0)} bad 2 ok
+reference_u3 types ['CompositorNodeComposite', 'CompositorNodeMixRGB', 'CompositorNodeRLayers'] detail_nodes 0 fac_fcurves 1
+reference_u3 fcurve path nodes["Crossfade"].inputs[0].default_value span [126, 146] vmin 0.0 vmax 1.0
+reference_u3_gen_spec compositor False view_layers ['ViewLayer'] layer 0
+KNOWN-BAD PASS plants 26 bad 0 MUTED UNKNOWN-TYPE FAIL-MISSING-LAYER NONFINITE PASS

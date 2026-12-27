@@ -1,0 +1,18 @@
+lowercase-camera-type class drawn verdict PRESENT
+muted-zero class drawn verdict MUTED-DRAWN
+camera-muted class camera verdict CAMERA-CONSTRAINT
+influence-neg-tiny class drawn verdict FAIL-INFLUENCE-RANGE
+influence-int-1 class drawn verdict PRESENT
+target-empty-string class drawn verdict FAIL-MISSING-TARGET
+target-self class drawn verdict PRESENT
+extra-field-record class drawn verdict NONFINITE
+constraints-tuple class drawn verdict NONFINITE
+drawn-missing-neg1-muted class drawn verdict MUTED
+armature-no-target class drawn verdict FAIL-MISSING-TARGET
+camera-solver-no-target class drawn verdict FAIL-MISSING-TARGET
+follow-track-no-target class drawn verdict FAIL-MISSING-TARGET
+transform-cache-target class drawn verdict PRESENT
+type-trailing-space class drawn verdict FAIL-UNKNOWN-TYPE
+mute-int-0 class drawn verdict NONFINITE
+worst-of-two class drawn verdict FAIL-MISSING-TARGET
+syn pivot False syn floorboard False

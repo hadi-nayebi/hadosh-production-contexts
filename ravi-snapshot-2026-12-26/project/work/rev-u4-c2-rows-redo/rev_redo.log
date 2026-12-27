@@ -1,0 +1,43 @@
+OK  census splice entries 48
+OK  census ops outside splice_keys (spelling census) {'add_difference': 4, 'assert': 14, 'replace_channel': 13, 'replace_runs': 8, 'requirement': 6, 'set': 4, 'splice_keys': 48}
+OK  non-splice entries byte-equal to pre-redo backup 49
+OK  windows: houseboat 681-1298 x24, cutter 681-1299 x24 
+plan {'houseboat': [[911, 'C'], [931, 'F'], [991, 'F'], [1011, 'C'], [1080, 'C'], [1100, 'F']], 'cutter': [[935, 'C'], [955, 'F'], [1184, 'F'], [1204, 'C']]}
+rows-A colours focus [0.43965718150138855, 0.15292614698410034, 0.009721217676997185] context [0.2345505803823471, 0.20507873594760895, 0.16202937066555023] cream [0.9130986332893372, 0.7991027235984802, 0.5840784311294556] dim [0.5485814809799194, 0.480093777179718, 0.3509090840816498]
+worst {'C3_base': 0.0, 'C3_live_vs_base': 0.0, 'C3_dump': 0.0, 'C1_live': 1.1102230246251565e-16, 'C1_base_dep': 0.09384443025773948, 'rerun': 0.0, 'plan_state': 3.3306690738754696e-16}
+C1 dep channels on spec-before (tablet only expected): [('Map | houseboat | tablet Body[0]', 0.0938, 680), ('Map | houseboat | tablet Body[1]', 0.0821, 680), ('Map | houseboat | tablet Body[2]', 0.06, 680), ('Map | houseboat | tablet Bounce[0]', 0.0938, 680), ('Map | houseboat | tablet Bounce[1]', 0.0821, 680), ('Map | houseboat | tablet Bounce[2]', 0.06, 680), ('Map | cutter | tablet Body[0]', 0.0629, 680), ('Map | cutter | tablet Body[1]', 0.0551, 680), ('Map | cutter | tablet Body[2]', 0.0402, 680), ('Map | cutter | tablet Bounce[0]', 0.0629, 680), ('Map | cutter | tablet Bounce[1]', 0.0551, 680), ('Map | cutter | tablet Bounce[2]', 0.0402, 680)]
+baseline dense events in C2 over 48 channels: [('Map | houseboat | line | glow C6 Bounce[0]', 1059, 1073, 15), ('Map | houseboat | line | glow C6 Bounce[1]', 1059, 1073, 15), ('Map | houseboat | line | glow C6 Bounce[2]', 1059, 1073, 15), ('Map | cutter | line | glow C6 Bounce[0]', 1059, 1073, 15), ('Map | cutter | line | glow C6 Bounce[1]', 1059, 1073, 15), ('Map | cutter | line | glow C6 Bounce[2]', 1059, 1073, 15)]
+OK  C3 fill-on-base == base 0
+OK  C3 fill-on-live == base (no leak) 0
+OK  C3 == v3 dump 0
+OK  C1 fill-on-live == live (no C1 move) 1.1102230246251565e-16
+OK  rerunnable (apply twice == once, per frame) 0
+OK  plan states/held segments/tail exact 3.3306690738754696e-16
+OK  events only glow C6 Bounce x6 f1059-1073 [('Map | houseboat | line | glow C6 Bounce[0]', 1059, 1073, 15), ('Map | houseboat | line | glow C6 Bounce[1]', 1059, 1073, 15), ('Map | houseboat | line | glow C6 Bounce[2]', 1059, 1073, 15), ('Map | cutter | line | glow C6 Bounce[0]', 1059, 1073, 15), ('Map | cutter | line | glow C6 Bounce[1]', 1059, 1073, 15), ('Map | cutter | line | glow C6 Bounce[2]', 1059, 1073, 15)]
+OK  C1 dep only tablet channels 12
+houseboat tablet Body[0] keys 660-700 live [680.0] base []
+OK  houseboat live has f680 key, base does not 
+cutter tablet Body[0] keys 660-700 live [680.0] base []
+OK  cutter live has f680 key, base does not 
+cutter 0 v3 plateau 0.439657 peak 3.000768 @f1064 fill@1059 0.439657 fill peak 3.000768 @f1064 max|fill-expect| 0 max|fill-v3| 2.22e-16
+OK  cutter glow[0] pulse re-base exact, peak=v3 
+OK  cutter glow[0] pulse == v3 per frame 
+cutter 1 v3 plateau 0.152926 peak 1.600148 @f1064 fill@1059 0.152926 fill peak 1.600148 @f1064 max|fill-expect| 0 max|fill-v3| 0
+OK  cutter glow[1] pulse re-base exact, peak=v3 
+OK  cutter glow[1] pulse == v3 per frame 
+cutter 2 v3 plateau 0.009721 peak 0.356943 @f1064 fill@1059 0.009721 fill peak 0.356943 @f1064 max|fill-expect| 0 max|fill-v3| 0
+OK  cutter glow[2] pulse re-base exact, peak=v3 
+OK  cutter glow[2] pulse == v3 per frame 
+houseboat 0 v3 plateau 0.439657 peak 3.000768 @f1064 fill@1059 0.234551 fill peak 3.000768 @f1064 max|fill-expect| 0 max|fill-v3| 0.2051
+OK  houseboat glow[0] pulse re-base exact, peak=v3 
+houseboat 1 v3 plateau 0.152926 peak 1.600148 @f1064 fill@1059 0.205079 fill peak 1.600148 @f1064 max|fill-expect| 0 max|fill-v3| 0.05215
+OK  houseboat glow[1] pulse re-base exact, peak=v3 
+houseboat 2 v3 plateau 0.009721 peak 0.356943 @f1064 fill@1059 0.162029 fill peak 0.356943 @f1064 max|fill-expect| 0 max|fill-v3| 0.1523
+OK  houseboat glow[2] pulse re-base exact, peak=v3 
+hold Map | cutter | edge f1297 0.234551 f1298 0.234551 (plan 0.234551) f1299 0.439657 (v3 0.439657) f1300 0.439657
+hold Map | cutter | line f1297 0.234551 f1298 0.234551 (plan 0.234551) f1299 0.439657 (v3 0.439657) f1300 0.439657
+hold Map | cutter | line | glow C6 f1297 0.234551 f1298 0.234551 (plan 0.234551) f1299 0.439657 (v3 0.439657) f1300 0.439657
+hold Map | cutter | tablet f1297 0.548581 f1298 0.548581 (plan 0.548581) f1299 0.913099 (v3 0.913099) f1300 0.913099
+OK  cutter hold 24/24: f1298 plan, f1299+ v3 24
+OK  houseboat f1298/1299 already v3 (no hold needed) 0.0
+FAILS 0 []

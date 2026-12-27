@@ -1,0 +1,13 @@
+synonym census cam/gimbal/steadicam/rig outside near-miss count_outside 23 ['Dictionary | Right board', 'Dictionary | Right endpaper', 'Dictionary | Right typeset leaf', 'Dictionary | Right signatures', 'Cover | gilt upright', 'Cover | gilt upright.001', 'Cover | gilt upright.002', 'Cover | gilt upright.003', '03.02   /   Size and history • origin', 'Origin', '03.04   /   Direction and comparison • origin', '04.01    /   Size, history and speed • origin', 'B047 | Right angle', 'Right angle', 'Right angle.001', 'B047 | Right angle.001', 'Right angle.002', 'Right angle.003', 'B046 | Right angle witness', 'Right angle#2']
+channel census lens/focal/sensor/shift/clip outside camera| count_outside 0 []
+camera type keys ['Camera | Wide → Tray'] camera_key Camera | Wide → Tray
+spot steps 1961 moving>1e-4 213 vel_max 0.1152 argmax f 1916 end_vel 0.0565
+spot roll min -0.000003 max 0.000002
+plant constant roll 30 ['PASS-HOLD']
+plant constant roll 180 upside-down ['PASS-HOLD']
+plant ang jump 10deg still pos ['PASS-HOLD'] [0.0]
+plant jerk spike [('PASS-MOVE', 0.038, 0.019)]
+classify Steadicam rig EMPTY other | Cam | Wide EMPTY other | Gimbal EMPTY other
+synonym census word-cam/gimbal/steadicam/word-rig outside near-miss count_outside 0 []
+plant ang jump 10deg about X still pos [('FAIL-ANG-JUMP', 10.0)]
+plant drift 9e-5/step ['PASS-HOLD']

@@ -1,0 +1,15 @@
+plant classify B037 | Parallel to size#2          REFUSE-extra-member (want REFUSE-extra-member)
+plant classify Leader thread | speedboat.001      REFUSE-extra-member (want REFUSE-extra-member)
+plant classify b039 | drop canoe                  drop-dash (want drop-dash)
+plant classify Oiled floorboard                   near-miss-line-like (want near-miss-line-like)
+plant classify Ray                                curve-stroke (want curve-stroke)
+planted thin solid 0.8px: FAIL-THIN (want FAIL-THIN)
+kit grid line 1.5px: PASS (want PASS)
+kit principal 2.6px: PASS (want PASS)
+planted stretched dash 10->30px: FAIL-DASH (want FAIL-DASH)
+planted long break gap 3x dash: FAIL-DASH (want FAIL-DASH)
+screen-constant dash 12px: PASS (want PASS)
+U3 reference Size division              settled width min 0.80 median 0.82 px over 3987 frames verdict FAIL-THIN
+U3 reference Leader thread | carrack    settled width min 2.06 median 2.13 px over 1537 frames verdict PASS
+U3 reference Major axis                 settled width min 2.92 median 3.18 px over 3975 frames verdict PASS
+KNOWN-BAD PASS

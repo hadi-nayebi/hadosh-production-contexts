@@ -1,0 +1,50 @@
+compare selftest summary: SUMMARY 29 probes all as expected
+compare probes listed 29 honest PASS 3 FAIL as expected 26
+  probe honest-c01 -> PASS
+  probe honest-c01c02 -> PASS
+  probe honest-c02 -> PASS
+  probe full-1962 -> FAIL closed on unreadable f1865+ only (22 fails)
+  probe nan-matrix -> FAIL by name: non-finite CRT | grille 01
+  probe nan-colour -> FAIL by name: non-finite CRT | grille 01
+  probe inf-matrix -> FAIL by name: non-finite CRT | grille 01
+  probe matrix-1e-3 -> FAIL by name: matrix CRT | grille 01
+  probe matrix-5e-5-over-tol -> FAIL by name: matrix CRT | grille 01
+  probe colour-0.01 -> FAIL by name: colour CRT | grille 01
+  probe dropped-frame -> FAIL by name: presence CRT | grille 01
+  probe scale-hidden-frame -> FAIL by name: presence CRT | grille 01
+  probe presence-255-unreadable -> FAIL by name: presence-unreadable CRT | grille 01
+  probe undeclared-drop -> FAIL by name: missing-in-gen CRT | grille 01
+  probe undeclared-add -> FAIL by name: undeclared-in-gen CRT | grille 01 EXTRA
+  probe channel-changed -> FAIL by name: channel Window wash|energy
+  probe channel-nan -> FAIL by name: channel Window wash|energy
+  probe camera-lens -> FAIL by name: camera-lens camera|lens
+  probe camera-moved -> FAIL by name: camera-px None
+  probe ref-nan-colour -> FAIL by name: non-finite CRT | grille 01
+  probe decl-replaced-empty -> FAIL by name: replaced-by-empty CRT | grille 01
+  probe decl-objects-string -> FAIL by name: declaration-shape x
+  probe decl-unknown-judge -> FAIL by name: declaration-shape y
+  probe decl-missing-differences -> FAIL by name: declaration-shape differences
+  probe decl-silent-exempt -> FAIL by name: presence
+  probe missing-leaders.json -> FAIL by name: input-malformed leaders.json
+  probe missing-arrows.json -> FAIL by name: input-malformed arrows.json
+  probe missing-intended-differences.json -> FAIL by name: input-malformed intended-differences.json
+  probe boat-nomap -> FAIL by name: boat-no-built-name nosuchboat
+u3-equivalence: EQUIV PASS
+compare_gen_u4.py lines 944 gate_u4_gen.py lines 891 build_u4_audio.py lines 372
+gate selftest: SELFTEST PASS (41/41)
+audio 1962 verdict PASS frames 1962 samples 3139200 delta 0 in_point 8574735 seamless True
+   shutter flash frame 696 offset 1115243 shipped first sample 1115243
+   known-bads 6 caught 6
+   loudness {'lufs': -14.8, 'true_peak': -1.7, 'ok': True} clean bed vs formula LSB24 1.0
+   takes old->new [('B036.wav', 1, 1), ('B037.wav', 143, 143), ('B038.wav', 338, 338), ('B039.wav', 535, 535), ('B040.wav', 692, 692), ('B041.wav', 775, 775), ('B042.wav', 899, 899), ('B043.wav', 980, 980), ('B044.wav', 1173, 1173), ('B045.wav', 1324, 1324), ('B046.wav', 1521, 1521), ('B047.wav', 1639, 1639), ('B047.1.wav', 1712, 1712), ('B048.wav', 1847, 1847)]
+   joined full 10150.0 16240000 c1 8868.0 14188800 fade start 14089584 fade len 99216
+audio 1950-retimed verdict PASS frames 1950 samples 3120000 delta -12 in_point 8574735 seamless True
+   shutter flash frame 696 offset 1115243 shipped first sample 1115243
+   known-bads 6 caught 6
+   loudness {'lufs': -14.8, 'true_peak': -1.7, 'ok': True} clean bed vs formula LSB24 None
+   dropped frames {'frames': [120, 121, 122, 123, 124, 125, 126, 127, 128, 1291, 1292, 1293], 'voice_cut_sample_spans': [[190400, 204800], [2064000, 2068800]], 'voice_cut_samples': 19200, 'voice_peak_dbfs': -240.0}
+   takes old->new [('B036.wav', 1, 1), ('B037.wav', 143, 134), ('B038.wav', 338, 329), ('B039.wav', 535, 526), ('B040.wav', 692, 683), ('B041.wav', 775, 766), ('B042.wav', 899, 890), ('B043.wav', 980, 971), ('B044.wav', 1173, 1164), ('B045.wav', 1324, 1312), ('B046.wav', 1521, 1509), ('B047.wav', 1639, 1627), ('B047.1.wav', 1712, 1700), ('B048.wav', 1847, 1835)]
+   joined full 10138.0 16220800 c1 8859.0 14174400 fade start 14075184 fade len 99216
+audio retime word-cut known-bad: REFUSED: retime drops frames [201, 202, 203, 204, 205, 206, 207, 208, 209] where the voice is not silent (peak 0.00361) | rc-kb 1
+chunks.json frames 1950 [('c01', 1, 671), ('c02', 672, 1286), ('c03', 1287, 1950)] validate 1950 OK
+rc=0

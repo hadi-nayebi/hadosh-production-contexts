@@ -1,0 +1,4 @@
+nodes 4 links 3 types ['CompositorNodeComposite', 'CompositorNodeMixRGB', 'CompositorNodeRLayers']
+types outside KNOWN count_outside 0
+types outside DECLARED count_outside 0
+anim {'action': 'Compositing NodetreeAction', 'action_lib': 'local', 'fcurves': []} images [] groups []

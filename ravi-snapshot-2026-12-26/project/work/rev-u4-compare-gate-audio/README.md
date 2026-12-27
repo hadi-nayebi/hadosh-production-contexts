@@ -1,0 +1,20 @@
+# REV-U4-COMPARE-GATE-AUDIO — verdict: SHORTCUT (1 must-fix)  (2026-12-26T14:26:32-05:00)
+
+Evidence: `render-slot/cpulock --job REV-U4-COMPARE-GATE-AUDIO -- nice -n 15 ~/workspace/tools/audioenv/bin/python3 work/rev-u4-compare-gate-audio/audio_check.py` → audio_check.json (reviewer's own checks on the real wavs vs the raw recording src/workshop-score.f32.wav, not the builder's judge). evidence.py rerun → evidence-rerun.log (rc 0, same numbers; note evidence.py only re-reads stored logs, it recomputes nothing).
+
+## MUST-FIX
+1. **gate_u4_gen.py ZAX fails the correct film (c: wrong verdict on the real GEN-C1 dump).** Z_PAT = (?i)spindle|speed axis matches the SCENE's story Z axis ('Spindle | inlay', 'B036 | Speed axis' rod/arrowhead, drawn from f58) as well as the kit grid spindle ('GridZ | spindle'). Live spec/sets.json grid z_axis = **false** (correct, approved). With z_axis false the gate FAILs on ANY drawn Z frame (gate_u4_gen.py:555-558) → the right build (Z from f58) FAILs ZAX; switching spec to true to pass would put the kit spindle on from f1 (story-order break). Selftest never ran the live config: it uses z_axis=True with real v3 (line 670) and only synthetic dumps for false. Fix: judge two sets separately — kit 'GridZ' objects: never drawn while grid z_axis false; scene Z objects (Spindle | inlay, B036 | Speed axis): never drawn before the intro frame (f58 from v3), and drawn within INTRO_GRACE of it. Known-bad: real v3 slice with z_axis false must PASS; planted early Z f41 FAIL; planted GridZ spindle at f1 FAIL.
+
+## Covered, pass
+- Audio lengths: u4-gen 3,139,200 (1962 f), retimed 3,120,000 (1950 f, 65.0 s); joined full 10150/10138 f, C1 8868/8859 f.
+- Voice cuts 190400-204800 and 2064000-2068800: mix − bed − shutter = 0.0 exactly (digital silence). Retimed voice+shutter stem == 1962 stem with exactly those spans removed (max diff 0.0).
+- Music: bed vs raw recording at in-point 8574735 best lag 0; volume-only per frame. Unit 3's actual u3-gen-music-bed (4084 f) ends at recording sample 8,574,735 (resid 1.3e-7) = Unit 4 in-point; across the join the music stem is one recording run, resid 1.2e-7, gain step 1.5e-8 (no level jump). Retimed bed = same run, same in-point, truncated, volume re-timed only (env max per-sample step 4.3e-5, no click).
+- Joined wavs: Units 1–3 segment == unit3-build units-01-03-joined.wav (0.0), Unit 4 segment == u4-gen(-retimed) (0.0); join 2nd-difference 9.9e-5 < local p99.9 2.1e-4 (click-free); C1 previews equal the full joined before the tail fade.
+- Shutter: +3243 is right, +4843 is one frame later still. Flash scale steps 0→1 at f696 (v3 dump, binary, held to f707); 1115243 equals the shipped reviewed v2 effects first sample and the Unit 3 relation. Shutter is its own effect (bed clean in its span; builder known-bad caught).
+- Compare: judges Blender-evaluated dump vs Blender-evaluated v3 dump (matrix, colour, presence incl. new presence-unreadable, channels, camera lens/sensor/shift); 26 planted known-bads fail by name; U3 equivalence PASS. No hand imitation of Blender evaluation.
+- chunks.json: c01 1-671, c02 672-1286, c03 1287-1950 = 1962 ranges 680/1298 mapped through [[119,-9],[1290,-3]]; validate OK.
+
+## ARCHIVE (rows in ops/review-archive.jsonl)
+- spec-sound-fill.json post_compare_retime prose still says [[P,-9]] → 1953 f / 3,124,800 (approved: [[119,-9],[1290,-3]] → 1950 / 3,120,000). Prose; mix.pauses value field is []; dropped (fix in passing at the ZAX redo).
+- gate G11 pixel projection is spec_eval.project (pinhole on the evaluated camera matrix). Inputs are Blender-evaluated; ignores shift/sensor-fit, live census v3 shift_x/y 0.0, lens 35, sensor 36 every frame → no wrong result. Dropped.
+- Shutter perceived sync (for Ravi, not a builder defect): the shutter's attack (≥10% of peak) lands at sample 1119520 = frame ~700, ≈4.7 frames (≈157 ms) after the Flash's first full frame f696; onset (≥1%) ≈4 frames. Same relation as shipped v2 and Unit 3. Worth one look/listen on the C2 draft; job disposition left to Ravi.

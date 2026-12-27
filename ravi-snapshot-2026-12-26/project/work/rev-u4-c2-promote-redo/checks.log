@@ -1,0 +1,29 @@
+promote plants 10/10 caught
+      1 spec-c2/sets.json: OK
+      1 spec-c2/sound.json: OK
+      1 spec-c2/u4-hide-render.json: OK
+23
+23
+48
+identity verify live work/u4-c2-merge-prep/promote-backup-2026-12-26-1750/live-spec vs copy work/u4-c2-merge-prep/promote-backup-2026-12-26-1750/spec-c2
+identity diff paths 4
+json files judged 19
+  diff DECISIONS-APPLIED.json:counts.pending (allowed bookkeeping)
+  diff DECISIONS-APPLIED.json:counts.spec (allowed bookkeeping)
+  diff DECISIONS-APPLIED.json:rows.NE-1.disposition (allowed bookkeeping)
+  diff DECISIONS-APPLIED.json:rows.NE-1.what (allowed bookkeeping)
+IDENTITY VERIFY PASS: diff paths 4, allowed bookkeeping 4, unallowed 0
+--- current live vs spec-c2 read-only:
+identity verify live /home/hatch/workspace/projects/section-zero-blender/unit4-build/spec vs copy /home/hatch/workspace/projects/section-zero-blender/work/u4-c2-merge-prep/spec-c2
+identity diff paths 4
+json files judged 19
+  diff DECISIONS-APPLIED.json:counts.pending (allowed bookkeeping)
+  diff DECISIONS-APPLIED.json:counts.spec (allowed bookkeeping)
+  diff DECISIONS-APPLIED.json:rows.NE-1.disposition (allowed bookkeeping)
+  diff DECISIONS-APPLIED.json:rows.NE-1.what (allowed bookkeeping)
+IDENTITY VERIFY PASS: diff paths 4, allowed bookkeeping 4, unallowed 0
+rc=0
+backup-spec-c2 == current spec-c2
+Only in unit4-build/spec: __pycache__
+live-diff-rc=1
+census diff names 4 outside exact allow set 0

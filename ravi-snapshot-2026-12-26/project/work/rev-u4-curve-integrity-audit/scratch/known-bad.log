@@ -1,0 +1,55 @@
+plant clean curve class CURVE verdict PASS want PASS ok
+plant clean font class FONT verdict PASS want PASS ok
+plant shared font class FONT verdict PASS want PASS ok
+plant zero spline drawn class CURVE verdict ZERO-POINT want ZERO-POINT ok
+plant zero spline still class CURVE verdict ZERO-POINT want ZERO-POINT ok
+plant empty body class FONT verdict ZERO-POINT want ZERO-POINT ok
+plant blank body class FONT verdict ZERO-POINT want ZERO-POINT ok
+plant nan bevel class CURVE verdict NONFINITE want NONFINITE ok
+plant inf bevel class FONT verdict NONFINITE want NONFINITE ok
+plant bool bevel class CURVE verdict NONFINITE want NONFINITE ok
+plant string bevel class CURVE verdict NONFINITE want NONFINITE ok
+plant negative bevel class CURVE verdict DEGENERATE want DEGENERATE ok
+plant zero bevel zero extrude curve class CURVE verdict DEGENERATE want DEGENERATE ok
+plant nan extrude class FONT verdict NONFINITE want NONFINITE ok
+plant nan offset class FONT verdict NONFINITE want NONFINITE ok
+plant nan size class FONT verdict NONFINITE want NONFINITE ok
+plant zero size class FONT verdict DEGENERATE want DEGENERATE ok
+plant fractional splines class CURVE verdict NONFINITE want NONFINITE ok
+plant unknown kind class other verdict UNKNOWN-TYPE want UNKNOWN-TYPE ok
+plant lowercase kind class near-miss verdict UNKNOWN-TYPE want UNKNOWN-TYPE ok
+plant plural kind class near-miss verdict UNKNOWN-TYPE want UNKNOWN-TYPE ok
+plant joined kind class near-miss verdict UNKNOWN-TYPE want UNKNOWN-TYPE ok
+plant dims lowercase class CURVE verdict UNKNOWN-TYPE want UNKNOWN-TYPE ok
+plant bevel factor reversed class CURVE verdict DEGENERATE want DEGENERATE ok
+plant bevel factor over class CURVE verdict DEGENERATE want DEGENERATE ok
+plant bevel factor nan class CURVE verdict NONFINITE want NONFINITE ok
+plant bevel factor short class CURVE verdict NONFINITE want NONFINITE ok
+plant users mismatch class FONT verdict FAIL-USERS want FAIL-USERS ok
+plant zero users class CURVE verdict FAIL-USERS want FAIL-USERS ok
+plant nan users class CURVE verdict NONFINITE want NONFINITE ok
+plant bevel object class CURVE verdict FAIL-UNDECLARED-REF want FAIL-UNDECLARED-REF ok
+plant taper class CURVE verdict FAIL-UNDECLARED-REF want FAIL-UNDECLARED-REF ok
+plant animated data class FONT verdict FAIL-ANIMATED want FAIL-ANIMATED ok
+plant linked class CURVE verdict LINKED want LINKED ok
+plant align unknown class FONT verdict UNKNOWN-TYPE want UNKNOWN-TYPE ok
+plant body nonstring class FONT verdict NONFINITE want NONFINITE ok
+plant unhashable kind class other verdict UNKNOWN-TYPE want UNKNOWN-TYPE ok
+reference_u3_source source 140 judged 140 named_unjudged 0 difference 0
+reference_u3_source verdicts PASS 140
+reference_u3_source kinds CURVE 49 FONT 91 count_outside 0 keys_outside 0
+reference_u3_source counts_curves 140 rows 140 match 1 refs_sum 140 drawn_known 0 drawn_refs -1 never_refs -1
+reference_u3_source shared 0 one_drawn -1 drawn_any -1 never_drawn -1
+reference_u3_source CURVE bevel_depth min 0.003000 max 0.059000 distinct 15 zero 0
+reference_u3_source CURVE extrude min 0.000000 max 0.000000 distinct 1 zero 49
+reference_u3_source CURVE offset min 0.000000 max 0.000000 distinct 1 zero 49
+reference_u3_source FONT bevel_depth min 0.000000 max 0.031000 distinct 12 zero 76
+reference_u3_source FONT extrude min 0.000000 max 0.072000 distinct 11 zero 2
+reference_u3_source FONT offset min 0.000000 max 0.000000 distinct 1 zero 91
+reference_u3_source curve splines_total 49 splines_max 1 dims 3D 49 bevel_factor (0.0, 1.0) 42 (1.0, 1.0) 7
+reference_u3_source curve bevel_object 0 taper 0 anim 0 linked 0
+reference_u3_source font body_len_min 1 body_len_max 15 size_distinct 4 size_min 0.047000 size_max 1.000000
+reference_u3_source font fonts Bfont Regular 38 DM Mono Regular 16 Fraunces Bold.001 4 Lora Bold 25 Oswald Bold 8
+reference_u3_source font align CENTER 91
+reference_u3_source zero_point 0 degenerate 0 nonfinite 0 unknown_type 0 fail_users 0
+KNOWN-BAD PASS plants 37 bad 0

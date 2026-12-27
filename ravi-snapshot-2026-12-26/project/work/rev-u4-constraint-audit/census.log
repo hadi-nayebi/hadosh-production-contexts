@@ -1,0 +1,19 @@
+objects 1376 distinct names 1376
+constraints key present 1376 nonempty 0 value types Counter({'list': 1376})
+types {'CAMERA': 1, 'CURVE': 49, 'EMPTY': 201, 'FONT': 102, 'LIGHT': 1, 'MESH': 1022}
+csv rows 1376 verdicts Counter({'PASS-NONE': 1376}) classes Counter({'drawn': 1250, 'never-drawn': 125, 'camera': 1}) ncon sum 0
+csv names == dump names order True
+synonym alt outside SYN count_outside 21 ['B037 | Pivot', 'Oiled floorboard', 'Oiled floorboard.001', 'Oiled floorboard.002', 'Oiled floorboard.003', 'Oiled floorboard.004', 'Oiled floorboard.005', 'Oiled floorboard.006', 'Oiled floorboard.007', 'Oiled floorboard.008', 'Oiled floorboard.009', 'Oiled floorboard.010', 'Oiled floorboard.011', 'Oiled floorboard.012', 'Oiled floorboard.013', 'Oiled floorboard.014', 'Oiled floorboard.015', 'Oiled floorboard.016', 'Oiled floorboard.017', 'Oiled floorboard.018']
+SYN names ['Bench stretcher']
+fcurve src Counter({'object': 1120, 'data': 2}) total 1122 constraint paths {}
+path heads {'delta_location': 6, 'delta_scale': 27, 'dof': 2, 'hide_render': 107, 'hide_viewport': 62, 'location': 201, 'rotation_euler': 129, 'scale': 486, 'visible_shadow': 102}
+obj keys sample ['anim', 'collections', 'color', 'constraints', 'custom_props', 'cycles_vis', 'data', 'hide_render', 'hide_viewport', 'holdout', 'in_scene', 'lib', 'loc', 'mat_link', 'materials', 'modifiers', 'name', 'parent', 'parent_type', 'rot_mode', 'scale', 'shadow_catcher', 'type', 'visible', 'world_loc']
+drivers/nla keys 0 0
+u3 objects 1631 constraints 7
+ u3con ('B035 | Tether', 'EMPTY', ['COPY_LOCATION', 'Live anchor', 'B035 | Tether anchor', 1.0, False])
+ u3con ('B035 | Tether', 'EMPTY', ['STRETCH_TO', 'Live length', 'B035 | Tether target', 1.0, False])
+ u3con ('B035 | Tether target', 'EMPTY', ['COPY_LOCATION', 'Anchor height', 'B035 | Tether anchor', 1.0, False])
+ u3con ('B035 | Tether target', 'EMPTY', ['COPY_LOCATION', 'Grow from anchor', 'B035 | Tether anchor', 1.0, False])
+ u3con ('Leader | houseboat rig', 'EMPTY', ['COPY_LOCATION', 'Live anchor', 'Leader | houseboat anchor', 1.0, False])
+ u3con ('Leader | houseboat rig', 'EMPTY', ['STRETCH_TO', 'Live length', 'Leader | houseboat target', 1.0, False])
+ u3con ('Leader | houseboat target', 'EMPTY', ['COPY_LOCATION', 'Grow from anchor', 'Leader | houseboat anchor', 0.0, False])

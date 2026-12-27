@@ -1,0 +1,25 @@
+plant good promote CLI backup-first identity 0       OK PROMOTE PASS: backup /tmp/rev-promote-kns5ktxu/promote-backup-2026-12-26-9999 (SHA256SUMS files 6), JSON layers copied 2, identity diff paths 0
+next: dry runs on live spec (README promote step), both must PASS | verify rc=0
+plant drifted live value                             OK rc=1 promote refused: live spec drift since prep in a.json (rerun prep; never cp over drift)
+plant new file in live after prep                    OK rc=1 promote refused: live spec drift since prep in new.json (rerun prep; never cp over drift)
+plant drifted copy                                   OK rc=1 promote refused: spec-c2 copy drift since prep in a.json (rerun prep; never cp over drift)
+plant deleted copy file                              OK rc=1 promote refused: spec-c2 copy drift since prep in b.json (rerun prep; never cp over drift)
+plant existing backup                                OK rc=1 promote refused: backup dir already exists (refusing to reuse/overwrite): /tmp/rev-promote-_smi9tk1/bk
+plant missing prep-state                             OK rc=1 promote refused: prep-state missing: '/tmp/rev-promote-444yevha/state.json' (rerun prep; it writes spec-c2.prep-state.json on census PASS)
+plant malformed prep-state                           OK rc=1 promote refused: prep-state malformed JSON /tmp/rev-promote-rlas5v84/state.json: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+plant prep-state list not object                     OK rc=1 promote refused: prep-state is not an object: /tmp/rev-promote-jnmeilk6/state.json
+plant prep-state empty hashes                        OK rc=1 promote refused: prep-state live spec hashes missing/empty
+plant stale prep-state hashes                        OK rc=1 promote refused: live spec drift since prep in a.json (rerun prep; never cp over drift)
+plant non-JSON diff live vs copy                     OK rc=1 promote refused: non-JSON layers differ live vs copy: notes.tsv
+plant backup inside live                             OK promote refused: backup dir inside live spec: /tmp/rev-promote-41eugq1b/live/bk
+plant missing --backup flag                          OK promote refused: backup missing (--backup <dated-dir> is required; no backup, no promote)
+plant unknown --force arg refused                    OK REFUSED: unknown argument '--force' (want --promote --backup DIR, or --verify-only)
+plant verify unallowed diff                          OK rc=1 identity verify live /tmp/rev-promote-28i9_ww3/live vs copy /tmp/rev-promote-28i9_ww3/copy / identity diff paths 1 / json files judged 2 /   diff a.json:x / PROBLEM identity diff not allowed: a.json:x / PROBLEM allowed bookkeeping path not differing (stale allow): b.json:y / IDENTITY VERIFY FAIL
+plant verify exact allow passes                      OK rc=0 identity verify live /tmp/rev-promote-wtazhdpr/live vs copy /tmp/rev-promote-wtazhdpr/copy / identity diff paths 1 / json files judged 2 /   diff a.json:x (allowed bookkeeping) / IDENTITY VERIFY PASS: diff paths 1, allowed bookkeeping 1, unallowed 0
+plant verify wildcard allow refused                  OK rc=1 identity verify live /tmp/rev-promote-naim9c1n/live vs copy /tmp/rev-promote-naim9c1n/copy / identity diff paths 1 / json files judged 2 /   diff a.json:x / PROBLEM identity diff not allowed: a.json:x / PROBLEM allowed bookkeeping path not differing (stale allow): a.json:* / IDENTITY VERIFY FAIL
+plant verify parent-path allow refused               OK rc=1 identity verify live /tmp/rev-promote-p0ei47b9/live vs copy /tmp/rev-promote-p0ei47b9/copy / identity diff paths 1 / json files judged 2 /   diff a.json:x / PROBLEM identity diff not allowed: a.json:x / PROBLEM allowed bookkeeping path not differing (stale allow): a.json:deep / IDENTITY VERIFY FAIL
+plant verify stale allow refused                     OK rc=1 identity verify live /tmp/rev-promote-od68eklu/live vs copy /tmp/rev-promote-od68eklu/copy / identity diff paths 1 / json files judged 2 /   diff a.json:x (allowed bookkeeping) / PROBLEM allowed bookkeeping path not differing (stale allow): a.json:deep.y / IDENTITY VERIFY FAIL
+plant verify duplicate allow (count check)           OK rc=0 identity verify live /tmp/rev-promote-_43wt_ju/live vs copy /tmp/rev-promote-_43wt_ju/copy / identity diff paths 1 / json files judged 2 /   diff a.json:x (allowed bookkeeping) / IDENTITY VERIFY PASS: diff paths 1, allowed bookkeeping 2, unallowed 0
+plant verify malformed live JSON fails (named?)      OK rc=1 tail=json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+plant extra live-only JSON (forged state) outcome    OK rc=1 promote FAILED identity verify: live JSON vs spec-c2 diff 1 paths [('extra.json', ('<file extra in live>',))]; restore from backup /tmp/rev-promote-dm3j9efr/bk live_a_x=2
+rev promote plants 23/23 ok

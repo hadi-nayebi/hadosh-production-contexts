@@ -1,0 +1,16 @@
+plant Fleet | plantedboat type MESH class renderable drawn 0 verdict NEVER-DRAWN want NEVER-DRAWN OK
+plant Flash | planted type MESH class renderable drawn 2 verdict BRIEF want BRIEF OK
+plant Fleet | speedboat type MESH class renderable drawn 500 verdict PASS-CARRY want PASS-CARRY OK
+plant fleet | lowercase type MESH class renderable drawn 0 verdict NEVER-DRAWN want NEVER-DRAWN OK
+plant Rig | planted type EMPTY class rig drawn 0 verdict NEVER-DRAWN want NEVER-DRAWN OK
+plant NaN | planted type MESH class renderable drawn 10 verdict NONFINITE want NONFINITE OK
+plant String | planted type MESH class renderable drawn 10 verdict NONFINITE want NONFINITE OK
+plant Bool | planted type MESH class renderable drawn True verdict NONFINITE want NONFINITE OK
+plant Over | planted type MESH class renderable drawn 2000 verdict FAIL-COUNT want FAIL-COUNT OK
+plant Neg | planted type MESH class renderable drawn -1 verdict FAIL-COUNT want FAIL-COUNT OK
+plant DrawnGtPres | planted type MESH class renderable drawn 10 verdict FAIL-COUNT want FAIL-COUNT OK
+plant Extra | member.099 type MESH class renderable drawn 100 verdict PASS-CARRY want PASS-CARRY OK
+plant Odd | planted type GPENCIL class near-miss drawn 100 verdict PASS-CARRY want PASS-CARRY OK
+plant duplicate family members 3 mixed 1 want 1
+reference locked Unit 3 GEN union keys 1651 chunk_frames 4352 verdicts BRIEF 9 NEVER-DRAWN 74 PASS-CARRY 1568
+KNOWN-BAD PASS

@@ -1,0 +1,32 @@
+rows 1516
+types {'CAMERA': 1, 'CURVE': 98, 'EMPTY': 201, 'FONT': 193, 'LIGHT': 1, 'MESH': 1022}
+verdicts {'NEVER-DRAWN': 156, 'NONFINITE': 6, 'PASS-CARRY': 1354}
+classes {'camera': 1, 'light': 1, 'renderable': 1313, 'rig': 201}
+carry 1354 {'camera': 1, 'light': 1, 'renderable': 1166, 'rig': 186}
+never 156 pres_never 45 tiny_absent 111 families 110
+drawn_zero 160 min_drawn_positive 8
+nonfinite_rows [('B001 | LLM#2', 1864, 1962, 98), ('B007 | Google#2', 1864, 1962, 98), ('Echo | opening#2', 0, 1962, 98), ('Echo | fork#2', 0, 1962, 98), ('Echo | fork.001#2', 0, 1962, 98), ('Echo | junction#2', 0, 1962, 98)]
+families 697 dup_families 208 dup_members 1027 max_family 81 mixed 0
+episodes {0: 160, 1: 1298, 2: 58}
+row_rederive_mismatch 0 []
+types_outside count_outside 0
+unstripped_suffix_names 12 ['B005 | Alternative 1.1', 'B005 | Alternative 1.2', 'B005 | Alternative 1.3', 'B005 | Alternative 1.4', 'B005 | Alternative 1.5', 'B005 | Alternative 1.6', 'B005 | Alternative 2.1', 'B005 | Alternative 2.2', 'B005 | Alternative 2.3', 'B005 | Alternative 2.4']
+hash_names 140 ['Ivy runners#2', 'Ivy runners.001#2', 'Ivy runners.002#2', 'Cover | Dictionary#2', 'Cover | English#2', 'Keyboard | cord#2', 'Print | 1#2', 'Print | 2#2', 'Print | 3#2', 'Print | 4#2']
+dot3_names 689
+plant Boundary5 | x type 'MESH' class renderable verdict PASS-CARRY
+plant Boundary4 | x type 'MESH' class renderable verdict BRIEF
+plant NeverNonfin | x type 'MESH' class renderable verdict NONFINITE
+plant BriefNonfin | x type 'MESH' class renderable verdict NONFINITE
+plant LowerType | x type 'mesh' class near-miss verdict PASS-CARRY
+plant EmptyType | x type '' class near-miss verdict NEVER-DRAWN
+plant FloatCount | x type 'MESH' class renderable verdict NONFINITE
+plant NoneCount | x type 'MESH' class renderable verdict NONFINITE
+plant PresOver | x type 'MESH' class renderable verdict FAIL-COUNT
+plant NonfinOver | x type 'MESH' class renderable verdict FAIL-COUNT
+family_plant 'Dup | a.0001' -> 'Dup | a.0001'
+family_plant 'Dup | a.01' -> 'Dup | a.01'
+family_plant 'Dup | a_001' -> 'Dup | a_001'
+family_plant 'Dup | a#01' -> 'Dup | a'
+family_plant 'Dup | a.001#2' -> 'Dup | a'
+family_plant 'Dup | a#2.001' -> 'Dup | a#2'
+family_plant 'Dup | a ' -> 'Dup | a '

@@ -1,0 +1,8 @@
+CENSUS hide runs starting 679..686 in spec-before: 8 ['02 | enamel', 'B040', 'Ink | 02', 'Tag | 02', 'Viewfinder corner', 'Viewfinder corner.001', 'Viewfinder corner.002', 'Viewfinder corner.003']
+CENSUS outside SO-2 family: []
+P1-member-left   check_c2.py                  rc=1 ["BAD  SO-2             v3=FAIL  fill=FAIL  | v3: B040 onset 692; members drawn early [('B040', 682), ('Tag | 02', 682), ('Viewfinder corner', 682), ('V"]
+P1-member-left   rev_c2.py                    rc=1 ['MUST-FIX SO-2 member Ink | 02 still drawn from f682', 'MUST-FIX 49']
+P2-patrol-0.28   check_c2.py                  rc=1 ["BAD  RD-C2C3          v3=FAIL  fill=FAIL  | v3: dense channels left ['Fleet | Houseboat.001 delta_location[2] 34 keys', 'Function | Home scale[0] 88 k"]
+P2-patrol-0.28   rev_c2.py                    rc=1 ['MUST-FIX RD-C2C3 Function | Patrol scale[0] changes frames outside its window by 0.28', 'MUST-FIX RD-C2C3 Function | Patrol scale[0] shape differs from v3 dump (ratio spread 0.246)', 'MUST-FIX 50']
+P3-c3-hold       check_c2.py                  rc=0 []
+P3-c3-hold       rev_c2.py                    rc=1 ['MUST-FIX NE-4 Map | houseboat | edge nodes["Body"].inputs[0].default_value[0] changes frames outside its window by 0.205', 'MUST-FIX NE-4 Map | houseboat | edge nodes["Body"].inputs[0].default_value[1] changes frames outside its window by 0.0522', 'MUST-FIX NE-4 Map | houseboat | edge nodes["Body"].inputs[0].default_value[2] changes frames outside its window by 0.152']

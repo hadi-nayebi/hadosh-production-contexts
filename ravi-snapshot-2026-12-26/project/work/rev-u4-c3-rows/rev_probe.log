@@ -1,0 +1,66 @@
+B045 take B045.wav start 1324 onsets [2, 70, 119] resid [0, 0, 0] [(1326, 'Move'), (1333, 'it'), (1337, 'this'), (1342, 'way,'), (1354, 'and'), (1359, 'its'), (1363, 'size'), (1371, 'changes.'), (1394, 'This'), (1401, 'way'), (1408, 'changes'), (1415, 'its'), (1420, 'history.'), (1443, 'Lift'), (1450, 'it,'), (1459, 'and'), (1464, 'its'), (1469, 'speed'), (1477, 'changes.')]
+B046 take B046.wav start 1521 onsets [2, 62] resid [0, 0] [(1523, 'To'), (1527, 'give'), (1533, 'purpose'), (1542, 'a'), (1546, 'direction'), (1557, 'of'), (1561, 'its'), (1565, 'own,'), (1583, "we'd"), (1589, 'need'), (1595, 'a'), (1599, 'fourth'), (1606, 'number.')]
+B048 take B048.wav start 1847 onsets [2, 55] resid [53, 0] [(1902, "Let's"), (1908, 'step'), (1914, 'inside'), (1926, 'the'), (1929, 'computer'), (1954, 'and'), (1959, 'look'), (1963, 'at'), (1966, 'our'), (1970, 'map'), (1976, 'another'), (1983, 'way.')]
+PASS words size/history/speed/fourth [1363, 1420, 1469, 1599]
+B048 words [(1902, "Let's"), (1908, 'step'), (1914, 'inside'), (1926, 'the'), (1929, 'computer'), (1954, 'and'), (1959, 'look'), (1963, 'at'), (1966, 'our'), (1970, 'map'), (1976, 'another'), (1983, 'way.')]
+pause thr -35.0 speech_end 1672 onset_b 1722 silence_f 49
+pause thr -40.0 speech_end 1673 onset_b 1722 silence_f 48
+pause thr -45.0 speech_end 1673 onset_b 1722 silence_f 48
+PASS pause 48f = 1.60s at -40dB
+B045 | SIZE keys [(1355.0, 9.999999747378752e-06), (1363.0, 1.0), (1379.0, 1.0), (1386.0, 9.999999747378752e-06), (1773.0, 9.999999747378752e-06), (1787.0, 1.0)] hide [[1356, 1385], [1774, 1902]] word 1363
+PASS sibling B045 | SIZE grow8 full-on-word hide word-7 hold 16f shrink 7f
+B045 | HISTORY keys [(1412.0, 9.999999747378752e-06), (1420.0, 1.0), (1432.0, 1.0), (1439.0, 9.999999747378752e-06), (1779.0, 9.999999747378752e-06), (1793.0, 1.0)] hide [[1413, 1438], [1780, 1902]] word 1420
+PASS sibling B045 | HISTORY grow8 full-on-word hide word-7 hold 12f shrink 7f
+B045 | SPEED keys [(1461.0, 9.999999747378752e-06), (1469.0, 1.0), (1487.0, 1.0), (1501.0, 9.999999747378752e-06), (1785.0, 9.999999747378752e-06), (1799.0, 1.0)] hide [[1462, 1500], [1786, 1902]] word 1469
+PASS sibling B045 | SPEED grow8 full-on-word hide word-7 hold 18f shrink 14f
+entries 50 focus 24
+FOURTH filled scale keys [(1591.0, 0.0), (1599.0, 1.0), (1615.0, 1.0), (1622.0, 0.0), (1791.0, 0.0), (1799.0, 1.0)]
+PASS fourth grammar exact sibling shape, bracket episode kept
+PASS register runs 12 members presence 1325-1902; B045 take/Move 1324/1326
+PASS register parenting all 12 under Coordinate register (scale carrier)
+PASS indicator parenting indicator rides underline scale
+census own drawn objects 1060 object-frames 661171
+PASS census recount 1060 objects 661171 object-frames
+first-appear in C3 85 [1305, 1318, 1327, 1347, 1356, 1393, 1404, 1413, 1443, 1453, 1462, 1522, 1531, 1594, 1643, 1745, 1748, 1865, 1950]
+PASS census firsts 85 first appearances, rest continuity 975
+PASS census reentry no continuity object re-enters in C3 []
+B047 | Right angle.001 1748 1815
+Right angle.002 1748 1815
+Right angle.003 1748 1815
+unreadable ('B001 | LLM#2|body_hash', 12110856.0, 0, 1, {})
+unreadable ('B007 | Google#2|body_hash', 9123561.0, 0, 1, {})
+unreadable ('Echo | fork#2|bevel_end', 1.0, 0, 1, {})
+unreadable ('Echo | fork#2|bevel_start', 0.0, 0, 1, {})
+unreadable ('Echo | fork.001#2|bevel_end', 1.0, 0, 1, {})
+unreadable ('Echo | fork.001#2|bevel_start', 0.0, 0, 1, {})
+unreadable ('Echo | junction#2|bevel_end', 1.0, 0, 1, {})
+unreadable ('Echo | junction#2|bevel_start', 0.0, 0, 1, {})
+unreadable ('Echo | opening#2|bevel_end', 1.0, 0, 1, {})
+unreadable ('Echo | opening#2|bevel_start', 0.0, 0, 1, {})
+PASS f1865 10 channels constant pre-1865 NaN tail owners absent from ALL 19 spec json
+cutter look channels all 30 ['Map | cutter | edge', 'Map | cutter | ink', 'Map | cutter | line', 'Map | cutter | line | glow C6', 'Map | cutter | tablet']
+PASS cutter A dim all 30 cutter channels (incl ink) exact 1299-1962, unchanged 1-1298, bad 0
+PASS cutter B focus all 30 cutter channels (incl ink) exact 1299-1962, unchanged 1-1298, bad 0
+houseboat edge Body RGB C3 [0.43965718150138855, 0.15292614698410034, 0.009721217676997185]
+cutter edge ctx/foc [0.2345505803823471, 0.20507873594760895, 0.16202937066555023] [0.43965718150138855, 0.15292614698410034, 0.009721217676997185]
+map edge owners ['Map | canoe | edge', 'Map | carrack | edge', 'Map | coracle | edge', 'Map | cutter | edge', 'Map | galleon | edge', 'Map | houseboat | edge', 'Map | hovercraft | edge', 'Map | kayak | edge', 'Map | longship | edge', 'Map | runabout | edge', 'Map | speedboat | edge', 'Map | trireme | edge', 'Map | yacht | edge']
+Map | canoe | edge [0.234551, 0.205079, 0.162029]
+Map | carrack | edge [0.234551, 0.205079, 0.162029]
+Map | coracle | edge [0.234551, 0.205079, 0.162029]
+Map | cutter | edge [0.439657, 0.152926, 0.009721]
+Map | galleon | edge [0.234551, 0.205079, 0.162029]
+Map | houseboat | edge [0.439657, 0.152926, 0.009721]
+Map | hovercraft | edge [0.234551, 0.205079, 0.162029]
+Map | kayak | edge [0.234551, 0.205079, 0.162029]
+Map | longship | edge [0.234551, 0.205079, 0.162029]
+Map | runabout | edge [0.234551, 0.205079, 0.162029]
+Map | speedboat | edge [0.234551, 0.205079, 0.162029]
+Map | trireme | edge [0.234551, 0.205079, 0.162029]
+Map | yacht | edge [0.234551, 0.205079, 0.162029]
+plant P1 last-frame cutter drift diff frames [1962]
+PASS plant P1 caught at f1962 only
+PASS plant P2 full-on-word predicate rejects 1600
+PASS plant P3 first-appearance frame set closed [1305, 1318, 1327, 1347, 1356, 1393, 1404, 1413, 1443, 1453, 1462, 1522, 1531, 1594, 1643, 1745, 1748, 1865, 1950]
+spelling census claimed 24 outside (ink, constant) 6 case variants []
+PASS spelling census 24 claimed, 6 ink outside constant across join
+REV BAD 0 []

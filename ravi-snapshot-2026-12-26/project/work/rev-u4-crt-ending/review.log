@@ -1,0 +1,82 @@
+PASS fill was == live tail 1931-1962
+PASS tail frames contiguous 1931-1962, LINEAR
+PASS dolly value monotone increasing, end value 1.0 == old end
+PASS dolly keys identical through f1930
+PASS rig camera_rail untouched
+PASS rig aim_rail untouched
+PASS rig aim_remap_keys untouched
+PASS rig start untouched
+PASS rig end untouched
+PASS rig look untouched
+PASS rig target untouched
+PASS DOF settings + camera data untouched (in fill application)
+PASS spec-copy camera == my application
+camera unchanged<=1930 pos 0.00e+00 rotstep 0.00e+00
+PASS camera identical to f1930 (pos+rot)
+end pose pos diff 0.00e+00 rot diff deg 0.00e+00 end_pos [3.5837, 1.2411, 1.1682]
+PASS end pose unchanged
+steps old max 0.1152@1916 end 0.0565 | new max 0.1192@1935 end 0.0044
+new steps 1928-1940 {1928: 0.1152, 1929: 0.1152, 1930: 0.1152, 1931: 0.116, 1932: 0.1173, 1933: 0.1182, 1934: 0.1189, 1935: 0.1192, 1936: 0.1192, 1937: 0.1189, 1938: 0.1182, 1939: 0.1172, 1940: 0.1159}
+new steps 1955-1962 {1955: 0.057, 1956: 0.0504, 1957: 0.0436, 1958: 0.0364, 1959: 0.0289, 1960: 0.021, 1961: 0.0129, 1962: 0.0044}
+rot steps old end 0.0000 max 0.4359 | new end 0.0000 max 0.4359 tail1955-62 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+PASS max step <= old max x1.05 0.1192 vs 0.1152
+PASS end step near rest <0.01 and < old/10 0.0044 vs 0.0565
+PASS tail steps monotone decreasing after peak f1935
+step-change max pre(1900-1930) 0.0009 tail 0.0085 at-join 0.0008
+PASS no velocity discontinuity at join / tail accel within rush range
+dolly increments first3 [0.00833, 0.00839, 0.00844] last3 [0.001493, 0.000913, 0.000309]
+PASS dolly increments shrink to ~0 at end
+PASS amber type identical to Unit5
+PASS amber data identical to Unit5
+PASS amber materials identical to Unit5 ['Glass • object emission']
+PASS amber mat_link identical to Unit5
+PASS amber color identical to Unit5 [1.0, 0.630757153, 0.346704066, 1.0]
+PASS amber cycles_vis identical to Unit5
+PASS amber holdout identical to Unit5
+PASS amber shadow_catcher identical to Unit5
+PASS amber modifiers identical to Unit5
+PASS amber constraints identical to Unit5
+PASS amber mpi identical to Unit5
+PASS amber delta identical to Unit5
+amber data {'kind': 'MESH', 'name': 'ball', 'lib': 'local', 'users': 31, 'anim': None, 'verts': 260, 'faces': 242, 'attrs': ['position', 'sharp_face']}
+PASS amber final scale == Unit5 f1 scale key 0.0105
+Unit5 amber scale f1 keys [[1.0, 0.01049999799579382], [1.0, 0.010499999858438969], [1.0, 0.010499999858438969]]
+PASS Unit5 amber scale f1 keys all 0.0105 (float32 rounding)
+amber parent chain ['CRT | glass', 'Workshop | CRT terminal and keyboard']
+PASS parent chain has no anim channels (static world centre)
+PASS amber loc == B048 Interior loc, same parent
+amber world [3.792702, 2.224241, 1.026972] interior [3.792702, 2.224241, 1.026972] u5 loc [3.792702203, 2.224240549, 1.026971839]
+PASS amber world centre == interior == Unit5 amber loc
+final proj [640.0, 360.0] dist 1.0150 depth 1.0150 dia 25.75px | U5f1 proj [640.0, 360.0] dist 0.9585 dia 27.27px ratio 0.9443
+PASS final amber centred within 1px
+PASS U5 f1 centred within 1px (reference)
+PASS final diameter within 10% of U5 f1 25.7 vs 27.3
+amber scale 1950/1956/1962 0.003675 0.007087 0.01049999999999994
+PASS scale grow monotone 1950->1962, ends 0.0105
+PASS 3 scale channels identical
+amber runs [[1950, 1962]] phosphor [[1865, 1949]] interior [[1950, 1962]]
+PASS amber drawn exactly 1950-1962 with interior, after phosphor ends 1949
+census anim.json: 1 diffs ['channels[len 550->553]'] 
+census assets.json: 1 diffs ['groups.u4_props:B048  •  Inside the computer.members[len 3->4]'] 
+census camera.json: 93 diffs ['rig.dolly_keys[186].co[1]', 'rig.dolly_keys[186].hl[1]', 'rig.dolly_keys[186].hr[1]', 'rig.dolly_keys[187].co[1]', 'rig.dolly_keys[187].hl[1]', 'rig.dolly_keys[187].hr[1]'] ...
+census intended-differences.json: 1 diffs ['differences[len 33->34]'] 
+census layout.json: 1 diffs ['objects.Amber • CRT phosphor'] 
+census u4-hide-render.json: 1 diffs ['objects.Amber • CRT phosphor'] 
+census total diff paths 98
+PASS camera diffs only dolly co/hl/hr y-values in tail 93 paths
+PASS anim diff only channels len (3 appended)
+PASS layout diff only new amber object
+PASS assets diff only group members len, amber appended
+PASS hide-render diff only amber runs
+PASS intended-differences only appended row
+PASS all other spec files identical (DOF/sound/pauses/render length untouched)
+PASS length 1962 / retime 1950 / pauses unchanged
+PASS spec-copy DOF identical to live
+PLANT velocity-discontinuity max step-change 0.2850 (bound 0.0100)
+PASS plant velocity discontinuity caught
+PLANT no-ease end step 0.0565
+PASS plant no-ease caught by end-step bound
+PLANT amber off-centre proj [701.3, 360.0]
+PASS plant amber off-centre caught (>1px)
+PASS plant early draw caught (runs != [[1950,1962]], overlaps phosphor)
+RESULT PASS

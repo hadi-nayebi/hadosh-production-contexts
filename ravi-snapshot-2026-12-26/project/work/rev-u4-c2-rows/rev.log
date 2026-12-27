@@ -1,0 +1,140 @@
+== (a) per-frame |fill - pinned baseline| for every channel the fill writes
+  SO-2 B040 scale[0]                                                          outside-window max 0 | inside max 0.741 | edge-step delta 0
+  SO-2 B040 scale[1]                                                          outside-window max 0 | inside max 0.741 | edge-step delta 0
+  SO-2 B040 scale[2]                                                          outside-window max 0 | inside max 0.741 | edge-step delta 0
+  BT-3 B040 | Photograph scale[0]                                             outside-window max 1.97e-07 | inside max 0.0767 | edge-step delta 0
+  BT-3 B040 | Photograph scale[1]                                             outside-window max 9.47e-08 | inside max 0.0767 | edge-step delta 0
+  BT-3 B040 | Photograph scale[2]                                             outside-window max 9.47e-08 | inside max 0.0767 | edge-step delta 0
+  NE-4 Map | houseboat | edge nodes["Body"].inputs[0].default_value[0]        outside-window max 0.205 | inside max 0.205 | edge-step delta 0
+MUST-FIX NE-4 Map | houseboat | edge nodes["Body"].inputs[0].default_value[0] changes frames outside its window by 0.205
+  NE-4 Map | houseboat | edge nodes["Body"].inputs[0].default_value[1]        outside-window max 0.0522 | inside max 0.0522 | edge-step delta 0
+MUST-FIX NE-4 Map | houseboat | edge nodes["Body"].inputs[0].default_value[1] changes frames outside its window by 0.0522
+  NE-4 Map | houseboat | edge nodes["Body"].inputs[0].default_value[2]        outside-window max 0.152 | inside max 0.152 | edge-step delta 0
+MUST-FIX NE-4 Map | houseboat | edge nodes["Body"].inputs[0].default_value[2] changes frames outside its window by 0.152
+  NE-4 Map | houseboat | edge nodes["Bounce"].inputs[0].default_value[0]      outside-window max 0.205 | inside max 0.205 | edge-step delta 0
+MUST-FIX NE-4 Map | houseboat | edge nodes["Bounce"].inputs[0].default_value[0] changes frames outside its window by 0.205
+  NE-4 Map | houseboat | edge nodes["Bounce"].inputs[0].default_value[1]      outside-window max 0.0522 | inside max 0.0522 | edge-step delta 0
+MUST-FIX NE-4 Map | houseboat | edge nodes["Bounce"].inputs[0].default_value[1] changes frames outside its window by 0.0522
+  NE-4 Map | houseboat | edge nodes["Bounce"].inputs[0].default_value[2]      outside-window max 0.152 | inside max 0.152 | edge-step delta 0
+MUST-FIX NE-4 Map | houseboat | edge nodes["Bounce"].inputs[0].default_value[2] changes frames outside its window by 0.152
+  NE-4 Map | houseboat | line nodes["Body"].inputs[0].default_value[0]        outside-window max 0.205 | inside max 0.205 | edge-step delta 0
+MUST-FIX NE-4 Map | houseboat | line nodes["Body"].inputs[0].default_value[0] changes frames outside its window by 0.205
+  NE-4 Map | houseboat | line nodes["Body"].inputs[0].default_value[1]        outside-window max 0.0522 | inside max 0.0522 | edge-step delta 0
+MUST-FIX NE-4 Map | houseboat | line nodes["Body"].inputs[0].default_value[1] changes frames outside its window by 0.0522
+  NE-4 Map | houseboat | line nodes["Body"].inputs[0].default_value[2]        outside-window max 0.152 | inside max 0.152 | edge-step delta 0
+MUST-FIX NE-4 Map | houseboat | line nodes["Body"].inputs[0].default_value[2] changes frames outside its window by 0.152
+  NE-4 Map | houseboat | line nodes["Bounce"].inputs[0].default_value[0]      outside-window max 0.205 | inside max 0.205 | edge-step delta 0
+MUST-FIX NE-4 Map | houseboat | line nodes["Bounce"].inputs[0].default_value[0] changes frames outside its window by 0.205
+  NE-4 Map | houseboat | line nodes["Bounce"].inputs[0].default_value[1]      outside-window max 0.0522 | inside max 0.0522 | edge-step delta 0
+MUST-FIX NE-4 Map | houseboat | line nodes["Bounce"].inputs[0].default_value[1] changes frames outside its window by 0.0522
+  NE-4 Map | houseboat | line nodes["Bounce"].inputs[0].default_value[2]      outside-window max 0.152 | inside max 0.152 | edge-step delta 0
+MUST-FIX NE-4 Map | houseboat | line nodes["Bounce"].inputs[0].default_value[2] changes frames outside its window by 0.152
+  NE-4 Map | houseboat | line | glow C6 nodes["Body"].inputs[0].default_value[0] outside-window max 0.205 | inside max 0.205 | edge-step delta 0
+MUST-FIX NE-4 Map | houseboat | line | glow C6 nodes["Body"].inputs[0].default_value[0] changes frames outside its window by 0.205
+  NE-4 Map | houseboat | line | glow C6 nodes["Body"].inputs[0].default_value[1] outside-window max 0.0522 | inside max 0.0522 | edge-step delta 0
+MUST-FIX NE-4 Map | houseboat | line | glow C6 nodes["Body"].inputs[0].default_value[1] changes frames outside its window by 0.0522
+  NE-4 Map | houseboat | line | glow C6 nodes["Body"].inputs[0].default_value[2] outside-window max 0.152 | inside max 0.152 | edge-step delta 0
+MUST-FIX NE-4 Map | houseboat | line | glow C6 nodes["Body"].inputs[0].default_value[2] changes frames outside its window by 0.152
+  NE-4 Map | houseboat | line | glow C6 nodes["Bounce"].inputs[0].default_value[0] outside-window max 0.205 | inside max 2.77 | edge-step delta 0
+MUST-FIX NE-4 Map | houseboat | line | glow C6 nodes["Bounce"].inputs[0].default_value[0] changes frames outside its window by 0.205
+  NE-4 Map | houseboat | line | glow C6 nodes["Bounce"].inputs[0].default_value[1] outside-window max 0.0522 | inside max 1.4 | edge-step delta 0
+MUST-FIX NE-4 Map | houseboat | line | glow C6 nodes["Bounce"].inputs[0].default_value[1] changes frames outside its window by 0.0522
+  NE-4 Map | houseboat | line | glow C6 nodes["Bounce"].inputs[0].default_value[2] outside-window max 0.152 | inside max 0.195 | edge-step delta 0
+MUST-FIX NE-4 Map | houseboat | line | glow C6 nodes["Bounce"].inputs[0].default_value[2] changes frames outside its window by 0.152
+  NE-4 Map | houseboat | tablet nodes["Body"].inputs[0].default_value[0]      outside-window max 0.365 | inside max 0.365 | edge-step delta 0
+MUST-FIX NE-4 Map | houseboat | tablet nodes["Body"].inputs[0].default_value[0] changes frames outside its window by 0.365
+  NE-4 Map | houseboat | tablet nodes["Body"].inputs[0].default_value[1]      outside-window max 0.319 | inside max 0.319 | edge-step delta 0
+MUST-FIX NE-4 Map | houseboat | tablet nodes["Body"].inputs[0].default_value[1] changes frames outside its window by 0.319
+  NE-4 Map | houseboat | tablet nodes["Body"].inputs[0].default_value[2]      outside-window max 0.233 | inside max 0.233 | edge-step delta 0
+MUST-FIX NE-4 Map | houseboat | tablet nodes["Body"].inputs[0].default_value[2] changes frames outside its window by 0.233
+  NE-4 Map | houseboat | tablet nodes["Bounce"].inputs[0].default_value[0]    outside-window max 0.365 | inside max 0.365 | edge-step delta 0
+MUST-FIX NE-4 Map | houseboat | tablet nodes["Bounce"].inputs[0].default_value[0] changes frames outside its window by 0.365
+  NE-4 Map | houseboat | tablet nodes["Bounce"].inputs[0].default_value[1]    outside-window max 0.319 | inside max 0.319 | edge-step delta 0
+MUST-FIX NE-4 Map | houseboat | tablet nodes["Bounce"].inputs[0].default_value[1] changes frames outside its window by 0.319
+  NE-4 Map | houseboat | tablet nodes["Bounce"].inputs[0].default_value[2]    outside-window max 0.233 | inside max 0.233 | edge-step delta 0
+MUST-FIX NE-4 Map | houseboat | tablet nodes["Bounce"].inputs[0].default_value[2] changes frames outside its window by 0.233
+  NE-4 Map | cutter | edge nodes["Body"].inputs[0].default_value[0]           outside-window max 0.205 | inside max 0.205 | edge-step delta 0
+MUST-FIX NE-4 Map | cutter | edge nodes["Body"].inputs[0].default_value[0] changes frames outside its window by 0.205
+  NE-4 Map | cutter | edge nodes["Body"].inputs[0].default_value[1]           outside-window max 0.0522 | inside max 0.0522 | edge-step delta 0
+MUST-FIX NE-4 Map | cutter | edge nodes["Body"].inputs[0].default_value[1] changes frames outside its window by 0.0522
+  NE-4 Map | cutter | edge nodes["Body"].inputs[0].default_value[2]           outside-window max 0.152 | inside max 0.152 | edge-step delta 0
+MUST-FIX NE-4 Map | cutter | edge nodes["Body"].inputs[0].default_value[2] changes frames outside its window by 0.152
+  NE-4 Map | cutter | edge nodes["Bounce"].inputs[0].default_value[0]         outside-window max 0.205 | inside max 0.205 | edge-step delta 0
+MUST-FIX NE-4 Map | cutter | edge nodes["Bounce"].inputs[0].default_value[0] changes frames outside its window by 0.205
+  NE-4 Map | cutter | edge nodes["Bounce"].inputs[0].default_value[1]         outside-window max 0.0522 | inside max 0.0522 | edge-step delta 0
+MUST-FIX NE-4 Map | cutter | edge nodes["Bounce"].inputs[0].default_value[1] changes frames outside its window by 0.0522
+  NE-4 Map | cutter | edge nodes["Bounce"].inputs[0].default_value[2]         outside-window max 0.152 | inside max 0.152 | edge-step delta 0
+MUST-FIX NE-4 Map | cutter | edge nodes["Bounce"].inputs[0].default_value[2] changes frames outside its window by 0.152
+  NE-4 Map | cutter | line nodes["Body"].inputs[0].default_value[0]           outside-window max 0.205 | inside max 0.205 | edge-step delta 0
+MUST-FIX NE-4 Map | cutter | line nodes["Body"].inputs[0].default_value[0] changes frames outside its window by 0.205
+  NE-4 Map | cutter | line nodes["Body"].inputs[0].default_value[1]           outside-window max 0.0522 | inside max 0.0522 | edge-step delta 0
+MUST-FIX NE-4 Map | cutter | line nodes["Body"].inputs[0].default_value[1] changes frames outside its window by 0.0522
+  NE-4 Map | cutter | line nodes["Body"].inputs[0].default_value[2]           outside-window max 0.152 | inside max 0.152 | edge-step delta 0
+MUST-FIX NE-4 Map | cutter | line nodes["Body"].inputs[0].default_value[2] changes frames outside its window by 0.152
+  NE-4 Map | cutter | line nodes["Bounce"].inputs[0].default_value[0]         outside-window max 0.205 | inside max 0.205 | edge-step delta 0
+MUST-FIX NE-4 Map | cutter | line nodes["Bounce"].inputs[0].default_value[0] changes frames outside its window by 0.205
+  NE-4 Map | cutter | line nodes["Bounce"].inputs[0].default_value[1]         outside-window max 0.0522 | inside max 0.0522 | edge-step delta 0
+MUST-FIX NE-4 Map | cutter | line nodes["Bounce"].inputs[0].default_value[1] changes frames outside its window by 0.0522
+  NE-4 Map | cutter | line nodes["Bounce"].inputs[0].default_value[2]         outside-window max 0.152 | inside max 0.152 | edge-step delta 0
+MUST-FIX NE-4 Map | cutter | line nodes["Bounce"].inputs[0].default_value[2] changes frames outside its window by 0.152
+  NE-4 Map | cutter | line | glow C6 nodes["Body"].inputs[0].default_value[0] outside-window max 0.205 | inside max 0.205 | edge-step delta 0
+MUST-FIX NE-4 Map | cutter | line | glow C6 nodes["Body"].inputs[0].default_value[0] changes frames outside its window by 0.205
+  NE-4 Map | cutter | line | glow C6 nodes["Body"].inputs[0].default_value[1] outside-window max 0.0522 | inside max 0.0522 | edge-step delta 0
+MUST-FIX NE-4 Map | cutter | line | glow C6 nodes["Body"].inputs[0].default_value[1] changes frames outside its window by 0.0522
+  NE-4 Map | cutter | line | glow C6 nodes["Body"].inputs[0].default_value[2] outside-window max 0.152 | inside max 0.152 | edge-step delta 0
+MUST-FIX NE-4 Map | cutter | line | glow C6 nodes["Body"].inputs[0].default_value[2] changes frames outside its window by 0.152
+  NE-4 Map | cutter | line | glow C6 nodes["Bounce"].inputs[0].default_value[0] outside-window max 0.205 | inside max 2.56 | edge-step delta 0
+MUST-FIX NE-4 Map | cutter | line | glow C6 nodes["Bounce"].inputs[0].default_value[0] changes frames outside its window by 0.205
+  NE-4 Map | cutter | line | glow C6 nodes["Bounce"].inputs[0].default_value[1] outside-window max 0.0522 | inside max 1.45 | edge-step delta 0
+MUST-FIX NE-4 Map | cutter | line | glow C6 nodes["Bounce"].inputs[0].default_value[1] changes frames outside its window by 0.0522
+  NE-4 Map | cutter | line | glow C6 nodes["Bounce"].inputs[0].default_value[2] outside-window max 0.152 | inside max 0.347 | edge-step delta 0
+MUST-FIX NE-4 Map | cutter | line | glow C6 nodes["Bounce"].inputs[0].default_value[2] changes frames outside its window by 0.152
+  NE-4 Map | cutter | tablet nodes["Body"].inputs[0].default_value[0]         outside-window max 0.365 | inside max 0.365 | edge-step delta 0
+MUST-FIX NE-4 Map | cutter | tablet nodes["Body"].inputs[0].default_value[0] changes frames outside its window by 0.365
+  NE-4 Map | cutter | tablet nodes["Body"].inputs[0].default_value[1]         outside-window max 0.319 | inside max 0.319 | edge-step delta 0
+MUST-FIX NE-4 Map | cutter | tablet nodes["Body"].inputs[0].default_value[1] changes frames outside its window by 0.319
+  NE-4 Map | cutter | tablet nodes["Body"].inputs[0].default_value[2]         outside-window max 0.233 | inside max 0.233 | edge-step delta 0
+MUST-FIX NE-4 Map | cutter | tablet nodes["Body"].inputs[0].default_value[2] changes frames outside its window by 0.233
+  NE-4 Map | cutter | tablet nodes["Bounce"].inputs[0].default_value[0]       outside-window max 0.365 | inside max 0.365 | edge-step delta 0
+MUST-FIX NE-4 Map | cutter | tablet nodes["Bounce"].inputs[0].default_value[0] changes frames outside its window by 0.365
+  NE-4 Map | cutter | tablet nodes["Bounce"].inputs[0].default_value[1]       outside-window max 0.319 | inside max 0.319 | edge-step delta 0
+MUST-FIX NE-4 Map | cutter | tablet nodes["Bounce"].inputs[0].default_value[1] changes frames outside its window by 0.319
+  NE-4 Map | cutter | tablet nodes["Bounce"].inputs[0].default_value[2]       outside-window max 0.233 | inside max 0.233 | edge-step delta 0
+MUST-FIX NE-4 Map | cutter | tablet nodes["Bounce"].inputs[0].default_value[2] changes frames outside its window by 0.233
+  RD-C2C3 Fleet | Houseboat.001 delta_location[2]                             outside-window max 2.05e-08 | inside max 0 | edge-step delta 0
+  RD-C2C3 Function | Home scale[0]                                            outside-window max 1.04e-06 | inside max 0 | edge-step delta 0
+  RD-C2C3 Function | Home scale[1]                                            outside-window max 1.04e-06 | inside max 0 | edge-step delta 0
+  RD-C2C3 Function | Home scale[2]                                            outside-window max 1.04e-06 | inside max 0 | edge-step delta 0
+  RD-C2C3 Function | Patrol scale[0]                                          outside-window max 2.44e-06 | inside max 0 | edge-step delta 0
+  RD-C2C3 Function | Patrol scale[1]                                          outside-window max 2.44e-06 | inside max 0 | edge-step delta 0
+  RD-C2C3 Function | Patrol scale[2]                                          outside-window max 2.44e-06 | inside max 0 | edge-step delta 0
+== (a2) RD-C2C3 sparse keys vs v3 dump world scale/loc (Blender-evaluated), every frame
+  Fleet | Houseboat.001                    delta_location[2] vs baseline max 2.05e-08
+  Function | Home                          scale[0] dump/fill ratio rel-spread 4.3e-05 over 99 frames; zero-match True
+  Function | Home                          scale[1] dump/fill ratio rel-spread 4.3e-05 over 99 frames; zero-match True
+  Function | Home                          scale[2] dump/fill ratio rel-spread 4.3e-05 over 99 frames; zero-match True
+  Function | Patrol                        scale[0] dump/fill ratio rel-spread 4.39e-05 over 263 frames; zero-match True
+  Function | Patrol                        scale[1] dump/fill ratio rel-spread 4.39e-05 over 263 frames; zero-match True
+  Function | Patrol                        scale[2] dump/fill ratio rel-spread 4.39e-05 over 263 frames; zero-match True
+== (b) membership census: everything v3 draws with the viewfinder event (first present 679..686) + B040 subtree
+  02 | enamel                  subtree=True v3first=1 base runs=[[682, 701]] filled runs=[[692, 701]]
+  B040                         subtree=True v3first=1 base runs=[[682, 701]] filled runs=[[692, 701]]
+  Ink | 02                     subtree=True v3first=1 base runs=[[682, 701]] filled runs=[[692, 701]]
+  Tag | 02                     subtree=True v3first=1 base runs=[[682, 701]] filled runs=[[692, 701]]
+  Viewfinder corner            subtree=True v3first=1 base runs=[[682, 701]] filled runs=[[692, 701]]
+  Viewfinder corner.001        subtree=True v3first=1 base runs=[[682, 701]] filled runs=[[692, 701]]
+  Viewfinder corner.002        subtree=True v3first=1 base runs=[[682, 701]] filled runs=[[692, 701]]
+  Viewfinder corner.003        subtree=True v3first=1 base runs=[[682, 701]] filled runs=[[692, 701]]
+  B040-subtree ancestors-scale: children inherit B040 scale; B040 drawn f692
+== word frames (take onsets, rows_a_lib) for the frames the fill names
+  B040 onset      fill uses 692, take-onset frame 692 OK
+  B042 houseboat  fill uses 911, take-onset frame 911 OK
+  B042 cutter     fill uses 935, take-onset frame 935 OK
+  B043 cutter     fill uses 991, take-onset frame 991 OK
+  B043 houseboat  fill uses 1080, take-onset frame 1080 OK
+  B044 houseboat  fill uses 1184, take-onset frame 1184 OK
+  B040 words: [(694, "Let's"), (701, 'keep'), (706, 'a'), (708, 'picture'), (717, 'of'), (721, 'this'), (726, 'pattern,'), (736, 'too.')]
+== NE-4 every spliced owner at the plan frames (Body and Bounce), plus keys inside window only
+  houseboat edge focus-colour runs in C2: [[930, 992], [1099, 1298]] (plan [(931, 991), (1100, 1298)])
+  cutter edge focus-colour runs in C2: [[954, 1185]] (plan [(955, 1184)])
+MUST-FIX 48

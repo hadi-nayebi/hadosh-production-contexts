@@ -1,0 +1,18 @@
+u4 source 140 judged 140 named_unjudged 0 difference 0
+u4 verdicts PASS 140
+u4 kinds CURVE 49 FONT 91 count_outside 0 keys_outside 0
+u4 counts_curves 140 rows 140 match 1 refs_sum 151 drawn_known 1 drawn_refs 105 never_refs 46
+u4 shared 11 one_drawn 11 drawn_any 105 never_drawn 35
+u4 CURVE bevel_depth min 0.002000 max 0.059000 distinct 17 zero 0
+u4 CURVE extrude min 0.000000 max 0.000000 distinct 1 zero 49
+u4 CURVE offset min 0.000000 max 0.000000 distinct 1 zero 49
+u4 FONT bevel_depth min 0.000000 max 0.012000 distinct 10 zero 76
+u4 FONT extrude min 0.000250 max 0.072000 distinct 9 zero 0
+u4 FONT offset min 0.000000 max 0.026000 distinct 5 zero 87
+u4 curve splines_total 49 splines_max 1 dims 3D 49 bevel_factor (0.0, 1.0) 42 (1.0, 1.0) 7
+u4 curve bevel_object 0 taper 0 anim 0 linked 0
+u4 font body_len_min 1 body_len_max 15 size_distinct 4 size_min 0.047000 size_max 1.000000
+u4 font fonts Bfont Regular 38 DM Mono Regular 20 Fraunces Bold 4 Lora Bold 16 Oswald Bold 13
+u4 font align CENTER 91
+u4 zero_point 0 degenerate 0 nonfinite 0 unknown_type 0 fail_users 0
+curves_csv_rows 140

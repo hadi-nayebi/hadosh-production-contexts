@@ -1,0 +1,36 @@
+u4 objects 1376 kinds {'CAMERA': 1, 'CURVE': 49, 'EMPTY': 201, 'FONT': 102, 'LIGHT': 1, 'MESH': 1022} count_outside 0
+u4 unrecorded_expected 1022 pass_none_expected 354
+u4 attr_names {'UVMap': 1, 'material_index': 108, 'position': 1022, 'sharp_face': 1022}
+u4 materials 224 node_types {'ShaderNodeAddShader': 169, 'ShaderNodeBsdfDiffuse': 169, 'ShaderNodeBsdfTransparent': 2, 'ShaderNodeEmission': 224, 'ShaderNodeLayerWeight': 1, 'ShaderNodeMapRange': 6, 'ShaderNodeMath': 3, 'ShaderNodeMixRGB': 1, 'ShaderNodeMixShader': 2, 'ShaderNodeOutputMaterial': 224, 'ShaderNodeSeparateXYZ': 4, 'ShaderNodeTexCoord': 11, 'ShaderNodeTexImage': 1, 'ShaderNodeTexNoise': 1, 'ShaderNodeValToRGB': 4, 'ShaderNodeVectorMath': 7}
+u4 consumer_nodes {'ShaderNodeAttribute': 0, 'ShaderNodeVertexColor': 0, 'GeometryNodeInputNamedAttribute': 0, 'ShaderNodeTexCoord': 11} materials_attributes_key 0
+u4 object_colors Counter({(1.0, 1.0, 1.0, 1.0): 1376})
+u4 top_keys ['actions', 'blender', 'collections', 'counts', 'file', 'fonts', 'frames', 'images', 'libraries', 'materials', 'node_groups', 'objects', 'scene', 'sequencer', 'texts', 'world']
+u3 objects 1631 kinds {'CAMERA': 1, 'CURVE': 49, 'EMPTY': 271, 'FONT': 91, 'LIGHT': 1, 'MESH': 1218} count_outside 0
+u3 unrecorded_expected 1218 pass_none_expected 413
+u3 attr_names {'UVMap': 1, 'material_index': 125, 'position': 1218, 'sharp_face': 1218}
+u3 materials 377 node_types {'ShaderNodeAddShader': 362, 'ShaderNodeBsdfDiffuse': 362, 'ShaderNodeBsdfTransparent': 2, 'ShaderNodeEmission': 377, 'ShaderNodeLayerWeight': 1, 'ShaderNodeMapRange': 6, 'ShaderNodeMath': 3, 'ShaderNodeMixShader': 2, 'ShaderNodeOutputMaterial': 377, 'ShaderNodeSeparateXYZ': 4, 'ShaderNodeTexCoord': 10, 'ShaderNodeTexImage': 1, 'ShaderNodeTexNoise': 1, 'ShaderNodeValToRGB': 3, 'ShaderNodeVectorMath': 6}
+u3 consumer_nodes {'ShaderNodeAttribute': 0, 'ShaderNodeVertexColor': 0, 'GeometryNodeInputNamedAttribute': 0, 'ShaderNodeTexCoord': 10} materials_attributes_key 0
+u3 object_colors Counter({(1.0, 1.0, 1.0, 1.0): 1631})
+u3 top_keys ['actions', 'blender', 'collections', 'counts', 'file', 'fonts', 'frames', 'images', 'libraries', 'materials', 'node_groups', 'objects', 'scene', 'sequencer', 'texts', 'world']
+text dump-v3.json {'color_?attribute': 0, 'vertex_?colou?r': 0, 'active_?colou?r': 0, 'render_?colou?r': 0, 'byte_?colou?r': 0, 'float_?colou?r': 0, 'ShaderNodeAttribute': 0, 'ShaderNodeVertexColor': 0, 'NamedAttribute': 0}
+text geom-v3.json {'color_?attribute': 0, 'vertex_?colou?r': 0, 'active_?colou?r': 0, 'render_?colou?r': 0, 'byte_?colou?r': 0, 'float_?colou?r': 0, 'ShaderNodeAttribute': 0, 'ShaderNodeVertexColor': 0, 'NamedAttribute': 0}
+text sdna-v3.json {'color_?attribute': 0, 'vertex_?colou?r': 0, 'active_?colou?r': 0, 'render_?colou?r': 0, 'byte_?colou?r': 0, 'float_?colou?r': 0, 'ShaderNodeAttribute': 0, 'ShaderNodeVertexColor': 0, 'NamedAttribute': 0}
+text extras-v3.json {'color_?attribute': 0, 'vertex_?colou?r': 0, 'active_?colou?r': 0, 'render_?colou?r': 0, 'byte_?colou?r': 0, 'float_?colou?r': 0, 'ShaderNodeAttribute': 0, 'ShaderNodeVertexColor': 0, 'NamedAttribute': 0}
+extractor reads {'color_attributes': 0, 'active_color': 0, 'render_color': 0, 'attributes': 2}
+extractor attrs line 99 attrs=[a.name for a in d.attributes if not a.name.startswith('.')])
+plant doc type INT16_2D class MESH verdict UNKNOWN-TYPE
+plant doc type FLOAT4X4 class MESH verdict UNKNOWN-TYPE
+plant doc domain LAYER class MESH verdict UNKNOWN-DOMAIN
+plant curve domain class MESH verdict FAIL-DOMAIN
+plant instance domain class MESH verdict FAIL-DOMAIN
+plant attr on EMPTY class non-owner verdict PASS
+plant dot-prefixed name class MESH verdict PASS
+plant siblings omitted duplicate unknown class MESH verdict PASS
+plant huge n_elements class MESH verdict PASS
+plant zero n_elements class MESH verdict PASS
+plant negative float stats class MESH verdict PASS
+plant nonsense consumer class MESH verdict PASS
+plant render not active class MESH verdict PASS
+plant GPENCIL old spelling class near-miss verdict UNKNOWN-OWNER
+plant SURFACE absent class non-owner verdict PASS-NONE
+claimed types ['BOOLEAN', 'BYTE_COLOR', 'FLOAT', 'FLOAT2', 'FLOAT_COLOR', 'FLOAT_VECTOR', 'INT', 'INT32_2D', 'INT8', 'QUATERNION', 'STRING'] claimed domains ['CORNER', 'CURVE', 'EDGE', 'FACE', 'INSTANCE', 'POINT']

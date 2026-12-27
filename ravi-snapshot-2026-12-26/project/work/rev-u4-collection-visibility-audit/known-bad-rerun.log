@@ -1,0 +1,24 @@
+plant collection Hidden | drawn class named verdict HIDDEN-DRAWN want HIDDEN-DRAWN OK
+plant collection Hidden | still class named verdict HIDDEN want HIDDEN OK
+plant collection Excluded | all drawn class named verdict HIDDEN-DRAWN want HIDDEN-DRAWN OK
+plant collection Split | layer class named verdict LAYER-SPLIT want LAYER-SPLIT OK
+plant collection Empty | coll class named verdict EMPTY want EMPTY OK
+plant collection NaN | flag class named verdict NONFINITE want NONFINITE OK
+plant collection String | flag class named verdict NONFINITE want NONFINITE OK
+plant collection Int | flag class named verdict NONFINITE want NONFINITE OK
+plant collection Mismatch | count class named verdict FAIL-COUNT want FAIL-COUNT OK
+plant collection DrawnGt | members class named verdict FAIL-COUNT want FAIL-COUNT OK
+plant collection scene collection class near-miss verdict NEAR-MISS want NEAR-MISS OK
+plant collection Scene Collection class root verdict PASS-ROOT want PASS-ROOT OK
+plant collection Plain | coll class named verdict PASS want PASS OK
+plant object HiddenColl | drawn class single verdict HIDDEN-DRAWN want HIDDEN-DRAWN OK
+plant object NoColl | obj class no-collection verdict NO-COLLECTION want NO-COLLECTION OK
+plant object Multi | obj class multi verdict MULTI want MULTI OK
+plant object Dup | obj class dup-membership verdict DUP-MEMBERSHIP want DUP-MEMBERSHIP OK
+plant object Unknown | obj class unknown-collection verdict UNKNOWN-COLLECTION want UNKNOWN-COLLECTION OK
+plant object NaN | obj class single verdict NONFINITE want NONFINITE OK
+plant object Root | obj class single verdict PASS want PASS OK
+plant object Plain | obj class single verdict PASS want PASS OK
+plant aggregate memberships 3 unique_objects 2 want memberships 3 unique 2
+reference_u3_source collections 17 named 16 verdicts PASS 16 PASS-ROOT 1 objects 1631 verdicts PASS 1631 root_only 4 view_layers 0 hide_render_true 0
+KNOWN-BAD PASS

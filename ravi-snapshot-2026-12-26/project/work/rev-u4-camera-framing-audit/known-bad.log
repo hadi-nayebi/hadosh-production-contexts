@@ -1,0 +1,5 @@
+known-bad Unit 3 boats_map points f1376-4084 worst margin 208.1919 px at f1376 trireme (707.5, 208.2); expect 208.1919 trireme f1376 (707.5, 208.2)
+planted off-frame: class out margin -1942.9 (want out)
+planted centred: class clear margin 326.4 (want clear)
+planted behind: class behind margin nan (want behind)
+KNOWN-BAD PASS

@@ -1,0 +1,20 @@
+collection,class,lib,declared,counted,drawn_any,pres_any,never,hide_render,excluded_layers,children,obj_hide_render,obj_hide_viewport,obj_visible_false,verdict,flags
+00  •  Camera & light,named,local,2,2,2,2,0,False,,0,0,0,0,PASS,
+01  •  Atelier,named,local,390,390,390,390,0,False,,0,0,0,0,PASS,
+02  •  Cherry workbench,named,local,16,16,16,16,0,False,,0,0,0,0,PASS,
+03  •  Brush jar,named,local,44,44,44,44,0,False,,0,0,0,0,PASS,
+03.01   /   Inherited size register,named,local,0,0,0,0,0,False,,0,0,0,0,EMPTY,
+03.02   /   Size and history,named,local,62,62,62,62,0,False,,0,0,0,0,PASS,
+03.03   /   Place the boats,named,local,0,0,0,0,0,False,,0,0,0,0,EMPTY,
+03.04   /   Direction and comparison,named,local,133,133,133,133,0,False,,0,0,0,0,PASS,
+04  •  B001–02   /   English dictionary,named,local,39,39,36,39,3,False,,0,0,0,0,PASS,
+"04.01    /   Size, history and speed",named,local,334,334,334,334,0,False,,0,0,0,0,PASS,
+05  •  Terminal & keyboard,named,local,181,181,175,181,6,False,,0,15,15,15,PASS,
+06  •  B007   /   The idea,named,local,29,29,1,29,28,False,,0,0,0,0,PASS,LOW-DRAWN
+07  •  B001–03   /   The task,named,local,21,21,2,21,19,False,,0,0,0,0,PASS,LOW-DRAWN
+08  •  B004–06   /   Where to begin,named,local,24,24,0,24,24,False,,0,0,0,0,PASS,LOW-DRAWN
+10  •  B008   /   Ceramic tray,named,local,2,2,2,2,0,False,,0,0,0,0,PASS,
+B048  •  Inside the computer,named,local,3,3,3,3,0,False,,0,1,1,1,PASS,
+Dissolve | linked surfaces,named,local,45,45,0,0,45,False,ViewLayer,0,1,1,45,LAYER-SPLIT,
+Printed surfaces,named,local,45,45,45,45,0,False,Under the prints,0,1,0,0,LAYER-SPLIT,
+Scene Collection,root,scene,6,6,6,6,0,False,,18,0,0,0,PASS-ROOT,ROOT-ONLY-MEMBERS

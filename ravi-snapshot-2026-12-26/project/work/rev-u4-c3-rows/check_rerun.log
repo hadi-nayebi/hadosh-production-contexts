@@ -1,0 +1,39 @@
+words B045 size/history/speed 1363 1420 1469
+words B046 fourth 1599 B047 where/go/there/perpendicular/three 1642 1666 1723 1778 1802
+PASS U4-47 pause silence 48f = 1.60s (speech end f1673, onset f1722), rhetorical ~1.6s
+census C3 drawn objects 1060 {'B046 inside beat (FOURTH 1531 = BT-2 defect, fill retimes)': 12, 'continuity (drawn before C3)': 973, 'B047 inside beat (trial/right-angle/bracket)': 21, 'B045 inside beat': 30, 'SO-3 register before B045 (v3 defect, fill delays)': 19, 'B045 rivet full on Move': 1, 'B048 inside beat': 2, 'late-unknown-from-1865 (named, never read)': 2}
+PASS census unjudged unjudged 0 []
+census per-frame drawn object-frames 661171 unjudged object-frames 0
+PASS census per-frame unjudged unjudged object-frames 0
+not_evaluated named 45 late_unknown owners ['B001 | LLM#2', 'B007 | Google#2', 'Echo | fork#2', 'Echo | fork.001#2', 'Echo | junction#2', 'Echo | opening#2']
+PASS right-angle C3 runs [[1748, 1815]] inside answer There f1723 .. three f1802
+unreadable ('B001 | LLM#2|body_hash', 12110856.0, 0, 1, 0)
+unreadable ('B007 | Google#2|body_hash', 9123561.0, 0, 1, 0)
+unreadable ('Echo | fork#2|bevel_end', 1.0, 0, 1, 0)
+unreadable ('Echo | fork#2|bevel_start', 0.0, 0, 1, 0)
+unreadable ('Echo | fork.001#2|bevel_end', 1.0, 0, 1, 0)
+unreadable ('Echo | fork.001#2|bevel_start', 0.0, 0, 1, 0)
+unreadable ('Echo | junction#2|bevel_end', 1.0, 0, 1, 0)
+unreadable ('Echo | junction#2|bevel_start', 0.0, 0, 1, 0)
+unreadable ('Echo | opening#2|bevel_end', 1.0, 0, 1, 0)
+unreadable ('Echo | opening#2|bevel_start', 0.0, 0, 1, 0)
+PASS f1865 channels channels 10, constant before f1865, NaN tail, owners absent from spec
+fill entries 50 focus entries 24
+PASS BT-2 base defect v3 full f1538, word f1599, early 61f
+PASS BT-2 filled per-frame grow 1591-1599 full on fourth, shrink by 1622, bracket kept
+PASS sibling B045 | SIZE full on size f1363, hide start f1356
+PASS sibling B045 | HISTORY full on history f1420, hide start f1413
+PASS sibling B045 | SPEED full on speed f1469, hide start f1462
+PASS pill B045 | size grow-to-full on size f1363
+PASS pill B045 | history grow-to-full on history f1420
+PASS pill B045 | speed grow-to-full on speed f1469
+PASS SO-3 base defect labels drawn f1305 before B045 f1324
+PASS SO-3 filled register builds 1324-1343, labels from f1325
+PASS cutter channels channels 24
+PASS cutter dim option A per-frame all 24 channels = context value 1299-1962, unchanged 1-1298, bad 0
+PASS cutter focus option B per-frame all 24 channels = focus value 1299-1962, unchanged 1-1298, bad 0
+houseboat edge R in C3 0.43965718150138855 cutter context R 0.2345505803823471 cutter focus R 0.43965718150138855
+PASS diff scope anim.json changed channels 7 owners ['B046 | FOURTH underline', 'Coordinate register']
+PASS diff scope look.json changed channels 24 owners ['Map | cutter | edge', 'Map | cutter | line', 'Map | cutter | line | glow C6', 'Map | cutter | tablet']
+PASS diff scope hide changed 14
+ROWS BAD 0 []

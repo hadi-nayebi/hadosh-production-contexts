@@ -1,0 +1,19 @@
+coll 'SceneCollection' named PASS {}
+coll 'SCENE COLLECTION' near-miss NEAR-MISS {}
+coll 'Scene Collection ' near-miss NEAR-MISS {}
+coll '' near-miss NEAR-MISS {}
+coll None near-miss NEAR-MISS {}
+coll 123 near-miss NEAR-MISS {}
+coll 'Plain' named HIDDEN-DRAWN {'excluded_layers': ['ViewLayer', 'ViewLayer']}
+coll 'Plain' named HIDDEN-DRAWN {'excluded_layers': ['Nope', 'AlsoNope']}
+coll 'Plain' named PASS {'children': 99}
+coll 'Plain' named NONFINITE {'declared': None}
+obj 'A' near-miss NEAR-MISS {}
+obj [123] near-miss NEAR-MISS {}
+obj [['A']] single PASS {}
+obj [['scene collection', 'local']] unknown-collection UNKNOWN-COLLECTION {}
+obj [['A', 'local'], ['A', 'linked']] dup-membership DUP-MEMBERSHIP {}
+obj [['A', 'local']] single NONFINITE {'drawn': True}
+obj [['A', 'local']] single NONFINITE {'drawn': -1}
+vlc_hide_both_layers coll verdicts [('A', 'PASS'), ('Scene Collection', 'EMPTY')] obj PASS vlc_hide {('L1', 'Scene Collection'): False, ('L1', 'A'): True, ('L2', 'Scene Collection'): False, ('L2', 'A'): True}
+nested_excluded coll verdicts [('Parent', 'EMPTY', []), ('Child', 'PASS', []), ('Scene Collection', 'EMPTY', [])] obj PASS False

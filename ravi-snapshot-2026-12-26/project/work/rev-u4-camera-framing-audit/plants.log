@@ -1,0 +1,32 @@
+types in dump: Counter({'MESH': 1022, 'EMPTY': 201, 'FONT': 193, 'CURVE': 98, 'CAMERA': 1, 'LIGHT': 1})
+csv status: Counter({'judged': 1008, 'unjudged-rig': 186, 'unjudged-font-no-stored-geometry': 160, 'unjudged-camera': 1, 'unjudged-light': 1})
+csv type x status: Counter({('MESH', 'judged'): 958, ('EMPTY', 'unjudged-rig'): 186, ('FONT', 'unjudged-font-no-stored-geometry'): 160, ('CURVE', 'judged'): 50, ('CAMERA', 'unjudged-camera'): 1, ('LIGHT', 'unjudged-light'): 1})
+dup objects: []
+Rim Counter({'judged': 14}) []
+Head Counter({'unjudged-rig': 13}) ['Head | galleon', 'Head | yacht', 'Head | runabout', 'Head | canoe', 'Head | kayak', 'Head | coracle', 'Head | longship', 'Head | trireme']
+Map pin Counter({'unjudged-rig': 13}) ['Map pin | galleon', 'Map pin | yacht', 'Map pin | runabout', 'Map pin | canoe', 'Map pin | kayak', 'Map pin | coracle', 'Map pin | longship', 'Map pin | trireme']
+Glaze Counter({'judged': 13}) []
+grid/axis Counter({'judged': 6, 'unjudged-rig': 5}) ['Grid • size and history', 'Grid • divisions', 'Size axis', 'History axis', 'B036 | Speed axis']
+B037Parallel Counter({'judged': 36}) []
+Shutter Counter({'judged': 2}) []
+register Counter({'unjudged-rig': 12, 'judged': 7}) ['B045 | size', 'B045 | history', 'B045 | speed', 'B045 | Three independent values', 'Coordinate register', 'B045 | SIZE', 'B045 | HISTORY', 'B045 | SPEED']
+photo Counter({'judged': 3, 'unjudged-rig': 2}) ['B040 | Photograph', 'B040']
+leader Counter({'unjudged-rig': 16, 'judged': 2}) ['Leader | carrack', 'Leader | houseboat', 'B035 | Tether', 'B039 | Fine leader galleon', 'B039 | Fine leader yacht', 'B039 | Fine leader runabout', 'B039 | Fine leader canoe', 'B039 | Fine leader kayak']
+arrow Counter({'judged': 19}) []
+Tag Counter({'unjudged-rig': 5}) ['Tag | SIZE', 'Tag | EARLIER', 'Tag | RECENT', 'Tag | SPEED', 'Tag | 02']
+Model/Fleet Counter({'judged': 4, 'unjudged-rig': 2}) ['Model | speedboat', 'Model | houseboat']
+contains B036 5 Counter({'unjudged-rig': 4, 'judged': 1})
+contains B037 49 Counter({'judged': 40, 'unjudged-rig': 9})
+contains B040 2 Counter({'unjudged-rig': 2})
+contains B045 14 Counter({'unjudged-rig': 11, 'judged': 3})
+contains B048 3 Counter({'judged': 2, 'unjudged-rig': 1})
+contains Fleet 4 Counter({'judged': 4})
+contains Model 2 Counter({'unjudged-rig': 2})
+contains Leader 17 Counter({'unjudged-rig': 15, 'judged': 2})
+contains Thread 2 Counter({'judged': 2})
+contains Arrow 19 Counter({'judged': 19})
+judged no worst margin: 0 judged_frames=0: 0
+judged ever out/tight/partial/behind: 743 505 275 281
+tight-only min worst: 3.5
+FONT prefixes: Counter({'Ink': 80, 'Print': 72, 'Cover': 4, 'B001': 2, 'B007': 2})
+rig prefixes: [('B039', 24), ('Vector', 13), ('Length', 13), ('Head', 13), ('Map pin', 13), ('Word', 13), ('B045', 11), ('B037', 9), ('Tag', 5), ('B046', 4), ('B036', 4), ('B047', 4), ('Third slot', 4), ('B040', 2), ('Dictionary', 2)]

@@ -1,0 +1,32 @@
+anim overlap live chan/static 0 copy 0
+FRAME judged 2016 diff_identities 0 diff_identity_frames 0 cutter_C3 0 maxdiff 0
+C1 diff identities 0 source-frame counts {}
+C2 diff identities 0 source-frame counts {}
+C3 diff identities 0 source-frame counts {}
+frame problems 0
+STRUCT changed paths 4 undeclared(exact, no always_hidden/INDEX-static-look allowance) [('DECISIONS-APPLIED.json', ('counts', 'pending')), ('DECISIONS-APPLIED.json', ('counts', 'spec')), ('DECISIONS-APPLIED.json', ('rows', 'NE-1', 'disposition')), ('DECISIONS-APPLIED.json', ('rows', 'NE-1', 'what'))]
+always_hidden equal True INDEX counts copy 550 550 513 513 553 553
+file sets equal True non-json byte equal False
+speed entries []
+FILL counts {'ne1': 24, 'ne1_superseded': 9, 'ne4': 9, 'c2_replace_channel': 13, 'c2_replace_runs': 8, 'c2_add_difference': 4, 'c2_assert': 14, 'c2_set': 4, 'c2_requirement': 6, 'c2_splice_keys': 48} bad ["NE1 full keys dropped by NE4 ('Tag | SIZE', 'scale', 0) [{'co': [504.0, 1.0], 'hl': [499.3333333333333, 1.0], 'hr': [769.0, 1.0], 'ipo': 'BEZIER', 'h1': 'FREE', 'h2': 'FREE'}, {'co': [1299.0, 1.0], 'hl': [1034.0, 1.0], 'hr': [1303.6666666666667, 1.0], 'ipo': 'BEZIER', 'h1': 'FREE', 'h2': 'FREE'}]", "NE1 full keys dropped by NE4 ('Tag | SIZE', 'scale', 1) [{'co': [504.0, 1.0], 'hl': [499.3333333333333, 1.0], 'hr': [769.0, 1.0], 'ipo': 'BEZIER', 'h1': 'FREE', 'h2': 'FREE'}, {'co': [1299.0, 1.0], 'hl': [1034.0, 1.0], 'hr': [1303.6666666666667, 1.0], 'ipo': 'BEZIER', 'h1': 'FREE', 'h2': 'FREE'}]", "NE1 full keys dropped by NE4 ('Tag | SIZE', 'scale', 2) [{'co': [504.0, 1.0], 'hl': [499.3333333333333, 1.0], 'hr': [769.0, 1.0], 'ipo': 'BEZIER', 'h1': 'FREE', 'h2': 'FREE'}, {'co': [1299.0, 1.0], 'hl': [1034.0, 1.0], 'hr': [1303.6666666666667, 1.0], 'ipo': 'BEZIER', 'h1': 'FREE', 'h2': 'FREE'}]", "NE1 full keys dropped by NE4 ('Tag | EARLIER', 'scale', 0) [{'co': [517.0, 1.0], 'hl': [512.3333333333334, 1.0], 'hr': [777.6666666666667, 1.0], 'ipo': 'BEZIER', 'h1': 'FREE', 'h2': 'FREE'}, {'co': [1299.0, 1.0], 'hl': [1038.3333333333333, 1.0], 'hr': [1303.6666666666667, 1.0], 'ipo': 'BEZIER', 'h1': 'FREE', 'h2': 'FREE'}]", "NE1 full keys dropped by NE4 ('Tag | EARLIER', 'scale', 1) [{'co': [517.0, 1.0], 'hl': [512.3333333333334, 1.0], 'hr': [777.6666666666667, 1.0], 'ipo': 'BEZIER', 'h1': 'FREE', 'h2': 'FREE'}, {'co': [1299.0, 1.0], 'hl': [1038.3333333333333, 1.0], 'hr': [1303.6666666666667, 1.0], 'ipo': 'BEZIER', 'h1': 'FREE', 'h2': 'FREE'}]", "NE1 full keys dropped by NE4 ('Tag | EARLIER', 'scale', 2) [{'co': [517.0, 1.0], 'hl': [512.3333333333334, 1.0], 'hr': [777.6666666666667, 1.0], 'ipo': 'BEZIER', 'h1': 'FREE', 'h2': 'FREE'}, {'co': [1299.0, 1.0], 'hl': [1038.3333333333333, 1.0], 'hr': [1303.6666666666667, 1.0], 'ipo': 'BEZIER', 'h1': 'FREE', 'h2': 'FREE'}]", "NE1 full keys dropped by NE4 ('Tag | RECENT', 'scale', 0) [{'co': [517.0, 1.0], 'hl': [512.3333333333334, 1.0], 'hr': [777.6666666666667, 1.0], 'ipo': 'BEZIER', 'h1': 'FREE', 'h2': 'FREE'}, {'co': [1299.0, 1.0], 'hl': [1038.3333333333333, 1.0], 'hr': [1303.6666666666667, 1.0], 'ipo': 'BEZIER', 'h1': 'FREE', 'h2': 'FREE'}]", "NE1 full keys dropped by NE4 ('Tag | RECENT', 'scale', 1) [{'co': [517.0, 1.0], 'hl': [512.3333333333334, 1.0], 'hr': [777.6666666666667, 1.0], 'ipo': 'BEZIER', 'h1': 'FREE', 'h2': 'FREE'}, {'co': [1299.0, 1.0], 'hl': [1038.3333333333333, 1.0], 'hr': [1303.6666666666667, 1.0], 'ipo': 'BEZIER', 'h1': 'FREE', 'h2': 'FREE'}]", "NE1 full keys dropped by NE4 ('Tag | RECENT', 'scale', 2) [{'co': [517.0, 1.0], 'hl': [512.3333333333334, 1.0], 'hr': [777.6666666666667, 1.0], 'ipo': 'BEZIER', 'h1': 'FREE', 'h2': 'FREE'}, {'co': [1299.0, 1.0], 'hl': [1038.3333333333333, 1.0], 'hr': [1303.6666666666667, 1.0], 'ipo': 'BEZIER', 'h1': 'FREE', 'h2': 'FREE'}]"]
+TAG Tag | SIZE 0 f490/503 area peak 490 1.12 NE4 window peak 1104 1.12 at ne4peak 1.12 at ne1peak 1.12
+TAG Tag | SIZE 1 f490/503 area peak 490 1.12 NE4 window peak 1104 1.12 at ne4peak 1.12 at ne1peak 1.12
+TAG Tag | SIZE 2 f490/503 area peak 490 1.12 NE4 window peak 1104 1.12 at ne4peak 1.12 at ne1peak 1.12
+TAG Tag | EARLIER 0 f490/503 area peak 503 1.12 NE4 window peak 1118 1.12 at ne4peak 1.12 at ne1peak 1.12
+TAG Tag | EARLIER 1 f490/503 area peak 503 1.12 NE4 window peak 1118 1.12 at ne4peak 1.12 at ne1peak 1.12
+TAG Tag | EARLIER 2 f490/503 area peak 503 1.12 NE4 window peak 1118 1.12 at ne4peak 1.12 at ne1peak 1.12
+TAG Tag | RECENT 0 f490/503 area peak 503 1.12 NE4 window peak 1118 1.12 at ne4peak 1.12 at ne1peak 1.12
+TAG Tag | RECENT 1 f490/503 area peak 503 1.12 NE4 window peak 1118 1.12 at ne4peak 1.12 at ne1peak 1.12
+TAG Tag | RECENT 2 f490/503 area peak 503 1.12 NE4 window peak 1118 1.12 at ne4peak 1.12 at ne1peak 1.12
+GLOW Map | houseboat | line | glow C6 0 copy peak 3.000768 at f 1064 live peak 3.000768
+GLOW Map | houseboat | line | glow C6 1 copy peak 1.600148 at f 1064 live peak 1.600148
+GLOW Map | houseboat | line | glow C6 2 copy peak 0.356943 at f 1064 live peak 0.356943
+GLOW Map | cutter | line | glow C6 0 copy peak 3.000768 at f 1064 live peak 3.000768
+GLOW Map | cutter | line | glow C6 1 copy peak 1.600148 at f 1064 live peak 1.600148
+GLOW Map | cutter | line | glow C6 2 copy peak 0.356943 at f 1064 live peak 0.356943
+SPEED 0 plateau [1139, 1140, 1141] base f1135 0.12743768095970154 0.12743768095970154 copy==live channel True
+SPEED 1 plateau [1139, 1140, 1141] base f1135 0.11953842639923096 0.11953842639923096 copy==live channel True
+SPEED 2 plateau [1139, 1140, 1141] base f1135 0.09305896610021591 0.09305896610021591 copy==live channel True
+speed member runs [[58, 1325]] word 1139
+requirements [('IMG', 'U4-GEN-C2'), ('NE-4', 'U4-KIT-GRID-AXES'), ('NE-6', 'U4-GEN-C2'), ('U4-G11-PATROL', 'U4-GEN-C2'), ('PA-3', 'U4-GEN-C2'), ('ROUNDTRIP', 'U4-GEN-C2')]
+OPS census total 130 {'set_grid_axes': 1, 'replace_channel': 31, 'replace_runs': 19, 'set_replaced_by': 2, 'set_difference_objects': 1, 'add_difference': 4, 'assert': 14, 'set': 4, 'requirement': 6, 'splice_keys': 48}

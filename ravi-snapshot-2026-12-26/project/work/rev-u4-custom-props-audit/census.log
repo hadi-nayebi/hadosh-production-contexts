@@ -1,0 +1,32 @@
+u4 rows 743 verdicts {'PASS-OPAQUE': 6, 'PASS': 737} shapes {'IDPROP-REPR': 1, 'INT': 648, 'JSON': 1, 'TEXT': 25, 'ARRAY-REPR': 5, 'FLOAT': 12, 'BOOL': 51} keys 23 kv 39 objects 1376 owners 636 scene 6 maxlen 147 types {'MESH': 1022, 'EMPTY': 201, 'FONT': 102, 'CURVE': 49, 'CAMERA': 1, 'LIGHT': 1} nonstring 0
+u4 keycounts {'lesson': 628, 'background': 48, 'arrow_upgraded': 20, 'arrival_frame': 5, 'contact_frames': 5, 'launch_frame': 5, 'hop_count': 5, 'gravity_per_frame': 5, 'arc_height': 5, 'photo_surface': 3, 'prop': 2, 'cycles': 1, 'lead_frames': 1, 'unit': 1, 'preceding frames': 1, 'c8_key_pull_done': 1, 'retime': 1, 'projection_frame': 1, 'origin_depth': 1, 'exit_step': 1, 'front plane': 1, 'type safe': 1, 'cue': 1}
+u3 rows 985 verdicts {'PASS-OPAQUE': 6, 'PASS': 979} shapes {'IDPROP-REPR': 1, 'INT': 891, 'TEXT': 49, 'JSON': 1, 'FLOAT': 25, 'ARRAY-REPR': 5, 'BOOL': 13} keys 26 kv 51 objects 1631 owners 881 scene 7 maxlen 119 types {'MESH': 1218, 'EMPTY': 271, 'FONT': 91, 'CURVE': 49, 'CAMERA': 1, 'LIGHT': 1} nonstring 0
+u3 keycounts {'lesson': 873, 'crossfade_view': 22, 'arrow_upgraded': 14, 'print': 10, 'arrow_world': 7, 'arrow_overlap_k': 6, 'arrival_frame': 5, 'contact_frames': 5, 'launch_frame': 5, 'hop_count': 5, 'gravity_per_frame': 5, 'arc_height': 5, 'photo_surface': 3, 'thickness': 3, 'art_width': 3, 'art_height': 3, 'prop': 2, 'cycles': 1, 'lead_frames': 1, 'unit': 1, 'preceding frames': 1, 'Edit status': 1, 'retime': 1, 'front plane': 1, 'type safe': 1, 'cue': 1}
+extractor token custom_props 2
+extractor token [:200] 1
+extractor token [:120] 1
+extractor token startswith("_") 0
+extractor token startswith('_') 2
+extractor token cycles 4
+plant LIGHT_PROBE 'lesson' '4' INT UNKNOWN-OWNER
+plant GREASEPENCIL 'lesson' '4' INT UNKNOWN-OWNER
+plant SCENE  'lesson' '4' INT UNKNOWN-OWNER
+plant MESH 'Cycles' '4' INT PASS
+plant MESH ' cycles' '4' INT PASS
+plant MESH 'lesson\n' '4' INT PASS
+plant MESH 'lesson' 'nan' TEXT PASS
+plant MESH 'lesson' 'inf' TEXT PASS
+plant MESH 'lesson' '9999999999999999999999999999999999999999' INT PASS
+plant MESH 'lesson' '1e999' TEXT PASS
+plant MESH 'lesson' '<bpy id property array [0]>' ARRAY-REPR PASS-OPAQUE
+plant MESH 'lesson' '<bpy id prop: owner="S", name="cycles", ' TEXT PASS
+plant MESH 'lesson' '[1, 2]' JSON PASS
+plant MESH 'lesson' '{bad json' TEXT PASS
+plant MESH 'lesson' '04' INT PASS
+plant CURVE 'cycles' '4' INT FAIL-UNRECORDED-KEY
+plant MESH 'lesson' 'True ' TEXT PASS
+rerun known-bad.log rc 0 diff_empty True
+rerun run.log rc 0 diff_empty True
+csv identical True
+gen segment: Consumer requirement from U4-CUSTOM-PROPS-AUDIT (Dec 26, evidence work/u4-custom-props-audit/README.md + props.csv 743 rows, known-bad plants 33 bad 0, Unit 3 reference source 985 judged 985 named_unjudged 0 difference 0): census source 743 judged 743 named_unjudged 0 difference 0, verdicts PASS 737 PASS-OPAQUE 6, shapes INT 648 BOOL 51 TEXT 25 FLOAT 12 ARRAY-REPR 5 IDPROP-REPR 1 JSON 1, distinct_keys 23, objects 1376 owners_with_props 636 owners_empty 740 scene_props 6, lesson=628 background=48 arrow_upgraded=20, extractor records scene str[:200] and object str[:120] only, underscore-private and object cycles keys skipped, no other owner family recorded. Decide before spec fill: (1) GEN custom props declared by owner+key+value with real types or dropped by name, none inherited silently, check reads built scene re-proving zero NONFINITE/FAIL-KEY/DUPLICATE-KEY/UNKNOWN-OWNER; (2) lesson bookkeeping declared per owner family or dropped by name, never decides visibility/timing; (3) hop family and background/photo_surface declared typed if builder reads them, dropped by name if not, contact_frames contents from spec never dump repr; (4) scene unit/lead_frames/preceding frames/retime/c8_key_pull_done declared or dropped by name, cycles repr never carries; (5) props on unrecorded owner families (materials/meshes/collections/world/actions) and private/object-cycles props declared zero 
+gen depends audit True

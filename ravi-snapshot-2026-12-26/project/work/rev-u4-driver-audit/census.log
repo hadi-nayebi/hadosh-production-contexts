@@ -1,0 +1,21 @@
+anim_keysets {('action', 'action_lib', 'fcurves'): 427}
+drivers_or_nla_keys_anywhere 0
+actions 427 dup_names 0
+action_users_set [1]
+synonym_names_outside_SYN 0 []
+count_outside 0
+plant titlecase-driver-type FAIL-UNKNOWN-TYPE
+plant hyphen-var-type FAIL-UNKNOWN-TYPE
+plant singular-driver-key NONFINITE
+plant empty-expr DRIVER-PRESENT
+plant no-vars-scripted DRIVER-PRESENT
+plant influence-2 DRIVER-PRESENT
+plant neg-idx DRIVER-PRESENT
+plant nla-empty-strips NLA-PRESENT
+plant nla-dict-track NONFINITE
+plant action-lib-int PASS-ACTION
+plant fcurves-strings PASS-ACTION
+plant action-users-float NONFINITE
+plant action-users-neg-assigned FAIL-USERS
+plant dup-listed-actions ['ORPHAN', 'ORPHAN']
+plant nla-only-action NLA-PRESENT ORPHAN

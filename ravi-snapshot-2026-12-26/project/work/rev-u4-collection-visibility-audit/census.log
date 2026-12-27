@@ -1,0 +1,10 @@
+coll rows 19 verdicts {'PASS': 14, 'EMPTY': 2, 'LAYER-SPLIT': 2, 'PASS-ROOT': 1} counted_sum 1376 declared_eq_counted True
+obj rows 1376 verdicts {'PASS': 1376} classes {'single': 1376} memberships 1376 unique_names 1376 root_only 6 coll_hidden 0
+member_count_mismatch []
+drawn_any_mismatch []
+dump collections 18 objects 1376 coll_fields ['children', 'hide_render', 'lib', 'name', 'objects']
+layer ViewLayer rows 19 excluded ['Scene Collection/Dissolve | linked surfaces'] hide_true [] path_depths {0: 1, 1: 8, 2: 10}
+layer Under the prints rows 19 excluded ['Scene Collection/Printed surfaces'] hide_true [] path_depths {0: 1, 1: 8, 2: 10}
+synonym_census names_with_scene_or_collection [] count_outside 0
+membership_lib_values {'local': 1376}
+hide_render_types {'bool': 18}

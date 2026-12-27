@@ -1,0 +1,3 @@
+FAIL unreadable channels ['B001 | LLM#2|body_hash', 'B007 | Google#2|body_hash', 'Echo | fork#2|bevel_end', 'Echo | fork#2|bevel_start', 'Echo | fork.001#2|bevel_end', 'Echo | fork.001#2|bevel_start', 'Echo | junction#2|bevel_end', 'Echo | junction#2|bevel_start', 'Echo | opening#2|bevel_end', 'Echo | opening#2|bevel_start'] need a named waiver (--allow-unreadable 10)
+BOUNDARY constant-fac-0: uncovered layer None on Fac change intervals [] (0 frames), unreadable 10 -> v3-acceptance.json
+CHECK_DUMP v3 FAIL (1)

@@ -1,0 +1,40 @@
+census interior_centre [3.792702, 2.224241, 1.026972] unit5_amber_loc [3.792702203, 2.224240549, 1.026971839]
+PASS interior centre == unit5 amber loc dist 1.25e-07
+census phosphor runs [[1865, 1949]] interior runs [[1950, 1962]] amber in unit4 layout False
+census projection scale first/last [(1842.0, 0.8666), (1948.0, 0.3301), (1950.0, 1.0)]
+census render frames 1962 retime 1950 [[119, -9], [1290, -3]] B048 take start 1847
+census dof_settings {"_source": "Hadi 18:28 Dec 26 2026 on the as-is joined film ~5:10 (Unit 4 workshop, labels over the sign): 'the background must be blurry' = keep the reference focus pull (open call U4 DOF/focus-pull settled KEEP). Keys copied exactly from the reference camera (unit4-build/dump/keys-v3.json 'Perspe
+census current max_step 0.1152 at 1916 end_step 0.0565 max_rot_deg 0.436 end_pos [3.5837, 1.2411, 1.1682] dist_amber_end 1.0150
+spec copy written work/u4-crt-ending/spec-copy
+census diff paths 98 undeclared []
+ diff assets.json:groups.u4_props:B048  •  Inside the computer.members[len 3->4]
+ diff intended-differences.json:differences[len 33->34]
+ diff layout.json:objects.Amber • CRT phosphor
+ diff u4-hide-render.json:objects.Amber • CRT phosphor
+PASS diffs declared only
+PASS dof untouched
+PASS length/retime unchanged
+PASS rails/aim/end untouched
+new unchanged_to_1930 max_pos_diff 0.00e+00 max_step 0.1192 at 1935 end_step 0.0044 max_rot_deg 0.436 end_pos [3.5837, 1.2411, 1.1682]
+new tail step f1930 0.1152 f1931 0.1160 max_step_change_tail 0.0085 last_steps [0.0364, 0.0289, 0.021, 0.0129, 0.0044]
+PASS camera unchanged to f1930
+PASS end pose unchanged
+PASS eases to rest (end step < 0.01) 0.0044
+PASS no step spike (max step <= current max x1.05) 0.1192 vs 0.1152
+PASS tail steps monotone decreasing after f1935
+amber world centre [3.792702, 2.224241, 1.026972]
+PASS amber centre == interior centre
+f1950 proj [640.0, 360.0] dist 1.5563 diameter_px~5.9
+f1956 proj [640.0, 360.0] dist 1.1621 diameter_px~15.2
+f1962 proj [640.0, 360.0] dist 1.0150 diameter_px~25.7
+final proj [640.0, 360.0] dist 1.0150 diameter_px 25.7 | unit5 f1 proj [640.0, 360.0] dist 0.9585 diameter_px 27.3 ratio 0.944
+PASS final amber centred [640.0, 360.0]
+PASS final diameter within 10% of unit5 f1 25.7 vs 27.3
+PASS known-bad caught: no ease (current dolly tail)
+PASS known-bad caught: amber missing
+PASS known-bad caught: amber off-centre (loc shifted)
+known-bad unknown op: refused unknown fill op: teleport_camera
+known-bad dolly tail wrong span: refused dolly tail frames not contiguous declared span
+live spec changed during check: []
+PASS live spec untouched
+RESULT PASS

@@ -1,0 +1,45 @@
+csv rows 1516 keys 1516 keyset equal True
+broad-token count_outside 0 []
+line-token in other/near-miss 12
+   ('Panel rail', 'near-miss-line-like', '')
+   ('Panel rail.001', 'near-miss-line-like', '')
+   ('Foot ring', 'other', '')
+   ('Foot ring.001', 'other', '')
+   ('Foot ring.002', 'other', '')
+   ('Size axis', 'other', '')
+   ('History axis', 'other', '')
+   ('B036 | Speed axis', 'other', '')
+   ('B038 | Plumb line', 'other', '')
+   ('Size | Rail', 'near-miss-line-like', '')
+   ('History | Rail', 'near-miss-line-like', '')
+   ('Speed | Rail', 'near-miss-line-like', '')
+plant B037 | Parallel to speed     -> REFUSE-extra-member
+plant Parallel to size             -> REFUSE-extra-member
+plant Leader threads | canoe       -> REFUSE-extra-member
+plant B039 | Drop speed-boat       -> REFUSE-extra-member
+plant B037 | Parallel  to size     -> REFUSE-extra-member
+plant Size divisions               -> REFUSE-extra-member
+plant Major axes                   -> near-miss-line-like
+plant Grid line | size             -> line-rig
+plant Spindle | inlay#2            -> near-miss-line-like
+plant Principal measure#2          -> near-miss-line-like
+plant B039 | Drop canoe#2          -> REFUSE-extra-member
+plant Filament | trireme.001       -> named-line
+plant drop_warm_core               -> REFUSE-extra-member
+judge_width NaN plant: PASS
+judge_width inf plant: PASS
+judge_dash NaN plant: PASS
+judged live nonfinite matrices 4
+PASS objects thin >=30f in 50-90% scale band 0
+lowest settled-min PASS: [(1.53, 'Filament | carrack', 'named-line'), (1.53, 'Filament | kayak', 'named-line'), (1.53, 'Filament | longship', 'named-line'), (1.54, 'Filament | canoe', 'named-line'), (1.54, 'Filament | galleon', 'named-line'), (1.59, 'Filament | coracle', 'named-line'), (1.72, 'Filament | runabout', 'named-line'), (1.73, 'Filament | yacht', 'named-line')]
+drop full-scale canoe      frames 17 dash 7.21..7.23 ratio 1.003
+drop full-scale carrack    frames 17 dash 6.41..6.43 ratio 1.003
+drop full-scale coracle    frames 17 dash 6.50..6.52 ratio 1.003
+drop full-scale cutter     frames 17 dash 8.61..8.64 ratio 1.003
+drop full-scale galleon    frames 17 dash 6.81..6.83 ratio 1.003
+drop full-scale hovercraft frames 17 dash 6.35..6.37 ratio 1.003
+drop full-scale kayak      frames 17 dash 6.67..6.69 ratio 1.003
+drop full-scale longship   frames 17 dash 6.43..6.45 ratio 1.003
+drop full-scale runabout   frames 17 dash 7.67..7.70 ratio 1.003
+drop full-scale trireme    frames 17 dash 6.06..6.08 ratio 1.003
+drop full-scale yacht      frames 17 dash 9.05..9.08 ratio 1.003

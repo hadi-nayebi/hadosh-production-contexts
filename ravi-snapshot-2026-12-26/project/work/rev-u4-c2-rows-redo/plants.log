@@ -1,0 +1,9 @@
+OK  P0 redone fill passes -> PASS
+OK  P1 pulse shifted +3f houseboat glow Bounce[0] -> fail 2: ['Map | houseboat | line | glow C6 Bounce[0] (D) v3 event f1059-1073 not carried: lerp-factor err 0.8438, peak miss 0 (v3 peak 3.001, fill max 3.001)', 'Map | houseboat | line | glow C6 Bounce[0] (E) off the word-timed plan by 0.2049 at f1074']
+OK  P2 dropped f1298 hold key cutter edge Body[0] -> fail 1: ['Map | cutter | edge Body[0] (E) off the word-timed plan by 0.2021 at f1298']
+OK  P3 stray key f1250 houseboat tablet Body[0] -> fail 4: ['Map | houseboat | tablet Body[0] (A) fill changes the pinned baseline on C3 by 0.7131, first frame 1299', 'Map | houseboat | tablet Body[0] (B) fill changes live spec outside C2 by 0.7131, first frame 1299']
+OK  P4 NaN pulse peak cutter glow Bounce[0] -> fail 4: ['Map | cutter | line | glow C6 Bounce[0] (A) fill changes the pinned baseline on C3 by nan, first frame None', 'Map | cutter | line | glow C6 Bounce[0] (B) fill changes live spec outside C2 by nan, first frame None']
+P5 op typo splice-keys -> judge failures 0 (judge ignores unknown op)
+OK  P5 consumer c2lib.apply refuses by name: unknown op 'splice-keys' (NE-4)
+OK  P6 duplicate splice entry with moved plan key -> fail 2: ['Map | houseboat | edge Body[0] (E) off the word-timed plan by 0.3 at f1011', 'Map | houseboat | edge Body[0] (E) off the word-timed plan by 0.3 at f1011']
+PLANTS ALL OK [True, True, True, True, True, True, True]

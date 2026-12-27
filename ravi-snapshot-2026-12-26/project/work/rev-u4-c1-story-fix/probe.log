@@ -1,0 +1,63 @@
+WORD B037 speed [185] take_start 143 onsets [3, 69, 121] resid [0, 1, 0] raw_sentence Let this grid mark a reference speed. The speedboat points above it. The slower houseboat points below.
+WORD B045 size [1363] take_start 1324 onsets [2, 70, 119] resid [0, 0, 0] raw_sentence Move it this way, and its size changes. This way changes its history. Lift it, and its speed changes.
+WORD B045 history [1420] take_start 1324 onsets [2, 70, 119] resid [0, 0, 0] raw_sentence Move it this way, and its size changes. This way changes its history. Lift it, and its speed changes.
+WORD B045 speed [1469] take_start 1324 onsets [2, 70, 119] resid [0, 0, 0] raw_sentence Move it this way, and its size changes. This way changes its history. Lift it, and its speed changes.
+WORD B046 fourth [1599] take_start 1521 onsets [2, 62] resid [0, 0] raw_sentence To give purpose a direction of its own, we'd need a fourth number.
+WORD B043 size [1100] take_start 980 onsets [2, 53] resid [0, 1] raw_sentence This cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed.
+PASS B037 speed=185 take143 
+PASS entries 9 ['replace_runs', 'replace_runs', 'replace_runs', 'replace_runs', 'replace_runs', 'replace_channel', 'replace_channel', 'replace_channel', 'add_always_hidden']
+PASS changed files only anim+hide 
+PASS live not applied (pill still 84) 
+DESCENDANTS ['B036 | Brass keyline', 'B036 | Speed heading', 'Ink | SPEED', 'SPEED | enamel', 'Tag | SPEED'] parents {'B036 | Speed heading': 'B037 | The speed reference', 'Tag | SPEED': 'B036 | Speed heading', 'SPEED | enamel': 'Tag | SPEED', 'Ink | SPEED': 'Tag | SPEED', 'B036 | Brass keyline': 'B036 | Speed heading'}
+PASS descendants==pill5 
+SPEED_NAMED [('04.01    /   Size, history and speed • origin', None, 'AV'), ('B035 | Speedboat coordinates', [[1, 8]], ''), ('B036 | Speed axis', [[58, 1325]], ''), ('B036 | Speed heading', [[84, 514]], ''), ('B036 | Speed study', None, 'AV'), ('B036 | Speedboat coordinates', [[9, 527]], ''), ('B037 | Lift speedboat', [[207, 527]], ''), ('B037 | The speed reference', None, 'AV'), ('B045 | SPEED', [[1462, 1500], [1786, 1902]], ''), ('B045 | Speed', [[1443, 1816]], ''), ('B045 | speed', [[1453, 1520]], ''), ('Fleet | Speedboat', [[207, 527]], ''), ('Glaze | speedboat', None, 'AV'), ('Indicator | SPEED', [[1462, 1500], [1786, 1902]], ''), ('Ink | SPEED', [[84, 514]], ''), ('Ink | SPEED.001', [[1305, 1902]], ''), ('Ink | SPEEDBOAT', None, 'AV'), ('Map pin | speedboat', None, 'AV'), ('Model | speedboat', [[207, 527]], ''), ('Rim | speedboat', None, 'AV'), ('SPEED | enamel', [[84, 514]], ''), ('Speed | Arrow', [[1443, 1816]], ''), ('Speed | Rail', [[1443, 1816]], ''), ('Speed | Starting mark', [[1443, 1816]], ''), ('Tag | SPEED', [[84, 514]], ''), ('Word | speedboat', None, 'AV')]
+RA_NAMED [('B046 | Right angle witness', [[1522, 1816]]), ('B047 | Right angle.001', [[1748, 1815]]), ('Right angle.002', [[1748, 1815]]), ('Right angle.003', [[1748, 1815]])]
+MEMBERS_NOT_LAYOUT ['B047 | Right angle', 'Right angle', 'Right angle.001']
+PASS members-not-layout == early RA 3 
+ANIM B036 | Speed heading [('scale', 0, [[83.0, 9.999999747378752e-06], [97.0, 1.0], [501.0, 1.0], [515.0, 9.999999747378752e-06]]), ('scale', 1, [[83.0, 9.999999747378752e-06], [97.0, 1.0], [501.0, 1.0], [515.0, 9.999999747378752e-06]]), ('scale', 2, [[83.0, 9.999999747378752e-06], [97.0, 1.0], [501.0, 1.0], [515.0, 9.999999747378752e-06]])]
+ANIM B036 | Brass keyline []
+ANIM Tag | SPEED []
+ANIM Ink | SPEED []
+ANIM SPEED | enamel []
+MENTIONS fades.json {'B036 | Speed heading': 0, 'B036 | Brass keyline': 0, 'Tag | SPEED': 0, 'Ink | SPEED': 0, 'SPEED | enamel': 0, 'B047 | Right angle': 0, 'Right angle': 0, 'Right angle.001': 0}
+MENTIONS look.json {'B036 | Speed heading': 0, 'B036 | Brass keyline': 0, 'Tag | SPEED': 0, 'Ink | SPEED': 0, 'SPEED | enamel': 0, 'B047 | Right angle': 0, 'Right angle': 0, 'Right angle.001': 0}
+MENTIONS leaders.json {'B036 | Speed heading': 0, 'B036 | Brass keyline': 0, 'Tag | SPEED': 0, 'Ink | SPEED': 0, 'SPEED | enamel': 0, 'B047 | Right angle': 0, 'Right angle': 0, 'Right angle.001': 0}
+MENTIONS arrows.json {'B036 | Speed heading': 0, 'B036 | Brass keyline': 0, 'Tag | SPEED': 0, 'Ink | SPEED': 0, 'SPEED | enamel': 0, 'B047 | Right angle': 0, 'Right angle': 0, 'Right angle.001': 0}
+SCALE 0 {183: 9.999999747378752e-06, 184: 9.999999747378752e-06, 185: 0.014587126031634092, 190: 0.3935920979850769, 197: 0.9854228739681141, 198: 1.0, 199: 1.0, 501: 1.0, 514: 0.014587163019486359, 515: 9.999999747378752e-06} shift_err 4.440892098500626e-15 max184-501 1.0000000000000002 mono_grow True exit_keys [[501.0, 1.0], [515.0, 9.999999747378752e-06]]
+PASS scale0 ~0@184 full@198 exit kept 
+SCALE 1 {183: 9.999999747378752e-06, 184: 9.999999747378752e-06, 185: 0.014587126031634092, 190: 0.3935920979850769, 197: 0.9854228739681141, 198: 1.0, 199: 1.0, 501: 1.0, 514: 0.014587163019486359, 515: 9.999999747378752e-06} shift_err 4.440892098500626e-15 max184-501 1.0000000000000002 mono_grow True exit_keys [[501.0, 1.0], [515.0, 9.999999747378752e-06]]
+PASS scale1 ~0@184 full@198 exit kept 
+SCALE 2 {183: 9.999999747378752e-06, 184: 9.999999747378752e-06, 185: 0.014587126031634092, 190: 0.3935920979850769, 197: 0.9854228739681141, 198: 1.0, 199: 1.0, 501: 1.0, 514: 0.014587163019486359, 515: 9.999999747378752e-06} shift_err 4.440892098500626e-15 max184-501 1.0000000000000002 mono_grow True exit_keys [[501.0, 1.0], [515.0, 9.999999747378752e-06]]
+PASS scale2 ~0@184 full@198 exit kept 
+UNDECLARED_DIFFS [] judged 1135
+PASS diffs only declared 
+PASS pill B036 | Speed heading 
+PASS pill B036 | Brass keyline 
+PASS pill Tag | SPEED 
+PASS pill Ink | SPEED 
+PASS pill SPEED | enamel 
+PASS RA never B047 | Right angle 
+PASS RA never Right angle 
+PASS RA never Right angle.001 
+PASS C3 RA B047 | Right angle.001 
+PASS C3 RA Right angle.002 
+PASS C3 RA Right angle.003 
+HIDE_PLAN_RA {'B047 | Right angle': [[1, 1962]], 'Right angle': [[1, 1962]], 'Right angle.001': [[1, 1962]]}
+PASS hide_plan keys RA hidden all frames 
+C3PILL B045 | SIZE runs [[1356, 1385], [1774, 1902]] scale_ch [(0, [[1355.0, 9.999999747378752e-06], [1363.0, 1.0], [1379.0, 1.0], [1386.0, 9.999999747378752e-06], [1773.0, 9.999999747378752e-06], [1787.0, 1.0]]), (1, [[1355.0, 9.999999747378752e-06], [1363.0, 1.0], [1379.0, 1.0], [1386.0, 9.999999747378752e-06], [1773.0, 9.999999747378752e-06], [1787.0, 1.0]]), (2, [[1355.0, 9.999999747378752e-06], [1363.0, 1.0], [1379.0, 1.0], [1386.0, 9.999999747378752e-06], [1773.0, 9.999999747378752e-06], [1787.0, 1.0]])] eval@word-1,word [(0.9570308582613589, 1.0)]
+  parents ['B046 | Make room', 'Coordinate register', 'B045 | Three independent values', '04 | Purpose study', '04.01    /   Size, history and speed • origin']
+C3PILL B045 | HISTORY runs [[1413, 1438], [1780, 1902]] scale_ch [(0, [[1412.0, 9.999999747378752e-06], [1420.0, 1.0], [1432.0, 1.0], [1439.0, 9.999999747378752e-06], [1779.0, 9.999999747378752e-06], [1793.0, 1.0]]), (1, [[1412.0, 9.999999747378752e-06], [1420.0, 1.0], [1432.0, 1.0], [1439.0, 9.999999747378752e-06], [1779.0, 9.999999747378752e-06], [1793.0, 1.0]]), (2, [[1412.0, 9.999999747378752e-06], [1420.0, 1.0], [1432.0, 1.0], [1439.0, 9.999999747378752e-06], [1779.0, 9.999999747378752e-06], [1793.0, 1.0]])] eval@word-1,word [(0.9570308582613589, 1.0)]
+  parents ['B046 | Make room', 'Coordinate register', 'B045 | Three independent values', '04 | Purpose study', '04.01    /   Size, history and speed • origin']
+C3PILL B045 | SPEED runs [[1462, 1500], [1786, 1902]] scale_ch [(0, [[1461.0, 9.999999747378752e-06], [1469.0, 1.0], [1487.0, 1.0], [1501.0, 9.999999747378752e-06], [1785.0, 9.999999747378752e-06], [1799.0, 1.0]]), (1, [[1461.0, 9.999999747378752e-06], [1469.0, 1.0], [1487.0, 1.0], [1501.0, 9.999999747378752e-06], [1785.0, 9.999999747378752e-06], [1799.0, 1.0]]), (2, [[1461.0, 9.999999747378752e-06], [1469.0, 1.0], [1487.0, 1.0], [1501.0, 9.999999747378752e-06], [1785.0, 9.999999747378752e-06], [1799.0, 1.0]])] eval@word-1,word [(0.9570308582613589, 1.0)]
+  parents ['B046 | Make room', 'Coordinate register', 'B045 | Three independent values', '04 | Purpose study', '04.01    /   Size, history and speed • origin']
+FOURTH runs [[1531, 1602], [1792, 1902]] B046 fourth word above
+C1 SIZE runs [[1, 1312]] EARLIER [[1, 1312]]
+PLANT pill 1f early story_bad ['Tag | SPEED'] undeclared []
+PASS plant caught pill 1f early 
+PLANT RA restored C2 only story_bad ['Right angle'] undeclared []
+PASS plant caught RA restored C2 only 
+PLANT missed family member Ink|SPEED at 84 story_bad ['Ink | SPEED'] undeclared []
+PASS plant caught missed family member Ink|SPEED at 84 
+PLANT unseen spelling Tag | SPEED.001 drawn 84-514 story_bad [] undeclared ['Tag | SPEED.001']
+PASS plant caught unseen spelling Tag | SPEED.001 drawn 84-514 
+RESULT PASS

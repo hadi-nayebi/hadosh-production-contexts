@@ -1,0 +1,108 @@
+{
+ "len:u4-gen.wav": [
+  3139200,
+  1962.0,
+  "PCM_24",
+  2
+ ],
+ "len:u4-gen-retimed.wav": [
+  3120000,
+  1950.0,
+  "PCM_24",
+  2
+ ],
+ "len:u4-gen-music-bed.wav": [
+  3139200,
+  1962.0,
+  "PCM_24",
+  2
+ ],
+ "len:u4-gen-retimed-music-bed.wav": [
+  3120000,
+  1950.0,
+  "PCM_24",
+  2
+ ],
+ "len:units-01-04-joined.wav": [
+  16240000,
+  10150.0,
+  "FLOAT",
+  2
+ ],
+ "len:units-01-04-retimed-joined.wav": [
+  16220800,
+  10138.0,
+  "FLOAT",
+  2
+ ],
+ "len:units-01-03-u4c1-joined.wav": [
+  14188800,
+  8868.0,
+  "FLOAT",
+  2
+ ],
+ "len:units-01-03-u4c1-retimed-joined.wav": [
+  14174400,
+  8859.0,
+  "FLOAT",
+  2
+ ],
+ "bed_vs_rec_best_lag": [
+  0,
+  0.960696015123472
+ ],
+ "bed_volume_only_max_block_resid": 0.011605099714999324,
+ "bed_gain_range": [
+  0.057279519300882674,
+  0.11433809685455334
+ ],
+ "bed_gain_max_step_between_frames": 0.04044785391311427,
+ "retimed_bed_volume_only_max_block_resid": 0.011605099628609762,
+ "retimed_bed_eq_1962_bed_prefix_maxabs": 0.03876185417175293,
+ "u3_bed_len": [
+  6534400,
+  4084.0
+ ],
+ "u3_bed_tail_vs_rec_from_2040335_resid": 1.2722281917884604e-07,
+ "u3_tail_gain_last": 0.057299567322780735,
+ "u4_head_gain_first": 0.05729955228375674,
+ "u3_end_sample_in_rec": 8574735,
+ "shutter_residual_after_subtract_at_1115243": 0.7642810237407685,
+ "shutter_residual_if_at_+1600": 0.7642853546142578,
+ "shutter_wav_first_nonzero, peak_idx, len": [
+  0,
+  5549,
+  41867
+ ],
+ "shutter_onset_frame, peak_frame": [
+  "698",
+  701
+ ],
+ "voice_maxabs_190400_204800": 0.0,
+ "voice_maxabs_2064000_2068800": 0.0,
+ "retimed_voice+shutter_vs_1962_minus_spans_maxabs": 0.0,
+ "u123_len": [
+  13100800,
+  8188.0
+ ],
+ "joined_1962_len_ok": true,
+ "joined_1962_u4_segment_maxabs": 0.0,
+ "joined_1962_u123_segment_maxabs": 0.0,
+ "joined_1962_join_2nd_diff_at_join, local_p999": [
+  9.870529174804688e-05,
+  0.0002105271816253665
+ ],
+ "joined_1950_len_ok": true,
+ "joined_1950_u4_segment_maxabs": 0.0,
+ "joined_1950_u123_segment_maxabs": 0.0,
+ "joined_1950_join_2nd_diff_at_join, local_p999": [
+  9.870529174804688e-05,
+  0.0002105271816253665
+ ],
+ "music_stem_across_join_volume_only_resid": 1.2450647350094324e-07,
+ "gain_step_at_join": -1.503902399835333e-08,
+ "c1_units-01-03-u4c1-joined.wav_frames": 8868.0,
+ "c1_units-01-03-u4c1-joined.wav_prefix_eq_full_before_last_62f": 0.0,
+ "c1_units-01-03-u4c1-retimed-joined.wav_frames": 8859.0,
+ "c1_units-01-03-u4c1-retimed-joined.wav_prefix_eq_full_before_last_62f": 0.0
+}

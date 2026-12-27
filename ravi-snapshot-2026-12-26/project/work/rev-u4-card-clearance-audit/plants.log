@@ -1,0 +1,59 @@
+census outside claimed sets:
+  Clear plate Rim 11 ['canoe', 'carrack', 'coracle', 'cutter', 'galleon', 'hovercraft', 'kayak', 'longship', 'runabout', 'trireme', 'yacht'] missing vs boats ['houseboat', 'speedboat']
+  Clear plate Glaze 11 ['canoe', 'carrack', 'coracle', 'cutter', 'galleon', 'hovercraft', 'kayak', 'longship', 'runabout', 'trireme', 'yacht'] missing vs boats ['houseboat', 'speedboat']
+  Glaze 13 ['canoe', 'carrack', 'coracle', 'cutter', 'galleon', 'houseboat', 'hovercraft', 'kayak', 'longship', 'runabout', 'speedboat', 'trireme', 'yacht'] missing vs boats []
+  bare 'Rim' in keys: True type MESH
+  Rim                          type MESH   drawn 1962 frames f1-1962 alpha[min,max]=[1.000,1.000]
+  B004 | Prompt card           type EMPTY  drawn    0 frames never alpha[min,max]=[1.000,1.000]
+  Rim | slip                   type MESH   drawn 1962 frames f1-1962 alpha[min,max]=[1.000,1.000]
+  Glaze | yacht                type MESH   drawn 1375 frames f1-1962 alpha[min,max]=[1.000,1.000]
+  Clear plate | Rim | yacht    type MESH   drawn    0 frames never alpha[min,max]=[1.000,1.000]
+  Clear plate | Glaze | yacht  type MESH   drawn    0 frames never alpha[min,max]=[1.000,1.000]
+  Clear plate | Rim | cutter   type MESH   drawn    0 frames never alpha[min,max]=[1.000,1.000]
+  Word | yacht                 type EMPTY  drawn 1375 frames f1-1962 alpha[min,max]=[1.000,1.000]
+bbox XY extents vs Rim (local):
+  canoe      Rim x[-0.313,0.313] y[-0.103,0.103] | Glaze | inside=True x[-0.298,0.298] y[-0.089,0.089] | Clear plate | Rim | inside=True x[-0.313,0.313] y[-0.103,0.103] | Clear plate | Glaze | inside=True x[-0.298,0.298] y[-0.089,0.089]
+  carrack    Rim x[-0.369,0.369] y[-0.103,0.103] | Glaze | inside=True x[-0.355,0.355] y[-0.089,0.089] | Clear plate | Rim | inside=True x[-0.369,0.369] y[-0.103,0.103] | Clear plate | Glaze | inside=True x[-0.355,0.355] y[-0.089,0.089]
+  coracle    Rim x[-0.356,0.356] y[-0.103,0.103] | Glaze | inside=True x[-0.342,0.342] y[-0.089,0.089] | Clear plate | Rim | inside=True x[-0.356,0.356] y[-0.103,0.103] | Clear plate | Glaze | inside=True x[-0.342,0.342] y[-0.089,0.089]
+  cutter     Rim x[-0.326,0.326] y[-0.100,0.100] | Glaze | inside=True x[-0.314,0.314] y[-0.089,0.089] | Clear plate | Rim | inside=True x[-0.326,0.326] y[-0.100,0.100] | Clear plate | Glaze | inside=True x[-0.314,0.314] y[-0.089,0.089]
+  galleon    Rim x[-0.356,0.356] y[-0.103,0.103] | Glaze | inside=True x[-0.342,0.342] y[-0.089,0.089] | Clear plate | Rim | inside=True x[-0.356,0.356] y[-0.103,0.103] | Clear plate | Glaze | inside=True x[-0.342,0.342] y[-0.089,0.089]
+  houseboat  Rim x[-0.454,0.454] y[-0.103,0.103] | Glaze | inside=True x[-0.440,0.440] y[-0.089,0.089]
+  hovercraft Rim x[-0.463,0.463] y[-0.103,0.103] | Glaze | inside=True x[-0.449,0.449] y[-0.089,0.089] | Clear plate | Rim | inside=True x[-0.463,0.463] y[-0.103,0.103] | Clear plate | Glaze | inside=True x[-0.449,0.449] y[-0.089,0.089]
+  kayak      Rim x[-0.314,0.314] y[-0.103,0.103] | Glaze | inside=True x[-0.300,0.300] y[-0.089,0.089] | Clear plate | Rim | inside=True x[-0.314,0.314] y[-0.103,0.103] | Clear plate | Glaze | inside=True x[-0.300,0.300] y[-0.089,0.089]
+  longship   Rim x[-0.399,0.399] y[-0.103,0.103] | Glaze | inside=True x[-0.385,0.385] y[-0.089,0.089] | Clear plate | Rim | inside=True x[-0.399,0.399] y[-0.103,0.103] | Clear plate | Glaze | inside=True x[-0.385,0.385] y[-0.089,0.089]
+  runabout   Rim x[-0.422,0.422] y[-0.103,0.103] | Glaze | inside=True x[-0.408,0.408] y[-0.089,0.089] | Clear plate | Rim | inside=True x[-0.422,0.422] y[-0.103,0.103] | Clear plate | Glaze | inside=True x[-0.408,0.408] y[-0.089,0.089]
+  speedboat  Rim x[-0.448,0.448] y[-0.103,0.103] | Glaze | inside=True x[-0.434,0.434] y[-0.089,0.089]
+  trireme    Rim x[-0.373,0.373] y[-0.103,0.103] | Glaze | inside=True x[-0.359,0.359] y[-0.089,0.089] | Clear plate | Rim | inside=True x[-0.373,0.373] y[-0.103,0.103] | Clear plate | Glaze | inside=True x[-0.359,0.359] y[-0.089,0.089]
+  yacht      Rim x[-0.307,0.307] y[-0.103,0.103] | Glaze | inside=True x[-0.292,0.292] y[-0.089,0.089] | Clear plate | Rim | inside=True x[-0.307,0.307] y[-0.103,0.103] | Clear plate | Glaze | inside=True x[-0.292,0.292] y[-0.089,0.089]
+point behind camera: Map pin | canoe 28 f1935-1962
+point behind camera: Head | canoe 29 f1934-1962
+point behind camera: Map pin | carrack 24 f1939-1962
+point behind camera: Head | carrack 25 f1938-1962
+point behind camera: Map pin | coracle 31 f1932-1962
+point behind camera: Head | coracle 31 f1932-1962
+point behind camera: Map pin | cutter 36 f1927-1962
+point behind camera: Head | cutter 36 f1927-1962
+point behind camera: Map pin | galleon 24 f1939-1962
+point behind camera: Head | galleon 24 f1939-1962
+point behind camera: Map pin | houseboat 37 f1926-1962
+point behind camera: Head | houseboat 36 f1927-1962
+point behind camera: Map pin | hovercraft 36 f1927-1962
+point behind camera: Head | hovercraft 35 f1928-1962
+point behind camera: Map pin | kayak 27 f1936-1962
+point behind camera: Head | kayak 28 f1935-1962
+point behind camera: Map pin | longship 27 f1936-1962
+point behind camera: Head | longship 27 f1936-1962
+point behind camera: Map pin | runabout 38 f1925-1962
+point behind camera: Head | runabout 37 f1926-1962
+point behind camera: Map pin | speedboat 38 f1925-1962
+point behind camera: Head | speedboat 38 f1925-1962
+point behind camera: Map pin | trireme 23 f1940-1962
+point behind camera: Head | trireme 24 f1939-1962
+point behind camera: Map pin | yacht 34 f1929-1962
+point behind camera: Head | yacht 34 f1929-1962
+point-behind drawn frames total: 807
+plant Rim|yacht#2 -> Rim extras: ['slip', 'yacht#2'] (named extra, no refusal in audit.py)
+plant Head|yacht.001 -> sets equal: False (audit refuses by name)
+plant Map pin|yacht#2 in pin set: True -> set mismatch refuses
+plant lowercase rim|yacht matched: True but census Rim pattern does not see it: ['yacht#2']
+reference pairs 24 known-bad log pairs 24 identical: True

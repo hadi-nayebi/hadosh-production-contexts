@@ -1,0 +1,27 @@
+rows 1811 families {'ACTION': 427, 'CAMERA': 1, 'COLLECTION': 18, 'CURVE': 49, 'FONT': 91, 'IMAGE': 1, 'LIGHT': 1, 'MATERIAL': 224, 'MESH': 988, 'TEXT': 5, 'VECTORFONT': 5, 'WORLD': 1}
+verdicts {'PASS': 1811}
+users0 0 lib_nonlocal 0 packed 5 users_none 24 users_one 1604 users_max 311.0
+users_ne_refs 44 {'MATERIAL': 44}
+shared_rows 12 shared_names 6
+dup_family_name 0
+users_none_families {'TEXT': 5, 'COLLECTION': 18, 'WORLD': 1}
+data_kinds {'MESH': 1022, 'FONT': 102, 'CURVE': 49, 'CAMERA': 1, 'LIGHT': 1} count_outside 0
+csv_families_outside_claimed 0
+plant Mesh mixed case class near-miss verdict UNKNOWN-FAMILY
+plant MESH trailing space class near-miss verdict UNKNOWN-FAMILY
+plant NODEGROUP joined class near-miss verdict UNKNOWN-FAMILY
+plant ARMATURE class near-miss verdict UNKNOWN-FAMILY
+plant users 0.0 class MESH verdict ZERO-USER
+plant users -0.0 class MESH verdict ZERO-USER
+plant mesh users None class MESH verdict PASS
+plant mesh lib None class MESH verdict PASS
+plant lib LOCAL caps class MESH verdict LINKED
+plant lib empty class MESH verdict LINKED
+plant packed int 1 class MESH verdict NONFINITE
+plant name space class MESH verdict PASS
+plant refs fractional class MESH verdict PASS
+plant drawn>refs class MESH verdict PASS
+plant duplicate string class MESH verdict DUPLICATE-NAME
+plant users huge class MESH verdict PASS
+plant family list class near-miss verdict UNKNOWN-FAMILY
+plant lib list class MESH verdict NONFINITE

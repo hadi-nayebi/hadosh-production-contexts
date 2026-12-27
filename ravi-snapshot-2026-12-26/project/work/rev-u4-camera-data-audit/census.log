@@ -1,0 +1,41 @@
+u4 objects 1376 data_kinds {'MESH': 1022, 'EMPTY': 201, 'FONT': 102, 'CURVE': 49, 'CAMERA': 1, 'LIGHT': 1}
+u4 cameras 1 scene_camera Camera | Wide → Tray counts_cameras 1 frames [1, 1962]
+u4 record keys ['anim', 'clip', 'dof', 'kind', 'lens', 'lib', 'name', 'sensor', 'shift', 'type', 'users'] refs 1
+u4 record {"anim": {"action": "Perspective 35 mmAction", "action_lib": "local", "fcurves": [{"idx": 0, "interp": ["BEZIER"], "intervals": [[1, 97], [1842, 1893]], "max_consec_frame_keys": 1, "mods": [], "nkeys": 5, "path": "dof.aperture_fstop", "span": [1, 1893], "v_first": 64.0, "v_last": 64.0, "vmax": 64.0, "vmin": 0.6399999856948853}, {"idx": 0, "interp": ["BEZIER"], "intervals": [[1, 97], [1842, 1893]], "max_consec_frame_keys": 1, "mods": [], "nkeys": 5, "path": "dof.focus_distance", "span": [1, 1893], "v_first": 5.489999771118164, "v_last": 4.0, "vmax": 6.099999904632568, "vmin": 4.0}]}, "clip": [0
+u3_ref objects 1631 data_kinds {'MESH': 1218, 'EMPTY': 271, 'FONT': 91, 'CURVE': 49, 'CAMERA': 1, 'LIGHT': 1}
+u3_ref cameras 1 scene_camera Camera | Wide → Tray counts_cameras 1 frames [1, 4084]
+u3_ref record keys ['anim', 'clip', 'dof', 'kind', 'lens', 'lib', 'name', 'sensor', 'shift', 'type', 'users'] refs 1
+u3_ref record {"anim": null, "clip": [0.10000000149011612, 1000.0], "dof": false, "kind": "CAMERA", "lens": 35.0, "lib": "local", "name": "Perspective 35 mm", "sensor": 36.0, "shift": [0.0, 0.0], "type": "PERSP", "users": 1}
+divergent_fields ['anim', 'dof']
+u4 anim paths ['dof.aperture_fstop', 'dof.focus_distance'] u3 anim None
+types_live {'PERSP': 1} count_outside 0
+anim_paths_live {'dof.aperture_fstop': 1, 'dof.focus_distance': 1} count_outside 0
+synonym_outside_camera 11 [('B040 | Photograph', 'EMPTY'), ('Flash', 'EMPTY'), ('Photo | Full frame', 'MESH'), ('Photo | paper', 'MESH'), ('Photo | rim', 'MESH'), ('Shutter blade', 'MESH'), ('Shutter blade.001', 'MESH'), ('Viewfinder corner', 'CURVE'), ('Viewfinder corner.001', 'CURVE'), ('Viewfinder corner.002', 'CURVE'), ('Viewfinder corner.003', 'CURVE')]
+wide_synonym_outside 0 []
+dumpfile deps-v3.json token_hits {}
+dumpfile dump-v3.json token_hits {'cycles': 1379}
+dumpfile extras-v3.json token_hits {}
+dumpfile extras2-agree.json token_hits {}
+dumpfile geom-v3.json token_hits {'cycles': 1}
+dumpfile sdna-v3.json token_hits {'cycles': 1}
+dumpfile v3-acceptance.json token_hits {}
+dumpfile v3.json token_hits {}
+unseen type-trailing-space want UNKNOWN-TYPE got UNKNOWN-TYPE ok
+unseen type-titlecase want UNKNOWN-TYPE got UNKNOWN-TYPE ok
+unseen kind-trailing-space want UNKNOWN-TYPE got UNKNOWN-TYPE ok
+unseen anim-path-use-dof want UNKNOWN-TYPE got UNKNOWN-TYPE ok
+unseen anim-path-sensor-fit want UNKNOWN-TYPE got UNKNOWN-TYPE ok
+unseen anim-path-list want UNKNOWN-TYPE got UNKNOWN-TYPE ok
+unseen lens-huge want PASS got PASS ok
+unseen clip-end-huge want PASS got PASS ok
+unseen shift-huge want PASS got PASS ok
+unseen users-999-refs-999 want PASS got PASS ok
+unseen name-whitespace-padded want PASS got PASS ok
+unseen lib-none want LINKED got LINKED ok
+unseen anim-missing want PASS got PASS ok
+unseen extra-key-sensor-fit want PASS got PASS ok
+unseen dof-true-no-anim want PASS got PASS ok
+unseen anim-vfirst-outside want PASS got PASS ok
+unseen anim-interp-unknown want PASS got PASS ok
+unseen anim-idx-nonzero want PASS got PASS ok
+unseen span-float want NONFINITE got NONFINITE ok

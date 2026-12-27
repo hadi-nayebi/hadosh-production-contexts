@@ -1,0 +1,22 @@
+scene 04 • A third number compositor True use_compositing True use_single_layer False
+view_layers [['ViewLayer', True], ['Under the prints', True]]
+source 4 judged 4 named_unjudged 0 difference 0
+verdicts {'PASS': 4}
+types {'CompositorNodeComposite': 1, 'CompositorNodeMixRGB': 1, 'CompositorNodeRLayers': 2} declared_types ['CompositorNodeComposite', 'CompositorNodeMixRGB', 'CompositorNodeRLayers'] types_list_agrees True
+muted 0 unknown_type 0 undeclared_type 0 missing_layer 0 nonfinite 0 unconnected 0
+synonym_count_outside 0 []
+node Render Layers      type CompositorNodeRLayers      mute False blend None use_alpha None use_clamp None layer ViewLayer inputs 0 outputs 31 verdict PASS
+node Render Layers.001  type CompositorNodeRLayers      mute False blend None use_alpha None use_clamp None layer Under the prints inputs 0 outputs 31 verdict PASS
+node Mix                type CompositorNodeMixRGB       mute False blend MIX use_alpha False use_clamp False layer None inputs 3 outputs 1 verdict PASS
+node Composite          type CompositorNodeComposite    mute False blend None use_alpha True use_clamp None layer None inputs 2 outputs 0 verdict PASS
+links source 3 judged 3 verdicts {'PASS': 3}
+link ['Render Layers', 0, 'Mix', 1] ->  verdict PASS
+link ['Render Layers.001', 0, 'Mix', 2] ->  verdict PASS
+link ['Mix', 0, 'Composite', 0] ->  verdict PASS
+inputs total 5 linked 3 unlinked 2 [('Mix', 'Fac', 0.0), ('Composite', 'Alpha', 1.0)]
+outputs total 63 linked 3 unlinked 60
+composite_outputs 1 orphans [] graph_flags []
+anim action Compositing NodetreeAction fcurves 0 fac_anim {} anim_bad [] images 0 groups 0
+mix {'name': 'Mix', 'fac': 0.0, 'w_first': 1.0, 'w_second': 0.0, 'second_input_dead': True, 'first_input_dead': False}
+layer_inputs {'Render Layers': 'ViewLayer', 'Render Layers.001': 'Under the prints'}
+nodes_csv_rows 4

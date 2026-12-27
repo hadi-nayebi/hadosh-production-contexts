@@ -1,0 +1,19 @@
+OK   double-pipe rc=1 crash=False refusal=[[58, 'Arrowhead', 'head-geometry-refused', "declared head 'Arrowhead' has GEN name 'Arrowhead | galleon | extra': suffix 'galleon | extra' is neither a map_arrows boat nor a history_axis rod; declare its geometry or a built name (entry arrow-world-size); drawn on 13 frame(s) in range, geometry not judged until declared"]]
+OK   no-space-pipe rc=1 crash=False refusal=[[58, 'Arrowhead', 'head-geometry-refused', "declared head 'Arrowhead' has GEN name 'Arrowhead|galleon': not 'Arrowhead | '<boat|rod>, so no head judge applies; declare its geometry or a built name (entry arrow-world-size); drawn on 13 frame(s) in range, geometry not judged until declared"]]
+OK   lowercase-prefix rc=1 crash=False refusal=[[58, 'Arrowhead', 'head-geometry-refused', "declared head 'Arrowhead' has GEN name 'arrowhead | galleon': not 'Arrowhead | '<boat|rod>, so no head judge applies; declare its geometry or a built name (entry arrow-world-size); drawn on 13 frame(s) in range, geometry not judged until declared"]]
+OK   underscore-suffix rc=1 crash=False refusal=[[58, 'Arrowhead', 'head-geometry-refused', "declared head 'Arrowhead' has GEN name 'Arrowhead | galleon_1': suffix 'galleon_1' is neither a map_arrows boat nor a history_axis rod; declare its geometry or a built name (entry arrow-world-size); drawn on 13 frame(s) in range, geometry not judged until declared"]]
+OK   boat-case-variant rc=1 crash=False refusal=[[58, 'Arrowhead', 'head-geometry-refused', "declared head 'Arrowhead' has GEN name 'Arrowhead | Galleon': suffix 'Galleon' is neither a map_arrows boat nor a history_axis rod; declare its geometry or a built name (entry arrow-world-size); drawn on 13 frame(s) in range, geometry not judged until declared"]]
+OK   trailing-space rc=1 crash=False kinds=['boat-arrowhead-no-built-name', 'boat-shaft-geometry', 'built-name-shape', 'missing-in-gen', 'undeclared-in-gen']
+OK   rod-spec-missing-shaft_d rc=1 crash=False [[58, 'Arrowhead', 'head-geometry-refused', "declared head 'Arrowhead': history_axis rod 'B023 EARLIER' lacks finite ['shaft_d']; drawn on 13 frame(s) in range, geometry not judged until declared"]]
+OK   boat-spec-missing-length rc=1 crash=False [[58, 'Arrowhead', 'head-geometry-refused', "declared head 'Arrowhead': boat 'galleon' map_arrows entry lacks finite ['length']; drawn on 13 frame(s) in range, geometry not judged until declared"]]
+BAD  rod-placement-malformed rc=1 crash=True err=["KeyError: 'end'"]
+BAD  boat-overlap-no-factor rc=1 crash=True err=["KeyError: 'factor'"]
+OK   boat-overlap-nan-factor rc=1 crash=False head-geometry fails=13
+OK   boat-baseline-judged judged=13 head-geometry=13 verdict=FAIL
+OK   boat-displaced-fails head-geometry fails=13 first=[[58, 'Arrowhead', 'head-geometry', "boat head geometry {'head_axis': 1.8990806067110246, 'base_at_shaft_end': 1.639709309579757, 'cross_z_vs_y': 0.9989999999525139}"]]
+OK   rod-baseline-judged judged=13 head-geometry=13
+OK   rod-displaced-fails head-geometry fails=13 first=[[58, 'Arrowhead', 'head-geometry', "head geometry {'axis': 1.9999999999999887, 'base_off_axis': 0.5078368857502937, 'base_at_shaft_end': 0.4880000129342079, 'tip_gap': 0.7008475690355165, 'shaft_len': 0.30099999999999216, 'axial_scale_vs_v6': 0.9989999999525139, 'cross_z_vs_y': 0.9989999999525139, 'rod_cross_vs_v6': 0.016934037208568453}"]]
+BAD  coexist-refusal+geometry first=head-geometry-refused by_kind={'boat-shaft-geometry': 13, 'head-geometry-refused': 1, 'presence': 13} n=27
+BAD  missing-never-drawn rc=1 crash=False []
+OK   refused-not-drawn rc=0 verdict=PASS refusal=none judged_head=0
+SUMMARY 14 / 18 as expected; bad: ['rod-placement-malformed', 'boat-overlap-no-factor', 'coexist-refusal+geometry', 'missing-never-drawn']
