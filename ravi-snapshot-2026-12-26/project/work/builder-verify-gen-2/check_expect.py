@@ -1,0 +1,236 @@
+"""Expected values for the unit builder's asserts, as PURE functions (no bpy).
+
+CHECK-SELFTEST-REF (Dec 25 2026, Hadi 01:13 "what are you still doing wrong"): three of four GEN build stops that
+night were the CHECK being wrong, not the film (pencil expected side = hybrid composition; dash '6 at f674' shared by
+both strokes; camera rails missing from the render-hidden listing). Each was found by one Blender run on the critical
+path. Rule now: every expectation the build asserts lives here, build_unit.verify_* calls these same functions in
+Blender, and kit/selftest_checks.py proves them in plain Python against the REFERENCE (FIX1 dumps + spec) and against
+known-bad mutations BEFORE build_unit is allowed to start.
+
+Method: test the oracle. A check is code; it needs a positive control (the approved reference passes) and negative
+controls (each known-bad version fails) before it gates anything (mutation testing; worker_review lesson "validate
+every scan by confirming it catches a known bug first").
+"""
+import math
+
+import spec_eval as E
+
+PROOF_FRAMES = (1, 300, 700, 1016, 1100, 1356)            # Unit 1 composition proof frames (= its reference dump frames,
+                                                          # outside the pencil drawing span); see proof_frames()
+HIDE_FRAMES = (1, 211, 232, 510, 985, 1113, 1356)         # Unit 1 REV-U1-SCALEHIDE listing frames; see hide_frames()
+COMP_TOL = 2e-5                                           # world-matrix tolerance (dumps rounded to 6 decimals)
+LEGACY_DASH_PROOF = 'unit1-fix2/proof/u1-dash-stroke-proof.json'   # only when stroke count matches (below)
+
+
+# ------------------------------------------------------------------ declared features (U2-BUILDER-VERIFY-GEN)
+# The builder verify path derives what to assert from the spec under build, never from Unit 1
+# constants. Finite feature list, each read from the spec itself (same list selftest_checks
+# enumerates): pencil rig = an anim.json rigs entry declaring asserts.ref; ink-dash = an
+# assets.json procedural entry whose kit/spec declares strokes; camera rig = camera.json rig
+# (else the keyed camera in layout+anim); render range = render.json frame_start/frame_end.
+# A feature the spec does not declare gets no assert (Unit 2: no pencil, no dash -> both
+# verify_* return None). A feature declared but missing its proof FAILS CLOSED (assert in
+# build_unit), it never passes vacuously.
+def pencil_rig(anim):
+    """The declared pencil rig entry in anim.json, or None. More than one refuses."""
+    hits = [r for r in anim.get('rigs') or []
+            if 'pencil' in str(r.get('job', '')).lower() or (r.get('asserts') or {}).get('ref')]
+    assert len(hits) <= 1, ('more than one pencil rig declared', [r.get('job') for r in hits])
+    return hits[0] if hits else None
+
+
+def dash_entry(assets):
+    """The declared ink-dash procedural entry in assets.json, or None. An entry is a dash
+    declaration when its kit names ink_dash or its spec path names dash strokes; any other
+    procedural entry is not this assert's business. More than one refuses."""
+    hits = [e for e in assets.get('procedural') or []
+            if 'ink_dash' in str(e.get('kit', '')) or 'dash' in str(e.get('spec', '')).lower()]
+    assert len(hits) <= 1, ('more than one ink-dash entry declared', [e.get('job') for e in hits])
+    return hits[0] if hits else None
+
+
+def dash_proof_path(entry, n_strokes):
+    """Proof file for a declared dash entry: its own 'proof' path when declared, else the
+    Unit 1 proof file only when its stroke count is the caller's to match (returns the legacy
+    path; build_unit checks the count). None = no proof declared -> fail closed."""
+    if entry.get('proof'):
+        return entry['proof']
+    return LEGACY_DASH_PROOF if n_strokes else None
+
+
+def quantile_frames(start, end):
+    """Proof/listing frames for a unit with no declared reference frames: range quantiles."""
+    return sorted({start + round(q * (end - start)) for q in (0.0, 0.25, 0.5, 0.75, 1.0)})
+
+
+def proof_frames(render, anim=None):
+    """Composition proof frames from the spec: a unit declaring the pencil rig keeps the
+    reference-dump frames its proof was approved at (Unit 1, exact, outside the drawing
+    span); any other unit proves at its own render-range quantiles."""
+    start, end = render['frame_start'], render['frame_end']
+    if anim is not None and pencil_rig(anim):
+        frames = [f for f in PROOF_FRAMES if start <= f <= end]
+        assert frames, ('pencil unit proof frames outside render range', start, end)
+        return frames
+    return quantile_frames(start, end)
+
+
+def hide_frames(render, anim=None):
+    """Render-visibility listing frames, same derivation as proof_frames (Unit 1 exact)."""
+    start, end = render['frame_start'], render['frame_end']
+    if anim is not None and pencil_rig(anim):
+        frames = [f for f in HIDE_FRAMES if start <= f <= end]
+        assert frames, ('pencil unit hide frames outside render range', start, end)
+        return frames
+    return quantile_frames(start, end)
+
+
+# ------------------------------------------------------------------ composition
+def composition_names(layout):
+    """Objects the composition assert compares: everything but the camera, objects in a
+    'replaced:*' group (superseded by a procedural build, e.g. Unit 1's dash objects) and the
+    rig-flagged roots (those have their own asserts; their descendants stay in)."""
+    return [n for n, o in layout['objects'].items() if o['type'] != 'CAMERA'
+            and not str(o.get('group', '')).startswith('replaced:') and not o.get('rig')]
+
+
+def composition_aliases(assets, sets):
+    """Spec object -> built object that plays it (desk-word roots and rigid-mover roots are
+    instancer empties). Units declaring neither (Unit 2) get no aliases."""
+    alias = {v['root']: v['instancer']
+             for v in (assets.get('desk_words') or {}).get('words', {}).values()}
+    movers = (sets.get('groups') or {}).get('rigid_movers') or {}
+    for v in (movers.values() if isinstance(movers, dict) else movers):
+        alias[v['members'][0]] = 'Instance | ' + v['members'][0]
+    return alias
+
+
+def composition_targets(layout, anim, f, names):
+    """Expected evaluated world matrix per object at frame f (spec_eval.composition_expected)."""
+    return E.composition_expected(layout, anim, f, names)
+
+
+def composition_intended(layout, n, f, declared=None):
+    """Reference differences that are intended fixes, from the spec's declared list when given
+    (entries {objects: [...], from_frame: f} or {objects: [...], frames: [a, b]}; a parent in
+    the list covers its children). Without a declared list, the one legacy case: U1-ARC-SIGN,
+    the sign holds full size from f1124 (Hadi's never-disappears rule) instead of shrinking
+    away in FIX1 -- only when that sign is in this unit's layout at all (Unit 2: never)."""
+    objs = layout['objects']
+    if declared is not None:
+        for e in declared:
+            names = set(e.get('objects') or [])
+            if n not in names and objs.get(n, {}).get('parent') not in names:
+                continue
+            if 'frames' in e:
+                return e['frames'][0] <= f <= e['frames'][1]
+            return f >= e.get('from_frame', 0)
+        return False
+    if 'B007 | On the back bench' not in objs:
+        return False
+    return f >= 1124 and (n == 'B007 | On the back bench' or objs.get(n, {}).get('parent') in (
+        'B007 | On the back bench', 'Models | base', 'Models | panel', 'Models | body'))
+
+
+def rig_drawing_span(pencil_ref):
+    """Span where the pencil rig intentionally differs from FIX1 (tip on the ink)."""
+    return tuple(pencil_ref['asserts']['drawing_frames'])
+
+
+# ------------------------------------------------------------------ camera
+def camera_rig_objects(rig):
+    """Every object kit/rigs.camera_dolly_rig creates, with its base render visibility. rigs.camera_dolly_rig names
+    its objects from this function, so the declaration and the build cannot drift apart."""
+    ctrl = rig.get('controller', 'Camera rig | controller')
+    base = ctrl.split('|')[0].strip()
+    return {ctrl: dict(kind='controller', hide_render=False),
+            base + ' | camera rail': dict(kind='rail', hide_render=True),
+            base + ' | aim rail': dict(kind='rail', hide_render=True),
+            base + ' | aim': dict(kind='aim', hide_render=False)}
+
+
+def rig_helpers(camera_spec):
+    """Build-made objects that never render (permanently hide_render, never keyed): part of the
+    expected listing. A keyed camera (no rig declared) makes no helpers."""
+    if not camera_spec.get('rig'):
+        return set()
+    return {n for n, o in camera_rig_objects(camera_spec['rig']).items() if o['hide_render']}
+
+
+def camera_expected(camera_spec, layout, anim, f):
+    """Expected camera world matrix at f from the spec's own declaration: the dolly rig matrix
+    when a rig is declared, else the keyed camera composed from layout+anim."""
+    if camera_spec.get('rig'):
+        return E.camera_rig_matrix(camera_spec, f)
+    cn = camera_spec['object']
+    return E.world_matrices(layout, anim, f, [cn])[cn]
+
+
+# ------------------------------------------------------------------ hide_render listing
+def hide_listing(plan, helpers, f, carrier=lambda n: n):
+    """Names render-hidden at frame f in the built scene: carriers inside their hidden runs + static rig helpers."""
+    tab = list(plan['keyed'].items()) + list(plan['driven'].items())
+    return {carrier(n) for n, r in tab if E.in_runs(r, f)} | set(helpers)
+
+
+# ------------------------------------------------------------------ ink-dash strokes
+def dash_expectations(ds, proof, L_of=None):
+    """{stroke name: {frame: islands}} for verify_dash, from the pure node-group mirror (kit/ink_dash), with each
+    stroke's draw-on frames and FIX1 drawn-dash counts at its own start/end as hard consistency asserts.
+    L_of(i, st) gives the stroke length (built curve in Blender, proof length in plain Python)."""
+    import ink_dash
+    out = {}
+    for i, st in enumerate(ds['strokes'], 1):
+        ref = proof[str(i)]
+        L = ref['L'] if L_of is None else L_of(i, st)
+        f0, f1 = ref['drawon_frames']
+        assert [f0, f1] == [st['reveal_keys'][0][0], st['reveal_keys'][1][0]], ('draw-on frames', st['name'])
+        tab = {}
+        for f in ink_dash.check_frames(st):
+            exp = ink_dash.expected_islands(st, L, f)
+            if f <= f0 or f >= f1:  # outside draw-on the reference is FIX1 itself
+                fx = ref['dashes_drawn_fix1'][0] if f <= f0 else ref['dashes_drawn_fix1'][-1]
+                assert exp == fx, ('mirror disagrees with FIX1', st['name'], f, exp, fx)
+            tab[f] = exp
+        out[st['name']] = tab
+    return out
+
+
+def dash_reference_islands(proof_path_entry, f):
+    """Islands the approved stroke shows at frame f inside draw-on: one tube per started dash of the new even sweep
+    (dashes_drawn_new, approved in U1-DASH-METHOD), i.e. ceil(drawn) — equal to FIX1 at both ends."""
+    f0, _ = proof_path_entry['drawon_frames']
+    x = proof_path_entry['dashes_drawn_new'][f - f0]
+    return int(math.ceil(x - 1e-9))
+
+
+# ------------------------------------------------------------------ every-frame GEN vs FIX1 compare (U1-COMPARE-FAILS)
+def dash_first_drawn(ds, proof):
+    """{stroke name: first frame its node group outputs geometry} (first frame with >= 1 island, pure mirror).
+    Before it the GN output is empty; from it on the depsgraph lists the stroke's evaluated MESH component as an
+    instance of the CURVE object (a curve object whose Geometry Nodes output a mesh), so an evaluated dump sees that
+    component appear exactly here (Alt 1 f664, Alt 2 f668 in the 01:30 session)."""
+    import ink_dash
+    out = {}
+    for i, st in enumerate(ds['strokes'], 1):
+        L = proof[str(i)]['L']
+        f0, f1 = st['reveal_keys'][0][0], st['reveal_keys'][1][0]
+        out[st['name']] = next((f for f in range(f0, f1 + 1) if ink_dash.expected_islands(st, L, f) > 0), None)
+    return out
+
+
+def pencil_tol_px(pencil_ref, f):
+    """Projected tolerance the reviewed U1-PENCIL-PATH method accepts at frame f (pencil-ref asserts, the same
+    numbers build_unit.verify_pencil asserts): drawing_px inside the drawing span, other_px elsewhere."""
+    A = pencil_ref['asserts']
+    return A['drawing_px'] if A['drawing_frames'][0] <= f <= A['drawing_frames'][1] else A['other_px']
+
+
+def pencil_points(M_tip, M_tilt, eraser_local_z):
+    """World points verify_pencil measures on the rigid pencil: the tip (rig root origin) and the eraser end
+    (tilt child local z). The pencil is a thin rigid body between them, so every point of it moves by at most the
+    larger of the two (rigid motion is affine along the segment)."""
+    import numpy as np
+    tip = np.asarray(M_tip)[:3, 3]
+    er = (np.vstack([np.asarray(M_tilt)[:3], [0, 0, 0, 1]]) @ np.array([0, 0, eraser_local_z, 1.0]))[:3]
+    return tip, er
