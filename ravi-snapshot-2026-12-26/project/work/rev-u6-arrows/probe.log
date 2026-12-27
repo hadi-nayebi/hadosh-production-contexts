@@ -1,0 +1,85 @@
+items 28 ids match pending order True
+verbatim tracks/runs bad []
+axis_dashes verbatim True 3
+hub_spans all local 1-2323 True
+materials {('Glass • object emission', 'Glass • object emission')}
+channels non-arrow rows before/after (sibling merges since) 665 1406
+static non-arrow rows before/after (sibling merges since) 1195 1960
+arrow colour rows 224 owners 56 rows/owner set {4}
+canoe Shaft | alpha start 1.000 end 0.011
+canoe Head | alpha start 1.000 end 0.011
+carrack Shaft | alpha start 1.000 end 0.011
+carrack Head | alpha start 1.000 end 0.011
+coracle Shaft | alpha start 1.000 end 0.011
+coracle Head | alpha start 1.000 end 0.011
+cutter Shaft | alpha start 1.000 end 0.011
+cutter Head | alpha start 1.000 end 0.011
+galleon Shaft | alpha start 1.000 end 0.011
+galleon Head | alpha start 1.000 end 0.011
+houseboat Shaft | alpha start 0.860 end 0.011
+houseboat Head | alpha start 0.860 end 0.011
+hovercraft Shaft | alpha start 1.000 end 0.011
+hovercraft Head | alpha start 1.000 end 0.011
+kayak Shaft | alpha start 1.000 end 0.011
+kayak Head | alpha start 1.000 end 0.011
+longship Shaft | alpha start 1.000 end 0.011
+longship Head | alpha start 1.000 end 0.011
+runabout Shaft | alpha start 1.000 end 0.011
+runabout Head | alpha start 1.000 end 0.011
+speedboat Shaft | alpha start 1.000 end 0.011
+speedboat Head | alpha start 1.000 end 0.011
+trireme Shaft | alpha start 1.000 end 0.011
+trireme Head | alpha start 1.000 end 0.011
+yacht Shaft | alpha start 1.000 end 0.011
+yacht Head | alpha start 1.000 end 0.011
+house 00 Shaft | alpha start 0.011 end 0.740
+house 00 Head | alpha start 0.011 end 0.740
+house 01 Shaft | alpha start 0.011 end 0.740
+house 01 Head | alpha start 0.011 end 0.740
+house 02 Shaft | alpha start 0.011 end 0.740
+house 02 Head | alpha start 0.011 end 0.740
+house 03 Shaft | alpha start 0.011 end 0.740
+house 03 Head | alpha start 0.011 end 0.740
+house 04 Shaft | alpha start 0.011 end 0.740
+house 04 Head | alpha start 0.011 end 0.740
+house 05 Shaft | alpha start 0.011 end 0.740
+house 05 Head | alpha start 0.011 end 0.740
+house 06 Shaft | alpha start 0.011 end 0.740
+house 06 Head | alpha start 0.011 end 0.740
+house 07 Shaft | alpha start 0.011 end 0.740
+house 07 Head | alpha start 0.011 end 0.740
+house 08 Shaft | alpha start 0.011 end 0.740
+house 08 Head | alpha start 0.011 end 0.740
+house 09 Shaft | alpha start 0.011 end 0.740
+house 09 Head | alpha start 0.011 end 0.740
+house 10 Shaft | alpha start 0.011 end 0.740
+house 10 Head | alpha start 0.011 end 0.740
+house 11 Shaft | alpha start 0.011 end 0.740
+house 11 Head | alpha start 0.011 end 0.740
+house mean Shaft | alpha start 0.029 end 1.000
+house mean Head | alpha start 0.029 end 1.000
+mean Shaft | alpha start 1.000 end 0.012
+mean Head | alpha start 1.000 end 0.012
+step original Shaft | alpha start 0.297 end 0.017
+step original Head | alpha start 0.297 end 0.017
+house max alpha pre-1892 0.0
+canoe depth 0.214 shaft_px 1.97 head_base_px 13.41 head_len_px 16.77 len 1.002
+carrack depth 0.212 shaft_px 3.98 head_base_px 27.09 head_len_px 33.87 len 0.997
+coracle depth 0.214 shaft_px 3.94 head_base_px 26.77 head_len_px 33.46 len 1.010
+cutter depth 0.194 shaft_px 2.79 head_base_px 19.00 head_len_px 23.76 len 1.039
+galleon depth 0.214 shaft_px 1.97 head_base_px 13.41 head_len_px 16.76 len 1.002
+houseboat depth 0.194 shaft_px 2.78 head_base_px 18.92 head_len_px 23.65 len 1.040
+hovercraft depth 0.188 shaft_px 4.52 head_base_px 30.76 head_len_px 38.45 len 1.040
+kayak depth 0.216 shaft_px 3.84 head_base_px 26.12 head_len_px 32.65 len 0.996
+longship depth 0.206 shaft_px 2.05 head_base_px 13.95 head_len_px 17.43 len 1.001
+runabout depth 0.199 shaft_px 4.44 head_base_px 30.20 head_len_px 37.76 len 1.033
+speedboat depth 0.167 shaft_px 4.90 head_base_px 33.29 head_len_px 41.61 len 1.044
+trireme depth 0.231 shaft_px 3.67 head_base_px 24.93 head_len_px 31.17 len 0.989
+yacht depth 0.188 shaft_px 4.64 head_base_px 31.52 head_len_px 39.40 len 1.036
+mean depth 0.196 shaft_px 1.25 head_base_px 8.51 head_len_px 10.64 len 1.021
+plant built-unplanned case-variant id ['Canoe: built but not planned']
+plant planned-but-made-None-value skipped: look_problems needs built shape
+plant plan arrows None raised TypeError 'NoneType' object is not iterable
+plant made list ['canoe: built but not planned']
+census plan-vs-spec id symmetric difference count_outside 0 []
+REV PROBE DONE

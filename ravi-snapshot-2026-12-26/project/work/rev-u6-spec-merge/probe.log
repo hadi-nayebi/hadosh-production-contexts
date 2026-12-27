@@ -1,0 +1,32 @@
+PASS byte-equal INDEX.json 
+PASS byte-equal assets.json 
+PASS byte-equal camera.json 
+PASS byte-equal layout.json 
+PASS byte-equal look.json 
+PASS byte-equal photo.json 
+PASS byte-equal render.json 
+PASS byte-equal sets.json 
+PASS byte-equal sound.json 
+PASS byte-equal u6-hide-render.json 
+PASS no proof/hub in spec 
+PASS GEN scope 1-2323 [{'chunk': 'U6-C1', 'frames': [1, 702]}, {'chunk': 'U6-C2', 'frames': [703, 1319]}, {'chunk': 'U6-C3', 'frames': [1320, 1835]}, {'chunk': 'U6-C4', 'frames': [1836, 2323]}]
+PASS layout 243 243
+intended=94 before=82 staged=20 staged_already=17 added=12 axis=63 dup=0
+PASS intended 94 = 82 + 3 staged-only + 9 rotation 
+PASS axis 63 subset of live 
+added_objects= [('Boatness', 'scale+color.alpha'), ('Common origin', 'rotation'), ('Destination', 'rotation'), ('Destination', 'scale+color.alpha'), ('Drum 1 engraved 02 width', 'rotation'), ('Drum 1 engraved 03 length', 'rotation'), ('House', 'rotation'), ('ID cutter', 'rotation'), ('ID houseboat', 'rotation'), ('Role cutter', 'rotation'), ('Role houseboat', 'rotation'), ('house fan/pins/mean', 'presence+color.alpha')]
+facing=9 rotation_entries=9 old_overlay=11 overlap=['ID cutter', 'ID houseboat', 'Role cutter', 'Role houseboat']
+engraved_old=['Follow cutter', 'Follow houseboat', 'Use 0', 'Use 1', 'Use 2', 'Use 3', 'Voyage'] new_only=['Common origin', 'Destination', 'Drum 1 engraved 02 width', 'Drum 1 engraved 03 length', 'House']
+PASS rotation set == facing set (9) 
+PASS rotation spans first_drawn..2323 
+PASS engraved_old rotation keyed in anim (7) [('Follow cutter', 10.4808), ('Follow houseboat', 16.6097), ('Use 0', 6.9967), ('Use 1', 6.9967), ('Use 2', 6.9967), ('Use 3', 6.9967), ('Voyage', 7.5562)]
+PASS facing 9 have no rotation anim (constraint supplies it) 
+PASS facing census label rot_change 0 
+PASS plant Follow cutter rotation-declared would fail set equality 
+census_outside_facing_rotation=0 unseen_plant=Follow cutter flagged_by_set_equality
+PASS camera rig verbatim vs pre-merge 
+font_rot_live_channels=156 differing=0
+PASS FONT-ROT 156 preserved keys<1319 
+anim_channels=1543 arrow_channels=137 arrow_static=87
+PASS arrow channels preserved 137/87 
+PROBE PASS

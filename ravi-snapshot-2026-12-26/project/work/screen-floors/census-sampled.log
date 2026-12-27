@@ -1,0 +1,45 @@
+queue-start 2026-12-26 01:48:37 UTC
+cpulock: normal waited 329.2s
+u3v6: reusing work/screen-floors/table-u3v6.json (96 elements)
+== u3v6: FAIL (96 elements, 50 excluded)
+  FAIL: 'Direction | head': head below 14.0 x 11.0 px: min length 0.006 px f169, min base 0.006 px f169; 1362 frames in 1362 spans, first [[1, 1], [4, 4], [7, 7]]
+  FAIL: 'B004 | A single idea': line below 1.50 px: min width 0.001 px f1; 1362 frames in 1362 spans, first [[1, 1], [4, 4], [7, 7]]
+  FAIL: 'B005 | Alternative 1.1': line below 1.50 px: min width 0.001 px f1; 1362 frames in 1362 spans, first [[1, 1], [4, 4], [7, 7]]
+  FAIL: 'B005 | Alternative 1.2': line below 1.50 px: min width 0.001 px f1; 1362 frames in 1362 spans, first [[1, 1], [4, 4], [7, 7]]
+  FAIL: 'B005 | Alternative 1.3': line below 1.50 px: min width 0.001 px f1; 1362 frames in 1362 spans, first [[1, 1], [4, 4], [7, 7]]
+  FAIL: 'B005 | Alternative 1.4': line below 1.50 px: min width 0.001 px f1; 1362 frames in 1362 spans, first [[1, 1], [4, 4], [7, 7]]
+  FAIL: 'B005 | Alternative 1.5': line below 1.50 px: min width 0.001 px f1; 1362 frames in 1362 spans, first [[1, 1], [4, 4], [7, 7]]
+  FAIL: 'B005 | Alternative 1.6': line below 1.50 px: min width 0.001 px f1; 1362 frames in 1362 spans, first [[1, 1], [4, 4], [7, 7]]
+  FAIL: 'B005 | Alternative 2.1': line below 1.50 px: min width 0.001 px f1; 1362 frames in 1362 spans, first [[1, 1], [4, 4], [7, 7]]
+  FAIL: 'B005 | Alternative 2.2': line below 1.50 px: min width 0.001 px f1; 1362 frames in 1362 spans, first [[1, 1], [4, 4], [7, 7]]
+  FAIL: 'B005 | Alternative 2.3': line below 1.50 px: min width 0.001 px f1; 1362 frames in 1362 spans, first [[1, 1], [4, 4], [7, 7]]
+  FAIL: 'B005 | Alternative 2.4': line below 1.50 px: min width 0.001 px f1; 1362 frames in 1362 spans, first [[1, 1], [4, 4], [7, 7]]
+  FAIL: 'B005 | Alternative 2.5': line below 1.50 px: min width 0.001 px f1; 1362 frames in 1362 spans, first [[1, 1], [4, 4], [7, 7]]
+  FAIL: 'B005 | Alternative 2.6': line below 1.50 px: min width 0.001 px f1; 1362 frames in 1362 spans, first [[1, 1], [4, 4], [7, 7]]
+  FAIL: 'B005 | Junction': line below 1.50 px: min width 0.001 px f1; 1362 frames in 1362 spans, first [[1, 1], [4, 4], [7, 7]]
+  FAIL: 'B016 | shaft': line below 1.50 px: min width 0.0 px f169; 1362 frames in 1362 spans, first [[1, 1], [4, 4], [7, 7]]
+  FAIL: 'B016 | shaft.001': line below 1.50 px: min width 0.0 px f169; 1362 frames in 1362 spans, first [[1, 1], [4, 4], [7, 7]]
+  FAIL: 'B016 | arrowhead': head below 14.0 x 11.0 px: min length 0.001 px f1, min base 0.0 px f169; 1362 frames in 1362 spans, first [[1, 1], [4, 4], [7, 7]]
+  FAIL: 'B016 | arrowhead.001': head below 14.0 x 11.0 px: min length 0.001 px f1, min base 0.0 px f169; 1362 frames in 1362 spans, first [[1, 1], [4, 4], [7, 7]]
+  FAIL: 'B016 | arrowhead.002': head below 14.0 x 11.0 px: min length 0.0 px f1, min base 0.0 px f169; 1362 frames in 1362 spans, first [[1, 1], [4, 4], [7, 7]]
+  FAIL: 'Leader | galleon': line below 1.50 px: min width 1.193 px f205; 1 frames in 1 spans, first [[205, 205]]
+  FAIL: 'Leader thread | carrack': line below 1.50 px: min width 1.238 px f2545; 1 frames in 1 spans, first [[2545, 2545]]
+  FAIL: 'B004 | A single idea#2': line below 1.50 px: min width 0.001 px f1; 1362 frames in 1362 spans, first [[1, 1], [4, 4], [7, 7]]
+  FAIL: 'B005 | Alternative 1.1#2': line below 1.50 px: min width 0.001 px f1; 1362 frames in 1362 spans, first [[1, 1], [4, 4], [7, 7]]
+  FAIL: 'B005 | Alternative 1.2#2': line below 1.50 px: min width 0.001 px f1; 1362 frames in 1362 spans, first [[1, 1], [4, 4], [7, 7]]
+  FAIL: 'B005 | Alternative 1.3#2': line below 1.50 px: min width 0.001 px f1; 1362 frames in 1362 spans, first [[1, 1], [4, 4], [7, 7]]
+  FAIL: 'B005 | Alternative 1.4#2': line below 1.50 px: min width 0.001 px f1; 1362 frames in 1362 spans, first [[1, 1], [4, 4], [7, 7]]
+  FAIL: 'B005 | Alternative 1.5#2': line below 1.50 px: min width 0.001 px f1; 1362 frames in 1362 spans, first [[1, 1], [4, 4], [7, 7]]
+  FAIL: 'B005 | Alternative 1.6#2': line below 1.50 px: min width 0.001 px f1; 1362 frames in 1362 spans, first [[1, 1], [4, 4], [7, 7]]
+  FAIL: 'B005 | Alternative 2.1#2': line below 1.50 px: min width 0.001 px f1; 1362 frames in 1362 spans, first [[1, 1], [4, 4], [7, 7]]
+  FAIL: 'B005 | Alternative 2.2#2': line below 1.50 px: min width 0.001 px f1; 1362 frames in 1362 spans, first [[1, 1], [4, 4], [7, 7]]
+  FAIL: 'B005 | Alternative 2.3#2': line below 1.50 px: min width 0.001 px f1; 1362 frames in 1362 spans, first [[1, 1], [4, 4], [7, 7]]
+  FAIL: 'B005 | Alternative 2.4#2': line below 1.50 px: min width 0.001 px f1; 1362 frames in 1362 spans, first [[1, 1], [4, 4], [7, 7]]
+  FAIL: 'B005 | Alternative 2.5#2': line below 1.50 px: min width 0.001 px f1; 1362 frames in 1362 spans, first [[1, 1], [4, 4], [7, 7]]
+  FAIL: 'B005 | Alternative 2.6#2': line below 1.50 px: min width 0.001 px f1; 1362 frames in 1362 spans, first [[1, 1], [4, 4], [7, 7]]
+  FAIL: 'B005 | Junction#2': line below 1.50 px: min width 0.001 px f1; 1362 frames in 1362 spans, first [[1, 1], [4, 4], [7, 7]]
+
+real	6m46.283s
+user	0m35.060s
+sys	0m15.419s
+end 2026-12-26 01:55:24 UTC

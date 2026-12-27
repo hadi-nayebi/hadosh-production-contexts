@@ -1,0 +1,31 @@
+census entries 94 gen_only 3 [('Axis dash | axis-0', [340, 699]), ('Axis dash | axis-1', [349, 699]), ('Axis dash | axis-2', [359, 699])]
+PASS census gen_only 3 Axis dash
+COMPARE FAIL frames 359 366 judged {'common': 0, 'removed_declared': 0, 'gen_only_declared': 3, 'grid_declared': 0, 'rotation_declared': 4} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+ FAIL gen-only-alpha Axis dash | axis-0 frames 8 359 - 366 worst -0.5
+ FAIL gen-only-alpha Axis dash | axis-1 frames 8 359 - 366 worst -0.5
+ FAIL gen-only-alpha Axis dash | axis-2 frames 8 359 - 366 worst -0.5
+PASS unseen alpha neg FAIL by name {'gen-only-alpha': 3}
+COMPARE FAIL frames 359 366 judged {'common': 0, 'removed_declared': 0, 'gen_only_declared': 3, 'grid_declared': 0, 'rotation_declared': 4} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+ FAIL non-finite-gen Axis dash | axis-0 frames 8 359 - 366 worst None
+ FAIL non-finite-gen Axis dash | axis-1 frames 8 359 - 366 worst None
+ FAIL non-finite-gen Axis dash | axis-2 frames 8 359 - 366 worst None
+ FAIL gen-only-alpha Axis dash | axis-0 frames 8 359 - 366 worst None
+ FAIL gen-only-alpha Axis dash | axis-1 frames 8 359 - 366 worst None
+ FAIL gen-only-alpha Axis dash | axis-2 frames 8 359 - 366 worst None
+PASS unseen alpha nan FAIL by name {'gen-only-alpha': 3, 'non-finite-gen': 3}
+COMPARE FAIL frames 359 366 judged {'common': 0, 'removed_declared': 0, 'gen_only_declared': 3, 'grid_declared': 0, 'rotation_declared': 4} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+ FAIL non-finite-gen Axis dash | axis-0 frames 8 359 - 366 worst None
+ FAIL non-finite-gen Axis dash | axis-1 frames 8 359 - 366 worst None
+ FAIL non-finite-gen Axis dash | axis-2 frames 8 359 - 366 worst None
+PASS unseen alpha inf FAIL by name {'non-finite-gen': 3}
+COMPARE FAIL frames 359 366 judged {'common': 0, 'removed_declared': 0, 'gen_only_declared': 3, 'grid_declared': 0, 'rotation_declared': 4} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+ FAIL gen-only-undrawn Axis dash | axis-0 frames 8 359 - 366 worst None
+ FAIL gen-only-undrawn Axis dash | axis-1 frames 8 359 - 366 worst None
+ FAIL gen-only-undrawn Axis dash | axis-2 frames 8 359 - 366 worst None
+PASS alpha-0 undrawn FAIL gen-only-undrawn only
+COMPARE FAIL frames 340 347 judged {'common': 0, 'removed_declared': 0, 'gen_only_declared': 1, 'grid_declared': 0, 'rotation_declared': 4} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+ FAIL gen-only-alpha Axis dash | axis-0 frames 8 340 - 347 worst 0.0
+ FAIL drawn-in-gen-not-in-ref Axis dash | axis-1 frames 8 340 - 347 worst None
+ FAIL drawn-in-gen-not-in-ref Axis dash | axis-2 frames 8 340 - 347 worst None
+PASS pre-span drawn alpha-0 not exempt
+PROBE PASS

@@ -1,0 +1,27 @@
+main problems: []
+join step 0.000376 local p999 0.072960 max 0.131443
+env u5 last 0.057280 u6 first 0.057280 step dB 0.000
+u5 next_unit_in_sample 8257864 u6 in 8257864 out 11974664
+bed 0.5s levels across join dB: [-47.0, -47.9, -45.9, -42.6, -41.2, -42.6, -45.6, -45.7, -45.3, -44.7, -41.4, -41.2, -42.5, -44.8, -45.6]
+drum flag: HADI SEES IN C2 DRAFT: drum pause cut 2.53 s -> 1.50 s ceiling per Dec 24 rule (Dec 23 package kept it)
+lengths frames: 2323 src 2346 env 3716800 env_src 3753600
+fade windows: [(2362240, 2363200), (2396800, 2397760), (3445440, 3446400), (3480000, 3480960)]
+kept samples changed: 3838 of 3604800
+fill after f53: rms -68.9 dB peak -57.3 dBFS
+fill after f296: rms -63.8 dB peak -52.0 dBFS
+fill after f502: rms -66.8 dB peak -50.1 dBFS
+fill after f1533: rms -62.1 dB peak -53.4 dBFS
+fill after f2192: rms -75.5 dB peak -63.1 dBFS
+bed vs run x env max LSB24: 0.9980467769491952
+mix-(voice+bed) max: 2.9802322387695312e-08
+peak mix dBFS: -1.8884972360325456
+plant bed splice 1f: CAUGHT ['bed != recording run x envelope, max 1111259.75 LSB24']
+plant restart xfade: CAUGHT ['bed != recording run x envelope, max 281131.76 LSB24']
+plant loud fill x100: CAUGHT ['fill after f53 loud rms -28.9 peak -17.3', 'interior silent runs 25 != 26: [(170, 197), (253, 261), (300, 320), (403, 450), (515, 535), (619, 661), (702, 746), (767, 788), (821, 844), (889, 922), (1021, 1061), (1096, 1123), (1183, 1215), (1313, 1347), (1370, 1414), (1478, 1498), (1502, 1513), (1557, 1603), (1696, 1731), (1807, 1843), (1906, 1932), (2005, 2049), (2085, 2112), (2155, 2175), (2185, 2229)]']
+plant voiced frame silenced: CAUGHT ['kept voice changed outside fades: 1600 samples first 160000']
+plant extra pause frame: CAUGHT ['length voice=3718400 bed=3716800 mix=3716800']
+plant stale in-point 1f early: CAUGHT ['bed != recording run x envelope, max 1016711.14 LSB24']
+plant effect in mix: CAUGHT ['mix != voice+bed max 0.1']
+plant effect in bed: CAUGHT ['bed != recording run x envelope, max 419430.40 LSB24']
+plant zero-pause fill replaced loud: CAUGHT ['fill after f1533 loud rms -40.0 peak -40.0', 'interior silent runs 25 != 26: [(48, 68), (170, 197), (253, 261), (300, 320), (403, 450), (515, 535), (619, 661), (702, 746), (767, 788), (821, 844), (889, 922), (1021, 1061), (1096, 1123), (1183, 1215), (1313, 1347), (1370, 1414), (1502, 1513), (1557, 1603), (1696, 1731), (1807, 1843), (1906, 1932), (2005, 2049), (2085, 2112), (2155, 2175), (2185, 2229)]']
+plant envelope restart dip: CAUGHT ['bed != recording run x envelope, max 70224.43 LSB24', 'envelope kept differs from watched by 0.0286398']

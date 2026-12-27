@@ -1,0 +1,8 @@
+PASS removed drawn object FAILs by name (removed_v6/must_not_draw_gen) 
+PASS removed drawn object FAILs by name (removed_v6) 
+PASS removed drawn object FAILs by name (must_not_draw_gen) 
+PASS removed absent object passes 
+PASS removed span outside dump passes 
+PASS unknown kind refused by name 
+PASS malformed span refused by name 
+ALL PASS

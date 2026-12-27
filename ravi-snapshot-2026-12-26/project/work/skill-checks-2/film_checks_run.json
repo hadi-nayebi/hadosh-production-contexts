@@ -1,0 +1,274 @@
+[
+ {
+  "name": "build-checks",
+  "cwd": "/home/hatch/workspace/projects/section-zero-blender",
+  "cmd": "/usr/bin/python3 kit/selftest_checks.py",
+  "rc": 0,
+  "sec": 9.5,
+  "tail": "n) :: {\"font_object\": \"B001 | LLM\", \"role\": \"assets\", \"libraries\": [\"assets\", \"desk_words\", \"dictionary\", \"sets\"], \"caught\": [\"FONT census size declared x layout +1e-5 (within COMP_TOL, control)\", \"FONT census size declared x layout +3e-5 (just over COMP_TOL)\", \"FON\nSELFTEST CHECKS PASS 30/30 9.2s \n"
+ },
+ {
+  "name": "builder-verify",
+  "cwd": "/home/hatch/workspace/projects/section-zero-blender",
+  "cmd": "/usr/bin/python3 kit/selftest_builder_verify.py",
+  "rc": 0,
+  "sec": 0.4,
+  "tail": "D look alpha component index 3 (Combine Color has no Alpha) \nok   KNOWN-BAD look duplicate component \nok   KNOWN-BAD look index disagrees with prop \nok   KNOWN-BAD look colour exposed as one scalar \nok   look scalar unprepared editable: Attribute+ADD(rest) built \nBUILDER VERIFY SELFTEST PASS 74/74 \n"
+ },
+ {
+  "name": "builder-dryrun",
+  "cwd": "/home/hatch/workspace/projects/section-zero-blender",
+  "cmd": "/usr/bin/python3 kit/dryrun_build.py --ci",
+  "rc": 0,
+  "sec": 74.4,
+  "tail": "hs dereferenced: 1912\n  census assets     unit2-build/assets/u2_props.blend objects=551 materials=225 collections=8\n  census dictionary kit/assets/dictionary.blend objects=40 materials=15 collections=1\n  census sets       kit/workshop_set.blend objects=639 materials=70 collections=11\nDRYRUN CI PASS\n"
+ },
+ {
+  "name": "builder-preflight",
+  "cwd": "/home/hatch/workspace/projects/section-zero-blender",
+  "cmd": "/usr/bin/python3 kit/preflight_build.py --ci",
+  "rc": 1,
+  "sec": 245.6,
+  "tail": " material_index assigned but unclassified: an enum attribute n\nPREFLIGHT SELFTEST FAIL (4 failures)\n/home/hatch/workspace/projects/section-zero-blender/kit/spec_eval.py:29: RuntimeWarning: invalid value encountered in divide\n  x = np.cross([0, 0, 1.0], z); x /= np.linalg.norm(x); y = np.cross(z, x)\n"
+ },
+ {
+  "name": "encode-splice",
+  "cwd": "/home/hatch/workspace/projects/section-zero-blender",
+  "cmd": "/usr/bin/python3 kit/selftest_encode_splice.py",
+  "rc": 0,
+  "sec": 22.7,
+  "tail": "ess (bias < 0.5 level) old (124.06649522569444, 130.6217730034722, 125.63907443576389) new (124.07766818576388, 130.6437868923611, 125.64279405381944) bias 0.02\nPASS brightness test bites (fast rounding shifts > 0.5) fast (123.60311957465278, 130.009296875, 124.95862196180556) bias 0.68\nRESULT PASS\n"
+ },
+ {
+  "name": "eval-state-plain",
+  "cwd": "/home/hatch/workspace/projects/section-zero-blender",
+  "cmd": "/usr/bin/python3 kit/selftest_eval_state_plain.py",
+  "rc": 0,
+  "sec": 0.1,
+  "tail": "stent_id change -> differs\nPASS custom props deterministic\nPASS view-layer prop value change -> hash differs\nPASS custom prop appearing -> hash differs\nPASS vector custom prop change -> hash differs\nPASS nested custom prop change -> hash differs\nPASS custom prop order alone -> same hash\nRESULT PASS\n"
+ },
+ {
+  "name": "grid-asset-pure",
+  "cwd": "/home/hatch/workspace/projects/section-zero-blender",
+  "cmd": "/usr/bin/python3 kit/selftest_grid_asset.py",
+  "rc": 0,
+  "sec": 1.7,
+  "tail": "l_vs_U4source_max_dt=1 f fails=0\n  width u4_suspended drawn px min 1.500 max 2.599 (floor 1.5)\n  width u5_local     drawn px min 1.500 max 2.599 (floor 1.5)\n  width u6_local_a   drawn px min 1.500 max 2.599 (floor 1.5)\n  width u6_local_b   drawn px min 1.500 max 2.599 (floor 1.5)\nSELFTEST PURE PASS\n"
+ },
+ {
+  "name": "overlap-stable",
+  "cwd": "/home/hatch/workspace/projects/section-zero-blender",
+  "cmd": "/usr/bin/python3 kit/selftest_overlap_stable.py",
+  "rc": 0,
+  "sec": 18.5,
+  "tail": ", worst [('Head | galleon', 895, 0.08)] -> kit rule now lengthens deep ramps\nPASS kit rule = Unit 6 v3 fix: same heads, same held factors (only deep ramps are longer) heads 24, max diff held 4.8e-07, depth 4.8e-07\nPASS kit rule applied to the unshrunk Unit 6 heads: no size step above 8% []\nALL PASS\n"
+ },
+ {
+  "name": "sparse-keys",
+  "cwd": "/home/hatch/workspace/projects/section-zero-blender",
+  "cmd": "/usr/bin/python3 kit/selftest_sparse_keys.py",
+  "rc": 0,
+  "sec": 2.9,
+  "tail": "e frame refused by name  ('key x not strictly increasing (duplicate or unsorted)', 'ink_dash reveal Stroke', 1, 1, 1)\nPASS ink_dash has no keyframe_insert call left\nPASS enumeration: 2866 spec key sets / 19674 keys all survive Blender storage (gap > 0.01, float32 distinct)\nSELFTEST SPARSE_KEYS PASS\n"
+ },
+ {
+  "name": "loudness",
+  "cwd": "/home/hatch/workspace/projects/section-zero-blender",
+  "cmd": "/home/hatch/workspace/tools/audioenv/bin/python3 kit/selftest_loudness.py",
+  "rc": 0,
+  "sec": 3.4,
+  "tail": "own-bad: 3 LU step not in shipped cut -> FAIL \nPASS 3 LU step with shipped cut at same step -> FLAG \nPASS 3 LU step, shipped has a different big step -> FAIL \nPASS no reference -> FAIL over limit \nPASS short-term series: S before join > S 3 s after by ~3 LU (-20.0, -23.0)\nSELFTEST loudness PASS 9/9\n"
+ },
+ {
+  "name": "audio",
+  "cwd": "/home/hatch/workspace/projects/section-zero-blender",
+  "cmd": "/home/hatch/workspace/tools/audioenv/bin/python3 kit/audio.py",
+  "rc": 0,
+  "sec": 1.0,
+  "tail": "eturns; short gap stays ducked (-24.84, -24.84)\nPASS author: seamless start carries previous level, 0.00 dB join step \nPASS author+pauses: length remapped, ducking moves with voice 200\nPASS author fade: exact silence on last sample, raised-cosine, pre-fade untouched (0.0, 0.5)\nAUDIO SELFTEST ALL OK\n"
+ },
+ {
+  "name": "fades",
+  "cwd": "/home/hatch/workspace/projects/section-zero-blender",
+  "cmd": "/usr/bin/python3 kit/selftest_fades.py",
+  "rc": 0,
+  "sec": 2.1,
+  "tail": " refused by name [\"fade eval F-1453: path 'auto' unresolved/invalid (resolve auto via group_path before verify)\"]\nPASS eval_problems known-bad: path bogus refused by name [\"fade eval F-1453: path 'sideways' unresolved/invalid (resolve auto via group_path before verify)\"]\nSELFTEST fades PASS 125/125\n"
+ },
+ {
+  "name": "leader-fade",
+  "cwd": "/home/hatch/workspace/projects/section-zero-blender",
+  "cmd": "/usr/bin/python3 kit/selftest_leader_fade.py",
+  "rc": 0,
+  "sec": 0.5,
+  "tail": "e solid branch) \nPASS new leader -> check_fades C1, C2, C3 PASS (and C4-C6) {}\nPASS OLD leader (colour alpha) FAILS check_fades (C2 curve not on sz_fade) ['C2', 'C6']\nPASS grow mode unchanged: z scale 1e-5 -> 0.5, hidden on the hold frame only \nPASS bad mode refused \nSELFTEST leader_fade PASS 10/10\n"
+ },
+ {
+  "name": "u2-check-fades",
+  "cwd": "/home/hatch/workspace/projects/section-zero-blender",
+  "cmd": "/usr/bin/python3 unit2-build/check_fades.py --selftest",
+  "rc": 0,
+  "sec": 1.6,
+  "tail": "thout its measured curve failed=['C2'] flags=1\nPASS known-bad C2: partial-amplitude measured fade refused failed=['C2'] flags=1\nPASS known-bad SPEC: two exits in a row on one control failed=['C1', 'SPEC'] flags=1\nPASS C7 does not flag layers well separated in depth 0\nSELFTEST check_fades PASS 20/20\n"
+ },
+ {
+  "name": "presence",
+  "cwd": "/home/hatch/workspace/projects/section-zero-blender",
+  "cmd": "/usr/bin/python3 kit/selftest_presence.py --old-dir kit/selftest_fixtures/pre-presence",
+  "rc": 0,
+  "sec": 0.4,
+  "tail": "licate or unsorted)', 'key_presence Dup', 1, 10, 10)\nPASS unsorted presence frames refused ('key x not strictly increasing (duplicate or unsorted)', 'key_presence Dup', 1, 20, 10)\nPASS known-bad: old exit_shrink is renderable at scale 0 (rule catches it) [214, 215, 216]\nSELFTEST presence PASS 18/18\n"
+ },
+ {
+  "name": "compare-gen",
+  "cwd": "/home/hatch/workspace/projects/section-zero-blender",
+  "cmd": "/usr/bin/python3 unit1-build/selftest_compare_gen.py /home/hatch/workspace/projects/section-zero-blender/work/ci-scratch/compare-14241",
+  "rc": 0,
+  "sec": 89.0,
+  "tail": "id) {\"U1-CARD-DASH\": 26, \"U1-ARC-SIGN\": 8, \"U1-PENCIL-PATH\": 5, \"U1-CAM-RIG\": 1}\nPASS NEG unreadable channel [{\"kind\": \"unreadable channel\", \"dump\": \"gen\", \"channel\": \"look|x\", \"why\": \"KeyError\"}]\nPASS NEG source changed during session [{\"kind\": \"source changed\", \"dump\": \"gen\"}]\nSELFTEST PASS 28/28\n"
+ },
+ {
+  "name": "set-expose-compare",
+  "cwd": "/home/hatch/workspace/projects/section-zero-blender",
+  "cmd": "/usr/bin/python3 unit1-build/test_set_expose_compare.py",
+  "rc": 0,
+  "sec": 1.0,
+  "tail": ", 'Dictionary | page edge 3', 'Dictionary | printed entry', 'Dictionary | printed line', 'Dictionary | rubric', 'Dictionary | warm paper']\"]\nattribute type not View Layer    FAIL(2) [\"attribute node CRT | Phosphor look|CRT | Phosphor|Glow|1|0 ['Expose | Glow | 1']\"]\nSET EXPOSE COMPARE SELFTEST PASS\n"
+ },
+ {
+  "name": "gate-motion-audit",
+  "cwd": "/home/hatch/workspace/projects/section-zero-blender/origin-grid/stability",
+  "cmd": "/usr/bin/python3 tests/test_motion_audit.py",
+  "rc": 0,
+  "sec": 27.2,
+  "tail": "ank reason ('FAIL', 'FAIL', ['G0'])\n  WR10 world waiver, written reason ('PASS', 'PASS', [])\n  WR11 world w4 waiver, blank reason ('FAIL', 'FAIL', ['G0', 'W4'])\n  WR12 CLI --waiver blank vs written ('PASS', 'PASS', [])\n  GATE-READER-HIDE keyed hide per frame ('PASS', 'PASS', [])\nALL STUB TESTS PASS\n"
+ },
+ {
+  "name": "u2-export-fades",
+  "cwd": "/home/hatch/workspace/projects/section-zero-blender",
+  "cmd": "/usr/bin/python3 unit2-build/export_fades_input.py --selftest",
+  "rc": 0,
+  "sec": 6.1,
+  "tail": " 0.8438, 0.8617), (126, 0.784, 0.8026)]']\nPASS Unit 1 reference dumps: 0 fades, empty groups, check_fades PASS (view layer cli-asserted: old dump) ({'active enter with grow_overlap': 0}, {}, ['view layers asserted on the command line, not read from the dump'])\nSELFTEST export_fades_input PASS 16/16\n"
+ },
+ {
+  "name": "u2-check-dump",
+  "cwd": "/home/hatch/workspace/projects/section-zero-blender",
+  "cmd": "/usr/bin/python3 unit2-build/check_dump.py --selftest",
+  "rc": 0,
+  "sec": 0.5,
+  "tail": " Clear copies [\"excluded object is not a Clear copy by name: 'Shadow plate | Widget'\"]\nPASS acceptance JSON names Fac intervals as out-of-dump boundary \nPASS acceptance JSON lists all 10 unproven items \nPASS known-bad fails: acceptance JSON missing the Fac-link item 9\nCHECK_DUMP SELFTEST PASS 59/59\n"
+ },
+ {
+  "name": "u2-look-auto",
+  "cwd": "/home/hatch/workspace/projects/section-zero-blender",
+  "cmd": "/usr/bin/python3 unit2-build/test_look_auto.py",
+  "rc": 0,
+  "sec": 0.1,
+  "tail": "uts[21].default_value|0', 'look|mat|Col|nodes[\"E\"].inputs[0].default_value|1']\n{'look|mat|Clear plate|nodes[\"M\"].inputs[0].default_value|0': 2.5, 'look|mat|Clear plate|nodes[\"P\"].inputs[21].default_value|0': 5.0, 'look|mat|Col|nodes[\"E\"].inputs[0].default_value|1': 2.0}\nLOOK AUTO FAKE TEST PASS 4/4\n"
+ },
+ {
+  "name": "u2-set-link",
+  "cwd": "/home/hatch/workspace/projects/section-zero-blender",
+  "cmd": "/usr/bin/python3 unit2-build/check_set_link.py --selftest",
+  "rc": 0,
+  "sec": 0.1,
+  "tail": "check_set_link selftest PASS (reference + 6 known-bad + 113 collection x mover-entry shapes vs build model, 17 passing)\nSET LINK SPEC PASS\n"
+ },
+ {
+  "name": "u2-preview",
+  "cwd": "/home/hatch/workspace/projects/section-zero-blender",
+  "cmd": "/usr/bin/python3 unit2-build/preview/selftest_preview.py",
+  "rc": 0,
+  "sec": 14.7,
+  "tail": " reviewer probe: after_pass copies dst 3 once its src renders\nPASS CLI ready runs after_pass: copied 1, preview ready ({'quarantined': [], 'copied': 1, 'ready': True, 'missing_or_damaged_odd': 0, 'first': [], 'final_ready': False, 'final_missing': 3, 'damaged': {}})\nPREVIEW SELFTEST PASS 0 failures\n"
+ },
+ {
+  "name": "u2-cam-rig",
+  "cwd": "/home/hatch/workspace/projects/section-zero-blender",
+  "cmd": "/usr/bin/python3 unit2-build/check_cam_rig.py --selftest",
+  "rc": 0,
+  "sec": 3.6,
+  "tail": ".93), ('no aim remap', 12.846), ('track to pole non-finite f59', inf), ('end shifted 0.02', 3.148)]\n/home/hatch/workspace/projects/section-zero-blender/kit/spec_eval.py:29: RuntimeWarning: invalid value encountered in divide\n  x = np.cross([0, 0, 1.0], z); x /= np.linalg.norm(x); y = np.cross(z, x)\n"
+ },
+ {
+  "name": "arrow-logic",
+  "cwd": "/home/hatch/workspace/projects/section-zero-blender",
+  "cmd": "/usr/bin/python3 kit/test_arrow_logic.py",
+  "rc": 1,
+  "sec": 215.0,
+  "tail": "alue': 7, 'matrix_improper': 7, 'tolerance_perturbation': 8, 'wrong_container': 7, 'extent_vs_origin': 7}\nFAIL 1 of 807\n  - K6 live skeleton arrows.json refused by name until fill: ['B023 EARLIER: arrow_seat record shaft_d differs from the spec entry (0.014 vs spec 0.018; spec is the only source)']\n"
+ },
+ {
+  "name": "arrow-layer",
+  "cwd": "/home/hatch/workspace/projects/section-zero-blender",
+  "cmd": "/usr/bin/python3 kit/test_arrow_layer.py",
+  "rc": 0,
+  "sec": 0.9,
+  "tail": "ith arrows re-seated and NO spec-hub-fill.json -> refused by name \nPASS KB arrows declared, fill absent (unshifted) -> still refused \nPASS KB same shift WITH the fill -> refused (grid not at the reviewed hub) \nPASS no arrows.json and no fill (Unit 1/2 shape) -> no-op \nARROW LAYER TESTS PASS 144/144\n"
+ },
+ {
+  "name": "draft-selftest",
+  "cwd": "/home/hatch/workspace/projects/section-zero-blender",
+  "cmd": "/usr/bin/python3 draft/selftest_draft.py",
+  "rc": 0,
+  "sec": 59.3,
+  "tail": "61940fcf357ece11\", \"seconds\": 0.0}\nPASS assemble passes: written under a temp name, renamed, report carries out_sha256 of the final MP4\nPASS assemble --unit '../x': refused by name rule\nPASS assemble --unit 'U3': refused by name rule\nPASS assemble --unit '-u': refused by name rule\nALL PASS: 548/548\n"
+ },
+ {
+  "name": "ci-tiers",
+  "cwd": "/home/hatch/workspace/projects/section-zero-blender",
+  "cmd": "/usr/bin/python3 kit/test_ci_tiers.py",
+  "rc": 1,
+  "sec": 12.9,
+  "tail": "efuse\nPASS T6 report-only run keeps film record\nPASS T6 a run with film checks replaces the record\nPASS T7 discovery problem refuses\nPASS T8 CI-TIERS.md table equals TIERS (61 rows)\nFAILED 1: T12 live discovery clean: ['test file not in CHECKS or EXCLUDED: ops/skills-audit/round2/test_table_r2.py']\n"
+ },
+ {
+  "name": "ci-snapshot",
+  "cwd": "/home/hatch/workspace/projects/section-zero-blender",
+  "cmd": "/usr/bin/python3 kit/test_ci_snapshot.py",
+  "rc": 0,
+  "sec": 39.4,
+  "tail": "': [3]})\nPASS S2.5b docstring-only mention not refused\nPASS S2.5c unparseable closure file refused (line 0)\nPASS S2.5d real film tier: no closure file names the live tree by absolute path\nPASS M1 mutant remap-disabled caught by case A\nPASS M2 mutant cleanup-disabled caught by case D1 check\nALL PASS\n"
+ },
+ {
+  "name": "cpu-lock",
+  "cwd": "/home/hatch/workspace/projects/section-zero-blender",
+  "cmd": "/usr/bin/python3 kit/test_cpulock.py",
+  "rc": 0,
+  "sec": 32.5,
+  "tail": "e queued wrapper normals (order ['C', 'n', 'n'])\nPASS ci.py acquires via cpulock.acquire(critical=True) x2, no LOCK_NB poller call\nPASS ci.run_one serial x3 under a raw-flock stream: all run (queue [0.4, 0.5, 0.5])\ncpulock: 37 passed, 0 failed\ncpulock: normal waited 1.0s\ncpulock: normal waited 1.1s\n"
+ },
+ {
+  "name": "ci-render-detect",
+  "cwd": "/home/hatch/workspace/projects/section-zero-blender",
+  "cmd": "/usr/bin/python3 kit/test_ci_render_detect.py",
+  "rc": 0,
+  "sec": 18.2,
+  "tail": " - cpu.lock held once for the run (waited 1.0s behind 21871 python3.12)\nPASS lock held past budget: every check FAIL rc125 named, none run\nPASS fails fast after one budget: queue 1.00s wall 1.01s\nPASS the holder pid is named (['21871 python3.12'])\nci render-detect + serial lock: 81 passed, 0 failed\n"
+ },
+ {
+  "name": "chunk-scope",
+  "cwd": "/home/hatch/workspace/projects/section-zero-blender",
+  "cmd": "/usr/bin/python3 kit/test_chunk_scope.py",
+  "rc": 0,
+  "sec": 8.5,
+  "tail": "ite-over-source\nPASS cs-post-build-unread\nPASS cs-u3-fixture-is-the-dump\nPASS cs-u3-c1-skips-12-map-arrows\nPASS cs-u3-c1-keeps-galleon-leader-history-hub\nPASS cs-u3-c1-walk-empty\nPASS cs-u3-c1-planted-galleon-dropped-declared\nPASS cs-u2-noop\nPASS cs-u2-label-derived\nTEST chunk_scope PASS (0 failed)\n"
+ },
+ {
+  "name": "selftest-info",
+  "cwd": "/home/hatch/workspace/projects/section-zero-blender",
+  "cmd": "/usr/bin/python3 kit/test_selftest_info.py",
+  "rc": 1,
+  "sec": 107.2,
+  "tail": " vs reference', 'owner resolution']\nPASS 6 KNOWN-BAD reproduced: build_unit with the old verdict assert refuses before the factory reset\nPASS 7 no assert on the selftest verdict left in build_unit.py\nPASS 7 no skip flag: argv never consulted for a selftest/check switch\nSELFTEST-INFO PROOF FAIL 7/13\n"
+ },
+ {
+  "name": "spec-eval-delta",
+  "cwd": "/home/hatch/workspace/projects/section-zero-blender",
+  "cmd": "/usr/bin/python3 kit/test_spec_eval_delta.py",
+  "rc": 0,
+  "sec": 0.6,
+  "tail": ".0e+00\nok   known-bad: rmat*dmat order differs \nok   static delta_scale value applied \nok   parent delta scale moves child \nok   delta rot on ZYX refuses \nok   delta loc on ZYX (no delta rot) composes \nok   U3 speedboat card == v6 f1 1.08e-07\nok   known-bad: delta dropped -> off 0.0325\n10/10 passed\n"
+ }
+]

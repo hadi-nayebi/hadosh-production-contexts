@@ -1,0 +1,32 @@
+census entries 82 {'removed_v6/must_not_draw_gen': 69, 'intended': 9, 'must_not_draw_gen': 1, 'gen_only': 3}
+census channels {'presence': 72, 'presence/orientation': 1, 'scale+color.alpha': 3, 'presence+color.alpha': 1, 'timing': 4, 'matrix': 1}
+COMPARE PASS frames 359 366 judged {'common': 0, 'removed_declared': 0, 'gen_only_declared': 3, 'grid_declared': 0, 'rotation_declared': 0} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+alpha0-dash rc 0 {} 
+COMPARE FAIL frames 359 366 judged {'common': 0, 'removed_declared': 0, 'gen_only_declared': 3, 'grid_declared': 0, 'rotation_declared': 0} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+ FAIL gen-only-not-rendered Axis dash | axis-0 frames 8 359 - 366 worst None
+ FAIL gen-only-not-rendered Axis dash | axis-1 frames 8 359 - 366 worst None
+ FAIL gen-only-not-rendered Axis dash | axis-2 frames 8 359 - 366 worst None
+empty-type rc 1 {'gen-only-not-rendered': 3} 
+COMPARE FAIL input-malformed: intended-differences kind not in vocabulary (exact match, no substring): {'object': 'Axis dash | axis-0', 'channel': 'presence', 'span_gen': [340, 699], 'kind': 'GEN_ONLY', 'reason': 'MF13 GN screen-dash line replacing 20 baked Axis 0 pieces; dash count changes as camera nears (MF9 rig), alpha/colour/endpoints from dump'}
+kind-uppercase rc 2 None intended-differences kind not in vocabulary (exact match, no substring): {'objec
+COMPARE FAIL frames 332 339 judged {'common': 0, 'removed_declared': 0, 'gen_only_declared': 0, 'grid_declared': 0, 'rotation_declared': 0} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+ FAIL drawn-in-gen-not-in-ref Axis dash | axis-0 frames 8 332 - 339 worst None
+ FAIL drawn-in-gen-not-in-ref Axis dash | axis-1 frames 8 332 - 339 worst None
+ FAIL drawn-in-gen-not-in-ref Axis dash | axis-2 frames 8 332 - 339 worst None
+dash-before-span rc 1 {'drawn-in-gen-not-in-ref': 3} 
+COMPARE FAIL frames 359 366 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 3, 'grid_declared': 0, 'rotation_declared': 0} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+ FAIL presence-mismatch Axis dash | axis-0 frames 8 359 - 366 worst None
+ref-draws-dash rc 1 {'presence-mismatch': 1} 
+COMPARE PASS frames 82 89 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 0, 'grid_declared': 0, 'rotation_declared': 2} worst_mw 2.36e-08 worst_col 0 cam 1.093504433669068e-07
+rot-roll80 rc 0 {} 
+COMPARE FAIL frames 82 89 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 0, 'grid_declared': 0, 'rotation_declared': 2} worst_mw 0.118 worst_col 0 cam 1.093504433669068e-07
+ FAIL rotation-gram ID cutter frames 8 82 - 89 worst 0.4472135951892585
+ FAIL matrix ID cutter frames 8 82 - 89 worst 0.11803402253830786
+rot-shear rc 1 {'matrix': 1, 'rotation-gram': 1} 
+COMPARE FAIL frames 82 89 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 0, 'grid_declared': 0, 'rotation_declared': 2} worst_mw 2.36e-08 worst_col 0 cam 1.093504433669068e-07
+ FAIL rotation-roll-vs-camera ID cutter frames 8 82 - 89 worst None
+rot-reflect-x rc 1 {'rotation-roll-vs-camera': 1} 
+COMPARE FAIL frames 82 89 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 0, 'grid_declared': 0, 'rotation_declared': 2} worst_mw 2.36e-08 worst_col 1 cam 1.093504433669068e-07
+ FAIL colour ID cutter frames 8 82 - 89 worst 1.0
+rot-colour rc 1 {'colour': 1} 
+PROBE DONE

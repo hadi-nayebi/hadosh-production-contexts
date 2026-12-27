@@ -1,0 +1,3 @@
+/home/hatch/workspace/projects/section-zero-blender/kit/spec_eval.py:29: RuntimeWarning: invalid value encountered in divide
+  x = np.cross([0, 0, 1.0], z); x /= np.linalg.norm(x); y = np.cross(z, x)
+CAM RIG PASS worst 0.0076 px at f58, 1220 points, frames 1-2748, tol 0.05; known-bads [('straight rails', 16.93), ('no aim remap', 12.846), ('track to pole non-finite f59', inf), ('end shifted 0.02', 3.148)]

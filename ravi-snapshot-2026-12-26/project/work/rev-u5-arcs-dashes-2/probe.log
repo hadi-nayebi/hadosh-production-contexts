@@ -1,0 +1,145 @@
+census boats from live arrows.json arcs: 13 ['canoe', 'carrack', 'coracle', 'cutter', 'galleon', 'houseboat', 'hovercraft', 'kayak', 'longship', 'runabout', 'speedboat', 'trireme', 'yacht']
+PASS 13 boats
+PASS arcs ids == arc ids
+PASS dashes ids == arc ids
+PASS glow_runs ids == arc ids
+PASS Arc | canoe excluded
+PASS Dash | canoe excluded
+PASS Glow run | canoe line
+PASS Arc | carrack excluded
+PASS Dash | carrack excluded
+PASS Glow run | carrack line
+PASS Arc | coracle excluded
+PASS Dash | coracle excluded
+PASS Glow run | coracle line
+PASS Arc | cutter excluded
+PASS Dash | cutter excluded
+PASS Glow run | cutter line
+PASS Arc | galleon excluded
+PASS Dash | galleon excluded
+PASS Glow run | galleon line
+PASS Arc | houseboat excluded
+PASS Dash | houseboat excluded
+PASS Glow run | houseboat line
+PASS Arc | hovercraft excluded
+PASS Dash | hovercraft excluded
+PASS Glow run | hovercraft line
+PASS Arc | kayak excluded
+PASS Dash | kayak excluded
+PASS Glow run | kayak line
+PASS Arc | longship excluded
+PASS Dash | longship excluded
+PASS Glow run | longship line
+PASS Arc | runabout excluded
+PASS Dash | runabout excluded
+PASS Glow run | runabout line
+PASS Arc | speedboat excluded
+PASS Dash | speedboat excluded
+PASS Glow run | speedboat line
+PASS Arc | trireme excluded
+PASS Dash | trireme excluded
+PASS Glow run | trireme line
+PASS Arc | yacht excluded
+PASS Dash | yacht excluded
+PASS Glow run | yacht line
+PASS Common run line
+PASS Mean shaft line
+PASS Mean shaft edge line
+PASS Mean head head
+census landed ids: ['landed-size-plus', 'landed-size-minus', 'landed-history-plus', 'landed-history-minus', 'landed-speed-plus', 'landed-speed-minus']
+PASS Axis dash | landed-size-plus excluded
+PASS Axis dash | landed-size-minus excluded
+PASS Axis dash | landed-history-plus excluded
+PASS Axis dash | landed-history-minus excluded
+PASS Axis dash | landed-speed-plus excluded
+PASS Axis dash | landed-speed-minus excluded
+scope judged 16 excluded 32
+PASS scope no refusal, judged=16 (13 glow+common+mean shaft+mean head)
+PASS scope excluded=32 (13 arc+13 dash+6 landed)
+unseen plant 'Glow run | Canoe' classify -> None scan=True
+PASS unseen 'Glow run | Canoe' not silently judged/excluded
+unseen plant 'Glow run | canoe.001' classify -> None scan=True
+PASS unseen 'Glow run | canoe.001' not silently judged/excluded
+unseen plant 'Arc | canoe 32' classify -> None scan=True
+PASS unseen 'Arc | canoe 32' not silently judged/excluded
+unseen plant 'Dash | canoe-2' classify -> None scan=True
+PASS unseen 'Dash | canoe-2' not silently judged/excluded
+unseen plant 'Mean • head edge' classify -> None scan=True
+PASS unseen 'Mean • head edge' not silently judged/excluded
+unseen plant 'Common_run' classify -> None scan=False
+PASS unseen 'Common_run' not silently judged/excluded
+unseen plant 'Arc|canoe' classify -> None scan=False
+PASS unseen 'Arc|canoe' not silently judged/excluded
+unseen plant 'Glow run | houseboat2' classify -> None scan=True
+PASS unseen 'Glow run | houseboat2' not silently judged/excluded
+unseen plant 'Dash | speed boat' classify -> None scan=True
+PASS unseen 'Dash | speed boat' not silently judged/excluded
+PASS scope refuses 'Glow run | Canoe' by name
+PASS scope refuses 'Glow run | canoe.001' by name
+PASS scope refuses 'Arc | canoe 32' by name
+PASS scope refuses 'Dash | canoe-2' by name
+PASS scope refuses 'Mean • head edge' by name
+note: 'Common_run' misses SCAN (only CURVE type would candidate it)
+note: 'Arc|canoe' misses SCAN (only CURVE type would candidate it)
+PASS scope refuses 'Glow run | houseboat2' by name
+PASS scope refuses 'Dash | speed boat' by name
+PASS scope refuses CURVE Common_run by name
+entries 76
+kinds {'removed_v6/must_not_draw_gen', 'gen_only'}
+PASS every kind named in compare_u6 source
+PASS no inert kind (intended absent)
+PASS all spans within 1..3380, lo<=hi
+gen_only objects 32 removed entries 44 removed objects 30
+PASS gen_only 32 objects
+PASS gen_only Arc | canoe span == drawn_runs
+PASS gen_only Arc | carrack span == drawn_runs
+PASS gen_only Arc | coracle span == drawn_runs
+PASS gen_only Arc | cutter span == drawn_runs
+PASS gen_only Arc | galleon span == drawn_runs
+PASS gen_only Arc | houseboat span == drawn_runs
+PASS gen_only Arc | hovercraft span == drawn_runs
+PASS gen_only Arc | kayak span == drawn_runs
+PASS gen_only Arc | longship span == drawn_runs
+PASS gen_only Arc | runabout span == drawn_runs
+PASS gen_only Arc | speedboat span == drawn_runs
+PASS gen_only Arc | trireme span == drawn_runs
+PASS gen_only Arc | yacht span == drawn_runs
+PASS gen_only Dash | canoe span == drawn_runs
+PASS gen_only Dash | carrack span == drawn_runs
+PASS gen_only Dash | coracle span == drawn_runs
+PASS gen_only Dash | cutter span == drawn_runs
+PASS gen_only Dash | galleon span == drawn_runs
+PASS gen_only Dash | houseboat span == drawn_runs
+PASS gen_only Dash | hovercraft span == drawn_runs
+PASS gen_only Dash | kayak span == drawn_runs
+PASS gen_only Dash | longship span == drawn_runs
+PASS gen_only Dash | runabout span == drawn_runs
+PASS gen_only Dash | speedboat span == drawn_runs
+PASS gen_only Dash | trireme span == drawn_runs
+PASS gen_only Dash | yacht span == drawn_runs
+PASS gen_only Axis dash | landed-size-plus span == drawn_runs
+PASS gen_only Axis dash | landed-size-minus span == drawn_runs
+PASS gen_only Axis dash | landed-history-plus span == drawn_runs
+PASS gen_only Axis dash | landed-history-minus span == drawn_runs
+PASS gen_only Axis dash | landed-speed-plus span == drawn_runs
+PASS gen_only Axis dash | landed-speed-minus span == drawn_runs
+PASS removed Arc | canoe 32 declared once, span=arc span
+PASS removed Arc | carrack 32 declared once, span=arc span
+PASS removed Arc | coracle 32 declared once, span=arc span
+PASS removed Arc | cutter 32 declared once, span=arc span
+PASS removed Arc | galleon 32 declared once, span=arc span
+PASS removed Arc | houseboat 32 declared once, span=arc span
+PASS removed Arc | hovercraft 32 declared once, span=arc span
+PASS removed Arc | kayak 32 declared once, span=arc span
+PASS removed Arc | longship 32 declared once, span=arc span
+PASS removed Arc | runabout 32 declared once, span=arc span
+PASS removed Arc | speedboat 32 declared once, span=arc span
+PASS removed Arc | trireme 32 declared once, span=arc span
+PASS removed Arc | yacht 32 declared once, span=arc span
+alpha min over gen_only spans 0.0015
+PASS alpha > 0 on every gen_only span frame
+PASS dash width_px all 2
+common spec: {'from_hub': 'Hub | distant', 'to_hub': 'Hub | local', 'radius': 0.0007631, 'material': 'Glass • object emission', 'grow_keys': [[1816, 0.0], [1820, 0.094381], [1824, 0.290154], [1828, 0.533599], [1832, 0.769547], [1836, 0.942486], [1840, 1.0]], 'color_keys': [[1814, [0.947394729, 0.590967774, 0.191554457, 1.0]], [2155, [0.947394729, 0.590967774, 0.191554457, 1.0]]], 'drawn_runs': [[1814, 2155]]}
+PASS extractor binds 0.0015 alpha lift
+PASS extractor binds common radius 0.0007631
+PROBE PASS

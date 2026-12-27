@@ -1,0 +1,22 @@
+cpulock: normal waited 239.5s
+-- C1 on v6 dump, range 1-842
+== screen-floors gate-v6-0001-0842: PASS every frame (96 heads/lines in table, 7 judged on at least one frame, 50 candidates excluded with reason)
+rc=0
+-- whole v6
+== screen-floors gate-v6: PASS every frame (96 heads/lines in table, 42 judged on at least one frame, 50 candidates excluded with reason)
+rc=0
+-- approved U2 GEN whole
+== screen-floors gate-gen: PASS every frame (28 heads/lines in table, 28 judged on at least one frame, 31 candidates excluded with reason)
+rc=0
+-- no blend
+screen-floors gate: cannot judge: no --blend given
+rc=2
+-- missing dump dir
+screen-floors gate: cannot judge: /nonexistent does not exist
+rc=2
+-- --sample refused
+screen-floors gate: cannot judge: gate judges every frame; --sample is information-only census
+rc=2
+-- range past dump
+screen-floors gate: cannot judge: frame_range [4000, 5000] outside the dump's frames 1-4084
+rc=2

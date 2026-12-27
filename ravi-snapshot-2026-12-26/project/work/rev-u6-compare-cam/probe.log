@@ -1,0 +1,26 @@
+COMPARE PASS frames 1 8 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 0, 'grid_declared': 0} worst_mw 0 worst_col 0 cam 8.996174921671596e-05
+PROBE inside-tol-9e-5 rc 0 None
+COMPARE FAIL frames 1 8 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 0, 'grid_declared': 0} worst_mw 0 worst_col 0 cam 0.00010998890986124721
+ FAIL camera-not-on-mf9-intended-path Camera • continuous frames 8 1 - 8 worst 0.00010998890986124721
+PROBE outside-tol-1.1e-4 rc 1 {'camera-not-on-mf9-intended-path': 1}
+COMPARE FAIL frames 1 8 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 0, 'grid_declared': 0} worst_mw 0 worst_col 0 cam inf
+ FAIL camera-not-on-mf9-intended-path Camera • continuous frames 1 3 - 3 worst inf
+PROBE inf-camera rc 1 {'camera-not-on-mf9-intended-path': 1}
+COMPARE FAIL frames 1 8 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 0, 'grid_declared': 0} worst_mw 0 worst_col 0 cam 1.9586335509859654
+ FAIL camera-not-on-mf9-intended-path Camera • continuous frames 8 1 - 8 worst 1.9586335509859654
+PROBE mirrored-camera rc 1 {'camera-not-on-mf9-intended-path': 1}
+COMPARE FAIL frames 1 8 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 0, 'grid_declared': 0} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+ FAIL camera-mf9-undeclared Camera • continuous frames 8 1 - 8 worst None
+PROBE decl-kind-trailing-space rc 1 {'camera-mf9-undeclared': 1}
+COMPARE FAIL frames 1 8 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 0, 'grid_declared': 0} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+ FAIL camera-mf9-undeclared Camera • continuous frames 8 1 - 8 worst None
+PROBE decl-partial-span rc 1 {'camera-mf9-undeclared': 1}
+COMPARE FAIL frames 1 8 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 0, 'grid_declared': 0} worst_mw 0 worst_col 0 cam 0.3542924805603012
+ FAIL camera-not-on-mf9-intended-path Camera • continuous frames 8 1 - 8 worst 0.3542924805603012
+PROBE camera-exempt-entry-refpath rc 1 {'camera-not-on-mf9-intended-path': 1}
+COMPARE FAIL input-malformed: camera.json rig.mf9.orbit_deg not a nonzero finite number (MF9 not applied in spec): 0
+PROBE mf9-orbit-deg-0 rc 2 camera.json rig.mf9.orbit_deg not a nonzero finite number (MF9 not applied in spec): 0
+COMPARE FAIL input-malformed: camera.json rig.mf9.orbit_deg not a nonzero finite number (MF9 not applied in spec): nan
+PROBE mf9-orbit-deg-nan rc 2 camera.json rig.mf9.orbit_deg not a nonzero finite number (MF9 not applied in spec): nan
+CENSUS camera entries 1 outside exact kind=intended/channel=matrix 0 total entries 82
+REV-U6-COMPARE-CAM probes PASS 9

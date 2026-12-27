@@ -1,0 +1,41 @@
+u4 source 3 judged 3 named_unjudged 0 difference 0
+u4 kinds {'screen': 1, 'window_manager': 1, 'workspace': 1}
+u4 verdicts {'UNRECORDED': 3}
+top_level_keys 16 counts_keys 13
+families_in_top_level 0 families_in_counts 0
+workspaces_recorded 0 screens_recorded 0 window_managers_recorded 0
+synonym dump-v3.json workspace 1
+synonym dump-v3.json screen 4
+synonym dump-v3.json workspaces 0
+synonym dump-v3.json screens 0
+synonym dump-v3.json window_manager 0
+synonym dump-v3.json use_pin_scene 0
+synonym geom-v3.json workspace 1
+synonym geom-v3.json screen 3
+synonym geom-v3.json workspaces 0
+synonym geom-v3.json screens 0
+synonym geom-v3.json window_manager 0
+synonym geom-v3.json use_pin_scene 0
+synonym sdna-v3.json workspace 1
+synonym sdna-v3.json screen 4
+synonym sdna-v3.json workspaces 0
+synonym sdna-v3.json screens 0
+synonym sdna-v3.json window_manager 0
+synonym sdna-v3.json use_pin_scene 0
+synonym extras-v3.json workspace 1
+synonym extras-v3.json screen 0
+synonym extras-v3.json workspaces 0
+synonym extras-v3.json screens 0
+synonym extras-v3.json window_manager 0
+synonym extras-v3.json use_pin_scene 0
+field_synonyms claimed_filepath_and_crt_name count_outside 0
+extractor_reads workspace 0
+extractor_reads screen 1
+extractor_reads window_manager 0
+extractor_reads bpy.data.workspaces 0
+extractor_reads bpy.data.screens 0
+families_csv_rows 3
+reference_u3 source 3 judged 3 named_unjudged 0 difference 0
+reference_u3 kinds {'screen': 1, 'window_manager': 1, 'workspace': 1}
+reference_u3 verdicts {'UNRECORDED': 3}
+reference_u3_top_level_keys 16 families_in_top_level 0

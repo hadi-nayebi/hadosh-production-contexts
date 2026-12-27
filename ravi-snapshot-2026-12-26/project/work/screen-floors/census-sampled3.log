@@ -1,0 +1,10 @@
+queue-start 2026-12-26 02:00:34 UTC
+u3v6: reusing work/screen-floors/table-u3v6.json (96 elements)
+== u3v6: FAIL (96 elements, 50 excluded)
+  FAIL: 'Leader | galleon': line below 1.50 px: min width 1.193 px f205; 1 frames in 1 spans, first [[205, 205]]
+  FAIL: 'Leader thread | carrack': line below 1.50 px: min width 1.238 px f2545; 1 frames in 1 spans, first [[2545, 2545]]
+
+real	0m9.963s
+user	0m7.678s
+sys	0m1.410s
+end 2026-12-26 02:00:44 UTC

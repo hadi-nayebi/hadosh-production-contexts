@@ -1,0 +1,8 @@
+capture 697 cov697 0.0 cov698 0.0556
+retime source sha match True
+retimed frame 688 manifest 688
+raw entry REFUSED Memory 01 (B033 print) -> photo spec has unknown keys ['name'] (builder would ignore them)
+stripped entry valid Memory 01 (B033 print)
+raw entry REFUSED Memory 02 (B040 print) -> photo spec has unknown keys ['gen_frames', 'name'] (builder would ignore them)
+stripped entry valid Memory 02 (B040 print)
+photo01 image B033-exposure-final.png exists, sha12 622397618141 capture 2966

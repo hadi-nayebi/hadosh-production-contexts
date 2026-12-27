@@ -1,0 +1,33 @@
+u4 top_level_keys 16 counts_keys 13 families_in_top_level 0 families_in_counts 0
+u4 source 3 judged 3 named_unjudged 0 difference 0 UNRECORDED 3
+reference_u3 top_level_keys 16 counts_keys 13 families_in_top_level 0 families_in_counts 0
+reference_u3 source 3 judged 3 named_unjudged 0 difference 0 UNRECORDED 3
+synonym dump-v3.json workspace 1
+synonym dump-v3.json screen 4
+synonym geom-v3.json workspace 1
+synonym geom-v3.json screen 3
+synonym sdna-v3.json workspace 1
+synonym sdna-v3.json screen 4
+synonym extras-v3.json workspace 1
+broader_synonyms count_outside 0
+extractor_reads workspace 0
+extractor_reads screen 1
+extractor_reads window_manager 0
+extractor_reads bpy.data.workspaces 0
+extractor_reads bpy.data.screens 0
+extractor_reads bpy.data.window_managers 0
+extractor screen context: son Records, for every datablock that can appear or move on screen: type, data, materials/shader nodes, images, fonts, l
+inode_differs True
+known_bad_rc 0 diff_empty True
+plant padded kind UNKNOWN-KIND
+plant tuple kind UNKNOWN-KIND
+plant case-variant sibling PASS-RECORDED PASS-RECORDED
+plant duplicate siblings omitted PASS-RECORDED
+plant blank owner name recorded NONFINITE
+plant huge users PASS-RECORDED
+plant areas 0 PASS-RECORDED
+plant screens duplicate entries PASS-RECORDED
+plant object_mode nonsense PASS-RECORDED
+plant sequencer_scene nonsense PASS-RECORDED
+plant use_filter_by_owner int NONFINITE
+plant screen extra scene ok PASS-RECORDED

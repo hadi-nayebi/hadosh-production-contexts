@@ -1,0 +1,38 @@
+census kinds {'removed_v6/must_not_draw_gen': 69, 'intended': 9, 'must_not_draw_gen': 1, 'gen_only': 3} entries 82
+census axis 60 3
+classify 'Axis dash | axis-0' line
+classify 'Axis dash | axis-2' line
+classify 'Axis dash|axis-0' None
+classify 'axis dash | axis-0' None
+classify 'Axis dash | ' line
+classify 'Axis dashes | axis-0' None
+COMPARE PASS frames 340 380 judged {'common': 0, 'removed_declared': 60, 'gen_only_declared': 3, 'grid_declared': 0} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+live rc 0 PASS judged {'common': 0, 'removed_declared': 60, 'gen_only_declared': 3, 'grid_declared': 0} fails []
+COMPARE PASS frames 340 380 judged {'common': 0, 'removed_declared': 60, 'gen_only_declared': 2, 'grid_declared': 0} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+absent-dash rc 0 PASS judged {'common': 0, 'removed_declared': 60, 'gen_only_declared': 2, 'grid_declared': 0} fails []
+COMPARE PASS frames 340 380 judged {'common': 0, 'removed_declared': 60, 'gen_only_declared': 3, 'grid_declared': 0} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+undrawn-dash rc 0 PASS judged {'common': 0, 'removed_declared': 60, 'gen_only_declared': 3, 'grid_declared': 0} fails []
+COMPARE FAIL frames 340 380 judged {'common': 1, 'removed_declared': 60, 'gen_only_declared': 3, 'grid_declared': 0} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+ FAIL presence-mismatch Axis dash | axis-0 frames 41 340 - 380 worst None
+ref-draws-dash rc 1 FAIL judged {'common': 1, 'removed_declared': 60, 'gen_only_declared': 3, 'grid_declared': 0} fails [('presence-mismatch', 'Axis dash | axis-0')]
+COMPARE FAIL frames 340 380 judged {'common': 0, 'removed_declared': 60, 'gen_only_declared': 3, 'grid_declared': 0} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+ FAIL must-not-draw-gen Axis 0 -10 frames 41 340 - 380 worst None
+gen-draws-removed rc 1 FAIL judged {'common': 0, 'removed_declared': 60, 'gen_only_declared': 3, 'grid_declared': 0} fails [('must-not-draw-gen', 'Axis 0 -10')]
+COMPARE PASS frames 340 380 judged {'common': 0, 'removed_declared': 60, 'gen_only_declared': 3, 'grid_declared': 0} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+kind-trailing rc 0 PASS judged {'common': 0, 'removed_declared': 60, 'gen_only_declared': 3, 'grid_declared': 0} fails []
+COMPARE PASS frames 340 380 judged {'common': 0, 'removed_declared': 60, 'gen_only_declared': 3, 'grid_declared': 0} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+kind-not rc 0 PASS judged {'common': 0, 'removed_declared': 60, 'gen_only_declared': 3, 'grid_declared': 0} fails []
+COMPARE FAIL frames 340 380 judged {'common': 0, 'removed_declared': 60, 'gen_only_declared': 0, 'grid_declared': 0} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+ FAIL drawn-in-gen-not-in-ref Axis dash | axis-0 frames 41 340 - 380 worst None
+ FAIL drawn-in-gen-not-in-ref Axis dash | axis-1 frames 32 349 - 380 worst None
+ FAIL drawn-in-gen-not-in-ref Axis dash | axis-2 frames 22 359 - 380 worst None
+kind-upper rc 1 FAIL judged {'common': 0, 'removed_declared': 60, 'gen_only_declared': 0, 'grid_declared': 0} fails [('drawn-in-gen-not-in-ref', 'Axis dash | axis-0'), ('drawn-in-gen-not-in-ref', 'Axis dash | axis-1'), ('drawn-in-gen-not-in-ref', 'Axis dash | axis-2')]
+COMPARE FAIL frames 340 380 judged {'common': 0, 'removed_declared': 60, 'gen_only_declared': 0, 'grid_declared': 0} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+ FAIL drawn-in-gen-not-in-ref Axis dash | axis-0 frames 41 340 - 380 worst None
+ FAIL drawn-in-gen-not-in-ref Axis dash | axis-1 frames 32 349 - 380 worst None
+ FAIL drawn-in-gen-not-in-ref Axis dash | axis-2 frames 22 359 - 380 worst None
+kind-joined rc 1 FAIL judged {'common': 0, 'removed_declared': 60, 'gen_only_declared': 0, 'grid_declared': 0} fails [('drawn-in-gen-not-in-ref', 'Axis dash | axis-0'), ('drawn-in-gen-not-in-ref', 'Axis dash | axis-1'), ('drawn-in-gen-not-in-ref', 'Axis dash | axis-2')]
+COMPARE FAIL frames 340 380 judged {'common': 0, 'removed_declared': 61, 'gen_only_declared': 2, 'grid_declared': 0} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+ FAIL must-not-draw-gen Axis dash | axis-0 frames 41 340 - 380 worst None
+conflict-removed-genonly rc 1 FAIL judged {'common': 0, 'removed_declared': 61, 'gen_only_declared': 2, 'grid_declared': 0} fails [('must-not-draw-gen', 'Axis dash | axis-0')]
+PROBE DONE

@@ -1,0 +1,14 @@
+[
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 87,
+  "sec": "Builder-brief checklist",
+  "sha": "adc77ee07092",
+  "cited": [
+   "REV-U4-NODE-GROUP-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-NODE-GROUP-AUDIT, Dec 26 2026) A node-group/library audit's judge() bounds the dimensions it prints or names them unjudged (huge users, duplicate siblings omitted, case-variant sibling PASS plants; live duplicates 0, lib local 3222, consumer declares name+bl_idname+lib+users, GEN check reads built scene), a loader hardcoding lib=\"local\" for library rows names that assumption beside the libraries count (live libraries 0), and its named limit names every unrecorded NodeTree/Library field (interface, bl_label, use_fake_user, is_embedded_data unnamed; consumer declares every group/library explicitly)."
+ }
+]

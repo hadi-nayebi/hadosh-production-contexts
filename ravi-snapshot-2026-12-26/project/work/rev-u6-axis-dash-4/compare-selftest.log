@@ -1,0 +1,70 @@
+mf9 scope [1, 1319] rig-vs-intended worst 8.960e-06 reference-vs-intended worst 0.3543 cam_tol 0.0001
+COMPARE PASS frames 1 8 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 0, 'grid_declared': 0, 'rotation_declared': 0} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+plant intended-path rc 0 PASS camera_worst_err 1.093504433669068e-07 camera_vs_reference_worst_err 0.35429248213768005
+COMPARE PASS frames 758 765 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 0, 'grid_declared': 0, 'rotation_declared': 6} worst_mw 0 worst_col 0 cam 1.1632636942593422e-07
+plant intended-path-move rc 0 PASS
+COMPARE FAIL frames 1 8 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 0, 'grid_declared': 0, 'rotation_declared': 0} worst_mw 0.01 worst_col 0 cam 1.093504433669068e-07
+ FAIL matrix Box frames 8 1 - 8 worst 0.009999999776482582
+plant object-off-reference rc 1 {'matrix': 1}
+COMPARE FAIL frames 1 8 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 0, 'grid_declared': 0, 'rotation_declared': 0} worst_mw 0 worst_col 0 cam 0.3542924805603012
+ FAIL camera-not-on-mf9-intended-path Camera • continuous frames 8 1 - 8 worst 0.3542924805603012
+plant reference-path rc 1 {'camera-not-on-mf9-intended-path': 1}
+COMPARE FAIL frames 1 8 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 0, 'grid_declared': 0, 'rotation_declared': 0} worst_mw 0 worst_col 0 cam 0.010000068408152263
+ FAIL camera-not-on-mf9-intended-path Camera • continuous frames 8 1 - 8 worst 0.010000068408152263
+plant off-mf9-path rc 1 {'camera-not-on-mf9-intended-path': 1}
+COMPARE FAIL frames 1 8 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 0, 'grid_declared': 0, 'rotation_declared': 0} worst_mw 0 worst_col 0 cam inf
+ FAIL camera-not-on-mf9-intended-path Camera • continuous frames 1 4 - 4 worst inf
+plant nan-camera rc 1 {'camera-not-on-mf9-intended-path': 1} camera_worst_err inf
+COMPARE FAIL frames 1320 1327 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 0, 'grid_declared': 0, 'rotation_declared': 6} worst_mw 0 worst_col 0 cam None
+ FAIL camera-mf9-undeclared Camera • continuous frames 8 1320 - 1327 worst None
+ FAIL camera-mf9-out-of-scope Camera • continuous frames 8 1320 - 1327 worst None
+plant out-of-scope rc 1 {'camera-mf9-out-of-scope': 1, 'camera-mf9-undeclared': 1}
+COMPARE FAIL input-malformed: camera.json rig.mf9 missing or not an object: None
+plant nomf9 rc 2 camera.json rig.mf9 missing or not an object: None
+COMPARE FAIL frames 1 8 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 0, 'grid_declared': 0, 'rotation_declared': 0} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+ FAIL camera-mf9-undeclared Camera • continuous frames 8 1 - 8 worst None
+plant undeclared rc 1 {'camera-mf9-undeclared': 1}
+COMPARE PASS frames 359 366 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 3, 'grid_declared': 0, 'rotation_declared': 4} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+plant gen-only drawn in span rc 0 PASS {'common': 1, 'removed_declared': 0, 'gen_only_declared': 3, 'grid_declared': 0, 'rotation_declared': 4}
+COMPARE FAIL frames 359 366 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 3, 'grid_declared': 0, 'rotation_declared': 4} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+ FAIL gen-only-absent Axis dash | axis-0 frames 8 359 - 366 worst None
+ FAIL gen-only-absent Axis dash | axis-1 frames 8 359 - 366 worst None
+ FAIL gen-only-absent Axis dash | axis-2 frames 8 359 - 366 worst None
+plant gen-only absent rc 1 {'gen-only-absent': 3}
+COMPARE FAIL frames 359 366 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 3, 'grid_declared': 0, 'rotation_declared': 4} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+ FAIL gen-only-undrawn Axis dash | axis-0 frames 8 359 - 366 worst None
+ FAIL gen-only-undrawn Axis dash | axis-1 frames 8 359 - 366 worst None
+ FAIL gen-only-undrawn Axis dash | axis-2 frames 8 359 - 366 worst None
+plant gen-only present-undrawn rc 1 {'gen-only-undrawn': 3}
+COMPARE FAIL frames 359 366 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 3, 'grid_declared': 0, 'rotation_declared': 4} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+ FAIL gen-only-alpha Axis dash | axis-0 frames 8 359 - 366 worst 0.0
+ FAIL gen-only-alpha Axis dash | axis-1 frames 8 359 - 366 worst 0.0
+ FAIL gen-only-alpha Axis dash | axis-2 frames 8 359 - 366 worst 0.0
+plant gen-only alpha-0 in span rc 1 {'gen-only-alpha': 3}
+COMPARE PASS frames 359 366 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 3, 'grid_declared': 0, 'rotation_declared': 4} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+plant gen-only alpha 0.0015 in span rc 0 PASS
+COMPARE FAIL frames 359 366 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 3, 'grid_declared': 0, 'rotation_declared': 4} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+ FAIL gen-only-alpha Axis dash | axis-2 frames 2 361 - 362 worst 0.0
+plant gen-only alpha partial rc 1 [{'kind': 'gen-only-alpha', 'object': 'Axis dash | axis-2', 'frames': 2, 'first_gen': 361, 'last_gen': 362, 'worst': 0.0}]
+COMPARE FAIL frames 355 362 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 3, 'grid_declared': 0, 'rotation_declared': 4} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+ FAIL gen-only-undrawn Axis dash | axis-2 frames 2 361 - 362 worst None
+plant gen-only partial-span rc 1 [{'kind': 'gen-only-undrawn', 'object': 'Axis dash | axis-2', 'frames': 2, 'first_gen': 361, 'last_gen': 362, 'worst': None}]
+COMPARE FAIL input-malformed: intended-differences kind not in vocabulary (exact match, no substring): {'object': 'Axis dash | axis-0', 'channel': 'presence', 'span_gen': [340, 699], 'kind': 'not_gen_only', 'reason': 'MF13 GN screen-dash line replacing 20 baked Axis 0 pieces; dash count changes as camera nears (MF9 rig), alpha/colour/endpoints from dump'}
+plant kind-substring rc 2 intended-differences kind not in vocabulary (exact match, no substring): {'object': 'Axis dash | axis-0', 'channel': 'presence', 'span_gen': [340, 699], 'kind': 'not_gen_only', 'reason': 'MF13 GN screen-dash line replacing 20 baked Axis 0 pieces; dash count changes as camera nears (MF9 rig), alpha/colour/endpoints from dump'}
+COMPARE FAIL input-malformed: intended-differences kind not in vocabulary (exact match, no substring): {'object': 'Axis dash | axis-0', 'channel': 'presence', 'span_gen': [340, 699], 'kind': 'gen_only ', 'reason': 'MF13 GN screen-dash line replacing 20 baked Axis 0 pieces; dash count changes as camera nears (MF9 rig), alpha/colour/endpoints from dump'}
+plant kind-padded rc 2 intended-differences kind not in vocabulary (exact match, no substring): {'object': 'Axis dash | axis-0', 'channel': 'presence', 'span_gen': [340, 699], 'kind': 'gen_only ', 'reason': 'MF13 GN screen-dash line replacing 20 baked Axis 0 pieces; dash count changes as camera nears (MF9 rig), alpha/colour/endpoints from dump'}
+COMPARE PASS frames 82 89 judged {'common': 2, 'removed_declared': 0, 'gen_only_declared': 0, 'grid_declared': 0, 'rotation_declared': 2} worst_mw 2.36e-08 worst_col 0 cam 1.093504433669068e-07
+plant rotation-facing rc 0 {}
+COMPARE FAIL frames 82 89 judged {'common': 2, 'removed_declared': 0, 'gen_only_declared': 0, 'grid_declared': 0, 'rotation_declared': 2} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+ FAIL rotation-not-facing-camera ID cutter frames 8 82 - 89 worst 0.24497865778166233
+plant rotation-ref-parallel rc 1 {'rotation-not-facing-camera': 1}
+COMPARE FAIL frames 82 89 judged {'common': 2, 'removed_declared': 0, 'gen_only_declared': 0, 'grid_declared': 0, 'rotation_declared': 2} worst_mw 2.36e-08 worst_col 0 cam 1.093504433669068e-07
+ FAIL rotation-roll-vs-camera ID cutter frames 8 82 - 89 worst None
+plant rotation-roll rc 1 {'rotation-roll-vs-camera': 1}
+COMPARE FAIL frames 82 89 judged {'common': 2, 'removed_declared': 0, 'gen_only_declared': 0, 'grid_declared': 0, 'rotation_declared': 2} worst_mw 0.01 worst_col 0 cam 1.093504433669068e-07
+ FAIL matrix ID cutter frames 8 82 - 89 worst 0.009999752044677734
+plant rotation-shifted rc 1 {'matrix': 1}
+COMPARE FAIL frames 82 89 judged {'common': 2, 'removed_declared': 0, 'gen_only_declared': 0, 'grid_declared': 0, 'rotation_declared': 2} worst_mw 0.1 worst_col 0 cam 1.093504433669068e-07
+ FAIL matrix ID cutter frames 8 82 - 89 worst 0.10000002811020092
+plant rotation-scaled rc 1 {'matrix': 1}
+compare_u6 selftest PASS (mf9 intended path, reference-path/off-path/NaN/out-of-scope/no-mf9/undeclared plants fail by name, retime hold, gen-only absent/undrawn/alpha-0/alpha-min/partial-span, exact kind, rotation facing)

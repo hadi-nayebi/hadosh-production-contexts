@@ -1,0 +1,9 @@
+wait-start 2026-12-26 01:15:13 UTC
+camrig log non-empty after 470s
+rerun-start 2026-12-26 01:22:53 UTC
+PASS catalogue with digest bypassed: no crashes, survivors only geometry/label (49 equivalent)
+
+ALL PASS
+== u2gen: FAIL (28 elements, 31 excluded)
+  FAIL: 'Order | leader': line below 1.50 px: min width 1.13 px f2449; 4 frames in 2 spans, first [[1585, 1586], [2448, 2449]]
+  FAIL: 'Order | leader.001': line below 1.50 px: min width 1.13 px f2449; 4 frames in 2 spans, first [[1585, 1586], [2448, 2449]]

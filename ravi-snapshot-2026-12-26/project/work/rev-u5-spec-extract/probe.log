@@ -1,0 +1,24 @@
+PASS census754 build=754
+PASS census-one-layer kept=145 arrow=81 notdrawn=525 leaders=2 missing=['Camera • continuous']
+PASS not-drawn-truly max drawn frames in not_drawn=0
+PASS kept-drawn min drawn frames kept=22
+PASS leaders-drawn-dropped [('Tag | houseboat • leader', 82), ('Tag | speedboat • leader', 131)]
+ rods Axis size 36 sv [0.198116 0.       0.      ]
+ rods Axis history 20 sv [0.143908 0.       0.      ]
+ rods Axis speed 26 sv [0.116642 0.       0.      ]
+PASS axes-orthogonal max|dot|=8.65e-07
+PASS O-matches-spec O=[3.792702 2.224241 1.026972] spec=[3.79270222 2.22424056 1.02697182]
+PASS tilt-55.8 tilt=55.816 deg
+PASS R-proper det=1.000000
+PASS Z-is-speed 
+PASS hide-runs-sane objects=145 always=0
+PASS speed-axis-on-393 family=26 first GEN=393
+PASS z-story-393 [('Grid • local 1', 217, 953, False), ('Grid • local 2', 1815, 2319, True), ('Grid • local 3', 3116, 3380, True), ('Grid • distant 1', 930, 1838, True), ('Grid • distant 2', 2296, 3139, True)]
+PASS grid-overlap-cross-hub [('Grid • local 1', 'Grid • distant 1', False, 24), ('Grid • local 2', 'Grid • distant 1', False, 24), ('Grid • local 2', 'Grid • distant 2', False, 24), ('Grid • local 3', 'Grid • distant 2', False, 24)]
+PASS FAR-equal-angle FAR=[4.38333155 2.81486989 0.43634249] dist=1.023000
+ retime keys ['basis', 'edits', 'total_new', 'pauses']
+ edits sample [[60, 31], [407, 5], [539, 2]] n= 17
+PASS refit-location-sample points=70 worst=2.37e-05 u (tol 2e-5, bound 5e-5; sampled GEN->v7 map approx)
+PASS no-scale-zero-visible violations=[] n=0
+PASS anim-counts loaded channels=502 static=1528 keys=4974; proof fit={'static': 1548, 'keys': 5026, 'animated': 510} (incl. 2 dropped tag leaders: +8 ch +52 keys +20 static)
+LIVE fails= []

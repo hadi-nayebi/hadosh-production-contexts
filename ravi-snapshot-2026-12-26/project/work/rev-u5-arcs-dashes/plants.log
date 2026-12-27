@@ -1,0 +1,13 @@
+plant arc unknown key radius_px -> refused: arcs.items[0]: unknown key(s) ['radius_px'] (the layer builds or cross-checks ['bend_keys', 'color_keys', 'control_hub', 'drawn_runs', 'from_hub', 'id', 'material']; anything else would be silently dr
+plant landed unknown key colour -> refused: axis_dashes.items[0]: unknown key(s) ['colour'] (the layer builds or cross-checks ['alpha_keys', 'color', 'dash_px', 'drawn_runs', 'end', 'gap_px', 'id', 'material', 'phase_px', 'start', 'width_px']; 
+plant glow unknown key width_px -> refused: glow_runs.items[0]: unknown key(s) ['width_px'] (the layer builds or cross-checks ['center_keys', 'color_keys', 'drawn_runs', 'from_hub', 'id', 'length', 'material']; anything else would be silently d
+plant mean unknown key head_d -> refused: arrows.mean_arrow: unknown key(s) ['head_d'] (the layer builds or cross-checks ['drawn_runs', 'edge', 'exit_shrink', 'head_base_d', 'head_color_keys', 'head_len', 'hub_spans', 'id', 'material', 'pin',
+plant arcs unknown section key itemz -> refused: arrows.arcs: unknown key(s) ['itemz'] (the layer builds or cross-checks ['common', 'items']; anything else would be silently dropped)
+plant dash dash_px as string "20px" -> refused: canoe dash_px: not a number (str)
+census arcs items 13 keys ['bend_keys', 'color_keys', 'control_hub', 'drawn_runs', 'from_hub', 'id', 'material']
+census dashes items 13 keys ['alpha_keys', 'color_keys', 'dash_px', 'drawn_runs', 'from_hub', 'gap_px', 'id', 'material', 'phase_px', 'width_px']
+census glow_runs items 13 keys ['center_keys', 'color_keys', 'drawn_runs', 'from_hub', 'id', 'length', 'material']
+census axis_dashes items 6 keys ['alpha_keys', 'color', 'dash_px', 'drawn_runs', 'end', 'gap_px', 'id', 'material', 'phase_px', 'start', 'width_px']
+census mean_arrow keys ['drawn_runs', 'head_base_d', 'head_color_keys', 'head_len', 'hub_spans', 'id', 'material', 'shaft_color_keys', 'shaft_d', 'tip_keys']
+census arcs section keys ['common', 'items'] common keys ['color_keys', 'drawn_runs', 'from_hub', 'grow_keys', 'material', 'radius', 'to_hub']
+census count_outside 0

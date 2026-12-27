@@ -1,0 +1,7 @@
+/home/hatch/workspace/projects/section-zero-blender/work/u5-arcs-dashes-2/common_width.py:28: RuntimeWarning: All-NaN slice encountered
+  print('frames below 1.5px', int((np.nanmin(width, axis=1) < 1.5).sum()),
+radius 0.0007631 diameter 0.0015262
+min width px 1.6 v7 frame 2084 t 1.0 depth 1.187
+frames below 1.5px 0 of 342
+radius for 1.5 px at worst depth 0.0007154
+radius for 1.6 px at worst depth 0.0007631

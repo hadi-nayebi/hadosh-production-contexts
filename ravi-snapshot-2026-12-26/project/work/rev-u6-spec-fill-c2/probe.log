@@ -1,0 +1,9 @@
+census partition exact: 243 library + 112+60+48+28+9 excluded + camera = 501, no overlaps True
+first drawn <=1319: 136 >1319: 105 never: ['Drum 1 engraved 02 width', 'Drum 1 engraved 03 length']
+house/home library objects (excl houseboat): 87 drawn before GEN 1892: [('House', 1884)]
+later arrows: [('house 00', 1892), ('house 01', 1892), ('house 02', 1892), ('house 03', 1892), ('house 04', 1892), ('house 05', 1892), ('house 06', 1892), ('house 07', 1892), ('house 08', 1892), ('house 09', 1892), ('house 10', 1892), ('house 11', 1892), ('house mean', 1892), ('mean', 1), ('step original', 1421)]
+rig verbatim vs live: True rig max key frame: 1319.0
+facing_plan(staged declaration) ok: ['Common origin', 'Destination', 'Drum 1 engraved 02 width', 'Drum 1 engraved 03 length', 'House', 'ID cutter', 'ID houseboat', 'Role cutter', 'Role houseboat']
+facing file in staged spec dir (builder reads spec/*-facing.json): None
+live C1+C2 channels: 665 real key diffs <=1319 (excl scope-end key): 0
+unseen plant 'House fan blade 00': check_fill house prefixes match=False, census regex match=True

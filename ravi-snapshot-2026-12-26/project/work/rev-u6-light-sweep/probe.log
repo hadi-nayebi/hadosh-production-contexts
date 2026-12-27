@@ -1,0 +1,9 @@
+tip_ids 28 glow_ids ['step original', 'house mean']
+step original span 1843 1871 alpha_endpoints 0.0 0.0 peak 0.691225 max_step 0.15 end_overshoot_max 0.0 back_behind_start_max -6e-06 centre_speed_max 0.002047 centre_travel 0.020283 tip_move 0.0 start_move 0.0 shaft_d 0.000247171 length 0.011604121
+house mean span 1873 1894 alpha_endpoints 0.0 0.0 peak 0.780097 max_step 0.15 end_overshoot_max 0.0 back_behind_start_max 0.0 centre_speed_max 0.041108 centre_travel 0.326531 tip_move 2e-06 start_move 0.0 shaft_d 0.002192029 length 0.155184853
+plant refused_by_name 'STEP ORIGINAL' - glow_runs.items[0]: id 'STEP ORIGINAL' is not a tip arrow id or is duplicate
+plant refused_by_name 'step  original' - glow_runs.items[0]: id 'step  original' is not a tip arrow id or is duplicate
+plant refused_by_name 'house mean ' - glow_runs.items[0]: id 'house mean ' is not a tip arrow id or is duplicate
+plant refused_by_name alpha NaN - LayerError glow_runs.items[0] step original.color: non-finite or out of range
+plant refused_by_name length inf - LayerError step original glow length: non-finite or out of range
+probe done

@@ -1,0 +1,38 @@
+GEN frames 2323 house GEN W(1927) 1892 cuts 93 inserts 70
+census total 501 kept 136 {'kit_arrow': 112, 'axis_dash': 60, 'arc': 48, 'light_sweep': 28, 'leader_removed': 9, 'later_chunk': 107} sum 501
+hub GEN 1 spread 0.0 mean [3.935529232, 2.896189451, 1.785004735]
+hub GEN 100 spread 0.0 mean [3.935529232, 2.896189451, 1.785004735]
+hub GEN 350 spread 0.0 mean [3.935529232, 2.896189451, 1.785004735]
+hub GEN 700 spread 0.0 mean [3.935529232, 2.896189451, 1.785004735]
+hub GEN 1319 spread 0.0 mean [3.935529232, 2.896189451, 1.785004735]
+sets hub {'Hub | local': [3.935529232, 2.896189451, 1.785004735]} grid [(1, 1916, 'Hub | local', True)]
+hide runs mismatch []
+layout rest loc worst err 4.998168545711223e-10
+anim vs dump worst drawn err {'location': 3.6716461181640625e-05, 'color': 0.0003581047058105469, 'scale': 3.475286790662665e-05}
+max keys/channel 50 channels 541 static 1195
+leaders in layout []
+later house/home names ['Home 00 | detail', 'Home 00 | gold', 'Home 00 | line', 'Home 00 | rim', 'Home 01 | detail', 'Home 01 | gold', 'Home 01 | line', 'Home 01 | rim', 'Home 02 | detail', 'Home 02 | gold', 'Home 02 | line', 'Home 02 | rim', 'Home 03 | detail', 'Home 03 | gold', 'Home 03 | line', 'Home 03 | rim', 'Home 04 | detail', 'Home 04 | gold', 'Home 04 | line', 'Home 04 | rim'] count 87
+kit_arrow 112 drawn GEN1-702 56 drawn GEN1-1319 56
+axis_dash 60 drawn GEN1-702 60 drawn GEN1-1319 60
+arc 48 drawn GEN1-702 0 drawn GEN1-1319 48
+light_sweep 28 drawn GEN1-702 0 drawn GEN1-1319 0
+camera move GEN frames 759 787 rig dolly [(1.0, 0.0), (758.0, 0.0), (1319.0, 1.0)]
+TODO owner U6-PROPS-LIB done assets.json.library
+TODO owner U6-CAM-RIG running camera.json.rig.mf9
+TODO owner U5-ARROW-3D running spec-pending/u6-arrows-pending.json.tip_arrows.items[0].shaf
+TODO owner U5-ARROW-3D running spec-pending/u6-arrows-pending.json.tip_arrows.items[1].shaf
+TODO owner U5-ARROW-3D running spec-pending/u6-arrows-pending.json.tip_arrows.items[2].shaf
+TODO owner U5-ARROW-3D running spec-pending/u6-arrows-pending.json.tip_arrows.items[3].shaf
+TODO owner U5-ARROW-3D running spec-pending/u6-arrows-pending.json.tip_arrows.items[4].shaf
+TODO owner U5-ARROW-3D running spec-pending/u6-arrows-pending.json.tip_arrows.items[5].shaf
+TODO owner U5-ARROW-3D running spec-pending/u6-arrows-pending.json.tip_arrows.items[6].shaf
+TODO owner U5-ARROW-3D running spec-pending/u6-arrows-pending.json.tip_arrows.items[7].shaf
+TODO owner U5-ARROW-3D running spec-pending/u6-arrows-pending.json.tip_arrows.items[8].shaf
+TODO owner U5-ARROW-3D running spec-pending/u6-arrows-pending.json.tip_arrows.items[9].shaf
+TODO owner U5-ARROW-3D running spec-pending/u6-arrows-pending.json.tip_arrows.items[10].sha
+TODO owner U5-ARROW-3D running spec-pending/u6-arrows-pending.json.tip_arrows.items[11].sha
+TODO owner U5-ARROW-3D running spec-pending/u6-arrows-pending.json.tip_arrows.items[12].sha
+TODO owner U6-AXIS-DASH NOT IN REGISTER spec-pending/u6-arrows-pending.json.axis_dashes.owner
+TODO owner U5-ARROW-3D running spec-pending/u6-arrows-pending.json.arcs.owner
+TODO owner U6-LIGHT-SWEEP NOT IN REGISTER spec-pending/u6-arrows-pending.json.light_sweep.owner
+TODO owner U6-SPEC-FILL-C2 NOT IN REGISTER spec/later-chunks

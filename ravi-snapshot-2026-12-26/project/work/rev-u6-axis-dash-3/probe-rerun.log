@@ -1,0 +1,28 @@
+live entries 82 kinds {'gen_only': 3, 'intended': 9, 'must_not_draw_gen': 1, 'removed_v6/must_not_draw_gen': 69}
+PASS live gen_only = 3 Axis dash, spans 340-699/349-699/359-699
+overlay rotation entries 11 objects ['Follow cutter', 'Follow houseboat', 'ID cutter', 'ID houseboat', 'Role cutter', 'Role houseboat', 'Use 0', 'Use 1', 'Use 2', 'Use 3', 'Voyage']
+PASS overlay declares 11 rotation labels, span to 1319
+COMPARE PASS frames 359 366 judged {'common': 0, 'removed_declared': 0, 'gen_only_declared': 3, 'grid_declared': 0, 'rotation_declared': 0} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+PASS gen_only drawn every judged frame in span PASS, declared 3
+COMPARE FAIL frames 359 366 judged {'common': 0, 'removed_declared': 0, 'gen_only_declared': 3, 'grid_declared': 0, 'rotation_declared': 0} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+ FAIL gen-only-absent Axis dash | axis-0 frames 8 359 - 366 worst None
+ FAIL gen-only-absent Axis dash | axis-1 frames 8 359 - 366 worst None
+ FAIL gen-only-absent Axis dash | axis-2 frames 8 359 - 366 worst None
+PASS plant absent Axis dash x3 FAIL gen-only-absent by name
+COMPARE FAIL frames 359 366 judged {'common': 0, 'removed_declared': 0, 'gen_only_declared': 3, 'grid_declared': 0, 'rotation_declared': 0} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+ FAIL gen-only-undrawn Axis dash | axis-0 frames 8 359 - 366 worst None
+ FAIL gen-only-undrawn Axis dash | axis-1 frames 8 359 - 366 worst None
+ FAIL gen-only-undrawn Axis dash | axis-2 frames 8 359 - 366 worst None
+PASS plant present-undrawn Axis dash x3 FAIL gen-only-undrawn by name
+COMPARE FAIL frames 355 362 judged {'common': 0, 'removed_declared': 0, 'gen_only_declared': 3, 'grid_declared': 0, 'rotation_declared': 0} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+ FAIL gen-only-undrawn Axis dash | axis-2 frames 2 361 - 362 worst None
+PASS plant partial-span: axis-2 undrawn 361-362 in span FAIL only, undrawn before span 355-358 not judged
+COMPARE FAIL input-malformed: intended-differences kind not in vocabulary (exact match, no substring): {'object': 'Axis dash | axis-0', 'channel': 'presence', 'span_gen': [340, 699], 'kind': 'not_gen_only', 'reason': 'MF13 GN screen-dash line replacing 20 baked Axis 0 pieces; dash count changes as camera nears (MF9 rig), alpha/colour/endpoints from dump'}
+PASS plant kind not_gen_only refused by name (exact kind match)
+COMPARE PASS frames 82 89 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 0, 'grid_declared': 0, 'rotation_declared': 2} worst_mw 2.36e-08 worst_col 0 cam 1.093504433669068e-07
+PASS rotation label +Z to camera PASS (translation/scale vs ref), rotation_declared 2 in judged range 82-89 (ID cutter+ID houseboat)
+COMPARE FAIL frames 82 89 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 0, 'grid_declared': 0, 'rotation_declared': 2} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+ FAIL rotation-not-facing-camera ID cutter frames 8 82 - 89 worst 0.24497865778166233
+PASS plant screen-parallel label FAIL rotation-not-facing-camera by name
+census gen_only 3 judged 3 rotation overlay 11
+PROBE PASS

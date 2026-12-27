@@ -1,0 +1,9 @@
+census keys ['collection_members', 'collections', 'fonts', 'libraries', 'materials', 'node_group_sockets', 'node_groups', 'object_parents', 'objects']
+objects 243 collections 31 materials ['Glass • object emission'] fonts [{'name': 'Bfont Regular', 'filepath': '<builtin>', 'packed': False}, {'name': 'Caveat Bold', 'filepath': '//../../unit6-ravi-v2/work/project/unit-05/assets/fonts/caveat/Caveat_700Bold.ttf', 'packed': True}, {'name': 'Workshop Serif Bold', 'filepath': '//../../unit6-ravi-v2/work/project/unit-05/assets/fonts/fraunces/WorkshopSerif-Bold.ttf', 'packed': True}] libraries []
+actions field None
+extra font -> undeclared font in library: 'Extra | font'
+renamed packed font -> proof font missing from library: 'Caveat Bold'
+rest scale drift -> member 'Average glint' rest size [0.0011964883853215725, 0.0011964894435368479, 0.0011964894435368479] != layout [0.001184642, 0.001184643, 0.001184643]
+parent set -> member 'Average glint' has parent 'Average glint', layout declares none
+duplicate object -> object 'Average glint' in library 2 times
+UNSEEN PLANTS PASS all refused by name

@@ -1,0 +1,6 @@
+baseline (copy)                          ACCEPTED (finding)
+hub trailing space                       refused: LayerError: canoe.hub_spans[1]: hub 'Hub | distant ' is not declared in sets.hubs ['Hub | distant', 'Hub | local']
+hub as int                               refused: LayerError: canoe.hub_spans[1]: hub 7 is not declared in sets.hubs ['Hub | distant', 'Hub | local']
+span last as float 929.5                 refused: LayerError: canoe.hub_spans[0]: frame must be a positive int, got 929.5
+shaft_d string "0.001"                   refused: LayerError: ValueError: canoe shaft_d: not a number (str)
+tip key co inf                           refused: LayerError: canoe.tip_keys.x[0].co: non-finite or out of range

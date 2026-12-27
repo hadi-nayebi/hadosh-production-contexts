@@ -1,0 +1,18 @@
+REV_PROBE objects 145 collections 28 materials 3 fonts 4 images 2 actions 0 libraries 0
+probe loc shifted                FAILs by name: 'Amber • CRT phosphor' loc [3.8027021980285642, 2.22424054145813, 1.0269718170166016] != [3.792702203, 2.224240549, 1.026971839]
+probe colour changed             FAILs by name: 'Amber • CRT phosphor' color [1.0, 0.6307571530342102, 0.34670406579971313, 0.5] != [1.0, 0.630757153, 0.346704066, 1.0]
+probe hide flipped               FAILs by name: 'Amber • CRT phosphor' hide True/False != False/False
+probe sz_fade dropped            FAILs by name: 'Amber • CRT phosphor' sz_fade None != 0
+probe parent set                 FAILs by name: 'Amber • CRT phosphor' parent 'x'
+probe action added               FAILs by name: actions present ['FakeAction']
+probe font unpacked              FAILs by name: font 'Lora Bold' not packed
+probe image swapped path         FAILs by name: image 'B033-exposure.png' filepath/packed {'filepath': '//other.png', 'packed': True, 'users': 1}
+probe unseen name trailing space FAILs by name: object set differs missing=['Amber • CRT phosphor'] extra=['Amber • CRT phosphor ']
+probe extra collection           FAILs by name: collection set differs extra=['U5 | Extra']
+probe material sz_fade dropped   FAILs by name: kept material 'Glass • object emission' no sz_fade prep
+probe label body changed         FAILs by name: label 'Axis word size' body/font 'S1ZE'/'Oswald Bold' != 'SIZE'/'Oswald Bold'
+REV_U5_PROPS PASS kept 145 groups 27 transforms/colour/hide exact sz_fade 145 actions 0 fonts/images packed-exact
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit5-build/assets/u5_props.blend"
+
+Blender quit

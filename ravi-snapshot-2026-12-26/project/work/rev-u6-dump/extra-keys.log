@@ -1,0 +1,3 @@
+extra 116 base-in-keep 116 suffixes ['#2']
+extra-vs-base maxdiff: identical 116 differing 0 worst [(0.0, 'liner | rim#2'), (0.0, 'liner | line#2'), (0.0, 'liner | gold#2')]
+types extra sample [('Drum 1 engraved 00 size#2', 'FONT'), ('Drum 1 engraved 01 mass#2', 'FONT'), ('Drum 1 engraved 02 width#2', 'FONT')]

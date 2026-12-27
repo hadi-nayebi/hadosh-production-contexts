@@ -1,0 +1,4 @@
+canoe drawn_runs [[226, 592], [731, 1813], [2156, 3380]]
+hidden gap (593, 730)
+ACCEPTED hub switch inside hidden gap, no slide
+REFUSED hub switch at 930 while drawn, no slide -> canoe: tail hub changes Hub | local -> Hub | distant between drawn frames 929 and 930 with no declared tail_slides entry (the tail would jump 1.023 u in one fra

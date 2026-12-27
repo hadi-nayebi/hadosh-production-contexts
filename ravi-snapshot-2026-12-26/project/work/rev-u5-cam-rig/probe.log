@@ -1,0 +1,26 @@
+boundary_err_max 1.8887794385127585e-07 at 1798
+short_hold 42 317 max_move 0.0
+short_hold 380 759 max_move 0.0
+short_hold 1043 1129 max_move 0.0
+drift 1421 1683 dist 1.5181591320259678 -> 1.4651248440664346 shrink_pct 3.4933286531537378 monotonic True max_rate_pct_s 0.4146529068075112 aim_t 0.4906589700273768
+drift 1798 2048 dist 0.18293737466709445 -> 0.1768396603943292 shrink_pct 3.333224981424243 monotonic True max_rate_pct_s 0.4217635614240575 aim_t 0.012394226905217588
+drift 2157 3116 dist 1.5181589535169877 -> 1.4574328568656687 shrink_pct 3.999982775890498 monotonic True max_rate_pct_s 0.1307945042714423 aim_t 0.49065891807949485
+next_framing_err 1798 1.8887794385127585e-07
+next_framing_err 2157 1.534528220049258e-07
+next_framing_err 3380 0.0
+max_frame_step 0.02707890136752899 at 21
+step_at 1682 0.0002022259774775092
+step_at 1683 0.00024567843928600475
+step_at 2047 2.434625799196009e-05
+step_at 2048 0.00028533656391102163
+step_at 3115 6.336451322134156e-05
+step_at 3116 6.027176730164794e-05
+aim_t_every_frame 0.0 0.4906589700273768 off_line_max 1.0175362097255202e-15
+aim_not_O_frames_3195_3380 0
+O_px_3195 [640. 360.] O_travel_3195_3380 1.5248028581188994e-11 O_centre_err_max 1.4062285205060313e-11
+dolly_min_step 0.0 dolly_range 0.0 1.0
+up: max|camera X z| 0.0 min camera Y z 0.19667664072808355 constraint TRACK_TO TRACK_NEGATIVE_Z UP_Y
+plant frozen-2157 fails: ['long hold 2157-3116 frozen: camera moved 0.00000']
+plant aim-halfway fails: ['O travels 1120.3 px on look-back landing']
+plant aim-overshoot fails: ['aim t overshoot [0.0000, 0.7359]'] aim_t_max 0.7359460828945895
+PROBE PASS

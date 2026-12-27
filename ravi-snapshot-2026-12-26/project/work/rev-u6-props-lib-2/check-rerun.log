@@ -1,0 +1,9 @@
+probe member dropped           FAILs by name: declared member missing from library: 'Average glint'
+probe undeclared object        FAILs by name: undeclared local object in library: 'Undeclared | probe'
+probe collection member dropped FAILs by name: collection 'U6 | Average glint' members differ from spec/assets.json
+probe dangling font            FAILs by name: font 'Bfont Regular' filepath does not resolve: '//fonts/does-not-exist.ttf'
+probe material duplicated      FAILs by name: material 'Glass • object emission' count 2 != 1
+probe undeclared material      FAILs by name: undeclared material in library: 'Extra | material'
+probe undeclared collection    FAILs by name: undeclared collection in library: 'Extra | collection'
+probe rest loc drift           FAILs by name: member 'Average glint' rest loc [4.302695999145508, 2.560831079483032, 1.8542021608352661] != layout [4.292695999, 2.550831079, 1.844202161]
+CHECK_U6_ASSETS PASS kept 243 groups 30 materials 1 fonts 3 unjudged 0

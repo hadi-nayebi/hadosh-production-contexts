@@ -1,0 +1,5 @@
+bool pin radius REFUSED canoe pin radius: not a number (bool)
+string floor REFUSED canoe screen_floor_px: not a number (str)
+nan floor REFUSED canoe screen_floor_px: non-finite or out of range
+pin extra key pin_radius REFUSED canoe.pin: unknown key(s) ['pin_radius'] (the layer builds or cross-checks ['material', 'nucleus_offset', 'nucleus_radius', 'offset', 'radius', 'scale_keys']; anything else would be silently dropped)
+exit duplicate frame REFUSED canoe.exit_shrink.keys: frames must strictly increase

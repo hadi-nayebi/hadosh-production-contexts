@@ -1,0 +1,21 @@
+PASS spec: 60 removed (full-film span, ref pres all frames) + 3 gen_only (per-axis spans)
+PASS fill mirror entries == spec axis entries
+COMPARE PASS frames 1 8 judged {'common': 0, 'removed_declared': 60, 'gen_only_declared': 0, 'grid_declared': 0} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+PASS compare GEN 1-8 (before visible run, ref pieces pres): full-film removed span PASSes
+COMPARE PASS frames 340 380 judged {'common': 0, 'removed_declared': 60, 'gen_only_declared': 3, 'grid_declared': 0} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+PASS compare live entries: 60 ref pieces + 3 GEN dash lines PASS
+COMPARE FAIL frames 340 380 judged {'common': 0, 'removed_declared': 59, 'gen_only_declared': 3, 'grid_declared': 0} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+ FAIL drawn-in-ref-not-in-gen Axis 1 -3 frames 41 340 - 380 worst None
+PASS plant remove 'Axis 1 -3' entry -> FAIL drawn-in-ref-not-in-gen by name (only that object)
+COMPARE FAIL frames 340 380 judged {'common': 0, 'removed_declared': 60, 'gen_only_declared': 2, 'grid_declared': 0} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+ FAIL drawn-in-gen-not-in-ref Axis dash | axis-2 frames 22 359 - 380 worst None
+PASS plant remove 'Axis dash | axis-2' entry -> FAIL drawn-in-gen-not-in-ref by name (only that object)
+COMPARE FAIL frames 340 380 judged {'common': 0, 'removed_declared': 60, 'gen_only_declared': 3, 'grid_declared': 0} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+ FAIL drawn-in-gen-not-in-ref Axis dash | axis-2 frames 19 340 - 358 worst None
+PASS plant GEN dash drawn before its span (340 < 359) -> FAIL by name
+PASS classify Axis dash lines = line (not None, not excluded)
+PASS scope admits 3 Axis dash MESH keys as lines
+PASS builder table row kind=line; 1.55px Axis dash width judged and passes floor
+PASS 1.24px Axis dash width judged and FAILS 1.5px floor by name
+census axis objects 63 judged 63 (60 removed pieces + 3 gen_only dash lines)
+PROBE PASS

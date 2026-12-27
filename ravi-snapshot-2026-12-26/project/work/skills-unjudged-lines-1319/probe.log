@@ -1,0 +1,7 @@
+plant default+reused: table rc 1
+default reason named: True
+reused reason named: True
+REFUSED
+  worker_ops L237: cited source not in register: ['REV-NO-SUCH-JOB-999']
+plant ghost citation: judge rc 1
+KNOWN-BAD PASS

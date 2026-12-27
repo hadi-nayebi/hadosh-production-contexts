@@ -1,0 +1,17 @@
+independent dump FONT drawn1-1319 42 census rows 42 set equal True not-drawn FONT ['Boatness', 'Common origin', 'Destination', 'Drum 1 engraved 02 width', 'Drum 1 engraved 03 length', 'House']
+FONT-owner anim path census Counter({'color': 168, 'location': 126, 'scale': 126, 'rotation_quaternion': 124})
+paths outside claimed rotation_quaternion for rotation: [] count_outside 0
+duplicate owner/path/index rows in anim 0
+label Follow cutter first 665 Z_vs_-camZ_deg 180.0 Z_vs_to_cam_pos_deg 11.025 X_vs_camX_deg 0.0
+label Follow houseboat first 665 Z_vs_-camZ_deg 180.0 Z_vs_to_cam_pos_deg 13.374 X_vs_camX_deg 0.0
+label ID cutter first 82 Z_vs_-camZ_deg 180.0 Z_vs_to_cam_pos_deg 17.888 X_vs_camX_deg 0.0
+label ID houseboat first 63 Z_vs_-camZ_deg 180.0 Z_vs_to_cam_pos_deg 16.027 X_vs_camX_deg 0.0
+label Role cutter first 279 Z_vs_-camZ_deg 180.0 Z_vs_to_cam_pos_deg 18.555 X_vs_camX_deg 0.0
+label Role houseboat first 234 Z_vs_-camZ_deg 180.0 Z_vs_to_cam_pos_deg 18.714 X_vs_camX_deg 0.0
+label Use 0 first 1076 Z_vs_-camZ_deg 180.0 Z_vs_to_cam_pos_deg 20.61 X_vs_camX_deg 0.0
+label Use 1 first 1138 Z_vs_-camZ_deg 180.0 Z_vs_to_cam_pos_deg 20.478 X_vs_camX_deg 0.0
+label Use 2 first 1159 Z_vs_-camZ_deg 180.0 Z_vs_to_cam_pos_deg 21.429 X_vs_camX_deg 0.0
+label Use 3 first 1294 Z_vs_-camZ_deg 180.0 Z_vs_to_cam_pos_deg 20.581 X_vs_camX_deg 0.0
+label Voyage first 1205 Z_vs_-camZ_deg 180.0 Z_vs_to_cam_pos_deg 4.237 X_vs_camX_deg 0.0
+backup->live channels added 124 removed 0 changed 0 added paths ['rotation_quaternion'] owners 31
+backup->live static added 0 removed 0 changed 0 added paths [] owners 0

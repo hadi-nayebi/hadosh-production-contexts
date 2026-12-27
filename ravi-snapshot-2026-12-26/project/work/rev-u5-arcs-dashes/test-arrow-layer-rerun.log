@@ -1,0 +1,278 @@
+PASS live U3 spec refused by a named LayerError while incomplete 
+INFO live U3 spec refused: arrows.overlap_episodes not filled (arrows.overlap_episodes still TODO; owner LOCK-U3)
+PASS unit1-build/spec: no arrows layer -> no-op (plan None) 
+PASS unit2-build/spec: no arrows layer -> no-op (plan None) 
+PASS fixture: 12 boat arrows + 2 history rods 
+PASS every boat arrow axis z == hub z (from spec-hub-fill) 
+PASS every boat arrow tail == hub 
+PASS boat head = kit standard 0.153 x 0.1224 
+PASS history rods (shaft 0.018) ride the hub height 
+PASS KB history rod own seat (v6 rod d 0.028 -> axis 0.1782) refused 
+PASS all 14 arrows share one axis z == hub z 
+PASS object names: Shaft | <boat> for boats, Rod | for history (G9 regex ^Shaft \| boat arrows only) 
+PASS direction = story angle (yacht 330 deg) 
+PASS KB v6-size head as spec literal 
+PASS KB per-arrow hub height (galleon +0.01) 
+PASS KB grid 0.06 above hub (hub_z copy catches it) 
+PASS KB grid 0.06 above hub, no hub_z copy (arrow axis != grid origin) 
+PASS KB grid 0.06 above hub, fill at the reviewed hub -> fill catches it 
+PASS KB hub_z copy disagrees with grid origin (v6 0.086) 
+PASS KB missing overlap key 
+PASS KB misspelt overlap key 
+PASS KB camera sizing 
+PASS KB sinking head (negative clearance) 
+PASS KB TODO left in an item 
+PASS KB duplicate arrow id 
+PASS KB two different lengths (boats_map vs arrow) 
+PASS KB arrow without story angle 
+PASS KB story boat without arrow 
+PASS KB history rod literal z (v6 0.107) 
+PASS KB history rod length mismatch 
+PASS declared shrinks canoe/kayak x0.826, houseboat/speedboat x0.627 (static) seat at the hub; hovercraft/yacht unshrunk 
+PASS shrunk arrows pass geometry + gate entry point 
+PASS spec dir next to spec-hub-fill.json with equal origin plans 
+PASS KB grid origin != spec-hub-fill hub.point refused by name 
+PASS KB v6 grid [w, h] rectangle size refused (kit grid has one scale) 
+PASS KB arrows without grid/hub 
+PASS KB unknown grid key 
+PASS KB leader TODO 
+PASS KB leaders without arrows layer 
+PASS static x0.612 with clearance 0 -> head lower, refused as per-arrow height 
+PASS static x0.612 + clearance r(1-f) seats at hub, head 0.612 x standard 
+PASS episode overlap builds the standard head at rest (shrink judged by world_sizing) 
+PASS thinner static: length standard, base x0.612 
+PASS every planned arrow (14) passes geometry + arrow_pair.check_unit_arrows on measured records 
+PASS KB v6-size head (x0.8264 about tip) built -> verify fails by name 
+PASS gate entry point names the v6 head (head length/base) 
+PASS KB head dipped 0.024 (v6 dip) -> gate entry point names the dip 
+PASS KB head dipped -> verify fails 
+PASS KB spec entry disagrees with the built arrow (shaft_d 0.014) -> gate entry point names the binding 
+PASS measured records of the plan pass the gate entry point 
+PASS shaft ends exactly at head base (no overlap/gap) 
+PASS anim: plan-derived draw-on keys pass 
+PASS KB anim: v6 settled length 0.919/0.914 refused by name 
+PASS KB anim: head off the shaft end refused 
+PASS KB anim: root location keyed (per-arrow height via keys) refused 
+PASS KB anim: scale keys on the cone mesh refused 
+PASS anim: speedboat heading/length episode returning to story values passes 
+PASS KB anim: episode not returning to the story heading refused 
+PASS KB anim: tilt off world Z refused 
+PASS anim: history rod exit to 0 after holding rest passes 
+PASS KB anim: exit without ever holding rest refused 
+PASS KB anim: head lags the shaft end mid draw-on (both settle right) refused 
+PASS KB anim: Length keys without Head keys refused 
+PASS kit grid occurrence: origin == hub, world axes, constant scale every frame 
+PASS kit master grid lines lie exactly in the hub plane (mesh z == 0) 
+PASS verify_grid passes hub + grid at hub 
+PASS KB grid 0.06 above hub -> verify_grid fails by name 
+PASS KB v6 grid z 0.086 (0.058 below hub) -> verify_grid fails 
+PASS KB rotated hub -> verify_grid fails 
+PASS KB mirrored grid (det<0) -> verify_grid fails 
+PASS KB sheared grid -> verify_grid fails 
+PASS fake build: 14 rigs built, verify_arrows passes (rest pose) 
+PASS rig roots scale 1, rotation about Z only; Length scale y,z == 1 (radius never scaled) 
+PASS rig names: Vector/Length/Shaft/Head/Arrowhead | boat 
+PASS KB built head moved 1 mm -> verify_arrows fails 
+PASS KB arrow missing from build -> verify_arrows fails 
+PASS KB empty evidence -> verify_arrows fails 
+PASS KB v6 arrow already in the shot (name collision) refused 
+PASS v6 grid objects (root + children) detected by name 
+PASS leader built by kit leader_rig: Copy Location + Stretch To, no parent, shadow off, fade request 
+PASS leaders.more_items built through the same leader path (galleon leader, finding 1) 
+PASS leader material assigned BEFORE the fade request (fade acts on it) 
+PASS verify_leader_looks passes the built leaders 
+PASS KB filled more_items leader missing from the build -> verify fails by name 
+PASS KB leader built without its material -> verify fails by name 
+PASS KB leader end object missing refused by name 
+PASS SEGMENTS == kit/arrows.SEGMENTS_3D (kit 3D arrow standard, 24) 
+PASS KB boat arrow without material refused by name 
+PASS KB history rod without material refused by name 
+PASS KB material null (the mat=None route) refused 
+PASS KB material as bare string (one shape only) refused 
+PASS KB unknown material key (colour) refused 
+PASS KB material without head refused 
+PASS KB empty band list refused 
+PASS KB blank material name refused 
+PASS KB repeated band names refused 
+PASS KB two boats sharing a material refused (emphasis would leak) 
+PASS KB reserved axis colour on a boat arrow refused 
+PASS KB material still TODO refused 
+PASS speedboat 24 sheen bands -> 25 rings x 24 sides, 24x24 side quads + 2 caps 
+PASS band k (tail->head) -> slot k 
+PASS speedboat banded shaft still equals plan geometry (gate entry point) 
+PASS banded shaft ring spacing equal (band b at x=b/24 of shaft length) 
+PASS fake build: every shaft/head carries its declared materials, bands and kit shading 
+PASS canoe: shaft "Map | canoe | line", head honey (two declared materials) 
+PASS head cone: separate base-cap ring + centre (kit cone_mesh_data grammar; smooth side never shares cap verts) 
+PASS head: 24 smooth sides + 24 flat cap faces; shaft: sides smooth, 2 caps flat 
+PASS KB built shaft with no material (mat=None build) -> verify_looks fails by name 
+PASS KB flat-faceted head -> verify_looks fails (shading) 
+PASS KB band material index scrambled -> verify_looks fails 
+PASS KB empty build evidence -> verify_looks fails 
+PASS grid-only plan (no arrows planned, none built) -> verify_looks passes (U6 crude fault 2) 
+PASS KB built but not planned -> verify_looks fails by name 
+PASS KB 16-segment arrow geometry -> verify fails by name (vert count) 
+PASS KB 16-seg flat cone look (round-1: 16 sides + cap, no smooth) -> look_problems fails 
+PASS KB declared material not in the shot -> refused by name before anything is built 
+PASS refused build left the shot untouched (0 objects) 
+PASS KB ambiguous material (two datablocks one name) refused 
+PASS preflight names a missing leader material 
+PASS preflight names a missing leader end (B022 | Pin galleon) before building 
+PASS preflight accepts a leader end this layer builds (Head | carrack) 
+PASS KB leader colour (no build route) refused by name, not dropped 
+PASS KB leader without material refused 
+PASS KB unknown leaders list (extra_items) refused, never dropped 
+PASS KB duplicate leader id across items/more_items refused 
+PASS KB more_items TODO refused 
+PASS KB more_items not a list refused 
+PASS KB leader defaults the rig cannot honour (shadow on) refused 
+PASS plan carries items + more_items (2 leaders) 
+PASS EXIT leader item key accepted by plan_leaders (LEADER_ITEM_KEYS) 
+PASS EXIT reaches the fade step for that leader only; the other leader request is unchanged 
+PASS KB leader exit frames 0 refused by name at build (validate before any build) 
+PASS KB leader exit frames non-number refused by name at build 
+PASS KB placement with no history arrow refused 
+PASS KB unknown arrows.json key refused 
+PASS KB unknown map_arrows key refused 
+PASS KB overlap_episodes still TODO refused 
+PASS KB overlap_episodes TODO names marker-declared owner 
+PASS KB overlap_episodes TODO with no owner names the gap 
+PASS KB overlap_episodes malformed owner declaration refused 
+PASS KB overlap_episodes TODO names manifest owner 
+PASS KB manifest malformed owner refused by name 
+PASS KB manifest conflicting owners refused by name 
+PASS KB episode naming an arrow without episode timing refused 
+PASS episode list naming an episode-timed arrow plans 
+PASS KB defaults.seat.surface_z (v6 0.086) disagrees with items refused 
+PASS KB unknown defaults.seat key refused 
+PASS KB non-uniform grid scale 0.6/0.3/1.2 at the hub -> verify_grid fails by name 
+PASS KB uniform grid scale 0.7 != planned size 0.6 -> verify_grid fails 
+PASS KB scaled hub -> verify_grid fails 
+PASS KB grid z_axis missing refused (no kit default decides the Z axis) 
+PASS KB grid z_axis non-bool refused 
+PASS KB grid z_axis_reason missing refused 
+PASS grid z_axis false reaches the kit Occurrence (no spindle built) 
+PASS grid z_axis true reaches the kit Occurrence (spindle variant) 
+PASS KB grid appear after leave refused 
+PASS KB grid pulse outside the event refused at plan time 
+PASS KB grid level > 1 refused 
+PASS KB hub shifted +0.01 with arrows re-seated and NO spec-hub-fill.json -> refused by name 
+PASS KB arrows declared, fill absent (unshifted) -> still refused 
+PASS KB same shift WITH the fill -> refused (grid not at the reviewed hub) 
+PASS no arrows.json and no fill (Unit 1/2 shape) -> no-op 
+PASS KB verify_grid hub NaN scale -> fails by name 
+PASS KB verify_grid grid NaN scale -> fails by name 
+PASS KB verify_grid hub NaN origin -> fails by name 
+PASS KB verify_grid grid inf entry -> fails by name 
+PASS KB verify_grid hub bool entry -> fails by name 
+PASS KB verify_grid grid string entry -> fails by name, no crash 
+PASS KB verify_grid short hub matrix -> fails by name, no crash 
+PASS KB leaders.defaults.keys list refused 
+PASS KB leaders.defaults.keys other prose refused 
+PASS leaders.defaults.keys "none (reason)" plans 
+PASS KB defaults.seat.surface other name refused 
+PASS KB defaults.seat.surface list refused 
+PASS KB boats_map row extra key refused 
+PASS KB history_axis_placement entry extra key refused 
+PASS KB arrows patterns list of items refused 
+PASS KB leaders rules list of items refused 
+PASS documentation list of strings plans 
+PASS bend fixture plans arcs/dashes/glow/common/mean 
+PASS arc at bend start is the straight shaft (control = midpoint) 
+PASS arc landed: control on Hub | local, tail on Hub | distant 
+PASS arc curve endpoints are tail and tip 
+PASS mean head dims are the declared measured dims 
+PASS KB arc id not a tip arrow refused 
+PASS KB duplicate arc refused 
+PASS KB bend outside drawn run refused 
+PASS KB bend not starting straight refused 
+PASS KB bend s not monotone refused 
+PASS KB bend s NaN refused 
+PASS KB dash width below 1.5px floor refused 
+PASS KB dash unknown key refused 
+PASS KB glow negative length refused 
+PASS KB mean id colliding with tip refused 
+PASS KB mean missing head_len refused 
+PASS KB color alpha >1 refused 
+PASS KB arc control hub undeclared refused 
+PASS KB bend pieces without hubs refused 
+PASS curve arc plans points/radius/runs/name 
+PASS no curve_arcs section plans empty 
+PASS KB duplicate curve arc refused 
+PASS KB empty curve_arcs items refused 
+PASS KB falsy curve_arcs section refused 
+PASS KB single-point curve arc refused 
+PASS KB coincident consecutive points refused 
+PASS KB NaN point refused 
+PASS KB bool point refused 
+PASS KB zero radius refused 
+PASS KB bool radius refused 
+PASS KB curve arc unknown key refused 
+PASS KB reversed drawn run refused 
+PASS KB curve arc alpha >1 refused 
+PASS KB curve arc missing material refused 
+PASS KB anim channel on curve arc refused by name 
+PASS tip extras plan pin/edge/shrink/floor + names 
+PASS sphere mesh closed-ish counts 
+PASS pin look single material smooth 
+PASS anim colour on pin/edge allowed, scale on pin refused 
+PASS floor-enlarged shaft geometry passes 
+PASS KB under-floor shaft geometry refused 
+PASS KB screen floor below 1.5px refused 
+PASS KB screen floor bool refused 
+PASS KB nucleus not smaller refused 
+PASS KB pin scale_keys not covering drawn refused 
+PASS KB pin unknown key refused 
+PASS KB pin falsy list refused 
+PASS KB edge not larger than shaft refused 
+PASS KB edge reversed run refused 
+PASS KB exit_shrink increasing refused 
+PASS KB exit_shrink not starting at 1 refused 
+PASS KB exit_shrink NaN refused 
+PASS head_z: head_len includes static overlap shrink (0.153 x 0.627) 
+PASS head_z: stripped from plan spec, validated keys on plan 
+PASS head_z: input_only_anim is exactly the q pair 
+PASS head_z: axis_z = H(span end).z, rest_x = |H(end)-hub| (s_root 1) 
+PASS head_z: rest quat = _aim_quat(u(end)), builder keys span the builder span 
+PASS head_z: quaternion sign continuity across builder keys 
+PASS head_z: built Head origin within 5e-5 u of H(t) every integer frame (independent model) 
+PASS head_z: anim_problems passes the declared disposition (q pair exempt, not double-keyed) 
+PASS head_z: geometry vs plan passes; moved head refused (tray-seat gate n/a) 
+PASS head_z: cone tip = H(end) + head_len*u(end) at rest (tip not datum, base is H) 
+PASS head_z: keyed uniform s_root/head_scale planned, rest scale follows span end 
+PASS head_z fake build: QUATERNION root at hub, rest x on Length/Head, builder keys exactly quat+Length x+Head x 
+PASS head_z fake build: Length/Head builder keys identical LINEAR, handles at co, CONSTANT extrapolation 
+PASS KB head_z interpolation 'Linear' capitalised 
+PASS KB head_z z string 
+PASS KB head_z frame bool 
+PASS KB head_z frame float 
+PASS KB head_z keys dict 
+PASS KB head_z z NaN 
+PASS KB head_z last key leaves span uncovered (1961-style) 
+PASS KB head_z extra subkey source 
+PASS KB head_z duplicate key frame 
+PASS KB head_z without anim/span supplied 
+PASS KB anim path 'Location' capitalised 
+PASS KB Shaft color[3] on head_z arrow 
+PASS KB Shaft hide_render on head_z arrow (presence in hide layer) 
+PASS KB Arrowhead color on head_z arrow 
+PASS KB root rotation_quaternion anim 
+PASS KB root rotation_euler anim 
+PASS KB root location anim 
+PASS KB static q source 
+PASS KB missing q source (chunk scope dropped it) 
+PASS KB missing Length cross-check 
+PASS KB duplicate index 0.0 
+PASS KB index bool True (archive spelling) 
+PASS KB owner 'Head|houseboat' no spaces (archive spelling) 
+PASS KB keys=[]+value static-rest (archive spelling) 
+PASS KB Length != Head evaluated 
+PASS KB s_root -1 
+PASS KB non-uniform root scale 
+PASS KB zero head_scale 
+PASS KB keyed Head location[1] (static-rest only) 
+PASS KB non-rest Length scale[1] 
+PASS KB head_z on history arrow 
+PASS head_z: anim_problems names a planted Shaft color channel (not silent) 
+PASS head_z: ANIM_ALLOWED_HEAD_Z has no root rotation 
+ARROW LAYER TESTS PASS 276/276

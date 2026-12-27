@@ -1,0 +1,10 @@
+KILLED  reraise on crash
+BUILD SELFTEST checks (information only, does not block) CRASH None/None KeyError: 'Grid • size and history'
+KILLED  no side file
+BUILD SELFTEST checks (information only, does not block) CRASH None/None KeyError: 'Grid • size and history'
+KILLED  old assert back
+BUILD SELFTEST checks (information only, does not block) CRASH None/None KeyError: 'Grid • size and history'
+KILLED  failures dropped
+BUILD SELFTEST checks (information only, does not block) CRASH None/None KeyError: 'Grid • size and history'
+KILLED  selftest not recorded in scene
+MUTANTS 5/5 killed

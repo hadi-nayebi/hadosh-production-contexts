@@ -1,0 +1,12 @@
+cpulock: normal waited 147.7s
+step original span 1843 1871 length 0.011604 peak_alpha 0.691225 min_alpha 0.0015 max_frame_alpha_step 0.15 color_keys 11
+house mean span 1873 1894 length 0.155185 peak_alpha 0.780097 min_alpha 0.0015 max_frame_alpha_step 0.15 color_keys 8
+intended Light removed=28 Glow gen_only=2 inert=0 TODO light_sweep rows 0
+hostile refused by name: inert intended/presence+color.alpha entry - Light on short step 0 routes to no compare bucket
+hostile refused by name: inert Glow gen_only flipped to intended - Glow run | step original routes to no compare bucket
+hostile refused by name: duplicate glow id - glow_runs.items[2]: id 'step original' is not a tip arrow id or is duplicate
+hostile refused by name: alpha above 1 - glow_runs.items[0] step original: color (1.0, 0.973445, 0.502886, 1.5) outside rgb 0..4 / 
+hostile refused by name: unknown tip id - glow_runs.items[0]: id 'nope' is not a tip arrow id or is duplicate
+hostile refused by name: zero length - step original glow length: must be > 0
+hostile refused by name: missing center_keys - glow_runs.items[0] step original: center_keys must be {x, y, z} sparse key lists
+check OK glow=2 removed=28 gen_only=2 inert=0 hostile=7

@@ -1,0 +1,34 @@
+plant world.node.strength nan -> NONFINITE want NONFINITE
+plant world.node.strength inf -> NONFINITE want NONFINITE
+plant world.node.strength '1.0' -> NONFINITE want NONFINITE
+plant world.node.strength True -> NONFINITE want NONFINITE
+plant world.node.strength 2.0 -> FAIL-VALUE want FAIL-VALUE
+plant world.node.mute True -> FAIL-MUTED-NODE want FAIL-MUTED-NODE
+plant world.node.mute 'yes' -> NONFINITE want NONFINITE
+plant scene.view_transform 'Filmic' -> FAIL-UNKNOWN-TRANSFORM want FAIL-UNKNOWN-TRANSFORM
+plant scene.view_transform 'AgX' -> FAIL-UNKNOWN-TRANSFORM want FAIL-UNKNOWN-TRANSFORM
+plant scene.view_transform 'standard' -> FAIL-UNKNOWN-TRANSFORM want FAIL-UNKNOWN-TRANSFORM
+plant scene.view_transform 'Standard ' -> FAIL-UNKNOWN-TRANSFORM want FAIL-UNKNOWN-TRANSFORM
+plant scene.exposure 0.5 -> FAIL-EXPOSURE-DRIFT want FAIL-EXPOSURE-DRIFT
+plant scene.exposure nan -> NONFINITE want NONFINITE
+plant scene.exposure '0' -> NONFINITE want NONFINITE
+plant scene.gamma 2.2 -> FAIL-EXPOSURE-DRIFT want FAIL-EXPOSURE-DRIFT
+plant scene.gamma True -> NONFINITE want NONFINITE
+plant scene.look 'Medium High Contrast' -> FAIL-VALUE want FAIL-VALUE
+plant scene.film_transparent True -> FAIL-VALUE want FAIL-VALUE
+plant scene.film_transparent 0 -> NONFINITE want NONFINITE
+plant world.color.0 0.05 -> FAIL-VALUE want FAIL-VALUE
+plant world.color.1 nan -> NONFINITE want NONFINITE
+plant world.use_nodes True -> FAIL-VALUE want FAIL-VALUE
+plant world.lib 'linked:/x.blend' -> FAIL-VALUE want FAIL-VALUE
+plant world.nodes {'types': ['ShaderNodeBackground']} -> FAIL-VALUE want FAIL-VALUE
+plant colour_space 'Rec709' -> NEAR-MISS want NEAR-MISS
+plant display 'sRGB' -> NEAR-MISS want NEAR-MISS
+plant transform 'Standard' -> NEAR-MISS want NEAR-MISS
+plant scene.view_transform 'Standard' -> PASS want PASS
+plant scene.exposure 0.0 -> PASS want PASS
+plant world.color.2 0.0 -> PASS want PASS
+ref U1-GEN rows 21 fail 0 count_outside 0 []
+ref U2 rows 21 fail 0 count_outside 0 []
+ref U3-src rows 21 fail 0 count_outside 0 []
+KNOWN-BAD PASS plants 30 refs 3

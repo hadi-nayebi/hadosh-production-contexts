@@ -1,0 +1,11 @@
+PASS returns (start, end) (20, 28)
+PASS 2 sz_fade keys 1 -> 0, FREE flat handles 
+PASS opacity = FIX1 smoothstep on every span frame 6.7e-16
+PASS presence CONSTANT: hidden <= 19, shown from 20 
+PASS no colour-alpha keys, no dissolves triplet 
+PASS material got the ADD-0 fade node (Add Shader kept as the solid branch) 
+PASS new leader -> check_fades C1, C2, C3 PASS (and C4-C6) {}
+PASS OLD leader (colour alpha) FAILS check_fades (C2 curve not on sz_fade) ['C2', 'C6']
+PASS grow mode unchanged: z scale 1e-5 -> 0.5, hidden on the hold frame only 
+PASS bad mode refused 
+SELFTEST leader_fade PASS 10/10

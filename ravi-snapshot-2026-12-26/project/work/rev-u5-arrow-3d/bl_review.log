@@ -1,0 +1,44 @@
+cutter f300 Hub | local drawn=False tail_err=3.2e-08 tip_err=5.6e-08 built_len=0.0188 step=n/a
+houseboat f300 Hub | local drawn=True tail_err=3.2e-08 tip_err=4e-05 built_len=0.0220 step=n/a
+longship f300 Hub | local drawn=True tail_err=3.2e-08 tip_err=2e-05 built_len=0.0169 step=n/a
+cutter f929 Hub | local drawn=True tail_err=3.2e-08 tip_err=1.3e-07 built_len=0.0275 step=0.0000
+houseboat f929 Hub | local drawn=True tail_err=3.2e-08 tip_err=4.2e-08 built_len=0.0297 step=0.0000
+longship f929 Hub | local drawn=True tail_err=3.2e-08 tip_err=1.5e-07 built_len=0.0438 step=0.0000
+cutter f930 Hub | distant drawn=True tail_err=2.3e-07 tip_err=3.7e-07 built_len=1.0160 step=1.0230
+houseboat f930 Hub | distant drawn=True tail_err=2.3e-07 tip_err=3.6e-07 built_len=1.0196 step=1.0230
+longship f930 Hub | distant drawn=True tail_err=2.3e-07 tip_err=2.6e-07 built_len=1.0297 step=1.0230
+cutter f1500 Hub | distant drawn=True tail_err=2.3e-07 tip_err=4.1e-07 built_len=1.0143 step=n/a
+houseboat f1500 Hub | distant drawn=True tail_err=2.3e-07 tip_err=2.9e-07 built_len=1.0185 step=n/a
+longship f1500 Hub | distant drawn=True tail_err=2.3e-07 tip_err=1.5e-06 built_len=1.0293 step=n/a
+cutter f1815 Hub | local drawn=False tail_err=3.2e-08 tip_err=1.4e-07 built_len=0.0273 step=1.0230
+houseboat f1815 Hub | local drawn=False tail_err=3.2e-08 tip_err=1.5e-07 built_len=0.0292 step=1.0230
+longship f1815 Hub | local drawn=False tail_err=3.2e-08 tip_err=2.2e-07 built_len=0.0479 step=1.0230
+cutter f2295 Hub | local drawn=True tail_err=3.2e-08 tip_err=1.2e-07 built_len=0.0273 step=0.0000
+houseboat f2295 Hub | local drawn=True tail_err=3.2e-08 tip_err=1.8e-07 built_len=0.0292 step=0.0000
+longship f2295 Hub | local drawn=True tail_err=3.2e-08 tip_err=1.3e-07 built_len=0.0481 step=0.0000
+cutter f2296 Hub | distant drawn=True tail_err=2.3e-07 tip_err=3.6e-07 built_len=1.0143 step=1.0230
+houseboat f2296 Hub | distant drawn=True tail_err=2.3e-07 tip_err=2.7e-07 built_len=1.0185 step=1.0230
+longship f2296 Hub | distant drawn=True tail_err=2.3e-07 tip_err=3.2e-07 built_len=1.0292 step=1.0230
+cutter f3115 Hub | distant drawn=True tail_err=2.3e-07 tip_err=3.7e-07 built_len=1.0144 step=0.0000
+houseboat f3115 Hub | distant drawn=True tail_err=2.3e-07 tip_err=2.5e-07 built_len=1.0185 step=0.0000
+longship f3115 Hub | distant drawn=True tail_err=2.3e-07 tip_err=2.9e-07 built_len=1.0294 step=0.0000
+cutter f3116 Hub | local drawn=True tail_err=3.2e-08 tip_err=6.1e-08 built_len=0.0273 step=1.0230
+houseboat f3116 Hub | local drawn=True tail_err=3.2e-08 tip_err=9e-08 built_len=0.0292 step=1.0230
+longship f3116 Hub | local drawn=True tail_err=3.2e-08 tip_err=9.4e-08 built_len=0.0480 step=1.0230
+cutter f3380 Hub | local drawn=True tail_err=3.2e-08 tip_err=0 built_len=0.0277 step=n/a
+houseboat f3380 Hub | local drawn=True tail_err=3.2e-08 tip_err=0 built_len=0.0297 step=n/a
+longship f3380 Hub | local drawn=True tail_err=3.2e-08 tip_err=0 built_len=0.0476 step=n/a
+JUMPS/FAULTS (9):
+  cutter f930 VISIBLE TAIL JUMP 1.023 u (len 0.0275 -> 1.0160)
+  houseboat f930 VISIBLE TAIL JUMP 1.023 u (len 0.0297 -> 1.0196)
+  longship f930 VISIBLE TAIL JUMP 1.023 u (len 0.0438 -> 1.0297)
+  cutter f2296 VISIBLE TAIL JUMP 1.023 u (len 0.0273 -> 1.0143)
+  houseboat f2296 VISIBLE TAIL JUMP 1.023 u (len 0.0292 -> 1.0185)
+  longship f2296 VISIBLE TAIL JUMP 1.023 u (len 0.0481 -> 1.0292)
+  cutter f3116 VISIBLE TAIL JUMP 1.023 u (len 1.0144 -> 0.0273)
+  houseboat f3116 VISIBLE TAIL JUMP 1.023 u (len 1.0185 -> 0.0292)
+  longship f3116 VISIBLE TAIL JUMP 1.023 u (len 1.0294 -> 0.0480)
+REVIEW BLENDER FAIL
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+
+Blender quit

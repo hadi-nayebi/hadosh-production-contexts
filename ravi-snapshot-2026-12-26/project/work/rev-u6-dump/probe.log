@@ -1,0 +1,34 @@
+$ wrong sha
+FAIL reference hash: before ba0ea40b57107945fb393d0e44c7dd88a253a76d6b8dc5490d1daff7dd7d0652 after ba0ea40b57107945fb393d0e44c7dd88a253a76d6b8dc5490d1daff7dd7d0652 expected 0000000000000000000000000000000000000000000000000000000000000000
+CHECK_DUMP v5g FAIL (1)
+rc=1
+$ wrong frames
+FAIL n_frames 2346 != 2345
+FAIL mw.f32 frames 2346 != 2345
+FAIL col.f32 frames 2346 != 2345
+FAIL pres.u8 frames 2346 != 2345
+FAIL ch.f32 frames 2346 != 2345
+FAIL inventory frames [1, 2346] != 2345
+FAIL ch.f32 shape [2346, 374] != [2345, 374 channels]; cannot judge unreadable
+CHECK_DUMP v5g FAIL (7)
+rc=1
+$ missing inv
+FAIL inventory dump unreadable: [Errno 2] No such file or directory: 'unit6-build/dump/nope.json'
+FAIL reference hash: before ba0ea40b57107945fb393d0e44c7dd88a253a76d6b8dc5490d1daff7dd7d0652 after ba0ea40b57107945fb393d0e44c7dd88a253a76d6b8dc5490d1daff7dd7d0652 expected ba0ea40b57107945fb393d0e44c7dd88a253a76d6d0652
+CHECK_DUMP v5g FAIL (2)
+rc=1
+$ unseen: uppercase sha
+FAIL reference hash: before ba0ea40b57107945fb393d0e44c7dd88a253a76d6b8dc5490d1daff7dd7d0652 after ba0ea40b57107945fb393d0e44c7dd88a253a76d6b8dc5490d1daff7dd7d0652 expected BA0EA40B57107945FB393D0E44C7DD88A253A76D6B8DC5490D1DAFF7DD7D0652
+CHECK_DUMP v5g FAIL (1)
+rc=1
+$ unseen: wrong-shape inv (eval header as inventory)
+FAIL inventory dump has no objects
+CHECK_DUMP v5g FAIL (1)
+rc=1
+$ unseen: frames 2346.0
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/unit2-build/check_dump.py", line 920, in <module>
+    frames = int(a[a.index('--frames') + 1]); sha = a[a.index('--sha') + 1]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '2346.0'
+rc=1

@@ -1,0 +1,116 @@
+{
+ "verdict": "PASS",
+ "problems": [],
+ "frames": 3380,
+ "samples": 5408000,
+ "v7a_envelope_vs_shipped_bed_lsb24": 0.998,
+ "music": {
+  "recording": "clean-music/src/workshop-score.f32.wav",
+  "in_sample": 2849864,
+  "in_s": 59.372,
+  "out_sample": 8257864,
+  "out_s": 172.039,
+  "v7a_out_sample": 8027464,
+  "end_extension_samples": 230400,
+  "end_extension_s": 4.8,
+  "restart_xfade_from_sample": 11694735,
+  "unit4_frames": 1950,
+  "plan_xf_from_sample": 11713935,
+  "recording_samples": 12577536,
+  "margin_to_recording_end_s": 89.993,
+  "unit6_in_sample_next": 8257864,
+  "one_run_from_1s_lsb24": 0.031,
+  "bed_equals_v7a_from_1s_to_first_insert": true
+ },
+ "word_blocks": {
+  "count": 176,
+  "identical": 176,
+  "not_identical": []
+ },
+ "known_bads": {
+  "one sample short": "caught",
+  "bed +4 LSB edit": "caught",
+  "music cut (bed spliced 1 frame)": "caught",
+  "word block moved 1 frame": "caught",
+  "wrong in-point (1 s earlier run)": "caught",
+  "bed not extended (v7A-length run, silent end)": "caught",
+  "effect mixed into the bed": "caught",
+  "effect mixed into the mix": "caught"
+ },
+ "join_4_5": {
+  "step": 0.0004171090040472336,
+  "local_p999": 0.06357074588863254,
+  "ok": true,
+  "bed_first_1s_dB": -42.5
+ },
+ "loudness": {
+  "lufs": -14.7,
+  "true_peak": -1.9,
+  "ok": true
+ },
+ "loudness_v7a": {
+  "lufs": -14.7,
+  "true_peak": -1.9,
+  "ok": true
+ }
+}
+pause_check {"threshold_db": -44.84, "silences_measured": 42, "rows": 42, "verdicts": {"n/a": 10, "IN": 30, "KEPT-OVER": 2}}
+  v7A     1-   21 -> GEN     1-   21  21 f 0.700 s head       n/a measured=True
+  v7A    52-   68 -> GEN    52-   99  48 f 1.600 s rhetorical IN measured=True
+  v7A   240-  350 -> GEN   271-  381 111 f 3.700 s sentence   KEPT-OVER (named: B049.1 silent lift, transcript beat (Cut 16 inventory U5-07): intentional) measured=True
+  v7A   400-  415 -> GEN   431-  451  21 f 0.700 s sentence   IN measured=True
+  v7A   530-  548 -> GEN   566-  586  21 f 0.700 s sentence   IN measured=True
+  v7A   616-  624 -> GEN   654-  674  21 f 0.700 s sentence   IN measured=True
+  v7A   723-  748 -> GEN   773-  798  26 f 0.867 s sentence   IN measured=True
+  v7A   786-  833 -> GEN   836-  883  48 f 1.600 s rhetorical IN measured=True
+  v7A   932-  951 -> GEN   982- 1002  21 f 0.700 s sentence   IN measured=True
+  v7A  1002- 1013 -> GEN  1053- 1073  21 f 0.700 s sentence   IN measured=True
+  v7A  1043- 1068 -> GEN  1103- 1128  26 f 0.867 s sentence   IN measured=True
+  v7A  1086- 1177 -> GEN  1146- 1237  92 f 3.067 s sentence   KEPT-OVER (named: "Look closer." 3 s beat specified in the locked transcript (U5-28): intentional) measured=True
+  v7A  1279- 1293 -> GEN  1339- 1359  21 f 0.700 s sentence   IN measured=True
+  v7A  1353- 1379 -> GEN  1419- 1445  27 f 0.900 s sentence   IN measured=True
+  v7A  1452- 1473 -> GEN  1518- 1539  22 f 0.733 s sentence   IN measured=True
+  v7A  1523- 1538 -> GEN  1589- 1609  21 f 0.700 s sentence   IN measured=True
+  v7A  1594- 1621 -> GEN  1665- 1692  28 f 0.933 s mid        n/a measured=True
+  v7A  1715- 1742 -> GEN  1786- 1813  28 f 0.933 s mid        n/a measured=True
+  v7A  1793- 1818 -> GEN  1864- 1889  26 f 0.867 s sentence   IN measured=True
+  v7A  1869- 1895 -> GEN  1940- 1966  27 f 0.900 s sentence   IN measured=True
+  v7A  1966- 1991 -> GEN  2037- 2062  26 f 0.867 s sentence   IN measured=True
+  v7A  2023- 2033 -> GEN  2094- 2104  11 f 0.367 s mid        n/a measured=True
+  v7A  2088- 2129 -> GEN  2159- 2200  42 f 1.400 s sentence   IN measured=True
+  v7A  2150- 2159 -> GEN  2221- 2230  10 f 0.333 s mid        n/a measured=True
+  v7A  2197- 2207 -> GEN  2268- 2278  11 f 0.367 s mid        n/a measured=True
+  v7A  2257- 2277 -> GEN  2328- 2348  21 f 0.700 s sentence   IN measured=True
+  v7A  2291- 2299 -> GEN  2362- 2370   9 f 0.300 s mid        n/a measured=True
+  v7A  2346- 2367 -> GEN  2417- 2438  22 f 0.733 s sentence   IN measured=True
+  v7A  2415- 2425 -> GEN  2486- 2506  21 f 0.700 s sentence   IN measured=True
+  v7A  2525- 2537 -> GEN  2606- 2626  21 f 0.700 s sentence   IN measured=True
+  v7A  2572- 2587 -> GEN  2661- 2681  21 f 0.700 s sentence   IN measured=True
+  v7A  2609- 2620 -> GEN  2703- 2723  21 f 0.700 s sentence   IN measured=True
+  v7A  2677- 2695 -> GEN  2780- 2800  21 f 0.700 s sentence   IN measured=True
+  v7A  2738- 2747 -> GEN  2843- 2863  21 f 0.700 s sentence   IN measured=True
+  v7A  2787- 2798 -> GEN  2903- 2923  21 f 0.700 s sentence   IN measured=True
+  v7A  2830- 2838 -> GEN  2955- 2975  21 f 0.700 s sentence   IN measured=True
+  v7A  2914- 2927 -> GEN  3051- 3071  21 f 0.700 s sentence   IN measured=True
+  v7A  2952- 2984 -> GEN  3096- 3128  33 f 1.100 s sentence   IN measured=True
+  v7A  3027- 3035 -> GEN  3171- 3179   9 f 0.300 s mid        n/a measured=True
+  v7A  3069- 3093 -> GEN  3213- 3237  25 f 0.833 s sentence   IN measured=True
+  v7A  3128- 3136 -> GEN  3272- 3280   9 f 0.300 s mid        n/a measured=True
+  v7A  3218- 3236 -> GEN  3362- 3380  19 f 0.633 s tail       n/a measured=True
+  fill f60 +31 tile [57, 62] fill -60.8 dB peak -49.0 dBFS edge in 0.00012 out 0.00012
+  fill f407 +5 tile [404, 408] fill -69.5 dB peak -62.0 dBFS edge in 0.00001 out 0.00001
+  fill f539 +2 tile [542, 543] fill -74.5 dB peak -64.5 dBFS edge in 0.00001 out 0.00001
+  fill f620 +12 tile [617, 618] fill -63.8 dB peak -52.2 dBFS edge in 0.00016 out 0.00016
+  fill f941 +1 tile [935, 942] fill -87.9 dB peak -77.3 dBFS edge in 0.00001 out 0.00001
+  fill f1007 +9 tile [1004, 1012] fill -79.9 dB peak -67.6 dBFS edge in 0.00003 out 0.00003
+  fill f1286 +6 tile [1285, 1291] fill -79.6 dB peak -68.4 dBFS edge in 0.00002 out 0.00002
+  fill f1530 +5 tile [1529, 1537] fill -68.3 dB peak -58.4 dBFS edge in 0.00002 out 0.00002
+  fill f2420 +10 tile [2416, 2418] fill -64.8 dB peak -46.3 dBFS edge in 0.00044 out 0.00045
+  fill f2531 +8 tile [2528, 2529] fill -62.7 dB peak -47.5 dBFS edge in 0.00032 out 0.00032
+  fill f2579 +5 tile [2577, 2587] fill -66.3 dB peak -55.5 dBFS edge in 0.00013 out 0.00013
+  fill f2614 +9 tile [2610, 2619] fill -67.1 dB peak -55.8 dBFS edge in 0.00009 out 0.00009
+  fill f2686 +2 tile [2682, 2693] fill -68.8 dB peak -61.4 dBFS edge in 0.00002 out 0.00002
+  fill f2742 +11 tile [2740, 2746] fill -68.7 dB peak -59.4 dBFS edge in 0.00003 out 0.00003
+  fill f2792 +9 tile [2789, 2797] fill -68.4 dB peak -58.1 dBFS edge in 0.00008 out 0.00008
+  fill f2834 +12 tile [2831, 2833] fill -64.9 dB peak -52.6 dBFS edge in 0.00011 out 0.00011
+  fill f2920 +7 tile [2919, 2926] fill -66.2 dB peak -54.8 dBFS edge in 0.00018 out 0.00018

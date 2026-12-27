@@ -1,0 +1,28 @@
+recursive synonym paths ['scene.cycles.transparent', 'scene.exposure', 'scene.film_transparent', 'scene.gamma', 'scene.look', 'scene.render_post.use_sequencer', 'scene.view_transform', 'scene.world', 'world.color']
+world keys ['anim', 'color', 'lib', 'name', 'nodes', 'use_nodes'] color len 3
+render_post keys ['use_compositing', 'use_sequencer', 'use_single_layer']
+rows 21 verdicts {'PASS': 17, 'NAMED-UNJUDGED': 4} outside []
+count_outside 0
+plant scene.display_device 'sRGB' -> NEAR-MISS
+plant view_transform 'Standard' -> NEAR-MISS
+plant world.color.3 0.0 -> NEAR-MISS
+plant scene.look 'none' -> FAIL-VALUE
+plant scene.look None -> NONFINITE
+plant scene.exposure [0.0] -> NONFINITE
+plant world.nodes [] -> FAIL-VALUE
+plant world.anim {} -> FAIL-VALUE
+plant scene.gamma -1.0 -> FAIL-EXPOSURE-DRIFT
+plant world.node.strength 0.0 -> FAIL-VALUE
+plant world.node.mute 0 -> NONFINITE
+plant scene.view_transform ['Standard'] -> NONFINITE
+plant display_device 'Rec709' -> NAMED-UNJUDGED
+plant sequencer_colorspace 'sRGB' -> NAMED-UNJUDGED
+plant scene.render_post.use_sequencer 0 -> NONFINITE
+keyplant ['scene.look'] RAISES TypeError unhashable type: 'list'
+keyplant {'x': 1} RAISES TypeError unhashable type: 'dict'
+keyplant None RAISES TypeError expected string or bytes-like object, got 'NoneType'
+keyplant 3 RAISES TypeError expected string or bytes-like object, got 'int'
+extra world leaf rows 21 verdicts {'PASS': 17, 'NAMED-UNJUDGED': 4} outside []
+color 4ch rows 21 verdicts {'PASS': 17, 'NAMED-UNJUDGED': 4} outside []
+extra render_post key rows 21 verdicts {'PASS': 17, 'NAMED-UNJUDGED': 4} outside []
+scene colour_space key rows 21 verdicts {'PASS': 17, 'NAMED-UNJUDGED': 4} outside ['colour_space']

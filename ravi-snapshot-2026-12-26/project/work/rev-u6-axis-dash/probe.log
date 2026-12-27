@@ -1,0 +1,29 @@
+camera_key Camera • continuous
+axis-0 alpha_spread_max 0.00000 rgb_spread 0.00000 runs_unique [(322, 671)] centre_move_max 0.00e+00 step_med 0.006066 step_spread 2.83e-07 duty 0.5500 radius 0.000121
+axis-1 alpha_spread_max 0.00000 rgb_spread 0.00000 runs_unique [(331, 671)] centre_move_max 0.00e+00 step_med 0.006066 step_spread 1.31e-07 duty 0.5500 radius 0.000121
+axis-2 alpha_spread_max 0.00000 rgb_spread 0.00000 runs_unique [(341, 671)] centre_move_max 0.00e+00 step_med 0.006066 step_spread 3.01e-07 duty 0.5500 radius 0.000121
+axis-0 start_err 2.13e-07 end_err 5.02e-07 len_world 0.121315 dash+gap 38.808 phase-gap/2 0.0000
+axis-1 start_err 3.93e-07 end_err 4.49e-07 len_world 0.121315 dash+gap 6.613 phase-gap/2 0.0000
+axis-2 start_err 4.29e-07 end_err 4.79e-07 len_world 0.121315 dash+gap 38.193 phase-gap/2 -0.0005
+axis-0 drawn [[340, 699]] alpha_first [341, 0.0083] alpha_last [699, 0.0015] mono True
+axis-1 drawn [[349, 699]] alpha_first [350, 0.0063] alpha_last [699, 0.0015] mono True
+axis-2 drawn [[359, 699]] alpha_first [359, 0.0045] alpha_last [699, 0.0015] mono True
+no axis_dashes -> [] []
+axis-only plan_arrows -> []
+unit2-build/spec plan None
+unit3-build/spec refused LayerError arrows.overlap_episodes not filled (arrows.overlap_episodes still TODO; owner LOCK-U3)
+unit4-build/spec plan (15, 0, ['arrow_children', 'arrows', 'axis_dashes', 'grid', 'hub', 'leaders'])
+unit5-build/spec plan (13, 0, ['arrow_children', 'arrows', 'axis_dashes', 'grid', 'grids', 'hub', 'hubs', 'leaders'])
+unit6-build/spec plan (0, 0, ['arrow_children', 'arrows', 'axis_dashes', 'grid', 'grids', 'hub', 'hubs', 'leaders'])
+ACCEPTED phase negative -> [(21.344, 17.464, -5.0, 1.552)]
+refused phase huge : axis-0 phase_px: non-finite or out of range
+ACCEPTED dash/gap 0.001px -> [(0.001, 0.001, 8.732, 1.552)]
+ACCEPTED width below floor (build floors) -> [(21.344, 17.464, 8.732, 0.2)]
+ACCEPTED width 500px -> [(21.344, 17.464, 8.732, 500.0)]
+refused runs beyond unit : axis_dashes.items[0]: frame must be a positive int, got 0
+refused alpha dup frame : axis_dashes.items[0] axis-0: alpha key [500, 0.6] out of range/order
+ACCEPTED color alpha 0 -> [(21.344, 17.464, 8.732, 1.552)]
+ACCEPTED id edge spaces -> [(21.344, 17.464, 8.732, 1.552)]
+refused items string : arrows.axis_dashes.items: must be a non-empty list of axis dash entries
+refused start inf : axis_dashes.items[0].start: non-finite or out of range
+PROBE DONE

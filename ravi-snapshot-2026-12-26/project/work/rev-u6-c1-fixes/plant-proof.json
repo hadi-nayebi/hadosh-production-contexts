@@ -1,0 +1,765 @@
+{
+ "job": "U6-GEN-C1",
+ "compare": "unit6-build/compare_u6.py",
+ "verdict": "FAIL",
+ "frame_range": [
+  1,
+  702
+ ],
+ "ref_frames": [
+  1,
+  674
+ ],
+ "gen_dump_header_sha256": "7053e07332d4c8270adf213acda061ba82c34bb8296f006f1430899914de88de",
+ "gen_blend_sha256": "1dffa74e290d9bf9bc4f8539c8a66c2eeddce21d08a0eba83701577b793abcb8",
+ "ref_dump_header_sha256": "ac4cd16750cc6f1f0048823816c60f7b26d89b47c7a0951dc1e58378ba49a3ce",
+ "ref_blend_sha256": "ba0ea40b57107945fb393d0e44c7dd88a253a76d6b8dc5490d1daff7dd7d0652",
+ "gen_keys": 562,
+ "ref_keys": 617,
+ "judged": {
+  "common": 347,
+  "removed_declared": 140,
+  "gen_only_declared": 6,
+  "grid_declared": 3,
+  "rotation_declared": 5,
+  "kit_geometry_declared": 58,
+  "presence_scale_declared": 26,
+  "duplicate_declared": 12
+ },
+ "worst_matrix_err": 2.07643024623394e-05,
+ "worst_colour_err": 0.14000260829925537,
+ "camera_judged_against": "spec/camera.json rig.mf9 intended path",
+ "camera_mf9_scope": [
+  1,
+  2323
+ ],
+ "camera_worst_err": 6.129398049115053e-07,
+ "camera_vs_reference_worst_err": 0.3542928993701935,
+ "tolerances": {
+  "matrix": 2e-05,
+  "colour": 0.0001,
+  "camera": 0.0001
+ },
+ "declared_entries_in_range": 225,
+ "failures": [
+  {
+   "kind": "kit-geometry-colour",
+   "object": "Shaft | canoe",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "kit-geometry-colour",
+   "object": "Head | canoe",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "presence-scale-colour",
+   "object": "Pin | canoe",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "presence-scale-colour",
+   "object": "Nucleus | canoe",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "kit-geometry-colour",
+   "object": "Shaft | carrack",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "kit-geometry-colour",
+   "object": "Head | carrack",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "presence-scale-colour",
+   "object": "Pin | carrack",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "presence-scale-colour",
+   "object": "Nucleus | carrack",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "kit-geometry-colour",
+   "object": "Shaft | coracle",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "kit-geometry-colour",
+   "object": "Head | coracle",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "presence-scale-colour",
+   "object": "Pin | coracle",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "presence-scale-colour",
+   "object": "Nucleus | coracle",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "kit-geometry-colour",
+   "object": "Shaft | galleon",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "kit-geometry-colour",
+   "object": "Head | galleon",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "presence-scale-colour",
+   "object": "Pin | galleon",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "presence-scale-colour",
+   "object": "Nucleus | galleon",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "kit-geometry-colour",
+   "object": "Shaft | houseboat",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": 0.14000260829925537
+  },
+  {
+   "kind": "kit-geometry-colour",
+   "object": "Head | houseboat",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": 0.14000260829925537
+  },
+  {
+   "kind": "kit-geometry-colour",
+   "object": "Shaft | hovercraft",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "kit-geometry-colour",
+   "object": "Head | hovercraft",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "presence-scale-colour",
+   "object": "Pin | hovercraft",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "presence-scale-colour",
+   "object": "Nucleus | hovercraft",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "kit-geometry-colour",
+   "object": "Shaft | kayak",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "kit-geometry-colour",
+   "object": "Head | kayak",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "presence-scale-colour",
+   "object": "Pin | kayak",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "presence-scale-colour",
+   "object": "Nucleus | kayak",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "kit-geometry-colour",
+   "object": "Shaft | longship",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "kit-geometry-colour",
+   "object": "Head | longship",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "presence-scale-colour",
+   "object": "Pin | longship",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "presence-scale-colour",
+   "object": "Nucleus | longship",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "kit-geometry-colour",
+   "object": "Shaft | runabout",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "kit-geometry-colour",
+   "object": "Head | runabout",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "presence-scale-colour",
+   "object": "Pin | runabout",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "presence-scale-colour",
+   "object": "Nucleus | runabout",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "kit-geometry-colour",
+   "object": "Shaft | speedboat",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "kit-geometry-colour",
+   "object": "Head | speedboat",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "presence-scale-colour",
+   "object": "Pin | speedboat",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "presence-scale-colour",
+   "object": "Nucleus | speedboat",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "kit-geometry-colour",
+   "object": "Shaft | trireme",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "kit-geometry-colour",
+   "object": "Head | trireme",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "presence-scale-colour",
+   "object": "Pin | trireme",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "presence-scale-colour",
+   "object": "Nucleus | trireme",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "kit-geometry-colour",
+   "object": "Shaft | yacht",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "kit-geometry-colour",
+   "object": "Head | yacht",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "presence-scale-colour",
+   "object": "Pin | yacht",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "presence-scale-colour",
+   "object": "Nucleus | yacht",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 1 (-1, 0)",
+   "frames": 223,
+   "first_gen": 103,
+   "last_gen": 599,
+   "worst": 0.0002893507480621338
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Drum 1 (-1, 1)",
+   "frames": 1,
+   "first_gen": 102,
+   "last_gen": 102,
+   "worst": null
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 1 (-1, 1)",
+   "frames": 141,
+   "first_gen": 104,
+   "last_gen": 599,
+   "worst": 0.00034956634044647217
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 1 (1, 0)",
+   "frames": 223,
+   "first_gen": 103,
+   "last_gen": 599,
+   "worst": 0.0002893507480621338
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Drum 1 (1, 1)",
+   "frames": 1,
+   "first_gen": 102,
+   "last_gen": 102,
+   "worst": null
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 1 (1, 1)",
+   "frames": 141,
+   "first_gen": 104,
+   "last_gen": 599,
+   "worst": 0.00034956634044647217
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 1 engraved 00 size",
+   "frames": 390,
+   "first_gen": 103,
+   "last_gen": 702,
+   "worst": 0.00035387277603149414
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Drum 1 engraved 01 mass",
+   "frames": 2,
+   "first_gen": 698,
+   "last_gen": 699,
+   "worst": null
+  },
+  {
+   "kind": "matrix",
+   "object": "Drum 1 engraved 01 mass",
+   "frames": 3,
+   "first_gen": 700,
+   "last_gen": 702,
+   "worst": 2.07643024623394e-05
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Drum 2 (-1, 0)",
+   "frames": 1,
+   "first_gen": 120,
+   "last_gen": 120,
+   "worst": null
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 2 (-1, 0)",
+   "frames": 148,
+   "first_gen": 122,
+   "last_gen": 599,
+   "worst": 0.0002893507480621338
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Drum 2 (-1, 1)",
+   "frames": 1,
+   "first_gen": 120,
+   "last_gen": 120,
+   "worst": null
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 2 (-1, 1)",
+   "frames": 143,
+   "first_gen": 122,
+   "last_gen": 599,
+   "worst": 0.0002893507480621338
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Drum 2 (1, 0)",
+   "frames": 1,
+   "first_gen": 120,
+   "last_gen": 120,
+   "worst": null
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 2 (1, 0)",
+   "frames": 148,
+   "first_gen": 122,
+   "last_gen": 599,
+   "worst": 0.0002893507480621338
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Drum 2 (1, 1)",
+   "frames": 1,
+   "first_gen": 120,
+   "last_gen": 120,
+   "worst": null
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 2 (1, 1)",
+   "frames": 143,
+   "first_gen": 122,
+   "last_gen": 599,
+   "worst": 0.0002893507480621338
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Drum 2 engraved 00 age",
+   "frames": 1,
+   "first_gen": 120,
+   "last_gen": 120,
+   "worst": null
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 2 engraved 00 age",
+   "frames": 247,
+   "first_gen": 122,
+   "last_gen": 702,
+   "worst": 0.00035387277603149414
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Drum 2 engraved 01 range",
+   "frames": 2,
+   "first_gen": 698,
+   "last_gen": 699,
+   "worst": null
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 2 engraved 01 range",
+   "frames": 2,
+   "first_gen": 701,
+   "last_gen": 702,
+   "worst": 0.0002682749181985855
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 3 (-1, 0)",
+   "frames": 211,
+   "first_gen": 142,
+   "last_gen": 599,
+   "worst": 0.0002893507480621338
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Drum 3 (-1, 1)",
+   "frames": 1,
+   "first_gen": 141,
+   "last_gen": 141,
+   "worst": null
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 3 (-1, 1)",
+   "frames": 141,
+   "first_gen": 143,
+   "last_gen": 599,
+   "worst": 0.00034956634044647217
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 3 (1, 0)",
+   "frames": 211,
+   "first_gen": 142,
+   "last_gen": 599,
+   "worst": 0.0002893507480621338
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Drum 3 (1, 1)",
+   "frames": 1,
+   "first_gen": 141,
+   "last_gen": 141,
+   "worst": null
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 3 (1, 1)",
+   "frames": 141,
+   "first_gen": 143,
+   "last_gen": 599,
+   "worst": 0.00034956634044647217
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 3 engraved 00 speed",
+   "frames": 358,
+   "first_gen": 142,
+   "last_gen": 702,
+   "worst": 0.00035387277603149414
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Drum 3 engraved 01 crew",
+   "frames": 2,
+   "first_gen": 698,
+   "last_gen": 699,
+   "worst": null
+  },
+  {
+   "kind": "matrix",
+   "object": "Drum 3 engraved 01 crew",
+   "frames": 3,
+   "first_gen": 700,
+   "last_gen": 702,
+   "worst": 2.0648352801799774e-05
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 3 engraved 01 crew",
+   "frames": 2,
+   "first_gen": 701,
+   "last_gen": 702,
+   "worst": 0.0002682749181985855
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Follow cutter",
+   "frames": 3,
+   "first_gen": 664,
+   "last_gen": 666,
+   "worst": null
+  },
+  {
+   "kind": "colour",
+   "object": "Follow cutter",
+   "frames": 6,
+   "first_gen": 682,
+   "last_gen": 692,
+   "worst": 0.00021260976791381836
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Follow houseboat",
+   "frames": 3,
+   "first_gen": 664,
+   "last_gen": 666,
+   "worst": null
+  },
+  {
+   "kind": "colour",
+   "object": "Follow houseboat",
+   "frames": 6,
+   "first_gen": 682,
+   "last_gen": 692,
+   "worst": 0.00021260976791381836
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "ID cutter",
+   "frames": 2,
+   "first_gen": 469,
+   "last_gen": 470,
+   "worst": null
+  },
+  {
+   "kind": "colour",
+   "object": "ID cutter",
+   "frames": 36,
+   "first_gen": 424,
+   "last_gen": 464,
+   "worst": 0.0003044605255126953
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "ID houseboat",
+   "frames": 2,
+   "first_gen": 469,
+   "last_gen": 470,
+   "worst": null
+  },
+  {
+   "kind": "colour",
+   "object": "ID houseboat",
+   "frames": 36,
+   "first_gen": 424,
+   "last_gen": 464,
+   "worst": 0.0003044605255126953
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Role cutter",
+   "frames": 1,
+   "first_gen": 431,
+   "last_gen": 431,
+   "worst": null
+  },
+  {
+   "kind": "colour",
+   "object": "Role cutter",
+   "frames": 14,
+   "first_gen": 402,
+   "last_gen": 428,
+   "worst": 0.0002123117446899414
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Role houseboat",
+   "frames": 1,
+   "first_gen": 431,
+   "last_gen": 431,
+   "worst": null
+  },
+  {
+   "kind": "colour",
+   "object": "Role houseboat",
+   "frames": 14,
+   "first_gen": 402,
+   "last_gen": 428,
+   "worst": 0.0002123117446899414
+  }
+ ],
+ "failure_kinds": {
+  "colour": 23,
+  "kit-geometry-colour": 24,
+  "matrix": 2,
+  "presence-mismatch": 18,
+  "presence-scale-colour": 22
+ }
+}

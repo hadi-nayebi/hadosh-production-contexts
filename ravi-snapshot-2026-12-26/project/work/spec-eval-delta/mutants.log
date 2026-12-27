@@ -1,0 +1,8 @@
+cpulock: critical waited 125.2s
+KILLED   old file (delta ignored)  (5/10 passed)
+KILLED   dloc dropped  (8/10 passed)
+KILLED   dscale dropped  (7/10 passed)
+KILLED   rotation order swapped  (8/10 passed)
+KILLED   no refusal on non-XYZ  (9/10 passed)
+KILLED   identity skip removed (arith always)  (8/10 passed)
+MUTANTS 6/6 killed

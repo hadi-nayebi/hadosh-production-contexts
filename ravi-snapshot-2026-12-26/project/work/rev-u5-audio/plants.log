@@ -1,0 +1,20 @@
+OK   u4_bed_ends_at_xf :: Unit 4 bed last 0.1 s vs rec[xf-4800:xf]: gain 0.0573, rel residual 0.0000
+VERDICT PASS (plant=None)
+OK   u4_bed_ends_at_xf :: Unit 4 bed last 0.1 s vs rec[xf-4800:xf]: gain 0.0573, rel residual 0.0000
+VERDICT FAIL music_one_run_volume_only,mix_is_voice_plus_bed (plant=bed_splice)
+OK   u4_bed_ends_at_xf :: Unit 4 bed last 0.1 s vs rec[xf-4800:xf]: gain 0.0573, rel residual 0.0000
+VERDICT FAIL music_one_run_volume_only,restart_xfade_from_current_u4_end,mix_is_voice_plus_bed (plant=bed_stretch)
+OK   u4_bed_ends_at_xf :: Unit 4 bed last 0.1 s vs rec[xf-4800:xf]: gain 0.0573, rel residual 0.0000
+VERDICT FAIL music_one_run_volume_only,mix_is_voice_plus_bed (plant=bed_loop)
+OK   u4_bed_ends_at_xf :: Unit 4 bed last 0.1 s vs rec[xf-4800:xf]: gain 0.0573, rel residual 0.0000
+VERDICT FAIL music_one_run_volume_only,mix_is_voice_plus_bed (plant=effect_in_bed)
+OK   u4_bed_ends_at_xf :: Unit 4 bed last 0.1 s vs rec[xf-4800:xf]: gain 0.0573, rel residual 0.0000
+VERDICT FAIL voice_only_bit_identical,mix_is_voice_plus_bed (plant=word_moved)
+OK   u4_bed_ends_at_xf :: Unit 4 bed last 0.1 s vs rec[xf-4800:xf]: gain 0.0573, rel residual 0.0000
+VERDICT FAIL fill_f60,fills_are_room_tone,pauses_in_bounds,mix_is_voice_plus_bed (plant=loud_fill)
+FAIL u4_bed_ends_at_xf :: Unit 4 bed last 0.1 s vs rec[xf-4800:xf]: gain 0.0388, rel residual 0.8900
+VERDICT FAIL restart_xfade_from_current_u4_end,u4_bed_ends_at_xf (plant=stale_u4)
+OK   u4_bed_ends_at_xf :: Unit 4 bed last 0.1 s vs rec[xf-4800:xf]: gain 0.0573, rel residual 0.0000
+VERDICT FAIL mix_is_voice_plus_bed (plant=mix_not_sum)
+OK   u4_bed_ends_at_xf :: Unit 4 bed last 0.1 s vs rec[xf-4800:xf]: gain 0.0573, rel residual 0.0000
+VERDICT FAIL voice_only_bit_identical,fill_f1286,fill_f1530,fill_f2420,fill_f2531,fill_f2579,fill_f2614,fill_f2686,fill_f2742,fill_f2792,fill_f2834,fill_f2920,fills_are_room_tone,pauses_in_bounds,mix_is_voice_plus_bed (plant=pause_over)

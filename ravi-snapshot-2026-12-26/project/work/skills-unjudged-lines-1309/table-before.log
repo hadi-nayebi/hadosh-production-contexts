@@ -1,0 +1,10 @@
+overrides with no matching item (loop entries for skills that never had the line): 8
+PROBLEMS (8):
+  worker_build L32: NO EXPLICIT JUDGMENT: 3. **Refuse or build every declared thing.** No silent drops: every spec list/ke
+  worker_research L74: NO EXPLICIT JUDGMENT: - (REV-U4-SCENE-DATA-AUDIT, Dec 26, 2026) A scene-data audit's absent-field judg
+  worker_research L75: NO EXPLICIT JUDGMENT: - (REV-U4-VIEWLAYER-AUDIT, Dec 26, 2026) A claimed Blender vocabulary is diffed 
+  worker_research L76: NO EXPLICIT JUDGMENT: - (REV-U4-CUSTOM-PROPS-AUDIT, Dec 26, 2026) A custom-props audit's claimed owner
+  worker_research L77: NO EXPLICIT JUDGMENT: - (REV-U4-VERTEX-GROUP-AUDIT, Dec 26 2026) A vertex-group audit's claimed owner/
+  worker_research L78: NO EXPLICIT JUDGMENT: - (REV-U4-UV-AUDIT, Dec 26 2026) A UV audit's claimed owner/non-owner sets cover
+  worker_research L79: NO EXPLICIT JUDGMENT: - (REV-U4-PARTICLE-AUDIT, Dec 26 2026) A particle audit's judge() bounds the dim
+  worker_research L80: NO EXPLICIT JUDGMENT: - (REV-U4-COLOR-ATTRIBUTE-AUDIT, Dec 26 2026) A colour-attribute audit's claimed

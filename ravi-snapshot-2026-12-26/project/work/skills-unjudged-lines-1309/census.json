@@ -1,0 +1,14 @@
+[
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 81,
+  "sec": "Builder-brief checklist",
+  "sha": "0d80f1f774e1",
+  "cited": [
+   "REV-U4-PHYSICS-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-PHYSICS-AUDIT, Dec 26 2026) A physics audit's judge() bounds the dimensions it prints or names them unjudged (huge mass, body on CAMERA/LIGHT, extra body keys, blank owner with absent field, siblings omitted PASS plants; live bodies_recorded 0, consumer declares owner+type+mass+enabled, GEN check reads built scene), its physics-modifier set names every sim modifier (OCEAN/PARTICLE_SYSTEM/MESH_CACHE/SURFACE_DEFORM outside CLOTH/SOFT_BODY/FLUID/COLLISION/DYNAMIC_PAINT; live BEVEL/WEIGHTED_NORMAL only, broad census 0), and its named limit names every unrecorded RigidBodyObject field (collision_collections, mesh_source, use_deform/use_margin/use_start_deactivated unnamed; consumer declares by owner+kind)."
+ }
+]

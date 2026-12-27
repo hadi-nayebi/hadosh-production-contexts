@@ -1,0 +1,1623 @@
+[
+ {
+  "skill": "blender_film_atomic_changes",
+  "kind": "live-unjudged",
+  "line": 31,
+  "sec": "Ground yourself in the current cut",
+  "sha": "03e004c04aa7",
+  "cited": [],
+  "ghost": [],
+  "text": "- Treat a question or a complaint as discussion, not as an instruction to change the agreed method. Diagnose inside the method and change the method only with the user's explicit yes. Optimize for watchable, correct film reaching the user sooner and for a system that measurably makes the next unit faster, never for silencing the latest signal, complaint, red check or dashboard order (Hadi, Dec 25, 2026 14:51 and 14:59)."
+ },
+ {
+  "skill": "blender_film_atomic_changes",
+  "kind": "live-unjudged",
+  "line": 35,
+  "sec": "Ground yourself in the current cut",
+  "sha": "50050631405d",
+  "cited": [],
+  "ghost": [],
+  "text": "- Turn every request, the user's or one you detect, into atomic jobs in the project register before work starts. Each job has one type, one output, its own estimate, its own worker and the skills it must read, and is running, scheduled with named dependencies, or done. Zero work debt means every request has a live job, not a line saying debt is none. Write the register only through its locked helper, never by opening and dumping the file, and record queue minutes apart from work minutes. Write each entry fresh with its own reviews, dependencies and claim proof, never by deep-copying an older entry, because copied fields point at the wrong job. Write a requirement any job discovers into the consuming job's task the same minute, not only into a review note (Dec 25, 2026). A build job enters code-done only with its structured code-done evidence record filled in the same register update, because the register refuses the transition without one and refuses weakening one already recorded. The record's shape lives in [Build worker](../worker_build/SKILL.md), \"Code-done evidence gate\"."
+ },
+ {
+  "skill": "blender_film_atomic_changes",
+  "kind": "live-unjudged",
+  "line": 37,
+  "sec": "Ground yourself in the current cut",
+  "sha": "b3b555ac29e7",
+  "cited": [],
+  "ghost": [],
+  "text": "- At the start of a unit, run the real end-to-end path early and crude, meaning a real build of the first chunk, its dump, the compare and a draft, so every fault shows at once instead of one at a time late, then plan from that full list. Chunks apply to building, not only rendering, so the earliest chunk builds and drafts as soon as its own inputs are reviewed and later-chunk gaps never hold it (Hadi, Dec 25, 2026 21:03 and 22:54)."
+ },
+ {
+  "skill": "blender_film_atomic_changes",
+  "kind": "live-unjudged",
+  "line": 61,
+  "sec": "Make one atomic change",
+  "sha": "b148f87f8525",
+  "cited": [],
+  "ghost": [],
+  "text": "- Check story order for every visible element before building or proposing it. Nothing appears on screen before the narration introduces it, and a kit default never overrides the story, so an axis, grid part, label or leader the story has not reached stays out even when the shared asset draws it by default. Use a leader line only when many word labels would otherwise be ambiguous, never between a word and its shape when only a few shapes are on screen, and count shapes and word labels over the leader's whole life before keeping it. Detail lives in [Section Zero Standards](../section_zero_standards/SKILL.md), \"Story order\" (Hadi, Dec 26, 2026 01:02)."
+ },
+ {
+  "skill": "blender_film_atomic_changes",
+  "kind": "live-unjudged",
+  "line": 75,
+  "sec": "Make one atomic change",
+  "sha": "e35abc6a2889",
+  "cited": [],
+  "ghost": [],
+  "text": "- Name the cause and the consequence before any fix. A fix that only quiets a signal is a cover, not a solution, so remove the cause or a step before adding a detector, and kill flaws where they are created. Blender, or a Blender-evaluated dump, is the only model of Blender, so retire a hand-written imitation that duplicates a Blender-evaluated comparison instead of patching it, and never build a forgery-proof gate when the build can produce its own checked output in one run. Freeze the pipeline inside a unit: no new check, gate or register rule goes in front of the film mid-unit, on-screen fixes and skill updates are never frozen, new gates land between units, and every check or review finding goes into the builder-facing task skill the same hour so the builder knows the checks before review, not at it (Hadi, Dec 25, 2026 18:21, 21:13 and 21:19, and 22:54)."
+ },
+ {
+  "skill": "blender_film_atomic_changes",
+  "kind": "live-unjudged",
+  "line": 91,
+  "sec": "Render only what the proof needs",
+  "sha": "676206adcbe7",
+  "cited": [],
+  "ghost": [],
+  "text": "- Run one render at a time on a small machine. While a render runs, heavy non-Blender steps such as encoding, frame sweeps and long test suites queue under the project priority lock wrapper, and Blender sessions take the Blender lock only, never that queue lock, because unqueued heavy steps measurably slow the render and a Blender holder blocks the checks. Short reads and register calls take no queue lock. Detail lives in [Build worker](../worker_build/SKILL.md) (measured Dec 25, 2026)."
+ },
+ {
+  "skill": "blender_film_atomic_changes",
+  "kind": "live-unjudged",
+  "line": 93,
+  "sec": "Render only what the proof needs",
+  "sha": "3c545b1036ff",
+  "cited": [],
+  "ghost": [],
+  "text": "- Expect a background render to die when the machine is replaced. After any restart, check the render process is actually alive before reporting progress, and before resuming delete zero-byte or undecodable placeholder frames, because a no-overwrite resume would skip them and leave holes in the film (Dec 25, 2026)."
+ },
+ {
+  "skill": "blender_film_atomic_changes",
+  "kind": "live-unjudged",
+  "line": 111,
+  "sec": "Verify everything else stayed put",
+  "sha": "8c0ed37fda1b",
+  "cited": [],
+  "ghost": [],
+  "text": "- Triage every review finding as must-fix or archive. Must-fix means the viewer would see it wrong, it breaks a standing rule, or it feeds wrong data into a later step. Archive means tidiness, rare unreal cases or style. A review passes when its fixed critical list is fully covered with nothing must-fix, so stop on coverage, not on a falling trend, because serious problems can surface last. Each archived item becomes a builder-skill lesson, a between-units job, or a dropped item with a reason. The same minor problem three times is a skill gap fixed at the source, and a fault found after a pass is a review escape added to the critical list. Detail lives in [Review worker](../worker_review/SKILL.md) (Hadi's yes, Dec 26, 2026 00:09)."
+ },
+ {
+  "skill": "blender_film_atomic_changes",
+  "kind": "live-unjudged",
+  "line": 129,
+  "sec": "Present and publish the result",
+  "sha": "3d9657457953",
+  "cited": [],
+  "ghost": [],
+  "text": "- Make every scheduled job and watcher check report every run, including a routine check that found nothing, with its role prefix, the time and what it found. Silence is blindness, because what never enters context cannot be judged, and a job that always finds nothing or reports stale data is itself a finding to investigate. Reply under each report with what was verified from your own evidence, the cause, the action and its visible result, the monitor's health, and the trend, plus the voice note the standing reply format requires, attached with the exact label that format names. Detail lives in [Ops worker](../worker_ops/SKILL.md) (Hadi, Dec 25, 2026 19:27 to 19:31)."
+ },
+ {
+  "skill": "blender_film_atomic_changes",
+  "kind": "live-unjudged",
+  "line": 131,
+  "sec": "Present and publish the result",
+  "sha": "52ec013937f1",
+  "cited": [],
+  "ghost": [],
+  "text": "- Give the user a finding's numbers only after its right-way review, or label them not yet checked in the same message. An unreviewed figure that later proves wrong costs more trust than the wait (Dec 25, 2026)."
+ },
+ {
+  "skill": "blender_film_atomic_changes",
+  "kind": "live-unjudged",
+  "line": 164,
+  "sec": "Reference",
+  "sha": "37e802a09a87",
+  "cited": [],
+  "ghost": [],
+  "text": "- [Section Zero Standards](../section_zero_standards/SKILL.md) holds the film-wide standards and method rules. Open it with `muse.read` before deciding labels, arrows, grids, story order, pauses, narration or render policy."
+ },
+ {
+  "skill": "blender_film_atomic_changes",
+  "kind": "live-unjudged",
+  "line": 166,
+  "sec": "Reference",
+  "sha": "f0332db5ee65",
+  "cited": [],
+  "ghost": [],
+  "text": "- [Section Zero Unit Upgrade](../section_zero_unit_upgrade/SKILL.md) holds the full per-unit process. Open it with `muse.read` before starting or upgrading a unit."
+ },
+ {
+  "skill": "blender_film_atomic_changes",
+  "kind": "live-unjudged",
+  "line": 168,
+  "sec": "Reference",
+  "sha": "8ef563323cca",
+  "cited": [],
+  "ghost": [],
+  "text": "- [Build worker](../worker_build/SKILL.md) holds builder rules, self-checks, the code-done evidence record and the render queue lock. Open it with `muse.read` before writing build code or marking a build code-done."
+ },
+ {
+  "skill": "blender_film_atomic_changes",
+  "kind": "live-unjudged",
+  "line": 170,
+  "sec": "Reference",
+  "sha": "d41b06a643b8",
+  "cited": [],
+  "ghost": [],
+  "text": "- [Review worker](../worker_review/SKILL.md) holds review triage, coverage and escapes. Open it with `muse.read` before reviewing work or judging a review."
+ },
+ {
+  "skill": "blender_film_atomic_changes",
+  "kind": "live-unjudged",
+  "line": 172,
+  "sec": "Reference",
+  "sha": "7a24a745d352",
+  "cited": [],
+  "ghost": [],
+  "text": "- [Ops worker](../worker_ops/SKILL.md) holds dashboard, role-report and watcher standards. Open it with `muse.read` before changing scheduled jobs, watchers or reports."
+ },
+ {
+  "skill": "section_zero_standards",
+  "kind": "live-unjudged",
+  "line": 110,
+  "sec": "Story order: nothing appears before the story introduces it (Hadi, Dec 26, 2026 01:02\u201301:05, watching Unit 3 C1)",
+  "sha": "54324c93a7e8",
+  "cited": [],
+  "ghost": [],
+  "text": "\"We don't need z axis here. We haven't started the z axis.\" Every visible element must already be introduced by the narration, and must help the viewer at that moment. A kit default never overrides the story: the workshop grid draws its Z axis (brass spindle) only when that grid's narration has introduced the third direction (first introduced in Unit 4: \"We need a third number, pointing straight up from the tray.\"). Decide it per grid (`sets.grid.instance.z_axis` true/false plus `z_axis_reason` naming the line); the shared grid look is unchanged. **Leader lines only when they are needed** (Hadi 01:05: \"the shape is there and the word is there and for only three or four or five boats we don't need lines like this. We can bring them when we need when we only have word labels and we have 13 of them.\"). A line between a word and its boat is used only when words alone would be ambiguous: many word labels on screen, as at the ~13-boat stage. Never draw one when the boat shape and its word are both on screen with only a few boats. Before keeping a leader, count the boat shapes and word labels on screen over its whole life. Unit 3: galleon leader removed (1\u20135 boat shapes, 0 word labels); carrack/houseboat threads and the B035 copper line kept (0 shapes, 9\u201313 word labels)."
+ },
+ {
+  "skill": "section_zero_unit_upgrade",
+  "kind": "live-unjudged",
+  "line": 55,
+  "sec": "Film-tier CI checks (the one list; source `kit/ci.py` CHECKS, tiers in `kit/CI-TIERS.md`)",
+  "sha": "367a81b393a8",
+  "cited": [
+   "KIT-ARROW-SEAT-RECORD-SYNC",
+   "KIT-CI-TIERS-DISCOVERY-R2",
+   "KIT-DRAWN-OPACITY",
+   "KIT-PREFLIGHT-ARROW-GRAPH",
+   "KIT-SELFTEST-INFO-STANDIN",
+   "REV-KIT-DRAWN-OPACITY"
+  ],
+  "ghost": [],
+  "text": "These are the plain-Python checks that judge what a viewer would see. They never stop a build, draft or render (Hadi 21:19): run the ones covering the code you touched yourself before code-done; a red one goes to its owner. Live count changes; reprint the list with `python3 -c \"import sys;sys.path.insert(0,'kit');import ci;[print(c[1],c[2],' '.join(map(str,c[3]))) for c in ci.film_checks()]\"` and treat a name missing below as a skill gap to add. cwd is PROJ (`~/workspace/projects/section-zero-blender`) unless stated; `python3` = `/usr/bin/python3`; AUD = `~/workspace/tools/audioenv/bin/python3`. | check | on screen if it is wrong | command | |---|---|---| | build-checks | the builder's frame expectations (check_expect) wrong, so a wrong scene verifies | `python3 kit/selftest_checks.py` | | builder-verify | builder VERIFY derived from the wrong spec; a wrong scene passes | `python3 kit/selftest_builder_verify.py` | | builder-dryrun | a spec key the builder reads is missing: the build crashes or mis-builds | `python3 kit/dryrun_build.py --ci` | | builder-preflight | a build_unit layer cannot build the unit spec right | `python3 kit/preflight_build.py --ci` (currently fails; owner KIT-PREFLIGHT-ARROW-GRAPH) | | encode-splice | BT.601/709 tag wrong at a join: colours shift | `python3 kit/selftest_encode_splice.py` | | eval-state-plain | evaluated-state reader wrong: every frame check and compare reads wrong data | `python3 kit/selftest_eval_state_plain.py` | | grid-asset-pure | grid placed or drawn wrong | `python3 kit/selftest_grid_asset.py` | | overlap-stable | labels/arrows collide | `python3 kit/selftest_overlap_stable.py` | | sparse-keys | motion sampled wrong (jerky or wrong path) | `python3 kit/selftest_sparse_keys.py` | | loudness | loudness off target | `AUD kit/selftest_loudness.py` | | audio | voice placement, music bed or effects wrong | `AUD kit/audio.py` | | fades | fade timing/shape wrong: pops | `python3 kit/selftest_fades.py` | | leader-fade | leader lines pop | `python3 kit/selftest_leader_fade.py` | | drawn-opacity | element judged drawn while dissolved (or closed while solid): one model `kit/drawn_opacity.py` = presence x scale/settled-full (both axes) x (1 - sz_fade); object-colour alpha is NOT a fade input in GEN; a fade-group element whose control channel is missing refuses by name; consumers check_fades, check_text_overlap, check_label_inframe (KIT-DRAWN-OPACITY); settled_scale clusters chain on <0.5% steps, so a slow-ramp element declares full_scale instead of deriving it (REV-KIT-DRAWN-OPACITY) | `python3 kit/test_drawn_opacity.py` | | u2-check-fades | Unit 2 fades on scene data | `python3 unit2-build/check_fades.py --selftest` | | presence | things appear/disappear on the wrong frame | `python3 kit/selftest_presence.py --old-dir kit/selftest_fixtures/pre-presence` | | compare-gen | every-frame compare misses a change against reused footage | `python3 unit1-build/selftest_compare_gen.py <empty scratch dir under work/>` | | set-expose-compare | workshop set exposure wrong | `python3 unit1-build/test_set_expose_compare.py` | | gate-motion-audit | arcs or grid stability wrong on evaluated frames | cwd `origin-grid/stability`: `python3 tests/test_motion_audit.py` (fails from PROJ) | | u2-export-fades | fade input feeding the fade check wrong | `python3 unit2-build/export_fades_input.py --selftest` | | u2-check-dump | dump acceptance wrong: every film check reads bad data | `python3 unit2-build/check_dump.py --selftest` | | u2-look-auto | Cycles look settings wrong | `python3 unit2-build/test_look_auto.py` | | u2-set-link | linked workshop set (LANGUAGE MODELS sign) wrong | `python3 unit2-build/check_set_link.py --selftest` | | u2-preview | preview assembly / stutter scan wrong | `python3 unit2-build/preview/selftest_preview.py` | | u2-cam-rig | camera rig wrong (only the camera moves) | `python3 unit2-build/check_cam_rig.py --selftest` | | arrow-logic | head seat/size, tethers, overlap shrink (screenshots #5-#7) | `python3 kit/test_arrow_logic.py` (currently fails; owner KIT-ARROW-SEAT-RECORD-SYNC) | | arrow-layer | built arrows, rods, leaders, hub grid wrong | `python3 kit/test_arrow_layer.py` | | draft-selftest | the draft Hadi watches is made wrong (preset, chunk render, assembly) | `python3 draft/selftest_draft.py` | | ci-tiers | the tier table could hide a film failure | `python3 kit/test_ci_tiers.py` (currently fails; owner KIT-CI-TIERS-DISCOVERY-R2) | | ci-snapshot | CI runner could hide or fake film results | `python3 kit/test_ci_snapshot.py` | | cpu-lock | CPU lock could starve CI so film checks never run | `python3 kit/test_cpulock.py` | | ci-render-detect | false serial mode starves film checks | `python3 kit/test_ci_render_detect.py` | | chunk-scope | a chunk builds with a missing or stray object | `python3 kit/test_chunk_scope.py` | | selftest-info | a code-test refusal stops a correct chunk reaching the screen | `python3 kit/test_selftest_info.py` (currently fails; owner KIT-SELFTEST-INFO-STANDIN) | | spec-eval-delta | verify flags correct objects or misses a real offset (layout delta transforms) | `python3 kit/test_spec_eval_delta.py` |"
+ },
+ {
+  "skill": "section_zero_unit_upgrade",
+  "kind": "live-unjudged",
+  "line": 101,
+  "sec": "Spec fill (`extract_spec_<unit>.py`)",
+  "sha": "9cbce017f22c",
+  "cited": [],
+  "ghost": [],
+  "text": "- Checks: `unit3-build/spec/check_skeleton.py` PASS on the filled spec; reconciliation (`python3 unit3-build/proof/spec_fill_reconcile.py`): every TODO marker filled, owned by a named job, or declared dropped-descriptive in the merge proof (`proof/spec-merge.json`) with every copied successor key present in the merged spec; channel accounting exact. Live result in OPS `skills-audit/commands/judged.json`, never from prose; the dry-run rule above."
+ },
+ {
+  "skill": "section_zero_unit_upgrade",
+  "kind": "live-unjudged",
+  "line": 134,
+  "sec": "Arrow / grid / leader layer (`kit/arrow_layer.py`) and any kit builder layer",
+  "sha": "ad5efe7ce9c4",
+  "cited": [
+   "REV-U3-C4-C6-PREP"
+  ],
+  "ghost": [],
+  "text": "- **Story order before building** (Hadi, Dec 26 01:02\u201301:05; standards \"Story order\"): before a grid, axis, leader or label goes in the spec, ask whether the narration has introduced it yet and whether it helps the viewer at that moment. `sets.grid.instance.z_axis` (bool) and `z_axis_reason` are required: no kit default decides whether the spindle is drawn. A leader stays only where many word labels make words alone ambiguous (count boat shapes and word labels from the dump across its whole life; shapes include `Fleet | *` models, not only `Model | *` \u2014 REV-U3-C4-C6-PREP: Model-only count read 0 while 1\u20132 fleet shapes were on screen 3246\u20133643); a story removal is declared in intended-differences (`removed_v6` / `must_not_draw_gen`), and compare FAILs if the removed object is drawn on any frame. Known-bads: spindle drawn in a unit before the Z axis is introduced; a leader drawn while its boat shape and word are both on screen with few boats; a leader drawn while its boat is still moving."
+ },
+ {
+  "skill": "section_zero_unit_upgrade",
+  "kind": "live-unjudged",
+  "line": 143,
+  "sec": "GEN build (`kit/build_unit.py`, chunk by chunk)",
+  "sha": "bc20c8acd533",
+  "cited": [
+   "REV-REDO-U3-GEN-C5-PHOTO-CHECK",
+   "REV-U3-GEN-C5",
+   "REV-U3-PHOTO-APPLY",
+   "REV-U3-PHOTO-REEXPOSE",
+   "U3-PHOTO-APPLY"
+  ],
+  "ghost": [],
+  "text": "- In-memory hiding and capture frames in GEN scenes (REV-U3-PHOTO-REEXPOSE, Dec 26): GEN absence is keyed CONSTANT hide_render (spec/u3-hide-render.json method line, kit.asset_place.add_presence), so setting ob.hide_render in memory is overwritten when the frame re-evaluates (frame_set, render) and after frame_set the original already carries the keyed value; remove or mute that object's hide_render fcurve first, then hide, then assert the EVALUATED hide_render after a final frame_set. Hiding a parent never hides its children: collect a rig structurally (root.children_recursive), never by a name list. A capture/still frame is read from the dump motion of what would block the view (e.g. Shutter blade travel), never from an old script's constant (exposure.py peak 2976 is stale after the retime: at 2972 the v6 blades sit mid-sweep over ~60% of frame). Photo apply order (U3-PHOTO-APPLY, Dec 26): build chunk blend -> dump -> re-expose -> check_photo_reexpose -> `kit/photo_apply.py apply --kind draft` inside Blender -> redraw draft -> record the `photo-apply` check beside the draft; no apply record = the old packed picture may show. Fake-bpy attributes must match real RNA (MaterialSlot has link/material/name, no `slot_index`: enumerate `material_slots` for the index) or the first real session crashes unnamed instead of refusing by name (REV-U3-PHOTO-APPLY). After apply, re-dump from the applied blend so dump header, compare pin and draft manifest bind it \u2014 and the re-expose check must stay re-runnable in that state: it accepts the applied binding through the photo-apply record (exposure manifest blend == record `blend_sha256_before`, GEN dump sha == record `blend_sha256_after`), with wrong before/after known-bads refusing by name; every SHA in the binding must first be a non-empty string on BOTH sides of each equality, or two missing/empty/non-SHA values compare equal and the unproven binding PASSes vacuously (REV-REDO-U3-GEN-C5-PHOTO-CHECK, Dec 26 2026: manifest blend and record before both missing/empty/int/list all PASSed; the GEN-header side already refused, the manifest side did not). A derived PASS claim is re-run at the code-done state before code-done; a sequence step that invalidates its own earlier check is a defect, not a named limit (REV-U3-GEN-C5, Dec 26 2026: check_photo_reexpose PASSed pre-apply, FAILed after apply+re-dump while all 12 pins read 0.0000 px)."
+ },
+ {
+  "skill": "section_zero_unit_upgrade",
+  "kind": "live-unjudged",
+  "line": 144,
+  "sec": "GEN build (`kit/build_unit.py`, chunk by chunk)",
+  "sha": "5e9f3ac1e6dc",
+  "cited": [
+   "AUDIT-U3-METHOD-2",
+   "REV-AUDIT-U3-METHOD-2"
+  ],
+  "ghost": [
+   "U3-58"
+  ],
+  "text": "- Method-audit findings builders must already know (AUDIT-U3-METHOD-2, Dec 25): a pulse/swell on a visible object is PULSE construction (sparse scale keys, presence by hide_render), never scale-hide; caption pills + PillRim and label colour roles rebuild through look.json (one shared material + property, not per-boat duplicate keyed materials); converted-arrow overlap shrink is kit stable_overlap_factors per episode, never a baked static head scale (v6 x0.904/x0.612); emphasis-on-word, exit-shrink-14f and text-face-constraint are declared intended differences (data in unit3-build/method_audit.json) \u2014 add them to spec/intended-differences.json and re-pin the compare before judging a chunk that contains them; v6 name tags have NO bounce (monotonic 0.03->1.0), so label-entrance-grammar is a real change to declare, not a match to claim. Method-audit evidence (REV-AUDIT-U3-METHOD-2): each class cites the row's OWN objects' dump channels with values (unrelated-object citations and inventory Driver fields do not count as dump evidence; say so if unresolved), and a taste question's premise is re-checked against the audit's own corrections before it goes to Hadi (U3-58 photo is parent=None, not lens-pinned)."
+ },
+ {
+  "skill": "section_zero_unit_upgrade",
+  "kind": "live-unjudged",
+  "line": 154,
+  "sec": "Every-frame compare (`unit2-build/compare_gen_fix1.py <dumpdir> --gen gen --ref <ref>`)",
+  "sha": "2089eb221318",
+  "cited": [
+   "REV-U2-COMPARE-2",
+   "REV-U3-COMPARE-NAN-FIX",
+   "REV-U3-GEN-BUILD",
+   "U3-COMPARE-NAN-FIX-2"
+  ],
+  "ghost": [],
+  "text": "- Known-bads: shifted object inside a declared span, recoloured member, mirrored camera, duplicate channel with wrong value first; a mapped channel judged only against its control while the control itself is anchored only inside its span (REV-U2-COMPARE-2: control + all 29 fade members at sz_fade 0.5 from f1000/f2000 PASSED) \u2014 anchor the control to the reference on every frame outside the span too. Every error value fails closed on NaN: `abs(nan) > tol` is False, so a NaN object colour PASSed compare_gen_u3 (REV-U3-GEN-BUILD, Dec 26 2026) \u2014 map non-finite errors to inf in matrix, colour, head-geometry, leader and camera paths, with a planted-NaN known-bad per path; and guard the objects no error is computed for: a drawn GEN object whose presence difference is declared (sign objects in C1), or a declared replacement judged by existence only, still needs a finite matrix/colour check, or a NaN translation there PASSes (REV-U3-COMPARE-NAN-FIX, Dec 26 2026: NaN y on 'Models | base' f400 PASSed). Fix shape (U3-COMPARE-NAN-FIX-2): one finite guard over every drawn rendered key on BOTH sides, before and independent of the branches, one `non-finite` FAIL per key by name; probes `python3 work/u3-compare-nan-2/nan2_known_bads.py` (sign, replacement, replaced v6 key, earlier paths, hidden-frame control; C1 and C2)."
+ },
+ {
+  "skill": "section_zero_unit_upgrade",
+  "kind": "live-unjudged",
+  "line": 164,
+  "sec": "Film picture checks (screen floors `unit3-build/check_screen_floors.py` via `census_screen_floors.py <out> <label>`, and any check that measures the built picture)",
+  "sha": "fe832a6e75ca",
+  "cited": [
+   "KIT-SDNA-GEN-BLEND",
+   "REV-KIT-SDNA-GEN-BLEND",
+   "REV-U3-GATE-G9-NOARROW",
+   "REV-U3-GATE-SPEC",
+   "U3-GATE-SPEC"
+  ],
+  "ghost": [],
+  "text": "- Unit 3 gate G8-G11 + desk-word font (U3-GATE-SPEC, Dec 26 2026): `python3 unit3-build/gate_u3_gen.py --range <first>-<last> --blend <GEN.blend> --blend <library.blend>` on the GEN eval dump (`unit3-build/dump-gen`), recorded beside the draft as `unit-gate`, delivery only. Window derived from spec/sets.json grid instance (appear 98 + alpha rise 6 = f104, leave 4108 - exit 24 = f4084), hub (0.1,-0.58,0.1442), tolerances motion_audit.FLIM. G11 card rects need blend geometry from the SDNA reader (`unit2-build/blendread.py` via `sdna_u3`/`screen_floors_geom`): SDNA sections pad relative to the DNA1 block start, not the file start (u3_props DNA at offset 2 mod 4; absolute alignment refused a good library, KIT-SDNA-GEN-BLEND Dec 26 2026). A truncated/corrupt blend or empty card geometry FAILs cannot-judge by name -- never pass it unjudged. Scratch decompressions are deleted when the call ends (TemporaryDirectory or try/finally rmtree), in the gate and in every selftest: /tmp is a shared 512 MB tmpfs and one leaked GEN/props/v6 decompression is 17-36 MB (REV-KIT-SDNA-GEN-BLEND, Dec 26 2026: one test_blendread_sdna run left ~115 MB, /tmp hit 100%, zstd failed 'No space left on device' and the selftest itself FAILed; a card-chunk gate run would read cannot-judge and hold a good chunk). Known-bad: `df /tmp` used before == after a gate run and a selftest run. Validate SDNA count fields (totvert etc.) >= 0 before reading so a corrupt count refuses by name, not with a struct.error traceback. Selftests: `python3 unit3-build/test_gate_u3_gen.py` and `python3 unit3-build/test_blendread_sdna.py`. G11 judges settled and moving clearance as separate classes per pair (motion_audit split): keeping only the single worst gap lets a moving closest approach hide a settled gap under 8 px (REV-U3-GATE-SPEC, Dec 26: settled 7 px + moving 0.3 px PASSed as a flag); the known-bad is that pair, and it must FAIL. G9 subjects are per frame, never per range: the grid origin is a subject on its drawn frames (arrowless c02 PASSes on grid-vs-hub), and every drawn Shaft tail / Rod plane is judged against the hub on EVERY drawn frame, including frames where the grid is not drawn -- intersecting arrow-drawn with grid-drawn lets a disjoint arrow pass unjudged while the row claims \"all within\" (REV-U3-GATE-G9-NOARROW, Dec 26: grid f1-6 on hub + shaft tail 0.05 u off hub f7-12 PASSed); the known-bads are that disjoint shaft and rod, and both must FAIL."
+ },
+ {
+  "skill": "section_zero_unit_upgrade",
+  "kind": "live-unjudged",
+  "line": 171,
+  "sec": "Draft chunk (`draft/render_chunk.sh`, `draft/chunk_stills.py`, `draft/assemble_draft.py`)",
+  "sha": "f084ea7a76eb",
+  "cited": [
+   "DAILY-U3-C2",
+   "KIT-BUILD-NO-CI-GATE-3",
+   "REV-KIT-BUILD-NO-CI-GATE-3",
+   "U3-GEN-BUILD"
+  ],
+  "ghost": [],
+  "text": "- **Compare pin contract (KIT-BUILD-NO-CI-GATE-3, Dec 25 2026).** Whoever writes a unit's GEN every-frame compare writes its pin `draft/<unit>/compare.json` in the same job, and a reviewed job re-pins after any edit. Keys (exact): `unit`; `script` = `unit<N>-build/compare_gen_*.py` (regular file, not a symlink; `compare_extras2.py` or another unit's script refuse); `script_sha256`; `dump_dir` (project-relative); `gen_label` / `ref_label` (different: equal labels = the reference judged against itself, refused); `ref_source_sha256` (the reference blend SHA in the reference dump header); `ref_files_sha256` (SHA-256 of every `<ref_label>.*` dump file); `args` (only `--gen --ref --out` and the placeholders `{dump_dir} {gen} {ref} {out}`, exactly one `--out {out}`; `--selftest`/`--help` refused); `proof_job` (the `job` its proof JSON carries); optional `note`. The compare must exit 0 only on PASS and write its `--out` proof JSON with `job`, `verdict`, `n_fails`, `frames` [first, last]. film_gate itself checks before running: GEN dump header `sha256_before == sha256_after ==` chunk manifest `blend_sha256` (else \"proof from another blend\"), chunk blend != reference, reference header == pin, both dumps' `frames` cover the chunk, reference files match the pin, script bytes match the pin; after: no dump file or script changed, proof at film_gate's own path says PASS for the chunk range. Delivery re-checks every recorded required check against the live manifest, pin, script and proof; old (round-2) records refuse \u2014 re-record. Unit 2 pin: `draft/u2/compare.json` \u2192 `unit2-build/compare_gen_fix1.py`, reference FIX1 `c4b010e9\u2026`. Unit 3 pin is owed by U3-GEN-BUILD with `unit3-build/compare_gen_u3.py` (reference U3 v6 `a61a5be8\u2026`); until then `record u3 <chunk> every-frame-compare` refuses \"no compare pin\". **Per-chunk pin (DAILY-U3-C2, Dec 26 2026):** a chunk drawn from its own GEN blend (chunk-scoped build) carries its own pin `draft/<unit>/<chunk>/compare.json` (`pin_compare.py ... --chunk <chunk> --write`), which wins over the unit pin for that chunk; an invalid chunk pin refuses, never falls back. One unit pin names one dump/blend, so with two chunk blends the joined delivery refused on pin mismatch whichever pin was live (c01 dump-gen vs c02 dump-gen-c02). Probes before code-done on any film_gate change: `bash work/no-ci-gate-3/known_bads_3.sh` (honest records + deliveries admit; every known-bad refuses by name; dest ends with only a.mp4, a2.mp4, e2.mp4) and `python3 work/no-ci-gate-3/mutants_3.py` (every mutant killed). The round-2 script `work/no-ci-gate-2/bypass_probes-2.sh` uses the retired `-- CMD` form for required checks and is superseded. **A pin covers the judge's DATA as well as its code (REV-KIT-BUILD-NO-CI-GATE-3, 22:44 Dec 25, shortcut):** a compare's verdict also comes from the files it reads (Unit 2: `unit2-build/spec/intended-differences.json`, layout, fades, look, render). Editing one flight span flipped PASS->FAIL with script and pin unchanged, and an edit after a PASS record was delivered unnoticed. Known-bads any delivery gate must refuse: declarations/spec input edited after pin or after record; GEN dump data file rewritten under an unchanged header (an interrupted re-dump). Builders of a GEN compare: list every input file the compare reads; never clear a compare FAIL by widening or adding an intended-differences entry without a reviewed re-pin. Probes: `bash work/rev-no-ci-gate-3/probes.sh`."
+ },
+ {
+  "skill": "section_zero_unit_upgrade",
+  "kind": "live-unjudged",
+  "line": 172,
+  "sec": "Draft chunk (`draft/render_chunk.sh`, `draft/chunk_stills.py`, `draft/assemble_draft.py`)",
+  "sha": "02a55347711b",
+  "cited": [
+   "KIT-BUILD-NO-CI-GATE-4",
+   "REV-KIT-BUILD-NO-CI-GATE-4"
+  ],
+  "ghost": [],
+  "text": "- **Judge's inputs bound (KIT-BUILD-NO-CI-GATE-4, 23:05 Dec 25 2026; supersedes the pin key list above where they differ).** Pins are written ONLY by `python3 draft/pin_compare.py <unit> <script> <dump_dir> <gen> <ref> <PROOF_JOB> --by <reviewed job> --write`: it runs the compare under `draft/trace_open.py` (PEP 578 audit hook on `open`, listings, process starts; `python3 -I -X pycache_prefix=<fresh dir>`) on the honest dumps and writes `inputs_sha256` = {project path: SHA-256} of EVERY project file the compare read other than the script, the sealed GEN files and the pinned reference files \u2014 never a hand list. New pin keys: `inputs_sha256` (required; a round-3 pin without it refuses \"re-pin\"), `pinned_by`, `pinned_at`. film_gate checks every pinned input before the run (refuses 4, no record), after it and at delivery (\"compare input X edited after it was pinned\"), runs the compare itself under the tracer, and FAILS a run that read a project file not in the pin, any non-system file outside the project (`/tmp`, `/dev/shm`, `/run` count as outside), an unsealed `<gen>.*` file in the dump folder, started a process, read a file that is gone by the end of the run, never saw its own script opened (tracer not watching), or left no trace (os._exit/kill). The record stores `inputs_sha256`, `gen_seal_sha256`, `tracer_sha256`, `trace_sha256`; delivery re-checks all of them plus the GEN seal and live GEN/reference bytes. **GEN dump seal:** `unit1-build/gen_proof_dump.py` removes the old `<label>.json` before writing data and writes the header LAST, atomically, with `files_sha256` of its four data files and `head_sha256` over the header's own content (canonical JSON without the two seal keys; `film_gate.head_digest`); film_gate refuses a GEN header without the seal (\"re-dump\"), a header edited after sealing (keys/shapes re-map data), shapes not naming the four data files or not positive integers, a data file whose size is not its shape, and any data file not matching its hash. Reference dumps are not re-sealed (pinned by `ref_files_sha256`). Proof `n_fails` must be the integer 0 (missing, null, bool, float, text refuse). Compare builders: pure Python, no subprocess, read only project files; declarations in a spec JSON the compare reads (it becomes a pinned input). Unit 2 re-dumped with the sealing dumper (~23:00, 511 s): all four data files byte-identical to the live dump, so only the header was replaced (head_sha256 added by the same canonical function the dumper uses; proved equal in a 20-frame Blender run); pin re-traced (5 inputs: `unit2-build/spec/{intended-differences,layout,fades,look,render}.json`). This is an accident guard (a stale/half-written/edited input refuses), not a forgery-proof gate: code running inside the compare process can defeat an in-process audit hook. Known limits (REV-KIT-BUILD-NO-CI-GATE-4): `head_sha256` excludes `files_sha256`, so GEN data rewritten WITH a hand-updated `files_sha256` re-seals and admits \u2014 never hand-edit dump data/header to clear a FAIL, re-dump (fix candidate between units: `head_digest` over `files_sha256` too); reads done in C without Python `open` (e.g. a C extension's fopen) are invisible to the audit hook; folder listings are recorded, not judged. Probes before code-done on any film_gate change: `bash work/no-ci-gate-4/probes4.sh` (R1, R2a, R2b refuse by name), `bash work/no-ci-gate-4/known_bads_4.sh`, `python3 work/no-ci-gate-4/kb_catalogue.py assert` (known-bad catalogue on proof/seal/inputs/trace readers), `python3 work/no-ci-gate-4/mutants_4.py` (27/29 killed Dec 25; 2 survived defence-in-depth checks \u2014 after-run input recheck, trace shape \u2014 delivery/other checks still refuse; REV-KIT-BUILD-NO-CI-GATE-4), `python3 draft/selftest_draft.py`."
+ },
+ {
+  "skill": "worker_build",
+  "kind": "live-unjudged",
+  "line": 30,
+  "sec": "Rules reviewers keep finding (read before writing code; Dec 25, 2026, from every shortcut verdict since noon)",
+  "sha": "8e18285598e0",
+  "cited": [
+   "SYS-ARCHIVE-GAP-BASELINE-DEC26B"
+  ],
+  "ghost": [],
+  "text": "1. **Read derived values from the source; never synthesise them.** Every number, handle, anchor, pin, frame, count and superlative is re-derived by script from the field it claims (dump, reviewed fill, authoritative file), and the source is named. A pinned file is checked against the source it claims to be, not \"exists\". Hand-measured frames are keyed to their footage (file + frames + SHA). A derived value is not done until it carries its reproduction beside it: the source (file + field, and for a row claim that row's own objects/channels), the basis (window, population and denominator for any rate or percentage), and the exact command that prints it, stored with its log; re-run that command right before code-done and diff its output against every quoted value (archive 2026-12-26, rule 1 x3: bounce count 548 for 573, frames 246-261 copied from another row instead of the dump's 202-219, percentages quoted with no window beside a different window's numbers). If you cannot write the command, do not quote the number. Command form, in skills and reports alike: one backticked span starting python3, bash or AUD plus a real script path or -c body, no placeholder and no elision (those are listed by the runner, never run), with the working folder named on the same line before the span, because no marker means PROJ and an OPS command then runs in the wrong folder and fails (worker_review archive_report, rc 2, Dec 26). Right forms, verbatim: from PROJ `python3 kit/dryrun_build.py unit3-build/spec --range 1-842`; from OPS `python3 jobsdb.py check`. A command that fails on live inputs needs an open owner job recorded for it and named on every line that names the command (skill-edits bullet below). Evidence READMEs obey the same form as code_done derived entries: one entry per command and the log is that command's output alone -- a combined log gets one entry per command in it, or a stored script that runs them all and is named exactly; a placeholder path in a README or a derived command narrower than the log it claims is a rule 1 defect even when a runnable script sits beside it (archive worker_build rule 1 x8, Dec 26 2026; SYS-ARCHIVE-GAP-BASELINE-DEC26B)."
+ },
+ {
+  "skill": "worker_build",
+  "kind": "live-unjudged",
+  "line": 32,
+  "sec": "Rules reviewers keep finding (read before writing code; Dec 25, 2026, from every shortcut verdict since noon)",
+  "sha": "6cc1dd4d2c9e",
+  "cited": [
+   "REV-SKILL-CHECKS-IN-SKILLS-2",
+   "REV-SKILLS-RIGHT-WAY-AUDIT",
+   "REV-SKILLS-RIGHT-WAY-AUDIT-2",
+   "REV-SYS-CLERK-FULL-BODIES",
+   "REV-SYS-KNOWN-BAD-CATALOGUE",
+   "REV-SYS-PREVIEW-ESTIMATE-PASS"
+  ],
+  "ghost": [],
+  "text": "3. **Refuse or build every declared thing.** No silent drops: every spec list/key is built, cross-checked or refused by name; declared-but-missing and empty evidence refuse by name (`all([])` passes vacuously). The container is declared too: a rows/records file whose container key is missing or not a list refuses by name, never defaults to an empty list that writes an empty result rc 0 (REV-SYS-CLERK-FULL-BODIES, Dec 26: chat_scan main() turned `{}`/`{\"rows\":{}}` into an empty chat-scan.json, blinding the auditor VOICE scan; an honest empty list still passes). The same holds for audits and classifications: a default class stamped on every item you didn't touch is a vacuous pass, not a verdict; record a judgment per item, and grep the untouched set for every pattern you fixed elsewhere (REV-SKILLS-RIGHT-WAY-AUDIT, Dec 25: \"render only changed frames\" marked outdated in 2 lines, left \"right way\" by default in 3 others). A judgment reason that asserts a live code fact (\"exists\", \"calls\", \"enforced by\", \"refuses\") is checked against the code before you write it, never inferred (REV-SKILLS-RIGHT-WAY-AUDIT-2: a skill line said jobsdb refuses code-done without review coverage; that job was never built). A \"never X\" claim is probed at every fallback: a missing/None/NaN/bool producer field must read as unproven, never fall back to another field (REV-SYS-PREVIEW-ESTIMATE-PASS: a complete pass A fell back to the moving last_frame_t). A catalogue or scanner never caps its sites silently and never treats a crash as a pass (REV-SYS-KNOWN-BAD-CATALOGUE). \"I ran it: rc 0\" is evidence only as a stored log beside the work, re-run right before code-done on the live inputs (REV-SKILL-CHECKS-IN-SKILLS-2: the reconcile command was reported rc 0 but exits 1 on the merged spec since 21:53)."
+ },
+ {
+  "skill": "worker_build",
+  "kind": "live-unjudged",
+  "line": 33,
+  "sec": "Rules reviewers keep finding (read before writing code; Dec 25, 2026, from every shortcut verdict since noon)",
+  "sha": "04cd02d6d3cd",
+  "cited": [
+   "SYS-ARCHIVE-GAP-BASELINE-DEC26B"
+  ],
+  "ghost": [],
+  "text": "4. **Values, not shapes.** Refuse NaN, inf, huge ints (10**400), bools, wrong enums, reflected/sheared matrices, duplicate identities, out-of-bound spans. Pin a full basis, not a max scale. Every limit, threshold or class boundary is probed at the boundary value itself, one step inside and one step outside (float limits: the decimal boundary and its float neighbours, where 0.1+0.0001 already exceeds 0.0001), plus the no-previous case (first frame, empty history); state the direction in the evidence -- a boundary that only strictens or still reports is archive material with a live census showing no real input lands on it, a boundary that loosens, hides or passes is must-fix (archive worker_review critical: boundary value x3, Dec 26 2026; SYS-ARCHIVE-GAP-BASELINE-DEC26B)."
+ },
+ {
+  "skill": "worker_build",
+  "kind": "live-unjudged",
+  "line": 37,
+  "sec": "Rules reviewers keep finding (read before writing code; Dec 25, 2026, from every shortcut verdict since noon)",
+  "sha": "05ec8f0f8c55",
+  "cited": [
+   "SYS-ARCHIVE-GAP-BASELINE-DEC26B"
+  ],
+  "ghost": [],
+  "text": "8. **Use the pipeline's single source of truth** (e.g. `sz_fade` opacity, declared billboard kind, one detector shared by every consumer, one spec entry as the only source of a value several checks consume); never keep a private model or a per-record copy of the same fact. Classify things by what they do (content), not by their file or container name. A check that reads a copy (a prompt copied into a doc, a chunk copy of a merged spec/check file) proves nothing about the live source: read the live source where a script can reach it; where it cannot, the copy carries a must-match note naming the live source and the review diffs live against copy verbatim, and reconciling copies preserves every hunk that lives in only one copy or fails loudly when it is lost (archive checked copy vs live source x3, Dec 26 2026; SYS-ARCHIVE-GAP-BASELINE-DEC26B)."
+ },
+ {
+  "skill": "worker_build",
+  "kind": "live-unjudged",
+  "line": 38,
+  "sec": "Rules reviewers keep finding (read before writing code; Dec 25, 2026, from every shortcut verdict since noon)",
+  "sha": "86b0c1ddaa0b",
+  "cited": [
+   "REV-SYS-UNSEEN-SPELLINGS-GAP-2",
+   "REV-SYS-UNSEEN-SPELLINGS-GAP-3"
+  ],
+  "ghost": [],
+  "text": "9. **Hermetic, race-free tests.** Assert only on processes/files the test created (or a fake `/proc`); readiness by signal, never sleep; identity by exe/comm, never cmdline substring. Mutants and live-edit probes run on temp copies only. A test that replays live rows (archive, register) asserts each row's behaviour and derives its expected count from the rows present, never pins the live count: the archive grows by design, so an exact pin (`live rows since baseline = 3`) went red three minutes after code-done when the next row landed, and the report-tier consumer read FAILURES for a gate that was working (REV-SYS-UNSEEN-SPELLINGS-GAP-2, Dec 26 2026). Row selection by exact repeat_key spelling likewise misses variant-spelled rows (underscore plant, REV-SYS-UNSEEN-SPELLINGS-GAP-3): select by the canonical form the archive counter uses, or census variant spellings live and name the count outside."
+ },
+ {
+  "skill": "worker_build",
+  "kind": "live-unjudged",
+  "line": 40,
+  "sec": "Rules reviewers keep finding (read before writing code; Dec 25, 2026, from every shortcut verdict since noon)",
+  "sha": "f56e5f190545",
+  "cited": [],
+  "ghost": [],
+  "text": "11. **Run the builder's own dry run before code-done** when the builder reads your output, from PROJ `python3 kit/dryrun_build.py unit3-build/spec --range 1-842` with your spec dir and earliest chunk range substituted as real values (on a temp copy with your fill overlaid if unmerged). Dec 25: it found 13 gaps no review caught."
+ },
+ {
+  "skill": "worker_build",
+  "kind": "live-unjudged",
+  "line": 41,
+  "sec": "Rules reviewers keep finding (read before writing code; Dec 25, 2026, from every shortcut verdict since noon)",
+  "sha": "467272aa4426",
+  "cited": [
+   "SYS-ARCHIVE-GAP-SOURCE-DEC26"
+  ],
+  "ghost": [],
+  "text": "12. **State what you did not cover, in the form a reviewer can accept without re-archiving it.** A named limit is a flag; a silent one is a shortcut. Form: the limit, the consumer grep or live census showing no real input reaches it, which of must-fix a/b/c is absent and why, and its disposition (owner job or dropped-with-reason) -- in the evidence README beside the work. A limit named that way and accepted on that evidence is recorded in the job evidence, not a new archive finding (SYS-ARCHIVE-GAP-SOURCE-DEC26: 'named limit accepted' reached 27 archive rows, every one dropped, because the outcome was archived instead of the rule). A limit you cannot census is not named yet."
+ },
+ {
+  "skill": "worker_build",
+  "kind": "live-unjudged",
+  "line": 46,
+  "sec": "Self-check commands by job type (run them yourself before code-done)",
+  "sha": "87d887865f42",
+  "cited": [
+   "REV-SYS-CI-UNTIERED-OPS-TESTS"
+  ],
+  "ghost": [
+   "CI-TIERS"
+  ],
+  "text": "- **Register / dashboard / role-job code** (`OPS/*.py`, `OPS/roles/*.py`): from OPS run the test of every module you touched and of every consumer that reads the field you changed (rule 2). The report-tier tests and their cwd are listed by `python3 -c \"import sys;sys.path.insert(0,'kit');import ci;[print(c[1],c[2],' '.join(map(str,c[3]))) for c in ci.CHECKS if c not in ci.film_checks()]\"` (run from PROJ). Then `python3 jobsdb.py check` (prints `jobsdb: OK <n> jobs`). Never run `kit/ci.py` with options it does not know. A new test file you add under a discovery root is classified in the same job (CHECKS entry + TIERS + CI-TIERS.md row, ops suites report tier), never left for a later sweep: ci-tiers is film tier, so one unclassified ops test turns T12 red for everyone (12 accumulated by Dec 26 04:17, a 13th born 05:02 the same hour, REV-SYS-CI-UNTIERED-OPS-TESTS)."
+ },
+ {
+  "skill": "worker_build",
+  "kind": "live-unjudged",
+  "line": 47,
+  "sec": "Self-check commands by job type (run them yourself before code-done)",
+  "sha": "b8e2935a283d",
+  "cited": [],
+  "ghost": [],
+  "text": "- **Any check, gate, classifier or verdict reader you build or change** (rules 3-5): from OPS, import known_bad_shapes in your test (catalogue size check: from OPS `python3 -c \"import known_bad_shapes; print(len(known_bad_shapes.SHAPES))\"`) and call its assert_all_fail on your check with a base input that passes, naming every allow_surviving and allow_not_applicable entry with its reason (your check returns truthy for PASS, falsy for FAIL; it raises until every shape that does not apply is named in `allow_not_applicable`; pattern: `OPS/test_debt_duplicate.py`, the `assert_all_fail` calls); then your own probes from \"Before code-done: self-probe\" below."
+ },
+ {
+  "skill": "worker_build",
+  "kind": "live-unjudged",
+  "line": 50,
+  "sec": "Self-check commands by job type (run them yourself before code-done)",
+  "sha": "46f91902496e",
+  "cited": [
+   "REV-SKILL-COMMANDS-RUNNER"
+  ],
+  "ghost": [],
+  "text": "- **Skill text edits**: from OPS, `python3 skills-audit/table.py` must print no `PROBLEMS` line (every changed or added line judged in `skills-audit/round2/judgments/<skill>.a.jsonl`) and `python3 test_skill_render_policy.py` prints `live problems: none`. Any skill line that names a command is judged by the stored run, never by prose: from OPS `python3 skills-audit/run_skill_commands.py run` (runs every backticked command of every skill from its cwd; Blender, full CI, delivery writes and old probe harnesses are listed, not run; cpu.lock only for heavy ones) then `python3 skills-audit/run_skill_commands.py judge`; results in `skills-audit/commands/judged.json`. A command failing on live inputs needs an open owner job in `skills-audit/commands-owners.json` and EVERY line naming that command must name the owner, whatever words the line uses (REV-SKILL-COMMANDS-RUNNER, Dec 25 2026: a PASS_CLAIM spelling list let \"lists no failure\" and \"must print no PROBLEMS\" lines claim passing behaviour for failing commands with no owner named, judge rc 0 \u2014 claim wording is never enumerated, rule 5); an owner whose job is done or superseded is closed, not open. It is skills tooling, never a gate. Copy the skill before editing and `diff` after."
+ },
+ {
+  "skill": "worker_build",
+  "kind": "live-unjudged",
+  "line": 55,
+  "sec": "Code-done evidence gate (SYS-ARCHIVE-SKILL-GAP-SOURCE, Dec 26 2026)",
+  "sha": "01cd4753b8c8",
+  "cited": [
+   "REV-SYS-ARCHIVE-SKILL-GAP-SOURCE"
+  ],
+  "ghost": [],
+  "text": "Rule 1 and fail-closed-by-name each recurred past the skill-gap threshold as prose, so they are now enforced at the register write edge: jobsdb refuses a build job entering code-done, or entering done from any status except code-done/done (new, scheduled, held, waiting_blender_admission, running, superseded \u2014 every skip-review path; register-only closures carry derived_none/hostile_na reasons), without a structured `code_done` record on the job. A recorded record is monotonic (REV-SYS-ARCHIVE-SKILL-GAP-SOURCE, Dec 26 2026): no edit may delete it, remove a derived/hostile entry, or edit a valid record into an invalid one \u2014 a still-valid emptier record is weakening, validity is not monotonicity; adding entries (strengthening) stays allowed, legacy code-done with no record still closes, and re-typing the job in the same edit cannot evade. Fill it in the same jobsdb update that sets code-done:"
+ },
+ {
+  "skill": "worker_build",
+  "kind": "live-unjudged",
+  "line": 57,
+  "sec": "Code-done evidence gate (SYS-ARCHIVE-SKILL-GAP-SOURCE, Dec 26 2026)",
+  "sha": "698b78d8a10b",
+  "cited": [],
+  "ghost": [],
+  "text": "code_done = {\"derived\": [{\"claim\": \"<the value you quote>\", \"source\": \"<file + field>\", \"basis\": \"<window, population, denominator>\", \"cwd\": \"OPS\", \"command\": \"python3 jobsdb.py check\", \"log\": \"<path to the stored output, must exist>\"}], \"hostile\": [{\"shape\": \"missing input\", \"result\": \"refused by name: <the name>\"}]}"
+ },
+ {
+  "skill": "worker_build",
+  "kind": "live-unjudged",
+  "line": 60,
+  "sec": "Code-done evidence gate (SYS-ARCHIVE-SKILL-GAP-SOURCE, Dec 26 2026)",
+  "sha": "9ccbd90686f3",
+  "cited": [
+   "REV-SYS-CODEDONE-COPIED-RECORD-BIND",
+   "REV-SYS-PROSE-COUNT-DRIFT",
+   "SYS-CENSUS-NEARMISS-UNNAMED",
+   "SYS-CODEDONE-COPIED-RECORD-BIND",
+   "SYS-PROSE-COUNT-DRIFT",
+   "SYS-RULE1-GAP-REFIRE",
+   "SYS-RULE1-GAP-REFIRE-4",
+   "U3-COMPARE-HARDEN-2",
+   "U3-GEN-C6"
+  ],
+  "ghost": [],
+  "text": "Every derived number in your report gets one derived entry (claim, source, basis, cwd OPS or PROJ, exact command in rule-1 form with no placeholder or elision, existing log); re-run the command right before code-done and diff. Every maximal token containing a digit in the claim must be printed whole as a token in that log, in the printed form (SYS-RULE1-GAP-REFIRE, Dec 26 2026: 490/479 bucket counts and a 23-PASS-lines quote entered code-done over logs printing neither): a count nobody printed cannot be quoted, so store the command that prints it. The grammar is inverted (SYS-RULE1-GAP-REFIRE-4, Dec 26 2026, after three shape-enumeration rounds each missed one -- unit/e-notation, dimension/slash-unit, fraction 32/35): no number shapes are enumerated, every digit-bearing token binds whole (842f, 775.7s, 40%, 2e-6, 1280x720, 0.74s/f, 352/chunk, 0..5, 32/35, 16:9, count42, PASS1130, n=124), and the only exemptions are named hashes, identifiers and paths (9e23b4b5, f490, C1, G11, rc0, U3-GEN-C6, c01-c06, draft/u3/compare.json), each proven against the live claim census; a name shape nobody listed binds whole, so print it or move it to basis (basis numbers stay unbound); a new entry of either kind (derived or hostile) added to a recorded record validates and binds whatever state that record is in -- a silent-PASS or wrong-shape hostile entry refuses by name, never a silent skip. Entries bind when first recorded: a new job carrying a code_done record, or the first record added to an existing job, validates and binds in that edit whatever its status, so a redo registered deep-copied with round 1's record refuses at creation instead of deadlocking at code-done (SYS-CODEDONE-COPIED-RECORD-BIND, Dec 26 2026: U3-COMPARE-HARDEN-2, copied claim numbers 13/352/chunk/7 unprinted in round-1 logs, monotonicity forbidding edits); never copy a code_done record into a redo entry -- clear it and record the redo's own entries. The transition binds only entries new in that edit; entering with zero new entries over unbound history refuses unless the record already carries this job's own evidence (an entry in no other job's record). An own-evidence floor is checked on the whole after-record at entering, never skipped because some entry is new: a duplicate of a copied hostile entry, an entry copied from a third job, and a bound pure copy with zero new entries all entered code-done with zero own evidence (REV-SYS-CODEDONE-COPIED-RECORD-BIND, Dec 26 2026) -- new-to-this-record is not own; probe bound copies and duplicate/third-party appends, not only the unbound pure copy. No derived numbers: derived empty plus a derived_none reason. Every hostile shape you probed (missing, empty, NaN, wrong-type, unhashable, huge) gets one hostile entry whose result is the refusal by name; a silent PASS result refuses the transition. No check built: hostile empty plus a hostile_na reason. The refusal message names each missing piece and repeats this template. It gates only the register transition, never Blender, a draft or delivery. Gate test: from OPS `python3 test_code_done_evidence.py`. Evidence prose binds the same way (SYS-PROSE-COUNT-DRIFT, Dec 26 2026, archive 'new: prose count drift' seen 6, every row dropped: README 'all other 48 rows' vs 53-7=46, report 6 vs table 7, census counts drifting as siblings land): a build/research job entering code-done (or done skipping it) records `prose_count_evidence` -- either `{\"claim\": \"none\", \"reason\": ...}` (no evidence prose with derived counts) or `{\"files\": [{\"path\": \"work/<job>/README.md\", \"cwd\": \"PROJ\", \"logs\": [\"work/<job>/run.log\"], \"exempt\": [{\"token\": \"2026\", \"reason\": \"date\"}]}]}`, and every digit-bearing token in each declared prose file (same grammar/exemptions as derived claims) must be printed whole in one of its stored logs or exempted by name with a reason (dates, standards constants), else jobsdb refuses by name listing the unbound tokens; stale/duplicate/reasonless exemptions refuse too. A declared prose file is never its own (or another declared prose file's) log, judged by file identity whatever the spelling, and a recorded files record is monotonic in strength judged on its recorded shape, never current validity against the mutable prose/log files: it may not be replaced by claim none or lose a declared prose entry (identity where resolvable, declared path otherwise) in any edit, even after the prose is edited, a log deleted or an exemption goes stale; an unchanged currently-invalid record passes unrelated edits and repair stays allowed (REV-SYS-PROSE-COUNT-DRIFT and -2, Dec 26 2026: self-binding log, files-to-none weakening and invalidate-then-weaken all passed validity-only gates); none-to-files strengthening stays allowed. So write the README from the logs, print every count you quote in a stored log (arithmetic results included -- 46, not only 53 and 7), exempt dates/constants by name, or remove the count. Gate test: from OPS `python3 test_prose_count_evidence.py`. A claimed census binds the same way (SYS-CENSUS-NEARMISS-UNNAMED, Dec 26 2026): entering code-done also records `census_evidence` -- claim none with a reason, or each census naming its full source (every drawn object in the dump; keyword sets only classify) with source_count = judged_count + named_unjudged_count, unjudged reasons, counts printed in the stored log; an unnamed residue refuses by name. Gate test: from OPS `python3 test_census_evidence.py`."
+ },
+ {
+  "skill": "worker_build",
+  "kind": "live-unjudged",
+  "line": 74,
+  "sec": "Before code-done: self-probe (SYS-BUILDER-SELFPROBE, Dec 25 2026)",
+  "sha": "db4fd265266c",
+  "cited": [],
+  "ghost": [],
+  "text": "- Fail-closed shapes reviewers keep planting (archive 'worker_build: fail closed by name' x20 by Dec 26 2026, each a different code path): probe every container/field read with the FALSY wrong shape (`[]`/`0`/`''`/`False` where an object is expected and the reverse -- `x or {}` silently defaults it, truthy-list probes miss it), an unhashable value where a key/id/set member is expected (list/dict: named refusal, never a bare TypeError), padded and duplicate list entries, and at every CLI entry a missing, empty and malformed-JSON input file (named refusal, nothing written, never a traceback). Each result is a refusal by name, or a documented safe direction with the live census that proves no real input produces the shape."
+ },
+ {
+  "skill": "worker_build",
+  "kind": "live-unjudged",
+  "line": 78,
+  "sec": "Lessons",
+  "sha": "5cc70cfe1bd6",
+  "cited": [
+   "REV-SYS-VOICE-CATCHUP-NOTE",
+   "REV-SYS-VOICE-CATCHUP-NOTE-2"
+  ],
+  "ghost": [],
+  "text": "- (REV-SYS-VOICE-CATCHUP-NOTE, Dec 26 2026) A time field that accepts epoch numbers is a numeric field for the known-bad catalogue: _outage_t claimed nonfinite_value not applicable ('no numeric fields') while parse_t float()s numeric times, so a huge-int start/catchup t (10**400, valid JSON) raised OverflowError and killed the whole VOICE rule instead of a named malformed record. Probe huge-int/inf/bool on every time field that parses numbers, not only ISO strings, and probe the formatter too: clock(parse_t(inf)) still raises OverflowError in r_voice (REV-SYS-VOICE-CATCHUP-NOTE-2; live chat t all ISO strings, so archive, but a non-finite time must never reach fromtimestamp)."
+ },
+ {
+  "skill": "worker_build",
+  "kind": "live-unjudged",
+  "line": 79,
+  "sec": "Lessons",
+  "sha": "5da8892f7c34",
+  "cited": [
+   "REV-SYS-PROSE-COUNT-DRIFT-2",
+   "U4-NAMING-EMPHASIS-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-SYS-PROSE-COUNT-DRIFT-2, Dec 26 2026) Strength monotonicity is judged on the recorded shape, never on current validity against mutable files: the prose gate revalidated the previous record against prose/logs on disk, so once a sibling rewrote the README (live U4-NAMING-EMPHASIS-AUDIT record invalid: stale exemption + unbound token) files-to-none weakening accepted. Probe invalidate-then-weaken (prose edited, log deleted, exemption stale) and every live invalid record; a recorded files record stays files-form with its entries whatever the files now say."
+ },
+ {
+  "skill": "worker_build",
+  "kind": "live-unjudged",
+  "line": 80,
+  "sec": "Lessons",
+  "sha": "dc14186962cc",
+  "cited": [
+   "REV-SYS-CENSUS-NEARMISS-UNNAMED",
+   "REV-SYS-UNSEEN-SPELLINGS-GAP-2"
+  ],
+  "ghost": [],
+  "text": "- (REV-SYS-UNSEEN-SPELLINGS-GAP-2, Dec 26 2026) Record monotonicity covers replacement, not only removal/invalidation: a valid census+plant record replaced by claim-none on a verdict rewrite, or left stale under a changed verdict, passed the spelling-evidence gate because only removal/invalid shapes refused. When a gate protects a recorded attestation, probe weaker-but-valid replacement and stale-record-under-new-claim shapes, or name them as accepted limits with the live census. Entry identity is not strength: the census gate (REV-SYS-CENSUS-NEARMISS-UNNAMED, Dec 26 2026) keyed monotonicity on source+log only, so a recorded census could shrink its source_count, drop unjudged reasons, or invalidate in place in a non-entering edit, and a first record added to a history job never validated; recorded counts/reasons are part of strength, a valid record's after-state stays valid, and a record validates when first recorded whatever the status."
+ },
+ {
+  "skill": "worker_build",
+  "kind": "live-unjudged",
+  "line": 81,
+  "sec": "Lessons",
+  "sha": "3dd090c3a5b6",
+  "cited": [
+   "SYS-CPULOCK-NO-RENDER-NO-QUEUE",
+   "U3-COMPARE-HARDEN-2",
+   "U3-INTENDED-DIFF-FIELDS"
+  ],
+  "ghost": [],
+  "text": "- (process review Dec 26, 2026 09:44) cpulock queues only while a render is actually running: with Blender free, per-step cpulock waits cost 117.2 excess video min in 2h (U3-COMPARE-HARDEN-2 68.3/est12, U3-INTENDED-DIFF-FIELDS ~16 min queue). No render = nice only, no exclusive queue and no per-step re-queue; render identity by exe/render flags, never cmdline substring (SYS-CPULOCK-NO-RENDER-NO-QUEUE)."
+ },
+ {
+  "skill": "worker_build",
+  "kind": "live-unjudged",
+  "line": 82,
+  "sec": "Lessons",
+  "sha": "feee712fa39b",
+  "cited": [
+   "REV-SYS-RULE1-GAP-REFIRE",
+   "REV-SYS-RULE1-GAP-REFIRE-2",
+   "REV-SYS-RULE1-GAP-REFIRE-3"
+  ],
+  "ghost": [],
+  "text": "- (REV-SYS-RULE1-GAP-REFIRE, Dec 26 2026) A claim-number extractor enumerates spellings from the LIVE claim census, not the shapes in the incident: integer+unit claims (842f, 560s, 2x; 16 live claims) extracted nothing and entered code-done unbound, decimal+unit (775.7s) and e-notation (2e-6, 5.83e-05; live) bound on integer/tail fragments printed for other reasons. Probe every number spelling the register already holds (unit suffix, e-notation, fraction, percent) entering the gate, and never silently skip binding a new entry whose log is missing or wrong-shape -- a skip is a named refusal, whatever state the recorded record is in. The census script's residual bucket is part of the enumeration: inspect its number-bearing tokens, never count it as covered (REV-SYS-RULE1-GAP-REFIRE-2, Dec 26 2026: dimension 1280x720 in 4 live claims extracted nothing and slash-unit 0.74s/f fragment-bound on 0.74s, both hiding in the census 'other tokens' bucket; strengthening validated new derived entries only, so a silent-PASS or wrong-shape hostile entry appended to an invalid record was accepted -- validate every new entry kind, derived and hostile). Residual inspection tests BINDING of the whole token, not extraction of its components (REV-SYS-RULE1-GAP-REFIRE-3, Dec 26 2026: slash compounds were judged covered because every component extracts, so fraction 32/35 -- 54 live claims -- still binds on 32 and 35 printed separately, and 842f/2 on its fragments; a compound number shape is one token or it is unbound)."
+ },
+ {
+  "skill": "worker_build",
+  "kind": "live-unjudged",
+  "line": 83,
+  "sec": "Lessons",
+  "sha": "2798340fa313",
+  "cited": [
+   "REV-U3-COMPARE-HARDEN"
+  ],
+  "ghost": [],
+  "text": "- (REV-U3-COMPARE-HARDEN, Dec 26 2026) A presence-difference declaration is probed in both directions and against every other flag on the entry: the sign drawn in GEN but hidden in v6 PASSed compare when GEN dropped it too (presence equal, sign-place never ran), and judge + presence_difference together exempted the judge branch's presence. Validate every declaration field the judge reads (removed_v6/must_not_draw_gen as a string iterated characters and PASSed; as an int it trace-backed with no FAIL proof), not only the fields the job added."
+ },
+ {
+  "skill": "worker_build",
+  "kind": "live-unjudged",
+  "line": 84,
+  "sec": "Lessons",
+  "sha": "7462f508e067",
+  "cited": [
+   "REV-SYS-FIX-TURN-LEGACY-VERDICT",
+   "U3-KIT-STAGING-2",
+   "U3-SPEC-SKELETON-2"
+  ],
+  "ghost": [],
+  "text": "- (REV-SYS-FIX-TURN-LEGACY-VERDICT, Dec 26 2026) A verdict classifier is the module's single source, never a substring test: fix-turn gated on `\"right\" in method_verdict` while throughput._verdict_class already classified startswith-right vs shortcut-in-prose, so 4 live shortcut verdicts whose prose contains \"right\" (U3-KIT-STAGING-2/-3/-5, U3-SPEC-SKELETON-2) counted as verified fixes. Probe every verdict reader with the live prose spellings (shortcut-with-right, mixed, not-right-way), not only the plain 'shortcut'/'right way' pair."
+ },
+ {
+  "skill": "worker_build",
+  "kind": "live-unjudged",
+  "line": 85,
+  "sec": "Lessons",
+  "sha": "2b5e86770357",
+  "cited": [
+   "REV-SYS-ESTIMATE-REBASE-REPEAT"
+  ],
+  "ghost": [],
+  "text": "- (REV-SYS-ESTIMATE-REBASE-REPEAT, Dec 26 2026) A family/key normaliser that strips two suffix kinds (chunk token, round number) is probed with both combined (\u2026-C01-BEAD-2 vs \u2026-C05-BEAD), not each alone: each-alone passed, combined keyed apart and the gate silently never fired. The census/evidence script uses the gate's own key function, never a private copy (72 vs 181 families quoted)."
+ },
+ {
+  "skill": "worker_build",
+  "kind": "live-unjudged",
+  "line": 87,
+  "sec": "Lessons",
+  "sha": "8a4cbdff5fde",
+  "cited": [
+   "LOCK-U3",
+   "SYS-BUILDER-DRYRUN"
+  ],
+  "ghost": [],
+  "text": "- (SYS-BUILDER-DRYRUN, Dec 25 2026) Before any GEN Blender admission, run `python3 kit/dryrun_build.py <unit>-build/spec` (full-range Unit 3 run currently refuses at arrows.overlap_episodes, owner LOCK-U3 named in spec/TODO-FILL.tsv until Hadi's verdict): it executes build_unit's real layer functions in plain Python against a recording fake bpy, so a spec key the builder dereferences but the spec lacks (scene_props 07:00) fails in seconds by layer+key, not inside the admitted session. A hand-enumerated validate_spec field list drifts from builder consumption; executing the builder cannot. First live Unit 2 run caught L5_look's scalar-only assert vs 48 RGBA look params (idx 1-3) -- the next GEN failure, found without Blender."
+ },
+ {
+  "skill": "worker_build",
+  "kind": "live-unjudged",
+  "line": 257,
+  "sec": "Lessons",
+  "sha": "2fc86ccd1f68",
+  "cited": [
+   "REV-U3-OVERLAP-EPISODES-OWNER",
+   "U3-SPEC-FILL"
+  ],
+  "ghost": [],
+  "text": "- (REV-U3-OVERLAP-EPISODES-OWNER, Dec 26, 2026) A TODO marker's owner is data (marker text `owner <JOB-ID>` or the spec TODO-FILL.tsv third column, kit/arrow_layer.py todo_owners), never a job id hard-coded in the kit: the old refusal named superseded U3-SPEC-FILL. An owner-id spelling regex is censused against the live register before code-done (OWNER_ID excludes 55 legacy ids, 2 held: G7a, B11r, which therefore cannot be declared owners), and a marker carrying two owner declarations refuses or names both, never silently reads only the first."
+ },
+ {
+  "skill": "worker_build",
+  "kind": "live-unjudged",
+  "line": 267,
+  "sec": "Builder-brief checklist (adopted Dec 25, 2026 18:41; covers the measured first-round failure classes)",
+  "sha": "0f44f6f719a8",
+  "cited": [],
+  "ghost": [],
+  "text": "4. Empty/zero/NaN/missing/huge inputs refuse by name, never plausible output. Wrong-type and unhashable shapes too (list/dict where a string or number belongs): refuse by name, never a bare traceback \u2014 seen 3x (archive repeat_key \"worker_build: fail closed by name\", Dec 26)."
+ },
+ {
+  "skill": "worker_build",
+  "kind": "live-unjudged",
+  "line": 271,
+  "sec": "Builder-brief checklist (adopted Dec 25, 2026 18:41; covers the measured first-round failure classes)",
+  "sha": "675daefcae81",
+  "cited": [],
+  "ghost": [],
+  "text": "8. State what you did NOT cover in rule 12's form (limit + consumer/census + a/b/c absent + disposition); a named limit is a flag, a silent one is a shortcut."
+ },
+ {
+  "skill": "worker_build",
+  "kind": "live-unjudged",
+  "line": 276,
+  "sec": "Builder-brief checklist (adopted Dec 25, 2026 18:41; covers the measured first-round failure classes)",
+  "sha": "1c2cc26425be",
+  "cited": [
+   "REV-SYS-CPULOCK-MIGRATE-CALLERS",
+   "SYS-CPULOCK-BRIEF-SKILLS",
+   "SYS-CPULOCK-NO-RENDER-NO-QUEUE"
+  ],
+  "ghost": [],
+  "text": "- Heavy steps (one home for the cpu.lock rule; SYS-CPULOCK-BRIEF-SKILLS / -PRIORITY, Dec 25, 2026): while the render runs, ffmpeg, PNG sweeps, long test suites and mutant catalogues go through `~/workspace/projects/section-zero-blender/render-slot/cpulock --job <JOB_ID> -- nice -n 15 <cmd>` (critical-path jobs go ahead of waiting normal callers; a normal caller never starts while a critical waiter exists). No render running, the wrapper runs the step at once without the exclusive queue (SYS-CPULOCK-NO-RENDER-NO-QUEUE, Dec 26 2026: queueing beside no render cost 117.2 excess video min in one window; identity is exe basename plus render flags, never a cmdline mention; a render admitted mid-step is the boundary, the next call queues), so wrapping a heavy step never serialises it against sibling steps while Blender is free. Raw `flock render-slot/cpu.lock` still works but cannot yield (it starved CI Dec 25 19:36). jobsdb.py calls, reads and short probes (under ~5 s) never take cpu.lock (jobsdb has its own lock); never wrap kit/ci.py; Blender takes blender.lock only (next line). A script's docstring run-line spells the full wrapper command (`render-slot/cpulock --job <ID> -- nice -n 15 python3 <path>`), never just \"run under cpu.lock\" (REV-SYS-CPULOCK-MIGRATE-CALLERS: 4 live docstrings still said that, which reads as raw flock). Measured reasons: nice alone does not protect the render on this 1.5-core share (parallel self-tests pushed it 8.5 -> 13 s/frame, CPU pressure ~80%, Dec 25 02:37); unlocked heavy steps slowed the Unit 2 render ~5.3 -> ~9.4 s/frame and a register write queued ~80 s behind ffmpeg (hidden_files/ops/CPULOCK-SCOPE.md)."
+ },
+ {
+  "skill": "worker_build",
+  "kind": "live-unjudged",
+  "line": 283,
+  "sec": "Builder-brief checklist (adopted Dec 25, 2026 18:41; covers the measured first-round failure classes)",
+  "sha": "fd636a0d6f40",
+  "cited": [
+   "U3-GEN-BUILD"
+  ],
+  "ghost": [],
+  "text": "- (U3-GEN-BUILD, Dec 25-26 2026) Same-name library original vs override: a shot can hold BOTH the linked library original and its editable override under one name; `{o.name: o for o in bpy.data.objects}` keeps whichever comes last (the library original), so tether empties parented to it evaluate at library rest and the leader collapses to zero length, invisible. Resolve build anchors from editable objects only (`o.library is None`), and verify EVALUATED ends (tether world vs anchor world @ declared local, line length > 0), never only built count/material. Same family: objects parented to the camera in the reference (B033/Flash) lose that parent in the props library because the camera is built, not linked -- the build re-parents every layout object whose parent is the spec camera to the built camera with its stored basis/MPI (kit/build_unit L6d_camera_children); check which objects are camera children in the reference exactly (B033 | Photograph is parent=None) and prove world matrices vs the reference dump where drawn."
+ },
+ {
+  "skill": "worker_build",
+  "kind": "live-unjudged",
+  "line": 284,
+  "sec": "Builder-brief checklist (adopted Dec 25, 2026 18:41; covers the measured first-round failure classes)",
+  "sha": "e77a089414b0",
+  "cited": [
+   "U3-GEN-BUILD"
+  ],
+  "ghost": [],
+  "text": "- (U3-GEN-BUILD, Dec 26 2026) Judge an animated rig by its animation grammar, not its settled pose: the history-arrow draw-on scales the Vector root anisotropically (axial q 0->1 over the grow, cross-section p pops to 1 in 3 frames), so a grow-frame cone is head_len*q long and base_d*p across. A compare that expects head basis X == basis Y fails 46 honest frames. The judge takes q/p from the evaluated basis, requires them equal to the reference's basis scales every frame, and checks shaft/base/tip relations in q -- plus absolute tail placement, so a whole-arrow shift fails too."
+ },
+ {
+  "skill": "worker_build",
+  "kind": "live-unjudged",
+  "line": 285,
+  "sec": "Builder-brief checklist (adopted Dec 25, 2026 18:41; covers the measured first-round failure classes)",
+  "sha": "fcb40c764b7a",
+  "cited": [
+   "REV-SYS-PROSE-COUNT-DRIFT"
+  ],
+  "ghost": [],
+  "text": "- (REV-SYS-PROSE-COUNT-DRIFT, Dec 26 2026) An evidence record's monotonicity is strength, not validity: a valid bound files record replaced by a still-valid claim-none attestation is weakening and must refuse (none->files strengthening stays allowed), and a prose file declared as its own log (any path spelling, ./ included) binds every token to itself and must refuse by name -- probe record identity (log vs prose) and record strength across edits, not only record shape at entry."
+ },
+ {
+  "skill": "worker_ops",
+  "kind": "live-unjudged",
+  "line": 20,
+  "sec": "Lessons",
+  "sha": "1c446ed10132",
+  "cited": [
+   "SYS-OVERRUN-CAUSE-ON-DONE"
+  ],
+  "ghost": [],
+  "text": "- (SYS-OVERRUN-CAUSE-ON-DONE, Dec 26 2026) Entering done past est_min refuses without overrun_cause (>=12 stripped chars naming the measured cause) at the jobsdb write edge, judged at the auto-stamped finish when none is recorded and against the smaller of the previous and entering est_min, so raising the estimate in the closing edit cannot erase the overrun; an unmeasurable done transition (est/start/finish unreadable, finish before start) refuses by name, never reads in-estimate. Legacy done overruns pass unrelated edits and are counted by `jobsdb check`, never rewritten; editing a done job's judged fields into overrun-without-cause refuses. Drift r_overrun only sees running jobs past 2x, so the close is the last point the cause can be required."
+ },
+ {
+  "skill": "worker_ops",
+  "kind": "live-unjudged",
+  "line": 21,
+  "sec": "Lessons",
+  "sha": "50f6fb605ae5",
+  "cited": [
+   "SYS-OVERRUN-CAUSE-ON-DONE",
+   "SYS-THROUGHPUT-VIDEO-BUILD-SPLIT"
+  ],
+  "ghost": [],
+  "text": "- (process review Dec 26, 2026 11:44) Throughput splits video_done by type (build/research/review/other) and names an audit/review-only window in verdict_reasons: 09:39-11:39 video_done 54 = 27 audits + 27 reviews, 0 builds, first_round_n 0, verdict improving beside 243 min since watchable (SYS-THROUGHPUT-VIDEO-BUILD-SPLIT). Done past est_min refuses without a measured overrun_cause: 16 overruns, 89.9 excess min, 0 causes recorded (SYS-OVERRUN-CAUSE-ON-DONE)."
+ },
+ {
+  "skill": "worker_ops",
+  "kind": "live-unjudged",
+  "line": 22,
+  "sec": "Lessons",
+  "sha": "8536268af75c",
+  "cited": [
+   "SYS-ESTIMATE-REBASE-REPEAT",
+   "SYS-FIX-TURN-LEGACY-VERDICT"
+  ],
+  "ghost": [
+   "U3-REBIND-C01"
+  ],
+  "text": "- (process review Dec 26, 2026 07:44) A sibling job (same id family, chunk/round suffix stripped) launched with est_min under half the last sibling actual is refused by name at the jobsdb write edge until rebased to the measured actual or a measured reason is recorded (SYS-ESTIMATE-REBASE-REPEAT; U3-REBIND-C01..C05-BEAD 111.4 excess min, estimate never learned from chunk 1). Throughput fix turnaround excludes legacy/backfill verdicts and names them in fix_turn_excluded (SYS-FIX-TURN-LEGACY-VERDICT; RD-AUDIO backfill read as a 535.6 min fix beside first-round 13/13)."
+ },
+ {
+  "skill": "worker_ops",
+  "kind": "live-unjudged",
+  "line": 23,
+  "sec": "Lessons",
+  "sha": "53f9d5c8a340",
+  "cited": [
+   "REV-SYS-CPULOCK-BRIEF-SKILLS"
+  ],
+  "ghost": [],
+  "text": "- (Dec 26, 2026 06:36, auditor FOCUS) Before launching from a \"ready\" list, read each job's unit tag against the current focus: a ready list goes stale, and a leftover tagged for a locked unit (REV-SYS-CPULOCK-BRIEF-SKILLS, U2) is out of focus even when its lane is free. Pick an in-focus job, or retag only with a recorded reason, never to quiet the auditor."
+ },
+ {
+  "skill": "worker_ops",
+  "kind": "live-unjudged",
+  "line": 24,
+  "sec": "Lessons",
+  "sha": "4d7208f6a107",
+  "cited": [
+   "DAILY-U3-C4",
+   "SYS-DEAD-WORKER-HELD-STATE",
+   "SYS-FINISHED-AT-ON-DONE",
+   "U3-GEN-C6"
+  ],
+  "ghost": [],
+  "text": "- (process review Dec 26, 2026 05:44) Entering done auto-stamps or refuses without a valid finished_at in jobsdb (SYS-FINISHED-AT-ON-DONE): 20/50 done jobs started 03:39-05:39 had none, so throughput counted reviews and missed DAILY-U3-C4/C5 builds. Held refuses without a hold reason naming the live blocker (SYS-DEAD-WORKER-HELD-STATE; U3-GEN-C6 held reasonless from 04:46). Read every throughput verdict beside the dailies cadence."
+ },
+ {
+  "skill": "worker_ops",
+  "kind": "live-unjudged",
+  "line": 25,
+  "sec": "Lessons",
+  "sha": "d2aecf3b9231",
+  "cited": [
+   "SYS-DEAD-WORKER-HELD-STATE"
+  ],
+  "ghost": [],
+  "text": "- (SYS-DEAD-WORKER-HELD-STATE, Dec 26, 2026) Held refuses at the jobsdb write edge without one hold reason naming the live blocker (text, >=12 stripped chars, hold/held_reason not disagreeing; focus.hold_reason_problems), and a running job whose worker is finished in workers.json is named by drift r_dead_worker and dashboard.jobs_diag in the same run (focus.dead_worker_jobs; absent worker = no evidence, ravi-slot judged by its process). A count mismatch alone names nobody."
+ },
+ {
+  "skill": "worker_ops",
+  "kind": "live-unjudged",
+  "line": 26,
+  "sec": "Lessons",
+  "sha": "02bd38273c2a",
+  "cited": [
+   "LOCK-U3",
+   "REV-SYS-STALEHOLD-HADI-WAIT",
+   "SYS-STALEHOLD-HADI-WAIT"
+  ],
+  "ghost": [],
+  "text": "- (SYS-STALEHOLD-HADI-WAIT, Dec 26 2026) A held job waiting on Hadi carries the structured blocker waiting_on {who: hadi, since: ISO, delivered: [done job ids already in front of Hadi]} (focus.waiting_on_hadi, one predicate for drift STALEHOLD, jobsdb write edge and dashboard count): prose waiting_on \"hadi\" on LOCK-U3 was a blocker no rule could name, so STALEHOLD ordered the lock released unseen every dashboard and the dashboard counted it nowhere. Malformed shapes fire/refuse by name; entering running/code-done while waiting refuses; the delivered list is the evidence the wait is real, never an empty declaration. The predicate proves only that delivered ids exist and finished (done/superseded) and since is a past ISO time; it does not prove the named job actually put anything in front of Hadi or that since matches the delivery, so name the real delivery jobs (LOCK-U3 names its 7 DAILY jobs) and the true delivery time \u2014 an unrelated done job would pass the gate and quiet STALEHOLD on false evidence (REV-SYS-STALEHOLD-HADI-WAIT plant)."
+ },
+ {
+  "skill": "worker_ops",
+  "kind": "live-unjudged",
+  "line": 27,
+  "sec": "Lessons",
+  "sha": "b70f5d718ee7",
+  "cited": [
+   "REV-SYS-DAILIES-HADI-WAIT",
+   "SYS-DAILIES-HADI-WAIT"
+  ],
+  "ghost": [],
+  "text": "- (SYS-DAILIES-HADI-WAIT, Dec 26 2026) DAILIES reads the same structured wait: no live daily job is a note (\"waiting on Hadi, nothing new\"), never an order to resend unchanged film, only when a held job's waiting_on is well-formed, its dependencies are all done, every delivered id is a done preview_delivery job, and no live preview/daily or open constraint-seed (draft render/RENDER*/DAILY-/DRAFT-) job exists (focus.hadi_wait_state, one preview_state for drift + constraint panel). A ready daily or open render beside the wait is an undelivered changed stretch and the binding order still fires; prose/malformed blockers and fake delivered ids never silence it. Seed identity is the pre-existing _is_constraint_seed enumeration (preview_delivery true, render_kind draft, RENDER*/DAILY-/DRAFT- ids): a delivery/render job spelled outside it (PREVIEW- id, unit-prefixed draft, render_kind \"Draft\") does not block the note, so the register conventions (preview_delivery: true on every delivery job, render_kind draft|final on every render) are what keep the census clean (REV-SYS-DAILIES-HADI-WAIT plants; live count_outside 1, a system pictures job, not a delivery)."
+ },
+ {
+  "skill": "worker_ops",
+  "kind": "live-unjudged",
+  "line": 29,
+  "sec": "Lessons",
+  "sha": "707f7fa9c28f",
+  "cited": [
+   "REV-SYS-REDO-THIRD-PATCH-REFUSE",
+   "REV-SYS-REDO-THIRD-PATCH-REFUSE-2",
+   "REV-SYS-REDOCHAIN-DECIDE-THREE",
+   "RQ-FLAMENCO-TRIAL-3",
+   "SYS-CI-RENDER-DETECT",
+   "SYS-DASH-DEBT-UNION",
+   "SYS-REDO-THIRD-PATCH-REFUSE",
+   "U3-TEXT-OVERLAP-CHECK"
+  ],
+  "ghost": [],
+  "text": "- (SYS-REDO-THIRD-PATCH-REFUSE, Dec 26 2026) Change 4 is enforced at the register edge, not by counting to a third shortcut: after two rejected rounds on one base, jobsdb refuses registering or launching any further entry unless that entry itself carries rescope_decision or redesign_decision naming the removed cause (redo_chain.CAP=2, decision_ok); a decision on an older round, a redesign_of pointer or a rescope_note marker does not licence the next patch, and each further round carries its own decision. Drift REDOCHAIN flags the stopped chain on the same predicate \u2014 but closure is read from the whole register, not the numeric chain alone: a latest round superseded_by a done right-way redesign (same-family -REDESIGN suffix or new base with redesign_of back-pointer), or a recorded decision with the latest superseded, is closed history and never a finding (REV-SYS-REDO-THIRD-PATCH-REFUSE: SYS-CI-RENDER-DETECT, U3-TEXT-OVERLAP-CHECK, SYS-DASH-DEBT-UNION false-alarmed at 11:16; census closure evidence superseded_by/redesign_of beside capped chains, never order closure records to quiet the monitor; the register/launch guard still refuses any new entry without its own decision; the decision+superseded closure branch does not exclude a same-base/review successor the way successor-right-way does \u2014 census the live closures before trusting silence, REV-SYS-REDO-THIRD-PATCH-REFUSE-2). A decision that changes what the entry will do when its trigger fires updates the entry task text in the same edit, or the launch brief contradicts the decision (REV-SYS-REDOCHAIN-DECIDE-THREE: RQ-FLAMENCO-TRIAL-3 decision says build-with-tests, task still says spec-amend only)."
+ },
+ {
+  "skill": "worker_ops",
+  "kind": "live-unjudged",
+  "line": 30,
+  "sec": "Lessons",
+  "sha": "f3126b72550f",
+  "cited": [
+   "SYS-DASH-DIAGNOSIS-CODEDONE-COUNT"
+  ],
+  "ghost": [],
+  "text": "- (SYS-DASH-DIAGNOSIS-CODEDONE-COUNT, Dec 26 2026) A count-vs-count diagnosis compares two snapshots and double-alarms what identity lines already name: the register/workers mismatch counted status-running jobs whose worker had finished (code-done in reality, mark lagging), reading finished work as running beside the dead-worker lines naming each one. Count only what can still be running (exclude code-done and finished-worker jobs via the one dead_worker_jobs predicate); a truly running job with no live worker recorded still counts and flags; malformed register/worker entries are never counted and never crash the diagnosis."
+ },
+ {
+  "skill": "worker_ops",
+  "kind": "live-unjudged",
+  "line": 31,
+  "sec": "Lessons",
+  "sha": "d8fca64eed43",
+  "cited": [
+   "SYS-UNDER-REVIEW-CAP"
+  ],
+  "ghost": [],
+  "text": "- (SYS-UNDER-REVIEW-CAP, Dec 26, 2026) Under-review has NO cap until Hadi decides whether it counts toward the review cap, total WIP, or its own cap (focus.UNDER_REVIEW_CAP=None, UNDER_REVIEW_DECISION names it): counting/reporting only via focus.wip_stage_report (counts, review_column=awaiting+under, total_started, caps), strip always shows \"Under review N (no cap set)\", drift/diag note only above the awaiting cap as a named reference, never an order or launch gate. Inventing a cap from the reference number is deciding for Hadi."
+ },
+ {
+  "skill": "worker_ops",
+  "kind": "live-unjudged",
+  "line": 32,
+  "sec": "Lessons",
+  "sha": "2004a45e11f4",
+  "cited": [
+   "SYS-AUDITOR-WIP-UNDER-REVIEW"
+  ],
+  "ghost": [],
+  "text": "- (SYS-AUDITOR-WIP-UNDER-REVIEW, Dec 26, 2026) Awaiting review means code-done with NO running review covering it; code-done under a running review is its own stage (focus.wip_stages under_review, shown separately on the strip and in the WIP finding). Counting covered builds as awaiting ordered reviews that were already running (Dec 25 20:48: 5 listed, 4 covered). Coverage reads the running review's declared reviews/review_of ids (list or comma string), REV-<base> only when nothing is declared; scheduled/done reviews and malformed declarations cover nothing."
+ },
+ {
+  "skill": "worker_ops",
+  "kind": "live-unjudged",
+  "line": 34,
+  "sec": "Lessons",
+  "sha": "e93a361db530",
+  "cited": [
+   "SYS-MIX-STALE"
+  ],
+  "ghost": [],
+  "text": "- (SYS-MIX-STALE, Dec 26, 2026) MIX judges the live register re-read at finding time (drift_check._live_reg via ctx reg_path wired in context()), never the auditor snapshot: a lane refilled after the snapshot loaded read as a stale shortfall (repeat x2/x3 Dec 25 15:29/15:50) and a lane emptied after it read as full. An unreadable/wrong-shape live register refuses by name, never defaults to empty lanes. Other rules keep the one snapshot; MIX is the exception because its subject changes minute to minute."
+ },
+ {
+  "skill": "worker_ops",
+  "kind": "live-unjudged",
+  "line": 35,
+  "sec": "Lessons",
+  "sha": "f688e4f0ab94",
+  "cited": [
+   "AUDIT-U3-METHOD-2",
+   "SYS-DAILY-FEEDS-CONSTRAINT",
+   "U3-CHUNKS-JSON"
+  ],
+  "ghost": [],
+  "text": "- (SYS-DAILY-FEEDS-CONSTRAINT, Dec 26, 2026) The constraint chain is every open render/draft/daily delivery job plus its unfinished scheduled inputs (focus.feeds_constraint: preview_delivery true, render_kind draft, RENDER* or DAILY-/DRAFT- with no contradicting render_kind; held/done/superseded seeds and done/running deps never rank). Every launch-order ready list sorts chain jobs first through focus.constraint_first/ready_first/launch_plan; a ready list in register order beside words saying \"constraint-feeding first\" is the bug (U3-CHUNKS-JSON ready 4h20m behind AUDIT-U3-METHOD-2 in drift MIX, Dec 25 23:28)."
+ },
+ {
+  "skill": "worker_ops",
+  "kind": "live-unjudged",
+  "line": 36,
+  "sec": "Lessons",
+  "sha": "bdeaa45cd854",
+  "cited": [
+   "SYS-LONG-JOB-SPLIT-REASON"
+  ],
+  "ghost": [],
+  "text": "- (SYS-LONG-JOB-SPLIT-REASON, Dec 26, 2026) The atomic-job rule is structural at the register write edge: est_min over 25 needs long_reason (measured reason it cannot split) or split_into naming existing jobs; registering/launching/weakening into an unjustified long job refuses by name in jobsdb.update, grandfathered scheduled/running offenders are named by `jobsdb check` (report-only) until split or justified, done/superseded history never refused. An unreadable est_min refuses by name on those writes, never passes as short."
+ },
+ {
+  "skill": "worker_ops",
+  "kind": "live-unjudged",
+  "line": 37,
+  "sec": "Lessons",
+  "sha": "2b431057efcd",
+  "cited": [
+   "REV-KIT-PREFLIGHT-ARROW-GRAPH-SPLIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-KIT-PREFLIGHT-ARROW-GRAPH-SPLIT, Dec 26, 2026) Splitting a long job censuses every failure case the original owned, one by one, each assigned to a named sub-job: the preflight split assigned all 253 enum problems and the 3 missing PROBES rows but no sub-job owned the layer-enumeration selftest case (15 live layers vs hard-coded 12), so a known FAIL would surface only at the integration remainder, which forbids absorbing it. Coverage of the largest class is not coverage of the owned cases; the split checker refuses an unassigned owned case by name. A split-plan checker also validates hostile shapes (bool/negative est_min, non-string boundary) by name, never accepts or crashes."
+ },
+ {
+  "skill": "worker_ops",
+  "kind": "live-unjudged",
+  "line": 38,
+  "sec": "Lessons",
+  "sha": "6ea91255c59e",
+  "cited": [
+   "SYS-CLERK-FULL-BODIES"
+  ],
+  "ghost": [],
+  "text": "- (SYS-CLERK-FULL-BODIES, Dec 26, 2026) A clerk saving db rows by hand will shorten bodies; prose saying \"save verbatim\" does not stop it. The chat_scan header query selects length(body) AS blen and md5(left(body,300)) AS bmd5, and convert() refuses by name any saved body that is not exactly left(body,300) verbatim (main writes nothing, rc 1) -- a snippet fails closed instead of being judged by promise/ask detection and the auditor VOICE scan. On refusal re-run the query and save verbatim; never edit a body to fit."
+ },
+ {
+  "skill": "worker_ops",
+  "kind": "live-unjudged",
+  "line": 39,
+  "sec": "Lessons",
+  "sha": "de37154e7f46",
+  "cited": [
+   "DAILY-U3-C3"
+  ],
+  "ghost": [],
+  "text": "- (Dec 26, 2026 03:36) Every delivery job to Hadi (DAILY-*) is registered with `preview_delivery: true` in the same act. DAILY-U3-C3/C4 lacked it, so the auditor's DAILIES rule saw \"no preview job\" while C3 was assembling and ordered a generic send."
+ },
+ {
+  "skill": "worker_ops",
+  "kind": "live-unjudged",
+  "line": 151,
+  "sec": "Hadi's standards for the dashboard (Dec 24, 2026)",
+  "sha": "27e5967d7374",
+  "cited": [
+   "REV-SYS-WRANGLER-PARKED-FINAL",
+   "SYS-WRANGLER-PARKED-FINAL"
+  ],
+  "ghost": [],
+  "text": "- (SYS-WRANGLER-PARKED-FINAL, Dec 25, 2026 22:56/23:00) A process is what it is DOING, not the file it names: the wrangler called any Blender with the target .blend in its arguments the render, so a gen_proof_dump.py session waiting on blender.lock made the parked Unit 2 final (held + final_queue, frames old by policy) read stalled 395.7 min + slow/contention on historic Pass A rates, slot labelled by blend name. Identity = activity from the command (render flags -a/-f before `--` = render; --python script = dump/build probe/script; flock with a Blender descendant = holding its lock, flock with none = waiting; slot lists every holder and waiter), and stall/slow/contention judge only a register-running render whose Blender process itself (argv0 blender, render flags) is alive: a wrapper-only cmdline is a render QUEUED on blender.lock -- alive for DEAD (never order a restart), but not rendering, so its old frames/historic rates alarm nothing (REV-SYS-WRANGLER-PARKED-FINAL probe 6). Alive-for-DEAD and rendering-for-stall are two predicates; never reuse one for the other. State comes from the queue record, never frame age or process names. No per-unit exemption."
+ },
+ {
+  "skill": "worker_ops",
+  "kind": "live-unjudged",
+  "line": 224,
+  "sec": "Measuring from the register (REV-SYS-U1-VS-U3-TIMELINE, Dec 25, 2026)",
+  "sha": "6a2c2c75cb6e",
+  "cited": [
+   "DAILY-U3-C1",
+   "SYS-DAILY-FEEDS-CONSTRAINT",
+   "U3-CHUNKS-JSON"
+  ],
+  "ghost": [],
+  "text": "- (process review Dec 25, 2026 23:44) Draft/daily delivery jobs are constraint jobs: focus.feeds_constraint matching RENDER* only left U3-CHUNKS-JSON (ready 19:18, direct dep of DAILY-U3-C1) scheduled at 23:39 while MIX named a non-chain job. Ready chunk-input jobs rank before other ready video work in every launch order (SYS-DAILY-FEEDS-CONSTRAINT)."
+ },
+ {
+  "skill": "worker_ops",
+  "kind": "live-unjudged",
+  "line": 225,
+  "sec": "Measuring from the register (REV-SYS-U1-VS-U3-TIMELINE, Dec 25, 2026)",
+  "sha": "750982e7f1c0",
+  "cited": [
+   "U3-BEAD-ON-ARROW",
+   "U3-SPEC-MERGE-2"
+  ],
+  "ghost": [],
+  "text": "- (process review Dec 25, 2026 23:44) A future-dated done satisfies depends_on today (U3-SPEC-MERGE-2 finished_at Dec 26 03:07 made U3-BEAD-ON-ARROW ready at 23:39; 7 future finishes, system_job_min 392.3). Ready means dep done with a past finish; ready timestamp-gate jobs launch ahead of new system work."
+ },
+ {
+  "skill": "worker_ops",
+  "kind": "live-unjudged",
+  "line": 226,
+  "sec": "Measuring from the register (REV-SYS-U1-VS-U3-TIMELINE, Dec 25, 2026)",
+  "sha": "2b50935d189e",
+  "cited": [],
+  "ghost": [],
+  "text": "- Dashboard run (Dec 25, 2026 23:54 lesson): one cpulock wrapper runs collect, throughput and dashboard.py in one queue wait; three separate queues cost 356 s that run, and the previous run timed out at 20 min in the queue."
+ },
+ {
+  "skill": "worker_ops",
+  "kind": "live-unjudged",
+  "line": 227,
+  "sec": "Measuring from the register (REV-SYS-U1-VS-U3-TIMELINE, Dec 25, 2026)",
+  "sha": "00877bfcc899",
+  "cited": [
+   "KIT-GRID",
+   "REV-SYS-DASH-PANELS-AGREE"
+  ],
+  "ghost": [],
+  "text": "- (REV-SYS-DASH-PANELS-AGREE, Dec 26, 2026) A \"has a live job\" / debt count enumerates statuses from jobsdb.STATUSES, never from a panel's display list: request_rows counted JOB_ST+code-done+held and omitted waiting_blender_admission (live: RD-KIT-GRID), so a request whose only job waits for Blender admission would read NO JOB \u2014 DEBT. Structural form: live = any linked job whose status is not superseded; the test enumerates every jobsdb status."
+ },
+ {
+  "skill": "worker_ops",
+  "kind": "live-unjudged",
+  "line": 228,
+  "sec": "Measuring from the register (REV-SYS-U1-VS-U3-TIMELINE, Dec 25, 2026)",
+  "sha": "160d8c3f4185",
+  "cited": [],
+  "ghost": [],
+  "text": "- (Dec 26, 2026 00:33, auditor MIN3/MIX x2) Launch each review the minute its build reports code-done, never in a later batch; close a shortcut build to done the moment its redo is registered, or it counts as awaiting review and inflates WIP."
+ },
+ {
+  "skill": "worker_ops",
+  "kind": "live-unjudged",
+  "line": 229,
+  "sec": "Measuring from the register (REV-SYS-U1-VS-U3-TIMELINE, Dec 25, 2026)",
+  "sha": "d8d3bd72b5c3",
+  "cited": [],
+  "ghost": [],
+  "text": "- (Dec 26, 2026 00:52, auditor MIX system 0) When a slot frees, refill the lane it came from first; I filled two freed system slots with video jobs and the system lane fell to zero, breaking the never-traded lanes rule."
+ },
+ {
+  "skill": "worker_ops",
+  "kind": "live-unjudged",
+  "line": 230,
+  "sec": "Measuring from the register (REV-SYS-U1-VS-U3-TIMELINE, Dec 25, 2026)",
+  "sha": "12573228e2ae",
+  "cited": [
+   "SYS-STARTED-KIND-AT-LAUNCH"
+  ],
+  "ghost": [],
+  "text": "- (process review Dec 26, 2026 03:44) Running without started_at/kind blinds every rate: 26/55 done no start, 42/55 no kind, 5/5 running neither in 01:39-03:39 window; lead 5.1 partial sample, system_job_min 271.5->26.9, r_overrun 0 beside 42.5/est20. jobsdb refuses running/code-done/done without started_at+kind by name (SYS-STARTED-KIND-AT-LAUNCH)."
+ },
+ {
+  "skill": "worker_ops",
+  "kind": "live-unjudged",
+  "line": 231,
+  "sec": "Measuring from the register (REV-SYS-U1-VS-U3-TIMELINE, Dec 25, 2026)",
+  "sha": "eebead895880",
+  "cited": [
+   "DAILY-U3-C3",
+   "SYS-DAILIES-LIVE-DAILY-NAME"
+  ],
+  "ghost": [],
+  "text": "- (process review Dec 26, 2026 03:44) r_dailies names the open daily job: 03:36 drift said no live preview job while DAILY-U3-C3 ran and its files landed unlogged. Generic send-a-preview only when no DAILY-/DRAFT- job is open (SYS-DAILIES-LIVE-DAILY-NAME)."
+ },
+ {
+  "skill": "worker_ops",
+  "kind": "live-unjudged",
+  "line": 232,
+  "sec": "Measuring from the register (REV-SYS-U1-VS-U3-TIMELINE, Dec 25, 2026)",
+  "sha": "eda9e1ae17cd",
+  "cited": [],
+  "ghost": [],
+  "text": "- (dashboard Dec 26, 2026 05:09) A running job whose worker is finished is a named dashboard fault the same run; ending a worker closes or holds its job in the same register act."
+ },
+ {
+  "skill": "worker_ops",
+  "kind": "live-unjudged",
+  "line": 233,
+  "sec": "Measuring from the register (REV-SYS-U1-VS-U3-TIMELINE, Dec 25, 2026)",
+  "sha": "42fc661e4a7a",
+  "cited": [
+   "SYS-CODEDONE-REVIEW-ENTRY"
+  ],
+  "ghost": [],
+  "text": "- (SYS-CODEDONE-REVIEW-ENTRY, Dec 26, 2026) Code-done without review coverage is impossible at the register write edge: a build/research job entering code-done refuses by name unless a scheduled/running review lists it in `reviews` (list form only; string/malformed/review_of/REV- id alone are named near misses, never coverage) or a method_verdict is recorded; registering the review in the same batch passes. Coverage is monotonic while code-done (deleting/finishing/superseding the review without a verdict, or deleting the job, refuses); legacy uncovered code-done rows pass unrelated edits and are named by `jobsdb check`, never rewritten."
+ },
+ {
+  "skill": "worker_ops",
+  "kind": "live-unjudged",
+  "line": 234,
+  "sec": "Measuring from the register (REV-SYS-U1-VS-U3-TIMELINE, Dec 25, 2026)",
+  "sha": "5e37179f4344",
+  "cited": [
+   "U3-REBIND-C05-BEAD"
+  ],
+  "ghost": [],
+  "text": "- Dec 26, 2026 07:20 EST: a builder can reach code-done before its completion report reaches Ravi (U3-REBIND-C05-BEAD went code-done ~07:19, its review sat scheduled unnoticed). On every close/refill, list code-done jobs whose registered review is still scheduled and launch those reviews first, before reading the ready list."
+ },
+ {
+  "skill": "worker_ops",
+  "kind": "live-unjudged",
+  "line": 235,
+  "sec": "Measuring from the register (REV-SYS-U1-VS-U3-TIMELINE, Dec 25, 2026)",
+  "sha": "ec4212717e65",
+  "cited": [
+   "LOCK-U3"
+  ],
+  "ghost": [],
+  "text": "- A corrective job for a waiting-on-Hadi finding never depends on that lock; it runs during the wait or the finding is recorded as expected-wait with the lock named (dashboard lesson, Dec 26, 2026 09:08: DAILIES/STALEHOLD fixes both depended on LOCK-U3, so they repeated until that lock)."
+ },
+ {
+  "skill": "worker_ops",
+  "kind": "live-unjudged",
+  "line": 236,
+  "sec": "Measuring from the register (REV-SYS-U1-VS-U3-TIMELINE, Dec 25, 2026)",
+  "sha": "19860858d7ec",
+  "cited": [
+   "REV-SYS-VOICE-CATCHUP-NOTE",
+   "SYS-VOICE-CATCHUP-NOTE"
+  ],
+  "ghost": [],
+  "text": "- (SYS-VOICE-CATCHUP-NOTE, Dec 26 2026) A disclosed TTS outage is structured data, not chat prose the VOICE rule must guess at: ops/voice-outages.json holds {id, start, end, disclosed, catchup:{t, path, covers_start, covers_end}}; drift_check r_voice covers a text-only reply inside the window only when a later catch-up voice note names that window, and replies with no record, no disclosure or no catch-up still fire; malformed records are named VOICE findings and cover nothing. Ravi appends the record when an outage is disclosed and fills catchup only when the catch-up note is actually sent (the rule trusts the record: a future-dated catchup t or a catchup t equal to the reply still covers, REV-SYS-VOICE-CATCHUP-NOTE Dec 26 2026)."
+ },
+ {
+  "skill": "worker_publish",
+  "kind": "live-unjudged",
+  "line": 41,
+  "sec": "Lessons",
+  "sha": "1c113830e4fc",
+  "cited": [],
+  "ghost": [],
+  "text": "- Dec 25, 2026 (DRIVE-SNAPSHOT-HEAVY): bulk Drive upload must be resume-safe (manifest keyed by SHA-256, written after each file) because a VM replacement kills the uploader; an upload orphaned by a restart can still finish, leaving an identical duplicate \u2014 record it, never delete. A read-back md5 mismatch is not proof of corruption: first re-hash the local file (another job may have rewritten it mid-snapshot) and retry the read (Drive may not have computed md5 yet). Upload rate measured 0.9\u20135 MB/s shared; estimate bulk uploads at ~2 MB/s plus cpu.lock queue time for hashing."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 18,
+  "sec": "Right way (professional method)",
+  "sha": "3367cbeb4a96",
+  "cited": [
+   "SYS-PROSE-COUNT-DRIFT"
+  ],
+  "ghost": [],
+  "text": "- Evidence prose counts bind at code-done (SYS-PROSE-COUNT-DRIFT, Dec 26 2026): record `prose_count_evidence` on the job -- claim \"none\" with a reason, or the README/report files with their stored logs, every digit-bearing token printed whole in a log or exempted by name with a reason (date, standards constant); jobsdb refuses unbound prose tokens by name. Write the README from the logs and print arithmetic results, not only their inputs."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 19,
+  "sec": "Right way (professional method)",
+  "sha": "1c239357c92a",
+  "cited": [
+   "SYS-ARCHIVE-GAP-BASELINE-DEC26C"
+  ],
+  "ghost": [],
+  "text": "- Audit checklist (SYS-ARCHIVE-GAP-BASELINE-DEC26C, Dec 26 2026; archive gaps audit-judge NaN x8, census near-miss x12 with variants merged, census unseen spelling x6 -- every row lesson/dropped with live inputs clean, because the lessons sat buried in one long line and each fresh audit re-made the hole): before code-done, (1) judge() finite/type-checks every measured value it prints or compares first; a NaN/inf/bool/string plant per measured field goes through classify()+judge() together and verdicts NONFINITE or refuses by name, never PASS, and nonfinite drawn frames are counted per row, never finite-filtered away; (2) the census universe is the full source (every drawn object; keyword sets only classify), a synonym census outside the claimed patterns prints count_outside and the near-miss names untruncated, and an extra member of a judged family refuses by name; (3) every claimed spelling set carries its live census and one unseen-spelling plant (plural, joined, case and suffix variants) through classify()+judge(); (4) an archive repeat_key reuses the exact spelling already in the archive for the rule and never carries a 'new:' prefix -- novelty is not identity and variants merge when counted."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 39,
+  "sec": "Builder-brief checklist",
+  "sha": "6a51d3b5768a",
+  "cited": [
+   "REV-U4-ASSEMBLY-DRYRUN-PLAN"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-ASSEMBLY-DRYRUN-PLAN, Dec 26, 2026) An \"exact inputs before Blender\" list enumerates spec layers from the builder's consumers (INDEX order + build_unit/arrow_layer reads, e.g. boats_map, dictionary_rig), never from memory of the layer names; a missing layer is caught by the dry run, but an unreviewed one is not."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 40,
+  "sec": "Builder-brief checklist",
+  "sha": "c9a71e5f1ba6",
+  "cited": [
+   "REV-U4-SPEC-FILL-INVENTORY"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-SPEC-FILL-INVENTORY, Dec 26, 2026) An inventory element grouped by name pattern reports its story-introduction moment from the named introducing object, never the pattern aggregate first_drawn: study/suspended/shared members drawn from f1 drag the aggregate to f1 while the axis/grid/register itself enters at f58/f77/f1305. Per-object spans beside the aggregate are the evidence; the table names the object."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 41,
+  "sec": "Builder-brief checklist",
+  "sha": "4bc3c6f8fe77",
+  "cited": [
+   "REV-U4-ARROW-STANDARD-AUDIT",
+   "REV-U4-BOAT-COLOUR-AUDIT",
+   "REV-U4-CARD-CLEARANCE-AUDIT",
+   "REV-U4-DASHED-LINE-AUDIT",
+   "REV-U4-EXIT-AUDIT",
+   "REV-U4-EXIT-AUDIT-2",
+   "REV-U4-GRID-ARROW-WORLD-AUDIT",
+   "REV-U4-LABEL-STANDARD-AUDIT",
+   "REV-U4-MUSIC-AUDIT",
+   "REV-U4-NAMING-EMPHASIS-AUDIT",
+   "REV-U4-NAMING-EMPHASIS-AUDIT-2",
+   "REV-U4-SIGN-PRESENCE-AUDIT",
+   "REV-U4-STORY-ORDER-AUDIT",
+   "REV-U4-STORY-ORDER-AUDIT-2",
+   "SYS-CENSUS-NEARMISS-UNNAMED"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-STORY-ORDER-AUDIT, Dec 26, 2026) A story-order audit enumerates from the dump census, not from inventory element names plus hand-picked extras: every drawn non-EMPTY dump object gets a row (EMPTY rigs named), or visible members the element patterns missed (Principal measure f76, B037 Pivot f79, Indicator SIZE f1356) stay unjudged and the consumer's EARLY counts are wrong. Prove completeness by census: drawn keys minus table rows = named rigs only. Census introduction patterns are anchored to the exact member names (suffix/#2 variants enumerated): an unanchored prefix pattern swallows later same-name members of another element (Ink | SPEED heading rule took register Ink | SPEED.001 f1305, hiding 2 EARLY rows, REV-U4-STORY-ORDER-AUDIT-2); check each rule group's first_drawn cluster for outliers before code-done. A census also names the near-miss objects its patterns exclude (bare Rim, Clear plate Rim/Glaze in the Unit 4 card audit, REV-U4-CARD-CLEARANCE-AUDIT) with why each is out of scope, and an extra member of a judged set (Rim | <boat>#2) refuses by name rather than being named-and-skipped. The census universe itself is not a keyword pattern: assembly members whose names carry no pattern keyword (Scale notch, B037 rig empties, Focus rings in the Unit 4 grid/arrow audit, REV-U4-GRID-ARROW-WORLD-AUDIT) are silently neither classified nor near-miss, so check the pattern universe against the assembly's members (same frames, same motion, rig empties at the same origin) and name or judge every member; likewise every classified member gets its alignment judged, not only the paired ones (axis arrowheads beside boat arrowheads). Role/class patterns in an audit match case-insensitively (or refuse by name), and known-bad plants go through classify()+judge() together, never judge() with the role preset: a lowercase axis label classified readout and a CAPS boat label classified other both passed the Unit 4 label audit's judge-only plants (REV-U4-LABEL-STANDARD-AUDIT, Dec 26 2026; live census outside role was 0). A naming-emphasis pattern includes the named thing's shape members (Fleet/Model) or names each excluded member: arrow/card-only patterns called B043 cutter and B044 houseboat STILL while their Fleet shapes appeared and grew in the beat, and an aggregated size/history/speed row hid two absent axes behind one drawn (REV-U4-NAMING-EMPHASIS-AUDIT, Dec 26 2026); movement contradicting the narration (a mark rising while words say it stays put) is named as its own decision, never counted as emphasis. Non-boat named-thing patterns name their excluded label/rig members too (B038 size/history ABSENT judged axes/divisions/indicators while B037 | Size, Ink | SIZE and the B038 stay-fixed rig were drawn in-window unnamed, and B043 dropped the divisions B038 included; REV-U4-NAMING-EMPHASIS-AUDIT-2, Dec 26 2026; axis verdicts unchanged), and a boat-name census is substring-based, not the pattern's own word-boundary regex (plural/joined plants Fleet | Speedboats, Vector | speed_boat classify NONE; live substring count_outside was 0). A suffix/extra-member pattern is anchored to the exact live members (the boat-colour glow pattern accepted any role/glowXYZ), and a dimmed/transition state names its allowed colour set instead of passing any non-role colour (REV-U4-BOAT-COLOUR-AUDIT, Dec 26 2026; live members/colours were clean, conclusions unchanged). A file census glob is recursive or names the subdirs it excludes: the Unit 4 music audit globbed *.wav non-recursively and left a same-basename superseded bed (clean-music/units/pre-rollout/u4-clean-bed.wav, 1928 f) unnamed beside the GEN bed (REV-U4-MUSIC-AUDIT, Dec 26 2026; consumer exact path + sample count kept conclusions unchanged), and an audit judge refuses non-finite measured values by name instead of letting NaN comparisons pass (same review; live bed int32, no NaN shape live; NaN alpha/pos PASS again in the Unit 4 sign audit, live nonfinite 0). A neighbour/plane census reads positions over all frames, not frame 0 only: a keyword-free member arriving on the plane later stays unnamed (REV-U4-SIGN-PRESENCE-AUDIT, Dec 26 2026; all-frames census identical live). The census form is structural at the register write edge (SYS-CENSUS-NEARMISS-UNNAMED, Dec 26 2026, after this line alone re-fired at 3): a build/research job entering code-done records `census_evidence` -- claim none with a reason, or each census with its full source (every drawn object in the dump; keyword sets only classify), source_count = judged_count + named_unjudged_count, unjudged reasons, and every count printed in its stored log; a keyword-bound universe cannot satisfy the arithmetic and jobsdb refuses the residue by name. Gate test: from OPS `python3 test_census_evidence.py`. An extra-member refusal covers every judged family, not only the broad-token ones, and rig patterns anchor to exact live members: plural/#2 variants of Major axis/Principal measure/Spindle inlay landed near-miss named and a `Grid .+` rig pattern swallowed a planted Grid line member (REV-U4-DASHED-LINE-AUDIT, Dec 26 2026; live broad-token count_outside 0). A paired audit asserts every classified member is paired or named-unpaired: the Unit 4 arrow audit counted the B045 history highlight rod judged while pairs() hand-listing silently left it unpaired and undecided, and an extra Arrowhead.099 plant classified head and dropped the same way (REV-U4-ARROW-STANDARD-AUDIT, Dec 26 2026); judge() also judges every measured dimension it prints (head base was printed, never judged), and a synonym census (cone/pointer/indicator) bounds the broad pattern's universe. An audit measurement window is disclosed and probed past its edge: the Unit 4 exit audit searched only the last 90 drawn frames for the exit start, so duration capped at 89 (true max 523, slot digit 214) and beat-overruns read 0 where the uncapped start gives 15, with neither README nor consumer naming the window (REV-U4-EXIT-AUDIT, Dec 26 2026); a >window known-bad plant shows the cap behaviour by name, and type patterns anchor beat-prefixed members too (B045 | Highlight typed other, shrink count understated); synonym forms Size | Arrow, Speed axis.001 and Drop_warm_core type other unnamed (REV-U4-EXIT-AUDIT-2, Dec 26 2026: retyping Size/History/Speed | Arrow adds an arrow mixed cluster f1816-1902 whose indicator-pop side the consumer end-rush decision already forces declared). A member judge() states which dimensions it does not judge (flat ref axis ratio forced 1.0, ANIMATED masking moved/scaled, both-absent and half-drawn PASS in the Unit 4 workshop audit; title CAPITALS stated but a lowercase title body PASS in the Unit 4 font audit, live titles all CAPS; live flat growth 0, ANIMATED only the camera, drawn-short only the named CRT family), a reference PASS judges the reference against an independent source or states self-judge scope (judge(ref,ref) cannot produce MOVED/SCALED), and census judged counts only row-judged members (717 included 53 identical #2 duplicate keys and 27 named extras; rows 637)."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 42,
+  "sec": "Builder-brief checklist",
+  "sha": "e26dbe6a5e2f",
+  "cited": [
+   "REV-U4-PAUSE-RETIME-AUDIT",
+   "REV-U4-PAUSE-RETIME-AUDIT-2"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-PAUSE-RETIME-AUDIT, Dec 26 2026) An audit classifier maps each measured gap/item to its boundary by order and position in the source text, never by a duration/size threshold: a 0.40 s floor labelled 0.37-0.39 s sentence pauses \"phrase, unjudged\" in beats with no comma at all (B037, B044), so the census kinds and the consumer counts were wrong while every over-bound row stayed right. Known-bad plants go through classify()+judge() with a short in-class case, not judge() with the kind preset. Punctuation-boundary extractors census the live texts' punctuation first: an ellipsis or decimal point reads as sentence boundaries (REV-U4-PAUSE-RETIME-AUDIT-2 plants; live B036-B048 texts hold neither)."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 43,
+  "sec": "Builder-brief checklist",
+  "sha": "3e290116b00a",
+  "cited": [
+   "REV-U4-MOTION-GRAMMAR-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-MOTION-GRAMMAR-AUDIT, Dec 26, 2026) A bounce/settle flag built from a post-landing z-range also flags steady post-landing drift (32 of 161 flagged Unit 4 grows flagged on z range alone; planted drift, no bounce, flagged True): report the flag's composition (overshoot/dip/z-range counts) beside the total, so a keep-the-bounce decision knows how many flags are drift, not bounce."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 44,
+  "sec": "Builder-brief checklist",
+  "sha": "5703db1974bb",
+  "cited": [
+   "REV-U4-VOICE-PLACEMENT-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-VOICE-PLACEMENT-AUDIT, Dec 26, 2026) A windowed measurement (speech sliced per beat window) cannot produce its own EARLY/OVERRUN verdicts: continuous overrun read margin 0.00 PASS and next-beat onset_off +0.00 PASS, early voice flagged only by hop rounding at -0.10. Judge placement from the offset/margin numbers against the locked reference range and state that detection basis, or assign whole speech segments to beats before judging; a judge() plant with preset onset/end does not prove the measurement path can reach the verdict."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 45,
+  "sec": "Builder-brief checklist",
+  "sha": "72d99361ab33",
+  "cited": [
+   "REV-U4-ORIGIN-GRID-PULSE-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-ORIGIN-GRID-PULSE-AUDIT, Dec 26, 2026) A glow/contrast audit judges every channel it prints a count for, not the first of a material family (18 Speed-grid Glow channels, only idx[0] measured; live all 18 identical), and judge() inputs are measured for every grid, never hardcoded clean (tray finite/glow/alpha preset; live finite, alpha 1.0, no tray glow channel). Extra family variants outside the anchored pattern (Parallel to speed, Radial light.002, size#2) land synonym-named unjudged, so the refusal claim names only the patterns that actually refuse; live parallel/radial/grid keys outside the judged sets were 0."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 46,
+  "sec": "Builder-brief checklist",
+  "sha": "93bd9e72238a",
+  "cited": [
+   "REV-U4-RENDER-SETTINGS-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-RENDER-SETTINGS-AUDIT, Dec 26, 2026) A settings audit naming a preset check as the GEN proof enumerates what that check actually covers: render_preset.check() judges a subset (engine/samples/resolution/percent/fps/filter/view/motion blur/denoise/DOF) and apply() never sets lens/look/exposure/gamma/film_transparent/sequencer/light_tree (lens_mm in PRESET is unused), so spec-set settings are named as spec-proven, not check-proven. A census universe is the rows actually built: selecting 6 camera-data keys omits anim/kind/lib/name/users, so the universe wording names the selection, not \"camera data leaves\"; bool contract rows refuse int 0/1 by type (dof=0 and persistent=1 PASS plants, live bools proper)."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 47,
+  "sec": "Builder-brief checklist",
+  "sha": "25093008951d",
+  "cited": [
+   "REV-U4-OCCLUSION-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-OCCLUSION-AUDIT, Dec 26, 2026) An audit's known-bad plants run the live judge function, not a parallel one: judge_frame plants passed while episodes_for did all live judging (reviewer live-judge FULL/behind/hull/NaN/29 f plants passed, numbers unchanged). Grid-like members outside the anchored pattern (History | Depth notch x3, drawn 424 f, typed other) are probed as extra occluders or named near-miss (probe 0 episodes); mean-depth ordering and camera-front exclusion are named with their live counts (Radial light hull cover 0.944 over speedboat card 13 f brief, 596 drawn card frames front-excluded in end rush; sustained verdict unaffected)."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 48,
+  "sec": "Builder-brief checklist",
+  "sha": "4c3c46ec5c64",
+  "cited": [
+   "REV-U4-TEXT-CARD-ORIENTATION-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-TEXT-CARD-ORIENTATION-AUDIT, Dec 26, 2026) An orientation audit judges roll beside facing (upside-down card, roll 180, facing square, PASS plant; live cards roll max 35.4) and derives rotation mode from steps between consecutive drawn frames, not the step into absence (gradual reaim-while-absent plant read ROTATES-ON-SCREEN on its boundary frame; live rotates spans f10-89/f21-89 continuous, reaimed 20 rot_span never); texty near-miss regexes census tag/heading synonyms (Tag | SIZE etc. x6 EMPTY rigs outside the builder regex, named unjudged)."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 49,
+  "sec": "Builder-brief checklist",
+  "sha": "bff4f92f2db3",
+  "cited": [
+   "REV-U4-LIGHTING-SHADOW-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-LIGHTING-SHADOW-AUDIT, Dec 26, 2026) A light/emissive audit's judge() nonfinite list covers every printed measured value incl. matrix_spread (NaN spread PASS plant; live spread 0), wrong-type channel values refuse by name not TypeError, emissive synonym names (lantern/bulb/candle/spot) census outside the pattern or land near-miss (live outside Filament/Phosphor annotation+CRT, decided elsewhere; LIGHT-type census authoritative), and a reference record never defaults shadow/type/hide/anim clean when the inventory row is absent \u2014 measured or stated self-judge scope."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 50,
+  "sec": "Builder-brief checklist",
+  "sha": "8470746c0932",
+  "cited": [
+   "REV-U4-MATERIAL-LOOK-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-MATERIAL-LOOK-AUDIT, Dec 26, 2026) A material/look audit anchors declared animated families to the exact live members, not a name prefix (`Map | workshop wall` animated PASS-ANIMATED-DECLARED plant; live Map 54 all boat-pattern), censuses every dump look-channel form against its regex instead of silently dropping inputs[1]/group/world/obj-prop channels (live 537/537 inputs[0] match, count_outside 0), carries the declared-family jump exemption into the consumer wording (worst declared step while drawn 0.880 f1060; consumer said \"zero jump\" unqualified), and runs its missing-material plant through the live loader, not judge() preset (None slot KeyErrors in run_u4; live slots none 0, missing 0)."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 51,
+  "sec": "Builder-brief checklist",
+  "sha": "1840529a6727",
+  "cited": [
+   "REV-U4-AUDIO-LEVELS-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-AUDIO-LEVELS-AUDIT, Dec 26, 2026) An audio-levels audit's file census censuses synonym role spellings (narration/dialogue/soundtrack/sfx landed other, not do-not-use; live count_outside 0, exact-path consumer), its judge() refuses empty/silent beds and a silent-bed ratio by name and load() asserts sample rate instead of discarding it (empty/silent PASS, silent-bed ratio 989.97 PASS plants; live beds all 48000 Hz nonzero), and census judged counts only rows actually measured (ref-music-copy counted judged, never loaded; md5 identical to the measured bed)."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 52,
+  "sec": "Builder-brief checklist",
+  "sha": "c43d62b30676",
+  "cited": [
+   "REV-U4-SCENE-SCALE-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-SCENE-SCALE-AUDIT, Dec 26, 2026) A settled-size audit counts nonfinite drawn frames per row instead of finite-filtering them away (2 partly-nonfinite terminal duplicates PASSed on their finite frames; already never-carry elsewhere), judge() type-checks the reference basis beside the measured one (string ref TypeError, bool ref PASS), a printed near-miss name list is never truncated below its count (run.log near[:40] left Ink | LONGSHIP#2 named only in the CSV), family/common ratio statistics state whether rig/never rows are in the ratio set (97 of 948; conclusions unchanged), a proportion claim judges per member beside the median (3 of 16 arrowheads bigger than the 0.154 median), and a settings search reads the value it finds instead of PASSing a constant when a token exists (live unit-scale tokens 0)."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 53,
+  "sec": "Builder-brief checklist",
+  "sha": "622bfa74d182",
+  "cited": [
+   "REV-U4-TRANSCRIPT-WORDING-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-TRANSCRIPT-WORDING-AUDIT, Dec 26 2026) A wording audit's judge() asserts non-empty texts and energies length == word count (empty/short energies and empty texts PASS plants; live per-cue counts matched), its term first-appearance census includes plural/verb variants or states singular-only (axes/vessels/arrows/numbers outside TERMS, count_outside 25, no Unit 4 decision moved), and a fragment-contiguity check states fragments may span narration beats (4 of 39 did)."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 54,
+  "sec": "Builder-brief checklist",
+  "sha": "18c65560bd06",
+  "cited": [
+   "REV-U4-TEXT-SPELLING-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-TEXT-SPELLING-AUDIT, Dec 26, 2026) A text/spelling audit judges name/body agreement for every class it claims it for, not only axis/boat/terminal (readout wrong digit, title word swap, prop wrong letter, cover swap, sign word order and single-letter title plants PASS; live exact mismatches 0 in every class, title First-numbers digit list the named exception), states self-judge scope when its vocabulary is built from the reference bodies it passes (locked Unit 3 spec 80 PASS 80 cannot fail spelling; live vocabulary 53 all correctly spelt), and names the exact declared format set the consumer keeps (circa-year/digit-list/bracketed/unicode-minus readout plants PASS, live readout only punctuation/single-digit/zero-padded-pair)."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 55,
+  "sec": "Builder-brief checklist",
+  "sha": "4f1aad284160",
+  "cited": [
+   "REV-U4-ANIMATION-CHANNEL-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-ANIMATION-CHANNEL-AUDIT, Dec 26 2026) A channel audit's judge() refuses wrong-type shapes by name instead of raising (intervals string entry TypeError, intervals non-list ValueError; nkeys bool and inverted vmin>vmax PASS plants; live dump shapes well-formed, whole-JSON anim census 427/1659 exact), and its alpha/hide detection names the path vocabulary it covers: object `color` idx3 bezier and `hide_select` bezier land NEAR-MISS named, not BEZIER-SCALE-ALPHA/FAIL-INTERP (live paths/interp count_outside 0), so the GEN check vocabulary names color/hide_select before relying on \"any animated alpha declared\"."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 56,
+  "sec": "Builder-brief checklist",
+  "sha": "a155d3299092",
+  "cited": [
+   "REV-U4-CAMERA-MOTION-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-CAMERA-MOTION-AUDIT, Dec 26 2026) A camera-motion audit judges absolute roll beside roll range/step (constant roll 30 and upside-down 180 plants PASS-HOLD; live roll level to 0.000003, decision states level), judges every printed segment dimension or names it unjudged (jerk_max printed, alternating-speed jerk 0.038 plant PASS-MOVE; live jerk_max 0.00032), counts judged cameras only where each camera's path is measured, not by CAMERA-type census beside a single camera_key path (live CAMERA keys 1), and censuses cam/gimbal/steadicam synonym names outside its near-miss regex (Steadicam rig / Cam | Wide / Gimbal classify other unnamed; live count_outside 0); a FAIL verdict with no builder plant (FAIL-ANG-JUMP) gets a reviewer plant before the verdict stands."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 57,
+  "sec": "Builder-brief checklist",
+  "sha": "b413c24addca",
+  "cited": [
+   "REV-U4-CONTINUITY-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-CONTINUITY-AUDIT, Dec 26 2026) A join/continuity audit's judge() judges every delta it prints, colour included (compare() computed col_delta, verdict from matrices only, colour-jump plant CONTINUOUS; live col_max 0.0000), prints its census exclusion counts beside the census (pres-tiny-basis 8/486 and a second CAMERA key left unnamed in run.log), and states tolerance verdicts as tolerance, not exactness (39 CONTINUOUS card rows non-exact, 9 ratio under 0.99 inside the 5% band, while the README claimed thresholds separate exact from jumped)."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 58,
+  "sec": "Builder-brief checklist",
+  "sha": "3c37aea0ff82",
+  "cited": [
+   "REV-U4-DRAWN-INVENTORY-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-DRAWN-INVENTORY-AUDIT, Dec 26 2026) A drawn-inventory audit's judge() takes the classify() class as an input or refuses unknown types by name: a lowercase/unknown type classed near-miss still verdicts PASS-CARRY (live types count_outside 0, carry counted by class), its duplicate-family suffix vocabulary is stated and censused (.0001/.01/_001/trailing-space ungrouped plants; live unstripped 12 are Alternative N.N real names), and its reference rows measure pres/nonfinite instead of presetting pres=drawn, nonfinite=0 (reference NEVER-DRAWN could hide a nonfinite row; stated basis, live decisions unaffected)."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 59,
+  "sec": "Builder-brief checklist",
+  "sha": "048a1d001636",
+  "cited": [
+   "REV-U4-BEAT-TIMING-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-BEAT-TIMING-AUDIT, Dec 26 2026) A beat/event-timing audit's judge() refuses wrong-type values by name instead of raising (string onset/settle TypeError plants; words 0.5 PASS; live inputs numeric, crash fail-closed), states its word-end boundary (settle == word_end, the next word's onset frame, reads LANDS-ON-WORD; live no settle equals word_end, consumer \"settle by word_end\" inherits the boundary), censuses synonym beat/event spellings outside its classify regex (B36 and cut classify other unnamed; live beat ids count_outside 0, event kinds generated internally), prints initial/final drawn counts beside a transition census (968 drawn at f1 have no entrance event, 906 drawn at last frame no exit; join state is the continuity audit's read), and asserts the live beat list against its EXPECTED list instead of leaving it unused (live takes == B036-B048 exactly)."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 60,
+  "sec": "Builder-brief checklist",
+  "sha": "39ada8a4e8c4",
+  "cited": [
+   "REV-U4-PARENT-STRUCTURE-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-PARENT-STRUCTURE-AUDIT, Dec 26, 2026) A parent-structure audit's judge() states whether it proves inverse identity or only norms/dots/|det|: reflection, translation, row4-scaled and rotation inverses PASS the norm judge, and a root's parent_type is unjudged (BONE root PASS plant; live inverses exact identity 1376/1376, parent_type OBJECT everywhere), so a consumer decision saying \"inverse identity\" needs a full-matrix compare in the GEN check, not the same judge; camera-rig synonym families census lens/strobe/snapshot/aperture beside cam/viewfinder/flash/photo/shutter (Lens/Strobe land other but still judged; live count_outside 0)."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 61,
+  "sec": "Builder-brief checklist",
+  "sha": "6a70f3782c88",
+  "cited": [
+   "REV-U4-CONSTRAINT-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-CONSTRAINT-AUDIT, Dec 26, 2026) A constraint audit's synonym near-miss regex censuses the whole constraint-type vocabulary (pivot/floor/clamp/damped/locked/solver beside track/follow/stretch; live count_outside 21, all constraint-free, field census authoritative), its targetless set names every type the extractor records with target None (ARMATURE/CAMERA_SOLVER/FOLLOW_TRACK read FAIL-MISSING-TARGET, fail closed), and a missing drawn-basis sentinel (-1) classifies named-unjudged, never drawn (live owners_missing_drawn 0)."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 62,
+  "sec": "Builder-brief checklist",
+  "sha": "0165a2a31210",
+  "cited": [
+   "REV-U4-COLLECTION-VISIBILITY-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-COLLECTION-VISIBILITY-AUDIT, Dec 26, 2026) A collection-visibility audit judges every visibility channel it counts, view-layer-collection hide_render included (vlc hide true in both layers PASS plant; live vlc_hide_render_true 0, consumer prints the 0), parses nested collection paths against the collection tree instead of split(\"/\",1) (excluded Scene Collection/Parent/Child read PASS unnamed; live flat, children 0, slash-bearing flat names parse right), and censuses root synonyms plus excluded-layer vocabulary (SceneCollection named PASS, duplicate/unknown excluded layers read HIDDEN-DRAWN; live synonym count_outside 0, excluded exactly the two known layers)."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 63,
+  "sec": "Builder-brief checklist",
+  "sha": "2e72a6094463",
+  "cited": [
+   "REV-U4-MODIFIER-STACK-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-MODIFIER-STACK-AUDIT, Dec 26, 2026) A modifier audit's judge() verdicts the flags it prints, not only mode/type/stack: name-diverge, animated-channel and node-group/target-reference plants PASS with only a flag set (live name_diverge/animated/refs 0, consumer decisions name the stack and forbid undeclared animation/refs, so the GEN check must judge flags, not verdicts alone); parameter bounds cover every printed parameter (negative/huge weighted-normal weight and huge thresh PASS, missing bevel profile/angle/spread default clean; live uniform, consumer re-proves against reference values); and mode/flag vocabulary is declared whole (editmode-off and unknown mode bit PASS, ModifierData.flag and wn_flag printed but absent from the consumer decision; live mode 7 on 506, wn_flag 1, flag 1/5)."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 64,
+  "sec": "Builder-brief checklist",
+  "sha": "203ce58c88f5",
+  "cited": [
+   "REV-U4-DATABLOCK-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-DATABLOCK-AUDIT, Dec 26, 2026) A data-block audit's judge() scopes its unrecorded-value PASS to the families the dump actually leaves unrecorded: users=None/lib=None PASSed for any family (mesh users-None and lib-None plants PASS, hiding zero-user/linked), while live users-none was exactly TEXT 5/COLLECTION 18/WORLD 1 and every other lib local, so the GEN check must refuse None outside the named families; consistency of printed counts is judged or named unjudged (fractional refs, drawn>refs, whitespace name PASS plants; live integral, duplicate family+name 0), and a loader that hardcodes lib=\"local\" for families the dump records no lib for (fonts/texts) names that assumption beside the libraries count (live libraries 0, so a linked font would need a library record)."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 65,
+  "sec": "Builder-brief checklist",
+  "sha": "370837a7499a",
+  "cited": [
+   "REV-U4-DRIVER-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-DRIVER-AUDIT, Dec 26, 2026) A driver/NLA audit's present-flag verdicts (DRIVER-PRESENT/NLA-PRESENT) do not judge the declared-driver fields: empty expression, no variables, influence 2 and negative index all read DRIVER-PRESENT, and action_lib/fcurve content read PASS-ACTION unjudged (live drivers/NLA 0, action_lib local 427, fcurve content is the channel audit's read), so a GEN check accepting a declared driver must judge expression/variables/influence/index itself; assignment counts read slot actions only, so an action assigned only through an NLA strip reads ORPHAN and duplicate listed action names collapse in the listed dict (live nla 0, duplicate names 0)."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 66,
+  "sec": "Builder-brief checklist",
+  "sha": "441af1476277",
+  "cited": [
+   "REV-U4-SEQUENCER-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-SEQUENCER-AUDIT, Dec 26, 2026) A sequencer audit's judge() refuses unhashable/wrong-type type values by name instead of raising (list type TypeError plant; live strips 0), judges declared strip dimensions or names them unjudged (volume 1e9, negative volume-key value, key outside strip range, channel 10^6, fractional start PASS; live strips 0, consumer declares empty), and states its peer-set identity assumption (duplicate missed when peers excludes self, equal self-copy OVERLAP; live census passes the strip list itself)."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 67,
+  "sec": "Builder-brief checklist",
+  "sha": "b2b9050d1dca",
+  "cited": [
+   "REV-U4-COMPOSITOR-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-COMPOSITOR-AUDIT, Dec 26, 2026) A compositor audit's judge() refuses unhashable type/blend values by name instead of raising (list type/blend TypeError plants; live strings), its Mix weight formula states or judges its blend/use_alpha assumption (ADD or use_alpha True at Fac 0.0 PASSed with second_input_dead printed; live MIX/False) and bounds unlinked socket defaults it prints (Composite Alpha -5 PASS; live 1.0), and its Fac-anim reader refuses non-Mix paths, duplicate Fac fcurves and vmin/vmax outside [0,1] instead of accepting/overwriting silently (live fcurves 0)."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 68,
+  "sec": "Builder-brief checklist",
+  "sha": "09fb60280984",
+  "cited": [
+   "REV-U4-WORLD-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-WORLD-AUDIT, Dec 26, 2026) A settings audit's census universe is the dump's actual leaves, not a fixed row list: extra nested leaves (a world strength leaf, a 4th colour channel, an extra render_post key) passed unnamed beside a top-level-only synonym census (recursive walk found scene.cycles.transparent, render-settings scope, identical in refs), and an absent-contract key verdicts NAMED-UNJUDGED even when a value is present, so the GEN check must judge it once recorded; judge() refuses unhashable/non-string keys by name instead of raising (live world/render_post keys exact, colour len 3, keys JSON strings)."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 69,
+  "sec": "Builder-brief checklist",
+  "sha": "15e2342f77ac",
+  "cited": [
+   "REV-U4-MESH-INTEGRITY-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-MESH-INTEGRITY-AUDIT, Dec 26, 2026) A mesh/data audit's judge() judges the flags and counts it prints (attrs vocabulary, shape-key presence, drawn_refs <= refs, verts >= 3 when faces > 0, non-blank name, users/refs > 0) or names them unjudged: drawn>refs, verts 2/faces 10, whitespace name and users 0/refs 0 PASS plants (live attrs 3 combos, drawn_gt_refs 0, verts_lt_3 0); and an unrecorded-value PASS (bbox None, reference-dump shape) is scoped to the dump that leaves it unrecorded, never any record (live U4 bbox_unrecorded 0, consumer GEN check reads built-mesh vertices); a loader taking bbox/attrs from the first referencing object proves shared-data agreement across refs (live shared 34, disagreement 0)."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 70,
+  "sec": "Builder-brief checklist",
+  "sha": "3efa0c21cc1b",
+  "cited": [
+   "REV-U4-IMAGE-TEXTURE-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-IMAGE-TEXTURE-AUDIT, Dec 26, 2026) An image/texture audit's judge() judges the counts it prints against each other (users vs reference sites, non-blank name, plausible size, lib None scoped to families the dump leaves unrecorded) or names them unjudged: users 999/refs 1, whitespace name, size 10^9 and lib None PASS plants (live users = refs = 1, 1280x720, lib local, consumer declares size per use); and path presence is judged for every file-backed source (MOVIE/SEQUENCE/VIEWER with no path PASS, only FILE checked; live src FILE only, consumer requires a declared existing path for every GEN image)."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 71,
+  "sec": "Builder-brief checklist",
+  "sha": "b91e4d813b08",
+  "cited": [
+   "REV-U4-CURVE-INTEGRITY-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-CURVE-INTEGRITY-AUDIT, Dec 26, 2026) A curve/text audit's judge() bounds the dimensions it prints or names them unjudged (bevel_depth/size/splines 1e9 PASS plants; live bevel max 0.059, size max 1.0, splines_max 1, consumer declares bevel per family and FONT size), refuses a missing anim/bevel_object/taper key instead of reading absent as None-clean (missing lib already fails LINKED; live keysets exactly 1 per kind, keys_outside 0), and names every unrecorded Curve field in its limit, not only point count/positions/resolution (fill_mode, bevel_mode, bevel_resolution, spline type/cyclic, FONT bevel_factor and align_y unnamed; consumer kit-built-or-declared block by block covers the carry)."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 72,
+  "sec": "Builder-brief checklist",
+  "sha": "b49ca933c9a7",
+  "cited": [
+   "REV-U4-SHAPEKEY-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-SHAPEKEY-AUDIT, Dec 26, 2026) A shape-key audit's claimed owner-kind set covers every Blender shape-key owner (MESH/CURVE/SURFACE/FONT/LATTICE; SURFACE unclaimed read UNKNOWN-OWNER, fail closed, live SURFACE 0) and its judge() judges the identity dimensions it prints (index order/type, mesh and key names non-blank, reference block value, relative not self) or names them unjudged: index string, blank mesh/key, reference value 1 and relative-self PASS plants (live index sequential, names present, reference values 0, relative unrecorded, consumer declares keys by owner+name and reads mute/range/relative from the built scene); a field-synonym regex names its vocabulary (sk_blocks outside shape/morph/key_?block/blend_?shape, live count_outside 0, extractor field shape_keys authoritative)."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 73,
+  "sec": "Builder-brief checklist",
+  "sha": "607062021008",
+  "cited": [
+   "REV-U4-CAMERA-DATA-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-CAMERA-DATA-AUDIT, Dec 26, 2026) A camera-data audit's judge() bounds the dimensions it prints or names them unjudged (lens/clip_end/shift 1e9-scale, anim v_first outside [vmin, vmax], unknown interp and idx 3 PASS plants; live lens 35.0, clip [0.1, 1000.0], shift [0, 0], interp BEZIER, consumer declares measured values), refuses a missing anim key and extra keys instead of reading them clean (live keysets exactly the 11 recorded fields), and names every unrecorded Camera field in its limit (lens_unit, angle, panorama/fisheye, stereo, cycles camera settings absent from every dump file and unnamed; consumer declares every field explicitly)."
+ },
+ {
+  "skill": "worker_review",
+  "kind": "live-unjudged",
+  "line": 18,
+  "sec": "Review method: triage, coverage, archive, escapes (Hadi's yes, Dec 26, 2026 00:09; applies to reviews launched after this line)",
+  "sha": "612564de0825",
+  "cited": [
+   "SYS-ARCHIVE-GAP-BASELINE-DEC26C"
+  ],
+  "ghost": [],
+  "text": "6. **Archive is not a graveyard.** Each archive item gets one disposition the same hour, in `~/workspace/goals/section-zero-blender-film/hidden_files/ops/review-archive.jsonl` (format in `ops/review-method/README.md`): `lesson` (a line in the builder's skill, path given), `job` (a between-units job id in the register), or `dropped` (written reason). Give it a `repeat_key` naming the specific rule or shape it breaks (e.g. worker_build rule 5, or worker_build rule 3: falsy container defaults; reuse the exact spelling already in the archive for that rule \u2014 variants are merged by canonical form when counted, but one spelling is the clean record; never prefix a repeat_key with 'new:' \u2014 novelty is not identity, and 'new: census near-miss objects unnamed' beside the plain key counted one gap as 8 + 4 until canon_key stripped the prefix, SYS-ARCHIVE-GAP-BASELINE-DEC26C, Dec 26 2026). Never an outcome bucket: 'named limit accepted' and bare 'fail closed by name' merged unlike findings into counts that only rise (27 and 20 by Dec 26 2026, every named-limit row dropped), so the gap signal re-ordered a fix that had already landed. A limit the builder named in worker_build rule 12's form (limit + consumer/census + a/b/c absent + disposition) and you accept on that evidence is not archived again \u2014 it already lives in the job evidence; archive only limits you discover unnamed, or whose disposition is a lesson/job. A `job` disposition names a live owner job; when that owner finishes, the item is resolved only by a verified `\"resolved\": {\"by\": \"<owner id>\", \"t\": ..., \"evidence\": ...}` record on the row, otherwise it reads dead. After appending, from OPS `python3 review-method/archive_report.py --check` must exit 0 (dead target or invalid disposition fails at write time); from OPS `python3 review-method/archive_report.py` prints keys seen 3 or more times since their recorded source-fix baseline (`review-method/gap-baselines.json`, census-bound; no baseline = all-time): that is a skill gap, fixed at the source (brief, skill, tool), not a fourth archive line. When a source fix for a key lands, record its baseline in that file in the same job, or the all-time count re-orders it every window. Any command line written into a skill or report follows worker_build rule 1's form: working folder named on the same line before the backticked span (no marker means PROJ), real script path, no placeholder and no elision, and a failing command's open owner named on the line."
+ },
+ {
+  "skill": "worker_review",
+  "kind": "live-unjudged",
+  "line": 23,
+  "sec": "Review method: triage, coverage, archive, escapes (Hadi's yes, Dec 26, 2026 00:09; applies to reviews launched after this line)",
+  "sha": "ae66ffdc7b87",
+  "cited": [
+   "REV-U3-COMPARE-NAN-FIX-2"
+  ],
+  "ghost": [],
+  "text": "- Probe on real copies, never hardlinks (REV-U3-COMPARE-NAN-FIX-2, Dec 26 2026): `work/rev-u3-compare-nan/dump/gen.mw.f32` is a hardlink to the live sealed `unit3-build/dump-gen/gen.mw.f32` (same inode); any `tofile`/write there rewrites the live dump. Copy with `shutil.copyfile` and assert the inode differs, or symlink read-only files you never write; restore by memmap single-element writes."
+ },
+ {
+  "skill": "worker_review",
+  "kind": "live-unjudged",
+  "line": 26,
+  "sec": "Review method: triage, coverage, archive, escapes (Hadi's yes, Dec 26, 2026 00:09; applies to reviews launched after this line)",
+  "sha": "e3f94f41ee04",
+  "cited": [],
+  "ghost": [],
+  "text": "- Story order (escape H197\u2013H199, Dec 26 2026; standards \"Story order\"): every visible element \u2014 axis, grid part, leader, label, prop \u2014 is checked against narration introduction in the locked transcript text (authoritative over inventories and the reference; a v6/reference element is not proof it belongs) and against viewer need at that moment. Nothing appears before the story introduces it; a kit default never overrides the story. A leader/connector line stays only where many word labels make words alone ambiguous (count boat shapes vs word labels over its whole life, ~13-boat stage); never between a word and its boat when shape and word are both on screen with only a few boats, and never attached while its asset is still entering. Evidence per element: first drawn frame, the spoken words at that frame, and the introducing line/frame."
+ },
+ {
+  "skill": "worker_review",
+  "kind": "live-unjudged",
+  "line": 27,
+  "sec": "Review method: triage, coverage, archive, escapes (Hadi's yes, Dec 26, 2026 00:09; applies to reviews launched after this line)",
+  "sha": "463945769531",
+  "cited": [
+   "SYS-UNSEEN-SPELLINGS-GAP-2"
+  ],
+  "ghost": [],
+  "text": "- Check, gate, classifier, verdict reader: passes on the approved reference and fails on known-bads, including unseen spellings: every spelling/shape enumeration a builder claims (a vocabulary, regex, prefix/receiver pattern, extractor, allow/deny list) is probed against a live census of the source it claims (register, file, dump) for spellings outside the claimed set \u2014 underscore, joined and case variants, longer names sharing a prefix, the same method name on a wrong receiver, and number forms (unit suffix, e-notation) where numbers are parsed; the reviewer plants at least one unseen spelling or shape the builder's probes do not contain, and records the census (command + count outside the set) and the plant result in the review evidence \u2014 a claimed set with no census, or a review with no unseen plant, has not covered this item (archive unseen spellings x7, Dec 26 2026: legacy regex missed not_reviewed_legacy, an unanchored Ink | SPEED prefix swallowed register ink, integer+unit and e-notation claim numbers bound on fragments). The record is structured, enforced at the register write edge (SYS-UNSEEN-SPELLINGS-GAP-2, Dec 26 2026, after the procedure alone re-fired at 3): every review close and every verdict write carries `spelling_shape_evidence` on the review job \u2014 `{\"claim\": \"<claimed enumeration>\", \"census\": {\"command\": ..., \"cwd\": \"OPS\"|\"PROJ\", \"count_outside\": <int printed in log>, \"log\": ...}, \"unseen_plant\": {\"spelling\": ..., \"outcome\": \"refused_by_name\"|\"flagged\"|\"accepted_finding\"|\"outside_boundary\", \"result\": ...}}`, or `{\"claim\": \"none\", \"reason\": \"<why no spelling/shape enumeration was claimed>\"}` when the review claimed none; jobsdb refuses the close/verdict write by name when the record is absent or malformed, and a false \"none\" is an explicit attestation the next review can catch, never a silent skip; bad states removed structurally, never by a spelling list (Hadi 18:32 change 3); fails closed on missing/empty/NaN input; hermetic tests. A build job at code-done carries the jobsdb code_done record (worker_build \"Code-done evidence gate\"): re-run each derived entry command from its cwd and diff against the claim and log; hostile entries cover wrong-type and unhashable shapes, not only missing/empty/NaN, and each result is a refusal by name (archive skill gaps rule 1 x5, fail-closed-by-name x4, Dec 26 2026)."
+ },
+ {
+  "skill": "worker_review",
+  "kind": "live-unjudged",
+  "line": 50,
+  "sec": "Lessons",
+  "sha": "9e34bbeb4b25",
+  "cited": [
+   "SYS-REDO-THIRD-PATCH-REFUSE",
+   "SYS-RULE1-GAP-REFIRE-3",
+   "U4-STORY-ORDER-AUDIT-3"
+  ],
+  "ghost": [],
+  "text": "- (process review Dec 26, 2026 09:44) A third patch round is refused at the register edge: round 3+ of a chain registers/launches only with a recorded rescope/redesign decision naming the removed cause (SYS-RULE1-GAP-REFIRE-3 and U4-STORY-ORDER-AUDIT-3 were third patches after two shortcuts; RULE1-4 with rescope_decision passed). Reviewers name the rescope in the shortcut verdict that ends round 2 (SYS-REDO-THIRD-PATCH-REFUSE)."
+ },
+ {
+  "skill": "worker_review",
+  "kind": "live-unjudged",
+  "line": 51,
+  "sec": "Lessons",
+  "sha": "e8802a624c19",
+  "cited": [
+   "SYS-ARCHIVE-GAP-BASELINE-DEC26B"
+  ],
+  "ghost": [],
+  "text": "- (process review Dec 26, 2026 07:44) Every SKILL GAP line archive_report.py prints (repeat_key 3+ since baseline) gets its source fix plus census-bound baseline in gap-baselines.json in the same job that first sees it, or a recorded census reason it is not a gap: baselining fail-closed/named-limit alone left worker_build rule 1 x7, checked-copy x3 and boundary-value x3 firing while archive grew 133 to 167 in 2h (SYS-ARCHIVE-GAP-BASELINE-DEC26B)."
+ },
+ {
+  "skill": "worker_review",
+  "kind": "live-unjudged",
+  "line": 222,
+  "sec": "Lessons",
+  "sha": "d6b532a37631",
+  "cited": [
+   "U3-NO-ZAXIS-LEADER"
+  ],
+  "ghost": [],
+  "text": "- (process review Dec 26, 2026 01:44) A defect Hadi finds after delivery (C1 story-order, H197-H199) is recorded in ops/review-escapes.jsonl and added to the critical list the same hour, before the next chunk review; a film fix alone (U3-NO-ZAXIS-LEADER) leaves the review that missed it unchanged."
+ }
+]

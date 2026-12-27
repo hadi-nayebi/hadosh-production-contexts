@@ -1,0 +1,34 @@
+plans 3 ['axis-0', 'axis-1', 'axis-2']
+replaces drawn in C1 60 / 60
+ref f350 axis-0 dashes 20 arc_px 776.2 worst_dev 0.011 worst_gap 17.64 gap_limit 34.93 width_px 1.552
+ref f350 axis-1 dashes 22 arc_px 146.4 worst_dev 0.015 worst_gap 3.02 gap_limit 5.95 width_px 1.566
+ref f350 axis-2 dashes 19 arc_px 765.4 worst_dev 0.008 worst_gap 17.31 gap_limit 34.37 width_px 1.551
+ref f500 axis-0 dashes 20 arc_px 776.2 worst_dev 0.011 worst_gap 17.64 gap_limit 34.93 width_px 1.552
+ref f500 axis-1 dashes 22 arc_px 146.4 worst_dev 0.015 worst_gap 3.02 gap_limit 5.95 width_px 1.566
+ref f500 axis-2 dashes 19 arc_px 765.4 worst_dev 0.008 worst_gap 17.31 gap_limit 34.37 width_px 1.551
+ref f650 axis-0 dashes 20 arc_px 776.2 worst_dev 0.011 worst_gap 17.64 gap_limit 34.93 width_px 1.552
+ref f650 axis-1 dashes 22 arc_px 146.4 worst_dev 0.015 worst_gap 3.02 gap_limit 5.95 width_px 1.566
+ref f650 axis-2 dashes 19 arc_px 765.4 worst_dev 0.008 worst_gap 17.31 gap_limit 34.37 width_px 1.551
+ref-near-base axis-0 dashes 20 arc_px 776.2 worst_dev 0.011 worst_gap 17.64 gap_limit 34.93 width_px 1.552
+nearer-0.5x axis-0 dashes 34 arc_px 1552.3 worst_dev 0.02 worst_gap 17.81 gap_limit 34.93 width_px 1.552
+axis-0 on-frame dash count 20 -> 34 (arc doubles; on-frame count clips at frame edge)
+ref-near-base axis-1 dashes 22 arc_px 146.4 worst_dev 0.015 worst_gap 3.02 gap_limit 5.95 width_px 1.566
+nearer-0.5x axis-1 dashes 63 arc_px 441.7 worst_dev 0.072 worst_gap 3.19 gap_limit 5.95 width_px 1.566
+axis-1 on-frame dash count 22 -> 63 (arc doubles; on-frame count clips at frame edge)
+ref-near-base axis-2 dashes 19 arc_px 765.4 worst_dev 0.008 worst_gap 17.31 gap_limit 34.37 width_px 1.551
+nearer-0.5x axis-2 dashes 19 arc_px 1536.3 worst_dev 0.016 worst_gap 17.44 gap_limit 34.37 width_px 1.551
+axis-2 on-frame dash count 19 -> 19 (arc doubles; on-frame count clips at frame edge)
+axis-0 alpha worst err 0.0083
+axis-1 alpha worst err 0.0077
+axis-2 alpha worst err 0.0077
+refused dash_px 0 : axis-0 dash_px: must be > 0
+refused gap NaN : axis-0 gap_px: non-finite or out of range
+refused width bool : axis-0 width_px: not a number (bool)
+refused unknown key : axis_dashes.items[0]: unknown key(s) ['extra'] (the layer builds or cross-checks ['alpha_k
+refused material missing : axis_dashes.items[0]: material name must be a non-empty string without edge spaces, got No
+refused duplicate id : axis_dashes.items[1]: id missing or duplicate 'axis-0'
+refused zero length : axis_dashes.items[0] axis-0: start == end (zero-length axis)
+refused alpha >1 : axis_dashes.items[0] axis-0: alpha key [10, 2.0] out of range/order
+refused empty items : arrows.axis_dashes.items: must be a non-empty list of axis dash entries
+refused run reversed : axis_dashes.items[0] axis-0: drawn_runs overlap/out of order at [699, 340]
+PROOF PASS

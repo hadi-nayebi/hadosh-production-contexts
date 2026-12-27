@@ -1,0 +1,23 @@
+PASS census-sum total=11267 grid=10766 nongrid=501 501+10766=11267
+PASS keep-identity keep=501 symdiff=0
+PASS items-identity 
+PASS no-multi-coll multi=0
+PASS grid-only-grid-coll 
+PASS source-sha 
+PASS extract-sha 
+PASS header keys=617 ch=374
+PASS invdump-identity 
+PASS extract-look {'view_transform': 'Standard', 'look': 'None', 'exposure': 0.0, 'gamma': 1.0}
+PASS keys-unique 
+INFO keys missing-keep 0 []
+INFO keys extra 116 ['Drum 1 engraved 00 size#2', 'Drum 1 engraved 01 mass#2', 'Drum 1 engraved 02 width#2', 'Drum 1 engraved 03 length#2', 'Drum 1 engraved 04 crew#2', 'Drum 1 engraved 05 draft#2', 'Drum 1 engraved 06 range#2', 'Drum 1 engraved 07 price#2', 'Drum 2 engraved 00 age#2', 'Drum 2 engraved 01 range#2']
+INFO extra-key owner candidates {'Drum 1 engraved 00 size#2': [], 'Drum 1 engraved 01 mass#2': [], 'Drum 1 engraved 02 width#2': [], 'Drum 1 engraved 03 length#2': [], 'Drum 1 engraved 04 crew#2': [], 'Drum 1 engraved 05 draft#2': [], 'Drum 1 engraved 06 range#2': [], 'Drum 1 engraved 07 price#2': [], 'Drum 2 engraved 00 age#2': [], 'Drum 2 engraved 01 range#2': []}
+PASS every-keep-keyed-or-instanced 
+PASS pres-values (array([1], dtype=uint8), array([1447482]))
+PASS drawn-implies-present items=500 drawn_item_frames=324017 bad=[] absent=[]
+PASS camera-present present=2346/2346
+PASS finite-v5g.mw.f32 
+PASS finite-v5g.col.f32 
+PASS finite-v5g.ch.f32 
+INFO channel owners 233 outside keep ['Boatness#2', 'Common origin#2', 'Destination#2', 'Drum 1 engraved 00 size#2', 'Drum 1 engraved 01 mass#2', 'Drum 1 engraved 02 width#2', 'Drum 1 engraved 03 length#2', 'Drum 1 engraved 04 crew#2', 'Drum 1 engraved 05 draft#2', 'Drum 1 engraved 06 range#2']
+REVCHECK ALL PASS

@@ -1,0 +1,6 @@
+probe member dropped           FAILs by name: declared member missing from library: 'carrack | detail'
+probe undeclared object        FAILs by name: undeclared local object in library: 'Undeclared | probe'
+probe collection member dropped FAILs by name: collection 'U6 | Distant' members differ from spec/assets.json
+probe dangling font            FAILs by name: font 'Bfont Regular' filepath does not resolve: '//fonts/does-not-exist.ttf'
+probe material duplicated      FAILs by name: material 'Glass • object emission' count 2 != 1
+CHECK_U6_ASSETS PASS kept 136 groups 15 materials 1 fonts 3 unjudged 0

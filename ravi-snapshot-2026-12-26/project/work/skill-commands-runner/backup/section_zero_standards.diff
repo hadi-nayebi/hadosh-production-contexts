@@ -1,0 +1,4 @@
+77c77
+<   - Smooth round geometry: cones and shafts use the kit side count (kit/arrows.SEGMENTS_3D, 24; kit/arrow_layer.py asserts the same) with smooth sides and flat caps under Cycles, so facets never show. Reason: a doubled 16-sided flat-shaded cone showed its facets. (The earlier 32 sides and flat=False were for the superseded tray and `light` renderers.)
+---
+>   - Smooth round geometry: cones and shafts use the kit side count (kit/arrows.SEGMENTS_3D, 24; kit/arrow_layer.py uses its own SEGMENTS = 24 and kit/test_arrow_layer.py asserts the two equal) with smooth sides and flat caps under Cycles, so facets never show. Reason: a doubled 16-sided flat-shaded cone showed its facets. (The earlier 32 sides and flat=False were for the superseded tray and `light` renderers.)

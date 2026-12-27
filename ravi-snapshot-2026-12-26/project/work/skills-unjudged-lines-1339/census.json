@@ -1,0 +1,16 @@
+[
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 90,
+  "sec": "Builder-brief checklist",
+  "sha": "dc619ee78c74",
+  "cited": [
+   "REV-U4-WORKSPACE-SCREEN-AUDIT",
+   "REV-U4-WORKSPACE-SCREEN-AUDIT-2",
+   "U4-GEN-INPUTS"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-WORKSPACE-SCREEN-AUDIT, Dec 26 2026) A claimed Blender vocabulary is diffed against the api/4.3 struct page for the Blender we run, not whichever version a search returns first: Screen.scene (2.79, removed in 2.8) and WorkSpace.sequencer_scene/use_scene_time_sync (absent in 4.3) were claimed and written into the U4-GEN-INPUTS decisions, so the GEN check would read attributes Blender 4.3.2 does not have (shortcut; live families recorded 0); judge() also judges identity dimensions it prints or names them unjudged (case-variant sibling, duplicate siblings omitted, huge users, areas 0, duplicate screen entries, nonsense object_mode PASS plants), and the named limit names every unrecorded struct field (Screen is_scrubbing/is_temporary/show_statusbar/use_follow/use_play_*, WorkSpace active_addon/tools unnamed; consumer declares every workspace/screen explicitly; redo REV-U4-WORKSPACE-SCREEN-AUDIT-2: active_addon -1 refused NONFINITE though the api range is unbounded, and an unrecorded row carrying an invented field reads UNRECORDED before UNKNOWN-FIELD, live families recorded 0)."
+ }
+]

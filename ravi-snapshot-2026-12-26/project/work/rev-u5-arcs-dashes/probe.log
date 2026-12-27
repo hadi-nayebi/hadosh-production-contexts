@@ -1,0 +1,32 @@
+tip ids 13
+arc canoe arc_runs [[1814, 2155]] tip keys ['drawn_runs'] shaft_runs [[226, 592], [731, 1813], [2156, 3380]] overlap []
+arc/shaft overlaps (double-drawn shaft): []
+dash keys ['alpha_keys', 'color_keys', 'dash_px', 'drawn_runs', 'from_hub', 'gap_px', 'id', 'material', 'phase_px', 'width_px']
+dash alpha_keys [[1715, 0.0], [1772, 1.0], [1891, 1.0], [1942, 0.0]] drawn [[1715, 1942]]
+landed landed-size-plus color [0.309, 0.831, 0.753, 1.0] alpha [[3219, 0.0], [3280, 0.95], [3380, 0.95]] drawn [[3219, 3380]] len 0.056823
+landed landed-size-minus color [0.309, 0.831, 0.753, 1.0] alpha [[3219, 0.0], [3280, 0.95], [3380, 0.95]] drawn [[3219, 3380]] len 0.056823
+landed landed-history-plus color [0.44, 0.651, 1.0, 1.0] alpha [[3219, 0.0], [3280, 0.95], [3380, 0.95]] drawn [[3219, 3380]] len 0.056823
+landed landed-history-minus color [0.44, 0.651, 1.0, 1.0] alpha [[3219, 0.0], [3280, 0.95], [3380, 0.95]] drawn [[3219, 3380]] len 0.056823
+landed landed-speed-plus color [1.0, 0.665, 0.287, 1.0] alpha [[3219, 0.0], [3280, 0.95], [3380, 0.95]] drawn [[3219, 3380]] len 0.056823
+landed landed-speed-minus color [1.0, 0.665, 0.287, 1.0] alpha [[3219, 0.0], [3280, 0.95], [3380, 0.95]] drawn [[3219, 3380]] len 0.056823
+mean keys ['drawn_runs', 'head_base_d', 'head_color_keys', 'head_len', 'hub_spans', 'id', 'material', 'shaft_color_keys', 'shaft_d', 'tip_keys']
+mean drawn [[2446, 3380]] shaft_d 0.005361327 head 0.049944458 0.028676127
+mean shaft_color first/last [2446, [1.0, 0.520995557, 0.084376208, 0.02940036]] [3380, [1.0, 0.520995557, 0.084376208, 0.002]]
+mean head_color first/last [2446, [1.0, 0.610495567, 0.114435375, 0.000167321]] [3380, [1.0, 0.610495567, 0.114435375, 0.002]]
+glow keys ['center_keys', 'color_keys', 'drawn_runs', 'from_hub', 'id', 'length', 'material'] drawn [[1613, 1654]] radius None
+common radius 0.0003351 diameter 0.0006702
+tip shaft_d sample [('canoe', 0.001280864), ('carrack', 0.001373278), ('coracle', 0.00108653)]
+classify 'Arc | canoe' -> None scan False
+classify 'Dash | canoe' -> None scan True
+classify 'Glow run | canoe' -> None scan False
+classify 'Common run' -> None scan False
+classify 'Mean • shaft' -> None scan True
+classify 'Mean • head' -> None scan True
+classify 'Axis dash | landed-size-plus' -> line scan True
+classify 'Arc | canoe | start' -> None scan False
+classify 'Dash | canoe | mid' -> None scan True
+plant arc unknown key radius_px -> refused: plan_layer() takes 1 positional argument but 2 were given
+plant landed unknown key colour -> refused: plan_layer() takes 1 positional argument but 2 were given
+plant glow unknown key width_px -> refused: plan_layer() takes 1 positional argument but 2 were given
+plant mean unknown key head_d -> refused: plan_layer() takes 1 positional argument but 2 were given
+plant arcs unknown section key itemz -> refused: plan_layer() takes 1 positional argument but 2 were given

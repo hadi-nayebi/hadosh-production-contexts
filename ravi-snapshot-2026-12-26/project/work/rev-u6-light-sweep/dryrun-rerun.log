@@ -1,0 +1,20 @@
+cpulock: normal waited 142.1s
+DRYRUN chunk 1836-2323: 0 rows skipped (not drawn in range), scoped spec /home/hatch/workspace/projects/section-zero-blender/unit6-build/spec-chunk-1836-2323
+DRYRUN /home/hatch/workspace/projects/section-zero-blender/unit6-build/spec-chunk-1836-2323: PASS
+  L0_render      ok
+  L1_sets        ok
+  L2_assets      ok
+  L3_desk_words  ok
+  L2c_arrows     ok
+  L4_anim        ok
+  L4b_hide       ok
+  L5_look        ok
+  L5b_fades      ok
+  L6_camera      ok
+  L6b_rigs       ok
+  L6d_camera_children ok
+  L6e_facing     ok
+  L6c_grid       ok
+  L7_sound       ok
+  spec paths dereferenced: 837
+  census assets     unit6-build/assets/u6_props.blend objects=243 materials=1 collections=31

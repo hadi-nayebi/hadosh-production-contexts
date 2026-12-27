@@ -1,0 +1,21 @@
+top_level_keys 16 counts_keys 13
+families_present []
+source 3 judged 3 named_unjudged 0 difference 0
+verdicts {'UNRECORDED': 3}
+reference_u3 source 3 verdicts {'UNRECORDED': 3} top_level_keys 16
+workspace_fields 8 ('active_addon', 'asset_library_reference', 'object_mode', 'owner_ids', 'screens', 'tools', 'use_filter_by_owner', 'use_pin_scene')
+screen_fields 16 ('areas', 'is_animation_playing', 'is_scrubbing', 'is_temporary', 'show_fullscreen', 'show_statusbar', 'use_follow', 'use_play_3d_editors', 'use_play_animation_editors', 'use_play_clip_editors', 'use_play_image_editors', 'use_play_node_editors', 'use_play_properties_editors', 'use_play_sequence_editors', 'use_play_spreadsheet_editors', 'use_play_top_left_3d_editor')
+screen_bools 15
+invented_in_sets []
+synonym_patterns 12 count_outside 0
+plant padded field ' use_pin_scene' -> UNKNOWN-FIELD
+plant case field Use_Pin_Scene -> UNKNOWN-FIELD
+plant joined field usepinscene -> UNKNOWN-FIELD
+plant padded scene 'scene ' -> UNKNOWN-FIELD
+plant window_manager windows field -> UNKNOWN-FIELD
+plant tuple kind -> UNKNOWN-KIND
+plant asset ONLINE_ESSENTIALS (5.2 value) -> NONFINITE
+plant active_addon -1 -> NONFINITE
+plant areas 0 -> PASS-RECORDED
+plant object_mode nonsense -> PASS-RECORDED
+plant unrecorded row with invented field -> UNRECORDED

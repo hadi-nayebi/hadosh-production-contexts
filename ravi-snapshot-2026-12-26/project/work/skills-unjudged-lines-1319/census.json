@@ -1,0 +1,74 @@
+[
+ {
+  "skill": "worker_ops",
+  "kind": "live-unjudged",
+  "line": 237,
+  "sec": "Measuring from the register (REV-SYS-U1-VS-U3-TIMELINE, Dec 25, 2026)",
+  "sha": "f52d79770594",
+  "cited": [
+   "REV-OPS-CLERK-QUERY-TIMEOUT"
+  ],
+  "ghost": [],
+  "text": "- (REV-OPS-CLERK-QUERY-TIMEOUT, Dec 26 2026) A documented query's speed claim is measured on the widest window its consumer can present (clerk catch-up = day window), not only the routine window: the CTE-then-JOIN header form was fast at 15 min and timed out 2/2 day-wide live, while the IN-subquery fallback was fast on both with identical rows. Make the measured-fast form primary; a string-shape probe (CTE name, LIMIT position) never proves the query shape runs."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 82,
+  "sec": "Builder-brief checklist",
+  "sha": "76884e6024f2",
+  "cited": [
+   "REV-U4-GREASE-PENCIL-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-GREASE-PENCIL-AUDIT, Dec 26 2026) A grease-pencil audit's judge() judges the identity dimensions it prints or names them unjudged: datablock record on a MESH, blank owner, duplicate with siblings omitted and case-variant layer sibling PASS plants (live datablocks_recorded 0, consumer declares owner+datablock+layer+frame, GEN check reads built scene), and its named limit names every unrecorded GreasePencilLayer field (lock/lock_frame/pass_index/tint/use_lights/use_masks/viewlayer_render/parent/radius_offset/ignore_locked_materials unnamed; consumer declares every layer explicitly)."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 83,
+  "sec": "Builder-brief checklist",
+  "sha": "64ffcd32c47c",
+  "cited": [
+   "REV-U4-SPEAKER-SOUND-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-SPEAKER-SOUND-AUDIT, Dec 26 2026) A speaker/sound audit's claimed owner-kind set covers every Blender object type (GREASEPENCIL omitted read UNKNOWN-OWNER, fail closed, live count_outside 0), its field-synonym regex names its whole vocabulary (aud_ outside speaker|sound|audio; broader census count_outside 0, extractor reads 0), and its judge() judges the identity dimensions it prints or names them unjudged: recorded speaker on a MESH owner, huge attenuation, huge/negative samplerate, empty filepath, blank owner, siblings omitted, case-variant sibling, distance_max below distance_reference and volume_min above volume PASS plants (live speakers_recorded 0, consumer declares owner+datablock+sound+values, GEN check reads built scene)."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 84,
+  "sec": "Builder-brief checklist",
+  "sha": "bc53370ea77e",
+  "cited": [
+   "REV-U4-VOLUME-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-VOLUME-AUDIT, Dec 26 2026) A volume/pointcloud/curves/light-probe audit's judge() judges the identity dimensions it prints or names them unjudged: datablock record on a MESH owner, blank owner, duplicate with siblings omitted, case-variant sibling, huge density/count and zero-count pointcloud PASS plants (live datablocks_recorded 0, consumer declares owner+datablock+settings, GEN check reads built scene), and its named limit names every unrecorded Volume/LightProbe field (frame_offset, velocity_grid/unit/x/y/z_grid, materials, packed_file, data_display_size, show_* unnamed; consumer declares every volume/probe explicitly)."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 85,
+  "sec": "Builder-brief checklist",
+  "sha": "b79691f739ed",
+  "cited": [
+   "REV-U4-ARMATURE-LATTICE-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-ARMATURE-LATTICE-AUDIT, Dec 26 2026) A claimed enum set is diffed whole against the api/4.3 enum-items page, legacy spellings included: ELEMENT_TYPES claimed TUBE beside BALL/CAPSULE/PLANE/ELLIPSOID/CUBE, but Metaelem Type Items lists exactly those five, so a TUBE element PASSed the judge the GEN check inherits (shortcut; live elements 0); judge() also bounds printed dimensions and identity or names them unjudged (points 65, huge stiffness/length, blank owner, siblings omitted PASS plants), and the named limit names every unrecorded struct field (Armature display_type/collections, Lattice use_outside/vertex_group, MetaElement hide/select/size_*/use_scale_stiffness unnamed; consumer declares every member explicitly)."
+ },
+ {
+  "skill": "worker_research",
+  "kind": "live-unjudged",
+  "line": 86,
+  "sec": "Builder-brief checklist",
+  "sha": "2bfab85f5d59",
+  "cited": [
+   "REV-U4-TEXT-SCRIPT-AUDIT"
+  ],
+  "ghost": [],
+  "text": "- (REV-U4-TEXT-SCRIPT-AUDIT, Dec 26 2026) A text/script audit's judge() bounds the dimensions it prints or names them unjudged (zero/huge licence length, sentinel-string use_module, padded filepath, unknown licence name, duplicate siblings omitted PASS plants; live texts 5 exact, consumer declares name+length+content source and use_module False, GEN check reads built scene), and its named limit names every unrecorded Text field (current_character/lines/is_dirty/is_in_memory/is_modified unnamed; consumer declares every text explicitly)."
+ }
+]

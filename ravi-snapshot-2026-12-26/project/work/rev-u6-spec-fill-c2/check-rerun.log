@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/work/u6-spec-fill-c2/check_fill.py", line 54, in <module>
+    assert jobs[owner]['status'] not in ('done', 'superseded'), ('TODO owner not live', path, owner, jobs[owner]['status'])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('TODO owner not live', 'spec-pending/u6-facing.json.kit_route', 'KIT-TEXT-FACING', 'done')

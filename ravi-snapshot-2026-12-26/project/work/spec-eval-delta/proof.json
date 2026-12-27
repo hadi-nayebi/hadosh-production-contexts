@@ -1,0 +1,73 @@
+{
+ "tol": 2e-05,
+ "comp_bad_rows": {
+  "delta_rows": 353,
+  "delta_rows_pass_new": 353,
+  "delta_rows_fail_old": 353,
+  "cam_rows": 55,
+  "cam_rows_still_fail_new": 55,
+  "worst_new_vs_v6": 1.331315395702859e-07,
+  "worst_new_vs_built_t": 1.331315395702859e-07,
+  "fails": []
+ },
+ "every_frame_86": {
+  "objects": 86,
+  "frames": 4084,
+  "worst": [
+   7.271766662597656e-06,
+   2544,
+   "Glaze | hovercraft"
+  ],
+  "drawn_over_tol": 0,
+  "first_over": []
+ },
+ "unit1-build": {
+  "frames": [
+   1,
+   300,
+   700,
+   1016,
+   1100,
+   1356
+  ],
+  "matrices": 4488,
+  "byte_identical": true,
+  "delta_objects": 0
+ },
+ "unit2-build": {
+  "frames": [
+   1,
+   500,
+   1000,
+   1500,
+   2000,
+   2061,
+   2500,
+   2748
+  ],
+  "matrices": 9736,
+  "byte_identical": true,
+  "delta_objects": 0
+ },
+ "known_bad_frame_note": "scale/rotation probes at f4084; pres 1/1; world scale at f1 card 1.14e-05",
+ "known_bad": {
+  "delta dropped (speedboat card)": [
+   0.032467782497406006,
+   true
+  ],
+  "delta loc +0.03": [
+   0.029999996274709728,
+   true
+  ],
+  "parent delta scale 1.03 -> child Glaze | speedboat": [
+   0.030000000000000027,
+   true
+  ],
+  "delta rot z 0.03": [
+   0.03408579535958668,
+   true
+  ],
+  "delta rot on ZYX mode": "refused: delta rotation [0.0, 0.0, 0.03] on rot_mode 'ZYX': spec_eval composes XYZ Euler only"
+ },
+ "verdict": "PASS"
+}

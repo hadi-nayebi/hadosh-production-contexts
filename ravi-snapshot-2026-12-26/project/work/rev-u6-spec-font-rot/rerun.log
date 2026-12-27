@@ -1,0 +1,46 @@
+census FONT 42 engraved 31 label 11 unjudged 0
+engraved rot_change_deg min 10.4483 label max 0.0
+engraved rotation channels 124 keys 1011
+worst drawn-frame rotation error deg 0.005991 at ('Drum 2 engraved 04 crew', 734)
+RESULT PASS
+rc=0
+census FONT 42 engraved 31 label 11 unjudged 0
+engraved rot_change_deg min 10.4483 label max 0.0
+engraved rotation channels 120 keys 979
+worst drawn-frame rotation error deg 0.005991 at ('Drum 2 engraved 04 crew', 734)
+FAIL engraved FONT missing rotation channels: Drum 1 engraved 00 size has []
+RESULT FAIL
+plant-drop-engraved rc=1
+census FONT 42 engraved 31 label 11 unjudged 0
+engraved rot_change_deg min 10.4483 label max 0.0
+engraved rotation channels 124 keys 1011
+worst drawn-frame rotation error deg 0.005991 at ('Drum 2 engraved 04 crew', 734)
+FAIL label FONT has baked rotation channels: Voyage
+RESULT FAIL
+plant-label-keyed rc=1
+census FONT 42 engraved 31 label 11 unjudged 0
+engraved rot_change_deg min 10.4483 label max 0.0
+engraved rotation channels 124 keys 1011
+worst drawn-frame rotation error deg 0.005991 at ('Drum 2 engraved 04 crew', 734)
+FAIL facing list != census labels: ['Follow cutter', 'Follow houseboat', 'ID cutter', 'ID houseboat', 'Role cutter', 'Role houseboat', 'Use 0', 'Use 1', 'Use 2', 'Use 3'] vs ['Follow cutter', 'Follow houseboat', 'ID cutter', 'ID houseboat', 'Role cutter', 'Role houseboat', 'Use 0', 'Use 1', 'Use 2', 'Use 3', 'Voyage']
+RESULT FAIL
+plant-facing-missing rc=1
+DRYRUN chunk 1-702: 0 rows skipped (not drawn in range), scoped spec /home/hatch/workspace/projects/section-zero-blender/unit6-build/spec-chunk-0001-0702
+DRYRUN /home/hatch/workspace/projects/section-zero-blender/unit6-build/spec-chunk-0001-0702: PASS
+  L0_render      ok
+  L1_sets        ok
+  L2_assets      ok
+  L3_desk_words  ok
+  L2c_arrows     ok
+  L4_anim        ok
+  L4b_hide       ok
+  L5_look        ok
+  L5b_fades      ok
+  L6_camera      ok
+  L6b_rigs       ok
+  L6d_camera_children ok
+  L6c_grid       ok
+  L7_sound       ok
+  spec paths dereferenced: 413
+  census assets     unit6-build/assets/u6_props.blend objects=136 materials=1 collections=16
+dryrun rc=0

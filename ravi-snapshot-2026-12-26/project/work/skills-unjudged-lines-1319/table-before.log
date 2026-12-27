@@ -1,0 +1,7 @@
+overrides with no matching item (loop entries for skills that never had the line): 8
+PROBLEMS (5):
+  worker_ops L237: NO EXPLICIT JUDGMENT: - (REV-OPS-CLERK-QUERY-TIMEOUT, Dec 26 2026) A documented query's speed claim is
+  worker_research L82: NO EXPLICIT JUDGMENT: - (REV-U4-GREASE-PENCIL-AUDIT, Dec 26 2026) A grease-pencil audit's judge() judg
+  worker_research L83: NO EXPLICIT JUDGMENT: - (REV-U4-SPEAKER-SOUND-AUDIT, Dec 26 2026) A speaker/sound audit's claimed owne
+  worker_research L84: NO EXPLICIT JUDGMENT: - (REV-U4-VOLUME-AUDIT, Dec 26 2026) A volume/pointcloud/curves/light-probe audi
+  worker_research L85: NO EXPLICIT JUDGMENT: - (REV-U4-ARMATURE-LATTICE-AUDIT, Dec 26 2026) A claimed enum set is diffed whol
