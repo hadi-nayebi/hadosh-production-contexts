@@ -1,0 +1,146 @@
+{
+ "range": [
+  1,
+  680
+ ],
+ "kept_map_arrows": [
+  "galleon",
+  "yacht",
+  "runabout",
+  "canoe",
+  "kayak",
+  "coracle",
+  "longship",
+  "trireme",
+  "carrack",
+  "hovercraft",
+  "houseboat",
+  "speedboat",
+  "cutter"
+ ],
+ "skipped": [],
+ "unbuilt": {},
+ "unbuilt_materials": {
+  "Map | houseboat | line | glow C6": "material owner with no user in the chunk (no layout/arrow/leader user)"
+ },
+ "owned_rows_dropped": [
+  {
+   "path": "static[125]",
+   "object": "Map | houseboat | line | glow C6",
+   "why": "record owner='Map | houseboat | line | glow C6': material owner with no user in the chunk (no layout/arrow/leader user)",
+   "file": "anim"
+  },
+  {
+   "path": "static[126]",
+   "object": "Map | houseboat | line | glow C6",
+   "why": "record owner='Map | houseboat | line | glow C6': material owner with no user in the chunk (no layout/arrow/leader user)",
+   "file": "anim"
+  },
+  {
+   "path": "params[9]",
+   "object": "Map | houseboat | line | glow C6",
+   "why": "record owner='Map | houseboat | line | glow C6': material owner with no user in the chunk (no layout/arrow/leader user)",
+   "file": "look"
+  },
+  {
+   "path": "params[10]",
+   "object": "Map | houseboat | line | glow C6",
+   "why": "record owner='Map | houseboat | line | glow C6': material owner with no user in the chunk (no layout/arrow/leader user)",
+   "file": "look"
+  },
+  {
+   "path": "params[11]",
+   "object": "Map | houseboat | line | glow C6",
+   "why": "record owner='Map | houseboat | line | glow C6': material owner with no user in the chunk (no layout/arrow/leader user)",
+   "file": "look"
+  },
+  {
+   "path": "params[12]",
+   "object": "Map | houseboat | line | glow C6",
+   "why": "record owner='Map | houseboat | line | glow C6': material owner with no user in the chunk (no layout/arrow/leader user)",
+   "file": "look"
+  },
+  {
+   "path": "params[13]",
+   "object": "Map | houseboat | line | glow C6",
+   "why": "record owner='Map | houseboat | line | glow C6': material owner with no user in the chunk (no layout/arrow/leader user)",
+   "file": "look"
+  },
+  {
+   "path": "params[14]",
+   "object": "Map | houseboat | line | glow C6",
+   "why": "record owner='Map | houseboat | line | glow C6': material owner with no user in the chunk (no layout/arrow/leader user)",
+   "file": "look"
+  }
+ ],
+ "owned_rows_by_file": {
+  "anim": 2,
+  "look": 6
+ },
+ "post_build_rows": [
+  {
+   "row": "camera.proof.worst_px",
+   "why": "roundtrip writes it after the build (worst projected camera error)"
+  },
+  {
+   "row": "u4-hide-render.intended_diff_frames",
+   "why": "roundtrip writes it after the build (compare output)"
+  }
+ ],
+ "proof": "walk of every scoped file: 0 strings name an unbuilt object",
+ "spec_dir": "/home/hatch/workspace/projects/section-zero-blender/work/u4-c1-story-fix/dry/spec",
+ "inputs": {
+  "INDEX.json": "59e927f20863a113dd0b040236a40bf123a6f1b13bf112c266bec13e91a3cefa",
+  "anim.json": "919277996ca38458c0ca301a41e374d5294503ad374fd0b83e1221b895c9366f",
+  "arrows.json": "d1eeee7a3aff43b61c26d1be02541ef2ba5e1d9e1a43a662c8f359879991128b",
+  "assets.json": "4ce7e79a4b70ec1c6bcf27b0dd7659cdd1dbfa81a434cb715642e3555bd31219",
+  "boats_map.json": "333ceb77a8cd68b32cfa1dd03f3ee806daf086287a0b55ef762f7f755a7075ac",
+  "camera.json": "92c2b490f0d49373a2dba03c9c0430c6bad2db4e2e508afdbc505f45fe81a116",
+  "dictionary_rig.json": "78ca18cc3dc0036d5b8319ad3b1b9e60438cd9c1aadb1c3e154a4c65bb389741",
+  "fades.json": "a876958026e4b2c3160ae6bf03e03cb5edab6d9215747072f948e3aa9d42980d",
+  "intended-differences.json": "ac881695a4bbf84d34619c297aff9a84c0720f5968911f2c7de86901e478a69c",
+  "layout.json": "5d9fe2fb034e3958fa20046cf76e5e58f246a5d75d421c620980be232b104e8a",
+  "leaders.json": "a3a4f60375898d7fcf03bcef8bb7f29abff2f6cf72563e76d770d015fdb2a807",
+  "look.json": "aa3b420c25b96ae3586a9470cba9e08ce4c99330ce5ce84c0f1223d07a96d399",
+  "photo.json": "da831c25e67ca8d8e32cba60d550ac85e9b673d82bc23c8b481bb96812eb9206",
+  "render.json": "1e265d25d205a3b4424bb328ce7f9fe689fa25b718fe757eb3bc9c18afefd0c6",
+  "sets.json": "b2c3266aafcd71ae3a8d70fc4c748b4fb5cfcab1d342c3f98f324f860c85703c",
+  "sound.json": "f6820346f72698de027a8464935226f8cd7c0d9441b7986eac19cfc69a21a4d3",
+  "u4-hide-render.json": "f05624ad2aec2af99feca537339d42e723cb94a22d81c2bdccd0a8f95742ab00"
+ },
+ "scoped_inputs": {
+  "INDEX.json": "59e927f20863a113dd0b040236a40bf123a6f1b13bf112c266bec13e91a3cefa",
+  "anim.json": "94eb1e74873ce1f068410ef03994a37c10749cf7963e0827b965f30c57db91d2",
+  "arrows.json": "d1eeee7a3aff43b61c26d1be02541ef2ba5e1d9e1a43a662c8f359879991128b",
+  "assets.json": "4ce7e79a4b70ec1c6bcf27b0dd7659cdd1dbfa81a434cb715642e3555bd31219",
+  "boats_map.json": "333ceb77a8cd68b32cfa1dd03f3ee806daf086287a0b55ef762f7f755a7075ac",
+  "camera.json": "92c2b490f0d49373a2dba03c9c0430c6bad2db4e2e508afdbc505f45fe81a116",
+  "dictionary_rig.json": "78ca18cc3dc0036d5b8319ad3b1b9e60438cd9c1aadb1c3e154a4c65bb389741",
+  "fades.json": "a876958026e4b2c3160ae6bf03e03cb5edab6d9215747072f948e3aa9d42980d",
+  "intended-differences.json": "ac881695a4bbf84d34619c297aff9a84c0720f5968911f2c7de86901e478a69c",
+  "layout.json": "5d9fe2fb034e3958fa20046cf76e5e58f246a5d75d421c620980be232b104e8a",
+  "leaders.json": "a3a4f60375898d7fcf03bcef8bb7f29abff2f6cf72563e76d770d015fdb2a807",
+  "look.json": "327559fcd18702447dd618433f5fbc3967b043a1dc37fc40c963fce92fb68f21",
+  "photo.json": "da831c25e67ca8d8e32cba60d550ac85e9b673d82bc23c8b481bb96812eb9206",
+  "render.json": "1e265d25d205a3b4424bb328ce7f9fe689fa25b718fe757eb3bc9c18afefd0c6",
+  "sets.json": "b2c3266aafcd71ae3a8d70fc4c748b4fb5cfcab1d342c3f98f324f860c85703c",
+  "sound.json": "f6820346f72698de027a8464935226f8cd7c0d9441b7986eac19cfc69a21a4d3",
+  "u4-hide-render.json": "f05624ad2aec2af99feca537339d42e723cb94a22d81c2bdccd0a8f95742ab00"
+ },
+ "dump": {
+  "dir": "/home/hatch/workspace/projects/section-zero-blender/work/u4-c1-story-fix/dry/dump",
+  "label": "v3",
+  "source": "/home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v3.blend",
+  "sha256": "e6ecc3aafe98557c0d0aa69472a14cc98b487729cd687cd3354fb0f38dc24901",
+  "rule": "present & finite & max world column length > 0.001",
+  "pres_sha256": "7e4ea67184e1c7444a1b18fddd3cf72e96e8cadfdfe282a62d50fd01a1b4cab5",
+  "late_unknown": {
+   "B001 | LLM#2": 1865,
+   "B007 | Google#2": 1865,
+   "Echo | opening#2": 1865,
+   "Echo | fork#2": 1865,
+   "Echo | fork.001#2": 1865,
+   "Echo | junction#2": 1865
+  }
+ }
+}
