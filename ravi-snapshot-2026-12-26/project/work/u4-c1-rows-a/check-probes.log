@@ -1,0 +1,20 @@
+PROBE BC-1 speedboat focus all of C1           CAUGHT  check BC-1 FAIL
+PROBE NE-7 houseboat focus 30 f early          CAUGHT  check NE-7 FAIL
+PROBE BC-2 houseboat tablet cream all C1       CAUGHT  check BC-2 FAIL
+PROBE OG-4 pulse back on v3 frame              CAUGHT  check OG-4 FAIL
+PROBE OG-4 ring hidden at its peak             CAUGHT  check OG-4 FAIL
+PROBE OG-6 grid at v3 size                     CAUGHT  check OG-6 FAIL
+PROBE OG-6 lengths shortened, pitch kept       CAUGHT  check OG-6 FAIL
+PROBE OG-6 size +0.01 past bound               CAUGHT  check OG-6 FAIL
+PROBE NE-2 pin keys kept                       CAUGHT  check NE-2 FAIL
+PROBE NE-2 pin z off the Unit 3 join value     CAUGHT  check NE-2 FAIL
+PROBE missing file                             CAUGHT  refused by name: missing input: /home/hatch/workspace/projects/section-zero-blender/work/u4-c1-rows-a/probe-fill.json
+PROBE empty file                               CAUGHT  refused by name: malformed JSON: /home/hatch/workspace/projects/section-zero-blender/work/u4-c1-rows-a/probe-fill.json (Expecting value: line 1 column 1 (char 0
+PROBE malformed JSON                           CAUGHT  refused by name: malformed JSON: /home/hatch/workspace/projects/section-zero-blender/work/u4-c1-rows-a/probe-fill.json (Expecting value: line 1 column 11 (char 
+PROBE rows not a list                          CAUGHT  refused by name: fill container: "rows" missing or not a list
+PROBE rows empty                               CAUGHT  refused by name: fill rows empty
+PROBE row group missing                        CAUGHT  refused by name: fill has no rows for ['BC-2']
+PROBE duplicate row                            CAUGHT  refused by name: duplicate fill row ('look.json', 'replace_keys', '{"index": 0, "owner": "Map | speedboat | edge", "path": "nodes[\\"Body\\"].inputs[0].default_
+PROBE unhashable match                         CAUGHT  refused by name: match values must be scalars: {'owner': ['x'], 'path': 'p', 'index': 0}
+ROWS-A PROBES PASS 18/18 caught
+rc 0

@@ -1,0 +1,20 @@
+OG-4  v3 FAIL  fill PASS  -> OK
+   v3:   Speed grid | Passing light 153 peak f228, word f185 (+4 = f189); Speed grid | Passing light 452 peak f470, word f443 (+4 = f447)
+   fill: -
+OG-6  v3 FAIL  fill PASS  -> OK
+   v3:   worst graphics-safe margin -408.08 px (B037 | Parallel to size.012 v3 pose f190), 18121 end-samples outside
+   fill: worst graphics-safe margin 0.21 px (B037 | Parallel to history v3 pose f106), 0 end-samples outside
+NE-7  v3 FAIL  fill PASS  -> OK
+   v3:   speedboat already F one frame before its word f216; houseboat already F one frame before its word f277
+   fill: -
+BC-1  v3 FAIL  fill PASS  -> OK
+   v3:   speedboat edge f21-215 want C, wrong on 195 frames (first f21); speedboat edge f236-535 want F, wrong on 14 frames (first f522); speedboat line f21-215 want C, wrong on 195 frames (first f21); speedboat line f236-535 want F, wrong on 24 frames (first f512); speedboat line f555-680 want C, wrong on 12 frames (first f555); houseboat edge f21-276 want C, wrong on 256 frames (first f21)
+   fill: -
+BC-2  v3 FAIL  fill PASS  -> OK
+   v3:   canoe tablet vs focus mismatch on 242 frames (first f22); carrack tablet vs focus mismatch on 242 frames (first f22); coracle tablet vs focus mismatch on 242 frames (first f22); cutter tablet vs focus mismatch on 242 frames (first f22); galleon tablet vs focus mismatch on 242 frames (first f22); houseboat tablet vs focus mismatch on 159 frames (first f522)
+   fill: -
+NE-2  v3 FAIL  fill PASS  -> OK
+   v3:   pin has z keys (local 0.031..2.319); v3 evaluated world z 0.115..2.403 over f1-680
+   fill: pin z static 0.0350; world z range over f1-680 0.00e+00 (parent from dump); Unit 3 GEN z 0.03500000014901161; layout z 0.0350
+ROWS-A LIVE PASS 6/6 rows fail-v3-pass-fill
+rc 0

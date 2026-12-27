@@ -1,0 +1,21 @@
+DRYRUN chunk 1-680: 0 rows skipped (not drawn in range), scoped spec /home/hatch/workspace/projects/section-zero-blender/work/u4-c1-rows-a/spec-chunk-0001-0680
+DRYRUN /home/hatch/workspace/projects/section-zero-blender/work/u4-c1-rows-a/spec-chunk-0001-0680: FAIL
+  L0_render      ok
+  L1_sets        ok
+  L2_assets      ok
+  L3_desk_words  ok
+  L2c_arrows     ASSERT: ('arrow materials not in the assets library', '/home/hatch/workspace/projects/section-zero-blender/unit4-build/assets/u4_props.blend', ['Map | canoe | head honey W4b', 'Map | galleon | line | glow W3', 'Map | hovercraft | head honey W4b', 'Map | speedboat | line | sheen head', 'Map | speedboat | lin  [dryrun_build.py:1747 <lambda> <- build_unit.py:317 L2c_arrows <- build_unit.py:305 L2c_link_arrow_materials]
+  L4_anim        ASSERT (cascade): no single editable object 'Camera | Wide → Tray' (0): []  [dryrun_build.py:1748 <lambda> <- build_unit.py:349 L4_anim <- build_unit.py:80 local_obj]
+  L4b_hide       ASSERT (cascade): no single editable object 'CRT | bevel lip' (0): []  [build_unit.py:422 L4b_hide <- build_unit.py:397 hide_carrier <- build_unit.py:80 local_obj]
+  L5_look        ASSERT (cascade): Map | cutter | line | glow C6  [dryrun_build.py:1724 run_layer <- dryrun_build.py:1751 <lambda> <- build_unit.py:581 L5_look]
+  L5b_fades      ok
+  L6_camera      ok
+  L6b_rigs       ok
+  L6d_camera_children ok
+  L6c_grid       ok
+  L7_sound       ok
+  spec paths dereferenced: 1776
+  census assets     unit4-build/assets/u4_props.blend objects=459 materials=129 collections=10
+  census dictionary kit/assets/dictionary.blend objects=40 materials=15 collections=1
+  census sets       kit/workshop_set.blend objects=639 materials=70 collections=11
+rc 1

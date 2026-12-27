@@ -1,0 +1,40 @@
+WORDS B036 orig_take_start 1 take_start 1 onsets [11, 57] residual [0, 0]
+WORDS B037 orig_take_start 143 take_start 143 onsets [3, 69, 121] residual [0, 1, 0]
+WORDS B038 orig_take_start 328 take_start 338 onsets [2, 51, 105] residual [0, 1, 0]
+WORDS B039 orig_take_start 525 take_start 535 onsets [3] residual [0]
+COLOUR focus [0.4397, 0.1529, 0.0097] kit #B16D19 maxdiff 0.0
+COLOUR context [0.2346, 0.2051, 0.162] kit #857D70 maxdiff 0.0
+COLOUR cream [0.9131, 0.7991, 0.5841] kit #F5E7C9 maxdiff 0.0
+COLOUR dim tablet (v3 canoe tablet f300) [0.5486, 0.4801, 0.3509]
+WORDFRAMES speedboat 216 houseboat 277 B038_onset 338 B039_onset 535 speed1 185 speed2 443
+JOIN unit3 end speedboat edge [0.4397, 0.1529, 0.0097] houseboat edge [0.4397, 0.1529, 0.0097]
+TRANSITION frames 20 PEAK_AFTER_WORD 4 C1 range 1-680
+PLAN speedboat [(1, 'F'), (21, 'C'), (216, 'C'), (236, 'F'), (535, 'F'), (555, 'C'), (680, 'C')]
+PLAN houseboat [(1, 'F'), (21, 'C'), (277, 'C'), (297, 'F'), (338, 'F'), (358, 'C'), (680, 'C')]
+ROLE MATERIALS speedboat 27 houseboat 3
+TABLET canoe [(1, 'cream'), (21, 'dim'), (680, 'dim')]
+TABLET carrack [(1, 'cream'), (21, 'dim'), (680, 'dim')]
+TABLET coracle [(1, 'cream'), (21, 'dim'), (680, 'dim')]
+TABLET cutter [(1, 'dim'), (680, 'dim')]
+TABLET galleon [(1, 'cream'), (21, 'dim'), (680, 'dim')]
+TABLET houseboat [(1, 'cream'), (21, 'dim'), (277, 'dim'), (297, 'cream'), (338, 'cream'), (358, 'dim'), (680, 'dim')]
+TABLET hovercraft [(1, 'cream'), (21, 'dim'), (680, 'dim')]
+TABLET kayak [(1, 'cream'), (21, 'dim'), (680, 'dim')]
+TABLET longship [(1, 'cream'), (21, 'dim'), (680, 'dim')]
+TABLET runabout [(1, 'cream'), (21, 'dim'), (680, 'dim')]
+TABLET speedboat [(1, 'cream'), (21, 'dim'), (216, 'dim'), (236, 'cream'), (535, 'cream'), (555, 'dim'), (680, 'dim')]
+TABLET trireme [(1, 'cream'), (21, 'dim'), (680, 'dim')]
+TABLET yacht [(1, 'cream'), (21, 'dim'), (680, 'dim')]
+CAMERA hold f97-680 max matrix drift 0.0
+OG6 v3 k=1 worst safe-margin px -408.1 B037 | Parallel to size.012 v3 pose f190
+OG6 k 0.459 worst safe-margin px 0.21 B037 | Parallel to history v3 pose f76
+OG4 B037 | Radial light glow peak v3/spec f228 -> f189 (word f185 + 4), shift -39
+OG4 hide runs B037 | Radial light [[221, 274]] -> [[182, 235]]
+OG4 hide runs B037 | Radial light edge [[221, 274]] -> [[182, 235]]
+OG4 B037 | Radial light.001 glow peak v3/spec f470 -> f447 (word f443 + 4), shift -23
+OG4 hide runs B037 | Radial light.001 [[463, 515]] -> [[440, 492]]
+OG4 hide runs B037 | Radial light edge.001 [[463, 515]] -> [[440, 492]]
+NE2 pin z static 0.03500000014901161 (Unit 3 GEN static value; v3 f1 value 0.03500000014901161 )
+ROWS 512 {'BC-1': 180, 'NE-7': 1, 'BC-2': 78, 'OG-6': 228, 'OG-4': 22, 'NE-2': 3}
+WROTE unit4-build/spec-rows-A-fill.json
+rc 0

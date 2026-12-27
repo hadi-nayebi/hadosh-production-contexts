@@ -1,0 +1,13 @@
+MERGE apply_rows_a ops {"BC-1 add_param": 150, "BC-1 replace_keys": 30, "BC-2 replace_keys": 78, "NE-2 channel_to_static": 1, "NE-2 owned_elsewhere": 1, "NE-2 set": 1, "NE-7 note_same_keys_as_BC-1": 1, "OG-4 replace_keys": 18, "OG-4 replace_runs": 4, "OG-6 add_static": 228}
+SAME look.json
+SAME anim.json
+SAME u4-hide-render.json
+SAME layout.json
+MERGED-SPEC OG-4 PASS 
+MERGED-SPEC OG-6 PASS worst graphics-safe margin 0.21 px (B037 | Parallel to history v3 pose f106), 0 end-samples outside
+MERGED-SPEC NE-7 PASS 
+MERGED-SPEC BC-1 PASS 
+MERGED-SPEC BC-2 PASS 
+MERGED-SPEC NE-2 PASS pin z static 0.0350; world z range over f1-680 0.00e+00 (parent from dump); Unit 3 GEN z 0.03500000014901161; layout z 0.0350
+CONSUMER PROOF PASS
+rc 0

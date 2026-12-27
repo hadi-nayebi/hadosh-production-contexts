@@ -1,0 +1,9 @@
+CENSUS source objects under B037 | Suspended XY (recursive): 73
+CENSUS judged grid lines: 38
+CENSUS named unjudged: 35
+  UNJUDGED 11 empty (no geometry drawn) ['B037 | Fulcrum', 'B037 | History', 'B037 | Radial light edge', 'B037 | Radial light edge.001', 'B037 | Size', 'B045 | history', 'B045 | size', 'B045 | speed', 'B047 | Corner extension', 'B047 | Right angle', 'B047 | Right angle.001']
+  UNJUDGED 13 not a grid line (MESH) ['B037 | Brass stud', 'B037 | Pivot', 'History | Depth cue', 'History | Depth cue.001', 'History | Depth cue.002', 'Arrowhead.001', 'Arrowhead.014', 'Corner extension', 'Corner extension.001', 'Corner | History', 'Corner | Receding tick', 'Corner | Receding tick.001', 'Corner | Receding tick.002']
+  UNJUDGED 2 pulse ring: OG-4 (radius follows grid size factor) ['B037 | Radial light', 'B037 | Radial light.001']
+  UNJUDGED 6 not a grid line (CURVE) ['Focus ring', 'Focus ring.001', 'Right angle', 'Right angle.001', 'Right angle.002', 'Right angle.003']
+  UNJUDGED 3 later-beat label/mark (B045/B047, outside C1 rows; C2/C3 owners) ['B045 | Highlight.001', 'B045 | Highlight', 'B045 | Highlight.002']
+CENSUS sum check source = judged + unjudged: OK
