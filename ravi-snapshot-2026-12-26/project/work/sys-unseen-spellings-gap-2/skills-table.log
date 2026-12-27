@@ -1,0 +1,90 @@
+overrides with no matching item (loop entries for skills that never had the line): 8
+PROBLEMS (88):
+  blender_film_atomic_changes L75: home blender_film_atomic_changes lacks phrase 'every render is a fast draft per chunk'
+  blender_film_atomic_changes L31: NO EXPLICIT JUDGMENT: - Treat a question or a complaint as discussion, not as an instruction to change
+  blender_film_atomic_changes L35: NO EXPLICIT JUDGMENT: - Turn every request, the user's or one you detect, into atomic jobs in the proj
+  blender_film_atomic_changes L37: NO EXPLICIT JUDGMENT: - At the start of a unit, run the real end-to-end path early and crude, meaning 
+  blender_film_atomic_changes L61: NO EXPLICIT JUDGMENT: - Check story order for every visible element before building or proposing it. N
+  blender_film_atomic_changes L75: NO EXPLICIT JUDGMENT: - Name the cause and the consequence before any fix. A fix that only quiets a si
+  blender_film_atomic_changes L83: NO EXPLICIT JUDGMENT: - When frames do change, touch only what changed, at the render stage the unit i
+  blender_film_atomic_changes L91: NO EXPLICIT JUDGMENT: - Run one render at a time on a small machine. While a render runs, heavy non-Bl
+  blender_film_atomic_changes L93: NO EXPLICIT JUDGMENT: - Expect a background render to die when the machine is replaced. After any rest
+  blender_film_atomic_changes L111: NO EXPLICIT JUDGMENT: - Triage every review finding as must-fix or archive. Must-fix means the viewer 
+  blender_film_atomic_changes L129: NO EXPLICIT JUDGMENT: - Make every scheduled job and watcher check report every run, including a routi
+  blender_film_atomic_changes L131: NO EXPLICIT JUDGMENT: - Give the user a finding's numbers only after its right-way review, or label th
+  blender_film_atomic_changes L164: NO EXPLICIT JUDGMENT: - [Section Zero Standards](../section_zero_standards/SKILL.md) holds the film-wi
+  blender_film_atomic_changes L166: NO EXPLICIT JUDGMENT: - [Section Zero Unit Upgrade](../section_zero_unit_upgrade/SKILL.md) holds the f
+  blender_film_atomic_changes L168: NO EXPLICIT JUDGMENT: - [Build worker](../worker_build/SKILL.md) holds builder rules, self-checks, the
+  blender_film_atomic_changes L170: NO EXPLICIT JUDGMENT: - [Review worker](../worker_review/SKILL.md) holds review triage, coverage and e
+  blender_film_atomic_changes L172: NO EXPLICIT JUDGMENT: - [Ops worker](../worker_ops/SKILL.md) holds dashboard, role-report and watcher 
+  section_zero_standards L110: NO EXPLICIT JUDGMENT: "We don't need z axis here. We haven't started the z axis." Every visible elemen
+  section_zero_unit_upgrade L91: judged right way but text no longer in live skill (stale judgment)
+  section_zero_unit_upgrade L55: NO EXPLICIT JUDGMENT: These are the plain-Python checks that judge what a viewer would see. They never
+  section_zero_unit_upgrade L134: NO EXPLICIT JUDGMENT: - **Story order before building** (Hadi, Dec 26 01:02–01:05; standards "Story or
+  section_zero_unit_upgrade L143: NO EXPLICIT JUDGMENT: - In-memory hiding and capture frames in GEN scenes (REV-U3-PHOTO-REEXPOSE, Dec 
+  section_zero_unit_upgrade L144: NO EXPLICIT JUDGMENT: - Method-audit findings builders must already know (AUDIT-U3-METHOD-2, Dec 25): 
+  section_zero_unit_upgrade L154: NO EXPLICIT JUDGMENT: - Known-bads: shifted object inside a declared span, recoloured member, mirrored
+  section_zero_unit_upgrade L164: NO EXPLICIT JUDGMENT: - Unit 3 gate G8-G11 + desk-word font (U3-GATE-SPEC, Dec 26 2026): `python3 unit
+  section_zero_unit_upgrade L171: NO EXPLICIT JUDGMENT: - **Compare pin contract (KIT-BUILD-NO-CI-GATE-3, Dec 25 2026).** Whoever writes
+  section_zero_unit_upgrade L172: NO EXPLICIT JUDGMENT: - **Judge's inputs bound (KIT-BUILD-NO-CI-GATE-4, 23:05 Dec 25 2026; supersedes 
+  worker_build L30: judged right way but text no longer in live skill (stale judgment)
+  worker_build L31: judged right way but text no longer in live skill (stale judgment)
+  worker_build L49: judged right way but text no longer in live skill (stale judgment)
+  worker_build L259: judged right way but text no longer in live skill (stale judgment)
+  worker_build L30: NO EXPLICIT JUDGMENT: 1. **Read derived values from the source; never synthesise them.** Every number,
+  worker_build L32: NO EXPLICIT JUDGMENT: 3. **Refuse or build every declared thing.** No silent drops: every spec list/ke
+  worker_build L33: NO EXPLICIT JUDGMENT: 4. **Values, not shapes.** Refuse NaN, inf, huge ints (10**400), bools, wrong en
+  worker_build L37: NO EXPLICIT JUDGMENT: 8. **Use the pipeline's single source of truth** (e.g. `sz_fade` opacity, declar
+  worker_build L40: NO EXPLICIT JUDGMENT: 11. **Run the builder's own dry run before code-done** when the builder reads yo
+  worker_build L41: NO EXPLICIT JUDGMENT: 12. **State what you did not cover, in the form a reviewer can accept without re
+  worker_build L46: NO EXPLICIT JUDGMENT: - **Register / dashboard / role-job code** (`OPS/*.py`, `OPS/roles/*.py`): from 
+  worker_build L47: NO EXPLICIT JUDGMENT: - **Any check, gate, classifier or verdict reader you build or change** (rules 3
+  worker_build L55: NO EXPLICIT JUDGMENT: Rule 1 and fail-closed-by-name each recurred past the skill-gap threshold as pro
+  worker_build L57: NO EXPLICIT JUDGMENT: code_done = {"derived": [{"claim": "<the value you quote>", "source": "<file + f
+  worker_build L60: NO EXPLICIT JUDGMENT: Every derived number in your report gets one derived entry (claim, source, basis
+  worker_build L74: NO EXPLICIT JUDGMENT: - Fail-closed shapes reviewers keep planting (archive 'worker_build: fail closed
+  worker_build L78: NO EXPLICIT JUDGMENT: - (REV-SYS-RULE1-GAP-REFIRE, Dec 26 2026) A claim-number extractor enumerates sp
+  worker_build L79: NO EXPLICIT JUDGMENT: - (REV-U3-COMPARE-HARDEN, Dec 26 2026) A presence-difference declaration is prob
+  worker_build L80: NO EXPLICIT JUDGMENT: - (REV-SYS-FIX-TURN-LEGACY-VERDICT, Dec 26 2026) A verdict classifier is the mod
+  worker_build L81: NO EXPLICIT JUDGMENT: - (REV-SYS-ESTIMATE-REBASE-REPEAT, Dec 26 2026) A family/key normaliser that str
+  worker_build L262: NO EXPLICIT JUDGMENT: 4. Empty/zero/NaN/missing/huge inputs refuse by name, never plausible output. Wr
+  worker_build L266: NO EXPLICIT JUDGMENT: 8. State what you did NOT cover in rule 12's form (limit + consumer/census + a/b
+  worker_build L278: NO EXPLICIT JUDGMENT: - (U3-GEN-BUILD, Dec 25-26 2026) Same-name library original vs override: a shot 
+  worker_build L279: NO EXPLICIT JUDGMENT: - (U3-GEN-BUILD, Dec 26 2026) Judge an animated rig by its animation grammar, no
+  worker_ops L20: NO EXPLICIT JUDGMENT: - (process review Dec 26, 2026 07:44) A sibling job (same id family, chunk/round
+  worker_ops L21: NO EXPLICIT JUDGMENT: - (Dec 26, 2026 06:36, auditor FOCUS) Before launching from a "ready" list, read
+  worker_ops L22: NO EXPLICIT JUDGMENT: - (process review Dec 26, 2026 05:44) Entering done auto-stamps or refuses witho
+  worker_ops L23: NO EXPLICIT JUDGMENT: - (SYS-DEAD-WORKER-HELD-STATE, Dec 26, 2026) Held refuses at the jobsdb write ed
+  worker_ops L24: NO EXPLICIT JUDGMENT: - (SYS-UNDER-REVIEW-CAP, Dec 26, 2026) Under-review has NO cap until Hadi decide
+  worker_ops L25: NO EXPLICIT JUDGMENT: - (SYS-AUDITOR-WIP-UNDER-REVIEW, Dec 26, 2026) Awaiting review means code-done w
+  worker_ops L27: NO EXPLICIT JUDGMENT: - (SYS-MIX-STALE, Dec 26, 2026) MIX judges the live register re-read at finding 
+  worker_ops L28: NO EXPLICIT JUDGMENT: - (SYS-DAILY-FEEDS-CONSTRAINT, Dec 26, 2026) The constraint chain is every open 
+  worker_ops L29: NO EXPLICIT JUDGMENT: - (SYS-LONG-JOB-SPLIT-REASON, Dec 26, 2026) The atomic-job rule is structural at
+  worker_ops L30: NO EXPLICIT JUDGMENT: - (SYS-CLERK-FULL-BODIES, Dec 26, 2026) A clerk saving db rows by hand will shor
+  worker_ops L31: NO EXPLICIT JUDGMENT: - (Dec 26, 2026 03:36) Every delivery job to Hadi (DAILY-*) is registered with `
+  worker_ops L143: NO EXPLICIT JUDGMENT: - (SYS-WRANGLER-PARKED-FINAL, Dec 25, 2026 22:56/23:00) A process is what it is 
+  worker_ops L216: NO EXPLICIT JUDGMENT: - (process review Dec 25, 2026 23:44) Draft/daily delivery jobs are constraint j
+  worker_ops L217: NO EXPLICIT JUDGMENT: - (process review Dec 25, 2026 23:44) A future-dated done satisfies depends_on t
+  worker_ops L218: NO EXPLICIT JUDGMENT: - Dashboard run (Dec 25, 2026 23:54 lesson): one cpulock wrapper runs collect, t
+  worker_ops L219: NO EXPLICIT JUDGMENT: - (REV-SYS-DASH-PANELS-AGREE, Dec 26, 2026) A "has a live job" / debt count enum
+  worker_ops L220: NO EXPLICIT JUDGMENT: - (Dec 26, 2026 00:33, auditor MIN3/MIX x2) Launch each review the minute its bu
+  worker_ops L221: NO EXPLICIT JUDGMENT: - (Dec 26, 2026 00:52, auditor MIX system 0) When a slot frees, refill the lane 
+  worker_ops L222: NO EXPLICIT JUDGMENT: - (process review Dec 26, 2026 03:44) Running without started_at/kind blinds eve
+  worker_ops L223: NO EXPLICIT JUDGMENT: - (process review Dec 26, 2026 03:44) r_dailies names the open daily job: 03:36 
+  worker_ops L224: NO EXPLICIT JUDGMENT: - (dashboard Dec 26, 2026 05:09) A running job whose worker is finished is a nam
+  worker_ops L225: NO EXPLICIT JUDGMENT: - (SYS-CODEDONE-REVIEW-ENTRY, Dec 26, 2026) Code-done without review coverage is
+  worker_ops L226: NO EXPLICIT JUDGMENT: - Dec 26, 2026 07:20 EST: a builder can reach code-done before its completion re
+  worker_ops L227: NO EXPLICIT JUDGMENT: - A corrective job for a waiting-on-Hadi finding never depends on that lock; it 
+  worker_publish L41: NO EXPLICIT JUDGMENT: - Dec 25, 2026 (DRIVE-SNAPSHOT-HEAVY): bulk Drive upload must be resume-safe (ma
+  worker_research L37: NO EXPLICIT JUDGMENT: - (REV-U4-ASSEMBLY-DRYRUN-PLAN, Dec 26, 2026) An "exact inputs before Blender" l
+  worker_research L38: NO EXPLICIT JUDGMENT: - (REV-U4-SPEC-FILL-INVENTORY, Dec 26, 2026) An inventory element grouped by nam
+  worker_research L39: NO EXPLICIT JUDGMENT: - (REV-U4-STORY-ORDER-AUDIT, Dec 26, 2026) A story-order audit enumerates from t
+  worker_review L17: judged right way but text no longer in live skill (stale judgment)
+  worker_review L17: Hadi line changed without a recorded home
+  worker_review L202: judged right way but text no longer in live skill (stale judgment)
+  worker_review L18: NO EXPLICIT JUDGMENT: 6. **Archive is not a graveyard.** Each archive item gets one disposition the sa
+  worker_review L23: NO EXPLICIT JUDGMENT: - Probe on real copies, never hardlinks (REV-U3-COMPARE-NAN-FIX-2, Dec 26 2026):
+  worker_review L26: NO EXPLICIT JUDGMENT: - Story order (escape H197–H199, Dec 26 2026; standards "Story order"): every vi
+  worker_review L27: NO EXPLICIT JUDGMENT: - Check, gate, classifier, verdict reader: passes on the approved reference and 
+  worker_review L50: NO EXPLICIT JUDGMENT: - (process review Dec 26, 2026 07:44) Every SKILL GAP line archive_report.py pri
+  worker_review L221: NO EXPLICIT JUDGMENT: - (process review Dec 26, 2026 01:44) A defect Hadi finds after delivery (C1 sto

@@ -1,0 +1,23 @@
+cpulock: normal waited 15.0s
+bead proof dump=unit3-build/dump-gen-c06 frames episode 3704-3849 + sweep 3926-3938 worst {'axis_dist': 0.0202, 'along_err': 0.693088, 'basis_err': 0.99999}
+ FAIL 3704 rim off GEN shaft axis by 0.020200
+ FAIL 3704 along 0.000000 != v6 0.015071 (fraction 0.0000 vs 0.0213)
+ FAIL 3705 rim off GEN shaft axis by 0.020200
+ FAIL 3705 along 0.000000 != v6 0.015071 (fraction 0.0000 vs 0.0213)
+ FAIL 3706 rim off GEN shaft axis by 0.020200
+ FAIL 3706 along 0.000000 != v6 0.015071 (fraction 0.0000 vs 0.0213)
+ FAIL 3707 rim off GEN shaft axis by 0.020200
+ FAIL 3707 along 0.000000 != v6 0.015071 (fraction 0.0000 vs 0.0213)
+ FAIL 3708 rim off GEN shaft axis by 0.020200
+ FAIL 3708 along 0.000000 != v6 0.015071 (fraction 0.0000 vs 0.0213)
+ FAIL 3709 rim off GEN shaft axis by 0.020200
+ FAIL 3709 along 0.000000 != v6 0.015071 (fraction 0.0000 vs 0.0213)
+ FAIL 3710 rim off GEN shaft axis by 0.020200
+ FAIL 3710 along 0.000000 != v6 0.015071 (fraction 0.0000 vs 0.0213)
+ FAIL 3711 rim off GEN shaft axis by 0.020200
+ FAIL 3711 along 0.000000 != v6 0.015071 (fraction 0.0000 vs 0.0213)
+ FAIL 3712 rim off GEN shaft axis by 0.020200
+ FAIL 3712 along 0.000000 != v6 0.015071 (fraction 0.0000 vs 0.0213)
+ FAIL 3713 rim off GEN shaft axis by 0.020200
+ FAIL 3713 along 0.000000 != v6 0.015071 (fraction 0.0000 vs 0.0213)
+BEAD FAIL 370

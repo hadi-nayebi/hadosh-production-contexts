@@ -1,0 +1,67 @@
+cpulock: normal waited 214.0s
+boat shaft/head drawn spans (full, and in 1301-2188)
+galleon Arrowhead.002 shaft [(1376, 4084)] head [(1376, 4084)] headC3 [(1376, 2188)]
+yacht Arrowhead.003 shaft [(1394, 4084)] head [(1394, 4084)] headC3 [(1394, 2188)]
+runabout Arrowhead.004 shaft [(1412, 4084)] head [(1412, 4084)] headC3 [(1412, 2188)]
+canoe Arrowhead.005 shaft [(1890, 4084)] head [(1890, 4084)] headC3 [(1890, 2188)]
+kayak Arrowhead.006 shaft [(1899, 4084)] head [(1899, 4084)] headC3 [(1899, 2188)]
+coracle Arrowhead.007 shaft [(2500, 4084)] head [(2500, 4084)] headC3 []
+longship Arrowhead.008 shaft [(2510, 4084)] head [(2510, 4084)] headC3 []
+trireme Arrowhead.009 shaft [(2520, 4084)] head [(2520, 4084)] headC3 []
+carrack Arrowhead.010 shaft [(2530, 4084)] head [(2530, 4084)] headC3 []
+hovercraft Arrowhead.011 shaft [(2540, 4084)] head [(2540, 4084)] headC3 []
+houseboat Arrowhead.012 shaft [(2550, 4084)] head [(2550, 4084)] headC3 []
+speedboat Arrowhead.013 shaft [(2560, 4084)] head [(2560, 4084)] headC3 []
+grid instance {'name': 'Grid • size and history', 'origin': [0.1, -0.58, 0.1442], 'size': 0.943098539, 'appear': 98, 'leave': 4108, 'pulses': [1368], 'reason': 'U3 hub grid (G1): origin = reviewed hub point spec-hub-fill.json; size = median arrow length (grid_asset.Occurrence); pulses = word frames so the ring peaks on the v6 Origin pin scale peak (keys-v6); leave = unit end + kit exit length so alpha stays full to the last frame, as in v6', 'z_axis': False, 'z_axis_reason': "Unit 3 never introduces the Z axis: the third direction first appears in Unit 4 ('We need a third number, pointing straight up from the tray.', U4-01/U4-06). Hadi Dec 26 2026 01:02: 'we don't need z axis here. We haven't started the z axis.'"}
+frame 1400
+  galleon Arrowhead.002 headorg [1.2948 0.0018 0.124 ] headbasis [1.0, 1.0, 1.0] shaftorg [ 0.6996 -0.288   0.124 ] shaftbasis [1.0, 1.0, 1.33378] spec_len 1.354921492 angle 25.96 overlap None
+  yacht Arrowhead.003 headorg [ 0.3053 -0.674   0.124 ] headbasis [1.0, 1.0, 1.0] shaftorg [ 0.203  -0.6272  0.124 ] shaftbasis [1.0, 1.0, 0.22662] spec_len 1.338693971 angle -24.59 overlap None
+  runabout Arrowhead.004 headorg [ 0.1   -0.58   0.124] headbasis [0.0, 0.0, 0.0] shaftorg [ 0.1   -0.58   0.124] shaftbasis [1e-05, 1e-05, 0.0] spec_len 1.177236937 angle -152.02 overlap None
+  canoe Arrowhead.005 headorg [ 0.1   -0.58   0.124] headbasis [0.0, 0.0, 0.0] shaftorg [ 0.1   -0.58   0.124] shaftbasis [1e-05, 1e-05, 0.0] spec_len 0.918999983 angle 149.0 overlap {'factor': 0.826, 'mode': 'shrink', 'source': 'world_overlap', 'timing': 'static'}
+  kayak Arrowhead.006 headorg [ 0.1   -0.58   0.124] headbasis [0.0, 0.0, 0.0] shaftorg [ 0.1   -0.58   0.124] shaftbasis [1e-05, 1e-05, 0.0] spec_len 0.918999993 angle 141.0 overlap {'factor': 0.826, 'mode': 'shrink', 'source': 'world_overlap', 'timing': 'static'}
+  coracle Arrowhead.007 headorg [ 0.1   -0.58   0.124] headbasis [0.0, 0.0, 0.0] shaftorg [ 0.1   -0.58   0.124] shaftbasis [1e-05, 1e-05, 0.0] spec_len 0.967197086 angle 169.66 overlap None
+  longship Arrowhead.008 headorg [ 0.1   -0.58   0.124] headbasis [0.0, 0.0, 0.0] shaftorg [ 0.1   -0.58   0.124] shaftbasis [1e-05, 1e-05, 0.0] spec_len 0.779724988 angle 116.54 overlap None
+  trireme Arrowhead.009 headorg [ 0.1   -0.58   0.124] headbasis [0.0, 0.0, 0.0] shaftorg [ 0.1   -0.58   0.124] shaftbasis [1e-05, 1e-05, 0.0] spec_len 0.818232653 angle 67.5 overlap None
+  carrack Arrowhead.010 headorg [ 0.1   -0.58   0.124] headbasis [0.0, 0.0, 0.0] shaftorg [ 0.1   -0.58   0.124] shaftbasis [1e-05, 1e-05, 0.0] spec_len 1.026320026 angle 42.03 overlap None
+  hovercraft Arrowhead.011 headorg [ 0.1   -0.58   0.124] headbasis [0.0, 0.0, 0.0] shaftorg [ 0.1   -0.58   0.124] shaftbasis [1e-05, 1e-05, 0.0] spec_len 1.338999995 angle -31.0 overlap None
+  houseboat Arrowhead.012 headorg [ 0.1   -0.58   0.124] headbasis [0.0, 0.0, 0.0] shaftorg [ 0.1   -0.58   0.124] shaftbasis [1e-05, 1e-05, 0.0] spec_len 0.709000001 angle -69.0 overlap {'factor': 0.627, 'mode': 'shrink', 'source': 'world_overlap', 'timing': 'static'}
+  speedboat Arrowhead.013 headorg [ 0.1   -0.58   0.124] headbasis [0.0, 0.0, 0.0] shaftorg [ 0.1   -0.58   0.124] shaftbasis [1e-05, 1e-05, 0.0] spec_len 0.709000003 angle -61.0 overlap {'factor': 0.627, 'mode': 'shrink', 'source': 'world_overlap', 'timing': 'static'}
+frame 1600
+  galleon Arrowhead.002 headorg [1.3137 0.011  0.124 ] headbasis [1.0, 1.0, 1.0] shaftorg [ 0.7091 -0.2834  0.124 ] shaftbasis [1.0, 1.0, 1.35492] spec_len 1.354921492 angle 25.96 overlap None
+  yacht Arrowhead.003 headorg [ 1.3127 -1.135   0.124 ] headbasis [1.0, 1.0, 1.0] shaftorg [ 0.7086 -0.8586  0.124 ] shaftbasis [1.0, 1.0, 1.33869] spec_len 1.338693971 angle -24.59 overlap None
+  runabout Arrowhead.004 headorg [-0.9352 -1.13    0.124 ] headbasis [1.0, 1.0, 1.0] shaftorg [-0.4198 -0.8562  0.124 ] shaftbasis [1.0, 1.0, 1.17724] spec_len 1.177236937 angle -152.02 overlap None
+  canoe Arrowhead.005 headorg [ 0.1   -0.58   0.124] headbasis [0.0, 0.0, 0.0] shaftorg [ 0.1   -0.58   0.124] shaftbasis [1e-05, 1e-05, 0.0] spec_len 0.918999983 angle 149.0 overlap {'factor': 0.826, 'mode': 'shrink', 'source': 'world_overlap', 'timing': 'static'}
+  kayak Arrowhead.006 headorg [ 0.1   -0.58   0.124] headbasis [0.0, 0.0, 0.0] shaftorg [ 0.1   -0.58   0.124] shaftbasis [1e-05, 1e-05, 0.0] spec_len 0.918999993 angle 141.0 overlap {'factor': 0.826, 'mode': 'shrink', 'source': 'world_overlap', 'timing': 'static'}
+  coracle Arrowhead.007 headorg [ 0.1   -0.58   0.124] headbasis [0.0, 0.0, 0.0] shaftorg [ 0.1   -0.58   0.124] shaftbasis [1e-05, 1e-05, 0.0] spec_len 0.967197086 angle 169.66 overlap None
+  longship Arrowhead.008 headorg [ 0.1   -0.58   0.124] headbasis [0.0, 0.0, 0.0] shaftorg [ 0.1   -0.58   0.124] shaftbasis [1e-05, 1e-05, 0.0] spec_len 0.779724988 angle 116.54 overlap None
+  trireme Arrowhead.009 headorg [ 0.1   -0.58   0.124] headbasis [0.0, 0.0, 0.0] shaftorg [ 0.1   -0.58   0.124] shaftbasis [1e-05, 1e-05, 0.0] spec_len 0.818232653 angle 67.5 overlap None
+  carrack Arrowhead.010 headorg [ 0.1   -0.58   0.124] headbasis [0.0, 0.0, 0.0] shaftorg [ 0.1   -0.58   0.124] shaftbasis [1e-05, 1e-05, 0.0] spec_len 1.026320026 angle 42.03 overlap None
+  hovercraft Arrowhead.011 headorg [ 0.1   -0.58   0.124] headbasis [0.0, 0.0, 0.0] shaftorg [ 0.1   -0.58   0.124] shaftbasis [1e-05, 1e-05, 0.0] spec_len 1.338999995 angle -31.0 overlap None
+  houseboat Arrowhead.012 headorg [ 0.1   -0.58   0.124] headbasis [0.0, 0.0, 0.0] shaftorg [ 0.1   -0.58   0.124] shaftbasis [1e-05, 1e-05, 0.0] spec_len 0.709000001 angle -69.0 overlap {'factor': 0.627, 'mode': 'shrink', 'source': 'world_overlap', 'timing': 'static'}
+  speedboat Arrowhead.013 headorg [ 0.1   -0.58   0.124] headbasis [0.0, 0.0, 0.0] shaftorg [ 0.1   -0.58   0.124] shaftbasis [1e-05, 1e-05, 0.0] spec_len 0.709000003 angle -61.0 overlap {'factor': 0.627, 'mode': 'shrink', 'source': 'world_overlap', 'timing': 'static'}
+frame 2188
+  galleon Arrowhead.002 headorg [1.3137 0.011  0.124 ] headbasis [1.0, 1.0, 1.0] shaftorg [ 0.7091 -0.2834  0.124 ] shaftbasis [1.0, 1.0, 1.35492] spec_len 1.354921492 angle 25.96 overlap None
+  yacht Arrowhead.003 headorg [ 1.3127 -1.135   0.124 ] headbasis [1.0, 1.0, 1.0] shaftorg [ 0.7086 -0.8586  0.124 ] shaftbasis [1.0, 1.0, 1.33869] spec_len 1.338693971 angle -24.59 overlap None
+  runabout Arrowhead.004 headorg [-0.9352 -1.13    0.124 ] headbasis [1.0, 1.0, 1.0] shaftorg [-0.4198 -0.8562  0.124 ] shaftbasis [1.0, 1.0, 1.17724] spec_len 1.177236937 angle -152.02 overlap None
+  canoe Arrowhead.005 headorg [-0.6835 -0.1093  0.124 ] headbasis [1.0, 1.0, 1.0] shaftorg [-0.2939 -0.3433  0.124 ] shaftbasis [1.0, 1.0, 0.919] spec_len 0.918999983 angle 149.0 overlap {'factor': 0.826, 'mode': 'shrink', 'source': 'world_overlap', 'timing': 'static'}
+  kayak Arrowhead.006 headorg [-0.6103 -0.0048  0.124 ] headbasis [1.0, 1.0, 1.0] shaftorg [-0.2571 -0.2908  0.124 ] shaftbasis [1.0, 1.0, 0.919] spec_len 0.918999993 angle 141.0 overlap {'factor': 0.826, 'mode': 'shrink', 'source': 'world_overlap', 'timing': 'static'}
+  coracle Arrowhead.007 headorg [ 0.1   -0.58   0.124] headbasis [0.0, 0.0, 0.0] shaftorg [ 0.1   -0.58   0.124] shaftbasis [1e-05, 1e-05, 0.0] spec_len 0.967197086 angle 169.66 overlap None
+  longship Arrowhead.008 headorg [ 0.1   -0.58   0.124] headbasis [0.0, 0.0, 0.0] shaftorg [ 0.1   -0.58   0.124] shaftbasis [1e-05, 1e-05, 0.0] spec_len 0.779724988 angle 116.54 overlap None
+  trireme Arrowhead.009 headorg [ 0.1   -0.58   0.124] headbasis [0.0, 0.0, 0.0] shaftorg [ 0.1   -0.58   0.124] shaftbasis [1e-05, 1e-05, 0.0] spec_len 0.818232653 angle 67.5 overlap None
+  carrack Arrowhead.010 headorg [ 0.1   -0.58   0.124] headbasis [0.0, 0.0, 0.0] shaftorg [ 0.1   -0.58   0.124] shaftbasis [1e-05, 1e-05, 0.0] spec_len 1.026320026 angle 42.03 overlap None
+  hovercraft Arrowhead.011 headorg [ 0.1   -0.58   0.124] headbasis [0.0, 0.0, 0.0] shaftorg [ 0.1   -0.58   0.124] shaftbasis [1e-05, 1e-05, 0.0] spec_len 1.338999995 angle -31.0 overlap None
+  houseboat Arrowhead.012 headorg [ 0.1   -0.58   0.124] headbasis [0.0, 0.0, 0.0] shaftorg [ 0.1   -0.58   0.124] shaftbasis [1e-05, 1e-05, 0.0] spec_len 0.709000001 angle -69.0 overlap {'factor': 0.627, 'mode': 'shrink', 'source': 'world_overlap', 'timing': 'static'}
+  speedboat Arrowhead.013 headorg [ 0.1   -0.58   0.124] headbasis [0.0, 0.0, 0.0] shaftorg [ 0.1   -0.58   0.124] shaftbasis [1e-05, 1e-05, 0.0] spec_len 0.709000003 angle -61.0 overlap {'factor': 0.627, 'mode': 'shrink', 'source': 'world_overlap', 'timing': 'static'}
+frame 3000
+  galleon Arrowhead.002 headorg [1.3137 0.011  0.124 ] headbasis [1.0, 1.0, 1.0] shaftorg [ 0.7091 -0.2834  0.124 ] shaftbasis [1.0, 1.0, 1.35492] spec_len 1.354921492 angle 25.96 overlap None
+  yacht Arrowhead.003 headorg [ 1.3127 -1.135   0.124 ] headbasis [1.0, 1.0, 1.0] shaftorg [ 0.7086 -0.8586  0.124 ] shaftbasis [1.0, 1.0, 1.33869] spec_len 1.338693971 angle -24.59 overlap None
+  runabout Arrowhead.004 headorg [-0.9352 -1.13    0.124 ] headbasis [1.0, 1.0, 1.0] shaftorg [-0.4198 -0.8562  0.124 ] shaftbasis [1.0, 1.0, 1.17724] spec_len 1.177236937 angle -152.02 overlap None
+  canoe Arrowhead.005 headorg [-0.6835 -0.1093  0.124 ] headbasis [1.0, 1.0, 1.0] shaftorg [-0.2939 -0.3433  0.124 ] shaftbasis [1.0, 1.0, 0.919] spec_len 0.918999983 angle 149.0 overlap {'factor': 0.826, 'mode': 'shrink', 'source': 'world_overlap', 'timing': 'static'}
+  kayak Arrowhead.006 headorg [-0.6103 -0.0048  0.124 ] headbasis [1.0, 1.0, 1.0] shaftorg [-0.2571 -0.2908  0.124 ] shaftbasis [1.0, 1.0, 0.919] spec_len 0.918999993 angle 141.0 overlap {'factor': 0.826, 'mode': 'shrink', 'source': 'world_overlap', 'timing': 'static'}
+  coracle Arrowhead.007 headorg [-0.8466 -0.4072  0.124 ] headbasis [1.0, 1.0, 1.0] shaftorg [-0.3757 -0.4932  0.124 ] shaftbasis [1.0, 1.0, 0.9672] spec_len 0.967197086 angle 169.66 overlap None
+  longship Arrowhead.008 headorg [-0.2461  0.1131  0.124 ] headbasis [1.0, 1.0, 1.0] shaftorg [-0.0742 -0.2312  0.124 ] shaftbasis [1.0, 1.0, 0.77972] spec_len 0.779724988 angle 116.54 overlap None
+  trireme Arrowhead.009 headorg [0.4113 0.1713 0.124 ] headbasis [1.0, 1.0, 1.0] shaftorg [ 0.2566 -0.202   0.124 ] shaftbasis [1.0, 1.0, 0.81823] spec_len 0.818232653 angle 67.5 overlap None
+  carrack Arrowhead.010 headorg [0.8587 0.1037 0.124 ] headbasis [1.0, 1.0, 1.0] shaftorg [ 0.4812 -0.2365  0.124 ] shaftbasis [1.0, 1.0, 1.02632] spec_len 1.026320026 angle 42.03 overlap None
+  hovercraft Arrowhead.011 headorg [ 1.2435 -1.2671  0.124 ] headbasis [1.0, 1.0, 1.0] shaftorg [ 0.6739 -0.9248  0.124 ] shaftbasis [1.0, 1.0, 1.339] spec_len 1.338999995 angle -31.0 overlap None
+  houseboat Arrowhead.012 headorg [ 0.3523 -1.2372  0.124 ] headbasis [1.0, 1.0, 1.0] shaftorg [ 0.227 -0.911  0.124] shaftbasis [1.0, 1.0, 0.709] spec_len 0.709000001 angle -69.0 overlap {'factor': 0.627, 'mode': 'shrink', 'source': 'world_overlap', 'timing': 'static'}
+  speedboat Arrowhead.013 headorg [ 0.4413 -1.1957  0.124 ] headbasis [1.0, 1.0, 1.0] shaftorg [ 0.2719 -0.8901  0.124 ] shaftbasis [1.0, 1.0, 0.709] spec_len 0.709000003 angle -61.0 overlap {'factor': 0.627, 'mode': 'shrink', 'source': 'world_overlap', 'timing': 'static'}

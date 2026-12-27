@@ -1,0 +1,76 @@
+{
+ "_status": "Spec layer complete for GEN build inputs: workshop set linked whole, dictionary rigged asset, desk words omitted (assets.json decision + proof). Blender-session verify list in SET-LINK.md still applies at U2-GEN-BUILD.",
+ "groups": {
+  "rigged_assets": {
+   "dictionary": {
+    "members": [
+     "B002 | turning leaf 1",
+     "B002 | turning leaf 2",
+     "B002 | turning leaf 3",
+     "B008 | closing hinge",
+     "Binding | silk bookmark",
+     "Binding | spine",
+     "Cover | Dictionary",
+     "Cover | English",
+     "Cover | fleuron",
+     "Cover | fleuron.001",
+     "Cover | fleuron.002",
+     "Cover | fleuron.003",
+     "Cover | gilt edge",
+     "Cover | gilt edge.001",
+     "Cover | gilt edge.002",
+     "Cover | gilt edge.003",
+     "Cover | gilt upright",
+     "Cover | gilt upright.001",
+     "Cover | gilt upright.002",
+     "Cover | gilt upright.003",
+     "Cover | ornament",
+     "Cover | ornament.001",
+     "Dictionary | Left board",
+     "Dictionary | Left endpaper",
+     "Dictionary | Left signatures",
+     "Dictionary | Left typeset leaf",
+     "Dictionary | Right board",
+     "Dictionary | Right endpaper",
+     "Dictionary | Right signatures",
+     "Dictionary | Right typeset leaf",
+     "Dictionary | lift or move this root",
+     "Dictionary | recto",
+     "Spine | raised band",
+     "Spine | raised band.001",
+     "Spine | raised band.002",
+     "Spine | raised band.003",
+     "Spine | raised band.004",
+     "Spine | raised band.005",
+     "Spine | rounded leather"
+    ],
+    "collection": "Dictionary",
+    "how": "own asset file kit/assets/dictionary.blend, link + override hierarchy at root; shot keys only DICT | controls props, constant 1 (closed) all unit (spec/dictionary_rig.json, U2-ASSETS)"
+   }
+  },
+  "rigid_movers": {}
+ },
+ "job": "RD-SET-U2 + U2-ASSETS",
+ "library": {
+  "collection": "Workshop set",
+  "how": "link, never append; no override. 'Workshop set' = 'Workshop environment' (00 camera & light, 01 atelier, 02 workbench, 03 brush jar, 05 terminal & keyboard) + sign ('Back bench sign') and tray ('Ceramic tray') rest-pose collection instances. Unit 2 sign and tray never move (rest pose = Unit 1 f1356 = Unit 2 f1; sign visible f1-9 of the push, then out of frame, never hidden or shrunk), so Unit 2 needs no keyed mover instances, unlike Unit 1 which links 'Workshop environment' plus keyed sign/tray instances. The linked wide camera is never the render camera; Unit 2 adds its own camera rig. No local workshop copy (~650 frozen duplicate meshes in FIX1, inventory I01) is carried into GEN.",
+  "never_override": [
+   "Window wash sun (energy 2.87, colour (1.0, 0.93, 0.82), angle 0.0105, rotation (0.6879, 0, -1.1325))",
+   "LANGUAGE MODELS sign (never hidden, shrunk, moved or recoloured)",
+   "set materials",
+   "render preset / Standard view transform"
+  ],
+  "path": "kit/workshop_set.blend"
+ },
+ "method": "unit2-build/SET-LINK.md (static set linked whole; sign/tray static at rest in Unit 2, so no rigid-mover instances and no override; dictionary is its own asset, U2-ASSETS)",
+ "pending": [
+  "admitted Blender session: verify list in unit2-build/SET-LINK.md (check_set.py pixel match, link not append, sign/sun values, no local set objects, f1 continuity vs Unit 1 f1356)"
+ ],
+ "sources_cited": {
+  "Blender 4.3 manual, Linked Libraries": "https://docs.blender.org/manual/en/4.3/files/linked_libraries/index.html",
+  "kit/WORKSHOP_SET.md": "link, don't append; own camera; sun/sign/materials never overridden",
+  "kit/check_set.py": "links 'Workshop set' into an empty scene; pixel match vs Unit 3 source, sign box masked as intended change",
+  "unit1-build/spec/sets.json": "other units link 'Workshop set' = environment + sign/tray rest instances (+ the dictionary asset) (U1-SET-EXPOSE)"
+ },
+ "written": "2026-12-25 04:34 EST"
+}

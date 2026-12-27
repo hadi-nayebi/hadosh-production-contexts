@@ -1,0 +1,17 @@
+cpulock: normal waited 89.5s
+PASS full set PASS: checks_pass, draft_finished
+FAIL only draft-frames PASS: not checks_pass, no draft_finished :: (True, ['draft_finished:u3/c03@1798271875'])
+FAIL only draft-frames PASS: checks_failed names missing compare+gate :: {'draft_finished:u3/c03@1798271875': 'Draft u3/c03 finished: 296 frames (1303-2188), film checks PASS, Blender slot idle. DO NOW: Ravi check its review status, assemble and send the chunk plus the joined film once review passes, and admit the next ready Blender job. Done when Blender runs again and, after review, both videos are in chat.'}
+FAIL missing draft-frames: checks_failed naming it, never finished :: {'draft_finished:u3/c03@1798271875': 'Draft u3/c03 finished: 296 frames (1303-2188), film checks PASS, Blender slot idle. DO NOW: Ravi check its review status, assemble and send the chunk plus the joined film once review passes, and admit the next ready Blender job. Done when Blender runs again and, after review, both videos are in chat.'}
+FAIL missing every-frame-compare: checks_failed naming it, never finished :: {'draft_finished:u3/c03@1798271875': 'Draft u3/c03 finished: 296 frames (1303-2188), film checks PASS, Blender slot idle. DO NOW: Ravi check its review status, assemble and send the chunk plus the joined film once review passes, and admit the next ready Blender job. Done when Blender runs again and, after review, both videos are in chat.'}
+FAIL missing unit-gate: checks_failed naming it, never finished :: {'draft_finished:u3/c03@1798271875': 'Draft u3/c03 finished: 296 frames (1303-2188), film checks PASS, Blender slot idle. DO NOW: Ravi check its review status, assemble and send the chunk plus the joined film once review passes, and admit the next ready Blender job. Done when Blender runs again and, after review, both videos are in chat.'}
+FAIL suffixed compare only: missing every-frame-compare named :: {'draft_finished:u3/c03@1798271875': 'Draft u3/c03 finished: 296 frames (1303-2188), film checks PASS, Blender slot idle. DO NOW: Ravi check its review status, assemble and send the chunk plus the joined film once review passes, and admit the next ready Blender job. Done when Blender runs again and, after review, both videos are in chat.'}
+PASS full set + extra PASS (live c02 shape): finished
+PASS full set + extra FAIL: not checks_pass, named
+PASS hostile empty checks dict: not checks_pass, no crash, never finished
+PASS hostile verdict list: not checks_pass, no crash, never finished
+PASS hostile verdict bool: not checks_pass, no crash, never finished
+PASS hostile check entry not dict: not checks_pass, no crash, never finished
+PASS hostile checks not dict: not checks_pass, no crash, never finished
+PASS no film-checks.json: not checks_pass, checks_failed
+FAILURES ['only draft-frames PASS: not checks_pass, no draft_finished', 'only draft-frames PASS: checks_failed names missing compare+gate', 'missing draft-frames: checks_failed naming it, never finished', 'missing every-frame-compare: checks_failed naming it, never finished', 'missing unit-gate: checks_failed naming it, never finished', 'suffixed compare only: missing every-frame-compare named']

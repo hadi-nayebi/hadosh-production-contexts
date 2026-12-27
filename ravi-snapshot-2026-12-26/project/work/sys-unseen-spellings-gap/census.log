@@ -1,0 +1,17 @@
+archive rows repeat_key unseen-spellings: 7
+  2026-12-26T00:34:54-05:00 REV-U3-GATE-SPEC disposition=dropped
+  2026-12-26T05:36:53-05:00 REV-KIT-PREFLIGHT-CHUNK-ALLOW disposition=job
+  2026-12-26T08:22:46-05:00 REV-SYS-FIX-TURN-LEGACY-VERDICT disposition=dropped
+  2026-12-26T08:42:30-05:00 REV-U4-STORY-ORDER-AUDIT-2 disposition=dropped
+  2026-12-26T08:45:06-05:00 REV-SYS-RULE1-GAP-REFIRE disposition=job
+  2026-12-26T08:45:06-05:00 REV-SYS-RULE1-GAP-REFIRE disposition=job
+  2026-12-26T08:45:06-05:00 REV-SYS-RULE1-GAP-REFIRE disposition=dropped
+critical-list procedure [live census of the source the enumeration claims]: present
+critical-list procedure [spellings outside the claimed set named]: present
+critical-list procedure [underscore/joined/case variants named]: present
+critical-list procedure [prefix/receiver pattern probe named]: present
+critical-list procedure [reviewer plants at least one unseen spelling/shape]: present
+critical-list procedure [census + plant recorded in review evidence]: present
+baseline entry for 'worker review critical unseen spellings': {'t': '2026-12-26T08:52:19-05:00', 'count_at_fix': 7, 'fix_job': 'SYS-UNSEEN-SPELLINGS-GAP', 'evidence': 'worker_review critical list (check/gate/classifier item): every claimed spelling/shape enumeration probed against a live census of its source for spellings outside the claimed set (underscore/joined/case variants, longer names sharing a prefix, same method name on a wrong receiver, unit-suffix/e-notation number forms); reviewer plants at least one unseen spelling/shape not in builder probes and records census command+count and plant result in review evidence; no census or no unseen plant = item not covered. Census/probe in work/sys-unseen-spellings-gap/'}
+rows at/before baseline t: 7; count_at_fix: 7
+CENSUS PASS: procedure in critical list + baseline bound at census

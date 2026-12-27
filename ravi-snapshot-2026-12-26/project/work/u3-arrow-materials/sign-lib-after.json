@@ -1,0 +1,3528 @@
+{
+ "Inlay | #132B39": {
+  "fade_prepared": false,
+  "fake_user": false,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.006512091,
+    0.024157632,
+    0.040915199,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.006512091,
+       0.024157632,
+       0.040915199,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.006512091,
+       0.024157632,
+       0.040915199,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 27
+ },
+ "Inlay | #9C3D23.001": {
+  "fade_prepared": true,
+  "fake_user": false,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.332451522,
+    0.046665087,
+    0.016807375,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.332451522,
+       0.046665087,
+       0.016807375,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.332451522,
+       0.046665087,
+       0.016807375,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | canoe | head honey W4b": {
+  "fade_prepared": false,
+  "fake_user": true,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.0,
+    0.13286832,
+    0.093058966,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | canoe | line": {
+  "fade_prepared": false,
+  "fake_user": false,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.0,
+    0.13286832,
+    0.093058966,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | carrack | line": {
+  "fade_prepared": true,
+  "fake_user": false,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | coracle | line": {
+  "fade_prepared": false,
+  "fake_user": false,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | galleon | line | glow W3": {
+  "fade_prepared": false,
+  "fake_user": true,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | houseboat | line": {
+  "fade_prepared": true,
+  "fake_user": false,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | hovercraft | head honey W4b": {
+  "fade_prepared": false,
+  "fake_user": true,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | hovercraft | line": {
+  "fade_prepared": false,
+  "fake_user": false,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | kayak | line": {
+  "fade_prepared": false,
+  "fake_user": false,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.0,
+    0.13286832,
+    0.093058966,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | longship | line": {
+  "fade_prepared": false,
+  "fake_user": false,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | runabout | line": {
+  "fade_prepared": false,
+  "fake_user": false,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | speedboat | line": {
+  "fade_prepared": true,
+  "fake_user": false,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | speedboat | line | sheen head": {
+  "fade_prepared": false,
+  "fake_user": true,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | speedboat | line | sheen shaft 01": {
+  "fade_prepared": false,
+  "fake_user": true,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | speedboat | line | sheen shaft 02": {
+  "fade_prepared": false,
+  "fake_user": true,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | speedboat | line | sheen shaft 03": {
+  "fade_prepared": false,
+  "fake_user": true,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | speedboat | line | sheen shaft 04": {
+  "fade_prepared": false,
+  "fake_user": true,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | speedboat | line | sheen shaft 05": {
+  "fade_prepared": false,
+  "fake_user": true,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | speedboat | line | sheen shaft 06": {
+  "fade_prepared": false,
+  "fake_user": true,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | speedboat | line | sheen shaft 07": {
+  "fade_prepared": false,
+  "fake_user": true,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | speedboat | line | sheen shaft 08": {
+  "fade_prepared": false,
+  "fake_user": true,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | speedboat | line | sheen shaft 09": {
+  "fade_prepared": false,
+  "fake_user": true,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | speedboat | line | sheen shaft 10": {
+  "fade_prepared": false,
+  "fake_user": true,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | speedboat | line | sheen shaft 11": {
+  "fade_prepared": false,
+  "fake_user": true,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | speedboat | line | sheen shaft 12": {
+  "fade_prepared": false,
+  "fake_user": true,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | speedboat | line | sheen shaft 13": {
+  "fade_prepared": false,
+  "fake_user": true,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | speedboat | line | sheen shaft 14": {
+  "fade_prepared": false,
+  "fake_user": true,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | speedboat | line | sheen shaft 15": {
+  "fade_prepared": false,
+  "fake_user": true,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | speedboat | line | sheen shaft 16": {
+  "fade_prepared": false,
+  "fake_user": true,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | speedboat | line | sheen shaft 17": {
+  "fade_prepared": false,
+  "fake_user": true,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | speedboat | line | sheen shaft 18": {
+  "fade_prepared": false,
+  "fake_user": true,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | speedboat | line | sheen shaft 19": {
+  "fade_prepared": false,
+  "fake_user": true,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | speedboat | line | sheen shaft 20": {
+  "fade_prepared": false,
+  "fake_user": true,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | speedboat | line | sheen shaft 21": {
+  "fade_prepared": false,
+  "fake_user": true,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | speedboat | line | sheen shaft 22": {
+  "fade_prepared": false,
+  "fake_user": true,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | speedboat | line | sheen shaft 23": {
+  "fade_prepared": false,
+  "fake_user": true,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | speedboat | line | sheen shaft 24": {
+  "fade_prepared": false,
+  "fake_user": true,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | trireme | line": {
+  "fade_prepared": false,
+  "fake_user": false,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ },
+ "Map | yacht | line": {
+  "fade_prepared": false,
+  "fake_user": false,
+  "signature": {
+   "blend_method": "HASHED",
+   "diffuse": [
+    0.064803265,
+    0.035601314,
+    0.015208514,
+    1.0
+   ],
+   "links": [
+    [
+     "Add Shader",
+     "Shader",
+     "Material Output",
+     "Surface"
+    ],
+    [
+     "Body",
+     "BSDF",
+     "Add Shader",
+     "Shader"
+    ],
+    [
+     "Bounce",
+     "Emission",
+     "Add Shader",
+     "Shader"
+    ]
+   ],
+   "nodes": {
+    "Add Shader": {
+     "inputs": {},
+     "props": {},
+     "type": "ShaderNodeAddShader"
+    },
+    "Body": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Normal": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Roughness": 0.0,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeBsdfDiffuse"
+    },
+    "Bounce": {
+     "inputs": {
+      "Color": [
+       0.23455058,
+       0.205078736,
+       0.162029371,
+       1.0
+      ],
+      "Strength": 0.360000014,
+      "Weight": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeEmission"
+    },
+    "Material Output": {
+     "inputs": {
+      "Displacement": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Thickness": 0.0
+     },
+     "props": {},
+     "type": "ShaderNodeOutputMaterial"
+    }
+   }
+  },
+  "users": 1
+ }
+}

@@ -1,0 +1,181 @@
+{
+ "job": "U3-COMPARE",
+ "verdict": "FAIL",
+ "n_fails": 26,
+ "frames": [
+  3432,
+  4084
+ ],
+ "gen_sha256": "c3036dee5bafa057651515a163842d82dcdcaf918cb76c70848790fcc4839b28",
+ "ref_source_sha256": "a61a5be80de42cdcf7fe87afacce37402bce094fe0b8551ccb2f9c2fd44a3c7a",
+ "judged": {
+  "matrix": 523509,
+  "presence": 558315,
+  "colour": 541140,
+  "head_geometry": 7836,
+  "camera_px": 7253,
+  "finite": 1108426,
+  "removed": 2,
+  "boat_arrow": 7836,
+  "leader": 1959
+ },
+ "camera_worst_px": 3.553679504659075e-05,
+ "fails": [
+  [
+   3926,
+   "Shimmer bead | speedboat | rim",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   3927,
+   "Shimmer bead | speedboat | rim",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   3928,
+   "Shimmer bead | speedboat | rim",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   3929,
+   "Shimmer bead | speedboat | rim",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   3930,
+   "Shimmer bead | speedboat | rim",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   3931,
+   "Shimmer bead | speedboat | rim",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   3932,
+   "Shimmer bead | speedboat | rim",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   3933,
+   "Shimmer bead | speedboat | rim",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   3934,
+   "Shimmer bead | speedboat | rim",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   3935,
+   "Shimmer bead | speedboat | rim",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   3936,
+   "Shimmer bead | speedboat | rim",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   3937,
+   "Shimmer bead | speedboat | rim",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   3938,
+   "Shimmer bead | speedboat | rim",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   3926,
+   "Shimmer bead | speedboat | core",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   3927,
+   "Shimmer bead | speedboat | core",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   3928,
+   "Shimmer bead | speedboat | core",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   3929,
+   "Shimmer bead | speedboat | core",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   3930,
+   "Shimmer bead | speedboat | core",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   3931,
+   "Shimmer bead | speedboat | core",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   3932,
+   "Shimmer bead | speedboat | core",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   3933,
+   "Shimmer bead | speedboat | core",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   3934,
+   "Shimmer bead | speedboat | core",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   3935,
+   "Shimmer bead | speedboat | core",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   3936,
+   "Shimmer bead | speedboat | core",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   3937,
+   "Shimmer bead | speedboat | core",
+   "presence",
+   "ref True gen False"
+  ],
+  [
+   3938,
+   "Shimmer bead | speedboat | core",
+   "presence",
+   "ref True gen False"
+  ]
+ ]
+}

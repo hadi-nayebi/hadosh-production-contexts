@@ -1,0 +1,9 @@
+finished_at_rc=0 ALL PASS
+future_rc=0 ALL PASS
+order_rc=0 ALL PASS
+mutant_rc=1
+FAIL precedence/shape: valid finished_at + garbage closed_at (shadowed garbage refused at source) -> refused by name
+FAILED 1
+check_rc=0
+jobsdb: 8 pre-existing timestamp order/spelling problem(s), named not rewritten (SYS-TIMESTAMP-ORDER-GATE):
+  RENDER-S1: finish spellings disagree (finished='2026-12-25T04:29:00-05:00', finished_at='2026-12-25T04:26:00-05:00'); consumers read different instants

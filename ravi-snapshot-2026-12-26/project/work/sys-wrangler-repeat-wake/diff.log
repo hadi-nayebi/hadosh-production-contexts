@@ -1,0 +1,286 @@
+--- render_wrangler.py.pre	2026-12-26 08:33:46.063938366 +0000
++++ /home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/roles/render_wrangler.py	2026-12-26 08:40:43.755067082 +0000
+@@ -78,9 +78,14 @@
+              (manifest.json + grid frames + film-checks.json), read beside
+              the render target, never instead of it: a finished draft
+              (every grid frame present, film checks PASS) with Blender
+-             idle wakes once per manifest (SYS-WRANGLER-DRAFT-TARGET,
+-             Dec 26 02:36: C3 draft finished 02:33, slot idle, wrangler
+-             tracked only the parked U2 final and said nothing found);
++             idle wakes once per (chunk, manifest sha256), remembered in
++             state across polls (SYS-WRANGLER-DRAFT-TARGET, Dec 26 02:36:
++             C3 draft finished 02:33, slot idle, wrangler tracked only
++             the parked U2 final and said nothing found;
++             SYS-WRANGLER-REPEAT-WAKE, Dec 26 03:26: the edge-triggered
++             active set forgot the finish while Blender ran the U4 dump,
++             so u3/c02 woke again at the next idle poll -- later polls
++             name it in the routine line, a redrawn manifest wakes anew);
+              a half-drawn draft with idle slot and stale frames wakes;
+              complete frames with film checks FAIL wake named, never as
+              finished; an unreadable/wrong-type manifest wakes by name.
+@@ -94,7 +99,7 @@
+   (state default $HATCH_HOOK_STATE_DIR/render-wrangler.json, else ~/hooks/state/)
+   {"decision": "wake"|"silent", "reason": str, "payload": {...}}
+ """
+-import json, math, os, sys, tempfile, time
++import hashlib, json, math, os, sys, tempfile, time
+ 
+ ROLES = os.path.dirname(os.path.abspath(__file__))
+ OPS = os.path.dirname(ROLES)
+@@ -1066,9 +1071,11 @@
+         if now - last > limit:
+             active[f"stalled:{unit}"] = (f"Render {unit} stalled: no new done frame for {(now - last) / 60:.1f} min "
+                                          f"(limit {limit / 60:.1f} min), {done} of {total} done.")
++    # Ready Blender work, judged from the register (one read for the
++    # slot_idle order and the draft_finished order's admit line).
++    need = [] if live else [j["id"] for j in focus.blender_waiting(reg)
++                            if not render_policy.held_by_policy(j, reg)]
+     if not live and not dead:   # DEAD's order already admits the restart; no generic duplicate
+-        need = [j["id"] for j in focus.blender_waiting(reg)
+-                if not render_policy.held_by_policy(j, reg)]
+         if need:
+             active["slot_idle"] = f"Blender slot idle while {len(need)} in-focus Blender jobs wait (e.g. {', '.join(need[:3])})."
+     if rendering and expect and unfinished and rate:   # slow/contention judge a register-running render whose blender is rendering only; historic rates of a parked final or a lock-queued wrapper are not a pace (SYS-WRANGLER-PARKED-FINAL/-2)
+@@ -1175,9 +1182,13 @@
+     streak = {k: v for k, v in streak.items() if k in seen and v}
+     upd = {"drift_streak": streak, "streaks": {k: v for k, v in streaks.items() if v},
+            "dead_wake": dead_wake, "rewake": rewake}
+-    draft_active, draft_summary = _draft_conditions(now, live, sysinfo.get("draft"))
++    woken = _woken_tags(state)
++    legacy = state.get("active") if isinstance(state.get("active"), list) else []
++    draft_active, draft_summary, woken = _draft_conditions(
++        now, live, sysinfo.get("draft"), woken, need, legacy)
+     active.update(draft_active)
+     upd["draft"] = draft_summary
++    upd["draft_finished_woken"] = woken
+     upd["render_state"] = render_status(rp, reg, rendering, finished, dead)
+     if sysinfo.get("boot_t"):
+         upd["boot_t"] = sysinfo["boot_t"]
+@@ -1238,8 +1249,16 @@
+     mtime, unit, cid, mp = max(chunks)
+     base = {"unit": unit, "chunk": cid, "manifest": mp, "manifest_t": mtime}
+     try:
+-        m = json.load(open(mp))
+-    except (OSError, ValueError) as e:
++        raw = open(mp, "rb").read()
++    except OSError as e:
++        return dict(base, state="unreadable",
++                    problem=f"manifest unreadable: {type(e).__name__}")
++    # Identity of this draft attempt: a redraw rewrites the manifest, so
++    # its sha changes even inside one mtime second; a touch does not.
++    base["manifest_sha256"] = hashlib.sha256(raw).hexdigest()
++    try:
++        m = json.loads(raw)
++    except ValueError as e:
+         return dict(base, state="unreadable",
+                     problem=f"manifest unreadable: {type(e).__name__}")
+     if not isinstance(m, dict):
+@@ -1281,24 +1300,46 @@
+                 and all(v == "PASS" for v in verdicts.values()))
+ 
+ 
+-def _draft_conditions(now, live, draft):
+-    """(active {key: text}, summary) for the newest chunk draft.
+-    Wake keys carry the manifest mtime, so a redraw (new manifest)
+-    wakes again and an already-reported finish never repeats."""
++def _woken_tags(state):
++    """draft_finished tags already woken, from wrangler state. Malformed
++    state (not a list, non-str entries) reads as never woken: one repeat
++    wake, never silence about a finish."""
++    raw = state.get("draft_finished_woken") if isinstance(state, dict) else None
++    if not isinstance(raw, list):
++        return []
++    out = []
++    for t in raw:
++        if isinstance(t, str) and t not in out:
++            out.append(t)
++    return out
++
++
++def _draft_conditions(now, live, draft, woken=(), need=(), legacy=()):
++    """(active {key: text}, summary, woken) for the newest chunk draft.
++    Wake keys carry the manifest sha256, so a redraw (new manifest
++    bytes) wakes again; draft_finished additionally remembers every
++    woken (chunk, manifest sha) in state, so a live-Blender interval
++    between idle polls never re-wakes a handled finish
++    (SYS-WRANGLER-REPEAT-WAKE) -- later polls carry it in the summary
++    for the routine line. need = ready Blender job ids from the
++    register, named in the admit order instead of a generic one."""
++    woken = list(woken)
+     if not isinstance(draft, dict) or draft.get("state") in (None, "none"):
+-        return {}, {"state": "none"}
++        return {}, {"state": "none"}, woken
+     unit, cid = draft.get("unit"), draft.get("chunk")
+-    tag = f"{unit}/{cid}@{int(draft.get('manifest_t') or 0)}"
++    sha = draft.get("manifest_sha256")
++    tag = f"{unit}/{cid}@{sha}" if isinstance(sha, str) and sha \
++        else f"{unit}/{cid}@{int(draft.get('manifest_t') or 0)}"
+     summary = {k: draft.get(k) for k in
+                ("unit", "chunk", "frames_done", "frames_expected",
+-                "last_frame_t", "checks_pass")}
++                "last_frame_t", "checks_pass", "manifest_sha256")}
+     if draft["state"] == "unreadable":
+         return {f"draft_unreadable:{tag}": (
+             f"Draft {unit}/{cid} unreadable: {draft.get('problem')} "
+             f"({draft.get('manifest')}). DO NOW: Ravi fix or remove that chunk "
+             "manifest so the wrangler can judge the draft. Done when the "
+             "manifest parses with start/end/step naming its folder.")}, \
+-            dict(summary, state="unreadable")
++            dict(summary, state="unreadable"), woken
+     if draft["state"] == "complete":
+         if not draft.get("checks_pass"):
+             bad = sorted(k for k, v in (draft.get("checks") or {}).items()
+@@ -1311,17 +1352,31 @@
+                 f"{draft['start']}-{draft['end']}) but film checks not PASS: "
+                 f"{', '.join(bad)}. DO NOW: Ravi fix the named check and "
+                 "redraw only this chunk. Done when its film checks PASS.")}, \
+-                dict(summary, state="checks_failed")
++                dict(summary, state="checks_failed"), woken
+         summary["state"] = "finished"
+-        if live:
+-            return {}, summary   # Blender already on the next job
++        # Pre-fix state carries the wake only as an active key with the
++        # manifest mtime; that exact key proves this finish already woke
++        # (live u3/c02), so adopting the sha tag never re-wakes it once.
++        legacy_tag = f"draft_finished:{unit}/{cid}@" \
++                     f"{int(draft.get('manifest_t') or 0)}"
++        summary["already_woken"] = tag in woken or legacy_tag in legacy
++        if summary["already_woken"] and tag not in woken:
++            woken.append(tag)
++        if live or summary["already_woken"]:
++            return {}, summary, woken   # busy, or handled: routine line only
++        woken.append(tag)
++        admit = (f"admit the ready Blender job {need[0]}"
++                 + (f" (also waiting: {', '.join(need[1:3])})" if len(need) > 1 else "")
++                 if need else
++                 "no ready Blender job waits in the register, so the idle "
++                 "slot alone is not a fault")
+         return {f"draft_finished:{tag}": (
+             f"Draft {unit}/{cid} finished: {draft['frames_done']} frames "
+             f"({draft['start']}-{draft['end']}), film checks PASS, Blender "
+             "slot idle. DO NOW: Ravi check its review status, assemble and "
+-            "send the chunk plus the joined film once review passes, and "
+-            "admit the next ready Blender job. Done when Blender runs again "
+-            "and, after review, both videos are in chat.")}, summary
++            "send the chunk plus the joined film once review passes; "
++            f"{admit}. Done when, after review, both videos are in chat"
++            + (" and Blender runs again." if need else "."))}, summary, woken
+     # drawing
+     summary["state"] = "running" if live else "drawing_idle"
+     last = draft.get("last_frame_t") or draft.get("manifest_t") or now
+@@ -1332,8 +1387,8 @@
+             f"{(now - last) / 60:.0f} min, Blender slot idle. DO NOW: Ravi "
+             "resume or restart this chunk draft (delete placeholder PNGs "
+             "first) or admit the next Blender job. Done when frames grow "
+-            "again or the slot is busy.")}, summary
+-    return {}, summary
++            "again or the slot is busy.")}, summary, woken
++    return {}, summary, woken
+ 
+ 
+ def _cpu_state_path(state_path):
+@@ -1421,6 +1476,7 @@
+         d = payload["draft"]
+         dtext = (f"; draft {d.get('unit')}/{d.get('chunk')} {d.get('state')} "
+                  f"{d.get('frames_done')}/{d.get('frames_expected')}"
++                 + (" (finish already reported)" if d.get("already_woken") else "")
+                  if d.get("state") not in (None, "none") else "; no chunk draft")
+         print(json.dumps(dict(decision="silent", reason=(f"no new condition ({len(active)} still active); render "
+                                                          f"{rp.get('unit', '?')} {rstate.replace('_', ' ')}; {slot_text(slot)}{dtext}"),
+--- test_wrangler_draft.py.pre	2026-12-26 08:33:46.066644132 +0000
++++ /home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops/roles/test_wrangler_draft.py	2026-12-26 08:40:47.076067082 +0000
+@@ -70,11 +70,18 @@
+      "hold": "finals queued until all video work done"}]}
+ 
+ 
+-def ev(root, live=False):
+-    return RW.evaluate(NOW, live, RP, REG, {"items": []}, {},
++def ev(root, live=False, state=None, reg=None):
++    return RW.evaluate(NOW, live, RP, reg or REG, {"items": []}, state or {},
+                        {"cmdlines": [], "draft": RW.draft_activity(root)})
+ 
+ 
++def poll(root, live, state, reg=None):
++    """One poll as main() runs it: wake = active keys new since last poll."""
++    active, upd = ev(root, live=live, state=state, reg=reg)
++    new = sorted(set(active) - set(state.get("active", [])))
++    return new, active, upd, dict(state, active=sorted(active), **upd)
++
++
+ # grid mirror pinned to live chunk counts (draft_core.render_frames)
+ check("grid counts c01/c02/c03 = 281/154/296",
+       [len(RW._draft_grid(s, e, 3)) for s, e in
+@@ -174,5 +181,73 @@
+ check("missing draft root: state none, no crash",
+       RW.draft_activity("/nonexistent/draft") == {"state": "none"})
+ 
++# SYS-WRANGLER-REPEAT-WAKE: u3/c02 woke 03:16 and again 03:26 (Blender ran
++# the U4 dump between idle polls; the edge-triggered active set forgot it)
++with tempfile.TemporaryDirectory() as root:
++    chunk(root, "u3", "c02", 843, 1302)
++    state, wakes = {}, []
++    for live in (False, True, False, False):
++        new, active, upd, state = poll(root, live, state)
++        wakes += [k for k in new if k.startswith("draft_finished")]
++    check("same chunk/manifest idle->live->idle wakes once",
++          len(wakes) == 1, f"wakes={wakes}")
++    check("handled finish stays in summary as already_woken",
++          upd["draft"]["state"] == "finished"
++          and upd["draft"]["already_woken"] is True, str(upd["draft"]))
++    check("woken tag is chunk + manifest sha256",
++          len(state["draft_finished_woken"]) == 1
++          and state["draft_finished_woken"][0].startswith("u3/c02@")
++          and len(state["draft_finished_woken"][0].split("@")[1]) == 64,
++          str(state["draft_finished_woken"]))
++    # redraw: new manifest bytes (same mtime) wakes again, then only once
++    d = os.path.join(root, "u3", "c02")
++    m = json.load(open(os.path.join(d, "manifest.json")))
++    m["blend_sha256"] = "b" * 64
++    json.dump(m, open(os.path.join(d, "manifest.json"), "w"))
++    os.utime(os.path.join(d, "manifest.json"), (NOW - 600, NOW - 600))
++    new, active, upd, state = poll(root, False, state)
++    check("new manifest wakes again",
++          any(k.startswith("draft_finished") for k in new), f"new={new}")
++    new, active, upd, state = poll(root, True, state)
++    new, active, upd, state = poll(root, False, state)
++    check("redrawn manifest also wakes only once",
++          not any(k.startswith("draft_finished") for k in new), f"new={new}")
++    # malformed remembered state: one wake, never silence, no crash
++    for bad in ("u3/c02", [42, None, ["x"]], {"u3/c02": 1}):
++        new, active, upd, _ = poll(
++            root, False, {"draft_finished_woken": bad})
++        check(f"malformed woken state {type(bad).__name__} still wakes",
++              any(k.startswith("draft_finished") for k in new), f"new={new}")
++
++# pre-fix live state: wake recorded only as active draft_finished:<chunk>@<mtime>
++with tempfile.TemporaryDirectory() as root:
++    chunk(root, "u3", "c02", 843, 1302)   # manifest mtime NOW-600
++    legacy = {"active": [f"draft_finished:u3/c02@{int(NOW - 600)}"]}
++    new, active, upd, state = poll(root, False, legacy)
++    check("legacy active wake adopted, no repeat on upgrade",
++          not any(k.startswith("draft_finished") for k in new)
++          and upd["draft"]["already_woken"] is True
++          and len(state["draft_finished_woken"]) == 1, f"new={new} {upd['draft']}")
++    stale = {"active": [f"draft_finished:u3/c02@{int(NOW - 7200)}"]}
++    new, active, upd, state = poll(root, False, stale)
++    check("legacy wake for an older manifest does not suppress redraw",
++          any(k.startswith("draft_finished") for k in new), f"new={new}")
++
++# idle-slot order names the ready Blender job from the register, or says
++# plainly that none waits (never a generic admit order)
++with tempfile.TemporaryDirectory() as root:
++    chunk(root, "u3", "c02", 843, 1302)
++    reg = dict(REG, jobs=REG["jobs"] + [
++        {"id": "U3-GEN-C5", "unit": "U3", "status": "waiting_blender_admission",
++         "type": "build"}])
++    a, upd = ev(root, reg=reg)
++    text = next((v for k, v in a.items() if k.startswith("draft_finished")), "")
++    check("finished order names ready Blender job",
++          "admit the ready Blender job U3-GEN-C5" in text, text)
++    a, upd = ev(root)
++    text = next((v for k, v in a.items() if k.startswith("draft_finished")), "")
++    check("no ready Blender job: idle slot named not a fault",
++          "no ready Blender job waits" in text, text)
++
+ print("FAILURES", fails if fails else "none")
+ sys.exit(1 if fails else 0)

@@ -1,0 +1,8 @@
+cpulock: normal waited 10.7s
+PASS same chunk/manifest idle->live->idle wakes once
+PASS new manifest wakes again
+PASS redrawn manifest also wakes only once
+FAILURES none
+PASS finished order names ready Blender job
+PASS no ready Blender job: idle slot named not a fault
+FAILURES none

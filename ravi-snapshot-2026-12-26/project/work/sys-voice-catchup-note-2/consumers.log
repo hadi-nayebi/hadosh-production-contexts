@@ -1,0 +1,35 @@
+PASS covered in-window reply: findings=0 want_fires=False
+PASS boundary reply at start: findings=0 want_fires=False
+PASS boundary reply at end: findings=0 want_fires=False
+PASS known-bad reply outside outage: findings=1 want_fires=True [reply at 09:40 has no voice note: "text only reply"]
+PASS known-bad reply 1s after end: findings=1 want_fires=True [reply at 09:16 has no voice note: "text only reply"]
+PASS known-bad reply 1s before start: findings=1 want_fires=True [reply at 08:54 has no voice note: "text only reply"]
+PASS outage, no catch-up yet: findings=1 want_fires=True [reply at 08:58 has no voice note: "text only reply"]
+PASS catch-up covers another window: findings=1 want_fires=True [reply at 08:58 has no voice note: "text only reply"]
+PASS catch-up before the reply: findings=1 want_fires=True [reply at 08:58 has no voice note: "text only reply"]
+PASS undisclosed outage: findings=1 want_fires=True [reply at 08:58 has no voice note: "text only reply"]
+PASS disclosed missing: findings=1 want_fires=True [reply at 08:58 has no voice note: "text only reply"]
+PASS no outage record at all: findings=1 want_fires=True [reply at 08:58 has no voice note: "text only reply"]
+PASS empty items: findings=1 want_fires=True [reply at 08:58 has no voice note: "text only reply"]
+PASS malformed: items not a list: findings=2 want_fires=True [voice-outages.json items is not a list]
+PASS malformed: container is a list: findings=2 want_fires=True [voice-outages record is list, not an object with an items list]
+PASS malformed: container falsy 0: findings=2 want_fires=True [voice-outages record is int, not an object with an items list]
+PASS malformed: container falsy False: findings=2 want_fires=True [voice-outages record is bool, not an object with an items list]
+PASS malformed: container falsy '': findings=2 want_fires=True [voice-outages record is str, not an object with an items list]
+PASS malformed: item not an object: findings=2 want_fires=True [voice-outages.json items[0] is not an object]
+PASS malformed: end before start: findings=2 want_fires=True [voice-outages.json V-0855: start/end are not a valid window]
+PASS malformed: unparseable start: findings=2 want_fires=True [voice-outages.json V-0855: start/end are not a valid window]
+PASS malformed: bool start: findings=2 want_fires=True [voice-outages.json V-0855: start/end are not a valid window]
+PASS malformed: nan end: findings=2 want_fires=True [voice-outages.json V-0855: start/end are not a valid window]
+PASS malformed: catch-up path missing: findings=2 want_fires=True [voice-outages.json V-0855: catchup needs a valid t, covers_start/covers_end window, and an]
+PASS malformed: catch-up path not audio: findings=2 want_fires=True [voice-outages.json V-0855: catchup needs a valid t, covers_start/covers_end window, and an]
+PASS malformed: covers inverted: findings=2 want_fires=True [voice-outages.json V-0855: catchup needs a valid t, covers_start/covers_end window, and an]
+PASS malformed: duplicate ids: findings=1 want_fires=True [voice-outages.json id V-0855 is duplicated]
+PASS malformed: malformed file marker: findings=2 want_fires=True [voice-outages.json is present but unparseable]
+PASS catalogue: mutants=101 survivors allowed by name in probe.py
+PROBE PASS 29/29
+outage records: 3
+with catchup: 3
+without catchup: 0
+live VOICE findings: 0
+drift rules: 22

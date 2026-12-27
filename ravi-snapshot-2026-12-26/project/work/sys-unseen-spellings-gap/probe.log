@@ -1,0 +1,8 @@
+PASS live archive --check rc 0, no SKILL GAP rc=0
+PASS live GAP BASELINE unseen total 7, 0 since 
+PASS baseline removed re-fires SKILL GAP unseen 
+PASS count_at_fix 6 refused by name rc=1
+PASS 3 rows after fix re-fire SKILL GAP 
+PASS pre-fix skill census FAILs by name rc=1
+PASS live census PASS 
+PROBE PASS (6/6)

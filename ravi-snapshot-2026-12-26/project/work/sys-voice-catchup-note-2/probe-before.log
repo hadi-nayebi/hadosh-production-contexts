@@ -1,0 +1,42 @@
+FAIL start huge-int 10**400 named + fires: RAISED OverflowError: int too large to convert to float
+FAIL start huge-int -(10**400) named + fires: RAISED OverflowError: int too large to convert to float
+PASS start inf named + fires: findings=2 want=2 [voice-outages.json V-0855: start/end are not a valid window]
+PASS start -inf named + fires: findings=2 want=2 [voice-outages.json V-0855: start/end are not a valid window]
+PASS start nan named + fires: findings=2 want=2 [voice-outages.json V-0855: start/end are not a valid window]
+PASS start bool True named + fires: findings=2 want=2 [voice-outages.json V-0855: start/end are not a valid window]
+FAIL end huge-int 10**400 named + fires: RAISED OverflowError: int too large to convert to float
+FAIL end huge-int -(10**400) named + fires: RAISED OverflowError: int too large to convert to float
+PASS end inf named + fires: findings=2 want=2 [voice-outages.json V-0855: start/end are not a valid window]
+PASS end -inf named + fires: findings=2 want=2 [voice-outages.json V-0855: start/end are not a valid window]
+PASS end nan named + fires: findings=2 want=2 [voice-outages.json V-0855: start/end are not a valid window]
+PASS end bool True named + fires: findings=2 want=2 [voice-outages.json V-0855: start/end are not a valid window]
+FAIL catchup.t huge-int 10**400 named + fires: RAISED OverflowError: int too large to convert to float
+FAIL catchup.t huge-int -(10**400) named + fires: RAISED OverflowError: int too large to convert to float
+PASS catchup.t inf named + fires: findings=2 want=2 [voice-outages.json V-0855: catchup needs a valid t, covers_start/covers_end window, and an]
+PASS catchup.t -inf named + fires: findings=2 want=2 [voice-outages.json V-0855: catchup needs a valid t, covers_start/covers_end window, and an]
+PASS catchup.t nan named + fires: findings=2 want=2 [voice-outages.json V-0855: catchup needs a valid t, covers_start/covers_end window, and an]
+PASS catchup.t bool True named + fires: findings=2 want=2 [voice-outages.json V-0855: catchup needs a valid t, covers_start/covers_end window, and an]
+FAIL catchup.covers_start huge-int 10**400 named + fires: RAISED OverflowError: int too large to convert to float
+FAIL catchup.covers_start huge-int -(10**400) named + fires: RAISED OverflowError: int too large to convert to float
+PASS catchup.covers_start inf named + fires: findings=2 want=2 [voice-outages.json V-0855: catchup needs a valid t, covers_start/covers_end window, and an]
+PASS catchup.covers_start -inf named + fires: findings=2 want=2 [voice-outages.json V-0855: catchup needs a valid t, covers_start/covers_end window, and an]
+PASS catchup.covers_start nan named + fires: findings=2 want=2 [voice-outages.json V-0855: catchup needs a valid t, covers_start/covers_end window, and an]
+PASS catchup.covers_start bool True named + fires: findings=2 want=2 [voice-outages.json V-0855: catchup needs a valid t, covers_start/covers_end window, and an]
+FAIL catchup.covers_end huge-int 10**400 named + fires: RAISED OverflowError: int too large to convert to float
+FAIL catchup.covers_end huge-int -(10**400) named + fires: RAISED OverflowError: int too large to convert to float
+PASS catchup.covers_end inf named + fires: findings=2 want=2 [voice-outages.json V-0855: catchup needs a valid t, covers_start/covers_end window, and an]
+PASS catchup.covers_end -inf named + fires: findings=2 want=2 [voice-outages.json V-0855: catchup needs a valid t, covers_start/covers_end window, and an]
+PASS catchup.covers_end nan named + fires: findings=2 want=2 [voice-outages.json V-0855: catchup needs a valid t, covers_start/covers_end window, and an]
+PASS catchup.covers_end bool True named + fires: findings=2 want=2 [voice-outages.json V-0855: catchup needs a valid t, covers_start/covers_end window, and an]
+PASS huge-digit string start named + fires: findings=2 want=2 [voice-outages.json V-0855: start/end are not a valid window]
+PASS epoch-number window covered: findings=0 want=0
+PASS covered ISO window still covered: findings=0 want=0
+PASS reply outside outage still fires: findings=0 want=0
+PASS known-bad reply outside outage fires: findings=1 want=1
+FAIL catalogue: known-bad catalogue:
+proof_not_content_bound: mutants PASS wrongly: start data mutated, proof untouched; end data mutated, proof untouched; catchup.t data mutated, proof untouched; catchup.covers_start data mutated, proof untouched; catchup.covers_end data mutated, proof untouched
+boundary_and_span: mutants PASS wrongly: start span start -1; start span start 0; end span end shifted +500
+boundary_and_span: stale allow_not_applicable -- the shape generated 5 mutants for this input
+tolerance_perturbation: mutants PASS wrongly: end value x(1+0.0005); end value x(1+0.004); catchup.t value x(1+0.0005); catchup.t value x(1+0.004); catchup.covers_end value x(1+0.0005); catchup.covers_end value x(1+0.004)
+tolerance_perturbation: stale allow_not_applicable -- the shape generated 10 mutants for this input
+PROBE FAIL 25/36

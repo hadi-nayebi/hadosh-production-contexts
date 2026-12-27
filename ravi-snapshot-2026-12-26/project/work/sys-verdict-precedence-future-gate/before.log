@@ -1,0 +1,118 @@
+cpulock: normal waited 4.4s
+PASS hand-corrected shortcut verdicts survive later writes (REV-U2-FADES overwrite bug)
+PASS single verdict on a now-mixed review: refused (never silently reverts the hand edit)
+PASS single verdict on a now-mixed review is REFUSED with an error
+PASS single method_verdict alongside mixed review_verdicts is refused
+PASS review_verdicts copied per job with reviewed_by
+PASS another review's verdict never overwritten; disagreement refused, not silent
+PASS a review revising its own verdict updates an untouched copy
+PASS legacy verdict with no copy record never overwritten; disagreement refused
+PASS 'mixed' summary allowed; per-job verdicts still copied
+PASS single agreeing verdict still copied (string reviews)
+PASS new verdict refused by name: review_verdicts, no timestamp
+PASS new verdict refused by name: review_verdicts, started_at only
+PASS new verdict refused by name: review_verdicts, garbage finished_at
+PASS new verdict refused by name: method_verdict, no timestamp
+PASS new verdict refused by name: mixed method_verdict, no timestamp
+PASS new verdict with finished_at='2026-12-25T06:10:00-05:00' accepted
+PASS new verdict with finished='2026-12-25T06:10:00-05:00' accepted
+PASS new verdict with closed_at='2026-12-25T06:10:00-05:00' accepted
+PASS new verdict with finished_at=1798210200 accepted
+PASS review_verdicts on a build without finished_at refused
+PASS historical timeless verdict, noop write passes
+PASS historical timeless verdict, unrelated edit passes
+PASS changing a timeless verdict without finished_at refused
+PASS clearing a timeless verdict without finished_at refused
+PASS historical verdict copy lands on target, not refused
+PASS hand method_verdict with no reviewer refused
+PASS hand method_verdict, timeless reviewer refused
+PASS hand method_verdict, timestamped reviewer accepted
+PASS type change to review carrying verdict, no finished_at refused
+PASS invalid finished_at=-1 refused by name
+PASS invalid finished_at=0 refused by name
+PASS invalid finished_at=inf refused by name
+PASS invalid finished_at=-inf refused by name
+PASS invalid finished_at=nan refused by name
+PASS invalid finished_at=True refused by name
+PASS invalid finished_at=False refused by name
+PASS invalid finished_at='soon' refused by name
+PASS invalid finished_at='-1' refused by name
+PASS invalid finished_at='0' refused by name
+PASS invalid finished_at='inf' refused by name
+PASS invalid finished_at='nan' refused by name
+PASS invalid finished_at='1e9' refused by name
+PASS invalid finished_at=1 refused by name
+PASS invalid finished_at=946684799 refused by name
+PASS invalid finished_at=1e+308 refused by name
+PASS invalid finished_at=['2026-12-25'] refused by name
+PASS invalid finished_at={'t': 1798210200} refused by name
+PASS invalid finished_at='1798210200000' refused by name
+PASS invalid finished_at='1960-01-01T00:00:00-05:00' refused by name
+PASS invalid finished_at='9999-12-31T00:00:00-05:00' refused by name
+PASS invalid finished_at=1798457924.9568758 refused by name
+PASS precedence/shape: garbage finished_at + valid finished -> refused
+PASS precedence/shape: bool finished_at + valid finished -> refused
+PASS precedence/shape: -1 finished_at + valid finished -> refused
+PASS precedence/shape: inf finished + valid closed_at -> refused
+FAIL precedence/shape: valid finished_at + garbage finished -> accepted  future timestamp: R: finished='soon' is not a timestamp (unparseable timestamp); refusing to set it
+PASS precedence/shape: 0 finished_at + valid finished (falsy falls through) -> accepted
+PASS precedence/shape: '' finished_at + valid finished -> accepted
+PASS precedence/shape: None finished_at + valid finished -> accepted
+FAIL precedence/shape: False finished_at + valid finished -> accepted  future timestamp: R: finished_at=False is not a timestamp (boolean is not a timestamp); refusing to set it
+PASS precedence/shape: epoch string -> accepted
+PASS precedence/shape: epoch string, whitespace -> accepted
+PASS precedence/shape: ISO with UTC suffix -> accepted
+PASS precedence/shape: epoch float -> accepted
+PASS precedence/shape: lower bound 2000-01-01 -> accepted
+PASS guard/consumer agree on {'finished_at': -1}
+PASS guard/consumer agree on {'finished_at': 0}
+PASS guard/consumer agree on {'finished_at': inf}
+PASS guard/consumer agree on {'finished_at': -inf}
+PASS guard/consumer agree on {'finished_at': nan}
+PASS guard/consumer agree on {'finished_at': True}
+PASS guard/consumer agree on {'finished_at': False}
+PASS guard/consumer agree on {'finished_at': 'soon'}
+PASS guard/consumer agree on {'finished_at': '-1'}
+PASS guard/consumer agree on {'finished_at': '0'}
+PASS guard/consumer agree on {'finished_at': 'inf'}
+PASS guard/consumer agree on {'finished_at': 'nan'}
+PASS guard/consumer agree on {'finished_at': '1e9'}
+PASS guard/consumer agree on {'finished_at': 1}
+PASS guard/consumer agree on {'finished_at': 946684799}
+PASS guard/consumer agree on {'finished_at': 1e+308}
+PASS guard/consumer agree on {'finished_at': ['2026-12-25']}
+PASS guard/consumer agree on {'finished_at': {'t': 1798210200}}
+PASS guard/consumer agree on {'finished_at': '1798210200000'}
+PASS guard/consumer agree on {'finished_at': '1960-01-01T00:00:00-05:00'}
+PASS guard/consumer agree on {'finished_at': '9999-12-31T00:00:00-05:00'}
+PASS guard/consumer agree on {'finished_at': 1798457924.9568758}
+PASS guard/consumer agree on {'finished_at': '2026-12-25T06:10:00-05:00'}
+PASS guard/consumer agree on {'finished_at': 1798210200}
+PASS guard/consumer agree on {'finished_at': '1798210200'}
+PASS guard/consumer agree on {'finished_at': 'soon', 'finished': '2026-12-25T06:10:00-05:00'}
+PASS guard/consumer agree on {'finished_at': True, 'finished': '2026-12-25T06:10:00-05:00'}
+PASS guard/consumer agree on {'finished_at': -1, 'finished': '2026-12-25T06:10:00-05:00'}
+PASS guard/consumer agree on {'finished_at': '2026-12-25T06:10:00-05:00', 'finished': 'soon'}
+PASS guard/consumer agree on {'finished_at': 0, 'finished': '2026-12-25T06:10:00-05:00'}
+PASS guard/consumer agree on {'finished': '2026-12-25T06:10:00-05:00'}
+PASS guard/consumer agree on {'closed_at': '2026-12-25T06:10:00-05:00'}
+PASS guard/consumer agree on {}
+PASS hand method_verdict, reviewed_by type='build' refused by name
+PASS hand method_verdict, reviewed_by type='research' refused by name
+PASS hand method_verdict, reviewed_by type='ops' refused by name
+PASS hand method_verdict, reviewed_by type='publish' refused by name
+PASS hand method_verdict, reviewed_by type='research+build' refused by name
+PASS hand method_verdict, reviewed_by type='review+build' refused by name
+PASS hand method_verdict, reviewed_by type='Review' refused by name
+PASS hand method_verdict, reviewed_by type=None refused by name
+PASS hand method_verdict, self as reviewer refused
+PASS already-given verdict from a non-review does not exempt
+PASS method_verdict finished_at=-1 refused
+PASS method_verdict finished_at=inf refused
+PASS method_verdict finished_at=nan refused
+PASS method_verdict finished_at=True refused
+PASS method_verdict finished_at='soon' refused
+PASS reviewed_by=123 refused by name
+PASS reviewed_by=['R'] refused by name
+PASS reviewed_by={'id': 'R'} refused by name
+FAILED 2

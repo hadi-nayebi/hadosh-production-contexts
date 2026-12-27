@@ -1,0 +1,14 @@
+cpulock: normal waited 31.0s
+PASS finished draft + idle slot wakes by name
+PASS parked final itself stays silent (no dead/stalled/slow for U2)
+PASS draft summary reports c03 296/296 finished
+PASS draft drawing + Blender live: reported running, no wake
+PASS half-drawn draft + idle slot + stale frames wakes
+PASS complete frames but film checks FAIL: not 'finished', named
+PASS garbage manifest refuses by name, never silent
+PASS wrong-type manifest fields refuse by name
+PASS no draft tree: silent, draft state none
+FAILURES none
+probe_rc=0
+silent | no new condition (0 still active); render U2 queued for final; Blender pid 16587: render Picture-03-GEN-c03.blend; draft u3/c03 running 13/296
+draft {'unit': 'u3', 'chunk': 'c03', 'frames_done': 13, 'frames_expected': 296, 'last_frame_t': 1798271177.6200678, 'checks_pass': True, 'state': 'running'}

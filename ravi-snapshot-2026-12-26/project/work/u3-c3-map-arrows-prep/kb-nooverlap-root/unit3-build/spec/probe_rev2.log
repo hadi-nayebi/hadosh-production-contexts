@@ -1,0 +1,9 @@
+pinned score: /home/hatch/workspace/projects/section-zero-blender/clean-music/units/u3-clean-bed.wav
+clean-music PLAN.md:72 'Do not take the bed from the Cut 16 film bed or the old score files.'
+FOUND.md:11 Units 3 and 4 scores have the shutter added; FOUND.md:60 u3-clean-part.wav = u3-score.wav with shutter removed
+old score mtime 1798021888.9607537 clean bed exists True
+entry points: ['ALLOWED_MISSING_FILES', 'AUTH_SOURCES', 'COUNTERPART', 'DECLARED_ABSENT', 'HERE', 'IDS', 'MANIFEST', 'MISSING', 'MUST_TODO', 'PATH_SOURCES', 'PINNED', 'PINS_FILE', 'PIN_REASONS', 'PRESET_FIELDS', 'PROOF_FILES', 'ROOTDIR', 'SOUND_RULES', 'SUPERSEDED', 'U2', 'audio_enumeration', 'audio_oracle', 'audio_problems', 'check', 'consumed_literals', 'consumer_plan', 'consumer_problems', 'copy', 'freeze_pins', 'get', 'glob', 'json', 'load', 'manifest_paths', 'mutants', 'os', 'provenance_problems', 'sys', 'todos']
+LIVE check problems: 0
+CORRECT clean bed refused by check: []
+spec also declares separate shutter strip: ['shutter'] -> old score + shutter strip = shutter twice
+RESULT: no hole

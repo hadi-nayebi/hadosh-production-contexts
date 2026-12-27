@@ -1,0 +1,14 @@
+honest arrow_children PASS Shimmer bead | speedboat | rim -> Vector | speedboat
+refused by name (wrong parent): arrows.arrow_children[0]: parent 'Vector | kayak' != built root 'Vector | speedboat' of arrow 'speedboat'
+refused by name (unknown arrow): arrows.arrow_children[0]: arrow 'nope' is not a planned arrow ['B023 EARLIER', 'B023 RECENT', 'canoe', 'carrac
+refused by name (duplicate child): arrows.arrow_children[1]: duplicate arrow child 'Shimmer bead | speedboat | rim'
+refused by name (pop-scale mpi): arrows.arrow_children[0]: mpi basis must be orthonormal with det > 0 (norms [1e-05, 1e-05, 1e-05], det 1e-15);
+refused by name (reflected mpi): arrows.arrow_children[0]: mpi basis must be orthonormal with det > 0 (norms [1.0, 1.0, 1.0], det -1); a pop-sc
+refused by name (NaN mpi): arrows.arrow_children[0]: mpi must be a finite 4x4 matrix, got [[nan, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0
+refused by name (missing reason): arrows.arrow_children[0]: reason must say why the prop belongs to the arrow
+refused by name (unknown key): arrows.arrow_children[0]: unknown key(s) ['extra'] (the layer builds or cross-checks ['arrow', 'mpi', 'object'
+refused by name (container not a list): arrows.arrow_children: must be a list, got 'bead'
+refused by name (empty object): arrows.arrow_children[0]: object must be a non-empty name, got ''
+scope c01 drops arrow child by name PASS
+scope c06 keeps arrow child PASS
+PROBE ALL PASS

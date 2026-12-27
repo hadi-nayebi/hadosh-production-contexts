@@ -1,0 +1,1224 @@
+{
+ "job": "U3-COMPARE",
+ "verdict": "FAIL",
+ "n_fails": 598,
+ "frames": [
+  1303,
+  2188
+ ],
+ "gen_sha256": "synthetic-c3-proof",
+ "ref_source_sha256": "a61a5be80de42cdcf7fe87afacce37402bce094fe0b8551ccb2f9c2fd44a3c7a",
+ "judged": {
+  "matrix": 674533,
+  "presence": 740696,
+  "colour": 680481,
+  "head_geometry": 2974,
+  "camera_px": 8236,
+  "finite": 1415008,
+  "removed": 2,
+  "boat_arrow": 2974
+ },
+ "camera_worst_px": 0.0,
+ "fails": [
+  [
+   1890,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419}"
+  ],
+  [
+   1891,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419}"
+  ],
+  [
+   1892,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.0012295683385143265}"
+  ],
+  [
+   1893,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.002026072644295679}"
+  ],
+  [
+   1894,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.003006758228792716}"
+  ],
+  [
+   1895,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.004152240597602481}"
+  ],
+  [
+   1896,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.005443130783614989}"
+  ],
+  [
+   1897,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.006860035289766021}"
+  ],
+  [
+   1898,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.008383576451803222}"
+  ],
+  [
+   1899,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.009994358221002506}"
+  ],
+  [
+   1900,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.011672991705223047}"
+  ],
+  [
+   1901,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.013400093585156385}"
+  ],
+  [
+   1902,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.015156299523328457}"
+  ],
+  [
+   1903,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.016922187898744525}"
+  ],
+  [
+   1904,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.018678348878857495}"
+  ],
+  [
+   1905,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.020405454865315233}"
+  ],
+  [
+   1906,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.022084112362182613}"
+  ],
+  [
+   1907,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.023694910446990583}"
+  ],
+  [
+   1908,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.025218438385282396}"
+  ],
+  [
+   1909,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.02663533724903079}"
+  ],
+  [
+   1910,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.027926209571778604}"
+  ],
+  [
+   1911,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.02907167097530136}"
+  ],
+  [
+   1912,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.030052384200634424}"
+  ],
+  [
+   1913,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.030848879107845537}"
+  ],
+  [
+   1914,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03144181230624836}"
+  ],
+  [
+   1915,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03181178614137342}"
+  ],
+  [
+   1916,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1917,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1918,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1919,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1920,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1921,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1922,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1923,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1924,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1925,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1926,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1927,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1928,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1929,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1930,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1931,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1932,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1933,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1934,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1935,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1936,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1937,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1938,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1939,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1940,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1941,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1942,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1943,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1944,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1945,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1946,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1947,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1948,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1949,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1950,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1951,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1952,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1953,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1954,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1955,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1956,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1957,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1958,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1959,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1960,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1961,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1962,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1963,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1964,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1965,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1966,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1967,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1968,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1969,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1970,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1971,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1972,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1973,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1974,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1975,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1976,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1977,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1978,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1979,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1980,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1981,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1982,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1983,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1984,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1985,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1986,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1987,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1988,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1989,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1990,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1991,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1992,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1993,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1994,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1995,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1996,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1997,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1998,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   1999,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2000,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2001,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2002,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2003,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2004,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2005,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2006,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2007,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2008,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2009,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2010,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2011,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2012,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2013,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2014,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2015,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2016,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2017,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2018,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2019,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2020,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2021,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2022,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2023,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2024,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2025,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2026,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2027,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2028,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2029,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2030,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2031,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2032,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2033,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2034,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2035,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2036,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2037,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2038,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2039,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2040,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2041,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2042,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2043,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2044,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2045,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2046,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2047,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2048,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2049,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2050,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2051,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2052,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2053,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2054,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2055,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2056,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2057,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2058,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2059,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2060,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2061,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2062,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2063,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2064,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2065,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2066,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2067,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2068,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2069,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2070,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2071,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2072,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2073,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2074,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2075,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2076,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2077,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2078,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2079,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2080,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2081,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2082,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2083,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2084,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2085,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2086,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2087,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2088,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ],
+  [
+   2089,
+   "Shaft | canoe",
+   "boat-shaft-geometry",
+   "boat shaft geometry {'tail_pos': 0.010648802413352419, 'drawn_fraction_vs_v6': 0.03193942345801656}"
+  ]
+ ]
+}

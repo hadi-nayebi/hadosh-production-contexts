@@ -1,0 +1,5 @@
+cpulock: normal waited 125.9s
+FAIL same chunk/manifest idle->live->idle wakes once :: wakes=['draft_finished:u3/c02@1798269960', 'draft_finished:u3/c02@1798269960']
+FAIL new manifest wakes again :: new=[]
+FAIL redrawn manifest also wakes only once :: new=['draft_finished:u3/c02@1798269960']
+FAILURES ['same chunk/manifest idle->live->idle wakes once', 'new manifest wakes again', 'redrawn manifest also wakes only once']

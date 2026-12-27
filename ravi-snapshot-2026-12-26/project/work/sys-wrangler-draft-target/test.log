@@ -1,0 +1,20 @@
+cpulock: normal waited 86.5s
+PASS grid counts c01/c02/c03 = 281/154/296
+PASS finished draft + idle slot wakes by name (02:36 known-bad)
+PASS parked final stays silent queued_for_final
+PASS summary finished 296/296
+PASS finished draft + Blender busy: no wake
+PASS drawing + live: running, no wake
+PASS drawing + idle but fresh frames: no wake yet
+PASS half-drawn + idle + stale wakes
+PASS complete + checks FAIL named, never finished
+PASS complete + no checks recorded named, never finished
+PASS garbage manifest refuses by name
+PASS wrongtype manifest refuses by name
+PASS mismatch manifest refuses by name
+PASS newest manifest wins (redraw c03 over finished c02)
+PASS no draft tree: silent, state none
+PASS missing draft root: state none, no crash
+FAILURES none
+test_rc=0
+probe_rc=0

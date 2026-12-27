@@ -1,0 +1,11 @@
+cpulock: normal waited 40.6s
+FAIL finished draft + idle slot wakes by name :: []
+PASS parked final itself stays silent (no dead/stalled/slow for U2)
+FAIL draft summary reports c03 296/296 finished :: None
+FAIL draft drawing + Blender live: reported running, no wake :: [] None
+FAIL half-drawn draft + idle slot + stale frames wakes :: []
+FAIL complete frames but film checks FAIL: not 'finished', named :: []
+FAIL garbage manifest refuses by name, never silent :: []
+FAIL wrong-type manifest fields refuse by name :: []
+FAIL no draft tree: silent, draft state none :: [] None
+FAILURES ['finished draft + idle slot wakes by name', 'draft summary reports c03 296/296 finished', 'draft drawing + Blender live: reported running, no wake', 'half-drawn draft + idle slot + stale frames wakes', "complete frames but film checks FAIL: not 'finished', named", 'garbage manifest refuses by name, never silent', 'wrong-type manifest fields refuse by name', 'no draft tree: silent, draft state none']

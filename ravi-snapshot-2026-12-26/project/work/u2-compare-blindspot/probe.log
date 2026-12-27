@@ -1,0 +1,36 @@
+cpulock: normal waited 770.4s
+== P0 honest (no plant)
+COMPARE PASS frames [1, 2748] compared 1161 object-frames 2195391 camera worst 0.0079 px mapped {'NON-RENDERING': 14, 'PACING-P1': 11, 'U2-CAM-RIG': 1, 'U2-DELETE-CLEAR': 424, 'U2-DELETE-LEFTOVER': 125, 'U2-DISSOLVE': 88, 'U2-FLIGHT-APEX': 52, 'U2-LABEL-SIZES': 44, 'U2-SET-LINK': 9} fails 0 -> /home/hatch/workspace/projects/section-zero-blender/work/u2-compare-blindspot/tree-NggT/p.json
+  planted 'B013 | Card galleon' EMPTY 739 745 0.05
+== P1 R2a repro: EMPTY card row only (children untouched)
+COMPARE PASS frames [1, 2748] compared 1161 object-frames 2195391 camera worst 0.0079 px mapped {'NON-RENDERING': 14, 'PACING-P1': 11, 'U2-CAM-RIG': 1, 'U2-DELETE-CLEAR': 424, 'U2-DELETE-LEFTOVER': 125, 'U2-DISSOLVE': 88, 'U2-FLIGHT-APEX': 52, 'U2-LABEL-SIZES': 44, 'U2-SET-LINK': 9} fails 0 -> /home/hatch/workspace/projects/section-zero-blender/work/u2-compare-blindspot/tree-NggT/p.json
+  planted 'B013 | Card galleon' EMPTY 739 745 0.05
+  planted 'Trade | galleon plaque' EMPTY 739 745 0.05
+  planted 'Clay | galleon.001' MESH 739 745 0.05
+  planted 'Face | galleon.001' MESH 739 745 0.05
+  planted 'Ink | galleon.001' FONT 739 745 0.05
+  planted 'Ivory glaze | galleon.001' MESH 739 745 0.05
+  planted 'Trade | print galleon' EMPTY 739 745 0.05
+  planted 'Sticker | galleon.001' EMPTY 739 745 0.05
+  planted 'Galleon | Cut board.001' MESH 739 745 0.05
+  planted 'Galleon | Ocean enamel and brass gunports.001' MESH 739 745 0.05
+  planted 'Galleon | Rigging and square sails.001' MESH 739 745 0.05
+== P2 realistic: card + whole subtree moved (what Blender would dump)
+COMPARE FAIL frames [1, 2748] compared 1161 object-frames 2195391 camera worst 0.0079 px mapped {'NON-RENDERING': 14, 'PACING-P1': 11, 'U2-CAM-RIG': 1, 'U2-DELETE-CLEAR': 424, 'U2-DELETE-LEFTOVER': 125, 'U2-DISSOLVE': 88, 'U2-FLIGHT-APEX': 52, 'U2-LABEL-SIZES': 44, 'U2-SET-LINK': 9} fails 7 -> /home/hatch/workspace/projects/section-zero-blender/work/u2-compare-blindspot/tree-NggT/p.json
+ FAIL {'kind': 'matrix', 'key': 'Clay | galleon.001', 'frames': [739, 745], 'detail': 'max 0.05 u vs rigid flight model', 'why': 'UNMAPPED'}
+ FAIL {'kind': 'matrix', 'key': 'Face | galleon.001', 'frames': [739, 745], 'detail': 'max 0.05 u vs rigid flight model', 'why': 'UNMAPPED'}
+ FAIL {'kind': 'matrix', 'key': 'Galleon | Cut board.001', 'frames': [739, 745], 'detail': 'max 0.05 u vs rigid flight model', 'why': 'UNMAPPED'}
+ FAIL {'kind': 'matrix', 'key': 'Galleon | Ocean enamel and brass gunports.001', 'frames': [739, 745], 'detail': 'max 0.05 u vs rigid flight model', 'why': 'UNMAPPED'}
+ FAIL {'kind': 'matrix', 'key': 'Galleon | Rigging and square sails.001', 'frames': [739, 745], 'detail': 'max 0.05 u vs rigid flight model', 'why': 'UNMAPPED'}
+  planted 'Clay | galleon.001' MESH 739 745 0.05
+== P3 one rendered MESH child only
+COMPARE FAIL frames [1, 2748] compared 1161 object-frames 2195391 camera worst 0.0079 px mapped {'NON-RENDERING': 14, 'PACING-P1': 11, 'U2-CAM-RIG': 1, 'U2-DELETE-CLEAR': 424, 'U2-DELETE-LEFTOVER': 125, 'U2-DISSOLVE': 88, 'U2-FLIGHT-APEX': 52, 'U2-LABEL-SIZES': 44, 'U2-SET-LINK': 9} fails 1 -> /home/hatch/workspace/projects/section-zero-blender/work/u2-compare-blindspot/tree-NggT/p.json
+ FAIL {'kind': 'matrix', 'key': 'Clay | galleon.001', 'frames': [739, 745], 'detail': 'max 0.05 u vs rigid flight model', 'why': 'UNMAPPED'}
+  planted 'Ink | galleon.001' FONT 739 745 0.05
+== P4 one rendered FONT child only
+COMPARE FAIL frames [1, 2748] compared 1161 object-frames 2195391 camera worst 0.0079 px mapped {'NON-RENDERING': 14, 'PACING-P1': 11, 'U2-CAM-RIG': 1, 'U2-DELETE-CLEAR': 424, 'U2-DELETE-LEFTOVER': 125, 'U2-DISSOLVE': 88, 'U2-FLIGHT-APEX': 52, 'U2-LABEL-SIZES': 44, 'U2-SET-LINK': 9} fails 1 -> /home/hatch/workspace/projects/section-zero-blender/work/u2-compare-blindspot/tree-NggT/p.json
+ FAIL {'kind': 'label matrix', 'key': 'Ink | galleon.001', 'frames': [739, 745], 'detail': 'GEN != FIX1 basis x declared factor 0.795464 + flight-root delta in span (max 0.05 u)', 'why': 'UNMAPPED'}
+  planted 'Clay | galleon.001' MESH 739 739 0.001
+== P5 sensitivity: 1 mm one frame on MESH child
+COMPARE FAIL frames [1, 2748] compared 1161 object-frames 2195391 camera worst 0.0079 px mapped {'NON-RENDERING': 14, 'PACING-P1': 11, 'U2-CAM-RIG': 1, 'U2-DELETE-CLEAR': 424, 'U2-DELETE-LEFTOVER': 125, 'U2-DISSOLVE': 88, 'U2-FLIGHT-APEX': 52, 'U2-LABEL-SIZES': 44, 'U2-SET-LINK': 9} fails 1 -> /home/hatch/workspace/projects/section-zero-blender/work/u2-compare-blindspot/tree-NggT/p.json
+ FAIL {'kind': 'matrix', 'key': 'Clay | galleon.001', 'frames': [739, 739], 'detail': 'max 0.001 u vs rigid flight model', 'why': 'UNMAPPED'}
