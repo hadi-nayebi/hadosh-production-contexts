@@ -1,24 +1,316 @@
 {
- "frames_logged": 849,
+ "frames_logged": 721,
  "measured_samples": 341,
  "failed_frames": [],
- "stillness": {
-  "runs_below_1pct_over_2s": [],
-  "runs_below_3pct_over_2s": [
+ "grid_stillness": {
+  "near_still_runs_over_1s": [],
+  "mostly_unchanged_runs_over_1s": [],
+  "fail_runs_over_2s": [],
+  "longest_near": 0.3,
+  "longest_mostly": 0.7,
+  "min_cells": 1,
+  "mean_cells": 13.8,
+  "jumps": [
    [
-    16.0,
-    25.8
+    74.87,
+    12.0,
+    4.5,
+    88
    ],
    [
-    33.2,
-    35.5
+    74.97,
+    19.7,
+    4.4,
+    90
+   ],
+   [
+    75.07,
+    24.2,
+    4.3,
+    89
+   ],
+   [
+    75.17,
+    20.9,
+    4.3,
+    88
+   ],
+   [
+    75.27,
+    15.5,
+    4.3,
+    87
+   ],
+   [
+    92.57,
+    37.0,
+    13.5,
+    42
+   ],
+   [
+    123.07,
+    25.6,
+    3.9,
+    37
+   ],
+   [
+    123.17,
+    22.9,
+    3.3,
+    31
    ]
   ],
+  "per_line": [
+   {
+    "line": 1,
+    "mean_whole_pct": 46.1,
+    "min_cells": 16,
+    "mean_cells": 16.0
+   },
+   {
+    "line": 2,
+    "mean_whole_pct": 30.5,
+    "min_cells": 15,
+    "mean_cells": 15.9
+   },
+   {
+    "line": 3,
+    "mean_whole_pct": 14.2,
+    "min_cells": 13,
+    "mean_cells": 14.1
+   },
+   {
+    "line": 4,
+    "mean_whole_pct": 34.3,
+    "min_cells": 13,
+    "mean_cells": 15.1
+   },
+   {
+    "line": 5,
+    "mean_whole_pct": 16.5,
+    "min_cells": 1,
+    "mean_cells": 8.3
+   },
+   {
+    "line": 6,
+    "mean_whole_pct": 31.6,
+    "min_cells": 14,
+    "mean_cells": 15.9
+   },
+   {
+    "line": 7,
+    "mean_whole_pct": 25.3,
+    "min_cells": 11,
+    "mean_cells": 14.5
+   },
+   {
+    "line": 8,
+    "mean_whole_pct": 34.0,
+    "min_cells": 13,
+    "mean_cells": 15.2
+   },
+   {
+    "line": 9,
+    "mean_whole_pct": 14.6,
+    "min_cells": 12,
+    "mean_cells": 13.9
+   },
+   {
+    "line": 10,
+    "mean_whole_pct": 32.0,
+    "min_cells": 10,
+    "mean_cells": 15.6
+   },
+   {
+    "line": 11,
+    "mean_whole_pct": 55.1,
+    "min_cells": 14,
+    "mean_cells": 15.8
+   },
+   {
+    "line": 12,
+    "mean_whole_pct": 24.0,
+    "min_cells": 15,
+    "mean_cells": 15.5
+   },
+   {
+    "line": 13,
+    "mean_whole_pct": 39.4,
+    "min_cells": 15,
+    "mean_cells": 15.8
+   },
+   {
+    "line": 14,
+    "mean_whole_pct": 14.0,
+    "min_cells": 8,
+    "mean_cells": 8.5
+   },
+   {
+    "line": 15,
+    "mean_whole_pct": 15.1,
+    "min_cells": 7,
+    "mean_cells": 7.8
+   },
+   {
+    "line": 16,
+    "mean_whole_pct": 15.9,
+    "min_cells": 7,
+    "mean_cells": 8.0
+   },
+   {
+    "line": 17,
+    "mean_whole_pct": 9.7,
+    "min_cells": 6,
+    "mean_cells": 7.7
+   },
+   {
+    "line": 18,
+    "mean_whole_pct": 11.4,
+    "min_cells": 6,
+    "mean_cells": 12.9
+   },
+   {
+    "line": 19,
+    "mean_whole_pct": 37.5,
+    "min_cells": 13,
+    "mean_cells": 15.9
+   },
+   {
+    "line": 20,
+    "mean_whole_pct": 45.5,
+    "min_cells": 16,
+    "mean_cells": 16.0
+   },
+   {
+    "line": 21,
+    "mean_whole_pct": 32.5,
+    "min_cells": 16,
+    "mean_cells": 16.0
+   },
+   {
+    "line": 22,
+    "mean_whole_pct": 48.5,
+    "min_cells": 15,
+    "mean_cells": 15.8
+   },
+   {
+    "line": 23,
+    "mean_whole_pct": 31.8,
+    "min_cells": 9,
+    "mean_cells": 15.0
+   },
+   {
+    "line": 24,
+    "mean_whole_pct": 19.3,
+    "min_cells": 11,
+    "mean_cells": 13.2
+   },
+   {
+    "line": 25,
+    "mean_whole_pct": 45.9,
+    "min_cells": 9,
+    "mean_cells": 14.1
+   },
+   {
+    "line": 26,
+    "mean_whole_pct": 22.5,
+    "min_cells": 13,
+    "mean_cells": 15.0
+   },
+   {
+    "line": 27,
+    "mean_whole_pct": 55.7,
+    "min_cells": 13,
+    "mean_cells": 15.5
+   },
+   {
+    "line": 28,
+    "mean_whole_pct": 41.7,
+    "min_cells": 6,
+    "mean_cells": 14.3
+   },
+   {
+    "line": 29,
+    "mean_whole_pct": 35.2,
+    "min_cells": 6,
+    "mean_cells": 13.7
+   },
+   {
+    "line": 30,
+    "mean_whole_pct": 8.2,
+    "min_cells": 8,
+    "mean_cells": 10.2
+   },
+   {
+    "line": 31,
+    "mean_whole_pct": 7.9,
+    "min_cells": 6,
+    "mean_cells": 8.1
+   },
+   {
+    "line": 32,
+    "mean_whole_pct": 13.4,
+    "min_cells": 11,
+    "mean_cells": 11.6
+   },
+   {
+    "line": 33,
+    "mean_whole_pct": 32.3,
+    "min_cells": 10,
+    "mean_cells": 14.1
+   },
+   {
+    "line": 34,
+    "mean_whole_pct": 40.9,
+    "min_cells": 11,
+    "mean_cells": 14.8
+   },
+   {
+    "line": 35,
+    "mean_whole_pct": 37.0,
+    "min_cells": 16,
+    "mean_cells": 16.0
+   },
+   {
+    "line": 36,
+    "mean_whole_pct": 18.9,
+    "min_cells": 7,
+    "mean_cells": 13.0
+   },
+   {
+    "line": 37,
+    "mean_whole_pct": 48.5,
+    "min_cells": 12,
+    "mean_cells": 15.6
+   },
+   {
+    "line": 38,
+    "mean_whole_pct": 11.1,
+    "min_cells": 7,
+    "mean_cells": 12.3
+   },
+   {
+    "line": 39,
+    "mean_whole_pct": 13.5,
+    "min_cells": 6,
+    "mean_cells": 13.2
+   },
+   {
+    "line": 40,
+    "mean_whole_pct": 35.6,
+    "min_cells": 11,
+    "mean_cells": 15.0
+   }
+  ]
+ },
+ "stillness": {
+  "runs_below_1pct_over_2s": [],
+  "runs_below_3pct_over_2s": [],
   "stillest_2s_window": [
-   16.6,
-   0.68
+   134.2,
+   3.32
   ],
-  "median_share_pct": 11.35
+  "median_share_pct": 18.72
  },
  "lines": [
   {
@@ -176,10 +468,8 @@
    "line": 22,
    "start": 61.38,
    "end": 67.01,
-   "own_share": 0.954,
-   "others": [
-    "L21"
-   ]
+   "own_share": 1.0,
+   "others": []
   },
   {
    "line": 23,
@@ -314,60 +604,60 @@
   "cup_ok": true,
   "title_first_em63": [
    90.7,
-   63.6
+   64.6
   ],
-  "title_em63_crossing": 90.671,
+  "title_em63_crossing": 90.62,
   "title_rule": "em >= 63 while \"Need\" is spoken (90.53-90.69; plan B4: from 90.65)",
   "title_ok": true,
   "title_em_after_9053": [
    [
     90.4,
-    53.4
+    54.7
    ],
    [
     90.5,
-    58.0
+    59.3
    ],
    [
     90.6,
-    61.5
+    62.6
    ],
    [
     90.7,
-    63.6
+    64.6
    ],
    [
     90.8,
-    64.6
+    65.5
    ],
    [
     90.9,
-    64.9
+    65.7
    ],
    [
     91.0,
-    64.9
+    65.8
    ],
    [
     91.1,
-    64.3
+    65.8
    ],
    [
     91.2,
-    64.4
+    65.9
    ],
    [
     91.3,
-    64.4
+    65.9
    ],
    [
     91.5,
-    64.6
+    66.1
    ]
   ],
   "river_first": [
    139.7,
-   92.5
+   111.1
   ],
   "river_rule": "lifts on \"turn\" 139.66",
   "river_min_em": 89.3
@@ -387,9 +677,9 @@
   },
   "strip (recognition)": {
    "n": 41,
-   "min": 64.7,
-   "at": 35.0,
-   "max": 161.1
+   "min": 64.8,
+   "at": 25.5,
+   "max": 166.2
   },
   "her answer": {
    "n": 3,
@@ -400,38 +690,38 @@
   "room 2 answer": {
    "n": 3,
    "min": 68.5,
-   "at": 47.0,
+   "at": 46.5,
    "max": 68.5
   },
   "room 3 summary": {
    "n": 3,
    "min": 68.5,
-   "at": 48.5,
+   "at": 49.5,
    "max": 68.5
+  },
+  "Spanish (recognition)": {
+   "n": 2,
+   "min": 65.6,
+   "at": 49.5,
+   "max": 65.6
   },
   "room 4 English": {
    "n": 2,
    "min": 68.5,
-   "at": 52.5,
+   "at": 52.0,
    "max": 68.5
   },
   "paper title": {
    "n": 21,
-   "min": 4.9,
+   "min": 4.7,
    "at": 88.5,
-   "max": 64.9
-  },
-  "board: next-word sentence": {
-   "n": 41,
-   "min": 14.5,
-   "at": 117.0,
-   "max": 68.3
+   "max": 66.4
   },
   "board: German (recognition)": {
    "n": 44,
    "min": 14.6,
    "at": 117.0,
-   "max": 69.7
+   "max": 70.0
   },
   "board: French (recognition)": {
    "n": 46,
@@ -439,11 +729,17 @@
    "at": 117.0,
    "max": 68.8
   },
+  "board: next-word sentence": {
+   "n": 40,
+   "min": 14.5,
+   "at": 117.0,
+   "max": 68.3
+  },
   "board: English (recognition)": {
    "n": 34,
    "min": 14.6,
    "at": 117.0,
-   "max": 70.4
+   "max": 70.6
   },
   "board: \"cup\"": {
    "n": 27,
@@ -452,7 +748,7 @@
    "max": 68.3
   },
   "board: callout sentence": {
-   "n": 33,
+   "n": 23,
    "min": 14.6,
    "at": 117.0,
    "max": 69.3
@@ -465,15 +761,15 @@
   },
   "message": {
    "n": 9,
-   "min": 74.2,
+   "min": 105.6,
    "at": 137.5,
-   "max": 92.6
+   "max": 111.1
   },
   "river": {
    "n": 21,
    "min": 89.3,
-   "at": 143.5,
-   "max": 92.5
+   "at": 144.5,
+   "max": 111.1
   }
  },
  "contrast": {
@@ -483,17 +779,29 @@
    "at": 7.0,
    "median": 5.39
   },
+  "hamburger at rest": {
+   "n": 2,
+   "min": 5.11,
+   "at": 8.0,
+   "median": 5.11
+  },
+  "strip (recognition)": {
+   "n": 41,
+   "min": 1.39,
+   "at": 18.5,
+   "median": 8.83
+  },
   "her answer": {
    "n": 3,
    "min": 5.63,
    "at": 44.5,
-   "median": 5.64
+   "median": 5.63
   },
   "room 2 answer": {
    "n": 3,
-   "min": 5.64,
-   "at": 48.0,
-   "median": 5.64
+   "min": 5.62,
+   "at": 46.5,
+   "median": 5.63
   },
   "room 3 summary": {
    "n": 3,
@@ -501,41 +809,77 @@
    "at": 49.5,
    "median": 5.64
   },
+  "Spanish (recognition)": {
+   "n": 2,
+   "min": 8.1,
+   "at": 49.5,
+   "median": 8.11
+  },
   "room 4 English": {
    "n": 2,
-   "min": 5.63,
-   "at": 53.0,
-   "median": 5.64
+   "min": 5.62,
+   "at": 52.0,
+   "median": 5.63
   },
   "paper title": {
    "n": 10,
-   "min": 14.67,
-   "at": 90.8,
-   "median": 14.67
+   "min": 14.83,
+   "at": 92.0,
+   "median": 14.83
+  },
+  "board: German (recognition)": {
+   "n": 35,
+   "min": 11.58,
+   "at": 99.7,
+   "median": 11.6
+  },
+  "board: French (recognition)": {
+   "n": 36,
+   "min": 11.54,
+   "at": 97.5,
+   "median": 11.59
+  },
+  "board: next-word sentence": {
+   "n": 32,
+   "min": 11.56,
+   "at": 104.5,
+   "median": 11.6
+  },
+  "board: English (recognition)": {
+   "n": 29,
+   "min": 11.5,
+   "at": 103.0,
+   "median": 11.56
   },
   "board: \"cup\"": {
    "n": 18,
-   "min": 11.3,
-   "at": 105.0,
-   "median": 11.4
+   "min": 6.56,
+   "at": 104.0,
+   "median": 7.29
+  },
+  "board: callout sentence": {
+   "n": 13,
+   "min": 5.63,
+   "at": 108.0,
+   "median": 5.69
   },
   "board: callout \"cup\"": {
    "n": 5,
-   "min": 7.58,
-   "at": 110.0,
-   "median": 7.75
+   "min": 7.36,
+   "at": 110.5,
+   "median": 8.12
   },
   "message": {
    "n": 9,
    "min": 5.73,
-   "at": 139.3,
+   "at": 137.5,
    "median": 5.74
   },
   "river": {
    "n": 21,
-   "min": 4.08,
-   "at": 139.9,
-   "median": 5.05
+   "min": 4.69,
+   "at": 141.0,
+   "median": 5.24
   }
  }
 }

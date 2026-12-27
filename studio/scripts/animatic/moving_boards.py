@@ -1,4 +1,4 @@
-"""Moving boards for the Quadrillion animatic v2 (shot plan revision 5).
+"""Moving boards for the Quadrillion animatic v3 (shot plan revision 6).
 
 Every film time t on the 10 fps grid is drawn by timeline.world_at(t), the one world in time
 that every board is a still of, through the plan's camera at t (campath.cam_at). So the camera
@@ -28,38 +28,51 @@ FPS = 30
 LEAD = 0.20          # a line's picture arrives this far before its first word (at most half the gap)
 
 # board changes inside a line, on the plan's events (film clock)
-SWITCH_AT = {
+SWITCH_AT = {          # revision 6
     'L01b': 2.30,     # near me? rises beside hamburger
     'L03a': 7.28,     # the line rests and splits on "word"
     'L03b': 8.07,     # "hamburger" cracks on "piece"
-    'L05a': 12.65,    # the shrink starts after line 4
-    'L05c': 13.55,    # the 2024 film stands alone
+    'L05a': 12.50,    # the sink starts after line 4
+    'L05d': 13.00,    # the top passes eye level
+    'L05c': 13.70,    # the 2024 film, a bright sheet
     'L05b': 14.21,    # it swells on "grew"
+    'L07': 22.50,     # the truck brings the headline and the forum post
+    'L08c': 25.30,    # the glint crosses centre on "tenth"
     'L08b': 25.90,    # the band of light starts to climb
     'L09b': 28.11,    # the copy lifts on "again"
     'L10b': 33.23,    # row 10 complete
     'L14a': 42.70,    # her answer's beads leave the base
     'L14b': 44.20,    # her answer readable
     'L15': 45.58, 'L16': 47.15, 'L17a': 49.36,
-    'L17b': 51.95,    # the English forms 0.1 s after line 17
-    'L19b': 55.00,    # the threads land on the ringing roofs
+    'L17c': 50.93,    # his beads on "are read"
+    'L17b': 51.45,    # the English forms inside "another"
+    'L19b': 55.00,
     'L22a': 61.64,    # "the electron stream"
     'L22b': 63.70,
-    'L22c': 64.67,    # "the token stream"
+    'L22c': 64.51,    # "the token stream"
     'L23b': 70.05,    # above the deck top
     'L25b': 75.85,    # "multiplied"
     'L25d': 79.36,    # "cognitive"
-    'L25c': 81.60,
+    'L25c': 81.00,
+    'L25e': 82.79,    # "cognitive power"
     'L26a': 83.61,    # the rewind starts after "power"
-    'L26': 84.61,     # the film clears
-    'L26b': 85.00,    # the one thread left
-    'L29c': 94.06,    # the dictionaries in the frame centre
+    'L26c': 84.00,
+    'L26': 84.75,     # the film clears
+    'L26b': 85.20,    # the one thread left
+    'L29a': 93.00,
+    'L29c': 94.30,
     'L29b': 95.40,    # the board enters on "language"
     'L30b': 99.13,    # "cup" on "next word"
+    'L31c': 103.95,   # the stacks on "a new architecture"
+    'L31': 104.79,    # the glint on "around attention"
     'L33b': 113.50,   # into the reveal
-    'L34b': 117.80,
+    'L34c': 117.90,
+    'L34b': 119.00,
+    'L35b': 122.80,   # the sheet spreads east
     'L36b': 125.30,   # the swell
-    'L40b': 141.00,
+    'L38': 135.77,    # "live through it"
+    'L40c': 140.80,
+    'L40b': 142.20,
 }
 
 
@@ -155,12 +168,13 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     step = FPS//a.fps
     J = [(fr, fr/FPS) for fr in range(0, FILM_FRAMES, step) if a.t0 <= fr/FPS < a.t1]
+    if not a.redo:      # share out only the frames still to draw, so a resumed run stays balanced
+        J = [(fr, t) for (fr, t) in J if not os.path.exists(os.path.join(OUT, f'f_{fr:05d}.jpg'))]
     J = J[a.part::a.of]
     log, T = [], time.time()
+    jl = open(os.path.join(OUT, f'log_part{a.part}_of{a.of}_{int(T)}.jsonl'), 'a')   # one row per frame, kept if cut off
     for k, (fr, t) in enumerate(J):
         path = os.path.join(OUT, f'f_{fr:05d}.jpg')
-        if os.path.exists(path) and not a.redo:
-            continue
         near, bid = near_for(t, S)
         t0 = time.time()
         try:
@@ -171,6 +185,8 @@ def main():
             print(f'FAIL t={t:.2f}: {ex!r}', flush=True)
         log.append(dict(frame=fr, t=round(t, 3), board=bid, sec=round(time.time()-t0, 2), ok=ok, measures=ms,
                         notes=[n for n in nt if 'rain threads' in n]))
+        jl.write(json.dumps(log[-1])+'\n')
+        jl.flush()
         print(f'[{a.part}] {k+1}/{len(J)} f{fr} t={t:.2f} {bid} {time.time()-t0:.1f}s', flush=True)
     with open(os.path.join(OUT, f'log_part{a.part}_of{a.of}_{int(T)}.json'), 'w') as fh:
         json.dump(log, fh, indent=0)

@@ -1,0 +1,326 @@
+00:06.667  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).
+EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).
+EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).
+00:13.141  render           | Saved: '/home/claude/q4/wt/studio/02-boards/key/K01.jpg'
+K01: build 4.7 s, render 6.5 s, 17044 strokes
+    hero line: em 89.3 px, width 469 px at 8.0 m
+00:20.189  render           | Saved: '/home/claude/q4/wt/studio/02-boards/key/K02.jpg'
+K02: build 2.6 s, render 4.4 s, 1296 strokes
+00:27.120  render           | Saved: '/home/claude/q4/wt/studio/02-boards/key/K03.jpg'
+K03: build 2.1 s, render 4.9 s, 11050 strokes
+00:35.574  render           | Saved: '/home/claude/q4/wt/studio/02-boards/key/K04.jpg'
+K04: build 2.7 s, render 5.7 s, 11536 strokes
+    strip (recognition): em 67.1 px, width 437 px at 1144.8 m
+00:46.052  render           | Saved: '/home/claude/q4/wt/studio/02-boards/key/K05.jpg'
+K05: build 4.9 s, render 5.6 s, 14031 strokes
+    rain threads drawn: 25 (brightness 1.00)
+00:52.054  render           | Saved: '/home/claude/q4/wt/studio/02-boards/key/K06.jpg'
+K06: build 1.1 s, render 4.9 s, 2887 strokes
+    her answer: em 68.5 px, width 371 px at 13.4 m
+01:02.019  render           | Saved: '/home/claude/q4/wt/studio/02-boards/key/K07.jpg'
+K07: build 4.7 s, render 5.3 s, 19325 strokes
+    rain threads drawn: 289 (brightness 1.00)
+01:13.060  render           | Saved: '/home/claude/q4/wt/studio/02-boards/key/K08.jpg'
+K08: build 5.6 s, render 5.5 s, 19706 strokes
+    rain threads drawn: 453 (brightness 0.25)
+01:18.197  render           | Saved: '/home/claude/q4/wt/studio/02-boards/key/K09.jpg'
+K09: build 1.2 s, render 3.9 s, 21627 strokes
+01:22.912  render           | Saved: '/home/claude/q4/wt/studio/02-boards/key/K10.jpg'
+K10: build 0.3 s, render 4.4 s, 460 strokes
+    paper title: em 65.8 px, width 1037 px at 0.5 m
+    paper title: font line height 7.01 mm (spacing 7.0 mm in the NIPS style); width 67.4 mm
+01:27.508  render           | Saved: '/home/claude/q4/wt/studio/02-boards/key/K11.jpg'
+K11: build 0.3 s, render 4.3 s, 546 strokes
+    board: callout sentence: em 69.3 px, width 109 px at 5.5 m
+    board: callout "cup": em 69.3 px, width 114 px at 5.5 m
+    paper title: font line height 7.01 mm (spacing 7.0 mm in the NIPS style); width 67.4 mm
+01:34.446  render           | Saved: '/home/claude/q4/wt/studio/02-boards/key/K12.jpg'
+K12: build 2.4 s, render 4.6 s, 10956 strokes
+    rain threads drawn: 0 (brightness 1.00)
+01:46.454  render           | Saved: '/home/claude/q4/wt/studio/02-boards/key/K13.jpg'
+K13: build 6.1 s, render 5.9 s, 23144 strokes
+    river: em 89.7 px, width 207 px at 43.6 m
+    rain threads drawn: 502 (brightness 1.00)
+01:57.555  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L01.jpg'
+L01: build 5.2 s, render 5.9 s, 16841 strokes
+    hero line: em 90.1 px, width 473 px at 8.6 m
+02:08.321  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L01b.jpg'
+L01b: build 5.2 s, render 5.5 s, 16917 strokes
+    hero line: em 89.5 px, width 471 px at 10.4 m
+02:19.107  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L02.jpg'
+L02: build 5.3 s, render 5.5 s, 15129 strokes
+    hero line: em 87.7 px, width 876 px at 73.1 m
+02:25.976  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L03a.jpg'
+L03a: build 2.7 s, render 4.1 s, 1273 strokes
+    hamburger at rest: em 65.2 px, width 400 px at 306.6 m
+02:32.779  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L03b.jpg'
+L03b: build 2.7 s, render 4.1 s, 1325 strokes
+02:43.314  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L04.jpg'
+L04: build 5.1 s, render 5.4 s, 18042 strokes
+02:50.434  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L05a.jpg'
+L05a: build 2.5 s, render 4.6 s, 11120 strokes
+02:55.584  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L05d.jpg'
+L05d: build 2.5 s, render 2.6 s, 10983 strokes
+03:02.101  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L05c.jpg'
+L05c: build 2.9 s, render 3.6 s, 12680 strokes
+03:08.186  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L05b.jpg'
+L05b: build 2.5 s, render 3.5 s, 11006 strokes
+03:14.941  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L06.jpg'
+L06: build 2.9 s, render 3.9 s, 12096 strokes
+    strip (recognition): em 65.8 px, width 437 px at 1146.1 m
+03:20.864  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L07b.jpg'
+L07b: build 3.0 s, render 2.9 s, 12082 strokes
+    strip (recognition): em 66.3 px, width 333 px at 1149.5 m
+03:26.869  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L07.jpg'
+L07: build 3.1 s, render 2.9 s, 11673 strokes
+    strip (recognition): em 65.9 px, width 279 px at 1154.9 m
+03:32.885  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L08.jpg'
+L08: build 3.2 s, render 2.9 s, 11110 strokes
+    strip (recognition): em 65.3 px, width 278 px at 1160.8 m
+03:38.954  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L08c.jpg'
+L08c: build 3.2 s, render 2.9 s, 11134 strokes
+    strip (recognition): em 64.8 px, width 277 px at 1163.0 m
+03:45.188  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L08b.jpg'
+L08b: build 3.3 s, render 3.0 s, 10712 strokes
+    strip (recognition): em 67.3 px, width 284 px at 1135.3 m
+03:51.230  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L09.jpg'
+L09: build 3.2 s, render 2.8 s, 10535 strokes
+    strip (recognition): em 67.9 px, width 112 px at 1131.2 m
+03:57.382  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L09b.jpg'
+L09b: build 3.3 s, render 2.9 s, 10673 strokes
+    strip (recognition): em 67.8 px, width 112 px at 1132.7 m
+04:04.105  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L10a.jpg'
+L10a: build 3.5 s, render 3.2 s, 11190 strokes
+    strip (recognition): em 67.5 px, width 135 px at 1138.1 m
+04:11.786  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L10b.jpg'
+L10b: build 3.6 s, render 4.1 s, 11504 strokes
+    strip (recognition): em 67.0 px, width 436 px at 1147.1 m
+04:18.541  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L11.jpg'
+L11: build 3.1 s, render 3.7 s, 9760 strokes
+    strip (recognition): em 144.0 px, width 921 px at 573.4 m
+04:28.601  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L12.jpg'
+L12: build 6.9 s, render 3.1 s, 12218 strokes
+    rain threads drawn: 30 (brightness 1.00)
+04:39.004  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L13.jpg'
+L13: build 7.4 s, render 3.0 s, 13996 strokes
+    rain threads drawn: 25 (brightness 1.00)
+04:43.563  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L14a.jpg'
+L14a: build 1.7 s, render 2.8 s, 2924 strokes
+04:48.073  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L14b.jpg'
+L14b: build 1.7 s, render 2.8 s, 2897 strokes
+    her answer: em 68.5 px, width 371 px at 13.4 m
+04:52.539  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L15.jpg'
+L15: build 1.7 s, render 2.7 s, 2902 strokes
+    room 2 answer: em 68.5 px, width 431 px at 13.4 m
+04:57.112  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L16.jpg'
+L16: build 1.8 s, render 2.8 s, 3013 strokes
+    room 2 answer: em 68.5 px, width 431 px at 13.4 m
+05:01.747  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L17a.jpg'
+L17a: build 1.9 s, render 2.8 s, 2941 strokes
+    room 3 summary: em 68.5 px, width 491 px at 13.4 m
+    Spanish (recognition): em 65.6 px, width 481 px at 13.4 m
+05:06.347  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L17c.jpg'
+L17c: build 1.8 s, render 2.8 s, 2811 strokes
+05:11.027  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L17b.jpg'
+L17b: build 1.9 s, render 2.8 s, 2807 strokes
+    room 4 English: em 68.5 px, width 237 px at 13.4 m
+05:20.846  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L18.jpg'
+L18: build 6.5 s, render 3.4 s, 13250 strokes
+    rain threads drawn: 24 (brightness 1.00)
+05:30.841  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L19.jpg'
+L19: build 6.9 s, render 3.1 s, 13931 strokes
+    rain threads drawn: 58 (brightness 1.00)
+05:40.836  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L19b.jpg'
+L19b: build 6.9 s, render 3.1 s, 14737 strokes
+    rain threads drawn: 120 (brightness 1.00)
+05:50.616  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L20.jpg'
+L20: build 6.7 s, render 3.1 s, 17456 strokes
+    rain threads drawn: 321 (brightness 1.00)
+06:00.536  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L21.jpg'
+L21: build 6.8 s, render 3.1 s, 19417 strokes
+    rain threads drawn: 265 (brightness 1.00)
+06:10.875  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L22d.jpg'
+L22d: build 7.1 s, render 3.3 s, 21383 strokes
+    rain threads drawn: 267 (brightness 0.62)
+06:24.683  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L22a.jpg'
+L22a: build 10.6 s, render 3.2 s, 21077 strokes
+    rain threads drawn: 353 (brightness 0.25)
+06:36.486  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L22b.jpg'
+L22b: build 8.4 s, render 3.4 s, 19647 strokes
+    rain threads drawn: 453 (brightness 0.25)
+06:48.258  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L22c.jpg'
+L22c: build 8.4 s, render 3.3 s, 18753 strokes
+    rain threads drawn: 498 (brightness 1.00)
+06:56.312  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L23a.jpg'
+L23a: build 5.0 s, render 3.0 s, 16242 strokes
+    rain threads drawn: 445 (brightness 1.00)
+07:03.428  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L23b.jpg'
+L23b: build 4.4 s, render 2.7 s, 23351 strokes
+    rain threads drawn: 0 (brightness 1.00)
+07:08.853  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L24.jpg'
+L24: build 2.9 s, render 2.6 s, 20567 strokes
+    rain threads drawn: 0 (brightness 1.00)
+07:11.995  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L25a.jpg'
+L25a: build 0.6 s, render 2.5 s, 1228 strokes
+07:15.885  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L25b.jpg'
+L25b: build 1.5 s, render 2.4 s, 19824 strokes
+07:20.074  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L25d.jpg'
+L25d: build 1.7 s, render 2.4 s, 22071 strokes
+07:27.892  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L25c.jpg'
+L25c: build 4.9 s, render 3.0 s, 18436 strokes
+    rain threads drawn: 244 (brightness 1.00)
+07:37.184  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L25e.jpg'
+L25e: build 6.3 s, render 3.0 s, 12613 strokes
+    rain threads drawn: 317 (brightness 1.00)
+07:44.586  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L26a.jpg'
+L26a: build 4.7 s, render 2.7 s, 7773 strokes
+    rain threads drawn: 260 (brightness 1.00)
+07:51.642  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L26c.jpg'
+L26c: build 4.5 s, render 2.6 s, 5093 strokes
+    rain threads drawn: 45 (brightness 1.00)
+07:57.697  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L26.jpg'
+L26: build 3.6 s, render 2.5 s, 4023 strokes
+    rain threads drawn: 2 (brightness 1.00)
+08:02.646  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L26b.jpg'
+L26b: build 2.6 s, render 2.4 s, 1103 strokes
+08:06.874  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L27a.jpg'
+L27a: build 1.9 s, render 2.3 s, 473 strokes
+08:10.242  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L27b.jpg'
+L27b: build 0.8 s, render 2.5 s, 847 strokes
+    paper title: em 5.3 px, width 83 px at 6.2 m
+    paper title: font line height 7.01 mm (spacing 7.0 mm in the NIPS style); width 67.4 mm
+08:13.500  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L28.jpg'
+L28: build 0.7 s, render 2.6 s, 471 strokes
+    paper title: em 65.7 px, width 1037 px at 0.5 m
+    paper title: font line height 7.01 mm (spacing 7.0 mm in the NIPS style); width 67.4 mm
+08:16.774  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L29d.jpg'
+L29d: build 0.7 s, render 2.5 s, 502 strokes
+    paper title: em 63.1 px, width 960 px at 0.5 m
+    paper title: font line height 7.01 mm (spacing 7.0 mm in the NIPS style); width 67.4 mm
+08:19.952  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L29a.jpg'
+L29a: build 0.8 s, render 2.4 s, 529 strokes
+    paper title: font line height 7.01 mm (spacing 7.0 mm in the NIPS style); width 67.4 mm
+08:23.073  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L29c.jpg'
+L29c: build 0.8 s, render 2.4 s, 691 strokes
+    paper title: font line height 7.01 mm (spacing 7.0 mm in the NIPS style); width 67.4 mm
+08:26.413  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L29b.jpg'
+L29b: build 0.9 s, render 2.5 s, 692 strokes
+    board: English (recognition): em 70.3 px, width 819 px at 5.5 m
+    board: German (recognition): em 69.3 px, width 1035 px at 5.5 m
+    board: French (recognition): em 68.3 px, width 1057 px at 5.5 m
+    board: next-word sentence: em 67.4 px, width 851 px at 5.6 m
+    paper title: font line height 7.01 mm (spacing 7.0 mm in the NIPS style); width 67.4 mm
+08:29.693  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L30.jpg'
+L30: build 0.8 s, render 2.5 s, 661 strokes
+    board: English (recognition): em 69.6 px, width 815 px at 5.5 m
+    board: German (recognition): em 69.2 px, width 1035 px at 5.5 m
+    board: French (recognition): em 68.7 px, width 1060 px at 5.5 m
+    board: next-word sentence: em 68.3 px, width 857 px at 5.5 m
+    paper title: font line height 7.01 mm (spacing 7.0 mm in the NIPS style); width 67.4 mm
+08:32.980  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L30b.jpg'
+L30b: build 0.8 s, render 2.5 s, 649 strokes
+    board: English (recognition): em 69.7 px, width 815 px at 5.5 m
+    board: German (recognition): em 69.2 px, width 1035 px at 5.5 m
+    board: French (recognition): em 68.7 px, width 1060 px at 5.5 m
+    board: next-word sentence: em 68.3 px, width 857 px at 5.5 m
+    board: "cup": em 68.3 px, width 113 px at 5.5 m
+    paper title: font line height 7.01 mm (spacing 7.0 mm in the NIPS style); width 67.4 mm
+08:36.285  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L31b.jpg'
+L31b: build 0.8 s, render 2.5 s, 625 strokes
+    board: English (recognition): em 69.7 px, width 815 px at 5.5 m
+    board: German (recognition): em 69.2 px, width 1035 px at 5.5 m
+    board: French (recognition): em 68.7 px, width 1060 px at 5.5 m
+    board: next-word sentence: em 68.3 px, width 857 px at 5.5 m
+    board: "cup": em 68.3 px, width 113 px at 5.5 m
+    paper title: font line height 7.01 mm (spacing 7.0 mm in the NIPS style); width 67.4 mm
+08:39.465  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L31c.jpg'
+L31c: build 0.8 s, render 2.4 s, 597 strokes
+    board: English (recognition): em 69.7 px, width 815 px at 5.5 m
+    board: German (recognition): em 69.2 px, width 1035 px at 5.5 m
+    board: French (recognition): em 68.7 px, width 1060 px at 5.5 m
+    board: next-word sentence: em 68.3 px, width 857 px at 5.5 m
+    board: "cup": em 68.3 px, width 113 px at 5.5 m
+    paper title: font line height 7.01 mm (spacing 7.0 mm in the NIPS style); width 67.4 mm
+08:42.659  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L31.jpg'
+L31: build 0.8 s, render 2.4 s, 620 strokes
+    board: German (recognition): em 69.2 px, width 1035 px at 5.5 m
+    board: French (recognition): em 68.7 px, width 1060 px at 5.5 m
+    board: next-word sentence: em 68.3 px, width 857 px at 5.5 m
+    board: "cup": em 68.3 px, width 113 px at 5.5 m
+    paper title: font line height 7.01 mm (spacing 7.0 mm in the NIPS style); width 67.4 mm
+08:45.824  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L32.jpg'
+L32: build 0.8 s, render 2.4 s, 595 strokes
+    board: callout sentence: em 69.3 px, width 109 px at 5.5 m
+    paper title: font line height 7.01 mm (spacing 7.0 mm in the NIPS style); width 67.4 mm
+08:49.136  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L33a.jpg'
+L33a: build 0.9 s, render 2.4 s, 893 strokes
+    board: German (recognition): em 47.7 px, width 711 px at 8.0 m
+    board: French (recognition): em 47.4 px, width 730 px at 8.0 m
+    board: next-word sentence: em 47.2 px, width 591 px at 8.0 m
+    board: "cup": em 47.2 px, width 78 px at 8.0 m
+    board: callout sentence: em 47.7 px, width 75 px at 8.0 m
+    board: callout "cup": em 47.7 px, width 78 px at 8.0 m
+    paper title: font line height 7.01 mm (spacing 7.0 mm in the NIPS style); width 67.4 mm
+08:52.881  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L33b.jpg'
+L33b: build 1.1 s, render 2.6 s, 2621 strokes
+    board: English (recognition): em 28.5 px, width 333 px at 9.3 m
+    board: German (recognition): em 28.4 px, width 424 px at 9.3 m
+    board: French (recognition): em 28.3 px, width 435 px at 9.3 m
+    board: next-word sentence: em 28.2 px, width 352 px at 9.3 m
+    board: "cup": em 28.2 px, width 46 px at 9.3 m
+    board: callout sentence: em 28.4 px, width 45 px at 9.3 m
+    board: callout "cup": em 28.4 px, width 47 px at 9.3 m
+    paper title: font line height 7.01 mm (spacing 7.0 mm in the NIPS style); width 67.4 mm
+08:56.750  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L34.jpg'
+L34: build 1.3 s, render 2.6 s, 3737 strokes
+    board: English (recognition): em 13.3 px, width 156 px at 12.4 m
+    board: German (recognition): em 13.3 px, width 198 px at 12.5 m
+    board: French (recognition): em 13.3 px, width 203 px at 12.5 m
+    board: next-word sentence: em 13.2 px, width 165 px at 12.5 m
+    board: "cup": em 13.2 px, width 22 px at 12.5 m
+    board: callout sentence: em 13.3 px, width 21 px at 12.4 m
+    board: callout "cup": em 13.3 px, width 22 px at 12.4 m
+    paper title: em 1.1 px, width 20 px at 5.1 m
+    paper title: font line height 7.01 mm (spacing 7.0 mm in the NIPS style); width 67.4 mm
+09:02.676  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L34c.jpg'
+L34c: build 3.4 s, render 2.6 s, 4576 strokes
+09:08.564  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L34b.jpg'
+L34b: build 3.4 s, render 2.5 s, 4265 strokes
+09:15.285  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L35.jpg'
+L35: build 4.1 s, render 2.6 s, 8188 strokes
+09:24.053  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L35b.jpg'
+L35b: build 5.9 s, render 2.8 s, 11921 strokes
+    rain threads drawn: 0 (brightness 1.00)
+09:32.128  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L36.jpg'
+L36: build 5.3 s, render 2.7 s, 11630 strokes
+    rain threads drawn: 0 (brightness 1.00)
+09:39.993  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L36b.jpg'
+L36b: build 5.1 s, render 2.8 s, 11020 strokes
+    rain threads drawn: 0 (brightness 1.00)
+09:53.084  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L37.jpg'
+L37: build 9.7 s, render 3.4 s, 21435 strokes
+    rain threads drawn: 438 (brightness 1.00)
+10:05.978  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L38b.jpg'
+L38b: build 9.3 s, render 3.6 s, 20529 strokes
+    rain threads drawn: 444 (brightness 1.00)
+10:18.857  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L38.jpg'
+L38: build 9.3 s, render 3.6 s, 20530 strokes
+    rain threads drawn: 443 (brightness 1.00)
+10:32.365  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L39.jpg'
+L39: build 9.8 s, render 3.7 s, 20424 strokes
+    message: em 109.2 px, width 1083 px at 7.8 m
+    rain threads drawn: 443 (brightness 1.00)
+10:46.366  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L40a.jpg'
+L40a: build 10.4 s, render 3.6 s, 20974 strokes
+    river: em 104.8 px, width 242 px at 7.9 m
+    rain threads drawn: 471 (brightness 1.00)
+11:00.536  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L40c.jpg'
+L40c: build 10.7 s, render 3.4 s, 23581 strokes
+    river: em 91.5 px, width 211 px at 11.2 m
+    rain threads drawn: 538 (brightness 1.00)
+11:17.723  render           | Saved: '/home/claude/q4/wt/studio/02-boards/boards/L40b.jpg'
+L40b: build 13.8 s, render 3.3 s, 23135 strokes
+    river: em 89.7 px, width 207 px at 43.6 m
+    rain threads drawn: 502 (brightness 1.00)
+Info: Saved as "boards.blend"

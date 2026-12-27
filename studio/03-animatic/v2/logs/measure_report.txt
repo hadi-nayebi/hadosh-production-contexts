@@ -1,0 +1,96 @@
+frames logged 849 measured samples 341 failed []
+stillness: {"runs_below_1pct_over_2s": [], "runs_below_3pct_over_2s": [[16.0, 25.8], [33.2, 35.5]], "stillest_2s_window": [16.6, 0.68], "median_share_pct": 11.35}
+line  3 0:06.68-0:08.67: own board 70 %, also ['L02']
+line 16 0:47.15-0:48.80: own board 99 %, also ['L15']
+line 22 1:01.38-1:07.01: own board 95 %, also ['L21']
+reveals: {
+ "cup_first_measured": 99.6,
+ "cup_rule": "none before 99.13",
+ "cup_ok": true,
+ "title_first_em63": [
+  90.7,
+  63.6
+ ],
+ "title_em63_crossing": 90.671,
+ "title_rule": "em >= 63 while \"Need\" is spoken (90.53-90.69; plan B4: from 90.65)",
+ "title_ok": true,
+ "title_em_after_9053": [
+  [
+   90.4,
+   53.4
+  ],
+  [
+   90.5,
+   58.0
+  ],
+  [
+   90.6,
+   61.5
+  ],
+  [
+   90.7,
+   63.6
+  ],
+  [
+   90.8,
+   64.6
+  ],
+  [
+   90.9,
+   64.9
+  ],
+  [
+   91.0,
+   64.9
+  ],
+  [
+   91.1,
+   64.3
+  ],
+  [
+   91.2,
+   64.4
+  ],
+  [
+   91.3,
+   64.4
+  ],
+  [
+   91.5,
+   64.6
+  ]
+ ],
+ "river_first": [
+  139.7,
+  92.5
+ ],
+ "river_rule": "lifts on \"turn\" 139.66",
+ "river_min_em": 89.3
+}
+em board: "cup"                     min   14.5 px at 1:57.00  max 68.3  (27 frames)
+em board: English (recognition)     min   14.6 px at 1:57.00  max 70.4  (34 frames)
+em board: French (recognition)      min   14.5 px at 1:57.00  max 68.8  (46 frames)
+em board: German (recognition)      min   14.6 px at 1:57.00  max 69.7  (44 frames)
+em board: callout "cup"             min   14.6 px at 1:57.00  max 69.3  (15 frames)
+em board: callout sentence          min   14.6 px at 1:57.00  max 69.3  (33 frames)
+em board: next-word sentence        min   14.5 px at 1:57.00  max 68.3  (41 frames)
+em hamburger at rest                min   64.6 px at 0:08.00  max 65.5  (2 frames)
+em her answer                       min   68.5 px at 0:44.50  max 68.5  (3 frames)
+em hero line                        min   66.3 px at 0:07.00  max 90.3  (21 frames)
+em message                          min   74.2 px at 2:17.50  max 92.6  (9 frames)
+em paper title                      min    4.9 px at 1:28.50  max 64.9  (21 frames)
+em river                            min   89.3 px at 2:23.50  max 92.5  (21 frames)
+em room 2 answer                    min   68.5 px at 0:47.00  max 68.5  (3 frames)
+em room 3 summary                   min   68.5 px at 0:48.50  max 68.5  (3 frames)
+em room 4 English                   min   68.5 px at 0:52.50  max 68.5  (2 frames)
+em strip (recognition)              min   64.7 px at 0:35.00  max 161.1  (41 frames)
+contrast board: "cup"                 min 11.30:1 at 1:45.00  median 11.40:1  (18 frames)
+contrast board: callout "cup"         min 7.58:1 at 1:50.00  median 7.75:1  (5 frames)
+contrast her answer                   min 5.63:1 at 0:44.50  median 5.64:1  (3 frames)
+contrast hero line                    min 5.11:1 at 0:07.00  median 5.39:1  (21 frames)
+contrast message                      min 5.73:1 at 2:19.30  median 5.74:1  (9 frames)
+contrast paper title                  min 14.67:1 at 1:30.80  median 14.67:1  (10 frames)
+contrast river                        min 4.08:1 at 2:19.90  median 5.05:1  (21 frames)
+contrast room 2 answer                min 5.64:1 at 0:48.00  median 5.64:1  (3 frames)
+contrast room 3 summary               min 5.64:1 at 0:49.50  median 5.64:1  (3 frames)
+contrast room 4 English               min 5.63:1 at 0:53.00  median 5.64:1  (2 frames)

@@ -105,9 +105,11 @@ def window_room(cv, cam, yc, who='woman', warm=0.0, pose=None, smile=False, laye
     elif who == 'oldman':
         person(cv, who_x-0.5, yc-0.2, fl+0.45, shirt='#8A7F72', pose=pose or 'card', depth=d0+2.0, layer=layer, hair='#B7B0A8')
     elif who == 'family':
-        person(cv, who_x-0.9, yc-0.75, fl+0.45, shirt='#9B6E62', pose='type', depth=d0+2.2, layer=layer, hair='#2A2220')
-        person(cv, who_x-0.7, yc+0.15, fl+0.45, scale=1.05, shirt=P['warm_cloth'], pose=pose or 'pass', depth=d0+2.1, layer=layer)
-        person(cv, who_x-0.9, yc+0.95, fl+0.45, scale=0.8, shirt=P['sage_cloth'], pose='type', depth=d0+2.25, layer=layer, hair='#6A4B3A')
+        # revision 6 (R6-17): the woman of line 15 (left), her husband, their son (right); pose = (hers, his)
+        mom, son = pose if isinstance(pose, tuple) else ('type', 'type')
+        person(cv, who_x-0.9, yc-0.75, fl+0.45, shirt='#9B6E62', pose=mom, depth=d0+2.2, layer=layer, hair='#2A2220')
+        person(cv, who_x-0.7, yc+0.15, fl+0.45, scale=1.05, shirt=P['warm_cloth'], pose='type', depth=d0+2.1, layer=layer)
+        person(cv, who_x-0.9, yc+0.95, fl+0.45, scale=0.8, shirt=P['sage_cloth'], pose=son, depth=d0+2.25, layer=layer, hair='#6A4B3A')
     # desk / table
     cv.poly([(who_x, yc-1.1, deskz), (who_x, yc+1.2, deskz), (who_x, yc+1.2, deskz-0.06), (who_x, yc-1.1, deskz-0.06)],
             fill=P['desk'], line=P['outline'], w=2, depth=d0+1.6, layer=layer)
@@ -190,6 +192,22 @@ def opening_block(cv, cam, rooms=None, warm=None, poses=None, extras=None, layer
             cv.poly([(sxk-0.6, yc-0.55, H+0.3), (sxk+0.6, yc-0.55, H+0.3), (sxk+0.6, yc+0.55, H+0.3), (sxk-0.6, yc+0.55, H+0.3)],
                     fill='#8A8FA6', line=P['outline'], w=1.5, depth=d+23.9, layer=layer)
     rect_x(cv, x, y0, y1, 0, H, SHADE_STONE, line=P['outline'], w=2.5, depth=d+20, layer=layer)
+    if d < 90:
+        # revision 6 (R6-22): the stone carries its relief (courses, staggered joints, weathered patches;
+        # luminance varying 6 % or more at 40-120 px), so the truck along the facade registers everywhere
+        zc_ = math.floor(max(cam.pos[2]-9.0, 0.0)/0.6)*0.6
+        for zz in np.arange(zc_, min(H, cam.pos[2]+9.0), 0.6):
+            cv.line([(x+0.015, y0, zz), (x+0.015, y1, zz)], mix_hex(SHADE_STONE, '#000000', 0.16), w=1.6, depth=d+19.95, layer=layer)
+            off = 0.5 if int(round(zz/0.6)) % 2 else 0.0
+            for yy in np.arange(y0+off, y1, 1.0):
+                cv.line([(x+0.015, yy, zz), (x+0.015, yy, zz+0.6)], mix_hex(SHADE_STONE, '#000000', 0.12), w=1.4, depth=d+19.95, layer=layer)
+        for k in range(60):
+            yy = y0+(y1-y0)*hsh(k, 61); zz = H*hsh(k, 62)
+            if abs(zz-cam.pos[2]) > 9:
+                continue
+            r_ = 0.5+0.9*hsh(k, 63)
+            patch = [(x+0.012, yy+r_*1.4*math.cos(q), zz+r_*0.8*math.sin(q)) for q in np.linspace(0, 2*math.pi, 12)]
+            cv.poly(patch, fill=mix_hex(SHADE_STONE, '#FFFFFF' if hsh(k, 64) > 0.5 else '#000000', 0.045), alpha=0.8, depth=d+19.97, layer=layer)
     for z in (4.0, 8.0, 12.0, 16.0, 20.0):
         cv.line([(x+0.02, y0, z-0.15), (x+0.02, y1, z-0.15)], mix_hex(SHADE_STONE, '#000000', 0.15), w=2, depth=d+19.9, layer=layer)
     cv.line([(x+0.25, y0, H), (x+0.25, y1, H)], P['outline'], w=4, depth=d+19, layer=layer)
@@ -219,7 +237,10 @@ def street_below(cv, cam, x0=XW, x1=XW+30, y0=-60, y1=80):
 
 # ------------------------------------------------------------------ 2017 office
 O = OFFICE
-NEIGHBOUR_WINDOWS = (58.0, 62.0, 66.0, 97.0, 101.0, 105.0)   # the old town's text leaves these (line 33)
+# revision 6 (R6-15): the old town's text leaves 36 lit windows, 18 each side of the lane (two floors of nine
+# on each neighbour), as (y, z of the window's centre)
+NEIGHBOUR_WINDOWS = tuple((55.9+1.6*k, zc) for zc in (5.2, 8.6) for k in range(9)) + \
+    tuple((94.3+1.6*k, zc) for zc in (5.2, 8.6) for k in range(9))
 
 
 def office_exterior(cv, cam, windows_warm=0.0, h=11.5, layer=5):
@@ -235,12 +256,11 @@ def office_exterior(cv, cam, windows_warm=0.0, h=11.5, layer=5):
             continue
         rect_x(cv, x+0.4, na, nb, 0, hh, colb, line=P['outline'], w=2, depth=dn+3.2, layer=layer)
         cv.line([(x+0.6, na, hh), (x+0.6, nb, hh)], P['outline'], w=3, depth=dn+3.1, layer=layer)
-        for fz in (0.9, 4.4):
-            for wy in np.arange(na+1.5, nb-1.0, 3.6):
-                rect_x(cv, x+0.45, wy, wy+1.1, fz, fz+1.6, P['win_dark'] if hsh(int(wy), int(fz), sd) > 0.4 else P['win_lit'], depth=dn+3.0, layer=layer)
-        for wy in NEIGHBOUR_WINDOWS:
+        for wy in np.arange(na+1.5, nb-1.0, 3.6):
+            rect_x(cv, x+0.45, wy, wy+1.1, 0.9, 2.5, P['win_dark'] if hsh(int(wy), 1, sd) > 0.4 else P['win_lit'], depth=dn+3.0, layer=layer)
+        for (wy, zc) in NEIGHBOUR_WINDOWS:
             if na < wy < nb:
-                rect_x(cv, x+0.45, wy-0.55, wy+0.55, 7.9, 9.3, mix_hex(P['win_lit'], P['win_warm'], 0.4), depth=dn+3.0, layer=layer)
+                rect_x(cv, x+0.45, wy-0.55, wy+0.55, zc-0.7, zc+0.7, mix_hex(P['win_lit'], P['win_warm'], 0.4), depth=dn+3.0, layer=layer)
     facade(cv, cam, x, y0, y1, h, P['brick'], floors_h=3.5, skip=[(79.0, 85.0, 7.6, 9.6)], depth=d+3, seed=21, lit_frac=0.3)
     cv.line([(x+0.2, y0, h), (x+0.2, y1, h)], P['outline'], w=3, depth=d+2.9, layer=layer)
     if d < 40:
@@ -283,17 +303,25 @@ def office_interior(cv, cam, board=None, paper=True, lamp=True, shelf=True, laye
     if board:
         board(cv, cam, bx+0.005)
     if shelf:
-        # revision 5 (R5-17): a long reading table runs west from the desk (top 7.75 m, 1.2-3.2 m west of the
-        # title), bilingual dictionaries open and stacked on it, worn spines (texture)
+        # revision 6 (R6-13): open bilingual dictionaries round the paper on the desk, and a long reading table
+        # (top 7.75 m) running west from the desk, 1.2-6.4 m west of the title (to 1.0 m from the board wall),
+        # with dictionaries open and stacked along it (worn spines; texture)
         tz = O['desk']
-        tx0, tx1 = -700.9-3.2, -700.9-1.2
-        ty0, ty1 = 79.35, 80.75
+        tx0, tx1 = -700.9-6.4, -700.9-1.0          # (the plan's 1.2 m; run on to the desk's end so no floor shows between)
+        ty0, ty1 = 79.08, 81.3
         dt_ = D((tx0+tx1)/2, (ty0+ty1)/2, tz)
         cv.poly([(tx0, ty0, tz), (tx1, ty0, tz), (tx1, ty1, tz), (tx0, ty1, tz)], fill='#6A5444', line=P['outline'], w=2, depth=dt_+0.3, layer=layer)
+        for k_ in range(int((tx1-tx0)/0.11)):                      # the table's grain (relief that registers the tilt)
+            xx = tx0+0.05+k_*0.11
+            cv.line([(xx, ty0+0.02, tz+0.001), (xx+0.02*math.sin(k_), ty1-0.02, tz+0.001)], mix_hex('#6A5444', '#3E2F25', 0.25+0.2*hsh(k_, 4)),
+                    w=1.5, depth=dt_+0.29, layer=layer)
         cv.poly([(tx0, ty0, tz), (tx1, ty0, tz), (tx1, ty0, tz-0.05), (tx0, ty0, tz-0.05)], fill='#4E3E33', depth=dt_+0.31, layer=layer)
-        for (bx, by, ang) in ((-702.45, 79.75, 0.1), (-703.2, 80.25, -0.15), (-703.75, 79.7, 0.05)):
+        books = [(-700.94, 80.02, 0.0), (-701.30, 79.72, 0.05), (-701.33, 80.32, -0.05), (-700.98, 79.50, 0.10), (-701.62, 79.95, -0.05), (-701.55, 80.62, 0.12), (-700.82, 80.82, -0.1),
+                 (-702.45, 79.75, 0.1), (-703.2, 80.45, -0.15), (-703.95, 79.7, 0.05), (-704.8, 80.35, 0.08),
+                 (-705.6, 79.65, -0.06)]            # (nothing on the table's last 2.3 m: the board's lowest line stays clear)
+        for (bx, by, ang) in books:
             # an open dictionary: two pages, ruled two-column text (texture), a dark spine
-            cw, ch = 0.21, 0.30
+            cw, ch = (0.16, 0.24) if bx > -701.1 else (0.21, 0.30)
             for sgn in (-1, 1):
                 pg = [(bx, by, tz+0.035), (bx, by+sgn*cw, tz+0.03), (bx-ch, by+sgn*cw, tz+0.03), (bx-ch, by, tz+0.035)]
                 cv.poly(pg, fill='#EDE6D6', line='#9C9484', w=1.5, depth=D(bx, by, tz)-0.01, layer=layer)
@@ -303,8 +331,9 @@ def office_interior(cv, cam, board=None, paper=True, lamp=True, shelf=True, laye
                         y0_ = by+sgn*(0.02+col_*0.095); y1_ = y0_+sgn*0.08*(0.7+0.3*hsh(r, col_, 9))
                         cv.line([(xx, y0_, tz+0.036), (xx, y1_, tz+0.036)], '#8E877A', w=1.2, depth=D(bx, by, tz)-0.012, layer=layer)
             cv.line([(bx, by, tz+0.04), (bx-ch, by, tz+0.04)], '#5A3A2E', w=3, depth=D(bx, by, tz)-0.013, layer=layer)
-        for k, (sxk, syk) in enumerate(((-702.2, 80.45), (-703.6, 80.5), (-704.0, 79.55))):
-            for j in range(3):                     # stacks of closed dictionaries
+        stacks = ((-701.78, 79.42), (-701.85, 80.30), (-702.2, 80.6), (-703.6, 79.55), (-704.4, 80.7), (-705.2, 79.45))
+        for k, (sxk, syk) in enumerate(stacks):
+            for j in range(2+k % 3):                     # stacks of closed dictionaries
                 colb = ('#7A4A3A', '#5D6B55', '#8A7046', '#4F5A6E')[(k+j) % 4]
                 zb = tz+j*0.055
                 cv.poly([(sxk, syk-0.12, zb), (sxk-0.26, syk-0.12, zb), (sxk-0.26, syk+0.12, zb+0.05), (sxk, syk+0.12, zb+0.05)],
@@ -312,8 +341,12 @@ def office_interior(cv, cam, board=None, paper=True, lamp=True, shelf=True, laye
     # east wall with the two windows (seen from inside when looking east: not in these boards)
     # desk by the east windows
     dz = O['desk']
-    dx0, dx1 = xi-1.0, xi-0.05
+    dx0, dx1 = xi-1.6, xi-0.05                     # revision 6: the desk runs 1.0 m west of the title, to the table
     cv.poly([(dx0, ys+0.2, dz), (dx1, ys+0.2, dz), (dx1, ys+4.3, dz), (dx0, ys+4.3, dz)], fill=P['desk'], line=P['outline'], w=2, depth=D(xi-0.5, ys+2, dz)+0.3, layer=layer)
+    for k_ in range(40):                            # the desk's grain (luminance varying >= 6 % at 40-120 px, R6-22)
+        yy = ys+0.25+k_*0.1
+        cv.line([(dx0+0.02, yy, dz+0.0008), (dx1-0.02, yy+0.015*math.sin(k_*1.7), dz+0.0008)], mix_hex(P['desk'], '#3E2F25', 0.2+0.25*hsh(k_, 6)),
+                w=1.5, depth=D(xi-0.5, ys+2, dz)+0.29, layer=layer)
     cv.poly([(dx0, ys+0.2, dz), (dx0, ys+4.3, dz), (dx0, ys+4.3, dz-0.05), (dx0, ys+0.2, dz-0.05)], fill=mix_hex(P['desk'], '#000000', 0.2), depth=D(xi-0.5, ys+2, dz)+0.29, layer=layer)
     if paper:
         page(cv, cam)
@@ -339,7 +372,7 @@ def page(cv, cam, title=True):
     d = float(np.linalg.norm(np.array([cx, cy, z])-cam.pos))
     cv.poly(corners, fill='#F1ECE0', line='#B9B2A4', w=2, depth=d+0.05, layer=5)
     pool = [np.array([cx, cy, z])+u*0.2*math.cos(a)+v*0.15*math.sin(a)+np.array([0, 0.03, 0.0005]) for a in np.linspace(0, 2*math.pi, 24)]
-    cv.poly(pool, fill='#F6E8C8', alpha=0.45, depth=d+0.04, layer=5)
+    cv.poly(pool, fill='#F6E8C8', alpha=0.22, depth=d+0.04, layer=5)
     edge = [pc-v*h/2+u*w/2*math.cos(a)+v*0.03*math.sin(a)+np.array([0, 0, 0.0006]) for a in np.linspace(0, math.pi, 16)]
     cv.poly(edge, fill=P['honey'], alpha=0.35, depth=d+0.035, layer=5)
     if title:
@@ -404,43 +437,88 @@ def board_drawings(stage):
             elif c1 >= 0.55:           # ... and opening into "cup" in deep honey
                 a_ = min(1.0, (c1-0.55)/0.45)
                 T('cup', blank0+0.01, 0.635, col=mix_hex(P['honey'], P['honey_deep'], a_), measure='board: "cup"' if a_ >= 0.999 else None)
-        if stage.get('diagram'):
+        dg = stage.get('diagram', 1.0)
+        if True:
+            dg = 1.0 if dg is True else float(dg)
             alive = stage.get('alive', 0.0)
-            g = stage.get('glint', 0.0)
-            for si, a0 in enumerate((2.22, 2.62)):
+            glint = stage.get('glint', 0.0)
+            motif = stage.get('motif', 1.0)
+            # revision 6 (R6-14): a freshly erased patch (eraser smears round it), the attention motif drawn
+            # first at its centre (a fan of arcs from five dots into one, honey #B9772A, 8 px), then the two
+            # six-layer stacks drawn outward around it, each layer with its own small fan, then the dashed link
+            if True:
+                for k_ in range(7):
+                    sm = [(x, ys+2.20+0.12*k_+0.05*math.sin(q+k_), fl+0.70+0.86*(q/math.pi)) for q in np.linspace(0, math.pi, 8)]
+                    cv.line(sm, '#E8E6E0', w=16, alpha=0.6, depth=D(2.6, 1.1)+0.003)
+            mc, mz0, mz1 = 2.62, 0.86, 1.30
+            dots = [mc-0.13+0.065*j for j in range(5)]
+            for j, dx_ in enumerate(dots):
+                a_ = min(max(motif*6-j*0.5, 0.0), 1.0)
+                if a_ <= 0:
+                    continue
+                cv.dot(np.array([x, ys+dx_, fl+mz0]), ARC, 12.0, depth=D(dx_, mz0)-0.0006)
+                ss = np.linspace(0, a_, max(3, int(14*a_)+1))
+                arc = [(x, ys+dx_+(mc-dx_)*s_, fl+mz0+(mz1-mz0)*s_+0.06*math.sin(math.pi*s_)*(1 if dx_ < mc else -1)*0) for s_ in ss]
+                arc = [(x, ys+dx_+(mc-dx_)*math.sin(s_*math.pi/2), fl+mz0+(mz1-mz0)*(1-math.cos(s_*math.pi/2))) for s_ in ss]
+                g_ = glint > 0
+                cv.line(arc, ARC if not g_ else mix_hex(ARC, P['honey'], 0.8), w=8 if not g_ else 11, depth=D(mc, 1.1)-0.0007)
+            if motif >= 0.99:
+                cv.dot(np.array([x, ys+mc, fl+mz1]), ARC if glint <= 0 else P['honey'], 16.0 if glint <= 0 else 22.0, depth=D(mc, mz1)-0.0008)
+            n_draw = dg*13.0                       # 12 layer-pairs bottom to top, then the dashed link
+            for si, a0 in enumerate((2.20, 2.78)):
                 for k in range(6):
+                    f_ = min(max(n_draw-k*2-si*0.6, 0.0), 1.0)
+                    if f_ <= 0:
+                        continue
                     z0 = 0.62+k*0.155
                     lit = alive*6.0 > k
-                    glinted = g > si*6+k if si == 1 else g > k
+                    glinted = glint > 0
                     col = ARC if (glinted or lit) else ink
-                    cv.poly([(x, ys+a0, fl+z0), (x, ys+a0+0.30, fl+z0), (x, ys+a0+0.30, fl+z0+0.13), (x, ys+a0, fl+z0+0.13)],
-                            line=ink, w=4, fill=('#F3CF8E' if lit else None), depth=D(a0, z0))
-                    for j in range(3):
-                        cx_ = a0+0.08+j*0.07
-                        arc = [(x, ys+cx_+0.05*math.cos(tq), fl+z0+0.03+0.07*math.sin(tq)) for tq in np.linspace(0, math.pi, 8)]
-                        cv.line(arc, col, w=3, depth=D(cx_, z0)-0.0005)
-            for k in range(6):
-                z0 = 0.62+k*0.155+0.065
-                cv.line([(x, ys+2.52, fl+z0), (x, ys+2.62, fl+z0)], ink, w=3, depth=D(2.55, z0))
-            for k in range(4):                                # the dashed link from the first stack into the second
-                a = 2.52+k*0.026
-                cv.line([(x, ys+a, fl+1.45), (x, ys+a+0.013, fl+1.45)], ink, w=3, depth=D(2.55, 1.45))
-        if stage.get('callout'):
+                    box = [(x, ys+a0, fl+z0), (x, ys+a0+0.26, fl+z0), (x, ys+a0+0.26, fl+z0+0.13), (x, ys+a0, fl+z0+0.13), (x, ys+a0, fl+z0)]
+                    m_ = max(2, int(len(box)*f_+0.999))
+                    if lit:
+                        cv.poly(box[:4], fill='#F3CF8E', depth=D(a0, z0)+0.0002)
+                    cv.line(box[:m_], ink, w=4, depth=D(a0, z0))
+                    if f_ >= 0.99:
+                        for j in range(3):
+                            cx_ = a0+0.065+j*0.065
+                            arc = [(x, ys+cx_+0.045*math.cos(tq), fl+z0+0.03+0.065*math.sin(tq)) for tq in np.linspace(0, math.pi, 8)]
+                            cv.line(arc, mix_hex(col, P['honey'], 0.6) if glinted else col, w=3 if not glinted else 4.5, depth=D(cx_, z0)-0.0005)
+            if n_draw >= 12.0:
+                for k in range(6):
+                    z0 = 0.62+k*0.155+0.065
+                    cv.line([(x, ys+2.46, fl+z0), (x, ys+2.50, fl+z0)], ink, w=3, depth=D(2.48, z0))
+                    cv.line([(x, ys+2.74, fl+z0), (x, ys+2.78, fl+z0)], ink, w=3, depth=D(2.76, z0))
+                nl = int(min(n_draw-12.0, 1.0)*6)
+                for k in range(nl):                                # the dashed link from the first stack into the second
+                    a = 2.47+k*0.052
+                    cv.line([(x, ys+a, fl+1.52), (x, ys+a+0.03, fl+1.52)], ink, w=3, depth=D(2.55, 1.52))
+        co = stage.get('callout', 1.0)
+        co = 1.0 if co is True else float(co)
+        if co > 0:
+            # revision 6: the callout is drawn out of one layer of the finished diagram (1:45.2-1:45.9), the
+            # ellipse first, then its words in writing order
             ca, cu = 3.95, 1.35
-            ell = [(x, ys+ca+0.95*math.cos(tq), fl+cu+0.35*math.sin(tq)) for tq in np.linspace(0, 2*math.pi, 48)]
+            fe = min(co/0.4, 1.0)
+            ell = [(x, ys+ca+0.95*math.cos(tq), fl+cu+0.35*math.sin(tq)) for tq in np.linspace(math.pi, math.pi+2*math.pi*fe, max(3, int(48*fe)+1))]
             if stage.get('alive', 0.0) > 0.5:
                 cv.poly(ell, fill='#F3CF8E', alpha=0.55*min(1.0, (stage['alive']-0.5)*2), depth=D(ca, cu)+0.0005)
-            cv.line(ell, ink, w=5, closed=True, depth=D(ca, cu))
-            cv.line([(x, ys+2.92, fl+1.32), (x, ys+3.01, fl+1.33)], ink, w=4, depth=D(2.95, 1.3))
+            cv.line(ell, ink, w=5, closed=fe >= 0.999, depth=D(ca, cu))
+            if co >= 0.45:
+                cv.line([(x, ys+3.04, fl+1.32), (x, ys+3.08, fl+1.33)], ink, w=4, depth=D(3.05, 1.3))
+        if co >= 0.5:
             arcs = stage.get('arcs', [0.0]*5)
             a = 3.13
             b0 = 3.13+F['hand'].width('She poured coffee into her ', L)
+            nw = (co-0.5)/0.5*6.0
             for i, wd in enumerate(ARC_WORDS):
                 wl = F['hand'].width(wd, L)
-                T(wd, a, 1.225, col=P['honey_deep'] if arcs[i] > 0 else ink,
-                  measure='board: callout sentence' if i == 0 else None)
+                if nw > i:
+                    T(wd, a, 1.225, col=P['honey_deep'] if arcs[i] > 0 else ink,
+                      measure='board: callout sentence' if (i == 0 and co >= 0.999) else None)
                 a += wl+F['hand'].width(' ', L)
-            cv.line([(x, ys+b0, fl+1.215), (x, ys+b0+0.22, fl+1.215)], ink, w=4, depth=D(4.5, 1.2))
+            if nw > 5:
+                cv.line([(x, ys+b0, fl+1.215), (x, ys+b0+0.22, fl+1.215)], ink, w=4, depth=D(4.5, 1.2))
             a = 3.13
             tgt = b0+0.11
             for i, wd in enumerate(ARC_WORDS):
@@ -466,7 +544,18 @@ def window_2017_close(cv, cam, warm=0.5, yc=80.0, stage=None):
     office_interior(cv, cam, board=board_drawings(stage or dict(trans=True, next=True, diagram=True, callout=True)), paper=True)
     d0 = float(np.linalg.norm(np.array([x, yc, 8.55])-cam.pos))
     tint = [(x-0.31, y_a, z_a), (x-0.31, y_b, z_a), (x-0.31, y_b, z_b), (x-0.31, y_a, z_b)]
-    cv.poly(tint, fill=P['honey'], alpha=0.12+0.15*warm, depth=d0+0.25, layer=5)
+    # animatic v3: the honey tint on the glass grows in as the camera leaves the glass plane (over 0.6 m), so
+    # stepping out of the office never lays a full-frame tint in one frame (it did at 1:53.65)
+    k_out = min(max((cam.pos[0]-(x-0.31))/0.6, 0.0), 1.0)
+    k_out = k_out*k_out*(3-2*k_out)
+    cv.poly(tint, fill=P['honey'], alpha=(0.12+0.15*warm)*k_out, depth=d0+0.25, layer=5)
+    # animatic v3: from the distance where the outdoor view hands over to this one (about 6.4 m, the descent at
+    # 1:28.45) the window is still the exterior's lit glow, which clears to the room over the next 4 m (to 1:29.1), so the
+    # hand-over is not a one-frame jump from glow to room
+    veil = min(max((d0-2.2)/4.3, 0.0), 1.0)
+    veil = veil*veil*(3-2*veil)
+    if veil > 0.0:
+        rect_x(cv, x-0.3, y_a, y_b, z_a, z_b, mix_hex(P['win_lit'], P['honey'], warm), depth=d0+0.24, layer=5, alpha=veil)
     for (a, b_, c0, c1) in ((y_a-3, y_a, 6.0, 11.0), (y_b, y_b+3, 6.0, 11.0), (y_a, y_b, 6.0, z_a), (y_a, y_b, z_b, 11.0)):
         rect_x(cv, x, a, b_, c0, c1, P['brick'], depth=d0+0.2, layer=5)
     for k in range(int(5/0.075)):

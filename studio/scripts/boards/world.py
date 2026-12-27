@@ -1,4 +1,4 @@
-"""The one world of the film, built from the shot plan (revision 5, §2.1, §3, §5.1).
+"""The one world of the film, built from the shot plan (revision 6, §2.1, §3, §5.1).
 
 Units: metres. x east from the mid-city bridge, y north from the river's line
 (the river's centre wanders a little south of y = 0), z up from sea level.
@@ -48,7 +48,8 @@ ROOM_PITCH = 4.5
 BLOCK = dict(y0=-9.0, y1=18.0, x0=1630.7, roof=25.5, floor=20.0, sill=20.7, head=23.3, w=2.8, win_z=22.0)
 CITY_NORTH = 1e9               # revision 5: the city continues north along the bay (no edge at y +0.45 km)
 OFFICE = dict(xo=-700.0, xi=-700.3, xw=-708.3, ys=79.0, yn=84.0, floor=7.0, desk=7.75)
-STATION = (300.0, -750.0)       # revision 5 (R5-13): the city's south side, off the river
+STATION = (-500.0, -1100.0)     # revision 6 (R6-8): the old town's south edge; 220 m stacks
+STACK_H = 220.0
 
 
 def hsh(i, j, k=0):
@@ -86,7 +87,7 @@ class Building:
 def _reserved(x0, x1, y0, y1):
     zones = [(1590, 1700, -40, 60),            # opening block and its street
              (-715, -640, 62, 101),            # the 2017 building and the open lane in front of its east face
-             (205, 395, -815, -685),           # power station (revision 5)
+             (-585, -415, -1160, -1040),       # power station (revision 6)
              (1700, 1850, -9000, 9000)]        # quay apron
     for (a, b, c, d) in zones:
         if x1 > a and x0 < b and y1 > c and y0 < d:
@@ -156,6 +157,11 @@ def build_city():
         y = yb+200*(hsh(k, 11)-0.5)
         h = 8+12*hsh(k, 12)
         B.append(Building(x-50, x+50, y-50, y+50, h, 'bay', P['plaster'][k % 3], P['plaster_roof'], 300+k, k))
+    # revision 6 (R6-11): a lit hill village under the nearest gap in the deck over the hill crest
+    for k in range(34):
+        x = -4600.0+380*(hsh(k, 21)-0.5)
+        y = 1500.0+300*(hsh(k, 22)-0.5)
+        B.append(Building(x-12, x+12, y-9, y+9, 7+5*hsh(k, 23), 'village', P['plaster'][k % 3], P['plaster_roof'], 700+k, k))
     # the three hero buildings as boxes for distant views (i < 0; close views draw them in sets.py)
     B.append(Building(BLOCK['x0'], XW, BLOCK['y0'], BLOCK['y1'], BLOCK['roof'], 'new', P['stone'], P['stone_roof'], -1, 0))  # her block (6 storeys)
     B.append(Building(-712.0, -700.0, 70.0, 93.0, 11.5, 'old', P['brick'], P['brick_roof'], -3, 0))     # the 2017 building
@@ -400,6 +406,22 @@ def _break_outline():
 
 BREAK_PTS = _break_outline()
 BREAK_POLY = SPoly(BREAK_PTS)
+
+
+def _gaps():
+    """revision 6 (R6-11): three soft-edged gaps in the deck over the uninhabited hill crest
+    (x -4 to -7 km, 1-2 km across); a lit hill village under the nearest"""
+    out = []
+    for (cx, cy, rx, ry, k) in ((-4600.0, 1500.0, 700.0, 520.0, 0), (-5600.0, -2600.0, 900.0, 640.0, 1), (-6500.0, 3900.0, 560.0, 800.0, 2)):
+        pts = [(cx+rx*math.cos(a)*(1+0.12*math.sin(3*a+k)), cy+ry*math.sin(a)*(1+0.1*math.cos(2*a+k))) for a in np.linspace(0, 2*math.pi, 40)[:-1]]
+        out.append(SPoly(pts))
+    return out
+
+
+GAPS = _gaps()
+from shapely.ops import unary_union as _uu   # noqa: E402
+GAPS_U = _uu(GAPS)
+VILLAGE = (-4600.0, 1500.0)
 T_BREAK_OPEN, T_BREAK_CLOSE = 47.0, 83.1
 
 
@@ -410,7 +432,7 @@ def break_at(t):
 
 
 def in_break(x, y, brk):
-    return brk is not None and brk.contains(SPoint(x, y))
+    return (brk is not None and brk.contains(SPoint(x, y))) or (x < -3500 and GAPS_U.contains(SPoint(x, y)))
 
 
 def under_deck(x, y, brk=None):
@@ -464,10 +486,13 @@ def lod_cells(cam, x0, x1, y0, y1, z, cell, k=0.12, maxd=60000.0, root=8000.0):
 
 def _cell_polys(xa, xb, ya, yb, brk):
     polys = [[(xa, ya), (xb, ya), (xb, yb), (xa, yb)]]
-    if brk is not None:
+    holes = brk
+    if xa < -3500:
+        holes = GAPS_U if brk is None else brk.union(GAPS_U)
+    if holes is not None:
         bx = SBox(xa, ya, xb, yb)
-        if brk.intersects(bx):
-            g = bx.difference(brk)
+        if holes.intersects(bx):
+            g = bx.difference(holes)
             if g.is_empty:
                 return []
             gs = list(g.geoms) if hasattr(g, 'geoms') else [g]
@@ -505,14 +530,17 @@ def underside(cv, cam, brk=None, base=BASE, cell=150.0, maxd=60000.0, avoid=None
                     continue
                 ox = xa+size*(0.2+0.6*hsh(ix, iy, 142+k)); oy = ya+size*(0.2+0.6*hsh(ix, iy, 144+k))
                 rr = size*(0.22+0.2*hsh(ix, iy, 146+k))
-                dk = mix_hex(col, '#3E2808', 0.22)
+                dk = mix_hex(col, '#3E2808', 0.30)
                 # the lobe's shadowed rim: a crescent on its sunward (west) side
                 cres = [(ox+rr*math.cos(q)*(1+0.12*math.sin(3*q+k)), oy+rr*0.85*math.sin(q), base-0.4)
                         for q in np.linspace(0.55*math.pi, 1.45*math.pi, 12)]
                 cres += [(ox-rr*0.55*math.cos(q-math.pi), oy+rr*0.6*math.sin(q), base-0.4)
                          for q in np.linspace(1.4*math.pi, 0.6*math.pi, 10)]
-                cv.poly(cres, fill=dk, alpha=0.55, depth=2e9+d-1, layer=1)
-        if wisps and d < 3500 and hsh(int(xa), int(ya), 150) > 0.55:
+                cv.poly(cres, fill=dk, alpha=0.7, depth=2e9+d-1, layer=1)
+                # revision 6 (R6-22): each lobe's lit belly, a soft lighter pocket beside its crease
+                belly = [(ox+rr*0.55*math.cos(q)+rr*0.25, oy+rr*0.5*math.sin(q), base-0.5) for q in np.linspace(0, 2*math.pi, 12)]
+                cv.poly(belly, fill=mix_hex(col, P['deck_pocket'], 0.45), alpha=0.32, depth=2e9+d-1.5, layer=1)
+        if wisps and d < 3500 and hsh(int(xa), int(ya), 150) > 0.55 and len(polys) == 1:
             wz = base-12-25*hsh(int(xa), int(ya), 151)
             wy = (ya+yb)/2; wx = xa+size*hsh(int(xa), int(ya), 152)
             L = size*0.8
@@ -555,9 +583,9 @@ def cliff_face(cv, cam, top, base=BASE, haze_D=9000, glint=None, ylim=None):
         cv.line([pa, pb], C(P['honey']), w=6.0, alpha=0.7, depth=d+299.9, layer=5)
         cv.line([pa, pb], P['warm_white'], w=2.8, depth=d+299.8, layer=5)
         if glint is not None:
-            for k, (L, a, w) in enumerate(((260, 0.25, 22), (120, 0.6, 12), (40, 1.0, 6))):
+            for k, (L, a, w, sf) in enumerate(((300, 0.7, 30, 0.45), (140, 0.9, 16, 0.2), (50, 1.0, 8, 0.0))):
                 cv.line([(FACE+1, glint-L, base+1.2), (FACE+1, glint, base+1.2)], P['warm_white'], w=w, alpha=a,
-                        depth=d+299-k*0.01, layer=5, soft=0.6)
+                        depth=d+299-k*0.01, layer=5, soft=sf)
         return
     amp = min(90.0, thick*0.12)
     tops = np.array([top+billow(yy, amp) for yy in ys])
@@ -569,6 +597,24 @@ def cliff_face(cv, cam, top, base=BASE, haze_D=9000, glint=None, ylim=None):
         zl = np.minimum(lo, tops); zh = np.minimum(hi if i < S_-1 else 1e9, tops)
         pts = [(FACE, yy, z) for yy, z in zip(ys, zl)]+[(FACE, yy, z) for yy, z in zip(ys[::-1], zh[::-1])]
         cv.poly(pts, fill=C(face_col((f0+f1)/2)), depth=d+300-i*0.01, layer=5)
+    # revision 6 (R6-1, R6-22): cumulus columns up the face, lit and shaded in turn (luminance varies
+    # 6 % or more at 40-120 px), each topped by a rounded head, so a camera sliding past registers
+    gc = 64.0
+    for ic in range(int(math.floor(ya/gc)), int(math.ceil(yb/gc))+1):
+        hv = hsh(ic, 3, 181)
+        if thick < 60:
+            break
+        y0c = ic*gc+gc*0.3*(hsh(ic, 4, 182)-0.5)
+        wc = gc*(0.55+0.35*hsh(ic, 5, 183))
+        tz = top+billow(y0c, amp)
+        zt = base+(tz-base)*(0.55+0.4*hsh(ic, 6, 184))
+        lite = hv > 0.5
+        colc = C(mix_hex(face_col(0.4), '#F6E9DA' if lite else '#9A6C46', 0.35 if lite else 0.22))
+        al = 0.24 if lite else 0.2
+        lean = gc*0.35*(hsh(ic, 7, 185)-0.5)
+        col_pts = [(FACE+0.4, y0c-wc*0.62, base+4)]+[(FACE+0.4, y0c+lean+wc/2*math.cos(q)*(1+0.15*math.sin(5*q+ic)), zt+wc*0.5*math.sin(q))
+                                                    for q in np.linspace(math.pi, 0, 11)]+[(FACE+0.4, y0c+wc*0.62, base+4)]
+        cv.poly(col_pts, fill=colc, alpha=al, depth=d+299.8-0.001*(ic % 7), layer=5)
     # the face reads as cloud: soft cumulus bulges across it (lighter domes with a shadowed crease
     # under each, fixed hash), denser toward the top
     gy = 170.0
@@ -588,8 +634,8 @@ def cliff_face(cv, cam, top, base=BASE, haze_D=9000, glint=None, ylim=None):
             dark = C(mix_hex(face_col(f), '#8C6648', 0.16))
             dome = [(FACE+0.6, yy+r*1.25*math.cos(q), zc+r*0.75*math.sin(q)) for q in np.linspace(0.0, math.pi, 12)]
             crease = [(FACE+0.6, yy+r*1.25*math.cos(q), zc+r*0.2*math.sin(q)) for q in np.linspace(math.pi, 2*math.pi, 10)]
-            cv.poly(dome, fill=lite, alpha=0.32, depth=d+299.75, layer=5)
-            cv.line(crease, dark, w=3.0, alpha=0.45, depth=d+299.74, layer=5)
+            cv.poly(dome, fill=lite, alpha=0.42, depth=d+299.75, layer=5)
+            cv.line(crease, dark, w=4.0, alpha=0.55, depth=d+299.74, layer=5)
     # soft rounded lumps just under the top edge (cumulus), lit on top
     for j, yy in enumerate(ys[::3]):
         if hsh(int(yy//60), 3, 160) < 0.5:
@@ -605,13 +651,17 @@ def cliff_face(cv, cam, top, base=BASE, haze_D=9000, glint=None, ylim=None):
 def deck_top_surface(cv, cam, top, brk=None, cell=300.0, maxd=60000.0, haze_D=30000, x=DECK_X, y=DECK_Y, cleared=None, alpha=1.0, fill=True):
     """the deck top seen from above: soft dusk-lit cumulus with honey showing through. Drawn after
     everything under the deck (it hides it), so its depths are pushed to the front of layer 5."""
-    if cam.pos[2] <= top or top-BASE < 3 or alpha <= 0.01:
+    if cam.pos[2] <= top or alpha <= 0.01:
         return
+    # revision 6 (R6-4): one drawing model at every thickness: the thinner the deck, the more its top is
+    # the bright honey film (2.4 m: the brightest field in frame), never absent
+    film = 1.0-min(max((top-BASE-2.4)/260.0, 0.0), 1.0)
+    base_col = mix_hex(mix_hex(P['deck_lit'], P['deck_glow'], 0.35), '#F4C477', 0.9*film)
     for (xa, xb, ya, yb, d) in lod_cells(cam, x[0], x[1], y[0], y[1], top, cell, k=0.12, maxd=maxd):
         if cleared and cleared((xa+xb)/2, (ya+yb)/2):
             continue
         polys = _cell_polys(xa, xb, ya, yb, brk)
-        col = haze(mix_hex(P['deck_lit'], P['deck_glow'], 0.35), d, haze_D)
+        col = haze(base_col, d, haze_D*(1+1.5*film))
         if fill:
             for pg in polys:
                 cv.poly([(a, b, top) for (a, b) in pg], fill=col, alpha=alpha, depth=-1e6+d, layer=5)
@@ -627,7 +677,7 @@ def deck_top_surface(cv, cam, top, brk=None, cell=300.0, maxd=60000.0, haze_D=30
                 rr = size*(0.18+0.22*hsh(ix, iy, 36+k))
                 lump = [(ox+rr*math.cos(a)*(1+0.2*math.sin(3*a+k)), oy+rr*0.8*math.sin(a)*(1+0.15*math.cos(2*a+ix)), top+2)
                         for a in np.linspace(0, 2*math.pi, 14)]
-                cv.poly(lump, fill=haze('#E6D6CC', d, haze_D), alpha=0.3*alpha, depth=-1e6-50+d*1e-4, layer=5)
+                cv.poly(lump, fill=haze(mix_hex('#E6D6CC', '#FFE6B4', film), d, haze_D), alpha=0.3*alpha, depth=-1e6-50+d*1e-4, layer=5)
 
 
 def break_walls(cv, cam, top, brk, base=BASE):
@@ -648,19 +698,45 @@ def break_walls(cv, cam, top, brk, base=BASE):
         if cam.pos[2] > top:
             d = -2e6+d
         ta = top+billow(a[0]+a[1], min(60, thick*0.1)); tb = top+billow(b[0]+b[1], min(60, thick*0.1))
-        S_ = 8
+        # revision 6 (R6-8, R6-11): one soft gradient (no bands), with cumulus domes lit on top
+        S_ = 24
         for k in range(S_):
             f0, f1 = k/S_, (k+1)/S_
             za0, zb0 = base+(ta-base)*f0, base+(tb-base)*f0
             za1, zb1 = base+(ta-base)*f1, base+(tb-base)*f1
-            cv.poly([(a[0], a[1], za0), (b[0], b[1], zb0), (b[0], b[1], zb1), (a[0], a[1], za1)],
-                    fill=haze(face_col((f0+f1)/2), d, 9000), depth=d+300-k*0.01, layer=5)
+            fc = face_col((f0+f1)/2)
+            if cam.pos[2] > top:
+                fc = mix_hex(fc, P['deck_glow'], 0.55*(f0+f1)/2+0.25)
+            cv.poly([(a[0], a[1], za0), (b[0], b[1], zb0), (b[0], b[1], zb1+0.5), (a[0], a[1], za1+0.5)],
+                    fill=haze(fc, d, 9000), depth=d+300-k*0.01, layer=5)
+        L = float(np.linalg.norm(b-a))
+        nj = max(1, int(L//40))
+        for j in range(2*nj):
+            s0 = ((j % nj)+0.5)/nj
+            if hsh(int(a[0]), j, 191) < 0.25:
+                continue
+            m2 = a+(b-a)*s0
+            zc = base+30.0+(j//nj)*110.0+60.0*hsh(int(a[1]), j, 192)
+            r = min(45.0, (top-base)*0.12)*(0.7+0.6*hsh(j, int(a[0]), 193))
+            tdir = (b-a)/max(L, 1e-6)
+            dome = [(m2[0]+tdir[0]*r*1.3*math.cos(q), m2[1]+tdir[1]*r*1.3*math.cos(q), zc+r*0.8*math.sin(q)) for q in np.linspace(0, math.pi, 10)]
+            cv.poly(dome, fill=haze('#F2E2CF', d, 9000), alpha=0.35, depth=d+299.7, layer=5)
+            crease = [(m2[0]+tdir[0]*r*1.3*math.cos(q), m2[1]+tdir[1]*r*1.3*math.cos(q), zc+r*0.18*math.sin(q)) for q in np.linspace(math.pi, 2*math.pi, 8)]
+            cv.line(crease, haze('#9A6C46', d, 9000), w=2.5, alpha=0.4, depth=d+299.69, layer=5)
+        # the wall's foot is cloud too: soft lobes hang below the base line (never a clean arc)
+        tdir = (b-a)/max(L, 1e-6)
+        for j in range(max(1, int(L//35))):
+            m2 = a+(b-a)*((j+0.5)/max(1, int(L//35)))
+            r = 14.0+12.0*hsh(int(m2[0]), j, 194)
+            lobe = [(m2[0]+tdir[0]*r*1.4*math.cos(q), m2[1]+tdir[1]*r*1.4*math.cos(q), base-r*0.8*math.sin(q)) for q in np.linspace(0, math.pi, 9)]
+            cv.poly(lobe, fill=haze(face_col(0.02), d, 9000), alpha=0.9, depth=d+300.2, layer=5)
         cv.line([(a[0], a[1], ta), (b[0], b[1], tb)], haze('#E9DDD6', d, 9000), w=2.5, depth=d+299.5, layer=5)
 
 
 def draw_deck(cv, cam, top=TOP, brk=None, base=BASE, cell=150.0, maxd=60000.0, avoid=None, cleared=None, glint=None, top_fill=True):
     """this coast's deck: underside (from below), cliff face (from the sea), top (from above), break walls"""
     underside(cv, cam, brk=brk, base=base, cell=cell, maxd=maxd, avoid=avoid, cleared=cleared)
+    gap_veils(cv, cam, base=base)
     cliff_face(cv, cam, top, base=base, glint=glint)
     if top_fill:
         deck_top_surface(cv, cam, top, brk=brk, cleared=cleared)
@@ -670,6 +746,51 @@ def draw_deck(cv, cam, top=TOP, brk=None, base=BASE, cell=150.0, maxd=60000.0, a
 def draw_far_decks(cv, cam, top=TOP, dim=0.45):
     """revision 5: there are no other decks"""
     return
+
+
+def village_lights(cv, cam):
+    """the lit hill village under the nearest gap (revision 6): its window lights as warm points"""
+    for k in range(34):
+        x = VILLAGE[0]+380*(hsh(k, 21)-0.5); y = VILLAGE[1]+300*(hsh(k, 22)-0.5)
+        p = np.array([x, y, 6.0])
+        cc = cam.to_cam(p)
+        if cc[2] < 50:
+            continue
+        dd = float(np.linalg.norm(cc))
+        dd = -1e6-90+dd*1e-6 if cam.pos[2] > 1400 else dd-1
+        cv.dot(p, mix_hex(P['win_lit'], P['warm_white'], 0.5), 9.0, depth=dd, layer=5, alpha=0.25)
+        cv.dot(p, mix_hex(P['win_lit'], P['warm_white'], 0.6), 3.6, depth=dd-1e-7, layer=5)
+
+
+def gap_rims(cv, cam, top):
+    """from above, the gaps' edges are soft cloud (a feathered rim of lit cumulus), never a cut"""
+    if cam.pos[2] <= top:
+        return
+    for g in GAPS:
+        c = g.centroid
+        cc = cam.to_cam(np.array([c.x, c.y, top]))
+        if cc[2] < 100:
+            continue
+        d = float(np.linalg.norm(cc))
+        col = haze(mix_hex(P['deck_lit'], P['deck_glow'], 0.35), d, 30000)
+        ppm = cam.fpx/cc[2]
+        ring = [(px_, py_, top+1) for (px_, py_) in list(g.exterior.coords)]
+        for k, (wm, a) in enumerate(((170.0, 0.3), (95.0, 0.45), (40.0, 0.6))):
+            cv.line(ring, col, w=max(2.0, min(70.0, wm*ppm)), alpha=a, depth=-1e6-60+d*1e-4-k*1e-6, layer=5)
+
+
+def gap_veils(cv, cam, base=BASE):
+    """revision 6: seen from below, the hill-crest gaps are soft breaks: their edges veiled in haze (a
+    hard-edged lens of sky would read as an object)"""
+    if cam.pos[2] >= base:
+        return
+    for g in GAPS:
+        c = g.centroid
+        d = math.hypot(c.x-cam.pos[0], c.y-cam.pos[1])
+        # looking up through a 1-2 km gap from several km away, the line of sight meets the gap's far wall
+        # (cloud), never the sky: the gap reads as a slightly lighter patch of underside
+        pts = [(px_, py_, base-0.6) for (px_, py_) in list(g.exterior.coords)[:-1]]
+        cv.poly(pts, fill=haze(mix_hex(P['deck_base'], P['deck_cliffband'], 0.6), d, 14000.0, to=P['deck_base_hz']), alpha=1.0, depth=2e9+d-5, layer=1)
 
 
 def deck_pocket(cv, cam, x, y, r, strength=1.0, base=BASE):
@@ -759,11 +880,15 @@ def draw_bead(cv, cam, p, dia, smear=0.0, glyph=None, font=None, layer=5, depth=
         cv.poly(pts2, fill=P['warm_white'], alpha=0.9*alpha, depth=depth-1e-4, layer=layer)
 
 
-def draw_capsule(cv, cam, p, u, v, glyph, font, line_h, dia, layer=5, depth=None, measure=None):
-    """a token capsule: honey, length = glyph width + 0.35 line height, ink glyph inside"""
+def draw_capsule(cv, cam, p, u, v, glyph, font, line_h, dia, layer=5, depth=None, measure=None, grow=0.35, vs=1.0):
+    """a token capsule: honey, length = glyph width + 0.35 line height, ink glyph inside. grow: the
+    margin as it forms (a capsule cracked from a word starts at its glyph width); vs: the share of its
+    height still below the base as it sinks into it (its top stays on the base line)"""
     p, u, v = np.asarray(p, float), np.asarray(u, float), np.asarray(v, float)
     gw = font.width(glyph, line_h)
-    L = gw+0.35*line_h
+    L = max(gw+grow*line_h, 0.85*gw)
+    v_full = v
+    v = v*vs
     r = dia/2
     half = max(L/2-r, 0)
     pts = []
@@ -781,7 +906,8 @@ def draw_capsule(cv, cam, p, u, v, glyph, font, line_h, dia, layer=5, depth=None
     for a in np.linspace(math.pi/2, 3*math.pi/2, 8):
         pts2.append(p+u*(-cw+r*0.62*math.cos(a))+v*r*0.62*math.sin(a))
     cv.poly(pts2, fill=P['warm_white'], depth=depth-1e-3, layer=layer)
-    cv.text(glyph, font, p-v*line_h*0.28, u, v, line_h, P['ink'], layer=layer, depth=depth-2e-3, measure=measure)
+    if vs > 0.25:
+        cv.text(glyph, font, p-v_full*line_h*vs*0.28, u, v_full, line_h*vs, P['ink'], layer=layer, depth=depth-2e-3, measure=measure)
     return 2*half+dia
 
 
@@ -844,7 +970,7 @@ def rain_shafts(select, brk=None, region=None):
 CURTAIN_D = 2500.0
 
 
-def thread_reads(cam, x, y, h, ztop=BASE, brk=None):
+def thread_reads(cam, x, y, h, ztop=BASE, brk=None, front=None):
     """a thread is drawn only where it reads as rain from the cloud: its top is either on the
     underside in frame or enters through the frame's top edge where the underside itself is
     behind it (never out of open sky past the deck's end); its landing on a roof is in frame
@@ -858,9 +984,12 @@ def thread_reads(cam, x, y, h, ztop=BASE, brk=None):
         # fall onto whatever lies behind it (open shore, river, street)
         return False
     if cam.pos[2] >= BASE and ztop == BASE:
-        # seen from above the deck: only where the line of sight to the roof passes through the break
+        # seen from above the deck: only where the line of sight to the roof passes through the break,
+        # or (Act 4's spreading film, revision 6) passes east of the film's front, under which it hangs
         dvec = np.array([x, y, h])-cam.pos
         hit = cam.pos+dvec*(BASE-cam.pos[2])/dvec[2]
+        if front is not None:
+            return hit[0] > front
         return brk is not None and in_break(hit[0], hit[1], brk)
     rt = cam.px(np.array([x, y, ztop]))
     if rt[2] > cam.near and -20 <= rt[0] <= 1940 and rt[1] >= 0:
@@ -878,8 +1007,12 @@ def thread_reads(cam, x, y, h, ztop=BASE, brk=None):
             hi = m
     pc = np.array([x, y, lo])
     dvec = pc-cam.pos
-    if dvec[2] <= 0 or cam.pos[2] >= BASE:
+    if cam.pos[2] >= BASE:
         return False
+    if dvec[2] <= 0:
+        # revision 6: the camera is under the deck looking down; the thread runs on above the frame's top
+        # edge to the underside overhead (rain_shafts are only under the deck), so it reads as rain
+        return under_deck(x, y, brk)
     hit = cam.pos+dvec*(BASE-cam.pos[2])/dvec[2]
     return under_deck(hit[0], hit[1], brk)
 
@@ -888,7 +1021,7 @@ def thread_reads(cam, x, y, h, ztop=BASE, brk=None):
 
 def draw_rain(cv, cam, select, t=0.0, maxd=7000, age=99.0, every=1, region=None, brk=None,
               near_min=20.0, spacing=16.0, curtain=True, pockets=True, ztop=BASE, avoid=None, stats=None,
-              bright=1.0, back=False, keep=None, order=None):
+              bright=1.0, back=False, keep=None, order=None, front=None):
     """rev 4 rain (R4-11): every active shaft is a faint thread from the deck base to its roof
     with its beads sliding down it; threads stand >= `spacing` px apart at the base line on
     screen (nearest kept first); beyond 2.5 km the rain is a soft striated curtain card."""
@@ -920,7 +1053,7 @@ def draw_rain(cv, cam, select, t=0.0, maxd=7000, age=99.0, every=1, region=None,
         if st and sb:
             if (st[0] < -W2 and sb[0] < -W2) or (st[0] > W2 and sb[0] > W2) or (st[1] > H2 and sb[1] > H2) or (st[1] < -H2 and sb[1] < -H2):
                 continue
-        if not thread_reads(cam, x, y, h, ztop, brk):
+        if not thread_reads(cam, x, y, h, ztop, brk, front):
             continue
         segs = [(h, ztop)]
         if avoid is not None:
@@ -960,10 +1093,11 @@ def draw_rain(cv, cam, select, t=0.0, maxd=7000, age=99.0, every=1, region=None,
         grid.setdefault((gx, gy), []).append(key)
         # the thin thread stays whole behind the text (cutting it leaves a hole that reads as a
         # label shape); only its beads, the busy marks, leave the clearing
-        thread(cv, cam, x, y, ztop, h, alpha=bright*(0.3 if dh < 1200 else 0.3-0.1*min(1, (dh-1200)/1300)))
+        thread(cv, cam, x, y, ztop, h, alpha=bright*(0.3 if dh < 600 else 0.3-0.23*min(1, (dh-600)/1400)))
         cut = None if len(segs) == 1 and segs[0] == (h, ztop) else (
             (segs[0][1] if segs[0][0] == h else h), (segs[-1][0] if segs[-1][1] == ztop else ztop))
-        shaft_beads(cv, cam, x, y, h, ph+t, ztop=ztop, age=age, every=every, alpha=min(1.0, bright*1.2), back=back, cut=cut)
+        far_k = 1.0-0.8*min(1.0, max(dh-600.0, 0.0)/1400.0)
+        shaft_beads(cv, cam, x, y, h, ph+t, ztop=ztop, age=age, every=every, alpha=min(1.0, bright*1.2)*far_k, back=back, cut=cut)
         if pockets and dh < 1800 and ztop == BASE:
             deck_pocket(cv, cam, x, y, 22.0, 0.7)
         n += 1
@@ -981,7 +1115,7 @@ def draw_rain(cv, cam, select, t=0.0, maxd=7000, age=99.0, every=1, region=None,
         # soft vertical striations only (overlapping translucent cards read as boxes)
         for k, s in enumerate((-0.7, -0.25, 0.2, 0.65)):
             p = c+cam.right*95*s
-            cv.line([(p[0], p[1], h), (p[0], p[1], ztop)], col, w=2.5, alpha=bright*(0.08+0.04*hsh(kx, ky, 90+k)), depth=d-0.1*k, layer=5)
+            cv.line([(p[0], p[1], h), (p[0], p[1], ztop)], col, w=2.0, alpha=bright*(0.04+0.03*hsh(kx, ky, 90+k)), depth=d-0.1*k, layer=5)
 
 def street_lanes():
     """open-ground lanes for rising words: street centrelines between blocks"""
@@ -1020,7 +1154,7 @@ def word_texture(cv, cam, p, lh, px, depth, alpha=0.95, seed=0, col=None):
 
 
 def draw_rising_words(cv, cam, density=0.5, zmax=590, maxd=6000, t=0.0, zmin=8.0, region=None, maxpx=26, back=False,
-                      alpha=1.0, law=45.0):
+                      alpha=1.0, law=45.0, clear=None, speed=1.0):
     """far rising words over streets (revision 5): glyph texture, size = height / 45"""
     for (x, y, i, j) in LANES:
         if hsh(i, j, 60) > density:
@@ -1029,7 +1163,7 @@ def draw_rising_words(cv, cam, density=0.5, zmax=590, maxd=6000, t=0.0, zmin=8.0
             continue
         for k in range(3):
             # exponential rise: heights spread evenly in log space (time reversed in the rewind)
-            u = (hsh(i, j, 61+k)+(-t if back else t)*0.37) % 1.0
+            u = (hsh(i, j, 61+k)+(-t if back else t)*0.37*speed) % 1.0
             z = zmin*math.exp(math.log(zmax/zmin)*u)
             p = np.array([x, y, z])
             d = float(np.linalg.norm(p-cam.pos))
@@ -1042,12 +1176,19 @@ def draw_rising_words(cv, cam, density=0.5, zmax=590, maxd=6000, t=0.0, zmin=8.0
             px = lh*cam.fpx/cc[2]
             if px > maxpx or px < 1.2:  # near words are drawn as words by the board itself
                 continue
+            if clear is not None:
+                sx, sy = cc[0]/cc[2]*cam.fpx+960, 540-cc[1]/cc[2]*cam.fpx
+                hw = lh*2.6*cam.fpx/cc[2]
+                if clear[0]-hw < sx < clear[2]+hw and clear[1]-px < sy < clear[3]+px:
+                    continue
             word_texture(cv, cam, p, lh, px, d, alpha=0.95*alpha, seed=i*31+j*7+k)
 
 
 # ------------------------------------------------------------------ electricity (revision 5, R5-13)
-T_ELECTRON, T_QUAY_LIT = 61.64, 64.10      # pulses leave the plant on "the electron stream"; the quay lit last
-T_TOKEN, T_TOKEN_END = 64.67, 66.40        # on "the token stream" the rain warms the same blocks in the same order
+T_ELECTRON, T_QUAY_LIT = 61.64, 64.30      # pulses leave the plant on "the electron stream"; the quay lit last (revision 6)
+T_TOKEN, T_TOKEN_END = 64.60, 66.40        # on "the token stream" (64.51) the rain warms the same blocks in the same order
+T_DIM = (60.9, 61.5)                       # the stage turns down: rain to 25 %, windows to 20 %
+PULSE_V = 450.0                            # pulses run the corridors at 450 m/s
 SUBSTATIONS = [(-650.0, -150.0), (1050.0, -260.0), (1650.0, -700.0)]   # old town, new town, quay
 
 
@@ -1055,15 +1196,15 @@ def pylon_corridors():
     """3 corridors meeting only at the plant: north-west to the river and the old town, north-east to
     the new town, east to the quay"""
     sx, sy = STATION
-    return [((sx-60, sy+25), (-150.0, -560.0), SUBSTATIONS[0]),
-            ((sx+60, sy+20), (650.0, -520.0), SUBSTATIONS[1]),
-            ((sx+70, sy-10), (1000.0, -770.0), SUBSTATIONS[2])]
+    return [((sx-30, sy+32), (-580.0, -640.0), SUBSTATIONS[0]),                     # north to the old town
+            ((sx+40, sy+30), (-150.0, -620.0), (420.0, -560.0), SUBSTATIONS[1]),    # north-east along the meadows' south edge
+            ((sx+68, sy-5), (560.0, -1060.0), SUBSTATIONS[2])]                     # east to the quay
 
 
 def arrival(x, y):
     """when the current reaches a point: outward from the plant, the quay last (by 1:04.1)"""
     d = math.hypot(x-STATION[0], y-STATION[1])
-    return T_ELECTRON+(T_QUAY_LIT-T_ELECTRON)*min(d/1650.0, 1.0)
+    return T_ELECTRON+(T_QUAY_LIT-T_ELECTRON)*min(d/2250.0, 1.0)
 
 
 def token_arrival(x, y):
@@ -1074,11 +1215,13 @@ def token_arrival(x, y):
 def window_tint(t):
     """lit-window colour per building over line 22: pale blue-white as the current arrives, honey as the
     rain warms them"""
+    dimc = mix_hex(P['win_lit'], P['win_dark'], 0.8*min(max((t-T_DIM[0])/(T_DIM[1]-T_DIM[0]), 0.0), 1.0))
+
     def f(b):
         c = b.c
         ta = arrival(c[0], c[1])
         if t < ta:
-            return P['win_dark'] if t >= T_ELECTRON-0.6 else None
+            return dimc if t >= T_DIM[0] else None
         col = mix_hex(P['win_lit'], P['electric'], 0.25+0.45*math.exp(-(t-ta)/0.7))
         tw = token_arrival(c[0], c[1])
         if t >= tw:
@@ -1154,9 +1297,9 @@ def draw_grid(cv, cam, t=0.0, pulses=False, maxd=12000, lamps=True):
             lit = t >= ta
             cv.line([pa, mid, pb], haze('#B8C8DA' if lit else '#8E9AAA', d, 9000), w=3.0, depth=d-1, layer=5)
         if pulses:
-            # pulses: 10-30 px long, constant speed (700 m/s), one every 0.45 s, from the plant outward
-            V = 700.0
-            for m in range(12):
+            # pulses: constant speed (450 m/s, revision 6), one every 0.45 s, from the plant outward
+            V = PULSE_V
+            for m in range(16):
                 s_ = (t-T_ELECTRON)*V-m*V*0.45
                 if s_ < 0 or s_ > cum[-1]:
                     continue
@@ -1209,10 +1352,27 @@ def draw_grid(cv, cam, t=0.0, pulses=False, maxd=12000, lamps=True):
                        depth=d-0.5, layer=5)
 
 
-def draw_station(cv, cam, t=0.0, plume=True):
-    """the power station (revision 5): a brick turbine hall 130 x 60 m with tall lit windows, four
-    180 m stacks, a soft white plume bending south-west and fading below 300 m"""
+def draw_station(cv, cam, t=0.0, plume=None):
+    """the power station (revision 6): a brick turbine hall 130 x 60 m, four 220 m stacks; lit (tall
+    windows) and smoking (a soft white plume bending south-west, fading below 300 m) only in line 22
+    (1:00.9-1:07.6); elsewhere an unlit far silhouette"""
     sx, sy = STATION
+    lit = 60.9 <= t < 67.8
+    if plume is None:
+        plume = lit
+    if not lit:
+        # far level of detail: hall and stacks as one dark silhouette
+        cc = cam.to_cam(np.array([sx, sy, 100.0]))
+        if cc[2] < 10:
+            return
+        d = float(np.linalg.norm(cc))
+        col = haze('#5A4C4A', d, 9000)
+        cv.poly([(sx+65, sy-30, 0), (sx+65, sy+30, 0), (sx+65, sy+30, 34), (sx+65, sy-30, 34)], fill=col, depth=d, layer=5)
+        for xx in (sx-48, sx-16, sx+16, sx+48):
+            c = np.array([xx, sy, 34.0])
+            cv.poly([c-cam.right*4.5, c+cam.right*4.5, c+cam.right*3.5+np.array([0, 0, STACK_H-34]), c-cam.right*3.5+np.array([0, 0, STACK_H-34])],
+                    fill=col, depth=d-0.5, layer=5)
+        return
     hall = Building(sx-65, sx+65, sy-30, sy+30, 34.0, 'plant', P['brick_dark'], '#5E4A44', -9, 0)
     d = float(np.linalg.norm(hall.c-cam.pos))
     for (Pp, k, n) in box_faces(hall, cam):
@@ -1232,18 +1392,18 @@ def draw_station(cv, cam, t=0.0, plume=True):
         c = np.array([xx, sy, 34.0])
         r = cam.right*4.5
         dd = float(np.linalg.norm(c+np.array([0, 0, 70])-cam.pos))
-        st = [c-r, c+r, c+cam.right*3.5+np.array([0, 0, 146]), c-cam.right*3.5+np.array([0, 0, 146])]
+        st = [c-r, c+r, c+cam.right*3.5+np.array([0, 0, STACK_H-34]), c-cam.right*3.5+np.array([0, 0, STACK_H-34])]
         cv.poly(st, fill=haze('#7A6A66', dd), line=haze(P['outline'], dd), w=2, depth=dd-k*0.01-2, layer=5)
     if plume:
-        # bending south-west with the wind, rising to about 280 m and fading below 300 m: a soft tapered band
-        n = 16
-        cl, cr = [], []
-        for k in range(n):
-            ph = k/(n-1)
-            pc = np.array([sx-260*ph, sy-200*ph, 185+95*(1-math.exp(-3*ph))])
-            r = 10+40*ph
-            cl.append(pc-cam.right*r+np.array([0, 0, 0.4*r])); cr.append(pc+cam.right*r-np.array([0, 0, 0.3*r]))
-        for j, (a0, a1) in enumerate(((0, 6), (5, 11), (10, 16))):
-            pts = cl[a0:a1]+cr[a0:a1][::-1]
-            dd = float(np.linalg.norm(cl[(a0+a1)//2]-cam.pos))
-            cv.poly(pts, fill=haze('#D6D0D4', dd), alpha=(0.55, 0.32, 0.14)[j], depth=dd+5-j*0.01, layer=5)
+        # a soft plume of overlapping puffs from the stack tops, bending south-west with the wind, rising to
+        # about 300 m and thinning out (revision 6: smoke, never a sail)
+        for k in range(26):
+            ph = k/25
+            for j, xx in enumerate((sx-48, sx-16, sx+16, sx+48)):
+                if k > 8 and j % 2:
+                    continue
+                pc = np.array([xx-280*ph, sy-210*ph, STACK_H+4+80*(1-math.exp(-3*ph))])
+                r = 7+38*ph
+                dd = float(np.linalg.norm(pc-cam.pos))
+                puff = [pc+cam.right*r*math.cos(q)*(1+0.15*math.sin(3*q+k))+np.array([0, 0, r*0.75*math.sin(q)]) for q in np.linspace(0, 2*math.pi, 14)]
+                cv.poly(puff, fill=haze('#DCD6D8', dd), alpha=0.16*(1-ph)**1.2+0.02, depth=dd+5-k*0.001, layer=5)

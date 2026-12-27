@@ -1,9 +1,17 @@
-"""Measured checks for the animatic v2 (run after build_animatic.py --render).
+"""Measured checks for the animatic v3 (run after build_animatic.py --render).
 
 python3 measure_animatic.py            -> prints every check and writes 03-animatic/measurements.json
 
-1. stillness: the mp4 at 10 fps, 320x180 grey; for each 0.1 s step the share of pixels whose
-   level changes by more than 6 (of 255). Lists every run longer than 2 s below 1 % and below 3 %.
+0. stillness by the rules reviewer's method (review-rules-v2.md, "How it was measured"; the same metric
+   as plan_checks/r6_measure_animatic.py): the film decoded to 320 x 180 grey, the 10 fps drawing
+   sequence (frames 2, 5, 8 ...), per 0.5 s step the share of pixels changing by more than 8 levels
+   (whole) and how many cells of a 4 x 4 grid have more than 2 % of their pixels so changed. A step is
+   NEAR-STILL when whole < 4 % and at most one grid row is active, MOSTLY UNCHANGED when fewer than 8
+   of the 16 cells are active. Any run of either kind longer than 2.0 s fails (the final fade excluded).
+   Jumps: a 0.1 s step whose mean difference is above 2.5 x the local median (+-1 s) and above 6, with
+   more than 30 % of the pixels changing by more than 8 levels, is a single-step jump of a large area.
+1. stillness (v2's whole-frame metric, kept for comparison): for each 0.1 s step the share of pixels
+   whose level changes by more than 6 (of 255). Lists every run longer than 2 s below 1 % and below 3 %.
 2. lines: for every v8 line, the share of its spoken span during which a board of that line is
    on screen (moving_boards.schedule()).
 3. reveals: from the frame logs' measured text: "cup" absent before 1:39.13; the paper title
@@ -65,6 +73,59 @@ def stillness():
     return res, share
 
 
+def grid_stillness():
+    W, H = 320, 180
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', MP4, '-vf', f'scale={W}:{H}:flags=area,format=gray', '-f', 'rawvideo', '-'],
+                       capture_output=True, check=True)
+    F = np.frombuffer(r.stdout, np.uint8).reshape(-1, H, W)
+    seq = F[2::3].astype(np.int16)
+    ts = (np.arange(len(seq))*3+2)/30.0
+    rows = []
+    for i in range(len(seq)-5):
+        d = np.abs(seq[i]-seq[i+5]) > 8
+        cells = d.reshape(4, H//4, 4, W//4).mean(axis=(1, 3)) > 0.02
+        rows.append((ts[i], float(d.mean()), int(cells.sum()), int(cells.any(axis=1).sum())))
+    R = np.array(rows)
+    keep = R[:, 0] < 144.3                          # the fade to black (2:24.4-2:25.4) is the planned end
+    near = (R[:, 1] < 0.04) & (R[:, 3] <= 1) & keep
+    most = (R[:, 2] < 8) & keep
+
+    def runs(mask):
+        out, start, n = [], None, 0
+        for t, m in zip(R[:, 0], mask):
+            if m:
+                if n == 0:
+                    start = t
+                n += 1
+            else:
+                if n:
+                    out.append((round(float(start), 2), round(n*0.1, 1)))
+                n = 0
+        if n:
+            out.append((round(float(start), 2), round(n*0.1, 1)))
+        return out
+    nr, mr = runs(near), runs(most)
+    # single-step jumps on the 10 fps sequence
+    step = np.array([np.abs(seq[i+1]-seq[i]).mean() for i in range(len(seq)-1)])
+    share = np.array([(np.abs(seq[i+1]-seq[i]) > 8).mean() for i in range(len(seq)-1)])
+    jumps = []
+    for i in range(len(step)):
+        lo, hi = max(0, i-10), min(len(step), i+11)
+        med = float(np.median(np.r_[step[lo:i], step[i+1:hi]])) if hi-lo > 1 else 0.0
+        if step[i] > 6 and step[i] > 2.5*max(med, 0.5) and share[i] > 0.30 and ts[i] < 144.3:
+            jumps.append((round(float(ts[i]), 2), round(float(step[i]), 1), round(float(med), 1), round(float(share[i])*100)))
+    np.savez(os.path.join(D, 'logs', 'grid_v3.npz'), R=R)
+    per_line = []
+    for (n, s_, e, txt) in v8_times.lines():
+        m = (R[:, 0] >= s_-0.3) & (R[:, 0] <= e+0.3)
+        per_line.append(dict(line=n, mean_whole_pct=round(float(R[m, 1].mean())*100, 1), min_cells=int(R[m, 2].min()),
+                             mean_cells=round(float(R[m, 2].mean()), 1)))
+    return dict(near_still_runs_over_1s=[r_ for r_ in nr if r_[1] > 1.0], mostly_unchanged_runs_over_1s=[r_ for r_ in mr if r_[1] > 1.0],
+                fail_runs_over_2s=[r_ for r_ in nr+mr if r_[1] > 2.0], longest_near=max([r_[1] for r_ in nr], default=0.0),
+                longest_mostly=max([r_[1] for r_ in mr], default=0.0), min_cells=int(R[keep, 2].min()),
+                mean_cells=round(float(R[keep, 2].mean()), 1), jumps=jumps, per_line=per_line)
+
+
 def lines_check():
     import moving_boards as M
     S = M.schedule()
@@ -91,7 +152,7 @@ def load_logs(kind='measures'):
     rows (the same world, measured with the final measuring code), falling back to the frame logs"""
     rows = []
     if kind == 'measures':
-        for p in glob.glob(os.path.join(D, 'logs', 'measures_v2_*.json')):
+        for p in glob.glob(os.path.join(D, 'logs', 'measures_v3_*.json')):
             rows += json.load(open(p))
     if not rows:
         for p in glob.glob(os.path.join(FR, 'log_part*_of4_*.json')):
@@ -172,7 +233,7 @@ def otsu_ratio(Y):
 
 
 def contrast(rows):
-    want = ['hero line', 'her answer', 'room ', 'paper title', 'board: "cup"', 'board: callout "cup"', 'message', 'river']
+    want = ['hero line', 'hamburger', 'strip', 'her answer', 'room ', 'Spanish', 'paper title', 'board:', 'message', 'river']
     out = {}
     for r in rows:
         p = os.path.join(FR, f"f_{r['frame']:05d}.jpg")
@@ -209,10 +270,14 @@ def main():
     fails = sorted(set(r['t'] for r in frows if not r['ok']))
     rows = load_logs('measures')
     st, share = stillness()
-    res = dict(frames_logged=len(frows), measured_samples=len(rows), failed_frames=fails, stillness=st, lines=lines_check(),
+    gs = grid_stillness()
+    res = dict(frames_logged=len(frows), measured_samples=len(rows), failed_frames=fails, grid_stillness=gs, stillness=st, lines=lines_check(),
                reveals=reveals(rows), em=ems(rows), contrast=contrast(rows))
     print('frames logged', len(frows), 'measured samples', len(rows), 'failed', fails)
-    print('stillness:', json.dumps(st))
+    print('grid stillness (reviewer method):', json.dumps({k: v for k, v in gs.items() if k != 'per_line'}))
+    for L in gs['per_line']:
+        print(f"  line {L['line']:2d}: mean change {L['mean_whole_pct']:5.1f} %, cells min {L['min_cells']:2d} mean {L['mean_cells']:4.1f}")
+    print('stillness (v2 metric):', json.dumps(st))
     for L in res['lines']:
         if L['own_share'] < 1.0:
             print(f"line {L['line']:2d} {mm(L['start'])}-{mm(L['end'])}: own board {L['own_share']*100:.0f} %, also {L['others']}")

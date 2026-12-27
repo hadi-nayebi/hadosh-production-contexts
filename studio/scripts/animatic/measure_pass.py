@@ -2,7 +2,7 @@
 (timeline.world_at) at each sampled time on the 10 fps grid and records every must-read text's
 em and box, as the frame logs do. Used by measure_animatic.py for em, reveals and contrast.
 
-python3.13 measure_pass.py [--part P --of N]   -> 03-animatic/logs/measures_v2_P.json
+python3.13 measure_pass.py [--part P --of N]   -> 03-animatic/logs/measures_v3_P.json
 Sampled: every 0.5 s of the film, and every 0.1 s around the reveals (title by "Need" 1:30.53,
 "cup" on "next word" 1:39.13, "river" on "turn" 2:19.66) and the hero line's first second.
 """
@@ -47,7 +47,7 @@ def main():
             out.append(dict(frame=fr, t=round(t, 3), board=bid, ok=False, measures=[], err=repr(ex)))
         print(fr, round(t, 2), [(m['name'], m['em']) for m in cv.measures], flush=True)
     os.makedirs(OUT, exist_ok=True)
-    with open(os.path.join(OUT, f'measures_v2_{a.part}.json'), 'w') as fh:
+    with open(os.path.join(OUT, f'measures_v3_{a.part}.json'), 'w') as fh:
         json.dump(out, fh, indent=0)
 
 
