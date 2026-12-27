@@ -1,0 +1,52 @@
+u4 source 1376 judged 1376 named_unjudged 0 difference 0
+u4 owner_kinds {'CAMERA': 1, 'CURVE': 49, 'EMPTY': 201, 'FONT': 102, 'LIGHT': 1, 'MESH': 1022} count_outside 0
+u4 verdicts {'PASS-NONE': 1376}
+masks_recorded 0 movieclips_recorded 0 tracks_recorded 0
+u4 modifiers {'BEVEL': 253, 'WEIGHTED_NORMAL': 253} mask_modifiers 0
+u4 constraints {} tracking_constraints 0
+u4 compositor_nodes ['CompositorNodeComposite', 'CompositorNodeMixRGB', 'CompositorNodeRLayers'] clip_nodes 0
+u4 sequencer_strips 0 active_clip_recorded 0 top_level_keys 16 counts_keys 13 masks_key 0 movieclips_key 0
+synonym dump-v3.json mask 0
+synonym dump-v3.json movieclip 0
+synonym dump-v3.json tracking 0
+synonym dump-v3.json track 0
+synonym dump-v3.json marker 1
+synonym dump-v3.json stabil 0
+synonym dump-v3.json active_clip 0
+synonym geom-v3.json mask 0
+synonym geom-v3.json movieclip 0
+synonym geom-v3.json tracking 0
+synonym geom-v3.json track 0
+synonym geom-v3.json marker 0
+synonym geom-v3.json stabil 0
+synonym geom-v3.json active_clip 0
+synonym sdna-v3.json mask 0
+synonym sdna-v3.json movieclip 0
+synonym sdna-v3.json tracking 0
+synonym sdna-v3.json track 0
+synonym sdna-v3.json marker 0
+synonym sdna-v3.json stabil 0
+synonym sdna-v3.json active_clip 0
+synonym extras-v3.json mask 0
+synonym extras-v3.json movieclip 0
+synonym extras-v3.json tracking 0
+synonym extras-v3.json track 0
+synonym extras-v3.json marker 0
+synonym extras-v3.json stabil 0
+synonym extras-v3.json active_clip 0
+field_synonyms claimed_marker_key 1 count_outside 0
+extractor_reads bpy.data.masks 0
+extractor_reads bpy.data.movieclips 0
+extractor_reads mask 0
+extractor_reads movieclip 0
+extractor_reads tracking 0
+extractor_reads active_clip 0
+mask_tracking_csv_rows 1376
+reference_u3 source 1631 judged 1631 named_unjudged 0 difference 0
+reference_u3 owner_kinds {'CAMERA': 1, 'CURVE': 49, 'EMPTY': 271, 'FONT': 91, 'LIGHT': 1, 'MESH': 1218} count_outside 0
+reference_u3 verdicts {'PASS-NONE': 1631}
+reference_u3 masks_recorded 0 movieclips_recorded 0
+reference_u3 modifiers {'BEVEL': 253, 'WEIGHTED_NORMAL': 253} mask_modifiers 0
+reference_u3 constraints {'COPY_LOCATION': 5, 'STRETCH_TO': 2} tracking_constraints 0
+reference_u3 compositor_nodes ['CompositorNodeComposite', 'CompositorNodeMixRGB', 'CompositorNodeRLayers'] clip_nodes 0
+reference_u3 sequencer_strips 0 active_clip_recorded 0 top_level_keys 16 counts_keys 13 masks_key 0 movieclips_key 0

@@ -1,0 +1,11 @@
+plant slide            verdict POP-SLIDE bounce False
+plant pop              verdict POP-IN-PLACE bounce False
+plant grow-straight    verdict GROW-SLIDE bounce False
+plant grow-straight NO-BOUNCE flagged
+plant grow-arc-bounce  verdict GROW-ARC bounce True
+plant nan              verdict NONFINITE bounce False
+reference unit3 c01 keys 1582 events 214 verdicts {'GROW-ARC': 43, 'GROW-IN-PLACE': 42, 'GROW-SLIDE': 4, 'PARTIAL-GROW': 12, 'POP-IN-PLACE': 48, 'POP-SLIDE': 56, 'SHORT': 9}
+reference POP-SLIDE 56 (axis/notch assembly slide is locked precedent)
+reference grow entrances 89 bounce-flagged 31 tf median 15.0
+reference grow-arc 43 apex-ratio median 0.844 tf median 22.0
+KNOWN-BAD PASS

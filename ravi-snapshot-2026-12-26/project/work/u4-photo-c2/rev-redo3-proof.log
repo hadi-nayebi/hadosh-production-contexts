@@ -1,0 +1,153 @@
+spec {"_note": "U4 photo (B040, chunk C2): re-exposed from the GEN scene and applied by kit/photo_apply.py after the C2 blend is built and checked (Unit 3 U3-PHOTO-APPLY pattern); the packed v3 image never shows. Owned by the C2 photo job; C1 never reads it.", "capture_frame": 697, "capture_source": "derived from v3 shutter-blade motion by unit3-build/check_photo_reexpose.py derive_capture_frame with RIG_ROOTS (Flash, B040, B040 | Photograph) on unit4-build/dump v3 (last frame before the blades enter the view: 696-697 clear, 698 enter, full 701, clear 705); log work/u4-c2-rows/build.log", "exposure_dir": "work/u4-photo-reexpose", "images": {"draft": "B040-exposure-draft.png", "final": "B040-exposure-final.png"}, "manifest": "manifest.json", "material": "B040 | Photograph", "resolutions": {"draft": [512, 288], "final": [1280, 720]}, "surfaces": ["Photo | Full frame"]}
+spec_sha256 d3fdb55f046403a1aff3e3e3f6120910283d403e227da6b640db88e36f9812db
+PASS capture_frame_is_697 697
+PASS exposure_dir 
+PASS exposure_dir_absent_now whole-unit build must create it by re-exposure, not reuse U5 dir silently
+gen-c02 derived_capture 697 blade_coverage [(696, 0.0), (697, 0.0), (698, 0.0556), (699, 0.4444), (700, 0.8333), (701, 1.0), (702, 0.8889), (703, 0.6111), (704, 0.2778), (705, 0.0), (706, 0.0), (707, 0.0)]
+PASS gen-c02_capture_697 
+v3 derived_capture 697 blade_coverage [(696, 0.0), (697, 0.0), (698, 0.0556), (699, 0.4444), (700, 0.8333), (701, 1.0), (702, 0.8889), (703, 0.6111), (704, 0.2778), (705, 0.0), (706, 0.0), (707, 0.0)]
+PASS v3_capture_697 
+gen-c02 dump frames 651 1328 source /home/hatch/workspace/projects/section-zero-blender/unit4-build/Picture-04-GEN-c02.blend sha256_before ab774922b49447a4b9bf82ace2fadfb80e1ea705d5abc0d8728b618dff6adce1
+drawn_span Photo | Full frame (708, 791)
+drawn_span Flash (696, 707)
+drawn_span B040 (692, 701)
+drawn_span B040 | Photograph (708, 791)
+PASS print_span_708_791 
+blend_sha256 Picture-04-GEN-c01.blend dcb322350550966f4eed4846a12348a8023023374460550221d77f78bbc7395a
+blend_sha256 Picture-04-GEN-c02.blend ab774922b49447a4b9bf82ace2fadfb80e1ea705d5abc0d8728b618dff6adce1
+blend_sha256 Picture-04-GEN-c02-retimed.blend 4a454fd1666d56cf663989c3d02e7ed9b4c4aa332e07a14aabef16f50ca1e8c0
+PASS c02_dump_binds_c02_blend 
+u5_manifest blend_sha256 eb1a4de36cb57537aa9c0ed2dff932cf0d72b00da973e4a7b026ea28fa33e430 capture 697 retimed 688
+u5_manifest_valid_only_for_its_own_blend_sha B040-exposure-draft.png [512, 288]
+PASS u5_stale_refused_Picture-04-GEN-c01.blend exposure was rendered from blend eb1a4de36cb5, not this blend dcb322350550 (stale exposure refused)
+PASS u5_stale_refused_Picture-04-GEN-c02.blend exposure was rendered from blend eb1a4de36cb5, not this blend ab774922b494 (stale exposure refused)
+PASS u5_stale_refused_Picture-04-GEN-c02-retimed.blend exposure was rendered from blend eb1a4de36cb5, not this blend 4a454fd1666d (stale exposure refused)
+PASS manifest_mutant_capture_698 exposure capture_frame 698 != spec capture_frame 697 (wrong-frame exposure refused)
+PASS manifest_mutant_capture_bool exposure capture_frame True != spec capture_frame 697 (wrong-frame exposure refused)
+PASS manifest_mutant_final_res_in_draft exposure images.draft resolution [1280, 720] != spec [512, 288] (wrong render-kind exposure refused)
+exposure draft sha256 8da5bf9dcc3cf6c15bb5b5b24bc0b0d6272ea1d39de0f33e0a0771993608eeba size [512, 288]
+PASS exposure_draft_hash 
+PASS exposure_draft_size 
+exposure final sha256 cd81a988c87787097e5b878bee8ff29e9bec9c439717e2f93e58e36c109b89b5 size [1280, 720]
+PASS exposure_final_hash 
+PASS exposure_final_size 
+PASS c02_no_apply_record 
+check_no_record ['no photo-apply record for /home/hatch/workspace/projects/section-zero-blender/unit4-build/Picture-04-GEN-c02.blend: the old packed picture may still be showing (run kit/photo_apply.py apply --kind draft inside Blender first)']
+PASS check_no_record_fails 
+check_synthetic_good []
+PASS check_synthetic_good_passes 
+HOLE check passes synthetic record while work/u4-photo-reexpose/ is absent: manifest/image existence+hash are only judged if the files exist; closed procedurally by hash_check.py (mandatory step 5, plants below); kit fix owner U4-PHOTO-APPLY-CHECK-FIX scheduled between units
+check_mutant wrong_kind ["photo-apply record kind 'final' != requested kind 'draft' (wrong render-kind exposure)"]
+PASS check_mutant_wrong_kind 
+check_mutant capture_698 ['photo-apply record capture_frame 698 != spec 697']
+PASS check_mutant_capture_698 
+check_mutant blend_stale ['blend changed since photo apply (record blend_sha256_after stale): re-apply or the picture is unproven']
+PASS check_mutant_blend_stale 
+check_mutant spec_stale ['photo spec changed since apply (record spec_sha256 stale)']
+PASS check_mutant_spec_stale 
+check_mutant old_is_exposure ["photo-apply record old_image {'name': 'B040-exposure-draft.png'} does not name the replaced picture"]
+PASS check_mutant_old_is_exposure 
+check_mutant material_wrong ["photo-apply record applied_material 'Other' is not 'B040 | Photograph' or its local copy", "photo-apply record material/surfaces 'Other'/['Photo | Full frame'] != spec 'B040 | Photograph'/['Photo | Full frame']"]
+PASS check_mutant_material_wrong 
+check_mutant extra_key ["photo-apply record has unknown keys ['bogus']"]
+PASS check_mutant_extra_key 
+check_mutant missing_key ["photo-apply record is missing keys ['image_sha256']"]
+PASS check_mutant_missing_key 
+pixel floor 0.7 margin 0.1
+retime pauses [[119, -9], [1290, -3]] frames 1962 -> 1950 mapped {697: 688, 708: 699, 750: 741, 791: 782}
+PASS retime_map 
+final_apply_on_pristine_sha_ok B040-exposure-final.png [1280, 720]
+PASS final_apply_refuses_applied_after_sha exposure was rendered from blend eb1a4de36cb5, not this blend aaaaaaaaaaaa (stale exposure refused)
+PASS final_apply_refuses_retimed_sha exposure was rendered from blend eb1a4de36cb5, not this blend 4a454fd1666d (stale exposure refused)
+u3_quad_f3010 [(12.8, 12.0), (115.2, 12.0), (115.2, 69.6), (12.8, 69.6)]
+PASS u3_quad 
+u4_gen_quad_off_frame refused by name: print quad outside still frame 512x288 at f750: [('TL', 99.5, 419.5), ('TR', 232.9, 419.5), ('BR', 228.9, 480.2), ('BL', 72.0, 480.2)] (print not in frame; pixel proof cannot run)
+PASS u4_gen_quad_off_frame 
+quad_record_sha_mismatch refused by name: surface record blend_sha256 'bbbbbbbbbbbb' != dump sha256_before 'ab774922b494' (record and dump are of different blends)
+PASS quad_record_sha_mismatch 
+quad_frame_outside_dump refused by name: frame 2000 outside dump range 2919-3491
+PASS quad_frame_outside_dump 
+quad_surface_missing refused by name: surface 'Nope' not in dump /home/hatch/workspace/projects/section-zero-blender/unit3-build/dump-gen-c05/gen
+PASS quad_surface_missing 
+hash_check_good rc 0
+PASS record_kind 'draft' vs 'draft'
+PASS record_capture 697 vs spec 697
+PASS spec_sha 
+PASS applied_blend_sha blend sha must equal record blend_sha256_after
+PASS record_manifest_path 'work/u4-photo-reexpose/manifest.json' vs 'work/u4-photo-reexpose/manifest.json'
+PASS record_image_path 'work/u4-photo-reexpose/B040-exposure-draft.png' vs 'work/u4-photo-reexpose/B040-exposure-draft.png'
+PASS manifest_sha 
+PASS image_sha 
+PASS manifest_capture 
+PASS manifest_blend_is_record_before manifest binds the pristine pre-apply blend
+PASS manifest_image_sha 
+PASS manifest_image_resolution [512, 288] vs spec [512, 288]
+PASS pristine_blend_sha pristine copy must hash to record blend_sha256_before
+PASS old_packed_sha 
+PASS old_packed_blend_is_record_before 
+PASS old_image_name_present record old_image.name 'packed-v3.png', extraction old_image.name 'packed-v3.png'
+PASS old_image_name_matches_record extraction 'packed-v3.png' vs record 'packed-v3.png'
+PASS old_image_is_not_exposure 'packed-v3.png'
+PASS retime_src_is_applied_blend retime src must be the applied blend
+PASS retime_dst_sha 
+PASS retime_src_path '/tmp/u4-photo-hash-yi9sulug/unit4-build/Picture-04-GEN-whole.blend' vs '/tmp/u4-photo-hash-yi9sulug/unit4-build/Picture-04-GEN-whole.blend'
+PASS retime_dst_path '/tmp/u4-photo-hash-yi9sulug/unit4-build/Picture-04-GEN-whole-retimed.blend' vs 'unit4-build/Picture-04-GEN-whole-retimed.blend'
+PASS retime_curve_mismatches 0
+retimed_still_frame 741 basis 750 pauses [[119, -9], [1290, -3]] frames 1962 -> 1950
+HASH-CHECK PASS kind=draft blend=unit4-build/Picture-04-GEN-whole.blend
+
+PASS hash_check_good_chain 
+hash_check absent_manifest rc 1
+PASS hash_check_absent_manifest exposure_manifest_exists
+hash_check absent_image rc 1
+PASS hash_check_absent_image exposure_image_exists
+hash_check absent_old_packed rc 1
+PASS hash_check_absent_old_packed old_packed_image_exists
+PASS hash_check_retime_src_mismatch 
+hash_check dropped still frame rc 1
+PASS hash_check_still_frame_dropped 
+hash_check manifest non-object [] rc 1
+PASS hash_check_manifest_non_object_list 
+hash_check manifest non-object 0 rc 1
+PASS hash_check_manifest_non_object_int 
+hash_check manifest non-object '' rc 1
+PASS hash_check_manifest_non_object_str 
+hash_check manifest non-object False rc 1
+PASS hash_check_manifest_non_object_bool 
+hash_check old-packed record non-object rc 1
+PASS hash_check_old_record_non_object 
+hash_check retime report non-object rc 1
+PASS hash_check_retime_report_non_object 
+hash_check old_image name missing both rc 1
+PASS hash_check_old_image_name_missing_both 
+hash_check old_image name missing record_only rc 1
+PASS hash_check_old_image_name_missing_record_only 
+hash_check old_image name missing extraction_only rc 1
+PASS hash_check_old_image_name_missing_extraction_only 
+hash_check manifest image entry non-object rc 1
+PASS hash_check_manifest_image_entry_non_object 
+hash_check old_image non-object rc 1
+PASS hash_check_old_image_non_object 
+PASS hash_check_good_chain_after_redo2_plants 
+hash_check manifest null rc 1
+PASS hash_check_manifest_null 
+hash_check old-packed record null rc 1
+PASS hash_check_old_record_null 
+hash_check retime report null rc 1
+PASS hash_check_retime_report_null 
+hash_check apply record null rc 1
+PASS hash_check_record_null 
+hash_check retime src non-string rc 1
+PASS hash_check_retime_src_non_string 
+hash_check retime dst non-string rc 1
+PASS hash_check_retime_dst_non_string 
+hash_check retime dst_list non-string rc 1
+PASS hash_check_retime_dst_list_non_string 
+PASS hash_check_good_chain_after_redo3_plants 
+compile_ok extract_old_packed.py
+compile_ok quad_from_dump.py
+compile_ok hash_check.py
+compile_ok pixel_check.py
+PASS scripts_compile 
+basis frames 1962 retimed 1950 still_frame 750 retimed_still 741
+RESULT PASS all

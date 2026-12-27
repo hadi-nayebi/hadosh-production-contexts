@@ -1,0 +1,1377 @@
+name,type,parent,parent_type,depth,root,family,verdict,flags,inv_norms
+02 | enamel,MESH,Tag | 02,OBJECT,3,Camera | Wide → Tray,camera-subtree,CAMERA-ANCESTOR,,1.0 1.0 1.0
+03.02   /   Size and history • origin,EMPTY,,OBJECT,0,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+03.04   /   Direction and comparison • origin,EMPTY,,OBJECT,0,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+04 | Purpose study,EMPTY,"04.01    /   Size, history and speed • origin",OBJECT,1,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+"04.01    /   Size, history and speed • origin",EMPTY,,OBJECT,0,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Arrowhead,MESH,B036 | Speed axis,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Arrowhead.001,MESH,B045 | size,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,DELTA-LOC,1.0 1.0 1.0
+Arrowhead.002,MESH,Head | galleon,OBJECT,3,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Arrowhead.003,MESH,Head | yacht,OBJECT,3,03.04   /   Direction and comparison • origin,other,PASS,DELTA-LOC,1.0 1.0 1.0
+Arrowhead.004,MESH,Head | runabout,OBJECT,3,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Arrowhead.005,MESH,Head | canoe,OBJECT,3,03.04   /   Direction and comparison • origin,other,PASS,DELTA-LOC,1.0 1.0 1.0
+Arrowhead.006,MESH,Head | kayak,OBJECT,3,03.04   /   Direction and comparison • origin,other,PASS,DELTA-LOC,1.0 1.0 1.0
+Arrowhead.007,MESH,Head | coracle,OBJECT,3,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Arrowhead.008,MESH,Head | longship,OBJECT,3,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Arrowhead.009,MESH,Head | trireme,OBJECT,3,03.04   /   Direction and comparison • origin,other,PASS,DELTA-LOC,1.0 1.0 1.0
+Arrowhead.010,MESH,Head | carrack,OBJECT,3,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Arrowhead.011,MESH,Head | hovercraft,OBJECT,3,03.04   /   Direction and comparison • origin,other,PASS,DELTA-LOC,1.0 1.0 1.0
+Arrowhead.012,MESH,Head | houseboat,OBJECT,3,03.04   /   Direction and comparison • origin,other,PASS,DELTA-LOC,1.0 1.0 1.0
+Arrowhead.013,MESH,Head | speedboat,OBJECT,3,03.04   /   Direction and comparison • origin,other,PASS,DELTA-LOC,1.0 1.0 1.0
+Arrowhead.014,MESH,B045 | speed,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Arrowhead.015,MESH,Head | cutter,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,DELTA-LOC,1.0 1.0 1.0
+Atelier • room,EMPTY,,OBJECT,0,Atelier • room,other,PASS,,1.0 1.0 1.0
+B001 | LLM,FONT,CRT | glass,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+B001 | Numbers,EMPTY,,OBJECT,0,B001 | Numbers,other,PASS,,1.0 1.0 1.0
+B001 | Numbers | brass lip,FONT,B001 | Numbers | profile,OBJECT,2,B001 | Numbers,other,PASS,,1.0 1.0 1.0
+B001 | Numbers | enamel,FONT,B001 | Numbers | profile,OBJECT,2,B001 | Numbers,other,PASS,,1.0 1.0 1.0
+B001 | Numbers | profile,EMPTY,B001 | Numbers,OBJECT,1,B001 | Numbers,other,PASS,,1.0 1.0 1.0
+B001 | Numbers | sides,FONT,B001 | Numbers | profile,OBJECT,2,B001 | Numbers,other,PASS,,1.0 1.0 1.0
+B001 | Words,EMPTY,,OBJECT,0,B001 | Words,other,PASS,,1.0 1.0 1.0
+B001 | Words | enamel,FONT,B001 | Words | profile,OBJECT,2,B001 | Words,other,PASS,,1.0 1.0 1.0
+B001 | Words | profile,EMPTY,B001 | Words,OBJECT,1,B001 | Words,other,PASS,,1.0 1.0 1.0
+B001 | Words | sides,FONT,B001 | Words | profile,OBJECT,2,B001 | Words,other,PASS,,1.0 1.0 1.0
+B002 | English,EMPTY,,OBJECT,0,B002 | English,other,PASS,,1.0 1.0 1.0
+B002 | English | brass lip,FONT,B002 | English | profile,OBJECT,2,B002 | English,other,PASS,,1.0 1.0 1.0
+B002 | English | enamel,FONT,B002 | English | profile,OBJECT,2,B002 | English,other,PASS,,1.0 1.0 1.0
+B002 | English | profile,EMPTY,B002 | English,OBJECT,1,B002 | English,other,PASS,,1.0 1.0 1.0
+B002 | English | sides,FONT,B002 | English | profile,OBJECT,2,B002 | English,other,PASS,,1.0 1.0 1.0
+B002 | turning leaf 1,MESH,Dictionary | lift or move this root,OBJECT,1,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+B002 | turning leaf 2,MESH,Dictionary | lift or move this root,OBJECT,1,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+B002 | turning leaf 3,MESH,Dictionary | lift or move this root,OBJECT,1,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+B003 | Curl,EMPTY,,OBJECT,0,B003 | Curl,other,PASS,,1.0 1.0 1.0
+B003 | First numbers,EMPTY,,OBJECT,0,B003 | First numbers,other,PASS,,1.0 1.0 1.0
+B003 | First numbers | enamel,FONT,B003 | First numbers | profile,OBJECT,2,B003 | First numbers,other,PASS,,1.0 1.0 1.0
+B003 | First numbers | profile,EMPTY,B003 | First numbers,OBJECT,1,B003 | First numbers,other,PASS,,1.0 1.0 1.0
+B003 | First numbers | sides,FONT,B003 | First numbers | profile,OBJECT,2,B003 | First numbers,other,PASS,,1.0 1.0 1.0
+B004 | A single idea,CURVE,B004 | Prompt card,OBJECT,1,B004 | Prompt card,other,PASS,,1.0 1.0 1.0
+B004 | Pencil • tip drives the stroke,EMPTY,B004 | Prompt card,OBJECT,1,B004 | Prompt card,other,PASS,,1.0 1.0 1.0
+B004 | Prompt card,EMPTY,,OBJECT,0,B004 | Prompt card,other,PASS,,1.0 1.0 1.0
+B005 | Alternative 1.1,CURVE,B004 | Prompt card,OBJECT,1,B004 | Prompt card,other,PASS,,1.0 1.0 1.0
+B005 | Alternative 1.2,CURVE,B004 | Prompt card,OBJECT,1,B004 | Prompt card,other,PASS,,1.0 1.0 1.0
+B005 | Alternative 1.3,CURVE,B004 | Prompt card,OBJECT,1,B004 | Prompt card,other,PASS,,1.0 1.0 1.0
+B005 | Alternative 1.4,CURVE,B004 | Prompt card,OBJECT,1,B004 | Prompt card,other,PASS,,1.0 1.0 1.0
+B005 | Alternative 1.5,CURVE,B004 | Prompt card,OBJECT,1,B004 | Prompt card,other,PASS,,1.0 1.0 1.0
+B005 | Alternative 1.6,CURVE,B004 | Prompt card,OBJECT,1,B004 | Prompt card,other,PASS,,1.0 1.0 1.0
+B005 | Alternative 2.1,CURVE,B004 | Prompt card,OBJECT,1,B004 | Prompt card,other,PASS,,1.0 1.0 1.0
+B005 | Alternative 2.2,CURVE,B004 | Prompt card,OBJECT,1,B004 | Prompt card,other,PASS,,1.0 1.0 1.0
+B005 | Alternative 2.3,CURVE,B004 | Prompt card,OBJECT,1,B004 | Prompt card,other,PASS,,1.0 1.0 1.0
+B005 | Alternative 2.4,CURVE,B004 | Prompt card,OBJECT,1,B004 | Prompt card,other,PASS,,1.0 1.0 1.0
+B005 | Alternative 2.5,CURVE,B004 | Prompt card,OBJECT,1,B004 | Prompt card,other,PASS,,1.0 1.0 1.0
+B005 | Alternative 2.6,CURVE,B004 | Prompt card,OBJECT,1,B004 | Prompt card,other,PASS,,1.0 1.0 1.0
+B005 | Junction,CURVE,B004 | Prompt card,OBJECT,1,B004 | Prompt card,other,PASS,,1.0 1.0 1.0
+B006 | Two possibilities,EMPTY,CRT | glass,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+B006 | next step,MESH,B006 | Two possibilities,OBJECT,3,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+B007 | Amber spill,EMPTY,Workshop | CRT terminal and keyboard,OBJECT,1,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+B007 | Google,FONT,CRT | glass,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+B007 | LANGUAGE MODELS,FONT,Models | panel,OBJECT,2,B007 | On the back bench,other,PASS,,1.0 1.0 1.0
+B007 | Lamp,EMPTY,Workshop | CRT terminal and keyboard,OBJECT,1,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+B007 | On the back bench,EMPTY,,OBJECT,0,B007 | On the back bench,other,PASS,,1.0 1.0 1.0
+B008 | Tray • drop,EMPTY,,OBJECT,0,B008 | Tray • drop,other,PASS,,1.0 1.0 1.0
+B008 | Tray • fluted stoneware,MESH,B008 | Tray • drop,OBJECT,1,B008 | Tray • drop,other,PASS,,1.0 1.0 1.0
+B008 | closing hinge,EMPTY,Dictionary | lift or move this root,OBJECT,1,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+B027 | Compass cap,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+B035 | Copper line,MESH,B035 | Tether,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+B035 | Speedboat coordinates,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+B035 | Tether,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+B036 | Brass keyline,MESH,B036 | Speed heading,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B036 | Speed axis,EMPTY,B037 | The speed reference,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B036 | Speed heading,EMPTY,B037 | The speed reference,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B036 | Speed study,EMPTY,"04.01    /   Size, history and speed • origin",OBJECT,1,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B036 | Speedboat coordinates,EMPTY,B036 | Speed study,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Brass stud,MESH,B037 | Fulcrum,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Fulcrum,EMPTY,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | History,EMPTY,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Lift houseboat,EMPTY,B036 | Speed study,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Lift speedboat,EMPTY,B036 | Speed study,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to history,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to history.001,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to history.002,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to history.003,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to history.004,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to history.005,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to history.006,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to history.007,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to history.008,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to history.009,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to history.010,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to history.011,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to history.012,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to history.013,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to history.014,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to history.015,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to history.016,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to history.017,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to history.018,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to history.019,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to history.020,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to history.021,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to size,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to size.001,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to size.002,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to size.003,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to size.004,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to size.005,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to size.006,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to size.007,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to size.008,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to size.009,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to size.010,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to size.011,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to size.012,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Parallel to size.013,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Pivot,MESH,B037 | Fulcrum,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Radial light,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Radial light edge,EMPTY,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Radial light edge.001,EMPTY,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Radial light.001,MESH,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Size,EMPTY,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | Suspended XY,EMPTY,B037 | The speed reference,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B037 | The speed reference,EMPTY,"04.01    /   Size, history and speed • origin",OBJECT,1,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B038 | Plumb line,EMPTY,B036 | Speed study,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B038 | Size and history stay fixed,EMPTY,B036 | Speed study,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop canoe,MESH,B039 | Vertical projection canoe,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop canoe.001,MESH,B039 | Vertical projection canoe,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop canoe.002,MESH,B039 | Vertical projection canoe,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop carrack,MESH,B039 | Vertical projection carrack,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop carrack.001,MESH,B039 | Vertical projection carrack,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop carrack.002,MESH,B039 | Vertical projection carrack,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop carrack.003,MESH,B039 | Vertical projection carrack,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop carrack.004,MESH,B039 | Vertical projection carrack,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop carrack.005,MESH,B039 | Vertical projection carrack,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop carrack.006,MESH,B039 | Vertical projection carrack,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop carrack.007,MESH,B039 | Vertical projection carrack,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop carrack.008,MESH,B039 | Vertical projection carrack,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop carrack.009,MESH,B039 | Vertical projection carrack,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop coracle,MESH,B039 | Vertical projection coracle,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop coracle.001,MESH,B039 | Vertical projection coracle,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop coracle.002,MESH,B039 | Vertical projection coracle,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop cutter,MESH,B039 | Vertical projection cutter,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop cutter.001,MESH,B039 | Vertical projection cutter,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop cutter.002,MESH,B039 | Vertical projection cutter,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop cutter.003,MESH,B039 | Vertical projection cutter,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop cutter.004,MESH,B039 | Vertical projection cutter,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop cutter.005,MESH,B039 | Vertical projection cutter,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop cutter.006,MESH,B039 | Vertical projection cutter,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop galleon,MESH,B039 | Vertical projection galleon,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop galleon.001,MESH,B039 | Vertical projection galleon,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop galleon.002,MESH,B039 | Vertical projection galleon,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop galleon.003,MESH,B039 | Vertical projection galleon,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop hovercraft,MESH,B039 | Vertical projection hovercraft,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop hovercraft.001,MESH,B039 | Vertical projection hovercraft,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop kayak,MESH,B039 | Vertical projection kayak,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop kayak.001,MESH,B039 | Vertical projection kayak,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop kayak.002,MESH,B039 | Vertical projection kayak,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop kayak.003,MESH,B039 | Vertical projection kayak,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop kayak.004,MESH,B039 | Vertical projection kayak,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop kayak.005,MESH,B039 | Vertical projection kayak,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop kayak.006,MESH,B039 | Vertical projection kayak,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop longship,MESH,B039 | Vertical projection longship,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop longship.001,MESH,B039 | Vertical projection longship,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop longship.002,MESH,B039 | Vertical projection longship,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop longship.003,MESH,B039 | Vertical projection longship,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop longship.004,MESH,B039 | Vertical projection longship,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop longship.005,MESH,B039 | Vertical projection longship,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop longship.006,MESH,B039 | Vertical projection longship,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop longship.007,MESH,B039 | Vertical projection longship,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop longship.008,MESH,B039 | Vertical projection longship,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop longship.009,MESH,B039 | Vertical projection longship,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop longship.010,MESH,B039 | Vertical projection longship,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop longship.011,MESH,B039 | Vertical projection longship,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop longship.012,MESH,B039 | Vertical projection longship,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop longship.013,MESH,B039 | Vertical projection longship,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop runabout,MESH,B039 | Vertical projection runabout,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop runabout.001,MESH,B039 | Vertical projection runabout,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop runabout.002,MESH,B039 | Vertical projection runabout,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop runabout.003,MESH,B039 | Vertical projection runabout,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop runabout.004,MESH,B039 | Vertical projection runabout,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop trireme,MESH,B039 | Vertical projection trireme,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop trireme.001,MESH,B039 | Vertical projection trireme,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop trireme.002,MESH,B039 | Vertical projection trireme,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop trireme.003,MESH,B039 | Vertical projection trireme,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop trireme.004,MESH,B039 | Vertical projection trireme,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop yacht,MESH,B039 | Vertical projection yacht,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Drop yacht.001,MESH,B039 | Vertical projection yacht,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Fine leader canoe,EMPTY,"04.01    /   Size, history and speed • origin",OBJECT,1,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Fine leader carrack,EMPTY,"04.01    /   Size, history and speed • origin",OBJECT,1,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Fine leader coracle,EMPTY,"04.01    /   Size, history and speed • origin",OBJECT,1,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Fine leader cutter,EMPTY,"04.01    /   Size, history and speed • origin",OBJECT,1,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Fine leader galleon,EMPTY,"04.01    /   Size, history and speed • origin",OBJECT,1,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Fine leader houseboat,EMPTY,"04.01    /   Size, history and speed • origin",OBJECT,1,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Fine leader hovercraft,EMPTY,"04.01    /   Size, history and speed • origin",OBJECT,1,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Fine leader kayak,EMPTY,"04.01    /   Size, history and speed • origin",OBJECT,1,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Fine leader longship,EMPTY,"04.01    /   Size, history and speed • origin",OBJECT,1,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Fine leader runabout,EMPTY,"04.01    /   Size, history and speed • origin",OBJECT,1,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Fine leader speedboat,EMPTY,"04.01    /   Size, history and speed • origin",OBJECT,1,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Fine leader trireme,EMPTY,"04.01    /   Size, history and speed • origin",OBJECT,1,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Fine leader yacht,EMPTY,"04.01    /   Size, history and speed • origin",OBJECT,1,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Vertical projection canoe,EMPTY,"04.01    /   Size, history and speed • origin",OBJECT,1,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Vertical projection carrack,EMPTY,"04.01    /   Size, history and speed • origin",OBJECT,1,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Vertical projection coracle,EMPTY,"04.01    /   Size, history and speed • origin",OBJECT,1,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Vertical projection cutter,EMPTY,"04.01    /   Size, history and speed • origin",OBJECT,1,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Vertical projection galleon,EMPTY,"04.01    /   Size, history and speed • origin",OBJECT,1,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Vertical projection hovercraft,EMPTY,"04.01    /   Size, history and speed • origin",OBJECT,1,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Vertical projection kayak,EMPTY,"04.01    /   Size, history and speed • origin",OBJECT,1,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Vertical projection longship,EMPTY,"04.01    /   Size, history and speed • origin",OBJECT,1,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Vertical projection runabout,EMPTY,"04.01    /   Size, history and speed • origin",OBJECT,1,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Vertical projection trireme,EMPTY,"04.01    /   Size, history and speed • origin",OBJECT,1,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B039 | Vertical projection yacht,EMPTY,"04.01    /   Size, history and speed • origin",OBJECT,1,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B040,EMPTY,Camera | Wide → Tray,OBJECT,1,Camera | Wide → Tray,camera-subtree,CAMERA-PARENT,,1.0 1.0 1.0
+B040 | Photograph,EMPTY,Camera | Wide → Tray,OBJECT,1,Camera | Wide → Tray,camera-subtree,CAMERA-PARENT,,1.0 1.0 1.0
+B043 | Patrol course,EMPTY,04 | Purpose study,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B044 | Home,EMPTY,04 | Purpose study,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B045 | HISTORY,EMPTY,B046 | Make room,OBJECT,5,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B045 | Highlight,MESH,B045 | size,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B045 | Highlight.001,MESH,B045 | history,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B045 | Highlight.002,MESH,B045 | speed,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B045 | History,EMPTY,B045 | Shared corner,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B045 | SIZE,EMPTY,B046 | Make room,OBJECT,5,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B045 | SPEED,EMPTY,B046 | Make room,OBJECT,5,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B045 | Shared corner,EMPTY,04 | Purpose study,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B045 | Size,EMPTY,B045 | Shared corner,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B045 | Speed,EMPTY,B045 | Shared corner,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B045 | Three independent values,EMPTY,04 | Purpose study,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B045 | history,EMPTY,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B045 | size,EMPTY,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B045 | speed,EMPTY,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B046 | A fourth value,EMPTY,Coordinate register,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B046 | FOURTH underline,EMPTY,Coordinate register,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B046 | Make room,EMPTY,Coordinate register,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B046 | Right angle witness,EMPTY,B045 | Shared corner,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B047 | Corner extension,EMPTY,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B047 | Right angle,EMPTY,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B047 | Right angle.001,EMPTY,B037 | Suspended XY,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B047 | Trial direction,EMPTY,B045 | Shared corner,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+B048 | Interior,MESH,CRT | glass,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+B048 | Phosphor,MESH,CRT | glass,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+B048 | Phosphor projection,EMPTY,CRT | glass,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Back bench | edge,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Back bench | maple,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Back bench | shadow,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Barrel,MESH,Cedar pencil,OBJECT,3,B004 | Prompt card,other,PASS,,1.0 1.0 1.0
+Bench drawer,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Bench drawer.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Bench drawer.002,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Bench leg,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Bench leg.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Bench leg.002,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Bench leg.003,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Bench stretcher,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Binding | silk bookmark,MESH,Dictionary | lift or move this root,OBJECT,1,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+Binding | spine,EMPTY,Dictionary | lift or move this root,OBJECT,1,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+Birch,MESH,Cedar pencil,OBJECT,3,B004 | Prompt card,other,PASS,,1.0 1.0 1.0
+Bookcase nosing,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Bookcase nosing.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Bookcase nosing.002,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Bookcase side,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Bookcase side.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Bookcase side.002,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Bow wash,CURVE,Patrol | Wake,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Bow wash.001,CURVE,Patrol | Wake,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Bracket,CURVE,Register jaw,OBJECT,5,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Bracket.001,CURVE,Register jaw.001,OBJECT,5,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Brass ferrule,MESH,Cedar pencil,OBJECT,3,B004 | Prompt card,other,PASS,,1.0 1.0 1.0
+Brush 0,EMPTY,Brush pot,OBJECT,1,Brush pot,other,PASS,,1.0 1.0 1.0
+Brush 1,EMPTY,Brush pot,OBJECT,1,Brush pot,other,PASS,,1.0 1.0 1.0
+Brush 2,EMPTY,Brush pot,OBJECT,1,Brush pot,other,PASS,,1.0 1.0 1.0
+Brush 3,EMPTY,Brush pot,OBJECT,1,Brush pot,other,PASS,,1.0 1.0 1.0
+Brush 4,EMPTY,Brush pot,OBJECT,1,Brush pot,other,PASS,,1.0 1.0 1.0
+Brush 5,EMPTY,Brush pot,OBJECT,1,Brush pot,other,PASS,,1.0 1.0 1.0
+Brush 6,EMPTY,Brush pot,OBJECT,1,Brush pot,other,PASS,,1.0 1.0 1.0
+Brush 7,EMPTY,Brush pot,OBJECT,1,Brush pot,other,PASS,,1.0 1.0 1.0
+Brush 8,EMPTY,Brush pot,OBJECT,1,Brush pot,other,PASS,,1.0 1.0 1.0
+Brush pot,EMPTY,,OBJECT,0,Brush pot,other,PASS,,1.0 1.0 1.0
+Brush • bristles,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Brush • bristles.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Brush • bristles.002,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Brush • bristles.003,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Brush • bristles.004,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Brush • bristles.005,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Brush • bristles.006,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Brush • bristles.007,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Brush • bristles.008,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Brush • ferrule,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Brush • ferrule.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Brush • ferrule.002,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Brush • ferrule.003,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Brush • ferrule.004,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Brush • ferrule.005,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Brush • ferrule.006,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Brush • ferrule.007,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Brush • ferrule.008,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Brush • handle,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Brush • handle.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Brush • handle.002,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Brush • handle.003,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Brush • handle.004,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Brush • handle.005,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Brush • handle.006,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Brush • handle.007,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Brush • handle.008,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+CRT | air intake,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | air intake.001,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | air intake.002,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | air intake.003,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | air intake.004,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | air intake.005,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | air intake.006,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | air intake.007,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | air intake.008,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | air intake.009,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | bevel lip,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | cream housing,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | dial 1 trim 0,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | dial 1 trim 1,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | dial 1 trim 2,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | dial 1 trim 3,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | dial 2 trim 0,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | dial 2 trim 1,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | dial 2 trim 2,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | dial 2 trim 3,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | dial index,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | dial index.001,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | face gasket,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | glass,MESH,Workshop | CRT terminal and keyboard,OBJECT,1,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | grille 01,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | grille 02,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | grille 03,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | grille 04,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | grille 05,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | grille 06,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | non-slip foot,MESH,Workshop | CRT terminal and keyboard,OBJECT,1,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | non-slip foot.001,MESH,Workshop | CRT terminal and keyboard,OBJECT,1,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | non-slip foot.002,MESH,Workshop | CRT terminal and keyboard,OBJECT,1,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | non-slip foot.003,MESH,Workshop | CRT terminal and keyboard,OBJECT,1,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | pilot bezel,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | pilot light,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | pitched enclosure,EMPTY,Workshop | CRT terminal and keyboard,OBJECT,1,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | plinth,MESH,Workshop | CRT terminal and keyboard,OBJECT,1,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | plinth trim,MESH,Workshop | CRT terminal and keyboard,OBJECT,1,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | power recess,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | power switch,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | screen surround,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | shadow recess,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | shell gasket,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | strip,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | swivel mount,MESH,Workshop | CRT terminal and keyboard,OBJECT,1,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | tapered rear hood,MESH,CRT | pitched enclosure,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+CRT | turntable,MESH,Workshop | CRT terminal and keyboard,OBJECT,1,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Camera | Wide → Tray,CAMERA,,OBJECT,0,Camera | Wide → Tray,near-miss,PASS,,1.0 1.0 1.0
+Cedar pencil,EMPTY,B004 | Pencil • tip drives the stroke,OBJECT,2,B004 | Prompt card,other,PASS,,1.0 1.0 1.0
+Cherry | apron,MESH,,OBJECT,0,Cherry | apron,other,PASS,,1.0 1.0 1.0
+Cherry | brass inlay,MESH,,OBJECT,0,Cherry | brass inlay,other,PASS,,1.0 1.0 1.0
+Cherry | hardwood bench surface,MESH,,OBJECT,0,Cherry | hardwood bench surface,other,PASS,,1.0 1.0 1.0
+Clear plate | Filament | canoe,MESH,B039 | Fine leader canoe,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Clear plate | Filament | carrack,MESH,B039 | Fine leader carrack,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Clear plate | Filament | coracle,MESH,B039 | Fine leader coracle,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Clear plate | Filament | cutter,MESH,B039 | Fine leader cutter,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Clear plate | Filament | galleon,MESH,B039 | Fine leader galleon,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Clear plate | Filament | hovercraft,MESH,B039 | Fine leader hovercraft,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Clear plate | Filament | kayak,MESH,B039 | Fine leader kayak,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Clear plate | Filament | longship,MESH,B039 | Fine leader longship,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Clear plate | Filament | runabout,MESH,B039 | Fine leader runabout,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Clear plate | Filament | trireme,MESH,B039 | Fine leader trireme,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Clear plate | Filament | yacht,MESH,B039 | Fine leader yacht,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Clear plate | Glaze | canoe,MESH,Word | canoe,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Clear plate | Glaze | carrack,MESH,Word | carrack,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Clear plate | Glaze | coracle,MESH,Word | coracle,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Clear plate | Glaze | cutter,MESH,Word | cutter,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Clear plate | Glaze | galleon,MESH,Word | galleon,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Clear plate | Glaze | hovercraft,MESH,Word | hovercraft,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Clear plate | Glaze | kayak,MESH,Word | kayak,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Clear plate | Glaze | longship,MESH,Word | longship,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Clear plate | Glaze | runabout,MESH,Word | runabout,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Clear plate | Glaze | trireme,MESH,Word | trireme,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Clear plate | Glaze | yacht,MESH,Word | yacht,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Clear plate | Ink | CANOE.001,FONT,Word | canoe,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Clear plate | Ink | CARRACK,FONT,Word | carrack,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Clear plate | Ink | CORACLE,FONT,Word | coracle,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Clear plate | Ink | CUTTER,FONT,Word | cutter,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Clear plate | Ink | GALLEON.001,FONT,Word | galleon,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Clear plate | Ink | HOVERCRAFT,FONT,Word | hovercraft,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Clear plate | Ink | KAYAK.001,FONT,Word | kayak,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Clear plate | Ink | LONGSHIP,FONT,Word | longship,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Clear plate | Ink | RUNABOUT.001,FONT,Word | runabout,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Clear plate | Ink | TRIREME,FONT,Word | trireme,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Clear plate | Ink | YACHT.001,FONT,Word | yacht,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Clear plate | Leader thread | carrack,MESH,Leader | carrack,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Clear plate | Rim | canoe,MESH,Word | canoe,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Clear plate | Rim | carrack,MESH,Word | carrack,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Clear plate | Rim | coracle,MESH,Word | coracle,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Clear plate | Rim | cutter,MESH,Word | cutter,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Clear plate | Rim | galleon,MESH,Word | galleon,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Clear plate | Rim | hovercraft,MESH,Word | hovercraft,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Clear plate | Rim | kayak,MESH,Word | kayak,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Clear plate | Rim | longship,MESH,Word | longship,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Clear plate | Rim | runabout,MESH,Word | runabout,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Clear plate | Rim | trireme,MESH,Word | trireme,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Clear plate | Rim | yacht,MESH,Word | yacht,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Connection | Home,MESH,Function | Home,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Connection | Patrol,MESH,Function | Patrol,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Coordinate ink,MESH,Coordinate register,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Coordinate register,EMPTY,B045 | Three independent values,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Coordinates | 2,EMPTY,B035 | Speedboat coordinates,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Coordinates | 6,EMPTY,B035 | Speedboat coordinates,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Coordinates | ink,MESH,B035 | Speedboat coordinates,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Coordinates | ink.001,MESH,B036 | Speedboat coordinates,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Corner,CURVE,B046 | Right angle witness,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Corner extension,MESH,B047 | Corner extension,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Corner extension.001,MESH,B047 | Corner extension,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Corner | Copper rivet,MESH,B045 | Shared corner,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Corner | History,MESH,B047 | Corner extension,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Corner | Receding tick,MESH,B047 | Corner extension,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Corner | Receding tick.001,MESH,B047 | Corner extension,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Corner | Receding tick.002,MESH,B047 | Corner extension,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Corner.001,CURVE,B046 | Right angle witness,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Cover | Dictionary,FONT,Dictionary | recto,OBJECT,3,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+Cover | English,FONT,Dictionary | recto,OBJECT,3,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+Cover | fleuron,MESH,Dictionary | recto,OBJECT,3,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+Cover | fleuron.001,MESH,Dictionary | recto,OBJECT,3,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+Cover | fleuron.002,MESH,Dictionary | recto,OBJECT,3,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+Cover | fleuron.003,MESH,Dictionary | recto,OBJECT,3,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+Cover | gilt edge,MESH,Dictionary | recto,OBJECT,3,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+Cover | gilt edge.001,MESH,Dictionary | recto,OBJECT,3,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+Cover | gilt edge.002,MESH,Dictionary | recto,OBJECT,3,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+Cover | gilt edge.003,MESH,Dictionary | recto,OBJECT,3,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+Cover | gilt upright,MESH,Dictionary | recto,OBJECT,3,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+Cover | gilt upright.001,MESH,Dictionary | recto,OBJECT,3,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+Cover | gilt upright.002,MESH,Dictionary | recto,OBJECT,3,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+Cover | gilt upright.003,MESH,Dictionary | recto,OBJECT,3,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+Cover | ornament,MESH,Dictionary | recto,OBJECT,3,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+Cover | ornament.001,MESH,Dictionary | recto,OBJECT,3,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+Cupboard interior,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Dictionary | Left board,MESH,Dictionary | lift or move this root,OBJECT,1,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+Dictionary | Left endpaper,MESH,Dictionary | lift or move this root,OBJECT,1,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+Dictionary | Left signatures,MESH,Dictionary | lift or move this root,OBJECT,1,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+Dictionary | Left typeset leaf,MESH,Dictionary | lift or move this root,OBJECT,1,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+Dictionary | Right board,MESH,Dictionary | recto,OBJECT,3,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+Dictionary | Right endpaper,MESH,Dictionary | recto,OBJECT,3,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+Dictionary | Right signatures,MESH,Dictionary | recto,OBJECT,3,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+Dictionary | Right typeset leaf,MESH,Dictionary | recto,OBJECT,3,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+Dictionary | lift or move this root,EMPTY,,OBJECT,0,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+Dictionary | recto,EMPTY,B008 | closing hinge,OBJECT,2,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+Direction | head,MESH,B003 | Curl,OBJECT,1,B003 | Curl,other,PASS,,1.0 1.0 1.0
+Drawer face,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Drawer face.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Drawer face.002,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Drawer knob,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Drawer knob.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Drawer knob.002,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Drawer knob.003,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Drawer knob.004,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Drawer knob.005,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Drawer knob.006,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Drawer knob.007,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Drawer knob.008,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Drawer knob.009,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Drawer knob.010,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Drawer knob.011,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Drawer knob.012,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Drawer knob.013,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Drawer knob.014,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Drop | warm core,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm core.001,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm core.002,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm core.003,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm core.004,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm core.005,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm core.006,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm core.007,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm core.008,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm core.009,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm core.010,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm core.011,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm core.012,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm core.013,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm core.014,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm core.015,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm core.016,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm core.017,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm core.018,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm core.019,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm core.020,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm edge,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm edge.001,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm edge.002,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm edge.003,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm edge.004,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm edge.005,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm edge.006,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm edge.007,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm edge.008,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm edge.009,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm edge.010,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm edge.011,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm edge.012,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm edge.013,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm edge.014,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm edge.015,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm edge.016,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm edge.017,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm edge.018,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm edge.019,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Drop | warm edge.020,MESH,B038 | Plumb line,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+EARLIER | enamel,MESH,Tag | EARLIER,OBJECT,4,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Echo | fork,CURVE,B006 | Two possibilities,OBJECT,3,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Echo | fork.001,CURVE,B006 | Two possibilities,OBJECT,3,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Echo | junction,CURVE,B006 | Two possibilities,OBJECT,3,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Echo | opening,CURVE,B006 | Two possibilities,OBJECT,3,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Eraser,MESH,Cedar pencil,OBJECT,3,B004 | Prompt card,other,PASS,,1.0 1.0 1.0
+Ferrule,MESH,Brush 0,OBJECT,2,Brush pot,other,PASS,,1.0 1.0 1.0
+Ferrule.001,MESH,Brush 1,OBJECT,2,Brush pot,other,PASS,,1.0 1.0 1.0
+Ferrule.002,MESH,Brush 2,OBJECT,2,Brush pot,other,PASS,,1.0 1.0 1.0
+Ferrule.003,MESH,Brush 3,OBJECT,2,Brush pot,other,PASS,,1.0 1.0 1.0
+Ferrule.004,MESH,Brush 4,OBJECT,2,Brush pot,other,PASS,,1.0 1.0 1.0
+Ferrule.005,MESH,Brush 5,OBJECT,2,Brush pot,other,PASS,,1.0 1.0 1.0
+Ferrule.006,MESH,Brush 6,OBJECT,2,Brush pot,other,PASS,,1.0 1.0 1.0
+Ferrule.007,MESH,Brush 7,OBJECT,2,Brush pot,other,PASS,,1.0 1.0 1.0
+Ferrule.008,MESH,Brush 8,OBJECT,2,Brush pot,other,PASS,,1.0 1.0 1.0
+Field guide,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Field guide.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Field guide.002,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Field guide.003,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Field guide.004,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Filament | canoe,MESH,B039 | Fine leader canoe,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Filament | carrack,MESH,B039 | Fine leader carrack,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Filament | coracle,MESH,B039 | Fine leader coracle,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Filament | cutter,MESH,B039 | Fine leader cutter,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Filament | galleon,MESH,B039 | Fine leader galleon,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Filament | houseboat,MESH,B039 | Fine leader houseboat,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Filament | hovercraft,MESH,B039 | Fine leader hovercraft,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Filament | kayak,MESH,B039 | Fine leader kayak,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Filament | longship,MESH,B039 | Fine leader longship,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Filament | runabout,MESH,B039 | Fine leader runabout,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Filament | speedboat,MESH,B039 | Fine leader speedboat,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Filament | trireme,MESH,B039 | Fine leader trireme,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Filament | yacht,MESH,B039 | Fine leader yacht,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Fitted planks,MESH,,OBJECT,0,Fitted planks,other,PASS,,1.0 1.0 1.0
+Fitted planks.001,MESH,,OBJECT,0,Fitted planks.001,other,PASS,,1.0 1.0 1.0
+Fitted planks.002,MESH,,OBJECT,0,Fitted planks.002,other,PASS,,1.0 1.0 1.0
+Fitted planks.003,MESH,,OBJECT,0,Fitted planks.003,other,PASS,,1.0 1.0 1.0
+Fitted planks.004,MESH,,OBJECT,0,Fitted planks.004,other,PASS,,1.0 1.0 1.0
+Flash,EMPTY,Camera | Wide → Tray,OBJECT,1,Camera | Wide → Tray,camera-subtree,CAMERA-PARENT,,1.0 1.0 1.0
+Fleet | Cutter,MESH,B043 | Patrol course,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Fleet | Houseboat,MESH,Model | houseboat,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Fleet | Houseboat.001,MESH,B044 | Home,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Fleet | Speedboat,MESH,Model | speedboat,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Foam,CURVE,Patrol | Wake,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Foam.001,CURVE,Patrol | Wake,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Focus ring,CURVE,B037 | Radial light edge,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Focus ring.001,CURVE,B037 | Radial light edge.001,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Focus ring.002,CURVE,B038 | Size and history stay fixed,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Focus ring.003,CURVE,B038 | Size and history stay fixed,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Foot ring,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Foot ring.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Foot ring.002,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+From words to numbers,CURVE,B003 | Curl,OBJECT,1,B003 | Curl,other,PASS,,1.0 1.0 1.0
+Function | Home,EMPTY,04 | Purpose study,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Function | Patrol,EMPTY,04 | Purpose study,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Garden light,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.002,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.003,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.004,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.005,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.006,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.007,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.008,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.009,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.010,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.011,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.012,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.013,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.014,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.015,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.016,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.017,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.018,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.019,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.020,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.021,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.022,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.023,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.024,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.025,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.026,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.027,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.028,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.029,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.030,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.031,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.032,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.033,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.034,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.035,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.036,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.037,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.038,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.039,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.040,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.041,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.042,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.043,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.044,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.045,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.046,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.047,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.048,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.049,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.050,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.051,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.052,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.053,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.054,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.055,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.056,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.057,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.058,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.059,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.060,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.061,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.062,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.063,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.064,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.065,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.066,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.067,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.068,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.069,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.070,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.071,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.072,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.073,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.074,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.075,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.076,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.077,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.078,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.079,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Garden · sunlit canopy.080,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Glaze | canoe,MESH,Word | canoe,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Glaze | carrack,MESH,Word | carrack,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Glaze | coracle,MESH,Word | coracle,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Glaze | cutter,MESH,Word | cutter,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Glaze | galleon,MESH,Word | galleon,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Glaze | houseboat,MESH,Word | houseboat,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Glaze | hovercraft,MESH,Word | hovercraft,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Glaze | kayak,MESH,Word | kayak,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Glaze | longship,MESH,Word | longship,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Glaze | runabout,MESH,Word | runabout,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Glaze | speedboat,MESH,Word | speedboat,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Glaze | trireme,MESH,Word | trireme,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Glaze | yacht,MESH,Word | yacht,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Glazed belly,MESH,Brush pot,OBJECT,1,Brush pot,other,PASS,,1.0 1.0 1.0
+Glazed foot,MESH,Brush pot,OBJECT,1,Brush pot,other,PASS,,1.0 1.0 1.0
+Glazed lip,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Glazed lip.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Glazed lip.002,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Glint,MESH,B007 | Lamp,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Grid • divisions,EMPTY,Grid • size and history,OBJECT,2,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Grid • size and history,EMPTY,03.02   /   Size and history • origin,OBJECT,1,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Handle,MESH,Brush 0,OBJECT,2,Brush pot,other,PASS,,1.0 1.0 1.0
+Handle.001,MESH,Brush 1,OBJECT,2,Brush pot,other,PASS,,1.0 1.0 1.0
+Handle.002,MESH,Brush 2,OBJECT,2,Brush pot,other,PASS,,1.0 1.0 1.0
+Handle.003,MESH,Brush 3,OBJECT,2,Brush pot,other,PASS,,1.0 1.0 1.0
+Handle.004,MESH,Brush 4,OBJECT,2,Brush pot,other,PASS,,1.0 1.0 1.0
+Handle.005,MESH,Brush 5,OBJECT,2,Brush pot,other,PASS,,1.0 1.0 1.0
+Handle.006,MESH,Brush 6,OBJECT,2,Brush pot,other,PASS,,1.0 1.0 1.0
+Handle.007,MESH,Brush 7,OBJECT,2,Brush pot,other,PASS,,1.0 1.0 1.0
+Handle.008,MESH,Brush 8,OBJECT,2,Brush pot,other,PASS,,1.0 1.0 1.0
+Hanging ivy,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Hanging ivy.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Hanging ivy.002,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Hanging ivy.003,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Hanging ivy.004,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Hanging ivy.005,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Hanging ivy.006,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Hanging ivy.007,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Hanging ivy.008,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Hanging ivy.009,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Hanging ivy.010,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Hanging ivy.011,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Hanging ivy.012,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Hanging ivy.013,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Hanging ivy.014,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Hanging ivy.015,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Hanging ivy.016,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Hanging ivy.017,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Hanging ivy.018,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Hanging ivy.019,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Hanging ivy.020,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Hanging ivy.021,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Hanging ivy.022,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Hanging ivy.023,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Head | canoe,EMPTY,Vector | canoe,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Head | carrack,EMPTY,Vector | carrack,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Head | coracle,EMPTY,Vector | coracle,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Head | cutter,EMPTY,Vector | cutter,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Head | galleon,EMPTY,Vector | galleon,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Head | houseboat,EMPTY,Vector | houseboat,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Head | hovercraft,EMPTY,Vector | hovercraft,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Head | kayak,EMPTY,Vector | kayak,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Head | longship,EMPTY,Vector | longship,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Head | runabout,EMPTY,Vector | runabout,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Head | speedboat,EMPTY,Vector | speedboat,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Head | trireme,EMPTY,Vector | trireme,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Head | yacht,EMPTY,Vector | yacht,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+History axis,EMPTY,Grid • size and history,OBJECT,2,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+History division,MESH,Grid • divisions,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+History division.001,MESH,Grid • divisions,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+History division.002,MESH,Grid • divisions,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+History division.003,MESH,Grid • divisions,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+History division.004,MESH,Grid • divisions,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+History division.005,MESH,Grid • divisions,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+History division.006,MESH,Grid • divisions,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+History division.007,MESH,Grid • divisions,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+History division.008,MESH,Grid • divisions,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+History division.009,MESH,Grid • divisions,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+History | Arrow,MESH,B045 | History,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+History | Depth cue,MESH,B045 | history,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+History | Depth cue.001,MESH,B045 | history,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+History | Depth cue.002,MESH,B045 | history,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+History | Depth notch,MESH,B045 | History,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+History | Depth notch.001,MESH,B045 | History,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+History | Depth notch.002,MESH,B045 | History,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+History | Rail,MESH,B045 | History,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Home | Cabin window,EMPTY,Fleet | Houseboat.001,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Home | Cabin window.001,EMPTY,Fleet | Houseboat.001,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Home | Lamp,MESH,Home | Cabin window,OBJECT,5,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Home | Lamp.001,MESH,Home | Cabin window,OBJECT,5,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Home | Lamp.002,MESH,Home | Cabin window.001,OBJECT,5,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Home | Lamp.003,MESH,Home | Cabin window.001,OBJECT,5,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Home | Reflector,MESH,Home | Cabin window,OBJECT,5,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Home | Reflector.001,MESH,Home | Cabin window,OBJECT,5,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Home | Reflector.002,MESH,Home | Cabin window.001,OBJECT,5,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Home | Reflector.003,MESH,Home | Cabin window.001,OBJECT,5,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Indicator | FOURTH,MESH,B046 | FOURTH underline,OBJECT,5,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Indicator | HISTORY,MESH,B045 | HISTORY,OBJECT,6,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Indicator | SIZE,MESH,B045 | SIZE,OBJECT,6,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Indicator | SPEED,MESH,B045 | SPEED,OBJECT,6,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Ink dish,MESH,,OBJECT,0,Ink dish,other,PASS,,1.0 1.0 1.0
+Ink dish | inside,MESH,,OBJECT,0,Ink dish | inside,other,PASS,,1.0 1.0 1.0
+"Ink | ,",FONT,B036 | Speedboat coordinates,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+"Ink | ,.001",FONT,B035 | Speedboat coordinates,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+"Ink | ,.002",FONT,"Third slot | ,",OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+"Ink | ,.003",FONT,B046 | Make room,OBJECT,5,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+"Ink | ,.004",FONT,B046 | Make room,OBJECT,5,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+"Ink | ,.005",FONT,B046 | A fourth value,OBJECT,5,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Ink | 0,FONT,Third slot | 0,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Ink | 02,FONT,Tag | 02,OBJECT,3,Camera | Wide → Tray,camera-subtree,CAMERA-ANCESTOR,,1.0 1.0 1.0
+Ink | 2,FONT,Coordinates | 2,OBJECT,3,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Ink | 2.001,FONT,B036 | Speedboat coordinates,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Ink | 3,FONT,Third slot | 3,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Ink | 4,FONT,Third slot | 4,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Ink | 6,FONT,Coordinates | 6,OBJECT,3,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Ink | 6.001,FONT,B036 | Speedboat coordinates,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Ink | ?,FONT,B046 | A fourth value,OBJECT,5,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Ink | CANOE.001,FONT,Word | canoe,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Ink | CARRACK,FONT,Word | carrack,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Ink | CORACLE,FONT,Word | coracle,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Ink | CUTTER,FONT,Word | cutter,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Ink | EARLIER,FONT,Tag | EARLIER,OBJECT,4,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Ink | GALLEON.001,FONT,Word | galleon,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Ink | HISTORY,FONT,B046 | Make room,OBJECT,5,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Ink | HOUSEBOAT,FONT,Word | houseboat,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Ink | HOVERCRAFT,FONT,Word | hovercraft,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Ink | KAYAK.001,FONT,Word | kayak,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Ink | LONGSHIP,FONT,Word | longship,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Ink | RECENT,FONT,Tag | RECENT,OBJECT,4,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Ink | RUNABOUT.001,FONT,Word | runabout,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Ink | SIZE,FONT,Tag | SIZE,OBJECT,4,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Ink | SIZE.001,FONT,B046 | Make room,OBJECT,5,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Ink | SPEED,FONT,Tag | SPEED,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Ink | SPEED.001,FONT,B046 | Make room,OBJECT,5,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Ink | SPEEDBOAT,FONT,Word | speedboat,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Ink | TRIREME,FONT,Word | trireme,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Ink | YACHT.001,FONT,Word | yacht,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Ink | [,FONT,B036 | Speedboat coordinates,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Ink | [.001,FONT,B035 | Speedboat coordinates,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Ink | ],FONT,B036 | Speedboat coordinates,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Ink | ].001,FONT,B035 | Speedboat coordinates,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Ink | smaller,FONT,Size axis,OBJECT,3,03.02   /   Size and history • origin,other,PASS,DELTA-SCALE,1.0 1.0 1.0
+Interior,MESH,Brush pot,OBJECT,1,Brush pot,other,PASS,,1.0 1.0 1.0
+Ivy runners,CURVE,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Ivy runners.001,CURVE,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Ivy runners.002,CURVE,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Key | ',MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+"Key | ,",MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | -,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | .,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | /,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | 0,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | 1,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | 2,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | 3,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | 4,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | 5,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | 6,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | 7,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | 8,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | 9,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | ;,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | =,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | A,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | Alt,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | Alt.001,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | B,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | Back,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | C,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | Ctrl,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | Ctrl.001,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | D,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | Del,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | E,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | ESC,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | Enter,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | F,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | Fn,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | G,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | H,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | I,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | J,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | K,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | L,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | Lock,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | M,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | N,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | O,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | P,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | Q,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | R,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | S,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | Shift,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | Shift.001,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | Space,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | T,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | Tab,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | U,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | V,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | W,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | X,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | Y,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | Z,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | [,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Key | ],MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Keyboard | assembly,EMPTY,Workshop | CRT terminal and keyboard,OBJECT,1,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Keyboard | cord,CURVE,Workshop | CRT terminal and keyboard,OBJECT,1,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Keyboard | num lock,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Keyboard | outer casing,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Keyboard | status,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Keyboard | switch well,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Keypad | +,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Keypad | .,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Keypad | 0,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Keypad | 1,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Keypad | 2,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Keypad | 3,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Keypad | 4,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Keypad | 5,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Keypad | 6,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Keypad | 7,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Keypad | 8,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Keypad | 9,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Lamp | fitting,MESH,B007 | Lamp,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Lamp | fitting.001,MESH,B007 | Lamp,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Lamp | fitting.002,MESH,B007 | Lamp,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Lamp | fitting.003,MESH,B007 | Lamp,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Lamp | fitting.004,MESH,B007 | Lamp,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Lamp | opal glass,MESH,B007 | Lamp,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Lamp | spiral,MESH,B007 | Lamp,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Lamp | spiral.001,MESH,B007 | Lamp,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Lamp | spiral.002,MESH,B007 | Lamp,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Lamp | spiral.003,MESH,B007 | Lamp,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Language | glow on bezel,EMPTY,Workshop | CRT terminal and keyboard,OBJECT,1,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Lead,MESH,Cedar pencil,OBJECT,3,B004 | Prompt card,other,PASS,,1.0 1.0 1.0
+Leader thread | carrack,MESH,Leader | carrack,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Leader thread | houseboat,MESH,Leader | houseboat,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Leader | carrack,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Leader | houseboat,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Leaf,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.002,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.003,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.004,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.005,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.006,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.007,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.008,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.009,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.010,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.011,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.012,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.013,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.014,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.015,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.016,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.017,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.018,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.019,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.020,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.021,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.022,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.023,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.024,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.025,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.026,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.027,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.028,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.029,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.030,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.031,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.032,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.033,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.034,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.035,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.036,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Leaf.037,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Length | canoe,EMPTY,Vector | canoe,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Length | carrack,EMPTY,Vector | carrack,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Length | coracle,EMPTY,Vector | coracle,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Length | cutter,EMPTY,Vector | cutter,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Length | galleon,EMPTY,Vector | galleon,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Length | houseboat,EMPTY,Vector | houseboat,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Length | hovercraft,EMPTY,Vector | hovercraft,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Length | kayak,EMPTY,Vector | kayak,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Length | longship,EMPTY,Vector | longship,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Length | runabout,EMPTY,Vector | runabout,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Length | speedboat,EMPTY,Vector | speedboat,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Length | trireme,EMPTY,Vector | trireme,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Length | yacht,EMPTY,Vector | yacht,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Macro key | F01,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Macro key | F02,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Macro key | F03,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Macro key | F04,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Macro key | F05,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Macro key | F06,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Macro key | F07,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Macro key | F08,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Macro key | F09,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Macro key | F10,MESH,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Major axis,MESH,Size axis,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Major axis.001,MESH,History axis,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Map pin | canoe,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Map pin | carrack,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Map pin | coracle,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Map pin | cutter,EMPTY,"04.01    /   Size, history and speed • origin",OBJECT,1,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Map pin | galleon,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Map pin | houseboat,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Map pin | hovercraft,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Map pin | kayak,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Map pin | longship,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Map pin | runabout,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Map pin | speedboat,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Map pin | trireme,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Map pin | yacht,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Materials cabinet,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Model | houseboat,EMPTY,B037 | Lift houseboat,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Model | speedboat,EMPTY,B037 | Lift speedboat,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Models | base,MESH,B007 | On the back bench,OBJECT,1,B007 | On the back bench,other,PASS,,1.0 1.0 1.0
+Models | base.001,MESH,B007 | On the back bench,OBJECT,1,B007 | On the back bench,other,PASS,,1.0 1.0 1.0
+Models | body,MESH,Models | panel,OBJECT,2,B007 | On the back bench,other,PASS,,1.0 1.0 1.0
+Models | brass pin,MESH,Models | panel,OBJECT,2,B007 | On the back bench,other,PASS,,1.0 1.0 1.0
+Models | brass pin.001,MESH,Models | panel,OBJECT,2,B007 | On the back bench,other,PASS,,1.0 1.0 1.0
+Models | fine keyline,MESH,Models | panel,OBJECT,2,B007 | On the back bench,other,PASS,,1.0 1.0 1.0
+Models | inset,MESH,Models | panel,OBJECT,2,B007 | On the back bench,other,PASS,,1.0 1.0 1.0
+Models | panel,EMPTY,B007 | On the back bench,OBJECT,1,B007 | On the back bench,other,PASS,,1.0 1.0 1.0
+Mortise | endcap,MESH,,OBJECT,0,Mortise | endcap,other,PASS,,1.0 1.0 1.0
+Mortise | endcap.001,MESH,,OBJECT,0,Mortise | endcap.001,other,PASS,,1.0 1.0 1.0
+Mortise | endcap.002,MESH,,OBJECT,0,Mortise | endcap.002,other,PASS,,1.0 1.0 1.0
+Mortise | endcap.003,MESH,,OBJECT,0,Mortise | endcap.003,other,PASS,,1.0 1.0 1.0
+Mortise | plug,MESH,,OBJECT,0,Mortise | plug,other,PASS,,1.0 1.0 1.0
+Mortise | plug.001,MESH,,OBJECT,0,Mortise | plug.001,other,PASS,,1.0 1.0 1.0
+Mortise | plug.002,MESH,,OBJECT,0,Mortise | plug.002,other,PASS,,1.0 1.0 1.0
+Mortise | plug.003,MESH,,OBJECT,0,Mortise | plug.003,other,PASS,,1.0 1.0 1.0
+Oiled floorboard,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Oiled floorboard.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Oiled floorboard.002,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Oiled floorboard.003,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Oiled floorboard.004,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Oiled floorboard.005,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Oiled floorboard.006,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Oiled floorboard.007,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Oiled floorboard.008,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Oiled floorboard.009,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Oiled floorboard.010,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Oiled floorboard.011,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Oiled floorboard.012,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Oiled floorboard.013,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Oiled floorboard.014,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Oiled floorboard.015,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Oiled floorboard.016,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Oiled floorboard.017,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Oiled floorboard.018,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Oiled floorboard.019,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Origin,EMPTY,Grid • size and history,OBJECT,2,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Painted wall,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Panel bead,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Panel bead.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Panel rail,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Panel rail.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Paper,MESH,B004 | Prompt card,OBJECT,1,B004 | Prompt card,other,PASS,,1.0 1.0 1.0
+Paper | margin,MESH,B004 | Prompt card,OBJECT,1,B004 | Prompt card,other,PASS,,1.0 1.0 1.0
+Patrol | Wake,EMPTY,B043 | Patrol course,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Photo | Full frame,MESH,B040 | Photograph,OBJECT,2,Camera | Wide → Tray,camera-subtree,CAMERA-ANCESTOR,,1.0 1.0 1.0
+Photo | paper,MESH,B040 | Photograph,OBJECT,2,Camera | Wide → Tray,camera-subtree,CAMERA-ANCESTOR,,1.0 1.0 1.0
+Photo | rim,MESH,B040 | Photograph,OBJECT,2,Camera | Wide → Tray,camera-subtree,CAMERA-ANCESTOR,,1.0 1.0 1.0
+Porcelain lid,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Porcelain lid.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Porcelain lid.002,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Porcelain lid.003,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Porcelain lid.004,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Porcelain lid.005,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Porcelain lid.006,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Porcelain lid.007,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Porcelain lid.008,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Porcelain lid.009,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Porcelain pin,MESH,Map pin | cutter,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Porcelain pin.001,MESH,Map pin | cutter,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Porcelain pin.002,MESH,B038 | Size and history stay fixed,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Porcelain pin.032,MESH,Origin,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Porcelain pin.033,MESH,Origin,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Porcelain pin.059,MESH,B027 | Compass cap,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Porcelain pin.060,MESH,B027 | Compass cap,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Porcelain pin.061,MESH,B027 | Compass cap,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Porcelain pin.068,MESH,Map pin | galleon,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Porcelain pin.069,MESH,Map pin | galleon,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Porcelain pin.070,MESH,Map pin | yacht,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Porcelain pin.071,MESH,Map pin | yacht,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Porcelain pin.072,MESH,Map pin | runabout,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Porcelain pin.073,MESH,Map pin | runabout,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Porcelain pin.074,MESH,Map pin | canoe,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Porcelain pin.075,MESH,Map pin | canoe,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Porcelain pin.076,MESH,Map pin | kayak,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Porcelain pin.077,MESH,Map pin | kayak,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Porcelain pin.078,MESH,Map pin | coracle,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Porcelain pin.079,MESH,Map pin | coracle,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Porcelain pin.080,MESH,Map pin | longship,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Porcelain pin.081,MESH,Map pin | longship,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Porcelain pin.082,MESH,Map pin | trireme,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Porcelain pin.083,MESH,Map pin | trireme,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Porcelain pin.084,MESH,Map pin | carrack,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Porcelain pin.085,MESH,Map pin | carrack,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Porcelain pin.086,MESH,Map pin | hovercraft,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Porcelain pin.087,MESH,Map pin | hovercraft,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Porcelain pin.088,MESH,Map pin | houseboat,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Porcelain pin.089,MESH,Map pin | houseboat,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Porcelain pin.090,MESH,Map pin | speedboat,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Porcelain pin.091,MESH,Map pin | speedboat,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Principal measure,MESH,B037 | Size,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Principal measure.001,MESH,B037 | History,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Print | 0,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Print | 1,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Print | 2,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Print | 3,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Print | 4,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Print | 5,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Print | 6,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Print | 7,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Print | 8,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Print | 9,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Print | A,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Print | B,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Print | C,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Print | D,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Print | E,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Print | F,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Print | G,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Print | H,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Print | I,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Print | J,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Print | K,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Print | L,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Print | M,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Print | N,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Print | O,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Print | P,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Print | Q,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Print | R,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Print | S,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Print | T,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Print | U,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Print | V,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Print | W,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Print | X,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Print | Y,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Print | Z,FONT,Keyboard | assembly,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+RECENT | enamel,MESH,Tag | RECENT,OBJECT,4,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Raised band,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Raised band.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Raised band.002,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Raised band.003,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Raised band.004,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Raised band.005,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Raised band.006,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Raised band.007,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Raised band.008,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Raised band.009,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Raised band.010,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Raised band.011,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Raised band.012,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Raised band.013,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Raised band.014,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Ray,CURVE,B007 | Lamp,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Ray.001,CURVE,B007 | Lamp,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Ray.002,CURVE,B007 | Lamp,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Ray.003,CURVE,B007 | Lamp,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Ray.004,CURVE,B007 | Lamp,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Ray.005,CURVE,B007 | Lamp,OBJECT,2,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0
+Recess,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Recessed grip,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Recessed grip.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Recessed grip.002,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Register jaw,EMPTY,Coordinate register,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Register jaw.001,EMPTY,Coordinate register,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Right angle,CURVE,B047 | Right angle,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Right angle.001,CURVE,B047 | Right angle,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Right angle.002,CURVE,B047 | Right angle.001,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Right angle.003,CURVE,B047 | Right angle.001,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Rim,MESH,Brush pot,OBJECT,1,Brush pot,other,PASS,,1.0 1.0 1.0
+Rim | canoe,MESH,Word | canoe,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Rim | carrack,MESH,Word | carrack,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Rim | coracle,MESH,Word | coracle,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Rim | cutter,MESH,Word | cutter,OBJECT,2,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Rim | galleon,MESH,Word | galleon,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Rim | houseboat,MESH,Word | houseboat,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Rim | hovercraft,MESH,Word | hovercraft,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Rim | kayak,MESH,Word | kayak,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Rim | longship,MESH,Word | longship,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Rim | runabout,MESH,Word | runabout,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Rim | slip,MESH,Brush pot,OBJECT,1,Brush pot,other,PASS,,1.0 1.0 1.0
+Rim | speedboat,MESH,Word | speedboat,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Rim | trireme,MESH,Word | trireme,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Rim | yacht,MESH,Word | yacht,OBJECT,2,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+SIZE | enamel,MESH,Tag | SIZE,OBJECT,4,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+SPEED | enamel,MESH,Tag | SPEED,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Sable,MESH,Brush 0,OBJECT,2,Brush pot,other,PASS,,1.0 1.0 1.0
+Sable.001,MESH,Brush 1,OBJECT,2,Brush pot,other,PASS,,1.0 1.0 1.0
+Sable.002,MESH,Brush 2,OBJECT,2,Brush pot,other,PASS,,1.0 1.0 1.0
+Sable.003,MESH,Brush 3,OBJECT,2,Brush pot,other,PASS,,1.0 1.0 1.0
+Sable.004,MESH,Brush 4,OBJECT,2,Brush pot,other,PASS,,1.0 1.0 1.0
+Sable.005,MESH,Brush 5,OBJECT,2,Brush pot,other,PASS,,1.0 1.0 1.0
+Sable.006,MESH,Brush 6,OBJECT,2,Brush pot,other,PASS,,1.0 1.0 1.0
+Sable.007,MESH,Brush 7,OBJECT,2,Brush pot,other,PASS,,1.0 1.0 1.0
+Sable.008,MESH,Brush 8,OBJECT,2,Brush pot,other,PASS,,1.0 1.0 1.0
+Sash,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Sash glint,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Sash glint.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Sash glint.002,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Sash glint.003,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Sash glint.004,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Sash glint.005,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Sash glint.006,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Sash.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Sash.002,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Sash.003,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Sash.004,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Sash.005,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Sash.006,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Scale notch,MESH,Size axis,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Scale notch.001,MESH,Size axis,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Scale notch.002,MESH,Size axis,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Scale notch.003,MESH,Size axis,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Scale notch.004,MESH,Size axis,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Scale notch.005,MESH,Size axis,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Scale notch.006,MESH,Size axis,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Scale notch.007,MESH,Size axis,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Seat detail,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Seat detail.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Seat insert,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Seat insert.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Shaft | canoe,MESH,Length | canoe,OBJECT,3,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Shaft | carrack,MESH,Length | carrack,OBJECT,3,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Shaft | coracle,MESH,Length | coracle,OBJECT,3,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Shaft | cutter,MESH,Length | cutter,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Shaft | galleon,MESH,Length | galleon,OBJECT,3,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Shaft | houseboat,MESH,Length | houseboat,OBJECT,3,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Shaft | hovercraft,MESH,Length | hovercraft,OBJECT,3,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Shaft | kayak,MESH,Length | kayak,OBJECT,3,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Shaft | longship,MESH,Length | longship,OBJECT,3,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Shaft | runabout,MESH,Length | runabout,OBJECT,3,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Shaft | speedboat,MESH,Length | speedboat,OBJECT,3,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Shaft | trireme,MESH,Length | trireme,OBJECT,3,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Shaft | yacht,MESH,Length | yacht,OBJECT,3,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Shelf lip,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Shelf lip.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Shelf lip.002,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Shelf lip.003,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Shutter blade,MESH,Flash,OBJECT,2,Camera | Wide → Tray,camera-subtree,CAMERA-ANCESTOR,,1.0 1.0 1.0
+Shutter blade.001,MESH,Flash,OBJECT,2,Camera | Wide → Tray,camera-subtree,CAMERA-ANCESTOR,,1.0 1.0 1.0
+Side wall,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Side wall.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Sill bead,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Size axis,EMPTY,Grid • size and history,OBJECT,2,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Size division,MESH,Grid • divisions,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Size division.001,MESH,Grid • divisions,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Size division.002,MESH,Grid • divisions,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Size division.003,MESH,Grid • divisions,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Size division.004,MESH,Grid • divisions,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Size division.005,MESH,Grid • divisions,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Size division.006,MESH,Grid • divisions,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Size division.007,MESH,Grid • divisions,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Size division.008,MESH,Grid • divisions,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Size division.009,MESH,Grid • divisions,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Size division.010,MESH,Grid • divisions,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Size division.011,MESH,Grid • divisions,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Size division.012,MESH,Grid • divisions,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Size division.013,MESH,Grid • divisions,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Size division.014,MESH,Grid • divisions,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Size division.015,MESH,Grid • divisions,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Size | Arrow,MESH,B045 | Size,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Size | Rail,MESH,B045 | Size,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Sketchbook,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Sketchbook.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Sketchbook.002,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Sketchbook.003,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Skirting,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Slipware band,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Slipware band.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Slipware band.002,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Slipware band.003,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Slipware band.004,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Slipware band.005,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Speed | Arrow,MESH,B045 | Speed,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Speed | Rail,MESH,B045 | Speed,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Speed | Starting mark,MESH,B045 | Speed,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Spindle | inlay,MESH,B036 | Speed axis,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Spine | raised band,MESH,Binding | spine,OBJECT,2,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+Spine | raised band.001,MESH,Binding | spine,OBJECT,2,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+Spine | raised band.002,MESH,Binding | spine,OBJECT,2,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+Spine | raised band.003,MESH,Binding | spine,OBJECT,2,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+Spine | raised band.004,MESH,Binding | spine,OBJECT,2,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+Spine | raised band.005,MESH,Binding | spine,OBJECT,2,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+Spine | rounded leather,MESH,Binding | spine,OBJECT,2,Dictionary | lift or move this root,other,PASS,,1.0 1.0 1.0
+Stool rim,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Stool rim.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Stool rim.002,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Stool seat,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Stool seat.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Stool seat.002,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Storage drawer,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Storage drawer.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Storage drawer.002,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Storage drawer.003,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Storage drawer.004,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Storage drawer.005,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Storage drawer.006,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Storage drawer.007,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Storage drawer.008,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Storage drawer.009,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Storage drawer.010,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Storage drawer.011,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Storage drawer.012,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Storage drawer.013,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Storage drawer.014,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Tag | 02,EMPTY,B040,OBJECT,2,Camera | Wide → Tray,camera-subtree,CAMERA-ANCESTOR,,1.0 1.0 1.0
+Tag | EARLIER,EMPTY,History axis,OBJECT,3,03.02   /   Size and history • origin,other,PASS,DELTA-SCALE,1.0 1.0 1.0
+Tag | RECENT,EMPTY,History axis,OBJECT,3,03.02   /   Size and history • origin,other,PASS,DELTA-SCALE,1.0 1.0 1.0
+Tag | SIZE,EMPTY,Size axis,OBJECT,3,03.02   /   Size and history • origin,other,PASS,DELTA-SCALE,1.0 1.0 1.0
+Tag | SPEED,EMPTY,B036 | Speed heading,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,DELTA-SCALE,1.0 1.0 1.0
+"Third slot | ,",EMPTY,B036 | Speedboat coordinates,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Third slot | 0,EMPTY,B036 | Speedboat coordinates,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Third slot | 3,EMPTY,B036 | Speedboat coordinates,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Third slot | 4,EMPTY,B036 | Speedboat coordinates,OBJECT,3,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Time notch,MESH,History axis,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Time notch.001,MESH,History axis,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Time notch.002,MESH,History axis,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Time notch.003,MESH,History axis,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Time notch.004,MESH,History axis,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Time notch.005,MESH,History axis,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Time notch.006,MESH,History axis,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Time notch.007,MESH,History axis,OBJECT,3,03.02   /   Size and history • origin,other,PASS,,1.0 1.0 1.0
+Trial | Point,MESH,B047 | Trial direction,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Trial | Segment,MESH,B047 | Trial direction,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Trial | Segment.001,MESH,B047 | Trial direction,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Trial | Segment.002,MESH,B047 | Trial direction,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Trial | Segment.003,MESH,B047 | Trial direction,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Trial | Segment.004,MESH,B047 | Trial direction,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Trial | Segment.005,MESH,B047 | Trial direction,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Trial | Segment.006,MESH,B047 | Trial direction,OBJECT,4,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Turned legs,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Turned legs.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Turned legs.002,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Turned legs.003,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Turned legs.004,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Turned legs.005,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Turned legs.006,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Turned legs.007,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Turned legs.008,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Turned legs.009,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Turned legs.010,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Turned legs.011,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Vector | canoe,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Vector | carrack,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Vector | coracle,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Vector | cutter,EMPTY,"04.01    /   Size, history and speed • origin",OBJECT,1,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Vector | galleon,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Vector | houseboat,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Vector | hovercraft,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Vector | kayak,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Vector | longship,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Vector | runabout,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Vector | speedboat,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Vector | trireme,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Vector | yacht,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Vertical stile,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Vertical stile.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Vertical stile.002,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Vertical stile.003,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Viewfinder corner,CURVE,B040,OBJECT,2,Camera | Wide → Tray,camera-subtree,CAMERA-ANCESTOR,,1.0 1.0 1.0
+Viewfinder corner.001,CURVE,B040,OBJECT,2,Camera | Wide → Tray,camera-subtree,CAMERA-ANCESTOR,,1.0 1.0 1.0
+Viewfinder corner.002,CURVE,B040,OBJECT,2,Camera | Wide → Tray,camera-subtree,CAMERA-ANCESTOR,,1.0 1.0 1.0
+Viewfinder corner.003,CURVE,B040,OBJECT,2,Camera | Wide → Tray,camera-subtree,CAMERA-ANCESTOR,,1.0 1.0 1.0
+Wall batten,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Wall batten.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Wall batten.002,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Wall batten.003,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Wall trim,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Wall trim.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Wall trim.002,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Wall trim.003,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Walnut shelf,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Walnut shelf.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Walnut shelf.002,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Walnut shelf.003,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Wheel-thrown pottery,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Wheel-thrown pottery.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Wheel-thrown pottery.002,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Wheel-thrown pottery.003,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Wheel-thrown pottery.004,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Wheel-thrown pottery.005,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Wheel-thrown pottery.006,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Wheel-thrown pottery.007,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Wheel-thrown pottery.008,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Wheel-thrown pottery.009,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Wheel-thrown pottery.010,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Wheel-thrown pottery.011,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Wheel-thrown pottery.012,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Wheel-thrown pottery.013,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Wheel-thrown pottery.014,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Wheel-thrown pottery.015,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Wheel-thrown pottery.016,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Wheel-thrown pottery.017,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Wheel-thrown pottery.018,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Wheel-thrown pottery.019,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Wheel-thrown pottery.020,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Wheel-thrown pottery.021,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Window apron,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Window bevel,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Window bevel.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Window casing,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Window casing.001,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Window stool,MESH,Atelier • room,OBJECT,1,Atelier • room,other,PASS,,1.0 1.0 1.0
+Window wash,LIGHT,,OBJECT,0,Window wash,other,PASS,,1.0 1.0 1.0
+Word | canoe,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Word | carrack,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Word | coracle,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Word | cutter,EMPTY,"04.01    /   Size, history and speed • origin",OBJECT,1,"04.01    /   Size, history and speed • origin",other,PASS,,1.0 1.0 1.0
+Word | galleon,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Word | houseboat,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Word | hovercraft,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Word | kayak,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Word | longship,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Word | runabout,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Word | speedboat,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Word | trireme,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Word | yacht,EMPTY,03.04   /   Direction and comparison • origin,OBJECT,1,03.04   /   Direction and comparison • origin,other,PASS,,1.0 1.0 1.0
+Workshop | CRT terminal and keyboard,EMPTY,,OBJECT,0,Workshop | CRT terminal and keyboard,other,PASS,,1.0 1.0 1.0

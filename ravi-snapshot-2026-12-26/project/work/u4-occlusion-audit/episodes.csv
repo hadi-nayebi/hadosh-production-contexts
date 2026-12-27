@@ -1,0 +1,15 @@
+target,target_kind,occluder,occluder_kind,first,last,frames,sustained,max_cover,mean_cover,verdict
+Rim | galleon,target-card,Size division.014,occluder-grid,1,8,8,0,0.007,0.005,TOUCH
+Rim | galleon,target-card,Size division.015,occluder-grid,1,14,14,0,0.055,0.014,TOUCH
+Rim | canoe,target-card,Size division,occluder-grid,1,9,9,0,0.013,0.009,TOUCH
+Rim | canoe,target-card,Size division.001,occluder-grid,1,15,15,0,0.064,0.016,TOUCH
+Rim | canoe,target-card,Size division.002,occluder-grid,1,8,8,0,0.01,0.008,TOUCH
+Rim | kayak,target-card,Size division,occluder-grid,1,8,8,0,0.009,0.007,TOUCH
+Rim | kayak,target-card,Size division.001,occluder-grid,1,14,14,0,0.037,0.013,TOUCH
+Rim | kayak,target-card,Size division.002,occluder-grid,1,10,10,0,0.014,0.008,TOUCH
+Rim | coracle,target-card,Size division,occluder-grid,1,15,15,0,0.124,0.023,TOUCH
+Rim | coracle,target-card,Size division.001,occluder-grid,1,9,9,0,0.01,0.007,TOUCH
+Rim | trireme,target-card,B037 | Parallel to size.010,occluder-grid,627,1801,1175,1,0.01,0.007,TOUCH
+Rim | trireme,target-card,B037 | Parallel to size.012,occluder-grid,621,1801,1181,1,0.019,0.003,TOUCH
+Leader thread | carrack,target-leader,Size division.012,occluder-grid,1,11,11,0,0.043,0.016,TOUCH
+Rim | hovercraft,target-card,B037 | Parallel to size.010,occluder-grid,611,1801,1191,1,0.012,0.007,TOUCH

@@ -1,0 +1,19 @@
+plant Rim | canoe role target-card verdict FULL cover 1.000 want FULL
+plant Rim | canoe role target-card verdict BEHIND-TARGET cover 0.000 want BEHIND-TARGET
+plant Rim | yacht role target-card verdict PARTIAL cover 0.500 want PARTIAL
+plant Rim | kayak role target-card verdict NONFINITE cover nan want NONFINITE
+plant Ink | canoe role target-label-origin verdict FULL cover 1.000 want FULL
+classify Rim | slip -> near-miss want near-miss
+classify Card | canoe -> near-miss want near-miss
+classify Leader | canoe -> target-leader-origin want target-leader-origin
+classify B039 | Fine leader canoe -> target-leader-origin want target-leader-origin
+classify Fleet | Canoe -> occluder-boat want occluder-boat
+classify B037 | Parallel to size.099 -> occluder-grid want occluder-grid
+classify Rim | canoe#2 -> target-card want target-card
+classify Clear plate | Rim | canoe -> near-miss want near-miss
+== reference locked Unit 3 C4 GEN f2189-2948 cards vs Fleet (classified cover episodes named, cf. card-clearance A 0 B 19 C 5 reverse direction) ==
+census: {'near-miss': 140, 'occluder-boat': 13, 'occluder-grid': 16, 'other': 1388, 'target-card': 12, 'target-label-origin': 80, 'target-leader': 2} sum 1651
+judged targets+occluders 123, named unjudged 1528, sum 1651
+pairs judged 1176, episodes 0
+sustained episodes 0 (FULL 0 PARTIAL 0 TOUCH 0)
+KNOWN-BAD PASS

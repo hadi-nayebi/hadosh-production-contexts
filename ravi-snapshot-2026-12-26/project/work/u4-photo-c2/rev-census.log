@@ -1,0 +1,7 @@
+unit3-build/Picture-03-GEN-c05.blend.photo-apply.json keys 17 outside []
+records 1 count_outside 0
+plant kind Draft ["photo-apply record kind 'Draft' != requested kind 'draft' (wrong render-kind exposure)"]
+plant capture "697" ["photo-apply record capture_frame '697' != spec 697"]
+plant already_applied "yes" []
+plant blend_before garbage []
+plant job anything []

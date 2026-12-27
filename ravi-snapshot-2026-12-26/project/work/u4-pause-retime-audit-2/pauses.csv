@@ -1,0 +1,24 @@
+n,beat,scope,where,start_s,end_s,dur_s,frame_start,kind,verdict,basis,words
+1,B036,intra,B036,1.26,1.9,0.64,38,phrase,UNJUDGED-phrase,"boundary ',' char 22/59 frac 0.373, gap mid frac 0.455","We need a third number, pointing straight up from the tray."
+2,B036,inter,B036 -> B037,3.02,4.83,1.81,91,idea,OVER,beat boundary after B036 ending '.',"...ber, pointing straight up from the tray. | Let this grid mark a reference speed. Th..."
+3,B037,intra,B037,6.6,7.06,0.46,198,sentence,UNDER,"boundary '.' char 36/103 frac 0.350, gap mid frac 0.355",Let this grid mark a reference speed. The speedboat points above it. T
+4,B037,intra,B037,8.39,8.76,0.37,252,sentence,UNDER,"boundary '.' char 67/103 frac 0.650, gap mid frac 0.665",Let this grid mark a reference speed. The speedboat points above it. T
+5,B037,inter,B037 -> B038,10.46,11.31,0.85,314,idea,UNDER,beat boundary after B037 ending '.',...e it. The slower houseboat points below. | Watch the speedboat rise. Its mark on th...
+6,B038,intra,B038,12.52,12.96,0.44,376,sentence,UNDER,"boundary '.' char 24/105 frac 0.229, gap mid frac 0.249",Watch the speedboat rise. Its mark on the tray stays put. Speed change
+7,B038,intra,B038,14.33,14.73,0.4,430,sentence,UNDER,"boundary '.' char 56/105 frac 0.533, gap mid frac 0.561",Watch the speedboat rise. Its mark on the tray stays put. Speed change
+8,B038,inter,B038 -> B039,17.05,17.9,0.85,512,idea,UNDER,beat boundary after B038 ending '.',...hanges without touching size or history. | What would our map look like if we gave ...
+9,B039,inter,B039 -> B040,21.46,23.11,1.65,644,rhetorical,OVER,beat boundary after B039 ending '?',"...we gave every vessel a number for speed? | Let's keep a picture of this pattern, to..."
+10,B040,inter,B040 -> B041,24.74,25.9,1.16,742,idea,OK,beat boundary after B040 ending '.',"...t's keep a picture of this pattern, too. | Which two arrows still point almost the ..."
+11,B041,inter,B041 -> B042,28.45,30.02,1.57,854,rhetorical,OK,beat boundary after B041 ending '?',... arrows still point almost the same way? | Look at the houseboat and the cutter....
+12,B042,inter,B042 -> B043,31.68,32.71,1.03,950,idea,UNDER,beat boundary after B042 ending '.',...Look at the houseboat and the cutter. | This cutter patrols the coast. On our ma...
+13,B043,inter,B043 -> B044,38.3,39.14,0.84,1149,idea,UNDER,beat boundary after B043 ending '.',"...e houseboat in size, history, and speed. | But the houseboat was designed to be a h..."
+14,B044,intra,B044,40.97,41.36,0.39,1229,sentence,UNDER,"boundary '.' char 43/77 frac 0.558, gap mid frac 0.610",But the houseboat was designed to be a home. Where does that purpose s
+15,B044,inter,B044 -> B045,42.46,44.17,1.71,1274,rhetorical,OVER,beat boundary after B044 ending '?',"...a home. Where does that purpose show up? | Move it this way, and its size changes. ..."
+16,B045,intra,B045,46.02,46.44,0.42,1381,sentence,UNDER,"boundary '.' char 38/101 frac 0.376, gap mid frac 0.383","Move it this way, and its size changes. This way changes its history. "
+17,B045,intra,B045,47.69,48.08,0.39,1431,sentence,UNDER,"boundary '.' char 68/101 frac 0.673, gap mid frac 0.691","Move it this way, and its size changes. This way changes its history. "
+18,B045,inter,B045 -> B046,49.55,50.75,1.2,1486,idea,OK,beat boundary after B045 ending '.',"...history. Lift it, and its speed changes. | To give purpose a direction of its own, ..."
+19,B046,intra,B046,52.41,52.73,0.32,1572,phrase,UNJUDGED-phrase,"boundary ',' char 38/66 frac 0.576, gap mid frac 0.589","To give purpose a direction of its own, we'd need a fourth number."
+20,B046,inter,B046 -> B047,53.84,54.7,0.86,1615,idea,UNDER,beat boundary after B046 ending '.',"...n of its own, we'd need a fourth number. | Where could its arrow go? There's no dir..."
+21,B047,intra,B047,55.76,57.38,1.62,1673,rhetorical,OVER,"boundary '?' char 24/99 frac 0.242, gap mid frac 0.330",Where could its arrow go? There's no direction left in this room that'
+22,B047,inter,B047 -> B048,60.37,61.62,1.25,1811,idea,OK,beat boundary after B047 ending '.',... room that's perpendicular to all three. | Let's step inside the computer and look ...
+23,B048,intra,B048,63.07,63.38,0.31,1892,phrase,UNJUDGED-phrase,"unmatched hesitation gap at span frac 0.533, no punctuation boundary left",Let's step inside the computer and look at our map another way.

@@ -1,0 +1,19 @@
+file,role,samples,frames_equiv,note
+clean-music/shutter-clean-original.wav,SFX-SOURCE,41867,26.2,clean shutter sample
+clean-music/u3-clean-part.wav,DO-NOT-USE,6632000,4145.0,still contains old splice
+clean-music/u4-clean-part.wav,DO-NOT-USE,3052800,1908.0,"pre-rollout length, superseded"
+clean-music/u4-score-clean-candidate.wav,DO-NOT-USE,3052800,1908.0,"candidate, superseded"
+clean-music/units/shutter-x0346.wav,SFX-SOURCE,41867,26.2,shutter at film gain
+clean-music/units/u3-clean-bed.wav,REFERENCE,6534400,4084.0,locked Unit 3 clean run
+clean-music/units/u4-clean-bed.wav,GEN-MUSIC,3139200,1962.0,"one continuous run, 1962 f"
+clean-music/units/u4-effects.wav,DO-NOT-USE,3084800,1928.0,pre-rollout shutter placement
+clean-music/units/u5-clean-bed.wav,JOIN,4952000,3095.0,"Unit 5 bed, restart crossfade in first second"
+clean-music/units/u6-clean-bed.wav,OTHER-UNIT,3753600,2346.0,not Unit 4 input
+unit4-ravi-v2/work/audio/u4-v1-effects-reviewfix.wav,DO-NOT-USE,3084800,1928.0,v1 effects
+unit4-ravi-v2/work/audio/u4-v1-music-bed.wav,DO-NOT-USE,3084800,1928.0,v1 length 1928 f
+unit4-ravi-v2/work/audio/u4-v1-reviewfix.wav,DO-NOT-USE,3084800,1928.0,v1 mix
+unit4-ravi-v2/work/audio/u4-v1.wav,DO-NOT-USE,3084800,1928.0,v1 mix
+unit4-ravi-v2/work/audio/u4-v2-effects.wav,GEN-EFFECTS,3139200,1962.0,shutter separate track
+unit4-ravi-v2/work/audio/u4-v2-mix.wav,REFERENCE,3139200,1962.0,"v2 mix, not a GEN input"
+unit4-ravi-v2/work/audio/u4-v2-voice-effects.wav,VOICE,3139200,1962.0,not music
+unit4-ravi-v2/work/audio/u4-v2-voice.wav,VOICE,3139200,1962.0,not music

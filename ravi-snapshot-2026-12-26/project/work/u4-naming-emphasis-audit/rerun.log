@@ -1,0 +1,56 @@
+census speedboat keys 17 count_outside 0
+census houseboat keys 18 count_outside 0
+census cutter keys 25 count_outside 0
+rows 36 {'EMPHASIS': 20, 'CONTRADICTS': 1, 'STILL': 4, 'ABSENT': 4, 'UNJUDGED': 7} member_rows 373 {'EMPHASIS': 143, 'STILL': 130, 'ABSENT': 100}
+B036 f1-142 third number / up direction EMPHASIS APPEARS+GROWS objects 3 drawn 3 absent none | best B036 | Speed heading pos 0.0000/0.0000 grow 0.985/0.000 col 0.000/0.000 first 84
+B036 f1-142 tray EMPHASIS APPEARS+GROWS objects 1 drawn 1 absent none | best Grid • size and history pos 0.0000/0.0000 grow 0.926/0.000 col 0.000/0.000 first 1
+B037 f143-337 grid / reference speed EMPHASIS MOVES objects 38 drawn 38 absent none | best B037 | Suspended XY pos 1.0778/0.1642 grow 0.000/0.000 col 0.000/0.000 first 1
+B037 f143-337 speedboat EMPHASIS APPEARS+GROWS+MOVES objects 17 drawn 14 absent B035 | Speedboat coordinates;B039 | Fine leader speedboat;Filament | speedboat | best B036 | Speedboat coordinates pos 1.8458/0.1642 grow 0.000/0.000 col 0.000/0.000 first 9
+B037 f143-337 houseboat EMPHASIS APPEARS+GROWS+MOVES objects 18 drawn 13 absent Leader | houseboat;Leader thread | houseboat;B039 | Fine leader houseboat;Filament | houseboat;Fleet | Houseboat.001 | best B037 | Lift houseboat pos 0.5785/0.0000 grow 0.990/0.000 col 0.000/0.000 first 270
+B038 f338-534 speedboat EMPHASIS GROWS+MOVES objects 17 drawn 14 absent B035 | Speedboat coordinates;B039 | Fine leader speedboat;Filament | speedboat | best B036 | Speedboat coordinates pos 0.2560/0.0000 grow 0.985/0.000 col 0.000/0.000 first 9
+B038 f338-534 mark on the tray CONTRADICTS MOVES objects 1 drawn 1 absent none | best Map pin | speedboat pos 0.2560/0.0000 grow 0.000/0.000 col 0.000/0.000 first 1 z_pre_end 2.147 z_in 2.147..2.403
+B038 f338-534 speed STILL  objects 2 drawn 1 absent Indicator | SPEED | best B036 | Speed axis pos 0.0000/0.0000 grow 0.000/0.000 col 0.000/0.000 first 58
+B038 f338-534 size ABSENT  objects 18 drawn 0 absent Size division;Size division.001;Size division.002;Size division.003;Size division.004;Size division.005;Size division.006;Size division.007;Size division.008;Size division.009;Size division.010;Size division.011;Size division.012;Size division.013;Size division.014;Size division.015;Size axis;Indicator | SIZE | best Size division pos 0.0000/0.0000 grow 0.000/0.000 col 0.000/0.000 first 1
+B038 f338-534 history ABSENT  objects 12 drawn 0 absent History division;History division.001;History division.002;History division.003;History division.004;History division.005;History division.006;History division.007;History division.008;History division.009;History axis;Indicator | HISTORY | best History division pos 0.0000/0.0000 grow 0.000/0.000 col 0.000/0.000 first 1
+B039 f535-691 map UNJUDGED  objects 0 drawn 0 absent none | abstract: whole tray map, no single dump object
+B039 f535-691 every vessel EMPHASIS APPEARS+GROWS objects 19 drawn 13 absent Model | speedboat;Fleet | Speedboat;Model | houseboat;Fleet | Houseboat;Fleet | Cutter;Fleet | Houseboat.001 | best Vector | cutter pos 0.0000/0.0000 grow 0.995/0.000 col 0.000/0.000 first 566
+B039 f535-691 number for speed EMPHASIS APPEARS+GROWS objects 14 drawn 14 absent none | best B039 | Fine leader speedboat pos 0.0000/0.0000 grow 0.980/0.000 col 0.000/0.000 first 608
+B040 f692-774 picture EMPHASIS APPEARS+GROWS objects 4 drawn 4 absent none | best Photo | rim pos 0.0088/0.0000 grow 0.980/0.000 col 0.000/0.000 first 708
+B040 f692-774 pattern UNJUDGED  objects 0 drawn 0 absent none | abstract: arrow pattern, no single dump object
+B041 f775-898 two arrows STILL  objects 8 drawn 8 absent none | best Vector | houseboat pos 0.0000/0.0000 grow 0.000/0.000 col 0.000/0.000 first 1
+B042 f899-979 houseboat EMPHASIS GROWS objects 18 drawn 12 absent Leader | houseboat;Leader thread | houseboat;B037 | Lift houseboat;Model | houseboat;Fleet | Houseboat;Fleet | Houseboat.001 | best Shaft | houseboat pos 0.0000/0.0000 grow 0.199/0.000 col 0.000/0.000 first 1
+B042 f899-979 cutter EMPHASIS GROWS objects 25 drawn 12 absent B039 | Vertical projection cutter;B039 | Drop cutter;B039 | Drop cutter.001;B039 | Drop cutter.002;B039 | Drop cutter.003;B039 | Drop cutter.004;B039 | Drop cutter.005;B039 | Drop cutter.006;Fleet | Cutter;Clear plate | Rim | cutter;Clear plate | Glaze | cutter;Clear plate | Ink | CUTTER;Clear plate | Filament | cutter | best Shaft | cutter pos 0.0000/0.0000 grow 0.208/0.000 col 0.000/0.000 first 566
+B043 f980-1172 cutter EMPHASIS APPEARS+GROWS+MOVES objects 25 drawn 13 absent B039 | Vertical projection cutter;B039 | Drop cutter;B039 | Drop cutter.001;B039 | Drop cutter.002;B039 | Drop cutter.003;B039 | Drop cutter.004;B039 | Drop cutter.005;B039 | Drop cutter.006;Clear plate | Rim | cutter;Clear plate | Glaze | cutter;Clear plate | Ink | CUTTER;Clear plate | Filament | cutter | best Fleet | Cutter pos 0.2813/0.0000 grow 0.972/0.000 col 0.000/0.000 first 983
+B043 f980-1172 coast UNJUDGED  objects 0 drawn 0 absent none | no coast object in dump census names
+B043 f980-1172 houseboat STILL  objects 18 drawn 12 absent Leader | houseboat;Leader thread | houseboat;B037 | Lift houseboat;Model | houseboat;Fleet | Houseboat;Fleet | Houseboat.001 | best Vector | houseboat pos 0.0000/0.0000 grow 0.000/0.000 col 0.000/0.000 first 1
+B043 f980-1172 size ABSENT  objects 2 drawn 0 absent Size axis;Indicator | SIZE | best Size axis pos 0.0000/0.0000 grow 0.000/0.000 col 0.000/0.000 first 1
+B043 f980-1172 history ABSENT  objects 2 drawn 0 absent History axis;Indicator | HISTORY | best History axis pos 0.0000/0.0000 grow 0.000/0.000 col 0.000/0.000 first 1
+B043 f980-1172 speed STILL  objects 2 drawn 1 absent Indicator | SPEED | best B036 | Speed axis pos 0.0000/0.0000 grow 0.000/0.000 col 0.000/0.000 first 58
+B044 f1173-1323 houseboat EMPHASIS APPEARS+GROWS+MOVES objects 18 drawn 13 absent Leader | houseboat;Leader thread | houseboat;B037 | Lift houseboat;Model | houseboat;Fleet | Houseboat | best Fleet | Houseboat.001 pos 0.0446/0.0000 grow 0.983/0.000 col 0.000/0.000 first 1176
+B044 f1173-1323 home / purpose UNJUDGED  objects 0 drawn 0 absent none | abstract purpose; no purpose object until B045 register
+B045 f1324-1520 size EMPHASIS APPEARS+GROWS+MOVES objects 5 drawn 5 absent none | best B045 | Highlight pos 0.7623/0.0000 grow 0.990/0.000 col 0.000/0.000 first 1347
+B045 f1324-1520 history EMPHASIS APPEARS+GROWS+MOVES objects 5 drawn 5 absent none | best B045 | Highlight.001 pos 0.9420/0.0000 grow 0.990/0.000 col 0.000/0.000 first 1404
+B045 f1324-1520 speed EMPHASIS APPEARS+GROWS+MOVES objects 5 drawn 5 absent none | best B045 | Highlight.002 pos 0.4287/0.0000 grow 0.990/0.000 col 0.000/0.000 first 1453
+B046 f1521-1638 purpose UNJUDGED  objects 0 drawn 0 absent none | abstract; fourth slot is the next row
+B046 f1521-1638 fourth number / direction EMPHASIS APPEARS+GROWS+MOVES objects 5 drawn 5 absent none | best B046 | FOURTH underline pos 0.1821/0.0000 grow 0.957/0.000 col 0.000/0.000 first 1531
+B047 f1639-1846 its arrow / trial direction EMPHASIS APPEARS+GROWS+MOVES objects 9 drawn 9 absent none | best Trial | Segment.006 pos 0.4068/0.0000 grow 0.987/0.000 col 0.000/0.000 first 1643
+B047 f1639-1846 perpendicular / right angle EMPHASIS APPEARS+GROWS objects 10 drawn 5 absent B047 | Right angle;Right angle;Right angle.001;Right angle#2;Right angle.001#2 | best B047 | Right angle.001 pos 0.0000/0.0000 grow 0.985/0.000 col 0.000/0.000 first 1748
+B047 f1639-1846 room UNJUDGED  objects 0 drawn 0 absent none | workshop set, continuity, not a naming emphasis
+B048 f1847-1962 computer EMPHASIS APPEARS+GROWS objects 52 drawn 52 absent none | best B048 | Phosphor projection pos 0.0000/0.0000 grow 0.698/0.000 col 0.000/0.000 first 1
+B048 f1847-1962 map UNJUDGED  objects 0 drawn 0 absent none | abstract: whole map, phosphor projection is computer row
+member B038 speedboat Length | speedboat EMPHASIS GROWS first 1 pos 0.0000 grow 0.155
+member B038 speedboat Shaft | speedboat EMPHASIS GROWS+MOVES first 1 pos 0.1236 grow 0.155
+member B038 speedboat Head | speedboat EMPHASIS MOVES first 1 pos 0.2467 grow 0.041
+member B038 speedboat Map pin | speedboat EMPHASIS MOVES first 1 pos 0.2560 grow 0.000
+member B038 speedboat Word | speedboat EMPHASIS MOVES first 1 pos 0.2654 grow 0.001
+member B038 speedboat Rim | speedboat EMPHASIS MOVES first 1 pos 0.2654 grow 0.001
+member B038 speedboat Glaze | speedboat EMPHASIS MOVES first 1 pos 0.2654 grow 0.001
+member B038 speedboat Ink | SPEEDBOAT EMPHASIS MOVES first 1 pos 0.2654 grow 0.001
+member B038 speedboat B036 | Speedboat coordinates EMPHASIS GROWS+MOVES first 9 pos 0.2560 grow 0.985
+member B038 speedboat B037 | Lift speedboat EMPHASIS GROWS+MOVES first 207 pos 0.2560 grow 0.985
+member B038 speedboat Model | speedboat EMPHASIS GROWS+MOVES first 207 pos 0.2560 grow 0.985
+member B038 speedboat Fleet | Speedboat EMPHASIS GROWS+MOVES first 207 pos 0.2560 grow 0.985
+member B038 speedboat Ink | SPEEDBOAT#2 EMPHASIS MOVES first 1 pos 0.2654 grow 0.001
+member B038 mark on the tray Map pin | speedboat EMPHASIS MOVES first 1 pos 0.2560 grow 0.000
+member B043 cutter Fleet | Cutter EMPHASIS APPEARS+GROWS+MOVES first 983 pos 0.2813 grow 0.972
+member B044 houseboat Fleet | Houseboat.001 EMPHASIS APPEARS+GROWS+MOVES first 1176 pos 0.0446 grow 0.983

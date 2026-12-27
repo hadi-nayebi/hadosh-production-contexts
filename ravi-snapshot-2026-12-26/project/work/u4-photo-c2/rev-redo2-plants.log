@@ -1,0 +1,150 @@
+PLANT good_chain rc 0 OK
+PLANT manifest_None rc 0 BAD FAIL exposure_manifest_is_object
+PASS record_kind 'draft' vs 'draft'
+PASS record_capture 697 vs spec 697
+PASS spec_sha 
+PASS applied_blend_sha blend sha must equal record blend_sha256_after
+PASS record_manifest_path 'work/u4-photo-reexpose/manifest.json' vs 'work/u4-photo-reexpose/manifest.json'
+PASS record_image_path 'work/u4-photo-reexpose/B040-exposure-draft.png' vs 'work/u4-photo-reexpose/B040-exposure-draft.png'
+PASS manifest_sha 
+PASS image_sha 
+PASS pristine_blend_sha pristine copy must hash to record blend_sha256_before
+PASS old_packed_sha 
+PASS old_packed_blend_is_record_before 
+PASS old_image_name_present record old_image.name 'packed-v3.png', extraction old_image.name 'packed-v3.png'
+PASS old_image_name_matches_record extraction 'packed-v3.png' vs record 'packed-v3.png'
+PASS old_image_is_not_exposure 'packed-v3.png'
+PASS retime_src_is_applied_blend retime src must be the applied blend
+PASS retime_dst_sha 
+PASS retime_src_path '/tmp/rev-redo2-24i0shih/unit4-build/Picture-04-GEN-whole.blend' vs '/tmp/rev-redo2-24i0shih/unit4-build/Picture-04-GEN-whole.blend'
+PASS retime_dst_path '/tmp/rev-redo2-24i0shih/unit4-build/Picture-04-GEN-whole-retimed.blend' vs 'unit4-build/Picture-04-GEN-whole-retimed.blend'
+PASS retime_curve_mismatches 0
+retimed_still_frame 741 basis 750 pauses [[119, -9], [1290, -3]] frames 1962 -> 1950
+HASH-CHECK PASS kind=draft blend=unit4-build/Picture-04-GEN-whole.blend
+
+PLANT old_rec_None rc 0 BAD FAIL old_packed_record_is_object
+PASS record_kind 'draft' vs 'draft'
+PASS record_capture 697 vs spec 697
+PASS spec_sha 
+PASS applied_blend_sha blend sha must equal record blend_sha256_after
+PASS record_manifest_path 'work/u4-photo-reexpose/manifest.json' vs 'work/u4-photo-reexpose/manifest.json'
+PASS record_image_path 'work/u4-photo-reexpose/B040-exposure-draft.png' vs 'work/u4-photo-reexpose/B040-exposure-draft.png'
+PASS manifest_sha 
+PASS image_sha 
+PASS manifest_capture 
+PASS manifest_blend_is_record_before manifest binds the pristine pre-apply blend
+PASS manifest_image_sha 
+PASS manifest_image_resolution [512, 288] vs spec [512, 288]
+PASS pristine_blend_sha pristine copy must hash to record blend_sha256_before
+PASS retime_src_is_applied_blend retime src must be the applied blend
+PASS retime_dst_sha 
+PASS retime_src_path '/tmp/rev-redo2-24i0shih/unit4-build/Picture-04-GEN-whole.blend' vs '/tmp/rev-redo2-24i0shih/unit4-build/Picture-04-GEN-whole.blend'
+PASS retime_dst_path '/tmp/rev-redo2-24i0shih/unit4-build/Picture-04-GEN-whole-retimed.blend' vs 'unit4-build/Picture-04-GEN-whole-retimed.blend'
+PASS retime_curve_mismatches 0
+retimed_still_frame 741 basis 750 pauses [[119, -9], [1290, -3]] frames 1962 -> 1950
+HASH-CHECK PASS kind=draft blend=unit4-build/Picture-04-GEN-whole.blend
+
+PLANT report_None rc 0 BAD FAIL retime_report_is_object
+PASS record_kind 'draft' vs 'draft'
+PASS record_capture 697 vs spec 697
+PASS spec_sha 
+PASS applied_blend_sha blend sha must equal record blend_sha256_after
+PASS record_manifest_path 'work/u4-photo-reexpose/manifest.json' vs 'work/u4-photo-reexpose/manifest.json'
+PASS record_image_path 'work/u4-photo-reexpose/B040-exposure-draft.png' vs 'work/u4-photo-reexpose/B040-exposure-draft.png'
+PASS manifest_sha 
+PASS image_sha 
+PASS manifest_capture 
+PASS manifest_blend_is_record_before manifest binds the pristine pre-apply blend
+PASS manifest_image_sha 
+PASS manifest_image_resolution [512, 288] vs spec [512, 288]
+PASS pristine_blend_sha pristine copy must hash to record blend_sha256_before
+PASS old_packed_sha 
+PASS old_packed_blend_is_record_before 
+PASS old_image_name_present record old_image.name 'packed-v3.png', extraction old_image.name 'packed-v3.png'
+PASS old_image_name_matches_record extraction 'packed-v3.png' vs record 'packed-v3.png'
+PASS old_image_is_not_exposure 'packed-v3.png'
+HASH-CHECK PASS kind=draft blend=unit4-build/Picture-04-GEN-whole.blend
+
+PLANT record_None rc 1 BAD apply record is not a JSON object
+HASH-CHECK FAIL apply record missing/unreadable
+
+PLANT manifest_'x' rc 1 OK FAIL exposure_manifest_is_object
+PLANT old_rec_'x' rc 1 OK FAIL old_packed_record_is_object
+PLANT report_'x' rc 1 OK FAIL retime_report_is_object
+PLANT record_'x' rc 1 OK apply record is not a JSON object
+PLANT manifest_3.5 rc 1 OK FAIL exposure_manifest_is_object
+PLANT old_rec_3.5 rc 1 OK FAIL old_packed_record_is_object
+PLANT report_3.5 rc 1 OK FAIL retime_report_is_object
+PLANT record_3.5 rc 1 OK apply record is not a JSON object
+PLANT manifest_True rc 1 OK FAIL exposure_manifest_is_object
+PLANT old_rec_True rc 1 OK FAIL old_packed_record_is_object
+PLANT report_True rc 1 OK FAIL retime_report_is_object
+PLANT record_True rc 1 OK apply record is not a JSON object
+PLANT spec_list rc 1 OK HASH-CHECK REFUSE
+PLANT spec_images_list rc 1 OK HASH-CHECK REFUSE
+PLANT manifest_images_None rc 1 OK FAIL manifest_image_entry_is_object
+PLANT manifest_entry_None rc 1 OK FAIL manifest_image_entry_is_object
+PLANT record_old_image_None rc 1 OK FAIL old_image_name_present
+PLANT ext_old_image_None rc 1 OK FAIL old_image_name_present
+PLANT manifest_images_[] rc 1 OK FAIL manifest_image_entry_is_object
+PLANT manifest_entry_[] rc 1 OK FAIL manifest_image_entry_is_object
+PLANT record_old_image_[] rc 1 OK FAIL old_image_name_present
+PLANT ext_old_image_[] rc 1 OK FAIL old_image_name_present
+PLANT manifest_images_'x' rc 1 OK FAIL manifest_image_entry_is_object
+PLANT manifest_entry_'x' rc 1 OK FAIL manifest_image_entry_is_object
+PLANT record_old_image_'x' rc 1 OK FAIL old_image_name_present
+PLANT ext_old_image_'x' rc 1 OK FAIL old_image_name_present
+PLANT manifest_images_0 rc 1 OK FAIL manifest_image_entry_is_object
+PLANT manifest_entry_0 rc 1 OK FAIL manifest_image_entry_is_object
+PLANT record_old_image_0 rc 1 OK FAIL old_image_name_present
+PLANT ext_old_image_0 rc 1 OK FAIL old_image_name_present
+PLANT old_name_both_123 rc 1 OK FAIL old_image_name_present
+PLANT old_name_both_'' rc 1 OK FAIL old_image_name_present
+PLANT old_name_both_None rc 1 OK FAIL old_image_name_present
+PLANT old_name_both_[] rc 1 OK FAIL old_image_name_present
+PLANT old_name_both_True rc 1 OK FAIL old_image_name_present
+PLANT old_name_mismatch rc 1 OK FAIL old_image_name_matches_record
+PLANT image_bytes_changed rc 1 OK FAIL image_sha
+PLANT manifest_sha_mismatch rc 1 OK FAIL manifest_sha
+PLANT old_packed_sha_mismatch rc 1 OK FAIL old_packed_sha
+PLANT applied_sha_mismatch rc 1 OK FAIL applied_blend_sha
+PLANT retime_dst_sha_mismatch rc 1 OK FAIL retime_dst_sha
+PLANT before_sha_missing_all_pristine_passed rc 1 OK FAIL pristine_blend_sha
+PLANT report_src_int rc 1 BAD FAIL retime_src_path
+PASS record_kind 'draft' vs 'draft'
+PASS record_capture 697 vs spec 697
+PASS spec_sha 
+PASS applied_blend_sha blend sha must equal record blend_sha256_after
+PASS record_manifest_path 'work/u4-photo-reexpose/manifest.json' vs 'work/u4-photo-reexpose/manifest.json'
+PASS record_image_path 'work/u4-photo-reexpose/B040-exposure-draft.png' vs 'work/u4-photo-reexpose/B040-exposure-draft.png'
+PASS manifest_sha 
+PASS image_sha 
+PASS manifest_capture 
+PASS manifest_blend_is_record_before manifest binds the pristine pre-apply blend
+PASS manifest_image_sha 
+PASS manifest_image_resolution [512, 288] vs spec [512, 288]
+PASS pristine_blend_sha pristine copy must hash to record blend_sha256_before
+PASS old_packed_sha 
+PASS old_packed_blend_is_record_before 
+PASS old_image_name_present record old_image.name 'packed-v3.png', extraction old_image.name 'packed-v3.png'
+PASS old_image_name_matches_record extraction 'packed-v3.png' vs record 'packed-v3.png'
+PASS old_image_is_not_exposure 'packed-v3.png'
+PASS retime_src_is_applied_blend retime src must be the applied blend
+PASS retime_dst_sha 
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/work/u4-photo-c2/hash_check.py", line 248, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/work/u4-photo-c2/hash_check.py", line 213, in main
+    os.path.realpath(report.get('src') or '') == os.path.realpath(blend),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen posixpath>", line 431, in realpath
+TypeError: expected str, bytes or os.PathLike object, not int
+
+PLANT report_dst_list rc 1 OK FAIL retime_dst_path
+PLANT report_pauses_str rc 1 OK FAIL
+PLANT report_old_frames_missing rc 1 OK FAIL
+PLANT kind_DRAFT rc 1 OK HASH-CHECK REFUSE
+PLANT good_chain_after rc 0 OK
+plants 53 bad ['manifest_None', 'old_rec_None', 'report_None', 'record_None', 'report_src_int']
+RESULT FAIL ['manifest_None', 'old_rec_None', 'report_None', 'record_None', 'report_src_int']

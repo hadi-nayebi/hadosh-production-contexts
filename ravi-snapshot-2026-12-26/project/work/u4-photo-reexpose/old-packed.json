@@ -1,0 +1,77 @@
+{
+ "blend": "unit4-build/Picture-04-GEN-whole-preapply.blend",
+ "blend_sha256": "45040c6ba9be11dc97f75adb3cbda7530983dbfc48e2dfc3dec3a49e21eed456",
+ "job": "U4-PHOTO-C2-REDO",
+ "material": "B040 | Photograph",
+ "old_image": {
+  "filepath": "/home/hatch/workspace/projects/section-zero-blender/work/u4-photo-reexpose/old-packed.png",
+  "name": "B040 | Full exposure v2",
+  "packed": true,
+  "size": [
+   1280,
+   720
+  ]
+ },
+ "old_packed": "work/u4-photo-reexpose/old-packed.png",
+ "old_packed_sha256": "daec94a57d290e088c4c9e9a9e7537ec8eb2b0641965a77ebc03f26aae25b278",
+ "surface": {
+  "bbox_max": [
+   0.4114285707473755,
+   0.2314285784959793,
+   0.0
+  ],
+  "bbox_min": [
+   -0.4114285707473755,
+   -0.2314285784959793,
+   0.0
+  ],
+  "name": "Photo | Full frame",
+  "uv_corners": {
+   "BL": {
+    "co": [
+     -0.4114285707473755,
+     -0.2314285784959793,
+     0.0
+    ],
+    "uv": [
+     0.0,
+     0.0
+    ]
+   },
+   "BR": {
+    "co": [
+     0.4114285707473755,
+     -0.2314285784959793,
+     0.0
+    ],
+    "uv": [
+     1.0,
+     0.0
+    ]
+   },
+   "TL": {
+    "co": [
+     -0.4114285707473755,
+     0.2314285784959793,
+     0.0
+    ],
+    "uv": [
+     0.0,
+     1.0
+    ]
+   },
+   "TR": {
+    "co": [
+     0.4114285707473755,
+     0.2314285784959793,
+     0.0
+    ],
+    "uv": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "uv_orientation": "TL=(-x,+y) TR=(+x,+y) BR=(+x,-y) BL=(-x,-y)"
+ }
+}

@@ -1,0 +1,242 @@
+{
+ "blend": "/home/hatch/workspace/projects/section-zero-blender/unit4-build/Picture-04-GEN-whole.blend",
+ "blend_sha256": "45040c6ba9be11dc97f75adb3cbda7530983dbfc48e2dfc3dec3a49e21eed456",
+ "camera": "Camera | Wide \u2192 Tray",
+ "camera_matrix_world": [
+  [
+   1.0,
+   -1.7286646780689807e-08,
+   1.229998503049501e-07,
+   0.10000000149011612
+  ],
+  [
+   1.242086540287346e-07,
+   0.13917425274848938,
+   -0.9902679324150085,
+   -6.798877716064453
+  ],
+  [
+   0.0,
+   0.9902678728103638,
+   0.13917425274848938,
+   2.2580244541168213
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "capture_derivation": {
+  "blade_coverage": [
+   [
+    696,
+    0.0
+   ],
+   [
+    697,
+    0.0
+   ],
+   [
+    698,
+    0.0556
+   ],
+   [
+    699,
+    0.4444
+   ],
+   [
+    700,
+    0.8333
+   ],
+   [
+    701,
+    1.0
+   ],
+   [
+    702,
+    0.8889
+   ],
+   [
+    703,
+    0.6111
+   ],
+   [
+    704,
+    0.2778
+   ],
+   [
+    705,
+    0.0
+   ],
+   [
+    706,
+    0.0
+   ],
+   [
+    707,
+    0.0
+   ]
+  ],
+  "dump": "/home/hatch/workspace/projects/section-zero-blender/unit4-build/dump-gen-whole/gen",
+  "graph": "/home/hatch/workspace/projects/section-zero-blender/unit4-build/dump/dump-v3.json",
+  "rule": "last frame before shutter blades (children of Flash) enter the view; derive_capture_frame on the evaluated dump of this blend"
+ },
+ "capture_frame": 697,
+ "capture_frame_retimed_1950": 688,
+ "engine": "CYCLES",
+ "hide_render_keys_muted": [
+  "02 | enamel",
+  "B040",
+  "B040 | Photograph",
+  "Flash",
+  "Ink | 02",
+  "Photo | Full frame",
+  "Photo | paper",
+  "Photo | rim",
+  "Shutter blade",
+  "Shutter blade.001",
+  "Tag | 02",
+  "Viewfinder corner",
+  "Viewfinder corner.001",
+  "Viewfinder corner.002",
+  "Viewfinder corner.003"
+ ],
+ "images": {
+  "draft": {
+   "path": "B040-exposure-draft.png",
+   "resolution": [
+    512,
+    288
+   ],
+   "samples": 1,
+   "sha256": "5e8eede6914285996e5fda1d86c26dcc0f0b19fc902e614d1983c765a6416767"
+  },
+  "final": {
+   "path": "B040-exposure-final.png",
+   "resolution": [
+    1280,
+    720
+   ],
+   "samples": 3,
+   "sha256": "a7cc2e2e5748fa632cc2dfd09c50e9b8d892a844e45742e320004aca96847169"
+  }
+ },
+ "job": "U4-PHOTO-C2",
+ "print": "B040 photograph (Unit 4 C2)",
+ "rig": [
+  "02 | enamel",
+  "B040",
+  "B040 | Photograph",
+  "Flash",
+  "Ink | 02",
+  "Photo | Full frame",
+  "Photo | paper",
+  "Photo | rim",
+  "Shutter blade",
+  "Shutter blade.001",
+  "Tag | 02",
+  "Viewfinder corner",
+  "Viewfinder corner.001",
+  "Viewfinder corner.002",
+  "Viewfinder corner.003"
+ ],
+ "rig_roots": [
+  "Flash",
+  "B040",
+  "B040 | Photograph"
+ ],
+ "rig_visibility": {
+  "02 | enamel": {
+   "hide_render_eval": true,
+   "parent": "Tag | 02",
+   "type": "MESH"
+  },
+  "B040": {
+   "hide_render_eval": true,
+   "parent": "Camera | Wide \u2192 Tray",
+   "type": "EMPTY"
+  },
+  "B040 | Photograph": {
+   "hide_render_eval": true,
+   "parent": "Camera | Wide \u2192 Tray",
+   "type": "EMPTY"
+  },
+  "Flash": {
+   "hide_render_eval": true,
+   "parent": "Camera | Wide \u2192 Tray",
+   "type": "EMPTY"
+  },
+  "Ink | 02": {
+   "hide_render_eval": true,
+   "parent": "Tag | 02",
+   "type": "FONT"
+  },
+  "Photo | Full frame": {
+   "hide_render_eval": true,
+   "parent": "B040 | Photograph",
+   "type": "MESH"
+  },
+  "Photo | paper": {
+   "hide_render_eval": true,
+   "parent": "B040 | Photograph",
+   "type": "MESH"
+  },
+  "Photo | rim": {
+   "hide_render_eval": true,
+   "parent": "B040 | Photograph",
+   "type": "MESH"
+  },
+  "Shutter blade": {
+   "hide_render_eval": true,
+   "parent": "Flash",
+   "type": "MESH"
+  },
+  "Shutter blade.001": {
+   "hide_render_eval": true,
+   "parent": "Flash",
+   "type": "MESH"
+  },
+  "Tag | 02": {
+   "hide_render_eval": true,
+   "parent": "B040",
+   "type": "EMPTY"
+  },
+  "Viewfinder corner": {
+   "hide_render_eval": true,
+   "parent": "B040",
+   "type": "CURVE"
+  },
+  "Viewfinder corner.001": {
+   "hide_render_eval": true,
+   "parent": "B040",
+   "type": "CURVE"
+  },
+  "Viewfinder corner.002": {
+   "hide_render_eval": true,
+   "parent": "B040",
+   "type": "CURVE"
+  },
+  "Viewfinder corner.003": {
+   "hide_render_eval": true,
+   "parent": "B040",
+   "type": "CURVE"
+  }
+ },
+ "sign_proof": {
+  "bbox_corners_in_frame": "8/8",
+  "object": "B007 | LANGUAGE MODELS",
+  "screen_box_ndc": [
+   0.3062327206134796,
+   0.5120392441749573,
+   0.675930917263031,
+   0.5914306640625
+  ],
+  "sign_vertices_unoccluded": "248/303",
+  "unoccluded_fraction": 0.8184818481848185,
+  "visible_members": [
+   "B007 | LANGUAGE MODELS"
+  ]
+ }
+}

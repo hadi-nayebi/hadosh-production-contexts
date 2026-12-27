@@ -1,0 +1,23 @@
+geometry: rect targets/occluders with bbox 104, missing []
+== Unit 4 dump v3 f1-1962 ==
+census: {'near-miss': 165, 'occluder-boat': 4, 'occluder-grid': 85, 'other': 1141, 'target-card': 13, 'target-label-origin': 91, 'target-leader': 2, 'target-leader-origin': 15} sum 1516
+judged targets+occluders 210, named unjudged 1306, sum 1516
+pairs judged 9790, episodes 14
+sustained episodes 3 (FULL 0 PARTIAL 0 TOUCH 3)
+sustained ('target-card', 'occluder-grid', 'TOUCH') 3
+episode TOUCH Rim | hovercraft <- B037 | Parallel to size.010 f611-1801 (1191 f) max_cover 0.012 mean 0.007 sustained 1
+episode TOUCH Rim | trireme <- B037 | Parallel to size.012 f621-1801 (1181 f) max_cover 0.019 mean 0.003 sustained 1
+episode TOUCH Rim | trireme <- B037 | Parallel to size.010 f627-1801 (1175 f) max_cover 0.010 mean 0.007 sustained 1
+episode TOUCH Rim | coracle <- Size division f1-15 (15 f) max_cover 0.124 mean 0.023 sustained 0
+episode TOUCH Rim | canoe <- Size division.001 f1-15 (15 f) max_cover 0.064 mean 0.016 sustained 0
+episode TOUCH Rim | galleon <- Size division.015 f1-14 (14 f) max_cover 0.055 mean 0.014 sustained 0
+episode TOUCH Rim | kayak <- Size division.001 f1-14 (14 f) max_cover 0.037 mean 0.013 sustained 0
+episode TOUCH Leader thread | carrack <- Size division.012 f1-11 (11 f) max_cover 0.043 mean 0.016 sustained 0
+episode TOUCH Rim | kayak <- Size division.002 f1-10 (10 f) max_cover 0.014 mean 0.008 sustained 0
+episode TOUCH Rim | canoe <- Size division f1-9 (9 f) max_cover 0.013 mean 0.009 sustained 0
+episode TOUCH Rim | coracle <- Size division.001 f1-9 (9 f) max_cover 0.010 mean 0.007 sustained 0
+episode TOUCH Rim | canoe <- Size division.002 f1-8 (8 f) max_cover 0.010 mean 0.008 sustained 0
+episode TOUCH Rim | kayak <- Size division f1-8 (8 f) max_cover 0.009 mean 0.007 sustained 0
+episode TOUCH Rim | galleon <- Size division.014 f1-8 (8 f) max_cover 0.007 mean 0.005 sustained 0
+sustained FULL/PARTIAL targets 0
+csv rows 14 work/u4-occlusion-audit/episodes.csv

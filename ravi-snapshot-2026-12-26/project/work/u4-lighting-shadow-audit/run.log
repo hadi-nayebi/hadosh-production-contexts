@@ -1,0 +1,46 @@
+census keys 1516 judged 44 light 1 emissive 43 near-miss 98 other 1374 difference 0
+named unjudged 1472
+near-miss named: B045 | Highlight, B045 | Highlight.001, B045 | Highlight.002, Back bench | shadow, Bow wash, Bow wash#2, Bow wash.001, Bow wash.001#2, CRT | shadow recess, Garden · sunlit canopy, Garden · sunlit canopy.001, Garden · sunlit canopy.002, Garden · sunlit canopy.003, Garden · sunlit canopy.004, Garden · sunlit canopy.005, Garden · sunlit canopy.006, Garden · sunlit canopy.007, Garden · sunlit canopy.008, Garden · sunlit canopy.009, Garden · sunlit canopy.010, Garden · sunlit canopy.011, Garden · sunlit canopy.012, Garden · sunlit canopy.013, Garden · sunlit canopy.014, Garden · sunlit canopy.015, Garden · sunlit canopy.016, Garden · sunlit canopy.017, Garden · sunlit canopy.018, Garden · sunlit canopy.019, Garden · sunlit canopy.020, Garden · sunlit canopy.021, Garden · sunlit canopy.022, Garden · sunlit canopy.023, Garden · sunlit canopy.024, Garden · sunlit canopy.025, Garden · sunlit canopy.026, Garden · sunlit canopy.027, Garden · sunlit canopy.028, Garden · sunlit canopy.029, Garden · sunlit canopy.030, Garden · sunlit canopy.031, Garden · sunlit canopy.032, Garden · sunlit canopy.033, Garden · sunlit canopy.034, Garden · sunlit canopy.035, Garden · sunlit canopy.036, Garden · sunlit canopy.037, Garden · sunlit canopy.038, Garden · sunlit canopy.039, Garden · sunlit canopy.040, Garden · sunlit canopy.041, Garden · sunlit canopy.042, Garden · sunlit canopy.043, Garden · sunlit canopy.044, Garden · sunlit canopy.045, Garden · sunlit canopy.046, Garden · sunlit canopy.047, Garden · sunlit canopy.048, Garden · sunlit canopy.049, Garden · sunlit canopy.050, Garden · sunlit canopy.051, Garden · sunlit canopy.052, Garden · sunlit canopy.053, Garden · sunlit canopy.054, Garden · sunlit canopy.055, Garden · sunlit canopy.056, Garden · sunlit canopy.057, Garden · sunlit canopy.058, Garden · sunlit canopy.059, Garden · sunlit canopy.060, Garden · sunlit canopy.061, Garden · sunlit canopy.062, Garden · sunlit canopy.063, Garden · sunlit canopy.064, Garden · sunlit canopy.065, Garden · sunlit canopy.066, Garden · sunlit canopy.067, Garden · sunlit canopy.068, Garden · sunlit canopy.069, Garden · sunlit canopy.070, Garden · sunlit canopy.071, Garden · sunlit canopy.072, Garden · sunlit canopy.073, Garden · sunlit canopy.074, Garden · sunlit canopy.075, Garden · sunlit canopy.076, Garden · sunlit canopy.077, Garden · sunlit canopy.078, Garden · sunlit canopy.079, Garden · sunlit canopy.080, Home | Cabin window, Home | Cabin window.001, Window apron, Window bevel, Window bevel.001, Window casing, Window casing.001, Window stool
+lights 1 verdict PASS
+light Window wash type SUN energy 2.8700..2.8700 color [(1.0, 1.0), (0.93, 0.93), (0.82, 0.82)] shadow True rot [0.6879, 0.0, -1.1325] pos [-6.0, -3.0, 9.0] matrix_spread 0.000000 data_anim False object_anim False constraints 0 hide_render False users 1 size 0.0000 lib local
+emissive.csv rows 43
+emissive drawn>0 19 drawn0 24 animated-material rows 2
+emissive B007 | Amber spill type EMPTY drawn 1962 f1..f1962 materials - animated 0 shadow_vis True
+emissive B037 | Radial light type MESH drawn 54 f154..f207 materials Speed grid | Passing light 153 animated 1 shadow_vis False
+emissive B037 | Radial light edge type EMPTY drawn 54 f154..f207 materials - animated 0 shadow_vis False
+emissive B037 | Radial light edge.001 type EMPTY drawn 53 f463..f515 materials - animated 0 shadow_vis False
+emissive B037 | Radial light.001 type MESH drawn 53 f463..f515 materials Speed grid | Passing light 452 animated 1 shadow_vis False
+emissive CRT | pilot light type MESH drawn 1962 f1..f1962 materials CRT | Status amber animated 0 shadow_vis True
+emissive Garden light type MESH drawn 1962 f1..f1962 materials Daybreak · sky animated 0 shadow_vis True
+emissive Home | Lamp type MESH drawn 604 f1213..f1816 materials Home | Amber glass animated 0 shadow_vis False
+emissive Home | Lamp.001 type MESH drawn 604 f1213..f1816 materials Home | Amber glass animated 0 shadow_vis False
+emissive Home | Lamp.002 type MESH drawn 601 f1216..f1816 materials Home | Amber glass animated 0 shadow_vis False
+emissive Home | Lamp.003 type MESH drawn 601 f1216..f1816 materials Home | Amber glass animated 0 shadow_vis False
+emissive Language | glow on bezel type EMPTY drawn 1962 f1..f1962 materials - animated 0 shadow_vis True
+emissive Sash glint type MESH drawn 1962 f1..f1962 materials Daybreak · edge animated 0 shadow_vis True
+emissive Sash glint.001 type MESH drawn 1962 f1..f1962 materials Daybreak · edge animated 0 shadow_vis True
+emissive Sash glint.002 type MESH drawn 1962 f1..f1962 materials Daybreak · edge animated 0 shadow_vis True
+emissive Sash glint.003 type MESH drawn 1962 f1..f1962 materials Daybreak · edge animated 0 shadow_vis True
+emissive Sash glint.004 type MESH drawn 1962 f1..f1962 materials Daybreak · edge animated 0 shadow_vis True
+emissive Sash glint.005 type MESH drawn 1962 f1..f1962 materials Daybreak · edge animated 0 shadow_vis True
+emissive Sash glint.006 type MESH drawn 1962 f1..f1962 materials Daybreak · edge animated 0 shadow_vis True
+inventory objects 1376 shadow_vis true 924 false 452
+shadow_vis CAMERA true 1 false 0
+shadow_vis CURVE true 29 false 20
+shadow_vis EMPTY true 126 false 75
+shadow_vis FONT true 69 false 33
+shadow_vis LIGHT true 1 false 0
+shadow_vis MESH true 698 false 324
+shadow_catcher ['Window wash'] holdout 0 hide_render 18 camera_vis false ['Window wash']
+shadow false families [('B039', 62), ('B037', 48), ('Drop', 42), ('Ink', 31), ('B045', 14), ('Filament', 13), ('Glaze', 13), ('Head', 13), ('Length', 13), ('Rim', 13), ('Shaft', 13), ('Clear plate', 11)]
+common names vs u3-source 999 shadow diffs 77 u3true-u4false 75 u3false-u4true 2
+shadow diff families [('Porcelain pin', 27), ('Ink', 16), ('Glaze', 12), ('Rim', 12), ('Focus ring', 4), ('Arrowhead', 2), ('Fleet', 2), ('Leader thread', 2)]
+shadow diff u3false-u4true named: ['Leader thread | carrack', 'Leader thread | houseboat']
+shadow diff Fleet named: ['Fleet | Houseboat', 'Fleet | Speedboat']
+world Atelier color [0.0, 0.0, 0.0] use_nodes False anim False exposure 0.000 gamma 1.000
+cycles {'samples': 3, 'adaptive': False, 'denoise': False, 'max_bounces': 0, 'transparent': 5, 'device': 'CPU', 'persistent': True, 'filter': 1.5, 'light_tree': False}
+view layer ViewLayer camera-light excluded [False]
+view layer Under the prints camera-light excluded [False]
+materials 224 emission-node 224 animated-emission 81
+animated node paths [('nodes["Body"]', 216), ('nodes["Bounce"]', 216), ('nodes["Glow"]', 104), ('nodes["Mix (Legacy)"]', 1)]
+look mat channels 537

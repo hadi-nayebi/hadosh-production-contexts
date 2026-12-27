@@ -1,0 +1,22 @@
+spec-c2 files 19 frames 1 1962
+NE4 was_keys match spec-c2 (NE-1 applied) entries 9
+census files 19 judged 1620 unjudged 0 maxdiff 0.0
+speed word 1139 peak plateau [1139, 1141] window [1135, 1147] entries 0
+base_rgb [0.127438, 0.119538, 0.093059] peak_rgb [0.79841, 0.394036, 1.572434] peak_over_base [6.265, 3.296, 16.897]
+sibling size window [1095, 1109] plateau [1100, 1102]
+sibling history window [1109, 1123] plateau [1114, 1116]
+census members 44 grid lines drawn 38 of 38
+member 'Arrowhead' runs [[58, 514]] drawn False
+member 'B036 | Speed axis' runs [[58, 1325]] drawn True
+member 'Ink | SPEED' runs [[84, 514]] drawn False
+member 'SPEED | enamel' runs [[84, 514]] drawn False
+member 'Spindle | inlay' runs [[58, 1325]] drawn True
+member 'Tag | SPEED' runs [[84, 514]] drawn False
+CHECK PASS
+known-bad shifted peak +10 caught ['changed outside window (declaration-only fill): max diff 1.47937 at (\'look.json\', \'Speed grid | Spindle\', \'nodes["Glow"].inputs[0].default_value\', 2, 1139)', 'spindle glow index 0 peak plateau [1149, 1150, 1151] != [1139, 1140, 1141]']
+known-bad outside-window change f504 caught ["changed outside window (declaration-only fill): max diff 0.05 at ('anim.json', 'Tag | SIZE', 'scale', 0, 504)"]
+known-bad empty fill caught ['refused by name: empty fill, values.speed_glow_existing declaration missing']
+known-bad invented axis scaling entry caught ['refused by name: speed fill entry replace_channel B036 | Speed axis not allowed (existing glow pulse declared; no second pulse / axis scaling)']
+known-bad declared peak 1143 caught ['declared peak_plateau [1143, 1143] != [1139, 1141]', 'declared peak_plateau [1143, 1143] != [1139, 1141]']
+known-bads caught 5 / 5
+PROOF PASS

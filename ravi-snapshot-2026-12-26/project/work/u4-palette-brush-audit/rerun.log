@@ -1,0 +1,36 @@
+u4 source 1376 judged 1376 named_unjudged 0 difference 0
+u4 owner_kinds {'CAMERA': 1, 'CURVE': 49, 'EMPTY': 201, 'FONT': 102, 'LIGHT': 1, 'MESH': 1022} count_outside 0
+u4 verdicts {'UNRECORDED': 1376}
+top_level_keys 16 counts_keys 13 palettes_recorded 0 brushes_recorded 0 paint_recorded 0
+brush_name_objects 37 paint_name_objects 1
+synonym dump-v3.json palette 0 outside_names 0
+synonym dump-v3.json brush 154 outside_names 0
+synonym dump-v3.json paint 5 outside_names 0
+synonym dump-v3.json sculpt 0 outside_names 0
+synonym dump-v3.json swatch 0 outside_names 0
+synonym geom-v3.json palette 0 outside_names 0
+synonym geom-v3.json brush 91 outside_names 0
+synonym geom-v3.json paint 3 outside_names 0
+synonym geom-v3.json sculpt 0 outside_names 0
+synonym geom-v3.json swatch 0 outside_names 0
+synonym sdna-v3.json palette 0 outside_names 0
+synonym sdna-v3.json brush 159 outside_names 0
+synonym sdna-v3.json paint 4 outside_names 0
+synonym sdna-v3.json sculpt 0 outside_names 0
+synonym sdna-v3.json swatch 0 outside_names 0
+synonym extras-v3.json palette 0 outside_names 0
+synonym extras-v3.json brush 0 outside_names 0
+synonym extras-v3.json paint 0 outside_names 0
+synonym extras-v3.json sculpt 0 outside_names 0
+synonym extras-v3.json swatch 0 outside_names 0
+field_synonyms claimed_name_hits_only count_outside 0
+extractor_reads palette 0
+extractor_reads brush 0
+extractor_reads paint 0
+extractor_reads bpy.data.palettes 0
+extractor_reads bpy.data.brushes 0
+extractor_reads tool_settings 0
+palette_brush_csv_rows 1376
+reference_u3 source 1631 judged 1631 named_unjudged 0 difference 0
+reference_u3 owner_kinds {'CAMERA': 1, 'CURVE': 49, 'EMPTY': 271, 'FONT': 91, 'LIGHT': 1, 'MESH': 1218} count_outside 0
+reference_u3 verdicts {'UNRECORDED': 1631}

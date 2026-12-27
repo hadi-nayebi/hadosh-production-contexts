@@ -1,0 +1,40 @@
+plant clean emitter class MESH verdict PASS want PASS ok 1
+plant clean hair class MESH verdict PASS want PASS ok 1
+plant count zero class MESH verdict PASS want PASS ok 1
+plant field absent mesh class MESH verdict UNRECORDED want UNRECORDED ok 1
+plant field absent empty class EMPTY verdict UNRECORDED want UNRECORDED ok 1
+plant field absent camera class CAMERA verdict UNRECORDED want UNRECORDED ok 1
+plant duplicate system class MESH verdict NONFINITE want NONFINITE ok 1
+plant blank system class MESH verdict NONFINITE want NONFINITE ok 1
+plant whitespace system class MESH verdict NONFINITE want NONFINITE ok 1
+plant padded system class MESH verdict NONFINITE want NONFINITE ok 1
+plant blank settings class MESH verdict NONFINITE want NONFINITE ok 1
+plant none settings class MESH verdict NONFINITE want NONFINITE ok 1
+plant list settings class MESH verdict NONFINITE want NONFINITE ok 1
+plant nan count class MESH verdict NONFINITE want NONFINITE ok 1
+plant inf count class MESH verdict NONFINITE want NONFINITE ok 1
+plant bool count class MESH verdict NONFINITE want NONFINITE ok 1
+plant fractional count class MESH verdict NONFINITE want NONFINITE ok 1
+plant negative count class MESH verdict NONFINITE want NONFINITE ok 1
+plant string count class MESH verdict NONFINITE want NONFINITE ok 1
+plant bool seed class MESH verdict NONFINITE want NONFINITE ok 1
+plant negative seed class MESH verdict NONFINITE want NONFINITE ok 1
+plant nan frame_start class MESH verdict NONFINITE want NONFINITE ok 1
+plant inf lifetime class MESH verdict NONFINITE want NONFINITE ok 1
+plant string frame_end class MESH verdict NONFINITE want NONFINITE ok 1
+plant lowercase type class MESH verdict UNKNOWN-TYPE want UNKNOWN-TYPE ok 1
+plant plural type class MESH verdict UNKNOWN-TYPE want UNKNOWN-TYPE ok 1
+plant joined type class MESH verdict UNKNOWN-TYPE want UNKNOWN-TYPE ok 1
+plant list type class MESH verdict UNKNOWN-TYPE want UNKNOWN-TYPE ok 1
+plant lowercase physics class MESH verdict UNKNOWN-PHYSICS want UNKNOWN-PHYSICS ok 1
+plant unknown physics class MESH verdict UNKNOWN-PHYSICS want UNKNOWN-PHYSICS ok 1
+plant lowercase render class MESH verdict UNKNOWN-RENDER want UNKNOWN-RENDER ok 1
+plant unknown render class MESH verdict UNKNOWN-RENDER want UNKNOWN-RENDER ok 1
+plant start after end class MESH verdict FAIL-RANGE want FAIL-RANGE ok 1
+plant lifetime below floor class MESH verdict FAIL-RANGE want FAIL-RANGE ok 1
+plant plural owner kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant lowercase owner kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant joined owner kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant unhashable owner kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant absent on unknown kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+KNOWN-BAD PASS plants 39 bad 0

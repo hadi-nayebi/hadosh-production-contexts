@@ -1,0 +1,35 @@
+beat,f0,f1,named_thing,verdict,kinds,objects,drawn_in,evidence,words
+B036,1,142,third number / up direction,EMPHASIS,APPEARS+GROWS,3,3,best B036 | Speed heading pos 0.0000/0.0000 grow 0.985/0.000 col 0.000/0.000 first 84,"We need a third number, pointing straight up from the tray."
+B036,1,142,tray,EMPHASIS,APPEARS+GROWS,1,1,best Grid • size and history pos 0.0000/0.0000 grow 0.926/0.000 col 0.000/0.000 first 1,"We need a third number, pointing straight up from the tray."
+B037,143,337,grid / reference speed,EMPHASIS,MOVES,38,38,best B037 | Suspended XY pos 1.0778/0.1642 grow 0.000/0.000 col 0.000/0.000 first 1,Let this grid mark a reference speed. The speedboat points above it. The slower houseboat points below.
+B037,143,337,speedboat,EMPHASIS,MOVES,7,7,best Head | speedboat pos 1.7795/0.1642 grow 0.000/0.000 col 0.000/0.000 first 1,Let this grid mark a reference speed. The speedboat points above it. The slower houseboat points below.
+B037,143,337,houseboat,EMPHASIS,MOVES,7,7,best Shaft | houseboat pos 1.0773/0.1642 grow 0.000/0.000 col 0.000/0.000 first 1,Let this grid mark a reference speed. The speedboat points above it. The slower houseboat points below.
+B038,338,534,speedboat,EMPHASIS,GROWS+MOVES,7,7,best Head | speedboat pos 0.2467/0.0000 grow 0.041/0.000 col 0.000/0.000 first 1,Watch the speedboat rise. Its mark on the tray stays put. Speed changes without touching size or history.
+B038,338,534,mark on the tray,EMPHASIS,MOVES,1,1,best Map pin | speedboat pos 0.2560/0.0000 grow 0.000/0.000 col 0.000/0.000 first 1,Watch the speedboat rise. Its mark on the tray stays put. Speed changes without touching size or history.
+B038,338,534,speed,STILL,,2,1,best B036 | Speed axis pos 0.0000/0.0000 grow 0.000/0.000 col 0.000/0.000 first 58,Watch the speedboat rise. Its mark on the tray stays put. Speed changes without touching size or history.
+B038,338,534,size,ABSENT,,18,0,best Size division pos 0.0000/0.0000 grow 0.000/0.000 col 0.000/0.000 first 1,Watch the speedboat rise. Its mark on the tray stays put. Speed changes without touching size or history.
+B038,338,534,history,ABSENT,,12,0,best History division pos 0.0000/0.0000 grow 0.000/0.000 col 0.000/0.000 first 1,Watch the speedboat rise. Its mark on the tray stays put. Speed changes without touching size or history.
+B039,535,691,map,UNJUDGED,,0,0,"abstract: whole tray map, no single dump object",What would our map look like if we gave every vessel a number for speed?
+B039,535,691,every vessel,EMPHASIS,APPEARS+GROWS,13,13,best Vector | cutter pos 0.0000/0.0000 grow 0.995/0.000 col 0.000/0.000 first 566,What would our map look like if we gave every vessel a number for speed?
+B039,535,691,number for speed,EMPHASIS,APPEARS+GROWS,2,2,best B039 | Fine leader speedboat pos 0.0000/0.0000 grow 0.980/0.000 col 0.000/0.000 first 608,What would our map look like if we gave every vessel a number for speed?
+B040,692,774,picture,EMPHASIS,APPEARS+GROWS,4,4,best Photo | rim pos 0.0088/0.0000 grow 0.980/0.000 col 0.000/0.000 first 708,"Let's keep a picture of this pattern, too."
+B040,692,774,pattern,UNJUDGED,,0,0,"abstract: arrow pattern, no single dump object","Let's keep a picture of this pattern, too."
+B041,775,898,two arrows,STILL,,6,6,best Vector | houseboat pos 0.0000/0.0000 grow 0.000/0.000 col 0.000/0.000 first 1,Which two arrows still point almost the same way?
+B042,899,979,houseboat,EMPHASIS,GROWS,7,7,best Shaft | houseboat pos 0.0000/0.0000 grow 0.199/0.000 col 0.000/0.000 first 1,Look at the houseboat and the cutter.
+B042,899,979,cutter,EMPHASIS,GROWS,7,7,best Shaft | cutter pos 0.0000/0.0000 grow 0.208/0.000 col 0.000/0.000 first 566,Look at the houseboat and the cutter.
+B043,980,1172,cutter,STILL,,7,7,best Vector | cutter pos 0.0000/0.0000 grow 0.000/0.000 col 0.000/0.000 first 566,"This cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed."
+B043,980,1172,coast,UNJUDGED,,0,0,no coast object in dump census names,"This cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed."
+B043,980,1172,houseboat,STILL,,7,7,best Vector | houseboat pos 0.0000/0.0000 grow 0.000/0.000 col 0.000/0.000 first 1,"This cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed."
+B043,980,1172,size/history/speed,STILL,,6,1,best Size axis pos 0.0000/0.0000 grow 0.000/0.000 col 0.000/0.000 first 1,"This cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed."
+B044,1173,1323,houseboat,STILL,,7,7,best Vector | houseboat pos 0.0000/0.0000 grow 0.000/0.000 col 0.000/0.000 first 1,But the houseboat was designed to be a home. Where does that purpose show up?
+B044,1173,1323,home / purpose,UNJUDGED,,0,0,abstract purpose; no purpose object until B045 register,But the houseboat was designed to be a home. Where does that purpose show up?
+B045,1324,1520,size,EMPHASIS,APPEARS+GROWS+MOVES,5,5,best B045 | Highlight pos 0.7623/0.0000 grow 0.990/0.000 col 0.000/0.000 first 1347,"Move it this way, and its size changes. This way changes its history. Lift it, and its speed changes."
+B045,1324,1520,history,EMPHASIS,APPEARS+GROWS+MOVES,5,5,best B045 | Highlight.001 pos 0.9420/0.0000 grow 0.990/0.000 col 0.000/0.000 first 1404,"Move it this way, and its size changes. This way changes its history. Lift it, and its speed changes."
+B045,1324,1520,speed,EMPHASIS,APPEARS+GROWS+MOVES,5,5,best B045 | Highlight.002 pos 0.4287/0.0000 grow 0.990/0.000 col 0.000/0.000 first 1453,"Move it this way, and its size changes. This way changes its history. Lift it, and its speed changes."
+B046,1521,1638,purpose,UNJUDGED,,0,0,abstract; fourth slot is the next row,"To give purpose a direction of its own, we'd need a fourth number."
+B046,1521,1638,fourth number / direction,EMPHASIS,APPEARS+GROWS+MOVES,5,5,best B046 | FOURTH underline pos 0.1821/0.0000 grow 0.957/0.000 col 0.000/0.000 first 1531,"To give purpose a direction of its own, we'd need a fourth number."
+B047,1639,1846,its arrow / trial direction,EMPHASIS,APPEARS+GROWS+MOVES,9,9,best Trial | Segment.006 pos 0.4068/0.0000 grow 0.987/0.000 col 0.000/0.000 first 1643,Where could its arrow go? There's no direction left in this room that's perpendicular to all three.
+B047,1639,1846,perpendicular / right angle,EMPHASIS,APPEARS+GROWS,10,5,best B047 | Right angle.001 pos 0.0000/0.0000 grow 0.985/0.000 col 0.000/0.000 first 1748,Where could its arrow go? There's no direction left in this room that's perpendicular to all three.
+B047,1639,1846,room,UNJUDGED,,0,0,"workshop set, continuity, not a naming emphasis",Where could its arrow go? There's no direction left in this room that's perpendicular to all three.
+B048,1847,1962,computer,EMPHASIS,APPEARS+GROWS,52,52,best B048 | Phosphor projection pos 0.0000/0.0000 grow 0.698/0.000 col 0.000/0.000 first 1,Let's step inside the computer and look at our map another way.
+B048,1847,1962,map,UNJUDGED,,0,0,"abstract: whole map, phosphor projection is computer row",Let's step inside the computer and look at our map another way.

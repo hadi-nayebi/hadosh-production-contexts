@@ -1,0 +1,49 @@
+PLANT good_chain rc 0 OK
+PLANT record_missing rc 1 OK ['FAIL apply_record_exists'] absent ['apply record is not a JSON object', 'FAIL apply_record_readable']
+PLANT record_null rc 1 OK ['apply record is not a JSON object'] absent ['FAIL apply_record_exists', 'FAIL apply_record_readable', 'missing/unreadable']
+PLANT record_invalid_json rc 1 OK ['FAIL apply_record_readable'] absent ['apply record is not a JSON object', 'FAIL apply_record_exists']
+PLANT record_empty_file rc 1 OK ['FAIL apply_record_readable'] absent ['apply record is not a JSON object']
+PLANT record_directory rc 1 OK ['FAIL apply_record_exists'] absent ['apply record is not a JSON object', 'Traceback']
+PLANT manifest_missing rc 1 OK ['FAIL exposure_manifest_exists'] absent ['FAIL exposure_manifest_is_object', 'FAIL exposure_manifest_readable']
+PLANT manifest_null rc 1 OK ['FAIL exposure_manifest_is_object'] absent ['FAIL exposure_manifest_exists', 'FAIL exposure_manifest_readable']
+PLANT manifest_invalid_json rc 1 OK ['FAIL exposure_manifest_readable'] absent ['FAIL exposure_manifest_is_object', 'FAIL exposure_manifest_exists']
+PLANT manifest_empty_file rc 1 OK ['FAIL exposure_manifest_readable'] absent ['FAIL exposure_manifest_is_object']
+PLANT manifest_directory rc 1 OK ['FAIL exposure_manifest_exists'] absent ['FAIL exposure_manifest_is_object', 'Traceback']
+PLANT old_rec_missing rc 1 OK ['FAIL old_packed_record_exists'] absent ['FAIL old_packed_record_is_object', 'FAIL old_packed_record_readable']
+PLANT old_rec_null rc 1 OK ['FAIL old_packed_record_is_object'] absent ['FAIL old_packed_record_exists', 'FAIL old_packed_record_readable']
+PLANT old_rec_invalid_json rc 1 OK ['FAIL old_packed_record_readable'] absent ['FAIL old_packed_record_is_object', 'FAIL old_packed_record_exists']
+PLANT old_rec_empty_file rc 1 OK ['FAIL old_packed_record_readable'] absent ['FAIL old_packed_record_is_object']
+PLANT old_rec_directory rc 1 OK ['FAIL old_packed_record_exists'] absent ['FAIL old_packed_record_is_object', 'Traceback']
+PLANT report_missing rc 1 OK ['FAIL retime_report_exists'] absent ['FAIL retime_report_is_object', 'FAIL retime_report_readable']
+PLANT report_null rc 1 OK ['FAIL retime_report_is_object'] absent ['FAIL retime_report_exists', 'FAIL retime_report_readable']
+PLANT report_invalid_json rc 1 OK ['FAIL retime_report_readable'] absent ['FAIL retime_report_is_object', 'FAIL retime_report_exists']
+PLANT report_empty_file rc 1 OK ['FAIL retime_report_readable'] absent ['FAIL retime_report_is_object']
+PLANT report_directory rc 1 OK ['FAIL retime_report_exists'] absent ['FAIL retime_report_is_object', 'Traceback']
+PLANT manifest_null_sha_mismatch rc 1 OK ['FAIL exposure_manifest_is_object', 'FAIL manifest_sha'] absent ()
+PLANT report_src_'' rc 1 OK ['FAIL retime_src_path'] absent ()
+PLANT report_src_True rc 1 OK ['FAIL retime_src_path'] absent ()
+PLANT report_src_False rc 1 OK ['FAIL retime_src_path'] absent ()
+PLANT report_src_None rc 1 OK ['FAIL retime_src_path'] absent ()
+PLANT report_src_{} rc 1 OK ['FAIL retime_src_path'] absent ()
+PLANT report_src_0 rc 1 OK ['FAIL retime_src_path'] absent ()
+PLANT report_src_' ' rc 1 OK ['FAIL retime_src_path'] absent ()
+PLANT report_src_missing_key rc 1 OK ['FAIL retime_src_path'] absent ()
+PLANT report_dst_'' rc 1 OK ['FAIL retime_dst_path'] absent ()
+PLANT report_dst_True rc 1 OK ['FAIL retime_dst_path'] absent ()
+PLANT report_dst_False rc 1 OK ['FAIL retime_dst_path'] absent ()
+PLANT report_dst_None rc 1 OK ['FAIL retime_dst_path'] absent ()
+PLANT report_dst_{} rc 1 OK ['FAIL retime_dst_path'] absent ()
+PLANT report_dst_0 rc 1 OK ['FAIL retime_dst_path'] absent ()
+PLANT report_dst_' ' rc 1 OK ['FAIL retime_dst_path'] absent ()
+PLANT report_dst_missing_key rc 1 OK ['FAIL retime_dst_path'] absent ()
+PLANT applied_missing_after_null rc 1 OK ['FAIL applied_blend_exists'] absent ()
+PLANT pristine_missing_before_null rc 1 OK ['FAIL pristine_blend_exists'] absent ()
+PLANT manifest_missing_sha_null rc 1 OK ['FAIL exposure_manifest_exists', 'FAIL manifest_sha'] absent ()
+PLANT old_png_missing_sha_null rc 1 OK ['FAIL old_packed_image_exists', 'FAIL old_packed_sha'] absent ()
+PLANT retimed_missing_dst_sha_null rc 1 OK ['FAIL retimed_blend_exists', 'FAIL retime_dst_sha'] absent ()
+PLANT spec_null rc 1 OK ['HASH-CHECK REFUSE'] absent ()
+PLANT good_chain_after rc 0 OK
+PLANT load_json_oserror OK 'FAIL planted_oserror_readable /home/hatch/workspace/projects/section-zero-blender/unit4-build/spec/photo.json ([Errno 13] Permission denied (planted))\n'
+PLANT sentinel_distinct OK
+plants 47 bad []
+RESULT PASS all

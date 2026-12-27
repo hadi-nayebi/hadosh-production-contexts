@@ -1,0 +1,36 @@
+calibration quad f3010 [(12.8, 12.0), (115.2, 12.0), (115.2, 69.6), (12.8, 69.6)]
+corr_vs_exposure 0.865 [0.782, 0.891, 0.922] corr_vs_old_packed -0.072 [-0.096, -0.07, -0.05] margin +0.937
+mad_vs_exposure 29.816 mad_vs_old_packed 91.807 (information only, never judged)
+PIXEL-CHECK PASS print shows exposure
+SELFTEST-CASE real-u3-applied-print judge True want True OK
+corr_vs_exposure 0.355 [0.206, 0.399, 0.459] corr_vs_old_packed -0.136 [-0.096, -0.148, -0.164] margin +0.491
+mad_vs_exposure 53.388 mad_vs_old_packed 94.591 (information only, never judged)
+PIXEL-CHECK FAIL print does not show exposure (floor 0.70, margin 0.10)
+SELFTEST-CASE real-u3-flip-y judge False want False OK
+corr_vs_exposure 0.603 [0.417, 0.638, 0.752] corr_vs_old_packed 0.067 [0.019, 0.093, 0.091] margin +0.535
+mad_vs_exposure 42.622 mad_vs_old_packed 87.349 (information only, never judged)
+PIXEL-CHECK FAIL print does not show exposure (floor 0.70, margin 0.10)
+SELFTEST-CASE real-u3-flip-x judge False want False OK
+corr_vs_exposure 0.314 [0.14, 0.364, 0.437] corr_vs_old_packed -0.160 [-0.115, -0.179, -0.187] margin +0.474
+mad_vs_exposure 53.982 mad_vs_old_packed 95.470 (information only, never judged)
+PIXEL-CHECK FAIL print does not show exposure (floor 0.70, margin 0.10)
+SELFTEST-CASE real-u3-rot180 judge False want False OK
+corr_vs_exposure 0.993 [0.993, 0.993, 0.994] corr_vs_old_packed 0.771 [0.791, 0.764, 0.757] margin +0.222
+mad_vs_exposure 37.119 mad_vs_old_packed 39.470 (information only, never judged)
+PIXEL-CHECK PASS print shows exposure
+SELFTEST-CASE synthetic-correct-shaded judge True want True OK
+corr_vs_exposure 0.773 [0.794, 0.766, 0.76] corr_vs_old_packed 0.993 [0.992, 0.992, 0.993] margin -0.219
+mad_vs_exposure 51.399 mad_vs_old_packed 33.868 (information only, never judged)
+PIXEL-CHECK FAIL print does not show exposure (floor 0.70, margin 0.10)
+SELFTEST-CASE synthetic-old-showing judge False want False OK
+corr_vs_exposure 0.993 [0.993, 0.993, 0.994] corr_vs_old_packed 0.993 [0.993, 0.993, 0.994] margin +0.000
+mad_vs_exposure 37.119 mad_vs_old_packed 37.119 (information only, never judged)
+PIXEL-CHECK FAIL print does not show exposure (floor 0.70, margin 0.10)
+SELFTEST-CASE degenerate-old-equals-exposure judge False want False OK
+refused by name: old packed image missing: /tmp/u4-photo-c2-pixel-selftest/old.png.absent
+SELFTEST-CASE missing-old judge refused want refused OK
+refused by name: constant/degenerate image channel 0: correlation undefined
+SELFTEST-CASE constant-old judge refused want refused OK
+refused by name: quad area 1.0 px2 is degenerate (print too small to judge)
+SELFTEST-CASE degenerate-quad judge refused want refused OK
+SELFTEST PASS 10 cases floor 0.7 margin 0.1

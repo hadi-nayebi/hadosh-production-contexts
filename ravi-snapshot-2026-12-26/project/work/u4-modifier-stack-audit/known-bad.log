@@ -1,0 +1,40 @@
+plant clean bevel class declared verdict PASS want PASS OK
+plant clean weighted class declared verdict PASS want PASS OK
+plant render off drawn class declared verdict FAIL-RENDER-OFF want FAIL-RENDER-OFF OK
+plant render+viewport off drawn class declared verdict FAIL-RENDER-OFF want FAIL-RENDER-OFF OK
+plant viewport off render on class declared verdict FAIL-VIEWPORT-DIVERGE want FAIL-VIEWPORT-DIVERGE OK
+plant render off never class declared verdict DISABLED-NEVER-DRAWN want DISABLED-NEVER-DRAWN OK
+plant never drawn enabled class declared verdict PASS-NEVER-DRAWN want PASS-NEVER-DRAWN OK
+plant temp disabled class declared verdict FAIL-TEMP-DISABLED want FAIL-TEMP-DISABLED OK
+plant virtual class declared verdict FAIL-VIRTUAL want FAIL-VIRTUAL OK
+plant NaN factor class declared verdict FAIL-FACTOR want FAIL-FACTOR OK
+plant string factor class declared verdict FAIL-FACTOR want FAIL-FACTOR OK
+plant bool factor class declared verdict FAIL-FACTOR want FAIL-FACTOR OK
+plant zero factor class declared verdict FAIL-FACTOR want FAIL-FACTOR OK
+plant negative factor class declared verdict FAIL-FACTOR want FAIL-FACTOR OK
+plant res zero class declared verdict FAIL-FACTOR want FAIL-FACTOR OK
+plant res bool class declared verdict FAIL-FACTOR want FAIL-FACTOR OK
+plant weighted NaN thresh class declared verdict FAIL-FACTOR want FAIL-FACTOR OK
+plant unknown type class near-miss verdict FAIL-UNKNOWN-TYPE want FAIL-UNKNOWN-TYPE OK
+plant lowercase type class near-miss verdict FAIL-UNKNOWN-TYPE want FAIL-UNKNOWN-TYPE OK
+plant synonym type class near-miss verdict FAIL-UNKNOWN-TYPE want FAIL-UNKNOWN-TYPE OK
+plant known undeclared class known-undeclared verdict UNDECLARED-TYPE want UNDECLARED-TYPE OK
+plant nodes undeclared class known-undeclared verdict UNDECLARED-TYPE want UNDECLARED-TYPE OK
+plant reversed stack class declared verdict FAIL-STACK-ORDER want FAIL-STACK-ORDER OK
+plant bevel only stack class declared verdict FAIL-STACK-ORDER want FAIL-STACK-ORDER OK
+plant duplicate stack class declared verdict FAIL-DUPLICATE want FAIL-DUPLICATE OK
+plant string stack class declared verdict FAIL-SHAPE want FAIL-SHAPE OK
+plant index mismatch class declared verdict FAIL-STACK-ORDER want FAIL-STACK-ORDER OK
+plant index string class declared verdict FAIL-STACK-ORDER want FAIL-STACK-ORDER OK
+plant profile NaN class declared verdict FAIL-FACTOR want FAIL-FACTOR OK
+plant profile over class declared verdict FAIL-FACTOR want FAIL-FACTOR OK
+plant spread negative class declared verdict FAIL-FACTOR want FAIL-FACTOR OK
+plant weighted mode bad class declared verdict FAIL-FACTOR want FAIL-FACTOR OK
+plant mode string class declared verdict NONFINITE want NONFINITE OK
+plant mode bool class declared verdict NONFINITE want NONFINITE OK
+plant drawn string class declared verdict NONFINITE want NONFINITE OK
+plant source disagree class declared verdict FAIL-SOURCE-DISAGREE want FAIL-SOURCE-DISAGREE OK
+plant agree missing class declared verdict FAIL-SOURCE-DISAGREE want FAIL-SOURCE-DISAGREE OK
+reference_u3_source modifier_objects 253 modifiers 506 u4_modifier_objects 253 same_object_set 1 param_diff_objects 0
+reference_u3_gen_spec modifier_objects 232 modifiers 464 declared_stack 232
+KNOWN-BAD PASS

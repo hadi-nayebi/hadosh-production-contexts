@@ -1,0 +1,16 @@
+census members 44
+member speed axis subtree 'Arrowhead' MESH runs [[58, 514]] drawn False mats ['Speed grid | Spindle']
+member speed axis subtree 'B036 | Speed axis' EMPTY runs [[58, 1325]] drawn True mats []
+member SPEED tag family 'Ink | SPEED' FONT runs [[84, 514]] drawn False mats ['Inlay | #FFF0CA']
+member grid lines 'Principal measure' MESH runs [[143, 1801]] drawn True mats ['Speed grid | Principal axes']
+member grid lines 'Principal measure.001' MESH runs [[143, 1801]] drawn True mats ['Speed grid | History axis']
+member SPEED tag family 'SPEED | enamel' MESH runs [[84, 514]] drawn False mats ['Inlay | #5B2A86']
+member speed axis subtree 'Spindle | inlay' MESH runs [[58, 1325]] drawn True mats ['Speed grid | Spindle']
+member SPEED tag family 'Tag | SPEED' EMPTY runs [[84, 514]] drawn False mats []
+grid lines 38 drawn 38
+glow pulse Speed grid | Spindle window [1135, 1147] plateau [1139, 1141] base [0.127438, 0.119538, 0.093059] peak [0.79841, 0.394036, 1.572434] ratio [6.265, 3.296, 16.897]
+glow pulse Speed grid | Principal axes window [1095, 1109] plateau [1100, 1102] base [0.158961, 0.250158, 0.23074] peak [0.221498, 1.111618, 1.004112] ratio [1.393, 4.444, 4.352]
+glow pulse Speed grid | History axis window [1109, 1123] plateau [1114, 1116] base [0.158961, 0.250158, 0.23074] peak [0.699428, 1.581505, 2.56547] ratio [4.4, 6.322, 11.118]
+spindle material users [('Arrowhead', [[58, 514]], False), ('Spindle | inlay', [[58, 1325]], True)]
+anim channels+static 554 513 look params 553
+wrote unit4-build/spec-rows-NE4-speed-fill.json entries 0

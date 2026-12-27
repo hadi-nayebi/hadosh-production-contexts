@@ -1,0 +1,7 @@
+KNOWN-BAD plant sentence 2.00s -> OVER (want OVER)
+KNOWN-BAD plant sentence 0.85s -> OK (want OK)
+KNOWN-BAD plant idea 1.30s -> OK (want OK)
+KNOWN-BAD plant idea 1.90s -> OVER (want OVER)
+KNOWN-BAD plant rhetorical 1.60s -> OK (want OK)
+KNOWN-BAD plant rhetorical 2.20s -> OVER (want OVER)
+KNOWN-BAD PASS

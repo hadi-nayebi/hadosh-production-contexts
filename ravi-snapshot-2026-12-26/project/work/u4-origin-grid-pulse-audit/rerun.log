@@ -1,0 +1,56 @@
+census source_count=1516 judged_count=116 named_unjudged_count=1400 difference=0
+census classes {'non-grid': 1376, 'tray-grid': 62, 'speed-grid': 54, 'near-miss': 24}
+near-miss assembly members 24: ['B047 | Right angle.001', 'Right angle.003', 'Right angle.002', 'B047 | Right angle', 'Right angle.001', 'Right angle', 'B047 | Corner extension', 'Corner | Receding tick.002', 'Corner | Receding tick.001', 'Corner | Receding tick', 'Corner | History', 'Corner extension.001', 'Corner extension', 'B045 | speed', 'B045 | Highlight.002', 'Arrowhead.014', 'B045 | size', 'B045 | Highlight', 'Arrowhead.001', 'B045 | history', 'History | Depth cue.002', 'History | Depth cue.001', 'History | Depth cue', 'B045 | Highlight.001']
+synonym count_outside=5 ['03.04   /   Direction and comparison • origin', '04.01    /   Size, history and speed • origin', 'History | Depth notch', 'History | Depth notch.001', 'History | Depth notch.002']
+grids.csv rows=116
+glow Speed grid | Grid channels=18 min 0.0222@f1 max 0.2918@f191 change f130-540 nchange=104 settled 0.1170
+glow Speed grid | Principal axes channels=1 min 0.0018@f1 max 0.5029@f170 change f130-1108 nchange=100 settled 0.1590
+glow Speed grid | History axis channels=1 min 0.0018@f1 max 0.6994@f1114 change f130-1122 nchange=100 settled 0.1590
+glow Speed grid | Spindle channels=1 min 0.1274@f538 max 0.9131@f170 change f58-1147 nchange=172 settled 0.1274
+glow Speed grid | Passing light 153 channels=1 min 0.1221@f207 max 1.0000@f161 change f153-207 nchange=54 settled 0.1221
+glow Speed grid | Passing light 452 channels=1 min 0.1221@f515 max 1.0000@f470 change f462-515 nchange=53 settled 0.1221
+tray grid members=62 f1-93 beats B036..B036 slant_max 0.0000
+speed grid core=54 lines=36 f77-1801 beats B036..B047 slant_max 0.0000
+speed Z spindle f58-1325 beats B036..B045 (grid lines to f1801)
+suspended plane z f1 0.120
+suspended plane z f76 0.120
+suspended plane z f128 0.120
+suspended plane z f143 0.306
+suspended plane z f207 1.384
+suspended plane z f515 1.384
+suspended plane z f617 1.384
+suspended plane z f1325 1.384
+suspended plane z f1801 1.384
+suspended plane z f1962 1.384
+parallel line origins f300 x -2.969..3.169 y -2.631..1.471 z 1.384..1.384
+geom dims B037 | Parallel to size ['6.720', '0.000', '0.008']
+geom dims B037 | Parallel to history ['0.008', '4.700', '0.000']
+geom dims Principal measure ['0.018', '0.018', '5.040']
+geom dims Size division ['0.004', '1.828', '0.004']
+geom dims Major axis ['3.460', '0.014', '0.008']
+geom dims B037 | Radial light ['2.000', '2.000', '0.018']
+pulse B037 | Radial light f154-207 beats B037..B037 scale_max 2.050@f207 glow_max 1.0000@f161 beat B037
+pulse B037 | Radial light.001 f463-515 beats B038..B038 scale_max 2.050@f515 glow_max 1.0000@f470 beat B038
+speed grid visible core f76-1801 (EMPTY rigs span whole unit, named in grids.csv)
+verdict tray-grid ['PASS']
+verdict speed-grid ['EARLY-67f', 'CONTRAST-DRIFT-104f'] (contrast drift window f128-1788)
+basis scale Grid • size and history f1 [1. 1. 1.]
+basis scale Grid • size and history f53 [1. 1. 1.]
+basis scale Grid • size and history f76 [1.     0.6468 0.3946]
+basis scale Grid • size and history f88 [1.   0.19 0.05]
+basis scale Grid • size and history f93 [0.0741 0.0077 0.0014]
+basis scale Principal measure f76 [0.002 0.002 0.002]
+basis scale Principal measure f114 [1. 1. 1.]
+basis scale Principal measure f207 [1. 1. 1.]
+basis scale Principal measure f495 [0.9934 0.9934 1.    ]
+basis scale Principal measure f617 [0.36 0.36 1.  ]
+basis scale Principal measure f1788 [0.36 0.36 1.  ]
+basis scale Principal measure f1801 [0.0053 0.0053 0.0146]
+basis scale B037 | Parallel to size f77 [0.001 1.    0.001]
+basis scale B037 | Parallel to size f114 [1. 1. 1.]
+basis scale B037 | Parallel to size f207 [1. 1. 1.]
+basis scale B037 | Parallel to size f495 [1. 1. 1.]
+basis scale B037 | Parallel to size f617 [1.   1.   0.48]
+basis scale B037 | Parallel to size f1788 [1.   1.   0.48]
+basis scale B037 | Parallel to size f1801 [1.    1.    0.001]
+beat onsets [('B036', 1), ('B037', 143), ('B038', 338), ('B039', 535), ('B040', 692), ('B041', 775), ('B042', 899), ('B043', 980), ('B044', 1173), ('B045', 1324), ('B046', 1521), ('B047', 1639), ('B048', 1847), ('END', 1963)]

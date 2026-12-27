@@ -1,0 +1,989 @@
+name,verts,faces,users,refs,drawn_refs,shared,flat,shape_keys,attrs,objects,verdict
+02 | enamel,56,30,1,1,1,0,0,0,position+sharp_face,02 | enamel,PASS
+Arrowhead.014 x2.0,66,64,1,1,1,0,0,0,position+sharp_face,Arrowhead,PASS
+Arrowhead.015 x2.0,66,64,1,1,1,0,0,0,position+sharp_face,Arrowhead.001,PASS
+Arrowhead.002 x2.0,66,64,1,1,1,0,0,0,position+sharp_face,Arrowhead.002,PASS
+Arrowhead.003 x2.0,66,64,1,1,1,0,0,0,position+sharp_face,Arrowhead.003,PASS
+Arrowhead.004 x2.0,66,64,1,1,1,0,0,0,position+sharp_face,Arrowhead.004,PASS
+Arrowhead.005 x2.0,66,64,1,1,1,0,0,0,position+sharp_face,Arrowhead.005,PASS
+Arrowhead.006 x2.0,66,64,1,1,1,0,0,0,position+sharp_face,Arrowhead.006,PASS
+Arrowhead.007 x2.0,66,64,1,1,1,0,0,0,position+sharp_face,Arrowhead.007,PASS
+Arrowhead.008 x2.0,66,64,1,1,1,0,0,0,position+sharp_face,Arrowhead.008,PASS
+Arrowhead.009 x2.0,66,64,1,1,1,0,0,0,position+sharp_face,Arrowhead.009,PASS
+Arrowhead.010 x2.0,66,64,1,1,1,0,0,0,position+sharp_face,Arrowhead.010,PASS
+Arrowhead.011 x2.0,66,64,1,1,1,0,0,0,position+sharp_face,Arrowhead.011,PASS
+Arrowhead.012 x2.0,66,64,1,1,1,0,0,0,position+sharp_face,Arrowhead.012,PASS
+Arrowhead.013 x2.0,66,64,1,1,1,0,0,0,position+sharp_face,Arrowhead.013,PASS
+Arrowhead.016 x2.0,66,64,1,1,1,0,0,0,position+sharp_face,Arrowhead.014,PASS
+Arrowhead.017 x2.0,66,64,1,1,1,0,0,0,position+sharp_face,Arrowhead.015,PASS
+B002 | turning leaf 1,704,176,1,1,0,0,0,1,position+material_index+sharp_face,B002 | turning leaf 1,PASS
+B002 | turning leaf 2,680,170,1,1,0,0,0,1,position+material_index+sharp_face,B002 | turning leaf 2,PASS
+B002 | turning leaf 3,664,166,1,1,0,0,0,1,position+material_index+sharp_face,B002 | turning leaf 3,PASS
+B006 | next step,360,336,1,1,0,0,0,0,position+sharp_face,B006 | next step,PASS
+B008 | Tray • fluted stoneware,560,522,1,1,1,0,0,0,position+material_index+sharp_face,B008 | Tray • fluted stoneware,PASS
+B035 | Copper line,32,18,1,1,1,0,0,0,position+sharp_face,B035 | Copper line,PASS
+B036 | Brass keyline,56,30,1,1,1,0,0,0,position+sharp_face,B036 | Brass keyline,PASS
+B037 | Brass stud,360,336,1,1,1,0,0,0,position+sharp_face,B037 | Brass stud,PASS
+B037 | Parallel to history,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to history,PASS
+B037 | Parallel to history.001,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to history.001,PASS
+B037 | Parallel to history.002,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to history.002,PASS
+B037 | Parallel to history.003,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to history.003,PASS
+B037 | Parallel to history.004,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to history.004,PASS
+B037 | Parallel to history.005,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to history.005,PASS
+B037 | Parallel to history.006,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to history.006,PASS
+B037 | Parallel to history.007,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to history.007,PASS
+B037 | Parallel to history.008,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to history.008,PASS
+B037 | Parallel to history.009,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to history.009,PASS
+B037 | Parallel to history.010,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to history.010,PASS
+B037 | Parallel to history.011,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to history.011,PASS
+B037 | Parallel to history.012,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to history.012,PASS
+B037 | Parallel to history.013,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to history.013,PASS
+B037 | Parallel to history.014,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to history.014,PASS
+B037 | Parallel to history.015,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to history.015,PASS
+B037 | Parallel to history.016,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to history.016,PASS
+B037 | Parallel to history.017,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to history.017,PASS
+B037 | Parallel to history.018,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to history.018,PASS
+B037 | Parallel to history.019,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to history.019,PASS
+B037 | Parallel to history.020,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to history.020,PASS
+B037 | Parallel to history.021,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to history.021,PASS
+B037 | Parallel to size,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to size,PASS
+B037 | Parallel to size.001,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to size.001,PASS
+B037 | Parallel to size.002,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to size.002,PASS
+B037 | Parallel to size.003,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to size.003,PASS
+B037 | Parallel to size.004,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to size.004,PASS
+B037 | Parallel to size.005,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to size.005,PASS
+B037 | Parallel to size.006,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to size.006,PASS
+B037 | Parallel to size.007,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to size.007,PASS
+B037 | Parallel to size.008,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to size.008,PASS
+B037 | Parallel to size.009,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to size.009,PASS
+B037 | Parallel to size.010,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to size.010,PASS
+B037 | Parallel to size.011,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to size.011,PASS
+B037 | Parallel to size.012,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to size.012,PASS
+B037 | Parallel to size.013,130,64,1,1,1,0,1,0,position+sharp_face,B037 | Parallel to size.013,PASS
+B037 | Pivot,360,336,1,1,1,0,0,0,position+sharp_face,B037 | Pivot,PASS
+B037 | Radial light,290,144,1,1,1,0,0,0,position+sharp_face,B037 | Radial light,PASS
+B037 | Radial light.001,290,144,1,1,1,0,0,0,position+sharp_face,B037 | Radial light.001,PASS
+B039 | Drop canoe,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop canoe,PASS
+B039 | Drop canoe.001,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop canoe.001,PASS
+B039 | Drop canoe.002,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop canoe.002,PASS
+B039 | Drop carrack,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop carrack,PASS
+B039 | Drop carrack.001,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop carrack.001,PASS
+B039 | Drop carrack.002,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop carrack.002,PASS
+B039 | Drop carrack.003,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop carrack.003,PASS
+B039 | Drop carrack.004,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop carrack.004,PASS
+B039 | Drop carrack.005,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop carrack.005,PASS
+B039 | Drop carrack.006,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop carrack.006,PASS
+B039 | Drop carrack.007,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop carrack.007,PASS
+B039 | Drop carrack.008,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop carrack.008,PASS
+B039 | Drop carrack.009,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop carrack.009,PASS
+B039 | Drop coracle,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop coracle,PASS
+B039 | Drop coracle.001,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop coracle.001,PASS
+B039 | Drop coracle.002,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop coracle.002,PASS
+B039 | Drop cutter,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop cutter,PASS
+B039 | Drop cutter.001,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop cutter.001,PASS
+B039 | Drop cutter.002,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop cutter.002,PASS
+B039 | Drop cutter.003,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop cutter.003,PASS
+B039 | Drop cutter.004,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop cutter.004,PASS
+B039 | Drop cutter.005,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop cutter.005,PASS
+B039 | Drop cutter.006,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop cutter.006,PASS
+B039 | Drop galleon,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop galleon,PASS
+B039 | Drop galleon.001,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop galleon.001,PASS
+B039 | Drop galleon.002,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop galleon.002,PASS
+B039 | Drop galleon.003,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop galleon.003,PASS
+B039 | Drop hovercraft,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop hovercraft,PASS
+B039 | Drop hovercraft.001,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop hovercraft.001,PASS
+B039 | Drop kayak,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop kayak,PASS
+B039 | Drop kayak.001,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop kayak.001,PASS
+B039 | Drop kayak.002,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop kayak.002,PASS
+B039 | Drop kayak.003,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop kayak.003,PASS
+B039 | Drop kayak.004,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop kayak.004,PASS
+B039 | Drop kayak.005,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop kayak.005,PASS
+B039 | Drop kayak.006,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop kayak.006,PASS
+B039 | Drop longship,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop longship,PASS
+B039 | Drop longship.001,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop longship.001,PASS
+B039 | Drop longship.002,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop longship.002,PASS
+B039 | Drop longship.003,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop longship.003,PASS
+B039 | Drop longship.004,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop longship.004,PASS
+B039 | Drop longship.005,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop longship.005,PASS
+B039 | Drop longship.006,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop longship.006,PASS
+B039 | Drop longship.007,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop longship.007,PASS
+B039 | Drop longship.008,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop longship.008,PASS
+B039 | Drop longship.009,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop longship.009,PASS
+B039 | Drop longship.010,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop longship.010,PASS
+B039 | Drop longship.011,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop longship.011,PASS
+B039 | Drop longship.012,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop longship.012,PASS
+B039 | Drop longship.013,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop longship.013,PASS
+B039 | Drop runabout,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop runabout,PASS
+B039 | Drop runabout.001,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop runabout.001,PASS
+B039 | Drop runabout.002,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop runabout.002,PASS
+B039 | Drop runabout.003,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop runabout.003,PASS
+B039 | Drop runabout.004,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop runabout.004,PASS
+B039 | Drop trireme,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop trireme,PASS
+B039 | Drop trireme.001,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop trireme.001,PASS
+B039 | Drop trireme.002,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop trireme.002,PASS
+B039 | Drop trireme.003,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop trireme.003,PASS
+B039 | Drop trireme.004,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop trireme.004,PASS
+B039 | Drop yacht,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop yacht,PASS
+B039 | Drop yacht.001,32,18,1,1,1,0,0,0,position+sharp_face,B039 | Drop yacht.001,PASS
+B045 | Highlight,32,18,1,1,1,0,0,0,position+sharp_face,B045 | Highlight,PASS
+B045 | Highlight.001,32,18,1,1,1,0,0,0,position+sharp_face,B045 | Highlight.001,PASS
+B045 | Highlight.002,32,18,1,1,1,0,0,0,position+sharp_face,B045 | Highlight.002,PASS
+B048 | Interior,4,1,1,1,1,0,1,0,position+sharp_face,B048 | Interior,PASS
+CRT | glass.001,112,86,1,1,1,0,0,0,position+sharp_face,B048 | Phosphor,PASS
+Back bench | edge,8,6,1,1,1,0,0,0,position+sharp_face,Back bench | edge,PASS
+Back bench | maple,8,6,1,1,1,0,0,0,position+sharp_face,Back bench | maple,PASS
+Back bench | shadow,8,6,1,1,1,0,0,0,position+sharp_face,Back bench | shadow,PASS
+Barrel,64,34,1,1,0,0,0,0,position+sharp_face,Barrel,PASS
+Bench drawer,8,6,1,1,1,0,0,0,position+sharp_face,Bench drawer,PASS
+Bench drawer.001,8,6,1,1,1,0,0,0,position+sharp_face,Bench drawer.001,PASS
+Bench drawer.002,8,6,1,1,1,0,0,0,position+sharp_face,Bench drawer.002,PASS
+Bench leg,8,6,1,1,1,0,0,0,position+sharp_face,Bench leg,PASS
+Bench leg.001,8,6,1,1,1,0,0,0,position+sharp_face,Bench leg.001,PASS
+Bench leg.002,8,6,1,1,1,0,0,0,position+sharp_face,Bench leg.002,PASS
+Bench leg.003,8,6,1,1,1,0,0,0,position+sharp_face,Bench leg.003,PASS
+Bench stretcher,8,6,1,1,1,0,0,0,position+sharp_face,Bench stretcher,PASS
+Binding | silk bookmark,30,8,1,1,1,0,0,0,position+material_index+sharp_face,Binding | silk bookmark,PASS
+Birch,24,14,1,1,0,0,0,0,position+sharp_face,Birch,PASS
+Bookcase nosing,8,6,1,1,1,0,0,0,position+sharp_face,Bookcase nosing,PASS
+Bookcase nosing.001,8,6,1,1,1,0,0,0,position+sharp_face,Bookcase nosing.001,PASS
+Bookcase nosing.002,8,6,1,1,1,0,0,0,position+sharp_face,Bookcase nosing.002,PASS
+Bookcase side,8,6,1,1,1,0,0,0,position+sharp_face,Bookcase side,PASS
+Bookcase side.001,8,6,1,1,1,0,0,0,position+sharp_face,Bookcase side.001,PASS
+Bookcase side.002,8,6,1,1,1,0,0,0,position+sharp_face,Bookcase side.002,PASS
+Brass ferrule,64,34,1,1,0,0,0,0,position+sharp_face,Brass ferrule,PASS
+Brush • bristles,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Brush • bristles,PASS
+Brush • bristles.001,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Brush • bristles.001,PASS
+Brush • bristles.002,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Brush • bristles.002,PASS
+Brush • bristles.003,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Brush • bristles.003,PASS
+Brush • bristles.004,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Brush • bristles.004,PASS
+Brush • bristles.005,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Brush • bristles.005,PASS
+Brush • bristles.006,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Brush • bristles.006,PASS
+Brush • bristles.007,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Brush • bristles.007,PASS
+Brush • bristles.008,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Brush • bristles.008,PASS
+Brush • ferrule,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Brush • ferrule,PASS
+Brush • ferrule.001,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Brush • ferrule.001,PASS
+Brush • ferrule.002,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Brush • ferrule.002,PASS
+Brush • ferrule.003,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Brush • ferrule.003,PASS
+Brush • ferrule.004,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Brush • ferrule.004,PASS
+Brush • ferrule.005,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Brush • ferrule.005,PASS
+Brush • ferrule.006,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Brush • ferrule.006,PASS
+Brush • ferrule.007,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Brush • ferrule.007,PASS
+Brush • ferrule.008,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Brush • ferrule.008,PASS
+Brush • handle,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Brush • handle,PASS
+Brush • handle.001,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Brush • handle.001,PASS
+Brush • handle.002,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Brush • handle.002,PASS
+Brush • handle.003,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Brush • handle.003,PASS
+Brush • handle.004,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Brush • handle.004,PASS
+Brush • handle.005,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Brush • handle.005,PASS
+Brush • handle.006,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Brush • handle.006,PASS
+Brush • handle.007,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Brush • handle.007,PASS
+Brush • handle.008,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Brush • handle.008,PASS
+Cherry | apron,8,6,1,1,1,0,0,0,position+sharp_face,Cherry | apron,PASS
+Cherry | brass inlay,8,6,1,1,1,0,0,0,position+sharp_face,Cherry | brass inlay,PASS
+Cherry | hardwood bench surface,8,6,1,1,1,0,0,0,position+sharp_face,Cherry | hardwood bench surface,PASS
+Filament | canoe,32,18,2,2,1,1,0,0,position+sharp_face,Clear plate | Filament | canoe;Filament | canoe,PASS
+Filament | carrack,32,18,2,2,1,1,0,0,position+sharp_face,Clear plate | Filament | carrack;Filament | carrack,PASS
+Filament | coracle,32,18,2,2,1,1,0,0,position+sharp_face,Clear plate | Filament | coracle;Filament | coracle,PASS
+Filament | cutter,32,18,2,2,1,1,0,0,position+sharp_face,Clear plate | Filament | cutter;Filament | cutter,PASS
+Filament | galleon,32,18,2,2,1,1,0,0,position+sharp_face,Clear plate | Filament | galleon;Filament | galleon,PASS
+Filament | hovercraft,32,18,2,2,1,1,0,0,position+sharp_face,Clear plate | Filament | hovercraft;Filament | hovercraft,PASS
+Filament | kayak,32,18,2,2,1,1,0,0,position+sharp_face,Clear plate | Filament | kayak;Filament | kayak,PASS
+Filament | longship,32,18,2,2,1,1,0,0,position+sharp_face,Clear plate | Filament | longship;Filament | longship,PASS
+Filament | runabout,32,18,2,2,1,1,0,0,position+sharp_face,Clear plate | Filament | runabout;Filament | runabout,PASS
+Filament | trireme,32,18,2,2,1,1,0,0,position+sharp_face,Clear plate | Filament | trireme;Filament | trireme,PASS
+Filament | yacht,32,18,2,2,1,1,0,0,position+sharp_face,Clear plate | Filament | yacht;Filament | yacht,PASS
+Glaze | canoe,56,30,2,2,1,1,0,0,position+sharp_face,Clear plate | Glaze | canoe;Glaze | canoe,PASS
+Glaze | carrack,56,30,2,2,1,1,0,0,position+sharp_face,Clear plate | Glaze | carrack;Glaze | carrack,PASS
+Glaze | coracle,56,30,2,2,1,1,0,0,position+sharp_face,Clear plate | Glaze | coracle;Glaze | coracle,PASS
+Glaze | cutter,56,30,2,2,1,1,0,0,position+sharp_face,Clear plate | Glaze | cutter;Glaze | cutter,PASS
+Glaze | galleon,56,30,2,2,1,1,0,0,position+sharp_face,Clear plate | Glaze | galleon;Glaze | galleon,PASS
+Glaze | hovercraft,56,30,2,2,1,1,0,0,position+sharp_face,Clear plate | Glaze | hovercraft;Glaze | hovercraft,PASS
+Glaze | kayak,56,30,2,2,1,1,0,0,position+sharp_face,Clear plate | Glaze | kayak;Glaze | kayak,PASS
+Glaze | longship,56,30,2,2,1,1,0,0,position+sharp_face,Clear plate | Glaze | longship;Glaze | longship,PASS
+Glaze | runabout,56,30,2,2,1,1,0,0,position+sharp_face,Clear plate | Glaze | runabout;Glaze | runabout,PASS
+Glaze | trireme,56,30,2,2,1,1,0,0,position+sharp_face,Clear plate | Glaze | trireme;Glaze | trireme,PASS
+Glaze | yacht,56,30,2,2,1,1,0,0,position+sharp_face,Clear plate | Glaze | yacht;Glaze | yacht,PASS
+Leader thread | carrack,32,18,2,2,1,1,0,0,position+sharp_face,Clear plate | Leader thread | carrack;Leader thread | carrack,PASS
+Rim | canoe,56,30,2,2,1,1,0,0,position+sharp_face,Clear plate | Rim | canoe;Rim | canoe,PASS
+Rim | carrack,56,30,2,2,1,1,0,0,position+sharp_face,Clear plate | Rim | carrack;Rim | carrack,PASS
+Rim | coracle,56,30,2,2,1,1,0,0,position+sharp_face,Clear plate | Rim | coracle;Rim | coracle,PASS
+Rim | cutter,56,30,2,2,1,1,0,0,position+sharp_face,Clear plate | Rim | cutter;Rim | cutter,PASS
+Rim | galleon,56,30,2,2,1,1,0,0,position+sharp_face,Clear plate | Rim | galleon;Rim | galleon,PASS
+Rim | hovercraft,56,30,2,2,1,1,0,0,position+sharp_face,Clear plate | Rim | hovercraft;Rim | hovercraft,PASS
+Rim | kayak,56,30,2,2,1,1,0,0,position+sharp_face,Clear plate | Rim | kayak;Rim | kayak,PASS
+Rim | longship,56,30,2,2,1,1,0,0,position+sharp_face,Clear plate | Rim | longship;Rim | longship,PASS
+Rim | runabout,56,30,2,2,1,1,0,0,position+sharp_face,Clear plate | Rim | runabout;Rim | runabout,PASS
+Rim | trireme,56,30,2,2,1,1,0,0,position+sharp_face,Clear plate | Rim | trireme;Rim | trireme,PASS
+Rim | yacht,56,30,2,2,1,1,0,0,position+sharp_face,Clear plate | Rim | yacht;Rim | yacht,PASS
+Connection | Home,32,18,1,1,1,0,0,0,position+sharp_face,Connection | Home,PASS
+Connection | Patrol,32,18,1,1,1,0,0,0,position+sharp_face,Connection | Patrol,PASS
+Coordinate ink,56,30,1,1,1,0,0,0,position+sharp_face,Coordinate ink,PASS
+Coordinates | ink,56,30,1,1,1,0,0,0,position+sharp_face,Coordinates | ink,PASS
+Coordinates | ink.001,56,30,1,1,1,0,0,0,position+sharp_face,Coordinates | ink.001,PASS
+Corner extension,32,18,1,1,1,0,0,0,position+sharp_face,Corner extension,PASS
+Corner extension.001,32,18,1,1,1,0,0,0,position+sharp_face,Corner extension.001,PASS
+Corner | Copper rivet,360,336,1,1,1,0,0,0,position+sharp_face,Corner | Copper rivet,PASS
+Corner | History,32,18,1,1,1,0,0,0,position+sharp_face,Corner | History,PASS
+Corner | Receding tick,32,18,1,1,1,0,0,0,position+sharp_face,Corner | Receding tick,PASS
+Corner | Receding tick.001,32,18,1,1,1,0,0,0,position+sharp_face,Corner | Receding tick.001,PASS
+Corner | Receding tick.002,32,18,1,1,1,0,0,0,position+sharp_face,Corner | Receding tick.002,PASS
+Cover | fleuron,8,6,1,1,1,0,0,0,position+sharp_face,Cover | fleuron,PASS
+Cover | fleuron.001,8,6,1,1,1,0,0,0,position+sharp_face,Cover | fleuron.001,PASS
+Cover | fleuron.002,8,6,1,1,1,0,0,0,position+sharp_face,Cover | fleuron.002,PASS
+Cover | fleuron.003,8,6,1,1,1,0,0,0,position+sharp_face,Cover | fleuron.003,PASS
+Cover | gilt edge,8,6,1,1,1,0,0,0,position+sharp_face,Cover | gilt edge,PASS
+Cover | gilt edge.001,8,6,1,1,1,0,0,0,position+sharp_face,Cover | gilt edge.001,PASS
+Cover | gilt edge.002,8,6,1,1,1,0,0,0,position+sharp_face,Cover | gilt edge.002,PASS
+Cover | gilt edge.003,8,6,1,1,1,0,0,0,position+sharp_face,Cover | gilt edge.003,PASS
+Cover | gilt upright,8,6,1,1,1,0,0,0,position+sharp_face,Cover | gilt upright,PASS
+Cover | gilt upright.001,8,6,1,1,1,0,0,0,position+sharp_face,Cover | gilt upright.001,PASS
+Cover | gilt upright.002,8,6,1,1,1,0,0,0,position+sharp_face,Cover | gilt upright.002,PASS
+Cover | gilt upright.003,8,6,1,1,1,0,0,0,position+sharp_face,Cover | gilt upright.003,PASS
+Cover | ornament,8,6,1,1,1,0,0,0,position+sharp_face,Cover | ornament,PASS
+Cover | ornament.001,8,6,1,1,1,0,0,0,position+sharp_face,Cover | ornament.001,PASS
+CRT | air intake,8,6,1,1,1,0,0,0,position+sharp_face,CRT | air intake,PASS
+CRT | air intake.001,8,6,1,1,1,0,0,0,position+sharp_face,CRT | air intake.001,PASS
+CRT | air intake.002,8,6,1,1,1,0,0,0,position+sharp_face,CRT | air intake.002,PASS
+CRT | air intake.003,8,6,1,1,1,0,0,0,position+sharp_face,CRT | air intake.003,PASS
+CRT | air intake.004,8,6,1,1,1,0,0,0,position+sharp_face,CRT | air intake.004,PASS
+CRT | air intake.005,8,6,1,1,1,0,0,0,position+sharp_face,CRT | air intake.005,PASS
+CRT | air intake.006,8,6,1,1,1,0,0,0,position+sharp_face,CRT | air intake.006,PASS
+CRT | air intake.007,8,6,1,1,1,0,0,0,position+sharp_face,CRT | air intake.007,PASS
+CRT | air intake.008,8,6,1,1,1,0,0,0,position+sharp_face,CRT | air intake.008,PASS
+CRT | air intake.009,8,6,1,1,1,0,0,0,position+sharp_face,CRT | air intake.009,PASS
+CRT | bevel lip,112,86,1,1,1,0,0,0,position+sharp_face,CRT | bevel lip,PASS
+CRT | cream housing,112,86,1,1,1,0,0,0,position+sharp_face,CRT | cream housing,PASS
+CRT | dial 1 trim 0,64,34,1,1,1,0,0,0,position+sharp_face,CRT | dial 1 trim 0,PASS
+CRT | dial 1 trim 1,64,34,1,1,1,0,0,0,position+sharp_face,CRT | dial 1 trim 1,PASS
+CRT | dial 1 trim 2,64,34,1,1,1,0,0,0,position+sharp_face,CRT | dial 1 trim 2,PASS
+CRT | dial 1 trim 3,64,34,1,1,1,0,0,0,position+sharp_face,CRT | dial 1 trim 3,PASS
+CRT | dial 2 trim 0,64,34,1,1,1,0,0,0,position+sharp_face,CRT | dial 2 trim 0,PASS
+CRT | dial 2 trim 1,64,34,1,1,1,0,0,0,position+sharp_face,CRT | dial 2 trim 1,PASS
+CRT | dial 2 trim 2,64,34,1,1,1,0,0,0,position+sharp_face,CRT | dial 2 trim 2,PASS
+CRT | dial 2 trim 3,64,34,1,1,1,0,0,0,position+sharp_face,CRT | dial 2 trim 3,PASS
+CRT | dial index,8,6,1,1,1,0,0,0,position+sharp_face,CRT | dial index,PASS
+CRT | dial index.001,8,6,1,1,1,0,0,0,position+sharp_face,CRT | dial index.001,PASS
+CRT | face gasket,112,86,1,1,1,0,0,0,position+sharp_face,CRT | face gasket,PASS
+CRT | glass,112,86,1,1,1,0,0,0,position+sharp_face,CRT | glass,PASS
+CRT | grille 01,8,6,1,1,1,0,0,0,position+sharp_face,CRT | grille 01,PASS
+CRT | grille 02,8,6,1,1,1,0,0,0,position+sharp_face,CRT | grille 02,PASS
+CRT | grille 03,8,6,1,1,1,0,0,0,position+sharp_face,CRT | grille 03,PASS
+CRT | grille 04,8,6,1,1,1,0,0,0,position+sharp_face,CRT | grille 04,PASS
+CRT | grille 05,8,6,1,1,1,0,0,0,position+sharp_face,CRT | grille 05,PASS
+CRT | grille 06,8,6,1,1,1,0,0,0,position+sharp_face,CRT | grille 06,PASS
+CRT | non-slip foot,64,34,1,1,1,0,0,0,position+sharp_face,CRT | non-slip foot,PASS
+CRT | non-slip foot.001,64,34,1,1,1,0,0,0,position+sharp_face,CRT | non-slip foot.001,PASS
+CRT | non-slip foot.002,64,34,1,1,1,0,0,0,position+sharp_face,CRT | non-slip foot.002,PASS
+CRT | non-slip foot.003,64,34,1,1,1,0,0,0,position+sharp_face,CRT | non-slip foot.003,PASS
+CRT | pilot bezel,32,18,1,1,1,0,0,0,position+sharp_face,CRT | pilot bezel,PASS
+CRT | pilot light,360,336,1,1,1,0,0,0,position+sharp_face,CRT | pilot light,PASS
+CRT | plinth,8,6,1,1,1,0,0,0,position+sharp_face,CRT | plinth,PASS
+CRT | plinth trim,8,6,1,1,1,0,0,0,position+sharp_face,CRT | plinth trim,PASS
+CRT | power recess,112,86,1,1,1,0,0,0,position+sharp_face,CRT | power recess,PASS
+CRT | power switch,112,86,1,1,1,0,0,0,position+sharp_face,CRT | power switch,PASS
+CRT | screen surround,112,86,1,1,1,0,0,0,position+sharp_face,CRT | screen surround,PASS
+CRT | shadow recess,112,86,1,1,1,0,0,0,position+sharp_face,CRT | shadow recess,PASS
+CRT | shell gasket,112,86,1,1,1,0,0,0,position+sharp_face,CRT | shell gasket,PASS
+CRT | strip,8,6,1,1,1,0,0,0,position+sharp_face,CRT | strip,PASS
+CRT | swivel mount,8,6,1,1,1,0,0,0,position+sharp_face,CRT | swivel mount,PASS
+CRT | tapered rear hood,168,142,1,1,1,0,0,0,position+sharp_face,CRT | tapered rear hood,PASS
+CRT | turntable,64,34,1,1,1,0,0,0,position+sharp_face,CRT | turntable,PASS
+Cupboard interior,8,6,1,1,1,0,0,0,position+sharp_face,Cupboard interior,PASS
+Dictionary | Left board,8,6,1,1,1,0,0,0,position+sharp_face,Dictionary | Left board,PASS
+Dictionary | Left endpaper,8,6,1,1,1,0,0,0,position+sharp_face,Dictionary | Left endpaper,PASS
+Dictionary | Left signatures,1980,495,1,1,1,0,0,1,position+material_index+sharp_face,Dictionary | Left signatures,PASS
+Dictionary | Left typeset leaf,456,114,1,1,1,0,0,1,position+material_index+sharp_face,Dictionary | Left typeset leaf,PASS
+Dictionary | Right board,8,6,1,1,1,0,0,0,position+sharp_face,Dictionary | Right board,PASS
+Dictionary | Right endpaper,8,6,1,1,1,0,0,0,position+sharp_face,Dictionary | Right endpaper,PASS
+Dictionary | Right signatures,1980,495,1,1,1,0,0,1,position+material_index+sharp_face,Dictionary | Right signatures,PASS
+Dictionary | Right typeset leaf,464,116,1,1,1,0,0,1,position+material_index+sharp_face,Dictionary | Right typeset leaf,PASS
+Direction | head,6,5,1,1,0,0,0,0,position+sharp_face,Direction | head,PASS
+Drawer face,8,6,1,1,1,0,0,0,position+sharp_face,Drawer face,PASS
+Drawer face.001,8,6,1,1,1,0,0,0,position+sharp_face,Drawer face.001,PASS
+Drawer face.002,8,6,1,1,1,0,0,0,position+sharp_face,Drawer face.002,PASS
+Drawer knob,64,34,1,1,1,0,0,0,position+sharp_face,Drawer knob,PASS
+Drawer knob.001,64,34,1,1,1,0,0,0,position+sharp_face,Drawer knob.001,PASS
+Drawer knob.002,64,34,1,1,1,0,0,0,position+sharp_face,Drawer knob.002,PASS
+Drawer knob.003,64,34,1,1,1,0,0,0,position+sharp_face,Drawer knob.003,PASS
+Drawer knob.004,64,34,1,1,1,0,0,0,position+sharp_face,Drawer knob.004,PASS
+Drawer knob.005,64,34,1,1,1,0,0,0,position+sharp_face,Drawer knob.005,PASS
+Drawer knob.006,64,34,1,1,1,0,0,0,position+sharp_face,Drawer knob.006,PASS
+Drawer knob.007,64,34,1,1,1,0,0,0,position+sharp_face,Drawer knob.007,PASS
+Drawer knob.008,64,34,1,1,1,0,0,0,position+sharp_face,Drawer knob.008,PASS
+Drawer knob.009,64,34,1,1,1,0,0,0,position+sharp_face,Drawer knob.009,PASS
+Drawer knob.010,64,34,1,1,1,0,0,0,position+sharp_face,Drawer knob.010,PASS
+Drawer knob.011,64,34,1,1,1,0,0,0,position+sharp_face,Drawer knob.011,PASS
+Drawer knob.012,64,34,1,1,1,0,0,0,position+sharp_face,Drawer knob.012,PASS
+Drawer knob.013,64,34,1,1,1,0,0,0,position+sharp_face,Drawer knob.013,PASS
+Drawer knob.014,64,34,1,1,1,0,0,0,position+sharp_face,Drawer knob.014,PASS
+Drop | warm core,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm core,PASS
+Drop | warm core.001,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm core.001,PASS
+Drop | warm core.002,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm core.002,PASS
+Drop | warm core.003,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm core.003,PASS
+Drop | warm core.004,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm core.004,PASS
+Drop | warm core.005,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm core.005,PASS
+Drop | warm core.006,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm core.006,PASS
+Drop | warm core.007,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm core.007,PASS
+Drop | warm core.008,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm core.008,PASS
+Drop | warm core.009,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm core.009,PASS
+Drop | warm core.010,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm core.010,PASS
+Drop | warm core.011,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm core.011,PASS
+Drop | warm core.012,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm core.012,PASS
+Drop | warm core.013,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm core.013,PASS
+Drop | warm core.014,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm core.014,PASS
+Drop | warm core.015,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm core.015,PASS
+Drop | warm core.016,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm core.016,PASS
+Drop | warm core.017,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm core.017,PASS
+Drop | warm core.018,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm core.018,PASS
+Drop | warm core.019,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm core.019,PASS
+Drop | warm core.020,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm core.020,PASS
+Drop | warm edge,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm edge,PASS
+Drop | warm edge.001,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm edge.001,PASS
+Drop | warm edge.002,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm edge.002,PASS
+Drop | warm edge.003,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm edge.003,PASS
+Drop | warm edge.004,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm edge.004,PASS
+Drop | warm edge.005,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm edge.005,PASS
+Drop | warm edge.006,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm edge.006,PASS
+Drop | warm edge.007,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm edge.007,PASS
+Drop | warm edge.008,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm edge.008,PASS
+Drop | warm edge.009,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm edge.009,PASS
+Drop | warm edge.010,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm edge.010,PASS
+Drop | warm edge.011,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm edge.011,PASS
+Drop | warm edge.012,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm edge.012,PASS
+Drop | warm edge.013,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm edge.013,PASS
+Drop | warm edge.014,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm edge.014,PASS
+Drop | warm edge.015,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm edge.015,PASS
+Drop | warm edge.016,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm edge.016,PASS
+Drop | warm edge.017,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm edge.017,PASS
+Drop | warm edge.018,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm edge.018,PASS
+Drop | warm edge.019,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm edge.019,PASS
+Drop | warm edge.020,32,18,1,1,1,0,0,0,position+sharp_face,Drop | warm edge.020,PASS
+EARLIER | enamel,56,30,1,1,1,0,0,0,position+sharp_face,EARLIER | enamel,PASS
+Eraser,64,34,1,1,0,0,0,0,position+sharp_face,Eraser,PASS
+Ferrule,64,34,1,1,1,0,0,0,position+sharp_face,Ferrule,PASS
+Ferrule.001,64,34,1,1,1,0,0,0,position+sharp_face,Ferrule.001,PASS
+Ferrule.002,64,34,1,1,1,0,0,0,position+sharp_face,Ferrule.002,PASS
+Ferrule.003,64,34,1,1,1,0,0,0,position+sharp_face,Ferrule.003,PASS
+Ferrule.004,64,34,1,1,1,0,0,0,position+sharp_face,Ferrule.004,PASS
+Ferrule.005,64,34,1,1,1,0,0,0,position+sharp_face,Ferrule.005,PASS
+Ferrule.006,64,34,1,1,1,0,0,0,position+sharp_face,Ferrule.006,PASS
+Ferrule.007,64,34,1,1,1,0,0,0,position+sharp_face,Ferrule.007,PASS
+Ferrule.008,64,34,1,1,1,0,0,0,position+sharp_face,Ferrule.008,PASS
+Field guide,8,6,1,1,1,0,0,0,position+sharp_face,Field guide,PASS
+Field guide.001,8,6,1,1,1,0,0,0,position+sharp_face,Field guide.001,PASS
+Field guide.002,8,6,1,1,1,0,0,0,position+sharp_face,Field guide.002,PASS
+Field guide.003,8,6,1,1,1,0,0,0,position+sharp_face,Field guide.003,PASS
+Field guide.004,8,6,1,1,1,0,0,0,position+sharp_face,Field guide.004,PASS
+Filament | houseboat,32,18,1,1,1,0,0,0,position+sharp_face,Filament | houseboat,PASS
+Filament | speedboat,32,18,1,1,1,0,0,0,position+sharp_face,Filament | speedboat,PASS
+Fitted planks,8,6,1,1,1,0,0,0,position+sharp_face,Fitted planks,PASS
+Fitted planks.001,8,6,1,1,1,0,0,0,position+sharp_face,Fitted planks.001,PASS
+Fitted planks.002,8,6,1,1,1,0,0,0,position+sharp_face,Fitted planks.002,PASS
+Fitted planks.003,8,6,1,1,1,0,0,0,position+sharp_face,Fitted planks.003,PASS
+Fitted planks.004,8,6,1,1,1,0,0,0,position+sharp_face,Fitted planks.004,PASS
+Fleet | Cutter,279,207,1,1,1,0,0,0,position+material_index+sharp_face,Fleet | Cutter,PASS
+Fleet | Houseboat.001,235,188,1,1,1,0,0,0,position+material_index+sharp_face,Fleet | Houseboat,PASS
+Fleet | Houseboat.002,235,188,1,1,1,0,0,0,position+material_index+sharp_face,Fleet | Houseboat.001,PASS
+Fleet | Speedboat.001,127,109,1,1,1,0,0,0,position+material_index+sharp_face,Fleet | Speedboat,PASS
+Foot ring,64,34,1,1,1,0,0,0,position+sharp_face,Foot ring,PASS
+Foot ring.001,64,34,1,1,1,0,0,0,position+sharp_face,Foot ring.001,PASS
+Foot ring.002,64,34,1,1,1,0,0,0,position+sharp_face,Foot ring.002,PASS
+Garden light,8,6,1,1,1,0,0,0,position+sharp_face,Garden light,PASS
+Garden · sunlit canopy,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy,PASS
+Garden · sunlit canopy.001,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.001,PASS
+Garden · sunlit canopy.002,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.002,PASS
+Garden · sunlit canopy.003,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.003,PASS
+Garden · sunlit canopy.004,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.004,PASS
+Garden · sunlit canopy.005,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.005,PASS
+Garden · sunlit canopy.006,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.006,PASS
+Garden · sunlit canopy.007,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.007,PASS
+Garden · sunlit canopy.008,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.008,PASS
+Garden · sunlit canopy.009,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.009,PASS
+Garden · sunlit canopy.010,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.010,PASS
+Garden · sunlit canopy.011,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.011,PASS
+Garden · sunlit canopy.012,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.012,PASS
+Garden · sunlit canopy.013,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.013,PASS
+Garden · sunlit canopy.014,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.014,PASS
+Garden · sunlit canopy.015,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.015,PASS
+Garden · sunlit canopy.016,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.016,PASS
+Garden · sunlit canopy.017,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.017,PASS
+Garden · sunlit canopy.018,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.018,PASS
+Garden · sunlit canopy.019,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.019,PASS
+Garden · sunlit canopy.020,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.020,PASS
+Garden · sunlit canopy.021,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.021,PASS
+Garden · sunlit canopy.022,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.022,PASS
+Garden · sunlit canopy.023,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.023,PASS
+Garden · sunlit canopy.024,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.024,PASS
+Garden · sunlit canopy.025,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.025,PASS
+Garden · sunlit canopy.026,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.026,PASS
+Garden · sunlit canopy.027,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.027,PASS
+Garden · sunlit canopy.028,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.028,PASS
+Garden · sunlit canopy.029,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.029,PASS
+Garden · sunlit canopy.030,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.030,PASS
+Garden · sunlit canopy.031,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.031,PASS
+Garden · sunlit canopy.032,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.032,PASS
+Garden · sunlit canopy.033,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.033,PASS
+Garden · sunlit canopy.034,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.034,PASS
+Garden · sunlit canopy.035,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.035,PASS
+Garden · sunlit canopy.036,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.036,PASS
+Garden · sunlit canopy.037,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.037,PASS
+Garden · sunlit canopy.038,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.038,PASS
+Garden · sunlit canopy.039,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.039,PASS
+Garden · sunlit canopy.040,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.040,PASS
+Garden · sunlit canopy.041,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.041,PASS
+Garden · sunlit canopy.042,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.042,PASS
+Garden · sunlit canopy.043,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.043,PASS
+Garden · sunlit canopy.044,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.044,PASS
+Garden · sunlit canopy.045,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.045,PASS
+Garden · sunlit canopy.046,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.046,PASS
+Garden · sunlit canopy.047,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.047,PASS
+Garden · sunlit canopy.048,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.048,PASS
+Garden · sunlit canopy.049,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.049,PASS
+Garden · sunlit canopy.050,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.050,PASS
+Garden · sunlit canopy.051,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.051,PASS
+Garden · sunlit canopy.052,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.052,PASS
+Garden · sunlit canopy.053,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.053,PASS
+Garden · sunlit canopy.054,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.054,PASS
+Garden · sunlit canopy.055,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.055,PASS
+Garden · sunlit canopy.056,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.056,PASS
+Garden · sunlit canopy.057,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.057,PASS
+Garden · sunlit canopy.058,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.058,PASS
+Garden · sunlit canopy.059,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.059,PASS
+Garden · sunlit canopy.060,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.060,PASS
+Garden · sunlit canopy.061,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.061,PASS
+Garden · sunlit canopy.062,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.062,PASS
+Garden · sunlit canopy.063,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.063,PASS
+Garden · sunlit canopy.064,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.064,PASS
+Garden · sunlit canopy.065,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.065,PASS
+Garden · sunlit canopy.066,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.066,PASS
+Garden · sunlit canopy.067,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.067,PASS
+Garden · sunlit canopy.068,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.068,PASS
+Garden · sunlit canopy.069,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.069,PASS
+Garden · sunlit canopy.070,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.070,PASS
+Garden · sunlit canopy.071,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.071,PASS
+Garden · sunlit canopy.072,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.072,PASS
+Garden · sunlit canopy.073,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.073,PASS
+Garden · sunlit canopy.074,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.074,PASS
+Garden · sunlit canopy.075,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.075,PASS
+Garden · sunlit canopy.076,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.076,PASS
+Garden · sunlit canopy.077,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.077,PASS
+Garden · sunlit canopy.078,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.078,PASS
+Garden · sunlit canopy.079,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.079,PASS
+Garden · sunlit canopy.080,20,1,1,1,1,0,1,0,position+sharp_face,Garden · sunlit canopy.080,PASS
+Glaze | houseboat,56,30,1,1,1,0,0,0,position+sharp_face,Glaze | houseboat,PASS
+Glaze | speedboat,56,30,1,1,1,0,0,0,position+sharp_face,Glaze | speedboat,PASS
+Glazed belly,360,336,1,1,1,0,0,0,position+sharp_face,Glazed belly,PASS
+Glazed foot,64,34,1,1,1,0,0,0,position+sharp_face,Glazed foot,PASS
+Glazed lip,64,34,1,1,1,0,0,0,position+sharp_face,Glazed lip,PASS
+Glazed lip.001,64,34,1,1,1,0,0,0,position+sharp_face,Glazed lip.001,PASS
+Glazed lip.002,64,34,1,1,1,0,0,0,position+sharp_face,Glazed lip.002,PASS
+Glint,360,336,1,1,0,0,0,0,position+sharp_face,Glint,PASS
+Handle,32,18,1,1,1,0,0,0,position+sharp_face,Handle,PASS
+Handle.001,32,18,1,1,1,0,0,0,position+sharp_face,Handle.001,PASS
+Handle.002,32,18,1,1,1,0,0,0,position+sharp_face,Handle.002,PASS
+Handle.003,32,18,1,1,1,0,0,0,position+sharp_face,Handle.003,PASS
+Handle.004,32,18,1,1,1,0,0,0,position+sharp_face,Handle.004,PASS
+Handle.005,32,18,1,1,1,0,0,0,position+sharp_face,Handle.005,PASS
+Handle.006,32,18,1,1,1,0,0,0,position+sharp_face,Handle.006,PASS
+Handle.007,32,18,1,1,1,0,0,0,position+sharp_face,Handle.007,PASS
+Handle.008,32,18,1,1,1,0,0,0,position+sharp_face,Handle.008,PASS
+Hanging ivy,7,6,1,1,1,0,0,0,position+material_index+sharp_face,Hanging ivy,PASS
+Hanging ivy.001,7,6,1,1,1,0,0,0,position+material_index+sharp_face,Hanging ivy.001,PASS
+Hanging ivy.002,7,6,1,1,1,0,0,0,position+material_index+sharp_face,Hanging ivy.002,PASS
+Hanging ivy.003,7,6,1,1,1,0,0,0,position+material_index+sharp_face,Hanging ivy.003,PASS
+Hanging ivy.004,7,6,1,1,1,0,0,0,position+material_index+sharp_face,Hanging ivy.004,PASS
+Hanging ivy.005,7,6,1,1,1,0,0,0,position+material_index+sharp_face,Hanging ivy.005,PASS
+Hanging ivy.006,7,6,1,1,1,0,0,0,position+material_index+sharp_face,Hanging ivy.006,PASS
+Hanging ivy.007,7,6,1,1,1,0,0,0,position+material_index+sharp_face,Hanging ivy.007,PASS
+Hanging ivy.008,7,6,1,1,1,0,0,0,position+material_index+sharp_face,Hanging ivy.008,PASS
+Hanging ivy.009,7,6,1,1,1,0,0,0,position+material_index+sharp_face,Hanging ivy.009,PASS
+Hanging ivy.010,7,6,1,1,1,0,0,0,position+material_index+sharp_face,Hanging ivy.010,PASS
+Hanging ivy.011,7,6,1,1,1,0,0,0,position+material_index+sharp_face,Hanging ivy.011,PASS
+Hanging ivy.012,7,6,1,1,1,0,0,0,position+material_index+sharp_face,Hanging ivy.012,PASS
+Hanging ivy.013,7,6,1,1,1,0,0,0,position+material_index+sharp_face,Hanging ivy.013,PASS
+Hanging ivy.014,7,6,1,1,1,0,0,0,position+material_index+sharp_face,Hanging ivy.014,PASS
+Hanging ivy.015,7,6,1,1,1,0,0,0,position+material_index+sharp_face,Hanging ivy.015,PASS
+Hanging ivy.016,7,6,1,1,1,0,0,0,position+material_index+sharp_face,Hanging ivy.016,PASS
+Hanging ivy.017,7,6,1,1,1,0,0,0,position+material_index+sharp_face,Hanging ivy.017,PASS
+Hanging ivy.018,7,6,1,1,1,0,0,0,position+material_index+sharp_face,Hanging ivy.018,PASS
+Hanging ivy.019,7,6,1,1,1,0,0,0,position+material_index+sharp_face,Hanging ivy.019,PASS
+Hanging ivy.020,7,6,1,1,1,0,0,0,position+material_index+sharp_face,Hanging ivy.020,PASS
+Hanging ivy.021,7,6,1,1,1,0,0,0,position+material_index+sharp_face,Hanging ivy.021,PASS
+Hanging ivy.022,7,6,1,1,1,0,0,0,position+material_index+sharp_face,Hanging ivy.022,PASS
+Hanging ivy.023,7,6,1,1,1,0,0,0,position+material_index+sharp_face,Hanging ivy.023,PASS
+History division,8,6,1,1,1,0,0,0,position+sharp_face,History division,PASS
+History division.001,8,6,1,1,1,0,0,0,position+sharp_face,History division.001,PASS
+History division.002,8,6,1,1,1,0,0,0,position+sharp_face,History division.002,PASS
+History division.003,8,6,1,1,1,0,0,0,position+sharp_face,History division.003,PASS
+History division.004,8,6,1,1,1,0,0,0,position+sharp_face,History division.004,PASS
+History division.005,8,6,1,1,1,0,0,0,position+sharp_face,History division.005,PASS
+History division.006,8,6,1,1,1,0,0,0,position+sharp_face,History division.006,PASS
+History division.007,8,6,1,1,1,0,0,0,position+sharp_face,History division.007,PASS
+History division.008,8,6,1,1,1,0,0,0,position+sharp_face,History division.008,PASS
+History division.009,8,6,1,1,1,0,0,0,position+sharp_face,History division.009,PASS
+History | Arrow cone,66,64,1,1,1,0,0,0,position+sharp_face,History | Arrow,PASS
+History | Depth cue,32,18,1,1,1,0,0,0,position+sharp_face,History | Depth cue,PASS
+History | Depth cue.001,32,18,1,1,1,0,0,0,position+sharp_face,History | Depth cue.001,PASS
+History | Depth cue.002,32,18,1,1,1,0,0,0,position+sharp_face,History | Depth cue.002,PASS
+History | Depth notch,32,18,1,1,1,0,0,0,position+sharp_face,History | Depth notch,PASS
+History | Depth notch.001,32,18,1,1,1,0,0,0,position+sharp_face,History | Depth notch.001,PASS
+History | Depth notch.002,32,18,1,1,1,0,0,0,position+sharp_face,History | Depth notch.002,PASS
+History | Rail,32,18,1,1,1,0,0,0,position+sharp_face,History | Rail,PASS
+Home | Lamp,8,6,1,1,1,0,0,0,position+sharp_face,Home | Lamp,PASS
+Home | Lamp.001,8,6,1,1,1,0,0,0,position+sharp_face,Home | Lamp.001,PASS
+Home | Lamp.002,8,6,1,1,1,0,0,0,position+sharp_face,Home | Lamp.002,PASS
+Home | Lamp.003,8,6,1,1,1,0,0,0,position+sharp_face,Home | Lamp.003,PASS
+Home | Reflector,8,6,1,1,1,0,0,0,position+sharp_face,Home | Reflector,PASS
+Home | Reflector.001,8,6,1,1,1,0,0,0,position+sharp_face,Home | Reflector.001,PASS
+Home | Reflector.002,8,6,1,1,1,0,0,0,position+sharp_face,Home | Reflector.002,PASS
+Home | Reflector.003,8,6,1,1,1,0,0,0,position+sharp_face,Home | Reflector.003,PASS
+Indicator | SPEED.001,32,18,1,1,1,0,0,0,position+sharp_face,Indicator | FOURTH,PASS
+Indicator | HISTORY,32,18,1,1,1,0,0,0,position+sharp_face,Indicator | HISTORY,PASS
+Indicator | SIZE,32,18,1,1,1,0,0,0,position+sharp_face,Indicator | SIZE,PASS
+Indicator | SPEED,32,18,1,1,1,0,0,0,position+sharp_face,Indicator | SPEED,PASS
+Ink dish,64,34,1,1,1,0,0,0,position+sharp_face,Ink dish,PASS
+Ink dish | inside,64,34,1,1,1,0,0,0,position+sharp_face,Ink dish | inside,PASS
+Interior,64,34,1,1,1,0,0,0,position+sharp_face,Interior,PASS
+Key | ',112,86,1,1,1,0,0,0,position+sharp_face,Key | ',PASS
+"Key | ,",112,86,1,1,1,0,0,0,position+sharp_face,"Key | ,",PASS
+Key | -,112,86,1,1,1,0,0,0,position+sharp_face,Key | -,PASS
+Key | .,112,86,1,1,1,0,0,0,position+sharp_face,Key | .,PASS
+Key | /,112,86,1,1,1,0,0,0,position+sharp_face,Key | /,PASS
+Key | 0,112,86,1,1,1,0,0,0,position+sharp_face,Key | 0,PASS
+Key | 1,112,86,1,1,1,0,0,0,position+sharp_face,Key | 1,PASS
+Key | 2,112,86,1,1,1,0,0,0,position+sharp_face,Key | 2,PASS
+Key | 3,112,86,1,1,1,0,0,0,position+sharp_face,Key | 3,PASS
+Key | 4,112,86,1,1,1,0,0,0,position+sharp_face,Key | 4,PASS
+Key | 5,112,86,1,1,1,0,0,0,position+sharp_face,Key | 5,PASS
+Key | 6,112,86,1,1,1,0,0,0,position+sharp_face,Key | 6,PASS
+Key | 7,112,86,1,1,1,0,0,0,position+sharp_face,Key | 7,PASS
+Key | 8,112,86,1,1,1,0,0,0,position+sharp_face,Key | 8,PASS
+Key | 9,112,86,1,1,1,0,0,0,position+sharp_face,Key | 9,PASS
+Key | ;,112,86,1,1,1,0,0,0,position+sharp_face,Key | ;,PASS
+Key | =,112,86,1,1,1,0,0,0,position+sharp_face,Key | =,PASS
+Key | [,112,86,1,1,1,0,0,0,position+sharp_face,Key | [,PASS
+Key | ],112,86,1,1,1,0,0,0,position+sharp_face,Key | ],PASS
+Key | A,112,86,1,1,1,0,0,0,position+sharp_face,Key | A,PASS
+Key | Alt,112,86,1,1,1,0,0,0,position+sharp_face,Key | Alt,PASS
+Key | Alt.001,112,86,1,1,1,0,0,0,position+sharp_face,Key | Alt.001,PASS
+Key | B,112,86,1,1,1,0,0,0,position+sharp_face,Key | B,PASS
+Key | Back,112,86,1,1,1,0,0,0,position+sharp_face,Key | Back,PASS
+Key | C,112,86,1,1,1,0,0,0,position+sharp_face,Key | C,PASS
+Key | Ctrl,112,86,1,1,1,0,0,0,position+sharp_face,Key | Ctrl,PASS
+Key | Ctrl.001,112,86,1,1,1,0,0,0,position+sharp_face,Key | Ctrl.001,PASS
+Key | D,112,86,1,1,1,0,0,0,position+sharp_face,Key | D,PASS
+Key | Del,112,86,1,1,1,0,0,0,position+sharp_face,Key | Del,PASS
+Key | E,112,86,1,1,1,0,0,0,position+sharp_face,Key | E,PASS
+Key | Enter,112,86,1,1,1,0,0,0,position+sharp_face,Key | Enter,PASS
+Key | ESC,112,86,1,1,1,0,0,0,position+sharp_face,Key | ESC,PASS
+Key | F,112,86,1,1,1,0,0,0,position+sharp_face,Key | F,PASS
+Key | Fn,112,86,1,1,1,0,0,0,position+sharp_face,Key | Fn,PASS
+Key | G,112,86,1,1,1,0,0,0,position+sharp_face,Key | G,PASS
+Key | H,112,86,1,1,1,0,0,0,position+sharp_face,Key | H,PASS
+Key | I,112,86,1,1,1,0,0,0,position+sharp_face,Key | I,PASS
+Key | J,112,86,1,1,1,0,0,0,position+sharp_face,Key | J,PASS
+Key | K,112,86,1,1,1,0,0,0,position+sharp_face,Key | K,PASS
+Key | L,112,86,1,1,1,0,0,0,position+sharp_face,Key | L,PASS
+Key | Lock,112,86,1,1,1,0,0,0,position+sharp_face,Key | Lock,PASS
+Key | M,112,86,1,1,1,0,0,0,position+sharp_face,Key | M,PASS
+Key | N,112,86,1,1,1,0,0,0,position+sharp_face,Key | N,PASS
+Key | O,112,86,1,1,1,0,0,0,position+sharp_face,Key | O,PASS
+Key | P,112,86,1,1,1,0,0,0,position+sharp_face,Key | P,PASS
+Key | Q,112,86,1,1,1,0,0,0,position+sharp_face,Key | Q,PASS
+Key | R,112,86,1,1,1,0,0,0,position+sharp_face,Key | R,PASS
+Key | S,112,86,1,1,1,0,0,0,position+sharp_face,Key | S,PASS
+Key | Shift,112,86,1,1,1,0,0,0,position+sharp_face,Key | Shift,PASS
+Key | Shift.001,112,86,1,1,1,0,0,0,position+sharp_face,Key | Shift.001,PASS
+Key | Space,112,86,1,1,1,0,0,0,position+sharp_face,Key | Space,PASS
+Key | T,112,86,1,1,1,0,0,0,position+sharp_face,Key | T,PASS
+Key | Tab,112,86,1,1,1,0,0,0,position+sharp_face,Key | Tab,PASS
+Key | U,112,86,1,1,1,0,0,0,position+sharp_face,Key | U,PASS
+Key | V,112,86,1,1,1,0,0,0,position+sharp_face,Key | V,PASS
+Key | W,112,86,1,1,1,0,0,0,position+sharp_face,Key | W,PASS
+Key | X,112,86,1,1,1,0,0,0,position+sharp_face,Key | X,PASS
+Key | Y,112,86,1,1,1,0,0,0,position+sharp_face,Key | Y,PASS
+Key | Z,112,86,1,1,1,0,0,0,position+sharp_face,Key | Z,PASS
+Keyboard | num lock,8,6,1,1,1,0,0,0,position+sharp_face,Keyboard | num lock,PASS
+Keyboard | outer casing,112,86,1,1,1,0,0,0,position+sharp_face,Keyboard | outer casing,PASS
+Keyboard | status,8,6,1,1,1,0,0,0,position+sharp_face,Keyboard | status,PASS
+Keyboard | switch well,112,86,1,1,1,0,0,0,position+sharp_face,Keyboard | switch well,PASS
+Keypad | +,112,86,1,1,1,0,0,0,position+sharp_face,Keypad | +,PASS
+Keypad | .,112,86,1,1,1,0,0,0,position+sharp_face,Keypad | .,PASS
+Keypad | 0,112,86,1,1,1,0,0,0,position+sharp_face,Keypad | 0,PASS
+Keypad | 1,112,86,1,1,1,0,0,0,position+sharp_face,Keypad | 1,PASS
+Keypad | 2,112,86,1,1,1,0,0,0,position+sharp_face,Keypad | 2,PASS
+Keypad | 3,112,86,1,1,1,0,0,0,position+sharp_face,Keypad | 3,PASS
+Keypad | 4,112,86,1,1,1,0,0,0,position+sharp_face,Keypad | 4,PASS
+Keypad | 5,112,86,1,1,1,0,0,0,position+sharp_face,Keypad | 5,PASS
+Keypad | 6,112,86,1,1,1,0,0,0,position+sharp_face,Keypad | 6,PASS
+Keypad | 7,112,86,1,1,1,0,0,0,position+sharp_face,Keypad | 7,PASS
+Keypad | 8,112,86,1,1,1,0,0,0,position+sharp_face,Keypad | 8,PASS
+Keypad | 9,112,86,1,1,1,0,0,0,position+sharp_face,Keypad | 9,PASS
+Lamp | fitting,64,34,1,1,0,0,0,0,position+sharp_face,Lamp | fitting,PASS
+Lamp | fitting.001,64,34,1,1,0,0,0,0,position+sharp_face,Lamp | fitting.001,PASS
+Lamp | fitting.002,64,34,1,1,0,0,0,0,position+sharp_face,Lamp | fitting.002,PASS
+Lamp | fitting.003,64,34,1,1,0,0,0,0,position+sharp_face,Lamp | fitting.003,PASS
+Lamp | fitting.004,64,34,1,1,0,0,0,0,position+sharp_face,Lamp | fitting.004,PASS
+Lamp | opal glass,360,336,1,1,0,0,0,0,position+sharp_face,Lamp | opal glass,PASS
+Lamp | spiral,64,34,1,1,0,0,0,0,position+sharp_face,Lamp | spiral,PASS
+Lamp | spiral.001,64,34,1,1,0,0,0,0,position+sharp_face,Lamp | spiral.001,PASS
+Lamp | spiral.002,64,34,1,1,0,0,0,0,position+sharp_face,Lamp | spiral.002,PASS
+Lamp | spiral.003,64,34,1,1,0,0,0,0,position+sharp_face,Lamp | spiral.003,PASS
+Lead,24,14,1,1,0,0,0,0,position+sharp_face,Lead,PASS
+Leader thread | houseboat,32,18,1,1,1,0,0,0,position+sharp_face,Leader thread | houseboat,PASS
+Leaf,27,16,1,1,1,0,0,0,position+sharp_face,Leaf,PASS
+Leaf.001,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.001,PASS
+Leaf.002,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.002,PASS
+Leaf.003,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.003,PASS
+Leaf.004,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.004,PASS
+Leaf.005,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.005,PASS
+Leaf.006,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.006,PASS
+Leaf.007,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.007,PASS
+Leaf.008,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.008,PASS
+Leaf.009,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.009,PASS
+Leaf.010,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.010,PASS
+Leaf.011,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.011,PASS
+Leaf.012,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.012,PASS
+Leaf.013,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.013,PASS
+Leaf.014,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.014,PASS
+Leaf.015,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.015,PASS
+Leaf.016,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.016,PASS
+Leaf.017,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.017,PASS
+Leaf.018,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.018,PASS
+Leaf.019,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.019,PASS
+Leaf.020,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.020,PASS
+Leaf.021,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.021,PASS
+Leaf.022,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.022,PASS
+Leaf.023,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.023,PASS
+Leaf.024,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.024,PASS
+Leaf.025,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.025,PASS
+Leaf.026,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.026,PASS
+Leaf.027,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.027,PASS
+Leaf.028,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.028,PASS
+Leaf.029,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.029,PASS
+Leaf.030,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.030,PASS
+Leaf.031,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.031,PASS
+Leaf.032,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.032,PASS
+Leaf.033,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.033,PASS
+Leaf.034,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.034,PASS
+Leaf.035,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.035,PASS
+Leaf.036,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.036,PASS
+Leaf.037,27,16,1,1,1,0,0,0,position+sharp_face,Leaf.037,PASS
+Macro key | F01,112,86,1,1,1,0,0,0,position+sharp_face,Macro key | F01,PASS
+Macro key | F02,112,86,1,1,1,0,0,0,position+sharp_face,Macro key | F02,PASS
+Macro key | F03,112,86,1,1,1,0,0,0,position+sharp_face,Macro key | F03,PASS
+Macro key | F04,112,86,1,1,1,0,0,0,position+sharp_face,Macro key | F04,PASS
+Macro key | F05,112,86,1,1,1,0,0,0,position+sharp_face,Macro key | F05,PASS
+Macro key | F06,112,86,1,1,1,0,0,0,position+sharp_face,Macro key | F06,PASS
+Macro key | F07,112,86,1,1,1,0,0,0,position+sharp_face,Macro key | F07,PASS
+Macro key | F08,112,86,1,1,1,0,0,0,position+sharp_face,Macro key | F08,PASS
+Macro key | F09,112,86,1,1,1,0,0,0,position+sharp_face,Macro key | F09,PASS
+Macro key | F10,112,86,1,1,1,0,0,0,position+sharp_face,Macro key | F10,PASS
+Major axis,8,6,1,1,1,0,0,0,position+sharp_face,Major axis,PASS
+Major axis.001,8,6,1,1,1,0,0,0,position+sharp_face,Major axis.001,PASS
+Materials cabinet,8,6,1,1,1,0,0,0,position+sharp_face,Materials cabinet,PASS
+Models | base,8,6,1,1,0,0,0,0,position+sharp_face,Models | base,PASS
+Models | base.001,8,6,1,1,0,0,0,0,position+sharp_face,Models | base.001,PASS
+Models | body,8,6,1,1,0,0,0,0,position+sharp_face,Models | body,PASS
+Models | brass pin,32,18,1,1,0,0,0,0,position+sharp_face,Models | brass pin,PASS
+Models | brass pin.001,32,18,1,1,0,0,0,0,position+sharp_face,Models | brass pin.001,PASS
+Models | fine keyline,8,6,1,1,0,0,0,0,position+sharp_face,Models | fine keyline,PASS
+Models | inset,8,6,1,1,0,0,0,0,position+sharp_face,Models | inset,PASS
+Mortise | endcap,64,34,1,1,1,0,0,0,position+sharp_face,Mortise | endcap,PASS
+Mortise | endcap.001,64,34,1,1,1,0,0,0,position+sharp_face,Mortise | endcap.001,PASS
+Mortise | endcap.002,64,34,1,1,1,0,0,0,position+sharp_face,Mortise | endcap.002,PASS
+Mortise | endcap.003,64,34,1,1,1,0,0,0,position+sharp_face,Mortise | endcap.003,PASS
+Mortise | plug,32,18,1,1,1,0,0,0,position+sharp_face,Mortise | plug,PASS
+Mortise | plug.001,32,18,1,1,1,0,0,0,position+sharp_face,Mortise | plug.001,PASS
+Mortise | plug.002,32,18,1,1,1,0,0,0,position+sharp_face,Mortise | plug.002,PASS
+Mortise | plug.003,32,18,1,1,1,0,0,0,position+sharp_face,Mortise | plug.003,PASS
+Oiled floorboard,8,6,1,1,1,0,0,0,position+sharp_face,Oiled floorboard,PASS
+Oiled floorboard.001,8,6,1,1,1,0,0,0,position+sharp_face,Oiled floorboard.001,PASS
+Oiled floorboard.002,8,6,1,1,1,0,0,0,position+sharp_face,Oiled floorboard.002,PASS
+Oiled floorboard.003,8,6,1,1,1,0,0,0,position+sharp_face,Oiled floorboard.003,PASS
+Oiled floorboard.004,8,6,1,1,1,0,0,0,position+sharp_face,Oiled floorboard.004,PASS
+Oiled floorboard.005,8,6,1,1,1,0,0,0,position+sharp_face,Oiled floorboard.005,PASS
+Oiled floorboard.006,8,6,1,1,1,0,0,0,position+sharp_face,Oiled floorboard.006,PASS
+Oiled floorboard.007,8,6,1,1,1,0,0,0,position+sharp_face,Oiled floorboard.007,PASS
+Oiled floorboard.008,8,6,1,1,1,0,0,0,position+sharp_face,Oiled floorboard.008,PASS
+Oiled floorboard.009,8,6,1,1,1,0,0,0,position+sharp_face,Oiled floorboard.009,PASS
+Oiled floorboard.010,8,6,1,1,1,0,0,0,position+sharp_face,Oiled floorboard.010,PASS
+Oiled floorboard.011,8,6,1,1,1,0,0,0,position+sharp_face,Oiled floorboard.011,PASS
+Oiled floorboard.012,8,6,1,1,1,0,0,0,position+sharp_face,Oiled floorboard.012,PASS
+Oiled floorboard.013,8,6,1,1,1,0,0,0,position+sharp_face,Oiled floorboard.013,PASS
+Oiled floorboard.014,8,6,1,1,1,0,0,0,position+sharp_face,Oiled floorboard.014,PASS
+Oiled floorboard.015,8,6,1,1,1,0,0,0,position+sharp_face,Oiled floorboard.015,PASS
+Oiled floorboard.016,8,6,1,1,1,0,0,0,position+sharp_face,Oiled floorboard.016,PASS
+Oiled floorboard.017,8,6,1,1,1,0,0,0,position+sharp_face,Oiled floorboard.017,PASS
+Oiled floorboard.018,8,6,1,1,1,0,0,0,position+sharp_face,Oiled floorboard.018,PASS
+Oiled floorboard.019,8,6,1,1,1,0,0,0,position+sharp_face,Oiled floorboard.019,PASS
+Painted wall,8,6,1,1,1,0,0,0,position+sharp_face,Painted wall,PASS
+Panel bead,8,6,1,1,1,0,0,0,position+sharp_face,Panel bead,PASS
+Panel bead.001,8,6,1,1,1,0,0,0,position+sharp_face,Panel bead.001,PASS
+Panel rail,8,6,1,1,1,0,0,0,position+sharp_face,Panel rail,PASS
+Panel rail.001,8,6,1,1,1,0,0,0,position+sharp_face,Panel rail.001,PASS
+Paper,8,6,1,1,0,0,0,0,position+sharp_face,Paper,PASS
+Paper | margin,8,6,1,1,0,0,0,0,position+sharp_face,Paper | margin,PASS
+Photo | Full frame,4,1,1,1,1,0,1,0,position+sharp_face+UVMap,Photo | Full frame,PASS
+Photo | paper,56,30,1,1,1,0,0,0,position+sharp_face,Photo | paper,PASS
+Photo | rim,56,30,1,1,1,0,0,0,position+sharp_face,Photo | rim,PASS
+Porcelain lid,200,180,1,1,1,0,0,0,position+material_index+sharp_face,Porcelain lid,PASS
+Porcelain lid.001,200,180,1,1,1,0,0,0,position+material_index+sharp_face,Porcelain lid.001,PASS
+Porcelain lid.002,200,180,1,1,1,0,0,0,position+material_index+sharp_face,Porcelain lid.002,PASS
+Porcelain lid.003,200,180,1,1,1,0,0,0,position+material_index+sharp_face,Porcelain lid.003,PASS
+Porcelain lid.004,200,180,1,1,1,0,0,0,position+material_index+sharp_face,Porcelain lid.004,PASS
+Porcelain lid.005,200,180,1,1,1,0,0,0,position+material_index+sharp_face,Porcelain lid.005,PASS
+Porcelain lid.006,200,180,1,1,1,0,0,0,position+material_index+sharp_face,Porcelain lid.006,PASS
+Porcelain lid.007,200,180,1,1,1,0,0,0,position+material_index+sharp_face,Porcelain lid.007,PASS
+Porcelain lid.008,200,180,1,1,1,0,0,0,position+material_index+sharp_face,Porcelain lid.008,PASS
+Porcelain lid.009,200,180,1,1,1,0,0,0,position+material_index+sharp_face,Porcelain lid.009,PASS
+Porcelain pin.092,32,18,1,1,1,0,0,0,position+sharp_face,Porcelain pin,PASS
+Porcelain pin.093,32,18,1,1,1,0,0,0,position+sharp_face,Porcelain pin.001,PASS
+Porcelain pin.094,32,18,1,1,1,0,0,0,position+sharp_face,Porcelain pin.002,PASS
+Porcelain pin.032,64,34,1,1,1,0,0,0,position+sharp_face,Porcelain pin.032,PASS
+Porcelain pin.033,32,18,1,1,1,0,0,0,position+sharp_face,Porcelain pin.033,PASS
+Porcelain pin.059,64,34,1,1,1,0,0,0,position+sharp_face,Porcelain pin.059,PASS
+Porcelain pin.060,32,18,1,1,1,0,0,0,position+sharp_face,Porcelain pin.060,PASS
+Porcelain pin.061,32,18,1,1,1,0,0,0,position+sharp_face,Porcelain pin.061,PASS
+Porcelain pin.068,32,18,1,1,1,0,0,0,position+sharp_face,Porcelain pin.068,PASS
+Porcelain pin.069,32,18,1,1,1,0,0,0,position+sharp_face,Porcelain pin.069,PASS
+Porcelain pin.070,32,18,1,1,1,0,0,0,position+sharp_face,Porcelain pin.070,PASS
+Porcelain pin.071,32,18,1,1,1,0,0,0,position+sharp_face,Porcelain pin.071,PASS
+Porcelain pin.072,32,18,1,1,1,0,0,0,position+sharp_face,Porcelain pin.072,PASS
+Porcelain pin.073,32,18,1,1,1,0,0,0,position+sharp_face,Porcelain pin.073,PASS
+Porcelain pin.074,32,18,1,1,1,0,0,0,position+sharp_face,Porcelain pin.074,PASS
+Porcelain pin.075,32,18,1,1,1,0,0,0,position+sharp_face,Porcelain pin.075,PASS
+Porcelain pin.076,32,18,1,1,1,0,0,0,position+sharp_face,Porcelain pin.076,PASS
+Porcelain pin.077,32,18,1,1,1,0,0,0,position+sharp_face,Porcelain pin.077,PASS
+Porcelain pin.078,32,18,1,1,1,0,0,0,position+sharp_face,Porcelain pin.078,PASS
+Porcelain pin.079,32,18,1,1,1,0,0,0,position+sharp_face,Porcelain pin.079,PASS
+Porcelain pin.080,32,18,1,1,1,0,0,0,position+sharp_face,Porcelain pin.080,PASS
+Porcelain pin.081,32,18,1,1,1,0,0,0,position+sharp_face,Porcelain pin.081,PASS
+Porcelain pin.082,32,18,1,1,1,0,0,0,position+sharp_face,Porcelain pin.082,PASS
+Porcelain pin.083,32,18,1,1,1,0,0,0,position+sharp_face,Porcelain pin.083,PASS
+Porcelain pin.084,32,18,1,1,1,0,0,0,position+sharp_face,Porcelain pin.084,PASS
+Porcelain pin.085,32,18,1,1,1,0,0,0,position+sharp_face,Porcelain pin.085,PASS
+Porcelain pin.086,32,18,1,1,1,0,0,0,position+sharp_face,Porcelain pin.086,PASS
+Porcelain pin.087,32,18,1,1,1,0,0,0,position+sharp_face,Porcelain pin.087,PASS
+Porcelain pin.088,32,18,1,1,1,0,0,0,position+sharp_face,Porcelain pin.088,PASS
+Porcelain pin.089,32,18,1,1,1,0,0,0,position+sharp_face,Porcelain pin.089,PASS
+Porcelain pin.090,32,18,1,1,1,0,0,0,position+sharp_face,Porcelain pin.090,PASS
+Porcelain pin.091,32,18,1,1,1,0,0,0,position+sharp_face,Porcelain pin.091,PASS
+Principal measure,32,18,1,1,1,0,0,0,position+sharp_face,Principal measure,PASS
+Principal measure.001,32,18,1,1,1,0,0,0,position+sharp_face,Principal measure.001,PASS
+Raised band,8,6,1,1,1,0,0,0,position+sharp_face,Raised band,PASS
+Raised band.001,8,6,1,1,1,0,0,0,position+sharp_face,Raised band.001,PASS
+Raised band.002,8,6,1,1,1,0,0,0,position+sharp_face,Raised band.002,PASS
+Raised band.003,8,6,1,1,1,0,0,0,position+sharp_face,Raised band.003,PASS
+Raised band.004,8,6,1,1,1,0,0,0,position+sharp_face,Raised band.004,PASS
+Raised band.005,8,6,1,1,1,0,0,0,position+sharp_face,Raised band.005,PASS
+Raised band.006,8,6,1,1,1,0,0,0,position+sharp_face,Raised band.006,PASS
+Raised band.007,8,6,1,1,1,0,0,0,position+sharp_face,Raised band.007,PASS
+Raised band.008,8,6,1,1,1,0,0,0,position+sharp_face,Raised band.008,PASS
+Raised band.009,8,6,1,1,1,0,0,0,position+sharp_face,Raised band.009,PASS
+Raised band.010,8,6,1,1,1,0,0,0,position+sharp_face,Raised band.010,PASS
+Raised band.011,8,6,1,1,1,0,0,0,position+sharp_face,Raised band.011,PASS
+Raised band.012,8,6,1,1,1,0,0,0,position+sharp_face,Raised band.012,PASS
+Raised band.013,8,6,1,1,1,0,0,0,position+sharp_face,Raised band.013,PASS
+Raised band.014,8,6,1,1,1,0,0,0,position+sharp_face,Raised band.014,PASS
+RECENT | enamel,56,30,1,1,1,0,0,0,position+sharp_face,RECENT | enamel,PASS
+Recess,8,6,1,1,1,0,0,0,position+sharp_face,Recess,PASS
+Recessed grip,8,6,1,1,1,0,0,0,position+sharp_face,Recessed grip,PASS
+Recessed grip.001,8,6,1,1,1,0,0,0,position+sharp_face,Recessed grip.001,PASS
+Recessed grip.002,8,6,1,1,1,0,0,0,position+sharp_face,Recessed grip.002,PASS
+Rim,64,34,1,1,1,0,0,0,position+sharp_face,Rim,PASS
+Rim | houseboat,56,30,1,1,1,0,0,0,position+sharp_face,Rim | houseboat,PASS
+Rim | slip,64,34,1,1,1,0,0,0,position+sharp_face,Rim | slip,PASS
+Rim | speedboat,56,30,1,1,1,0,0,0,position+sharp_face,Rim | speedboat,PASS
+Sable,360,336,1,1,1,0,0,0,position+sharp_face,Sable,PASS
+Sable.001,360,336,1,1,1,0,0,0,position+sharp_face,Sable.001,PASS
+Sable.002,360,336,1,1,1,0,0,0,position+sharp_face,Sable.002,PASS
+Sable.003,360,336,1,1,1,0,0,0,position+sharp_face,Sable.003,PASS
+Sable.004,360,336,1,1,1,0,0,0,position+sharp_face,Sable.004,PASS
+Sable.005,360,336,1,1,1,0,0,0,position+sharp_face,Sable.005,PASS
+Sable.006,360,336,1,1,1,0,0,0,position+sharp_face,Sable.006,PASS
+Sable.007,360,336,1,1,1,0,0,0,position+sharp_face,Sable.007,PASS
+Sable.008,360,336,1,1,1,0,0,0,position+sharp_face,Sable.008,PASS
+Sash,8,6,1,1,1,0,0,0,position+sharp_face,Sash,PASS
+Sash glint,8,6,1,1,1,0,0,0,position+sharp_face,Sash glint,PASS
+Sash glint.001,8,6,1,1,1,0,0,0,position+sharp_face,Sash glint.001,PASS
+Sash glint.002,8,6,1,1,1,0,0,0,position+sharp_face,Sash glint.002,PASS
+Sash glint.003,8,6,1,1,1,0,0,0,position+sharp_face,Sash glint.003,PASS
+Sash glint.004,8,6,1,1,1,0,0,0,position+sharp_face,Sash glint.004,PASS
+Sash glint.005,8,6,1,1,1,0,0,0,position+sharp_face,Sash glint.005,PASS
+Sash glint.006,8,6,1,1,1,0,0,0,position+sharp_face,Sash glint.006,PASS
+Sash.001,8,6,1,1,1,0,0,0,position+sharp_face,Sash.001,PASS
+Sash.002,8,6,1,1,1,0,0,0,position+sharp_face,Sash.002,PASS
+Sash.003,8,6,1,1,1,0,0,0,position+sharp_face,Sash.003,PASS
+Sash.004,8,6,1,1,1,0,0,0,position+sharp_face,Sash.004,PASS
+Sash.005,8,6,1,1,1,0,0,0,position+sharp_face,Sash.005,PASS
+Sash.006,8,6,1,1,1,0,0,0,position+sharp_face,Sash.006,PASS
+Scale notch,8,6,1,1,1,0,0,0,position+sharp_face,Scale notch,PASS
+Scale notch.001,8,6,1,1,1,0,0,0,position+sharp_face,Scale notch.001,PASS
+Scale notch.002,8,6,1,1,1,0,0,0,position+sharp_face,Scale notch.002,PASS
+Scale notch.003,8,6,1,1,1,0,0,0,position+sharp_face,Scale notch.003,PASS
+Scale notch.004,8,6,1,1,1,0,0,0,position+sharp_face,Scale notch.004,PASS
+Scale notch.005,8,6,1,1,1,0,0,0,position+sharp_face,Scale notch.005,PASS
+Scale notch.006,8,6,1,1,1,0,0,0,position+sharp_face,Scale notch.006,PASS
+Scale notch.007,8,6,1,1,1,0,0,0,position+sharp_face,Scale notch.007,PASS
+Seat detail,64,34,1,1,1,0,0,0,position+sharp_face,Seat detail,PASS
+Seat detail.001,64,34,1,1,1,0,0,0,position+sharp_face,Seat detail.001,PASS
+Seat insert,64,34,1,1,1,0,0,0,position+sharp_face,Seat insert,PASS
+Seat insert.001,64,34,1,1,1,0,0,0,position+sharp_face,Seat insert.001,PASS
+Shaft | canoe,32,18,1,1,1,0,0,0,position+sharp_face,Shaft | canoe,PASS
+Shaft | carrack,32,18,1,1,1,0,0,0,position+sharp_face,Shaft | carrack,PASS
+Shaft | coracle,32,18,1,1,1,0,0,0,position+sharp_face,Shaft | coracle,PASS
+Shaft | cutter,32,18,1,1,1,0,0,0,position+sharp_face,Shaft | cutter,PASS
+Shaft | galleon,32,18,1,1,1,0,0,0,position+sharp_face,Shaft | galleon,PASS
+Shaft | houseboat,32,18,1,1,1,0,0,0,position+sharp_face,Shaft | houseboat,PASS
+Shaft | hovercraft,32,18,1,1,1,0,0,0,position+sharp_face,Shaft | hovercraft,PASS
+Shaft | kayak,32,18,1,1,1,0,0,0,position+sharp_face,Shaft | kayak,PASS
+Shaft | longship,32,18,1,1,1,0,0,0,position+sharp_face,Shaft | longship,PASS
+Shaft | runabout,32,18,1,1,1,0,0,0,position+sharp_face,Shaft | runabout,PASS
+Shaft | speedboat,32,18,1,1,1,0,0,0,position+sharp_face,Shaft | speedboat,PASS
+Shaft | trireme,32,18,1,1,1,0,0,0,position+sharp_face,Shaft | trireme,PASS
+Shaft | yacht,32,18,1,1,1,0,0,0,position+sharp_face,Shaft | yacht,PASS
+Shelf lip,8,6,1,1,1,0,0,0,position+sharp_face,Shelf lip,PASS
+Shelf lip.001,8,6,1,1,1,0,0,0,position+sharp_face,Shelf lip.001,PASS
+Shelf lip.002,8,6,1,1,1,0,0,0,position+sharp_face,Shelf lip.002,PASS
+Shelf lip.003,8,6,1,1,1,0,0,0,position+sharp_face,Shelf lip.003,PASS
+Shutter blade.002,8,6,1,1,1,0,0,0,position+sharp_face,Shutter blade,PASS
+Shutter blade.003,8,6,1,1,1,0,0,0,position+sharp_face,Shutter blade.001,PASS
+Side wall,8,6,1,1,1,0,0,0,position+sharp_face,Side wall,PASS
+Side wall.001,8,6,1,1,1,0,0,0,position+sharp_face,Side wall.001,PASS
+Sill bead,8,6,1,1,1,0,0,0,position+sharp_face,Sill bead,PASS
+Size division,8,6,1,1,1,0,0,0,position+sharp_face,Size division,PASS
+Size division.001,8,6,1,1,1,0,0,0,position+sharp_face,Size division.001,PASS
+Size division.002,8,6,1,1,1,0,0,0,position+sharp_face,Size division.002,PASS
+Size division.003,8,6,1,1,1,0,0,0,position+sharp_face,Size division.003,PASS
+Size division.004,8,6,1,1,1,0,0,0,position+sharp_face,Size division.004,PASS
+Size division.005,8,6,1,1,1,0,0,0,position+sharp_face,Size division.005,PASS
+Size division.006,8,6,1,1,1,0,0,0,position+sharp_face,Size division.006,PASS
+Size division.007,8,6,1,1,1,0,0,0,position+sharp_face,Size division.007,PASS
+Size division.008,8,6,1,1,1,0,0,0,position+sharp_face,Size division.008,PASS
+Size division.009,8,6,1,1,1,0,0,0,position+sharp_face,Size division.009,PASS
+Size division.010,8,6,1,1,1,0,0,0,position+sharp_face,Size division.010,PASS
+Size division.011,8,6,1,1,1,0,0,0,position+sharp_face,Size division.011,PASS
+Size division.012,8,6,1,1,1,0,0,0,position+sharp_face,Size division.012,PASS
+Size division.013,8,6,1,1,1,0,0,0,position+sharp_face,Size division.013,PASS
+Size division.014,8,6,1,1,1,0,0,0,position+sharp_face,Size division.014,PASS
+Size division.015,8,6,1,1,1,0,0,0,position+sharp_face,Size division.015,PASS
+Size | Arrow cone,66,64,1,1,1,0,0,0,position+sharp_face,Size | Arrow,PASS
+SIZE | enamel,56,30,1,1,1,0,0,0,position+sharp_face,SIZE | enamel,PASS
+Size | Rail,32,18,1,1,1,0,0,0,position+sharp_face,Size | Rail,PASS
+Sketchbook,8,6,1,1,1,0,0,0,position+sharp_face,Sketchbook,PASS
+Sketchbook.001,8,6,1,1,1,0,0,0,position+sharp_face,Sketchbook.001,PASS
+Sketchbook.002,8,6,1,1,1,0,0,0,position+sharp_face,Sketchbook.002,PASS
+Sketchbook.003,8,6,1,1,1,0,0,0,position+sharp_face,Sketchbook.003,PASS
+Skirting,8,6,1,1,1,0,0,0,position+sharp_face,Skirting,PASS
+Slipware band,64,34,1,1,1,0,0,0,position+sharp_face,Slipware band,PASS
+Slipware band.001,64,34,1,1,1,0,0,0,position+sharp_face,Slipware band.001,PASS
+Slipware band.002,64,34,1,1,1,0,0,0,position+sharp_face,Slipware band.002,PASS
+Slipware band.003,64,34,1,1,1,0,0,0,position+sharp_face,Slipware band.003,PASS
+Slipware band.004,64,34,1,1,1,0,0,0,position+sharp_face,Slipware band.004,PASS
+Slipware band.005,64,34,1,1,1,0,0,0,position+sharp_face,Slipware band.005,PASS
+Speed | Arrow cone,66,64,1,1,1,0,0,0,position+sharp_face,Speed | Arrow,PASS
+SPEED | enamel,56,30,1,1,1,0,0,0,position+sharp_face,SPEED | enamel,PASS
+Speed | Rail,32,18,1,1,1,0,0,0,position+sharp_face,Speed | Rail,PASS
+Speed | Starting mark,32,18,1,1,1,0,0,0,position+sharp_face,Speed | Starting mark,PASS
+Spindle | inlay,32,18,1,1,1,0,0,0,position+sharp_face,Spindle | inlay,PASS
+Spine | raised band,8,6,1,1,1,0,0,0,position+sharp_face,Spine | raised band,PASS
+Spine | raised band.001,8,6,1,1,1,0,0,0,position+sharp_face,Spine | raised band.001,PASS
+Spine | raised band.002,8,6,1,1,1,0,0,0,position+sharp_face,Spine | raised band.002,PASS
+Spine | raised band.003,8,6,1,1,1,0,0,0,position+sharp_face,Spine | raised band.003,PASS
+Spine | raised band.004,8,6,1,1,1,0,0,0,position+sharp_face,Spine | raised band.004,PASS
+Spine | raised band.005,8,6,1,1,1,0,0,0,position+sharp_face,Spine | raised band.005,PASS
+Spine | rounded leather,8,6,1,1,1,0,0,0,position+sharp_face,Spine | rounded leather,PASS
+Stool rim,64,34,1,1,1,0,0,0,position+sharp_face,Stool rim,PASS
+Stool rim.001,64,34,1,1,1,0,0,0,position+sharp_face,Stool rim.001,PASS
+Stool rim.002,64,34,1,1,1,0,0,0,position+sharp_face,Stool rim.002,PASS
+Stool seat,64,34,1,1,1,0,0,0,position+sharp_face,Stool seat,PASS
+Stool seat.001,64,34,1,1,1,0,0,0,position+sharp_face,Stool seat.001,PASS
+Stool seat.002,64,34,1,1,1,0,0,0,position+sharp_face,Stool seat.002,PASS
+Storage drawer,8,6,1,1,1,0,0,0,position+sharp_face,Storage drawer,PASS
+Storage drawer.001,8,6,1,1,1,0,0,0,position+sharp_face,Storage drawer.001,PASS
+Storage drawer.002,8,6,1,1,1,0,0,0,position+sharp_face,Storage drawer.002,PASS
+Storage drawer.003,8,6,1,1,1,0,0,0,position+sharp_face,Storage drawer.003,PASS
+Storage drawer.004,8,6,1,1,1,0,0,0,position+sharp_face,Storage drawer.004,PASS
+Storage drawer.005,8,6,1,1,1,0,0,0,position+sharp_face,Storage drawer.005,PASS
+Storage drawer.006,8,6,1,1,1,0,0,0,position+sharp_face,Storage drawer.006,PASS
+Storage drawer.007,8,6,1,1,1,0,0,0,position+sharp_face,Storage drawer.007,PASS
+Storage drawer.008,8,6,1,1,1,0,0,0,position+sharp_face,Storage drawer.008,PASS
+Storage drawer.009,8,6,1,1,1,0,0,0,position+sharp_face,Storage drawer.009,PASS
+Storage drawer.010,8,6,1,1,1,0,0,0,position+sharp_face,Storage drawer.010,PASS
+Storage drawer.011,8,6,1,1,1,0,0,0,position+sharp_face,Storage drawer.011,PASS
+Storage drawer.012,8,6,1,1,1,0,0,0,position+sharp_face,Storage drawer.012,PASS
+Storage drawer.013,8,6,1,1,1,0,0,0,position+sharp_face,Storage drawer.013,PASS
+Storage drawer.014,8,6,1,1,1,0,0,0,position+sharp_face,Storage drawer.014,PASS
+Time notch,8,6,1,1,1,0,0,0,position+sharp_face,Time notch,PASS
+Time notch.001,8,6,1,1,1,0,0,0,position+sharp_face,Time notch.001,PASS
+Time notch.002,8,6,1,1,1,0,0,0,position+sharp_face,Time notch.002,PASS
+Time notch.003,8,6,1,1,1,0,0,0,position+sharp_face,Time notch.003,PASS
+Time notch.004,8,6,1,1,1,0,0,0,position+sharp_face,Time notch.004,PASS
+Time notch.005,8,6,1,1,1,0,0,0,position+sharp_face,Time notch.005,PASS
+Time notch.006,8,6,1,1,1,0,0,0,position+sharp_face,Time notch.006,PASS
+Time notch.007,8,6,1,1,1,0,0,0,position+sharp_face,Time notch.007,PASS
+Trial | Point cone,66,64,1,1,1,0,0,0,position+sharp_face,Trial | Point,PASS
+Trial | Segment,32,18,1,1,1,0,0,0,position+sharp_face,Trial | Segment,PASS
+Trial | Segment.001,32,18,1,1,1,0,0,0,position+sharp_face,Trial | Segment.001,PASS
+Trial | Segment.002,32,18,1,1,1,0,0,0,position+sharp_face,Trial | Segment.002,PASS
+Trial | Segment.003,32,18,1,1,1,0,0,0,position+sharp_face,Trial | Segment.003,PASS
+Trial | Segment.004,32,18,1,1,1,0,0,0,position+sharp_face,Trial | Segment.004,PASS
+Trial | Segment.005,32,18,1,1,1,0,0,0,position+sharp_face,Trial | Segment.005,PASS
+Trial | Segment.006,32,18,1,1,1,0,0,0,position+sharp_face,Trial | Segment.006,PASS
+Turned legs,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Turned legs,PASS
+Turned legs.001,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Turned legs.001,PASS
+Turned legs.002,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Turned legs.002,PASS
+Turned legs.003,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Turned legs.003,PASS
+Turned legs.004,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Turned legs.004,PASS
+Turned legs.005,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Turned legs.005,PASS
+Turned legs.006,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Turned legs.006,PASS
+Turned legs.007,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Turned legs.007,PASS
+Turned legs.008,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Turned legs.008,PASS
+Turned legs.009,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Turned legs.009,PASS
+Turned legs.010,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Turned legs.010,PASS
+Turned legs.011,32,24,1,1,1,0,0,0,position+material_index+sharp_face,Turned legs.011,PASS
+Vertical stile,8,6,1,1,1,0,0,0,position+sharp_face,Vertical stile,PASS
+Vertical stile.001,8,6,1,1,1,0,0,0,position+sharp_face,Vertical stile.001,PASS
+Vertical stile.002,8,6,1,1,1,0,0,0,position+sharp_face,Vertical stile.002,PASS
+Vertical stile.003,8,6,1,1,1,0,0,0,position+sharp_face,Vertical stile.003,PASS
+Wall batten,8,6,1,1,1,0,0,0,position+sharp_face,Wall batten,PASS
+Wall batten.001,8,6,1,1,1,0,0,0,position+sharp_face,Wall batten.001,PASS
+Wall batten.002,8,6,1,1,1,0,0,0,position+sharp_face,Wall batten.002,PASS
+Wall batten.003,8,6,1,1,1,0,0,0,position+sharp_face,Wall batten.003,PASS
+Wall trim,8,6,1,1,1,0,0,0,position+sharp_face,Wall trim,PASS
+Wall trim.001,8,6,1,1,1,0,0,0,position+sharp_face,Wall trim.001,PASS
+Wall trim.002,8,6,1,1,1,0,0,0,position+sharp_face,Wall trim.002,PASS
+Wall trim.003,8,6,1,1,1,0,0,0,position+sharp_face,Wall trim.003,PASS
+Walnut shelf,8,6,1,1,1,0,0,0,position+sharp_face,Walnut shelf,PASS
+Walnut shelf.001,8,6,1,1,1,0,0,0,position+sharp_face,Walnut shelf.001,PASS
+Walnut shelf.002,8,6,1,1,1,0,0,0,position+sharp_face,Walnut shelf.002,PASS
+Walnut shelf.003,8,6,1,1,1,0,0,0,position+sharp_face,Walnut shelf.003,PASS
+Wheel-thrown pottery,200,180,1,1,1,0,0,0,position+material_index+sharp_face,Wheel-thrown pottery,PASS
+Wheel-thrown pottery.001,300,280,1,1,1,0,0,0,position+material_index+sharp_face,Wheel-thrown pottery.001,PASS
+Wheel-thrown pottery.002,320,300,1,1,1,0,0,0,position+material_index+sharp_face,Wheel-thrown pottery.002,PASS
+Wheel-thrown pottery.003,300,280,1,1,1,0,0,0,position+material_index+sharp_face,Wheel-thrown pottery.003,PASS
+Wheel-thrown pottery.004,320,300,1,1,1,0,0,0,position+material_index+sharp_face,Wheel-thrown pottery.004,PASS
+Wheel-thrown pottery.005,300,280,1,1,1,0,0,0,position+material_index+sharp_face,Wheel-thrown pottery.005,PASS
+Wheel-thrown pottery.006,320,300,1,1,1,0,0,0,position+material_index+sharp_face,Wheel-thrown pottery.006,PASS
+Wheel-thrown pottery.007,320,300,1,1,1,0,0,0,position+material_index+sharp_face,Wheel-thrown pottery.007,PASS
+Wheel-thrown pottery.008,320,300,1,1,1,0,0,0,position+material_index+sharp_face,Wheel-thrown pottery.008,PASS
+Wheel-thrown pottery.009,320,300,1,1,1,0,0,0,position+material_index+sharp_face,Wheel-thrown pottery.009,PASS
+Wheel-thrown pottery.010,300,280,1,1,1,0,0,0,position+material_index+sharp_face,Wheel-thrown pottery.010,PASS
+Wheel-thrown pottery.011,300,280,1,1,1,0,0,0,position+material_index+sharp_face,Wheel-thrown pottery.011,PASS
+Wheel-thrown pottery.012,320,300,1,1,1,0,0,0,position+material_index+sharp_face,Wheel-thrown pottery.012,PASS
+Wheel-thrown pottery.013,260,240,1,1,1,0,0,0,position+material_index+sharp_face,Wheel-thrown pottery.013,PASS
+Wheel-thrown pottery.014,320,300,1,1,1,0,0,0,position+material_index+sharp_face,Wheel-thrown pottery.014,PASS
+Wheel-thrown pottery.015,260,240,1,1,1,0,0,0,position+material_index+sharp_face,Wheel-thrown pottery.015,PASS
+Wheel-thrown pottery.016,260,240,1,1,1,0,0,0,position+material_index+sharp_face,Wheel-thrown pottery.016,PASS
+Wheel-thrown pottery.017,200,180,1,1,1,0,0,0,position+material_index+sharp_face,Wheel-thrown pottery.017,PASS
+Wheel-thrown pottery.018,200,180,1,1,1,0,0,0,position+material_index+sharp_face,Wheel-thrown pottery.018,PASS
+Wheel-thrown pottery.019,320,300,1,1,1,0,0,0,position+material_index+sharp_face,Wheel-thrown pottery.019,PASS
+Wheel-thrown pottery.020,300,280,1,1,1,0,0,0,position+material_index+sharp_face,Wheel-thrown pottery.020,PASS
+Wheel-thrown pottery.021,320,300,1,1,1,0,0,0,position+material_index+sharp_face,Wheel-thrown pottery.021,PASS
+Window apron,8,6,1,1,1,0,0,0,position+sharp_face,Window apron,PASS
+Window bevel,8,6,1,1,1,0,0,0,position+sharp_face,Window bevel,PASS
+Window bevel.001,8,6,1,1,1,0,0,0,position+sharp_face,Window bevel.001,PASS
+Window casing,8,6,1,1,1,0,0,0,position+sharp_face,Window casing,PASS
+Window casing.001,8,6,1,1,1,0,0,0,position+sharp_face,Window casing.001,PASS
+Window stool,8,6,1,1,1,0,0,0,position+sharp_face,Window stool,PASS

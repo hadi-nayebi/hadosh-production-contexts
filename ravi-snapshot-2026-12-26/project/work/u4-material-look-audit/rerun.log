@@ -1,0 +1,12 @@
+census keys 1516 judged 1168 near-miss 188 never-drawn 160 sum 1516 named-unjudged 348
+verdicts {'GREY-DIFFUSE-NAMED': 4, 'PASS': 1084, 'PASS-ANIMATED-DECLARED': 80}
+materials 224 local 224 linked 0 emission 224 blend {'HASHED': 224}
+material users single 91 shared 133 max 77
+look materials 81 animated 47 static 34 families {'b048-mix': 1, 'boat-map': 20, 'grid-glow': 26}
+duplicate material bases 1 members 18 divergent 0 [] series-divergent 0 []
+grey-diffuse materials 2 ['B001 | LLM | phosphor', 'B007 | Google | phosphor']
+diffuse alpha below 1: 0
+judged by type {('CURVE', 'PASS'): 46, ('CURVE', 'PASS-ANIMATED-DECLARED'): 4, ('FONT', 'GREY-DIFFUSE-NAMED'): 4, ('FONT', 'PASS'): 156, ('MESH', 'PASS'): 882, ('MESH', 'PASS-ANIMATED-DECLARED'): 76}
+grey-diffuse keys ['B001 | LLM', 'B007 | Google', 'B001 | LLM#2', 'B007 | Google#2']
+animated-declared keys 80 by material family {'B048': 1, 'Map': 25, 'Speed grid': 54}
+csv /tmp/materials-rerun.csv rows 1516

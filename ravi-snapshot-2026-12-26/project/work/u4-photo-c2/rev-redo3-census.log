@@ -1,0 +1,4 @@
+RECORD_KEYS ['already_applied', 'applied_material', 'blend', 'blend_sha256_after', 'blend_sha256_before', 'capture_frame', 'exposure_manifest', 'exposure_manifest_sha256', 'image', 'image_sha256', 'job', 'kind', 'material', 'old_image', 'source_blend', 'source_blend_sha256', 'spec', 'spec_sha256', 'stale_binding', 'surfaces']
+unit3-build/Picture-03-GEN-c05.blend.photo-apply.json keys 17 outside [] kind draft
+records 1 count_outside 0
+unseen plant kind 'DRAFT': rev-redo3-plants53.log PLANT kind_DRAFT rc 1 HASH-CHECK REFUSE

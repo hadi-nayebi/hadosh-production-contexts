@@ -1,0 +1,507 @@
+object,obj_type,index,type,name,class,verdict,flags,mode,flag,drawn,n_frames,agree,animated,value,res,profile,bevel_angle,spread,wn_mode,wn_flag,weight,thresh,defgrp,node_group,target,hide_render,hide_viewport,collections
+Back bench | edge,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.010999999940395355,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Back bench | edge,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Back bench | maple,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.05400000140070915,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Back bench | maple,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Back bench | shadow,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.052000001072883606,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Back bench | shadow,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Barrel,MESH,0,BEVEL,Roundover,declared,PASS-NEVER-DRAWN,,7,1,0,1962,True,False,0.006000000052154064,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,08  •  B004–06   /   Where to begin
+Barrel,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS-NEVER-DRAWN,,7,5,0,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,08  •  B004–06   /   Where to begin
+Bench drawer,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.03099999949336052,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Bench drawer,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Bench drawer.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.03099999949336052,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Bench drawer.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Bench drawer.002,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.03099999949336052,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Bench drawer.002,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Bench leg,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.027000000700354576,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Bench leg,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Bench leg.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.027000000700354576,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Bench leg.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Bench leg.002,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.027000000700354576,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Bench leg.002,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Bench leg.003,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.027000000700354576,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Bench leg.003,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Bench stretcher,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.03500000014901161,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Bench stretcher,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Bookcase nosing,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.017999999225139618,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Bookcase nosing,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Bookcase nosing.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.017999999225139618,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Bookcase nosing.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Bookcase nosing.002,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.017999999225139618,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Bookcase nosing.002,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Bookcase side,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.02500000037252903,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Bookcase side,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Bookcase side.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.02500000037252903,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Bookcase side.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Bookcase side.002,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.02500000037252903,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Bookcase side.002,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Brass ferrule,MESH,0,BEVEL,Roundover,declared,PASS-NEVER-DRAWN,,7,1,0,1962,True,False,0.012000000104308128,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,08  •  B004–06   /   Where to begin
+Brass ferrule,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS-NEVER-DRAWN,,7,5,0,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,08  •  B004–06   /   Where to begin
+Cherry | apron,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.05000000074505806,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,02  •  Cherry workbench
+Cherry | apron,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,02  •  Cherry workbench
+Cherry | brass inlay,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.009999999776482582,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,02  •  Cherry workbench
+Cherry | brass inlay,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,02  •  Cherry workbench
+Cherry | hardwood bench surface,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.10000000149011612,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,02  •  Cherry workbench
+Cherry | hardwood bench surface,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,02  •  Cherry workbench
+Cover | fleuron,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.003000000026077032,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,04  •  B001–02   /   English dictionary
+Cover | fleuron,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,04  •  B001–02   /   English dictionary
+Cover | fleuron.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.003000000026077032,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,04  •  B001–02   /   English dictionary
+Cover | fleuron.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,04  •  B001–02   /   English dictionary
+Cover | fleuron.002,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.003000000026077032,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,04  •  B001–02   /   English dictionary
+Cover | fleuron.002,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,04  •  B001–02   /   English dictionary
+Cover | fleuron.003,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.003000000026077032,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,04  •  B001–02   /   English dictionary
+Cover | fleuron.003,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,04  •  B001–02   /   English dictionary
+Cover | gilt edge,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.0010000000474974513,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,04  •  B001–02   /   English dictionary
+Cover | gilt edge,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,04  •  B001–02   /   English dictionary
+Cover | gilt edge.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.0010000000474974513,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,04  •  B001–02   /   English dictionary
+Cover | gilt edge.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,04  •  B001–02   /   English dictionary
+Cover | gilt edge.002,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.0010000000474974513,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,04  •  B001–02   /   English dictionary
+Cover | gilt edge.002,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,04  •  B001–02   /   English dictionary
+Cover | gilt edge.003,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.0010000000474974513,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,04  •  B001–02   /   English dictionary
+Cover | gilt edge.003,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,04  •  B001–02   /   English dictionary
+Cover | gilt upright,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.0010000000474974513,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,04  •  B001–02   /   English dictionary
+Cover | gilt upright,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,04  •  B001–02   /   English dictionary
+Cover | gilt upright.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.0010000000474974513,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,04  •  B001–02   /   English dictionary
+Cover | gilt upright.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,04  •  B001–02   /   English dictionary
+Cover | gilt upright.002,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.0010000000474974513,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,04  •  B001–02   /   English dictionary
+Cover | gilt upright.002,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,04  •  B001–02   /   English dictionary
+Cover | gilt upright.003,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.0010000000474974513,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,04  •  B001–02   /   English dictionary
+Cover | gilt upright.003,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,04  •  B001–02   /   English dictionary
+Cover | ornament,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.0010000000474974513,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,04  •  B001–02   /   English dictionary
+Cover | ornament,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,04  •  B001–02   /   English dictionary
+Cover | ornament.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.0010000000474974513,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,04  •  B001–02   /   English dictionary
+Cover | ornament.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,04  •  B001–02   /   English dictionary
+CRT | air intake,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004999999888241291,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | air intake,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+CRT | air intake.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004999999888241291,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | air intake.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+CRT | air intake.002,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004999999888241291,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | air intake.002,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+CRT | air intake.003,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004999999888241291,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | air intake.003,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+CRT | air intake.004,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004999999888241291,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | air intake.004,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+CRT | air intake.005,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004999999888241291,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | air intake.005,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+CRT | air intake.006,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004999999888241291,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | air intake.006,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+CRT | air intake.007,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004999999888241291,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | air intake.007,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+CRT | air intake.008,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004999999888241291,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | air intake.008,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+CRT | air intake.009,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004999999888241291,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | air intake.009,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+CRT | dial 1 trim 0,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004000000189989805,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | dial 1 trim 0,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+CRT | dial 1 trim 1,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004000000189989805,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | dial 1 trim 1,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+CRT | dial 1 trim 2,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004000000189989805,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | dial 1 trim 2,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+CRT | dial 1 trim 3,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004000000189989805,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | dial 1 trim 3,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+CRT | dial 2 trim 0,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004000000189989805,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | dial 2 trim 0,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+CRT | dial 2 trim 1,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004000000189989805,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | dial 2 trim 1,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+CRT | dial 2 trim 2,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004000000189989805,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | dial 2 trim 2,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+CRT | dial 2 trim 3,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004000000189989805,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | dial 2 trim 3,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+CRT | dial index,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.0020000000949949026,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | dial index,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+CRT | dial index.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.0020000000949949026,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | dial index.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+CRT | grille 01,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.008999999612569809,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | grille 01,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+CRT | grille 02,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.008999999612569809,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | grille 02,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+CRT | grille 03,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.008999999612569809,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | grille 03,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+CRT | grille 04,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.008999999612569809,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | grille 04,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+CRT | grille 05,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.008999999612569809,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | grille 05,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+CRT | grille 06,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.008999999612569809,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | grille 06,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+CRT | non-slip foot,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.009999999776482582,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | non-slip foot,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+CRT | non-slip foot.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.009999999776482582,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | non-slip foot.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+CRT | non-slip foot.002,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.009999999776482582,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | non-slip foot.002,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+CRT | non-slip foot.003,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.009999999776482582,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | non-slip foot.003,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+CRT | pilot bezel,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004000000189989805,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | pilot bezel,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+CRT | plinth,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.05900000035762787,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | plinth,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+CRT | plinth trim,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.009999999776482582,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | plinth trim,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+CRT | strip,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.0020000000949949026,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | strip,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+CRT | swivel mount,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.061000000685453415,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | swivel mount,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+CRT | turntable,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.029999999329447746,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+CRT | turntable,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+Dictionary | Left board,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.032999999821186066,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,04  •  B001–02   /   English dictionary
+Dictionary | Left board,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,04  •  B001–02   /   English dictionary
+Dictionary | Left endpaper,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.012000000104308128,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,04  •  B001–02   /   English dictionary
+Dictionary | Left endpaper,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,04  •  B001–02   /   English dictionary
+Dictionary | Right board,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.032999999821186066,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,04  •  B001–02   /   English dictionary
+Dictionary | Right board,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,04  •  B001–02   /   English dictionary
+Dictionary | Right endpaper,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.012000000104308128,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,04  •  B001–02   /   English dictionary
+Dictionary | Right endpaper,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,04  •  B001–02   /   English dictionary
+Direction | head,MESH,0,BEVEL,Roundover,declared,PASS-NEVER-DRAWN,,7,1,0,1962,True,False,0.017999999225139618,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,07  •  B001–03   /   The task
+Direction | head,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS-NEVER-DRAWN,,7,5,0,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,07  •  B001–03   /   The task
+Drawer face,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.017000000923871994,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Drawer face,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Drawer face.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.017000000923871994,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Drawer face.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Drawer face.002,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.017000000923871994,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Drawer face.002,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Drawer knob,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.017999999225139618,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Drawer knob,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Drawer knob.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.017999999225139618,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Drawer knob.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Drawer knob.002,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.017999999225139618,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Drawer knob.002,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Drawer knob.003,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.017999999225139618,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Drawer knob.003,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Drawer knob.004,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.017999999225139618,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Drawer knob.004,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Drawer knob.005,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.017999999225139618,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Drawer knob.005,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Drawer knob.006,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.017999999225139618,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Drawer knob.006,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Drawer knob.007,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.017999999225139618,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Drawer knob.007,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Drawer knob.008,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.017999999225139618,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Drawer knob.008,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Drawer knob.009,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.017999999225139618,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Drawer knob.009,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Drawer knob.010,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.017999999225139618,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Drawer knob.010,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Drawer knob.011,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.017999999225139618,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Drawer knob.011,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Drawer knob.012,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.017999999225139618,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Drawer knob.012,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Drawer knob.013,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.017999999225139618,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Drawer knob.013,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Drawer knob.014,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.017999999225139618,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Drawer knob.014,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Eraser,MESH,0,BEVEL,Roundover,declared,PASS-NEVER-DRAWN,,7,1,0,1962,True,False,0.012000000104308128,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,08  •  B004–06   /   Where to begin
+Eraser,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS-NEVER-DRAWN,,7,5,0,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,08  •  B004–06   /   Where to begin
+Ferrule,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.00800000037997961,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,03  •  Brush jar
+Ferrule,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,03  •  Brush jar
+Ferrule.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.00800000037997961,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,03  •  Brush jar
+Ferrule.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,03  •  Brush jar
+Ferrule.002,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.00800000037997961,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,03  •  Brush jar
+Ferrule.002,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,03  •  Brush jar
+Ferrule.003,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.00800000037997961,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,03  •  Brush jar
+Ferrule.003,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,03  •  Brush jar
+Ferrule.004,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.00800000037997961,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,03  •  Brush jar
+Ferrule.004,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,03  •  Brush jar
+Ferrule.005,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.00800000037997961,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,03  •  Brush jar
+Ferrule.005,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,03  •  Brush jar
+Ferrule.006,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.00800000037997961,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,03  •  Brush jar
+Ferrule.006,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,03  •  Brush jar
+Ferrule.007,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.00800000037997961,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,03  •  Brush jar
+Ferrule.007,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,03  •  Brush jar
+Ferrule.008,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.00800000037997961,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,03  •  Brush jar
+Ferrule.008,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,03  •  Brush jar
+Field guide,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.02199999988079071,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Field guide,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Field guide.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.02199999988079071,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Field guide.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Field guide.002,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.02199999988079071,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Field guide.002,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Field guide.003,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.02199999988079071,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Field guide.003,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Field guide.004,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.02199999988079071,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Field guide.004,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Foot ring,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.012000000104308128,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Foot ring,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Foot ring.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.012000000104308128,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Foot ring.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Foot ring.002,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.012000000104308128,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Foot ring.002,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Glazed foot,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.029999999329447746,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,03  •  Brush jar
+Glazed foot,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,03  •  Brush jar
+Glazed lip,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.007000000216066837,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Glazed lip,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Glazed lip.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.007000000216066837,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Glazed lip.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Glazed lip.002,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.007000000216066837,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Glazed lip.002,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Ink dish,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.04100000113248825,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,03  •  Brush jar
+Ink dish,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,03  •  Brush jar
+Keyboard | num lock,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004000000189989805,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+Keyboard | num lock,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+Keyboard | status,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004000000189989805,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,05  •  Terminal & keyboard
+Keyboard | status,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,05  •  Terminal & keyboard
+Lamp | fitting,MESH,0,BEVEL,Roundover,declared,PASS-NEVER-DRAWN,,7,1,0,1962,True,False,0.013000000268220901,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,06  •  B007   /   The idea
+Lamp | fitting,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS-NEVER-DRAWN,,7,5,0,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,06  •  B007   /   The idea
+Lamp | fitting.001,MESH,0,BEVEL,Roundover,declared,PASS-NEVER-DRAWN,,7,1,0,1962,True,False,0.013000000268220901,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,06  •  B007   /   The idea
+Lamp | fitting.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS-NEVER-DRAWN,,7,5,0,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,06  •  B007   /   The idea
+Lamp | fitting.002,MESH,0,BEVEL,Roundover,declared,PASS-NEVER-DRAWN,,7,1,0,1962,True,False,0.013000000268220901,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,06  •  B007   /   The idea
+Lamp | fitting.002,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS-NEVER-DRAWN,,7,5,0,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,06  •  B007   /   The idea
+Lamp | fitting.003,MESH,0,BEVEL,Roundover,declared,PASS-NEVER-DRAWN,,7,1,0,1962,True,False,0.013000000268220901,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,06  •  B007   /   The idea
+Lamp | fitting.003,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS-NEVER-DRAWN,,7,5,0,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,06  •  B007   /   The idea
+Lamp | fitting.004,MESH,0,BEVEL,Roundover,declared,PASS-NEVER-DRAWN,,7,1,0,1962,True,False,0.013000000268220901,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,06  •  B007   /   The idea
+Lamp | fitting.004,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS-NEVER-DRAWN,,7,5,0,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,06  •  B007   /   The idea
+Lamp | spiral,MESH,0,BEVEL,Roundover,declared,PASS-NEVER-DRAWN,,7,1,0,1962,True,False,0.007000000216066837,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,06  •  B007   /   The idea
+Lamp | spiral,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS-NEVER-DRAWN,,7,5,0,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,06  •  B007   /   The idea
+Lamp | spiral.001,MESH,0,BEVEL,Roundover,declared,PASS-NEVER-DRAWN,,7,1,0,1962,True,False,0.007000000216066837,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,06  •  B007   /   The idea
+Lamp | spiral.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS-NEVER-DRAWN,,7,5,0,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,06  •  B007   /   The idea
+Lamp | spiral.002,MESH,0,BEVEL,Roundover,declared,PASS-NEVER-DRAWN,,7,1,0,1962,True,False,0.007000000216066837,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,06  •  B007   /   The idea
+Lamp | spiral.002,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS-NEVER-DRAWN,,7,5,0,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,06  •  B007   /   The idea
+Lamp | spiral.003,MESH,0,BEVEL,Roundover,declared,PASS-NEVER-DRAWN,,7,1,0,1962,True,False,0.007000000216066837,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,06  •  B007   /   The idea
+Lamp | spiral.003,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS-NEVER-DRAWN,,7,5,0,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,06  •  B007   /   The idea
+Materials cabinet,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.03799999877810478,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Materials cabinet,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Models | base,MESH,0,BEVEL,Roundover,declared,PASS-NEVER-DRAWN,,7,1,0,1962,True,False,0.020999999716877937,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,06  •  B007   /   The idea
+Models | base,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS-NEVER-DRAWN,,7,5,0,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,06  •  B007   /   The idea
+Models | base.001,MESH,0,BEVEL,Roundover,declared,PASS-NEVER-DRAWN,,7,1,0,1962,True,False,0.020999999716877937,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,06  •  B007   /   The idea
+Models | base.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS-NEVER-DRAWN,,7,5,0,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,06  •  B007   /   The idea
+Models | body,MESH,0,BEVEL,Roundover,declared,PASS-NEVER-DRAWN,,7,1,0,1962,True,False,0.06400000303983688,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,06  •  B007   /   The idea
+Models | body,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS-NEVER-DRAWN,,7,5,0,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,06  •  B007   /   The idea
+Models | brass pin,MESH,0,BEVEL,Roundover,declared,PASS-NEVER-DRAWN,,7,1,0,1962,True,False,0.004999999888241291,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,06  •  B007   /   The idea
+Models | brass pin,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS-NEVER-DRAWN,,7,5,0,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,06  •  B007   /   The idea
+Models | brass pin.001,MESH,0,BEVEL,Roundover,declared,PASS-NEVER-DRAWN,,7,1,0,1962,True,False,0.004999999888241291,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,06  •  B007   /   The idea
+Models | brass pin.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS-NEVER-DRAWN,,7,5,0,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,06  •  B007   /   The idea
+Models | fine keyline,MESH,0,BEVEL,Roundover,declared,PASS-NEVER-DRAWN,,7,1,0,1962,True,False,0.035999998450279236,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,06  •  B007   /   The idea
+Models | fine keyline,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS-NEVER-DRAWN,,7,5,0,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,06  •  B007   /   The idea
+Models | inset,MESH,0,BEVEL,Roundover,declared,PASS-NEVER-DRAWN,,7,1,0,1962,True,False,0.027000000700354576,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,06  •  B007   /   The idea
+Models | inset,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS-NEVER-DRAWN,,7,5,0,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,06  •  B007   /   The idea
+Oiled floorboard,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.00800000037997961,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Oiled floorboard,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Oiled floorboard.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.00800000037997961,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Oiled floorboard.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Oiled floorboard.002,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.00800000037997961,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Oiled floorboard.002,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Oiled floorboard.003,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.00800000037997961,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Oiled floorboard.003,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Oiled floorboard.004,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.00800000037997961,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Oiled floorboard.004,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Oiled floorboard.005,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.00800000037997961,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Oiled floorboard.005,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Oiled floorboard.006,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.00800000037997961,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Oiled floorboard.006,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Oiled floorboard.007,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.00800000037997961,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Oiled floorboard.007,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Oiled floorboard.008,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.00800000037997961,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Oiled floorboard.008,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Oiled floorboard.009,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.00800000037997961,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Oiled floorboard.009,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Oiled floorboard.010,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.00800000037997961,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Oiled floorboard.010,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Oiled floorboard.011,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.00800000037997961,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Oiled floorboard.011,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Oiled floorboard.012,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.00800000037997961,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Oiled floorboard.012,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Oiled floorboard.013,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.00800000037997961,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Oiled floorboard.013,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Oiled floorboard.014,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.00800000037997961,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Oiled floorboard.014,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Oiled floorboard.015,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.00800000037997961,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Oiled floorboard.015,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Oiled floorboard.016,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.00800000037997961,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Oiled floorboard.016,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Oiled floorboard.017,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.00800000037997961,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Oiled floorboard.017,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Oiled floorboard.018,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.00800000037997961,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Oiled floorboard.018,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Oiled floorboard.019,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.00800000037997961,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Oiled floorboard.019,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Panel bead,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.01600000075995922,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Panel bead,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Panel bead.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.01600000075995922,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Panel bead.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Panel rail,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.02500000037252903,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Panel rail,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Panel rail.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.02500000037252903,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Panel rail.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Paper,MESH,0,BEVEL,Roundover,declared,PASS-NEVER-DRAWN,,7,1,0,1962,True,False,0.014000000432133675,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,08  •  B004–06   /   Where to begin
+Paper,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS-NEVER-DRAWN,,7,5,0,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,08  •  B004–06   /   Where to begin
+Raised band,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004000000189989805,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Raised band,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Raised band.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004000000189989805,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Raised band.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Raised band.002,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004000000189989805,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Raised band.002,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Raised band.003,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004000000189989805,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Raised band.003,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Raised band.004,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004000000189989805,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Raised band.004,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Raised band.005,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004000000189989805,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Raised band.005,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Raised band.006,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004000000189989805,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Raised band.006,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Raised band.007,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004000000189989805,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Raised band.007,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Raised band.008,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004000000189989805,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Raised band.008,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Raised band.009,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004000000189989805,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Raised band.009,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Raised band.010,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004000000189989805,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Raised band.010,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Raised band.011,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004000000189989805,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Raised band.011,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Raised band.012,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004000000189989805,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Raised band.012,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Raised band.013,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004000000189989805,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Raised band.013,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Raised band.014,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004000000189989805,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Raised band.014,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Recessed grip,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.026000000536441803,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Recessed grip,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Recessed grip.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.026000000536441803,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Recessed grip.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Recessed grip.002,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.026000000536441803,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Recessed grip.002,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Rim,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.024000000208616257,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,03  •  Brush jar
+Rim,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,03  •  Brush jar
+Rim | slip,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.012000000104308128,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,03  •  Brush jar
+Rim | slip,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,03  •  Brush jar
+Sash,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.014999999664723873,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Sash,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Sash.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.014999999664723873,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Sash.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Sash.002,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.014999999664723873,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Sash.002,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Sash.003,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.014999999664723873,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Sash.003,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Sash.004,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.014999999664723873,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Sash.004,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Sash.005,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.014999999664723873,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Sash.005,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Sash.006,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.014999999664723873,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Sash.006,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Seat detail,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.006000000052154064,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Seat detail,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Seat detail.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.006000000052154064,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Seat detail.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Seat insert,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004000000189989805,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Seat insert,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Seat insert.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.004000000189989805,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Seat insert.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Shelf lip,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.013000000268220901,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Shelf lip,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Shelf lip.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.013000000268220901,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Shelf lip.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Shelf lip.002,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.013000000268220901,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Shelf lip.002,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Shelf lip.003,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.013000000268220901,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Shelf lip.003,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Sill bead,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.008999999612569809,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Sill bead,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Sketchbook,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.02800000086426735,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Sketchbook,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Sketchbook.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.02800000086426735,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Sketchbook.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Sketchbook.002,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.02800000086426735,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Sketchbook.002,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Sketchbook.003,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.02800000086426735,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Sketchbook.003,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Skirting,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.023000000044703484,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Skirting,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Spine | raised band,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.017999999225139618,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,04  •  B001–02   /   English dictionary
+Spine | raised band,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,04  •  B001–02   /   English dictionary
+Spine | raised band.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.017999999225139618,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,04  •  B001–02   /   English dictionary
+Spine | raised band.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,04  •  B001–02   /   English dictionary
+Spine | raised band.002,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.017999999225139618,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,04  •  B001–02   /   English dictionary
+Spine | raised band.002,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,04  •  B001–02   /   English dictionary
+Spine | raised band.003,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.017999999225139618,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,04  •  B001–02   /   English dictionary
+Spine | raised band.003,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,04  •  B001–02   /   English dictionary
+Spine | raised band.004,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.017999999225139618,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,04  •  B001–02   /   English dictionary
+Spine | raised band.004,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,04  •  B001–02   /   English dictionary
+Spine | raised band.005,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.017999999225139618,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,04  •  B001–02   /   English dictionary
+Spine | raised band.005,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,04  •  B001–02   /   English dictionary
+Spine | rounded leather,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.05999999865889549,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,04  •  B001–02   /   English dictionary
+Spine | rounded leather,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,04  •  B001–02   /   English dictionary
+Stool rim,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.01600000075995922,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Stool rim,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Stool rim.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.01600000075995922,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Stool rim.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Stool rim.002,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.01600000075995922,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Stool rim.002,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Stool seat,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.04399999976158142,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Stool seat,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Stool seat.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.04399999976158142,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Stool seat.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Stool seat.002,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.04399999976158142,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Stool seat.002,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Storage drawer,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.020999999716877937,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Storage drawer,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Storage drawer.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.020999999716877937,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Storage drawer.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Storage drawer.002,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.020999999716877937,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Storage drawer.002,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Storage drawer.003,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.020999999716877937,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Storage drawer.003,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Storage drawer.004,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.020999999716877937,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Storage drawer.004,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Storage drawer.005,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.020999999716877937,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Storage drawer.005,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Storage drawer.006,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.020999999716877937,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Storage drawer.006,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Storage drawer.007,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.020999999716877937,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Storage drawer.007,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Storage drawer.008,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.020999999716877937,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Storage drawer.008,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Storage drawer.009,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.020999999716877937,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Storage drawer.009,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Storage drawer.010,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.020999999716877937,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Storage drawer.010,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Storage drawer.011,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.020999999716877937,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Storage drawer.011,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Storage drawer.012,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.020999999716877937,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Storage drawer.012,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Storage drawer.013,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.020999999716877937,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Storage drawer.013,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Storage drawer.014,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.020999999716877937,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Storage drawer.014,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Vertical stile,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.026000000536441803,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Vertical stile,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Vertical stile.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.026000000536441803,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Vertical stile.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Vertical stile.002,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.026000000536441803,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Vertical stile.002,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Vertical stile.003,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.026000000536441803,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Vertical stile.003,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Wall batten,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.012000000104308128,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Wall batten,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Wall batten.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.012000000104308128,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Wall batten.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Wall batten.002,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.012000000104308128,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Wall batten.002,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Wall batten.003,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.012000000104308128,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Wall batten.003,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Wall trim,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.012000000104308128,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Wall trim,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Wall trim.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.012000000104308128,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Wall trim.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Wall trim.002,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.012000000104308128,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Wall trim.002,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Wall trim.003,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.012000000104308128,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Wall trim.003,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Walnut shelf,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.017999999225139618,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Walnut shelf,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Walnut shelf.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.017999999225139618,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Walnut shelf.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Walnut shelf.002,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.017999999225139618,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Walnut shelf.002,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Walnut shelf.003,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.017999999225139618,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Walnut shelf.003,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Window apron,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.026000000536441803,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Window apron,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Window bevel,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.014999999664723873,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Window bevel,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Window bevel.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.014999999664723873,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Window bevel.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Window casing,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.026000000536441803,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Window casing,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Window casing.001,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.026000000536441803,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Window casing.001,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier
+Window stool,MESH,0,BEVEL,Roundover,declared,PASS,,7,1,1962,1962,True,False,0.04800000041723251,3,0.5,0.5235987901687622,0.10000000149011612,,,,,,,,False,False,01  •  Atelier
+Window stool,MESH,1,WEIGHTED_NORMAL,Surface normals,declared,PASS,,7,5,1962,1962,True,False,,,,,,0,1,50,0.009999999776482582,,,,False,False,01  •  Atelier

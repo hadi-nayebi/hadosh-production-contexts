@@ -1,0 +1,13 @@
+census files 19 anim channels+static 1067 judged 1067 unjudged 0
+CHECK PASS
+Tag | SIZE word 1100 peak 1104 peak_value 1.12 window 1090 1118 keys [[476.0, 1.0], [490.0, 1.12], [504.0, 1.0], [1090.0, 1.0], [1104.0, 1.12], [1118.0, 1.0], [1299.0, 1.0], [1313.0, 1e-05]]
+Tag | EARLIER word 1114 peak 1118 peak_value 1.12 window 1104 1132 keys [[489.0, 1.0], [503.0, 1.12], [517.0, 1.0], [1104.0, 1.0], [1118.0, 1.12], [1132.0, 1.0], [1299.0, 1.0], [1313.0, 1e-05]]
+Tag | RECENT word 1114 peak 1118 peak_value 1.12 window 1104 1132 keys [[489.0, 1.0], [503.0, 1.12], [517.0, 1.0], [1104.0, 1.0], [1118.0, 1.12], [1132.0, 1.0], [1299.0, 1.0], [1313.0, 1e-05]]
+entries 9 pulse 1 1.12 1 up 14 down 14 peak_after_word 4
+speed NO PULSE Tag | SPEED runs [[84, 514]] word 1139 would-be peak 1143
+known-bad pre-fill base FAIL caught ['Tag | SIZE scale[0] keys [(476.0, 1.0), (490.0, 1.12), (504.0, 1.0), (1299.0, 1.0), (1313.0, 1e-05)] != [(476.0, 1.0), (490.0, 1.12), (504.0, 1.0), (1090.0, 1.0), (1104.0, 1.12), (1118.0, 1.0), (1299.0, 1.0), (1313.0, 1e-05)]', 'Tag | SIZE scale[0] peak f1090 value 1.000000 != f1104 1.12']
+known-bad +10 shift FAIL caught ['Tag | SIZE scale[0] keys [(476.0, 1.0), (490.0, 1.12), (504.0, 1.0), (1100.0, 1.0), (1114.0, 1.12), (1128.0, 1.0), (1299.0, 1.0), (1313.0, 1e-05)] != [(476.0, 1.0), (490.0, 1.12), (504.0, 1.0), (1090.0, 1.0), (1104.0, 1.12), (1118.0, 1.0), (1299.0, 1.0), (1313.0, 1e-05)]', 'Tag | SIZE scale[0] changed outside window at f1119']
+known-bad dropped entry FAIL caught ['entries 8 != 9', 'Tag | RECENT scale[2] keys [(489.0, 1.0), (503.0, 1.12), (517.0, 1.0), (1299.0, 1.0), (1313.0, 1e-05)] != [(489.0, 1.0), (503.0, 1.12), (517.0, 1.0), (1104.0, 1.0), (1118.0, 1.12), (1132.0, 1.0), (1299.0, 1.0), (1313.0, 1e-05)]']
+known-bad outside-window change FAIL caught ['Tag | SIZE scale[0] keys [(476.0, 1.0), (490.0, 1.12), (504.0, 1.05), (1090.0, 1.0), (1104.0, 1.12), (1118.0, 1.0), (1299.0, 1.0), (1313.0, 1e-05)] != [(476.0, 1.0), (490.0, 1.12), (504.0, 1.0), (1090.0, 1.0), (1104.0, 1.12), (1118.0, 1.0), (1299.0, 1.0), (1313.0, 1e-05)]', 'Tag | SIZE scale[0] changed outside window at f504']
+known-bad empty fill FAIL caught ['fill entries missing/empty']
+PROOF PASS known-bads caught 5 / 5

@@ -1,0 +1,7 @@
+planted Fleet-shape naming: EMPHASIS ['APPEARS'] (want EMPHASIS) members ['Vector | planted', 'Fleet | Planted', 'Vector | planted.001', 'Word | planted'] absent ['Word | planted'] nonfinite 0
+planted still naming: STILL [] (want STILL) members ['Vector | stillboat', 'Fleet | Stillboat'] absent [] nonfinite 0
+planted absent naming: ABSENT [] (want ABSENT) members ['Vector | absentboat'] absent ['Vector | absentboat'] nonfinite 0
+planted stays-put mark rising: CONTRADICTS ['MOVES'] (want CONTRADICTS) members ['Map pin | markboat'] absent [] nonfinite 0
+planted NaN-basis naming: ABSENT [] (want ABSENT) members ['Vector | nanboat'] absent ['Vector | nanboat'] nonfinite 40
+reference locked U3 B027 arrows: EMPHASIS ['APPEARS', 'GROWS', 'MOVES'] objects 15 drawn_in 9
+KNOWN-BAD PASS

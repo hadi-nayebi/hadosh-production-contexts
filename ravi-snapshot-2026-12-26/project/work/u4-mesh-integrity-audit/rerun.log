@@ -1,0 +1,14 @@
+u4 data_kinds CAMERA 1 CURVE 49 EMPTY 201 FONT 102 LIGHT 1 MESH 1022 count_outside 0
+u4 source 988 judged 988 named_unjudged 0 difference 0
+u4 verdicts PASS 988
+u4 recon counts_meshes 988 rows 988 match 1 mesh_objects 1022 refs_sum 1022
+u4 verts_total 60438 faces_total 39524 verts_min 4 verts_max 1980 faces_min 1 faces_max 522
+u4 zero_vertex 0 degenerate 0 fail_users 0 conflicts 0
+u4 shared 34 shared_refs 68 refs_max 2 users_max 2
+u4 shared_drawn_pattern both_drawn 0 one_drawn 34 none_drawn 0
+u4 flat_one_zero_axis 119 shape_keys 7 bbox_unrecorded 0
+u4 drawn_any 958 never_drawn 30 never_drawn_objects 30
+u4 attrs position+sharp_face:879 position+material_index+sharp_face:108 position+sharp_face+UVMap:1
+u4 extractor_agree 1022 extractor_disagree 0
+u4 evaluated_differs_base 8 B002 | turning leaf 1 B002 | turning leaf 2 B002 | turning leaf 3 Dictionary | Left signatures Dictionary | Left typeset leaf Dictionary | Right signatures Dictionary | Right typeset leaf Direction | head
+meshes_csv_rows 988

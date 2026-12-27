@@ -1,0 +1,12 @@
+plant outlives: ['OUTLIVES-SPACE-99f'] want OUTLIVES-SPACE-99f FLAGGED
+plant slanted: ['SLANT-2.00deg'] want SLANT-2.00deg FLAGGED
+plant early: ['EARLY-67f'] want EARLY-67f FLAGGED
+plant nan: ['NONFINITE'] want NONFINITE FLAGGED
+plant drift: ['CONTRAST-DRIFT-104f'] want CONTRAST-DRIFT-104f FLAGGED
+plant clean: ['PASS'] want PASS FLAGGED
+plant extra Parallel.099: refused by name
+plant lowercase 'grid • extra': class non-grid (synonym census names it, never judged)
+U3 C1 origin grid: f1-842 origin [ 0.1   -0.58   0.144]..[ 0.1   -0.58   0.144] slant 0.0000 deg alpha_min 0.000 verdict ['PASS']
+U3 C1 other grid-named 'Origin grid | Grid • size and history | ring' drawn 0 frames (named)
+U3 C1 other grid-named 'GridRing | ring' drawn 0 frames (named)
+KNOWN-BAD PASS

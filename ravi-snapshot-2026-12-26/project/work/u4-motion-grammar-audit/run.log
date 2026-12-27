@@ -1,0 +1,53 @@
+census keys 1516 judged-objects 438 never-drawn 160 from-f1-no-entrance 918 sum 1516
+named-unjudged 1078
+events 446 verdicts {'GROW-ARC': 142, 'GROW-IN-PLACE': 202, 'PARTIAL-GROW': 47, 'POP-IN-PLACE': 40, 'POP-SLIDE': 15}
+grow entrances 344 bounce-flagged 161 no-bounce 183 tf median 13.0 tf max 39
+grow-arc 142 apex-at-full 9 apex-before-full 133 apex-ratio median 0.224
+POP-SLIDE 15 start-frames [(9, 11), (58, 2), (696, 2)]
+  Spindle | inlay f58 ratio 1.000 tf 0 travel 1.097 dev 0.132
+  Arrowhead f58 ratio 1.000 tf 0 travel 2.186 dev 0.262
+  B036 | Speedboat coordinates f9 ratio 0.909 tf 42 travel 0.114 dev 0.024
+  Ink | [ f9 ratio 0.909 tf 42 travel 0.128 dev 0.026
+  Ink | , f9 ratio 0.909 tf 42 travel 0.127 dev 0.026
+  Ink | ] f9 ratio 0.909 tf 42 travel 0.297 dev 0.113
+  Ink | 6.001 f9 ratio 0.909 tf 42 travel 0.127 dev 0.026
+  Ink | 2.001 f9 ratio 0.909 tf 42 travel 0.127 dev 0.026
+  Shutter blade f696 ratio 1.000 tf 0 travel 2.210 dev 2.026
+  Shutter blade.001 f696 ratio 1.000 tf 0 travel 2.210 dev 2.026
+  Ink | [#2 f9 ratio 0.909 tf 42 travel 0.128 dev 0.026
+  Ink | ,#2 f9 ratio 0.909 tf 42 travel 0.127 dev 0.026
+  Ink | ]#2 f9 ratio 0.909 tf 42 travel 0.297 dev 0.113
+  Ink | 6.001#2 f9 ratio 0.909 tf 42 travel 0.127 dev 0.026
+PARTIAL-GROW 47 start-frames [(9, 1), (128, 43), (1453, 3)]
+  B045 | speed f1453 ratio 0.684 tf 1 travel 0.000 dev 0.000
+  B045 | Highlight.002 f1453 ratio 0.684 tf 1 travel 0.429 dev 0.047
+  Arrowhead.014 f1453 ratio 0.684 tf 1 travel 0.857 dev 0.093
+  Coordinates | ink.001 f9 ratio 0.643 tf 42 travel 0.173 dev 0.060
+  B038 | Plumb line f128 ratio 0.803 tf 59 travel 0.000 dev 0.000
+  Drop | warm core f128 ratio 0.803 tf 59 travel 0.014 dev 0.000
+  Drop | warm edge f128 ratio 0.803 tf 59 travel 0.014 dev 0.000
+  Drop | warm core.001 f128 ratio 0.803 tf 59 travel 0.073 dev 0.009
+  Drop | warm edge.001 f128 ratio 0.803 tf 59 travel 0.073 dev 0.009
+  Drop | warm core.002 f128 ratio 0.803 tf 59 travel 0.132 dev 0.016
+  Drop | warm edge.002 f128 ratio 0.803 tf 59 travel 0.132 dev 0.016
+  Drop | warm core.003 f128 ratio 0.803 tf 59 travel 0.191 dev 0.023
+  Drop | warm edge.003 f128 ratio 0.803 tf 59 travel 0.191 dev 0.023
+  Drop | warm core.004 f128 ratio 0.803 tf 59 travel 0.250 dev 0.030
+GROW-SLIDE 0 start-frames []
+grow tf>30 18
+  slow B037 | Size f76 tf 36 ratio 0.002
+  slow Principal measure f76 tf 36 ratio 0.002
+  slow B037 | History f76 tf 36 ratio 0.002
+  slow Principal measure.001 f76 tf 36 ratio 0.002
+  slow B037 | Radial light f154 tf 39 ratio 0.066
+  slow B037 | Radial light edge f154 tf 39 ratio 0.066
+  slow Focus ring f154 tf 39 ratio 0.066
+  slow B037 | Radial light.001 f463 tf 38 ratio 0.066
+  slow B037 | Radial light edge.001 f463 tf 38 ratio 0.066
+  slow Focus ring.001 f463 tf 38 ratio 0.066
+  slow Third slot | , f20 tf 31 ratio 0.027
+  slow Ink | ,.002 f20 tf 31 ratio 0.027
+  slow Third slot | 0 f20 tf 31 ratio 0.027
+  slow Ink | 0 f20 tf 31 ratio 0.027
+nonfinite present frames total 588
+entrances.csv rows 446

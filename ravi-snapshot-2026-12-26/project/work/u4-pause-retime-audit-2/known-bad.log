@@ -1,0 +1,15 @@
+KNOWN-BAD no-comma 3-sentence beat, gaps 0.46/0.37 (B037 live shape): got [('sentence', 'UNDER'), ('sentence', 'UNDER')] want [('sentence', 'UNDER'), ('sentence', 'UNDER')] ok
+KNOWN-BAD planted sentence pause 2.00 s, no-comma beat: got [('sentence', 'OVER')] want [('sentence', 'OVER')] ok
+KNOWN-BAD sentence pause 0.85 s control, no-comma beat: got [('sentence', 'OK')] want [('sentence', 'OK')] ok
+KNOWN-BAD comma+sentence beat, gaps at sentences 0.42/0.39 (B045 live shape): got [('sentence', 'UNDER'), ('sentence', 'UNDER')] want [('sentence', 'UNDER'), ('sentence', 'UNDER')] ok
+KNOWN-BAD sentence then comma boundaries, gaps 0.37/0.30: got [('sentence', 'UNDER'), ('phrase', 'UNJUDGED-phrase')] want [('sentence', 'UNDER'), ('phrase', 'UNJUDGED-phrase')] ok
+KNOWN-BAD comma-only beat, gap 0.64 (B036 live shape): got [('phrase', 'UNJUDGED-phrase')] want [('phrase', 'UNJUDGED-phrase')] ok
+KNOWN-BAD no-boundary beat, hesitation gap 0.31 (B048 live shape): got [('phrase', 'UNJUDGED-phrase')] want [('phrase', 'UNJUDGED-phrase')] ok
+KNOWN-BAD question inside beat, gap 1.62 (B047 live shape): got [('rhetorical', 'OVER')] want [('rhetorical', 'OVER')] ok
+KNOWN-BAD one comma, two gaps: comma gap + extra hesitation: got [('phrase', 'UNJUDGED-phrase'), ('phrase', 'UNJUDGED-phrase')] want [('phrase', 'UNJUDGED-phrase'), ('phrase', 'UNJUDGED-phrase')] ok
+KNOWN-BAD inter after question 2.20: got ('rhetorical', 'OVER') want ('rhetorical', 'OVER') ok
+KNOWN-BAD inter after question 1.60: got ('rhetorical', 'OK') want ('rhetorical', 'OK') ok
+KNOWN-BAD inter idea 1.90: got ('idea', 'OVER') want ('idea', 'OVER') ok
+KNOWN-BAD inter idea 1.30: got ('idea', 'OK') want ('idea', 'OK') ok
+KNOWN-BAD unseen kind 'Sentence': refused by name (unknown pause kind 'Sentence': expected one of ('sentence', 'idea', 'rhetorical', 'phrase')) ok
+KNOWN-BAD PASS
