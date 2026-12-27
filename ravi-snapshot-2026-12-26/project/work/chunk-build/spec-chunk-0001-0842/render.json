@@ -1,0 +1,136 @@
+{
+ "_status": "filled U3-SPEC-FILL Dec 25 2026 from accepted v6 dump (check_dump PASS, 4084 frames); owned TODO rows name their job",
+ "layer": 0,
+ "preset": "kit/render_preset.PRESET (Cycles, 3 samples, filter 1.5 Blackman-Harris)",
+ "name": "03 \u2022 Plane and direction",
+ "frame_start": 1,
+ "frame_end": 4084,
+ "fps": 30,
+ "resolution": [
+  1280,
+  720
+ ],
+ "percent": 100,
+ "view_transform": "Standard",
+ "look": "None",
+ "exposure": 0.0,
+ "gamma": 1.0,
+ "film_transparent": false,
+ "motion_blur": false,
+ "compositor": false,
+ "view_layers": [
+  "ViewLayer"
+ ],
+ "v6_view_layers": [
+  [
+   "ViewLayer",
+   false
+  ],
+  [
+   "Paper profile",
+   true
+  ],
+  [
+   "Solid hull",
+   true
+  ]
+ ],
+ "v6_compositor": true,
+ "camera": "Camera | Wide \u2192 Tray",
+ "world": {
+  "name": "Atelier",
+  "color": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "use_nodes": false
+ },
+ "markers": [
+  [
+   "B021",
+   1
+  ],
+  [
+   "B022",
+   195
+  ],
+  [
+   "B023",
+   436
+  ],
+  [
+   "B024",
+   661
+  ],
+  [
+   "B025",
+   856
+  ],
+  [
+   "B026",
+   1091
+  ],
+  [
+   "B027",
+   1304
+  ],
+  [
+   "B028",
+   1664
+  ],
+  [
+   "B029",
+   1896
+  ],
+  [
+   "B030",
+   2176
+  ],
+  [
+   "B031",
+   2491
+  ],
+  [
+   "B032",
+   2571
+  ],
+  [
+   "B033",
+   2928
+  ],
+  [
+   "B034",
+   3228
+  ],
+  [
+   "B035",
+   3461
+  ],
+  [
+   "B035.1",
+   3854
+  ],
+  [
+   "B036",
+   4053
+  ]
+ ],
+ "v6_cycles": {
+  "samples": 3,
+  "adaptive": false,
+  "denoise": false,
+  "max_bounces": 0,
+  "transparent": 5,
+  "device": "CPU",
+  "persistent": true,
+  "filter": 1.5,
+  "light_tree": false
+ },
+ "scene_props": {
+  "lead_frames": 26,
+  "unit": 3,
+  "preceding frames": 4104
+ },
+ "intended": "renderer: v6 fast compositor + cached plates -> one view layer full Cycles kit preset (one production method film-wide)"
+}

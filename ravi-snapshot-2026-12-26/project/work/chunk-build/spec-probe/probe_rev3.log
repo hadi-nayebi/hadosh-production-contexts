@@ -1,0 +1,6 @@
+signature params ['score_wav', 'takes', 'frames', 'out_wav', 'pauses', 'score_offset', 'gain', 'gain_env', 'env_unit', 'effects', 'end_fade']
+unmapped ['out_wav', 'pauses', 'gain_env', 'env_unit']
+CAUGHT pauses = plan.json pause map (takes from v6 dump already retimed -> voice shifted twice)
+CAUGHT gain_env added (bed already carries ducking envelope -> double duck)
+CAUGHT env_unit frame
+RESULT: no hole

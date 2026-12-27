@@ -1,0 +1,745 @@
+1
+00:00:00,900 --> 00:00:04,300
+Have you ever wondered how a
+language model turns words into numbers
+
+2
+00:00:04,300 --> 00:00:05,800
+without losing their meaning?
+
+3
+00:00:07,200 --> 00:00:10,933
+Suppose I gave you every word in English,
+and asked you to do one thing.
+
+4
+00:00:11,500 --> 00:00:12,967
+Turn each word into numbers
+
+5
+00:00:12,967 --> 00:00:16,500
+in such a way that a computer
+could understand what they mean.
+
+6
+00:00:16,500 --> 00:00:17,733
+Where would you begin?
+
+7
+00:00:18,833 --> 00:00:22,367
+At a few points, we will stop just
+where that idea runs into trouble.
+
+8
+00:00:22,500 --> 00:00:25,667
+Before the answer appears,
+try to find the next move.
+
+9
+00:00:26,200 --> 00:00:29,333
+Starting with what you already know
+about words and numbers,
+
+10
+00:00:29,333 --> 00:00:31,333
+you can discover some of the reasoning
+
+11
+00:00:31,333 --> 00:00:34,433
+behind the language model
+that researchers at Google built.
+
+12
+00:00:35,733 --> 00:00:37,033
+And the picture you develop
+
+13
+00:00:37,033 --> 00:00:40,300
+here will be one of our tools
+throughout the rest of the series.
+
+14
+00:00:40,900 --> 00:00:42,433
+Let’s try the simplest thing.
+
+15
+00:00:43,267 --> 00:00:44,633
+One number for every word.
+
+16
+00:00:44,633 --> 00:00:48,067
+Say canoe is two, yacht is four,
+and galleon is eight.
+
+17
+00:00:48,733 --> 00:00:52,833
+Give the computer a four and this list,
+and it can look up the word yacht.
+
+18
+00:00:53,633 --> 00:00:55,800
+So one number can serve as a name tag.
+
+19
+00:00:56,867 --> 00:00:58,800
+But suppose you only had the numbers.
+
+20
+00:00:58,800 --> 00:01:01,767
+What could they tell you
+about the meanings of the words?
+
+21
+00:01:02,733 --> 00:01:05,433
+Look at four and eight.
+Eight is twice four.
+
+22
+00:01:05,433 --> 00:01:08,867
+Was there anything in the word
+galleon that meant twice a yacht?
+
+23
+00:01:09,633 --> 00:01:14,233
+Watch what happens if we trade two labels.
+Now a canoe is twice a yacht.
+
+24
+00:01:14,233 --> 00:01:16,633
+Did we just discover
+something about canoes?
+
+25
+00:01:17,600 --> 00:01:19,900
+We could give anything
+twice yacht's number
+
+26
+00:01:19,900 --> 00:01:21,567
+by putting its name over eight.
+
+27
+00:01:21,700 --> 00:01:24,467
+That "twice" belongs to the numbers,
+not to the words.
+
+28
+00:01:24,467 --> 00:01:28,500
+The arithmetic relationship was there
+before we put a single word on the line.
+
+29
+00:01:32,233 --> 00:01:34,733
+Maybe we could choose
+the numbers more carefully.
+
+30
+00:01:34,733 --> 00:01:37,600
+Suppose we put these three vessels
+in order by size.
+
+31
+00:01:37,600 --> 00:01:39,567
+Now farther right means larger.
+
+32
+00:01:40,500 --> 00:01:43,433
+But a galleon also brings to mind
+an earlier era.
+
+33
+00:01:43,433 --> 00:01:46,467
+Where on this size line
+could you move it to show that?
+
+34
+00:01:48,000 --> 00:01:50,900
+Move it left
+and the size number gets smaller.
+
+35
+00:01:50,900 --> 00:01:52,833
+Move it right and it gets larger.
+
+36
+00:01:52,833 --> 00:01:55,333
+Both moves change
+what we're saying about size.
+
+37
+00:01:56,000 --> 00:01:58,800
+So one number can identify a word.
+
+38
+00:01:58,833 --> 00:02:01,200
+And if we assign the numbers
+by one property,
+
+39
+00:02:01,767 --> 00:02:04,500
+their order can express
+one aspect of meaning.
+
+40
+00:02:06,100 --> 00:02:08,800
+We want to build a map
+of meaning for all words.
+
+41
+00:02:08,800 --> 00:02:12,700
+What could we add to represent
+the galleon's size and era independently?
+
+42
+00:02:14,667 --> 00:02:15,800
+You guessed it right.
+
+43
+00:02:15,800 --> 00:02:18,100
+You can add one more number to every word.
+
+44
+00:02:18,100 --> 00:02:22,067
+With two numbers, we can now place
+every word at a point on a plane.
+
+45
+00:02:22,500 --> 00:02:23,833
+Think about the galleon.
+
+46
+00:02:23,833 --> 00:02:27,100
+On our line, we had a place
+for it among the larger boats.
+
+47
+00:02:27,100 --> 00:02:29,300
+Where could we move it
+to show its history?
+
+48
+00:02:30,767 --> 00:02:32,567
+Let's use the space above the line
+
+49
+00:02:32,567 --> 00:02:35,000
+for boats whose designs
+go back a long way,
+
+50
+00:02:35,000 --> 00:02:37,800
+and the space below
+for more recent designs.
+
+51
+00:02:38,433 --> 00:02:39,433
+What about a yacht?
+
+52
+00:02:39,433 --> 00:02:42,733
+Picture one with a modern design,
+about as big as the galleon.
+
+53
+00:02:42,733 --> 00:02:43,767
+Where would it go?
+
+54
+00:02:45,333 --> 00:02:47,100
+And where would you put a runabout?
+
+55
+00:02:47,100 --> 00:02:48,267
+It's a small motorboat,
+
+56
+00:02:48,267 --> 00:02:50,700
+so it belongs on the modern side
+with the yacht,
+
+57
+00:02:50,700 --> 00:02:52,233
+over toward the smaller boats.
+
+58
+00:02:52,600 --> 00:02:55,367
+On the line,
+we could arrange these boats by size.
+
+59
+00:02:55,367 --> 00:02:58,833
+On the plane, we can see
+how they compare both size and history.
+
+60
+00:03:00,600 --> 00:03:03,267
+Now draw an arrow
+from the center to each word.
+
+61
+00:03:03,267 --> 00:03:06,733
+Unlike a single number,
+two numbers start to point in a direction.
+
+62
+00:03:06,733 --> 00:03:10,567
+And a direction fits words and their
+meanings better than a single value.
+
+63
+00:03:12,300 --> 00:03:14,267
+Think about a canoe and a kayak.
+
+64
+00:03:14,267 --> 00:03:18,567
+Both are small boats with long histories.
+Which way would their arrows point?
+
+65
+00:03:19,933 --> 00:03:22,267
+They point almost the same way.
+
+66
+00:03:22,267 --> 00:03:23,467
+Now look at the yacht.
+
+67
+00:03:23,467 --> 00:03:26,300
+It's larger,
+and its design is more recent.
+
+68
+00:03:26,500 --> 00:03:28,500
+Its arrow points a different way.
+
+69
+00:03:29,367 --> 00:03:32,633
+With one number,
+we could only say bigger or smaller.
+
+70
+00:03:32,633 --> 00:03:35,500
+With a direction, we can see
+that the canoe and kayak
+
+71
+00:03:35,500 --> 00:03:38,867
+are alike in more than one way:
+in size and in history.
+
+72
+00:03:39,433 --> 00:03:41,333
+Let's add a few more vessel words.
+
+73
+00:03:42,400 --> 00:03:45,200
+The canoe and kayak pointed
+almost the same way.
+
+74
+00:03:45,200 --> 00:03:47,800
+Their direction gave us
+a clue to their meaning.
+
+75
+00:03:47,800 --> 00:03:52,567
+Now look at the canoe and the hovercraft.
+Their arrows point almost opposite ways.
+
+76
+00:03:52,567 --> 00:03:54,067
+Yet both are boats.
+
+77
+00:03:55,167 --> 00:03:59,333
+Let's keep that picture for later.
+Now, back to the tray.
+
+78
+00:03:59,333 --> 00:04:03,167
+Can you spot another pair
+whose arrows point in similar directions?
+
+79
+00:04:04,667 --> 00:04:06,600
+Look at houseboat and speedboat.
+
+80
+00:04:06,600 --> 00:04:11,433
+Their arrows point almost the same way.
+Which one would you expect to move faster?
+
+81
+00:04:13,100 --> 00:04:16,867
+They're similar in size and history,
+but the speedboat is faster.
+
+82
+00:04:17,100 --> 00:04:19,067
+Where could that show on this map?
+
+83
+00:04:20,667 --> 00:04:24,467
+Slide the speedboat across the tray.
+Its size or history changes.
+
+84
+00:04:25,967 --> 00:04:30,833
+So speed needs its own direction,
+perpendicular to both. Can you find it?
+
+85
+00:04:32,933 --> 00:04:34,000
+You guessed it again.
+
+86
+00:04:34,000 --> 00:04:37,033
+We need a third number,
+pointing straight up from the tray.
+
+87
+00:04:38,733 --> 00:04:40,967
+Let this grid mark a reference speed.
+
+88
+00:04:40,967 --> 00:04:44,467
+The speedboat points above it.
+The slower houseboat points below.
+
+89
+00:04:44,867 --> 00:04:48,300
+Watch the speedboat rise.
+Its mark on the tray stays put.
+
+90
+00:04:48,300 --> 00:04:50,733
+Speed changes
+without touching size or history.
+
+91
+00:04:51,467 --> 00:04:55,167
+What would our map look like if
+we gave every vessel a number for speed?
+
+92
+00:04:57,567 --> 00:04:59,733
+Let's keep a picture of this pattern, too.
+
+93
+00:04:59,900 --> 00:05:02,567
+Which two arrows still
+point almost the same way?
+
+94
+00:05:04,033 --> 00:05:05,933
+Look at the houseboat and the cutter.
+
+95
+00:05:06,700 --> 00:05:08,233
+This cutter patrols the coast.
+
+96
+00:05:08,233 --> 00:05:10,467
+On our map, it comes close
+to the houseboat
+
+97
+00:05:10,467 --> 00:05:12,400
+in size, history, and speed.
+
+98
+00:05:12,833 --> 00:05:14,900
+But the houseboat was designed
+to be a home.
+
+99
+00:05:14,900 --> 00:05:16,533
+Where does that purpose show up?
+
+100
+00:05:18,433 --> 00:05:20,700
+Move it this way, and its size changes.
+
+101
+00:05:20,700 --> 00:05:23,967
+This way changes its history.
+Lift it, and its speed changes.
+
+102
+00:05:24,433 --> 00:05:27,833
+To give purpose a direction of its own,
+we'd need a fourth number.
+
+103
+00:05:28,400 --> 00:05:29,633
+Where could its arrow go?
+
+104
+00:05:29,633 --> 00:05:33,367
+There's no direction left in this room
+that's perpendicular to all three.
+
+105
+00:05:33,733 --> 00:05:36,967
+Let's step inside the computer
+and look at our map another way.
+
+106
+00:05:38,200 --> 00:05:41,667
+Remember this photograph?
+We gave each boat word two numbers,
+
+107
+00:05:41,667 --> 00:05:45,933
+one for size and one for history.
+Together they gave each word a direction.
+
+108
+00:05:49,133 --> 00:05:51,333
+Then we gave speed its own axis.
+
+109
+00:05:51,333 --> 00:05:55,533
+That third number lifted some arrows
+above the plane and sent others below it.
+
+110
+00:05:55,733 --> 00:05:58,267
+Here, each boat sits
+at the tip of its arrow.
+
+111
+00:05:58,267 --> 00:06:02,300
+Size, history, and speed show
+how one differs from the next.
+
+112
+00:06:02,433 --> 00:06:04,233
+But what makes them all boats?
+
+113
+00:06:05,067 --> 00:06:09,000
+What they share needs one more direction,
+perpendicular to all three.
+
+114
+00:06:09,000 --> 00:06:12,600
+In the workshop there was no room for it.
+In here, there is.
+
+115
+00:06:12,900 --> 00:06:14,100
+Look closer.
+
+116
+00:06:16,500 --> 00:06:19,467
+Keep the tips where they are,
+and follow the arrows back.
+
+117
+00:06:19,467 --> 00:06:20,600
+They don't start here.
+
+118
+00:06:20,600 --> 00:06:23,000
+Their origin is much, much farther away.
+
+119
+00:06:23,233 --> 00:06:26,067
+From the side,
+most of each arrow runs together.
+
+120
+00:06:26,267 --> 00:06:30,833
+There are two ways to draw these arrows.
+As straight lines from the distant origin.
+
+121
+00:06:32,033 --> 00:06:36,500
+Or bend them at the local origin.
+Their fourth coordinate is identical.
+
+122
+00:06:36,533 --> 00:06:39,167
+Here we magnify the differences
+in the other three.
+
+123
+00:06:39,167 --> 00:06:41,000
+We'll stay with the straight lines,
+
+124
+00:06:41,000 --> 00:06:43,400
+and bring the local view back
+when we need it.
+
+125
+00:06:43,767 --> 00:06:48,600
+On the tray, those tips looked far apart,
+as if each boat pointed its own way.
+
+126
+00:06:48,600 --> 00:06:51,433
+From here, they point almost the same way.
+
+127
+00:06:51,700 --> 00:06:53,600
+This middle arrow is their average.
+
+128
+00:06:53,600 --> 00:06:57,333
+Here in concept space,
+it stands for what makes a boat a boat.
+
+129
+00:06:57,333 --> 00:06:59,033
+Let's make up a word for it.
+
+130
+00:06:59,033 --> 00:07:00,100
+Boatness.
+
+131
+00:07:00,100 --> 00:07:02,600
+We usually add "ness" to adjectives.
+
+132
+00:07:02,600 --> 00:07:06,033
+Kind becomes kindness.
+Dark becomes darkness.
+
+133
+00:07:06,033 --> 00:07:07,400
+But boat is a noun.
+
+134
+00:07:07,400 --> 00:07:10,333
+We just made up a word,
+and somehow you understood it.
+
+135
+00:07:10,333 --> 00:07:11,567
+We'll come back to that.
+
+136
+00:07:11,900 --> 00:07:15,200
+Now look back down that arrow,
+toward the local origin.
+
+137
+00:07:15,200 --> 00:07:16,667
+As the shafts line up,
+
+138
+00:07:16,667 --> 00:07:20,000
+the pattern from our second photograph
+comes back into view.
+
+139
+00:07:20,433 --> 00:07:21,933
+Our workshop map had a limit.
+
+140
+00:07:21,933 --> 00:07:25,633
+The houseboat and the cutter came close
+on size, age, and speed.
+
+141
+00:07:26,267 --> 00:07:28,367
+One was designed to be a home.
+
+142
+00:07:28,367 --> 00:07:30,067
+The other was built to patrol.
+
+143
+00:07:30,067 --> 00:07:33,200
+Where could we put that difference
+on our three axes?
+
+144
+00:07:33,800 --> 00:07:36,300
+We could describe these boats
+with many more properties.
+
+145
+00:07:36,300 --> 00:07:39,500
+We chose three because we can picture
+three dimensions at once.
+
+146
+00:07:40,500 --> 00:07:42,267
+So let's choose a different three.
+
+147
+00:07:44,367 --> 00:07:47,500
+Try price,
+how much a boat can carry,
+
+148
+00:07:47,500 --> 00:07:49,433
+and the time people spend on board.
+
+149
+00:07:50,267 --> 00:07:53,833
+Together, they turn boats with
+similar uses toward similar directions.
+
+150
+00:07:54,867 --> 00:07:56,367
+Some boats carry goods.
+
+151
+00:07:56,967 --> 00:08:00,033
+Others are built for sport or patrol.
+
+152
+00:08:00,033 --> 00:08:01,533
+A cruise ship and a houseboat
+
+153
+00:08:01,533 --> 00:08:03,733
+both make room for people to stay aboard.
+
+154
+00:08:04,433 --> 00:08:08,433
+Look at the houseboat.
+
+155
+00:08:08,433 --> 00:08:10,933
+That little step from the tip
+of boatness sets it apart.
+
+156
+00:08:10,933 --> 00:08:12,700
+Where does that direction come from?
+
+157
+00:08:14,400 --> 00:08:17,767
+Let's take a copy of that little step
+back to the common origin.
+
+158
+00:08:18,633 --> 00:08:21,533
+As the copy grows,
+it still points the same way.
+
+159
+00:08:22,400 --> 00:08:24,767
+That step points toward the idea
+of a house.
+
+160
+00:08:25,133 --> 00:08:28,233
+It is part of what makes the houseboat
+a boat you can live on.
+
+161
+00:08:29,333 --> 00:08:33,500
+As we draw closer,
+the house arrow resolves into a cluster.
+
+162
+00:08:34,867 --> 00:08:36,933
+The direction we followed was its average.
+

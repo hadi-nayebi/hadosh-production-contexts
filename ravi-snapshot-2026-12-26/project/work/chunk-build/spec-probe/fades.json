@@ -1,0 +1,162 @@
+{
+ "_status": "filled U3-SPEC-FILL Dec 25 2026 from accepted v6 dump (check_dump PASS, 4084 frames); owned TODO rows name their job",
+ "schema": "sz-fades/1",
+ "property": "sz_fade",
+ "layer": "fades",
+ "kit": "kit/fades.py apply_spec / key_fade; sz_fade on the library reference (ensure_fade_property), never on override members",
+ "groups": [
+  {
+   "id": "F-126-paper-canoe",
+   "control": "Sticker | canoe",
+   "members": [
+    "Canoe | Cut board",
+    "Canoe | Painted cedar and thwarts"
+   ],
+   "member_names": [
+    "Canoe | Cut board",
+    "Canoe | Painted cedar and thwarts"
+   ],
+   "kind": "exit",
+   "first": 126,
+   "last": 146,
+   "curve": "bezier_flat",
+   "handle": 0.02,
+   "handle_source": "fit to v6 compositor Crossfade Fac keys 126->146 (max residual 0.000953)",
+   "hide_after": true,
+   "path": "driver",
+   "asset_type": "paper canoe",
+   "reason": "paper canoe dissolves to the 3D hull over the shared keel f126-146 in v6; GEN one view layer, kit fade"
+  },
+  {
+   "id": "F-126-hull-canoe",
+   "control": "Model | canoe",
+   "members": [
+    "B022 | Stud",
+    "Fleet | Canoe",
+    "Porcelain pin.023",
+    "Porcelain pin.024",
+    "Porcelain pin.025"
+   ],
+   "member_names": [
+    "B022 | Stud",
+    "Fleet | Canoe",
+    "Porcelain pin.023",
+    "Porcelain pin.024",
+    "Porcelain pin.025"
+   ],
+   "kind": "enter",
+   "first": 126,
+   "last": 146,
+   "curve": "bezier_flat",
+   "handle": 0.02,
+   "handle_source": "fit to v6 compositor Crossfade Fac keys 126->146 (max residual 0.000953)",
+   "hide_after": false,
+   "path": "driver",
+   "asset_type": "hull canoe",
+   "reason": "3D hull canoe enters under the paper dissolve f126-146 in v6; GEN one view layer, kit fade"
+  },
+  {
+   "id": "F-126-paper-galleon",
+   "control": "Sticker | galleon",
+   "members": [
+    "Galleon | Cut board",
+    "Galleon | Ocean enamel and brass gunports",
+    "Galleon | Rigging and square sails"
+   ],
+   "member_names": [
+    "Galleon | Cut board",
+    "Galleon | Ocean enamel and brass gunports",
+    "Galleon | Rigging and square sails"
+   ],
+   "kind": "exit",
+   "first": 126,
+   "last": 146,
+   "curve": "bezier_flat",
+   "handle": 0.02,
+   "handle_source": "fit to v6 compositor Crossfade Fac keys 126->146 (max residual 0.000953)",
+   "hide_after": true,
+   "path": "driver",
+   "asset_type": "paper galleon",
+   "reason": "paper galleon dissolves to the 3D hull over the shared keel f126-146 in v6; GEN one view layer, kit fade"
+  },
+  {
+   "id": "F-126-hull-galleon",
+   "control": "Model | galleon",
+   "members": [
+    "B022 | Stud.002",
+    "Fleet | Galleon",
+    "Porcelain pin.029",
+    "Porcelain pin.030",
+    "Porcelain pin.031"
+   ],
+   "member_names": [
+    "B022 | Stud.002",
+    "Fleet | Galleon",
+    "Porcelain pin.029",
+    "Porcelain pin.030",
+    "Porcelain pin.031"
+   ],
+   "kind": "enter",
+   "first": 126,
+   "last": 146,
+   "curve": "bezier_flat",
+   "handle": 0.02,
+   "handle_source": "fit to v6 compositor Crossfade Fac keys 126->146 (max residual 0.000953)",
+   "hide_after": false,
+   "path": "driver",
+   "asset_type": "hull galleon",
+   "reason": "3D hull galleon enters under the paper dissolve f126-146 in v6; GEN one view layer, kit fade"
+  },
+  {
+   "id": "F-126-paper-yacht",
+   "control": "Sticker | yacht",
+   "members": [
+    "Yacht | Cut board",
+    "Yacht | Porcelain decks and glazing"
+   ],
+   "member_names": [
+    "Yacht | Cut board",
+    "Yacht | Porcelain decks and glazing"
+   ],
+   "kind": "exit",
+   "first": 126,
+   "last": 146,
+   "curve": "bezier_flat",
+   "handle": 0.02,
+   "handle_source": "fit to v6 compositor Crossfade Fac keys 126->146 (max residual 0.000953)",
+   "hide_after": true,
+   "path": "driver",
+   "asset_type": "paper yacht",
+   "reason": "paper yacht dissolves to the 3D hull over the shared keel f126-146 in v6; GEN one view layer, kit fade"
+  },
+  {
+   "id": "F-126-hull-yacht",
+   "control": "Model | yacht",
+   "members": [
+    "B022 | Stud.001",
+    "Fleet | Yacht",
+    "Porcelain pin.026",
+    "Porcelain pin.027",
+    "Porcelain pin.028"
+   ],
+   "member_names": [
+    "B022 | Stud.001",
+    "Fleet | Yacht",
+    "Porcelain pin.026",
+    "Porcelain pin.027",
+    "Porcelain pin.028"
+   ],
+   "kind": "enter",
+   "first": 126,
+   "last": 146,
+   "curve": "bezier_flat",
+   "handle": 0.02,
+   "handle_source": "fit to v6 compositor Crossfade Fac keys 126->146 (max residual 0.000953)",
+   "hide_after": false,
+   "path": "driver",
+   "asset_type": "hull yacht",
+   "reason": "3D hull yacht enters under the paper dissolve f126-146 in v6; GEN one view layer, kit fade"
+  }
+ ],
+ "no_gen_fade": []
+}
