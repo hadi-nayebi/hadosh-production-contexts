@@ -1,0 +1,11 @@
+BUILD c01 rc 0 blend sha256 eb1a4de36cb57537aa9c0ed2dff932cf0d72b00da973e4a7b026ea28fa33e430 dump 1-710 rc 0
+COMPARE CRASH IndexError head_geometry_fail line 465 genname without pipe
+GATE FAIL G11 only 12 failing pairs G0 G8 G9 G10 ZAX FONT PASS
+REFV5 PASS exit 0 speedboat f13-60
+CUT P=119 drop 120-128 cam 0 flips 0 max_px 0.43
+FILM CHECKS PASS B023 drawn 0 leaders f1-17 focus f182-235 f440-492 spindle f58
+RETIME 1962 to 1950 curve_mismatches 0 pauses [[119,-9],[1290,-3]]
+DRAFT rendered_frames 224 step 3 percent 40 samples 1 draft-frames PASS
+CHUNK mp4 frames 671 512x288 22.366667s sha256 0273fcb4b6ad23be285a981af2500e24ce7563183aaff8982e9846cd89227f9c
+JOINED mp4 frames 8859 512x288 295.3s sha256 d462e5c4114bd8fd9e4cf96863a0ce8f95b7ffb2fbd2f359d968cdf922d1264d
+STILLS 23 png f1 f10 f20 f58-70 f120 f143 f189 f216 f277 f447 f600

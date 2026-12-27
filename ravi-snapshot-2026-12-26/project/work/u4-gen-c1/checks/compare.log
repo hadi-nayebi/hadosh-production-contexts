@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/unit4-build/compare_gen_u4.py", line 944, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/unit4-build/compare_gen_u4.py", line 719, in main
+    else head_geometry_fail(f, name, genname))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/unit4-build/compare_gen_u4.py", line 465, in head_geometry_fail
+    rod_id = genname.split('| ', 1)[1]
+             ~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
