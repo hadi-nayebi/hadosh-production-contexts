@@ -1,0 +1,262 @@
+PASS gate: no bypass flag or environment override
+PASS gate: draft/still never run kit/ci.py (Blender never waits on code tests)
+PASS gate: required film checks are draft-frames + every-frame-compare
+PASS gate: ci_info on a missing ci-last.json is information, never a verdict
+PASS render_chunk, code tests film_fail: Blender ran, prep + frame check ran, exit 0
+PASS render_chunk, code tests film_fail: gate logged ADMIT (information only), draft-frames PASS recorded beside the draft
+PASS render_chunk, code tests report_fail_only: Blender ran, prep + frame check ran, exit 0
+PASS render_chunk, code tests report_fail_only: gate logged ADMIT (information only), draft-frames PASS recorded beside the draft
+PASS render_chunk, code tests ok: Blender ran, prep + frame check ran, exit 0
+PASS render_chunk, code tests ok: gate logged ADMIT (information only), draft-frames PASS recorded beside the draft
+PASS render_chunk, code tests crash: Blender ran, prep + frame check ran, exit 0
+PASS render_chunk, code tests crash: gate logged ADMIT (information only), draft-frames PASS recorded beside the draft
+PASS render_chunk, code tests exit0_no_verdict: Blender ran, prep + frame check ran, exit 0
+PASS render_chunk, code tests exit0_no_verdict: gate logged ADMIT (information only), draft-frames PASS recorded beside the draft
+PASS render_chunk, code tests exit0_refused_line: Blender ran, prep + frame check ran, exit 0
+PASS render_chunk, code tests exit0_refused_line: gate logged ADMIT (information only), draft-frames PASS recorded beside the draft
+PASS render_chunk, code tests exit2: Blender ran, prep + frame check ran, exit 0
+PASS render_chunk, code tests exit2: gate logged ADMIT (information only), draft-frames PASS recorded beside the draft
+PASS render_chunk, code tests signal: Blender ran, prep + frame check ran, exit 0
+PASS render_chunk, code tests signal: gate logged ADMIT (information only), draft-frames PASS recorded beside the draft
+PASS render_chunk, code tests missing: Blender ran, prep + frame check ran, exit 0
+PASS render_chunk, code tests missing: gate logged ADMIT (information only), draft-frames PASS recorded beside the draft
+PASS render_chunk, frame check fails: recorded FAIL beside the draft, exit non-zero
+PASS render_chunk with film_gate.py deleted: exit 4, no Blender
+PASS render_chunk with slot held: SLOT BUSY exit 3 before the gate
+PASS Unit 2 dry run (real draft_core, u2 c01), code tests ok: Blender called with the real frame args + draft params
+PASS Unit 2 dry run (real draft_core, u2 c01), code tests film_fail: Blender called with the real frame args + draft params
+PASS chunk_stills command starts with film_gate still u9 U9-C1 && before mkdir/flock/Blender
+PASS chunk_stills gate part, code tests failing: chain continues (exit 0), next step runs
+PASS record with no manifest (chunk never drawn): refused 4 by name
+PASS record with a malformed check name: refused 4
+PASS record of an extra check with no command: refused 4
+PASS record of a failing check: exit = check rc (3), verdict FAIL written
+PASS deliver, every-frame-compare FAIL: refused 4 naming the check, nothing copied
+PASS deliver, every-frame-compare never recorded: refused naming the missing required check
+PASS deliver, both required PASS on the current manifest: admitted, file copied byte-identical
+PASS deliver admission logged with the delivered SHA-256
+PASS deliver, an extra recorded film check FAILED (required ones PASS): refused naming it
+PASS deliver, chunk re-drawn after its checks passed (manifest changed): refused, PASS belongs to an older draft
+PASS deliver, report assembled from a different blend than the frames: refused
+PASS deliver, corrupt film-checks.json: refused
+PASS deliver unit, one chunk (c02) failed its compare: refused naming u9 c02 only
+PASS deliver joined, its draft part has a failed chunk: refused
+PASS deliver joined, all draft chunks PASS: admitted; the locked part matched by SHA-256 and named
+PASS deliver joined with no draft part at all: refused (nothing to judge)
+PASS deliver given the mp4 instead of its .report.json: refused 4
+PASS unknown entry: usage, exit 4
+PASS classified gate: unit-gate FAIL recorded rc 1
+PASS deliver unit-gate FAIL, no classification record: refused naming it, nothing copied
+PASS classify, a failing/flagged pair missing: refused naming the unclassified pair
+PASS classify, class A present: refused naming it
+PASS classify, clearance-only pair labelled B: refused
+PASS classify, pair the gate does not report: refused naming it
+PASS classify, exact B/C coverage: recorded, note carries FAIL + pending judgment
+PASS deliver classified unit-gate FAIL: admitted, report + log carry FAIL/classification/pending
+PASS deliver, classification record for the wrong chunk: refused naming it
+PASS deliver, another gate row also FAILs on re-judgement: refused naming it
+PASS deliver, gate script edited after classification: refused, reclassify
+PASS record every-frame-compare with a caller command 'true': refused 4 (takes no command), nothing written
+PASS record every-frame-compare with a caller command '/usr/bin/python3 -c pass': refused 4 (takes no command), nothing written
+PASS record draft-frames with a caller command 'u9 c01 --help': refused 4 (takes no command), nothing written
+PASS record draft-frames with a caller command 'c01 --root /tmp': refused 4 (takes no command), nothing written
+PASS record every-frame-compare with a caller command '/usr/bin/python3 unit9-build/compare_gen_probe.py --selftest': refused 4 (takes no command), nothing written
+PASS record every-frame-compare with a pin naming a symlinked compare script: refused 4
+PASS record draft-frames built by film_gate: PASS (rc 0)
+PASS record every-frame-compare built by film_gate: PASS (rc 0)
+PASS T4 deliver chunk, both required PASS by real tools: admitted byte-identical
+PASS deliver, film-checks.json says every-frame-compare PASS via `true`: refused, not film_gate own run
+PASS T6 deliver, MP4 replaced under a passing report: refused (SHA-256 differs), nothing copied
+PASS deliver, report with no out_sha256 (old assembler): refused, re-assemble
+PASS T9 deliver, chunk report without blend_sha256: refused naming blend binding
+PASS deliver, unit report without chunk_blend_sha256: refused
+PASS T10 deliver, unit/chunk '../x'/'c01': refused by name rule
+PASS T10 deliver, unit/chunk 'u9'/'../c01': refused by name rule
+PASS T10 deliver, unit/chunk 'U9'/'c01': refused by name rule
+PASS T10 deliver, unit/chunk ''/'c01': refused by name rule
+PASS T10 deliver, unit/chunk '-u9'/'c01': refused by name rule
+PASS record with unit ../x: refused 4
+PASS T7 deliver joined, failing chunk with its report deleted: refused, not a recorded locked deliverable
+PASS deliver joined with a relative part path: refused naming it
+PASS T8 deliver joined (absolute parts) from another cwd: admitted
+PASS deliver joined, a no-report part absent from locked-parts.json: refused
+PASS deliver joined, the no-report part matches a locked deliverable by SHA-256: admitted, named as locked
+PASS deliver joined, a part changed after the joined film was assembled: refused
+PASS deliver joined, same path but new bytes not in locked-parts.json: refused (locked is by SHA-256, never by path)
+PASS deliver joined with locked-parts.json corrupt: refused naming it
+PASS deliver joined with no part_sha256: refused
+PASS real locked-parts.json: Unit 1 GEN + Unit 2 draft preview, each SHA-256 matches its file
+PASS draft-frames built by film_gate: check u9 c01 --frames 100 --step 3 --percent 40 --samples 1 --blend <manifest blend>, no --root/--help
+PASS draft-frames with a manifest that is not draft_core's full shape: refused 4
+PASS draft-frames with a manifest naming another chunk: refused 4
+PASS compare known-bad pin args --selftest: refused/failed by name, no PASS written
+PASS compare known-bad pin args --help: refused/failed by name, no PASS written
+PASS compare known-bad pin args unknown placeholder: refused/failed by name, no PASS written
+PASS compare known-bad pin args without --out {out}: refused/failed by name, no PASS written
+PASS compare known-bad reference against itself (gen label = ref label): refused/failed by name, no PASS written
+PASS compare known-bad chunk drawn from the reference blend: refused/failed by name, no PASS written
+PASS compare known-bad compare_extras2.py pinned: refused/failed by name, no PASS written
+PASS compare known-bad another unit's compare script: refused/failed by name, no PASS written
+PASS compare known-bad proof from another blend (GEN dump of another blend): refused/failed by name, no PASS written
+PASS compare known-bad chunk frames not covered by the dumps: refused/failed by name, no PASS written
+PASS compare known-bad compare exits 0 but its own proof says FAIL: refused/failed by name, no PASS written
+PASS compare known-bad proof frame range does not cover the chunk (dumps do): refused/failed by name, no PASS written
+PASS compare known-bad reference not the pinned one: refused/failed by name, no PASS written
+PASS compare known-bad script edited after pinning: refused/failed by name, no PASS written
+PASS compare known-bad reference dump bytes differ from the pin: refused/failed by name, no PASS written
+PASS compare known-bad GEN dump changed during the compare run: refused/failed by name, no PASS written
+PASS compare known-bad compare exits 0 but writes no proof: refused/failed by name, no PASS written
+PASS compare known-bad R2b declarations edited after pinning (land 737->760): refused/failed by name, no PASS written
+PASS R2b input edited before the run: refused 4 BEFORE the compare runs (no record written)
+PASS compare known-bad pinned input deleted: refused/failed by name, no PASS written
+PASS compare known-bad pinned input edited during the compare run: refused/failed by name, no PASS written
+PASS compare known-bad compare reads a project file not in the pin: refused/failed by name, no PASS written
+PASS compare known-bad compare reads a file outside the project: refused/failed by name, no PASS written
+PASS compare known-bad compare reads /dev/shm (writable, never system): refused/failed by name, no PASS written
+PASS compare known-bad compare reads an unsealed gen.* file in the dump folder: refused/failed by name, no PASS written
+PASS compare known-bad compare starts a process: refused/failed by name, no PASS written
+PASS compare known-bad compare leaves by os._exit (no trace): refused/failed by name, no PASS written
+PASS compare known-bad proof n_fails "DROP" with verdict PASS: refused/failed by name, no PASS written
+PASS compare known-bad proof n_fails null with verdict PASS: refused/failed by name, no PASS written
+PASS compare known-bad proof n_fails true with verdict PASS: refused/failed by name, no PASS written
+PASS compare known-bad proof n_fails false with verdict PASS: refused/failed by name, no PASS written
+PASS compare known-bad proof n_fails 0.0 with verdict PASS: refused/failed by name, no PASS written
+PASS compare known-bad proof n_fails "0" with verdict PASS: refused/failed by name, no PASS written
+PASS compare known-bad proof n_fails -1 with verdict PASS: refused/failed by name, no PASS written
+PASS compare known-bad GEN header without files_sha256 (old dumper): refused/failed by name, no PASS written
+PASS compare known-bad R2a GEN data file rewritten in place, header unchanged: refused/failed by name, no PASS written
+PASS compare known-bad GEN header content edited after sealing (keys reordered): refused/failed by name, no PASS written
+PASS compare known-bad GEN header without head_sha256: refused/failed by name, no PASS written
+PASS compare known-bad GEN data file truncated (size != shape), seal recomputed: refused/failed by name, no PASS written
+PASS compare known-bad GEN data file deleted: refused/failed by name, no PASS written
+PASS compare known-bad GEN seal naming other files than its shapes: refused/failed by name, no PASS written
+PASS compare known-bad pin without inputs_sha256 (round-3 format): refused/failed by name, no PASS written
+PASS compare known-bad pin input entry is the compare script: refused/failed by name, no PASS written
+PASS compare known-bad pin input entry is a dump file: refused/failed by name, no PASS written
+PASS compare known-bad pin input entry outside the project: refused/failed by name, no PASS written
+PASS compare known-bad pin input with a non-hex hash: refused/failed by name, no PASS written
+PASS compare known-bad pin missing a file the compare reads (empty inputs): refused/failed by name, no PASS written
+PASS compare known-bad compare reads a project file it then deletes: refused/failed by name, no PASS written
+PASS compare known-bad a tracer that records no reads (hook not watching): refused/failed by name, no PASS written
+PASS compare known-bad a tracer writing a misshapen trace (no listings key): refused/failed by name, no PASS written
+PASS compare known-bad open-tracer deleted: refused/failed by name, no PASS written
+PASS every-frame-compare with no pin: refused 4 naming the pin
+PASS honest record draft-frames: PASS
+PASS honest record every-frame-compare: PASS
+PASS compare proof written by the pinned compare at film_gate's own path, PASS
+PASS honest deliver (from cwd /): admitted byte-identical
+PASS deliver known-bad draft-frames record says --help: refused 4 by name, nothing copied
+PASS deliver known-bad draft-frames record with --root elsewhere: refused 4 by name, nothing copied
+PASS deliver known-bad draft-frames record of another blend: refused 4 by name, nothing copied
+PASS deliver known-bad compare record with --selftest command: refused 4 by name, nothing copied
+PASS deliver known-bad compare record of another blend: refused 4 by name, nothing copied
+PASS deliver known-bad compare proof replaced by a FAIL: refused 4 by name, nothing copied
+PASS deliver known-bad script edited after recording: refused 4 by name, nothing copied
+PASS deliver known-bad pin changed after recording: refused 4 by name, nothing copied
+PASS deliver known-bad R1 declarations edited after a PASS record: refused 4 by name, nothing copied
+PASS deliver known-bad R2a GEN data rewritten in place after a PASS record: refused 4 by name, nothing copied
+PASS deliver known-bad open-trace edited after recording: refused 4 by name, nothing copied
+PASS deliver known-bad open-trace deleted after recording: refused 4 by name, nothing copied
+PASS deliver known-bad open-tracer edited after recording: refused 4 by name, nothing copied
+PASS deliver known-bad record lists other input hashes than the pin: refused 4 by name, nothing copied
+PASS deliver known-bad record command without the tracer: refused 4 by name, nothing copied
+PASS deliver known-bad old-format record (round-2 caller command): refused 4 by name, nothing copied
+PASS honest deliver still admitted after every known-bad was undone
+PASS live draft/u2/compare.json: valid pin for unit2-build/compare_gen_fix1.py, reference FIX1 c4b010e9..
+PASS live Unit 2 pin lists the compare data files it reads (traced): intended-differences, layout, fades, look, render
+PASS split-ref compare FAIL: recorded FAIL rc 3 with proof n_fails 1 frames [1, 100], no PASS
+PASS split-ref honest record draft-frames: PASS
+PASS split-ref honest record every-frame-compare: PASS
+PASS split-ref honest deliver: admitted (required_problem re-judges the split reference)
+PASS split-ref known-bad ref_dump_dir 9: refused/failed by name, no PASS written
+PASS split-ref known-bad ref_dump_dir True: refused/failed by name, no PASS written
+PASS split-ref known-bad ref_dump_dir []: refused/failed by name, no PASS written
+PASS split-ref known-bad ref_dump_dir '': refused/failed by name, no PASS written
+PASS split-ref known-bad ref_dump_dir '/tmp': refused/failed by name, no PASS written
+PASS split-ref known-bad ref_dump_dir '../outside': refused/failed by name, no PASS written
+PASS split-ref known-bad ref_dump_dir 'unit9-build/nope': refused/failed by name, no PASS written
+PASS split-ref known-bad split args bare {ref} label: refused/failed by name, no PASS written
+PASS split-ref known-bad split args without --ref: refused/failed by name, no PASS written
+PASS split-ref known-bad another unit's compare_u8.py pinned for u9: refused/failed by name, no PASS written
+PASS split-ref known-bad compare_u9.py SHA mismatch (stale pin): refused/failed by name, no PASS written
+PASS split-ref known-bad split reference bytes differ from the pin: refused/failed by name, no PASS written
+PASS split-ref known-bad pin input entry is a split reference dump file: refused/failed by name, no PASS written
+PASS split-ref known-bad unpinned ref.* file appears in the split folder: refused/failed by name, no PASS written
+PASS split-ref known-bad compare reads an unpinned file in the split folder: refused/failed by name, no PASS written
+PASS split-ref known-bad unknown pin key: refused/failed by name, no PASS written
+PASS pin_compare --ref-dump-dir: honest PASS pin declares ref_dump_dir + --ref {ref_prefix}
+PASS pin_compare without --ref-dump-dir on a split dump: refused 4 naming the reference header
+PASS pin_compare non-PASS honest run: refused 4, pin file unchanged
+PASS pin_compare compare_extras2.py: refused 4 by name before running it
+PASS pin_compare --ref-dump-dir --write: pin written and validates
+PASS live u3 unit compare pin validates, script SHA matches the pin
+PASS live u3 c01 compare pin validates, script SHA matches the pin
+PASS live u3 c02 compare pin validates, script SHA matches the pin
+PASS live u3 c03 compare pin validates, script SHA matches the pin
+PASS live u3 c04 compare pin validates, script SHA matches the pin
+PASS live u3 c05 compare pin validates, script SHA matches the pin
+PASS live u3 c06 compare pin validates, script SHA matches the pin
+PASS live u6 c01 compare pin validates, script SHA matches the pin
+PASS live Unit 6 pin: compare_u6.py + split ref_dump_dir unit6-build/dump + --ref {ref_prefix}
+PASS live Unit 3 pin unchanged: no ref_dump_dir, bare {ref} label args
+PASS chunk pin: c01 with no chunk pin records on the unit pin
+PASS chunk pin: c02 with no chunk pin records on the unit pin
+PASS chunk pin: valid chunk pin wins over the unit pin (record bound to the chunk pin bytes)
+PASS chunk pin: sibling chunk without a chunk pin still records on the unit pin
+PASS chunk pin: chunk pin alone (no unit pin) admits its chunk
+PASS chunk pin: sibling with no pin anywhere refuses by name
+PASS chunk pin known-bad no inputs_sha256: refused by name, no fallback to the unit pin, no PASS written
+PASS chunk pin known-bad symlink to the unit pin: refused by name, no fallback to the unit pin, no PASS written
+PASS chunk pin known-bad broken symlink: refused by name, no fallback to the unit pin, no PASS written
+PASS chunk pin known-bad directory: refused by name, no fallback to the unit pin, no PASS written
+PASS chunk pin known-bad fifo: refused by name, no fallback to the unit pin, no PASS written
+PASS chunk pin malformed list pin: refused by name, no crash, no fallback
+PASS chunk pin malformed string pin: refused by name, no crash, no fallback
+PASS chunk pin malformed number pin: refused by name, no crash, no fallback
+PASS chunk pin malformed null pin: refused by name, no crash, no fallback
+PASS chunk pin malformed bool pin: refused by name, no crash, no fallback
+PASS chunk pin malformed empty dict: refused by name, no crash, no fallback
+PASS chunk pin malformed garbage json: refused by name, no crash, no fallback
+PASS chunk pin malformed empty file: refused by name, no crash, no fallback
+PASS chunk pin malformed unhashable-ish values: refused by name, no crash, no fallback
+PASS chunk pin malformed inputs list: refused by name, no crash, no fallback
+PASS chunk pin malformed wrong unit: refused by name, no crash, no fallback
+PASS chunk pin malformed gen==ref: refused by name, no crash, no fallback
+PASS chunk pin: read_pin returns the chunk pin and its byte SHA
+PASS chunk pin: no-chunk read_pin call unchanged (unit pin)
+PASS assemble fails after writing: old report removed, temp MP4 removed, old MP4 untouched
+DRAFT OK {"kind": "chunk", "out": "/tmp/film-gate-selftest-09tjz_x4/asm-x03c48_t/c01.mp4", "out_sha256": "d5e1fd2d3ca9215684e7fa10c52924dcb79a5797a33d5b9d61940fcf357ece11", "seconds": 0.0}
+PASS assemble passes: written under a temp name, renamed, report carries out_sha256 of the final MP4
+PASS assemble --unit '../x': refused by name rule
+PASS assemble --unit 'U3': refused by name rule
+PASS assemble --unit '-u': refused by name rule
+PASS retime: no record, manifest blend != GEN dump -> old "proof from another blend" refusal
+PASS retime: valid record -> every-frame-compare PASS with retime_sha256 bound
+PASS retime: delivery re-check of the valid record is clean
+PASS retime: span maps draft 1-50 through [[10,-5]] to source 1-55
+PASS retime: record changed after the compare -> delivery refuses
+PASS retime: output edited after PASS -> delivery refuses by re-hash
+PASS retime: output edited -> record refuses
+PASS retime: record source SHA != GEN dump -> refuses (proof from another blend)
+PASS retime: record output SHA != manifest blend -> refuses
+PASS retime: malformed record (missing key) refuses
+PASS retime: malformed record (pauses empty) refuses
+PASS retime: malformed record (new_frames wrong) refuses
+PASS retime: malformed record (bool frames) refuses
+PASS retime: malformed record (other chunk) refuses
+PASS retime: proof covering draft frames 1-50 but not source 1-55 refuses
+PASS retime: chunk without record passes the old way, no retime_sha256 key
+PASS retime_record.py: writes a record with source/output SHA of the files
+PASS retime_record.py refuses: report names another src (nothing written)
+PASS retime_record.py refuses: curve mismatches (nothing written)
+PASS retime_record.py refuses: expect differs (nothing written)
+PASS retime_record.py refuses: orig-from-plan property (nothing written)
+PASS retime_record.py refuses: output replaced by unretimed bytes after the report (nothing written)
+PASS retime_record.py refuses: output edited after the report (nothing written)
+PASS retime_record.py refuses: source replaced with restored old mtime (nothing written)
+PASS retime_record.py refuses: report without dst_sha256 (predates hash binding) (nothing written)
+PASS retime_record.py refuses: malformed --pauses (nothing written)
+PASS retime_record.py refuses: same-total wrong pauses [[119, -12]] at --expect 1950 (nothing written)
+PASS retime_record.py refuses: same-total wrong pauses [[500, -9], [1290, -3]] at --expect 1950 (nothing written)
+PASS retime_record.py: report newer than output records when dst_sha256 matches
+ALL PASS: 260/260 film-gate checks

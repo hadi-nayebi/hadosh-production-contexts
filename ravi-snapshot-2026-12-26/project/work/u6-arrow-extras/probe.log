@@ -1,0 +1,19 @@
+arrows 28 pin 13 nucleus names 13 edge ['mean'] shrink ['house mean'] floor 28
+anim_problems []
+colour owner Pin | canoe True
+colour owner Nucleus | yacht True
+colour owner Mean • shaft edge True
+colour owner Mean • tip edge True
+mean f1 shaft_px 1.618 head_base_px 11.000
+mean edge alpha f1 1.000
+mean edge alpha f1341 1.000
+mean edge alpha f1347 0.500
+mean edge alpha f1353 0.000
+mean edge alpha f1400 0.000
+house mean shrink keys [(2102, 1.0), (2108, 0.973403), (2117, 0.898922), (2154, 0.502682), (2175, 0.502682), (2191, 0.35753), (2206, 0.249827), (2207, 0.208858), (2218, 0.15539), (2250, 0.06)]
+intended base caps 28 entries 206
+todo rows ['assets.json.library\textract props blend from ref, 243 layout objects, MF10 facing, MF8 drum clearance, MF12 line width\tU6-PROPS-LIB-2']
+refused screen_floor_px : canoe screen_floor_px 0.5 outside [1.5, 4] px floor band
+refused radius : canoe pin radius: must be > 0
+refused exit_shrink : canoe.exit_shrink.keys[1]: factor 2 outside (0, 1.0]
+PROBE PASS

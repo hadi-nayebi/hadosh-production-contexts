@@ -1,0 +1,1434 @@
+{
+ "job": "U6-GEN-C1",
+ "compare": "unit6-build/compare_u6.py",
+ "verdict": "FAIL",
+ "frame_range": [
+  1,
+  702
+ ],
+ "ref_frames": [
+  1,
+  674
+ ],
+ "gen_dump_header_sha256": "7053e07332d4c8270adf213acda061ba82c34bb8296f006f1430899914de88de",
+ "gen_blend_sha256": "1dffa74e290d9bf9bc4f8539c8a66c2eeddce21d08a0eba83701577b793abcb8",
+ "ref_dump_header_sha256": "ac4cd16750cc6f1f0048823816c60f7b26d89b47c7a0951dc1e58378ba49a3ce",
+ "ref_blend_sha256": "ba0ea40b57107945fb393d0e44c7dd88a253a76d6b8dc5490d1daff7dd7d0652",
+ "gen_keys": 562,
+ "ref_keys": 617,
+ "judged": {
+  "common": 413,
+  "removed_declared": 140,
+  "gen_only_declared": 3,
+  "grid_declared": 0,
+  "rotation_declared": 5
+ },
+ "worst_matrix_err": 4.4982255706090655,
+ "worst_colour_err": 0.5743575021624565,
+ "camera_judged_against": "spec/camera.json rig.mf9 intended path",
+ "camera_mf9_scope": [
+  1,
+  2323
+ ],
+ "camera_worst_err": 6.129398049115053e-07,
+ "camera_vs_reference_worst_err": 0.3542928993701935,
+ "tolerances": {
+  "matrix": 2e-05,
+  "colour": 0.0001,
+  "camera": 0.0001
+ },
+ "declared_entries_in_range": 155,
+ "failures": [
+  {
+   "kind": "colour",
+   "object": "Drum 1 (-1, 0)",
+   "frames": 223,
+   "first_gen": 103,
+   "last_gen": 599,
+   "worst": 0.0002893507480621338
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Drum 1 (-1, 1)",
+   "frames": 1,
+   "first_gen": 102,
+   "last_gen": 102,
+   "worst": null
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 1 (-1, 1)",
+   "frames": 141,
+   "first_gen": 104,
+   "last_gen": 599,
+   "worst": 0.00034956634044647217
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 1 (1, 0)",
+   "frames": 223,
+   "first_gen": 103,
+   "last_gen": 599,
+   "worst": 0.0002893507480621338
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Drum 1 (1, 1)",
+   "frames": 1,
+   "first_gen": 102,
+   "last_gen": 102,
+   "worst": null
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 1 (1, 1)",
+   "frames": 141,
+   "first_gen": 104,
+   "last_gen": 599,
+   "worst": 0.00034956634044647217
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 1 engraved 00 size",
+   "frames": 390,
+   "first_gen": 103,
+   "last_gen": 702,
+   "worst": 0.00035387277603149414
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 1 engraved 00 size#2",
+   "frames": 390,
+   "first_gen": 103,
+   "last_gen": 702,
+   "worst": 0.00035387277603149414
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Drum 1 engraved 01 mass",
+   "frames": 2,
+   "first_gen": 698,
+   "last_gen": 699,
+   "worst": null
+  },
+  {
+   "kind": "matrix",
+   "object": "Drum 1 engraved 01 mass",
+   "frames": 3,
+   "first_gen": 700,
+   "last_gen": 702,
+   "worst": 2.07643024623394e-05
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Drum 1 engraved 01 mass#2",
+   "frames": 2,
+   "first_gen": 698,
+   "last_gen": 699,
+   "worst": null
+  },
+  {
+   "kind": "matrix",
+   "object": "Drum 1 engraved 01 mass#2",
+   "frames": 3,
+   "first_gen": 700,
+   "last_gen": 702,
+   "worst": 2.07643024623394e-05
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Drum 2 (-1, 0)",
+   "frames": 1,
+   "first_gen": 120,
+   "last_gen": 120,
+   "worst": null
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 2 (-1, 0)",
+   "frames": 148,
+   "first_gen": 122,
+   "last_gen": 599,
+   "worst": 0.0002893507480621338
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Drum 2 (-1, 1)",
+   "frames": 1,
+   "first_gen": 120,
+   "last_gen": 120,
+   "worst": null
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 2 (-1, 1)",
+   "frames": 143,
+   "first_gen": 122,
+   "last_gen": 599,
+   "worst": 0.0002893507480621338
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Drum 2 (1, 0)",
+   "frames": 1,
+   "first_gen": 120,
+   "last_gen": 120,
+   "worst": null
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 2 (1, 0)",
+   "frames": 148,
+   "first_gen": 122,
+   "last_gen": 599,
+   "worst": 0.0002893507480621338
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Drum 2 (1, 1)",
+   "frames": 1,
+   "first_gen": 120,
+   "last_gen": 120,
+   "worst": null
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 2 (1, 1)",
+   "frames": 143,
+   "first_gen": 122,
+   "last_gen": 599,
+   "worst": 0.0002893507480621338
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Drum 2 engraved 00 age",
+   "frames": 1,
+   "first_gen": 120,
+   "last_gen": 120,
+   "worst": null
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 2 engraved 00 age",
+   "frames": 247,
+   "first_gen": 122,
+   "last_gen": 702,
+   "worst": 0.00035387277603149414
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Drum 2 engraved 00 age#2",
+   "frames": 1,
+   "first_gen": 120,
+   "last_gen": 120,
+   "worst": null
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 2 engraved 00 age#2",
+   "frames": 247,
+   "first_gen": 122,
+   "last_gen": 702,
+   "worst": 0.00035387277603149414
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Drum 2 engraved 01 range",
+   "frames": 2,
+   "first_gen": 698,
+   "last_gen": 699,
+   "worst": null
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 2 engraved 01 range",
+   "frames": 2,
+   "first_gen": 701,
+   "last_gen": 702,
+   "worst": 0.0002682749181985855
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Drum 2 engraved 01 range#2",
+   "frames": 2,
+   "first_gen": 698,
+   "last_gen": 699,
+   "worst": null
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 2 engraved 01 range#2",
+   "frames": 2,
+   "first_gen": 701,
+   "last_gen": 702,
+   "worst": 0.0002682749181985855
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 3 (-1, 0)",
+   "frames": 211,
+   "first_gen": 142,
+   "last_gen": 599,
+   "worst": 0.0002893507480621338
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Drum 3 (-1, 1)",
+   "frames": 1,
+   "first_gen": 141,
+   "last_gen": 141,
+   "worst": null
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 3 (-1, 1)",
+   "frames": 141,
+   "first_gen": 143,
+   "last_gen": 599,
+   "worst": 0.00034956634044647217
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 3 (1, 0)",
+   "frames": 211,
+   "first_gen": 142,
+   "last_gen": 599,
+   "worst": 0.0002893507480621338
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Drum 3 (1, 1)",
+   "frames": 1,
+   "first_gen": 141,
+   "last_gen": 141,
+   "worst": null
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 3 (1, 1)",
+   "frames": 141,
+   "first_gen": 143,
+   "last_gen": 599,
+   "worst": 0.00034956634044647217
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 3 engraved 00 speed",
+   "frames": 358,
+   "first_gen": 142,
+   "last_gen": 702,
+   "worst": 0.00035387277603149414
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 3 engraved 00 speed#2",
+   "frames": 358,
+   "first_gen": 142,
+   "last_gen": 702,
+   "worst": 0.00035387277603149414
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Drum 3 engraved 01 crew",
+   "frames": 2,
+   "first_gen": 698,
+   "last_gen": 699,
+   "worst": null
+  },
+  {
+   "kind": "matrix",
+   "object": "Drum 3 engraved 01 crew",
+   "frames": 3,
+   "first_gen": 700,
+   "last_gen": 702,
+   "worst": 2.0648352801799774e-05
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 3 engraved 01 crew",
+   "frames": 2,
+   "first_gen": 701,
+   "last_gen": 702,
+   "worst": 0.0002682749181985855
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Drum 3 engraved 01 crew#2",
+   "frames": 2,
+   "first_gen": 698,
+   "last_gen": 699,
+   "worst": null
+  },
+  {
+   "kind": "matrix",
+   "object": "Drum 3 engraved 01 crew#2",
+   "frames": 3,
+   "first_gen": 700,
+   "last_gen": 702,
+   "worst": 2.0648352801799774e-05
+  },
+  {
+   "kind": "colour",
+   "object": "Drum 3 engraved 01 crew#2",
+   "frames": 2,
+   "first_gen": 701,
+   "last_gen": 702,
+   "worst": 0.0002682749181985855
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Follow cutter",
+   "frames": 3,
+   "first_gen": 664,
+   "last_gen": 666,
+   "worst": null
+  },
+  {
+   "kind": "colour",
+   "object": "Follow cutter",
+   "frames": 6,
+   "first_gen": 682,
+   "last_gen": 692,
+   "worst": 0.00021260976791381836
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Follow cutter#2",
+   "frames": 3,
+   "first_gen": 664,
+   "last_gen": 666,
+   "worst": null
+  },
+  {
+   "kind": "matrix",
+   "object": "Follow cutter#2",
+   "frames": 13,
+   "first_gen": 667,
+   "last_gen": 679,
+   "worst": 0.003082190058194101
+  },
+  {
+   "kind": "colour",
+   "object": "Follow cutter#2",
+   "frames": 20,
+   "first_gen": 667,
+   "last_gen": 692,
+   "worst": 0.5743575021624565
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Follow houseboat",
+   "frames": 3,
+   "first_gen": 664,
+   "last_gen": 666,
+   "worst": null
+  },
+  {
+   "kind": "colour",
+   "object": "Follow houseboat",
+   "frames": 6,
+   "first_gen": 682,
+   "last_gen": 692,
+   "worst": 0.00021260976791381836
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Follow houseboat#2",
+   "frames": 3,
+   "first_gen": 664,
+   "last_gen": 666,
+   "worst": null
+  },
+  {
+   "kind": "matrix",
+   "object": "Follow houseboat#2",
+   "frames": 13,
+   "first_gen": 667,
+   "last_gen": 679,
+   "worst": 0.0029009643476456404
+  },
+  {
+   "kind": "colour",
+   "object": "Follow houseboat#2",
+   "frames": 20,
+   "first_gen": 667,
+   "last_gen": 692,
+   "worst": 0.5743575021624565
+  },
+  {
+   "kind": "matrix",
+   "object": "Head | canoe",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": 0.9689982661220711
+  },
+  {
+   "kind": "colour",
+   "object": "Head | canoe",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "matrix",
+   "object": "Head | carrack",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": 0.9854302421153989
+  },
+  {
+   "kind": "colour",
+   "object": "Head | carrack",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "matrix",
+   "object": "Head | coracle",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": 0.9675330359896179
+  },
+  {
+   "kind": "colour",
+   "object": "Head | coracle",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "matrix",
+   "object": "Head | cutter",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": 0.9817579704103991
+  },
+  {
+   "kind": "matrix",
+   "object": "Head | galleon",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": 0.9887908110322314
+  },
+  {
+   "kind": "colour",
+   "object": "Head | galleon",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "matrix",
+   "object": "Head | houseboat",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": 0.9807887973729521
+  },
+  {
+   "kind": "colour",
+   "object": "Head | houseboat",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": 0.14000260829925537
+  },
+  {
+   "kind": "matrix",
+   "object": "Head | hovercraft",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": 0.9876754852739396
+  },
+  {
+   "kind": "colour",
+   "object": "Head | hovercraft",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "matrix",
+   "object": "Head | kayak",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": 0.9700751999625936
+  },
+  {
+   "kind": "colour",
+   "object": "Head | kayak",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "matrix",
+   "object": "Head | longship",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": 0.9745857416710351
+  },
+  {
+   "kind": "colour",
+   "object": "Head | longship",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "drawn-in-gen-not-in-ref",
+   "object": "Head | mean",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "matrix",
+   "object": "Head | runabout",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": 0.9668145491159521
+  },
+  {
+   "kind": "colour",
+   "object": "Head | runabout",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "matrix",
+   "object": "Head | speedboat",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": 0.9815176418924239
+  },
+  {
+   "kind": "colour",
+   "object": "Head | speedboat",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "matrix",
+   "object": "Head | trireme",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": 0.9816883835883345
+  },
+  {
+   "kind": "colour",
+   "object": "Head | trireme",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "matrix",
+   "object": "Head | yacht",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": 0.9886874027142767
+  },
+  {
+   "kind": "colour",
+   "object": "Head | yacht",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "drawn-in-ref-not-in-gen",
+   "object": "House 00 \u2022 head",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "drawn-in-ref-not-in-gen",
+   "object": "House 01 \u2022 head",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "drawn-in-ref-not-in-gen",
+   "object": "House 02 \u2022 head",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "drawn-in-ref-not-in-gen",
+   "object": "House 03 \u2022 head",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "drawn-in-ref-not-in-gen",
+   "object": "House 04 \u2022 head",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "drawn-in-ref-not-in-gen",
+   "object": "House 05 \u2022 head",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "drawn-in-ref-not-in-gen",
+   "object": "House 06 \u2022 head",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "drawn-in-ref-not-in-gen",
+   "object": "House 07 \u2022 head",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "drawn-in-ref-not-in-gen",
+   "object": "House 08 \u2022 head",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "drawn-in-ref-not-in-gen",
+   "object": "House 09 \u2022 head",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "drawn-in-ref-not-in-gen",
+   "object": "House 10 \u2022 head",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "drawn-in-ref-not-in-gen",
+   "object": "House 11 \u2022 head",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "drawn-in-ref-not-in-gen",
+   "object": "House mean \u2022 head",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "ID cutter",
+   "frames": 2,
+   "first_gen": 469,
+   "last_gen": 470,
+   "worst": null
+  },
+  {
+   "kind": "colour",
+   "object": "ID cutter",
+   "frames": 36,
+   "first_gen": 424,
+   "last_gen": 464,
+   "worst": 0.0003044605255126953
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "ID cutter#2",
+   "frames": 2,
+   "first_gen": 469,
+   "last_gen": 470,
+   "worst": null
+  },
+  {
+   "kind": "matrix",
+   "object": "ID cutter#2",
+   "frames": 386,
+   "first_gen": 83,
+   "last_gen": 468,
+   "worst": 0.0028278531972318888
+  },
+  {
+   "kind": "colour",
+   "object": "ID cutter#2",
+   "frames": 36,
+   "first_gen": 424,
+   "last_gen": 464,
+   "worst": 0.0003044605255126953
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "ID houseboat",
+   "frames": 2,
+   "first_gen": 469,
+   "last_gen": 470,
+   "worst": null
+  },
+  {
+   "kind": "colour",
+   "object": "ID houseboat",
+   "frames": 36,
+   "first_gen": 424,
+   "last_gen": 464,
+   "worst": 0.0003044605255126953
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "ID houseboat#2",
+   "frames": 2,
+   "first_gen": 469,
+   "last_gen": 470,
+   "worst": null
+  },
+  {
+   "kind": "matrix",
+   "object": "ID houseboat#2",
+   "frames": 405,
+   "first_gen": 64,
+   "last_gen": 468,
+   "worst": 0.002826997311785817
+  },
+  {
+   "kind": "colour",
+   "object": "ID houseboat#2",
+   "frames": 36,
+   "first_gen": 424,
+   "last_gen": 464,
+   "worst": 0.0003044605255126953
+  },
+  {
+   "kind": "drawn-in-ref-not-in-gen",
+   "object": "Mean \u2022 head",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "drawn-in-ref-not-in-gen",
+   "object": "Mean \u2022 shaft",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "matrix",
+   "object": "Mean \u2022 shaft edge",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": 1.4295457601547241
+  },
+  {
+   "kind": "matrix",
+   "object": "Mean \u2022 tip edge",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": 0.9795352065120824
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Nucleus | canoe",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Nucleus | carrack",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Nucleus | coracle",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Nucleus | cutter",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Nucleus | galleon",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Nucleus | houseboat",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Nucleus | hovercraft",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Nucleus | kayak",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Nucleus | longship",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Nucleus | runabout",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Nucleus | speedboat",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Nucleus | trireme",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Nucleus | yacht",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "drawn-in-gen-not-in-ref",
+   "object": "Origin grid | Grid \u2022 local 1",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "drawn-in-gen-not-in-ref",
+   "object": "Origin grid | Grid \u2022 local 1 | z+ ruler",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "drawn-in-gen-not-in-ref",
+   "object": "Origin grid | Grid \u2022 local 1 | z- ruler",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Pin | canoe",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Pin | carrack",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Pin | coracle",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Pin | cutter",
+   "frames": 346,
+   "first_gen": 1,
+   "last_gen": 698,
+   "worst": null
+  },
+  {
+   "kind": "matrix",
+   "object": "Pin | cutter",
+   "frames": 356,
+   "first_gen": 89,
+   "last_gen": 702,
+   "worst": 0.9812069860636257
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Pin | galleon",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Pin | houseboat",
+   "frames": 323,
+   "first_gen": 1,
+   "last_gen": 698,
+   "worst": null
+  },
+  {
+   "kind": "matrix",
+   "object": "Pin | houseboat",
+   "frames": 379,
+   "first_gen": 66,
+   "last_gen": 702,
+   "worst": 0.9804117818566738
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Pin | hovercraft",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Pin | kayak",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Pin | longship",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Pin | runabout",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Pin | speedboat",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Pin | trireme",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Pin | yacht",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Role cutter",
+   "frames": 1,
+   "first_gen": 431,
+   "last_gen": 431,
+   "worst": null
+  },
+  {
+   "kind": "colour",
+   "object": "Role cutter",
+   "frames": 14,
+   "first_gen": 402,
+   "last_gen": 428,
+   "worst": 0.0002123117446899414
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Role cutter#2",
+   "frames": 1,
+   "first_gen": 431,
+   "last_gen": 431,
+   "worst": null
+  },
+  {
+   "kind": "matrix",
+   "object": "Role cutter#2",
+   "frames": 151,
+   "first_gen": 280,
+   "last_gen": 430,
+   "worst": 0.003625934012234211
+  },
+  {
+   "kind": "colour",
+   "object": "Role cutter#2",
+   "frames": 14,
+   "first_gen": 402,
+   "last_gen": 428,
+   "worst": 0.0002123117446899414
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Role houseboat",
+   "frames": 1,
+   "first_gen": 431,
+   "last_gen": 431,
+   "worst": null
+  },
+  {
+   "kind": "colour",
+   "object": "Role houseboat",
+   "frames": 14,
+   "first_gen": 402,
+   "last_gen": 428,
+   "worst": 0.0002123117446899414
+  },
+  {
+   "kind": "presence-mismatch",
+   "object": "Role houseboat#2",
+   "frames": 1,
+   "first_gen": 431,
+   "last_gen": 431,
+   "worst": null
+  },
+  {
+   "kind": "matrix",
+   "object": "Role houseboat#2",
+   "frames": 196,
+   "first_gen": 235,
+   "last_gen": 430,
+   "worst": 0.004931634524837136
+  },
+  {
+   "kind": "colour",
+   "object": "Role houseboat#2",
+   "frames": 14,
+   "first_gen": 402,
+   "last_gen": 428,
+   "worst": 0.0002123117446899414
+  },
+  {
+   "kind": "matrix",
+   "object": "Shaft | canoe",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": 4.408061707554225
+  },
+  {
+   "kind": "colour",
+   "object": "Shaft | canoe",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "matrix",
+   "object": "Shaft | carrack",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": 2.29285591840744
+  },
+  {
+   "kind": "colour",
+   "object": "Shaft | carrack",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "matrix",
+   "object": "Shaft | coracle",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": 2.2729762196540833
+  },
+  {
+   "kind": "colour",
+   "object": "Shaft | coracle",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "matrix",
+   "object": "Shaft | cutter",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": 3.476433188788178
+  },
+  {
+   "kind": "matrix",
+   "object": "Shaft | galleon",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": 4.4982255706090655
+  },
+  {
+   "kind": "colour",
+   "object": "Shaft | galleon",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "matrix",
+   "object": "Shaft | houseboat",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": 3.4994708001204344
+  },
+  {
+   "kind": "colour",
+   "object": "Shaft | houseboat",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": 0.14000260829925537
+  },
+  {
+   "kind": "matrix",
+   "object": "Shaft | hovercraft",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": 2.2826507091522217
+  },
+  {
+   "kind": "colour",
+   "object": "Shaft | hovercraft",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "matrix",
+   "object": "Shaft | kayak",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": 2.316119074821472
+  },
+  {
+   "kind": "colour",
+   "object": "Shaft | kayak",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "matrix",
+   "object": "Shaft | longship",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": 4.432624021237643
+  },
+  {
+   "kind": "colour",
+   "object": "Shaft | longship",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "drawn-in-gen-not-in-ref",
+   "object": "Shaft | mean",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  },
+  {
+   "kind": "matrix",
+   "object": "Shaft | runabout",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": 2.2149364948272705
+  },
+  {
+   "kind": "colour",
+   "object": "Shaft | runabout",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "matrix",
+   "object": "Shaft | speedboat",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": 2.384282112121582
+  },
+  {
+   "kind": "colour",
+   "object": "Shaft | speedboat",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "matrix",
+   "object": "Shaft | trireme",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": 2.250522255897522
+  },
+  {
+   "kind": "colour",
+   "object": "Shaft | trireme",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "matrix",
+   "object": "Shaft | yacht",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": 2.2556650638580322
+  },
+  {
+   "kind": "colour",
+   "object": "Shaft | yacht",
+   "frames": 2,
+   "first_gen": 435,
+   "last_gen": 445,
+   "worst": 0.00015777349472045898
+  },
+  {
+   "kind": "drawn-in-ref-not-in-gen",
+   "object": "Step \u2022 original \u2022 head",
+   "frames": 702,
+   "first_gen": 1,
+   "last_gen": 702,
+   "worst": null
+  }
+ ],
+ "failure_kinds": {
+  "colour": 58,
+  "drawn-in-gen-not-in-ref": 5,
+  "drawn-in-ref-not-in-gen": 16,
+  "matrix": 40,
+  "presence-mismatch": 54
+ }
+}

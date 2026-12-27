@@ -1,0 +1,7 @@
+probe bad-beat problems 1 ["chunk 'c01' beats must be a non-empty list of unique beat ids B### or B###.N"]
+probe frames-short problems 1 ['frames 2322 != unit length 2323']
+probe gap problems 1 ["chunk 'c02' starts at 704, expected 703 (gap or overlap)"]
+probe missing-chunk problems 1 ['chunks end at 1835, unit has 2323 frames (not covered to the end)']
+probe overlap problems 1 ["chunk 'c02' starts at 702, expected 703 (gap or overlap)"]
+probe unknown-key problems 1 ["unknown table keys ['bogus']"]
+probe all 6 known-bads refused

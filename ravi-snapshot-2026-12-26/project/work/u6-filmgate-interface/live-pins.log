@@ -1,0 +1,12 @@
+u2 unit pin OK script unit2-build/compare_gen_fix1.py dump_dir unit2-build/dump ref_dump_dir None argv-ref fix1
+u3 unit pin OK script unit3-build/compare_gen_u3.py dump_dir unit3-build/dump-gen ref_dump_dir None argv-ref v6
+u3 c01 pin OK script unit3-build/compare_gen_u3.py dump_dir unit3-build/dump-gen ref_dump_dir None argv-ref v6
+u3 c02 pin OK script unit3-build/compare_gen_u3.py dump_dir unit3-build/dump-gen-c02 ref_dump_dir None argv-ref v6
+u3 c03 pin OK script unit3-build/compare_gen_u3.py dump_dir unit3-build/dump-gen-c03 ref_dump_dir None argv-ref v6
+u3 c04 pin OK script unit3-build/compare_gen_u3.py dump_dir unit3-build/dump-gen-c04 ref_dump_dir None argv-ref v6
+u3 c05 pin OK script unit3-build/compare_gen_u3.py dump_dir unit3-build/dump-gen-c05 ref_dump_dir None argv-ref v6
+u3 c06 pin OK script unit3-build/compare_gen_u3.py dump_dir unit3-build/dump-gen-c06 ref_dump_dir None argv-ref v6
+u6 c01 pin OK script unit6-build/compare_u6.py dump_dir unit6-build/dump-gen ref_dump_dir unit6-build/dump argv-ref /home/hatch/workspace/projects/section-zero-blender/unit6-build/dump/v5g
+u4 unit pin: None no compare pin /home/hatch/workspace/projects/section-zero-blender/draft/u4/compare.json (whoever writes the unit GEN compare writes its pin)
+live pins OK 9 u4 no-pin refusal unchanged
+census source_count 9 judged_count 9 named_unjudged_count 0

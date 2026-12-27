@@ -1,0 +1,11 @@
+== screen-floors gate-gen-0001-0702: FAIL every frame (65 heads/lines in table, 29 judged on at least one frame, 143 candidates excluded with reason)
+  FAIL: 'Head | canoe': head below 14.0 x 11.0 px: min length 6.655 px f3, min base 13.598 px f3; 702 frames in 1 spans, first [[1, 702]]
+  FAIL: 'Head | carrack': head below 14.0 x 11.0 px: min length 9.839 px f1, min base 27.092 px f700; 702 frames in 1 spans, first [[1, 702]]
+  FAIL: 'Head | cutter': head below 14.0 x 11.0 px: min length 13.905 px f98, min base 18.838 px f112; 702 frames in 1 spans, first [[1, 702]]
+  FAIL: 'Head | galleon': head below 14.0 x 11.0 px: min length 6.675 px f21, min base 13.688 px f699; 702 frames in 1 spans, first [[1, 702]]
+  FAIL: 'Head | kayak': head below 14.0 x 11.0 px: min length 10.981 px f609, min base 26.312 px f1; 702 frames in 1 spans, first [[1, 702]]
+  FAIL: 'Head | longship': head below 14.0 x 11.0 px: min length 4.203 px f1, min base 14.11 px f1; 702 frames in 1 spans, first [[1, 702]]
+  FAIL: 'Head | speedboat': head below 14.0 x 11.0 px: min length 13.771 px f700, min base 32.25 px f699; 702 frames in 1 spans, first [[1, 702]]
+  FAIL: 'Head | trireme': head below 14.0 x 11.0 px: min length 12.964 px f11, min base 24.298 px f1; 702 frames in 1 spans, first [[1, 702]]
+  FAIL: 'Head | mean': head below 14.0 x 11.0 px: min length 5.753 px f1, min base 10.891 px f1; 702 frames in 1 spans, first [[1, 702]]
+  FAIL: 'Mean • shaft edge': line below 1.50 px: min width 0.941 px f1; 702 frames in 1 spans, first [[1, 702]]

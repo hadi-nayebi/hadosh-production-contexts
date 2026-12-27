@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/unit3-build/census_screen_floors.py", line 159, in <module>
+    sys.exit(main(sys.argv))
+             ^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/unit3-build/census_screen_floors.py", line 135, in main
+    return gate(argv[2:])
+           ^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/unit3-build/census_screen_floors.py", line 116, in gate
+    rep = run(label, out, source=(os.path.abspath(dump_dir), prefix,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/unit3-build/census_screen_floors.py", line 76, in run
+    geom, used = geometry(meta, blends, os.path.join(out_dir, "scratch"))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/unit3-build/census_screen_floors.py", line 50, in geometry
+    geom.update(G.extract(b, scratch, here))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/unit3-build/screen_floors_geom.py", line 104, in extract
+    verts = [list(v) for v in S.positions(R, me, nm)]
+                              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/unit3-build/sdna_u3.py", line 174, in positions
+    raise ExtractError('%s: no %r vertex layer' % (label, POSITION))
+sdna_u3.ExtractError: Axis dash | axis-0: no 'position' vertex layer

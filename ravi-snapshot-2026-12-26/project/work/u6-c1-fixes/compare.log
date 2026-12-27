@@ -1,0 +1,90 @@
+COMPARE FAIL frames 1 702 judged {'common': 347, 'removed_declared': 140, 'gen_only_declared': 6, 'grid_declared': 3, 'rotation_declared': 5, 'kit_geometry_declared': 58, 'presence_scale_declared': 26, 'duplicate_declared': 12} worst_mw 2.08e-05 worst_col 0.14 cam 6.129398049115053e-07
+ FAIL kit-geometry-colour Shaft | canoe frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL kit-geometry-colour Head | canoe frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL presence-scale-colour Pin | canoe frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL presence-scale-colour Nucleus | canoe frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL kit-geometry-colour Shaft | carrack frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL kit-geometry-colour Head | carrack frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL presence-scale-colour Pin | carrack frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL presence-scale-colour Nucleus | carrack frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL kit-geometry-colour Shaft | coracle frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL kit-geometry-colour Head | coracle frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL presence-scale-colour Pin | coracle frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL presence-scale-colour Nucleus | coracle frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL kit-geometry-colour Shaft | galleon frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL kit-geometry-colour Head | galleon frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL presence-scale-colour Pin | galleon frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL presence-scale-colour Nucleus | galleon frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL kit-geometry-colour Shaft | houseboat frames 702 1 - 702 worst 0.14000260829925537
+ FAIL kit-geometry-colour Head | houseboat frames 702 1 - 702 worst 0.14000260829925537
+ FAIL kit-geometry-colour Shaft | hovercraft frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL kit-geometry-colour Head | hovercraft frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL presence-scale-colour Pin | hovercraft frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL presence-scale-colour Nucleus | hovercraft frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL kit-geometry-colour Shaft | kayak frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL kit-geometry-colour Head | kayak frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL presence-scale-colour Pin | kayak frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL presence-scale-colour Nucleus | kayak frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL kit-geometry-colour Shaft | longship frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL kit-geometry-colour Head | longship frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL presence-scale-colour Pin | longship frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL presence-scale-colour Nucleus | longship frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL kit-geometry-colour Shaft | runabout frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL kit-geometry-colour Head | runabout frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL presence-scale-colour Pin | runabout frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL presence-scale-colour Nucleus | runabout frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL kit-geometry-colour Shaft | speedboat frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL kit-geometry-colour Head | speedboat frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL presence-scale-colour Pin | speedboat frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL presence-scale-colour Nucleus | speedboat frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL kit-geometry-colour Shaft | trireme frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL kit-geometry-colour Head | trireme frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL presence-scale-colour Pin | trireme frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL presence-scale-colour Nucleus | trireme frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL kit-geometry-colour Shaft | yacht frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL kit-geometry-colour Head | yacht frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL presence-scale-colour Pin | yacht frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL presence-scale-colour Nucleus | yacht frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL colour Drum 1 (-1, 0) frames 223 103 - 599 worst 0.0002893507480621338
+ FAIL presence-mismatch Drum 1 (-1, 1) frames 1 102 - 102 worst None
+ FAIL colour Drum 1 (-1, 1) frames 141 104 - 599 worst 0.00034956634044647217
+ FAIL colour Drum 1 (1, 0) frames 223 103 - 599 worst 0.0002893507480621338
+ FAIL presence-mismatch Drum 1 (1, 1) frames 1 102 - 102 worst None
+ FAIL colour Drum 1 (1, 1) frames 141 104 - 599 worst 0.00034956634044647217
+ FAIL colour Drum 1 engraved 00 size frames 390 103 - 702 worst 0.00035387277603149414
+ FAIL presence-mismatch Drum 1 engraved 01 mass frames 2 698 - 699 worst None
+ FAIL matrix Drum 1 engraved 01 mass frames 3 700 - 702 worst 2.07643024623394e-05
+ FAIL presence-mismatch Drum 2 (-1, 0) frames 1 120 - 120 worst None
+ FAIL colour Drum 2 (-1, 0) frames 148 122 - 599 worst 0.0002893507480621338
+ FAIL presence-mismatch Drum 2 (-1, 1) frames 1 120 - 120 worst None
+ FAIL colour Drum 2 (-1, 1) frames 143 122 - 599 worst 0.0002893507480621338
+ FAIL presence-mismatch Drum 2 (1, 0) frames 1 120 - 120 worst None
+ FAIL colour Drum 2 (1, 0) frames 148 122 - 599 worst 0.0002893507480621338
+ FAIL presence-mismatch Drum 2 (1, 1) frames 1 120 - 120 worst None
+ FAIL colour Drum 2 (1, 1) frames 143 122 - 599 worst 0.0002893507480621338
+ FAIL presence-mismatch Drum 2 engraved 00 age frames 1 120 - 120 worst None
+ FAIL colour Drum 2 engraved 00 age frames 247 122 - 702 worst 0.00035387277603149414
+ FAIL presence-mismatch Drum 2 engraved 01 range frames 2 698 - 699 worst None
+ FAIL colour Drum 2 engraved 01 range frames 2 701 - 702 worst 0.0002682749181985855
+ FAIL colour Drum 3 (-1, 0) frames 211 142 - 599 worst 0.0002893507480621338
+ FAIL presence-mismatch Drum 3 (-1, 1) frames 1 141 - 141 worst None
+ FAIL colour Drum 3 (-1, 1) frames 141 143 - 599 worst 0.00034956634044647217
+ FAIL colour Drum 3 (1, 0) frames 211 142 - 599 worst 0.0002893507480621338
+ FAIL presence-mismatch Drum 3 (1, 1) frames 1 141 - 141 worst None
+ FAIL colour Drum 3 (1, 1) frames 141 143 - 599 worst 0.00034956634044647217
+ FAIL colour Drum 3 engraved 00 speed frames 358 142 - 702 worst 0.00035387277603149414
+ FAIL presence-mismatch Drum 3 engraved 01 crew frames 2 698 - 699 worst None
+ FAIL matrix Drum 3 engraved 01 crew frames 3 700 - 702 worst 2.0648352801799774e-05
+ FAIL colour Drum 3 engraved 01 crew frames 2 701 - 702 worst 0.0002682749181985855
+ FAIL presence-mismatch Follow cutter frames 3 664 - 666 worst None
+ FAIL colour Follow cutter frames 6 682 - 692 worst 0.00021260976791381836
+ FAIL presence-mismatch Follow houseboat frames 3 664 - 666 worst None
+ FAIL colour Follow houseboat frames 6 682 - 692 worst 0.00021260976791381836
+ FAIL presence-mismatch ID cutter frames 2 469 - 470 worst None
+ FAIL colour ID cutter frames 36 424 - 464 worst 0.0003044605255126953
+ FAIL presence-mismatch ID houseboat frames 2 469 - 470 worst None
+ FAIL colour ID houseboat frames 36 424 - 464 worst 0.0003044605255126953
+ FAIL presence-mismatch Role cutter frames 1 431 - 431 worst None
+ FAIL colour Role cutter frames 14 402 - 428 worst 0.0002123117446899414
+ FAIL presence-mismatch Role houseboat frames 1 431 - 431 worst None
+ FAIL colour Role houseboat frames 14 402 - 428 worst 0.0002123117446899414

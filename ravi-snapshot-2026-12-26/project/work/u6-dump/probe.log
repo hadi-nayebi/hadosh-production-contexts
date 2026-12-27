@@ -1,0 +1,18 @@
+$ check_dump wrong sha
+FAIL reference hash: before ba0ea40b57107945fb393d0e44c7dd88a253a76d6b8dc5490d1daff7dd7d0652 after ba0ea40b57107945fb393d0e44c7dd88a253a76d6b8dc5490d1daff7dd7d0652 expected 0000000000000000000000000000000000000000000000000000000000000000
+CHECK_DUMP v5g FAIL (1)
+rc=1
+$ check_dump wrong frames
+FAIL n_frames 2346 != 2345
+FAIL mw.f32 frames 2346 != 2345
+FAIL col.f32 frames 2346 != 2345
+FAIL pres.u8 frames 2346 != 2345
+FAIL ch.f32 frames 2346 != 2345
+FAIL inventory frames [1, 2346] != 2345
+FAIL ch.f32 shape [2346, 374] != [2345, 374 channels]; cannot judge unreadable
+CHECK_DUMP v5g FAIL (7)
+rc=1
+$ check_dump missing inv
+FAIL inventory dump unreadable: [Errno 2] No such file or directory: 'unit6-build/dump/nope.json'
+CHECK_DUMP v5g FAIL (1)
+rc=1

@@ -1,0 +1,775 @@
+{
+ "job": "U6-AUDIO",
+ "frames": 2323,
+ "cuts": [
+  [
+   696,
+   726
+  ],
+  [
+   1395,
+   1447
+  ],
+  [
+   2062,
+   2064
+  ],
+  [
+   2224,
+   2229
+  ]
+ ],
+ "inserts": [
+  [
+   53,
+   9
+  ],
+  [
+   296,
+   9
+  ],
+  [
+   502,
+   10
+  ],
+  [
+   1533,
+   21
+  ],
+  [
+   2192,
+   21
+  ]
+ ],
+ "cut_frames": 93,
+ "insert_frames": 70,
+ "retime_probes": {
+  "retime not an object": "refused by name: REFUSED: retime.json is not an object",
+  "map_B missing": "refused by name: REFUSED: retime.map_B missing/not an object",
+  "v5g wrong": "refused by name: REFUSED: map_B.v5g 2340 != 2346",
+  "cuts not a list": "refused by name: REFUSED: map_B.cuts missing/empty/not a list",
+  "cuts empty": "refused by name: REFUSED: map_B.cuts missing/empty/not a list",
+  "cut outside silence": "refused by name: REFUSED: cut [600, 630] not inside its silence [674, 749]",
+  "cut frames bool": "refused by name: REFUSED: cut frames True != remove length",
+  "cut frames mismatch": "refused by name: REFUSED: cut frames 30 != remove length",
+  "insert frames zero": "refused by name: REFUSED: insert frames 0 not positive int",
+  "insert frames float": "refused by name: REFUSED: insert frames 9.0 not positive int",
+  "insert outside silence": "refused by name: REFUSED: insert at f100 not inside its silence [48, 59]",
+  "zero-pause insert misplaced": "refused by name: REFUSED: zero-pause insert at f1500 does not match empty silence [1534, 1533]",
+  "duplicate insert": "refused by name: REFUSED: duplicate insert frames",
+  "gen mismatch": "refused by name: REFUSED: map_B.gen 2346 != 2346 - cuts + inserts = 2323"
+ },
+ "v5_envelope_vs_shipped_bed_lsb24": 0.998,
+ "music": {
+  "recording": "clean-music/src/workshop-score.f32.wav",
+  "in_sample": 8257864,
+  "in_s": 172.039,
+  "out_sample": 11974664,
+  "out_s": 249.472,
+  "unit5_frames": 3380,
+  "restart": "none (seamless continuation of Unit 5 run)",
+  "recording_samples": 12577536,
+  "margin_to_recording_end_s": 12.56,
+  "next_unit_in_sample": 11974664,
+  "one_run_lsb24": 0.031
+ },
+ "voice_edits": [
+  {
+   "kind": "insert",
+   "after_frame": 53,
+   "plus_frames": 9,
+   "silence": [
+    48,
+    59
+   ],
+   "tile_silence": [
+    48,
+    59
+   ],
+   "tile_frames": [
+    52,
+    54
+   ],
+   "window_floor_dB": -70.8,
+   "tile_max_frame_dB": -67.5,
+   "fill_level_dB": -68.9,
+   "fill_peak_dBFS": -57.3
+  },
+  {
+   "kind": "insert",
+   "after_frame": 296,
+   "plus_frames": 9,
+   "silence": [
+    291,
+    302
+   ],
+   "tile_silence": [
+    291,
+    302
+   ],
+   "tile_frames": [
+    293,
+    295
+   ],
+   "window_floor_dB": -66.0,
+   "tile_max_frame_dB": -64.2,
+   "fill_level_dB": -63.8,
+   "fill_peak_dBFS": -52.0
+  },
+  {
+   "kind": "insert",
+   "after_frame": 502,
+   "plus_frames": 10,
+   "silence": [
+    497,
+    507
+   ],
+   "tile_silence": [
+    497,
+    507
+   ],
+   "tile_frames": [
+    498,
+    500
+   ],
+   "window_floor_dB": -69.9,
+   "tile_max_frame_dB": -67.7,
+   "fill_level_dB": -66.8,
+   "fill_peak_dBFS": -50.1
+  },
+  {
+   "kind": "cut",
+   "remove": [
+    696,
+    726
+   ],
+   "silence": [
+    674,
+    749
+   ],
+   "join_step": 0.0003135316219413653
+  },
+  {
+   "kind": "cut",
+   "remove": [
+    1395,
+    1447
+   ],
+   "silence": [
+    1373,
+    1470
+   ],
+   "join_step": 0.0002964354239338718
+  },
+  {
+   "kind": "insert_zero_pause",
+   "after_frame": 1533,
+   "plus_frames": 21,
+   "silence": [
+    1534,
+    1533
+   ],
+   "tile_silence": [
+    1537,
+    1548
+   ],
+   "tile_frames": [
+    1538,
+    1539
+   ],
+   "window_floor_dB": -65.4,
+   "tile_max_frame_dB": -62.3,
+   "fill_level_dB": -62.1,
+   "fill_peak_dBFS": -53.4
+  },
+  {
+   "kind": "cut",
+   "remove": [
+    2062,
+    2064
+   ],
+   "silence": [
+    2040,
+    2087
+   ],
+   "join_step": 0.00016098221931315493
+  },
+  {
+   "kind": "insert_zero_pause",
+   "after_frame": 2192,
+   "plus_frames": 21,
+   "silence": [
+    2193,
+    2192
+   ],
+   "tile_silence": [
+    2202,
+    2252
+   ],
+   "tile_frames": [
+    2230,
+    2241
+   ],
+   "window_floor_dB": -77.3,
+   "tile_max_frame_dB": -73.9,
+   "fill_level_dB": -75.5,
+   "fill_peak_dBFS": -63.1
+  },
+  {
+   "kind": "cut",
+   "remove": [
+    2224,
+    2229
+   ],
+   "silence": [
+    2202,
+    2252
+   ],
+   "join_step": 0.00036194622225593776
+  }
+ ],
+ "fade_windows_samples": [
+  [
+   2362240,
+   2363200
+  ],
+  [
+   2396800,
+   2397760
+  ],
+  [
+   3445440,
+   3446400
+  ],
+  [
+   3480000,
+   3480960
+  ]
+ ],
+ "pause_check": {
+  "threshold_db": -50,
+  "gaps": 26,
+  "silences_measured": 28,
+  "head_tail_runs": [
+   [
+    1,
+    12
+   ],
+   [
+    2283,
+    2323
+   ]
+  ],
+  "verdicts": {
+   "IN": 26
+  },
+  "rows_detail": [
+   {
+    "v5": [
+     48,
+     59
+    ],
+    "gen": [
+     48,
+     68
+    ],
+    "frames": 21,
+    "seconds": 0.7,
+    "kind": "sentence",
+    "after": "limit.",
+    "before": "The",
+    "measured_on_built_voice": true,
+    "verdict": "IN"
+   },
+   {
+    "v5": [
+     161,
+     188
+    ],
+    "gen": [
+     170,
+     197
+    ],
+    "frames": 28,
+    "seconds": 0.933,
+    "kind": "sentence",
+    "after": "speed.",
+    "before": "was",
+    "measured_on_built_voice": true,
+    "verdict": "IN"
+   },
+   {
+    "v5": [
+     244,
+     252
+    ],
+    "gen": [
+     253,
+     261
+    ],
+    "frames": 9,
+    "seconds": 0.3,
+    "kind": "mid-sentence",
+    "after": "home,",
+    "before": "the",
+    "measured_on_built_voice": true,
+    "verdict": "IN"
+   },
+   {
+    "v5": [
+     291,
+     302
+    ],
+    "gen": [
+     300,
+     320
+    ],
+    "frames": 21,
+    "seconds": 0.7,
+    "kind": "sentence",
+    "after": "patrol.",
+    "before": "Where",
+    "measured_on_built_voice": true,
+    "verdict": "IN"
+   },
+   {
+    "v5": [
+     385,
+     432
+    ],
+    "gen": [
+     403,
+     450
+    ],
+    "frames": 48,
+    "seconds": 1.6,
+    "kind": "question",
+    "after": "axes?",
+    "before": "could",
+    "measured_on_built_voice": true,
+    "verdict": "IN"
+   },
+   {
+    "v5": [
+     497,
+     507
+    ],
+    "gen": [
+     515,
+     535
+    ],
+    "frames": 21,
+    "seconds": 0.7,
+    "kind": "sentence",
+    "after": "properties.",
+    "before": "We",
+    "measured_on_built_voice": true,
+    "verdict": "IN"
+   },
+   {
+    "v5": [
+     591,
+     633
+    ],
+    "gen": [
+     619,
+     661
+    ],
+    "frames": 43,
+    "seconds": 1.433,
+    "kind": "sentence",
+    "after": "once.",
+    "before": "So",
+    "measured_on_built_voice": true,
+    "verdict": "IN"
+   },
+   {
+    "v5": [
+     674,
+     749
+    ],
+    "gen": [
+     702,
+     746
+    ],
+    "frames": 45,
+    "seconds": 1.5,
+    "kind": "sentence",
+    "after": "three.",
+    "before": "price,",
+    "measured_on_built_voice": true,
+    "verdict": "IN"
+   },
+   {
+    "v5": [
+     770,
+     791
+    ],
+    "gen": [
+     767,
+     788
+    ],
+    "frames": 22,
+    "seconds": 0.733,
+    "kind": "mid-sentence",
+    "after": "price,",
+    "before": "much",
+    "measured_on_built_voice": true,
+    "verdict": "IN"
+   },
+   {
+    "v5": [
+     824,
+     847
+    ],
+    "gen": [
+     821,
+     844
+    ],
+    "frames": 24,
+    "seconds": 0.8,
+    "kind": "mid-sentence",
+    "after": "carry,",
+    "before": "and",
+    "measured_on_built_voice": true,
+    "verdict": "IN"
+   },
+   {
+    "v5": [
+     892,
+     925
+    ],
+    "gen": [
+     889,
+     922
+    ],
+    "frames": 34,
+    "seconds": 1.133,
+    "kind": "sentence",
+    "after": "board.",
+    "before": "Together",
+    "measured_on_built_voice": true,
+    "verdict": "IN"
+   },
+   {
+    "v5": [
+     1024,
+     1064
+    ],
+    "gen": [
+     1021,
+     1061
+    ],
+    "frames": 41,
+    "seconds": 1.367,
+    "kind": "sentence",
+    "after": "directions.",
+    "before": "boats",
+    "measured_on_built_voice": true,
+    "verdict": "IN"
+   },
+   {
+    "v5": [
+     1099,
+     1126
+    ],
+    "gen": [
+     1096,
+     1123
+    ],
+    "frames": 28,
+    "seconds": 0.933,
+    "kind": "mid-sentence",
+    "after": "goods,",
+    "before": "are",
+    "measured_on_built_voice": true,
+    "verdict": "IN"
+   },
+   {
+    "v5": [
+     1186,
+     1218
+    ],
+    "gen": [
+     1183,
+     1215
+    ],
+    "frames": 33,
+    "seconds": 1.1,
+    "kind": "sentence",
+    "after": "patrol.",
+    "before": "A",
+    "measured_on_built_voice": true,
+    "verdict": "IN"
+   },
+   {
+    "v5": [
+     1316,
+     1350
+    ],
+    "gen": [
+     1313,
+     1347
+    ],
+    "frames": 35,
+    "seconds": 1.167,
+    "kind": "sentence",
+    "after": "aboard.",
+    "before": "Look",
+    "measured_on_built_voice": true,
+    "verdict": "IN"
+   },
+   {
+    "v5": [
+     1373,
+     1470
+    ],
+    "gen": [
+     1370,
+     1414
+    ],
+    "frames": 45,
+    "seconds": 1.5,
+    "kind": "sentence",
+    "after": "houseboat.",
+    "before": "little",
+    "measured_on_built_voice": true,
+    "verdict": "IN"
+   },
+   {
+    "v5": [
+     1534,
+     1533
+    ],
+    "gen": [
+     1478,
+     1498
+    ],
+    "frames": 21,
+    "seconds": 0.7,
+    "kind": "sentence",
+    "after": "apart.",
+    "before": "Where",
+    "measured_on_built_voice": true,
+    "verdict": "IN"
+   },
+   {
+    "v5": [
+     1537,
+     1548
+    ],
+    "gen": [
+     1502,
+     1513
+    ],
+    "frames": 12,
+    "seconds": 0.4,
+    "kind": "mid-sentence",
+    "after": "Where",
+    "before": "does",
+    "measured_on_built_voice": true,
+    "verdict": "IN"
+   },
+   {
+    "v5": [
+     1592,
+     1638
+    ],
+    "gen": [
+     1557,
+     1603
+    ],
+    "frames": 47,
+    "seconds": 1.567,
+    "kind": "question",
+    "after": "from?",
+    "before": "take",
+    "measured_on_built_voice": true,
+    "verdict": "IN"
+   },
+   {
+    "v5": [
+     1731,
+     1766
+    ],
+    "gen": [
+     1696,
+     1731
+    ],
+    "frames": 36,
+    "seconds": 1.2,
+    "kind": "sentence",
+    "after": "origin.",
+    "before": "the",
+    "measured_on_built_voice": true,
+    "verdict": "IN"
+   },
+   {
+    "v5": [
+     1842,
+     1878
+    ],
+    "gen": [
+     1807,
+     1843
+    ],
+    "frames": 37,
+    "seconds": 1.233,
+    "kind": "sentence",
+    "after": "way.",
+    "before": "That",
+    "measured_on_built_voice": true,
+    "verdict": "IN"
+   },
+   {
+    "v5": [
+     1941,
+     1967
+    ],
+    "gen": [
+     1906,
+     1932
+    ],
+    "frames": 27,
+    "seconds": 0.9,
+    "kind": "sentence",
+    "after": "house.",
+    "before": "is",
+    "measured_on_built_voice": true,
+    "verdict": "IN"
+   },
+   {
+    "v5": [
+     2040,
+     2087
+    ],
+    "gen": [
+     2005,
+     2049
+    ],
+    "frames": 45,
+    "seconds": 1.5,
+    "kind": "sentence",
+    "after": "on.",
+    "before": "we",
+    "measured_on_built_voice": true,
+    "verdict": "IN"
+   },
+   {
+    "v5": [
+     2123,
+     2150
+    ],
+    "gen": [
+     2085,
+     2112
+    ],
+    "frames": 28,
+    "seconds": 0.933,
+    "kind": "mid-sentence",
+    "after": "closer,",
+    "before": "house",
+    "measured_on_built_voice": true,
+    "verdict": "IN"
+   },
+   {
+    "v5": [
+     2193,
+     2192
+    ],
+    "gen": [
+     2155,
+     2175
+    ],
+    "frames": 21,
+    "seconds": 0.7,
+    "kind": "sentence",
+    "after": "cluster.",
+    "before": "The",
+    "measured_on_built_voice": true,
+    "verdict": "IN"
+   },
+   {
+    "v5": [
+     2202,
+     2252
+    ],
+    "gen": [
+     2185,
+     2229
+    ],
+    "frames": 45,
+    "seconds": 1.5,
+    "kind": "mid-sentence",
+    "after": "The",
+    "before": "we",
+    "measured_on_built_voice": true,
+    "verdict": "IN"
+   }
+  ]
+ },
+ "known_bads": {
+  "one sample short": "caught",
+  "bed +4 LSB edit": "caught",
+  "music cut (bed spliced 1 frame)": "caught",
+  "word segment moved 1 frame": "caught",
+  "wrong in-point (1 s earlier run)": "caught",
+  "stale Unit 5 end (in-point 1 frame early)": "caught",
+  "restart crossfade at 5->6": "caught",
+  "effect mixed into the bed": "caught",
+  "effect mixed into the mix": "caught",
+  "loud fill (x100)": "caught",
+  "voiced frame silenced": "caught",
+  "extra pause frame": "caught"
+ },
+ "join_5_6": {
+  "step": 0.00015241862274706364,
+  "local_p999": 0.07271832637344303,
+  "ok": true,
+  "env_step_db": 0.0,
+  "bed_first_1s_dB": -45.0
+ },
+ "loudness": {
+  "lufs": -14.8,
+  "true_peak": -1.9,
+  "ok": true
+ },
+ "loudness_v5": {
+  "lufs": -14.7,
+  "true_peak": -1.9,
+  "ok": true
+ },
+ "inputs": {
+  "/home/hatch/workspace/projects/section-zero-blender/work/u6-gen-inputs/retime.json": "bdd74718c461719352d2c3d6e5c8b0e8b638ad449c2ae319ce86db5df666fe37",
+  "/home/hatch/workspace/projects/section-zero-blender/work/u6-gen-inputs/findings.json": "bbae45dd6edbecc212de24642891fc6289eac9e32c10aa9858976f182516f47f",
+  "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/music/qa/u6-voice-moved.wav": "74f7d46fa1de8723452c6b1cfdf73b54719d5404e734d4413b771028fea26774",
+  "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/v5-prep/u6-v5-bed.wav": "91a2fb5b0e7f9367d86d6a157bc99fcab247846676839a329c69ef4fdca3434e",
+  "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/v5-prep/u6-v5-mix.wav": "56c30484e1dfc8afdd1445bd417c7f6dca0e7299cdd9750b250d4594ef689c12",
+  "/home/hatch/workspace/projects/section-zero-blender/unit6-ravi-v2/v5-prep/u6-v5-mix-QA.json": "92800259175915c68fcb8dec1685b983cf2c0e66ca490e45bb4968f0037ad503",
+  "/home/hatch/workspace/projects/section-zero-blender/clean-music/units/u6-envelope.npy": "d79d348a7fd48f135d73c9c4e4e63776ea15798143ebe43488831276d61af44d",
+  "/home/hatch/workspace/projects/section-zero-blender/unit5-build/audio/sound.json": "8c802dc87d811389ac660b2de6a003cf635f0f09b3bc99f15c15b717b621701d",
+  "/home/hatch/workspace/projects/section-zero-blender/unit5-build/audio/u5-gen.wav": "a58256758a253d5e2b9019f7eabdf9c50ced9ac45789af96997e50795aa4a9aa",
+  "/home/hatch/workspace/projects/section-zero-blender/unit5-build/audio/u5-gen-envelope.npy": "a4df93ed0e64da91103b8e4244af522c580ad00c8be70e29de7817d8ec813107",
+  "/home/hatch/workspace/projects/section-zero-blender/clean-music/src/workshop-score.f32.wav": "d91c3fb0ee9b2b43a1e0e6aaa92fccccdb4fdb2ee85dfdfee2d11d6e871a22b7",
+  "/home/hatch/workspace/projects/section-zero-blender/clean-music/logs/plan.json": "37b0c6e81635c3512489c17086cc6c6849671ecb2c096be330b7f6a11f3c9e94",
+  "/home/hatch/workspace/projects/section-zero-blender/clean-music/build_units.py": "966b3879f4a566b6240ffdb0c1b7f98cb81ab3766938ae64a515afebc2aeb0bc",
+  "/home/hatch/workspace/projects/section-zero-blender/kit/audio.py": "2c8a6971a824aac5ef2e7244c5b0424d0fc947034af309efe2d529a218032d3a",
+  "/home/hatch/workspace/projects/section-zero-blender/unit5-build/build_u5_audio.py": "199907504ea3de5494d1250f3973d6e4215c462d53663bca8d29302b8816263c",
+  "/home/hatch/workspace/projects/section-zero-blender/unit6-build/build_u6_audio.py": "217dc3c8e9d58718b29837aac4f233c200295563b28d83beb41bbe67077e8952"
+ },
+ "outputs_file_sha256": {
+  "/home/hatch/workspace/projects/section-zero-blender/unit6-build/audio/u6-gen-voice.wav": "d1c8083cfe9880e9fe88b49b204a547631f14aab2387b1c69a02919eababeed3",
+  "/home/hatch/workspace/projects/section-zero-blender/unit6-build/audio/u6-gen-music-bed.wav": "e54a5e4b0bbd1c1bf5daceafd718defe922420dad322d344a1e01fde19a6ba29",
+  "/home/hatch/workspace/projects/section-zero-blender/unit6-build/audio/u6-gen.wav": "738a1389327621801739cd1832e57c2e42d2e00594b3c5736e80f939471f9304",
+  "/home/hatch/workspace/projects/section-zero-blender/unit6-build/audio/u6-gen-envelope.npy": "4997145d07c363af02705e5021931f1c78462907c96620740126b9859baed2d5"
+ },
+ "outputs_sample_sha256": {
+  "/home/hatch/workspace/projects/section-zero-blender/unit6-build/audio/u6-gen-voice.wav": "7e880b45bed5f2888a62fb7532cf951b6a038ffd7ac951fe77596f9b2b4b0372",
+  "/home/hatch/workspace/projects/section-zero-blender/unit6-build/audio/u6-gen-music-bed.wav": "399b7b41ef40f36ddaa5ce8fe808755ee134af4c71afdc96ee7c2641b2e64cc8",
+  "/home/hatch/workspace/projects/section-zero-blender/unit6-build/audio/u6-gen.wav": "ce55c4d453fd58df5e46e4a4980ca1459d1d42c2a812c626ab858f75cd4a25ad",
+  "/home/hatch/workspace/projects/section-zero-blender/unit6-build/audio/u6-gen-envelope.npy": "722b83949c6fb62bf9d5d72f52906d7b3b34d3c57d97f8671984d114d4e11611"
+ },
+ "samples": 3716800,
+ "problems": [],
+ "verdict": "PASS"
+}

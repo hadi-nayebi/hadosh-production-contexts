@@ -1,0 +1,16 @@
+COMPARE FAIL frames 1 702 judged {'common': 347, 'removed_declared': 140, 'gen_only_declared': 6, 'grid_declared': 3, 'rotation_declared': 5, 'kit_geometry_declared': 58, 'presence_scale_declared': 26, 'duplicate_declared': 12, 'bounded_residual_declared': 87} worst_mw 2.08e-05 worst_col 0.14 cam 6.129398049115053e-07
+ FAIL kit-geometry-magnitude Shaft | canoe frames 702 1 - 702 worst 0.5000024282891935
+ FAIL kit-geometry-magnitude Head | canoe frames 702 1 - 702 worst 0.5000000515530829
+ FAIL presence-scale-magnitude Pin | canoe frames 702 1 - 702 worst 2.0001289046466533
+ FAIL kit-geometry-colour Shaft | houseboat frames 702 1 - 702 worst 0.14000260829925537
+ FAIL kit-geometry-colour Head | houseboat frames 702 1 - 702 worst 0.14000260829925537
+planted halved axis column Head | canoe
+planted halved axis column Shaft | canoe
+planted Pin | canoe basis x3
+plant compare rc 1 failures 5 {'kit-geometry-colour': 2, 'kit-geometry-magnitude': 2, 'presence-scale-magnitude': 1}
+ FAIL kit-geometry-magnitude Shaft | canoe frames 702 worst 0.5000024282891935
+ FAIL kit-geometry-magnitude Head | canoe frames 702 worst 0.5000000515530829
+ FAIL presence-scale-magnitude Pin | canoe frames 702 worst 2.0001289046466533
+ FAIL kit-geometry-colour Shaft | houseboat frames 702 worst 0.14000260829925537
+ FAIL kit-geometry-colour Head | houseboat frames 702 worst 0.14000260829925537
+PLANT PASS: halved canoe head/shaft + Pin x3 FAIL by name; total 5 = 3 magnitude + 2 houseboat

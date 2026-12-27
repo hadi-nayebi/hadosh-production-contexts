@@ -1,0 +1,40 @@
+planned tip arrows 28 axis_dashes 3
+house arrows 13 earliest drawn 1892
+canoe shaft_d 0.000339641 head_len 0.002887 head_base_d 0.002310 min_len 1.0022 runs [(1, 2095)]
+carrack shaft_d 0.000679449 head_len 0.005775 head_base_d 0.004620 min_len 0.9974 runs [(1, 2095)]
+coracle shaft_d 0.000678320 head_len 0.005766 head_base_d 0.004613 min_len 1.0016 runs [(1, 2095)]
+cutter shaft_d 0.000436330 head_len 0.003709 head_base_d 0.002967 min_len 1.0181 runs [(1, 2095)]
+galleon shaft_d 0.000339657 head_len 0.002887 head_base_d 0.002310 min_len 1.0021 runs [(1, 2095)]
+houseboat shaft_d 0.000433028 head_len 0.003681 head_base_d 0.002945 min_len 1.0241 runs [(1, 2100)]
+hovercraft shaft_d 0.000683576 head_len 0.005810 head_base_d 0.004648 min_len 1.0144 runs [(1, 2095)]
+kayak shaft_d 0.000666665 head_len 0.005667 head_base_d 0.004533 min_len 0.9965 runs [(1, 2095)]
+longship shaft_d 0.000339714 head_len 0.002888 head_base_d 0.002310 min_len 1.0007 runs [(1, 2095)]
+runabout shaft_d 0.000710079 head_len 0.006036 head_base_d 0.004829 min_len 1.0271 runs [(1, 2095)]
+speedboat shaft_d 0.000655364 head_len 0.005571 head_base_d 0.004456 min_len 1.0128 runs [(1, 2095)]
+trireme shaft_d 0.000680097 head_len 0.005781 head_base_d 0.004625 min_len 0.9890 runs [(1, 2095)]
+yacht shaft_d 0.000698991 head_len 0.005941 head_base_d 0.004753 min_len 1.0212 runs [(1, 2095)]
+house 00 shaft_d 0.000210983 head_len 0.001793 head_base_d 0.001435 min_len 0.4989 runs [(1892, 2323)]
+house 01 shaft_d 0.000210966 head_len 0.001793 head_base_d 0.001435 min_len 0.4978 runs [(1892, 2323)]
+house 02 shaft_d 0.000210970 head_len 0.001793 head_base_d 0.001435 min_len 0.4987 runs [(1892, 2323)]
+house 03 shaft_d 0.000285778 head_len 0.002429 head_base_d 0.001943 min_len 0.4981 runs [(1892, 2323)]
+house 04 shaft_d 0.000210967 head_len 0.001793 head_base_d 0.001435 min_len 0.4979 runs [(1892, 2323)]
+house 05 shaft_d 0.000382144 head_len 0.003248 head_base_d 0.002599 min_len 0.4984 runs [(1892, 2323)]
+house 06 shaft_d 0.000216338 head_len 0.001839 head_base_d 0.001471 min_len 0.4980 runs [(1892, 2323)]
+house 07 shaft_d 0.000358506 head_len 0.003047 head_base_d 0.002438 min_len 0.4983 runs [(1892, 2323)]
+house 08 shaft_d 0.000279500 head_len 0.002376 head_base_d 0.001901 min_len 0.4981 runs [(1892, 2323)]
+house 09 shaft_d 0.000210969 head_len 0.001793 head_base_d 0.001435 min_len 0.4975 runs [(1892, 2323)]
+house 10 shaft_d 0.000231941 head_len 0.001971 head_base_d 0.001577 min_len 0.4980 runs [(1892, 2323)]
+house 11 shaft_d 0.000210969 head_len 0.001793 head_base_d 0.001435 min_len 0.4975 runs [(1892, 2323)]
+house mean shaft_d 0.002192029 head_len 0.018632 head_base_d 0.014906 min_len 0.4817 runs [(1892, 2250)]
+mean shaft_d 0.000197528 head_len 0.001679 head_base_d 0.001343 min_len 1.0211 runs [(1, 2100)]
+step original shaft_d 0.000247171 head_len 0.002101 head_base_d 0.001681 min_len 1.0228 runs [(1421, 2076)]
+anim_problems [] count 0
+colour owners missing []
+house alpha <=0.01 before GEN 1892: ok
+KB shaft_d TODO refused: arrows.tip_arrows not filled (arrows.tip_arrows.items[0].shaft_d still TODO; owner U6-ARROWS)
+KB shaft_d bool refused: canoe shaft_d: not a number (bool)
+KB shaft_d NaN refused: canoe shaft_d: non-finite or out of range
+KB material missing refused: tip_arrows.items[0] canoe: material missing (declare {shaft, head} material names carried by the assets librar
+KB unknown hub refused: canoe.hub_spans[0]: hub 'Hub | nowhere' is not declared in sets.hubs ['Hub | local']
+verify_looks grid-only []
+PROBE PASS

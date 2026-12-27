@@ -1,0 +1,4 @@
+COMPARE FAIL frames 1 702 judged {'common': 347, 'removed_declared': 140, 'gen_only_declared': 6, 'grid_declared': 3, 'rotation_declared': 5, 'kit_geometry_declared': 58, 'presence_scale_declared': 26, 'duplicate_declared': 12, 'bounded_residual_declared': 87} worst_mw 2.08e-05 worst_col 0.14 cam 6.129398049115053e-07
+ FAIL kit-geometry-colour Shaft | houseboat frames 702 1 - 702 worst 0.14000260829925537
+ FAIL kit-geometry-colour Head | houseboat frames 702 1 - 702 worst 0.14000260829925537
+ FAIL kit-geometry-origin Head | mean frames 702 1 - 702 worst 0.0003805471030156588

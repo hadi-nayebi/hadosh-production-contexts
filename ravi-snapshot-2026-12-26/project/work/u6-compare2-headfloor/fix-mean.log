@@ -1,0 +1,11 @@
+mean shaft_d 0.000255246 -> 0.0003 factor 1.175337
+mean head_len 0.002169591 -> 0.00255 head_base_d 0.0017356728 -> 0.00204
+predicted Mean head base px 12.801 (census 10.891 x factor)
+mean edge shaft_d 0.000382869 -> 0.0007 factor 1.828302
+predicted Mean shaft edge width px 1.720 (census 0.941 x factor)
+mean edge head_len 0.00267750053 head_base_d 0.00275399967
+Shaft | mean norm_ratio 0.997842323 -> 0.997469789 (predicted, shaft shortens by head_len delta 0.000380409)
+Head | mean origin_along -> -0.0025499999999999997 norm_ratio unchanged 595.5979516303337
+Mean • shaft edge norm_ratio 0.996318078 -> 0.995946112 (predicted, shaft shortens by head_len delta 0.000380409)
+Mean tip edge origin_along -> 0.0299677905 (delta -1.9e-05)
+SUMMARY mean shaft_d 0.000300 edge shaft_d 0.000700 predicted base px 12.801 predicted edge px 1.720

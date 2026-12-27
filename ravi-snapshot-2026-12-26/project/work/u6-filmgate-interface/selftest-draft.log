@@ -1,0 +1,16 @@
+PASS real default draft step is 3 (10 fps, Hadi H147 16:31)
+PASS default draft is 40% / samples 1 (512x288, benchmark DRAFT-BENCH-RES)
+PASS only overrides are percent 40 and samples 1
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/draft/selftest_draft.py", line 2276, in <module>
+    test_preset(tmp); test_chunks(); test_frames_and_assembly(tmp); test_provenance(tmp); test_audio(tmp)
+    ^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/draft/selftest_draft.py", line 59, in test_preset
+    folder = DP.apply_draft(sc, 'u9', 'c01', root=tmp)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/draft/draft_preset.py", line 36, in apply_draft
+    render_preset.apply(scene, threads=2)
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/render_preset.py", line 30, in apply
+    scene.camera.data.dof.use_dof = bool(scene.get('sz_camera_dof', p['dof']))
+                                         ^^^^^^^^^
+AttributeError: 'NS' object has no attribute 'get'

@@ -1,0 +1,19 @@
+angle_start_deg 25.0
+angle_min_intended_deg 25.0
+theta_last_nonzero_gen 1391
+worst_projected_err_px 0.0416
+worst_frame 780
+worst_projected_err_px_spec_eval 2.6002
+worst_frame_spec_eval 1406
+hold_camera_drift_world 4.965068306494546e-16
+subject_points 139
+dolly_keys 158
+aim_remap_keys 52
+rail_points 479
+PASS
+plant on-axis fails: ['MF9 angle off mean axis 0.0001 deg < 25']
+plant dolly-creep fails: ['worst projected error 15.2104 px at f1617 > 0.05', 'hold drift 2.423e-05 world (camera moves in a hold)', 'dolly not monotonic: min step -2.369e-04']
+plant frozen-after-1319 fails: ['worst projected error 1597.7628 px at f2148 > 0.05', 'dolly ends 0.016603 < 1 (rig frozen before GEN 2323)']
+plant sparse-gap fails: ["sparse_keys validate: AssertionError(('key x gap <= 0.01: Blender insert/update merges keys this close; scale the domain', 'aim_remap_keys percent', 1, 0.0, 0.005))"]
+plant TODO rig fails: ["camera.rig missing or not an object: 'TODO_DUMP:rig'"]
+plants PASS

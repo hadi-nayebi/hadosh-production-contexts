@@ -1,0 +1,22 @@
+keep 501 collections 10 frames [1, 2346] camera Camera • continuous
+items 500
+source objects_total 11267 grid_pieces 10766 scene_items 500 drawn_items 500
+dump label v5g
+dump look_mode auto
+dump eval_mode depsgraph
+dump n_frames 2346
+dump frame_start None
+dump frame_end None
+dump not_evaluated 0
+dump sha256_before ba0ea40b57107945fb393d0e44c7dd88a253a76d6b8dc5490d1daff7dd7d0652
+dump sha256_after ba0ea40b57107945fb393d0e44c7dd88a253a76d6b8dc5490d1daff7dd7d0652
+dump keys 617 channels 374
+inv objects 501 collections 10
+file unit6-build/ref/u6-v5g-build-ref.blend 479066452 ba0ea40b57107945fb393d0e44c7dd88a253a76d6b8dc5490d1daff7dd7d0652
+file unit6-ravi-v2/v5-prep/Direction-06-Ravi-v5g-baked.blend 36702001 9a607a80c86ff9dd0c1cb03eacb0d2cb534e106aba83726fd71e528aef53a382
+file unit6-build/dump/dump-v5g.json 3519908 54cf342d04d3abda4b0dc608c7626c6d420ad72316d85e1e6c276e605ddb4ae6
+file unit6-build/dump/v5g.json 42562 ac4cd16750cc6f1f0048823816c60f7b26d89b47c7a0951dc1e58378ba49a3ce
+file unit6-build/dump/v5g.mw.f32 69479136 56b832bf7ba82cb433e2a2d497f6cf4a4b20376ef555546f9d1cda88443e5720
+file unit6-build/dump/v5g.col.f32 23159712 a04946f5810a740ba19330eeeb1e8eca552a838ddc23d2b566b8132e818e48c6
+file unit6-build/dump/v5g.pres.u8 1447482 92fe8b2dc4ea2002ab720701401d0b3c6c30bbd7994d389c6fdd04d96215400b
+file unit6-build/dump/v5g.ch.f32 3509616 ed482588d08c7d73e0a4682bf62bca83264191cc40f298d9a482419a50160350

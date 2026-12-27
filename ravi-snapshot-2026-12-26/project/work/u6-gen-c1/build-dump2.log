@@ -1,0 +1,58 @@
+stage lock_wait_start 2026-12-27T00:52:26+00:00 epoch=1798332746
+stage lock_acquired 2026-12-27T00:54:36+00:00 epoch=1798332876
+BUILD CHUNK SCOPE 1 702 skipped 0 rows; scoped spec /home/hatch/workspace/projects/section-zero-blender/unit6-build/spec-chunk-0001-0702
+CI REPORT (does not block): 56 report-tier check(s) not PASS: archive-report, audit-admission-film-use, auditor-dailies-rule, blender-detect, census-evidence, chat-scan, chunk-stills, claim-dims, code-done-evidence, code-done-review-entry, constraint, corrective-wait-unblock, dailies-trigger, daily-feeds-constraint, dash-panels-agree, dash-problem-stale, dashboard-atomic-png, dead-worker-held-state, debt-duplicate, drawn-opacity, drift, estimate-rebase, finished-at-on-done, focus, future-timestamp-gate, hadi-wait-blocker, headline-watchable, judged-dimensions, known-bad-shapes, lanes, long-job-split, look-census, method-panel, overrun-cause-on-done, prose-count-evidence, ready-count, redo-chain, render-policy, review-spelling-evidence, rework-gate, roles, roles-fix, rules-0155, skill-render-policy, skills-panel-match, skills-table-r2, staging-imports, started-kind-gate, strip-counter, throughput, throughput-first-round, timestamp-order-gate, under-review-cap, verdict-per-job, verdict-rereview, wrangler-draft - file a job
+BUILD CI (information only, does not block) False film check not PASS: builder-preflight FAIL, qa-join-music NOT RUN, u2-cam-rig FAIL, arrow-logic FAIL, text-facing NOT RUN
+BUILD SELFTEST checks (information only, does not block) FAIL 23/26 ['camera rig vs spec rail/channels', 'hide_render listing incl. rig helpers; runs vs spec partition/complement', 'owner resolution: every anim owner in an animated group = one editable object, every builder-resolved name = one ID in its library census']
+BUILD L0 render ok 1 2323
+BUILD L1 sets: no set library declared (MF16: Unit 6 is all computer space, no workshop set, NO LANGUAGE MODELS sign)
+BUILD L1 sets ok: static None movers [] rigged False
+BUILD L2 assets ok 30 groups; procedural 0 ; animated root U6 | props
+BUILD L3 desk words omitted by spec decision
+BUILD L2c arrow materials: declared 1 already in shot 1 linked 0
+BUILD L2c arrows ok: hubs {'Hub | local': [3.935529232, 2.896189451, 1.785004735]} arrows 28 leaders 0 bend 2 curve_arcs 4
+BUILD L4 static values proven in their libraries (not editable in the shot): 0
+BUILD L4 anim ok 1637 channels
+BUILD L4b hide ok: keyed 243 carriers; driven in asset 0 ; dropped (replaced) 0
+BUILD L5 look ok 0 params (keys on view-layer props read by Attribute nodes)
+BUILD L6 camera rig ok
+BUILD L6b rigs ok []
+BUILD L6d camera children ok [] arrow children []
+BUILD L6e facing ok 9 label FONT Damped Track TRACK_Z to Camera • continuous ['Common origin', 'Destination', 'Drum 1 engraved 02 width', 'Drum 1 engraved 03 length', 'House', 'ID cutter', 'ID houseboat', 'Role cutter', 'Role houseboat']
+BUILD L6c grid ok: Origin grid | Grid • local 1 on Hub | local [1-1916] z_axis True
+BUILD L6c axis dashes ok: ['axis-0', 'axis-1', 'axis-2']
+BUILD L6c shaft screen floor ok: ['canoe', 'carrack', 'coracle', 'cutter', 'galleon', 'houseboat', 'hovercraft', 'kayak', 'longship', 'runabout', 'speedboat', 'trireme', 'yacht', 'house 00', 'house 01', 'house 02', 'house 03', 'house 04', 'house 05', 'house 06', 'house 07', 'house 08', 'house 09', 'house 10', 'house 11', 'house mean', 'mean', 'step original']
+BUILD L7 sound ok 0 strips
+ASIS SKIP camera verify camera rotation off 1.53e-03 rad at f1327
+ASIS SKIP camera verify camera rotation off 1.13e-03 rad at f1328
+ASIS SKIP camera verify camera rotation off 1.47e-03 rad at f1335
+ASIS SKIP camera verify camera rotation off 1.41e-03 rad at f1337
+ASIS SKIP camera verify camera rotation off 1.84e-03 rad at f1406
+BUILD VERIFY camera rig max pos err 8.85e-05 max rot err 1.84e-03 rad
+BUILD VERIFY composition bad 0 missing 0 [] []
+BUILD VERIFY pencil: no pencil rig declared in spec, skipped
+BUILD VERIFY dash: no ink-dash entry declared in spec, skipped
+BUILD VERIFY hide_render bad 5 [('listing', 1, ['Arc | arc-0', 'Arc | arc-1', 'Arc | arc-2', 'Arc | arc-3', 'Axis dash | axis-0'], []), ('listing', 581, ['Arc | arc-0', 'Arc | arc-1', 'Arc | arc-2', 'Arc | arc-3', 'Glow run | house mean'], []), ('listing', 1162, ['Arc | arc-3', 'Axis dash | axis-0', 'Axis dash | axis-1', 'Axis dash | axis-2', 'Glow run | house mean'], []), ('listing', 1743, ['Arc | arc-0', 'Arc | arc-1', 'Arc | arc-2', 'Arc | arc-3', 'Axis dash | axis-0'], []), ('listing', 2323, ['Arc | arc-0', 'Arc | arc-1', 'Arc | arc-2', 'Arc | arc-3', 'Axis dash | axis-0'], [])] listing {1: 280, 581: 202, 1162: 185, 1743: 262, 2323: 226}
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/work/u6-gen-c1/build_asis_u6.py", line 33, in <module>
+    BU.main()
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/build_unit.py", line 1151, in main
+    v = verify(sc, d, cam, hp, fd, fc)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/build_unit.py", line 937, in verify
+    hide = verify_hide(sc, d, dg, hplan, driven_seen)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/kit/build_unit.py", line 509, in verify_hide
+    assert not bad, 'hide_render differs from spec: %s' % bad[:10]
+           ^^^^^^^
+AssertionError: hide_render differs from spec: [('listing', 1, ['Arc | arc-0', 'Arc | arc-1', 'Arc | arc-2', 'Arc | arc-3', 'Axis dash | axis-0'], []), ('listing', 581, ['Arc | arc-0', 'Arc | arc-1', 'Arc | arc-2', 'Arc | arc-3', 'Glow run | house mean'], []), ('listing', 1162, ['Arc | arc-3', 'Axis dash | axis-0', 'Axis dash | axis-1', 'Axis dash | axis-2', 'Glow run | house mean'], []), ('listing', 1743, ['Arc | arc-0', 'Arc | arc-1', 'Arc | arc-2', 'Arc | arc-3', 'Axis dash | axis-0'], []), ('listing', 2323, ['Arc | arc-0', 'Arc | arc-1', 'Arc | arc-2', 'Arc | arc-3', 'Axis dash | axis-0'], [])]
+
+Error: script failed, file: 'work/u6-gen-c1/build_asis_u6.py', exiting.
+ASIS CAMERA VERIFY FAILURES frames=9 first=1327 worst_frame=1406 worst_rot=1.837e-03 in_C1_1_702=0
+ASIS SKIPS 1
+ASIS SKIPPED ('camera verify', '9 frames over tol, first f1327, worst 1.837e-03 rad f1406, in C1 0')
+
+Blender quit
+stage build_rc=1 2026-12-27T00:56:19+00:00 epoch=1798332979
+stage lock_released 2026-12-27T00:56:19+00:00 epoch=1798332979

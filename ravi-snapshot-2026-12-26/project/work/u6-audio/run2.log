@@ -1,0 +1,130 @@
+{
+ "verdict": "PASS",
+ "problems": [],
+ "frames": 2323,
+ "samples": 3716800,
+ "cut_frames": 93,
+ "insert_frames": 70,
+ "cuts": [
+  [
+   696,
+   726
+  ],
+  [
+   1395,
+   1447
+  ],
+  [
+   2062,
+   2064
+  ],
+  [
+   2224,
+   2229
+  ]
+ ],
+ "inserts": [
+  [
+   53,
+   9
+  ],
+  [
+   296,
+   9
+  ],
+  [
+   502,
+   10
+  ],
+  [
+   1533,
+   21
+  ],
+  [
+   2192,
+   21
+  ]
+ ],
+ "v5_envelope_vs_shipped_bed_lsb24": 0.998,
+ "music": {
+  "recording": "clean-music/src/workshop-score.f32.wav",
+  "in_sample": 8257864,
+  "in_s": 172.039,
+  "out_sample": 11974664,
+  "out_s": 249.472,
+  "unit5_frames": 3380,
+  "restart": "none (seamless continuation of Unit 5 run)",
+  "recording_samples": 12577536,
+  "margin_to_recording_end_s": 12.56,
+  "next_unit_in_sample": 11974664,
+  "one_run_lsb24": 0.031
+ },
+ "known_bads": {
+  "one sample short": "caught",
+  "bed +4 LSB edit": "caught",
+  "music cut (bed spliced 1 frame)": "caught",
+  "word segment moved 1 frame": "caught",
+  "wrong in-point (1 s earlier run)": "caught",
+  "stale Unit 5 end (in-point 1 frame early)": "caught",
+  "restart crossfade at 5->6": "caught",
+  "effect mixed into the bed": "caught",
+  "effect mixed into the mix": "caught",
+  "loud fill (x100)": "caught",
+  "voiced frame silenced": "caught",
+  "extra pause frame": "caught"
+ },
+ "join_5_6": {
+  "step": 0.00015241862274706364,
+  "local_p999": 0.07271832637344303,
+  "ok": true,
+  "env_step_db": 0.0,
+  "bed_first_1s_dB": -45.0
+ },
+ "loudness": {
+  "lufs": -14.8,
+  "true_peak": -1.9,
+  "ok": true
+ },
+ "loudness_v5": {
+  "lufs": -14.7,
+  "true_peak": -1.9,
+  "ok": true
+ }
+}
+retime_probes 14 refused 14
+pause_check {"threshold_db": -50, "gaps": 26, "silences_measured": 28, "head_tail_runs": [[1, 12], [2283, 2323]], "verdicts": {"IN": 26}}
+  v5    48-   59 -> GEN    48-   68  21 f 0.700 s sentence     IN measured=True
+  v5   161-  188 -> GEN   170-  197  28 f 0.933 s sentence     IN measured=True
+  v5   244-  252 -> GEN   253-  261   9 f 0.300 s mid-sentence IN measured=True
+  v5   291-  302 -> GEN   300-  320  21 f 0.700 s sentence     IN measured=True
+  v5   385-  432 -> GEN   403-  450  48 f 1.600 s question     IN measured=True
+  v5   497-  507 -> GEN   515-  535  21 f 0.700 s sentence     IN measured=True
+  v5   591-  633 -> GEN   619-  661  43 f 1.433 s sentence     IN measured=True
+  v5   674-  749 -> GEN   702-  746  45 f 1.500 s sentence     IN measured=True
+  v5   770-  791 -> GEN   767-  788  22 f 0.733 s mid-sentence IN measured=True
+  v5   824-  847 -> GEN   821-  844  24 f 0.800 s mid-sentence IN measured=True
+  v5   892-  925 -> GEN   889-  922  34 f 1.133 s sentence     IN measured=True
+  v5  1024- 1064 -> GEN  1021- 1061  41 f 1.367 s sentence     IN measured=True
+  v5  1099- 1126 -> GEN  1096- 1123  28 f 0.933 s mid-sentence IN measured=True
+  v5  1186- 1218 -> GEN  1183- 1215  33 f 1.100 s sentence     IN measured=True
+  v5  1316- 1350 -> GEN  1313- 1347  35 f 1.167 s sentence     IN measured=True
+  v5  1373- 1470 -> GEN  1370- 1414  45 f 1.500 s sentence     IN measured=True
+  v5  1534- 1533 -> GEN  1478- 1498  21 f 0.700 s sentence     IN measured=True
+  v5  1537- 1548 -> GEN  1502- 1513  12 f 0.400 s mid-sentence IN measured=True
+  v5  1592- 1638 -> GEN  1557- 1603  47 f 1.567 s question     IN measured=True
+  v5  1731- 1766 -> GEN  1696- 1731  36 f 1.200 s sentence     IN measured=True
+  v5  1842- 1878 -> GEN  1807- 1843  37 f 1.233 s sentence     IN measured=True
+  v5  1941- 1967 -> GEN  1906- 1932  27 f 0.900 s sentence     IN measured=True
+  v5  2040- 2087 -> GEN  2005- 2049  45 f 1.500 s sentence     IN measured=True
+  v5  2123- 2150 -> GEN  2085- 2112  28 f 0.933 s mid-sentence IN measured=True
+  v5  2193- 2192 -> GEN  2155- 2175  21 f 0.700 s sentence     IN measured=True
+  v5  2202- 2252 -> GEN  2185- 2229  45 f 1.500 s mid-sentence IN measured=True
+  {"kind": "insert", "after_frame": 53, "plus_frames": 9, "silence": [48, 59], "tile_silence": [48, 59], "tile_frames": [52, 54], "window_floor_dB": -70.8, "tile_max_frame_dB": -67.5, "fill_level_dB": -68.9, "fill_peak_dBFS": -57.3}
+  {"kind": "insert", "after_frame": 296, "plus_frames": 9, "silence": [291, 302], "tile_silence": [291, 302], "tile_frames": [293, 295], "window_floor_dB": -66.0, "tile_max_frame_dB": -64.2, "fill_level_dB": -63.8, "fill_peak_dBFS": -52.0}
+  {"kind": "insert", "after_frame": 502, "plus_frames": 10, "silence": [497, 507], "tile_silence": [497, 507], "tile_frames": [498, 500], "window_floor_dB": -69.9, "tile_max_frame_dB": -67.7, "fill_level_dB": -66.8, "fill_peak_dBFS": -50.1}
+  {"kind": "cut", "remove": [696, 726], "silence": [674, 749], "join_step": 0.0003135316219413653}
+  {"kind": "cut", "remove": [1395, 1447], "silence": [1373, 1470], "join_step": 0.0002964354239338718}
+  {"kind": "insert_zero_pause", "after_frame": 1533, "plus_frames": 21, "silence": [1534, 1533], "tile_silence": [1537, 1548], "tile_frames": [1538, 1539], "window_floor_dB": -65.4, "tile_max_frame_dB": -62.3, "fill_level_dB": -62.1, "fill_peak_dBFS": -53.4}
+  {"kind": "cut", "remove": [2062, 2064], "silence": [2040, 2087], "join_step": 0.00016098221931315493}
+  {"kind": "insert_zero_pause", "after_frame": 2192, "plus_frames": 21, "silence": [2193, 2192], "tile_silence": [2202, 2252], "tile_frames": [2230, 2241], "window_floor_dB": -77.3, "tile_max_frame_dB": -73.9, "fill_level_dB": -75.5, "fill_peak_dBFS": -63.1}
+  {"kind": "cut", "remove": [2224, 2229], "silence": [2202, 2252], "join_step": 0.00036194622225593776}

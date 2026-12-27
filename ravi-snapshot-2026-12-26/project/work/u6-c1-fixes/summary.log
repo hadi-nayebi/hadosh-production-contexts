@@ -1,0 +1,8 @@
+compare verdict FAIL frames [1, 702] judged {'common': 347, 'removed_declared': 140, 'gen_only_declared': 6, 'grid_declared': 3, 'rotation_declared': 5, 'kit_geometry_declared': 58, 'presence_scale_declared': 26, 'duplicate_declared': 12} worst_mw 2.07643024623394e-05 worst_col 0.14000260829925537 cam 6.129398049115053e-07
+compare failures total 89 {'colour': 23, 'kit-geometry-colour': 24, 'matrix': 2, 'presence-mismatch': 18, 'presence-scale-colour': 22}
+compare failure families {'fleet colour residual': 44, 'houseboat alpha old dump': 2, 'drum': 31, 'Follow/ID/Role base': 12}
+minutes job1 6.6 job2 4.7 job3 4.5 total 15.8 estimates 10 20 10
+houseboat alpha before 0.86 after 1.0 worst 0.140005 frames 1418 channels 1440 1441 sweep 137 worst-other 0.000200 mf3 26
+declarations entries 303 new 99 kit-geometry 58 presence-scale 26 presence 3 duplicate-of 12 dropped-inert 2
+hide rows added 90 objects 243 -> 333 axis-dash residual 3 listing 280 202 185 262 226
+compare before 173 after 89

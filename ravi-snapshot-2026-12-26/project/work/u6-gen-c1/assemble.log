@@ -1,0 +1,17 @@
+assemble start epoch=1798339301
+grid frames 234 missing []
+ffmpeg -nostdin -v error -y -framerate 30 -i /home/hatch/workspace/projects/section-zero-blender/work/u6-gen-c1/assemble-work/p_%05d.png -i /home/hatch/workspace/projects/section-zero-blender/unit6-build/audio/u6-gen.wav -map 0:v -map 1:a -vf scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv -c:v libx264 -crf 15 -preset medium -pix_fmt yuv420p -r 30 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -threads 2 -af atrim=start=0:end=23.400000,asetpts=PTS-STARTPTS -c:a aac -b:a 256k -ar 48000 -frames:v 702 -shortest -movflags +faststart /home/hatch/workspace/your_files/unit6-c1/Unit-06-C1-draft.mp4
+ffmpeg rc 0 
+{
+    "streams": [
+        {
+            "codec_name": "h264",
+            "width": 512,
+            "height": 288,
+            "nb_read_frames": "702"
+        }
+    ]
+}
+
+sha256 66f254da2428b8fda4f33ae36b7ff1cbb6519b249abfb8300d4e6e113be992b5 bytes 1342472
+assemble end epoch=1798339308

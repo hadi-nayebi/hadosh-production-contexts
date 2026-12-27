@@ -1,0 +1,176 @@
+compare start 2026-12-27T02:18:15+00:00 epoch=1798337895
+COMPARE FAIL frames 1 702 judged {'common': 413, 'removed_declared': 140, 'gen_only_declared': 3, 'grid_declared': 0, 'rotation_declared': 5} worst_mw 4.5 worst_col 0.574 cam 6.129398049115053e-07
+ FAIL colour Drum 1 (-1, 0) frames 223 103 - 599 worst 0.0002893507480621338
+ FAIL presence-mismatch Drum 1 (-1, 1) frames 1 102 - 102 worst None
+ FAIL colour Drum 1 (-1, 1) frames 141 104 - 599 worst 0.00034956634044647217
+ FAIL colour Drum 1 (1, 0) frames 223 103 - 599 worst 0.0002893507480621338
+ FAIL presence-mismatch Drum 1 (1, 1) frames 1 102 - 102 worst None
+ FAIL colour Drum 1 (1, 1) frames 141 104 - 599 worst 0.00034956634044647217
+ FAIL colour Drum 1 engraved 00 size frames 390 103 - 702 worst 0.00035387277603149414
+ FAIL colour Drum 1 engraved 00 size#2 frames 390 103 - 702 worst 0.00035387277603149414
+ FAIL presence-mismatch Drum 1 engraved 01 mass frames 2 698 - 699 worst None
+ FAIL matrix Drum 1 engraved 01 mass frames 3 700 - 702 worst 2.07643024623394e-05
+ FAIL presence-mismatch Drum 1 engraved 01 mass#2 frames 2 698 - 699 worst None
+ FAIL matrix Drum 1 engraved 01 mass#2 frames 3 700 - 702 worst 2.07643024623394e-05
+ FAIL presence-mismatch Drum 2 (-1, 0) frames 1 120 - 120 worst None
+ FAIL colour Drum 2 (-1, 0) frames 148 122 - 599 worst 0.0002893507480621338
+ FAIL presence-mismatch Drum 2 (-1, 1) frames 1 120 - 120 worst None
+ FAIL colour Drum 2 (-1, 1) frames 143 122 - 599 worst 0.0002893507480621338
+ FAIL presence-mismatch Drum 2 (1, 0) frames 1 120 - 120 worst None
+ FAIL colour Drum 2 (1, 0) frames 148 122 - 599 worst 0.0002893507480621338
+ FAIL presence-mismatch Drum 2 (1, 1) frames 1 120 - 120 worst None
+ FAIL colour Drum 2 (1, 1) frames 143 122 - 599 worst 0.0002893507480621338
+ FAIL presence-mismatch Drum 2 engraved 00 age frames 1 120 - 120 worst None
+ FAIL colour Drum 2 engraved 00 age frames 247 122 - 702 worst 0.00035387277603149414
+ FAIL presence-mismatch Drum 2 engraved 00 age#2 frames 1 120 - 120 worst None
+ FAIL colour Drum 2 engraved 00 age#2 frames 247 122 - 702 worst 0.00035387277603149414
+ FAIL presence-mismatch Drum 2 engraved 01 range frames 2 698 - 699 worst None
+ FAIL colour Drum 2 engraved 01 range frames 2 701 - 702 worst 0.0002682749181985855
+ FAIL presence-mismatch Drum 2 engraved 01 range#2 frames 2 698 - 699 worst None
+ FAIL colour Drum 2 engraved 01 range#2 frames 2 701 - 702 worst 0.0002682749181985855
+ FAIL colour Drum 3 (-1, 0) frames 211 142 - 599 worst 0.0002893507480621338
+ FAIL presence-mismatch Drum 3 (-1, 1) frames 1 141 - 141 worst None
+ FAIL colour Drum 3 (-1, 1) frames 141 143 - 599 worst 0.00034956634044647217
+ FAIL colour Drum 3 (1, 0) frames 211 142 - 599 worst 0.0002893507480621338
+ FAIL presence-mismatch Drum 3 (1, 1) frames 1 141 - 141 worst None
+ FAIL colour Drum 3 (1, 1) frames 141 143 - 599 worst 0.00034956634044647217
+ FAIL colour Drum 3 engraved 00 speed frames 358 142 - 702 worst 0.00035387277603149414
+ FAIL colour Drum 3 engraved 00 speed#2 frames 358 142 - 702 worst 0.00035387277603149414
+ FAIL presence-mismatch Drum 3 engraved 01 crew frames 2 698 - 699 worst None
+ FAIL matrix Drum 3 engraved 01 crew frames 3 700 - 702 worst 2.0648352801799774e-05
+ FAIL colour Drum 3 engraved 01 crew frames 2 701 - 702 worst 0.0002682749181985855
+ FAIL presence-mismatch Drum 3 engraved 01 crew#2 frames 2 698 - 699 worst None
+ FAIL matrix Drum 3 engraved 01 crew#2 frames 3 700 - 702 worst 2.0648352801799774e-05
+ FAIL colour Drum 3 engraved 01 crew#2 frames 2 701 - 702 worst 0.0002682749181985855
+ FAIL presence-mismatch Follow cutter frames 3 664 - 666 worst None
+ FAIL colour Follow cutter frames 6 682 - 692 worst 0.00021260976791381836
+ FAIL presence-mismatch Follow cutter#2 frames 3 664 - 666 worst None
+ FAIL matrix Follow cutter#2 frames 13 667 - 679 worst 0.003082190058194101
+ FAIL colour Follow cutter#2 frames 20 667 - 692 worst 0.5743575021624565
+ FAIL presence-mismatch Follow houseboat frames 3 664 - 666 worst None
+ FAIL colour Follow houseboat frames 6 682 - 692 worst 0.00021260976791381836
+ FAIL presence-mismatch Follow houseboat#2 frames 3 664 - 666 worst None
+ FAIL matrix Follow houseboat#2 frames 13 667 - 679 worst 0.0029009643476456404
+ FAIL colour Follow houseboat#2 frames 20 667 - 692 worst 0.5743575021624565
+ FAIL matrix Head | canoe frames 702 1 - 702 worst 0.9689982661220711
+ FAIL colour Head | canoe frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL matrix Head | carrack frames 702 1 - 702 worst 0.9854302421153989
+ FAIL colour Head | carrack frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL matrix Head | coracle frames 702 1 - 702 worst 0.9675330359896179
+ FAIL colour Head | coracle frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL matrix Head | cutter frames 702 1 - 702 worst 0.9817579704103991
+ FAIL matrix Head | galleon frames 702 1 - 702 worst 0.9887908110322314
+ FAIL colour Head | galleon frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL matrix Head | houseboat frames 702 1 - 702 worst 0.9807887973729521
+ FAIL colour Head | houseboat frames 702 1 - 702 worst 0.14000260829925537
+ FAIL matrix Head | hovercraft frames 702 1 - 702 worst 0.9876754852739396
+ FAIL colour Head | hovercraft frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL matrix Head | kayak frames 702 1 - 702 worst 0.9700751999625936
+ FAIL colour Head | kayak frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL matrix Head | longship frames 702 1 - 702 worst 0.9745857416710351
+ FAIL colour Head | longship frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL drawn-in-gen-not-in-ref Head | mean frames 702 1 - 702 worst None
+ FAIL matrix Head | runabout frames 702 1 - 702 worst 0.9668145491159521
+ FAIL colour Head | runabout frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL matrix Head | speedboat frames 702 1 - 702 worst 0.9815176418924239
+ FAIL colour Head | speedboat frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL matrix Head | trireme frames 702 1 - 702 worst 0.9816883835883345
+ FAIL colour Head | trireme frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL matrix Head | yacht frames 702 1 - 702 worst 0.9886874027142767
+ FAIL colour Head | yacht frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL drawn-in-ref-not-in-gen House 00 • head frames 702 1 - 702 worst None
+ FAIL drawn-in-ref-not-in-gen House 01 • head frames 702 1 - 702 worst None
+ FAIL drawn-in-ref-not-in-gen House 02 • head frames 702 1 - 702 worst None
+ FAIL drawn-in-ref-not-in-gen House 03 • head frames 702 1 - 702 worst None
+ FAIL drawn-in-ref-not-in-gen House 04 • head frames 702 1 - 702 worst None
+ FAIL drawn-in-ref-not-in-gen House 05 • head frames 702 1 - 702 worst None
+ FAIL drawn-in-ref-not-in-gen House 06 • head frames 702 1 - 702 worst None
+ FAIL drawn-in-ref-not-in-gen House 07 • head frames 702 1 - 702 worst None
+ FAIL drawn-in-ref-not-in-gen House 08 • head frames 702 1 - 702 worst None
+ FAIL drawn-in-ref-not-in-gen House 09 • head frames 702 1 - 702 worst None
+ FAIL drawn-in-ref-not-in-gen House 10 • head frames 702 1 - 702 worst None
+ FAIL drawn-in-ref-not-in-gen House 11 • head frames 702 1 - 702 worst None
+ FAIL drawn-in-ref-not-in-gen House mean • head frames 702 1 - 702 worst None
+ FAIL presence-mismatch ID cutter frames 2 469 - 470 worst None
+ FAIL colour ID cutter frames 36 424 - 464 worst 0.0003044605255126953
+ FAIL presence-mismatch ID cutter#2 frames 2 469 - 470 worst None
+ FAIL matrix ID cutter#2 frames 386 83 - 468 worst 0.0028278531972318888
+ FAIL colour ID cutter#2 frames 36 424 - 464 worst 0.0003044605255126953
+ FAIL presence-mismatch ID houseboat frames 2 469 - 470 worst None
+ FAIL colour ID houseboat frames 36 424 - 464 worst 0.0003044605255126953
+ FAIL presence-mismatch ID houseboat#2 frames 2 469 - 470 worst None
+ FAIL matrix ID houseboat#2 frames 405 64 - 468 worst 0.002826997311785817
+ FAIL colour ID houseboat#2 frames 36 424 - 464 worst 0.0003044605255126953
+ FAIL drawn-in-ref-not-in-gen Mean • head frames 702 1 - 702 worst None
+ FAIL drawn-in-ref-not-in-gen Mean • shaft frames 702 1 - 702 worst None
+ FAIL matrix Mean • shaft edge frames 702 1 - 702 worst 1.4295457601547241
+ FAIL matrix Mean • tip edge frames 702 1 - 702 worst 0.9795352065120824
+ FAIL presence-mismatch Nucleus | canoe frames 702 1 - 702 worst None
+ FAIL presence-mismatch Nucleus | carrack frames 702 1 - 702 worst None
+ FAIL presence-mismatch Nucleus | coracle frames 702 1 - 702 worst None
+ FAIL presence-mismatch Nucleus | cutter frames 702 1 - 702 worst None
+ FAIL presence-mismatch Nucleus | galleon frames 702 1 - 702 worst None
+ FAIL presence-mismatch Nucleus | houseboat frames 702 1 - 702 worst None
+ FAIL presence-mismatch Nucleus | hovercraft frames 702 1 - 702 worst None
+ FAIL presence-mismatch Nucleus | kayak frames 702 1 - 702 worst None
+ FAIL presence-mismatch Nucleus | longship frames 702 1 - 702 worst None
+ FAIL presence-mismatch Nucleus | runabout frames 702 1 - 702 worst None
+ FAIL presence-mismatch Nucleus | speedboat frames 702 1 - 702 worst None
+ FAIL presence-mismatch Nucleus | trireme frames 702 1 - 702 worst None
+ FAIL presence-mismatch Nucleus | yacht frames 702 1 - 702 worst None
+ FAIL drawn-in-gen-not-in-ref Origin grid | Grid • local 1 frames 702 1 - 702 worst None
+ FAIL drawn-in-gen-not-in-ref Origin grid | Grid • local 1 | z+ ruler frames 702 1 - 702 worst None
+ FAIL drawn-in-gen-not-in-ref Origin grid | Grid • local 1 | z- ruler frames 702 1 - 702 worst None
+ FAIL presence-mismatch Pin | canoe frames 702 1 - 702 worst None
+ FAIL presence-mismatch Pin | carrack frames 702 1 - 702 worst None
+ FAIL presence-mismatch Pin | coracle frames 702 1 - 702 worst None
+ FAIL presence-mismatch Pin | cutter frames 346 1 - 698 worst None
+ FAIL matrix Pin | cutter frames 356 89 - 702 worst 0.9812069860636257
+ FAIL presence-mismatch Pin | galleon frames 702 1 - 702 worst None
+ FAIL presence-mismatch Pin | houseboat frames 323 1 - 698 worst None
+ FAIL matrix Pin | houseboat frames 379 66 - 702 worst 0.9804117818566738
+ FAIL presence-mismatch Pin | hovercraft frames 702 1 - 702 worst None
+ FAIL presence-mismatch Pin | kayak frames 702 1 - 702 worst None
+ FAIL presence-mismatch Pin | longship frames 702 1 - 702 worst None
+ FAIL presence-mismatch Pin | runabout frames 702 1 - 702 worst None
+ FAIL presence-mismatch Pin | speedboat frames 702 1 - 702 worst None
+ FAIL presence-mismatch Pin | trireme frames 702 1 - 702 worst None
+ FAIL presence-mismatch Pin | yacht frames 702 1 - 702 worst None
+ FAIL presence-mismatch Role cutter frames 1 431 - 431 worst None
+ FAIL colour Role cutter frames 14 402 - 428 worst 0.0002123117446899414
+ FAIL presence-mismatch Role cutter#2 frames 1 431 - 431 worst None
+ FAIL matrix Role cutter#2 frames 151 280 - 430 worst 0.003625934012234211
+ FAIL colour Role cutter#2 frames 14 402 - 428 worst 0.0002123117446899414
+ FAIL presence-mismatch Role houseboat frames 1 431 - 431 worst None
+ FAIL colour Role houseboat frames 14 402 - 428 worst 0.0002123117446899414
+ FAIL presence-mismatch Role houseboat#2 frames 1 431 - 431 worst None
+ FAIL matrix Role houseboat#2 frames 196 235 - 430 worst 0.004931634524837136
+ FAIL colour Role houseboat#2 frames 14 402 - 428 worst 0.0002123117446899414
+ FAIL matrix Shaft | canoe frames 702 1 - 702 worst 4.408061707554225
+ FAIL colour Shaft | canoe frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL matrix Shaft | carrack frames 702 1 - 702 worst 2.29285591840744
+ FAIL colour Shaft | carrack frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL matrix Shaft | coracle frames 702 1 - 702 worst 2.2729762196540833
+ FAIL colour Shaft | coracle frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL matrix Shaft | cutter frames 702 1 - 702 worst 3.476433188788178
+ FAIL matrix Shaft | galleon frames 702 1 - 702 worst 4.4982255706090655
+ FAIL colour Shaft | galleon frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL matrix Shaft | houseboat frames 702 1 - 702 worst 3.4994708001204344
+ FAIL colour Shaft | houseboat frames 702 1 - 702 worst 0.14000260829925537
+ FAIL matrix Shaft | hovercraft frames 702 1 - 702 worst 2.2826507091522217
+ FAIL colour Shaft | hovercraft frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL matrix Shaft | kayak frames 702 1 - 702 worst 2.316119074821472
+ FAIL colour Shaft | kayak frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL matrix Shaft | longship frames 702 1 - 702 worst 4.432624021237643
+ FAIL colour Shaft | longship frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL drawn-in-gen-not-in-ref Shaft | mean frames 702 1 - 702 worst None
+ FAIL matrix Shaft | runabout frames 702 1 - 702 worst 2.2149364948272705
+ FAIL colour Shaft | runabout frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL matrix Shaft | speedboat frames 702 1 - 702 worst 2.384282112121582
+ FAIL colour Shaft | speedboat frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL matrix Shaft | trireme frames 702 1 - 702 worst 2.250522255897522
+ FAIL colour Shaft | trireme frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL matrix Shaft | yacht frames 702 1 - 702 worst 2.2556650638580322
+ FAIL colour Shaft | yacht frames 2 435 - 445 worst 0.00015777349472045898
+ FAIL drawn-in-ref-not-in-gen Step • original • head frames 702 1 - 702 worst None
+compare end 2026-12-27T02:18:18+00:00 epoch=1798337898

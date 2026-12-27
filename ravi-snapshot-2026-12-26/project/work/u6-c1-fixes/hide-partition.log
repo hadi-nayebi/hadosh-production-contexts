@@ -1,0 +1,13 @@
+kit-built hide rows derived from arrows.json drawn_runs 90
+hide objects before 336 after 333
+plan keyed 333 helpers ['Camera rig | aim rail', 'Camera rig | camera rail']
+listing frame 1 plan 277 recorded build 280 axis-dash residual 3
+listing frame 581 plan 202 recorded build 202 axis-dash residual 0
+listing frame 1162 plan 182 recorded build 185 axis-dash residual 3
+listing frame 1743 plan 259 recorded build 262 axis-dash residual 3
+listing frame 2323 plan 223 recorded build 226 axis-dash residual 3
+Arc | arc-0 runs [[1065, 1350]] hidden@1 True hidden@581 True
+Glow run | house mean runs [[1873, 1894]] hidden@1 True hidden@581 True
+kit rows vs GEN C1 presence mismatches []
+hostile shifted arc-0: sample-frame diffs [1, 1162, 1743, 2323] arc-0 hidden@1070 plan False hostile True
+HIDE PARTITION PROOF PASS

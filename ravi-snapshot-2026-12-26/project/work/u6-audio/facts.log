@@ -1,0 +1,9 @@
+verdict PASS frames 2323 samples 3716800 cut_frames 93 insert_frames 70
+music in_sample 8257864 out_sample 11974664 out_s 249.472 margin_s 12.56 one_run_lsb24 0.031
+gaps 26 verdicts {'IN': 26} silences_measured 28
+known_bads 12 caught 12
+retime_probes 14 refused 14
+loudness lufs -14.8 true_peak -1.9 v5 lufs -14.7
+join env_step_db 0.0 ok True
+fade_windows 4
+census source_count 26 judged_count 26 named_unjudged_count 0

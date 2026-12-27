@@ -1,0 +1,7 @@
+sweep same-source channels 137, worst>0.01 28, MF3 house alpha shift (intended) 26, other 2
+  OTHER 0.140005 ch1441 Head | houseboat idx3 frames>1e-4 1418 worstgen 1356
+  OTHER 0.140005 ch1440 Shaft | houseboat idx3 frames>1e-4 1418 worstgen 1356
+sweep remaining worst 0.000200 (refit tolerance)
+ch1440 Shaft | houseboat keys 117 (rebuilt 1..2046: 116, kept >2046: 1) alpha GEN1 1.000000 GEN702 1.000000 max|spec-v5g| before 0.140005 after 0.000e+00 frames>1e-4 before 1418 after 0
+ch1441 Head | houseboat keys 117 (rebuilt 1..2046: 116, kept >2046: 1) alpha GEN1 1.000000 GEN702 1.000000 max|spec-v5g| before 0.140005 after 0.000e+00 frames>1e-4 before 1418 after 0
+wrote /home/hatch/workspace/projects/section-zero-blender/unit6-build/spec/anim.json

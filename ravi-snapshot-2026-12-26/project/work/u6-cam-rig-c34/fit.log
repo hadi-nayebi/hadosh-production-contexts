@@ -1,0 +1,4 @@
+proof {"aim_remap_keys": 52, "angle_min_intended_deg": 25.0, "by": "U6-CAM-RIG-C34", "c1c2_matrix_diff_vs_before": 7.803805601724889e-09, "check": "unit6-build/check_cam_rig_u6.py", "dolly_fit_worst_frac_err": 4.911534408069684e-07, "dolly_keys": 158, "hold_camera_drift_world": 0.0, "rail_points": 479, "remap_fit_worst_frac_err": 3.4230143985125583e-06, "subject_points": 139, "theta_last_nonzero_gen": 1391, "worst_frame": 780, "worst_frame_spec_eval": 1406, "worst_projected_err_px": 0.0416, "worst_projected_err_px_spec_eval": 2.6003}
+merged rig into unit6-build/spec/camera.json
+declared intended difference GEN 1-2323
+removed TODO camera.json.rig.c3c4

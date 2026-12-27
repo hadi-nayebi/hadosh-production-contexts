@@ -1,0 +1,17 @@
+validate_chunks problems []
+film_gate unit_frames 2323 None
+film_gate draft_frames_argv c01 ['/home/hatch/workspace/projects/section-zero-blender/draft/draft_core.py', 'check', 'u6', 'c01', '--frames', '2323', '--step', '3', '--percent', '40', '--samples', '1', '--blend', '/home/hatch/workspace/projects/section-zero-blender/unit6-build/gen/u6-gen-c1.blend'] None
+pin keys ['args', 'dump_dir', 'gen_label', 'inputs_sha256', 'note', 'pinned_at', 'pinned_by', 'proof_job', 'ref_files_sha256', 'ref_label', 'ref_source_sha256', 'script', 'script_sha256', 'unit']
+pin keys == PIN_KEYS True
+inputs_shape_problem None
+inputs_problem None
+script sha matches pin True
+gen header [1, 702] None
+gen_seal_problem None
+ref header (unit6-build/dump) [1, 2346] None
+ref source matches pin True
+ref files match pin True
+film_gate read_pin u6 c01 loaded False refusal compare pin script 'unit6-build/compare_u6.py' is not a regular unit6-build/compare_gen_*.py file (the GEN compare)
+chunk_manifest c01 (1, 702) None
+proof_problem current proof proof verdict 'FAIL' (n_fails None)
+validate bad 0

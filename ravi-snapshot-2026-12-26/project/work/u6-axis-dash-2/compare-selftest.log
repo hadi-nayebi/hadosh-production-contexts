@@ -1,0 +1,27 @@
+mf9 scope [1, 1319] rig-vs-intended worst 8.960e-06 reference-vs-intended worst 0.3543 cam_tol 0.0001
+COMPARE PASS frames 1 8 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 0, 'grid_declared': 0} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+plant intended-path rc 0 PASS camera_worst_err 1.093504433669068e-07 camera_vs_reference_worst_err 0.35429248213768005
+COMPARE PASS frames 758 765 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 0, 'grid_declared': 0} worst_mw 0 worst_col 0 cam 1.1632636942593422e-07
+plant intended-path-move rc 0 PASS
+COMPARE FAIL frames 1 8 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 0, 'grid_declared': 0} worst_mw 0.01 worst_col 0 cam 1.093504433669068e-07
+ FAIL matrix Box frames 8 1 - 8 worst 0.009999999776482582
+plant object-off-reference rc 1 {'matrix': 1}
+COMPARE FAIL frames 1 8 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 0, 'grid_declared': 0} worst_mw 0 worst_col 0 cam 0.3542924805603012
+ FAIL camera-not-on-mf9-intended-path Camera • continuous frames 8 1 - 8 worst 0.3542924805603012
+plant reference-path rc 1 {'camera-not-on-mf9-intended-path': 1}
+COMPARE FAIL frames 1 8 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 0, 'grid_declared': 0} worst_mw 0 worst_col 0 cam 0.010000068408152263
+ FAIL camera-not-on-mf9-intended-path Camera • continuous frames 8 1 - 8 worst 0.010000068408152263
+plant off-mf9-path rc 1 {'camera-not-on-mf9-intended-path': 1}
+COMPARE FAIL frames 1 8 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 0, 'grid_declared': 0} worst_mw 0 worst_col 0 cam inf
+ FAIL camera-not-on-mf9-intended-path Camera • continuous frames 1 4 - 4 worst inf
+plant nan-camera rc 1 {'camera-not-on-mf9-intended-path': 1} camera_worst_err inf
+COMPARE FAIL frames 1320 1327 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 0, 'grid_declared': 0} worst_mw 0 worst_col 0 cam None
+ FAIL camera-mf9-undeclared Camera • continuous frames 8 1320 - 1327 worst None
+ FAIL camera-mf9-out-of-scope Camera • continuous frames 8 1320 - 1327 worst None
+plant out-of-scope rc 1 {'camera-mf9-out-of-scope': 1, 'camera-mf9-undeclared': 1}
+COMPARE FAIL input-malformed: camera.json rig.mf9 missing or not an object: None
+plant nomf9 rc 2 camera.json rig.mf9 missing or not an object: None
+COMPARE FAIL frames 1 8 judged {'common': 1, 'removed_declared': 0, 'gen_only_declared': 0, 'grid_declared': 0} worst_mw 0 worst_col 0 cam 1.093504433669068e-07
+ FAIL camera-mf9-undeclared Camera • continuous frames 8 1 - 8 worst None
+plant undeclared rc 1 {'camera-mf9-undeclared': 1}
+compare_u6 selftest PASS (mf9 intended path, reference-path/off-path/NaN/out-of-scope/no-mf9/undeclared plants fail by name, retime hold)

@@ -1,0 +1,17 @@
+range 1-702 head violations 9
+census ok False problems 10 elements 65 excluded 143
+judged elements 29 heads judged 14 lines judged 15
+heads in table 28 lines in table 37
+source_count 208 judged_count 65 named_unjudged_count 143
+excluded by reason {'house drawing line-art parts (illustration strokes), not graphic arrow lines': 96, 'boat drawing line-art parts (illustration strokes), not graphic arrow lines': 40, 'axis GN screen-dash line: radius driver holds width screen-constant at max(width_px, 1.5 px floor) (kit/arrow_layer.py build_axis_dashes); the base mesh has no position layer to measure (was LINE until the first census on it crashed geometry extraction, U6 C1)': 3, 'camera rig rail (not rendered)': 2, "origin-grid Z ruler: GN screen-dash line whose radius driver holds it 1.8 px wide on screen (kit/grid_asset.py ZAXIS_HALF_PX); the base mesh has no position layer to measure, grid floor is the grid asset's own (as GridAsset | lines)": 2}
+VIOLATION 'Head | canoe': head below 14.0 x 11.0 px: min length 6.655 px f3, min base 13.598 px f3; 702 frames in 1 spans, first [[1, 702]]
+VIOLATION 'Head | carrack': head below 14.0 x 11.0 px: min length 9.839 px f1, min base 27.092 px f700; 702 frames in 1 spans, first [[1, 702]]
+VIOLATION 'Head | cutter': head below 14.0 x 11.0 px: min length 13.905 px f98, min base 18.838 px f112; 702 frames in 1 spans, first [[1, 702]]
+VIOLATION 'Head | galleon': head below 14.0 x 11.0 px: min length 6.675 px f21, min base 13.688 px f699; 702 frames in 1 spans, first [[1, 702]]
+VIOLATION 'Head | kayak': head below 14.0 x 11.0 px: min length 10.981 px f609, min base 26.312 px f1; 702 frames in 1 spans, first [[1, 702]]
+VIOLATION 'Head | longship': head below 14.0 x 11.0 px: min length 4.203 px f1, min base 14.11 px f1; 702 frames in 1 spans, first [[1, 702]]
+VIOLATION 'Head | speedboat': head below 14.0 x 11.0 px: min length 13.771 px f700, min base 32.25 px f699; 702 frames in 1 spans, first [[1, 702]]
+VIOLATION 'Head | trireme': head below 14.0 x 11.0 px: min length 12.964 px f11, min base 24.298 px f1; 702 frames in 1 spans, first [[1, 702]]
+VIOLATION 'Head | mean': head below 14.0 x 11.0 px: min length 5.753 px f1, min base 10.891 px f1; 702 frames in 1 spans, first [[1, 702]]
+VIOLATION 'Mean • shaft edge': line below 1.50 px: min width 0.941 px f1; 702 frames in 1 spans, first [[1, 702]]
+thinnest passing line px (3.167, 'Shaft | houseboat')

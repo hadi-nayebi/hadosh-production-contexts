@@ -1,0 +1,1397 @@
+{
+ "pairs": [
+  {
+   "object": "Shaft | canoe",
+   "channel": "kit-geometry",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 0.9970669420194329,
+   "ratio_min": 0.997062099685672,
+   "ratio_max": 0.9970718124973247,
+   "max_rel_dev_from_median": 4.8848053089134424e-06,
+   "gen_norm_median": 0.9993519082294136,
+   "ref_norm_median": 1.0022916878633572,
+   "worst_frame": 694
+  },
+  {
+   "object": "Head | canoe",
+   "channel": "kit-geometry",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 346.38624755252,
+   "ratio_min": 346.38621183796215,
+   "ratio_max": 346.3863199789759,
+   "max_rel_dev_from_median": 2.0909160336479715e-07,
+   "gen_norm_median": 1.0000000129673432,
+   "ref_norm_median": 0.002886950680152856,
+   "worst_frame": 29
+  },
+  {
+   "object": "Pin | canoe",
+   "channel": "presence-scale",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 1099.1658282690262,
+   "ratio_min": 1099.1185013866475,
+   "ratio_max": 1099.213056845756,
+   "max_rel_dev_from_median": 4.305709035112848e-05,
+   "gen_norm_median": 0.9999570141826382,
+   "ref_norm_median": 0.0009097417227365751,
+   "worst_frame": 702
+  },
+  {
+   "object": "Nucleus | canoe",
+   "channel": "presence-scale",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 2617.061449704182,
+   "ratio_min": 2616.948766652888,
+   "ratio_max": 2617.1738986944124,
+   "max_rel_dev_from_median": 4.305709035101746e-05,
+   "gen_norm_median": 0.9999570141826382,
+   "ref_norm_median": 0.00038209153029084117,
+   "worst_frame": 702
+  },
+  {
+   "object": "Shaft | carrack",
+   "channel": "kit-geometry",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 0.9940939609145197,
+   "ratio_min": 0.9940937093483334,
+   "ratio_max": 0.9940943015135741,
+   "max_rel_dev_from_median": 3.426225969604957e-07,
+   "gen_norm_median": 0.9915886065632017,
+   "ref_norm_median": 0.997479761018754,
+   "worst_frame": 18
+  },
+  {
+   "object": "Head | carrack",
+   "channel": "kit-geometry",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 173.15075406517656,
+   "ratio_min": 173.15073301693002,
+   "ratio_max": 173.15077344367808,
+   "max_rel_dev_from_median": 1.215602360993273e-07,
+   "gen_norm_median": 1.0000000415551606,
+   "ref_norm_median": 0.005775314389787442,
+   "worst_frame": 191
+  },
+  {
+   "object": "Pin | carrack",
+   "channel": "presence-scale",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 1089.2148078221999,
+   "ratio_min": 1089.1679009331135,
+   "ratio_max": 1089.261626304985,
+   "max_rel_dev_from_median": 4.306486539618071e-05,
+   "gen_norm_median": 0.9999570370832653,
+   "ref_norm_median": 0.0009180531056886765,
+   "worst_frame": 702
+  },
+  {
+   "object": "Nucleus | carrack",
+   "channel": "presence-scale",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 2593.3686411657245,
+   "ratio_min": 2593.256958094271,
+   "ratio_max": 2593.4801137459817,
+   "max_rel_dev_from_median": 4.306486539584764e-05,
+   "gen_norm_median": 0.9999570370832653,
+   "ref_norm_median": 0.00038558229678977785,
+   "worst_frame": 702
+  },
+  {
+   "object": "Shaft | coracle",
+   "channel": "kit-geometry",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 0.9941725966380791,
+   "ratio_min": 0.9941668424893152,
+   "ratio_max": 0.9941784189526702,
+   "max_rel_dev_from_median": 5.856442443441523e-06,
+   "gen_norm_median": 1.0043813952744776,
+   "ref_norm_median": 1.0102686381327757,
+   "worst_frame": 1
+  },
+  {
+   "object": "Head | coracle",
+   "channel": "kit-geometry",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 173.438852682763,
+   "ratio_min": 173.43883525472722,
+   "ratio_max": 173.43889359770884,
+   "max_rel_dev_from_median": 2.3590415398899722e-07,
+   "gen_norm_median": 1.0000000185807445,
+   "ref_norm_median": 0.005765720904587881,
+   "worst_frame": 580
+  },
+  {
+   "object": "Pin | coracle",
+   "channel": "presence-scale",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 1156.9477819650592,
+   "ratio_min": 1156.9476903095263,
+   "ratio_max": 1156.9479655680627,
+   "max_rel_dev_from_median": 1.5869601588391902e-07,
+   "gen_norm_median": 1.0000000153650452,
+   "ref_norm_median": 0.0008643432581430422,
+   "worst_frame": 580
+  },
+  {
+   "object": "Nucleus | coracle",
+   "channel": "presence-scale",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 2754.637707738363,
+   "ratio_min": 2754.6374895108934,
+   "ratio_max": 2754.6381448883926,
+   "max_rel_dev_from_median": 1.5869601588391902e-07,
+   "gen_norm_median": 1.0000000153650452,
+   "ref_norm_median": 0.0003630241510728734,
+   "worst_frame": 580
+  },
+  {
+   "object": "Shaft | cutter",
+   "channel": "kit-geometry",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 0.9963599290774574,
+   "ratio_min": 0.9963284351919325,
+   "ratio_max": 0.9963914171558892,
+   "max_rel_dev_from_median": 3.160894432407968e-05,
+   "gen_norm_median": 1.0346836919678206,
+   "ref_norm_median": 1.038453064419198,
+   "worst_frame": 78
+  },
+  {
+   "object": "Head | cutter",
+   "channel": "kit-geometry",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 269.6286433115109,
+   "ratio_min": 269.62861210346836,
+   "ratio_max": 269.62869913953995,
+   "max_rel_dev_from_median": 2.0705526071473912e-07,
+   "gen_norm_median": 1.0000000196022372,
+   "ref_norm_median": 0.0037088048484778527,
+   "worst_frame": 237
+  },
+  {
+   "object": "Pin | cutter",
+   "channel": "presence-scale",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 869.3182934975661,
+   "ratio_min": 862.729871409524,
+   "ratio_max": 879.4920611746625,
+   "max_rel_dev_from_median": 0.011703156085861144,
+   "gen_norm_median": 0.8856307256083003,
+   "ref_norm_median": 0.0010218077964347485,
+   "worst_frame": 465
+  },
+  {
+   "object": "Nucleus | cutter",
+   "channel": "presence-scale",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 2069.8054029954174,
+   "ratio_min": 2054.118671467953,
+   "ratio_max": 2094.0286792488755,
+   "max_rel_dev_from_median": 0.011703166016671096,
+   "gen_norm_median": 0.8856307256083003,
+   "ref_norm_median": 0.00042915928170451727,
+   "worst_frame": 465
+  },
+  {
+   "object": "Shaft | galleon",
+   "channel": "kit-geometry",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 0.9970600533618168,
+   "ratio_min": 0.997058673115698,
+   "ratio_max": 0.9970612323182777,
+   "max_rel_dev_from_median": 1.3843159337723066e-06,
+   "gen_norm_median": 0.9991932771933292,
+   "ref_norm_median": 1.0021395138881752,
+   "worst_frame": 700
+  },
+  {
+   "object": "Head | galleon",
+   "channel": "kit-geometry",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 346.3702209658232,
+   "ratio_min": 346.3701841914794,
+   "ratio_max": 346.3702875670737,
+   "max_rel_dev_from_median": 1.9228341963106743e-07,
+   "gen_norm_median": 1.0000000137451353,
+   "ref_norm_median": 0.002887084261911207,
+   "worst_frame": 88
+  },
+  {
+   "object": "Pin | galleon",
+   "channel": "presence-scale",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 1097.4972047792808,
+   "ratio_min": 1097.4498239923726,
+   "ratio_max": 1097.544236601697,
+   "max_rel_dev_from_median": 4.317166977907405e-05,
+   "gen_norm_median": 0.9999571369372888,
+   "ref_norm_median": 0.0009111249965674324,
+   "worst_frame": 702
+  },
+  {
+   "object": "Nucleus | galleon",
+   "channel": "presence-scale",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 2613.088604501126,
+   "ratio_min": 2612.9757931027893,
+   "ratio_max": 2613.2005850316186,
+   "max_rel_dev_from_median": 4.317166977896303e-05,
+   "gen_norm_median": 0.9999571369372888,
+   "ref_norm_median": 0.0003826724953814546,
+   "worst_frame": 702
+  },
+  {
+   "object": "Shaft | houseboat",
+   "channel": "kit-geometry",
+   "span_gen": [
+    1,
+    2100
+   ],
+   "frames_both": 702,
+   "ratio_median": 0.9963943594856686,
+   "ratio_min": 0.9963536821208586,
+   "ratio_max": 0.9964394553214948,
+   "max_rel_dev_from_median": 4.525902359531209e-05,
+   "gen_norm_median": 1.035967945337649,
+   "ref_norm_median": 1.0397093326111564,
+   "worst_frame": 70
+  },
+  {
+   "object": "Head | houseboat",
+   "channel": "kit-geometry",
+   "span_gen": [
+    1,
+    2100
+   ],
+   "frames_both": 702,
+   "ratio_median": 271.6848984089345,
+   "ratio_min": 271.68486363148656,
+   "ratio_max": 271.68494848745206,
+   "max_rel_dev_from_median": 1.8432573134496977e-07,
+   "gen_norm_median": 1.000000031832796,
+   "ref_norm_median": 0.003680734695557559,
+   "worst_frame": 71
+  },
+  {
+   "object": "Pin | houseboat",
+   "channel": "presence-scale",
+   "span_gen": [
+    1,
+    2100
+   ],
+   "frames_both": 702,
+   "ratio_median": 871.4273307774092,
+   "ratio_min": 861.0273291754644,
+   "ratio_max": 884.2880509312324,
+   "max_rel_dev_from_median": 0.014758224466462355,
+   "gen_norm_median": 0.9759919894763858,
+   "ref_norm_median": 0.001129474804376125,
+   "worst_frame": 51
+  },
+  {
+   "object": "Nucleus | houseboat",
+   "channel": "presence-scale",
+   "span_gen": [
+    1,
+    2100
+   ],
+   "frames_both": 702,
+   "ratio_median": 2074.826925137664,
+   "ratio_min": 2050.0650704939358,
+   "ratio_max": 2105.4476458549607,
+   "max_rel_dev_from_median": 0.014758204815211284,
+   "gen_norm_median": 0.9759919894763858,
+   "ref_norm_median": 0.0004743794127549587,
+   "worst_frame": 51
+  },
+  {
+   "object": "Shaft | hovercraft",
+   "channel": "kit-geometry",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 0.9942967096410991,
+   "ratio_min": 0.9942915822647872,
+   "ratio_max": 0.99430171734894,
+   "max_rel_dev_from_median": 5.156786965221372e-06,
+   "gen_norm_median": 1.0341818071383846,
+   "ref_norm_median": 1.0401138785943307,
+   "worst_frame": 700
+  },
+  {
+   "object": "Head | hovercraft",
+   "channel": "kit-geometry",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 172.10529327590348,
+   "ratio_min": 172.1052745661623,
+   "ratio_max": 172.10532551767994,
+   "max_rel_dev_from_median": 1.8733750639654545e-07,
+   "gen_norm_median": 1.0000000260070754,
+   "ref_norm_median": 0.005810396687822766,
+   "worst_frame": 532
+  },
+  {
+   "object": "Pin | hovercraft",
+   "channel": "presence-scale",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 1240.7247315147479,
+   "ratio_min": 1240.6946452738118,
+   "ratio_max": 1240.754743481022,
+   "max_rel_dev_from_median": 2.4248924980541098e-05,
+   "gen_norm_median": 1.0000242361372769,
+   "ref_norm_median": 0.000806000082642336,
+   "worst_frame": 1
+  },
+  {
+   "object": "Nucleus | hovercraft",
+   "channel": "presence-scale",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 2954.106535208841,
+   "ratio_min": 2954.034901301084,
+   "ratio_max": 2954.1779922721626,
+   "max_rel_dev_from_median": 2.4248924980541098e-05,
+   "gen_norm_median": 1.0000242361372769,
+   "ref_norm_median": 0.00033852003108837783,
+   "worst_frame": 1
+  },
+  {
+   "object": "Shaft | kayak",
+   "channel": "kit-geometry",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 0.9942036851864339,
+   "ratio_min": 0.9942001899649143,
+   "ratio_max": 0.9942071007709463,
+   "max_rel_dev_from_median": 3.515599038328432e-06,
+   "gen_norm_median": 0.9908168041109109,
+   "ref_norm_median": 0.9965933730421771,
+   "worst_frame": 1
+  },
+  {
+   "object": "Head | kayak",
+   "channel": "kit-geometry",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 176.47107630177734,
+   "ratio_min": 176.47105508308186,
+   "ratio_max": 176.47111417383505,
+   "max_rel_dev_from_median": 2.1460773336201555e-07,
+   "gen_norm_median": 1.0000000155276254,
+   "ref_norm_median": 0.005666651082342573,
+   "worst_frame": 493
+  },
+  {
+   "object": "Pin | kayak",
+   "channel": "presence-scale",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 1083.8242974881496,
+   "ratio_min": 1083.7775834412353,
+   "ratio_max": 1083.8708623553218,
+   "max_rel_dev_from_median": 4.310112536010102e-05,
+   "gen_norm_median": 0.9999570460437761,
+   "ref_norm_median": 0.0009226191444141428,
+   "worst_frame": 702
+  },
+  {
+   "object": "Nucleus | kayak",
+   "channel": "presence-scale",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 2580.534062974065,
+   "ratio_min": 2580.422839051921,
+   "ratio_max": 2580.644931706344,
+   "max_rel_dev_from_median": 4.310112535999e-05,
+   "gen_norm_median": 0.9999570460437761,
+   "ref_norm_median": 0.000387500037450126,
+   "worst_frame": 702
+  },
+  {
+   "object": "Shaft | longship",
+   "channel": "kit-geometry",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 0.9970574712562033,
+   "ratio_min": 0.9970564239218341,
+   "ratio_max": 0.997058435246416,
+   "max_rel_dev_from_median": 1.0504252756504684e-06,
+   "gen_norm_median": 0.9977915689646825,
+   "ref_norm_median": 1.0007362641870126,
+   "worst_frame": 10
+  },
+  {
+   "object": "Head | longship",
+   "channel": "kit-geometry",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 346.3120859142616,
+   "ratio_min": 346.3120478208196,
+   "ratio_max": 346.3121558762064,
+   "max_rel_dev_from_median": 2.0201993411461672e-07,
+   "gen_norm_median": 1.0000000148853938,
+   "ref_norm_median": 0.002887568917051798,
+   "worst_frame": 237
+  },
+  {
+   "object": "Pin | longship",
+   "channel": "presence-scale",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 1090.6292783143272,
+   "ratio_min": 1090.5821873060786,
+   "ratio_max": 1090.6759532312135,
+   "max_rel_dev_from_median": 4.3177832454111e-05,
+   "gen_norm_median": 0.9999571664209632,
+   "ref_norm_median": 0.0009168625731068705,
+   "worst_frame": 702
+  },
+  {
+   "object": "Nucleus | longship",
+   "channel": "presence-scale",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 2596.736453692383,
+   "ratio_min": 2596.6243322408577,
+   "ratio_max": 2596.847584450159,
+   "max_rel_dev_from_median": 4.3177832454111e-05,
+   "gen_norm_median": 0.9999571664209632,
+   "ref_norm_median": 0.00038508226932274626,
+   "worst_frame": 702
+  },
+  {
+   "object": "Shaft | runabout",
+   "channel": "kit-geometry",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 0.9940445226127239,
+   "ratio_min": 0.9940436393507248,
+   "ratio_max": 0.9940454001234862,
+   "max_rel_dev_from_median": 8.885537609026883e-07,
+   "gen_norm_median": 1.0274476069490448,
+   "ref_norm_median": 1.0336032074785997,
+   "worst_frame": 16
+  },
+  {
+   "object": "Head | runabout",
+   "channel": "kit-geometry",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 165.68168110616074,
+   "ratio_min": 165.68164997990664,
+   "ratio_max": 165.68170189740675,
+   "max_rel_dev_from_median": 1.8786780708879292e-07,
+   "gen_norm_median": 1.0000000934897646,
+   "ref_norm_median": 0.006035670852766235,
+   "worst_frame": 458
+  },
+  {
+   "object": "Pin | runabout",
+   "channel": "presence-scale",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 1240.6947514327876,
+   "ratio_min": 1240.6945806752856,
+   "ratio_max": 1240.6948520348174,
+   "max_rel_dev_from_median": 1.3763055084492493e-07,
+   "gen_norm_median": 1.0000000721887392,
+   "ref_norm_median": 0.000806000082642336,
+   "worst_frame": 458
+  },
+  {
+   "object": "Nucleus | runabout",
+   "channel": "presence-scale",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 2954.0351540605525,
+   "ratio_min": 2954.034747495067,
+   "ratio_max": 2954.035393589197,
+   "max_rel_dev_from_median": 1.3763055073390262e-07,
+   "gen_norm_median": 1.0000000721887392,
+   "ref_norm_median": 0.00033852003108837783,
+   "worst_frame": 458
+  },
+  {
+   "object": "Shaft | speedboat",
+   "channel": "kit-geometry",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 0.9945500204476727,
+   "ratio_min": 0.9945423420713615,
+   "ratio_max": 0.9945575141911046,
+   "max_rel_dev_from_median": 7.720452620096907e-06,
+   "gen_norm_median": 1.0383111524503734,
+   "ref_norm_median": 1.0440009362053027,
+   "worst_frame": 700
+  },
+  {
+   "object": "Head | speedboat",
+   "channel": "kit-geometry",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 179.5139860120213,
+   "ratio_min": 179.51396522438336,
+   "ratio_max": 179.51402288875792,
+   "max_rel_dev_from_median": 2.0542542356061233e-07,
+   "gen_norm_median": 1.0000000244452332,
+   "ref_norm_median": 0.00557059673544471,
+   "worst_frame": 686
+  },
+  {
+   "object": "Pin | speedboat",
+   "channel": "presence-scale",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 1240.7084493918692,
+   "ratio_min": 1240.6946545828387,
+   "ratio_max": 1240.7219953850642,
+   "max_rel_dev_from_median": 1.1118493661643747e-05,
+   "gen_norm_median": 1.000011112744891,
+   "ref_norm_median": 0.000806000082642336,
+   "worst_frame": 1
+  },
+  {
+   "object": "Nucleus | speedboat",
+   "channel": "presence-scale",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 2954.067768249191,
+   "ratio_min": 2954.0349234654336,
+   "ratio_max": 2954.100020614286,
+   "max_rel_dev_from_median": 1.1118493661643747e-05,
+   "gen_norm_median": 1.000011112744891,
+   "ref_norm_median": 0.00033852003108837783,
+   "worst_frame": 1
+  },
+  {
+   "object": "Shaft | trireme",
+   "channel": "kit-geometry",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 0.9940400363641213,
+   "ratio_min": 0.9940387441340522,
+   "ratio_max": 0.9940413408530381,
+   "max_rel_dev_from_median": 1.312310238033021e-06,
+   "gen_norm_median": 0.9832091777862033,
+   "ref_norm_median": 0.9891042028673878,
+   "worst_frame": 702
+  },
+  {
+   "object": "Head | trireme",
+   "channel": "kit-geometry",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 172.98570868587328,
+   "ratio_min": 172.98569403564971,
+   "ratio_max": 172.9857424250358,
+   "max_rel_dev_from_median": 1.9504017290117304e-07,
+   "gen_norm_median": 1.0000000201523411,
+   "ref_norm_median": 0.00578082448399395,
+   "worst_frame": 186
+  },
+  {
+   "object": "Pin | trireme",
+   "channel": "presence-scale",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 1050.1770949283384,
+   "ratio_min": 1050.131915488143,
+   "ratio_max": 1050.2221971650515,
+   "max_rel_dev_from_median": 4.302078231721573e-05,
+   "gen_norm_median": 0.9999570441652277,
+   "ref_norm_median": 0.0009521794457281154,
+   "worst_frame": 702
+  },
+  {
+   "object": "Nucleus | trireme",
+   "channel": "presence-scale",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 2500.4217269382452,
+   "ratio_min": 2500.314156839429,
+   "ratio_max": 2500.52911321924,
+   "max_rel_dev_from_median": 4.302078231743778e-05,
+   "gen_norm_median": 0.9999570441652277,
+   "ref_norm_median": 0.0003999153556346955,
+   "worst_frame": 702
+  },
+  {
+   "object": "Shaft | yacht",
+   "channel": "kit-geometry",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 0.99415061363434,
+   "ratio_min": 0.9941498392065092,
+   "ratio_max": 0.994151490267302,
+   "max_rel_dev_from_median": 8.817908976332944e-07,
+   "gen_norm_median": 1.0301531177837804,
+   "ref_norm_median": 1.0362143357914604,
+   "worst_frame": 24
+  },
+  {
+   "object": "Head | yacht",
+   "channel": "kit-geometry",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 168.30983115375375,
+   "ratio_min": 168.30980986267534,
+   "ratio_max": 168.30985801156524,
+   "max_rel_dev_from_median": 1.5957363452834272e-07,
+   "gen_norm_median": 1.0000000137078484,
+   "ref_norm_median": 0.005941423664042133,
+   "worst_frame": 580
+  },
+  {
+   "object": "Pin | yacht",
+   "channel": "presence-scale",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 1240.6946721404663,
+   "ratio_min": 1240.6945682856347,
+   "ratio_max": 1240.6948268642507,
+   "max_rel_dev_from_median": 1.2470738197656317e-07,
+   "gen_norm_median": 1.0000000082791218,
+   "ref_norm_median": 0.000806000082642336,
+   "worst_frame": 24
+  },
+  {
+   "object": "Nucleus | yacht",
+   "channel": "presence-scale",
+   "span_gen": [
+    1,
+    2095
+   ],
+   "frames_both": 702,
+   "ratio_median": 2954.03496526931,
+   "ratio_min": 2954.034717995898,
+   "ratio_max": 2954.035333659276,
+   "max_rel_dev_from_median": 1.2470738175451856e-07,
+   "gen_norm_median": 1.0000000082791218,
+   "ref_norm_median": 0.00033852003108837783,
+   "worst_frame": 24
+  },
+  {
+   "object": "Shaft | mean",
+   "channel": "kit-geometry",
+   "span_gen": [
+    1,
+    2100
+   ],
+   "frames_both": 702,
+   "ratio_median": 0.9978423234476851,
+   "ratio_min": 0.9978423234476851,
+   "ratio_max": 0.9978423234476851,
+   "max_rel_dev_from_median": 0.0,
+   "gen_norm_median": 1.018933602105061,
+   "ref_norm_median": 1.021136885219002,
+   "worst_frame": 1
+  },
+  {
+   "object": "Head | mean",
+   "channel": "kit-geometry",
+   "span_gen": [
+    1,
+    2100
+   ],
+   "frames_both": 702,
+   "ratio_median": 595.5979516303337,
+   "ratio_min": 595.5979516303337,
+   "ratio_max": 595.5979516303337,
+   "max_rel_dev_from_median": 0.0,
+   "gen_norm_median": 1.0000000385420258,
+   "ref_norm_median": 0.0016789850196843694,
+   "worst_frame": 1
+  },
+  {
+   "object": "Mean \u2022 shaft edge",
+   "channel": "kit-geometry",
+   "span_gen": [
+    1,
+    1352
+   ],
+   "frames_both": 702,
+   "ratio_median": 0.9963180780525712,
+   "ratio_min": 0.9963180780525712,
+   "ratio_max": 0.9963180780525712,
+   "max_rel_dev_from_median": 0.0,
+   "gen_norm_median": 1.018933602105061,
+   "ref_norm_median": 1.0226991003683228,
+   "worst_frame": 1
+  },
+  {
+   "object": "Mean \u2022 tip edge",
+   "channel": "kit-geometry",
+   "span_gen": [
+    1,
+    1352
+   ],
+   "frames_both": 702,
+   "ratio_median": 32.94954028748431,
+   "ratio_min": 32.94954028748431,
+   "ratio_max": 32.94954028748431,
+   "max_rel_dev_from_median": 0.0,
+   "gen_norm_median": 1.0000000385420258,
+   "ref_norm_median": 0.030349438256711273,
+   "worst_frame": 1
+  }
+ ],
+ "presence": [
+  {
+   "object": "Drum 1 (-1, 1)",
+   "frames": [
+    102
+   ],
+   "gen_drawn": [
+    false
+   ],
+   "ref_drawn": [
+    true
+   ],
+   "gen_alpha": [
+    0.02534894086420536
+   ],
+   "ref_alpha": [
+    0.0072622220031917095
+   ],
+   "gen_pres": [
+    0
+   ],
+   "ref_pres": [
+    1
+   ]
+  },
+  {
+   "object": "Drum 1 (1, 1)",
+   "frames": [
+    102
+   ],
+   "gen_drawn": [
+    false
+   ],
+   "ref_drawn": [
+    true
+   ],
+   "gen_alpha": [
+    0.02534894086420536
+   ],
+   "ref_alpha": [
+    0.0072622220031917095
+   ],
+   "gen_pres": [
+    0
+   ],
+   "ref_pres": [
+    1
+   ]
+  },
+  {
+   "object": "Drum 1 engraved 01 mass",
+   "frames": [
+    698,
+    699
+   ],
+   "gen_drawn": [
+    false,
+    false
+   ],
+   "ref_drawn": [
+    true,
+    true
+   ],
+   "gen_alpha": [
+    0.011263695545494556,
+    0.011263695545494556
+   ],
+   "ref_alpha": [
+    0.002967954846099019,
+    0.006571126636117697
+   ],
+   "gen_pres": [
+    0,
+    0
+   ],
+   "ref_pres": [
+    1,
+    1
+   ]
+  },
+  {
+   "object": "Drum 2 (-1, 0)",
+   "frames": [
+    120
+   ],
+   "gen_drawn": [
+    false
+   ],
+   "ref_drawn": [
+    true
+   ],
+   "gen_alpha": [
+    0.02282494306564331
+   ],
+   "ref_alpha": [
+    0.0026451845187693834
+   ],
+   "gen_pres": [
+    0
+   ],
+   "ref_pres": [
+    1
+   ]
+  },
+  {
+   "object": "Drum 2 (-1, 1)",
+   "frames": [
+    120
+   ],
+   "gen_drawn": [
+    false
+   ],
+   "ref_drawn": [
+    true
+   ],
+   "gen_alpha": [
+    0.013275732286274433
+   ],
+   "ref_alpha": [
+    0.0015385258011519909
+   ],
+   "gen_pres": [
+    0
+   ],
+   "ref_pres": [
+    1
+   ]
+  },
+  {
+   "object": "Drum 2 (1, 0)",
+   "frames": [
+    120
+   ],
+   "gen_drawn": [
+    false
+   ],
+   "ref_drawn": [
+    true
+   ],
+   "gen_alpha": [
+    0.02282494306564331
+   ],
+   "ref_alpha": [
+    0.0026451845187693834
+   ],
+   "gen_pres": [
+    0
+   ],
+   "ref_pres": [
+    1
+   ]
+  },
+  {
+   "object": "Drum 2 (1, 1)",
+   "frames": [
+    120
+   ],
+   "gen_drawn": [
+    false
+   ],
+   "ref_drawn": [
+    true
+   ],
+   "gen_alpha": [
+    0.013275732286274433
+   ],
+   "ref_alpha": [
+    0.0015385258011519909
+   ],
+   "gen_pres": [
+    0
+   ],
+   "ref_pres": [
+    1
+   ]
+  },
+  {
+   "object": "Drum 2 engraved 00 age",
+   "frames": [
+    120
+   ],
+   "gen_drawn": [
+    false
+   ],
+   "ref_drawn": [
+    true
+   ],
+   "gen_alpha": [
+    0.023290758952498436
+   ],
+   "ref_alpha": [
+    0.0026991679333150387
+   ],
+   "gen_pres": [
+    0
+   ],
+   "ref_pres": [
+    1
+   ]
+  },
+  {
+   "object": "Drum 2 engraved 01 range",
+   "frames": [
+    698,
+    699
+   ],
+   "gen_drawn": [
+    false,
+    false
+   ],
+   "ref_drawn": [
+    true,
+    true
+   ],
+   "gen_alpha": [
+    0.011263695545494556,
+    0.011263695545494556
+   ],
+   "ref_alpha": [
+    0.002967954846099019,
+    0.006571126636117697
+   ],
+   "gen_pres": [
+    0,
+    0
+   ],
+   "ref_pres": [
+    1,
+    1
+   ]
+  },
+  {
+   "object": "Drum 3 (-1, 1)",
+   "frames": [
+    141
+   ],
+   "gen_drawn": [
+    false
+   ],
+   "ref_drawn": [
+    true
+   ],
+   "gen_alpha": [
+    0.02534894086420536
+   ],
+   "ref_alpha": [
+    0.0072622220031917095
+   ],
+   "gen_pres": [
+    0
+   ],
+   "ref_pres": [
+    1
+   ]
+  },
+  {
+   "object": "Drum 3 (1, 1)",
+   "frames": [
+    141
+   ],
+   "gen_drawn": [
+    false
+   ],
+   "ref_drawn": [
+    true
+   ],
+   "gen_alpha": [
+    0.02534894086420536
+   ],
+   "ref_alpha": [
+    0.0072622220031917095
+   ],
+   "gen_pres": [
+    0
+   ],
+   "ref_pres": [
+    1
+   ]
+  },
+  {
+   "object": "Drum 3 engraved 01 crew",
+   "frames": [
+    698,
+    699
+   ],
+   "gen_drawn": [
+    false,
+    false
+   ],
+   "ref_drawn": [
+    true,
+    true
+   ],
+   "gen_alpha": [
+    0.011263695545494556,
+    0.011263695545494556
+   ],
+   "ref_alpha": [
+    0.002967954846099019,
+    0.006571126636117697
+   ],
+   "gen_pres": [
+    0,
+    0
+   ],
+   "ref_pres": [
+    1,
+    1
+   ]
+  },
+  {
+   "object": "Follow cutter",
+   "frames": [
+    664,
+    665,
+    666
+   ],
+   "gen_drawn": [
+    false,
+    false,
+    false
+   ],
+   "ref_drawn": [
+    true,
+    true,
+    true
+   ],
+   "gen_alpha": [
+    0.6238425970077515,
+    0.6238425970077515,
+    0.6238425970077515
+   ],
+   "ref_alpha": [
+    0.004324078094214201,
+    0.014214986003935337,
+    0.029400359839200974
+   ],
+   "gen_pres": [
+    0,
+    1,
+    1
+   ],
+   "ref_pres": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "object": "Follow houseboat",
+   "frames": [
+    664,
+    665,
+    666
+   ],
+   "gen_drawn": [
+    false,
+    false,
+    false
+   ],
+   "ref_drawn": [
+    true,
+    true,
+    true
+   ],
+   "gen_alpha": [
+    0.6238425970077515,
+    0.6238425970077515,
+    0.6238425970077515
+   ],
+   "ref_alpha": [
+    0.004324078094214201,
+    0.014214986003935337,
+    0.029400359839200974
+   ],
+   "gen_pres": [
+    0,
+    1,
+    1
+   ],
+   "ref_pres": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "object": "ID cutter",
+   "frames": [
+    469,
+    470
+   ],
+   "gen_drawn": [
+    false,
+    false
+   ],
+   "ref_drawn": [
+    true,
+    true
+   ],
+   "gen_alpha": [
+    0.01123046875,
+    0.01123046875
+   ],
+   "ref_alpha": [
+    0.005063657183200121,
+    0.0012839988339692354
+   ],
+   "gen_pres": [
+    0,
+    0
+   ],
+   "ref_pres": [
+    1,
+    1
+   ]
+  },
+  {
+   "object": "ID houseboat",
+   "frames": [
+    469,
+    470
+   ],
+   "gen_drawn": [
+    false,
+    false
+   ],
+   "ref_drawn": [
+    true,
+    true
+   ],
+   "gen_alpha": [
+    0.01123046875,
+    0.01123046875
+   ],
+   "ref_alpha": [
+    0.005063657183200121,
+    0.0012839988339692354
+   ],
+   "gen_pres": [
+    0,
+    0
+   ],
+   "ref_pres": [
+    1,
+    1
+   ]
+  },
+  {
+   "object": "Role cutter",
+   "frames": [
+    431
+   ],
+   "gen_drawn": [
+    false
+   ],
+   "ref_drawn": [
+    true
+   ],
+   "gen_alpha": [
+    0.01550179161131382
+   ],
+   "ref_alpha": [
+    0.005063657183200121
+   ],
+   "gen_pres": [
+    0
+   ],
+   "ref_pres": [
+    1
+   ]
+  },
+  {
+   "object": "Role houseboat",
+   "frames": [
+    431
+   ],
+   "gen_drawn": [
+    false
+   ],
+   "ref_drawn": [
+    true
+   ],
+   "gen_alpha": [
+    0.01550179161131382
+   ],
+   "ref_alpha": [
+    0.005063657183200121
+   ],
+   "gen_pres": [
+    0
+   ],
+   "ref_pres": [
+    1
+   ]
+  }
+ ]
+}
