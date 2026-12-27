@@ -1,0 +1,388 @@
+{
+ "_status": "filled U4-SPEC-FILL Dec 26 2026 from accepted v3 dump (check_dump PASS, 1962 frames); owned TODO rows name their job",
+ "layer": "leaders",
+ "patterns": [
+  "P3",
+  "P4"
+ ],
+ "kit": "kit/leader_rig.py (merged from kit-staging; Stretch To, shadow off, kit fade)",
+ "defaults": {
+  "shadow": false,
+  "constraint": "STRETCH_TO",
+  "keys": "none (assert refuses scale/rotation/length keys)"
+ },
+ "items": [],
+ "more_items": [
+  {
+   "id": "B039 | Fine leader galleon",
+   "from": {
+    "obj": "Map pin | galleon",
+    "local": [
+     6.6e-08,
+     0.004951452,
+     0.000695992
+    ]
+   },
+   "to": {
+    "obj": "Word | galleon",
+    "local": [
+     -0.302136188,
+     -0.026966375,
+     -0.105478151
+    ]
+   },
+   "radius": 0.005,
+   "material": "Map | galleon | line",
+   "shadow": false,
+   "enter": {
+    "frame": 604,
+    "frames": 14,
+    "mode": "fade"
+   }
+  },
+  {
+   "id": "B039 | Fine leader yacht",
+   "from": {
+    "obj": "Map pin | yacht",
+    "local": [
+     0.0,
+     0.004951456,
+     0.0006958
+    ]
+   },
+   "to": {
+    "obj": "Word | yacht",
+    "local": [
+     -0.251922039,
+     0.002504417,
+     -0.105478227
+    ]
+   },
+   "radius": 0.005,
+   "material": "Map | yacht | line",
+   "shadow": false,
+   "enter": {
+    "frame": 604,
+    "frames": 14,
+    "mode": "fade"
+   }
+  },
+  {
+   "id": "B039 | Fine leader runabout",
+   "from": {
+    "obj": "Map pin | runabout",
+    "local": [
+     -5.7e-08,
+     0.004951375,
+     0.000695842
+    ]
+   },
+   "to": {
+    "obj": "Word | runabout",
+    "local": [
+     0.336579345,
+     0.019086747,
+     -0.105478275
+    ]
+   },
+   "radius": 0.005,
+   "material": "Map | runabout | line",
+   "shadow": false,
+   "enter": {
+    "frame": 574,
+    "frames": 14,
+    "mode": "fade"
+   }
+  },
+  {
+   "id": "B039 | Fine leader canoe",
+   "from": {
+    "obj": "Map pin | canoe",
+    "local": [
+     3e-09,
+     0.004951365,
+     0.00069587
+    ]
+   },
+   "to": {
+    "obj": "Word | canoe",
+    "local": [
+     0.24210267,
+     -0.034431742,
+     -0.105477988
+    ]
+   },
+   "radius": 0.005,
+   "material": "Map | canoe | line",
+   "shadow": false,
+   "enter": {
+    "frame": 574,
+    "frames": 14,
+    "mode": "fade"
+   }
+  },
+  {
+   "id": "B039 | Fine leader kayak",
+   "from": {
+    "obj": "Map pin | kayak",
+    "local": [
+     3.7e-08,
+     0.004951345,
+     0.000695877
+    ]
+   },
+   "to": {
+    "obj": "Word | kayak",
+    "local": [
+     0.244396634,
+     -0.069151478,
+     -0.105477995
+    ]
+   },
+   "radius": 0.005,
+   "material": "Map | kayak | line",
+   "shadow": false,
+   "enter": {
+    "frame": 589,
+    "frames": 14,
+    "mode": "fade"
+   }
+  },
+  {
+   "id": "B039 | Fine leader coracle",
+   "from": {
+    "obj": "Map pin | coracle",
+    "local": [
+     0.0,
+     0.004951258,
+     0.00069587
+    ]
+   },
+   "to": {
+    "obj": "Word | coracle",
+    "local": [
+     0.288832715,
+     -0.003563705,
+     -0.105478086
+    ]
+   },
+   "radius": 0.005,
+   "material": "Map | coracle | line",
+   "shadow": false,
+   "enter": {
+    "frame": 574,
+    "frames": 14,
+    "mode": "fade"
+   }
+  },
+  {
+   "id": "B039 | Fine leader longship",
+   "from": {
+    "obj": "Map pin | longship",
+    "local": [
+     -3e-09,
+     0.004951328,
+     0.000695834
+    ]
+   },
+   "to": {
+    "obj": "Word | longship",
+    "local": [
+     0.343161546,
+     -0.030508422,
+     -0.105477996
+    ]
+   },
+   "radius": 0.005,
+   "material": "Map | longship | line",
+   "shadow": false,
+   "enter": {
+    "frame": 589,
+    "frames": 14,
+    "mode": "fade"
+   }
+  },
+  {
+   "id": "B039 | Fine leader trireme",
+   "from": {
+    "obj": "Map pin | trireme",
+    "local": [
+     -2e-09,
+     0.004951443,
+     0.00069584
+    ]
+   },
+   "to": {
+    "obj": "Word | trireme",
+    "local": [
+     -0.247324585,
+     0.084337231,
+     -0.105477997
+    ]
+   },
+   "radius": 0.005,
+   "material": "Map | trireme | line",
+   "shadow": false,
+   "enter": {
+    "frame": 619,
+    "frames": 14,
+    "mode": "fade"
+   }
+  },
+  {
+   "id": "B039 | Fine leader carrack",
+   "from": {
+    "obj": "Map pin | carrack",
+    "local": [
+     3.1e-08,
+     0.004951365,
+     0.00069584
+    ]
+   },
+   "to": {
+    "obj": "Word | carrack",
+    "local": [
+     -0.294487111,
+     -0.02747682,
+     -0.105478321
+    ]
+   },
+   "radius": 0.005,
+   "material": "Map | carrack | line",
+   "shadow": false,
+   "enter": {
+    "frame": 589,
+    "frames": 14,
+    "mode": "fade"
+   }
+  },
+  {
+   "id": "B039 | Fine leader hovercraft",
+   "from": {
+    "obj": "Map pin | hovercraft",
+    "local": [
+     -5.8e-08,
+     0.004951378,
+     0.000695907
+    ]
+   },
+   "to": {
+    "obj": "Word | hovercraft",
+    "local": [
+     -0.352891463,
+     0.011633485,
+     -0.10547788
+    ]
+   },
+   "radius": 0.005,
+   "material": "Map | hovercraft | line",
+   "shadow": false,
+   "enter": {
+    "frame": 604,
+    "frames": 14,
+    "mode": "fade"
+   }
+  },
+  {
+   "id": "B039 | Fine leader houseboat",
+   "from": {
+    "obj": "Map pin | houseboat",
+    "local": [
+     1.4e-08,
+     0.004951382,
+     0.00069584
+    ]
+   },
+   "to": {
+    "obj": "Word | houseboat",
+    "local": [
+     -0.047476966,
+     0.074141992,
+     -0.105478261
+    ]
+   },
+   "radius": 0.005,
+   "material": "Map | houseboat | line",
+   "shadow": false,
+   "enter": {
+    "frame": 608,
+    "frames": 11,
+    "mode": "fade"
+   }
+  },
+  {
+   "id": "B039 | Fine leader speedboat",
+   "from": {
+    "obj": "Map pin | speedboat",
+    "local": [
+     -1e-09,
+     0.00495128,
+     0.000695858
+    ]
+   },
+   "to": {
+    "obj": "Word | speedboat",
+    "local": [
+     -0.319952885,
+     -0.070733266,
+     -0.105478191
+    ]
+   },
+   "radius": 0.005,
+   "material": "Map | speedboat | line",
+   "shadow": false,
+   "enter": {
+    "frame": 608,
+    "frames": 11,
+    "mode": "fade"
+   }
+  },
+  {
+   "id": "B039 | Fine leader cutter",
+   "from": {
+    "obj": "Map pin | cutter",
+    "local": [
+     2.6e-08,
+     0.004951351,
+     0.000695894
+    ]
+   },
+   "to": {
+    "obj": "Word | cutter",
+    "local": [
+     -0.282507109,
+     -0.042194801,
+     -0.105478077
+    ]
+   },
+   "radius": 0.005,
+   "material": "Map | cutter | line",
+   "shadow": false,
+   "enter": {
+    "frame": 619,
+    "frames": 14,
+    "mode": "fade"
+   }
+  }
+ ],
+ "print": {
+  "id": "B040 photo print",
+  "pattern": "P5b",
+  "parent": "world (not camera)",
+  "placement": "world object at the watched v5 spot at the hold (REFV5-3 accepted default, U4-REF-V5-DIFF; Unit 3 tray-rim spot also acceptable); layout B040 | Photograph carries the pose; C2 photo job re-exposes and applies",
+  "world_size": [
+   0.861428559,
+   0.514285743
+  ],
+  "hold_frame": 748,
+  "camera_attached_ok": [
+   "viewfinder corners",
+   "flash"
+  ]
+ },
+ "known_bad": {
+  "B035": "v6 end hard-coded (0.517,-1.382), 0.24 u off the word at f3757 pre-retime",
+  "threads": "v6 carrack/houseboat visible_shadow True"
+ },
+ "rules": "Leader lines only when needed (Hadi, Dec 26 2026 01:05): 'Why do we need a connector lines between Gallion and its shape like the shape is there and the word is there and for only three or four or five boats we don't need lines like this. We can bring them when we need when we only have word labels and we have 13 of them.' Kept: Leader thread | carrack (2541-4084), Leader thread | houseboat (2561-4084), B035 | Copper line (2570-4084) -- word-label stage, 0 boat shapes and 9-13 boat words on screen (v6 dump). Removed: Leader | galleon (v6 203-2469) -- 1-5 boat shapes with their own tags/captions on screen and 0 word labels the whole time; declared in intended-differences.json 'leader-only-when-needed' (U3-NO-ZAXIS-LEADER)."
+}
