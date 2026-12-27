@@ -1,0 +1,69 @@
+word frame B037 speed = 185 take start 143
+declared presence diffs {"B036 | Brass keyline": [84, 184], "B036 | Speed heading": [84, 184], "B047 | Right angle": [1, 1962], "Ink | SPEED": [84, 184], "Right angle": [1, 1962], "Right angle.001": [1, 1962], "SPEED | enamel": [84, 184], "Tag | SPEED": [84, 184]}
+declared scale diffs {"B036 | Speed heading scale[0]": [84, 197], "B036 | Speed heading scale[1]": [84, 197], "B036 | Speed heading scale[2]": [84, 197]}
+spoken words {"B037 speed": 185, "B043 history": 1114, "B043 size": 1100, "B043 speed": 1139, "B045 history": 1420, "B045 size": 1363, "B045 speed": 1469}
+census 02 | enamel [[692, 701]] chunks C2
+census B036 | Speed heading [[84, 514]] chunks C1
+census B045 | HISTORY [[1413, 1438], [1780, 1902]] chunks C3
+census B045 | SIZE [[1356, 1385], [1774, 1902]] chunks C3
+census B045 | SPEED [[1462, 1500], [1786, 1902]] chunks C3
+census EARLIER | enamel [[1, 1312]] chunks C1,C2,C3
+census Indicator | FOURTH [[1531, 1602], [1792, 1902]] chunks C3
+census Indicator | HISTORY [[1413, 1438], [1780, 1902]] chunks C3
+census Indicator | SIZE [[1356, 1385], [1774, 1902]] chunks C3
+census Indicator | SPEED [[1462, 1500], [1786, 1902]] chunks C3
+census Ink | EARLIER [[1, 1312]] chunks C1,C2,C3
+census Ink | HISTORY [[1305, 1902]] chunks C3
+census Ink | RECENT [[1, 1312]] chunks C1,C2,C3
+census Ink | SIZE [[1, 1312]] chunks C1,C2,C3
+census Ink | SIZE.001 [[1305, 1902]] chunks C3
+census Ink | SPEED [[84, 514]] chunks C1
+census Ink | SPEED.001 [[1305, 1902]] chunks C3
+census RECENT | enamel [[1, 1312]] chunks C1,C2,C3
+census SIZE | enamel [[1, 1312]] chunks C1,C2,C3
+census SPEED | enamel [[84, 514]] chunks C1
+census Tag | 02 [[692, 701]] chunks C2
+census Tag | EARLIER [[1, 1312]] chunks C1,C2,C3
+census Tag | RECENT [[1, 1312]] chunks C1,C2,C3
+census Tag | SIZE [[1, 1312]] chunks C1,C2,C3
+census Tag | SPEED [[84, 514]] chunks C1
+fill written /home/hatch/workspace/projects/section-zero-blender/unit4-build/spec-rows-C1-story-fill.json entries 9
+spec copy /home/hatch/workspace/projects/section-zero-blender/work/u4-c1-story-fix/spec-copy files 19
+judged names before 1135 after 1135 unkeyed-drawn before 11 ['B047 | Right angle', 'CRT | bevel lip', 'CRT | cream housing', 'CRT | face gasket', 'CRT | glass', 'CRT | screen surround', 'CRT | shadow recess', 'CRT | shell gasket', 'CRT | tapered rear hood', 'Right angle', 'Right angle.001'] after 8 ['CRT | bevel lip', 'CRT | cream housing', 'CRT | face gasket', 'CRT | glass', 'CRT | screen surround', 'CRT | shadow recess', 'CRT | shell gasket', 'CRT | tapered rear hood']
+PASS unjudged 0
+PASS unkeyed leak closed
+PASS presence diffs only declared []
+PASS pill B036 | Speed heading first/exit 185-514 n=330
+PASS pill B036 | Brass keyline first/exit 185-514 n=330
+PASS pill Tag | SPEED first/exit 185-514 n=330
+PASS pill Ink | SPEED first/exit 185-514 n=330
+PASS pill SPEED | enamel first/exit 185-514 n=330
+PASS early RA B047 | Right angle never drawn before n=1962
+PASS early RA B047 | Right angle absent C1
+PASS early RA B047 | Right angle absent C2
+PASS early RA B047 | Right angle absent C3
+PASS early RA Right angle never drawn before n=1962
+PASS early RA Right angle absent C1
+PASS early RA Right angle absent C2
+PASS early RA Right angle absent C3
+PASS early RA Right angle.001 never drawn before n=1962
+PASS early RA Right angle.001 absent C1
+PASS early RA Right angle.001 absent C2
+PASS early RA Right angle.001 absent C3
+PASS C3 RA B047 | Right angle.001 unchanged 1748-1815
+PASS C3 RA Right angle.002 unchanged 1748-1815
+PASS C3 RA Right angle.003 unchanged 1748-1815
+PASS scale[0] diff only declared diff 84-197 declared 84-197 full_at 198 exit_keys [[501.0, 1.0], [515.0, 9.999999747378752e-06]]
+PASS scale[1] diff only declared diff 84-197 declared 84-197 full_at 198 exit_keys [[501.0, 1.0], [515.0, 9.999999747378752e-06]]
+PASS scale[2] diff only declared diff 84-197 declared 84-197 full_at 198 exit_keys [[501.0, 1.0], [515.0, 9.999999747378752e-06]]
+PASS only target files changed ['anim.json', 'u4-hide-render.json']
+PASS known-bad caught: pill start one frame early undeclared=[] story=['Tag | SPEED']
+PASS known-bad caught: pill exit moved undeclared=[('SPEED | enamel', 84, 514)] story=['SPEED | enamel']
+PASS known-bad caught: right angle back (always_hidden dropped) undeclared=[] story=['B047 | Right angle', 'Right angle', 'Right angle.001']
+PASS known-bad caught: undeclared object run change undeclared=[('Tag | SIZE', 1, 1)] story=[]
+PASS known-bad caught: C3 right angle shifted undeclared=[('Right angle.002', 1747, 1747)] story=[]
+PASS was mismatch refused B036 | Speed heading runs [[84, 514]] != was [[1, 2]]
+PASS unknown op refused unknown op 'nope'
+PASS double apply refused B036 | Speed heading runs [[185, 514]] != was [[84, 514]]
+census rows 25
+RESULT PASS

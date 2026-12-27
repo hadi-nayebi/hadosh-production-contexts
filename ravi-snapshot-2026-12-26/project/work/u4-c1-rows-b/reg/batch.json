@@ -1,0 +1,187 @@
+{
+ "jobs": [
+  {
+   "id": "U4-C1-ROWS-B",
+   "status": "code-done",
+   "code_done_at": "2026-12-26T15:30:46-05:00",
+   "task": "Owner of pending C1 decision rows SO-5 MG-3 AR-4 NE-1 CC-1 CC-2 RD-J28 CO-6 (REV-U4-SPEC-FILL must-fix 1). Write values to unit4-build/spec-rows-B-fill.json (no spec/ writes; U4-SPEC-MERGE merges), per-row proof failing v3 and passing the fill. | Decisions (ROWS-B 2026-12-26T15:30:46-05:00): MG-3 Z draws on f58-87 from hub via spindle/head keys; AR-4 head x0.708333 to kit 8.5x, tip fixed; CC-1 Word | speedboat launch eased f13-25 AUTO_CLAMPED (REFV5-2 0.0076); RD-J28 sparse delta keys; SO-5 leader exit f3+14 fade = requires_kit; NE-1, CC-2, CO-6 and CC-1 landing open (see code_done.open_rows).",
+   "code_done": {
+    "derived": [
+     {
+      "claim": "model_agreement 1.68e-07",
+      "source": "unit4-build/spec/layout.json+anim.json vs unit4-build/dump v3 mw",
+      "cwd": "PROJ",
+      "command": "python3 work/u4-c1-rows-b/check_rows_b.py",
+      "log": "work/u4-c1-rows-b/check.log",
+      "basis": "4 objects x f1-120"
+     },
+     {
+      "claim": "MG-3 v3 FAIL / fill PASS",
+      "cwd": "PROJ",
+      "command": "python3 work/u4-c1-rows-b/check_rows_b.py",
+      "log": "work/u4-c1-rows-b/check.log",
+      "source": "check_rows_b check_mg3 on Spindle | inlay/Arrowhead world matrices",
+      "basis": "f58-87 draw-on window"
+     },
+     {
+      "claim": "AR-4 head/shaft 12.000 -> 8.500, tip |d| 8.0e-08",
+      "cwd": "PROJ",
+      "command": "python3 work/u4-c1-rows-b/check_rows_b.py",
+      "log": "work/u4-c1-rows-b/check.log",
+      "source": "check_rows_b check_ar4 head len/shaft d from geom-v3 dims x world scale",
+      "basis": "rest frame f100"
+     },
+     {
+      "claim": "REFV5-2 0.0631 @f17 -> 0.0076 @f24 (limit 0.02)",
+      "cwd": "PROJ",
+      "command": "python3 work/u4-c1-rows-b/check_rows_b.py",
+      "log": "work/u4-c1-rows-b/check.log",
+      "source": "check_rows_b second_diff Word | speedboat world translation",
+      "basis": "f13-60 window"
+     },
+     {
+      "claim": "REFV5-2 official check v3 FAIL rc 1",
+      "cwd": "PROJ",
+      "command": "python3 work/u4-ref-v5-diff-2/refv5_2_check.py --dump unit4-build/dump --label v3 --json work/u4-c1-rows-b/refv5_2_v3.json",
+      "log": "work/u4-c1-rows-b/refv5_2_v3.log",
+      "source": "refv5_2_check.py on unit4-build/dump v3",
+      "basis": "f13-60 window, keys Word/Rim/Glaze | speedboat"
+     },
+     {
+      "claim": "RD-J28 216 keys -> sparse, SO-5 v3 FAIL / fill PASS (spec level)",
+      "cwd": "PROJ",
+      "command": "python3 work/u4-c1-rows-b/check_rows_b.py",
+      "log": "work/u4-c1-rows-b/check.log",
+      "source": "check_rows_b check_rdj28 delta_location channels + leaders.json items exit",
+      "basis": "3 delta channels; 3 leader items"
+     },
+     {
+      "claim": "entries 21",
+      "cwd": "PROJ",
+      "command": "python3 work/u4-c1-rows-b/build_rows_b.py",
+      "log": "work/u4-c1-rows-b/build.log",
+      "source": "unit4-build/spec-rows-B-fill.json entries",
+      "basis": "whole fill"
+     },
+     {
+      "claim": "PROBES ALL OK: drop-MG-3 drop-AR-4 drop-CC-1_RD-J28_REFV5-2 drop-RD-J28 drop-SO-5 rc=1 want=1",
+      "source": "probe_rows_b.py known-bad fills under work/u4-c1-rows-b/probes",
+      "basis": "one known-bad fill per row (5 fills)",
+      "cwd": "PROJ",
+      "command": "python3 work/u4-c1-rows-b/probe_rows_b.py",
+      "log": "work/u4-c1-rows-b/probes.log"
+     }
+    ],
+    "hostile": [
+     {
+      "shape": "missing input",
+      "result": "refused by name rc=2 (missing-file)",
+      "log": "work/u4-c1-rows-b/probes.log"
+     },
+     {
+      "shape": "empty file",
+      "result": "refused by name: malformed JSON rc=2",
+      "log": "work/u4-c1-rows-b/probes.log"
+     },
+     {
+      "shape": "empty entries",
+      "result": "refused by name: fill entries missing/empty/not a list rc=2",
+      "log": "work/u4-c1-rows-b/probes.log"
+     },
+     {
+      "shape": "malformed op",
+      "result": "refused by name: fill entry malformed 'merge' rc=2",
+      "log": "work/u4-c1-rows-b/probes.log"
+     },
+     {
+      "shape": "identity mismatch",
+      "result": "refused by name: value identity != select rc=2",
+      "log": "work/u4-c1-rows-b/probes.log"
+     }
+    ],
+    "open_rows": {
+     "NE-1": "axes are children of kit grid instance (leave 94), principal lines part of kit grid mesh; needs kit grid route (principal lines leave separately) or axis re-parent; pulse word frames not located",
+     "CC-1 landing": "clearance search needs merged Unit 3 boats_map re-placement (U4-SPEC-MERGE)",
+     "CC-2": "same dependency",
+     "CO-6": "pins would parent to kit arrow rig objects not in layout; needs merge-time mpi from the rig",
+     "SO-5": "values in fill as op requires_kit; kit change: LEADER_ITEM_KEYS += exit, leader_rig validate/build key fades.key_fade exit on sz_fade"
+    },
+    "no_dryrun": "kit/dryrun_build on an overlaid copy not run"
+   },
+   "prose_count_evidence": {
+    "files": [
+     {
+      "path": "work/u4-c1-rows-b/README.md",
+      "cwd": "PROJ",
+      "logs": [
+       "work/u4-c1-rows-b/build.log",
+       "work/u4-c1-rows-b/check.log",
+       "work/u4-c1-rows-b/probes.log",
+       "work/u4-c1-rows-b/refv5_2_v3.log"
+      ],
+      "exempt": [
+       {
+        "token": "94",
+        "reason": "sets.json grid.instance.leave"
+       },
+       {
+        "token": "501-515",
+        "reason": "v3 Arrowhead exit keys"
+       },
+       {
+        "token": "58->87",
+        "reason": "v3 root Z keys"
+       },
+       {
+        "token": "0.02",
+        "reason": "REFV5-2 limit"
+       },
+       {
+        "token": "14",
+        "reason": "SO-5 exit frames value written in the fill (label shrink f3 -> f17)"
+       }
+      ]
+     }
+    ]
+   },
+   "census_evidence": {
+    "claim": "none",
+    "reason": "row fill; per-row checks, no census"
+   },
+   "outputs": [
+    "unit4-build/spec-rows-B-fill.json",
+    "work/u4-c1-rows-b/check_rows_b.py",
+    "work/u4-c1-rows-b/build_rows_b.py",
+    "work/u4-c1-rows-b/probe_rows_b.py",
+    "work/u4-c1-rows-b/README.md"
+   ]
+  },
+  {
+   "id": "REV-U4-C1-ROWS-B",
+   "type": "review",
+   "unit": "U4",
+   "kind": "video",
+   "est_min": 6,
+   "status": "scheduled",
+   "created": "2026-12-26T15:30:46-05:00",
+   "reviews": [
+    "U4-C1-ROWS-B"
+   ],
+   "depends_on": [
+    "U4-C1-ROWS-B"
+   ],
+   "skills": [
+    "~/workspace/custom-skills/worker_review/SKILL.md",
+    "~/workspace/custom-skills/section_zero_standards/SKILL.md"
+   ],
+   "task": "Review unit4-build/spec-rows-B-fill.json + work/u4-c1-rows-b (check/probe logs): rerun check_rows_b.py and probe_rows_b.py, confirm v3 FAIL / fill PASS per row, judge MG-3/AR-4/REFV5-2/RD-J28 keys right-way (kit draw_on grammar, kit head_dims, auto-clamped sparse keys), SO-5 kit change statement, and that open rows NE-1/CC-1 landing/CC-2/CO-6 are named not claimed.",
+   "claim_proof": {
+    "scope": "single",
+    "boundary": "spec-rows-B-fill.json entries and work/u4-c1-rows-b only; no spec/ or Blender",
+    "reference": "GEN-INPUTS-DECISIONS rows + v3 dump unit4-build/dump + kit/arrows.py draw_on/head_dims",
+    "known_bad": "probes: drop each row's entries -> rc 1; malformed fills -> rc 2",
+    "live_shape": "check_rows_b.py ALL EXPECTED rc 0 on the fill; probes ALL OK"
+   }
+  }
+ ]
+}

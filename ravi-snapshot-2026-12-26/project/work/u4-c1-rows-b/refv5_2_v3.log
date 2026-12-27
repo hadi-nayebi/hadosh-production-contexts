@@ -1,0 +1,7 @@
+Word | speedboat     FAIL  max|d2p| 0.0631 @f17  max|dstep| 0.0609 @f14  max step 0.0609  frames over [13, 17]
+Rim | speedboat      FAIL  max|d2p| 0.0631 @f17  max|dstep| 0.0609 @f14  max step 0.0609  frames over [13, 17]
+Glaze | speedboat    FAIL  max|d2p| 0.0630 @f17  max|dstep| 0.0608 @f14  max step 0.0609  frames over [13, 17]
+Word | speedboat steps f13-24: [0.0, 0.06092, 0.06092, 0.06092, 0.06092, 0.00377, 0.00377, 0.00377, 0.00377, 0.0083, 0.0083, 0.0083]
+frames judged 48 of window 48, keys judged 3, keys absent 0
+REFV5-2 FAIL on v3 (thresh 0.020 u/frame^2, f13-60)
+rc=1

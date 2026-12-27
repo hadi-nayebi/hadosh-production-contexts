@@ -1,0 +1,12 @@
+missing-file           rc=2 want=2 OK
+empty-file             rc=2 want=2 OK | INPUT ERROR: malformed JSON /home/hatch/workspace/projects/section-zero-blender/work/u4-c1-rows-b/probes/empty
+empty-entries          rc=2 want=2 OK | INPUT ERROR: fill entries missing/empty/not a list
+bad-op                 rc=2 want=2 OK | INPUT ERROR: fill entry malformed: 'merge'
+identity-mismatch      rc=2 want=2 OK | INPUT ERROR: fill entry value identity != select: {'owner': 'B036 | Speed axis', 'path': 'scale', 'index': 2}
+drop-MG-3              rc=1 want=1 OK | UNEXPECTED VERDICT
+drop-AR-4              rc=1 want=1 OK | UNEXPECTED VERDICT
+drop-CC-1_RD-J28_REFV5-2 rc=1 want=1 OK | UNEXPECTED VERDICT
+drop-RD-J28            rc=1 want=1 OK | UNEXPECTED VERDICT
+drop-SO-5              rc=1 want=1 OK | UNEXPECTED VERDICT
+PROBES ALL OK
+probe_rc=0
