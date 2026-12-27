@@ -1,0 +1,14 @@
+1035: LEADER_ITEM_KEYS = {'id', 'from', 'to', 'radius', 'shadow', 'enter', 'exit', 'material'}   # leader_rig fields + look route (exit: U4-KIT-LEADER-EXIT)
+1628:     then kit labels.animate_leader(mode='fade') with the item's enter frame/frames, and key_leader_exit when the item
+1655:             if 'exit' in req:
+1656:                 key_leader_exit(line, req['exit'])
+1663: def key_leader_exit(line, ex):
+def key_leader_exit(line, ex):
+    """U4-KIT-LEADER-EXIT (Dec 26 2026): a leader leaves with its label. The line is stretched by Stretch To, so its
+    scale/length cannot take keys (P3); the label's shrink is mirrored as a fade on the line's own sz_fade over the
+    same frames (0 -> 1), and presence hides it from frame + frames + 1 (fades.key_fade exit, hide_after=True,
+    presence merged through asset_place.add_presence, so the enter fade's keys are kept). ex comes from
+    leader_rig.leader_exit (validated: ints, frames >= 1, after the enter fade)."""
+    import fades
+    return fades.key_fade(line, ex['frame'], ex['frame'] + ex['frames'], 'exit', hide_after=True, carriers=[line])
+

@@ -1,0 +1,686 @@
+{
+ "unit3-build/spec": {
+  "leaders": [
+   {
+    "ends": {
+     "from": [
+      "Head | speedboat",
+      [
+       0.118401987,
+       -0.005210905,
+       0.012999975
+      ]
+     ],
+     "to": [
+      "Word | speedboat",
+      [
+       -0.51604942,
+       0.108772182,
+       -0.060171347
+      ]
+     ]
+    },
+    "enter": {
+     "frame": 2570,
+     "frames": 8,
+     "mode": "fade"
+    },
+    "id": "B035 | Copper line",
+    "item": {
+     "enter": {
+      "frame": 2570,
+      "frames": 8,
+      "mode": "fade"
+     },
+     "from": {
+      "local": [
+       0.118401987,
+       -0.005210905,
+       0.012999975
+      ],
+      "obj": "Head | speedboat"
+     },
+     "id": "B035 | Copper line",
+     "material": "Map | speedboat | line",
+     "radius": 0.005,
+     "shadow": false,
+     "to": {
+      "local": [
+       -0.51604942,
+       0.108772182,
+       -0.060171347
+      ],
+      "obj": "Word | speedboat"
+     }
+    },
+    "radius": 0.005
+   },
+   {
+    "ends": {
+     "from": [
+      "Head | houseboat",
+      [
+       0.095999946,
+       2e-09,
+       0.013000008
+      ]
+     ],
+     "to": [
+      "Word | houseboat",
+      [
+       0.408000008,
+       -0.00175005,
+       -0.005825625
+      ]
+     ]
+    },
+    "enter": {
+     "frame": 2561,
+     "frames": 8,
+     "mode": "fade"
+    },
+    "id": "Leader thread | houseboat",
+    "item": {
+     "enter": {
+      "frame": 2561,
+      "frames": 8,
+      "mode": "fade"
+     },
+     "from": {
+      "local": [
+       0.095999946,
+       2e-09,
+       0.013000008
+      ],
+      "obj": "Head | houseboat"
+     },
+     "id": "Leader thread | houseboat",
+     "material": "Map | houseboat | line",
+     "radius": 0.005,
+     "shadow": false,
+     "to": {
+      "local": [
+       0.408000008,
+       -0.00175005,
+       -0.005825625
+      ],
+      "obj": "Word | houseboat"
+     }
+    },
+    "radius": 0.005
+   },
+   {
+    "ends": {
+     "from": [
+      "Head | carrack",
+      [
+       0.095999988,
+       7.6e-08,
+       0.013000005
+      ]
+     ],
+     "to": [
+      "Word | carrack",
+      [
+       -0.526830498,
+       -0.128956935,
+       0.056724282
+      ]
+     ]
+    },
+    "enter": {
+     "frame": 2541,
+     "frames": 8,
+     "mode": "fade"
+    },
+    "id": "Leader thread | carrack",
+    "item": {
+     "enter": {
+      "frame": 2541,
+      "frames": 8,
+      "mode": "fade"
+     },
+     "from": {
+      "local": [
+       0.095999988,
+       7.6e-08,
+       0.013000005
+      ],
+      "obj": "Head | carrack"
+     },
+     "id": "Leader thread | carrack",
+     "material": "Map | carrack | line",
+     "radius": 0.005,
+     "shadow": false,
+     "to": {
+      "local": [
+       -0.526830498,
+       -0.128956935,
+       0.056724282
+      ],
+      "obj": "Word | carrack"
+     }
+    },
+    "radius": 0.005
+   }
+  ],
+  "n": 3
+ },
+ "unit3-build/spec-chunk-0001-0842": {
+  "leaders": [],
+  "n": 0
+ },
+ "unit3-build/spec-chunk-0843-1300": {
+  "leaders": [],
+  "n": 0
+ },
+ "unit3-build/spec-chunk-0843-1302": {
+  "leaders": [],
+  "n": 0
+ },
+ "unit3-build/spec-chunk-1303-2188": {
+  "leaders": [],
+  "n": 0
+ },
+ "unit3-build/spec-chunk-2189-2948": {
+  "leaders": [
+   {
+    "ends": {
+     "from": [
+      "Head | speedboat",
+      [
+       0.118401987,
+       -0.005210905,
+       0.012999975
+      ]
+     ],
+     "to": [
+      "Word | speedboat",
+      [
+       -0.51604942,
+       0.108772182,
+       -0.060171347
+      ]
+     ]
+    },
+    "enter": {
+     "frame": 2570,
+     "frames": 8,
+     "mode": "fade"
+    },
+    "id": "B035 | Copper line",
+    "item": {
+     "enter": {
+      "frame": 2570,
+      "frames": 8,
+      "mode": "fade"
+     },
+     "from": {
+      "local": [
+       0.118401987,
+       -0.005210905,
+       0.012999975
+      ],
+      "obj": "Head | speedboat"
+     },
+     "id": "B035 | Copper line",
+     "material": "Map | speedboat | line",
+     "radius": 0.005,
+     "shadow": false,
+     "to": {
+      "local": [
+       -0.51604942,
+       0.108772182,
+       -0.060171347
+      ],
+      "obj": "Word | speedboat"
+     }
+    },
+    "radius": 0.005
+   },
+   {
+    "ends": {
+     "from": [
+      "Head | houseboat",
+      [
+       0.095999946,
+       2e-09,
+       0.013000008
+      ]
+     ],
+     "to": [
+      "Word | houseboat",
+      [
+       0.408000008,
+       -0.00175005,
+       -0.005825625
+      ]
+     ]
+    },
+    "enter": {
+     "frame": 2561,
+     "frames": 8,
+     "mode": "fade"
+    },
+    "id": "Leader thread | houseboat",
+    "item": {
+     "enter": {
+      "frame": 2561,
+      "frames": 8,
+      "mode": "fade"
+     },
+     "from": {
+      "local": [
+       0.095999946,
+       2e-09,
+       0.013000008
+      ],
+      "obj": "Head | houseboat"
+     },
+     "id": "Leader thread | houseboat",
+     "material": "Map | houseboat | line",
+     "radius": 0.005,
+     "shadow": false,
+     "to": {
+      "local": [
+       0.408000008,
+       -0.00175005,
+       -0.005825625
+      ],
+      "obj": "Word | houseboat"
+     }
+    },
+    "radius": 0.005
+   },
+   {
+    "ends": {
+     "from": [
+      "Head | carrack",
+      [
+       0.095999988,
+       7.6e-08,
+       0.013000005
+      ]
+     ],
+     "to": [
+      "Word | carrack",
+      [
+       -0.526830498,
+       -0.128956935,
+       0.056724282
+      ]
+     ]
+    },
+    "enter": {
+     "frame": 2541,
+     "frames": 8,
+     "mode": "fade"
+    },
+    "id": "Leader thread | carrack",
+    "item": {
+     "enter": {
+      "frame": 2541,
+      "frames": 8,
+      "mode": "fade"
+     },
+     "from": {
+      "local": [
+       0.095999988,
+       7.6e-08,
+       0.013000005
+      ],
+      "obj": "Head | carrack"
+     },
+     "id": "Leader thread | carrack",
+     "material": "Map | carrack | line",
+     "radius": 0.005,
+     "shadow": false,
+     "to": {
+      "local": [
+       -0.526830498,
+       -0.128956935,
+       0.056724282
+      ],
+      "obj": "Word | carrack"
+     }
+    },
+    "radius": 0.005
+   }
+  ],
+  "n": 3
+ },
+ "unit3-build/spec-chunk-2949-3461": {
+  "leaders": [
+   {
+    "ends": {
+     "from": [
+      "Head | speedboat",
+      [
+       0.118401987,
+       -0.005210905,
+       0.012999975
+      ]
+     ],
+     "to": [
+      "Word | speedboat",
+      [
+       -0.51604942,
+       0.108772182,
+       -0.060171347
+      ]
+     ]
+    },
+    "enter": {
+     "frame": 2570,
+     "frames": 8,
+     "mode": "fade"
+    },
+    "id": "B035 | Copper line",
+    "item": {
+     "enter": {
+      "frame": 2570,
+      "frames": 8,
+      "mode": "fade"
+     },
+     "from": {
+      "local": [
+       0.118401987,
+       -0.005210905,
+       0.012999975
+      ],
+      "obj": "Head | speedboat"
+     },
+     "id": "B035 | Copper line",
+     "material": "Map | speedboat | line",
+     "radius": 0.005,
+     "shadow": false,
+     "to": {
+      "local": [
+       -0.51604942,
+       0.108772182,
+       -0.060171347
+      ],
+      "obj": "Word | speedboat"
+     }
+    },
+    "radius": 0.005
+   },
+   {
+    "ends": {
+     "from": [
+      "Head | houseboat",
+      [
+       0.095999946,
+       2e-09,
+       0.013000008
+      ]
+     ],
+     "to": [
+      "Word | houseboat",
+      [
+       0.408000008,
+       -0.00175005,
+       -0.005825625
+      ]
+     ]
+    },
+    "enter": {
+     "frame": 2561,
+     "frames": 8,
+     "mode": "fade"
+    },
+    "id": "Leader thread | houseboat",
+    "item": {
+     "enter": {
+      "frame": 2561,
+      "frames": 8,
+      "mode": "fade"
+     },
+     "from": {
+      "local": [
+       0.095999946,
+       2e-09,
+       0.013000008
+      ],
+      "obj": "Head | houseboat"
+     },
+     "id": "Leader thread | houseboat",
+     "material": "Map | houseboat | line",
+     "radius": 0.005,
+     "shadow": false,
+     "to": {
+      "local": [
+       0.408000008,
+       -0.00175005,
+       -0.005825625
+      ],
+      "obj": "Word | houseboat"
+     }
+    },
+    "radius": 0.005
+   },
+   {
+    "ends": {
+     "from": [
+      "Head | carrack",
+      [
+       0.095999988,
+       7.6e-08,
+       0.013000005
+      ]
+     ],
+     "to": [
+      "Word | carrack",
+      [
+       -0.526830498,
+       -0.128956935,
+       0.056724282
+      ]
+     ]
+    },
+    "enter": {
+     "frame": 2541,
+     "frames": 8,
+     "mode": "fade"
+    },
+    "id": "Leader thread | carrack",
+    "item": {
+     "enter": {
+      "frame": 2541,
+      "frames": 8,
+      "mode": "fade"
+     },
+     "from": {
+      "local": [
+       0.095999988,
+       7.6e-08,
+       0.013000005
+      ],
+      "obj": "Head | carrack"
+     },
+     "id": "Leader thread | carrack",
+     "material": "Map | carrack | line",
+     "radius": 0.005,
+     "shadow": false,
+     "to": {
+      "local": [
+       -0.526830498,
+       -0.128956935,
+       0.056724282
+      ],
+      "obj": "Word | carrack"
+     }
+    },
+    "radius": 0.005
+   }
+  ],
+  "n": 3
+ },
+ "unit3-build/spec-chunk-3462-4084": {
+  "leaders": [
+   {
+    "ends": {
+     "from": [
+      "Head | speedboat",
+      [
+       0.118401987,
+       -0.005210905,
+       0.012999975
+      ]
+     ],
+     "to": [
+      "Word | speedboat",
+      [
+       -0.51604942,
+       0.108772182,
+       -0.060171347
+      ]
+     ]
+    },
+    "enter": {
+     "frame": 2570,
+     "frames": 8,
+     "mode": "fade"
+    },
+    "id": "B035 | Copper line",
+    "item": {
+     "enter": {
+      "frame": 2570,
+      "frames": 8,
+      "mode": "fade"
+     },
+     "from": {
+      "local": [
+       0.118401987,
+       -0.005210905,
+       0.012999975
+      ],
+      "obj": "Head | speedboat"
+     },
+     "id": "B035 | Copper line",
+     "material": "Map | speedboat | line",
+     "radius": 0.005,
+     "shadow": false,
+     "to": {
+      "local": [
+       -0.51604942,
+       0.108772182,
+       -0.060171347
+      ],
+      "obj": "Word | speedboat"
+     }
+    },
+    "radius": 0.005
+   },
+   {
+    "ends": {
+     "from": [
+      "Head | houseboat",
+      [
+       0.095999946,
+       2e-09,
+       0.013000008
+      ]
+     ],
+     "to": [
+      "Word | houseboat",
+      [
+       0.408000008,
+       -0.00175005,
+       -0.005825625
+      ]
+     ]
+    },
+    "enter": {
+     "frame": 2561,
+     "frames": 8,
+     "mode": "fade"
+    },
+    "id": "Leader thread | houseboat",
+    "item": {
+     "enter": {
+      "frame": 2561,
+      "frames": 8,
+      "mode": "fade"
+     },
+     "from": {
+      "local": [
+       0.095999946,
+       2e-09,
+       0.013000008
+      ],
+      "obj": "Head | houseboat"
+     },
+     "id": "Leader thread | houseboat",
+     "material": "Map | houseboat | line",
+     "radius": 0.005,
+     "shadow": false,
+     "to": {
+      "local": [
+       0.408000008,
+       -0.00175005,
+       -0.005825625
+      ],
+      "obj": "Word | houseboat"
+     }
+    },
+    "radius": 0.005
+   },
+   {
+    "ends": {
+     "from": [
+      "Head | carrack",
+      [
+       0.095999988,
+       7.6e-08,
+       0.013000005
+      ]
+     ],
+     "to": [
+      "Word | carrack",
+      [
+       -0.526830498,
+       -0.128956935,
+       0.056724282
+      ]
+     ]
+    },
+    "enter": {
+     "frame": 2541,
+     "frames": 8,
+     "mode": "fade"
+    },
+    "id": "Leader thread | carrack",
+    "item": {
+     "enter": {
+      "frame": 2541,
+      "frames": 8,
+      "mode": "fade"
+     },
+     "from": {
+      "local": [
+       0.095999988,
+       7.6e-08,
+       0.013000005
+      ],
+      "obj": "Head | carrack"
+     },
+     "id": "Leader thread | carrack",
+     "material": "Map | carrack | line",
+     "radius": 0.005,
+     "shadow": false,
+     "to": {
+      "local": [
+       -0.526830498,
+       -0.128956935,
+       0.056724282
+      ],
+      "obj": "Word | carrack"
+     }
+    },
+    "radius": 0.005
+   }
+  ],
+  "n": 3
+ }
+}

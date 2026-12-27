@@ -1,0 +1,116 @@
+{
+ "jobs": [
+  {
+   "id": "U4-KIT-GRID-AXES",
+   "status": "code-done",
+   "code_done_at": "2026-12-26T15:57:01-05:00",
+   "outputs": [
+    "kit/grid_asset.py (AXES window)",
+    "kit/arrow_layer.py (axes key)",
+    "kit/GRID_ASSET.md",
+    "unit4-build/spec-rows-NE1-fill.json",
+    "work/u4-kit-grid-axes/"
+   ],
+   "prose_count_evidence": {
+    "claim": "none",
+    "reason": "no README or evidence prose file; every number is in a code_done.derived claim bound to its stored log"
+   },
+   "census_evidence": {
+    "claim": "none",
+    "reason": "no census: values come from the spec files and the word alignment, counted by the proof script whose log is stored"
+   },
+   "code_done": {
+    "derived": [
+     {
+      "claim": "selftest_grid_asset pure part SELFTEST PURE PASS after the kit change",
+      "source": "kit/selftest_grid_asset.py output",
+      "basis": "whole pure part, before and after logs; run under render-slot/cpulock --job U4-KIT-GRID-AXES -- nice -n 15",
+      "cwd": "PROJ",
+      "command": "python3 kit/selftest_grid_asset.py",
+      "log": "work/u4-kit-grid-axes/after-selftest_grid_asset.log"
+     },
+     {
+      "claim": "test_arrow_layer ARROW LAYER TESTS PASS 176/176 after the kit change",
+      "source": "kit/test_arrow_layer.py output",
+      "basis": "whole test file, same count before (base-test_arrow_layer.log); run under render-slot/cpulock --job U4-KIT-GRID-AXES -- nice -n 15",
+      "cwd": "PROJ",
+      "command": "python3 kit/test_arrow_layer.py",
+      "log": "work/u4-kit-grid-axes/after-test_arrow_layer.log"
+     },
+     {
+      "claim": "AXES OPTION TESTS PASS 30/30: absent option identical to the pre-change kit (max diff 0) for every planned grid; with axes picture identical before the grid exit, divisions identical every frame, axis lines held then retract monotone; known-bad old kit draws no axis line after f94; refusals by name",
+      "source": "work/u4-kit-grid-axes/test_axes_option.py output",
+      "basis": "pre-change copy work/u4-kit-grid-axes/backup/grid_asset.py vs live kit; run under render-slot/cpulock --job U4-KIT-GRID-AXES -- nice -n 15; grids = unit3..unit6 spec sets.json (single + multi-hub)",
+      "cwd": "PROJ",
+      "command": "python3 work/u4-kit-grid-axes/test_axes_option.py",
+      "log": "work/u4-kit-grid-axes/test_axes_option.log"
+     },
+     {
+      "claim": "PROOF NE-1 PASS: current spec FAIL (15 fails), spec+fill PASS (0 fails), every known-bad fill probe CAUGHT, none MISSED",
+      "source": "work/u4-kit-grid-axes/proof_ne1.py output",
+      "basis": "unit4-build/spec + spec-rows-NE1-fill.json through ne1_lib.apply_fill; word frames rows_a_lib.word_frames; run under render-slot/cpulock --job U4-KIT-GRID-AXES -- nice -n 15",
+      "cwd": "PROJ",
+      "command": "python3 work/u4-kit-grid-axes/proof_ne1.py",
+      "log": "work/u4-kit-grid-axes/proof.log"
+     },
+     {
+      "claim": "fill written: entries 24 (replace_channel 9, replace_runs 11, set_grid_axes 1, set_replaced_by 2, set_difference_objects 1)",
+      "source": "work/u4-kit-grid-axes/build_ne1_fill.py output",
+      "basis": "spec/ read only, never written; run under render-slot/cpulock --job U4-KIT-GRID-AXES -- nice -n 15",
+      "cwd": "PROJ",
+      "command": "python3 work/u4-kit-grid-axes/build_ne1_fill.py",
+      "log": "work/u4-kit-grid-axes/build.log"
+     }
+    ],
+    "hostile": [
+     {
+      "shape": "axes with unknown key / exit dissolve / exit before build complete / float leave / no reason / not an object",
+      "result": "refused by name at plan_grid (LayerError)"
+     },
+     {
+      "shape": "fill with axes leave 94, no axes window, exit inside PA-3 stillness, exit after register, z_axis true, pulse 30 f late, pulse missing, tag or ink runs left at [1,36], tags kept to 1962",
+      "result": "refused by name: proof_ne1 names the failing row for each probe (A1/A2/A3 axis lines, X1/X2 exit placement, K0 kit plan, Z0 z_axis, P1 pulse, T1/T2/T3 tag runs), every probe line CAUGHT in proof.log"
+     }
+    ],
+    "open_rows": [
+     "merge_spec_u4.py does not read spec-rows-NE1-fill.json yet (lists NE-1 under U4-C1-ROWS-B): U4-SPEC-MERGE adds it with five ops; reference applier ne1_lib.apply_fill",
+     "pulses on the SIZE/EARLIER/RECENT tags, not the lines: both axis lines are one kit object (library unchanged), a line pulse would pulse both axes",
+     "speed-axis pulse on B038 'Speed changes' not in this fill: B036 | Speed axis is a story asset, not a grid axis",
+     "NE-4 B043 pulses (size f1100, history f1114, speed f1139) recorded as data only; NE-4 owner applies them",
+     "OG-6 end-dissolve (appended to this job's task by U4-C1-ROWS-A at 15:41) NOT done: separate decision, needs its own job",
+     "no Blender proof of the second object: selftest_grid_asset Blender part rebuilds the shared grid.blend and must be admitted by Ravi; first Unit 4 GEN build is the live proof",
+     "gate_u4_gen G8 judges only the grid object; nothing judges the axes object in the gate (between-units gate job)",
+     "render cost of the second GN object not measured (speed test)"
+    ],
+    "no_dryrun": "dryrun_build not run with the fill (spec/ untouched until the merge); the place() refactor is a pure extraction, proven only by the pure tests"
+   }
+  },
+  {
+   "id": "REV-U4-KIT-GRID-AXES",
+   "type": "review",
+   "unit": "U4",
+   "kind": "video",
+   "est_min": 6,
+   "status": "scheduled",
+   "created": "2026-12-26T15:57:01-05:00",
+   "depends_on": [
+    "U4-KIT-GRID-AXES"
+   ],
+   "reviews": [
+    "U4-KIT-GRID-AXES"
+   ],
+   "skills": [
+    "~/workspace/custom-skills/worker_review/SKILL.md",
+    "~/workspace/custom-skills/section_zero_standards/SKILL.md"
+   ],
+   "task": "Right-way review of U4-KIT-GRID-AXES: kit AXES window (kit/grid_asset.py, kit/arrow_layer.py) and the NE-1 values in unit4-build/spec-rows-NE1-fill.json. Rerun test_axes_option.py, proof_ne1.py, selftest_grid_asset.py, test_arrow_layer.py; check absent option = unchanged, exit 1299-1313 shrink, pulses on B038 'size' f486 / 'history' f499, story order, z_axis false; triage must-fix/archive.",
+   "claim_proof": {
+    "scope": "single",
+    "boundary": "kit grid AXES option + NE-1 fill values; out of scope: spec/ writes, merge_spec_u4.py, OG-6, NE-4, speed-axis pulse, Blender sessions",
+    "reference": "GEN-INPUTS-DECISIONS NE-1/PA-3/SO-3/GA-2 + work/u4-kit-grid-axes/backup (pre-change kit) + rows_a_lib word frames",
+    "known_bad": "pre-change kit and current spec must FAIL proof_ne1 (axis lines gone at f94, tags gone at f37); probes in proof.log must all be CAUGHT",
+    "live_shape": "test_axes_option PASS, proof_ne1 PASS, kit selftests PASS, fill applies cleanly to current spec"
+   }
+  }
+ ]
+}

@@ -1,0 +1,464 @@
+226a227,229
+>         if p['kind'] == 'tip':
+>             continue   # U5-ARROW-3D: tip arrows share the unit's one object-colour material; identity is the
+>                        # keyed Object.color (anim.json), there is no per-boat material emphasis to leak
+240c243,244
+< ARROWS_KEYS = {'map_arrows', 'history_axis', 'history_axis_placement', 'overlap_episodes', 'arrow_children'}
+---
+> ARROWS_KEYS = {'map_arrows', 'history_axis', 'history_axis_placement', 'overlap_episodes', 'arrow_children',
+>                'tip_arrows'}   # U5-ARROW-3D: 3D tip-track arrows with hub spans (multi-hub units only)
+355a360,615
+> # ------------------------------------------------------------------ tip arrows (U5-ARROW-3D)
+> # A tip arrow is declared by where its tip is, not by a story angle: hub_spans [[first, last, hub], ...]
+> # (contiguous, covering the drawn life; the tail sits on the span hub by construction) and tip_keys
+> # {x, y, z} sparse F-curve keys in the film frame (the evaluated Head track, refit by the extractor).
+> # Direction and length are derived per frame: dir = (tip - hub)/|tip - hub|, length = |tip - hub| --
+> # true 3D (Unit 5's d4 has +Z), never the flat XY angle. The rig is keyed by the builder from the plan's
+> # anim_keys (root location CONSTANT per span, root quaternion + Length/Head x LINEAR, adaptively
+> # subdivided so the built tip stays within TIP_TOL of the declared track on every drawn frame).
+> TIP_TOL = 5e-5            # built tip vs declared tip track (known-bad: tail/tip off by > 1e-4 u)
+> TIP_ITEM_KEYS = {'id', 'shaft_d', 'material', 'hub_spans', 'tip_keys', 'drawn_runs'}
+> TIP_KEY_KEYS = {'co', 'hl', 'hr', 'ipo', 'h1', 'h2'}
+> 
+> 
+> def _frame(v, where):
+>     if isinstance(v, bool) or not isinstance(v, int) or v < 1:
+>         raise LayerError('%s: frame must be a positive int, got %r' % (where, v))
+>     return v
+> 
+> 
+> def _tip_curve(keys, where):
+>     """Validated sparse keys -> [(frame, value, hl, hr, ipo)] sorted; malformed shapes refuse by name."""
+>     if not isinstance(keys, list) or not keys:
+>         raise LayerError('%s: tip_keys component must be a non-empty list of keys, got %r' % (where, keys))
+>     out = []
+>     for i, k in enumerate(keys):
+>         w = '%s[%d]' % (where, i)
+>         if not isinstance(k, dict) or set(k) - TIP_KEY_KEYS or 'co' not in k:
+>             raise LayerError('%s: key must be {co, hl, hr, ipo, h1, h2}, got %r' % (w, k))
+>         co = _vec(k['co'], 2, w + '.co')
+>         hl = _vec(k.get('hl', k['co']), 2, w + '.hl')
+>         hr = _vec(k.get('hr', k['co']), 2, w + '.hr')
+>         ipo = k.get('ipo', 'BEZIER')
+>         if ipo not in ('BEZIER', 'LINEAR', 'CONSTANT'):
+>             raise LayerError('%s: ipo %r not BEZIER/LINEAR/CONSTANT' % (w, ipo))
+>         out.append((co[0], co[1], hl, hr, ipo))
+>     for a, b in zip(out, out[1:]):
+>         if not b[0] > a[0]:
+>             raise LayerError('%s: key frames not strictly increasing (%g then %g)' % (where, a[0], b[0]))
+>     return out
+> 
+> 
+> def _eval_tip_curve(curve, f):
+>     """Blender F-curve value at frame f (CONSTANT extrapolation; cubic Bezier solved on x)."""
+>     if f <= curve[0][0]:
+>         return curve[0][1]
+>     if f >= curve[-1][0]:
+>         return curve[-1][1]
+>     lo, hi = 0, len(curve) - 1
+>     while hi - lo > 1:
+>         mid = (lo + hi) // 2
+>         if curve[mid][0] <= f:
+>             lo = mid
+>         else:
+>             hi = mid
+>     (x0, y0, _hl0, hr0, ipo), (x1, y1, hl1, _hr1, _i1) = curve[lo], curve[hi]
+>     if ipo == 'CONSTANT' or x1 == x0:
+>         return y0
+>     if ipo == 'LINEAR':
+>         return y0 + (y1 - y0) * (f - x0) / (x1 - x0)
+>     # cubic Bezier (x0,y0) (hr0) (hl1) (x1,y1): bisect t on x(t) = f (x monotone for sane handles)
+>     t0, t1 = 0.0, 1.0
+>     for _ in range(60):
+>         t = 0.5 * (t0 + t1)
+>         u = 1.0 - t
+>         x = u ** 3 * x0 + 3 * u * u * t * hr0[0] + 3 * u * t * t * hl1[0] + t ** 3 * x1
+>         if x < f:
+>             t0 = t
+>         else:
+>             t1 = t
+>     t = 0.5 * (t0 + t1)
+>     u = 1.0 - t
+>     return u ** 3 * y0 + 3 * u * u * t * hr0[1] + 3 * u * t * t * hl1[1] + t ** 3 * y1
+> 
+> 
+> def tip_at(p, frame):
+>     return tuple(_eval_tip_curve(p['tip_curves'][c], frame) for c in 'xyz')
+> 
+> 
+> def hub_at(p, frame):
+>     """(hub name, hub point) of the span covering frame; outside coverage refuses by name."""
+>     for a, b, hn in p['hub_spans']:
+>         if a <= frame <= b:
+>             return hn, p['hub_points'][hn]
+>     raise LayerError('%s: frame %d outside hub_spans %s (a hub switch outside a declared span edge)'
+>                      % (p['id'], frame, p['hub_spans']))
+> 
+> 
+> def _aim_quat(d):
+>     """Quaternion (w, x, y, z) rotating local +X onto unit dir d, up as close to world +Z as d allows."""
+>     up = (0.0, 0.0, 1.0) if abs(d[2]) < 0.9 else (0.0, 1.0, 0.0)
+>     y = (up[1] * d[2] - up[2] * d[1], up[2] * d[0] - up[0] * d[2], up[0] * d[1] - up[1] * d[0])
+>     n = math.sqrt(sum(c * c for c in y))
+>     y = tuple(c / n for c in y)
+>     z = (d[1] * y[2] - d[2] * y[1], d[2] * y[0] - d[0] * y[2], d[0] * y[1] - d[1] * y[0])
+>     m = ((d[0], y[0], z[0]), (d[1], y[1], z[1]), (d[2], y[2], z[2]))   # columns X=d, Y=y, Z=z
+>     tr = m[0][0] + m[1][1] + m[2][2]
+>     if tr > 0:
+>         s = math.sqrt(tr + 1.0) * 2
+>         q = (0.25 * s, (m[2][1] - m[1][2]) / s, (m[0][2] - m[2][0]) / s, (m[1][0] - m[0][1]) / s)
+>     elif m[0][0] > m[1][1] and m[0][0] > m[2][2]:
+>         s = math.sqrt(1.0 + m[0][0] - m[1][1] - m[2][2]) * 2
+>         q = ((m[2][1] - m[1][2]) / s, 0.25 * s, (m[0][1] + m[1][0]) / s, (m[0][2] + m[2][0]) / s)
+>     elif m[1][1] > m[2][2]:
+>         s = math.sqrt(1.0 + m[1][1] - m[0][0] - m[2][2]) * 2
+>         q = ((m[0][2] - m[2][0]) / s, (m[0][1] + m[1][0]) / s, 0.25 * s, (m[1][2] + m[2][1]) / s)
+>     else:
+>         s = math.sqrt(1.0 + m[2][2] - m[0][0] - m[1][1]) * 2
+>         q = ((m[1][0] - m[0][1]) / s, (m[0][2] + m[2][0]) / s, (m[1][2] + m[2][1]) / s, 0.25 * s)
+>     n = math.sqrt(sum(c * c for c in q))
+>     return tuple(c / n for c in q)
+> 
+> 
+> def _tip_state(p, frame):
+>     """(hub name, hub point, quat, length, tip) derived from the declared track at one frame."""
+>     hn, hub = hub_at(p, frame)
+>     tip = tip_at(p, frame)
+>     v = tuple(tip[i] - hub[i] for i in range(3))
+>     length = math.sqrt(sum(c * c for c in v))
+>     if length <= 0:
+>         raise LayerError('%s: tip on its hub %s at frame %d (zero-length arrow)' % (p['id'], hn, frame))
+>     return hn, hub, _aim_quat(tuple(c / length for c in v)), length, tip
+> 
+> 
+> def _tip_anim_keys(p):
+>     """Sparse rig keys [(frame, hub point, quat, length)] reproducing the tip track: union of tip key
+>     frames, span edges and drawn-run edges, adaptively subdivided (same span only) until linear
+>     interpolation of quat/length puts the built tip within TIP_TOL of the declared tip."""
+>     frames = set()
+>     for c in 'xyz':
+>         frames.update(int(round(k[0])) for k in p['tip_curves'][c])
+>     for a, b, _hn in p['hub_spans']:
+>         frames.update((a, b))
+>     for a, b in p['drawn_runs']:
+>         frames.update((a, b))
+>     lo, hi = p['hub_spans'][0][0], p['hub_spans'][-1][1]
+>     frames = sorted(f for f in frames if lo <= f <= hi)
+>     state = {f: _tip_state(p, f) for f in frames}
+> 
+>     def interp_tip(fa, fb, f):
+>         _ha, hub, qa, la, _ta = state[fa]
+>         _hb, _hub2, qb, lb, _tb = state[fb]
+>         t = (f - fa) / (fb - fa)
+>         q = tuple(qa[i] + t * (qb[i] - qa[i]) for i in range(4))
+>         n = math.sqrt(sum(c * c for c in q)) or 1.0
+>         q = tuple(c / n for c in q)
+>         length = la + t * (lb - la)
+>         # local +X rotated by q
+>         d = (1 - 2 * (q[2] ** 2 + q[3] ** 2), 2 * (q[1] * q[2] + q[0] * q[3]), 2 * (q[1] * q[3] - q[0] * q[2]))
+>         return tuple(hub[i] + length * d[i] for i in range(3))
+> 
+>     stack = list(zip(frames, frames[1:]))
+>     while stack:
+>         fa, fb = stack.pop()
+>         if fb - fa <= 1 or state[fa][0] != state[fb][0]:
+>             continue        # adjacent frames, or a hub switch edge: location CONSTANT, never blended
+>         bad = False
+>         for f in {fa + (fb - fa) // 3, (fa + fb) // 2, fa + 2 * (fb - fa) // 3}:
+>             if fa < f < fb and math.dist(interp_tip(fa, fb, f), tip_at(p, f)) > TIP_TOL:
+>                 bad = True
+>                 break
+>         if bad:
+>             fm = (fa + fb) // 2
+>             state[fm] = _tip_state(p, fm)
+>             stack += [(fa, fm), (fm, fb)]
+>     out, prev_q = [], None
+>     for f in sorted(state):
+>         _hn, hub, q, length, _tip = state[f]
+>         if prev_q is not None and sum(q[i] * prev_q[i] for i in range(4)) < 0:
+>             q = tuple(-c for c in q)          # same rotation, no long way round in the F-curve
+>         prev_q = q
+>         out.append((f, hub, q, length))
+>     return out
+> 
+> 
+> def plan_tip_arrows(arrows, hubs, owners=None):
+>     """arrows.tip_arrows.items -> tip plans. Multi-hub units only: hub_spans name declared hubs."""
+>     ta = arrows.get('tip_arrows')
+>     if ta is None:
+>         return []
+>     if hubs is None:
+>         raise LayerError('arrows.tip_arrows: hub_spans need named hubs (sets.hubs); a single-hub unit '
+>                          'declares map_arrows with story angles')
+>     _refuse_todo(ta, 'arrows.tip_arrows', owners)
+>     _keys_problems(ta, {'items'}, 'arrows.tip_arrows')
+>     items = ta.get('items')
+>     if not isinstance(items, list) or not items:
+>         raise LayerError('arrows.tip_arrows.items: must be a non-empty list of tip arrow entries')
+>     out = []
+>     for i, e in enumerate(items):
+>         where = 'tip_arrows.items[%d]' % i
+>         if not isinstance(e, dict):
+>             raise LayerError('%s: tip arrow entry is not a dict' % where)
+>         _keys_problems(e, TIP_ITEM_KEYS, where)
+>         aid = e.get('id')
+>         if not isinstance(aid, str) or not aid.strip():
+>             raise LayerError('%s: id missing' % where)
+>         shaft_d = _S._num(e.get('shaft_d'), aid + ' shaft_d', positive=True)
+>         spans_raw = e.get('hub_spans')
+>         if not isinstance(spans_raw, list) or not spans_raw:
+>             raise LayerError('%s: hub_spans must be a non-empty list of [first, last, hub]' % aid)
+>         spans = []
+>         for j, sp in enumerate(spans_raw):
+>             w = '%s.hub_spans[%d]' % (aid, j)
+>             if not isinstance(sp, list) or len(sp) != 3:
+>                 raise LayerError('%s: span must be [first, last, hub], got %r' % (w, sp))
+>             a, b = _frame(sp[0], w), _frame(sp[1], w)
+>             if b < a:
+>                 raise LayerError('%s: span last %d before first %d' % (w, b, a))
+>             if not isinstance(sp[2], str) or sp[2] not in hubs:
+>                 raise LayerError('%s: hub %r is not declared in sets.hubs %s' % (w, sp[2], sorted(hubs)))
+>             if spans and a != spans[-1][1] + 1:
+>                 raise LayerError('%s: hub_spans must be contiguous (previous span ends %d, this starts %d; '
+>                                  'a gap or overlap leaves the tail hub undefined)' % (w, spans[-1][1], a))
+>             spans.append((a, b, sp[2]))
+>         runs_raw = e.get('drawn_runs')
+>         if not isinstance(runs_raw, list) or not runs_raw:
+>             raise LayerError('%s: drawn_runs must be a non-empty list of [first, last]' % aid)
+>         runs = []
+>         for j, r in enumerate(runs_raw):
+>             w = '%s.drawn_runs[%d]' % (aid, j)
+>             if not isinstance(r, list) or len(r) != 2:
+>                 raise LayerError('%s: run must be [first, last], got %r' % (w, r))
+>             a, b = _frame(r[0], w), _frame(r[1], w)
+>             if b < a or a < spans[0][0] or b > spans[-1][1]:
+>                 raise LayerError('%s: drawn run [%d, %d] outside hub_spans coverage [%d, %d]'
+>                                  % (w, a, b, spans[0][0], spans[-1][1]))
+>             if runs and a <= runs[-1][1]:
+>                 raise LayerError('%s: drawn_runs overlap or out of order' % w)
+>             runs.append((a, b))
+>         tk = e.get('tip_keys')
+>         if not isinstance(tk, dict) or set(tk) != {'x', 'y', 'z'}:
+>             raise LayerError('%s: tip_keys must be {x, y, z} sparse key lists, got %r'
+>                              % (aid, sorted(tk) if isinstance(tk, dict) else tk))
+>         curves = {c: _tip_curve(tk[c], '%s.tip_keys.%s' % (aid, c)) for c in 'xyz'}
+>         p = {'id': aid, 'kind': 'tip', 'shaft_d': shaft_d, 'hub_spans': spans, 'drawn_runs': runs,
+>              'tip_curves': curves, 'hub_points': {hn: tuple(hubs[hn]) for _a, _b, hn in spans},
+>              'material': plan_material(e, where + ' ' + aid),
+>              'names': {'root': 'Vector | %s' % aid, 'length': 'Length | %s' % aid,
+>                        'shaft': 'Shaft | %s' % aid, 'headpivot': 'Headpivot | %s' % aid,
+>                        'head': 'Head | %s' % aid},
+>              'spec': dict(e), 'overlap': None}
+>         # head from the kit standard, capped by the shortest drawn length (head_dims' 35% rule), so the
+>         # cone is one world size for the whole unit and never longer than its arrow on a drawn frame
+>         min_len = min(_tip_state(p, f)[3] for a, b in runs for f in range(a, b + 1))
+>         p['head_len'], p['head_base_d'] = _S.standard_head(shaft_d, min_len)
+>         p['min_drawn_length'] = min_len
+>         rest = runs[-1][1]
+>         hn, hub, q, length, tip = _tip_state(p, rest)
+>         p.update(hub=hn, tail=hub, quat=q, length=length, rest_frame=rest,
+>                  dir=tuple((tip[i] - hub[i]) / length for i in range(3)),
+>                  axis_z=hub[2], surface_z=hub[2], clearance=0.0)
+>         p['anim_keys'] = _tip_anim_keys(p)
+>         out.append(p)
+>     return out
+> 
+> 
+371a632,642
+>     if ma is None and arrows.get('tip_arrows') is not None:
+>         if arrows.get('history_axis') or arrows.get('history_axis_placement'):
+>             raise LayerError('arrows.history_axis without map_arrows: history rods seat on the tray hub; '
+>                              'a tip-only unit declares no history axis')
+>         out = plan_tip_arrows(arrows, hubs, owners)
+>         bad = material_owner_problems(out)
+>         if bad:
+>             raise LayerError('; '.join(bad))
+>         episode_problems(arrows.get('overlap_episodes', None), out, owners)
+>         declared_arrow_children(arrows, out)
+>         return out
+481a753,757
+>     for p in plan_tip_arrows(arrows, hubs, owners):
+>         if p['id'] in seen:
+>             raise LayerError('%s: duplicate arrow id' % p['id'])
+>         seen.add(p['id'])
+>         out.append(p)
+542,543c818,824
+< GRID_KEYS_SINGLE = ('name', 'origin', 'size', 'appear', 'leave', 'pulses', 'reason', 'level', 'z_axis', 'z_axis_reason')
+< GRID_KEYS_MULTI = ('name', 'hub', 'size', 'appear', 'leave', 'pulses', 'reason', 'level', 'z_axis', 'z_axis_reason', 'env')
+---
+> GRID_KEYS_SINGLE = ('name', 'origin', 'size', 'appear', 'leave', 'pulses', 'reason', 'level', 'z_axis', 'z_axis_reason',
+>                     'axes')
+> GRID_KEYS_MULTI = ('name', 'hub', 'size', 'appear', 'leave', 'pulses', 'reason', 'level', 'z_axis', 'z_axis_reason', 'env',
+>                    'axes')
+> # 'axes' (U4-KIT-GRID-AXES, Dec 26 2026, Unit 4 NE-1): optional {leave, exit: "shrink", exit_len, reason} -- the grid's two
+> # principal (axis) lines get their own lifetime and a shrink exit, drawn by a second object from the same linked master
+> # (grid_asset AXES window). Absent: the plan dict has no 'axes' key and the build is exactly as before.
+587a869,873
+>     if 'axes' in ins:
+>         ax = ins['axes']
+>         if not isinstance(ax, dict):
+>             raise LayerError('%s.axes must be an object {leave, exit, exit_len, reason}, got %r' % (where, ax))
+>         g['axes'] = dict(ax)
+694c980,982
+<             if a['hub'] == b['hub'] and a['appear'] <= b['leave'] and b['appear'] <= a['leave']:
+---
+>             ea = max(a['leave'], a.get('axes', {}).get('leave', a['leave']))   # an AXES window extends the drawn span
+>             eb = max(b['leave'], b.get('axes', {}).get('leave', b['leave']))
+>             if a['hub'] == b['hub'] and a['appear'] <= eb and b['appear'] <= ea:
+696,697c984,985
+<                                  'overlap only across hubs, at a slide)' % (a['name'], a['appear'], a['leave'],
+<                                                                             b['name'], b['appear'], b['leave'], a['hub']))
+---
+>                                  'overlap only across hubs, at a slide)' % (a['name'], a['appear'], ea,
+>                                                                             b['name'], b['appear'], eb, a['hub']))
+736c1024,1025
+<     used = {g['hub'] for g in grids} | {p['hub'] for p in plans}
+---
+>     used = {g['hub'] for g in grids} | {p['hub'] for p in plans} | \
+>         {hn for p in plans for _a, _b, hn in p.get('hub_spans', [])}
+746c1035
+< LEADER_ITEM_KEYS = {'id', 'from', 'to', 'radius', 'shadow', 'enter', 'material'}   # leader_rig fields + look route
+---
+> LEADER_ITEM_KEYS = {'id', 'from', 'to', 'radius', 'shadow', 'enter', 'exit', 'material'}   # leader_rig fields + look route (exit: U4-KIT-LEADER-EXIT)
+922,923c1211,1212
+<     """4x4 world matrix (row-major lists) of the Vector root: translation = tail, rotation about world Z only."""
+<     c, s = p['dir'][0], p['dir'][1]
+---
+>     """4x4 world matrix (row-major lists) of the Vector root at rest: translation = tail; map/history
+>     arrows rotate about world Z only (story angle), tip arrows carry their rest quaternion (true 3D)."""
+924a1214,1220
+>     if 'quat' in p:
+>         w, x, y, z = p['quat']
+>         return [[1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y), tx],
+>                 [2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x), ty],
+>                 [2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y), tz],
+>                 [0.0, 0.0, 0.0, 1.0]]
+>     c, s = p['dir'][0], p['dir'][1]
+970a1267,1273
+>         if p['kind'] == 'tip':
+>             # the builder keys the tip rig itself (root loc/quat, Length/Head x, hide_render); anim.json
+>             # carries only the Object.color identity/fade on the shaft and head meshes
+>             if not (role in ('shaft', 'head') and path == 'color' and idx in (0, 1, 2, 3)):
+>                 bad.append('%s keyed -- a tip arrow rig is keyed by the builder from hub_spans/tip_keys; '
+>                            'anim.json may key only shaft/head color' % tag)
+>             continue
+1049a1353,1356
+>     if p['kind'] == 'tip':
+>         # no tray seat/world_sizing gate: the head is standard_head(shaft_d, min drawn length) by
+>         # construction and the tail is the span hub by construction; geometry vs plan above is the judge
+>         return bad
+1074c1381
+< def _empty(bpy, name, coll, parent, loc=(0.0, 0.0, 0.0), rz=0.0, scale=(1.0, 1.0, 1.0)):
+---
+> def _empty(bpy, name, coll, parent, loc=(0.0, 0.0, 0.0), rz=0.0, scale=(1.0, 1.0, 1.0), quat=None):
+1078d1384
+<     e.rotation_mode = 'XYZ'
+1080c1386,1391
+<     e.rotation_euler = (0.0, 0.0, rz)
+---
+>     if quat is not None:
+>         e.rotation_mode = 'QUATERNION'
+>         e.rotation_quaternion = quat
+>     else:
+>         e.rotation_mode = 'XYZ'
+>         e.rotation_euler = (0.0, 0.0, rz)
+1084a1396,1450
+> def _write_keys(bpy, ob, path, index, keys, action_name):
+>     """keys = [(frame, value, ipo)] -> one F-curve, exact co/handles (build_unit.write_keys grammar;
+>     add+assign, never keyframe_insert, whose 0.01 replace threshold eats close keys)."""
+>     ad = ob.animation_data or ob.animation_data_create()
+>     if ad.action is None:
+>         ad.action = bpy.data.actions.new(action_name)
+>     fc = ad.action.fcurves.find(path, index=index) or ad.action.fcurves.new(path, index=index)
+>     kp = fc.keyframe_points
+>     kp.clear()
+>     kp.add(len(keys))
+>     for pt, (f, v, ipo) in zip(kp, keys):
+>         pt.co = (float(f), float(v))
+>         pt.interpolation = ipo
+>         pt.handle_left_type = 'FREE'
+>         pt.handle_right_type = 'FREE'
+>         pt.handle_left = (float(f), float(v))
+>         pt.handle_right = (float(f), float(v))
+>     fc.extrapolation = 'CONSTANT'
+>     fc.update()
+>     for pt, (f, v, ipo) in zip(kp, keys):       # update() must not move stored keys
+>         pt.co = (float(f), float(v))
+>         pt.interpolation = ipo
+>         pt.handle_left = (float(f), float(v))
+>         pt.handle_right = (float(f), float(v))
+>     return fc
+> 
+> 
+> def _key_tip_rig(bpy, p, made):
+>     """Key a tip arrow from its plan anim_keys: root location CONSTANT (the span hub; a switch is a jump
+>     at the span edge, never a blend through space), root quaternion and Length/Head x LINEAR (subdivided
+>     in the plan so the built tip tracks the declared tip), hide_render CONSTANT from drawn_runs
+>     (absence is visibility, never scale 0)."""
+>     act = 'Vector | %s | GEN' % p['id']
+>     for idx in range(3):
+>         _write_keys(bpy, made['root'], 'location', idx,
+>                     [(f, hub[idx], 'CONSTANT') for f, hub, _q, _l in p['anim_keys']], act)
+>     for idx in range(4):
+>         _write_keys(bpy, made['root'], 'rotation_quaternion', idx,
+>                     [(f, q[idx], 'LINEAR') for f, _h, q, _l in p['anim_keys']], act)
+>     x1 = [(f, max(length - p['head_len'], 1e-4), 'LINEAR') for f, _h, _q, length in p['anim_keys']]
+>     _write_keys(bpy, made['length'], 'scale', 0, x1, 'Length | %s | GEN' % p['id'])
+>     _write_keys(bpy, made['headpivot'], 'location', 0, x1, 'Headpivot | %s | GEN' % p['id'])
+>     hide = []
+>     cursor = p['hub_spans'][0][0]
+>     for a, b in p['drawn_runs']:
+>         if a > cursor:
+>             hide.append((cursor, 1.0, 'CONSTANT'))
+>         hide.append((a, 0.0, 'CONSTANT'))
+>         cursor = b + 1
+>     if cursor <= p['hub_spans'][-1][1]:
+>         hide.append((cursor, 1.0, 'CONSTANT'))
+>     for role in ('shaft', 'head'):
+>         _write_keys(bpy, made[role], 'hide_render', 0, hide, '%s | GEN' % p['names'][role])
+> 
+> 
+1112c1478,1479
+<         root = _empty(bpy, n['root'], coll, None, p['tail'], math.atan2(p['dir'][1], p['dir'][0]))
+---
+>         root = _empty(bpy, n['root'], coll, None, p['tail'], math.atan2(p['dir'][1], p['dir'][0]),
+>                       quat=p.get('quat'))
+1120a1488,1489
+>         if p['kind'] == 'tip':
+>             _key_tip_rig(bpy, p, made[p['id']])
+1180c1549
+<                         level=g['level'], env=env, z_axis=g['z_axis'], reason=g['reason'])
+---
+>                         level=g['level'], env=env, z_axis=g['z_axis'], reason=g['reason'], axes=g.get('axes'))
+1248a1618,1621
+>         if p['kind'] == 'tip':
+>             for a, b, hn in p['hub_spans']:
+>                 if math.dist(p['hub_points'][hn], plan['hubs'][hn]) > 1e-4:
+>                     bad.append('%s span [%d, %d] tail off its hub %s' % (p['id'], a, b, hn))
+1255c1628,1629
+<     then kit labels.animate_leader(mode='fade') with the item's enter frame/frames. Ends must already exist (pin/word
+---
+>     then kit labels.animate_leader(mode='fade') with the item's enter frame/frames, and key_leader_exit when the item
+>     declares an exit (absent exit = unchanged). Ends must already exist (pin/word
+1280a1655,1656
+>             if 'exit' in req:
+>                 key_leader_exit(line, req['exit'])
+1286a1663,1672
+> def key_leader_exit(line, ex):
+>     """U4-KIT-LEADER-EXIT (Dec 26 2026): a leader leaves with its label. The line is stretched by Stretch To, so its
+>     scale/length cannot take keys (P3); the label's shrink is mirrored as a fade on the line's own sz_fade over the
+>     same frames (0 -> 1), and presence hides it from frame + frames + 1 (fades.key_fade exit, hide_after=True,
+>     presence merged through asset_place.add_presence, so the enter fade's keys are kept). ex comes from
+>     leader_rig.leader_exit (validated: ints, frames >= 1, after the enter fade)."""
+>     import fades
+>     return fades.key_fade(line, ex['frame'], ex['frame'] + ex['frames'], 'exit', hide_after=True, carriers=[line])
+> 
+> 
+1472a1859,1865
+>     for p in plan['arrows']:            # tip arrows: evaluated geometry at the rest (last drawn) frame
+>         if p['kind'] != 'tip':
+>             continue
+>         sc.frame_set(p['rest_frame'])
+>         dg = bpy.context.evaluated_depsgraph_get()
+>         bad += geometry_problems(p, *grab(dg, ap['made'][p['id']]), frame=p['rest_frame'])
+>         ev[p['id']] = p['rest_frame']
