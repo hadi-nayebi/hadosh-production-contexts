@@ -1,4 +1,4 @@
-"""Rebuild the native-speed 30 fps Unit 7 review track, cues and sidecar captions."""
+"""Rebuild the 30 fps Unit 7 narration track, cues and sidecar captions."""
 from pathlib import Path
 import math, json, hashlib, subprocess
 import numpy as np
@@ -29,10 +29,19 @@ def captions(record,rate,start,end):
     i=0
     assert ' '.join(' '.join(row.split()) for row in record['captions'])==record['text']
     for line in record['captions']:
-        groups.append((start+480*record['words_10ms'][i][0],line))
+        onset=start+480*record['words_10ms'][i][0]
+        # A dense caption may borrow up to 100 ms from the next one.
+        if groups:
+            prev,text=groups[-1]
+            onset=max(onset,min(onset+round(.10*rate),prev+round(rate*len(text)/19.55)))
+        groups.append((onset,line))
         i += len(line.split())
     for i,(first,line) in enumerate(groups):
-        last = end if i+1==len(groups) else groups[i+1][0]
+        if i+1==len(groups):
+            extra=max(0,min(.55,record['after']-.24))
+            last=max(end,min(end+round(extra*rate),first+round(rate*len(line)/18.25)))
+        else:
+            last=groups[i+1][0]
         yield f"{stamp(first,rate)} --> {stamp(last,rate)}\n{line}"
 
 def underscore(spec, n, rate):
@@ -75,8 +84,10 @@ def main():
         ids.add(item['id'])
         assert fingerprint(path)==item['sha256'], f'Changed source take: {path.name}'
         hz,raw=wavfile.read(path)
-        assert hz==rate and raw.ndim==1 and len(raw)==item['samples'] and raw.dtype.kind=='i'
-        y = raw.astype(float)/(2**(raw.itemsize*8-1))
+        assert hz==rate and raw.ndim==1 and len(raw)==item.get('source_samples',item['samples']) and raw.dtype.kind=='i'
+        # Editing a take shortens its used range. Retain the original recording.
+        assert 0 < item['samples'] <= len(raw)
+        y = raw[:item['samples']].astype(float)/(2**(raw.itemsize*8-1))
         # Take starts sit tightly on the consonants. Taper just the waveform edges.
         k=round(.002*rate)
         taper=np.sin(np.linspace(0,math.pi/2,k))**2

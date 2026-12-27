@@ -1,0 +1,305 @@
+"""Assemble two independent Blender units, then reopen and audit the paired edit.
+
+Python 3.10+, Blender 4.3.2, FFmpeg and NumPy. Run from any directory.
+    python pair67.py build U6-root U7-root new-output.blend --render-join
+    python pair67.py check path/to/output.blend --render-join
+Link each full scene. The only timeline mix is packed. Never save either source.
+"""
+from pathlib import Path
+import os, sys, argparse, subprocess, tempfile, json, hashlib, wave
+if not __debug__:
+    raise RuntimeError('Run without Python optimization so every check stays enabled')
+SELF=Path(__file__).resolve()
+RATE=48000
+SPF=1600
+FPS=30
+BLENDER=[os.environ.get('BLENDER','blender'),'-b','--factory-startup','--disable-autoexec','--python-exit-code','1','-t','2']
+N6=2346
+def sha(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+def picture(unit,n):
+    return unit/'filmwork'/f'unit{n}-build'/f'Picture-{n:02d}-GEN.blend'
+def six_audio(six):
+    return six/'audio-work'/'Unit-06.m4a'
+def seven_audio(seven):
+    return seven/'audio-work'/'Unit-07.wav'
+def checked_paths(u6,u7,output,building):
+    if output.suffix!='.blend' or (building and (output.exists() or output.with_suffix('.checks.json').exists())):
+        raise ValueError('Choose a fresh .blend file for build')
+    if output.is_relative_to(u6) or output.is_relative_to(u7) or u6.is_relative_to(u7) or u7.is_relative_to(u6):
+        raise ValueError('Keep both unit roots and the output separate')
+    f6,f7=u6/'filmwork',u7/'filmwork'
+    spec=f7/'unit7-build/spec'
+    cfg=json.loads((spec/'pins.json').read_text())
+    assert cfg['source']=='bacdf3fbc06d7433508af26175bf668b15b61261db2342b544bab4eb187c8ebb'
+    assert sha(six_audio(u6))=='7e9cb392148339d567b606df6e6e78519398fa54a7730192769ffb7008ffbadb'
+    assert sha(picture(u6,6))=='1e2c5cb7a8632d06b8de5bf9888b8b325e0777570968cfa9220fbad2f17881a4'
+    for k,v in {**cfg['filmwork'],**cfg['rig']}.items():
+        assert sha(f6/k)==v,k
+        if k in cfg['filmwork'] or k in ['sources/fleet06.blend','hubgrid.py','fleet.py'] or (f7/k).is_file():
+            assert sha(f7/k)==v,k
+    entrance=json.loads((f6/'unit6-build/continuity.json').read_text())
+    assert json.loads((spec/'entrance.json').read_text())==entrance
+    assert entrance['next_entrance']['frame']==N6
+    assert len(entrance['next_entrance']['homes'])==12
+    n7=int(json.loads((spec/'map.json').read_text())['frames'])
+    assert n7>0
+    return n7
+def raw_sound(u6,u7,n7):
+    # The R6 AAC has a partial last packet. Honor the exact picture interval.
+    lead=subprocess.check_output(['ffmpeg','-v','error','-xerror','-nostdin','-threads','1',
+        '-i',str(six_audio(u6)),'-map','0:a:0','-af',f'atrim=end_sample={SPF*N6}',
+        '-ac','2','-ar',str(RATE),'-f','s16le','-'])
+    with wave.open(str(seven_audio(u7))) as wav:
+        assert (wav.getnchannels(),wav.getsampwidth(),wav.getframerate(),wav.getnframes())==(2,2,RATE,SPF*n7)
+        tail=wav.readframes(wav.getnframes())
+    assert len(lead)==4*SPF*N6 and len(tail)==4*SPF*n7
+    return lead+tail
+def save_wav(p,pcm):
+    with wave.open(str(p),'wb') as out:
+        out.setparams((2,2,RATE,0,'NONE','not compressed'))
+        out.writeframes(pcm)
+def rel(a,b):
+    return '//'+Path(os.path.relpath(a,b)).as_posix()
+def build(six,seven,output,joined):
+    import bpy
+    n7=checked_paths(six,seven,output,True)
+    sc=bpy.context.scene
+    sc.name='Direction • Unit 6 into Unit 7'
+    sc.frame_start,sc.frame_end,sc.frame_step=1,N6+n7,1
+    r=sc.render
+    r.resolution_x,r.resolution_y,r.resolution_percentage=1280,720,100
+    r.fps,r.fps_base=FPS,1
+    r.use_sequencer,r.use_compositing=True,False
+    r.filepath='//renders/Direction-06-07'
+    r.image_settings.file_format='FFMPEG'
+    r.ffmpeg.format,r.ffmpeg.codec,r.ffmpeg.audio_codec='MPEG4','H264','AAC'
+    r.ffmpeg.audio_mixrate,r.ffmpeg.audio_bitrate=RATE,320
+    r.ffmpeg.audio_channels='STEREO'
+    sc.view_settings.view_transform,sc.view_settings.look='Standard','None'
+    sc.sequencer_colorspace_settings.name='sRGB'
+    sc.use_audio,sc.audio_volume,sc.sync_mode=True,1,'AUDIO_SYNC'
+    ed=sc.sequence_editor_create()
+    ed.channels[1].name,ed.channels[2].name='Paired stereo','Linked cameras'
+    mix=ed.sequences.new_sound('06 + 07 • stereo',str(joined),1,1)
+    assert abs(mix.frame_duration-sc.frame_end)<=1
+    mix.frame_final_duration=sc.frame_end
+    mix.sound.pack()
+    mix.sound.filepath='//Direction-06-07-packed.wav'
+    mix.show_waveform,mix.select=True,False
+    sc['source_06']=rel(six,output.parent)
+    sc['source_07']=rel(seven,output.parent)
+    for unit,root,start,length,tag in [(6,six,1,N6,'COLOR_04'),(7,seven,N6+1,n7,'COLOR_05')]:
+        path=picture(root,unit)
+        with bpy.data.libraries.load(str(path),link=True) as (src,dst):
+            assert len(src.scenes)==1
+            dst.scenes=list(src.scenes)
+        part=dst.scenes[0]
+        assert (part.frame_start,part.frame_end,part.render.fps,part.render.fps_base)==(1,length,FPS,1)
+        strip=ed.sequences.new_scene(part.name,part,2,start)
+        strip.scene_input='CAMERA'
+        strip.color_tag,strip.select=tag,False
+        assert (strip.frame_final_start,strip.frame_final_end)==(start,start+length)
+        sc.timeline_markers.new('Unit '+str(unit),frame=start)
+        for m in part.timeline_markers:
+            if 1<m.frame<=length:
+                sc.timeline_markers.new(m.name,frame=start+m.frame-1)
+        sc[f'source_{unit:02d}_hash']=sha(path)
+    for lib in bpy.data.libraries:
+        if not lib.filepath.startswith('//'):
+            lib.filepath=rel(Path(lib.filepath).resolve(),output.parent)
+    sc.frame_set(1)
+    for a in bpy.context.screen.areas:
+        if a.type=='SEQUENCE_EDITOR':
+            sp=a.spaces.active
+            sp.show_region_ui=False
+            if sp.view_type=='SEQUENCER':
+                sp.show_seconds,sp.show_markers=True,True
+                region=next(r for r in a.regions if r.type=='WINDOW')
+                with bpy.context.temp_override(area=a,region=region):
+                    bpy.ops.sequencer.view_all()
+    bpy.ops.wm.save_as_mainfile(filepath=str(output),compress=True,relative_remap=False)
+    print('PAIR CREATED',sc.frame_end)
+def inspect(output,folder):
+    import bpy
+    import numpy as np
+    sc=bpy.context.scene
+    assert Path(bpy.data.filepath).resolve()==output
+    def resolved(relpath):
+        assert relpath.startswith('//')
+        return (output.parent/relpath[2:]).resolve()
+    u6,u7=resolved(sc['source_06']),resolved(sc['source_07'])
+    n7=checked_paths(u6,u7,output,False)
+    length=N6+n7
+    assert (sc.frame_start,sc.frame_end,sc.render.fps,sc.render.fps_base)==(1,length,FPS,1)
+    assert sc.use_audio and sc.render.use_sequencer and sc.audio_volume==1
+    assert (sc.render.resolution_x,sc.render.resolution_y,sc.render.resolution_percentage)==(1280,720,100)
+    ed=sc.sequence_editor
+    assert len(ed.sequences_all)==3 and not any(c.mute for c in ed.channels)
+    assert not any(c.mute for c in ed.sequences_all)
+    mix,=[s for s in ed.sequences if s.type=='SOUND']
+    assert (mix.channel,mix.frame_final_start,mix.frame_final_end,mix.volume)==(1,1,length+1,1.)
+    assert mix.sound.packed_file and (mix.sound.samplerate,mix.sound.channels)==(RATE,'STEREO')
+    strips=sorted([s for s in ed.sequences if s.type=='SCENE'],key=lambda s:s.frame_final_start)
+    assert len(strips)==2
+    libraries=[]
+    for lib in bpy.data.libraries:
+        assert not lib.is_missing and lib.filepath.startswith('//'),lib.filepath
+        libraries.append(lib.filepath)
+    for f in bpy.data.fonts:
+        if not f.packed_file and f.filepath!='<builtin>':
+            assert Path(bpy.path.abspath(f.filepath, library=f.library)).is_file(),f.filepath
+    snaps=[]
+    for strip,unit,root,start,count,frame in zip(strips,[6,7],[u6,u7],[1,N6+1],[N6,n7],[N6,1]):
+        part=strip.scene
+        path=picture(root,unit)
+        assert strip.channel==2 and strip.scene_input=='CAMERA'
+        assert part.camera and resolved(part.library.filepath)==path
+        assert part.frame_start==1 and part.frame_end==count
+        assert (strip.frame_final_start,strip.frame_final_end)==(start,start+count)
+        assert strip.frame_start==start and strip.frame_duration==count
+        assert strip.scene_camera is None or strip.scene_camera==part.camera
+        assert sc.timeline_markers['Unit '+str(unit)].frame==start
+        assert sc[f'source_{unit:02d}_hash']==sha(path)
+        # An inactive linked scene can return identity transforms. Make it
+        # active in this disposable verification session before evaluating.
+        bpy.context.window.scene=part
+        layer=part.view_layers[0]
+        for child in layer.layer_collection.children:
+            child.exclude=False
+        with bpy.context.temp_override(scene=part, view_layer=layer):
+            part.frame_set(frame)
+            graph=bpy.context.evaluated_depsgraph_get()
+            camera=part.camera.evaluated_get(graph)
+            assert graph.scene==part
+            def world(key):
+                return part.objects[key].evaluated_get(graph).matrix_world.copy()
+            name=json.loads((u6/'filmwork/unit6-build/continuity.json').read_text())['next_entrance']['grid']['name']
+            d=dict(cam=np.array(camera.matrix_world),lens=[camera.data.lens,camera.data.sensor_width,camera.data.shift_x,camera.data.shift_y],
+                   plane=np.array(world('Hub | house map')),grid=np.array(world(name)),
+                   tips=[list(world('Tip | Home %02d'%i).translation) for i in range(12)],
+                   homes=[np.array(world('Home %02d | building'%i)) for i in range(12)])
+            print('EVAL',unit,frame,d['cam'][0],d['tips'][0])
+        snaps.append(d)
+    bpy.context.window.scene=sc
+    anchor=json.loads((u6/'filmwork/unit6-build/continuity.json').read_text())['next_entrance']
+    c=anchor['camera']
+    truth=dict(cam=c['world'],lens=[c['lens'],c['sensor_width'],*c['shift']],plane=anchor['world'],
+               grid=anchor['grid']['world'],tips=[h['tip']for h in anchor['homes']],
+               homes=[h['drawing']for h in anchor['homes']])
+    for snap in snaps:
+        for k,v in snap.items():
+            assert np.max(np.abs(np.asarray(v)-np.asarray(truth[k])))<2e-6,k
+    deltas={k:float(np.max(np.abs(np.asarray(snaps[0][k])-np.asarray(snaps[1][k])))) for k in snaps[0]}
+    print('JOIN DELTAS',deltas,flush=True)
+    assert max(deltas.values())<2e-6,deltas
+    pcm=raw_sound(u6,u7,n7)
+    expected=folder/'expected.wav'
+    save_wav(expected,pcm)
+    assert sha(expected)==hashlib.sha256(mix.sound.packed_file.data).hexdigest()
+    actual=folder/'playback.wav'
+    bpy.ops.sound.mixdown(filepath=str(actual),container='WAV',codec='PCM',format='S16',accuracy=128)
+    with wave.open(str(actual)) as w:
+        print('PCM',w.getparams(),length*SPF,flush=True)
+        assert w.getnchannels()==2 and w.getframerate()==RATE and w.getsampwidth()==2
+        pad=w.getnframes()-length*SPF
+        assert 0<=pad<=128,pad
+        buf=w.readframes(length*SPF)
+        # Blender 4.3 writes up to one silent mixdown block beyond the scene.
+        if pad:assert abs(np.frombuffer(w.readframes(pad),'<i2')).max()<=1
+    delta=np.frombuffer(buf,'<i2').astype(np.int32)-np.frombuffer(pcm,'<i2')
+    error=int(np.max(np.abs(delta)))
+    print('MAX PCM ERROR',error,flush=True)
+    assert error<=2
+    (folder/'sources.json').write_text(json.dumps([str(picture(u6,6)),str(picture(u7,7))]))
+    report=dict(frames=length,fps=FPS,cut_frame=N6+1,cut_s=N6/FPS,sample_rate=RATE,stereo_samples=length*SPF,
+                sources=[dict(unit=i,hash=sc[f'source_{i:02d}_hash'],start=s.frame_final_start,end=s.frame_final_end-1)
+                         for i,s in zip([6,7],strips)],relative_libraries=libraries,
+                sha256_pcm=hashlib.sha256(pcm).hexdigest(),max_error_s16=error,silent_padding_in_test_only=pad,
+                join_abs_max=deltas,sha256_blend=sha(output))
+    (folder/'results.json').write_text(json.dumps(report,indent=2)+'\n')
+    print('PAIR CHECK PASSED',length)
+def render_frame(folder,role):
+    """Render the requested seam frames without saving any project edits."""
+    import bpy
+    s=bpy.context.scene
+    for scene in bpy.data.scenes:
+        settings=scene.render
+        settings.image_settings.file_format='PNG'
+        settings.image_settings.color_mode='RGB'
+        settings.dither_intensity=0
+        settings.resolution_percentage=100
+        settings.threads_mode='FIXED'
+        settings.threads=2
+    for frame in {'six':[N6],'seven':[1],'pair':[N6,N6+1]}[role]:
+        s.frame_set(frame)
+        s.render.filepath=str(folder/f'{role}-{frame}.png')
+        bpy.ops.render.render(write_still=True,scene=s.name)
+
+def rendered_join(output,folder):
+    """Test the two freshly opened originals and the separate edited project."""
+    import numpy as np
+    six,seven=json.loads((folder/'sources.json').read_text())
+    for role,source in [('pair',output),('six',six),('seven',seven)]:
+        subprocess.run(BLENDER+[str(source),'-P',str(SELF),'--','render',str(folder),role],check=True)
+    def pixels(prefix,frame):
+        path=folder/f'{prefix}-{frame}.png'
+        rgb=subprocess.check_output(['ffmpeg','-v','error','-xerror','-nostdin','-threads','1','-i',str(path),
+                                     '-frames:v','1','-f','rawvideo','-pix_fmt','rgb24','-threads','1','-'])
+        return np.frombuffer(rgb,'u1').astype(np.int16).reshape(720,1280,3)
+    def diff(a,b):
+        d=np.abs(a-b)
+        return dict(mean=float(d.mean()),largest=int(d.max()),pixels=int(np.count_nonzero(d.max(axis=2))))
+    report={}
+    left,right=pixels('pair',N6),pixels('pair',N6+1)
+    for role,frame,view in [('six',N6,left),('seven',1,right)]:
+        d=diff(view,pixels(role,frame))
+        print('FRAME CHECK',role,d,flush=True)
+        assert view.std()>5 and d['largest']<=2 and d['mean']<.01,d
+        report[role]=d
+    seam=diff(left,right)
+    # Small antialiasing differences between the two scene graphs are expected.
+    # Thousands of changed pixels or a large mean error indicate a visible cut.
+    print('SEAM',seam,flush=True)
+    assert seam['mean']<.1 and seam['pixels']<5000,seam
+    report['across_cut']=seam
+    return report
+
+def main():
+    cli=argparse.ArgumentParser(description=__doc__)
+    sub=cli.add_subparsers(dest='mode',required=True)
+    b=sub.add_parser('build')
+    for arg in ['six','seven','output']:b.add_argument(arg,type=Path)
+    v=sub.add_parser('check')
+    v.add_argument('output',type=Path)
+    for command in (b,v):
+        command.add_argument('--render-join',action='store_true',
+                             help='Render the end and start of each unit and compare them with the paired timeline')
+    opt=cli.parse_args()
+    out=opt.output.resolve()
+    out.parent.mkdir(exist_ok=True,parents=True)
+    with tempfile.TemporaryDirectory(dir=out.parent) as t:
+        tmp=Path(t)
+        if opt.mode=='build':
+            u6,u7=opt.six.resolve(),opt.seven.resolve()
+            n7=checked_paths(u6,u7,out,True)
+            wav=tmp/'Direction-06-07-packed.wav'
+            save_wav(wav,raw_sound(u6,u7,n7))
+            subprocess.run(BLENDER+['--app-template','Video_Editing','-P',str(SELF),'--','make',str(u6),str(u7),str(out),str(wav)],check=True)
+            wav.unlink()
+        subprocess.run(BLENDER+[str(out),'-P',str(SELF),'--','inspect',str(out),str(tmp)],check=True)
+        if opt.render_join:
+            report=json.loads((tmp/'results.json').read_text())
+            report['compared_rgb8']=rendered_join(out,tmp)
+            (tmp/'results.json').write_text(json.dumps(report,indent=2)+'\n')
+        print((tmp/'results.json').read_text())
+        if opt.mode=='build':
+            (tmp/'results.json').replace(out.with_suffix('.checks.json'))
+if __name__=='__main__':
+    if '--' in sys.argv and '-P' in sys.argv:
+        op,*args=sys.argv[sys.argv.index('--')+1:]
+        if op=='make':build(*map(Path,args))
+        elif op=='inspect':inspect(*map(Path,args))
+        elif op=='render':render_frame(Path(args[0]),args[1])
+        else:raise ValueError(op)
+    else:main()

@@ -17,7 +17,8 @@ def compare(x,y,maxval=2.0e-6):
 def project2(v):
  p=project(s,camera,v)
  return V([1280*p.x,720*(1-p.y)])
-assert s.render.fps==30 and s.frame_end==2620 and s.frame_start==1
+assert s.render.fps==30 and s.frame_end==2560 and s.frame_start==1
+assert not [o.name for o in s.objects if o.name.startswith(("Home pin ","Home tie "))]
 assert not [o.name for o in ob if o.is_missing or 'Leader |' in o.name]
 for l in bpy.data.libraries:
  assert not l.is_missing and l.filepath.startswith('//'),l.filepath
@@ -35,20 +36,20 @@ O=V(B['origin']);Q=Matrix(A['world']);inv=Q.inverted()
 homes=[h['id'] for h in A['homes']];T=V(B['active']['house']['tip'])
 tiles={k:[] for k in C['copy_times']}
 peakxy=peakmean=diam=0.
-def frame(t):return round(t*30)+1
+def frame(t):return round(t*30)+1-(60 if t>22.5 else 0)
 gaps=[];prev=None
 for f in range(1,s.frame_end+1):
  s.frame_set(f);p=camera.matrix_world.translation.copy()
  if prev is not None:gaps.append((f,(prev-p).length))
  prev=p
  compare(loc('Hub | common'),O)
- if f<=1080:
+ if f<=1020:
   tips=[loc('Tip | '+n)for n in homes];mean=sum(tips,V())/len(tips)
   peakmean=max(peakmean,(mean-T).length)
   for i,v in enumerate(tips):
    xy=inv@v;peakxy=max(peakxy,delta(xy[:2],A['homes'][i]['xy']))
    if f<=frame(23.6):assert abs(xy.z)<.000002,(f,i,xy)
-  if f==790:
+  if f==730:
    z=M['height']
    for k,h in zip(['wood','brick','stone'],[-z,0,z]):
     for i in M['materials'][k]:compare((inv@tips[i]).z,h)

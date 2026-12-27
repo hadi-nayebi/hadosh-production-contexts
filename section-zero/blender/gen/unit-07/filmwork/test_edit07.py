@@ -13,12 +13,12 @@ obj = scene.objects['Type | Cabin']
 label = obj.data
 assert label.users == 1
 original = label.body
-scene.render.resolution_percentage = 50
+scene.render.resolution_percentage = 100
 scene.render.use_sequencer = False
 scene.render.dither_intensity = 0
 scene.render.image_settings.file_format = "PNG"
 scene.render.image_settings.color_mode = "RGB"
-scene.cycles.samples = 2
+scene.cycles.samples = 3
 scene.cycles.use_denoising = False
 with TemporaryDirectory() as wd:
     png = Path(wd) / 'edit.png'

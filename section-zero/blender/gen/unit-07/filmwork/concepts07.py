@@ -21,7 +21,7 @@ def motion(o,data):
  path(o,'location',data,'LINEAR')
 def blend(v,w,g):
  return v.slerp(w,max(0,min(1,g))).normalized()
-cuts={'wood':(68.52,70.2),'stone':(68.52,70.2),'brick':(70.54,72.41),'size':(72.97,74.56),'age':(73.2,74.95),'speed':(73.52,75.34),'patrol':(75.92,77.72),'sport':(76.18,78.11),'transport':(76.73,78.81)}
+cuts={'wood':(68.33,70.08),'stone':(68.33,70.08),'brick':(70.48,72.24),'size':(73.04,74.42),'age':(73.18,74.68),'speed':(73.36,75.13),'patrol':(75.88,77.4),'sport':(76.1,77.86),'transport':(76.42,78.32)}
 grow={'size':63.20,'age':63.82,'speed':64.33,'glass':67.67,'water':67.91}
 def heading(k,t):
  v=directions[k]
@@ -29,7 +29,13 @@ def heading(k,t):
   return blend(V(K['regroup'][k]),v,ease(t,80,85.83))
  if k in cuts:
   a,b=cuts[k]
-  v=blend(v,V(K['regroup'][k]),ease(t,a,b))
+  u=ease(t,a,b)
+  v=blend(v,V(K['regroup'][k]),u)
+  # Travel around the hub in depth instead of appearing to fold through it.
+  if 0<u<1 and k in ('stone','transport','sport'):
+   q=samples[idx(t)][1]
+   guide={'stone':(.0,.69,0.),'transport':(.45,-.12,0.),'sport':(.48,-.03,0.)}[k]
+   v=(v+(q@V(guide))*(sin(pi*u)**1.4)).normalized()
   v=blend(v,V(K['final_rays'][k]),ease(t,79.93,85.83))
  return v
 def origin(k):return house if k in centers else b0
@@ -49,7 +55,7 @@ def length_fraction(k,t,a,b):
 def shortstep(k,t):
  # Keep the small steps legible at the wide scale. Each dilation is about
  # its own local origin and leaves its measured world bearing unchanged.
- if k in centers:return interp(dev[k].length,.244,ease(t,34.46,38.69))
+ if k in centers:return interp(dev[k].length,{'wood':.243,'brick':.299,'stone':.288}[k],ease(t,34.46,38.69))
  return interp(dev[k].length,.279,ease(t,45.03,46.98))
 def full(k,t):
  if k=='boat':return b0
@@ -60,14 +66,14 @@ def full(k,t):
  a,b=K['copy_times'][k];return place(k,t)+heading(k,t)*interp(shortstep(k,a),R,length_fraction(k,t,a,b))
 def loc2(k,t,dx,dy):
  x,y=screen(full(k,t),t);return (x+dx,y+dy)
-def tag(k,dx,dy,a,b,caption=None,h=25,col=None,title=None):
+def tag(k,dx,dy,a,b,caption=None,h=27,col=None,title=None):
  label(title or k+' '+str(a),caption or k,lambda t:loc2(k,t,dx,dy),h,col or mix(palette[k],ink,.28),a,b,enter=.30,leave=.28)
 def focuslight(tip,k,a,b=.94):
  dot('Focus | '+k+' '+str(a),tip,palette[k],[(a-.28,.005),(a,.045),(a+b*.56,.022),(a+b,.008)],[(a-.28,0),(a,.27),(a+b,0)])
 # Alias the inherited fixed tips. Depth is physical perspective, including arrow thickness.
 main={'boat':bo,'house':plane};arrows={}
-arrows['house']=arrow('House mean',far,plane,gold,[(0,.00034,.00096,.003),(29.25,.00034,.00096,.003),(31,.00066,.0021,.007),(33,.0026,.009,.033),(36,.0052,.022,.067),(39,.0065,.028,.086),(48,.0077,.033,.098),(55,.0082,.036,.106),(60,.0094,.036,.103)],[(0,1),(15.82,1),(16.4,.26),(29,.26),(31.25,1),(87.4,1)])
-arrows['boat']=arrow('Boats',far,bo,milk,[(34,.0048,.018,.065),(39,.0063,.027,.084),(45,.0077,.032,.091),(55,.0082,.036,.106),(60,.0094,.036,.103)],[(34.6,0),(35.78,1),(40,.94),(47,1),(87.4,1)])
+arrows['house']=arrow('House mean',far,plane,gold,[(0,.00034,.00096,.003),(29.25,.00034,.00096,.003),(31,.00066,.0021,.007),(33,.0026,.009,.033),(36,.0052,.022,.067),(39,.0065,.028,.086),(48,.0077,.033,.098),(55,.0082,.036,.106),(60,.0094,.036,.103)],[(0,1),(7.15,1),(7.57,0),(28.85,0),(31.25,1),(87.4,1)])
+arrows['boat']=arrow('Boats',far,bo,milk,[(34,.0048,.018,.065),(39,.0063,.027,.084),(45,.0077,.032,.091),(55,.0082,.036,.106),(60,.0094,.036,.103)],[(34.6,0),(35.78,1),(39,.94),(40.4,.27),(44.45,.27),(45.88,1),(47,1),(87.4,1)])
 # The lit point is shared by every vector.
 dot('One common origin',far,ink,[(34,.012),(38,.021),(45,.024),(61.4,.024),(61.99,.038),(62.86,.024),(87.4,.024)],[(34.2,0),(35.24,1),(87.4,1)])
 for j in range(5):
@@ -82,7 +88,7 @@ tag('boat',62,7,36,40.2,'boats')
 def projection(k,a,b):
  col=palette[k];o=origin(k);root=plane if k in centers else bo
  t0={'wood':36.48,'brick':36.86,'stone':37.17,'house':46.71,'patrol':49.24,'sport':50.23,'transport':50.99}[k]
- finish=45.18 if k in centers else (49.88 if k=='house' else 55.55)
+ finish=45.18 if k in centers else (49.88 if k=='house' else 54.83)
  step=point('Tip | small '+k,o)
  motion(step,[(t,o+directions[k]*shortstep(k,t))for t in sample(t0-.52,max(t0+.85,a))])
  dim=[(t0-.38,.0023,.008,.025),(t0+.32,.0057,.018,.052),(a+.45,.0066,.020,.056)]
@@ -100,17 +106,27 @@ def projection(k,a,b):
  # A short dotted line traces the moving head rather than a second origin.
  trail_a=point('Trace start | '+k,p(a));trail_b=tip
  G._line('Travel trace | '+k,trail_a,trail_b,sc,group('07 • Projection'),(7,8,0),G._axis_material(),col,[(F(a+.02),0),(F(a+.33),.38),(F(b-.13),.38),(F(b+.45),0)],pixels=1.5)
+ # Local step → moving copy → settled step. A point of light on the
+ # head makes the moving instance distinct from its stationary source.
+ flash('Depart '+k,step,col,.020,a-.055,.65)
+ dot('Carried light '+k,tip,mix(col,ink,.42),[(a,.002),(a+.32,.023),(b-.14,.026),(b+.14,.004)],[(a,0),(a+.31,.75),(b-.16,.72),(b+.14,0)])
+ aura('Carried halo '+k,tip,col,.061,a+.035,b+.19,.65)
  focuslight(main[k],k,b)
+ if k in centers:
+  flash('Step '+k,step,col,.019,t0+.23,.62)
 for k,(a,b)in K['copy_times'].items():projection(k,a,b)
 # Names are offset from the measured vector tips. No connector graphics.
-for k,dx,dy in [('wood',-63,15),('brick',78,5),('stone',-6,-34)]:
+for k,dx,dy in [('wood',-85,4),('brick',83,1),('stone',-82,-13)]:
  def sm(t):
+  if k=='brick' and t>=K['copy_times'][k][0]:return loc2(k,t,dx,dy)
+  if k=='wood' and t>=K['copy_times'][k][0]:return loc2(k,t,dx,dy)
+  if k=='stone' and t>=K['copy_times'][k][0]:
+   u=ease(t,40.79,41.73)
+   return loc2(k,t,interp(dx,-12,u),interp(dy,-49,u))
   u,v=screen(house+directions[k]*shortstep(k,t),t)
   return u+dx,v+dy
- label('step '+k,k,sm,21,mix(palette[k],ink,.32),{'wood':36.93,'brick':37.26,'stone':37.63}[k],39.73)
-tag('wood',68,-4,42.61,46.33)
-tag('brick',62,-6,43.38,46.45)
-tag('stone',-65,-11,44.07,46.32)
+ label('step '+k,k,sm,24,mix(palette[k],ink,.32),{'wood':36.93,'brick':37.26,'stone':37.63}[k],{'wood':46.33,'brick':41.74,'stone':46.32}[k])
+tag('brick',87,7,42.70,46.45)
 # The full-size boats stay at the original R6 tips in source space. A uniform
 # scaling of the tiny local differences opens the spread for the short recap.
 for n,v in boats.items():
@@ -119,13 +135,13 @@ for n,v in boats.items():
  i=list(spec['groups']).index(g)
  cc=spec['group_colors'][i]
  # Keep the fleet near its tip without drawing a second map over the concept labels.
- motion(p,[(t,b0+v*interp(.35,4.25,ease(t,45.03,46.72)*(1-ease(t,54.34,57.75))))for t in sample(45.03,57.77,3)])
- arrow('Fleet • '+n,bo,p,cc,[(45.05,.0011,.003,.006),(46.64,.0033,.011,.029),(54.26,.0033,.011,.029),(57.72,.001,.003,.005)],[(45.05,0),(46.44,.72),(54.08,.66),(57.41,0)])
+ motion(p,[(t,b0+v*interp(.35,4.25,ease(t,45.03,46.72)*(1-ease(t,53.68,54.85))))for t in sample(45.03,57.77,3)])
+ arrow('Fleet • '+n,bo,p,cc,[(45.05,.0011,.003,.006),(46.64,.0033,.011,.029),(54.26,.0033,.011,.029),(54.85,.001,.003,.005)],[(45.05,0),(46.44,.72),(53.67,.66),(54.82,0)])
 tag('boat',-126,-6,46.18,47.33,'boats')
-tag('house',-42,40,49.06,51.92)
-tag('patrol',-24,37,51.15,56.79)
-tag('sport',63,0,52.75,56.79)
-tag('transport',-89,-7,53.58,56.79)
+tag('house',-86,15,48.91,51.92)
+tag('patrol',-13,44,51.15,59.33)
+tag('sport',74,0,52.75,59.33)
+tag('transport',-108,-8,53.58,59.33)
 # Bring forward the original wire drawings on their respective cue.
 def cameo(n,center,a,b,width,col):
  parts=[ob(n+' | '+p)for p in ('rim','line','gold','detail')]
@@ -137,15 +153,27 @@ def cameo(n,center,a,b,width,col):
   px=.000013
   lens=samples[idx(t)][2];u,v=center
   points.append((F(t),((u-640)*px,(360-v)*px,-1280*lens/36*px)))
-  scales.append((F(t),(k*px*(.08+.92*ease(t,a-.42,a))*(1-.06*ease(t,b-.34,b)),)*3))
+  scales.append((F(t),(k*px*(.74+.26*ease(t,a-.42,a))*(1-.06*ease(t,b-.34,b)),)*3))
   rotations.append((F(t),rot('Y',interp(-12,10,ease(t,a-.42,b)))))
  root.rotation_mode='QUATERNION';vec(root,'location',points);vec(root,'scale',scales);vec(root,'rotation_quaternion',rotations)
  for z in parts:
   solid(z,(*((1,.62,.2) if z.name.endswith('gold')else col),1));z.parent=root;z.location=-sum(bb,V())/8
   fade(z,[(a-.42,0),(a,.97),(b-.33,.94),(b,0)])
- label(n+' hull',n,(center[0],center[1]+85),22,col,a,b)
-cameo('houseboat',(218,139),47.58,49.62,194,(.43,.97,.8))
-cameo('cutter',(218,139),49.99,51.88,194,(.5,.81,1))
+ label(n+' hull',n,(center[0],center[1]+117),27,col,a,b)
+cameo('houseboat',(1036,171),47.55,49.49,282,(.43,.97,.8))
+cameo('cutter',(1036,171),49.94,51.96,276,(.5,.81,1))
+# Keep all six measured steps visible during the whole comparison.
+for k,x,y in [('wood',84,7),('brick',83,-8),('stone',-78,-8)]:
+ tag(k,x,y,54.83,59.33)
+for k in ('boat','house','wood','brick','stone','patrol','sport','transport'):
+ levels=[(44.3,1),(45.72,.32),(53.92,.32),(54.72,1)] if k in centers else [(54,1)]
+ levels.extend([(54.75,.37 if k in ('house','boat') else 1),(59.24,.37 if k in ('house','boat') else 1),(60.06,1 if k in ('boat','house') else .34),(62.71,1 if k in ('boat','house') else .34),(63.38,.53),(65.64,.53)])
+ for z in arrows[k]:z['attention']=json.dumps(levels)
+for k,a in [('boat',59.91),('house',60.48)]:
+ dot0=point('Return | '+k,base)
+ motion(dot0,[(t,full(k,a).lerp(base,ease(t,a,61.94)))for t in sample(a,61.94,1)])
+ dot('Origin trace '+k,dot0,ink,[(a,.021),(61.94,.03)],[(a-.2,0),(a,.92),(61.86,1),(62.1,0)])
+ aura('Origin return '+k,dot0,palette[k],.074,a-.25,62.17,.86)
 tag('boat',-78,0,59.98,62.92,'boats')
 tag('house',-71,0,60.61,62.92)
 for k,a in grow.items():

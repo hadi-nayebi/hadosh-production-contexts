@@ -6,10 +6,11 @@ import subprocess
 import tempfile
 
 from cadence07 import frames
+from proof07 import native
 
 ROOT = Path(__file__).resolve().parent
 SCENE = ROOT / 'unit7-build' / 'Picture-07-GEN.blend'
-N = 2620
+N = 2560
 
 
 def picture(folder, f):
@@ -32,7 +33,7 @@ def encode(folder, out, dense):
         raise ValueError('Choose a fresh MP4 file with --out')
     out.parent.mkdir(exist_ok=True, parents=True)
     required = set(range(1, N + 1) if dense else frames())
-    if min(required) != 1 or max(required) != N:
+    if required != set(range(1,N+1)):
         raise ValueError('Invalid cadence')
     missing = [f for f in sorted(required) if not picture(folder, f).is_file()]
     if missing:
@@ -40,11 +41,11 @@ def encode(folder, out, dense):
     with tempfile.TemporaryDirectory(dir=out.parent) as work:
         work = Path(work)
         for f in range(1, N + 1):
-            if f in required:
-                source = picture(folder, f)
+            source = picture(folder, f)
+            native(source)
             picture(work, f).symlink_to(source)
         target = work / 'picture.mp4'
-        filt = 'scale=1280:720:flags=lanczos:out_color_matrix=bt709,setsar=1,format=yuv420p'
+        filt = 'scale=iw:ih:out_color_matrix=bt709,setsar=1,format=yuv420p'
         subprocess.run(['ffmpeg','-nostdin','-v','error','-xerror','-n','-threads','2',
                         '-filter_threads','2','-framerate','30','-start_number','1',
                         '-i',str(work / '%05d.png'),'-vf',filt,'-an','-c:v','libx264',
@@ -62,7 +63,7 @@ if __name__ == '__main__':
     p.add_argument('--out', type=Path)
     p.add_argument('--start', type=int, default=1)
     p.add_argument('--end', type=int, default=N)
-    p.add_argument('--dense', action='store_true', help='use a separate render for every output frame')
+    p.add_argument('--dense', action='store_true', help='compatibility flag. Both paths require every native frame')
     a = p.parse_args()
     if a.task == 'render':
         render(a.frames.resolve(), a.start, a.end, a.dense)

@@ -5,12 +5,17 @@ from fleet import *
 from math import exp,log
 from statistics import mean
 import concept_space as stage
+from clock07 import retime
 assert unit==7 and sc.frame_end==end
+revision=B.spec(str(S),"revision")
+assert end==revision["frames"]==2560
+end+=60  # R1 choreography clock until all picture keys have been generated
 E=B.spec(str(S),'entrance'); start=E['next_entrance']; hub=E['shared_scene']
 pin=B.spec(str(S),'pins')
 for k,digest in {**pin["filmwork"],**{k:pin["rig"][k] for k in ["sources/fleet06.blend","fleet.py","hubgrid.py"]}}.items():
  assert hashlib.sha256((P/k).read_bytes()).hexdigest()==digest,k
-load_assets(lambda n:n.startswith(('Shaft | ','Head | ','Pin | ','House 0','House 1','Home ','Mean • shaft','Mean • head','houseboat |','cutter |','carrack |','kayak |')) or n in ('Camera • continuous','Distant | hearth'))
+load_assets(lambda n:n.startswith(('Shaft | ','Head | ','Pin | ','House 0','House 1','Home 0','Home 1','Mean • shaft','Mean • head','houseboat |','cutter |','carrack |','kayak |')) or n in ('Camera • continuous','Distant | hearth'))
+assert not [o.name for o in sc.objects if o.name.startswith(("Home pin ","Home tie "))], "Unit 6 overlay animation is local to Unit 6"
 night()
 homecolors={o.name:tuple(o.color[:3]) for o in sc.objects if o.name.startswith("Home ")}
 local,far=stage.install()
@@ -62,10 +67,15 @@ def dot(n,source,col,scales,vis):
 def rot(ax,d):return Matrix.Rotation(radians(d),3,ax).to_quaternion()
 cam0=V([row[3] for row in start['camera']['world'][:3]])
 def initial(t):
- turn=ease(t,16.05,18.55);low=ease(t,25.08,28.68)
- q=Q@rot('Z',17*turn+5*low)@rot('X',57*turn+15*low)
- dist=interp((cam0-house).length,.196,turn)+.014*low
- return house+q@V((0,0,dist)),q,35.,(0.,0.)
+ turn=ease(t,15.25,18.65);low=ease(t,25.23,28.52)
+ q=Q@rot('Z',-36*turn+6*low)@rot('X',55*turn+2*low)
+ light=ease(t,.6,5.56)*(1-ease(t,7.75,11.35))
+ focus=ease(t,7.6,11.24)*(1-ease(t,15.22,18.46))
+ initial_distance=(cam0-house).length
+ dist=interp(initial_distance,.219,turn)+.003*low
+ ratio=1-1/revision["inset_zoom"]+.019*ease(t,10.48,15.25)
+ target=house+(X*revision['inset_xy'][0]+Y*revision['inset_xy'][1])*focus
+ return target+q@V((0,0,dist*(1-.012*light-ratio*focus))),q,35.,(0.,0.)
 exec((P/'orbit07.py').read_text())
 samples={f:pose(time(f)) for f in range(1,end+1)}
 def screen(p,t):
@@ -92,7 +102,7 @@ def label(name,text,pos,height,col,a,b,font='Lora',enter=.38,leave=.33):
  for f in list(range(F(a-enter),min(end,F(b))+1,2))+[min(end,F(b))]:
   t=time(f);u,v=pos(t) if callable(pos)else pos;_,_,lens,(dx,dy)=samples[f]
   pp=.000012;z=1280*lens/36*pp
-  s=.045+.955*ease(t,a-enter,a)+.039*math.sin(pi*ease(t,a-.14,a+.25))-.06*ease(t,b-leave,b)
+  s=.86+.14*ease(t,a-enter,a)-.035*ease(t,b-leave,b) if not name.startswith('end ') else .045+.955*ease(t,a-enter,a)+.039*math.sin(pi*ease(t,a-.14,a+.25))-.06*ease(t,b-leave,b)
   track.append((f,((u-640+dx*1280)*pp,(360-v+dy*1280)*pp,-z)))
   zs.append((f,(pp*s,)*3))
  vec(root,'location',track,'LINEAR');vec(root,'scale',zs,'LINEAR')
@@ -105,9 +115,14 @@ for n in ['Mean • shaft','Mean • head','Distant | hearth']:
 for n in ['houseboat','cutter','kayak','carrack']:
  for p in ['rim','line','gold','detail']:
   o=ob(n+' | '+p);o.animation_data_clear();o.hide_render=o.hide_viewport=True
+exec((P/'light07.py').read_text())
 exec((P/'houses07.py').read_text())
 exec((P/'concepts07.py').read_text())
 ga,gd=G._kit();ga.setup_layers(sc)
+retime(bpy.data.actions)
+end=sc.frame_end
+sc["unit_revision"]="R2"
+sc["cue_clock"]=json.dumps(revision["design_seconds"])
 track=sc.sequence_editor_create().sequences.new_sound("07 • Stereo",str(P.parent/"audio-work"/"Unit-07.wav"),1,1)
 assert track.frame_final_duration==end
 sc.render.use_sequencer=False;sc.sync_mode="AUDIO_SYNC";sc.render.fps=30
