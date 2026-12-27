@@ -1,0 +1,12 @@
+PASS floor measured on every gap                                26 gaps
+PASS under-floor list present                                   5 under
+PASS insert reaches floor after 'limit.'                        12 f + 9 f, floor 0.70 s
+PASS insert reaches floor after 'patrol.'                       12 f + 9 f, floor 0.70 s
+PASS insert reaches floor after 'properties.'                   11 f + 10 f, floor 0.70 s
+PASS insert reaches floor after 'apart.'                        0 f + 21 f, floor 0.70 s
+PASS insert reaches floor after 'cluster.'                      0 f + 21 f, floor 0.70 s
+PASS zero-pause boundaries list (apart./cluster.)               ['apart.', 'cluster.']
+PASS no sentence/question gap left under floor without insert   
+PASS retime inserts = findings under list                       5 inserts, 70 f
+PASS GEN = 2346 - cuts + inserts                                GEN 2323
+FLOOR PROBE OK

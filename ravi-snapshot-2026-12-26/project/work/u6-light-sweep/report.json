@@ -1,0 +1,88 @@
+{
+ "short": {
+  "glow_id": "step original",
+  "objects": 14,
+  "drawn": 12,
+  "never_drawn": [
+   "Light on short step 0",
+   "Light on short step 13"
+  ],
+  "gen_span": [
+   1843,
+   1871
+  ],
+  "v5g_span": [
+   1878,
+   1906
+  ],
+  "peak_alpha": 0.691225,
+  "rgb": [
+   1.0,
+   0.973445,
+   0.502886
+  ],
+  "centre_span_full": 0.010365847,
+  "seg_z_median": 0.001238274,
+  "path_len": 0.031269191,
+  "perp_dev_max": 0.001280534,
+  "clamped_frames": 19,
+  "length": 0.011604121,
+  "center_keys": {
+   "x": 6,
+   "y": 6,
+   "z": 4
+  },
+  "center_max_err": {
+   "x": 5.876645100544309e-05,
+   "y": 6.909979015468082e-05,
+   "z": 7.992982864379883e-05
+  },
+  "color_keys": 11,
+  "alpha_first": 0.0,
+  "alpha_last": 0.0,
+  "alpha_max_step": 0.45
+ },
+ "long": {
+  "glow_id": "house mean",
+  "objects": 14,
+  "drawn": 12,
+  "never_drawn": [
+   "Light on long direction 0",
+   "Light on long direction 13"
+  ],
+  "gen_span": [
+   1873,
+   1894
+  ],
+  "v5g_span": [
+   1908,
+   1929
+  ],
+  "peak_alpha": 0.780097,
+  "rgb": [
+   1.0,
+   0.955973,
+   0.40724
+  ],
+  "centre_span_full": 0.14938886,
+  "seg_z_median": 0.005795993,
+  "path_len": 0.481714486,
+  "perp_dev_max": 3.016e-06,
+  "clamped_frames": 14,
+  "length": 0.155184853,
+  "center_keys": {
+   "x": 8,
+   "y": 8,
+   "z": 6
+  },
+  "center_max_err": {
+   "x": 5.835156104883055e-05,
+   "y": 5.633514912473103e-05,
+   "z": 6.877521451364998e-05
+  },
+  "color_keys": 8,
+  "alpha_first": 0.0,
+  "alpha_last": 0.0,
+  "alpha_max_step": 0.75
+ }
+}

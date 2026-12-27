@@ -1,0 +1,1427 @@
+{
+ "voice_gaps": {
+  "threshold_db": -50.0,
+  "min_frames": 9,
+  "bounds": {
+   "question": [
+    1.45,
+    1.65
+   ],
+   "sentence": [
+    0.7,
+    1.5
+   ],
+   "mid-sentence": [
+    null,
+    1.5
+   ]
+  },
+  "gaps": [
+   {
+    "silent_frames": [
+     48,
+     59
+    ],
+    "seconds": 0.4,
+    "after": "limit.",
+    "before": "The",
+    "kind": "sentence",
+    "floor_s": 0.7,
+    "ceiling_s": 1.5,
+    "under": true,
+    "over": false,
+    "insert_to_floor_frames": 9,
+    "cut_to_ceiling_frames": 0
+   },
+   {
+    "silent_frames": [
+     161,
+     188
+    ],
+    "seconds": 0.93,
+    "after": "speed.",
+    "before": "was",
+    "kind": "sentence",
+    "floor_s": 0.7,
+    "ceiling_s": 1.5,
+    "under": false,
+    "over": false,
+    "insert_to_floor_frames": 0,
+    "cut_to_ceiling_frames": 0
+   },
+   {
+    "silent_frames": [
+     244,
+     252
+    ],
+    "seconds": 0.3,
+    "after": "home,",
+    "before": "the",
+    "kind": "mid-sentence",
+    "floor_s": null,
+    "ceiling_s": 1.5,
+    "under": false,
+    "over": false,
+    "insert_to_floor_frames": 0,
+    "cut_to_ceiling_frames": 0
+   },
+   {
+    "silent_frames": [
+     291,
+     302
+    ],
+    "seconds": 0.4,
+    "after": "patrol.",
+    "before": "Where",
+    "kind": "sentence",
+    "floor_s": 0.7,
+    "ceiling_s": 1.5,
+    "under": true,
+    "over": false,
+    "insert_to_floor_frames": 9,
+    "cut_to_ceiling_frames": 0
+   },
+   {
+    "silent_frames": [
+     385,
+     432
+    ],
+    "seconds": 1.6,
+    "after": "axes?",
+    "before": "could",
+    "kind": "question",
+    "floor_s": 1.45,
+    "ceiling_s": 1.65,
+    "under": false,
+    "over": false,
+    "insert_to_floor_frames": 0,
+    "cut_to_ceiling_frames": 0
+   },
+   {
+    "silent_frames": [
+     497,
+     507
+    ],
+    "seconds": 0.37,
+    "after": "properties.",
+    "before": "We",
+    "kind": "sentence",
+    "floor_s": 0.7,
+    "ceiling_s": 1.5,
+    "under": true,
+    "over": false,
+    "insert_to_floor_frames": 10,
+    "cut_to_ceiling_frames": 0
+   },
+   {
+    "silent_frames": [
+     591,
+     633
+    ],
+    "seconds": 1.43,
+    "after": "once.",
+    "before": "So",
+    "kind": "sentence",
+    "floor_s": 0.7,
+    "ceiling_s": 1.5,
+    "under": false,
+    "over": false,
+    "insert_to_floor_frames": 0,
+    "cut_to_ceiling_frames": 0
+   },
+   {
+    "silent_frames": [
+     674,
+     749
+    ],
+    "seconds": 2.53,
+    "after": "three.",
+    "before": "price,",
+    "kind": "sentence",
+    "floor_s": 0.7,
+    "ceiling_s": 1.5,
+    "under": false,
+    "over": true,
+    "insert_to_floor_frames": 0,
+    "cut_to_ceiling_frames": 31
+   },
+   {
+    "silent_frames": [
+     770,
+     791
+    ],
+    "seconds": 0.73,
+    "after": "price,",
+    "before": "much",
+    "kind": "mid-sentence",
+    "floor_s": null,
+    "ceiling_s": 1.5,
+    "under": false,
+    "over": false,
+    "insert_to_floor_frames": 0,
+    "cut_to_ceiling_frames": 0
+   },
+   {
+    "silent_frames": [
+     824,
+     847
+    ],
+    "seconds": 0.8,
+    "after": "carry,",
+    "before": "and",
+    "kind": "mid-sentence",
+    "floor_s": null,
+    "ceiling_s": 1.5,
+    "under": false,
+    "over": false,
+    "insert_to_floor_frames": 0,
+    "cut_to_ceiling_frames": 0
+   },
+   {
+    "silent_frames": [
+     892,
+     925
+    ],
+    "seconds": 1.13,
+    "after": "board.",
+    "before": "Together",
+    "kind": "sentence",
+    "floor_s": 0.7,
+    "ceiling_s": 1.5,
+    "under": false,
+    "over": false,
+    "insert_to_floor_frames": 0,
+    "cut_to_ceiling_frames": 0
+   },
+   {
+    "silent_frames": [
+     1024,
+     1064
+    ],
+    "seconds": 1.37,
+    "after": "directions.",
+    "before": "boats",
+    "kind": "sentence",
+    "floor_s": 0.7,
+    "ceiling_s": 1.5,
+    "under": false,
+    "over": false,
+    "insert_to_floor_frames": 0,
+    "cut_to_ceiling_frames": 0
+   },
+   {
+    "silent_frames": [
+     1099,
+     1126
+    ],
+    "seconds": 0.93,
+    "after": "goods,",
+    "before": "are",
+    "kind": "mid-sentence",
+    "floor_s": null,
+    "ceiling_s": 1.5,
+    "under": false,
+    "over": false,
+    "insert_to_floor_frames": 0,
+    "cut_to_ceiling_frames": 0
+   },
+   {
+    "silent_frames": [
+     1186,
+     1218
+    ],
+    "seconds": 1.1,
+    "after": "patrol.",
+    "before": "A",
+    "kind": "sentence",
+    "floor_s": 0.7,
+    "ceiling_s": 1.5,
+    "under": false,
+    "over": false,
+    "insert_to_floor_frames": 0,
+    "cut_to_ceiling_frames": 0
+   },
+   {
+    "silent_frames": [
+     1316,
+     1350
+    ],
+    "seconds": 1.17,
+    "after": "aboard.",
+    "before": "Look",
+    "kind": "sentence",
+    "floor_s": 0.7,
+    "ceiling_s": 1.5,
+    "under": false,
+    "over": false,
+    "insert_to_floor_frames": 0,
+    "cut_to_ceiling_frames": 0
+   },
+   {
+    "silent_frames": [
+     1373,
+     1470
+    ],
+    "seconds": 3.27,
+    "after": "houseboat.",
+    "before": "little",
+    "kind": "sentence",
+    "floor_s": 0.7,
+    "ceiling_s": 1.5,
+    "under": false,
+    "over": true,
+    "insert_to_floor_frames": 0,
+    "cut_to_ceiling_frames": 53
+   },
+   {
+    "silent_frames": [
+     1534,
+     1533
+    ],
+    "seconds": 0.0,
+    "after": "apart.",
+    "before": "Where",
+    "kind": "sentence",
+    "floor_s": 0.7,
+    "ceiling_s": 1.5,
+    "under": true,
+    "over": false,
+    "insert_to_floor_frames": 21,
+    "cut_to_ceiling_frames": 0
+   },
+   {
+    "silent_frames": [
+     1537,
+     1548
+    ],
+    "seconds": 0.4,
+    "after": "Where",
+    "before": "does",
+    "kind": "mid-sentence",
+    "floor_s": null,
+    "ceiling_s": 1.5,
+    "under": false,
+    "over": false,
+    "insert_to_floor_frames": 0,
+    "cut_to_ceiling_frames": 0
+   },
+   {
+    "silent_frames": [
+     1592,
+     1638
+    ],
+    "seconds": 1.57,
+    "after": "from?",
+    "before": "take",
+    "kind": "question",
+    "floor_s": 1.45,
+    "ceiling_s": 1.65,
+    "under": false,
+    "over": false,
+    "insert_to_floor_frames": 0,
+    "cut_to_ceiling_frames": 0
+   },
+   {
+    "silent_frames": [
+     1731,
+     1766
+    ],
+    "seconds": 1.2,
+    "after": "origin.",
+    "before": "the",
+    "kind": "sentence",
+    "floor_s": 0.7,
+    "ceiling_s": 1.5,
+    "under": false,
+    "over": false,
+    "insert_to_floor_frames": 0,
+    "cut_to_ceiling_frames": 0
+   },
+   {
+    "silent_frames": [
+     1842,
+     1878
+    ],
+    "seconds": 1.23,
+    "after": "way.",
+    "before": "That",
+    "kind": "sentence",
+    "floor_s": 0.7,
+    "ceiling_s": 1.5,
+    "under": false,
+    "over": false,
+    "insert_to_floor_frames": 0,
+    "cut_to_ceiling_frames": 0
+   },
+   {
+    "silent_frames": [
+     1941,
+     1967
+    ],
+    "seconds": 0.9,
+    "after": "house.",
+    "before": "is",
+    "kind": "sentence",
+    "floor_s": 0.7,
+    "ceiling_s": 1.5,
+    "under": false,
+    "over": false,
+    "insert_to_floor_frames": 0,
+    "cut_to_ceiling_frames": 0
+   },
+   {
+    "silent_frames": [
+     2040,
+     2087
+    ],
+    "seconds": 1.6,
+    "after": "on.",
+    "before": "we",
+    "kind": "sentence",
+    "floor_s": 0.7,
+    "ceiling_s": 1.5,
+    "under": false,
+    "over": true,
+    "insert_to_floor_frames": 0,
+    "cut_to_ceiling_frames": 3
+   },
+   {
+    "silent_frames": [
+     2123,
+     2150
+    ],
+    "seconds": 0.93,
+    "after": "closer,",
+    "before": "house",
+    "kind": "mid-sentence",
+    "floor_s": null,
+    "ceiling_s": 1.5,
+    "under": false,
+    "over": false,
+    "insert_to_floor_frames": 0,
+    "cut_to_ceiling_frames": 0
+   },
+   {
+    "silent_frames": [
+     2193,
+     2192
+    ],
+    "seconds": 0.0,
+    "after": "cluster.",
+    "before": "The",
+    "kind": "sentence",
+    "floor_s": 0.7,
+    "ceiling_s": 1.5,
+    "under": true,
+    "over": false,
+    "insert_to_floor_frames": 21,
+    "cut_to_ceiling_frames": 0
+   },
+   {
+    "silent_frames": [
+     2202,
+     2252
+    ],
+    "seconds": 1.7,
+    "after": "The",
+    "before": "we",
+    "kind": "mid-sentence",
+    "floor_s": null,
+    "ceiling_s": 1.5,
+    "under": false,
+    "over": true,
+    "insert_to_floor_frames": 0,
+    "cut_to_ceiling_frames": 6
+   }
+  ],
+  "over": [
+   {
+    "silent_frames": [
+     674,
+     749
+    ],
+    "seconds": 2.53,
+    "after": "three.",
+    "before": "price,",
+    "kind": "sentence",
+    "floor_s": 0.7,
+    "ceiling_s": 1.5,
+    "under": false,
+    "over": true,
+    "insert_to_floor_frames": 0,
+    "cut_to_ceiling_frames": 31
+   },
+   {
+    "silent_frames": [
+     1373,
+     1470
+    ],
+    "seconds": 3.27,
+    "after": "houseboat.",
+    "before": "little",
+    "kind": "sentence",
+    "floor_s": 0.7,
+    "ceiling_s": 1.5,
+    "under": false,
+    "over": true,
+    "insert_to_floor_frames": 0,
+    "cut_to_ceiling_frames": 53
+   },
+   {
+    "silent_frames": [
+     2040,
+     2087
+    ],
+    "seconds": 1.6,
+    "after": "on.",
+    "before": "we",
+    "kind": "sentence",
+    "floor_s": 0.7,
+    "ceiling_s": 1.5,
+    "under": false,
+    "over": true,
+    "insert_to_floor_frames": 0,
+    "cut_to_ceiling_frames": 3
+   },
+   {
+    "silent_frames": [
+     2202,
+     2252
+    ],
+    "seconds": 1.7,
+    "after": "The",
+    "before": "we",
+    "kind": "mid-sentence",
+    "floor_s": null,
+    "ceiling_s": 1.5,
+    "under": false,
+    "over": true,
+    "insert_to_floor_frames": 0,
+    "cut_to_ceiling_frames": 6
+   }
+  ],
+  "under": [
+   {
+    "silent_frames": [
+     48,
+     59
+    ],
+    "seconds": 0.4,
+    "after": "limit.",
+    "before": "The",
+    "kind": "sentence",
+    "floor_s": 0.7,
+    "ceiling_s": 1.5,
+    "under": true,
+    "over": false,
+    "insert_to_floor_frames": 9,
+    "cut_to_ceiling_frames": 0
+   },
+   {
+    "silent_frames": [
+     291,
+     302
+    ],
+    "seconds": 0.4,
+    "after": "patrol.",
+    "before": "Where",
+    "kind": "sentence",
+    "floor_s": 0.7,
+    "ceiling_s": 1.5,
+    "under": true,
+    "over": false,
+    "insert_to_floor_frames": 9,
+    "cut_to_ceiling_frames": 0
+   },
+   {
+    "silent_frames": [
+     497,
+     507
+    ],
+    "seconds": 0.37,
+    "after": "properties.",
+    "before": "We",
+    "kind": "sentence",
+    "floor_s": 0.7,
+    "ceiling_s": 1.5,
+    "under": true,
+    "over": false,
+    "insert_to_floor_frames": 10,
+    "cut_to_ceiling_frames": 0
+   },
+   {
+    "silent_frames": [
+     1534,
+     1533
+    ],
+    "seconds": 0.0,
+    "after": "apart.",
+    "before": "Where",
+    "kind": "sentence",
+    "floor_s": 0.7,
+    "ceiling_s": 1.5,
+    "under": true,
+    "over": false,
+    "insert_to_floor_frames": 21,
+    "cut_to_ceiling_frames": 0
+   },
+   {
+    "silent_frames": [
+     2193,
+     2192
+    ],
+    "seconds": 0.0,
+    "after": "cluster.",
+    "before": "The",
+    "kind": "sentence",
+    "floor_s": 0.7,
+    "ceiling_s": 1.5,
+    "under": true,
+    "over": false,
+    "insert_to_floor_frames": 21,
+    "cut_to_ceiling_frames": 0
+   }
+  ]
+ },
+ "leaders": [
+  {
+   "name": "ID houseboat \u2022 leader",
+   "first": 54,
+   "last": 451,
+   "word_labels_min": 1,
+   "word_labels_max": 4,
+   "boat_shapes": [
+    "cutter",
+    "houseboat"
+   ],
+   "verdict": "REMOVE: few labels (<=4) -> label sits at its target instead"
+  },
+  {
+   "name": "ID cutter \u2022 leader",
+   "first": 73,
+   "last": 451,
+   "word_labels_min": 2,
+   "word_labels_max": 4,
+   "boat_shapes": [
+    "cutter",
+    "houseboat"
+   ],
+   "verdict": "REMOVE: few labels (<=4) -> label sits at its target instead"
+  },
+  {
+   "name": "Trace houseboat",
+   "first": 636,
+   "last": 1371,
+   "word_labels_min": 1,
+   "word_labels_max": 7,
+   "boat_shapes": [
+    "carrack",
+    "cutter",
+    "houseboat",
+    "kayak",
+    "liner"
+   ],
+   "verdict": "REMOVE: few labels (<=7) -> label sits at its target instead"
+  },
+  {
+   "name": "Trace cutter",
+   "first": 636,
+   "last": 1360,
+   "word_labels_min": 2,
+   "word_labels_max": 7,
+   "boat_shapes": [
+    "carrack",
+    "cutter",
+    "houseboat",
+    "kayak",
+    "liner"
+   ],
+   "verdict": "REMOVE: few labels (<=7) -> label sits at its target instead"
+  },
+  {
+   "name": "Voyage pointer",
+   "first": 1207,
+   "last": 1356,
+   "word_labels_min": 3,
+   "word_labels_max": 7,
+   "boat_shapes": [
+    "carrack",
+    "cutter",
+    "houseboat",
+    "kayak",
+    "liner"
+   ],
+   "verdict": "REMOVE: few labels (<=7) -> label sits at its target instead"
+  },
+  {
+   "name": "To mean",
+   "first": 1443,
+   "last": 2121,
+   "word_labels_min": 1,
+   "word_labels_max": 3,
+   "boat_shapes": [
+    "houseboat"
+   ],
+   "verdict": "REMOVE: few labels (<=3) -> label sits at its target instead"
+  },
+  {
+   "name": "Houseboat tip",
+   "first": 1363,
+   "last": 2096,
+   "word_labels_min": 1,
+   "word_labels_max": 3,
+   "boat_shapes": [
+    "houseboat"
+   ],
+   "verdict": "REMOVE: few labels (<=3) -> label sits at its target instead"
+  },
+  {
+   "name": "Outside hull",
+   "first": 1738,
+   "last": 2097,
+   "word_labels_min": 2,
+   "word_labels_max": 3,
+   "boat_shapes": [
+    "houseboat"
+   ],
+   "verdict": "REMOVE: few labels (<=3) -> label sits at its target instead"
+  },
+  {
+   "name": "Long label",
+   "first": 1920,
+   "last": 2113,
+   "word_labels_min": 2,
+   "word_labels_max": 3,
+   "boat_shapes": [
+    "houseboat"
+   ],
+   "verdict": "REMOVE: few labels (<=3) -> label sits at its target instead"
+  }
+ ],
+ "pops": [
+  {
+   "name": "Light on long direction 10",
+   "kind": "pop-out",
+   "frame": 1924,
+   "alpha_before": 0.395
+  },
+  {
+   "name": "Light on long direction 3",
+   "kind": "pop-in",
+   "frame": 1913,
+   "alpha_after": 0.395
+  },
+  {
+   "name": "Light on long direction 3",
+   "kind": "pop-out",
+   "frame": 1927,
+   "alpha_before": 0.395
+  },
+  {
+   "name": "Light on long direction 4",
+   "kind": "pop-in",
+   "frame": 1913,
+   "alpha_after": 0.566
+  },
+  {
+   "name": "Light on long direction 5",
+   "kind": "pop-out",
+   "frame": 1926,
+   "alpha_before": 0.704
+  },
+  {
+   "name": "Light on long direction 6",
+   "kind": "pop-in",
+   "frame": 1912,
+   "alpha_after": 0.761
+  },
+  {
+   "name": "Light on long direction 6",
+   "kind": "pop-out",
+   "frame": 1926,
+   "alpha_before": 0.78
+  },
+  {
+   "name": "Light on long direction 7",
+   "kind": "pop-out",
+   "frame": 1925,
+   "alpha_before": 0.78
+  },
+  {
+   "name": "Light on long direction 8",
+   "kind": "pop-in",
+   "frame": 1911,
+   "alpha_after": 0.606
+  },
+  {
+   "name": "Light on long direction 8",
+   "kind": "pop-out",
+   "frame": 1925,
+   "alpha_before": 0.704
+  },
+  {
+   "name": "Light on long direction 9",
+   "kind": "pop-in",
+   "frame": 1910,
+   "alpha_after": 0.388
+  },
+  {
+   "name": "Light on long direction 9",
+   "kind": "pop-out",
+   "frame": 1924,
+   "alpha_before": 0.566
+  },
+  {
+   "name": "Light on short step 4",
+   "kind": "pop-in",
+   "frame": 1885,
+   "alpha_after": 0.502
+  },
+  {
+   "name": "Light on short step 6",
+   "kind": "pop-in",
+   "frame": 1884,
+   "alpha_after": 0.691
+  },
+  {
+   "name": "Light on short step 6",
+   "kind": "pop-out",
+   "frame": 1901,
+   "alpha_before": 0.691
+  },
+  {
+   "name": "Light on short step 7",
+   "kind": "pop-in",
+   "frame": 1883,
+   "alpha_after": 0.662
+  },
+  {
+   "name": "Light on short step 7",
+   "kind": "pop-out",
+   "frame": 1900,
+   "alpha_before": 0.691
+  },
+  {
+   "name": "Light on short step 8",
+   "kind": "pop-out",
+   "frame": 1900,
+   "alpha_before": 0.624
+  },
+  {
+   "name": "Light on short step 9",
+   "kind": "pop-out",
+   "frame": 1899,
+   "alpha_before": 0.502
+  },
+  {
+   "name": "Mean \u2022 shaft edge",
+   "kind": "pop-out",
+   "frame": 1357,
+   "alpha_before": 1.0
+  },
+  {
+   "name": "Mean \u2022 tip edge",
+   "kind": "pop-out",
+   "frame": 1357,
+   "alpha_before": 1.0
+  },
+  {
+   "name": "Outside hull",
+   "kind": "pop-in",
+   "frame": 1738,
+   "alpha_after": 1.0
+  },
+  {
+   "name": "Outside hull",
+   "kind": "pop-out",
+   "frame": 2098,
+   "alpha_before": 1.0
+  }
+ ],
+ "label_entrances": [
+  {
+   "name": "Boatness",
+   "text": "boatness",
+   "first": 1443,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Common origin",
+   "text": "common origin",
+   "first": 1820,
+   "entrance": "grow",
+   "exit": "fade"
+  },
+  {
+   "name": "Destination",
+   "text": "houseboat",
+   "first": 1363,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Drum 1 engraved 00 size",
+   "text": "SIZE",
+   "first": 93,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Drum 1 engraved 01 mass",
+   "text": "MASS",
+   "first": 671,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Drum 1 engraved 02 width",
+   "text": "WIDTH",
+   "first": 697,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Drum 1 engraved 03 length",
+   "text": "LENGTH",
+   "first": 707,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Drum 1 engraved 04 crew",
+   "text": "CREW",
+   "first": 715,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Drum 1 engraved 05 draft",
+   "text": "DRAFT",
+   "first": 722,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Drum 1 engraved 06 range",
+   "text": "RANGE",
+   "first": 730,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Drum 1 engraved 07 price",
+   "text": "PRICE",
+   "first": 739,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Drum 2 engraved 00 age",
+   "text": "AGE",
+   "first": 112,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Drum 2 engraved 01 range",
+   "text": "RANGE",
+   "first": 671,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Drum 2 engraved 02 fuel",
+   "text": "FUEL",
+   "first": 705,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Drum 2 engraved 03 depth",
+   "text": "DEPTH",
+   "first": 719,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Drum 2 engraved 04 crew",
+   "text": "CREW",
+   "first": 729,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Drum 2 engraved 05 width",
+   "text": "WIDTH",
+   "first": 738,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Drum 2 engraved 06 draft",
+   "text": "DRAFT",
+   "first": 746,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Drum 2 engraved 07 weight",
+   "text": "WEIGHT",
+   "first": 754,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Drum 2 engraved 08 length",
+   "text": "LENGTH",
+   "first": 762,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Drum 2 engraved 09 volume",
+   "text": "VOLUME",
+   "first": 772,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Drum 2 engraved 10 capacity",
+   "text": "CAPACITY",
+   "first": 785,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Drum 3 engraved 00 speed",
+   "text": "SPEED",
+   "first": 132,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Drum 3 engraved 01 crew",
+   "text": "CREW",
+   "first": 671,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Drum 3 engraved 02 length",
+   "text": "LENGTH",
+   "first": 710,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Drum 3 engraved 03 mass",
+   "text": "MASS",
+   "first": 727,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Drum 3 engraved 04 range",
+   "text": "RANGE",
+   "first": 739,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Drum 3 engraved 05 power",
+   "text": "POWER",
+   "first": 749,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Drum 3 engraved 06 draft",
+   "text": "DRAFT",
+   "first": 758,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Drum 3 engraved 07 fuel",
+   "text": "FUEL",
+   "first": 767,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Drum 3 engraved 08 depth",
+   "text": "DEPTH",
+   "first": 775,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Drum 3 engraved 09 width",
+   "text": "WIDTH",
+   "first": 783,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Drum 3 engraved 10 crew",
+   "text": "CREW",
+   "first": 792,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Drum 3 engraved 11 range",
+   "text": "RANGE",
+   "first": 802,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Drum 3 engraved 12 power",
+   "text": "POWER",
+   "first": 813,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Drum 3 engraved 13 time aboard",
+   "text": "TIME ABOARD",
+   "first": 829,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Follow cutter",
+   "text": "cutter",
+   "first": 636,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "Follow houseboat",
+   "text": "houseboat",
+   "first": 636,
+   "entrance": "fade",
+   "exit": "fade"
+  },
+  {
+   "name": "House",
+   "text": "house",
+   "first": 1919,
+   "entrance": "grow",
+   "exit": "fade"
+  },
+  {
+   "name": "ID cutter",
+   "text": "cutter",
+   "first": 73,
+   "entrance": "grow",
+   "exit": "fade"
+  },
+  {
+   "name": "ID houseboat",
+   "text": "houseboat",
+   "first": 54,
+   "entrance": "grow",
+   "exit": "fade"
+  },
+  {
+   "name": "Role cutter",
+   "text": "patrol",
+   "first": 270,
+   "entrance": "grow",
+   "exit": "fade"
+  },
+  {
+   "name": "Role houseboat",
+   "text": "a home",
+   "first": 225,
+   "entrance": "grow",
+   "exit": "fade"
+  },
+  {
+   "name": "Use 0",
+   "text": "transport",
+   "first": 1079,
+   "entrance": "grow",
+   "exit": "fade"
+  },
+  {
+   "name": "Use 1",
+   "text": "sport",
+   "first": 1141,
+   "entrance": "grow",
+   "exit": "fade"
+  },
+  {
+   "name": "Use 2",
+   "text": "patrol",
+   "first": 1162,
+   "entrance": "grow",
+   "exit": "fade"
+  },
+  {
+   "name": "Use 3",
+   "text": "staying aboard",
+   "first": 1297,
+   "entrance": "grow",
+   "exit": "fade"
+  },
+  {
+   "name": "Voyage",
+   "text": "cruise ship",
+   "first": 1207,
+   "entrance": "fade",
+   "exit": "fade"
+  }
+ ],
+ "label_entrance_counts": {
+  "fade": 38,
+  "grow": 10
+ },
+ "story_order": [
+  {
+   "element": "House 03 \u2022 shaft",
+   "word": "house.",
+   "word_frame": 1927,
+   "alpha10": 1777,
+   "alpha50": 2145,
+   "early_s": 5.0,
+   "flag": true
+  },
+  {
+   "element": "Home pin 03",
+   "word": "house.",
+   "word_frame": 1927,
+   "alpha10": 1771,
+   "alpha50": 2112,
+   "early_s": 5.2,
+   "flag": true
+  },
+  {
+   "element": "House mean point",
+   "word": "house.",
+   "word_frame": 1927,
+   "alpha10": 1762,
+   "alpha50": 1786,
+   "early_s": 5.5,
+   "flag": true
+  },
+  {
+   "element": "House",
+   "word": "house.",
+   "word_frame": 1927,
+   "alpha10": 1919,
+   "alpha50": 1919,
+   "early_s": 0.27,
+   "flag": false
+  },
+  {
+   "element": "Home 03 | line",
+   "word": "cluster.",
+   "word_frame": 2188,
+   "alpha10": 2152,
+   "alpha50": 2166,
+   "early_s": 1.2,
+   "flag": true
+  },
+  {
+   "element": "Common origin",
+   "word": "origin.",
+   "word_frame": 1711,
+   "alpha10": 1820,
+   "alpha50": 1820,
+   "early_s": -3.63,
+   "flag": false
+  },
+  {
+   "element": "Boatness",
+   "word": "boatness",
+   "word_frame": 1505,
+   "alpha10": 1447,
+   "alpha50": 1455,
+   "early_s": 1.93,
+   "flag": true
+  },
+  {
+   "element": "Destination",
+   "word": "houseboat.",
+   "word_frame": 1358,
+   "alpha10": 1364,
+   "alpha50": 1367,
+   "early_s": -0.2,
+   "flag": false
+  },
+  {
+   "element": "Voyage",
+   "word": "cruise",
+   "word_frame": 1221,
+   "alpha10": 1211,
+   "alpha50": 1218,
+   "early_s": 0.33,
+   "flag": false
+  },
+  {
+   "element": "Use 0",
+   "word": "goods,",
+   "word_frame": 1083,
+   "alpha10": 1079,
+   "alpha50": 1079,
+   "early_s": 0.13,
+   "flag": false
+  },
+  {
+   "element": "Use 1",
+   "word": "sport",
+   "word_frame": 1148,
+   "alpha10": 1141,
+   "alpha50": 1141,
+   "early_s": 0.23,
+   "flag": false
+  },
+  {
+   "element": "Use 2",
+   "word": "patrol.",
+   "word_frame": 1168,
+   "alpha10": 1162,
+   "alpha50": 1162,
+   "early_s": 0.2,
+   "flag": false
+  },
+  {
+   "element": "Use 3",
+   "word": "aboard.",
+   "word_frame": 1304,
+   "alpha10": 1297,
+   "alpha50": 1297,
+   "early_s": 0.23,
+   "flag": false
+  },
+  {
+   "element": "Role houseboat",
+   "word": "home,",
+   "word_frame": 233,
+   "alpha10": 225,
+   "alpha50": 225,
+   "early_s": 0.27,
+   "flag": false
+  },
+  {
+   "element": "Role cutter",
+   "word": "patrol.",
+   "word_frame": 277,
+   "alpha10": 270,
+   "alpha50": 270,
+   "early_s": 0.23,
+   "flag": false
+  },
+  {
+   "element": "ID cutter",
+   "word": "cutter",
+   "word_frame": 81,
+   "alpha10": 73,
+   "alpha50": 73,
+   "early_s": 0.27,
+   "flag": false
+  },
+  {
+   "element": "Step \u2022 original \u2022 shaft",
+   "word": "step",
+   "word_frame": 1479,
+   "alpha10": 1477,
+   "alpha50": 1479,
+   "early_s": 0.07,
+   "flag": false
+  },
+  {
+   "element": "Axis 0 0",
+   "word": "axes?",
+   "word_frame": 363,
+   "alpha10": 329,
+   "alpha50": 530,
+   "early_s": 1.13,
+   "flag": true
+  },
+  {
+   "element": "Average glint",
+   "word": "average.",
+   "word_frame": 2290,
+   "alpha10": 2262,
+   "alpha50": 2273,
+   "early_s": 0.93,
+   "flag": false
+  }
+ ],
+ "grid": {
+  "alpha_threshold": 0.02,
+  "pieces": 10766,
+  "drawn_spans": [
+   [
+    1,
+    671
+   ],
+   [
+    2220,
+    2346
+   ]
+  ],
+  "max_pieces_drawn": 7528
+ },
+ "construction": {
+  "constraints": 0,
+  "facing_baked": 241,
+  "dense_baked_items": 330,
+  "camera": {
+   "name": "Camera \u2022 continuous",
+   "lens": 35.0,
+   "keys": {
+    "location[0]": 571,
+    "location[1]": 571,
+    "location[2]": 571,
+    "rotation_quaternion[0]": 357,
+    "rotation_quaternion[1]": 357,
+    "rotation_quaternion[2]": 357,
+    "rotation_quaternion[3]": 357,
+    "[\"interior\"][0]": 2329
+   },
+   "interp": {
+    "location[0]": [
+     "CONSTANT",
+     "LINEAR"
+    ],
+    "location[1]": [
+     "CONSTANT",
+     "LINEAR"
+    ],
+    "location[2]": [
+     "CONSTANT",
+     "LINEAR"
+    ],
+    "rotation_quaternion[0]": [
+     "CONSTANT",
+     "LINEAR"
+    ],
+    "rotation_quaternion[1]": [
+     "CONSTANT",
+     "LINEAR"
+    ],
+    "rotation_quaternion[2]": [
+     "CONSTANT",
+     "LINEAR"
+    ],
+    "rotation_quaternion[3]": [
+     "CONSTANT",
+     "LINEAR"
+    ],
+    "[\"interior\"][0]": [
+     "BEZIER"
+    ]
+   },
+   "constraints": [],
+   "parent": null
+  },
+  "libraries": [],
+  "materials": 2
+ }
+}

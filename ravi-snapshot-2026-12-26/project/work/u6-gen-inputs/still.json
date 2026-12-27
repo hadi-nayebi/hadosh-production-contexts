@@ -1,0 +1,110 @@
+[
+ {
+  "cut": [
+   696,
+   726
+  ],
+  "frames": 31,
+  "silence": [
+   674,
+   749
+  ],
+  "after": "three.",
+  "longest_still": 0,
+  "still_start": null,
+  "camera_keys_in_span": false,
+  "loc_rot_curves_in_span": 113,
+  "busy": [
+   "Drum 1 engraved 00 size",
+   "Drum 1 engraved 01 mass",
+   "Drum 1 engraved 02 width",
+   "Drum 1 engraved 03 length",
+   "Drum 1 engraved 04 crew",
+   "Drum 1 engraved 05 draft",
+   "Drum 1 engraved 06 range",
+   "Drum 1 engraved 07 price"
+  ],
+  "verdict": "NO still run of 31 f (longest 0): picture moves; build keeps the motion and lets it run under the next line"
+ },
+ {
+  "cut": [
+   1395,
+   1447
+  ],
+  "frames": 53,
+  "silence": [
+   1373,
+   1470
+  ],
+  "after": "houseboat.",
+  "longest_still": 1,
+  "still_start": 1470,
+  "camera_keys_in_span": true,
+  "loc_rot_curves_in_span": 23,
+  "busy": [
+   "Boatness",
+   "Boatness end",
+   "Boatness end \u2022 core",
+   "Distant",
+   "Head",
+   "Mean \u2022 tip edge",
+   "Nucleus",
+   "Pin"
+  ],
+  "verdict": "NO still run of 53 f (longest 1): picture moves; build keeps the motion and lets it run under the next line"
+ },
+ {
+  "cut": [
+   2062,
+   2064
+  ],
+  "frames": 3,
+  "silence": [
+   2040,
+   2087
+  ],
+  "after": "on.",
+  "longest_still": 16,
+  "still_start": 2040,
+  "camera_keys_in_span": true,
+  "loc_rot_curves_in_span": 40,
+  "busy": [
+   "Boatness",
+   "Boatness end",
+   "Boatness end \u2022 core",
+   "Destination",
+   "Distant",
+   "Head",
+   "Home pin 00",
+   "Home pin 00 \u2022 core"
+  ],
+  "verdict": "cut fits in alpha/scale-still run f2040-2055"
+ },
+ {
+  "cut": [
+   2224,
+   2229
+  ],
+  "frames": 6,
+  "silence": [
+   2202,
+   2252
+  ],
+  "after": "The",
+  "longest_still": 0,
+  "still_start": null,
+  "camera_keys_in_span": true,
+  "loc_rot_curves_in_span": 26,
+  "busy": [
+   "Home pin 00",
+   "Home pin 00 \u2022 core",
+   "Home pin 01",
+   "Home pin 01 \u2022 core",
+   "Home pin 02",
+   "Home pin 02 \u2022 core",
+   "Home pin 03",
+   "Home pin 03 \u2022 core"
+  ],
+  "verdict": "NO still run of 6 f (longest 0): picture moves; build keeps the motion and lets it run under the next line"
+ }
+]

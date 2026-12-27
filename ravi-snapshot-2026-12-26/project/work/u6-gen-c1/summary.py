@@ -1,0 +1,12 @@
+import json, hashlib, os
+os.chdir('/home/hatch/workspace/projects/section-zero-blender')
+proof=json.load(open('work/u6-gen-c1/compare-proof.json'))
+print('compare verdict',proof['verdict'],'fails',len(proof['failures']),'kinds',proof['failure_kinds'])
+print('camera worst',proof['camera_worst_err'],'gen_keys',proof['gen_keys'],'ref_keys',proof['ref_keys'])
+print('blend sha256',hashlib.sha256(open('unit6-build/gen/u6-gen-c1.blend','rb').read()).hexdigest())
+print('mp4 bytes',os.path.getsize('/home/hatch/workspace/your_files/unit6-c1/Unit-06-C1-draft.mp4'))
+print('draft frames',len([f for f in os.listdir('draft/u6/c01') if f.startswith('f_')]))
+print('build_s 93 dump_s 39 draft_render_s 448 still_s 13 assemble_s 7 compare_s 3')
+print('lock_wait_build_min 76 draft_lock_wait_min 14')
+print('asis_skips 3 camera_bad_frames 9 in_c1 0 hide_bad 5 arrows_problems 24')
+print('story drawn_keys 199 busiest 359')

@@ -1,0 +1,111 @@
+{
+ "gen_length": 2323,
+ "chunks": [
+  {
+   "id": "U6-C1",
+   "v5g": [
+    1,
+    674
+   ],
+   "gen": [
+    1,
+    702
+   ],
+   "seconds": 23.4,
+   "starts_in_silence": true,
+   "beats": [
+    "B057",
+    "B058",
+    "B059",
+    "B059.1"
+   ],
+   "cuts_inside": [],
+   "inserts_inside": [
+    53,
+    296,
+    502
+   ]
+  },
+  {
+   "id": "U6-C2",
+   "v5g": [
+    675,
+    1322
+   ],
+   "gen": [
+    703,
+    1319
+   ],
+   "seconds": 20.57,
+   "starts_in_silence": true,
+   "beats": [
+    "B060",
+    "B061"
+   ],
+   "cuts_inside": [
+    [
+     696,
+     726
+    ]
+   ],
+   "inserts_inside": []
+  },
+  {
+   "id": "U6-C3",
+   "v5g": [
+    1323,
+    1870
+   ],
+   "gen": [
+    1320,
+    1835
+   ],
+   "seconds": 17.2,
+   "starts_in_silence": true,
+   "beats": [
+    "B062",
+    "B063"
+   ],
+   "cuts_inside": [
+    [
+     1395,
+     1447
+    ]
+   ],
+   "inserts_inside": [
+    1533
+   ]
+  },
+  {
+   "id": "U6-C4",
+   "v5g": [
+    1871,
+    2346
+   ],
+   "gen": [
+    1836,
+    2323
+   ],
+   "seconds": 16.27,
+   "starts_in_silence": true,
+   "beats": [
+    "B064",
+    "B065"
+   ],
+   "cuts_inside": [
+    [
+     2062,
+     2064
+    ],
+    [
+     2224,
+     2229
+    ]
+   ],
+   "inserts_inside": [
+    2192
+   ]
+  }
+ ],
+ "unit7_start_pose": "GEN frame 2323"
+}

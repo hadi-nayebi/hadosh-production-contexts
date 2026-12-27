@@ -1,0 +1,24 @@
+CARRIED B11 -> MF8 drums placed in world space, clear of balls, one empty per drum
+CARRIED FA-J11 -> MF1 one world FILM_FRAME, no camera-derived frame
+CARRIED FA-J13 -> MF2 grid windows follow the subject; house grid removed
+CARRIED FA-J14 -> MF12 subject-frame/world-ratio sizes by driver or sparse keys
+CARRIED FA-J24 -> MF8 drum cards clear balls by >=8px
+CARRIED FA-J25 -> MF9 camera off arrow axis >=25deg
+CARRIED FA-J26 -> MF12 min on-screen line width >=1.5px
+CARRIED RD-J4J12 -> MF11 shafts parented to Hub empties, Stretch To head, sparse visibility keys
+CARRIED RD-J11 -> MF1 one static FILM_FRAME parent empty instead of re-keying every object
+CARRIED RD-J26 -> MF12 line width by driver radius=max(base,k*Distance(camera,obj)) or shared GN group
+CARRIED RD-ENC -> MF16 one encode route for draft/final/splice
+CARRIED RD-U6-CAM -> MF9 camera Track To target empty + pivot empty, sparse keys
+CARRIED RD-U6-FACING -> MF10 camera-facing by Damped Track/Track To, rotation only, world-fixed
+CARRIED RD-U6-LABELS -> MF5 labels as kit text objects, world-placed, facing by constraint
+CARRIED RD-U6-TIME -> MF7 retime by keyframe remap on sparse keys, no linear-warp re-bake
+CARRIED DASH-IN-U6 -> MF13 dashed axes as GN dashes, screen-constant
+CARRIED RD-B11 -> MF8 speed drums grouped under one empty per drum, sparse keys
+CARRIED RD-SUBJREF -> MF12 subject-frame sizes by Distance driver or sparse scale keys
+CARRIED ALPHA0-HIDE -> MF14 hide alpha-0 whole-span objects; no black stacked-alpha shafts
+CARRIED REDO-B13 -> MF11 arrow world sizes as constant per-class factor on sparse scale keys
+DROPPED RD-A07B10 -> leader/trace rods are removed outright (MF4, Hadi leader rule); no rod remains to Stretch To
+CENSUS superseded 21 carried 20 dropped 1 unjudged 0
+MUSIC start_sample 8257864 end_at_2346 250.239 recording 262.032 gen_frames 2323 gen_delta_frames -23 end_after 249.472 headroom 12.560
+CENSUS OK

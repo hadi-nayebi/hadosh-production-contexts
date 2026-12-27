@@ -1,0 +1,25 @@
+MAP A Cut16 -> v5g edits [[365, 17], [1613, -11]]
+MAP B v5g -> GEN cuts (proposed must-fix):
+   remove f696-726 (31 f) in silence f674-749 after 'three.' before 'price,': 2.53s -> 1.50s
+   remove f1395-1447 (53 f) in silence f1373-1470 after 'houseboat.' before 'little': 3.27s -> 1.50s
+   remove f2062-2064 (3 f) in silence f2040-2087 after 'on.' before 'we': 1.60s -> 1.50s
+   remove f2224-2229 (6 f) in silence f2202-2252 after 'The' before 'we': 1.70s -> 1.50s
+   insert 9 f after f53 in silence f48-59 after 'limit.' before 'The': 0.40s -> 0.70s (floor 0.70s)
+   insert 9 f after f296 in silence f291-302 after 'patrol.' before 'Where': 0.40s -> 0.70s (floor 0.70s)
+   insert 10 f after f502 in silence f497-507 after 'properties.' before 'We': 0.37s -> 0.70s (floor 0.70s)
+   insert 21 f after f1533 in silence f1534-1533 after 'apart.' before 'Where': 0.00s -> 0.70s (floor 0.70s)
+   insert 21 f after f2192 in silence f2193-2192 after 'cluster.' before 'The': 0.00s -> 0.70s (floor 0.70s)
+GEN length 2323 frames = 77.43 s (cuts -93, inserts +70)
+PROOF PASS A Cut16 F366 -> v5g 383
+PROOF PASS A Cut16 F1614 removed
+PROOF PASS A Cut16 F1625 -> v5g 1631
+PROOF PASS A Cut16 F2340 -> v5g 2346
+PROOF PASS B every cut inside its silence
+PROOF PASS B word onsets keep order
+PROOF PASS B last frame -> GEN length
+PROOF PASS B each gap now within its ceiling
+PROOF PASS B each under-floor gap now at its floor
+PROOF PASS B inserts are voice-only (inside silence or at a zero-pause boundary)
+ROWS 419 inventory rows 44 verbatim copy wrong on 412 of 419 (inventory rows wrong: 43 of 44)
+CANNOT PLACE rows 57
+MAP OK

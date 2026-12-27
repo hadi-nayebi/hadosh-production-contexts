@@ -1,0 +1,12 @@
+PASS inventory accepts a good minimal dump                rc=0 INVENTORY OK items=1 drawn=1 families=1
+PASS inventory refuses another blend                      rc=2 REFUSE: dump source is not the v5g-baked reference: '/x/Direction-06-Ravi-v5b-baked.blend'
+PASS inventory refuses wrong frame range                  rc=2 REFUSE: frame range [1, 2340] != 1-2346
+PASS inventory refuses a dump without full alpha keys     rc=2 REFUSE: alpha/scale keys missing for Shaft | canoe (dump without FULL)
+PASS inventory refuses an object-count mismatch           rc=2 REFUSE: object count mismatch
+PASS map refuses pauses that do not sum to 2346           rc=2 REFUSE: Cut16 2340 + edits 7 != v5g 2346
+PASS map refuses a malformed pause list                   rc=2 REFUSE: pauses.json shape
+PASS map refuses a cut longer than its silence            rc=2 REFUSE: bad cut {'silent_frames': [674, 749], 'seconds': 2.53, 'after': 'three.', 'before': 'price,', 'kind': 'sentence'
+PASS map refuses an insert that does not reach the floor  rc=2 REFUSE: bad insert {'silent_frames': [48, 59], 'seconds': 0.4, 'after': 'limit.', 'before': 'The', 'kind': 'sentence', '
+PASS findings refuses a voice track of the wrong length   rc=2 REFUSE: voice length 300.00 f != 2346
+PASS findings refuses an inventory from another reference rc=2 REFUSE: inventory not from the reference
+PROBE 11/11

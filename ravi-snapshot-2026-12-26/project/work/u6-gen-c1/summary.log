@@ -1,0 +1,9 @@
+compare verdict FAIL fails 173 kinds {'colour': 58, 'drawn-in-gen-not-in-ref': 5, 'drawn-in-ref-not-in-gen': 16, 'matrix': 40, 'presence-mismatch': 54}
+camera worst 6.129398049115053e-07 gen_keys 562 ref_keys 617
+blend sha256 1dffa74e290d9bf9bc4f8539c8a66c2eeddce21d08a0eba83701577b793abcb8
+mp4 bytes 1342472
+draft frames 234
+build_s 93 dump_s 39 draft_render_s 448 still_s 13 assemble_s 7 compare_s 3
+lock_wait_build_min 76 draft_lock_wait_min 14
+asis_skips 3 camera_bad_frames 9 in_c1 0 hide_bad 5 arrows_problems 24
+story drawn_keys 199 busiest 359

@@ -1,0 +1,6 @@
+census FONT 42 engraved 31 label 11
+engraved rot_change_deg min 10.4483 label max 0.0
+engraved rotation channels 124 keys 1011
+worst drawn-frame rotation error deg 0.005991 at ('Drum 2 engraved 04 crew', 734)
+FAIL facing list != census labels: ['Follow cutter', 'Follow houseboat', 'ID cutter', 'ID houseboat', 'Role cutter', 'Role houseboat', 'Use 0', 'Use 1', 'Use 2', 'Use 3'] vs ['Follow cutter', 'Follow houseboat', 'ID cutter', 'ID houseboat', 'Role cutter', 'Role houseboat', 'Use 0', 'Use 1', 'Use 2', 'Use 3', 'Voyage']
+RESULT FAIL

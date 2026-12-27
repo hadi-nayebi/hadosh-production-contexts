@@ -1,0 +1,9 @@
+CUT f696-726 (31 f) silence f674-749 after 'three.': longest alpha/scale-still run 0 f; camera changing in span: False; items with loc/rot keys spanning it: 113 -> NO still run of 31 f (longest 0): picture moves; build keeps the motion and lets it run under the next line
+   moving alpha/scale items: ['Drum 1 engraved 00 size', 'Drum 1 engraved 01 mass', 'Drum 1 engraved 02 width', 'Drum 1 engraved 03 length', 'Drum 1 engraved 04 crew', 'Drum 1 engraved 05 draft', 'Drum 1 engraved 06 range', 'Drum 1 engraved 07 price']
+CUT f1395-1447 (53 f) silence f1373-1470 after 'houseboat.': longest alpha/scale-still run 1 f from f1470; camera changing in span: True; items with loc/rot keys spanning it: 23 -> NO still run of 53 f (longest 1): picture moves; build keeps the motion and lets it run under the next line
+   moving alpha/scale items: ['Boatness', 'Boatness end', 'Boatness end • core', 'Distant', 'Head', 'Mean • tip edge', 'Nucleus', 'Pin']
+CUT f2062-2064 (3 f) silence f2040-2087 after 'on.': longest alpha/scale-still run 16 f from f2040; camera changing in span: True; items with loc/rot keys spanning it: 40 -> cut fits in alpha/scale-still run f2040-2055
+   moving alpha/scale items: ['Boatness', 'Boatness end', 'Boatness end • core', 'Destination', 'Distant', 'Head', 'Home pin 00', 'Home pin 00 • core']
+CUT f2224-2229 (6 f) silence f2202-2252 after 'The': longest alpha/scale-still run 0 f; camera changing in span: True; items with loc/rot keys spanning it: 26 -> NO still run of 6 f (longest 0): picture moves; build keeps the motion and lets it run under the next line
+   moving alpha/scale items: ['Home pin 00', 'Home pin 00 • core', 'Home pin 01', 'Home pin 01 • core', 'Home pin 02', 'Home pin 02 • core', 'Home pin 03', 'Home pin 03 • core']
+STILL OK cuts 4

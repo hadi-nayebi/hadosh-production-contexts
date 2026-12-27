@@ -1,0 +1,135 @@
+VOICE GAPS (silence <-50 dBFS, >=9 f, plus every sentence/question boundary):
+  f  48-  59 0.40s after limit.       before The      sentence      floor 0.70 ceiling 1.50 UNDER -> insert 9 f
+  f 161- 188 0.93s after speed.       before was      sentence      floor 0.70 ceiling 1.50 ok
+  f 244- 252 0.30s after home,        before the      mid-sentence  floor n/a ceiling 1.50 ok
+  f 291- 302 0.40s after patrol.      before Where    sentence      floor 0.70 ceiling 1.50 UNDER -> insert 9 f
+  f 385- 432 1.60s after axes?        before could    question      floor 1.45 ceiling 1.65 ok
+  f 497- 507 0.37s after properties.  before We       sentence      floor 0.70 ceiling 1.50 UNDER -> insert 10 f
+  f 591- 633 1.43s after once.        before So       sentence      floor 0.70 ceiling 1.50 ok
+  f 674- 749 2.53s after three.       before price,   sentence      floor 0.70 ceiling 1.50 OVER -> cut 31 f
+  f 770- 791 0.73s after price,       before much     mid-sentence  floor n/a ceiling 1.50 ok
+  f 824- 847 0.80s after carry,       before and      mid-sentence  floor n/a ceiling 1.50 ok
+  f 892- 925 1.13s after board.       before Together sentence      floor 0.70 ceiling 1.50 ok
+  f1024-1064 1.37s after directions.  before boats    sentence      floor 0.70 ceiling 1.50 ok
+  f1099-1126 0.93s after goods,       before are      mid-sentence  floor n/a ceiling 1.50 ok
+  f1186-1218 1.10s after patrol.      before A        sentence      floor 0.70 ceiling 1.50 ok
+  f1316-1350 1.17s after aboard.      before Look     sentence      floor 0.70 ceiling 1.50 ok
+  f1373-1470 3.27s after houseboat.   before little   sentence      floor 0.70 ceiling 1.50 OVER -> cut 53 f
+  f1534-1533 0.00s after apart.       before Where    sentence      floor 0.70 ceiling 1.50 UNDER -> insert 21 f
+  f1537-1548 0.40s after Where        before does     mid-sentence  floor n/a ceiling 1.50 ok
+  f1592-1638 1.57s after from?        before take     question      floor 1.45 ceiling 1.65 ok
+  f1731-1766 1.20s after origin.      before the      sentence      floor 0.70 ceiling 1.50 ok
+  f1842-1878 1.23s after way.         before That     sentence      floor 0.70 ceiling 1.50 ok
+  f1941-1967 0.90s after house.       before is       sentence      floor 0.70 ceiling 1.50 ok
+  f2040-2087 1.60s after on.          before we       sentence      floor 0.70 ceiling 1.50 OVER -> cut 3 f
+  f2123-2150 0.93s after closer,      before house    mid-sentence  floor n/a ceiling 1.50 ok
+  f2193-2192 0.00s after cluster.     before The      sentence      floor 0.70 ceiling 1.50 UNDER -> insert 21 f
+  f2202-2252 1.70s after The          before we       mid-sentence  floor n/a ceiling 1.50 OVER -> cut 6 f
+GAPS OVER CEILING 4 total cut 93
+GAPS UNDER FLOOR 5 total insert 70
+LEADERS:
+   {"name": "ID houseboat \u2022 leader", "first": 54, "last": 451, "word_labels_min": 1, "word_labels_max": 4, "boat_shapes": ["cutter", "houseboat"], "verdict": "REMOVE: few labels (<=4) -> label sits at its target instead"}
+   {"name": "ID cutter \u2022 leader", "first": 73, "last": 451, "word_labels_min": 2, "word_labels_max": 4, "boat_shapes": ["cutter", "houseboat"], "verdict": "REMOVE: few labels (<=4) -> label sits at its target instead"}
+   {"name": "Trace houseboat", "first": 636, "last": 1371, "word_labels_min": 1, "word_labels_max": 7, "boat_shapes": ["carrack", "cutter", "houseboat", "kayak", "liner"], "verdict": "REMOVE: few labels (<=7) -> label sits at its target instead"}
+   {"name": "Trace cutter", "first": 636, "last": 1360, "word_labels_min": 2, "word_labels_max": 7, "boat_shapes": ["carrack", "cutter", "houseboat", "kayak", "liner"], "verdict": "REMOVE: few labels (<=7) -> label sits at its target instead"}
+   {"name": "Voyage pointer", "first": 1207, "last": 1356, "word_labels_min": 3, "word_labels_max": 7, "boat_shapes": ["carrack", "cutter", "houseboat", "kayak", "liner"], "verdict": "REMOVE: few labels (<=7) -> label sits at its target instead"}
+   {"name": "To mean", "first": 1443, "last": 2121, "word_labels_min": 1, "word_labels_max": 3, "boat_shapes": ["houseboat"], "verdict": "REMOVE: few labels (<=3) -> label sits at its target instead"}
+   {"name": "Houseboat tip", "first": 1363, "last": 2096, "word_labels_min": 1, "word_labels_max": 3, "boat_shapes": ["houseboat"], "verdict": "REMOVE: few labels (<=3) -> label sits at its target instead"}
+   {"name": "Outside hull", "first": 1738, "last": 2097, "word_labels_min": 2, "word_labels_max": 3, "boat_shapes": ["houseboat"], "verdict": "REMOVE: few labels (<=3) -> label sits at its target instead"}
+   {"name": "Long label", "first": 1920, "last": 2113, "word_labels_min": 2, "word_labels_max": 3, "boat_shapes": ["houseboat"], "verdict": "REMOVE: few labels (<=3) -> label sits at its target instead"}
+POPS (visible, one-frame): 23
+   {"name": "Light on long direction 10", "kind": "pop-out", "frame": 1924, "alpha_before": 0.395}
+   {"name": "Light on long direction 3", "kind": "pop-in", "frame": 1913, "alpha_after": 0.395}
+   {"name": "Light on long direction 3", "kind": "pop-out", "frame": 1927, "alpha_before": 0.395}
+   {"name": "Light on long direction 4", "kind": "pop-in", "frame": 1913, "alpha_after": 0.566}
+   {"name": "Light on long direction 5", "kind": "pop-out", "frame": 1926, "alpha_before": 0.704}
+   {"name": "Light on long direction 6", "kind": "pop-in", "frame": 1912, "alpha_after": 0.761}
+   {"name": "Light on long direction 6", "kind": "pop-out", "frame": 1926, "alpha_before": 0.78}
+   {"name": "Light on long direction 7", "kind": "pop-out", "frame": 1925, "alpha_before": 0.78}
+   {"name": "Light on long direction 8", "kind": "pop-in", "frame": 1911, "alpha_after": 0.606}
+   {"name": "Light on long direction 8", "kind": "pop-out", "frame": 1925, "alpha_before": 0.704}
+   {"name": "Light on long direction 9", "kind": "pop-in", "frame": 1910, "alpha_after": 0.388}
+   {"name": "Light on long direction 9", "kind": "pop-out", "frame": 1924, "alpha_before": 0.566}
+   {"name": "Light on short step 4", "kind": "pop-in", "frame": 1885, "alpha_after": 0.502}
+   {"name": "Light on short step 6", "kind": "pop-in", "frame": 1884, "alpha_after": 0.691}
+   {"name": "Light on short step 6", "kind": "pop-out", "frame": 1901, "alpha_before": 0.691}
+   {"name": "Light on short step 7", "kind": "pop-in", "frame": 1883, "alpha_after": 0.662}
+   {"name": "Light on short step 7", "kind": "pop-out", "frame": 1900, "alpha_before": 0.691}
+   {"name": "Light on short step 8", "kind": "pop-out", "frame": 1900, "alpha_before": 0.624}
+   {"name": "Light on short step 9", "kind": "pop-out", "frame": 1899, "alpha_before": 0.502}
+   {"name": "Mean \u2022 shaft edge", "kind": "pop-out", "frame": 1357, "alpha_before": 1.0}
+   {"name": "Mean \u2022 tip edge", "kind": "pop-out", "frame": 1357, "alpha_before": 1.0}
+   {"name": "Outside hull", "kind": "pop-in", "frame": 1738, "alpha_after": 1.0}
+   {"name": "Outside hull", "kind": "pop-out", "frame": 2098, "alpha_before": 1.0}
+LABEL ENTRANCES {'fade': 38, 'grow': 10}
+   Boatness               boatness         f1443  fade       exit fade
+   Common origin          common origin    f1820  grow       exit fade
+   Destination            houseboat        f1363  fade       exit fade
+   Drum 1 engraved 00 size SIZE             f93    fade       exit fade
+   Drum 1 engraved 01 mass MASS             f671   fade       exit fade
+   Drum 1 engraved 02 width WIDTH            f697   fade       exit fade
+   Drum 1 engraved 03 length LENGTH           f707   fade       exit fade
+   Drum 1 engraved 04 crew CREW             f715   fade       exit fade
+   Drum 1 engraved 05 draft DRAFT            f722   fade       exit fade
+   Drum 1 engraved 06 range RANGE            f730   fade       exit fade
+   Drum 1 engraved 07 price PRICE            f739   fade       exit fade
+   Drum 2 engraved 00 age AGE              f112   fade       exit fade
+   Drum 2 engraved 01 range RANGE            f671   fade       exit fade
+   Drum 2 engraved 02 fuel FUEL             f705   fade       exit fade
+   Drum 2 engraved 03 depth DEPTH            f719   fade       exit fade
+   Drum 2 engraved 04 crew CREW             f729   fade       exit fade
+   Drum 2 engraved 05 width WIDTH            f738   fade       exit fade
+   Drum 2 engraved 06 draft DRAFT            f746   fade       exit fade
+   Drum 2 engraved 07 weight WEIGHT           f754   fade       exit fade
+   Drum 2 engraved 08 length LENGTH           f762   fade       exit fade
+   Drum 2 engraved 09 volume VOLUME           f772   fade       exit fade
+   Drum 2 engraved 10 capacity CAPACITY         f785   fade       exit fade
+   Drum 3 engraved 00 speed SPEED            f132   fade       exit fade
+   Drum 3 engraved 01 crew CREW             f671   fade       exit fade
+   Drum 3 engraved 02 length LENGTH           f710   fade       exit fade
+   Drum 3 engraved 03 mass MASS             f727   fade       exit fade
+   Drum 3 engraved 04 range RANGE            f739   fade       exit fade
+   Drum 3 engraved 05 power POWER            f749   fade       exit fade
+   Drum 3 engraved 06 draft DRAFT            f758   fade       exit fade
+   Drum 3 engraved 07 fuel FUEL             f767   fade       exit fade
+   Drum 3 engraved 08 depth DEPTH            f775   fade       exit fade
+   Drum 3 engraved 09 width WIDTH            f783   fade       exit fade
+   Drum 3 engraved 10 crew CREW             f792   fade       exit fade
+   Drum 3 engraved 11 range RANGE            f802   fade       exit fade
+   Drum 3 engraved 12 power POWER            f813   fade       exit fade
+   Drum 3 engraved 13 time aboard TIME ABOARD      f829   fade       exit fade
+   Follow cutter          cutter           f636   fade       exit fade
+   Follow houseboat       houseboat        f636   fade       exit fade
+   House                  house            f1919  grow       exit fade
+   ID cutter              cutter           f73    grow       exit fade
+   ID houseboat           houseboat        f54    grow       exit fade
+   Role cutter            patrol           f270   grow       exit fade
+   Role houseboat         a home           f225   grow       exit fade
+   Use 0                  transport        f1079  grow       exit fade
+   Use 1                  sport            f1141  grow       exit fade
+   Use 2                  patrol           f1162  grow       exit fade
+   Use 3                  staying aboard   f1297  grow       exit fade
+   Voyage                 cruise ship      f1207  fade       exit fade
+STORY ORDER (alpha 10%/50% vs introducing word):
+   House 03 • shaft         word house.      f1927  a10 f1777  a50 f2145  early 5.0s FLAG
+   Home pin 03              word house.      f1927  a10 f1771  a50 f2112  early 5.2s FLAG
+   House mean point         word house.      f1927  a10 f1762  a50 f1786  early 5.5s FLAG
+   House                    word house.      f1927  a10 f1919  a50 f1919  early 0.27s 
+   Home 03 | line           word cluster.    f2188  a10 f2152  a50 f2166  early 1.2s FLAG
+   Common origin            word origin.     f1711  a10 f1820  a50 f1820  early -3.63s 
+   Boatness                 word boatness    f1505  a10 f1447  a50 f1455  early 1.93s FLAG
+   Destination              word houseboat.  f1358  a10 f1364  a50 f1367  early -0.2s 
+   Voyage                   word cruise      f1221  a10 f1211  a50 f1218  early 0.33s 
+   Use 0                    word goods,      f1083  a10 f1079  a50 f1079  early 0.13s 
+   Use 1                    word sport       f1148  a10 f1141  a50 f1141  early 0.23s 
+   Use 2                    word patrol.     f1168  a10 f1162  a50 f1162  early 0.2s 
+   Use 3                    word aboard.     f1304  a10 f1297  a50 f1297  early 0.23s 
+   Role houseboat           word home,       f233   a10 f225   a50 f225   early 0.27s 
+   Role cutter              word patrol.     f277   a10 f270   a50 f270   early 0.23s 
+   ID cutter                word cutter      f81    a10 f73    a50 f73    early 0.27s 
+   Step • original • shaft  word step        f1479  a10 f1477  a50 f1479  early 0.07s 
+   Axis 0 0                 word axes?       f363   a10 f329   a50 f530   early 1.13s FLAG
+   Average glint            word average.    f2290  a10 f2262  a50 f2273  early 0.93s 
+GRID {"alpha_threshold": 0.02, "pieces": 10766, "drawn_spans": [[1, 671], [2220, 2346]], "max_pieces_drawn": 7528}
+CONSTRUCTION {"constraints": 0, "facing_baked": 241, "dense_baked_items": 330, "libraries": [], "materials": 2}
+FINDINGS OK

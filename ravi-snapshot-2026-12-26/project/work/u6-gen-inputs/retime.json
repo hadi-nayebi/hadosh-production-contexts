@@ -1,0 +1,196 @@
+{
+ "job": "U6-GEN-INPUTS-2",
+ "map_A": {
+  "edits": [
+   [
+    365,
+    17
+   ],
+   [
+    1613,
+    -11
+   ]
+  ],
+  "cut16": 2340,
+  "v5g": 2346
+ },
+ "map_B": {
+  "cuts": [
+   {
+    "remove": [
+     696,
+     726
+    ],
+    "frames": 31,
+    "silence": [
+     674,
+     749
+    ],
+    "seconds_before": 2.53,
+    "seconds_after": 1.5,
+    "after": "three.",
+    "before": "price,"
+   },
+   {
+    "remove": [
+     1395,
+     1447
+    ],
+    "frames": 53,
+    "silence": [
+     1373,
+     1470
+    ],
+    "seconds_before": 3.27,
+    "seconds_after": 1.5,
+    "after": "houseboat.",
+    "before": "little"
+   },
+   {
+    "remove": [
+     2062,
+     2064
+    ],
+    "frames": 3,
+    "silence": [
+     2040,
+     2087
+    ],
+    "seconds_before": 1.6,
+    "seconds_after": 1.5,
+    "after": "on.",
+    "before": "we"
+   },
+   {
+    "remove": [
+     2224,
+     2229
+    ],
+    "frames": 6,
+    "silence": [
+     2202,
+     2252
+    ],
+    "seconds_before": 1.7,
+    "seconds_after": 1.5,
+    "after": "The",
+    "before": "we"
+   }
+  ],
+  "inserts": [
+   {
+    "insert_after": 53,
+    "frames": 9,
+    "silence": [
+     48,
+     59
+    ],
+    "seconds_before": 0.4,
+    "seconds_after": 0.7,
+    "after": "limit.",
+    "before": "The",
+    "floor_s": 0.7
+   },
+   {
+    "insert_after": 296,
+    "frames": 9,
+    "silence": [
+     291,
+     302
+    ],
+    "seconds_before": 0.4,
+    "seconds_after": 0.7,
+    "after": "patrol.",
+    "before": "Where",
+    "floor_s": 0.7
+   },
+   {
+    "insert_after": 502,
+    "frames": 10,
+    "silence": [
+     497,
+     507
+    ],
+    "seconds_before": 0.37,
+    "seconds_after": 0.7,
+    "after": "properties.",
+    "before": "We",
+    "floor_s": 0.7
+   },
+   {
+    "insert_after": 1533,
+    "frames": 21,
+    "silence": [
+     1534,
+     1533
+    ],
+    "seconds_before": 0.0,
+    "seconds_after": 0.7,
+    "after": "apart.",
+    "before": "Where",
+    "floor_s": 0.7
+   },
+   {
+    "insert_after": 2192,
+    "frames": 21,
+    "silence": [
+     2193,
+     2192
+    ],
+    "seconds_before": 0.0,
+    "seconds_after": 0.7,
+    "after": "cluster.",
+    "before": "The",
+    "floor_s": 0.7
+   }
+  ],
+  "v5g": 2346,
+  "gen": 2323,
+  "rule": "new(f) = f - sum(frames of cuts ending before f) + sum(frames of inserts with insert_after < f); a removed frame maps to the first kept frame after its cut"
+ },
+ "proof": [
+  [
+   "A Cut16 F366 -> v5g 383",
+   true
+  ],
+  [
+   "A Cut16 F1614 removed",
+   true
+  ],
+  [
+   "A Cut16 F1625 -> v5g 1631",
+   true
+  ],
+  [
+   "A Cut16 F2340 -> v5g 2346",
+   true
+  ],
+  [
+   "B every cut inside its silence",
+   true
+  ],
+  [
+   "B word onsets keep order",
+   true
+  ],
+  [
+   "B last frame -> GEN length",
+   true
+  ],
+  [
+   "B each gap now within its ceiling",
+   true
+  ],
+  [
+   "B each under-floor gap now at its floor",
+   true
+  ],
+  [
+   "B inserts are voice-only (inside silence or at a zero-pause boundary)",
+   true
+  ]
+ ],
+ "rows": 419,
+ "inventory_rows": 44,
+ "verbatim_wrong": 412
+}

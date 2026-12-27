@@ -1,0 +1,6 @@
+U6-C1 v5g f1-674 -> GEN f1-702 23.40 s, start in voice silence True, cuts inside [], beats ['B057', 'B058', 'B059', 'B059.1'] -> OK
+U6-C2 v5g f675-1322 -> GEN f703-1319 20.57 s, start in voice silence True, cuts inside [[696, 726]], beats ['B060', 'B061'] -> OK
+U6-C3 v5g f1323-1870 -> GEN f1320-1835 17.20 s, start in voice silence True, cuts inside [[1395, 1447]], beats ['B062', 'B063'] -> OK
+U6-C4 v5g f1871-2346 -> GEN f1836-2323 16.27 s, start in voice silence True, cuts inside [[2062, 2064], [2224, 2229]], beats ['B064', 'B065'] -> OK
+CONTIGUOUS 1-2323 True
+CHUNKS OK
