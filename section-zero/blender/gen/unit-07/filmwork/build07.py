@@ -1,0 +1,122 @@
+"""Direction 07. A single Blender scene at 30 fps. All intervals below use local seconds."""
+import sys,pathlib,os
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent))
+from fleet import *
+from math import exp,log
+from statistics import mean
+import concept_space as stage
+assert unit==7 and sc.frame_end==end
+E=B.spec(str(S),'entrance'); start=E['next_entrance']; hub=E['shared_scene']
+pin=B.spec(str(S),'pins')
+for k,digest in {**pin["filmwork"],**{k:pin["rig"][k] for k in ["sources/fleet06.blend","fleet.py","hubgrid.py"]}}.items():
+ assert hashlib.sha256((P/k).read_bytes()).hexdigest()==digest,k
+load_assets(lambda n:n.startswith(('Shaft | ','Head | ','Pin | ','House 0','House 1','Home ','Mean • shaft','Mean • head','houseboat |','cutter |','carrack |','kayak |')) or n in ('Camera • continuous','Distant | hearth'))
+night()
+homecolors={o.name:tuple(o.color[:3]) for o in sc.objects if o.name.startswith("Home ")}
+local,far=stage.install()
+base=V(hub['origin']); far.location=base
+Q=Matrix(start['world']).to_quaternion()
+house=V(hub['active']['house']['tip']); R=hub['radius']
+N=(house-base).normalized();Y=Q@V((0,1,0));X=Q@V((1,0,0))
+plane=empty('Hub | house map',house);plane.rotation_mode='QUATERNION';plane['planar_house_map']=True
+cam=solid(ob('Camera • continuous'),(1,1,1,1));sc.camera=cam;cam.data.animation_data_clear()
+cam.data.sensor_width=36;cam.data.lens=35;cam.data.shift_x=0;cam.data.shift_y=0;cam.data.clip_start=.0005;cam.data.clip_end=80;cam.data.dof.use_dof=False
+sc.frame_set(1);sc.view_layers[0].update()
+# The plane is perpendicular to house. Keep the linked R6 grid fixed on that basis.
+grid=G.occurrence(sc,plane,start['grid']['size'],dict(name="Floor area and age",window=[-152,952],open=59,exit=55,level=.91,z_axis=False,reason="Carry the full R6 exit through material separation."))
+plane.rotation_quaternion=Q
+F=lambda t:max(1,round(t*30)+1)
+def time(f):return (f-1)/30
+def ease(t,a,b):return smooth((t-a)/(b-a))
+def interp(a,b,u):return a+(b-a)*u
+def mix(a,b,t):return tuple(interp(x,y,t) for x,y in zip(a,b))
+def path(obj,prop,pts,how='BEZIER'):vec(obj,prop,[(F(t),v) for t,v in pts],how)
+def values(obj,prop,index,pts,how='BEZIER'):keys(obj,prop,index,[(F(t),v)for t,v in pts],how)
+def fade(o,pts):
+ values(o,'color',3,pts)
+ visible(o,[(F(pts[0][0]),F(pts[-1][0]))])
+ # Visibility is consistent in the viewport and the render.
+ keys(o,'hide_viewport',0,[(0,1),(F(pts[0][0]),0),(F(pts[-1][0])+1,1)],'CONSTANT')
+def tint(o,pts):
+ for i in range(3):values(o,'color',i,[(t,c[i]) for t,c in pts])
+def size(o,pts):
+ path(o,'scale',[(t,(n,)*3) for t,n in pts])
+def point(n,v):return empty(n,v,'01 • Coordinates')
+def dup(src,n,c,g='06 • Concept geometry'):
+ o=add(ob(src).copy(),g);o.name=n
+ solid(o,(*c[:3],1));return o
+ink=(1,.91,.71);bronze=(1,.65,.18);gold=(1,.61,.09);milk=(.96,.91,.74)
+palette=dict(wood=(.98,.43,.115),brick=(1,.137,.082),stone=(.54,.79,1.),house=gold,boat=milk,patrol=(.19,.51,1.),sport=(.31,1,.47),transport=(1,.285,.61),size=(.13,.86,1.),age=(.68,.41,1),speed=(.15,1,.84),water=(.20,.58,.91),glass=(.76,.85,.73))
+# Each head is pivoted at the tip. The neck and shaft solve from live endpoints.
+def arrow(n,a,b,c,dims,vis,src=None):
+ if src:
+  h=solid(ob(src+' • head'),(*c[:3],1));s=solid(ob(src+' • shaft'),(*c[:3],1))
+ else:
+  h=dup('Mean • head',n+' • head',c);s=dup('Mean • shaft',n+' • shaft',c)
+ neck=cap(h,a,b,[(F(t),r,l)for t,d,r,l in dims])
+ shaft(s,a,neck,[(F(t),d)for t,d,r,l in dims])
+ for p in [h,s]:fade(p,vis)
+ return h,s
+def dot(n,source,col,scales,vis):
+ z=dup('Distant | hearth',n,col);z.parent=source;size(z,scales);fade(z,vis);return z
+def rot(ax,d):return Matrix.Rotation(radians(d),3,ax).to_quaternion()
+cam0=V([row[3] for row in start['camera']['world'][:3]])
+def initial(t):
+ turn=ease(t,16.05,18.55);low=ease(t,25.08,28.68)
+ q=Q@rot('Z',17*turn+5*low)@rot('X',57*turn+15*low)
+ dist=interp((cam0-house).length,.196,turn)+.014*low
+ return house+q@V((0,0,dist)),q,35.,(0.,0.)
+exec((P/'orbit07.py').read_text())
+samples={f:pose(time(f)) for f in range(1,end+1)}
+def screen(p,t):
+ e,q,l,(u,v)=samples[min(end,F(t))];x,y,z=q.inverted()@(p-e)
+ return (640-u*1280-x*1280*l/(36*z),360+v*1280+y*1280*l/(36*z))
+source=list(range(1,end+1,2))+[end]
+for f1,f2 in zip(range(1,end),range(2,end+1)):
+ if samples[f1][1].dot(samples[f2][1])<0:samples[f2][1].negate()
+vec(cam,'location',[(f,samples[f][0])for f in source],'LINEAR')
+vec(cam,'rotation_quaternion',[(f,samples[f][1]) for f in source],'LINEAR')
+for k,i in [('lens',2),('shift_x',0),('shift_y',1)]:
+ keys(cam.data,k,0,[(f,samples[f][2]if k=='lens'else samples[f][3][i])for f in source],'LINEAR')
+fontcache={};tags=[]
+def label(name,text,pos,height,col,a,b,font='Lora',enter=.38,leave=.33):
+ if font not in fontcache:fontcache[font]=bpy.data.fonts.load(str(P/'kit/fonts'/(font+'_700Bold.ttf')),check_existing=True)
+ data=bpy.data.curves.new(name,'FONT');data.font=fontcache[font];data.body=text;data.align_x='CENTER';data.align_y='CENTER';data.resolution_u=8
+ o=add(bpy.data.objects.new('Type | '+name,data),'04 • Lettering');data.materials.append(ob('Mean • shaft').active_material)
+ solid(o,(*col[:3],1));root=empty('Text position | '+name,g='04 • Lettering');root.parent=cam
+ o.parent=root
+ sc.view_layers[0].update();bb=[V(v) for v in o.bound_box];h=max(v.y for v in bb)-min(v.y for v in bb);w=max(v.x for v in bb)-min(v.x for v in bb)
+ center=sum(bb,V())/8;o.location=-center*(height/h);o.scale=(height/h,)*3
+ tags.append((name,a,b,w*height/h,height))
+ track=[];zs=[]
+ for f in list(range(F(a-enter),min(end,F(b))+1,2))+[min(end,F(b))]:
+  t=time(f);u,v=pos(t) if callable(pos)else pos;_,_,lens,(dx,dy)=samples[f]
+  pp=.000012;z=1280*lens/36*pp
+  s=.045+.955*ease(t,a-enter,a)+.039*math.sin(pi*ease(t,a-.14,a+.25))-.06*ease(t,b-leave,b)
+  track.append((f,((u-640+dx*1280)*pp,(360-v+dy*1280)*pp,-z)))
+  zs.append((f,(pp*s,)*3))
+ vec(root,'location',track,'LINEAR');vec(root,'scale',zs,'LINEAR')
+ fade(o,[(a-enter,0),(a-.03,1),(b-leave,1),(b,0)])
+ return o
+for name in names:
+ for prefix in ('Shaft | ','Head | ','Pin | '):ob(prefix+name).hide_render=True;ob(prefix+name).hide_viewport=True
+for n in ['Mean • shaft','Mean • head','Distant | hearth']:
+ obj=ob(n);solid(obj,(*ink,1));obj.hide_render=obj.hide_viewport=True
+for n in ['houseboat','cutter','kayak','carrack']:
+ for p in ['rim','line','gold','detail']:
+  o=ob(n+' | '+p);o.animation_data_clear();o.hide_render=o.hide_viewport=True
+exec((P/'houses07.py').read_text())
+exec((P/'concepts07.py').read_text())
+ga,gd=G._kit();ga.setup_layers(sc)
+track=sc.sequence_editor_create().sequences.new_sound("07 • Stereo",str(P.parent/"audio-work"/"Unit-07.wav"),1,1)
+assert track.frame_final_duration==end
+sc.render.use_sequencer=False;sc.sync_mode="AUDIO_SYNC";sc.render.fps=30
+sc["dominant_origin"]="Hub | common"; sc["hand_off"]="continuity.json";sc["current_concepts"]=",".join(main)
+for k,tip in main.items():tip["concept_id"]=k
+for k,ar in arrows.items():
+ for z in ar:z["concept_id"]=k
+for a in bpy.data.sounds:
+ if not a.packed_file:a.pack()
+sc['active_scene']='house · material · shared origin · concept space'
+(D/'type.json').write_text(json.dumps(tags,indent=1))
+save()
