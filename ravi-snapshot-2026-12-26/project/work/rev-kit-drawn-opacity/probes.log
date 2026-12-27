@@ -1,0 +1,37 @@
+PASS faded card under visible text FAILS ordering 
+PASS open card control passes 
+PASS overlap_tol 10000 refused 
+PASS overlap_tol 4.0 boundary allowed 
+PASS overlap_tol 4.0001 refused 
+PASS overlap_tol NaN refused 
+PASS NaN sz_fade refuses 
+PASS inf sz_fade refuses 
+PASS bool sz_fade refuses 
+PASS colour alpha key refused 
+PASS col_alpha key refused 
+PASS pres 255 refuses 
+PASS sz_fade clamp >1 -> 0 
+PASS sz_fade clamp <0 -> 1 
+PASS fade member missing control channel refuses 
+PASS undeclared sz_fade channel refuses (no spec) 
+PASS undeclared sz_fade channel refuses (spec for other) 
+PASS dump NaN sz_fade refuses by name+frame 
+PASS settled modal ignores pulse peak 
+INFO settled_scale gradual ramp 1.0..1.216 -> 1.1050
+PASS y-only grow: min axis 
+PASS x-only grow: min axis 
+INFO U2 dump header: {'label': 'gen', 'frames': [1, 2748], 'eval_mode': 'depsgraph', 'source': '/home/hatch/workspace/projects/section-zero-blender/unit2-build/Picture-02-GEN.blend'}
+PASS walnut member is declared member 
+INFO walnut f1452 pres=0 op=0.0000 raw=0.0000 sz=1.0000
+INFO walnut f1453 pres=1 op=0.0000 raw=0.0000 sz=1.0000
+INFO walnut f1460 pres=1 op=0.4501 raw=0.4501 sz=0.5499
+INFO walnut f1468 pres=1 op=1.0000 raw=1.0000 sz=0.0000
+INFO walnut f1469 pres=1 op=1.0000 raw=1.0000 sz=0.0000
+INFO walnut f2000 pres=1 op=1.0000 raw=1.0000 sz=0.0000
+PASS walnut f1453 ~0 
+PASS walnut f1468 solid ~1 
+PASS walnut solid after f1468 (sampled to end) 
+PASS walnut matches independent raw product 
+INFO Ink twice full [0.24528302252292633, 0.24528302252292633] max op 1.0420 settled frames op~1 count 671
+PASS Ink twice settled full not pulse (max>1, modal=1) 
+FAILS []

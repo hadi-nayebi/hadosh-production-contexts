@@ -1,0 +1,10 @@
+PASS honest passes 
+PASS inf rest named 
+PASS component prop swap named 
+PASS missing combine input named, no crash 
+PASS params dict refused by name 
+PASS prop unhashable refused by name 
+PASS index bool refused by name 
+PASS owner list refused by name 
+FAIL input str refused by name {('Map | canoe | head honey W4b', 'Body', 0): {0: {'owner': 'Map | canoe | head honey W4b', 'node': 'Body', 'input': '0'
+FAILURES ['input str refused by name']

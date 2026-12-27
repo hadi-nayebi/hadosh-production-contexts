@@ -1,0 +1,13 @@
+PASS live 1302 wins over stale plan 1300 [{'chunk': 'U3-C1', 'frame_start': 1, 'frame_end': 842}, {'chunk': 'U3-C2', 'frame_start': 843, 'frame_end': 1302}]
+PASS chunk_id filter 
+PASS gap refuses no-fallback live chunk table /tmp/rev-chunks-u2jxvl1a/u3/chunks.json REFUSED: chunk 'c02' starts at 90
+PASS not json refuses no-fallback live chunk table /tmp/rev-chunks-u2jxvl1a/u3/chunks.json unreadable: Expecting value: line
+PASS list table refuses no-fallback live chunk table /tmp/rev-chunks-u2jxvl1a/u3/chunks.json REFUSED: chunk table must be an o
+PASS bool start refuses no-fallback live chunk table /tmp/rev-chunks-u2jxvl1a/u3/chunks.json REFUSED: chunk 'c01' start/end mu
+PASS unhashable chunk entry refuses no-fallback live chunk table /tmp/rev-chunks-u2jxvl1a/u3/chunks.json REFUSED: chunk #0 not an object
+PASS chunks dict refuses no-fallback live chunk table /tmp/rev-chunks-u2jxvl1a/u3/chunks.json REFUSED: chunks must be a non-emp
+PASS frames string refuses no-fallback live chunk table /tmp/rev-chunks-u2jxvl1a/u3/chunks.json REFUSED: n must be an int >= 2, g
+PASS wrong id order refuses no-fallback live chunk table /tmp/rev-chunks-u2jxvl1a/u3/chunks.json REFUSED: chunk 'c02' id must be '
+PASS no live table: plan fallback [{'chunk': 'U3-C1', 'frame_start': 1, 'frame_end': 842}, {'chunk': 'U3-C2', 'frame_start': 843, 'frame_end': 1300}]
+PASS symlink malformed refuses 
+FAILURES none

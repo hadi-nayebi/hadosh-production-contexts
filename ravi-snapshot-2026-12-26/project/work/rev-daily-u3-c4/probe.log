@@ -1,0 +1,31 @@
+PASS delivered sha Unit-03-C4-draft.mp4 1c7c1053
+PASS gate copy == work Unit-03-C4-draft.mp4
+PASS delivered sha Units-01-02-03C1C2C3C4-joined-draft.mp4 d43e3874
+PASS gate copy == work Units-01-02-03C1C2C3C4-joined-draft.mp4
+PASS delivered sha Unit-03-C4-still-f2774.png 4f5197a8
+PASS locked U1/U2 parts in joined ['2f53ecb3', '8d5556fb']
+PASS part bytes Unit-01-GEN.mp4 8d5556fb
+PASS part bytes Unit-02-GEN-preview.mp4 2f53ecb3
+PASS part bytes Unit-03-C1-draft.mp4 ccc32ec1
+PASS part bytes Unit-03-C2-draft.mp4 21ca62df
+PASS part bytes Unit-03-C3-draft.mp4 f51ef021
+PASS part bytes Unit-03-C4-draft.mp4 1c7c1053
+PASS joined frames sum
+PASS C4 part == delivered C4
+PASS classification 19B+5C no A {'B': 19, 'C': 5}
+PASS judgment pending-hadi
+PASS classifier/reviewer
+PASS every pair reason non-empty
+PASS pairs unique
+PASS film checks PASS/PASS/FAIL(open) {'draft-frames': 'PASS', 'every-frame-compare': 'PASS', 'unit-gate': 'FAIL'}
+PASS checks manifest == live manifest
+PASS classification manifest == live
+PASS classification blend == checks blend
+PASS deliver-c04.log classified line verbatim
+PASS deliver-joined.log classified line verbatim
+PASS joined wav sha == proof 8dd7107b
+PASS wav samples = 7052 frames @48k 11283200 48000
+PASS proof voice residual tiny
+PASS bogus report refused rc!=0 named rc4
+PASS bogus copied nothing
+FAILURES none

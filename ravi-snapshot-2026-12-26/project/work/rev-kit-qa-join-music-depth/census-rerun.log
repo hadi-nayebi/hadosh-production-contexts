@@ -1,0 +1,19 @@
+site caller clean-music/rollout_mix.py
+site caller cut17-prep/assemble_cut17.py
+site caller cut17-prep/assemble_cut17_u6own.py
+site caller cut17-prep/rehearsal-scripts/pre-fold/assemble_cut17.py
+site caller kit/ci.py
+site definition kit/qa.py
+site test kit/selftest_qa_join_music.py
+site caller unit3-ravi-v1/scripts/stitch_check.py
+site caller unit3-ravi-v2/scripts/qa_audio_u3v2.py
+site caller unit4-inventory/scripts/inventory_data_u4.py
+site caller unit4-inventory/scripts/music_u4.py
+site caller unit4-inventory/scripts/write_md_u4.py
+site caller unit5-inventory/scripts/music_u5.py
+sites 13 definition 1 test 1 caller 11
+clean_join 3-4 pass join 4.00 s: min bed -47.4 dB; 0.0 s below -55 dB under voice; 0.0 s below -65 dB near-silence
+clean_join 4-5 pass join 4.00 s: min bed -56.7 dB; 0.0 s below -55 dB under voice; 0.0 s below -65 dB near-silence
+clean_join 5-6 pass join 4.00 s: min bed -49.5 dB; 0.0 s below -55 dB under voice; 0.0 s below -65 dB near-silence
+clean_joins 3
+census source 13 judged 13 named_unjudged 0

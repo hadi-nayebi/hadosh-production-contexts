@@ -1,0 +1,12 @@
+cpulock: normal waited 40.5s
+Unrecognized option 'vsync'.
+Error splitting the argument list: Option not found
+Unrecognized option 'vsync'.
+Error splitting the argument list: Option not found
+Unrecognized option 'vsync'.
+Error splitting the argument list: Option not found
+stream,pcm_f32le,48000,2,180.200000
+joined wav (8649600, 2) 48000 expected samples 8649600
+{"out": "/home/hatch/workspace/projects/section-zero-blender/unit3-build/audio/units-01-03c1c2-joined.wav", "sha256": "968b185f76f1879cfacc42976165c661aad8eeaa15e913c4a7b27e535dd2398a", "samples": 8649600, "frames": 5406.0, "expected_samples": 8649600, "identical_to_full_joined_before_fade": true, "voice_residual_max": 2.9802322387695312e-08, "music_last_sample": -0.0, "fade_start_sample": 8550384, "fade_len_s": 2.067, "verdict": "PASS"}
+pre-fade rms 0.14053540869936224 tail last 0.1s rms 2.3097938078136023e-05
+ls: cannot access 'work/rev-daily-u3-c2/*.png': No such file or directory

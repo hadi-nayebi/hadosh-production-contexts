@@ -1,0 +1,32 @@
+cpulock: normal waited 277.7s
+{
+ "files": [
+  {
+   "file": "/home/hatch/workspace/your_files/unit3-c3/Unit-03-C3-draft.mp4",
+   "sha256": "f51ef0219e39e2032afc586f27f4278baacfbec6ea3aaf9d45efc9f5cd446833",
+   "width": 512,
+   "height": 288,
+   "frames": 886,
+   "expected_frames": 886,
+   "video_s": 29.533333,
+   "audio_s": 29.533333
+  },
+  {
+   "file": "/home/hatch/workspace/your_files/unit3-c3/Units-01-02-03C1C2C3-joined-draft.mp4",
+   "sha256": "4aaa3c569569a431c41b386f6fc8609ac4121ac07435c2e4ab7ea9ddb6a4362d",
+   "width": 512,
+   "height": 288,
+   "frames": 6292,
+   "expected_frames": 6292,
+   "video_s": 209.733333,
+   "audio_s": 209.733333
+  },
+  {
+   "file": "/home/hatch/workspace/your_files/unit3-c3/Unit-03-C3-still-f1944.png",
+   "sha256": "8ff59ad3606c93448a5bb679ca5631d8ec64473e6880829fcb4d7a554e4e82ae",
+   "width": 1280,
+   "height": 720
+  }
+ ],
+ "verdict": "PASS"
+}

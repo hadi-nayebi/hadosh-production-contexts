@@ -1,0 +1,10 @@
+cpulock: normal waited 238.0s
+PASS alias cs.bogus_xyz refuses :: ['build_unit.main() attribute call cs.bogus_xyz() is unclassified dispatch (name it in MAIN_ATTRIBUTE_CALLS if it is not a layer)']
+PASS from-import bogus_xyz() refuses :: ['build_unit.main() calls bogus_xyz(), not a defined layer, named helper or allowlisted builtin']
+PASS getattr dispatch refuses :: ['computed dispatch in build_unit.main() (line 931) cannot be enumerated', 'computed dispatch getattr() in build_unit.main() cannot be enumerated']
+PASS Chunk_Scope.parse_range refuses :: ['build_unit.main() attribute call Chunk_Scope.parse_range() is unclassified dispatch (name it in MAIN_ATTRIBUTE_CALLS if it is not a layer)']
+PASS chunk_scope.sub.parse_range refuses :: ['build_unit.main() attribute call chunk_scope.sub.parse_range() is unclassified dispatch (name it in MAIN_ATTRIBUTE_CALLS if it is not a layer)']
+PASS honest control clean :: []
+RECORD chunk_scope.read() problems: []
+RECORD stale chunk_scope.gone_xyz entry problems: []
+ALL PASS

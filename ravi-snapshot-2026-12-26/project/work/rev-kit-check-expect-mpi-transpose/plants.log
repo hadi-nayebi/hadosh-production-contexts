@@ -1,0 +1,59 @@
+cpulock: normal waited 27.1s
+PASS layout mpi[0][0] +0.01 named
+PASS layout mpi[0][1] +0.01 named
+PASS layout mpi[0][2] +0.01 named
+PASS layout mpi[0][3] +0.01 named
+PASS layout mpi[1][0] +0.01 named
+PASS layout mpi[1][1] +0.01 named
+PASS layout mpi[1][2] +0.01 named
+PASS layout mpi[1][3] +0.01 named
+PASS layout mpi[2][0] +0.01 named
+PASS layout mpi[2][1] +0.01 named
+PASS layout mpi[2][2] +0.01 named
+PASS layout mpi[2][3] +0.01 named
+PASS layout mpi[3][0] +0.01 named
+PASS layout mpi[3][1] +0.01 named
+PASS layout mpi[3][2] +0.01 named
+PASS layout mpi[3][3] +0.01 named
+PASS census parentinv[0] +0.01 named
+PASS census parentinv[1] +0.01 named
+PASS census parentinv[2] +0.01 named
+PASS census parentinv[3] +0.01 named
+PASS census parentinv[4] +0.01 named
+PASS census parentinv[5] +0.01 named
+PASS census parentinv[6] +0.01 named
+PASS census parentinv[7] +0.01 named
+PASS census parentinv[8] +0.01 named
+PASS census parentinv[9] +0.01 named
+PASS census parentinv[10] +0.01 named
+PASS census parentinv[11] +0.01 named
+PASS census parentinv[12] +0.01 named
+PASS census parentinv[13] +0.01 named
+PASS census parentinv[14] +0.01 named
+PASS census parentinv[15] +0.01 named
+PASS tol delta 0.0009 named=False
+PASS tol delta 0.0011 named=True
+PASS single column-major named
+PASS layout mpi inf named
+PASS layout mpi string entry named
+PASS layout mpi dict row named
+PASS layout mpi None named
+PASS layout mpi list entry (unhashable) named
+PASS layout mpi huge negative int named
+PASS census parentinv huge int named
+PASS census parentinv inf named
+PASS census parentinv string named
+PASS census parentinv None named
+PASS census parentinv 17 long named
+PASS census parentinv dict entry named
+PASS _finite_number('int')=False
+PASS _finite_number('int')=False
+PASS _finite_number('bool')=False
+PASS _finite_number('float')=False
+PASS _finite_number('float')=False
+PASS _finite_number('int')=True
+PASS _finite_number('float')=True
+PASS _finite_number('str')=False
+PASS _finite_number('NoneType')=False
+PASS _finite_number('list')=False
+PLANTS ALL PASS

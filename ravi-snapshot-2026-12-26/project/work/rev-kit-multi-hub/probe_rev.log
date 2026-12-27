@@ -1,0 +1,17 @@
+PASS Z window opening exactly at z_story_frame plans 
+PASS Z window opening 1f before z_story_frame refused 
+PASS same-hub windows touching at one frame refused 
+PASS cross-hub windows touching at one frame plan (slide) 
+PASS env "Computer" (case variant) refused 
+PASS hub name "Hub|tray" refused 
+PASS grid hub unhashable list refused by name 
+PASS arrow hub unhashable list refused by name 
+PASS hub point NaN refused 
+PASS hub point bool refused 
+PASS z_story_frame bool refused 
+PASS fill point off by 1e-3 refused 
+PASS declared hub with no grid/arrow refused 
+PASS arrow naming distant hub: tail on distant point 
+PASS grid-only plans (no arrows.json, no leaders.json) 
+PASS leaders.json without arrows.json refused 
+REV PROBES 16/16

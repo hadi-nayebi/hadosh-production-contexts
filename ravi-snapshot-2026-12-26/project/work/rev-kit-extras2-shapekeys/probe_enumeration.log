@@ -1,0 +1,5 @@
+cpulock: normal waited 79.0s
+census over 1218 meshes: {"differs-with-modifier": 1, "differs-with-shapekey-cause": 7, "evaluated==base": 1210}
+unexplained: []
+compare PASS evaluated_differs: [{"name": "B002 | turning leaf 1", "causes": ["shape_key:Curl 09=1.0"]}, {"name": "B002 | turning leaf 2", "causes": ["shape_key:Curl 09=1.0"]}, {"name": "B002 | turning leaf 3", "causes": ["shape_key:Curl 09=1.0"]}, {"name": "Dictionary | Left signatures", "causes": ["shape_key:Pressed together=1.0"]}, {"name": "Dictionary | Left typeset leaf", "causes": ["shape_key:Pressed together=1.0"]}, {"name": "Dictionary | Right signatures", "causes": ["shape_key:Pressed together=1.0"]}, {"name": "Dictionary | Right typeset leaf", "causes": ["shape_key:Pressed together=1.0"]}, {"name": "Direction | head", "causes": ["modifier:Roundover", "modifier:Surface normals"]}]
+OLD COMPARER FAILS as expected: meshes[B002 | turning leaf 1]: evaluated bbox differs from base with no modifier/animated geometry

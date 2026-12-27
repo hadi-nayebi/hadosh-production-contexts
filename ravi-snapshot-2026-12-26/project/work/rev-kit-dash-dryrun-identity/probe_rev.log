@@ -1,0 +1,25 @@
+PASS Identity(2147483648) refused by name Matrix.Identity size must be in [2, 4], got 2147483648
+PASS Identity(0) refused by name Matrix.Identity size must be in [2, 4], got 0
+PASS Identity(3.5) refused by name Matrix.Identity size must be an int, got 3.5
+PASS Identity(b'4') refused by name Matrix.Identity size must be an int, got b'4'
+PASS Identity((4,)) refused by name Matrix.Identity size must be an int, got (4,)
+PASS Identity(3) ok 
+PASS by name 
+PASS modifiers['screen dash'] refused (KeyError) "modifier 'screen dash' not found"
+PASS modifiers['Screen dash '] refused (KeyError) "modifier 'Screen dash ' not found"
+PASS modifiers[99] refused (IndexError) list index out of range
+PASS modifiers[1.0] refused (TypeError) modifier key must be a name or int index, got 1.0
+PASS modifiers[slice(0, 1, None)] refused (TypeError) modifier key must be a name or int index, got slice(0, 1, None)
+NOTE modifiers[-1] returned Screen dash (python-list semantics)
+PASS var.type='loc_diff' refused by name driver variable type 'loc_diff' not in ['LOC_DIFF', 'ROTATION_DIFF', 'SINGLE_PROP', 'TRANSFORMS']
+PASS var.type='LOC_DIFF ' refused by name driver variable type 'LOC_DIFF ' not in ['LOC_DIFF', 'ROTATION_DIFF', 'SINGLE_PROP', 'TRANSFORMS']
+PASS var.type='LOC-DIFF' refused by name driver variable type 'LOC-DIFF' not in ['LOC_DIFF', 'ROTATION_DIFF', 'SINGLE_PROP', 'TRANSFORMS']
+PASS var.type=b'LOC_DIFF' refused by name driver variable type b'LOC_DIFF' not in ['LOC_DIFF', 'ROTATION_DIFF', 'SINGLE_PROP', 'TRANSFORMS']
+PASS TRANSFORMS one target 
+PASS known-bad spec: hub trailing space rc=1
+    L2c_arrows     GAP: LayerError: sets.grids[0]: hub 'Hub | local ' is not declared in sets.hubs ['Hub | distant', 'Hub | local']  [arrow_layer.py:1210 _plan_layer <- arrow_layer.py:1100 _plan_multi <- arrow_layer.py:1046 plan_grids]
+PASS known-bad spec: z_axis int 1 rc=1
+    L2c_arrows     GAP: LayerError: sets.grids[1].z_axis must be true or false (does the story introduce the Z axis while this grid is on screen? a kit default never decides it), got 1  [arrow_layer.py:1100 _plan_multi <- arrow_layer.py:1054 plan_grids <- arrow_layer.py:945 _grid_entry]
+PASS known-bad spec: size string rc=1
+    L2c_arrows     GAP: LayerError: ValueError: sets.grids[0].size: not a number (str)  [dryrun_build.py:1792 <lambda> <- build_unit.py:327 L2c_arrows <- arrow_layer.py:1202 plan_layer]
+REV PROBE PASS

@@ -1,0 +1,19 @@
+DELIVERY REFUSED BY FILM GATE: destination /tmp/tmp85akfxir/destdir is a directory: give the file path to copy to
+DELIVERY REFUSED BY FILM GATE: destination /tmp/tmp85akfxir/destdir is a directory: give the file path to copy to
+DELIVERY REFUSED BY FILM GATE: destination /tmp/tmp85akfxir/linkdir is a directory: give the file path to copy to
+DELIVERY REFUSED BY FILM GATE: destination /tmp/tmp85akfxir/destdir is a directory: give the file path to copy to
+DELIVERY REFUSED BY FILM GATE: could not copy to destination /tmp/tmp85akfxir/out.mp4/x.mp4 (FileExistsError: [Errno 17] File exists: '/tmp/tmp85akfxir/out.mp4')
+PASS dir dest rc4 
+PASS dir dest no temp 
+PASS dir dest trailing slash rc4 
+PASS symlink-to-dir rc4 
+PASS dir dest refused before judging 
+PASS parent-is-file rc4 
+PASS parent-is-file no temp 
+FILM GATE OK (deliver): 1 chunk(s) carry PASS film checks (draft-frames, every-frame-compare); copied to /tmp/tmp85akfxir/sub/copy.mp4 (sha256 e080711e83b5)
+PASS honest rc0 
+PASS honest bytes 
+PASS honest no temp 
+FILM GATE OK (deliver): 1 chunk(s) carry PASS film checks (draft-frames, every-frame-compare); copied to /tmp/tmp85akfxir/sub/copy.mp4 (sha256 e080711e83b5)
+PASS overwrite existing file rc0 
+11/11 PASS

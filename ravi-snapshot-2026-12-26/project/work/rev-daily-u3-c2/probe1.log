@@ -1,0 +1,34 @@
+cpulock: normal waited 69.2s
+ccc32ec1a8808a683fda852324c18c05c39b9b812061bcd3631e8e5f8e52ead0  /home/hatch/workspace/your_files/unit3-c2/Unit-03-C1-draft.mp4
+21ca62df97c992e31e32c34289c3f6b02fc191df98cac5f89bdacdfe322eb6bc  /home/hatch/workspace/your_files/unit3-c2/Unit-03-C2-draft.mp4
+9e23b4b552d25c7244a194777eb2ccb0fb27f22b27065ea4c77ff5f57860c9bb  /home/hatch/workspace/your_files/unit3-c2/Unit-03-C2-still-f1275.png
+a5590b3e1368453d62afdd73670498db07c0ca4cd4ae84faaf03565c2217a32c  /home/hatch/workspace/your_files/unit3-c2/Units-01-02-03C1C2-joined-draft.mp4
+8d5556fb2c44d8dec24de5ceee7120b47ab83d1c5aa217af35f060f623f8083c  unit1-final/out/Unit-01-GEN.mp4
+2f53ecb3b02c87a31a9228206634ff6a5b7dc7987162888c4cb49f6b59c8149e  /home/hatch/workspace/your_files/unit2-gen/Unit-02-GEN-preview.mp4
+== /home/hatch/workspace/your_files/unit3-c2/Unit-03-C1-draft.mp4
+stream,512,288,30/1,28.066667,842
+stream,48000,28.066667
+== /home/hatch/workspace/your_files/unit3-c2/Unit-03-C2-draft.mp4
+stream,512,288,30/1,15.333333,460
+stream,48000,15.333333
+== /home/hatch/workspace/your_files/unit3-c2/Units-01-02-03C1C2-joined-draft.mp4
+stream,512,288,30/1,180.200000,5406
+stream,48000,180.200000
+== unit1-final/out/Unit-01-GEN.mp4
+stream,1280,720,30/1,45.200000,1356
+stream,48000,45.200000
+== /home/hatch/workspace/your_files/unit2-gen/Unit-02-GEN-preview.mp4
+stream,1280,720,30/1,91.600000,2748
+stream,48000,91.600000
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+  File "/usr/lib/python3.12/wave.py", line 649, in open
+    return Wave_read(f)
+           ^^^^^^^^^^^^
+  File "/usr/lib/python3.12/wave.py", line 286, in __init__
+    self.initfp(f)
+  File "/usr/lib/python3.12/wave.py", line 266, in initfp
+    self._read_fmt_chunk(chunk)
+  File "/usr/lib/python3.12/wave.py", line 383, in _read_fmt_chunk
+    raise Error('unknown format: %r' % (wFormatTag,))
+wave.Error: unknown format: 3

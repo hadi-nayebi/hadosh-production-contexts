@@ -1,0 +1,7 @@
+string matrix -> CRASH ValueError could not convert string to float: 'x'
+None provider -> False [(1, 'not a 4x4 matrix', [])]
+ragged list -> CRASH ValueError setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part.
+huge 1e308 -> False [(1, 'off the spec rail', 1e+308)]
+bool identity-ish -> False [(1, 'off the spec rail', 5.6)]
+correct list-of-lists -> True []
+rot perturbed 1e-4 -> False [(1, 'off the spec rail', 0.0001)]

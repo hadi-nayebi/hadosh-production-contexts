@@ -1,0 +1,66 @@
+cpulock: normal waited 22.2s
+PASS delivered sha == report out_sha256 == work copy | e34c02b5590f
+PASS report frames/audio | (8188, 272.933333)
+PASS part0 live sha == report, frames 1356 | Unit-01-GEN.mp4 8d5556fb2c44 1356f 1280x720
+PASS part0 is locked part by SHA | Unit 1 GEN
+PASS part1 live sha == report, frames 2748 | Unit-02-GEN-preview.mp4 2f53ecb3b02c 2748f 1280x720
+PASS part1 is locked part by SHA | Unit 2 GEN draft preview
+PASS part2 live sha == report, frames 842 | Unit-03-C1-draft.mp4 ccc32ec1a880 842f 512x288
+PASS part2 byte-identical to delivered chunk file | your_files/unit3-c2/Unit-03-C1-draft.mp4
+PASS part3 live sha == report, frames 460 | Unit-03-C2-draft.mp4 21ca62df97c9 460f 512x288
+PASS part3 byte-identical to delivered chunk file | your_files/unit3-c2/Unit-03-C2-draft.mp4
+PASS part4 live sha == report, frames 886 | Unit-03-C3-draft.mp4 f51ef0219e39 886f 512x288
+PASS part4 byte-identical to delivered chunk file | your_files/unit3-c3/Unit-03-C3-draft.mp4
+PASS part5 live sha == report, frames 760 | Unit-03-C4-draft.mp4 1c7c1053091f 760f 512x288
+PASS part5 byte-identical to delivered chunk file | your_files/unit3-c4/Unit-03-C4-draft.mp4
+PASS part6 live sha == report, frames 513 | Unit-03-C5-draft.mp4 b31cc73c7bb6 513f 512x288
+PASS part6 byte-identical to delivered chunk file | your_files/unit3-c5/Unit-03-C5-draft.mp4
+PASS part7 live sha == report, frames 623 | Unit-03-C6-draft.mp4 2093c8fb8342 623f 512x288
+PASS part7 byte-identical to delivered chunk file | your_files/unit3-c6/Unit-03-C6-draft.mp4
+PASS part frames sum 8188 | 8188
+NOTE pre-fix C1 in unit3-c1/ sha 2e06dec5b6b8 (superseded by corrected C1 in unit3-c2/, not a part)
+PASS c01 draft-frames PASS bound to current manifest/blend | blend 223247883094 manifest 91bfcf2acaa6
+PASS c01 every-frame-compare PASS bound to current manifest/blend | blend 223247883094 manifest 91bfcf2acaa6
+PASS c01 unit-gate PASS bound to current manifest/blend | blend 223247883094 manifest 91bfcf2acaa6
+PASS c01 required draft-frames PASS + film_gate own run
+PASS c01 required every-frame-compare PASS + film_gate own run
+PASS c02 draft-frames PASS bound to current manifest/blend | blend 253767d9d8c9 manifest 979988b19b32
+PASS c02 every-frame-compare PASS bound to current manifest/blend | blend 253767d9d8c9 manifest 979988b19b32
+PASS c02 every-frame-compare-c02 PASS bound to current manifest/blend | blend 253767d9d8c9 manifest 979988b19b32
+PASS c02 unit-gate PASS bound to current manifest/blend | blend 253767d9d8c9 manifest 979988b19b32
+PASS c02 required draft-frames PASS + film_gate own run
+PASS c02 required every-frame-compare PASS + film_gate own run
+PASS c03 draft-frames PASS bound to current manifest/blend | blend b78eda1b11c7 manifest 4d048513e537
+PASS c03 every-frame-compare PASS bound to current manifest/blend | blend b78eda1b11c7 manifest 4d048513e537
+PASS c03 unit-gate PASS bound to current manifest/blend | blend b78eda1b11c7 manifest 4d048513e537
+PASS c03 required draft-frames PASS + film_gate own run
+PASS c03 required every-frame-compare PASS + film_gate own run
+PASS c04 draft-frames PASS bound to current manifest/blend | blend c7fe841368f3 manifest b1817ec7c59f
+PASS c04 every-frame-compare PASS bound to current manifest/blend | blend c7fe841368f3 manifest b1817ec7c59f
+PASS c04 unit-gate FAIL bound to current manifest/blend | blend c7fe841368f3 manifest b1817ec7c59f
+PASS c04 required draft-frames PASS + film_gate own run
+PASS c04 required every-frame-compare PASS + film_gate own run
+PASS c05 draft-frames PASS bound to current manifest/blend | blend 1caac6a22488 manifest 3e31c065b46d
+PASS c05 every-frame-compare PASS bound to current manifest/blend | blend 1caac6a22488 manifest 3e31c065b46d
+PASS c05 photo-apply PASS bound to current manifest/blend | blend 1caac6a22488 manifest 3e31c065b46d
+PASS c05 unit-gate PASS bound to current manifest/blend | blend 1caac6a22488 manifest 3e31c065b46d
+PASS c05 required draft-frames PASS + film_gate own run
+PASS c05 required every-frame-compare PASS + film_gate own run
+PASS c06 draft-frames PASS bound to current manifest/blend | blend fdbc8d35bdf1 manifest 9716008dc0f1
+PASS c06 every-frame-compare PASS bound to current manifest/blend | blend fdbc8d35bdf1 manifest 9716008dc0f1
+PASS c06 unit-gate PASS bound to current manifest/blend | blend fdbc8d35bdf1 manifest 9716008dc0f1
+PASS c06 required draft-frames PASS + film_gate own run
+PASS c06 required every-frame-compare PASS + film_gate own run
+PASS only recorded FAIL anywhere is c04 unit-gate, bound current | [('c04', 'unit-gate', 'FAIL', True)]
+PASS classification record well-formed, 19B+5C+0A, pending-hadi | ({'B': 19, 'C': 5}, 'U3-REBIND-C04-BEAD', 'REV-U3-REBIND-C04-BEAD')
+PASS classified_unit_gate fresh re-judgement admits with note | u3 c04: unit-gate FAIL (G11) delivered for Hadi judgment: 19 class B + 5 class C pairs classified by U3-REBIND-C04-BEAD, reviewed by REV-U3-REBIND-C04-BEAD; judgment pending-hadi
+PASS delivered audio length ~ wav, correlation at lag 0 > 0.999 | decoded 13100800 wav 13100800 corr 0.999993
+PASS plant wrong-out-sha refused by name, nothing copied | rc 4 DELIVERY REFUSED BY FILM GATE: /home/hatch/workspace/projects/section-zero-blender/work/rev-daily-u3-c6/probe/wrong-out-sha/joined.mp4 is not the picture its re
+PASS plant tampered-part refused by name, nothing copied | rc 4 DELIVERY REFUSED BY FILM GATE: joined part /home/hatch/workspace/projects/section-zero-blender/work/rev-daily-u3-c6/probe/tampered-part/tampered-c1.mp4 changed 
+PASS plant classification class-A pair refused by name | ['classification pair Rim | houseboat vs Head | coracle is class A: only B/C deliver for judgment']
+PASS plant classification judgment approved refused by name | ["classification judgment 'approved' != pending-hadi (a classified FAIL delivers only for Hadi to judge)"]
+PASS plant classification stale blend sha refused by name | ['classification record belongs to an older draft of this chunk - reclassify']
+PASS plant classification stale manifest sha refused by name | ['classification record belongs to an older draft of this chunk - reclassify']
+PASS plant classification dropped pair refused on fresh gate coverage | ('Rim | speedboat', 'Head | kayak', ['unclassified pair Rim | speedboat vs Head | kayak (flagged)'])
+PASS plant stale pin record refused by name | recorded under another compare pin (pin changed since): rerun
+PROBE ALL PASS

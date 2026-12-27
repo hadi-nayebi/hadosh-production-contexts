@@ -1,0 +1,5 @@
+kit/grid_asset.py:716:dl = gd.make_dash_line(dn, start=hub_obj, end=end, camera=camera, dash_px=RULER_DASH_PX,
+kit/grid_asset.py:719:# occurrence objects sit ON the hub (KIT-MULTI-HUB-ZFIX, Blender proof 15:17): make_dash_line
+origin-grid/stability/dashes/gn_screen_dash.py:8:ob = gd.make_dash_line('Dash | canoe', start=hub_far_empty, end=tip_empty, camera=sc.camera,
+origin-grid/stability/dashes/smoke_blender.py:13:ob = gd.make_dash_line('Dash test', A, B, cam, 50, 41, 0, 0.002)
+count_outside 0

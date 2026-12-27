@@ -1,0 +1,34 @@
+NOTE defaults [] -> returned [{'id': 'galleon', 'head_len': 0.1529999915, 'head_base_d': 0.1223999932, 'axis_z': 0.1441999996, 'rod_z': 0.1
+NOTE defaults 0 -> returned [{'id': 'galleon', 'head_len': 0.1529999915, 'head_base_d': 0.1223999932, 'axis_z': 0.1441999996, 'rod_z': 0.1
+NOTE seat [] -> returned [{'id': 'galleon', 'head_len': 0.1529999915, 'head_base_d': 0.1223999932, 'axis_z': 0.1441999996, 'rod_z': 0.1
+NOTE seat "" -> returned [{'id': 'galleon', 'head_len': 0.1529999915, 'head_base_d': 0.1223999932, 'axis_z': 0.1441999996, 'rod_z': 0.1
+NOTE leaders defaults [] -> returned [{'id': 'B035 | Copper line', 'from': {'obj': 'Head | speedboat', 'local': [0.118401987, -0.005210905, 0.01299
+NOTE leaders defaults 0 -> returned [{'id': 'B035 | Copper line', 'from': {'obj': 'Head | speedboat', 'local': [0.118401987, -0.005210905, 0.01299
+PASS keys NONE -> LayerError leaders.defaults.keys 'NONE': the kit leader rig keys nothing (Stretch To, shadow off); only "none" (with its reason) ca
+PASS keys leading space -> LayerError leaders.defaults.keys ' none': the kit leader rig keys nothing (Stretch To, shadow off); only "none" (with its reason) c
+NOTE keys none + contradictory prose -> returned [{'id': 'B035 | Copper line', 'from': {'obj': 'Head | speedboat', 'local': [0.118401987, -0.005210905, 0.01299
+PASS surface Tray -> LayerError arrows.map_arrows.defaults.seat.surface 'Tray': the kit seats heads on the tray floor (surface_z) and builds no other su
+PASS surface True -> LayerError arrows.map_arrows.defaults.seat.surface True: the kit seats heads on the tray floor (surface_z) and builds no other surf
+NOTE surface None -> returned [{'id': 'galleon', 'head_len': 0.1529999915, 'head_base_d': 0.1223999932, 'axis_z': 0.1441999996, 'rod_z': 0.1
+NOTE patterns [] -> returned [{'id': 'galleon', 'head_len': 0.1529999915, 'head_base_d': 0.1223999932, 'axis_z': 0.1441999996, 'rod_z': 0.1
+PASS patterns [[]] -> LayerError arrows.json.patterns: documentation value must be prose (string, list of strings, or dict of prose), got [[]] -- a list 
+PASS known_bad dict of items -> LayerError arrows.json.known_bad: documentation value must be prose (string, list of strings, or dict of prose), got {'x': [{'id': 
+PASS _status number -> LayerError arrows.json._status: documentation value must be prose (string, list of strings, or dict of prose), got 3 -- a list of i
+PASS leaders patterns items -> LayerError leaders.json.patterns: documentation value must be prose (string, list of strings, or dict of prose), got [{'id': 1}] --
+NOTE boats_map top-level doc items -> returned [{'id': 'galleon', 'head_len': 0.1529999915, 'head_base_d': 0.1223999932, 'axis_z': 0.1441999996, 'rod_z': 0.1
+NOTE boats_map top-level extra key -> returned [{'id': 'galleon', 'head_len': 0.1529999915, 'head_base_d': 0.1223999932, 'axis_z': 0.1441999996, 'rod_z': 0.1
+PASS boat row patterns key -> LayerError boats_map.boats[galleon]: unknown key(s) ['patterns'] (the layer builds or cross-checks ['angle_deg', 'boat', 'length'];
+PASS placement rules key -> LayerError arrows.history_axis_placement[B023 EARLIER]: unknown key(s) ['rules'] (the layer builds or cross-checks ['end', 'start']
+PASS honest verify_grid clean -> returned []
+PASS Decimal NaN entry -> ['hub matrix entries not finite numbers: ["[0][0]=Decimal(\'NaN\')"] (a NaN/inf entry compares false against every tolerance and would pass silently)']
+PASS row as string -> ["hub matrix ['abcd', [0, 1, 0, -0.58], [0, 0, 1, 0.1442], [0, 0, 0, 1]] is not a finite 4x4 matrix"]
+PASS 5-row hub -> ['hub matrix [[1, 0, 0, 0.1], [0, 1, 0, -0.58], [0, 0, 1, 0.1442], [0, 0, 0, 1], [0, 0, 0, 1]] is not a finite 4x4 matrix']
+PASS bool plan size -> ['grid planned size True is not finite']
+PASS string plan size -> ["grid planned size '0.6' is not finite"]
+PASS bool plan hub entry -> ['hub plan point [True, -0.58, 0.1442] is not a finite 3-vector']
+NOTE plan missing grid -> KeyError 'grid'
+NOTE plan missing hub -> KeyError 'hub'
+NOTE reflected grid diag(-.6,.6,.6) -> returned ['grid rotation/scale not world-aligned (col 0)']
+NOTE reflected hub diag(-1,1,1) -> returned ['hub rotation/scale not world-aligned (col 0)']
+FAILS []
+NOTES 15

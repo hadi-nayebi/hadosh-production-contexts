@@ -1,0 +1,6 @@
+PURE edges=6654 points=6692 fade[min,max]=[0.000,1.000] open=54 f keys(20 grids, incl. rings)=1160 reveal_vs_U4source_max_dt=1 f fails=0
+  width u4_suspended drawn px min 1.500 max 2.599 (floor 1.5)
+  width u5_local     drawn px min 1.500 max 2.599 (floor 1.5)
+  width u6_local_a   drawn px min 1.500 max 2.599 (floor 1.5)
+  width u6_local_b   drawn px min 1.500 max 2.599 (floor 1.5)
+SELFTEST PURE PASS

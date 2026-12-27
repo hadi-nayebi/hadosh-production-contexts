@@ -1,0 +1,16 @@
+PASS arrows list -> LayerError arrows.json must be an object, got []
+PASS boats_map list -> LayerError boats_map.json must be an object, got []
+PASS defaults list -> LayerError arrows.map_arrows.defaults: must be an object, got [{'seat': {}}]
+PASS seat list -> LayerError arrows.map_arrows.defaults.seat: must be an object, got ['tray']
+PASS leaders defaults list -> LayerError leaders.defaults: must be an object, got [{'keys': 'none'}]
+PASS keys none-ish -> LayerError leaders.defaults.keys 'none-ish, some scale': the kit leader rig keys nothing (Stretch To, shadow off); only "none" (with its reas
+PASS keys None value -> returned [{'id': 'B035 | Copper line', 'from': {'obj': 'Head | speedboat', 'local': [0.11
+PASS surface absent -> returned [{'id': 'galleon', 'head_len': 0.1529999915, 'head_base_d': 0.1223999932, 'axis_
+PASS doc nested list of items -> LayerError arrows.json.rules: documentation value must be prose (string, list of strings, or dict of prose), got {'x': [{'id': 1}]} -- a list
+PASS doc number value -> LayerError arrows.json.layer: documentation value must be prose (string, list of strings, or dict of prose), got 3 -- a list of items under a
+PASS doc dict of prose -> returned [{'id': 'galleon', 'head_len': 0.1529999915, 'head_base_d': 0.1223999932, 'axis_
+PASS verify_grid None hub -> ['hub matrix None is not a finite 4x4 matrix']
+PASS verify_grid NaN plan hub -> ['hub plan point [nan, nan, nan] is not a finite 3-vector']
+PASS verify_grid NaN plan size -> ['grid planned size nan is not finite']
+PASS verify_grid huge int entry -> ["hub matrix entries not finite numbers: ['[0][0]=10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'] (a NaN/inf entry compares false against every tolerance and would pass silently)"]
+FAILS []

@@ -1,0 +1,12 @@
+PASS T6 a run with film checks replaces the record
+PASS T7 discovery problem refuses
+PASS T8 CI-TIERS.md table equals TIERS (55 rows)
+ALL PASS
+baseline exit 0
+film_keys round-1 rule         CAUGHT  ['FAIL T9 report importer never removes a kit module; its own script leaves', 'FAILED 1: T9 report importer never removes a kit module; its own script leaves']
+duplicates last-row-wins       CAUGHT  ['FAIL T11 P1 duplicate build-checks rows FAIL/PASS refuse', 'FAIL T11 P1 duplicate build-checks rows PASS/FAIL refuse']
+arrow-logic tiered report      CAUGHT  ['FAIL T10 arrow-logic and draft-selftest are film', 'FAIL T10 P5: arrow-logic FAIL refuses by name']
+draft-selftest tiered report   CAUGHT  ['FAIL T10 arrow-logic and draft-selftest are film', 'FAIL T8 CI-TIERS.md table equals TIERS (55 rows)']
+draft/ not a discovery root    CAUGHT  ['FAIL T12 untiered draft/ test file found by discovery', 'FAILED 1: T12 untiered draft/ test file found by discovery']
+MUTANTS SURVIVED 0
+ALL PASS 79 checks

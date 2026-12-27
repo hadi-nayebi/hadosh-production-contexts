@@ -1,0 +1,23 @@
+unit1-build unit_camera objects 1 ['Camera | Wide → Tray'] camera.json object Camera | Wide → Tray
+unit2-build unit_camera objects 1 ['Camera | Wide → Tray'] camera.json object Camera | Wide → Tray
+unit3-build unit_camera objects 1 ['Camera | Wide → Tray'] camera.json object Camera | Wide → Tray
+census entries missing parent key 0 parent_library types {'NoneType': 1472, 'str': 3} exception objects ['B033', 'Flash']
+PLANT live control                                         problems=0 counts={'placement': 1443, 'camera_parent_exception': 2} named=0
+PLANT census entry parent key missing                      problems=0 counts={'placement': 1443, 'camera_parent_exception': 2} named=0
+PLANT camera layout entry is a list                        RAISED AttributeError: 'list' object has no attribute 'get'
+PLANT camera_object trailing space                         problems=3 counts={'placement': 1443} named=2
+    placement: camera_object 'Camera | Wide → Tray ' is not the shot camera (layout group unit_camera); no camera-parent exception applied
+    placement 'B033' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+    placement 'Flash' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+PLANT camera_object lowercase                              problems=3 counts={'placement': 1443} named=2
+    placement: camera_object 'camera | wide → tray' is not the shot camera (layout group unit_camera); no camera-parent exception applied
+    placement 'B033' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+    placement 'Flash' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+PLANT exception object loc shifted +0.5                    problems=1 counts={'placement': 1443, 'camera_parent_exception': 2} named=1
+    placement 'B033' census loc [0.0, 0.0, -4.900000095367432] != layout [0.5, 0.5, -4.400000095367432]
+PLANT exception object census parentinv shifted            problems=1 counts={'placement': 1443, 'camera_parent_exception': 2} named=1
+    placement 'B033' census parentinv != layout mpi
+PLANT second unit_camera object named as camera            problems=0 counts={'placement': 1443, 'camera_parent_exception': 2} named=0
+PLANT parent_library ''                                    problems=0 counts={'placement': 1443, 'camera_parent_exception': 2} named=0
+PLANT parent_library 0                                     problems=0 counts={'placement': 1443, 'camera_parent_exception': 2} named=0
+PLANT parent_library False                                 problems=0 counts={'placement': 1443, 'camera_parent_exception': 2} named=0

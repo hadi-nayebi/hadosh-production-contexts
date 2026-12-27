@@ -1,0 +1,23 @@
+PASS live arrows+boats plan -> accepted
+PASS live leaders plan -> accepted
+PASS verify_grid honest hub+grid -> accepted
+PASS KB verify_grid hub NaN scale -> problems: ["hub matrix entries not finite numbers: ['[0][0]=nan'] (a NaN/inf entry compares false against every tolerance and would pass silently)"]
+PASS KB verify_grid hub NaN origin -> problems: ["hub matrix entries not finite numbers: ['[1][3]=nan'] (a NaN/inf entry compares false against every tolerance and would pass silently)"]
+PASS KB verify_grid grid NaN scale -> problems: ["grid matrix entries not finite numbers: ['[2][2]=nan'] (a NaN/inf entry compares false against every tolerance and would pass silently)"]
+PASS KB verify_grid grid inf entry -> problems: ["grid matrix entries not finite numbers: ['[0][1]=inf'] (a NaN/inf entry compares false against every tolerance and would pass silently)"]
+PASS KB verify_grid hub bool entry -> problems: ["hub matrix entries not finite numbers: ['[0][1]=True'] (a NaN/inf entry compares false against every tolerance and would pass silently)"]
+PASS KB verify_grid grid string entry -> problems: ['grid matrix entries not finite numbers: ["[1][0]=\'x\'"] (a NaN/inf entry compares false against every tolerance and would pass silently)']
+PASS KB verify_grid hub last row NaN -> problems: ["hub matrix entries not finite numbers: ['[3][0]=nan'] (a NaN/inf entry compares false against every tolerance and would pass silently)"]
+PASS KB leaders.defaults.keys list -> refused: leaders.defaults.keys ['scale']: the kit leader rig keys nothing (Stretch To, shadow off); only "none" (with its reason) can be honoured, an
+PASS KB leaders.defaults.keys other prose -> refused: leaders.defaults.keys 'scale keys on every leader': the kit leader rig keys nothing (Stretch To, shadow off); only "none" (with its reason) 
+PASS KB leaders.defaults.keys dict -> refused: leaders.defaults.keys {'scale': 1}: the kit leader rig keys nothing (Stretch To, shadow off); only "none" (with its reason) can be honoured,
+PASS KB seat.surface other name -> refused: arrows.map_arrows.defaults.seat.surface 'floor': the kit seats heads on the tray floor (surface_z) and builds no other surface; another name
+PASS KB seat.surface list -> refused: arrows.map_arrows.defaults.seat.surface ['tray']: the kit seats heads on the tray floor (surface_z) and builds no other surface; another nam
+PASS KB seat.surface number -> refused: arrows.map_arrows.defaults.seat.surface 3: the kit seats heads on the tray floor (surface_z) and builds no other surface; another name would
+PASS KB boats_map row extra key -> refused: boats_map.boats[galleon]: unknown key(s) ['colour'] (the layer builds or cross-checks ['angle_deg', 'boat', 'length']; anything else would b
+PASS KB placement entry extra key -> refused: arrows.history_axis_placement[B023 EARLIER]: unknown key(s) ['z'] (the layer builds or cross-checks ['end', 'start']; anything else would be
+PASS KB arrows patterns list of items -> refused: arrows.json.patterns: documentation value must be prose (string, list of strings, or dict of prose), got [{'id': 'extra arrow'}] -- a list o
+PASS KB arrows known_bad list of items -> refused: arrows.json.known_bad: documentation value must be prose (string, list of strings, or dict of prose), got [{'id': 'x'}] -- a list of items u
+PASS KB leaders rules list of items -> refused: leaders.json.rules: documentation value must be prose (string, list of strings, or dict of prose), got [{'id': 'x'}] -- a list of items unde
+PASS honest DOC patterns list of strings -> accepted
+FAILS []

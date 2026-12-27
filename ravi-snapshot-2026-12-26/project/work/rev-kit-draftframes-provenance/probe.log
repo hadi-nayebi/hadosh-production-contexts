@@ -1,0 +1,24 @@
+LIVE c01 frame_problems 0 manifest_problems ['input script /home/hatch/workspace/projects/section-zero-blender/draft/draft_core.py changed (sha256 b15d944b81b7.. != recorded 3a31b760153b..)']
+LIVE c02 frame_problems 0 manifest_problems ['input script /home/hatch/workspace/projects/section-zero-blender/draft/draft_core.py changed (sha256 b15d944b81b7.. != recorded 3a31b760153b..)']
+LIVE c03 frame_problems 0 manifest_problems ['input script /home/hatch/workspace/projects/section-zero-blender/draft/draft_core.py changed (sha256 b15d944b81b7.. != recorded 3a31b760153b..)']
+render_frames [1, 4, 7]
+MANIFEST_KEYS ['blend', 'blend_sha256', 'chunk', 'end', 'inputs', 'percent', 'samples', 'start', 'step', 'unit']
+PASS honest scratch passes 
+PASS preserved-mtime stale refused by name 
+PASS quarantine moves only stale 
+PASS redrawn passes 
+PASS equal-mtime frame passes (boundary) 
+PASS 1ms older refused 
+PASS manifest rewritten after frames: all refused stale 
+PASS fresh-mtime stale copy passes = named limit 
+PASS hostile manifest list refused by name 
+PASS hostile manifest bool start refused by name 
+PASS hostile manifest inputs dict refused by name 
+PASS hostile manifest inputs unhashable entry refused by name 
+PASS hostile manifest extra key refused by name 
+PASS hostile manifest blend_sha int refused by name 
+PASS restored manifest passes 
+PASS pending inputs refused by manifest_problems 
+PASS symlink to stale target refused 
+PASS broken symlink frame refused 
+FAILURES none

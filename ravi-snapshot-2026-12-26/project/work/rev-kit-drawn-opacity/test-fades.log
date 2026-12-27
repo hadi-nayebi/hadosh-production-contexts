@@ -1,0 +1,22 @@
+PASS reference (FIX1 transformed) passes C1-C6, C7 flags the stacked text failed=[] flags=1
+PASS known-bad C1: one member left unmapped failed=['C1'] flags=1
+PASS known-bad C1: member not driven by its control failed=['C1'] flags=1
+PASS known-bad C2: linear instead of smoothstep failed=['C2'] flags=1
+PASS known-bad C2: span shifted by 1 frame failed=['C2'] flags=1
+PASS known-bad C3: hide_render keyed Bezier failed=['C3'] flags=1
+PASS known-bad C3: hide_viewport keyed failed=['C3'] flags=1
+PASS known-bad C3: never hidden after the exit (renderable at fade 1) failed=['C2', 'C3'] flags=1
+PASS known-bad C4: second view layer left enabled failed=['C4'] flags=1
+PASS known-bad C4: Clear plate copy left failed=['C4'] flags=1
+PASS known-bad C5: per-frame keys on a control failed=['C5'] flags=1
+PASS known-bad C5: member keyed itself failed=['C5'] flags=1
+PASS known-bad C6: material without the ADD-0 path failed=['C6'] flags=1
+PASS known-bad C6: faded object on a material without the fade node failed=['C6'] flags=1
+PASS known-bad C2: FIX1 measured auto-clamped shape, GEN exact smoothstep (diff ~0.018 > 0.01) failed=['C2'] flags=1
+PASS fitted handle from the measured curve ([0.3904]) -> kit curve PASSES C2 against it
+PASS known-bad C2: faded FIX1 object without its measured curve failed=['C2'] flags=1
+PASS known-bad C2: partial-amplitude measured fade refused failed=['C2'] flags=1
+PASS known-bad SPEC: two exits in a row on one control failed=['C1', 'SPEC'] flags=1
+PASS known-bad C2: NaN sz_fade refuses by name, never reads solid failed=['C2', 'C3'] flags=1
+PASS C7 does not flag layers well separated in depth 0
+SELFTEST check_fades PASS 21/21

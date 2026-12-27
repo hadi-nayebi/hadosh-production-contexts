@@ -1,0 +1,19 @@
+cpulock: normal waited 20.0s
+PASS honest consumer_problems [] 
+PASS A deleted arrow hide row 'Arrowhead | B023 EARLIER': partition predicate bad=False (layout deletion would be bad=True)
+PASS A deleted layout hide row caught 
+PASS B missing runs: consumer_problems []; hide_plan: KeyError 'runs'
+PASS C required material=5 named ["consumer expects a container at arrows.json:map_arrows.items[0].material, spec has '5'"]
+PASS D arrows doc list refused ['arrow layer: arrows.map_arrows missing or not an object: None', 'arrow layer: arrows is not an object: [1, 2]']
+PASS D items not list refused ["arrow layer: arrows.map_arrows.items is not a list: 'x'"]
+PASS D blank/int id refused ["arrow layer: arrows.map_arrows.items[0] has no id: {'id': '  '}", "arrow layer: arrows.map_arrows.items[1] has no id: {'id': 7}"]
+PASS D history id = map id: rod/shaft differ, vector dup refused ["arrow layer: history arrow 'a' builds 'Arrowhead | a' twice"]
+PASS D leader dup across lists refused ["arrow layer: leader 'x' builds 'x' twice", "arrow layer: leader 'x' builds 'Tether.A | x' twice", "arrow layer: leader 'x' builds 'Tether.B | x' twice"]
+PASS D map_arrows.items absent: names/probs names=[] probs=[]
+PASS E arrow_built [[]] refused by name ['arrow_built: not a list of object names: [[]]']
+PASS E arrow_built {'a': 1} refused by name ["arrow_built: not a list of object names: {'a': 1}"]
+PASS E arrow_built [''] refused by name ["arrow_built: not a list of object names: ['']"]
+PASS E arrow_built [None] refused by name ['arrow_built: not a list of object names: [None]']
+PASS E arrow_built 'Shaft | canoe' refused by name ["arrow_built: not a list of object names: 'Shaft | canoe'"]
+PASS F two hide layers refuse (('more than one hide-render layer in /tmp/tmpfg0shzuw', ['a-hide-render', 'b-hide-render'
+ALL PASS 17

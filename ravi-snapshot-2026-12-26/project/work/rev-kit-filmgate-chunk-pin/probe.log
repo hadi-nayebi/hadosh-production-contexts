@@ -1,0 +1,35 @@
+cpulock: normal waited 34.2s
+PASS unit-pin-only chunk admitted on unit pin
+PASS no-chunk call unchanged (unit pin)
+PASS valid chunk pin wins
+PASS sibling chunk still on unit pin
+PASS invalid chunk pin refuses, no fallback | compare pin /tmp/rev-chunk-pin-aajfonor/u3/c02/compare.json has no inputs_sha256 (round-3 format): re-pin with draft/pin_compare.py, which traces every file the compare reads
+PASS malformed chunk pin refused: list pin | compare pin /tmp/rev-chunk-pin-t2k50xv2/u3/c02/compare.json keys [1, 2] != ['args', 'dump_dir', 'gen_label', 'inputs_sha256', 'note', 'pinned_at', 'pinned_by', 'proof_job', 'ref_files_sha256', 'ref_label', 'ref_source_sh
+PASS malformed chunk pin refused: string pin | compare pin /tmp/rev-chunk-pin-_xtg4xqn/u3/c02/compare.json unreadable (JSONDecodeError)
+PASS malformed chunk pin refused: number pin | compare pin /tmp/rev-chunk-pin-7qy_sw09/u3/c02/compare.json keys 7 != ['args', 'dump_dir', 'gen_label', 'inputs_sha256', 'note', 'pinned_at', 'pinned_by', 'proof_job', 'ref_files_sha256', 'ref_label', 'ref_source_sha256'
+PASS malformed chunk pin refused: null pin | compare pin /tmp/rev-chunk-pin-z1slb686/u3/c02/compare.json keys None != ['args', 'dump_dir', 'gen_label', 'inputs_sha256', 'note', 'pinned_at', 'pinned_by', 'proof_job', 'ref_files_sha256', 'ref_label', 'ref_source_sha2
+PASS malformed chunk pin refused: bool pin | compare pin /tmp/rev-chunk-pin-25io0ect/u3/c02/compare.json keys True != ['args', 'dump_dir', 'gen_label', 'inputs_sha256', 'note', 'pinned_at', 'pinned_by', 'proof_job', 'ref_files_sha256', 'ref_label', 'ref_source_sha2
+PASS malformed chunk pin refused: empty dict | compare pin /tmp/rev-chunk-pin-uwl_toik/u3/c02/compare.json has no inputs_sha256 (round-3 format): re-pin with draft/pin_compare.py, which traces every file the compare reads
+PASS malformed chunk pin refused: unhashable-ish values | compare pin gen_label ['gen'] unsafe
+PASS malformed chunk pin refused: inputs list | compare pin /tmp/rev-chunk-pin-sj3954oc/u3/c02/compare.json: inputs_sha256 missing: the pin must list every file the compare reads (draft/pin_compare.py traces it)
+PASS malformed chunk pin refused: wrong unit | compare pin /tmp/rev-chunk-pin-2agsqc4a/u3/c02/compare.json names unit 'u2'
+PASS malformed chunk pin refused: gen==ref | compare pin gen_label == ref_label 'gen': that judges the reference against itself
+PASS malformed chunk pin refused: garbage json | compare pin /tmp/rev-chunk-pin-qgtwx0dd/u3/c02/compare.json unreadable (JSONDecodeError)
+PASS malformed chunk pin refused: empty file | compare pin /tmp/rev-chunk-pin-u67sguyp/u3/c02/compare.json unreadable (JSONDecodeError)
+PASS chunk pin symlink refuses, no fallback | no compare pin /tmp/rev-chunk-pin-upf9_wj3/u3/c02/compare.json (whoever writes the unit GEN compare writes its pin)
+PASS chunk pin broken refuses, no fallback | no compare pin /tmp/rev-chunk-pin-3bi0955g/u3/c02/compare.json (whoever writes the unit GEN compare writes its pin)
+PASS chunk pin dir refuses, no fallback | no compare pin /tmp/rev-chunk-pin-vwy3ynzf/u3/c02/compare.json (whoever writes the unit GEN compare writes its pin)
+PASS chunk pin fifo refuses, no fallback | no compare pin /tmp/rev-chunk-pin-rwj3as_0/u3/c02/compare.json (whoever writes the unit GEN compare writes its pin)
+PASS chunk pin alone (no unit pin) admitted
+PASS no pin anywhere refuses by name | no compare pin /tmp/rev-chunk-pin-6s8_97t4/u3/compare.json (whoever writes the unit GEN compare writes its pin)
+PASS chunk folder absent, no unit pin refuses | no compare pin /tmp/rev-chunk-pin-baqkjqfy/u3/compare.json (whoever writes the unit GEN compare writes its pin)
+PASS unit and chunk pin SHAs differ
+PASS record under unit pin refused once chunk pin exists | recorded under another compare pin (pin changed since): rerun
+PASS live c02 manifest readable
+PASS wrong-blend pin refused at compare_inputs | GEN dump is of blend 08698d12057a, but chunk u3 c02 was drawn from 6d5caa57cf81 (proof from another blend)
+PASS right chunk pin passes compare_inputs
+PASS c02 pin on c01 chunk refused (wrong blend) | GEN dump is of blend 6d5caa57cf81, but chunk u3 c01 was drawn from 08698d12057a (proof from another blend)
+PASS live c01 re-delivery refuses on post-pin input edit | ['u3 c01: required film check every-frame-compare is not film_gate own run on this chunk (compare input unit3-build/spec/intended-differences.json edited after it was pinned (sha256 a3907847cf0b.. != pin f2a4c5d4c748..):
+PASS live c02 re-delivery refuses on post-pin input edit | ['u3 c02: required film check every-frame-compare is not film_gate own run on this chunk (compare input unit3-build/spec/intended-differences.json edited after it was pinned (sha256 a3907847cf0b.. != pin f2a4c5d4c748..):
+PASS traversal chunk name refused | ["unit/chunk 'u3' '../c02': names must be lowercase letters, digits, dashes (no / or ..)"]
+TOTAL 33/33 PASS

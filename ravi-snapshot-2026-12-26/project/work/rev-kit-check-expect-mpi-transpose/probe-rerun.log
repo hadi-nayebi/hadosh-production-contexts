@@ -1,0 +1,33 @@
+cpulock: normal waited 1.4s
+census problems: []
+live placement problems total=2 mpi=0 counts={'placement': 1443}
+  other-problem placement 'B033' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+  other-problem placement 'Flash' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+four re-parented objects: census parentinv vs layout mpi
+  History axis                     untransposed max|diff|=0.002 transposed=0
+  Origin                           untransposed max|diff|=0.002 transposed=0
+  Size axis                        untransposed max|diff|=0.002 transposed=0
+  Shimmer bead | speedboat | rim   untransposed max|diff|=1.74924 transposed=0
+known-bad layout mpi stored column-major: mpi problems=4
+  KNOWN-BAD-CAUGHT placement 'History axis' census parentinv != layout mpi
+  KNOWN-BAD-CAUGHT placement 'Origin' census parentinv != layout mpi
+  KNOWN-BAD-CAUGHT placement 'Shimmer bead | speedboat | rim' census parentinv != layout mpi
+  KNOWN-BAD-CAUGHT placement 'Size axis' census parentinv != layout mpi
+  hostile layout mpi missing     -> placement 'Shimmer bead | speedboat | rim' census parentinv malformed
+  hostile layout mpi NaN         -> placement 'Shimmer bead | speedboat | rim' census parentinv malformed
+  hostile layout mpi bool        -> placement 'Shimmer bead | speedboat | rim' census parentinv malformed
+  hostile layout mpi flat list   -> placement 'Shimmer bead | speedboat | rim' census parentinv malformed
+  hostile layout mpi 3 rows      -> placement 'Shimmer bead | speedboat | rim' census parentinv malformed
+  hostile layout mpi huge int    -> placement 'Shimmer bead | speedboat | rim' census parentinv malformed
+  hostile census parentinv short -> placement 'Shimmer bead | speedboat | rim' census parentinv malformed
+  hostile census parentinv NaN   -> placement 'Shimmer bead | speedboat | rim' census parentinv malformed
+  hostile census parentinv bool  -> placement 'Shimmer bead | speedboat | rim' census parentinv malformed
+  world vs v6 History axis                     worst max|diff| over [3000, 3500, 3926, 3930, 3938, 4084] = 4.65661e-10
+  world vs v6 Origin                           worst max|diff| over [3000, 3500, 3926, 3930, 3938, 4084] = 3.72529e-09
+  world vs v6 Size axis                        worst max|diff| over [3000, 3500, 3926, 3930, 3938, 4084] = 4.65661e-10
+  world vs v6 Shimmer bead | speedboat | rim   worst max|diff| over [3000, 3500, 3926, 3930, 3938, 4084] = 1.75834e-06
+  column-major mpi world vs v6 History axis             worst = 0.002
+  column-major mpi world vs v6 Origin                   worst = 0.002
+  column-major mpi world vs v6 Size axis                worst = 0.002
+  column-major mpi world vs v6 Shimmer bead | speedboat | rim worst = 1.74924
+PROBE PASS live_mpi_problems=0 transposed_worst=0 known_bad_caught=['History axis', 'Origin', 'Shimmer bead | speedboat | rim', 'Size axis'] hostile_named=9/9 world_worst=1.76e-06

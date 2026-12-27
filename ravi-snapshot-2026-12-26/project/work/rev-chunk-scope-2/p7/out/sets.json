@@ -1,0 +1,89 @@
+{
+ "_status": "filled U3-SPEC-FILL Dec 25 2026 from accepted v6 dump (check_dump PASS, 4084 frames); owned TODO rows name their job",
+ "job": "U3-ASSETS",
+ "library": {
+  "collection": "Workshop set",
+  "path": "kit/workshop_set.blend",
+  "how": "link, never append; no override. LANGUAGE MODELS sign permanent from the linked set (Hadi: never disappears); verify sign visible in every workshop frame",
+  "never_override": [
+   "Window wash sun",
+   "LANGUAGE MODELS sign (never hidden, never shrunk)"
+  ]
+ },
+ "groups": {
+  "rigged_assets": {
+   "dictionary": {
+    "members": [
+     "B002 | turning leaf 1",
+     "B002 | turning leaf 2",
+     "B002 | turning leaf 3",
+     "B008 | closing hinge",
+     "Binding | silk bookmark",
+     "Binding | spine",
+     "Cover | Dictionary",
+     "Cover | English",
+     "Cover | fleuron",
+     "Cover | fleuron.001",
+     "Cover | fleuron.002",
+     "Cover | fleuron.003",
+     "Cover | gilt edge",
+     "Cover | gilt edge.001",
+     "Cover | gilt edge.002",
+     "Cover | gilt edge.003",
+     "Cover | gilt upright",
+     "Cover | gilt upright.001",
+     "Cover | gilt upright.002",
+     "Cover | gilt upright.003",
+     "Cover | ornament",
+     "Cover | ornament.001",
+     "Dictionary | Left board",
+     "Dictionary | Left endpaper",
+     "Dictionary | Left signatures",
+     "Dictionary | Left typeset leaf",
+     "Dictionary | Right board",
+     "Dictionary | Right endpaper",
+     "Dictionary | Right signatures",
+     "Dictionary | Right typeset leaf",
+     "Dictionary | lift or move this root",
+     "Dictionary | recto",
+     "Spine | raised band",
+     "Spine | raised band.001",
+     "Spine | raised band.002",
+     "Spine | raised band.003",
+     "Spine | raised band.004",
+     "Spine | raised band.005",
+     "Spine | rounded leather"
+    ],
+    "collection": "Dictionary",
+    "how": "own asset file kit/assets/dictionary.blend, link + override hierarchy at root; shot keys only DICT | controls props, constant 1 (closed) all unit (spec/dictionary_rig.json, U2-ASSETS)"
+   }
+  },
+  "rigid_movers": {}
+ },
+ "tray": {
+  "top_z": 0.083,
+  "how": "evaluated interior floor ring z 0.082 local + tray world z 0.001; grid plane z 0.086 floats 0.003 above the floor (kit TRAY=0.086 is the grid plane, not the floor) -- U3-HUB-HEIGHT reconciles"
+ },
+ "pending": [
+  "admitted Blender session: check_set.py verify list as unit2-build/SET-LINK.md"
+ ],
+ "grid": {
+  "asset": "kit/assets/grid.blend",
+  "how": "one master grid instanced at the tray origin; per-grid timing/size (Hadi grid concept Dec 24)",
+  "instance": {
+   "name": "Grid • size and history",
+   "origin": [
+    0.1,
+    -0.58,
+    0.1442
+   ],
+   "size": 0.943098539,
+   "appear": 98,
+   "leave": 4108,
+   "pulses": [
+    1368
+   ],
+   "reason": "U3 hub grid (G1): origin = reviewed hub point spec-hub-fill.json; size = median arrow length (grid_asset.Occurrence); pulses = word frames so the ring peaks on the v6 Origin pin scale peak (keys-v6); leave = unit end + kit exit length so alpha stays full to the last frame, as in v6"
+  }
+ }
+}

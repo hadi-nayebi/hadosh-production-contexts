@@ -1,0 +1,12 @@
+cpulock: normal waited 18.6s
+ghost animated path, curvals 0, diff             PASS  [{'name': 'Rod', 'causes': ['shape_key_animated:key_blocks["Nope"].value']}]
+junk animated path, curvals 0, diff              PASS  [{'name': 'Rod', 'causes': ['shape_key_animated:key_blocks[garbage']}]
+tiny curval 1e-12, diff                          PASS  [{'name': 'Rod', 'causes': ['shape_key:Curl 09=1e-12']}]
+negative curval, diff                            PASS  [{'name': 'Rod', 'causes': ['shape_key:Curl 09=-1.0']}]
+inf curval, diff                                 FAIL  sdna.meshes[Rod].shape_keys.blocks[1].curval: must be a finite number, got inf
+block order swapped sdna vs geom                 FAIL  meshes[Rod].shape_keys.blocks: keyblock names differ between readers
+key name disagreement                            FAIL  meshes[Rod].shape_keys: sdna key/reference 'Key.004'/'At rest' vs geom 'Key.999'/'At rest'
+animated unsorted                                FAIL  sdna.meshes[Rod].shape_keys.animated: must be sorted with no duplicates
+reference second, curl curval 0.5, diff          PASS  [{'name': 'Rod', 'causes': ['shape_key:Curl=0.5']}]
+MUTANT no shape-key causes, honest leaf, diff    FAIL  meshes[Rod]: evaluated bbox differs from base with no modifier/animated geometry/shape-key cause
+all-zero curvals, diff (honest code)             FAIL  meshes[Rod]: evaluated bbox differs from base with no modifier/animated geometry/shape-key cause

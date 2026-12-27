@@ -1,0 +1,162 @@
+{
+ "what": "Every intended difference between Unit 3 GEN spec and v6, as data. Round-trip/compare allow a difference only where listed, and JUDGE each listed span (Unit 2 compare lesson).",
+ "_status": "filled U3-SPEC-FILL Dec 25 2026 from accepted v6 dump (check_dump PASS, 4084 frames); owned TODO rows name their job",
+ "differences": [
+  {
+   "id": "axis-head-size-lift",
+   "pattern": "P1",
+   "status": "declared (skeleton)",
+   "what": "EARLIER/RECENT heads built once from head_dims; whole arrow lifted to tray_z+base_r",
+   "span": "451-641",
+   "objects": [
+    "Arrowhead",
+    "Arrowhead.001"
+   ],
+   "proof": "per frame cone min z - tray z >= -1e-4; head length/shaft = 8.5 +-2%",
+   "known_bad": "v6 0.268x0.24 head sunk ~0.10 u fails both",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "boat-head-lift",
+   "pattern": "P2",
+   "status": "declared (skeleton)",
+   "what": "every map arrow seated: axis z = tray_z + own base_r (rod+head together)",
+   "span": "1376-4084",
+   "objects": [
+    "Arrowhead.002",
+    "Arrowhead.003",
+    "Arrowhead.004",
+    "Arrowhead.005",
+    "Arrowhead.006",
+    "Arrowhead.007",
+    "Arrowhead.008",
+    "Arrowhead.009",
+    "Arrowhead.010",
+    "Arrowhead.011",
+    "Arrowhead.012",
+    "Arrowhead.013"
+   ],
+   "proof": "min z >= tray every frame for every Arrowhead* on the tray",
+   "known_bad": "v6 dips 0.024 u",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "tether-live-anchor",
+   "pattern": "P3",
+   "status": "declared (skeleton)",
+   "what": "B035 copper line and houseboat leader end follow their words via Stretch To, no keys",
+   "span": "2561-4084",
+   "objects": [
+    "B035 | Copper line",
+    "Leader thread | houseboat"
+   ],
+   "proof": "per frame |line end - word attach point| <= 1e-4",
+   "known_bad": "v6 0.24 u off at f3757 pre-retime",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "thread-shadows-off",
+   "pattern": "P4",
+   "status": "declared (skeleton)",
+   "what": "visible_shadow False on every leader/tether/thread annotation",
+   "span": "1-4084",
+   "objects": [
+    "B035 | Copper line",
+    "Leader thread | carrack",
+    "Leader thread | houseboat",
+    "Leader | carrack",
+    "Leader | galleon",
+    "Leader | houseboat"
+   ],
+   "proof": "dump visible_shadow false for every leader; preview shows no second line by carrack thread",
+   "known_bad": "v6 carrack/houseboat True",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "map-true-xy",
+   "pattern": "P5a",
+   "status": "declared (skeleton)",
+   "what": "boat/pin/arrow XY from story values, no camera compensation; camera may reframe",
+   "span": "1376-4084",
+   "objects": [
+    "Head | canoe",
+    "Head | carrack",
+    "Head | coracle",
+    "Head | galleon",
+    "Head | houseboat",
+    "Head | hovercraft",
+    "Head | kayak",
+    "Head | longship",
+    "Head | runabout",
+    "Head | speedboat",
+    "Head | trireme",
+    "Head | yacht",
+    "Vector | canoe",
+    "Vector | carrack",
+    "Vector | coracle",
+    "Vector | galleon",
+    "Vector | houseboat",
+    "Vector | hovercraft",
+    "Vector | kayak",
+    "Vector | longship",
+    "Vector | runabout",
+    "Vector | speedboat",
+    "Vector | trireme",
+    "Vector | yacht"
+   ],
+   "proof": "builder placement has no camera input; story-equal arrows equal world length +-1e-4",
+   "known_bad": "v6 radial() XY",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "print-world",
+   "pattern": "P5b",
+   "status": "declared (skeleton)",
+   "what": "B033 print is a world object at a fixed spot (default tray rim), same on-screen size at the hold",
+   "span": "2977-3046",
+   "objects": [
+    "B033 | Photograph",
+    "Photo | paper",
+    "Photo | rim"
+   ],
+   "proof": "print not parented to camera; on-screen box at hold ~256x144 px",
+   "known_bad": "v6 print parented to camera at depth 4",
+   "compare": "judged, never exempted"
+  },
+  {
+   "id": "arrow-world-size",
+   "pattern": "P5c",
+   "status": "declared (skeleton)",
+   "what": "all arrows fixed world sizes; no per-frame camera-derived scale",
+   "span": "451-4084",
+   "objects": [
+    "Arrowhead",
+    "Arrowhead.001",
+    "Arrowhead.002",
+    "Arrowhead.003",
+    "Arrowhead.004",
+    "Arrowhead.005",
+    "Arrowhead.006",
+    "Arrowhead.007",
+    "Arrowhead.008",
+    "Arrowhead.009",
+    "Arrowhead.010",
+    "Arrowhead.011",
+    "Arrowhead.012",
+    "Arrowhead.013",
+    "B016 | arrowhead",
+    "B016 | arrowhead.001",
+    "B016 | arrowhead.002"
+   ],
+   "proof": "zero animated scale channels on heads/shafts except declared world-overlap episodes; world dims constant",
+   "known_bad": "v6 per-frame scale channels",
+   "compare": "judged, never exempted"
+  }
+ ],
+ "also_carried_not_counted": [
+  "renderer: fast compositor -> full Cycles (render.json intended)",
+  "sign from linked workshop_set (sets.json)",
+  "hide_render presence instead of 1e-4 scale (u3-hide-render.json)",
+  "fades via kit/fades.py (fades.json)"
+ ]
+}

@@ -1,0 +1,23 @@
+KIT-PREFLIGHT-GRID-ASSET-ENUM status scheduled est True deps True task True claim True skills True skills_exist True
+KIT-PREFLIGHT-ORIGIN-GRID-ENUM status scheduled est True deps True task True claim True skills True skills_exist True
+KIT-PREFLIGHT-ARROWS-LABELS-ENUM status scheduled est True deps True task True claim True skills True skills_exist True
+KIT-PREFLIGHT-LEADER-WORLD-ENUM status scheduled est True deps True task True claim True skills True skills_exist True
+KIT-PREFLIGHT-GRAPH-TAIL-ENUM status scheduled est True deps True task True claim True skills True skills_exist True
+KIT-PREFLIGHT-PROBES-ROWS status scheduled est True deps True task True claim True skills True skills_exist True
+remainder est 15 deps_all_six True split_into True status scheduled
+all sub-jobs reach LOCK-U3 True
+none launched True
+kit modules 78 assigned 14 count_outside 64
+outside sample ['arrow_pair.py', 'asset_place.py', 'audio.py', 'build_workshop_set.py', 'catalogue_allow.py', 'check_expect.py', 'check_fake_bpy.py', 'check_set.py']
+plant Grid_Asset.py spelling ['module grid_asset.py with live problems unassigned', 'module Grid_Asset.py assigned but has no live problems']
+plant duplicate probe row ["PROBES rows assigned ['L2c_arrows', 'L2c_arrows', 'L6c_grid', 'L6d_camera_children'] != live missing ['L2c_arrows', 'L6c_grid', 'L6d_camera_children']"]
+plant est_min=True []
+plant est_min=-5 []
+plant boundary=123 RAISES TypeError argument of type 'int' is not iterable
+owns layer-count? KIT-PREFLIGHT-GRID-ASSET-ENUM False
+owns layer-count? KIT-PREFLIGHT-ORIGIN-GRID-ENUM False
+owns layer-count? KIT-PREFLIGHT-ARROWS-LABELS-ENUM False
+owns layer-count? KIT-PREFLIGHT-LEADER-WORLD-ENUM False
+owns layer-count? KIT-PREFLIGHT-GRAPH-TAIL-ENUM False
+owns layer-count? KIT-PREFLIGHT-PROBES-ROWS False
+owns layer-count? KIT-PREFLIGHT-ARROW-GRAPH False

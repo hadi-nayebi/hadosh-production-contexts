@@ -1,0 +1,6 @@
+layers 15 ['L0_render', 'L1_sets', 'L2_assets', 'L3_desk_words', 'L2c_arrows', 'L4_anim', 'L4b_hide', 'L5_look', 'L5b_fades', 'L6_camera', 'L6b_rigs', 'L6d_camera_children', 'L6c_grid', 'L7_sound', 'verify']
+layer_probs []
+FAILURE_MODES 15 ['L0_render', 'L1_sets', 'L2_assets', 'L2c_arrows', 'L3_desk_words', 'L4_anim', 'L4b_hide', 'L5_look', 'L5b_fades', 'L6_camera', 'L6b_rigs', 'L6c_grid', 'L6d_camera_children', 'L7_sound', 'verify']
+PROBES 12 ['L0_render', 'L1_sets', 'L2_assets', 'L3_desk_words', 'L4_anim', 'L4b_hide', 'L5_look', 'L5b_fades', 'L6_camera', 'L6b_rigs', 'L7_sound', 'verify']
+probes_missing ['L2c_arrows', 'L6c_grid', 'L6d_camera_children']
+selftest layer check would pass: False

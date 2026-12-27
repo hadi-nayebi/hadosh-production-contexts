@@ -1,0 +1,16 @@
+cpulock: critical waited 152.5s
+galleon leader keys {'id': 'Leader | galleon', 'from': {'obj': 'B022 | Pin galleon.002', 'local': [-0.052999985, 0.015000047, 0.043999986]}, 'to': {'obj': 'Tag | GALLEON', 'local': [0.205689084, 2.1e-08, -0.000999952]}, 'radius': 0.005, 'shadow': False, 'enter': {'frame': 203, 'frames': 6, 'mode': 'fade'}}
+hide keys ['_status', 'job', 'method', 'builder_call', 'objects', 'always_visible', 'always_hidden', 'intended_diff_frames']
+reparented Tag | GALLEON
+mat on 01 | enamel
+channels type list {"action": "03.03   /   Place the boats \u2022 originAction", "owner_kind": "OBJECT", "owner": "03.03   /   Place the boats \u2022 origin", "data": null, "path": "scale", "index": 0, "extend": "CONSTANT", "source": "v6", "fix": null, "keys": [{"co": [194.0, 9.999999747378752e-06], "hl": [193.6666717
+P0 baseline => ('ADMIT', 'byte-identical to committed scoped copy')
+P1 kept leader anchored to skipped Head | canoe => ('REFUSE', "kept rows still name objects the chunk does not build (1): leaders.more_items[0].to.obj -> 'Head | canoe'")
+P2 inspect => ADMIT
+P3 camera field names Vector | kayak => ('REFUSE', "kept rows still name objects the chunk does not build (1): camera.target_probe -> 'Vector | kayak'")
+P4 drawn object reparented under skipped arrow => ('REFUSE', "unbuilt object 'Tag | GALLEON' (descendant of Vector | canoe (map arrow canoe skipped)) is drawn in 1-842: the skip is wrong")
+P5 arrow material on kept object => ('ADMIT', False)
+P6 in-range TODO => ('REFUSE', 'in-range TODO (range 1-842) refuses the build: camera.rig.lens_probe = TODO fill')
+P7 kept anim row on v6-only Arrowhead.006 => ('ADMIT', {'range': [1, 842], 'kept_map_arrows': [], 'skipped': [{'row': 'arrows.map_arrows.items[galleon]', 'owners': {'Vector | galleon': [[1376, 4084]], 'Length | galleon': [[1376, 4084]], 'Head | galleon': [[1376, 4084]], 'Shaft | galleon': [[1376, 4084]]}, 'why': 'no owner drawn in 1-842'}, {'row': 'arrows.map_arrows.items[yacht]', 'owners': {'Vector | yacht': [[1394, 4084]], 'Length | yacht'
+P8 kept anim row on unknown Nonexistent | probe => ('ADMIT', {'range': [1, 842], 'kept_map_arrows': [], 'skipped': [{'row': 'arrows.map_arrows.items[galleon]', 'owners': {'Vector | galleon': [[1376, 4084]], 'Length | galleon': [[1376, 4084]], 'Head | galleon': [[1376, 4084]], 'Shaft | galleon': [[1376, 4084]]}, 'why': 'no owner drawn in 1-842'}, {'row': 'arrows.map_arrows.items[yacht]', 'owners': {'Vector | yacht': [[1394, 4084]], 'Length | yacht'
+P9 planted anim row Vector | galleon (dropped+declared?) => ('ADMIT', [{'path': 'channels[594]', 'object': 'Vector | galleon', 'why': "record owner='Vector | galleon': map arrow galleon skipped", 'file': 'anim'}])

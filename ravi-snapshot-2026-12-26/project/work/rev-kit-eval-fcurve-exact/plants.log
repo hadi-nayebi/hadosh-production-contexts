@@ -1,0 +1,30 @@
+/home/hatch/workspace/projects/section-zero-blender/kit/sparse_keys.py:36: RuntimeWarning: overflow encountered in cast
+  return float(F32(x))
+PASS boundary f=10+f32(0.0001) exact (<=)  got 1.0
+PASS boundary f=10+0.00011 interpolated  got 1.0000109672546387
+PASS boundary f=10-0.00011 interpolated  got 0.9999998807907104
+PASS CONSTANT exact just before key -> following value  got 1.0
+PASS CONSTANT just outside window before key -> held  got 0.0
+PASS LINEAR exact window -> key value  got 1.0
+PASS LINEAR mid-segment  got 0.5
+PASS two keys in window -> one of them, finite  got 1.0
+PASS binarysearch first mid in window wins idx1 (Blender order)  got (1, True)
+PASS duplicate x at f=10 finite, a key value  got 1.0
+PASS duplicate x segment after finite  got 2.5
+PASS bool f -> NaN  got ''
+PASS string f -> NaN  got ''
+PASS np.bool_ f -> NaN  got ''
+PASS np.float32 f accepted  got ''
+PASS np.int64 coord accepted  got ''
+PASS bool coord -> NaN  got ''
+PASS string coord -> NaN  got ''
+PASS missing ipo -> NaN  got ''
+PASS huge coord overflow f32 -> NaN  got ''
+PASS empty keys -> 0.0  got ''
+PASS single key holds  got ''
+INFO unsorted f=15 -> 1.5237475633621216  f=25 -> 2.523747444152832
+INFO unknown ipo FOO f=5 -> 0.5
+INFO composition dense worst 1.658e-04 at d=9.999999999999999e-05
+PASS composition dense worst < 2e-4 bound  got 0.00016575372137594968
+PASS composition dense worst > old 2e-6 (bound change real)  got 0.00016575372137594968
+FAILURES 0 

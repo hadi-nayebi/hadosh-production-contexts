@@ -1,0 +1,7 @@
+bogus rc 4 dest_exists False
+DELIVERY REFUSED BY FILM GATE: /home/hatch/workspace/projects/section-zero-blender/work/rev-daily-u3-c6-chunk/scratch/bogus/x.mp4 is not the picture its report judged (SHA-256 differs from out_sha256): re-assemble
+stale-blend rc 4 dest_exists False
+DELIVERY REFUSED BY FILM GATE: u3 c06: assembled from blend 111111111111 but its frames were drawn from fdbc8d35bdf1
+missing rc 4 dest_exists False
+DELIVERY REFUSED BY FILM GATE: assembled draft missing beside its report: /home/hatch/workspace/projects/section-zero-blender/work/rev-daily-u3-c6-chunk/scratch/missing/x.mp4
+PLANTS PASS 3/3 refused by name, nothing copied

@@ -1,0 +1,40 @@
+layout entries 1444 types {'dict': 1444} count_outside_dict 0
+live problems 0 exception 2 placement 1443
+camera entry tuple problems 4 exception 0 named 3
+    placement: camera_object 'Camera | Wide → Tray' is not the shot camera (layout group unit_camera); no camera-parent exception applied
+    placement 'B033' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+    placement 'Flash' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+camera entry set problems 4 exception 0 named 3
+    placement: camera_object 'Camera | Wide → Tray' is not the shot camera (layout group unit_camera); no camera-parent exception applied
+    placement 'B033' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+    placement 'Flash' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+camera entry float problems 4 exception 0 named 3
+    placement: camera_object 'Camera | Wide → Tray' is not the shot camera (layout group unit_camera); no camera-parent exception applied
+    placement 'B033' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+    placement 'Flash' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+camera entry dict group list RAISED TypeError unhashable type: 'list'
+camera entry dict group padded problems 4 exception 0 named 3
+    placement: camera_object 'Camera | Wide → Tray' is not the shot camera (layout group unit_camera); no camera-parent exception applied
+    placement 'B033' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+    placement 'Flash' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+camera entry dict group case problems 4 exception 0 named 3
+    placement: camera_object 'Camera | Wide → Tray' is not the shot camera (layout group unit_camera); no camera-parent exception applied
+    placement 'B033' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+    placement 'Flash' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+camera entry dict no group problems 4 exception 0 named 3
+    placement: camera_object 'Camera | Wide → Tray' is not the shot camera (layout group unit_camera); no camera-parent exception applied
+    placement 'B033' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+    placement 'Flash' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+camera_object unhashable list problems 3 exception 0 named 3
+    placement: camera_object ['x'] is not the shot camera (layout group unit_camera); no camera-parent exception applied
+    placement 'B033' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+    placement 'Flash' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+camera_object dict problems 3 exception 0 named 3
+    placement: camera_object {'x': 1} is not the shot camera (layout group unit_camera); no camera-parent exception applied
+    placement 'B033' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+    placement 'Flash' census parent None != layout parent 'Camera | Wide → Tray' (assets library)
+parent plant child 01 | enamel parent Tag | 01
+parent entry tuple problems 3 exception 2 named 0
+parent entry dict group unhashable RAISED TypeError unhashable type: 'list'
+parent entry int problems 3 exception 2 named 0
+parent unhashable list problems 1 exception 2 named 0

@@ -1,0 +1,14 @@
+live derived: []
+mutated spec values derived: []
+static overlap derived: []
+episode overlap derived: RAISED ValueError B023 EARLIER: overlap has unknown keys 'span' (allowed factor, mode, source, timing)
+clearance missing spec derived: []
+world dims: {1: [0.12240000000000001, 0.12240000000000001, 0.153], 2: [0.12240000000000001, 0.12240000000000001, 0.153]}
+dims rotated [hl,hb,hb]: []
+dims x doubled: ['B023 EARLIER: world_sizing record settled head 0.1224/0.153/0.2448 vs expected head 0.1224/0.1224/0.153 (arrow_seat.expected_head of the spec entry, x1/1.25/1.6) -- world head not tied to the expected head', 'B023 RECENT: world_sizing record settled head 0.1224/0.153/0.2448 vs expected head 0.1224/0.1224/0.153 (arrow_seat.expected_head of the spec entry, x1/1.25/1.6) -- world head not tied to the expected head']
+second entry stale shaft_d: ['B023 RECENT: arrow_seat record shaft_d differs from the spec entry (0.014 vs spec 0.018; spec is the only source)']
+TODO spec derived: RAISED ValueError shaft_d: not a number (str)
+NaN spec derived: RAISED ValueError shaft_d: non-finite or out of range
+bool spec derived: RAISED ValueError shaft_d: not a number (bool)
+missing-length spec derived: RAISED KeyError 'length'
+episode overlap (real shape) derived: ['B023 EARLIER: overlap.timing episode but no overlap span declared (declare the episode, or timing static for a head built once at standard x factor)', 'B023 RECENT: overlap.timing episode but no overlap span declared (declare the episode, or timing static for a head built once at standard x factor)']
