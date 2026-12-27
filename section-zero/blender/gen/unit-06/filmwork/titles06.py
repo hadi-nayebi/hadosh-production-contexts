@@ -5,10 +5,14 @@ from bisect import bisect_right
 M={};offsets={};focal={}
 FPX=1280*35/36
 def sample():
+ import camera06 as view
  # Cache points for type only. The diagram and its axes are built in the fixed film frame.
  for f in sorted(set(range(1,end+1,6))|set(range(1340,1893))|{end}):
-  sc.frame_set(f);M[f]=sc.camera.matrix_world.copy()
-  offsets[f]=(640-sc.camera.data.shift_x*1280,360+sc.camera.data.shift_y*1280);focal[f]=sc.camera.data.lens*1280/36
+  n,d,k,xy,target=view.shot(f)
+  a,q=view.camera_pose(f)
+  M[f]=Matrix.Translation(a)@q.to_matrix().to_4x4()
+  offsets[f]=tuple(xy)
+  focal[f]=k
  sc.frame_set(1)
 def world(x,y,z,f):
  f=min(M,key=lambda a:abs(f-a));m=M[f];u,v=offsets[f];k=focal[f]
@@ -86,14 +90,30 @@ def install(tips,local,far,mean,house):
  for k,x,y,size,a in [('carrack',174,330,180,1084),('kayak',179,590,189,1140),('cutter',1080,549,133,1176),('houseboat',1077,355,158,1301),('liner',1064,109,173,1241)]:
   drawing(k,1230,(x,y,.137),size,a,1325,1300)
  tag('Voyage',1063,180,20,tea,1241,1325)
- drawing('houseboat',1530,(1060,345,.253),200,1455,1640,335,.105)
+ drawing('houseboat',1530,(1094,179,.253),178,1455,1640,335,.105)
  for k in ['houseboat','cutter','liner','kayak','carrack']:
   for part in ('detail','line','gold','rim'):
    bpy.data.objects.remove(ob(k+' | '+part),do_unlink=True)
- tag('Destination',1090,133,23,tea,1360,1640,track=[(1343,1011,274),(1470,1010,198),(1640,1010,198)],leader=tips['houseboat'],side=-1)
- tag('Boatness',620,168,29,gold,1458,2060,track=[(1441,944,535),(1651,944,535),(1691,922,501),(1745,969,368),(1785,985,391),(1892,1032,515),(2060,1032,515)],leader=local,side=-1)
  import camera06 as view
+ def local_xy(f):
+  n,d,k,shift,aim=view.shot(f)
+  delta=O-aim
+  xy=view.uv(n,delta)*(k/(d-delta.dot(n)))
+  return V((shift.x+xy.x,shift.y-xy.y))
+ dest=[];label=[]
+ for f in range(1340,2061,2):
+  n,d,k,shift,aim=view.shot(f)
+  x,y=local_xy(f)
+  if f<=1640:
+   u=V(spec['chosen_tips']['houseboat'])-aim
+   xy=view.uv(n,u)*(k/(d-u.dot(n)))
+   dest.append((f,shift.x+xy.x+111,shift.y-xy.y-18))
+  if f>=1440:
+   u=smooth((f-1660)/130)
+   label.append((f,x+137-18*u,y+73-32*u))
+ tag('Destination',1090,133,23,tea,1360,1640,track=dest)
+ tag('Boatness',620,168,29,gold,1458,2060,track=label)
  anchors=[(f,view.shot(f)[3].x,view.shot(f)[3].y+62) for f in range(1690,2051,3)]
  tag('Common origin',246,644,24,ivory,1718,2050,track=anchors)
- tag('House',359,96,38,gold,1931,2075,leader=house,side=1)
+ tag('House',393,85,38,gold,1931,2075)
  sc.frame_set(1)

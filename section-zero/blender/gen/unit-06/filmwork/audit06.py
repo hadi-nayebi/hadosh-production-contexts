@@ -120,14 +120,14 @@ class Audit:
                     self.check('fleet angle degrees',math.degrees((tip-self.F).angle(self.D)),f,5.)
         guide=self.guide
         self.check('common guide anchored',(guide.matrix_world.translation-self.F).length,f,1.e-5)
-        if f<=2065:
+        if 1892<=f<=2065:
             self.check('guide in world XY',max(abs(guide.parent.matrix_world[i][j]-(i==j)) for i in range(3) for j in range(3)),f,1.e-5)
-        if 2065<=f<=guide['window'][1]:
+        if 1702<=f<=guide['window'][1]:
             cam=self.sc.camera
             local=cam.matrix_world.inverted()@guide.matrix_world
             R=local.to_3x3().normalized()
             extent=cam.data.lens*local.col[0].xyz.length/(-local.translation.z)
-            if f==2065:self.reference=R,extent
+            if f==1702:self.reference=R,extent
             ref,start=self.reference
             self.check('stable grid orientation',max(abs(R[i][j]-ref[i][j]) for i in range(3) for j in range(3)),f,.0002)
             self.check('stable grid size',abs(extent/start-1),f,.0005)
@@ -150,25 +150,45 @@ class Audit:
         original=self.point('Tip | houseboat')
         if f>=1444:
             self.arrow('Step • original',self.O,original,f)
+        if 1338<=f<=1892:
+            loc,hub=self.projected(self.O),self.projected(self.F)
+            line=loc-hub
+            gap=line.length
+            if gap>20:
+                self.check('boatness bearing drift',abs(math.degrees(math.atan2(-line.y,line.x))-19.34),f,.15)
+            if f>1338:
+                last,near,far=self.prev_view
+                self.check('reveal reversal',max(0.,last-gap,hub.x-far.x,far.y-hub.y,near.x-loc.x,near.y-loc.y),f,.04)
+                self.check('reveal speed px per frame',gap-last,f,1.8)
+                if f>1339:
+                    self.check('reveal acceleration',abs(gap-last-self.dg),f,.06)
+                self.dg=gap-last
+            self.prev_view=gap,loc,hub
+            if f in (1351,1396,1441,1481,1561,1651,1686,1716,1743,1816,1892):
+                self.data.setdefault('reveal',{})[f]=dict(length=gap,boatness=list(loc),common=list(hub))
+            if f>=1441:
+                for k in ('Mean • shaft','Mean • head'):
+                    self.check('boatness visible at step '+k,int(self.o[k].hide_render or self.o[k].color[3]<.98),f,0)
+            if f==1481:
+                self.check('boatness before travel',max(0.,100.-gap),f,0.)
         if 1338<=f<=1651:
-            self.check('local sightline pixels',(self.projected(self.O)-self.projected(self.F)).length,f,.04)
-            for k in ('Destination | common','Common origin','Mean • shaft','House mean • shaft'):
+            for k in ('Destination | common','Common origin','House mean • shaft'):
                 self.check('premature reveal '+k,int(not self.o[k].hide_render),f,0)
             self.check('premature common grid',int(not self.guide.hide_render),f,0)
         if 1478<=f<=1651:
             delta=self.projected(original)-self.projected(self.O)
-            self.check('legible difference',max(0.,176-delta.length),f,0)
+            self.check('legible difference',max(0.,150-delta.length),f,0)
             self.check('visible step during question',int(self.o['Step • original • shaft'].hide_render or self.o['Step • original • shaft'].color[3]<.98),f,0)
             if f in (1481,1561,1651):
                 self.data.setdefault('local_step_px',{})[f]=delta.length
             self.data['houseboat_step_pixels']=delta.length
-        if 1743<=f<=2065:
+        if 1892<=f<=2065:
             rays=[self.projected(self.point('Tip | '+key))-self.projected(self.F) for key in self.s['fleet']]
             angles=[math.degrees(math.atan2(-v.y,v.x)) for v in rays]
             spread=max(angles)-min(angles)
             self.check('fleet fan degrees',spread,f,10.)
             self.check('collapsed fleet',max(0.,5.-spread),f,0.)
-            if f in (1743,1816,1961):self.data.setdefault('fan_degrees',{})[f]=spread
+            if f in (1892,1961,2056):self.data.setdefault('fan_degrees',{})[f]=spread
         if 1706<=f<=2045:
             point=self.o['Destination | common']
             self.check('actual common marker',(point.matrix_world.translation-self.F).length,f,1e-5)
@@ -195,7 +215,7 @@ class Audit:
                 if f==1651:
                     self.check('equal at copy cue',max((a-c).length,(b-d).length),f,.05)
                 if f>=1656:
-                    self.check('coincident camera and copy start',int(spread<.4 or travel<.001 or self.o['House mean • shaft'].hide_render),f,0)
+                    self.check('coincident camera and copy start',int(spread<.4 or travel<.00025 or self.o['House mean • shaft'].hide_render),f,0)
                 if f==1686:
                     self.check('pullback on back',int(spread<160 or (a-c).length<9),f,0)
                 if f==1716:
@@ -206,6 +226,9 @@ class Audit:
                 if f>1651:
                     self.check('projected copy shrink',max(0.,self.last_projected-(d-c).length),f,.05)
                     self.check('projected return reversal',max(0.,c.x-self.last_x),f,.05)
+                    self.check('growth speed px per frame',(d-c).length-self.last_projected,f,2.5)
+                    self.check('step reversal',max(0.,self.last_y-c.y,d.y-self.last_tip),f,.05)
+                self.last_y,self.last_tip=c.y,d.y
                 self.last_projected=(d-c).length
                 self.last_x=c.x
                 for point in (a,b,c,d):

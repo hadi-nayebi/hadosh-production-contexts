@@ -44,7 +44,7 @@ for ruler in rulers:
 reference=view.camera_pose(2065)[1].inverted()
 _,d0,k0,_,_=view.shot(2065)
 tilt=[];sizes=[]
-for f in range(2065,2253):
+for f in list(range(1695,1893))+list(range(2065,2253)):
  _,d,k,_,_=view.shot(f)
  q=view.camera_pose(f)[1]@reference
  if tilt and q.dot(tilt[-1][1])<0:q.negate()
@@ -116,7 +116,6 @@ for j,k in enumerate(names):
   dx=min(.26*distpx,(11.0 if bright else 9.0) if f>=1468 else (14.0 if bright else 11.2))
   fraction=dx*zp/max(.00001,zq*(distpx-dx)+zp*dx)
   neck=zp+(zq-zp)*fraction
-  taper=smooth((f-1338)/132)
   radius=min(.014,(4.6 if bright else 3.4)*neck/zoom)
   length=min(.105,(finish-startpt).length*fraction)
   heads.append((f,radius,length))
@@ -134,12 +133,12 @@ for j,k in enumerate(names):
    keys(o,'color',idx,[(1,rgba[idx]),(672,rgba[idx]),(863,v)]+beats)
 # Restore the mean as a point on the opening frame. During the side view it reaches the real local hub.
 ms,mh=addshaft('Mean • shaft','Mean • head',far,local,dawn,
- [(1,.00035),(1340,.00042)]+follow_radius(1651,2.65,2.24)+[(1892,.0034)],
- [(1,.0009,.003),(1350,.001,.006)]+follow_cap(1651,6,16,6,16)+[(1892,.009,.025)],
- [(1,1),(25,1),(50,0),(1651,0),(1676,1),(2020,1),(2108,0)],[(1,49),(1652,2107)])
+ [(1,.00035),(1340,.00042)]+follow_radius(1396,2.8,2.24)+[(1892,.0034)],
+ [(1,.0009,.003),(1350,.001,.006)]+follow_cap(1396,7.2,18,6,16)+[(1892,.009,.025)],
+ [(1,1),(25,1),(50,0),(1395,0),(1436,1),(2020,1),(2108,0)],[(1,49),(1396,2107)])
 mh.color=(1,.68,.12,1)
 hearth=solid(ob('Distant | hearth'),dawn);hearth.parent=local
-size(hearth,[(1,.00035),(30,.0007),(680,.00092),(1260,.0009),(1338,.0009)]+follow_radius(1341,7.8,3.55)+[(1892,.0054)])
+size(hearth,[(1,.00035),(30,.0007),(680,.00092),(1260,.0009),(1338,.0009)]+follow_radius(1341,4.4,3.55)+[(1892,.0054)])
 show(hearth,[(1,0),(18,1),(2050,1),(2108,0)],[(2,2107)])
 # Compare the original step with a translated, growing copy of the same vector.
 start=empty('Tail | copy');endcopy=empty('Tip | copy');endcopy.parent=start

@@ -5,8 +5,8 @@ E=B.spec(str(S),'entrance')
 D=d4;H=V(spec['house_direction']).normalized();Z=spec['distance']
 K=1280*35/36;D0=C['map_distance']
 A=orbit(C['comparison_azimuth'],C['comparison_elevation'],1)
-N=orbit(C['close_azimuth'],C['close_elevation'],1)
-orig=V(C['map_center']);near=V(C['local_center']);common=V(C['comparison_origin'])
+from functools import lru_cache
+orig=V(C['map_center']);common=V(C['comparison_origin'])
 def ease(x):
  x=min(1,max(0,x))
  return x*x*x*(10+x*(-15+x*6))
@@ -36,40 +36,50 @@ def closing(t):
  return Quaternion().slerp(A.rotation_difference(H),t)@qcam(A)@Quaternion().slerp(turn,smooth(t))
 def framing(n,d,w):
  return w*(d-Z*n.dot(D))/(Z*uv(n,D).length)
+# Carry the projection of boatness along one screen direction. Solve the
+# yaw and focal length together for the requested separation and copy size.
+# The camera remains level and the actual tips do not move with the camera.
+ray=uv(A,D).normalized()
+dend=C['comparison_lens_distance']
+zend=framing(A,dend,C['comparison_width'])
+end_step=zend*Z*uv(A,H).length/(dend-Z*A.dot(H))
+def separation(f):
+ t=max(0.,min(1.,(f-C['reveal_start'])/(land-C['reveal_start'])))
+ return C['comparison_width']*(smooth(t)+C['early_share']*(t*(1-t))**2)
+def orbit_level(delta):
+ r=D.xy.length
+ p=r*math.cos(delta)
+ elev=math.atan2(D.z,p)-math.asin((ray.y/ray.x)*r*math.sin(delta)/math.hypot(D.z,p))
+ az=math.atan2(D.x,-D.y)-delta
+ return orbit(math.degrees(az),math.degrees(elev),1)
+@lru_cache(None)
 def shot(f):
  if f<=1338:
   t=smooth((f-1)/73);d=(Matrix(E['camera']).translation-O).length
   return D,d+(D0-d)*t,K,V((640,360)).lerp(orig,t),O
- if f<=launch:
-  # Look along boatness. Both origins project to one point. Ease toward the
-  # houseboat without exposing the shaft behind it. Frame the true difference.
-  start,rest=C['local_focus']
-  u=.93*smooth((f-start)/(rest-start))+.07*smooth((f-start)/(launch-start))
-  d=(D0+Z)*(C['close_distance']/(D0+Z))**u
-  step3=H*spec['step']
-  initial=K*uv(D,step3).length/(D0-step3.dot(D))
-  wanted=initial+(C['local_step_pixels']-initial)*u
-  k=wanted*(d-Z-step3.dot(D))/uv(D,step3).length
-  return D,d,k,orig.lerp(near,u),FAR
  if f<land:
-  # Film the travelling arrow with the same clock as the physical copy.
-  # Its base rides the mean. The lens follows the real step as it grows.
-  turn,apex=C['copy_arc']
-  a=smooth(min(1.,(f-launch)/(turn-launch))**C['return_curve'])
-  v=smooth((f-turn)/(land-turn))
-  n=D.slerp(N,a) if f<turn else orbit(C['close_azimuth']*(1-v)+C['comparison_azimuth']*v,C['close_elevation']*(1-v)+C['comparison_elevation']*v,1)
-  d=C['close_distance']*(C['comparison_lens_distance']/C['close_distance'])**v
-  q=step(f)
+  start,rest=C['local_focus']
+  focus=smooth((f-start)/(rest-start))
+  d=(D0+Z)*(dend/(D0+Z))**focus
+  initial=K*uv(D,H).length*spec['step']/(D0-spec['step']*D.dot(H))
+  q=spec['copy'][max(0,f-launch)][1]/Z
   base=D*(Z*(1-q))
-  apex3=base+H*(spec['step']+(Z-spec['step'])*q)
-  def project(u):return uv(n,u)/(d-u.dot(n))
-  final=framing(A,C['comparison_lens_distance'],C['comparison_width'])*Z*uv(A,H).length/(C['comparison_lens_distance']-Z*A.dot(H))
-  pixels=C['local_step_pixels']+(final-C['local_step_pixels'])*q**C['copy_growth_power']
-  k=pixels/(project(apex3)-project(base)).length
-  relative=k*project(base)
-  x=near.x+(common.x-near.x)*q
-  y=near.y+(apex-near.y)*smooth((f-launch)/(turn-launch))+(common.y-apex)*v
-  return n,d,k,V((x-relative.x,y+relative.y)),FAR
+  tip=base+H*(spec['step']+(Z-spec['step'])*q)
+  length=initial+(C['local_step_pixels']-initial)*focus+(end_step-C['local_step_pixels'])*step(f)
+  gap=separation(f)
+  lo,hi=0.,math.radians(90)
+  for i in range(25):
+   delta=(lo+hi)*.5
+   n=orbit_level(delta) if gap else D
+   def project(pt):return uv(n,pt)/(d-n.dot(pt))
+   k=length/(project(tip)-project(base)).length
+   if not gap:break
+   if k*project(D*Z).length<gap:lo=delta
+   else:hi=delta
+  s=min(1.,gap/separation(launch))
+  screen=V((ray.x,-ray.y))
+  center=orig.lerp(common+screen*C['comparison_width'],s+s*s*(1-s))
+  return n,d,k,center-screen*gap,FAR
  if f<=2065:
   d=C['comparison_lens_distance']
   return A,d,framing(A,d,C['comparison_width']),common,FAR
