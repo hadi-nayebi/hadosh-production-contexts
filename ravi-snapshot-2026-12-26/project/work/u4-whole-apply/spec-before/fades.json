@@ -1,0 +1,15 @@
+{
+ "_status": "filled U4-SPEC-FILL Dec 26 2026 from accepted v3 dump (check_dump PASS, 1962 frames); owned TODO rows name their job",
+ "schema": "sz-fades/1",
+ "property": "sz_fade",
+ "layer": "fades",
+ "kit": "kit/fades.py apply_spec / key_fade; sz_fade on the library reference (ensure_fade_property), never on override members",
+ "groups": [],
+ "no_gen_fade": [
+  {
+   "what": "v3 two-layer compositor (ViewLayer + Under the prints, Mix Fac constant 0.0, no fcurves)",
+   "objects": [],
+   "reason": "Fac 0 for all 1962 frames: the Under-the-prints layer and its 45 Clear copies never reach the picture (check_dump --exclude-clear-copies 45); GEN is the one ViewLayer, so no kit fade replaces it"
+  }
+ ]
+}
