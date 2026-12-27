@@ -1,0 +1,16 @@
+boat galleon    head_len 0.153000 builder_keys 126 plan_max_err 1.009e-05 blender_max_err 1.009e-05 at f185
+boat yacht      head_len 0.153000 builder_keys 127 plan_max_err 1.008e-05 blender_max_err 1.012e-05 at f185
+boat runabout   head_len 0.153000 builder_keys 128 plan_max_err 1.037e-05 blender_max_err 1.046e-05 at f185
+boat canoe      head_len 0.126378 builder_keys 127 plan_max_err 1.014e-05 blender_max_err 1.011e-05 at f185
+boat kayak      head_len 0.126378 builder_keys 127 plan_max_err 2.656e-05 blender_max_err 2.693e-05 at f183
+boat coracle    head_len 0.153000 builder_keys 128 plan_max_err 1.021e-05 blender_max_err 1.038e-05 at f187
+boat longship   head_len 0.153000 builder_keys 127 plan_max_err 1.888e-05 blender_max_err 1.892e-05 at f129
+boat trireme    head_len 0.153000 builder_keys 127 plan_max_err 1.170e-05 blender_max_err 1.174e-05 at f129
+boat carrack    head_len 0.153000 builder_keys 126 plan_max_err 2.664e-05 blender_max_err 2.666e-05 at f183
+boat hovercraft head_len 0.153000 builder_keys 127 plan_max_err 1.007e-05 blender_max_err 1.000e-05 at f185
+boat houseboat  head_len 0.095931 builder_keys 166 plan_max_err 1.867e-05 blender_max_err 1.867e-05 at f269
+boat speedboat  head_len 0.095931 builder_keys 156 plan_max_err 4.181e-05 blender_max_err 4.178e-05 at f216
+boat cutter     head_len 0.095931 builder_keys 126 plan_max_err 1.468e-05 blender_max_err 1.464e-05 at f131
+HEADZ BLENDER max_err 4.178e-05 u worst speedboat f216 tol 5e-5 PASS
+HEADZ census: head_z boats 13 rig channels 65 span 1 1962 judged 65 unjudged 0
+HEADZ RIG census PASS: QUATERNION roots, root location unkeyed, Length/Head key counts equal, boats 13

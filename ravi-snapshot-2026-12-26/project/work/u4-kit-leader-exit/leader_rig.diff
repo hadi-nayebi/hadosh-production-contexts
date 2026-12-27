@@ -1,0 +1,47 @@
+98c98
+<     colour?, shadow: false, enter: {frame, frames, mode: 'fade'}}.
+---
+>     colour?, shadow: false, enter: {frame, frames, mode: 'fade'}, exit?: {frame, frames, mode?: 'fade'}}.
+134a135
+>     leader_exit(spec, lid, ent)          # optional exit; refuses bad values by name (U4-KIT-LEADER-EXIT)
+137a139,170
+> def leader_exit(spec, lid, ent):
+>     """Optional `exit: {frame, frames, mode?: 'fade'}` (U4-KIT-LEADER-EXIT, Dec 26 2026; Hadi's story rule: a leader
+>     leaves with its label). Absent -> None (behaviour identical to before the option existed). The line is
+>     stretched by Stretch To, so its length/scale cannot carry keys (P3): the exit is a fade on sz_fade over the
+>     label's shrink frames, keyed by the caller through fades.key_fade(line, frame, frame + frames, 'exit').
+>     Refused by name: non-dict, unknown key, mode other than 'fade', frame/frames not an int (bool, float, str
+>     refused), frames <= 0, an exit that starts before the enter fade has ended (key_fade refuses overlapping
+>     events on one control; frame must be > enter.frame + enter.frames)."""
+>     if 'exit' not in spec or spec.get('exit') is None:
+>         return None
+>     ex = spec['exit']
+>     if not isinstance(ex, dict):
+>         raise ValueError('%s: exit must be {frame, frames, mode: "fade"}, got %r' % (lid, ex))
+>     unk = sorted(str(k) for k in ex if k not in ('frame', 'frames', 'mode'))
+>     if unk:
+>         raise ValueError('%s: exit key(s) %s not consumed (exit takes frame, frames, mode)' % (lid, unk))
+>     if ex.get('mode', 'fade') != 'fade':
+>         raise ValueError('%s: exit.mode must be "fade" (length/scale keys fight Stretch To), got %r'
+>                          % (lid, ex.get('mode')))
+>     for k in ('frame', 'frames'):
+>         v = ex.get(k)
+>         if isinstance(v, bool) or not isinstance(v, int) or not 0 <= v <= 100000:
+>             raise ValueError('%s: exit.%s must be an int frame, got %r' % (lid, k, v))
+>     if ex['frames'] < 1:
+>         raise ValueError('%s: exit.frames must be >= 1, got %r' % (lid, ex['frames']))
+>     if ex['frame'] <= ent['frame'] + ent['frames']:
+>         raise ValueError('%s: exit.frame %d must be after the enter fade ends (enter %d+%d = %d); one control cannot '
+>                          'carry overlapping fades' % (lid, ex['frame'], ent['frame'], ent['frames'],
+>                                                        ent['frame'] + ent['frames']))
+>     return {'frame': ex['frame'], 'frames': ex['frames'], 'mode': 'fade'}
+> 
+> 
+183c216,220
+<     return line, a, b, {'frame': ent['frame'], 'frames': ent['frames'], 'mode': 'fade'}
+---
+>     req = {'frame': ent['frame'], 'frames': ent['frames'], 'mode': 'fade'}
+>     ex = leader_exit(spec, lid, ent)
+>     if ex is not None:                  # absent exit: request identical to before U4-KIT-LEADER-EXIT
+>         req['exit'] = ex
+>     return line, a, b, req

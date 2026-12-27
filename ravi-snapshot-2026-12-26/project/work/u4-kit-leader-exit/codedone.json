@@ -1,0 +1,118 @@
+{
+ "jobs": [
+  {
+   "id": "U4-KIT-LEADER-EXIT",
+   "status": "code-done",
+   "finished_code_at": "2026-12-26T15:52:00-05:00",
+   "note": "kit leader exit option: arrow_layer LEADER_ITEM_KEYS += exit; leader_rig.leader_exit validates exit {frame, frames, mode?:fade} by name (int, frames>=1, frame > enter end); build_leader adds req['exit'] only when declared; build_leaders(fade=None) calls new arrow_layer.key_leader_exit -> fades.key_fade(line, f, f+n, 'exit', hide_after=True, carriers=[line]). Absent exit identical (leader plan snapshot of 8 Unit 3 spec dirs byte-identical; Unit 3 chunk dryruns 0 leader-related diff lines; the 3 non-leader diff lines come from U5-ARROW-3D's concurrent tip_arrows edit of arrow_layer/dryrun). Overrun cause: cpulock contention (test_arrow_logic 10 min wall, ~2.5 min CPU, cpu pressure avg10 ~80). Flag: Unit 4 spec/leaders.json SO-5 leaders carry enter.frame -7, which validate_leader_spec refuses (old and new kit: enter.frame must be 0..100000) -- owner of spec/leaders must resolve before C1 build_leaders.",
+   "code_done": {
+    "derived": [
+     {
+      "claim": "selftest_leader_fade 25/25 PASS incl. Unit 4 enter/exit keys and KB old kit FAILS",
+      "source": "kit/selftest_leader_fade.py output",
+      "basis": "fake-bpy leader fade selftest, all checks; Unit 4 values enter -7 over 8, exit 3 over 14",
+      "cwd": "PROJ",
+      "command": "python3 kit/selftest_leader_fade.py",
+      "log": "work/u4-kit-leader-exit/after/selftest_leader_fade.py.log"
+     },
+     {
+      "claim": "test_arrow_logic ALL PASS 842 checks incl. exit accepted and refusals by name",
+      "source": "kit/test_arrow_logic.py output",
+      "basis": "whole test file",
+      "cwd": "PROJ",
+      "command": "python3 kit/test_arrow_logic.py",
+      "log": "work/u4-kit-leader-exit/after/test_arrow_logic.py.log"
+     },
+     {
+      "claim": "test_arrow_layer PASS 176/176 incl. plan accepts exit, exit reaches fade request, bad exit refused at build",
+      "source": "kit/test_arrow_layer.py output",
+      "basis": "whole test file",
+      "cwd": "PROJ",
+      "command": "python3 kit/test_arrow_layer.py",
+      "log": "work/u4-kit-leader-exit/after/test_arrow_layer.py.log"
+     },
+     {
+      "claim": "known-bad probe 6/6: old kit refuses exit in plan and silently accepts bad exit values; new kit accepts/refuses",
+      "source": "work/u4-kit-leader-exit/known_bad_probe.py output",
+      "basis": "backup_src pre-leaderexit copies vs live kit",
+      "cwd": "PROJ",
+      "command": "python3 work/u4-kit-leader-exit/known_bad_probe.py",
+      "log": "work/u4-kit-leader-exit/after/known_bad_probe.log"
+     },
+     {
+      "claim": "leader plan IDENTICAL before/after; chunk dryruns no leader-related diff lines",
+      "source": "work/u4-kit-leader-exit/after/dryrun_leader_filter.log",
+      "basis": "8 Unit 3 spec dirs with leaders.json; dryrun chunks 2189-2948 2949-3461 3462-4084, 0 leader-related lines each",
+      "cwd": "PROJ",
+      "command": "python3 work/u4-kit-leader-exit/leader_plan_snapshot.py",
+      "log": "work/u4-kit-leader-exit/after/dryrun_leader_filter.log"
+     }
+    ],
+    "hostile": [
+     {
+      "shape": "exit.frames 0 / negative",
+      "result": "refused by name: '<leader id>: exit.frames must be >= 1' / 'exit.frames must be an int frame'"
+     },
+     {
+      "shape": "exit.frames wrong type (str, float, bool, None)",
+      "result": "refused by name: '<leader id>: exit.frames must be an int frame, got ...'"
+     },
+     {
+      "shape": "exit not a dict / unknown key / mode grow",
+      "result": "refused by name: exit must be {frame, frames, mode}, exit key(s) [...] not consumed, exit.mode must be fade"
+     },
+     {
+      "shape": "exit overlapping the enter fade",
+      "result": "refused by name: '<leader id>: exit.frame N must be after the enter fade ends'"
+     }
+    ]
+   },
+   "prose_count_evidence": {
+    "claim": "none",
+    "reason": "no evidence prose file written; every count quoted is in code_done.derived, bound to its log by the code-done gate"
+   },
+   "census_evidence": {
+    "censuses": [
+     {
+      "source": "every Unit 1-3 spec dir holding leaders.json (glob unit[123]-build/spec*/leaders.json; Units 1-2 have none)",
+      "source_count": 8,
+      "judged_count": 8,
+      "named_unjudged_count": 0,
+      "unjudged_reasons": [],
+      "command": "python3 work/u4-kit-leader-exit/leader_plan_snapshot.py",
+      "cwd": "PROJ",
+      "log": "work/u4-kit-leader-exit/after/dryrun_leader_filter.log"
+     }
+    ]
+   }
+  },
+  {
+   "id": "REV-U4-KIT-LEADER-EXIT",
+   "type": "review",
+   "unit": "U4",
+   "kind": "video",
+   "est_min": 4,
+   "status": "scheduled",
+   "created": "2026-12-26T15:52:00-05:00",
+   "reviews": [
+    "U4-KIT-LEADER-EXIT"
+   ],
+   "depends_on": [
+    "U4-KIT-LEADER-EXIT"
+   ],
+   "request": "H148",
+   "skills": [
+    "~/workspace/custom-skills/worker_review/SKILL.md",
+    "~/workspace/custom-skills/section_zero_standards/SKILL.md"
+   ],
+   "task": "Review kit leader exit (U4-KIT-LEADER-EXIT): diffs work/u4-kit-leader-exit/leader_rig.diff + arrow_layer.mine.diff (arrow_layer also carries U5-ARROW-3D edits, not in scope). Rerun python3 kit/selftest_leader_fade.py, work/u4-kit-leader-exit/known_bad_probe.py, leader_plan_snapshot.py (cmp vs before/leader_plan.json). Judge: exit fade on sz_fade mirrors label shrink f3-17 (Unit 4 SO-5), presence hidden from f18, enter keys kept; absent exit unchanged for Units 1-3; refusals by name. Note open flag: SO-5 leaders' enter.frame -7 is refused by validate_leader_spec (pre-existing, not this job).",
+   "claim_proof": {
+    "scope": "single",
+    "boundary": "kit/leader_rig.py leader_exit + build_leader req; kit/arrow_layer.py LEADER_ITEM_KEYS, build_leaders exit call, key_leader_exit; kit selftest additions. Out of scope: spec/ writes, U5-ARROW-3D tip_arrows edits in arrow_layer/dryrun_build, enter.frame -7 refusal, labels.py, fades.py",
+    "reference": "unit4-build/spec-rows-B-fill.json SO-5 requires_kit (exit frame 3, 14 frames, 3 leaders) + kit/fades.key_fade semantics + backup_src pre-leaderexit copies",
+    "known_bad": "old kit: plan_leaders refuses exit; validate silently accepts frames 0/'x'; enter-only leader still drawn f18-46 (selftest KB line)",
+    "live_shape": "selftest_leader_fade PASS 25/25, test_arrow_logic ALL PASS 842, test_arrow_layer PASS 176/176, known_bad_probe 6/6, leader plan identical"
+   }
+  }
+ ]
+}
