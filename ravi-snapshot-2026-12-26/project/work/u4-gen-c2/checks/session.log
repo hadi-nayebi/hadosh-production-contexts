@@ -1,0 +1,33 @@
+== 18:22:32 preflight 681-1298
+== 18:25:32 preflight rc 0
+PREFLIGHT scoped /home/hatch/workspace/projects/section-zero-blender/unit4-build/spec-chunk-0681-1298 681 1298
+PREFLIGHT prefix ok (L0-L4b)
+PREFLIGHT L5_look groups 183 faults 0
+PREFLIGHT L5b_fades ok
+PREFLIGHT L6_camera ok
+PREFLIGHT L6b_rigs ok
+PREFLIGHT L6d_camera_children ok
+PREFLIGHT L6e_facing ok
+PREFLIGHT L6c_grid ok
+PREFLIGHT L7_sound ok
+PREFLIGHT verify ok
+PREFLIGHT FAULTS total 0
+== 18:25:32 build c02 681-1298
+== 18:27:42 build c02 rc 0
+ab774922b49447a4b9bf82ace2fadfb80e1ea705d5abc0d8728b618dff6adce1  unit4-build/Picture-04-GEN-c02.blend
+== 18:27:42 dump c02 651-1328
+== 18:32:47 dump c02 rc 0
+== 18:32:47 retime c02
+== 18:32:58 retime c02 rc 0
+RETIME {"old_frames": 1962, "new_frames": 1950, "curves": 1545, "keys_moved": 13864, "keys_removed_in_dropped_frames": 254, "actions_made_local": 0, "fractional_keys": 6, "curve_mismatches": 0, "seconds": 4.5}
+RETIME SAVED /home/hatch/workspace/projects/section-zero-blender/unit4-build/Picture-04-GEN-c02-retimed.blend
+== 18:32:58 build c01 1-680 (NE-1 re-draft)
+== 18:35:30 build c01 rc 0
+dcb322350550966f4eed4846a12348a8023023374460550221d77f78bbc7395a  unit4-build/Picture-04-GEN-c01.blend
+== 18:35:30 dump c01 1-710
+== 18:38:47 dump c01 rc 0
+== 18:38:47 retime c01
+== 18:39:06 retime c01 rc 0
+RETIME {"old_frames": 1962, "new_frames": 1950, "curves": 1551, "keys_moved": 13864, "keys_removed_in_dropped_frames": 254, "actions_made_local": 0, "fractional_keys": 6, "curve_mismatches": 0, "seconds": 13.3}
+RETIME SAVED /home/hatch/workspace/projects/section-zero-blender/unit4-build/Picture-04-GEN-c01-retimed.blend
+== 18:39:06 SESSION DONE
