@@ -1,0 +1,111 @@
+{
+ "_status": "filled U4-SPEC-FILL Dec 26 2026 from accepted v3 dump (check_dump PASS, 1962 frames); owned TODO rows name their job",
+ "order": [
+  "render",
+  "sets",
+  "assets",
+  "dictionary_rig",
+  "layout",
+  "anim",
+  "look",
+  "camera",
+  "sound",
+  "u4-hide-render",
+  "fades",
+  "arrows",
+  "leaders",
+  "boats_map",
+  "photo",
+  "intended-differences"
+ ],
+ "new_layers_vs_u2": {
+  "arrows": "P1/P2/P5c seat + world sizing",
+  "leaders": "P3/P4 Stretch To leaders, shadow off",
+  "boats_map": "P5a story XY, no camera input",
+  "photo": "post-build B033 print re-exposure spec (U3-PHOTO-APPLY); read by kit/photo_apply.py after the chunk build, not a build_unit layer",
+  "builder_support": "kit/arrow_seat.py, kit/leader_rig.py, kit/world_sizing.py merged into kit/ (kit-staging retired); build_unit layer wiring is GEN work"
+ },
+ "reference": {
+  "blend": "unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v3.blend",
+  "sha256": "e6ecc3aafe98557c0d0aa69472a14cc98b487729cd687cd3354fb0f38dc24901",
+  "movie": "unit4-ravi-v2/deliver/Unit-04-Ravi-v3.mp4"
+ },
+ "inputs": {
+  "unit4-build/dump/dump-v3.json": "0d2e6e3cd288c4b7731b4611ae3c85e6ab8cb36a3f10e65a3f2eecaefb162d8a",
+  "unit4-build/dump/keys-v3.json": "ea748dc3d8452255ca562bf6105d8532577aeed3baeebb1e684fc1443e6990f9",
+  "unit4-build/dump/extras-v3.json": "8ef34f72a964b260bf3176dbcd30650a602c26db5c19689ad6f5593f2ffa90f7",
+  "unit4-build/dump/geom-v3.json": "4d12fbda67cd0581203db27f27956c8cdbe46e76e269b05893dca9eb5674a1eb",
+  "unit4-build/dump/sdna-v3.json": "99bf051bace0e92c10147c9e156a2e24ce7f9d3b153d1e6d21a84e54a7921a56",
+  "unit4-build/dump/v3.json": "b04ea8ae161c04137a99e6170121c66d00fd5591fb6512a11f385af1564c25bd",
+  "unit4-build/dump/v3.mw.f32": "1aa744a32eb8dc9c56e58f12dfbf329d9bd2d717eb342099d74e8c9cf08ebc72",
+  "unit4-build/dump/v3.col.f32": "969d7ad76255286c9be1e704c9915a608106e5797e5558ad61274dad6e63599e",
+  "unit4-build/dump/v3.pres.u8": "7e4ea67184e1c7444a1b18fddd3cf72e96e8cadfdfe282a62d50fd01a1b4cab5",
+  "unit4-build/dump/v3.ch.f32": "f2da574d111e0836bfcbe1fea6ed5816b96f0109c436b22841c45ff64f627580",
+  "unit4-build/assets/groups.json": "d2279057b508ea48d95f3ae35dcaf15cdef1ef673be27732308b05be1f87dd1c",
+  "unit4-ravi-v2/work/audio/u4-v2.json": "7352b6daad6a7d90583f21f8c831d0e9220a18c5a904e2a70f8a7bc10656016f",
+  "clean-music/units/u4-effects.json": "2bfbe6789ccfffa4abd5624f30b097d2f1c692a1ff52645cb827d86dfeac2c7c",
+  "unit3-build/spec/sets.json": "9b1c11a79ab4cbdb9b19872f67b807794229d0b8ffe5962a8f7c66d9d3dbc715",
+  "unit3-build/spec/arrows.json": "fe105b2e75946e0abd6c9047fa35f55b9c934725c216da2ac4e0423b4ea15c6b",
+  "unit3-build/spec/leaders.json": "8722c664ea1747411a5004095a498d24e1248febab332ed12f1a1a8857dce878"
+ },
+ "counts": {
+  "objects": 1376,
+  "kept": 1135,
+  "groups": {
+   "deleted:leftover": 100,
+   "excluded:kit_built": 141,
+   "rigged_assets:dictionary": 39,
+   "static_set": 626,
+   "u4_props:03.02   /   Size and history": 30,
+   "u4_props:03.04   /   Direction and comparison": 68,
+   "u4_props:04.01    /   Size, history and speed": 314,
+   "u4_props:05  •  Terminal & keyboard": 2,
+   "u4_props:06  •  B007   /   The idea": 1,
+   "u4_props:07  •  B001–03   /   The task": 2,
+   "u4_props:B048  •  Inside the computer": 3,
+   "u4_props:Printed surfaces": 33,
+   "u4_props:Scene Collection": 6,
+   "unit_camera": 1,
+   "deleted_sign_rows": 10
+  },
+  "anim_channels": 550,
+  "static": 513,
+  "look": 553,
+  "decimated_channels": 53,
+  "hide_objects": 408,
+  "always_visible": 711,
+  "always_hidden": 13,
+  "delta_objects": 14,
+  "layout_objects": 1132,
+  "dropped_by_decision": 3
+ },
+ "c1_layers_read": [
+  "render",
+  "sets",
+  "assets",
+  "dictionary_rig",
+  "layout",
+  "anim",
+  "look",
+  "camera",
+  "sound",
+  "u4-hide-render",
+  "fades",
+  "arrows",
+  "leaders",
+  "boats_map"
+ ],
+ "declared_zero": "Declared zero: the kit builds none (no vertex groups, no UV except Photo | Full frame, no particles, colour attributes, rigid bodies, grease pencil, speakers/sounds, volumes, armatures/lattices/metaballs, node groups, palettes/brushes, masks/clips); object colour white. Only library = kit/workshop_set.blend (+ kit grid asset).",
+ "declared_text": "OFL licence texts travel with the kit fonts (declared); START HERE note dropped; use_module False, no handlers but the internal loader; factory-default workspaces/screens, use_pin_scene False.",
+ "decisions_applied": {
+  "file": "spec/DECISIONS-APPLIED.json",
+  "c1_rows": 84,
+  "counts": {
+   "spec": 31,
+   "pending": 18,
+   "kit": 26,
+   "declared": 5,
+   "none": 4
+  }
+ }
+}
