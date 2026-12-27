@@ -1,0 +1,315 @@
+{
+ "_status": "NOT LOADED by build_unit: spec fill Dec 26 2026 from accepted v5g dump (2346f -> GEN 2323f, scope GEN 1-2323); owned TODO rows name their job",
+ "layer": "facing",
+ "job": "U6-SPEC-FONT-ROT",
+ "why": "CRUDE-C1-FAULTS fault 3: kit/build_unit.py + kit/asset_place.py have no facing consumption (grep DAMPED_TRACK/facing: only kit/rigs.py camera), so the declaration waits here, NOT loaded by build_unit",
+ "method": "Damped Track constraint on the label override, target = shot camera, track_axis TRACK_Z, rotation only (position/scale stay world-placed from layout+anim); rest rotation in layout.json is first-drawn v5g facing",
+ "owner": "TODO_DUMP:kit facing declaration route (anim facing list -> Damped Track TRACK_Z) + Blender proof owner KIT-TEXT-FACING",
+ "scope_gen": [
+  1,
+  2323
+ ],
+ "threshold_deg": 1.0,
+ "classification": "measured rotation change relative to camera over drawn frames in scope; engraved >1deg keyed in anim, label <=1deg facing by constraint",
+ "facing": [
+  "Common origin",
+  "Destination",
+  "Drum 1 engraved 02 width",
+  "Drum 1 engraved 03 length",
+  "House",
+  "ID cutter",
+  "ID houseboat",
+  "Role cutter",
+  "Role houseboat"
+ ],
+ "census": {
+  "Boatness": {
+   "kind": "engraved",
+   "rot_change_deg": 3.1336,
+   "first_drawn": 1392,
+   "drawn": 691
+  },
+  "Common origin": {
+   "kind": "label",
+   "rot_change_deg": 0.0,
+   "first_drawn": 1785,
+   "drawn": 74
+  },
+  "Destination": {
+   "kind": "label",
+   "rot_change_deg": 0.0,
+   "first_drawn": 1360,
+   "drawn": 698
+  },
+  "Drum 1 engraved 00 size": {
+   "kind": "engraved",
+   "rot_change_deg": 39.3887,
+   "first_drawn": 102,
+   "drawn": 622
+  },
+  "Drum 1 engraved 01 mass": {
+   "kind": "engraved",
+   "rot_change_deg": 39.3887,
+   "first_drawn": 700,
+   "drawn": 24
+  },
+  "Drum 1 engraved 02 width": {
+   "kind": "label",
+   "rot_change_deg": 0.0,
+   "first_drawn": 697,
+   "drawn": 1
+  },
+  "Drum 1 engraved 03 length": {
+   "kind": "label",
+   "rot_change_deg": 0.0,
+   "first_drawn": 707,
+   "drawn": 1
+  },
+  "Drum 1 engraved 04 crew": {
+   "kind": "engraved",
+   "rot_change_deg": 18.0178,
+   "first_drawn": 724,
+   "drawn": 4
+  },
+  "Drum 1 engraved 05 draft": {
+   "kind": "engraved",
+   "rot_change_deg": 67.1738,
+   "first_drawn": 724,
+   "drawn": 14
+  },
+  "Drum 1 engraved 06 range": {
+   "kind": "engraved",
+   "rot_change_deg": 97.233,
+   "first_drawn": 727,
+   "drawn": 35
+  },
+  "Drum 1 engraved 07 price": {
+   "kind": "engraved",
+   "rot_change_deg": 56.8971,
+   "first_drawn": 736,
+   "drawn": 620
+  },
+  "Drum 2 engraved 00 age": {
+   "kind": "engraved",
+   "rot_change_deg": 22.8482,
+   "first_drawn": 121,
+   "drawn": 603
+  },
+  "Drum 2 engraved 01 range": {
+   "kind": "engraved",
+   "rot_change_deg": 22.8482,
+   "first_drawn": 700,
+   "drawn": 24
+  },
+  "Drum 2 engraved 02 fuel": {
+   "kind": "engraved",
+   "rot_change_deg": 10.4483,
+   "first_drawn": 724,
+   "drawn": 3
+  },
+  "Drum 2 engraved 03 depth": {
+   "kind": "engraved",
+   "rot_change_deg": 60.9631,
+   "first_drawn": 724,
+   "drawn": 12
+  },
+  "Drum 2 engraved 04 crew": {
+   "kind": "engraved",
+   "rot_change_deg": 98.2761,
+   "first_drawn": 726,
+   "drawn": 18
+  },
+  "Drum 2 engraved 05 width": {
+   "kind": "engraved",
+   "rot_change_deg": 95.5308,
+   "first_drawn": 735,
+   "drawn": 17
+  },
+  "Drum 2 engraved 06 draft": {
+   "kind": "engraved",
+   "rot_change_deg": 98.3119,
+   "first_drawn": 743,
+   "drawn": 18
+  },
+  "Drum 2 engraved 07 weight": {
+   "kind": "engraved",
+   "rot_change_deg": 99.1039,
+   "first_drawn": 751,
+   "drawn": 20
+  },
+  "Drum 2 engraved 08 length": {
+   "kind": "engraved",
+   "rot_change_deg": 98.5459,
+   "first_drawn": 760,
+   "drawn": 25
+  },
+  "Drum 2 engraved 09 volume": {
+   "kind": "engraved",
+   "rot_change_deg": 101.2535,
+   "first_drawn": 769,
+   "drawn": 46
+  },
+  "Drum 2 engraved 10 capacity": {
+   "kind": "engraved",
+   "rot_change_deg": 57.4039,
+   "first_drawn": 782,
+   "drawn": 574
+  },
+  "Drum 3 engraved 00 speed": {
+   "kind": "engraved",
+   "rot_change_deg": 17.5749,
+   "first_drawn": 141,
+   "drawn": 583
+  },
+  "Drum 3 engraved 01 crew": {
+   "kind": "engraved",
+   "rot_change_deg": 100.3476,
+   "first_drawn": 700,
+   "drawn": 27
+  },
+  "Drum 3 engraved 02 length": {
+   "kind": "engraved",
+   "rot_change_deg": 53.5254,
+   "first_drawn": 724,
+   "drawn": 14
+  },
+  "Drum 3 engraved 03 mass": {
+   "kind": "engraved",
+   "rot_change_deg": 99.4817,
+   "first_drawn": 725,
+   "drawn": 23
+  },
+  "Drum 3 engraved 04 range": {
+   "kind": "engraved",
+   "rot_change_deg": 103.5162,
+   "first_drawn": 736,
+   "drawn": 21
+  },
+  "Drum 3 engraved 05 power": {
+   "kind": "engraved",
+   "rot_change_deg": 100.7483,
+   "first_drawn": 746,
+   "drawn": 19
+  },
+  "Drum 3 engraved 06 draft": {
+   "kind": "engraved",
+   "rot_change_deg": 98.7069,
+   "first_drawn": 755,
+   "drawn": 18
+  },
+  "Drum 3 engraved 07 fuel": {
+   "kind": "engraved",
+   "rot_change_deg": 98.7069,
+   "first_drawn": 764,
+   "drawn": 18
+  },
+  "Drum 3 engraved 08 depth": {
+   "kind": "engraved",
+   "rot_change_deg": 100.7483,
+   "first_drawn": 772,
+   "drawn": 19
+  },
+  "Drum 3 engraved 09 width": {
+   "kind": "engraved",
+   "rot_change_deg": 103.5162,
+   "first_drawn": 780,
+   "drawn": 21
+  },
+  "Drum 3 engraved 10 crew": {
+   "kind": "engraved",
+   "rot_change_deg": 99.4817,
+   "first_drawn": 789,
+   "drawn": 23
+  },
+  "Drum 3 engraved 11 range": {
+   "kind": "engraved",
+   "rot_change_deg": 100.4599,
+   "first_drawn": 799,
+   "drawn": 30
+  },
+  "Drum 3 engraved 12 power": {
+   "kind": "engraved",
+   "rot_change_deg": 101.5541,
+   "first_drawn": 810,
+   "drawn": 53
+  },
+  "Drum 3 engraved 13 time aboard": {
+   "kind": "engraved",
+   "rot_change_deg": 56.7891,
+   "first_drawn": 826,
+   "drawn": 530
+  },
+  "Follow cutter": {
+   "kind": "engraved",
+   "rot_change_deg": 10.4808,
+   "first_drawn": 665,
+   "drawn": 693
+  },
+  "Follow houseboat": {
+   "kind": "engraved",
+   "rot_change_deg": 16.6097,
+   "first_drawn": 665,
+   "drawn": 704
+  },
+  "House": {
+   "kind": "label",
+   "rot_change_deg": 0.0,
+   "first_drawn": 1884,
+   "drawn": 192
+  },
+  "ID cutter": {
+   "kind": "label",
+   "rot_change_deg": 0.0,
+   "first_drawn": 82,
+   "drawn": 387
+  },
+  "ID houseboat": {
+   "kind": "label",
+   "rot_change_deg": 0.0,
+   "first_drawn": 63,
+   "drawn": 406
+  },
+  "Role cutter": {
+   "kind": "label",
+   "rot_change_deg": 0.0,
+   "first_drawn": 279,
+   "drawn": 152
+  },
+  "Role houseboat": {
+   "kind": "label",
+   "rot_change_deg": 0.0,
+   "first_drawn": 234,
+   "drawn": 197
+  },
+  "Use 0": {
+   "kind": "engraved",
+   "rot_change_deg": 6.9967,
+   "first_drawn": 1076,
+   "drawn": 276
+  },
+  "Use 1": {
+   "kind": "engraved",
+   "rot_change_deg": 6.9967,
+   "first_drawn": 1138,
+   "drawn": 214
+  },
+  "Use 2": {
+   "kind": "engraved",
+   "rot_change_deg": 6.9967,
+   "first_drawn": 1159,
+   "drawn": 193
+  },
+  "Use 3": {
+   "kind": "engraved",
+   "rot_change_deg": 6.9967,
+   "first_drawn": 1294,
+   "drawn": 58
+  },
+  "Voyage": {
+   "kind": "engraved",
+   "rot_change_deg": 7.5562,
+   "first_drawn": 1205,
+   "drawn": 148
+  }
+ }
+}

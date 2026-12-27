@@ -1,0 +1,223 @@
+{
+ "_status": "spec fill Dec 26 2026 from accepted v5g dump (2346f -> GEN 2323f, scope GEN 1-2323); owned TODO rows name their job",
+ "must_fix": {
+  "MF1": "applied in spec: one hub O fleet shaft origins, grid local world Z-up",
+  "MF2": "applied: grid window 1-1916, house grid removed",
+  "MF3": "applied in extract when in scope: house hidden until GEN 1892, entrance alpha compressed/shifted (mf3_alpha, 74 library objects + house arrows drawn_runs clamped); Home drawings alpha10 on cluster GEN 2150",
+  "MF4": "applied: 9 leaders excluded, declared removed",
+  "MF5": "applied: Follow/Voyage/Destination/Boatness labels grow-from-dot when in scope; FONT world-placed",
+  "MF6": "declared pending: light sweep owner U6-LIGHT-SWEEP (28 objects, drawn runs in pending), mean edge fade owner U6-ARROWS; Outside hull gone with MF4 leaders",
+  "MF7": "applied: map B via kit.timing.remap_fn, cuts 93f inserts 70f",
+  "MF8": "applied: drums world-placed sparse refit; >=8px card clearance owner U6-PROPS-LIB",
+  "MF9": "rig preserved verbatim from U6-CAM-RIG fill GEN 1-1319 (-25deg orbit) when --camera-rig-fill given; C3/C4 extension owner U6-CAM-RIG-C34",
+  "MF10": "applied in part (U6-SPEC-FONT-ROT): drum-engraved FONT rotation restored sparse-refit from dump; label FONT facing declared spec-pending/u6-facing.json, kit route owner KIT-TEXT-FACING",
+  "MF11": "declared pending: fleet 13 + house 12 + house-mean + mean + step tip tracks in spec-pending, shaft_d/material/hub_spans owner U6-ARROWS (kit tip_arrows landed)",
+  "MF12": "declared: line >=1.5px owner U6-ARROWS/U6-PROPS-LIB-2",
+  "MF13": "declared pending axis GN dashes U6-AXIS-DASH",
+  "MF14": "applied: absence CONSTANT hide_render",
+  "MF15": "applied: sound.json from U6-AUDIO clean bed",
+  "MF16": "applied: sets.library null, no LANGUAGE MODELS sign, one encode route"
+ },
+ "entries": [
+  {
+   "object": "ID houseboat • leader",
+   "channel": "presence",
+   "span_gen": [
+    63,
+    469
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=4 word labels"
+  },
+  {
+   "object": "ID cutter • leader",
+   "channel": "presence",
+   "span_gen": [
+    82,
+    469
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=4 word labels"
+  },
+  {
+   "object": "Trace houseboat",
+   "channel": "presence",
+   "span_gen": [
+    664,
+    1368
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=7 word labels"
+  },
+  {
+   "object": "Trace cutter",
+   "channel": "presence",
+   "span_gen": [
+    664,
+    1357
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=7 word labels"
+  },
+  {
+   "object": "Voyage pointer",
+   "channel": "presence",
+   "span_gen": [
+    1204,
+    1353
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=7 word labels"
+  },
+  {
+   "object": "To mean",
+   "channel": "presence",
+   "span_gen": [
+    1387,
+    2083
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=3 word labels"
+  },
+  {
+   "object": "Houseboat tip",
+   "channel": "presence",
+   "span_gen": [
+    1360,
+    2058
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=3 word labels"
+  },
+  {
+   "object": "Outside hull",
+   "channel": "presence",
+   "span_gen": [
+    1703,
+    2059
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=3 word labels"
+  },
+  {
+   "object": "Long label",
+   "channel": "presence",
+   "span_gen": [
+    1885,
+    2075
+   ],
+   "kind": "removed_v6/must_not_draw_gen",
+   "reason": "MF4 leader removed, <=3 word labels"
+  },
+  {
+   "object": "Grid • local 1",
+   "channel": "presence/orientation",
+   "span_gen": [
+    1,
+    1916
+   ],
+   "kind": "intended",
+   "reason": "MF1/MF2 grid at fleet hub O world Z-up, window follows fan, house grid removed"
+  },
+  {
+   "object": "Boatness",
+   "channel": "scale+color.alpha",
+   "span_gen": [
+    1392,
+    1408
+   ],
+   "kind": "intended",
+   "reason": "MF5 fade entrance replaced by grow-from-dot"
+  },
+  {
+   "object": "Destination",
+   "channel": "scale+color.alpha",
+   "span_gen": [
+    1360,
+    1376
+   ],
+   "kind": "intended",
+   "reason": "MF5 fade entrance replaced by grow-from-dot"
+  },
+  {
+   "object": "Follow cutter",
+   "channel": "scale+color.alpha",
+   "span_gen": [
+    665,
+    681
+   ],
+   "kind": "intended",
+   "reason": "MF5 fade entrance replaced by grow-from-dot"
+  },
+  {
+   "object": "Follow houseboat",
+   "channel": "scale+color.alpha",
+   "span_gen": [
+    665,
+    681
+   ],
+   "kind": "intended",
+   "reason": "MF5 fade entrance replaced by grow-from-dot"
+  },
+  {
+   "object": "Voyage",
+   "channel": "scale+color.alpha",
+   "span_gen": [
+    1205,
+    1221
+   ],
+   "kind": "intended",
+   "reason": "MF5 fade entrance replaced by grow-from-dot"
+  },
+  {
+   "object": "house fan/pins/mean",
+   "channel": "presence+color.alpha",
+   "span_gen": [
+    1,
+    1891
+   ],
+   "kind": "must_not_draw_gen",
+   "reason": "MF3 nothing house before house. GEN 1892; entrance alpha compressed/shifted in extract (mf3_alpha), end/plateau sync preserved; 74 library objects transformed"
+  },
+  {
+   "object": "picture",
+   "channel": "timing",
+   "span_gen": [
+    723,
+    724
+   ],
+   "kind": "intended",
+   "reason": "MF7 cut 696-726 voice earlier, picture keeps speed under narration"
+  },
+  {
+   "object": "picture",
+   "channel": "timing",
+   "span_gen": [
+    1391,
+    1392
+   ],
+   "kind": "intended",
+   "reason": "MF7 cut 1395-1447 voice earlier, picture keeps speed under narration"
+  },
+  {
+   "object": "picture",
+   "channel": "timing",
+   "span_gen": [
+    2026,
+    2027
+   ],
+   "kind": "intended",
+   "reason": "MF7 cut 2062-2064 voice earlier, picture keeps speed under narration"
+  },
+  {
+   "object": "picture",
+   "channel": "timing",
+   "span_gen": [
+    2206,
+    2207
+   ],
+   "kind": "intended",
+   "reason": "MF7 cut 2224-2229 voice earlier, picture keeps speed under narration"
+  }
+ ]
+}
