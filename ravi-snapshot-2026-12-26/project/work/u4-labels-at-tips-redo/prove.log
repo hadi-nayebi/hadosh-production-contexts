@@ -1,0 +1,126 @@
+exact geometry: head_len {'galleon': 0.153, 'yacht': 0.153, 'runabout': 0.153, 'canoe': 0.1264, 'kayak': 0.1264, 'coracle': 0.153, 'longship': 0.153, 'trireme': 0.153, 'carrack': 0.153, 'hovercraft': 0.153, 'houseboat': 0.0959, 'speedboat': 0.0959, 'cutter': 0.0959}
+q f680 {'galleon': 1.0, 'yacht': 1.0, 'runabout': 1.0, 'canoe': 1.0, 'kayak': 1.0, 'coracle': 1.0, 'longship': 1.0, 'trireme': 1.0, 'carrack': 1.0, 'hovercraft': 1.0, 'houseboat': 1.0, 'speedboat': 1.0, 'cutter': 1.0}
+q range overall 0.5942 1.0000
+formula H XY vs GEN head XY max diff 0.000000 u
+GEN head XY perp max 0.000000 u
+linear head_z vs v3 raw head z max diff 0.009828 u
+anchor-vs-exact galleon anchor-tip 0.183 u anchor-head 0.245 u tip [ 1.265 -0.013  1.807] head [ 1.181 -0.054  1.686]
+anchor-vs-exact yacht anchor-tip 0.182 u anchor-head 0.244 u tip [ 1.268 -1.115  1.667] head [ 1.178 -1.073  1.55 ]
+anchor-vs-exact runabout anchor-tip 0.163 u anchor-head 0.244 u tip [-0.907 -1.115  1.13 ] head [-0.805 -1.061  1.03 ]
+anchor-vs-exact canoe anchor-tip 0.256 u anchor-head 0.297 u tip [-0.631 -0.141  1.729] head [-0.579 -0.172  1.618]
+anchor-vs-exact kayak anchor-tip 0.285 u anchor-head 0.328 u tip [-0.556 -0.048  2.016] head [-0.516 -0.081  1.901]
+anchor-vs-exact coracle anchor-tip 0.192 u anchor-head 0.244 u tip [-0.794 -0.417  1.305] head [-0.701 -0.434  1.184]
+anchor-vs-exact longship anchor-tip 0.217 u anchor-head 0.254 u tip [-0.198  0.018  2.532] head [-0.18  -0.019  2.384]
+anchor-vs-exact trireme anchor-tip 0.196 u anchor-head 0.244 u tip [0.389 0.119 1.169] head [0.355 0.035 1.046]
+anchor-vs-exact carrack anchor-tip 0.203 u anchor-head 0.249 u tip [0.795 0.046 2.235] head [0.749 0.005 2.096]
+anchor-vs-exact hovercraft anchor-tip 0.147 u anchor-head 0.199 u tip [ 1.212 -1.248  1.376] head [ 1.117 -1.191  1.27 ]
+anchor-vs-exact houseboat anchor-tip 0.161 u anchor-head 0.208 u tip [ 0.343 -1.212  0.893] head [ 0.32  -1.152  0.822]
+anchor-vs-exact speedboat anchor-tip 0.200 u anchor-head 0.204 u tip [ 0.41  -1.139  2.424] head [ 0.397 -1.116  2.331]
+anchor-vs-exact cutter anchor-tip 0.163 u anchor-head 0.208 u tip [ 0.433 -1.168  0.922] head [ 0.402 -1.114  0.85 ]
+== BEFORE (G11 offsets, front-plane labels, exact heads) ==
+BEFORE galleon: worst settled 15.8 moving -5.7 failing 1
+  FAIL galleon vs Map pin | galleon: moving -5.7@f1881 settled 15.8@f1
+BEFORE yacht: worst settled 29.9 moving -49.2 failing 2
+  FAIL yacht vs Head | yacht: moving -45.3@f1900 settled 41.0@f1
+  FAIL yacht vs Map pin | yacht: moving -49.2@f1902 settled 29.9@f1
+BEFORE runabout: worst settled 34.0 moving 44.2 failing 0
+BEFORE canoe: worst settled 26.3 moving 70.9 failing 0
+BEFORE kayak: worst settled 16.0 moving 31.5 failing 0
+BEFORE coracle: worst settled 27.3 moving 45.6 failing 0
+BEFORE longship: worst settled -0.6 moving 0.9 failing 1
+  FAIL longship vs Map pin | longship: moving 0.9@f1856 settled -0.6@f1299
+BEFORE trireme: worst settled 14.7 moving 10.7 failing 0
+BEFORE carrack: worst settled 54.2 moving 3.1 failing 0
+BEFORE hovercraft: worst settled 16.7 moving -26.4 failing 2
+  FAIL hovercraft vs Head | hovercraft: moving -13.9@f1889 settled 51.1@f1299
+  FAIL hovercraft vs Map pin | hovercraft: moving -26.4@f1896 settled 16.7@f1299
+BEFORE houseboat: worst settled 10.0 moving 15.5 failing 0
+BEFORE speedboat: worst settled 10.0 moving 8.9 failing 0
+BEFORE cutter: worst settled 35.8 moving -37.5 failing 4
+  FAIL cutter vs Head | houseboat: moving -16.9@f1889 settled 72.2@f1299
+  FAIL cutter vs Map pin | houseboat: moving -24.8@f1891 settled 60.0@f1299
+  FAIL cutter vs Head | cutter: moving -8.1@f1884 settled 54.9@f1856
+  FAIL cutter vs Map pin | cutter: moving -37.5@f1890 settled 35.8@f1856
+BEFORE total failing pairs 10
+BEFORE worst settled -0.6 worst moving -49.2
+== AFTER (labels at tips, exact heads f1-1962) ==
+AFTER galleon: worst settled 10.1 moving 10.2 failing 0
+AFTER yacht: worst settled 11.1 moving 10.7 failing 0
+AFTER runabout: worst settled 9.7 moving 10.3 failing 0
+AFTER canoe: worst settled 9.9 moving 10.0 failing 0
+AFTER kayak: worst settled 9.9 moving 10.0 failing 0
+AFTER coracle: worst settled 10.1 moving 8.2 failing 0
+AFTER longship: worst settled 22.8 moving 23.0 failing 0
+AFTER trireme: worst settled 15.3 moving 8.8 failing 0
+AFTER carrack: worst settled 10.0 moving 10.0 failing 0
+AFTER hovercraft: worst settled 10.8 moving 8.2 failing 0
+AFTER houseboat: worst settled 10.0 moving 3.7 failing 0
+AFTER speedboat: worst settled 10.0 moving 0.6 failing 0
+AFTER cutter: worst settled 10.8 moving 7.7 failing 0
+AFTER total failing pairs 0
+AFTER worst settled 9.7 worst moving 0.6
+hovercraft label vs own head (exact): moving 19.1@f1879 settled 19.8@f1299
+hovercraft label vs own head (hybrid): moving 19.1@f1879 settled 19.8@f1299
+hovercraft label vs own head (tilt): moving -13.0@f1899 settled -2.2@f1856
+exit sweep f1855-1925 worst [(0.6, 'speedboat', 'Map pin | longship', 1884), (3.7, 'houseboat', 'Map pin | houseboat', 1891), (7.7, 'cutter', 'Head | cutter', 1892), (8.2, 'hovercraft', 'Map pin | hovercraft', 1899), (8.2, 'coracle', 'Head | coracle', 1884)]
+AFTER label-label worst [(-0.8, 'hovercraft', 'speedboat', 3), (0.0, 'longship', 'speedboat', 1887), (1.8, 'yacht', 'trireme', 1901), (4.9, 'hovercraft', 'cutter', 1895), (6.1, 'carrack', 'speedboat', 603), (9.9, 'kayak', 'longship', 3), (12.0, 'canoe', 'kayak', 3), (13.6, 'trireme', 'carrack', 3)]
+AFTER label-label worst f>=21 [(0.0, 'longship', 'speedboat', 1887), (1.8, 'yacht', 'trireme', 1901), (4.9, 'hovercraft', 'cutter', 1895), (6.1, 'carrack', 'speedboat', 603), (18.5, 'runabout', 'coracle', 1299)]
+AFTER label-label worst f>=603 [(0.0, 'longship', 'speedboat', 1887), (1.8, 'yacht', 'trireme', 1901), (4.9, 'hovercraft', 'cutter', 1895), (6.1, 'carrack', 'speedboat', 603), (18.5, 'runabout', 'coracle', 1299)]
+frame 680: boat centre-anchor gap-anchor gap-head gap-tip rect_after
+  galleon 33 gap 10.1 head 14.7 tip -8.1 rect [808, 233, 958, 277] w=149 h=43
+  yacht 49 gap 11.1 head 29.1 tip 36.9 rect [899, 352, 1027, 395] w=128 h=43
+  runabout 61 gap 8.2 head 15.5 tip -9.0 rect [256, 403, 432, 446] w=177 h=43
+  canoe 67 gap 10.2 head 34.8 tip 21.3 rect [351, 246, 482, 289] w=131 h=43
+  kayak 32 gap 9.9 head 19.1 tip -2.6 rect [422, 190, 553, 233] w=131 h=43
+  coracle 31 gap 8.8 head 10.1 tip -13.3 rect [359, 341, 508, 384] w=149 h=43
+  longship 107 gap 22.8 head 44.3 tip 31.2 rect [386, 90, 553, 134] w=167 h=44
+  trireme 30 gap 8.5 head 15.3 tip -8.8 rect [625, 346, 781, 389] w=156 h=43
+  carrack 90 gap 10.0 head 41.3 tip 31.7 rect [799, 161, 954, 205] w=154 h=43
+  hovercraft 37 gap 13.8 head 19.8 tip 40.6 rect [811, 423, 1003, 466] w=192 h=43
+  houseboat 46 gap 23.7 head 34.9 tip 46.7 rect [614, 532, 802, 575] w=189 h=43
+  speedboat 35 gap 12.7 head 13.7 tip -7.2 rect [630, 111, 821, 155] w=191 h=44
+  cutter 43 gap 21.1 head 10.8 tip -1.6 rect [666, 436, 802, 478] w=136 h=42
+frame 1501: boat centre-anchor gap-anchor gap-head gap-tip rect_after
+  galleon 33 gap 10.1 head 14.7 tip -8.1 rect [808, 233, 958, 277] w=149 h=43
+  yacht 49 gap 11.1 head 29.1 tip 36.9 rect [899, 352, 1027, 395] w=128 h=43
+  runabout 61 gap 8.2 head 15.5 tip -9.0 rect [256, 403, 432, 446] w=177 h=43
+  canoe 67 gap 10.2 head 34.8 tip 21.3 rect [351, 246, 482, 289] w=131 h=43
+  kayak 32 gap 9.9 head 19.1 tip -2.6 rect [422, 190, 553, 233] w=131 h=43
+  coracle 31 gap 8.8 head 10.1 tip -13.3 rect [359, 341, 508, 384] w=149 h=43
+  longship 107 gap 22.8 head 44.3 tip 31.2 rect [386, 90, 553, 134] w=167 h=44
+  trireme 30 gap 8.5 head 15.3 tip -8.8 rect [625, 346, 781, 389] w=156 h=43
+  carrack 90 gap 10.0 head 41.3 tip 31.7 rect [799, 161, 954, 205] w=154 h=43
+  hovercraft 37 gap 13.8 head 19.8 tip 40.6 rect [811, 423, 1003, 466] w=192 h=43
+  houseboat 46 gap 23.7 head 34.9 tip 46.7 rect [614, 532, 802, 575] w=189 h=43
+  speedboat 35 gap 12.7 head 13.4 tip -7.5 rect [630, 111, 821, 155] w=191 h=44
+  cutter 43 gap 21.1 head 10.8 tip -1.6 rect [666, 436, 802, 478] w=136 h=42
+houseboat rect top 532 anchor y 508 below_by 24px centre_y 553 max head y 497
+leaders before 16 removed 13 kept ['B035 | Copper line', 'Leader thread | houseboat', 'Leader thread | carrack']
+fine leaders before 13 after 0
+f1501 fine leaders drawn 13 mean length 145px max 549px; after 0 drawn
+KNOWN-BAD before-front-plane: FAIL pairs 10
+KNOWN-BAD tilt galleon: worst settled 10.1 moving 10.2 failing 0
+KNOWN-BAD tilt yacht: worst settled 11.1 moving 10.7 failing 0
+KNOWN-BAD tilt runabout: worst settled 9.7 moving 10.3 failing 0
+KNOWN-BAD tilt canoe: worst settled 9.9 moving 10.0 failing 0
+KNOWN-BAD tilt kayak: worst settled 9.9 moving 10.0 failing 0
+KNOWN-BAD tilt coracle: worst settled 13.4 moving 13.4 failing 0
+KNOWN-BAD tilt longship: worst settled 22.8 moving 23.0 failing 0
+KNOWN-BAD tilt trireme: worst settled 15.6 moving -6.6 failing 1
+  FAIL trireme vs Head | yacht: moving -6.6@f1900 settled 100.8@f1299
+KNOWN-BAD tilt carrack: worst settled 10.0 moving 10.0 failing 0
+KNOWN-BAD tilt hovercraft: worst settled -2.2 moving -13.0 failing 1
+  FAIL hovercraft vs Head | hovercraft: moving -13.0@f1899 settled -2.2@f1856
+KNOWN-BAD tilt houseboat: worst settled -17.5 moving -20.9 failing 4
+  FAIL houseboat vs Head | longship: moving -20.2@f183 settled -17.5@f187
+  FAIL houseboat vs Head | houseboat: moving -16.7@f235 settled -10.7@f207
+  FAIL houseboat vs Head | speedboat: moving -20.9@f223 settled 10.9@f187
+  FAIL houseboat vs Head | cutter: moving -11.7@f213 settled 4.8@f207
+KNOWN-BAD tilt speedboat: worst settled 10.0 moving 0.6 failing 0
+KNOWN-BAD tilt cutter: worst settled 12.8 moving 13.0 failing 0
+KNOWN-BAD tilt total failing pairs 6
+KNOWN-BAD tilt worst settled -17.5 worst moving -20.9
+KNOWN-BAD tilt hovercraft vs own head: moving -13.0@f1899 settled -2.2@f1856
+KNOWN-BAD planted houseboat-on-cutter-head: worst settled -21.0 moving -37.7 cutter head settled -21.0
+KNOWN-BAD planted centre fan: 13 fine leaders mean 145px at f1501 FAILs no-fan rule
+PROVE OK placements stand

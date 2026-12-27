@@ -1,0 +1,41 @@
+{
+ "verdict": "FAIL",
+ "passed": 21,
+ "total": 26,
+ "failed": [
+  "hide_render listing incl. rig helpers; runs vs spec partition/complement",
+  "spec layers: authored fades accepted, own hide layer discovered/planned",
+  "fades applied: report + ensured materials pass; presence merge mirrors add_presence",
+  "owner resolution: every anim owner in an animated group = one editable object, every builder-resolved name = one ID in its library census",
+  "KNOWN-BAD applied fade group id differs"
+ ],
+ "failures": [
+  {
+   "check": "hide_render listing incl. rig helpers; runs vs spec partition/complement",
+   "kind": "reference must PASS",
+   "evidence": "{\"keyed\": 413, \"helpers\": [\"Camera rig | aim rail\", \"Camera rig | camera rail\"], \"arrow_built\": 123, \"layer\": \"u4-hide-render\", \"bad\": [[\"hide partition != layout + arrow-built\", 8, 0]], \"n_bad\": 1}"
+  },
+  {
+   "check": "spec layers: authored fades accepted, own hide layer discovered/planned",
+   "kind": "reference must PASS",
+   "evidence": "\"raised AssertionError('fades layer with no groups')\""
+  },
+  {
+   "check": "fades applied: report + ensured materials pass; presence merge mirrors add_presence",
+   "kind": "reference must PASS",
+   "evidence": "\"raised IndexError('list index out of range')\""
+  },
+  {
+   "check": "owner resolution: every anim owner in an animated group = one editable object, every builder-resolved name = one ID in its library census",
+   "kind": "reference must PASS",
+   "evidence": "{\"owners\": 232, \"resolution\": {\"arrow_built\": 123, \"sets_collection\": 1, \"dictionary\": 41, \"assets_groups\": 469, \"anim_owners\": 401, \"look_owners\": 105, \"hide_carriers\": 413, \"camera_names\": 5, \"composition_names\": 1122, \"layout_parents\": 1092}, \"placement\": {\"placement\": 1121, \"camera_parent_exception\": 2}, \"fonts\": {\"fonts\": 11}, \"channels\": 1608, \"census_objects\": 459, \"census_materials\": 129, \"problems\": [\"look_owners 'Map | speedboat | line | sheen head' resolves to 0 in library censuses materials\", \"look_owners 'Map | speedboat | line | sheen shaft 01' resolves to 0 in library censuses m"
+  },
+  {
+   "check": "KNOWN-BAD applied fade group id differs",
+   "kind": "known-bad must FAIL",
+   "evidence": "[]"
+  }
+ ],
+ "blocks_build": false,
+ "spec": "/home/hatch/workspace/projects/section-zero-blender/work/u4-kit-tipz/spec-chunk-0001-0680"
+}

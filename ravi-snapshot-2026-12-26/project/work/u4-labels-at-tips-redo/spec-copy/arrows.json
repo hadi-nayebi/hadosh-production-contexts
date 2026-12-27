@@ -1,0 +1,1356 @@
+{
+ "_status": "filled U4-SPEC-FILL Dec 26 2026 from accepted v3 dump (check_dump PASS, 1962 frames); owned TODO rows name their job",
+ "layer": "arrows",
+ "patterns": [
+  "P1",
+  "P2",
+  "P5c"
+ ],
+ "kit": "kit/arrow_seat.py + kit/world_sizing.py (merged from kit-staging)",
+ "rules": {
+  "head_dims": "arrows.head_dims(shaft_d, length): length 8.5 x shaft, base 0.80 x length, <=35% arrow length; computed by the builder, never literals",
+  "seat": "lowest cone point >= surface top: lift rod+head so axis z = tray_z + base_r",
+  "sizing": "world only; builder refuses 'camera'",
+  "upgrade_gate": "kit/arrows.needs_upgrade gates any conversion; no blanket upgrade"
+ },
+ "history_axis": [
+  {
+   "id": "B023 EARLIER",
+   "shaft_d": 0.018,
+   "length": 0.852,
+   "surface_z": 0.083,
+   "clearance": 0.0,
+   "head": "standard",
+   "sizing": "world",
+   "overlap": null,
+   "material": {
+    "shaft": "Inlay | #132B39",
+    "head": "Inlay | #132B39"
+   }
+  },
+  {
+   "id": "B023 RECENT",
+   "shaft_d": 0.018,
+   "length": 0.852,
+   "surface_z": 0.083,
+   "clearance": 0.0,
+   "head": "standard",
+   "sizing": "world",
+   "overlap": null,
+   "material": {
+    "shaft": "Inlay | #132B39",
+    "head": "Inlay | #132B39"
+   }
+  }
+ ],
+ "history_axis_placement": {
+  "B023 EARLIER": {
+   "start": [
+    0.1,
+    -0.497
+   ],
+   "end": [
+    0.1,
+    0.355
+   ]
+  },
+  "B023 RECENT": {
+   "start": [
+    0.1,
+    -0.663
+   ],
+   "end": [
+    0.1,
+    -1.515
+   ]
+  }
+ },
+ "map_arrows": {
+  "items": [
+   {
+    "id": "galleon",
+    "shaft_d": 0.017999999,
+    "length": 1.354921492,
+    "surface_z": 0.083,
+    "clearance": 3e-09,
+    "head": "standard",
+    "sizing": "world",
+    "overlap": null,
+    "material": {
+     "shaft": "Map | galleon | line | glow W3",
+     "head": "Map | galleon | line | glow W3"
+    },
+    "head_z": {
+     "interpolation": "linear",
+     "settled_head_z_f613": 1.686071,
+     "keys": [
+      [
+       1.0,
+       0.124
+      ],
+      [
+       128.0,
+       0.12
+      ],
+      [
+       132.0,
+       0.135105
+      ],
+      [
+       138.0,
+       0.20804
+      ],
+      [
+       146.0,
+       0.377756
+      ],
+      [
+       152.0,
+       0.541574
+      ],
+      [
+       168.0,
+       1.019493
+      ],
+      [
+       176.0,
+       1.219758
+      ],
+      [
+       180.0,
+       1.29596
+      ],
+      [
+       184.0,
+       1.350778
+      ],
+      [
+       190.0,
+       1.384
+      ],
+      [
+       570.0,
+       1.384
+      ],
+      [
+       577.0,
+       1.420977
+      ],
+      [
+       594.0,
+       1.63875
+      ],
+      [
+       598.0,
+       1.673051
+      ],
+      [
+       602.0,
+       1.686071
+      ],
+      [
+       1962.0,
+       1.686071
+      ]
+     ],
+     "fit_tol_u": 0.01,
+     "fit_max_err_u": 0.008656,
+     "source": "unit4-build/dump-gen-c01 v3 Head | galleon world z, f1-1962"
+    }
+   },
+   {
+    "id": "yacht",
+    "shaft_d": 0.017999999,
+    "length": 1.338693971,
+    "surface_z": 0.083,
+    "clearance": 3e-09,
+    "head": "standard",
+    "sizing": "world",
+    "overlap": null,
+    "material": {
+     "shaft": "Map | yacht | line",
+     "head": "Map | yacht | line"
+    },
+    "head_z": {
+     "interpolation": "linear",
+     "settled_head_z_f613": 1.550139,
+     "keys": [
+      [
+       1.0,
+       0.124
+      ],
+      [
+       128.0,
+       0.12
+      ],
+      [
+       132.0,
+       0.135105
+      ],
+      [
+       138.0,
+       0.20804
+      ],
+      [
+       146.0,
+       0.377756
+      ],
+      [
+       152.0,
+       0.541574
+      ],
+      [
+       168.0,
+       1.019493
+      ],
+      [
+       176.0,
+       1.219758
+      ],
+      [
+       180.0,
+       1.29596
+      ],
+      [
+       184.0,
+       1.350778
+      ],
+      [
+       190.0,
+       1.384
+      ],
+      [
+       575.0,
+       1.384
+      ],
+      [
+       582.0,
+       1.404361
+      ],
+      [
+       599.0,
+       1.524158
+      ],
+      [
+       607.0,
+       1.550139
+      ],
+      [
+       1962.0,
+       1.550139
+      ]
+     ],
+     "fit_tol_u": 0.01,
+     "fit_max_err_u": 0.008656,
+     "source": "unit4-build/dump-gen-c01 v3 Head | yacht world z, f1-1962"
+    }
+   },
+   {
+    "id": "runabout",
+    "shaft_d": 0.017999999,
+    "length": 1.177236937,
+    "surface_z": 0.083,
+    "clearance": 3e-09,
+    "head": "standard",
+    "sizing": "world",
+    "overlap": null,
+    "material": {
+     "shaft": "Map | runabout | line",
+     "head": "Map | runabout | line"
+    },
+    "head_z": {
+     "interpolation": "linear",
+     "settled_head_z_f613": 1.029687,
+     "keys": [
+      [
+       1.0,
+       0.124
+      ],
+      [
+       128.0,
+       0.12
+      ],
+      [
+       132.0,
+       0.135105
+      ],
+      [
+       138.0,
+       0.20804
+      ],
+      [
+       146.0,
+       0.377756
+      ],
+      [
+       152.0,
+       0.541574
+      ],
+      [
+       168.0,
+       1.019493
+      ],
+      [
+       176.0,
+       1.219758
+      ],
+      [
+       180.0,
+       1.29596
+      ],
+      [
+       184.0,
+       1.350778
+      ],
+      [
+       190.0,
+       1.384
+      ],
+      [
+       540.0,
+       1.384
+      ],
+      [
+       547.0,
+       1.340702
+      ],
+      [
+       564.0,
+       1.085333
+      ],
+      [
+       568.0,
+       1.045005
+      ],
+      [
+       572.0,
+       1.029687
+      ],
+      [
+       1962.0,
+       1.029687
+      ]
+     ],
+     "fit_tol_u": 0.01,
+     "fit_max_err_u": 0.009828,
+     "source": "unit4-build/dump-gen-c01 v3 Head | runabout world z, f1-1962"
+    }
+   },
+   {
+    "id": "canoe",
+    "shaft_d": 0.017999999,
+    "length": 0.918999983,
+    "surface_z": 0.083,
+    "clearance": 0.010648803,
+    "head": "standard",
+    "sizing": "world",
+    "overlap": {
+     "factor": 0.826,
+     "mode": "shrink",
+     "source": "world_overlap",
+     "timing": "static"
+    },
+    "material": {
+     "shaft": "Map | canoe | line",
+     "head": "Map | canoe | head honey W4b"
+    },
+    "head_z": {
+     "interpolation": "linear",
+     "settled_head_z_f613": 1.617974,
+     "keys": [
+      [
+       1.0,
+       0.124
+      ],
+      [
+       128.0,
+       0.12
+      ],
+      [
+       132.0,
+       0.135105
+      ],
+      [
+       138.0,
+       0.20804
+      ],
+      [
+       146.0,
+       0.377756
+      ],
+      [
+       152.0,
+       0.541574
+      ],
+      [
+       168.0,
+       1.019493
+      ],
+      [
+       176.0,
+       1.219758
+      ],
+      [
+       180.0,
+       1.29596
+      ],
+      [
+       184.0,
+       1.350778
+      ],
+      [
+       190.0,
+       1.384
+      ],
+      [
+       550.0,
+       1.384
+      ],
+      [
+       557.0,
+       1.412617
+      ],
+      [
+       574.0,
+       1.581273
+      ],
+      [
+       582.0,
+       1.617974
+      ],
+      [
+       1962.0,
+       1.617974
+      ]
+     ],
+     "fit_tol_u": 0.01,
+     "fit_max_err_u": 0.008656,
+     "source": "unit4-build/dump-gen-c01 v3 Head | canoe world z, f1-1962"
+    }
+   },
+   {
+    "id": "kayak",
+    "shaft_d": 0.017999999,
+    "length": 0.918999993,
+    "surface_z": 0.083,
+    "clearance": 0.010648803,
+    "head": "standard",
+    "sizing": "world",
+    "overlap": {
+     "factor": 0.826,
+     "mode": "shrink",
+     "source": "world_overlap",
+     "timing": "static"
+    },
+    "material": {
+     "shaft": "Map | kayak | line",
+     "head": "Map | kayak | line"
+    },
+    "head_z": {
+     "interpolation": "linear",
+     "settled_head_z_f613": 1.900886,
+     "keys": [
+      [
+       1.0,
+       0.124
+      ],
+      [
+       128.0,
+       0.12
+      ],
+      [
+       132.0,
+       0.135105
+      ],
+      [
+       138.0,
+       0.20804
+      ],
+      [
+       146.0,
+       0.377756
+      ],
+      [
+       152.0,
+       0.541574
+      ],
+      [
+       168.0,
+       1.019493
+      ],
+      [
+       176.0,
+       1.219758
+      ],
+      [
+       182.0,
+       1.326297
+      ],
+      [
+       188.0,
+       1.380139
+      ],
+      [
+       555.0,
+       1.384
+      ],
+      [
+       558.0,
+       1.39665
+      ],
+      [
+       562.0,
+       1.446761
+      ],
+      [
+       566.0,
+       1.52396
+      ],
+      [
+       579.0,
+       1.819017
+      ],
+      [
+       583.0,
+       1.878322
+      ],
+      [
+       587.0,
+       1.900886
+      ],
+      [
+       1962.0,
+       1.900886
+      ]
+     ],
+     "fit_tol_u": 0.01,
+     "fit_max_err_u": 0.008656,
+     "source": "unit4-build/dump-gen-c01 v3 Head | kayak world z, f1-1962"
+    }
+   },
+   {
+    "id": "coracle",
+    "shaft_d": 0.017999999,
+    "length": 0.967197086,
+    "surface_z": 0.083,
+    "clearance": 3e-09,
+    "head": "standard",
+    "sizing": "world",
+    "overlap": null,
+    "material": {
+     "shaft": "Map | coracle | line",
+     "head": "Map | coracle | line"
+    },
+    "head_z": {
+     "interpolation": "linear",
+     "settled_head_z_f613": 1.184455,
+     "keys": [
+      [
+       1.0,
+       0.124
+      ],
+      [
+       128.0,
+       0.12
+      ],
+      [
+       132.0,
+       0.135105
+      ],
+      [
+       138.0,
+       0.20804
+      ],
+      [
+       146.0,
+       0.377756
+      ],
+      [
+       152.0,
+       0.541574
+      ],
+      [
+       168.0,
+       1.019493
+      ],
+      [
+       176.0,
+       1.219758
+      ],
+      [
+       180.0,
+       1.29596
+      ],
+      [
+       184.0,
+       1.350778
+      ],
+      [
+       190.0,
+       1.384
+      ],
+      [
+       545.0,
+       1.384
+      ],
+      [
+       552.0,
+       1.359582
+      ],
+      [
+       569.0,
+       1.215732
+      ],
+      [
+       577.0,
+       1.184455
+      ],
+      [
+       1962.0,
+       1.184455
+      ]
+     ],
+     "fit_tol_u": 0.01,
+     "fit_max_err_u": 0.008656,
+     "source": "unit4-build/dump-gen-c01 v3 Head | coracle world z, f1-1962"
+    }
+   },
+   {
+    "id": "longship",
+    "shaft_d": 0.017999999,
+    "length": 0.779724988,
+    "surface_z": 0.083,
+    "clearance": 3e-09,
+    "head": "standard",
+    "sizing": "world",
+    "overlap": null,
+    "material": {
+     "shaft": "Map | longship | line",
+     "head": "Map | longship | line"
+    },
+    "head_z": {
+     "interpolation": "linear",
+     "settled_head_z_f613": 2.384401,
+     "keys": [
+      [
+       1.0,
+       0.124
+      ],
+      [
+       128.0,
+       0.12
+      ],
+      [
+       132.0,
+       0.135105
+      ],
+      [
+       138.0,
+       0.20804
+      ],
+      [
+       146.0,
+       0.377756
+      ],
+      [
+       152.0,
+       0.541574
+      ],
+      [
+       168.0,
+       1.019493
+      ],
+      [
+       176.0,
+       1.219758
+      ],
+      [
+       182.0,
+       1.326297
+      ],
+      [
+       188.0,
+       1.380139
+      ],
+      [
+       561.0,
+       1.386744
+      ],
+      [
+       565.0,
+       1.446783
+      ],
+      [
+       569.0,
+       1.56904
+      ],
+      [
+       573.0,
+       1.733017
+      ],
+      [
+       581.0,
+       2.10114
+      ],
+      [
+       585.0,
+       2.256646
+      ],
+      [
+       589.0,
+       2.358575
+      ],
+      [
+       592.0,
+       2.384401
+      ],
+      [
+       1962.0,
+       2.384401
+      ]
+     ],
+     "fit_tol_u": 0.01,
+     "fit_max_err_u": 0.009119,
+     "source": "unit4-build/dump-gen-c01 v3 Head | longship world z, f1-1962"
+    }
+   },
+   {
+    "id": "trireme",
+    "shaft_d": 0.017999999,
+    "length": 0.818232653,
+    "surface_z": 0.083,
+    "clearance": 3e-09,
+    "head": "standard",
+    "sizing": "world",
+    "overlap": null,
+    "material": {
+     "shaft": "Map | trireme | line",
+     "head": "Map | trireme | line"
+    },
+    "head_z": {
+     "interpolation": "linear",
+     "settled_head_z_f613": 1.060359,
+     "keys": [
+      [
+       1.0,
+       0.124
+      ],
+      [
+       128.0,
+       0.12
+      ],
+      [
+       132.0,
+       0.135105
+      ],
+      [
+       138.0,
+       0.20804
+      ],
+      [
+       146.0,
+       0.377756
+      ],
+      [
+       152.0,
+       0.541574
+      ],
+      [
+       168.0,
+       1.019493
+      ],
+      [
+       176.0,
+       1.219758
+      ],
+      [
+       180.0,
+       1.29596
+      ],
+      [
+       184.0,
+       1.350778
+      ],
+      [
+       190.0,
+       1.384
+      ],
+      [
+       585.0,
+       1.384
+      ],
+      [
+       592.0,
+       1.342866
+      ],
+      [
+       609.0,
+       1.099145
+      ],
+      [
+       613.0,
+       1.060359
+      ],
+      [
+       617.0,
+       1.045603
+      ],
+      [
+       1962.0,
+       1.045603
+      ]
+     ],
+     "fit_tol_u": 0.01,
+     "fit_max_err_u": 0.009338,
+     "source": "unit4-build/dump-gen-c01 v3 Head | trireme world z, f1-1962"
+    }
+   },
+   {
+    "id": "carrack",
+    "shaft_d": 0.017999999,
+    "length": 1.026320026,
+    "surface_z": 0.083,
+    "clearance": 3e-09,
+    "head": "standard",
+    "sizing": "world",
+    "overlap": null,
+    "material": {
+     "shaft": "Map | carrack | line",
+     "head": "Map | carrack | line"
+    },
+    "head_z": {
+     "interpolation": "linear",
+     "settled_head_z_f613": 2.095717,
+     "keys": [
+      [
+       1.0,
+       0.124
+      ],
+      [
+       128.0,
+       0.12
+      ],
+      [
+       132.0,
+       0.135105
+      ],
+      [
+       138.0,
+       0.20804
+      ],
+      [
+       146.0,
+       0.377756
+      ],
+      [
+       152.0,
+       0.541574
+      ],
+      [
+       168.0,
+       1.019493
+      ],
+      [
+       176.0,
+       1.219758
+      ],
+      [
+       182.0,
+       1.326297
+      ],
+      [
+       188.0,
+       1.380139
+      ],
+      [
+       565.0,
+       1.384
+      ],
+      [
+       568.0,
+       1.401308
+      ],
+      [
+       572.0,
+       1.469885
+      ],
+      [
+       576.0,
+       1.575636
+      ],
+      [
+       589.0,
+       1.982244
+      ],
+      [
+       593.0,
+       2.064423
+      ],
+      [
+       597.0,
+       2.095717
+      ],
+      [
+       1962.0,
+       2.095717
+      ]
+     ],
+     "fit_tol_u": 0.01,
+     "fit_max_err_u": 0.00976,
+     "source": "unit4-build/dump-gen-c01 v3 Head | carrack world z, f1-1962"
+    }
+   },
+   {
+    "id": "hovercraft",
+    "shaft_d": 0.017999999,
+    "length": 1.338999995,
+    "surface_z": 0.083,
+    "clearance": 3e-09,
+    "head": "standard",
+    "sizing": "world",
+    "overlap": null,
+    "material": {
+     "shaft": "Map | hovercraft | line",
+     "head": "Map | hovercraft | head honey W4b"
+    },
+    "head_z": {
+     "interpolation": "linear",
+     "settled_head_z_f613": 1.270483,
+     "keys": [
+      [
+       1.0,
+       0.124
+      ],
+      [
+       128.0,
+       0.12
+      ],
+      [
+       132.0,
+       0.135105
+      ],
+      [
+       138.0,
+       0.20804
+      ],
+      [
+       146.0,
+       0.377756
+      ],
+      [
+       152.0,
+       0.541574
+      ],
+      [
+       168.0,
+       1.019493
+      ],
+      [
+       176.0,
+       1.219758
+      ],
+      [
+       180.0,
+       1.29596
+      ],
+      [
+       184.0,
+       1.350778
+      ],
+      [
+       190.0,
+       1.384
+      ],
+      [
+       580.0,
+       1.384
+      ],
+      [
+       587.0,
+       1.370085
+      ],
+      [
+       604.0,
+       1.288228
+      ],
+      [
+       612.0,
+       1.270483
+      ],
+      [
+       1962.0,
+       1.270483
+      ]
+     ],
+     "fit_tol_u": 0.01,
+     "fit_max_err_u": 0.008656,
+     "source": "unit4-build/dump-gen-c01 v3 Head | hovercraft world z, f1-1962"
+    }
+   },
+   {
+    "id": "houseboat",
+    "shaft_d": 0.017999999,
+    "length": 0.709000001,
+    "surface_z": 0.083,
+    "clearance": 0.022827602,
+    "head": "standard",
+    "sizing": "world",
+    "overlap": {
+     "factor": 0.627,
+     "mode": "shrink",
+     "source": "world_overlap",
+     "timing": "static"
+    },
+    "material": {
+     "shaft": "Map | houseboat | line",
+     "head": "Map | houseboat | line"
+    },
+    "head_z": {
+     "interpolation": "linear",
+     "settled_head_z_f613": 0.821901,
+     "keys": [
+      [
+       1.0,
+       0.124
+      ],
+      [
+       128.0,
+       0.12
+      ],
+      [
+       132.0,
+       0.135105
+      ],
+      [
+       138.0,
+       0.20804
+      ],
+      [
+       146.0,
+       0.377756
+      ],
+      [
+       152.0,
+       0.541574
+      ],
+      [
+       168.0,
+       1.019493
+      ],
+      [
+       176.0,
+       1.219758
+      ],
+      [
+       180.0,
+       1.29596
+      ],
+      [
+       184.0,
+       1.350778
+      ],
+      [
+       190.0,
+       1.384
+      ],
+      [
+       266.0,
+       1.37961
+      ],
+      [
+       270.0,
+       1.347361
+      ],
+      [
+       274.0,
+       1.290121
+      ],
+      [
+       290.0,
+       0.958448
+      ],
+      [
+       294.0,
+       0.888287
+      ],
+      [
+       298.0,
+       0.839906
+      ],
+      [
+       302.0,
+       0.821901
+      ],
+      [
+       1962.0,
+       0.821901
+      ]
+     ],
+     "fit_tol_u": 0.01,
+     "fit_max_err_u": 0.008656,
+     "source": "unit4-build/dump-gen-c01 v3 Head | houseboat world z, f1-1962"
+    }
+   },
+   {
+    "id": "speedboat",
+    "shaft_d": 0.017999999,
+    "length": 0.709000003,
+    "surface_z": 0.083,
+    "clearance": 0.022827602,
+    "head": "standard",
+    "sizing": "world",
+    "overlap": {
+     "factor": 0.627,
+     "mode": "shrink",
+     "source": "world_overlap",
+     "timing": "static"
+    },
+    "material": {
+     "shaft": [
+      "Map | speedboat | line | sheen shaft 01",
+      "Map | speedboat | line | sheen shaft 02",
+      "Map | speedboat | line | sheen shaft 03",
+      "Map | speedboat | line | sheen shaft 04",
+      "Map | speedboat | line | sheen shaft 05",
+      "Map | speedboat | line | sheen shaft 06",
+      "Map | speedboat | line | sheen shaft 07",
+      "Map | speedboat | line | sheen shaft 08",
+      "Map | speedboat | line | sheen shaft 09",
+      "Map | speedboat | line | sheen shaft 10",
+      "Map | speedboat | line | sheen shaft 11",
+      "Map | speedboat | line | sheen shaft 12",
+      "Map | speedboat | line | sheen shaft 13",
+      "Map | speedboat | line | sheen shaft 14",
+      "Map | speedboat | line | sheen shaft 15",
+      "Map | speedboat | line | sheen shaft 16",
+      "Map | speedboat | line | sheen shaft 17",
+      "Map | speedboat | line | sheen shaft 18",
+      "Map | speedboat | line | sheen shaft 19",
+      "Map | speedboat | line | sheen shaft 20",
+      "Map | speedboat | line | sheen shaft 21",
+      "Map | speedboat | line | sheen shaft 22",
+      "Map | speedboat | line | sheen shaft 23",
+      "Map | speedboat | line | sheen shaft 24"
+     ],
+     "head": "Map | speedboat | line | sheen head"
+    },
+    "head_z": {
+     "interpolation": "linear",
+     "settled_head_z_f613": 2.332865,
+     "keys": [
+      [
+       1.0,
+       0.124
+      ],
+      [
+       128.0,
+       0.12
+      ],
+      [
+       132.0,
+       0.135105
+      ],
+      [
+       138.0,
+       0.20804
+      ],
+      [
+       146.0,
+       0.377756
+      ],
+      [
+       152.0,
+       0.541574
+      ],
+      [
+       168.0,
+       1.019493
+      ],
+      [
+       174.0,
+       1.17491
+      ],
+      [
+       178.0,
+       1.260277
+      ],
+      [
+       184.0,
+       1.350778
+      ],
+      [
+       188.0,
+       1.380139
+      ],
+      [
+       215.0,
+       1.394601
+      ],
+      [
+       217.0,
+       1.42421
+      ],
+      [
+       221.0,
+       1.527552
+      ],
+      [
+       233.0,
+       1.964591
+      ],
+      [
+       237.0,
+       2.061024
+      ],
+      [
+       239.0,
+       2.083194
+      ],
+      [
+       342.0,
+       2.088096
+      ],
+      [
+       350.0,
+       2.128079
+      ],
+      [
+       368.0,
+       2.290308
+      ],
+      [
+       376.0,
+       2.330871
+      ],
+      [
+       1962.0,
+       2.332865
+      ]
+     ],
+     "fit_tol_u": 0.01,
+     "fit_max_err_u": 0.00953,
+     "source": "unit4-build/dump-gen-c01 v3 Head | speedboat world z, f1-1962"
+    }
+   },
+   {
+    "id": "cutter",
+    "shaft_d": 0.017999999,
+    "length": 0.709,
+    "surface_z": 0.083,
+    "clearance": 0.022827602,
+    "head": "standard",
+    "sizing": "world",
+    "overlap": {
+     "factor": 0.627,
+     "mode": "shrink",
+     "source": "world_overlap",
+     "timing": "static"
+    },
+    "material": {
+     "shaft": "Map | cutter | line | glow C6",
+     "head": "Map | cutter | line | glow C6"
+    },
+    "head_z": {
+     "interpolation": "linear",
+     "settled_head_z_f613": 0.955974,
+     "keys": [
+      [
+       1.0,
+       0.124
+      ],
+      [
+       128.0,
+       0.12
+      ],
+      [
+       132.0,
+       0.135105
+      ],
+      [
+       138.0,
+       0.20804
+      ],
+      [
+       146.0,
+       0.377756
+      ],
+      [
+       152.0,
+       0.541574
+      ],
+      [
+       168.0,
+       1.019493
+      ],
+      [
+       176.0,
+       1.219758
+      ],
+      [
+       180.0,
+       1.29596
+      ],
+      [
+       184.0,
+       1.350778
+      ],
+      [
+       190.0,
+       1.384
+      ],
+      [
+       590.0,
+       1.384
+      ],
+      [
+       593.0,
+       1.371123
+      ],
+      [
+       597.0,
+       1.320092
+      ],
+      [
+       601.0,
+       1.241301
+      ],
+      [
+       614.0,
+       0.936008
+      ],
+      [
+       618.0,
+       0.873799
+      ],
+      [
+       622.0,
+       0.85007
+      ],
+      [
+       1962.0,
+       0.85007
+      ]
+     ],
+     "fit_tol_u": 0.01,
+     "fit_max_err_u": 0.008656,
+     "source": "unit4-build/dump-gen-c01 v3 Head | cutter world z, f1-1962"
+    }
+   }
+  ],
+  "defaults": {
+   "seat": {
+    "surface": "tray",
+    "surface_z": 0.083,
+    "hub_z": 0.1442
+   },
+   "sizing": "world"
+  }
+ },
+ "arrow_children": [],
+ "overlap_episodes": [],
+ "known_bad": {
+  "B023 head": "v6 0.268 x 0.24 sunk ~0.10 u",
+  "boat heads": "v6 dip 0.024 u",
+  "scale channels": "v6 per-frame camera scale keys"
+ }
+}

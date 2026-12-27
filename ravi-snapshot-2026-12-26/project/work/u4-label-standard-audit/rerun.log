@@ -1,0 +1,40 @@
+FONT keys 193 rows 193 difference 0
+roles {'other': 102, 'axis': 16, 'boat': 37, 'readout': 38}
+verdicts {'OTHER': 80, 'NEVER-DRAWN': 33, 'FAIL': 36, 'PASS': 44}
+FAIL Ink | SIZE axis 'SIZE' 15.49 #FFF0CA settled cap 15.5 px < floor 16
+FAIL Ink | smaller axis 'SMALLER' 16.5 #00595B axis text not PAPER on reserved pill: #00595B
+FAIL Ink | EARLIER axis 'EARLIER' 15.26 #FFF0CA settled cap 15.3 px < floor 16
+FAIL Ink | RECENT axis 'RECENT' 15.68 #FFF0CA settled cap 15.7 px < floor 16
+FAIL Ink | [.001 readout '[' 23.33 #FFF0CA settled cap 23.3 px < floor 24
+FAIL Ink | ,.001 readout ',' 23.33 #FFF0CA settled cap 23.3 px < floor 24
+FAIL Ink | ].001 readout ']' 23.33 #FFF0CA settled cap 23.3 px < floor 24
+FAIL Ink | SPEED axis 'SPEED' 15.99 #FFF0CA settled cap 16.0 px < floor 16
+FAIL Ink | [ readout '[' 20.69 #FFF0CA settled cap 20.7 px < floor 24
+FAIL Ink | , readout ',' 20.69 #FFF0CA settled cap 20.7 px < floor 24
+FAIL Ink | ] readout ']' 20.69 #FFF0CA settled cap 20.7 px < floor 24
+FAIL Ink | 6.001 readout '6' 22.27 #FFF0CA settled cap 22.3 px < floor 24
+FAIL Ink | 2.001 readout '2' 22.27 #FFF0CA settled cap 22.3 px < floor 24
+FAIL Ink | ,.002 readout ',' 22.8 #E69F37 settled cap 22.8 px < floor 24
+FAIL Ink | 0 readout '0' 22.35 #E69F37 settled cap 22.4 px < floor 24
+FAIL Ink | 3 readout '3' 22.8 #E69F37 settled cap 22.8 px < floor 24
+FAIL Ink | 4 readout '4' 22.95 #E69F37 settled cap 23.0 px < floor 24
+FAIL Ink | 02 readout '02' 19.74 #FFF0CA settled cap 19.7 px < floor 24
+FAIL Ink | SIZE#2 axis 'SIZE' 15.49 #FFF0CA settled cap 15.5 px < floor 16
+FAIL Ink | smaller#2 axis 'SMALLER' 16.5 #00595B axis text not PAPER on reserved pill: #00595B
+FAIL Ink | EARLIER#2 axis 'EARLIER' 15.26 #FFF0CA settled cap 15.3 px < floor 16
+FAIL Ink | RECENT#2 axis 'RECENT' 15.68 #FFF0CA settled cap 15.7 px < floor 16
+FAIL Ink | [.001#2 readout '[' 23.33 #FFF0CA settled cap 23.3 px < floor 24
+FAIL Ink | ,.001#2 readout ',' 23.33 #FFF0CA settled cap 23.3 px < floor 24
+FAIL Ink | ].001#2 readout ']' 23.33 #FFF0CA settled cap 23.3 px < floor 24
+FAIL Ink | SPEED#2 axis 'SPEED' 15.99 #FFF0CA settled cap 16.0 px < floor 16
+FAIL Ink | [#2 readout '[' 20.69 #FFF0CA settled cap 20.7 px < floor 24
+FAIL Ink | ,#2 readout ',' 20.69 #FFF0CA settled cap 20.7 px < floor 24
+FAIL Ink | ]#2 readout ']' 20.69 #FFF0CA settled cap 20.7 px < floor 24
+FAIL Ink | 6.001#2 readout '6' 22.27 #FFF0CA settled cap 22.3 px < floor 24
+FAIL Ink | 2.001#2 readout '2' 22.27 #FFF0CA settled cap 22.3 px < floor 24
+FAIL Ink | ,.002#2 readout ',' 22.8 #E69F37 settled cap 22.8 px < floor 24
+FAIL Ink | 0#2 readout '0' 22.35 #E69F37 settled cap 22.4 px < floor 24
+FAIL Ink | 3#2 readout '3' 22.8 #E69F37 settled cap 22.8 px < floor 24
+FAIL Ink | 4#2 readout '4' 22.95 #E69F37 settled cap 23.0 px < floor 24
+FAIL Ink | 02#2 readout '02' 19.74 #FFF0CA settled cap 19.7 px < floor 24
+csv /tmp/labels-rerun.csv

@@ -1,0 +1,13 @@
+fill job U4-LABELS-AT-TIPS-REDO redo_of U4-LABELS-AT-TIPS method_source REV-U4-LABELS-AT-TIPS entries 105
+entry ops {'replace_channel': 78, 'set_layout_loc_xy': 13, 'remove_leaders_item': 13, 'add_difference': 1}
+derived off/scale == design.json for all 13 boats (placements unchanged)
+anim channels old/new 550 550 same keys True
+differing channels 78
+differing beyond source/fix 0
+layout.json identical True
+leaders.json identical True
+arrows items 13 13 old tip_z items 13 new head_z items 13 new tip_z items 0
+census changed paths 93 undeclared []
+label cards judged 13 Head/Map pin points judged 26
+leader items judged 16
+CENSUS OK

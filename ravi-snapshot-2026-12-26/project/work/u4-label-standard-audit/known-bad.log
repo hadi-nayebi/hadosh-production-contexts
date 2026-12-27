@@ -1,0 +1,8 @@
+planted lowercase axis: FAIL (want FAIL) axis body not CAPITALS: 'speed'
+planted 12 px boat: FAIL (want FAIL) settled cap 12.0 px < floor 18
+reference axis SPEED: PASS (want PASS) 
+reference boat canoe: PASS (want PASS) 
+reference readout: PASS (want PASS) 
+planted CAPS boat: FAIL (want FAIL) boat body not lowercase: 'CANOE'
+planted pale boat ink: FAIL (want FAIL) boat text not dark ink: #F5E7C9 lum 0.808
+KNOWN-BAD PASS
