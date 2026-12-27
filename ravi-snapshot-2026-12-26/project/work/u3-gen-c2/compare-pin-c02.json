@@ -1,0 +1,36 @@
+{
+ "args": [
+  "{dump_dir}",
+  "--gen",
+  "{gen}",
+  "--ref",
+  "{ref}",
+  "--out",
+  "{out}"
+ ],
+ "dump_dir": "unit3-build/dump-gen-c02",
+ "gen_label": "gen",
+ "inputs_sha256": {
+  "unit3-build/spec/arrows.json": "85aea458ce4e48c90a0e4489f8081ad6923dba4197af58d6a641ae308cd3f977",
+  "unit3-build/spec/boats_map.json": "909664eff141c2d1f286f49f72994f6fc6fc393de251c29b15fc053f531a2135",
+  "unit3-build/spec/intended-differences.json": "f2a4c5d4c74849e2577bd29dcf4bcd0d0ef5dc933ca1b1a609d60f506bbdf7f5",
+  "unit3-build/spec/leaders.json": "8722c664ea1747411a5004095a498d24e1248febab332ed12f1a1a8857dce878",
+  "unit3-build/spec/sets.json": "9b1c11a79ab4cbdb9b19872f67b807794229d0b8ffe5962a8f7c66d9d3dbc715"
+ },
+ "note": "C2 frames 843-1302 (re-snapped U3-C3-MAP-ARROWS-PREP), GEN dump 813-1330 of Picture-03-GEN-c02.blend 6d5caa57 (z_axis false, galleon leader removed, Hadi Dec 26 01:02/01:05); compare covers 843-1302; v6 hardlinked from unit3-build/dump; promote to draft/u3/compare.json with --write at delivery",
+ "pinned_at": "2026-12-26T01:45:24-05:00",
+ "pinned_by": "U3-NO-ZAXIS-LEADER",
+ "proof_job": "U3-COMPARE",
+ "ref_files_sha256": {
+  "v6.ch.f32": "4709eafaed3b2a1c95333f481829b5a3090f2598df2373dbdf1d22fd868ae870",
+  "v6.col.f32": "08a5b11d991462fbf21694f8458b1d58769572928de9f9a5677660fa5d99cddc",
+  "v6.json": "f537422b912469ccd967112f0aa0b4af77ded5730bcac6ae959f127a0d14fcd4",
+  "v6.mw.f32": "4d9ad7e386f235dc7a14395a947860cc33e21e6e1eed0ec18c3de3cbb81195c0",
+  "v6.pres.u8": "3fff0c5fcd303f0373ff67ffd2b9c7b0005976556d056c5b83492263a2d77462"
+ },
+ "ref_label": "v6",
+ "ref_source_sha256": "a61a5be80de42cdcf7fe87afacce37402bce094fe0b8551ccb2f9c2fd44a3c7a",
+ "script": "unit3-build/compare_gen_u3.py",
+ "script_sha256": "e60ccf7275419cbc3c5e7b2563db48759fd3c07b0e36576af1595e0a2fd54e53",
+ "unit": "u3"
+}

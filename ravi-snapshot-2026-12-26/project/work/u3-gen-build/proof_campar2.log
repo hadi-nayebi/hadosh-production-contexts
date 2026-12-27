@@ -1,0 +1,7 @@
+camera subtree 11 ['01 | enamel', 'B033', 'Flash', 'Ink | 01', 'Shutter blade', 'Shutter blade.001', 'Tag | 01', 'Viewfinder corner', 'Viewfinder corner.001', 'Viewfinder corner.002', 'Viewfinder corner.003']
+proof frames [1, 1022, 2043, 3063, 4084]
+proof-frame worst vs v6 {1: 1.3323388614594478e-08, 1022: 2.3392403566413478e-06, 2043: 1.9412734042489888e-07, 3063: 1.9412734042489888e-07, 4084: 1.9412734042489888e-07} tol 2e-05
+every frame worst vs v6 (0.00021157092920620624, (123, 'Shutter blade.001'))
+known-bad old expectation f1 worst 0.392722051849538
+unit1-build/spec camera subtree 0 byte-identical True
+unit2-build/spec camera subtree 0 byte-identical True
