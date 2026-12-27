@@ -1,0 +1,79 @@
+{
+ "B001 | Words | enamel": {
+  "frame": 140,
+  "box": [
+   234,
+   482,
+   513,
+   533
+  ],
+  "glyph_px": 50.1,
+  "body": "WORDS"
+ },
+ "B001 | Numbers | enamel": {
+  "frame": 140,
+  "box": [
+   612,
+   385,
+   834,
+   427
+  ],
+  "glyph_px": 42.4,
+  "body": "NUMBERS"
+ },
+ "B002 | English | enamel": {
+  "frame": 300,
+  "box": [
+   608,
+   480,
+   909,
+   530
+  ],
+  "glyph_px": 49.6,
+  "body": "ENGLISH"
+ },
+ "B003 | First numbers | enamel": {
+  "frame": 420,
+  "box": [
+   608,
+   375,
+   836,
+   432
+  ],
+  "glyph_px": 56.7,
+  "body": "1, 2, 3\u2026"
+ },
+ "B007 | LANGUAGE MODELS": {
+  "frame": 1015,
+  "box": [
+   484,
+   180,
+   796,
+   220
+  ],
+  "glyph_px": 39.4,
+  "body": "LANGUAGE MODELS"
+ },
+ "B007 | Google": {
+  "frame": 16,
+  "box": [
+   891,
+   294,
+   1020,
+   338
+  ],
+  "glyph_px": 30.6,
+  "body": "Google"
+ },
+ "B001 | LLM": {
+  "frame": 140,
+  "box": [
+   908,
+   290,
+   1006,
+   335
+  ],
+  "glyph_px": 35.1,
+  "body": "LLM"
+ }
+}

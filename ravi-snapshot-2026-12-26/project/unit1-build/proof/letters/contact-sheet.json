@@ -1,0 +1,77 @@
+{
+ "sheet": "/home/hatch/workspace/projects/section-zero-blender/unit1-build/proof/letters/letters-contact-sheet.png",
+ "diffs": [
+  {
+   "frame": 164,
+   "word": "NUMBERS",
+   "box": [
+    492,
+    323,
+    953,
+    424
+   ],
+   "gen_vs_fix1_mean": 0.002,
+   "gen_vs_fix1_max": 35
+  },
+  {
+   "frame": 164,
+   "word": "WORDS",
+   "box": [
+    189,
+    419,
+    559,
+    530
+   ],
+   "gen_vs_fix1_mean": 0.001,
+   "gen_vs_fix1_max": 42
+  },
+  {
+   "frame": 276,
+   "word": "ENGLISH",
+   "box": [
+    514,
+    399,
+    1005,
+    518
+   ],
+   "gen_vs_fix1_mean": 0.002,
+   "gen_vs_fix1_max": 33
+  },
+  {
+   "frame": 276,
+   "word": "WORDS",
+   "box": [
+    189,
+    419,
+    559,
+    530
+   ],
+   "gen_vs_fix1_mean": 0.001,
+   "gen_vs_fix1_max": 42
+  },
+  {
+   "frame": 387,
+   "word": "1, 2, 3",
+   "box": [
+    452,
+    305,
+    996,
+    409
+   ],
+   "gen_vs_fix1_mean": 0.001,
+   "gen_vs_fix1_max": 23
+  },
+  {
+   "frame": 387,
+   "word": "WORDS",
+   "box": [
+    189,
+    419,
+    559,
+    530
+   ],
+   "gen_vs_fix1_mean": 0.001,
+   "gen_vs_fix1_max": 42
+  }
+ ]
+}

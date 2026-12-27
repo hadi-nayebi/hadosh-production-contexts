@@ -1,0 +1,158 @@
+e05a19d5a8e38df839c4c9251bd9b22fd865178642b93e2d11fdf72c44125a39  unit1-final/Atelier-Ravi-FIX1.blend
+6c43a3695f10228806bf026390103ec3d27dfba0b3694d712365d9f2cadacc6a  unit1-final/Atelier-Ravi-GEN.blend
+mem MemAvailable: 693004 kB | psi some avg10=0.00 avg60=0.18 avg300=0.43 total=33633120
+== 01:26:01 1 Blender: gate dumps of the REFERENCE (FIX1), evaluated
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit1-final/Atelier-Ravi-FIX1.blend"
+INFO frame_dump u1: grids [], arrows 1, covers 0, points 0, frames 1356 (step 1)
+INFO eval mode depsgraph
+INFO frame_dump f1 (1/1356)
+INFO frame_dump f101 (101/1356)
+INFO frame_dump f201 (201/1356)
+INFO frame_dump f301 (301/1356)
+INFO frame_dump f401 (401/1356)
+INFO frame_dump f501 (501/1356)
+INFO frame_dump f601 (601/1356)
+INFO frame_dump f701 (701/1356)
+INFO frame_dump f801 (801/1356)
+INFO frame_dump f901 (901/1356)
+INFO frame_dump f1001 (1001/1356)
+INFO frame_dump f1101 (1101/1356)
+INFO frame_dump f1201 (1201/1356)
+INFO frame_dump f1301 (1301/1356)
+PASS G0 sampling: 1356 frames f1-1356, 0 unsampled
+WAIVED G10 no subject window in the spec; arrows on with no grid at f1-1356 (Unit 1 is the workshop opening: no origin grid and no arrow fan exist in the scene (0 grid objects, scouted Dec 24); the first grid is Unit 3's plane. G10 grid life has no subject.)
+WAIVED G11 nothing to check (covers 0, points 0) (Unit 1 has no cards/labels over arrow tips or pins (no Rim | k cards, no map pins; scouted Dec 24); G11 clearance has no subject.)
+OVERALL G0+G8-G11 PASS 
+
+===== G1-G7/W (always run with the gate)
+INFO eval mode: depsgraph
+INFO read f1 (1/1356)
+INFO read f201 (201/1356)
+INFO read f401 (401/1356)
+INFO read f601 (601/1356)
+INFO read f801 (801/1356)
+INFO read f1001 (1001/1356)
+INFO read f1201 (1201/1356)
+INFO W objects checked 112, violations 0, flags 0
+OVERALL PASS 
+GATE RESULT PASS 
+mem MemAvailable: 731444 kB | psi some avg10=0.52 avg60=0.57 avg300=0.51 total=34192774
+== 01:26:39 2 plain: gate must PASS the reference and FAIL 3 known-bads (W1, G0 stored keys, G0 not evaluated)
+OK   REFERENCE gate must PASS -> PASS []
+OK   KB1 object rides with the camera must FAIL W1 -> FAIL ['W1', 'W2']
+OK   KB2 frame dump read from stored keys must FAIL G0 -> FAIL ['G0']
+OK   KB3 world dump has a not-evaluated object must FAIL G0 -> FAIL ['G0']
+GATE PROOF reference PASS
+== 01:27:34 3 Blender: render-state dump of the REFERENCE (FIX1), every frame
+EVALDUMP START fix1 /home/hatch/workspace/projects/section-zero-blender/unit1-final/Atelier-Ravi-FIX1.blend keys 828 channels 326 frames 1-1356
+EVALDUMP fix1 f100 (100/1356) 4.9s 0.049 s/f
+EVALDUMP fix1 f200 (200/1356) 9.7s 0.048 s/f
+EVALDUMP fix1 f300 (300/1356) 14.6s 0.049 s/f
+EVALDUMP fix1 f400 (400/1356) 19.4s 0.049 s/f
+EVALDUMP fix1 f500 (500/1356) 24.2s 0.048 s/f
+EVALDUMP fix1 f600 (600/1356) 29.1s 0.049 s/f
+EVALDUMP fix1 f700 (700/1356) 34.1s 0.049 s/f
+EVALDUMP fix1 f800 (800/1356) 39.0s 0.049 s/f
+EVALDUMP fix1 f900 (900/1356) 43.8s 0.049 s/f
+EVALDUMP fix1 f1000 (1000/1356) 48.5s 0.048 s/f
+EVALDUMP fix1 f1100 (1100/1356) 53.2s 0.048 s/f
+EVALDUMP fix1 f1200 (1200/1356) 58.5s 0.049 s/f
+EVALDUMP fix1 f1300 (1300/1356) 63.3s 0.049 s/f
+EVALDUMP fix1 f1356 (1356/1356) 66.1s 0.049 s/f
+EVALDUMP OK fix1 keys 828 channels 326 not_evaluated 0 late 0 unreadable 0 bytes 74748144 seconds 66.1
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit1-final/Atelier-Ravi-FIX1.blend"
+
+Blender quit
+mem MemAvailable: 757844 kB | psi some avg10=0.29 avg60=0.21 avg300=0.37 total=34510499
+== 01:28:44 4 plain: compare must give 0 differences on fix1 vs fix1 and FAIL fix1-posing-as-GEN
+OK   REFERENCE fix1 vs fix1: 0 differences
+OK   KNOWN-BAD fix1 as GEN (sign shrinks at 1123, old dashes) FAILs
+COMPARE REFERENCE PROOF PASS
+== 01:28:47 5 Blender: render-state dump of GEN, every frame
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit1-final/Atelier-Ravi-GEN.blend"
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/kit/assets/desk_words.blend', '//../kit/assets/desk_words.blend', parent '<direct>'
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/kit/assets/dictionary.blend', '//../kit/assets/dictionary.blend', parent '<direct>'
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/unit1-build/assets/u1_props.blend', '//../unit1-build/assets/u1_props.blend', parent '<direct>'
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/kit/workshop_set.blend', '//../kit/workshop_set.blend', parent '<direct>'
+EVALDUMP START gen /home/hatch/workspace/projects/section-zero-blender/unit1-final/Atelier-Ravi-GEN.blend keys 818 channels 286 frames 1-1356
+EVALDUMP gen f100 (100/1356) 5.1s 0.051 s/f
+EVALDUMP gen f200 (200/1356) 10.1s 0.051 s/f
+EVALDUMP gen f300 (300/1356) 15.2s 0.051 s/f
+EVALDUMP gen f400 (400/1356) 20.1s 0.050 s/f
+EVALDUMP gen f500 (500/1356) 25.1s 0.050 s/f
+EVALDUMP gen f600 (600/1356) 30.3s 0.051 s/f
+EVALDUMP gen f700 (700/1356) 35.6s 0.051 s/f
+EVALDUMP gen f800 (800/1356) 40.9s 0.051 s/f
+EVALDUMP gen f900 (900/1356) 46.2s 0.051 s/f
+EVALDUMP gen f1000 (1000/1356) 51.4s 0.051 s/f
+EVALDUMP gen f1100 (1100/1356) 56.9s 0.052 s/f
+EVALDUMP gen f1200 (1200/1356) 62.1s 0.052 s/f
+EVALDUMP gen f1300 (1300/1356) 67.2s 0.052 s/f
+EVALDUMP gen f1356 (1356/1356) 70.1s 0.052 s/f
+EVALDUMP OK gen keys 818 channels 286 not_evaluated 0 late 2 unreadable 0 bytes 73649784 seconds 70.1
+
+Blender quit
+mem MemAvailable: 924688 kB | psi some avg10=0.00 avg60=0.13 avg300=0.32 total=34742490
+== 01:30:00 6 plain: GEN vs FIX1, every object x frame, each difference mapped to an intended fix
+GEN-VS-FIX1 FAIL frames 1-1356 objects compared 793 mapped {'U1-CARD-DASH': 78, 'U1-ARC-SIGN': 18, 'U1-PENCIL-PATH': 15, 'NON-RENDERING': 6} unmapped 6 fails 9
+camera worst 279.1278 px f1356
+FAIL {"kind": "late key", "dump": "gen", "key": "B005 | Alternative 1 \u2022 dashed stroke#2", "frame": 664}
+FAIL {"kind": "late key", "dump": "gen", "key": "B005 | Alternative 2 \u2022 dashed stroke#2", "frame": 668}
+FAIL {"kind": "matrix", "key": "Barrel", "frames": [532, 532], "detail": "max 0.000894 u", "why": "UNMAPPED"}
+FAIL {"kind": "matrix", "key": "Birch", "frames": [532, 532], "detail": "max 0.000921 u", "why": "UNMAPPED"}
+FAIL {"kind": "matrix", "key": "Brass ferrule", "frames": [532, 532], "detail": "max 0.000873 u", "why": "UNMAPPED"}
+FAIL {"kind": "presence", "key": "Camera | Wide \u2192 Tray#2", "frames": [1, 1356], "detail": "gen=True fix1=False", "why": "UNMAPPED"}
+FAIL {"kind": "matrix", "key": "Eraser", "frames": [532, 532], "detail": "max 0.00087 u", "why": "UNMAPPED"}
+FAIL {"kind": "matrix", "key": "Lead", "frames": [532, 532], "detail": "max 0.000921 u", "why": "UNMAPPED"}
+FAIL {"kind": "camera", "why": "worst 279.1278 px f1356 > 0.05"}
+== 01:30:02 7 Blender: gate dumps of GEN, evaluated
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit1-final/Atelier-Ravi-GEN.blend"
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/kit/assets/desk_words.blend', '//../kit/assets/desk_words.blend', parent '<direct>'
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/kit/assets/dictionary.blend', '//../kit/assets/dictionary.blend', parent '<direct>'
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/unit1-build/assets/u1_props.blend', '//../unit1-build/assets/u1_props.blend', parent '<direct>'
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/kit/workshop_set.blend', '//../kit/workshop_set.blend', parent '<direct>'
+INFO frame_dump u1: grids [], arrows 1, covers 0, points 0, frames 1356 (step 1)
+INFO eval mode depsgraph
+INFO frame_dump f1 (1/1356)
+INFO frame_dump f101 (101/1356)
+INFO frame_dump f201 (201/1356)
+INFO frame_dump f301 (301/1356)
+INFO frame_dump f401 (401/1356)
+INFO frame_dump f501 (501/1356)
+INFO frame_dump f601 (601/1356)
+INFO frame_dump f701 (701/1356)
+INFO frame_dump f801 (801/1356)
+INFO frame_dump f901 (901/1356)
+INFO frame_dump f1001 (1001/1356)
+INFO frame_dump f1101 (1101/1356)
+INFO frame_dump f1201 (1201/1356)
+INFO frame_dump f1301 (1301/1356)
+PASS G0 sampling: 1356 frames f1-1356, 0 unsampled
+WAIVED G10 no subject window in the spec; arrows on with no grid at f372-450 (Unit 1 is the workshop opening: no origin grid and no arrow fan exist in the scene (0 grid objects, scouted Dec 24); the first grid is Unit 3's plane. G10 grid life has no subject.)
+WAIVED G11 nothing to check (covers 0, points 0) (Unit 1 has no cards/labels over arrow tips or pins (no Rim | k cards, no map pins; scouted Dec 24); G11 clearance has no subject.)
+OVERALL G0+G8-G11 PASS 
+
+===== G1-G7/W (always run with the gate)
+INFO eval mode: depsgraph
+INFO read f1 (1/1356)
+INFO read f201 (201/1356)
+INFO read f401 (401/1356)
+INFO read f601 (601/1356)
+INFO read f801 (801/1356)
+INFO read f1001 (1001/1356)
+INFO read f1201 (1201/1356)
+INFO W objects checked 82, violations 0, flags 0
+OVERALL PASS 
+GATE RESULT PASS 
+== 01:30:16 8 plain: gate on GEN's dumps
+OK   GEN gate -> PASS []
+GATE PROOF target PASS
+e05a19d5a8e38df839c4c9251bd9b22fd865178642b93e2d11fdf72c44125a39  unit1-final/Atelier-Ravi-FIX1.blend
+6c43a3695f10228806bf026390103ec3d27dfba0b3694d712365d9f2cadacc6a  unit1-final/Atelier-Ravi-GEN.blend
+201M	unit1-build/proof/evaldump
+RESULT compare=FAIL gate=PASS
+U1 GEN PROOF SESSION DONE

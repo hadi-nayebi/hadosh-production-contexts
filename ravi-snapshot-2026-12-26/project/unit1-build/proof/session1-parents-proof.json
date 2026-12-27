@@ -1,0 +1,57 @@
+{
+ "cause": {
+  "B001 | LLM": {
+   "parent": "CRT | glass",
+   "d_if_identity": 3.530812,
+   "d_if_local_basis": 3.7258119376826966
+  },
+  "B006 | Two possibilities": {
+   "parent": "CRT | glass",
+   "d_if_identity": 3.530812,
+   "d_if_local_basis": 3.7258119376826966
+  },
+  "B007 | Amber spill": {
+   "parent": "Workshop | CRT terminal and keyboard",
+   "d_if_identity": 3.87,
+   "d_if_local_basis": 0.0
+  },
+  "B007 | Google": {
+   "parent": "CRT | glass",
+   "d_if_identity": 3.530812,
+   "d_if_local_basis": 3.7258119376826966
+  },
+  "B007 | Lamp": {
+   "parent": "Workshop | CRT terminal and keyboard",
+   "d_if_identity": 3.87,
+   "d_if_local_basis": 0.0
+  }
+ },
+ "parents": {
+  "CRT | glass": 0,
+  "Workshop | CRT terminal and keyboard": 0
+ },
+ "props": {
+  "B001 | LLM": 2.220446049250313e-16,
+  "B006 | Two possibilities": 2.220446049250313e-16,
+  "B007 | Amber spill": 2.220446049250313e-16,
+  "B007 | Google": 2.220446049250313e-16,
+  "B007 | Lamp": 2.220446049250313e-16
+ },
+ "frames": [
+  1,
+  300,
+  700,
+  1016,
+  1100,
+  1356
+ ],
+ "cause_verdict": [
+  "identity",
+  "B001 | LLM",
+  "CRT | glass",
+  3.530812,
+  3.5308122634887695
+ ],
+ "note": "dumps are rounded to 6 decimals, so world differences here are bounded by ~1e-6 rounding; the 1e-5 assert in Blender is unchanged",
+ "result": "PASS"
+}

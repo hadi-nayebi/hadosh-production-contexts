@@ -1,0 +1,39 @@
+{
+ "frames": [
+  164,
+  276,
+  387
+ ],
+ "settled_windows": {
+  "WORDS": [
+   107,
+   1110
+  ],
+  "NUMBERS": [
+   126,
+   194
+  ],
+  "ENGLISH": [
+   276,
+   344
+  ],
+  "1, 2, 3": [
+   387,
+   1110
+  ]
+ },
+ "checks": {
+  "gen_exists": true,
+  "fix1_exists": true,
+  "old_mp4_exists": true,
+  "fix1_sha_ok": true,
+  "frames_in_range": true,
+  "frames_unique": true,
+  "out_dir_writable": true,
+  "outputs_not_reference": true
+ },
+ "ok": true
+}
+P1 164 NUMBERS window [126, 194] also ['WORDS'] [536.5951332433182, 339.6536816244393, 908.4558136364485, 407.9076023049893]
+P2 276 ENGLISH window [276, 344] also ['WORDS'] [561.4855677332508, 418.3004006350725, 957.8539230950378, 498.40371701247744]
+P3 387 1, 2, 3 window [387, 1110] also ['WORDS'] [504.43914426650815, 321.64022093091614, 943.4288340870127, 391.72600211600053]

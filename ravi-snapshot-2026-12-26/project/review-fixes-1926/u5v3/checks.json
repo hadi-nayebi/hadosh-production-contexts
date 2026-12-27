@@ -1,0 +1,147 @@
+{
+ "join3to4_v5": {
+  "mean_abs": 1.96,
+  "luma_step": -0.01
+ },
+ "join3to4_v4": {
+  "mean_abs": 1.94,
+  "luma_step": -0.0
+ },
+ "join4to5_v3": {
+  "mean_abs": 1.49,
+  "luma_step": -1.33
+ },
+ "join4to5_v2": {
+  "mean_abs": 1.49,
+  "luma_step": -1.33
+ },
+ "join5to6_v3": {
+  "mean_abs": 0.28,
+  "luma_step": -0.03
+ },
+ "join5to6_v2": {
+  "mean_abs": 0.27,
+  "luma_step": -0.03
+ },
+ "u4_last_step": {
+  "mean_abs": 0.76,
+  "luma_step": 0.68
+ },
+ "u5_psnr": {
+  "frames": 3095,
+  "outside_max_rmse": 0.98,
+  "outside_mean_rmse": 0.39,
+  "inside_max_rmse": 6.31,
+  "inside_mean_rmse": 5.2
+ },
+ "u5_seam_steps": {
+  "405->406": [
+   0.0,
+   0.08
+  ],
+  "406->407": [
+   0.0,
+   0.07
+  ],
+  "407->408": [
+   0.015,
+   1.04
+  ],
+  "408->409": [
+   0.015,
+   1.99
+  ],
+  "409->410": [
+   0.126,
+   60.62
+  ],
+  "410->411": [
+   0.28,
+   87.76
+  ],
+  "411->412": [
+   0.374,
+   89.57
+  ],
+  "536->537": [
+   0.539,
+   26.74
+  ],
+  "537->538": [
+   0.666,
+   32.82
+  ],
+  "538->539": [
+   2.402,
+   38.65
+  ],
+  "539->540": [
+   3.935,
+   37.99
+  ],
+  "540->541": [
+   4.002,
+   16.77
+  ],
+  "541->542": [
+   3.943,
+   15.51
+  ],
+  "542->543": [
+   3.827,
+   14.74
+  ]
+ },
+ "ascender": {
+  "speedboat@440/new": {
+   "ascender": 20,
+   "top_pad": 6,
+   "bottom_pad": 2
+  },
+  "speedboat@440/old": {
+   "ascender": 15,
+   "top_pad": 9,
+   "bottom_pad": 6
+  },
+  "speedboat@500/new": {
+   "ascender": 20,
+   "top_pad": 6,
+   "bottom_pad": 2
+  },
+  "houseboat@500/new": {
+   "ascender": 20,
+   "top_pad": 6,
+   "bottom_pad": 9
+  },
+  "speedboat@500/old": {
+   "ascender": 15,
+   "top_pad": 9,
+   "bottom_pad": 6
+  },
+  "houseboat@500/old": {
+   "ascender": 15,
+   "top_pad": 9,
+   "bottom_pad": 11
+  },
+  "speedboat@530/new": {
+   "ascender": 20,
+   "top_pad": 6,
+   "bottom_pad": 2
+  },
+  "houseboat@530/new": {
+   "ascender": 9,
+   "top_pad": 6,
+   "bottom_pad": 9
+  },
+  "speedboat@530/old": {
+   "ascender": 15,
+   "top_pad": 9,
+   "bottom_pad": 6
+  },
+  "houseboat@530/old": {
+   "ascender": 16,
+   "top_pad": 9,
+   "bottom_pad": 11
+  }
+ }
+}

@@ -1,0 +1,107 @@
+QUEUED 2026-12-24 15:54:03 EST cmd: bash origin-grid/fast-bake/run_k1.sh; rc=$?; cat origin-grid/fast-bake/k1-result.json 2>/dev/null; exit $rc
+SLOT ACQUIRED 2026-12-24 15:54:03 EST
+K1 slot acquired 2026-12-24 15:54:04 EST
+[origin_grid fast] Origin grid f555  16/64 frames (6 computed, 10 held)  17 s  2.77 s/computed frame
+[origin_grid fast] Origin grid f571  32/64 frames (22 computed, 10 held)  75 s  3.41 s/computed frame
+[origin_grid fast] Origin grid f587  48/64 frames (38 computed, 10 held)  134 s  3.52 s/computed frame
+[origin_grid fast] Origin grid f603  64/64 frames (54 computed, 10 held)  166 s  3.07 s/computed frame
+[origin_grid fast] Origin grid done: 64 frames, 54 computed, 172 s (3.19 s/computed frame)
+[origin_grid rects] Origin grid cache=off: floor 0.2 s / 96 calls, head 0.8 s / 64 calls, label 0.9 s / 64 calls; projection+mask work in computed frames 158.2 s (2.930 s/computed frame)
+K1 bake cache=False 183.7s objects 10766
+[origin_grid rects] cache on: 106 label, 58 head, 57 shaft candidates of 11267 scene objects (index 0.01 s)
+[origin_grid fast] Origin grid f555  16/64 frames (6 computed, 10 held)  5 s  0.81 s/computed frame
+[origin_grid fast] Origin grid f571  32/64 frames (22 computed, 10 held)  12 s  0.53 s/computed frame
+[origin_grid fast] Origin grid f587  48/64 frames (38 computed, 10 held)  22 s  0.57 s/computed frame
+[origin_grid fast] Origin grid f603  64/64 frames (54 computed, 10 held)  31 s  0.58 s/computed frame
+[origin_grid fast] Origin grid done: 64 frames, 54 computed, 45 s (0.84 s/computed frame)
+[origin_grid rects] Origin grid cache=on: floor 0.3 s / 96 calls, head 0.1 s / 64 calls, label 0.0 s / 64 calls; projection+mask work in computed frames 25.2 s (0.466 s/computed frame)
+K1 bake cache=True 56.9s objects 10766
+K1 RESULT PASS {"frames": [540, 603], "objects": 10766, "bake_s_cache_off": 183.7, "bake_s_cache_on": 56.9, "speedup": 3.229, "maxdiff_all": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "visible_object_frames": 579093, "rect_timing_off": {"seconds": {"floor": 0.21, "label": 0.94, "head": 0.83}, "calls": {"floor": 96, "label": 64, "head": 64}, "cache_hits": {}, "frame_work_s": 158.22, "computed": 54}, "rect_timing_on": {"seconds": {"floor": 0.31, "label": 0.01, "head": 0.05}, "calls": {"floor": 96, "label": 64, "head": 64}, "cache_hits": {}, "frame_work_s": 25.19, "computed": 54}, "computed_off": [["U6 14 map", 54, 10], ["U6 17 house", 0, 0]], "computed_on": [["U6 14 map", 54, 10], ["U6 17 house", 0, 0]], "total_s": 487.4, "pass": true}
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/tmp/k1-u6v5-copy.blend"
+
+Blender quit
+K1 blender rc=0 2026-12-24 16:02:31 EST
+{
+ "frames": [
+  540,
+  603
+ ],
+ "objects": 10766,
+ "bake_s_cache_off": 183.7,
+ "bake_s_cache_on": 56.9,
+ "speedup": 3.229,
+ "maxdiff_all": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "visible_object_frames": 579093,
+ "rect_timing_off": {
+  "seconds": {
+   "floor": 0.21,
+   "label": 0.94,
+   "head": 0.83
+  },
+  "calls": {
+   "floor": 96,
+   "label": 64,
+   "head": 64
+  },
+  "cache_hits": {},
+  "frame_work_s": 158.22,
+  "computed": 54
+ },
+ "rect_timing_on": {
+  "seconds": {
+   "floor": 0.31,
+   "label": 0.01,
+   "head": 0.05
+  },
+  "calls": {
+   "floor": 96,
+   "label": 64,
+   "head": 64
+  },
+  "cache_hits": {},
+  "frame_work_s": 25.19,
+  "computed": 54
+ },
+ "computed_off": [
+  [
+   "U6 14 map",
+   54,
+   10
+  ],
+  [
+   "U6 17 house",
+   0,
+   0
+  ]
+ ],
+ "computed_on": [
+  [
+   "U6 14 map",
+   54,
+   10
+  ],
+  [
+   "U6 17 house",
+   0,
+   0
+  ]
+ ],
+ "total_s": 487.4,
+ "pass": true
+}STEP END rc=0 2026-12-24 16:02:31 EST

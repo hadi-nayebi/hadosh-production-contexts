@@ -1,0 +1,126 @@
+{
+ "label": "GEN",
+ "blend": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/Atelier-Ravi-GEN.blend",
+ "frames": [
+  {
+   "frame": 164,
+   "path": "unit1-build/proof/letters/GEN-f0164.png",
+   "seconds": 6.61,
+   "written": true
+  },
+  {
+   "frame": 276,
+   "path": "unit1-build/proof/letters/GEN-f0276.png",
+   "seconds": 5.9,
+   "written": true
+  },
+  {
+   "frame": 387,
+   "path": "unit1-build/proof/letters/GEN-f0387.png",
+   "seconds": 6.15,
+   "written": true
+  }
+ ],
+ "fonts": [
+  {
+   "name": "Bfont Regular",
+   "filepath": "<builtin>",
+   "packed": false,
+   "on_disk": false,
+   "lib": "//../kit/assets/desk_words.blend",
+   "builtin": true
+  },
+  {
+   "name": "Fraunces Bold.001",
+   "filepath": "//../fonts/Fraunces_700Bold-merged.ttf",
+   "packed": false,
+   "on_disk": false,
+   "lib": "//../kit/assets/desk_words.blend",
+   "builtin": false
+  },
+  {
+   "name": "Lora Bold",
+   "filepath": "//../fonts/Lora_700Bold.ttf",
+   "packed": false,
+   "on_disk": false,
+   "lib": "//../kit/assets/desk_words.blend",
+   "builtin": false
+  },
+  {
+   "name": "Oswald Bold",
+   "filepath": "//../fonts/Oswald_700Bold.ttf",
+   "packed": false,
+   "on_disk": false,
+   "lib": "//../kit/assets/desk_words.blend",
+   "builtin": false
+  },
+  {
+   "name": "Bfont Regular",
+   "filepath": "<builtin>",
+   "packed": false,
+   "on_disk": false,
+   "lib": "//../kit/assets/dictionary.blend",
+   "builtin": true
+  },
+  {
+   "name": "Bfont Regular",
+   "filepath": "<builtin>",
+   "packed": false,
+   "on_disk": false,
+   "lib": "//../unit1-build/assets/u1_props.blend",
+   "builtin": true
+  },
+  {
+   "name": "DM Mono Regular",
+   "filepath": "//../../unit1-ravi-v5/fonts/DMMono_400Regular.ttf",
+   "packed": true,
+   "on_disk": false,
+   "lib": "//../unit1-build/assets/u1_props.blend",
+   "builtin": false
+  },
+  {
+   "name": "Bfont Regular",
+   "filepath": "<builtin>",
+   "packed": false,
+   "on_disk": false,
+   "lib": "//../kit/workshop_set.blend",
+   "builtin": true
+  },
+  {
+   "name": "Oswald Bold",
+   "filepath": "//../unit3-ravi-v2/work/project/unit-01/fonts/Oswald_700Bold.ttf",
+   "packed": true,
+   "on_disk": true,
+   "lib": "//../kit/workshop_set.blend",
+   "builtin": false
+  }
+ ],
+ "missing_font_files": [
+  {
+   "name": "Fraunces Bold.001",
+   "filepath": "//../fonts/Fraunces_700Bold-merged.ttf",
+   "packed": false,
+   "on_disk": false,
+   "lib": "//../kit/assets/desk_words.blend",
+   "builtin": false
+  },
+  {
+   "name": "Lora Bold",
+   "filepath": "//../fonts/Lora_700Bold.ttf",
+   "packed": false,
+   "on_disk": false,
+   "lib": "//../kit/assets/desk_words.blend",
+   "builtin": false
+  },
+  {
+   "name": "Oswald Bold",
+   "filepath": "//../fonts/Oswald_700Bold.ttf",
+   "packed": false,
+   "on_disk": false,
+   "lib": "//../kit/assets/desk_words.blend",
+   "builtin": false
+  }
+ ],
+ "samples": 3,
+ "threads": 2
+}

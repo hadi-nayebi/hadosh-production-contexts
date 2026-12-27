@@ -1,0 +1,96 @@
+{
+ "job": "U1-ARC-SIGN",
+ "result": "PASS",
+ "keys_before": 111,
+ "keys_after": 10,
+ "frames_checked": 1356,
+ "worst_err": 1.7881393432617188e-07,
+ "channels": [
+  {
+   "channel": "location[2]",
+   "keys_before": 32,
+   "keys_after": 4,
+   "key_frames": [
+    985.0,
+    1006.0,
+    1012.0,
+    1016.0
+   ],
+   "breaks": [
+    985.0,
+    1006.0,
+    1012.0,
+    1016.0
+   ],
+   "degrees": [
+    2,
+    2,
+    2
+   ],
+   "max_err_int_frames": 1.7881393432617188e-07,
+   "worst_frame": 1003,
+   "subframe_dev_vs_old_linear_bake": 0.002875208854675293,
+   "reference": "FIX1, unchanged picture"
+  },
+  {
+   "channel": "scale[0]",
+   "keys_before": 5,
+   "keys_after": 2,
+   "key_frames": [
+    985.0,
+    999.0
+   ],
+   "max_err_int_frames": 0.0,
+   "worst_frame": null,
+   "vs_sign_keep_spec": 0.0,
+   "grow_subframe_dev": 0.0,
+   "min_scale_f999_1356": 1.0,
+   "reference": "FIX1 to f1123, then 1.0 (sign never disappears)"
+  },
+  {
+   "channel": "scale[1]",
+   "keys_before": 5,
+   "keys_after": 2,
+   "key_frames": [
+    985.0,
+    999.0
+   ],
+   "max_err_int_frames": 0.0,
+   "worst_frame": null,
+   "vs_sign_keep_spec": 0.0,
+   "grow_subframe_dev": 0.0,
+   "min_scale_f999_1356": 1.0,
+   "reference": "FIX1 to f1123, then 1.0 (sign never disappears)"
+  },
+  {
+   "channel": "scale[2]",
+   "keys_before": 5,
+   "keys_after": 2,
+   "key_frames": [
+    985.0,
+    999.0
+   ],
+   "max_err_int_frames": 0.0,
+   "worst_frame": null,
+   "vs_sign_keep_spec": 0.0,
+   "grow_subframe_dev": 0.0,
+   "min_scale_f999_1356": 1.0,
+   "reference": "FIX1 to f1123, then 1.0 (sign never disappears)"
+  }
+ ],
+ "static": [
+  {
+   "path": "location",
+   "index": 0,
+   "value": 0.0,
+   "owner_spec": "spec/u1-dead-channels.json"
+  },
+  {
+   "path": "location",
+   "index": 1,
+   "value": 4.21999979019165,
+   "owner_spec": "spec/u1-dead-channels.json"
+  }
+ ],
+ "seconds": 0.29
+}

@@ -1,0 +1,5956 @@
+{
+ "job": "INV-U1-RECHECK",
+ "mode": "gen",
+ "target": "unit1-final/Atelier-Ravi-GEN.blend",
+ "dump": "unit1-inventory/recheck_gen/dump-GEN.json",
+ "summary": {
+  "rows": 126,
+  "by_kind": {
+   "item": 32,
+   "animation": 80,
+   "scene": 14
+  },
+  "status": {
+   "mapped": 126
+  },
+  "gen_rows_failed": 0,
+  "global_failed": []
+ },
+ "objects_by_construction": {
+  "linked set (static, no override)": 624,
+  "props-library group, linked (no override)": 1,
+  "linked collection instanced by a local keyed empty": 30,
+  "linked rigged asset, one override hierarchy; motion = drivers from the control": 39,
+  "props-library group, override hierarchy (local actions)": 41,
+  "replaced by a procedural ink-dash stroke (kit/ink_dash GN, 2 Reveal keys)": 12,
+  "local camera built by kit/rigs.camera_dolly_rig (one eased dolly value, rails, Track To)": 1
+ },
+ "objects_total": 748,
+ "sessions": [
+  {
+   "log": "assets-session.log",
+   "exists": true,
+   "marks": {
+    "DESK WORDS LINK PASS": true
+   },
+   "all_ok": true,
+   "first_fail_lines": [
+    "SET CLEAN COMPARE FAIL",
+    "FAIL linked set renders like the Unit 3 workshop (look_match) mean 0.38 levels, p99 2, big 0.687%"
+   ]
+  },
+  {
+   "log": "llm-session.log",
+   "exists": true,
+   "marks": {
+    "U1 LLM SESSION DONE": true
+   },
+   "all_ok": true,
+   "first_fail_lines": []
+  },
+  {
+   "log": "set-expose-session.log",
+   "exists": true,
+   "marks": {
+    "SET EXPOSE COMPARE PASS": true,
+    "SET EXPOSE RENDER PASS": true,
+    "CHECK SET ALL OK": true,
+    "SETS.JSON PATCHED": true,
+    "DESK WORDS LINK PASS": true
+   },
+   "all_ok": true,
+   "first_fail_lines": [
+    "Traceback (most recent call last):"
+   ]
+  },
+  {
+   "log": "dict-session.log",
+   "exists": true,
+   "marks": {
+    "DICT LIB OK": true,
+    "DICT LINK PASS": true,
+    "U1 DICT SESSION DONE": true
+   },
+   "all_ok": true,
+   "first_fail_lines": []
+  },
+  {
+   "log": "session1.log",
+   "exists": true,
+   "marks": {
+    "SESSION1 EXTRACT OK": true,
+    "SESSION1 SMOKE OK": true
+   },
+   "all_ok": true,
+   "first_fail_lines": []
+  },
+  {
+   "log": "gen-build.log",
+   "exists": true,
+   "marks": {
+    "BUILD OK": true,
+    "SAVED": true
+   },
+   "all_ok": true,
+   "first_fail_lines": []
+  }
+ ],
+ "selftest": [
+  [
+   "synthetic good dump: 0 row fails, 0 global fails",
+   true,
+   {
+    "rows": 126,
+    "by_kind": {
+     "item": 32,
+     "animation": 80,
+     "scene": 14
+    },
+    "status": {
+     "mapped": 126
+    },
+    "gen_rows_failed": 0,
+    "global_failed": []
+   }
+  ],
+  [
+   "known-bad caught: Words arc baked per frame again (A009)",
+   true,
+   {
+    "failed_ids": [
+     "A009"
+    ],
+    "global_failed": [
+     "G-BAKED no per-frame baked keys on editable objects or scene look props"
+    ]
+   }
+  ],
+  [
+   "known-bad caught: CRT Putty look key missing (A006)",
+   true,
+   {
+    "failed_ids": [
+     "A006"
+    ],
+    "global_failed": []
+   }
+  ],
+  [
+   "known-bad caught: workshop room built in-file again (I29)",
+   true,
+   {
+    "failed_ids": [
+     "I29"
+    ],
+    "global_failed": []
+   }
+  ],
+  [
+   "known-bad caught: tray instancer yields no instances",
+   true,
+   {
+    "failed_ids": [],
+    "global_failed": [
+     "G-INSTANCE every instancer empty yields evaluated instances at the last frame"
+    ]
+   }
+  ],
+  [
+   "known-bad caught: LANGUAGE MODELS sign shrinks away again",
+   true,
+   {
+    "failed_ids": [],
+    "global_failed": [
+     "G-SCALEHIDE every frame an object renders at <1e-3 world scale it is render-hidden (absence = hide_render; grow/shrink allowed); GEN scale keys = spec",
+     "G-SIGN LANGUAGE MODELS sign present at the end (scale 1, not render-hidden)"
+    ]
+   }
+  ],
+  [
+   "known-bad caught: camera keyed per frame again (A079)",
+   true,
+   {
+    "failed_ids": [
+     "A079"
+    ],
+    "global_failed": [
+     "G-BAKED no per-frame baked keys on editable objects or scene look props"
+    ]
+   }
+  ],
+  [
+   "known-bad caught: old dash object present again (A033)",
+   true,
+   {
+    "failed_ids": [
+     "I04",
+     "A033"
+    ],
+    "global_failed": []
+   }
+  ],
+  [
+   "known-bad caught: leaf shape-key driver missing (A013)",
+   true,
+   {
+    "failed_ids": [
+     "A013"
+    ],
+    "global_failed": []
+   }
+  ],
+  [
+   "known-bad caught: stroke reveal driver removed, keys left on curve data (A031)",
+   true,
+   {
+    "failed_ids": [
+     "A028",
+     "A029",
+     "A030",
+     "A031"
+    ],
+    "global_failed": []
+   }
+  ],
+  [
+   "known-bad caught: Echo keys left on curve data under its driver (exposed channel)",
+   true,
+   {
+    "failed_ids": [
+     "A049"
+    ],
+    "global_failed": []
+   }
+  ],
+  [
+   "known-bad caught: Ray.003 driver reads another object (exposed channel)",
+   true,
+   {
+    "failed_ids": [
+     "A066"
+    ],
+    "global_failed": []
+   }
+  ],
+  [
+   "known-bad caught: From words to numbers start keys differ from spec (exposed channel)",
+   true,
+   {
+    "failed_ids": [
+     "A024"
+    ],
+    "global_failed": []
+   }
+  ],
+  [
+   "known-bad caught: ENGLISH instancer lost its hide_render keys",
+   true,
+   {
+    "failed_ids": [],
+    "global_failed": [
+     "G-HIDE every planned hide_render carrier is keyed (42)"
+    ]
+   }
+  ],
+  [
+   "known-bad caught: absence by 1e-4 scale again",
+   true,
+   {
+    "failed_ids": [
+     "S11"
+    ],
+    "global_failed": [
+     "G-SCALEHIDE every frame an object renders at <1e-3 world scale it is render-hidden (absence = hide_render; grow/shrink allowed); GEN scale keys = spec"
+    ]
+   }
+  ],
+  [
+   "legit card grow+shrink (1e-4 -> 1 -> 1e-4, parts render-hidden while tiny) PASSES G-SCALEHIDE",
+   true,
+   {
+    "objects_ever_tiny": 55,
+    "tiny_object_frames": 56572,
+    "visible_while_tiny": "none",
+    "held_at_zero": "none",
+    "gen_scale_curves_vs_spec": "39 near-zero curves equal spec"
+   }
+  ],
+  [
+   "known-bad caught: card text visible while card still ~0 scale (f506-510) -> G-SCALEHIDE",
+   true,
+   {
+    "objects_ever_tiny": 55,
+    "tiny_object_frames": 56572,
+    "visible_while_tiny": {
+     "B004 | A single idea": {
+      "carrier": "B004 | A single idea",
+      "visible_while_tiny": [
+       [
+        506,
+        510
+       ]
+      ]
+     }
+    },
+    "held_at_zero": "none",
+    "gen_scale_curves_vs_spec": "36 near-zero curves equal spec"
+   }
+  ],
+  [
+   "known-bad caught: audio packed again (S10)",
+   true,
+   {
+    "failed_ids": [
+     "S10"
+    ],
+    "global_failed": []
+   }
+  ],
+  [
+   "known-bad caught: flat keyed channel again (S11)",
+   true,
+   {
+    "failed_ids": [
+     "S11"
+    ],
+    "global_failed": []
+   }
+  ],
+  [
+   "known-bad caught: Direction head scale channel missing from spec -> A023 NO COUNTERPART",
+   true,
+   "NO COUNTERPART"
+  ],
+  [
+   "known-bad caught: Ember look param missing from spec -> A062 NO COUNTERPART",
+   true,
+   "NO COUNTERPART"
+  ]
+ ],
+ "global_checks": [
+  [
+   "G-BAKED no per-frame baked keys on editable objects or scene look props",
+   true,
+   "none"
+  ],
+  [
+   "G-SCALEHIDE every frame an object renders at <1e-3 world scale it is render-hidden (absence = hide_render; grow/shrink allowed); GEN scale keys = spec",
+   true,
+   {
+    "objects_ever_tiny": 55,
+    "tiny_object_frames": 56572,
+    "visible_while_tiny": "none",
+    "held_at_zero": "none",
+    "gen_scale_curves_vs_spec": "39 near-zero curves equal spec"
+   }
+  ],
+  [
+   "G-VIEWPORT hide_viewport never keyed",
+   true,
+   "none"
+  ],
+  [
+   "G-SIGN LANGUAGE MODELS sign present at the end (scale 1, not render-hidden)",
+   true,
+   {
+    "scale_last": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "hide_last": [
+     0.0
+    ]
+   }
+  ],
+  [
+   "G-HIDE every planned hide_render carrier is keyed (42)",
+   true,
+   "all keyed"
+  ],
+  [
+   "G-INSTANCE every instancer empty yields evaluated instances at the last frame",
+   true,
+   {
+    "Instance | B007 | On the back bench": 11,
+    "Instance | B008 | Tray \u2022 drop": 2,
+    "DW | WORDS": 6,
+    "DW | NUMBERS": 8,
+    "DW | ENGLISH": 8,
+    "DW | 1, 2, 3": 6
+   }
+  ],
+  [
+   "G-STAMP builder stamp present with verify result",
+   true,
+   [
+    "spec",
+    "inputs",
+    "kit",
+    "verify",
+    "log"
+   ]
+  ]
+ ],
+ "new_rows": [
+  {
+   "name": "B005 | Alternative 1 \u2022 dashed stroke",
+   "type": "CURVE",
+   "lib": "local",
+   "role": "control/rig",
+   "constraints": [],
+   "modifiers": [
+    "NODES"
+   ],
+   "fcurves": 2,
+   "drivers": 0
+  },
+  {
+   "name": "B005 | Alternative 2 \u2022 dashed stroke",
+   "type": "CURVE",
+   "lib": "local",
+   "role": "control/rig",
+   "constraints": [],
+   "modifiers": [
+    "NODES"
+   ],
+   "fcurves": 2,
+   "drivers": 0
+  },
+  {
+   "name": "Camera rig | aim",
+   "type": "EMPTY",
+   "lib": "local",
+   "role": "control/rig",
+   "constraints": [
+    "FOLLOW_PATH"
+   ],
+   "modifiers": [],
+   "fcurves": 0,
+   "drivers": 1
+  },
+  {
+   "name": "Camera rig | aim rail",
+   "type": "CURVE",
+   "lib": "local",
+   "role": "control/rig",
+   "constraints": [],
+   "modifiers": [],
+   "fcurves": 0,
+   "drivers": 0
+  },
+  {
+   "name": "Camera rig | camera rail",
+   "type": "CURVE",
+   "lib": "local",
+   "role": "control/rig",
+   "constraints": [],
+   "modifiers": [],
+   "fcurves": 0,
+   "drivers": 0
+  },
+  {
+   "name": "Camera rig | controller",
+   "type": "EMPTY",
+   "lib": "local",
+   "role": "control/rig",
+   "constraints": [],
+   "modifiers": [],
+   "fcurves": 1,
+   "drivers": 0
+  },
+  {
+   "name": "DICT | controls",
+   "type": "EMPTY",
+   "lib": "override",
+   "role": "control/rig",
+   "constraints": [],
+   "modifiers": [],
+   "fcurves": 4,
+   "drivers": 0
+  },
+  {
+   "name": "DW | 1, 2, 3",
+   "type": "EMPTY",
+   "lib": "local",
+   "role": "instancer",
+   "constraints": [],
+   "modifiers": [],
+   "fcurves": 8,
+   "drivers": 0
+  },
+  {
+   "name": "DW | ENGLISH",
+   "type": "EMPTY",
+   "lib": "local",
+   "role": "instancer",
+   "constraints": [],
+   "modifiers": [],
+   "fcurves": 7,
+   "drivers": 0
+  },
+  {
+   "name": "DW | NUMBERS",
+   "type": "EMPTY",
+   "lib": "local",
+   "role": "instancer",
+   "constraints": [],
+   "modifiers": [],
+   "fcurves": 7,
+   "drivers": 0
+  },
+  {
+   "name": "DW | WORDS",
+   "type": "EMPTY",
+   "lib": "local",
+   "role": "instancer",
+   "constraints": [],
+   "modifiers": [],
+   "fcurves": 7,
+   "drivers": 0
+  },
+  {
+   "name": "Instance | B007 | On the back bench",
+   "type": "EMPTY",
+   "lib": "local",
+   "role": "instancer",
+   "constraints": [],
+   "modifiers": [],
+   "fcurves": 5,
+   "drivers": 0
+  },
+  {
+   "name": "Instance | B008 | Tray \u2022 drop",
+   "type": "EMPTY",
+   "lib": "local",
+   "role": "instancer",
+   "constraints": [],
+   "modifiers": [],
+   "fcurves": 2,
+   "drivers": 0
+  }
+ ],
+ "rows": [
+  {
+   "id": "I01",
+   "kind": "item",
+   "name": "Dictionary | lift or move this root",
+   "old_verdict": "shortcut",
+   "old_fix": "RD-SET-U1",
+   "objects_old": 39,
+   "objects_mapped": 39,
+   "construction": {
+    "linked rigged asset, one override hierarchy; motion = drivers from the control": 39
+   },
+   "status": "mapped",
+   "gen": {
+    "checked": 39,
+    "failed": 0,
+    "first_fails": []
+   }
+  },
+  {
+   "id": "I02",
+   "kind": "item",
+   "name": "Camera | Wide \u2192 Tray",
+   "old_verdict": "right",
+   "old_fix": "",
+   "objects_old": 1,
+   "objects_mapped": 1,
+   "construction": {
+    "local camera built by kit/rigs.camera_dolly_rig (one eased dolly value, rails, Track To)": 1
+   },
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "first_fails": []
+   }
+  },
+  {
+   "id": "I03",
+   "kind": "item",
+   "name": "B003 | Curl",
+   "old_verdict": "right",
+   "old_fix": "",
+   "objects_old": 3,
+   "objects_mapped": 3,
+   "construction": {
+    "props-library group, override hierarchy (local actions)": 3
+   },
+   "status": "mapped",
+   "gen": {
+    "checked": 3,
+    "failed": 0,
+    "first_fails": []
+   }
+  },
+  {
+   "id": "I04",
+   "kind": "item",
+   "name": "B004 | Prompt card",
+   "old_verdict": "right",
+   "old_fix": "",
+   "objects_old": 24,
+   "objects_mapped": 24,
+   "construction": {
+    "props-library group, override hierarchy (local actions)": 12,
+    "replaced by a procedural ink-dash stroke (kit/ink_dash GN, 2 Reveal keys)": 12
+   },
+   "status": "mapped",
+   "gen": {
+    "checked": 24,
+    "failed": 0,
+    "first_fails": []
+   }
+  },
+  {
+   "id": "I05",
+   "kind": "item",
+   "name": "B008 | Tray \u2022 drop",
+   "old_verdict": "shortcut",
+   "old_fix": "RD-SET-U1",
+   "objects_old": 2,
+   "objects_mapped": 2,
+   "construction": {
+    "linked collection instanced by a local keyed empty": 2
+   },
+   "status": "mapped",
+   "gen": {
+    "checked": 2,
+    "failed": 0,
+    "first_fails": []
+   }
+  },
+  {
+   "id": "I06",
+   "kind": "item",
+   "name": "B001 | Numbers",
+   "old_verdict": "shortcut",
+   "old_fix": "LIB-DESKWORDS",
+   "objects_old": 5,
+   "objects_mapped": 5,
+   "construction": {
+    "linked collection instanced by a local keyed empty": 5
+   },
+   "status": "mapped",
+   "gen": {
+    "checked": 5,
+    "failed": 0,
+    "first_fails": []
+   }
+  },
+  {
+   "id": "I07",
+   "kind": "item",
+   "name": "B001 | Words",
+   "old_verdict": "shortcut",
+   "old_fix": "LIB-DESKWORDS",
+   "objects_old": 4,
+   "objects_mapped": 4,
+   "construction": {
+    "linked collection instanced by a local keyed empty": 4
+   },
+   "status": "mapped",
+   "gen": {
+    "checked": 4,
+    "failed": 0,
+    "first_fails": []
+   }
+  },
+  {
+   "id": "I08",
+   "kind": "item",
+   "name": "B002 | English",
+   "old_verdict": "shortcut",
+   "old_fix": "LIB-DESKWORDS",
+   "objects_old": 5,
+   "objects_mapped": 5,
+   "construction": {
+    "linked collection instanced by a local keyed empty": 5
+   },
+   "status": "mapped",
+   "gen": {
+    "checked": 5,
+    "failed": 0,
+    "first_fails": []
+   }
+  },
+  {
+   "id": "I09",
+   "kind": "item",
+   "name": "B003 | First numbers",
+   "old_verdict": "shortcut",
+   "old_fix": "LIB-DESKWORDS",
+   "objects_old": 4,
+   "objects_mapped": 4,
+   "construction": {
+    "linked collection instanced by a local keyed empty": 4
+   },
+   "status": "mapped",
+   "gen": {
+    "checked": 4,
+    "failed": 0,
+    "first_fails": []
+   }
+  },
+  {
+   "id": "I10",
+   "kind": "item",
+   "name": "Workshop | CRT terminal and keyboard",
+   "old_verdict": "shortcut",
+   "old_fix": "RD-SET-U1",
+   "objects_old": 200,
+   "objects_mapped": 200,
+   "construction": {
+    "props-library group, linked (no override)": 1,
+    "props-library group, override hierarchy (local actions)": 26,
+    "linked set (static, no override)": 173
+   },
+   "status": "mapped",
+   "gen": {
+    "checked": 200,
+    "failed": 0,
+    "first_fails": []
+   }
+  },
+  {
+   "id": "I11",
+   "kind": "item",
+   "name": "Brush pot",
+   "old_verdict": "shortcut",
+   "old_fix": "RD-SET-U1",
+   "objects_old": 42,
+   "objects_mapped": 42,
+   "construction": {
+    "linked set (static, no override)": 42
+   },
+   "status": "mapped",
+   "gen": {
+    "checked": 42,
+    "failed": 0,
+    "first_fails": []
+   }
+  },
+  {
+   "id": "I12",
+   "kind": "item",
+   "name": "Cherry | apron",
+   "old_verdict": "shortcut",
+   "old_fix": "RD-SET-U1",
+   "objects_old": 1,
+   "objects_mapped": 1,
+   "construction": {
+    "linked set (static, no override)": 1
+   },
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "first_fails": []
+   }
+  },
+  {
+   "id": "I13",
+   "kind": "item",
+   "name": "Cherry | brass inlay",
+   "old_verdict": "shortcut",
+   "old_fix": "RD-SET-U1",
+   "objects_old": 1,
+   "objects_mapped": 1,
+   "construction": {
+    "linked set (static, no override)": 1
+   },
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "first_fails": []
+   }
+  },
+  {
+   "id": "I14",
+   "kind": "item",
+   "name": "Fitted planks",
+   "old_verdict": "shortcut",
+   "old_fix": "RD-SET-U1",
+   "objects_old": 1,
+   "objects_mapped": 1,
+   "construction": {
+    "linked set (static, no override)": 1
+   },
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "first_fails": []
+   }
+  },
+  {
+   "id": "I15",
+   "kind": "item",
+   "name": "Fitted planks.001",
+   "old_verdict": "shortcut",
+   "old_fix": "RD-SET-U1",
+   "objects_old": 1,
+   "objects_mapped": 1,
+   "construction": {
+    "linked set (static, no override)": 1
+   },
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "first_fails": []
+   }
+  },
+  {
+   "id": "I16",
+   "kind": "item",
+   "name": "Fitted planks.002",
+   "old_verdict": "shortcut",
+   "old_fix": "RD-SET-U1",
+   "objects_old": 1,
+   "objects_mapped": 1,
+   "construction": {
+    "linked set (static, no override)": 1
+   },
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "first_fails": []
+   }
+  },
+  {
+   "id": "I17",
+   "kind": "item",
+   "name": "Fitted planks.003",
+   "old_verdict": "shortcut",
+   "old_fix": "RD-SET-U1",
+   "objects_old": 1,
+   "objects_mapped": 1,
+   "construction": {
+    "linked set (static, no override)": 1
+   },
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "first_fails": []
+   }
+  },
+  {
+   "id": "I18",
+   "kind": "item",
+   "name": "Fitted planks.004",
+   "old_verdict": "shortcut",
+   "old_fix": "RD-SET-U1",
+   "objects_old": 1,
+   "objects_mapped": 1,
+   "construction": {
+    "linked set (static, no override)": 1
+   },
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "first_fails": []
+   }
+  },
+  {
+   "id": "I19",
+   "kind": "item",
+   "name": "Ink dish",
+   "old_verdict": "shortcut",
+   "old_fix": "RD-SET-U1",
+   "objects_old": 1,
+   "objects_mapped": 1,
+   "construction": {
+    "linked set (static, no override)": 1
+   },
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "first_fails": []
+   }
+  },
+  {
+   "id": "I20",
+   "kind": "item",
+   "name": "Ink dish | inside",
+   "old_verdict": "shortcut",
+   "old_fix": "RD-SET-U1",
+   "objects_old": 1,
+   "objects_mapped": 1,
+   "construction": {
+    "linked set (static, no override)": 1
+   },
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "first_fails": []
+   }
+  },
+  {
+   "id": "I21",
+   "kind": "item",
+   "name": "Mortise | endcap",
+   "old_verdict": "shortcut",
+   "old_fix": "RD-SET-U1",
+   "objects_old": 1,
+   "objects_mapped": 1,
+   "construction": {
+    "linked set (static, no override)": 1
+   },
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "first_fails": []
+   }
+  },
+  {
+   "id": "I22",
+   "kind": "item",
+   "name": "Mortise | endcap.001",
+   "old_verdict": "shortcut",
+   "old_fix": "RD-SET-U1",
+   "objects_old": 1,
+   "objects_mapped": 1,
+   "construction": {
+    "linked set (static, no override)": 1
+   },
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "first_fails": []
+   }
+  },
+  {
+   "id": "I23",
+   "kind": "item",
+   "name": "Mortise | endcap.002",
+   "old_verdict": "shortcut",
+   "old_fix": "RD-SET-U1",
+   "objects_old": 1,
+   "objects_mapped": 1,
+   "construction": {
+    "linked set (static, no override)": 1
+   },
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "first_fails": []
+   }
+  },
+  {
+   "id": "I24",
+   "kind": "item",
+   "name": "Mortise | endcap.003",
+   "old_verdict": "shortcut",
+   "old_fix": "RD-SET-U1",
+   "objects_old": 1,
+   "objects_mapped": 1,
+   "construction": {
+    "linked set (static, no override)": 1
+   },
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "first_fails": []
+   }
+  },
+  {
+   "id": "I25",
+   "kind": "item",
+   "name": "Mortise | plug",
+   "old_verdict": "shortcut",
+   "old_fix": "RD-SET-U1",
+   "objects_old": 1,
+   "objects_mapped": 1,
+   "construction": {
+    "linked set (static, no override)": 1
+   },
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "first_fails": []
+   }
+  },
+  {
+   "id": "I26",
+   "kind": "item",
+   "name": "Mortise | plug.001",
+   "old_verdict": "shortcut",
+   "old_fix": "RD-SET-U1",
+   "objects_old": 1,
+   "objects_mapped": 1,
+   "construction": {
+    "linked set (static, no override)": 1
+   },
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "first_fails": []
+   }
+  },
+  {
+   "id": "I27",
+   "kind": "item",
+   "name": "Mortise | plug.002",
+   "old_verdict": "shortcut",
+   "old_fix": "RD-SET-U1",
+   "objects_old": 1,
+   "objects_mapped": 1,
+   "construction": {
+    "linked set (static, no override)": 1
+   },
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "first_fails": []
+   }
+  },
+  {
+   "id": "I28",
+   "kind": "item",
+   "name": "Mortise | plug.003",
+   "old_verdict": "shortcut",
+   "old_fix": "RD-SET-U1",
+   "objects_old": 1,
+   "objects_mapped": 1,
+   "construction": {
+    "linked set (static, no override)": 1
+   },
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "first_fails": []
+   }
+  },
+  {
+   "id": "I29",
+   "kind": "item",
+   "name": "Atelier \u2022 room",
+   "old_verdict": "shortcut",
+   "old_fix": "RD-SET-U1",
+   "objects_old": 390,
+   "objects_mapped": 390,
+   "construction": {
+    "linked set (static, no override)": 390
+   },
+   "status": "mapped",
+   "gen": {
+    "checked": 390,
+    "failed": 0,
+    "first_fails": []
+   }
+  },
+  {
+   "id": "I30",
+   "kind": "item",
+   "name": "B007 | On the back bench",
+   "old_verdict": "shortcut",
+   "old_fix": "U1-SIGN-KEEP, RD-SET-U1",
+   "objects_old": 10,
+   "objects_mapped": 10,
+   "construction": {
+    "linked collection instanced by a local keyed empty": 10
+   },
+   "status": "mapped",
+   "gen": {
+    "checked": 10,
+    "failed": 0,
+    "first_fails": []
+   }
+  },
+  {
+   "id": "I31",
+   "kind": "item",
+   "name": "Cherry | hardwood bench surface",
+   "old_verdict": "shortcut",
+   "old_fix": "RD-SET-U1",
+   "objects_old": 1,
+   "objects_mapped": 1,
+   "construction": {
+    "linked set (static, no override)": 1
+   },
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "first_fails": []
+   }
+  },
+  {
+   "id": "I32",
+   "kind": "item",
+   "name": "Window wash",
+   "old_verdict": "shortcut",
+   "old_fix": "RD-SET-U1",
+   "objects_old": 1,
+   "objects_mapped": 1,
+   "construction": {
+    "linked set (static, no override)": 1
+   },
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "first_fails": []
+   }
+  },
+  {
+   "id": "A001",
+   "kind": "animation",
+   "name": "CRT | Bezel chamfer \u00b7 Map Range input 3",
+   "item": "I10",
+   "old_method": [
+    "sparse keys",
+    "shared by 2 objects"
+   ],
+   "old_keys": 7,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "view-layer property \"look|CRT | Bezel chamfer|Map Range|3|0\" keyed on the scene (7 keys), read by an Attribute(View Layer) node in the library material",
+   "carrier": "scene",
+   "checks": [
+    [
+     "scene_fcurve",
+     "look|CRT | Bezel chamfer|Map Range|3|0",
+     7
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     [
+      "scene_fcurve",
+      true,
+      "scene view_layers[\"ViewLayer\"][\"look|CRT | Bezel chamfer|Map Range 7 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A002",
+   "kind": "animation",
+   "name": "CRT | Case seams \u00b7 Map Range input 3",
+   "item": "I10",
+   "old_method": [
+    "sparse keys",
+    "shared by 14 objects"
+   ],
+   "old_keys": 7,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "view-layer property \"look|CRT | Case seams|Map Range|3|0\" keyed on the scene (7 keys), read by an Attribute(View Layer) node in the library material",
+   "carrier": "scene",
+   "checks": [
+    [
+     "scene_fcurve",
+     "look|CRT | Case seams|Map Range|3|0",
+     7
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     [
+      "scene_fcurve",
+      true,
+      "scene view_layers[\"ViewLayer\"][\"look|CRT | Case seams|Map Range|3| 7 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A003",
+   "kind": "animation",
+   "name": "CRT | Deep teal \u00b7 Map Range input 3",
+   "item": "I10",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 7,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "view-layer property \"look|CRT | Deep teal|Map Range|3|0\" keyed on the scene (7 keys), read by an Attribute(View Layer) node in the library material",
+   "carrier": "scene",
+   "checks": [
+    [
+     "scene_fcurve",
+     "look|CRT | Deep teal|Map Range|3|0",
+     7
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     [
+      "scene_fcurve",
+      true,
+      "scene view_layers[\"ViewLayer\"][\"look|CRT | Deep teal|Map Range|3|0 7 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A004",
+   "kind": "animation",
+   "name": "CRT | Ivory ABS \u00b7 Map Range input 3",
+   "item": "I10",
+   "old_method": [
+    "sparse keys",
+    "shared by 4 objects"
+   ],
+   "old_keys": 7,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "view-layer property \"look|CRT | Ivory ABS|Map Range|3|0\" keyed on the scene (7 keys), read by an Attribute(View Layer) node in the library material",
+   "carrier": "scene",
+   "checks": [
+    [
+     "scene_fcurve",
+     "look|CRT | Ivory ABS|Map Range|3|0",
+     7
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     [
+      "scene_fcurve",
+      true,
+      "scene view_layers[\"ViewLayer\"][\"look|CRT | Ivory ABS|Map Range|3|0 7 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A005",
+   "kind": "animation",
+   "name": "CRT | Phosphor \u00b7 Glow input 1",
+   "item": "I10",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 9,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "view-layer property \"look|CRT | Phosphor|Glow|1|0\" keyed on the scene (9 keys), read by an Attribute(View Layer) node in the library material",
+   "carrier": "scene",
+   "checks": [
+    [
+     "scene_fcurve",
+     "look|CRT | Phosphor|Glow|1|0",
+     9
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     [
+      "scene_fcurve",
+      true,
+      "scene view_layers[\"ViewLayer\"][\"look|CRT | Phosphor|Glow|1|0\"] 9 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A006",
+   "kind": "animation",
+   "name": "CRT | Putty \u00b7 Map Range input 3",
+   "item": "I10",
+   "old_method": [
+    "sparse keys",
+    "shared by 20 objects"
+   ],
+   "old_keys": 7,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "view-layer property \"look|CRT | Putty|Map Range|3|0\" keyed on the scene (7 keys), read by an Attribute(View Layer) node in the library material",
+   "carrier": "scene",
+   "checks": [
+    [
+     "scene_fcurve",
+     "look|CRT | Putty|Map Range|3|0",
+     7
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     [
+      "scene_fcurve",
+      true,
+      "scene view_layers[\"ViewLayer\"][\"look|CRT | Putty|Map Range|3|0\"] 7 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A007",
+   "kind": "animation",
+   "name": "B001 | LLM | phosphor \u00b7 Math input 1",
+   "item": "I10",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 2,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "view-layer property \"look|B001 | LLM | phosphor|Math|1|0\" keyed on the scene (2 keys), read by an Attribute(View Layer) node in the library material",
+   "carrier": "scene",
+   "checks": [
+    [
+     "scene_fcurve",
+     "look|B001 | LLM | phosphor|Math|1|0",
+     2
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     [
+      "scene_fcurve",
+      true,
+      "scene view_layers[\"ViewLayer\"][\"look|B001 | LLM | phosphor|Math|1| 2 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A008",
+   "kind": "animation",
+   "name": "B001 | Words \u00b7 scale",
+   "item": "I07",
+   "old_method": [
+    "per-frame baked keys (10 consecutive)"
+   ],
+   "old_keys": 48,
+   "old_verdict": "shortcut",
+   "old_fix": "U1-ARC-WORDS",
+   "construction": "sparse keys on instancer empty DW | WORDS (3 keyed / 0 static channels; U1-ARC-WORDS)",
+   "carrier": "DW | WORDS",
+   "checks": [
+    [
+     "fcurve",
+     "DW | WORDS",
+     "scale",
+     0,
+     8
+    ],
+    [
+     "fcurve",
+     "DW | WORDS",
+     "scale",
+     1,
+     8
+    ],
+    [
+     "fcurve",
+     "DW | WORDS",
+     "scale",
+     2,
+     8
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 3,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "DW | WORDS scale[0] 8 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DW | WORDS scale[1] 8 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DW | WORDS scale[2] 8 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A009",
+   "kind": "animation",
+   "name": "B001 | Words \u00b7 location",
+   "item": "I07",
+   "old_method": [
+    "per-frame baked keys (36 consecutive)"
+   ],
+   "old_keys": 108,
+   "old_verdict": "shortcut",
+   "old_fix": "U1-ARC-WORDS",
+   "construction": "sparse keys on instancer empty DW | WORDS (3 keyed / 0 static channels; U1-ARC-WORDS)",
+   "carrier": "DW | WORDS",
+   "checks": [
+    [
+     "fcurve",
+     "DW | WORDS",
+     "location",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DW | WORDS",
+     "location",
+     1,
+     2
+    ],
+    [
+     "fcurve",
+     "DW | WORDS",
+     "location",
+     2,
+     5
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 3,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "DW | WORDS location[0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DW | WORDS location[1] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DW | WORDS location[2] 5 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A010",
+   "kind": "animation",
+   "name": "B001 | Numbers \u00b7 scale",
+   "item": "I06",
+   "old_method": [
+    "per-frame baked keys (9 consecutive)"
+   ],
+   "old_keys": 36,
+   "old_verdict": "shortcut",
+   "old_fix": "U1-ARC-NUMBERS",
+   "construction": "sparse keys on instancer empty DW | NUMBERS (3 keyed / 0 static channels; U1-ARC-NUMBERS)",
+   "carrier": "DW | NUMBERS",
+   "checks": [
+    [
+     "fcurve",
+     "DW | NUMBERS",
+     "scale",
+     0,
+     5
+    ],
+    [
+     "fcurve",
+     "DW | NUMBERS",
+     "scale",
+     1,
+     5
+    ],
+    [
+     "fcurve",
+     "DW | NUMBERS",
+     "scale",
+     2,
+     5
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 3,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "DW | NUMBERS scale[0] 5 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DW | NUMBERS scale[1] 5 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DW | NUMBERS scale[2] 5 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A011",
+   "kind": "animation",
+   "name": "B001 | Numbers \u00b7 location",
+   "item": "I06",
+   "old_method": [
+    "per-frame baked keys (36 consecutive)"
+   ],
+   "old_keys": 108,
+   "old_verdict": "shortcut",
+   "old_fix": "U1-ARC-NUMBERS",
+   "construction": "sparse keys on instancer empty DW | NUMBERS (3 keyed / 0 static channels; U1-ARC-NUMBERS)",
+   "carrier": "DW | NUMBERS",
+   "checks": [
+    [
+     "fcurve",
+     "DW | NUMBERS",
+     "location",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DW | NUMBERS",
+     "location",
+     1,
+     2
+    ],
+    [
+     "fcurve",
+     "DW | NUMBERS",
+     "location",
+     2,
+     5
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 3,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "DW | NUMBERS location[0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DW | NUMBERS location[1] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DW | NUMBERS location[2] 5 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A012",
+   "kind": "animation",
+   "name": "B002 | turning leaf 1 \u00b7 scale",
+   "item": "I01",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 12,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "driver inside kit/assets/dictionary.blend from DICT | controls (leaf_1, leaf_2, leaf_3, close); shot keys only the control; presence = Constant hide_render keys on the leaf override (U1-HIDE-RENDER)",
+   "carrier": "DICT | controls",
+   "checks": [
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_1\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_2\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_3\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"close\"]",
+     0,
+     2
+    ],
+    [
+     "driver",
+     "B002 | turning leaf 1"
+    ],
+    [
+     "fcurve_like",
+     "B002 | turning leaf 1",
+     "hide_render",
+     null
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 6,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_1\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_2\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_3\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"close\"][0] 2 keys"
+     ],
+     [
+      "driver",
+      true,
+      "B002 | turning leaf 1 3 drivers"
+     ],
+     [
+      "fcurve_like",
+      true,
+      "B002 | turning leaf 1 hide_render 3 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A013",
+   "kind": "animation",
+   "name": "B002 | turning leaf 1 \u00b7 shape key value",
+   "item": "I01",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 26,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "driver inside kit/assets/dictionary.blend from DICT | controls (leaf_1, leaf_2, leaf_3, close); shot keys only the control",
+   "carrier": "DICT | controls",
+   "checks": [
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_1\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_2\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_3\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"close\"]",
+     0,
+     2
+    ],
+    [
+     "sk_driver",
+     "B002 | turning leaf 1"
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 5,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_1\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_2\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_3\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"close\"][0] 2 keys"
+     ],
+     [
+      "sk_driver",
+      true,
+      "B002 | turning leaf 1 9 drivers"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A014",
+   "kind": "animation",
+   "name": "B002 | turning leaf 2 \u00b7 scale",
+   "item": "I01",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 12,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "driver inside kit/assets/dictionary.blend from DICT | controls (leaf_1, leaf_2, leaf_3, close); shot keys only the control; presence = Constant hide_render keys on the leaf override (U1-HIDE-RENDER)",
+   "carrier": "DICT | controls",
+   "checks": [
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_1\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_2\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_3\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"close\"]",
+     0,
+     2
+    ],
+    [
+     "driver",
+     "B002 | turning leaf 2"
+    ],
+    [
+     "fcurve_like",
+     "B002 | turning leaf 2",
+     "hide_render",
+     null
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 6,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_1\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_2\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_3\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"close\"][0] 2 keys"
+     ],
+     [
+      "driver",
+      true,
+      "B002 | turning leaf 2 3 drivers"
+     ],
+     [
+      "fcurve_like",
+      true,
+      "B002 | turning leaf 2 hide_render 3 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A015",
+   "kind": "animation",
+   "name": "B002 | turning leaf 2 \u00b7 shape key value",
+   "item": "I01",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 26,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "driver inside kit/assets/dictionary.blend from DICT | controls (leaf_1, leaf_2, leaf_3, close); shot keys only the control",
+   "carrier": "DICT | controls",
+   "checks": [
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_1\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_2\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_3\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"close\"]",
+     0,
+     2
+    ],
+    [
+     "sk_driver",
+     "B002 | turning leaf 2"
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 5,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_1\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_2\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_3\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"close\"][0] 2 keys"
+     ],
+     [
+      "sk_driver",
+      true,
+      "B002 | turning leaf 2 9 drivers"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A016",
+   "kind": "animation",
+   "name": "B002 | turning leaf 3 \u00b7 scale",
+   "item": "I01",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 12,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "driver inside kit/assets/dictionary.blend from DICT | controls (leaf_1, leaf_2, leaf_3, close); shot keys only the control; presence = Constant hide_render keys on the leaf override (U1-HIDE-RENDER)",
+   "carrier": "DICT | controls",
+   "checks": [
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_1\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_2\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_3\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"close\"]",
+     0,
+     2
+    ],
+    [
+     "driver",
+     "B002 | turning leaf 3"
+    ],
+    [
+     "fcurve_like",
+     "B002 | turning leaf 3",
+     "hide_render",
+     null
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 6,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_1\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_2\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_3\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"close\"][0] 2 keys"
+     ],
+     [
+      "driver",
+      true,
+      "B002 | turning leaf 3 3 drivers"
+     ],
+     [
+      "fcurve_like",
+      true,
+      "B002 | turning leaf 3 hide_render 3 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A017",
+   "kind": "animation",
+   "name": "B002 | turning leaf 3 \u00b7 shape key value",
+   "item": "I01",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 26,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "driver inside kit/assets/dictionary.blend from DICT | controls (leaf_1, leaf_2, leaf_3, close); shot keys only the control",
+   "carrier": "DICT | controls",
+   "checks": [
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_1\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_2\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_3\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"close\"]",
+     0,
+     2
+    ],
+    [
+     "sk_driver",
+     "B002 | turning leaf 3"
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 5,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_1\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_2\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_3\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"close\"][0] 2 keys"
+     ],
+     [
+      "sk_driver",
+      true,
+      "B002 | turning leaf 3 9 drivers"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A018",
+   "kind": "animation",
+   "name": "B002 | English \u00b7 scale",
+   "item": "I08",
+   "old_method": [
+    "per-frame baked keys (10 consecutive)"
+   ],
+   "old_keys": 39,
+   "old_verdict": "shortcut",
+   "old_fix": "U1-ARC-ENGLISH",
+   "construction": "sparse keys on instancer empty DW | ENGLISH (3 keyed / 0 static channels; U1-ARC-ENGLISH)",
+   "carrier": "DW | ENGLISH",
+   "checks": [
+    [
+     "fcurve",
+     "DW | ENGLISH",
+     "scale",
+     0,
+     5
+    ],
+    [
+     "fcurve",
+     "DW | ENGLISH",
+     "scale",
+     1,
+     5
+    ],
+    [
+     "fcurve",
+     "DW | ENGLISH",
+     "scale",
+     2,
+     5
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 3,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "DW | ENGLISH scale[0] 5 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DW | ENGLISH scale[1] 5 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DW | ENGLISH scale[2] 5 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A019",
+   "kind": "animation",
+   "name": "B002 | English \u00b7 location",
+   "item": "I08",
+   "old_method": [
+    "per-frame baked keys (36 consecutive)"
+   ],
+   "old_keys": 108,
+   "old_verdict": "shortcut",
+   "old_fix": "U1-ARC-ENGLISH",
+   "construction": "sparse keys on instancer empty DW | ENGLISH (3 keyed / 0 static channels; U1-ARC-ENGLISH)",
+   "carrier": "DW | ENGLISH",
+   "checks": [
+    [
+     "fcurve",
+     "DW | ENGLISH",
+     "location",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DW | ENGLISH",
+     "location",
+     1,
+     2
+    ],
+    [
+     "fcurve",
+     "DW | ENGLISH",
+     "location",
+     2,
+     5
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 3,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "DW | ENGLISH location[0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DW | ENGLISH location[1] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DW | ENGLISH location[2] 5 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A020",
+   "kind": "animation",
+   "name": "From words to numbers \u00b7 bevel_factor_end",
+   "item": "I03",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 2,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "object property data|bevel_factor_end|0 keyed on the override, driving the curve data one-to-one (kit/rigs.expose_data_channel, U1-SMOKE-CURVE)",
+   "carrier": "From words to numbers",
+   "checks": [
+    [
+     "exposed_channel",
+     "From words to numbers",
+     "[\"data|bevel_factor_end|0\"]",
+     "bevel_factor_end",
+     [
+      {
+       "co": [
+        355.0,
+        0.0
+       ],
+       "hl": [
+        348.3333435058594,
+        0.0
+       ],
+       "hr": [
+        361.6666564941406,
+        0.0
+       ],
+       "ipo": "BEZIER",
+       "h1": "AUTO_CLAMPED",
+       "h2": "AUTO_CLAMPED"
+      },
+      {
+       "co": [
+        375.0,
+        1.0
+       ],
+       "hl": [
+        368.3333435058594,
+        1.0
+       ],
+       "hr": [
+        381.6666564941406,
+        1.0
+       ],
+       "ipo": "BEZIER",
+       "h1": "AUTO_CLAMPED",
+       "h2": "AUTO_CLAMPED"
+      }
+     ]
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     [
+      "exposed_channel",
+      true,
+      "From words to numbers [\"data|bevel_factor_end|0\"] 2 keys = spec; data.bevel_factor_end driven 1:1 from it; no data keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A021",
+   "kind": "animation",
+   "name": "B003 | First numbers \u00b7 scale",
+   "item": "I09",
+   "old_method": [
+    "per-frame baked keys (9 consecutive)"
+   ],
+   "old_keys": 36,
+   "old_verdict": "shortcut",
+   "old_fix": "U1-ARC-123",
+   "construction": "sparse keys on instancer empty DW | 1, 2, 3 (3 keyed / 0 static channels; U1-ARC-123)",
+   "carrier": "DW | 1, 2, 3",
+   "checks": [
+    [
+     "fcurve",
+     "DW | 1, 2, 3",
+     "scale",
+     0,
+     5
+    ],
+    [
+     "fcurve",
+     "DW | 1, 2, 3",
+     "scale",
+     1,
+     5
+    ],
+    [
+     "fcurve",
+     "DW | 1, 2, 3",
+     "scale",
+     2,
+     5
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 3,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "DW | 1, 2, 3 scale[0] 5 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DW | 1, 2, 3 scale[1] 5 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DW | 1, 2, 3 scale[2] 5 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A022",
+   "kind": "animation",
+   "name": "B003 | First numbers \u00b7 location",
+   "item": "I09",
+   "old_method": [
+    "per-frame baked keys (36 consecutive)"
+   ],
+   "old_keys": 108,
+   "old_verdict": "shortcut",
+   "old_fix": "U1-ARC-123",
+   "construction": "sparse keys on instancer empty DW | 1, 2, 3 (3 keyed / 0 static channels; U1-ARC-123)",
+   "carrier": "DW | 1, 2, 3",
+   "checks": [
+    [
+     "fcurve",
+     "DW | 1, 2, 3",
+     "location",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DW | 1, 2, 3",
+     "location",
+     1,
+     2
+    ],
+    [
+     "fcurve",
+     "DW | 1, 2, 3",
+     "location",
+     2,
+     5
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 3,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "DW | 1, 2, 3 location[0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DW | 1, 2, 3 location[1] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DW | 1, 2, 3 location[2] 5 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A023",
+   "kind": "animation",
+   "name": "Direction | head \u00b7 scale",
+   "item": "I03",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 12,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "sparse keys, local action on the override (3 keyed / 0 static channels; FIX1)",
+   "carrier": "Direction | head",
+   "checks": [
+    [
+     "fcurve",
+     "Direction | head",
+     "scale",
+     0,
+     4
+    ],
+    [
+     "fcurve",
+     "Direction | head",
+     "scale",
+     1,
+     4
+    ],
+    [
+     "fcurve",
+     "Direction | head",
+     "scale",
+     2,
+     4
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 3,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "Direction | head scale[0] 4 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "Direction | head scale[1] 4 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "Direction | head scale[2] 4 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A024",
+   "kind": "animation",
+   "name": "From words to numbers \u00b7 bevel_factor_start",
+   "item": "I03",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 2,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "object property data|bevel_factor_start|0 keyed on the override, driving the curve data one-to-one (kit/rigs.expose_data_channel, U1-SMOKE-CURVE)",
+   "carrier": "From words to numbers",
+   "checks": [
+    [
+     "exposed_channel",
+     "From words to numbers",
+     "[\"data|bevel_factor_start|0\"]",
+     "bevel_factor_start",
+     [
+      {
+       "co": [
+        440.0,
+        0.0
+       ],
+       "hl": [
+        437.0,
+        0.0
+       ],
+       "hr": [
+        443.0,
+        0.0
+       ],
+       "ipo": "BEZIER",
+       "h1": "AUTO_CLAMPED",
+       "h2": "AUTO_CLAMPED"
+      },
+      {
+       "co": [
+        449.0,
+        1.0
+       ],
+       "hl": [
+        446.0,
+        1.0
+       ],
+       "hr": [
+        452.0,
+        1.0
+       ],
+       "ipo": "BEZIER",
+       "h1": "AUTO_CLAMPED",
+       "h2": "AUTO_CLAMPED"
+      }
+     ]
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     [
+      "exposed_channel",
+      true,
+      "From words to numbers [\"data|bevel_factor_start|0\"] 2 keys = spec; data.bevel_factor_start driven 1:1 from it; no data keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A025",
+   "kind": "animation",
+   "name": "B004 | Prompt card \u00b7 location",
+   "item": "I04",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 12,
+   "old_verdict": "right",
+   "old_fix": "U1-CLEAN-CHANNELS",
+   "construction": "sparse keys, local action on the override (1 keyed / 2 static channels; FIX1, U1-CLEAN-CHANNELS)",
+   "carrier": "B004 | Prompt card",
+   "checks": [
+    [
+     "fcurve",
+     "B004 | Prompt card",
+     "location",
+     2,
+     4
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "B004 | Prompt card location[2] 4 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A026",
+   "kind": "animation",
+   "name": "B004 | Prompt card \u00b7 rotation_euler",
+   "item": "I04",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 12,
+   "old_verdict": "right",
+   "old_fix": "U1-CLEAN-CHANNELS",
+   "construction": "sparse keys, local action on the override (2 keyed / 1 static channels; FIX1, U1-CLEAN-CHANNELS)",
+   "carrier": "B004 | Prompt card",
+   "checks": [
+    [
+     "fcurve",
+     "B004 | Prompt card",
+     "rotation_euler",
+     1,
+     4
+    ],
+    [
+     "fcurve",
+     "B004 | Prompt card",
+     "rotation_euler",
+     2,
+     4
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 2,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "B004 | Prompt card rotation_euler[1] 4 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "B004 | Prompt card rotation_euler[2] 4 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A027",
+   "kind": "animation",
+   "name": "B004 | Prompt card \u00b7 scale",
+   "item": "I04",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 12,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "sparse keys, local action on the override (3 keyed / 0 static channels; FIX1)",
+   "carrier": "B004 | Prompt card",
+   "checks": [
+    [
+     "fcurve",
+     "B004 | Prompt card",
+     "scale",
+     0,
+     4
+    ],
+    [
+     "fcurve",
+     "B004 | Prompt card",
+     "scale",
+     1,
+     4
+    ],
+    [
+     "fcurve",
+     "B004 | Prompt card",
+     "scale",
+     2,
+     4
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 3,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "B004 | Prompt card scale[0] 4 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "B004 | Prompt card scale[1] 4 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "B004 | Prompt card scale[2] 4 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A028",
+   "kind": "animation",
+   "name": "B004 | Pencil \u2022 tip drives the stroke \u00b7 scale",
+   "item": "I04",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 6,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "stroke-follower rig in the props library (U1-PENCIL-PATH / U1-SMOKE-CURVE): pencil Follow Path on the stroke, [\"draw\"] on the stroke drives bevel + offset; shot keys [\"draw\"]",
+   "carrier": "unit1-fix2/spec/u1-pencil-path.json",
+   "checks": [
+    [
+     "constraint",
+     "B004 | Pencil \u2022 tip drives the stroke",
+     "FOLLOW_PATH"
+    ],
+    [
+     "exposed_channel",
+     "B004 | A single idea",
+     "[\"draw\"]",
+     "bevel_factor_end",
+     [
+      {
+       "co": [
+        531.0,
+        0.0
+       ],
+       "hl": [
+        530.6666870117188,
+        0.0
+       ],
+       "hr": [
+        531.3333129882812,
+        0.0
+       ],
+       "ipo": "LINEAR",
+       "h1": "FREE",
+       "h2": "FREE"
+      },
+      {
+       "co": [
+        623.0,
+        1.0
+       ],
+       "hl": [
+        622.6666870117188,
+        1.0
+       ],
+       "hr": [
+        623.3333129882812,
+        1.0
+       ],
+       "ipo": "LINEAR",
+       "h1": "FREE",
+       "h2": "FREE"
+      }
+     ]
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 2,
+    "failed": 0,
+    "evidence": [
+     [
+      "constraint",
+      true,
+      "B004 | Pencil \u2022 tip drives the stroke constraints ['FOLLOW_PATH']"
+     ],
+     [
+      "exposed_channel",
+      true,
+      "B004 | A single idea [\"draw\"] 2 keys = spec; data.bevel_factor_end driven 1:1 from it; no data keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A029",
+   "kind": "animation",
+   "name": "B004 | Pencil \u2022 tip drives the stroke \u00b7 location",
+   "item": "I04",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 255,
+   "old_verdict": "shortcut",
+   "old_fix": "U1-PENCIL-PATH",
+   "construction": "stroke-follower rig in the props library (U1-PENCIL-PATH / U1-SMOKE-CURVE): pencil Follow Path on the stroke, [\"draw\"] on the stroke drives bevel + offset; shot keys [\"draw\"]",
+   "carrier": "unit1-fix2/spec/u1-pencil-path.json",
+   "checks": [
+    [
+     "constraint",
+     "B004 | Pencil \u2022 tip drives the stroke",
+     "FOLLOW_PATH"
+    ],
+    [
+     "exposed_channel",
+     "B004 | A single idea",
+     "[\"draw\"]",
+     "bevel_factor_end",
+     [
+      {
+       "co": [
+        531.0,
+        0.0
+       ],
+       "hl": [
+        530.6666870117188,
+        0.0
+       ],
+       "hr": [
+        531.3333129882812,
+        0.0
+       ],
+       "ipo": "LINEAR",
+       "h1": "FREE",
+       "h2": "FREE"
+      },
+      {
+       "co": [
+        623.0,
+        1.0
+       ],
+       "hl": [
+        622.6666870117188,
+        1.0
+       ],
+       "hr": [
+        623.3333129882812,
+        1.0
+       ],
+       "ipo": "LINEAR",
+       "h1": "FREE",
+       "h2": "FREE"
+      }
+     ]
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 2,
+    "failed": 0,
+    "evidence": [
+     [
+      "constraint",
+      true,
+      "B004 | Pencil \u2022 tip drives the stroke constraints ['FOLLOW_PATH']"
+     ],
+     [
+      "exposed_channel",
+      true,
+      "B004 | A single idea [\"draw\"] 2 keys = spec; data.bevel_factor_end driven 1:1 from it; no data keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A030",
+   "kind": "animation",
+   "name": "B004 | Pencil \u2022 tip drives the stroke \u00b7 rotation_euler",
+   "item": "I04",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 255,
+   "old_verdict": "shortcut",
+   "old_fix": "U1-PENCIL-PATH",
+   "construction": "stroke-follower rig in the props library (U1-PENCIL-PATH / U1-SMOKE-CURVE): pencil Follow Path on the stroke, [\"draw\"] on the stroke drives bevel + offset; shot keys [\"draw\"]",
+   "carrier": "unit1-fix2/spec/u1-pencil-path.json",
+   "checks": [
+    [
+     "constraint",
+     "B004 | Pencil \u2022 tip drives the stroke",
+     "FOLLOW_PATH"
+    ],
+    [
+     "exposed_channel",
+     "B004 | A single idea",
+     "[\"draw\"]",
+     "bevel_factor_end",
+     [
+      {
+       "co": [
+        531.0,
+        0.0
+       ],
+       "hl": [
+        530.6666870117188,
+        0.0
+       ],
+       "hr": [
+        531.3333129882812,
+        0.0
+       ],
+       "ipo": "LINEAR",
+       "h1": "FREE",
+       "h2": "FREE"
+      },
+      {
+       "co": [
+        623.0,
+        1.0
+       ],
+       "hl": [
+        622.6666870117188,
+        1.0
+       ],
+       "hr": [
+        623.3333129882812,
+        1.0
+       ],
+       "ipo": "LINEAR",
+       "h1": "FREE",
+       "h2": "FREE"
+      }
+     ]
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 2,
+    "failed": 0,
+    "evidence": [
+     [
+      "constraint",
+      true,
+      "B004 | Pencil \u2022 tip drives the stroke constraints ['FOLLOW_PATH']"
+     ],
+     [
+      "exposed_channel",
+      true,
+      "B004 | A single idea [\"draw\"] 2 keys = spec; data.bevel_factor_end driven 1:1 from it; no data keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A031",
+   "kind": "animation",
+   "name": "B004 | A single idea \u00b7 bevel_factor_end",
+   "item": "I04",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 2,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "stroke-follower rig in the props library (U1-PENCIL-PATH / U1-SMOKE-CURVE): pencil Follow Path on the stroke, [\"draw\"] on the stroke drives bevel + offset; shot keys [\"draw\"]",
+   "carrier": "unit1-fix2/spec/u1-pencil-path.json",
+   "checks": [
+    [
+     "constraint",
+     "B004 | Pencil \u2022 tip drives the stroke",
+     "FOLLOW_PATH"
+    ],
+    [
+     "exposed_channel",
+     "B004 | A single idea",
+     "[\"draw\"]",
+     "bevel_factor_end",
+     [
+      {
+       "co": [
+        531.0,
+        0.0
+       ],
+       "hl": [
+        530.6666870117188,
+        0.0
+       ],
+       "hr": [
+        531.3333129882812,
+        0.0
+       ],
+       "ipo": "LINEAR",
+       "h1": "FREE",
+       "h2": "FREE"
+      },
+      {
+       "co": [
+        623.0,
+        1.0
+       ],
+       "hl": [
+        622.6666870117188,
+        1.0
+       ],
+       "hr": [
+        623.3333129882812,
+        1.0
+       ],
+       "ipo": "LINEAR",
+       "h1": "FREE",
+       "h2": "FREE"
+      }
+     ]
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 2,
+    "failed": 0,
+    "evidence": [
+     [
+      "constraint",
+      true,
+      "B004 | Pencil \u2022 tip drives the stroke constraints ['FOLLOW_PATH']"
+     ],
+     [
+      "exposed_channel",
+      true,
+      "B004 | A single idea [\"draw\"] 2 keys = spec; data.bevel_factor_end driven 1:1 from it; no data keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A032",
+   "kind": "animation",
+   "name": "B005 | Junction \u00b7 scale",
+   "item": "I04",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 15,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "sparse keys, local action on the override (3 keyed / 0 static channels; FIX1)",
+   "carrier": "B005 | Junction",
+   "checks": [
+    [
+     "fcurve",
+     "B005 | Junction",
+     "scale",
+     0,
+     5
+    ],
+    [
+     "fcurve",
+     "B005 | Junction",
+     "scale",
+     1,
+     5
+    ],
+    [
+     "fcurve",
+     "B005 | Junction",
+     "scale",
+     2,
+     5
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 3,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "B005 | Junction scale[0] 5 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "B005 | Junction scale[1] 5 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "B005 | Junction scale[2] 5 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A033",
+   "kind": "animation",
+   "name": "B005 | Alternative 1.1 \u00b7 bevel_factor_end",
+   "item": "I04",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 2,
+   "old_verdict": "shortcut",
+   "old_fix": "U1-DASH-METHOD (spec/u1-dash-strokes.json)",
+   "construction": "replaced: one procedural ink-dash stroke per path (kit/ink_dash, U1-DASH-METHOD); reveal = 2 linear keys on the modifier",
+   "carrier": [
+    "B005 | Alternative 1 \u2022 dashed stroke",
+    "B005 | Alternative 2 \u2022 dashed stroke"
+   ],
+   "checks": [
+    [
+     "absent_local",
+     "B005 | Alternative 1.1"
+    ],
+    [
+     "fcurve_like",
+     "B005 | Alternative 1 \u2022 dashed stroke",
+     "modifiers[\"Ink dash\"]",
+     2
+    ],
+    [
+     "fcurve_like",
+     "B005 | Alternative 2 \u2022 dashed stroke",
+     "modifiers[\"Ink dash\"]",
+     2
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 3,
+    "failed": 0,
+    "evidence": [
+     [
+      "absent_local",
+      true,
+      "B005 | Alternative 1.1 absent"
+     ],
+     [
+      "fcurve_like",
+      true,
+      "B005 | Alternative 1 \u2022 dashed stroke modifiers[\"Ink dash\"][\"Socket_5\"] 2 keys"
+     ],
+     [
+      "fcurve_like",
+      true,
+      "B005 | Alternative 2 \u2022 dashed stroke modifiers[\"Ink dash\"][\"Socket_5\"] 2 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A034",
+   "kind": "animation",
+   "name": "B005 | Alternative 1.2 \u00b7 bevel_factor_end",
+   "item": "I04",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 2,
+   "old_verdict": "shortcut",
+   "old_fix": "U1-DASH-METHOD (spec/u1-dash-strokes.json)",
+   "construction": "replaced: one procedural ink-dash stroke per path (kit/ink_dash, U1-DASH-METHOD); reveal = 2 linear keys on the modifier",
+   "carrier": [
+    "B005 | Alternative 1 \u2022 dashed stroke",
+    "B005 | Alternative 2 \u2022 dashed stroke"
+   ],
+   "checks": [
+    [
+     "absent_local",
+     "B005 | Alternative 1.2"
+    ],
+    [
+     "fcurve_like",
+     "B005 | Alternative 1 \u2022 dashed stroke",
+     "modifiers[\"Ink dash\"]",
+     2
+    ],
+    [
+     "fcurve_like",
+     "B005 | Alternative 2 \u2022 dashed stroke",
+     "modifiers[\"Ink dash\"]",
+     2
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 3,
+    "failed": 0,
+    "evidence": [
+     [
+      "absent_local",
+      true,
+      "B005 | Alternative 1.2 absent"
+     ],
+     [
+      "fcurve_like",
+      true,
+      "B005 | Alternative 1 \u2022 dashed stroke modifiers[\"Ink dash\"][\"Socket_5\"] 2 keys"
+     ],
+     [
+      "fcurve_like",
+      true,
+      "B005 | Alternative 2 \u2022 dashed stroke modifiers[\"Ink dash\"][\"Socket_5\"] 2 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A035",
+   "kind": "animation",
+   "name": "B005 | Alternative 1.3 \u00b7 bevel_factor_end",
+   "item": "I04",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 2,
+   "old_verdict": "shortcut",
+   "old_fix": "U1-DASH-METHOD (spec/u1-dash-strokes.json)",
+   "construction": "replaced: one procedural ink-dash stroke per path (kit/ink_dash, U1-DASH-METHOD); reveal = 2 linear keys on the modifier",
+   "carrier": [
+    "B005 | Alternative 1 \u2022 dashed stroke",
+    "B005 | Alternative 2 \u2022 dashed stroke"
+   ],
+   "checks": [
+    [
+     "absent_local",
+     "B005 | Alternative 1.3"
+    ],
+    [
+     "fcurve_like",
+     "B005 | Alternative 1 \u2022 dashed stroke",
+     "modifiers[\"Ink dash\"]",
+     2
+    ],
+    [
+     "fcurve_like",
+     "B005 | Alternative 2 \u2022 dashed stroke",
+     "modifiers[\"Ink dash\"]",
+     2
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 3,
+    "failed": 0,
+    "evidence": [
+     [
+      "absent_local",
+      true,
+      "B005 | Alternative 1.3 absent"
+     ],
+     [
+      "fcurve_like",
+      true,
+      "B005 | Alternative 1 \u2022 dashed stroke modifiers[\"Ink dash\"][\"Socket_5\"] 2 keys"
+     ],
+     [
+      "fcurve_like",
+      true,
+      "B005 | Alternative 2 \u2022 dashed stroke modifiers[\"Ink dash\"][\"Socket_5\"] 2 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A036",
+   "kind": "animation",
+   "name": "B005 | Alternative 2.1 \u00b7 bevel_factor_end",
+   "item": "I04",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 2,
+   "old_verdict": "shortcut",
+   "old_fix": "U1-DASH-METHOD (spec/u1-dash-strokes.json)",
+   "construction": "replaced: one procedural ink-dash stroke per path (kit/ink_dash, U1-DASH-METHOD); reveal = 2 linear keys on the modifier",
+   "carrier": [
+    "B005 | Alternative 1 \u2022 dashed stroke",
+    "B005 | Alternative 2 \u2022 dashed stroke"
+   ],
+   "checks": [
+    [
+     "absent_local",
+     "B005 | Alternative 2.1"
+    ],
+    [
+     "fcurve_like",
+     "B005 | Alternative 1 \u2022 dashed stroke",
+     "modifiers[\"Ink dash\"]",
+     2
+    ],
+    [
+     "fcurve_like",
+     "B005 | Alternative 2 \u2022 dashed stroke",
+     "modifiers[\"Ink dash\"]",
+     2
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 3,
+    "failed": 0,
+    "evidence": [
+     [
+      "absent_local",
+      true,
+      "B005 | Alternative 2.1 absent"
+     ],
+     [
+      "fcurve_like",
+      true,
+      "B005 | Alternative 1 \u2022 dashed stroke modifiers[\"Ink dash\"][\"Socket_5\"] 2 keys"
+     ],
+     [
+      "fcurve_like",
+      true,
+      "B005 | Alternative 2 \u2022 dashed stroke modifiers[\"Ink dash\"][\"Socket_5\"] 2 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A037",
+   "kind": "animation",
+   "name": "B005 | Alternative 1.4 \u00b7 bevel_factor_end",
+   "item": "I04",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 2,
+   "old_verdict": "shortcut",
+   "old_fix": "U1-DASH-METHOD (spec/u1-dash-strokes.json)",
+   "construction": "replaced: one procedural ink-dash stroke per path (kit/ink_dash, U1-DASH-METHOD); reveal = 2 linear keys on the modifier",
+   "carrier": [
+    "B005 | Alternative 1 \u2022 dashed stroke",
+    "B005 | Alternative 2 \u2022 dashed stroke"
+   ],
+   "checks": [
+    [
+     "absent_local",
+     "B005 | Alternative 1.4"
+    ],
+    [
+     "fcurve_like",
+     "B005 | Alternative 1 \u2022 dashed stroke",
+     "modifiers[\"Ink dash\"]",
+     2
+    ],
+    [
+     "fcurve_like",
+     "B005 | Alternative 2 \u2022 dashed stroke",
+     "modifiers[\"Ink dash\"]",
+     2
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 3,
+    "failed": 0,
+    "evidence": [
+     [
+      "absent_local",
+      true,
+      "B005 | Alternative 1.4 absent"
+     ],
+     [
+      "fcurve_like",
+      true,
+      "B005 | Alternative 1 \u2022 dashed stroke modifiers[\"Ink dash\"][\"Socket_5\"] 2 keys"
+     ],
+     [
+      "fcurve_like",
+      true,
+      "B005 | Alternative 2 \u2022 dashed stroke modifiers[\"Ink dash\"][\"Socket_5\"] 2 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A038",
+   "kind": "animation",
+   "name": "B005 | Alternative 2.2 \u00b7 bevel_factor_end",
+   "item": "I04",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 2,
+   "old_verdict": "shortcut",
+   "old_fix": "U1-DASH-METHOD (spec/u1-dash-strokes.json)",
+   "construction": "replaced: one procedural ink-dash stroke per path (kit/ink_dash, U1-DASH-METHOD); reveal = 2 linear keys on the modifier",
+   "carrier": [
+    "B005 | Alternative 1 \u2022 dashed stroke",
+    "B005 | Alternative 2 \u2022 dashed stroke"
+   ],
+   "checks": [
+    [
+     "absent_local",
+     "B005 | Alternative 2.2"
+    ],
+    [
+     "fcurve_like",
+     "B005 | Alternative 1 \u2022 dashed stroke",
+     "modifiers[\"Ink dash\"]",
+     2
+    ],
+    [
+     "fcurve_like",
+     "B005 | Alternative 2 \u2022 dashed stroke",
+     "modifiers[\"Ink dash\"]",
+     2
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 3,
+    "failed": 0,
+    "evidence": [
+     [
+      "absent_local",
+      true,
+      "B005 | Alternative 2.2 absent"
+     ],
+     [
+      "fcurve_like",
+      true,
+      "B005 | Alternative 1 \u2022 dashed stroke modifiers[\"Ink dash\"][\"Socket_5\"] 2 keys"
+     ],
+     [
+      "fcurve_like",
+      true,
+      "B005 | Alternative 2 \u2022 dashed stroke modifiers[\"Ink dash\"][\"Socket_5\"] 2 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A039",
+   "kind": "animation",
+   "name": "B005 | Alternative 1.5 \u00b7 bevel_factor_end",
+   "item": "I04",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 2,
+   "old_verdict": "shortcut",
+   "old_fix": "U1-DASH-METHOD (spec/u1-dash-strokes.json)",
+   "construction": "replaced: one procedural ink-dash stroke per path (kit/ink_dash, U1-DASH-METHOD); reveal = 2 linear keys on the modifier",
+   "carrier": [
+    "B005 | Alternative 1 \u2022 dashed stroke",
+    "B005 | Alternative 2 \u2022 dashed stroke"
+   ],
+   "checks": [
+    [
+     "absent_local",
+     "B005 | Alternative 1.5"
+    ],
+    [
+     "fcurve_like",
+     "B005 | Alternative 1 \u2022 dashed stroke",
+     "modifiers[\"Ink dash\"]",
+     2
+    ],
+    [
+     "fcurve_like",
+     "B005 | Alternative 2 \u2022 dashed stroke",
+     "modifiers[\"Ink dash\"]",
+     2
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 3,
+    "failed": 0,
+    "evidence": [
+     [
+      "absent_local",
+      true,
+      "B005 | Alternative 1.5 absent"
+     ],
+     [
+      "fcurve_like",
+      true,
+      "B005 | Alternative 1 \u2022 dashed stroke modifiers[\"Ink dash\"][\"Socket_5\"] 2 keys"
+     ],
+     [
+      "fcurve_like",
+      true,
+      "B005 | Alternative 2 \u2022 dashed stroke modifiers[\"Ink dash\"][\"Socket_5\"] 2 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A040",
+   "kind": "animation",
+   "name": "B005 | Alternative 2.3 \u00b7 bevel_factor_end",
+   "item": "I04",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 2,
+   "old_verdict": "shortcut",
+   "old_fix": "U1-DASH-METHOD (spec/u1-dash-strokes.json)",
+   "construction": "replaced: one procedural ink-dash stroke per path (kit/ink_dash, U1-DASH-METHOD); reveal = 2 linear keys on the modifier",
+   "carrier": [
+    "B005 | Alternative 1 \u2022 dashed stroke",
+    "B005 | Alternative 2 \u2022 dashed stroke"
+   ],
+   "checks": [
+    [
+     "absent_local",
+     "B005 | Alternative 2.3"
+    ],
+    [
+     "fcurve_like",
+     "B005 | Alternative 1 \u2022 dashed stroke",
+     "modifiers[\"Ink dash\"]",
+     2
+    ],
+    [
+     "fcurve_like",
+     "B005 | Alternative 2 \u2022 dashed stroke",
+     "modifiers[\"Ink dash\"]",
+     2
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 3,
+    "failed": 0,
+    "evidence": [
+     [
+      "absent_local",
+      true,
+      "B005 | Alternative 2.3 absent"
+     ],
+     [
+      "fcurve_like",
+      true,
+      "B005 | Alternative 1 \u2022 dashed stroke modifiers[\"Ink dash\"][\"Socket_5\"] 2 keys"
+     ],
+     [
+      "fcurve_like",
+      true,
+      "B005 | Alternative 2 \u2022 dashed stroke modifiers[\"Ink dash\"][\"Socket_5\"] 2 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A041",
+   "kind": "animation",
+   "name": "B005 | Alternative 1.6 \u00b7 bevel_factor_end",
+   "item": "I04",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 2,
+   "old_verdict": "shortcut",
+   "old_fix": "U1-DASH-METHOD (spec/u1-dash-strokes.json)",
+   "construction": "replaced: one procedural ink-dash stroke per path (kit/ink_dash, U1-DASH-METHOD); reveal = 2 linear keys on the modifier",
+   "carrier": [
+    "B005 | Alternative 1 \u2022 dashed stroke",
+    "B005 | Alternative 2 \u2022 dashed stroke"
+   ],
+   "checks": [
+    [
+     "absent_local",
+     "B005 | Alternative 1.6"
+    ],
+    [
+     "fcurve_like",
+     "B005 | Alternative 1 \u2022 dashed stroke",
+     "modifiers[\"Ink dash\"]",
+     2
+    ],
+    [
+     "fcurve_like",
+     "B005 | Alternative 2 \u2022 dashed stroke",
+     "modifiers[\"Ink dash\"]",
+     2
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 3,
+    "failed": 0,
+    "evidence": [
+     [
+      "absent_local",
+      true,
+      "B005 | Alternative 1.6 absent"
+     ],
+     [
+      "fcurve_like",
+      true,
+      "B005 | Alternative 1 \u2022 dashed stroke modifiers[\"Ink dash\"][\"Socket_5\"] 2 keys"
+     ],
+     [
+      "fcurve_like",
+      true,
+      "B005 | Alternative 2 \u2022 dashed stroke modifiers[\"Ink dash\"][\"Socket_5\"] 2 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A042",
+   "kind": "animation",
+   "name": "B005 | Alternative 2.4 \u00b7 bevel_factor_end",
+   "item": "I04",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 2,
+   "old_verdict": "shortcut",
+   "old_fix": "U1-DASH-METHOD (spec/u1-dash-strokes.json)",
+   "construction": "replaced: one procedural ink-dash stroke per path (kit/ink_dash, U1-DASH-METHOD); reveal = 2 linear keys on the modifier",
+   "carrier": [
+    "B005 | Alternative 1 \u2022 dashed stroke",
+    "B005 | Alternative 2 \u2022 dashed stroke"
+   ],
+   "checks": [
+    [
+     "absent_local",
+     "B005 | Alternative 2.4"
+    ],
+    [
+     "fcurve_like",
+     "B005 | Alternative 1 \u2022 dashed stroke",
+     "modifiers[\"Ink dash\"]",
+     2
+    ],
+    [
+     "fcurve_like",
+     "B005 | Alternative 2 \u2022 dashed stroke",
+     "modifiers[\"Ink dash\"]",
+     2
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 3,
+    "failed": 0,
+    "evidence": [
+     [
+      "absent_local",
+      true,
+      "B005 | Alternative 2.4 absent"
+     ],
+     [
+      "fcurve_like",
+      true,
+      "B005 | Alternative 1 \u2022 dashed stroke modifiers[\"Ink dash\"][\"Socket_5\"] 2 keys"
+     ],
+     [
+      "fcurve_like",
+      true,
+      "B005 | Alternative 2 \u2022 dashed stroke modifiers[\"Ink dash\"][\"Socket_5\"] 2 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A043",
+   "kind": "animation",
+   "name": "B005 | Alternative 2.5 \u00b7 bevel_factor_end",
+   "item": "I04",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 2,
+   "old_verdict": "shortcut",
+   "old_fix": "U1-DASH-METHOD (spec/u1-dash-strokes.json)",
+   "construction": "replaced: one procedural ink-dash stroke per path (kit/ink_dash, U1-DASH-METHOD); reveal = 2 linear keys on the modifier",
+   "carrier": [
+    "B005 | Alternative 1 \u2022 dashed stroke",
+    "B005 | Alternative 2 \u2022 dashed stroke"
+   ],
+   "checks": [
+    [
+     "absent_local",
+     "B005 | Alternative 2.5"
+    ],
+    [
+     "fcurve_like",
+     "B005 | Alternative 1 \u2022 dashed stroke",
+     "modifiers[\"Ink dash\"]",
+     2
+    ],
+    [
+     "fcurve_like",
+     "B005 | Alternative 2 \u2022 dashed stroke",
+     "modifiers[\"Ink dash\"]",
+     2
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 3,
+    "failed": 0,
+    "evidence": [
+     [
+      "absent_local",
+      true,
+      "B005 | Alternative 2.5 absent"
+     ],
+     [
+      "fcurve_like",
+      true,
+      "B005 | Alternative 1 \u2022 dashed stroke modifiers[\"Ink dash\"][\"Socket_5\"] 2 keys"
+     ],
+     [
+      "fcurve_like",
+      true,
+      "B005 | Alternative 2 \u2022 dashed stroke modifiers[\"Ink dash\"][\"Socket_5\"] 2 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A044",
+   "kind": "animation",
+   "name": "B005 | Alternative 2.6 \u00b7 bevel_factor_end",
+   "item": "I04",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 2,
+   "old_verdict": "shortcut",
+   "old_fix": "U1-DASH-METHOD (spec/u1-dash-strokes.json)",
+   "construction": "replaced: one procedural ink-dash stroke per path (kit/ink_dash, U1-DASH-METHOD); reveal = 2 linear keys on the modifier",
+   "carrier": [
+    "B005 | Alternative 1 \u2022 dashed stroke",
+    "B005 | Alternative 2 \u2022 dashed stroke"
+   ],
+   "checks": [
+    [
+     "absent_local",
+     "B005 | Alternative 2.6"
+    ],
+    [
+     "fcurve_like",
+     "B005 | Alternative 1 \u2022 dashed stroke",
+     "modifiers[\"Ink dash\"]",
+     2
+    ],
+    [
+     "fcurve_like",
+     "B005 | Alternative 2 \u2022 dashed stroke",
+     "modifiers[\"Ink dash\"]",
+     2
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 3,
+    "failed": 0,
+    "evidence": [
+     [
+      "absent_local",
+      true,
+      "B005 | Alternative 2.6 absent"
+     ],
+     [
+      "fcurve_like",
+      true,
+      "B005 | Alternative 1 \u2022 dashed stroke modifiers[\"Ink dash\"][\"Socket_5\"] 2 keys"
+     ],
+     [
+      "fcurve_like",
+      true,
+      "B005 | Alternative 2 \u2022 dashed stroke modifiers[\"Ink dash\"][\"Socket_5\"] 2 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A045",
+   "kind": "animation",
+   "name": "B001 | LLM | phosphor \u00b7 Math.001 input 1",
+   "item": "I10",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 2,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "view-layer property \"look|B001 | LLM | phosphor|Math.001|1|0\" keyed on the scene (2 keys), read by an Attribute(View Layer) node in the library material",
+   "carrier": "scene",
+   "checks": [
+    [
+     "scene_fcurve",
+     "look|B001 | LLM | phosphor|Math.001|1|0",
+     2
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     [
+      "scene_fcurve",
+      true,
+      "scene view_layers[\"ViewLayer\"][\"look|B001 | LLM | phosphor|Math.00 2 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A046",
+   "kind": "animation",
+   "name": "B006 | Two possibilities \u00b7 scale",
+   "item": "I10",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 12,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "sparse keys, local action on the override (3 keyed / 0 static channels; FIX1)",
+   "carrier": "B006 | Two possibilities",
+   "checks": [
+    [
+     "fcurve",
+     "B006 | Two possibilities",
+     "scale",
+     0,
+     4
+    ],
+    [
+     "fcurve",
+     "B006 | Two possibilities",
+     "scale",
+     1,
+     4
+    ],
+    [
+     "fcurve",
+     "B006 | Two possibilities",
+     "scale",
+     2,
+     4
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 3,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "B006 | Two possibilities scale[0] 4 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "B006 | Two possibilities scale[1] 4 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "B006 | Two possibilities scale[2] 4 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A047",
+   "kind": "animation",
+   "name": "Echo | opening \u00b7 bevel_factor_end",
+   "item": "I10",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 2,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "object property data|bevel_factor_end|0 keyed on the override, driving the curve data one-to-one (kit/rigs.expose_data_channel, U1-SMOKE-CURVE)",
+   "carrier": "Echo | opening",
+   "checks": [
+    [
+     "exposed_channel",
+     "Echo | opening",
+     "[\"data|bevel_factor_end|0\"]",
+     "bevel_factor_end",
+     [
+      {
+       "co": [
+        744.0,
+        0.0
+       ],
+       "hl": [
+        740.0,
+        0.0
+       ],
+       "hr": [
+        748.0,
+        0.0
+       ],
+       "ipo": "BEZIER",
+       "h1": "AUTO_CLAMPED",
+       "h2": "AUTO_CLAMPED"
+      },
+      {
+       "co": [
+        756.0,
+        1.0
+       ],
+       "hl": [
+        752.0,
+        1.0
+       ],
+       "hr": [
+        760.0,
+        1.0
+       ],
+       "ipo": "BEZIER",
+       "h1": "AUTO_CLAMPED",
+       "h2": "AUTO_CLAMPED"
+      }
+     ]
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     [
+      "exposed_channel",
+      true,
+      "Echo | opening [\"data|bevel_factor_end|0\"] 2 keys = spec; data.bevel_factor_end driven 1:1 from it; no data keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A048",
+   "kind": "animation",
+   "name": "Echo | junction \u00b7 scale",
+   "item": "I10",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 6,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "sparse keys, local action on the override (3 keyed / 0 static channels; FIX1)",
+   "carrier": "Echo | junction",
+   "checks": [
+    [
+     "fcurve",
+     "Echo | junction",
+     "scale",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "Echo | junction",
+     "scale",
+     1,
+     2
+    ],
+    [
+     "fcurve",
+     "Echo | junction",
+     "scale",
+     2,
+     2
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 3,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "Echo | junction scale[0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "Echo | junction scale[1] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "Echo | junction scale[2] 2 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A049",
+   "kind": "animation",
+   "name": "Echo | fork \u00b7 bevel_factor_end",
+   "item": "I10",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 2,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "object property data|bevel_factor_end|0 keyed on the override, driving the curve data one-to-one (kit/rigs.expose_data_channel, U1-SMOKE-CURVE)",
+   "carrier": "Echo | fork",
+   "checks": [
+    [
+     "exposed_channel",
+     "Echo | fork",
+     "[\"data|bevel_factor_end|0\"]",
+     "bevel_factor_end",
+     [
+      {
+       "co": [
+        756.0,
+        0.0
+       ],
+       "hl": [
+        752.0,
+        0.0
+       ],
+       "hr": [
+        760.0,
+        0.0
+       ],
+       "ipo": "BEZIER",
+       "h1": "AUTO_CLAMPED",
+       "h2": "AUTO_CLAMPED"
+      },
+      {
+       "co": [
+        768.0,
+        1.0
+       ],
+       "hl": [
+        764.0,
+        1.0
+       ],
+       "hr": [
+        772.0,
+        1.0
+       ],
+       "ipo": "BEZIER",
+       "h1": "AUTO_CLAMPED",
+       "h2": "AUTO_CLAMPED"
+      }
+     ]
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     [
+      "exposed_channel",
+      true,
+      "Echo | fork [\"data|bevel_factor_end|0\"] 2 keys = spec; data.bevel_factor_end driven 1:1 from it; no data keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A050",
+   "kind": "animation",
+   "name": "Echo | fork.001 \u00b7 bevel_factor_end",
+   "item": "I10",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 2,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "object property data|bevel_factor_end|0 keyed on the override, driving the curve data one-to-one (kit/rigs.expose_data_channel, U1-SMOKE-CURVE)",
+   "carrier": "Echo | fork.001",
+   "checks": [
+    [
+     "exposed_channel",
+     "Echo | fork.001",
+     "[\"data|bevel_factor_end|0\"]",
+     "bevel_factor_end",
+     [
+      {
+       "co": [
+        756.0,
+        0.0
+       ],
+       "hl": [
+        752.0,
+        0.0
+       ],
+       "hr": [
+        760.0,
+        0.0
+       ],
+       "ipo": "BEZIER",
+       "h1": "AUTO_CLAMPED",
+       "h2": "AUTO_CLAMPED"
+      },
+      {
+       "co": [
+        768.0,
+        1.0
+       ],
+       "hl": [
+        764.0,
+        1.0
+       ],
+       "hr": [
+        772.0,
+        1.0
+       ],
+       "ipo": "BEZIER",
+       "h1": "AUTO_CLAMPED",
+       "h2": "AUTO_CLAMPED"
+      }
+     ]
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     [
+      "exposed_channel",
+      true,
+      "Echo | fork.001 [\"data|bevel_factor_end|0\"] 2 keys = spec; data.bevel_factor_end driven 1:1 from it; no data keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A051",
+   "kind": "animation",
+   "name": "B006 | next step \u00b7 scale",
+   "item": "I10",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 6,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "sparse keys, local action on the override (3 keyed / 0 static channels; FIX1)",
+   "carrier": "B006 | next step",
+   "checks": [
+    [
+     "fcurve",
+     "B006 | next step",
+     "scale",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "B006 | next step",
+     "scale",
+     1,
+     2
+    ],
+    [
+     "fcurve",
+     "B006 | next step",
+     "scale",
+     2,
+     2
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 3,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "B006 | next step scale[0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "B006 | next step scale[1] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "B006 | next step scale[2] 2 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A052",
+   "kind": "animation",
+   "name": "B007 | Numeral glint \u00b7 Math input 1",
+   "item": "I09",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 2,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "instancer attribute \"glint\" on DW | 1, 2, 3, read by Attribute(Instancer) in the desk-words library (LIB-DESKWORDS)",
+   "carrier": "DW | 1, 2, 3",
+   "checks": [
+    [
+     "fcurve",
+     "DW | 1, 2, 3",
+     "[\"glint\"]",
+     0,
+     2
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "DW | 1, 2, 3 [\"glint\"][0] 2 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A053",
+   "kind": "animation",
+   "name": "B007 | Lamp \u00b7 scale",
+   "item": "I10",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 12,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "sparse keys, local action on the override (3 keyed / 0 static channels; FIX1)",
+   "carrier": "B007 | Lamp",
+   "checks": [
+    [
+     "fcurve",
+     "B007 | Lamp",
+     "scale",
+     0,
+     4
+    ],
+    [
+     "fcurve",
+     "B007 | Lamp",
+     "scale",
+     1,
+     4
+    ],
+    [
+     "fcurve",
+     "B007 | Lamp",
+     "scale",
+     2,
+     4
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 3,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "B007 | Lamp scale[0] 4 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "B007 | Lamp scale[1] 4 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "B007 | Lamp scale[2] 4 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A054",
+   "kind": "animation",
+   "name": "Bulb | opaline amber \u00b7 Glow input 1",
+   "item": "I10",
+   "old_method": [
+    "sparse keys",
+    "shared by 8 objects"
+   ],
+   "old_keys": 4,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "view-layer property \"look|Bulb | opaline amber|Glow|1|0\" keyed on the scene (4 keys), read by an Attribute(View Layer) node in the library material",
+   "carrier": "scene",
+   "checks": [
+    [
+     "scene_fcurve",
+     "look|Bulb | opaline amber|Glow|1|0",
+     4
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     [
+      "scene_fcurve",
+      true,
+      "scene view_layers[\"ViewLayer\"][\"look|Bulb | opaline amber|Glow|1|0 4 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A055",
+   "kind": "animation",
+   "name": "CRT | Bezel chamfer \u00b7 Map Range.001 input 3",
+   "item": "I10",
+   "old_method": [
+    "sparse keys",
+    "shared by 2 objects"
+   ],
+   "old_keys": 4,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "view-layer property \"look|CRT | Bezel chamfer|Map Range.001|3|0\" keyed on the scene (4 keys), read by an Attribute(View Layer) node in the library material",
+   "carrier": "scene",
+   "checks": [
+    [
+     "scene_fcurve",
+     "look|CRT | Bezel chamfer|Map Range.001|3|0",
+     4
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     [
+      "scene_fcurve",
+      true,
+      "scene view_layers[\"ViewLayer\"][\"look|CRT | Bezel chamfer|Map Range 4 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A056",
+   "kind": "animation",
+   "name": "CRT | Case seams \u00b7 Map Range.001 input 3",
+   "item": "I10",
+   "old_method": [
+    "sparse keys",
+    "shared by 14 objects"
+   ],
+   "old_keys": 4,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "view-layer property \"look|CRT | Case seams|Map Range.001|3|0\" keyed on the scene (4 keys), read by an Attribute(View Layer) node in the library material",
+   "carrier": "scene",
+   "checks": [
+    [
+     "scene_fcurve",
+     "look|CRT | Case seams|Map Range.001|3|0",
+     4
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     [
+      "scene_fcurve",
+      true,
+      "scene view_layers[\"ViewLayer\"][\"look|CRT | Case seams|Map Range.00 4 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A057",
+   "kind": "animation",
+   "name": "CRT | Deep teal \u00b7 Map Range.001 input 3",
+   "item": "I10",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 4,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "view-layer property \"look|CRT | Deep teal|Map Range.001|3|0\" keyed on the scene (4 keys), read by an Attribute(View Layer) node in the library material",
+   "carrier": "scene",
+   "checks": [
+    [
+     "scene_fcurve",
+     "look|CRT | Deep teal|Map Range.001|3|0",
+     4
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     [
+      "scene_fcurve",
+      true,
+      "scene view_layers[\"ViewLayer\"][\"look|CRT | Deep teal|Map Range.001 4 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A058",
+   "kind": "animation",
+   "name": "CRT | Ivory ABS \u00b7 Map Range.001 input 3",
+   "item": "I10",
+   "old_method": [
+    "sparse keys",
+    "shared by 4 objects"
+   ],
+   "old_keys": 4,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "view-layer property \"look|CRT | Ivory ABS|Map Range.001|3|0\" keyed on the scene (4 keys), read by an Attribute(View Layer) node in the library material",
+   "carrier": "scene",
+   "checks": [
+    [
+     "scene_fcurve",
+     "look|CRT | Ivory ABS|Map Range.001|3|0",
+     4
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     [
+      "scene_fcurve",
+      true,
+      "scene view_layers[\"ViewLayer\"][\"look|CRT | Ivory ABS|Map Range.001 4 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A059",
+   "kind": "animation",
+   "name": "CRT | Putty \u00b7 Map Range.001 input 3",
+   "item": "I10",
+   "old_method": [
+    "sparse keys",
+    "shared by 20 objects"
+   ],
+   "old_keys": 4,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "view-layer property \"look|CRT | Putty|Map Range.001|3|0\" keyed on the scene (4 keys), read by an Attribute(View Layer) node in the library material",
+   "carrier": "scene",
+   "checks": [
+    [
+     "scene_fcurve",
+     "look|CRT | Putty|Map Range.001|3|0",
+     4
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     [
+      "scene_fcurve",
+      true,
+      "scene view_layers[\"ViewLayer\"][\"look|CRT | Putty|Map Range.001|3|0 4 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A060",
+   "kind": "animation",
+   "name": "B007 | On the back bench \u00b7 location",
+   "item": "I30",
+   "old_method": [
+    "per-frame baked keys (32 consecutive)"
+   ],
+   "old_keys": 96,
+   "old_verdict": "shortcut",
+   "old_fix": "U1-ARC-SIGN",
+   "construction": "sparse keys on instancer empty Instance | B007 | On the back bench (1 keyed / 2 static channels; U1-ARC-SIGN, U1-CLEAN-CHANNELS)",
+   "carrier": "Instance | B007 | On the back bench",
+   "checks": [
+    [
+     "fcurve",
+     "Instance | B007 | On the back bench",
+     "location",
+     2,
+     4
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "Instance | B007 | On the back bench location[2] 4 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A061",
+   "kind": "animation",
+   "name": "B007 | On the back bench \u00b7 scale",
+   "item": "I30",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 15,
+   "old_verdict": "shortcut",
+   "old_fix": "U1-SIGN-KEEP",
+   "construction": "sparse keys on instancer empty Instance | B007 | On the back bench (3 keyed / 0 static channels; U1-ARC-SIGN)",
+   "carrier": "Instance | B007 | On the back bench",
+   "checks": [
+    [
+     "fcurve",
+     "Instance | B007 | On the back bench",
+     "scale",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "Instance | B007 | On the back bench",
+     "scale",
+     1,
+     2
+    ],
+    [
+     "fcurve",
+     "Instance | B007 | On the back bench",
+     "scale",
+     2,
+     2
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 3,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "Instance | B007 | On the back bench scale[0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "Instance | B007 | On the back bench scale[1] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "Instance | B007 | On the back bench scale[2] 2 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A062",
+   "kind": "animation",
+   "name": "Ember \u00b7 Glow input 1",
+   "item": "I10",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 2,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "view-layer property \"look|Ember|Glow|1|0\" keyed on the scene (2 keys), read by an Attribute(View Layer) node in the library material",
+   "carrier": "scene",
+   "checks": [
+    [
+     "scene_fcurve",
+     "look|Ember|Glow|1|0",
+     2
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     [
+      "scene_fcurve",
+      true,
+      "scene view_layers[\"ViewLayer\"][\"look|Ember|Glow|1|0\"] 2 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A063",
+   "kind": "animation",
+   "name": "Ray \u00b7 bevel_factor_start",
+   "item": "I10",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 2,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "object property data|bevel_factor_start|0 keyed on the override, driving the curve data one-to-one (kit/rigs.expose_data_channel, U1-SMOKE-CURVE)",
+   "carrier": "Ray",
+   "checks": [
+    [
+     "exposed_channel",
+     "Ray",
+     "[\"data|bevel_factor_start|0\"]",
+     "bevel_factor_start",
+     [
+      {
+       "co": [
+        1039.0,
+        0.0
+       ],
+       "hl": [
+        1035.0,
+        0.0
+       ],
+       "hr": [
+        1043.0,
+        0.0
+       ],
+       "ipo": "BEZIER",
+       "h1": "AUTO_CLAMPED",
+       "h2": "AUTO_CLAMPED"
+      },
+      {
+       "co": [
+        1051.0,
+        1.0
+       ],
+       "hl": [
+        1047.0,
+        1.0
+       ],
+       "hr": [
+        1055.0,
+        1.0
+       ],
+       "ipo": "BEZIER",
+       "h1": "AUTO_CLAMPED",
+       "h2": "AUTO_CLAMPED"
+      }
+     ]
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     [
+      "exposed_channel",
+      true,
+      "Ray [\"data|bevel_factor_start|0\"] 2 keys = spec; data.bevel_factor_start driven 1:1 from it; no data keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A064",
+   "kind": "animation",
+   "name": "Ray.001 \u00b7 bevel_factor_start",
+   "item": "I10",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 2,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "object property data|bevel_factor_start|0 keyed on the override, driving the curve data one-to-one (kit/rigs.expose_data_channel, U1-SMOKE-CURVE)",
+   "carrier": "Ray.001",
+   "checks": [
+    [
+     "exposed_channel",
+     "Ray.001",
+     "[\"data|bevel_factor_start|0\"]",
+     "bevel_factor_start",
+     [
+      {
+       "co": [
+        1039.0,
+        0.0
+       ],
+       "hl": [
+        1035.0,
+        0.0
+       ],
+       "hr": [
+        1043.0,
+        0.0
+       ],
+       "ipo": "BEZIER",
+       "h1": "AUTO_CLAMPED",
+       "h2": "AUTO_CLAMPED"
+      },
+      {
+       "co": [
+        1051.0,
+        1.0
+       ],
+       "hl": [
+        1047.0,
+        1.0
+       ],
+       "hr": [
+        1055.0,
+        1.0
+       ],
+       "ipo": "BEZIER",
+       "h1": "AUTO_CLAMPED",
+       "h2": "AUTO_CLAMPED"
+      }
+     ]
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     [
+      "exposed_channel",
+      true,
+      "Ray.001 [\"data|bevel_factor_start|0\"] 2 keys = spec; data.bevel_factor_start driven 1:1 from it; no data keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A065",
+   "kind": "animation",
+   "name": "Ray.002 \u00b7 bevel_factor_start",
+   "item": "I10",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 2,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "object property data|bevel_factor_start|0 keyed on the override, driving the curve data one-to-one (kit/rigs.expose_data_channel, U1-SMOKE-CURVE)",
+   "carrier": "Ray.002",
+   "checks": [
+    [
+     "exposed_channel",
+     "Ray.002",
+     "[\"data|bevel_factor_start|0\"]",
+     "bevel_factor_start",
+     [
+      {
+       "co": [
+        1039.0,
+        0.0
+       ],
+       "hl": [
+        1035.0,
+        0.0
+       ],
+       "hr": [
+        1043.0,
+        0.0
+       ],
+       "ipo": "BEZIER",
+       "h1": "AUTO_CLAMPED",
+       "h2": "AUTO_CLAMPED"
+      },
+      {
+       "co": [
+        1051.0,
+        1.0
+       ],
+       "hl": [
+        1047.0,
+        1.0
+       ],
+       "hr": [
+        1055.0,
+        1.0
+       ],
+       "ipo": "BEZIER",
+       "h1": "AUTO_CLAMPED",
+       "h2": "AUTO_CLAMPED"
+      }
+     ]
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     [
+      "exposed_channel",
+      true,
+      "Ray.002 [\"data|bevel_factor_start|0\"] 2 keys = spec; data.bevel_factor_start driven 1:1 from it; no data keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A066",
+   "kind": "animation",
+   "name": "Ray.003 \u00b7 bevel_factor_start",
+   "item": "I10",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 2,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "object property data|bevel_factor_start|0 keyed on the override, driving the curve data one-to-one (kit/rigs.expose_data_channel, U1-SMOKE-CURVE)",
+   "carrier": "Ray.003",
+   "checks": [
+    [
+     "exposed_channel",
+     "Ray.003",
+     "[\"data|bevel_factor_start|0\"]",
+     "bevel_factor_start",
+     [
+      {
+       "co": [
+        1039.0,
+        0.0
+       ],
+       "hl": [
+        1035.0,
+        0.0
+       ],
+       "hr": [
+        1043.0,
+        0.0
+       ],
+       "ipo": "BEZIER",
+       "h1": "AUTO_CLAMPED",
+       "h2": "AUTO_CLAMPED"
+      },
+      {
+       "co": [
+        1051.0,
+        1.0
+       ],
+       "hl": [
+        1047.0,
+        1.0
+       ],
+       "hr": [
+        1055.0,
+        1.0
+       ],
+       "ipo": "BEZIER",
+       "h1": "AUTO_CLAMPED",
+       "h2": "AUTO_CLAMPED"
+      }
+     ]
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     [
+      "exposed_channel",
+      true,
+      "Ray.003 [\"data|bevel_factor_start|0\"] 2 keys = spec; data.bevel_factor_start driven 1:1 from it; no data keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A067",
+   "kind": "animation",
+   "name": "Ray.004 \u00b7 bevel_factor_start",
+   "item": "I10",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 2,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "object property data|bevel_factor_start|0 keyed on the override, driving the curve data one-to-one (kit/rigs.expose_data_channel, U1-SMOKE-CURVE)",
+   "carrier": "Ray.004",
+   "checks": [
+    [
+     "exposed_channel",
+     "Ray.004",
+     "[\"data|bevel_factor_start|0\"]",
+     "bevel_factor_start",
+     [
+      {
+       "co": [
+        1039.0,
+        0.0
+       ],
+       "hl": [
+        1035.0,
+        0.0
+       ],
+       "hr": [
+        1043.0,
+        0.0
+       ],
+       "ipo": "BEZIER",
+       "h1": "AUTO_CLAMPED",
+       "h2": "AUTO_CLAMPED"
+      },
+      {
+       "co": [
+        1051.0,
+        1.0
+       ],
+       "hl": [
+        1047.0,
+        1.0
+       ],
+       "hr": [
+        1055.0,
+        1.0
+       ],
+       "ipo": "BEZIER",
+       "h1": "AUTO_CLAMPED",
+       "h2": "AUTO_CLAMPED"
+      }
+     ]
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     [
+      "exposed_channel",
+      true,
+      "Ray.004 [\"data|bevel_factor_start|0\"] 2 keys = spec; data.bevel_factor_start driven 1:1 from it; no data keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A068",
+   "kind": "animation",
+   "name": "Ray.005 \u00b7 bevel_factor_start",
+   "item": "I10",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 2,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "object property data|bevel_factor_start|0 keyed on the override, driving the curve data one-to-one (kit/rigs.expose_data_channel, U1-SMOKE-CURVE)",
+   "carrier": "Ray.005",
+   "checks": [
+    [
+     "exposed_channel",
+     "Ray.005",
+     "[\"data|bevel_factor_start|0\"]",
+     "bevel_factor_start",
+     [
+      {
+       "co": [
+        1039.0,
+        0.0
+       ],
+       "hl": [
+        1035.0,
+        0.0
+       ],
+       "hr": [
+        1043.0,
+        0.0
+       ],
+       "ipo": "BEZIER",
+       "h1": "AUTO_CLAMPED",
+       "h2": "AUTO_CLAMPED"
+      },
+      {
+       "co": [
+        1051.0,
+        1.0
+       ],
+       "hl": [
+        1047.0,
+        1.0
+       ],
+       "hr": [
+        1055.0,
+        1.0
+       ],
+       "ipo": "BEZIER",
+       "h1": "AUTO_CLAMPED",
+       "h2": "AUTO_CLAMPED"
+      }
+     ]
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     [
+      "exposed_channel",
+      true,
+      "Ray.005 [\"data|bevel_factor_start|0\"] 2 keys = spec; data.bevel_factor_start driven 1:1 from it; no data keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A069",
+   "kind": "animation",
+   "name": "B007 | Google | phosphor \u00b7 Math input 1",
+   "item": "I10",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 2,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "view-layer property \"look|B007 | Google | phosphor|Math|1|0\" keyed on the scene (2 keys), read by an Attribute(View Layer) node in the library material",
+   "carrier": "scene",
+   "checks": [
+    [
+     "scene_fcurve",
+     "look|B007 | Google | phosphor|Math|1|0",
+     2
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     [
+      "scene_fcurve",
+      true,
+      "scene view_layers[\"ViewLayer\"][\"look|B007 | Google | phosphor|Math 2 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A070",
+   "kind": "animation",
+   "name": "B007 | Google | phosphor \u00b7 Math.001 input 1",
+   "item": "I10",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 2,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "view-layer property \"look|B007 | Google | phosphor|Math.001|1|0\" keyed on the scene (2 keys), read by an Attribute(View Layer) node in the library material",
+   "carrier": "scene",
+   "checks": [
+    [
+     "scene_fcurve",
+     "look|B007 | Google | phosphor|Math.001|1|0",
+     2
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     [
+      "scene_fcurve",
+      true,
+      "scene view_layers[\"ViewLayer\"][\"look|B007 | Google | phosphor|Math 2 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A071",
+   "kind": "animation",
+   "name": "Binding | spine \u00b7 scale",
+   "item": "I01",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 12,
+   "old_verdict": "right",
+   "old_fix": "U1-CLEAN-CHANNELS",
+   "construction": "driver inside kit/assets/dictionary.blend from DICT | controls (leaf_1, leaf_2, leaf_3, close); shot keys only the control",
+   "carrier": "DICT | controls",
+   "checks": [
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_1\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_2\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_3\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"close\"]",
+     0,
+     2
+    ],
+    [
+     "driver",
+     "Binding | spine"
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 5,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_1\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_2\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_3\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"close\"][0] 2 keys"
+     ],
+     [
+      "driver",
+      true,
+      "Binding | spine 1 drivers"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A072",
+   "kind": "animation",
+   "name": "B008 | closing hinge \u00b7 rotation_euler",
+   "item": "I01",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 15,
+   "old_verdict": "right",
+   "old_fix": "U1-CLEAN-CHANNELS",
+   "construction": "driver inside kit/assets/dictionary.blend from DICT | controls (leaf_1, leaf_2, leaf_3, close); shot keys only the control",
+   "carrier": "DICT | controls",
+   "checks": [
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_1\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_2\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_3\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"close\"]",
+     0,
+     2
+    ],
+    [
+     "driver",
+     "B008 | closing hinge"
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 5,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_1\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_2\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_3\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"close\"][0] 2 keys"
+     ],
+     [
+      "driver",
+      true,
+      "B008 | closing hinge 1 drivers"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A073",
+   "kind": "animation",
+   "name": "Dictionary | Left signatures \u00b7 shape key value",
+   "item": "I01",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 2,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "driver inside kit/assets/dictionary.blend from DICT | controls (leaf_1, leaf_2, leaf_3, close); shot keys only the control",
+   "carrier": "DICT | controls",
+   "checks": [
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_1\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_2\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_3\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"close\"]",
+     0,
+     2
+    ],
+    [
+     "sk_driver",
+     "Dictionary | Left signatures"
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 5,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_1\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_2\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_3\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"close\"][0] 2 keys"
+     ],
+     [
+      "sk_driver",
+      true,
+      "Dictionary | Left signatures 1 drivers"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A074",
+   "kind": "animation",
+   "name": "Dictionary | Left typeset leaf \u00b7 shape key value",
+   "item": "I01",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 2,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "driver inside kit/assets/dictionary.blend from DICT | controls (leaf_1, leaf_2, leaf_3, close); shot keys only the control",
+   "carrier": "DICT | controls",
+   "checks": [
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_1\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_2\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_3\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"close\"]",
+     0,
+     2
+    ],
+    [
+     "sk_driver",
+     "Dictionary | Left typeset leaf"
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 5,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_1\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_2\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_3\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"close\"][0] 2 keys"
+     ],
+     [
+      "sk_driver",
+      true,
+      "Dictionary | Left typeset leaf 1 drivers"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A075",
+   "kind": "animation",
+   "name": "Dictionary | Right signatures \u00b7 shape key value",
+   "item": "I01",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 2,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "driver inside kit/assets/dictionary.blend from DICT | controls (leaf_1, leaf_2, leaf_3, close); shot keys only the control",
+   "carrier": "DICT | controls",
+   "checks": [
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_1\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_2\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_3\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"close\"]",
+     0,
+     2
+    ],
+    [
+     "sk_driver",
+     "Dictionary | Right signatures"
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 5,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_1\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_2\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_3\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"close\"][0] 2 keys"
+     ],
+     [
+      "sk_driver",
+      true,
+      "Dictionary | Right signatures 1 drivers"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A076",
+   "kind": "animation",
+   "name": "Dictionary | Right typeset leaf \u00b7 shape key value",
+   "item": "I01",
+   "old_method": [
+    "sparse keys"
+   ],
+   "old_keys": 2,
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "driver inside kit/assets/dictionary.blend from DICT | controls (leaf_1, leaf_2, leaf_3, close); shot keys only the control",
+   "carrier": "DICT | controls",
+   "checks": [
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_1\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_2\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"leaf_3\"]",
+     0,
+     2
+    ],
+    [
+     "fcurve",
+     "DICT | controls",
+     "[\"close\"]",
+     0,
+     2
+    ],
+    [
+     "sk_driver",
+     "Dictionary | Right typeset leaf"
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 5,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_1\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_2\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"leaf_3\"][0] 2 keys"
+     ],
+     [
+      "fcurve",
+      true,
+      "DICT | controls [\"close\"][0] 2 keys"
+     ],
+     [
+      "sk_driver",
+      true,
+      "Dictionary | Right typeset leaf 1 drivers"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A077",
+   "kind": "animation",
+   "name": "B008 | Tray \u2022 drop \u00b7 location",
+   "item": "I05",
+   "old_method": [
+    "per-frame baked keys (59 consecutive)"
+   ],
+   "old_keys": 177,
+   "old_verdict": "shortcut",
+   "old_fix": "U1-TRAY-SPARSE",
+   "construction": "sparse keys on instancer empty Instance | B008 | Tray \u2022 drop (1 keyed / 2 static channels; U1-CLEAN-CHANNELS, U1-TRAY-SPARSE)",
+   "carrier": "Instance | B008 | Tray \u2022 drop",
+   "checks": [
+    [
+     "fcurve",
+     "Instance | B008 | Tray \u2022 drop",
+     "location",
+     2,
+     3
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "Instance | B008 | Tray \u2022 drop location[2] 3 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A078",
+   "kind": "animation",
+   "name": "B008 | Tray \u2022 drop \u00b7 rotation_euler",
+   "item": "I05",
+   "old_method": [
+    "per-frame baked keys (59 consecutive)"
+   ],
+   "old_keys": 177,
+   "old_verdict": "shortcut",
+   "old_fix": "U1-TRAY-SPARSE",
+   "construction": "sparse keys on instancer empty Instance | B008 | Tray \u2022 drop (1 keyed / 2 static channels; U1-CLEAN-CHANNELS, U1-TRAY-SPARSE)",
+   "carrier": "Instance | B008 | Tray \u2022 drop",
+   "checks": [
+    [
+     "fcurve",
+     "Instance | B008 | Tray \u2022 drop",
+     "rotation_euler",
+     1,
+     2
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "Instance | B008 | Tray \u2022 drop rotation_euler[1] 2 keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A079",
+   "kind": "animation",
+   "name": "Camera | Wide \u2192 Tray \u00b7 location",
+   "item": "I02",
+   "old_method": [
+    "per-frame baked keys (58 consecutive)"
+   ],
+   "old_keys": 174,
+   "old_verdict": "shortcut",
+   "old_fix": "U1-CAM-RIG",
+   "construction": "camera rig (U1-CAM-RIG): one eased \"dolly\" value on Camera rig | controller, rails + Track To; no camera keys",
+   "carrier": "Camera rig | controller",
+   "checks": [
+    [
+     "fcurve",
+     "Camera rig | controller",
+     "[\"dolly\"]",
+     0,
+     9
+    ],
+    [
+     "constraint",
+     "Camera | Wide \u2192 Tray",
+     "TRACK_TO"
+    ],
+    [
+     "no_fcurve",
+     "Camera | Wide \u2192 Tray",
+     "location"
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 3,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "Camera rig | controller [\"dolly\"][0] 9 keys"
+     ],
+     [
+      "constraint",
+      true,
+      "Camera | Wide \u2192 Tray constraints ['FOLLOW_PATH', 'TRACK_TO']"
+     ],
+     [
+      "no_fcurve",
+      true,
+      "Camera | Wide \u2192 Tray has no location keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A080",
+   "kind": "animation",
+   "name": "Camera | Wide \u2192 Tray \u00b7 rotation_euler",
+   "item": "I02",
+   "old_method": [
+    "per-frame baked keys (58 consecutive)"
+   ],
+   "old_keys": 174,
+   "old_verdict": "shortcut",
+   "old_fix": "U1-CAM-RIG",
+   "construction": "camera rig (U1-CAM-RIG): one eased \"dolly\" value on Camera rig | controller, rails + Track To; no camera keys",
+   "carrier": "Camera rig | controller",
+   "checks": [
+    [
+     "fcurve",
+     "Camera rig | controller",
+     "[\"dolly\"]",
+     0,
+     9
+    ],
+    [
+     "constraint",
+     "Camera | Wide \u2192 Tray",
+     "TRACK_TO"
+    ],
+    [
+     "no_fcurve",
+     "Camera | Wide \u2192 Tray",
+     "rotation_euler"
+    ]
+   ],
+   "status": "mapped",
+   "gen": {
+    "checked": 3,
+    "failed": 0,
+    "evidence": [
+     [
+      "fcurve",
+      true,
+      "Camera rig | controller [\"dolly\"][0] 9 keys"
+     ],
+     [
+      "constraint",
+      true,
+      "Camera | Wide \u2192 Tray constraints ['FOLLOW_PATH', 'TRACK_TO']"
+     ],
+     [
+      "no_fcurve",
+      true,
+      "Camera | Wide \u2192 Tray has no rotation_euler keys"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "S01",
+   "kind": "scene",
+   "name": "Render engine Cycles CPU, 3 samples, 0 bounces, 5 transparent, persistent data",
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "render.json L0 + kit/render_preset (Cycles CPU, 3 samples, 0 bounces, 5 transparent, persistent)",
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": "matches FIX1 Cycles settings"
+   }
+  },
+  {
+   "id": "S02",
+   "kind": "scene",
+   "name": "Pixel filter: Cycles filter_width 1.5 (default Blackman-Harris)",
+   "old_verdict": "right",
+   "old_fix": "KIT-FILTER",
+   "construction": "kit/render_preset: cycles.filter_width 1.5 Blackman-Harris (KIT-FILTER)",
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": "filter 1.5"
+   }
+  },
+  {
+   "id": "S03",
+   "kind": "scene",
+   "name": "Output 1280x720 30 fps, Standard view transform",
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "render.json L0: 1280x720, 30 fps, Standard",
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": "[1280, 720, 100] 30 fps Standard"
+   }
+  },
+  {
+   "id": "S04",
+   "kind": "scene",
+   "name": "World plain black, background is lit room geometry",
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "render.json world \"Atelier\" plain black (L0)",
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": "world Atelier [0.0, 0.0, 0.0]"
+   }
+  },
+  {
+   "id": "S05",
+   "kind": "scene",
+   "name": "load_post handler _on_blendfile_load_post",
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "factory startup build; only Blender-bundled handlers expected",
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": {
+     "frame_change_pre": [],
+     "frame_change_post": [],
+     "render_pre": [],
+     "render_post": [],
+     "load_post": [
+      "_on_blendfile_load_post"
+     ]
+    }
+   }
+  },
+  {
+   "id": "S06",
+   "kind": "scene",
+   "name": "Embedded texts: 4 font licences + START HERE readme",
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "not in GEN: font licences ship as OFL files in kit/fonts; no embedded texts expected",
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": "0 texts"
+   }
+  },
+  {
+   "id": "S07",
+   "kind": "scene",
+   "name": "Fonts packed in file (merged Fraunces)",
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "fonts live in kit/fonts, referenced relatively by kit/assets/desk_words.blend (fonts repath 00:47)",
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     "Bfont Regular <builtin>",
+     "Fraunces Bold.001 //../fonts/Fraunces_700Bold-merged.ttf",
+     "Lora Bold //../fonts/Lora_700Bold.ttf",
+     "Oswald Bold //../fonts/Oswald_700Bold.ttf",
+     "Bfont Regular <builtin>",
+     "Bfont Regular <builtin>",
+     "DM Mono Regular //../../unit1-ravi-v5/fonts/DMMono_400Regular.ttf",
+     "Bfont Regular <builtin>",
+     "Oswald Bold //../unit3-ravi-v2/work/project/unit-01/fonts/Oswald_700Bold.ttf"
+    ]
+   }
+  },
+  {
+   "id": "S08",
+   "kind": "scene",
+   "name": "Set materials (Body diffuse + Bounce emission) local in this file",
+   "old_verdict": "shortcut",
+   "old_fix": "RD-SET-U1",
+   "construction": "set materials come from linked kit/workshop_set.blend; CRT values via Attribute(View Layer)",
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": "55 materials linked from workshop_set.blend; local: []"
+   }
+  },
+  {
+   "id": "S09",
+   "kind": "scene",
+   "name": "Beat-prop materials local (card, ink, stroke, junction)",
+   "old_verdict": "right",
+   "old_fix": "",
+   "construction": "beat-prop materials come from linked unit1-build/assets/u1_props.blend",
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": "18 materials linked from u1_props.blend; local: []"
+   }
+  },
+  {
+   "id": "S10",
+   "kind": "scene",
+   "name": "Audio: 10 packed VSE strips (music + 9 takes)",
+   "old_verdict": "right",
+   "old_fix": "RD-AUDIO",
+   "construction": "sound.json L7 via kit/audio: 1 score + 9 takes from source WAVs (sample-identical, U1-AUDIO-KIT)",
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": "10 strips, packed 0"
+   }
+  },
+  {
+   "id": "S11",
+   "kind": "scene",
+   "name": "30 keyed channels that never change value",
+   "old_verdict": "shortcut",
+   "old_fix": "U1-CLEAN-CHANNELS",
+   "construction": "flat channels removed; static values in spec anim.static (U1-CLEAN-CHANNELS)",
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": "no flat channels"
+   }
+  },
+  {
+   "id": "S12",
+   "kind": "scene",
+   "name": "Current render route: changed boxes of f81-1121 from FIX1 composited over locked frames (crop2.py)",
+   "old_verdict": "right",
+   "old_fix": "U1-CROP2-RSE",
+   "construction": "render route: changed-stretch render with kit/eval_state frame signatures (U1-CROP2-RSE, EVAL-STATE-ATTRS, RSE-SCENE-PROPS); not a scene property",
+   "status": "mapped"
+  },
+  {
+   "id": "F23",
+   "kind": "scene",
+   "name": "Desk-letter holes (#1, #3): FA-J23 merged Fraunces",
+   "old_verdict": "right",
+   "old_fix": "U1-LETTER-PROOF",
+   "construction": "desk words from kit/assets/desk_words.blend (merged Fraunces); letter proof frame still owed (U1-LETTER-PROOF)",
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     "Bfont Regular <builtin>",
+     "Fraunces Bold.001 //../fonts/Fraunces_700Bold-merged.ttf",
+     "Lora Bold //../fonts/Lora_700Bold.ttf",
+     "Oswald Bold //../fonts/Oswald_700Bold.ttf",
+     "Bfont Regular <builtin>",
+     "Bfont Regular <builtin>",
+     "DM Mono Regular //../../unit1-ravi-v5/fonts/DMMono_400Regular.ttf",
+     "Bfont Regular <builtin>",
+     "Oswald Bold //../unit3-ravi-v2/work/project/unit-01/fonts/Oswald_700Bold.ttf"
+    ]
+   }
+  },
+  {
+   "id": "F27",
+   "kind": "scene",
+   "name": "ENGLISH wedge (#2) + NUMBERS: FA-J27 offset -> bevel_depth",
+   "old_verdict": "right",
+   "old_fix": "U1-LETTER-PROOF",
+   "construction": "desk words from kit/assets/desk_words.blend (ENGLISH/NUMBERS bevel_depth); proof owed (U1-LETTER-PROOF)",
+   "status": "mapped",
+   "gen": {
+    "checked": 1,
+    "failed": 0,
+    "evidence": [
+     "Bfont Regular <builtin>",
+     "Fraunces Bold.001 //../fonts/Fraunces_700Bold-merged.ttf",
+     "Lora Bold //../fonts/Lora_700Bold.ttf",
+     "Oswald Bold //../fonts/Oswald_700Bold.ttf",
+     "Bfont Regular <builtin>",
+     "Bfont Regular <builtin>",
+     "DM Mono Regular //../../unit1-ravi-v5/fonts/DMMono_400Regular.ttf",
+     "Bfont Regular <builtin>",
+     "Oswald Bold //../unit3-ravi-v2/work/project/unit-01/fonts/Oswald_700Bold.ttf"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "before": "/home/hatch/workspace/projects/section-zero-blender/kit/assets/backup/workshop_set.pre-expose-20261225.blend",
+ "after": "/home/hatch/workspace/projects/section-zero-blender/kit/workshop_set.blend",
+ "checks": [
+  [
+   "same evaluated instances (object, world matrix, materials)",
+   true,
+   "659 before, 659 after, 0 differ; first []"
+  ],
+  [
+   "AFTER renders like BEFORE (kit look_match)",
+   true,
+   "mean 0.000 p99 0 big 0.0000% max 0"
+  ],
+  [
+   "exposed view-layer props are live (CRT changes when set)",
+   true,
+   "11 props set, 3.150% pixels changed"
+  ],
+  [
+   "dictionary collection no longer in the set",
+   true,
+   ""
+  ],
+  [
+   "Workshop environment has no sign / tray / dictionary objects",
+   true,
+   "[]"
+  ],
+  [
+   "mover collections: instance offset = root rest location",
+   true,
+   "{'sign': (0.0, 4.21999979019165, 0.5519999861717224), 'tray': (0.10000000149011612, -0.5799999833106995, 0.0010000000474974513)}"
+  ],
+  [
+   "mover collections hold exactly their members",
+   true,
+   ""
+  ]
+ ],
+ "render": {
+  "mean": 0.0,
+  "p99": 0.0,
+  "big_pct": 0.0,
+  "ok": true,
+  "max_abs": 0
+ },
+ "positive_control_pct": 3.1504991319444446,
+ "env_objects": 625
+}

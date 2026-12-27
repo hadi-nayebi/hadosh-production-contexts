@@ -1,0 +1,35 @@
+{
+ "job": "U1-GEN-EVALDUMP compare reference proof",
+ "result": "PASS",
+ "rows": [
+  {
+   "case": "REFERENCE fix1 vs fix1: 0 differences",
+   "ok": true,
+   "mapped": {},
+   "unmapped": 0,
+   "fails": [],
+   "compared": {
+    "keys_gen": 828,
+    "keys_ref": 828,
+    "compared": 790,
+    "object_frames": 972806
+   }
+  },
+  {
+   "case": "KNOWN-BAD fix1 as GEN (sign shrinks at 1123, old dashes) FAILs",
+   "ok": true,
+   "required": [
+    {
+     "fix": "U1-ARC-SIGN",
+     "ok": false,
+     "check": "GEN sign lettering rendered and held at its f1122 pose on f1123-1356"
+    },
+    {
+     "fix": "U1-CARD-DASH",
+     "ok": false,
+     "check": "12 old dash objects not rendered in GEN (12 are); both ink strokes render (0/2)"
+    }
+   ]
+  }
+ ]
+}

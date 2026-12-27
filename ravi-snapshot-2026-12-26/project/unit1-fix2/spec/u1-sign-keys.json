@@ -1,0 +1,588 @@
+{
+ "object": "B007 | On the back bench",
+ "rule": "LANGUAGE MODELS sign never disappears (Hadi Dec 22); f1136 shrink key removed; holds scale 1 from f999 to the end of Unit 1 and into Unit 2",
+ "channels": [
+  {
+   "path": "location",
+   "index": 0,
+   "keys": [
+    {
+     "frame": 985.0,
+     "value": 0.0,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 986.0,
+     "value": 0.0,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 987.0,
+     "value": 0.0,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 988.0,
+     "value": 0.0,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 989.0,
+     "value": 0.0,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 990.0,
+     "value": 0.0,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 991.0,
+     "value": 0.0,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 992.0,
+     "value": 0.0,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 993.0,
+     "value": 0.0,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 994.0,
+     "value": 0.0,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 995.0,
+     "value": 0.0,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 996.0,
+     "value": 0.0,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 997.0,
+     "value": 0.0,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 998.0,
+     "value": 0.0,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 999.0,
+     "value": 0.0,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1000.0,
+     "value": 0.0,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1001.0,
+     "value": 0.0,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1002.0,
+     "value": 0.0,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1003.0,
+     "value": 0.0,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1004.0,
+     "value": 0.0,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1005.0,
+     "value": 0.0,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1006.0,
+     "value": 0.0,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1007.0,
+     "value": 0.0,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1008.0,
+     "value": 0.0,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1009.0,
+     "value": 0.0,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1010.0,
+     "value": 0.0,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1011.0,
+     "value": 0.0,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1012.0,
+     "value": 0.0,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1013.0,
+     "value": 0.0,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1014.0,
+     "value": 0.0,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1015.0,
+     "value": 0.0,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1016.0,
+     "value": 0.0,
+     "ipo": "LINEAR"
+    }
+   ],
+   "extend": "CONSTANT"
+  },
+  {
+   "path": "location",
+   "index": 1,
+   "keys": [
+    {
+     "frame": 985.0,
+     "value": 4.21999979019165,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 986.0,
+     "value": 4.21999979019165,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 987.0,
+     "value": 4.21999979019165,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 988.0,
+     "value": 4.21999979019165,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 989.0,
+     "value": 4.21999979019165,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 990.0,
+     "value": 4.21999979019165,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 991.0,
+     "value": 4.21999979019165,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 992.0,
+     "value": 4.21999979019165,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 993.0,
+     "value": 4.21999979019165,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 994.0,
+     "value": 4.21999979019165,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 995.0,
+     "value": 4.21999979019165,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 996.0,
+     "value": 4.21999979019165,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 997.0,
+     "value": 4.21999979019165,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 998.0,
+     "value": 4.21999979019165,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 999.0,
+     "value": 4.21999979019165,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1000.0,
+     "value": 4.21999979019165,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1001.0,
+     "value": 4.21999979019165,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1002.0,
+     "value": 4.21999979019165,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1003.0,
+     "value": 4.21999979019165,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1004.0,
+     "value": 4.21999979019165,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1005.0,
+     "value": 4.21999979019165,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1006.0,
+     "value": 4.21999979019165,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1007.0,
+     "value": 4.21999979019165,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1008.0,
+     "value": 4.21999979019165,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1009.0,
+     "value": 4.21999979019165,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1010.0,
+     "value": 4.21999979019165,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1011.0,
+     "value": 4.21999979019165,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1012.0,
+     "value": 4.21999979019165,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1013.0,
+     "value": 4.21999979019165,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1014.0,
+     "value": 4.21999979019165,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1015.0,
+     "value": 4.21999979019165,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1016.0,
+     "value": 4.21999979019165,
+     "ipo": "LINEAR"
+    }
+   ],
+   "extend": "CONSTANT"
+  },
+  {
+   "path": "location",
+   "index": 2,
+   "keys": [
+    {
+     "frame": 985.0,
+     "value": 0.5519999861717224,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 986.0,
+     "value": 0.6082358360290527,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 987.0,
+     "value": 0.6588480472564697,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 988.0,
+     "value": 0.7038367390632629,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 989.0,
+     "value": 0.7432017922401428,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 990.0,
+     "value": 0.7769433259963989,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 991.0,
+     "value": 0.8050612211227417,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 992.0,
+     "value": 0.8275555372238159,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 993.0,
+     "value": 0.8444262742996216,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 994.0,
+     "value": 0.8556734323501587,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 995.0,
+     "value": 0.8612970113754272,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 996.0,
+     "value": 0.8612970113754272,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 997.0,
+     "value": 0.8556734323501587,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 998.0,
+     "value": 0.8444262742996216,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 999.0,
+     "value": 0.8275555372238159,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1000.0,
+     "value": 0.8050612211227417,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1001.0,
+     "value": 0.7769433259963989,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1002.0,
+     "value": 0.7432017922401428,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1003.0,
+     "value": 0.7038367390632629,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1004.0,
+     "value": 0.6588480472564697,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1005.0,
+     "value": 0.6082358360290527,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1006.0,
+     "value": 0.5519999861717224,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1007.0,
+     "value": 0.609499990940094,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1008.0,
+     "value": 0.6439999938011169,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1009.0,
+     "value": 0.6554999947547913,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1010.0,
+     "value": 0.6439999938011169,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1011.0,
+     "value": 0.609499990940094,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1012.0,
+     "value": 0.5519999861717224,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1013.0,
+     "value": 0.5864999890327454,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1014.0,
+     "value": 0.5979999899864197,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1015.0,
+     "value": 0.5864999890327454,
+     "ipo": "LINEAR"
+    },
+    {
+     "frame": 1016.0,
+     "value": 0.5519999861717224,
+     "ipo": "LINEAR"
+    }
+   ],
+   "extend": "CONSTANT"
+  },
+  {
+   "path": "scale",
+   "index": 0,
+   "keys": [
+    {
+     "frame": 985.0,
+     "value": 9.999999747378752e-05,
+     "ipo": "BEZIER"
+    },
+    {
+     "frame": 999.0,
+     "value": 1.0,
+     "ipo": "BEZIER"
+    },
+    {
+     "frame": 1006.0,
+     "value": 1.0,
+     "ipo": "BEZIER"
+    },
+    {
+     "frame": 1123.0,
+     "value": 1.0,
+     "ipo": "BEZIER"
+    }
+   ],
+   "extend": "CONSTANT"
+  },
+  {
+   "path": "scale",
+   "index": 1,
+   "keys": [
+    {
+     "frame": 985.0,
+     "value": 9.999999747378752e-05,
+     "ipo": "BEZIER"
+    },
+    {
+     "frame": 999.0,
+     "value": 1.0,
+     "ipo": "BEZIER"
+    },
+    {
+     "frame": 1006.0,
+     "value": 1.0,
+     "ipo": "BEZIER"
+    },
+    {
+     "frame": 1123.0,
+     "value": 1.0,
+     "ipo": "BEZIER"
+    }
+   ],
+   "extend": "CONSTANT"
+  },
+  {
+   "path": "scale",
+   "index": 2,
+   "keys": [
+    {
+     "frame": 985.0,
+     "value": 9.999999747378752e-05,
+     "ipo": "BEZIER"
+    },
+    {
+     "frame": 999.0,
+     "value": 1.0,
+     "ipo": "BEZIER"
+    },
+    {
+     "frame": 1006.0,
+     "value": 1.0,
+     "ipo": "BEZIER"
+    },
+    {
+     "frame": 1123.0,
+     "value": 1.0,
+     "ipo": "BEZIER"
+    }
+   ],
+   "extend": "CONSTANT"
+  }
+ ]
+}

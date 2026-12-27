@@ -1,0 +1,16 @@
+QUEUED 2026-12-24 16:03:23 EST cmd: /home/hatch/workspace/tools/blender-4.3.2/blender -b unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v5.blend -t 2 --python-exit-code 1 --python origin-grid/stability/atomic/c1_u3_true_map_xy.py -- --out unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v6-C1.blend
+SLOT ACQUIRED 2026-12-24 16:03:23 EST
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit3-ravi-v3/work/project/opening/Picture-03-Ravi-v5.blend"
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/origin-grid/stability/atomic/c1_u3_true_map_xy.py", line 198, in <module>
+    main()
+  File "/home/hatch/workspace/projects/section-zero-blender/origin-grid/stability/atomic/c1_u3_true_map_xy.py", line 185, in main
+    assert abs(O['Vector | ' + k].rotation_euler.z - atan2(NEW[k][1], NEW[k][0])) < 1e-5, ('angle', k)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('angle', 'speedboat')
+
+Error: script failed, file: 'origin-grid/stability/atomic/c1_u3_true_map_xy.py', exiting.
+
+Blender quit
+STEP END rc=1 2026-12-24 16:03:27 EST

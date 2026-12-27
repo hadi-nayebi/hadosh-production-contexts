@@ -1,0 +1,70 @@
+{
+ "job": "U1-DICT-LIB",
+ "check": "shot CONSTANT hide_render keys (u1-hide-render.json) vs leaf_n spans, frames 1-1356, Blender CONSTANT step rule",
+ "result": "PASS",
+ "leaves": {
+  "B002 | turning leaf 1": {
+   "span": [
+    211.0,
+    232.0
+   ],
+   "keys": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     212.0,
+     0.0
+    ],
+    [
+     232.0,
+     1.0
+    ]
+   ],
+   "bad_frames": 0
+  },
+  "B002 | turning leaf 2": {
+   "span": [
+    219.0,
+    241.0
+   ],
+   "keys": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     220.0,
+     0.0
+    ],
+    [
+     241.0,
+     1.0
+    ]
+   ],
+   "bad_frames": 0
+  },
+  "B002 | turning leaf 3": {
+   "span": [
+    228.0,
+    249.0
+   ],
+   "keys": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     229.0,
+     0.0
+    ],
+    [
+     249.0,
+     1.0
+    ]
+   ],
+   "bad_frames": 0
+  }
+ }
+}

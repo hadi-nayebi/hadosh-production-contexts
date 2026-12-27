@@ -1,0 +1,215 @@
+{
+ "fonts": {
+  "Fraunces Bold.001": {
+   "old": {
+    "path": "/home/hatch/workspace/projects/section-zero-blender/kit/fonts/Fraunces_700Bold-merged.ttf",
+    "resolves": true,
+    "packed": true
+   },
+   "new": "//../fonts/Fraunces_700Bold-merged.ttf",
+   "sha256": "485b0a93edcaab549215cd4c7e4db033ad31979e3e350ebf54893ea8a4a15062"
+  },
+  "Lora Bold": {
+   "old": {
+    "path": "//../../unit1-ravi-v5/fonts/Lora_700Bold.ttf",
+    "resolves": false,
+    "packed": true
+   },
+   "new": "//../fonts/Lora_700Bold.ttf",
+   "sha256": "7d74015e950c2fb66519c7295b8155621d22200ae2ca2a4c6b43ce3c490cac87"
+  },
+  "Oswald Bold": {
+   "old": {
+    "path": "//../../unit1-ravi-v5/fonts/Oswald_700Bold.ttf",
+    "resolves": false,
+    "packed": true
+   },
+   "new": "//../fonts/Oswald_700Bold.ttf",
+   "sha256": "21843a0ccca2e97030da1330961646510ed6e9b8bb39620974c1195b9803034a"
+  }
+ },
+ "objects": {
+  "B001 | Numbers | brass lip": {
+   "font": "Oswald Bold",
+   "before": [
+    9009,
+    7992,
+    "4564ad7cadede18b"
+   ],
+   "after": [
+    9009,
+    7992,
+    "4564ad7cadede18b"
+   ],
+   "fix1": [
+    9009,
+    7992,
+    "4564ad7cadede18b"
+   ]
+  },
+  "B001 | Numbers | enamel": {
+   "font": "Oswald Bold",
+   "before": [
+    10010,
+    8993,
+    "6c8ed6dc676dc875"
+   ],
+   "after": [
+    10010,
+    8993,
+    "6c8ed6dc676dc875"
+   ],
+   "fix1": [
+    10010,
+    8993,
+    "6c8ed6dc676dc875"
+   ]
+  },
+  "B001 | Numbers | sides": {
+   "font": "Oswald Bold",
+   "before": [
+    10010,
+    8993,
+    "9a7408fda3d8a335"
+   ],
+   "after": [
+    10010,
+    8993,
+    "9a7408fda3d8a335"
+   ],
+   "fix1": [
+    10010,
+    8993,
+    "9a7408fda3d8a335"
+   ]
+  },
+  "B001 | Words | enamel": {
+   "font": "Fraunces Bold.001",
+   "before": [
+    16790,
+    15103,
+    "adbb94ed4fe3ea3e"
+   ],
+   "after": [
+    16790,
+    15103,
+    "adbb94ed4fe3ea3e"
+   ],
+   "fix1": [
+    16790,
+    15103,
+    "adbb94ed4fe3ea3e"
+   ]
+  },
+  "B001 | Words | sides": {
+   "font": "Fraunces Bold.001",
+   "before": [
+    16790,
+    15103,
+    "0404c6e83fe834cb"
+   ],
+   "after": [
+    16790,
+    15103,
+    "0404c6e83fe834cb"
+   ],
+   "fix1": [
+    16790,
+    15103,
+    "0404c6e83fe834cb"
+   ]
+  },
+  "B002 | English | brass lip": {
+   "font": "Lora Bold",
+   "before": [
+    19080,
+    16932,
+    "aa0df399ce086079"
+   ],
+   "after": [
+    19080,
+    16932,
+    "aa0df399ce086079"
+   ],
+   "fix1": [
+    19080,
+    16932,
+    "aa0df399ce086079"
+   ]
+  },
+  "B002 | English | enamel": {
+   "font": "Lora Bold",
+   "before": [
+    21200,
+    19052,
+    "68fb803f089c2a62"
+   ],
+   "after": [
+    21200,
+    19052,
+    "68fb803f089c2a62"
+   ],
+   "fix1": [
+    21200,
+    19052,
+    "68fb803f089c2a62"
+   ]
+  },
+  "B002 | English | sides": {
+   "font": "Lora Bold",
+   "before": [
+    21200,
+    19052,
+    "9e12e2cb4dc81708"
+   ],
+   "after": [
+    21200,
+    19052,
+    "9e12e2cb4dc81708"
+   ],
+   "fix1": [
+    21200,
+    19052,
+    "9e12e2cb4dc81708"
+   ]
+  },
+  "B003 | First numbers | enamel": {
+   "font": "Fraunces Bold.001",
+   "before": [
+    14680,
+    13180,
+    "aaee69141bad71c6"
+   ],
+   "after": [
+    14680,
+    13180,
+    "aaee69141bad71c6"
+   ],
+   "fix1": [
+    14680,
+    13180,
+    "aaee69141bad71c6"
+   ]
+  },
+  "B003 | First numbers | sides": {
+   "font": "Fraunces Bold.001",
+   "before": [
+    14680,
+    13180,
+    "eb9dfff365bfd9cc"
+   ],
+   "after": [
+    14680,
+    13180,
+    "eb9dfff365bfd9cc"
+   ],
+   "fix1": [
+    14680,
+    13180,
+    "eb9dfff365bfd9cc"
+   ]
+  }
+ },
+ "unresolved": [],
+ "geo_mismatch_vs_fix1": []
+}

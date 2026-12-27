@@ -1,0 +1,132 @@
+{
+ "job": "U1-RENDER-PREP C",
+ "final": true,
+ "started": "2026-12-25 09:30:12 UTC",
+ "join_identity": {
+  "method": "framemd5 per decoded frame",
+  "unit1_frames": 1356,
+  "unit2_frames": 2748,
+  "mismatches": 0
+ },
+ "tail_fade": {
+  "method": "raised-cosine fade on music stem film-bed only; voice film-voice added back untouched",
+  "fade_start_sample": 6467184,
+  "fade_start_s": 134.733,
+  "fade_len_s": 2.067,
+  "samples_total": 6566400,
+  "music_last_sample": 0.0,
+  "voice_residual_max": 2.9802322387695312e-08,
+  "rms_music_tail_before": 0.006823,
+  "rms_music_tail_after": 0.004378,
+  "rms_voice_tail": 0.092042,
+  "broken_cases": {
+   "voice faded (old whole-mix shortcut)": "caught: voice stem not sample-identical",
+   "fade starts 0.5 s early": "caught: music changed before the fade start",
+   "music final sample not zero": "caught: music does not reach zero at the final sample",
+   "voice ducked in faded tail": "caught: voice altered in the faded tail"
+  }
+ },
+ "join_step": {
+  "u1_last_to_u2_first": {
+   "mean_abs": 12.721,
+   "signed_rgb": [
+    1.655,
+    1.003,
+    1.022
+   ],
+   "luma_signed": 1.143,
+   "px_over_16": 213689
+  },
+  "u1_inside": {
+   "mean_abs": 12.74,
+   "signed_rgb": [
+    1.015,
+    0.758,
+    0.748
+   ],
+   "luma_signed": 0.812,
+   "px_over_16": 216322
+  },
+  "u2_inside": {
+   "mean_abs": 11.958,
+   "signed_rgb": [
+    1.252,
+    1.074,
+    1.373
+   ],
+   "luma_signed": 1.134,
+   "px_over_16": 208234
+  },
+  "frames": {
+   "u1_last": 1356,
+   "u2_first": 1,
+   "joined_index": 1356
+  }
+ },
+ "loudness": {
+  "method": "ffmpeg ebur128 (EBU R128, BS.1770-4), atrim sample-accurate spans",
+  "target_lufs": -14.5,
+  "target_tol": 0.5,
+  "true_peak_max": -1.0,
+  "unit1_file": {
+   "lufs": -14.5,
+   "lra": 4.6,
+   "true_peak": -2.1,
+   "short_term_max": -12.7
+  },
+  "joined_u1": {
+   "lufs": -14.5,
+   "lra": 4.6,
+   "true_peak": -2.1,
+   "short_term_max": -12.7
+  },
+  "joined_u2": {
+   "lufs": -14.6,
+   "lra": 3.2,
+   "true_peak": -1.9,
+   "short_term_max": -13.1
+  },
+  "joined_window": {
+   "lufs": -14.7,
+   "lra": 3.1,
+   "true_peak": -2.0,
+   "short_term_max": -14.0
+  },
+  "short_term_at_join": {
+   "u1_last_3s": -17.5,
+   "u2_first_3s": -15.3
+  },
+  "ref_u1": {
+   "lufs": -14.5,
+   "lra": 4.6,
+   "true_peak": -2.0,
+   "short_term_max": -12.7
+  },
+  "ref_u2": {
+   "lufs": -14.6,
+   "lra": 3.2,
+   "true_peak": -1.9,
+   "short_term_max": -13.1
+  },
+  "join_step": {
+   "delivered_lu": -0.1,
+   "shipped_cut16_lu": -0.1,
+   "limit_lu": 1.0,
+   "verdict": "PASS",
+   "shipped_verdict": "PASS"
+  },
+  "flags": []
+ },
+ "unit1": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/out/Unit-01-GEN.mp4",
+ "unit1_frames": 1356,
+ "unit1_video_s": 45.2,
+ "unit1_audio_s": 45.2,
+ "joined": "/home/hatch/workspace/projects/section-zero-blender/unit1-final/out/Units-01-02-GEN.mp4",
+ "joined_frames": 4104,
+ "unit2_frames": 2748,
+ "joined_video_s": 136.8,
+ "joined_audio_s": 136.8,
+ "film_mix_vs_kit_max": 0.0,
+ "unit2_source": "/home/hatch/workspace/projects/section-zero-blender/cut16-build/out/Unit-02-FINAL-video.mp4",
+ "finished": "2026-12-25 09:35:53 UTC"
+}

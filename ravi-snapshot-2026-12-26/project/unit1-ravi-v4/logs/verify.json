@@ -1,0 +1,380 @@
+{
+ "cases": [
+  {
+   "id": "A1",
+   "label": "WORDS rises out of the book",
+   "old_frame": 74,
+   "new_frame": 74,
+   "changed_box": [
+    409,
+    348,
+    487,
+    379
+   ],
+   "changed_pct": 0.052,
+   "faint_box": [
+    0,
+    0,
+    1275,
+    612
+   ],
+   "faint_pct": 0.346,
+   "change_inside_allowed_region": true,
+   "verify_s": 1.32,
+   "still": "stills/pairs/A1-0074.png"
+  },
+  {
+   "id": "A1",
+   "label": "WORDS mid-flight",
+   "old_frame": 79,
+   "new_frame": 79,
+   "changed_box": [
+    323,
+    337,
+    572,
+    567
+   ],
+   "changed_pct": 0.825,
+   "faint_box": [
+    0,
+    0,
+    1275,
+    612
+   ],
+   "faint_pct": 1.167,
+   "change_inside_allowed_region": true,
+   "verify_s": 1.31,
+   "still": "stills/pairs/A1-0079.png"
+  },
+  {
+   "id": "A2",
+   "label": "NUMBERS pops out of the CRT",
+   "old_frame": 97,
+   "new_frame": 97,
+   "changed_box": [
+    905,
+    308,
+    1046,
+    403
+   ],
+   "changed_pct": 0.263,
+   "faint_box": [
+    0,
+    0,
+    1275,
+    612
+   ],
+   "faint_pct": 0.975,
+   "change_inside_allowed_region": true,
+   "verify_s": 1.25,
+   "still": "stills/pairs/A2-0097.png"
+  },
+  {
+   "id": "A2",
+   "label": "NUMBERS mid-flight",
+   "old_frame": 100,
+   "new_frame": 100,
+   "changed_box": [
+    787,
+    288,
+    1025,
+    402
+   ],
+   "changed_pct": 0.608,
+   "faint_box": [
+    0,
+    0,
+    1275,
+    612
+   ],
+   "faint_pct": 1.265,
+   "change_inside_allowed_region": true,
+   "verify_s": 1.24,
+   "still": "stills/pairs/A2-0100.png"
+  },
+  {
+   "id": "A3",
+   "label": "ENGLISH rises out of the book (page turning)",
+   "old_frame": 239,
+   "new_frame": 239,
+   "changed_box": [
+    475,
+    353,
+    505,
+    357
+   ],
+   "changed_pct": 0.009,
+   "faint_box": [
+    0,
+    0,
+    1275,
+    612
+   ],
+   "faint_pct": 0.346,
+   "change_inside_allowed_region": true,
+   "verify_s": 1.27,
+   "still": "stills/pairs/A3-0239.png"
+  },
+  {
+   "id": "A3",
+   "label": "ENGLISH mid-flight",
+   "old_frame": 246,
+   "new_frame": 246,
+   "changed_box": [
+    464,
+    341,
+    741,
+    428
+   ],
+   "changed_pct": 0.851,
+   "faint_box": [
+    0,
+    0,
+    1275,
+    612
+   ],
+   "faint_pct": 1.298,
+   "change_inside_allowed_region": true,
+   "verify_s": 1.25,
+   "still": "stills/pairs/A3-0246.png"
+  },
+  {
+   "id": "A4",
+   "label": "\"1, 2, 3...\" pops out of the CRT",
+   "old_frame": 356,
+   "new_frame": 356,
+   "changed_box": [
+    934,
+    316,
+    978,
+    326
+   ],
+   "changed_pct": 0.021,
+   "faint_box": [
+    31,
+    0,
+    1230,
+    535
+   ],
+   "faint_pct": 0.31,
+   "change_inside_allowed_region": true,
+   "verify_s": 1.23,
+   "still": "stills/pairs/A4-0356.png"
+  },
+  {
+   "id": "A4",
+   "label": "\"1, 2, 3...\" mid-flight",
+   "old_frame": 361,
+   "new_frame": 361,
+   "changed_box": [
+    787,
+    283,
+    1026,
+    403
+   ],
+   "changed_pct": 0.303,
+   "faint_box": [
+    31,
+    0,
+    1230,
+    535
+   ],
+   "faint_pct": 0.719,
+   "change_inside_allowed_region": true,
+   "verify_s": 1.23,
+   "still": "stills/pairs/A4-0361.png"
+  },
+  {
+   "id": "B1",
+   "label": "NUMBERS leaving (new) vs still there (old)",
+   "old_frame": 205,
+   "new_frame": 205,
+   "changed_box": [
+    610,
+    380,
+    852,
+    433
+   ],
+   "changed_pct": 1.183,
+   "faint_box": [
+    0,
+    0,
+    1275,
+    612
+   ],
+   "faint_pct": 1.595,
+   "change_inside_allowed_region": true,
+   "verify_s": 1.26,
+   "still": "stills/pairs/B1-0205.png"
+  },
+  {
+   "id": "B1",
+   "label": "pages turning: NUMBERS already gone",
+   "old_frame": 215,
+   "new_frame": 215,
+   "changed_box": [
+    609,
+    380,
+    852,
+    433
+   ],
+   "changed_pct": 1.198,
+   "faint_box": [
+    0,
+    0,
+    1275,
+    612
+   ],
+   "faint_pct": 1.639,
+   "change_inside_allowed_region": true,
+   "verify_s": 1.25,
+   "still": "stills/pairs/B1-0215.png"
+  },
+  {
+   "id": "B2",
+   "label": "curly arrow still on screen (new)",
+   "old_frame": 430,
+   "new_frame": 430,
+   "changed_box": [
+    532,
+    452,
+    676,
+    550
+   ],
+   "changed_pct": 0.472,
+   "faint_box": [
+    31,
+    0,
+    1230,
+    550
+   ],
+   "faint_pct": 0.877,
+   "change_inside_allowed_region": true,
+   "verify_s": 1.23,
+   "still": "stills/pairs/B2-0430.png"
+  },
+  {
+   "id": "B3",
+   "label": "dot NOT yet out at \"move\" (was out)",
+   "old_frame": 745,
+   "new_frame": 811,
+   "changed_box": [
+    235,
+    483,
+    512,
+    532
+   ],
+   "changed_pct": 0.816,
+   "faint_box": [
+    0,
+    0,
+    1232,
+    719
+   ],
+   "faint_pct": 1.342,
+   "change_inside_allowed_region": true,
+   "verify_s": 1.24,
+   "still": "stills/pairs/B3-0811.png"
+  },
+  {
+   "id": "B3",
+   "label": "dot out on \"next\"",
+   "old_frame": 760,
+   "new_frame": 826,
+   "changed_box": [
+    235,
+    288,
+    1021,
+    532
+   ],
+   "changed_pct": 0.838,
+   "faint_box": [
+    0,
+    0,
+    1232,
+    644
+   ],
+   "faint_pct": 1.341,
+   "change_inside_allowed_region": true,
+   "verify_s": 1.33,
+   "still": "stills/pairs/B3-0826.png"
+  },
+  {
+   "id": "P",
+   "label": "sign LANGUAGE MODELS still lands on its words",
+   "old_frame": 945,
+   "new_frame": 1038,
+   "changed_box": null,
+   "changed_pct": 0.0,
+   "faint_box": [
+    0,
+    0,
+    1232,
+    644
+   ],
+   "faint_pct": 5.466,
+   "change_inside_allowed_region": true,
+   "verify_s": 1.31,
+   "still": "stills/pairs/P-1038.png"
+  },
+  {
+   "id": "B4",
+   "label": "window daylight pulse removed",
+   "old_frame": 945,
+   "new_frame": 1038,
+   "changed_box": null,
+   "changed_pct": 0.0,
+   "faint_box": [
+    0,
+    0,
+    1232,
+    644
+   ],
+   "faint_pct": 5.466,
+   "change_inside_allowed_region": true,
+   "verify_s": 1.29,
+   "still": "stills/pairs/B4-1038.png"
+  },
+  {
+   "id": "B5",
+   "label": "orange ring glow removed",
+   "old_frame": 676,
+   "new_frame": 742,
+   "changed_box": null,
+   "changed_pct": 0.0,
+   "faint_box": [
+    0,
+    0,
+    1232,
+    719
+   ],
+   "faint_pct": 0.428,
+   "change_inside_allowed_region": true,
+   "verify_s": 1.23,
+   "still": "stills/pairs/B5-0742.png"
+  },
+  {
+   "id": "B6",
+   "label": "WORDS dim removed",
+   "old_frame": 717,
+   "new_frame": 783,
+   "changed_box": null,
+   "changed_pct": 0.0,
+   "faint_box": [
+    0,
+    0,
+    1232,
+    719
+   ],
+   "faint_pct": 1.341,
+   "change_inside_allowed_region": true,
+   "verify_s": 1.23,
+   "still": "stills/pairs/B6-0783.png"
+  }
+ ],
+ "holds": {
+  "after \"mean.\" (+13)": true,
+  "after \"next move.\" (+27)": true,
+  "after \"series.\" (+13)": true
+ }
+}

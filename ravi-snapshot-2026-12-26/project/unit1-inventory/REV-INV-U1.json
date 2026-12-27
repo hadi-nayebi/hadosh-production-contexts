@@ -1,0 +1,1216 @@
+[
+ {
+  "id": "I01",
+  "kind": "item",
+  "name": "Dictionary \\",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Link & Append + Library Overrides (docs.blender.org/manual/en/4.3/files/linked_libraries/); kit/WORKSHOP_SET.md",
+  "note": "Workshop piece built inside the Unit 1 file; the film has a linked shared set (kit/workshop_set.blend). One environment = one linked file.",
+  "fix": "RD-SET-U1"
+ },
+ {
+  "id": "I02",
+  "kind": "item",
+  "name": "Camera \\",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Objects / Curves / Text properties (standard object build)",
+  "note": "Object build standard; its animation judged in the animation rows.",
+  "fix": ""
+ },
+ {
+  "id": "I03",
+  "kind": "item",
+  "name": "B003 \\",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Objects / Curves / Text properties (standard object build)",
+  "note": "Object build standard; its animation judged in the animation rows.",
+  "fix": ""
+ },
+ {
+  "id": "I04",
+  "kind": "item",
+  "name": "B004 \\",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Objects / Curves / Text properties (standard object build)",
+  "note": "Object build standard; its animation judged in the animation rows.",
+  "fix": ""
+ },
+ {
+  "id": "I05",
+  "kind": "item",
+  "name": "B008 \\",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Link & Append + Library Overrides (docs.blender.org/manual/en/4.3/files/linked_libraries/); kit/WORKSHOP_SET.md",
+  "note": "Workshop piece built inside the Unit 1 file; the film has a linked shared set (kit/workshop_set.blend). One environment = one linked file.",
+  "fix": "RD-SET-U1"
+ },
+ {
+  "id": "I06",
+  "kind": "item",
+  "name": "B001 \\",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Library Overrides (animate linked assets via override); one asset reused in Units 1-4",
+  "note": "Same desk-word objects are copied into each of Units 1-4 (fonts/border fix had to be applied 4 times). Professional: one library asset linked, overrides for per-unit animation.",
+  "fix": "LIB-DESKWORDS"
+ },
+ {
+  "id": "I07",
+  "kind": "item",
+  "name": "B001 \\",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Library Overrides (animate linked assets via override); one asset reused in Units 1-4",
+  "note": "Same desk-word objects are copied into each of Units 1-4 (fonts/border fix had to be applied 4 times). Professional: one library asset linked, overrides for per-unit animation.",
+  "fix": "LIB-DESKWORDS"
+ },
+ {
+  "id": "I08",
+  "kind": "item",
+  "name": "B002 \\",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Library Overrides (animate linked assets via override); one asset reused in Units 1-4",
+  "note": "Same desk-word objects are copied into each of Units 1-4 (fonts/border fix had to be applied 4 times). Professional: one library asset linked, overrides for per-unit animation.",
+  "fix": "LIB-DESKWORDS"
+ },
+ {
+  "id": "I09",
+  "kind": "item",
+  "name": "B003 \\",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Library Overrides (animate linked assets via override); one asset reused in Units 1-4",
+  "note": "Same desk-word objects are copied into each of Units 1-4 (fonts/border fix had to be applied 4 times). Professional: one library asset linked, overrides for per-unit animation.",
+  "fix": "LIB-DESKWORDS"
+ },
+ {
+  "id": "I10",
+  "kind": "item",
+  "name": "Workshop \\",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Link & Append + Library Overrides (docs.blender.org/manual/en/4.3/files/linked_libraries/); kit/WORKSHOP_SET.md",
+  "note": "Workshop piece built inside the Unit 1 file; the film has a linked shared set (kit/workshop_set.blend). One environment = one linked file.",
+  "fix": "RD-SET-U1"
+ },
+ {
+  "id": "I11",
+  "kind": "item",
+  "name": "Brush pot",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Link & Append + Library Overrides (docs.blender.org/manual/en/4.3/files/linked_libraries/); kit/WORKSHOP_SET.md",
+  "note": "Workshop piece built inside the Unit 1 file; the film has a linked shared set (kit/workshop_set.blend). One environment = one linked file.",
+  "fix": "RD-SET-U1"
+ },
+ {
+  "id": "I12",
+  "kind": "item",
+  "name": "Cherry \\",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Link & Append + Library Overrides (docs.blender.org/manual/en/4.3/files/linked_libraries/); kit/WORKSHOP_SET.md",
+  "note": "Workshop piece built inside the Unit 1 file; the film has a linked shared set (kit/workshop_set.blend). One environment = one linked file.",
+  "fix": "RD-SET-U1"
+ },
+ {
+  "id": "I13",
+  "kind": "item",
+  "name": "Cherry \\",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Link & Append + Library Overrides (docs.blender.org/manual/en/4.3/files/linked_libraries/); kit/WORKSHOP_SET.md",
+  "note": "Workshop piece built inside the Unit 1 file; the film has a linked shared set (kit/workshop_set.blend). One environment = one linked file.",
+  "fix": "RD-SET-U1"
+ },
+ {
+  "id": "I14",
+  "kind": "item",
+  "name": "Fitted planks",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Link & Append + Library Overrides (docs.blender.org/manual/en/4.3/files/linked_libraries/); kit/WORKSHOP_SET.md",
+  "note": "Workshop piece built inside the Unit 1 file; the film has a linked shared set (kit/workshop_set.blend). One environment = one linked file.",
+  "fix": "RD-SET-U1"
+ },
+ {
+  "id": "I15",
+  "kind": "item",
+  "name": "Fitted planks.001",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Link & Append + Library Overrides (docs.blender.org/manual/en/4.3/files/linked_libraries/); kit/WORKSHOP_SET.md",
+  "note": "Workshop piece built inside the Unit 1 file; the film has a linked shared set (kit/workshop_set.blend). One environment = one linked file.",
+  "fix": "RD-SET-U1"
+ },
+ {
+  "id": "I16",
+  "kind": "item",
+  "name": "Fitted planks.002",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Link & Append + Library Overrides (docs.blender.org/manual/en/4.3/files/linked_libraries/); kit/WORKSHOP_SET.md",
+  "note": "Workshop piece built inside the Unit 1 file; the film has a linked shared set (kit/workshop_set.blend). One environment = one linked file.",
+  "fix": "RD-SET-U1"
+ },
+ {
+  "id": "I17",
+  "kind": "item",
+  "name": "Fitted planks.003",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Link & Append + Library Overrides (docs.blender.org/manual/en/4.3/files/linked_libraries/); kit/WORKSHOP_SET.md",
+  "note": "Workshop piece built inside the Unit 1 file; the film has a linked shared set (kit/workshop_set.blend). One environment = one linked file.",
+  "fix": "RD-SET-U1"
+ },
+ {
+  "id": "I18",
+  "kind": "item",
+  "name": "Fitted planks.004",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Link & Append + Library Overrides (docs.blender.org/manual/en/4.3/files/linked_libraries/); kit/WORKSHOP_SET.md",
+  "note": "Workshop piece built inside the Unit 1 file; the film has a linked shared set (kit/workshop_set.blend). One environment = one linked file.",
+  "fix": "RD-SET-U1"
+ },
+ {
+  "id": "I19",
+  "kind": "item",
+  "name": "Ink dish",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Link & Append + Library Overrides (docs.blender.org/manual/en/4.3/files/linked_libraries/); kit/WORKSHOP_SET.md",
+  "note": "Workshop piece built inside the Unit 1 file; the film has a linked shared set (kit/workshop_set.blend). One environment = one linked file.",
+  "fix": "RD-SET-U1"
+ },
+ {
+  "id": "I20",
+  "kind": "item",
+  "name": "Ink dish \\",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Link & Append + Library Overrides (docs.blender.org/manual/en/4.3/files/linked_libraries/); kit/WORKSHOP_SET.md",
+  "note": "Workshop piece built inside the Unit 1 file; the film has a linked shared set (kit/workshop_set.blend). One environment = one linked file.",
+  "fix": "RD-SET-U1"
+ },
+ {
+  "id": "I21",
+  "kind": "item",
+  "name": "Mortise \\",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Link & Append + Library Overrides (docs.blender.org/manual/en/4.3/files/linked_libraries/); kit/WORKSHOP_SET.md",
+  "note": "Workshop piece built inside the Unit 1 file; the film has a linked shared set (kit/workshop_set.blend). One environment = one linked file.",
+  "fix": "RD-SET-U1"
+ },
+ {
+  "id": "I22",
+  "kind": "item",
+  "name": "Mortise \\",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Link & Append + Library Overrides (docs.blender.org/manual/en/4.3/files/linked_libraries/); kit/WORKSHOP_SET.md",
+  "note": "Workshop piece built inside the Unit 1 file; the film has a linked shared set (kit/workshop_set.blend). One environment = one linked file.",
+  "fix": "RD-SET-U1"
+ },
+ {
+  "id": "I23",
+  "kind": "item",
+  "name": "Mortise \\",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Link & Append + Library Overrides (docs.blender.org/manual/en/4.3/files/linked_libraries/); kit/WORKSHOP_SET.md",
+  "note": "Workshop piece built inside the Unit 1 file; the film has a linked shared set (kit/workshop_set.blend). One environment = one linked file.",
+  "fix": "RD-SET-U1"
+ },
+ {
+  "id": "I24",
+  "kind": "item",
+  "name": "Mortise \\",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Link & Append + Library Overrides (docs.blender.org/manual/en/4.3/files/linked_libraries/); kit/WORKSHOP_SET.md",
+  "note": "Workshop piece built inside the Unit 1 file; the film has a linked shared set (kit/workshop_set.blend). One environment = one linked file.",
+  "fix": "RD-SET-U1"
+ },
+ {
+  "id": "I25",
+  "kind": "item",
+  "name": "Mortise \\",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Link & Append + Library Overrides (docs.blender.org/manual/en/4.3/files/linked_libraries/); kit/WORKSHOP_SET.md",
+  "note": "Workshop piece built inside the Unit 1 file; the film has a linked shared set (kit/workshop_set.blend). One environment = one linked file.",
+  "fix": "RD-SET-U1"
+ },
+ {
+  "id": "I26",
+  "kind": "item",
+  "name": "Mortise \\",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Link & Append + Library Overrides (docs.blender.org/manual/en/4.3/files/linked_libraries/); kit/WORKSHOP_SET.md",
+  "note": "Workshop piece built inside the Unit 1 file; the film has a linked shared set (kit/workshop_set.blend). One environment = one linked file.",
+  "fix": "RD-SET-U1"
+ },
+ {
+  "id": "I27",
+  "kind": "item",
+  "name": "Mortise \\",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Link & Append + Library Overrides (docs.blender.org/manual/en/4.3/files/linked_libraries/); kit/WORKSHOP_SET.md",
+  "note": "Workshop piece built inside the Unit 1 file; the film has a linked shared set (kit/workshop_set.blend). One environment = one linked file.",
+  "fix": "RD-SET-U1"
+ },
+ {
+  "id": "I28",
+  "kind": "item",
+  "name": "Mortise \\",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Link & Append + Library Overrides (docs.blender.org/manual/en/4.3/files/linked_libraries/); kit/WORKSHOP_SET.md",
+  "note": "Workshop piece built inside the Unit 1 file; the film has a linked shared set (kit/workshop_set.blend). One environment = one linked file.",
+  "fix": "RD-SET-U1"
+ },
+ {
+  "id": "I29",
+  "kind": "item",
+  "name": "Atelier \u2022 room",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Link & Append + Library Overrides (docs.blender.org/manual/en/4.3/files/linked_libraries/); kit/WORKSHOP_SET.md",
+  "note": "Workshop piece built inside the Unit 1 file; the film has a linked shared set (kit/workshop_set.blend). One environment = one linked file.",
+  "fix": "RD-SET-U1"
+ },
+ {
+  "id": "I30",
+  "kind": "item",
+  "name": "B007 \\",
+  "verdict": "shortcut",
+  "method_source": "Hadi Dec 22 rule (sign appears in Unit 1, never disappears); kit/WORKSHOP_SET.md \"never hidden, shrunk\"",
+  "note": "Built in-file instead of from the linked set, and it shrinks away at f1123-1136 (rule break).",
+  "fix": "U1-SIGN-KEEP, RD-SET-U1"
+ },
+ {
+  "id": "I31",
+  "kind": "item",
+  "name": "Cherry \\",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Link & Append + Library Overrides (docs.blender.org/manual/en/4.3/files/linked_libraries/); kit/WORKSHOP_SET.md",
+  "note": "Workshop piece built inside the Unit 1 file; the film has a linked shared set (kit/workshop_set.blend). One environment = one linked file.",
+  "fix": "RD-SET-U1"
+ },
+ {
+  "id": "I32",
+  "kind": "item",
+  "name": "Window wash",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Link & Append + Library Overrides (docs.blender.org/manual/en/4.3/files/linked_libraries/); kit/WORKSHOP_SET.md",
+  "note": "Workshop piece built inside the Unit 1 file; the film has a linked shared set (kit/workshop_set.blend). One environment = one linked file.",
+  "fix": "RD-SET-U1"
+ },
+ {
+  "id": "A001",
+  "kind": "animation",
+  "name": "I10 Workshop \\ / CRT terminal and keyboard shader nodes CRT \\",
+  "frames": "Bezel chamfer",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Shader nodes / Animating properties: one shared material keyed once, every user follows",
+  "note": "Sparse keys on a node value of a shared material.",
+  "fix": ""
+ },
+ {
+  "id": "A002",
+  "kind": "animation",
+  "name": "I10 Workshop \\ / CRT terminal and keyboard shader nodes CRT \\",
+  "frames": "Case seams",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Shader nodes / Animating properties: one shared material keyed once, every user follows",
+  "note": "Sparse keys on a node value of a shared material.",
+  "fix": ""
+ },
+ {
+  "id": "A003",
+  "kind": "animation",
+  "name": "I10 Workshop \\ / CRT terminal and keyboard shader nodes CRT \\",
+  "frames": "Deep teal",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Shader nodes / Animating properties: one shared material keyed once, every user follows",
+  "note": "Sparse keys on a node value of a shared material.",
+  "fix": ""
+ },
+ {
+  "id": "A004",
+  "kind": "animation",
+  "name": "I10 Workshop \\ / CRT terminal and keyboard shader nodes CRT \\",
+  "frames": "Ivory ABS",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Shader nodes / Animating properties: one shared material keyed once, every user follows",
+  "note": "Sparse keys on a node value of a shared material.",
+  "fix": ""
+ },
+ {
+  "id": "A005",
+  "kind": "animation",
+  "name": "I10 Workshop \\ / CRT terminal and keyboard shader nodes CRT \\",
+  "frames": "Phosphor",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Shader nodes / Animating properties: one shared material keyed once, every user follows",
+  "note": "Sparse keys on a node value of a shared material.",
+  "fix": ""
+ },
+ {
+  "id": "A006",
+  "kind": "animation",
+  "name": "I10 Workshop \\ / CRT terminal and keyboard shader nodes CRT \\",
+  "frames": "Putty",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Shader nodes / Animating properties: one shared material keyed once, every user follows",
+  "note": "Sparse keys on a node value of a shared material.",
+  "fix": ""
+ },
+ {
+  "id": "A007",
+  "kind": "animation",
+  "name": "I10 Workshop \\ / CRT terminal and keyboard shader nodes B001 \\",
+  "frames": "LLM \\",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Shader nodes / Animating properties: one shared material keyed once, every user follows",
+  "note": "Sparse keys on a node value of a shared material.",
+  "fix": ""
+ },
+ {
+  "id": "A008",
+  "kind": "animation",
+  "name": "I07 B001 \\ / Words object B001 \\",
+  "frames": "Words",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Graph Editor > Key > Density > Decimate (Allowed Change); a parabola/quadratic ease is exactly one cubic Bezier segment, so arcs need keys only at launch, apex/contacts with computed handles (classic bouncing-ball keying)",
+  "note": "Per-frame baked arc/grow keys (36 location keys/channel, 9-10 scale). Exact sparse Bezier keys reproduce it with zero picture change.",
+  "fix": "U1-ARC-WORDS"
+ },
+ {
+  "id": "A009",
+  "kind": "animation",
+  "name": "I07 B001 \\ / Words object B001 \\",
+  "frames": "Words",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Graph Editor > Key > Density > Decimate (Allowed Change); a parabola/quadratic ease is exactly one cubic Bezier segment, so arcs need keys only at launch, apex/contacts with computed handles (classic bouncing-ball keying)",
+  "note": "Per-frame baked arc/grow keys (36 location keys/channel, 9-10 scale). Exact sparse Bezier keys reproduce it with zero picture change.",
+  "fix": "U1-ARC-WORDS"
+ },
+ {
+  "id": "A010",
+  "kind": "animation",
+  "name": "I06 B001 \\ / Numbers object B001 \\",
+  "frames": "Numbers",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Graph Editor > Key > Density > Decimate (Allowed Change); a parabola/quadratic ease is exactly one cubic Bezier segment, so arcs need keys only at launch, apex/contacts with computed handles (classic bouncing-ball keying)",
+  "note": "Per-frame baked arc/grow keys (36 location keys/channel, 9-10 scale). Exact sparse Bezier keys reproduce it with zero picture change.",
+  "fix": "U1-ARC-NUMBERS"
+ },
+ {
+  "id": "A011",
+  "kind": "animation",
+  "name": "I06 B001 \\ / Numbers object B001 \\",
+  "frames": "Numbers",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Graph Editor > Key > Density > Decimate (Allowed Change); a parabola/quadratic ease is exactly one cubic Bezier segment, so arcs need keys only at launch, apex/contacts with computed handles (classic bouncing-ball keying)",
+  "note": "Per-frame baked arc/grow keys (36 location keys/channel, 9-10 scale). Exact sparse Bezier keys reproduce it with zero picture change.",
+  "fix": "U1-ARC-NUMBERS"
+ },
+ {
+  "id": "A012",
+  "kind": "animation",
+  "name": "I01 Dictionary \\ / lift or move this root object B002 \\",
+  "frames": "turning leaf 1",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Graph Editor F-Curves (sparse keys + Bezier interpolation)",
+  "note": "Sparse keys with Bezier ease (pop/pulse/exit, card move, page/hinge).",
+  "fix": ""
+ },
+ {
+  "id": "A013",
+  "kind": "animation",
+  "name": "I01 Dictionary \\ / lift or move this root shape keys B002 \\",
+  "frames": "turning leaf 1",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Shape Keys (deformation via sparse keyed shape values)",
+  "note": "Sparse shape-key keys.",
+  "fix": ""
+ },
+ {
+  "id": "A014",
+  "kind": "animation",
+  "name": "I01 Dictionary \\ / lift or move this root object B002 \\",
+  "frames": "turning leaf 2",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Graph Editor F-Curves (sparse keys + Bezier interpolation)",
+  "note": "Sparse keys with Bezier ease (pop/pulse/exit, card move, page/hinge).",
+  "fix": ""
+ },
+ {
+  "id": "A015",
+  "kind": "animation",
+  "name": "I01 Dictionary \\ / lift or move this root shape keys B002 \\",
+  "frames": "turning leaf 2",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Shape Keys (deformation via sparse keyed shape values)",
+  "note": "Sparse shape-key keys.",
+  "fix": ""
+ },
+ {
+  "id": "A016",
+  "kind": "animation",
+  "name": "I01 Dictionary \\ / lift or move this root object B002 \\",
+  "frames": "turning leaf 3",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Graph Editor F-Curves (sparse keys + Bezier interpolation)",
+  "note": "Sparse keys with Bezier ease (pop/pulse/exit, card move, page/hinge).",
+  "fix": ""
+ },
+ {
+  "id": "A017",
+  "kind": "animation",
+  "name": "I01 Dictionary \\ / lift or move this root shape keys B002 \\",
+  "frames": "turning leaf 3",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Shape Keys (deformation via sparse keyed shape values)",
+  "note": "Sparse shape-key keys.",
+  "fix": ""
+ },
+ {
+  "id": "A018",
+  "kind": "animation",
+  "name": "I08 B002 \\ / English object B002 \\",
+  "frames": "English",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Graph Editor > Key > Density > Decimate (Allowed Change); a parabola/quadratic ease is exactly one cubic Bezier segment, so arcs need keys only at launch, apex/contacts with computed handles (classic bouncing-ball keying)",
+  "note": "Per-frame baked arc/grow keys (36 location keys/channel, 9-10 scale). Exact sparse Bezier keys reproduce it with zero picture change.",
+  "fix": "U1-ARC-ENGLISH"
+ },
+ {
+  "id": "A019",
+  "kind": "animation",
+  "name": "I08 B002 \\ / English object B002 \\",
+  "frames": "English",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Graph Editor > Key > Density > Decimate (Allowed Change); a parabola/quadratic ease is exactly one cubic Bezier segment, so arcs need keys only at launch, apex/contacts with computed handles (classic bouncing-ball keying)",
+  "note": "Per-frame baked arc/grow keys (36 location keys/channel, 9-10 scale). Exact sparse Bezier keys reproduce it with zero picture change.",
+  "fix": "U1-ARC-ENGLISH"
+ },
+ {
+  "id": "A020",
+  "kind": "animation",
+  "name": "I03 B003 \\ / Curl curve data From words to numbers",
+  "frames": "bevel_factor_end",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Curves > Geometry > Start & End Mapping (Factor End keyed = draw-on)",
+  "note": "Draw-on/erase by keyed bevel factor, 2 keys.",
+  "fix": ""
+ },
+ {
+  "id": "A021",
+  "kind": "animation",
+  "name": "I09 B003 \\ / First numbers object B003 \\",
+  "frames": "First numbers",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Graph Editor > Key > Density > Decimate (Allowed Change); a parabola/quadratic ease is exactly one cubic Bezier segment, so arcs need keys only at launch, apex/contacts with computed handles (classic bouncing-ball keying)",
+  "note": "Per-frame baked arc/grow keys (36 location keys/channel, 9-10 scale). Exact sparse Bezier keys reproduce it with zero picture change.",
+  "fix": "U1-ARC-123"
+ },
+ {
+  "id": "A022",
+  "kind": "animation",
+  "name": "I09 B003 \\ / First numbers object B003 \\",
+  "frames": "First numbers",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Graph Editor > Key > Density > Decimate (Allowed Change); a parabola/quadratic ease is exactly one cubic Bezier segment, so arcs need keys only at launch, apex/contacts with computed handles (classic bouncing-ball keying)",
+  "note": "Per-frame baked arc/grow keys (36 location keys/channel, 9-10 scale). Exact sparse Bezier keys reproduce it with zero picture change.",
+  "fix": "U1-ARC-123"
+ },
+ {
+  "id": "A023",
+  "kind": "animation",
+  "name": "I03 B003 \\ / Curl object Direction \\",
+  "frames": "head",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Graph Editor F-Curves (sparse keys + Bezier interpolation)",
+  "note": "Sparse keys with Bezier ease (pop/pulse/exit, card move, page/hinge).",
+  "fix": ""
+ },
+ {
+  "id": "A024",
+  "kind": "animation",
+  "name": "I03 B003 \\ / Curl curve data From words to numbers",
+  "frames": "bevel_factor_start",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Curves > Geometry > Start & End Mapping (Factor End keyed = draw-on)",
+  "note": "Draw-on/erase by keyed bevel factor, 2 keys.",
+  "fix": ""
+ },
+ {
+  "id": "A025",
+  "kind": "animation",
+  "name": "I04 B004 \\ / Prompt card object B004 \\",
+  "frames": "Prompt card",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Graph Editor F-Curves (sparse keys + Bezier interpolation)",
+  "note": "Sparse keys with Bezier ease (pop/pulse/exit, card move, page/hinge).",
+  "fix": "U1-CLEAN-CHANNELS"
+ },
+ {
+  "id": "A026",
+  "kind": "animation",
+  "name": "I04 B004 \\ / Prompt card object B004 \\",
+  "frames": "Prompt card",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Graph Editor F-Curves (sparse keys + Bezier interpolation)",
+  "note": "Sparse keys with Bezier ease (pop/pulse/exit, card move, page/hinge).",
+  "fix": "U1-CLEAN-CHANNELS"
+ },
+ {
+  "id": "A027",
+  "kind": "animation",
+  "name": "I04 B004 \\ / Prompt card object B004 \\",
+  "frames": "Prompt card",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Graph Editor F-Curves (sparse keys + Bezier interpolation)",
+  "note": "Sparse keys with Bezier ease (pop/pulse/exit, card move, page/hinge).",
+  "fix": ""
+ },
+ {
+  "id": "A028",
+  "kind": "animation",
+  "name": "I04 B004 \\ / Prompt card object B004 \\",
+  "frames": "Pencil \u2022 tip drives the stroke",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Graph Editor F-Curves (sparse keys + Bezier interpolation)",
+  "note": "Sparse keys with Bezier ease (pop/pulse/exit, card move, page/hinge).",
+  "fix": ""
+ },
+ {
+  "id": "A029",
+  "kind": "animation",
+  "name": "I04 B004 \\ / Prompt card object B004 \\",
+  "frames": "Pencil \u2022 tip drives the stroke",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Follow Path constraint (Fixed Position, Offset Factor) + Curve Start & End Mapping (Spline) + Drivers: one property drives tip and stroke",
+  "note": "255 sub-frame keys copy the stroke path point by point; tip and stroke are not tied, a retime can split them. 85 keys on rotation X never change.",
+  "fix": "U1-PENCIL-PATH"
+ },
+ {
+  "id": "A030",
+  "kind": "animation",
+  "name": "I04 B004 \\ / Prompt card object B004 \\",
+  "frames": "Pencil \u2022 tip drives the stroke",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Follow Path constraint (Fixed Position, Offset Factor) + Curve Start & End Mapping (Spline) + Drivers: one property drives tip and stroke",
+  "note": "255 sub-frame keys copy the stroke path point by point; tip and stroke are not tied, a retime can split them. 85 keys on rotation X never change.",
+  "fix": "U1-PENCIL-PATH"
+ },
+ {
+  "id": "A031",
+  "kind": "animation",
+  "name": "I04 B004 \\ / Prompt card curve data B004 \\",
+  "frames": "A single idea",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Curves > Geometry > Start & End Mapping (Factor End keyed = draw-on)",
+  "note": "Draw-on/erase by keyed bevel factor, 2 keys.",
+  "fix": ""
+ },
+ {
+  "id": "A032",
+  "kind": "animation",
+  "name": "I04 B004 \\ / Prompt card object B005 \\",
+  "frames": "Junction",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Graph Editor F-Curves (sparse keys + Bezier interpolation)",
+  "note": "Sparse keys with Bezier ease (pop/pulse/exit, card move, page/hinge).",
+  "fix": ""
+ },
+ {
+  "id": "A033",
+  "kind": "animation",
+  "name": "I04 B004 \\ / Prompt card curve data B005 \\",
+  "frames": "Alternative 1.1",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual Geometry Nodes: Trim Curve node (Length mode, per-spline Start/End), Duplicate Elements (Spline), Curve to Mesh (profile, Fill Caps); classic equivalent Array + Curve modifiers on one dash (blenderartists 1455265); industry stroke model = one path with dash/gap pattern (SVG stroke-dasharray, Grease Pencil Dot Dash). Measured: camera still and card static for the dashes' whole life (camera keys only f1300-1357; card on f510-1113), so dashes are card-space ink, not screen-constant (FA-J32 does not apply).",
+  "note": "SHORTCUT. 12 hand-placed 2-point curve objects, dash positions hard-coded in a loop, 12 staggered 2-key draw-ons; dash pattern not editable, 12 objects/24 keys for one idea. Right way: one stroke curve per path + kit/ink_dash.py 'SZ Ink Dash' GN modifier (card-space dash/gap/phase) + one Reveal value with 2 linear keys. Proof (plain Python vs FIX1 data): 12->2 objects, 24->4 keys; steady dash ends move <=1.06/1.66 px, chord->arc <=0.15 px; draw-on same start/end frames, in-between tips <=7.8 px (pen-speed sweep instead of retime-quantized per-dash steps). Re-render card box f663-1113.",
+  "fix": "U1-DASH-METHOD (spec/u1-dash-strokes.json)"
+ },
+ {
+  "id": "A034",
+  "kind": "animation",
+  "name": "I04 B004 \\ / Prompt card curve data B005 \\",
+  "frames": "Alternative 1.2",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual Geometry Nodes: Trim Curve node (Length mode, per-spline Start/End), Duplicate Elements (Spline), Curve to Mesh (profile, Fill Caps); classic equivalent Array + Curve modifiers on one dash (blenderartists 1455265); industry stroke model = one path with dash/gap pattern (SVG stroke-dasharray, Grease Pencil Dot Dash). Measured: camera still and card static for the dashes' whole life (camera keys only f1300-1357; card on f510-1113), so dashes are card-space ink, not screen-constant (FA-J32 does not apply).",
+  "note": "SHORTCUT. 12 hand-placed 2-point curve objects, dash positions hard-coded in a loop, 12 staggered 2-key draw-ons; dash pattern not editable, 12 objects/24 keys for one idea. Right way: one stroke curve per path + kit/ink_dash.py 'SZ Ink Dash' GN modifier (card-space dash/gap/phase) + one Reveal value with 2 linear keys. Proof (plain Python vs FIX1 data): 12->2 objects, 24->4 keys; steady dash ends move <=1.06/1.66 px, chord->arc <=0.15 px; draw-on same start/end frames, in-between tips <=7.8 px (pen-speed sweep instead of retime-quantized per-dash steps). Re-render card box f663-1113.",
+  "fix": "U1-DASH-METHOD (spec/u1-dash-strokes.json)"
+ },
+ {
+  "id": "A035",
+  "kind": "animation",
+  "name": "I04 B004 \\ / Prompt card curve data B005 \\",
+  "frames": "Alternative 1.3",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual Geometry Nodes: Trim Curve node (Length mode, per-spline Start/End), Duplicate Elements (Spline), Curve to Mesh (profile, Fill Caps); classic equivalent Array + Curve modifiers on one dash (blenderartists 1455265); industry stroke model = one path with dash/gap pattern (SVG stroke-dasharray, Grease Pencil Dot Dash). Measured: camera still and card static for the dashes' whole life (camera keys only f1300-1357; card on f510-1113), so dashes are card-space ink, not screen-constant (FA-J32 does not apply).",
+  "note": "SHORTCUT. 12 hand-placed 2-point curve objects, dash positions hard-coded in a loop, 12 staggered 2-key draw-ons; dash pattern not editable, 12 objects/24 keys for one idea. Right way: one stroke curve per path + kit/ink_dash.py 'SZ Ink Dash' GN modifier (card-space dash/gap/phase) + one Reveal value with 2 linear keys. Proof (plain Python vs FIX1 data): 12->2 objects, 24->4 keys; steady dash ends move <=1.06/1.66 px, chord->arc <=0.15 px; draw-on same start/end frames, in-between tips <=7.8 px (pen-speed sweep instead of retime-quantized per-dash steps). Re-render card box f663-1113.",
+  "fix": "U1-DASH-METHOD (spec/u1-dash-strokes.json)"
+ },
+ {
+  "id": "A036",
+  "kind": "animation",
+  "name": "I04 B004 \\ / Prompt card curve data B005 \\",
+  "frames": "Alternative 2.1",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual Geometry Nodes: Trim Curve node (Length mode, per-spline Start/End), Duplicate Elements (Spline), Curve to Mesh (profile, Fill Caps); classic equivalent Array + Curve modifiers on one dash (blenderartists 1455265); industry stroke model = one path with dash/gap pattern (SVG stroke-dasharray, Grease Pencil Dot Dash). Measured: camera still and card static for the dashes' whole life (camera keys only f1300-1357; card on f510-1113), so dashes are card-space ink, not screen-constant (FA-J32 does not apply).",
+  "note": "SHORTCUT. 12 hand-placed 2-point curve objects, dash positions hard-coded in a loop, 12 staggered 2-key draw-ons; dash pattern not editable, 12 objects/24 keys for one idea. Right way: one stroke curve per path + kit/ink_dash.py 'SZ Ink Dash' GN modifier (card-space dash/gap/phase) + one Reveal value with 2 linear keys. Proof (plain Python vs FIX1 data): 12->2 objects, 24->4 keys; steady dash ends move <=1.06/1.66 px, chord->arc <=0.15 px; draw-on same start/end frames, in-between tips <=7.8 px (pen-speed sweep instead of retime-quantized per-dash steps). Re-render card box f663-1113.",
+  "fix": "U1-DASH-METHOD (spec/u1-dash-strokes.json)"
+ },
+ {
+  "id": "A037",
+  "kind": "animation",
+  "name": "I04 B004 \\ / Prompt card curve data B005 \\",
+  "frames": "Alternative 1.4",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual Geometry Nodes: Trim Curve node (Length mode, per-spline Start/End), Duplicate Elements (Spline), Curve to Mesh (profile, Fill Caps); classic equivalent Array + Curve modifiers on one dash (blenderartists 1455265); industry stroke model = one path with dash/gap pattern (SVG stroke-dasharray, Grease Pencil Dot Dash). Measured: camera still and card static for the dashes' whole life (camera keys only f1300-1357; card on f510-1113), so dashes are card-space ink, not screen-constant (FA-J32 does not apply).",
+  "note": "SHORTCUT. 12 hand-placed 2-point curve objects, dash positions hard-coded in a loop, 12 staggered 2-key draw-ons; dash pattern not editable, 12 objects/24 keys for one idea. Right way: one stroke curve per path + kit/ink_dash.py 'SZ Ink Dash' GN modifier (card-space dash/gap/phase) + one Reveal value with 2 linear keys. Proof (plain Python vs FIX1 data): 12->2 objects, 24->4 keys; steady dash ends move <=1.06/1.66 px, chord->arc <=0.15 px; draw-on same start/end frames, in-between tips <=7.8 px (pen-speed sweep instead of retime-quantized per-dash steps). Re-render card box f663-1113.",
+  "fix": "U1-DASH-METHOD (spec/u1-dash-strokes.json)"
+ },
+ {
+  "id": "A038",
+  "kind": "animation",
+  "name": "I04 B004 \\ / Prompt card curve data B005 \\",
+  "frames": "Alternative 2.2",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual Geometry Nodes: Trim Curve node (Length mode, per-spline Start/End), Duplicate Elements (Spline), Curve to Mesh (profile, Fill Caps); classic equivalent Array + Curve modifiers on one dash (blenderartists 1455265); industry stroke model = one path with dash/gap pattern (SVG stroke-dasharray, Grease Pencil Dot Dash). Measured: camera still and card static for the dashes' whole life (camera keys only f1300-1357; card on f510-1113), so dashes are card-space ink, not screen-constant (FA-J32 does not apply).",
+  "note": "SHORTCUT. 12 hand-placed 2-point curve objects, dash positions hard-coded in a loop, 12 staggered 2-key draw-ons; dash pattern not editable, 12 objects/24 keys for one idea. Right way: one stroke curve per path + kit/ink_dash.py 'SZ Ink Dash' GN modifier (card-space dash/gap/phase) + one Reveal value with 2 linear keys. Proof (plain Python vs FIX1 data): 12->2 objects, 24->4 keys; steady dash ends move <=1.06/1.66 px, chord->arc <=0.15 px; draw-on same start/end frames, in-between tips <=7.8 px (pen-speed sweep instead of retime-quantized per-dash steps). Re-render card box f663-1113.",
+  "fix": "U1-DASH-METHOD (spec/u1-dash-strokes.json)"
+ },
+ {
+  "id": "A039",
+  "kind": "animation",
+  "name": "I04 B004 \\ / Prompt card curve data B005 \\",
+  "frames": "Alternative 1.5",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual Geometry Nodes: Trim Curve node (Length mode, per-spline Start/End), Duplicate Elements (Spline), Curve to Mesh (profile, Fill Caps); classic equivalent Array + Curve modifiers on one dash (blenderartists 1455265); industry stroke model = one path with dash/gap pattern (SVG stroke-dasharray, Grease Pencil Dot Dash). Measured: camera still and card static for the dashes' whole life (camera keys only f1300-1357; card on f510-1113), so dashes are card-space ink, not screen-constant (FA-J32 does not apply).",
+  "note": "SHORTCUT. 12 hand-placed 2-point curve objects, dash positions hard-coded in a loop, 12 staggered 2-key draw-ons; dash pattern not editable, 12 objects/24 keys for one idea. Right way: one stroke curve per path + kit/ink_dash.py 'SZ Ink Dash' GN modifier (card-space dash/gap/phase) + one Reveal value with 2 linear keys. Proof (plain Python vs FIX1 data): 12->2 objects, 24->4 keys; steady dash ends move <=1.06/1.66 px, chord->arc <=0.15 px; draw-on same start/end frames, in-between tips <=7.8 px (pen-speed sweep instead of retime-quantized per-dash steps). Re-render card box f663-1113.",
+  "fix": "U1-DASH-METHOD (spec/u1-dash-strokes.json)"
+ },
+ {
+  "id": "A040",
+  "kind": "animation",
+  "name": "I04 B004 \\ / Prompt card curve data B005 \\",
+  "frames": "Alternative 2.3",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual Geometry Nodes: Trim Curve node (Length mode, per-spline Start/End), Duplicate Elements (Spline), Curve to Mesh (profile, Fill Caps); classic equivalent Array + Curve modifiers on one dash (blenderartists 1455265); industry stroke model = one path with dash/gap pattern (SVG stroke-dasharray, Grease Pencil Dot Dash). Measured: camera still and card static for the dashes' whole life (camera keys only f1300-1357; card on f510-1113), so dashes are card-space ink, not screen-constant (FA-J32 does not apply).",
+  "note": "SHORTCUT. 12 hand-placed 2-point curve objects, dash positions hard-coded in a loop, 12 staggered 2-key draw-ons; dash pattern not editable, 12 objects/24 keys for one idea. Right way: one stroke curve per path + kit/ink_dash.py 'SZ Ink Dash' GN modifier (card-space dash/gap/phase) + one Reveal value with 2 linear keys. Proof (plain Python vs FIX1 data): 12->2 objects, 24->4 keys; steady dash ends move <=1.06/1.66 px, chord->arc <=0.15 px; draw-on same start/end frames, in-between tips <=7.8 px (pen-speed sweep instead of retime-quantized per-dash steps). Re-render card box f663-1113.",
+  "fix": "U1-DASH-METHOD (spec/u1-dash-strokes.json)"
+ },
+ {
+  "id": "A041",
+  "kind": "animation",
+  "name": "I04 B004 \\ / Prompt card curve data B005 \\",
+  "frames": "Alternative 1.6",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual Geometry Nodes: Trim Curve node (Length mode, per-spline Start/End), Duplicate Elements (Spline), Curve to Mesh (profile, Fill Caps); classic equivalent Array + Curve modifiers on one dash (blenderartists 1455265); industry stroke model = one path with dash/gap pattern (SVG stroke-dasharray, Grease Pencil Dot Dash). Measured: camera still and card static for the dashes' whole life (camera keys only f1300-1357; card on f510-1113), so dashes are card-space ink, not screen-constant (FA-J32 does not apply).",
+  "note": "SHORTCUT. 12 hand-placed 2-point curve objects, dash positions hard-coded in a loop, 12 staggered 2-key draw-ons; dash pattern not editable, 12 objects/24 keys for one idea. Right way: one stroke curve per path + kit/ink_dash.py 'SZ Ink Dash' GN modifier (card-space dash/gap/phase) + one Reveal value with 2 linear keys. Proof (plain Python vs FIX1 data): 12->2 objects, 24->4 keys; steady dash ends move <=1.06/1.66 px, chord->arc <=0.15 px; draw-on same start/end frames, in-between tips <=7.8 px (pen-speed sweep instead of retime-quantized per-dash steps). Re-render card box f663-1113.",
+  "fix": "U1-DASH-METHOD (spec/u1-dash-strokes.json)"
+ },
+ {
+  "id": "A042",
+  "kind": "animation",
+  "name": "I04 B004 \\ / Prompt card curve data B005 \\",
+  "frames": "Alternative 2.4",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual Geometry Nodes: Trim Curve node (Length mode, per-spline Start/End), Duplicate Elements (Spline), Curve to Mesh (profile, Fill Caps); classic equivalent Array + Curve modifiers on one dash (blenderartists 1455265); industry stroke model = one path with dash/gap pattern (SVG stroke-dasharray, Grease Pencil Dot Dash). Measured: camera still and card static for the dashes' whole life (camera keys only f1300-1357; card on f510-1113), so dashes are card-space ink, not screen-constant (FA-J32 does not apply).",
+  "note": "SHORTCUT. 12 hand-placed 2-point curve objects, dash positions hard-coded in a loop, 12 staggered 2-key draw-ons; dash pattern not editable, 12 objects/24 keys for one idea. Right way: one stroke curve per path + kit/ink_dash.py 'SZ Ink Dash' GN modifier (card-space dash/gap/phase) + one Reveal value with 2 linear keys. Proof (plain Python vs FIX1 data): 12->2 objects, 24->4 keys; steady dash ends move <=1.06/1.66 px, chord->arc <=0.15 px; draw-on same start/end frames, in-between tips <=7.8 px (pen-speed sweep instead of retime-quantized per-dash steps). Re-render card box f663-1113.",
+  "fix": "U1-DASH-METHOD (spec/u1-dash-strokes.json)"
+ },
+ {
+  "id": "A043",
+  "kind": "animation",
+  "name": "I04 B004 \\ / Prompt card curve data B005 \\",
+  "frames": "Alternative 2.5",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual Geometry Nodes: Trim Curve node (Length mode, per-spline Start/End), Duplicate Elements (Spline), Curve to Mesh (profile, Fill Caps); classic equivalent Array + Curve modifiers on one dash (blenderartists 1455265); industry stroke model = one path with dash/gap pattern (SVG stroke-dasharray, Grease Pencil Dot Dash). Measured: camera still and card static for the dashes' whole life (camera keys only f1300-1357; card on f510-1113), so dashes are card-space ink, not screen-constant (FA-J32 does not apply).",
+  "note": "SHORTCUT. 12 hand-placed 2-point curve objects, dash positions hard-coded in a loop, 12 staggered 2-key draw-ons; dash pattern not editable, 12 objects/24 keys for one idea. Right way: one stroke curve per path + kit/ink_dash.py 'SZ Ink Dash' GN modifier (card-space dash/gap/phase) + one Reveal value with 2 linear keys. Proof (plain Python vs FIX1 data): 12->2 objects, 24->4 keys; steady dash ends move <=1.06/1.66 px, chord->arc <=0.15 px; draw-on same start/end frames, in-between tips <=7.8 px (pen-speed sweep instead of retime-quantized per-dash steps). Re-render card box f663-1113.",
+  "fix": "U1-DASH-METHOD (spec/u1-dash-strokes.json)"
+ },
+ {
+  "id": "A044",
+  "kind": "animation",
+  "name": "I04 B004 \\ / Prompt card curve data B005 \\",
+  "frames": "Alternative 2.6",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual Geometry Nodes: Trim Curve node (Length mode, per-spline Start/End), Duplicate Elements (Spline), Curve to Mesh (profile, Fill Caps); classic equivalent Array + Curve modifiers on one dash (blenderartists 1455265); industry stroke model = one path with dash/gap pattern (SVG stroke-dasharray, Grease Pencil Dot Dash). Measured: camera still and card static for the dashes' whole life (camera keys only f1300-1357; card on f510-1113), so dashes are card-space ink, not screen-constant (FA-J32 does not apply).",
+  "note": "SHORTCUT. 12 hand-placed 2-point curve objects, dash positions hard-coded in a loop, 12 staggered 2-key draw-ons; dash pattern not editable, 12 objects/24 keys for one idea. Right way: one stroke curve per path + kit/ink_dash.py 'SZ Ink Dash' GN modifier (card-space dash/gap/phase) + one Reveal value with 2 linear keys. Proof (plain Python vs FIX1 data): 12->2 objects, 24->4 keys; steady dash ends move <=1.06/1.66 px, chord->arc <=0.15 px; draw-on same start/end frames, in-between tips <=7.8 px (pen-speed sweep instead of retime-quantized per-dash steps). Re-render card box f663-1113.",
+  "fix": "U1-DASH-METHOD (spec/u1-dash-strokes.json)"
+ },
+ {
+  "id": "A045",
+  "kind": "animation",
+  "name": "I10 Workshop \\ / CRT terminal and keyboard shader nodes B001 \\",
+  "frames": "LLM \\",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Shader nodes / Animating properties: one shared material keyed once, every user follows",
+  "note": "Sparse keys on a node value of a shared material.",
+  "fix": ""
+ },
+ {
+  "id": "A046",
+  "kind": "animation",
+  "name": "I10 Workshop \\ / CRT terminal and keyboard object B006 \\",
+  "frames": "Two possibilities",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Graph Editor F-Curves (sparse keys + Bezier interpolation)",
+  "note": "Sparse keys with Bezier ease (pop/pulse/exit, card move, page/hinge).",
+  "fix": ""
+ },
+ {
+  "id": "A047",
+  "kind": "animation",
+  "name": "I10 Workshop \\ / CRT terminal and keyboard curve data Echo \\",
+  "frames": "opening",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Curves > Geometry > Start & End Mapping (Factor End keyed = draw-on)",
+  "note": "Draw-on/erase by keyed bevel factor, 2 keys.",
+  "fix": ""
+ },
+ {
+  "id": "A048",
+  "kind": "animation",
+  "name": "I10 Workshop \\ / CRT terminal and keyboard object Echo \\",
+  "frames": "junction",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Graph Editor F-Curves (sparse keys + Bezier interpolation)",
+  "note": "Sparse keys with Bezier ease (pop/pulse/exit, card move, page/hinge).",
+  "fix": ""
+ },
+ {
+  "id": "A049",
+  "kind": "animation",
+  "name": "I10 Workshop \\ / CRT terminal and keyboard curve data Echo \\",
+  "frames": "fork",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Curves > Geometry > Start & End Mapping (Factor End keyed = draw-on)",
+  "note": "Draw-on/erase by keyed bevel factor, 2 keys.",
+  "fix": ""
+ },
+ {
+  "id": "A050",
+  "kind": "animation",
+  "name": "I10 Workshop \\ / CRT terminal and keyboard curve data Echo \\",
+  "frames": "fork.001",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Curves > Geometry > Start & End Mapping (Factor End keyed = draw-on)",
+  "note": "Draw-on/erase by keyed bevel factor, 2 keys.",
+  "fix": ""
+ },
+ {
+  "id": "A051",
+  "kind": "animation",
+  "name": "I10 Workshop \\ / CRT terminal and keyboard object B006 \\",
+  "frames": "next step",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Graph Editor F-Curves (sparse keys + Bezier interpolation)",
+  "note": "Sparse keys with Bezier ease (pop/pulse/exit, card move, page/hinge).",
+  "fix": ""
+ },
+ {
+  "id": "A052",
+  "kind": "animation",
+  "name": "I09 B003 \\ / First numbers shader nodes B007 \\",
+  "frames": "Numeral glint",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Shader nodes / Animating properties: one shared material keyed once, every user follows",
+  "note": "Sparse keys on a node value of a shared material.",
+  "fix": ""
+ },
+ {
+  "id": "A053",
+  "kind": "animation",
+  "name": "I10 Workshop \\ / CRT terminal and keyboard object B007 \\",
+  "frames": "Lamp",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Graph Editor F-Curves (sparse keys + Bezier interpolation)",
+  "note": "Sparse keys with Bezier ease (pop/pulse/exit, card move, page/hinge).",
+  "fix": ""
+ },
+ {
+  "id": "A054",
+  "kind": "animation",
+  "name": "I10 Workshop \\ / CRT terminal and keyboard shader nodes Bulb \\",
+  "frames": "opaline amber",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Shader nodes / Animating properties: one shared material keyed once, every user follows",
+  "note": "Sparse keys on a node value of a shared material.",
+  "fix": ""
+ },
+ {
+  "id": "A055",
+  "kind": "animation",
+  "name": "I10 Workshop \\ / CRT terminal and keyboard shader nodes CRT \\",
+  "frames": "Bezel chamfer",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Shader nodes / Animating properties: one shared material keyed once, every user follows",
+  "note": "Sparse keys on a node value of a shared material.",
+  "fix": ""
+ },
+ {
+  "id": "A056",
+  "kind": "animation",
+  "name": "I10 Workshop \\ / CRT terminal and keyboard shader nodes CRT \\",
+  "frames": "Case seams",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Shader nodes / Animating properties: one shared material keyed once, every user follows",
+  "note": "Sparse keys on a node value of a shared material.",
+  "fix": ""
+ },
+ {
+  "id": "A057",
+  "kind": "animation",
+  "name": "I10 Workshop \\ / CRT terminal and keyboard shader nodes CRT \\",
+  "frames": "Deep teal",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Shader nodes / Animating properties: one shared material keyed once, every user follows",
+  "note": "Sparse keys on a node value of a shared material.",
+  "fix": ""
+ },
+ {
+  "id": "A058",
+  "kind": "animation",
+  "name": "I10 Workshop \\ / CRT terminal and keyboard shader nodes CRT \\",
+  "frames": "Ivory ABS",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Shader nodes / Animating properties: one shared material keyed once, every user follows",
+  "note": "Sparse keys on a node value of a shared material.",
+  "fix": ""
+ },
+ {
+  "id": "A059",
+  "kind": "animation",
+  "name": "I10 Workshop \\ / CRT terminal and keyboard shader nodes CRT \\",
+  "frames": "Putty",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Shader nodes / Animating properties: one shared material keyed once, every user follows",
+  "note": "Sparse keys on a node value of a shared material.",
+  "fix": ""
+ },
+ {
+  "id": "A060",
+  "kind": "animation",
+  "name": "I30 B007 \\ / On the back bench object B007 \\",
+  "frames": "On the back bench",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Graph Editor > Key > Density > Decimate (Allowed Change); a parabola/quadratic ease is exactly one cubic Bezier segment, so arcs need keys only at launch, apex/contacts with computed handles (classic bouncing-ball keying)",
+  "note": "Sign drop baked per frame (32 keys/channel), X/Y channels constant.",
+  "fix": "U1-ARC-SIGN"
+ },
+ {
+  "id": "A061",
+  "kind": "animation",
+  "name": "I30 B007 \\ / On the back bench object B007 \\",
+  "frames": "On the back bench",
+  "verdict": "shortcut",
+  "method_source": "Hadi Dec 22 rule (sign appears in Unit 1, never disappears); kit/WORKSHOP_SET.md \"never hidden, shrunk\"",
+  "note": "Method (sparse scale keys) is fine but the second burst shrinks the LANGUAGE MODELS sign to zero at f1123-1136: breaks the never-disappears rule. WRONG content.",
+  "fix": "U1-SIGN-KEEP"
+ },
+ {
+  "id": "A062",
+  "kind": "animation",
+  "name": "I10 Workshop \\ / CRT terminal and keyboard shader nodes Ember",
+  "frames": "Glow input 1",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Shader nodes / Animating properties: one shared material keyed once, every user follows",
+  "note": "Sparse keys on a node value of a shared material.",
+  "fix": ""
+ },
+ {
+  "id": "A063",
+  "kind": "animation",
+  "name": "I10 Workshop \\ / CRT terminal and keyboard curve data Ray",
+  "frames": "bevel_factor_start",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Curves > Geometry > Start & End Mapping (Factor End keyed = draw-on)",
+  "note": "Draw-on/erase by keyed bevel factor, 2 keys.",
+  "fix": ""
+ },
+ {
+  "id": "A064",
+  "kind": "animation",
+  "name": "I10 Workshop \\ / CRT terminal and keyboard curve data Ray.001",
+  "frames": "bevel_factor_start",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Curves > Geometry > Start & End Mapping (Factor End keyed = draw-on)",
+  "note": "Draw-on/erase by keyed bevel factor, 2 keys.",
+  "fix": ""
+ },
+ {
+  "id": "A065",
+  "kind": "animation",
+  "name": "I10 Workshop \\ / CRT terminal and keyboard curve data Ray.002",
+  "frames": "bevel_factor_start",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Curves > Geometry > Start & End Mapping (Factor End keyed = draw-on)",
+  "note": "Draw-on/erase by keyed bevel factor, 2 keys.",
+  "fix": ""
+ },
+ {
+  "id": "A066",
+  "kind": "animation",
+  "name": "I10 Workshop \\ / CRT terminal and keyboard curve data Ray.003",
+  "frames": "bevel_factor_start",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Curves > Geometry > Start & End Mapping (Factor End keyed = draw-on)",
+  "note": "Draw-on/erase by keyed bevel factor, 2 keys.",
+  "fix": ""
+ },
+ {
+  "id": "A067",
+  "kind": "animation",
+  "name": "I10 Workshop \\ / CRT terminal and keyboard curve data Ray.004",
+  "frames": "bevel_factor_start",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Curves > Geometry > Start & End Mapping (Factor End keyed = draw-on)",
+  "note": "Draw-on/erase by keyed bevel factor, 2 keys.",
+  "fix": ""
+ },
+ {
+  "id": "A068",
+  "kind": "animation",
+  "name": "I10 Workshop \\ / CRT terminal and keyboard curve data Ray.005",
+  "frames": "bevel_factor_start",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Curves > Geometry > Start & End Mapping (Factor End keyed = draw-on)",
+  "note": "Draw-on/erase by keyed bevel factor, 2 keys.",
+  "fix": ""
+ },
+ {
+  "id": "A069",
+  "kind": "animation",
+  "name": "I10 Workshop \\ / CRT terminal and keyboard shader nodes B007 \\",
+  "frames": "Google \\",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Shader nodes / Animating properties: one shared material keyed once, every user follows",
+  "note": "Sparse keys on a node value of a shared material.",
+  "fix": ""
+ },
+ {
+  "id": "A070",
+  "kind": "animation",
+  "name": "I10 Workshop \\ / CRT terminal and keyboard shader nodes B007 \\",
+  "frames": "Google \\",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Shader nodes / Animating properties: one shared material keyed once, every user follows",
+  "note": "Sparse keys on a node value of a shared material.",
+  "fix": ""
+ },
+ {
+  "id": "A071",
+  "kind": "animation",
+  "name": "I01 Dictionary \\ / lift or move this root object Binding \\",
+  "frames": "spine",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Graph Editor F-Curves (sparse keys + Bezier interpolation)",
+  "note": "Sparse keys with Bezier ease (pop/pulse/exit, card move, page/hinge).",
+  "fix": "U1-CLEAN-CHANNELS"
+ },
+ {
+  "id": "A072",
+  "kind": "animation",
+  "name": "I01 Dictionary \\ / lift or move this root object B008 \\",
+  "frames": "closing hinge",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Graph Editor F-Curves (sparse keys + Bezier interpolation)",
+  "note": "Sparse keys with Bezier ease (pop/pulse/exit, card move, page/hinge).",
+  "fix": "U1-CLEAN-CHANNELS"
+ },
+ {
+  "id": "A073",
+  "kind": "animation",
+  "name": "I01 Dictionary \\ / lift or move this root shape keys Dictionary \\",
+  "frames": "Left signatures",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Shape Keys (deformation via sparse keyed shape values)",
+  "note": "Sparse shape-key keys.",
+  "fix": ""
+ },
+ {
+  "id": "A074",
+  "kind": "animation",
+  "name": "I01 Dictionary \\ / lift or move this root shape keys Dictionary \\",
+  "frames": "Left typeset leaf",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Shape Keys (deformation via sparse keyed shape values)",
+  "note": "Sparse shape-key keys.",
+  "fix": ""
+ },
+ {
+  "id": "A075",
+  "kind": "animation",
+  "name": "I01 Dictionary \\ / lift or move this root shape keys Dictionary \\",
+  "frames": "Right signatures",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Shape Keys (deformation via sparse keyed shape values)",
+  "note": "Sparse shape-key keys.",
+  "fix": ""
+ },
+ {
+  "id": "A076",
+  "kind": "animation",
+  "name": "I01 Dictionary \\ / lift or move this root shape keys Dictionary \\",
+  "frames": "Right typeset leaf",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual, Shape Keys (deformation via sparse keyed shape values)",
+  "note": "Sparse shape-key keys.",
+  "fix": ""
+ },
+ {
+  "id": "A077",
+  "kind": "animation",
+  "name": "I05 B008 \\ / Tray \u2022 drop object B008 \\",
+  "frames": "Tray \u2022 drop",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Graph Editor > Key > Density > Decimate (Allowed Change); a parabola/quadratic ease is exactly one cubic Bezier segment, so arcs need keys only at launch, apex/contacts with computed handles (classic bouncing-ball keying)",
+  "note": "Tray drop baked per frame (59 keys/channel), X/Y and two rotation channels constant.",
+  "fix": "U1-TRAY-SPARSE"
+ },
+ {
+  "id": "A078",
+  "kind": "animation",
+  "name": "I05 B008 \\ / Tray \u2022 drop object B008 \\",
+  "frames": "Tray \u2022 drop",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Graph Editor > Key > Density > Decimate (Allowed Change); a parabola/quadratic ease is exactly one cubic Bezier segment, so arcs need keys only at launch, apex/contacts with computed handles (classic bouncing-ball keying)",
+  "note": "Tray drop baked per frame (59 keys/channel), X/Y and two rotation channels constant.",
+  "fix": "U1-TRAY-SPARSE"
+ },
+ {
+  "id": "A079",
+  "kind": "animation",
+  "name": "I02 Camera \\ / Wide \u2192 Tray object Camera \\",
+  "frames": "Wide \u2192 Tray",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Track To constraint + Follow Path; camera and aim target on rails driven by one eased scalar",
+  "note": "Camera baked per frame (58 keys/channel) from a computed lerp + look-at; two rotation channels constant. Professional: Track To target + rails on one eased value.",
+  "fix": "U1-CAM-RIG"
+ },
+ {
+  "id": "A080",
+  "kind": "animation",
+  "name": "I02 Camera \\ / Wide \u2192 Tray object Camera \\",
+  "frames": "Wide \u2192 Tray",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Track To constraint + Follow Path; camera and aim target on rails driven by one eased scalar",
+  "note": "Camera baked per frame (58 keys/channel) from a computed lerp + look-at; two rotation channels constant. Professional: Track To target + rails on one eased value.",
+  "fix": "U1-CAM-RIG"
+ },
+ {
+  "id": "S01",
+  "kind": "scene",
+  "name": "Render engine Cycles CPU, 3 samples, 0 bounces, 5 transparent, persistent data",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual Cycles Light Paths / Performance; matches locked Unit 1 look",
+  "note": "",
+  "fix": ""
+ },
+ {
+  "id": "S02",
+  "kind": "scene",
+  "name": "Pixel filter: Cycles filter_width 1.5 (default Blackman-Harris)",
+  "verdict": "right",
+  "method_source": "cycles/properties.py filter_width default 1.5; cycles/ui.py Film panel shows cscene.filter_width",
+  "note": "Scene is right. Defect is in the KIT: render_preset sets/checks render.filter_size=1.15, which Cycles does not use (EEVEE/Workbench property), so the \"one render look\" check checks nothing.",
+  "fix": "KIT-FILTER"
+ },
+ {
+  "id": "S03",
+  "kind": "scene",
+  "name": "Output 1280x720 30 fps, Standard view transform",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual Color Management / Output",
+  "note": "",
+  "fix": ""
+ },
+ {
+  "id": "S04",
+  "kind": "scene",
+  "name": "World plain black, background is lit room geometry",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual World; set lit by emission/diffuse contract",
+  "note": "",
+  "fix": ""
+ },
+ {
+  "id": "S05",
+  "kind": "scene",
+  "name": "load_post handler _on_blendfile_load_post",
+  "verdict": "right",
+  "method_source": "Comes from Blender's bundled core add-ons (4.3/scripts/addons_core/copy_global_transform.py, pose_library/gui.py), not from this file. No embedded auto-run script.",
+  "note": "Confirm text use_module=False on next dump.",
+  "fix": ""
+ },
+ {
+  "id": "S06",
+  "kind": "scene",
+  "name": "Embedded texts: 4 font licences + START HERE readme",
+  "verdict": "right",
+  "method_source": "OFL requires licence to travel with packed font; readme text is inert",
+  "note": "",
+  "fix": ""
+ },
+ {
+  "id": "S07",
+  "kind": "scene",
+  "name": "Fonts packed in file (merged Fraunces)",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual Pack Resources; fontTools/skia-pathops removeOverlaps (FA-J23)",
+  "note": "",
+  "fix": ""
+ },
+ {
+  "id": "S08",
+  "kind": "scene",
+  "name": "Set materials (Body diffuse + Bounce emission) local in this file",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual, Link & Append + Library Overrides (docs.blender.org/manual/en/4.3/files/linked_libraries/); kit/WORKSHOP_SET.md",
+  "note": "Should arrive with the linked set; animated CRT/Daybreak materials then need overrides.",
+  "fix": "RD-SET-U1"
+ },
+ {
+  "id": "S09",
+  "kind": "scene",
+  "name": "Beat-prop materials local (card, ink, stroke, junction)",
+  "verdict": "right",
+  "method_source": "Unit-specific materials stay local; no reuse",
+  "note": "",
+  "fix": ""
+ },
+ {
+  "id": "S10",
+  "kind": "scene",
+  "name": "Audio: 10 packed VSE strips (music + 9 takes)",
+  "verdict": "right",
+  "method_source": "Strip starts equal the shipped mix placements in build_audio_final.py (checked B001 27 ... B009 1287, all 9 match).",
+  "note": "Two copies of the edit (VSE + script): RD-AUDIO moves all units to kit/audio.py.",
+  "fix": "RD-AUDIO"
+ },
+ {
+  "id": "S11",
+  "kind": "scene",
+  "name": "30 keyed channels that never change value",
+  "verdict": "shortcut",
+  "method_source": "Blender 4.3 manual Graph Editor Channel > Clean Channels / delete flat F-curves",
+  "note": "Residue of retimes; harmless now, but a retime script would move them and can revive dead motion.",
+  "fix": "U1-CLEAN-CHANNELS"
+ },
+ {
+  "id": "S12",
+  "kind": "scene",
+  "name": "Current render route: changed boxes of f81-1121 from FIX1 composited over locked frames (crop2.py)",
+  "verdict": "right",
+  "method_source": "Region render + framemd5 proof of untouched pixels",
+  "note": "crop2.py frame signature still reads stored keys for materials; swap to kit/eval_state.frame_signature before next run.",
+  "fix": "U1-CROP2-RSE"
+ },
+ {
+  "id": "F23",
+  "kind": "scene",
+  "name": "Desk-letter holes (#1, #3): FA-J23 merged Fraunces",
+  "verdict": "right",
+  "method_source": "fontTools removeOverlaps practice; REV-batch1 PASS",
+  "note": "Applied in FIX1, gate PASS; not yet rendered (render held).",
+  "fix": "U1-LETTER-PROOF"
+ },
+ {
+  "id": "F27",
+  "kind": "scene",
+  "name": "ENGLISH wedge (#2) + NUMBERS: FA-J27 offset -> bevel_depth",
+  "verdict": "right",
+  "method_source": "Blender 4.3 manual Text > Geometry (Offset/Extrude/Bevel)",
+  "note": "Rounded-lip look still unproven; proof frame ~f300 promised to Hadi.",
+  "fix": "U1-LETTER-PROOF"
+ }
+]

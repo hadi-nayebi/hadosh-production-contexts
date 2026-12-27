@@ -1,0 +1,235 @@
+{
+ "job": "U1-GEN-BUILD",
+ "frames": [
+  1,
+  300,
+  700,
+  1016,
+  1100,
+  1356
+ ],
+ "tol": 2e-05,
+ "rows": [
+  {
+   "frame": 1,
+   "object": "Barrel",
+   "hybrid_vs_ref": 2.669794593706502,
+   "fixed_vs_ref": 0.0,
+   "model_vs_fixed": 4.468647674116255e-12
+  },
+  {
+   "frame": 1,
+   "object": "Birch",
+   "hybrid_vs_ref": 2.6698793804635796,
+   "fixed_vs_ref": 0.0,
+   "model_vs_fixed": 4.468203584906405e-12
+  },
+  {
+   "frame": 1,
+   "object": "Brass ferrule",
+   "hybrid_vs_ref": 2.6697283073596267,
+   "fixed_vs_ref": 0.0,
+   "model_vs_fixed": 4.468647674116255e-12
+  },
+  {
+   "frame": 1,
+   "object": "Eraser",
+   "hybrid_vs_ref": 2.6697186008732237,
+   "fixed_vs_ref": 0.0,
+   "model_vs_fixed": 4.468647674116255e-12
+  },
+  {
+   "frame": 1,
+   "object": "Lead",
+   "hybrid_vs_ref": 2.6698793804635796,
+   "fixed_vs_ref": 0.0,
+   "model_vs_fixed": 4.468203584906405e-12
+  },
+  {
+   "frame": 300,
+   "object": "Barrel",
+   "hybrid_vs_ref": 2.669794593706502,
+   "fixed_vs_ref": 0.0,
+   "model_vs_fixed": 4.468647674116255e-12
+  },
+  {
+   "frame": 300,
+   "object": "Birch",
+   "hybrid_vs_ref": 2.6698793804635796,
+   "fixed_vs_ref": 0.0,
+   "model_vs_fixed": 4.468203584906405e-12
+  },
+  {
+   "frame": 300,
+   "object": "Brass ferrule",
+   "hybrid_vs_ref": 2.6697283073596267,
+   "fixed_vs_ref": 0.0,
+   "model_vs_fixed": 4.468647674116255e-12
+  },
+  {
+   "frame": 300,
+   "object": "Eraser",
+   "hybrid_vs_ref": 2.6697186008732237,
+   "fixed_vs_ref": 0.0,
+   "model_vs_fixed": 4.468647674116255e-12
+  },
+  {
+   "frame": 300,
+   "object": "Lead",
+   "hybrid_vs_ref": 2.6698793804635796,
+   "fixed_vs_ref": 0.0,
+   "model_vs_fixed": 4.468203584906405e-12
+  },
+  {
+   "frame": 700,
+   "object": "Barrel",
+   "hybrid_vs_ref": 2.113287703265823,
+   "fixed_vs_ref": 0.0,
+   "model_vs_fixed": 2.9660920830565374e-08
+  },
+  {
+   "frame": 700,
+   "object": "Birch",
+   "hybrid_vs_ref": 2.080761230940591,
+   "fixed_vs_ref": 0.0,
+   "model_vs_fixed": 3.026382078274992e-08
+  },
+  {
+   "frame": 700,
+   "object": "Brass ferrule",
+   "hybrid_vs_ref": 2.138716938538322,
+   "fixed_vs_ref": 0.0,
+   "model_vs_fixed": 4.879064982588055e-08
+  },
+  {
+   "frame": 700,
+   "object": "Eraser",
+   "hybrid_vs_ref": 2.142440614441379,
+   "fixed_vs_ref": 0.0,
+   "model_vs_fixed": 5.192546652377228e-08
+  },
+  {
+   "frame": 700,
+   "object": "Lead",
+   "hybrid_vs_ref": 2.080761230940591,
+   "fixed_vs_ref": 0.0,
+   "model_vs_fixed": 3.026382078274992e-08
+  },
+  {
+   "frame": 1016,
+   "object": "Barrel",
+   "hybrid_vs_ref": 2.113287703265823,
+   "fixed_vs_ref": 0.0,
+   "model_vs_fixed": 2.9660920830565374e-08
+  },
+  {
+   "frame": 1016,
+   "object": "Birch",
+   "hybrid_vs_ref": 2.080761230940591,
+   "fixed_vs_ref": 0.0,
+   "model_vs_fixed": 3.026382078274992e-08
+  },
+  {
+   "frame": 1016,
+   "object": "Brass ferrule",
+   "hybrid_vs_ref": 2.138716938538322,
+   "fixed_vs_ref": 0.0,
+   "model_vs_fixed": 4.879064982588055e-08
+  },
+  {
+   "frame": 1016,
+   "object": "Eraser",
+   "hybrid_vs_ref": 2.142440614441379,
+   "fixed_vs_ref": 0.0,
+   "model_vs_fixed": 5.192546652377228e-08
+  },
+  {
+   "frame": 1016,
+   "object": "Lead",
+   "hybrid_vs_ref": 2.080761230940591,
+   "fixed_vs_ref": 0.0,
+   "model_vs_fixed": 3.026382078274992e-08
+  },
+  {
+   "frame": 1100,
+   "object": "Barrel",
+   "hybrid_vs_ref": 2.102175585804524,
+   "fixed_vs_ref": 0.0,
+   "model_vs_fixed": 2.9228582665297154e-08
+  },
+  {
+   "frame": 1100,
+   "object": "Birch",
+   "hybrid_vs_ref": 2.071421484178856,
+   "fixed_vs_ref": 0.0,
+   "model_vs_fixed": 2.9822694536107974e-08
+  },
+  {
+   "frame": 1100,
+   "object": "Brass ferrule",
+   "hybrid_vs_ref": 2.1262191966572352,
+   "fixed_vs_ref": 0.0,
+   "model_vs_fixed": 4.80794764418091e-08
+  },
+  {
+   "frame": 1100,
+   "object": "Eraser",
+   "hybrid_vs_ref": 2.129739974493517,
+   "fixed_vs_ref": 0.0,
+   "model_vs_fixed": 5.116860000986545e-08
+  },
+  {
+   "frame": 1100,
+   "object": "Lead",
+   "hybrid_vs_ref": 2.071421484178856,
+   "fixed_vs_ref": 0.0,
+   "model_vs_fixed": 2.9822694536107974e-08
+  },
+  {
+   "frame": 1356,
+   "object": "Barrel",
+   "hybrid_vs_ref": 1.3510077473208517,
+   "fixed_vs_ref": 0.0,
+   "model_vs_fixed": 2.9660718325885682e-12
+  },
+  {
+   "frame": 1356,
+   "object": "Birch",
+   "hybrid_vs_ref": 1.4400641023448961,
+   "fixed_vs_ref": 0.0,
+   "model_vs_fixed": 3.0262459205232517e-12
+  },
+  {
+   "frame": 1356,
+   "object": "Brass ferrule",
+   "hybrid_vs_ref": 1.9896258763824466,
+   "fixed_vs_ref": 0.0,
+   "model_vs_fixed": 4.879064166574132e-12
+  },
+  {
+   "frame": 1356,
+   "object": "Eraser",
+   "hybrid_vs_ref": 2.1061621436102302,
+   "fixed_vs_ref": 0.0,
+   "model_vs_fixed": 5.192546045917901e-12
+  },
+  {
+   "frame": 1356,
+   "object": "Lead",
+   "hybrid_vs_ref": 1.4400641023448961,
+   "fixed_vs_ref": 0.0,
+   "model_vs_fixed": 3.0262459205232517e-12
+  }
+ ],
+ "worst_model_vs_fixed": 5.192546652377228e-08,
+ "reported_reproduced": {
+  "1 Barrel": 2.6697944028223235,
+  "1 Birch": 2.669879198074341,
+  "1 Brass ferrule": 2.6697281098340984,
+  "1 Eraser": 2.669718402375185,
+  "1 Lead": 2.669879198074341,
+  "300 Barrel": 2.6697944028223235
+ },
+ "verdict": "PASS",
+ "fails": []
+}

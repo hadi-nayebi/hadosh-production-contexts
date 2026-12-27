@@ -1,0 +1,24 @@
+e05a19d5a8e38df839c4c9251bd9b22fd865178642b93e2d11fdf72c44125a39  unit1-final/Atelier-Ravi-FIX1.blend
+== 00:51:44 1 build kit/assets/dictionary.blend (asserts before save)
+TRUTH vs dumps: frames 21 worst mw 4.99534607012464e-07 geo hash mismatches 0
+VERIFY frames 39 worst {'mw': 4.172325134277344e-07, 'sk': 3.5762786865234375e-07, 'co': 2.384185791015625e-07, 'dump_mw': 4.99534607012464e-07} geo-hash flips vs dump 2
+VERIFY keyed hide_render (shot method) bad 0
+PROBE driver {"frame": 1, "B002 | turning leaf 1": {"p": 0.0, "curve": 0.0, "driver_valid": true, "eval": false, "orig": false, "eval_after_view_layer_update": false}, "B002 | turning leaf 2": {"p": 0.0, "curve": 0.0, "driver_valid": true, "eval": false, "orig": false, "eval_after_view_layer_update": false}, "B002 | turning leaf 3": {"p": 0.0, "curve": 0.0, "driver_valid": true, "eval": false, "orig": false, "eval_after_view_layer_update": false}}
+PROBE driver {"frame": 210, "B002 | turning leaf 1": {"p": 0.0, "curve": 0.0, "driver_valid": true, "eval": false, "orig": false, "eval_after_view_layer_update": false}, "B002 | turning leaf 2": {"p": 0.0, "curve": 0.0, "driver_valid": true, "eval": false, "orig": false, "eval_after_view_layer_update": false}, "B002 | turning leaf 3": {"p": 0.0, "curve": 0.0, "driver_valid": true, "eval": false, "orig": false, "eval_after_view_layer_update": false}}
+PROBE driver {"frame": 215, "B002 | turning leaf 1": {"p": 0.190476, "curve": 0.0, "driver_valid": true, "eval": false, "orig": false, "eval_after_view_layer_update": false}, "B002 | turning leaf 2": {"p": 0.0, "curve": 0.0, "driver_valid": true, "eval": false, "orig": false, "eval_after_view_layer_update": false}, "B002 | turning leaf 3": {"p": 0.0, "curve": 0.0, "driver_valid": true, "eval": false, "orig": false, "eval_after_view_layer_update": false}}
+PROBE driver {"frame": 240, "B002 | turning leaf 1": {"p": 1.0, "curve": 1.0, "driver_valid": true, "eval": true, "orig": true, "eval_after_view_layer_update": true}, "B002 | turning leaf 2": {"p": 0.954545, "curve": 0.0, "driver_valid": true, "eval": false, "orig": false, "eval_after_view_layer_update": false}, "B002 | turning leaf 3": {"p": 0.571429, "curve": 0.0, "driver_valid": true, "eval": false, "orig": false, "eval_after_view_layer_update": false}}
+PROBE driver {"frame": 300, "B002 | turning leaf 1": {"p": 1.0, "curve": 1.0, "driver_valid": true, "eval": true, "orig": true, "eval_after_view_layer_update": true}, "B002 | turning leaf 2": {"p": 1.0, "curve": 1.0, "driver_valid": true, "eval": true, "orig": true, "eval_after_view_layer_update": true}, "B002 | turning leaf 3": {"p": 1.0, "curve": 1.0, "driver_valid": true, "eval": true, "orig": true, "eval_after_view_layer_update": true}}
+PROBE driver {"frame": 1356, "B002 | turning leaf 1": {"p": 1.0, "curve": 1.0, "driver_valid": true, "eval": true, "orig": true, "eval_after_view_layer_update": true}, "B002 | turning leaf 2": {"p": 1.0, "curve": 1.0, "driver_valid": true, "eval": true, "orig": true, "eval_after_view_layer_update": true}, "B002 | turning leaf 3": {"p": 1.0, "curve": 1.0, "driver_valid": true, "eval": true, "orig": true, "eval_after_view_layer_update": true}}
+Info: Saved "dictionary.blend"
+DICT LIB OK /home/hatch/workspace/projects/section-zero-blender/kit/assets/dictionary.blend objects 40 drivers 42 worst {'mw': 4.172325134277344e-07, 'sk': 3.5762786865234375e-07, 'co': 2.384185791015625e-07, 'dump_mw': 4.99534607012464e-07}
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit1-final/Atelier-Ravi-FIX1.blend"
+
+Blender quit
+== 00:51:51 2 link + override proof in empty scene
+DICT LINK PASS frames 39 worst mw 4.99534607012464e-07 geo flips 2 fails []
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+
+Blender quit
+e05a19d5a8e38df839c4c9251bd9b22fd865178642b93e2d11fdf72c44125a39  unit1-final/Atelier-Ravi-FIX1.blend
+U1 DICT SESSION DONE

@@ -1,0 +1,8 @@
+S3 00:48 cause check: smoke card had location keys only, rest scale 1e-4 (library = FIX1 frame state)
+model: tip_smoke = card_loc + 1e-4 * (tip_FIX1 - card_loc)   [rotation ignored, 1e-4 makes it < 1e-4 u]
+520 model [1.4199, -2.03, 0.3043] observed (1.4199, -2.03, 0.3043) diff 2.9e-05
+531 model [1.4199, -2.03, 0.003] observed (1.4199, -2.03, 0.003) diff 2.5e-05
+577 model [1.4199, -2.03, 0.003] observed (1.4199, -2.03, 0.003) diff 4.6e-05
+623 model [1.42, -2.03, 0.003] observed (1.42, -2.03, 0.003) diff 1.6e-05
+640 model [1.4201, -2.0301, 0.003] observed (1.4202, -2.03, 0.003) diff 5.3e-05
+worst 5.3e-05 (observed values are rounded to 1e-4) -> EXPLAINED

@@ -1,0 +1,90 @@
+QUEUED 2026-12-24 16:07:49 EST cmd: bash origin-grid/stability/run_a00_cam.sh
+SLOT ACQUIRED 2026-12-24 16:07:49 EST
+  ok   B_ARRIVE 1785 (exact 1784.10) inside B 1744-2019
+  ok   B_ARRIVE on "local origin." (1769-1785)
+  ok   pre-line camera turn f1235-1353 = 116.6 deg
+  ok   C1 open f1354 well before exit0 f1613
+  ok   C1 gone f1651 before dash fade f1820
+  ok   C1 edge-on min 58.0 deg >= 15 over f1354-1651
+  ok   C2 f1980-2225
+  ok   C2 edge-on min 17.6 deg >= 15
+  ok   camera still over A08 f2122-2539 (max step 0.00e+00)
+  ok   slide_src f1621-1715 inside camera slide f1613-1721
+  info C3_appear: content now at f2971.5
+  info C3_leave: content now at f3123.9
+  info landed: content now at f3075.6
+  info lookback_hold: content now at f2971.5
+  info lookback_slide: content now at f2984.3
+U5 WINDOWS {"B_ARRIVE": 1785, "C1": {"appear": 1354, "exit0": 1613, "leave": 1651, "exit_thin": 16, "exit_retract": 22}, "C2": {"appear": 1980, "leave": 2225, "words": ["We'll", "pointed"]}, "DASH_IN": [1644, 1701], "DASH_OUT": [1820, 1871], "A08": [2122, 2539], "slide_src": [1621, 1715], "turn": {"start": 1235, "end": 1353, "deg": 116.6}, "camera_slide": [1613, 1721]}
+note: overwriting u5-windows-v7fixed.json
+RESULT PASS
+wrote camera-lookback-v7fixed.json 265 frames, camera u5-camera-v7fixed.json slide_src (1621, 1715)
+
+NEW look-back, distant grid visible (C3)  f2972-3123
+  AX0 vanish 89.8->84.0 total 5.73 range 5.73 maxstep 0.330 | visible lines n=215 range 4.92 (82.5..87.4)
+  AX1 vanish 177.9->173.3 total 4.57 range 4.57 maxstep 0.242 | visible lines n=348 range 4.30 (175.9..180.2)
+  edge-on min 17.8 at f3123, start 71.5 end 17.8
+  origin px start [ 95. 412.] end [-3894.    92.] view-depth 1.19->0.27 (distance 1.30->1.04 u, off-axis 23.7->74.7 deg)
+  LIMITS: PASS
+  distant lines last in frame f3019; alpha 0 at f3123, turn brings FAR back only after that
+
+NEW look-back, local grid (LM, for reference)  f3075-3236
+  AX0 vanish 89.8->-0.0 total 89.77 range 89.77 maxstep 1.201 | visible lines n=1458 range 179.70 (3.9..183.6)
+  AX1 vanish 177.9->88.5 total 89.41 range 89.41 maxstep 1.309 | visible lines n=1431 range 179.10 (90.6..269.8)
+  edge-on min 9.5 at f3236, start 72.3 end 9.5
+  origin px start [743. 383.] end [615. 388.] view-depth 0.18->0.19 (distance 0.18->0.19 u, off-axis 4.8->1.7 deg)
+
+  landing f3236 vs existing: pos diff 0.00e+00 u, orient diff 0.00e+00 deg
+  hub O px x 483..1164, y 348..510 (frame 1280x720)
+
+=== EXISTING camera, every Unit 5 grid event ===
+camera: u5-camera-v7fixed.json | windows: derived (u5-windows-v7fixed.json)
+
+A1 local  f303-537
+  AX0 vanish 0.0->-0.0 total 0.00 range 0.00 maxstep 0.000 | visible lines n=2115 range 0.00 (-0.0..0.0)
+  AX1 vanish 90.0->90.0 total 0.00 range 0.00 maxstep 0.000 | visible lines n=2115 range 97.70 (41.1..138.9)
+  edge-on min 8.0 at f348, start 54.1 end 8.0
+  origin px start [640. 360.] end [640. 360.] view-depth 0.22->0.25 (distance 0.22->0.25 u, off-axis 0.0->0.0 deg)
+
+A2 local  f694-880
+  AX0 vanish 180.0->172.7 total 7.30 range 9.52 maxstep 0.204 | visible lines n=1683 range 11.70 (168.3..180.0)
+  AX1 vanish 90.0->46.8 total 43.20 range 45.38 maxstep 1.219 | visible lines n=1683 range 179.42 (-48.8..130.6)
+  edge-on min 8.0 at f694, start 8.0 end 21.8
+  origin px start [640. 360.] end [636. 363.] view-depth 0.25->0.21 (distance 0.25->0.21 u, off-axis 0.0->0.2 deg)
+
+C1 distant  f1354-1651
+  AX0 vanish 89.8->89.8 total 0.00 range 0.00 maxstep 0.000 | visible lines n=1743 range 4.83 (82.6..87.4)
+  AX1 vanish 177.9->177.9 total 0.00 range 0.00 maxstep 0.000 | visible lines n=2378 range 4.19 (176.0..180.2)
+  edge-on min 58.0 at f1651, start 71.5 end 58.0
+  origin px start [ 95. 412.] end [-356.  409.] view-depth 1.19->0.85 (distance 1.30->1.09 u, off-axis 23.7->38.7 deg)
+  LIMITS: PASS
+
+B local bend  f1744-2019
+  AX0 vanish 89.8->89.8 total 0.00 range 0.00 maxstep 0.000 | visible lines n=2484 range 3.10 (89.4..92.5)
+  AX1 vanish 177.9->177.9 total 0.00 range 0.00 maxstep 0.000 | visible lines n=2484 range 1.56 (177.2..178.8)
+  edge-on min 70.7 at f2019, start 72.6 end 70.7
+  origin px start [730. 381.] end [796. 390.] view-depth 0.18->0.20 (distance 0.18->0.20 u, off-axis 4.2->7.3 deg)
+
+C2 distant  f1980-2225
+  AX0 vanish 89.8->89.8 total 0.00 range 0.00 maxstep 0.000 | visible lines n=916 range 4.97 (82.5..87.4)
+  AX1 vanish 177.9->177.9 total 0.00 range 0.00 maxstep 0.000 | visible lines n=1253 range 4.28 (175.9..180.1)
+  edge-on min 17.6 at f1980, start 17.6 end 71.5
+  origin px start [-6679.   346.] end [ 95. 412.] view-depth 0.17->1.19 (distance 1.02->1.30 u, off-axis 80.3->23.7 deg)
+  LIMITS: PASS
+
+C3 distant  f2972-3123
+  AX0 vanish 89.8->-0.0 total 89.77 range 89.77 maxstep 1.615 | visible lines n=1277 range 87.49 (-0.1..87.4)
+  AX1 vanish 177.9->95.2 total 82.66 range 82.66 maxstep 1.460 | visible lines n=1345 range 179.86 (89.9..269.8)
+  edge-on min 8.3 at f3123, start 71.5 end 8.3
+  origin px start [ 95. 412.] end [623. 360.] view-depth 1.19->1.22 (distance 1.30->1.22 u, off-axis 23.7->0.8 deg)
+  LIMITS: FAIL
+
+LM local  f3075-3236
+  AX0 vanish 4.8->-0.0 total 4.81 range 4.81 maxstep 0.241 | visible lines n=1458 range 5.92 (-0.0..5.9)
+  AX1 vanish 148.3->88.5 total 59.85 range 59.85 maxstep 1.460 | visible lines n=1458 range 179.61 (46.3..226.0)
+  edge-on min 9.5 at f3136, start 11.3 end 9.5
+  origin px start [783. 402.] end [615. 388.] view-depth 0.26->0.19 (distance 0.26->0.19 u, off-axis 6.8->1.7 deg)
+
+OVERALL: PASS
+A00-cam rc windows=0 lookback=0 check_camera=0
+STEP END rc=0 2026-12-24 16:08:17 EST

@@ -1,0 +1,21 @@
+QUEUED 2026-12-24 16:06:39 EST cmd: bash origin-grid/stability/run_a00_cam.sh
+SLOT ACQUIRED 2026-12-24 16:06:39 EST
+  ok   B_ARRIVE 1785 (exact 1784.10) inside B 1744-2019
+  ok   B_ARRIVE on "local origin." (1769-1785)
+  ok   pre-line camera turn f1235-1353 = 116.6 deg
+  ok   C1 open f1354 well before exit0 f1613
+  ok   C1 gone f1651 before dash fade f1820
+  ok   C1 edge-on min 58.0 deg >= 15 over f1354-1651
+  ok   C2 f1980-2225
+  ok   C2 edge-on min 17.6 deg >= 15
+  FAIL camera still over A08 f2122-2539 (max step 5.76e-02)
+  ok   slide_src f1621-1715 inside camera slide f1613-1721
+  info C3_appear: content now at f2971.5
+  info C3_leave: content now at f3123.9
+  info landed: content now at f3075.6
+  info lookback_hold: content now at f2971.5
+  info lookback_slide: content now at f2984.3
+U5 WINDOWS {"B_ARRIVE": 1785, "C1": {"appear": 1354, "exit0": 1613, "leave": 1651, "exit_thin": 16, "exit_retract": 22}, "C2": {"appear": 1980, "leave": 2225, "words": ["We'll", "pointed"]}, "DASH_IN": [1644, 1701], "DASH_OUT": [1820, 1871], "A08": [2122, 2539], "slide_src": [1621, 1715], "turn": {"start": 1235, "end": 1353, "deg": 116.6}, "camera_slide": [1613, 1721]}
+RESULT FAIL
+A00-cam: windows FAIL, stopping
+STEP END rc=1 2026-12-24 16:06:47 EST

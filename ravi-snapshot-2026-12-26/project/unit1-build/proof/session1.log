@@ -1,0 +1,24 @@
+== 00:56:10 A extract
+SESSION1 4b rigs: pencil rig + 11 object-data controls
+Info: Saved "u1_props.blend"
+SESSION1 EXTRACT OK {"removed_objects": 706, "stripped_animdata": 37, "collections": {"U1 | The task": 3, "U1 | Where to begin": 12, "U1 | B001_llm": 1, "U1 | B006_echo": 6, "U1 | B007_lamp_google": 20}}
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit1-final/Atelier-Ravi-FIX1.blend"
+
+Blender quit
+== 00:56:15 B smoke
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Info: Read library: '/home/hatch/workspace/projects/section-zero-blender/kit/workshop_set.blend', '/home/hatch/workspace/projects/section-zero-blender/kit/workshop_set.blend', parent '/home/hatch/workspace/projects/section-zero-blender/unit1-build/assets/u1_props.blend'
+  S1 overridden curves with remapped drivers: 12
+S1 override hierarchy PASS
+  S2 card location worst 0.00e+00
+S2 local action on override PASS
+  S3 {500: (0.0, (1.4199, -2.03, 1.2001)), 520: (0.0, (0.1792, -2.1717, 1.4246)), 531: (0.0, (0.1654, -2.154, 0.055)), 554: (0.25, (0.5251, -1.9336, 0.055)), 577: (0.5, (0.882, -1.8035, 0.055)), 600: (0.75, (1.2316, -1.899, 0.055)), 623: (1.0, (1.5841, -1.9043, 0.055)), 640: (1.0, (2.8942, -2.5427, 0.2293)), 700: (1.0, (2.9963, -2.6708, 0.093))} tip vs FIX1 worst 5.73e-05
+S3 stroke_follower on overrides PASS
+  S4 view-layer params checked on library materials: 6
+S4 view-layer param PASS
+  S5 data controls keyed 11, evaluated worst 0.00e+00
+S5 object-data controls PASS
+SESSION1 SMOKE OK
+REFERENCE FILES UNCHANGED
+== 00:56:17 done
