@@ -1,0 +1,35 @@
+{
+ "job": "U3-COMPARE",
+ "verdict": "FAIL",
+ "n_fails": 2,
+ "frames": [
+  813,
+  1330
+ ],
+ "gen_sha256": "93a3c0d68d07c59bc85a3628ed9e61bd0944091cd41b51e0b7b8b61bfbc48f05",
+ "ref_source_sha256": "a61a5be80de42cdcf7fe87afacce37402bce094fe0b8551ccb2f9c2fd44a3c7a",
+ "judged": {
+  "matrix": 398911,
+  "presence": 416472,
+  "colour": 399429,
+  "head_geometry": 0,
+  "camera_px": 7546,
+  "finite": 820096,
+  "leader": 518
+ },
+ "camera_worst_px": 0.010525775749990847,
+ "fails": [
+  [
+   1000,
+   "Ink | GALLEON",
+   "non-finite",
+   "gen matrix/colour non-finite on 1 drawn frame(s)"
+  ],
+  [
+   1000,
+   "Ink | GALLEON",
+   "colour",
+   "err inf"
+  ]
+ ]
+}
