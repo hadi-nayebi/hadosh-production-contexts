@@ -1,0 +1,44 @@
+e6ecc3aafe98557c0d0aa69472a14cc98b487729cd687cd3354fb0f38dc24901  unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v3.blend
+== 08:18:34 0 plain: check_dump self-test
+PASS known-bad fails: acceptance JSON missing the Fac-link item 9
+CHECK_DUMP SELFTEST PASS 59/59
+== 08:18:34 1 Blender: build-method dump v3
+INV DUMP OK {'objects': 1376, 'meshes': 988, 'curves': 140, 'materials': 224, 'images': 1, 'actions': 427, 'node_groups': 0, 'collections': 18, 'lights': 1, 'cameras': 1, 'fonts': 5, 'libraries': 0, 'texts': 5}
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v3.blend"
+
+Blender quit
+== 08:18:41 2 Blender: evaluated render-state dump v3, every frame
+EVALDUMP START v3 /home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v3.blend keys 1516 channels 1016 frames 1-1962
+EVALDUMP v3 f100 (100/1962) 16.8s 0.168 s/f
+EVALDUMP v3 f200 (200/1962) 31.6s 0.158 s/f
+EVALDUMP v3 f300 (300/1962) 46.5s 0.155 s/f
+EVALDUMP v3 f400 (400/1962) 61.7s 0.154 s/f
+EVALDUMP v3 f500 (500/1962) 76.4s 0.153 s/f
+EVALDUMP v3 f600 (600/1962) 91.2s 0.152 s/f
+EVALDUMP v3 f700 (700/1962) 106.4s 0.152 s/f
+EVALDUMP v3 f800 (800/1962) 121.8s 0.152 s/f
+EVALDUMP v3 f900 (900/1962) 136.9s 0.152 s/f
+EVALDUMP v3 f1000 (1000/1962) 152.8s 0.153 s/f
+EVALDUMP v3 f1100 (1100/1962) 167.9s 0.153 s/f
+EVALDUMP v3 f1200 (1200/1962) 183.0s 0.153 s/f
+EVALDUMP v3 f1300 (1300/1962) 198.1s 0.152 s/f
+EVALDUMP v3 f1400 (1400/1962) 213.3s 0.152 s/f
+EVALDUMP v3 f1500 (1500/1962) 228.4s 0.152 s/f
+EVALDUMP v3 f1600 (1600/1962) 243.7s 0.152 s/f
+EVALDUMP v3 f1700 (1700/1962) 258.9s 0.152 s/f
+EVALDUMP v3 f1800 (1800/1962) 273.8s 0.152 s/f
+EVALDUMP v3 f1900 (1900/1962) 289.0s 0.152 s/f
+EVALDUMP v3 f1962 (1962/1962) 298.3s 0.152 s/f
+EVALDUMP OK v3 keys 1516 channels 1016 not_evaluated 45 late 0 unreadable 10 bytes 201309048 seconds 298.3
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v3.blend"
+
+Blender quit
+== 08:23:42 3 plain: accept
+FAIL not_evaluated missing or non-empty: ['Clear plate | Filament | canoe', 'Clear plate | Filament | carrack', 'Clear plate | Filament | coracle', 'Clear plate | Filament | cutter', 'Clear plate | Filament | galleon', 'Clear plate | Filament | hovercraft', 'Clear plate | Filament | kayak', 'Clear plate | Filament | longship', 'Clear plate | Filament | runabout', 'Clear plate | Filament | trireme', 'Clear plate | Filament | yacht', 'Clear plate | Glaze | canoe', 'Clear plate | Glaze | carrack', 'Clear plate | Glaze | coracle', 'Clear plate | Glaze | cutter', 'Clear plate | Glaze | galleon', 'Clear plate | Glaze | hovercraft', 'Clear plate | Glaze | kayak', 'Clear plate | Glaze | longship', 'Clear plate | Glaze | runabout', 'Clear plate | Glaze | trireme', 'Clear plate | Glaze | yacht', 'Clear plate | Ink | CANOE.001', 'Clear plate | Ink | CARRACK', 'Clear plate | Ink | CORACLE', 'Clear plate | Ink | CUTTER', 'Clear plate | Ink | GALLEON.001', 'Clear plate | Ink | HOVERCRAFT', 'Clear plate | Ink | KAYAK.001', 'Clear plate | Ink | LONGSHIP', 'Clear plate | Ink | RUNABOUT.001', 'Clear plate | Ink | TRIREME', 'Clear plate | Ink | YACHT.001', 'Clear plate | Leader thread | carrack', 'Clear plate | Rim | canoe', 'Clear plate | Rim | carrack', 'Clear plate | Rim | coracle', 'Clear plate | Rim | cutter', 'Clear plate | Rim | galleon', 'Clear plate | Rim | hovercraft', 'Clear plate | Rim | kayak', 'Clear plate | Rim | longship', 'Clear plate | Rim | runabout', 'Clear plate | Rim | trireme', 'Clear plate | Rim | yacht']
+CHECK_DUMP v3 FAIL (1)
+e6ecc3aafe98557c0d0aa69472a14cc98b487729cd687cd3354fb0f38dc24901  unit4-ravi-v2/work/project/opening/Picture-04-Ravi-v3.blend
+195M	unit4-build/dump
+RESULT check=FAIL
+U4 DUMP SESSION DONE

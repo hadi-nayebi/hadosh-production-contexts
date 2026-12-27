@@ -1,0 +1,5767 @@
+{
+ "groups": {
+  "deleted:leftover": 100,
+  "excluded:kit_built": 141,
+  "rigged_assets:dictionary": 39,
+  "static_set": 636,
+  "u4_props:03.02   /   Size and history": 30,
+  "u4_props:03.04   /   Direction and comparison": 68,
+  "u4_props:04.01    /   Size, history and speed": 314,
+  "u4_props:05  \u2022  Terminal & keyboard": 2,
+  "u4_props:06  \u2022  B007   /   The idea": 1,
+  "u4_props:07  \u2022  B001\u201303   /   The task": 2,
+  "u4_props:B048  \u2022  Inside the computer": 3,
+  "u4_props:Printed surfaces": 33,
+  "u4_props:Scene Collection": 6,
+  "unit_camera": 1
+ },
+ "kept": 1135,
+ "sign": {
+  "group": "static_set",
+  "visible_frames": 0
+ },
+ "preceding_frames_dump": "8217",
+ "compositor": "Mix Fac constant 0.0, no fcurves: picture = ViewLayer only (Under the prints never shows)",
+ "carryover": {
+  "objects": [
+   "B027 | Compass cap",
+   "B035 | Speedboat coordinates",
+   "Coordinates | 2",
+   "Coordinates | 6",
+   "Coordinates | ink",
+   "EARLIER | enamel",
+   "History axis",
+   "Ink | ,.001",
+   "Ink | 2",
+   "Ink | 6",
+   "Ink | EARLIER",
+   "Ink | RECENT",
+   "Ink | SIZE",
+   "Ink | [.001",
+   "Ink | ].001",
+   "Ink | smaller",
+   "Origin",
+   "Porcelain pin.059",
+   "Porcelain pin.060",
+   "Porcelain pin.061",
+   "RECENT | enamel",
+   "SIZE | enamel",
+   "Scale notch",
+   "Scale notch.001",
+   "Scale notch.002",
+   "Scale notch.003",
+   "Scale notch.004",
+   "Scale notch.005",
+   "Scale notch.006",
+   "Scale notch.007",
+   "Size axis",
+   "Tag | EARLIER",
+   "Tag | RECENT",
+   "Tag | SIZE",
+   "Time notch",
+   "Time notch.001",
+   "Time notch.002",
+   "Time notch.003",
+   "Time notch.004",
+   "Time notch.005",
+   "Time notch.006",
+   "Time notch.007"
+  ],
+  "visible_f1": 42,
+  "last_visible_frame": 93,
+  "how": "Unit 3 props visible at Unit 4 frame 1 that leave by f200 (eval pres), carried in their u4_props groups; never re-extracted from Unit 3"
+ },
+ "tray_trans_var": 0.0,
+ "hub_fill_u4": {
+  "hub": {
+   "name": "Hub | tray",
+   "point": [
+    0.1,
+    -0.58,
+    0.1442
+   ],
+   "hub_z": 0.1442,
+   "rule": "tray floor z + max rest head base radius over every arrow lying in the XY plane while that plane rests on the tray (membership from the dump, not by name)",
+   "floor_z": 0.083,
+   "max_rest_head_r": 0.0612,
+   "arrows_at_hub": [
+    "canoe",
+    "carrack",
+    "coracle",
+    "cutter",
+    "galleon",
+    "houseboat",
+    "hovercraft",
+    "kayak",
+    "longship",
+    "runabout",
+    "speedboat",
+    "trireme",
+    "yacht"
+   ],
+   "arrows_in_hub_max": [
+    "canoe",
+    "carrack",
+    "coracle",
+    "galleon",
+    "houseboat",
+    "hovercraft",
+    "kayak",
+    "longship",
+    "runabout",
+    "speedboat",
+    "trireme",
+    "yacht"
+   ],
+   "arrows_lifted_only": [
+    "cutter"
+   ],
+   "unit3_hub_point": [
+    0.1,
+    -0.58,
+    0.1442
+   ],
+   "equals_unit3_hub": true,
+   "life": "rest value; the XY plane lift (below) carries the hub up as animation, never a re-seat"
+  }
+ },
+ "grid": {
+  "v3_runs": [
+   [
+    1,
+    93
+   ]
+  ],
+  "leave": 94,
+  "appear": -53,
+  "spindle_first": 58
+ },
+ "compositor_channels": 0,
+ "nonlib_channels": {
+  "excluded:kit_built": 313,
+  "deleted:leftover": 109
+ },
+ "hide_channels": 45,
+ "dead_flat": 284,
+ "decimated": [
+  {
+   "owner": "B036 | Speedboat coordinates",
+   "path": "location",
+   "index": 0,
+   "runs": [
+    {
+     "frames": [
+      9.0,
+      98.0
+     ],
+     "keys_before": 90,
+     "keys_after": 21,
+     "breaks": [
+      9.0,
+      60.0,
+      62.0,
+      64.0,
+      66.0,
+      68.0,
+      70.0,
+      72.0,
+      74.0,
+      76.0,
+      78.0,
+      80.0,
+      82.0,
+      84.0,
+      86.0,
+      88.0,
+      90.0,
+      92.0,
+      94.0,
+      96.0,
+      98.0
+     ],
+     "degrees": [
+      0,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    },
+    {
+     "frames": [
+      128.0,
+      190.0
+     ],
+     "keys_before": 63,
+     "keys_after": 2,
+     "breaks": [
+      128.0,
+      190.0
+     ],
+     "degrees": [
+      0
+     ],
+     "dropped_hold_key": null
+    },
+    {
+     "frames": [
+      213.0,
+      240.0
+     ],
+     "keys_before": 28,
+     "keys_after": 2,
+     "breaks": [
+      213.0,
+      240.0
+     ],
+     "degrees": [
+      0
+     ],
+     "dropped_hold_key": null
+    },
+    {
+     "frames": [
+      340.0,
+      378.0
+     ],
+     "keys_before": 39,
+     "keys_after": 2,
+     "breaks": [
+      340.0,
+      378.0
+     ],
+     "degrees": [
+      0
+     ],
+     "dropped_hold_key": null
+    }
+   ],
+   "keys_before": 220,
+   "keys_after": 27,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 73,
+   "frames_checked": 374
+  },
+  {
+   "owner": "B036 | Speedboat coordinates",
+   "path": "location",
+   "index": 1,
+   "runs": [
+    {
+     "frames": [
+      9.0,
+      98.0
+     ],
+     "keys_before": 90,
+     "keys_after": 36,
+     "breaks": [
+      9.0,
+      16.0,
+      18.0,
+      20.0,
+      22.0,
+      24.0,
+      26.0,
+      28.0,
+      30.0,
+      32.0,
+      34.0,
+      36.0,
+      38.0,
+      40.0,
+      42.0,
+      44.0,
+      60.0,
+      62.0,
+      64.0,
+      66.0,
+      68.0,
+      70.0,
+      72.0,
+      74.0,
+      76.0,
+      78.0,
+      80.0,
+      82.0,
+      84.0,
+      86.0,
+      88.0,
+      90.0,
+      92.0,
+      94.0,
+      96.0,
+      98.0
+     ],
+     "degrees": [
+      0,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      0,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    },
+    {
+     "frames": [
+      128.0,
+      190.0
+     ],
+     "keys_before": 63,
+     "keys_after": 2,
+     "breaks": [
+      128.0,
+      190.0
+     ],
+     "degrees": [
+      0
+     ],
+     "dropped_hold_key": null
+    },
+    {
+     "frames": [
+      213.0,
+      240.0
+     ],
+     "keys_before": 28,
+     "keys_after": 2,
+     "breaks": [
+      213.0,
+      240.0
+     ],
+     "degrees": [
+      0
+     ],
+     "dropped_hold_key": null
+    },
+    {
+     "frames": [
+      340.0,
+      378.0
+     ],
+     "keys_before": 39,
+     "keys_after": 2,
+     "breaks": [
+      340.0,
+      378.0
+     ],
+     "degrees": [
+      0
+     ],
+     "dropped_hold_key": null
+    }
+   ],
+   "keys_before": 220,
+   "keys_after": 42,
+   "max_err": 1.1920928955078125e-07,
+   "worst_frame": 23,
+   "frames_checked": 374
+  },
+  {
+   "owner": "B036 | Speedboat coordinates",
+   "path": "location",
+   "index": 2,
+   "runs": [
+    {
+     "frames": [
+      9.0,
+      98.0
+     ],
+     "keys_before": 90,
+     "keys_after": 21,
+     "breaks": [
+      9.0,
+      60.0,
+      62.0,
+      64.0,
+      66.0,
+      68.0,
+      70.0,
+      72.0,
+      74.0,
+      76.0,
+      78.0,
+      80.0,
+      82.0,
+      84.0,
+      86.0,
+      88.0,
+      90.0,
+      92.0,
+      94.0,
+      96.0,
+      98.0
+     ],
+     "degrees": [
+      0,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    },
+    {
+     "frames": [
+      128.0,
+      190.0
+     ],
+     "keys_before": 63,
+     "keys_after": 32,
+     "breaks": [
+      128.0,
+      130.0,
+      132.0,
+      134.0,
+      136.0,
+      138.0,
+      140.0,
+      142.0,
+      144.0,
+      146.0,
+      148.0,
+      150.0,
+      152.0,
+      154.0,
+      156.0,
+      158.0,
+      160.0,
+      162.0,
+      164.0,
+      166.0,
+      168.0,
+      170.0,
+      172.0,
+      174.0,
+      176.0,
+      178.0,
+      180.0,
+      182.0,
+      184.0,
+      186.0,
+      188.0,
+      190.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    },
+    {
+     "frames": [
+      213.0,
+      240.0
+     ],
+     "keys_before": 28,
+     "keys_after": 15,
+     "breaks": [
+      213.0,
+      214.0,
+      216.0,
+      218.0,
+      220.0,
+      222.0,
+      224.0,
+      226.0,
+      228.0,
+      230.0,
+      232.0,
+      234.0,
+      236.0,
+      238.0,
+      240.0
+     ],
+     "degrees": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    },
+    {
+     "frames": [
+      340.0,
+      378.0
+     ],
+     "keys_before": 39,
+     "keys_after": 20,
+     "breaks": [
+      340.0,
+      342.0,
+      344.0,
+      346.0,
+      348.0,
+      350.0,
+      352.0,
+      354.0,
+      356.0,
+      358.0,
+      360.0,
+      362.0,
+      364.0,
+      366.0,
+      368.0,
+      370.0,
+      372.0,
+      374.0,
+      376.0,
+      378.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    }
+   ],
+   "keys_before": 220,
+   "keys_after": 88,
+   "max_err": 2.384185791015625e-07,
+   "worst_frame": 227,
+   "frames_checked": 374
+  },
+  {
+   "owner": "B036 | Speedboat coordinates",
+   "path": "rotation_euler",
+   "index": 0,
+   "runs": [
+    {
+     "frames": [
+      9.0,
+      98.0
+     ],
+     "keys_before": 90,
+     "keys_after": 39,
+     "breaks": [
+      9.0,
+      11.0,
+      13.0,
+      15.0,
+      18.0,
+      23.0,
+      26.0,
+      29.0,
+      31.0,
+      33.0,
+      35.0,
+      37.0,
+      39.0,
+      41.0,
+      43.0,
+      45.0,
+      47.0,
+      49.0,
+      51.0,
+      53.0,
+      55.0,
+      57.0,
+      59.0,
+      61.0,
+      63.0,
+      65.0,
+      67.0,
+      69.0,
+      71.0,
+      74.0,
+      80.0,
+      83.0,
+      85.0,
+      87.0,
+      89.0,
+      91.0,
+      93.0,
+      95.0,
+      97.0,
+      98.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 98.0
+    }
+   ],
+   "keys_before": 90,
+   "keys_after": 39,
+   "max_err": 3.2186508178710938e-06,
+   "worst_frame": 79,
+   "frames_checked": 94
+  },
+  {
+   "owner": "B037 | Lift houseboat",
+   "path": "location",
+   "index": 2,
+   "runs": [
+    {
+     "frames": [
+      264.0,
+      302.0
+     ],
+     "keys_before": 39,
+     "keys_after": 20,
+     "breaks": [
+      264.0,
+      266.0,
+      268.0,
+      270.0,
+      272.0,
+      274.0,
+      276.0,
+      278.0,
+      280.0,
+      282.0,
+      284.0,
+      286.0,
+      288.0,
+      290.0,
+      292.0,
+      294.0,
+      296.0,
+      298.0,
+      300.0,
+      302.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    }
+   ],
+   "keys_before": 39,
+   "keys_after": 20,
+   "max_err": 1.1920928955078125e-07,
+   "worst_frame": 267,
+   "frames_checked": 43
+  },
+  {
+   "owner": "B037 | Lift speedboat",
+   "path": "location",
+   "index": 2,
+   "runs": [
+    {
+     "frames": [
+      213.0,
+      240.0
+     ],
+     "keys_before": 28,
+     "keys_after": 15,
+     "breaks": [
+      213.0,
+      214.0,
+      216.0,
+      218.0,
+      220.0,
+      222.0,
+      224.0,
+      226.0,
+      228.0,
+      230.0,
+      232.0,
+      234.0,
+      236.0,
+      238.0,
+      240.0
+     ],
+     "degrees": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    },
+    {
+     "frames": [
+      340.0,
+      378.0
+     ],
+     "keys_before": 39,
+     "keys_after": 20,
+     "breaks": [
+      340.0,
+      342.0,
+      344.0,
+      346.0,
+      348.0,
+      350.0,
+      352.0,
+      354.0,
+      356.0,
+      358.0,
+      360.0,
+      362.0,
+      364.0,
+      366.0,
+      368.0,
+      370.0,
+      372.0,
+      374.0,
+      376.0,
+      378.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    }
+   ],
+   "keys_before": 68,
+   "keys_after": 36,
+   "max_err": 2.384185791015625e-07,
+   "worst_frame": 237,
+   "frames_checked": 177
+  },
+  {
+   "owner": "B037 | Suspended XY",
+   "path": "location",
+   "index": 2,
+   "runs": [
+    {
+     "frames": [
+      128.0,
+      190.0
+     ],
+     "keys_before": 63,
+     "keys_after": 32,
+     "breaks": [
+      128.0,
+      130.0,
+      132.0,
+      134.0,
+      136.0,
+      138.0,
+      140.0,
+      142.0,
+      144.0,
+      146.0,
+      148.0,
+      150.0,
+      152.0,
+      154.0,
+      156.0,
+      158.0,
+      160.0,
+      162.0,
+      164.0,
+      166.0,
+      168.0,
+      170.0,
+      172.0,
+      174.0,
+      176.0,
+      178.0,
+      180.0,
+      182.0,
+      184.0,
+      186.0,
+      188.0,
+      190.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    }
+   ],
+   "keys_before": 63,
+   "keys_after": 32,
+   "max_err": 1.1920928955078125e-07,
+   "worst_frame": 171,
+   "frames_checked": 67
+  },
+  {
+   "owner": "B038 | Plumb line",
+   "path": "scale",
+   "index": 0,
+   "runs": [
+    {
+     "frames": [
+      127.0,
+      190.0
+     ],
+     "keys_before": 64,
+     "keys_after": 2,
+     "breaks": [
+      127.0,
+      128.0,
+      190.0
+     ],
+     "degrees": [
+      1,
+      0
+     ],
+     "dropped_hold_key": 190.0
+    },
+    {
+     "frames": [
+      213.0,
+      240.0
+     ],
+     "keys_before": 28,
+     "keys_after": 2,
+     "breaks": [
+      213.0,
+      240.0
+     ],
+     "degrees": [
+      0
+     ],
+     "dropped_hold_key": null
+    },
+    {
+     "frames": [
+      340.0,
+      378.0
+     ],
+     "keys_before": 39,
+     "keys_after": 2,
+     "breaks": [
+      340.0,
+      378.0
+     ],
+     "degrees": [
+      0
+     ],
+     "dropped_hold_key": null
+    }
+   ],
+   "keys_before": 133,
+   "keys_after": 8,
+   "max_err": 0.0,
+   "worst_frame": null,
+   "frames_checked": 406
+  },
+  {
+   "owner": "B038 | Plumb line",
+   "path": "scale",
+   "index": 1,
+   "runs": [
+    {
+     "frames": [
+      127.0,
+      190.0
+     ],
+     "keys_before": 64,
+     "keys_after": 2,
+     "breaks": [
+      127.0,
+      128.0,
+      190.0
+     ],
+     "degrees": [
+      1,
+      0
+     ],
+     "dropped_hold_key": 190.0
+    },
+    {
+     "frames": [
+      213.0,
+      240.0
+     ],
+     "keys_before": 28,
+     "keys_after": 2,
+     "breaks": [
+      213.0,
+      240.0
+     ],
+     "degrees": [
+      0
+     ],
+     "dropped_hold_key": null
+    },
+    {
+     "frames": [
+      340.0,
+      378.0
+     ],
+     "keys_before": 39,
+     "keys_after": 2,
+     "breaks": [
+      340.0,
+      378.0
+     ],
+     "degrees": [
+      0
+     ],
+     "dropped_hold_key": null
+    }
+   ],
+   "keys_before": 133,
+   "keys_after": 8,
+   "max_err": 0.0,
+   "worst_frame": null,
+   "frames_checked": 406
+  },
+  {
+   "owner": "B038 | Plumb line",
+   "path": "scale",
+   "index": 2,
+   "runs": [
+    {
+     "frames": [
+      127.0,
+      190.0
+     ],
+     "keys_before": 64,
+     "keys_after": 32,
+     "breaks": [
+      127.0,
+      128.0,
+      132.0,
+      134.0,
+      136.0,
+      138.0,
+      140.0,
+      142.0,
+      144.0,
+      146.0,
+      148.0,
+      150.0,
+      152.0,
+      154.0,
+      156.0,
+      158.0,
+      160.0,
+      162.0,
+      164.0,
+      166.0,
+      168.0,
+      170.0,
+      172.0,
+      174.0,
+      176.0,
+      178.0,
+      180.0,
+      182.0,
+      184.0,
+      186.0,
+      188.0,
+      190.0
+     ],
+     "degrees": [
+      1,
+      0,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    },
+    {
+     "frames": [
+      213.0,
+      240.0
+     ],
+     "keys_before": 28,
+     "keys_after": 15,
+     "breaks": [
+      213.0,
+      214.0,
+      216.0,
+      218.0,
+      220.0,
+      222.0,
+      224.0,
+      226.0,
+      228.0,
+      230.0,
+      232.0,
+      234.0,
+      236.0,
+      238.0,
+      240.0
+     ],
+     "degrees": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    },
+    {
+     "frames": [
+      340.0,
+      378.0
+     ],
+     "keys_before": 39,
+     "keys_after": 20,
+     "breaks": [
+      340.0,
+      342.0,
+      344.0,
+      346.0,
+      348.0,
+      350.0,
+      352.0,
+      354.0,
+      356.0,
+      358.0,
+      360.0,
+      362.0,
+      364.0,
+      366.0,
+      368.0,
+      370.0,
+      372.0,
+      374.0,
+      376.0,
+      378.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    }
+   ],
+   "keys_before": 133,
+   "keys_after": 69,
+   "max_err": 2.384185791015625e-07,
+   "worst_frame": 239,
+   "frames_checked": 406
+  },
+  {
+   "owner": "B039 | Vertical projection canoe",
+   "path": "scale",
+   "index": 0,
+   "runs": [
+    {
+     "frames": [
+      550.0,
+      580.0
+     ],
+     "keys_before": 31,
+     "keys_after": 6,
+     "breaks": [
+      550.0,
+      554.0,
+      556.0,
+      558.0,
+      560.0,
+      562.0,
+      580.0
+     ],
+     "degrees": [
+      0,
+      2,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 580.0
+    },
+    {
+     "frames": [
+      583.0,
+      598.0
+     ],
+     "keys_before": 16,
+     "keys_after": 8,
+     "breaks": [
+      583.0,
+      585.0,
+      587.0,
+      589.0,
+      591.0,
+      593.0,
+      595.0,
+      597.0,
+      598.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 598.0
+    }
+   ],
+   "keys_before": 47,
+   "keys_after": 14,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 559,
+   "frames_checked": 53
+  },
+  {
+   "owner": "B039 | Vertical projection canoe",
+   "path": "scale",
+   "index": 1,
+   "runs": [
+    {
+     "frames": [
+      550.0,
+      580.0
+     ],
+     "keys_before": 31,
+     "keys_after": 6,
+     "breaks": [
+      550.0,
+      554.0,
+      556.0,
+      558.0,
+      560.0,
+      562.0,
+      580.0
+     ],
+     "degrees": [
+      0,
+      2,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 580.0
+    },
+    {
+     "frames": [
+      583.0,
+      598.0
+     ],
+     "keys_before": 16,
+     "keys_after": 8,
+     "breaks": [
+      583.0,
+      585.0,
+      587.0,
+      589.0,
+      591.0,
+      593.0,
+      595.0,
+      597.0,
+      598.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 598.0
+    }
+   ],
+   "keys_before": 47,
+   "keys_after": 14,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 559,
+   "frames_checked": 53
+  },
+  {
+   "owner": "B039 | Vertical projection canoe",
+   "path": "scale",
+   "index": 2,
+   "runs": [
+    {
+     "frames": [
+      550.0,
+      583.0
+     ],
+     "keys_before": 34,
+     "keys_after": 18,
+     "breaks": [
+      550.0,
+      551.0,
+      553.0,
+      555.0,
+      557.0,
+      559.0,
+      561.0,
+      563.0,
+      565.0,
+      567.0,
+      569.0,
+      571.0,
+      573.0,
+      575.0,
+      577.0,
+      579.0,
+      581.0,
+      583.0
+     ],
+     "degrees": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    }
+   ],
+   "keys_before": 36,
+   "keys_after": 20,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 568,
+   "frames_checked": 53
+  },
+  {
+   "owner": "B039 | Vertical projection carrack",
+   "path": "scale",
+   "index": 0,
+   "runs": [
+    {
+     "frames": [
+      565.0,
+      595.0
+     ],
+     "keys_before": 31,
+     "keys_after": 6,
+     "breaks": [
+      565.0,
+      569.0,
+      571.0,
+      573.0,
+      575.0,
+      577.0,
+      595.0
+     ],
+     "degrees": [
+      0,
+      2,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 595.0
+    },
+    {
+     "frames": [
+      598.0,
+      613.0
+     ],
+     "keys_before": 16,
+     "keys_after": 8,
+     "breaks": [
+      598.0,
+      600.0,
+      602.0,
+      604.0,
+      606.0,
+      608.0,
+      610.0,
+      612.0,
+      613.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 613.0
+    }
+   ],
+   "keys_before": 47,
+   "keys_after": 14,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 574,
+   "frames_checked": 53
+  },
+  {
+   "owner": "B039 | Vertical projection carrack",
+   "path": "scale",
+   "index": 1,
+   "runs": [
+    {
+     "frames": [
+      565.0,
+      595.0
+     ],
+     "keys_before": 31,
+     "keys_after": 6,
+     "breaks": [
+      565.0,
+      569.0,
+      571.0,
+      573.0,
+      575.0,
+      577.0,
+      595.0
+     ],
+     "degrees": [
+      0,
+      2,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 595.0
+    },
+    {
+     "frames": [
+      598.0,
+      613.0
+     ],
+     "keys_before": 16,
+     "keys_after": 8,
+     "breaks": [
+      598.0,
+      600.0,
+      602.0,
+      604.0,
+      606.0,
+      608.0,
+      610.0,
+      612.0,
+      613.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 613.0
+    }
+   ],
+   "keys_before": 47,
+   "keys_after": 14,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 574,
+   "frames_checked": 53
+  },
+  {
+   "owner": "B039 | Vertical projection carrack",
+   "path": "scale",
+   "index": 2,
+   "runs": [
+    {
+     "frames": [
+      565.0,
+      598.0
+     ],
+     "keys_before": 34,
+     "keys_after": 18,
+     "breaks": [
+      565.0,
+      566.0,
+      568.0,
+      570.0,
+      572.0,
+      574.0,
+      576.0,
+      578.0,
+      580.0,
+      582.0,
+      584.0,
+      586.0,
+      588.0,
+      590.0,
+      592.0,
+      594.0,
+      596.0,
+      598.0
+     ],
+     "degrees": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    }
+   ],
+   "keys_before": 36,
+   "keys_after": 20,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 583,
+   "frames_checked": 53
+  },
+  {
+   "owner": "B039 | Vertical projection coracle",
+   "path": "scale",
+   "index": 0,
+   "runs": [
+    {
+     "frames": [
+      545.0,
+      575.0
+     ],
+     "keys_before": 31,
+     "keys_after": 6,
+     "breaks": [
+      545.0,
+      549.0,
+      551.0,
+      553.0,
+      555.0,
+      557.0,
+      575.0
+     ],
+     "degrees": [
+      0,
+      2,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 575.0
+    },
+    {
+     "frames": [
+      578.0,
+      593.0
+     ],
+     "keys_before": 16,
+     "keys_after": 8,
+     "breaks": [
+      578.0,
+      580.0,
+      582.0,
+      584.0,
+      586.0,
+      588.0,
+      590.0,
+      592.0,
+      593.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 593.0
+    }
+   ],
+   "keys_before": 47,
+   "keys_after": 14,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 554,
+   "frames_checked": 53
+  },
+  {
+   "owner": "B039 | Vertical projection coracle",
+   "path": "scale",
+   "index": 1,
+   "runs": [
+    {
+     "frames": [
+      545.0,
+      575.0
+     ],
+     "keys_before": 31,
+     "keys_after": 6,
+     "breaks": [
+      545.0,
+      549.0,
+      551.0,
+      553.0,
+      555.0,
+      557.0,
+      575.0
+     ],
+     "degrees": [
+      0,
+      2,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 575.0
+    },
+    {
+     "frames": [
+      578.0,
+      593.0
+     ],
+     "keys_before": 16,
+     "keys_after": 8,
+     "breaks": [
+      578.0,
+      580.0,
+      582.0,
+      584.0,
+      586.0,
+      588.0,
+      590.0,
+      592.0,
+      593.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 593.0
+    }
+   ],
+   "keys_before": 47,
+   "keys_after": 14,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 554,
+   "frames_checked": 53
+  },
+  {
+   "owner": "B039 | Vertical projection coracle",
+   "path": "scale",
+   "index": 2,
+   "runs": [
+    {
+     "frames": [
+      545.0,
+      578.0
+     ],
+     "keys_before": 34,
+     "keys_after": 18,
+     "breaks": [
+      545.0,
+      546.0,
+      548.0,
+      550.0,
+      552.0,
+      554.0,
+      556.0,
+      558.0,
+      560.0,
+      562.0,
+      564.0,
+      566.0,
+      568.0,
+      570.0,
+      572.0,
+      574.0,
+      576.0,
+      578.0
+     ],
+     "degrees": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    }
+   ],
+   "keys_before": 36,
+   "keys_after": 20,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 563,
+   "frames_checked": 53
+  },
+  {
+   "owner": "B039 | Vertical projection cutter",
+   "path": "scale",
+   "index": 0,
+   "runs": [
+    {
+     "frames": [
+      590.0,
+      620.0
+     ],
+     "keys_before": 31,
+     "keys_after": 6,
+     "breaks": [
+      590.0,
+      594.0,
+      596.0,
+      598.0,
+      600.0,
+      602.0,
+      620.0
+     ],
+     "degrees": [
+      0,
+      2,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 620.0
+    },
+    {
+     "frames": [
+      623.0,
+      638.0
+     ],
+     "keys_before": 16,
+     "keys_after": 8,
+     "breaks": [
+      623.0,
+      625.0,
+      627.0,
+      629.0,
+      631.0,
+      633.0,
+      635.0,
+      637.0,
+      638.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 638.0
+    }
+   ],
+   "keys_before": 47,
+   "keys_after": 14,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 599,
+   "frames_checked": 53
+  },
+  {
+   "owner": "B039 | Vertical projection cutter",
+   "path": "scale",
+   "index": 1,
+   "runs": [
+    {
+     "frames": [
+      590.0,
+      620.0
+     ],
+     "keys_before": 31,
+     "keys_after": 6,
+     "breaks": [
+      590.0,
+      594.0,
+      596.0,
+      598.0,
+      600.0,
+      602.0,
+      620.0
+     ],
+     "degrees": [
+      0,
+      2,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 620.0
+    },
+    {
+     "frames": [
+      623.0,
+      638.0
+     ],
+     "keys_before": 16,
+     "keys_after": 8,
+     "breaks": [
+      623.0,
+      625.0,
+      627.0,
+      629.0,
+      631.0,
+      633.0,
+      635.0,
+      637.0,
+      638.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 638.0
+    }
+   ],
+   "keys_before": 47,
+   "keys_after": 14,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 599,
+   "frames_checked": 53
+  },
+  {
+   "owner": "B039 | Vertical projection cutter",
+   "path": "scale",
+   "index": 2,
+   "runs": [
+    {
+     "frames": [
+      590.0,
+      623.0
+     ],
+     "keys_before": 34,
+     "keys_after": 18,
+     "breaks": [
+      590.0,
+      591.0,
+      593.0,
+      595.0,
+      597.0,
+      599.0,
+      601.0,
+      603.0,
+      605.0,
+      607.0,
+      609.0,
+      611.0,
+      613.0,
+      615.0,
+      617.0,
+      619.0,
+      621.0,
+      623.0
+     ],
+     "degrees": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    }
+   ],
+   "keys_before": 36,
+   "keys_after": 20,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 608,
+   "frames_checked": 53
+  },
+  {
+   "owner": "B039 | Vertical projection galleon",
+   "path": "scale",
+   "index": 0,
+   "runs": [
+    {
+     "frames": [
+      570.0,
+      600.0
+     ],
+     "keys_before": 31,
+     "keys_after": 6,
+     "breaks": [
+      570.0,
+      574.0,
+      576.0,
+      578.0,
+      580.0,
+      582.0,
+      600.0
+     ],
+     "degrees": [
+      0,
+      2,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 600.0
+    },
+    {
+     "frames": [
+      603.0,
+      618.0
+     ],
+     "keys_before": 16,
+     "keys_after": 8,
+     "breaks": [
+      603.0,
+      605.0,
+      607.0,
+      609.0,
+      611.0,
+      613.0,
+      615.0,
+      617.0,
+      618.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 618.0
+    }
+   ],
+   "keys_before": 47,
+   "keys_after": 14,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 579,
+   "frames_checked": 53
+  },
+  {
+   "owner": "B039 | Vertical projection galleon",
+   "path": "scale",
+   "index": 1,
+   "runs": [
+    {
+     "frames": [
+      570.0,
+      600.0
+     ],
+     "keys_before": 31,
+     "keys_after": 6,
+     "breaks": [
+      570.0,
+      574.0,
+      576.0,
+      578.0,
+      580.0,
+      582.0,
+      600.0
+     ],
+     "degrees": [
+      0,
+      2,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 600.0
+    },
+    {
+     "frames": [
+      603.0,
+      618.0
+     ],
+     "keys_before": 16,
+     "keys_after": 8,
+     "breaks": [
+      603.0,
+      605.0,
+      607.0,
+      609.0,
+      611.0,
+      613.0,
+      615.0,
+      617.0,
+      618.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 618.0
+    }
+   ],
+   "keys_before": 47,
+   "keys_after": 14,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 579,
+   "frames_checked": 53
+  },
+  {
+   "owner": "B039 | Vertical projection galleon",
+   "path": "scale",
+   "index": 2,
+   "runs": [
+    {
+     "frames": [
+      570.0,
+      603.0
+     ],
+     "keys_before": 34,
+     "keys_after": 18,
+     "breaks": [
+      570.0,
+      571.0,
+      573.0,
+      575.0,
+      577.0,
+      579.0,
+      581.0,
+      583.0,
+      585.0,
+      587.0,
+      589.0,
+      591.0,
+      593.0,
+      595.0,
+      597.0,
+      599.0,
+      601.0,
+      603.0
+     ],
+     "degrees": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    }
+   ],
+   "keys_before": 36,
+   "keys_after": 20,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 588,
+   "frames_checked": 53
+  },
+  {
+   "owner": "B039 | Vertical projection hovercraft",
+   "path": "scale",
+   "index": 0,
+   "runs": [
+    {
+     "frames": [
+      580.0,
+      610.0
+     ],
+     "keys_before": 31,
+     "keys_after": 6,
+     "breaks": [
+      580.0,
+      584.0,
+      586.0,
+      588.0,
+      590.0,
+      592.0,
+      610.0
+     ],
+     "degrees": [
+      0,
+      2,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 610.0
+    },
+    {
+     "frames": [
+      613.0,
+      628.0
+     ],
+     "keys_before": 16,
+     "keys_after": 8,
+     "breaks": [
+      613.0,
+      615.0,
+      617.0,
+      619.0,
+      621.0,
+      623.0,
+      625.0,
+      627.0,
+      628.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 628.0
+    }
+   ],
+   "keys_before": 47,
+   "keys_after": 14,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 589,
+   "frames_checked": 53
+  },
+  {
+   "owner": "B039 | Vertical projection hovercraft",
+   "path": "scale",
+   "index": 1,
+   "runs": [
+    {
+     "frames": [
+      580.0,
+      610.0
+     ],
+     "keys_before": 31,
+     "keys_after": 6,
+     "breaks": [
+      580.0,
+      584.0,
+      586.0,
+      588.0,
+      590.0,
+      592.0,
+      610.0
+     ],
+     "degrees": [
+      0,
+      2,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 610.0
+    },
+    {
+     "frames": [
+      613.0,
+      628.0
+     ],
+     "keys_before": 16,
+     "keys_after": 8,
+     "breaks": [
+      613.0,
+      615.0,
+      617.0,
+      619.0,
+      621.0,
+      623.0,
+      625.0,
+      627.0,
+      628.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 628.0
+    }
+   ],
+   "keys_before": 47,
+   "keys_after": 14,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 589,
+   "frames_checked": 53
+  },
+  {
+   "owner": "B039 | Vertical projection hovercraft",
+   "path": "scale",
+   "index": 2,
+   "runs": [
+    {
+     "frames": [
+      580.0,
+      613.0
+     ],
+     "keys_before": 34,
+     "keys_after": 18,
+     "breaks": [
+      580.0,
+      581.0,
+      583.0,
+      585.0,
+      587.0,
+      589.0,
+      591.0,
+      593.0,
+      595.0,
+      597.0,
+      599.0,
+      601.0,
+      603.0,
+      605.0,
+      607.0,
+      609.0,
+      611.0,
+      613.0
+     ],
+     "degrees": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    }
+   ],
+   "keys_before": 36,
+   "keys_after": 20,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 598,
+   "frames_checked": 53
+  },
+  {
+   "owner": "B039 | Vertical projection kayak",
+   "path": "scale",
+   "index": 0,
+   "runs": [
+    {
+     "frames": [
+      555.0,
+      585.0
+     ],
+     "keys_before": 31,
+     "keys_after": 6,
+     "breaks": [
+      555.0,
+      559.0,
+      561.0,
+      563.0,
+      565.0,
+      567.0,
+      585.0
+     ],
+     "degrees": [
+      0,
+      2,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 585.0
+    },
+    {
+     "frames": [
+      588.0,
+      603.0
+     ],
+     "keys_before": 16,
+     "keys_after": 8,
+     "breaks": [
+      588.0,
+      590.0,
+      592.0,
+      594.0,
+      596.0,
+      598.0,
+      600.0,
+      602.0,
+      603.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 603.0
+    }
+   ],
+   "keys_before": 47,
+   "keys_after": 14,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 564,
+   "frames_checked": 53
+  },
+  {
+   "owner": "B039 | Vertical projection kayak",
+   "path": "scale",
+   "index": 1,
+   "runs": [
+    {
+     "frames": [
+      555.0,
+      585.0
+     ],
+     "keys_before": 31,
+     "keys_after": 6,
+     "breaks": [
+      555.0,
+      559.0,
+      561.0,
+      563.0,
+      565.0,
+      567.0,
+      585.0
+     ],
+     "degrees": [
+      0,
+      2,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 585.0
+    },
+    {
+     "frames": [
+      588.0,
+      603.0
+     ],
+     "keys_before": 16,
+     "keys_after": 8,
+     "breaks": [
+      588.0,
+      590.0,
+      592.0,
+      594.0,
+      596.0,
+      598.0,
+      600.0,
+      602.0,
+      603.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 603.0
+    }
+   ],
+   "keys_before": 47,
+   "keys_after": 14,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 564,
+   "frames_checked": 53
+  },
+  {
+   "owner": "B039 | Vertical projection kayak",
+   "path": "scale",
+   "index": 2,
+   "runs": [
+    {
+     "frames": [
+      555.0,
+      588.0
+     ],
+     "keys_before": 34,
+     "keys_after": 18,
+     "breaks": [
+      555.0,
+      556.0,
+      558.0,
+      560.0,
+      562.0,
+      564.0,
+      566.0,
+      568.0,
+      570.0,
+      572.0,
+      574.0,
+      576.0,
+      578.0,
+      580.0,
+      582.0,
+      584.0,
+      586.0,
+      588.0
+     ],
+     "degrees": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    }
+   ],
+   "keys_before": 36,
+   "keys_after": 20,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 573,
+   "frames_checked": 53
+  },
+  {
+   "owner": "B039 | Vertical projection longship",
+   "path": "scale",
+   "index": 0,
+   "runs": [
+    {
+     "frames": [
+      560.0,
+      590.0
+     ],
+     "keys_before": 31,
+     "keys_after": 6,
+     "breaks": [
+      560.0,
+      564.0,
+      566.0,
+      568.0,
+      570.0,
+      572.0,
+      590.0
+     ],
+     "degrees": [
+      0,
+      2,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 590.0
+    },
+    {
+     "frames": [
+      593.0,
+      608.0
+     ],
+     "keys_before": 16,
+     "keys_after": 8,
+     "breaks": [
+      593.0,
+      595.0,
+      597.0,
+      599.0,
+      601.0,
+      603.0,
+      605.0,
+      607.0,
+      608.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 608.0
+    }
+   ],
+   "keys_before": 47,
+   "keys_after": 14,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 569,
+   "frames_checked": 53
+  },
+  {
+   "owner": "B039 | Vertical projection longship",
+   "path": "scale",
+   "index": 1,
+   "runs": [
+    {
+     "frames": [
+      560.0,
+      590.0
+     ],
+     "keys_before": 31,
+     "keys_after": 6,
+     "breaks": [
+      560.0,
+      564.0,
+      566.0,
+      568.0,
+      570.0,
+      572.0,
+      590.0
+     ],
+     "degrees": [
+      0,
+      2,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 590.0
+    },
+    {
+     "frames": [
+      593.0,
+      608.0
+     ],
+     "keys_before": 16,
+     "keys_after": 8,
+     "breaks": [
+      593.0,
+      595.0,
+      597.0,
+      599.0,
+      601.0,
+      603.0,
+      605.0,
+      607.0,
+      608.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 608.0
+    }
+   ],
+   "keys_before": 47,
+   "keys_after": 14,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 569,
+   "frames_checked": 53
+  },
+  {
+   "owner": "B039 | Vertical projection longship",
+   "path": "scale",
+   "index": 2,
+   "runs": [
+    {
+     "frames": [
+      560.0,
+      593.0
+     ],
+     "keys_before": 34,
+     "keys_after": 18,
+     "breaks": [
+      560.0,
+      561.0,
+      563.0,
+      565.0,
+      567.0,
+      569.0,
+      571.0,
+      573.0,
+      575.0,
+      577.0,
+      579.0,
+      581.0,
+      583.0,
+      585.0,
+      587.0,
+      589.0,
+      591.0,
+      593.0
+     ],
+     "degrees": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    }
+   ],
+   "keys_before": 36,
+   "keys_after": 20,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 578,
+   "frames_checked": 53
+  },
+  {
+   "owner": "B039 | Vertical projection runabout",
+   "path": "scale",
+   "index": 0,
+   "runs": [
+    {
+     "frames": [
+      540.0,
+      570.0
+     ],
+     "keys_before": 31,
+     "keys_after": 6,
+     "breaks": [
+      540.0,
+      544.0,
+      546.0,
+      548.0,
+      550.0,
+      552.0,
+      570.0
+     ],
+     "degrees": [
+      0,
+      2,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 570.0
+    },
+    {
+     "frames": [
+      573.0,
+      588.0
+     ],
+     "keys_before": 16,
+     "keys_after": 8,
+     "breaks": [
+      573.0,
+      575.0,
+      577.0,
+      579.0,
+      581.0,
+      583.0,
+      585.0,
+      587.0,
+      588.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 588.0
+    }
+   ],
+   "keys_before": 47,
+   "keys_after": 14,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 549,
+   "frames_checked": 53
+  },
+  {
+   "owner": "B039 | Vertical projection runabout",
+   "path": "scale",
+   "index": 1,
+   "runs": [
+    {
+     "frames": [
+      540.0,
+      570.0
+     ],
+     "keys_before": 31,
+     "keys_after": 6,
+     "breaks": [
+      540.0,
+      544.0,
+      546.0,
+      548.0,
+      550.0,
+      552.0,
+      570.0
+     ],
+     "degrees": [
+      0,
+      2,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 570.0
+    },
+    {
+     "frames": [
+      573.0,
+      588.0
+     ],
+     "keys_before": 16,
+     "keys_after": 8,
+     "breaks": [
+      573.0,
+      575.0,
+      577.0,
+      579.0,
+      581.0,
+      583.0,
+      585.0,
+      587.0,
+      588.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 588.0
+    }
+   ],
+   "keys_before": 47,
+   "keys_after": 14,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 549,
+   "frames_checked": 53
+  },
+  {
+   "owner": "B039 | Vertical projection runabout",
+   "path": "scale",
+   "index": 2,
+   "runs": [
+    {
+     "frames": [
+      540.0,
+      573.0
+     ],
+     "keys_before": 34,
+     "keys_after": 18,
+     "breaks": [
+      540.0,
+      541.0,
+      543.0,
+      545.0,
+      547.0,
+      549.0,
+      551.0,
+      553.0,
+      555.0,
+      557.0,
+      559.0,
+      561.0,
+      563.0,
+      565.0,
+      567.0,
+      569.0,
+      571.0,
+      573.0
+     ],
+     "degrees": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    }
+   ],
+   "keys_before": 36,
+   "keys_after": 20,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 558,
+   "frames_checked": 53
+  },
+  {
+   "owner": "B039 | Vertical projection trireme",
+   "path": "scale",
+   "index": 0,
+   "runs": [
+    {
+     "frames": [
+      585.0,
+      615.0
+     ],
+     "keys_before": 31,
+     "keys_after": 6,
+     "breaks": [
+      585.0,
+      589.0,
+      591.0,
+      593.0,
+      595.0,
+      597.0,
+      615.0
+     ],
+     "degrees": [
+      0,
+      2,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 615.0
+    },
+    {
+     "frames": [
+      618.0,
+      633.0
+     ],
+     "keys_before": 16,
+     "keys_after": 8,
+     "breaks": [
+      618.0,
+      620.0,
+      622.0,
+      624.0,
+      626.0,
+      628.0,
+      630.0,
+      632.0,
+      633.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 633.0
+    }
+   ],
+   "keys_before": 47,
+   "keys_after": 14,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 594,
+   "frames_checked": 53
+  },
+  {
+   "owner": "B039 | Vertical projection trireme",
+   "path": "scale",
+   "index": 1,
+   "runs": [
+    {
+     "frames": [
+      585.0,
+      615.0
+     ],
+     "keys_before": 31,
+     "keys_after": 6,
+     "breaks": [
+      585.0,
+      589.0,
+      591.0,
+      593.0,
+      595.0,
+      597.0,
+      615.0
+     ],
+     "degrees": [
+      0,
+      2,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 615.0
+    },
+    {
+     "frames": [
+      618.0,
+      633.0
+     ],
+     "keys_before": 16,
+     "keys_after": 8,
+     "breaks": [
+      618.0,
+      620.0,
+      622.0,
+      624.0,
+      626.0,
+      628.0,
+      630.0,
+      632.0,
+      633.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 633.0
+    }
+   ],
+   "keys_before": 47,
+   "keys_after": 14,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 594,
+   "frames_checked": 53
+  },
+  {
+   "owner": "B039 | Vertical projection trireme",
+   "path": "scale",
+   "index": 2,
+   "runs": [
+    {
+     "frames": [
+      585.0,
+      618.0
+     ],
+     "keys_before": 34,
+     "keys_after": 18,
+     "breaks": [
+      585.0,
+      586.0,
+      588.0,
+      590.0,
+      592.0,
+      594.0,
+      596.0,
+      598.0,
+      600.0,
+      602.0,
+      604.0,
+      606.0,
+      608.0,
+      610.0,
+      612.0,
+      614.0,
+      616.0,
+      618.0
+     ],
+     "degrees": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    }
+   ],
+   "keys_before": 36,
+   "keys_after": 20,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 603,
+   "frames_checked": 53
+  },
+  {
+   "owner": "B039 | Vertical projection yacht",
+   "path": "scale",
+   "index": 0,
+   "runs": [
+    {
+     "frames": [
+      575.0,
+      605.0
+     ],
+     "keys_before": 31,
+     "keys_after": 6,
+     "breaks": [
+      575.0,
+      579.0,
+      581.0,
+      583.0,
+      585.0,
+      587.0,
+      605.0
+     ],
+     "degrees": [
+      0,
+      2,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 605.0
+    },
+    {
+     "frames": [
+      608.0,
+      623.0
+     ],
+     "keys_before": 16,
+     "keys_after": 8,
+     "breaks": [
+      608.0,
+      610.0,
+      612.0,
+      614.0,
+      616.0,
+      618.0,
+      620.0,
+      622.0,
+      623.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 623.0
+    }
+   ],
+   "keys_before": 47,
+   "keys_after": 14,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 584,
+   "frames_checked": 53
+  },
+  {
+   "owner": "B039 | Vertical projection yacht",
+   "path": "scale",
+   "index": 1,
+   "runs": [
+    {
+     "frames": [
+      575.0,
+      605.0
+     ],
+     "keys_before": 31,
+     "keys_after": 6,
+     "breaks": [
+      575.0,
+      579.0,
+      581.0,
+      583.0,
+      585.0,
+      587.0,
+      605.0
+     ],
+     "degrees": [
+      0,
+      2,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 605.0
+    },
+    {
+     "frames": [
+      608.0,
+      623.0
+     ],
+     "keys_before": 16,
+     "keys_after": 8,
+     "breaks": [
+      608.0,
+      610.0,
+      612.0,
+      614.0,
+      616.0,
+      618.0,
+      620.0,
+      622.0,
+      623.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 623.0
+    }
+   ],
+   "keys_before": 47,
+   "keys_after": 14,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 584,
+   "frames_checked": 53
+  },
+  {
+   "owner": "B039 | Vertical projection yacht",
+   "path": "scale",
+   "index": 2,
+   "runs": [
+    {
+     "frames": [
+      575.0,
+      608.0
+     ],
+     "keys_before": 34,
+     "keys_after": 18,
+     "breaks": [
+      575.0,
+      576.0,
+      578.0,
+      580.0,
+      582.0,
+      584.0,
+      586.0,
+      588.0,
+      590.0,
+      592.0,
+      594.0,
+      596.0,
+      598.0,
+      600.0,
+      602.0,
+      604.0,
+      606.0,
+      608.0
+     ],
+     "degrees": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    }
+   ],
+   "keys_before": 36,
+   "keys_after": 20,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 593,
+   "frames_checked": 53
+  },
+  {
+   "owner": "B045 | speed",
+   "path": "scale",
+   "index": 0,
+   "runs": [
+    {
+     "frames": [
+      1490.0,
+      1503.0
+     ],
+     "keys_before": 14,
+     "keys_after": 8,
+     "breaks": [
+      1490.0,
+      1492.0,
+      1494.0,
+      1496.0,
+      1498.0,
+      1499.0,
+      1501.0,
+      1503.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    }
+   ],
+   "keys_before": 17,
+   "keys_after": 11,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 1497,
+   "frames_checked": 74
+  },
+  {
+   "owner": "B045 | speed",
+   "path": "scale",
+   "index": 1,
+   "runs": [
+    {
+     "frames": [
+      1490.0,
+      1503.0
+     ],
+     "keys_before": 14,
+     "keys_after": 8,
+     "breaks": [
+      1490.0,
+      1492.0,
+      1494.0,
+      1496.0,
+      1498.0,
+      1499.0,
+      1501.0,
+      1503.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    }
+   ],
+   "keys_before": 17,
+   "keys_after": 11,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 1497,
+   "frames_checked": 74
+  },
+  {
+   "owner": "B045 | speed",
+   "path": "scale",
+   "index": 2,
+   "runs": [
+    {
+     "frames": [
+      1490.0,
+      1503.0
+     ],
+     "keys_before": 14,
+     "keys_after": 8,
+     "breaks": [
+      1490.0,
+      1492.0,
+      1494.0,
+      1496.0,
+      1498.0,
+      1499.0,
+      1501.0,
+      1503.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    }
+   ],
+   "keys_before": 17,
+   "keys_after": 11,
+   "max_err": 5.960464477539063e-08,
+   "worst_frame": 1497,
+   "frames_checked": 74
+  },
+  {
+   "owner": "B048 | Phosphor projection",
+   "path": "scale",
+   "index": 0,
+   "runs": [
+    {
+     "frames": [
+      1842.0,
+      1950.0
+     ],
+     "keys_before": 109,
+     "keys_after": 34,
+     "breaks": [
+      1842.0,
+      1848.0,
+      1854.0,
+      1860.0,
+      1866.0,
+      1872.0,
+      1878.0,
+      1884.0,
+      1889.0,
+      1893.0,
+      1897.0,
+      1901.0,
+      1904.0,
+      1907.0,
+      1910.0,
+      1913.0,
+      1916.0,
+      1918.0,
+      1920.0,
+      1922.0,
+      1924.0,
+      1926.0,
+      1928.0,
+      1930.0,
+      1932.0,
+      1934.0,
+      1936.0,
+      1938.0,
+      1940.0,
+      1942.0,
+      1944.0,
+      1946.0,
+      1948.0,
+      1950.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    }
+   ],
+   "keys_before": 109,
+   "keys_after": 34,
+   "max_err": 3.5762786865234375e-06,
+   "worst_frame": 1879,
+   "frames_checked": 113
+  },
+  {
+   "owner": "B048 | Phosphor projection",
+   "path": "scale",
+   "index": 1,
+   "runs": [
+    {
+     "frames": [
+      1842.0,
+      1950.0
+     ],
+     "keys_before": 109,
+     "keys_after": 34,
+     "breaks": [
+      1842.0,
+      1848.0,
+      1854.0,
+      1860.0,
+      1866.0,
+      1872.0,
+      1878.0,
+      1884.0,
+      1889.0,
+      1893.0,
+      1897.0,
+      1901.0,
+      1904.0,
+      1907.0,
+      1910.0,
+      1913.0,
+      1916.0,
+      1918.0,
+      1920.0,
+      1922.0,
+      1924.0,
+      1926.0,
+      1928.0,
+      1930.0,
+      1932.0,
+      1934.0,
+      1936.0,
+      1938.0,
+      1940.0,
+      1942.0,
+      1944.0,
+      1946.0,
+      1948.0,
+      1950.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    }
+   ],
+   "keys_before": 109,
+   "keys_after": 34,
+   "max_err": 3.5762786865234375e-06,
+   "worst_frame": 1879,
+   "frames_checked": 113
+  },
+  {
+   "owner": "B048 | Phosphor projection",
+   "path": "scale",
+   "index": 2,
+   "runs": [
+    {
+     "frames": [
+      1842.0,
+      1950.0
+     ],
+     "keys_before": 109,
+     "keys_after": 34,
+     "breaks": [
+      1842.0,
+      1848.0,
+      1854.0,
+      1860.0,
+      1866.0,
+      1872.0,
+      1878.0,
+      1884.0,
+      1889.0,
+      1893.0,
+      1897.0,
+      1901.0,
+      1904.0,
+      1907.0,
+      1910.0,
+      1913.0,
+      1916.0,
+      1918.0,
+      1920.0,
+      1922.0,
+      1924.0,
+      1926.0,
+      1928.0,
+      1930.0,
+      1932.0,
+      1934.0,
+      1936.0,
+      1938.0,
+      1940.0,
+      1942.0,
+      1944.0,
+      1946.0,
+      1948.0,
+      1950.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    }
+   ],
+   "keys_before": 109,
+   "keys_after": 34,
+   "max_err": 3.5762786865234375e-06,
+   "worst_frame": 1879,
+   "frames_checked": 113
+  },
+  {
+   "owner": "Camera | Wide \u2192 Tray",
+   "path": "location",
+   "index": 0,
+   "runs": [
+    {
+     "frames": [
+      1.0,
+      97.0
+     ],
+     "keys_before": 97,
+     "keys_after": 2,
+     "breaks": [
+      1.0,
+      97.0
+     ],
+     "degrees": [
+      0
+     ],
+     "dropped_hold_key": null
+    },
+    {
+     "frames": [
+      1842.0,
+      1962.0
+     ],
+     "keys_before": 121,
+     "keys_after": 55,
+     "breaks": [
+      1842.0,
+      1843.0,
+      1845.0,
+      1847.0,
+      1849.0,
+      1851.0,
+      1853.0,
+      1855.0,
+      1857.0,
+      1859.0,
+      1861.0,
+      1863.0,
+      1865.0,
+      1868.0,
+      1870.0,
+      1872.0,
+      1874.0,
+      1876.0,
+      1878.0,
+      1880.0,
+      1882.0,
+      1884.0,
+      1886.0,
+      1888.0,
+      1890.0,
+      1892.0,
+      1894.0,
+      1896.0,
+      1898.0,
+      1900.0,
+      1902.0,
+      1904.0,
+      1907.0,
+      1909.0,
+      1911.0,
+      1913.0,
+      1915.0,
+      1917.0,
+      1919.0,
+      1930.0,
+      1931.0,
+      1933.0,
+      1935.0,
+      1937.0,
+      1939.0,
+      1941.0,
+      1943.0,
+      1947.0,
+      1950.0,
+      1952.0,
+      1954.0,
+      1956.0,
+      1958.0,
+      1960.0,
+      1962.0
+     ],
+     "degrees": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    }
+   ],
+   "keys_before": 218,
+   "keys_after": 57,
+   "max_err": 2.1457672119140625e-06,
+   "worst_frame": 1948,
+   "frames_checked": 1962
+  },
+  {
+   "owner": "Camera | Wide \u2192 Tray",
+   "path": "location",
+   "index": 1,
+   "runs": [
+    {
+     "frames": [
+      1.0,
+      97.0
+     ],
+     "keys_before": 97,
+     "keys_after": 48,
+     "breaks": [
+      1.0,
+      3.0,
+      5.0,
+      7.0,
+      9.0,
+      11.0,
+      13.0,
+      15.0,
+      17.0,
+      19.0,
+      22.0,
+      24.0,
+      26.0,
+      28.0,
+      30.0,
+      32.0,
+      34.0,
+      36.0,
+      38.0,
+      40.0,
+      42.0,
+      44.0,
+      46.0,
+      48.0,
+      50.0,
+      52.0,
+      54.0,
+      56.0,
+      58.0,
+      60.0,
+      64.0,
+      65.0,
+      67.0,
+      69.0,
+      71.0,
+      73.0,
+      75.0,
+      77.0,
+      79.0,
+      81.0,
+      83.0,
+      85.0,
+      87.0,
+      89.0,
+      91.0,
+      93.0,
+      95.0,
+      97.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    },
+    {
+     "frames": [
+      1842.0,
+      1962.0
+     ],
+     "keys_before": 121,
+     "keys_after": 55,
+     "breaks": [
+      1842.0,
+      1844.0,
+      1846.0,
+      1848.0,
+      1850.0,
+      1852.0,
+      1854.0,
+      1856.0,
+      1858.0,
+      1860.0,
+      1862.0,
+      1864.0,
+      1866.0,
+      1868.0,
+      1870.0,
+      1872.0,
+      1874.0,
+      1876.0,
+      1878.0,
+      1880.0,
+      1882.0,
+      1884.0,
+      1886.0,
+      1891.0,
+      1893.0,
+      1895.0,
+      1897.0,
+      1899.0,
+      1901.0,
+      1903.0,
+      1905.0,
+      1907.0,
+      1909.0,
+      1911.0,
+      1913.0,
+      1915.0,
+      1917.0,
+      1919.0,
+      1930.0,
+      1932.0,
+      1934.0,
+      1936.0,
+      1938.0,
+      1940.0,
+      1942.0,
+      1944.0,
+      1947.0,
+      1948.0,
+      1950.0,
+      1952.0,
+      1954.0,
+      1956.0,
+      1958.0,
+      1960.0,
+      1962.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    }
+   ],
+   "keys_before": 218,
+   "keys_after": 103,
+   "max_err": 3.814697265625e-06,
+   "worst_frame": 1929,
+   "frames_checked": 1962
+  },
+  {
+   "owner": "Camera | Wide \u2192 Tray",
+   "path": "location",
+   "index": 2,
+   "runs": [
+    {
+     "frames": [
+      1.0,
+      97.0
+     ],
+     "keys_before": 97,
+     "keys_after": 48,
+     "breaks": [
+      1.0,
+      3.0,
+      5.0,
+      7.0,
+      9.0,
+      11.0,
+      13.0,
+      15.0,
+      17.0,
+      19.0,
+      21.0,
+      23.0,
+      25.0,
+      27.0,
+      29.0,
+      31.0,
+      33.0,
+      35.0,
+      37.0,
+      39.0,
+      42.0,
+      44.0,
+      46.0,
+      48.0,
+      50.0,
+      52.0,
+      54.0,
+      56.0,
+      58.0,
+      60.0,
+      62.0,
+      64.0,
+      66.0,
+      68.0,
+      70.0,
+      72.0,
+      74.0,
+      76.0,
+      78.0,
+      81.0,
+      83.0,
+      85.0,
+      87.0,
+      89.0,
+      91.0,
+      93.0,
+      95.0,
+      97.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    },
+    {
+     "frames": [
+      1842.0,
+      1962.0
+     ],
+     "keys_before": 121,
+     "keys_after": 42,
+     "breaks": [
+      1842.0,
+      1844.0,
+      1846.0,
+      1848.0,
+      1850.0,
+      1853.0,
+      1856.0,
+      1864.0,
+      1867.0,
+      1870.0,
+      1873.0,
+      1876.0,
+      1879.0,
+      1882.0,
+      1885.0,
+      1888.0,
+      1891.0,
+      1895.0,
+      1900.0,
+      1903.0,
+      1906.0,
+      1908.0,
+      1910.0,
+      1912.0,
+      1914.0,
+      1916.0,
+      1918.0,
+      1930.0,
+      1932.0,
+      1934.0,
+      1936.0,
+      1938.0,
+      1940.0,
+      1943.0,
+      1948.0,
+      1951.0,
+      1952.0,
+      1954.0,
+      1956.0,
+      1958.0,
+      1960.0,
+      1962.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    }
+   ],
+   "keys_before": 218,
+   "keys_after": 90,
+   "max_err": 3.0994415283203125e-06,
+   "worst_frame": 1863,
+   "frames_checked": 1962
+  },
+  {
+   "owner": "Camera | Wide \u2192 Tray",
+   "path": "rotation_euler",
+   "index": 0,
+   "runs": [
+    {
+     "frames": [
+      1.0,
+      97.0
+     ],
+     "keys_before": 97,
+     "keys_after": 43,
+     "breaks": [
+      1.0,
+      3.0,
+      5.0,
+      7.0,
+      9.0,
+      11.0,
+      13.0,
+      15.0,
+      18.0,
+      23.0,
+      26.0,
+      29.0,
+      31.0,
+      33.0,
+      35.0,
+      37.0,
+      39.0,
+      41.0,
+      43.0,
+      45.0,
+      47.0,
+      49.0,
+      51.0,
+      53.0,
+      55.0,
+      57.0,
+      59.0,
+      61.0,
+      63.0,
+      65.0,
+      67.0,
+      69.0,
+      71.0,
+      74.0,
+      80.0,
+      83.0,
+      85.0,
+      87.0,
+      89.0,
+      91.0,
+      93.0,
+      95.0,
+      97.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "dropped_hold_key": null
+    },
+    {
+     "frames": [
+      1842.0,
+      1962.0
+     ],
+     "keys_before": 121,
+     "keys_after": 11,
+     "breaks": [
+      1842.0,
+      1853.0,
+      1866.0,
+      1880.0,
+      1886.0,
+      1892.0,
+      1903.0,
+      1908.0,
+      1910.0,
+      1914.0,
+      1918.0,
+      1962.0
+     ],
+     "degrees": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      0
+     ],
+     "dropped_hold_key": 1962.0
+    }
+   ],
+   "keys_before": 218,
+   "keys_after": 54,
+   "max_err": 3.5762786865234375e-06,
+   "worst_frame": 1868,
+   "frames_checked": 1962
+  }
+ ],
+ "baked_dense_pending": [
+  {
+   "owner": "Camera | Wide \u2192 Tray",
+   "path": "rotation_euler",
+   "index": 1,
+   "keys": 218
+  },
+  {
+   "owner": "Camera | Wide \u2192 Tray",
+   "path": "rotation_euler",
+   "index": 2,
+   "keys": 218
+  },
+  {
+   "owner": "Fleet | Houseboat.001",
+   "path": "delta_location",
+   "index": 2,
+   "keys": 34
+  },
+  {
+   "owner": "Function | Home",
+   "path": "scale",
+   "index": 0,
+   "keys": 88
+  },
+  {
+   "owner": "Function | Home",
+   "path": "scale",
+   "index": 1,
+   "keys": 88
+  },
+  {
+   "owner": "Function | Home",
+   "path": "scale",
+   "index": 2,
+   "keys": 88
+  },
+  {
+   "owner": "Function | Patrol",
+   "path": "scale",
+   "index": 0,
+   "keys": 243
+  },
+  {
+   "owner": "Function | Patrol",
+   "path": "scale",
+   "index": 1,
+   "keys": 243
+  },
+  {
+   "owner": "Function | Patrol",
+   "path": "scale",
+   "index": 2,
+   "keys": 243
+  },
+  {
+   "owner": "Head | canoe",
+   "path": "location",
+   "index": 0,
+   "keys": 100
+  },
+  {
+   "owner": "Head | canoe",
+   "path": "scale",
+   "index": 1,
+   "keys": 99
+  },
+  {
+   "owner": "Head | canoe",
+   "path": "scale",
+   "index": 2,
+   "keys": 99
+  },
+  {
+   "owner": "Head | carrack",
+   "path": "location",
+   "index": 0,
+   "keys": 100
+  },
+  {
+   "owner": "Head | carrack",
+   "path": "scale",
+   "index": 1,
+   "keys": 99
+  },
+  {
+   "owner": "Head | carrack",
+   "path": "scale",
+   "index": 2,
+   "keys": 99
+  },
+  {
+   "owner": "Head | coracle",
+   "path": "location",
+   "index": 0,
+   "keys": 101
+  },
+  {
+   "owner": "Head | coracle",
+   "path": "scale",
+   "index": 1,
+   "keys": 100
+  },
+  {
+   "owner": "Head | coracle",
+   "path": "scale",
+   "index": 2,
+   "keys": 100
+  },
+  {
+   "owner": "Head | cutter",
+   "path": "scale",
+   "index": 1,
+   "keys": 99
+  },
+  {
+   "owner": "Head | cutter",
+   "path": "scale",
+   "index": 2,
+   "keys": 99
+  },
+  {
+   "owner": "Head | cutter",
+   "path": "location",
+   "index": 0,
+   "keys": 99
+  },
+  {
+   "owner": "Head | galleon",
+   "path": "location",
+   "index": 0,
+   "keys": 99
+  },
+  {
+   "owner": "Head | galleon",
+   "path": "scale",
+   "index": 1,
+   "keys": 98
+  },
+  {
+   "owner": "Head | galleon",
+   "path": "scale",
+   "index": 2,
+   "keys": 98
+  },
+  {
+   "owner": "Head | hovercraft",
+   "path": "location",
+   "index": 0,
+   "keys": 100
+  },
+  {
+   "owner": "Head | hovercraft",
+   "path": "scale",
+   "index": 1,
+   "keys": 99
+  },
+  {
+   "owner": "Head | hovercraft",
+   "path": "scale",
+   "index": 2,
+   "keys": 99
+  },
+  {
+   "owner": "Head | kayak",
+   "path": "location",
+   "index": 0,
+   "keys": 101
+  },
+  {
+   "owner": "Head | kayak",
+   "path": "scale",
+   "index": 1,
+   "keys": 100
+  },
+  {
+   "owner": "Head | kayak",
+   "path": "scale",
+   "index": 2,
+   "keys": 100
+  },
+  {
+   "owner": "Head | longship",
+   "path": "location",
+   "index": 0,
+   "keys": 101
+  },
+  {
+   "owner": "Head | longship",
+   "path": "scale",
+   "index": 1,
+   "keys": 100
+  },
+  {
+   "owner": "Head | longship",
+   "path": "scale",
+   "index": 2,
+   "keys": 100
+  },
+  {
+   "owner": "Head | runabout",
+   "path": "location",
+   "index": 0,
+   "keys": 101
+  },
+  {
+   "owner": "Head | runabout",
+   "path": "scale",
+   "index": 1,
+   "keys": 100
+  },
+  {
+   "owner": "Head | runabout",
+   "path": "scale",
+   "index": 2,
+   "keys": 100
+  },
+  {
+   "owner": "Head | trireme",
+   "path": "location",
+   "index": 0,
+   "keys": 100
+  },
+  {
+   "owner": "Head | trireme",
+   "path": "scale",
+   "index": 1,
+   "keys": 99
+  },
+  {
+   "owner": "Head | trireme",
+   "path": "scale",
+   "index": 2,
+   "keys": 99
+  },
+  {
+   "owner": "Head | yacht",
+   "path": "location",
+   "index": 0,
+   "keys": 100
+  },
+  {
+   "owner": "Head | yacht",
+   "path": "scale",
+   "index": 1,
+   "keys": 99
+  },
+  {
+   "owner": "Head | yacht",
+   "path": "scale",
+   "index": 2,
+   "keys": 99
+  },
+  {
+   "owner": "Length | canoe",
+   "path": "scale",
+   "index": 0,
+   "keys": 102
+  },
+  {
+   "owner": "Length | canoe",
+   "path": "scale",
+   "index": 1,
+   "keys": 102
+  },
+  {
+   "owner": "Length | canoe",
+   "path": "scale",
+   "index": 2,
+   "keys": 102
+  },
+  {
+   "owner": "Length | carrack",
+   "path": "scale",
+   "index": 0,
+   "keys": 102
+  },
+  {
+   "owner": "Length | carrack",
+   "path": "scale",
+   "index": 1,
+   "keys": 102
+  },
+  {
+   "owner": "Length | carrack",
+   "path": "scale",
+   "index": 2,
+   "keys": 102
+  },
+  {
+   "owner": "Length | coracle",
+   "path": "scale",
+   "index": 0,
+   "keys": 103
+  },
+  {
+   "owner": "Length | coracle",
+   "path": "scale",
+   "index": 1,
+   "keys": 103
+  },
+  {
+   "owner": "Length | coracle",
+   "path": "scale",
+   "index": 2,
+   "keys": 103
+  },
+  {
+   "owner": "Length | cutter",
+   "path": "scale",
+   "index": 0,
+   "keys": 101
+  },
+  {
+   "owner": "Length | cutter",
+   "path": "scale",
+   "index": 1,
+   "keys": 101
+  },
+  {
+   "owner": "Length | cutter",
+   "path": "scale",
+   "index": 2,
+   "keys": 101
+  },
+  {
+   "owner": "Length | galleon",
+   "path": "scale",
+   "index": 0,
+   "keys": 101
+  },
+  {
+   "owner": "Length | galleon",
+   "path": "scale",
+   "index": 1,
+   "keys": 101
+  },
+  {
+   "owner": "Length | galleon",
+   "path": "scale",
+   "index": 2,
+   "keys": 101
+  },
+  {
+   "owner": "Length | hovercraft",
+   "path": "scale",
+   "index": 0,
+   "keys": 102
+  },
+  {
+   "owner": "Length | hovercraft",
+   "path": "scale",
+   "index": 1,
+   "keys": 102
+  },
+  {
+   "owner": "Length | hovercraft",
+   "path": "scale",
+   "index": 2,
+   "keys": 102
+  },
+  {
+   "owner": "Length | kayak",
+   "path": "scale",
+   "index": 0,
+   "keys": 103
+  },
+  {
+   "owner": "Length | kayak",
+   "path": "scale",
+   "index": 1,
+   "keys": 103
+  },
+  {
+   "owner": "Length | kayak",
+   "path": "scale",
+   "index": 2,
+   "keys": 103
+  },
+  {
+   "owner": "Length | longship",
+   "path": "scale",
+   "index": 0,
+   "keys": 103
+  },
+  {
+   "owner": "Length | longship",
+   "path": "scale",
+   "index": 1,
+   "keys": 103
+  },
+  {
+   "owner": "Length | longship",
+   "path": "scale",
+   "index": 2,
+   "keys": 103
+  },
+  {
+   "owner": "Length | runabout",
+   "path": "scale",
+   "index": 0,
+   "keys": 103
+  },
+  {
+   "owner": "Length | runabout",
+   "path": "scale",
+   "index": 1,
+   "keys": 103
+  },
+  {
+   "owner": "Length | runabout",
+   "path": "scale",
+   "index": 2,
+   "keys": 103
+  },
+  {
+   "owner": "Length | trireme",
+   "path": "scale",
+   "index": 0,
+   "keys": 102
+  },
+  {
+   "owner": "Length | trireme",
+   "path": "scale",
+   "index": 1,
+   "keys": 102
+  },
+  {
+   "owner": "Length | trireme",
+   "path": "scale",
+   "index": 2,
+   "keys": 102
+  },
+  {
+   "owner": "Length | yacht",
+   "path": "scale",
+   "index": 0,
+   "keys": 102
+  },
+  {
+   "owner": "Length | yacht",
+   "path": "scale",
+   "index": 1,
+   "keys": 102
+  },
+  {
+   "owner": "Length | yacht",
+   "path": "scale",
+   "index": 2,
+   "keys": 102
+  },
+  {
+   "owner": "Map pin | canoe",
+   "path": "location",
+   "index": 2,
+   "keys": 100
+  },
+  {
+   "owner": "Map pin | canoe",
+   "path": "rotation_euler",
+   "index": 0,
+   "keys": 100
+  },
+  {
+   "owner": "Map pin | carrack",
+   "path": "location",
+   "index": 2,
+   "keys": 100
+  },
+  {
+   "owner": "Map pin | carrack",
+   "path": "rotation_euler",
+   "index": 0,
+   "keys": 100
+  },
+  {
+   "owner": "Map pin | coracle",
+   "path": "location",
+   "index": 2,
+   "keys": 101
+  },
+  {
+   "owner": "Map pin | coracle",
+   "path": "rotation_euler",
+   "index": 0,
+   "keys": 101
+  },
+  {
+   "owner": "Map pin | cutter",
+   "path": "location",
+   "index": 2,
+   "keys": 99
+  },
+  {
+   "owner": "Map pin | cutter",
+   "path": "rotation_euler",
+   "index": 0,
+   "keys": 99
+  },
+  {
+   "owner": "Map pin | galleon",
+   "path": "location",
+   "index": 2,
+   "keys": 99
+  },
+  {
+   "owner": "Map pin | galleon",
+   "path": "rotation_euler",
+   "index": 0,
+   "keys": 99
+  },
+  {
+   "owner": "Map pin | hovercraft",
+   "path": "location",
+   "index": 2,
+   "keys": 100
+  },
+  {
+   "owner": "Map pin | hovercraft",
+   "path": "rotation_euler",
+   "index": 0,
+   "keys": 100
+  },
+  {
+   "owner": "Map pin | kayak",
+   "path": "location",
+   "index": 2,
+   "keys": 101
+  },
+  {
+   "owner": "Map pin | kayak",
+   "path": "rotation_euler",
+   "index": 0,
+   "keys": 101
+  },
+  {
+   "owner": "Map pin | longship",
+   "path": "location",
+   "index": 2,
+   "keys": 101
+  },
+  {
+   "owner": "Map pin | longship",
+   "path": "rotation_euler",
+   "index": 0,
+   "keys": 101
+  },
+  {
+   "owner": "Map pin | runabout",
+   "path": "location",
+   "index": 2,
+   "keys": 101
+  },
+  {
+   "owner": "Map pin | runabout",
+   "path": "rotation_euler",
+   "index": 0,
+   "keys": 101
+  },
+  {
+   "owner": "Map pin | trireme",
+   "path": "location",
+   "index": 2,
+   "keys": 100
+  },
+  {
+   "owner": "Map pin | trireme",
+   "path": "rotation_euler",
+   "index": 0,
+   "keys": 100
+  },
+  {
+   "owner": "Map pin | yacht",
+   "path": "location",
+   "index": 2,
+   "keys": 100
+  },
+  {
+   "owner": "Map pin | yacht",
+   "path": "rotation_euler",
+   "index": 0,
+   "keys": 100
+  },
+  {
+   "owner": "Third slot | ,",
+   "path": "scale",
+   "index": 0,
+   "keys": 12
+  },
+  {
+   "owner": "Third slot | ,",
+   "path": "scale",
+   "index": 1,
+   "keys": 12
+  },
+  {
+   "owner": "Third slot | ,",
+   "path": "scale",
+   "index": 2,
+   "keys": 12
+  },
+  {
+   "owner": "Third slot | 0",
+   "path": "scale",
+   "index": 0,
+   "keys": 17
+  },
+  {
+   "owner": "Third slot | 0",
+   "path": "scale",
+   "index": 1,
+   "keys": 17
+  },
+  {
+   "owner": "Third slot | 0",
+   "path": "scale",
+   "index": 2,
+   "keys": 17
+  },
+  {
+   "owner": "Third slot | 3",
+   "path": "scale",
+   "index": 0,
+   "keys": 10
+  },
+  {
+   "owner": "Third slot | 3",
+   "path": "scale",
+   "index": 1,
+   "keys": 10
+  },
+  {
+   "owner": "Third slot | 3",
+   "path": "scale",
+   "index": 2,
+   "keys": 10
+  },
+  {
+   "owner": "Third slot | 4",
+   "path": "scale",
+   "index": 0,
+   "keys": 13
+  },
+  {
+   "owner": "Third slot | 4",
+   "path": "scale",
+   "index": 1,
+   "keys": 13
+  },
+  {
+   "owner": "Third slot | 4",
+   "path": "scale",
+   "index": 2,
+   "keys": 13
+  },
+  {
+   "owner": "Word | speedboat",
+   "path": "delta_location",
+   "index": 0,
+   "keys": 216
+  },
+  {
+   "owner": "Word | speedboat",
+   "path": "delta_location",
+   "index": 1,
+   "keys": 216
+  },
+  {
+   "owner": "Word | speedboat",
+   "path": "delta_location",
+   "index": 2,
+   "keys": 216
+  }
+ ],
+ "u3_vs_v3_length": {
+  "galleon": [
+   1.354921492,
+   1.390559366
+  ],
+  "yacht": [
+   1.338693971,
+   1.349731949
+  ],
+  "runabout": [
+   1.177236937,
+   1.233518472
+  ],
+  "canoe": [
+   0.918999983,
+   1.024778035
+  ],
+  "kayak": [
+   0.918999993,
+   1.155933768
+  ],
+  "coracle": [
+   0.967197086,
+   0.98962108
+  ],
+  "longship": [
+   0.779724988,
+   1.292396918
+  ],
+  "trireme": [
+   0.818232653,
+   0.892528817
+  ],
+  "carrack": [
+   1.026320026,
+   1.263680812
+  ],
+  "hovercraft": [
+   1.338999995,
+   1.289663308
+  ],
+  "houseboat": [
+   0.709000001,
+   0.936967767
+  ],
+  "speedboat": [
+   0.709000003,
+   1.217366084
+  ]
+ },
+ "arrows": {
+  "boats": [
+   "galleon",
+   "yacht",
+   "runabout",
+   "canoe",
+   "kayak",
+   "coracle",
+   "longship",
+   "trireme",
+   "carrack",
+   "hovercraft",
+   "houseboat",
+   "speedboat",
+   "cutter"
+  ],
+  "drawn_on_in_u4": [
+   "galleon",
+   "yacht",
+   "runabout",
+   "canoe",
+   "kayak",
+   "coracle",
+   "longship",
+   "trireme",
+   "carrack",
+   "hovercraft",
+   "houseboat",
+   "speedboat",
+   "cutter"
+  ],
+  "hub_z": 0.1442,
+  "story_axes_kept_as_props": [
+   "Arrowhead",
+   "Arrowhead.001",
+   "Arrowhead.014",
+   "History | Arrow",
+   "Size | Arrow",
+   "Speed | Arrow"
+  ]
+ },
+ "leader_anchors": {
+  "B035 | Copper line": {
+   "line": "B035 | Copper line",
+   "carried_from": "unit3-build/spec/leaders.json",
+   "v3_life": [
+    [
+     1,
+     46
+    ]
+   ],
+   "recon_f1_vs_v3": 0.08451436136021112
+  },
+  "Leader thread | houseboat": {
+   "line": "Leader thread | houseboat",
+   "carried_from": "unit3-build/spec/leaders.json",
+   "v3_life": [
+    [
+     1,
+     46
+    ]
+   ],
+   "recon_f1_vs_v3": 0.06130552401109594
+  },
+  "Leader thread | carrack": {
+   "line": "Leader thread | carrack",
+   "carried_from": "unit3-build/spec/leaders.json",
+   "v3_life": [
+    [
+     1,
+     16
+    ]
+   ],
+   "recon_f1_vs_v3": 0.002641479893405728
+  },
+  "B039 | Fine leader galleon": {
+   "line": "Filament | galleon",
+   "from_obj": "Map pin | galleon",
+   "to_obj": "Word | galleon",
+   "settled": 694,
+   "life": [
+    604,
+    1962
+   ],
+   "from_local_norm": 0.005000128176029491,
+   "to_local_norm": 0.3211527702172142,
+   "recon_settled": 4.645011369920846e-10,
+   "recon_median": 4.645011369920846e-10
+  },
+  "B039 | Fine leader yacht": {
+   "line": "Filament | yacht",
+   "from_obj": "Map pin | yacht",
+   "to_obj": "Word | yacht",
+   "settled": 694,
+   "life": [
+    604,
+    1962
+   ],
+   "from_local_norm": 0.00500010541488237,
+   "to_local_norm": 0.27312385873352574,
+   "recon_settled": 5.000842908053427e-10,
+   "recon_median": 5.000842908053427e-10
+  },
+  "B039 | Fine leader runabout": {
+   "line": "Filament | runabout",
+   "from_obj": "Map pin | runabout",
+   "to_obj": "Word | runabout",
+   "settled": 664,
+   "life": [
+    574,
+    1962
+   ],
+   "from_local_norm": 0.005000031048187401,
+   "to_local_norm": 0.35323593516040613,
+   "recon_settled": 5.683909628998283e-10,
+   "recon_median": 5.683909628998283e-10
+  },
+  "B039 | Fine leader canoe": {
+   "line": "Filament | canoe",
+   "from_obj": "Map pin | canoe",
+   "to_obj": "Word | canoe",
+   "settled": 664,
+   "life": [
+    574,
+    1962
+   ],
+   "from_local_norm": 0.00500002504195069,
+   "to_local_norm": 0.2663172049095056,
+   "recon_settled": 3.861792192895386e-10,
+   "recon_median": 3.861792192895386e-10
+  },
+  "B039 | Fine leader kayak": {
+   "line": "Filament | kayak",
+   "from_obj": "Map pin | kayak",
+   "to_obj": "Word | kayak",
+   "settled": 679,
+   "life": [
+    589,
+    1962
+   ],
+   "from_local_norm": 0.005000006210948442,
+   "to_local_norm": 0.27502227009704955,
+   "recon_settled": 4.945101647458059e-10,
+   "recon_median": 4.945101647458059e-10
+  },
+  "B039 | Fine leader coracle": {
+   "line": "Filament | coracle",
+   "from_obj": "Map pin | coracle",
+   "to_obj": "Word | coracle",
+   "settled": 664,
+   "life": [
+    574,
+    1962
+   ],
+   "from_local_norm": 0.004999919083291649,
+   "to_local_norm": 0.3075104288862764,
+   "recon_settled": 6.207672408751974e-10,
+   "recon_median": 6.207672408751974e-10
+  },
+  "B039 | Fine leader longship": {
+   "line": "Filament | longship",
+   "from_obj": "Map pin | longship",
+   "to_obj": "Word | longship",
+   "settled": 679,
+   "life": [
+    589,
+    1962
+   ],
+   "from_local_norm": 0.004999983391887316,
+   "to_local_norm": 0.3603001777771088,
+   "recon_settled": 5.946658849073409e-10,
+   "recon_median": 5.946658849073409e-10
+  },
+  "B039 | Fine leader trireme": {
+   "line": "Filament | trireme",
+   "from_obj": "Map pin | trireme",
+   "to_obj": "Word | trireme",
+   "settled": 709,
+   "life": [
+    619,
+    1962
+   ],
+   "from_local_norm": 0.005000098107822785,
+   "to_local_norm": 0.2817939437413473,
+   "recon_settled": 5.919920905971837e-10,
+   "recon_median": 5.919920905971837e-10
+  },
+  "B039 | Fine leader carrack": {
+   "line": "Filament | carrack",
+   "from_obj": "Map pin | carrack",
+   "to_obj": "Word | carrack",
+   "settled": 679,
+   "life": [
+    589,
+    1962
+   ],
+   "from_local_norm": 0.005000020866935058,
+   "to_local_norm": 0.3140116405221593,
+   "recon_settled": 5.119281648727819e-10,
+   "recon_median": 5.119281648727819e-10
+  },
+  "B039 | Fine leader hovercraft": {
+   "line": "Filament | hovercraft",
+   "from_obj": "Map pin | hovercraft",
+   "to_obj": "Word | hovercraft",
+   "settled": 694,
+   "life": [
+    604,
+    1962
+   ],
+   "from_local_norm": 0.005000043065304239,
+   "to_local_norm": 0.3685014325627785,
+   "recon_settled": 6.878342438533629e-10,
+   "recon_median": 6.878342438533629e-10
+  },
+  "B039 | Fine leader houseboat": {
+   "line": "Filament | houseboat",
+   "from_obj": "Map pin | houseboat",
+   "to_obj": "Word | houseboat",
+   "settled": 698,
+   "life": [
+    608,
+    1962
+   ],
+   "from_local_norm": 0.00500003770142986,
+   "to_local_norm": 0.13739272477783293,
+   "recon_settled": 4.424648890282601e-10,
+   "recon_median": 4.424648890282601e-10
+  },
+  "B039 | Fine leader speedboat": {
+   "line": "Filament | speedboat",
+   "from_obj": "Map pin | speedboat",
+   "to_obj": "Word | speedboat",
+   "settled": 698,
+   "life": [
+    608,
+    1962
+   ],
+   "from_local_norm": 0.004999939199086824,
+   "to_local_norm": 0.34423639016740004,
+   "recon_settled": 4.86550486549699e-10,
+   "recon_median": 4.86550486549699e-10
+  },
+  "B039 | Fine leader cutter": {
+   "line": "Filament | cutter",
+   "from_obj": "Map pin | cutter",
+   "to_obj": "Word | cutter",
+   "settled": 709,
+   "life": [
+    619,
+    1962
+   ],
+   "from_local_norm": 0.005000014518490221,
+   "to_local_norm": 0.3044935017280096,
+   "recon_settled": 7.361959238501645e-10,
+   "recon_median": 7.361959238501645e-10
+  }
+ },
+ "leaders_removed_story": [],
+ "leader_exits": {
+  "B035 | Copper line": [
+   [
+    1,
+    46
+   ]
+  ],
+  "Leader thread | houseboat": [
+   [
+    1,
+    46
+   ]
+  ],
+  "Leader thread | carrack": [
+   [
+    1,
+    16
+   ]
+  ],
+  "B039 | Fine leader galleon": [
+   [
+    604,
+    1962
+   ]
+  ],
+  "B039 | Fine leader yacht": [
+   [
+    604,
+    1962
+   ]
+  ],
+  "B039 | Fine leader runabout": [
+   [
+    574,
+    1962
+   ]
+  ],
+  "B039 | Fine leader canoe": [
+   [
+    574,
+    1962
+   ]
+  ],
+  "B039 | Fine leader kayak": [
+   [
+    589,
+    1962
+   ]
+  ],
+  "B039 | Fine leader coracle": [
+   [
+    574,
+    1962
+   ]
+  ],
+  "B039 | Fine leader longship": [
+   [
+    589,
+    1962
+   ]
+  ],
+  "B039 | Fine leader trireme": [
+   [
+    619,
+    1962
+   ]
+  ],
+  "B039 | Fine leader carrack": [
+   [
+    589,
+    1962
+   ]
+  ],
+  "B039 | Fine leader hovercraft": [
+   [
+    604,
+    1962
+   ]
+  ],
+  "B039 | Fine leader houseboat": [
+   [
+    608,
+    1962
+   ]
+  ],
+  "B039 | Fine leader speedboat": [
+   [
+    608,
+    1962
+   ]
+  ],
+  "B039 | Fine leader cutter": [
+   [
+    619,
+    1962
+   ]
+  ]
+ },
+ "print_hold": {
+  "visible_run": [
+   708,
+   791
+  ],
+  "full_scale": [
+   719,
+   778
+  ],
+  "hold_frame": 748,
+  "parent_v3": "Camera | Wide \u2192 Tray"
+ },
+ "sound": {
+  "flash_first_full": 696,
+  "shutter_sample": 1115243,
+  "takes": 14,
+  "bed": "u4-clean-bed.wav 3,139,200 samples = 1962 f"
+ },
+ "owned_todo_rows": [
+  "arrows.json.overlap_episodes\tkeep a shrink only where two heads overlap in WORLD space; Unit 3 static factors carried (canoe/kayak, houseboat/speedboat); cutter judged from world overlap\tLOCK-U3",
+  "boats_map.json.boats\tU4-RIG-FILLS spec-boats-map-fill.json (story values incl. cutter)\tU4-RIG-FILLS",
+  "camera.json.rig.controller\tU4-RIG-FILLS spec-camera-fill.json rig.controller\tU4-RIG-FILLS",
+  "camera.json.rig.prop\tU4-RIG-FILLS spec-camera-fill.json rig.prop\tU4-RIG-FILLS",
+  "camera.json.rig.start\tU4-RIG-FILLS spec-camera-fill.json rig.start\tU4-RIG-FILLS",
+  "camera.json.rig.end\tU4-RIG-FILLS spec-camera-fill.json rig.end\tU4-RIG-FILLS",
+  "camera.json.rig.look\tU4-RIG-FILLS spec-camera-fill.json rig.look\tU4-RIG-FILLS",
+  "camera.json.rig.target\tU4-RIG-FILLS spec-camera-fill.json rig.target\tU4-RIG-FILLS",
+  "camera.json.rig.track\tU4-RIG-FILLS spec-camera-fill.json rig.track\tU4-RIG-FILLS",
+  "camera.json.rig.constraint\tU4-RIG-FILLS spec-camera-fill.json rig.constraint\tU4-RIG-FILLS",
+  "camera.json.rig.rail_resolution\tU4-RIG-FILLS spec-camera-fill.json rig.rail_resolution\tU4-RIG-FILLS",
+  "camera.json.rig.camera_rail\tU4-RIG-FILLS spec-camera-fill.json rig.camera_rail\tU4-RIG-FILLS",
+  "camera.json.rig.aim_rail\tU4-RIG-FILLS spec-camera-fill.json rig.aim_rail\tU4-RIG-FILLS",
+  "camera.json.rig.dolly_keys\tU4-RIG-FILLS spec-camera-fill.json rig.dolly_keys\tU4-RIG-FILLS",
+  "camera.json.rig.aim_remap_keys\tU4-RIG-FILLS spec-camera-fill.json rig.aim_remap_keys\tU4-RIG-FILLS",
+  "camera.json.rig.reframe_for_map_true_xy\tU4-RIG-FILLS spec-camera-fill.json rig.reframe_for_map_true_xy\tU4-RIG-FILLS",
+  "camera.json.proof.worst_px\troundtrip\tROUNDTRIP",
+  "leaders.json.print.placement\tU4-GEN-INPUTS decision (default tray rim nearest camera, Unit 3 precedent)\tU4-GEN-INPUTS",
+  "photo.json.capture_frame\tderive_capture_frame on the v3 shutter-blade motion (C2 photo job)\tU4-PHOTO-C2",
+  "photo.json.capture_source\tC2 photo job probe log\tU4-PHOTO-C2",
+  "sound.json.mix.proof\tU4-COMPARE-GATE-AUDIO build_u4_audio sample proof\tU4-COMPARE-GATE-AUDIO",
+  "u4-hide-render.json.intended_diff_frames\troundtrip\tROUNDTRIP"
+ ],
+ "counts": {
+  "objects": 1376,
+  "kept": 1135,
+  "groups": {
+   "deleted:leftover": 100,
+   "excluded:kit_built": 141,
+   "rigged_assets:dictionary": 39,
+   "static_set": 636,
+   "u4_props:03.02   /   Size and history": 30,
+   "u4_props:03.04   /   Direction and comparison": 68,
+   "u4_props:04.01    /   Size, history and speed": 314,
+   "u4_props:05  \u2022  Terminal & keyboard": 2,
+   "u4_props:06  \u2022  B007   /   The idea": 1,
+   "u4_props:07  \u2022  B001\u201303   /   The task": 2,
+   "u4_props:B048  \u2022  Inside the computer": 3,
+   "u4_props:Printed surfaces": 33,
+   "u4_props:Scene Collection": 6,
+   "unit_camera": 1
+  },
+  "anim_channels": 568,
+  "static": 284,
+  "look": 403,
+  "decimated_channels": 53,
+  "hide_objects": 411,
+  "always_visible": 711,
+  "always_hidden": 13,
+  "delta_objects": 14
+ }
+}

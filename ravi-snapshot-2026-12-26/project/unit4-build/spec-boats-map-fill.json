@@ -1,0 +1,379 @@
+{
+ "job": "U4-RIG-FILLS",
+ "status": "fill only; the Unit 4 spec merge copies `boats` into spec/boats_map.json (never edited here)",
+ "hub": [
+  0.1,
+  -0.58,
+  0.1442
+ ],
+ "rule": "angle = constant azimuth of (arrowhead tip - Vector origin) = Map pin azimuth from the hub; length = in-plane settled |tip - tail|; all from dump/v3 (no story constants, no camera input)",
+ "boats": [
+  {
+   "boat": "canoe",
+   "angle_deg": 146.194845,
+   "length": 1.067013
+  },
+  {
+   "boat": "carrack",
+   "angle_deg": 42.02533,
+   "length": 1.09832
+  },
+  {
+   "boat": "coracle",
+   "angle_deg": 169.656408,
+   "length": 1.039197
+  },
+  {
+   "boat": "cutter",
+   "angle_deg": -62.51283,
+   "length": 0.80095
+  },
+  {
+   "boat": "galleon",
+   "angle_deg": 25.962517,
+   "length": 1.426922
+  },
+  {
+   "boat": "houseboat",
+   "angle_deg": -70.992602,
+   "length": 0.80095
+  },
+  {
+   "boat": "hovercraft",
+   "angle_deg": -33.805148,
+   "length": 1.356263
+  },
+  {
+   "boat": "kayak",
+   "angle_deg": 137.937323,
+   "length": 1.095111
+  },
+  {
+   "boat": "longship",
+   "angle_deg": 116.535622,
+   "length": 0.851725
+  },
+  {
+   "boat": "runabout",
+   "angle_deg": -152.020529,
+   "length": 1.249237
+  },
+  {
+   "boat": "speedboat",
+   "angle_deg": -63.553048,
+   "length": 0.795399
+  },
+  {
+   "boat": "trireme",
+   "angle_deg": 67.496471,
+   "length": 0.890233
+  },
+  {
+   "boat": "yacht",
+   "angle_deg": -24.593207,
+   "length": 1.410694
+  }
+ ],
+ "derivation": {
+  "per_boat": {
+   "canoe": {
+    "angle_deg": 146.1948446946462,
+    "az_spread": 5.906236054897818e-06,
+    "pin_angle_deg": 146.19484601590176,
+    "pin_az_spread": 0.0,
+    "length": 1.0670131610341267,
+    "length_plateau_frames": 550,
+    "pin_radius": 1.0860131533198754,
+    "pin_radius_spread": 0.0,
+    "tail_xy_off_hub": 1.6755691484286438e-08,
+    "drawn_frames": 1962,
+    "in_plane_frames": 550,
+    "first_drawn": 1,
+    "pin_beyond_tip": 0.019
+   },
+   "carrack": {
+    "angle_deg": 42.025329515111196,
+    "az_spread": 6.539328985866177e-06,
+    "pin_angle_deg": 42.02532973374151,
+    "pin_az_spread": 0.0,
+    "length": 1.098320048646088,
+    "length_plateau_frames": 565,
+    "pin_radius": 1.117320041600102,
+    "pin_radius_spread": 0.0,
+    "tail_xy_off_hub": 1.6755691484286438e-08,
+    "drawn_frames": 1962,
+    "in_plane_frames": 565,
+    "first_drawn": 1,
+    "pin_beyond_tip": 0.019
+   },
+   "coracle": {
+    "angle_deg": 169.65640812339313,
+    "az_spread": 2.416063097143706e-06,
+    "pin_angle_deg": 169.6564098125278,
+    "pin_az_spread": 0.0,
+    "length": 1.0391970631735121,
+    "length_plateau_frames": 545,
+    "pin_radius": 1.058197039150623,
+    "pin_radius_spread": 0.0,
+    "tail_xy_off_hub": 1.6755691484286438e-08,
+    "drawn_frames": 1962,
+    "in_plane_frames": 545,
+    "first_drawn": 1,
+    "pin_beyond_tip": 0.019
+   },
+   "cutter": {
+    "angle_deg": -62.51283031907347,
+    "az_spread": 0.00015620677679351047,
+    "pin_angle_deg": -62.5128280511207,
+    "pin_az_spread": 0.0,
+    "length": 0.8009497904993835,
+    "length_plateau_frames": 1,
+    "pin_radius": 0.8199498397875856,
+    "pin_radius_spread": 0.0,
+    "tail_xy_off_hub": 1.6755691484286438e-08,
+    "drawn_frames": 1397,
+    "in_plane_frames": 25,
+    "first_drawn": 566,
+    "pin_beyond_tip": 0.019
+   },
+   "galleon": {
+    "angle_deg": 25.962516707423205,
+    "az_spread": 3.2919625105876094e-06,
+    "pin_angle_deg": 25.96252115404334,
+    "pin_az_spread": 0.0,
+    "length": 1.4269215032889604,
+    "length_plateau_frames": 570,
+    "pin_radius": 1.4459214984447821,
+    "pin_radius_spread": 0.0,
+    "tail_xy_off_hub": 1.6755691484286438e-08,
+    "drawn_frames": 1962,
+    "in_plane_frames": 570,
+    "first_drawn": 1,
+    "pin_beyond_tip": 0.019
+   },
+   "houseboat": {
+    "angle_deg": -70.99260235122752,
+    "az_spread": 6.82297874732285e-06,
+    "pin_angle_deg": -70.9926034075275,
+    "pin_az_spread": 0.0,
+    "length": 0.8009497831069671,
+    "length_plateau_frames": 264,
+    "pin_radius": 0.8199498280885567,
+    "pin_radius_spread": 0.0,
+    "tail_xy_off_hub": 1.6755691484286438e-08,
+    "drawn_frames": 1962,
+    "in_plane_frames": 264,
+    "first_drawn": 1,
+    "pin_beyond_tip": 0.019
+   },
+   "hovercraft": {
+    "angle_deg": -33.805147717732375,
+    "az_spread": 1.0186366374398403e-05,
+    "pin_angle_deg": -33.80515024978906,
+    "pin_az_spread": 0.0,
+    "length": 1.3562626831918674,
+    "length_plateau_frames": 580,
+    "pin_radius": 1.3752625294542435,
+    "pin_radius_spread": 0.0,
+    "tail_xy_off_hub": 1.6755691484286438e-08,
+    "drawn_frames": 1962,
+    "in_plane_frames": 580,
+    "first_drawn": 1,
+    "pin_beyond_tip": 0.019
+   },
+   "kayak": {
+    "angle_deg": 137.9373225451082,
+    "az_spread": 6.841421992476171e-06,
+    "pin_angle_deg": 137.93732478587313,
+    "pin_az_spread": 0.0,
+    "length": 1.0951111589219293,
+    "length_plateau_frames": 555,
+    "pin_radius": 1.1141111952112512,
+    "pin_radius_spread": 0.0,
+    "tail_xy_off_hub": 1.6755691484286438e-08,
+    "drawn_frames": 1962,
+    "in_plane_frames": 555,
+    "first_drawn": 1,
+    "pin_beyond_tip": 0.019
+   },
+   "longship": {
+    "angle_deg": 116.53562214622248,
+    "az_spread": 3.890217953994579e-06,
+    "pin_angle_deg": 116.53562369385622,
+    "pin_az_spread": 0.0,
+    "length": 0.851724936878026,
+    "length_plateau_frames": 560,
+    "pin_radius": 0.8707249881622371,
+    "pin_radius_spread": 0.0,
+    "tail_xy_off_hub": 1.6755691484286438e-08,
+    "drawn_frames": 1962,
+    "in_plane_frames": 560,
+    "first_drawn": 1,
+    "pin_beyond_tip": 0.019
+   },
+   "runabout": {
+    "angle_deg": -152.02052931268108,
+    "az_spread": 6.149744450567596e-06,
+    "pin_angle_deg": -152.02052710968783,
+    "pin_az_spread": 0.0,
+    "length": 1.2492369935295415,
+    "length_plateau_frames": 540,
+    "pin_radius": 1.268236926024381,
+    "pin_radius_spread": 0.0,
+    "tail_xy_off_hub": 1.6755691484286438e-08,
+    "drawn_frames": 1962,
+    "in_plane_frames": 540,
+    "first_drawn": 1,
+    "pin_beyond_tip": 0.019
+   },
+   "speedboat": {
+    "angle_deg": -63.55304814209231,
+    "az_spread": 1.0306149746952542e-05,
+    "pin_angle_deg": -63.55305030441411,
+    "pin_az_spread": 0.0,
+    "length": 0.7953990507415915,
+    "length_plateau_frames": 213,
+    "pin_radius": 0.8143989724391649,
+    "pin_radius_spread": 0.0,
+    "tail_xy_off_hub": 1.6755691484286438e-08,
+    "drawn_frames": 1962,
+    "in_plane_frames": 213,
+    "first_drawn": 1,
+    "pin_beyond_tip": 0.019
+   },
+   "trireme": {
+    "angle_deg": 67.4964709442022,
+    "az_spread": 4.163160966186297e-06,
+    "pin_angle_deg": 67.4964722001852,
+    "pin_az_spread": 0.0,
+    "length": 0.890232643697675,
+    "length_plateau_frames": 585,
+    "pin_radius": 0.9092326285722134,
+    "pin_radius_spread": 0.0,
+    "tail_xy_off_hub": 1.6755691484286438e-08,
+    "drawn_frames": 1962,
+    "in_plane_frames": 585,
+    "first_drawn": 1,
+    "pin_beyond_tip": 0.019
+   },
+   "yacht": {
+    "angle_deg": -24.593206771066967,
+    "az_spread": 6.637320641544875e-06,
+    "pin_angle_deg": -24.59320404806053,
+    "pin_az_spread": 0.0,
+    "length": 1.4106940591248762,
+    "length_plateau_frames": 575,
+    "pin_radius": 1.4296939816854342,
+    "pin_radius_spread": 0.0,
+    "tail_xy_off_hub": 1.6755691484286438e-08,
+    "drawn_frames": 1962,
+    "in_plane_frames": 575,
+    "first_drawn": 1,
+    "pin_beyond_tip": 0.019
+   }
+  },
+  "consumer": "kit/arrow_layer.plan_arrows accepted 13 map arrows on a probe arrows.json (seats from spec-hub-fill.json, cutter at its proposed rest seat), tails at hub, dir = angle",
+  "unit3_compare": {
+   "canoe": {
+    "u3_angle": 149.0,
+    "u4_angle": 146.194845,
+    "d_angle": -2.8052,
+    "u3_length": 0.918999983,
+    "u4_length": 1.067013,
+    "d_length": 0.148
+   },
+   "carrack": {
+    "u3_angle": 42.02532836267465,
+    "u4_angle": 42.02533,
+    "d_angle": 0.0,
+    "u3_length": 1.026320026,
+    "u4_length": 1.09832,
+    "d_length": 0.072
+   },
+   "coracle": {
+    "u3_angle": 169.65641072282855,
+    "u4_angle": 169.656408,
+    "d_angle": -0.0,
+    "u3_length": 0.967197086,
+    "u4_length": 1.039197,
+    "d_length": 0.072
+   },
+   "cutter": {
+    "note": "not in Unit 3 (new in Unit 4, first drawn f566)"
+   },
+   "galleon": {
+    "u3_angle": 25.96251956826284,
+    "u4_angle": 25.962517,
+    "d_angle": -0.0,
+    "u3_length": 1.354921492,
+    "u4_length": 1.426922,
+    "d_length": 0.072
+   },
+   "houseboat": {
+    "u3_angle": -69.0,
+    "u4_angle": -70.992602,
+    "d_angle": -1.9926,
+    "u3_length": 0.709000001,
+    "u4_length": 0.80095,
+    "d_length": 0.0919
+   },
+   "hovercraft": {
+    "u3_angle": -31.0,
+    "u4_angle": -33.805148,
+    "d_angle": -2.8051,
+    "u3_length": 1.338999995,
+    "u4_length": 1.356263,
+    "d_length": 0.0173
+   },
+   "kayak": {
+    "u3_angle": 141.0,
+    "u4_angle": 137.937323,
+    "d_angle": -3.0627,
+    "u3_length": 0.918999993,
+    "u4_length": 1.095111,
+    "d_length": 0.1761
+   },
+   "longship": {
+    "u3_angle": 116.53562345521104,
+    "u4_angle": 116.535622,
+    "d_angle": -0.0,
+    "u3_length": 0.779724988,
+    "u4_length": 0.851725,
+    "d_length": 0.072
+   },
+   "runabout": {
+    "u3_angle": -152.02052561151984,
+    "u4_angle": -152.020529,
+    "d_angle": -0.0,
+    "u3_length": 1.177236937,
+    "u4_length": 1.249237,
+    "d_length": 0.072
+   },
+   "speedboat": {
+    "u3_angle": -61.0,
+    "u4_angle": -63.553048,
+    "d_angle": -2.553,
+    "u3_length": 0.709000003,
+    "u4_length": 0.795399,
+    "d_length": 0.0864
+   },
+   "trireme": {
+    "u3_angle": 67.49647150023257,
+    "u4_angle": 67.496471,
+    "d_angle": -0.0,
+    "u3_length": 0.818232653,
+    "u4_length": 0.890233,
+    "d_length": 0.072
+   },
+   "yacht": {
+    "u3_angle": -24.59320538801769,
+    "u4_angle": -24.593207,
+    "d_angle": -0.0,
+    "u3_length": 1.338693971,
+    "u4_length": 1.410694,
+    "d_length": 0.072
+   }
+  },
+  "continuity_flag": "12 of 12 shared boats differ from Unit 3 GEN boats_map (canoe, carrack, coracle, galleon, houseboat, hovercraft, kayak, longship, runabout, speedboat, trireme, yacht): v3 Unit 4 map is not the rebuilt Unit 3 map (canoe/kayak/speedboat/houseboat/hovercraft angles 2.8-3.1 deg off, every length longer, pin 0.019 past the tip vs 0.091). Arrows would jump at the Unit 3->4 join; GEN-INPUTS decides (continuity audit decision 3): animate from the Unit 3 end state or declare the cut. These rows are the v3 Unit 4 values as measured."
+ }
+}

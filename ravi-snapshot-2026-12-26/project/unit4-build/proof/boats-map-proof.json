@@ -1,0 +1,86 @@
+{
+ "boats": [
+  {
+   "boat": "canoe",
+   "angle_deg": 146.194845,
+   "length": 1.067013
+  },
+  {
+   "boat": "carrack",
+   "angle_deg": 42.02533,
+   "length": 1.09832
+  },
+  {
+   "boat": "coracle",
+   "angle_deg": 169.656408,
+   "length": 1.039197
+  },
+  {
+   "boat": "cutter",
+   "angle_deg": -62.51283,
+   "length": 0.80095
+  },
+  {
+   "boat": "galleon",
+   "angle_deg": 25.962517,
+   "length": 1.426922
+  },
+  {
+   "boat": "houseboat",
+   "angle_deg": -70.992602,
+   "length": 0.80095
+  },
+  {
+   "boat": "hovercraft",
+   "angle_deg": -33.805148,
+   "length": 1.356263
+  },
+  {
+   "boat": "kayak",
+   "angle_deg": 137.937323,
+   "length": 1.095111
+  },
+  {
+   "boat": "longship",
+   "angle_deg": 116.535622,
+   "length": 0.851725
+  },
+  {
+   "boat": "runabout",
+   "angle_deg": -152.020529,
+   "length": 1.249237
+  },
+  {
+   "boat": "speedboat",
+   "angle_deg": -63.553048,
+   "length": 0.795399
+  },
+  {
+   "boat": "trireme",
+   "angle_deg": 67.496471,
+   "length": 0.890233
+  },
+  {
+   "boat": "yacht",
+   "angle_deg": -24.593207,
+   "length": 1.410694
+  }
+ ],
+ "known_bads_refused": [
+  "angle off 1 deg/validate refused: canoe angle 147.194845 != dump 146.194845",
+  "U3 story angle for canoe (149)/validate refused: canoe angle 149.000000 != dump 146.194845",
+  "length off/validate refused: galleon length 1.300000 != dump in-plane length 1.426922 (one length, never two)",
+  "length off/plan_arrows refused: galleon: boats_map length 1.3 != arrow length 1.42692 (one length, never two)",
+  "cutter missing/validate refused: boats_map.boats: missing boats ['cutter']",
+  "cutter missing/plan_arrows refused: cutter: no boats_map entry (direction comes from the story angle)",
+  "photo row present/validate refused: boats_map.boats: 'photo' is not a measured boat arrow",
+  "photo row present/plan_arrows refused: boats_map has boats with no map arrow: ['photo']",
+  "duplicate boat/validate refused: boats_map.boats: duplicate boat 'canoe'",
+  "duplicate boat/plan_arrows refused: boats_map.boats: duplicate boat 'canoe'",
+  "extra key/validate refused: boats_map.boats: row keys must be {boat, angle_deg, length}: {'boat': 'yacht', 'angle_deg': -24.593207, 'length': 1.4106",
+  "TODO string/validate refused: boats_map.boats: not a list of rows: 'TODO_DUMP:boats'",
+  "TODO string/plan_arrows refused: boats_map.boats not filled (boats_map.boats still TODO; no owner declared in marker or TODO-FILL.tsv manifest)"
+ ],
+ "consumer_map_arrows": 13,
+ "fill_sha256": "42ff21d1dd5f9f1fc34615abf0c3b803f75d79fad7a016299ac596d736ca58c3"
+}
