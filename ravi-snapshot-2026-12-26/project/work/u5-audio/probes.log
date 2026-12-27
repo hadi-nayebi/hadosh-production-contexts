@@ -1,0 +1,22 @@
+missing file                       refused  REFUSED: retime file unreadable: [Errno 2] No such file or directory: '/tmp/does-not-exist-u5.json'
+malformed JSON                     refused  REFUSED: retime file unreadable: Expecting value: line 1 column 12 (char 11)
+empty object                       refused  REFUSED: retime basis None != "v7A 3236 f"
+container not object               refused  REFUSED: retime.json is not an object
+edits empty                        refused  REFUSED: retime.edits missing/empty/not a list
+edits falsy shape {}               refused  REFUSED: retime.edits missing/empty/not a list
+edit bool delta                    refused  REFUSED: retime edit [60, True] is not [after_frame in 1..3235, positive int]
+edit NaN delta                     refused  REFUSED: retime edit [60, nan] is not [after_frame in 1..3235, positive int]
+edit huge int                      refused  REFUSED: retime.total_new 3380 != 3236 + sum(edits)
+edit unhashable                    refused  REFUSED: retime edit [[60], 31] is not [after_frame in 1..3235, positive int]
+edit negative (trim)               refused  REFUSED: retime edit [60, -31] is not [after_frame in 1..3235, positive int]
+edit past end                      refused  REFUSED: retime edit [3236, 31] is not [after_frame in 1..3235, positive int]
+duplicate edit frame               refused  REFUSED: duplicate edit frames in retime.edits
+padded edit                        refused  REFUSED: retime edit [60, 31, 0] is not [after_frame in 1..3235, positive int]
+edit without pause row             refused  REFUSED: edit at 61 has no pause row
+delta != row delta                 refused  REFUSED: edit at 60 delta 30 != row delta 31
+total_new wrong                    refused  REFUSED: retime.total_new 3381 != 3236 + sum(edits)
+basis wrong                        refused  REFUSED: retime basis 'v7B 3236 f' != "v7A 3236 f"
+pause row not object               refused  REFUSED: retime pause row malformed: 'x'
+insert outside silence             refused  REFUSED: insert at f60 (sample 96000) is not inside its silence 61-68 with edge room
+bed 0.5s blocks 225 min_dB -55.6 blocks_below_-55 2 longest_run_blocks 1
+probes 21 of 21 PASS

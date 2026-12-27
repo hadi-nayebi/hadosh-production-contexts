@@ -1,0 +1,179 @@
+{
+ "source": "/home/hatch/workspace/projects/section-zero-blender/unit5-ravi-v2/fix-v8/objs.json",
+ "objects": 22528,
+ "gen_build_objects": 754,
+ "layers": {
+  "replace:grid_asset": {
+   "objects": 21532,
+   "types": {
+    "EMPTY": 76,
+    "MESH": 21456
+   },
+   "animated": 21466,
+   "families": {
+    "Common grid": 10766,
+    "Origin grid": 10766
+   },
+   "treatment": "baked per-frame grid segments -> one linked grid asset instance per hub (GRID-IN-U5); never rebuilt piece by piece"
+  },
+  "replace:gn_dash": {
+   "objects": 242,
+   "types": {
+    "MESH": 242
+   },
+   "animated": 242,
+   "families": {
+    "Dash": 182,
+    "Landed axis": 30,
+    "Landed axis 0 -": 10,
+    "Landed axis 1 -": 10,
+    "Landed axis 2 -": 10
+   },
+   "treatment": "per-frame dash rods -> FA-J32 screen-constant GN dash objects (DASH-IN-U5)"
+  },
+  "camera": {
+   "objects": 1,
+   "types": {
+    "CAMERA": 1
+   },
+   "animated": 1,
+   "families": {
+    "Camera": 1
+   },
+   "treatment": "camera rig: location keys kept, aim by Track To empty, up = world Z (RD-J5J9); world-frame path, no camera-derived basis"
+  },
+  "lights": {
+   "objects": 28,
+   "types": {
+    "MESH": 28
+   },
+   "animated": 28,
+   "families": {
+    "Light on common": 14,
+    "Light on mean": 14
+   },
+   "treatment": "light sweep segments + scene lights: kit look"
+  },
+  "photos": {
+   "objects": 21,
+   "types": {
+    "MESH": 21
+   },
+   "animated": 21,
+   "families": {
+    "Memory": 12,
+    "Print accent": 3,
+    "Amber": 1,
+    "Print example cutter": 1,
+    "Print example galleon": 1,
+    "Print example runabout": 1,
+    "Print example speedboat": 1,
+    "Print example yacht": 1
+   },
+   "treatment": "two memory prints: Memory 01 tray (B033 print) and Memory 02 speed (B040 print, must be Unit 4 GEN re-exposure incl. LANGUAGE MODELS sign)"
+  },
+  "axes_labels": {
+   "objects": 114,
+   "types": {
+    "MESH": 111,
+    "FONT": 3
+   },
+   "animated": 114,
+   "families": {
+    "Axis size": 36,
+    "Axis speed": 26,
+    "Axis history": 20,
+    "Datum X": 7,
+    "Datum Y": 7,
+    "Datum X-": 6,
+    "Datum Y-": 6,
+    "Axis pill history": 1,
+    "Axis pill size": 1,
+    "Axis pill speed": 1,
+    "Axis word history": 1,
+    "Axis word size": 1
+   },
+   "treatment": "reference planes, axis rods/ticks, axis pills: world-placed in the film frame, pills face camera by constraint only (RD-U5-FACING, W1)"
+  },
+  "arrows": {
+   "objects": 519,
+   "types": {
+    "MESH": 519
+   },
+   "animated": 519,
+   "families": {
+    "Arc": 429,
+    "Arrow base": 14,
+    "Glow run": 13,
+    "Head": 13,
+    "Nucleus": 13,
+    "Pin": 13,
+    "Shaft": 13,
+    "Mean": 4,
+    "Foot": 2,
+    "Lift": 2,
+    "Projection": 2,
+    "Common run": 1
+   },
+   "treatment": "13 boat arrows (shaft/head/pin/nucleus/base/arc) + mean arrow: kit arrow standard, tails on the hub by construction (Stretch To), equal-angle fourth direction"
+  },
+  "tags": {
+   "objects": 8,
+   "types": {
+    "MESH": 6,
+    "FONT": 2
+   },
+   "animated": 8,
+   "families": {
+    "Tag": 8
+   },
+   "treatment": "speedboat/houseboat tags: kit/labels.py text objects, style B lowercase 20 px, facing by constraint (RD-U5-LABELS)"
+  },
+  "origins": {
+   "objects": 2,
+   "types": {
+    "MESH": 2
+   },
+   "animated": 2,
+   "families": {
+    "Distant": 2
+   },
+   "treatment": "local + distant origin markers: Hub | local (O), Hub | distant (FAR = O - D*d4, d4 equal-angle)"
+  },
+  "fleet": {
+   "objects": 52,
+   "types": {
+    "CURVE": 52
+   },
+   "animated": 52,
+   "families": {
+    "Wire boat": 52
+   },
+   "treatment": "13 wire boats: world-placed beside their tips"
+  },
+  "word_study": {
+   "objects": 9,
+   "types": {
+    "MESH": 4,
+    "FONT": 5
+   },
+   "animated": 9,
+   "families": {
+    "Root": 3,
+    "Keystone": 2,
+    "Suffix": 2,
+    "Ending": 1,
+    "Name": 1
+   },
+   "treatment": "boatness card + kindness/darkness words: kit labels/cards, text faces camera by rotation only"
+  },
+  "scene_misc": {
+   "objects": 0,
+   "types": {},
+   "animated": 0,
+   "families": {},
+   "treatment": "scene collection leftovers: named one by one below"
+  }
+ },
+ "scene_misc": []
+}

@@ -1,0 +1,7 @@
+PASS inventory sums to 22528 census; grid rods never counted as build objects: real=True planted_bad_refused=True
+PASS chunks tile 1-3380, parity odd/even, 9-31 s: real=True planted_bad_refused=True
+PASS chunk starts never cut a word: real=True planted_bad_refused=True
+PASS retime closes every under-floor gap, voice only (positive inserts): real=True planted_bad_refused=True
+must-fix items 15
+PASS every must-fix names its consumer: real=True planted_bad_refused=True
+probes 5 pass 5

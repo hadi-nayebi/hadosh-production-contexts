@@ -1,0 +1,68 @@
+edits 17 sum +144 old 3236 new 3380 seconds 112.667
+  edit at v7 f60 +31
+  edit at v7 f407 +5
+  edit at v7 f539 +2
+  edit at v7 f620 +12
+  edit at v7 f941 +1
+  edit at v7 f1007 +9
+  edit at v7 f1286 +6
+  edit at v7 f1530 +5
+  edit at v7 f2420 +10
+  edit at v7 f2531 +8
+  edit at v7 f2579 +5
+  edit at v7 f2614 +9
+  edit at v7 f2686 +2
+  edit at v7 f2742 +11
+  edit at v7 f2792 +9
+  edit at v7 f2834 +12
+  edit at v7 f2920 +7
+    1-   21 0.700 s head       n/a   keep             '(start)'->'(end)'
+   52-   68 0.567 s rhetorical UNDER +31 f to 48 f    'photograph?'->'We'
+  240-  350 3.700 s sentence   OVER  keep             'direction.'->'Then'
+  400-  415 0.533 s sentence   UNDER +5 f to 21 f     'axis.'->'That'
+  530-  548 0.633 s sentence   UNDER +2 f to 21 f     'it.'->'Here'
+  616-  624 0.300 s sentence   UNDER +12 f to 21 f    'arrow.'->'Size,'
+  723-  748 0.867 s sentence   IN    keep             'next.'->'But'
+  786-  833 1.600 s rhetorical IN    keep             'boats?'->'What'
+  932-  951 0.667 s sentence   UNDER +1 f to 21 f     'three.'->'In'
+ 1002- 1013 0.400 s sentence   UNDER +9 f to 21 f     'it.'->'In'
+ 1043- 1068 0.867 s sentence   IN    keep             'is.'->'Look'
+ 1086- 1177 3.067 s sentence   OVER  keep             'closer.'->'Keep'
+ 1279- 1293 0.500 s sentence   UNDER +6 f to 21 f     'here.'->'Their'
+ 1353- 1379 0.900 s sentence   IN    keep             'away.'->'From'
+ 1452- 1473 0.733 s sentence   IN    keep             'together.'->'There'
+ 1523- 1538 0.533 s sentence   UNDER +5 f to 21 f     'arrows.'->'As'
+ 1594- 1621 0.933 s mid        n/a   keep             'or'->'bend'
+ 1715- 1742 0.933 s mid        n/a   keep             'or'->'bend'
+ 1793- 1818 0.867 s sentence   IN    keep             'origin.'->'Their'
+ 1869- 1895 0.900 s sentence   IN    keep             'identical.'->'Here'
+ 1966- 1991 0.867 s sentence   IN    keep             'three.'->"We'll"
+ 2023- 2033 0.367 s mid        n/a   keep             'and'->'bring'
+ 2088- 2129 1.400 s sentence   OVER  keep             'it.'->'On'
+ 2150- 2159 0.333 s mid        n/a   keep             'those'->'tips'
+ 2197- 2207 0.367 s mid        n/a   keep             'as'->'if'
+ 2257- 2277 0.700 s sentence   IN    keep             'way.'->'From'
+ 2291- 2299 0.300 s mid        n/a   keep             'they'->'point'
+ 2346- 2367 0.733 s sentence   IN    keep             'way.'->'This'
+ 2415- 2425 0.367 s sentence   UNDER +10 f to 21 f    'average.'->'Here'
+ 2525- 2537 0.433 s sentence   UNDER +8 f to 21 f     'boat.'->"Let's"
+ 2572- 2587 0.533 s sentence   UNDER +5 f to 21 f     'it.'->'Boatness.'
+ 2609- 2620 0.400 s sentence   UNDER +9 f to 21 f     'Boatness.'->'We'
+ 2677- 2695 0.633 s sentence   UNDER +2 f to 21 f     'adjectives.'->'Kind'
+ 2738- 2747 0.333 s sentence   UNDER +11 f to 21 f    'kindness.'->'Dark'
+ 2787- 2798 0.400 s sentence   UNDER +9 f to 21 f     'darkness.'->'But'
+ 2830- 2838 0.300 s sentence   UNDER +12 f to 21 f    'noun.'->'We'
+ 2914- 2927 0.467 s sentence   UNDER +7 f to 21 f     'it.'->"We'll"
+ 2952- 2984 1.100 s sentence   OVER  keep             'that.'->'Now'
+ 3027- 3035 0.300 s mid        n/a   keep             'toward'->'the'
+ 3069- 3093 0.833 s sentence   IN    keep             'origin.'->'As'
+ 3128- 3136 0.300 s mid        n/a   keep             'the'->'pattern'
+ 3218- 3236 0.633 s tail       n/a   keep             'view.'->'(end)'
+U5-C1 v7 1-530 -> GEN 1–576 576 f 19.2 s beats ['B049', 'B050']
+U5-C2 v7 531-1066 -> GEN 577–1114 538 f 17.93 s beats ['B051', 'B052']
+U5-C3 v7 1067-1538 -> GEN 1115–1598 484 f 16.13 s beats ['B052.1', 'B053']
+U5-C4 v7 1539-2128 -> GEN 1599–2178 580 f 19.33 s beats ['B053.1']
+U5-C5 v7 2129-2536 -> GEN 2179–2616 438 f 14.6 s beats ['B054', 'B055']
+U5-C6 v7 2537-3236 -> GEN 2617–3380 764 f 25.47 s beats ['B055', 'B056']
+chunks 6 outside 9-31 s []
+old_plan C5 B054+B055 GEN seconds 30.0 old C6 B056 alone v7 seconds 9.3

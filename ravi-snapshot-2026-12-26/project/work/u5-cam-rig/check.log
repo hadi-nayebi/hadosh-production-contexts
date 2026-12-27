@@ -1,0 +1,14 @@
+dolly_min_step 0.0
+boundary_pos_err 1.8887794385127585e-07
+drift_1421_1683_move 0.05303428795954213
+drift_1798_2048_move 0.006097714272779266
+drift_2157_3116_move 0.06072609665131902
+lookback_O_travel_px 1.5248028581188994e-11
+lookback_O_px [639.9999999999989, 360.00000000000034]
+aim_t_min 0.0
+aim_t_max 0.4906589700273768
+PASS
+plant aim-stays-wide fails: ['O travels 1415.5 px on look-back landing']
+plant frozen-drift fails: ['long hold 1421-1683 frozen: camera moved 0.00000']
+plant TODO rig fails: ["camera.rig missing or not an object: 'TODO_DUMP:rig'"]
+plants PASS

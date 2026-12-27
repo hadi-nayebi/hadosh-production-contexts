@@ -1,0 +1,8 @@
+verdict PASS frames 3380 inserts 17 plus_frames 144
+in_sample 2849864 out_sample 8257864 end_extension_s 4.8
+xfade_from 11694735 unit4_frames 1950 plan_xf 11713935
+unit6_frames 2346 unit6_run_end_s 250.239 recording_s 262.032
+word_blocks 176 identical 176
+pause_rows 42 judged 42 unjudged 0 verdicts {'n/a': 10, 'IN': 30, 'KEPT-OVER': 2}
+known_bads_caught 8 of 8
+lufs -14.7 true_peak -1.9 v7a_envelope_lsb24 0.998

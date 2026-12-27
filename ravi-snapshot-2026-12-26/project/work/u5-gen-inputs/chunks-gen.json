@@ -1,0 +1,124 @@
+[
+ {
+  "chunk": "U5-C1",
+  "beats": [
+   "B049",
+   "B050"
+  ],
+  "v7": [
+   1,
+   530
+  ],
+  "gen_start": 1,
+  "words_at_start": "Remember this photograph? We gave each boat word",
+  "boundary_silence_v7": null,
+  "note": "",
+  "gen_end": 576,
+  "frames": 576,
+  "seconds": 19.2
+ },
+ {
+  "chunk": "U5-C2",
+  "beats": [
+   "B051",
+   "B052"
+  ],
+  "v7": [
+   531,
+   1066
+  ],
+  "gen_start": 577,
+  "words_at_start": "Here, each boat sits at the tip of",
+  "boundary_silence_v7": [
+   530,
+   548
+  ],
+  "note": "",
+  "gen_end": 1114,
+  "frames": 538,
+  "seconds": 17.93
+ },
+ {
+  "chunk": "U5-C3",
+  "beats": [
+   "B052.1",
+   "B053"
+  ],
+  "v7": [
+   1067,
+   1538
+  ],
+  "gen_start": 1115,
+  "words_at_start": "Look closer. Keep the tips where they are,",
+  "boundary_silence_v7": [
+   1043,
+   1068
+  ],
+  "note": "",
+  "gen_end": 1598,
+  "frames": 484,
+  "seconds": 16.13
+ },
+ {
+  "chunk": "U5-C4",
+  "beats": [
+   "B053.1"
+  ],
+  "v7": [
+   1539,
+   2128
+  ],
+  "gen_start": 1599,
+  "words_at_start": "There are two ways to draw these arrows.",
+  "boundary_silence_v7": [
+   1523,
+   1538
+  ],
+  "note": "",
+  "gen_end": 2178,
+  "frames": 580,
+  "seconds": 19.33
+ },
+ {
+  "chunk": "U5-C5",
+  "beats": [
+   "B054",
+   "B055"
+  ],
+  "v7": [
+   2129,
+   2536
+  ],
+  "gen_start": 2179,
+  "words_at_start": "On the tray, those tips looked far apart,",
+  "boundary_silence_v7": [
+   2088,
+   2129
+  ],
+  "note": "B055 split across C5/C6 at \"Let's make up a word\" (scene break)",
+  "gen_end": 2616,
+  "frames": 438,
+  "seconds": 14.6
+ },
+ {
+  "chunk": "U5-C6",
+  "beats": [
+   "B055",
+   "B056"
+  ],
+  "v7": [
+   2537,
+   3236
+  ],
+  "gen_start": 2617,
+  "words_at_start": "Let's make up a word for it.",
+  "boundary_silence_v7": [
+   2525,
+   2537
+  ],
+  "note": "",
+  "gen_end": 3380,
+  "frames": 764,
+  "seconds": 25.47
+ }
+]

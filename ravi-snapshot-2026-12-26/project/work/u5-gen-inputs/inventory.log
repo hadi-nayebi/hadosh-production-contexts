@@ -1,0 +1,17 @@
+census unit5-ravi-v2/fix-v8/objs.json objects 22528 sha256 8b7ae2c2e05a2491
+types {'MESH': 22389, 'FONT': 10, 'CAMERA': 1, 'EMPTY': 76, 'CURVE': 52}
+animated objects 22462 channel use {'color': 22385, 'scale': 860, 'location': 807, 'rotation_quaternion': 607, '["bloom"]': 28, '["halo"]': 1, '["interior"]': 1}
+replace:grid_asset    21532 animated  21466 types {'EMPTY': 76, 'MESH': 21456} families {'Common grid': 10766, 'Origin grid': 10766}
+replace:gn_dash         242 animated    242 types {'MESH': 242} families {'Dash': 182, 'Landed axis': 30, 'Landed axis 0 -': 10, 'Landed axis 1 -': 10, 'Landed axis 2 -': 10}
+camera                    1 animated      1 types {'CAMERA': 1} families {'Camera': 1}
+lights                   28 animated     28 types {'MESH': 28} families {'Light on common': 14, 'Light on mean': 14}
+photos                   21 animated     21 types {'MESH': 21} families {'Memory': 12, 'Print accent': 3, 'Amber': 1, 'Print example cutter': 1, 'Print example galleon': 1, 'Print example runabout': 1}
+axes_labels             114 animated    114 types {'MESH': 111, 'FONT': 3} families {'Axis size': 36, 'Axis speed': 26, 'Axis history': 20, 'Datum X': 7, 'Datum Y': 7, 'Datum X-': 6}
+arrows                  519 animated    519 types {'MESH': 519} families {'Arc': 429, 'Arrow base': 14, 'Glow run': 13, 'Head': 13, 'Nucleus': 13, 'Pin': 13}
+tags                      8 animated      8 types {'MESH': 6, 'FONT': 2} families {'Tag': 8}
+origins                   2 animated      2 types {'MESH': 2} families {'Distant': 2}
+fleet                    52 animated     52 types {'CURVE': 52} families {'Wire boat': 52}
+word_study                9 animated      9 types {'MESH': 4, 'FONT': 5} families {'Root': 3, 'Keystone': 2, 'Suffix': 2, 'Ending': 1, 'Name': 1}
+scene_misc                0 animated      0 types {} families {}
+scene_misc names []
+sum 22528 replaced 21774 gen_build_objects 754
