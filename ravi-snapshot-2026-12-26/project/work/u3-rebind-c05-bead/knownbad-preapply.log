@@ -1,0 +1,3 @@
+PHOTO-APPLY CHECK FAIL: blend changed since photo apply (record blend_sha256_after stale): re-apply or the picture is unproven
+PHOTO-APPLY CHECK FAIL: exposure manifest changed since apply (re-expose + re-apply)
+PHOTO-APPLY CHECK FAIL: exposure image changed since apply (re-apply)

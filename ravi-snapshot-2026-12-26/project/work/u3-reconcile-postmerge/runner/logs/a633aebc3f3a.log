@@ -1,0 +1,257 @@
+# cwd /home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops
+# cmd python3 test_census_evidence.py
+PASS scheduled->code-done full universe accepted
+PASS scheduled->code-done keyword universe refused
+PASS scheduled->code-done absent refused
+PASS scheduled->code-done claim none accepted
+PASS running->code-done full universe accepted
+PASS running->code-done keyword universe refused
+PASS running->code-done absent refused
+PASS running->code-done claim none accepted
+PASS held->code-done full universe accepted
+PASS held->code-done keyword universe refused
+PASS held->code-done absent refused
+PASS held->code-done claim none accepted
+PASS running->done skip absent refused
+PASS running->done skip full accepted
+PASS code-done->done history absent passes
+PASS done unrelated edit absent passes
+PASS new born code-done absent refused
+PASS new born code-done full accepted
+PASS build entering absent refused
+PASS re-type research->ops entering absent refused
+PASS ops entering absent passes (not build/research)
+PASS review entering absent passes
+PASS register jobs not a list refused by name
+PASS record list
+PASS record falsy dict
+PASS censuses falsy list
+PASS censuses dict
+PASS entry string
+PASS claim padded
+PASS claim other word
+PASS claim none no reason
+PASS claim none with censuses
+PASS source missing
+PASS source_count bool
+PASS source_count float
+PASS judged negative
+PASS named unhashable
+PASS empty universe
+PASS over-accounted
+PASS reasons missing
+PASS reasons empty strings
+PASS stale reasons
+PASS all judged, no reasons, valid
+PASS duplicate entry
+PASS cwd wrong
+PASS command placeholder
+PASS command no starter
+PASS log padded
+PASS log missing on disk
+PASS count not printed in log
+PASS full record valid
+PASS none record valid
+PASS censuses->none refused (not entering)
+PASS censuses removed refused
+PASS census entry loss refused
+PASS adding a census entry accepted
+PASS none->censuses strengthening accepted
+PASS stale-log censuses->none still refused
+PASS valid none removed refused
+PASS invalid history untouched passes unrelated edit
+PASS shrink source_count refused
+PASS shrink judged_count (named grows) refused
+PASS shrink named_unjudged (judged grows) refused
+PASS invalidate in place (residue) refused
+PASS unjudged_reasons dropped refused
+PASS unjudged_reasons replaced refused
+PASS count turned float refused
+PASS cwd turned bogus refused
+PASS command turned placeholder refused
+PASS counts all grow accepted
+PASS reason added accepted
+PASS shrink after log invalidated still refused
+PASS first-record invalid on scheduled refused
+PASS first-record valid on scheduled accepted
+PASS first-record invalid on running refused
+PASS first-record valid on running accepted
+PASS first-record invalid on held refused
+PASS first-record valid on held accepted
+PASS first-record invalid on code-done refused
+PASS first-record valid on code-done accepted
+PASS first-record invalid on done refused
+PASS first-record valid on done accepted
+PASS new born scheduled invalid record refused
+PASS new born scheduled valid record accepted
+PASS first-record claim none without reason refused
+PASS bogus->claim none without reason refused
+PASS bogus->claim none with reason accepted
+PASS none->invalid censuses refused
+PASS new invalid entry added to recorded record refused
+PASS duplicate of recorded entry refused
+PASS live U4-CARD-CLEARANCE-AUDIT entering without record refused
+PASS live U4-GRID-ARROW-WORLD-AUDIT entering without record refused
+PASS live U4-NAMING-EMPHASIS-AUDIT-2 entering without record refused
+live censuses records: 53
+PASS live KIT-QA-JOIN-MUSIC-DEPTH unchanged accepted
+PASS live KIT-QA-JOIN-MUSIC-DEPTH shrink refused
+PASS live KIT-QA-JOIN-MUSIC-DEPTH first-record residue refused
+PASS live REDO-SYS-REVIEW-METHOD unchanged accepted
+PASS live REDO-SYS-REVIEW-METHOD shrink refused
+PASS live REDO-SYS-REVIEW-METHOD first-record residue refused
+PASS live SYS-STALEHOLD-HADI-WAIT unchanged accepted
+PASS live SYS-STALEHOLD-HADI-WAIT shrink refused
+PASS live SYS-STALEHOLD-HADI-WAIT first-record residue refused
+PASS live SYS-DAILIES-HADI-WAIT unchanged accepted
+PASS live SYS-DAILIES-HADI-WAIT shrink refused
+PASS live SYS-DAILIES-HADI-WAIT first-record residue refused
+PASS live SYS-CPULOCK-NO-RENDER-NO-QUEUE unchanged accepted
+PASS live SYS-CPULOCK-NO-RENDER-NO-QUEUE shrink refused
+PASS live SYS-CPULOCK-NO-RENDER-NO-QUEUE first-record residue refused
+PASS live SYS-HADI-WAIT-CORRECTIVE-UNBLOCK unchanged accepted
+PASS live SYS-HADI-WAIT-CORRECTIVE-UNBLOCK shrink refused
+PASS live SYS-HADI-WAIT-CORRECTIVE-UNBLOCK first-record residue refused
+PASS live SYS-REDO-THIRD-PATCH-REFUSE unchanged accepted
+PASS live SYS-REDO-THIRD-PATCH-REFUSE shrink refused
+PASS live SYS-REDO-THIRD-PATCH-REFUSE first-record residue refused
+PASS live SYS-PROSE-COUNT-DRIFT-3 unchanged accepted
+PASS live SYS-PROSE-COUNT-DRIFT-3 shrink refused
+PASS live SYS-PROSE-COUNT-DRIFT-3 first-record residue refused
+PASS live U4-SIGN-PRESENCE-AUDIT unchanged accepted
+PASS live U4-SIGN-PRESENCE-AUDIT shrink refused
+PASS live U4-SIGN-PRESENCE-AUDIT first-record residue refused
+PASS live U4-DASHED-LINE-AUDIT unchanged accepted
+PASS live U4-DASHED-LINE-AUDIT shrink refused
+PASS live U4-DASHED-LINE-AUDIT first-record residue refused
+PASS live U4-ARROW-STANDARD-AUDIT unchanged accepted
+PASS live U4-ARROW-STANDARD-AUDIT shrink refused
+PASS live U4-ARROW-STANDARD-AUDIT first-record residue refused
+PASS live U4-MOTION-GRAMMAR-AUDIT unchanged accepted
+PASS live U4-MOTION-GRAMMAR-AUDIT shrink refused
+PASS live U4-MOTION-GRAMMAR-AUDIT first-record residue refused
+PASS live U4-EXIT-AUDIT unchanged accepted
+PASS live U4-EXIT-AUDIT shrink refused
+PASS live U4-EXIT-AUDIT first-record residue refused
+PASS live U4-WORKSHOP-LOOK-AUDIT unchanged accepted
+PASS live U4-WORKSHOP-LOOK-AUDIT shrink refused
+PASS live U4-WORKSHOP-LOOK-AUDIT first-record residue refused
+PASS live U4-ARROW-STANDARD-AUDIT-2 unchanged accepted
+PASS live U4-ARROW-STANDARD-AUDIT-2 shrink refused
+PASS live U4-ARROW-STANDARD-AUDIT-2 first-record residue refused
+PASS live U4-EXIT-AUDIT-2 unchanged accepted
+PASS live U4-EXIT-AUDIT-2 shrink refused
+PASS live U4-EXIT-AUDIT-2 first-record residue refused
+PASS live U4-VOICE-PLACEMENT-AUDIT unchanged accepted
+PASS live U4-VOICE-PLACEMENT-AUDIT shrink refused
+PASS live U4-VOICE-PLACEMENT-AUDIT first-record residue refused
+PASS live U4-ORIGIN-GRID-PULSE-AUDIT unchanged accepted
+PASS live U4-ORIGIN-GRID-PULSE-AUDIT shrink refused
+PASS live U4-ORIGIN-GRID-PULSE-AUDIT first-record residue refused
+PASS live U4-FONT-AUDIT unchanged accepted
+PASS live U4-FONT-AUDIT shrink refused
+PASS live U4-FONT-AUDIT first-record residue refused
+PASS live KIT-PREFLIGHT-ARROW-GRAPH-SPLIT unchanged accepted
+PASS live KIT-PREFLIGHT-ARROW-GRAPH-SPLIT shrink refused
+PASS live KIT-PREFLIGHT-ARROW-GRAPH-SPLIT first-record residue refused
+PASS live U4-RENDER-SETTINGS-AUDIT unchanged accepted
+PASS live U4-RENDER-SETTINGS-AUDIT shrink refused
+PASS live U4-RENDER-SETTINGS-AUDIT first-record residue refused
+PASS live U4-TEXT-CARD-ORIENTATION-AUDIT unchanged accepted
+PASS live U4-TEXT-CARD-ORIENTATION-AUDIT shrink refused
+PASS live U4-TEXT-CARD-ORIENTATION-AUDIT first-record residue refused
+PASS live U4-OCCLUSION-AUDIT unchanged accepted
+PASS live U4-OCCLUSION-AUDIT shrink refused
+PASS live U4-OCCLUSION-AUDIT first-record residue refused
+PASS live U4-MATERIAL-LOOK-AUDIT unchanged accepted
+PASS live U4-MATERIAL-LOOK-AUDIT shrink refused
+PASS live U4-MATERIAL-LOOK-AUDIT first-record residue refused
+PASS live U4-LIGHTING-SHADOW-AUDIT unchanged accepted
+PASS live U4-LIGHTING-SHADOW-AUDIT shrink refused
+PASS live U4-LIGHTING-SHADOW-AUDIT first-record residue refused
+PASS live U4-AUDIO-LEVELS-AUDIT unchanged accepted
+PASS live U4-AUDIO-LEVELS-AUDIT shrink refused
+PASS live U4-AUDIO-LEVELS-AUDIT first-record residue refused
+PASS live SYS-REDO-THIRD-PATCH-REFUSE-2 unchanged accepted
+PASS live SYS-REDO-THIRD-PATCH-REFUSE-2 shrink refused
+PASS live SYS-REDO-THIRD-PATCH-REFUSE-2 first-record residue refused
+PASS live U4-SCENE-SCALE-AUDIT unchanged accepted
+PASS live U4-SCENE-SCALE-AUDIT shrink refused
+PASS live U4-SCENE-SCALE-AUDIT first-record residue refused
+PASS live U4-TRANSCRIPT-WORDING-AUDIT unchanged accepted
+PASS live U4-TRANSCRIPT-WORDING-AUDIT shrink refused
+PASS live U4-TRANSCRIPT-WORDING-AUDIT first-record residue refused
+PASS live U4-TEXT-SPELLING-AUDIT unchanged accepted
+PASS live U4-TEXT-SPELLING-AUDIT shrink refused
+PASS live U4-TEXT-SPELLING-AUDIT first-record residue refused
+PASS live U4-CONTINUITY-AUDIT unchanged accepted
+PASS live U4-CONTINUITY-AUDIT shrink refused
+PASS live U4-CONTINUITY-AUDIT first-record residue refused
+PASS live U4-CAMERA-MOTION-AUDIT unchanged accepted
+PASS live U4-CAMERA-MOTION-AUDIT shrink refused
+PASS live U4-CAMERA-MOTION-AUDIT first-record residue refused
+PASS live U4-ANIMATION-CHANNEL-AUDIT unchanged accepted
+PASS live U4-ANIMATION-CHANNEL-AUDIT shrink refused
+PASS live U4-ANIMATION-CHANNEL-AUDIT first-record residue refused
+PASS live SYS-THROUGHPUT-VIDEO-BUILD-SPLIT unchanged accepted
+PASS live SYS-THROUGHPUT-VIDEO-BUILD-SPLIT shrink refused
+PASS live SYS-THROUGHPUT-VIDEO-BUILD-SPLIT first-record residue refused
+PASS live SYS-ARCHIVE-GAP-BASELINE-DEC26C unchanged accepted
+PASS live SYS-ARCHIVE-GAP-BASELINE-DEC26C shrink refused
+PASS live SYS-ARCHIVE-GAP-BASELINE-DEC26C first-record residue refused
+PASS live SYS-OVERRUN-CAUSE-ON-DONE unchanged accepted
+PASS live SYS-OVERRUN-CAUSE-ON-DONE shrink refused
+PASS live SYS-OVERRUN-CAUSE-ON-DONE first-record residue refused
+PASS live KIT-PREFLIGHT-ARROW-GRAPH-SPLIT-2 unchanged accepted
+PASS live KIT-PREFLIGHT-ARROW-GRAPH-SPLIT-2 shrink refused
+PASS live KIT-PREFLIGHT-ARROW-GRAPH-SPLIT-2 first-record residue refused
+PASS live SYS-REDOCHAIN-DECIDE-THREE unchanged accepted
+PASS live SYS-REDOCHAIN-DECIDE-THREE shrink refused
+PASS live SYS-REDOCHAIN-DECIDE-THREE first-record residue refused
+PASS live U4-BEAT-TIMING-AUDIT unchanged accepted
+PASS live U4-BEAT-TIMING-AUDIT shrink refused
+PASS live U4-BEAT-TIMING-AUDIT first-record residue refused
+PASS live U4-DRAWN-INVENTORY-AUDIT unchanged accepted
+PASS live U4-DRAWN-INVENTORY-AUDIT shrink refused
+PASS live U4-DRAWN-INVENTORY-AUDIT first-record residue refused
+PASS live U4-PARENT-STRUCTURE-AUDIT unchanged accepted
+PASS live U4-PARENT-STRUCTURE-AUDIT shrink refused
+PASS live U4-PARENT-STRUCTURE-AUDIT first-record residue refused
+PASS live U4-COLLECTION-VISIBILITY-AUDIT unchanged accepted
+PASS live U4-COLLECTION-VISIBILITY-AUDIT shrink refused
+PASS live U4-COLLECTION-VISIBILITY-AUDIT first-record residue refused
+PASS live U4-MODIFIER-STACK-AUDIT unchanged accepted
+PASS live U4-MODIFIER-STACK-AUDIT shrink refused
+PASS live U4-MODIFIER-STACK-AUDIT first-record residue refused
+PASS live U4-CONSTRAINT-AUDIT unchanged accepted
+PASS live U4-CONSTRAINT-AUDIT shrink refused
+PASS live U4-CONSTRAINT-AUDIT first-record residue refused
+PASS live U4-DATABLOCK-AUDIT unchanged accepted
+PASS live U4-DATABLOCK-AUDIT shrink refused
+PASS live U4-DATABLOCK-AUDIT first-record residue refused
+PASS live U4-DRIVER-AUDIT unchanged accepted
+PASS live U4-DRIVER-AUDIT shrink refused
+PASS live U4-DRIVER-AUDIT first-record residue refused
+PASS live U4-SEQUENCER-AUDIT unchanged accepted
+PASS live U4-SEQUENCER-AUDIT shrink refused
+PASS live U4-SEQUENCER-AUDIT first-record residue refused
+PASS live U4-COMPOSITOR-AUDIT unchanged accepted
+PASS live U4-COMPOSITOR-AUDIT shrink refused
+PASS live U4-COMPOSITOR-AUDIT first-record residue refused
+PASS live U4-WORLD-AUDIT unchanged accepted
+PASS live U4-WORLD-AUDIT shrink refused
+PASS live U4-WORLD-AUDIT first-record residue refused
+PASS live U4-MESH-INTEGRITY-AUDIT unchanged accepted
+PASS live U4-MESH-INTEGRITY-AUDIT shrink refused
+PASS live U4-MESH-INTEGRITY-AUDIT first-record residue refused
+PASS live U4-CURVE-INTEGRITY-AUDIT unchanged accepted
+PASS live U4-CURVE-INTEGRITY-AUDIT shrink refused
+PASS live U4-CURVE-INTEGRITY-AUDIT first-record residue refused
+PASS live U4-IMAGE-TEXTURE-AUDIT unchanged accepted
+PASS live U4-IMAGE-TEXTURE-AUDIT shrink refused
+PASS live U4-IMAGE-TEXTURE-AUDIT first-record residue refused
+PASS live U4-SHAPEKEY-AUDIT unchanged accepted
+PASS live U4-SHAPEKEY-AUDIT shrink refused
+PASS live U4-SHAPEKEY-AUDIT first-record residue refused
+catalogue mutants: 120 survivors allowed by name: 15
+ALL PASS test_census_evidence

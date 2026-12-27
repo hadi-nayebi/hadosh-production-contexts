@@ -1,0 +1,38 @@
+# cwd /home/hatch/workspace/projects/section-zero-blender
+# cmd python3 -c "import sys;sys.path.insert(0,'kit');import ci;[print(c[1],c[2],' '.join(map(str,c[3]))) for c in ci.film_checks()]"
+build-checks /home/hatch/workspace/projects/section-zero-blender /usr/bin/python3 kit/selftest_checks.py
+builder-verify /home/hatch/workspace/projects/section-zero-blender /usr/bin/python3 kit/selftest_builder_verify.py
+builder-dryrun /home/hatch/workspace/projects/section-zero-blender /usr/bin/python3 kit/dryrun_build.py --ci
+builder-preflight /home/hatch/workspace/projects/section-zero-blender /usr/bin/python3 kit/preflight_build.py --ci
+encode-splice /home/hatch/workspace/projects/section-zero-blender /usr/bin/python3 kit/selftest_encode_splice.py
+eval-state-plain /home/hatch/workspace/projects/section-zero-blender /usr/bin/python3 kit/selftest_eval_state_plain.py
+grid-asset-pure /home/hatch/workspace/projects/section-zero-blender /usr/bin/python3 kit/selftest_grid_asset.py
+overlap-stable /home/hatch/workspace/projects/section-zero-blender /usr/bin/python3 kit/selftest_overlap_stable.py
+sparse-keys /home/hatch/workspace/projects/section-zero-blender /usr/bin/python3 kit/selftest_sparse_keys.py
+loudness /home/hatch/workspace/projects/section-zero-blender /home/hatch/workspace/tools/audioenv/bin/python3 kit/selftest_loudness.py
+qa-join-music /home/hatch/workspace/projects/section-zero-blender /usr/bin/python3 kit/selftest_qa_join_music.py
+audio /home/hatch/workspace/projects/section-zero-blender /home/hatch/workspace/tools/audioenv/bin/python3 kit/audio.py
+fades /home/hatch/workspace/projects/section-zero-blender /usr/bin/python3 kit/selftest_fades.py
+leader-fade /home/hatch/workspace/projects/section-zero-blender /usr/bin/python3 kit/selftest_leader_fade.py
+u2-check-fades /home/hatch/workspace/projects/section-zero-blender /usr/bin/python3 unit2-build/check_fades.py --selftest
+presence /home/hatch/workspace/projects/section-zero-blender /usr/bin/python3 kit/selftest_presence.py --old-dir kit/selftest_fixtures/pre-presence
+compare-gen /home/hatch/workspace/projects/section-zero-blender /usr/bin/python3 unit1-build/selftest_compare_gen.py /home/hatch/workspace/projects/section-zero-blender/work/ci-scratch/compare-186494
+set-expose-compare /home/hatch/workspace/projects/section-zero-blender /usr/bin/python3 unit1-build/test_set_expose_compare.py
+gate-motion-audit /home/hatch/workspace/projects/section-zero-blender/origin-grid/stability /usr/bin/python3 tests/test_motion_audit.py
+u2-export-fades /home/hatch/workspace/projects/section-zero-blender /usr/bin/python3 unit2-build/export_fades_input.py --selftest
+u2-check-dump /home/hatch/workspace/projects/section-zero-blender /usr/bin/python3 unit2-build/check_dump.py --selftest
+u2-look-auto /home/hatch/workspace/projects/section-zero-blender /usr/bin/python3 unit2-build/test_look_auto.py
+u2-set-link /home/hatch/workspace/projects/section-zero-blender /usr/bin/python3 unit2-build/check_set_link.py --selftest
+u2-preview /home/hatch/workspace/projects/section-zero-blender /usr/bin/python3 unit2-build/preview/selftest_preview.py
+u2-cam-rig /home/hatch/workspace/projects/section-zero-blender /usr/bin/python3 unit2-build/check_cam_rig.py --selftest
+arrow-logic /home/hatch/workspace/projects/section-zero-blender /usr/bin/python3 kit/test_arrow_logic.py
+arrow-layer /home/hatch/workspace/projects/section-zero-blender /usr/bin/python3 kit/test_arrow_layer.py
+photo-apply /home/hatch/workspace/projects/section-zero-blender /usr/bin/python3 kit/test_photo_apply.py
+draft-selftest /home/hatch/workspace/projects/section-zero-blender /usr/bin/python3 draft/selftest_draft.py
+ci-tiers /home/hatch/workspace/projects/section-zero-blender /usr/bin/python3 kit/test_ci_tiers.py
+ci-snapshot /home/hatch/workspace/projects/section-zero-blender /usr/bin/python3 kit/test_ci_snapshot.py
+cpu-lock /home/hatch/workspace/projects/section-zero-blender /usr/bin/python3 kit/test_cpulock.py
+ci-render-detect /home/hatch/workspace/projects/section-zero-blender /usr/bin/python3 kit/test_ci_render_detect.py
+chunk-scope /home/hatch/workspace/projects/section-zero-blender /usr/bin/python3 kit/test_chunk_scope.py
+selftest-info /home/hatch/workspace/projects/section-zero-blender /usr/bin/python3 kit/test_selftest_info.py
+spec-eval-delta /home/hatch/workspace/projects/section-zero-blender /usr/bin/python3 kit/test_spec_eval_delta.py

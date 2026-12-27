@@ -1,0 +1,12 @@
+live shape                   rc 0 PASS
+successor missing            rc 1 PASS
+dropped key present          rc 1 PASS
+merge proof removed          rc 1 PASS
+dropped wrong type           rc 1 PASS
+dropped/copied overlap       rc 1 PASS
+extra TSV row                rc 1 PASS
+owned row deleted            rc 1 PASS
+duplicate marker             rc 1 PASS
+rows missing                 rc 1 PASS
+pre-merge shape              rc 0 PASS
+plants 11 pass 11 fail 0

@@ -1,0 +1,17 @@
+# cwd /home/hatch/workspace/projects/section-zero-blender
+# cmd python3 work/u3-compare-nan-2/nan2_known_bads.py
+c01 honest rc 0 PASS fails 0 
+c01 sign-y-nan-f400 rc 1 FAIL fails 2 [400, 'Models | base', 'sign-place', 'y<=3.5 on 1 span frame(s), first y=nan']
+c01 sign-colour-nan-f400 rc 1 FAIL fails 1 [400, 'Models | base', 'non-finite', 'gen matrix/colour non-finite on 1 drawn frame(s)']
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/section-zero-blender/work/u3-compare-nan-2/nan2_known_bads.py", line 138, in <module>
+    chunk_probes('c01', os.path.join(ROOT, 'unit3-build', 'dump-gen'), c1_plants)
+  File "/home/hatch/workspace/projects/section-zero-blender/work/u3-compare-nan-2/nan2_known_bads.py", line 71, in chunk_probes
+    for tag, side, name, frame, where, expect in plants(gK, rK, gd, rd, g0, r0, g1):
+  File "/home/hatch/workspace/projects/section-zero-blender/work/u3-compare-nan-2/nan2_known_bads.py", line 114, in c1_plants
+    f = first_drawn(gK, gd, rep, g0, 400, g1)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/section-zero-blender/work/u3-compare-nan-2/nan2_known_bads.py", line 93, in first_drawn
+    col = d[:, K[name]]
+               ~^^^^^^
+KeyError: 'GridZ | spindle'

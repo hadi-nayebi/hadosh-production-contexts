@@ -1,0 +1,3 @@
+# cwd /home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops
+# cmd python3 -c "import json,collections;d=json.load(open('jobs.json'));print(collections.Counter(type(j.get('finished_at')).__name__ for j in d['jobs']))"
+Counter({'str': 1025, 'NoneType': 427, 'float': 37, 'int': 2})

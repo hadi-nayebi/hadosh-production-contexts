@@ -1,0 +1,23 @@
+rc   0    0.2s [PROJ] python3 -c "import sys;sys.path.insert(0,'kit');import ci;[print(c[1],c[2],' '.join(map(str,c[3]))) for c in ci.film_checks()]"
+rc   0    0.5s [PROJ] python3 unit3-build/proof/spec_fill_reconcile.py
+rc   1   99.5s [PROJ] python3 work/u3-compare-nan-2/nan2_known_bads.py
+rc   0   26.6s [PROJ] python3 unit3-build/test_gate_u3_gen.py
+rc   0    6.1s [PROJ] python3 unit3-build/test_blendread_sdna.py
+rc   0    1.6s [PROJ] python3 work/no-ci-gate-4/kb_catalogue.py assert
+rc   0    0.9s [OPS] python3 jobsdb.py check
+rc   0    0.2s [PROJ] python3 -c "import sys;sys.path.insert(0,'kit');import ci;[print(c[1],c[2],' '.join(map(str,c[3]))) for c in ci.CHECKS if c not in ci.film_checks()]"
+rc   0    0.1s [OPS] python3 -c "import known_bad_shapes; print(len(known_bad_shapes.SHAPES))"
+rc   0    0.2s [OPS] python3 -c "import json,collections;d=json.load(open('jobs.json'));print(collections.Counter(type(j.get('finished_at')).__name__ for j in d['jobs']))"
+rc   1    1.1s [OPS] python3 skills-audit/table.py
+rc   0    0.1s [OPS] python3 test_skill_render_policy.py
+rc   0    0.9s [OPS] python3 test_code_done_evidence.py
+rc   0    0.4s [OPS] python3 test_prose_count_evidence.py
+rc   0    0.3s [OPS] python3 test_census_evidence.py
+rc   0    0.1s [OPS] python3 review-method/archive_report.py --check
+rc   0    0.2s [OPS] python3 review-method/archive_report.py
+rows 80: run 28 listed 17 film-ci 35; pass 22; digest 6e13320fb65646cf
+PROBLEM section_zero_unit_upgrade:71 fails in the film-check run (rc missing-from-film-run) and has no owner job: python3 kit/test_drawn_opacity.py
+PROBLEM section_zero_unit_upgrade:83 fails in the film-check run (rc 1); owner KIT-ARROW-SEAT-RECORD-SYNC is done (closed = done/superseded): python3 kit/test_arrow_logic.py
+PROBLEM section_zero_unit_upgrade:86 fails in the film-check run (rc 1); owner KIT-CI-TIERS-DISCOVERY-R2 is superseded (closed = done/superseded): python3 kit/test_ci_tiers.py
+PROBLEM section_zero_unit_upgrade:91 fails in the film-check run (rc 1); owner KIT-SELFTEST-INFO-STANDIN is done (closed = done/superseded): python3 kit/test_selftest_info.py
+PROBLEM section_zero_unit_upgrade:154 fails on live inputs (rc 1, log /home/hatch/workspace/projects/section-zero-blender/work/u3-reconcile-postmerge/runner/logs/38a536fdd48d.log) and has no owner job: python3 work/u3-compare-nan-2/nan2_known_bads.py

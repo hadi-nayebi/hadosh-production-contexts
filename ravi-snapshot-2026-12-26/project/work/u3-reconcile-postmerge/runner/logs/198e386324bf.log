@@ -1,0 +1,9 @@
+# cwd /home/hatch/workspace/projects/section-zero-blender
+# cmd python3 unit3-build/proof/spec_fill_reconcile.py
+markers 128 filled 122 owned 3 dropped 3 bad []
+OWNED arrows.json.overlap_episodes
+OWNED camera.json.proof.worst_px
+OWNED u3-hide-render.json.intended_diff_frames
+DROPPED camera.json.rig.moves[0].frames
+DROPPED camera.json.rig.moves[1].frames
+DROPPED camera.json.rig.keys

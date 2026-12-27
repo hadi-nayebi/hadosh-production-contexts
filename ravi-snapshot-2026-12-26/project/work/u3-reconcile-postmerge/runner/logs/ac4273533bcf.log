@@ -1,0 +1,133 @@
+# cwd /home/hatch/workspace/goals/section-zero-blender-film/hidden_files/ops
+# cmd python3 test_prose_count_evidence.py
+PASS enum build scheduled->code-done ev=bound
+PASS enum build scheduled->code-done ev=none
+PASS enum build scheduled->code-done ev=absent
+PASS enum build scheduled->code-done ev=unbound
+PASS enum build running->code-done ev=bound
+PASS enum build running->code-done ev=none
+PASS enum build running->code-done ev=absent
+PASS enum build running->code-done ev=unbound
+PASS enum build held->code-done ev=bound
+PASS enum build held->code-done ev=none
+PASS enum build held->code-done ev=absent
+PASS enum build held->code-done ev=unbound
+PASS enum build scheduled->done ev=bound
+PASS enum build scheduled->done ev=none
+PASS enum build scheduled->done ev=absent
+PASS enum build scheduled->done ev=unbound
+PASS enum build running->done ev=bound
+PASS enum build running->done ev=none
+PASS enum build running->done ev=absent
+PASS enum build running->done ev=unbound
+PASS enum research scheduled->code-done ev=bound
+PASS enum research scheduled->code-done ev=none
+PASS enum research scheduled->code-done ev=absent
+PASS enum research scheduled->code-done ev=unbound
+PASS enum research running->code-done ev=bound
+PASS enum research running->code-done ev=none
+PASS enum research running->code-done ev=absent
+PASS enum research running->code-done ev=unbound
+PASS enum research held->code-done ev=bound
+PASS enum research held->code-done ev=none
+PASS enum research held->code-done ev=absent
+PASS enum research held->code-done ev=unbound
+PASS enum research scheduled->done ev=bound
+PASS enum research scheduled->done ev=none
+PASS enum research scheduled->done ev=absent
+PASS enum research scheduled->done ev=unbound
+PASS enum research running->done ev=bound
+PASS enum research running->done ev=none
+PASS enum research running->done ev=absent
+PASS enum research running->done ev=unbound
+PASS enum research+build scheduled->code-done ev=bound
+PASS enum research+build scheduled->code-done ev=none
+PASS enum research+build scheduled->code-done ev=absent
+PASS enum research+build scheduled->code-done ev=unbound
+PASS enum research+build running->code-done ev=bound
+PASS enum research+build running->code-done ev=none
+PASS enum research+build running->code-done ev=absent
+PASS enum research+build running->code-done ev=unbound
+PASS enum research+build held->code-done ev=bound
+PASS enum research+build held->code-done ev=none
+PASS enum research+build held->code-done ev=absent
+PASS enum research+build held->code-done ev=unbound
+PASS enum research+build scheduled->done ev=bound
+PASS enum research+build scheduled->done ev=none
+PASS enum research+build scheduled->done ev=absent
+PASS enum research+build scheduled->done ev=unbound
+PASS enum research+build running->done ev=bound
+PASS enum research+build running->done ev=none
+PASS enum research+build running->done ev=absent
+PASS enum research+build running->done ev=unbound
+PASS enum born code-done ev=bound
+PASS enum born code-done ev=none
+PASS enum born code-done ev=absent
+PASS enum born code-done ev=unbound
+PASS enum born done ev=bound
+PASS enum born done ev=none
+PASS enum born done ev=absent
+PASS enum born done ev=unbound
+enumeration cells 68
+PASS code-done->done no record -> accept (history)
+PASS done history unrelated edit -> accept
+PASS ops entering code-done -> accept
+PASS re-type build->ops entering absent -> refuse
+PASS re-type research->ops entering done absent -> refuse
+PASS valid record removed -> refuse
+PASS valid record invalidated -> refuse
+PASS valid files record replaced by valid none -> refuse (strength weakening)
+PASS files->none running->code-done -> refuse
+PASS files->none code-done->code-done -> refuse
+PASS files->none running->done -> refuse
+PASS none->files strengthening -> accept
+PASS files record drops a declared prose entry -> refuse
+PASS files->files adding an entry -> accept
+PASS invalid history unrelated edit -> accept
+PASS prose-edited files->none -> refuse weakening
+PASS prose-edited entry drop -> refuse
+PASS prose-edited record removed -> refuse
+PASS prose-edited unchanged unrelated -> accept
+PASS prose-edited repair by exemption -> accept
+PASS log-deleted files->none -> refuse weakening
+PASS log-deleted entry drop -> refuse
+PASS log-deleted record removed -> refuse
+PASS log-deleted unchanged unrelated -> accept
+PASS log-deleted repair by new log -> accept
+PASS stale-exempt files->none -> refuse weakening
+PASS stale-exempt entry drop -> refuse
+PASS stale-exempt record removed -> refuse
+PASS stale-exempt unchanged unrelated -> accept
+PASS files-empty -> none -> refuse weakening
+PASS files-empty -> repaired files -> accept
+PASS none invalid reason -> removed -> refuse
+PASS bogus record -> none repair -> accept
+PASS record string
+PASS record list
+PASS record falsy dict fields
+PASS files empty list
+PASS files falsy 0
+PASS claim word
+PASS claim none + files
+PASS claim none no reason
+PASS file entry string
+PASS file missing path
+PASS file bad cwd
+PASS file missing on disk
+PASS logs empty
+PASS logs falsy string
+PASS log missing on disk
+PASS exempt missing
+PASS exempt entry string
+PASS exempt unhashable token
+PASS exempt duplicate
+PASS exempt stale identifier
+PASS self-log same path
+PASS self-log ./ spelling
+PASS self-log symlink
+PASS self-log hardlink
+PASS other declared prose as log
+PASS bound record valid (unseen spellings bind whole, identifiers exempt by grammar)
+PASS none record valid
+catalogue mutants: 94 survivors allowed by name: 8
+ALL PASS test_prose_count_evidence

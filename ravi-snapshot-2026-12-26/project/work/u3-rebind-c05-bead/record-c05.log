@@ -1,0 +1,17 @@
+cpulock: normal waited 12.4s
+U3-COMPARE PASS fails 0 frames 2919 3491 judged {'matrix': 455227, 'presence': 489342, 'colour': 470698, 'head_geometry': 6876, 'camera_px': 6402, 'finite': 964316, 'removed': 2, 'boat_arrow': 6876, 'leader': 1719} camera worst px 3.553679504659075e-05
+FILM CHECK u3 c05 every-frame-compare: PASS (rc 0)
+record_compare_rc=0
+cpulock: normal waited 7.8s
+G0 PASS provenance: depsgraph, nothing unevaluated, 573 frames x 1651 keys
+G8 PASS Origin grid | Grid • size and history upright on 513 drawn frames: worst signed axis error 0.0000 deg (limit 0.1), min det 1.000, worst XY scale ratio 1.0000
+G9 PASS hub [0.1, -0.58, 0.1442]; judged grid origin 513 f, galleon tail 513 f, yacht tail 513 f, runabout tail 513 f, canoe tail 513 f, kayak tail 513 f, coracle tail 513 f, longship tail 513 f, trireme tail 513 f, carrack tail 513 f, hovercraft tail 513 f, houseboat tail 513 f, speedboat tail 513 f; all within 0.0001 u
+G10 PASS grid present while subject f2949-3461 (window f104-4084 from spec appear 98 + alpha rise 6, leave 4108 - exit 24): alpha>=0.9 scale>=0.8488; every frame
+G11 PASS card clearance: 12 covers x 24 points, 276 pairs judged; clear
+FONT PASS desk words omitted by spec; dump carries no desk-word objects, no desk_words library
+OVERALL PASS
+FILM CHECK u3 c05 unit-gate: PASS (rc 0)
+record_gate_rc=0
+PHOTO-APPLY CHECK PASS kind=draft blend=unit3-build/Picture-03-GEN-c05.blend
+FILM CHECK u3 c05 photo-apply: PASS (rc 0)
+record_photo_rc=0
