@@ -1,0 +1,30 @@
+reference Models | base PASS
+reference Models | base.001 PASS
+reference Models | panel PASS
+reference B007 | LANGUAGE MODELS PASS
+reference B007 | LANGUAGE MODELS#2 PASS
+reference Models | body PASS
+reference Models | brass pin PASS
+reference Models | brass pin.001 PASS
+reference Models | fine keyline PASS
+reference Models | inset PASS
+u3 dump-gen frames 842 sign text drawn 842
+u3 dump-gen-c02 frames 518 sign text drawn 518
+u3 dump-gen-c03 frames 946 sign text drawn 946
+u3 dump-gen-c04 frames 820 sign text drawn 820
+u3 dump-gen-c05 frames 573 sign text drawn 573
+u3 dump-gen-c06 frames 653 sign text drawn 653
+plant Models | base MOVED want MOVED
+plant Models | base.001 PASS want PASS
+plant Models | panel PASS want PASS
+plant B007 | LANGUAGE MODELS PASS want PASS
+plant B007 | LANGUAGE MODELS#2 PASS want PASS
+plant Models | body ABSENT want ABSENT
+plant Models | brass pin FADED want FADED
+plant Models | brass pin.001 PASS want PASS
+plant Models | fine keyline PASS want PASS
+plant Models | inset FADED want FADED
+plant Models | body#2 EXTRA want EXTRA
+plant models | inset.001 EXTRA want EXTRA
+plant near-miss named ['Dictionary | Left signatures']
+KNOWN-BAD PASS

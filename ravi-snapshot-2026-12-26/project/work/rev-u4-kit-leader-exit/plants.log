@@ -1,0 +1,21 @@
+P1 | kit/selftest_leader_fade.py | rc=0 
+P1 | kit/test_arrow_layer.py | rc=0 PASS live U3 spec refused by a named LayerError while incomplete 
+P1 | work/u4-kit-leader-exit/known_bad_probe.py | rc=0 
+P2 | kit/selftest_leader_fade.py | rc=1 FAIL EXIT presence CONSTANT: hidden <= -8, shown -7..17, hidden from 18 (enter presence kept) [1.0, 0.0, 0.0, 0.0, 0.0, 0.0] || FAIL EXIT new kit: leader gone with its label 
+P2 | kit/test_arrow_layer.py | rc=0 PASS live U3 spec refused by a named LayerError while incomplete 
+P2 | work/u4-kit-leader-exit/known_bad_probe.py | rc=0 
+P3 | kit/selftest_leader_fade.py | rc=1 FAIL EXIT returns (3, 17) (3, 18) || FAIL EXIT sz_fade keys: enter 1 -> 0 kept, exit 0 -> 1 over f3-17 [(-7.0, 1.0), (1.0, 0.0), (3.0, 0.0), (18.0, 1.0)] || FAIL EXIT opacity = smoothstep over the label shrink frames 6.1e-02
+P3 | kit/test_arrow_layer.py | rc=0 PASS live U3 spec refused by a named LayerError while incomplete 
+P3 | work/u4-kit-leader-exit/known_bad_probe.py | rc=0 
+P4 | kit/selftest_leader_fade.py | rc=0 
+P4 | kit/test_arrow_layer.py | rc=1 PASS live U3 spec refused by a named LayerError while incomplete  || FAIL EXIT reaches the fade step for that leader only; the other leader request is unchanged [('Leader thread | carrack', {'frame': 1900, 'frames': 12, 'mode': 'fade', 'exit': {'frame': 1920, 'frames': 14, 'mode': 'fade'}}), ('Leade
+P4 | work/u4-kit-leader-exit/known_bad_probe.py | rc=0 
+P5 | kit/selftest_leader_fade.py | rc=1 FAIL EXIT refuses {'frame': 1, 'frames': 14} 
+P5 | kit/test_arrow_layer.py | rc=0 PASS live U3 spec refused by a named LayerError while incomplete 
+P5 | work/u4-kit-leader-exit/known_bad_probe.py | rc=0 
+MISSED P1 production branch never keys the exit (fade=None drops key_leader_exit)
+CAUGHT P2 exit that never hides (hide_after=False)
+CAUGHT P3 exit window off by the frame count (last = frames, not frame + frames)
+CAUGHT P4 exit applied to the wrong leader (every leader gets the first declared exit)
+CAUGHT P5 exit allowed to overlap the enter fade (frame >= enter end accepted)
+PLANTS caught 4 missed 1

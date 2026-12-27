@@ -1,0 +1,38 @@
+plant clean class MESH verdict PASS want PASS ok 1
+plant reference block class MESH verdict PASS want PASS ok 1
+plant value at max class MESH verdict PASS want PASS ok 1
+plant animated class MESH verdict PASS want PASS ok 1
+plant declared wide range class MESH verdict PASS want PASS ok 1
+plant relative declared class MESH verdict PASS want PASS ok 1
+plant muted class MESH verdict MUTED want MUTED ok 1
+plant nan value class MESH verdict NONFINITE want NONFINITE ok 1
+plant inf value class MESH verdict NONFINITE want NONFINITE ok 1
+plant bool value class MESH verdict NONFINITE want NONFINITE ok 1
+plant string value class MESH verdict NONFINITE want NONFINITE ok 1
+plant value above default range class MESH verdict FAIL-RANGE want FAIL-RANGE ok 1
+plant value below default range class MESH verdict FAIL-RANGE want FAIL-RANGE ok 1
+plant value outside declared range class MESH verdict FAIL-RANGE want FAIL-RANGE ok 1
+plant range inverted class MESH verdict NONFINITE want NONFINITE ok 1
+plant range half recorded class MESH verdict NONFINITE want NONFINITE ok 1
+plant nan range class MESH verdict NONFINITE want NONFINITE ok 1
+plant unknown owner kind plural class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant lowercase owner kind class near-miss verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant owner not in universe class MESH verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant empty owner class MESH verdict UNKNOWN-OWNER want UNKNOWN-OWNER ok 1
+plant empty name class MESH verdict NONFINITE want NONFINITE ok 1
+plant whitespace name class MESH verdict NONFINITE want NONFINITE ok 1
+plant duplicate name class MESH verdict NONFINITE want NONFINITE ok 1
+plant reference not a block class MESH verdict NONFINITE want NONFINITE ok 1
+plant relative not a block class MESH verdict NONFINITE want NONFINITE ok 1
+plant mute string class MESH verdict NONFINITE want NONFINITE ok 1
+plant use_relative int class MESH verdict NONFINITE want NONFINITE ok 1
+plant animated string class MESH verdict NONFINITE want NONFINITE ok 1
+reference_u3_source owners_with_shape_keys 7 blocks 38 anim_recorded 0
+reference_u3_source owner B002 | turning leaf 1 blocks 10 names At rest,Curl 01,Curl 02,Curl 03,Curl 04,Curl 05,Curl 06,Curl 07,Curl 08,Curl 09
+reference_u3_source owner B002 | turning leaf 2 blocks 10 names At rest,Curl 01,Curl 02,Curl 03,Curl 04,Curl 05,Curl 06,Curl 07,Curl 08,Curl 09
+reference_u3_source owner B002 | turning leaf 3 blocks 10 names At rest,Curl 01,Curl 02,Curl 03,Curl 04,Curl 05,Curl 06,Curl 07,Curl 08,Curl 09
+reference_u3_source owner Dictionary | Left signatures blocks 2 names Relaxed spread,Pressed together
+reference_u3_source owner Dictionary | Left typeset leaf blocks 2 names Relaxed spread,Pressed together
+reference_u3_source owner Dictionary | Right signatures blocks 2 names Relaxed spread,Pressed together
+reference_u3_source owner Dictionary | Right typeset leaf blocks 2 names Relaxed spread,Pressed together
+KNOWN-BAD PASS plants 29 bad 0

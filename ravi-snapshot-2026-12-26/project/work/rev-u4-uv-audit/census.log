@@ -1,0 +1,27 @@
+u4 objects 1376 kinds CAMERA 1 CURVE 49 EMPTY 201 FONT 102 LIGHT 1 MESH 1022 count_outside 0 {}
+u4 attr_names {'position': 1022, 'sharp_face': 1022, 'material_index': 108, 'UVMap': 1} uv_attrs {'UVMap': 1}
+u4 tex_image_materials ['B040 | Photograph'] uv_or_consumer_owners [('Photo | Full frame', 'MESH', ['UVMap'], ['B040 | Photograph'])]
+u4 tex_uv_node_types {'ShaderNodeTexCoord': 11, 'ShaderNodeTexImage': 1, 'ShaderNodeTexNoise': 1}
+u4 synonym_text_hits {'texcoord': 11, 'uvmap': 1}
+u4 source 1376 judged 1376 named_unjudged 0 difference 0 verdicts {'UNRECORDED': 1021, 'PASS-NONE': 354, 'RECORDED-ATTR': 1}
+reference_u3_source objects 1631 kinds CAMERA 1 CURVE 49 EMPTY 271 FONT 91 LIGHT 1 MESH 1218 count_outside 0 {}
+reference_u3_source attr_names {'position': 1218, 'sharp_face': 1218, 'material_index': 125, 'UVMap': 1} uv_attrs {'UVMap': 1}
+reference_u3_source tex_image_materials ['B033 | Photograph'] uv_or_consumer_owners [('Photo | Full frame', 'MESH', ['UVMap'], ['B033 | Photograph'])]
+reference_u3_source tex_uv_node_types {'ShaderNodeTexCoord': 10, 'ShaderNodeTexImage': 1, 'ShaderNodeTexNoise': 1}
+reference_u3_source synonym_text_hits {'texcoord': 10, 'uvmap': 1}
+reference_u3_source source 1631 judged 1631 named_unjudged 0 difference 0 verdicts {'UNRECORDED': 1217, 'PASS-NONE': 413, 'RECORDED-ATTR': 1}
+scratch rerun known-bad.log rc 0 diff_empty 1
+scratch rerun run.log rc 0 diff_empty 1
+scratch uv-layers.csv byte_identical 1
+unseen plant VOLUME owner absent class near-miss verdict UNKNOWN-OWNER
+unseen plant CURVES owner absent class near-miss verdict UNKNOWN-OWNER
+unseen plant POINTCLOUD owner absent class near-miss verdict UNKNOWN-OWNER
+unseen plant padded layer name class MESH verdict PASS
+unseen plant huge coords class MESH verdict PASS
+unseen plant huge n_loops class MESH verdict PASS
+unseen plant nonsense consumer class MESH verdict PASS
+unseen plant attr only blank consumer class MESH verdict DEAD
+unseen plant layer on EMPTY consumed class non-owner verdict PASS
+unseen plant siblings omitted duplicate unchecked class MESH verdict PASS
+unseen plant active_clone unjudged class MESH verdict PASS
+unseen plant zero loops consumed class MESH verdict PASS

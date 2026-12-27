@@ -1,0 +1,44 @@
+u4 source 36 judged 24 named_unjudged 12 difference 0
+u4 verdicts {'ABSENT-UNRECORDED': 12, 'PASS': 20, 'PASS-OWNED-ELSEWHERE': 4}
+u4 scene_keys 22 frames [1, 1962] fps 30 camera Camera | Wide → Tray
+u4 markers 13 first ['B036', 1, None] last ['B048', 1842, None]
+u4 view_layers [['ViewLayer', True], ['Under the prints', True]]
+u4 handlers {'frame_change_pre': 0, 'frame_change_post': 0, 'render_pre': 0, 'render_post': 0, 'load_post': 1}
+u4 absent_present_in_scene_or_top []
+u3ref source 34 judged 22 named_unjudged 12 difference 0
+u3ref verdicts {'ABSENT-UNRECORDED': 12, 'PASS': 20, 'PASS-OWNED-ELSEWHERE': 2}
+u3ref scene_keys 20 frames [1, 4084] fps 30 camera Camera | Wide → Tray
+u3ref markers 17 first ['B021', 1, None] last ['B036', 4053, None]
+u3ref view_layers [['ViewLayer', False], ['Paper profile', True], ['Solid hull', True]]
+u3ref handlers {'frame_change_pre': 0, 'frame_change_post': 0, 'render_pre': 0, 'render_post': 0, 'load_post': 1}
+u3ref absent_present_in_scene_or_top []
+absent_name_hits_in_dump_v3_text {'frame_step': 0, 'frame_current': 0, 'fps_base': 0, 'unit_system': 0, 'scale_length': 0, 'gravity': 0, 'use_simplify': 0, 'scene_count': 0, 'active_view_layer': 0, 'use_preview_range': 0, 'frame_preview_start': 0, 'frame_preview_end': 0}
+extractor_mentions_absent {}
+extractor_records {'frame_start': 2, 'frame_end': 2, 'fps': 2, 'markers': 2, 'view_layers': 3}
+synonym_keys 17 count_outside 13
+synonym_outside {'arrival_frame': 5, 'contact_frames': 5, 'exit_step': 1, 'frame_change_post': 1, 'frame_change_pre': 1, 'gravity_per_frame': 5, 'in_scene': 1376, 'launch_frame': 5, 'lead_frames': 1, 'max_consec_frame_keys': 1659, 'preceding frames': 1, 'projection_frame': 1, 'unit': 1}
+csv_rows 36 csv_verdicts {'ABSENT-UNRECORDED': 12, 'PASS': 20, 'PASS-OWNED-ELSEWHERE': 4}
+plant field fpsBase -> UNKNOWN-FIELD
+plant field frame-step -> UNKNOWN-FIELD
+plant field unitSystem -> UNKNOWN-FIELD
+plant field FPS upper -> UNKNOWN-FIELD
+plant unit_system metric lower -> UNKNOWN-UNIT-SYSTEM
+plant unit_system NONE -> FAIL-CONTRACT
+plant gravity -9.8 -> FAIL-CONTRACT
+plant gravity tuple -> NONFINITE
+plant fps_base 1001/1000 -> FAIL-CONTRACT
+plant frame_current 0 -> PASS
+plant frame_current -5 -> PASS
+plant active_view_layer blank -> NONFINITE
+plant fps 30.0 float -> PASS
+plant engine cycles lower -> FAIL-CONTRACT
+plant res short -> NONFINITE
+plant name blank -> NONFINITE
+plant handlers render_pre -> FAIL-HANDLER-PRESENT
+plant markers equal frames -> FAIL-MARKER-ORDER
+plant view_layers use missing -> NONFINITE
+plant custom_props unit str -> PASS
+scratch_rc 0
+scratch_diff_empty run.log False
+scratch_diff_empty known-bad.log False
+scratch_diff_empty scene-fields.csv True

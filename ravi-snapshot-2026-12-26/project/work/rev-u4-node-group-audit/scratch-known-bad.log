@@ -1,0 +1,46 @@
+plant want PASS-LOCAL got PASS-LOCAL ok {'family': 'node_group', 'name': 'SZ Grid', 'bl_idname': 'GeometryNodeTree', 'lib': 'local', 'users': 2}
+plant want LINKED got LINKED ok {'family': 'node_group', 'name': 'SZ Grid', 'bl_idname': 'GeometryNodeTree', 'lib': 'linked://../kit/sz.blend', 'users': 2}
+plant want OVERRIDE got OVERRIDE ok {'family': 'node_group', 'name': 'SZ Grid', 'bl_idname': 'GeometryNodeTree', 'lib': 'override', 'users': 2}
+plant want UNRECORDED got UNRECORDED ok {'family': 'node_group', 'name': 'SZ Grid', 'bl_idname': 'GeometryNodeTree', 'lib': None, 'users': 2}
+plant want NONFINITE got NONFINITE ok {'family': 'node_group', 'name': '', 'bl_idname': 'GeometryNodeTree', 'lib': 'local', 'users': 2}
+plant want NONFINITE got NONFINITE ok {'family': 'node_group', 'name': ' ', 'bl_idname': 'GeometryNodeTree', 'lib': 'local', 'users': 2}
+plant want NONFINITE got NONFINITE ok {'family': 'node_group', 'name': ' SZ Grid', 'bl_idname': 'GeometryNodeTree', 'lib': 'local', 'users': 2}
+plant want NONFINITE got NONFINITE ok {'family': 'node_group', 'name': 'SZ Grid ', 'bl_idname': 'GeometryNodeTree', 'lib': 'local', 'users': 2}
+plant want NONFINITE got NONFINITE ok {'family': 'node_group', 'name': None, 'bl_idname': 'GeometryNodeTree', 'lib': 'local', 'users': 2}
+plant want NONFINITE got NONFINITE ok {'family': 'node_group', 'name': 7, 'bl_idname': 'GeometryNodeTree', 'lib': 'local', 'users': 2}
+plant want NONFINITE got NONFINITE ok {'family': 'node_group', 'name': ['SZ'], 'bl_idname': 'GeometryNodeTree', 'lib': 'local', 'users': 2}
+plant want NONFINITE got NONFINITE ok {'family': 'node_group', 'name': 'SZ Grid', 'bl_idname': 'GeometryNodeTree', 'lib': 'local', 'users': 2}
+plant want NONFINITE got NONFINITE ok {'family': 'node_group', 'name': 'SZ Grid', 'bl_idname': 'GeometryNodeTree', 'lib': 'local', 'users': nan}
+plant want NONFINITE got NONFINITE ok {'family': 'node_group', 'name': 'SZ Grid', 'bl_idname': 'GeometryNodeTree', 'lib': 'local', 'users': inf}
+plant want NONFINITE got NONFINITE ok {'family': 'node_group', 'name': 'SZ Grid', 'bl_idname': 'GeometryNodeTree', 'lib': 'local', 'users': True}
+plant want NONFINITE got NONFINITE ok {'family': 'node_group', 'name': 'SZ Grid', 'bl_idname': 'GeometryNodeTree', 'lib': 'local', 'users': '2'}
+plant want NONFINITE got NONFINITE ok {'family': 'node_group', 'name': 'SZ Grid', 'bl_idname': 'GeometryNodeTree', 'lib': 'local', 'users': 1.5}
+plant want FAIL-RANGE got FAIL-RANGE ok {'family': 'node_group', 'name': 'SZ Grid', 'bl_idname': 'GeometryNodeTree', 'lib': 'local', 'users': -1}
+plant want UNKNOWN-TREE got UNKNOWN-TREE ok {'family': 'node_group', 'name': 'SZ Grid', 'bl_idname': 'shadernodetree', 'lib': 'local', 'users': 2}
+plant want UNKNOWN-TREE got UNKNOWN-TREE ok {'family': 'node_group', 'name': 'SZ Grid', 'bl_idname': 'ShaderNodeTrees', 'lib': 'local', 'users': 2}
+plant want UNKNOWN-TREE got UNKNOWN-TREE ok {'family': 'node_group', 'name': 'SZ Grid', 'bl_idname': 'Shader Node Tree', 'lib': 'local', 'users': 2}
+plant want UNKNOWN-TREE got UNKNOWN-TREE ok {'family': 'node_group', 'name': 'SZ Grid', 'bl_idname': 'CyclesNodeTree', 'lib': 'local', 'users': 2}
+plant want UNKNOWN-TREE got UNKNOWN-TREE ok {'family': 'node_group', 'name': 'SZ Grid', 'bl_idname': '', 'lib': 'local', 'users': 2}
+plant want UNKNOWN-TREE got UNKNOWN-TREE ok {'family': 'node_group', 'name': 'SZ Grid', 'bl_idname': None, 'lib': 'local', 'users': 2}
+plant want UNKNOWN-TREE got UNKNOWN-TREE ok {'family': 'node_group', 'name': 'SZ Grid', 'bl_idname': ['ShaderNodeTree'], 'lib': 'local', 'users': 2}
+plant want UNKNOWN-FAMILY got UNKNOWN-FAMILY ok {'family': 'node-groups', 'name': 'SZ Grid', 'bl_idname': 'GeometryNodeTree', 'lib': 'local', 'users': 2}
+plant want UNKNOWN-FAMILY got UNKNOWN-FAMILY ok {'family': 'node_groups', 'name': 'SZ Grid', 'bl_idname': 'GeometryNodeTree', 'lib': 'local', 'users': 2}
+plant want UNKNOWN-FAMILY got UNKNOWN-FAMILY ok {'family': 'NodeGroup', 'name': 'SZ Grid', 'bl_idname': 'GeometryNodeTree', 'lib': 'local', 'users': 2}
+plant want UNKNOWN-FAMILY got UNKNOWN-FAMILY ok {'family': 'libraries', 'name': 'SZ Grid', 'bl_idname': 'GeometryNodeTree', 'lib': 'local', 'users': 2}
+plant want UNKNOWN-FAMILY got UNKNOWN-FAMILY ok {'family': 'mesh', 'name': 'SZ Grid', 'bl_idname': 'GeometryNodeTree', 'lib': 'local', 'users': 2}
+plant want UNKNOWN-FAMILY got UNKNOWN-FAMILY ok {'family': '', 'name': 'SZ Grid', 'bl_idname': 'GeometryNodeTree', 'lib': 'local', 'users': 2}
+plant want UNKNOWN-FAMILY got UNKNOWN-FAMILY ok {'family': None, 'name': 'SZ Grid', 'bl_idname': 'GeometryNodeTree', 'lib': 'local', 'users': 2}
+plant want NONFINITE got NONFINITE ok {'family': 'node_group', 'name': 'SZ Grid', 'bl_idname': 'GeometryNodeTree', 'lib': 'linked:', 'users': 2}
+plant want NONFINITE got NONFINITE ok {'family': 'node_group', 'name': 'SZ Grid', 'bl_idname': 'GeometryNodeTree', 'lib': 'linked: ', 'users': 2}
+plant want NONFINITE got NONFINITE ok {'family': 'node_group', 'name': 'SZ Grid', 'bl_idname': 'GeometryNodeTree', 'lib': 'linked', 'users': 2}
+plant want NONFINITE got NONFINITE ok {'family': 'node_group', 'name': 'SZ Grid', 'bl_idname': 'GeometryNodeTree', 'lib': 'LOCAL', 'users': 2}
+plant want NONFINITE got NONFINITE ok {'family': 'node_group', 'name': 'SZ Grid', 'bl_idname': 'GeometryNodeTree', 'lib': 'Local', 'users': 2}
+plant want NONFINITE got NONFINITE ok {'family': 'node_group', 'name': 'SZ Grid', 'bl_idname': 'GeometryNodeTree', 'lib': 'override ', 'users': 2}
+plant want NONFINITE got NONFINITE ok {'family': 'node_group', 'name': 'SZ Grid', 'bl_idname': 'GeometryNodeTree', 'lib': 3, 'users': 2}
+plant want NONFINITE got NONFINITE ok {'family': 'node_group', 'name': 'SZ Grid', 'bl_idname': 'GeometryNodeTree', 'lib': ['local'], 'users': 2}
+plant want PASS-LOCAL got PASS-LOCAL ok {'family': 'library', 'name': 'sz.blend', 'filepath': '//../kit/sz.blend', 'lib': 'local', 'users': None}
+plant want NONFINITE got NONFINITE ok {'family': 'library', 'name': 'sz.blend', 'filepath': '', 'lib': 'local', 'users': None}
+plant want NONFINITE got NONFINITE ok {'family': 'library', 'name': 'sz.blend', 'filepath': ' ', 'lib': 'local', 'users': None}
+plant want NONFINITE got NONFINITE ok {'family': 'library', 'name': 'sz.blend', 'filepath': None, 'lib': 'local', 'users': None}
+plant want NONFINITE got NONFINITE ok {'family': 'library', 'name': 'sz.blend', 'filepath': 4, 'lib': 'local', 'users': None}
+KNOWN-BAD PASS plants 45 bad 0 NONFINITE UNKNOWN-FAMILY UNKNOWN-TREE FAIL-RANGE UNRECORDED LINKED OVERRIDE PASS-LOCAL

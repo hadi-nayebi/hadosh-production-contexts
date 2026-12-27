@@ -1,0 +1,38 @@
+cpulock: normal waited 57.6s
+dump keys 1516 unique 1516 frames 1962
+drawn keys 1356 table rows 1318 rigs 88
+drawn minus rows minus rigs: []
+rows not drawn: 50 Counter({'clear plates (dissolve, not evaluated)': 45, 'echo (unreadable bevels)': 4, 'LANGUAGE MODELS sign': 1})
+rows not in dump keys: []
+rig types in dump: Counter({'EMPTY': 88})
+table rows typed EMPTY in dump: [('B008 | Tray • drop', 'PASS'), ('B035 | Tether', 'PASS'), ('B036 | Speed study', 'PASS'), ('B037 | Suspended XY', 'PASS'), ('B045 | Shared corner', 'PASS'), ('B045 | Three independent values', 'PASS'), ('B048 | Phosphor projection', 'PASS'), ('CRT | pitched enclosure', 'PASS'), ('Dictionary | lift or move this root', 'PASS'), ('Dictionary | recto', 'PASS'), ('Leader | carrack', 'PASS'), ('Leader | houseboat', 'PASS'), ('Vector | canoe', 'PASS'), ('Vector | carrack', 'PASS'), ('Vector | coracle', 'PASS'), ('Vector | galleon', 'PASS'), ('Vector | houseboat', 'PASS'), ('Vector | hovercraft', 'PASS'), ('Vector | kayak', 'PASS'), ('Vector | longship', 'PASS'), ('Vector | runabout', 'PASS'), ('Vector | speedboat', 'PASS'), ('Vector | trireme', 'PASS'), ('Vector | yacht', 'PASS'), ('Word | canoe', 'PASS'), ('Word | carrack', 'PASS'), ('Word | coracle', 'PASS'), ('Word | galleon', 'PASS'), ('Word | houseboat', 'PASS'), ('Word | hovercraft', 'PASS'), ('Word | kayak', 'PASS'), ('Word | longship', 'PASS'), ('Word | runabout', 'PASS'), ('Word | speedboat', 'PASS'), ('Word | trireme', 'PASS'), ('Word | yacht', 'PASS'), ('Third slot | ,', 'PASS'), ('Third slot | 0', 'PASS'), ('B036 | Speed axis', 'PASS'), ('B037 | Fulcrum', 'EARLY'), ('B036 | Speed heading', 'PASS'), ('B047 | Right angle', 'UNPLACED'), ('Model | speedboat', 'PASS'), ('Third slot | 3', 'PASS'), ('Model | houseboat', 'PASS'), ('Third slot | 4', 'PASS'), ('B039 | Vertical projection runabout', 'PASS'), ('B039 | Vertical projection coracle', 'PASS'), ('B039 | Vertical projection canoe', 'PASS'), ('B039 | Vertical projection kayak', 'PASS'), ('B039 | Vertical projection longship', 'PASS'), ('B039 | Vertical projection carrack', 'PASS'), ('Vector | cutter', 'PASS'), ('B039 | Vertical projection galleon', 'PASS'), ('B039 | Fine leader canoe', 'PASS'), ('B039 | Fine leader coracle', 'PASS'), ('B039 | Fine leader runabout', 'PASS'), ('B039 | Vertical projection yacht', 'PASS'), ('B039 | Vertical projection hovercraft', 'PASS'), ('B039 | Vertical projection trireme', 'PASS'), ('B039 | Fine leader carrack', 'PASS'), ('B039 | Fine leader kayak', 'PASS'), ('B039 | Fine leader longship', 'PASS'), ('B039 | Vertical projection cutter', 'PASS'), ('B039 | Fine leader galleon', 'PASS'), ('B039 | Fine leader hovercraft', 'PASS'), ('B039 | Fine leader yacht', 'PASS'), ('B039 | Fine leader houseboat', 'PASS'), ('B039 | Fine leader speedboat', 'PASS'), ('B039 | Fine leader cutter', 'PASS'), ('B039 | Fine leader trireme', 'PASS'), ('Word | cutter', 'PASS'), ('B040', 'EARLY'), ('B040 | Photograph', 'PASS'), ('B043 | Patrol course', 'PASS'), ('Patrol | Wake', 'PASS'), ('B044 | Home', 'PASS'), ('Home | Cabin window', 'PASS'), ('Home | Cabin window.001', 'PASS'), ('B046 | Make room', 'PASS'), ('Coordinate register', 'EARLY'), ('Register jaw', 'EARLY'), ('Register jaw.001', 'EARLY'), ('B045 | Size', 'PASS'), ('B045 | size', 'EARLY'), ('B045 | SIZE', 'EARLY'), ('B045 | History', 'PASS'), ('B045 | history', 'EARLY'), ('B045 | HISTORY', 'EARLY'), ('B045 | Speed', 'PASS'), ('B045 | speed', 'EARLY'), ('B045 | SPEED', 'EARLY'), ('B046 | Right angle witness', 'PASS'), ('B046 | FOURTH underline', 'PASS'), ('B046 | A fourth value', 'PASS'), ('B047 | Trial direction', 'PASS'), ('B047 | Corner extension', 'PASS'), ('B047 | Right angle.001', 'PASS')]
+never-drawn unnamed: 110 Counter({'CURVE': 44, 'MESH': 30, 'FONT': 21, 'EMPTY': 15}) ['B002 | turning leaf 1', 'B002 | turning leaf 2', 'B002 | turning leaf 3', 'B006 | Two possibilities', 'B006 | next step', 'B007 | Lamp', 'Lamp | fitting', 'Lamp | fitting.001']
+census rows span mismatch vs dump: []
+EARLY total 134 Counter({('143', 'B037'): 88, ('1324', 'B045'): 17, ('692', 'B040'): 12, ('1415', 'B045'): 7, ('1363', 'B045'): 5, ('1469', 'B045'): 5})
+PLANT [('Ink | HISTORY', 'census register members', '1305', '1324', 'EARLY')]
+PLANT [('Ink | SIZE.001', 'census register members', '1305', '1324', 'EARLY')]
+PLANT [('Ink | SPEED.001', 'census Z/speed axis heading', '1305', '1', 'PASS')]
+PLANT [('Ink | SPEED.001#2', 'census Z/speed axis heading', '1305', '1', 'PASS')]
+PLANT [('Ink | SPEED', 'census Z/speed axis heading', '84', '1', 'PASS')]
+PLANT [('Corner extension', 'census fourth slot', '1745', '1521', 'PASS')]
+PLANT [('Corner | History', 'census fourth slot', '1745', '1521', 'PASS')]
+PLANT [('Corner | Receding tick', 'census fourth slot', '1745', '1521', 'PASS')]
+GROUP census Z/speed axis heading n 6 first 84 1305 intro ['1']
+GROUP census continuity (drawn f1) n 778 first 1 1 intro ['1']
+GROUP census cutter patrol n 9 first 991 1019 intro ['980']
+GROUP census fourth slot n 14 first 1522 1745 intro ['1521']
+GROUP census grid light pass n 6 first 154 463 intro ['143']
+GROUP census houseboat home n 1 first 1183 1183 intro ['1173']
+GROUP census name-return drops n 62 first 541 591 intro ['535']
+GROUP census name-return label parts n 19 first 574 619 intro ['535']
+GROUP census photo shutter n 2 first 696 696 intro ['692']
+GROUP census photo viewfinder n 11 first 682 682 intro ['692']
+GROUP census readout ink n 19 first 9 371 intro ['1']
+GROUP census register direction apparatus n 10 first 1327 1443 intro ['1324']
+GROUP census register history depth cue n 3 first 1404 1404 intro ['1415']
+GROUP census register indicators n 3 first 1356 1462 intro ['1363', '1415', '1469']
+GROUP census register members n 14 first 1305 1318 intro ['1324']
+GROUP census right-angle early mark n 4 first 172 172 intro ['unplaced']
+GROUP census speed-reference grid members n 50 first 76 128 intro ['143']
+GROUP census trial direction corner n 4 first 1748 1748 intro ['1639']
+PLANTS DONE

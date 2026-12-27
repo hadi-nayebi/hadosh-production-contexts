@@ -1,0 +1,26 @@
+OK   rows 1318 verdicts {'PASS': 1128, 'EARLY': 136, 'UNPLACED': 54}
+OK   no duplicate rows (1318 unique)
+OK   Ink | SPEED.001: [('census register members', '1305', '1324', 'EARLY')]
+OK   Ink | SPEED.001#2: [('census register members', '1305', '1324', 'EARLY')]
+OK   heading rows 4: [('B036 | Brass keyline', '84', 'PASS'), ('Ink | SPEED', '84', 'PASS'), ('Ink | SPEED#2', '84', 'PASS'), ('SPEED | enamel', '84', 'PASS')]
+OK   register EARLY 19 first 1305-1318
+OK   EARLY intro 143: 88 (want 88)
+OK   EARLY intro 692: 12 (want 12)
+OK   highlight EARLY 17 (want 17)
+OK   drawn keys 1356
+OK   drawn-rows-rigs []
+OK   rigs 88
+OK   rigs all EMPTY in dump types (bad [])
+OK   row first_drawn matches dump (mismatch [])
+rows not drawn: 50 (want 50 = 45 plates + 4 Echo + sign)
+OK   rows-not-drawn 50
+CLUSTER 13 boat arrows (Shaft/Vector): n=26 intro=['1', '535'] first 1..566 gaps [(565, 1, 566)] late=['Shaft | cutter', 'Vector | cutter']
+CLUSTER arrowheads (extras 19): n=15 intro=['1', '1363', '1469', '535'] first 1..1453 gaps [(565, 1, 566), (781, 566, 1347)] late=['Arrowhead.015', 'Arrowhead.001', 'Arrowhead.014']
+CLUSTER census grid light pass: n=6 intro=['143'] first 154..463 gaps [(309, 154, 463)] late=['B037 | Radial light.001', 'Focus ring.001', 'Focus ring.001#2']
+CLUSTER inside-computer (B048): n=3 intro=['1', '1847'] first 1..1950 gaps [(1864, 1, 1865)] late=['B048 | Phosphor', 'B048 | Interior']
+CLUSTER register SIZE/HISTORY/SPEED: n=17 intro=['1', '1324', '1363', '1415', '1469'] first 1..1462 gaps [(1304, 1, 1305)] late=['Coordinate register', 'Register jaw', 'Register jaw.001', 'B045 | Size', 'B045 | Highlight', 'B045 | size']
+CLUSTER trial direction: n=12 intro=['1639', 'unplaced'] first 172..1748 gaps [(1471, 172, 1643)] late=['B047 | Trial direction', 'Trial | Point', 'Trial | Segment', 'Trial | Segment.001', 'Trial | Segment.002', 'Trial | Segment.003']
+CLUSTER word labels (13): n=13 intro=['1', '535'] first 1..619 gaps [(618, 1, 619)] late=['Word | cutter']
+OK   U4-GEN-INPUTS cites -3 census PASS1128 EARLY136 register 19, depends_on -3
+OK   no stale round-2 counts in consumer text
+PLANTS PASS

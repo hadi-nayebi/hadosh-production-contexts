@@ -1,0 +1,31 @@
+PASS mesh data identical to the pre-change kit (6692 points)
+PASS unit3-build single grid plan has no axes key (absent option)
+PASS unit3-build Grid • size and history: absent option keys identical, drawn alpha max diff 0 over 309 frames
+PASS unit4-build single grid plan has no axes key (absent option)
+PASS unit4-build Grid • size and history: absent option keys identical, drawn alpha max diff 0 over 152 frames
+PASS unit5-build grid Grid • local 1 plan has no axes key
+PASS unit5-build grid Grid • local 2 plan has no axes key
+PASS unit5-build grid Grid • local 3 plan has no axes key
+PASS unit5-build grid Grid • distant 1 plan has no axes key
+PASS unit5-build grid Grid • distant 2 plan has no axes key
+PASS unit5-build Grid • local 1: absent option keys identical, drawn alpha max diff 0 over 371 frames
+PASS unit5-build Grid • local 2: absent option keys identical, drawn alpha max diff 0 over 509 frames
+PASS unit5-build Grid • local 3: absent option keys identical, drawn alpha max diff 0 over 269 frames
+PASS unit5-build Grid • distant 1: absent option keys identical, drawn alpha max diff 0 over 305 frames
+PASS unit5-build Grid • distant 2: absent option keys identical, drawn alpha max diff 0 over 424 frames
+PASS unit6-build grid Grid • local 1 plan has no axes key
+PASS unit6-build Grid • local 1: absent option keys identical, drawn alpha max diff 0 over 320 frames
+PASS axes option leaves the grid object keys unchanged
+PASS before the grid exit (f-53..70) the drawn picture equals the old one (max diff 0)
+PASS non-principal (division) points identical to the old kit on every frame (max diff 0)
+PASS principal points at full alpha f94..1298 (first missing [])
+PASS retraction 1299->1313 monotone [442, 442, 436, 418, 388, 348, 302, 252, 202, 152, 106, 64, 34, 10, 0]
+PASS kit check_occurrences passes with axes
+PASS known-bad: pre-change kit draws no axis line after f94 (the hold check above fails on it)
+PASS refuses axes unknown key (sets.grid.instance fails the kit grid event rules: ('Grid • size and history', 'unknown ax)
+PASS refuses axes dissolve (sets.grid.instance fails the kit grid event rules: ('Grid • size and history', 'axes.exit )
+PASS refuses axes exit before build (sets.grid.instance fails the kit grid event rules: ('Grid • size and history', 'axes exit )
+PASS refuses axes float leave (sets.grid.instance fails the kit grid event rules: ('Grid • size and history', 'axes.leave)
+PASS refuses axes no reason (sets.grid.instance fails the kit grid event rules: ('Grid • size and history', 'axes.reaso)
+PASS refuses axes not an object (sets.grid.instance.axes must be an object {leave, exit, exit_len, reason}, got [1313])
+AXES OPTION TESTS PASS 30/30

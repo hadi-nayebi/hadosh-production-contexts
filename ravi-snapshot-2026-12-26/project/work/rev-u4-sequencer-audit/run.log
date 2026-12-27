@@ -1,0 +1,15 @@
+dump-v3 source 0 judged 0 named_unjudged 0 difference 0
+dump-v3 verdicts none
+dump-v3 synonym_outside_role count_outside 0 names []
+sdna-v3 source 0 judged 0 named_unjudged 0 difference 0
+sdna-v3 verdicts none
+sdna-v3 synonym_outside_role count_outside 0 names []
+geom-v3 source 0 judged 0 named_unjudged 0 difference 0
+geom-v3 verdicts none
+geom-v3 synonym_outside_role count_outside 0 names []
+extractors_agree True strip_counts [0, 0, 0]
+sequencer_present sdna True geom True use_sequencer False sound_datablocks sdna 0 geom 0
+frame_start 1 frame_end 1962 fps 30
+sound_coverage_frames 0 uncovered_frames 1962 unit_frames 1962 gaps 1 gap_ranges [(1, 1963)]
+muted_strips 0 mute_field_in_extractors 0 volume_animated_strips 0
+strips_csv_rows 0

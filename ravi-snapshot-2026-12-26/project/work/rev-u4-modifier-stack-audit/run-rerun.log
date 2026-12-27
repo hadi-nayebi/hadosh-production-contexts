@@ -1,0 +1,16 @@
+u4 objects 1376 with_modifiers 253 without 1123
+census source 506 judged 506 named_unjudged 0 difference 0
+verdicts PASS 464 PASS-NEVER-DRAWN 42
+types BEVEL 253 WEIGHTED_NORMAL 253
+modes 7 506
+show_render 506 show_viewport 506 render_off 0 viewport_off 0
+stacks BEVEL+WEIGHTED_NORMAL 506
+stack_objects 253 declared_stack_objects 253
+agree 506 of 506 animated 0 node_group_refs 0 target_refs 0 name_diverge 0
+bevel value_min 0.001000 value_max 0.100000 value_distinct 43 res [3] profile [0.5] spread_distinct 1
+weighted_normal wn_mode [0] wn_flag [1] weight [50] thresh [0.01] defgrp_nonempty 0
+never_drawn_objects 21 never_drawn_modifiers 42 drawn_objects 232 drawn_modifiers 464
+never_drawn_names Barrel,Brass ferrule,Direction | head,Eraser,Lamp | fitting,Lamp | fitting.001,Lamp | fitting.002,Lamp | fitting.003,Lamp | fitting.004,Lamp | spiral,Lamp | spiral.001,Lamp | spiral.002,Lamp | spiral.003,Models | base,Models | base.001,Models | body,Models | brass pin,Models | brass pin.001,Models | fine keyline,Models | inset,Paper
+obj_types {'MESH': 506} hide_render 0 hide_viewport 0
+collections 01  •  Atelier 306; 02  •  Cherry workbench 6; 03  •  Brush jar 26; 04  •  B001–02   /   English dictionary 50; 05  •  Terminal & keyboard 76; 06  •  B007   /   The idea 32; 07  •  B001–03   /   The task 2; 08  •  B004–06   /   Where to begin 8
+modifiers_csv_rows 506

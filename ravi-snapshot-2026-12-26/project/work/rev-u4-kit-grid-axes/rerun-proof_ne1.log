@@ -1,0 +1,66 @@
+== current spec (v3 behaviour) -- must FAIL
+  PASS K0 grid plans with the kit
+  PASS Z0 grid z_axis stays false
+  FAIL A1 axis lines drawn f94..1298 (kit drawn alpha >= half level near the hub)  [missing on 1205 frames, first [94, 95, 96]]
+  PASS A2 axis lines gone from f1313
+  FAIL A3 axis lines leave by shrink 1299->1313  [axes None]
+  PASS D1 divisions still leave with the grid (f94)
+  FAIL T1 Tag | SIZE drawn at full size f94..1298  [missing 1205 frames, first [94, 95, 96]]
+  FAIL T2 Tag | SIZE children drawn with it  [not drawn: ['Ink | SIZE', 'SIZE | enamel']]
+  PASS T3 Tag | SIZE and children hidden from f1313
+  FAIL T4 Tag | SIZE shrinks 1299->1313 with the lines  [scale 0.000 -> 0.00001]
+  FAIL P1 Tag | SIZE pulses on B038 'size' (f486): peak f471 scale 0.000, within +-15 f  [stray pulse frames []]
+  FAIL T1 Tag | EARLIER drawn at full size f94..1298  [missing 1205 frames, first [94, 95, 96]]
+  FAIL T2 Tag | EARLIER children drawn with it  [not drawn: ['Ink | EARLIER', 'EARLIER | enamel']]
+  PASS T3 Tag | EARLIER and children hidden from f1313
+  FAIL T4 Tag | EARLIER shrinks 1299->1313 with the lines  [scale 0.000 -> 0.00001]
+  FAIL P1 Tag | EARLIER pulses on B038 'history' (f499): peak f484 scale 0.000, within +-15 f  [stray pulse frames []]
+  FAIL T1 Tag | RECENT drawn at full size f94..1298  [missing 1205 frames, first [94, 95, 96]]
+  FAIL T2 Tag | RECENT children drawn with it  [not drawn: ['Ink | RECENT', 'RECENT | enamel']]
+  PASS T3 Tag | RECENT and children hidden from f1313
+  FAIL T4 Tag | RECENT shrinks 1299->1313 with the lines  [scale 0.000 -> 0.00001]
+  FAIL P1 Tag | RECENT pulses on B038 'history' (f499): peak f484 scale 0.000, within +-15 f  [stray pulse frames []]
+  PASS S1 story order: axis lines and tags only continue (drawn from f1, carried across the 3->4 join), nothing new appears
+  FAIL X0 axes window declared  [sets.grid.instance has no axes]
+RESULT current spec: FAIL (15 fails)
+== spec + NE-1 fill -- must PASS
+  PASS K0 grid plans with the kit
+  PASS Z0 grid z_axis stays false
+  PASS A1 axis lines drawn f94..1298 (kit drawn alpha >= half level near the hub)
+  PASS A2 axis lines gone from f1313
+  PASS A3 axis lines leave by shrink 1299->1313
+  PASS A4 exit is a retraction (drawn point count 442 -> 0 monotone, alpha held)
+  PASS D1 divisions still leave with the grid (f94)
+  PASS T1 Tag | SIZE drawn at full size f94..1298
+  PASS T2 Tag | SIZE children drawn with it
+  PASS T3 Tag | SIZE and children hidden from f1313
+  PASS T4 Tag | SIZE shrinks 1299->1313 with the lines
+  PASS P1 Tag | SIZE pulses on B038 'size' (f486): peak f490 scale 1.120, within +-15 f
+  PASS T1 Tag | EARLIER drawn at full size f94..1298
+  PASS T2 Tag | EARLIER children drawn with it
+  PASS T3 Tag | EARLIER and children hidden from f1313
+  PASS T4 Tag | EARLIER shrinks 1299->1313 with the lines
+  PASS P1 Tag | EARLIER pulses on B038 'history' (f499): peak f503 scale 1.120, within +-15 f
+  PASS T1 Tag | RECENT drawn at full size f94..1298
+  PASS T2 Tag | RECENT children drawn with it
+  PASS T3 Tag | RECENT and children hidden from f1313
+  PASS T4 Tag | RECENT shrinks 1299->1313 with the lines
+  PASS P1 Tag | RECENT pulses on B038 'history' (f499): peak f503 scale 1.120, within +-15 f
+  PASS S1 story order: axis lines and tags only continue (drawn from f1, carried across the 3->4 join), nothing new appears
+  PASS X1 exit 1299-1313 clear of PA-3 stillness 1290..1294
+  PASS X2 axes gone by the register build (f1324, SO-3)
+  PASS X3 exit starts after the last word about them (B044 last word f1270)
+RESULT spec+fill: PASS (0 fails)
+== known-bad probes -- each must FAIL
+  CAUGHT axes leave at f94 (old behaviour)  [A1 axis lines drawn f94..1298 (kit drawn alpha >= half level near the hub); A3 axis lines leave by shrink 1299->1313]
+  CAUGHT no axes window (option absent)  [A1 axis lines drawn f94..1298 (kit drawn alpha >= half level near the hub); A3 axis lines leave by shrink 1299->1313]
+  CAUGHT axes exit inside PA-3 stillness (1281->1295)  [A1 axis lines drawn f94..1298 (kit drawn alpha >= half level near the hub); A3 axis lines leave by shrink 1299->1313]
+  CAUGHT axes exit after register (->1330)  [A2 axis lines gone from f1313; A3 axis lines leave by shrink 1299->1313]
+  CAUGHT axes exit kind dissolve  [K0 grid plans with the kit]
+  CAUGHT grid z_axis true  [Z0 grid z_axis stays false]
+  CAUGHT SIZE pulse 30 f late  [P1 Tag | SIZE pulses on B038 'size' (f486): peak f471 scale 1.000, within +-15 f]
+  CAUGHT RECENT pulse missing  [P1 Tag | RECENT pulses on B038 'history' (f499): peak f492 scale 1.000, within +-15 f]
+  CAUGHT EARLIER runs left at [1,36]  [T1 Tag | EARLIER drawn at full size f94..1298]
+  CAUGHT Ink | SIZE runs left at [1,36]  [T2 Tag | SIZE children drawn with it]
+  CAUGHT tags kept past exit (runs to 1962)  [T3 Tag | SIZE and children hidden from f1313]
+PROOF NE-1 PASS

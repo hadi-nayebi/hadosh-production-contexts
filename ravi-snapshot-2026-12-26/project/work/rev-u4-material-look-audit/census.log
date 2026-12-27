@@ -1,0 +1,19 @@
+keys 1516 unique 1516 types {'EMPTY': 201, 'MESH': 1022, 'CAMERA': 1, 'LIGHT': 1, 'CURVE': 98, 'FONT': 193}
+slots 1349 none 0 missing [] unreferenced [] empty-slot types {'EMPTY': 201, 'CAMERA': 1, 'LIGHT': 1}
+look channels 537 regex match 537 channel count_outside 0
+node-anim mats 81 {'b048-mix': 1, 'boat-map': 54, 'grid-glow': 26} mat anim non-null 0
+synonym count_outside 1 ['CRT | Deep teal']
+Map mats 54 non boat-pattern [] Speed grid mats 26
+grey tol 1e-06 ['B001 | LLM | phosphor', 'B007 | Google | phosphor']
+grey tol 0.05 ['B001 | LLM | phosphor', 'B007 | Google | phosphor']
+grid copies 18 {'diffuse': 1, 'lib': 1, 'blend': 1, 'users': 1} node-type sets 1
+worst drawn obj step/range (0.0, 0.0, 'Window stool')
+worst declared look step while drawn (0.8803901672363281, 'Shaft | houseboat', 'Map | houseboat | line | glow C6', 1060)
+PLANT Wall | workshop -> PASS-ANIMATED-DECLARED
+PLANT Map | canoe -> ANIMATED-OTHER
+PLANT B048 | phosphor -> ANIMATED-OTHER
+PLANT Fleet | canoe -> PASS
+CHAN look|ng|Group|nodes["Mix"].inputs[1].default_value|0 regex match False
+CHAN look|mat|Glaze|nodes["Emission"].inputs[1].default_value|0 regex match False
+CHAN look|obj-prop|Card|["sz_fade"]|0 regex match False
+LOADER None slot -> KeyError None

@@ -1,0 +1,15 @@
+reference u3-gen keys 1582 lights 1 ['Window wash'] verdict PASS energy 2.8700..2.8700 matrix_spread 0.000000
+plant classify light ['Window wash', 'Fill light'] emissive ['Sun lamp', 'Lamp | opal glass', 'Glint'] near ['window wash'] other ['Glowworm', 'B037 | Parallel']
+plant second light FAIL-SECOND-LIGHT
+plant no light FAIL-NO-LIGHT
+plant reference sun PASS
+plant animated energy FAIL-ANIMATED-ENERGY
+plant animated colour FAIL-ANIMATED-COLOR
+plant animated rotation FAIL-ANIMATED-ROTATION
+plant shadow off FAIL-SHADOW-OFF
+plant point type FAIL-TYPE
+plant hidden FAIL-HIDDEN
+plant data anim FAIL-ANIMATED
+plant energy drift FAIL-ENERGY
+plant nan energy NONFINITE
+KNOWN-BAD PASS

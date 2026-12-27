@@ -1,0 +1,17 @@
+blend_dir /home/hatch/workspace/projects/section-zero-blender/unit4-ravi-v2/work/project/opening
+deps_image_files 1 B040 | Full exposure v2 packed True
+u4 images source 1 judged 1 named_unjudged 0 difference 0
+u4 counts_images 1 agree 1
+u4 verdicts PASS 1
+u4 packed 1 unpacked 0 zero_user 0 linked 0
+u4 colorspace_unrecorded 1 alpha_unrecorded 1
+u4 file_exists_true 0 file_exists_false 1 file_exists_unchecked 0
+u4 ref_sites source 1 judged 1 named_unjudged 0 difference 0 material 1
+u4 materials_scanned 224 teximage_nodes 1 imageless_teximage_nodes 0 orphan_refs 0
+u4 image B040 | Full exposure v2 src FILE path //photos/B040-exposure-v2.png packed True size 1280x720 users 1 refs 1 sites material:B040 | Photograph file_exists False verdict PASS
+synonym_object_names 4 count_outside 4
+synonym_named B040 | Photograph
+synonym_named Photo | Full frame
+synonym_named Photo | paper
+synonym_named Photo | rim
+images_csv_rows 1

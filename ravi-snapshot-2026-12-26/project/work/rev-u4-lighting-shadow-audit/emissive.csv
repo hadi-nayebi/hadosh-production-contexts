@@ -1,0 +1,44 @@
+name,type,drawn,first,last,materials,emission_materials,animated_materials,shadow_vis
+B007 | Amber spill,EMPTY,1962,1,1962,,0,0,True
+B007 | Lamp,EMPTY,0,0,0,,0,0,True
+B037 | Radial light,MESH,54,154,207,Speed grid | Passing light 153,1,1,False
+B037 | Radial light edge,EMPTY,54,154,207,,0,0,False
+B037 | Radial light edge.001,EMPTY,53,463,515,,0,0,False
+B037 | Radial light.001,MESH,53,463,515,Speed grid | Passing light 452,1,1,False
+CRT | pilot light,MESH,1962,1,1962,CRT | Status amber,1,0,True
+Garden light,MESH,1962,1,1962,Daybreak · sky,1,0,True
+Glint,MESH,0,0,0,Ember,1,0,True
+Home | Lamp,MESH,604,1213,1816,Home | Amber glass,1,0,False
+Home | Lamp.001,MESH,604,1213,1816,Home | Amber glass,1,0,False
+Home | Lamp.002,MESH,601,1216,1816,Home | Amber glass,1,0,False
+Home | Lamp.003,MESH,601,1216,1816,Home | Amber glass,1,0,False
+Lamp | fitting,MESH,0,0,0,Bulb | thread,1,0,True
+Lamp | fitting.001,MESH,0,0,0,Bulb | antique brass,1,0,True
+Lamp | fitting.002,MESH,0,0,0,Bulb | thread,1,0,True
+Lamp | fitting.003,MESH,0,0,0,Bulb | antique brass,1,0,True
+Lamp | fitting.004,MESH,0,0,0,Bulb | opaline amber,1,0,True
+Lamp | opal glass,MESH,0,0,0,Bulb | opaline amber,1,0,True
+Lamp | spiral,MESH,0,0,0,Bulb | antique brass,1,0,True
+Lamp | spiral.001,MESH,0,0,0,Bulb | antique brass,1,0,True
+Lamp | spiral.002,MESH,0,0,0,Bulb | antique brass,1,0,True
+Lamp | spiral.003,MESH,0,0,0,Bulb | antique brass,1,0,True
+Language | glow on bezel,EMPTY,1962,1,1962,,0,0,True
+Ray,CURVE,0,0,0,Bulb | opaline amber,1,0,True
+Ray#2,CURVE,0,0,0,Bulb | opaline amber,1,0,True
+Ray.001,CURVE,0,0,0,Bulb | opaline amber,1,0,True
+Ray.001#2,CURVE,0,0,0,Bulb | opaline amber,1,0,True
+Ray.002,CURVE,0,0,0,Bulb | opaline amber,1,0,True
+Ray.002#2,CURVE,0,0,0,Bulb | opaline amber,1,0,True
+Ray.003,CURVE,0,0,0,Bulb | opaline amber,1,0,True
+Ray.003#2,CURVE,0,0,0,Bulb | opaline amber,1,0,True
+Ray.004,CURVE,0,0,0,Bulb | opaline amber,1,0,True
+Ray.004#2,CURVE,0,0,0,Bulb | opaline amber,1,0,True
+Ray.005,CURVE,0,0,0,Bulb | opaline amber,1,0,True
+Ray.005#2,CURVE,0,0,0,Bulb | opaline amber,1,0,True
+Sash glint,MESH,1962,1,1962,Daybreak · edge,1,0,True
+Sash glint.001,MESH,1962,1,1962,Daybreak · edge,1,0,True
+Sash glint.002,MESH,1962,1,1962,Daybreak · edge,1,0,True
+Sash glint.003,MESH,1962,1,1962,Daybreak · edge,1,0,True
+Sash glint.004,MESH,1962,1,1962,Daybreak · edge,1,0,True
+Sash glint.005,MESH,1962,1,1962,Daybreak · edge,1,0,True
+Sash glint.006,MESH,1962,1,1962,Daybreak · edge,1,0,True

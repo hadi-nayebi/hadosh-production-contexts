@@ -1,0 +1,29 @@
+csv_rows 506
+verdicts {'PASS': 464, 'PASS-NEVER-DRAWN': 42}
+types {'BEVEL': 253, 'WEIGHTED_NORMAL': 253} modes {'7': 506} flags_field {'1': 253, '5': 253}
+names {'Roundover': 253, 'Surface normals': 253}
+agree Counter({'True': 506}) animated Counter({'False': 506})
+objects 253 stacks Counter({('BEVEL', 'WEIGHTED_NORMAL'): 253})
+never_objects 21 drawn_objects 232
+bevel_value_distinct 43 res Counter({'3': 253}) profile Counter({'0.5': 253}) spread Counter({'0.10000000149011612': 253}) angle_distinct 1
+wn Counter({'0': 253}) Counter({'1': 253}) Counter({'50': 253}) Counter({'0.009999999776482582': 253})
+defgrp_nonempty 0 node_group 0 target 0
+dump_objects 1376 dump_modifiers 506 identity_match True
+dump_types_outside_known 0 known_set_size 55
+raw_objects_total 1376 raw_modifier_objects 253 raw_modifiers 506 raw_vs_dump_set_equal True
+modifier_object_nonfinite_mw_frames 0 of_which_pres 0
+plant titlecase Bevel class near-miss verdict FAIL-UNKNOWN-TYPE flags ['NAME-DIVERGE']
+plant trailing-space BEVEL class near-miss verdict FAIL-UNKNOWN-TYPE flags ['NAME-DIVERGE']
+plant hyphen WEIGHTED-NORMAL class near-miss verdict FAIL-UNKNOWN-TYPE flags ['NAME-DIVERGE']
+plant joined WEIGHTEDNORMAL class near-miss verdict FAIL-UNKNOWN-TYPE flags ['NAME-DIVERGE']
+plant name diverge class declared verdict PASS flags ['NAME-DIVERGE']
+plant animated flag class declared verdict PASS flags ['ANIMATED']
+plant node_group ref class declared verdict PASS flags ['UNEXPECTED-REF']
+plant editmode off mode3 class declared verdict PASS flags ['EDITMODE-OFF']
+plant unknown mode bit mode23 class declared verdict PASS flags []
+plant weight negative class declared verdict PASS flags []
+plant weight huge class declared verdict PASS flags []
+plant missing profile/angle/spread class declared verdict PASS flags []
+plant missing value class declared verdict FAIL-FACTOR flags []
+plant drawn negative class declared verdict NONFINITE flags []
+plant mode float class declared verdict NONFINITE flags []

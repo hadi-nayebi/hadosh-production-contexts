@@ -1,0 +1,13 @@
+rows 23 kinds ['idea', 'phrase', 'rhetorical', 'sentence']
+count_outside 0
+B036 commas 1 sentence_boundaries 0 intra [('0.64', 'phrase')]
+B037 commas 0 sentence_boundaries 2 intra [('0.46', 'sentence'), ('0.37', 'phrase')]
+B038 commas 0 sentence_boundaries 2 intra [('0.44', 'sentence'), ('0.4', 'sentence')]
+B044 commas 0 sentence_boundaries 1 intra [('0.39', 'phrase')]
+B045 commas 2 sentence_boundaries 2 intra [('0.42', 'sentence'), ('0.39', 'phrase')]
+B046 commas 1 sentence_boundaries 0 intra [('0.32', 'phrase')]
+B047 commas 0 sentence_boundaries 1 intra [('1.62', 'rhetorical')]
+B048 commas 0 sentence_boundaries 0 intra [('0.31', 'phrase')]
+plant section 1.3 -> KeyError 'section'
+plant Sentence 2.0 -> KeyError 'Sentence'
+plant phrase 2.0 -> UNJUDGED-phrase

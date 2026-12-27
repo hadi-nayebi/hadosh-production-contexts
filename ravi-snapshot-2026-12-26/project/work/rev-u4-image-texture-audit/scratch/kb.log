@@ -1,0 +1,40 @@
+plant clean packed photo want PASS got PASS ok
+plant clean unpacked want PASS got PASS ok
+plant missing path empty want FAIL-MISSING-PATH got FAIL-MISSING-PATH ok
+plant missing path absent want FAIL-MISSING-PATH got FAIL-MISSING-PATH ok
+plant missing path spaces want FAIL-MISSING-PATH got FAIL-MISSING-PATH ok
+plant NaN users want NONFINITE got NONFINITE ok
+plant inf users want NONFINITE got NONFINITE ok
+plant bool users want NONFINITE got NONFINITE ok
+plant string users want NONFINITE got NONFINITE ok
+plant fractional users want NONFINITE got NONFINITE ok
+plant zero users want ZERO-USER got ZERO-USER ok
+plant unknown colorspace want FAIL-UNKNOWN-COLORSPACE got FAIL-UNKNOWN-COLORSPACE ok
+plant lowercase srgb want FAIL-UNKNOWN-COLORSPACE got FAIL-UNKNOWN-COLORSPACE ok
+plant joined colorspace want FAIL-UNKNOWN-COLORSPACE got FAIL-UNKNOWN-COLORSPACE ok
+plant trailing space colorspace want FAIL-UNKNOWN-COLORSPACE got FAIL-UNKNOWN-COLORSPACE ok
+plant list colorspace want NONFINITE got NONFINITE ok
+plant unknown alpha want FAIL-UNKNOWN-ALPHA got FAIL-UNKNOWN-ALPHA ok
+plant lowercase alpha want FAIL-UNKNOWN-ALPHA got FAIL-UNKNOWN-ALPHA ok
+plant unknown src want UNKNOWN-SRC got UNKNOWN-SRC ok
+plant lowercase src want UNKNOWN-SRC got UNKNOWN-SRC ok
+plant plural src want UNKNOWN-SRC got UNKNOWN-SRC ok
+plant list src want UNKNOWN-SRC got UNKNOWN-SRC ok
+plant packed string want NONFINITE got NONFINITE ok
+plant size zero want NONFINITE got NONFINITE ok
+plant size NaN want NONFINITE got NONFINITE ok
+plant size short want NONFINITE got NONFINITE ok
+plant linked lib want LINKED got LINKED ok
+plant generated no path want PASS got PASS ok
+plant unrecorded cs alpha want PASS got PASS ok
+KNOWN-BAD PASS plants 29 bad 0
+reference_u3_source images source 1 judged 1 named_unjudged 0 difference 0
+reference_u3_source counts_images 1 agree 1
+reference_u3_source verdicts PASS 1
+reference_u3_source packed 1 unpacked 0 zero_user 0 linked 0
+reference_u3_source colorspace_unrecorded 1 alpha_unrecorded 1
+reference_u3_source file_exists_true 0 file_exists_false 0 file_exists_unchecked 1
+reference_u3_source ref_sites source 1 judged 1 named_unjudged 0 difference 0 material 1
+reference_u3_source materials_scanned 377 teximage_nodes 1 imageless_teximage_nodes 0 orphan_refs 0
+reference_u3_source image B033 | Full exposure v6 src FILE path //photos/B033-exposure-v6.png packed True size 1280x720 users 1 refs 1 sites material:B033 | Photograph file_exists None verdict PASS
+reference_u3_gen_spec material B033 | Photograph surfaces 1 draft B033-exposure-draft.png final B033-exposure-final.png final_size 1280x720

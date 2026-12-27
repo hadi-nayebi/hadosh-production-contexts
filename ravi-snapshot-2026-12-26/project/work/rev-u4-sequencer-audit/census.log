@@ -1,0 +1,25 @@
+u4 dump-v3 strips 0 types [] count_outside 0 seq_keys list
+u4 sdna-v3 strips 0 types [] count_outside 0 seq_keys ['scene_action', 'strips']
+u4 geom-v3 strips 0 types [] count_outside 0 seq_keys ['strips']
+u3 dump-v9 strips 0 types [] count_outside 0 seq_keys list
+u3 sdna-v6 strips 0 types [] count_outside 0 seq_keys ['scene_action', 'strips']
+u3 geom-v6 strips 0 types [] count_outside 0 seq_keys ['strips']
+u4 scene frame 1 1962 fps 30 seq_present True sound_db 0
+geom seq_present True sound_db 0
+use_sequencer False
+u3 spec strips 0 layer 7 mix_frames 4084 takes 17 kit/audio.build_unit_audio
+plant type AUDIO -> UNKNOWN-TYPE
+plant type MULTICAM -> UNKNOWN-TYPE
+plant type SOUND trailing space -> UNKNOWN-TYPE
+plant type list -> RAISES TypeError
+plant volume huge -> PASS
+plant volume key negative value -> PASS
+plant volume key outside range -> PASS
+plant channel huge -> PASS
+plant fractional start -> PASS
+plant whitespace name -> PASS
+plant mute int 1 -> NONFINITE
+plant duplicate peer not incl self -> PASS
+plant overlap peer nan range -> OVERLAP
+plant role audio name -> PASS
+classify audio-name role {'type_class': 'SOUND', 'role': 'voice'}

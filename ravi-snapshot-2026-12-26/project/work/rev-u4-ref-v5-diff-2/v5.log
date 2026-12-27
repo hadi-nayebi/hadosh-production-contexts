@@ -1,0 +1,7 @@
+Word | speedboat     PASS  max|d2p| 0.0075 @f48  max|dstep| 0.0054 @f50  max step 0.0511  frames over []
+Rim | speedboat      PASS  max|d2p| 0.0075 @f48  max|dstep| 0.0054 @f50  max step 0.0510  frames over []
+Glaze | speedboat    PASS  max|d2p| 0.0075 @f48  max|dstep| 0.0054 @f50  max step 0.0510  frames over []
+Word | speedboat steps f13-24: [0.0, 0.00024, 0.00166, 0.00436, 0.00819, 0.00733, 0.00845, 0.0094, 0.01019, 0.01035, 0.01071, 0.01096]
+frames judged 48 of window 48, keys judged 3, keys absent 0
+REFV5-2 PASS on v5 (thresh 0.020 u/frame^2, f13-60)
+rc=0

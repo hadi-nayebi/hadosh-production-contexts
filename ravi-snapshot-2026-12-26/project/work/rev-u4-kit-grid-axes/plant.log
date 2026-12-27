@@ -1,0 +1,12 @@
+('A2 axis lines gone from f1313', True, 'still drawn on 0 frames, first []')
+('A3 axis lines leave by shrink 1299->1313', True, "axes {'leave': 1313, 'exit': 'shrink', 'exit_len': 14, 'clock0': 1299, 'reason': 'NE-1: size and history axis lines stay while B038-B043 speak about them; leave by shrink (their lines retract into the hub, the mirror of their centre-out build) f1299-1313 in the B044->B045 pause, before the B045 register builds (f1324), clear of the PA-3 retime stillness 1290..1294'}")
+('A4 exit is a retraction (drawn point count 442 -> 0 monotone, alpha held)', True, 'counts [442, 442, 436, 418, 388, 348, 302, 252, 202, 152, 106, 64, 34, 10, 0]')
+none FAILS 0 []
+('A2 axis lines gone from f1313', True, 'still drawn on 0 frames, first []')
+('A3 axis lines leave by shrink 1299->1313', True, "axes {'leave': 1313, 'exit': 'shrink', 'exit_len': 14, 'clock0': 1299, 'reason': 'NE-1: size and history axis lines stay while B038-B043 speak about them; leave by shrink (their lines retract into the hub, the mirror of their centre-out build) f1299-1313 in the B044->B045 pause, before the B045 register builds (f1324), clear of the PA-3 retime stillness 1290..1294'}")
+('A4 exit is a retraction (drawn point count 442 -> 0 monotone, alpha held)', True, 'counts [442, 442, 442, 442, 442, 442, 442, 442, 442, 442, 442, 442, 442, 442, 0]')
+pop FAILS 0 []
+('A2 axis lines gone from f1313', True, 'still drawn on 0 frames, first []')
+('A3 axis lines leave by shrink 1299->1313', True, "axes {'leave': 1313, 'exit': 'shrink', 'exit_len': 14, 'clock0': 1299, 'reason': 'NE-1: size and history axis lines stay while B038-B043 speak about them; leave by shrink (their lines retract into the hub, the mirror of their centre-out build) f1299-1313 in the B044->B045 pause, before the B045 register builds (f1324), clear of the PA-3 retime stillness 1290..1294'}")
+('A4 exit is a retraction (drawn point count 442 -> 0 monotone, alpha held)', True, 'counts [442, 442, 442, 442, 440, 436, 426, 418, 404, 392, 374, 358, 340, 320, 0]')
+half FAILS 0 []

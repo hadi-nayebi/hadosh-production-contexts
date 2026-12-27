@@ -1,0 +1,24 @@
+census owners 7 blocks 38 dump_owners 7 sdna_owners 7 symdiff 0
+census values zero 31 one 7 between 0 animated 0
+census dump_objects 1376 geom_meshes 1022
+census block_record_keys curval,name
+census u3_owners 7 u3_blocks 38 same_owners_names 1
+census field claimed_shape_keys 2051 count_outside 0
+plant field morph_targets claimed 0 outside 1
+plant field key_blocks claimed 0 outside 1
+plant field shapekey claimed 0 outside 1
+plant field blendshape claimed 0 outside 1
+plant field sk_blocks claimed 0 outside 0
+plant owner_kind SURFACE (Blender shape-key owner, unclaimed) class near-miss verdict UNKNOWN-OWNER
+plant owner_kind LATTICE claimed class LATTICE verdict PASS
+plant reference block value 1 class MESH verdict PASS
+plant index duplicate/wrong class MESH verdict PASS
+plant index string class MESH verdict PASS
+plant mesh blank class MESH verdict PASS
+plant key blank class MESH verdict PASS
+plant relative is self class MESH verdict PASS
+plant value exactly slider_min declared class MESH verdict PASS
+plant slider range zero width value at it class MESH verdict PASS
+plant mute False recorded class MESH verdict PASS
+plant owner whitespace padded live name class MESH verdict UNKNOWN-OWNER
+plant duplicate name siblings None verdict PASS

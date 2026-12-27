@@ -1,0 +1,39 @@
+spec-copy arrows items 13 head_z 13 tip_z 0
+galleon head_len 0.1530 q680 1.0000 perpmax 0.000000 Hdiff 0.000000
+yacht head_len 0.1530 q680 1.0000 perpmax 0.000000 Hdiff 0.000000
+runabout head_len 0.1530 q680 1.0000 perpmax 0.000000 Hdiff 0.000000
+canoe head_len 0.1264 q680 1.0000 perpmax 0.000000 Hdiff 0.000000
+kayak head_len 0.1264 q680 1.0000 perpmax 0.000000 Hdiff 0.000000
+coracle head_len 0.1530 q680 1.0000 perpmax 0.000000 Hdiff 0.000000
+longship head_len 0.1530 q680 1.0000 perpmax 0.000000 Hdiff 0.000000
+trireme head_len 0.1530 q680 1.0000 perpmax 0.000000 Hdiff 0.000000
+carrack head_len 0.1530 q680 1.0000 perpmax 0.000000 Hdiff 0.000000
+hovercraft head_len 0.1530 q680 1.0000 perpmax 0.000000 Hdiff 0.000000
+houseboat head_len 0.0959 q680 1.0000 perpmax 0.000000 Hdiff 0.000000
+speedboat head_len 0.0959 q680 1.0000 perpmax 0.000000 Hdiff 0.000000
+cutter head_len 0.0959 q680 1.0000 perpmax 0.000000 Hdiff 0.000000
+my H (spec-copy) vs builder H max diff 0.000000 u
+MY exact AFTER failing 0 worst settled 9.7 worst moving 0.6
+  galleon settled 10.1 moving 10.2
+  yacht settled 11.1 moving 10.7
+  runabout settled 9.7 moving 10.3
+  canoe settled 9.9 moving 10.0
+  kayak settled 9.9 moving 10.0
+  coracle settled 10.1 moving 8.2
+  longship settled 22.8 moving 23.0
+  trireme settled 15.3 moving 8.8
+  carrack settled 10.0 moving 10.0
+  hovercraft settled 10.8 moving 8.2
+  houseboat settled 10.0 moving 3.7
+  speedboat settled 10.0 moving 0.6
+  cutter settled 10.8 moving 7.7
+hovercraft vs own head {'settled': (19.8, 1299), 'moving': (19.1, 1879)}
+fill job U4-LABELS-AT-TIPS-REDO entries 105 ops {'replace_channel': 78, 'set_layout_loc_xy': 13, 'remove_leaders_item': 13, 'add_difference': 1}
+ops outside claimed [] count_outside 0
+copy leaders items 3 more_items 0 ['B035 | Copper line', 'Leader thread | houseboat', 'Leader thread | carrack']
+derived off/scale == design 13/13
+live spec drift vs builder after-sha: []
+UNSEEN smoothstep head_z: failing 0 worst settled 9.7 moving 0.6 (declared linear is the judged geometry; smoothstep is not built)
+UNSEEN planted yacht-on-own-head: failing 2 yacht own-head settled -21.3
+UNSEEN op spelling remove_leader_item outside claimed: ['remove_leader_item']
+PROBE OK

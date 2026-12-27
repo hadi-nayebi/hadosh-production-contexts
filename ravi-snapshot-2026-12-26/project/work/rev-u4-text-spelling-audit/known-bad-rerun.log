@@ -1,0 +1,29 @@
+reference axis: class axis verdict PASS (want axis/PASS) 
+reference boat: class boat verdict PASS (want boat/PASS) 
+reference readout: class readout verdict PASS (want readout/PASS) 
+reference zero-padded: class readout verdict PASS (want readout/PASS) 
+reference digit list: class title verdict PASS (want title/PASS) 
+reference sign: class sign verdict PASS (want sign/PASS) 
+reference terminal: class terminal verdict PASS (want terminal/PASS) 
+reference prop: class prop verdict PASS (want prop/PASS) 
+reference spaced cover: class prop verdict PASS (want prop/PASS) 
+planted misspelt boat: class boat verdict FAIL-SPELLING (want boat/FAIL-SPELLING) token 'canoee' not in film vocabulary; body 'canoee' != name word 'CANOE'
+planted transposed boat: class boat verdict FAIL-SPELLING (want boat/FAIL-SPELLING) token 'galeon' not in film vocabulary; body 'galeon' != name word 'GALLEON'
+planted wrong-case axis: class axis verdict FAIL (want axis/FAIL) body not CAPITALS: 'speed'
+planted CAPS boat: class boat verdict FAIL (want boat/FAIL) body not lowercase: 'CANOE'
+planted unknown title word: class title verdict FAIL-SPELLING (want title/FAIL-SPELLING) token 'ENGLSIH' not in film vocabulary
+planted trailing space: class axis verdict FAIL (want axis/FAIL) leading/trailing whitespace 'SIZE '
+planted empty body: class axis verdict FAIL (want axis/FAIL) empty body
+planted nonstring body: class near-miss verdict FAIL-NONSTRING (want near-miss/FAIL-NONSTRING) body is float
+planted readout decimal: class readout verdict FAIL (want readout/FAIL) readout format undeclared: '2.0'
+planted readout word: class near-miss verdict FAIL-SPELLING (want near-miss/FAIL-SPELLING) token 'six' not in film vocabulary
+planted misspelt axis name+body: class near-miss verdict FAIL-SPELLING (want near-miss/FAIL-SPELLING) token 'SPEDE' not in film vocabulary
+planted terminal case: class terminal verdict FAIL (want terminal/FAIL) terminal body 'google' != 'Google'
+unseen synonym label: class near-miss verdict NEAR-MISS (want near-miss/NEAR-MISS) 
+unseen caption axis: class near-miss verdict NEAR-MISS (want near-miss/NEAR-MISS) 
+extra axis member: class axis verdict PASS (want axis/PASS) 
+extra boat member: class boat verdict PASS (want boat/PASS) 
+variant plant groups {'canoe': ['Canoe', 'canoe'], 'english': ['E N G L I S H', 'ENGLISH']}
+locked Unit 3 spec bodies 80 {'PASS': 80}
+vocabulary size 53 ['a', 'b', 'c', 'canoe', 'carrack', 'coracle', 'cutter', 'd', 'dictionary', 'e', 'earlier', 'english', 'f', 'g', 'galleon', 'google', 'h', 'history', 'houseboat', 'hovercraft', 'i', 'j', 'k', 'kayak', 'l', 'language', 'llm', 'longship', 'm', 'models', 'n', 'numbers', 'o', 'p', 'q', 'r', 'recent', 'runabout', 's', 'size', 'smaller', 'speed', 'speedboat', 't', 'trireme', 'u', 'v', 'w', 'words', 'x', 'y', 'yacht', 'z']
+KNOWN-BAD PASS

@@ -1,0 +1,15 @@
+id,role,beat_f,next_f,onset_f,end_f,onset_off_f,end_margin_f,verdict
+B036,voice-beat,1,143,12.4,91.6,11.4,51.4,PASS
+B037,voice-beat,143,338,145.9,314.8,2.9,23.2,PASS
+B038,voice-beat,338,535,340.3,512.5,2.3,22.5,PASS
+B039,voice-beat,535,692,538.0,644.8,3.0,47.2,PASS
+B040,voice-beat,692,775,694.3,743.2,2.3,31.8,PASS
+B041,voice-beat,775,899,778.0,854.5,3.0,44.5,PASS
+B042,voice-beat,899,980,901.6,951.4,2.6,28.6,PASS
+B043,voice-beat,980,1173,982.3,1150.0,2.3,23.0,PASS
+B044,voice-beat,1173,1324,1175.2,1274.8,2.2,49.2,PASS
+B045,voice-beat,1324,1521,1326.1,1487.5,2.1,33.5,PASS
+B046,voice-beat,1521,1639,1523.5,1616.2,2.5,22.8,PASS
+B047,voice-beat,1639,1847,1642.0,1812.1,3.0,34.9,PASS
+B048,voice-beat,1847,1963,1849.6,1939.9,2.6,23.1,PASS
+effect-segment-1,effect,692,775,698.03,724.19,6.03,50.81,PASS

@@ -1,0 +1,21 @@
+census keys 1516 light 1 emissive 43 near 98 other 1374
+synonym count_outside 46 ['B048 | Phosphor', 'B048 | Phosphor projection', 'Clear plate | Filament | canoe', 'Clear plate | Filament | carrack', 'Clear plate | Filament | coracle', 'Clear plate | Filament | cutter', 'Clear plate | Filament | galleon', 'Clear plate | Filament | hovercraft', 'Clear plate | Filament | kayak', 'Clear plate | Filament | longship', 'Clear plate | Filament | runabout', 'Clear plate | Filament | trireme', 'Clear plate | Filament | yacht', 'Filament | canoe', 'Filament | carrack', 'Filament | coracle', 'Filament | cutter', 'Filament | galleon', 'Filament | houseboat', 'Filament | hovercraft', 'Filament | kayak', 'Filament | longship', 'Filament | runabout', 'Filament | speedboat', 'Filament | trireme', 'Filament | yacht', 'Oiled floorboard', 'Oiled floorboard.001', 'Oiled floorboard.002', 'Oiled floorboard.003', 'Oiled floorboard.004', 'Oiled floorboard.005', 'Oiled floorboard.006', 'Oiled floorboard.007', 'Oiled floorboard.008', 'Oiled floorboard.009', 'Oiled floorboard.010', 'Oiled floorboard.011', 'Oiled floorboard.012', 'Oiled floorboard.013', 'Oiled floorboard.014', 'Oiled floorboard.015', 'Oiled floorboard.016', 'Oiled floorboard.017', 'Oiled floorboard.018', 'Oiled floorboard.019']
+synonym inside judged/near 0 []
+u4 inventory objects 1376 unique names 1376 duplicate names 0 []
+u4 inventory LIGHT objects ['Window wash']
+u3 inventory objects 1631 unique names 1631 duplicate names 0 []
+u3 inventory LIGHT objects ['Window wash']
+plant classify light ['Window wash', 'Sun.001', 'AREA | wash'] emissive [] near ['Floodlight'] other ['Lantern | porch', 'Bulb | glass', 'Candle | desk', 'Spot | key']
+plant matrix_spread nan PASS
+plant matrix_spread inf FAIL-ANIMATED-ROTATION
+plant moved sun pos PASS
+plant energy bool-ish string RAISES TypeError ufunc 'isfinite' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''
+plant shadow int 1 PASS
+plant type lowercase sun FAIL-TYPE
+u4 shadow true 924 false 452
+spot Fleet | Houseboat u3 shadow True u4 shadow False
+spot Fleet | Speedboat u3 shadow True u4 shadow False
+spot Leader thread | carrack u3 shadow False u4 shadow True
+spot Leader thread | houseboat u3 shadow False u4 shadow True
+spot Window wash u3 shadow True u4 shadow True
+spot common 999 diffs 77

@@ -1,0 +1,16 @@
+PLANT Fleet | canoe      MESH   drawn=True -> FAIL-DEFAULT             want FAIL-DEFAULT ok
+PLANT fleet | canoe      MESH   drawn=True -> FAIL-DEFAULT             want FAIL-DEFAULT ok
+PLANT Prop | mug         MESH   drawn=True -> FAIL-JUMP                want FAIL-JUMP ok
+PLANT Prop | mug         MESH   drawn=True -> FAIL-JUMP                want FAIL-JUMP ok
+PLANT Prop | mug         MESH   drawn=True -> FAIL-NO-MATERIAL         want FAIL-NO-MATERIAL ok
+PLANT Prop | mug         MESH   drawn=True -> FAIL-NO-MATERIAL         want FAIL-NO-MATERIAL ok
+PLANT Prop | mug         MESH   drawn=True -> NONFINITE                want NONFINITE ok
+PLANT Prop | mug         MESH   drawn=True -> ANIMATED-OTHER           want ANIMATED-OTHER ok
+PLANT Map | canoe | edge MESH   drawn=True -> PASS-ANIMATED-DECLARED   want PASS-ANIMATED-DECLARED ok
+PLANT CRT | phosphor     MESH   drawn=True -> GREY-DIFFUSE-NAMED       want GREY-DIFFUSE-NAMED ok
+PLANT Prop | mug         MESH   drawn=True -> PASS                     want PASS ok
+PLANT Rig | mug          EMPTY  drawn=True -> near-miss                want near-miss ok
+PLANT Prop | mug         MESH   drawn=False -> never-drawn              want never-drawn ok
+PLANT divergent copies -> ['Speed grid | Grid.001'] want Speed grid | Grid.001 ok
+U3-REFERENCE frames 842 keys 1582 drawn alpha min 0.0000 max 1.0000 nonfinite 0
+KNOWN-BAD PASS

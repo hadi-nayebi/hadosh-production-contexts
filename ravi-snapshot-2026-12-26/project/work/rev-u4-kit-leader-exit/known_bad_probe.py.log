@@ -1,0 +1,7 @@
+PASS KB old plan_leaders refuses the Unit 4 exit (no build route existed)
+PASS new plan_leaders accepts the Unit 4 exit
+PASS KB old validate_leader_spec silently accepts exit {'frame': 3, 'frames': 0}
+PASS new validate_leader_spec refuses exit {'frame': 3, 'frames': 0}
+PASS KB old validate_leader_spec silently accepts exit {'frame': 3, 'frames': 'x'}
+PASS new validate_leader_spec refuses exit {'frame': 3, 'frames': 'x'}
+KNOWN-BAD PROBE PASS 6/6

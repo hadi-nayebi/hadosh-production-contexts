@@ -1,0 +1,26 @@
+PASS returns (start, end) (20, 28)
+PASS 2 sz_fade keys 1 -> 0, FREE flat handles 
+PASS opacity = FIX1 smoothstep on every span frame 6.7e-16
+PASS presence CONSTANT: hidden <= 19, shown from 20 
+PASS no colour-alpha keys, no dissolves triplet 
+PASS material got the ADD-0 fade node (Add Shader kept as the solid branch) 
+PASS new leader -> check_fades C1, C2, C3 PASS (and C4-C6) {}
+PASS OLD leader (colour alpha) FAILS check_fades (C2 curve not on sz_fade) ['C2', 'C6']
+PASS grow mode unchanged: z scale 1e-5 -> 0.5, hidden on the hold frame only 
+PASS bad mode refused 
+PASS EXIT returns (3, 17) (3, 17)
+PASS EXIT sz_fade keys: enter 1 -> 0 kept, exit 0 -> 1 over f3-17 [(-7.0, 1.0), (1.0, 0.0), (3.0, 0.0), (17.0, 1.0)]
+PASS EXIT opacity = smoothstep over the label shrink frames 2.2e-16
+PASS EXIT presence CONSTANT: hidden <= -8, shown -7..17, hidden from 18 (enter presence kept) [1.0, 0.0, 0.0, 0.0, 1.0, 1.0]
+PASS EXIT new kit: leader gone with its label 
+PASS KB OLD kit (enter only) FAILS the check: leader still drawn at f18-46 
+PASS KB OLD LEADER_ITEM_KEYS had no exit route (new adds exactly exit) 
+PASS EXIT Unit 4 values validate (frame 3 > enter end -7+8 = 1) 
+PASS EXIT refuses {'frame': 3, 'frames': 0} by name Leader thread | carrack: exit.frames must be >= 1, got 0
+PASS EXIT refuses {'frame': 3, 'frames': -14} by name Leader thread | carrack: exit.frames must be an int frame, got -14
+PASS EXIT refuses {'frame': 3, 'frames': '14'} by name Leader thread | carrack: exit.frames must be an int frame, got '14'
+PASS EXIT refuses {'frame': 3, 'frames': 14.0} by name Leader thread | carrack: exit.frames must be an int frame, got 14.0
+PASS EXIT refuses {'frame': 3, 'frames': None} by name Leader thread | carrack: exit.frames must be an int frame, got None
+PASS EXIT refuses {'frame': 1, 'frames': 14} by name Leader thread | carrack: exit.frame 1 must be after the enter fade ends (enter -7+8 = 1); one control cannot carry overlapping fades
+PASS EXIT absent -> None 
+SELFTEST leader_fade PASS 25/25

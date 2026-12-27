@@ -1,0 +1,15 @@
+fill rows 13
+consumer map arrows 13
+case variant Canoe validate refused: boats_map.boats: 'Canoe' is not a measured boat arrow
+case variant Canoe plan_arrows refused: canoe: no boats_map entry (direction comes from the story angle)
+angle as string validate refused: canoe angle_deg not a finite number: '149.5'
+angle as string plan_arrows refused: canoe angle_deg: not a number (str)
+length NaN validate refused: yacht length not a finite number: nan
+length NaN plan_arrows refused: yacht boats_map length: non-finite or out of range
+length 0 validate refused: yacht length 0.000000 != dump in-plane length 1.410694 (one length, never two)
+length 0 plan_arrows refused: yacht: boats_map length 0 != arrow length 1.41069 (one length, never two)
+length negative validate refused: yacht length -1.410694 != dump in-plane length 1.410694 (one length, never two)
+length negative plan_arrows refused: yacht: boats_map length -1.41069 != arrow length 1.41069 (one length, never two)
+angle +360 (same dir) validate refused: canoe angle 506.194845 != dump 146.194845
+angle +360 (same dir) plan_arrows ACCEPTED
+census map pins 13 outside claimed 13: 0 []

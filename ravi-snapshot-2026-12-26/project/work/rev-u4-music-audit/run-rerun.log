@@ -1,0 +1,17 @@
+/home/hatch/workspace/projects/section-zero-blender/work/rev-u4-music-audit/audit.py:55: WavFileWarning: Chunk (non-data) not understood, skipping it.
+  sr, x = wavfile.read(str(p))
+recording samples 12577536 seconds 262.032
+thresholds segment_s 0.5 gain_knot_samples 400 resid_flag_db -65.0 low_db -55.0
+U4 bed: sr 48000 samples 3139200 frames_equiv 1962.0 expected_samples 3139200 channels 2 peak 0.0777
+U4 clean bed: segments 131 flagged 0 resid_max_db -76.0 resid_med_db -143.3 rms_min_db -51.6 low_stretches_ge_1s 0
+U4 gain_med min 0.0573 max 0.1143 duck_db -24.84 gap_db -18.82
+JOIN 3->4: U3 in 2040335 + samples 6534400 = 8574735 ; U4 in 8574735 ; contiguous True
+JOIN 4->5: U4 in 8574735 + samples 3139200 = 11713935 ; U5 crossfade-from 11713935 (plan xf_from_sample) ; U5 in 2849864 restart
+U3 tail: rms_db -42.2 -40.8 -44.6 -45.4 gain_med 0.0573..0.0573
+U4 head: rms_db -44.7 -45.1 -43.3 -38.7 gain_med 0.0573..0.0812
+U4 tail: rms_db -49.7 -49.9 -45.2 -41.3 gain_med 0.0573..0.0573
+U5 head: rms_db -43.3 -42.5 -39.8 -41.0 gain_med 0.0205..0.0573
+EFFECTS u4-v2: sr 48000 samples 3139200 nonzero 1118187..1133400 onset_frame 698.87 peak 0.3056
+EFFECTS window bed segment t 23.0 resid_db -91.8 verdict PASS
+FILES census 18 rows roles DO-NOT-USE 8 GEN-EFFECTS 1 GEN-MUSIC 1 JOIN 1 OTHER-UNIT 1 REFERENCE 2 SFX-SOURCE 2 VOICE 2
+RESULT U4 flagged 0 low_stretches 0

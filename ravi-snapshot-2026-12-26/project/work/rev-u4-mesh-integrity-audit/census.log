@@ -1,0 +1,18 @@
+kinds {'MESH': 1022, 'EMPTY': 201, 'FONT': 102, 'CURVE': 49, 'CAMERA': 1, 'LIGHT': 1} count_outside 0
+csv_rows 988 verdicts {'PASS': 988} shared 34 flat 119 shape_keys 7 never_drawn 30 drawn_gt_refs 0 verts_lt_3 0 attrs {'position+sharp_face': 879, 'position+material_index+sharp_face': 108, 'position+sharp_face+UVMap': 1}
+mesh_objects 1022 distinct 988 counts_meshes 988 missing_drawn 0
+geom_keys_sample ['base', 'evaluated', 'mesh', 'shape_keys', 'totvert']
+geom_totpoly_present 0 geom_totpoly_agree 0
+shared_names 34 shared_geom_base_disagree 0 shared_attrs_disagree 0 shared_shapekeys_disagree 0
+bbox_unrecorded_u4 0
+plant trailing-space kind class near-miss verdict UNKNOWN-TYPE
+plant joined kind class near-miss verdict UNKNOWN-TYPE
+plant hyphen kind class near-miss verdict UNKNOWN-TYPE
+plant drawn>refs class MESH verdict PASS
+plant verts2 faces10 class MESH verdict PASS
+plant whitespace name class MESH verdict PASS
+plant bbox none u4-shape class MESH verdict PASS
+plant users0 refs0 class MESH verdict PASS
+plant huge verts class MESH verdict PASS
+plant list kind verdict UNKNOWN-TYPE
+plant dict kind verdict UNKNOWN-TYPE

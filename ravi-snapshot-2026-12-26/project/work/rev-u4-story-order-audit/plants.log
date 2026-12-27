@@ -1,0 +1,21 @@
+dump keys 1516 frames 1962 types sample <class 'dict'>
+drawn not in table: 1103
+unjudged prefixes: [('Ink', 80), ('Print', 72), ('B039', 62), ('Key', 59), ('Drop', 42), ('Cover', 18), ('Rim', 15), ('Length', 13), ('Head', 13), ('Map pin', 13), ('Glaze', 13), ('Filament', 13), ('Keypad', 12), ('Macro key', 10), ('B037', 10), ('Mortise', 8), ('History', 8), ('Spine', 7), ('Keyboard', 7), ('Corner', 6), ('Tag', 5), ('Coordinates', 4), ('Back bench', 3), ('Cherry', 3), ('B007', 3), ('Indicator', 3), ('Speed', 3), ('Ink dish', 2), ('Binding', 2), ('B001', 2)]
+unjudged story-prefix: 87 ['B008 | closing hinge', 'B001 | LLM', 'B007 | Google', 'B007 | Amber spill', 'B003 | Curl', 'Grid • size and history', 'Grid • divisions', 'B027 | Compass cap', 'B035 | Speedboat coordinates', 'B037 | The speed reference', 'B037 | Pivot', 'B036 | Brass keyline', 'B037 | Size', 'B037 | History', 'B037 | Radial light', 'B037 | Radial light edge', 'B037 | Radial light.001', 'B037 | Radial light edge.001', 'B039 | Drop galleon', 'B039 | Drop galleon.001', 'B039 | Drop galleon.002', 'B039 | Drop galleon.003', 'B039 | Drop yacht', 'B039 | Drop yacht.001', 'B039 | Drop runabout', 'B039 | Drop runabout.001', 'B039 | Drop runabout.002', 'B039 | Drop runabout.003', 'B039 | Drop runabout.004', 'B039 | Drop canoe', 'B039 | Drop canoe.001', 'B039 | Drop canoe.002', 'B039 | Drop kayak', 'B039 | Drop kayak.001', 'B039 | Drop kayak.002', 'B039 | Drop kayak.003', 'B039 | Drop kayak.004', 'B039 | Drop kayak.005', 'B039 | Drop kayak.006', 'B039 | Drop coracle']
+sign pres frames 1962 drawn frames 0
+rig B036 | Speed study in keys True type EMPTY drawn 1962
+rig B037 | Suspended XY in keys True type EMPTY drawn 1962
+rig B045 | Three independent values in keys True type EMPTY drawn 1962
+rig B045 | Shared corner in keys True type EMPTY drawn 1816
+rig B046 | Make room in keys True type EMPTY drawn 598
+projection keys [('B039 | Vertical projection galleon', 'EMPTY', 47), ('B039 | Vertical projection yacht', 'EMPTY', 47), ('B039 | Vertical projection runabout', 'EMPTY', 47), ('B039 | Vertical projection canoe', 'EMPTY', 47), ('B039 | Vertical projection kayak', 'EMPTY', 47), ('B039 | Vertical projection coracle', 'EMPTY', 47), ('B039 | Vertical projection longship', 'EMPTY', 47), ('B039 | Vertical projection trireme', 'EMPTY', 47), ('B039 | Vertical projection carrack', 'EMPTY', 47), ('B039 | Vertical projection hovercraft', 'EMPTY', 47), ('B039 | Vertical projection cutter', 'EMPTY', 47), ('B048 | Phosphor projection', 'EMPTY', 1962)]
+leader-like keys 21 not in regex: ['Corner | Copper rivet', 'Clear plate | Leader thread | carrack']
+   Corner | Copper rivet drawn (1318, 1816, 499) in table False
+   Clear plate | Leader thread | carrack drawn None in table True
+fleet keys ['Model | speedboat', 'Fleet | Speedboat', 'Model | houseboat', 'Fleet | Houseboat', 'Fleet | Cutter', 'Fleet | Houseboat.001']
+word keys 13
+extras checked 43
+intro1 row register SIZE/HISTORY/SPEED B045 | Shared corner 1 PASS
+intro1 row register SIZE/HISTORY/SPEED B045 | Three independent values 1 PASS
+intro1 row fourth slot B046 | Make room 1305 PASS
+PLANTS DONE

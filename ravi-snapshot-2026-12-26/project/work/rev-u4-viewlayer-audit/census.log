@@ -1,0 +1,30 @@
+doc_passes 29 builder_passes 30
+in_doc_not_builder ['use_pass_cryptomatte_accurate', 'use_pass_emit', 'use_pass_subsurface_color', 'use_pass_subsurface_direct', 'use_pass_subsurface_indirect']
+in_builder_not_doc ['use_pass_bloom', 'use_pass_emission', 'use_pass_roughness', 'use_pass_shadow_catcher', 'use_pass_volume_direct', 'use_pass_volume_indirect']
+u4 layers 2 [['ViewLayer', True], ['Under the prints', True]] vlc_rows 38 post ['use_compositing', 'use_sequencer', 'use_single_layer'] objs 1376 total 1419
+u4 excluded 2 [('ViewLayer', 'Scene Collection/Dissolve | linked surfaces'), ('Under the prints', 'Scene Collection/Printed surfaces')] hidden 0 shadow_catcher 1 ['Window wash'] holdout 0
+u4 cycles_vis_keys {'camera': 1376, 'glossy': 1376, 'shadow': 1376, 'transmission': 1376}
+u4 synonym_keys 7 count_outside 3 outside ['Speed grid | Passing light 153', 'Speed grid | Passing light 452', 'ViewLayer']
+u4 pass_keys_recorded_builder 0 pass_keys_recorded_doc 0
+reference_u3 layers 3 [['ViewLayer', False], ['Paper profile', True], ['Solid hull', True]] vlc_rows 0 post [] objs 1631 total 1634
+reference_u3 excluded 0 [] hidden 0 shadow_catcher 1 ['Window wash'] holdout 0
+reference_u3 cycles_vis_keys {'camera': 1631, 'glossy': 1631, 'shadow': 1631, 'transmission': 1631}
+reference_u3 synonym_keys 3 count_outside 0 outside []
+reference_u3 pass_keys_recorded_builder 0 pass_keys_recorded_doc 0
+gen_spec compositor False view_layers ['ViewLayer']
+rerun known-bad.log rc 0 diff_empty True
+rerun run.log rc 0 diff_empty True
+csv_byte_identical True
+plant 'use_pass_emit' kind passkey verdict UNKNOWN-PASS (real Blender flag)
+plant 'use_pass_subsurface_direct' kind passkey verdict UNKNOWN-PASS (real Blender flag)
+plant 'use_pass_cryptomatte_accurate' kind passkey verdict UNKNOWN-PASS (real Blender flag)
+plant 'use_pass_emission' kind passkey verdict PASS-RECORDED (no such ViewLayer attr)
+plant 'use_pass_volume_direct' kind passkey verdict PASS-RECORDED (Cycles settings, not ViewLayer)
+plant 'use_pass_bloom' kind passkey verdict PASS-RECORDED (Eevee, removed 4.2)
+plant 'use_pass_z ' kind passkey verdict UNKNOWN-PASS (trailing space)
+plant 'use_pass_combined' kind passkey verdict PASS-RECORDED (real, builder unplanted)
+plant ' ViewLayer' kind layer verdict PASS (padded name)
+plant 'O' kind objflag verdict PASS (cycles_vis missing)
+plant 'O' kind objflag verdict PASS (vis keys extractor never records)
+plant 'Scene Collection/A' kind vlc verdict PASS (layer key missing)
+plant 'use_compositing' kind post verdict PASS (clean post)

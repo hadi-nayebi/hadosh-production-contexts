@@ -1,0 +1,24 @@
+csv rows 193 verdicts {'PASS': 193} classes {'prop': 76, 'terminal': 4, 'sign': 2, 'title': 20, 'axis': 16, 'boat': 37, 'readout': 38}
+drawn 160 never 33
+readout exact name/body mismatches (.001 stripped) 0 []
+axis exact name/body mismatches (.001 stripped) 0 []
+boat exact name/body mismatches (.001 stripped) 0 []
+terminal exact name/body mismatches (.001 stripped) 0 []
+prop exact name/body mismatches (.001 stripped) 0 []
+sign exact name/body mismatches (.001 stripped) 0 []
+title bodies {'WORDS': 4, 'NUMBERS': 6, 'ENGLISH': 6, '1, 2, 3…': 4}
+vocab 53 ['a', 'b', 'c', 'canoe', 'carrack', 'coracle', 'cutter', 'd', 'dictionary', 'e', 'earlier', 'english', 'f', 'g', 'galleon', 'google', 'h', 'history', 'houseboat', 'hovercraft', 'i', 'j', 'k', 'kayak', 'l', 'language', 'llm', 'longship', 'm', 'models', 'n', 'numbers', 'o', 'p', 'q', 'r', 'recent', 'runabout', 's', 'size', 'smaller', 'speed', 'speedboat', 't', 'trireme', 'u', 'v', 'w', 'words', 'x', 'y', 'yacht', 'z']
+PLANT readout wrong digit 'Ink | 6' '7' class readout verdict PASS 
+PLANT title swapped word 'B001 | Words | enamel' 'NUMBERS' class title verdict PASS 
+PLANT prop wrong letter 'Print | A' 'B' class prop verdict PASS 
+PLANT cover swapped 'Cover | Dictionary' 'ENGLISH' class prop verdict PASS 
+PLANT sign word order 'B007 | LANGUAGE MODELS' 'MODELS LANGUAGE' class sign verdict PASS 
+PLANT boat spaced 'Ink | HOUSEBOAT' 'house boat' class boat verdict FAIL-SPELLING token 'house' not in film vocabulary;token 'boat' not in film vocabulary
+PLANT synonym tag 'Tag | canoe' 'canoe' class near-miss verdict NEAR-MISS 
+PLANT synonym heading 'Heading | SPEED' 'SPEED' class near-miss verdict NEAR-MISS 
+PLANT synonym glyph 'Glyph | canoe' 'canoe' class near-miss verdict NEAR-MISS 
+PLANT single-letter title 'B002 | English | enamel' 'X' class title verdict PASS 
+PLANT readout circa 'Ink | c. 2026' 'c. 2026' class readout verdict PASS 
+PLANT readout digit list 'Ink | 1, 2, 3…' '1, 2, 3…' class readout verdict PASS 
+FONT keys 193 csv objects match True
+synonym glyph/type/font/name non-FONT count_outside 0 []

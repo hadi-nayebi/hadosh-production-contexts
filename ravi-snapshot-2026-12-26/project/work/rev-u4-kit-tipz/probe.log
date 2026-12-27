@@ -1,0 +1,49 @@
+census head_z items 13
+census rig channels 65 Counter({('Head', 'location', 0, 'keyed'): 13, ('Length', 'scale', 0, 'keyed'): 13, ('Head', 'location', 1, 'static'): 13, ('Head', 'location', 2, 'static'): 13, ('Head', 'scale', 0, 'static'): 13})
+census q/length key ipos Counter({'LINEAR': 2704, 'BEZIER': 26})
+census schema count_outside 0
+live spec head_z count 0
+boat galleon    head_len 0.153000 pair_err 2.22e-16 blender_max_err 1.00868e-05 at f185
+boat yacht      head_len 0.153000 pair_err 2.22e-16 blender_max_err 1.01151e-05 at f185
+boat runabout   head_len 0.153000 pair_err 2.22e-16 blender_max_err 1.046e-05 at f185
+boat canoe      head_len 0.126378 pair_err 2.22e-16 blender_max_err 1.01054e-05 at f185
+boat kayak      head_len 0.126378 pair_err 1.11e-16 blender_max_err 2.69274e-05 at f183
+boat coracle    head_len 0.153000 pair_err 1.11e-16 blender_max_err 1.03816e-05 at f187
+boat longship   head_len 0.153000 pair_err 1.11e-16 blender_max_err 1.89241e-05 at f129
+boat trireme    head_len 0.153000 pair_err 1.11e-16 blender_max_err 1.17396e-05 at f129
+boat carrack    head_len 0.153000 pair_err 2.22e-16 blender_max_err 2.66628e-05 at f183
+boat hovercraft head_len 0.153000 pair_err 2.22e-16 blender_max_err 1.00025e-05 at f185
+boat houseboat  head_len 0.095931 pair_err 2.22e-16 blender_max_err 1.86706e-05 at f269
+boat speedboat  head_len 0.095931 pair_err 2.22e-16 blender_max_err 4.17815e-05 at f216
+boat cutter     head_len 0.095931 pair_err 2.22e-16 blender_max_err 1.46427e-05 at f131
+INDEPENDENT HEAD-DUMP max_err 4.17815e-05 worst speedboat f216 tol 5e-5 PASS
+rig census: modes Counter({'QUATERNION': 13}) root loc max dev from hub 1.699023468730737e-08
+PLANT head_z=None explicit                           refused: houseboat head_z: must be an object {interpolation, keys}, got None
+PLANT head_z keys tuple pairs                        refused: houseboat head_z.keys[0]: key must be [frame, z], got (1, 0.124)
+PLANT head_z z bool True                             refused: houseboat head_z.keys[0]: z must be a finite number, got True
+PLANT interpolation 'linear ' trailing space         refused: houseboat head_z.interpolation 'linear ' != 'linear'
+PLANT head_z first key after span start              refused: houseboat head_z: keys [2, 300] do not cover builder span [1, 300] (no silent extrapolation)
+PLANT owner 'head | houseboat' lowercase             refused: houseboat: anim channel owner 'head | houseboat' refused on a head_z arrow (near-miss rig owner; canonical names are ['Arrowhead |
+PLANT owner 'Head | Houseboat' capital boat          ACCEPTED
+PLANT owner 'Head  | houseboat' double space         refused: houseboat: anim channel owner 'Head  | houseboat' refused on a head_z arrow (near-miss rig owner; canonical names are ['Arrowhead 
+PLANT owner 'Head | houseboat ' trailing space       refused: houseboat: anim channel owner 'Head | houseboat ' refused on a head_z arrow (near-miss rig owner; canonical names are ['Arrowhead 
+PLANT owner 'Head | houseboat.001' suffix            refused: houseboat: anim channel owner 'Head | houseboat.001' refused on a head_z arrow (near-miss rig owner; canonical names are ['Arrowhe
+PLANT owner 'Head | houseboats' longer name          ACCEPTED
+PLANT path 'location ' trailing space                refused: houseboat: anim channel Head | houseboat location [1] refused on a head_z arrow (only q-source pair input-only + Vector/Head scale
+PLANT index '0' string on extra channel              refused: houseboat: anim channel Head | houseboat location index must be a JSON integer, got '0'
+PLANT index 3 Vector scale                           refused: houseboat: anim channel Vector | houseboat scale[3] refused on a head_z arrow (only q-source pair input-only + Vector/Head scale k
+PLANT exact duplicate q channel                      refused: houseboat: duplicate anim channel Head | houseboat location[0]
+PLANT q ipo 'AUTO'                                   refused: houseboat Head location[0].keys[0].ipo 'AUTO' not LINEAR/BEZIER/CONSTANT
+PLANT q key unknown field 'easing'                   refused: houseboat Head location[0].keys[0]: unknown key field(s) ['easing'] (nothing would build them)
+PLANT static-rest value True (Length scale[1])       refused: houseboat Length | houseboat scale[1]: static channel value must be a finite number, got True
+PLANT keyed+value both on q                          refused: houseboat Head location[0]: keyed channel also carries value 1.0 (one declaration, not two)
+PLANT extend 'LINEAR' on q                           refused: houseboat: anim channel Head | houseboat location[0] extend 'LINEAR' refused on a head_z arrow (evaluation is CONSTANT extrapolati
+PLANT owner_kind 'MATERIAL' on q                     refused: houseboat: anim channel Head | houseboat location[0] owner_kind 'MATERIAL' refused on a head_z arrow (rig objects are OBJECT)
+PLANT span reversed (300,1)                          refused: houseboat head_z: builder span must be [frame_start, frame_end] ints, got (300, 1)
+PLANT span float (1.0,300)                           refused: houseboat head_z: builder span must be [frame_start, frame_end] ints, got (1.0, 300)
+PLANT anim channel non-dict entry                    refused: houseboat head_z: anim channel entry is not an object: 'Head | houseboat'
+PLANT s_root keyed non-uniform mid-span only         refused: Vector | houseboat: scale [1.0, 1.0, 1.0033557046979866] at f2 not uniform finite > 0 (s_root/head_scale is one scalar)
+PLANT scale keyed missing h1/h2 (L4 write_keys)      ACCEPTED
+PLANT scale keyed h1='FOO'                           ACCEPTED
+PLANT q negative making H==hub-ish (dist>0 check)    ACCEPTED
+probe done

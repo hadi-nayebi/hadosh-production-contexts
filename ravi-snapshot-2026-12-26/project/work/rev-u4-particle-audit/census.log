@@ -1,0 +1,18 @@
+u4 objects 1376 kinds {'CAMERA': 1, 'CURVE': 49, 'EMPTY': 201, 'FONT': 102, 'LIGHT': 1, 'MESH': 1022} count_outside 0
+u4 modifiers {'BEVEL': 253, 'WEIGHTED_NORMAL': 253} particle_system_modifiers 0
+u4 objects_with_particle_systems_key 0
+u3 objects 1631 kinds {'CAMERA': 1, 'CURVE': 49, 'EMPTY': 271, 'FONT': 91, 'LIGHT': 1, 'MESH': 1218} count_outside 0
+u3 modifiers {'BEVEL': 253, 'WEIGHTED_NORMAL': 253} particle_system_modifiers 0
+u3 objects_with_particle_systems_key 0
+broad_synonym_keys {} count_outside 0
+extractor particle_systems reads 0 particle reads 0
+plant huge count class MESH verdict PASS
+plant padded settings class MESH verdict NONFINITE
+plant start equals end class MESH verdict PASS
+plant lifetime exactly floor class MESH verdict PASS
+plant system list shape class MESH verdict NONFINITE
+plant padded physics class MESH verdict UNKNOWN-PHYSICS
+plant tuple type class MESH verdict UNKNOWN-TYPE
+plant duplicate siblings omitted class MESH verdict PASS
+plant blank owner class MESH verdict PASS
+plant case-variant system sibling class MESH verdict PASS

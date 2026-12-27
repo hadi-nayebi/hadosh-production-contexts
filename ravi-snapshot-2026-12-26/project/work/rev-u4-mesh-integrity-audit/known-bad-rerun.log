@@ -1,0 +1,38 @@
+plant clean class MESH verdict PASS want PASS ok 1
+plant flat card class MESH verdict PASS want PASS ok 1
+plant shared declared shape class MESH verdict PASS want PASS ok 1
+plant bbox unrecorded reference shape class MESH verdict PASS want PASS ok 1
+plant zero-vertex drawn class MESH verdict ZERO-VERTEX want ZERO-VERTEX ok 1
+plant zero-vertex still class MESH verdict ZERO-VERTEX want ZERO-VERTEX ok 1
+plant faces zero class MESH verdict DEGENERATE want DEGENERATE ok 1
+plant line bbox two zero axes class MESH verdict DEGENERATE want DEGENERATE ok 1
+plant point bbox class MESH verdict DEGENERATE want DEGENERATE ok 1
+plant nan bbox class MESH verdict NONFINITE want NONFINITE ok 1
+plant inf dims class MESH verdict NONFINITE want NONFINITE ok 1
+plant bool verts class MESH verdict NONFINITE want NONFINITE ok 1
+plant string faces class MESH verdict NONFINITE want NONFINITE ok 1
+plant fractional verts class MESH verdict NONFINITE want NONFINITE ok 1
+plant negative faces class MESH verdict NONFINITE want NONFINITE ok 1
+plant nan users class MESH verdict NONFINITE want NONFINITE ok 1
+plant bbox inverted class MESH verdict NONFINITE want NONFINITE ok 1
+plant dims disagree bbox class MESH verdict NONFINITE want NONFINITE ok 1
+plant bbox partial class MESH verdict NONFINITE want NONFINITE ok 1
+plant empty name class MESH verdict NONFINITE want NONFINITE ok 1
+plant users exceed refs class MESH verdict FAIL-USERS want FAIL-USERS ok 1
+plant users below refs class MESH verdict FAIL-USERS want FAIL-USERS ok 1
+plant unknown kind plural class near-miss verdict UNKNOWN-TYPE want UNKNOWN-TYPE ok 1
+plant lowercase kind class near-miss verdict UNKNOWN-TYPE want UNKNOWN-TYPE ok 1
+plant titlecase kind class near-miss verdict UNKNOWN-TYPE want UNKNOWN-TYPE ok 1
+plant curve kind class CURVE verdict UNKNOWN-TYPE want UNKNOWN-TYPE ok 1
+reference_u3_source data_kinds CAMERA 1 CURVE 49 EMPTY 271 FONT 91 LIGHT 1 MESH 1218 count_outside 0
+reference_u3_source source 1218 judged 1218 named_unjudged 0 difference 0
+reference_u3_source verdicts PASS 1218
+reference_u3_source recon counts_meshes 1218 rows 1218 match 1 mesh_objects 1218 refs_sum 1218
+reference_u3_source verts_total 73402 faces_total 46491 verts_min 3 verts_max 1980 faces_min 1 faces_max 848
+reference_u3_source zero_vertex 0 degenerate 0 fail_users 0 conflicts 0
+reference_u3_source shared 0 shared_refs 0 refs_max 1 users_max 1
+reference_u3_source shared_drawn_pattern both_drawn 0 one_drawn 0 none_drawn 0
+reference_u3_source flat_one_zero_axis 0 shape_keys 0 bbox_unrecorded 1218
+reference_u3_source drawn_basis none_reference
+reference_u3_source attrs position+sharp_face:1092 position+material_index+sharp_face:125 position+sharp_face+UVMap:1
+KNOWN-BAD PASS plants 26 bad 0

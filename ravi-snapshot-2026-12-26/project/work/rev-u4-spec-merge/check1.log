@@ -1,0 +1,158 @@
+camera_children ['B040', 'Flash']
+spec-rows-NE1-fill.json applied [] equal_preexisting 0 not_applied/other 24 entries 24
+spec-c2-fill.json applied [] equal_preexisting 0 not_applied/other 97 entries 97
+SO-5 disposition pending (leaders exit applied by coordinator; row text pending)
+chunk diff anim.json channels removed 7 added 7
+  removed owner Spindle | inlay
+  removed owner Spindle | inlay
+  removed owner Arrowhead
+  removed owner Arrowhead
+  removed owner Arrowhead
+  removed owner Arrowhead
+  removed owner Arrowhead
+chunk diff anim.json static removed 2 added 0
+  removed owner Map | houseboat | line | glow C6
+  removed owner Map | houseboat | line | glow C6
+chunk diff anim.json rigs removed 0 added 0
+chunk diff anim.json pending removed 0 added 0
+chunk diff anim.json refused removed 0 added 0
+chunk diff look.json params removed 6 added 0
+  removed owner Map | houseboat | line | glow C6
+  removed owner Map | houseboat | line | glow C6
+  removed owner Map | houseboat | line | glow C6
+  removed owner Map | houseboat | line | glow C6
+  removed owner Map | houseboat | line | glow C6
+  removed owner Map | houseboat | line | glow C6
+glow users outside anim/look []
+DIFF anim.json entries changed 276 owners 59
+   ('channels', 'Arrowhead', 'added') 2
+   ('channels', 'Arrowhead', 'changed') 3
+   ('channels', 'B036 | Speed axis', 'changed') 1
+   ('channels', 'B037 | Radial light', 'changed') 3
+   ('channels', 'B037 | Radial light edge', 'changed') 3
+   ('channels', 'B037 | Radial light edge.001', 'changed') 3
+   ('channels', 'B037 | Radial light.001', 'changed') 3
+   ('channels', 'B040 | Photograph', 'changed') 3
+   ('channels', 'CRT | bevel lip', 'removed') 1
+   ('channels', 'CRT | cream housing', 'removed') 1
+   ('channels', 'CRT | face gasket', 'removed') 1
+   ('channels', 'CRT | glass', 'removed') 1
+   ('channels', 'CRT | screen surround', 'removed') 1
+   ('channels', 'CRT | shadow recess', 'removed') 1
+   ('channels', 'CRT | shell gasket', 'removed') 1
+   ('channels', 'CRT | tapered rear hood', 'removed') 1
+   ('channels', 'Camera | Wide → Tray', 'removed') 6
+   ('channels', 'Head | cutter', 'changed') 1
+   ('channels', 'Length | cutter', 'changed') 1
+   ('channels', 'Map pin | speedboat', 'removed') 1
+   ('channels', 'Spindle | inlay', 'added') 2
+   ('channels', 'Word | speedboat', 'changed') 7
+   ('static', 'B037 | Parallel to history', 'added') 6
+   ('static', 'B037 | Parallel to history.001', 'added') 6
+   ('static', 'B037 | Parallel to history.002', 'added') 6
+   ('static', 'B037 | Parallel to history.003', 'added') 6
+   ('static', 'B037 | Parallel to history.004', 'added') 6
+   ('static', 'B037 | Parallel to history.005', 'added') 6
+   ('static', 'B037 | Parallel to history.006', 'added') 6
+   ('static', 'B037 | Parallel to history.007', 'added') 6
+   ('static', 'B037 | Parallel to history.008', 'added') 6
+   ('static', 'B037 | Parallel to history.009', 'added') 6
+   ('static', 'B037 | Parallel to history.010', 'added') 6
+   ('static', 'B037 | Parallel to history.011', 'added') 6
+   ('static', 'B037 | Parallel to history.012', 'added') 6
+   ('static', 'B037 | Parallel to history.013', 'added') 6
+   ('static', 'B037 | Parallel to history.014', 'added') 6
+   ('static', 'B037 | Parallel to history.015', 'added') 6
+   ('static', 'B037 | Parallel to history.016', 'added') 6
+   ('static', 'B037 | Parallel to history.017', 'added') 6
+   ('static', 'B037 | Parallel to history.018', 'added') 6
+   ('static', 'B037 | Parallel to history.019', 'added') 6
+   ('static', 'B037 | Parallel to history.020', 'added') 6
+   ('static', 'B037 | Parallel to history.021', 'added') 6
+   ('static', 'B037 | Parallel to size', 'added') 6
+   ('static', 'B037 | Parallel to size.001', 'added') 6
+   ('static', 'B037 | Parallel to size.002', 'added') 6
+   ('static', 'B037 | Parallel to size.003', 'added') 6
+   ('static', 'B037 | Parallel to size.004', 'added') 6
+   ('static', 'B037 | Parallel to size.005', 'added') 6
+   ('static', 'B037 | Parallel to size.006', 'added') 6
+   ('static', 'B037 | Parallel to size.007', 'added') 6
+   ('static', 'B037 | Parallel to size.008', 'added') 6
+   ('static', 'B037 | Parallel to size.009', 'added') 6
+   ('static', 'B037 | Parallel to size.010', 'added') 6
+   ('static', 'B037 | Parallel to size.011', 'added') 6
+   ('static', 'B037 | Parallel to size.012', 'added') 6
+   ('static', 'B037 | Parallel to size.013', 'added') 6
+   ('static', 'Map pin | speedboat', 'added') 1
+   ('static', 'Principal measure', 'added') 6
+   ('static', 'Principal measure.001', 'added') 6
+DIFF look.json entries changed 264 owners 45
+   ('params', 'Map | canoe | tablet', 'changed') 6
+   ('params', 'Map | carrack | tablet', 'changed') 6
+   ('params', 'Map | coracle | tablet', 'changed') 6
+   ('params', 'Map | cutter | tablet', 'changed') 6
+   ('params', 'Map | galleon | tablet', 'changed') 6
+   ('params', 'Map | houseboat | edge', 'changed') 6
+   ('params', 'Map | houseboat | line', 'changed') 6
+   ('params', 'Map | houseboat | line | glow C6', 'changed') 6
+   ('params', 'Map | houseboat | tablet', 'changed') 6
+   ('params', 'Map | hovercraft | tablet', 'changed') 6
+   ('params', 'Map | kayak | tablet', 'changed') 6
+   ('params', 'Map | longship | tablet', 'changed') 6
+   ('params', 'Map | runabout | tablet', 'changed') 6
+   ('params', 'Map | speedboat | edge', 'changed') 6
+   ('params', 'Map | speedboat | line', 'changed') 6
+   ('params', 'Map | speedboat | line | sheen head', 'added') 6
+   ('params', 'Map | speedboat | line | sheen shaft 01', 'added') 6
+   ('params', 'Map | speedboat | line | sheen shaft 02', 'added') 6
+   ('params', 'Map | speedboat | line | sheen shaft 03', 'added') 6
+   ('params', 'Map | speedboat | line | sheen shaft 04', 'added') 6
+   ('params', 'Map | speedboat | line | sheen shaft 05', 'added') 6
+   ('params', 'Map | speedboat | line | sheen shaft 06', 'added') 6
+   ('params', 'Map | speedboat | line | sheen shaft 07', 'added') 6
+   ('params', 'Map | speedboat | line | sheen shaft 08', 'added') 6
+   ('params', 'Map | speedboat | line | sheen shaft 09', 'added') 6
+   ('params', 'Map | speedboat | line | sheen shaft 10', 'added') 6
+   ('params', 'Map | speedboat | line | sheen shaft 11', 'added') 6
+   ('params', 'Map | speedboat | line | sheen shaft 12', 'added') 6
+   ('params', 'Map | speedboat | line | sheen shaft 13', 'added') 6
+   ('params', 'Map | speedboat | line | sheen shaft 14', 'added') 6
+   ('params', 'Map | speedboat | line | sheen shaft 15', 'added') 6
+   ('params', 'Map | speedboat | line | sheen shaft 16', 'added') 6
+   ('params', 'Map | speedboat | line | sheen shaft 17', 'added') 6
+   ('params', 'Map | speedboat | line | sheen shaft 18', 'added') 6
+   ('params', 'Map | speedboat | line | sheen shaft 19', 'added') 6
+   ('params', 'Map | speedboat | line | sheen shaft 20', 'added') 6
+   ('params', 'Map | speedboat | line | sheen shaft 21', 'added') 6
+   ('params', 'Map | speedboat | line | sheen shaft 22', 'added') 6
+   ('params', 'Map | speedboat | line | sheen shaft 23', 'added') 6
+   ('params', 'Map | speedboat | line | sheen shaft 24', 'added') 6
+   ('params', 'Map | speedboat | tablet', 'changed') 6
+   ('params', 'Map | trireme | tablet', 'changed') 6
+   ('params', 'Map | yacht | tablet', 'changed') 6
+   ('params', 'Speed grid | Passing light 153', 'changed') 3
+   ('params', 'Speed grid | Passing light 452', 'changed') 3
+DIFF layout objects 39 ['B007 | LANGUAGE MODELS', 'B007 | On the back bench', 'B037 | Lift houseboat', 'B037 | Lift speedboat', 'B038 | Plumb line', 'B038 | Size and history stay fixed', 'B039 | Vertical projection canoe', 'B039 | Vertical projection carrack', 'B039 | Vertical projection coracle', 'B039 | Vertical projection cutter', 'B039 | Vertical projection galleon', 'B039 | Vertical projection hovercraft', 'B039 | Vertical projection kayak', 'B039 | Vertical projection longship', 'B039 | Vertical projection runabout', 'B039 | Vertical projection trireme', 'B039 | Vertical projection yacht', 'B040 | Photograph', 'Map pin | canoe', 'Map pin | carrack', 'Map pin | coracle', 'Map pin | cutter', 'Map pin | galleon', 'Map pin | houseboat', 'Map pin | hovercraft', 'Map pin | kayak', 'Map pin | longship', 'Map pin | runabout', 'Map pin | speedboat', 'Map pin | trireme', 'Map pin | yacht', 'Models | base', 'Models | base.001', 'Models | body', 'Models | brass pin', 'Models | brass pin.001', 'Models | fine keyline', 'Models | inset', 'Models | panel']
+DIFF hide objects ['Focus ring.001', 'CRT | glass', 'B037 | Radial light edge.001', 'CRT | tapered rear hood', 'CRT | shadow recess', 'CRT | bevel lip', 'Focus ring', 'B037 | Radial light.001', 'B037 | Radial light edge', 'B037 | Radial light', 'CRT | screen surround', 'CRT | face gasket', 'CRT | cream housing', 'CRT | shell gasket']
+DIFF hide always_hidden removed ['B007 | LANGUAGE MODELS', 'B007 | On the back bench', 'Models | base', 'Models | base.001', 'Models | body', 'Models | brass pin', 'Models | brass pin.001', 'Models | fine keyline', 'Models | inset', 'Models | panel'] added ['Arrowhead | B023 EARLIER', 'Arrowhead | B023 RECENT', 'History head | B023 EARLIER', 'History head | B023 RECENT', 'History length | B023 EARLIER', 'History length | B023 RECENT', 'History vector | B023 EARLIER', 'History vector | B023 RECENT', 'Rod | B023 EARLIER', 'Rod | B023 RECENT']
+DIFF arrows.json top keys changed ['overlap_episodes', 'map_arrows']
+DIFF assets.json top keys changed ['arrow_materials_library']
+DIFF boats_map.json top keys changed ['boats']
+DIFF camera.json top keys changed ['rig']
+DIFF leaders.json top keys changed ['print', 'items']
+DIFF render.json top keys changed ['markers']
+DIFF sound.json top keys changed ['post_compare_retime', 'mix']
+DIFF INDEX.json top keys changed ['counts']
+DIFF DECISIONS-APPLIED.json top keys changed ['counts', 'rows']
+counts {'camera': 14, 'hub': 1, 'boats': 15, 'sound': 5, 'rowsA': 510, 'rowsA:noop-declared': 2, 'rowsB': 15, 'rowsB:RD-J28-skipped': 3, 'rowsB:SO-5-requires-kit': 3, 'RD-J28': 3, 'REFV5-3': 2, 'coord': 9, 'pending': 6, 'chunk:identical-file': 17, 'chunk': 13}
+FAILS 10
+FAIL hub:point (None, None)
+FAIL rowsB:MG-3-replace_channel {'owner': 'Spindle | inlay', 'path': 'scale', 'index': 2}
+FAIL rowsB:MG-3-replace_channel {'owner': 'Spindle | inlay', 'path': 'location', 'index': 2}
+FAIL rowsB:MG-3-replace_channel {'owner': 'Arrowhead', 'path': 'location', 'index': 2}
+FAIL rowsB:MG-3-replace_channel {'owner': 'Arrowhead', 'path': 'delta_location', 'index': 2}
+FAIL rowsB:AR-4+MG-3-replace_channel {'owner': 'Arrowhead', 'path': 'scale', 'index': 0}
+FAIL rowsB:AR-4+MG-3-replace_channel {'owner': 'Arrowhead', 'path': 'scale', 'index': 1}
+FAIL rowsB:AR-4+MG-3-replace_channel {'owner': 'Arrowhead', 'path': 'scale', 'index': 2}
+FAIL chunk:anim.json-channels-no-added 
+FAIL chunk:anim.json-channels-only-glowC6-removed 

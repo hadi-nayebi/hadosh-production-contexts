@@ -1,0 +1,16 @@
+plant Fleet | Speedboat      family boat      verdict FAIL-SCALE       want FAIL-SCALE       ok
+plant Fleet | Canoe          family boat      verdict PASS             want PASS             ok
+plant Fleet | Extra          family boat      verdict NAMED-NEW        want NAMED-NEW        ok
+plant Rim | galleon          family card      verdict FAIL-SCALE-ANISO want FAIL-SCALE-ANISO ok
+plant Head | galleon         family arrow     verdict NONFINITE        want NONFINITE        ok
+plant Head | galleon         family arrow     verdict NONFINITE        want NONFINITE        ok
+plant fleet | speedboat      family near-miss verdict PASS             want PASS             ok
+plant Hull | canoe           family near-miss verdict NAMED-NEW        want NAMED-NEW        ok
+plant Grid • divisions       family grid      verdict RIG              want RIG              ok
+plant Word | galleon         family card      verdict NEVER-DRAWN      want NEVER-DRAWN      ok
+unit-scale plant 0.01   verdict FAIL-UNIT-SCALE  want FAIL-UNIT-SCALE  ok
+unit-scale plant 1.0    verdict PASS             want PASS             ok
+unit-scale plant None   verdict NAMED-ABSENT     want NAMED-ABSENT     ok
+unit-scale plant nan    verdict NONFINITE        want NONFINITE        ok
+reference u3-gen keys 1582 drawn-measured 1120 self-PASS 986
+KNOWN-BAD PASS

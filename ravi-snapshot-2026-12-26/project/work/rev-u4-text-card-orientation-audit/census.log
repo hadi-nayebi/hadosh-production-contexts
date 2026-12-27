@@ -1,0 +1,16 @@
+synonym census count_outside 6 ['Tag | SIZE', 'Tag | EARLIER', 'Tag | RECENT', 'B036 | Speed heading', 'Tag | SPEED', 'Tag | 02']
+keys 1516 FONT 193 non-FONT 1323
+unseen Caption | SPEED class near-miss verdict NEAR-MISS flags ['no anchored class pattern'] ang_vis_max 18.4 roll_vis_max 0.0 nvar 0.0 rot_span never csvar 1.0000 cammove 2.00 posmove 0.00
+unseen Glyph | canoe class near-miss verdict NEAR-MISS flags ['no anchored class pattern'] ang_vis_max 18.4 roll_vis_max 0.0 nvar 0.0 rot_span never csvar 1.0000 cammove 2.00 posmove 0.00
+unseen Ink | speed class axis verdict PASS flags [] ang_vis_max 18.4 roll_vis_max 0.0 nvar 0.0 rot_span never csvar 1.0000 cammove 2.00 posmove 0.00
+unseen INK | CANOE class boat verdict PASS flags [] ang_vis_max 18.4 roll_vis_max 0.0 nvar 0.0 rot_span never csvar 1.0000 cammove 2.00 posmove 0.00
+unseen Ink|CANOE.001 class near-miss verdict NEAR-MISS flags ['no anchored class pattern'] ang_vis_max 18.4 roll_vis_max 0.0 nvar 0.0 rot_span never csvar 1.0000 cammove 2.00 posmove 0.00
+unseen Ink | CANOE#3 class boat verdict PASS flags [] ang_vis_max 18.4 roll_vis_max 0.0 nvar 0.0 rot_span never csvar 1.0000 cammove 2.00 posmove 0.00
+unseen Print | B class prop verdict FIXED-PASS flags [] ang_vis_max 18.4 roll_vis_max 0.0 nvar 0.0 rot_span never csvar 1.0000 cammove 2.00 posmove 0.00
+unseen Cover | English.001 class near-miss verdict NEAR-MISS flags ['no anchored class pattern'] ang_vis_max 18.4 roll_vis_max 0.0 nvar 0.0 rot_span never csvar 1.0000 cammove 2.00 posmove 0.00
+upside-down card class boat verdict PASS flags [] ang_vis_max 18.4 roll_vis_max 180.0 nvar 0.0 rot_span never csvar 1.0000 cammove 2.00 posmove 0.00
+pinned jitter 0.05 class boat verdict PASS flags [] ang_vis_max 1.0 roll_vis_max 0.0 nvar 0.0 rot_span never csvar 0.0500 cammove 2.00 posmove 2.10
+reaim while absent class boat verdict SKEW-25 flags [] ang_vis_max 29.1 roll_vis_max 0.0 nvar 40.0 rot_span f6 csvar 1.0000 cammove 2.00 posmove 0.00
+reaim mode would read ROTATES-ON-SCREEN
+prop rotates while tiny class prop verdict FIXED-PASS flags [] ang_vis_max 18.4 roll_vis_max 0.0 nvar 0.0 rot_span f2-6 csvar 0.7368 cammove 1.47 posmove 0.00
+edge-on 1 frame class boat verdict EDGE-ON-60 flags [] ang_vis_max 89.0 roll_vis_max 0.0 nvar 90.0 rot_span f11-12 csvar 1.0000 cammove 2.00 posmove 0.00

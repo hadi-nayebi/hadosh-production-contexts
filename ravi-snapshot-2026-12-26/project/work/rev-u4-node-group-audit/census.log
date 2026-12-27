@@ -1,0 +1,58 @@
+u4 top_level_keys 16 actions blender collections counts file fonts frames images libraries materials node_groups objects scene sequencer texts world
+u4 source 3222 judged 3222 named_unjudged 0 difference 0
+u4 families action 427 collection 18 data 1175 image 1 material 224 object 1376 world 1
+u4 verdicts NONFINITE 0 UNKNOWN-FAMILY 0 UNKNOWN-TREE 0 FAIL-RANGE 0 UNRECORDED 0 LINKED 0 OVERRIDE 0 PASS-LOCAL 3222
+u4 libraries 0 node_groups 0 counts_libraries 0 counts_node_groups 0
+u4 data_without_lib 201 EMPTY 201
+u4 objects 1376 object_types CAMERA 1 CURVE 49 EMPTY 201 FONT 102 LIGHT 1 MESH 1022
+u4 lib_values 'local' 3222
+u4 dup_action 0
+u4 dup_collection 0
+u4 dup_library 0
+u4 dup_material 0
+u4 dup_node_group 0
+u4 dup_object 0
+u4 material_group_refs 0 world_group_refs 0 compositor_group_refs 0 nodes_modifiers 0 collection_instances 0 action_lib {'local': 344}
+u4 fonts 5 texts 5
+u3ref top_level_keys 16 actions blender collections counts file fonts frames images libraries materials node_groups objects scene sequencer texts world
+u3ref source 3711 judged 3711 named_unjudged 0 difference 0
+u3ref families action 325 collection 16 data 1360 image 1 material 377 object 1631 world 1
+u3ref verdicts NONFINITE 0 UNKNOWN-FAMILY 0 UNKNOWN-TREE 0 FAIL-RANGE 0 UNRECORDED 0 LINKED 0 OVERRIDE 0 PASS-LOCAL 3711
+u3ref libraries 0 node_groups 0 counts_libraries 0 counts_node_groups 0
+u3ref data_without_lib 271 EMPTY 271
+u3ref objects 1631 object_types CAMERA 1 CURVE 49 EMPTY 271 FONT 91 LIGHT 1 MESH 1218
+u3ref lib_values 'local' 3711
+u3ref dup_action 0
+u3ref dup_collection 0
+u3ref dup_library 0
+u3ref dup_material 0
+u3ref dup_node_group 0
+u3ref dup_object 0
+u3ref material_group_refs 0 world_group_refs 0 compositor_group_refs 0 nodes_modifiers 0 collection_instances 0 action_lib {'local': 187}
+u3ref fonts 5 texts 5
+synonym_broad count_outside 48 linked 48
+extractor_node_groups_reads 3
+extractor_libraries_reads 3
+extractor_override_library_reads 1
+extractor_ShaderNodeGroup_reads 1
+extractor_CompositorNodeGroup_reads 0
+extractor_GeometryNodeGroup_reads 0
+extractor_TextureNodeGroup_reads 0
+extractor_instance_collection_reads 4
+extractor_def lib_reads 1
+unseen want UNKNOWN-TREE got UNKNOWN-TREE ok {'family': 'node_group', 'name': 'SZ Grid', 'bl_idname': ' GeometryNodeTree', 'lib': 'local', 'users': 2}
+unseen want UNKNOWN-TREE got UNKNOWN-TREE ok {'family': 'node_group', 'name': 'SZ Grid', 'bl_idname': ('GeometryNodeTree',), 'lib': 'local', 'users': 2}
+unseen want UNKNOWN-TREE got UNKNOWN-TREE ok {'family': 'node_group', 'name': 'SZ Grid', 'bl_idname': 'GeometryNodeTree.001', 'lib': 'local', 'users': 2}
+unseen want NONFINITE got NONFINITE ok {'family': 'node_group', 'name': 'SZ Grid', 'bl_idname': 'GeometryNodeTree', 'lib': 'linked: //kit/sz.blend', 'users': 2}
+unseen want NONFINITE got NONFINITE ok {'family': 'node_group', 'name': 'SZ Grid', 'bl_idname': 'GeometryNodeTree', 'lib': 'linked://kit/sz.blend ', 'users': 2}
+unseen want LINKED got LINKED ok {'family': 'node_group', 'name': 'SZ Grid', 'bl_idname': 'GeometryNodeTree', 'lib': 'linked://kit/sz.blend', 'users': 2}
+unseen want PASS-LOCAL got PASS-LOCAL ok {'family': 'node_group', 'name': 'SZ Grid', 'bl_idname': 'GeometryNodeTree', 'lib': 'local', 'users': 1000000000000000000000000000000}
+unseen want PASS-LOCAL got PASS-LOCAL ok {'family': 'node_group', 'name': 'SZ Grid', 'bl_idname': 'GeometryNodeTree', 'lib': 'local', 'users': 0}
+unseen want UNKNOWN-FAMILY got UNKNOWN-FAMILY ok {'family': 'font', 'name': 'SZ Grid', 'bl_idname': 'GeometryNodeTree', 'lib': 'local', 'users': 2}
+unseen want UNKNOWN-FAMILY got UNKNOWN-FAMILY ok {'family': 'scene', 'name': 'SZ Grid', 'bl_idname': 'GeometryNodeTree', 'lib': 'local', 'users': 2}
+unseen want NONFINITE got NONFINITE ok {'family': 'library', 'name': 'sz.blend', 'filepath': ' //kit/sz.blend', 'lib': 'local', 'users': None}
+unseen want LINKED got LINKED ok {'family': 'library', 'name': 'sz.blend', 'filepath': '//kit/sz.blend', 'lib': 'linked://x.blend', 'users': None}
+unseen want PASS-LOCAL got PASS-LOCAL ok {'family': 'node_group', 'name': 'SZ Grid.001', 'bl_idname': 'GeometryNodeTree', 'lib': 'local', 'users': 2}
+unseen duplicate_siblings_omitted got PASS-LOCAL
+unseen case_variant_sibling got PASS-LOCAL
+UNSEEN PASS plants 13 bad 0

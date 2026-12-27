@@ -1,0 +1,26 @@
+plant bead-inverse family other verdict FAIL-INV-NORM want FAIL-INV-NORM ok
+plant aniso-inverse family other verdict FAIL-INV-NORM want FAIL-INV-NORM ok
+plant shear-inverse family other verdict FAIL-INV-SHEAR want FAIL-INV-SHEAR ok
+plant camera-card family camera-subtree verdict CAMERA-PARENT want CAMERA-PARENT ok
+plant camera-grandchild family camera-subtree verdict CAMERA-ANCESTOR want CAMERA-ANCESTOR ok
+plant cycle family other verdict FAIL-CYCLE want FAIL-CYCLE ok
+plant missing-parent family other verdict FAIL-MISSING-PARENT want FAIL-MISSING-PARENT ok
+plant bone-parent family other verdict FAIL-PARENT-TYPE want FAIL-PARENT-TYPE ok
+plant vertex-parent family other verdict FAIL-PARENT-TYPE want FAIL-PARENT-TYPE ok
+plant nan-inverse family other verdict NONFINITE want NONFINITE ok
+plant string-inverse family other verdict NONFINITE want NONFINITE ok
+plant bool-inverse family other verdict NONFINITE want NONFINITE ok
+plant none-inverse family other verdict NONFINITE want NONFINITE ok
+plant clean family other verdict PASS want PASS ok
+plant root family other verdict PASS want PASS ok
+plant extra-member family other verdict PASS want PASS ok
+plant synonym-cam family near-miss verdict PASS want near-miss PASS
+reference_u3_source source 1631 judged 1631 named_unjudged 0 difference 0
+reference_u3_source verdicts CAMERA-ANCESTOR 9 CAMERA-PARENT 2 NONFINITE 5 PASS 1615
+reference_u3_source families camera-subtree 11 near-miss 5 other 1615
+reference_u3_source depth d0 37 d1 581 d2 685 d3 246 d4 82 depth_max 4 roots 37
+reference_u3_source flags CONSTRAINT 4
+reference_u3_source camera_parent B033,Flash
+reference_u3_source no_inverse_in_geom 5 B035 | Tether anchor,B035 | Tether target,Leader | houseboat anchor,Leader | houseboat rig,Leader | houseboat target
+reference_u3_gen_spec camera_parent 2 B033,Flash
+KNOWN-BAD PASS

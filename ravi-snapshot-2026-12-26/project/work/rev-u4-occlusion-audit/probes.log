@@ -1,0 +1,16 @@
+extra occluder History | Depth notch drawn 424 episodes 0 []
+extra occluder History | Depth notch.001 drawn 424 episodes 0 []
+extra occluder History | Depth notch.002 drawn 424 episodes 0 []
+extra occluder Models | body drawn 0 episodes 0 []
+extra no bbox Models | panel
+mean-depth masked cover>=0.25 episodes 5
+ masked ('Ink | SIZE', 'Major axis', 35, 35, 1, 58.208)
+ masked ('Ink | SIZE#2', 'Major axis', 35, 35, 1, 58.208)
+ masked ('Ink | ,.002', 'B037 | Parallel to history.007', 161, 161, 1, 58.208)
+ masked ('Ink | ,.002#2', 'B037 | Parallel to history.007', 161, 161, 1, 58.208)
+ masked ('Rim | speedboat', 'B037 | Radial light', 195, 207, 13, 0.944)
+drawn-but-not-front frames target-card 596
+drawn-but-not-front frames target-leader 0
+drawn-but-not-front frames occluder-boat 0
+drawn-but-not-front frames occluder-grid 0
+targets drawn 110 occluders drawn 89 product 9790

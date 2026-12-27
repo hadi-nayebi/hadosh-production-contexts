@@ -1,0 +1,15 @@
+csv rows 23 kinds ['idea', 'phrase', 'rhetorical', 'sentence']
+kind count_outside 0
+kinds census {'phrase': 3, 'idea': 9, 'sentence': 7, 'rhetorical': 4}
+verdicts census {'UNJUDGED-phrase': 3, 'OVER': 4, 'UNDER': 12, 'OK': 4}
+beat punctuation census {',': 8, '.': 18, '?': 4, "'": 5}
+punctuation count_outside 5 {"'": 5}
+matched intra rows 10 max basis distance 0.088
+plant judge 'section' refused_by_name: unknown pause kind 'section': expected one of ('sentence', 'idea', 'rhetorical', 'phrase')
+plant judge 'Sentence ' refused_by_name: unknown pause kind 'Sentence ': expected one of ('sentence', 'idea', 'rhetorical', 'phrase')
+plant judge 'SENTENCE' refused_by_name: unknown pause kind 'SENTENCE': expected one of ('sentence', 'idea', 'rhetorical', 'phrase')
+plant judge 'idea/section' refused_by_name: unknown pause kind 'idea/section': expected one of ('sentence', 'idea', 'rhetorical', 'phrase')
+plant ellipsis boundaries [(4, '.', 'sentence'), (5, '.', 'sentence'), (6, '.', 'sentence')]
+plant decimal boundaries [(7, '.', 'sentence'), (15, '.', 'sentence')]
+plant em-dash boundaries []
+plant semicolon classify [('phrase', "boundary ';' char 8/23 frac 0.348, gap mid frac 0.440")]

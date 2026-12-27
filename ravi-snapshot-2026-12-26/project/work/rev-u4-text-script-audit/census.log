@@ -1,0 +1,42 @@
+u4 texts 5 counts_texts 5 names ['START HERE • Direction', 'dm-mono-OFL.txt', 'fraunces-OFL.txt', 'lora-OFL.txt', 'oswald-OFL.txt']
+u4 lengths [3584, 4390, 4391, 4391, 4423] dup_names 0 py_names 0
+u4 handler_kinds ['frame_change_post', 'frame_change_pre', 'load_post', 'render_post', 'render_pre'] functions {'load_post': ['_on_blendfile_load_post']}
+u4 source 10 judged 10 named_unjudged 0 difference 0
+u4 verdicts {'PASS-EMPTY': 4, 'PASS-INTERNAL': 1, 'PASS-LICENCE': 4, 'PASS-NOTE': 1}
+reference_u3 texts 5 counts_texts 5 names ['START HERE • Direction', 'dm-mono-OFL.txt', 'fraunces-OFL.txt', 'lora-OFL.txt', 'oswald-OFL.txt']
+reference_u3 lengths [4390, 4391, 4391, 4423, 7230] dup_names 0 py_names 0
+reference_u3 handler_kinds ['frame_change_post', 'frame_change_pre', 'load_post', 'render_post', 'render_pre'] functions {'load_post': ['_on_blendfile_load_post']}
+reference_u3 source 10 judged 10 named_unjudged 0 difference 0
+reference_u3 verdicts {'PASS-EMPTY': 4, 'PASS-INTERNAL': 1, 'PASS-LICENCE': 4, 'PASS-NOTE': 1}
+synonym dump-v3.json autorun 20
+synonym dump-v3.json handler 1
+synonym dump-v3.json load 2
+synonym dump-v3.json persistent 1
+synonym dump-v3.json licence 4
+synonym geom-v3.json autorun 3
+synonym sdna-v3.json autorun 11
+broader_synonyms count_outside 35
+extractor_reads use_module 0
+extractor_reads as_string 1
+extractor_reads bpy.data.texts 1
+extractor_reads bpy.app.handlers 1
+extractor_reads filepath 8
+extractor_reads indentation 0
+extractor_reads fake_user 0
+plant padded_indentation UNKNOWN-INDENTATION
+plant tuple_indentation UNKNOWN-INDENTATION
+plant upper_py OTHER-TEXT
+plant py_suffix_variant OTHER-TEXT
+plant licence_suffix OTHER-TEXT
+plant zero_length_licence PASS-LICENCE
+plant huge_length PASS-LICENCE
+plant sentinel_use_module PASS-LICENCE
+plant padded_filepath PASS-LICENCE
+plant unknown_licence_name PASS-LICENCE
+plant handler_padded_fn HANDLER-PRESENT
+plant handler_case_internal HANDLER-PRESENT
+plant handler_internal_plus HANDLER-PRESENT
+plant handler_joined_kind UNKNOWN-HANDLER
+plant duplicate_siblings_omitted PASS-LICENCE
+texts_csv_rows 10 csv_matches_judge True
+broader_synonyms_clarified count_outside 0 (register hits are Register jaw/Coordinate register object names; load hits are load_post key + internal fn)

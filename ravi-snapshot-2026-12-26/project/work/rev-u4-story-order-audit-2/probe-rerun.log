@@ -1,0 +1,18 @@
+classify(141,143)=EARLY want EARLY
+classify(142,143)=EARLY want EARLY
+classify(143,143)=PASS want PASS
+classify(144,143)=PASS want PASS
+classify(1,1)=PASS want PASS
+classify(1,None)=EARLY want EARLY
+classify(1962,None)=EARLY want EARLY
+classify(None,None)=UNPLACED want UNPLACED
+classify(None,unplaced)=UNPLACED want UNPLACED
+classify(500,unplaced)=UNPLACED want UNPLACED
+new_frame(1374)=1363 want 1363
+new_frame(1426)=1415 want 1415
+new_frame(1480)=1469 want 1469
+new_frame(1908)=1962 want 1962
+new_frame(1)=1 want 1
+REFUSE: no introduction rule for element 'no such element' object 'Nope'
+unknown element refused rc=2
+PROBE PASS

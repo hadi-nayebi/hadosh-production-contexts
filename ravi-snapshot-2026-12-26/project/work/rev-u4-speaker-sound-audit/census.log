@@ -1,0 +1,25 @@
+u4 objects 1376 CAMERA 1 CURVE 49 EMPTY 201 FONT 102 LIGHT 1 MESH 1022 count_outside 0
+u4 speaker_objects 0 speaker_key_on_objects 0 dup_names 0
+u4 synonym_keys {'sound_datablocks': 2} count_outside_claimed 0
+geom sound_datablocks 0
+sdna sound_datablocks 0
+reference_u3 objects 1631 CAMERA 1 CURVE 49 EMPTY 271 FONT 91 LIGHT 1 MESH 1218 count_outside 0
+reference_u3 speaker_objects 0 speaker_key_on_objects 0 dup_names 0
+reference_u3 synonym_keys {} count_outside_claimed 0
+extractor speaker 0 sounds 0 audio 0
+plant padded channels class SPEAKER verdict UNKNOWN-CHANNELS
+plant channels suffix class SPEAKER verdict UNKNOWN-CHANNELS
+plant tuple owner kind class near-miss verdict UNKNOWN-OWNER
+plant GREASEPENCIL kind class near-miss verdict UNKNOWN-OWNER
+plant speaker on MESH recorded class MESH verdict PASS
+plant huge attenuation class SPEAKER verdict PASS
+plant huge samplerate class SPEAKER verdict PASS
+plant negative samplerate class SPEAKER verdict PASS
+plant empty filepath class SPEAKER verdict PASS
+plant blank owner class SPEAKER verdict PASS
+plant dup siblings omitted class SPEAKER verdict PASS
+plant case-variant sibling class SPEAKER verdict PASS
+plant distance_max below reference class SPEAKER verdict PASS
+plant volume_min above volume class SPEAKER verdict PASS
+plant int use_mono class SPEAKER verdict NONFINITE
+plant sound padded class SPEAKER verdict NONFINITE

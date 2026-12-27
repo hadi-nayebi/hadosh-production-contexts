@@ -1,0 +1,29 @@
+images 1 counts_images 1
+image B040 | Full exposure v2 src FILE path //photos/B040-exposure-v2.png packed True size [1280, 720] lib local users 1 verdict PASS
+srcs {'FILE': 1}
+src_outside_claimed 0
+colorspace_recorded 0
+alpha_recorded 0
+name_occurrences ['/images[0]/name', '/materials/B040 | Photograph/nodes/images[0]']
+teximage_nodes 1 materials_scanned 224
+compositor_images []
+world_nodes None
+objects_with_image 0
+synonym_objects ['B040 | Photograph', 'Photo | Full frame', 'Photo | paper', 'Photo | rim']
+synonym_materials ['B040 | Photograph']
+count_outside 0
+plant src titlecase File UNKNOWN-SRC
+plant src trailing space UNKNOWN-SRC
+plant colorspace Rec709 joined FAIL-UNKNOWN-COLORSPACE
+plant colorspace empty FAIL-UNKNOWN-COLORSPACE
+plant alpha PREMULTIPLIED FAIL-UNKNOWN-ALPHA
+plant alpha list NONFINITE
+plant users huge PASS
+plant name whitespace PASS
+plant size huge PASS
+plant MOVIE no path PASS
+plant SEQUENCE no path PASS
+plant lib None PASS
+plant packed int NONFINITE
+plant users negative NONFINITE
+reference images 1 counts 1 materials 377 verdict PASS

@@ -1,0 +1,14 @@
+U4 keys 1516 events 446 judged 438 never 160 from_f1 918 sum 1516
+U4 apex/tf median 0.455 apex_ratio median 0.224 apex_ratio p25 0.156 p75 0.848
+U4 ratio min 0.0020 max 1.0000 over1 0
+U4 grow 344 bounce 161 bounce solely zrange 32
+U4 nonfinite keys 6 nonfinite frames 588
+U3ref keys 1582 events 214 judged 214 never 462 from_f1 906 sum 1582
+U3ref apex/tf median 0.500 apex_ratio median 0.844 apex_ratio p25 0.757 p75 0.968
+U3ref ratio min 0.0047 max 1.0950 over1 9
+U3ref grow 89 bounce 31 bounce solely zrange 17
+U3ref nonfinite keys 0 nonfinite frames 0
+plant grow_arc | lowercase.001 verdict POP-SLIDE ratio 1.000 travel 1.000 bounce False
+plant Boundary | ratio021 verdict PARTIAL-GROW ratio 0.210 travel 1.000 bounce False
+plant Drift | after landing verdict GROW-ARC ratio 0.062 travel 0.939 bounce True
+entrances.csv rows 446 verdicts {'GROW-IN-PLACE': 202, 'POP-IN-PLACE': 40, 'POP-SLIDE': 15, 'GROW-ARC': 142, 'PARTIAL-GROW': 47} count_outside 0

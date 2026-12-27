@@ -1,0 +1,4 @@
+live axis/boat bodies outside judged role count_outside 0
+plant Ink | speed 'speed' Oswald Bold 24.0 -> readout ('PASS', [])
+plant Ink | CANOE 'CANOE' Lora Bold 20.0 -> other ('OTHER', [])
+plant Ink | Depth 'DEPTH' Oswald Bold 16.0 -> readout ('FAIL', ['settled cap 16.0 px < floor 24'])

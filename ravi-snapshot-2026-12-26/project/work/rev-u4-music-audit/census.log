@@ -1,0 +1,103 @@
+census dirs ('clean-music', 'clean-music/units', 'unit4-ravi-v2/work/audio')
+all files recursive 111 globbed wav 18 count_outside 87
+  outside clean-music/FOUND.md
+  outside clean-music/PLAN.md
+  outside clean-music/ROLLOUT-MUSIC.md
+  outside clean-music/TAIL-PLAN.md
+  outside clean-music/__pycache__/build_units.cpython-312.pyc
+  outside clean-music/align.py
+  outside clean-music/align_34.txt
+  outside clean-music/align_fine.py
+  outside clean-music/align_windows.json
+  outside clean-music/all_units.py
+  outside clean-music/all_units_fit.json
+  outside clean-music/author_envelope_proof.py
+  outside clean-music/build_units.py
+  outside clean-music/envelope_fit.json
+  outside clean-music/envelope_fit.py
+  outside clean-music/find_offsets.py
+  outside clean-music/fit_units.py
+  outside clean-music/joint.py
+  outside clean-music/joint_fit.json
+  outside clean-music/logs/align_fine.json
+  outside clean-music/logs/align_fine_P2.json
+  outside clean-music/logs/author_envelope_u5.json
+  outside clean-music/logs/build_units_345.json
+  outside clean-music/logs/build_units_45.json
+  outside clean-music/logs/checkpoint.md
+  outside clean-music/logs/fit_units_34.json
+  outside clean-music/logs/fit_units_56.json
+  outside clean-music/logs/plan.before-rollout.json
+  outside clean-music/logs/plan.before-u6-WM.json
+  outside clean-music/logs/plan.json
+  outside clean-music/logs/qa_joins.json
+  outside clean-music/logs/rollout_mix.json
+  outside clean-music/logs/sim_A.json
+  outside clean-music/logs/sim_B.json
+  outside clean-music/logs/sim_C.json
+  outside clean-music/logs/sim_D.json
+  outside clean-music/lowruns.py
+  outside clean-music/probe.py
+  outside clean-music/qa_joins.py
+  outside clean-music/rollout_mix.py
+  outside clean-music/shutter_id.py
+  outside clean-music/sim.py
+  outside clean-music/src/camera-shutter-sfx.wav
+  outside clean-music/src/camera-shutter-small.wav
+  outside clean-music/src/score.f32.wav
+  outside clean-music/src/score.ogg
+  outside clean-music/src/workshop-score.analysis.json
+  outside clean-music/src/workshop-score.f32.wav
+  outside clean-music/src/workshop-score.mp3
+  outside clean-music/src/workshop-underscore.f32.wav
+  outside clean-music/src/workshop-underscore.mp3
+  outside clean-music/u3_splice.json
+  outside clean-music/u3_splice.py
+  outside clean-music/u56.py
+  outside clean-music/units/env_u3_knots.npy
+  outside clean-music/units/env_u4_knots.npy
+  outside clean-music/units/env_u5_knots.npy
+  outside clean-music/units/env_u6_knots.npy
+  outside clean-music/units/pre-rollout/u4-clean-bed.wav
+  outside clean-music/units/pre-rollout/u4-envelope.npy
+  outside clean-music/units/pre-rollout/u5-clean-bed.wav
+  outside clean-music/units/pre-rollout/u5-envelope.npy
+  outside clean-music/units/pre-rollout/u6-clean-bed.wav
+  outside clean-music/units/pre-rollout/u6-envelope.npy
+  outside clean-music/units/u3-envelope.npy
+  outside clean-music/units/u4-effects.json
+  outside clean-music/units/u4-envelope.npy
+  outside clean-music/units/u5-envelope.npy
+  outside clean-music/units/u6-envelope.npy
+  outside clean-music/units/env_u3_knots.npy
+  outside clean-music/units/env_u4_knots.npy
+  outside clean-music/units/env_u5_knots.npy
+  outside clean-music/units/env_u6_knots.npy
+  outside clean-music/units/pre-rollout/u4-clean-bed.wav
+  outside clean-music/units/pre-rollout/u4-envelope.npy
+  outside clean-music/units/pre-rollout/u5-clean-bed.wav
+  outside clean-music/units/pre-rollout/u5-envelope.npy
+  outside clean-music/units/pre-rollout/u6-clean-bed.wav
+  outside clean-music/units/pre-rollout/u6-envelope.npy
+  outside clean-music/units/u3-envelope.npy
+  outside clean-music/units/u4-effects.json
+  outside clean-music/units/u4-envelope.npy
+  outside clean-music/units/u5-envelope.npy
+  outside clean-music/units/u6-envelope.npy
+  outside unit4-ravi-v2/work/audio/u4-v1-reviewfix.json
+  outside unit4-ravi-v2/work/audio/u4-v1.json
+  outside unit4-ravi-v2/work/audio/u4-v2.json
+PLANT classify 'clean-music/units/u4_clean_bed.wav': UNJUDGED
+PLANT classify 'clean-music/units/u4-clean-bed.WAV': UNJUDGED
+PLANT classify 'clean-music/units/u4-clean-bed-2.wav': UNJUDGED
+PLANT classify './clean-music/units/u4-clean-bed.wav': UNJUDGED
+PLANT classify 'clean-music/units/u4-clean-bed.wav ': UNJUDGED
+PLANT classify 'clean-music/units/u4-clean-bed.flac': UNJUDGED
+PLANT judge NaN row verdict PASS flagged 0
+U4 bed dtype int32 sr 48000 shape (3139200, 2)
+plan keys ['plan', 'recording', 'rollout_note', 'units', 'xf_s']
+plan xf mention: [('xf_s', 1.0)]
+U5 head ch0 coef_new 0.0524 coef_u4tail 0.0390 resid_db -54.1
+U5 head ch1 coef_new 0.0535 coef_u4tail 0.0401 resid_db -52.4
+bed segment t 23.0 resid_db -91.8 verdict PASS
+bed segment t 23.5 resid_db -143.4 verdict PASS

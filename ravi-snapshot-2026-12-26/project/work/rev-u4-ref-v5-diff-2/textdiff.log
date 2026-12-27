@@ -1,0 +1,11 @@
+== ref-v5-requirements.json
+DIFF /items/1/evidence
+DIFF /items/1/proof
+== ref-v5-diff.json
+DIFF /requirements/1/evidence
+DIFF /requirements/1/proof
+== REF-V5-DIFF.md
+< 2. **REFV5-2 no speedboat word snap.** Replace the v3 Word | speedboat location keys f1–60 with the CC-1 kit route. Pass: no frame in f13–60 steps more th
+> 2. **REFV5-2 no speedboat word snap.** Replace the v3 Word | speedboat location keys f1–60 with the CC-1 kit route. Pass (rule from U4-REF-V5-DIFF-2; the ea
+== GEN-INPUTS-DECISIONS.md
+>   - Proof rule (U4-REF-V5-DIFF-2, replaces the withdrawn "2x both neighbours" rule, which passed v3): Word | speedboat (+ Rim/Glaze) world translation f13-60,

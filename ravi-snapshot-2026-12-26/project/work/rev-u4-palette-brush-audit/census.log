@@ -1,0 +1,35 @@
+scratch known-bad diff_empty True
+scratch run diff_empty True
+csv_byte_identical True
+u4 objects 1376 kinds {'CAMERA': 1, 'CURVE': 49, 'EMPTY': 201, 'FONT': 102, 'LIGHT': 1, 'MESH': 1022} count_outside 0
+u4 top_keys ['actions', 'blender', 'collections', 'counts', 'file', 'fonts', 'frames', 'images', 'libraries', 'materials', 'node_groups', 'objects', 'scene', 'sequencer', 'texts', 'world']
+u4 counts_keys ['actions', 'cameras', 'collections', 'curves', 'fonts', 'images', 'libraries', 'lights', 'materials', 'meshes', 'node_groups', 'objects', 'texts']
+u4 dup_names 0
+u4 source 1376 judged 1376 named_unjudged 0 difference 0 verdicts {'UNRECORDED': 1376}
+u4 brush_name_objects 37 paint_name_objects 1
+reference_u3 objects 1631 kinds {'CAMERA': 1, 'CURVE': 49, 'EMPTY': 271, 'FONT': 91, 'LIGHT': 1, 'MESH': 1218} count_outside 0
+reference_u3 top_keys ['actions', 'blender', 'collections', 'counts', 'file', 'fonts', 'frames', 'images', 'libraries', 'materials', 'node_groups', 'objects', 'scene', 'sequencer', 'texts', 'world']
+reference_u3 counts_keys ['actions', 'cameras', 'collections', 'curves', 'fonts', 'images', 'libraries', 'lights', 'materials', 'meshes', 'node_groups', 'objects', 'texts']
+reference_u3 dup_names 0
+reference_u3 source 1631 judged 1631 named_unjudged 0 difference 0 verdicts {'UNRECORDED': 1631}
+reference_u3 brush_name_objects 37 paint_name_objects 2
+broader_synonyms count_outside 0
+extractor_reads palette 0
+extractor_reads brush 0
+extractor_reads paint 0
+extractor_reads tool_settings 0
+extractor_reads unified 0
+plant padded blend verdict UNKNOWN-BLEND
+plant tuple blend verdict UNKNOWN-BLEND
+plant MULTIPLY blend verdict UNKNOWN-BLEND
+plant joined family verdict UNKNOWN-FAMILY
+plant case family verdict UNKNOWN-FAMILY
+plant siblings omitted dup verdict PASS
+plant case-variant sibling verdict PASS
+plant blank owner verdict PASS
+plant palette on CAMERA verdict PASS
+plant empty palette colors verdict PASS
+plant huge colors list verdict PASS
+plant missing paint flag verdict NONFINITE
+plant size boundary 5000 verdict PASS
+plant strength int verdict PASS

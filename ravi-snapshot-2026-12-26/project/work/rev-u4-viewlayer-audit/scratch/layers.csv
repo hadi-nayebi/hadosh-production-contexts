@@ -1,0 +1,44 @@
+kind,layer,name,flags,verdict
+layer,,ViewLayer,use=True,PASS
+layer,,Under the prints,use=True,PASS
+vlc,ViewLayer,Scene Collection,exclude=False;hide_render=False,PASS
+vlc,ViewLayer,Scene Collection/00  •  Camera & light,exclude=False;hide_render=False,PASS
+vlc,ViewLayer,Scene Collection/01  •  Atelier,exclude=False;hide_render=False,PASS
+vlc,ViewLayer,Scene Collection/02  •  Cherry workbench,exclude=False;hide_render=False,PASS
+vlc,ViewLayer,Scene Collection/03  •  Brush jar,exclude=False;hide_render=False,PASS
+vlc,ViewLayer,Scene Collection/04  •  B001–02   /   English dictionary,exclude=False;hide_render=False,PASS
+vlc,ViewLayer,Scene Collection/05  •  Terminal & keyboard,exclude=False;hide_render=False,PASS
+vlc,ViewLayer,Scene Collection/06  •  B007   /   The idea,exclude=False;hide_render=False,PASS
+vlc,ViewLayer,Scene Collection/07  •  B001–03   /   The task,exclude=False;hide_render=False,PASS
+vlc,ViewLayer,Scene Collection/08  •  B004–06   /   Where to begin,exclude=False;hide_render=False,PASS
+vlc,ViewLayer,Scene Collection/10  •  B008   /   Ceramic tray,exclude=False;hide_render=False,PASS
+vlc,ViewLayer,Scene Collection/03.01   /   Inherited size register,exclude=False;hide_render=False,PASS
+vlc,ViewLayer,Scene Collection/03.02   /   Size and history,exclude=False;hide_render=False,PASS
+vlc,ViewLayer,Scene Collection/03.03   /   Place the boats,exclude=False;hide_render=False,PASS
+vlc,ViewLayer,Scene Collection/03.04   /   Direction and comparison,exclude=False;hide_render=False,PASS
+vlc,ViewLayer,"Scene Collection/04.01    /   Size, history and speed",exclude=False;hide_render=False,PASS
+vlc,ViewLayer,Scene Collection/B048  •  Inside the computer,exclude=False;hide_render=False,PASS
+vlc,ViewLayer,Scene Collection/Printed surfaces,exclude=False;hide_render=False,PASS
+vlc,ViewLayer,Scene Collection/Dissolve | linked surfaces,exclude=True;hide_render=False,EXCLUDED
+vlc,Under the prints,Scene Collection,exclude=False;hide_render=False,PASS
+vlc,Under the prints,Scene Collection/00  •  Camera & light,exclude=False;hide_render=False,PASS
+vlc,Under the prints,Scene Collection/01  •  Atelier,exclude=False;hide_render=False,PASS
+vlc,Under the prints,Scene Collection/02  •  Cherry workbench,exclude=False;hide_render=False,PASS
+vlc,Under the prints,Scene Collection/03  •  Brush jar,exclude=False;hide_render=False,PASS
+vlc,Under the prints,Scene Collection/04  •  B001–02   /   English dictionary,exclude=False;hide_render=False,PASS
+vlc,Under the prints,Scene Collection/05  •  Terminal & keyboard,exclude=False;hide_render=False,PASS
+vlc,Under the prints,Scene Collection/06  •  B007   /   The idea,exclude=False;hide_render=False,PASS
+vlc,Under the prints,Scene Collection/07  •  B001–03   /   The task,exclude=False;hide_render=False,PASS
+vlc,Under the prints,Scene Collection/08  •  B004–06   /   Where to begin,exclude=False;hide_render=False,PASS
+vlc,Under the prints,Scene Collection/10  •  B008   /   Ceramic tray,exclude=False;hide_render=False,PASS
+vlc,Under the prints,Scene Collection/03.01   /   Inherited size register,exclude=False;hide_render=False,PASS
+vlc,Under the prints,Scene Collection/03.02   /   Size and history,exclude=False;hide_render=False,PASS
+vlc,Under the prints,Scene Collection/03.03   /   Place the boats,exclude=False;hide_render=False,PASS
+vlc,Under the prints,Scene Collection/03.04   /   Direction and comparison,exclude=False;hide_render=False,PASS
+vlc,Under the prints,"Scene Collection/04.01    /   Size, history and speed",exclude=False;hide_render=False,PASS
+vlc,Under the prints,Scene Collection/B048  •  Inside the computer,exclude=False;hide_render=False,PASS
+vlc,Under the prints,Scene Collection/Printed surfaces,exclude=True;hide_render=False,EXCLUDED
+vlc,Under the prints,Scene Collection/Dissolve | linked surfaces,exclude=False;hide_render=False,PASS
+post,,use_compositing,value=True,PASS
+post,,use_sequencer,value=False,PASS
+post,,use_single_layer,value=False,PASS

@@ -1,0 +1,45 @@
+B041 ALL houseboat-name ('STILL', []) objects 18 drawn 12
+B041 ALL cutter-name ('STILL', []) objects 25 drawn 12
+B043 ALL cutter-name ('EMPHASIS', ['APPEARS', 'GROWS', 'MOVES']) objects 25 drawn 13
+   mover Fleet | Cutter pos 0.2813/0.0000 grow 0.972/0.000 first 983
+B043 ALL houseboat-name ('STILL', []) objects 18 drawn 12
+B044 ALL houseboat-name ('EMPHASIS', ['APPEARS', 'GROWS', 'MOVES']) objects 18 drawn 13
+   mover Fleet | Houseboat.001 pos 0.0446/0.0000 grow 0.983/0.000 first 1176
+B038 ALL speedboat-name ('EMPHASIS', ['GROWS', 'MOVES']) objects 17 drawn 14
+   mover Length | speedboat pos 0.0000/0.0000 grow 0.155/0.000 first 1
+   mover Shaft | speedboat pos 0.1236/0.0000 grow 0.155/0.000 first 1
+   mover Head | speedboat pos 0.2467/0.0000 grow 0.041/0.000 first 1
+   mover Map pin | speedboat pos 0.2560/0.0000 grow 0.000/0.000 first 1
+   mover Word | speedboat pos 0.2654/0.0050 grow 0.001/0.000 first 1
+   mover Rim | speedboat pos 0.2654/0.0050 grow 0.001/0.000 first 1
+   mover Glaze | speedboat pos 0.2654/0.0050 grow 0.001/0.000 first 1
+   mover Ink | SPEEDBOAT pos 0.2654/0.0050 grow 0.001/0.000 first 1
+   mover B036 | Speedboat coordinates pos 0.2560/0.0000 grow 0.985/0.000 first 9
+   mover B037 | Lift speedboat pos 0.2560/0.0000 grow 0.985/0.000 first 207
+   mover Model | speedboat pos 0.2560/0.0000 grow 0.985/0.000 first 207
+   mover Fleet | Speedboat pos 0.2560/0.0000 grow 0.985/0.000 first 207
+   mover Ink | SPEEDBOAT#2 pos 0.2654/0.0050 grow 0.001/0.000 first 1
+B043 Indicator | SIZE ('ABSENT', []) objects 1 drawn 0
+B043 Indicator | HISTORY ('ABSENT', []) objects 1 drawn 0
+B043 Indicator | SPEED ('ABSENT', []) objects 1 drawn 0
+B043 Size axis ('ABSENT', []) objects 1 drawn 0
+B043 History axis ('ABSENT', []) objects 1 drawn 0
+B043 B036 | Speed axis ('STILL', []) objects 1 drawn 1
+pin f 331 pres 1 pos [ 0.463 -1.309  2.147]
+pin f 351 pres 1 pos [ 0.463 -1.309  2.199]
+pin f 371 pres 1 pos [ 0.463 -1.309  2.38 ]
+pin f 391 pres 1 pos [ 0.463 -1.309  2.403]
+pin f 411 pres 1 pos [ 0.463 -1.309  2.403]
+pin f 431 pres 1 pos [ 0.463 -1.309  2.403]
+pin f 451 pres 1 pos [ 0.463 -1.309  2.403]
+pin f 471 pres 1 pos [ 0.463 -1.309  2.403]
+pin f 491 pres 1 pos [ 0.463 -1.309  2.403]
+pin f 511 pres 1 pos [ 0.463 -1.309  2.403]
+pin f 531 pres 1 pos [ 0.463 -1.309  2.403]
+plant 'Vector | speedboat.001' NOT classified
+plant 'Vector | Speedboat#2' classified
+plant 'vector | speedboat' classified
+plant 'Vector|speedboat' NOT classified
+plant 'Fleet | Speedboat' NOT classified
+NaN-basis plant: True ('STILL', [])
+count_outside 39

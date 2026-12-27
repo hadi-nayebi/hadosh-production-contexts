@@ -1,0 +1,39 @@
+B043 words [(982, 'This'), (991, 'cutter'), (1000, 'patrols'), (1015, 'the'), (1018, 'coast.'), (1034, 'On'), (1038, 'our'), (1043, 'map,'), (1053, 'it'), (1057, 'comes'), (1064, 'close'), (1071, 'to'), (1075, 'the'), (1080, 'houseboat'), (1095, 'in'), (1100, 'size,'), (1114, 'history,'), (1132, 'and'), (1139, 'speed.')]
+B043 take_start 980 residual [0, 1] onsets [2, 53]
+word frames {'size': 1100, 'history': 1114, 'speed': 1139} B038 size/history/Speed 486 499 443
+unit3 Tag|SIZE scale0 keys [[113.0, 9.999999747378752e-06], [126.0, 1.0], [289.0, 1.0], [303.0, 1.1200000047683716], [317.0, 1.0], [1133.0, 1.0], [1144.0, 1.1200000047683716], [1156.0, 1.0], [2204.0, 1.0], [2217.0, 1.1200000047683716], [2231.0, 1.0]]
+kit DEFAULT_PEAK_AFTER_WORD=4 present True
+NE1-order Tag | SIZE 0 spec-c2==live+NE1 True was_keys==spec-c2 True
+NE1-order Tag | SIZE 1 spec-c2==live+NE1 True was_keys==spec-c2 True
+NE1-order Tag | SIZE 2 spec-c2==live+NE1 True was_keys==spec-c2 True
+NE1-order Tag | EARLIER 0 spec-c2==live+NE1 True was_keys==spec-c2 True
+NE1-order Tag | EARLIER 1 spec-c2==live+NE1 True was_keys==spec-c2 True
+NE1-order Tag | EARLIER 2 spec-c2==live+NE1 True was_keys==spec-c2 True
+NE1-order Tag | RECENT 0 spec-c2==live+NE1 True was_keys==spec-c2 True
+NE1-order Tag | RECENT 1 spec-c2==live+NE1 True was_keys==spec-c2 True
+NE1-order Tag | RECENT 2 spec-c2==live+NE1 True was_keys==spec-c2 True
+tag runs {'Tag | SIZE': [[1, 1312]], 'Tag | EARLIER': [[1, 1312]], 'Tag | RECENT': [[1, 1312]], 'Ink | SIZE': [[1, 1312]], 'Ink | EARLIER': [[1, 1312]], 'Ink | RECENT': [[1, 1312]]}
+grid axes in spec-c2 {'leave': 1313, 'exit': 'shrink', 'exit_len': 14, 'reason': 'NE-1: size and history axis lines stay while B038-B043 speak about them; leave by shrink (their lines retract into the hub, the mirror of their centre-out build) f1299-1313 in the B044->B045 pause, before the B045 register builds (f1324), clear of the PA-3 retime stillness 1290..1294'}
+census files 19 channels+static 1067
+CHECK PASS
+Tag | SIZE word 1100 peak f1104 v1.1200 v@word 1.0962 v@w0 1.0000 v@w1 1.0000 max outside diff 4.44e-16
+Tag | EARLIER word 1114 peak f1118 v1.1200 v@word 1.0962 v@w0 1.0000 v@w1 1.0000 max outside diff 5.55e-16
+Tag | RECENT word 1114 peak f1118 v1.1200 v@word 1.0962 v@w0 1.0000 v@w1 1.0000 max outside diff 5.55e-16
+SPEED census Tag | SPEED runs [[84, 514]] parent B036 | Speed heading channels []
+SPEED census Ink | SPEED runs [[84, 514]] parent Tag | SPEED channels []
+SPEED census SPEED | enamel runs [[84, 514]] parent Tag | SPEED channels []
+SPEED census B036 | Speed heading runs [[84, 514]] parent B037 | The speed reference channels [('scale', 0), ('scale', 1), ('scale', 2)]
+SPEED census B036 | Speed axis runs [[58, 1325]] parent B037 | The speed reference channels [('scale', 0), ('scale', 1), ('scale', 2)]
+heading scale f514 0.0145872 f515 1e-05 f1139 1e-05 f1143 1e-05
+speed axis scale[0] f1139 0.33 f1143 0.33
+speed axis scale[1] f1139 0.33 f1143 0.33
+speed axis scale[2] f1139 1 f1143 1
+objects with SPEED in name drawn f1139-1143 ['B036 | Speed axis']
+known-bad peak on word (no +4) caught ['Tag | SIZE scale[0] keys [(476.0, 1.0), (490.0, 1.12), (504.0, 1.0), (1086.0, 1.0), (1100.0, 1.12), (1114.0, 1.0), (1299.0, 1.0), (1313.0, 1e-05)] != [(476.0, 1.0), (490.0, 1.12), (504.0, 1.0), (1090.0, 1.0), (1104.0, 1.12), (1118.0, 1.0), (1299.0, 1.0), (1313.0, 1e-05)]', 'Tag | SIZE scale[0] outside-window diff 0.0142 at f1089']
+known-bad peak 1.20 caught ['Tag | SIZE scale[0] keys [(476.0, 1.0), (490.0, 1.12), (504.0, 1.0), (1090.0, 1.0), (1104.0, 1.2), (1118.0, 1.0), (1299.0, 1.0), (1313.0, 1e-05)] != [(476.0, 1.0), (490.0, 1.12), (504.0, 1.0), (1090.0, 1.0), (1104.0, 1.12), (1118.0, 1.0), (1299.0, 1.0), (1313.0, 1e-05)]', 'Tag | SIZE scale[0] peak f1104 v1.200000']
+known-bad handle tamper outside window caught ['Tag | SIZE scale[0] outside-window diff 0.133 at f699']
+known-bad unseen spelling owner trailing space caught ["refused (('replace target count', ('Tag | SIZE ', 'scale', 0), 0),)"]
+known-bad NaN peak caught ['Tag | SIZE scale[0] keys [(476.0, 1.0), (490.0, 1.12), (504.0, 1.0), (1090.0, 1.0), (1104.0, nan), (1118.0, 1.0), (1299.0, 1.0), (1313.0, 1e-05)] != [(476.0, 1.0), (490.0, 1.12), (504.0, 1.0), (1090.0, 1.0), (1104.0, 1.12), (1118.0, 1.0), (1299.0, 1.0), (1313.0, 1e-05)]', 'Tag | SIZE scale[0] non-finite key']
+known-bad invented SPEED entry caught ["refused (('replace target count', ('Tag | SPEED', 'scale', 0), 0),)"]
+known-bad duplicate SIZE entry, RECENT dropped caught ["select set [('Tag | EARLIER', 'scale', 0), ('Tag | EARLIER', 'scale', 1), ('Tag | EARLIER', 'scale', 2), ('Tag | RECENT', 'scale', 0), ('Tag | RECENT', 'scale', 1), ('Tag | SIZE', 'scale', 0), ('Tag | SIZE', 'scale', 1), ('Tag | SIZE', 'scale', 2)] != [('Tag | EARLIER', 'scale', 0), ('Tag | EARLIER', 'scale', 1), ('Tag | EARLIER', 'scale', 2), ('Tag | RECENT', 'scale', 0), ('Tag | RECENT', 'scale', 1), ('Tag | RECENT', 'scale', 2), ('Tag | SIZE', 'scale', 0), ('Tag | SIZE', 'scale', 1), ('Tag | SIZE', 'scale', 2)]", 'Tag | RECENT scale[2] keys [(489.0, 1.0), (503.0, 1.12), (517.0, 1.0), (1299.0, 1.0), (1313.0, 1e-05)] != [(489.0, 1.0), (503.0, 1.12), (517.0, 1.0), (1104.0, 1.0), (1118.0, 1.12), (1132.0, 1.0), (1299.0, 1.0), (1313.0, 1e-05)]']
+REVIEW PASS known-bads caught 7 / 7

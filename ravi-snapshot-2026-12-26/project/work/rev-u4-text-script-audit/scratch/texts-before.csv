@@ -1,0 +1,11 @@
+kind,name,length_or_functions,class,verdict
+text,dm-mono-OFL.txt,4391,licence,PASS-LICENCE
+text,fraunces-OFL.txt,4391,licence,PASS-LICENCE
+text,lora-OFL.txt,4423,licence,PASS-LICENCE
+text,oswald-OFL.txt,4390,licence,PASS-LICENCE
+text,START HERE • Direction,3584,note,PASS-NOTE
+handler,frame_change_pre,,handler,PASS-EMPTY
+handler,frame_change_post,,handler,PASS-EMPTY
+handler,render_pre,,handler,PASS-EMPTY
+handler,render_post,,handler,PASS-EMPTY
+handler,load_post,_on_blendfile_load_post,handler,PASS-INTERNAL

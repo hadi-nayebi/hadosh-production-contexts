@@ -1,0 +1,31 @@
+{
+ "id": "REV-U4-REF-V5-DIFF-2",
+ "status": "done",
+ "finished_at": "2026-12-26T15:23:48-05:00",
+ "method_verdict": "right way",
+ "review_note": "right way. Reran (cpulock): v3 FAIL 0.0631@f17 rc1, v5 PASS 0.0075@f48 rc0, selftest OK rc0, all identical to builder logs. Text: REFV5-2 rule+command+numbers consistent in ref-v5-requirements.json, ref-v5-diff.json, REF-V5-DIFF.md row 2, GEN-INPUTS-DECISIONS addendum; json walk vs before/ shows only items/1 proof+evidence changed. Threshold: smoothstep (exact Blender 2-key AUTO_CLAMPED) peak ~6D/N^2 -> 0.02 admits 0.48 u in 12 f, 0.85 u in 16 f, 1.33 u in 20 f; watched v5 path f13-60 is 1.09 u at max 0.051 u/frame, so a correct eased route of 12+ f fails only if it is >=~2x faster than watched; no wrongful fail. Plants on copies of v5 (real check, subprocess): 2-frame 0.06 u snap FAIL, 1-frame 0.011 u pop FAIL, f61 snap caught at f60; 2-frame 0.03 u snap PASS, drift+0.018 jerk PASS, v3 shape at 1/3 amplitude PASS (archived: below threshold, no live input, tightening would fail the specified route). No must-fix. Archive 3 (dropped): sub-threshold dart, window f13-60 (f2-150 also separates v3/v5), Ink keys not gated. Scratch work/rev-u4-ref-v5-diff-2/.",
+ "spelling_shape_evidence": {
+  "claim": "keys gated: 'Word | speedboat' (required) + 'Rim | speedboat','Glaze | speedboat' by exact name in dump keys",
+  "census": {
+   "command": "python3 -c \"import json;h=json.load(open('unit4-build/dump-v5/v5.json'));s=[k for k in h['keys'] if 'speedboat' in k.lower()];print(len(s),s);print('outside',len([k for k in s if k not in ('Word | speedboat','Rim | speedboat','Glaze | speedboat')]))\"",
+   "cwd": "PROJ",
+   "count_outside": 14,
+   "log": "work/rev-u4-ref-v5-diff-2/census.log"
+  },
+  "unseen_plant": {
+   "spelling": "shape: v3 snap at 1/3 amplitude (rest->0.019 u/frame x4) on copy of v5 Word/Rim/Glaze",
+   "outcome": "accepted_finding",
+   "result": "PASS 0.0188 @f13 (below 0.02); archived dropped with reason; 2-frame 0.06 u snap FAIL 0.0319, 1-frame pop FAIL 0.0211 (plant.log)"
+  }
+ },
+ "evidence": [
+  "work/rev-u4-ref-v5-diff-2/v3.log",
+  "work/rev-u4-ref-v5-diff-2/v5.log",
+  "work/rev-u4-ref-v5-diff-2/selftest.log",
+  "work/rev-u4-ref-v5-diff-2/plant.log",
+  "work/rev-u4-ref-v5-diff-2/plant.py",
+  "work/rev-u4-ref-v5-diff-2/wide.log",
+  "work/rev-u4-ref-v5-diff-2/textdiff.log",
+  "work/rev-u4-ref-v5-diff-2/census.log"
+ ]
+}

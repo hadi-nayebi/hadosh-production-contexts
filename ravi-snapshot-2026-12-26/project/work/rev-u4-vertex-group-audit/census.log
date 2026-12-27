@@ -1,0 +1,34 @@
+u4 objects 1376 kinds CAMERA 1 CURVE 49 EMPTY 201 FONT 102 LIGHT 1 MESH 1022
+u4 unrecorded 1173 pass_none 203 count_outside 0 sum 1376
+u4 modifiers BEVEL 253 WEIGHTED_NORMAL 253 shapes {4: 506} tails {'[null, null]': 506}
+u4 broad_key_hits groups:225 node_groups:2
+u4 attr_combos 3 position+material_index+sharp_face:108 position+sharp_face:913 position+sharp_face+UVMap:1
+u4 custom_prop_group_keys none
+reference_u3 objects 1631 kinds CAMERA 1 CURVE 49 EMPTY 271 FONT 91 LIGHT 1 MESH 1218
+reference_u3 unrecorded 1358 pass_none 273 count_outside 0 sum 1631
+reference_u3 modifiers BEVEL 253 WEIGHTED_NORMAL 253 shapes {4: 506} tails {'[null, null]': 506}
+reference_u3 broad_key_hits groups:378 node_groups:2
+reference_u3 attr_combos 3 position+material_index+sharp_face:125 position+sharp_face:1092 position+sharp_face+UVMap:1
+reference_u3 custom_prop_group_keys none
+extractor vertex_groups reads 0 vertex_group reads 0
+extractor modifier lines: ['images, fonts, library (linked vs local), collections, parent, constraints, modifiers, drivers,', 'max_consec_frame_keys=best, mods=[m.type for m in fc.modifiers], intervals=iv,', "modifiers=[[m.type, m.name, (m.node_group.name if m.type == 'NODES' and m.node_group else None),", "getattr(getattr(m, 'object', None), 'name', None)] for m in o.modifiers],"]
+plant gpencil owner absent class near-miss verdict UNKNOWN-OWNER
+plant volume owner absent class near-miss verdict UNKNOWN-OWNER
+plant curves owner absent class near-miss verdict UNKNOWN-OWNER
+plant pointcloud owner absent class near-miss verdict UNKNOWN-OWNER
+plant light_probe absent class near-miss verdict UNKNOWN-OWNER
+plant speaker absent class near-miss verdict UNKNOWN-OWNER
+plant group on empty consumed class non-owner verdict PASS
+plant group on camera consumed class non-owner verdict PASS
+plant group on armature consumed class non-owner verdict PASS
+plant nonsense consumer class MESH verdict PASS
+plant lowercase consumer class MESH verdict PASS
+plant huge index class MESH verdict PASS
+plant huge n_weighted class MESH verdict PASS
+plant zero weighted consumed class MESH verdict PASS
+plant padded group name class MESH verdict PASS
+plant case variant sibling class MESH verdict PASS
+plant owner missing kind class near-miss verdict UNKNOWN-OWNER
+plant group int class MESH verdict NONFINITE
+plant wmin int zero wmax int one class MESH verdict PASS
+plant duplicate index rows PASS PASS

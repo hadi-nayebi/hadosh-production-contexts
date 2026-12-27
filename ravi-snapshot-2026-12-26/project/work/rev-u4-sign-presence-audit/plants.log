@@ -1,0 +1,23 @@
+census keys 1516 broad 15 members 10 near 5 count_outside 0 []
+plane-ever non-members 1
+ plane-ever B007 | On the back bench frames 1962 named True
+plant 'Models|body' near-miss UNNAMED-WHY (run_u4 rc=1)
+plant 'Models  | body' near-miss UNNAMED-WHY (run_u4 rc=1)
+plant 'MODELS | BODY' member
+plant 'Sign | panel' near-miss UNNAMED-WHY (run_u4 rc=1)
+plant 'B007 | Language Models' member
+plant 'B007 | LANGUAGE MODELS.001' near-miss UNNAMED-WHY (run_u4 rc=1)
+plant 'Models_body' near-miss UNNAMED-WHY (run_u4 rc=1)
+plant 'LANGUAGE_MODELS sign' near-miss UNNAMED-WHY (run_u4 rc=1)
+plant nan-alpha verdict PASS alpha_min nan pos_range 0.0
+plant nan-pos verdict PASS alpha_min 1.0 pos_range nan
+live Models | panel drawn 0 nonfinite 0
+live Models | body drawn 0 nonfinite 0
+live Models | fine keyline drawn 0 nonfinite 0
+live Models | inset drawn 0 nonfinite 0
+live Models | base drawn 0 nonfinite 0
+live Models | brass pin drawn 0 nonfinite 0
+live Models | base.001 drawn 0 nonfinite 0
+live Models | brass pin.001 drawn 0 nonfinite 0
+live B007 | LANGUAGE MODELS drawn 0 nonfinite 0
+live B007 | LANGUAGE MODELS#2 drawn 0 nonfinite 0

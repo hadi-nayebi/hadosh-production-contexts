@@ -1,0 +1,46 @@
+/home/hatch/workspace/projects/section-zero-blender/work/rev-u4-music-audit/audit.py:55: WavFileWarning: Chunk (non-data) not understood, skipping it.
+  sr, x = wavfile.read(str(p))
+recording samples 12577536 seconds 262.032
+thresholds segment_s 0.5 gain_knot_samples 400 resid_flag_db -65.0 low_db -55.0
+KNOWN-BAD old U6 chimes: segments 156 flagged 15 resid_max_db -51.7 resid_med_db -147.0 rms_min_db -76.6 low_stretches_ge_1s 1
+  FLAG t 0.0 LOW resid_db -113.0 rms_db -76.6
+  FLAG t 0.5 LOW resid_db -105.4 rms_db -63.1
+  FLAG t 1.0 LOW resid_db -97.9 rms_db -56.5
+  FLAG t 1.5 LOW resid_db -115.6 rms_db -57.2
+  FLAG t 16.0 LOW resid_db -147.0 rms_db -55.3
+  FLAG t 24.5 BAKED-OR-SPLICE resid_db -52.4 rms_db -41.3
+  FLAG t 26.5 BAKED-OR-SPLICE resid_db -53.5 rms_db -47.0
+  FLAG t 28.0 BAKED-OR-SPLICE resid_db -52.3 rms_db -41.4
+  FLAG t 57.0 BAKED-OR-SPLICE resid_db -54.3 rms_db -39.0
+  FLAG t 57.5 BAKED-OR-SPLICE resid_db -55.8 rms_db -40.0
+  FLAG t 60.0 BAKED-OR-SPLICE resid_db -51.7 rms_db -42.1
+  FLAG t 64.0 BAKED-OR-SPLICE resid_db -53.1 rms_db -40.1
+  FLAG t 75.0 BAKED-OR-SPLICE resid_db -53.5 rms_db -41.5
+  FLAG t 75.5 BAKED-OR-SPLICE resid_db -57.3 rms_db -41.3
+  FLAG t 77.5 LOW resid_db -99.7 rms_db -61.1
+KNOWN-BAD old U4 shutter: segments 128 flagged 3 resid_max_db -40.3 resid_med_db -149.3 rms_min_db -76.0 low_stretches_ge_1s 0
+  FLAG t 23.0 BAKED-OR-SPLICE resid_db -40.3 rms_db -33.7
+  FLAG t 23.5 BAKED-OR-SPLICE resid_db -41.9 rms_db -36.8
+  FLAG t 63.5 LOW resid_db -100.9 rms_db -76.0
+REFERENCE locked U3 clean: segments 273 flagged 5 resid_max_db -44.6 resid_med_db -143.3 rms_min_db -56.2 low_stretches_ge_1s 0
+  FLAG t 0.0 BAKED-OR-SPLICE resid_db -44.6 rms_db -41.6
+  FLAG t 0.5 BAKED-OR-SPLICE resid_db -49.3 rms_db -40.0
+  FLAG t 13.5 LOW resid_db -143.3 rms_db -56.2
+  FLAG t 20.5 LOW resid_db -143.5 rms_db -55.7
+  FLAG t 27.5 LOW resid_db -143.3 rms_db -56.2
+PLANT loop splice 10-12 s: segments 131 flagged 4 resid_max_db -35.0 resid_med_db -143.3 rms_min_db -51.6 low_stretches_ge_1s 0
+  FLAG t 10.0 BAKED-OR-SPLICE resid_db -35.0 rms_db -34.6
+  FLAG t 10.5 BAKED-OR-SPLICE resid_db -39.5 rms_db -39.2
+  FLAG t 11.0 BAKED-OR-SPLICE resid_db -44.2 rms_db -43.9
+  FLAG t 11.5 BAKED-OR-SPLICE resid_db -45.7 rms_db -45.3
+PLANT level dip 10-12 s: segments 131 flagged 4 resid_max_db -76.0 resid_med_db -143.3 rms_min_db -68.2 low_stretches_ge_1s 1
+  FLAG t 10.0 LOW resid_db -169.4 rms_db -66.5
+  FLAG t 10.5 LOW resid_db -169.4 rms_db -66.4
+  FLAG t 11.0 LOW resid_db -169.4 rms_db -66.4
+  FLAG t 11.5 LOW resid_db -169.4 rms_db -68.2
+PLANT baked shutter at 10 s: segments 131 flagged 1 resid_max_db -38.0 resid_med_db -143.3 rms_min_db -51.6 low_stretches_ge_1s 0
+  FLAG t 10.0 BAKED-OR-SPLICE resid_db -38.0 rms_db -36.1
+PLANT file variant clean-music/units/u4-clean-bed#2.wav: UNJUDGED (no exact-name role; named, not used)
+PLANT file variant clean-music/units/U4-CLEAN-BED.wav: UNJUDGED (no exact-name role; named, not used)
+PLANT file variant clean-music/units/u4-clean-bed.wav.bak: UNJUDGED (no exact-name role; named, not used)
+KNOWN-BAD PASS

@@ -1,0 +1,8 @@
+leaders.json files 10, leader items 44, items declaring exit 0, fill rows declaring leader exit 3
+VALIDATE-REFUSED (pre-existing, not exit) unit4-build/spec-chunk-0001-0680/leaders.json | B035 | Copper line: enter.frames must be >= 1
+VALIDATE-REFUSED (pre-existing, not exit) unit4-build/spec-chunk-0001-0680/leaders.json | Leader thread | houseboat: enter.frames must be >= 1
+VALIDATE-REFUSED (pre-existing, not exit) unit4-build/spec-chunk-0001-0680/leaders.json | Leader thread | carrack: enter.frames must be >= 1
+VALIDATE-REFUSED (pre-existing, not exit) unit4-build/spec/leaders.json | B035 | Copper line: enter.frames must be >= 1
+VALIDATE-REFUSED (pre-existing, not exit) unit4-build/spec/leaders.json | Leader thread | houseboat: enter.frames must be >= 1
+VALIDATE-REFUSED (pre-existing, not exit) unit4-build/spec/leaders.json | Leader thread | carrack: enter.frames must be >= 1
+count_outside 0

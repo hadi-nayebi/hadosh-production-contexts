@@ -1,0 +1,10 @@
+count_outside=5 ['03.04   /   Direction and comparison • origin', '04.01    /   Size, history and speed • origin', 'History | Depth notch', 'History | Depth notch.001', 'History | Depth notch.002']
+parallel keys outside core []
+radial keys ['B037 | Radial light', 'B037 | Radial light edge', 'B037 | Radial light.001', 'B037 | Radial light edge.001']
+grid keys outside judged/near []
+plant 'B037 | Parallel to speed' class non-grid synonym_named True
+plant 'B037 | Radial light.002' class non-grid synonym_named True
+plant 'Grid • speed' REFUSED by name
+plant 'B037 | Parallel to size#2' class non-grid synonym_named True
+plant 'B037 | Parallel to Size' class non-grid synonym_named True
+plant 'Origin grid | speed' class non-grid synonym_named True

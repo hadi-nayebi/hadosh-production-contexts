@@ -1,0 +1,48 @@
+voice span 0.38-64.63s of 65.40s (1962f); gaps >= 0.20 s: 23
+ 1 B036         intra f  38 0.64s phrase     UNJUDGED-phrase boundary ',' char 22/59 frac 0.373, gap mid frac 0.455
+ 2 B036 -> B037 inter f  91 1.81s idea       OVER           beat boundary after B036 ending '.'
+ 3 B037         intra f 198 0.46s sentence   UNDER          boundary '.' char 36/103 frac 0.350, gap mid frac 0.355
+ 4 B037         intra f 252 0.37s sentence   UNDER          boundary '.' char 67/103 frac 0.650, gap mid frac 0.665
+ 5 B037 -> B038 inter f 314 0.85s idea       UNDER          beat boundary after B037 ending '.'
+ 6 B038         intra f 376 0.44s sentence   UNDER          boundary '.' char 24/105 frac 0.229, gap mid frac 0.249
+ 7 B038         intra f 430 0.40s sentence   UNDER          boundary '.' char 56/105 frac 0.533, gap mid frac 0.561
+ 8 B038 -> B039 inter f 512 0.85s idea       UNDER          beat boundary after B038 ending '.'
+ 9 B039 -> B040 inter f 644 1.65s rhetorical OVER           beat boundary after B039 ending '?'
+10 B040 -> B041 inter f 742 1.16s idea       OK             beat boundary after B040 ending '.'
+11 B041 -> B042 inter f 854 1.57s rhetorical OK             beat boundary after B041 ending '?'
+12 B042 -> B043 inter f 950 1.03s idea       UNDER          beat boundary after B042 ending '.'
+13 B043 -> B044 inter f1149 0.84s idea       UNDER          beat boundary after B043 ending '.'
+14 B044         intra f1229 0.39s sentence   UNDER          boundary '.' char 43/77 frac 0.558, gap mid frac 0.610
+15 B044 -> B045 inter f1274 1.71s rhetorical OVER           beat boundary after B044 ending '?'
+16 B045         intra f1381 0.42s sentence   UNDER          boundary '.' char 38/101 frac 0.376, gap mid frac 0.383
+17 B045         intra f1431 0.39s sentence   UNDER          boundary '.' char 68/101 frac 0.673, gap mid frac 0.691
+18 B045 -> B046 inter f1486 1.20s idea       OK             beat boundary after B045 ending '.'
+19 B046         intra f1572 0.32s phrase     UNJUDGED-phrase boundary ',' char 38/66 frac 0.576, gap mid frac 0.589
+20 B046 -> B047 inter f1615 0.86s idea       UNDER          beat boundary after B046 ending '.'
+21 B047         intra f1673 1.62s rhetorical OVER           boundary '?' char 24/99 frac 0.242, gap mid frac 0.330
+22 B047 -> B048 inter f1811 1.25s idea       OK             beat boundary after B047 ending '.'
+23 B048         intra f1892 0.31s phrase     UNJUDGED-phrase unmatched hesitation gap at span frac 0.533, no punctuation boundary left
+verdicts {'UNJUDGED-phrase': 3, 'OVER': 4, 'UNDER': 12, 'OK': 4}
+kinds {'phrase': 3, 'idea': 9, 'sentence': 7, 'rhetorical': 4}
+bounds sentence 0.7-0.95 idea 1.1-1.5 rhetorical 1.6
+judged 20 of 23
+intra sentence durations [0.46, 0.37, 0.44, 0.4, 0.39, 0.42, 0.39] min 0.37 max 0.46 count 7
+inter UNDER durations [0.85, 0.85, 1.03, 0.84, 0.86] min 0.84 max 1.03 count 5
+retime edits [[318, 10], [655, -27], [760, 8], [769, 6], [1160, 9], [1272, -9], [1272, -8], [1514, 17], [1685, 28], [1785, 20]] item23 +6 after v1 frame 760 (orig 769); item22 +28 in B047 silence (orig 1685)
+U3-REF B021 -> B022   0.83s idea       UNDER
+U3-REF B022 -> B023   1.66s rhetorical OVER
+U3-REF B023 -> B024   1.20s idea       OK
+U3-REF B024 -> B025   1.66s rhetorical OVER
+U3-REF B025 -> B026   0.91s idea       UNDER
+U3-REF B026 -> B027   1.87s idea       OVER
+U3-REF B027 -> B028   1.53s idea       OVER
+U3-REF B028 -> B029   1.87s rhetorical OVER
+U3-REF B029 -> B030   1.35s idea       OK
+U3-REF B030 -> B031   0.69s idea       UNDER
+U3-REF B031 -> B032   1.20s idea       OK
+U3-REF B032 -> B033   1.24s idea       OK
+U3-REF B033 -> B034   1.72s rhetorical OVER
+U3-REF B034 -> B035   1.63s rhetorical OVER
+U3-REF B035 -> B035.1 1.62s idea       OVER
+U3-REF verdicts {'UNDER': 3, 'OVER': 8, 'OK': 4}
+U3-REF rows 15

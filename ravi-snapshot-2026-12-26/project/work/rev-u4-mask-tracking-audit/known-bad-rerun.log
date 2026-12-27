@@ -1,0 +1,46 @@
+plant {'owner': 'A', 'owner_kind': 'MESH'} want PASS-NONE got PASS-NONE ok
+plant {'owner': 'A', 'owner_kind': 'MESH', 'mask': {'name': 'M', 'frame_start': 1, 'frame_end': 9, 'layers': [{'name': 'L', 'blend': 'ADD', 'alpha': 1.0, 'splines': 2}]}} want PASS-RECORDED got PASS-RECORDED ok
+plant {'owner': 'A', 'owner_kind': 'CAMERA', 'movieclip': {'name': 'clip.mp4', 'source': 'MOVIE', 'filepath': '//clip.mp4', 'fps': 30.0, 'frame_duration': 90, 'frame_offset': 0, 'frame_start': 1, 'tracks': 3, 'use_proxy': False}} want PASS-RECORDED got PASS-RECORDED ok
+plant {'owner': '', 'owner_kind': 'MESH'} want NONFINITE got NONFINITE ok
+plant {'owner': ' A', 'owner_kind': 'MESH'} want NONFINITE got NONFINITE ok
+plant {'owner': None, 'owner_kind': 'MESH'} want NONFINITE got NONFINITE ok
+plant {'owner': 'A', 'owner_kind': 'mesh'} want UNKNOWN-OWNER got UNKNOWN-OWNER ok
+plant {'owner': 'A', 'owner_kind': 'MASKS'} want UNKNOWN-OWNER got UNKNOWN-OWNER ok
+plant {'owner': 'A', 'owner_kind': ['MESH']} want UNKNOWN-OWNER got UNKNOWN-OWNER ok
+plant {'owner': 'A'} want UNKNOWN-OWNER got UNKNOWN-OWNER ok
+plant 'not-a-dict' want UNKNOWN-OWNER got UNKNOWN-OWNER ok
+plant {'owner': 'A', 'owner_kind': 'MESH', 'mask': {'name': '', 'frame_start': 1, 'frame_end': 9, 'layers': [{'name': 'L', 'blend': 'ADD', 'alpha': 1.0, 'splines': 2}]}} want UNRECORDED got UNRECORDED ok
+plant {'owner': 'A', 'owner_kind': 'MESH', 'mask': {'name': None, 'frame_start': 1, 'frame_end': 9, 'layers': [{'name': 'L', 'blend': 'ADD', 'alpha': 1.0, 'splines': 2}]}} want UNRECORDED got UNRECORDED ok
+plant {'owner': 'A', 'owner_kind': 'MESH', 'mask': {'name': ' M', 'frame_start': 1, 'frame_end': 9, 'layers': [{'name': 'L', 'blend': 'ADD', 'alpha': 1.0, 'splines': 2}]}} want UNRECORDED got UNRECORDED ok
+plant {'owner': 'A', 'owner_kind': 'MESH', 'mask': 'M'} want NONFINITE got NONFINITE ok
+plant {'owner': 'A', 'owner_kind': 'MESH', 'mask': {'name': 'M', 'frame_start': 1, 'frame_end': 9, 'layers': [{'name': '', 'blend': 'ADD', 'alpha': 1.0, 'splines': 2}]}} want NONFINITE got NONFINITE ok
+plant {'owner': 'A', 'owner_kind': 'MESH', 'mask': {'name': 'M', 'frame_start': 1, 'frame_end': 9, 'layers': [{'name': 'L', 'blend': 'add', 'alpha': 1.0, 'splines': 2}]}} want UNKNOWN-BLEND got UNKNOWN-BLEND ok
+plant {'owner': 'A', 'owner_kind': 'MESH', 'mask': {'name': 'M', 'frame_start': 1, 'frame_end': 9, 'layers': [{'name': 'L', 'blend': 'MERGE', 'alpha': 1.0, 'splines': 2}]}} want UNKNOWN-BLEND got UNKNOWN-BLEND ok
+plant {'owner': 'A', 'owner_kind': 'MESH', 'mask': {'name': 'M', 'frame_start': 1, 'frame_end': 9, 'layers': [{'name': 'L', 'blend': ['ADD'], 'alpha': 1.0, 'splines': 2}]}} want UNKNOWN-BLEND got UNKNOWN-BLEND ok
+plant {'owner': 'A', 'owner_kind': 'MESH', 'mask': {'name': 'M', 'frame_start': 1, 'frame_end': 9, 'layers': [{'name': 'L', 'blend': 'ADD', 'alpha': nan, 'splines': 2}]}} want NONFINITE got NONFINITE ok
+plant {'owner': 'A', 'owner_kind': 'MESH', 'mask': {'name': 'M', 'frame_start': 1, 'frame_end': 9, 'layers': [{'name': 'L', 'blend': 'ADD', 'alpha': inf, 'splines': 2}]}} want NONFINITE got NONFINITE ok
+plant {'owner': 'A', 'owner_kind': 'MESH', 'mask': {'name': 'M', 'frame_start': 1, 'frame_end': 9, 'layers': [{'name': 'L', 'blend': 'ADD', 'alpha': True, 'splines': 2}]}} want NONFINITE got NONFINITE ok
+plant {'owner': 'A', 'owner_kind': 'MESH', 'mask': {'name': 'M', 'frame_start': 1, 'frame_end': 9, 'layers': [{'name': 'L', 'blend': 'ADD', 'alpha': '1', 'splines': 2}]}} want NONFINITE got NONFINITE ok
+plant {'owner': 'A', 'owner_kind': 'MESH', 'mask': {'name': 'M', 'frame_start': 1, 'frame_end': 9, 'layers': [{'name': 'L', 'blend': 'ADD', 'alpha': 1.0, 'splines': -1}]}} want NONFINITE got NONFINITE ok
+plant {'owner': 'A', 'owner_kind': 'MESH', 'mask': {'name': 'M', 'frame_start': 1, 'frame_end': 9, 'layers': [{'name': 'L', 'blend': 'ADD', 'alpha': 1.0, 'splines': 1.5}]}} want NONFINITE got NONFINITE ok
+plant {'owner': 'A', 'owner_kind': 'MESH', 'mask': {'name': 'M', 'frame_start': 9, 'frame_end': 1, 'layers': [{'name': 'L', 'blend': 'ADD', 'alpha': 1.0, 'splines': 2}]}} want FAIL-RANGE got FAIL-RANGE ok
+plant {'owner': 'A', 'owner_kind': 'MESH', 'mask': {'name': 'M', 'frame_start': '1', 'frame_end': 9, 'layers': [{'name': 'L', 'blend': 'ADD', 'alpha': 1.0, 'splines': 2}]}} want NONFINITE got NONFINITE ok
+plant {'owner': 'A', 'owner_kind': 'CAMERA', 'movieclip': {'name': '', 'source': 'MOVIE', 'filepath': '//clip.mp4', 'fps': 30.0, 'frame_duration': 90, 'frame_offset': 0, 'frame_start': 1, 'tracks': 3, 'use_proxy': False}} want UNRECORDED got UNRECORDED ok
+plant {'owner': 'A', 'owner_kind': 'CAMERA', 'movieclip': {'name': 'clip.mp4', 'source': 'movie', 'filepath': '//clip.mp4', 'fps': 30.0, 'frame_duration': 90, 'frame_offset': 0, 'frame_start': 1, 'tracks': 3, 'use_proxy': False}} want UNKNOWN-SOURCE got UNKNOWN-SOURCE ok
+plant {'owner': 'A', 'owner_kind': 'CAMERA', 'movieclip': {'name': 'clip.mp4', 'source': 'FILE', 'filepath': '//clip.mp4', 'fps': 30.0, 'frame_duration': 90, 'frame_offset': 0, 'frame_start': 1, 'tracks': 3, 'use_proxy': False}} want UNKNOWN-SOURCE got UNKNOWN-SOURCE ok
+plant {'owner': 'A', 'owner_kind': 'CAMERA', 'movieclip': {'name': 'clip.mp4', 'source': ['MOVIE'], 'filepath': '//clip.mp4', 'fps': 30.0, 'frame_duration': 90, 'frame_offset': 0, 'frame_start': 1, 'tracks': 3, 'use_proxy': False}} want UNKNOWN-SOURCE got UNKNOWN-SOURCE ok
+plant {'owner': 'A', 'owner_kind': 'CAMERA', 'movieclip': {'name': 'clip.mp4', 'source': 'MOVIE', 'filepath': None, 'fps': 30.0, 'frame_duration': 90, 'frame_offset': 0, 'frame_start': 1, 'tracks': 3, 'use_proxy': False}} want NONFINITE got NONFINITE ok
+plant {'owner': 'A', 'owner_kind': 'CAMERA', 'movieclip': {'name': 'clip.mp4', 'source': 'MOVIE', 'filepath': ['//x'], 'fps': 30.0, 'frame_duration': 90, 'frame_offset': 0, 'frame_start': 1, 'tracks': 3, 'use_proxy': False}} want NONFINITE got NONFINITE ok
+plant {'owner': 'A', 'owner_kind': 'CAMERA', 'movieclip': {'name': 'clip.mp4', 'source': 'MOVIE', 'filepath': '//clip.mp4', 'fps': nan, 'frame_duration': 90, 'frame_offset': 0, 'frame_start': 1, 'tracks': 3, 'use_proxy': False}} want NONFINITE got NONFINITE ok
+plant {'owner': 'A', 'owner_kind': 'CAMERA', 'movieclip': {'name': 'clip.mp4', 'source': 'MOVIE', 'filepath': '//clip.mp4', 'fps': inf, 'frame_duration': 90, 'frame_offset': 0, 'frame_start': 1, 'tracks': 3, 'use_proxy': False}} want NONFINITE got NONFINITE ok
+plant {'owner': 'A', 'owner_kind': 'CAMERA', 'movieclip': {'name': 'clip.mp4', 'source': 'MOVIE', 'filepath': '//clip.mp4', 'fps': True, 'frame_duration': 90, 'frame_offset': 0, 'frame_start': 1, 'tracks': 3, 'use_proxy': False}} want NONFINITE got NONFINITE ok
+plant {'owner': 'A', 'owner_kind': 'CAMERA', 'movieclip': {'name': 'clip.mp4', 'source': 'MOVIE', 'filepath': '//clip.mp4', 'fps': -30.0, 'frame_duration': 90, 'frame_offset': 0, 'frame_start': 1, 'tracks': 3, 'use_proxy': False}} want FAIL-RANGE got FAIL-RANGE ok
+plant {'owner': 'A', 'owner_kind': 'CAMERA', 'movieclip': {'name': 'clip.mp4', 'source': 'MOVIE', 'filepath': '//clip.mp4', 'fps': 30.0, 'frame_duration': -1, 'frame_offset': 0, 'frame_start': 1, 'tracks': 3, 'use_proxy': False}} want FAIL-RANGE got FAIL-RANGE ok
+plant {'owner': 'A', 'owner_kind': 'CAMERA', 'movieclip': {'name': 'clip.mp4', 'source': 'MOVIE', 'filepath': '//clip.mp4', 'fps': 30.0, 'frame_duration': 1.5, 'frame_offset': 0, 'frame_start': 1, 'tracks': 3, 'use_proxy': False}} want NONFINITE got NONFINITE ok
+plant {'owner': 'A', 'owner_kind': 'CAMERA', 'movieclip': {'name': 'clip.mp4', 'source': 'MOVIE', 'filepath': '//clip.mp4', 'fps': 30.0, 'frame_duration': 90, 'frame_offset': 0, 'frame_start': '1', 'tracks': 3, 'use_proxy': False}} want NONFINITE got NONFINITE ok
+plant {'owner': 'A', 'owner_kind': 'CAMERA', 'movieclip': {'name': 'clip.mp4', 'source': 'MOVIE', 'filepath': '//clip.mp4', 'fps': 30.0, 'frame_duration': 90, 'frame_offset': 0, 'frame_start': 1, 'tracks': -1, 'use_proxy': False}} want NONFINITE got NONFINITE ok
+plant {'owner': 'A', 'owner_kind': 'CAMERA', 'movieclip': {'name': 'clip.mp4', 'source': 'MOVIE', 'filepath': '//clip.mp4', 'fps': 30.0, 'frame_duration': 90, 'frame_offset': 0, 'frame_start': 1, 'tracks': '3', 'use_proxy': False}} want NONFINITE got NONFINITE ok
+plant {'owner': 'A', 'owner_kind': 'CAMERA', 'movieclip': {'name': 'clip.mp4', 'source': 'MOVIE', 'filepath': '//clip.mp4', 'fps': 30.0, 'frame_duration': 90, 'frame_offset': 0, 'frame_start': 1, 'tracks': 3, 'use_proxy': 0}} want NONFINITE got NONFINITE ok
+plant {'owner': 'A', 'owner_kind': 'CAMERA', 'movieclip': 'clip.mp4'} want NONFINITE got NONFINITE ok
+plant duplicate_sibling want NONFINITE got NONFINITE
+KNOWN-BAD PASS plants 45 bad 0

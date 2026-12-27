@@ -1,0 +1,30 @@
+csv rows 1376
+verdicts {'CAMERA-ANCESTOR': 12, 'CAMERA-PARENT': 3, 'PASS': 1361}
+families {'camera-subtree': 15, 'near-miss': 1, 'other': 1360}
+flags {'DELTA-LOC': 9, 'DELTA-SCALE': 5}
+depth_max 6 roots 35
+inv_norms distinct ['1.0 1.0 1.0']
+camera_subtree_root ['Camera | Wide → Tray']
+dump objects 1376 distinct names 1376 duplicate names 0
+parent_type {'OBJECT': 1376}
+types {'CAMERA': 1, 'CURVE': 49, 'EMPTY': 201, 'FONT': 102, 'LIGHT': 1, 'MESH': 1022}
+synonym count_outside 0 []
+builder SYN hits 12 in camera-subtree 11 near-miss 1
+plant reflection-inverse family other verdict PASS
+plant translation-inverse family other verdict PASS
+plant row4-scaled family other verdict PASS
+plant rotation-inverse-90z family other verdict PASS
+plant root-bone-type family other verdict PASS
+plant lowercase-object-type family other verdict FAIL-PARENT-TYPE
+plant armature-type family other verdict FAIL-PARENT-TYPE
+plant camera-parent-bone-type family camera-subtree verdict FAIL-PARENT-TYPE
+plant lens-synonym family other verdict PASS
+plant strobe-synonym family other verdict PASS
+plant scamp-substring family near-miss verdict PASS
+plant norm-just-inside-tol family other verdict PASS
+plant inf-inverse family other verdict NONFINITE
+plant parent-int family other verdict NONFINITE
+liveplant Self MESH depth 0 cycle True verdict FAIL-CYCLE
+liveplant Dup MESH depth 0 cycle False verdict PASS
+liveplant Dup FONT depth 1 cycle True verdict FAIL-CYCLE
+liveplant NoGeom MESH depth 0 cycle False verdict NONFINITE

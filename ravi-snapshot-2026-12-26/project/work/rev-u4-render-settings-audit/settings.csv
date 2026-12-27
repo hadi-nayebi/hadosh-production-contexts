@@ -1,0 +1,63 @@
+path,value,class,verdict
+camera/clip,"[0.10000000149011612, 1000.0]",named,NAMED-UNJUDGED
+camera/dof,true,judged,FAIL
+camera/lens,35.0,judged,PASS
+camera/sensor,36.0,judged,PASS
+camera/shift,"[0.0, 0.0]",named,NAMED-UNJUDGED
+camera/type,"""PERSP""",judged,PASS
+scene/anim,null,named,NAMED-UNJUDGED
+scene/camera,"""Camera | Wide \u2192 Tray""",named,NAMED-UNJUDGED
+scene/compositor,true,judged,PASS
+scene/compositor_nodes/anim/action,"""Compositing NodetreeAction""",named,NAMED-UNJUDGED
+scene/compositor_nodes/anim/action_lib,"""local""",named,NAMED-UNJUDGED
+scene/compositor_nodes/anim/fcurves,[],named,NAMED-UNJUDGED
+scene/compositor_nodes/detail/links,"[[""Render Layers"", 0, ""Mix"", 1], [""Render Layers.001"", 0, ""Mix"", 2], [""Mix"", 0, ""Composite"", 0]]",named,NAMED-UNJUDGED
+scene/compositor_nodes/detail/nodes,"[{""name"": ""Render Layers"", ""type"": ""CompositorNodeRLayers"", ""mute"": false, ""blend_type"": null, ""use_alpha"": null, ""use_clamp"": null, ""layer"": ""ViewLayer"", ""scene"": ""04 \u2022 A third number"", ""inputs"": [], ""outputs"": [[""Image"", ""RGBA""], [""Alpha"", ""VALUE""], [""Depth"", ""VALUE""], [""Normal"", ""VECTOR""], [""UV"", ""VECTOR""], [""Vector"", ""VECTOR""], [""Position"", ""VECTOR""], [""Deprecated"", ""RGBA""], [""Deprecated"", ""RGBA""], [""Shadow"", ""RGBA""], [""AO"", ""RGBA""], [""Deprecated"", ""RGBA""], [""Deprecated"", ""RGBA""], [""Deprecated"", ""RGBA""], [""IndexOB"", ""VALUE""], [""IndexMA"", ""VALUE""], [""Mist"", ""VALUE""], [""Emit"", ""RGBA""], [""Env"", ""RGBA""], [""DiffDir"", ""RGBA""], [""DiffInd"", ""RGBA""], [""DiffCol"", ""RGBA""], [""GlossDir"", ""RGBA""], [""GlossInd"", ""RGBA""], [""GlossCol"", ""RGBA""], [""TransDir"", ""RGBA""], [""TransInd"", ""RGBA""], [""TransCol"", ""RGBA""], [""SubsurfaceDir"", ""RGBA""], [""SubsurfaceInd"", ""RGBA""], [""SubsurfaceCol"", ""RGBA""]]}, {""name"": ""Render Layers.001"", ""type"": ""CompositorNodeRLayers"", ""mute"": false, ""blend_type"": null, ""use_alpha"": null, ""use_clamp"": null, ""layer"": ""Under the prints"", ""scene"": ""04 \u2022 A third number"", ""inputs"": [], ""outputs"": [[""Image"", ""RGBA""], [""Alpha"", ""VALUE""], [""Depth"", ""VALUE""], [""Normal"", ""VECTOR""], [""UV"", ""VECTOR""], [""Vector"", ""VECTOR""], [""Position"", ""VECTOR""], [""Deprecated"", ""RGBA""], [""Deprecated"", ""RGBA""], [""Shadow"", ""RGBA""], [""AO"", ""RGBA""], [""Deprecated"", ""RGBA""], [""Deprecated"", ""RGBA""], [""Deprecated"", ""RGBA""], [""IndexOB"", ""VALUE""], [""IndexMA"", ""VALUE""], [""Mist"", ""VALUE""], [""Emit"", ""RGBA""], [""Env"", ""RGBA""], [""DiffDir"", ""RGBA""], [""DiffInd"", ""RGBA""], [""DiffCol"", ""RGBA""], [""GlossDir"", ""RGBA""], [""GlossInd"", ""RGBA""], [""GlossCol"", ""RGBA""], [""TransDir"", ""RGBA""], [""TransInd"", ""RGBA""], [""TransCol"", ""RGBA""], [""SubsurfaceDir"", ""RGBA""], [""SubsurfaceInd"", ""RGBA""], [""SubsurfaceCol"", ""RGBA""]]}, {""name"": ""Mix"", ""type"": ""CompositorNodeMixRGB"", ""mute"": false, ""blend_type"": ""MIX"", ""use_alpha"": false, ""use_clamp"": false, ""layer"": null, ""scene"": null, ""inputs"": [[""Fac"", ""VALUE"", false, 0.0], [""Image"", ""RGBA"", true, null], [""Image"", ""RGBA"", true, null]], ""outputs"": [[""Image"", ""RGBA""]]}, {""name"": ""Composite"", ""type"": ""CompositorNodeComposite"", ""mute"": false, ""blend_type"": null, ""use_alpha"": true, ""use_clamp"": null, ""layer"": null, ""scene"": null, ""inputs"": [[""Image"", ""RGBA"", true, null], [""Alpha"", ""VALUE"", false, 1.0]], ""outputs"": []}]",named,NAMED-UNJUDGED
+scene/compositor_nodes/groups,[],named,NAMED-UNJUDGED
+scene/compositor_nodes/images,[],named,NAMED-UNJUDGED
+scene/compositor_nodes/types,"[""CompositorNodeComposite"", ""CompositorNodeMixRGB"", ""CompositorNodeRLayers""]",named,NAMED-UNJUDGED
+scene/custom_props/c8_key_pull_done,"""1""",named,NAMED-UNJUDGED
+scene/custom_props/cycles,"""<bpy id prop: owner=\""SC04 \u2022 A third number\"", name=\""cycles\"", address=0x7f3bf34d57a0>""",named,NAMED-UNJUDGED
+scene/custom_props/lead_frames,"""26""",named,NAMED-UNJUDGED
+scene/custom_props/preceding frames,"""8217""",named,NAMED-UNJUDGED
+scene/custom_props/retime,"""{\""orig_frames\"": 1908, \""pauses\"": [[318, 10], [655, -27], [760, 8], [769, 6], [1160, 9], [1272, -9], [1272, -8], [1514, 17], [1685, 28], [1785, 20]]}""",named,NAMED-UNJUDGED
+scene/custom_props/unit,"""4""",named,NAMED-UNJUDGED
+scene/cycles/adaptive,false,judged,PASS
+scene/cycles/denoise,false,judged,PASS
+scene/cycles/device,"""CPU""",judged,PASS
+scene/cycles/filter,1.5,judged,PASS
+scene/cycles/light_tree,false,judged,NAMED
+scene/cycles/max_bounces,0,judged,PASS
+scene/cycles/persistent,true,judged,PASS
+scene/cycles/samples,3,judged,PASS
+scene/cycles/transparent,5,judged,PASS
+scene/engine,"""CYCLES""",judged,PASS
+scene/exposure,0.0,judged,PASS
+scene/film_transparent,false,judged,PASS
+scene/fps,30,judged,PASS
+scene/gamma,1.0,judged,PASS
+scene/handlers/frame_change_post,[],named,NAMED-UNJUDGED
+scene/handlers/frame_change_pre,[],named,NAMED-UNJUDGED
+scene/handlers/load_post,"[""_on_blendfile_load_post""]",named,NAMED-UNJUDGED
+scene/handlers/render_post,[],named,NAMED-UNJUDGED
+scene/handlers/render_pre,[],named,NAMED-UNJUDGED
+scene/look,"""None""",judged,PASS
+scene/markers,"[[""B036"", 1, null], [""B037"", 141, null], [""B038"", 333, null], [""B039"", 518, null], [""B040"", 669, null], [""B041"", 776, null], [""B042"", 899, null], [""B043"", 982, null], [""B044"", 1146, null], [""B045"", 1326, null], [""B046"", 1522, null], [""B047"", 1627, null], [""B048"", 1842, null]]",named,NAMED-UNJUDGED
+scene/motion_blur,false,judged,PASS
+scene/name,"""04 \u2022 A third number""",named,NAMED-UNJUDGED
+scene/render_post/use_compositing,true,judged,PASS
+scene/render_post/use_sequencer,false,judged,PASS
+scene/render_post/use_single_layer,false,judged,PASS
+scene/res_percent,100,judged,PASS
+scene/res_x,1280,judged,PASS
+scene/res_y,720,judged,PASS
+scene/view_layer_collections/Under the prints,"[[""Scene Collection"", false, false], [""Scene Collection/00  \u2022  Camera & light"", false, false], [""Scene Collection/01  \u2022  Atelier"", false, false], [""Scene Collection/02  \u2022  Cherry workbench"", false, false], [""Scene Collection/03  \u2022  Brush jar"", false, false], [""Scene Collection/04  \u2022  B001\u201302   /   English dictionary"", false, false], [""Scene Collection/05  \u2022  Terminal & keyboard"", false, false], [""Scene Collection/06  \u2022  B007   /   The idea"", false, false], [""Scene Collection/07  \u2022  B001\u201303   /   The task"", false, false], [""Scene Collection/08  \u2022  B004\u201306   /   Where to begin"", false, false], [""Scene Collection/10  \u2022  B008   /   Ceramic tray"", false, false], [""Scene Collection/03.01   /   Inherited size register"", false, false], [""Scene Collection/03.02   /   Size and history"", false, false], [""Scene Collection/03.03   /   Place the boats"", false, false], [""Scene Collection/03.04   /   Direction and comparison"", false, false], [""Scene Collection/04.01    /   Size, history and speed"", false, false], [""Scene Collection/B048  \u2022  Inside the computer"", false, false], [""Scene Collection/Printed surfaces"", true, false], [""Scene Collection/Dissolve | linked surfaces"", false, false]]",named,NAMED-UNJUDGED
+scene/view_layer_collections/ViewLayer,"[[""Scene Collection"", false, false], [""Scene Collection/00  \u2022  Camera & light"", false, false], [""Scene Collection/01  \u2022  Atelier"", false, false], [""Scene Collection/02  \u2022  Cherry workbench"", false, false], [""Scene Collection/03  \u2022  Brush jar"", false, false], [""Scene Collection/04  \u2022  B001\u201302   /   English dictionary"", false, false], [""Scene Collection/05  \u2022  Terminal & keyboard"", false, false], [""Scene Collection/06  \u2022  B007   /   The idea"", false, false], [""Scene Collection/07  \u2022  B001\u201303   /   The task"", false, false], [""Scene Collection/08  \u2022  B004\u201306   /   Where to begin"", false, false], [""Scene Collection/10  \u2022  B008   /   Ceramic tray"", false, false], [""Scene Collection/03.01   /   Inherited size register"", false, false], [""Scene Collection/03.02   /   Size and history"", false, false], [""Scene Collection/03.03   /   Place the boats"", false, false], [""Scene Collection/03.04   /   Direction and comparison"", false, false], [""Scene Collection/04.01    /   Size, history and speed"", false, false], [""Scene Collection/B048  \u2022  Inside the computer"", false, false], [""Scene Collection/Printed surfaces"", false, false], [""Scene Collection/Dissolve | linked surfaces"", true, false]]",named,NAMED-UNJUDGED
+scene/view_layers,"[[""ViewLayer"", true], [""Under the prints"", true]]",named,NAMED-UNJUDGED
+scene/view_transform,"""Standard""",judged,PASS
+scene/world,"""Atelier""",named,NAMED-UNJUDGED
+render/threads (contract 2),null,absent-contract,NAMED-UNJUDGED
+cycles/pixel_filter_type (contract BLACKMAN_HARRIS),null,absent-contract,NAMED-UNJUDGED
+display/display_device (contract Rec709),null,absent-contract,NAMED-UNJUDGED
+output/format+codec,null,absent-contract,NAMED-UNJUDGED
+"draft profile (every 3rd frame, 40%, samples 1; GEN applies, not in source)",null,absent-contract,NAMED-UNJUDGED

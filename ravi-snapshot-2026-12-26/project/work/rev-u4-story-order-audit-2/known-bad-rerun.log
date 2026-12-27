@@ -1,0 +1,9 @@
+KNOWN-BAD GridZ | spindle (U3 C1): first_drawn 98 -> EARLY (Z axis first introduced Unit 4 B036; never in Unit 3)
+KNOWN-BAD Leader | galleon (U3 C1): first_drawn 203 -> EARLY (leader not needed: 1-5 boat shapes, 0 word labels (Hadi 01:05))
+CONTROL first=58 intro=1 -> PASS (want PASS)
+CONTROL first=None intro=1 -> UNPLACED (want UNPLACED)
+CONTROL first=100 intro=unplaced -> UNPLACED (want UNPLACED)
+CONTROL first=682 intro=692 -> EARLY (want EARLY)
+REDO KNOWN-BAD Principal measure: first_drawn 76 -> EARLY (want EARLY f76)
+REDO KNOWN-BAD Indicator | SIZE: first_drawn 1356 -> EARLY (want EARLY f1356)
+KNOWN-BAD PASS

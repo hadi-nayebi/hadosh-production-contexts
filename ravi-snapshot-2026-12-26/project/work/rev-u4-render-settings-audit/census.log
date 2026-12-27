@@ -1,0 +1,21 @@
+live leaves 57 judged 28 count_outside 29
+outside classes {'named': 29}
+outside paths ['camera/clip', 'camera/shift', 'scene/anim', 'scene/camera', 'scene/compositor_nodes/anim/action', 'scene/compositor_nodes/anim/action_lib', 'scene/compositor_nodes/anim/fcurves', 'scene/compositor_nodes/detail/links', 'scene/compositor_nodes/detail/nodes', 'scene/compositor_nodes/groups', 'scene/compositor_nodes/images', 'scene/compositor_nodes/types', 'scene/custom_props/c8_key_pull_done', 'scene/custom_props/cycles', 'scene/custom_props/lead_frames', 'scene/custom_props/preceding frames', 'scene/custom_props/retime', 'scene/custom_props/unit', 'scene/handlers/frame_change_post', 'scene/handlers/frame_change_pre', 'scene/handlers/load_post', 'scene/handlers/render_post', 'scene/handlers/render_pre', 'scene/markers', 'scene/name', 'scene/view_layer_collections/Under the prints', 'scene/view_layer_collections/ViewLayer', 'scene/view_layers', 'scene/world']
+camera data keys ['anim', 'clip', 'dof', 'kind', 'lens', 'lib', 'name', 'sensor', 'shift', 'type', 'users']
+camera keys not in census rows ['anim', 'kind', 'lib', 'name', 'users']
+PRESET {'engine': 'CYCLES', 'device': 'CPU', 'samples': 3, 'use_denoising': False, 'max_bounces': 0, 'use_adaptive_sampling': False, 'transparent_max_bounces': 5, 'resolution': (1280, 720), 'percent': 100, 'fps': 30, 'pixel_filter_type': 'BLACKMAN_HARRIS', 'filter_width': 1.5, 'view_transform': 'Standard', 'motion_blur': False, 'dof': False, 'lens_mm': 35}
+U1-GEN {'NAMED-UNJUDGED': 23, 'PASS': 23, 'NAMED': 2} judged 25 NAMED [('scene/compositor', False), ('scene/cycles/light_tree', True)]
+U2-FIX1 {'NAMED-UNJUDGED': 30, 'PASS': 24, 'NAMED': 1} judged 25 NAMED [('scene/cycles/light_tree', False)]
+U3-src {'NAMED-UNJUDGED': 31, 'PASS': 24, 'NAMED': 1} judged 25 NAMED [('scene/cycles/light_tree', False)]
+U4 {'NAMED-UNJUDGED': 34, 'FAIL': 1, 'PASS': 26, 'NAMED': 1} judged 28 NAMED [('scene/cycles/light_tree', False)]
+plant scene/render/engine='BLENDER_EEVEE_NEXT' -> named NAMED-UNJUDGED
+plant camera/lens_mm=50.0 -> named NAMED-UNJUDGED
+plant scene/view_settings/view_transform='Filmic' -> named NAMED-UNJUDGED
+plant scene/cycles/use_denoising=True -> near-miss NAMED-UNJUDGED
+plant scene/colour_management/view_transform='AgX' -> near-miss NAMED-UNJUDGED
+plant camera/dof=0 -> judged PASS
+plant scene/cycles/persistent=1 -> judged PASS
+plant scene/cycles/samples=3.0 -> judged PASS
+plant scene/engine='CYCLES ' -> judged FAIL
+plant scene/cycles/filter=inf -> judged NONFINITE
+preset apply sets lens/look/exposure/gamma/film_transparent/sequencer/light_tree: no (read kit/render_preset.py apply); check rows: engine samples resolution percent fps filter-type filter-width view motion-blur denoise dof

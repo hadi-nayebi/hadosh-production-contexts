@@ -1,0 +1,43 @@
+u4 objects 1376 kinds {'CAMERA': 1, 'CURVE': 49, 'EMPTY': 201, 'FONT': 102, 'LIGHT': 1, 'MESH': 1022} count_outside 0
+u4 verdicts {'PASS-NONE': 1376} dup_names 0 mask_keys 0 movieclip_keys 0
+u4 modifiers {'BEVEL': 253, 'WEIGHTED_NORMAL': 253} mask_modifiers 0 constraints {} tracking_constraints 0
+u4 compositor_nodes ['CompositorNodeComposite', 'CompositorNodeMixRGB', 'CompositorNodeRLayers'] clip_nodes 0 sequencer_type list sequencer_len 0 active_clip_in_scene 0 top_level_keys 16 counts_keys 13 masks_key 0 movieclips_key 0
+u4 source 1376 judged 1376 named_unjudged 0 difference 0
+reference_u3 objects 1631 kinds {'CAMERA': 1, 'CURVE': 49, 'EMPTY': 271, 'FONT': 91, 'LIGHT': 1, 'MESH': 1218} count_outside 0
+reference_u3 verdicts {'PASS-NONE': 1631} dup_names 0 mask_keys 0 movieclip_keys 0
+reference_u3 modifiers {'BEVEL': 253, 'WEIGHTED_NORMAL': 253} mask_modifiers 0 constraints {'COPY_LOCATION': 5, 'STRETCH_TO': 2} tracking_constraints 0
+reference_u3 compositor_nodes ['CompositorNodeComposite', 'CompositorNodeMixRGB', 'CompositorNodeRLayers'] clip_nodes 0 sequencer_type list sequencer_len 0 active_clip_in_scene 0 top_level_keys 16 counts_keys 13 masks_key 0 movieclips_key 0
+reference_u3 source 1631 judged 1631 named_unjudged 0 difference 0
+csv_rows 1376 csv_matches_judge True
+broad dump-v3.json {'mask': 0, 'movieclip': 0, 'tracking': 0, 'solver': 0, 'keying': 0, 'distort': 0, 'rotoscop': 0, 'stabil': 0, 'active_clip': 0, 'plane_track': 0, 'clip': 1}
+broad geom-v3.json {'mask': 0, 'movieclip': 0, 'tracking': 0, 'solver': 0, 'keying': 0, 'distort': 0, 'rotoscop': 0, 'stabil': 0, 'active_clip': 0, 'plane_track': 0, 'clip': 0}
+broad sdna-v3.json {'mask': 0, 'movieclip': 0, 'tracking': 0, 'solver': 0, 'keying': 0, 'distort': 0, 'rotoscop': 0, 'stabil': 0, 'active_clip': 0, 'plane_track': 0, 'clip': 0}
+broad extras-v3.json {'mask': 0, 'movieclip': 0, 'tracking': 0, 'solver': 0, 'keying': 0, 'distort': 0, 'rotoscop': 0, 'stabil': 0, 'active_clip': 0, 'plane_track': 0, 'clip': 0}
+broad_synonyms count_outside 1
+extractor_reads bpy.data.masks 0
+extractor_reads bpy.data.movieclips 0
+extractor_reads mask 0
+extractor_reads movieclip 0
+extractor_reads tracking 0
+extractor_reads active_clip 0
+extractor_reads solver 0
+plant padded blend ' ADD' -> UNKNOWN-BLEND
+plant joined blend MERGEADD -> UNKNOWN-BLEND
+plant tuple blend -> UNKNOWN-BLEND
+plant padded source ' MOVIE' -> UNKNOWN-SOURCE
+plant joined source MOVIEFILE -> UNKNOWN-SOURCE
+plant tuple source -> UNKNOWN-SOURCE
+plant alpha 5 -> PASS-RECORDED
+plant alpha -1 -> PASS-RECORDED
+plant huge splines -> PASS-RECORDED
+plant layers missing -> PASS-RECORDED
+plant duplicate layer names -> PASS-RECORDED
+plant fps 0 -> PASS-RECORDED
+plant huge fps -> PASS-RECORDED
+plant empty filepath -> PASS-RECORDED
+plant padded filepath -> PASS-RECORDED
+plant huge tracks -> PASS-RECORDED
+plant negative frame_offset -> PASS-RECORDED
+plant mask+clip both valid -> PASS-RECORDED
+plant case-variant sibling -> PASS-NONE
+plant duplicate siblings omitted -> PASS-NONE

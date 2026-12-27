@@ -1,0 +1,13 @@
+judged 717 instance keys 53
+instance keys: B001 | LLM#2, B007 | Google#2, B007 | LANGUAGE MODELS#2, Echo | fork#2, Echo | fork.001#2, Echo | junction#2, Echo | opening#2, Ivy runners#2, Ivy runners.001#2, Ivy runners.002#2, Keyboard | cord#2, Print | 0#2, Print | 1#2, Print | 2#2, Print | 3#2, Print | 4#2, Print | 5#2, Print | 6#2, Print | 7#2, Print | 8#2, Print | 9#2, Print | A#2, Print | B#2, Print | C#2, Print | D#2, Print | E#2, Print | F#2, Print | G#2, Print | H#2, Print | I#2, Print | J#2, Print | K#2, Print | L#2, Print | M#2, Print | N#2, Print | O#2, Print | P#2, Print | Q#2, Print | R#2, Print | S#2, Print | T#2, Print | U#2, Print | V#2, Print | W#2, Print | X#2, Print | Y#2, Print | Z#2, Ray#2, Ray.001#2, Ray.002#2, Ray.003#2, Ray.004#2, Ray.005#2
+instance keys differing from base (drawn/pos): 0 []
+extra drawn: [('B001 | LLM', 1864), ('B006 | Two possibilities', 0), ('B006 | next step', 0), ('B007 | Amber spill', 1962), ('B007 | Google', 1864), ('B007 | Lamp', 0), ('Echo | fork', 0), ('Echo | fork.001', 0), ('Echo | junction', 0), ('Echo | opening', 0), ('Glint', 0), ('Lamp | fitting', 0), ('Lamp | fitting.001', 0), ('Lamp | fitting.002', 0), ('Lamp | fitting.003', 0), ('Lamp | fitting.004', 0), ('Lamp | opal glass', 0), ('Lamp | spiral', 0), ('Lamp | spiral.001', 0), ('Lamp | spiral.002', 0), ('Lamp | spiral.003', 0), ('Ray', 0), ('Ray.001', 0), ('Ray.002', 0), ('Ray.003', 0), ('Ray.004', 0), ('Ray.005', 0)]
+common ref_drawn 0: []
+common drawn 0 but ref drawn>0 (ABSENT): ['B007 | LANGUAGE MODELS', 'B007 | On the back bench', 'Models | base', 'Models | base.001', 'Models | body', 'Models | brass pin', 'Models | brass pin.001', 'Models | fine keyline', 'Models | inset', 'Models | panel']
+synonym keys in other: 26 Clear plate | Rim | canoe, Clear plate | Rim | carrack, Clear plate | Rim | coracle, Clear plate | Rim | cutter, Clear plate | Rim | galleon, Clear plate | Rim | hovercraft, Clear plate | Rim | kayak, Clear plate | Rim | longship, Clear plate | Rim | runabout, Clear plate | Rim | trireme, Clear plate | Rim | yacht, Photo | rim, Rim | canoe, Rim | carrack, Rim | coracle, Rim | cutter, Rim | galleon, Rim | houseboat, Rim | hovercraft, Rim | kayak, Rim | longship, Rim | runabout, Rim | speedboat, Rim | trireme, Rim | yacht, Trial | Point
+plants judged ['Oiled floorboard#2', 'Oiled floorboard.001', 'Set rest | Ceramic tray#2'] near ['Window wash.001', 'window_wash', 'Window Wash', 'Key light'] other ['Fill']
+plant flat-axis growth judge: PASS
+plant animated+moved judge: ANIMATED
+plant both-absent judge: PASS
+plant half-drawn static judge: PASS
+count_outside 26

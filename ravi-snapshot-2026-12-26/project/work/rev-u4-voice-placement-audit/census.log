@@ -1,0 +1,28 @@
+file u4-v1-effects-reviewfix.wav near-miss
+file u4-v1-music-bed.wav other
+file u4-v1-reviewfix.json other
+file u4-v1-reviewfix.wav other
+file u4-v1.json other
+file u4-v1.wav other
+file u4-v2-effects.wav effects-file
+file u4-v2-mix.wav other
+file u4-v2-voice-effects.wav near-miss
+file u4-v2-voice.wav voice-file
+file u4-v2.json other
+files 11 synonym_outside 1 [('u4-v2-mix.wav', 'other')]
+take ids 13 roles ['voice-beat'] ids ['B036', 'B037', 'B038', 'B039', 'B040', 'B041', 'B042', 'B043', 'B044', 'B045', 'B046', 'B047', 'B048']
+count_outside 1
+PLANT B040.1 role other verdict UNJUDGED-other
+PLANT B36 role other verdict UNJUDGED-other
+PLANT dialogue.wav role other verdict UNJUDGED-other
+PLANT u4-v2-voice2.wav role near-miss verdict UNJUDGED-near-miss
+PLANT u4-v2-effects2.wav role near-miss verdict UNJUDGED-near-miss
+PLANT speech-stem.wav role other verdict UNJUDGED-other
+PLANT effect-segment-x role effect verdict PASS
+WINDOW-PLANT early-voice B039 onset_off +3.00 margin 0.10 verdict PASS
+WINDOW-PLANT early-voice B040 onset_off -0.10 margin 31.80 verdict EARLY
+WINDOW-PLANT unplaced 0
+WINDOW-PLANT overrun B040 onset_off +2.30 margin 0.00 verdict PASS
+WINDOW-PLANT overrun B041 onset_off +0.00 margin 44.50 verdict PASS
+effects sr 48000 dur_s 65.400 nonzero 39515 onset_f 698.03 end_f 724.19 peak_f 701.50
+voice sr 48000 dur_s 65.400 frames 1962.0

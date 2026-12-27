@@ -1,0 +1,39 @@
+csv_rows 1516
+families {'arrow': 68, 'boat': 4, 'card': 40, 'grid': 121, 'near-miss': 43, 'other': 563, 'workshop': 677}
+verdicts {'FAIL-SCALE': 30, 'FAIL-SCALE-ANISO': 21, 'NAMED-NEW': 317, 'NEVER-DRAWN': 160, 'PASS': 800, 'RIG': 188}
+judged 1168 named_unjudged 348
+family boat keys 4 judged 4 pass 0 fail 2 new 2 ratio_rows 2 ratio_rows_not_judged 0
+family card keys 40 judged 27 pass 15 fail 10 new 2 ratio_rows 37 ratio_rows_not_judged 12
+family arrow keys 68 judged 29 pass 0 fail 12 new 17 ratio_rows 48 ratio_rows_not_judged 36
+family grid keys 121 judged 104 pass 27 fail 4 new 73 ratio_rows 38 ratio_rows_not_judged 7
+family workshop keys 677 judged 648 pass 648 fail 0 new 0 ratio_rows 666 ratio_rows_not_judged 18
+card judged ratio rows 25 ratio_min_med 0.9703
+workshop ratio_min_range 1.000000 1.000000
+boat rows [('Fleet | Speedboat', 'FAIL-SCALE', '1.371585', '321'), ('Fleet | Houseboat', 'FAIL-SCALE', '1.338798', '258'), ('Fleet | Cutter', 'NAMED-NEW', '', '307'), ('Fleet | Houseboat.001', 'NAMED-NEW', '', '641')]
+arrowhead rows 16 Counter({'NAMED-NEW': 16}) wdim present 16 [('Arrowhead.002', 'NAMED-NEW', '0.154000'), ('Arrowhead.003', 'NAMED-NEW', '0.154000'), ('Arrowhead.004', 'NAMED-NEW', '0.154000'), ('Arrowhead.005', 'NAMED-NEW', '0.154000'), ('Arrowhead.006', 'NAMED-NEW', '0.154000'), ('Arrowhead.007', 'NAMED-NEW', '0.154000'), ('Arrowhead.008', 'NAMED-NEW', '0.154000'), ('Arrowhead.009', 'NAMED-NEW', '0.154000'), ('Arrowhead.010', 'NAMED-NEW', '0.154000'), ('Arrowhead.011', 'NAMED-NEW', '0.154000'), ('Arrowhead.012', 'NAMED-NEW', '0.154000'), ('Arrowhead.013', 'NAMED-NEW', '0.154000'), ('Arrowhead', 'NAMED-NEW', '0.216000'), ('Arrowhead.001', 'NAMED-NEW', '0.174000'), ('Arrowhead.014', 'NAMED-NEW', '0.174000'), ('Arrowhead.015', 'NAMED-NEW', '0.154000')]
+shaft rows 13 Counter({'FAIL-SCALE-ANISO': 12, 'NAMED-NEW': 1}) wdim present 13
+near_miss csv 43 named_in_run_log 42 missing_from_log ['Ink | LONGSHIP#2']
+ratio_rows_all 948 judged_only 851 rig_or_never 97
+dump keys 1516 pres_never_drawn 45
+drawn_nonfinite_keys 6 drawn_all_tiny_keys 111
+boat_token_outside_boat_family 284
+boat_token_outside_by_family {'arrow': 52, 'other': 151, 'card': 39, 'near-miss': 42}
+token grid outside grid 0 []
+token card outside card 1 ['B004 | Prompt card']
+token cone|pointer outside arrow 0 []
+count_outside 43
+plant Vessel | canoe           family near-miss verdict FAIL-SCALE
+plant Barque | canoe           family other     verdict NAMED-NEW
+plant Fleet|Speedboat          family near-miss verdict FAIL-SCALE
+plant FLEET | Speedboat        family near-miss verdict FAIL-SCALE
+plant Fleet | Speedboat#2      family boat      verdict FAIL-SCALE
+plant ArrowheadX               family other     verdict NAMED-NEW
+plant Shafts | canoe           family other     verdict NAMED-NEW
+plant Grid | speed.001         family near-miss verdict NAMED-NEW
+plant Cone | canoe             family near-miss verdict NAMED-NEW
+plant Fleet | Speedboat        family boat      verdict FAIL-SCALE
+plant Fleet | Speedboat        family boat      verdict FAIL-SCALE
+plant Fleet | Speedboat        family boat      verdict RAISES TypeError
+plant Fleet | Speedboat        family boat      verdict PASS
+plant Fleet | Speedboat        family boat      verdict NONFINITE
+unit_scale found-token path: judge_unit_scale(1.0) = PASS (run() passes 1.0 whenever a token is found, value never read; live found 0)
