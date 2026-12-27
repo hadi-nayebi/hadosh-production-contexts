@@ -1,0 +1,22 @@
+arrows.json.overlap_episodes	keep a shrink only where two heads overlap in WORLD space; Unit 3 static factors carried (canoe/kayak, houseboat/speedboat); cutter judged from world overlap	LOCK-U3
+boats_map.json.boats	U4-RIG-FILLS spec-boats-map-fill.json (story values incl. cutter)	U4-RIG-FILLS
+camera.json.rig.controller	U4-RIG-FILLS spec-camera-fill.json rig.controller	U4-RIG-FILLS
+camera.json.rig.prop	U4-RIG-FILLS spec-camera-fill.json rig.prop	U4-RIG-FILLS
+camera.json.rig.start	U4-RIG-FILLS spec-camera-fill.json rig.start	U4-RIG-FILLS
+camera.json.rig.end	U4-RIG-FILLS spec-camera-fill.json rig.end	U4-RIG-FILLS
+camera.json.rig.look	U4-RIG-FILLS spec-camera-fill.json rig.look	U4-RIG-FILLS
+camera.json.rig.target	U4-RIG-FILLS spec-camera-fill.json rig.target	U4-RIG-FILLS
+camera.json.rig.track	U4-RIG-FILLS spec-camera-fill.json rig.track	U4-RIG-FILLS
+camera.json.rig.constraint	U4-RIG-FILLS spec-camera-fill.json rig.constraint	U4-RIG-FILLS
+camera.json.rig.rail_resolution	U4-RIG-FILLS spec-camera-fill.json rig.rail_resolution	U4-RIG-FILLS
+camera.json.rig.camera_rail	U4-RIG-FILLS spec-camera-fill.json rig.camera_rail	U4-RIG-FILLS
+camera.json.rig.aim_rail	U4-RIG-FILLS spec-camera-fill.json rig.aim_rail	U4-RIG-FILLS
+camera.json.rig.dolly_keys	U4-RIG-FILLS spec-camera-fill.json rig.dolly_keys	U4-RIG-FILLS
+camera.json.rig.aim_remap_keys	U4-RIG-FILLS spec-camera-fill.json rig.aim_remap_keys	U4-RIG-FILLS
+camera.json.rig.reframe_for_map_true_xy	U4-RIG-FILLS spec-camera-fill.json rig.reframe_for_map_true_xy	U4-RIG-FILLS
+camera.json.proof.worst_px	roundtrip	ROUNDTRIP
+leaders.json.print.placement	U4-GEN-INPUTS decision (default tray rim nearest camera, Unit 3 precedent)	U4-GEN-INPUTS
+photo.json.capture_frame	derive_capture_frame on the v3 shutter-blade motion (C2 photo job)	U4-PHOTO-C2
+photo.json.capture_source	C2 photo job probe log	U4-PHOTO-C2
+sound.json.mix.proof	U4-COMPARE-GATE-AUDIO build_u4_audio sample proof	U4-COMPARE-GATE-AUDIO
+u4-hide-render.json.intended_diff_frames	roundtrip	ROUNDTRIP
