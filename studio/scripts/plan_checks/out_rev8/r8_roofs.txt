@@ -1,0 +1,16 @@
+Revision 8: the roof crossings, slowed by clearance (r8_roofs.py)
+
+  C4 leg 2, the landing at her window (0:41.8-0:42.3)
+     revision 7: the parapet crosses the frame in 0.74 s, peak 2477 px/s at 0:41.93, the camera 16.1 m out
+     revision 8: 10 m farther out at the crossing (eased in 0:39.90-0:41.00, out 0:41.70-0:43.40): 1.17 s, peak 1656 px/s at 0:41.86, the camera 27.1 m out; the added move peaks at 0.65/s against the facade (axial cap 0.7)
+  C6, the rise off her floor (0:53.8-0:54.2)
+     revision 7: the parapet crosses the frame in 1.14 s, peak 1527 px/s at 0:54.32, the camera 13.5 m out
+     revision 8: 6 m farther out at the crossing (eased in 0:52.95-0:53.95, out 0:55.40-0:59.80): 1.27 s, peak 1466 px/s at 0:54.47, the camera 19.5 m out; the added move peaks at 0.69/s against the facade (axial cap 0.7)
+  C14, the descent to the two windows (2:13.4-2:13.9)
+     revision 7: the parapet crosses the frame in 0.57 s, peak 2155 px/s at 2:13.57, the camera 14.8 m out
+     revision 8: 5 m farther out at the crossing (eased in 2:11.60-2:12.90, out 2:13.40-2:14.60): 0.77 s, peak 1661 px/s at 2:13.47, the camera 21.0 m out; the added move peaks at 0.57/s against the facade (axial cap 0.7)
+  C1 (0:02.2) and C15 (2:20.8), C1's law (not changed):
+     C1: 0.65 s, peak 2193 px/s at 0:02.53, 11.2 m out; C15: 0.53 s, peak 2294 px/s at 2:21.21, 11.0 m out
+     the em rule caps the distance at the crossing (em 63 at 13.6 m for the word at 25.5 m), and the word rises 20 m/s there,
+     so the sweep can't be slowed by distance; the drawing calms it (§6): the parapet and the facade column the frame holds
+     are the shaded east face, luminance 0.10-0.14, no lit window above or below hers in that column, the parapet a soft edge.

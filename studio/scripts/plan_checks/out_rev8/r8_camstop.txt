@@ -1,0 +1,58 @@
+Revision 8, the camera-stop rule on the plan camera (r8_camstop.py)
+rule: image speed (median screen motion of the surfaces in view, 1080p) never under 10 px/s for 0.3 s or more;
+      design margin 15 px/s; starts eased (no jump over 30 px/s in one frame from under 10 px/s)
+
+1. Revision 7 (campath.cam_at, as animatic v4 drew it): the estimator against G8 on animatic v4
+   G8 on v4 (camera_stop_animatic.txt): stops at 0:00.0, 0:13.0, 0:13.7, 0:14.8-0:17.0, 0:25.1, 1:00.0, 1:17.8-1:18.5,
+   1:51.4, 1:53.4, 1:54.4, 2:05.9-2:07.2, 2:18.1; uneased starts 0:02.5, 0:13.4, 2:18.6
+  C1: the opening and the turn into the crane    0:00.00-0:03.20: slowest   10.1 px/s at 0:02.30; stops none; largest one-frame change 796 px/s
+  C2-C3: line 5 (sink, held film, swell, truck)  0:12.00-0:17.60: slowest    0.5 px/s at 0:13.10; stops 0:13.03-0:17.07 (min 0.5); largest one-frame change 67 px/s
+  C3: line 8 (the truck turns, the tilt ends)    0:23.60-0:27.00: slowest    4.4 px/s at 0:25.23; stops 0:25.13-0:25.63 (min 4.4); largest one-frame change 7 px/s
+  C6-C7: the handover and the yaw                0:59.20-1:01.20: slowest    9.5 px/s at 1:00.13; stops none; largest one-frame change 12 px/s
+  C8-C9: the region view (the pitch lifts and turns down) 1:10.00-1:17.00: slowest  100.5 px/s at 1:17.00; stops none; largest one-frame change 5008 px/s
+  C9-C10: the top of the climb                   1:17.00-1:19.20: slowest    0.1 px/s at 1:18.33; stops 1:17.90-1:18.20 (min 7.2); largest one-frame change 83 px/s
+  C11-C12: leaving the board                     1:50.20-1:57.20: slowest    0.1 px/s at 1:54.50; stops none; largest one-frame change 228 px/s
+  C13-C14: the vantage, the swell, the descent   2:05.40-2:08.20: slowest    0.3 px/s at 2:07.03; stops 2:05.87-2:07.20 (min 0.3); largest one-frame change 82 px/s
+  C14-C15: the closing rooms                     2:13.80-2:21.00: slowest    0.2 px/s at 2:18.57; stops 2:18.30-2:18.60 (min 0.2); largest one-frame change 857 px/s; unease starts 1
+  C4: the landing at her window (roof clearance) 0:39.60-0:43.80: slowest  151.2 px/s at 0:43.43; stops none; largest one-frame change 1680 px/s
+  C6: the rise off her floor (roof clearance)    0:52.60-0:56.00: slowest    3.8 px/s at 0:54.07; stops none; largest one-frame change 1505 px/s
+
+2. Revision 8 re-keys
+  C1: the opening and the turn into the crane    0:00.00-0:03.20: slowest   13.6 px/s at 0:01.17; stops none; largest one-frame change 1525 px/s
+  C2-C3: line 5 (sink, held film, swell, truck)  0:12.00-0:17.60: slowest   19.2 px/s at 0:13.70; stops none; largest one-frame change 66 px/s
+  C3: line 8 (the truck turns, the tilt ends)    0:23.60-0:27.00: slowest   33.2 px/s at 0:25.13; stops none; largest one-frame change 7 px/s
+  C6-C7: the handover and the yaw                0:59.20-1:01.20: slowest   17.8 px/s at 0:59.90; stops none; largest one-frame change 11 px/s
+  C8-C9: the region view (the pitch lifts and turns down) 1:10.00-1:17.00: slowest  112.4 px/s at 1:15.13; stops none; largest one-frame change 5005 px/s
+  C9-C10: the top of the climb                   1:17.00-1:19.20: slowest   27.3 px/s at 1:17.97; stops none; largest one-frame change 63 px/s
+  C11-C12: leaving the board                     1:50.20-1:57.20: slowest   42.1 px/s at 1:54.30; stops none; largest one-frame change 78 px/s
+  C13-C14: the vantage, the swell, the descent   2:05.40-2:08.20: slowest   22.4 px/s at 2:05.87; stops none; largest one-frame change 76 px/s
+  C14-C15: the closing rooms                     2:13.80-2:21.00: slowest   28.8 px/s at 2:19.67; stops none; largest one-frame change 857 px/s
+  C4: the landing at her window (roof clearance) 0:39.60-0:43.80: slowest  151.2 px/s at 0:43.43; stops none; largest one-frame change 1679 px/s
+  C6: the rise off her floor (roof clearance)    0:52.60-0:56.00: slowest   32.2 px/s at 0:54.03; stops none; largest one-frame change 874 px/s
+
+3. The re-keys in numbers
+  R8-C1: start 0.30 m further east (x 1659.60); extra westward glide 0.562 m/s at frame 0, gone by 1.6 s;
+         camera x-speed at frame 0 -0.806 m/s (revision 7: -0.250); x at 0:01.0 1659.05 (rev 7 1659.03); from 1.6 s identical
+         C1 pitch-up from 0:02.00 (was 0:02.50), +25 deg at 0:07.3 as before: peak 8.84 deg/s (cap 10) (r7_act1.hero):
+           the hero line drifts at most 238 px/s while read 0:00.9-0:02.1 (rev 7 238; cap 300), 637 px/s over 0:02.6-0:07.3 (rev 7 599); its centre within 334 px (rev 7 334; limit 334); lowest glyph over the band +0.66 em (rev 7 +0.66; needs +0.40)
+  R8-C3: truck y (m north): 0:12.20 0, 0:13.20 18, 0:13.70 36, 0:14.21 54, 0:15.47 100, 0:16.71 144, 0:16.90 151, 0:19.00 339, 0:21.80 900, 0:23.20 1039, 0:23.90 1050, 0:24.86 1039, 0:25.10 1033, 0:25.45 1022, 0:26.92 949, 0:27.90 877, 0:29.00 778, 0:30.00 672, 0:31.00 551, 0:34.00 193, 0:36.21 36
+         speed: 36 m/s from 0:13.2 to 0:16.9 (on the face 42 px/s at 1,104 m); peak north 220 m/s at 0:20.37; turn at 0:23.90; south 27.6 m/s at 0:25.1, 35.2 at "tenth"; joins revision 7 at 0:30.00 (114 m/s)
+         monotone (north to the turn, then south): True; lateral rate against the face at the peak 0.200/s (cap 0.5)
+         line 8 at "tenth": pitch +0.60 deg; the wall top +439 px, base -469 px, the strip top -383 px (title-safe +-486); the crowns may rise 47 px above the mean top and stay in title-safe
+         the strip (r6_act1 layout) 0:17.4-0:24.28: kinds wholly in title-safe at some point: revision 7 9 of 11, revision 8 (the row 170 m further north) 9 (not whole: Devanagari ("truth"), an encyclopedia line); every frame holds at least 2 Latin-script kinds and 2 other scripts (revision 7: 2 and 2)
+  R8-C7: yaw 0 -> 19 deg over 0:59.70-1:04.50: peak 7.42 deg/s; at 1:00.0 0.04 deg (rate 0.41 deg/s); at 1:00.82 (line 21 ends) 1.65 deg (rev 7 0.86); at 1:01.5 5.23 (rev 7 3.99)
+         1:00.82: yaw +0.79 deg ahead of revision 7, the plant 33 px further right on screen
+         1:01.30: yaw +1.16 deg ahead of revision 7, the plant 49 px further right on screen
+         1:01.50: yaw +1.24 deg ahead of revision 7, the plant 53 px further right on screen
+  R8-C6: the tilt down 0 -> -11.5 deg over 0:53.40-0:58.50 (was 0:53.9-0:58.5): peak 4.23 deg/s; -0.16 deg at 0:54.0 (rev 7 -0.00), -4.74 at 0:55.71 (rev 7 -3.52); the camera 6 m farther out over 0:53.95-0:55.4 (r8_roofs), taken off the retreat
+  R8-C9: pitch -25 (held to 1:10.0) -> -20 (1:11.8) -> -31.0 (1:17.6, -0.90 deg/s) -> -42 (1:22.6); at 1:16.0 -28.54 (rev 7 -30.0), 1:18.3 -31.81, 1:19.36 -34.51 (rev 7 -30.6), 1:21.3 -40.93; peak rate 5.21 deg/s (cap 10)
+         1:17.60: 25.3 km, the limb +466 px from centre (frame edge 540)
+         1:18.30: 25.0 km, the limb +484 px from centre (frame edge 540)
+         1:19.00: 20.4 km, the limb +528 px from centre (frame edge 540)
+  R8-C12: back-out east from 1:50.60 (-702.80 m; the window's inner face -700.3 at 1:53.50, its outer face at 1:54.10); speed 1:51.0 0.39, 1:51.5 1.10, 1:52.3 1.35, 1:53.3 0.50, 1:53.7 0.50, 1:54.5 0.64, 1:55.5 1.44, 1:56.8 2.32 m/s; joins revision 7 at 1:56.84 (2.68 m/s)
+         through the reveal (sides 0.5 m from the axis): 0.50 m/s at most, 1.00/s against them (tracking cap 1.4)
+  R8-C13/C14: truck north at the vantage 2:05.00-2:07.00 (36 m/s by 2:05.80, 43 px/s on the face at 1,076 m), 58 m north at 2:07.0; C14 then y 231 -> 2.25 m by 2:14.4
+         C14 y: furthest north 261 m at 2:08.36, lateral speed at most 75 m/s
+  R8-C14: the push 11.0 m (2:14.4) -> 9.5 (2:16.26) -> 8.0 (2:18.6) -> 7.55 (2:19.66) -> 7.40 (2:20.9); speed 0.47 / 0.69 / 0.55 / 0.30 m/s; the truck south over 2:15.60-2:18.40
+         the message: em 90 px at 9.5 m, 107 at 8.0 m, 113 at 2:19.66 (its line "Meet me by the river" about 9.4 em: 1066 px wide, title-safe 1,728)
+         C15 pre-lift rise eased in from 2:18.0 (0.25 m/s by 2:19.0): z 22.020 m at 2:18.5, 22.290 at "turn"

@@ -1,0 +1,12 @@
+Revision 8: text contrast by placement, no halo (r8_contrast.py)
+cream #F3E6C8 relative luminance 0.798; the background needed for 4.5:1 is 0.138 or darker, for 5.0:1 0.120
+  the hero line at 0:06.4 (v4, no halo): 3.70:1, so the ring's 95th percentile was luminance 0.179
+  "river" at 2:23.2 (v4, no halo): 4.15:1, so the ring's 95th percentile was luminance 0.154
+  the plan's underside cap 0.13 (#8A5A14 = 0.128) gives 4.71:1 at the mean, but its pockets and lit lobe edges reach
+  the v4 rings' 0.18 / 0.155: the cap held on average, not at the 95th percentile, which is what the ring measure reads.
+revision 8: the clear zone's 95th percentile at 0.11 gives 5.30:1 (design margin over 4.5:1)
+revision 8: the clear zone's 95th percentile at 0.10 gives 5.65:1 (design margin over 4.5:1)
+  a deep honey at that luminance: #7E5110 = 0.104, #7A4E10 = 0.096 (the same hue as the underside, darker)
+  the zone: glyph box + 1 em, feathered over 1 more em to the surrounding 0.13; no glow pocket inside it (the hero line's own
+  entry pocket brightens only after the split, round the capsules, whose ink is on honey: 6.4:1); no rising word, thread or bead
+  (the culling of revisions 6-7); the afterglow band stays 0.66 em or more below the hero line's glyphs (r8_camstop, r7_act1).

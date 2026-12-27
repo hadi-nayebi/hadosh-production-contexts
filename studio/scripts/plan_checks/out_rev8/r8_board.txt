@@ -1,0 +1,25 @@
+Revision 8: the board passage and the window entry (r8_board.py)
+
+1. the drift north (frame half-width on the board 1.523 m, title-safe 1.371 m, 630 px per metre)
+  "The cat sat on the mat." and the German and French (recognition): 1:36.90-1:42.40: margin inside title-safe at its south end +7 px, at its north end +150 px: inside throughout; erased 1:40.7-1:42.4
+  "She poured coffee into her ___" (read 1:38.1-1:39.6) and "cup" (to 1:40.6): 1:37.60-1:42.40: margin inside title-safe at its south end +101 px, at its north end +216 px: inside throughout; erased 1:40.7-1:42.4
+  line 31: the motif and the two stacks (2.22-2.92 m along; drawn 1:42.5-1:44.8, glint 1:44.79): 1:42.50-1:45.52: margin inside title-safe at its south end +228 px, at its north end +84 px: inside throughout
+  line 32: the callout's sentence (3.13-4.76 m; read from 1:46.1) and its arcs and "cup" (to 1:50.8): 1:46.10-1:50.82: margin inside title-safe at its south end +336 px, at its north end +38 px: inside throughout
+  revision 7 for comparison: the old sentences crossed the frame's left edge 1:41.44-1:47.58 (6.1 s)
+  the drift: peak 0.59 m/s (372 px/s) at 1:44.30 (line 31: no text read; revision 7 0.42 m/s, 263 px/s); while a text is read (1:38.1-1:40.6, 1:46.1-1:50.8) at most 189 px/s (cap 300); never under 21 px/s from 1:37.2 to 1:51.0 (rule 10)
+  the erasure: three overlapping strokes, each 0.6 s, south to north (1:40.7-1:41.3, 1:41.2-1:41.8, 1:41.8-1:42.4), each a soft
+  smear 0.35 m tall that leaves ghosting at 6-10 % luminance where the writing was; the first stroke begins after "cup" (1:40.6)
+
+2. the window entry (the south east window, 1.0 x 1.3 m, sill 7.9 m, centre y +80.0 m; C10 as revision 7)
+  1:26.28: the opening    36 x    33 px (  0.1 % of the frame); the room drawn through it
+  1:26.80: the opening    89 x    81 px (  0.3 % of the frame); the room drawn through it
+  1:27.30: the opening   203 x   184 px (  1.8 % of the frame); the room drawn through it
+  1:27.80: the opening   456 x   405 px (  8.9 % of the frame); the room drawn through it
+  1:28.20: the opening   877 x   759 px ( 32.1 % of the frame); the room drawn through it
+  1:28.50: the opening  1421 x  1198 px ( 82.1 % of the frame); the room drawn through it
+  1:28.70: the opening  1933 x  1590 px (100.0 % of the frame); the room drawn through it
+  1:28.90: the opening  2727 x  2161 px (100.0 % of the frame); the room drawn through it
+  1:29.10: the opening  4278 x  3185 px (100.0 % of the frame); the room drawn through it
+  the casements open flat against the brick (§3); inside, the lamp's pool, the desk, the paper and the dictionaries at room
+  luminance (0.20-0.45, the window's warmth from the lamp and a faint honey on the sill where the thread enters), so the room
+  is seen through the opening as it grows to fill the frame; nothing is cross-faded in (§2.5: no dissolve).

@@ -1,0 +1,54 @@
+Revision 8, Act 4: the newborn cloud spreads into the film continuously (r8_act4.py)
+
+the seed at 2:02.8: width 336 m, height 112 m, centre x -616, y 509 m; widening 0 m/s
+revision 8: head width 336 -> 760 m and height 112 -> 45 m by 2:05.30; the disc from r 168 m (the seed's own half-width, at its own widening rate) to 2466 m at 2:05.30 (the cliff line), 4200 m north and south by 2:06.30
+
+1. the cloud's screen width (head and sheet), px at 1080p, and its growth per 0.1 s
+   t       rev 7 width  growth   | rev 8 width  growth
+   2:02.40       418    1.00x   |      424    1.00x
+   2:02.50       404    0.97x   |      407    0.96x
+   2:02.60       392    0.97x   |      393    0.96x
+   2:02.70       368    0.94x   |      368    0.94x
+   2:02.80       338    0.92x   |      338    0.92x
+   2:02.90      1920    5.69x   |      325    0.96x
+   2:03.00      1920    1.00x   |      313    0.96x
+   2:03.10      1920    1.00x   |      333    1.06x
+   2:03.20      1920    1.00x   |      377    1.13x
+   2:03.30      1920    1.00x   |      447    1.18x
+   2:03.40      1920    1.00x   |      539    1.21x
+   2:03.50      1920    1.00x   |      652    1.21x
+   2:03.60      1920    1.00x   |      780    1.20x
+   largest growth in one 0.1 s step: revision 7 5.69x (the pop), revision 8 1.21x (rule: 1.25x or less, eased)
+
+2. the front from below and at eye level (the camera under or near the film's height)
+   t       cam z   gap to the front m   its middle y px   the flanks above the middle at the frame sides (sag) px
+   2:03.00     360       1359                +157                +nan
+   2:03.20     360       1471                +122                +nan
+   2:03.40     360       1527                +115                +nan
+   2:03.60     360       1524                +125                +nan
+   2:03.80     363       1480                +133                +nan
+   2:04.00     383       1355                +136                 -54
+   2:04.20     426       1137                +130                 -51
+   2:04.40     494        951                 +79                 -62
+   2:04.60     582        826                 -36                 -15
+   2:04.80     680        779                -202                 +78
+   2:05.00     778        812                -350                +166
+   2:05.20     866        915                -426                +204
+   while the camera is under 600 m the front stays 826 m or more from it (revision 7 814 m); wherever its middle is in frame the arc's flanks differ from its middle by 15 px or more at the frame sides: a curved edge, not a straight line
+
+3. the front seen from above, arriving at the cliff line (the camera over the sea, above 600 m from 2:04.64)
+   2:04.60  cam z   582  middle    -36 px  moving    +nan px/s  sag    -15 px
+   2:04.70  cam z   630  middle   -116 px  moving    -799 px/s  sag    +28 px
+   2:04.80  cam z   680  middle   -202 px  moving    -858 px/s  sag    +78 px
+   2:04.90  cam z   730  middle   -283 px  moving    -815 px/s  sag   +127 px
+   2:05.00  cam z   778  middle   -350 px  moving    -670 px/s  sag   +166 px
+   2:05.10  cam z   824  middle   -398 px  moving    -480 px/s  sag   +189 px
+   2:05.20  cam z   866  middle   -426 px  moving    -277 px/s  sag   +204 px
+   2:05.30  cam z   903  middle   -438 px  moving    -118 px/s  sag   +202 px
+   2:05.40  cam z   934  middle   -445 px  moving     -70 px/s  sag   +202 px
+   2:05.50  cam z   959  middle   -440 px  moving     +47 px/s  sag   +195 px
+   2:05.60  cam z   977  middle   -455 px  moving    -153 px/s  sag   +204 px
+   2:05.70  cam z   990  middle   -465 px  moving     -95 px/s  sag     -0 px
+   2:05.80  cam z   997  middle   -470 px  moving     -46 px/s  sag     +0 px
+   from 2:05.3 the front is the cliff line (the coast), not moving; the sheet keeps spreading north and south out of frame;
+   the frame below it is the sea and the quay, the towns' lights showing through the sheet over the land (§2.1 deck top).
