@@ -1,0 +1,54 @@
+unit4-build layout keys ['_status', 'layer', 'precision', 'delta_objects', 'objects', 'excluded_placement']
+{
+ "_status": [
+  "str",
+  116
+ ],
+ "layer": [
+  "int",
+  3
+ ],
+ "precision": [
+  "str",
+  100
+ ],
+ "delta_objects": [
+  "list",
+  14
+ ],
+ "objects": [
+  "dict",
+  1122
+ ],
+ "excluded_placement": [
+  "str",
+  114
+ ]
+}
+unit5-build layout keys ['_status', 'layer', 'precision', 'delta_objects', 'objects', 'excluded']
+{
+ "_status": [
+  "str",
+  131
+ ],
+ "layer": [
+  "int",
+  3
+ ],
+ "precision": [
+  "str",
+  103
+ ],
+ "delta_objects": [
+  "list",
+  0
+ ],
+ "objects": [
+  "dict",
+  145
+ ],
+ "excluded": [
+  "dict",
+  4
+ ]
+}

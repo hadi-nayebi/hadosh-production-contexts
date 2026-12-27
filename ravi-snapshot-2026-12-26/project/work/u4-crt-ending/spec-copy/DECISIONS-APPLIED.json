@@ -1,0 +1,366 @@
+{
+ "job": "U4-SPEC-FILL",
+ "source": "unit4-build/gen-inputs-decisions.json (U4-GEN-INPUTS-2)",
+ "counts": {
+  "spec": 44,
+  "pending": 4,
+  "kit": 26,
+  "declared": 5,
+  "none": 5
+ },
+ "rows": {
+  "SO-1": {
+   "disposition": "spec",
+   "what": "uniform shift +67 of 474 object keys, 246 material keys, 93 hide-run starts for 118 owners (Suspended XY / Plumb line / Size-and-history-stay-fixed subtrees); kit grid instance for a second grid does not exist (sets.grid.instance is one hub grid) -> speed grid stays the v3 prop; DL-3 ink_dash rebuild pending"
+  },
+  "SO-5": {
+   "disposition": "pending",
+   "what": "declared leader-exit-with-label; kit/leader_rig validate_leader_spec has enter only (no exit key; unknown keys refused) -> builder route needed; owner U4-C1-ROWS-B"
+  },
+  "SO-6": {
+   "disposition": "spec",
+   "what": "dropped ['B047 | Right angle', 'Right angle', 'Right angle.001'] from layout/anim/hide; declared right-angle-early-dropped"
+  },
+  "Z-AXIS": {
+   "disposition": "spec",
+   "what": "z_axis false; Z = story asset B036 | Speed axis + Spindle | inlay + Arrowhead (u4_props), first drawn f58"
+  },
+  "INPUTS-LAYERS": {
+   "disposition": "spec",
+   "what": "INDEX.c1_layers_read names boats_map and dictionary_rig"
+  },
+  "SIGN": {
+   "disposition": "spec",
+   "what": "v3 local sign assembly rows (10 names held by the linked kit/workshop_set.blend) dropped from layout + always_hidden by U4-SPEC-MERGE; the linked set draws the sign every frame (Unit 3 layout: none)"
+  },
+  "WL-1": {
+   "disposition": "spec",
+   "what": "636 set members are static_set (not in layout); library linked"
+  },
+  "WL-2": {
+   "disposition": "spec",
+   "what": "dropped 0 never-drawn set extras still in layout: []"
+  },
+  "DL-1": {
+   "disposition": "kit",
+   "what": "Kit default (kit/grid_asset.py + kit/ink_dash.py widths); sets.json grid instance carries no width override."
+  },
+  "DL-2": {
+   "disposition": "kit",
+   "what": "Kit screen-constant width for these line objects (look.json / builder width param = kit floor)."
+  },
+  "DL-3": {
+   "disposition": "kit",
+   "what": "kit/ink_dash.py per drop group; source 'Drop warm' segment objects dropped by family."
+  },
+  "AR-STD": {
+   "disposition": "kit",
+   "what": "arrows.json rules -> kit/arrows.head_dims via kit/arrow_seat.py; world sizing only."
+  },
+  "AR-4": {
+   "disposition": "spec",
+   "what": "merged from spec-rows-B-fill.json by U4-SPEC-MERGE (merged from spec-rows-B-fill.json by U4-SPEC-MERGE (merged from spec-rows-B-fill.json by U4-SPEC-MERGE (merged from spec-rows-B-fill.json by U4-SPEC-MERGE (merg)"
+  },
+  "AR-5": {
+   "disposition": "spec",
+   "what": "dropped [] (never drawn)"
+  },
+  "AR-3": {
+   "disposition": "kit",
+   "what": "Kit focus emphasis drives shaft_d; head_dims follows (no separate head scale keys)."
+  },
+  "LB-1": {
+   "disposition": "kit",
+   "what": "Kit kit/labels.py boat role; labels from kit boat list (TS-4)."
+  },
+  "LB-2": {
+   "disposition": "kit",
+   "what": "Kit labels.py axis role, label px proved in build (G7)."
+  },
+  "LB-3": {
+   "disposition": "kit",
+   "what": "Kit labels.py axis_end_word."
+  },
+  "LB-5": {
+   "disposition": "kit",
+   "what": "Kit labels.py readout role size; proved in build."
+  },
+  "LB-6": {
+   "disposition": "kit",
+   "what": "Copy unit3-build/check_label_inframe.py, check_text_overlap.py to unit4-build; run on each built chunk."
+  },
+  "TC-2": {
+   "disposition": "kit",
+   "what": "Kit labels.py facing mode for axis cards; world position/size fixed."
+  },
+  "TC-3": {
+   "disposition": "kit",
+   "what": "Kit labels.py facing; anim.json carries no on-screen rotation keys for cards."
+  },
+  "MG-1": {
+   "disposition": "kit",
+   "what": "Kit kit/motion.py arc-grow entrance for every GROW-ARC object (142); no source scale keys carried for them."
+  },
+  "MG-2": {
+   "disposition": "kit",
+   "what": "Kit motion.py grow-in-place from 0.03."
+  },
+  "MG-3": {
+   "disposition": "spec",
+   "what": "merged from spec-rows-B-fill.json by U4-SPEC-MERGE (merged from spec-rows-B-fill.json by U4-SPEC-MERGE (merged from spec-rows-B-fill.json by U4-SPEC-MERGE (merged from spec-rows-B-fill.json by U4-SPEC-MERGE (merg)"
+  },
+  "MG-4": {
+   "disposition": "kit",
+   "what": "Kit motion.py default duration."
+  },
+  "MG-5": {
+   "disposition": "kit",
+   "what": "Kit motion.py bounce on."
+  },
+  "EX-1": {
+   "disposition": "spec",
+   "what": "fades.json groups [] (exits by kit/exits.py per asset)"
+  },
+  "EX-3": {
+   "disposition": "kit",
+   "what": "kit/exits.py shrink for the tray label family (with SO-5)"
+  },
+  "EX-6": {
+   "disposition": "kit",
+   "what": "kit/exits.py."
+  },
+  "GA-1": {
+   "disposition": "spec",
+   "what": "follows SO-1 shift"
+  },
+  "GA-2": {
+   "disposition": "spec",
+   "what": "grid leave 94 with kit uniform exit (DEFAULT_EXIT 24 f); decision window f77-93 -> kit exit length is a kit constant, not a spec key (declared grid-exit-dissolve)"
+  },
+  "NE-1": {
+   "disposition": "spec",
+   "what": "declared axes-kept-past-f93; history_axis lifetime/pulses have no spec key in arrows.json (arrow_seat.SPEC_KEYS); owner U4-C1-ROWS-B | APPLIED by U4-GEN-C2 promote of work/u4-c2-merge-prep/spec-c2 (NE-1 24 entries: axes kept f1-1312, pulses f490/f503, shrink exit f1299-1313)"
+  },
+  "NE-2": {
+   "disposition": "spec",
+   "what": "merged from spec-rows-A-fill.json by U4-SPEC-MERGE (merged from spec-rows-A-fill.json by U4-SPEC-MERGE (merged from spec-rows-A-fill.json by U4-SPEC-MERGE (merged from spec-rows-A-fill.json by U4-SPEC-MERGE (merg)"
+  },
+  "NE-7": {
+   "disposition": "spec",
+   "what": "merged from spec-rows-A-fill.json by U4-SPEC-MERGE (merged from spec-rows-A-fill.json by U4-SPEC-MERGE (merged from spec-rows-A-fill.json by U4-SPEC-MERGE (merged from spec-rows-A-fill.json by U4-SPEC-MERGE (merg)"
+  },
+  "OG-4": {
+   "disposition": "spec",
+   "what": "merged from spec-rows-A-fill.json by U4-SPEC-MERGE (merged from spec-rows-A-fill.json by U4-SPEC-MERGE (merged from spec-rows-A-fill.json by U4-SPEC-MERGE (merged from spec-rows-A-fill.json by U4-SPEC-MERGE (merg)"
+  },
+  "OG-5": {
+   "disposition": "kit",
+   "what": "Kit grid asset glow constant; source glow keys dropped."
+  },
+  "OG-6": {
+   "disposition": "spec",
+   "what": "merged from spec-rows-A-fill.json by U4-SPEC-MERGE (merged from spec-rows-A-fill.json by U4-SPEC-MERGE (merged from spec-rows-A-fill.json by U4-SPEC-MERGE (merged from spec-rows-A-fill.json by U4-SPEC-MERGE (merg)"
+  },
+  "OG-7": {
+   "disposition": "spec",
+   "what": "grid instance one size, no scale keys (kit)"
+  },
+  "GA-3": {
+   "disposition": "spec",
+   "what": "grid instance at hub [0.1,-0.58,0.1442] (U4-RIG-FILLS hub fill agrees)"
+  },
+  "CC-1": {
+   "disposition": "spec",
+   "what": "merged from spec-rows-B-fill.json by U4-SPEC-MERGE (merged from spec-rows-B-fill.json by U4-SPEC-MERGE (merged from spec-rows-B-fill.json by U4-SPEC-MERGE (merged from spec-rows-B-fill.json by U4-SPEC-MERGE (merg)"
+  },
+  "CC-2": {
+   "disposition": "pending",
+   "what": "boats_map card Delta Transform offsets.; owner U4-C1-ROWS-B"
+  },
+  "U4-G11-MODEL": {
+   "disposition": "kit",
+   "what": "kit motion.py route keys (sparse)."
+  },
+  "RD-J28": {
+   "disposition": "spec",
+   "what": "merged from spec-rows-B-fill.json by U4-SPEC-MERGE (merged from spec-rows-B-fill.json by U4-SPEC-MERGE (anim.json speedboat card: sparse keys.; owner U4-C1-ROWS-B))"
+  },
+  "CF-2": {
+   "disposition": "declared",
+   "what": "photo-rim"
+  },
+  "CF-WS": {
+   "disposition": "none",
+   "what": "none."
+  },
+  "CM-1": {
+   "disposition": "spec",
+   "what": "camera.data lens 35.0 sensor 36.0 clip [0.10000000149011612, 1000.0] shift [0.0, 0.0] from dump; rig = U4-RIG-FILLS (owned TODO rows)"
+  },
+  "CO-1": {
+   "disposition": "spec",
+   "what": "camera rig merged from spec-camera-fill.json (U4-SPEC-MERGE): Unit 3 GEN f4084 camera == v3 f1 camera (max abs 2.98e-08), rig C1 worst 0.00013 px vs v3"
+  },
+  "CO-3": {
+   "disposition": "declared",
+   "what": "boats-u3-continuity (values applied by U4-SPEC-MERGE from rig fill)"
+  },
+  "CO-4": {
+   "disposition": "kit",
+   "what": "Kit labels.py same px as Unit 3."
+  },
+  "CO-5": {
+   "disposition": "spec",
+   "what": "sets.grid.instance origin/size = Unit 3 as built; appear 1-REVEAL_T (open at f1)"
+  },
+  "CO-6": {
+   "disposition": "pending",
+   "what": "layout.json parenting; kit naming.; owner U4-C1-ROWS-B"
+  },
+  "SC-1": {
+   "disposition": "spec",
+   "what": "render.json: preset kit/render_preset.PRESET, view_layers [ViewLayer], compositor False, scene_fields declared"
+  },
+  "SC-2": {
+   "disposition": "declared",
+   "what": "fleet-locked-scale"
+  },
+  "SC-3": {
+   "disposition": "kit",
+   "what": "Kit labels.py; boats_map focus ring scale keys only at naming words."
+  },
+  "BC-1": {
+   "disposition": "spec",
+   "what": "merged from spec-rows-A-fill.json by U4-SPEC-MERGE (merged from spec-rows-A-fill.json by U4-SPEC-MERGE (merged from spec-rows-A-fill.json by U4-SPEC-MERGE (merged from spec-rows-A-fill.json by U4-SPEC-MERGE (merg)"
+  },
+  "BC-2": {
+   "disposition": "spec",
+   "what": "merged from spec-rows-A-fill.json by U4-SPEC-MERGE (merged from spec-rows-A-fill.json by U4-SPEC-MERGE (merged from spec-rows-A-fill.json by U4-SPEC-MERGE (merged from spec-rows-A-fill.json by U4-SPEC-MERGE (merg)"
+  },
+  "BC-3": {
+   "disposition": "declared",
+   "what": "model-paint-exempt"
+  },
+  "BC-4": {
+   "disposition": "none",
+   "what": "none."
+  },
+  "PA-1": {
+   "disposition": "pending",
+   "what": "declared retime-pending; owner U4-GEN-C1"
+  },
+  "PA-5": {
+   "disposition": "none",
+   "what": "none."
+  },
+  "MU": {
+   "disposition": "spec",
+   "what": "sound.mix.score u4-clean-bed.wav, score_offset 0, shutter separate effect"
+  },
+  "AU": {
+   "disposition": "spec",
+   "what": "sound.mix takes 14 (B047 split), shutter 1115243 (nulls vs watched v2 effects)"
+  },
+  "VP-2": {
+   "disposition": "declared",
+   "what": "unit-opening-lead"
+  },
+  "RS-0": {
+   "disposition": "spec",
+   "what": "render.json: preset kit/render_preset.PRESET, view_layers [ViewLayer], compositor False, scene_fields declared"
+  },
+  "RS-2": {
+   "disposition": "spec",
+   "what": "render.json: preset kit/render_preset.PRESET, view_layers [ViewLayer], compositor False, scene_fields declared"
+  },
+  "RS-3": {
+   "disposition": "spec",
+   "what": "render.json: preset kit/render_preset.PRESET, view_layers [ViewLayer], compositor False, scene_fields declared"
+  },
+  "FO-1": {
+   "disposition": "kit",
+   "what": "Kit labels.py font loading."
+  },
+  "ML": {
+   "disposition": "spec",
+   "what": "leaders shadow False; look.json from dump"
+  },
+  "OC": {
+   "disposition": "none",
+   "what": "none."
+  },
+  "INV": {
+   "disposition": "spec",
+   "what": "layout/anim from dump via the Unit 3 extract method; flat keys static; never-drawn dropped (WL-2/AR-5/SO-6)"
+  },
+  "TS": {
+   "disposition": "kit",
+   "what": "Kit labels.py lists."
+  },
+  "RS-1-DOF": {
+   "disposition": "spec",
+   "what": "camera.data.dof False; v3 dof.aperture_fstop / focus_distance keys not carried"
+  },
+  "U4-02": {
+   "disposition": "kit",
+   "what": "Kit labels.py style B (LB-1..5)."
+  },
+  "FO-4": {
+   "disposition": "kit",
+   "what": "Kit fonts for unit-local props."
+  },
+  "DB-COLL": {
+   "disposition": "spec",
+   "what": "layout.json collection per object from the dump"
+  },
+  "DB-MOD": {
+   "disposition": "spec",
+   "what": "layout.json modifiers per object"
+  },
+  "DB-DATA": {
+   "disposition": "spec",
+   "what": "render.json: preset kit/render_preset.PRESET, view_layers [ViewLayer], compositor False, scene_fields declared"
+  },
+  "DB-SK": {
+   "disposition": "spec",
+   "what": "dictionary_rig.json static (no dictionary keys in v3)"
+  },
+  "DB-CAM": {
+   "disposition": "spec",
+   "what": "camera.data lens 35.0 sensor 36.0 clip [0.10000000149011612, 1000.0] shift [0.0, 0.0] from dump; rig = U4-RIG-FILLS (owned TODO rows)"
+  },
+  "DB-ZERO": {
+   "disposition": "spec",
+   "what": "INDEX declaration"
+  },
+  "DB-TEXT": {
+   "disposition": "spec",
+   "what": "INDEX declaration"
+  },
+  "DB-VL": {
+   "disposition": "spec",
+   "what": "render.json: preset kit/render_preset.PRESET, view_layers [ViewLayer], compositor False, scene_fields declared"
+  },
+  "SUPERSEDED-TRACE": {
+   "disposition": "none",
+   "what": "see the named rows. (trace row, no work of its own; REV-U4-SPEC-FILL archive: dropped)"
+  }
+ },
+ "extra": {
+  "boats_map": {
+   "disposition": "spec",
+   "what": "boats_map.boats filled: 12 Unit 3 rows + cutter rig-fill row (boat-attached prop re-placement = U4-SPEC-MERGE)"
+  }
+ },
+ "changed": {
+  "dropped_objects": 3,
+  "dropped_channels": 3,
+  "so1_keys": 474,
+  "so1_look_keys": 246,
+  "so1_hide_runs": 93
+ },
+ "RS-1-DOF": {
+  "disposition": "spec",
+  "what": "KEEP (Hadi 18:28 Dec 26 2026, \"the background must be blurry\"): camera.json data.dof true, dof_settings = reference f-stop/focus keys (keys-v3.json)"
+ }
+}

@@ -1,0 +1,265 @@
+{
+ "anim.json:rigs": {
+  "value": [],
+  "source": "unit3-build/spec same path, same value"
+ },
+ "arrows.json:_status": {
+  "value": "filled U4-SPEC-FILL Dec 26 2026 from accepted v3 dump (check_dump PASS, 1962 frames); owned TODO rows name their job",
+  "source": "filled spec doc text (extract_spec_u4.py), replaces skeleton _status"
+ },
+ "arrows.json:arrow_children": {
+  "value": [],
+  "source": "u4: Unit 4 value of a Unit 3 layer rule consumed by staged builder (U4-SPEC-FILL)"
+ },
+ "arrows.json:kit": {
+  "value": "kit/arrow_seat.py + kit/world_sizing.py (merged from kit-staging)",
+  "source": "unit3-build/spec same path, same value"
+ },
+ "arrows.json:known_bad": {
+  "value": {
+   "B023 head": "v6 0.268 x 0.24 sunk ~0.10 u",
+   "boat heads": "v6 dip 0.024 u",
+   "scale channels": "v6 per-frame camera scale keys"
+  },
+  "source": "unit3-build/spec same path, same value"
+ },
+ "arrows.json:layer": {
+  "value": "arrows",
+  "source": "unit3-build/spec same path, same value"
+ },
+ "arrows.json:patterns": {
+  "value": [
+   "P1",
+   "P2",
+   "P5c"
+  ],
+  "source": "unit3-build/spec same path, same value"
+ },
+ "arrows.json:rules": {
+  "value": {
+   "head_dims": "arrows.head_dims(shaft_d, length): length 8.5 x shaft, base 0.80 x length, <=35% arrow length; computed by the builder, never literals",
+   "seat": "lowest cone point >= surface top: lift rod+head so axis z = tray_z + base_r",
+   "sizing": "world only; builder refuses 'camera'",
+   "upgrade_gate": "kit/arrows.needs_upgrade gates any conversion; no blanket upgrade"
+  },
+  "source": "unit3-build/spec same path, same value"
+ },
+ "assets.json:library": {
+  "value": "unit4-build/assets/u4_props.blend",
+  "source": "u4: Unit 4's own extracted props library (U4-ASSETS); Unit 3 props are never re-extracted"
+ },
+ "assets.json:procedural": {
+  "value": [],
+  "source": "unit3-build/spec same path, same value"
+ },
+ "dictionary_rig.json:asset": {
+  "value": "kit/assets/dictionary.blend",
+  "source": "unit3-build/spec same path, same value"
+ },
+ "dictionary_rig.json:control_object": {
+  "value": "DICT | controls",
+  "source": "unit3-build/spec same path, same value"
+ },
+ "fades.json:property": {
+  "value": "sz_fade",
+  "source": "unit3-build/spec same path, same value"
+ },
+ "fades.json:schema": {
+  "value": "sz-fades/1",
+  "source": "unit3-build/spec same path, same value"
+ },
+ "leaders.json:_status": {
+  "value": "filled U4-SPEC-FILL Dec 26 2026 from accepted v3 dump (check_dump PASS, 1962 frames); owned TODO rows name their job",
+  "source": "filled spec doc text (extract_spec_u4.py), replaces skeleton _status"
+ },
+ "leaders.json:defaults": {
+  "value": {
+   "shadow": false,
+   "constraint": "STRETCH_TO",
+   "keys": "none (assert refuses scale/rotation/length keys)"
+  },
+  "source": "unit3-build/spec same path, same value"
+ },
+ "leaders.json:defaults.constraint": {
+  "value": "STRETCH_TO",
+  "source": "unit3-build/spec same path, same value"
+ },
+ "leaders.json:defaults.keys": {
+  "value": "none (assert refuses scale/rotation/length keys)",
+  "source": "unit3-build/spec same path, same value"
+ },
+ "leaders.json:defaults.shadow": {
+  "value": false,
+  "source": "unit3-build/spec same path, same value"
+ },
+ "leaders.json:kit": {
+  "value": "kit/leader_rig.py (merged from kit-staging; Stretch To, shadow off, kit fade)",
+  "source": "unit3-build/spec same path, same value"
+ },
+ "leaders.json:known_bad": {
+  "value": {
+   "B035": "v6 end hard-coded (0.517,-1.382), 0.24 u off the word at f3757 pre-retime",
+   "threads": "v6 carrack/houseboat visible_shadow True"
+  },
+  "source": "unit3-build/spec same path, same value"
+ },
+ "leaders.json:layer": {
+  "value": "leaders",
+  "source": "unit3-build/spec same path, same value"
+ },
+ "leaders.json:patterns": {
+  "value": [
+   "P3",
+   "P4"
+  ],
+  "source": "unit3-build/spec same path, same value"
+ },
+ "leaders.json:rules": {
+  "value": "Leader lines only when needed (Hadi, Dec 26 2026 01:05): 'Why do we need a connector lines between Gallion and its shape like the shape is there and the word is there and for only three or four or five boats we don't need lines like this. We can bring them when we need when we only have word labels and we have 13 of them.' Kept: Leader thread | carrack (2541-4084), Leader thread | houseboat (2561-4084), B035 | Copper line (2570-4084) -- word-label stage, 0 boat shapes and 9-13 boat words on screen (v6 dump). Removed: Leader | galleon (v6 203-2469) -- 1-5 boat shapes with their own tags/captions on screen and 0 word labels the whole time; declared in intended-differences.json 'leader-only-when-needed' (U3-NO-ZAXIS-LEADER).",
+  "source": "unit3-build/spec same path, same value"
+ },
+ "render.json:exposure": {
+  "value": 0.0,
+  "source": "unit3-build/spec same path, same value"
+ },
+ "render.json:film_transparent": {
+  "value": false,
+  "source": "unit3-build/spec same path, same value"
+ },
+ "render.json:frame_start": {
+  "value": 1,
+  "source": "unit3-build/spec same path, same value"
+ },
+ "render.json:gamma": {
+  "value": 1.0,
+  "source": "unit3-build/spec same path, same value"
+ },
+ "render.json:look": {
+  "value": "None",
+  "source": "unit3-build/spec same path, same value"
+ },
+ "render.json:scene_props.unit": {
+  "value": 4,
+  "source": "u4: this unit's number"
+ },
+ "sets.json:grid.instance.name": {
+  "value": "Grid \u2022 size and history",
+  "source": "unit3-build/spec same path, same value"
+ },
+ "sets.json:groups.rigid_movers": {
+  "value": {},
+  "source": "unit3-build/spec same path, same value"
+ },
+ "sets.json:library": {
+  "value": {
+   "collection": "Workshop set",
+   "path": "kit/workshop_set.blend",
+   "how": "link, never append; no override. LANGUAGE MODELS sign permanent from the linked set (Hadi: never disappears); verify sign visible in every workshop frame",
+   "never_override": [
+    "Window wash sun",
+    "LANGUAGE MODELS sign (never hidden, never shrunk)"
+   ]
+  },
+  "source": "unit3-build/spec same path, same value"
+ },
+ "sound.json:mix.end_fade": {
+  "value": "inclusive",
+  "source": "unit3-build/spec same path, same value"
+ },
+ "sound.json:mix.score": {
+  "value": "/home/hatch/workspace/projects/section-zero-blender/clean-music/units/u4-clean-bed.wav",
+  "source": "u4: clean-music/PLAN.md Files: u4-clean-bed.wav = Unit 4 clean music bed, one continuous run, exactly unit length (3,139,200 samples = 1,962 frames, measured soundfile), no shutter inside (built by clean-music/build_units.py 4)"
+ },
+ "sound.json:mix.score_offset": {
+  "value": 0,
+  "source": "u4: clean-music/PLAN.md Files: u4-clean-bed.wav is Unit 4's own continuous run; the clean bed starts at the unit's first sample (its in-point and the 3->4 restart are baked in by build_units.py, plan P2), so the builder reads it from sample 0"
+ },
+ "sound.json:strips": {
+  "value": [],
+  "source": "unit3-build/spec same path, same value"
+ },
+ "arrows.json:history_axis[0].clearance": {
+  "value": 0.0,
+  "source": "unit3-build/spec same path, same value"
+ },
+ "arrows.json:history_axis[0].head": {
+  "value": "standard",
+  "source": "unit3-build/spec same path, same value"
+ },
+ "arrows.json:history_axis[0].id": {
+  "value": "B023 EARLIER",
+  "source": "unit3-build/spec same path, same value"
+ },
+ "arrows.json:history_axis[0].sizing": {
+  "value": "world",
+  "source": "unit3-build/spec same path, same value"
+ },
+ "arrows.json:history_axis[1].clearance": {
+  "value": 0.0,
+  "source": "unit3-build/spec same path, same value"
+ },
+ "arrows.json:history_axis[1].head": {
+  "value": "standard",
+  "source": "unit3-build/spec same path, same value"
+ },
+ "arrows.json:history_axis[1].id": {
+  "value": "B023 RECENT",
+  "source": "unit3-build/spec same path, same value"
+ },
+ "arrows.json:history_axis[1].sizing": {
+  "value": "world",
+  "source": "unit3-build/spec same path, same value"
+ },
+ "leaders.json:items[0].enter.mode": {
+  "value": "fade",
+  "source": "unit3-build/spec same path, same value"
+ },
+ "leaders.json:items[0].id": {
+  "value": "B035 | Copper line",
+  "source": "unit3-build/spec same path, same value"
+ },
+ "leaders.json:items[0].radius": {
+  "value": 0.005,
+  "source": "unit3-build/spec same path, same value"
+ },
+ "leaders.json:items[0].shadow": {
+  "value": false,
+  "source": "unit3-build/spec same path, same value"
+ },
+ "leaders.json:items[0].to.obj": {
+  "value": "Word | speedboat",
+  "source": "unit3-build/spec same path, same value"
+ },
+ "leaders.json:items[1].enter.mode": {
+  "value": "fade",
+  "source": "unit3-build/spec same path, same value"
+ },
+ "leaders.json:items[1].id": {
+  "value": "Leader thread | houseboat",
+  "source": "unit3-build/spec same path, same value"
+ },
+ "leaders.json:items[1].radius": {
+  "value": 0.005,
+  "source": "unit3-build/spec same path, same value"
+ },
+ "leaders.json:items[1].shadow": {
+  "value": false,
+  "source": "unit3-build/spec same path, same value"
+ },
+ "leaders.json:items[2].enter.mode": {
+  "value": "fade",
+  "source": "unit3-build/spec same path, same value"
+ },
+ "leaders.json:items[2].id": {
+  "value": "Leader thread | carrack",
+  "source": "unit3-build/spec same path, same value"
+ },
+ "leaders.json:items[2].radius": {
+  "value": 0.005,
+  "source": "unit3-build/spec same path, same value"
+ },
+ "leaders.json:items[2].shadow": {
+  "value": false,
+  "source": "unit3-build/spec same path, same value"
+ }
+}
