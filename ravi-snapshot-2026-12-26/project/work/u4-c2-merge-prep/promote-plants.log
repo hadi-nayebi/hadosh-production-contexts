@@ -1,0 +1,14 @@
+good promote: JSON layers copied 2, identity diff paths 0, backup SHA256SUMS files 6
+drifted live refused by name: a.json, live value kept 99
+verify-only: allowed bookkeeping paths 1, stale allow refused
+plant good promote (backup+identity)         CAUGHT (promoted)
+plant drifted live refused                   CAUGHT (promoted)
+plant missing backup refused                 CAUGHT (promote refused: backup missing (--backup <dated-dir> is required; no backup, no promote))
+plant backup already exists refused          CAUGHT (promote refused: backup dir already exists (refusing to reuse/overwrite): /tmp/promote-plant-qxib4cfn/bk)
+plant missing prep-state refused             CAUGHT (promote refused: prep-state missing: '/tmp/promote-plant-ok4a4xsh/nope.json' (rerun prep; it writes spec-c2.prep-state.json on census PASS))
+plant malformed prep-state refused           CAUGHT (promote refused: prep-state malformed JSON /tmp/promote-plant-a2zc33_x/prep-state.json: Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+plant drifted copy refused                   CAUGHT (promote refused: spec-c2 copy drift since prep in a.json (rerun prep; never cp over drift))
+plant backup creation failure refused        CAUGHT (promote refused: backup creation failed (/tmp/promote-plant-yjo8a075/afile/bk: [Errno 20] Not a directory: '/tmp/promote-plant-yjo8a075/afile/bk'); live untouched)
+plant live equals copy refused               CAUGHT (promote refused: live and copy are the same dir: /tmp/promote-plant-8xfudr5j/live)
+plant verify-only named bookkeeping allow    CAUGHT (a.json:x allowed, stale b.json:y refused)
+promote plants 10/10 caught
